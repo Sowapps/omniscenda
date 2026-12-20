@@ -45,7 +45,8 @@ final class ProjectArticle
             $facts[] = $fact + ['status'=>'documented', 'reason'=>''];
         }
         $state['catalog'][$id] = [
-            'id'=>$id, 'slug'=>Subject::slug($data['title'], $id), 'title'=>$data['title'],
+            'id'=>$id, 'slug'=>Subject::slug($data['title'], $id),
+            'title'=>$localized('title', [$data['title'], $data['title']]),
             'kind'=>'subject', 'type'=>$localized('type', $data['type']), 'lang'=>'fr',
             'lead'=>$localized('lead', $data['lead']), 'leadRefs'=>['project','reader'],
             'revision'=>1, 'published'=>true, 'allowed'=>true, 'policy'=>$policy,

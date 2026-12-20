@@ -26,6 +26,7 @@ def main():
         for lang, heading in (("fr", "Le nom du projet"), ("en", "The project name")):
             article, = run("bin/catalogue.php", lang, "read")["articles"]
             assert article["url"] == f"/{lang}/wiki/omniscenda"
+            assert article["languages"]["title"] == {"lang": lang, "fallback": False}
             assert article["sections"][0]["heading"] == heading
             assert article["facts"][0]["value"] == "OS"
             assert len(article["sources"]) == 5
