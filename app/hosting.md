@@ -1,0 +1,30 @@
+# Hosting Omniscenda
+
+Build the same image for development and production. Keep origins, credentials and persistent data separate. The development gateway must protect every path before traffic reaches the application, including API, media and static assets.
+
+## Image
+
+- Use the reviewed Git tree. Exclude private tooling, credentials and runtime data. Use Linux x86-64, Apache 2.4 prefork with mod_php and PHP CLI 8.5, Composer 2 and Python 3.12+ with SQLite. Use the same PHP extensions for Apache and CLI as declared in `app/composer.json`. Enable native ctype, mbstring, iconv, intl, POSIX and sodium. The PHP runtime needs `proc_open` and access to `python3` and `php` on PATH. The hosted entry does not use pcntl.
+- From the repository root run `composer --working-dir=app install --no-dev --no-plugins --no-scripts --optimize-autoloader --no-interaction` then `composer --working-dir=app check-platform-reqs --no-dev`. Include `app/packages/php-service` in the build. Composer writes `app/vendor`.
+- Provide the libraries from `app/requirements.txt` to isolated Python processes. System packages or an image-managed environment work if `python3 -IB` can import them. For workers and media include PyYAML, Pillow, Bubblewrap, util-linux (prlimit), FFmpeg and Poppler utilities. Check actual process isolation as the service user. Do not grant the application privileged container access. Provider credentials and live acquisition are separate.
+
+## Runtime
+
+1. Serve **only `app/web/`**. Enable rewrite, dir, authz_core and setenvif. Honor the supplied `.htaccess` including `CGIPassAuth`. Disable error display. Keep code read-only. Allow the 64 MiB verification operation through Apache, PHP and the proxy. The application limits ordinary operations to 256 KiB.
+2. Terminate TLS at the trusted gateway. Only that gateway should reach Apache from outside the container. Discard client forwarding headers there and set the scheme from the actual connection. Preserve Host, Origin and the application's Authorization and Cookie headers. Set Apache's `HTTPS=on` only for confirmed HTTPS. Never trust a client-supplied scheme. Avoid logging credentials, cookies and request bodies.
+3. Set `OS_PUBLIC_ORIGIN=https://wiki.example.org` to the canonical lowercase HTTPS origin without port, path or trailing slash. Set `OS_READER_MODE=public` for anonymous wiki access or `restricted` for signed-in readers. Use the default page mode.
+4. Mount an instance-specific local persistent **parent** folder, e.g. `/srv/data`. Use `OS_PRIVATE_HOME=/srv/data/instance`. The service account needs write access to the parent. Leave the child absent on first install. The installer creates it privately with mode 0700. Keep it outside `app/`. Use the same service UID for CLI and Apache.
+5. Before switching traffic, run `python3 -B app/bin/install.py --prepare` as that account. It checks access and storage, initializes a new instance once, then exits without opening a socket. The initial founder key remains in `$OS_PRIVATE_HOME/keys/founder.key`. Keep it in private custody. Give participants individual grants. On failure inspect the instance, preserve its keys and use the [maintenance guide](manual/maintenance.md) for migration or recovery.
+
+## Access and acceptance
+
+| Request | Access and result |
+|---|---|
+| GET or HEAD `/readyz` | Internal probe with canonical Host, no credentials. HTTP allowed here only. 200 for accessible storage, 503 for invalid configuration or missing storage. Keep it behind the gateway. |
+| GET `/`, `/fr/wiki/`, `/en/wiki/` | The root selects a language from Accept-Language. Wiki access follows reader mode. |
+| GET `/workspace/` and `/openapi.json` | Sign-in shell and HTTP contract, no application credential. Private actions require a role key or a scoped account as documented for each operation. |
+| POST `/v1/session` and `/v1/session/logout` | JSON object and matching Origin. Login uses a personal bearer key. Logout uses the session. Hosted cookies are Secure, HttpOnly and SameSite Strict. |
+
+With Apache running, run `python3 -IB app/tests/hosted.py --full` as the service user inside the container. This checks internal HTTP on port 80, simulates gateway forwarding and tests isolated media execution. Use `--port` for another internal port. The public-mode test expects the initial project article. Success exits zero. It does not check the external gateway.
+
+From outside, verify anonymous denial at the development gateway, then open the project article, sign in with a test account, perform an authorized read and sign out. Verify that private data and tooling cannot be served. Recreate the container and verify the same instance and article. Before upgrades, back up persistent state, evidence and keys separately. Rehearse restore offline. Roll back to a compatible image and data checkpoint together.

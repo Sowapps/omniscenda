@@ -2,8 +2,8 @@
 
 Run the assistant from the Omniscenda directory after the locked platform
 dependencies have been prepared as described in [README.md](../README.md). It
-requires Linux with `/proc`, Python 3.12 or later, and 64-bit PHP CLI 8.4 or
-later with `ctype`, `intl`, `mbstring`, `posix`, and `pcntl`. PHP must be on
+requires Linux with `/proc`, Python 3.12+ with SQLite, and 64-bit PHP CLI
+8.4.1+ with the Composer platform requirements and `pcntl`. PHP must be on
 `PATH`. The assistant uses the prepared `vendor/autoload.php` and runs without
 Composer, network downloads, elevated privileges, or agent sessions.
 

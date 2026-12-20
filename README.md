@@ -32,7 +32,7 @@ The [application manual](app/manual/README.md) covers browser, API and command-l
 
 ## Run locally
 
-Use 64-bit Linux with Python 3.12+, PyYAML, Composer 2 and PHP CLI 8.4+ with ctype, curl, intl, mbstring, pcntl and posix. Some media checks use Pillow and Poppler. From the repository root, choose a new workspace directory outside the web root.
+Use 64-bit Linux, Python 3.12+ with SQLite, Composer 2 and PHP CLI 8.4.1+ with the extensions in `app/composer.json` and `pcntl`. From the repository root, choose a new workspace directory outside the web root.
 
 ```sh
 cd app
@@ -44,6 +44,10 @@ python3 -B bin/install.py --home "$HOME/omniscenda"
 The installer starts a loopback-only service. Open the wiki to read. For first-time administration, open the [private workspace](http://127.0.0.1:18090/) and enter the key from the file identified by the installer. Keep the founder key private. Give other users their own accounts and permissions.
 
 Repeat the last command with the same directory to return to your instance. See the [installation guide](app/install.md) for ports, restricted reading and existing workspaces.
+
+## Hosting
+
+The [hosting guide](app/hosting.md) covers the Apache entry point, HTTPS, storage and checks. On a hosted instance, open the site root for the wiki or `/workspace/` for the private workspace. The built-in PHP server is for local development only.
 
 ## Verify
 

@@ -1,0 +1,4 @@
+# Python 3.12+ with sqlite3. The wiki and API use the standard library.
+# Install both extras for a complete installation, or just the relevant group.
+-r requirements/worker.txt
+-r requirements/media.txt

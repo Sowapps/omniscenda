@@ -1,0 +1,2 @@
+# PDF page encoding
+Pillow>=10.2

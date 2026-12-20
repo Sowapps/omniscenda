@@ -132,7 +132,7 @@ final class Application
     }
 
     /** Credentials and the exact JSON request travel only on the private input pipe. */
-    public static function call(string $home, string $op, string $body, array $metadata): Response
+    public static function call(string $home, string $op, string $body, array $metadata, bool $secure = false): Response
     {
         if (strlen($body) > self::bodyLimit($op)) {
             return new JsonResponse(['error'=>'Request too large.'], 413);
@@ -169,7 +169,7 @@ final class Application
         if ($status === 200 && in_array($op, ['login','logout'], true)) {
             $value = json_decode($result, true, 16, JSON_THROW_ON_ERROR);
             $response->headers->setCookie(Cookie::create(self::COOKIE, $value['session'] ?? null,
-                isset($value['session']) ? time()+3600 : 1, '/', null, false, true, false, Cookie::SAMESITE_STRICT));
+                isset($value['session']) ? time()+3600 : 1, '/', null, $secure, true, false, Cookie::SAMESITE_STRICT));
             unset($value['session']);
             $response->setData($value);
         }
@@ -225,7 +225,8 @@ final class Application
                 $body = json_encode((object)$params, JSON_THROW_ON_ERROR);
             }
             $bindings = array_filter($matches, 'is_string', ARRAY_FILTER_USE_KEY);
-            return self::call($home, $op, $body, compact('key','session','token') + ['path'=>(object)$bindings])->prepare($r);
+            return self::call($home, $op, $body, compact('key','session','token') + ['path'=>(object)$bindings],
+                $r->isSecure())->prepare($r);
         }
         return new JsonResponse(['error'=>'Unknown operation.'], 404);
     }

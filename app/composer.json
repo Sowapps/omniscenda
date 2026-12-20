@@ -1,7 +1,10 @@
 {
     "name": "sowapps/omniscenda",
-    "description": "Local Symfony HTTP interface for os-service/1",
+    "description": "Omniscenda knowledge base, wiki and API",
     "type": "project",
+    "config": {
+        "vendor-dir": "vendor"
+    },
     "repositories": [
         {
             "type": "path",
@@ -16,17 +19,27 @@
         }
     ],
     "require": {
-        "php": ">=8.4",
+        "php": ">=8.4.1",
+        "php-64bit": "*",
         "ext-ctype": "*",
+        "ext-filter": "*",
+        "ext-iconv": "*",
         "ext-intl": "*",
+        "ext-json": "*",
         "ext-mbstring": "*",
         "ext-posix": "*",
+        "ext-sodium": "*",
         "symfony/config": "7.4.*",
         "symfony/event-dispatcher": "7.4.*",
         "symfony/http-foundation": "7.4.*",
         "symfony/http-kernel": "7.4.*",
         "symfony/routing": "7.4.*",
         "sowapps/omniscenda-service": "dev-main"
+    },
+    "suggest": {
+        "ext-curl": "Used by the standalone acquisition client.",
+        "ext-pcntl": "Required by the local development server launcher.",
+        "ext-ffi": "Used by the standalone Linux atomic export backend."
     },
     "autoload": {
         "classmap": ["src/Http/Http.php"],

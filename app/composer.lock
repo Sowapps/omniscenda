@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "dcaf9a4e37956084531751fca22e0ae3",
+    "content-hash": "779b4e4333997ae7d617778b972489aa",
     "packages": [
         {
             "name": "psr/event-dispatcher",
@@ -105,6 +105,39 @@
                 "source": "https://github.com/php-fig/log/tree/3.0.2"
             },
             "time": "2024-09-11T13:17:53+00:00"
+        },
+        {
+            "name": "sowapps/omniscenda-service",
+            "version": "dev-main",
+            "dist": {
+                "type": "path",
+                "url": "packages/php-service"
+            },
+            "require": {
+                "ext-filter": "*",
+                "ext-intl": "*",
+                "ext-json": "*",
+                "ext-mbstring": "*",
+                "php": ">=8.3"
+            },
+            "suggest": {
+                "ext-ffi": "Required by the default atomic export backend on Linux.",
+                "ext-posix": "Required for the file-backed proposal receipt store."
+            },
+            "type": "library",
+            "autoload": {
+                "classmap": [
+                    "src/"
+                ],
+                "files": [
+                    "src/Proposal/Contract.php"
+                ]
+            },
+            "description": "Omniscenda service with exact JSON and host-owned access context",
+            "transport-options": {
+                "symlink": false,
+                "relative": true
+            }
         },
         {
             "name": "symfony/config",
@@ -1275,37 +1308,6 @@
                 }
             ],
             "time": "2026-11-28T16:34:09+00:00"
-        },
-        {
-            "name": "sowapps/omniscenda-service",
-            "version": "dev-main",
-            "dist": {
-                "type": "path",
-                "url": "packages/php-service"
-            },
-            "require": {
-                "ext-filter": "*",
-                "ext-intl": "*",
-                "ext-json": "*",
-                "ext-mbstring": "*",
-                "php": ">=8.3"
-            },
-            "suggest": {
-                "ext-ffi": "Required by the default atomic export backend on Linux.",
-                "ext-posix": "Required for the file-backed proposal receipt store."
-            },
-            "type": "library",
-            "autoload": {
-                "classmap": ["src/"],
-                "files": [
-                    "src/Proposal/Contract.php"
-                ]
-            },
-            "description": "Omniscenda service with exact JSON and host-owned access context",
-            "transport-options": {
-                "symlink": false,
-                "relative": true
-            }
         }
     ],
     "packages-dev": [],
@@ -1317,11 +1319,16 @@
     "prefer-stable": false,
     "prefer-lowest": false,
     "platform": {
-        "php": ">=8.4",
+        "php": ">=8.4.1",
+        "php-64bit": "*",
         "ext-ctype": "*",
+        "ext-filter": "*",
+        "ext-iconv": "*",
         "ext-intl": "*",
+        "ext-json": "*",
         "ext-mbstring": "*",
-        "ext-posix": "*"
+        "ext-posix": "*",
+        "ext-sodium": "*"
     },
     "platform-dev": {},
     "plugin-api-version": "2.9.0"

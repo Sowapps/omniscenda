@@ -1,0 +1,6 @@
+Options -Indexes -MultiViews
+DirectoryIndex disabled
+CGIPassAuth On
+RewriteEngine On
+RewriteRule ^index\.php$ - [END]
+RewriteRule ^ index.php [END]

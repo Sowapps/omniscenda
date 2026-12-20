@@ -44,10 +44,10 @@ final class Http
         '/research.js' => 'research.js', '/research.css' => 'research.css',
     ];
 
-    public static function serve(Request $request, string $home): void
+    public static function serve(Request $request, string $home, bool $hosted = false): void
     {
         try {
-            $result = self::route($request, $home);
+            $result = self::route($request, $home, $hosted);
         } catch (JsonException) {
             $result = new JsonResponse(['error'=>'Invalid JSON request.'], 400);
         } catch (DomainException $error) {
@@ -64,16 +64,22 @@ final class Http
         $result->send();
     }
 
-    private static function route(Request $r, string $home): Response
+    private static function route(Request $r, string $home, bool $hosted): Response
     {
-        $origin = 'http://' . self::address();
-        if ($r->getClientIp() !== self::loopback() || 'http://' . $r->headers->get('host') !== $origin
-            || $r->headers->get('origin', $origin) !== $origin) {
-            return new JsonResponse(['error'=>'Local requests only.'], 403);
+        if ($hosted) {
+            if ($response = Hosted::check($r, $home)) {
+                return $response->prepare($r);
+            }
+        } else {
+            $origin = 'http://' . self::address();
+            if ($r->getClientIp() !== self::loopback() || 'http://' . $r->headers->get('host') !== $origin
+                || $r->headers->get('origin', $origin) !== $origin) {
+                return new JsonResponse(['error'=>'Local requests only.'], 403);
+            }
         }
         $path = $r->getRequestUri();
         if ($path === '/openapi.json' && in_array($r->getRealMethod(), ['GET','HEAD'], true)) {
-            return (new JsonResponse(self::description()))->prepare($r);
+            return (new JsonResponse(self::description($hosted)))->prepare($r);
         }
         $route = explode('?', $path, 2)[0];
         if (str_starts_with($route, '/v1/') || str_starts_with($route, '/v2/')) {
@@ -87,6 +93,9 @@ final class Http
                 || PageHttp::handles($r, $route))) {
             $response = Visitor::serve($r, $route, $home);
             return $response->prepare($r);
+        }
+        if ($hosted && $route === '/workspace/') {
+            $path = '/';
         }
         if (isset(self::FILES[$path]) && in_array($r->getRealMethod(), ['GET','HEAD'], true)) {
             $file = self::FILES[$path];
@@ -113,7 +122,7 @@ final class Http
     }
 
     /** Discover the local JSON surface without probing protected records or disclosing grants. */
-    public static function description(): array
+    public static function description(bool $hosted = false): array
     {
         $object = ['type'=>'object'];
         $string = ['type'=>'string'];
@@ -130,7 +139,7 @@ final class Http
         ];
         $content = static fn(array $schema): array => ['application/json'=>['schema'=>$schema]];
         $error = $content($fields(['error'=>$string]));
-        $forbidden = ['description'=>'Local client, Host or Origin check failed.','content'=>$error];
+        $forbidden = ['description'=>'Transport, Host or Origin check failed.','content'=>$error];
         $unavailable = ['description'=>'Local installation or service unavailable.','content'=>$error];
         $addRead = static function (
             string $summary, array $response, array $parameters, array $errors, string $description = ''
@@ -436,8 +445,8 @@ final class Http
                     '503'=>$unavailable],
             ];
         }
-        return ['openapi'=>'3.1.0','info'=>['title'=>'Omniscenda local API','version'=>'1.0',
-            'description'=>'Loopback only, with matching Host and, when sent, matching Origin. POST bodies are JSON '
+        return ['openapi'=>'3.1.0','info'=>['title'=>$hosted ? 'Omniscenda API' : 'Omniscenda local API','version'=>'1.0',
+            'description'=>($hosted ? 'HTTPS only' : 'Loopback only') . ', with matching Host and, when sent, matching Origin. POST bodies are JSON '
                 . 'objects up to 256 KiB with unique member names. Content types must resolve to the JSON format. '
                 . 'An application subtype ending in +json also works when the framework maps it to JSON. '
                 . 'The advertised roles require a valid bearer grant. '
