@@ -1,0 +1,108 @@
+# Acquisition programmes
+
+The private application routes A01–A18 to `v1_programmes.handle(ctx, data)`. The
+transport authenticates the operation and domain, supplies `Context`, and commits
+or rolls back the entire call under SQLite `BEGIN IMMEDIATE`. Times are Unix
+seconds. Amounts are integers in the provider's configured unit. IDs used below
+are illustrative. Replace them with IDs returned by the service. Mutation
+revisions are integers. Read filters `revision`, `dueBefore`, `since`, `before`,
+`limit`, and `cursor` also accept decimal query strings. Paged responses contain
+`items` and an opaque `next` cursor.
+
+A plan or result stays pending until an applied decision supplies its status and
+`decisionId`. A proposed revision has its own ID and a link to the exact base
+revision. Programme budget, pause and occurrence identity follow the original
+plan ID across revisions. An approved successor controls new runs. Stale
+predecessors and competing protected or approved successors block a run.
+An operator grant allows a scoped human to act across owners within the domain.
+An ordinary agent can operate on its own plans and jobs within its grant.
+An actor ceiling applies to each reservation. A founder still needs approved
+plans and known capacity and is subject to plan and provider ceilings.
+
+## Plans and runs
+
+| Action | Example input | Result |
+| --- | --- | --- |
+| A01 Create a plan | `{"topic":"Catalogue review","scope":"One edition","sources":["ev-1"],"recurrence":"once","timeZone":"Europe/Paris","deadline":1800000300,"provider":"local-provider","limits":{"budget":60,"perRun":30}}` | Pending `plan` and its `review`. Sources are evidence IDs. Optional `claims` carry the ID, text and evidence IDs. `sourcePolicy` and `roleRevisions` record settings to freeze into the job. |
+| A02 List plans | `{"status":"approved","owner":"operator","topic":"Catalogue review","dueBefore":"1800000400","limit":"10"}` | Page of domain plans. The due filter uses the plan deadline. Topic matches the exact stored topic. |
+| A03 Inspect a plan | `{"id":"plan-1","revision":"1"}` | Selected `plan`, current revision, active or resumed pause, job counts, cost ceiling and earliest queued run where available. Omitting revision selects the head. |
+| A04 Propose changes | `{"id":"plan-1","revision":2,"changes":{"scope":"One section"},"reason":"Narrow the review"}` | Pending successor, `review` and `changed` fields. The approved original remains effective until a controlling decision on its successor. |
+| A05 Simulate a run | `{"id":"plan-1","revision":2,"windowStart":1800000000,"windowEnd":1800000080,"amount":30,"expiresAt":1800000060,"pretendAt":1800000001}` | `eligible`, a prospective reservation or blocked reason, and `expectedShortfall` when known. Uses the same budget rules as a real reservation and makes zero writes. |
+| A06 Pause | `{"id":"plan-1","revision":2,"reason":"Check a rights report","until":1800000070}` | Pause record with revision, and stopped jobs with retained checkpoints. `until` is a reconsideration time. The pause requires explicit resumption. |
+| A07 Resume | `{"id":"plan-1","revision":2,"pauseRevision":1,"reason":"Review resolved"}` | Resumed pause and the state `explicit-window-required`. Outstanding usage blocks resumption. The actor who set a human pause or the founder can reverse it. A founder pause requires the founder. |
+| A08 Queue a run | `{"planId":"plan-1","revision":2,"windowStart":1800000000,"windowEnd":1800000080,"amount":30,"expiresAt":1800000060}` | `job` and `reservation`, created together. An identical slot binding returns its persisted receipt. An equivalent A17 reservation can be attached once. |
+| A09 List runs | `{"planId":"plan-1","status":"queued","since":"1800000000","limit":"10"}` | Page of acquisition jobs, with plan, attempts, checkpoint, and outcome. Optional `worker` selects the recorded worker, and `before` is exclusive. |
+
+`recurrence` accepts `once`, `daily`, and `weekly`. Occurrences use the local
+date or ISO week at `windowStart` for repeating plans. A one-off plan has one
+programme-wide occurrence. A run window fits within the deadline, lasts at most
+24 hours and contains the acceptance time. The controller supplies an explicit
+window for A08. T01 and T02 manage ranked targets.
+
+
+## Findings and review
+
+| Action | Example input | Result |
+| --- | --- | --- |
+| A10 Report findings | `{"origin":"Incidental catalogue review","edition":"edition-1","accessBasis":"ev-1","claims":[{"id":"claim-1","text":"Example finding","evidence":["ev-1"]}],"gaps":["Missing page"]}` | Pending `result` and `review`. For scheduled work replace `origin` with `jobId`, `jobRevision`, `hostId` and `attemptId` for the assigned running attempt. A scheduled report also returns the completed job. |
+| A11 Inspect a result | `{"id":"result-1"}` | Result, decision ID and linked proposal IDs. Details are withheld when a recorded evidence revision or permission is no longer current. |
+| A12 Inspect impact | `{"id":"result-1","revision":2}` | Known evidence lineage per claim, distinct linked origin groups, unavailable evidence and affected draft proposals. Check independent origins separately. Exposure reflects the current publication state. |
+| A13 Propose findings | `{"id":"result-1","revision":2,"claimIds":["claim-1"]}` | Draft receipts and already linked duplicates. The current result must be approved and its evidence revisions and citation rights must still be valid. Selection uses exact finding IDs. |
+
+A10 requires a finding or an explicit gap. Findings bind authenticated
+citation-eligible evidence and the exact revisions consulted. This is intake
+for review. Review and draft creation use the project modules.
+
+## Staging registered imports
+
+| Action | Example input | Result |
+| --- | --- | --- |
+| A14 Stage an import | `{"packageId":"package-1","packageRevision":1,"digest":"0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef","mapping":{"key":"ref","text":"statement","edition":"edition"},"rights":"ev-1","source":"ev-1","offset":0,"pageSize":25}` | Staging `job`, checkpoint `nextOffset`, counts and replay indicator. Use the actual registered digest and pass the returned offset for the next page. |
+| A15 Inspect staging | `{"id":"import-1","limit":"20"}` | Job plus page of staged, duplicate or quarantined entries. Eligible entries have pending acquisition results. Quarantined entries include reasons. |
+
+Trusted registration writes a scoped `importPackage` with status `registered`,
+`entries` (up to 10,000 JSON entries), `digest` (SHA-256 over the canonical
+entry array), `source` (authenticated edition evidence eligible for citation)
+and `rights` (authenticated evidence eligible for retention and citation).
+A14 checks the exact package revision and binds the mapping and rights before
+staging. Item keys are stable within the stage and repeated keys link to the
+first staged result. Each page is an independent transaction. The first page
+starts at offset zero. A page may contain up to 100 entries. Inputs are
+trusted registered records and their IDs. The operation has no filesystem or
+network import path.
+
+## Capacity and jobs
+
+| Action | Example input | Result |
+| --- | --- | --- |
+| A16 Inspect capacity | `{"provider":"local-provider","window":"short-1"}` | Provider, unit, aggregate availability, missing or stale observation flag, unresolved usage flag and active window details. The optional selector filters window details only. |
+| A17 Reserve capacity | `{"planId":"plan-1","revision":2,"windowStart":1800000000,"windowEnd":1800000080,"amount":30,"expiresAt":1800000060}` | Stable `reservation` bound to programme occurrence and attempt. Every configured active window is charged once. `provider` defaults to the approved plan provider. |
+| A18 Reconcile usage | `{"id":"acquisition-1","revision":1,"attemptId":"attempt-1","actual":24,"reason":"Meter receipt"}` | Updated reservation, overrun and capacity. Supply `actual:null` for unknown usage of an attached stopped or completed attempt. Supply zero to cancel an unattached reservation. Repeating confirmed usage returns the existing settlement. |
+
+The operator supplies through A25 a trusted `capacity` record keyed by provider, with `unit`,
+authorized `domains`, `required` window classes and `windows`. A window has a
+stable per-period `id`, `class`, `startsAt`, `endsAt`, `observedAt`,
+`refreshAt`, `remaining` (integer or null), `protected` and optional
+`nextRenewal`. Keep active IDs stable across observations. Supply a
+conservative remaining allowance before the local ledger debits in that
+window. The module subtracts local confirmed debits, reservations, uncertain
+usage and protected reserve. Reconcile incoming meter observations
+to this convention before updating snapshots. A percentage alone leaves the
+integer amount unknown. The ledger is shared across the provider's authorized
+domains. Unknown required windows and unresolved usage block new commitments.
+Expiry does not clear an unresolved debit.
+
+O14 and O15 read `job` records. O16 must preserve attempts, the checkpoint and
+the reservation when marking a job stopped. An authorized human or meter
+service confirms actual use through A18. The trusted local worker accepts an
+acquisition attempt through `claim_acquisition_attempt(ctx, data)`, with a
+service A08 grant and `id`, `revision` and `attemptId`. Claiming the attempt
+rechecks the plan, pause, window, worker ceiling and capacity, and binds A10
+to the assigned worker. O17 uses `retry_acquisition(ctx, data)`, with the
+job `id`, `revision`, previous `attemptId`, `expiresAt` and `reason`.
+The original slot, plan revision and checkpoint apply. The previous debit
+must be settled. A stopped job requires the founder or a trusted
+`retryAllowed` flag derived from the stop's authority. See the worker manual for
+execution and recovery.
+
+A stale revision, blocked authority, exhausted budget or unavailable capacity refuses the mutation.

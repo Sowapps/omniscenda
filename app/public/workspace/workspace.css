@@ -1,0 +1,52 @@
+:root {
+  color-scheme: dark;
+  --bg: #111518; --panel: #191f23; --ink: #e8eded; --muted: #a4b1b8;
+  --line: #334047; --accent: #8dcec5; --danger: #ffa299;
+  font: 16px/1.55 system-ui, sans-serif;
+}
+:root[data-theme=light] {
+  color-scheme: light;
+  --bg: #f7f8f6; --panel: #fff; --ink: #14282f; --muted: #54636b;
+  --line: #d3dedf; --accent: #12645c; --danger: #ab3835;
+}
+* { box-sizing: border-box }
+body { margin: 0; color: var(--ink); background: var(--bg) }
+[hidden] { display: none !important }
+input,button,textarea,select { font: inherit; color: inherit; background: var(--panel); border: 1px solid var(--line); border-radius: .45rem; padding: .5rem .85rem; max-width: 100% }
+button { cursor: pointer }
+button:disabled { opacity: .5; cursor: default }
+button:hover { border-color: var(--accent) }
+button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px }
+a { color: var(--accent) }
+#mast, #statusbar, #mast strong, #mast div, #mast nav, #login div { display: flex; align-items: center; gap: .55rem }
+#mast, #statusbar { justify-content: space-between; flex-wrap: wrap }
+#mast { border-bottom: 1px solid var(--line); padding: 1rem 3.5vw; gap: 1rem }
+#mast strong { font-size: 1.08rem; letter-spacing: -.025em }
+#mast svg, .eyebrow { color: var(--accent) }
+#mast button, #refresh { font-size: .9rem; border-color: transparent; background: transparent; padding: .42rem .65rem }
+#mast button:hover, #refresh:hover { color: var(--accent) }
+#mast [aria-pressed=true] { border-color: var(--line); background: var(--panel); color: var(--accent) }
+main { width: 93%; margin: 0 auto 5rem }
+#statusbar { padding: .55rem 0; color: var(--muted); font-size: .9rem }
+.workspace-updates span:not(:empty), .admin-dispatch { display: block; color: var(--muted); font-size: .9rem; overflow-wrap: anywhere }
+.workspace-updates span:not(:empty) { margin: .25rem 0 .5rem }
+.workspace-updates button { margin: 0 0 .75rem; font-size: .9rem }
+.workspace-readiness { color: var(--muted); font-size: .9rem }
+#notice:not(:empty) { border-left: 3px solid var(--accent); background: var(--panel); padding: .75rem 1rem; margin-bottom: 1rem; overflow-wrap: anywhere }
+#login { margin: clamp(4rem,16vh,14rem) auto; max-width: 32rem }
+#login h1 { font-size: clamp(2rem,4vw,3rem); margin: .25rem 0; letter-spacing: -.04em; line-height: 1.1 }
+#login p:not(.eyebrow), #login small, #history p { color: var(--muted) }
+.eyebrow { font-weight: 600; font-size: .84rem; letter-spacing: .12em; text-transform: uppercase }
+#login label { display: block; margin-top: 2rem }
+#login div { margin: .5rem 0 }
+#key { min-width: 0; flex: 1 }
+#connect { background: var(--accent); color: var(--bg); font-weight: 650 }
+#history ol { list-style: none; padding: 0 }
+#history li { border-top: 1px solid var(--line); padding: 1rem 0; overflow-wrap: anywhere }
+#history p { margin: .3rem 0 0 }
+@media (max-width: 850px) {
+  #mast nav { order: 3; width: 100%; flex-wrap: wrap }
+  #mast button { padding: .4rem; font-size: .85rem }
+  #mast strong { font-size: 1rem }
+  #mast { gap: .5rem }
+}

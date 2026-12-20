@@ -1,0 +1,222 @@
+"""Offline developer tests. Run with python3 -B app/tests/v1-requests.py."""
+
+from concurrent.futures import ThreadPoolExecutor
+from contextlib import closing
+import json
+from pathlib import Path
+import sqlite3
+import sys
+import tempfile
+from threading import Barrier
+import unittest
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "bin"))
+from requests_store import Conflict, InvalidInput, NotFound, RequestStore
+
+
+def dimensions(identity="subject:1", **changes):
+    return {
+        "identity": identity, "predicate": "foundedIn", "qualifiers": {"place": "city:2"},
+        "language": "en", "period": None, "intendedUse": "reading", "accessScope": "public",
+        **changes,
+    }
+
+
+def assessment(*parts):
+    return {"reason": "Coverage reviewed", "guideRevision": "guide-7", "parts": list(parts)}
+
+
+def gap(target=None):
+    return {"id": "missing", "disposition": "gap", "target": dimensions() if target is None else target}
+
+
+def answer():
+    return {
+        "id": "known", "disposition": "answered",
+        "answer": {"revision": "article-r4", "reference": "record:1#passage", "evidence": "permitted passage"},
+    }
+
+
+def last_assessment(receipt):
+    return next(event["assessment"] for event in reversed(receipt["history"]) if "assessment" in event)
+
+
+class RequestStoreTests(unittest.TestCase):
+    def setUp(self):
+        work = Path("local")
+        work.mkdir(exist_ok=True)
+        temporary = tempfile.TemporaryDirectory(prefix="v1-requests-", dir=work)
+        self.addCleanup(temporary.cleanup)
+        self.home = Path(temporary.name)
+        self.store = RequestStore(self.home)
+
+    def test_partial_coverage_sharing_withdrawal_and_archive(self):
+        alice = {"text": "Private translation Alice", "locale": "en", "context": {"hint": "secret A"}}
+        bob = {"text": "Private wording Bob", "intendedUse": "reading"}
+        self.assertEqual(self.store.create("alice", "same-id", alice)["state"], "proposed")
+        self.store.create("bob", "same-id", bob)
+        allowed = lambda actor, _: actor == "alice"
+        alice_receipt = self.store.qualify(
+            "reviewer", "alice", "same-id", 1, "coverage-a", assessment(answer(), gap()),
+            answer_access=allowed,
+        )
+        self.assertEqual(alice_receipt["state"], "partially-satisfied")
+        self.assertEqual(last_assessment(alice_receipt)["parts"][0]["answer"]["revision"], "article-r4")
+        bob_receipt = self.store.qualify("reviewer", "bob", "same-id", 1, "coverage-b", assessment(gap()))
+        target = last_assessment(bob_receipt)["parts"][0]["targetId"]
+        self.assertEqual(last_assessment(alice_receipt)["parts"][1]["targetId"], target)
+        self.assertNotIn("Private translation Alice", json.dumps(bob_receipt))
+        self.assertNotIn("Private wording Bob", json.dumps(alice_receipt))
+        self.assertEqual(self.store.list_targets()["targets"], [self.store.show_target(target)])
+        self.assertEqual(set(self.store.show_target(target)), {"id", "active", "dimensions"})
+        with self.assertRaises(NotFound):
+            self.store.show("eve", "same-id")
+        self.assertEqual(self.store.list_requests("eve")["requests"], [])
+
+        withdrawn = self.store.revise("alice", "same-id", 1, "No longer needed", action="withdraw")
+        self.assertEqual(withdrawn["state"], "withdrawn")
+        self.assertEqual(withdrawn["revision"], 2)
+        self.assertEqual(self.store.show("bob", "same-id")["state"], "accepted")
+        self.assertTrue(self.store.show_target(target)["active"])
+        self.store.archive("alice", "same-id", 2, "Keep closed receipt in archive")
+        reopened = RequestStore(self.home)
+        self.assertEqual(reopened.list_requests("alice")["requests"], [])
+        self.assertEqual(reopened.list_requests("alice", archived=True)["requests"][0]["id"], "same-id")
+        saved = reopened.show("alice", "same-id")
+        part = last_assessment(saved)["parts"][0]
+        self.assertEqual(part["answerStatus"], "restricted")
+        self.assertNotIn("permitted passage", json.dumps(saved))
+        self.assertNotIn("article-r4", json.dumps(saved))
+        self.assertEqual(saved["revisions"][0]["payload"], alice)
+        self.assertEqual(saved["history"][-1]["event"], "archived")
+        saved = reopened.show("alice", "same-id", answer_access=lambda *_: "superseded")
+        self.assertEqual(last_assessment(saved)["parts"][0]["answer"]["revision"], "article-r4")
+        self.assertEqual(last_assessment(saved)["parts"][0]["answerStatus"], "superseded")
+        saved = reopened.show("alice", "same-id", answer_access=lambda *_: "withdrawn")
+        self.assertEqual(last_assessment(saved)["parts"][0]["answerStatus"], "withdrawn")
+        self.assertNotIn("record:1#passage", json.dumps(saved))
+        reopened.abandon("reviewer", "bob", "same-id", 1, "No practicable source")
+        self.assertFalse(reopened.show_target(target)["active"])
+
+    def test_existing_answer_and_revisions(self):
+        original = {"text": "Which organization?"}
+        self.store.create("owner", "r", original)
+        self.assertEqual(self.store.create("owner", "r", original)["revision"], 1)
+        with self.assertRaises(Conflict):
+            self.store.create("owner", "r", {"text": "Different submission"})
+        with self.assertRaises(NotFound):
+            self.store.revise("other", "r", 1, "Private", payload=original)
+        unclear = assessment({"id": "subject", "disposition": "clarification"})
+        receipt = self.store.qualify("reviewer", "owner", "r", 1, "ask", unclear)
+        self.assertEqual(receipt["state"], "needs-clarification")
+        receipt = self.store.revise("owner", "r", 1, "Specify identity",
+                                    payload={"text": "Which organization funded subject 1?"}, action="clarify")
+        self.assertEqual(receipt["revision"], 2)
+        with self.assertRaises(Conflict):
+            self.store.qualify("reviewer", "owner", "r", 1, "stale", assessment(answer()))
+        receipt = self.store.qualify("reviewer", "owner", "r", 2, "covers", assessment(answer()))
+        self.assertEqual(receipt["state"], "satisfied")
+        self.assertEqual(self.store.list_targets()["targets"], [])
+        replay = self.store.qualify("reviewer", "owner", "r", 2, "covers", assessment(answer()))
+        self.assertEqual(receipt, replay)
+        with self.assertRaises(Conflict):
+            self.store.qualify("reviewer", "owner", "r", 2, "stale-coverage", assessment(gap()))
+        amended = self.store.qualify("reviewer", "owner", "r", 2, "recheck", assessment(gap()),
+                                     previous_assessment_id="covers")
+        self.assertEqual(amended["state"], "accepted")
+        self.assertEqual(amended["history"][-2]["state"], "satisfied")
+        self.assertEqual(len(self.store.list_targets()["targets"]), 1)
+
+    def test_matching_dimensions_and_cursors(self):
+        for index, variant in enumerate((
+            dimensions(),
+            dimensions(accessScope="restricted"),
+            dimensions(language="fr"),
+            dimensions(intendedUse="research"),
+        )):
+            request_id = str(index)
+            self.store.create("actor", request_id, {"text": "Identical spelling"})
+            self.store.qualify("reviewer", "actor", request_id, 1, "check", assessment(gap(variant)))
+        page = self.store.list_requests("actor", state="accepted", limit=2)
+        self.assertEqual([row["id"] for row in page["requests"]], ["0", "1"])
+        tail = self.store.list_requests("actor", cursor=page["nextCursor"], limit=2)
+        self.assertEqual([row["id"] for row in tail["requests"]], ["2", "3"])
+        self.assertIsNone(tail["nextCursor"])
+        targets = self.store.list_targets(limit=2)
+        remaining = self.store.list_targets(cursor=targets["nextCursor"], limit=2)
+        self.assertEqual(len(targets["targets"] + remaining["targets"]), 4)
+        self.assertIsNone(remaining["nextCursor"])
+
+    def test_import_resume_and_atomic_failure(self):
+        first = {"key": "item-1", "target": dimensions()}
+        second = {"key": "item-2", "target": dimensions("subject:2")}
+        result = self.store.import_page("programme", "r1", None, "page-2", [first])
+        self.assertEqual(result, {"nextCursor": "page-2", "done": False, "added": 1, "skipped": 0})
+        resumed = RequestStore(self.home)
+        self.assertEqual(resumed.import_checkpoint("programme", "r1"), {"nextCursor": "page-2", "done": False})
+        self.assertEqual(resumed.import_page("programme", "r1", None, "page-2", [first]), result)
+        conflict = {"key": "item-1", "target": dimensions("other")}
+        with self.assertRaises(Conflict):
+            resumed.import_page("programme", "r1", "page-2", None, [second, conflict])
+        self.assertEqual(len(resumed.list_targets(active=None)["targets"]), 1)
+        self.assertEqual(resumed.import_checkpoint("programme", "r1")["nextCursor"], "page-2")
+        final = resumed.import_page("programme", "r1", "page-2", None, [first, second])
+        self.assertEqual(final, {"nextCursor": None, "done": True, "added": 1, "skipped": 1})
+        self.assertEqual(resumed.import_page("programme", "r1", "page-2", None, [first, second]), final)
+        self.assertEqual(resumed.import_page("programme", "r1", None, "page-2", [first]), result)
+        with self.assertRaises(Conflict):
+            resumed.import_page("programme", "r1", None, "page-2", [second])
+        self.assertEqual(len(resumed.list_targets()["targets"]), 2)
+
+    def test_concurrent_initialization_target_binding_and_page_replay(self):
+        home = self.home / "concurrent"
+        start = Barrier(8)
+
+        def work(index):
+            start.wait(timeout=10)
+            store = RequestStore(home)
+            actor = f"actor-{index}"
+            store.create(actor, "r", {"text": f"Private need {index}"})
+            receipt = store.qualify("reviewer", actor, "r", 1, "assessment", assessment(gap()))
+            imported = store.import_page("programme", "r1", None, None,
+                                         [{"key": "same-item", "target": dimensions()}])
+            return last_assessment(receipt)["parts"][0]["targetId"], imported
+
+        with ThreadPoolExecutor(max_workers=8) as pool:
+            outcomes = list(pool.map(work, range(8)))
+        self.assertTrue(all(result == outcomes[0] for result in outcomes))
+        store = RequestStore(home)
+        self.assertEqual(len(store.list_targets()["targets"]), 1)
+        for index in range(8):
+            self.assertEqual(store.show(f"actor-{index}", "r")["state"], "accepted")
+
+    def test_private_modes_and_reversible_storage_activation(self):
+        location = self.store.path
+        self.assertEqual(location.parent.stat().st_mode & 0o777, 0o700)
+        self.assertEqual(location.stat().st_mode & 0o777, 0o600)
+        self.store.create("owner", "r", {"text": "Preserve this receipt"})
+        with closing(sqlite3.connect(location)) as db:
+            self.assertEqual(db.execute("PRAGMA user_version").fetchone()[0], 1)
+            self.assertEqual(db.execute("PRAGMA integrity_check").fetchone()[0], "ok")
+            self.assertEqual(db.execute("PRAGMA foreign_key_check").fetchall(), [])
+        backup = self.home / "requests-v1-suspended"
+        location.parent.rename(backup)
+        self.assertFalse(location.exists())
+        backup.rename(location.parent)
+        self.assertEqual(RequestStore(self.home).show("owner", "r")["payload"]["text"], "Preserve this receipt")
+
+    def test_invalid_payloads_and_unknown_database_schema(self):
+        for payload in ({"text": " "}, {"text": "valid", "context": []},
+                        {"text": "valid", "context": {1: "not a JSON key"}},
+                        {"text": "valid", "context": {"x": float("nan")}}):
+            with self.assertRaises(InvalidInput):
+                self.store.create("actor", "r", payload)
+        self.assertEqual(self.store.list_requests("actor")["requests"], [])
+        with closing(sqlite3.connect(self.store.path)) as db:
+            db.execute("PRAGMA user_version = 99")
+        with self.assertRaises(Conflict):
+            RequestStore(self.home)
+
+
+if __name__ == "__main__":
+    unittest.main(verbosity=2)

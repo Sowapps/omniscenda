@@ -1,0 +1,20 @@
+# First request catalogue
+
+These are original French research questions. They contain no acquired answers or copied articles. The catalogue covers 20 domains in 100 groups. Each group links ten subjects to a question. The item key identifies the request permanently, independently of spelling, rank or future article IDs.
+
+From the application directory, preview newline-delimited JSON without credentials or network access.
+
+```sh
+python3 -B bin/catalogue-requests.py --batch 1
+python3 -B bin/catalogue-requests.py --key water.potable.01
+```
+
+Omit both options to list all 1,000. Batch 1 contains 100 starting points, one per group. It favours public benefit, concepts that unlock neighbouring subjects, gaps around existing articles and reuse by human and machine readers. For example, drinking water helps interpret different sources of water. The Eiffel Tower connects construction, engineers and lifts. The web and AI groups support software users. The other nine batches rotate across the same groups. Their order is a proposal for review, independent of evidence strength and live allocation.
+
+Check existing coverage and aliases first. To try one case on an initialized instance, set `UK_PRIVATE_HOME` to its absolute path and point `KEY_FILE` at a private file with request creation rights. The following action writes one request. Reuse its token only for an identical retry by the same actor.
+
+```sh
+python3 -B bin/catalogue-requests.py --key water.potable.01 | php bin/console request:create --request-id catalogue-v1.water.potable.01 --key-file "$KEY_FILE"
+```
+
+Review the returned answers, gaps and candidate matches. Preserve uncertain or conflicting evidence. Validate ambiguous names and subject identity before sharing any research task. Import by target only after this step. No item authorizes execution or spending.

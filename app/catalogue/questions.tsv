@@ -1,0 +1,101 @@
+group	question_fr
+water.potable	Quelles conditions rendent cette eau propre à la consommation ?
+water.treatment	Quel est le principe du procédé et que ne retire-t-il pas de l’eau ?
+water.resources	Comment cette ressource se constitue-t-elle et se renouvelle-t-elle ?
+water.networks	Quel rôle joue cet équipement dans la gestion de l’eau ?
+water.cycle	Comment ce processus contribue-t-il au cycle de l’eau ?
+health.prevention	Quels bénéfices et limites la recherche documente-t-elle ?
+health.anatomy	Quelle est la fonction de cet organe humain ?
+health.terms	Comment définir et interpréter cet indicateur ?
+health.care	Quels problèmes cette discipline étudie-t-elle ?
+health.history	Quelles avancées et limites sont attestées dans son histoire ?
+food.nutrition	Quel rôle cet élément joue-t-il dans la nutrition humaine ?
+food.crops	Où et quand cette plante a-t-elle été domestiquée ?
+food.agronomy	Comment cette pratique affecte-t-elle les sols et les rendements ?
+food.soil	Quel rôle joue ce constituant dans un sol ?
+food.storage	Quel est le principe de cette méthode de conservation des aliments ?
+climate.systems	Quels mécanismes expliquent ce phénomène ?
+climate.observations	Comment cette grandeur est-elle mesurée et avec quelles incertitudes ?
+climate.risks	Quelles causes et conséquences sont documentées ?
+climate.energy	Comment cette source fournit-elle de l’énergie et avec quelles limites ?
+climate.policy	Quel est le périmètre de cet instrument et comment est-il suivi ?
+life.basics	Quelle fonction ce mécanisme remplit-il dans le vivant ?
+life.ecology	Comment fonctionne cet écosystème et quelles pressions subit-il ?
+life.animals	Que sait-on de sa répartition et de ses interactions écologiques ?
+life.extinction	Quelles preuves permettent de dater sa disparition et que reste-t-il d’incertain ?
+life.plants	Quelles adaptations distinguent cette espèce ?
+math.numbers	Quelle est la définition et à quels problèmes s’applique-t-elle ?
+math.geometry	Quelles propriétés définissent cet objet géométrique ?
+math.statistics	Quand cette mesure est-elle pertinente et quand induit-elle en erreur ?
+math.logic	Comment ce concept intervient-il dans un raisonnement ?
+math.calculus	Quelle définition et quel exemple éclairent ce concept ?
+physics.principles	Quel phénomène décrit cet énoncé et dans quelles limites ?
+physics.units	Comment cette unité est-elle définie et réalisée en pratique ?
+physics.optics	Quel mécanisme physique explique ce phénomène optique ?
+physics.materials	Comment sa structure détermine-t-elle ses propriétés ?
+physics.motion	Comment relier cette grandeur au mouvement ?
+space.solar	Comment connaît-on la structure de cet astre ?
+space.objects	Comment identifier cet objet astronomique par observation ?
+space.earth	Comment cette structure terrestre se forme-t-elle ?
+space.observation	Quelle information fournit cet instrument et avec quelle précision ?
+space.time	Comment ce repère temporel est-il défini ?
+history.turning	Quelles causes, étapes et conséquences à long terme les sources distinguent-elles ?
+history.dates	Quels faits marquants relier à cette date, avec quelle justification historique ?
+history.years	Quels événements de cette année méritent une entrée internationale et pourquoi ?
+history.civilizations	Comment délimiter son histoire sans confondre territoire, population et pouvoir ?
+history.primary	Quelles sont les origines et la portée du document ?
+places.cities	Comment sa géographie a-t-elle influencé son développement ?
+places.rivers	Quels territoires relie ce cours d’eau et quels usages en dépendent ?
+places.regions	Quels critères géographiques et historiques définissent cette région ?
+places.mapping	Comment cette notion intervient-elle dans la localisation ?
+places.countries	Quels territoires et institutions structurent cet État ?
+heritage.types	Quels critères définissent cette catégorie patrimoniale ?
+heritage.structures	Comment ce monument a-t-il été conçu, construit et transformé ?
+heritage.eiffel	Quel est le lien documenté avec la tour Eiffel et comment a-t-il évolué ?
+heritage.engineering	Quel principe permet à cet équipement de fonctionner ?
+heritage.mobility	Comment cette infrastructure a-t-elle transformé les déplacements ?
+society.rights	Comment ce droit est-il défini et quelles sont ses limites selon les textes ?
+society.civic	Quels mécanismes et contre-pouvoirs caractérisent cette institution ou pratique ?
+society.economy	Que mesure cet indicateur et quelles réalités laisse-t-il de côté ?
+society.access	Quels obstacles cette pratique ou ce dispositif permet-il de lever ?
+society.education	Quels objectifs et limites sont documentés pour cette approche éducative ?
+people.research	Quelles contributions peut-on attribuer à cette personne et à ses équipes ?
+people.society	Quelles actions et controverses sont documentées par des sources indépendantes ?
+people.writing	Quels thèmes et œuvres jalonnent son parcours littéraire ?
+people.arts	Comment son travail a-t-il évolué et quelles œuvres l’illustrent ?
+people.technology	Quels projets et collaborations éclairent son apport technique ?
+culture.music	Quels événements, collaborations et enregistrements structurent sa carrière ?
+culture.works	Quels crédits, dates et liens avec des enregistrements sont attestés ?
+culture.books	Dans quel contexte cette œuvre a-t-elle circulé et été traduite ?
+culture.language	Comment cette langue s’est-elle diffusée et quelles variétés distingue-t-on ?
+culture.writing	Comment ce système représente-t-il les sons ou le sens ?
+evidence.method	Quels critères permettent de juger sa valeur pour une affirmation précise ?
+evidence.institutions	Quelles données cette organisation produit-elle et comment les vérifier ?
+evidence.archives	Quelle est la couverture de ce catalogue et quelles conditions encadrent sa réutilisation ?
+evidence.media	Quels sont son modèle éditorial, sa gouvernance et ses mécanismes de correction ?
+evidence.quality	Comment repérer et documenter ce problème dans une chaîne de preuves ?
+computing.hardware	Quelle fonction ce composant assure-t-il et comment interagit-il avec les autres ?
+computing.systems	Quelles décisions de conception caractérisent ce système et son évolution ?
+computing.os	À quel problème de gestion des ressources répond ce mécanisme ?
+computing.formats	Comment ce format représente-t-il les données et où sont ses limites ?
+computing.networks	Quel rôle joue ce protocole ou équipement dans une communication ?
+software.languages	Quels choix et usages ont marqué son évolution ?
+software.practice	Quels problèmes cette pratique aide-t-elle à résoudre ?
+software.algorithms	Quel problème cette méthode résout-elle et à quel coût ?
+software.data	Quelles opérations cette structure facilite-t-elle ?
+software.tools	Quelle place cet outil occupe-t-il dans le cycle de développement ?
+web.protocols	Quel rôle joue cette technologie et quelles normes permettent son interopérabilité ?
+web.interfaces	Comment ce mécanisme organise-t-il les échanges entre applications ?
+web.browser	Quel effet ce mécanisme a-t-il sur une page et ses utilisateurs ?
+web.standards	Comment cet organisme élabore-t-il ou maintient-il ses normes et recommandations ?
+web.discovery	Comment cette méthode rend-elle un document repérable ou interprétable ?
+ai.foundations	Quelles tâches cette approche permet-elle de traiter et quelles sont ses limites ?
+ai.models	Quelle structure et quel mode d’apprentissage distinguent cette famille ?
+ai.inference	Comment cette technique intervient-elle dans la production d’une réponse ?
+ai.evaluation	Quels risques cette méthode repère-t-elle et que ne mesure-t-elle pas ?
+ai.uses	Quels usages vérifiables et quelles limites sont documentés ?
+knowledge.representation	Comment cette structure permet-elle de représenter et relier des connaissances ?
+knowledge.curation	Comment cette pratique préserve-t-elle le sens et l’historique des informations ?
+knowledge.exchange	Quel problème de partage ou de réutilisation cette approche résout-elle ?
+knowledge.rights	Comment cette notion affecte-t-elle la réutilisation selon le contexte ?
+knowledge.preservation	Comment ce dispositif favorise-t-il l’accès à long terme ?

@@ -1,0 +1,26 @@
+{
+  "data": {
+    "details": {
+      "effective_at": "2035-02-01T00:00:00Z",
+      "internal_note": "AUTHOR-DETAIL-ONLY",
+      "observed_at": "2035-02-01T00:00:00Z",
+      "recorded_at": "2035-02-01T00:00:00Z"
+    },
+    "evidence": [
+      {
+        "id": "sample",
+        "inputs": [
+          "HELD-LINE"
+        ],
+        "role": "support"
+      }
+    ],
+    "reported_answer": "WITHHOLD-UNSUPPORTED-ANSWER",
+    "scope": "OPT-SCOPE"
+  },
+  "id": "HELD-CLAIM",
+  "kind": "claim",
+  "label": "Mesure du prisme",
+  "language": "fr",
+  "links": []
+}

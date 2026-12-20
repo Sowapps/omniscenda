@@ -1,0 +1,14 @@
+{
+  "data": {
+    "edition": "BLUE-EDITION",
+    "line": 1,
+    "locator": "line 1",
+    "scope": "OPT-SCOPE",
+    "sha256": "08808712c4ac5afc025996a4a80f8edbcf2b08fc3a3c13845e9e51888d57fdd7"
+  },
+  "id": "BLUE-LINE",
+  "kind": "constituent",
+  "label": "Relevé",
+  "language": "fr",
+  "links": []
+}

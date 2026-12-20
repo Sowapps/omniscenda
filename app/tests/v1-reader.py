@@ -1,0 +1,269 @@
+"""Offline R01–R13 test through the V1 dispatcher and a disposable catalogue."""
+import copy
+import hashlib
+import html
+import json
+import os
+from pathlib import Path
+import shutil
+import re
+import sqlite3
+import subprocess
+import sys
+import tempfile
+from urllib.parse import urlsplit
+
+APP = Path(__file__).resolve().parents[1]
+RULE = {"read": True, "reference": True, "quote": False, "export": True, "revoked": False,
+        "attribution": "Synthetic test data"}
+SOURCE = {"id": "s1", "title": "Synthetic specification", "locator": "Section 1",
+          "url": "https://example.invalid/synthetic-specification", "edition": "1" * 64, "policy": RULE}
+
+
+def article(identifier, title, *, related=(), text="A synthetic article.", revision=1):
+    return {"id": identifier, "slug": identifier, "title": title, "kind": "subject", "type": "Objet",
+            "published": True, "allowed": True, "lang": "fr", "lead": "Notice synthétique.",
+            "leadRefs": ["s1"], "revision": revision, "sources": [SOURCE], "policy": RULE,
+            "sections": [{"id": "detail", "heading": "Description", "text": text, "refs": ["s1"]}],
+            "relations": list(related), "facts": [
+                {"label": "Mesure", "status": "documented", "value": 1.25, "reason": "", "refs": ["s1"]},
+                {"label": "Date inconnue", "status": "unknown", "value": None, "reason": "", "refs": []},
+            ]}
+
+
+def store(home, state):
+    payload = json.dumps(state, ensure_ascii=False, separators=(",", ":"))
+    envelope = {"version": 1, "payload": payload, "sha256": hashlib.sha256(("1\n" + payload).encode()).hexdigest()}
+    path = home / "data/state.json"
+    path.write_text(json.dumps(envelope), encoding="utf-8")
+    path.chmod(0o600)
+    return path.read_bytes()
+
+
+def invoke(home, op, data=None, *, status=200, path=None, cli=False, public=True, key=None):
+    message = {"home": str(home), "op": op, "public": public, "cli": cli, "key": key,
+               "body": json.dumps(data or {}), "path": path or {}}
+    raw = subprocess.run([sys.executable, "-IB", str(APP / "bin/v1_api.py")], input=json.dumps(message),
+                         capture_output=True, check=True, text=True, timeout=25)
+    code, body = raw.stdout.split("\n", 1)
+    assert int(code) == status, (op, code, body, raw.stderr)
+    return json.loads(body)
+
+
+def web_get(home, url, status=200):
+    target = urlsplit(url)._replace(fragment="").geturl()
+    result = subprocess.run(
+        ["php", "-r", r"""
+        require $argv[1] . '/vendor/autoload.php';
+        putenv('UK_READER_MODE=public');
+        putenv('UK_PAGE_MODE=pages');
+        putenv('UK_PRIVATE_LOOPBACK=127.0.0.1');
+        $request = Symfony\Component\HttpFoundation\Request::create(
+            'http://' . App\PrivateV1\Http::address() . $argv[3], 'GET', [], [], [],
+            ['REMOTE_ADDR'=>'127.0.0.1']);
+        $route = new ReflectionMethod(App\PrivateV1\Http::class, 'route');
+        $response = $route->invoke(null, $request, $argv[2]);
+        echo $response->getStatusCode(), "\n",
+            $response->isRedirect() ? $response->headers->get('location') : $response->getContent();
+        """, str(APP), str(home), target],
+        capture_output=True, check=True, text=True, timeout=25,
+    )
+    code, body = result.stdout.split("\n", 1)
+    assert int(code) == status, (url, code, body, result.stderr)
+    return body
+
+
+def wiki_journey(home):
+    results = invoke(home, "R01", {"q": "Mobile canadien", "lang": "fr-CA"})
+    hit = results["hits"][0]
+    assert hit["id"] == "selma" and not hit["pageOnly"] and hit["title"] == "Mobile canadien"
+    assert urlsplit(hit["url"]).query == "lang=fr-ca"
+    details = invoke(home, "R02", {"snapshot": results["snapshot"], "lang": "fr-CA"}, path={"id": "selma"})
+    assert details["article"]["title"] == hit["title"]
+    wiki = web_get(home, hit["url"])
+    assert "Mobile canadien" in wiki
+    assert "Mobile canadien" not in web_get(home, urlsplit(hit["url"]).path)
+    links = [html.unescape(url) for url in re.findall(r'href="([^"]+)"', wiki)]
+    technical = next(url for url in links if "/technical?" in url)
+    assert "Mobile canadien" in web_get(home, technical)
+    redirected = web_get(home, "/reader/?id=selma&lang=fr-CA", status=302)
+    assert redirected == hit["url"]
+    history = next(url for url in links if url.startswith("/fr/history/selma"))
+    assert 'datetime="2026-12-19T13:00:00+00:00">2026-12-19</time>' in web_get(home, history)
+    for language in ("fr", "en"):
+        assert "2026-12-19" in web_get(home, f"/{language}/history/selma?from=1&to=2")
+    download = next(url for url in links if "/export?" in url and "&node=" not in url)
+    package = json.loads(web_get(home, download))
+    assert package["lang"] == "fr-ca" and package["pages"][0]["title"] == "Mobile canadien"
+    web_get(home, urlsplit(hit["url"]).path + "?lang=en-gb", status=400)
+    web_get(home, hit["url"] + "&lang=fr", status=400)
+
+    restricted = invoke(home, "R01", {"id": "read-only"})["hits"][0]
+    readable = web_get(home, restricted["url"])
+    assert "Lecture sans export" in readable and "/export?" not in readable
+    web_get(home, "/api/reader/pages/read-only/export?lang=fr", status=404)
+
+    date_hit = next(hit for hit in invoke(home, "R01", {"q": "1889"})["hits"] if hit["id"] == "year-1889")
+    assert date_hit["pageOnly"]
+    exact = invoke(home, "R01", {"id": date_hit["id"]})["hits"]
+    assert len(exact) == 1 and exact[0]["url"] == date_hit["url"] and exact[0]["pageOnly"]
+    calendar = web_get(home, date_hit["url"])
+    assert "1889-03-31" in calendar and "Mobile Selma" in calendar
+    extract = next(html.unescape(url) for url in re.findall(r'href="([^"]+)"', calendar)
+                   if "/export?" in url and "&amp;node=calendar-day" in url)
+    assert json.loads(web_get(home, extract))["selection"]["scope"] == "node"
+    invoke(home, "R02", path={"id": date_hit["id"]}, status=404)
+    invoke(home, "R04", {"target": date_hit["id"]}, status=404)
+
+
+def main():
+    before = article("selma", "Mobile Selma", text="La version précédente possède quatre disques.")
+    selma = article("selma", "Mobile Selma", revision=2, text="Le modèle comporte cinq disques.")
+    selma["sources"] = [SOURCE, dict(SOURCE, id="older source", url="https://example.invalid/legacy")]
+    parent = article("mobiles", "Mobiles",
+                     related=[{"kind": "has_part", "target": "selma", "label": "Mobile Selma", "refs": ["s1"]},
+                              {"kind": "uses", "target": "internal", "label": "Internal only"}])
+    sparse = article("stub", "Une notice courte")
+    sparse["sections"] = []
+    sparse["facts"] = []
+    internal = article("internal", "Internal only", text="cinq disques")
+    internal["kind"] = "control"
+    read_only = article("read-only", "Lecture sans export")
+    read_only["policy"] = dict(RULE, export=False)
+    selma["facts"].append({"label": "Construction", "status": "documented", "value": "1889-03-31",
+                          "reason": "", "refs": ["s1"]})
+    selma["variants"] = {"title": [{"lang": "fr-CA", "text": "Mobile canadien", "revision": 2, "reviewed": True}]}
+    state = {"catalog": {row["id"]: row for row in (selma, parent, sparse, internal, read_only)},
+             "catalogVersions": {"selma": [before]}, "history": [
+                 {"op": "correct", "id": "selma", "revision": 2, "at": "2026-12-19T13:00:00+00:00",
+                  "reason": "Private review reason"},
+             ]}
+    with tempfile.TemporaryDirectory() as directory:
+        home = Path(directory)
+        (home / "data").mkdir(mode=0o700)
+        (home / "keys").mkdir(mode=0o700)
+        key = "a" * 64
+        key_path = home / "keys/founder.key"
+        key_path.write_text(key, encoding="ascii")
+        key_path.chmod(0o600)
+        initial = store(home, state)
+        wiki_journey(home)
+        result = invoke(home, "R01", {"text": "cinq disques", "limit": 1})
+        assert result["hits"][0]["id"] == "selma", result
+        assert result["total"] == 1, result
+        assert "cinq disques" in result["hits"][0]["context"], result
+        anchor = result["hits"][0]["anchor"]
+        assert anchor
+        assert "internal" not in json.dumps(result)
+        broad = invoke(home, "R01", {"text": "Description", "limit": 1})
+        assert broad["next"]
+        next_page = invoke(home, "R01", {"text": "Description", "limit": 1, "cursor": broad["next"]})
+        assert next_page["hits"][0]["id"] != broad["hits"][0]["id"]
+        assert invoke(home, "R01", {"q": ""})["total"] == 0
+        assert invoke(home, "R01", {"id": "selma"})["hits"][0]["id"] == "selma"
+
+        edition = invoke(home, "R06")["default"]
+        assert edition == result["snapshot"]
+        assert invoke(home, "R06", {"date": "2026-12-18"})["items"] == []
+        recorded = invoke(home, "R06", {"date": "2026-12-19"})["items"]
+        assert any(row["id"] == "selma" and row["revision"] == 2 for row in recorded[0]["revisions"])
+        invoke(home, "R06", {"domain": "other"}, status=404)
+        details = invoke(home, "R02", {"snapshot": edition, "maxDepth": "1"}, path={"id": "selma"})
+        assert details["article"]["revision"] == 2 and details["context"]["edges"]
+        assert details["article"]["facts"][1]["value"] is None
+        assert invoke(home, "R02", path={"id": "stub"})["stub"]
+        invoke(home, "R02", {"snapshot": "0" * 64}, status=409, path={"id": "selma"})
+        invoke(home, "R02", path={"id": "internal"}, status=404)
+        invoke(home, "R02", path={"id": "selma"}, public=False, status=401)
+        assert invoke(home, "R02", path={"id": "selma"}, public=False, key=key) == invoke(
+            home, "R02", path={"id": "selma"})
+        invoke(home, "R02", path={"id": "internal"}, public=False, key=key, status=404)
+        incoming = invoke(home, "R04", {"target": "selma", "direction": "in", "role": "has_part", "depth": 3})
+        assert [node["id"] for node in incoming["nodes"]] == ["selma", "mobiles"], incoming
+        assert incoming["edges"][0]["refs"] == ["s1"]
+        limited = invoke(home, "R04", {"target": "mobiles", "direction": "out", "bound": 1})
+        assert limited["limited"] and not limited["edges"]
+
+        citation = invoke(home, "R03", {"snapshot": edition}, path={"id": "selma:2:s1"})
+        assert citation["quotation"] is None and citation["locator"] == "Section 1"
+        alternate_id = details["article"]["sources"][1]["citationId"]
+        assert alternate_id.startswith("citation-")
+        assert invoke(home, "R03", path={"id": alternate_id})["article"] == "selma"
+        source_path = {key: citation["source"][key] for key in ("id", "edition")}
+        provenance = invoke(home, "R11", {"use": "quote"}, path=source_path)
+        assert not provenance["useAllowed"]
+        assert {row["id"] for row in provenance["references"]} == {"selma", "mobiles", "stub", "read-only"}
+        invoke(home, "R11", path=dict(source_path, edition="unknown"), status=404)
+
+        timeline = invoke(home, "R07", path={"id": "selma"})
+        assert [(row["revision"], row["at"]) for row in timeline["revisions"]] == [
+            (1, None), (2, "2026-12-19T13:00:00+00:00")]
+        assert "Private review reason" not in json.dumps(timeline)
+        dated = invoke(home, "R07", {"period": "2026-12-19/2026-12-20"}, path={"id": "selma"})
+        assert [row["revision"] for row in dated["revisions"]] == [2]
+        historical = invoke(home, "R08", path={"id": "selma", "revision": "1"})
+        assert "quatre disques" in historical["article"]["sections"][0]["text"]
+        changes = invoke(home, "R09", {"from": "1", "to": "2"}, path={"id": "selma"})
+        assert any("cinq disques" in change["after"] for change in changes["changes"])
+        impact = invoke(home, "R10", {"revision": "1", "depth": "2"}, path={"id": "selma"})
+        assert [record["id"] for record in impact["currentDependants"]] == ["mobiles"]
+
+        export = invoke(home, "R05", {"snapshot": edition, "targets": ["selma", "mobiles"]})
+        package_text = json.dumps(export["package"], ensure_ascii=False)
+        offline = invoke(home, "R12", {"package": package_text, "expectedDigest": export["package"]["sha256"]},
+                         cli=True)
+        assert offline["valid"] and len(offline["reports"]) == 2
+        tampered = export["package"] | {"edition": "tampered"}
+        invoke(home, "R12", {"package": json.dumps(tampered)}, cli=True, status=400)
+        missing_evidence = copy.deepcopy(export["package"]["packages"][0])
+        missing_evidence["pages"][0]["sources"] = []
+        rejected = invoke(home, "R12", {"package": json.dumps(missing_evidence)}, cli=True, status=400)
+        assert "missing source" in rejected["error"]
+        invoke(home, "R12", {"package": package_text, "expectedDigest": "0" * 64}, cli=True, status=400)
+        invoke(home, "R12", {"package": package_text}, status=403)
+        invoke(home, "R05", {"targets": ["read-only"]}, status=404)
+        full = invoke(home, "R05", {"scope": "edition", "lang": "fr-CA"})
+        full_package = full["package"]["packages"][0]
+        inventory = invoke(home, "R12", {"package": json.dumps(full_package)}, cli=True)["reports"][0]
+        assert inventory["lang"] == "fr-ca"
+        assert "internal" not in {page["id"] for page in inventory["pages"]}
+        assert "read-only" not in {page["id"] for page in inventory["pages"]}
+        extract = invoke(home, "R05", {"targets": ["selma"], "node": anchor})
+        extracted = invoke(home, "R12", {"package": json.dumps(extract["package"])}, cli=True)["reports"][0]
+        assert extracted["selection"]["scope"] == "node"
+        assert extracted["selection"]["node_path"][-1] == anchor
+        extract_notice = invoke(home, "R13", {"cursor": extract["cursor"]}, path={"id": extract["id"]})
+        assert extract_notice["notices"][0]["status"] == "current"
+        notice = invoke(home, "R13", {"cursor": export["cursor"]}, path={"id": export["id"]})
+        assert all(entry["status"] == "current" for entry in notice["notices"])
+        assert (home / "data/state.json").read_bytes() == initial
+        with sqlite3.connect(home / "application.sqlite") as db:
+            assert db.execute("SELECT COUNT(*) FROM records").fetchone()[0] == 0
+
+        state["catalog"]["selma"]["published"] = False
+        store(home, state)
+        invoke(home, "R01", {"text": "Description", "limit": 1, "cursor": broad["next"]}, status=409)
+        notice = invoke(home, "R13", {"cursor": export["cursor"]}, path={"id": export["id"]})
+        assert notice["notices"][0] == {"status": "unavailable", "advice": "stop-use-and-review"}
+        assert notice["notices"][1]["status"] == "edition-changed"
+        invoke(home, "R08", path={"id": "selma", "revision": "1"}, status=404)
+        invoke(home, "R03", path={"id": "selma:2:s1"}, status=404)
+        # R12 can reconstruct a received package with the entire content store absent.
+        shutil.rmtree(home / "data")
+        assert invoke(home, "R12", {"package": package_text}, cli=True)["valid"]
+        missing = home / "uninstalled"
+        verified = subprocess.run(["php", str(APP / "bin/console"), "export:verify"],
+                                  input=json.dumps({"package": full_package}), text=True,
+                                  env=dict(os.environ, UK_PRIVATE_HOME=str(missing)),
+                                  capture_output=True, check=True, timeout=15)
+        assert json.loads(verified.stdout)["valid"] and not missing.exists()
+        standalone = subprocess.run(
+            [sys.executable, "-B", str(APP / "bin/v1_reader.py"), "--verify"],
+            input=json.dumps({"package": full_package}), capture_output=True, check=True, text=True, timeout=15,
+        )
+        assert json.loads(standalone.stdout)["valid"]
+    print("R01–R13 passed with synthetic articles, revisions, rights and offline reuse.")
+
+
+if __name__ == "__main__":
+    main()

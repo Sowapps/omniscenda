@@ -1,0 +1,62 @@
+:root {
+  color-scheme:dark; --paper:#0f181f; --ink:#edf5f8; --dim:#acbfc8; --tint:#17252e;
+  --line:#364c58; --accent:#74d7da; --contrast:#09272e; --error:#ffb8a8;
+  --gap:clamp(1rem, 3.2vw, 3.75rem); font:100%/1.5 system-ui,sans-serif;
+  background:var(--paper); color:var(--ink);
+}
+:root.light {
+  color-scheme:light; --paper:#fff; --ink:#152736; --dim:#435865; --tint:#f3f7f9;
+  --line:#b8cbd0; --accent:#006873; --contrast:white; --error:#982e1a;
+}
+* {box-sizing:border-box; min-width:0}
+body {margin:auto; max-width:110rem; padding:0 var(--gap) 3rem; overflow-wrap:anywhere}
+header, #options, .actions, .row {display:flex; align-items:center; flex-wrap:wrap; gap:.75rem}
+header {justify-content:space-between; border-bottom:1px solid var(--line); padding:1rem 0}
+#brand {color:var(--ink); font-weight:800; letter-spacing:-.03em; text-decoration:none; font-size:1.15rem}
+#brand b {color:var(--accent); font-size:1.6rem; line-height:1; letter-spacing:-.08em; margin-right:.25rem}
+a,summary {color:var(--accent); text-underline-offset:.18em; cursor:pointer}
+.frame {display:grid; grid-template-columns:clamp(13rem,18vw,17rem) 1fr; gap:var(--gap); margin-top:var(--gap)}
+nav {display:flex; flex-direction:column; gap:.25rem; align-self:start}
+nav select {display:none}
+nav details {margin:0 0 .7rem}
+nav summary {padding:.4rem 0; font-weight:650; color:var(--ink)}
+nav a {display:block}
+#content > a + h2 {margin-top:1.2rem}
+nav a {color:var(--dim); text-decoration:none; padding:.42rem .85rem; border-inline-start:2px solid transparent}
+nav [aria-current],nav a:hover {color:var(--accent); background:var(--tint); border-color:currentColor}
+h1,h2,h3 {line-height:1.16; text-wrap:balance; margin:0 0 .75em; letter-spacing:-.025em}
+h1 {font-size:clamp(2rem,3.8vw,3.2rem)}
+h2 {font-size:1.35rem}
+section,article,.panel {padding-block:1.35rem; border-top:1px solid var(--line)}
+.grid {display:grid; grid-template-columns:repeat(auto-fit,minmax(min(22rem,100%),1fr)); gap:1.5rem}
+form {display:grid; gap:1rem; margin-bottom:1.5rem}
+label {display:grid; font-weight:600; gap:.35rem}
+label:has(> input[type=checkbox]) {display:flex; align-items:center; gap:.55rem; margin:.4rem 0}
+label > input[type=checkbox] {order:-1; width:1.15rem; height:1.15rem; flex:none}
+fieldset {min-inline-size:0; border:1px solid currentColor; margin:.5rem 0; padding:.75rem}
+input,select,textarea,button {border:1px solid var(--line); color:var(--ink); background:var(--tint);
+  border-radius:.3rem; font:inherit; font-weight:400; padding:.64rem .8rem; max-width:100%}
+textarea {min-height:6rem; resize:vertical}
+input:not([type=checkbox],[type=radio]),select,textarea {width:100%}
+button {cursor:pointer; justify-self:start; background:var(--accent); color:var(--contrast); font-weight:650}
+button.secondary {background:transparent; color:var(--accent)}
+button:hover {border-color:var(--ink)}
+button:disabled {opacity:.55; cursor:progress}
+:focus-visible {outline:2px solid var(--accent); outline-offset:3px}
+small,.muted,dt {color:var(--dim)}
+p {max-width:80ch; margin:.5em 0 1em}
+dd {margin:.3em 0 1em}
+.error {color:var(--error)}
+#status:empty {display:none}
+pre {overflow:auto; max-height:32rem; background:var(--tint); padding:1rem; white-space:pre-wrap; overflow-wrap:anywhere}
+table {border-collapse:collapse; width:100%; display:block; overflow-x:auto}
+th,td {padding:.65rem; border-bottom:1px solid var(--line); text-align:start; vertical-align:top}
+details {margin-block:1rem}
+@media(max-width:52rem){
+  .frame {display:block}
+  nav {margin:0 0 1.6rem}
+  nav select {display:block}
+  nav details {display:none}
+  header {gap:1rem}
+  #options {font-size:.92rem}
+}

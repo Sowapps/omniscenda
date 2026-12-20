@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Knowledge reader · Omniscenda</title>
+  <script>
+    (() => {
+      const root = document.documentElement;
+      root.dataset.theme = 'dark';
+      root.dataset.style = 'uk';
+      try {
+        const theme = localStorage.getItem('uk-reader-theme');
+        const style = localStorage.getItem('uk-reader-presentation');
+        if (['dark', 'light'].includes(theme)) root.dataset.theme = theme;
+        if (['uk', 'reading', 'compact'].includes(style)) root.dataset.style = style;
+      } catch {}
+    })();
+  </script>
+  <link rel="stylesheet" href="./reader.css?v=implementation-1">
+  <script src="./reader.js?v=implementation-1" defer></script>
+</head>
+<body data-snapshot="optics-2035">
+  <a class="skip" href="#knowledge">Skip to knowledge</a>
+  <div class="preview-note">DEVELOPMENT CORPUS <span>Optics demonstration · fictional knowledge and sources</span></div>
+  <header class="masthead">
+    <a class="brand" href="./" aria-label="Omniscenda home">
+      <span class="mark" aria-hidden="true">O<span class="mark-point"></span></span>
+      <span class="wordmark">Omniscenda</span>
+    </a>
+    <form id="search" role="search">
+      <label class="sr-only" for="query">Search knowledge</label>
+      <input id="query" name="text" type="search" placeholder="Search knowledge…" required maxlength="512">
+      <button type="submit">Search <span aria-hidden="true">↗</span></button>
+    </form>
+    <details id="appearance" class="appearance">
+      <summary><span>Appearance</span><span id="appearance-label">Dark · Standard</span></summary>
+      <div class="appearance-panel">
+        <p class="appearance-heading">Reader appearance</p>
+        <div class="setting-label" id="mode-label">Colour mode</div>
+        <div class="mode-options" role="group" aria-labelledby="mode-label">
+          <button id="dark-mode" type="button" aria-pressed="true">Dark</button>
+          <button id="light-mode" type="button" aria-pressed="false">Light</button>
+        </div>
+        <label class="setting-label" for="reader-style">Text presentation</label>
+        <select id="reader-style">
+          <option value="uk">Omniscenda</option>
+          <option value="reading">Reading — serif text</option>
+          <option value="compact">Compact — denser text</option>
+        </select>
+        <p class="appearance-help">Reading variations change presentation, while the knowledge and its sources stay the same.</p>
+        <p id="appearance-status" role="status" class="appearance-help" hidden></p>
+      </div>
+    </details>
+  </header>
+  <nav class="breadcrumb" aria-label="Breadcrumb"><a href="./">Knowledge</a><span aria-hidden="true">/</span><span id="corpus-label">Optics demonstration</span></nav>
+  <div class="layout">
+    <nav id="contents" class="contents" aria-label="Article contents" hidden>
+      <p class="eyebrow">On this page</p>
+      <a href="#overview">Overview</a>
+      <a href="#values">Values</a>
+      <a href="#sources">Sources</a>
+    </nav>
+    <main id="knowledge">
+      <header class="article-head">
+        <div class="record-type"><span class="small-square" aria-hidden="true"></span><span id="record-kind">Knowledge</span><span class="divider">/</span>Synthetic example</div>
+        <h1 id="title">Explore knowledge</h1>
+        <p id="lead" class="dek">Search the optics demonstration corpus. Its current version is already selected.</p>
+        <p id="status" role="status" aria-live="polite"></p>
+      </header>
+      <section id="search-results" aria-label="Search results" hidden></section>
+      <div id="view-switch" class="view-switch" role="group" aria-label="Knowledge view" hidden>
+        <button id="wiki-button" type="button" aria-pressed="true">Wiki</button>
+        <button id="technical-button" type="button" aria-pressed="false">Technical record</button>
+        <span class="view-note">One record · two views</span>
+      </div>
+      <article id="wiki-view" hidden aria-label="Knowledge wiki view">
+        <div class="prose">
+          <section id="overview"><div class="section-heading"><h2>Overview</h2></div><div id="overview-content"></div></section>
+          <section id="values"><div class="section-heading"><h2>Values</h2></div><div id="answer"></div></section>
+        </div>
+        <section id="sources" class="sources"><div class="section-heading"><h2>Sources</h2></div><div id="citations"></div></section>
+      </article>
+      <section id="technical-view" hidden aria-label="Technical record">
+        <h2>Technical record</h2>
+        <dl id="technical-fields" class="technical-fields"></dl>
+        <details class="raw"><summary>Inspect the source response</summary><pre id="raw-response"></pre></details>
+      </section>
+      <details class="direct-lookup">
+        <summary>Open a knowledge ID</summary>
+        <form id="lookup"><label for="target">Knowledge ID</label><input id="target" name="id" required maxlength="128" pattern="[A-Za-z0-9][A-Za-z0-9._:\-]*"><button type="submit">Open knowledge</button></form>
+      </details>
+      <footer class="article-footer"><span>Omniscenda</span><span>Optics demonstration</span></footer>
+    </main>
+    <aside id="context" class="margin" aria-label="Knowledge context" hidden>
+      <div class="margin-block"><p class="eyebrow">At a glance</p><p id="answerability" class="status-line"></p><dl id="summary-fields" class="summary-fields"></dl><p id="omissions" class="small"></p></div>
+      <div class="margin-block"><p class="eyebrow">Connected knowledge</p><div id="relations"></div></div>
+      <details class="version margin-block"><summary>Version & provenance</summary><dl id="provenance" class="provenance-fields"></dl></details>
+    </aside>
+  </div>
+</body>
+</html>

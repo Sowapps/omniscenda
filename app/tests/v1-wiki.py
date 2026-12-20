@@ -1,0 +1,216 @@
+"""Check the wiki's visitor rendering contract with in-memory projections."""
+
+from html.parser import HTMLParser
+import json
+from pathlib import Path
+import subprocess
+from urllib.parse import parse_qs, urlsplit
+
+APP = Path(__file__).resolve().parents[1]
+RENDER = """
+require $argv[1];
+require dirname($argv[1]) . '/PagePaths.php';
+$args = json_decode(stream_get_contents(STDIN), true, 512, JSON_THROW_ON_ERROR);
+echo App\\PrivateV1\\WikiHtml::render(...$args);
+"""
+
+QUERY = 'Écho & "mix"'
+PARENT_ANCHOR = "section-parent"
+ARTICLE_ANCHOR = "notes-écho"
+
+
+class Markup(HTMLParser):
+    def __init__(self, source):
+        super().__init__(convert_charrefs=True)
+        self.elements = []
+        self.feed(source)
+
+    def handle_starttag(self, tag, attrs):
+        self.elements.append((tag, dict(attrs)))
+
+    def tags(self, tag, **attrs):
+        return [
+            actual for name, actual in self.elements
+            if name == tag and all(key in actual and actual[key] == value for key, value in attrs.items())
+        ]
+
+    def links(self):
+        return [attrs["href"] for attrs in self.tags("a") if "href" in attrs]
+
+
+def render(page, urls, lang, query="", hits=None, **options):
+    args = [page, urls, lang, query, hits or [], options]
+    result = subprocess.run(
+        ["php", "-d", "display_errors=stderr", "-r", RENDER, str(APP / "src/PrivateV1/WikiHtml.php")],
+        input=json.dumps(args), capture_output=True, check=True, text=True, encoding="utf-8",
+    )
+    assert not result.stderr, result.stderr
+    return result.stdout
+
+
+def urls_for(lang):
+    return {
+        "child": f"/{lang}/wiki/" + ("echo-mixage" if lang == "fr" else "echo-mix"),
+        "other": f"/{lang}/wiki/echo-album",
+        "parent": f"/{lang}/wiki/" + ("ensemble" if lang == "fr" else "collection"),
+        "third": f"/{lang}/wiki/third",
+        "fourth": f"/{lang}/wiki/fourth",
+        "group-echo": f"/{lang}/wiki/echo",
+        "help": f"/{lang}/help/reading",
+        "external": "//example.invalid/wiki/article",
+    }
+
+
+EXAMPLES = [
+    {"id": target, "title": title, "lang": "en"}
+    for target, title in [
+        ("hidden", "Outside the projection"),
+        ("external", "Untrusted URL"),
+        ("group-echo", "Disambiguation page"),
+        ("help", "Reading guide"),
+        ("parent", "Collection"),
+        ("third", "Third article"),
+        ("parent", "Repeated example"),
+        ("fourth", "Fourth article"),
+        ("child", "Outside the three examples"),
+    ]
+]
+PARENTS = [
+    {"id": "parent", "title": "Collection", "anchor": PARENT_ANCHOR, "lang": "en"},
+    {"id": "hidden", "title": "Unlisted parent", "anchor": "internal"},
+]
+
+
+def article(lang):
+    technical = {
+        "id": "child", "slug": "echo-mix", "title": "Echo", "lang": "en",
+        "type": "Studio mix", "revision": 8, "sources": [], "facts": [], "relations": [],
+    }
+    return {
+        "title": "Echo", "lang": "en", "parents": PARENTS, "sources": [], "credits": [],
+        "technical": technical,
+        "body": [{"kind": "section", "key": ARTICLE_ANCHOR,
+                  "heading": "Notes" if lang == "en" else "Notes du mixage", "lang": lang}],
+    }
+
+
+def scenarios():
+    pages = {}
+    for lang, other, exact in [("en", "fr", "Exact title"), ("fr", "en", "Titre exact")]:
+        urls = urls_for(lang)
+        other_urls = urls_for(other)
+        root = f"/{lang}/wiki/"
+        other_root = f"/{other}/wiki/"
+        hits = [
+            {"id": "child", "title": "Echo", "lang": "en", "type": "Studio mix", "type_lang": "en",
+             "reason": exact, "anchor": ARTICLE_ANCHOR},
+            {"id": "other", "title": "Echo", "lang": "en", "type": "Album",
+             "reason": exact, "context": "Original release", "context_lang": "en"},
+        ]
+        pages[f"{lang}_home"] = render(None, urls, lang, home=EXAMPLES, alternate=other_root)
+        pages[f"{lang}_search"] = render(
+            None, urls, lang, QUERY, hits, home=EXAMPLES, alternate=other_root,
+            searchParents={"child": PARENTS}, next=root + "?q=Echo&cursor=test",
+        )
+        pages[f"{lang}_technical"] = render(
+            article(lang), urls, lang, QUERY, technical=True,
+            alternate=other_urls["child"] + "/technical", view=urls["child"],
+        )
+        pages[f"{lang}_wiki"] = render(
+            article(lang), urls, lang, QUERY, alternate=other_urls["child"], view=urls["child"] + "/technical",
+        )
+        chooser = {
+            "title": "Echo", "lang": "en", "parents": [], "sources": [], "credits": [],
+            "body": [{"kind": "list", "key": "meanings", "lang": lang, "heading": "Echo",
+                      "items": [dict(row, target=row["id"]) for row in hits]}],
+        }
+        pages[f"{lang}_chooser"] = render(
+            chooser, urls, lang, QUERY, chooser=True, alternate=other_urls["group-echo"],
+        )
+        parent = {
+            "title": "Collection", "lang": "en", "parents": [], "sources": [], "credits": [],
+            "body": [{"kind": "include_page", "key": PARENT_ANCHOR, "lang": lang,
+                      "heading": "Echo", "target": "child"}],
+        }
+        pages[f"{lang}_parent"] = render(parent, urls, lang, QUERY, alternate=other_urls["parent"])
+    return pages
+
+
+def has_destination(urls, path, *, query=None, fragment=""):
+    return any(
+        urlsplit(url).path == path and (query is None or parse_qs(urlsplit(url).query).get("q") == [query])
+        and urlsplit(url).fragment == fragment
+        for url in urls
+    )
+
+
+def main():
+    pages = scenarios()
+    for lang, other, nav, subarticle_link in [
+        ("en", "fr", "Back to the parent article", "Open the full subarticle"),
+        ("fr", "en", "Retour à l’article parent", "Ouvrir le sous-article complet"),
+    ]:
+        urls = urls_for(lang)
+        other_urls = urls_for(other)
+        root = f"/{lang}/wiki/"
+        for view in ("home", "search", "technical", "wiki", "chooser", "parent"):
+            markup = Markup(pages[f"{lang}_{view}"])
+            assert markup.tags("html", lang=lang)
+            assert markup.tags("a", href=f"/requests/?lang={lang}") == [
+                {"href": f"/requests/?lang={lang}", "class": "request-link"}
+            ]
+            assert len(markup.tags("form", role="search", action=root)) == 1
+            assert len(markup.tags("input", name="wiki-theme", type="radio")) == 2
+            assert markup.tags("input", name="wiki-theme", checked=None, value="dark")
+            assert markup.tags("span", lang=lang, **{"aria-current": "true"})
+            assert len(markup.tags("details", **{"data-wiki-preferences": None})) == 1
+            assert len(markup.tags("a", hreflang=other)) == 1
+
+        home = pages[f"{lang}_home"]
+        assert Markup(home).tags("main", **{"class": "frame atlas"})
+        home_links = Markup(home).links()
+        for target in ("parent", "third", "fourth"):
+            assert has_destination(home_links, urls[target])
+        for target in ("child", "group-echo", "help", "external"):
+            assert not has_destination(home_links, urls[target])
+        for omitted in ("Outside the projection", "Untrusted URL", "Repeated example"):
+            assert omitted not in home
+
+        search = pages[f"{lang}_search"]
+        search_markup = Markup(search)
+        assert not search_markup.tags("main", **{"class": "frame atlas"})
+        assert search_markup.tags("input", name="q", value=QUERY)
+        assert len(search_markup.tags("span", **{"class": "destination-path"})) == 2
+        assert has_destination(search_markup.links(), urls["child"], query=QUERY, fragment="notes-%C3%A9cho")
+        assert has_destination(search_markup.links(), urls["parent"], query=QUERY, fragment=PARENT_ANCHOR)
+        assert has_destination(search_markup.links(), f"/{other}/wiki/", query=QUERY)
+        assert "Unlisted parent" not in search and "Third article" not in search
+        assert search_markup.tags("a", rel="next")
+
+        technical = Markup(pages[f"{lang}_technical"])
+        assert technical.tags("section", **{"class": "technical"})
+        assert technical.tags("nav", **{"aria-label": nav})
+        assert technical.tags("h2", id=ARTICLE_ANCHOR, lang=lang)
+        assert has_destination(technical.links(), other_urls["child"] + "/technical", query=QUERY)
+        assert has_destination(technical.links(), urls["child"], query=QUERY)
+        assert has_destination(technical.links(), urls["parent"], query=QUERY, fragment=PARENT_ANCHOR)
+
+        chooser = Markup(pages[f"{lang}_chooser"])
+        assert len(chooser.tags("span", **{"class": "destination-path"})) == 2
+        assert has_destination(chooser.links(), urls["child"], query=QUERY)
+        assert has_destination(chooser.links(), urls["other"], query=QUERY)
+
+        parent = pages[f"{lang}_parent"]
+        assert subarticle_link in parent
+        assert has_destination(Markup(parent).links(), urls["child"], query=QUERY)
+
+    assert 'class="atlas-examples"' not in render(None, {}, "en", home=EXAMPLES)
+    assert not Markup(render(None, {}, "fr", error="Page indisponible.")).tags("main", **{"class": "frame atlas"})
+    assert 'hreflang=' not in render(article("en"), urls_for("en"), "en")
+    assert 'hreflang=' not in render(article("en"), urls_for("en"), "en", alternate="/fr/wiki/")
+    assert "No results found." in render(None, {}, "en", "missing")
+    print("Wiki rendering checks passed in French and English.")
+
+
+if __name__ == "__main__":
+    main()

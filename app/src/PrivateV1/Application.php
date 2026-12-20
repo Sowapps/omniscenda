@@ -1,0 +1,232 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\PrivateV1;
+
+use Symfony\Component\HttpFoundation\{Cookie, JsonResponse, Request, Response};
+
+final class Application
+{
+    private const COOKIE = 'uk_session';
+
+    public static function catalogue(string $home): array
+    {
+        if (!is_file($home . '/application.sqlite')) {
+            return [];
+        }
+        $app = dirname(__DIR__, 2);
+        $process = proc_open(['python3','-IB', $app . '/bin/v1_public.py', $home],
+            [['file','/dev/null','r'],['pipe','w'],['file','/dev/null','a']], $pipes, $app,
+            ['PATH'=>getenv('PATH') ?: '/usr/bin:/bin']);
+        if (!is_resource($process)) {
+            throw new \RuntimeException('Cannot load editorial decisions.');
+        }
+        $bytes = stream_get_contents($pipes[1]);
+        fclose($pipes[1]);
+        if (proc_close($process) !== 0) {
+            throw new \RuntimeException('Cannot load editorial decisions.');
+        }
+        return json_decode($bytes, true, 64, JSON_THROW_ON_ERROR);
+    }
+
+    public static function merge(array $state, array $applied): array
+    {
+        $state = ArticleOverlay::merge($state, $applied);
+        foreach ($applied['reservedPaths'] ?? [] as $lang=>$registry) {
+            foreach ($registry as $field=>$entries) {
+                $state['pageRegistry'][$lang][$field] = ($state['pageRegistry'][$lang][$field] ?? []) + $entries;
+            }
+        }
+        foreach (['catalog','catalogVersions'] as $name) {
+            if (array_intersect_key($state[$name] ?? [], $applied[$name] ?? [])) {
+                throw new \RuntimeException('Ambiguous article identity.');
+            }
+            $state[$name] = ($state[$name] ?? []) + ($applied[$name] ?? []);
+        }
+        $state['history'] = array_merge($state['history'] ?? [], $applied['history'] ?? []);
+        return $state;
+    }
+
+    public static function screen(string $path): ?Response
+    {
+        $root = dirname(__DIR__, 2);
+        $views = json_decode(file_get_contents("$root/config/views.json"), true, 16, JSON_THROW_ON_ERROR);
+        if ($path === '/office/views.json') {
+            return new JsonResponse(['views'=>$views, 'operations'=>self::operations(), 'public'=>self::readable()]);
+        }
+        $asset = null;
+        if (preg_match('~^/office/(office\.css|office\.js|[a-z]+\.js)$~D', $path, $match)
+            && in_array($match[1], array_merge(['office.css','office.js'],
+                array_map(fn($v)=>$v['group'].'.js', $views)), true)) {
+            $asset = $match[1];
+        } else {
+            foreach ($views as $view) {
+                $pattern = preg_replace('/\{\w+\}/', '[a-zA-Z0-9_.:-]{1,128}', $view['path']);
+                if (preg_match("~^$pattern$~D", $path)) {
+                    $asset = 'index.html';
+                    break;
+                }
+            }
+        }
+        if (!$asset || !is_file("$root/public/office/$asset")) {
+            return null;
+        }
+        $type = match (pathinfo($asset, PATHINFO_EXTENSION)) {
+            'css'=>'text/css', 'js'=>'text/javascript', 'html'=>'text/html',
+        };
+        return new Response(file_get_contents("$root/public/office/$asset"), 200, ['Content-Type'=>"$type; charset=utf-8"]);
+    }
+
+    public static function describe(array $paths): array
+    {
+        $json = ['application/json'=>['schema'=>['type'=>'object']]];
+        foreach (self::operations() as $id=>$row) {
+            if ($id === 'O21' || !$row['route']) {
+                continue;
+            }
+            [$method, $path] = explode(' ', $row['route']);
+            $actor = $row['access'] === 'actor';
+            $protected = $actor || !self::readable();
+            $action = ['operationId'=>$row['command'], 'summary'=>$row['input'], 'x-operation'=>$id,
+                'security'=>$protected ? [['bearer'=>[]],['personalSession'=>[]]] : [],
+                'responses'=>['200'=>['description'=>$row['output'], 'content'=>$json],
+                    '400'=>['description'=>'Invalid input'], '401'=>['description'=>'Sign in required'],
+                    '403'=>['description'=>'Operation outside grant'], '404'=>['description'=>'Unavailable'],
+                    '409'=>['description'=>'Conflicting request or revision'], '503'=>['description'=>'Unavailable service']]];
+            preg_match_all('/\{(\w+)\}/', $path, $matches);
+            foreach ($matches[1] as $name) {
+                $action['parameters'][] = ['name'=>$name,'in'=>'path','required'=>true,'schema'=>['type'=>'string']];
+            }
+            if ($method === 'POST') {
+                $action['requestBody'] = ['required'=>true,'content'=>$json,'description'=>$row['input']];
+                if ($actor) {
+                    $action['parameters'][] = ['name'=>'Idempotency-Key','in'=>'header','required'=>true,
+                        'schema'=>['type'=>'string','pattern'=>'^[a-zA-Z0-9][a-zA-Z0-9_.:-]{0,127}$']];
+                }
+            } else {
+                $action['parameters'][] = ['name'=>'filters','in'=>'query','style'=>'form','explode'=>true,
+                    'description'=>$row['input'],'schema'=>['type'=>'object','additionalProperties'=>['type'=>'string']]];
+            }
+            $paths[$path][strtolower($method)] = $action;
+        }
+        foreach (['/v1/session'=>'bearer','/v1/session/logout'=>'personalSession'] as $url=>$security) {
+            $paths[$url]['post'] = ['summary'=>$url === '/v1/session' ? 'Start personal session' : 'End personal session',
+                'security'=>[[$security=>[]]],'requestBody'=>['content'=>$json],
+                'responses'=>['200'=>['description'=>'Actor ID and HttpOnly cookie change','content'=>$json],
+                    '401'=>['description'=>'Sign in required'],'403'=>['description'=>'Personal account and same origin required']]];
+        }
+        return OperationSchema::enrich($paths, self::operations());
+    }
+
+    public static function operations(): array
+    {
+        $file = dirname(__DIR__, 2) . '/config/operations.json';
+        return json_decode(file_get_contents($file), true, 16, JSON_THROW_ON_ERROR)
+            + json_decode(file_get_contents(dirname($file) . '/extensions.json'), true, 16, JSON_THROW_ON_ERROR);
+    }
+
+    private static function readable(): bool
+    {
+        return in_array(getenv('UK_READER_MODE'), [false, 'public'], true);
+    }
+
+    /** Credentials and the exact JSON request travel only on the private input pipe. */
+    public static function call(string $home, string $op, string $body, array $metadata): Response
+    {
+        if (strlen($body) > self::bodyLimit($op)) {
+            return new JsonResponse(['error'=>'Request too large.'], 413);
+        }
+        $app = dirname(__DIR__, 2);
+        $input = json_encode(compact('home','op','body') + ['public'=>self::readable()] + $metadata,
+            JSON_THROW_ON_ERROR);
+        $process = proc_open(['python3', '-IB', "$app/bin/v1_api.py"],
+            [['pipe','r'], ['pipe','w'], ['file','/dev/null','a']], $pipes, $app,
+            ['PATH'=>getenv('PATH') ?: '/usr/bin:/bin', 'UK_PRIVATE_HOME'=>$home, 'UK_READER_MODE'=>getenv('UK_READER_MODE') ?: 'public']);
+        if (!is_resource($process)) {
+            throw new \RuntimeException('Application unavailable.');
+        }
+        try {
+            $offset = 0;
+            while ($offset < strlen($input)) {
+                $written = fwrite($pipes[0], substr($input, $offset));
+                if (!$written) {
+                    break;
+                }
+                $offset += $written;
+            }
+            fclose($pipes[0]);
+            $status = (int)fgets($pipes[1], 6);
+            $result = stream_get_contents($pipes[1]);
+            fclose($pipes[1]);
+        } finally {
+            $exit = proc_close($process);
+        }
+        if ($exit || !$result || !json_validate($result) || $status < 200 || $status > 599) {
+            throw new \RuntimeException('Application unavailable.');
+        }
+        $response = JsonResponse::fromJsonString($result, $status);
+        if ($status === 200 && in_array($op, ['login','logout'], true)) {
+            $value = json_decode($result, true, 16, JSON_THROW_ON_ERROR);
+            $response->headers->setCookie(Cookie::create(self::COOKIE, $value['session'] ?? null,
+                isset($value['session']) ? time()+3600 : 1, '/', null, false, true, false, Cookie::SAMESITE_STRICT));
+            unset($value['session']);
+            $response->setData($value);
+        }
+        return $response;
+    }
+
+    public static function bodyLimit(string $op): int
+    {
+        return $op === 'R12' ? 64 * 1024 * 1024 : Service::MAX_BYTES;
+    }
+
+    public static function route(Request $r, string $path, string $home): Response
+    {
+        $method = $r->getRealMethod();
+        $routes = self::operations() + [
+            'login'=>['route'=>'POST /v1/session'], 'logout'=>['route'=>'POST /v1/session/logout'],
+        ];
+        foreach ($routes as $op=>$entry) {
+            if (!$entry['route']) {
+                continue;
+            }
+            [$verb,$template] = explode(' ', $entry['route']);
+            if ($verb !== ($method === 'HEAD' ? 'GET' : $method)) {
+                continue;
+            }
+            $pattern = preg_replace('/\{(\w+)\}/', '(?<$1>[a-zA-Z0-9_.:-]{1,128})', $template);
+            if (!preg_match("~^$pattern$~D", $path, $matches)) {
+                continue;
+            }
+            $key = null;
+            if ($r->headers->has('authorization')) {
+                if (!preg_match('/^Bearer ([!-~]{1,256})$/D', $r->headers->get('authorization'), $auth)) {
+                    return new JsonResponse(['error'=>'Invalid credential.'], 401);
+                }
+                $key = $auth[1];
+            }
+            $session = $r->cookies->get(self::COOKIE);
+            $token = $r->headers->get('idempotency-key');
+            if ($verb === 'POST') {
+                if ($r->getContentTypeFormat() !== 'json' || $r->query->count()) {
+                    return new JsonResponse(['error'=>'Send a JSON body only.'], 400);
+                }
+                if (($session || $op === 'login') && !$r->headers->has('origin')) {
+                    return new JsonResponse(['error'=>'Origin required.'], 403);
+                }
+                $body = $r->getContent();
+            } else {
+                $params = $r->query->all();
+                if (array_filter($params, 'is_array') || count($params) !== count(array_filter(
+                    explode('&', (string)$r->server->get('QUERY_STRING')), 'strlen'))) {
+                    return new JsonResponse(['error'=>'Invalid parameters.'], 400);
+                }
+                $body = json_encode((object)$params, JSON_THROW_ON_ERROR);
+            }
+            $bindings = array_filter($matches, 'is_string', ARRAY_FILTER_USE_KEY);
+            return self::call($home, $op, $body, compact('key','session','token') + ['path'=>(object)$bindings])->prepare($r);
+        }
+        return new JsonResponse(['error'=>'Unknown operation.'], 404);
+    }
+}

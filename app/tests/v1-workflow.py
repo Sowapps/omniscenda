@@ -1,0 +1,145 @@
+"""Exercise the real handlers together with independently controlled identities."""
+import hashlib
+import json
+import os
+from pathlib import Path
+import secrets
+import subprocess
+import sys
+import tempfile
+import time
+
+APP = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(APP / "bin"))
+from v1_api import run
+from v1_core import Problem
+
+
+class Instance:
+    def __init__(self, home, *, install=False):
+        self.home = str(home)
+        if install:
+            from install import initialize, preflight
+            assert initialize(preflight(), home)
+        else:
+            subprocess.run(["php", "bin/private.php", "init"], cwd=APP,
+                           env=dict(os.environ, UK_PRIVATE_HOME=self.home), check=True, stdout=subprocess.DEVNULL)
+        self.root = (home / "keys" / "founder.key").read_text()
+
+    def call(self, key, op, **data):
+        return run(dict(home=self.home, public=True, key=key, op=op, token=secrets.token_hex(12),
+                        body=json.dumps(data, ensure_ascii=False)))
+
+    def account(self, name, actions, kind="human", controller=None):
+        key = secrets.token_hex(32)
+        params = dict(controller=controller) if controller else {}
+        actor = self.call(self.root, "O03", identityRef=name, kind=kind, **params,
+                          fingerprint=hashlib.sha256(key.encode()).hexdigest())
+        self.call(self.root, "O07", principal=actor["id"], actions=actions,
+                  ceiling=100, expires=int(time.time())+600)
+        return key
+
+    def evidence(self, author):
+        rights = dict.fromkeys(("cite","retain","display","translate","redistribute"), True)
+        receipt = self.call(author, "P10", source="Registre fictif", edition="Edition 1", origin="observation-1",
+                            digest=hashlib.sha256(b"test edition").hexdigest(), custody="retained", locator="folio 4",
+                            upstream=[], rights=rights)
+        evidence = receipt["evidenceId"]
+        self.call(self.root, "P14", id=evidence, restrictionId=receipt["verificationId"],
+                  rights=rights, revision=1, reason="Checked against the held edition", verification="check-1")
+        return evidence
+
+    def decide(self, reviewer, submitted, kind, key, claims):
+        review = self.call(reviewer, "D02", id=submitted["reviewId"], revision=1, duration=600)
+        refs = sorted(set(ref for row in claims for ref in row["evidence"]))
+        assessed = self.call(reviewer, "D04", id=review["id"], revision=review["revision"],
+                             assignmentId=review["assignment"]["id"], evidenceInspected=refs,
+                             findings=[dict(claimId=row["id"], verdict="supported", evidence=row["evidence"],
+                                            reason="Supported by retained edition") for row in claims],
+                             recommendation="approve", reason="Independent assessment")
+        preview = self.call(self.root, "D06", kind=kind, subjectId=key, revision=submitted["revision"],
+                            reviewId=review["id"], reviewRevision=assessed["revision"], outcome="approve")
+        decision = self.call(self.root, "D07", previewId=preview["id"], reason="Confirmed")
+        return self.call(self.root, "D13", id=decision["id"], decisionId=decision["id"], revision=submitted["revision"])
+
+
+def exercise():
+    os.umask(0o077)
+    with tempfile.TemporaryDirectory() as name:
+        app = Instance(Path(name).resolve()/"instance", install=True)
+        author = app.account("author", ["A10","A13","P03","P07","P08","P10","O18","O19"])
+        reviewer = app.account("reviewer", ["D01","D02","D03","D04","D05","P11"])
+        evidence = app.evidence(author)
+        claims = [dict(id="discovery", kind="attribution", text="Selon le registre, la coupole abrite un télescope.",
+                       evidence=[evidence])]
+        discovery = app.call(author, "A10", origin="Observatoire fictif", edition="Edition 1",
+                             accessBasis=evidence, claims=claims, gaps=[])
+        result = discovery["result"]
+        report = dict(reviewId=discovery["review"]["id"], revision=result["revision"])
+        acquired = app.decide(reviewer, report, "result", result["id"], claims)["subject"]
+        proposal = app.call(author, "A13", id=acquired["id"], revision=acquired["revision"],
+                            claimIds=["discovery"])
+        draft = proposal["proposals"][0]["receipt"]
+        assert draft["claims"][0]["kind"] == "attribution"
+        check = app.call(author, "P07", id=draft["id"], revision=draft["revision"])
+        assert check["eligible"], check
+        submitted = app.call(author, "P08", id=draft["id"], revision=draft["revision"], checkId=check["checkId"])
+        assert submitted["submitted"]
+        applied = app.decide(reviewer, submitted, "proposal", draft["id"], draft["claims"])
+        assert applied["subject"]["status"] == "approved"
+        assert all(effect["status"] == "completed" for effect in applied["effects"]), applied["effects"]
+        inbox = app.call(author, "O18")
+        notice = next(item for item in inbox["items"] if item.get("kind") == "proposal-outcome")
+        app.call(author, "O19", id=notice["id"], revision=notice["revision"])
+        assert not app.call(author, "O18", state="unread")["items"]
+        def catalogue():
+            return json.loads(subprocess.check_output(["php","bin/catalogue.php","fr","read"],
+                              cwd=APP, env=dict(os.environ, UK_PRIVATE_HOME=app.home)))["articles"]
+        articles = catalogue()
+        assert len(articles) == 1 and articles[0]["title"] == claims[0]["text"], articles
+        profile = dict(id="Registre fictif", edition="Edition 1", classification="identified",
+                       grants=[{"use": use} for use in ("read","reference","store")])
+        blocked = app.call(app.root, "S02", **profile, revision=0, reason="Review the use permission",
+                           restrictions=[{"use":"reference"}])
+        assert not catalogue()
+        app.call(app.root, "S02", **profile, revision=blocked["profile"]["revision"],
+                 reason="Confirmed permission", restrictions=[])
+        assert catalogue() == articles
+        def offline(command, **data):
+            return json.loads(subprocess.check_output(["php","bin/console",command],
+                              cwd=APP, env=dict(os.environ, UK_PRIVATE_HOME=app.home),
+                              input=json.dumps(data).encode(),timeout=12))
+        offline("repository:verify", action="verify")
+        archive = str(Path(name)/"archive.zip")
+        receipt = offline("backup:create", scope="instance", destination=archive)
+        assert offline("backup:verify", backup=archive, sha256=receipt["sha256"])["verified"]
+        preview_dir = Path(name)/"preview"
+        offline("backup:restore", backup=archive, sha256=receipt["sha256"], target=str(preview_dir),
+                restricted=True, authority="offline-exercise")
+        assert (preview_dir/"RECONCILIATION.json").is_file() and not (preview_dir/"keys").exists()
+        decision = applied["decision"]["id"]
+        robot = app.account("observer", ["D10","D11","D12","D06"], kind="agent", controller="founder")
+        app.call(robot, "D10", id=decision, reason="Conflicting source", requestedReview="Recheck the citation")
+        assert catalogue() == articles
+        opened = app.call(app.root, "D11", id=decision, revision=applied["subject"]["revision"],
+                          configurationRevision=0, scope="replacement", reason="Reconsider attribution")
+        case = opened["review"]
+        leased = app.call(reviewer, "D02", id=case["id"], revision=case["revision"], duration=600)
+        examined = app.call(reviewer, "D04", id=leased["id"], revision=leased["revision"],
+                            assignmentId=leased["assignment"]["id"], evidenceInspected=[evidence],
+                            findings=[dict(claimId="discovery", verdict="insufficient", evidence=[evidence],
+                                           reason="Insufficient provenance")],
+                            recommendation="hold", reason="Requires confirmation")
+        args = dict(kind="proposal", subjectId=draft["id"], revision=applied["subject"]["revision"],
+                    reviewId=case["id"], reviewRevision=examined["revision"], outcome="hold")
+        assert app.call(robot, "D06", **args)["status"] == "blocked"
+        preview = app.call(app.root, "D06", **args)
+        successor = app.call(app.root, "D12", id=decision, previewId=preview["id"], reason="Hold pending review")
+        assert catalogue() == articles
+        app.call(app.root, "D13", id=successor["id"], decisionId=successor["id"], revision=args["revision"])
+        assert not catalogue()
+        print("Discovery, review, publication, backup, isolation, challenge and human reversal passed.")
+
+
+if __name__ == "__main__":
+    exercise()

@@ -1,0 +1,1001 @@
+key	group	batch	subject_fr
+water.potable.01	water.potable	1	Eau potable
+water.potable.02	water.potable	2	Eau de pluie
+water.potable.03	water.potable	3	Eau de source
+water.potable.04	water.potable	4	Eau souterraine
+water.potable.05	water.potable	5	Eau de surface
+water.potable.06	water.potable	6	Eau de puits
+water.potable.07	water.potable	7	Eau de mer dessalée
+water.potable.08	water.potable	8	Eau minérale naturelle
+water.potable.09	water.potable	9	Eau de citerne
+water.potable.10	water.potable	10	Eau de fonte
+water.treatment.01	water.treatment	1	Filtration de l’eau
+water.treatment.02	water.treatment	2	Décantation
+water.treatment.03	water.treatment	3	Osmose inverse
+water.treatment.04	water.treatment	4	Chloration de l’eau
+water.treatment.05	water.treatment	5	Distillation
+water.treatment.06	water.treatment	6	Filtration sur charbon actif
+water.treatment.07	water.treatment	7	Désinfection par ultraviolet
+water.treatment.08	water.treatment	8	Coagulation-floculation
+water.treatment.09	water.treatment	9	Épuration par lagunage
+water.treatment.10	water.treatment	10	Microfiltration
+water.resources.01	water.resources	1	Nappe phréatique
+water.resources.02	water.resources	2	Glacier
+water.resources.03	water.resources	3	Aquifère captif
+water.resources.04	water.resources	4	Marais
+water.resources.05	water.resources	5	Lac glaciaire
+water.resources.06	water.resources	6	Lac de barrage
+water.resources.07	water.resources	7	Zone humide
+water.resources.08	water.resources	8	Tourbière
+water.resources.09	water.resources	9	Réservoir karstique
+water.resources.10	water.resources	10	Pergélisol
+water.networks.01	water.networks	1	Station d’épuration
+water.networks.02	water.networks	2	Château d’eau
+water.networks.03	water.networks	3	Aqueduc
+water.networks.04	water.networks	4	Réseau d’assainissement
+water.networks.05	water.networks	5	Puits artésien
+water.networks.06	water.networks	6	Canal d’irrigation
+water.networks.07	water.networks	7	Bassin de rétention
+water.networks.08	water.networks	8	Digue
+water.networks.09	water.networks	9	Écluse
+water.networks.10	water.networks	10	Pompe à eau
+water.cycle.01	water.cycle	1	Évaporation
+water.cycle.02	water.cycle	2	Précipitation atmosphérique
+water.cycle.03	water.cycle	3	Infiltration de l’eau
+water.cycle.04	water.cycle	4	Condensation
+water.cycle.05	water.cycle	5	Ruissellement
+water.cycle.06	water.cycle	6	Évapotranspiration
+water.cycle.07	water.cycle	7	Fonte nivale
+water.cycle.08	water.cycle	8	Recharge des aquifères
+water.cycle.09	water.cycle	9	Percolation
+water.cycle.10	water.cycle	10	Interception des pluies
+health.prevention.01	health.prevention	1	Vaccination
+health.prevention.02	health.prevention	2	Hygiène des mains
+health.prevention.03	health.prevention	3	Activité physique
+health.prevention.04	health.prevention	4	Sommeil
+health.prevention.05	health.prevention	5	Prévention du tabagisme
+health.prevention.06	health.prevention	6	Santé bucco-dentaire
+health.prevention.07	health.prevention	7	Protection solaire
+health.prevention.08	health.prevention	8	Dépistage
+health.prevention.09	health.prevention	9	Ventilation des bâtiments
+health.prevention.10	health.prevention	10	Sécurité alimentaire
+health.anatomy.01	health.anatomy	1	Cœur humain
+health.anatomy.02	health.anatomy	2	Poumon humain
+health.anatomy.03	health.anatomy	3	Foie humain
+health.anatomy.04	health.anatomy	4	Rein humain
+health.anatomy.05	health.anatomy	5	Peau humaine
+health.anatomy.06	health.anatomy	6	Cerveau humain
+health.anatomy.07	health.anatomy	7	Pancréas
+health.anatomy.08	health.anatomy	8	Intestin grêle
+health.anatomy.09	health.anatomy	9	Moelle épinière
+health.anatomy.10	health.anatomy	10	Rate
+health.terms.01	health.terms	1	Espérance de vie
+health.terms.02	health.terms	2	Incidence épidémiologique
+health.terms.03	health.terms	3	Prévalence
+health.terms.04	health.terms	4	Mortalité infantile
+health.terms.05	health.terms	5	Pression artérielle
+health.terms.06	health.terms	6	Température corporelle
+health.terms.07	health.terms	7	Fréquence cardiaque
+health.terms.08	health.terms	8	Glycémie
+health.terms.09	health.terms	9	Taux de létalité
+health.terms.10	health.terms	10	Année de vie en bonne santé
+health.care.01	health.care	1	Santé publique
+health.care.02	health.care	2	Épidémiologie
+health.care.03	health.care	3	Immunologie
+health.care.04	health.care	4	Pédiatrie
+health.care.05	health.care	5	Gériatrie
+health.care.06	health.care	6	Psychiatrie
+health.care.07	health.care	7	Médecine générale
+health.care.08	health.care	8	Ophtalmologie
+health.care.09	health.care	9	Ergothérapie
+health.care.10	health.care	10	Orthophonie
+health.history.01	health.history	1	Antibiotique
+health.history.02	health.history	2	Anesthésie
+health.history.03	health.history	3	Radiographie
+health.history.04	health.history	4	Pénicilline
+health.history.05	health.history	5	Insuline
+health.history.06	health.history	6	Antisepsie
+health.history.07	health.history	7	Échographie
+health.history.08	health.history	8	Prothèse auditive
+health.history.09	health.history	9	Lunettes de vue
+health.history.10	health.history	10	Imagerie par résonance magnétique
+food.nutrition.01	food.nutrition	1	Protéine alimentaire
+food.nutrition.02	food.nutrition	2	Fibre alimentaire
+food.nutrition.03	food.nutrition	3	Lipide
+food.nutrition.04	food.nutrition	4	Glucide
+food.nutrition.05	food.nutrition	5	Vitamine A
+food.nutrition.06	food.nutrition	6	Vitamine C
+food.nutrition.07	food.nutrition	7	Vitamine D
+food.nutrition.08	food.nutrition	8	Calcium alimentaire
+food.nutrition.09	food.nutrition	9	Fer alimentaire
+food.nutrition.10	food.nutrition	10	Iode alimentaire
+food.crops.01	food.crops	1	Riz cultivé
+food.crops.02	food.crops	2	Blé tendre
+food.crops.03	food.crops	3	Maïs
+food.crops.04	food.crops	4	Millet perlé
+food.crops.05	food.crops	5	Manioc
+food.crops.06	food.crops	6	Pomme de terre
+food.crops.07	food.crops	7	Sorgho commun
+food.crops.08	food.crops	8	Soja
+food.crops.09	food.crops	9	Pois chiche
+food.crops.10	food.crops	10	Patate douce
+food.agronomy.01	food.agronomy	1	Rotation des cultures
+food.agronomy.02	food.agronomy	2	Agroforesterie
+food.agronomy.03	food.agronomy	3	Irrigation au goutte-à-goutte
+food.agronomy.04	food.agronomy	4	Compostage
+food.agronomy.05	food.agronomy	5	Paillage
+food.agronomy.06	food.agronomy	6	Jachère
+food.agronomy.07	food.agronomy	7	Culture en terrasses
+food.agronomy.08	food.agronomy	8	Semis direct
+food.agronomy.09	food.agronomy	9	Polyculture
+food.agronomy.10	food.agronomy	10	Engrais vert
+food.soil.01	food.soil	1	Humus
+food.soil.02	food.soil	2	Argile
+food.soil.03	food.soil	3	Limon
+food.soil.04	food.soil	4	Sable
+food.soil.05	food.soil	5	Matière organique du sol
+food.soil.06	food.soil	6	Mycorhize
+food.soil.07	food.soil	7	Ver de terre
+food.soil.08	food.soil	8	Azote du sol
+food.soil.09	food.soil	9	Phosphore du sol
+food.soil.10	food.soil	10	Carbonate de calcium
+food.storage.01	food.storage	1	Pasteurisation
+food.storage.02	food.storage	2	Chaîne du froid
+food.storage.03	food.storage	3	Lyophilisation
+food.storage.04	food.storage	4	Séchage alimentaire
+food.storage.05	food.storage	5	Appertisation
+food.storage.06	food.storage	6	Salaison
+food.storage.07	food.storage	7	Congélation
+food.storage.08	food.storage	8	Fumage alimentaire
+food.storage.09	food.storage	9	Mise sous vide
+food.storage.10	food.storage	10	Conservation par le sucre
+climate.systems.01	climate.systems	1	Effet de serre
+climate.systems.02	climate.systems	2	Albédo
+climate.systems.03	climate.systems	3	Circulation thermohaline
+climate.systems.04	climate.systems	4	Mousson
+climate.systems.05	climate.systems	5	El Niño
+climate.systems.06	climate.systems	6	La Niña
+climate.systems.07	climate.systems	7	Brise marine
+climate.systems.08	climate.systems	8	Courant-jet
+climate.systems.09	climate.systems	9	Gulf Stream
+climate.systems.10	climate.systems	10	Oscillation nord-atlantique
+climate.observations.01	climate.observations	1	Température moyenne mondiale
+climate.observations.02	climate.observations	2	Niveau moyen des mers
+climate.observations.03	climate.observations	3	Concentration atmosphérique de CO₂
+climate.observations.04	climate.observations	4	Étendue de la banquise
+climate.observations.05	climate.observations	5	Bilan de masse glaciaire
+climate.observations.06	climate.observations	6	Humidité relative
+climate.observations.07	climate.observations	7	Pression atmosphérique
+climate.observations.08	climate.observations	8	Pluviométrie
+climate.observations.09	climate.observations	9	Rayonnement solaire
+climate.observations.10	climate.observations	10	Acidité des océans
+climate.risks.01	climate.risks	1	Canicule
+climate.risks.02	climate.risks	2	Sécheresse
+climate.risks.03	climate.risks	3	Inondation
+climate.risks.04	climate.risks	4	Cyclone tropical
+climate.risks.05	climate.risks	5	Incendie de forêt
+climate.risks.06	climate.risks	6	Submersion marine
+climate.risks.07	climate.risks	7	Désertification
+climate.risks.08	climate.risks	8	Érosion côtière
+climate.risks.09	climate.risks	9	Îlot de chaleur urbain
+climate.risks.10	climate.risks	10	Avalanche
+climate.energy.01	climate.energy	1	Énergie solaire photovoltaïque
+climate.energy.02	climate.energy	2	Énergie éolienne
+climate.energy.03	climate.energy	3	Hydroélectricité
+climate.energy.04	climate.energy	4	Géothermie
+climate.energy.05	climate.energy	5	Énergie marémotrice
+climate.energy.06	climate.energy	6	Énergie solaire thermique
+climate.energy.07	climate.energy	7	Biogaz
+climate.energy.08	climate.energy	8	Gaz naturel
+climate.energy.09	climate.energy	9	Charbon minéral
+climate.energy.10	climate.energy	10	Pétrole
+climate.policy.01	climate.policy	1	Accord de Paris sur le climat
+climate.policy.02	climate.policy	2	Protocole de Kyoto
+climate.policy.03	climate.policy	3	Protocole de Montréal
+climate.policy.04	climate.policy	4	Convention de Ramsar
+climate.policy.05	climate.policy	5	Convention sur la diversité biologique
+climate.policy.06	climate.policy	6	Convention de Bâle
+climate.policy.07	climate.policy	7	Convention de Stockholm sur les polluants organiques persistants
+climate.policy.08	climate.policy	8	Convention de Minamata
+climate.policy.09	climate.policy	9	Convention de Vienne pour la protection de la couche d’ozone
+climate.policy.10	climate.policy	10	Convention-cadre des Nations unies sur les changements climatiques
+life.basics.01	life.basics	1	Photosynthèse
+life.basics.02	life.basics	2	Respiration cellulaire
+life.basics.03	life.basics	3	Osmose
+life.basics.04	life.basics	4	Pollinisation
+life.basics.05	life.basics	5	Germination
+life.basics.06	life.basics	6	Métamorphose biologique
+life.basics.07	life.basics	7	Mue
+life.basics.08	life.basics	8	Hibernation
+life.basics.09	life.basics	9	Migration animale
+life.basics.10	life.basics	10	Dormance
+life.ecology.01	life.ecology	1	Récif corallien
+life.ecology.02	life.ecology	2	Mangrove
+life.ecology.03	life.ecology	3	Savane
+life.ecology.04	life.ecology	4	Forêt tropicale humide
+life.ecology.05	life.ecology	5	Taïga
+life.ecology.06	life.ecology	6	Toundra
+life.ecology.07	life.ecology	7	Prairie tempérée
+life.ecology.08	life.ecology	8	Estuaire
+life.ecology.09	life.ecology	9	Herbier marin
+life.ecology.10	life.ecology	10	Forêt méditerranéenne
+life.animals.01	life.animals	1	Abeille domestique
+life.animals.02	life.animals	2	Baleine bleue
+life.animals.03	life.animals	3	Éléphant de savane d’Afrique
+life.animals.04	life.animals	4	Tortue verte
+life.animals.05	life.animals	5	Panda géant
+life.animals.06	life.animals	6	Manchot empereur
+life.animals.07	life.animals	7	Axolotl
+life.animals.08	life.animals	8	Loup gris
+life.animals.09	life.animals	9	Castor d’Europe
+life.animals.10	life.animals	10	Poulpe commun
+life.extinction.01	life.extinction	1	Dodo
+life.extinction.02	life.extinction	2	Grand Pingouin
+life.extinction.03	life.extinction	3	Tigre de Tasmanie
+life.extinction.04	life.extinction	4	Mammouth laineux
+life.extinction.05	life.extinction	5	Aurochs
+life.extinction.06	life.extinction	6	Tourte voyageuse
+life.extinction.07	life.extinction	7	Rhytine de Steller
+life.extinction.08	life.extinction	8	Quagga
+life.extinction.09	life.extinction	9	Moa géant de l’île du Sud
+life.extinction.10	life.extinction	10	Rhinocéros laineux
+life.plants.01	life.plants	1	Baobab africain
+life.plants.02	life.plants	2	Séquoia géant
+life.plants.03	life.plants	3	Ginkgo biloba
+life.plants.04	life.plants	4	Chêne pédonculé
+life.plants.05	life.plants	5	Olivier européen
+life.plants.06	life.plants	6	Pin sylvestre
+life.plants.07	life.plants	7	Welwitschia mirabilis
+life.plants.08	life.plants	8	Dionée attrape-mouche
+life.plants.09	life.plants	9	Nénuphar blanc
+life.plants.10	life.plants	10	Cocotier
+math.numbers.01	math.numbers	1	Nombre réel
+math.numbers.02	math.numbers	2	Entier naturel
+math.numbers.03	math.numbers	3	Nombre rationnel
+math.numbers.04	math.numbers	4	Nombre irrationnel
+math.numbers.05	math.numbers	5	Nombre complexe
+math.numbers.06	math.numbers	6	Fraction
+math.numbers.07	math.numbers	7	Pourcentage
+math.numbers.08	math.numbers	8	Valeur absolue
+math.numbers.09	math.numbers	9	Notation scientifique
+math.numbers.10	math.numbers	10	Ordre de grandeur
+math.geometry.01	math.geometry	1	Triangle
+math.geometry.02	math.geometry	2	Cercle
+math.geometry.03	math.geometry	3	Carré géométrique
+math.geometry.04	math.geometry	4	Rectangle
+math.geometry.05	math.geometry	5	Parallélogramme
+math.geometry.06	math.geometry	6	Ellipse
+math.geometry.07	math.geometry	7	Sphère
+math.geometry.08	math.geometry	8	Cylindre
+math.geometry.09	math.geometry	9	Cône
+math.geometry.10	math.geometry	10	Tétraèdre
+math.statistics.01	math.statistics	1	Médiane statistique
+math.statistics.02	math.statistics	2	Moyenne arithmétique
+math.statistics.03	math.statistics	3	Écart type
+math.statistics.04	math.statistics	4	Variance
+math.statistics.05	math.statistics	5	Quartile
+math.statistics.06	math.statistics	6	Mode statistique
+math.statistics.07	math.statistics	7	Intervalle de confiance
+math.statistics.08	math.statistics	8	Coefficient de corrélation
+math.statistics.09	math.statistics	9	Écart interquartile
+math.statistics.10	math.statistics	10	Moyenne pondérée
+math.logic.01	math.logic	1	Démonstration mathématique
+math.logic.02	math.logic	2	Implication logique
+math.logic.03	math.logic	3	Contraposée
+math.logic.04	math.logic	4	Raisonnement par l’absurde
+math.logic.05	math.logic	5	Récurrence mathématique
+math.logic.06	math.logic	6	Quantificateur universel
+math.logic.07	math.logic	7	Quantificateur existentiel
+math.logic.08	math.logic	8	Équivalence logique
+math.logic.09	math.logic	9	Contre-exemple
+math.logic.10	math.logic	10	Axiome
+math.calculus.01	math.calculus	1	Fonction mathématique
+math.calculus.02	math.calculus	2	Limite mathématique
+math.calculus.03	math.calculus	3	Dérivée
+math.calculus.04	math.calculus	4	Intégrale
+math.calculus.05	math.calculus	5	Continuité mathématique
+math.calculus.06	math.calculus	6	Suite numérique
+math.calculus.07	math.calculus	7	Vecteur
+math.calculus.08	math.calculus	8	Matrice mathématique
+math.calculus.09	math.calculus	9	Équation différentielle
+math.calculus.10	math.calculus	10	Système de coordonnées
+physics.principles.01	physics.principles	1	Principe de Pascal
+physics.principles.02	physics.principles	2	Principe d’Archimède
+physics.principles.03	physics.principles	3	Principe d’inertie
+physics.principles.04	physics.principles	4	Loi de la gravitation universelle
+physics.principles.05	physics.principles	5	Loi d’Ohm
+physics.principles.06	physics.principles	6	Conservation de l’énergie
+physics.principles.07	physics.principles	7	Deuxième principe de la thermodynamique
+physics.principles.08	physics.principles	8	Loi de Hooke
+physics.principles.09	physics.principles	9	Loi de Coulomb
+physics.principles.10	physics.principles	10	Principe de superposition
+physics.units.01	physics.units	1	Mètre
+physics.units.02	physics.units	2	Seconde
+physics.units.03	physics.units	3	Kilogramme
+physics.units.04	physics.units	4	Ampère
+physics.units.05	physics.units	5	Kelvin
+physics.units.06	physics.units	6	Mole
+physics.units.07	physics.units	7	Candela
+physics.units.08	physics.units	8	Watt
+physics.units.09	physics.units	9	Pascal (unité)
+physics.units.10	physics.units	10	Joule
+physics.optics.01	physics.optics	1	Réfraction
+physics.optics.02	physics.optics	2	Réflexion optique
+physics.optics.03	physics.optics	3	Diffraction
+physics.optics.04	physics.optics	4	Dispersion de la lumière
+physics.optics.05	physics.optics	5	Interférence lumineuse
+physics.optics.06	physics.optics	6	Polarisation de la lumière
+physics.optics.07	physics.optics	7	Diffusion Rayleigh
+physics.optics.08	physics.optics	8	Biréfringence
+physics.optics.09	physics.optics	9	Réflexion totale interne
+physics.optics.10	physics.optics	10	Aberration chromatique
+physics.materials.01	physics.materials	1	Acier
+physics.materials.02	physics.materials	2	Verre sodocalcique
+physics.materials.03	physics.materials	3	Cuivre
+physics.materials.04	physics.materials	4	Aluminium
+physics.materials.05	physics.materials	5	Silicium
+physics.materials.06	physics.materials	6	Graphite
+physics.materials.07	physics.materials	7	Diamant
+physics.materials.08	physics.materials	8	Béton armé
+physics.materials.09	physics.materials	9	Caoutchouc naturel
+physics.materials.10	physics.materials	10	Porcelaine
+physics.motion.01	physics.motion	1	Vitesse
+physics.motion.02	physics.motion	2	Accélération
+physics.motion.03	physics.motion	3	Quantité de mouvement
+physics.motion.04	physics.motion	4	Moment cinétique
+physics.motion.05	physics.motion	5	Énergie cinétique
+physics.motion.06	physics.motion	6	Force de frottement
+physics.motion.07	physics.motion	7	Couple mécanique
+physics.motion.08	physics.motion	8	Vitesse angulaire
+physics.motion.09	physics.motion	9	Puissance mécanique
+physics.motion.10	physics.motion	10	Masse inertielle
+space.solar.01	space.solar	1	Soleil
+space.solar.02	space.solar	2	Mercure (planète)
+space.solar.03	space.solar	3	Vénus (planète)
+space.solar.04	space.solar	4	Terre
+space.solar.05	space.solar	5	Mars (planète)
+space.solar.06	space.solar	6	Jupiter (planète)
+space.solar.07	space.solar	7	Saturne (planète)
+space.solar.08	space.solar	8	Uranus
+space.solar.09	space.solar	9	Neptune (planète)
+space.solar.10	space.solar	10	Lune
+space.objects.01	space.objects	1	Étoile
+space.objects.02	space.objects	2	Galaxie
+space.objects.03	space.objects	3	Exoplanète
+space.objects.04	space.objects	4	Trou noir
+space.objects.05	space.objects	5	Pulsar
+space.objects.06	space.objects	6	Nébuleuse
+space.objects.07	space.objects	7	Comète
+space.objects.08	space.objects	8	Astéroïde
+space.objects.09	space.objects	9	Naine blanche
+space.objects.10	space.objects	10	Supernova
+space.earth.01	space.earth	1	Plaque tectonique
+space.earth.02	space.earth	2	Dorsale océanique
+space.earth.03	space.earth	3	Faille géologique
+space.earth.04	space.earth	4	Volcan
+space.earth.05	space.earth	5	Chaîne de montagnes
+space.earth.06	space.earth	6	Delta fluvial
+space.earth.07	space.earth	7	Atoll
+space.earth.08	space.earth	8	Dune
+space.earth.09	space.earth	9	Grotte karstique
+space.earth.10	space.earth	10	Canyon
+space.observation.01	space.observation	1	Télescope spatial Hubble
+space.observation.02	space.observation	2	Télescope spatial James-Webb
+space.observation.03	space.observation	3	Radiotélescope
+space.observation.04	space.observation	4	Spectroscope
+space.observation.05	space.observation	5	Sismomètre
+space.observation.06	space.observation	6	Boussole
+space.observation.07	space.observation	7	Altimètre
+space.observation.08	space.observation	8	Baromètre
+space.observation.09	space.observation	9	Thermomètre
+space.observation.10	space.observation	10	Horloge atomique
+space.time.01	space.time	1	Calendrier grégorien
+space.time.02	space.time	2	Calendrier julien
+space.time.03	space.time	3	Année bissextile
+space.time.04	space.time	4	Année tropique
+space.time.05	space.time	5	Jour sidéral
+space.time.06	space.time	6	Mois synodique
+space.time.07	space.time	7	Temps universel coordonné
+space.time.08	space.time	8	Fuseau horaire
+space.time.09	space.time	9	Équinoxe
+space.time.10	space.time	10	Solstice
+history.turning.01	history.turning	1	Seconde Guerre mondiale
+history.turning.02	history.turning	2	Première Guerre mondiale
+history.turning.03	history.turning	3	Révolution française
+history.turning.04	history.turning	4	Révolution haïtienne
+history.turning.05	history.turning	5	Révolution industrielle
+history.turning.06	history.turning	6	Restauration de Meiji
+history.turning.07	history.turning	7	Indépendance de l’Inde
+history.turning.08	history.turning	8	Chute du mur de Berlin
+history.turning.09	history.turning	9	Fin de l’apartheid en Afrique du Sud
+history.turning.10	history.turning	10	Décolonisation de l’Afrique
+history.dates.01	history.dates	1	1939-09-01
+history.dates.02	history.dates	2	1945-09-02
+history.dates.03	history.dates	3	1789-07-14
+history.dates.04	history.dates	4	1804-01-01
+history.dates.05	history.dates	5	1948-12-10
+history.dates.06	history.dates	6	1969-07-20
+history.dates.07	history.dates	7	1989-11-09
+history.dates.08	history.dates	8	1889-03-31
+history.dates.09	history.dates	9	1945-10-24
+history.dates.10	history.dates	10	1947-08-15
+history.years.01	history.years	1	1945
+history.years.02	history.years	2	1889
+history.years.03	history.years	3	1789
+history.years.04	history.years	4	1914
+history.years.05	history.years	5	1960
+history.years.06	history.years	6	1969
+history.years.07	history.years	7	1989
+history.years.08	history.years	8	1804
+history.years.09	history.years	9	1939
+history.years.10	history.years	10	1948
+history.civilizations.01	history.civilizations	1	Empire du Mali
+history.civilizations.02	history.civilizations	2	Égypte antique
+history.civilizations.03	history.civilizations	3	Civilisation de la vallée de l’Indus
+history.civilizations.04	history.civilizations	4	Empire inca
+history.civilizations.05	history.civilizations	5	Civilisation maya
+history.civilizations.06	history.civilizations	6	Dynastie Tang
+history.civilizations.07	history.civilizations	7	Empire romain
+history.civilizations.08	history.civilizations	8	Empire du Ghana
+history.civilizations.09	history.civilizations	9	Royaume d’Aksoum
+history.civilizations.10	history.civilizations	10	Empire ottoman
+history.primary.01	history.primary	1	Déclaration universelle des droits de l’homme
+history.primary.02	history.primary	2	Charte des Nations unies
+history.primary.03	history.primary	3	Magna Carta
+history.primary.04	history.primary	4	Code de Hammurabi
+history.primary.05	history.primary	5	Déclaration des droits de l’homme et du citoyen de 1789
+history.primary.06	history.primary	6	Convention relative aux droits de l’enfant
+history.primary.07	history.primary	7	Convention de Genève de 1864
+history.primary.08	history.primary	8	Traité de Versailles de 1919
+history.primary.09	history.primary	9	Édit de Nantes
+history.primary.10	history.primary	10	Traité de Rome de 1957
+places.cities.01	places.cities	1	Paris
+places.cities.02	places.cities	2	Dakar
+places.cities.03	places.cities	3	Le Caire
+places.cities.04	places.cities	4	Lagos
+places.cities.05	places.cities	5	Tokyo
+places.cities.06	places.cities	6	Mexico
+places.cities.07	places.cities	7	São Paulo
+places.cities.08	places.cities	8	Mumbai
+places.cities.09	places.cities	9	Istanbul
+places.cities.10	places.cities	10	Sydney
+places.rivers.01	places.rivers	1	Nil
+places.rivers.02	places.rivers	2	Amazone (fleuve)
+places.rivers.03	places.rivers	3	Gange
+places.rivers.04	places.rivers	4	Yangtsé
+places.rivers.05	places.rivers	5	Congo (fleuve)
+places.rivers.06	places.rivers	6	Mississippi (fleuve)
+places.rivers.07	places.rivers	7	Danube
+places.rivers.08	places.rivers	8	Niger (fleuve)
+places.rivers.09	places.rivers	9	Mékong
+places.rivers.10	places.rivers	10	Seine
+places.regions.01	places.regions	1	Sahel
+places.regions.02	places.regions	2	Amazonie
+places.regions.03	places.regions	3	Andes
+places.regions.04	places.regions	4	Himalaya
+places.regions.05	places.regions	5	Bassin méditerranéen
+places.regions.06	places.regions	6	Polynésie
+places.regions.07	places.regions	7	Sahara
+places.regions.08	places.regions	8	Arctique
+places.regions.09	places.regions	9	Patagonie
+places.regions.10	places.regions	10	Région des Grands Lacs africains
+places.mapping.01	places.mapping	1	Latitude
+places.mapping.02	places.mapping	2	Longitude
+places.mapping.03	places.mapping	3	Altitude
+places.mapping.04	places.mapping	4	Échelle cartographique
+places.mapping.05	places.mapping	5	Méridien de Greenwich
+places.mapping.06	places.mapping	6	Équateur terrestre
+places.mapping.07	places.mapping	7	Projection de Mercator
+places.mapping.08	places.mapping	8	Système géodésique mondial WGS 84
+places.mapping.09	places.mapping	9	Courbe de niveau
+places.mapping.10	places.mapping	10	Système d’information géographique
+places.countries.01	places.countries	1	Inde
+places.countries.02	places.countries	2	Brésil
+places.countries.03	places.countries	3	Nigeria
+places.countries.04	places.countries	4	Indonésie
+places.countries.05	places.countries	5	Canada
+places.countries.06	places.countries	6	France
+places.countries.07	places.countries	7	Égypte
+places.countries.08	places.countries	8	Japon
+places.countries.09	places.countries	9	Australie
+places.countries.10	places.countries	10	Argentine
+heritage.types.01	heritage.types	1	Monument
+heritage.types.02	heritage.types	2	Monument historique (France)
+heritage.types.03	heritage.types	3	Site du patrimoine mondial
+heritage.types.04	heritage.types	4	Patrimoine culturel immatériel
+heritage.types.05	heritage.types	5	Site archéologique
+heritage.types.06	heritage.types	6	Paysage culturel
+heritage.types.07	heritage.types	7	Musée
+heritage.types.08	heritage.types	8	Archives nationales
+heritage.types.09	heritage.types	9	Bibliothèque nationale
+heritage.types.10	heritage.types	10	Jardin historique
+heritage.structures.01	heritage.structures	1	Tour Eiffel
+heritage.structures.02	heritage.structures	2	Grande Muraille de Chine
+heritage.structures.03	heritage.structures	3	Taj Mahal
+heritage.structures.04	heritage.structures	4	Grande Mosquée de Djenné
+heritage.structures.05	heritage.structures	5	Machu Picchu
+heritage.structures.06	heritage.structures	6	Pyramide de Khéops
+heritage.structures.07	heritage.structures	7	Opéra de Sydney
+heritage.structures.08	heritage.structures	8	Colisée
+heritage.structures.09	heritage.structures	9	Borobudur
+heritage.structures.10	heritage.structures	10	Pont du Gard
+heritage.eiffel.01	heritage.eiffel	1	Construction de la tour Eiffel
+heritage.eiffel.02	heritage.eiffel	2	Ascenseurs de la tour Eiffel
+heritage.eiffel.03	heritage.eiffel	3	Ascenseur Edoux de la tour Eiffel
+heritage.eiffel.04	heritage.eiffel	4	Antenne DAB+ de la tour Eiffel
+heritage.eiffel.05	heritage.eiffel	5	Champ-de-Mars (Paris)
+heritage.eiffel.06	heritage.eiffel	6	Gustave Eiffel
+heritage.eiffel.07	heritage.eiffel	7	Maurice Koechlin
+heritage.eiffel.08	heritage.eiffel	8	Émile Nouguier
+heritage.eiffel.09	heritage.eiffel	9	Stephen Sauvestre
+heritage.eiffel.10	heritage.eiffel	10	Exposition universelle de 1889
+heritage.engineering.01	heritage.engineering	1	Ascenseur
+heritage.engineering.02	heritage.engineering	2	Ascenseur hydraulique
+heritage.engineering.03	heritage.engineering	3	Ascenseur électrique à traction
+heritage.engineering.04	heritage.engineering	4	Poulie
+heritage.engineering.05	heritage.engineering	5	Treuil
+heritage.engineering.06	heritage.engineering	6	Contrepoids
+heritage.engineering.07	heritage.engineering	7	Vérin hydraulique
+heritage.engineering.08	heritage.engineering	8	Frein à disque
+heritage.engineering.09	heritage.engineering	9	Engrenage
+heritage.engineering.10	heritage.engineering	10	Funiculaire
+heritage.mobility.01	heritage.mobility	1	Chemin de fer
+heritage.mobility.02	heritage.mobility	2	Métro de Londres
+heritage.mobility.03	heritage.mobility	3	Canal de Suez
+heritage.mobility.04	heritage.mobility	4	Canal de Panama
+heritage.mobility.05	heritage.mobility	5	Tunnel sous la Manche
+heritage.mobility.06	heritage.mobility	6	Transsibérien
+heritage.mobility.07	heritage.mobility	7	Pont du Golden Gate
+heritage.mobility.08	heritage.mobility	8	Viaduc de Millau
+heritage.mobility.09	heritage.mobility	9	Route de la soie
+heritage.mobility.10	heritage.mobility	10	Shinkansen
+society.rights.01	society.rights	1	Droit à l’éducation
+society.rights.02	society.rights	2	Droit à l’eau
+society.rights.03	society.rights	3	Droit à la santé
+society.rights.04	society.rights	4	Liberté d’expression
+society.rights.05	society.rights	5	Liberté de la presse
+society.rights.06	society.rights	6	Droit au respect de la vie privée
+society.rights.07	society.rights	7	Liberté de conscience
+society.rights.08	society.rights	8	Droit d’asile
+society.rights.09	society.rights	9	Droit de vote
+society.rights.10	society.rights	10	Droit à un procès équitable
+society.civic.01	society.civic	1	Démocratie représentative
+society.civic.02	society.civic	2	Séparation des pouvoirs
+society.civic.03	society.civic	3	Parlement
+society.civic.04	society.civic	4	Référendum
+society.civic.05	society.civic	5	Suffrage universel
+society.civic.06	society.civic	6	Cour constitutionnelle
+society.civic.07	society.civic	7	État de droit
+society.civic.08	society.civic	8	Fédéralisme
+society.civic.09	society.civic	9	Collectivité territoriale
+society.civic.10	society.civic	10	Justice administrative
+society.economy.01	society.economy	1	Indice de développement humain
+society.economy.02	society.economy	2	Produit intérieur brut
+society.economy.03	society.economy	3	Indice des prix à la consommation
+society.economy.04	society.economy	4	Taux de chômage
+society.economy.05	society.economy	5	Coefficient de Gini
+society.economy.06	society.economy	6	Taux de pauvreté
+society.economy.07	society.economy	7	Parité de pouvoir d’achat
+society.economy.08	society.economy	8	Revenu national brut
+society.economy.09	society.economy	9	Taux d’alphabétisation
+society.economy.10	society.economy	10	Empreinte écologique
+society.access.01	society.access	1	Accessibilité numérique
+society.access.02	society.access	2	Conception universelle
+society.access.03	society.access	3	Braille
+society.access.04	society.access	4	Langue des signes française
+society.access.05	society.access	5	Audiodescription
+society.access.06	society.access	6	Sous-titrage pour sourds et malentendants
+society.access.07	society.access	7	Lecteur d’écran
+society.access.08	society.access	8	Facile à lire et à comprendre
+society.access.09	society.access	9	Boucle à induction magnétique
+society.access.10	society.access	10	Pictogramme
+society.education.01	society.education	1	Alphabétisation
+society.education.02	society.education	2	Éducation aux médias
+society.education.03	society.education	3	Apprentissage par problèmes
+society.education.04	society.education	4	Évaluation formative
+society.education.05	society.education	5	Formation professionnelle
+society.education.06	society.education	6	Éducation inclusive
+society.education.07	society.education	7	Enseignement à distance
+society.education.08	society.education	8	Éducation populaire
+society.education.09	society.education	9	Ressource éducative libre
+society.education.10	society.education	10	Apprentissage tout au long de la vie
+people.research.01	people.research	1	Marie Curie
+people.research.02	people.research	2	Ibn al-Haytham
+people.research.03	people.research	3	Isaac Newton
+people.research.04	people.research	4	Albert Einstein
+people.research.05	people.research	5	Tu Youyou
+people.research.06	people.research	6	Rosalind Franklin
+people.research.07	people.research	7	Katherine Johnson
+people.research.08	people.research	8	Chien-Shiung Wu
+people.research.09	people.research	9	Abdus Salam
+people.research.10	people.research	10	Srinivasa Ramanujan
+people.society.01	people.society	1	Nelson Mandela
+people.society.02	people.society	2	Wangari Maathai
+people.society.03	people.society	3	Olympe de Gouges
+people.society.04	people.society	4	Malala Yousafzai
+people.society.05	people.society	5	Martin Luther King Jr.
+people.society.06	people.society	6	Simone Veil
+people.society.07	people.society	7	Rosa Parks
+people.society.08	people.society	8	Toussaint Louverture
+people.society.09	people.society	9	B. R. Ambedkar
+people.society.10	people.society	10	Eleanor Roosevelt
+people.writing.01	people.writing	1	Chinua Achebe
+people.writing.02	people.writing	2	Victor Hugo
+people.writing.03	people.writing	3	Murasaki Shikibu
+people.writing.04	people.writing	4	Gabriel García Márquez
+people.writing.05	people.writing	5	Toni Morrison
+people.writing.06	people.writing	6	Rabindranath Tagore
+people.writing.07	people.writing	7	Mary Shelley
+people.writing.08	people.writing	8	Assia Djebar
+people.writing.09	people.writing	9	Naguib Mahfouz
+people.writing.10	people.writing	10	Marguerite Yourcenar
+people.arts.01	people.arts	1	Frida Kahlo
+people.arts.02	people.arts	2	Katsushika Hokusai
+people.arts.03	people.arts	3	Léonard de Vinci
+people.arts.04	people.arts	4	Augusta Savage
+people.arts.05	people.arts	5	Yayoi Kusama
+people.arts.06	people.arts	6	Claude Monet
+people.arts.07	people.arts	7	Camille Claudel
+people.arts.08	people.arts	8	Amrita Sher-Gil
+people.arts.09	people.arts	9	Ousmane Sembène
+people.arts.10	people.arts	10	Hayao Miyazaki
+people.technology.01	people.technology	1	Linus Torvalds
+people.technology.02	people.technology	2	Ada Lovelace
+people.technology.03	people.technology	3	Alan Turing
+people.technology.04	people.technology	4	Grace Hopper
+people.technology.05	people.technology	5	Tim Berners-Lee
+people.technology.06	people.technology	6	Margaret Hamilton (informaticienne)
+people.technology.07	people.technology	7	Rasmus Lerdorf
+people.technology.08	people.technology	8	Radia Perlman
+people.technology.09	people.technology	9	Donald Knuth
+people.technology.10	people.technology	10	Barbara Liskov
+culture.music.01	culture.music	1	Paul McCartney
+culture.music.02	culture.music	2	Miriam Makeba
+culture.music.03	culture.music	3	Johann Sebastian Bach
+culture.music.04	culture.music	4	Nina Simone
+culture.music.05	culture.music	5	Fela Kuti
+culture.music.06	culture.music	6	Ravi Shankar
+culture.music.07	culture.music	7	Édith Piaf
+culture.music.08	culture.music	8	Björk
+culture.music.09	culture.music	9	Oum Kalthoum
+culture.music.10	culture.music	10	Astor Piazzolla
+culture.works.01	culture.works	1	Discographie de Paul McCartney
+culture.works.02	culture.works	2	The Beatles
+culture.works.03	culture.works	3	Wings (groupe)
+culture.works.04	culture.works	4	Abbey Road (album)
+culture.works.05	culture.works	5	Band on the Run (album)
+culture.works.06	culture.works	6	Yesterday (chanson des Beatles)
+culture.works.07	culture.works	7	Hey Jude
+culture.works.08	culture.works	8	Sgt. Pepper’s Lonely Hearts Club Band
+culture.works.09	culture.works	9	Let It Be (album)
+culture.works.10	culture.works	10	McCartney (album de 1970)
+culture.books.01	culture.books	1	L’Odyssée
+culture.books.02	culture.books	2	Le Dit du Genji
+culture.books.03	culture.books	3	Don Quichotte
+culture.books.04	culture.books	4	Les Misérables
+culture.books.05	culture.books	5	Le Monde s’effondre
+culture.books.06	culture.books	6	Cent ans de solitude
+culture.books.07	culture.books	7	Frankenstein ou le Prométhée moderne
+culture.books.08	culture.books	8	Le Petit Prince
+culture.books.09	culture.books	9	Les Mille et Une Nuits
+culture.books.10	culture.books	10	L’Épopée de Gilgamesh
+culture.language.01	culture.language	1	Français (langue)
+culture.language.02	culture.language	2	Anglais (langue)
+culture.language.03	culture.language	3	Arabe (langue)
+culture.language.04	culture.language	4	Chinois mandarin
+culture.language.05	culture.language	5	Hindi
+culture.language.06	culture.language	6	Espagnol (langue)
+culture.language.07	culture.language	7	Swahili
+culture.language.08	culture.language	8	Portugais (langue)
+culture.language.09	culture.language	9	Bengali
+culture.language.10	culture.language	10	Quechua
+culture.writing.01	culture.writing	1	Alphabet latin
+culture.writing.02	culture.writing	2	Alphabet grec
+culture.writing.03	culture.writing	3	Alphabet cyrillique
+culture.writing.04	culture.writing	4	Écriture arabe
+culture.writing.05	culture.writing	5	Devanagari
+culture.writing.06	culture.writing	6	Caractères chinois
+culture.writing.07	culture.writing	7	Hangeul
+culture.writing.08	culture.writing	8	Hiéroglyphes égyptiens
+culture.writing.09	culture.writing	9	Écriture cunéiforme
+culture.writing.10	culture.writing	10	Alphabet phénicien
+evidence.method.01	evidence.method	1	Source primaire
+evidence.method.02	evidence.method	2	Source secondaire
+evidence.method.03	evidence.method	3	Source tertiaire
+evidence.method.04	evidence.method	4	Revue systématique
+evidence.method.05	evidence.method	5	Méta-analyse
+evidence.method.06	evidence.method	6	Article évalué par les pairs
+evidence.method.07	evidence.method	7	Prépublication scientifique
+evidence.method.08	evidence.method	8	Témoignage oral
+evidence.method.09	evidence.method	9	Archive audiovisuelle
+evidence.method.10	evidence.method	10	Jeu de données
+evidence.institutions.01	evidence.institutions	1	Organisation mondiale de la santé
+evidence.institutions.02	evidence.institutions	2	UNESCO
+evidence.institutions.03	evidence.institutions	3	Groupe d’experts intergouvernemental sur l’évolution du climat
+evidence.institutions.04	evidence.institutions	4	Organisation des Nations unies pour l’alimentation et l’agriculture
+evidence.institutions.05	evidence.institutions	5	Institut national de la statistique et des études économiques
+evidence.institutions.06	evidence.institutions	6	Eurostat
+evidence.institutions.07	evidence.institutions	7	Banque mondiale
+evidence.institutions.08	evidence.institutions	8	Organisation météorologique mondiale
+evidence.institutions.09	evidence.institutions	9	Agence spatiale européenne
+evidence.institutions.10	evidence.institutions	10	NASA
+evidence.archives.01	evidence.archives	1	Bibliothèque nationale de France
+evidence.archives.02	evidence.archives	2	Gallica
+evidence.archives.03	evidence.archives	3	Wikidata
+evidence.archives.04	evidence.archives	4	Wikipédia
+evidence.archives.05	evidence.archives	5	Internet Archive
+evidence.archives.06	evidence.archives	6	PubMed
+evidence.archives.07	evidence.archives	7	Crossref
+evidence.archives.08	evidence.archives	8	OpenAlex
+evidence.archives.09	evidence.archives	9	Europeana
+evidence.archives.10	evidence.archives	10	Library of Congress
+evidence.media.01	evidence.media	1	Nature (revue)
+evidence.media.02	evidence.media	2	Science (revue)
+evidence.media.03	evidence.media	3	The Lancet
+evidence.media.04	evidence.media	4	Agence France-Presse
+evidence.media.05	evidence.media	5	Reuters
+evidence.media.06	evidence.media	6	BBC
+evidence.media.07	evidence.media	7	Le Monde
+evidence.media.08	evidence.media	8	Al Jazeera
+evidence.media.09	evidence.media	9	The Conversation
+evidence.media.10	evidence.media	10	Agence de presse sénégalaise
+evidence.quality.01	evidence.quality	1	Conflit d’intérêts
+evidence.quality.02	evidence.quality	2	Biais de publication
+evidence.quality.03	evidence.quality	3	Biais de sélection
+evidence.quality.04	evidence.quality	4	Biais de confirmation
+evidence.quality.05	evidence.quality	5	Désinformation
+evidence.quality.06	evidence.quality	6	Citation circulaire
+evidence.quality.07	evidence.quality	7	Rétractation scientifique
+evidence.quality.08	evidence.quality	8	Erreur de mesure
+evidence.quality.09	evidence.quality	9	Plagiat
+evidence.quality.10	evidence.quality	10	Corrélation fallacieuse
+computing.hardware.01	computing.hardware	1	Processeur
+computing.hardware.02	computing.hardware	2	Carte graphique
+computing.hardware.03	computing.hardware	3	Mémoire vive
+computing.hardware.04	computing.hardware	4	Mémoire cache
+computing.hardware.05	computing.hardware	5	Carte mère
+computing.hardware.06	computing.hardware	6	Disque dur
+computing.hardware.07	computing.hardware	7	Disque SSD
+computing.hardware.08	computing.hardware	8	Bus informatique
+computing.hardware.09	computing.hardware	9	Circuit intégré
+computing.hardware.10	computing.hardware	10	Transistor
+computing.systems.01	computing.systems	1	Système d’exploitation
+computing.systems.02	computing.systems	2	Linux (noyau)
+computing.systems.03	computing.systems	3	Microsoft Windows
+computing.systems.04	computing.systems	4	Unix
+computing.systems.05	computing.systems	5	Android
+computing.systems.06	computing.systems	6	macOS
+computing.systems.07	computing.systems	7	FreeBSD
+computing.systems.08	computing.systems	8	Debian
+computing.systems.09	computing.systems	9	Ubuntu (système d’exploitation)
+computing.systems.10	computing.systems	10	MS-DOS
+computing.os.01	computing.os	1	Processus informatique
+computing.os.02	computing.os	2	Mémoire virtuelle
+computing.os.03	computing.os	3	Ordonnanceur
+computing.os.04	computing.os	4	Système de fichiers
+computing.os.05	computing.os	5	Pilote de périphérique
+computing.os.06	computing.os	6	Thread informatique
+computing.os.07	computing.os	7	Conteneur logiciel
+computing.os.08	computing.os	8	Machine virtuelle
+computing.os.09	computing.os	9	Interruption matérielle
+computing.os.10	computing.os	10	Mémoire partagée
+computing.formats.01	computing.formats	1	Unicode
+computing.formats.02	computing.formats	2	UTF-8
+computing.formats.03	computing.formats	3	JSON
+computing.formats.04	computing.formats	4	XML
+computing.formats.05	computing.formats	5	YAML
+computing.formats.06	computing.formats	6	CSV
+computing.formats.07	computing.formats	7	PDF
+computing.formats.08	computing.formats	8	PNG
+computing.formats.09	computing.formats	9	JPEG
+computing.formats.10	computing.formats	10	SVG
+computing.networks.01	computing.networks	1	Internet
+computing.networks.02	computing.networks	2	Protocole Internet
+computing.networks.03	computing.networks	3	IPv6
+computing.networks.04	computing.networks	4	TCP
+computing.networks.05	computing.networks	5	UDP
+computing.networks.06	computing.networks	6	Domain Name System
+computing.networks.07	computing.networks	7	Routeur
+computing.networks.08	computing.networks	8	Ethernet
+computing.networks.09	computing.networks	9	Wi-Fi
+computing.networks.10	computing.networks	10	Fibre optique
+software.languages.01	software.languages	1	PHP
+software.languages.02	software.languages	2	Python (langage)
+software.languages.03	software.languages	3	JavaScript
+software.languages.04	software.languages	4	C (langage)
+software.languages.05	software.languages	5	C++
+software.languages.06	software.languages	6	Java (langage)
+software.languages.07	software.languages	7	Rust (langage)
+software.languages.08	software.languages	8	Go (langage)
+software.languages.09	software.languages	9	SQL
+software.languages.10	software.languages	10	TypeScript
+software.practice.01	software.practice	1	Gestion de versions
+software.practice.02	software.practice	2	Test unitaire
+software.practice.03	software.practice	3	Test d’intégration
+software.practice.04	software.practice	4	Intégration continue
+software.practice.05	software.practice	5	Revue de code
+software.practice.06	software.practice	6	Analyse statique
+software.practice.07	software.practice	7	Refactorisation
+software.practice.08	software.practice	8	Documentation logicielle
+software.practice.09	software.practice	9	Déploiement continu
+software.practice.10	software.practice	10	Gestion des dépendances
+software.algorithms.01	software.algorithms	1	Algorithme
+software.algorithms.02	software.algorithms	2	Recherche dichotomique
+software.algorithms.03	software.algorithms	3	Tri fusion
+software.algorithms.04	software.algorithms	4	Tri rapide
+software.algorithms.05	software.algorithms	5	Parcours en largeur
+software.algorithms.06	software.algorithms	6	Parcours en profondeur
+software.algorithms.07	software.algorithms	7	Algorithme de Dijkstra
+software.algorithms.08	software.algorithms	8	Programmation dynamique
+software.algorithms.09	software.algorithms	9	Récursivité
+software.algorithms.10	software.algorithms	10	Mémoïsation
+software.data.01	software.data	1	Base de données relationnelle
+software.data.02	software.data	2	Liste chaînée
+software.data.03	software.data	3	Tableau informatique
+software.data.04	software.data	4	Pile informatique
+software.data.05	software.data	5	File informatique
+software.data.06	software.data	6	Arbre binaire
+software.data.07	software.data	7	Graphe (mathématiques)
+software.data.08	software.data	8	Table de hachage
+software.data.09	software.data	9	Index de base de données
+software.data.10	software.data	10	Base de données orientée documents
+software.tools.01	software.tools	1	Git
+software.tools.02	software.tools	2	GitHub
+software.tools.03	software.tools	3	GitLab
+software.tools.04	software.tools	4	Composer (gestionnaire de dépendances)
+software.tools.05	software.tools	5	Symfony
+software.tools.06	software.tools	6	Node.js
+software.tools.07	software.tools	7	Docker
+software.tools.08	software.tools	8	Kubernetes
+software.tools.09	software.tools	9	SQLite
+software.tools.10	software.tools	10	PostgreSQL
+web.protocols.01	web.protocols	1	World Wide Web
+web.protocols.02	web.protocols	2	HTTP
+web.protocols.03	web.protocols	3	HTML
+web.protocols.04	web.protocols	4	CSS
+web.protocols.05	web.protocols	5	URL
+web.protocols.06	web.protocols	6	URI
+web.protocols.07	web.protocols	7	WebSocket
+web.protocols.08	web.protocols	8	WebAssembly
+web.protocols.09	web.protocols	9	DOM
+web.protocols.10	web.protocols	10	Web Components
+web.interfaces.01	web.interfaces	1	Interface de programmation
+web.interfaces.02	web.interfaces	2	REST
+web.interfaces.03	web.interfaces	3	GraphQL
+web.interfaces.04	web.interfaces	4	OpenAPI
+web.interfaces.05	web.interfaces	5	Webhook
+web.interfaces.06	web.interfaces	6	Flux RSS
+web.interfaces.07	web.interfaces	7	Atom (format)
+web.interfaces.08	web.interfaces	8	JSON-RPC
+web.interfaces.09	web.interfaces	9	Server-Sent Events
+web.interfaces.10	web.interfaces	10	Model Context Protocol
+web.browser.01	web.browser	1	Navigateur web
+web.browser.02	web.browser	2	Moteur de rendu
+web.browser.03	web.browser	3	Cookie HTTP
+web.browser.04	web.browser	4	Cache HTTP
+web.browser.05	web.browser	5	Rendu côté serveur
+web.browser.06	web.browser	6	Conception web adaptative
+web.browser.07	web.browser	7	Stockage web
+web.browser.08	web.browser	8	Service worker
+web.browser.09	web.browser	9	Progressive Web App
+web.browser.10	web.browser	10	Redirection HTTP
+web.standards.01	web.standards	1	World Wide Web Consortium
+web.standards.02	web.standards	2	Internet Engineering Task Force
+web.standards.03	web.standards	3	WHATWG
+web.standards.04	web.standards	4	Ecma International
+web.standards.05	web.standards	5	Organisation internationale de normalisation
+web.standards.06	web.standards	6	Consortium Unicode
+web.standards.07	web.standards	7	IEEE
+web.standards.08	web.standards	8	OASIS (organisation)
+web.standards.09	web.standards	9	Internet Society
+web.standards.10	web.standards	10	Open Geospatial Consortium
+web.discovery.01	web.discovery	1	Moteur de recherche
+web.discovery.02	web.discovery	2	Robot d’indexation
+web.discovery.03	web.discovery	3	Index inversé
+web.discovery.04	web.discovery	4	PageRank
+web.discovery.05	web.discovery	5	Plan de site XML
+web.discovery.06	web.discovery	6	Métadonnée
+web.discovery.07	web.discovery	7	Schéma de données structurées Schema.org
+web.discovery.08	web.discovery	8	Identifiant numérique d’objet
+web.discovery.09	web.discovery	9	Identifiant ORCID
+web.discovery.10	web.discovery	10	Permalien
+ai.foundations.01	ai.foundations	1	Intelligence artificielle
+ai.foundations.02	ai.foundations	2	Apprentissage automatique
+ai.foundations.03	ai.foundations	3	Apprentissage profond
+ai.foundations.04	ai.foundations	4	Apprentissage supervisé
+ai.foundations.05	ai.foundations	5	Apprentissage non supervisé
+ai.foundations.06	ai.foundations	6	Apprentissage par renforcement
+ai.foundations.07	ai.foundations	7	Apprentissage auto-supervisé
+ai.foundations.08	ai.foundations	8	Apprentissage par transfert
+ai.foundations.09	ai.foundations	9	Intelligence artificielle symbolique
+ai.foundations.10	ai.foundations	10	Apprentissage fédéré
+ai.models.01	ai.models	1	Grand modèle de langage
+ai.models.02	ai.models	2	Réseau de neurones artificiels
+ai.models.03	ai.models	3	Transformeur (apprentissage automatique)
+ai.models.04	ai.models	4	Réseau de neurones convolutif
+ai.models.05	ai.models	5	Réseau de neurones récurrent
+ai.models.06	ai.models	6	Arbre de décision
+ai.models.07	ai.models	7	Forêt aléatoire
+ai.models.08	ai.models	8	Machine à vecteurs de support
+ai.models.09	ai.models	9	Modèle de diffusion
+ai.models.10	ai.models	10	Réseau antagoniste génératif
+ai.inference.01	ai.inference	1	Génération augmentée par récupération
+ai.inference.02	ai.inference	2	Plongement lexical
+ai.inference.03	ai.inference	3	Tokenisation de texte
+ai.inference.04	ai.inference	4	Mécanisme d’attention
+ai.inference.05	ai.inference	5	Fenêtre de contexte
+ai.inference.06	ai.inference	6	Réglage fin
+ai.inference.07	ai.inference	7	Quantification de réseau neuronal
+ai.inference.08	ai.inference	8	Recherche vectorielle
+ai.inference.09	ai.inference	9	Appel de fonction par modèle de langage
+ai.inference.10	ai.inference	10	Agent intelligent
+ai.evaluation.01	ai.evaluation	1	Évaluation des modèles de langage
+ai.evaluation.02	ai.evaluation	2	Validation croisée
+ai.evaluation.03	ai.evaluation	3	Matrice de confusion
+ai.evaluation.04	ai.evaluation	4	Précision et rappel
+ai.evaluation.05	ai.evaluation	5	Score F1
+ai.evaluation.06	ai.evaluation	6	Calibration probabiliste
+ai.evaluation.07	ai.evaluation	7	Évaluation humaine
+ai.evaluation.08	ai.evaluation	8	Test de robustesse
+ai.evaluation.09	ai.evaluation	9	Évaluation de l’équité algorithmique
+ai.evaluation.10	ai.evaluation	10	Contrôle de la fidélité des citations
+ai.uses.01	ai.uses	1	Traitement automatique des langues
+ai.uses.02	ai.uses	2	Traduction automatique
+ai.uses.03	ai.uses	3	Reconnaissance automatique de la parole
+ai.uses.04	ai.uses	4	Synthèse vocale
+ai.uses.05	ai.uses	5	Reconnaissance optique de caractères
+ai.uses.06	ai.uses	6	Vision par ordinateur
+ai.uses.07	ai.uses	7	Système de recommandation
+ai.uses.08	ai.uses	8	Extraction d’information
+ai.uses.09	ai.uses	9	Résumé automatique
+ai.uses.10	ai.uses	10	Réponse automatique aux questions
+knowledge.representation.01	knowledge.representation	1	Graphe de connaissances
+knowledge.representation.02	knowledge.representation	2	Ontologie informatique
+knowledge.representation.03	knowledge.representation	3	Taxonomie
+knowledge.representation.04	knowledge.representation	4	Thésaurus documentaire
+knowledge.representation.05	knowledge.representation	5	Vocabulaire contrôlé
+knowledge.representation.06	knowledge.representation	6	Web sémantique
+knowledge.representation.07	knowledge.representation	7	Resource Description Framework
+knowledge.representation.08	knowledge.representation	8	JSON-LD
+knowledge.representation.09	knowledge.representation	9	Web Ontology Language
+knowledge.representation.10	knowledge.representation	10	SKOS
+knowledge.curation.01	knowledge.curation	1	Provenance des données
+knowledge.curation.02	knowledge.curation	2	Désambiguïsation lexicale
+knowledge.curation.03	knowledge.curation	3	Résolution d’entités
+knowledge.curation.04	knowledge.curation	4	Déduplication de données
+knowledge.curation.05	knowledge.curation	5	Alignement d’ontologies
+knowledge.curation.06	knowledge.curation	6	Contrôle d’autorité
+knowledge.curation.07	knowledge.curation	7	Annotation sémantique
+knowledge.curation.08	knowledge.curation	8	Versionnage des données
+knowledge.curation.09	knowledge.curation	9	Traçabilité des données
+knowledge.curation.10	knowledge.curation	10	Conservation numérique
+knowledge.exchange.01	knowledge.exchange	1	Données ouvertes
+knowledge.exchange.02	knowledge.exchange	2	Principes FAIR
+knowledge.exchange.03	knowledge.exchange	3	Données liées
+knowledge.exchange.04	knowledge.exchange	4	Interopérabilité sémantique
+knowledge.exchange.05	knowledge.exchange	5	SPARQL
+knowledge.exchange.06	knowledge.exchange	6	Dublin Core
+knowledge.exchange.07	knowledge.exchange	7	PROV-O
+knowledge.exchange.08	knowledge.exchange	8	International Image Interoperability Framework
+knowledge.exchange.09	knowledge.exchange	9	OAI-PMH
+knowledge.exchange.10	knowledge.exchange	10	Web Annotation Data Model
+knowledge.rights.01	knowledge.rights	1	Droit d’auteur
+knowledge.rights.02	knowledge.rights	2	Domaine public (propriété intellectuelle)
+knowledge.rights.03	knowledge.rights	3	Licence ouverte
+knowledge.rights.04	knowledge.rights	4	Creative Commons
+knowledge.rights.05	knowledge.rights	5	Droit de citation
+knowledge.rights.06	knowledge.rights	6	Droit des bases de données
+knowledge.rights.07	knowledge.rights	7	Droit moral de l’auteur
+knowledge.rights.08	knowledge.rights	8	Droit à l’image
+knowledge.rights.09	knowledge.rights	9	Donnée à caractère personnel
+knowledge.rights.10	knowledge.rights	10	Consentement éclairé
+knowledge.preservation.01	knowledge.preservation	1	Dépôt légal
+knowledge.preservation.02	knowledge.preservation	2	Archivage du Web
+knowledge.preservation.03	knowledge.preservation	3	Numérisation du patrimoine
+knowledge.preservation.04	knowledge.preservation	4	Bibliothèque numérique
+knowledge.preservation.05	knowledge.preservation	5	Catalogue collectif
+knowledge.preservation.06	knowledge.preservation	6	Identifiant pérenne
+knowledge.preservation.07	knowledge.preservation	7	Microfilm
+knowledge.preservation.08	knowledge.preservation	8	Migration de format
+knowledge.preservation.09	knowledge.preservation	9	Archivage pérenne
+knowledge.preservation.10	knowledge.preservation	10	Édition critique

@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "defaults": {
+    "schema_version": 1,
+    "policy_id": "acquisition-v1",
+    "source_profiles": [],
+    "eligible_controllers": [],
+    "token_budget": null,
+    "max_attempts": 5,
+    "priority": 0
+  },
+  "permitted_overrides": ["effort", "dispatch_seconds", "token_budget", "max_attempts", "priority", "source_profiles", "eligible_controllers"],
+  "roles": {
+    "author": {"report_fields": {}},
+    "reviewer": {"report_fields": {}},
+    "validator": {"report_fields": {}}
+  }
+}

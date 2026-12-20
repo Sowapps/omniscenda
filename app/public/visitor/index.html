@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Omniscenda</title>
+  <link rel="stylesheet" href="./visitor.css">
+  <script type="module" src="./entry.js"></script>
+</head>
+<body>
+  <a class="skip" href="#reader-content" data-message="skip">Skip to content</a>
+  <header class="masthead">
+    <a class="brand" id="home" href="./">
+      <span class="mark" aria-hidden="true">O</span>
+      <span class="wordmark">Omniscenda</span>
+    </a>
+    <form class="search" id="search" role="search" method="get" action="./">
+      <label for="query" data-message="query">Search knowledge</label>
+      <input id="query" name="q" type="search" maxlength="512">
+      <button type="submit" data-message="search">Search</button>
+    </form>
+    <div class="preferences">
+      <label for="language" data-message="language">Language</label>
+      <select id="language">
+        <option value="en" lang="en">English</option>
+        <option value="fr" lang="fr">Français</option>
+      </select>
+      <div class="theme" id="theme" role="group" aria-labelledby="theme-label">
+        <span id="theme-label" data-message="theme">Theme</span>
+        <button type="button" data-theme-choice="dark" data-message="dark" aria-pressed="true">Dark</button>
+        <button type="button" data-theme-choice="light" data-message="light" aria-pressed="false">Light</button>
+      </div>
+      <a href="/" data-message="admin">Administration</a>
+    </div>
+  </header>
+  <div class="layout">
+    <nav class="results" id="results" aria-labelledby="results-heading" hidden>
+      <h2 id="results-heading" tabindex="-1">Results</h2>
+      <ul id="results-list"></ul>
+    </nav>
+    <main class="article" id="reader-content" tabindex="-1">
+      <p class="status" id="reader-status" role="status"></p>
+      <button id="retry" type="button" data-message="retry" hidden>Retry</button>
+      <div id="article"></div>
+      <p class="status" id="export-status" role="status"></p>
+      <noscript>
+        <p>Enable JavaScript to use the reader. <span lang="fr">Activez JavaScript pour utiliser le lecteur.</span></p>
+      </noscript>
+    </main>
+  </div>
+</body>
+</html>

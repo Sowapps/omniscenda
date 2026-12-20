@@ -1,0 +1,328 @@
+"""Apply editorial effects atomically. Rebuild public fields under today's evidence rights."""
+from datetime import datetime, timezone
+from pathlib import Path
+import json
+import os
+import re
+import sqlite3
+import subprocess
+import sys
+import time
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from v1_core import Context, Problem, canonical, digest, identifier, require
+from v1_drafts import evidence_right
+
+
+def paths(ctx):
+    return ctx.get("wiki_paths", "registry-" + digest(ctx.domain), optional=True)
+
+
+def reserve(ctx, key):
+    """Resolve the candidate in both languages before committing its public effect."""
+    from v1_legacy import snapshot as overlays
+    registry = paths(ctx)
+    articles = {}
+    for _, entry in ctx.scan("article", status="visible"):
+        value = project(ctx,entry)
+        if value:
+            articles[entry["id"]] = value
+    changes = {"catalog":articles, "expect":key, "legacyOverlays":overlays(ctx),
+               "reservedPaths":registry["paths"] if registry else {}}
+    try:
+        reply = subprocess.run(["php",str(Path(__file__).with_name("catalogue.php")),"reserve"],
+                               input=canonical(changes),text=True,timeout=8,capture_output=True,check=True,
+                               env={"PATH":os.environ["PATH"],"UK_PRIVATE_HOME":str(ctx.home)})
+        mapped = json.loads(reply.stdout)
+    except (ValueError,OSError,subprocess.SubprocessError):
+        raise Problem(409,"Cannot resolve the proposed page and its dependencies.") from None
+    if not registry or registry["paths"] != mapped:
+        ctx.save("wiki_paths","registry-" + digest(ctx.domain),{"paths":mapped},
+                 registry["revision"] if registry else 0)
+
+
+def apply(ctx, notice):
+    from v1_decisions import complete_publication, publication_input
+    info = publication_input(ctx, notice["id"])
+    if info["subject"].get("type") in ("merge","split"):
+        from v1_identity import apply as change_identity
+        return change_identity(ctx,info)
+    from v1_legacy import apply_effect
+    legacy = apply_effect(ctx, info)
+    if legacy is not None:
+        if info["subject"].get("composition") and info["subject"]["status"]=="approved":
+            reserve(ctx,ctx.get("articleBinding",info["subject"]["id"])["article"])
+        return legacy
+    row = info["subject"]
+    key = "article-" + digest([ctx.domain, row["id"]])[:24]
+    prior = ctx.get("article", key, optional=True)
+    binding = ctx.get("articleBinding", row["id"], optional=True)
+    if binding:
+        key = binding["article"]
+        prior = ctx.get("article", key)
+        if prior["proposal"] != row["id"]:
+            # A later correction controls this article. Never overwrite it through an older review.
+            return complete_publication(ctx, notice["id"], notice["revision"])
+    pointer = row.get("target") or row.get("base")
+    if row["type"] in ("correction", "withdrawal", "relation") and row["status"] == "approved":
+        require(isinstance(pointer, dict), "A target revision is required.", 409)
+        key = identifier(pointer.get("id"))
+        prior = ctx.get("article", key)
+        require(prior["revision"] == pointer.get("revision") or prior["proposal"] == row["id"],
+                "Target revision changed.", 409)
+    if row["status"] == "approved" or prior:
+        content = {"proposal": row["id"], "proposalRevision": row["revision"], "decision": row["decisionId"],
+                   "status": "visible" if row["status"] == "approved" and row["type"] != "withdrawal" else "hidden"}
+        if row.get("acquisition"):
+            content["acquisition"] = row["acquisition"]
+        dependencies = set((prior or {}).get("dependencies", []))
+        for source in (row, prior or {}):
+            if source.get("acquisition"):
+                dependencies.add(source["acquisition"])
+        if dependencies:
+            content["dependencies"] = sorted(dependencies)
+        entry = ctx.save("article", key, content, prior["revision"] if prior else 0)
+        ctx.save("articleBinding", row["id"], {"article": entry["id"]},
+                 (ctx.get("articleBinding", row["id"], optional=True) or {}).get("revision", 0))
+        if entry["status"]=="visible":
+            visible = project(ctx,entry)
+            if row.get("measurement") or row["type"]=="relation":
+                require(visible is not None,"The selected change cannot be applied.",409)
+            if visible:
+                reserve(ctx,key)
+    return complete_publication(ctx, notice["id"], notice["revision"])
+
+
+def process(ctx, output):
+    from v1_decisions import complete_publication
+    effects = output["effects"] if ctx.op == "D13" else [output]
+    for i, effect in enumerate(effects):
+        if effect["target"] != "wiki" or effect["status"] != "queued":
+            continue
+        ctx.db.execute("SAVEPOINT wiki")
+        try:
+            effects[i] = apply(ctx, effect)
+        except Problem as error:
+            ctx.db.execute("ROLLBACK TO wiki")
+            effects[i] = complete_publication(ctx, effect["id"], effect["revision"], str(error))
+        ctx.db.execute("RELEASE wiki")
+    return output if ctx.op == "D13" else effects[0]
+
+
+def policy(display, export, attribution):
+    return {"read": display, "reference": True, "quote": False, "export": export,
+            "attribution": attribution, "revoked": False}
+
+
+def project(ctx, article):
+    edits = []
+    while True:
+        if article["status"]!="visible":
+            return None
+        row = ctx.get("proposal",article["proposal"],article["proposalRevision"])
+        if not row.get("measurement") and row["type"]!="relation":
+            break
+        pointer = row.get("target") or row["base"]
+        if pointer["id"]!=article["id"] or pointer["revision"]>=article["revision"]:
+            return None
+        edits.append((article,row))
+        article = ctx.get("article",pointer["id"],pointer["revision"])
+    result = project_content(ctx,article)
+    if not result:
+        return None
+    # A measurement replacement keeps the unit and field ID. Select the most
+    # recent value per field before inspecting its evidence at this revision.
+    retained, replaced = [], set()
+    for edit, row in edits:
+        if row.get("measurement"):
+            field = measurement_field(result, row["measurement"])
+            if not field:
+                return None
+            if field["id"] in replaced:
+                continue
+            replaced.add(field["id"])
+        retained.append((edit, row))
+    for edit, row in reversed(retained):
+        delta = project_content(ctx,edit)
+        if not delta:
+            return None
+        if row.get("measurement"):
+            change = row["measurement"]
+            fact = measurement_field(result,change)
+            if not fact:
+                return None
+            fact.update(value=change["value"]+" "+change["unit"], reason="",status="documented",
+                        refs=delta["sections"][0]["refs"])
+            for suffix in ("value","reason"):
+                result.get("variants",{}).pop("fact."+fact["id"]+"."+suffix,None)
+        else:
+            if not delta["relations"]:
+                return None
+            result["relations"].extend(delta["relations"])
+        result["sources"] = list({s["id"]:s for s in result["sources"]+delta["sources"]}.values())
+        result["policy"]["export"] &= delta["policy"]["export"]
+        result["revision"] = edit["revision"]
+        for variants in result.get("variants",{}).values():
+            for variant in variants:
+                variant["revision"] = edit["revision"]
+    return result
+
+
+def measurement_field(article,change):
+    choices = [item for item in (article or {}).get("facts",[])
+               if item.get("id") and item["status"]=="documented"
+               and ("factId" not in change or item["id"]==change["factId"])
+               and re.fullmatch(r"[+-]?[0-9]+(?:[.,][0-9]+)?(?:[eE][+-]?[0-9]+)?\s*"+re.escape(change["unit"]),
+                                str(item["value"]))]
+    return choices[0] if len(choices)==1 else None
+
+
+def project_content(ctx, article):
+    if article["status"] != "visible":
+        return None
+    for acquisition in article.get("dependencies", [article["acquisition"]] if article.get("acquisition") else []):
+        parent = ctx.get("result", acquisition)
+        if parent["status"] != "approved":
+            return None
+    row = ctx.get("proposal", article["proposal"], article["proposalRevision"])
+    current = ctx.get("proposal", article["proposal"])
+    if current["status"] != "approved" or current.get("decisionId") != row.get("decisionId"):
+        return None
+    if row["status"] != "approved" or row["type"] in ("objection", "withdrawal"):
+        return None
+    evidence, allowed = {}, {}
+    decision = ctx.get("decision",row["decisionId"])
+    findings = ctx.get("review",decision["reviewId"],decision["reviewRevision"])["assessment"]["findings"]
+    from v1_lineage import current_profile, now_utc, requests_evidence
+    for claim in row["claims"]:
+        allowed[claim["id"]] = set()
+        finding = findings.get(claim["id"],{})
+        decisive = set(finding.get("evidence",()))
+        if not decisive or finding.get("verdict")!="supported" or not decisive.issubset(claim["evidence"]):
+            return None
+        scope = {"domain":ctx.domain,"kind":"proposal","subjectId":row["id"],"claimId":claim["id"]}
+        for root in claim["evidence"]:
+            pending, chain = [root], {}
+            while pending:
+                key = pending.pop()
+                if key in chain:
+                    continue
+                item = ctx.get("evidence",key)
+                rights = ["cite","display"]
+                uses = ["read","reference"]
+                if item["custody"]=="retained":
+                    rights.append("retain")
+                    uses.append("store")
+                profile = current_profile(ctx,item["source"],item["edition"])
+                if not all(evidence_right(item,right,ctx.now) for right in rights) or (profile and any(
+                        requests_evidence.source_use(item,profile,use,scope,now=now_utc(ctx))["verdict"]
+                        != "allowed" for use in uses)):
+                    if root in decisive:
+                        return None
+                    break
+                chain[key] = item
+                pending.extend(item["upstream"])
+            else:
+                evidence.update(chain)
+                allowed[claim["id"]].add(root)
+    if not evidence:
+        return None
+    public_ids = {key: "source-" + digest([ctx.domain, key])[:24] for key in evidence}
+    sources = []
+    for key, item in evidence.items():
+        name = item["source"] + " · " + item["edition"]
+        sources.append({"id": public_ids[key], "title": name, "url": "", "locator": item["locator"],
+                        "edition": item["edition"],
+                        "policy": policy(True, evidence_right(item, "redistribute", ctx.now), name)})
+    export = all(item["policy"]["export"] for item in sources)
+    def references(claim):
+        return [public_ids[key] for key in claim["evidence"] if key in allowed[claim["id"]]]
+
+    sections = [{"heading": claim.get("heading") or claim["text"][:75], "text": claim["text"],
+                 "refs": references(claim)}
+                for claim in row["claims"] if not claim.get("relationClaim")]
+    title = row.get("title") or row["statement"][:160]
+    relations = []
+    reviewed = None
+    for edge in row.get("relations", []):
+        support = allowed.get("edge-" + digest(edge)[:32])
+        if support is None:
+            # Pre-questionnaire links were part of the reviewed text. Never
+            # use this fallback for a managed edge missing its own finding.
+            if reviewed is None:
+                reviewed = ctx.get("proposal", row["id"], decision["subjectRevision"])
+            if (edge not in reviewed.get("relations", [])
+                    or edge in reviewed.get("discovery", {}).get("addedRelations", [])):
+                continue
+            support = set(edge["refs"])
+            if not any(support <= allowed[claim["id"]]
+                       and support <= set(findings[claim["id"]]["evidence"])
+                       for claim in row["claims"] if not claim.get("relationClaim")):
+                continue
+        refs = [public_ids[key] for key in edge["refs"] if key in support]
+        if refs:
+            relations.append({"kind": edge["kind"], "target": edge["target"], "label": edge["label"], "refs": refs})
+    if article.get("splitFrom"):
+        relations.append({"kind":"part_of","target":article["splitFrom"],
+                          "label":"Fait partie de" if row["locale"].startswith("fr") else "Part of",
+                          "refs":references(row["claims"][0])})
+    public = {"id": article["id"], "slug": article["id"], "title": title, "revision": article["revision"],
+            "lead": row["statement"], "lang": row["locale"], "kind": "subject",
+            "type": row.get("category", "Article"), "published": True, "allowed": True,
+            "sections": sections, "facts": [], "relations": relations, "sources": sources,
+            "policy": policy(True, export, title)}
+    from v1_fields import project as project_fields
+    visible = project_fields(ctx, article, row, public, public_ids, allowed=allowed)
+    if visible is not None:
+        visible["relations"] = relations
+        # A default claim supports the lead. Do not generate a heading and a second copy of it.
+        if "sections" not in row.get("articleFields", {}):
+            unique = []
+            for part in visible["sections"]:
+                if part["text"] == row["statement"] and part["heading"] == part["text"][:75]:
+                    visible["leadRefs"] = list(dict.fromkeys(visible.get("leadRefs", []) + part["refs"]))
+                else:
+                    unique.append(part)
+            visible["sections"] = unique
+        if row.get("composition"):
+            from v1_pages import project as project_page
+            try:
+                visible["_composition"] = project_page(ctx,row)
+            except Problem:
+                return None
+    return visible
+
+
+def snapshot(home):
+    path = home / "application.sqlite"
+    require(path.is_file() and not path.is_symlink() and path.stat().st_nlink == 1, "Invalid instance.")
+    db = sqlite3.connect(path.as_uri() + "?mode=ro", uri=True, isolation_level=None, timeout=3)
+    try:
+        db.execute("BEGIN")
+        ctx = Context(db, home, {"id": "reader"}, "R02", now=int(time.time()))
+        current, history, events = {}, {}, []
+        # Only the common catalogue is eligible for anonymous delivery.
+        for _, article in ctx.scan("article", status="visible"):
+            key = article["id"]
+            visible = project(ctx, article)
+            if visible:
+                current[key] = visible
+                history[key] = []
+                for revision in range(1, article["revision"] + 1):
+                    version = article if revision == article["revision"] else ctx.get("article", key, revision)
+                    if version is not article:
+                        previous = project(ctx, version)
+                        if not previous:
+                            continue
+                        history[key].append(previous)
+                    events.append({"id": key, "revision": revision, "op": "correct",
+                                   "at": datetime.fromtimestamp(version["updated"], timezone.utc).isoformat()})
+        from v1_legacy import snapshot as overlays
+        return {"catalog": current, "catalogVersions": history, "history": events, "legacyOverlays": overlays(ctx),
+                "reservedPaths":(paths(ctx) or {}).get("paths",{})}
+    finally:
+        db.close()
+
+
+if __name__ == "__main__":
+    print(canonical(snapshot(Path(sys.argv[1]))))

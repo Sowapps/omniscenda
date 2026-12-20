@@ -1,0 +1,147 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\PrivateV1;
+
+final class ReadingHtml
+{
+    private static function escape(string $value): string
+    {
+        return htmlspecialchars($value, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
+    }
+
+    private static function link(string $url, string $text): string
+    {
+        return '<a href="' . self::escape($url) . '">' . self::escape($text) . '</a>';
+    }
+
+    public static function render(string $kind, array $data, array $urls, string $language): string
+    {
+        $fr = str_starts_with($language, 'fr');
+        $heading = $kind === 'history' ? ($fr ? 'Historique' : 'History')
+            : ($fr ? 'Édition et citations' : 'Edition and citations');
+        return '<article><header class="article-header"><span class="context">' . $heading
+            . '</span><h1>' . self::escape($data['title']) . '</h1></header>'
+            . ($kind === 'history' ? self::history($data, $urls, $fr, $language) : self::source($data, $urls, $fr)) . '</article>';
+    }
+
+    private static function history(array $data, array $urls, bool $fr, string $language): string
+    {
+        $root = ($fr ? '/fr' : '/en') . '/history/' . rawurlencode($data['id']);
+        $html = '<p>' . self::link($urls[$data['id']], $fr ? 'Retour à la fiche actuelle' : 'Back to the current article')
+            . '</p><nav class="views" aria-label="Versions">';
+        foreach (array_reverse($data['revisions']) as $n) {
+            $label = 'Version ' . $n . ($n === $data['current'] ? ($fr ? ' · actuelle' : ' · current') : '');
+            $at = $data['dates']->{$n} ?? null;
+            if ($at !== null) {
+                $label .= ' · <time datetime="' . self::escape($at) . '">' . self::escape(substr($at, 0, 10)) . '</time>';
+            }
+            $url = PagePaths::withLanguage($root, $language, ['to'=>$n]);
+            $html .= $n === $data['to'] ? '<span aria-current="page" class="selected">' . $label . '</span>'
+                : '<a href="' . self::escape($url) . '">' . $label . '</a>';
+        }
+        $html .= '</nav><p class="context">' . ($fr
+            ? 'Seuls les éléments encore accessibles sont présentés. Les versions antérieures peuvent être partielles.'
+            : 'Only material still available is shown. Earlier versions may be incomplete.') . '</p>';
+        if ($data['from'] !== null) {
+            $html .= '<h2>' . ($fr ? 'Changements' : 'Changes') . ' · ' . $data['from'] . ' → ' . $data['to'] . '</h2>';
+            if ($data['comparisonOmitted']) {
+                $html .= '<p>' . ($fr
+                    ? 'La comparaison est partielle. Certains éléments sont indisponibles ou sans correspondance certaine.'
+                    : 'This comparison is partial. Some fields are unavailable or could not be matched reliably.') . '</p>';
+            } elseif (!$data['changes']) {
+                $html .= '<p>' . ($fr ? 'Aucune différence visible.' : 'No visible changes.') . '</p>';
+            }
+            foreach ($data['changes'] as $change) {
+                $label = match ($change['kind']) {
+                    'source'=>'Source', 'fact'=>$fr ? 'Fait' : 'Fact', 'relation'=>$fr ? 'Lien' : 'Link',
+                    default=>$fr ? 'Texte' : 'Text',
+                };
+                $html .= '<section class="endmatter"><h3>' . $label . ($change['kind'] === 'source' ? ''
+                    : ' · ' . self::escape($change['field'])) . '</h3>';
+                foreach (['before'=>$fr ? 'Avant' : 'Before', 'after'=>$fr ? 'Après' : 'After'] as $field=>$caption) {
+                    if ($change[$field] !== '') {
+                        $value = $change[$field];
+                        if ($change['kind'] === 'fact') {
+                            $value = preg_replace('/ \[documented · ref-[a-f0-9-]+\]$/D', '', $value);
+                            if ($fr) {
+                                $value = strtr($value, ['[documented'=>'[documenté','[estimated'=>'[estimation',
+                                    '[disputed'=>'[contesté','[unknown'=>'[inconnu']);
+                            }
+                        }
+                        $fieldLabel = isset($change[$field . 'Field']) ? self::escape($change[$field . 'Field']) . ' · ' : '';
+                        $html .= '<p><strong>' . $caption . '</strong> · ' . $fieldLabel . self::escape($value) . '</p>';
+                    }
+                }
+                $html .= '</section>';
+            }
+        }
+        $row = $data['article'];
+        $html .= '<h2>' . ($fr ? 'Aperçu de la version ' : 'Preview of version ') . $data['to'] . '</h2>'
+            . '<p>' . self::escape($row['lead']) . '</p>';
+        foreach ($row['sections'] as $part) {
+            $html .= '<h3>' . self::escape($part['heading']) . '</h3><p>'
+                . self::escape(preg_replace('/\[([^\]]+)\]\([^)]+\)/u', '$1', $part['text'])) . '</p>';
+        }
+        if ($data['impact'] || $data['impactIncomplete']) {
+            $html .= '<h2>' . ($fr ? 'Pages composées concernées' : 'Affected composed pages') . '</h2>';
+            if ($data['impactIncomplete']) {
+                $html .= '<p>' . ($fr ? 'Les dépendances n’ont pas toutes pu être comparées.'
+                    : 'Some dependencies could not be compared.') . '</p>';
+            }
+            if ($data['impact']) {
+                $html .= '<ul>';
+                foreach ($data['impact'] as $parent) {
+                    $html .= '<li>' . self::link($parent['url'], $parent['title']) . '<ul>';
+                    foreach ($parent['selections'] as $selection) {
+                        $label = $selection['label'] ?? ($fr ? 'Passage inclus' : 'Included passage') . ' · ' . $selection['node'];
+                        $html .= '<li>' . self::link($selection['url'], $label) . '</li>';
+                    }
+                    $html .= '</ul></li>';
+                }
+                $html .= '</ul>';
+            }
+        }
+        if ($data['related']) {
+            $html .= '<h2>' . ($fr ? 'Fiches liées' : 'Related articles') . '</h2><ul>';
+            foreach ($data['related'] as $link) {
+                if (isset($urls[$link['id']])) {
+                    $html .= '<li>' . self::link($urls[$link['id']], $link['title']) . '</li>';
+                }
+            }
+            $html .= '</ul>';
+        }
+        return $html;
+    }
+
+    private static function source(array $data, array $urls, bool $fr): string
+    {
+        $html = '<p>' . self::escape($data['attribution']) . '</p>';
+        if (preg_match('~^https?://~i', $data['url']) && filter_var($data['url'], FILTER_VALIDATE_URL)) {
+            $html .= '<p>' . self::link($data['url'], $fr ? 'Consulter l’original' : 'Open the original') . '</p>';
+        }
+        $html .= '<p class="context">' . ($data['edition'] === null
+            ? ($fr ? 'Édition non identifiée. Plusieurs mentions peuvent renvoyer au même original.'
+                : 'Edition unknown. Several citations may refer to one original.')
+            : ($fr ? 'Édition identifiée' : 'Identified edition') . ' · '
+                . self::escape($data['editionLabel'] ?? substr($data['edition'], 0, 12)))
+            . '</p><h2>' . ($fr ? 'Utilisation dans les fiches' : 'Use in articles') . '</h2>';
+        foreach ($data['references'] as $ref) {
+            if (!isset($urls[$ref['id']])) {
+                continue;
+            }
+            $html .= '<section class="endmatter"><h3>' . self::link($urls[$ref['id']], $ref['title']) . '</h3>'
+                . '<p class="context">' . self::escape($ref['locator']) . '</p>';
+            if ($ref['facts'] && $ref['factsLanguage']['fallback']) {
+                $html .= '<small>' . ($fr ? 'Langue d’origine' : 'Original language') . ' · '
+                    . self::escape($ref['factsLanguage']['lang']) . '</small>';
+            }
+            foreach ($ref['facts'] as $text) {
+                $html .= '<p>' . self::escape($text) . '</p>';
+            }
+            $html .= '</section>';
+        }
+        return $html;
+    }
+}

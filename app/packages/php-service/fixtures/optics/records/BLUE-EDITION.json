@@ -1,0 +1,22 @@
+{
+  "data": {
+    "availability": "retained",
+    "edition": "blue-edition",
+    "issued_at": "2035-02-01T00:00:00Z",
+    "lineage": "BLUE-EDITION",
+    "origin_locator": "urn:synthetic:optics:BLUE-EDITION",
+    "rights": {
+      "basis": "Synthetic fixture",
+      "inspect": true,
+      "quote": true,
+      "reference": true,
+      "retain": true
+    },
+    "work": "Carnet optique fictif"
+  },
+  "id": "BLUE-EDITION",
+  "kind": "edition",
+  "label": "Carnet optique",
+  "language": "fr",
+  "links": []
+}

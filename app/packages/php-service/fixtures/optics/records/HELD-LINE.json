@@ -1,0 +1,14 @@
+{
+  "data": {
+    "edition": "HELD-EDITION",
+    "line": 1,
+    "locator": "line 1",
+    "scope": "OPT-SCOPE",
+    "sha256": "2d7da42a2a3121a0ceb049e16083080207658e6dac5b31a80fa11057af56bd1a"
+  },
+  "id": "HELD-LINE",
+  "kind": "constituent",
+  "label": "Relevé",
+  "language": "fr",
+  "links": []
+}

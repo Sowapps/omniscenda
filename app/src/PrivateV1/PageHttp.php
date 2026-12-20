@@ -1,0 +1,313 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\PrivateV1;
+
+use DomainException;
+use Symfony\Component\HttpFoundation\{JsonResponse, Request, Response};
+
+final class PageHttp
+{
+    private const MEDIA_TYPE = 'application/vnd.uk.pages+json';
+
+    public static function handles(Request $request, string $path): bool
+    {
+        if (getenv('UK_PAGE_MODE') === 'legacy') {
+            return false;
+        }
+        return in_array($path, ['/reader','/reader/','/reader/index.html','/api/reader/search'], true)
+            || str_starts_with($path, '/api/reader/pages/')
+            || preg_match(ReadingHttp::ROUTE, $path)
+            || str_starts_with($path, '/media/')
+            || preg_match('~^/(fr|en)/(wiki|help)(/|$)~D', $path)
+            || ($path === '/api/reader/package' && str_contains(strtolower((string)$request->headers->get('Accept')), 'application/vnd.uk.'));
+    }
+
+    public static function library(string $home, string $lang, bool $export): array
+    {
+        return PageEdition::read($home, $lang, $export, static fn(array $state): array =>
+            PageLibrary::build($state, $lang, $export));
+    }
+
+    public static function serve(Request $request, string $path, string $home): Response
+    {
+        $web = !str_starts_with($path, '/api/') && !str_starts_with($path, '/media/');
+        $lang = str_starts_with($path, '/en/') ? 'en' : 'fr';
+        try {
+            $params = $request->query->all();
+            $detail = preg_match(ReadingHttp::ROUTE, $path, $route);
+            $webPage = preg_match('~^/(fr|en)/(wiki|help|history|sources|notices)(/|$)~D', $path) === 1;
+            if (isset($params['lang'])) {
+                if (!is_string($params['lang']) || !preg_match('/^(fr|en)(-(?:[a-z]{2}|[0-9]{3}))?$/iD', $params['lang'])) {
+                    throw new DomainException('Invalid language.', 400);
+                }
+                $family = strtolower(substr($params['lang'], 0, 2));
+                if ($webPage && $family !== $lang) {
+                    throw new DomainException('Language must match the route.', 400);
+                }
+                $lang = $family;
+            }
+            $allowed = match (true) {
+                $detail === 1 => ['from','to','lang','edition','revision','node','schema'],
+                str_starts_with($path, '/reader') => ['id','slug','lang','q','view'],
+                $webPage => ['q','cursor','lang'],
+                $path === '/api/reader/search' => ['lang','q','limit','cursor'],
+                str_starts_with($path,'/media/') => [],
+                $path === '/api/reader/package' => ['lang','edition','schema'],
+                str_ends_with($path,'/export') => ['lang','edition','node','schema'],
+                default => ['lang','edition'],
+            };
+            if (array_diff(array_keys($params), $allowed)
+                || count($params) !== count(array_filter(explode('&', (string)$request->server->get('QUERY_STRING')), 'strlen'))) {
+                throw new DomainException('Invalid parameters.', 400);
+            }
+            foreach ($params as $value) {
+                if (!is_string($value) || !preg_match('/\A[^\x00-\x1f\x7f]{0,512}\z/u', $value)) {
+                    throw new DomainException('Invalid parameter.', 400);
+                }
+            }
+            return $detail ? ReadingHttp::serve($home, $lang, $route, $params)
+                : self::resolve($home, $request, $path, $lang, $params);
+        } catch (\Throwable $e) {
+            $status = $e instanceof DomainException && in_array($e->getCode(), [400,404,406,409], true)
+                ? $e->getCode() : 503;
+            if ($status === 503) {
+                error_log('Page delivery failed in ' . basename($e->getFile()) . ' line ' . $e->getLine() . ' (' . $e::class . ')');
+            }
+            $message = match ($status) {
+                400 => ['Paramètres incorrects.', 'Invalid parameters.'],
+                404 => ['Page indisponible.', 'Page unavailable.'],
+                406 => ['Version indisponible.', 'Version unavailable.'],
+                409 => ['La version a changé. Relancez la recherche.', 'Edition changed. Restart your search.'],
+                default => ['Service indisponible. Réessayez dans un instant.', 'Service unavailable. Try again shortly.'],
+            };
+            $error = $message[$lang === 'fr' ? 0 : 1];
+            return $web ? new Response(WikiHtml::render(null, [], $lang, '', [], ['error'=>$error]), $status)
+                : new JsonResponse(['error'=>$error], $status);
+        }
+    }
+
+    private static function resolve(string $home, Request $r, string $path, string $lang, array $params): Response
+    {
+        if (str_starts_with($path, '/media/')) {
+            new Service($home);
+            if (preg_match('~\A/media/composition/(fr|en)/[0-9a-f]{64}\z~', $path, $parts) === 1) {
+                $library = self::library($home, $parts[1], false);
+                return PageMedia::response($library['assets'], $path, $r);
+            }
+            $assets = (new Store($home . '/data'))->transaction(
+                static fn(array $state): array => PageLibrary::assets($state, $lang)
+            );
+            return PageMedia::response($assets, $path, $r);
+        }
+        $whole = $path === '/api/reader/package';
+        if ($whole && strtolower(trim((string)$r->headers->get('Accept'))) !== self::MEDIA_TYPE) {
+            throw new DomainException('Unsupported package.', 406);
+        }
+        $api = str_starts_with($path, '/api/');
+        $export = $whole || ($api && str_ends_with($path, '/export'));
+        $requested = strtolower($params['lang'] ?? $lang);
+        $library = self::library($home, $requested, $export);
+        ['pages'=>$pages, 'registry'=>$paths, 'urls'=>$urls, 'edition'=>$edition] = $library;
+        if (isset($params['edition']) && !hash_equals($edition, $params['edition'])) {
+            throw new DomainException('Edition changed.', 409);
+        }
+        $query = trim($params['q'] ?? '');
+        $searchParams = $query !== '' ? ['q'=>$query] : [];
+        $root = "/$lang/wiki/";
+        if (str_starts_with($path, '/reader')) {
+            $url = $root;
+            if (isset($params['id']) || isset($params['slug'])) {
+                $id = $params['id'] ?? '';
+                $slug = $params['slug'] ?? '';
+                $articles = array_column(array_filter($pages, static fn($p) => isset($p['technical'])), 'technical', 'id');
+                $resolved = PagePaths::legacy($articles, $id, $slug);
+                if ($resolved === null && isset($library['legacy'][$slug])
+                    && ($id === '' || $library['legacy'][$slug] === $id)) {
+                    $resolved = $library['legacy'][$slug];
+                }
+                $url = explode('?', $urls[$resolved ?? ''] ?? throw new DomainException('Missing.', 404), 2)[0];
+                $url .= match ($params['view'] ?? 'wiki') {
+                    'technical'=>'/technical', 'wiki'=>'', default=>throw new DomainException('Invalid view.', 400),
+                };
+            }
+            return new Response('', 302, ['Location'=>PagePaths::withLanguage($url, $requested, $searchParams)]);
+        }
+        $single = preg_match('~^/api/reader/pages/([^/]+)(/export)?$~D', $path, $pagePath);
+        if ($whole || $single) {
+            $id = $whole ? null : rawurldecode($pagePath[1]);
+            if ($export && $id !== null && isset($params['node'], $library['extracts'][$id])) {
+                $pages[$id] = $library['extracts'][$id];
+            }
+            if ($id !== null && !isset($pages[$id])) {
+                throw new DomainException('Missing.', 404);
+            }
+            if (!$export) {
+                return new JsonResponse($pages[$id]);
+            }
+            $schema = $params['schema'] ?? '2';
+            if (!in_array($schema, ['2','3'], true)) {
+                throw new DomainException('Invalid schema.', 400);
+            }
+            $package = PagePackage::make($pages, $library['assets'], $requested, $edition, $id, $params['node'] ?? null, (int)$schema);
+            return new JsonResponse($package, 200, [
+                'Content-Disposition'=>'attachment; filename="universal-knowledge.json"',
+                'Content-Type'=>$whole ? self::MEDIA_TYPE : 'application/json',
+            ]);
+        }
+        if ($path === "/$lang/wiki") {
+            return new Response('', 302, ['Location'=>PagePaths::withLanguage($root, $requested, $searchParams)]);
+        }
+        $other = $lang === 'fr' ? 'en' : 'fr';
+        $options = ['alternate'=>PagePaths::withLanguage("/$other/wiki/", $other, $searchParams),
+            'contentLanguage'=>$requested];
+        $hits = [];
+        $page = null;
+        if ($path === $root || $path === '/api/reader/search') {
+            [$hits, $next] = self::search($pages, $query, $params, $edition, $requested);
+            foreach ($hits as &$hit) {
+                $hit['url'] = $urls[$hit['id']] . (($hit['anchor'] ?? '') === '' ? '' : '#' . rawurlencode($hit['anchor']));
+                $entry = $pages[$hit['id']];
+                $hit['pageOnly'] = !isset($entry['technical']);
+                $hit['lang'] = $entry['lang'];
+                $hit['type_lang'] = $entry['technical']['languages']['type']['lang']
+                    ?? $entry['technical']['lang'] ?? $lang;
+            }
+            unset($hit);
+            if ($api) {
+                return new JsonResponse(['lang'=>$lang, 'edition'=>$edition, 'hits'=>$hits, 'next'=>$next]);
+            }
+            if ($next !== null) {
+                $options['next'] = PagePaths::withLanguage($root, $requested, $searchParams + ['cursor'=>$next]);
+            }
+            foreach ($hits as $hit) {
+                $options['searchParents'][$hit['id']] = array_values(array_filter(
+                    $pages[$hit['id']]['parents'] ?? [],
+                    static fn(array $parent): bool => isset($urls[$parent['id']])));
+            }
+            $featured = array_unique(array_merge(['ukdemo-001','ukdemo-022','ukdemo-019'], array_keys($pages)));
+            foreach ($featured as $key) {
+                if ($query !== '' || count($options['home'] ?? []) >= 3) {
+                    break;
+                }
+                if (isset($pages[$key]['technical'], $urls[$key])) {
+                    $entry = $pages[$key];
+                    $options['home'][] = ['id'=>$key, 'title'=>$entry['title'], 'anchor'=>'',
+                        'lang'=>$entry['lang'], 'context_lang'=>$entry['technical']['languages']['type']['lang']
+                            ?? $entry['technical']['lang'] ?? $lang,
+                        'context'=>$entry['technical']['type'] ?? '', 'reason'=>''];
+                }
+            }
+        } else {
+            if ($api || isset($params['cursor'])) {
+                throw new DomainException('Missing.', 404);
+            }
+            $technical = false;
+            if ($path === "/$lang/help/reading" && !isset($pages['reading-guide']['technical'])) {
+                $id = 'reading-guide';
+            } elseif (preg_match('~^/(?:fr|en)/wiki/([^/]+)(/technical)?$~D', $path, $m)) {
+                $slug = rawurldecode($m[1]);
+                $technical = isset($m[2]);
+                $id = $paths['bySlug'][$slug] ?? $paths['aliases'][$slug] ?? '';
+                if (isset($paths['aliases'][$slug], $urls[$id])) {
+                    $canonical = explode('?', $urls[$id], 2)[0] . ($technical ? '/technical' : '');
+                    return new Response('', 302, ['Location'=>PagePaths::withLanguage($canonical, $requested, $searchParams)]);
+                }
+            } else {
+                throw new DomainException('Missing.', 404);
+            }
+            $page = $pages[$id] ?? throw new DomainException('Missing.', 404);
+            if (str_starts_with((string)$id, 'group-') && ($page['body'][0]['key'] ?? '') === 'meanings') {
+                $options['chooser'] = true;
+                foreach ($page['body'][0]['items'] as &$choice) {
+                    $target = $pages[$choice['target'] ?? ''] ?? null;
+                    if ($target) {
+                        $choice['type'] = $choice['context'] ?? '';
+                        $choice['type_lang'] = $choice['context_lang'] ?? $target['technical']['languages']['type']['lang']
+                            ?? $target['technical']['lang'] ?? $lang;
+                        [$choice['context'], $choice['context_lang']] = PageSearch::introContext($target);
+                    }
+                }
+                unset($choice);
+            }
+            if ($technical && !isset($page['technical'])) {
+                throw new DomainException('Missing.', 404);
+            }
+            $view = explode('?', $urls[$id], 2)[0] . ($technical ? '' : '/technical');
+            $options['view'] = PagePaths::withLanguage($view, $requested, $searchParams);
+            $options['technical'] = $technical;
+            if (isset($page['technical'])) {
+                $options['history'] = PagePaths::withLanguage("/$lang/history/" . rawurlencode((string)$id), $requested);
+            }
+            foreach ($page['sources'] as &$source) {
+                if (isset($library['sourceKeys'][$source['id']])) {
+                    $source['internal'] = PagePaths::withLanguage("/$lang/sources/" . $library['sourceKeys'][$source['id']], $requested);
+                }
+            }
+            unset($source);
+            $options['alternate'] = null;
+            if ($id === 'reading-guide') {
+                $options['alternate'] = "/$other/help/reading";
+            } elseif (!empty($options['chooser'])) {
+                $members = $paths['groups'][$id]['members'];
+                sort($members, SORT_STRING);
+                $translated = self::library($home, $other, false);
+                foreach ($translated['registry']['groups'] as $groupId => $group) {
+                    $candidates = $group['members'];
+                    sort($candidates, SORT_STRING);
+                    if ($members === $candidates && isset($translated['urls'][$groupId])) {
+                        $options['alternate'] = $translated['urls'][$groupId];
+                        break;
+                    }
+                }
+            } else {
+                $translated = self::library($home, $other, false);
+                if (isset($translated['urls'][$id]) && (!$technical || isset($translated['pages'][$id]['technical']))) {
+                    $alternate = $translated['urls'][$id] . ($technical ? '/technical' : '');
+                    $options['alternate'] = PagePaths::withLanguage($alternate, $other, $searchParams);
+                }
+            }
+            $download = self::library($home, $requested, true);
+            if ($edition === $download['edition']) {
+                $endpoint = '/api/reader/pages/' . rawurlencode((string)$id) . "/export?lang=$requested&edition=$edition";
+                if (isset($download['pages'][$id])) {
+                    $options['export'] = $endpoint;
+                }
+                $selection = $download['extracts'][$id] ?? $download['pages'][$id] ?? null;
+                if ($selection !== null) {
+                    foreach ($selection['body'] as $node) {
+                        if (!empty($node['heading']) && ($node['key'] !== 'sections' || empty($selection['_incompleteSections']))) {
+                            $options['extracts'][$node['key']] = $endpoint . '&node=' . rawurlencode($node['key']);
+                        }
+                    }
+                }
+            }
+        }
+        return new Response(WikiHtml::render($page, $urls, $lang, $query, $hits, $options));
+    }
+
+    private static function search(array $pages, string $q, array $params, string $edition, string $lang): array
+    {
+        $limit = $params['limit'] ?? '20';
+        if (!preg_match('/^(?:[1-9]|[1-4][0-9]|50)$/D', $limit)) {
+            throw new DomainException('Invalid limit.', 400);
+        }
+        $cursor = $params['cursor'] ?? null;
+        $offset = 0;
+        $binding = hash('sha256', $q . "\0" . $lang . "\0" . $limit);
+        if ($cursor !== null) {
+            if (!preg_match('/^([a-f0-9]{64})-([a-f0-9]{64})-([1-9][0-9]{0,8})$/D', $cursor, $parts)
+                || !hash_equals($parts[2], $binding)) {
+                throw new DomainException('Invalid cursor.', 400);
+            }
+            if ($parts[1] !== $edition) {
+                throw new DomainException('Edition changed.', 409);
+            }
+            $offset = (int)$parts[3];
+        }
+        $hits = $q === '' ? [] : PageSearch::find($pages, $q, substr($lang, 0, 2));
+        $next = $offset + (int)$limit;
+        return [array_slice($hits, $offset, (int)$limit), count($hits) > $next ? "$edition-$binding-$next" : null];
+    }
+}

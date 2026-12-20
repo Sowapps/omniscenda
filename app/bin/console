@@ -1,0 +1,69 @@
+<?php
+
+declare(strict_types=1);
+
+use App\PrivateV1\{Application, Http, Service};
+
+if (PHP_SAPI !== 'cli') {
+    exit(1);
+}
+umask(0077);
+require dirname(__DIR__) . '/vendor/autoload.php';
+
+try {
+    $home = getenv('UK_PRIVATE_HOME') ?: dirname(__DIR__, 2) . '/local/private-v1';
+    $entries = Application::operations();
+    if (in_array($argv[1] ?? 'help', ['help','list','--help'], true)) {
+        echo "php bin/console COMMAND [--key-file FILE] [--input FILE] [--request-id ID]\n";
+        foreach ($entries as $id=>$row) {
+            echo "$id {$row['command']} [{$row['access']}] {$row['input']}\n";
+        }
+        exit;
+    }
+    $op = array_search($argv[1], array_column($entries, 'command'), true);
+    if ($op === false) {
+        throw new InvalidArgumentException('Unknown command.');
+    }
+    $op = array_keys($entries)[$op];
+    $options = [];
+    for ($i=2; $i<$argc; $i+=2) {
+        $name = $argv[$i];
+        if (!in_array($name, ['--key-file','--input','--request-id'], true)
+            || isset($options[$name]) || !isset($argv[$i+1])) {
+            throw new InvalidArgumentException('Invalid arguments.');
+        }
+        $options[$name] = $argv[$i+1];
+    }
+    if ($op === 'O21') {
+        echo json_encode(Http::description(), JSON_THROW_ON_ERROR), "\n";
+        exit;
+    }
+    $key = null;
+    if (isset($options['--key-file'])) {
+        $file = $options['--key-file'];
+        $stat = @lstat($file);
+        if (!$stat || ($stat['mode'] & 0177077) !== 0100000 || $stat['uid'] !== posix_geteuid()
+            || $stat['nlink'] !== 1 || $stat['size'] > 257) {
+            throw new InvalidArgumentException('Private key file required.');
+        }
+        $key = trim((string)file_get_contents($file));
+    }
+    $stream = STDIN;
+    if (isset($options['--input'])) {
+        if (!is_file($options['--input']) || !($stream = @fopen($options['--input'], 'rb'))) {
+            throw new InvalidArgumentException('Input file required.');
+        }
+    }
+    $body = $stream === STDIN && stream_isatty(STDIN) ? '{}' : stream_get_contents($stream, Application::bodyLimit($op)+1);
+    $response = Application::call($home, $op, $body, [
+        'key'=>$key, 'token'=>$options['--request-id'] ?? null, 'cli'=>true,
+    ]);
+    fwrite($response->isSuccessful() ? STDOUT : STDERR, rtrim($response->getContent())."\n");
+    exit($response->isSuccessful() ? 0 : 1);
+} catch (InvalidArgumentException $error) {
+    fwrite(STDERR, $error->getMessage()."\n");
+    exit(2);
+} catch (Throwable) {
+    fwrite(STDERR, "Operation unavailable. Check the local installation.\n");
+    exit(1);
+}

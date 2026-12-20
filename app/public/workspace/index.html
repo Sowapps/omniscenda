@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="fr" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Omniscenda · Espace privé</title>
+  <link rel="stylesheet" href="/workspace.css">
+  <link rel="stylesheet" href="/admin.css">
+  <link rel="stylesheet" href="/research.css">
+  <link rel="stylesheet" href="/reader.css">
+  <script type="module" src="/workspace.js"></script>
+</head>
+<body>
+  <header id="mast">
+    <strong><svg viewBox="0 0 36 36" width="32" height="32" aria-hidden="true"><path d="M31 18a13 13 0 1 1-13-13M26 7l3 3" fill="none" stroke="currentColor" stroke-width="3.5"/></svg> Omniscenda</strong>
+    <nav hidden aria-label="Espace privé">
+      <button data-tab="reader">Lecture</button><button data-tab="research" hidden>Enquêtes</button><button data-tab="admin">Acquisitions</button><button data-tab="publication">Publication</button><button data-tab="history">Historique</button>
+    </nav>
+    <div><a href="/reader/">Lecture publique</a> <button id="theme">Clair</button><button id="logout" hidden>Se déconnecter</button></div>
+  </header>
+  <main>
+    <div id="statusbar" hidden><span id="identity"></span><button id="refresh">Actualiser</button></div>
+    <div id="notice" role="status" aria-live="polite"></div>
+    <form id="login" autocomplete="off">
+      <p class="eyebrow">Espace privé</p>
+      <h1>Accéder à votre bibliothèque</h1>
+      <p>Suivez les enquêtes, examinez les décisions et consultez les connaissances recueillies par vos agents.</p>
+      <label for="key">Clé d’accès locale</label>
+      <div><input id="key" required type="password" autocomplete="off" maxlength="256" spellcheck="false"><button disabled id="connect">Ouvrir</button></div>
+      <small>Utilisez la clé de votre rôle. Elle reste en mémoire jusqu’à la déconnexion ou la fermeture de cette page.</small>
+    </form>
+    <section id="reader" hidden></section>
+    <section id="admin" hidden></section>
+    <section id="research" aria-label="Enquêtes" lang="fr" hidden></section>
+    <section id="publication" hidden></section>
+    <section id="history" hidden><h1>Historique des décisions</h1><ol></ol></section>
+  </main>
+</body>
+</html>

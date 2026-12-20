@@ -1,0 +1,23 @@
+{
+  "data": {
+    "absence_reason": "Source text is unavailable in this synthetic package.",
+    "availability": "reference_only",
+    "edition": "held-edition",
+    "issued_at": "2035-02-01T00:00:00Z",
+    "lineage": "HELD-EDITION",
+    "origin_locator": "urn:synthetic:optics:HELD-EDITION",
+    "rights": {
+      "basis": "Synthetic fixture",
+      "inspect": false,
+      "quote": false,
+      "reference": true,
+      "retain": false
+    },
+    "work": "Carnet optique fictif"
+  },
+  "id": "HELD-EDITION",
+  "kind": "edition",
+  "label": "Carnet optique",
+  "language": "fr",
+  "links": []
+}

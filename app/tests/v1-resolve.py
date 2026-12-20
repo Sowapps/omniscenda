@@ -1,0 +1,212 @@
+"""Offline developer tests for the V1 knowledge request resolver."""
+
+from copy import deepcopy
+import json
+from pathlib import Path
+import sys
+import unittest
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "bin"))
+from requests_resolve import resolve
+
+
+def article(subject_id, title, *, revision=1, kind="person", sources=(), facts=(), relations=()):
+    slug = subject_id.lower()
+    return {
+        "id": subject_id,
+        "revision": revision,
+        "title": title,
+        "type": kind,
+        "slug": slug,
+        "lang": "fr",
+        "lead": "",
+        "sections": [],
+        "facts": list(facts),
+        "relations": list(relations),
+        "sources": list(sources),
+    }
+
+
+def page(technical):
+    return {
+        "id": technical["id"],
+        "revision": 99,
+        "title": technical["title"],
+        "technical": technical,
+        "url": "/fr/wiki/" + technical["slug"],
+    }
+
+
+class ResolveTest(unittest.TestCase):
+    def setUp(self):
+        self.date = {
+            "label": "Date de naissance", "value": "1905-04-03",
+            "status": "documented", "reason": "", "refs": ["s1"],
+        }
+        source = {
+            "id": "s1", "title": "Registre local", "url": "",
+            "locator": "Volume 4, folio 8", "attribution": "Archives d’essai",
+        }
+        self.person = article(
+            "person-1", "Émile Beaumont", revision=7, facts=[self.date], sources=[source],
+            relations=[
+                {"kind": "created", "target": "work-1", "label": "Clair de lune", "type": "song"},
+                {"kind": "created", "target": "private-1", "label": "Restricted", "type": "song"},
+            ],
+        )
+        self.work = article(
+            "work-1", "Clair de lune", kind="song", revision=3,
+            relations=[{"kind": "created_by", "target": "person-1", "label": "Émile Beaumont", "type": "person"}],
+        )
+        self.pages = [page(self.person), page(self.work)]
+
+    def test_typo_is_answered_without_a_gap(self):
+        text = "  Quelle est la date de naissance d’Émile Beaumotn ? "
+        payload = {"text": text, "locale": "fr-CA", "context": {"campaign": "test"}, "intendedUse": "lecture"}
+        result = resolve(payload, json.loads(json.dumps(self.pages)))
+        self.assertEqual(result["status"], "answered")
+        self.assertEqual(result["request"], payload)
+        self.assertNotEqual(result["normalizedText"], text)
+        self.assertEqual(result["gaps"], [])
+        answer, = result["answers"]
+        self.assertEqual((answer["value"], answer["revision"]), ("1905-04-03", 7))
+        wiki, citation = answer["references"]
+        self.assertEqual(wiki["url"], "/fr/wiki/person-1/technical")
+        self.assertEqual(citation["locator"], "Volume 4, folio 8")
+        self.assertEqual(citation["attribution"], "Archives d’essai")
+        self.assertEqual(citation["revision"], 7)
+        self.assertIsNone(citation["url"])
+        self.assertEqual(result["references"], answer["references"])
+
+    def test_partial_coverage_for_properties_sharing_subject(self):
+        for text in (
+            "Émile Beaumont: date de naissance; lieu de naissance",
+            "Quelle est la date de naissance et le lieu de naissance d’Émile Beaumont ?",
+        ):
+            with self.subTest(text=text):
+                result = resolve({"text": text}, self.pages)
+                self.assertEqual(result["status"], "partial")
+                self.assertEqual(len(result["answers"]), 1)
+                gap, = result["gaps"]
+                self.assertEqual((gap["part"], gap["subjectId"]), (2, "person-1"))
+                self.assertIn("lieu de naissance", gap["query"])
+
+    def test_catalogue_question_preserves_subject_and_scope(self):
+        pages = [page(article(key, name, kind="language", revision=1))
+                 for key, name in (("c", "C"), ("cplusplus", "C++"))]
+        result = resolve({"text": "C++ : Quels choix et usages ont marqué son évolution ?",
+                          "context": {"atomicQuestion": True}}, pages)
+        gap, = result["gaps"]
+        self.assertEqual(gap["subjectId"], "cplusplus")
+        self.assertIn("choix et usages", gap["query"])
+
+    def test_unknown_fact_remains_a_gap(self):
+        self.person["facts"].append({
+            "label": "Lieu de naissance", "value": None,
+            "status": "unknown", "reason": "Unknown", "refs": [],
+        })
+        result = resolve({"text": "Where was Emile Beaumont born?"}, self.pages)
+        self.assertEqual(result["status"], "unresolved")
+        self.assertEqual(result["gaps"][0]["reason"], "value_unavailable")
+
+    def test_verification_does_not_close_a_known_value(self):
+        requests = [
+            {"text": "Verify the birth date of Emile Beaumont"},
+            {"text": "Independent verification of the birth date of Emile Beaumont"},
+            {"text": "Birth date of Emile Beaumont with an independent source"},
+            {"text": "Quelle est la date de naissance d’Émile Beaumont ?",
+             "context": {"verification": True}},
+            {"text": "When was Emile Beaumont born?", "intendedUse": "independent verification"},
+        ]
+        for payload in requests:
+            with self.subTest(payload=payload):
+                result = resolve(payload, self.pages)
+                self.assertEqual(result["status"], "partial")
+                self.assertEqual(result["answers"][0]["value"], "1905-04-03")
+                self.assertEqual(result["gaps"][0]["kind"], "verification")
+                self.assertEqual(result["gaps"][0]["reason"], "independent_evidence_required")
+
+    def test_ambiguity_and_explicit_choice(self):
+        other = article("person-2", "Émile Beaumont", kind="musician", revision=2)
+        projected = [page(other), *self.pages, {"id": "private-1", "technical": None}]
+        question = {"text": "Quand est né Emile Beaumotn ?"}
+        result = resolve(question, projected)
+        self.assertEqual(result["status"], "ambiguous")
+        self.assertEqual([x["subjectId"] for x in result["choices"]], ["person-1", "person-2"])
+        self.assertEqual(result["answers"], [])
+        self.assertEqual(result["references"], [])
+        result = resolve({**question, "context": {"subjectId": "person-1"}}, projected)
+        self.assertEqual(result["status"], "answered")
+        result = resolve({**question, "context": {"subjectType": "musician"}}, projected)
+        self.assertEqual(result["gaps"][0]["subjectId"], "person-2")
+
+    def test_typed_edges_and_visible_targets(self):
+        result = resolve({"text": "Qui a créé Clair de lune ?"}, self.pages)
+        answer, = result["answers"]
+        self.assertEqual((answer["kind"], answer["label"]), ("relation", "created_by"))
+        self.assertEqual(answer["value"]["subjectId"], "person-1")
+        self.assertEqual([ref["revision"] for ref in answer["references"]], [3, 7])
+        self.assertEqual({ref["kind"] for ref in answer["references"]}, {"wiki"})
+        result = resolve({"text": "Émile Beaumont: created; member_of"}, self.pages)
+        self.assertEqual(result["status"], "partial")
+        self.assertEqual([answer["value"]["subjectId"] for answer in result["answers"]], ["work-1"])
+        self.assertEqual(result["gaps"][0]["query"], "member_of")
+        self.assertNotIn("private-1", json.dumps(result))
+
+    def test_missing_citation_does_not_answer(self):
+        self.date["refs"].append("missing-id")
+        result = resolve({"text": "When was Emile Beaumont born?"}, self.pages)
+        self.assertEqual(result["status"], "unresolved")
+        self.assertEqual(result["references"], [])
+
+    def test_qualifier_is_not_discarded(self):
+        result = resolve({"text": "Émile Beaumont: date de naissance in the official register"}, self.pages)
+        self.assertEqual(result["status"], "unresolved")
+        self.assertEqual(result["answers"], [])
+
+    def test_conflicting_context_does_not_substitute_a_subject(self):
+        result = resolve(
+            {"text": "Birth date of Émile Beaumont", "context": {"subjectId": "work-1"}},
+            self.pages,
+        )
+        self.assertEqual(result["status"], "unresolved")
+        self.assertEqual(result["answers"], [])
+
+    def test_independent_parts_and_old_receipt(self):
+        payload = {"text": "When was Emile Beaumont born? Who created Clair de lune?"}
+        catalogue = deepcopy(self.pages)
+        first = resolve(payload, self.pages)
+        self.assertEqual(first["status"], "answered")
+        self.assertEqual([answer["part"] for answer in first["answers"]], [1, 2])
+        self.assertEqual(self.pages, catalogue)
+        self.person["revision"] = 8
+        self.date["value"] = "1905-04-04"
+        later = resolve(payload, self.pages)
+        self.assertEqual((first["answers"][0]["revision"], first["answers"][0]["value"]), (7, "1905-04-03"))
+        self.assertEqual((later["answers"][0]["revision"], later["answers"][0]["value"]), (8, "1905-04-04"))
+
+    def test_duplicate_revisions_are_not_selected_by_order(self):
+        previous = deepcopy(self.person)
+        previous["revision"] -= 1
+        result = resolve({"text": "Emile Beaumont"}, [*self.pages, page(previous)])
+        self.assertEqual(result["status"], "unresolved")
+
+    def test_invalid_request_and_empty_projection(self):
+        self.assertEqual(resolve({"text": " "}, self.pages)["status"], "invalid")
+        self.assertEqual(resolve({"text": "Emile", "context": []}, self.pages)["status"], "invalid")
+        self.assertEqual(resolve({"text": "Emile"}, [])["status"], "unresolved")
+
+    def test_flat_projection_and_exact_scalar_value(self):
+        self.person["facts"].append({
+            "label": "Trials", "value": 0, "status": "estimated", "reason": "Sample",
+            "refs": ["s1"],
+        })
+        result = resolve({"text": "Emile Beaumont: Trials"}, [self.person])
+        self.assertEqual(result["status"], "answered")
+        self.assertEqual(result["answers"][0]["value"], 0)
+        self.assertEqual(result["answers"][0]["status"], "estimated")
+        self.assertIsNone(result["references"][0]["url"])
+
+
+if __name__ == "__main__":
+    unittest.main()

@@ -1,0 +1,96 @@
+"""Operator observations, registered import data and worker handoff."""
+from v1_core import Problem, identifier, new_id, require, digest
+from v1_programmes import evidence_rows, names, number, reservations, sequence
+from v1_requests import Intake
+from requests_priority import default_policy, effective_priority
+from requests_store import Conflict
+
+
+def observe(ctx, data):
+    provider = identifier(data["provider"])
+    required = names(data, "required")
+    domains = names(data, "domains")
+    unit = identifier(data["unit"])
+    require(ctx.domain in domains and required, "Required windows and domain missing.")
+    previous = ctx.get("capacity", provider, optional=True, global_scope=True)
+    windows = []
+    identifiers = set()
+    for row in sequence(data, "windows"):
+        key = identifier(row["id"])
+        require(key not in identifiers, "Duplicate capacity window.")
+        identifiers.add(key)
+        group = identifier(row["class"])
+        starts, ends, observed, refresh, protected = [
+            number(row, field) for field in ("startsAt", "endsAt", "observedAt", "refreshAt", "protected")]
+        require(starts <= observed <= ctx.now < refresh <= ends, "Invalid observation period.")
+        remaining = row.get("remaining")
+        if remaining is not None:
+            number(row, "remaining")
+        windows.append(dict(id=key, startsAt=starts, endsAt=ends, observedAt=observed, refreshAt=refresh,
+                            protected=protected, remaining=remaining, **{"class":group}))
+    if previous:
+        require(previous["unit"] == unit, "Capacity units changed.", 409)
+        for old in previous["windows"]:
+            if old["endsAt"] <= ctx.now:
+                continue
+            current = next((w for w in windows if w["id"] == old["id"]), None)
+            require(current and all(old[key] == current[key] for key in ("class", "startsAt", "endsAt"))
+                    and current["observedAt"] >= old["observedAt"], "Active window mismatch.", 409)
+    return ctx.save("capacity", provider, dict(unit=unit, domains=domains, required=required, windows=windows),
+                    expected=data.get("revision", 0), global_scope=True)
+
+
+def package(ctx, data):
+    entries = data["entries"]
+    require(isinstance(entries, list) and 0 < len(entries) <= 10000 and digest(entries) == data["digest"],
+            "Invalid package.")
+    source, rights = identifier(data["source"]), identifier(data["rights"])
+    evidence_rows(ctx, [source, rights], available=True)
+    evidence_rows(ctx, [rights], available=True, right="retain")
+    row = ctx.save("importPackage", new_id("package"), dict(entries=entries, digest=data["digest"],
+                   source=source, rights=rights, status="registered"))
+    return {k: v for k, v in row.items() if k != "entries"}
+
+
+def targets(ctx, data):
+    store = Intake(ctx)
+    limit = int(data.get("limit", 30))
+    require(1 <= limit <= 100, "Invalid limit.")
+    items = []
+    cursor = data.get("cursor")
+    while True:
+        page = store.list_targets(cursor=cursor, limit=limit)
+        for work in page["targets"]:
+            if work["dimensions"]["accessScope"] != ctx.domain:
+                continue
+            if len(items) == limit:
+                return {"items":items, "next":items[-1]["id"]}
+            ranked = ctx.get("priority", work["id"], optional=True)
+            explanation = effective_priority(ranked, default_policy(), now=ctx.now) if ranked else None
+            items.append(dict(work, revision=ranked["revision"] if ranked else 1, assessment=explanation))
+        cursor = page["nextCursor"]
+        if not cursor:
+            return {"items":items, "next":None}
+
+
+def handle(ctx, data):
+    if ctx.op == "A27":
+        from v1_workers import claim
+        return claim(ctx, data)
+    if ctx.op == "A28":
+        return targets(ctx, data)
+    require(ctx.admin, "Founder authorization required.", 403)
+    if ctx.op == "A25":
+        return observe(ctx, data)
+    if ctx.op == "A26":
+        return package(ctx, data)
+    require(not any(r["status"] in ("uncertain", "reserved") for r in reservations(ctx)),
+            "Reconcile active attempts before import.", 409)
+    items = sequence(data, "items")
+    for item in items:
+        item["target"]["accessScope"] = ctx.domain
+    try:
+        return Intake(ctx).import_page(digest([ctx.domain, identifier(data["programme"])]), str(number(data,"revision",minimum=1)),
+                                       data.get("cursor"), data.get("nextCursor"), items)
+    except Conflict as error:
+        raise Problem(409,str(error)) from None

@@ -1,0 +1,22 @@
+{
+  "name": "sowapps/omniscenda-service",
+  "description": "Omniscenda service with exact JSON and host-owned access context",
+  "type": "library",
+  "require": {
+    "php": ">=8.3",
+    "ext-filter": "*",
+    "ext-intl": "*",
+    "ext-json": "*",
+    "ext-mbstring": "*"
+  },
+  "suggest": {
+    "ext-posix": "Required for the file-backed proposal receipt store.",
+    "ext-ffi": "Required by the default atomic export backend on Linux."
+  },
+  "autoload": {
+    "classmap": ["src/"],
+    "files": [
+      "src/Proposal/Contract.php"
+    ]
+  }
+}

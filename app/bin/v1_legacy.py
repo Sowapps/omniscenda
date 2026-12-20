@@ -1,0 +1,189 @@
+"""Bind editorial effects to a released PHP article without writing the PHP store."""
+from datetime import datetime, timezone
+import json
+import os
+from pathlib import Path
+import re
+import subprocess
+
+from v1_core import Problem, canonical, digest, identifier, require
+
+
+KIND = "legacyArticle"
+TYPES = ("correction", "withdrawal")
+MAX_REVISION = 2**63 - 1
+
+
+def read_origin(ctx, key):
+    """Use the legacy-only reader projection. The subprocess never enters SQLite."""
+    try:
+        output = subprocess.run(
+            ["php", str(Path(__file__).with_name("legacy.php"))],
+            input=canonical({"id": key}), text=True, capture_output=True,
+            env={"UK_PRIVATE_HOME": str(ctx.home), "PATH": os.environ.get("PATH", "/usr/bin:/bin")},
+            timeout=8, check=True,
+        )
+        envelope = json.loads(output.stdout)
+        origin = envelope.get("origin")
+        if envelope.get("status") == 200 and isinstance(origin, dict) and origin.get("id") == key:
+            return origin
+        if envelope.get("status") in (404, 409):
+            raise Problem(envelope["status"], "Legacy article unavailable.")
+    except (OSError, ValueError, AttributeError, subprocess.SubprocessError):
+        pass
+    raise Problem(503, "Legacy catalogue unavailable.")
+
+
+def binding(ctx, row):
+    record = ctx.get("articleBinding", row["id"], optional=True) if row.get("id") else None
+    return record if record and record.get("legacy") is True else None
+
+
+def has_binding(ctx, row):
+    return binding(ctx, row) is not None
+
+
+def project(ctx, display):
+    from v1_public import project as project_article
+    if "decision" not in display:
+        # Older overlays stored only the pinned proposal, even on reinstatement.
+        original = ctx.get("proposal", display["proposal"], display["proposalRevision"])
+        display = dict(display, decision=original.get("decisionId"))
+    return project_article(ctx, display)
+
+
+def resolve_target(ctx, actor, row):
+    """Return the live legacy origin and overlay head, or None for the native target path."""
+    if row.get("type") not in TYPES:
+        return None
+    pointer = row.get("target") or row.get("base")
+    require(isinstance(pointer, dict), "A target revision is required.", 409)
+    key = identifier(pointer.get("id"))
+    bound = binding(ctx, row)
+    head = ctx.get(KIND, key, optional=True, global_scope=True)
+    native = ctx.get("article", key, optional=True, global_scope=True)
+    if native is not None:
+        require(head is None and bound is None, "Ambiguous article identity.", 409)
+        return None
+
+    require(ctx.domain == "general" and re.fullmatch(r"[A-Za-z0-9-]{1,64}", key),
+            "Article unavailable.", 404)
+    require(type(pointer.get("revision")) is int and 0 < pointer["revision"] < MAX_REVISION,
+            "An exact target revision is required.", 409)
+    require(actor.get("kind") == "human" and actor.get("founder") is True,
+            "Existing legacy publications require founder review.", 403)
+    origin = read_origin(ctx, key)
+    if head is not None:
+        baseline = head["origin"]
+        require(all(origin[field] == baseline[field] for field in ("revision", "fingerprint"))
+                and set(baseline["references"]).issubset(origin["references"]),
+                "Legacy article or its current rights changed.", 409)
+        origin = baseline
+    expected = origin["revision"] + (head["revision"] if head else 0)
+    require(expected < MAX_REVISION, "Article revision limit reached.", 409)
+    if bound:
+        require(head is not None and bound["article"] == key and head["proposal"] == row["id"],
+                "A later correction controls this legacy article.", 409)
+        require(pointer["revision"] == bound["targetRevision"], "Legacy target changed.", 409)
+    else:
+        require(pointer["revision"] == expected, "Target revision changed.", 409)
+        require(head is None or head["status"] == "origin" or (
+            head["status"] == "corrected" and project(ctx, head["display"]) is not None),
+            "Article unavailable.", 404)
+    require(row["type"] != "correction" or row.get("locale") == origin["lang"],
+            "The correction must use the legacy article language.", 409)
+    return {"origin": origin, "head": head, "targetRevision": pointer["revision"]}
+
+
+def bind_review_target(spec, target, *, preview):
+    """Freeze the incumbent during preview and require it at each later decision step."""
+    frozen = None
+    if target is not None:
+        head = target["head"]
+        frozen = digest([target["origin"], head["revision"] if head else 0, target["targetRevision"]])
+    if preview and frozen is not None:
+        spec["legacyTarget"] = frozen
+    else:
+        require(spec.get("legacyTarget") == frozen, "Reviewed legacy target changed.", 409)
+
+
+def apply_effect(ctx, info):
+    """Consume trusted publication_input inside v1_public's SQLite savepoint."""
+    from v1_decisions import complete_publication, principal
+
+    row, decision, receipt = info["subject"], info["decision"], info["receipt"]
+    if row.get("type") not in TYPES:
+        return None
+    bound = binding(ctx, row)
+    if not bound and row["status"] != "approved":
+        return None
+    if not bound:
+        pointer = row.get("target") or row.get("base")
+        if isinstance(pointer, dict) and ctx.get("article", identifier(pointer.get("id")), optional=True):
+            require(decision.get("legacyTarget") is None, "Reviewed legacy target changed.", 409)
+            return None
+    actor = principal(ctx)
+    require(actor == decision["authority"], "Current decision validator required.", 403)
+    if bound:
+        latest = ctx.get(KIND, bound["article"])
+        if latest["proposal"] != row["id"]:
+            # A queued or replayed effect for an older proposal cannot undo its successor.
+            return complete_publication(ctx, receipt["id"], receipt["revision"])
+    target = resolve_target(ctx, actor, row)
+    if target is None:
+        return None
+    bind_review_target(decision, target, preview=False)
+    origin, head = target["origin"], target["head"]
+    previous = head["priorRevision"] if bound else (head["revision"] if head else 0)
+    display = None
+    status = "hidden"
+    if row["status"] == "approved" and row["type"] == "correction":
+        status = "corrected"
+        display = {"id": origin["id"], "revision": origin["revision"] + (head["revision"] if head else 0) + 1,
+                   "status": "visible", "proposal": row["id"], "proposalRevision": row["revision"],
+                   "decision": decision["id"]}
+        require(project(ctx, display) is not None, "Correction lacks currently readable evidence.", 409)
+    elif row["status"] == "declined":
+        predecessor = ctx.get(KIND, origin["id"], previous) if previous else None
+        status = predecessor["status"] if predecessor else "origin"
+        display = predecessor["display"] if predecessor else None
+
+    ctx.save(KIND, origin["id"], {
+        "origin": origin, "proposal": row["id"], "decision": decision["id"],
+        "priorRevision": previous, "status": status, "display": display,
+    }, head["revision"] if head else 0)
+    if not bound:
+        ctx.save("articleBinding", row["id"], {"article": origin["id"], "legacy": True,
+                                              "targetRevision": target["targetRevision"]})
+    return complete_publication(ctx, receipt["id"], receipt["revision"])
+
+
+def presentation(ctx, entry):
+    revision = entry["origin"]["revision"] + entry["revision"]
+    mode, article = entry["status"], None
+    if mode == "corrected":
+        try:
+            article = project(ctx, dict(entry["display"], revision=revision))
+        except Problem as error:
+            if error.status != 404:
+                raise
+        if article is None:
+            mode = "hidden"
+    return {"revision": revision, "mode": mode, "article": article,
+            "at": datetime.fromtimestamp(entry["updated"], timezone.utc).isoformat()}
+
+
+def snapshot(ctx):
+    """Keep the suppression marker even when there is no currently readable edition."""
+    overlays = {}
+    for _, head in ctx.scan(KIND):
+        key = head["id"]
+        current = presentation(ctx, head)
+        versions = []
+        if current["mode"] != "hidden":
+            for version in range(1, head["revision"]):
+                earlier = presentation(ctx, ctx.get(KIND, key, version))
+                if earlier["mode"] != "hidden":
+                    versions.append(earlier)
+        overlays[key] = {"origin": head["origin"], "current": current, "versions": versions}
+    return overlays

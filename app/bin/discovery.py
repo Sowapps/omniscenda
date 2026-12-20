@@ -1,0 +1,562 @@
+"""Find short passages for private review on the configured publisher sites.
+
+Network access happens only when discovery is called. Callers must establish
+permission for that run and keep returned excerpts within authorized review.
+
+Discovery ranks homepage links and sitemap entries by lexical overlap with the
+topic, then ranks candidate paragraphs by overlap and title/URL context. It
+folds case and accents and strips simple plural endings. It does not resolve
+meaning, document identity across URLs, or permitted use. Opaque links without
+topical labels, JavaScript-rendered content and some HTML structures are missed.
+Extracts are normalized plain text and may end mid-word at the character cap.
+
+The per-host time budget is checked between requests and during body reads.
+Socket timeouts apply to I/O. DNS and HTTP header processing can overrun the
+wall-clock budget. The byte budgets measure response bodies read by this tool.
+"""
+
+from collections import Counter
+from datetime import datetime, timezone
+from email.message import Message
+from hashlib import sha256
+from html.parser import HTMLParser
+from http.client import HTTPException, HTTPSConnection
+import re
+from time import monotonic
+import unicodedata
+from urllib.parse import quote, unquote, urljoin, urlsplit, urlunsplit
+from xml.etree import ElementTree
+
+
+PUBLISHERS = {
+    "tower": (("www.toureiffel.paris", "Tour Eiffel"),),
+    "music": (("www.thebeatles.com", "The Beatles"),
+              ("www.paulmccartney.com", "Paul McCartney")),
+}
+AGENT = "UKDiscovery"
+MAX_REQUESTS_PER_HOST = 12
+MAX_REDIRECTS = 2
+MAX_BYTES_PER_HOST = 2 * 1024 * 1024
+MAX_PAGE_BYTES = 512 * 1024
+MAX_ROBOTS_BYTES = 500 * 1024
+MAX_SITEMAPS = 3
+MAX_CANDIDATES = 6
+MAX_PASSAGE_CHARS = 1000
+MAX_RESULTS = 10
+TIMEOUT = 4
+HOST_SECONDS = 15
+XML_TYPES = {"application/xml", "text/xml", "application/sitemap+xml"}
+REDIRECTS = {301, 302, 303, 307, 308}
+STOP_WORDS = set("""
+    a an and are as at by did does for from how in is it of on or that the
+    their this to was were what when where which who with
+    a au aux avec c ce ces d dans de des du en est et l la le les leur n
+    ou par pour qu que quel quelle quels quelles qui s se sur un une
+""".split())
+UNRESERVED = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-._~"
+PERCENT = re.compile(r"%([0-9a-fA-F]{2})")
+
+
+class _Refusal(Exception):
+    """A fixed diagnostic code with no content or URL."""
+
+
+def _terms(value):
+    folded = unicodedata.normalize("NFKD", value.casefold())
+    folded = "".join(char for char in folded if not unicodedata.combining(char))
+    words = set(re.findall(r"[^\W_]+", folded)) - STOP_WORDS
+    return {word[:-1] if len(word) > 4 and word.endswith("s") else word
+            for word in words if len(word) > 1}
+
+
+def _uri_octets(value):
+    def canonical(match):
+        char = chr(int(match[1], 16))
+        return char if char in UNRESERVED else match[0].upper()
+
+    return PERCENT.sub(canonical, quote(value, safe="/%:@!$&'()*+,;=?[]"))
+
+
+def _publisher_url(host, base, reference):
+    if (not reference or len(reference) > 2048
+            or any(ord(char) < 33 or ord(char) == 127 for char in reference)
+            or "\\" in reference or re.search(r"%(?![0-9a-fA-F]{2})", reference)):
+        return None
+    try:
+        parts = urlsplit(urljoin(base, reference))
+    except ValueError:
+        return None
+    if parts.scheme != "https" or parts.netloc.lower() != host or parts.query:
+        return None
+    path = _uri_octets(parts.path or "/")
+    if (path.startswith("//") or re.search(r"%(?:0[0-9A-F]|1[0-9A-F]|7F|2F|5C)", path)
+            or {".", ".."}.intersection(path.split("/"))):
+        return None
+    return urlunsplit(("https", host, path, "", ""))
+
+
+def _rule_matches(pattern, path):
+    anchored = pattern.endswith("$")
+    pattern = pattern.removesuffix("$")
+    prefix, *pieces = pattern.split("*")
+    if not path.startswith(prefix):
+        return False
+    if not pieces:
+        return path == prefix if anchored else True
+    start, end = len(prefix), len(path)
+    if anchored:
+        suffix = pieces.pop()
+        if not path.endswith(suffix):
+            return False
+        end -= len(suffix)
+        if end < start:
+            return False
+    for piece in pieces:
+        position = path.find(piece, start, end)
+        if position == -1:
+            return False
+        start = position + len(piece)
+    return True
+
+
+class _Robots:
+    def __init__(self, body=b""):
+        self.sitemaps = []
+        self.rules = []
+        agents, records, groups = [], [], []
+        try:
+            lines = body.decode("utf-8-sig").splitlines()
+        except UnicodeDecodeError as error:
+            raise _Refusal("robots-encoding") from error
+        for line in lines:
+            key, _, value = line.split("#", 1)[0].partition(":")
+            key, value = key.strip().lower(), value.strip()
+            if key == "sitemap" and value:
+                self.sitemaps.append(value)
+            elif key == "user-agent" and value:
+                if records:
+                    groups.append((agents, records))
+                    agents, records = [], []
+                agents.append(value.lower())
+            elif agents and key in {"allow", "disallow", "crawl-delay", "request-rate"}:
+                records.append((key, value))
+        groups.append((agents, records))
+        agent = AGENT.lower()
+        if not any(agent in names for names, _ in groups):
+            agent = "*"
+        for names, rules in groups:
+            if agent not in names:
+                continue
+            for key, value in rules:
+                if not value:
+                    continue
+                if key in {"crawl-delay", "request-rate"}:
+                    raise _Refusal("robots-rate-directive")
+                if not value.startswith("/"):
+                    raise _Refusal("robots-rule")
+                pattern = _uri_octets(value)
+                literal = pattern.removesuffix("$").replace("*", "")
+                length = len(PERCENT.sub("_", literal))
+                self.rules.append((length, key == "allow", pattern))
+
+    def allows(self, path):
+        matches = ((length, allow) for length, allow, pattern in self.rules
+                   if _rule_matches(pattern, path))
+        return max(matches, default=(0, True))[1]
+
+
+class _Site:
+    def __init__(self, host, reports):
+        self.host = host
+        self.root = "https://" + host + "/"
+        self.reports = reports
+        self.attempts = 0
+        self.remaining = MAX_BYTES_PER_HOST
+        self.deadline = monotonic() + HOST_SECONDS
+        self.robots = None
+        self.halted = False
+        self.home = self.root
+
+    def _time_left(self):
+        remaining = self.deadline - monotonic()
+        if remaining <= 0:
+            raise _Refusal("time-budget")
+        return remaining
+
+    def _body(self, response, ceiling):
+        size = response.getheader("Content-Length")
+        if size is not None:
+            if len(size) > 12 or not size.isascii() or not size.isdecimal():
+                raise _Refusal("response-length")
+            size = int(size)
+            if size > min(ceiling, self.remaining):
+                raise _Refusal("byte-budget")
+        chunks = bytearray()
+        while True:
+            self._time_left()
+            if size is not None and len(chunks) == size:
+                return bytes(chunks)
+            if self.remaining == 0:
+                raise _Refusal("byte-budget")
+            chunk = response.read1(min(8192, ceiling - len(chunks) + 1, self.remaining))
+            if not chunk:
+                if size is not None:
+                    raise _Refusal("response-length")
+                return bytes(chunks)
+            self.remaining -= len(chunk)
+            chunks.extend(chunk)
+            if len(chunks) > ceiling:
+                raise _Refusal("byte-budget")
+
+    def get(self, url, kinds, *, robots=False):
+        for hop in range(MAX_REDIRECTS + 1):
+            if self.attempts >= MAX_REQUESTS_PER_HOST:
+                raise _Refusal("request-budget")
+            if self.remaining == 0:
+                raise _Refusal("byte-budget")
+            path = urlsplit(url).path
+            if not robots and (self.robots is None or not self.robots.allows(path)):
+                raise _Refusal("robots-disallow")
+            timeout = min(TIMEOUT, self._time_left())
+            self.attempts += 1
+            connection = HTTPSConnection(self.host, timeout=timeout)
+            try:
+                connection.request("GET", path, headers={
+                    "User-Agent": AGENT, "Accept-Encoding": "identity",
+                    "Accept": ", ".join(sorted(kinds)), "Connection": "close",
+                })
+                with connection.getresponse() as response:
+                    status = response.status
+                    if status in REDIRECTS:
+                        if hop == MAX_REDIRECTS:
+                            raise _Refusal("redirect-budget")
+                        target = _publisher_url(self.host, url, response.getheader("Location"))
+                        if target is None:
+                            raise _Refusal("redirect-scope")
+                        url = target
+                        continue
+                    if robots and status in {404, 410}:
+                        return url, b"", None, ""
+                    if status != 200:
+                        if status == 429 or response.getheader("Retry-After") is not None:
+                            self.halted = True
+                        raise _Refusal(f"http-{status}")
+                    if response.getheader("Content-Encoding", "identity").lower() != "identity":
+                        raise _Refusal("response-encoding")
+                    transfer = response.getheader("Transfer-Encoding")
+                    if transfer is not None and (
+                        transfer.lower() != "chunked"
+                        or response.getheader("Content-Length") is not None
+                    ):
+                        raise _Refusal("response-framing")
+                    mime = Message()
+                    mime["Content-Type"] = response.getheader("Content-Type", "")
+                    if mime.get_content_type() not in kinds or not mime["Content-Type"]:
+                        raise _Refusal("response-type")
+                    data = self._body(response, MAX_ROBOTS_BYTES if robots else MAX_PAGE_BYTES)
+                    return url, data, mime.get_content_charset(), response.getheader("X-Robots-Tag", "")
+            except (HTTPException, OSError) as error:
+                raise _Refusal("transport") from error
+            finally:
+                connection.close()
+        raise _Refusal("redirect-budget")
+
+    def try_get(self, url, kinds, *, robots=False):
+        if self.halted:
+            return None
+        try:
+            return self.get(url, kinds, robots=robots)
+        except _Refusal as error:
+            self.reports[(self.host, str(error))] += 1
+            return None
+
+
+_HIDDEN_TAGS = {"button", "form", "head", "noscript", "script", "style", "svg", "template"}
+_CHROME_TAGS = {"aside", "footer", "header", "nav"}
+_VOID_TAGS = set("area base br col embed hr img input link meta param source track wbr".split())
+_HEADINGS = set("h1 h2 h3 h4 h5 h6".split())
+_TEXT_TAGS = _HEADINGS | {"p", "title"}
+_PARAGRAPH_BREAKS = _HEADINGS | {
+    "article", "aside", "div", "footer", "header", "main", "nav", "ol",
+    "p", "section", "table", "ul",
+}
+
+
+class _Page(HTMLParser):
+    def __init__(self, html, directives):
+        super().__init__(convert_charrefs=True)
+        self.stack = []
+        self.capture = None
+        self.link = None
+        self.title = ""
+        self.first_heading = ""
+        self.links = []
+        self.paragraphs = []
+        self.heading = ""
+        self.directives = directives.lower()
+        self.feed(html)
+        self.close()
+        self._finish()
+        self._finish_link()
+
+    def handle_starttag(self, tag, attributes):
+        attrs = dict(attributes)
+        if tag == "meta" and (attrs.get("name") or "").lower() in {"robots", AGENT.lower()}:
+            self.directives += "," + (attrs.get("content") or "").lower()
+        if tag in _PARAGRAPH_BREAKS and self.capture and self.capture[0] == "p":
+            self.handle_endtag("p")
+        parent_hidden, chrome, main = self.stack[-1][1:] if self.stack else (False, False, False)
+        hidden = parent_hidden or tag in _HIDDEN_TAGS or "hidden" in attrs or (
+            "data-nosnippet" in attrs or (attrs.get("aria-hidden") or "").lower() == "true"
+        )
+        chrome = chrome or tag in _CHROME_TAGS
+        main = main or tag in {"main", "article"} or attrs.get("role") == "main"
+        if tag in _TEXT_TAGS:
+            self._finish()
+            if tag == "title" or not (hidden or chrome):
+                self.capture = (tag, attrs.get("id"), main, [])
+        if tag == "a":
+            if self.link:
+                self.handle_endtag("a")
+            if not hidden and attrs.get("href") and "nofollow" not in (attrs.get("rel") or "").lower().split():
+                self.link = (attrs["href"], [])
+        if tag not in _VOID_TAGS:
+            if len(self.stack) >= 128:
+                raise _Refusal("html-depth")
+            self.stack.append((tag, hidden, chrome, main))
+        if tag == "br" and not hidden:
+            self.handle_data(" ")
+
+    def handle_startendtag(self, tag, attributes):
+        self.handle_starttag(tag, attributes)
+        if tag not in _VOID_TAGS:
+            self.handle_endtag(tag)
+
+    def handle_endtag(self, tag):
+        if self.capture and self.capture[0] == tag:
+            self._finish()
+        if tag == "a":
+            self._finish_link()
+        for position in range(len(self.stack) - 1, -1, -1):
+            if self.stack[position][0] == tag:
+                del self.stack[position:]
+                break
+
+    def handle_data(self, data):
+        visible = not self.stack or not self.stack[-1][1]
+        if self.capture and (self.capture[0] == "title" or visible):
+            self.capture[3].append(data)
+        if self.link and visible:
+            self.link[1].append(data)
+
+    def _finish_link(self):
+        if self.link:
+            reference, chunks = self.link
+            self.links.append((reference, " ".join("".join(chunks).split())[:240]))
+            self.link = None
+
+    def _finish(self):
+        if self.capture is None:
+            return
+        tag, reference, main, chunks = self.capture
+        self.capture = None
+        value = " ".join("".join(chunks).split())
+        if tag == "title":
+            self.title = value[:240]
+        elif tag in _HEADINGS:
+            self.heading = value[:120]
+            if not self.first_heading:
+                self.first_heading = self.heading
+        elif tag == "p" and value:
+            ordinal = len(self.paragraphs) + 1
+            locator = f"paragraph {ordinal}"
+            if reference and len(reference) <= 120 and reference.isprintable():
+                locator = "#" + quote(reference, safe="")
+            elif self.heading:
+                locator = f"{self.heading} / {locator}"
+            self.paragraphs.append((main, locator, value))
+
+
+def _page(site, response):
+    _, data, charset, robots = response
+    try:
+        encoding = charset or "utf-8-sig"
+        # Restrict publisher declarations to the expected text codecs.
+        if encoding.lower() not in {"utf-8", "utf-8-sig", "utf8", "ascii", "us-ascii",
+                                     "windows-1252", "cp1252", "iso-8859-1", "latin-1"}:
+            raise LookupError(encoding)
+        return _Page(data.decode(encoding), robots)
+    except (UnicodeError, LookupError):
+        site.reports[(site.host, "html-encoding")] += 1
+    except AssertionError:
+        # HTMLParser raises this for unknown marked sections in malformed markup.
+        site.reports[(site.host, "html-format")] += 1
+    except _Refusal as error:
+        site.reports[(site.host, str(error))] += 1
+    return None
+
+
+def _sitemap(data):
+    try:
+        text = data.decode("utf-8-sig")
+        if re.search(r"<!\s*(?:DOCTYPE|ENTITY)\b", text, re.IGNORECASE):
+            raise _Refusal("sitemap-declaration")
+        root = ElementTree.fromstring(text)
+    except (ElementTree.ParseError, UnicodeError) as error:
+        raise _Refusal("sitemap-format") from error
+    namespace = "{http://www.sitemaps.org/schemas/sitemap/0.9}"
+    for prefix in ("", namespace):
+        if root.tag == prefix + "sitemapindex":
+            return True, root.findall(f"{prefix}sitemap/{prefix}loc")
+        if root.tag == prefix + "urlset":
+            return False, root.findall(f"{prefix}url/{prefix}loc")
+    raise _Refusal("sitemap-format")
+
+
+def _hints(site, terms):
+    candidates = {}
+    pending = {*site.robots.sitemaps, "/sitemap.xml"}
+
+    def add(base, reference, label=""):
+        url = _publisher_url(site.host, base, reference)
+        if url is None or url in {site.root, site.home}:
+            return
+        score = len(terms & _terms(label + " " + unquote(urlsplit(url).path)))
+        if score:
+            candidates[url] = max(score, candidates.get(url, 0))
+
+    home = site.try_get(site.root, {"text/html"})
+    if home:
+        site.home = home[0]
+        page = _page(site, home)
+        if page and not re.search(r"\b(?:nofollow|none)\b", page.directives):
+            for reference, label in page.links:
+                add(home[0], reference, label)
+
+    seen = set()
+    for _ in range(MAX_SITEMAPS):
+        maps = {_publisher_url(site.host, site.root, reference) for reference in pending}
+        maps = maps - {None} - seen
+        if not maps:
+            break
+        url = min(maps, key=lambda value: (
+            -len(terms & _terms(unquote(urlsplit(value).path))), value
+        ))
+        seen.add(url)
+        response = site.try_get(url, XML_TYPES)
+        if response is None:
+            continue
+        seen.add(response[0])
+        try:
+            index, entries = _sitemap(response[1])
+        except _Refusal as error:
+            site.reports[(site.host, str(error))] += 1
+            continue
+        for entry in entries:
+            reference = (entry.text or "").strip()
+            if index:
+                # Sitemap child locations are resolved against their own index.
+                child = _publisher_url(site.host, response[0], reference)
+                if child:
+                    pending.add(child)
+            else:
+                add(response[0], reference)
+    return sorted(candidates, key=lambda url: (-candidates[url], url))[:MAX_CANDIDATES]
+
+
+def _passages(site, response, publisher, terms):
+    url, body, _, _ = response
+    retrieved = datetime.now(timezone.utc).isoformat(timespec="seconds")
+    page = _page(site, response)
+    if page is None:
+        return
+    if re.search(r"\b(?:noindex|nosnippet|noarchive|none|max-snippet)\b", page.directives):
+        site.reports[(site.host, "page-robots")] += 1
+        return
+    has_main = any(main for main, _, _ in page.paragraphs)
+    edition = sha256(body).hexdigest()
+    title = page.title or page.first_heading or url
+    context = _terms(title + " " + unquote(urlsplit(url).path))
+    for main, locator, passage in page.paragraphs:
+        if has_main and not main:
+            continue
+        excerpt = passage[:MAX_PASSAGE_CHARS].rstrip()
+        score = len(terms & _terms(excerpt))
+        if score:
+            identifier = sha256((url + "\n" + passage).encode("utf-8")).hexdigest()
+            yield (score, len(terms & context)), {
+                "id": identifier, "url": url, "title": title,
+                "publisher": publisher, "edition": edition, "retrieved": retrieved,
+                "locator": locator, "text": excerpt,
+            }
+
+
+def _rank(item):
+    score, evidence = item
+    return -score[0], -score[1], evidence["url"], evidence["id"]
+
+
+def discover_with_diagnostics(topic: str, domain: str, limit: int = 3, *, allowed=None) -> tuple[list[dict], list[dict]]:
+    """Return passages and host-level reason counts, without logging any text."""
+    if not isinstance(domain, str) or domain not in PUBLISHERS:
+        raise ValueError("Expected domain tower or music.")
+    if not isinstance(topic, str) or not topic.strip() or len(topic) > 256:
+        raise ValueError("Expected a nonempty topic of at most 256 characters.")
+    if type(limit) is not int or not 0 <= limit <= MAX_RESULTS:
+        raise ValueError(f"Expected an integer limit between 0 and {MAX_RESULTS}.")
+    terms = _terms(topic)
+    if not limit:
+        return [], []
+    if not terms:
+        return [], [{"host": None, "reason": "no-topic-terms", "count": 1}]
+
+    reports = Counter()
+    found = {}
+    remaining = 3
+    publishers = [(host, label) for host, label in PUBLISHERS[domain] if allowed is None or host in allowed]
+    for pos, (host, publisher) in enumerate(publishers):
+        allowance = remaining - (len(publishers) - pos - 1)
+        site = _Site(host, reports)
+        robots = site.try_get(site.root + "robots.txt", {"text/plain"}, robots=True)
+        if robots is None:
+            reports[(host, "robots-unavailable")] += 1
+            continue
+        try:
+            site.robots = _Robots(robots[1])
+        except _Refusal as error:
+            reports[(host, str(error))] += 1
+            continue
+        candidates = _hints(site, terms)
+        if not candidates:
+            reports[(host, "no-index-match")] += 1
+        checked = set()
+        matched = False
+        for url in candidates:
+            if allowance <= 0:
+                break
+            if url in checked:
+                continue
+            allowance -= 1
+            remaining -= 1
+            response = site.try_get(url, {"text/html"})
+            if response is None or response[0] in checked or response[0] in {site.root, site.home}:
+                continue
+            checked.update((url, response[0]))
+            for score, evidence in _passages(site, response, publisher, terms):
+                matched = True
+                found.setdefault(evidence["id"], (score, evidence))
+                if len(found) > limit:
+                    worst = max(found.values(), key=_rank)
+                    del found[worst[1]["id"]]
+        if candidates and not matched:
+            reports[(host, "no-passage-match")] += 1
+
+    return [record for _, record in sorted(found.values(), key=_rank)], [
+        {"host": host, "reason": reason, "count": count}
+        for (host, reason), count in sorted(reports.items())
+    ]
+
+
+def discover(topic: str, domain: str, limit: int = 3) -> list[dict]:
+    """Return up to limit candidate passages, or an empty list on abstention."""
+    return discover_with_diagnostics(topic, domain, limit)[0]

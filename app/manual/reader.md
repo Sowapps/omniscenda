@@ -1,0 +1,46 @@
+# V1 reader and reuse
+
+From the application directory, call `php bin/console COMMAND --input request.json`. The table gives one example JSON request per command. Use IDs and revision values returned by the reader. GET routes receive the same fields as query strings, apart from the fields bound in the route itself. POST routes receive a JSON object.
+
+| Command | Example request |
+| --- | --- |
+| `knowledge:search` | `{"q":"cinq disques","lang":"fr","limit":10}` |
+| `knowledge:show` | `{"id":"selma","maxDepth":1}` |
+| `citation:show` | `{"id":"selma:2:s1"}` |
+| `knowledge:traverse` | `{"target":"selma","direction":"in","role":"has_part","depth":2,"bound":30}` |
+| `export:create` | `{"targets":["selma","mobiles"],"schema":3}` |
+| `snapshot:list` | `{"scope":"general","lang":"fr"}` |
+| `knowledge:history` | `{"id":"selma","period":"2026-12-01/2026-12-20"}` |
+| `knowledge:revision` | `{"id":"selma","revision":1}` |
+| `knowledge:diff` | `{"id":"selma","from":1,"to":2}` |
+| `knowledge:impact` | `{"id":"selma","revision":1,"depth":2}` |
+| `source:show` | `{"id":"<source.id>","edition":"<source.edition>","use":"export"}`. Substitute the values returned by `citation:show`. Use `"unknown"` for a null edition. |
+| `export:verify` | Read the preceding export response with a local JSON tool and put its `package` value under the `package` key of the verification request. Pass its SHA-256 separately as `expectedDigest` when you have retained that value independently. |
+| `export:changes` | `{"id":"<export id>","cursor":"<cursor>"}`. Substitute the values from `export:create` and include the original `lang` if it differs from `fr`. |
+
+For example, after saving an export response as `export.json`, reconstruct its inventory offline.
+
+```sh
+python3 -B -c 'import json; import sys; print(json.dumps({"package": json.load(sys.stdin)["package"]}))' < export.json > verify.json
+python3 -B bin/v1_reader.py --verify < verify.json
+```
+
+The Python entry point reads only the JSON request and the bundled package verifier. It also handles packages above the console transport size limit. When using the PHP console, send the package object's exact JSON as the string value of `package` if it contains fractional numbers. The V1 transport treats fractional JSON inputs as strings.
+
+## Selection and access
+
+The reading operations use the visitor projection of the general catalogue. Use `fr`, `en` or a supported regional variant. Search, show, citation, traversal and export accept the current `snapshot` ID. Search returns an opaque `next` cursor and matching anchors. A cursor is tied to its original search parameters and edition. Start a new search if the edition changes. Use `sources[].citationId` from `knowledge:show` for direct citation lookup, including legacy local source identifiers. Only the current catalogue snapshot is addressable. Revision commands select the retained and currently readable versions of an individual article. The historical dates available from publication and correction receipts can be filtered using inclusive dates. An empty decision link list indicates that the visitor history has no published decision links.
+
+Open a search hit’s `url` directly to keep its regional language and passage anchor. A hit with `pageOnly: true`, such as a generated calendar year, opens as a wiki page. Article detail and relation traversal take subject IDs. In citation and source responses, `editionLabel` gives the recorded source edition when available. Use the opaque `edition` value in the source URL.
+
+A traversal returns visible nodes with their shortest distance within the selected walk, and edges with stored direction. `limited` indicates that the depth, node or edge bound excluded an expansion. A relationship may lack a public evidence reference. The recorded revision is the source article's revision. Effective relationship dates are unavailable in the current relationship projection. Impact reports compare resolved composed views and include current reverse dependencies. Coverage beyond a direct composed comparison is marked incomplete.
+
+To export a complete authorized edition use `{"scope":"edition"}`. For one extract, supply one `targets` entry and a `node` key or slash-delimited node path. Multiple target pages share one edition and each retains its own dependency inventory. The package contains resolved content, revisions, source references, credits, media and recorded omissions. Keep both the package and its notice cursor. A local digest verifies the supplied inventory. Retain the source documents separately where permitted and check refresh advice before using a previously issued package. Unavailable selections require stopping reuse and reviewing the retained package.
+
+## Dates, access and offline verification
+
+`snapshot:list` with `scope=general` lists the current edition and dated groups of permitted article revisions. Filter by ISO `date` or follow `next` as `cursor`. A group identifies publication and correction events. Open its members with R08. Only the current edition is an export snapshot.
+
+Default wiki and public reading routes need no credentials. With `UK_READER_MODE=restricted`, sign in at `/reader/versions`. A personal session with every general public reading grant can open composed wiki pages. Individual operations accept their specific grant with a bearer key or session. Legacy access without that session stays closed.
+
+The console command `php bin/console export:verify` reads an R12 JSON object up to 64 MiB from standard input or `--input FILE`. It needs neither a key nor a running or installed instance.

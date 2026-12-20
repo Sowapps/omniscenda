@@ -1,0 +1,70 @@
+{
+  "assets": [
+    {
+      "bytes": 45,
+      "edition": "BLUE-EDITION",
+      "path": "evidence/blue.txt",
+      "sha256": "a5c429b7e56cfde24a394c214f0c9a2d623206fcf800498777bee4bbce8b431a"
+    }
+  ],
+  "audience": "demo-reader",
+  "contract": "ukcore-package/1",
+  "effective_as_of": "2035-02-01T00:00:00Z",
+  "manifest_schema": "ukcore-manifest/1",
+  "policy_as_of": "optics-policy-1",
+  "purpose": "local-demonstration",
+  "recorded_as_of": "2035-02-01T00:00:00Z",
+  "records": [
+    {
+      "bytes": 682,
+      "id": "BLUE-CLAIM",
+      "path": "records/BLUE-CLAIM.json",
+      "sha256": "88f0f2fd9dcfa586e8bee2be5be42bf7221a1ef400ad0dd341768a27e34cf79a"
+    },
+    {
+      "bytes": 508,
+      "id": "BLUE-EDITION",
+      "path": "records/BLUE-EDITION.json",
+      "sha256": "8bad92cba13392e6dcd33e852140f2678c17128e960e559f3936f83a8e017f28"
+    },
+    {
+      "bytes": 301,
+      "id": "BLUE-LINE",
+      "path": "records/BLUE-LINE.json",
+      "sha256": "889ac9a8913a5d0eddaded291e9cb532aab472c3c6049499058e72c6e22fe1e0"
+    },
+    {
+      "bytes": 554,
+      "id": "HELD-CLAIM",
+      "path": "records/HELD-CLAIM.json",
+      "sha256": "c935a1c2dbc264d297678637face7cc62030fe4502323e0cebb8b2e45c4704b5"
+    },
+    {
+      "bytes": 596,
+      "id": "HELD-EDITION",
+      "path": "records/HELD-EDITION.json",
+      "sha256": "844472ead0907738cb1a41467fd66b43dfc45f6f8cd338da3ea4efad5b8d4419"
+    },
+    {
+      "bytes": 301,
+      "id": "HELD-LINE",
+      "path": "records/HELD-LINE.json",
+      "sha256": "d15f66d53f84cc0f44d3904679d72a20dff5a3817ed9bd7ea9c6f0c2d92951cb"
+    },
+    {
+      "bytes": 127,
+      "id": "OPT-SCOPE",
+      "path": "records/OPT-SCOPE.json",
+      "sha256": "a005912b83723179bdb02ac8d01db6738f74b3e60f86f5da6a061e098eacd9f8"
+    }
+  ],
+  "selection": [
+    "BLUE-CLAIM",
+    "BLUE-LINE",
+    "HELD-CLAIM",
+    "HELD-LINE"
+  ],
+  "simulated": true,
+  "snapshot": "optics-2035",
+  "variant": "w06-a-optics"
+}

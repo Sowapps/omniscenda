@@ -1,0 +1,790 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\PrivateV1;
+
+final class WikiHtml
+{
+    private const LABELS = [
+        'en' => [
+            'chooser'=>'Several subjects share this title. Choose the one you want to read about.',
+            'group'=>'Disambiguation', 'exact'=>'Exact title',
+            'skip' => 'Skip to content', 'search' => 'Search', 'query' => 'Search knowledge', 'hint' => 'Keyword or title',
+            'preferences' => 'Preferences', 'interfaceLanguage' => 'Interface language', 'theme' => 'Theme',
+            'dark' => 'Dark', 'light' => 'Light', 'languageUnavailable' => 'No equivalent page is available.',
+            'themeUnsaved' => 'The theme could only be applied to this page.',
+            'results' => 'Search results', 'empty' => 'No results found.', 'requests' => 'Requests',
+            'next' => 'Next results', 'home' => 'Example articles', 'back' => 'Back to search',
+            'intro' => 'Find articles and technical records in the current edition.',
+            'location' => 'Page location', 'subarticle' => 'Subarticle', 'articlePath' => 'Article path',
+            'parentReturn' => 'Back to the parent article',
+            'contents' => 'Contents', 'views' => 'Article views', 'wiki' => 'Wiki',
+            'technical' => 'Technical record', 'export' => 'Export', 'parents' => 'Included in',
+            'history' => 'History', 'extract' => 'Export a section', 'sourceDetails' => 'Edition and citations',
+            'textLanguage' => 'Text language',
+            'original' => 'Read the standalone page', 'subarticleLink' => 'Open the full subarticle',
+            'transcript' => 'Transcript',
+            'sources' => 'Sources', 'reference' => 'Reference', 'credits' => 'Credits',
+            'evidence' => 'Technical sources', 'facts' => 'Facts', 'relations' => 'Relations',
+            'id' => 'Identifier', 'slug' => 'URL identifier', 'type' => 'Type',
+            'lang' => 'Language', 'revision' => 'Revision', 'edition' => 'Edition',
+            'documented' => 'Documented', 'estimated' => 'Estimated', 'disputed' => 'Disputed',
+            'unknown' => 'Unknown', 'missingValue' => 'No value recorded',
+        ],
+        'fr' => [
+            'chooser'=>'Plusieurs sujets portent ce titre. Choisissez celui que vous voulez lire.',
+            'group'=>'Homonymie', 'exact'=>'Titre exact',
+            'skip' => 'Aller au contenu', 'search' => 'Rechercher', 'query' => 'Rechercher dans les connaissances',
+            'hint' => 'Mot-clé ou titre',
+            'preferences' => 'Préférences', 'interfaceLanguage' => 'Langue de l’interface', 'theme' => 'Thème',
+            'dark' => 'Sombre', 'light' => 'Clair', 'languageUnavailable' => 'Aucune page équivalente disponible.',
+            'themeUnsaved' => 'Le thème s’applique uniquement à cette page.',
+            'results' => 'Résultats de recherche', 'empty' => 'Aucun résultat.', 'requests' => 'Demandes',
+            'next' => 'Résultats suivants', 'home' => 'Exemples d’articles', 'back' => 'Retour aux résultats',
+            'intro' => 'Trouvez des articles et des fiches techniques dans l’édition courante.',
+            'location' => 'Emplacement de la page', 'subarticle' => 'Sous-article', 'articlePath' => 'Chemin de l’article',
+            'parentReturn' => 'Retour à l’article parent',
+            'contents' => 'Sommaire', 'views' => 'Vues de l’article', 'wiki' => 'Wiki',
+            'technical' => 'Fiche technique', 'export' => 'Exporter', 'parents' => 'Dans',
+            'history' => 'Historique', 'extract' => 'Exporter une section', 'sourceDetails' => 'Édition et citations',
+            'textLanguage' => 'Langue du texte',
+            'original' => 'Lire la page autonome', 'subarticleLink' => 'Ouvrir le sous-article complet',
+            'transcript' => 'Transcription',
+            'sources' => 'Sources', 'reference' => 'Référence', 'credits' => 'Crédits',
+            'evidence' => 'Sources de la fiche technique', 'facts' => 'Faits', 'relations' => 'Relations',
+            'id' => 'Identifiant', 'slug' => 'Identifiant d’URL', 'type' => 'Type',
+            'lang' => 'Langue', 'revision' => 'Révision', 'edition' => 'Édition',
+            'documented' => 'Documenté', 'estimated' => 'Estimé', 'disputed' => 'Contesté',
+            'unknown' => 'Inconnu', 'missingValue' => 'Information non établie',
+        ],
+    ];
+
+    /** Render a resolved, rights-filtered projection without fetching visitor data. */
+    public static function render(
+        ?array $page,
+        array $urls,
+        string $lang,
+        string $query,
+        array $hits,
+        array $options = [],
+    ): string {
+        $lang = $lang === 'fr' ? 'fr' : 'en';
+        $t = self::LABELS[$lang];
+        $wikiHome = "/$lang/wiki/";
+        $requested = $options['contentLanguage'] ?? $lang;
+        $searchUrl = PagePaths::withLanguage($wikiHome, $requested, ['q'=>$query]);
+        $hasQuery = trim($query) !== '';
+        if ($hasQuery) {
+            foreach ($urls as &$url) {
+                if (($readerPath = self::path($url)) !== null) {
+                    $url = self::withQuery($readerPath, $query);
+                }
+            }
+            unset($url);
+            if (($view = self::path($options['view'] ?? null)) !== null) {
+                $options['view'] = self::withQuery($view, $query);
+            }
+        }
+        $error = $options['error'] ?? '';
+        $isHome = $page === null && !$hasQuery && $error === '' && !isset($options['detail']);
+        $brand = 'Omniscenda';
+        $title = $error !== '' ? $error : ($page['title'] ?? ($hasQuery ? $t['results'] : $brand));
+        if ($options['chooser'] ?? false) {
+            $title .= ' — ' . $t['group'];
+        }
+        $prefix = self::idPrefix($page['body'] ?? []);
+        $title = $options['detail']['title'] ?? $title;
+        $mainId = $prefix . 'content';
+        $alternate = self::path($options['alternate'] ?? null);
+        if ($page !== null && $alternate !== null && preg_match('~^/(?:fr|en)/wiki/?(?:\?|$)~', $alternate)) {
+            $alternate = null;
+        }
+        $html = '<!doctype html><html lang="' . $lang . '"><head><meta charset="utf-8">'
+            . '<meta name="viewport" content="width=device-width, initial-scale=1">'
+            . '<title>' . self::escape($title . ($title === $brand ? '' : ' · ' . $brand)) . '</title>'
+            . '<link rel="stylesheet" href="/reader/wiki.css">'
+            . '<script defer src="/reader/wiki.js"></script></head><body>'
+            . '<a class="skip" href="#' . $mainId . '">' . $t['skip'] . '</a>'
+            . '<header class="masthead"><div class="masthead-inner">'
+            . '<a class="brand" href="' . self::escape(PagePaths::withLanguage($wikiHome, $requested)) . '"><span class="mark" aria-hidden="true">O</span>'
+            . '<span>' . $brand . '</span></a>';
+        $search = self::searchForm($wikiHome, $query, $t, $requested);
+        $html .= ($isHome ? '' : $search) . '<div class="masthead-actions">'
+            . self::link($t['requests'], '/requests/?lang=' . $lang, ' class="request-link"')
+            . self::preferences($lang, $query, $t, $alternate)
+            . '</div></div></header><main id="' . $mainId . '" tabindex="-1" class="frame'
+            . ($isHome ? ' atlas' : '') . '">';
+
+        if ($error !== '') {
+            $html .= '<h1>' . self::escape($error) . '</h1>';
+        } elseif (isset($options['detail'])) {
+            $html .= ReadingHtml::render($options['kind'], $options['detail'], $urls, $requested);
+        } elseif ($page !== null) {
+            $html .= self::page($page, $urls, $t, $lang, $prefix, $hasQuery ? $searchUrl : null, $options);
+        } elseif ($hasQuery) {
+            $exact = 0;
+            foreach ($hits as &$hit) {
+                if (($hit['reason'] ?? '') === $t['exact']) {
+                    ++$exact;
+                    $hit['reason'] = '';
+                }
+            }
+            unset($hit);
+            $results = self::destinations($hits, $urls, $t, $options['searchParents'] ?? []);
+            $html .= '<h1>' . $t['results'] . '</h1><p class="search-term">' . self::escape($query) . '</p>';
+            if ($exact > 1) {
+                $html .= '<p class="context">' . $t['chooser'] . '</p>';
+            }
+            $html .= $results === '' ? '<p>' . $t['empty'] . '</p>' : $results;
+            if (($next = self::path($options['next'] ?? null)) !== null) {
+                $html .= '<p>' . self::link($t['next'], $next, ' rel="next"') . '</p>';
+            }
+        } else {
+            $html .= '<div class="atlas-search"><h1>' . $brand . '</h1>'
+                . '<p>' . $t['intro'] . '</p>' . $search . '</div>';
+            $highlights = self::destinations(self::homeExamples($options['home'] ?? [], $urls, $lang), $urls, $t);
+            if ($highlights !== '') {
+                $html .= '<section class="atlas-examples"><h2>' . $t['home'] . '</h2>' . $highlights . '</section>';
+            }
+        }
+
+        return $html . '</main></body></html>';
+    }
+
+    private static function searchForm(string $wikiHome, string $query, array $t, string $requested): string
+    {
+        return '<form class="search" role="search" method="get" action="' . $wikiHome . '">'
+            . (strlen($requested) > 2 ? '<input type="hidden" name="lang" value="' . self::escape($requested) . '">' : '')
+            . '<input type="search" name="q" maxlength="512" aria-label="' . self::escape($t['query'])
+            . '" placeholder="' . $t['hint'] . '" value="' . self::escape($query) . '">'
+            . '<button type="submit">' . $t['search'] . '</button></form>';
+    }
+
+    private static function preferences(string $lang, string $query, array $t, ?string $alternate): string
+    {
+        $names = ['en' => 'English', 'fr' => 'Français'];
+        $other = $lang === 'fr' ? 'en' : 'fr';
+        $html = '<details class="preferences" data-wiki-preferences><summary>'
+            . '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">'
+            . '<path d="M3 7h3m5 0h10M3 17h10m5 0h3"/><circle cx="8.5" cy="7" r="2.5"/><circle cx="15.5" cy="17" r="2.5"/></svg>'
+            . '<span>' . $t['preferences'] . '</span>'
+            . '</summary><div class="preferences-panel"><div class="preference-group"><p>' . $t['interfaceLanguage']
+            . '</p><div class="preference-options"><span aria-current="true"' . self::language($lang) . '>'
+            . $names[$lang] . '</span>';
+        if ($alternate !== null) {
+            $html .= self::link($names[$other], trim($query) === '' ? $alternate : self::withQuery($alternate, $query),
+                self::language($other) . ' hreflang="' . $other . '" data-wiki-alternate');
+        }
+        $html .= '</div>';
+        if ($alternate === null) {
+            $html .= '<p class="preference-note">' . $t['languageUnavailable'] . '</p>';
+        }
+        return $html . '</div><fieldset class="preference-group"><legend>' . $t['theme'] . '</legend>'
+            . '<div class="preference-options"><label><input type="radio" name="wiki-theme" value="dark"'
+            . ' data-wiki-theme checked> ' . $t['dark'] . '</label>'
+            . '<label><input type="radio" name="wiki-theme" value="light" data-wiki-theme> ' . $t['light']
+            . '</label></div></fieldset><p class="preference-note" role="status" data-wiki-theme-status="'
+            . self::escape($t['themeUnsaved']) . '"></p></div></details>';
+    }
+
+    private static function homeExamples(array $rows, array $urls, string $lang): array
+    {
+        $examples = [];
+        foreach ($rows as $item) {
+            $id = (string) $item['id'];
+            $path = self::path($urls[$id] ?? null);
+            if ($path === null || !preg_match("~\A/$lang/wiki/[^/?#]+\z~D", $path) || str_starts_with($id, 'group-')) {
+                continue;
+            }
+            $examples[$id] ??= $item;
+            if (count($examples) === 3) {
+                break;
+            }
+        }
+        return array_values($examples);
+    }
+
+    private static function page(
+        array $page,
+        array $urls,
+        array $t,
+        string $lang,
+        string $prefix,
+        ?string $searchUrl,
+        array $options,
+    ): string {
+        $body = $page['body'];
+        $article = $page['technical'] ?? null;
+        $technical = ($options['technical'] ?? false) === true && $article !== null;
+        $sources = self::sources($page['sources'], $t['sources'], $prefix . 'sources', $t);
+        $outline = self::outline($body);
+        if ($technical) {
+            $technicalSources = $article['sources'] === [] ? '' : '<ul><li>'
+                . self::link($t['evidence'], '#' . $prefix . 'technical-sources') . '</li></ul>';
+            $outline = '<li>' . self::link($t['technical'], '#' . $prefix . 'technical')
+                . $technicalSources . '</li>' . $outline;
+        }
+        if ($sources['html'] !== '') {
+            $outline .= '<li>' . self::link($t['sources'], '#' . $prefix . 'sources') . '</li>';
+        }
+
+        $chooser = $options['chooser'] ?? false;
+        $parents = self::parentLinks($page['parents'], $urls);
+        $view = self::path($options['view'] ?? null);
+        // A composed document may supply a title distinct from its subject's title.
+        $titleLang = ($article['title'] ?? null) === $page['title']
+            ? ($article['languages']['title']['lang'] ?? $article['lang'])
+            : $page['lang'];
+        $html = '<article><header class="article-header">';
+        if ($searchUrl !== null) {
+            $html .= '<p class="back">' . self::link($t['back'], $searchUrl) . '</p>';
+        }
+        $location = match (true) {
+            $technical => $t['technical'],
+            $chooser => $t['group'],
+            $parents !== '' => $t['subarticle'],
+            default => '',
+        };
+        if ($location !== '') {
+            $html .= '<nav class="page-location" aria-label="' . $t['location'] . '"><ol><li>'
+                . self::link($t['wiki'], "/$lang/wiki/") . '</li>';
+            if ($technical && $view !== null) {
+                $html .= '<li>' . self::link($page['title'], $view, self::language($titleLang)) . '</li>';
+            }
+            $html .= '<li aria-current="page">' . $location . '</li></ol></nav>';
+        }
+        $html .= '<h1><span' . self::language($titleLang) . '>' . self::escape($page['title']) . '</span>'
+            . ($chooser ? ' <span class="chooser-heading-note">— ' . $t['group'] . '</span>' : '') . '</h1>';
+        $html .= self::languageNote($titleLang, $lang, $t);
+        if (!empty($article['type'])) {
+            $html .= '<p class="identity-type"' . self::language($article['languages']['type']['lang'] ?? $article['lang'])
+                . '>' . self::escape($article['type']) . '</p>';
+        }
+        if ($parents !== '') {
+            $html .= '<nav class="parents" aria-label="' . $t['parentReturn'] . '"><span>' . $t['parentReturn']
+                . '</span><ul>' . $parents . '</ul></nav>';
+        }
+        $controls = '';
+        if ($article !== null) {
+            $current = $technical ? 'technical' : 'wiki';
+            $other = $technical ? 'wiki' : 'technical';
+            $selected = '<span class="selected" aria-current="page">' . $t[$current] . '</span>';
+            $switch = $view === null ? '' : self::link($t[$other], $view);
+            $controls = $technical ? $switch . $selected : $selected . $switch;
+        }
+        if (($history = self::path($options['history'] ?? null)) !== null) {
+            $controls .= self::link($t['history'], $history);
+        }
+        if ($article !== null && !$chooser) {
+            $query = '?id=' . rawurlencode($article['id']) . '&lang=' . ($options['contentLanguage'] ?? $lang);
+            $controls .= self::link($lang === 'fr' ? 'Explorer les liens' : 'Explore links', '/explore/' . $query);
+            if (isset($options['export']) || !empty($options['extracts'])) {
+                $controls .= self::link($lang === 'fr' ? 'Réutiliser' : 'Reuse', '/exports/' . $query);
+            }
+        }
+        if (($export = self::path($options['export'] ?? null)) !== null && !$chooser) {
+            $controls .= self::link($t['export'], $export, ' class="export"');
+        }
+        if ($controls !== '') {
+            $html .= '<nav class="views" aria-label="' . self::escape($t['views']) . '">' . $controls . '</nav>';
+        }
+
+        $html .= '</header><div class="article-layout">';
+        if ($outline !== '' && !$chooser) {
+            $html .= '<aside class="outline"><details open><summary>' . $t['contents'] . '</summary>'
+                . '<nav aria-label="' . $t['contents'] . '" data-wiki-outline><ul>' . $outline . '</ul></nav></details></aside>';
+        }
+        $html .= '<div class="reading">';
+        if ($chooser) {
+            $html .= '<p class="prose chooser-introduction">' . $t['chooser'] . '</p>';
+        }
+        if ($technical) {
+            $html .= self::technical($article, $page, $urls, $t, $prefix);
+        }
+        $html .= self::nodes($body, $urls, $sources['refs'], $t, $lang, 2, chooser: $chooser);
+        if (!$technical && !empty($article['relations'])) {
+            $related = '';
+            foreach ($article['relations'] as $edge) {
+                if (($url = self::path($urls[$edge['target']] ?? null)) !== null) {
+                    $related .= '<li>' . self::link($edge['label'], $url);
+                    if (($edge['type'] ?? '') !== '') {
+                        $related .= '<small class="context">' . self::escape($edge['type']) . '</small>';
+                    }
+                    $related .= '</li>';
+                }
+            }
+            if ($related !== '') {
+                $html .= '<section class="endmatter"><h2>' . $t['relations'] . '</h2><ul class="related">'
+                    . $related . '</ul></section>';
+            }
+        }
+        $html .= $sources['html'];
+        if (!empty($options['extracts'])) {
+            $sections = '';
+            foreach ($body as $node) {
+                $extract = self::path($options['extracts'][$node['key']] ?? null);
+                if ($extract !== null && !empty($node['heading'])) {
+                    $sections .= '<li>' . self::link($node['heading'], $extract,
+                        self::language($node['lang'] ?? null)) . '</li>';
+                }
+            }
+            if ($sections !== '') {
+                $html .= '<details class="extract"><summary>' . $t['extract']
+                    . '</summary><ul>' . $sections . '</ul></details>';
+            }
+        }
+
+        if ($page['credits'] !== []) {
+            $html .= '<section class="endmatter"><h2>' . $t['credits'] . '</h2><ul>';
+            foreach ($page['credits'] as $credit) {
+                $html .= '<li>' . self::escape($credit) . '</li>';
+            }
+            $html .= '</ul></section>';
+        }
+        if ($chooser && isset($export)) {
+            $html .= '<p class="chooser-export">' . self::link($t['export'], $export) . '</p>';
+        }
+        return $html . '</div></div></article>';
+    }
+
+    private static function outline(array $nodes): string
+    {
+        $html = '';
+        foreach ($nodes as $node) {
+            $children = self::outline($node['children'] ?? []);
+            $heading = $node['heading'] ?? '';
+            if ($heading === '') {
+                $html .= $children;
+                continue;
+            }
+            $html .= '<li>' . self::link($heading, '#' . rawurlencode($node['key']), self::language($node['lang'] ?? null))
+                . ($children === '' ? '' : '<ul>' . $children . '</ul>') . '</li>';
+        }
+        return $html;
+    }
+
+    private static function nodes(array $nodes, array $urls, array $refs, array $t, string $locale, int $depth,
+        ?string $announced = null, bool $chooser = false): string
+    {
+        $html = '';
+        foreach ($nodes as $node) {
+            $kind = $node['kind'];
+            $heading = $node['heading'] ?? '';
+            $actual = $node['lang'] ?? null;
+            $lang = self::language($actual);
+            $anchor = ' id="' . self::escape($node['key']) . '" tabindex="-1"';
+            $citations = self::citations($node['refs'] ?? [], $refs, $t, $locale);
+            $headingHtml = $heading === '' ? '' : self::heading($heading, $depth, $anchor . $lang);
+            $element = match ($kind) {
+                'section', 'include_page' => $heading === '' ? 'div' : 'section',
+                default => 'div',
+            };
+            $html .= '<' . $element . ($heading === '' ? $anchor : '') . ' class="node node-'
+                . self::escape($kind) . '">';
+            foreach ($node['aliases'] ?? [] as $alias) {
+                $html .= '<span id="' . self::escape($alias) . '" tabindex="-1"></span>';
+            }
+            $html .= $headingHtml;
+
+            $text = $node['text'] ?? '';
+            if ($kind === 'timeline' && isset($node['calendar_method'])) {
+                $html .= '<p class="calendar-method"' . $lang . '>' . self::escape($node['calendar_method']) . '</p>';
+            }
+            $hasText = $heading !== '' || $text !== '';
+            $children = self::nodes($node['children'] ?? [], $urls, $refs, $t, $locale,
+                $depth + (int)($heading !== ''), $hasText ? $actual : $announced);
+            $original = in_array($kind, ['include_page', 'list'], true)
+                ? self::path($urls[$node['target'] ?? ''] ?? null) : null;
+            if ($hasText && $actual !== $announced) {
+                $html .= self::languageNote($actual, $locale, $t);
+            }
+            if ($text !== '') {
+                // A collection's scope note is in the interface language.
+                $html .= self::prose($text, $kind === 'list' ? '' : $lang, $urls, $citations);
+                $citations = '';
+            }
+            if ($original !== null) {
+                $description = $heading === '' ? '' : ' aria-describedby="' . self::escape($node['key']) . '"';
+                $label = $kind === 'include_page' ? $t['subarticleLink'] : $t['original'];
+                $html .= '<p class="original">' . self::link($label, $original, $description) . '</p>';
+            }
+
+            $html .= match ($kind) {
+                'layout' => self::layout($node['layout'] ?? [], $children),
+                'separator' => '<hr>',
+                'figure' => self::figure($node['media'] ?? [], $lang, $t),
+                'list', 'facts', 'timeline' => self::items($node['items'] ?? [], $kind, $actual, $urls, $refs, $t,
+                    $chooser && $node['key'] === 'meanings'),
+                default => '',
+            };
+            if ($kind !== 'layout') {
+                $html .= $children;
+            }
+            $html .= $citations . '</' . $element . '>';
+        }
+        return $html;
+    }
+
+    private static function layout(array $options, string $children): string
+    {
+        $flow = $options['flow'] ?? 'stack';
+        $count = $flow === 'stack' ? 1 : ($options['count'] ?? 'auto');
+        $width = $options['min_width_em'] ?? ($flow === 'gallery' ? 12 : 20);
+        return '<div class="columns" data-gap="' . self::escape($options['gap'] ?? 'normal')
+            . '" data-width="' . max(8, min(80, (float)$width)) . '" data-count="'
+            . max(1, min(12, $count === 'auto' ? 12 : (int)$count)) . '">' . $children . '</div>';
+    }
+
+    private static function heading(string $text, int $depth, string $attributes): string
+    {
+        if ($depth <= 6) {
+            return '<h' . $depth . $attributes . '>' . self::escape($text) . '</h' . $depth . '>';
+        }
+        return '<div class="deep-heading" role="heading" aria-level="' . $depth . '"' . $attributes
+            . '>' . self::escape($text) . '</div>';
+    }
+
+    private static function prose(string $text, string $lang, array $urls, string $citations = ''): string
+    {
+        $paragraphs = preg_split('/\R(?:[ \t]*\R)+/u', trim($text)) ?: [$text];
+        $html = [];
+        foreach ($paragraphs as $paragraph) {
+            $parts = preg_split('/\[([^\[\]\r\n]+)\]\(([^()\s]+)\)/u', $paragraph, -1, PREG_SPLIT_DELIM_CAPTURE);
+            $rendered = '';
+            foreach (array_chunk($parts ?: [$paragraph], 3) as $part) {
+                $rendered .= self::escape($part[0]);
+                if (isset($part[2])) {
+                    $url = self::path($urls[$part[2]] ?? null);
+                    $rendered .= $url === null ? self::escape($part[1]) : self::link($part[1], $url);
+                }
+            }
+            $html[] = $rendered;
+        }
+        $html[array_key_last($html)] .= $citations;
+        return '<p class="prose"' . $lang . '>' . implode('</p><p class="prose"' . $lang . '>', $html) . '</p>';
+    }
+
+    private static function figure(array $media, string $lang, array $t): string
+    {
+        $url = self::path($media['url'] ?? null);
+        $mime = $media['mime'] ?? '';
+        $alt = $media['alt'] ?? '';
+        $caption = $media['caption'] ?? '';
+        $credit = $media['credit'] ?? '';
+        $license = $media['license'] ?? '';
+        $transcript = $media['transcript'] ?? '';
+        $languages = $media['languages'] ?? [];
+        $accessibleName = $alt !== '' ? $alt : $caption;
+        $nameLang = self::language($languages[$alt !== '' ? 'alt' : 'caption'] ?? null) ?: $lang;
+        $markup = '';
+        if ($url !== null && str_starts_with($mime, 'image/')) {
+            $markup = '<img src="' . self::escape($url) . '" alt="' . self::escape($alt) . '"'
+                . (self::language($languages['alt'] ?? null) ?: $lang) . '>';
+        } elseif ($url !== null && (str_starts_with($mime, 'audio/') || str_starts_with($mime, 'video/'))) {
+            $tag = str_starts_with($mime, 'audio/') ? 'audio' : 'video';
+            $markup = '<' . $tag . ' controls preload="none"' . $nameLang
+                . ($accessibleName === '' ? '' : ' aria-label="' . self::escape($accessibleName) . '"')
+                . '><source src="' . self::escape($url) . '" type="' . self::escape($mime) . '"></' . $tag . '>';
+        }
+        if ($url !== null && $mime === 'application/pdf') {
+            $markup = self::link($accessibleName, $url, $nameLang) . ' (PDF)';
+        }
+        if ($markup === '' && $caption === '' && $credit === '' && $transcript === '') {
+            return '';
+        }
+        if ($transcript !== '') {
+            $markup .= '<details class="transcript"><summary>' . $t['transcript'] . '</summary>'
+                . '<p class="prose"' . (self::language($languages['transcript'] ?? null) ?: $lang)
+                . '>' . self::escape($transcript) . '</p></details>';
+        }
+        if ($caption !== '' || $credit !== '') {
+            $credit .= $license === '' ? '' : ' (' . $license . ')';
+            $markup .= '<figcaption' . (self::language($languages['caption'] ?? null) ?: $lang) . '>'
+                . self::escape($caption) . ($credit === '' ? '' : '<small'
+                    . self::language($languages['credit'] ?? null) . '>' . self::escape($credit) . '</small>')
+                . '</figcaption>';
+        }
+        return '<figure>' . $markup . '</figure>';
+    }
+
+    private static function parentLinks(array $parents, array $urls): string
+    {
+        $html = '';
+        foreach ($parents as $parent) {
+            $url = self::path($urls[$parent['id']] ?? null);
+            if ($url !== null) {
+                $html .= '<li>' . self::link($parent['title'], self::withAnchor($url, $parent['anchor']),
+                    self::language($parent['lang'] ?? null)) . '</li>';
+            }
+        }
+        return $html;
+    }
+
+    private static function destinations(array $rows, array $urls, array $t, array $parentsById = []): string
+    {
+        $html = '';
+        $titles = [];
+        foreach ($rows as $item) {
+            if (self::path($urls[$item['id']] ?? null) !== null) {
+                $title = mb_strtolower(trim($item['title']));
+                $titles[$title] = ($titles[$title] ?? 0) + 1;
+            }
+        }
+        foreach ($rows as $item) {
+            $url = self::path($urls[$item['id']] ?? null);
+            if ($url === null) {
+                continue;
+            }
+            $showPath = $titles[mb_strtolower(trim($item['title']))] > 1;
+            $html .= '<li>' . self::destination($item, self::withAnchor($url, $item['anchor'] ?? ''),
+                $item['lang'] ?? null, $showPath ? $t['articlePath'] : '');
+            foreach (['context', 'reason'] as $field) {
+                if (($item[$field] ?? '') !== '') {
+                    $html .= '<p class="' . $field . '"' . self::language($item[$field . '_lang'] ?? null)
+                        . '>' . self::escape($item[$field]) . '</p>';
+                }
+            }
+            $parents = self::parentLinks($parentsById[$item['id']] ?? [], $urls);
+            if ($parents !== '') {
+                $html .= '<div class="parents"><span>' . $t['parents'] . '</span><ul>' . $parents . '</ul></div>';
+            }
+            $html .= '</li>';
+        }
+        return $html === '' ? '' : '<ul class="destinations">' . $html . '</ul>';
+    }
+
+    private static function destination(array $item, string $target, ?string $lang, string $pathLabel = ''): string
+    {
+        $type = $item['type'] ?? '';
+        if ($type === '' && $pathLabel === '') {
+            return self::link($item['title'], $target, self::language($lang));
+        }
+        $html = '<a href="' . self::escape($target) . '"><span' . self::language($lang) . '>'
+            . self::escape($item['title']) . '</span>';
+        if ($type !== '') {
+            $html .= '<span class="destination-type"' . self::language($item['type_lang'] ?? null) . '> · '
+                . self::escape($type) . '</span>';
+        }
+        if ($pathLabel !== '' && preg_match('~^/(?:fr|en)/wiki/([^/?#]+)~', $target, $path)) {
+            $html .= '<span class="destination-path">' . $pathLabel . ' · <code>'
+                . self::escape(rawurldecode($path[1])) . '</code></span>';
+        }
+        return $html . '</a>';
+    }
+
+    private static function items(array $rows, string $kind, ?string $lang, array $urls, array $refs, array $t,
+        bool $showPath = false): string
+    {
+        if ($rows === []) {
+            return '';
+        }
+        $list = $kind === 'timeline' ? 'ol' : 'ul';
+        $html = '<' . $list . ' class="items">';
+        foreach ($rows as $item) {
+            $target = self::path($urls[$item['target'] ?? ''] ?? null);
+            $itemLang = $item['lang'] ?? $lang;
+            $date = $item['date'] ?? '';
+            $html .= '<li>';
+            if ($date !== '') {
+                $html .= '<span class="date">' . self::date($date) . '</span> ';
+            }
+            $html .= $target === null
+                ? '<span' . self::language($itemLang) . '>' . self::escape($item['title']) . '</span>'
+                : self::destination($item, $target, $itemLang, $showPath ? $t['articlePath'] : '');
+            if (array_key_exists('value', $item)) {
+                $html .= ' <span class="value">' . self::escape(self::value($item['value'], $t)) . '</span>';
+            }
+            if (($status = $item['status'] ?? '') !== '') {
+                $html .= ' <span class="status">' . self::escape($t[$status] ?? $status) . '</span>';
+            }
+            $html .= self::citations($item['refs'] ?? [], $refs, $t);
+            foreach (['context', 'reason'] as $field) {
+                if (($item[$field] ?? '') !== '') {
+                    $actual = $item[$field . '_lang'] ?? $itemLang;
+                    $html .= '<p class="' . $field . '"' . self::language($actual) . '>' . self::escape($item[$field]) . '</p>';
+                }
+            }
+            $html .= '</li>';
+        }
+        return $html . '</' . $list . '>';
+    }
+
+    private static function technical(array $article, array $page, array $urls, array $t, string $prefix): string
+    {
+        // The article projection uses local source IDs. The composition may reuse those IDs for other evidence.
+        $internal = array_column($page['sources'], 'internal', 'id');
+        $rows = $article['sources'];
+        $qualifier = rawurlencode($article['id']) . ':' . $article['revision'] . ':';
+        foreach ($rows as &$source) {
+            $qualified = $qualifier . rawurlencode($source['id']);
+            if (isset($internal[$qualified])) {
+                $source['internal'] = $internal[$qualified];
+            }
+        }
+        unset($source);
+        $sources = self::sources($rows, $t['evidence'], $prefix . 'technical-sources', $t, 3);
+        $html = '<section class="technical">' . self::heading($t['technical'], 2, ' id="' . $prefix
+            . 'technical" tabindex="-1"') . '<dl class="metadata">';
+        foreach (['id', 'slug', 'type', 'lang', 'revision', 'edition'] as $key) {
+            $value = $key === 'edition' ? ($page['edition'] ?? null) : ($article[$key] ?? null);
+            if (is_scalar($value) && $value !== '') {
+                $lang = $key === 'type' ? self::language($article['languages']['type']['lang'] ?? $article['lang']) : '';
+                $html .= '<div><dt>' . $t[$key] . '</dt><dd' . $lang . '>' . self::escape((string)$value) . '</dd></div>';
+            }
+        }
+        $html .= '</dl>';
+        if ($article['facts'] !== []) {
+            $html .= '<h3>' . $t['facts'] . '</h3>' . self::items(
+                array_map(static fn(array $fact): array => ['title' => $fact['label']] + $fact, $article['facts']),
+                'facts',
+                $article['lang'],
+                $urls,
+                $sources['refs'],
+                $t,
+            );
+        }
+        if ($article['relations'] !== []) {
+            $html .= '<h3>' . $t['relations'] . '</h3><ul class="items">';
+            foreach ($article['relations'] as $relation) {
+                $title = $relation['label'];
+                $target = self::path($urls[$relation['target']] ?? null);
+                $html .= '<li>' . ($target === null ? self::escape($title) : self::link($title, $target))
+                    . '<small class="context">' . self::escape(str_replace('_', ' ', $relation['kind'])) . '</small></li>';
+            }
+            $html .= '</ul>';
+        }
+        if (($article['attribution'] ?? '') !== '') {
+            $html .= '<p class="context">' . self::escape($article['attribution']) . '</p>';
+        }
+        return $html . $sources['html'] . '</section>';
+    }
+
+    private static function sources(array $rows, string $heading, string $id, array $t, int $depth = 2): array
+    {
+        $refs = [];
+        $html = '';
+        foreach ($rows as $source) {
+            if (isset($refs[$source['id']])) {
+                continue;
+            }
+            $number = count($refs) + 1;
+            $target = $id . '-' . $number;
+            $refs[$source['id']] = ['number' => $number, 'target' => $target];
+            $title = $source['title'];
+            $url = $source['url'];
+            $parts = parse_url($url);
+            $href = filter_var($url, FILTER_VALIDATE_URL) !== false
+                && in_array(strtolower($parts['scheme'] ?? ''), ['http', 'https'], true)
+                && isset($parts['host']) && !isset($parts['user']) && !isset($parts['pass']);
+            $html .= '<li id="' . $target . '" tabindex="-1">'
+                . ($href ? self::link($title, $url) : self::escape($title));
+            if ($source['locator'] !== '') {
+                $html .= '<span class="context">' . self::escape($source['locator']) . '</span>';
+            }
+            if (($internal = self::path($source['internal'] ?? null)) !== null) {
+                $html .= '<small class="context">' . self::link($t['sourceDetails'], $internal) . '</small>';
+            }
+            if (($source['attribution'] ?? '') !== '' && $source['attribution'] !== $title) {
+                $html .= '<small class="context">' . self::escape($source['attribution']) . '</small>';
+            }
+            $html .= '</li>';
+        }
+        return [
+            'refs' => $refs,
+            'html' => $html === '' ? '' : '<section class="endmatter">'
+                . self::heading($heading, $depth, ' id="' . $id . '" tabindex="-1"') . '<ol>' . $html . '</ol></section>',
+        ];
+    }
+
+    private static function citations(array $ids, array $refs, array $t, ?string $locale = null): string
+    {
+        $html = [];
+        foreach (array_unique($ids) as $id) {
+            if (isset($refs[$id])) {
+                ['number' => $number, 'target' => $target] = $refs[$id];
+                $html[] = self::link("[$number]", '#' . $target, ' aria-label="' . $t['reference'] . ' ' . $number . '"');
+            }
+        }
+        return $html === [] ? '' : ' <sup class="citations"' . self::language($locale) . '>'
+            . implode(' ', $html) . '</sup>';
+    }
+
+    private static function idPrefix(array $nodes, string $prefix = 'uk-'): string
+    {
+        // Keep published fragment keys verbatim and move generated IDs out of their way.
+        foreach ($nodes as $node) {
+            while (str_starts_with($node['key'], $prefix)) {
+                $prefix .= '-';
+            }
+            $prefix = self::idPrefix($node['children'] ?? [], $prefix);
+        }
+        return $prefix;
+    }
+
+    private static function date(string $date): string
+    {
+        $text = self::escape($date);
+        if (preg_match('/\A([0-9]{4})(?:-(0[1-9]|1[0-2])(?:-([0-9]{2}))?)?\z/', $date, $parts)
+            && (int)$parts[1] > 0 && (!isset($parts[3]) || checkdate((int)$parts[2], (int)$parts[3], (int)$parts[1]))) {
+            return '<time datetime="' . $text . '">' . $text . '</time>';
+        }
+        return $text;
+    }
+
+    private static function value(mixed $value, array $t): string
+    {
+        return match (true) {
+            $value === null => $t['missingValue'],
+            is_string($value) => $value,
+            default => json_encode($value, JSON_UNESCAPED_UNICODE | JSON_PRESERVE_ZERO_FRACTION | JSON_THROW_ON_ERROR),
+        };
+    }
+
+    private static function path(mixed $value): ?string
+    {
+        return is_string($value) && str_starts_with($value, '/') && !str_starts_with($value, '//')
+            && strpbrk($value, "\\") === false && !preg_match('/[\x00-\x20\x7f]/', $value) ? $value : null;
+    }
+
+    private static function withAnchor(string $url, string $anchor): string
+    {
+        return $anchor === '' ? $url : explode('#', $url, 2)[0] . '#' . rawurlencode($anchor);
+    }
+
+    private static function withQuery(string $url, string $query): string
+    {
+        [$address, $fragment] = array_pad(explode('#', $url, 2), 2, null);
+        [$path, $parameters] = array_pad(explode('?', $address, 2), 2, null);
+        if (!preg_match('~\A/(?:reader/?|(?:fr|en)/(?:wiki/?|wiki/[^/]+(?:/technical)?|help/reading))\z~D', $path)
+            || preg_match('/(?:^|&)q(?:=|&|$)/', $parameters ?? '')) {
+            return $url;
+        }
+        return $address . ($parameters === null ? '?' : '&') . 'q=' . rawurlencode($query)
+            . ($fragment === null ? '' : '#' . $fragment);
+    }
+
+    private static function link(string $label, string $url, string $attributes = ''): string
+    {
+        return '<a href="' . self::escape($url) . '"' . $attributes . '>' . self::escape($label) . '</a>';
+    }
+
+    private static function language(?string $lang): string
+    {
+        return $lang === null || $lang === '' ? '' : ' lang="' . self::escape($lang) . '"';
+    }
+
+    private static function languageNote(?string $lang, string $locale, array $t): string
+    {
+        if ($lang === null || $lang === '' || strcasecmp($lang, $locale) === 0) {
+            return '';
+        }
+        $names = $locale === 'fr' ? ['en'=>'anglais', 'fr'=>'français'] : ['en'=>'English', 'fr'=>'French'];
+        return '<p class="language-note">' . $t['textLanguage'] . ' · ' . self::escape($names[$lang] ?? $lang) . '</p>';
+    }
+
+    private static function escape(string $text): string
+    {
+        return htmlspecialchars($text, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
+    }
+}
