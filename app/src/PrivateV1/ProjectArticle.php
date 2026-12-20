@@ -53,7 +53,15 @@ final class ProjectArticle
             'variants'=>$variants, 'evidenceDigest'=>$digest,
         ];
         $state['catalogVersion'] ??= 1;
-        PageLibrary::reserve($state);
+        // Adding a bundled article must not recompute paths for unrelated records.
+        $addition = [
+            'catalog'=>[$id=>$state['catalog'][$id]],
+            'pageRegistry'=>$state['pageRegistry'] ?? [],
+            'legacyPaths'=>$state['legacyPaths'] ?? [],
+        ];
+        PageLibrary::reserve($addition);
+        $state['pageRegistry'] = $addition['pageRegistry'];
+        $state['legacyPaths'] = $addition['legacyPaths'];
         foreach (['fr','en'] as $lang) {
             $article = PageLibrary::build($state, $lang, false)['pages'][$id]['technical'] ?? [];
             if (count($article['sections'] ?? []) !== count($sections)

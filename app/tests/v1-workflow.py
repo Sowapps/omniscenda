@@ -96,12 +96,14 @@ def exercise():
             return json.loads(subprocess.check_output(["php","bin/catalogue.php","fr","read"],
                               cwd=APP, env=dict(os.environ, OS_PRIVATE_HOME=app.home)))["articles"]
         articles = catalogue()
-        assert len(articles) == 1 and articles[0]["title"] == claims[0]["text"], articles
+        project, = [article for article in articles if article["id"] == "omniscenda"]
+        added, = [article for article in articles if article["id"] != "omniscenda"]
+        assert added["title"] == claims[0]["text"]
         profile = dict(id="Registre fictif", edition="Edition 1", classification="identified",
                        grants=[{"use": use} for use in ("read","reference","store")])
         blocked = app.call(app.root, "S02", **profile, revision=0, reason="Review the use permission",
                            restrictions=[{"use":"reference"}])
-        assert not catalogue()
+        assert catalogue() == [project]
         app.call(app.root, "S02", **profile, revision=blocked["profile"]["revision"],
                  reason="Confirmed permission", restrictions=[])
         assert catalogue() == articles
@@ -137,7 +139,7 @@ def exercise():
         successor = app.call(app.root, "D12", id=decision, previewId=preview["id"], reason="Hold pending review")
         assert catalogue() == articles
         app.call(app.root, "D13", id=successor["id"], decisionId=successor["id"], revision=args["revision"])
-        assert not catalogue()
+        assert catalogue() == [project]
         print("Discovery, review, publication, backup, isolation, challenge and human reversal passed.")
 
 
