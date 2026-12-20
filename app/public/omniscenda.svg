@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>Omniscenda</title>
+  <path fill="#42cdd1" d="M3.72 42A30 30 0 0 1 56.72 15H33C14 15 14 35.5 32 35.5C38 35.5 38 42 31 42Z"/>
+  <path fill="#2887b6" transform="rotate(180 32 32)" d="M3.72 42A30 30 0 0 1 56.72 15H33C14 15 14 35.5 32 35.5C38 35.5 38 42 31 42Z"/>
+</svg>

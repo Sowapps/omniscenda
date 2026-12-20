@@ -12,8 +12,7 @@
 body {margin:auto; max-width:110rem; padding:0 var(--gap) 3rem; overflow-wrap:anywhere}
 header, #options, .actions, .row {display:flex; align-items:center; flex-wrap:wrap; gap:.75rem}
 header {justify-content:space-between; border-bottom:1px solid var(--line); padding:1rem 0}
-#brand {color:var(--ink); font-weight:800; letter-spacing:-.03em; text-decoration:none; font-size:1.15rem}
-#brand b {color:var(--accent); font-size:1.6rem; line-height:1; letter-spacing:-.08em; margin-right:.25rem}
+#brand {display:inline-flex; align-items:center; gap:.55rem; color:var(--ink); font-weight:800; letter-spacing:-.03em; text-decoration:none; font-size:1.15rem}
 a,summary {color:var(--accent); text-underline-offset:.18em; cursor:pointer}
 .frame {display:grid; grid-template-columns:clamp(13rem,18vw,17rem) 1fr; gap:var(--gap); margin-top:var(--gap)}
 nav {display:flex; flex-direction:column; gap:.25rem; align-self:start}

@@ -76,6 +76,13 @@ final class Http
             return (new JsonResponse(self::description()))->prepare($r);
         }
         $route = explode('?', $path, 2)[0];
+        if ($route === '/omniscenda.svg' && in_array($r->getRealMethod(), ['GET', 'HEAD'], true)) {
+            $icon = file_get_contents(dirname(__DIR__, 2) . '/public/omniscenda.svg');
+            if ($icon === false) {
+                throw new \RuntimeException('Missing application icon.');
+            }
+            return (new Response($icon, 200, ['Content-Type'=>'image/svg+xml']))->prepare($r);
+        }
         if (str_starts_with($route, '/v1/') || str_starts_with($route, '/v2/')) {
             return Application::route($r, $route, $home);
         }

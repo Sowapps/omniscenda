@@ -103,11 +103,13 @@ final class WikiHtml
         $html = '<!doctype html><html lang="' . $lang . '"><head><meta charset="utf-8">'
             . '<meta name="viewport" content="width=device-width, initial-scale=1">'
             . '<title>' . self::escape($title . ($title === $brand ? '' : ' · ' . $brand)) . '</title>'
+            . '<link rel="icon" type="image/svg+xml" href="/omniscenda.svg">'
             . '<link rel="stylesheet" href="/reader/wiki.css">'
             . '<script defer src="/reader/wiki.js"></script></head><body>'
             . '<a class="skip" href="#' . $mainId . '">' . $t['skip'] . '</a>'
             . '<header class="masthead"><div class="masthead-inner">'
-            . '<a class="brand" href="' . self::escape(PagePaths::withLanguage($wikiHome, $requested)) . '"><span class="mark" aria-hidden="true">O</span>'
+            . '<a class="brand" href="' . self::escape(PagePaths::withLanguage($wikiHome, $requested)) . '">'
+            . '<img class="mark" src="/omniscenda.svg" alt="" width="34" height="34">'
             . '<span>' . $brand . '</span></a>';
         $search = self::searchForm($wikiHome, $query, $t, $requested);
         $html .= ($isHome ? '' : $search) . '<div class="masthead-actions">'

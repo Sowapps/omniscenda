@@ -3,7 +3,8 @@
 Open `/en/wiki/` for English or `/fr/wiki/` for French. The home page offers
 a search field and up to three examples from the current readable edition.
 Use a title or a keyword. An empty search returns the home page. To ask for
-missing knowledge, follow **Knowledge requests** in the header.
+missing knowledge, follow **Requests** in the header and sign in with your
+personal key.
 
 ## Read and navigate
 

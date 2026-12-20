@@ -2,6 +2,10 @@
 
 Read `GET /openapi.json` on the local application or run `php bin/console api:describe` from `app/`. Each HTTP action identifies the catalogue entry with `x-operation` and the transport contract with `x-contract-version`. The console command list is available through `php bin/console list`.
 
+The static application icon is available via `GET /omniscenda.svg` and
+`HEAD /omniscenda.svg` without a key, including in restricted mode. It
+requires no parameters and returns `image/svg+xml`.
+
 The operation is selected by HTTP method and path, or by console command. The registered service accepts loopback HTTP with matching Host and, when supplied, matching Origin. Protected operations use a bearer credential or personal session cookie. Anonymous reading depends on `OS_READER_MODE`. A console caller supplies its credential through `--key-file`, pointing to an owner-only file. Local maintenance and offline export verification use the console under the application user's OS permissions. Obtain and revoke application credentials through the account operations described in [Accounts](accounts.md).
 
 ## Requests and responses
