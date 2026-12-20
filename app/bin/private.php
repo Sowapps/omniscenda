@@ -30,6 +30,7 @@ try {
         echo <<<'HELP'
         Run php bin/private.php COMMAND from the platform root.
         init                    Create private data and key directories and the founder key
+        project KEY_FILE        Install the bundled project article if absent (founder only)
         issue ROLE              Issue a new local credential (founder, author, reviewer, validator, worker)
         revoke ROLE             Revoke the current credential
         grants help             Manage named mission grants with the founder credential on stdin
@@ -81,12 +82,17 @@ try {
         case 'revoke':
             $service->grant($arg, $cmd === 'issue');
             break;
+        case 'project':
         case 'call':
-            $file = $argv[3] ?? '';
+            $file = $cmd === 'project' ? $arg : ($argv[3] ?? '');
             if (!is_file($file) || is_link($file)) {
                 throw new RuntimeException('Key file required.');
             }
             $key = trim((string)file_get_contents($file, false, null, 0, 257));
+            if ($cmd === 'project') {
+                echo json_encode($service->installProject($key), JSON_THROW_ON_ERROR), "\n";
+                break;
+            }
             $body = stream_get_contents(STDIN, Service::MAX_BYTES + 1);
             $result = $service->call($key, $arg, $body);
             echo json_encode($result, JSON_UNESCAPED_UNICODE | JSON_THROW_ON_ERROR), "\n";

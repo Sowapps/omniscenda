@@ -36,6 +36,20 @@ final readonly class Service
         });
     }
 
+    /** CLI only. The caller cannot supply or replace content. */
+    public function installProject(string $key): array
+    {
+        return $this->locked(LOCK_SH, function () use ($key): array {
+            $actor = (new Access($this->home . '/keys'))->authenticate($key);
+            if ($actor['role'] !== 'founder') {
+                throw new DomainException('Founder access required.');
+            }
+            return (new Store($this->home . '/data'))->transaction(
+                static fn(array &$state): array => ProjectArticle::install($state, $actor['id'])
+            );
+        });
+    }
+
     /** CLI-only correction of one reviewed article within its existing release terms. */
     public function correct(string $key, array $row, array $plan, string $digest, array $reviews = []): array
     {

@@ -53,7 +53,7 @@ final class OpticsHost
         return new HostContext(
             dirname(__DIR__, 2) . '/fixtures/optics',
             $profile === 'integrity-mismatch' ? str_repeat('0', 64)
-                : 'e52904c0975622065ff04628d6e1d8245869c0d5360098c4d743b3988e1cd005',
+                : 'aabe7abfdf7ad8894f7231f2d93299c8b8f47953184a0ba2bc1c4e5b919e80e7',
             $snapshot, $audience, $purpose, $scope, 'optics-policy-1', 'optics-policy-1',
             $cut, $cut, array_keys($bindings), $bindings,
             new PolicyFrame(true, $snapshot, $cut, $audience, $purpose, $scope, $rules),

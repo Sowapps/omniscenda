@@ -99,6 +99,8 @@ def php_instance(php: Path, home: Path, *args: str, body: str = "") -> None:
     if result.returncode:
         if args[0] == "init":
             raise RuntimeError("The PHP initializer failed. Check the local platform and filesystem.")
+        if args[0] == "project":
+            raise RuntimeError("Could not install the Omniscenda article.")
         raise RuntimeError("The PHP list probe failed. Check founder access and instance state.")
 
 
@@ -116,6 +118,7 @@ def initialize(php: Path, home: Path) -> bool:
     with tempfile.TemporaryDirectory(prefix=".os-install-", dir=home.parent) as work:
         staged = Path(work) / "instance"
         php_instance(php, staged, "init")
+        php_instance(php, staged, "project", str(staged / "keys/founder.key"))
         validate_instance(php, staged)
         result = subprocess.run(
             [php, PLATFORM / "bin/console", "repository:verify"], cwd=PLATFORM,

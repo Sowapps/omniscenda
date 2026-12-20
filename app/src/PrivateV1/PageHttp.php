@@ -186,7 +186,7 @@ final class PageHttp
                     $pages[$hit['id']]['parents'] ?? [],
                     static fn(array $parent): bool => isset($urls[$parent['id']])));
             }
-            $featured = array_unique(array_merge(['osdemo-001','osdemo-022','osdemo-019'], array_keys($pages)));
+            $featured = array_unique(array_merge(['omniscenda','osdemo-001','osdemo-022','osdemo-019'], array_keys($pages)));
             foreach ($featured as $key) {
                 if ($query !== '' || count($options['home'] ?? []) >= 3) {
                     break;

@@ -46,6 +46,18 @@ inside the instance. Success requires an HTTP 200 from the workspace and HTTP
 401 from an anonymous private list request. The command displays the URL, PID,
 and location of the founder key file.
 
+## Project article
+
+The standard installer adds the bilingual [Omniscenda article](http://127.0.0.1:18090/fr/wiki/omniscenda) to a new instance. It uses the same catalogue, citations and reading permissions as other articles. Its first edition permits reading and references only.
+
+Existing workspaces are left intact. To add the article to one, set `OS_PRIVATE_HOME` to the absolute instance path and use the founder key file from that instance. Run from `app/`.
+
+```sh
+php bin/private.php project "$OS_PRIVATE_HOME/keys/founder.key"
+```
+
+The command reports `installed` or `preserved`. It never replaces an existing record, including a withdrawn one. The lower-level `init` command still creates an empty workspace for restoration.
+
 ## Open and verify access
 
 Open the reported loopback URL and enter the key from the reported private file

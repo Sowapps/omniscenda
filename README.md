@@ -1,6 +1,6 @@
 # Omniscenda
 
-**Omni + scenda** evokes knowledge in all its forms. Read an article, trace an assertion back to its evidence and reuse the supported parts. The local workspace also handles requests, draft revisions and decisions.
+**Omniscenda (OS)** combines **Omni + scenda** to evoke knowledge in all its forms. Read an article, trace an assertion back to its evidence and reuse the supported parts. The local workspace also handles requests, draft revisions and decisions.
 
 ## Start a workspace
 
@@ -13,13 +13,13 @@ python3 -B bin/install.py --home "$HOME/omniscenda" --check
 python3 -B bin/install.py --home "$HOME/omniscenda"
 ```
 
-Open [the wiki](http://127.0.0.1:18090/fr/wiki/) or [its English version](http://127.0.0.1:18090/en/wiki/). The wiki starts empty. It is anonymous by default on loopback. Use the reported local key file to sign in to [the workspace](http://127.0.0.1:18090/). Protect that file. Reuse the same home to return. The [installation guide](app/install.md) explains the port and access mode.
+Open [the wiki](http://127.0.0.1:18090/fr/wiki/) or [its English version](http://127.0.0.1:18090/en/wiki/). New installations include an [article about Omniscenda](http://127.0.0.1:18090/en/wiki/omniscenda) with its sources. It is anonymous by default on loopback. Use the reported local key file to sign in to [the workspace](http://127.0.0.1:18090/). Protect that file. Reuse the same home to return. The [installation guide](app/install.md) explains the port and access mode.
 
 ## Explore
 
 - Readers can follow article links, compare revisions and export supported facts. The [application manual](app/manual/README.md) lists the available views and access rules.
 - Contributors can start with the [request catalogue](app/catalogue/README.md). Previewing questions is offline. No research is dispatched automatically.
-- Developers can inspect [the running API](http://127.0.0.1:18090/docs) or use `php bin/console api:describe` from `app/`. The project abbreviation is OS.
+- Developers can inspect [the running API](http://127.0.0.1:18090/docs) or use `php bin/console api:describe` from `app/`.
 
 ## Verify
 
