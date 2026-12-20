@@ -14,13 +14,13 @@ you control. Keep the instance outside the web document root. Replace the
 example path with the same existing instance path on every subsequent run.
 
 ```sh
-python3 -B bin/install.py --home "$HOME/uk-private-v1" --check
-python3 -B bin/install.py --home "$HOME/uk-private-v1"
+python3 -B bin/install.py --home "$HOME/omniscenda" --check
+python3 -B bin/install.py --home "$HOME/omniscenda"
 ```
 
 The first command checks prerequisites and, for an existing instance, verifies
 founder access and the state read path. It leaves the instance and listener
-untouched. `UK_PRIVATE_HOME` can supply the path when `--home` is omitted. To
+untouched. `OS_PRIVATE_HOME` can supply the path when `--home` is omitted. To
 reuse the legacy local instance, set the path to
 `local/private-v1` under the repository root, using its absolute path.
 
@@ -33,11 +33,11 @@ An existing instance must have its original `data` and `keys` directories and
 working founder access. Incomplete paths and inaccessible state cause an error.
 The assistant keeps existing keys, data, and ownership intact. For a failed or
 interrupted first run, inspect the reported instance before retrying. An abrupt
-exit can leave a private `.uk-install-*` staging directory beside it.
+exit can leave a private `.os-install-*` staging directory beside it.
 
 The assistant starts the existing managed PHP runtime on
-`http://127.0.0.1:18090/` by default. Use `UK_PRIVATE_PORT` for another
-decimal port from 1024 through 65535. Set `UK_READER_MODE=restricted` to
+`http://127.0.0.1:18090/` by default. Use `OS_PRIVATE_PORT` for another
+decimal port from 1024 through 65535. Set `OS_READER_MODE=restricted` to
 require a signed-in reader before starting. The default is `public` on loopback.
 Use the same mode and port on each launch. Run the same command again to reuse the verified
 listener or to start it again after its process has exited. The managed runtime
@@ -54,14 +54,14 @@ logs, tickets, and screenshots. Sign out after use. This optional shell check
 reads the private list and discards the response.
 
 ```sh
-export UK_PRIVATE_HOME="$HOME/uk-private-v1"
-printf '{}\n' | php bin/private.php call list "$UK_PRIVATE_HOME/keys/founder.key" > /dev/null
+export OS_PRIVATE_HOME="$HOME/omniscenda"
+printf '{}\n' | php bin/private.php call list "$OS_PRIVATE_HOME/keys/founder.key" > /dev/null
 ```
 
 The workspace login page is available without a key. The private API requires
 the appropriate role key. See [private.md](private.md) for role access and
 recovery. Open `/fr/wiki/` anonymously on that service or sign in with
 reading access in restricted mode. Use the same origin for all links. The dedicated
-`acquire.php` client uses `UK_PRIVATE_PORT` or defaults to 18090. Verify that
+`acquire.php` client uses `OS_PRIVATE_PORT` or defaults to 18090. Verify that
 the selected service belongs to the intended instance before sending a key.
 For direct local calls use `php bin/private.php call OP KEY_FILE` with the matching home.

@@ -31,10 +31,10 @@ function theme(value) {
   document.documentElement.dataset.theme = value;
   el('#theme').textContent = value === 'dark' ? 'Clair' : 'Sombre';
 }
-theme(localStorage.getItem('uk-private-theme') === 'light' ? 'light' : 'dark');
+theme(localStorage.getItem('os-private-theme') === 'light' ? 'light' : 'dark');
 el('#theme').onclick = () => {
   theme(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark');
-  localStorage.setItem('uk-private-theme', document.documentElement.dataset.theme);
+  localStorage.setItem('os-private-theme', document.documentElement.dataset.theme);
 };
 
 function adminCards() {

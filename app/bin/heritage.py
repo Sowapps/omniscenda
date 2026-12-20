@@ -100,7 +100,7 @@ def _fetch(query: str, limit: int, resource: str, city: str) -> object:
     try:
         connection.request("GET", f"/api/resources/{resource}/data/?{parameters}", headers={
             "Accept": "application/json",
-            "User-Agent": "Universal-Knowledge/heritage",
+            "User-Agent": "Omniscenda/heritage",
         })
         with connection.getresponse() as response:
             if 300 <= response.status < 400:

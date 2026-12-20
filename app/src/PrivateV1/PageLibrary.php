@@ -81,7 +81,7 @@ final class PageLibrary
             }
             $document = ArticlePages::document($article, $articles, $lang);
             // Reuse a diagram only as reading help, never as evidence about the subject.
-            if ($id === 'ukdemo-006') {
+            if ($id === 'osdemo-006') {
                 $document['body'][] = ['kind'=>'section','key'=>'reading-help',
                     'heading'=>['fr'=>'Comment lire les références','en'=>'How to read references'],
                     'children'=>[self::diagram()]];

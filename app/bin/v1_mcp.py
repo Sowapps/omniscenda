@@ -106,9 +106,9 @@ def read_console(command, body, home, key_file):
     args = ["php", str(CONSOLE), command]
     if key_file is not None:
         args.extend(["--key-file", key_file])
-    env = {"PATH": os.environ.get("PATH") or os.defpath, "UK_PRIVATE_HOME": home}
-    if "UK_READER_MODE" in os.environ:
-        env["UK_READER_MODE"] = os.environ["UK_READER_MODE"]
+    env = {"PATH": os.environ.get("PATH") or os.defpath, "OS_PRIVATE_HOME": home}
+    if "OS_READER_MODE" in os.environ:
+        env["OS_READER_MODE"] = os.environ["OS_READER_MODE"]
     try:
         with subprocess.Popen(args, stdin=subprocess.PIPE, stdout=subprocess.PIPE,
                               stderr=subprocess.STDOUT, env=env, start_new_session=True) as process:

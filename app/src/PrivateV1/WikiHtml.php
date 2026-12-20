@@ -710,7 +710,7 @@ final class WikiHtml
             . implode(' ', $html) . '</sup>';
     }
 
-    private static function idPrefix(array $nodes, string $prefix = 'uk-'): string
+    private static function idPrefix(array $nodes, string $prefix = 'os-'): string
     {
         // Keep published fragment keys verbatim and move generated IDs out of their way.
         foreach ($nodes as $node) {

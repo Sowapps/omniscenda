@@ -20,7 +20,7 @@ final class ExportRejection extends RuntimeException
 
 final readonly class ExportService
 {
-    private const CONTRACT = 'uk-service/1';
+    private const CONTRACT = 'os-service/1';
     private const ERRORS = [
         'invalid_request' => 'Invalid request.',
         'unknown_target' => 'Target unavailable.',

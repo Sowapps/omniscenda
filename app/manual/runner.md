@@ -7,7 +7,7 @@ python3 -B app/bin/v1_runner.py --home /path/to/private-instance \
   --key-file /path/to/worker.key --domain general --job JOB_ID
 ```
 
-Use the same `UK_READER_MODE` as the service. In the default public mode the worker rechecks public coverage during the claim. In restricted mode the service account needs R02 to recheck automatic targets. The runner always authenticates the worker for acquisition operations.
+Use the same `OS_READER_MODE` as the service. In the default public mode the worker rechecks public coverage during the claim. In restricted mode the service account needs R02 to recheck automatic targets. The runner always authenticates the worker for acquisition operations.
 
 The default `dry-run` reads and validates the mandate without claiming an attempt. The application may audit that read. A `ready` response describes the observed mandate and can become stale before a later execution.
 

@@ -355,7 +355,7 @@ class Reader {
       const url = URL.createObjectURL(blob);
       const download = element('a');
       download.href = url;
-      download.download = 'uk-record.json';
+      download.download = 'omniscenda-record.json';
       try {
         download.click();
         message = 'Export ready.';

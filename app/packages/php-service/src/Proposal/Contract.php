@@ -7,8 +7,8 @@ use Omniscenda\Json\JsonCodec;
 use Omniscenda\Json\JsonNumber;
 use Omniscenda\Json\JsonObject;
 
-const CONTRACT = 'uk-service/1';
-const PROPOSAL_SCHEMA = 'uk-proposal/1';
+const CONTRACT = 'os-service/1';
+const PROPOSAL_SCHEMA = 'os-proposal/1';
 const SUBMIT = 'submit_proposal';
 const STATUS = 'get_proposal_status';
 

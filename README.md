@@ -1,6 +1,6 @@
 # Omniscenda
 
-**Omni + scenda** evokes universal knowledge. Read an article, trace an assertion back to its evidence and reuse the supported parts. The local workspace also handles requests, draft revisions and decisions.
+**Omni + scenda** evokes knowledge in all its forms. Read an article, trace an assertion back to its evidence and reuse the supported parts. The local workspace also handles requests, draft revisions and decisions.
 
 ## Start a workspace
 
@@ -19,7 +19,7 @@ Open [the wiki](http://127.0.0.1:18090/fr/wiki/) or [its English version](http:/
 
 - Readers can follow article links, compare revisions and export supported facts. The [application manual](app/manual/README.md) lists the available views and access rules.
 - Contributors can start with the [request catalogue](app/catalogue/README.md). Previewing questions is offline. No research is dispatched automatically.
-- Developers can inspect [the running API](http://127.0.0.1:18090/docs) or use `php bin/console api:describe` from `app/`. Existing UK protocol identifiers and runtime settings remain compatible.
+- Developers can inspect [the running API](http://127.0.0.1:18090/docs) or use `php bin/console api:describe` from `app/`. The project abbreviation is OS.
 
 ## Verify
 

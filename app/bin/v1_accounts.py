@@ -24,7 +24,7 @@ def _actor_operations():
     operations.update(json.loads(catalogue.with_name("extensions.json").read_text()))
     return frozenset(
         op for op, definition in operations.items()
-        if definition["access"] == "actor" or (os.getenv("UK_READER_MODE") == "restricted"
+        if definition["access"] == "actor" or (os.getenv("OS_READER_MODE") == "restricted"
                                                 and op.startswith("R") and definition["access"] == "public")
     )
 

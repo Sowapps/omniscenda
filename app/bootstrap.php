@@ -2,8 +2,8 @@
 
 declare(strict_types=1);
 
-use App\Controller\UkApiController;
-use App\Http\UkHttpBridge;
+use App\Controller\OsApiController;
+use App\Http\OsHttpBridge;
 use Symfony\Component\EventDispatcher\EventDispatcher;
 use Symfony\Component\HttpFoundation\RequestStack;
 use Symfony\Component\HttpKernel\Controller\ArgumentResolver;
@@ -22,7 +22,7 @@ use Omniscenda\Service\Http;
 
 require __DIR__ . '/vendor/autoload.php';
 
-$label = getenv('UK_W08_STATE');
+$label = getenv('OS_OPTICS_STATE');
 $label = $label === false ? 'demo' : $label;
 if (preg_match('/\A[a-z0-9][a-z0-9-]{0,40}\z/', $label) !== 1) {
     throw new InvalidArgumentException('Invalid local state label.');
@@ -33,12 +33,12 @@ foreach ([__DIR__ . '/var', dirname($state), $state] as $directory) {
         throw new InvalidArgumentException('Invalid local state directory.');
     }
 }
-$service = new Application($state, getenv('UK_W08_EXTENSIONS') === '1', getenv('UK_W08_PROFILE') ?: 'optics');
+$service = new Application($state, getenv('OS_OPTICS_EXTENSIONS') === '1', getenv('OS_OPTICS_PROFILE') ?: 'optics');
 
-$bridge = new UkHttpBridge(new Http($service));
-$controller = new UkApiController($bridge);
+$bridge = new OsHttpBridge(new Http($service));
+$controller = new OsApiController($bridge);
 $loader = new class($controller) extends AttributeClassLoader {
-    public function __construct(private readonly UkApiController $controller)
+    public function __construct(private readonly OsApiController $controller)
     {
         parent::__construct();
     }
@@ -49,7 +49,7 @@ $loader = new class($controller) extends AttributeClassLoader {
     }
 };
 $routeContext = new RequestContext();
-$matcher = new UrlMatcher($loader->load(UkApiController::class), $routeContext);
+$matcher = new UrlMatcher($loader->load(OsApiController::class), $routeContext);
 $dispatcher = new EventDispatcher();
 $dispatcher->addListener(KernelEvents::REQUEST, static function (RequestEvent $event) use ($matcher, $routeContext, $bridge): void {
     $request = $event->getRequest();

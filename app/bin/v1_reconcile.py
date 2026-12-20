@@ -23,7 +23,7 @@ from v1_programmes import LIVE_JOBS, pause_plan, replacement
 from v1_workers import stop_attempt
 
 
-FORMAT = "uk-v1-reconciliation/1"
+FORMAT = "os-v1-reconciliation/1"
 FIELDS = {"format", "authority", "source", "preview", "backup", "backupSha256",
           "currentBackup", "currentSha256", "target", "actors"}
 OP = "backup:reconcile"
@@ -168,8 +168,8 @@ def reconcile(approval, approval_sha):
     plan = read_approval(approval, expected_hash(approval_sha))
     source = Path(field(plan, "source"))
     require(source.is_absolute() and source.name and source.resolve() == source, "Use a canonical source path.")
-    home = os.environ.get("UK_PRIVATE_HOME")
-    require(home is None or home == str(source), "UK_PRIVATE_HOME differs from the approved source.")
+    home = os.environ.get("OS_PRIVATE_HOME")
+    require(home is None or home == str(source), "OS_PRIVATE_HOME differs from the approved source.")
     preview = endpoint(plan, "preview", source)
     target = endpoint(plan, "target", source)
     base_archive = endpoint(plan, "backup", source)

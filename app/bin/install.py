@@ -13,7 +13,7 @@ import tempfile
 
 PLATFORM = Path(__file__).resolve().parents[1]
 PRIVATE_CLI = PLATFORM / "bin/private.php"
-HOST = os.environ.get('UK_PRIVATE_LOOPBACK') or '127.0.0.1'
+HOST = os.environ.get('OS_PRIVATE_LOOPBACK') or '127.0.0.1'
 
 PHP_CHECK = r"""
 if (PHP_VERSION_ID < 80400 || PHP_INT_SIZE !== 8) {
@@ -93,7 +93,7 @@ def private_directory(path: Path) -> None:
 def php_instance(php: Path, home: Path, *args: str, body: str = "") -> None:
     result = subprocess.run(
         [php, PRIVATE_CLI, *args], cwd=PLATFORM,
-        env={"PATH": os.defpath, "UK_PRIVATE_HOME": str(home)}, input=body, text=True,
+        env={"PATH": os.defpath, "OS_PRIVATE_HOME": str(home)}, input=body, text=True,
         stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=15,
     )
     if result.returncode:
@@ -113,13 +113,13 @@ def initialize(php: Path, home: Path) -> bool:
     from recovery import RecoveryError, publish_instance, sync_directory
 
     sync_directory(home.parent)
-    with tempfile.TemporaryDirectory(prefix=".uk-install-", dir=home.parent) as work:
+    with tempfile.TemporaryDirectory(prefix=".os-install-", dir=home.parent) as work:
         staged = Path(work) / "instance"
         php_instance(php, staged, "init")
         validate_instance(php, staged)
         result = subprocess.run(
             [php, PLATFORM / "bin/console", "repository:verify"], cwd=PLATFORM,
-            env={"PATH": os.defpath, "UK_PRIVATE_HOME": str(staged)},
+            env={"PATH": os.defpath, "OS_PRIVATE_HOME": str(staged)},
             input='{"action":"install"}', text=True, timeout=15,
             stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
         )
@@ -160,12 +160,12 @@ def verify_http(port) -> None:
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--home", type=Path, default=os.environ.get("UK_PRIVATE_HOME") or None,
-                        help="absolute instance directory (defaults to UK_PRIVATE_HOME)")
+    parser.add_argument("--home", type=Path, default=os.environ.get("OS_PRIVATE_HOME") or None,
+                        help="absolute instance directory (defaults to OS_PRIVATE_HOME)")
     parser.add_argument("--check", action="store_true", help="diagnose without initializing or starting")
     args = parser.parse_args()
     if args.home is None:
-        parser.error("set --home or UK_PRIVATE_HOME to the instance directory")
+        parser.error("set --home or OS_PRIVATE_HOME to the instance directory")
 
     os.umask(0o077)
     sys.dont_write_bytecode = True

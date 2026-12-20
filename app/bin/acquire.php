@@ -40,14 +40,14 @@ function fail(string $message, int $code): never
 
 function request(string $operation, object|array $fields, string $key): stdClass
 {
-    $port = getenv('UK_PRIVATE_PORT');
+    $port = getenv('OS_PRIVATE_PORT');
     if ($port === false || $port === '') {
         $port = '18090';
     }
     if (!preg_match('/^[1-9][0-9]{3,4}$/D', $port) || (int)$port < 1024 || (int)$port > 65535) {
         fail('Invalid local port.', 2);
     }
-    $host = getenv('UK_PRIVATE_LOOPBACK') ?: '127.0.0.1';
+    $host = getenv('OS_PRIVATE_LOOPBACK') ?: '127.0.0.1';
     if (!in_array($host, ['127.0.0.1','::1'], true)) {
         fail('Invalid loopback address.', 2);
     }

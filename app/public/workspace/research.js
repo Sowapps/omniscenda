@@ -1256,7 +1256,7 @@ function renderAgenda(view, plans) {
 }
 
 function createView(root) {
-  const shell = element("div", undefined, "uk-research");
+  const shell = element("div", undefined, "os-research");
   const title = element("h2", "Enquêtes");
   const worker = element("p", undefined, "research-muted");
   worker.setAttribute("role", "status");

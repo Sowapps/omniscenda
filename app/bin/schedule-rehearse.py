@@ -19,7 +19,7 @@ import schedule
 
 
 PLATFORM = Path(__file__).resolve().parents[1]
-FORMAT = "uk-schedule-rehearsal/1"
+FORMAT = "os-schedule-rehearsal/1"
 
 
 class RehearsalError(Exception):
@@ -49,7 +49,7 @@ class Fixture:
 
     def command(self, argv, *, label, payload=b"", refusal=None):
         with subprocess.Popen(
-            argv, cwd=PLATFORM, env={"PATH": os.defpath, "UK_PRIVATE_HOME": str(self.home)},
+            argv, cwd=PLATFORM, env={"PATH": os.defpath, "OS_PRIVATE_HOME": str(self.home)},
             stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
             start_new_session=True,
         ) as process:

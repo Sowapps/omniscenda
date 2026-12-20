@@ -63,8 +63,8 @@ class Build:
             "PATH": os.environ.get("PATH", os.defpath),
             "LC_ALL": "C.UTF-8",
             "TMPDIR": str(home.parent),
-            "UK_PRIVATE_HOME": str(home),
-            "UK_READER_MODE": "restricted",
+            "OS_PRIVATE_HOME": str(home),
+            "OS_READER_MODE": "restricted",
         }
         with subprocess.Popen(
             command, cwd=home.parent, env=env, text=True, encoding="utf-8",

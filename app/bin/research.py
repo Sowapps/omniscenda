@@ -20,7 +20,7 @@ def snapshot(home):
         raise ValueError("An owner-only founder key is required.")
     response = subprocess.run(
         ["php", "bin/private.php", "call", "list", str(key)], input=b"{}", capture_output=True,
-        env={**os.environ, "UK_PRIVATE_HOME": str(home)}, cwd=Path(__file__).resolve().parents[1], timeout=12,
+        env={**os.environ, "OS_PRIVATE_HOME": str(home)}, cwd=Path(__file__).resolve().parents[1], timeout=12,
     )
     if response.returncode:
         raise ValueError("Could not read the private founder snapshot.")
@@ -30,7 +30,7 @@ def snapshot(home):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--home", type=Path, default=os.environ.get("UK_PRIVATE_HOME"))
+    parser.add_argument("--home", type=Path, default=os.environ.get("OS_PRIVATE_HOME"))
     commands = parser.add_subparsers(dest="action", required=True)
     impact = commands.add_parser("preview", help="Find dependencies before changing an edition or guide.")
     group = impact.add_mutually_exclusive_group(required=True)
@@ -44,7 +44,7 @@ def main():
     queue.add_argument("--slots", type=int, choices=range(5), help="Available slots after quota and host checks. Omit if unknown.")
     args = parser.parse_args()
     if args.home is None:
-        parser.error("Provide --home or UK_PRIVATE_HOME.")
+        parser.error("Provide --home or OS_PRIVATE_HOME.")
     if args.action == "preview" and bool(args.role) != bool(args.guide):
         parser.error("Provide --role and --guide together.")
     version, data = snapshot(args.home)

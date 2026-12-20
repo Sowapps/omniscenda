@@ -28,8 +28,8 @@ final class PageMedia
 
     public static function assets(string $lang): array
     {
-        $credit = ['fr' => 'Universal Knowledge — illustration originale',
-            'en' => 'Universal Knowledge — original illustration'];
+        $credit = ['fr' => 'Omniscenda — illustration originale',
+            'en' => 'Omniscenda — original illustration'];
         $common = [
             'revision' => PageMediaSource::REVISION,
             'lang' => $lang,
@@ -68,8 +68,8 @@ final class PageMedia
                 'origin' => 'Original PCM triangle waves for the reading guide',
                 'rights' => self::DISPLAY_ONLY,
                 'credit' => [
-                    'fr' => 'Universal Knowledge — son de synthèse original',
-                    'en' => 'Universal Knowledge — original synthetic audio',
+                    'fr' => 'Omniscenda — son de synthèse original',
+                    'en' => 'Omniscenda — original synthetic audio',
                 ],
                 'alt' => ['fr' => 'Deux sons de hauteur différente', 'en' => 'Two tones of different pitches'],
                 'caption' => ['fr' => 'Exemple sonore synthétique', 'en' => 'Synthetic audio example'],

@@ -6,22 +6,22 @@ namespace App\PrivateV1;
 
 final class ArticlePages
 {
-    private const MCCARTNEY = 'ukdemo-022';
-    private const DISCOGRAPHY = 'ukdemo-024';
+    private const MCCARTNEY = 'osdemo-022';
+    private const DISCOGRAPHY = 'osdemo-024';
     private const RELEASE_REVIEW_REVISION = 1;
 
     // The pilot has no typed release IDs on its facts. Each reviewed association
     // binds a discography citation and date to one album ID and album revision.
     private const PILOT_RELEASES = [
-        'ukdemo-031' => ['ref' => 'm1', 'catalogue' => 'mccartney', 'date' => '1970-04-17', 'revision' => 1],
-        'ukdemo-032' => ['ref' => 'm2', 'catalogue' => 'mccartney-ii', 'date' => '1980-05-16', 'revision' => 1],
-        'ukdemo-033' => ['ref' => 'm3', 'catalogue' => 'mccartney-iii', 'date' => '2020-12-18', 'revision' => 1],
+        'osdemo-031' => ['ref' => 'm1', 'catalogue' => 'mccartney', 'date' => '1970-04-17', 'revision' => 1],
+        'osdemo-032' => ['ref' => 'm2', 'catalogue' => 'mccartney-ii', 'date' => '1980-05-16', 'revision' => 1],
+        'osdemo-033' => ['ref' => 'm3', 'catalogue' => 'mccartney-iii', 'date' => '2020-12-18', 'revision' => 1],
     ];
 
     private const INCLUSIONS = [
-        self::MCCARTNEY => ['key' => 'biographie', 'target' => 'ukdemo-023'],
-        'ukdemo-001' => ['key' => 'history', 'target' => 'ukdemo-015'],
-        'ukdemo-019' => ['key' => 'extinction', 'target' => 'ukdemo-020'],
+        self::MCCARTNEY => ['key' => 'biographie', 'target' => 'osdemo-023'],
+        'osdemo-001' => ['key' => 'history', 'target' => 'osdemo-015'],
+        'osdemo-019' => ['key' => 'extinction', 'target' => 'osdemo-020'],
     ];
 
     /** Build an authoring document from one already authorized, localized snapshot. */

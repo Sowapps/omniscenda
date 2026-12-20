@@ -11,7 +11,7 @@ umask(0077);
 require dirname(__DIR__) . '/vendor/autoload.php';
 
 try {
-    $home = getenv('UK_PRIVATE_HOME') ?: dirname(__DIR__, 2) . '/local/private-v1';
+    $home = getenv('OS_PRIVATE_HOME') ?: dirname(__DIR__, 2) . '/local/private-v1';
     $entries = Application::operations();
     if (in_array($argv[1] ?? 'help', ['help','list','--help'], true)) {
         echo "php bin/console COMMAND [--key-file FILE] [--input FILE] [--request-id ID]\n";

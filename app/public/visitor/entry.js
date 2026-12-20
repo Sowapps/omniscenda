@@ -8,8 +8,8 @@ const ui = Object.fromEntries(
     .map(id => [id, document.getElementById(id)])
 );
 const root = document.documentElement;
-const languagePreference = 'uk-visitor-language';
-const themePreference = 'uk-reader-theme';
+const languagePreference = 'os-visitor-language';
+const themePreference = 'os-reader-theme';
 const maxQueryLength = ui.query.maxLength;
 const refreshInterval = 30_000;
 const requestTimeout = 10_000;
@@ -350,7 +350,7 @@ function download(blob, slug) {
   const link = document.createElement('a');
   const url = URL.createObjectURL(blob);
   link.href = url;
-  link.download = (safeSlug(slug) || 'uk-record') + '.json';
+  link.download = (safeSlug(slug) || 'omniscenda-record') + '.json';
   document.body.append(link);
   try {
     link.click();

@@ -76,7 +76,7 @@ final readonly class AtomicPublisher
         $name = basename($destination);
         if (!str_starts_with($destination, '/') || str_ends_with($destination, '/') ||
             str_contains($destination, "\0") || in_array($name, ['.', '..', ''], true) ||
-            str_starts_with($name, '.ukexport-') || !is_dir($parent) || is_link($parent)) {
+            str_starts_with($name, '.osexport-') || !is_dir($parent) || is_link($parent)) {
             throw new RuntimeException('Invalid export destination.');
         }
         clearstatcache(true, $destination);
@@ -113,7 +113,7 @@ final readonly class AtomicPublisher
         $pin = hash('sha256', $manifest);
         $files[Wire::INDEX] = $manifest;
 
-        $staging = $parent . '/.ukexport-' . bin2hex(random_bytes(16));
+        $staging = $parent . '/.osexport-' . bin2hex(random_bytes(16));
         if (!@mkdir($staging, 0700)) {
             throw new RuntimeException('Unable to stage export.');
         }

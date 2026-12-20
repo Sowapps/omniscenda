@@ -1,6 +1,6 @@
 {
     "name": "sowapps/omniscenda",
-    "description": "Local Symfony HTTP interface for uk-service/1",
+    "description": "Local Symfony HTTP interface for os-service/1",
     "type": "project",
     "repositories": [
         {

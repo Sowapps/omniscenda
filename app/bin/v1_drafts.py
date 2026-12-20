@@ -243,7 +243,7 @@ def measure(ctx, data):
     external_id = identifier(data.get("proposal_id", data.get("id")))
     if "contract" in data or "operation" in data or "proposal_schema" in data:
         require((data.get("contract"), data.get("operation"), data.get("proposal_schema")) ==
-                ("uk-service/1", "submit_proposal", "uk-proposal/1")
+                ("os-service/1", "submit_proposal", "os-proposal/1")
                 and re.fullmatch(r"P-[a-f0-9]{32}", external_id), "Invalid measurement envelope.")
     base = hex_digest(data.get("base"), 40)
     require(isinstance(data.get("target"), dict), "Expected a measurement target and revision.")
@@ -272,7 +272,7 @@ def measure(ctx, data):
                            "claims": [{"id": "measurement", "text": text, "evidence": indispensable}]},
                      measurement=change)
     result = {"proposalId": row["id"], "revision": row["revision"], "proposal_id": external_id,
-              "proposal_schema": "uk-proposal/1", "disposition": status,
+              "proposal_schema": "os-proposal/1", "disposition": status,
               "recorded_at": datetime.fromtimestamp(ctx.now, UTC).isoformat().replace("+00:00", "Z"),
               "qualification": "not_assessed" if support else "abstain", "change": change}
     ctx.save("measurement_receipt", key, {"binding": binding, "result": result})

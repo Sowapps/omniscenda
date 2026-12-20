@@ -1,4 +1,4 @@
-.uk-research {
+.os-research {
   display: grid;
   gap: 1.4rem;
   min-inline-size: 0;
@@ -6,38 +6,38 @@
   overflow-wrap: anywhere;
 }
 
-.uk-research :is(h2, h3, h4, h5, p, dl, dd, ol, ul) {
+.os-research :is(h2, h3, h4, h5, p, dl, dd, ol, ul) {
   margin: 0;
 }
 
-.uk-research h3 {
+.os-research h3 {
   font-size: 1.15rem;
 }
 
-.uk-research h4 {
+.os-research h4 {
   font-size: 1rem;
 }
 
-.uk-research [hidden],
-.uk-research :is(.research-feedback, .research-agenda-editor, .research-plans):empty {
+.os-research [hidden],
+.os-research :is(.research-feedback, .research-agenda-editor, .research-plans):empty {
   display: none;
 }
 
-.uk-research .research-stack,
-.uk-research .research-card {
+.os-research .research-stack,
+.os-research .research-card {
   display: grid;
   gap: 0.75rem;
   min-inline-size: 0;
 }
 
-.uk-research :is(.research-card, .research-start, .research-feedback) {
+.os-research :is(.research-card, .research-start, .research-feedback) {
   padding: clamp(0.8rem, 3vw, 1.15rem);
   border: 1px solid var(--line);
   border-radius: 0.75rem;
   background: var(--panel);
 }
 
-.uk-research .research-card > header {
+.os-research .research-card > header {
   display: flex;
   align-items: baseline;
   justify-content: space-between;
@@ -45,50 +45,50 @@
   gap: 0.4rem 1rem;
 }
 
-.uk-research .research-outcome {
+.os-research .research-outcome {
   display: grid;
   justify-items: start;
   gap: 0.35rem;
 }
 
-.uk-research .research-next {
+.os-research .research-next {
   border-inline-start: 2px solid var(--accent);
   padding-inline-start: 0.65rem;
   margin-block-start: 0.25rem;
 }
 
-.uk-research .research-guide {
+.os-research .research-guide {
   display: grid;
   gap: 0.3rem;
   max-inline-size: 70ch;
 }
 
-.uk-research .research-example {
+.os-research .research-example {
   color: var(--accent);
 }
 
-.uk-research .research-stage {
+.os-research .research-stage {
   color: var(--muted);
   font-size: 0.9rem;
   font-weight: 600;
 }
 
-.uk-research .research-reason {
+.os-research .research-reason {
   white-space: pre-wrap;
 }
 
-.uk-research .research-outcome a {
+.os-research .research-outcome a {
   color: var(--accent);
   text-decoration: underline;
 }
 
-.uk-research .research-trace {
+.os-research .research-trace {
   display: grid;
   gap: 0.3rem;
   padding-inline-start: 1.4rem;
 }
 
-.uk-research .research-status {
+.os-research .research-status {
   border: 1px solid currentColor;
   border-radius: 1rem;
   padding: 0.1rem 0.55rem;
@@ -96,104 +96,104 @@
   font-size: 0.85rem;
 }
 
-.uk-research .research-status:is([data-status="queued"], [data-status="running"], [data-status="applied"]) {
+.os-research .research-status:is([data-status="queued"], [data-status="running"], [data-status="applied"]) {
   color: var(--accent);
 }
 
-.uk-research :is(.research-status[data-status="blocked"], .research-status[data-status="rejected"],
+.os-research :is(.research-status[data-status="blocked"], .research-status[data-status="rejected"],
   .research-status[data-status="held"], .research-feedback[data-error="true"]) {
   color: var(--danger);
 }
 
-.uk-research :is(.research-muted, dt) {
+.os-research :is(.research-muted, dt) {
   color: var(--muted);
   font-size: 0.9rem;
 }
 
-.uk-research .research-feedback {
+.os-research .research-feedback {
   border-inline-start: 3px solid currentColor;
   color: var(--accent);
 }
 
-.uk-research .research-facts,
-.uk-research .research-roles {
+.os-research .research-facts,
+.os-research .research-roles {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
   gap: 0.55rem 1rem;
 }
 
-.uk-research .research-facts dd {
+.os-research .research-facts dd {
   white-space: pre-wrap;
 }
 
-.uk-research .research-dependencies {
+.os-research .research-dependencies {
   padding-inline-start: 1.3rem;
 }
 
-.uk-research .research-dependencies li + li {
+.os-research .research-dependencies li + li {
   margin-block-start: 0.4rem;
 }
 
-.uk-research .research-dependencies span + span {
+.os-research .research-dependencies span + span {
   margin-inline-start: 0.55rem;
 }
 
-.uk-research .research-dependencies small {
+.os-research .research-dependencies small {
   display: block;
   color: var(--muted);
 }
 
-.uk-research .research-roles > div {
+.os-research .research-roles > div {
   padding-block-start: 0.55rem;
   border-block-start: 1px solid var(--line);
 }
 
-.uk-research .research-roles h4 {
+.os-research .research-roles h4 {
   margin-block-end: 0.35rem;
 }
 
-.uk-research :is(details, .research-action) {
+.os-research :is(details, .research-action) {
   border-block-start: 1px solid var(--line);
   padding-block-start: 0.65rem;
 }
 
-.uk-research details > :not(summary) {
+.os-research details > :not(summary) {
   margin-block: 0.55rem 0;
 }
 
-.uk-research summary {
+.os-research summary {
   width: fit-content;
   cursor: pointer;
   font-weight: 600;
 }
 
-.uk-research .research-events {
+.os-research .research-events {
   list-style: none;
   padding: 0;
 }
 
-.uk-research .research-events li {
+.os-research .research-events li {
   border-block-start: 1px solid var(--line);
   padding-block: 0.75rem;
 }
 
-.uk-research .research-events dl {
+.os-research .research-events dl {
   margin-block-start: 0.5rem;
 }
 
-.uk-research :is(.research-form, .research-filters, label) {
+.os-research :is(.research-form, .research-filters, label) {
   display: grid;
   min-inline-size: 0;
   gap: 0.6rem;
 }
 
-.uk-research label {
+.os-research label {
   align-content: start;
   gap: 0.25rem;
   font-weight: 600;
 }
 
-.uk-research :is(input, select, textarea, button) {
+.os-research :is(input, select, textarea, button) {
   min-inline-size: 0;
   min-block-size: 2.75rem;
   max-inline-size: 100%;
@@ -203,58 +203,58 @@
   font: inherit;
 }
 
-.uk-research :is(input, select, textarea) {
+.os-research :is(input, select, textarea) {
   inline-size: 100%;
 }
 
-.uk-research textarea {
+.os-research textarea {
   resize: vertical;
 }
 
-.uk-research button {
+.os-research button {
   justify-self: start;
   border-color: var(--accent);
   font-weight: 600;
 }
 
-.uk-research .research-start button:enabled:not([aria-disabled="true"]) {
+.os-research .research-start button:enabled:not([aria-disabled="true"]) {
   background: var(--accent);
   color: var(--bg);
 }
 
-.uk-research button[aria-disabled="true"] {
+.os-research button[aria-disabled="true"] {
   cursor: wait;
   opacity: 0.65;
 }
 
-.uk-research :focus-visible {
+.os-research :focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 3px;
 }
 
-.uk-research .research-agenda {
+.os-research .research-agenda {
   border: 1px solid var(--line);
   border-radius: 0.75rem;
   padding: clamp(0.75rem, 3vw, 1.15rem);
   background: var(--panel);
 }
 
-.uk-research .research-agenda > summary {
+.os-research .research-agenda > summary {
   color: var(--accent);
 }
 
-.uk-research .research-agenda-body {
+.os-research .research-agenda-body {
   margin-block-start: 0.85rem;
 }
 
-.uk-research .research-plans {
+.os-research .research-plans {
   display: grid;
   list-style: none;
   padding: 0;
   gap: 0.7rem;
 }
 
-.uk-research .research-plan-row {
+.os-research .research-plan-row {
   display: grid;
   min-inline-size: 0;
   gap: 0.55rem;
@@ -264,97 +264,97 @@
   background: var(--bg);
 }
 
-.uk-research .research-plan-row > .research-stack {
+.os-research .research-plan-row > .research-stack {
   gap: 0.25rem;
 }
 
-.uk-research .research-plan-actions {
+.os-research .research-plan-actions {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 0.45rem 0.65rem;
 }
 
-.uk-research :is(.research-status[data-status="active"], .research-plan-due) {
+.os-research :is(.research-status[data-status="active"], .research-plan-due) {
   color: var(--accent);
 }
 
-.uk-research .research-plan-warning {
+.os-research .research-plan-warning {
   color: var(--danger);
 }
 
-.uk-research .research-agenda :is(button[data-dispatch-plan], .research-plan-editor button[type="submit"]):enabled:not([aria-disabled="true"]) {
+.os-research .research-agenda :is(button[data-dispatch-plan], .research-plan-editor button[type="submit"]):enabled:not([aria-disabled="true"]) {
   background: var(--accent);
   color: var(--bg);
 }
 
-.uk-research .research-plan-controls,
-.uk-research .research-plan-skips {
+.os-research .research-plan-controls,
+.os-research .research-plan-skips {
   min-inline-size: 0;
   margin: 0;
   padding: 0;
   border: 0;
 }
 
-.uk-research .research-plan-fields,
-.uk-research .research-plan-skips {
+.os-research .research-plan-fields,
+.os-research .research-plan-skips {
   display: grid;
   gap: 0.65rem;
 }
 
-.uk-research .research-plan-fields {
+.os-research .research-plan-fields {
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
   align-items: start;
 }
 
-.uk-research .research-plan-wide {
+.os-research .research-plan-wide {
   grid-column: 1 / -1;
 }
 
-.uk-research .research-plan-fields small {
+.os-research .research-plan-fields small {
   font-weight: normal;
 }
 
-.uk-research .research-plan-skips legend {
+.os-research .research-plan-skips legend {
   margin-block-end: 0.4rem;
   padding: 0;
   font-weight: 600;
 }
 
-.uk-research .research-plan-skip {
+.os-research .research-plan-skip {
   display: flex;
   align-items: end;
   flex-wrap: wrap;
   gap: 0.4rem;
 }
 
-.uk-research .research-plan-skip label {
+.os-research .research-plan-skip label {
   flex: 0 1 16rem;
 }
 
-.uk-research .research-plan-recent {
+.os-research .research-plan-recent {
   padding-inline-start: 1.25rem;
 }
 
-.uk-research .research-plan-recent li + li {
+.os-research .research-plan-recent li + li {
   margin-block-start: 0.25rem;
 }
 
 @media (min-width: 46rem) {
-  .uk-research .research-start {
+  .os-research .research-start {
     grid-template-columns: minmax(0, 1fr) minmax(0, 2.5fr);
   }
 
-  .uk-research .research-action {
+  .os-research .research-action {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr) auto;
     align-items: end;
   }
 
-  .uk-research :is(.research-action-note, .research-start-note, .research-guide) {
+  .os-research :is(.research-action-note, .research-start-note, .research-guide) {
     grid-column: 1 / -1;
   }
 
-  .uk-research .research-filters {
+  .os-research .research-filters {
     grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
   }
 }

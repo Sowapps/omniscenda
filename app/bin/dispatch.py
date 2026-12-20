@@ -101,7 +101,7 @@ class Dispatch:
         key = self.home/"keys"/(role + ".key")
         result = subprocess.run(["php", str(BIN/"private.php"), "call", op, str(key)],
                                 input=encode(fields or {}), capture_output=True, timeout=8,
-                                env={**os.environ, "UK_PRIVATE_HOME": str(self.home)})
+                                env={**os.environ, "OS_PRIVATE_HOME": str(self.home)})
         require(result.returncode == 0, "Service refused the request. Check grants, evidence and version.")
         response = json.loads(result.stdout)
         if op == "list":
@@ -287,7 +287,7 @@ def main():
     require(1 <= args.limit <= 20, "Mission limit must be between 1 and 20.")
     require(args.once or 1 <= args.seconds <= 3600, "Use a bounded time window.")
     os.umask(0o077)
-    home = Path(os.environ.get("UK_PRIVATE_HOME", BIN.parent.parent / "local/private-v1"))
+    home = Path(os.environ.get("OS_PRIVATE_HOME", BIN.parent.parent / "local/private-v1"))
     if args.collection:
         from sources import load_collection
         sources = load_collection(args.collection)

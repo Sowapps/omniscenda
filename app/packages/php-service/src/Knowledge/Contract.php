@@ -43,7 +43,7 @@ final class Refusal extends RuntimeException
 
 final readonly class ReadRequest
 {
-    public const CONTRACT = 'uk-service/1';
+    public const CONTRACT = 'os-service/1';
     public const MAX_BYTES = 16384;
 
     private function __construct(

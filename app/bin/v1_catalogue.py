@@ -14,7 +14,7 @@ def catalogue(ctx, locale, *, export=False):
     try:
         proc = subprocess.run(["php", str(Path(__file__).with_name("catalogue.php")),
                                lang, "export" if export else "read"],
-                              env={"UK_PRIVATE_HOME": str(ctx.home), "PATH": os.environ["PATH"]},
+                              env={"OS_PRIVATE_HOME": str(ctx.home), "PATH": os.environ["PATH"]},
                               stdin=subprocess.DEVNULL, capture_output=True, timeout=8, check=True)
         return json.loads(proc.stdout)
     except (OSError, ValueError, subprocess.SubprocessError):

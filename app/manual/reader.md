@@ -41,6 +41,6 @@ To export a complete authorized edition use `{"scope":"edition"}`. For one extra
 
 `snapshot:list` with `scope=general` lists the current edition and dated groups of permitted article revisions. Filter by ISO `date` or follow `next` as `cursor`. A group identifies publication and correction events. Open its members with R08. Only the current edition is an export snapshot.
 
-Default wiki and public reading routes need no credentials. With `UK_READER_MODE=restricted`, sign in at `/reader/versions`. A personal session with every general public reading grant can open composed wiki pages. Individual operations accept their specific grant with a bearer key or session. Legacy access without that session stays closed.
+Default wiki and public reading routes need no credentials. With `OS_READER_MODE=restricted`, sign in at `/reader/versions`. A personal session with every general public reading grant can open composed wiki pages. Individual operations accept their specific grant with a bearer key or session. Legacy access without that session stays closed.
 
 The console command `php bin/console export:verify` reads an R12 JSON object up to 64 MiB from standard input or `--input FILE`. It needs neither a key nor a running or installed instance.

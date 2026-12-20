@@ -110,7 +110,7 @@ class LocalAPI:
         body = canonical(data)
         require(len(body.encode("utf-8")) <= MAX_DOCUMENT, "Application request exceeds the limit.")
         return run({"op": op, "home": str(self.home), "key": self.key, "cli": True,
-                    "public": os.getenv("UK_READER_MODE", "public") == "public",
+                    "public": os.getenv("OS_READER_MODE", "public") == "public",
                     "body": body, "token": token})
 
 

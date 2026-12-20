@@ -13,14 +13,14 @@ from urllib.parse import quote, unquote, urlencode, urlsplit
 
 
 LANGUAGES = ("fr", "en")
-PILOT = {f"ukdemo-{number:03}" for number in range(1, 34)}
-HOMONYMS = {f"ukdemo-{number:03}" for number in range(25, 31)}
+PILOT = {f"osdemo-{number:03}" for number in range(1, 34)}
+HOMONYMS = {f"osdemo-{number:03}" for number in range(25, 31)}
 RELEASES = {
-    "ukdemo-031": "1970-04-17",
-    "ukdemo-032": "1980-05-16",
-    "ukdemo-033": "2020-12-18",
+    "osdemo-031": "1970-04-17",
+    "osdemo-032": "1980-05-16",
+    "osdemo-033": "2020-12-18",
 }
-ARTIST, BIOGRAPHY, DISCOGRAPHY = "ukdemo-022", "ukdemo-023", "ukdemo-024"
+ARTIST, BIOGRAPHY, DISCOGRAPHY = "osdemo-022", "osdemo-023", "osdemo-024"
 FORBIDDEN_PORTS = range(18089, 18094)
 MAX_RESPONSE = 16 * 1024 * 1024
 TEMPORARY_REDIRECTS = {302, 303, 307}
@@ -328,17 +328,17 @@ def check_plan(connection, lang, baseline, inventory, edition):
                     and hits[ids.index(ARTIST)].get("anchor") == "biographie",
                     "biography search differs from the two planned destinations")
         else:
-            require("ukdemo-004" in ids, "81 m search misses the Edoux lift")
+            require("osdemo-004" in ids, "81 m search misses the Edoux lift")
 
-    require(inventory["ukdemo-013"][2] == f"/{lang}/wiki/1889-03-31", "exact date is not reserved")
+    require(inventory["osdemo-013"][2] == f"/{lang}/wiki/1889-03-31", "exact date is not reserved")
     year, year_body, url = read_page(connection, "year-1889", lang, None, "wiki")
     require("technical" in year and year["technical"] is None and year.get("edition") == edition
             and url == f"/{lang}/wiki/1889", "year page gained subject data or has the wrong address")
     page_html(connection, url, year.get("title"))
-    for timeline in (inventory["ukdemo-013"][1], year_body):
+    for timeline in (inventory["osdemo-013"][1], year_body):
         occurrences = {item.get("target") for node in timeline if node["kind"] == "timeline"
                        for item in items(node) if isinstance(item.get("target"), str)}
-        require("ukdemo-012" in occurrences and "ukdemo-002" not in occurrences,
+        require("osdemo-012" in occurrences and "osdemo-002" not in occurrences,
                 "calendar lost the inauguration or treated the construction link as an occurrence")
     mismatched = {**baseline[ARTIST], "slug": baseline[DISCOGRAPHY]["slug"]}
     get(connection, old_route(mismatched, lang), {400, 404})
@@ -418,7 +418,7 @@ def main():
     args = parser.parse_args()
     if args.before_port == args.port:
         parser.error("legacy and candidate require distinct ports")
-    host = os.getenv("UK_PRIVATE_LOOPBACK") or "127.0.0.1"
+    host = os.getenv("OS_PRIVATE_LOOPBACK") or "127.0.0.1"
     if host not in ("127.0.0.1", "::1"):
         parser.error("invalid loopback address")
     legacy = HTTPConnection(host, args.before_port, timeout=5)

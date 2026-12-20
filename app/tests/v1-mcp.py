@@ -40,7 +40,7 @@ def replay(home, mode, messages, key_file=None, trailer=b""):
         command.extend(["--key-file", str(key_file)])
     wire = b"".join(json.dumps(message).encode() + b"\n" for message in messages) + trailer
     result = subprocess.run(command, input=wire, capture_output=True, check=True, timeout=60,
-                            env=dict(os.environ, UK_READER_MODE=mode))
+                            env=dict(os.environ, OS_READER_MODE=mode))
     assert not result.stderr, result.stderr
     responses = [json.loads(line) for line in result.stdout.splitlines()]
     assert all(row["jsonrpc"] == "2.0" for row in responses), responses
@@ -64,7 +64,7 @@ def tool_error(reply, message):
 def console(home, command, arguments):
     result = subprocess.run(["php", str(CONSOLE), command], input=json.dumps(arguments), text=True,
                             capture_output=True, check=True, timeout=30,
-                            env=dict(os.environ, UK_PRIVATE_HOME=str(home), UK_READER_MODE="public"))
+                            env=dict(os.environ, OS_PRIVATE_HOME=str(home), OS_READER_MODE="public"))
     assert not result.stderr, result.stderr
     return result.stdout.strip()
 

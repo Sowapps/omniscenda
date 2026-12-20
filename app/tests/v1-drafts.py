@@ -119,7 +119,7 @@ class DraftTests(unittest.TestCase):
         self.denied(400, "P01", request)
 
     def test_measurement_with_legacy_source_metadata(self):
-        request = {"contract": "uk-service/1", "proposal_schema": "uk-proposal/1",
+        request = {"contract": "os-service/1", "proposal_schema": "os-proposal/1",
                    "operation": "submit_proposal", "proposal_id": "P-" + "a" * 32,
                    "base": "b" * 40, "target": {"id": "optics", "revision": "optics-r1"},
                    "change": {"kind": "replace_measurement", "value": "5e-7", "unit": "ms"},

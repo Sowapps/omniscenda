@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Measure anonymous catalog reads on a disposable UK loopback instance."""
+"""Measure anonymous catalog reads on a disposable OS loopback instance."""
 
 import argparse
 from collections import Counter

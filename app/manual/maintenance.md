@@ -1,6 +1,6 @@
 # Local maintenance
 
-Use the private V1 console on Linux with Python 3.12 and the usual PHP runtime. The console uses an owner-only instance with both SQLite files in DELETE journal mode. All commands here are local and instance-wide. Run from `app/` with `UK_PRIVATE_HOME` set to an absolute, canonical private instance path. The examples use pre-existing owner-only working directories. Supply archive digests from separately recorded custody. Keep archives and staged previews in protected storage because they contain private requests and editorial history.
+Use the private V1 console on Linux with Python 3.12 and the usual PHP runtime. The console uses an owner-only instance with both SQLite files in DELETE journal mode. All commands here are local and instance-wide. Run from `app/` with `OS_PRIVATE_HOME` set to an absolute, canonical private instance path. The examples use pre-existing owner-only working directories. Supply archive digests from separately recorded custody. Keep archives and staged previews in protected storage because they contain private requests and editorial history.
 
 ## Rebuild indexes
 
@@ -58,7 +58,7 @@ The recovery authority reviews current exclusions, source rights, evidence custo
 
 ```json
 {
-  "format": "uk-v1-reconciliation/1",
+  "format": "os-v1-reconciliation/1",
   "authority": "RECOVERY-REVIEW-43",
   "source": "/private/service/source",
   "preview": "/private/v1-recovery/preview",
@@ -71,7 +71,7 @@ The recovery authority reviews current exclusions, source rights, evidence custo
 }
 ```
 
-Use canonical absolute paths and owner-only parent directories. The `source` path identifies the original instance and can be absent. Leave `UK_PRIVATE_HOME` unset or set it to `source` for this command. Use an absent target independent of the source and preview. Include only explicitly approved existing identities in `actors`. An empty list issues only the new instance's founder credential.
+Use canonical absolute paths and owner-only parent directories. The `source` path identifies the original instance and can be absent. Leave `OS_PRIVATE_HOME` unset or set it to `source` for this command. Use an absent target independent of the source and preview. Include only explicitly approved existing identities in `actors`. An empty list issues only the new instance's founder credential.
 
 ```sh
 python3 -B bin/v1_reconcile.py --approval /private/v1-recovery/approval.json \

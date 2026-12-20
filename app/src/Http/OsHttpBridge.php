@@ -10,7 +10,7 @@ use Symfony\Component\HttpFoundation\ResponseHeaderBag;
 use Omniscenda\Knowledge\ReadRequest;
 use Omniscenda\Service\Http;
 
-final readonly class UkHttpBridge
+final readonly class OsHttpBridge
 {
     public function __construct(private Http $http)
     {

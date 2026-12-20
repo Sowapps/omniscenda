@@ -20,7 +20,7 @@ def read_origin(ctx, key):
         output = subprocess.run(
             ["php", str(Path(__file__).with_name("legacy.php"))],
             input=canonical({"id": key}), text=True, capture_output=True,
-            env={"UK_PRIVATE_HOME": str(ctx.home), "PATH": os.environ.get("PATH", "/usr/bin:/bin")},
+            env={"OS_PRIVATE_HOME": str(ctx.home), "PATH": os.environ.get("PATH", "/usr/bin:/bin")},
             timeout=8, check=True,
         )
         envelope = json.loads(output.stdout)

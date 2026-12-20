@@ -88,7 +88,7 @@ def bridge(ctx, lang, op, **fields):
         proc = subprocess.run(
             ["php", str(Path(__file__).with_name("history.php"))],
             input=canonical(dict(fields, lang=lang, op=op)).encode(),
-            env={"UK_PRIVATE_HOME": str(ctx.home), "PATH": os.environ.get("PATH", "/usr/bin:/bin")},
+            env={"OS_PRIVATE_HOME": str(ctx.home), "PATH": os.environ.get("PATH", "/usr/bin:/bin")},
             capture_output=True, timeout=16, check=True,
         )
         envelope = json.loads(proc.stdout)
@@ -368,7 +368,7 @@ def verified_document(value):
 
 
 def verify(data):
-    loader = SourceFileLoader("uk_page_package", str(PACKAGE_CHECKER))
+    loader = SourceFileLoader("os_page_package", str(PACKAGE_CHECKER))
     verifier = module_from_spec(spec_from_loader(loader.name, loader))
     try:
         loader.exec_module(verifier)

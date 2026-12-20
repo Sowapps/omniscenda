@@ -21,7 +21,7 @@ APPLICATION = "application.sqlite"
 REQUESTS = "requests.sqlite3"
 LEGACY = "legacy.json"
 MANIFEST = "manifest.json"
-FORMAT = "uk-v1-maintenance/1"
+FORMAT = "os-v1-maintenance/1"
 STORES = {"main": APPLICATION, "intake": REQUESTS}
 SCHEMAS = {APPLICATION: 1, REQUESTS: 1, LEGACY: 1}
 # Review additional record kinds against their producer before adding them here.

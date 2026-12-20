@@ -213,7 +213,7 @@ function exportNotices(string $home, string $lang, array $input): array
 
 try {
     $request = json_decode(stream_get_contents(STDIN), true, 32, JSON_THROW_ON_ERROR);
-    $home = getenv('UK_PRIVATE_HOME');
+    $home = getenv('OS_PRIVATE_HOME');
     $lang = $request['lang'];
     $operation = $request['op'];
     if (!$home || !preg_match('/\A(?:fr|en)(?:-(?:[a-z]{2}|[0-9]{3}))?\z/', $lang)) {

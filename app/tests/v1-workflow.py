@@ -23,7 +23,7 @@ class Instance:
             assert initialize(preflight(), home)
         else:
             subprocess.run(["php", "bin/private.php", "init"], cwd=APP,
-                           env=dict(os.environ, UK_PRIVATE_HOME=self.home), check=True, stdout=subprocess.DEVNULL)
+                           env=dict(os.environ, OS_PRIVATE_HOME=self.home), check=True, stdout=subprocess.DEVNULL)
         self.root = (home / "keys" / "founder.key").read_text()
 
     def call(self, key, op, **data):
@@ -94,7 +94,7 @@ def exercise():
         assert not app.call(author, "O18", state="unread")["items"]
         def catalogue():
             return json.loads(subprocess.check_output(["php","bin/catalogue.php","fr","read"],
-                              cwd=APP, env=dict(os.environ, UK_PRIVATE_HOME=app.home)))["articles"]
+                              cwd=APP, env=dict(os.environ, OS_PRIVATE_HOME=app.home)))["articles"]
         articles = catalogue()
         assert len(articles) == 1 and articles[0]["title"] == claims[0]["text"], articles
         profile = dict(id="Registre fictif", edition="Edition 1", classification="identified",
@@ -107,7 +107,7 @@ def exercise():
         assert catalogue() == articles
         def offline(command, **data):
             return json.loads(subprocess.check_output(["php","bin/console",command],
-                              cwd=APP, env=dict(os.environ, UK_PRIVATE_HOME=app.home),
+                              cwd=APP, env=dict(os.environ, OS_PRIVATE_HOME=app.home),
                               input=json.dumps(data).encode(),timeout=12))
         offline("repository:verify", action="verify")
         archive = str(Path(name)/"archive.zip")

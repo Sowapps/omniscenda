@@ -17,7 +17,7 @@ function exchange(string $home, string $method, string $path, array $data, ?stri
         $server['HTTP_AUTHORIZATION'] = 'Bearer ' . $key;
     }
     $request = Request::create($server['HTTP_ORIGIN'].$path, $method, [],
-        $cookie ? ['uk_session'=>$cookie] : [], [], $server, json_encode((object)$data, JSON_THROW_ON_ERROR));
+        $cookie ? ['os_session'=>$cookie] : [], [], $server, json_encode((object)$data, JSON_THROW_ON_ERROR));
     $result = Application::route($request, $path, $home);
     $session = $result->headers->getCookies()[0] ?? null;
     return [$result->getStatusCode(), json_decode($result->getContent(), true, 32, JSON_THROW_ON_ERROR), $session];
@@ -42,12 +42,12 @@ $token = $session->getValue();
 verify($code === 200 && $item['state'] === 'satisfied', 'Session creation of knowledge request');
 [$code, $detail] = exchange($home, 'GET', $path . '/' . $item['id'], [], null, $key);
 verify($code === 200 && $detail === $item, 'Bearer detail');
-putenv('UK_READER_MODE=restricted');
+putenv('OS_READER_MODE=restricted');
 $wiki = '/fr/wiki/';
-$signed = Request::create($wiki, 'GET', [], ['uk_session'=>$token]);
+$signed = Request::create($wiki, 'GET', [], ['os_session'=>$token]);
 verify(App\PrivateV1\Visitor::serve($signed, $wiki, $home)->isSuccessful(), 'Session wiki');
 verify(App\PrivateV1\Visitor::serve(Request::create($wiki), $wiki, $home)->isRedirect(), 'Visitor sign in');
-putenv('UK_READER_MODE=public');
+putenv('OS_READER_MODE=public');
 verify(exchange($home, 'POST', $path, ['text'=>'Other'], $token)[0] === 409, 'Duplicate key conflict');
 
 [$code, $partial] = exchange($home, 'POST', $path,

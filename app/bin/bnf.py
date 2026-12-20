@@ -159,7 +159,7 @@ def _retrieve(query, limit):
     try:
         connection.request("GET", "/api/SRU?" + params, headers={
             "Accept": "application/xml, text/xml", "Accept-Encoding": "identity",
-            "User-Agent": "UK-BnF-Discovery", "Connection": "close",
+            "User-Agent": "Omniscenda-BnF-Discovery", "Connection": "close",
         })
         with connection.getresponse() as response:
             return _response_body(response, deadline)

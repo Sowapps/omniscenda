@@ -79,7 +79,7 @@ def call(home, role, op, **fields):
     key = home / "keys" / (role + ".key")
     result = subprocess.run(
         ["php", "bin/private.php", "call", op, str(key)],
-        env={**os.environ, "UK_PRIVATE_HOME": str(home)}, cwd=ROOT, timeout=CONSOLE_TIMEOUT,
+        env={**os.environ, "OS_PRIVATE_HOME": str(home)}, cwd=ROOT, timeout=CONSOLE_TIMEOUT,
         input=encode(fields), capture_output=True,
     )
     if result.returncode:
@@ -291,7 +291,7 @@ def schedule_identity(home, grant):
 def schedule_call(home, grant, operation, payload):
     result = subprocess.run(
         ["php", "bin/private.php", "call", operation, str(grant)],
-        env={"PATH": os.defpath, "UK_PRIVATE_HOME": str(home)}, cwd=ROOT, timeout=12,
+        env={"PATH": os.defpath, "OS_PRIVATE_HOME": str(home)}, cwd=ROOT, timeout=12,
         input=encode(payload), capture_output=True,
     )
     if result.returncode:
@@ -341,7 +341,7 @@ def schedule_once(args, output):
     intent = {field: plan[field] for field in ("id", "revision", "configRevision")}
     intent["slot"] = plan["due"]
     # Store versions change with unrelated work and do not identify the intent.
-    intent_name = "uk-private:researchdispatch:" + encode(intent).decode("utf-8")
+    intent_name = "os-private:researchdispatch:" + encode(intent).decode("utf-8")
     intent["requestId"] = str(uuid.uuid5(uuid.NAMESPACE_URL, intent_name))
     output["occurrence"] = intent
     if not args.commit:
@@ -363,7 +363,7 @@ def schedule_once(args, output):
 
 def schedule_main(argv):
     parser = argparse.ArgumentParser(description="Dispatch at most one scheduled research occurrence.")
-    parser.add_argument("--home", type=Path, default=os.environ.get("UK_PRIVATE_HOME"))
+    parser.add_argument("--home", type=Path, default=os.environ.get("OS_PRIVATE_HOME"))
     commands = parser.add_subparsers(dest="command", required=True)
     schedule = commands.add_parser("schedule", help="Preview or dispatch the next eligible occurrence")
     schedule.add_argument("--home", type=Path, default=argparse.SUPPRESS)
@@ -371,7 +371,7 @@ def schedule_main(argv):
     schedule.add_argument("--commit", action="store_true", help="Allow one write to the private console")
     args = parser.parse_args(argv)
     if not args.home:
-        parser.error("Provide --home or UK_PRIVATE_HOME.")
+        parser.error("Provide --home or OS_PRIVATE_HOME.")
     output = {"simulation": not args.commit, "occurrence": None, "receipt": None}
     try:
         code = schedule_once(args, output)
@@ -385,7 +385,7 @@ def schedule_main(argv):
 def main():
     parser = argparse.ArgumentParser(description=__doc__, epilog="Use schedule --help for one-shot dispatch.")
     parser.add_argument("command", choices=["check", "run", "drain"])
-    parser.add_argument("--home", type=Path, default=os.environ.get("UK_PRIVATE_HOME"))
+    parser.add_argument("--home", type=Path, default=os.environ.get("OS_PRIVATE_HOME"))
     parser.add_argument("--config", type=Path, default=ROOT/"config/agents.yaml")
     group = parser.add_mutually_exclusive_group()
     group.add_argument("--fixture", type=Path)
@@ -395,7 +395,7 @@ def main():
     termination.add_argument("--until-idle", action="store_true", help="Exit when no further step is ready")
     args = parser.parse_args()
     if not args.home:
-        parser.error("Provide --home or UK_PRIVATE_HOME.")
+        parser.error("Provide --home or OS_PRIVATE_HOME.")
     home = directory(args.home)
     operator = directory(home/"research", True)
     stop = operator/"drain"

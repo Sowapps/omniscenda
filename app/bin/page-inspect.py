@@ -1,4 +1,4 @@
-"""Verify and reconstruct an ordered inventory of a local UK page package.
+"""Verify and reconstruct an ordered inventory of a local OS page package.
 
 Python 3 standard library. Read UTF-8 JSON package version 1, 2 or 3 from a path.
 Supported scopes are edition, page and node. Write one JSON inventory (version 1)

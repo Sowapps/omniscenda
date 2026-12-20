@@ -211,7 +211,7 @@ def backup(path, max_age_hours):
                 with archive.open("manifest.json") as receipt, archive.open("snapshot.json") as snapshot:
                     manifest = json.loads(bounded_file(receipt, 4096))
                     raw = bounded_file(snapshot, DOCUMENT_LIMIT)
-                expected = {"format": "uk-private-recovery/1", "member": "snapshot.json",
+                expected = {"format": "os-private-recovery/1", "member": "snapshot.json",
                             "bytes": len(raw), "sha256": hashlib.sha256(raw).hexdigest()}
                 if manifest != expected or not store_schema(raw):
                     raise ValueError
@@ -296,10 +296,10 @@ def service(home, platform, address, port):
         if not php or not (proc / "exe").samefile(php):
             raise ValueError
         env = proc_bytes(proc, "environ", 128 * 1024)
-        legacy = b"UK_PAGE_MODE=legacy" in env
-        pages = [item for item in env if item.startswith(b"UK_PAGE_MODE=")]
-        if (b"UK_PRIVATE_HOME=" + os.fsencode(home) not in env
-                or pages not in ([], [b"UK_PAGE_MODE="], [b"UK_PAGE_MODE=legacy"], [b"UK_PAGE_MODE=pages"])):
+        legacy = b"OS_PAGE_MODE=legacy" in env
+        pages = [item for item in env if item.startswith(b"OS_PAGE_MODE=")]
+        if (b"OS_PRIVATE_HOME=" + os.fsencode(home) not in env
+                or pages not in ([], [b"OS_PAGE_MODE="], [b"OS_PAGE_MODE=legacy"], [b"OS_PAGE_MODE=pages"])):
             raise ValueError
         if not owns_loopback(proc, address, port) or pid_start(proc) != record["start"]:
             raise ValueError
@@ -349,7 +349,7 @@ def standalone_worker(home, platform, pid):
         homes.extend(flags[i + 1] for i, flag in enumerate(flags) if flag == b"--home")
         if not homes:
             homes = [entry.split(b"=", 1)[1] for entry in proc_bytes(proc, "environ", 128 * 1024)
-                     if entry.startswith(b"UK_PRIVATE_HOME=")]
+                     if entry.startswith(b"OS_PRIVATE_HOME=")]
         if homes != [os.fsencode(home)] or pid_start(proc) != start:
             raise ValueError
         draining = os.path.lexists(home / "research/drain")
@@ -382,13 +382,13 @@ def main():
         description=__doc__,
         epilog="Exit codes: 0 ready, 1 attention, 2 blocked or invalid invocation. " + " ".join(LIMITS),
     )
-    parser.add_argument("--home", type=Path, default=os.environ.get("UK_PRIVATE_HOME"),
-                        help="absolute canonical instance path, or UK_PRIVATE_HOME")
+    parser.add_argument("--home", type=Path, default=os.environ.get("OS_PRIVATE_HOME"),
+                        help="absolute canonical instance path, or OS_PRIVATE_HOME")
     parser.add_argument("--platform", type=Path, default=PLATFORM,
                         help="platform root, defaults to the parent of bin/")
     parser.add_argument("--loopback", choices=("127.0.0.1", "::1"),
-                        default=os.environ.get("UK_PRIVATE_LOOPBACK") or "127.0.0.1")
-    parser.add_argument("--port", type=integer, default=os.environ.get("UK_PRIVATE_PORT") or "18090")
+                        default=os.environ.get("OS_PRIVATE_LOOPBACK") or "127.0.0.1")
+    parser.add_argument("--port", type=integer, default=os.environ.get("OS_PRIVATE_PORT") or "18090")
     parser.add_argument("--backup", type=Path, help="explicit private recovery ZIP to verify")
     parser.add_argument("--backup-max-age-hours", type=integer, default=24,
                         help="mtime alert threshold for the supplied archive (default 24)")
@@ -402,7 +402,7 @@ def main():
     parser.add_argument("--json", action="store_true", help="emit structured JSON")
     args = parser.parse_args()
     if args.home is None:
-        parser.error("set --home or UK_PRIVATE_HOME")
+        parser.error("set --home or OS_PRIVATE_HOME")
     if args.loopback not in ("127.0.0.1", "::1") or not 1024 <= args.port <= 65535:
         parser.error("use IPv4 or IPv6 loopback and a port from 1024 to 65535")
     if args.worker_pid == 0:
@@ -424,7 +424,7 @@ def main():
     summary = ("ready", "attention", "blocked")[code]
     observed_at = datetime.now(timezone.utc).isoformat(timespec="seconds")
     if args.json:
-        print(json.dumps({"format": "uk-private-readiness/1", "observed_at": observed_at,
+        print(json.dumps({"format": "os-private-readiness/1", "observed_at": observed_at,
                           "result": summary, "checks": checks, "limits": LIMITS}, indent=2))
     else:
         print(f"Private V1 readiness: {summary} ({observed_at})")

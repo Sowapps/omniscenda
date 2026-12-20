@@ -55,9 +55,9 @@ def web_get(home, url, status=200):
     result = subprocess.run(
         ["php", "-r", r"""
         require $argv[1] . '/vendor/autoload.php';
-        putenv('UK_READER_MODE=public');
-        putenv('UK_PAGE_MODE=pages');
-        putenv('UK_PRIVATE_LOOPBACK=127.0.0.1');
+        putenv('OS_READER_MODE=public');
+        putenv('OS_PAGE_MODE=pages');
+        putenv('OS_PRIVATE_LOOPBACK=127.0.0.1');
         $request = Symfony\Component\HttpFoundation\Request::create(
             'http://' . App\PrivateV1\Http::address() . $argv[3], 'GET', [], [], [],
             ['REMOTE_ADDR'=>'127.0.0.1']);
@@ -254,7 +254,7 @@ def main():
         missing = home / "uninstalled"
         verified = subprocess.run(["php", str(APP / "bin/console"), "export:verify"],
                                   input=json.dumps({"package": full_package}), text=True,
-                                  env=dict(os.environ, UK_PRIVATE_HOME=str(missing)),
+                                  env=dict(os.environ, OS_PRIVATE_HOME=str(missing)),
                                   capture_output=True, check=True, timeout=15)
         assert json.loads(verified.stdout)["valid"] and not missing.exists()
         standalone = subprocess.run(

@@ -17,7 +17,7 @@ from zipfile import ZIP_STORED, BadZipFile, ZipFile
 
 
 PRIVATE_CLI = Path(__file__).resolve().with_name("private.php")
-FORMAT = "uk-private-recovery/1"
+FORMAT = "os-private-recovery/1"
 MANIFEST = "manifest.json"
 SNAPSHOT = "snapshot.json"
 
@@ -60,7 +60,7 @@ def php(home, *args, body=None):
         input=json.dumps(body) if body is not None else "",
         text=True,
         capture_output=True,
-        env=dict(os.environ, UK_PRIVATE_HOME=str(home)),
+        env=dict(os.environ, OS_PRIVATE_HOME=str(home)),
     )
     if result.returncode:
         raise RecoveryError(f"Private PHP command failed ({args[0]}). Check the runtime and instance.")
@@ -103,7 +103,7 @@ def backup(home, archive):
     if home.is_symlink() or archive.is_relative_to(home.resolve()):
         raise RecoveryError("Use a private source directory and place the archive outside it.")
     sync_directory(archive.parent)
-    with tempfile.TemporaryDirectory(prefix=".uk-backup-", dir=archive.parent) as work:
+    with tempfile.TemporaryDirectory(prefix=".os-backup-", dir=archive.parent) as work:
         work = Path(work)
         snapshot = work / SNAPSHOT
         php(home, "backup", snapshot)
@@ -150,7 +150,7 @@ def confirm_publication(parent):
 def restore(home, archive):
     new_path(home)
     sync_directory(home.parent)
-    with tempfile.TemporaryDirectory(prefix=".uk-restore-", dir=home.parent) as work:
+    with tempfile.TemporaryDirectory(prefix=".os-restore-", dir=home.parent) as work:
         work = Path(work)
         snapshot = work / SNAPSHOT
         read_archive(archive, snapshot)
@@ -170,9 +170,9 @@ def main():
     parser.add_argument("command", choices=["backup", "restore"])
     parser.add_argument("archive", type=Path)
     args = parser.parse_args()
-    home = Path(os.environ.get("UK_PRIVATE_HOME", ""))
+    home = Path(os.environ.get("OS_PRIVATE_HOME", ""))
     if not home.is_absolute() or not home.name or home.name == "..":
-        parser.error("Set UK_PRIVATE_HOME to an absolute instance path.")
+        parser.error("Set OS_PRIVATE_HOME to an absolute instance path.")
     os.umask(0o077)
     try:
         home = home.parent.resolve(strict=True) / home.name

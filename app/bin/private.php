@@ -15,7 +15,7 @@ if (PHP_SAPI === 'cli' && ($argv[1] ?? '') === 'runtime') {
 }
 require dirname(__DIR__) . '/vendor/autoload.php';
 
-$home = getenv('UK_PRIVATE_HOME') ?: dirname(__DIR__, 2) . '/local/private-v1';
+$home = getenv('OS_PRIVATE_HOME') ?: dirname(__DIR__, 2) . '/local/private-v1';
 if (PHP_SAPI === 'cli-server') {
     Http::serve(Request::createFromGlobals(), $home);
     return;
@@ -35,13 +35,13 @@ try {
         grants help             Manage named mission grants with the founder credential on stdin
         runtime                 Print CLI runtime capabilities
         trace-projection        Read a private snapshot on stdin and return audit bindings
-        serve                   Run on http://127.0.0.1:18090/ (override with UK_PRIVATE_PORT)
-        /reader/ is anonymous by default. UK_READER_MODE=restricted disables visitor access.
+        serve                   Run on http://127.0.0.1:18090/ (override with OS_PRIVATE_PORT)
+        /reader/ is anonymous by default. OS_READER_MODE=restricted disables visitor access.
         call OP KEY_FILE        Read a JSON object from standard input
         reader PATH             Read public history, citations or notices as JSON without a role key
         backup FILE             Create a new verified snapshot (no keys)
         restore FILE            Restore into an initialized instance with empty data
-        UK_PRIVATE_HOME overrides the instance directory. Use an absolute path.
+        OS_PRIVATE_HOME overrides the instance directory. Use an absolute path.
 
         HELP;
         exit;
@@ -122,12 +122,12 @@ function manageGrants(array $argv): void
     $command = $argv[1] ?? 'help';
     if ($command === 'help' && $argc <= 2) {
         echo <<<'HELP'
-        Set UK_PRIVATE_HOME to the absolute path of an initialized instance.
+        Set OS_PRIVATE_HOME to the absolute path of an initialized instance.
         Supply the current founder key through standard input using file redirection.
 
-        php bin/private.php grants list < "$UK_PRIVATE_HOME/keys/founder.key"
-        php bin/private.php grants issue ID ROLE CONTROLLER MISSION EXPIRES OP [OP ...] < "$UK_PRIVATE_HOME/keys/founder.key"
-        php bin/private.php grants revoke ID < "$UK_PRIVATE_HOME/keys/founder.key"
+        php bin/private.php grants list < "$OS_PRIVATE_HOME/keys/founder.key"
+        php bin/private.php grants issue ID ROLE CONTROLLER MISSION EXPIRES OP [OP ...] < "$OS_PRIVATE_HOME/keys/founder.key"
+        php bin/private.php grants revoke ID < "$OS_PRIVATE_HOME/keys/founder.key"
 
         EXPIRES is an integer Unix timestamp in the next 24 hours.
         ID and CONTROLLER are lowercase slugs beginning with a letter.
@@ -145,9 +145,9 @@ function manageGrants(array $argv): void
         default => throw new DomainException('Invalid command or arguments. Run help for usage.'),
     };
 
-    $home = getenv('UK_PRIVATE_HOME');
+    $home = getenv('OS_PRIVATE_HOME');
     if ($home === false || !str_starts_with($home, '/') || realpath($home) !== rtrim($home, '/')) {
-        throw new DomainException('Set UK_PRIVATE_HOME to an absolute, canonical instance directory.');
+        throw new DomainException('Set OS_PRIVATE_HOME to an absolute, canonical instance directory.');
     }
     new Service($home);
     $input = stream_get_contents(STDIN, 67);

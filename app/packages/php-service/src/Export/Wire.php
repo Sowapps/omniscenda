@@ -17,7 +17,7 @@ final class InvalidPackage extends RuntimeException
 
 final class Wire
 {
-    public const PROFILE = 'uk-export/1';
+    public const PROFILE = 'os-export/1';
     public const OMISSION = 'supplementary_material_omitted';
     public const MAX_TARGETS = 16;
     public const MAX_RECORDS = 64;

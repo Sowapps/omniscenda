@@ -9,11 +9,11 @@ use Symfony\Component\HttpFoundation\{JsonResponse, Request, Response};
 
 final class PageHttp
 {
-    private const MEDIA_TYPE = 'application/vnd.uk.pages+json';
+    private const MEDIA_TYPE = 'application/vnd.os.pages+json';
 
     public static function handles(Request $request, string $path): bool
     {
-        if (getenv('UK_PAGE_MODE') === 'legacy') {
+        if (getenv('OS_PAGE_MODE') === 'legacy') {
             return false;
         }
         return in_array($path, ['/reader','/reader/','/reader/index.html','/api/reader/search'], true)
@@ -21,7 +21,7 @@ final class PageHttp
             || preg_match(ReadingHttp::ROUTE, $path)
             || str_starts_with($path, '/media/')
             || preg_match('~^/(fr|en)/(wiki|help)(/|$)~D', $path)
-            || ($path === '/api/reader/package' && str_contains(strtolower((string)$request->headers->get('Accept')), 'application/vnd.uk.'));
+            || ($path === '/api/reader/package' && str_contains(strtolower((string)$request->headers->get('Accept')), 'application/vnd.os.'));
     }
 
     public static function library(string $home, string $lang, bool $export): array
@@ -152,7 +152,7 @@ final class PageHttp
             }
             $package = PagePackage::make($pages, $library['assets'], $requested, $edition, $id, $params['node'] ?? null, (int)$schema);
             return new JsonResponse($package, 200, [
-                'Content-Disposition'=>'attachment; filename="universal-knowledge.json"',
+                'Content-Disposition'=>'attachment; filename="omniscenda.json"',
                 'Content-Type'=>$whole ? self::MEDIA_TYPE : 'application/json',
             ]);
         }
@@ -186,7 +186,7 @@ final class PageHttp
                     $pages[$hit['id']]['parents'] ?? [],
                     static fn(array $parent): bool => isset($urls[$parent['id']])));
             }
-            $featured = array_unique(array_merge(['ukdemo-001','ukdemo-022','ukdemo-019'], array_keys($pages)));
+            $featured = array_unique(array_merge(['osdemo-001','osdemo-022','osdemo-019'], array_keys($pages)));
             foreach ($featured as $key) {
                 if ($query !== '' || count($options['home'] ?? []) >= 3) {
                     break;

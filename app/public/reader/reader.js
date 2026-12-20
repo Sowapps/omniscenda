@@ -2,7 +2,7 @@
 
 const byId = id => document.getElementById(id);
 const identifier = /^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}(?![\s\S])/;
-const contract = 'uk-service/1';
+const contract = 'os-service/1';
 const parameters = new URLSearchParams(location.search);
 const requestedSnapshot = parameters.get('snapshot');
 const snapshot = requestedSnapshot ?? document.body.dataset.snapshot;
@@ -300,7 +300,7 @@ function syncAppearance() {
   byId('dark-mode').setAttribute('aria-pressed', String(theme === 'dark'));
   byId('light-mode').setAttribute('aria-pressed', String(theme === 'light'));
   byId('reader-style').value = style;
-  byId('appearance-label').textContent = `${theme === 'dark' ? 'Dark' : 'Light'} · ${{ uk: 'Standard', reading: 'Reading', compact: 'Compact' }[style]}`;
+  byId('appearance-label').textContent = `${theme === 'dark' ? 'Dark' : 'Light'} · ${{ os: 'Standard', reading: 'Reading', compact: 'Compact' }[style]}`;
 }
 
 function savePreference(key, value) {
@@ -312,15 +312,15 @@ for (const theme of ['dark', 'light']) {
   byId(`${theme}-mode`).addEventListener('click', () => {
     document.documentElement.dataset.theme = theme;
     syncAppearance();
-    savePreference('uk-reader-theme', theme);
+    savePreference('os-reader-theme', theme);
   });
 }
 byId('reader-style').addEventListener('change', event => {
   const style = event.target.value;
-  if (!['uk', 'reading', 'compact'].includes(style)) return;
+  if (!['os', 'reading', 'compact'].includes(style)) return;
   document.documentElement.dataset.style = style;
   syncAppearance();
-  savePreference('uk-reader-presentation', style);
+  savePreference('os-reader-presentation', style);
 });
 document.addEventListener('keydown', event => {
   if (event.key === 'Escape' && byId('appearance').open) {

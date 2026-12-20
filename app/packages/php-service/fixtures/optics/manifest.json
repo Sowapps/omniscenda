@@ -8,9 +8,9 @@
     }
   ],
   "audience": "demo-reader",
-  "contract": "ukcore-package/1",
+  "contract": "oscore-package/1",
   "effective_as_of": "2035-02-01T00:00:00Z",
-  "manifest_schema": "ukcore-manifest/1",
+  "manifest_schema": "oscore-manifest/1",
   "policy_as_of": "optics-policy-1",
   "purpose": "local-demonstration",
   "recorded_as_of": "2035-02-01T00:00:00Z",

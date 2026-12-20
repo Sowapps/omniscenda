@@ -119,14 +119,14 @@ function settings() {
   const theme = button("", () => {
     document.documentElement.classList.toggle("light");
     const light = document.documentElement.classList.contains("light");
-    try { localStorage.setItem("uk-wiki-light", String(light)); } catch {}
+    try { localStorage.setItem("os-wiki-light", String(light)); } catch {}
     showTheme();
   }, true);
   function showTheme() {
     theme.textContent = document.documentElement.classList.contains("light") ?
       t("Mode sombre", "Dark mode") : t("Mode clair", "Light mode");
   }
-  try { document.documentElement.classList.toggle("light", localStorage.getItem("uk-wiki-light") === "true"); } catch {}
+  try { document.documentElement.classList.toggle("light", localStorage.getItem("os-wiki-light") === "true"); } catch {}
   showTheme();
   options.append(el("a", {href:alternate.href}, t("English","Français")), theme);
   if (actor) options.append(button(t("Déconnexion","Sign out"), async () => {

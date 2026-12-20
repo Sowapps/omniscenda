@@ -62,8 +62,8 @@ function fragmentId(hash) {
 }
 
 // The reader suppresses referrers. Pass a one-time reader address within this tab.
-const transferKey = 'uk-wiki-navigation';
-const departureKey = 'uk-wiki-departure';
+const transferKey = 'os-wiki-navigation';
+const departureKey = 'os-wiki-departure';
 try {
   const transfer = JSON.parse(sessionStorage.getItem(transferKey));
   sessionStorage.removeItem(transferKey);
@@ -314,7 +314,7 @@ if (!document.querySelector('.reading > .technical')) {
 
 const themes = [...document.querySelectorAll('[data-wiki-theme]')];
 if (themes.length) {
-  const preference = 'uk-wiki-light';
+  const preference = 'os-wiki-light';
   const status = preferences.querySelector('[data-wiki-theme-status]');
   try {
     const saved = localStorage.getItem(preference);

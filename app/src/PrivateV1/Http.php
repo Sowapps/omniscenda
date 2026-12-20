@@ -13,7 +13,7 @@ final class Http
 {
     private static function loopback(): string
     {
-        return match (getenv('UK_PRIVATE_LOOPBACK')) {
+        return match (getenv('OS_PRIVATE_LOOPBACK')) {
             false, '', '127.0.0.1' => '127.0.0.1',
             '::1' => '::1',
             default => throw new DomainException('Invalid loopback address.'),
@@ -22,10 +22,10 @@ final class Http
 
     public static function address(): string
     {
-        if (!in_array(getenv('UK_PAGE_MODE'), [false, '', 'pages', 'legacy'], true)) {
+        if (!in_array(getenv('OS_PAGE_MODE'), [false, '', 'pages', 'legacy'], true)) {
             throw new DomainException('Invalid page mode. Choose pages or legacy.');
         }
-        $port = getenv('UK_PRIVATE_PORT');
+        $port = getenv('OS_PRIVATE_PORT');
         if ($port === false || $port === '') {
             $port = '18090';
         }
@@ -167,9 +167,9 @@ final class Http
             ),
         ];
 
-        $reader = getenv('UK_READER_MODE');
-        $pages = getenv('UK_PAGE_MODE') !== 'legacy';
-        $mediaType = 'application/vnd.uk.pages+json';
+        $reader = getenv('OS_READER_MODE');
+        $pages = getenv('OS_PAGE_MODE') !== 'legacy';
+        $mediaType = 'application/vnd.os.pages+json';
         $article = $fields(array_fill_keys(['id','slug','title','type','lang','lead','attribution'], $string) + [
             'revision'=>$revision, 'sections'=>$rows, 'facts'=>$rows, 'sources'=>$rows, 'relations'=>$rows,
             'languages'=>$object,
@@ -244,12 +244,12 @@ final class Http
             $errors = ['400'=>'Invalid parameters.'];
             $response = $content($output);
             if ($suffix === '/package') {
-                $errors['406'] = 'Requested UK package media type is unavailable.';
+                $errors['406'] = 'Requested OS package media type is unavailable.';
                 $description = $pages
-                    ? 'Send exactly `Accept: application/vnd.uk.pages+json` for a composed edition. '
-                        . 'The media type is case insensitive. Other Accept values containing application/vnd.uk. '
+                    ? 'Send exactly `Accept: application/vnd.os.pages+json` for a composed edition. '
+                        . 'The media type is case insensitive. Other Accept values containing application/vnd.os. '
                         . 'return 406. The legacy JSON projection accepts only lang.'
-                    : 'Returns the legacy JSON projection. Accept values containing application/vnd.uk. return 406.';
+                    : 'Returns the legacy JSON projection. Accept values containing application/vnd.os. return 406.';
                 if ($pages) {
                     $response[$mediaType] = ['schema'=>$package];
                     $query .= ' edition schema';
@@ -444,6 +444,6 @@ final class Http
                 . 'Delegated grants are further limited by operation, mission, expiry and controller checks.'],
             'paths'=>Application::describe($paths),'components'=>['securitySchemes'=>[
                 'bearer'=>['type'=>'http','scheme'=>'bearer'],
-                'personalSession'=>['type'=>'apiKey','name'=>'uk_session','in'=>'cookie']]]];
+                'personalSession'=>['type'=>'apiKey','name'=>'os_session','in'=>'cookie']]]];
     }
 }

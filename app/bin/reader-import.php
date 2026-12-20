@@ -35,8 +35,8 @@ try {
     $append = $argc === 7 && $argv[6] === '--append';
     requireSample(PHP_SAPI === 'cli' && ($argc === 6 || $correction || $append),
         'Usage: php bin/reader-import.php ARTICLES ASSESSMENT DECISIONS SOURCES OPERATOR_PLAN [--append | --correct KEY_FILE]');
-    $home = getenv('UK_PRIVATE_HOME');
-    requireSample(is_string($home) && str_starts_with($home, '/'), 'Set UK_PRIVATE_HOME explicitly.');
+    $home = getenv('OS_PRIVATE_HOME');
+    requireSample(is_string($home) && str_starts_with($home, '/'), 'Set OS_PRIVATE_HOME explicitly.');
     $service = new Service($home);
     [$script,$directory,$assessmentFile,$validationFile,$sourceFile,$planFile] = $argv;
     $assessment = readSampleFile($assessmentFile, $assessmentHash);

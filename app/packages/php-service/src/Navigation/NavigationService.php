@@ -83,7 +83,7 @@ final readonly class NavigationService
         $count = count($candidates);
         if ($request->cursor !== null || $count > $request->limit) {
             $body = $this->codec->encode([
-                'uk-service/1/php-navigation/search/1',
+                'os-service/1/php-navigation/search/1',
                 $view->snapshot, $view->audience, $view->scope, $view->purpose,
                 [$request->identifier, $needle, $language, $request->limit],
                 $candidates,

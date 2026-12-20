@@ -35,7 +35,7 @@ class RecoveryTest(unittest.TestCase):
 
     def command(self, home, *args, data=None, success=True):
         result = subprocess.run(args, cwd=APP, input=json.dumps(data or {}), text=True, capture_output=True,
-                                env=dict(os.environ, UK_PRIVATE_HOME=str(home), UK_READER_MODE="restricted"))
+                                env=dict(os.environ, OS_PRIVATE_HOME=str(home), OS_READER_MODE="restricted"))
         self.assertEqual(result.returncode, 0 if success else 1, result.stderr)
         return result.stdout if success else result.stderr
 
@@ -100,7 +100,7 @@ class RecoveryTest(unittest.TestCase):
         state_path.write_bytes(legacy_bytes({"version": 2, "restricted": {"held-edition": True}}))
         current = self.backup("current.zip")
         self.assertEqual(self.console(self.source, "access:whoami", key=old_alice)["id"], alice["id"])
-        plan = dict(format="uk-v1-reconciliation/1", authority="successor-review", source=str(self.source),
+        plan = dict(format="os-v1-reconciliation/1", authority="successor-review", source=str(self.source),
                     preview=str(self.preview), backup=before["backup"], backupSha256=before["sha256"],
                     currentBackup=current["backup"], currentSha256=current["sha256"], target=str(self.target),
                     actors=[alice])

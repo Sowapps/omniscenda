@@ -35,7 +35,7 @@ def exercise():
     os.umask(0o077)
     with tempfile.TemporaryDirectory() as temp:
         home = Path(temp) / "instance"
-        env = dict(os.environ, UK_PRIVATE_HOME=str(home), UK_READER_MODE="public")
+        env = dict(os.environ, OS_PRIVATE_HOME=str(home), OS_READER_MODE="public")
         subprocess.run(["php", "bin/private.php", "init"], cwd=ROOT, env=env, check=True, stdout=subprocess.DEVNULL)
         fixture(home)
 
@@ -197,7 +197,7 @@ def research_handoff():
         key_file = home / "keys" / "worker.key"
         key_file.write_text(worker)
         runner = Runner(LocalAPI(home, key_file), job["id"], "general")
-        with patch.dict(os.environ, UK_READER_MODE="public"):
+        with patch.dict(os.environ, OS_READER_MODE="public"):
             outcome = runner.run("synthetic")
         assert outcome["status"] == "completed" and outcome["actual"] == 0, outcome
         assert runner.target == queue[shared]

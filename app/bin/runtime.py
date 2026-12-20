@@ -16,23 +16,23 @@ import threading
 import time
 
 
-_HOST = os.environ.get('UK_PRIVATE_LOOPBACK') or '127.0.0.1'
-_PAGES = os.environ.get('UK_PAGE_MODE') or 'pages'
+_HOST = os.environ.get('OS_PRIVATE_LOOPBACK') or '127.0.0.1'
+_PAGES = os.environ.get('OS_PAGE_MODE') or 'pages'
 
 
 def authority(port):
     return f'[::1]:{port}' if _HOST == '::1' else f'127.0.0.1:{port}'
 
 def configured_port():
-    raw = os.environ.get('UK_PRIVATE_PORT') or '18090'
+    raw = os.environ.get('OS_PRIVATE_PORT') or '18090'
     if not (raw.isascii() and raw.isdecimal() and len(raw) in (4, 5)
             and raw[0] != '0' and 1024 <= int(raw) <= 65535):
-        raise ValueError('UK_PRIVATE_PORT must be a decimal port between 1024 and 65535.')
+        raise ValueError('OS_PRIVATE_PORT must be a decimal port between 1024 and 65535.')
     return int(raw)
 
 
 _PORT = configured_port()
-_MODE = os.environ.get('UK_READER_MODE', 'public')
+_MODE = os.environ.get('OS_READER_MODE', 'public')
 _START_TIMEOUT = 3.0
 _LOCK_TIMEOUT = 4.0
 _POLL_INTERVAL = 0.05
@@ -147,13 +147,13 @@ def _owns_listener(home: Path, script: Path, php: Path, pid: int,
         if command[1:] != [os.fsencode(arg) for arg in expected]:
             return False
         environ = (proc / "environ").read_bytes().split(b"\0")
-        if b"UK_PRIVATE_HOME=" + os.fsencode(home) not in environ:
+        if b"OS_PRIVATE_HOME=" + os.fsencode(home) not in environ:
             return False
-        mode = next((entry for entry in environ if entry.startswith(b'UK_READER_MODE=')), b'UK_READER_MODE=public')
-        if mode != b'UK_READER_MODE=' + os.fsencode(_MODE):
+        mode = next((entry for entry in environ if entry.startswith(b'OS_READER_MODE=')), b'OS_READER_MODE=public')
+        if mode != b'OS_READER_MODE=' + os.fsencode(_MODE):
             raise RuntimeError("Running reader mode differs. Check the existing instance before restarting.")
-        pages = next((entry for entry in environ if entry.startswith(b'UK_PAGE_MODE=')), b'UK_PAGE_MODE=pages')
-        if pages != b'UK_PAGE_MODE=' + os.fsencode(_PAGES):
+        pages = next((entry for entry in environ if entry.startswith(b'OS_PAGE_MODE=')), b'OS_PAGE_MODE=pages')
+        if pages != b'OS_PAGE_MODE=' + os.fsencode(_PAGES):
             raise RuntimeError("Page mode mismatch. Check the existing instance before restarting.")
         for descriptor in (proc / "fd").iterdir():
             try:
@@ -195,9 +195,9 @@ def _start(home: Path, script: Path, php: Path, state_path: Path, boot: str) -> 
         process = subprocess.Popen(
             [sys.executable, "-I", "-B", "-c", _LAUNCH, str(php), "bin/private.php", "serve"],
             cwd=script.parent.parent,
-            env={"PATH": os.defpath, "UK_PRIVATE_HOME": str(home),
-                 "UK_PRIVATE_PORT": str(_PORT), "UK_READER_MODE": _MODE,
-                 "UK_PRIVATE_LOOPBACK": _HOST, "UK_PAGE_MODE": _PAGES},
+            env={"PATH": os.defpath, "OS_PRIVATE_HOME": str(home),
+                 "OS_PRIVATE_PORT": str(_PORT), "OS_READER_MODE": _MODE,
+                 "OS_PRIVATE_LOOPBACK": _HOST, "OS_PAGE_MODE": _PAGES},
             stdin=subprocess.PIPE, stdout=log, stderr=log, start_new_session=True, umask=0o077,
         )
     with process.stdin as gate:
@@ -221,7 +221,7 @@ def ensure_server(home: Path) -> dict:
     if _HOST not in ('127.0.0.1', '::1') or _PAGES not in ('pages', 'legacy'):
         raise RuntimeError('Invalid private loopback or page mode.')
     if _MODE not in ('public', 'restricted'):
-        raise RuntimeError('Use public or restricted for UK_READER_MODE.')
+        raise RuntimeError('Use public or restricted for OS_READER_MODE.')
     if home.is_symlink():
         raise RuntimeError("The private instance must be a real directory.")
     home = home.resolve(strict=True)

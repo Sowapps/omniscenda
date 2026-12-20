@@ -32,7 +32,7 @@ def reserve(ctx, key):
     try:
         reply = subprocess.run(["php",str(Path(__file__).with_name("catalogue.php")),"reserve"],
                                input=canonical(changes),text=True,timeout=8,capture_output=True,check=True,
-                               env={"PATH":os.environ["PATH"],"UK_PRIVATE_HOME":str(ctx.home)})
+                               env={"PATH":os.environ["PATH"],"OS_PRIVATE_HOME":str(ctx.home)})
         mapped = json.loads(reply.stdout)
     except (ValueError,OSError,subprocess.SubprocessError):
         raise Problem(409,"Cannot resolve the proposed page and its dependencies.") from None

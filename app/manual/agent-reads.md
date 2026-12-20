@@ -8,10 +8,10 @@ python3 -B bin/v1_mcp.py --home /absolute/path/to/instance
 
 In the client's stdio configuration, use the Python interpreter as the command and pass the server script and instance path as arguments. Use an absolute script path if the client's working directory differs from the application directory.
 
-The server inherits `UK_READER_MODE`. Unset it or use `public` for anonymous reading. For a restricted instance set the same mode as the V1 reader and give the client the path of a console-compatible key file issued to the intended reader.
+The server inherits `OS_READER_MODE`. Unset it or use `public` for anonymous reading. For a restricted instance set the same mode as the V1 reader and give the client the path of a console-compatible key file issued to the intended reader.
 
 ```sh
-UK_READER_MODE=restricted python3 -B bin/v1_mcp.py \
+OS_READER_MODE=restricted python3 -B bin/v1_mcp.py \
   --home /absolute/path/to/instance --key-file /absolute/path/to/reader.key
 ```
 

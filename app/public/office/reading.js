@@ -715,9 +715,9 @@ function exportsView(ui) {
     output.replaceChildren(el("section", {},
       el("h2", {}, t("Téléchargements", "Downloads")),
       el("div", {class: "actions"},
-        downloaded(bytes, "uk-export-" + suffix, t("Télécharger les données et le reçu", "Download data and receipt")),
+        downloaded(bytes, "omniscenda-export-" + suffix, t("Télécharger les données et le reçu", "Download data and receipt")),
         downloaded(new Blob([JSON.stringify(savedReceipt, null, 2)], {type: "application/json"}),
-          "uk-receipt-" + suffix, t("Télécharger le reçu seul", "Download receipt only"))),
+          "omniscenda-receipt-" + suffix, t("Télécharger le reçu seul", "Download receipt only"))),
       exportSummary(ui, payload)));
   }
 

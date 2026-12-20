@@ -253,7 +253,7 @@ def native(args, directory, operation, body):
     action = "researchreceipt" if operation == "receipt" else operation
     command = ["php", "bin/private.php", "call", action, str(args.grant)]
     completed = subprocess.run(command, input=json.dumps(body).encode(), cwd=PLATFORM,
-                               env={"PATH": os.defpath, "UK_PRIVATE_HOME": str(args.home)},
+                               env={"PATH": os.defpath, "OS_PRIVATE_HOME": str(args.home)},
                                capture_output=True, timeout=15, pass_fds=(directory,), check=False)
     if completed.returncode:
         raise RuntimeError(f"Native {operation} failed; review the fixture grant, configuration and service limits.")

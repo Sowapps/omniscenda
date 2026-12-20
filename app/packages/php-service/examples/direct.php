@@ -9,7 +9,7 @@ require $argv[1] ?? dirname(__DIR__) . '/vendor/autoload.php';
 // Reads use the bundled optics fixture. The state path is unused by these operations.
 $service = new Application(dirname(__DIR__) . '/state');
 $request = [
-    'contract' => 'uk-service/1',
+    'contract' => 'os-service/1',
     'operation' => 'get_knowledge',
     'snapshot' => 'optics-2035',
     'target' => 'BLUE-CLAIM',

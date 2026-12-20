@@ -36,7 +36,7 @@ final readonly class Application
 
     public static function local(): self
     {
-        $label = getenv('UK_W08_STATE');
+        $label = getenv('OS_OPTICS_STATE');
         $label = $label === false ? 'demo' : $label;
         if (preg_match('/\A[a-z0-9][a-z0-9-]{0,40}\z/', $label) !== 1) {
             throw new \InvalidArgumentException('Invalid local state label.');
@@ -45,7 +45,7 @@ final readonly class Application
         if (is_dir($state) && realpath($state) !== $state) {
             throw new \InvalidArgumentException('Invalid local state directory.');
         }
-        return new self($state, getenv('UK_W08_EXTENSIONS') === '1', getenv('UK_W08_PROFILE') ?: 'optics');
+        return new self($state, getenv('OS_OPTICS_EXTENSIONS') === '1', getenv('OS_OPTICS_PROFILE') ?: 'optics');
     }
 
     public function request(string $bytes, ?string $expectedOperation = null): array

@@ -29,8 +29,8 @@ final readonly class Package
             throw new Refusal(Failure::Integrity);
         }
         $manifest = self::decodeObject($codec, $bytes);
-        if (($manifest->contract ?? null) !== 'ukcore-package/1' ||
-            ($manifest->manifest_schema ?? null) !== 'ukcore-manifest/1' ||
+        if (($manifest->contract ?? null) !== 'oscore-package/1' ||
+            ($manifest->manifest_schema ?? null) !== 'oscore-manifest/1' ||
             ($manifest->simulated ?? null) !== true || ($manifest->snapshot ?? null) !== $context->snapshot ||
             self::timestamp($manifest->effective_as_of ?? null) != $context->snapshotCut->effective ||
             self::timestamp($manifest->recorded_as_of ?? null) != $context->snapshotCut->recorded) {

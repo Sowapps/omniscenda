@@ -158,7 +158,7 @@ def require_refusal(home, operation, expected_error, **body):
     result = subprocess.run(
         ["php", str(recovery.PRIVATE_CLI), "call", operation, str(home / "keys" / "founder.key")],
         input=json.dumps(body), capture_output=True, text=True,
-        env=dict(os.environ, UK_PRIVATE_HOME=str(home)),
+        env=dict(os.environ, OS_PRIVATE_HOME=str(home)),
     )
     require(result.returncode == 1 and json.loads(result.stderr) == {"error": expected_error},
             f"Expected a specific refusal for historical {operation}.")

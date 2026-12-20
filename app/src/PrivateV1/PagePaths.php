@@ -69,15 +69,15 @@ final class PagePaths
         foreach (array_keys($articles) as $id) {
             $owner = 'article:' . $id;
             $oldPath = $previous[$owner] ?? null;
-            if ($id !== 'ukdemo-013' && $oldPath !== null && $claims[$oldPath] === $owner
+            if ($id !== 'osdemo-013' && $oldPath !== null && $claims[$oldPath] === $owner
                 && (!self::reserved($oldPath) || $oldPath === ($subjects[$id]['calendar'] ?? null))) {
                 $paths[$owner] = $oldPath;
             }
         }
-        $mandatedDate = $subjects['ukdemo-013']['calendar'] ?? null;
-        if ($mandatedDate !== null && self::available($claims, $mandatedDate, 'article:ukdemo-013')) {
-            $paths['article:ukdemo-013'] = $mandatedDate;
-            $claims[$mandatedDate] = 'article:ukdemo-013';
+        $mandatedDate = $subjects['osdemo-013']['calendar'] ?? null;
+        if ($mandatedDate !== null && self::available($claims, $mandatedDate, 'article:osdemo-013')) {
+            $paths['article:osdemo-013'] = $mandatedDate;
+            $claims[$mandatedDate] = 'article:osdemo-013';
         }
         foreach ($subjects as $id => $subject) {
             $owner = 'article:' . $id;
@@ -267,7 +267,7 @@ final class PagePaths
 
     private static function calendarPath(string $id, string $slug, ?string $kind): ?string
     {
-        if ($id === 'ukdemo-013') {
+        if ($id === 'osdemo-013') {
             return '1889-03-31';
         }
         if (in_array($kind, ['date-du-calendrier', 'calendar-date'], true) && self::validDate($slug)) {

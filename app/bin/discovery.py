@@ -33,7 +33,7 @@ PUBLISHERS = {
     "music": (("www.thebeatles.com", "The Beatles"),
               ("www.paulmccartney.com", "Paul McCartney")),
 }
-AGENT = "UKDiscovery"
+AGENT = "OmniscendaDiscovery"
 MAX_REQUESTS_PER_HOST = 12
 MAX_REDIRECTS = 2
 MAX_BYTES_PER_HOST = 2 * 1024 * 1024

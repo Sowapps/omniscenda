@@ -16,7 +16,7 @@ final readonly class Access
     private const NAME = '[a-z][a-z0-9-]{0,62}';
     private const DELEGATION_PREFIX = 'delegate.';
     private const SIGNING_SEED = 'delegation-signing.key';
-    private const DELEGATION_FORMAT = 'uk-private-delegation/1';
+    private const DELEGATION_FORMAT = 'os-private-delegation/1';
     public const MAX_DELEGATION_SECONDS = 86400;
     private const DELEGATED_OPERATIONS = [
         'author' => ['list', 'submit'],

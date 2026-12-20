@@ -11,7 +11,7 @@ interface ProjectionHost
      * Return a stable view for this exact snapshot and caller. The host verifies package integrity,
      * applicable saved/current policy, exact revision bindings, and explicit relation disclosure.
      * Omit individual records without a verified DISPLAY grant. Return null for an unavailable
-     * snapshot, or throw a uk-service Refusal for an unverifiable context or package.
+     * snapshot, or throw a os-service Refusal for an unverifiable context or package.
      */
     public function open(string $snapshot): ?AuthorizedView;
 }

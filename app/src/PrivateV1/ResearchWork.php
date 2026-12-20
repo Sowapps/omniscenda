@@ -817,7 +817,7 @@ final class ResearchWork
         $decision = ['id'=>$pid, 'reason'=>$run['reason']];
         PageLibrary::reserve($s);
         Workflow::run($s, 'approve', self::request($s) + $decision, $actor);
-        $rights = ['articleAttribution'=>'Universal Knowledge', 'sourceAttribution'=>$ref['publisher'],
+        $rights = ['articleAttribution'=>'Omniscenda', 'sourceAttribution'=>$ref['publisher'],
             'evidence'=>$ref['basis'], 'read'=>true, 'reference'=>true, 'quote'=>false,
             'export'=>ResearchEvidence::allows($ref, 'export')];
         $preview = PageAdmission::run($s, 'preview', ['version'=>$s['version'], 'lang'=>'fr',

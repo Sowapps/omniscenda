@@ -19,7 +19,7 @@ def main():
     if not args.command:
         parser.error("Supply the client command.")
     platform = Path(__file__).resolve().parents[1]
-    home = Path(os.environ.get("UK_PRIVATE_HOME", platform.parent / "local/private-v1"))
+    home = Path(os.environ.get("OS_PRIVATE_HOME", platform.parent / "local/private-v1"))
     credential = home / "keys" / (args.role + ".key")
     if not credential.is_file() or credential.is_symlink() or credential.stat().st_mode & 0o077:
         parser.error("Expected a private role key.")

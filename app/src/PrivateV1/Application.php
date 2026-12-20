@@ -8,7 +8,7 @@ use Symfony\Component\HttpFoundation\{Cookie, JsonResponse, Request, Response};
 
 final class Application
 {
-    private const COOKIE = 'uk_session';
+    private const COOKIE = 'os_session';
 
     public static function catalogue(string $home): array
     {
@@ -128,7 +128,7 @@ final class Application
 
     private static function readable(): bool
     {
-        return in_array(getenv('UK_READER_MODE'), [false, 'public'], true);
+        return in_array(getenv('OS_READER_MODE'), [false, 'public'], true);
     }
 
     /** Credentials and the exact JSON request travel only on the private input pipe. */
@@ -142,7 +142,7 @@ final class Application
             JSON_THROW_ON_ERROR);
         $process = proc_open(['python3', '-IB', "$app/bin/v1_api.py"],
             [['pipe','r'], ['pipe','w'], ['file','/dev/null','a']], $pipes, $app,
-            ['PATH'=>getenv('PATH') ?: '/usr/bin:/bin', 'UK_PRIVATE_HOME'=>$home, 'UK_READER_MODE'=>getenv('UK_READER_MODE') ?: 'public']);
+            ['PATH'=>getenv('PATH') ?: '/usr/bin:/bin', 'OS_PRIVATE_HOME'=>$home, 'OS_READER_MODE'=>getenv('OS_READER_MODE') ?: 'public']);
         if (!is_resource($process)) {
             throw new \RuntimeException('Application unavailable.');
         }

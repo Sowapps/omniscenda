@@ -17,8 +17,8 @@ from tempfile import NamedTemporaryFile
 from urllib.parse import urlsplit
 
 
-FORMAT = "uk-reader-package-v2"
-LEGACY = "uk-reader-package-v1"
+FORMAT = "os-reader-package-v2"
+LEGACY = "os-reader-package-v1"
 LANGUAGES = ("fr", "en")
 STATUSES = ("documented", "estimated", "disputed", "unknown")
 MAX_BYTES = 64 * 1024 * 1024
@@ -278,7 +278,7 @@ def build_package(projection, ids):
 def write_new_file(path, data):
     staged = None
     try:
-        with NamedTemporaryFile(dir=path.parent, prefix=".uk-package-", delete=False) as stream:
+        with NamedTemporaryFile(dir=path.parent, prefix=".os-package-", delete=False) as stream:
             staged = Path(stream.name)
             stream.write(data)
             stream.flush()

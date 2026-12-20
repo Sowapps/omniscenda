@@ -8,12 +8,12 @@
     (() => {
       const root = document.documentElement;
       root.dataset.theme = 'dark';
-      root.dataset.style = 'uk';
+      root.dataset.style = 'os';
       try {
-        const theme = localStorage.getItem('uk-reader-theme');
-        const style = localStorage.getItem('uk-reader-presentation');
+        const theme = localStorage.getItem('os-reader-theme');
+        const style = localStorage.getItem('os-reader-presentation');
         if (['dark', 'light'].includes(theme)) root.dataset.theme = theme;
-        if (['uk', 'reading', 'compact'].includes(style)) root.dataset.style = style;
+        if (['os', 'reading', 'compact'].includes(style)) root.dataset.style = style;
       } catch {}
     })();
   </script>
@@ -44,7 +44,7 @@
         </div>
         <label class="setting-label" for="reader-style">Text presentation</label>
         <select id="reader-style">
-          <option value="uk">Omniscenda</option>
+          <option value="os">Omniscenda</option>
           <option value="reading">Reading — serif text</option>
           <option value="compact">Compact — denser text</option>
         </select>

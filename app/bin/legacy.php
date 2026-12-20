@@ -16,7 +16,7 @@ try {
         echo '{"status":404}';
         return;
     }
-    $home = getenv('UK_PRIVATE_HOME');
+    $home = getenv('OS_PRIVATE_HOME');
     if (!is_string($home) || realpath($home) !== $home) {
         throw new RuntimeException('Private instance unavailable.');
     }

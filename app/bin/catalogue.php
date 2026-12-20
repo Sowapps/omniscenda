@@ -12,7 +12,7 @@ if (PHP_SAPI !== 'cli') {
 }
 umask(0077);
 require dirname(__DIR__) . '/vendor/autoload.php';
-$home = getenv('UK_PRIVATE_HOME');
+$home = getenv('OS_PRIVATE_HOME');
 $lang = $argv[1] ?? '';
 if ($home && $lang === 'reserve') {
     $changes = json_decode(stream_get_contents(STDIN), true, 96, JSON_THROW_ON_ERROR);

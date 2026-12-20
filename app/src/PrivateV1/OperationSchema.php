@@ -11,7 +11,7 @@ final class OperationSchema
     private const PATH_PATTERN = '^[a-zA-Z0-9_.:-]{1,128}$';
     private const SENSITIVE = [
         'authorization', 'apikey', 'accesskey', 'authkey', 'authsecret', 'authtoken', 'bearer', 'bearertoken', 'cookie', 'setcookie', 'session',
-        'uksession', 'sessionid', 'sessiontoken', 'token', 'accesstoken', 'refreshtoken',
+        'ossession', 'sessionid', 'sessiontoken', 'token', 'accesstoken', 'refreshtoken',
         'password', 'passphrase', 'secret', 'clientsecret', 'clientcredential', 'credential', 'credentials',
         'key', 'keyfile', 'founderkey', 'privatekey', 'fingerprint',
     ];
