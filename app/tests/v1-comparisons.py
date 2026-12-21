@@ -100,6 +100,7 @@ foreach (['fr', 'en'] as $lang) {
     $dated = PageSearch::lookup($pages, 'monument > 300 m @ 2020-06-14', $lang);
     $withdrawn = $pages;
     $withdrawn['monument-approximate']['sources'] = [];
+    $withdrawn['monument-attributed']['sources'] = [];
     $withdrawn['monument-conflicting']['sources'] = [array_merge($pages['monument-high']['sources'][0], ['id'=>'s2'])];
     $restricted = PageSearch::lookup($withdrawn, 'monument >= 299 m', $lang);
     $query = 'monument >= 299 m';
@@ -256,6 +257,8 @@ def fixtures(lang):
              dict(fact("Original height in 9999", "401 m"), lang="en")),
         page("monument-future", "Monument", lang, fact(f"{dated} 9999-12-31", "950 m")),
         page("monument-undated", "Monument", lang, fact(height, "915 m")),
+        page("monument-attributed", "Monument", lang,
+             fact(current + (" selon le relevé" if fr else " according to the survey"), "950 m")),
         page("monument-unknown", "Monument", lang, fact(current, None, status="unknown")),
         page("monument-disputed", "Monument", lang, fact(current, "301 m", status="disputed")),
         page("monument-competing", "Monument", lang, comparison,
@@ -539,6 +542,7 @@ def check_explanations(results):
             ("monument-future", "after_cutoff"),
             ("monument-high", "after_cutoff"),
             ("monument-undated", "missing_date"),
+            ("monument-attributed", "attributed"),
         }
         assert explanations.keys() == expected, explanations.keys()
         assert len(full["comparisonExplanations"]["items"]) == len(expected)
@@ -571,6 +575,7 @@ def check_explanations(results):
         restricted = indexed(result["restricted"])
         assert restricted.keys() == expected - {
             ("monument-approximate", "approximate"), ("monument-conflicting", "conflicting"),
+            ("monument-attributed", "attributed"),
         }
         assert "monument-conflicting" in {hit["id"] for hit in result["restricted"]["hits"]}
         assert result["first"] == full["hits"][:1] and result["second"] == full["hits"][1:2]

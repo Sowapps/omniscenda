@@ -72,6 +72,10 @@ final class MeasureFacts
                     continue;
                 }
                 $label = MeasureQuery::normalize($item['title']);
+                // An explicit attribution is context, never a strict measurement.
+                $qualified = preg_split('~ (?:selon|according to) (?=\S)~u', $label, 2);
+                $attributed = count($qualified) === 2;
+                $label = $qualified[0];
                 if (preg_match($pattern, $label, $parts, PREG_UNMATCHED_AS_NULL) !== 1
                     && ($undatedPattern === null
                         || preg_match($undatedPattern, $label, $parts, PREG_UNMATCHED_AS_NULL) !== 1)) {
@@ -89,11 +93,12 @@ final class MeasureFacts
                 $dateReason = $date === null
                     ? ($asOf !== null || $needsStart ? 'missing_date' : null)
                     : ($date > substr($cutoff, 0, strlen($date)) ? 'after_cutoff' : null);
-                $disputed = $disputed || ($isDisputed && $dateReason === null);
+                $disputed = $disputed || (!$attributed && $isDisputed && $dateReason === null);
                 $approximate = $fact !== null
                     ? $item['status'] === 'estimated'
                     : (!$isDisputed && is_string($value) && self::qualifiedValue($label, $parts, $value, $monument));
-                $reason = $dateReason ?? ($isDisputed ? 'disputed' : ($approximate ? 'approximate' : null));
+                $reason = $attributed ? 'attributed'
+                    : ($dateReason ?? ($isDisputed ? 'disputed' : ($approximate ? 'approximate' : null)));
                 if ($reason !== null) {
                     if (!$explanations['truncated'] && ($fact !== null || $isDisputed || $approximate)
                         && (is_int($value) || is_float($value) || (is_string($value) && trim($value) !== ''))) {

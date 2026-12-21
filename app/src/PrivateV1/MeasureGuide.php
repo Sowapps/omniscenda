@@ -133,6 +133,7 @@ final class MeasureGuide
     public static function explanation(string $code, string $lang): string
     {
         [$fr, $en] = match ($code) {
+            'attributed' => ['Cette mesure est attribuée à une source précise.', 'This measurement is attributed to a specific source.'],
             'approximate' => ['La valeur publiée est approximative.', 'The published value is approximate.'],
             'disputed' => ['La mesure publiée est contestée.', 'The published measurement is disputed.'],
             'conflicting' => [
