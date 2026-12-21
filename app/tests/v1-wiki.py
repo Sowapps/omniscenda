@@ -156,12 +156,12 @@ def main():
         for view in ("home", "search", "technical", "wiki", "chooser", "parent"):
             markup = Markup(pages[f"{lang}_{view}"])
             assert markup.tags("html", lang=lang)
-            assert markup.tags("a", href=f"/requests/?lang={lang}") == [
-                {"href": f"/requests/?lang={lang}", "class": "request-link"}
-            ]
+            assert markup.tags("summary", **{"aria-label":"Espace membre" if lang == "fr" else "Member area"})
+            for area in ["requests", "contribute", "inbox"]:
+                assert markup.tags("a", href=f"/{area}/?lang={lang}")
             assert len(markup.tags("form", role="search", action=root)) == 1
-            assert len(markup.tags("input", name="wiki-theme", type="radio")) == 2
-            assert markup.tags("input", name="wiki-theme", checked=None, value="dark")
+            assert len(markup.tags("input", type="checkbox", role="switch", **{"data-wiki-theme":None})) == 1
+            assert markup.tags("link", rel="icon", href="/omniscenda.svg")
             assert markup.tags("span", lang=lang, **{"aria-current": "true"})
             assert len(markup.tags("details", **{"data-wiki-preferences": None})) == 1
             assert len(markup.tags("a", hreflang=other)) == 1
@@ -203,6 +203,18 @@ def main():
         parent = pages[f"{lang}_parent"]
         assert subarticle_link in parent
         assert has_destination(Markup(parent).links(), urls["child"], query=QUERY)
+
+    project = [{"id":"omniscenda", "title":"Omniscenda"}]
+    for lang in ["fr", "en"]:
+        locale = f"{lang}-ca"
+        path = f"/{lang}/wiki/project"
+        for urls in [{}, {"omniscenda":"//untrusted.invalid"}, {"omniscenda":"/other"}]:
+            assert 'class="project-links"' not in render(None, urls, lang, home=project)
+        urls = {"omniscenda":path + "?lang=" + locale}
+        regional = Markup(render(None, urls, lang, home=project, contentLanguage=locale))
+        for route in [path, path + "/technical", f"/{lang}/history/omniscenda"]:
+            assert route + "?lang=" + locale in regional.links()
+        assert 'class="project-links"' not in render(None, urls, lang, home=[], contentLanguage=locale)
 
     assert 'class="atlas-examples"' not in render(None, {}, "en", home=EXAMPLES)
     assert not Markup(render(None, {}, "fr", error="Page indisponible.")).tags("main", **{"class": "frame atlas"})

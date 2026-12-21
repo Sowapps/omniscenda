@@ -4,6 +4,8 @@
 
 A subject has an identity independent of its title, localized address or parent. GET /fr/wiki/omniscenda opens the seeded article. Append /technical for facts. Public reading is anonymous unless the deployment restricts access. Blank searches show the home page. Search results can match a passage and identify its containing article. A disambiguation page routes to subjects. It does not create an assertion.
 
+The home page uses up to three permitted article examples. When the project is one of them, its introduction replaces its list entry. Its article, technical record and history links retain the requested regional language. The public wiki header exposes the member area, language menu and light theme switch. Opening the menu does not fetch private data or indicate a session. The destination checks the account. The wordmark reads OmniScenda. The project name, article title and canonical paths are unchanged.
+
 Read the authorized edition before resolving references. GET /api/reader/search accepts lang, q, limit and cursor. GET /api/reader/pages/{id} returns a page. The corresponding /export route accepts edition and optional node. Reuse permission is evaluated separately from reading. For a complete composed edition request /api/reader/package with Accept set to application/vnd.os.pages+json. An edition identifies one projection, use and language. Never combine fragments from incompatible revisions.
 
 ## Page document
