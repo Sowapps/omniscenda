@@ -127,7 +127,7 @@ def search(ctx, data, lang):
         cursor_edition = sha(cursor[0])
         offset = number({"cursor": cursor[2]}, "cursor", 1, 999_999_999)
     result = bridge(ctx, lang, "search", **lookup, offset=offset, limit=limit)
-    binding = digest([lang, lookup])
+    binding = digest([lang, lookup, limit])
     if "comparison" in result:
         parsed = {k: v for k, v in result["comparison"].items() if k != "comparable"}
         binding = digest([lang, "comparison", parsed, limit])

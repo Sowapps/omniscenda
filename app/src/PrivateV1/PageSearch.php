@@ -22,6 +22,7 @@ final class PageSearch
         if ($filter['property'] === null) {
             return ['hits'=>[], 'comparison'=>$filter, 'choices'=>MeasureGuide::choices($filter, $lang)];
         }
+        $filter['evaluatedOn'] = $filter['asOf'] ?? gmdate('Y-m-d');
         $comparable = false;
         $hits = MeasureFacts::find($pages, $filter, $lang, $comparable);
         return ['hits'=>$hits, 'comparison'=>$filter + ['comparable'=>$comparable]];

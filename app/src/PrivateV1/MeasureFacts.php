@@ -37,7 +37,7 @@ final class MeasureFacts
         }
 
         $asOf = $filter['asOf'];
-        $cutoff = $asOf ?? gmdate('Y-m-d');
+        $cutoff = $filter['evaluatedOn'] ?? $asOf ?? gmdate('Y-m-d');
         $french = $lang === 'fr';
         $hits = [];
         foreach ($pages as $id => $page) {
@@ -59,11 +59,14 @@ final class MeasureFacts
                 if ($refs === [] || count($titles) !== count($refs)) {
                     continue;
                 }
-                $fact = self::measurement($pattern, $item, $monument);
-                if ($fact === null) {
+                $label = MeasureQuery::normalize($item['title']);
+                if (preg_match($pattern, $label, $parts, PREG_UNMATCHED_AS_NULL) !== 1) {
                     continue;
                 }
-                [$metres, $date, $antenna] = $fact;
+                $date = isset($parts['date']) ? self::date($parts['date']) : null;
+                if (isset($parts['date']) && $date === null) {
+                    continue;
+                }
                 // A year or month is compared at the precision attested by the source.
                 if ($date === null ? $asOf !== null : $date > substr($cutoff, 0, strlen($date))) {
                     continue;
@@ -71,6 +74,12 @@ final class MeasureFacts
                 if ($item['status'] === 'disputed') {
                     continue 2;
                 }
+                // A dispute can use a range or words instead of a single number.
+                $fact = self::measurement($label, $parts, $item['value'] ?? null, $monument);
+                if ($fact === null) {
+                    continue;
+                }
+                [$metres, $antenna] = $fact;
                 $key = implode(':', [$metres, $date, $antenna]);
                 $facts[$key] ??= [$metres, $date, $antenna, $node, $item, $cited, $titles];
                 if (count($facts) > 1) {
@@ -174,18 +183,16 @@ final class MeasureFacts
         return "~\A(?:$label)$earlyUnit(?: (?:$marker) (?<date>$date)$suffix)?\z~";
     }
 
-    private static function measurement(string $pattern, array $item, bool $monument): ?array
+    private static function measurement(string $label, array $labelParts, mixed $value, bool $monument): ?array
     {
-        $value = $item['value'] ?? null;
         if (!is_string($value) && !is_int($value) && !is_float($value)) {
             return null;
         }
-        $label = MeasureQuery::normalize($item['title']);
-        $number = MeasureQuery::normalize((string) $value);
+        // A direct float-to-string cast rounds using PHP's display precision.
+        $number = MeasureQuery::normalize(is_float($value) ? json_encode($value, JSON_THROW_ON_ERROR) : (string) $value);
         $unit = self::UNIT;
         $valuePattern = '~\A(?<amount>' . self::NUMBER . ")\h*(?<unit>$unit)?\z~u";
-        if (preg_match($pattern, $label, $labelParts, PREG_UNMATCHED_AS_NULL) !== 1
-            || preg_match($valuePattern, $number, $valueParts, PREG_UNMATCHED_AS_NULL) !== 1) {
+        if (preg_match($valuePattern, $number, $valueParts, PREG_UNMATCHED_AS_NULL) !== 1) {
             return null;
         }
         $units = array_filter([
@@ -196,11 +203,6 @@ final class MeasureFacts
         if ($units === [] || count(array_unique(array_map(static fn (string $unit): string => $unit[0], $units))) > 1) {
             return null;
         }
-        $dateText = $labelParts['date'] ?? null;
-        $date = $dateText === null ? null : self::date($dateText);
-        if ($dateText !== null && $date === null) {
-            return null;
-        }
         $metres = MeasureQuery::metres($valueParts['amount'], reset($units));
         if ($monument && $metres === '0') {
             return null;
@@ -208,7 +210,7 @@ final class MeasureFacts
         $antenna = $monument
             ? str_contains($label, 'avec antenne') || str_contains($label, 'including')
             : isset($labelParts['antenna']);
-        return [$metres, $date, $antenna];
+        return [$metres, $antenna];
     }
 
     private static function date(string $date): ?string

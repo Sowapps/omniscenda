@@ -42,6 +42,23 @@ foreach (['fr', 'en'] as $lang) {
         }
     }
 }
+try {
+    MeasureQuery::parse('bridge length > 2 mi', 'en');
+    throw new LogicException('Unsupported unit accepted.');
+} catch (InvalidArgumentException $e) {
+    if (!str_contains($e->getMessage(), 'bridge length > 100 m')) {
+        throw new LogicException('Correction example missing.');
+    }
+}
+foreach (['fr', 'en'] as $lang) {
+    $digits = str_repeat('1', 450);
+    $answer = PageSearch::lookup([], "bridge > $digits m", $lang);
+    foreach ($answer['choices'] as $choice) {
+        if (mb_strlen($choice['query']) > 512 || MeasureQuery::parse($choice['query'], $lang)['metres'] !== $digits) {
+            throw new LogicException('Clarification must be runnable and lossless.');
+        }
+    }
+}
 foreach ($request['cases'] as $case) {
     $query = $case['query'];
     $lang = $case['lang'];
@@ -103,6 +120,7 @@ def fixtures(lang):
         page("monument-disputed", "Monument", lang, fact(current, "301 m", status="disputed")),
         page("monument-competing", "Monument", lang, comparison,
              fact(current, "290 m", status="disputed")),
+        page("monument-range", "Monument", lang, comparison, fact(current, "290–310 m", status="disputed")),
         page("monument-conflicting", "Monument", lang, comparison, fact(current, "310 m")),
         page("monument-no-reference", "Monument", lang, fact(current, "950 m", refs=())),
         page("monument-missing-source", "Monument", lang, fact(current, "950 m", refs=("s2",))),
@@ -254,7 +272,7 @@ def comparison_cases():
             add(lang, query, INVALID_UNIT)
 
     for lang, title, passage, plain_queries in (
-        ("en", "Azure notebook", "indigo sketch", ("bridge", "bridge height", "300 m", "indigo > azure")),
+        ("en", "Azure notebook", "indigo sketch", ("bridge", "bridge height", "Bridge over 42nd Street", "300 m", "indigo > azure")),
         ("fr", "Carnet azur", "croquis indigo", ("pont", "tour hauteur", "300 mètres", "indigo > azur")),
     ):
         add(lang, title, None, {"ordinary": None})
@@ -304,6 +322,7 @@ def main():
     )
     if response.returncode:
         raise SystemExit(response.stderr.strip() or f"PHP exited with status {response.returncode}")
+    assert not response.stderr, response.stderr
     cases = request["cases"]
     check_results(cases, json.loads(response.stdout))
     print("All 64 guided queries recognized in French and English.")

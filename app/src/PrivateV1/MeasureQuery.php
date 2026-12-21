@@ -83,6 +83,9 @@ final class MeasureQuery
                 return null;
             }
             [$word, $offset] = $comparison[0];
+            if (preg_match('~\A [0-9]+(?:st|nd|rd|th|er|e|eme)\b~u', substr($rest, $offset + strlen($word)))) {
+                return null;
+            }
             foreach (self::COMPARISONS as $symbol => $variants) {
                 if (preg_match("~\A(?:$variants)\z~u", $word) === 1) {
                     $operator = $symbol;
@@ -203,6 +206,6 @@ final class MeasureQuery
         };
         return new \InvalidArgumentException($french
             ? "Comparaison invalide. Essayez « $example »."
-            : "Invalid comparison. Try “$example”.");
+            : "Invalid comparison. Try “{$example}”.");
     }
 }

@@ -79,7 +79,7 @@ For `bridge > 100 m`, choose length or height. Lake depth means maximum depth. I
 
 Use `>`, `<`, `>=`, `<=`, `≥` or `≤`. Use spaces to group thousands. A comma or a point marks a decimal. Use non-negative values in metres or kilometres. Add a cutoff such as `@ 2000-01-01` to require recorded dates no later than that day. A year or month counts at its recorded precision. This is a filter on evidence in the present edition. It does not reconstruct an older catalogue.
 
-Check the measurement and follow its source where available. If no eligible measurement meets the threshold, try a different value. If none are available, try a broader subject or remove the cutoff. Conflicts can prevent a measurement from qualifying.
+Check the measurement and follow its source where available. If no eligible measurement meets the threshold, try a different value. If none are available, try a broader subject or remove the cutoff. Conflicting evidence, including a disputed range, can prevent a measurement from qualifying. A new source edition may require a fresh search.
 
 ## Height and languages
 

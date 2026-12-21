@@ -67,6 +67,14 @@ final class MeasureGuide
         $fr = $lang === 'fr';
         $suffix = ' ' . $filter['operator'] . ' ' . self::amount($filter['metres'], $fr) . ' m'
             . ($filter['asOf'] === null ? '' : ' @ ' . $filter['asOf']);
+        if (mb_strlen('pont longueur' . $suffix) > 512) {
+            $suffix = str_replace(' ', '', $suffix);
+            if (mb_strlen('pont longueur' . $suffix) > 512) {
+                throw new \InvalidArgumentException($fr
+                    ? 'Réduisez la précision du seuil pour préciser la mesure du pont.'
+                    : 'Shorten the threshold to select a bridge measurement.');
+            }
+        }
         return [
             ['property'=>'length', 'query'=>($fr ? 'pont longueur' : 'bridge length') . $suffix],
             ['property'=>'height', 'query'=>($fr ? 'pont hauteur' : 'bridge height') . $suffix],

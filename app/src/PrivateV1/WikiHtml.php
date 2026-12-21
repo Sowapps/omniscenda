@@ -696,7 +696,9 @@ final class WikiHtml
     private static function measurement(array $measure, string $lang): string
     {
         $fr = $lang === 'fr';
-        $original = (string) $measure['originalValue'];
+        $original = is_float($measure['originalValue'])
+            ? json_encode($measure['originalValue'], JSON_THROW_ON_ERROR)
+            : (string) $measure['originalValue'];
         $normalized = MeasureGuide::distance($measure['metres'], $fr);
         $html = '<p class="measure"><span' . self::language($measure['language']) . '>'
             . self::escape($measure['originalLabel']) . ' · <strong>' . self::escape($original) . '</strong></span>';

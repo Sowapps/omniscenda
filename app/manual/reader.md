@@ -29,11 +29,11 @@ The Python entry point reads only the JSON request and the bundled package verif
 
 ## Comparing published measurements
 
-Send `{"q":"bridge length > 2 km","lang":"en","limit":10}` to R01, or use `GET /api/reader/search?lang=en&q=bridge%20length%20%3E%202%20km`. The [wiki guide](wiki.md) lists the supported comparisons. Use the same endpoint, language, limit and comparison to continue with `cursor`. Equivalent units work within an endpoint. Restart on HTTP 400 for an invalid filter or incompatible cursor, or HTTP 409 for a changed edition.
+Send `{"q":"bridge length > 2 km","lang":"en","limit":10}` to R01, or use `GET /api/reader/search?lang=en&q=bridge%20length%20%3E%202%20km`. The [wiki guide](wiki.md) lists the supported comparisons. Use the same endpoint, language, limit and comparison to continue with `cursor`. Equivalent units work within an endpoint. For a live comparison, restart at midnight UTC. A new source edition or an application upgrade can also invalidate earlier cursors. Restart on HTTP 400 for an invalid filter or incompatible cursor, or HTTP 409 for a changed edition.
 
-The optional `comparison` contains category, property, operator, decimal metres as a string, scope and optional cutoff (`asOf`). A specific French watercourse type can include `subtype`. For an ambiguous bridge, `property` is null, `hits` is empty and `choices` supplies alternative queries. Repeat with the selected `query` as `q`. Otherwise `comparison.comparable` distinguishes a threshold with no matches from a lack of eligible measurements.
+The optional `comparison` contains category, property, operator, decimal metres as a string, scope and optional cutoff (`asOf`). A specific French watercourse type can include `subtype`. For an ambiguous bridge, `property` is null, `hits` is empty and `choices` supplies alternative queries. Repeat with the selected `query` as `q`. Otherwise `comparison.evaluatedOn` gives the requested date or the current UTC day. The field `comparison.comparable` distinguishes a threshold with no matches from a lack of eligible measurements.
 
-Each matching hit includes `measurement` with its original label, value, language, normalized metres, property, scope, validity start where recorded and sources. A source can include a public edition identifier, edition label and reader URL. Follow the URL for citation details. Results also expose permitted parent paths with a truncation flag. Ordinary text hits keep their previous shape.
+Each matching hit includes `measurement` with its original label, value, label language, normalized metres, property, scope, validity start where recorded and sources. A source can include a public edition identifier, edition label and reader URL. Follow the URL for citation details. Results also expose permitted parent paths with a truncation flag. Ordinary text hits keep their previous shape.
 
 ## Selection and access
 

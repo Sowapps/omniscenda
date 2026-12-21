@@ -725,7 +725,11 @@ final class PageResolver
                 continue;
             }
 
-            $item = ['title' => $title, 'status' => $status, 'refs' => $refs, 'lang' => $article['lang']];
+            $language = $article['lang'];
+            if (!$timeline && isset($row['id'])) {
+                $language = $article['languages']['fact.' . $row['id'] . '.label']['lang'] ?? $language;
+            }
+            $item = ['title' => $title, 'status' => $status, 'refs' => $refs, 'lang' => $language];
             if ($target !== null) {
                 $item['target'] = $target;
             }
