@@ -6,7 +6,7 @@ import json
 from v1_catalogue import catalogue
 from v1_core import Problem, canonical, digest, field, identifier, new_id, require
 from requests_store import RequestStore, Conflict, NotFound
-from requests_resolve import current_answers, resolve, valid_subject_choices
+from requests_resolve import _normalize, current_answers, resolve, valid_subject_choices
 from requests_priority import default_policy, prioritize
 
 
@@ -240,7 +240,7 @@ def matches_subject(ctx, proposal, identity, *, applied_revision=None):
     return False
 
 
-def applied_decisions(ctx, link):
+def applied_decisions(ctx, link, *, accepts=None):
     from v1_decisions import controlling
 
     # D13 writes a proposal revision at application. The head alone may point at
@@ -266,9 +266,18 @@ def applied_decisions(ctx, link):
                 and decision["subjectRevision"] == reviewed_revision):
             continue
         reviewed = ctx.get("proposal", proposal["id"], reviewed_revision, optional=True)
-        if not reviewed or not matches_subject(ctx, reviewed, link["subjectIdentity"],
-                                               applied_revision=applied_revision):
+        if not reviewed:
             continue
+        if accepts is not None:
+            if not accepts(reviewed, applied_revision):
+                continue
+        elif not matches_subject(ctx, reviewed, link["subjectIdentity"], applied_revision=applied_revision):
+            continue
+        if link.get("subjectIdentity", "").startswith("provisional:"):
+            linked = ctx.get("proposal", proposal["id"], link["proposalRevision"], optional=True)
+            if (not linked or not linked.get("title")
+                    or _normalize(linked["title"]) != _normalize(reviewed.get("title", ""))):
+                continue
         result = {key: decision[key] for key in ("id", "subjectRevision", "appliedRevision", "outcome", "appliedAt")}
         result.update(controlling=head == decision["id"], effective=proposal.get("decisionId") == decision["id"])
         for key in decision.get("effectIds", []):
@@ -332,6 +341,15 @@ def link_proposal(ctx, store, index, data):
     proposal = ctx.get("proposal", proposal_id)
     require(proposal["revision"] == proposal_revision, "Proposal revision has changed.", 409)
     require(proposal["status"] != "withdrawn", "Proposal is withdrawn.", 409)
+    if target["identity"].startswith("provisional:"):
+        # Recover the exact private part used for the provisional identity.
+        # Neither the name nor the request text belongs in the shared index.
+        missing = {}
+        resolve(row["payload"], articles(ctx, row["payload"].get("locale", "fr")), missing_names=missing)
+        name = next((name for number, name in missing.items()
+                     if "provisional:" + digest([row["id"], row["revision"], number]) == target["identity"]), None)
+        require(name and name == _normalize(proposal.get("title", "")),
+                "Proposal title does not match the unresolved subject.", 409)
     require(matches_subject(ctx, proposal, target["identity"]), "Proposal subject does not match the target.", 409)
     coordinates = [row["revision"], part_id, target_id, proposal_id, proposal_revision]
     key = digest([prior["id"], *coordinates])

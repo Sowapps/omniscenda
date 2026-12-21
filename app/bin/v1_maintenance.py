@@ -36,7 +36,7 @@ RECORD_KINDS = {
     "evidence", "evidence_access", "proposal", "proposal_check", "measurement_receipt", "review",
     "decision", "decision_head", "decision_preview", "decision_batch", "adjudication_settings",
     "audit_observation", "audit_sample", "notice", "capacity", "capacityReservation", "job",
-    "plan", "planPause", "result", "resultProposal", "importItem", "importKey", "importPage", "importPackage",
+    "plan", "planPause", "result", "resultProposal", "originReplay", "importItem", "importKey", "importPage", "importPackage",
 }
 LEGACY_EPHEMERAL = {"admissionPreviews", "researchConfig", "receipts"}
 RECONCILE = (

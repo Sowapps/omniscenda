@@ -734,6 +734,10 @@ def show_impact(ctx, data):
             "publicationExposure": "visible" if visible else "hidden" if dependencies else "none"}
 
 
+def result_proposal_key(result, claim):
+    return saved_key("result-proposal", result["id"], claim["id"], digest(claim))
+
+
 def propose_result(ctx, data):
     from v1_drafts import create_proposal
 
@@ -747,12 +751,12 @@ def propose_result(ctx, data):
     require(all(key in findings for key in selected), "Unknown finding.")
     proposals, duplicates = [], []
     for key in selected:
-        link_id = saved_key("result-proposal", row["id"], key, digest(findings[key]))
+        claim = findings[key]
+        link_id = result_proposal_key(row, claim)
         previous = ctx.get("resultProposal", link_id, optional=True)
         if previous:
             duplicates.append({"claimId": key, "proposalId": previous["proposalId"]})
             continue
-        claim = findings[key]
         created = create_proposal(ctx, {"statement": claim["text"], "claims": [claim],
                                         "locale": row.get("locale", "fr")})
         if created.get("id"):
@@ -762,7 +766,8 @@ def propose_result(ctx, data):
         require(isinstance(proposal, dict) and proposal.get("id"), "Draft receipt unavailable.", 503)
         stored = ctx.get("proposal", proposal["id"])
         ctx.save("resultProposal", link_id, {"resultId": row["id"], "resultRevision": row["revision"],
-                                            "claimId": key, "proposalId": stored["id"]})
+                                            "claimId": key, "proposalId": stored["id"],
+                                            "proposalRevision": stored["revision"]})
         proposals.append({"claimId": key, "receipt": created})
     return {"proposals": proposals, "duplicates": duplicates, "skipped": []}
 

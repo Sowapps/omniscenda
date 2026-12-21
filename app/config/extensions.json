@@ -1,4 +1,6 @@
 {
+  "A30": {"command":"acquisition:origins","route":null,"access":"actor","input":"Proposal ID and current revision","output":"Scoped intake origins, applied decisions and article corrections"},
+  "A31": {"command":"acquisition:link-result","route":null,"access":"actor","input":"Draft and approved result revisions with one matching claim","output":"Stable result-to-proposal binding"},
   "W11": {"command":"worker:occurrences","route":"GET /v1/occurrences","access":"actor","input":"One to thirty current plan IDs separated by commas","output":"Current and upcoming windows, ordered by eligibility and priority"},
   "W12": {"command":"worker:submit-occurrence","route":"POST /v1/occurrences","access":"actor","input":"Plan, revision and start of due window","output":"Job, reservation and replay indicator"},
   "C05": {"command":"media:custody","route":null,"access":"actor","input":"Delegated human operator, custody action, rights and evidence","output":"Measured local source or restriction"},

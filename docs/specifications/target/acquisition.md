@@ -8,7 +8,7 @@ Under the [21 December initial corpus decision](../../decisions/README.md), buil
 
 Verify that overlapping needs can share research without losing their distinct origins or exposing private receipts. Retry an import without duplicate work. A request, an import or a discovery alone cannot approve a fact. Count only complete articles for the agreed scope with checked identities, cited measurements, applicable dates, permitted uses, an applied editorial decision and verified reader results. Record rejected, disputed and missing evidence separately.
 
-For the [editorial autonomy requirement](decisions.md), retain the links between each intake, the resulting proposals and the applied decisions within the product. Verify native cross-channel provenance without requiring a private mapping file. Keep the text of private requests out of reader results.
+The [current private trace](../current/acquisition.md) covers the five editorial paths. Extend the [editorial autonomy requirement](decisions.md) to imported request lists, legacy overlays and older provisional links without a verified subject. Keep private request text out of reader results.
 
 Extend authorized discovery beyond the bounded multi-page inspection in the development console. Link results and imports to programmes without exposing private request contents. Check recovery for incomplete or ambiguous claims through every available interface.
 
@@ -22,7 +22,7 @@ Retain structured fields and exact evidence scope across an import, result and d
 
 ## Measured acquisition revision
 
-Under the [measured acquisition decision](../../decisions/README.md), link manual programmes, requests, contributions, discoveries and imports to proposals, applied decisions and corrections. Resume each from the ordinary console with scoped permissions and a stable revision. Allow several origins for the same work. Reject an unauthorized link and a conflicting replay. For provisional subjects verify the requested identity against the draft at linking and decision time. Check unrelated drafts and subsequent retitling. Prevent accidental duplication on retry. Do not copy private text to reader results. Verify the chain on eight accepted items and document incomplete attribution separately. Check the eight measurements previously excluded from strict comparisons and preserve unresolved qualifications.
+Under the [measured acquisition decision](../../decisions/README.md), verify the chain on eight accepted items and document incomplete attribution separately. Check the eight measurements previously excluded from strict comparisons and preserve unresolved qualifications.
 
 ## From need to coverage
 
