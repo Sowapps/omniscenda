@@ -15,7 +15,7 @@ from pathlib import Path
 from zipfile import BadZipFile, ZipFile
 
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[3] / "app"
 MIGRATION = """
 import sys
 from pathlib import Path
@@ -53,7 +53,7 @@ class Build:
         self.label = label
         required = ["bin/private.php", "bin/recovery.py", "vendor/autoload.php"]
         if label == "candidate":
-            required.append("bin/rehearse.py")
+            required.append("../tools/dev/checks/rehearse.py")
         for file in required:
             check((self.root / file).is_file(), f"{label}: missing {file}")
 
@@ -114,7 +114,7 @@ class Build:
 
     def migrate(self, work, *control):
         self.run(work / "migration", "catalogue migration",
-                 [sys.executable, "-B", "-c", MIGRATION, str(self.root / "bin"),
+                 [sys.executable, "-B", "-c", MIGRATION, str(self.root.parent / "tools/dev/checks"),
                   str(work), *map(str, control)])
 
 
@@ -252,7 +252,7 @@ def main():
     args = parser.parse_args()
     stage = "preflight"
     try:
-        local = ROOT / "local"
+        local = ROOT.parent / "local"
         local.mkdir(mode=0o700, exist_ok=True)
         check(local.is_dir() and not local.is_symlink(), "use a real local/ under the tool root")
         candidate = Build(args.current, "candidate")

@@ -14,11 +14,12 @@ import time
 import uuid
 
 sys.dont_write_bytecode = True
+sys.path.insert(0, str(Path(__file__).resolve().parents[3] / "app/bin"))
 import install
 import schedule
 
 
-PLATFORM = Path(__file__).resolve().parents[1]
+PLATFORM = Path(__file__).resolve().parents[3] / "app"
 FORMAT = "os-schedule-rehearsal/1"
 
 
@@ -214,8 +215,8 @@ def check_restored_dispatch(fixture, due, uncertain, snapshot, previous):
     """Compare a restored native receipt to the private ledger without rebinding it."""
     target = Fixture(fixture.work / snapshot.stem)
     target.work.mkdir()
-    require(install.initialize(Path(shutil.which("php", path=os.defpath)), target.home),
-            "Could not initialize the restore target.")
+    # A full installation seeds the project article. Restore requires an empty store.
+    target.php("init")
     target.php("restore", snapshot)
     research = target.home / "research"
     research.mkdir()
@@ -349,7 +350,7 @@ def main():
     try:
         require(len(sys.argv) == 1, "Run this rehearsal without arguments.")
         os.umask(0o077)
-        local = PLATFORM / "local"
+        local = PLATFORM.parent / "local"
         require(not local.is_symlink(), "Use a real platform local/ directory.")
         local.mkdir(exist_ok=True)
         with tempfile.TemporaryDirectory(prefix="schedule-rehearse-", dir=local) as work:

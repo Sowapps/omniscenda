@@ -62,12 +62,13 @@ def web_get(home, url, status=200):
             'http://' . App\PrivateV1\Http::address() . $argv[3], 'GET', [], [], [],
             ['REMOTE_ADDR'=>'127.0.0.1']);
         $route = new ReflectionMethod(App\PrivateV1\Http::class, 'route');
-        $response = $route->invoke(null, $request, $argv[2]);
+        $response = $route->invoke(null, $request, $argv[2], false);
         echo $response->getStatusCode(), "\n",
             $response->isRedirect() ? $response->headers->get('location') : $response->getContent();
         """, str(APP), str(home), target],
-        capture_output=True, check=True, text=True, timeout=25,
+        capture_output=True, text=True, timeout=25,
     )
+    assert result.returncode == 0, (url, result.stderr)
     code, body = result.stdout.split("\n", 1)
     assert int(code) == status, (url, code, body, result.stderr)
     return body

@@ -409,7 +409,7 @@ def main():
     if args.mode == "codex":
         import model_adapter
         if not model_adapter.check()["available"]:
-            parser.error("Live execution requires a configured provider adapter.")
+            parser.error("Live execution requires an available, configured provider.")
     if (args.mode == "fixture") != (args.fixture is not None):
         parser.error("--fixture is required only in fixture mode")
     if args.fixture is not None and not args.fixture.is_absolute():
