@@ -219,6 +219,11 @@ async function main() {
                         links => links.map(link => new URL(link.href).pathname));
                     assert(hits.includes(wikiPath + 'denali-montagne'));
                     assert(hits.includes(wikiPath + 'mont-whitney'));
+                    const sources = await page.locator('main .destinations .context a').allTextContents();
+                    assert(sources.length >= 2);
+                    for (const source of sources) {
+                        assert((source.match(/Relevé documentaire du/g) || []).length <= 1, source);
+                    }
                     await page.goto(origin + wikiPath);
                 }
                 const project = page.locator('.project-links');

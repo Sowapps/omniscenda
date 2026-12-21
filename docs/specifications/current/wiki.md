@@ -57,7 +57,7 @@ A reviewed composition that becomes unavailable has no generated replacement ext
 
 From app/ run `python3 -B bin/reuse.py RECORD.json` to check a record and its quotation. Add `--collection DIR` to compare with local records. Run `python3 -B bin/page-package.py PACKAGE.json --render` for a portable composed page. Both require local file access only. Verification cannot restore omitted credits or grant permission to republish. Keep the edition, source references and rights alongside any extract.
 
-The repository delivery revision was checked on a fresh instance and an upgrade from a953c7d. The French query “montagnes de plus de 4 000 m” returns Denali and Mont Whitney. All 11 displayed search examples in each language returned multiple hits. The browser check follows the home suggestions by keyboard at 320, 390 and 1440 pixels and checks the panel in both themes. These observations refer to the unmodified installation, before any local decisions.
+The repository delivery revision was checked on a fresh instance and an upgrade from a953c7d. The French query “montagnes de plus de 4 000 m” returns Denali and Mont Whitney. Comparison links display an edition once when it is already present at the end of the source title. All 11 displayed search examples in each language returned multiple hits. The browser check follows the home suggestions by keyboard at 320, 390 and 1440 pixels and checks the panel in both themes. These observations refer to the unmodified installation, before any local decisions.
 
 ## Verified reader boundaries
 

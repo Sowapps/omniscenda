@@ -733,7 +733,11 @@ final class WikiHtml
         $links = [];
         foreach ($measure['sources'] as $source) {
             $url = self::path($source['url'] ?? null);
-            $label = $source['title'] . (isset($source['editionLabel']) ? ' · ' . $source['editionLabel'] : '');
+            $label = $source['title'];
+            $edition = $source['editionLabel'] ?? '';
+            if ($edition !== '' && !str_ends_with($label, ' · ' . $edition)) {
+                $label .= ' · ' . $edition;
+            }
             $links[] = $url === null ? self::escape($label) : self::link($label, $url, ' lang="und"');
         }
         return $html . '</p><p class="context">Source'
