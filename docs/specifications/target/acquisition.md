@@ -70,6 +70,8 @@ The development intake across four additional disciplines is complete. Maintain 
 
 Use the [current chapter](../current/acquisition.md) for implemented programmes, source-use review, controlled scheduling, tracing and request links. Preserve the distinctions in the historical design between benefit, confidence, cost, coverage and authorization. A bounded exercise does not qualify daily unattended operation. Require evidence for each discovery dimension and unsuccessful outcome, calibration across audiences, and safe resumption under changed grants, budget, identity and source availability. Keep example pilots distinct from authorized work.
 
+Validate stored addresses against the running reader, including aliases and language fallbacks. Extend the pinned trial to composed pages and withdrawn evidence before considering any storage migration. Require recovery of the private chain of custody independently of the public inventory.
+
 ## Historical source · e914c31
 
 Preserved for comparison. Follow the active contracts above.

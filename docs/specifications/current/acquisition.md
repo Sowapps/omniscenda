@@ -92,6 +92,10 @@ For a correction, retain the returned draft and submit the authorized revision. 
 
 The A01–A18 planning and execution contracts coexist with requests, allocation, import and tracing. Use [programmes](../../../app/manual/programmes.md), [requests](../../../app/manual/requests.md) and [workers](../../../app/manual/workers.md) with the live registry. A19 and A22 have date-time response fields. A21 review scope requires additional authority. A23 can link a provisional need and a draft. See [contributions](contributions.md) for publication dependencies. Use [operations](operations.md) to locate development rehearsals. Earlier team-start examples require a separate historical environment.
 
+## Reversible storage checks
+
+The [pinned storage rehearsal](../../../tools/dev/storage-trial.md) reconstructs the catalogue at the recovery baseline on temporary storage. The [inventory comparison](../../../tools/dev/reconcile-catalogues.md) checks two isolated distribution copies, including retained history and link targets. Treat every finding as requiring review. An explicit withdrawal list records intent only. These tools operate independently of runtime distribution, authorization and evidence storage.
+
 ## Historical source · e914c31
 
 Preserved for comparison. Follow the active contracts above.
