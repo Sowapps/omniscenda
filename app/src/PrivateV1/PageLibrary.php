@@ -101,7 +101,7 @@ final class PageLibrary
         return $documents;
     }
 
-    public static function build(array $state, string $lang, bool $export): array
+    public static function build(array $state, string $lang, bool $export, ?array &$readingSources = null): array
     {
         $catalog = PageAdmission::catalog($state);
         $readable = Visitor::project($catalog, $lang, false, true);
@@ -161,26 +161,6 @@ final class PageLibrary
             ksort($inherited, SORT_STRING);
             $editionInput['inherited'] = $inherited;
         }
-        // A public source edition can change without altering the article's citation text.
-        // Include the same public citation bindings in the paired read and export identities.
-        $sourceKeys = [];
-        $sourceEditions = [];
-        foreach (ReadingSource::index($state, $lang) as $key => $record) {
-            foreach ($record['references'] as $ref) {
-                $sourceKeys[$ref['citationId']] = $key;
-            }
-            if (!$export) {
-                $sourceEditions[$key] = array_intersect_key($record, ['edition'=>true, 'editionLabel'=>true]);
-            }
-        }
-        if ($sourceKeys !== []) {
-            ksort($sourceKeys, SORT_STRING);
-            $editionInput['citations'] = $sourceKeys;
-        }
-        if ($export) {
-            $sourceKeys = [];
-        }
-        $edition = hash('sha256', serialize($editionInput));
         $documents = self::documents($state, $articles, $registry['groups'], $lang, $compositions);
         $pages = [];
         $inclusions = [];
@@ -196,6 +176,29 @@ final class PageLibrary
                 }
             }
         }
+        // A public source edition can change without altering the article's citation text.
+        // Include the same public citation bindings in the paired read and export identities.
+        $sourceKeys = [];
+        $sourceEditions = [];
+        // A paired export uses the reading edition's bindings. Read builds reuse their resolved pages.
+        $readingSources = $export ? ReadingSource::index($state, $requested)
+            : ReadingSource::fromPages($catalog, $pages, $requested);
+        foreach ($readingSources as $key => $record) {
+            foreach ($record['references'] as $ref) {
+                $sourceKeys[$ref['citationId']] = $key;
+            }
+            if (!$export) {
+                $sourceEditions[$key] = array_intersect_key($record, ['edition'=>true, 'editionLabel'=>true]);
+            }
+        }
+        if ($sourceKeys !== []) {
+            ksort($sourceKeys, SORT_STRING);
+            $editionInput['citations'] = $sourceKeys;
+        }
+        if ($export) {
+            $sourceKeys = [];
+        }
+        $edition = hash('sha256', serialize($editionInput));
         foreach ($calendar as $id => $view) {
             if (isset($pages[$id])) {
                 foreach (['body','sources','credits'] as $field) {

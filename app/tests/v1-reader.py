@@ -362,7 +362,81 @@ def height_cases():
     assert bad_unit.startswith("Invalid height constraint") and bad_property == bad_unit
 
 
+def source_scope():
+    composed = article("composed", "Underlying subject", revision=2)
+    composed["sources"] = [dict(SOURCE, policy=dict(RULE, export=False)), dict(
+        SOURCE, id="s2", url="https://example.invalid/required", researchCase="synthetic-research")]
+    composed["sections"][0]["refs"] = ["s2"]
+    composed["_composition"] = {"media": {}, "omissions": [], "document": {
+        "schema_version": 1, "page_id": "composed", "revision": 7, "purpose": "article",
+        "subject": {"provider": "knowledge.record", "id": "composed"},
+        "title": {"provider": "text.localized", "values": {"en": "Resolved composition"}},
+        "body": [{"kind": "paragraph", "key": "required-passage", "required": True,
+                  "source": {"provider": "knowledge.passage", "text_id": "detail"}}],
+    }}
+    other = article("other", "Other subject")
+    hidden = article("hidden", "Hidden subject")
+    hidden["allowed"] = False
+    state = {"catalog": {row["id"]: row for row in (composed, other, hidden)}}
+
+    def projection():
+        result = subprocess.run(["php", "-r", r"""
+        spl_autoload_register(static function (string $class) use ($argv): void {
+            $prefix = 'App\\PrivateV1\\';
+            if (str_starts_with($class, $prefix)) {
+                require $argv[1] . '/src/PrivateV1/' . substr($class, strlen($prefix)) . '.php';
+            }
+        });
+        $state = json_decode(stream_get_contents(STDIN), true, 512, JSON_THROW_ON_ERROR);
+        $read = App\PrivateV1\PageLibrary::build($state, 'fr-ca', false);
+        $export = App\PrivateV1\PageLibrary::build($state, 'fr-ca', true);
+        $sources = App\PrivateV1\ReadingSource::index($state, 'fr-ca');
+        $catalog = App\PrivateV1\PageAdmission::catalog($state);
+        $subjects = App\PrivateV1\Visitor::project($catalog, 'fr-ca', false);
+        echo json_encode([$read, $export['edition'], $sources, array_column($subjects, 'id')], JSON_THROW_ON_ERROR);
+        """, str(APP)], input=json.dumps(state), capture_output=True, check=True, text=True, timeout=15)
+        read, export_edition, sources, subjects = json.loads(result.stdout)
+        assert read["edition"] == export_edition
+        assert "hidden" not in read["pages"]
+        return read, sources, subjects
+
+    before, sources, _ = projection()
+    common = next(source for source in sources.values() if source["url"] == SOURCE["url"])
+    assert {ref["id"] for ref in common["references"]} == {"composed", "other"}
+    assert "export" not in common["uses"]
+    ref = next(ref for ref in common["references"] if ref["id"] == "composed")
+    assert ref["citationId"] == "composed:2:s1"
+    page = before["pages"]["composed"]
+    assert (ref["title"], ref["revision"], ref["titleLanguage"]["lang"]) == (
+        page["title"], page["revision"], page["lang"])
+    assert before["sourceKeys"][ref["citationId"]] == common["id"]
+    assert "composed:2:s2" in before["sourceKeys"]
+
+    composed["sources"][1]["policy"] = dict(RULE, revoked=True)
+    after, sources, subjects = projection()
+    assert "composed" in subjects
+    assert "composed" not in after["pages"]
+    assert after["edition"] != before["edition"]
+    assert set(sources) == {common["id"]}
+    remaining = sources[common["id"]]
+    assert [ref["id"] for ref in remaining["references"]] == ["other"]
+    assert "export" in remaining["uses"]
+    assert after["sourceKeys"] == {"other:1:s1": common["id"]}
+
+    other["published"] = False
+    _, sources, _ = projection()
+    assert sources == []
+    composed["sources"][1]["policy"] = RULE
+    restored, sources, _ = projection()
+    assert "composed" in restored["pages"] and common["id"] in sources
+    composed["sources"].pop()
+    removed, sources, subjects = projection()
+    assert "composed" in subjects and "composed" not in removed["pages"] and sources == []
+    print("Source scope passed with resolved pages and synthetic rights changes.")
+
+
 def main():
+    source_scope()
     height_cases()
     before = article("selma", "Mobile Selma", text="La version précédente possède quatre disques.")
     selma = article("selma", "Mobile Selma", revision=2, text="Le modèle comporte cinq disques.")
@@ -516,4 +590,7 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    if sys.argv[1:] == ["--source-scope"]:
+        source_scope()
+    else:
+        main()

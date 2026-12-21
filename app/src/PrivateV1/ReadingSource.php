@@ -9,14 +9,21 @@ final class ReadingSource
 {
     public static function index(array $state, string $lang): array
     {
-        $catalog = PageAdmission::catalog($state);
-        ksort($catalog, SORT_STRING);
+        PageLibrary::build($state, $lang, false, $sources);
+        return $sources;
+    }
 
+    /** The caller supplies only resolved pages from the reading edition. */
+    public static function fromPages(array $catalog, array $pages, string $lang): array
+    {
+        ksort($pages, SORT_STRING);
         $index = [];
         $credits = [];
-        foreach (Visitor::project($catalog, $lang, false) as $article) {
-            $articleId = $article['id'];
-            $revision = $article['revision'];
+        foreach ($pages as $articleId => $page) {
+            $article = $page['technical'];
+            if ($article === null || !$article['sources']) {
+                continue;
+            }
             $stored = $catalog[$articleId]['sources'];
             foreach ($stored as $record) {
                 if (($record['researchHeld'] ?? false) !== false && empty($record['researchCase'])) {
@@ -32,7 +39,8 @@ final class ReadingSource
                 $sourceId = $source['id'];
                 $record = $stored[$sourceId];
                 $url = $source['url'];
-                $citationId = rawurlencode($articleId) . ':' . $revision . ':' . rawurlencode($sourceId);
+                // Citation anchors identify the underlying subject revision.
+                $citationId = rawurlencode((string) $articleId) . ':' . $article['revision'] . ':' . rawurlencode($sourceId);
                 $edition = $record['edition'] ?? null;
                 $known = is_string($edition) && trim($edition) !== '';
                 $fingerprint = $known && preg_match('/\A[0-9a-f]{64}\z/i', $edition) === 1;
@@ -44,7 +52,7 @@ final class ReadingSource
                 $location = $url === '' ? $source['title'] . "\0" . $source['locator'] : $original;
                 $identity = $known && $original !== ''
                     ? $original . "\0" . $editionKey
-                    : rawurlencode($articleId) . ':' . rawurlencode($sourceId) . "\0" . $location
+                    : rawurlencode((string) $articleId) . ':' . rawurlencode($sourceId) . "\0" . $location
                         . "\0" . $editionKey;
                 $id = hash('sha256', "reading-source\0" . $identity);
                 $uses = self::uses($record['policy']);
@@ -63,14 +71,17 @@ final class ReadingSource
                     $credits[$id][$source['attribution']] = $source['attribution'];
                 }
                 $index[$id]['references'][] = [
-                    'id' => $articleId,
-                    'title' => $article['title'],
+                    'id' => $page['id'],
+                    'title' => $page['title'],
                     'sourceId' => $sourceId,
                     'locator' => $source['locator'],
                     'facts' => array_values($facts[$sourceId] ?? []),
-                    'revision' => $revision,
+                    'revision' => $page['revision'],
                     'citationId' => $citationId,
-                    'titleLanguage' => $article['languages']['title'],
+                    'titleLanguage' => [
+                        'lang' => $page['lang'],
+                        'fallback' => strcasecmp($page['lang'], $lang) !== 0,
+                    ],
                     'factsLanguage' => [
                         'lang' => $article['lang'],
                         'fallback' => strcasecmp($article['lang'], $lang) !== 0,
