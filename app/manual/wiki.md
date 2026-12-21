@@ -20,6 +20,8 @@ session and asks you to sign in if necessary. The icon is always visible.
 - Open a result to read its article. A result pointing to a passage opens
   at that passage. The type, excerpt, and path help distinguish subjects
   that share a title. In French the chooser is labeled **Homonymie**.
+  Bookmarked chooser addresses continue to work for long or accented titles
+  while the chooser is available.
   A generated calendar year opens a timeline of documented dates.
 - Open **Technical record** to see available structured facts and source
   details for the same article. The location links lead back to the article
