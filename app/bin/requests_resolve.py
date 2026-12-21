@@ -12,6 +12,7 @@ FACT_LABELS = {
     "birth_place": ("birthplace", "birth place", "place of birth", "lieu de naissance"),
     "death_date": ("death date", "date of death", "died", "date de deces", "deces"),
     "release_date": ("release date", "date of release", "date de sortie", "date de parution"),
+    "inventory_number": ("inventory number", "numero d inventaire"),
     "height": ("height", "hauteur"),
 }
 

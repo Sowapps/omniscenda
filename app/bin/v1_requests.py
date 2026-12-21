@@ -29,8 +29,25 @@ class Intake(RequestStore):
             yield self.shared
 
 
+def can_read_catalogue(ctx):
+    """The shared reader projection always belongs to general."""
+    if getattr(ctx, "public", False) or ctx.admin:
+        return True
+    if ctx.domain == "general":
+        return "R02" in ctx.actor.get("actions", ())
+    from v1_accounts import authorize
+    from v1_core import Context
+    try:
+        authorize(Context(ctx.db, ctx.home, ctx.actor, "R02", "general", ctx.now))
+    except Problem as error:
+        if error.status != 403:
+            raise
+        return False
+    return True
+
+
 def articles(ctx, locale):
-    if not ctx.public and not ctx.admin and "R02" not in ctx.actor["actions"]:
+    if not can_read_catalogue(ctx):
         return []
     return catalogue(ctx, locale)["articles"]
 
@@ -425,7 +442,7 @@ def dispatch(ctx, data):
         origins = carried = None
         if action == "resolve":
             current = store.show(principal, key, include_origins=True)
-            require(ctx.public or ctx.admin or "R02" in ctx.actor["actions"],
+            require(can_read_catalogue(ctx),
                     "Reading access required.", 403)
             pages = articles(ctx, current["payload"].get("locale", "fr"))
             positions = {}

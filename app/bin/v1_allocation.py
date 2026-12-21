@@ -7,7 +7,7 @@ from v1_core import Context, Problem, digest, field, identifier, require
 from v1_decisions import authorize, controlling, open_review, save_update
 from v1_programmes import (LIVE_JOBS, PROTECTED_STATES, approved, capacity, check_capacity_binding, current,
                            debit, number, operator, pause_row, query_number, successors)
-from v1_requests import Intake, articles
+from v1_requests import Intake, articles, can_read_catalogue
 from requests_resolve import resolve
 
 
@@ -455,7 +455,7 @@ def recheck_need(ctx, store, work):
             return
         if parts:
             automatic.append(json.loads(raw))
-    require(getattr(ctx, "public", False) or ctx.admin or "R02" in ctx.actor.get("actions", []),
+    require(can_read_catalogue(ctx),
             "Current coverage requires reading authority.", 403)
     read = Context(ctx.db, ctx.home, ctx.actor, "R02", ctx.domain, ctx.now)
     read.public = getattr(ctx, "public", False)

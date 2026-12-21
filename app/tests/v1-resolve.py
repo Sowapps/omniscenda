@@ -60,6 +60,20 @@ class ResolveTest(unittest.TestCase):
         )
         self.pages = [page(self.person), page(self.work)]
 
+    def test_inventory_number_from_missing_object_to_cited_fact(self):
+        for question in ("Vase bleu : numéro d’inventaire", "Vase bleu: inventory number"):
+            payload = {"text": question}
+            gap, = resolve(payload, [])["gaps"]
+            self.assertEqual(gap["predicate"], "inventory_number")
+            fact = dict(self.date, label="Numéro d’entrée", value="X 401")
+            obj = article("blue-vase", "Vase bleu", kind="Object", facts=[fact], sources=self.person["sources"])
+            self.assertFalse(resolve(payload, [page(obj)])["answers"])
+            fact["label"] = "Numéro d’inventaire"
+            answer, = resolve(payload, [page(obj)])["answers"]
+            self.assertEqual(answer["value"], "X 401")
+            obj["sources"] = []
+            self.assertFalse(resolve(payload, [page(obj)])["answers"])
+
     def test_typo_is_answered_without_a_gap(self):
         text = "  Quelle est la date de naissance d’Émile Beaumotn ? "
         payload = {"text": text, "locale": "fr-CA", "context": {"campaign": "test"}, "intendedUse": "lecture"}
