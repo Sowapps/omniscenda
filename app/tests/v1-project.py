@@ -19,6 +19,8 @@ def main():
     with tempfile.TemporaryDirectory() as work:
         home = Path(work) / "instance"
         php = preflight()
+        subprocess.run([php, "-d", "zend.assertions=1", "-d", "assert.exception=1",
+                        APP / "tests/bundled-holds.php"], cwd=APP, check=True, timeout=15)
 
         def run(*args):
             return json.loads(subprocess.check_output(

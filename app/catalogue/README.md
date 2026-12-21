@@ -34,3 +34,9 @@ To deliver another reviewed change, use the public projection of the applied dec
 Deploy the whole application tree including this directory. Standard instances with the project article read the files automatically. This also applies to an existing installation when the code is updated. No database import or reset is needed. Use a complete release tree when changing the files. A local article with the same ID takes precedence even when withdrawn or unavailable. A local correction tied to an outdated baseline requires reconciliation and stays hidden. The reader cache includes the bundled content.
 
 Run `python3 -IB app/tests/v1-project.py` from the repository root with the application dependencies installed. Check the French wiki search for “montagnes de plus de 4 000 m” and follow the Denali and Mont Whitney links. Use the same checks after an upgrade. Do not copy the development database into a deployment.
+
+### Integrity and local decisions
+
+After an approved file change, run `LC_ALL=C bash -c 'sha256sum *.json > ../knowledges.sha256'` inside `app/catalogue/knowledges/`. Commit the inventory with the files. The preparation and readiness checks reject a partial or mixed delivery. The hashes describe the files in the release tree. They do not confer editorial approval.
+
+The founder can use the existing reconsider operation with an article ID, current store version, request ID, reason and published flag. Include a source ID to act on a reference. A restored PHP store holds bundled articles individually. Release each only after reconciling later decisions. A local hold takes precedence over a repository update. Historical citations still require current authorization, so an archived file may contain more revisions than the history page offers.

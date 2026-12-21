@@ -2,7 +2,7 @@
 
 ## Initial reference corpus
 
-Under the [catalogue decision](../../decisions/README.md), verify package integrity before activation. Honor article and source holds, including restoration, without persisting copies of bundled rows. Report stored and accessible revision counts separately. Test replay and selective release.
+For historical revisions without an overlapping current citation, keep the current safeguards. Investigate explicit, independently reviewed continuity of source permissions before permitting historical reading.
 
 Under the [catalogue decision](../../decisions/README.md), verify the actual FORGE reader against the [repository inventory](../current/acquisition.md) and [home page requirements](reader.md). Retain separate production authorization.
 

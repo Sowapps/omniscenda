@@ -70,6 +70,11 @@ def preflight(hosted=False) -> Path:
         stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=10,
     ).returncode:
         raise RuntimeError("Prepared platform dependencies are unavailable. Check vendor/autoload.php.")
+    if subprocess.run(
+        [php, "-r", r"require $argv[1]; App\PrivateV1\BundledKnowledge::read();", str(autoload)],
+        cwd=PLATFORM, env=env, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=10,
+    ).returncode:
+        raise RuntimeError("Bundled knowledge is missing or inconsistent.")
     return php
 
 
