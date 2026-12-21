@@ -6,6 +6,8 @@ Verify primary subjects and independently addressable children, multilingual and
 
 The static inventory supplies a baseline. Local holds, source uses, restoration and authority remain independent. Check the behaviour after losing the previous service and after restoring with newer restrictions before treating a candidate as portable.
 
+The candidate inventory alone cannot reproduce reserved paths. Carry a separate recovery inventory for reservations, aliases and local holds. Rebuild a homonym, an old route, a withdrawn item and a composition with its actual media bytes on a clean destination. Compare both language routes, history, denials, package media types, cached results and later notices before accepting equivalence.
+
 ## Historical source · e914c31
 
 Preserved for comparison. Follow the active contracts above.

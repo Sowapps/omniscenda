@@ -4,6 +4,8 @@ Use [the decision manual](../../../app/manual/decisions.md) for D01–D19, exact
 
 The operator permits an autonomous AI chain subject to the same authority and independence checks. A human may intervene. Retain the special protection of explicit human decisions. Objection, reopening and supersession preserve the earlier record. Source or rights changes can make an otherwise valid conclusion unreadable. Recheck the permitted scope before exposing the trace. Verify decisions, editorial roles, lineage, origins and withdrawal. The earlier workflow in the appendix has its own operation vocabulary.
 
+In this service D11 freezes configuration references for a specific decision and revision. D16 and D17 freeze the sampled population and expose completed reviews, coverage and unresolved cases. A weighted rate requires every stratum to be represented among completed reviews and no unclassifiable case. Preserve the distinction between the sample and all decisions.
+
 ## Historical source · e914c31
 
 Preserved for comparison. Follow the active contracts above.

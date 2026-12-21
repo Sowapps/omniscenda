@@ -6,6 +6,12 @@ For data migration freeze the input revision and record identities, versions, ad
 
 Reconcile each identified gap against the preserved contract below. The operator permits end-to-end AI processing within delegated roles. Human reconsideration and protected decisions remain in scope. A demonstration or an example plan does not supersede the authority and error rules of the installed service.
 
+## Recovery regression cases
+
+- Under restricted mode test a founder, a personal delegate with every general reader grant, another missing R13, a suspended delegate and a visitor. Verify the wiki, legacy reader, media, package and direct operation routes separately. Require the complete session for composed surfaces and leave documents such as O21 outside the reading grant set.
+- Compare public and restricted OpenAPI with the actual dispatcher, including nine reader paths, session Origin, request framing, status and content type. Exercise old and current vendor media types explicitly. Record any deliberate incompatibility and handling before changing negotiation.
+- Exercise competing short and long quota windows, lost receipts, interrupted attempts, revised authorization, higher withdrawal watermarks, stale restores and matching restricted projections. Record exact software, profile and authority, expected result, observed denial or success, receipt and remaining uncertainty for each case.
+
 ## Historical source · e914c31
 
 Preserved for comparison. Follow the active contracts above.

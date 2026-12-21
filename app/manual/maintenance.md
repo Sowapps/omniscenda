@@ -90,3 +90,7 @@ python3 -B tests/v1-reconcile.py --work-dir /private/v1-recovery/test-work
 ```
 
 The tests create and remove disposable instances beneath the specified directory. They exercise installation, migration, index parity, backup verification, preview isolation, offline reconciliation, renewed account access and refusal cases. The reconciliation test uses the installed PHP runtime and Composer dependencies.
+
+## Separate scheduling ledgers
+
+Keep the fixture scheduler with its original ledger and investigate an uncertain debit before retrying. In the PHP research pilot, check the worker lease with local `researchauthorize` before provider use. After restoration keep plans paused until the founder confirms lifetime usage for each restored nonterminal plan with `confirmedUsed`. Reconcile the shared pilot separately with local `researchreconcile` using verified cumulative queries and rechecks, the current version, a fresh request ID and a reason. Keep the pilot paused if usage cannot be established. See the [research plan](../src/PrivateV1/ResearchPlan.php) and [shared counters](../src/PrivateV1/Research.php).

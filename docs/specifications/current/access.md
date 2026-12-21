@@ -33,6 +33,10 @@ HTTP errors include 400 for malformed input, 401 for a missing credential, 403 f
 
 Use the [application contract](application.md) to distinguish the optics service, the installed reader and the authenticated office. For private operations the actual domain and current grant govern each call. Check O01 for the active identity and O06 for grants within authority. Worker access, an editorial assignment and a public reading policy have distinct scopes. Project or instance membership alone confers no authority over another domain. Recheck restricted and public behaviour on the intended installation. The local installer and the hosted web entry have separate configuration. See [hosting](../../../app/hosting.md) and [accounts](../../../app/manual/accounts.md).
 
+## Restricted-mode exception
+
+The installed visitor guard checks every public registry entry, including O21 (API description). Personal reader grants cannot include O21. A complete delegated session can therefore receive 403 on a composed wiki page even though a founder session succeeds. This differs from the intended reader contract. Check individual operations separately. See [the qualification cases](../target/qualification.md#recovery-regression-cases).
+
 ## Historical source · e914c31
 
 Preserved for comparison. Follow the active contracts above.

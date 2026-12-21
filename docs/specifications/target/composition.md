@@ -4,6 +4,10 @@
 
 The inventory trial can preserve the submitted public catalogue. It cannot certify transfer of the independent page graph, private media files or usage rights. Require a separate reconstruction of component ancestry, citations, accessible alternatives, derivative provenance, failed dependencies and authorized media bytes at the destination before selecting a permanent representation.
 
+## Regression checks
+
+Repeat a late media conversion failure in an optional and a mandatory figure for reading and export. Preserve the authorized article on optional failure and refuse an unsafe mandatory projection. In the pilot discography compare an independent prose change with loss of a source dependency. Preserve supported rows and revalidate each album association against exact inputs before display. Do not silently relax evidence pins.
+
 ## Historical source · e914c31
 
 Preserved for comparison. Follow the active contracts above.

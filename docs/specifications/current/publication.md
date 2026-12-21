@@ -6,6 +6,8 @@ The repository loader verifies the inventory, overlays local state and honors lo
 
 Use the bundled holds, project, paths, reader, lineage, return and reconciliation checks. For legacy editions and private evidence use the commands only in their documented scope. See [publication targets](../target/publication.md) for unresolved dependency and transfer criteria.
 
+The offline [reader tools](../../../app/manual/reader.md#offline-package-lifecycle) compare local packages, refresh a copy, manage a private repository and check reuse grants. Check eligibility again after a notice. The repository candidate omits the instance’s reserved paths. Match actual aliases and unavailable routes separately.
+
 ## Historical source · e914c31
 
 Preserved for comparison. Follow the active contracts above.

@@ -6,6 +6,8 @@ C01 reads a composition and C02 submits a revision. C03 and C04 handle media edi
 
 Exercise the composition, assets, pages and occurrences suites. Include a missing dependency, a cycle, an unavailable required part and denial after withdrawal. The repository delivery CLI currently excludes composed records requiring reconciliation. See [remaining work](../target/composition.md).
 
+The current projection can omit optional media during initial checks. A later conversion error can still propagate through the entire article. The legacy pilot also ties discography rows to the original revision, which may suppress a row after an unrelated correction. Both cases require the [separate regression checks](../target/composition.md#regression-checks).
+
 ## Historical source · e914c31
 
 Preserved for comparison. Follow the active contracts above.

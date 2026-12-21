@@ -40,3 +40,5 @@ python3 -B tests/v1-mcp.py
 ```
 
 The replay creates a disposable synthetic catalogue. It exercises negotiation and discovery, checks the three results against the console, and verifies anonymous access, denial without a key in restricted mode, access with a private key file, rejection of invalid key files and exit at EOF.
+
+For a `knowledge_search` result carrying `pageOnly: true`, use the supplied wiki URL, including its locale and anchor. A generated year can be a page without a corresponding subject record. Follow the subject and citation operations only for results that identify such a record. Retain the snapshot while paging.

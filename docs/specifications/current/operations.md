@@ -6,6 +6,8 @@ Programme work requires the configured worker, policy, budget and domain. A prev
 
 The historical measurement, page migration, rehearsal, release check and schedule rehearsal scripts now live under `tools/dev/checks/`. The old team startup helper is absent. See [installation](../../../app/install.md), [hosting](../../../app/hosting.md) and [recovery](../../guides/recovery.md) for supported paths.
 
+Keep the fixture scheduler with its original ledger. Treat an absent receipt as an uncertain debit and reconcile it before retry. In the separate PHP pilot, restoring nonterminal plans pauses them. The founder must reconcile lifetime submissions with `confirmedUsed` per plan and reconcile shared live counts separately with the local `researchreconcile` command. Neither confirmation substitutes for the other. See [maintenance](../../../app/manual/maintenance.md).
+
 ## Historical source · e914c31
 
 Preserved for comparison. Follow the active contracts above.

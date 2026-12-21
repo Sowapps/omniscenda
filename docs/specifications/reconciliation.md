@@ -33,3 +33,10 @@ All 133 original operation identifiers survive. The registered set adds A30 (acq
 ## Change review
 
 Run `python3 -IB tools/dev/docs.py check` and the [integrity fixtures](../../tools/dev/spec-integrity.md). The staged guard compares the original chapter bytes with the pinned manifest, including changes hidden by unstaged edits. It cannot determine whether a later summary omits a requirement. Review that question for each changed chapter, cite a decision for every replacement, and retain unresolved requirements in the target.
+
+## Service and compatibility map
+
+- The optics demonstration has its own [bootstrap](../../app/bootstrap.php) and [controller](../../app/src/Controller/OsApiController.php). Its historical seven-operation description depends on historical schema files. Resolve it in the source revision. Do not mix those R and P numbers with the installed service.
+- The [installed reader](../../app/web/index.php) uses the [HTTP dispatcher](../../app/src/PrivateV1/Http.php) and [visitor adapter](../../app/src/PrivateV1/Visitor.php). Request `application/vnd.os.pages+json` for composed packages. The old `application/vnd.uk.pages+json` can select a different JSON response. Confirm the response type and shape before consuming it.
+- The current service uses [programme operations](../../app/manual/programmes.md) A03, A05 and A08 for inspection, simulation and commitment. The PHP pilot and the fixture scheduler have separate recovery controls. See [operations](current/operations.md).
+- For delegated wiki access, authentication and OpenAPI limits see [access](current/access.md#restricted-mode-exception) and [qualification](target/qualification.md#recovery-regression-cases). For approval provenance distinguish native proposals from the [legacy path](../../app/manual/legacy.md).
