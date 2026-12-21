@@ -1,5 +1,7 @@
 # Acquisition policy and scale
 
+Under the [catalogue intake decision](../../decisions/README.md), Bind provisional links to the original private assessment even after multipart changes. Preserve typed public fact values and immutable overlapping events during delivery. Permit sections without IDs when coverage cites other passages. Verify each case with regressions.
+
 ## Repository delivery and question coverage
 
 Under the [catalogue intake decision](../../decisions/README.md), qualify the [offline repository candidate](../current/acquisition.md) through review and application to an isolated fresh and upgraded instance. Recheck the preview baseline at intake and verify reader behavior after an addition, revision, withdrawal and restoration. Resolve delivery of composed articles and reconciliation of divergent editorial origins. Keep private evidence and requests outside Git.
