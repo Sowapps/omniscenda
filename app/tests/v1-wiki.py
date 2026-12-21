@@ -76,9 +76,12 @@ def detail_checks():
     markup = Markup(render(None, urls, "fr", kind="history", detail=history, contentLanguage="fr-ca"))
     assert markup.tags("h1", lang="fr-ca") and markup.tags("h3", lang="fr")
     assert len(markup.tags("p", lang="en")) == 2
-    earlier = dict(history, current=9, titleLang="en-gb")
+    assert markup.tags("strong", **{"aria-current": "page"})
+    earlier = dict(history, current=9, revisions=[8, 9], titleLang="en-gb")
     old = Markup(render(None, urls, "fr", kind="history", detail=earlier, contentLanguage="fr-ca"))
     assert old.tags("h1", lang="en-gb")
+    assert old.tags("strong", **{"aria-current": "page"})
+    assert "/fr/history/child?lang=fr-ca&to=9" in old.links()
     assert urls["child"] in markup.links()
 
     reference = {

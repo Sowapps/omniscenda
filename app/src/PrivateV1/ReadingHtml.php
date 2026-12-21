@@ -57,7 +57,7 @@ final class ReadingHtml
                 $label .= ' · <time datetime="' . self::escape($at) . '">' . self::escape(substr($at, 0, 10)) . '</time>';
             }
             $url = PagePaths::withLanguage($root, $language, ['to'=>$n]);
-            $html .= $n === $data['to'] ? '<span aria-current="page" class="selected">' . $label . '</span>'
+            $html .= $n === $data['to'] ? '<strong aria-current="page">' . $label . '</strong>'
                 : '<a href="' . self::escape($url) . '">' . $label . '</a>';
         }
         $html .= '</nav><p class="context">' . ($fr
