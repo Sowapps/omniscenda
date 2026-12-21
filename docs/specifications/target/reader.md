@@ -1,5 +1,9 @@
 # Reader and page evolution
 
+## Catalogue on the home page
+
+Under the [repository catalogue clarification](../../decisions/README.md), show accessible articles from the active edition in Explore the catalogue whenever eligible knowledge exists. Check each link and keep the project introduction visually distinct at phone and desktop widths in both themes. Verify a populated FORGE home page and the search “montagnes de plus de 4 000 m” with Denali and Mount Whitney. Test an edition with only the project article and one with restricted articles. Avoid a redundant empty section and preserve access controls. The exact presentation in an empty edition remains open.
+
 ## Typed search
 
 Extend the [current measurement comparisons](../current/wiki.md) beyond the nine supported subject groups. Model explicit property identifiers, equivalent units beyond metres and kilometres, translations, uncertainty, negative measurements, validity intervals and source precedence. Evaluate the intended audience, evidence quality and genuinely comparable subjects before adding an example group. A supported query does not guarantee catalogue coverage.
