@@ -1,5 +1,13 @@
 # Acquisition policy and scale
 
+## Repository delivery and question coverage
+
+Under the [catalogue intake decision](../../decisions/README.md), extend the [offline repository candidate](../current/acquisition.md) to support composed articles and reconcile divergent editorial origins. Keep private evidence and requests outside Git.
+
+The [current coverage inventory](../current/acquisition.md#requests-discovery-and-capacity) covers the first 34 assessments. Resolve the nine partial answers and one uncovered question before counting them as answered. Check aliases and independent sources before further intake. Reassess coverage with changes to articles or questions.
+
+The [current handling of explicit properties](../current/acquisition.md) covers provisional targets for a single explicit label. Keep implicit or ambiguous requests outside that fallback.
+
 ## Initial reference corpus
 
 For historical revisions without an overlapping current citation, keep the current safeguards. Investigate explicit, independently reviewed continuity of source permissions before permitting historical reading.
@@ -54,4 +62,4 @@ Define how to represent incomplete relationship sets from explicit coverage evid
 
 The [current acquisition contract](../current/acquisition.md) covers explicit private links, applied decision history, recovery, inventory identifiers and authority checks. Under the [catalogue growth decision](../../decisions/README.md), extend qualification to the hosted catalogue after inventory and access checks. Measure lookup costs as the number of receipts grows. Keep partial gaps open until a cited answer is available.
 
-The development intake across four additional disciplines is complete. Maintain the [acquisition controls](../current/acquisition.md) when extending the catalogue. Review new independent sources for the eight measurements still outside strict comparisons. Distinguish missing dates, approximations and source-specific labels. Check rights and precision on new evidence before changing any conclusion. Extend provider reporting where independent client context measurements become available.
+The development intake across four additional disciplines is complete. Maintain the [acquisition controls](../current/acquisition.md) when extending the catalogue. Reassess the [eight reviewed exclusions](../../../app/manual/measurements.md) if new surveys establish compatible scope. Distinguish missing dates, approximations and source-specific labels. Check rights and precision on new evidence before changing any conclusion. Extend provider reporting where independent client context measurements become available.

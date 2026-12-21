@@ -1,0 +1,101 @@
+{
+  "article": {
+    "allowed": true,
+    "facts": [
+      {
+        "id": "measure",
+        "label": "Force idéale sur le piston",
+        "reason": "",
+        "refs": [
+          "source-f3305d1714de81f1c7caf7a2"
+        ],
+        "status": "documented",
+        "value": "Différence de pression × surface utile"
+      }
+    ],
+    "id": "article-45b77ead280ba7098e838b37",
+    "kind": "subject",
+    "lang": "fr",
+    "lead": "Un vérin hydraulique utilise la pression d’un fluide pour exercer une force sur un piston. La force idéale sur le piston est le produit de la différence de pression par la surface utile du piston.",
+    "leadRefs": [
+      "source-f3305d1714de81f1c7caf7a2",
+      "source-d73a1aeb4de0518e7f3b5b13"
+    ],
+    "policy": {
+      "attribution": "Vérin hydraulique",
+      "export": false,
+      "quote": false,
+      "read": true,
+      "reference": true,
+      "revoked": false
+    },
+    "published": true,
+    "relations": [],
+    "revision": 1,
+    "sections": [
+      {
+        "heading": "Transmission de la pression",
+        "id": "sec-1",
+        "refs": [
+          "source-f3305d1714de81f1c7caf7a2",
+          "source-d73a1aeb4de0518e7f3b5b13"
+        ],
+        "text": "Dans un fluide confiné au repos, une variation de pression se transmet intégralement. Dans le modèle idéal à même hauteur, les pistons reçoivent la même différence de pression. Doubler la surface utile double alors la force."
+      },
+      {
+        "heading": "Application à l’ascenseur",
+        "id": "sec-2",
+        "refs": [
+          "source-f3305d1714de81f1c7caf7a2",
+          "source-d73a1aeb4de0518e7f3b5b13"
+        ],
+        "text": "Une pompe à moteur électrique envoie le fluide au vérin par un système de vannes. Le vérin agit sur la cabine directement ou indirectement."
+      }
+    ],
+    "slug": "article-45b77ead280ba7098e838b37",
+    "sources": [
+      {
+        "edition": "Relevé documentaire du 21 décembre 2026",
+        "id": "source-f3305d1714de81f1c7caf7a2",
+        "locator": "https://openstax.org/books/college-physics-2e/pages/11-5-pascals-principle — Section 11.5, relationship between forces",
+        "policy": {
+          "attribution": "OpenStax · College Physics 2e, Pascal’s Principle · Relevé documentaire du 21 décembre 2026",
+          "export": false,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "OpenStax · College Physics 2e, Pascal’s Principle · Relevé documentaire du 21 décembre 2026",
+        "url": ""
+      },
+      {
+        "edition": "Relevé documentaire du 21 décembre 2026",
+        "id": "source-d73a1aeb4de0518e7f3b5b13",
+        "locator": "https://www.gmveurolift.es/en/funcionamiento-de-un-ascensor-hidraulico/ — Definition and motor-pump assembly",
+        "policy": {
+          "attribution": "GMV · How a hydraulic elevator works · Relevé documentaire du 21 décembre 2026",
+          "export": false,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "GMV · How a hydraulic elevator works · Relevé documentaire du 21 décembre 2026",
+        "url": ""
+      }
+    ],
+    "title": "Vérin hydraulique",
+    "type": "Actionneur",
+    "variants": {}
+  },
+  "history": [
+    {
+      "at": "2026-12-21T20:30:18+00:00",
+      "id": "article-45b77ead280ba7098e838b37",
+      "op": "correct",
+      "revision": 1
+    }
+  ],
+  "versions": []
+}

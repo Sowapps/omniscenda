@@ -93,10 +93,19 @@ def automatic_target(domain, body, gap, verification, *, provisional_identity=No
             "intendedUse": digest(use) if use is not None else None, "accessScope": domain}
 
 
+def provisional_identity(row, origin, name):
+    # A preceding question may gain or lose parts when the catalogue changes.
+    return "provisional:" + digest([row["id"], row["revision"], origin, name])
+
+
 def coverage(ctx, row, pages, *, positions=None):
     body = row["payload"]
-    resolution = resolve(body, pages, part_positions=positions)
+    missing = {}
+    if positions is None:
+        positions = {}
+    resolution = resolve(body, pages, part_positions=positions, missing_names=missing)
     require(resolution["status"] != "invalid", "Invalid request.")
+    origins = gap_origins(body, resolution, positions)
     parts = []
     for answer in resolution["answers"]:
         require(answer["references"], "Missing answer reference.", 409)
@@ -109,7 +118,7 @@ def coverage(ctx, row, pages, *, positions=None):
         provisional = None
         if gap["kind"] == "subject" and gap.get("predicate"):
             # A provisional identity belongs to this part of this private revision.
-            provisional = "provisional:" + digest([row["id"], row["revision"], gap["part"]])
+            provisional = provisional_identity(row, origins[part["id"]], missing[gap["part"]])
         target = automatic_target(ctx.domain, body, gap, gap["part"] in verification_parts,
                                   provisional_identity=provisional)
         if target is not None:
@@ -344,10 +353,14 @@ def link_proposal(ctx, store, index, data):
     if target["identity"].startswith("provisional:"):
         # Recover the exact private part used for the provisional identity.
         # Neither the name nor the request text belongs in the shared index.
-        missing = {}
-        resolve(row["payload"], articles(ctx, row["payload"].get("locale", "fr")), missing_names=missing)
+        missing, positions = {}, {}
+        body = row["payload"]
+        result = resolve(body, articles(ctx, body.get("locale", "fr")),
+                         missing_names=missing, part_positions=positions)
+        origins = gap_origins(body, result, positions)
         name = next((name for number, name in missing.items()
-                     if "provisional:" + digest([row["id"], row["revision"], number]) == target["identity"]), None)
+                     if provisional_identity(row, origins[f"need-{number}-subject"], name)
+                     == target["identity"]), None)
         require(name and name == _normalize(proposal.get("title", "")),
                 "Proposal title does not match the unresolved subject.", 409)
     require(matches_subject(ctx, proposal, target["identity"]), "Proposal subject does not match the target.", 409)

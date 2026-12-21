@@ -1,0 +1,83 @@
+{
+  "article": {
+    "allowed": true,
+    "facts": [
+      {
+        "id": "measure",
+        "label": "Indentation des blocs en YAML 1.2.2",
+        "reason": "",
+        "refs": [
+          "source-9941aefec87d622fe21f0978"
+        ],
+        "status": "documented",
+        "value": "Espaces"
+      }
+    ],
+    "id": "article-7c175b1ce6e85eab5e1c2349",
+    "kind": "subject",
+    "lang": "fr",
+    "lead": "YAML représente des données sous forme de valeurs simples, de séquences ordonnées et d’associations entre clés et valeurs. Dans le style par blocs de YAML 1.2.2, l’indentation se fait avec des espaces.",
+    "leadRefs": [
+      "source-9941aefec87d622fe21f0978"
+    ],
+    "policy": {
+      "attribution": "YAML",
+      "export": false,
+      "quote": false,
+      "read": true,
+      "reference": true,
+      "revoked": false
+    },
+    "published": true,
+    "relations": [],
+    "revision": 1,
+    "sections": [
+      {
+        "heading": "Niveaux et entrées",
+        "id": "sec-1",
+        "refs": [
+          "source-9941aefec87d622fe21f0978"
+        ],
+        "text": "Le nombre d’espaces en début de ligne marque le niveau d’imbrication. Un tiret suivi d’un espace peut introduire une entrée de séquence. Dans une association simple, le signe deux-points suivi d’un espace sépare la clé de sa valeur."
+      },
+      {
+        "heading": "Portée de l’interdiction",
+        "id": "sec-2",
+        "refs": [
+          "source-9941aefec87d622fe21f0978"
+        ],
+        "text": "Les tabulations sont interdites dans l’indentation pour éviter des lectures divergentes. Cette règle porte sur le retrait des blocs."
+      }
+    ],
+    "slug": "article-7c175b1ce6e85eab5e1c2349",
+    "sources": [
+      {
+        "edition": "Relevé documentaire du 21 décembre 2026",
+        "id": "source-9941aefec87d622fe21f0978",
+        "locator": "https://yaml.org/spec/1.2.2/ — Chapters 2, 3 and 6.1",
+        "policy": {
+          "attribution": "YAML Language Development Team · YAML 1.2.2 · Relevé documentaire du 21 décembre 2026",
+          "export": false,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "YAML Language Development Team · YAML 1.2.2 · Relevé documentaire du 21 décembre 2026",
+        "url": ""
+      }
+    ],
+    "title": "YAML",
+    "type": "Format de sérialisation",
+    "variants": {}
+  },
+  "history": [
+    {
+      "at": "2026-12-21T20:37:04+00:00",
+      "id": "article-7c175b1ce6e85eab5e1c2349",
+      "op": "correct",
+      "revision": 1
+    }
+  ],
+  "versions": []
+}

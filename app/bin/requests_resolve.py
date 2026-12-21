@@ -771,6 +771,11 @@ def resolve(payload: dict, articles: list[dict], *, legacy_parts=False, part_pos
                 part += 1
                 measure = _measurement(property_name)
                 key = (_property_key(property_name) if property_name else "subject") if name else None
+                # This provisional identity is unique to one private request part.
+                # Never place the free-form label in the shared target index.
+                if (not key and name and subject == name and property_name
+                        and property_name == question and not selected):
+                    key = "explicit_property"
                 if missing_names is not None and name:
                     missing_names[part] = _normalize(name)
                 if selected or context.get("subjectId"):

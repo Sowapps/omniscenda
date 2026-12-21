@@ -29,6 +29,62 @@ The [knowledges](knowledges/) directory contains the approved articles. The TSV 
 
 To deliver another reviewed change, use the public projection of the applied decision. Preserve the subject ID, references, related IDs, revision sequence and public history. Include one file per identity. Never regenerate from drafts. Verify the resulting reader output and any affected links before release.
 
+### Prepare a repository delivery
+
+Run these commands from the repository root with a supplied JSON projection from
+`v1_public.snapshot` and an explicit authorization file. Keep both inputs outside
+Git. The projection must come from the intended source instance at the reviewed
+edition. The tool reads the supplied file offline.
+
+```sh
+python3 -IB tools/dev/catalogue-delivery.py --snapshot /tmp/v1_public.snapshot --allow /tmp/catalogue-allow.json
+python3 -IB tools/dev/catalogue-delivery.py --snapshot /tmp/v1_public.snapshot --allow /tmp/catalogue-allow.json --output /tmp/catalogue-candidate.zip
+```
+
+The example authorization below uses synthetic identities and an illustrative
+hash. Replace them with the reviewed identities and the expected SHA-256 from the
+baseline inventory. Include only the identities authorized for this delivery.
+
+```json
+{
+  "article-aaaaaaaaaaaaaaaaaaaaaaaa": {"action": "upsert", "expected": null},
+  "article-bbbbbbbbbbbbbbbbbbbbbbbb": {"action": "withdraw", "expected": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"},
+  "article-cccccccccccccccccccccccc": {"action": "restore", "expected": null}
+}
+```
+
+For a revision, use `upsert` with the expected hash of the existing article file.
+A new revision must advance the revision number and agree with any overlapping
+historical versions, including their recorded dates and operations. The
+current projection supplies the complete permitted history.
+
+The candidate preserves public fact values as JSON strings, finite numbers,
+booleans, or `null` for facts with status `unknown`. Facts must retain their
+public citation references. Extra fact fields, including private evidence
+fields, cause a delivery conflict.
+
+Use `withdraw` with the reviewed hash when the identity is held locally
+and missing from the public projection. That absence includes failed projection
+and other holds, so it only takes effect with explicit withdrawal authorization.
+Use `restore` for a previously withdrawn identity with a current public
+projection and an absent baseline entry. Preserve the earlier review record
+when authorizing a restoration. An existing filename is retained on revision.
+New or restored entries use the stable identity as their filename.
+
+Preview reports each identity, filename, action, before and after file hashes,
+and the SHA-256 of both manifests. A conflict rejects the batch with exit status
+2. Legacy overlays, composed articles, incompatible history and unsupported
+fields require manual reconciliation. The reader requires a nonempty inventory.
+
+The optional ZIP contains the complete candidate `knowledges/` inventory and
+`knowledges.sha256`. Compare its preview baseline hash with the intended intake
+tree during review, and verify reader behavior in an isolated installation.
+The command preserves the source tree, checks it again before creating the ZIP,
+and refuses to replace a different file at the candidate path. Repeating the
+same command reuses an identical ZIP. If a process stops before creating it,
+retry with the same inputs. A hard interruption can leave a staging file with a `.catalogue-` prefix. Only the exact output path
+identifies the completed candidate.
+
 ### Installation and updates
 
 Deploy the whole application tree including this directory. Standard instances with the project article read the files automatically. This also applies to an existing installation when the code is updated. No database import or reset is needed. Use a complete release tree when changing the files. A local article with the same ID takes precedence even when withdrawn or unavailable. A local correction tied to an outdated baseline requires reconciliation and stays hidden. The reader cache includes the bundled content.

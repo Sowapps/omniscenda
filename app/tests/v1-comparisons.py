@@ -588,12 +588,13 @@ def check_explanations(results):
             "anchor": "facts", "originalLabel": "Hauteur totale depuis 2020" if lang == "fr" else "Total height since 2020",
             "originalValue": "302 m", "language": lang, "validFrom": "2020", "status": "estimated",
             "sources": [SOURCE], "url": f"/{lang}/wiki/monument-approximate?lang={lang}-ca#facts",
+            "conditions": {"datePrecision": "year", "qualifiers": ["approximate"]},
         }, evidence
         dated = indexed(result["dated"])
         day = next(item for entry in result["dated"]["comparisonExplanations"]["items"]
                    if entry["id"] == "monument-high" and entry["code"] == "after_cutoff"
                    for item in entry["evidence"] if item["originalValue"] == "0.301 km")
-        assert day["validFrom"] == "2020-06-15"
+        assert day["validFrom"] == "2020-06-15" and day["conditions"]["datePrecision"] == "day"
         assert dated["monument-qualified", "approximate"]["evidence"][0]["validFrom"] == "2020-06"
         assert dated["monument-undated", "missing_date"]["evidence"][0]["validFrom"] is None
         later = indexed(result["later"])

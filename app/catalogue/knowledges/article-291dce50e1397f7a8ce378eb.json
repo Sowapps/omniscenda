@@ -1,0 +1,119 @@
+{
+  "article": {
+    "allowed": true,
+    "facts": [
+      {
+        "id": "measure",
+        "label": "Pouvoir de résolution du mode haute résolution de NIRSpec",
+        "reason": "",
+        "refs": [
+          "source-87a363334dd5e7f90ecd48b4"
+        ],
+        "status": "documented",
+        "value": "Environ 2 700"
+      }
+    ],
+    "id": "article-291dce50e1397f7a8ce378eb",
+    "kind": "subject",
+    "lang": "fr",
+    "lead": "Un spectroscope décompose la lumière selon sa longueur d’onde. Un spectrographe enregistre le spectre ainsi obtenu et permet de comparer l’intensité lumineuse aux différentes longueurs d’onde.",
+    "leadRefs": [
+      "source-87a363334dd5e7f90ecd48b4",
+      "source-5ebe4d8587c32c3496e0c12c",
+      "source-ea7699113cddd9c8200db007"
+    ],
+    "policy": {
+      "attribution": "Spectroscope",
+      "export": false,
+      "quote": false,
+      "read": true,
+      "reference": true,
+      "revoked": false
+    },
+    "published": true,
+    "relations": [],
+    "revision": 1,
+    "sections": [
+      {
+        "heading": "Information portée par le spectre",
+        "id": "sec-1",
+        "refs": [
+          "source-87a363334dd5e7f90ecd48b4",
+          "source-5ebe4d8587c32c3496e0c12c",
+          "source-ea7699113cddd9c8200db007"
+        ],
+        "text": "Les intensités relatives ainsi que la présence ou l’absence de certaines raies renseignent sur la composition, la température et le mouvement de la source."
+      },
+      {
+        "heading": "Résolution de NIRSpec",
+        "id": "sec-2",
+        "refs": [
+          "source-87a363334dd5e7f90ecd48b4",
+          "source-5ebe4d8587c32c3496e0c12c",
+          "source-ea7699113cddd9c8200db007"
+        ],
+        "text": "Le pouvoir de résolution s’écrit R = λ/Δλ, où Δλ est l’écart spectral résolu à la longueur d’onde λ. Pour NIRSpec, il vaut environ 100 avec le prisme, et 1 000 ou 2 700 selon le réseau utilisé. Le mode à 2 700 sépare les longueurs d’onde les plus proches."
+      }
+    ],
+    "slug": "article-291dce50e1397f7a8ce378eb",
+    "sources": [
+      {
+        "edition": "Relevé documentaire du 21 décembre 2026",
+        "id": "source-87a363334dd5e7f90ecd48b4",
+        "locator": "https://jwst-docs.stsci.edu/jwst-near-infrared-spectrograph/nirspec-observing-modes/nirspec-bright-object-time-series-spectroscopy — Disperser and filter combinations, PRISM/CLEAR and G140H",
+        "policy": {
+          "attribution": "STScI · NIRSpec Bright Object Time-Series Spectroscopy · Relevé documentaire du 21 décembre 2026",
+          "export": false,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "STScI · NIRSpec Bright Object Time-Series Spectroscopy · Relevé documentaire du 21 décembre 2026",
+        "url": ""
+      },
+      {
+        "edition": "Relevé documentaire du 21 décembre 2026",
+        "id": "source-5ebe4d8587c32c3496e0c12c",
+        "locator": "https://science.nasa.gov/asset/webb/spectroscopy-modes-of-webbs-scientific-instruments/ — Description of spectroscopy and brightness by wavelength",
+        "policy": {
+          "attribution": "NASA · Spectroscopy Modes of Webb’s Scientific Instruments · Relevé documentaire du 21 décembre 2026",
+          "export": false,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "NASA · Spectroscopy Modes of Webb’s Scientific Instruments · Relevé documentaire du 21 décembre 2026",
+        "url": ""
+      },
+      {
+        "edition": "Relevé documentaire du 21 décembre 2026",
+        "id": "source-ea7699113cddd9c8200db007",
+        "locator": "https://dms.cosmos.esa.int/COSMOS/doc_fetch.php?id=3101799#page=1 — Gratings and resolving power",
+        "policy": {
+          "attribution": "ESA · NIRSpec · Relevé documentaire du 21 décembre 2026",
+          "export": false,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "ESA · NIRSpec · Relevé documentaire du 21 décembre 2026",
+        "url": ""
+      }
+    ],
+    "title": "Spectroscope",
+    "type": "Instrument d’observation",
+    "variants": {}
+  },
+  "history": [
+    {
+      "at": "2026-12-21T20:33:13+00:00",
+      "id": "article-291dce50e1397f7a8ce378eb",
+      "op": "correct",
+      "revision": 1
+    }
+  ],
+  "versions": []
+}
