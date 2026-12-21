@@ -52,6 +52,9 @@ final class PagePaths
             $title = self::normalizedText($article['title'] ?? null);
             $base = self::slug($title);
             if ($base === null) {
+                // A punctuation-only title still needs an address distinct from reading help.
+                $subjects[$id] = ['base'=>'article-' . substr(hash('sha256', $id), 0, 12),
+                    'kind'=>null, 'calendar'=>null];
                 continue;
             }
 
@@ -225,7 +228,7 @@ final class PagePaths
 
     private static function normalizedText(mixed $text): ?string
     {
-        if (!is_string($text) || preg_match('~\A[^/\\\\\p{Cc}\p{Cf}]+\z~u', $text) !== 1) {
+        if (!is_string($text) || preg_match('~\A[^\p{Cc}\p{Cf}]+\z~u', $text) !== 1) {
             return null;
         }
         $text = Normalizer::normalize($text);
@@ -244,6 +247,7 @@ final class PagePaths
         if ($text === null) {
             return null;
         }
+        // Separators in a display title become hyphens. Stored paths still have to be canonical.
         $slug = trim(preg_replace('/[^\p{L}\p{M}\p{N}]+/u', '-', $text), '-');
 
         return $slug === '' ? null : $slug;
