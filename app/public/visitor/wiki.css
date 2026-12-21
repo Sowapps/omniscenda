@@ -400,7 +400,9 @@ figcaption small { display: block; color: var(--muted); }
   clip-path: inset(50%);
 }
 .value { font-family: ui-monospace, monospace; }
-.status { display: inline-block; padding: .05em .45em; border: 1px solid var(--edge); border-radius: .35rem; font-size: .86em; }
+.status { color: var(--muted); font-size: .86em; }
+.status::before { content: "· "; }
+.items .value { display: inline-block; max-inline-size: 100%; font-weight: 600; }
 .context, .reason { display: block; color: var(--muted); margin: .15em 0; }
 .destinations, #meanings > .items {
   display: grid;

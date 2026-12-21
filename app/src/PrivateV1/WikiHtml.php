@@ -803,8 +803,8 @@ final class WikiHtml
                 continue;
             }
             $kind = $edge['kind'] ?? '';
-            $description = $kind === 'related_to' ? $t['relatedTo']
-                : ($technical ? str_replace('_', ' ', $kind) : '');
+            $description = !$technical ? '' : ($kind === 'related_to'
+                ? $t['relatedTo'] : str_replace('_', ' ', $kind));
             $html .= '<li>' . self::link($edge['label'], $url)
                 . ($description === '' ? '' : '<small class="context">' . self::escape($description) . '</small>')
                 . '</li>';
@@ -869,8 +869,13 @@ final class WikiHtml
             $refs[$source['id']] = ['number' => $number, 'target' => $target];
             $title = $source['title'];
             $html .= '<li id="' . $target . '" tabindex="-1">' . self::escape($title);
-            if ($source['locator'] !== '') {
-                $html .= '<span class="context">' . self::escape($source['locator']) . '</span>';
+            $locator = $source['locator'];
+            $url = self::externalSourceUrl($source['url'], $locator);
+            if ($locator !== '') {
+                if ($url !== null && str_starts_with($locator, $url . ' — ')) {
+                    $locator = parse_url($url, PHP_URL_HOST) . substr($locator, strlen($url));
+                }
+                $html .= '<span class="context">' . self::escape($locator) . '</span>';
             }
             if (($source['attribution'] ?? '') !== '' && $source['attribution'] !== $title) {
                 $html .= '<small class="context">' . self::escape($source['attribution']) . '</small>';

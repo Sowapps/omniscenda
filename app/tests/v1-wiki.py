@@ -303,11 +303,12 @@ def reader_route_checks():
             html = show(technical_view)
             markup = Markup(html)
             assert "Excluded " not in html and "related_to" not in html
-            assert f'<small class="context">{relation}</small>' in html
+            assert (f'<small class="context">{relation}</small>' in html) == technical_view
             assert sum(a.startswith(related_url + "&q=") for a in markup.links()) == 2
             assert markup.tags("a", href=detail)
             assert markup.tags("a", href=external, rel="noreferrer", **{"aria-label": f'{visit} — {source["title"]}'})
-            assert locator.replace("&", "&amp;") in html and "Synthetic publisher" in html
+            assert "example.invalid — Table 1, row 4 — exact value" in html
+            assert locator.replace("&", "&amp;") not in html and "Synthetic publisher" in html
             assert markup.tags("a", href="#os-sources-1")
             assert markup.tags("li", id="os-sources-1", tabindex="-1")
             assert "#os-sources-2" not in markup.links()
