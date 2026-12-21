@@ -55,8 +55,15 @@ baseline inventory. Include only the identities authorized for this delivery.
 
 For a revision, use `upsert` with the expected hash of the existing article file.
 A new revision must advance the revision number and agree with any overlapping
-historical versions. The current projection supplies the complete permitted
-history. Use `withdraw` with the reviewed hash when the identity is held locally
+historical versions, including their recorded dates and operations. The
+current projection supplies the complete permitted history.
+
+The candidate preserves public fact values as JSON strings, finite numbers,
+booleans, or `null` for facts with status `unknown`. Facts must retain their
+public citation references. Extra fact fields, including private evidence
+fields, cause a delivery conflict.
+
+Use `withdraw` with the reviewed hash when the identity is held locally
 and missing from the public projection. That absence includes failed projection
 and other holds, so it only takes effect with explicit withdrawal authorization.
 Use `restore` for a previously withdrawn identity with a current public

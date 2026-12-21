@@ -2,6 +2,56 @@
   "schemaVersion": 1,
   "entries": [
     {
+      "requestKey": "computing.formats.01",
+      "subjectFr": "Unicode",
+      "questionFr": "Comment ce format représente-t-il les données et où sont ses limites ?",
+      "articleId": "article-50ff6f923c6c6d89ec460c52",
+      "articleTitle": "Unicode",
+      "articleRevision": 1,
+      "articleSha256": "86f6aef7ae79351c9d0a221849ea643d05fc3a028498db683850a459826f9ad0",
+      "match": {
+        "kind": "literal"
+      },
+      "status": "covered",
+      "covered": [
+        {
+          "portion": "Numeric character identities, the range of code points and the distinction between text elements and glyphs.",
+          "anchors": [
+            "lead",
+            "sections/sec-1",
+            "sections/sec-2",
+            "facts/measure"
+          ]
+        }
+      ],
+      "gaps": []
+    },
+    {
+      "requestKey": "computing.formats.02",
+      "subjectFr": "UTF-8",
+      "questionFr": "Comment ce format représente-t-il les données et où sont ses limites ?",
+      "articleId": "article-3a30e7b01697bff36a735c69",
+      "articleTitle": "UTF-8",
+      "articleRevision": 1,
+      "articleSha256": "ff73289e0d6e89657f0e54d0db057afe24705d4f4b188b15ac1dc796d16aba25",
+      "match": {
+        "kind": "literal"
+      },
+      "status": "covered",
+      "covered": [
+        {
+          "portion": "A variable-length byte encoding with rules excluding invalid sequences and surrogate code points.",
+          "anchors": [
+            "lead",
+            "sections/sec-1",
+            "sections/sec-2",
+            "facts/measure"
+          ]
+        }
+      ],
+      "gaps": []
+    },
+    {
       "requestKey": "computing.formats.03",
       "subjectFr": "JSON",
       "questionFr": "Comment ce format représente-t-il les données et où sont ses limites ?",
@@ -33,6 +83,356 @@
         "Explain object member and array syntax and the full scalar vocabulary, including string escaping.",
         "Explain interoperability limits around duplicate object names, numeric precision and range, and parser limits such as nesting depth."
       ]
+    },
+    {
+      "requestKey": "computing.formats.04",
+      "subjectFr": "XML",
+      "questionFr": "Comment ce format représente-t-il les données et où sont ses limites ?",
+      "articleId": "article-1d457300c940afb3bdbdc407",
+      "articleTitle": "XML",
+      "articleRevision": 1,
+      "articleSha256": "35a8441e3f6d7bfcb93a99ad8d93f6577d414964203ae486c4eaadec8b2cc779",
+      "match": {
+        "kind": "literal"
+      },
+      "status": "covered",
+      "covered": [
+        {
+          "portion": "Nested elements with one root, and the difference between well-formedness and validity.",
+          "anchors": [
+            "lead",
+            "sections/sec-1",
+            "sections/sec-2",
+            "facts/measure"
+          ]
+        }
+      ],
+      "gaps": []
+    },
+    {
+      "requestKey": "computing.formats.05",
+      "subjectFr": "YAML",
+      "questionFr": "Comment ce format représente-t-il les données et où sont ses limites ?",
+      "articleId": "article-7c175b1ce6e85eab5e1c2349",
+      "articleTitle": "YAML",
+      "articleRevision": 1,
+      "articleSha256": "cd251080347546934f1bddcd5fd829577733f719e95626bee463497ae79b16a0",
+      "match": {
+        "kind": "literal"
+      },
+      "status": "covered",
+      "covered": [
+        {
+          "portion": "Scalar values, sequences and mappings with space-based block indentation and restrictions on tabs.",
+          "anchors": [
+            "lead",
+            "sections/sec-1",
+            "sections/sec-2",
+            "facts/measure"
+          ]
+        }
+      ],
+      "gaps": []
+    },
+    {
+      "requestKey": "computing.formats.06",
+      "subjectFr": "CSV",
+      "questionFr": "Comment ce format représente-t-il les données et où sont ses limites ?",
+      "articleId": "article-30b0271d384b11bb6a9335bf",
+      "articleTitle": "CSV",
+      "articleRevision": 1,
+      "articleSha256": "249815dd645736c11b60ca686f18575435c652f714b62212589512ad4c8432c1",
+      "match": {
+        "kind": "literal"
+      },
+      "status": "covered",
+      "covered": [
+        {
+          "portion": "Comma-delimited fields and quoting rules, including embedded line breaks.",
+          "anchors": [
+            "lead",
+            "sections/sec-1",
+            "sections/sec-2",
+            "facts/measure"
+          ]
+        }
+      ],
+      "gaps": []
+    },
+    {
+      "requestKey": "computing.formats.08",
+      "subjectFr": "PNG",
+      "questionFr": "Comment ce format représente-t-il les données et où sont ses limites ?",
+      "articleId": "article-e09e438f6065c1da0bfde11d",
+      "articleTitle": "PNG",
+      "articleRevision": 1,
+      "articleSha256": "4cf9bb2454ad5809cdf4d8296447d591a22b451e22f93510df069d2b616e95bf",
+      "match": {
+        "kind": "literal"
+      },
+      "status": "covered",
+      "covered": [
+        {
+          "portion": "Lossless pixel representation, color and opacity options and the limits of enlarging a raster.",
+          "anchors": [
+            "lead",
+            "sections/sec-1",
+            "sections/sec-2",
+            "facts/measure"
+          ]
+        }
+      ],
+      "gaps": []
+    },
+    {
+      "requestKey": "computing.formats.09",
+      "subjectFr": "JPEG",
+      "questionFr": "Comment ce format représente-t-il les données et où sont ses limites ?",
+      "articleId": "article-b13664b51f14622a08212faf",
+      "articleTitle": "JPEG",
+      "articleRevision": 1,
+      "articleSha256": "2ac28451f200f2ee54300a090ab074e44d28147dbb973ddc4813eb95ad495be3",
+      "match": {
+        "kind": "literal"
+      },
+      "status": "covered",
+      "covered": [
+        {
+          "portion": "Lossy baseline DCT coding for continuous-tone images and the effect of repeated encoding.",
+          "anchors": [
+            "lead",
+            "sections/sec-1",
+            "sections/sec-2",
+            "facts/measure"
+          ]
+        }
+      ],
+      "gaps": []
+    },
+    {
+      "requestKey": "computing.formats.10",
+      "subjectFr": "SVG",
+      "questionFr": "Comment ce format représente-t-il les données et où sont ses limites ?",
+      "articleId": "article-fcb835a64cf11e03a1edd279",
+      "articleTitle": "SVG",
+      "articleRevision": 1,
+      "articleSha256": "9a974e0d77eeaedafb367ce4438269c1684f8a6433761964dbe3793e35d66139",
+      "match": {
+        "kind": "literal"
+      },
+      "status": "covered",
+      "covered": [
+        {
+          "portion": "XML representation of shapes and text and the resolution limits of embedded raster images.",
+          "anchors": [
+            "lead",
+            "sections/sec-1",
+            "sections/sec-2",
+            "facts/measure"
+          ]
+        }
+      ],
+      "gaps": []
+    },
+    {
+      "requestKey": "heritage.engineering.01",
+      "subjectFr": "Ascenseur",
+      "questionFr": "Quel principe permet à cet équipement de fonctionner ?",
+      "articleId": "article-c3945c56e5be4461f4e4f913",
+      "articleTitle": "Ascenseur",
+      "articleRevision": 1,
+      "articleSha256": "c3577d50c7a286456fd2a9f7b12af8ad9e3f990f6703e28e2bc8ea4ab023ba07",
+      "match": {
+        "kind": "literal"
+      },
+      "status": "covered",
+      "covered": [
+        {
+          "portion": "Vertical travel of a car by traction or hydraulic drive.",
+          "anchors": [
+            "lead",
+            "sections/sec-1",
+            "sections/sec-2",
+            "facts/measure"
+          ]
+        }
+      ],
+      "gaps": []
+    },
+    {
+      "requestKey": "heritage.engineering.02",
+      "subjectFr": "Ascenseur hydraulique",
+      "questionFr": "Quel principe permet à cet équipement de fonctionner ?",
+      "articleId": "article-f0407dbff912e6f9a3695935",
+      "articleTitle": "Ascenseur hydraulique",
+      "articleRevision": 1,
+      "articleSha256": "b6ceb57993f84646e1b12ebf6168e4d43a604db2bdbbb02822a17f4583396363",
+      "match": {
+        "kind": "literal"
+      },
+      "status": "covered",
+      "covered": [
+        {
+          "portion": "The pump, valves and fluid movement that raise, stop or lower a car.",
+          "anchors": [
+            "lead",
+            "sections/sec-1",
+            "sections/sec-2",
+            "facts/measure"
+          ]
+        }
+      ],
+      "gaps": []
+    },
+    {
+      "requestKey": "heritage.engineering.03",
+      "subjectFr": "Ascenseur électrique à traction",
+      "questionFr": "Quel principe permet à cet équipement de fonctionner ?",
+      "articleId": "article-2779ba04709ff2f58da3665d",
+      "articleTitle": "Ascenseur électrique à traction",
+      "articleRevision": 1,
+      "articleSha256": "53e06bf6bfe750d674c14ea9d4081a0046b52890101c78014f258518456ed7e7",
+      "match": {
+        "kind": "literal"
+      },
+      "status": "covered",
+      "covered": [
+        {
+          "portion": "A motor drives a sheave to move the car and counterweight via suspension elements.",
+          "anchors": [
+            "lead",
+            "sections/sec-1",
+            "sections/sec-2",
+            "facts/measure"
+          ]
+        }
+      ],
+      "gaps": []
+    },
+    {
+      "requestKey": "heritage.engineering.04",
+      "subjectFr": "Poulie",
+      "questionFr": "Quel principe permet à cet équipement de fonctionner ?",
+      "articleId": "article-eddc1da0ee1348ab38e08651",
+      "articleTitle": "Poulie",
+      "articleRevision": 1,
+      "articleSha256": "87a3915de4b302f2c390cdf42acb9642391c28bf9c559925267fa6b3f884f828",
+      "match": {
+        "kind": "literal"
+      },
+      "status": "covered",
+      "covered": [
+        {
+          "portion": "Change of direction and the force and distance trade-off in an ideal two-strand system.",
+          "anchors": [
+            "lead",
+            "sections/sec-1",
+            "sections/sec-2",
+            "facts/measure"
+          ]
+        }
+      ],
+      "gaps": []
+    },
+    {
+      "requestKey": "heritage.engineering.05",
+      "subjectFr": "Treuil",
+      "questionFr": "Quel principe permet à cet équipement de fonctionner ?",
+      "articleId": "article-dc0488ddac2383facbe89801",
+      "articleTitle": "Treuil",
+      "articleRevision": 1,
+      "articleSha256": "bfdf25b765cce5b7fdbe17bcdb1b206e3e356142fe652298a720bbcd1bf3dd14",
+      "match": {
+        "kind": "literal"
+      },
+      "status": "covered",
+      "covered": [
+        {
+          "portion": "A direct hand crank turns a drum to wind a cable, with mechanical advantage determined by radii.",
+          "anchors": [
+            "lead",
+            "sections/sec-1",
+            "sections/sec-2",
+            "facts/measure"
+          ]
+        }
+      ],
+      "gaps": []
+    },
+    {
+      "requestKey": "heritage.engineering.06",
+      "subjectFr": "Contrepoids",
+      "questionFr": "Quel principe permet à cet équipement de fonctionner ?",
+      "articleId": "article-4965a7d8cf9ffb7b0f184431",
+      "articleTitle": "Contrepoids",
+      "articleRevision": 1,
+      "articleSha256": "23e9a8e518117ca5687f833e3499bb7445a16805371beb1ca264362e51e06aa8",
+      "match": {
+        "kind": "literal"
+      },
+      "status": "covered",
+      "covered": [
+        {
+          "portion": "The counterweight moves opposite the car and offsets part of the load.",
+          "anchors": [
+            "lead",
+            "sections/sec-1",
+            "sections/sec-2",
+            "facts/measure"
+          ]
+        }
+      ],
+      "gaps": []
+    },
+    {
+      "requestKey": "heritage.engineering.07",
+      "subjectFr": "Vérin hydraulique",
+      "questionFr": "Quel principe permet à cet équipement de fonctionner ?",
+      "articleId": "article-45b77ead280ba7098e838b37",
+      "articleTitle": "Vérin hydraulique",
+      "articleRevision": 1,
+      "articleSha256": "ca647f2d2381104375974df0fbc8f6d69c731c729d47c1248a9e567bcb5b4836",
+      "match": {
+        "kind": "literal"
+      },
+      "status": "covered",
+      "covered": [
+        {
+          "portion": "A fluid pressure difference produces a force on the effective piston area.",
+          "anchors": [
+            "lead",
+            "sections/sec-1",
+            "sections/sec-2",
+            "facts/measure"
+          ]
+        }
+      ],
+      "gaps": []
+    },
+    {
+      "requestKey": "heritage.engineering.09",
+      "subjectFr": "Engrenage",
+      "questionFr": "Quel principe permet à cet équipement de fonctionner ?",
+      "articleId": "article-eee0d6f05eb14b3dc4c7743d",
+      "articleTitle": "Engrenage",
+      "articleRevision": 1,
+      "articleSha256": "961b3a4ecbd539624a954d27b9865ca2ea5eb6b5b7f548577f0c6e087dfcb4bf",
+      "match": {
+        "kind": "literal"
+      },
+      "status": "covered",
+      "covered": [
+        {
+          "portion": "Meshing teeth transfer rotation and determine relative direction and speed.",
+          "anchors": [
+            "lead",
+            "sections/sec-1",
+            "sections/sec-2",
+            "facts/measure"
+          ]
+        }
+      ],
+      "gaps": []
     },
     {
       "requestKey": "heritage.mobility.05",
@@ -172,6 +572,206 @@
         "Identify the main-stem states or regions and upstream port connections beyond the endpoints and lower shipping corridor named in the article.",
         "Describe documented non-navigation uses of the river, such as municipal water supply or irrigation, and where they depend on it."
       ]
+    },
+    {
+      "requestKey": "space.observation.01",
+      "subjectFr": "Télescope spatial Hubble",
+      "questionFr": "Quelle information fournit cet instrument et avec quelle précision ?",
+      "articleId": "article-022c2cbd4d9b4db568199cad",
+      "articleTitle": "Télescope spatial Hubble",
+      "articleRevision": 1,
+      "articleSha256": "5abf6bae58838251ec5fd2134486e503ef42702e78030db207741f5e2250b7ce",
+      "match": {
+        "kind": "literal"
+      },
+      "status": "covered",
+      "covered": [
+        {
+          "portion": "Images and spectra from collected light, with angular resolution in the visible range.",
+          "anchors": [
+            "lead",
+            "sections/sec-1",
+            "sections/sec-2",
+            "facts/measure"
+          ]
+        }
+      ],
+      "gaps": []
+    },
+    {
+      "requestKey": "space.observation.02",
+      "subjectFr": "Télescope spatial James-Webb",
+      "questionFr": "Quelle information fournit cet instrument et avec quelle précision ?",
+      "articleId": "article-f67bca1ae0803b9e7c17f3b3",
+      "articleTitle": "Télescope spatial James-Webb",
+      "articleRevision": 1,
+      "articleSha256": "b695c1d1ff5079578502b3cf16649e239fd20bf345ae7974ae0185c07b960012",
+      "match": {
+        "kind": "literal"
+      },
+      "status": "covered",
+      "covered": [
+        {
+          "portion": "Infrared observations and the angular resolution at a wavelength of two micrometres.",
+          "anchors": [
+            "lead",
+            "sections/sec-1",
+            "sections/sec-2",
+            "facts/measure"
+          ]
+        }
+      ],
+      "gaps": []
+    },
+    {
+      "requestKey": "space.observation.03",
+      "subjectFr": "Radiotélescope",
+      "questionFr": "Quelle information fournit cet instrument et avec quelle précision ?",
+      "articleId": "article-8cd74f7b97e25df9cfc91f9a",
+      "articleTitle": "Radiotélescope",
+      "articleRevision": 1,
+      "articleSha256": "0a7b31c17a23e9ac5cab9d4a9a2798ec138be521ca4b971a2dc1877f04fd294f",
+      "match": {
+        "kind": "literal"
+      },
+      "status": "covered",
+      "covered": [
+        {
+          "portion": "Radio observations and the width of the VLA beam for a specified frequency and configuration.",
+          "anchors": [
+            "lead",
+            "sections/sec-1",
+            "sections/sec-2",
+            "facts/measure"
+          ]
+        }
+      ],
+      "gaps": []
+    },
+    {
+      "requestKey": "space.observation.04",
+      "subjectFr": "Spectroscope",
+      "questionFr": "Quelle information fournit cet instrument et avec quelle précision ?",
+      "articleId": "article-291dce50e1397f7a8ce378eb",
+      "articleTitle": "Spectroscope",
+      "articleRevision": 1,
+      "articleSha256": "db858023590d6f3f9690c079c533ffea00f135e47981a479b72e10f6a8a0fbce",
+      "match": {
+        "kind": "literal"
+      },
+      "status": "covered",
+      "covered": [
+        {
+          "portion": "Wavelength separation, information in spectral features and resolving power in a NIRSpec observing mode.",
+          "anchors": [
+            "lead",
+            "sections/sec-1",
+            "sections/sec-2",
+            "facts/measure"
+          ]
+        }
+      ],
+      "gaps": []
+    },
+    {
+      "requestKey": "space.observation.05",
+      "subjectFr": "Sismomètre",
+      "questionFr": "Quelle information fournit cet instrument et avec quelle précision ?",
+      "articleId": "article-192042714ccef614f72bd932",
+      "articleTitle": "Sismomètre",
+      "articleRevision": 1,
+      "articleSha256": "aa1326ed75d3784d2492006a433069e1b0ae563828a5b0de61400e375dcc1cd8",
+      "match": {
+        "kind": "literal"
+      },
+      "status": "covered",
+      "covered": [
+        {
+          "portion": "Ground motion and the sensitivity uncertainty measured for the specified seismic network and frequency band.",
+          "anchors": [
+            "lead",
+            "sections/sec-1",
+            "sections/sec-2",
+            "facts/measure"
+          ]
+        }
+      ],
+      "gaps": []
+    },
+    {
+      "requestKey": "space.observation.06",
+      "subjectFr": "Boussole",
+      "questionFr": "Quelle information fournit cet instrument et avec quelle précision ?",
+      "articleId": "article-4824cf5fa5b82d26b9a2436a",
+      "articleTitle": "Boussole",
+      "articleRevision": 1,
+      "articleSha256": "29716c080ad44c0eece2d77b15109dd91400651bf0165038a791468c7d2f8ef4",
+      "match": {
+        "kind": "literal"
+      },
+      "status": "covered",
+      "covered": [
+        {
+          "portion": "Magnetic direction, the accuracy of the A-10 NH and the separate uncertainty of a declination calculation.",
+          "anchors": [
+            "lead",
+            "sections/sec-1",
+            "sections/sec-2",
+            "facts/measure"
+          ]
+        }
+      ],
+      "gaps": []
+    },
+    {
+      "requestKey": "space.observation.08",
+      "subjectFr": "Baromètre",
+      "questionFr": "Quelle information fournit cet instrument et avec quelle précision ?",
+      "articleId": "article-9060673fb28f8f0db5e9431d",
+      "articleTitle": "Baromètre",
+      "articleRevision": 1,
+      "articleSha256": "eb8a077d313fa399612cece66e9308c1cf49f07a799638810577548079bfcc8d",
+      "match": {
+        "kind": "literal"
+      },
+      "status": "covered",
+      "covered": [
+        {
+          "portion": "Atmospheric pressure, sensor accuracy and the resolution of reported readings in the ASOS example.",
+          "anchors": [
+            "lead",
+            "sections/sec-1",
+            "sections/sec-2",
+            "facts/measure"
+          ]
+        }
+      ],
+      "gaps": []
+    },
+    {
+      "requestKey": "space.observation.10",
+      "subjectFr": "Horloge atomique",
+      "questionFr": "Quelle information fournit cet instrument et avec quelle précision ?",
+      "articleId": "article-e4dc80e549e53d0fa14e148b",
+      "articleTitle": "Horloge atomique",
+      "articleRevision": 1,
+      "articleSha256": "7c7b111aeea22e43e222fb05975ffe27ab3588d2276a8f07558b429f2a5a0882",
+      "match": {
+        "kind": "literal"
+      },
+      "status": "covered",
+      "covered": [
+        {
+          "portion": "Time measurement by counting oscillations and the 2014 accuracy estimate for the NIST-F2 standard.",
+          "anchors": [
+            "lead",
+            "sections/sec-1",
+            "sections/sec-2",
+            "facts/measure"
+          ]
+        }
+      ],
+      "gaps": []
     },
     {
       "requestKey": "space.solar.01",

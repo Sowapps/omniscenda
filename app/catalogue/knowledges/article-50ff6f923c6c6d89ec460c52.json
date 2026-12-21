@@ -1,0 +1,83 @@
+{
+  "article": {
+    "allowed": true,
+    "facts": [
+      {
+        "id": "measure",
+        "label": "Plus grand point de code",
+        "reason": "",
+        "refs": [
+          "source-fbc199e6c4c58debd0feafdb"
+        ],
+        "status": "documented",
+        "value": "U+10FFFF"
+      }
+    ],
+    "id": "article-50ff6f923c6c6d89ec460c52",
+    "kind": "subject",
+    "lang": "fr",
+    "lead": "Unicode est un standard qui associe les caractères qu’il code à des identifiants numériques appelés points de code. Ces nombres sont exprimés ici en hexadécimal.",
+    "leadRefs": [
+      "source-fbc199e6c4c58debd0feafdb"
+    ],
+    "policy": {
+      "attribution": "Unicode",
+      "export": false,
+      "quote": false,
+      "read": true,
+      "reference": true,
+      "revoked": false
+    },
+    "published": true,
+    "relations": [],
+    "revision": 1,
+    "sections": [
+      {
+        "heading": "Plage des points de code",
+        "id": "sec-1",
+        "refs": [
+          "source-fbc199e6c4c58debd0feafdb"
+        ],
+        "text": "La plage va de U+0000 à U+10FFFF. Certains points de code restent sans attribution. Un point de code identifie un caractère abstrait uniquement s’il en code un."
+      },
+      {
+        "heading": "Éléments de texte et glyphes",
+        "id": "sec-2",
+        "refs": [
+          "source-fbc199e6c4c58debd0feafdb"
+        ],
+        "text": "Un élément de texte peut réunir plusieurs caractères codés. Ainsi, Unicode identifie la lettre majuscule latine A indépendamment de son tracé. La forme visible, appelée glyphe, peut varier pour un même caractère."
+      }
+    ],
+    "slug": "article-50ff6f923c6c6d89ec460c52",
+    "sources": [
+      {
+        "edition": "Relevé documentaire du 21 décembre 2026",
+        "id": "source-fbc199e6c4c58debd0feafdb",
+        "locator": "https://www.unicode.org/versions/Unicode18.0.0/core-spec/chapter-1/ — Unicode 18.0.0, Chapter 1, §1.3.1 Characters and Glyphs and §1.3.2 Text Elements",
+        "policy": {
+          "attribution": "Unicode Consortium · The Unicode Standard · Relevé documentaire du 21 décembre 2026",
+          "export": false,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "Unicode Consortium · The Unicode Standard · Relevé documentaire du 21 décembre 2026",
+        "url": ""
+      }
+    ],
+    "title": "Unicode",
+    "type": "Standard de codage",
+    "variants": {}
+  },
+  "history": [
+    {
+      "at": "2026-12-21T20:38:22+00:00",
+      "id": "article-50ff6f923c6c6d89ec460c52",
+      "op": "correct",
+      "revision": 1
+    }
+  ],
+  "versions": []
+}

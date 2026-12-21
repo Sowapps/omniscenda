@@ -1,0 +1,83 @@
+{
+  "article": {
+    "allowed": true,
+    "facts": [
+      {
+        "id": "measure",
+        "label": "Longueur d’une valeur scalaire Unicode en UTF-8",
+        "reason": "",
+        "refs": [
+          "source-d0ed8cfe546885cd137ddaf4"
+        ],
+        "status": "documented",
+        "value": "1 à 4 octets"
+      }
+    ],
+    "id": "article-3a30e7b01697bff36a735c69",
+    "kind": "subject",
+    "lang": "fr",
+    "lead": "UTF-8 code chaque valeur scalaire Unicode sur un à quatre octets. Les valeurs de zéro à 127 gardent le même octet qu’en ASCII.",
+    "leadRefs": [
+      "source-d0ed8cfe546885cd137ddaf4"
+    ],
+    "policy": {
+      "attribution": "UTF-8",
+      "export": false,
+      "quote": false,
+      "read": true,
+      "reference": true,
+      "revoked": false
+    },
+    "published": true,
+    "relations": [],
+    "revision": 1,
+    "sections": [
+      {
+        "heading": "Structure des suites",
+        "id": "sec-1",
+        "refs": [
+          "source-d0ed8cfe546885cd137ddaf4"
+        ],
+        "text": "Dans une suite de plusieurs octets, les premiers bits du premier octet signalent combien d’octets composent la suite. Les octets qui suivent commencent tous par les deux bits 10."
+      },
+      {
+        "heading": "Suites exclues",
+        "id": "sec-2",
+        "refs": [
+          "source-d0ed8cfe546885cd137ddaf4"
+        ],
+        "text": "Pour une valeur donnée, une suite plus longue que nécessaire est invalide. Les points de code U+D800 à U+DFFF, réservés aux substituts d’UTF-16, sont exclus de l’encodage direct en UTF-8."
+      }
+    ],
+    "slug": "article-3a30e7b01697bff36a735c69",
+    "sources": [
+      {
+        "edition": "Relevé documentaire du 21 décembre 2026",
+        "id": "source-d0ed8cfe546885cd137ddaf4",
+        "locator": "https://www.rfc-editor.org/info/rfc3629/ — Sections 1, 3 and 4",
+        "policy": {
+          "attribution": "RFC Editor · RFC 3629 · Relevé documentaire du 21 décembre 2026",
+          "export": false,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "RFC Editor · RFC 3629 · Relevé documentaire du 21 décembre 2026",
+        "url": ""
+      }
+    ],
+    "title": "UTF-8",
+    "type": "Codage de caractères",
+    "variants": {}
+  },
+  "history": [
+    {
+      "at": "2026-12-21T20:36:37+00:00",
+      "id": "article-3a30e7b01697bff36a735c69",
+      "op": "correct",
+      "revision": 1
+    }
+  ],
+  "versions": []
+}

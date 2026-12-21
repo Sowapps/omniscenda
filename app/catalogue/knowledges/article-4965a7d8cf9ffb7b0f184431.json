@@ -1,0 +1,101 @@
+{
+  "article": {
+    "allowed": true,
+    "facts": [
+      {
+        "id": "measure",
+        "label": "Sens du déplacement par rapport à la cabine",
+        "reason": "",
+        "refs": [
+          "source-ccdae52c54b2675336d76483"
+        ],
+        "status": "documented",
+        "value": "Opposé"
+      }
+    ],
+    "id": "article-4965a7d8cf9ffb7b0f184431",
+    "kind": "subject",
+    "lang": "fr",
+    "lead": "Dans un ascenseur à traction, le contrepoids est une masse suspendue qui se déplace en sens opposé à la cabine. Il descend lorsque la cabine monte et remonte lorsqu’elle descend.",
+    "leadRefs": [
+      "source-ccdae52c54b2675336d76483",
+      "source-b26eed25f7ef3daa5f7bc8b6"
+    ],
+    "policy": {
+      "attribution": "Contrepoids",
+      "export": false,
+      "quote": false,
+      "read": true,
+      "reference": true,
+      "revoked": false
+    },
+    "published": true,
+    "relations": [],
+    "revision": 1,
+    "sections": [
+      {
+        "heading": "Liaison avec la cabine",
+        "id": "sec-1",
+        "refs": [
+          "source-ccdae52c54b2675336d76483",
+          "source-b26eed25f7ef3daa5f7bc8b6"
+        ],
+        "text": "La cabine et le contrepoids sont suspendus à des câbles ou à des courroies qui passent sur la poulie motrice. Le contrepoids réduit l’énergie à fournir pour déplacer la cabine."
+      },
+      {
+        "heading": "Récupération d’énergie dans le modèle GeN2 Switch",
+        "id": "sec-2",
+        "refs": [
+          "source-ccdae52c54b2675336d76483",
+          "source-b26eed25f7ef3daa5f7bc8b6"
+        ],
+        "text": "Une cabine lourdement chargée est plus lourde que le contrepoids. En descendant, elle entraîne le moteur, qui produit de l’électricité. L’énergie récupérée sert à recharger les accumulateurs."
+      }
+    ],
+    "slug": "article-4965a7d8cf9ffb7b0f184431",
+    "sources": [
+      {
+        "edition": "Relevé documentaire du 21 décembre 2026",
+        "id": "source-ccdae52c54b2675336d76483",
+        "locator": "https://www.otis.com/en/uk/w/the-basic-workings-of-a-lift — Traction lifts, hoistway and drive",
+        "policy": {
+          "attribution": "Otis · The Basic Workings of a Lift · Relevé documentaire du 21 décembre 2026",
+          "export": false,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "Otis · The Basic Workings of a Lift · Relevé documentaire du 21 décembre 2026",
+        "url": ""
+      },
+      {
+        "edition": "Relevé documentaire du 21 décembre 2026",
+        "id": "source-b26eed25f7ef3daa5f7bc8b6",
+        "locator": "https://www.otis.com/documents/256045/369246429/02%20-%20GeN2%20Switch%20-%20English.pdf#page=4 — How does it generate energy?",
+        "policy": {
+          "attribution": "Otis · GeN2 Switch · Relevé documentaire du 21 décembre 2026",
+          "export": false,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "Otis · GeN2 Switch · Relevé documentaire du 21 décembre 2026",
+        "url": ""
+      }
+    ],
+    "title": "Contrepoids",
+    "type": "Élément mécanique",
+    "variants": {}
+  },
+  "history": [
+    {
+      "at": "2026-12-21T20:30:04+00:00",
+      "id": "article-4965a7d8cf9ffb7b0f184431",
+      "op": "correct",
+      "revision": 1
+    }
+  ],
+  "versions": []
+}

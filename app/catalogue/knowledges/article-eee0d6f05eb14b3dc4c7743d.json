@@ -1,0 +1,83 @@
+{
+  "article": {
+    "allowed": true,
+    "facts": [
+      {
+        "id": "measure",
+        "label": "Sens de rotation de deux roues extérieures en prise",
+        "reason": "",
+        "refs": [
+          "source-7a77732e7f45e9cd6fcca73b"
+        ],
+        "status": "documented",
+        "value": "Opposés"
+      }
+    ],
+    "id": "article-eee0d6f05eb14b3dc4c7743d",
+    "kind": "subject",
+    "lang": "fr",
+    "lead": "Un engrenage transmet un mouvement de rotation par l’engagement de dents. Lorsque deux roues à denture extérieure sont directement en prise, elles tournent en sens opposés. Le nombre de dents de chaque roue détermine leur rapport de vitesses.",
+    "leadRefs": [
+      "source-7a77732e7f45e9cd6fcca73b"
+    ],
+    "policy": {
+      "attribution": "Engrenage",
+      "export": false,
+      "quote": false,
+      "read": true,
+      "reference": true,
+      "revoked": false
+    },
+    "published": true,
+    "relations": [],
+    "revision": 1,
+    "sections": [
+      {
+        "heading": "Contact entre les dents",
+        "id": "sec-1",
+        "refs": [
+          "source-7a77732e7f45e9cd6fcca73b"
+        ],
+        "text": "Les dents de la roue motrice entraînent celles de la roue menée. Pendant une même durée, le même nombre de dents défile sur les deux roues."
+      },
+      {
+        "heading": "Vitesse de la roue menée",
+        "id": "sec-2",
+        "refs": [
+          "source-7a77732e7f45e9cd6fcca73b"
+        ],
+        "text": "Le rapport de la vitesse de sortie à celle d’entrée vaut le nombre de dents de la roue motrice divisé par celui de la roue menée. Avec 12 dents motrices et 36 dents menées, trois tours d’entrée donnent un tour de sortie."
+      }
+    ],
+    "slug": "article-eee0d6f05eb14b3dc4c7743d",
+    "sources": [
+      {
+        "edition": "Relevé documentaire du 21 décembre 2026",
+        "id": "source-7a77732e7f45e9cd6fcca73b",
+        "locator": "https://www.open.edu/openlearn/mod/oucontent/view.php?id=3226&section=1.13 — Section 1.13, Gears and gearing",
+        "policy": {
+          "attribution": "Open University · Manufacturing · Relevé documentaire du 21 décembre 2026",
+          "export": false,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "Open University · Manufacturing · Relevé documentaire du 21 décembre 2026",
+        "url": ""
+      }
+    ],
+    "title": "Engrenage",
+    "type": "Transmission mécanique",
+    "variants": {}
+  },
+  "history": [
+    {
+      "at": "2026-12-21T20:30:31+00:00",
+      "id": "article-eee0d6f05eb14b3dc4c7743d",
+      "op": "correct",
+      "revision": 1
+    }
+  ],
+  "versions": []
+}

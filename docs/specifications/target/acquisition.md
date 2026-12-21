@@ -1,12 +1,10 @@
 # Acquisition policy and scale
 
-Under the [catalogue intake decision](../../decisions/README.md), Preserve typed public fact values and immutable overlapping events during delivery. Verify each case with regressions.
-
 ## Repository delivery and question coverage
 
-Under the [catalogue intake decision](../../decisions/README.md), qualify the [offline repository candidate](../current/acquisition.md) through review and application to an isolated fresh and upgraded instance. Recheck the preview baseline at intake and verify reader behavior after an addition, revision, withdrawal and restoration. Resolve delivery of composed articles and reconciliation of divergent editorial origins. Keep private evidence and requests outside Git.
+Under the [catalogue intake decision](../../decisions/README.md), extend the [offline repository candidate](../current/acquisition.md) to support composed articles and reconcile divergent editorial origins. Keep private evidence and requests outside Git.
 
-The [current coverage inventory](../current/acquisition.md#requests-discovery-and-capacity) records the first review of nine literal title matches and JSON. Under the [catalogue intake decision](../../decisions/README.md), follow up the recorded gaps and track three sets of up to eight approved subjects in observation instruments, mechanical engineering and file formats. Preserve stable request keys, citations, technical fields, editorial decisions and links to actual reader results. Reconcile coverage per question without counting a title match as an answer. Verify both installation and upgrade.
+The [current coverage inventory](../current/acquisition.md#requests-discovery-and-capacity) covers the first 34 assessments. Resolve the nine partial answers and one uncovered question before counting them as answered. Check aliases and independent sources before further intake. Reassess coverage with changes to articles or questions.
 
 The [current handling of explicit properties](../current/acquisition.md) covers provisional targets for a single explicit label. Keep implicit or ambiguous requests outside that fallback.
 

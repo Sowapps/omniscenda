@@ -1,0 +1,101 @@
+{
+  "article": {
+    "allowed": true,
+    "facts": [
+      {
+        "id": "measure",
+        "label": "Compression JPEG séquentielle de base par DCT",
+        "reason": "",
+        "refs": [
+          "source-fbf2f6df35e5d0caa5c6be30"
+        ],
+        "status": "documented",
+        "value": "Avec perte"
+      }
+    ],
+    "id": "article-b13664b51f14622a08212faf",
+    "kind": "subject",
+    "lang": "fr",
+    "lead": "Le codage JPEG séquentiel de base compresse avec perte des images fixes en tons continus, qu’elles soient en couleurs ou en niveaux de gris.",
+    "leadRefs": [
+      "source-fbf2f6df35e5d0caa5c6be30",
+      "source-6d72802eee460f76ffcccd23"
+    ],
+    "policy": {
+      "attribution": "JPEG",
+      "export": false,
+      "quote": false,
+      "read": true,
+      "reference": true,
+      "revoked": false
+    },
+    "published": true,
+    "relations": [],
+    "revision": 1,
+    "sections": [
+      {
+        "heading": "Codage et restitution",
+        "id": "sec-1",
+        "refs": [
+          "source-fbf2f6df35e5d0caa5c6be30",
+          "source-6d72802eee460f76ffcccd23"
+        ],
+        "text": "Ce mode emploie, parmi ses opérations, la transformée en cosinus discrète, appelée DCT. Au décodage, la récupération de toutes les informations de départ n’est pas garantie. Cette propriété est décrite ici pour le mode séquentiel de base."
+      },
+      {
+        "heading": "Effet du réenregistrement",
+        "id": "sec-2",
+        "refs": [
+          "source-fbf2f6df35e5d0caa5c6be30",
+          "source-6d72802eee460f76ffcccd23"
+        ],
+        "text": "Après modification d’une photographie, l’enregistrer de nouveau avec une compression JPEG avec perte peut dégrader davantage les données de l’image. Ce risque vient du nouveau codage lors de l’enregistrement."
+      }
+    ],
+    "slug": "article-b13664b51f14622a08212faf",
+    "sources": [
+      {
+        "edition": "Relevé documentaire du 21 décembre 2026",
+        "id": "source-fbf2f6df35e5d0caa5c6be30",
+        "locator": "https://international.loc.gov/preservation/digital/formats/fdd/fdd000149.shtml — FDD 000149, Identification and description",
+        "policy": {
+          "attribution": "Library of Congress · JPEG DCT Compression Encoding, Baseline · Relevé documentaire du 21 décembre 2026",
+          "export": false,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "Library of Congress · JPEG DCT Compression Encoding, Baseline · Relevé documentaire du 21 décembre 2026",
+        "url": ""
+      },
+      {
+        "edition": "Relevé documentaire du 21 décembre 2026",
+        "id": "source-6d72802eee460f76ffcccd23",
+        "locator": "https://blogs.loc.gov/thesignal/2013/06/what-people-are-asking-about-personal-digital-archiving/?loclr=blogsig%2F — Personal Digital Archiving, part 1, JPEG compression",
+        "policy": {
+          "attribution": "Library of Congress · The Signal · Relevé documentaire du 21 décembre 2026",
+          "export": false,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "Library of Congress · The Signal · Relevé documentaire du 21 décembre 2026",
+        "url": ""
+      }
+    ],
+    "title": "JPEG",
+    "type": "Codage d’image",
+    "variants": {}
+  },
+  "history": [
+    {
+      "at": "2026-12-21T20:37:46+00:00",
+      "id": "article-b13664b51f14622a08212faf",
+      "op": "correct",
+      "revision": 1
+    }
+  ],
+  "versions": []
+}

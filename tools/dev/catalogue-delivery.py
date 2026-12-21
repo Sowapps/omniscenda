@@ -4,6 +4,7 @@ import argparse
 from datetime import datetime
 import hashlib
 import json
+import math
 import os
 from pathlib import Path
 import re
@@ -84,6 +85,12 @@ def public_policy(row):
             and all(type(row[key]) is bool for key in ("reference", "quote", "export")))
 
 
+def public_fact_value(value, status):
+    if status == "unknown":
+        return value is None
+    return type(value) in (str, bool, int) or type(value) is float and math.isfinite(value)
+
+
 def public_article(article, identity):
     require(isinstance(article, dict) and article.keys() <= ARTICLE_FIELDS
             and ARTICLE_FIELDS - {"leadRefs", "variants"} <= article.keys(),
@@ -97,11 +104,14 @@ def public_article(article, identity):
     source_ids = set()
     for field, fields in ARRAY_FIELDS.items():
         required = fields - {"id"} if field == "sections" else fields
+        non_text = {"refs", "policy"} | ({"value"} if field == "facts" else set())
         require(isinstance(article[field], list), "Invalid public article list.")
         for item in article[field]:
             require(isinstance(item, dict) and required <= item.keys() <= fields
-                    and all(isinstance(item[key], str) for key in item.keys() - {"policy", "refs"}),
+                    and all(isinstance(item[key], str) for key in item.keys() - non_text),
                     "Unsupported public article item.")
+            if field == "facts":
+                require(public_fact_value(item["value"], item["status"]), "Invalid public fact value.")
             if field == "sources":
                 require(public_policy(item["policy"]) and item["id"] and item["id"] not in source_ids,
                         "Invalid or duplicate public source.")
@@ -143,7 +153,7 @@ def entry_revisions(entry, identity):
             require(datetime.fromisoformat(event["at"]).utcoffset() is not None, "Undated public history.")
         except ValueError:
             raise Conflict("Invalid public history date.") from None
-        rows[revision] = article
+        rows[revision] = article, event
         previous = revision
     return rows
 
@@ -228,15 +238,20 @@ def plan(snapshot, scope, files, identities):
                          "versions": snapshot["catalogVersions"][identity],
                          "history": events.get(identity, [])}
                 new_versions = entry_revisions(entry, identity)
-                after = before if entry == old_entry else encode(entry)
+                # JSON distinguishes booleans from numbers, which Python equality equates.
+                after = encode(entry)
+                if old_entry and after == encode(old_entry):
+                    after = before
                 operation = "revise" if old_entry else "restore" if action == "restore" else "add"
                 if old_entry and after != before:
                     require(action == "upsert", "Restoration would replace an existing identity.")
                     old_versions = entry_revisions(old_entry, identity)
                     require(max(new_versions) > max(old_versions), "Stale or divergent revision.")
-                    require(all(old_versions[rev] == new_versions[rev]
-                                for rev in old_versions.keys() & new_versions.keys()),
-                            "Divergent historical revision.")
+                    for revision in old_versions.keys() & new_versions.keys():
+                        old_article, old_event = old_versions[revision]
+                        new_article, new_event = new_versions[revision]
+                        require(encode(old_article) == encode(new_article), "Divergent historical revision.")
+                        require(old_event == new_event, "Divergent historical event.")
                 require(old_name is not None or name not in files, "Repository filename collision.")
             if before == after:
                 operation = "unchanged"

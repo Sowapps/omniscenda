@@ -1,0 +1,101 @@
+{
+  "article": {
+    "allowed": true,
+    "facts": [
+      {
+        "id": "measure",
+        "label": "Déplacement de la cabine dans la gaine",
+        "reason": "",
+        "refs": [
+          "source-55c991b54a77989f8efebf03"
+        ],
+        "status": "documented",
+        "value": "Vertical"
+      }
+    ],
+    "id": "article-c3945c56e5be4461f4e4f913",
+    "kind": "subject",
+    "lang": "fr",
+    "lead": "Un ascenseur déplace une cabine verticalement dans une gaine. Deux familles courantes assurent ce mouvement selon des principes différents. L’ascenseur à traction entraîne une suspension au moyen d’une poulie motrice, tandis que l’ascenseur hydraulique fait agir un vérin sur la cabine.",
+    "leadRefs": [
+      "source-55c991b54a77989f8efebf03",
+      "source-c39d31fa0036dda5c821d66d"
+    ],
+    "policy": {
+      "attribution": "Ascenseur",
+      "export": false,
+      "quote": false,
+      "read": true,
+      "reference": true,
+      "revoked": false
+    },
+    "published": true,
+    "relations": [],
+    "revision": 1,
+    "sections": [
+      {
+        "heading": "Entraînement par traction",
+        "id": "sec-1",
+        "refs": [
+          "source-55c991b54a77989f8efebf03",
+          "source-c39d31fa0036dda5c821d66d"
+        ],
+        "text": "Des câbles ou des courroies passant sur la poulie motrice suspendent la cabine et le contrepoids. Ils se déplacent en sens opposés, et le contrepoids réduit l’énergie à fournir."
+      },
+      {
+        "heading": "Entraînement hydraulique",
+        "id": "sec-2",
+        "refs": [
+          "source-55c991b54a77989f8efebf03",
+          "source-c39d31fa0036dda5c821d66d"
+        ],
+        "text": "Une pompe à moteur électrique envoie le fluide vers un vérin par un système de vannes. Le vérin agit sur la cabine directement ou indirectement."
+      }
+    ],
+    "slug": "article-c3945c56e5be4461f4e4f913",
+    "sources": [
+      {
+        "edition": "Relevé documentaire du 21 décembre 2026",
+        "id": "source-55c991b54a77989f8efebf03",
+        "locator": "https://www.otis.com/en/uk/w/the-basic-workings-of-a-lift — Traction lifts, hoistway and drive",
+        "policy": {
+          "attribution": "Otis · The Basic Workings of a Lift · Relevé documentaire du 21 décembre 2026",
+          "export": false,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "Otis · The Basic Workings of a Lift · Relevé documentaire du 21 décembre 2026",
+        "url": ""
+      },
+      {
+        "edition": "Relevé documentaire du 21 décembre 2026",
+        "id": "source-c39d31fa0036dda5c821d66d",
+        "locator": "https://www.gmveurolift.es/en/funcionamiento-de-un-ascensor-hidraulico/ — Definition and motor-pump assembly",
+        "policy": {
+          "attribution": "GMV · How a hydraulic elevator works · Relevé documentaire du 21 décembre 2026",
+          "export": false,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "GMV · How a hydraulic elevator works · Relevé documentaire du 21 décembre 2026",
+        "url": ""
+      }
+    ],
+    "title": "Ascenseur",
+    "type": "Appareil de levage",
+    "variants": {}
+  },
+  "history": [
+    {
+      "at": "2026-12-21T20:29:24+00:00",
+      "id": "article-c3945c56e5be4461f4e4f913",
+      "op": "correct",
+      "revision": 1
+    }
+  ],
+  "versions": []
+}

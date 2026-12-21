@@ -46,6 +46,12 @@ def snapshot(*entries, hidden=()):
         localArticleIds=[*catalog, *hidden], legacyOverlays={}, reservedPaths={})
 
 
+def fact(value, status="documented"):
+    return dict(id="sample", label="Sample", value=value, status=status,
+                reason="Unknown in this edition." if status == "unknown" else "",
+                refs=["source-1"])
+
+
 class DeliveryTests(unittest.TestCase):
     def setUp(self):
         temp = TemporaryDirectory()
@@ -128,6 +134,80 @@ class DeliveryTests(unittest.TestCase):
         self.install(files)
         self.success(snapshot(new), scope, "unchanged", output=True)
         self.conflict(snapshot(self.old), scope, "Stale or divergent revision")
+
+    def test_typed_facts_survive_candidate_and_replay(self):
+        new = entry(THIRD, 2)
+        previous = entry(THIRD)
+        previous["article"]["facts"] = [fact(None, "unknown")]
+        new["versions"] = [previous["article"]]
+        new["history"] = previous["history"] + new["history"]
+        values = ["1.25", 0, 1.25, False, True]
+        new["article"]["facts"] = [dict(fact(value), id=f"sample-{index}")
+                                   for index, value in enumerate(values)]
+        scope = {THIRD: dict(action="upsert", expected=None)}
+        self.success(snapshot(new), scope, "add", output=True)
+        files = self.unpack()
+        delivered = json.loads(files[f"{THIRD}.json"])
+        self.assertEqual(delivered, new)
+        actual = [row["value"] for row in delivered["article"]["facts"]]
+        self.assertEqual(list(map(type, actual)), list(map(type, values)))
+        self.install(files)
+        self.success(snapshot(new), scope, "unchanged", output=True)
+
+    def test_fact_values_fail_closed(self):
+        scope = {THIRD: dict(action="upsert", expected=None)}
+        for item, message in (
+            (fact(None), "Invalid public fact value"),
+            (fact(False, "unknown"), "Invalid public fact value"),
+            (fact({"private": "marker"}), "Invalid public fact value"),
+            (fact(["private-marker"]), "Invalid public fact value"),
+            (fact(float("nan")), "Invalid public fact value"),
+            (fact(float("inf")), "Invalid public fact value"),
+            (fact(float("-inf")), "Invalid public fact value"),
+            (dict(fact(False), evidence=["private-marker"]), "Unsupported public article item"),
+            (dict(fact(False), reason={"private": "marker"}), "Unsupported public article item"),
+        ):
+            with self.subTest(item=item):
+                new = entry(THIRD)
+                new["article"]["facts"] = [item]
+                self.conflict(snapshot(new), scope, message)
+                self.assertFalse(self.output.exists())
+
+    def test_boolean_and_number_are_different_revision_values(self):
+        self.old["article"]["facts"] = [fact(False)]
+        self.files["old-name.json"] = encode(self.old)
+        self.install(self.files)
+        scope = {FIRST: dict(action="upsert", expected=sha(self.files["old-name.json"]))}
+        changed = deepcopy(self.old)
+        changed["article"]["facts"][0]["value"] = 0
+        self.conflict(snapshot(changed), scope, "Stale or divergent revision")
+        new = entry(FIRST, 2)
+        new["versions"] = [changed["article"]]
+        new["history"] = self.old["history"] + new["history"]
+        self.conflict(snapshot(new), scope, "Divergent historical revision")
+        self.assertFalse(self.output.exists())
+
+    def test_overlapping_history_events_are_immutable(self):
+        head = entry(FIRST, 2)
+        head["versions"] = [self.old["article"]]
+        head["history"] = self.old["history"] + head["history"]
+        self.files["old-name.json"] = encode(head)
+        self.install(self.files)
+        scope = {FIRST: dict(action="upsert", expected=sha(self.files["old-name.json"]))}
+        new = entry(FIRST, 3)
+        new["versions"] = [*head["versions"], head["article"]]
+        new["history"] = head["history"] + new["history"]
+        for index in (0, 1):
+            for field, value in (("at", "2026-01-02T00:00:00+00:00"), ("op", "publish")):
+                with self.subTest(revision=index + 1, field=field):
+                    changed = deepcopy(new)
+                    changed["history"][index][field] = value
+                    self.conflict(snapshot(changed), scope, "Divergent historical event")
+                    self.assertFalse(self.output.exists())
+        new["versions"].pop(0)
+        new["history"].pop(0)
+        self.success(snapshot(new), scope, "revise", output=True)
+        self.assertEqual(json.loads(self.unpack()["old-name.json"]), new)
 
     def test_withdrawal_and_restoration(self):
         scope = {FIRST: dict(action="withdraw", expected=sha(self.files["old-name.json"]))}
