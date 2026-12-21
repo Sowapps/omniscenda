@@ -21,3 +21,5 @@ The optional provider requires separate qualification. Operational scale, provid
 Verify the installed supervisor and a bounded independent assignment on the intended development host. Then qualify the acquisition chain from a missing answer to a sourced, reusable revision and a later correction. Confirm the budget, rights and provider separately before any live run. Track proposed work in the [target specification](../specifications/target/README.md).
 
 For handoff, record the branch, reviewed revision, actual checks, open defects, active jobs and next authorized action. A new supervisor should need only this checkout and access arranged separately by the operator.
+
+See the [founder catalogue](requirements.md) and its evidence boundaries.

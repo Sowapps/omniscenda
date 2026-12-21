@@ -8,3 +8,5 @@ The article is the primary reading surface. Keep search, language, theme, reques
 - Lead with a useful description. Compose subject-specific sections, related pages, lists, figures and dates as appropriate. Expose facts, sources, uncertainty and revisions without forcing the reader into the administration interface.
 
 Review both languages, both themes, keyboard focus, a direct link reopened in a new tab, an empty state and a long title. At desktop and mobile widths, inspect whether the labels explain the choice. Counting links alone cannot verify disambiguation.
+
+Use the [storage review](storage.md) for corpus structure, evidence, dependencies and the reversible trial.

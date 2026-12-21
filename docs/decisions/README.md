@@ -25,3 +25,5 @@ Record the date, question, initiator, decision owner, reason, alternatives, scop
 | 2026-12-22 | Contract recovery decision. The operator requires faithful recovery of requirements, decisions, design studies and the current and target specifications, with an independent comparison against later changes. | Preserve source authority and applicable decisions. Rehearse storage on a copy. Keep the operating catalogue unchanged and record contradictions, missing evidence and next decisions. |
 
 The initial records summarize older evidence by date. They do not reconstruct exact approval times or claim that all historic proposals were accepted.
+
+Consult the [original decision scope and chronology](recovered.md) before acting on an earlier decision.
