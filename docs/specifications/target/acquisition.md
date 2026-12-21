@@ -1,5 +1,21 @@
 # Acquisition policy and scale
 
+## Initial reference corpus
+
+Under the [21 December initial corpus decision](../../decisions/README.md), build real, reusable articles in the ordinary catalogue across the eight subject groups in the [comparison guide](../../../app/manual/wiki.md). Keep demonstration records isolated. Identify the initial programme and preserve each need's origin through assessment, research, decision and correction. Exercise the available intake channels with a primary route and complementary cases selected for their usefulness. Choose the primary route on evidence from a pilot. Equal shares are unnecessary.
+
+Verify that overlapping needs can share research without losing their distinct origins or exposing private receipts. Retry an import without duplicate work. A request, an import or a discovery alone cannot approve a fact. Count only complete articles for the agreed scope with checked identities, cited measurements, applicable dates, permitted uses, an applied editorial decision and verified reader results. Record rejected, disputed and missing evidence separately.
+
+Complete live cross-channel qualification beyond the [tested handoffs](../current/acquisition.md). Exercise each remaining transition under the intended identities, including import registration, evidence authentication and independent decisions. Check origin, current grants, revision, reason and receipt after an interruption. Preserve the existing item and keep changes attributable to the acting principal.
+
+Extend authorized discovery beyond the first page of each work list. Link results and imports to programmes without exposing private request contents. Check recovery for incomplete or ambiguous claims through every available interface.
+
+Qualify the [local monitoring tools](../../../tools/dev/corpus.md) on real provider jobs and reviews. Verify costs, quota before, during and after work, context utilization and compaction observations where available. Cover the full decision chain and reconcile external reservations after interruption. Check attribution when attempts serve several articles. Demonstrate that resumption after a compaction causes no repeat charge or lost decision.
+
+Before any authorized production transfer, rehearse preservation of approved revisions, stable identities, links, citations, decisions and rights on an isolated destination. Verify that private requests remain private and the comparison results survive the transfer. Provider, budget, publication and production access require their own decisions.
+
+Retain structured fields and exact evidence scope across an import, result and draft. Extend duplicate and conflict handling beyond a single registered stage as part of the archival work below.
+
 ## From need to coverage
 
 Store normalized interpretations separately from the original wording and revision history. Reconcile repeated or partially satisfied requests as coverage evolves. Keep unresolved parts independent across clarification, namesakes and changes of evidence.

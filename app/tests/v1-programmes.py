@@ -234,6 +234,33 @@ class Programmes(unittest.TestCase):
         self.assertEqual(receipt["job"]["status"], "completed")
         self.reject(409, self.call, "A10", report, actor=WORKER)
 
+    def test_conflicting_registered_rows_are_quarantined_across_pages(self):
+        item = {"ref": "same", "edition": "edition-1", "statement": "Recorded value"}
+        entries = [item, dict(item, statement="Competing value"), dict(item, scope="other"),
+                   dict(reversed(list(item.items())))]
+        self.write("importPackage", "conflicts", {"status": "registered", "entries": entries,
+                   "digest": digest(entries), "source": "source-general", "rights": "source-general"})
+        data = {"packageId": "conflicts", "packageRevision": 1, "digest": digest(entries),
+                "rights": "source-general", "source": "source-general", "pageSize": 2,
+                "mapping": {"key": "ref", "text": "statement", "edition": "edition"}}
+        first = self.call("A14", data)["job"]
+        self.assertEqual(first["result"], {"staged": 1, "quarantined": 1})
+        self.reject(409, self.call, "A14", dict(data, offset=1))
+        self.reject(409, self.call, "A14", dict(data, pageSize=3))
+        final = self.call("A14", dict(data, offset=2))["job"]
+        self.assertEqual(final["result"], {"staged": 1, "quarantined": 2, "duplicate": 1})
+        self.assertTrue(self.call("A14", data)["replayed"])
+        self.reject(409, self.call, "A14", dict(data, offset=4))
+        self.assertTrue(self.call("A14", dict(data, offset=2))["replayed"])
+        rows = self.call("A15", {"id": final["id"]})["items"]
+        self.assertEqual([r["status"] for r in rows], ["staged", "quarantined", "quarantined", "duplicate"])
+        self.assertEqual(rows[0]["resultId"], rows[-1]["resultId"])
+        for conflict in rows[1:3]:
+            self.assertIn("Conflicting content", conflict["reason"])
+            self.assertNotIn("resultId", conflict)
+        self.assertEqual(self.call("A11", {"id": rows[0]["resultId"]})["result"]["claims"][0]["text"],
+                         item["statement"])
+
     def test_import_paging_digest_quarantine_and_deduplication(self):
         sample = {"ref": "sample", "edition": "edition-1", "statement": "A bounded finding"}
         entries = [sample, None, sample]

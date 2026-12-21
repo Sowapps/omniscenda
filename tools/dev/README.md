@@ -2,6 +2,8 @@
 
 Run from the checkout root on Linux with Python 3.12+, PHP CLI 8.4.1+, Composer 2 and Git. The web application and its command-line workers run from app/ without this directory. Keep tests outside a mounted service checkout.
 
+See [corpus supervision](corpus.md) for cross-channel inspection and local usage observations.
+
 ## Choose a check
 
 | Command | Scope and access |

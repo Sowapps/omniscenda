@@ -792,13 +792,21 @@ def stage_item(ctx, job, entry, offset, source, rights, mapping):
     seen_key = saved_key("import-key", job["id"], key)
     previous = ctx.get("importKey", seen_key, optional=True)
     if previous:
+        # A stable key alone does not establish that the registered content is identical.
+        # Older stages have no row digest. Hold the repeat for inspection in that case.
+        if previous.get("entryDigest") != digest(entry):
+            reason = ("Conflicting content for an existing import key." if "entryDigest" in previous
+                      else "Cannot confirm a repeat without the original row digest.")
+            return ctx.save("importItem", item_key, {"stageId": job["id"], "offset": offset,
+                "status": "quarantined", "itemKey": key, "reason": reason})
         return ctx.save("importItem", item_key, {"stageId": job["id"], "offset": offset,
             "status": "duplicate", "itemKey": key, "resultId": previous["resultId"]})
     claim = {"id": key, "text": text, "evidence": [source["id"]]}
     payload = result_payload(ctx, {"edition": edition, "accessBasis": rights, "claims": [claim], "gaps": []})
     result_id = saved_key("import-result", job["id"], key)
     reviewed(ctx, "result", result_id, dict(payload, origin="import", importId=job["id"], itemKey=key))
-    ctx.save("importKey", seen_key, {"stageId": job["id"], "itemKey": key, "resultId": result_id})
+    ctx.save("importKey", seen_key, {"stageId": job["id"], "itemKey": key, "resultId": result_id,
+                                     "entryDigest": digest(entry)})
     return ctx.save("importItem", item_key, {
         "stageId": job["id"], "offset": offset, "status": "staged", "itemKey": key, "resultId": result_id})
 
@@ -812,11 +820,14 @@ def stage_import(ctx, data):
     offset = number(data, "offset") if "offset" in data else 0
     size = number(data, "pageSize", minimum=1) if "pageSize" in data else 25
     require(size <= 100, "Page size exceeds limit.")
+    page_id = saved_key("import-page", key, offset)
     if previous:
         operator(ctx, previous)
         require(previous["binding"] == binding, "Import mapping or authority already bound.", 409)
         next_offset = previous["checkpoint"]["nextOffset"]
         if offset < next_offset or (offset == next_offset and previous["status"] == "completed"):
+            receipt = ctx.get("importPage", page_id, optional=True)
+            require(receipt and receipt["pageSize"] == size, "Import page differs or is unverified.", 409)
             return {"job": previous, "replayed": True}
         require(previous["status"] == "queued", "Import is stopped or unavailable.", 409)
     else:
@@ -834,6 +845,7 @@ def stage_import(ctx, data):
     for index in range(offset, stop):
         item = stage_item(ctx, previous, entries[index], index, source, rights, mapping)
         counts[item["status"]] = counts.get(item["status"], 0) + 1
+    ctx.save("importPage", page_id, {"stageId": key, "offset": offset, "pageSize": size, "stop": stop})
     status = "completed" if stop == len(entries) else "queued"
     attempts = [dict(previous["attempts"][-1], status=status)]
     stage = replacement(ctx, "job", previous, status=status, attempts=attempts, result=counts,

@@ -13,6 +13,22 @@
 
 When a research question forms one unit, set `context.atomicQuestion` to true to preserve conjunctions inside it. Explicit semicolon and sentence boundaries still separate questions. By default, coordinated properties such as date and place of birth are checked separately.
 
+The resolver recognizes length, elevation and maximum depth in French and
+English. For example, ask « Quelle est la longueur totale du fleuve Orme ? »
+or “What is the maximum depth of Lac d’Azur at full capacity?” The second
+question requires a fact whose label includes the same condition. The
+condition stays in the private gap query and a digest distinguishes its
+shared target from the unqualified target.
+
+A measurement answer requires a documented fact about the subject, a single
+number, a supported unit and usable citations. Supply the unit in the value
+or in the label, for example `730 m` or `Elevation (m)`. Supported units
+are metres, kilometres, feet and miles. Put the condition in the fact label.
+Measurements with a free-text reason, estimates, disputes, conflicts, prose
+mentions and indirect evidence can leave a gap. The source article retains
+its facts and citations for review. Use A23 **Check coverage** to reassess an
+older receipt under these rules while keeping earlier assessments in history.
+
 The personal list shows the recorded request state. For requests recorded as
 answered or partially answered, open the receipt to verify current availability.
 The receipt and review queue show which answer parts are still available and
@@ -35,6 +51,12 @@ must identify that subject and link the gap to a stable identity before
 research can start. Ambiguous identities and unrecognized properties can be
 qualified explicitly. Use shareable terminology when entering a target.
 Submitting a request or ranking a target grants no authority to run research.
+
+A receipt hides an answer if the exact content or its references are no
+longer visible. Withdrawing a linked subject can hide a section even if
+the parent revision is unchanged. Reopening the receipt after restoration
+shows the answer again when it matches the authorized projection. An
+unrelated field with the same label cannot replace a section or relation.
 
 ## Resolving namesakes
 

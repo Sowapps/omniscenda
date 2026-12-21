@@ -283,9 +283,6 @@ class Runner:
             return dict(reply, binding=binding)
         seconds = min(self.seconds, int(valid_until - self.now()) - SHUTDOWN_SECONDS)
         require(seconds > 0, "Insufficient time before the attempt or grant expires.", 409)
-        invoke = self.invoke
-        if invoke is None:
-            from model_adapter import invoke
         references = [{key: value for key, value in source.items() if key != "grantId"}
                       for source in projected]
         prompt = canonical({"instructions": self.instructions, "binding": binding,
@@ -295,11 +292,20 @@ class Runner:
                                     "Cite only the supplied evidence IDs."})
         schema = answer_schema(binding, [ref["evidenceId"] for ref in self.sources])
         usage = {}
+        invoke = self.invoke
+        options = {"usage": usage}
+        if invoke is None:
+            from model_adapter import invoke
+            options["telemetry"] = self.provider_telemetry
         with self.provider_heartbeat():
             self.actual = None
             try:
-                answer = invoke(prompt, schema, self.model, self.effort, seconds, usage=usage)
+                answer = invoke(prompt, schema, self.model, self.effort, seconds, **options)
             finally:
+                if self.provider_telemetry:
+                    for key in ("input_tokens", "output_tokens", "cached_input_tokens", "total_tokens"):
+                        count = usage.get(key)
+                        self.provider_telemetry[key] = count if type(count) is int and 0 <= count <= MAX_INT else None
                 if type(usage.get("requests")) is int and usage["requests"] == 1:
                     actual = 1 if self.unit == "requests" else usage.get("total_tokens")
                     if type(actual) is int and 0 <= actual <= MAX_INT:
@@ -355,6 +361,7 @@ class Runner:
     def run(self, mode, fixture=None):
         """Return a redacted observation without retrying any operation."""
         require(mode in MODES and (mode == "fixture") == (fixture is not None), "Invalid runner mode.")
+        self.provider_telemetry = {}
         try:
             self.mandate()
             if mode == "dry-run":
@@ -394,6 +401,8 @@ class Runner:
                         "Operational report was not accepted.", 409)
             except (KeyboardInterrupt, Exception):
                 outcome = dict(outcome, status="reconcile", report="unconfirmed")
+        if self.provider_telemetry:
+            outcome["providerTelemetry"] = self.provider_telemetry
         return outcome
 
 

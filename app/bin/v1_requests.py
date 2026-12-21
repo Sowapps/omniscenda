@@ -5,7 +5,7 @@ from contextlib import contextmanager
 from v1_catalogue import catalogue
 from v1_core import Problem, canonical, digest, field, identifier, new_id, require
 from requests_store import RequestStore, Conflict, NotFound
-from requests_resolve import resolve, valid_subject_choices
+from requests_resolve import current_answers, resolve, valid_subject_choices
 from requests_priority import default_policy, prioritize
 
 
@@ -36,6 +36,7 @@ def articles(ctx, locale):
 
 def access(pages):
     available = {item["id"]: item for item in pages}
+    visible = current_answers(pages)
 
     def check(actor, answer):
         # Legacy receipts with only a textual reference cannot prove current access.
@@ -50,7 +51,7 @@ def access(pages):
                 return "withdrawn"
             if "sourceId" in ref and not any(s["id"] == ref["sourceId"] for s in current.get("sources", [])):
                 return "withdrawn"
-        return True
+        return True if visible(answer) else "withdrawn"
     return check
 
 
@@ -64,6 +65,8 @@ def automatic_target(domain, body, gap, verification, *, provisional_identity=No
     qualifiers = {}
     if context:
         qualifiers["context"] = digest(context)
+    if gap.get("measurementScope"):
+        qualifiers["measurementScope"] = digest(gap["measurementScope"])
     if verification:
         qualifiers["verification"] = "independent_evidence"
     use = body.get("intendedUse")
