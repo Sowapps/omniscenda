@@ -14,6 +14,7 @@ final class Visitor
         '/reader/find.js' => 'find.js', '/reader/messages.js' => 'messages.js',
         '/reader/visitor.css' => 'visitor.css', '/reader/timeline.js' => 'timeline.js',
         '/reader/discography.js' => 'discography.js',
+        '/reader/layers.svg' => 'layers.svg', '/reader/waves.svg' => 'waves.svg',
         '/reader/wiki.js' => 'wiki.js', '/reader/wiki.css' => 'wiki.css',
     ];
 
@@ -48,7 +49,7 @@ final class Visitor
         if (isset(self::ASSETS[$path])) {
             $asset = self::ASSETS[$path];
             $type = match (pathinfo($asset, PATHINFO_EXTENSION)) {
-                'js'=>'text/javascript', 'css'=>'text/css', 'html'=>'text/html',
+                'js'=>'text/javascript', 'css'=>'text/css', 'html'=>'text/html', 'svg'=>'image/svg+xml',
             };
             $bytes = file_get_contents(dirname(__DIR__, 2) . '/public/visitor/' . $asset);
             if ($bytes === false) {

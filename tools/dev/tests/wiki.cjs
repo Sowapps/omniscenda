@@ -59,6 +59,76 @@ async function main() {
             }
         }
         console.log('PASS project search, direct links, article and record at desktop and mobile widths');
+
+        const accountRequests = [];
+        page.on('request', request => {
+            if (new URL(request.url()).pathname.endsWith('/v1/me')) accountRequests.push(request.url());
+        });
+        const checkLink = (container, href) =>
+            container.locator(`a[href="${href}"], a[href="${origin}${href}"]`).waitFor();
+        const checkWidth = async () =>
+            assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth),
+                `Horizontal overflow at ${page.viewportSize().width}px on ${page.url()}`);
+
+        for (const [lang, memberName] of [['fr', 'Espace membre'], ['en', 'Member area']]) {
+            for (const width of [320, 390, 1440]) {
+                await page.setViewportSize({ width, height: 900 });
+                const wikiPath = `/${lang}/wiki/`;
+                accountRequests.length = 0;
+                assert.equal((await page.goto(origin + wikiPath)).status(), 200);
+                assert.equal(page.url(), origin + wikiPath);
+                for (const selector of ['.brand', 'h1']) {
+                    const title = page.locator(selector);
+                    await title.waitFor();
+                    assert.equal((await title.innerText()).trim(), 'OmniScenda', selector);
+                }
+                assert(await page.locator('link[rel~="icon"][href="/omniscenda.svg"]').count());
+                const project = page.locator('.project-links');
+                for (const href of [wikiPath + 'omniscenda', wikiPath + 'omniscenda/technical',
+                    `/${lang}/history/omniscenda`]) {
+                    await checkLink(project, href);
+                }
+                await checkWidth();
+                assert.deepEqual(accountRequests, [], 'Wiki home requested /v1/me');
+
+                const member = page.locator('.member');
+                const summary = member.locator('summary');
+                assert.equal(await summary.getAttribute('aria-label'), memberName);
+                await summary.focus();
+                await page.keyboard.press('Enter');
+                for (const section of ['requests', 'inbox', 'contribute']) {
+                    await checkLink(member, `/${section}/?lang=${lang}`);
+                }
+                await checkWidth();
+                await page.keyboard.press('Tab');
+                assert.equal(await member.locator('a:focus').count(), 1);
+                await page.keyboard.press('Escape');
+                await member.locator('a').first().waitFor({ state: 'hidden' });
+                assert(await summary.evaluate(element => element === document.activeElement));
+                const preferences = page.locator('.preferences');
+                const alternate = preferences.locator('[data-wiki-alternate]');
+                await preferences.locator('summary').focus();
+                await page.keyboard.press('Enter');
+                await alternate.waitFor();
+                await checkWidth();
+                await page.keyboard.press('Escape');
+                assert(await preferences.locator('summary').evaluate(e => e === document.activeElement));
+                const theme = page.getByRole('switch').and(page.locator('[data-wiki-theme]'));
+                for (const checked of [false, true]) {
+                    if ((await theme.isChecked()) !== checked) {
+                        await theme.focus();
+                        await page.keyboard.press('Space');
+                    }
+                    assert.equal(await theme.isChecked(), checked);
+                    assert.equal((await page.reload()).status(), 200);
+                    assert.equal(await page.evaluate(() => getComputedStyle(document.documentElement).colorScheme),
+                        checked ? 'light' : 'dark');
+                    assert.equal(await theme.isChecked(), checked, 'Theme after reload');
+                    await checkWidth();
+                }
+            }
+        }
+        console.log('PASS bilingual wiki home, keyboard menus and persistent themes at 320, 390 and 1440px');
     } finally {
         await browser.close();
     }

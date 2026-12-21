@@ -2,6 +2,8 @@
 
 Read `GET /openapi.json` on the running application or run `php bin/console api:describe` from `app/` for the local contract. Each HTTP action identifies the catalogue entry with `x-operation` and the transport contract with `x-contract-version`. The console command list is available through `php bin/console list`.
 
+The application icon at `/omniscenda.svg` accepts GET and HEAD without a session, including in restricted mode. Its media type is `image/svg+xml`.
+
 The operation is selected by HTTP method and path, or by console command. Local development uses loopback HTTP. The hosted entry requires HTTPS at the configured origin. Both check Host and any supplied Origin. Protected operations use a bearer credential or personal session cookie. Anonymous reading depends on `OS_READER_MODE`. A console caller supplies its credential through `--key-file`, pointing to an owner-only file. Local maintenance and offline export verification use the console under the application user's OS permissions. Obtain and revoke application credentials through the account operations described in [Accounts](accounts.md).
 
 ## Requests and responses

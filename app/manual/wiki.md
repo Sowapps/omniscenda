@@ -1,9 +1,15 @@
 # Wiki visitor guide
 
-Open `/en/wiki/` for English or `/fr/wiki/` for French. The home page offers
-a search field and up to three examples from the current readable edition.
-Use a title or a keyword. An empty search returns the home page. To ask for
-missing knowledge, follow **Knowledge requests** in the header.
+Open `/en/wiki/` for English or `/fr/wiki/` for French. The **OmniScenda**
+wordmark returns to search. Enter a subject or keyword, or submit an empty
+search to return home. The page highlights up to three articles available
+in your edition. When the project is visible, the illustrated introduction
+links directly to its article, technical record and history.
+
+The profile icon opens **Member area**. Select **Knowledge requests**,
+**Contributions** or **Notifications**. The personal view checks your
+session and asks you to sign in if necessary. The icon is always visible.
+**Make a request** on the home page opens the same private requests view.
 
 ## Read and navigate
 
@@ -24,7 +30,7 @@ missing knowledge, follow **Knowledge requests** in the header.
 
 ## Change language or theme
 
-Open **Preferences** to see the current interface language and theme. Choose
+Open the language code in the header to see the available languages. Choose
 the other language to stay on the corresponding article and view, with the
 same submitted query. With JavaScript enabled, the active fragment is carried
 to the new address. An anchor only scrolls to content present in that edition.
@@ -33,12 +39,12 @@ may use its available source language, indicated alongside the text.
 A regional link such as `?lang=fr-ca` keeps the selected article text
 when opening the composed and technical views.
 
-The default theme is **Dark**. Choose **Light** or **Dark** to apply it
-immediately. The selection is saved in this browser when storage is available.
-When saving is denied, the panel indicates that the change applies to the
-current page. On the keyboard, open the panel with Enter or Space, move
-between controls with Tab, and use arrow keys to change the theme. With
-JavaScript enabled, Escape closes the panel and returns focus to its summary.
+The default theme is dark. Toggle **Light theme** with the sun or moon
+control. Use Tab to reach it and Space to switch. With JavaScript enabled,
+the setting is saved in this browser when storage is available. If saving
+fails, a notice explains that the change applies to the current page.
+Press Enter or Space to open a header menu. With JavaScript enabled, Escape
+closes the menu and returns focus to its summary.
 
 ## Verify a local integration
 
@@ -51,5 +57,5 @@ and follow its link. Check a shared title, a search passage, a technical
 record, and a subarticle that is included in more than one place. Change the
 language while viewing a technical record with a query and a section fragment.
 Open Preferences with the keyboard on a narrow phone viewport and on a wide
-screen. Reload after selecting Light. Follow the knowledge requests link and
+screen. Reload after selecting Light. Follow the requests link in the member menu and
 verify the destination independently of the wiki.
