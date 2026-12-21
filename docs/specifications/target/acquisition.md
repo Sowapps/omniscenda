@@ -2,6 +2,8 @@
 
 ## Initial reference corpus
 
+During qualification of the [21 December initial corpus decision](../../decisions/README.md), require the eligibility check and submission to agree on incomplete discovery answers. Exercise an adopted partial questionnaire, resume the same proposal, complete it and submit it once. Recheck active reviewer authority at decision and application time without invalidating previously applied decisions.
+
 Verify a named worker service under the automated programme author. The service must stay within its execution duties and lose access when the author is suspended or expires. Check that the ordinary author cannot issue grants, report capacity or perform independent review. Limit delegated registration of imports to explicit domain authority and preserve ownership across retries.
 
 Under the [21 December initial corpus decision](../../decisions/README.md), build real, reusable articles in the ordinary catalogue across the eight subject groups in the [comparison guide](../../../app/manual/wiki.md). Keep demonstration records isolated. Identify the initial programme and preserve each need's origin through assessment, research, decision and correction. Exercise the available intake channels with a primary route and complementary cases selected for their usefulness. Choose the primary route on evidence from a pilot. Equal shares are unnecessary.
