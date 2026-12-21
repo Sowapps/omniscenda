@@ -15,5 +15,6 @@ assert gaps(target) == []
 assert gaps(b"tools/dev/agents/launch-agent.py\0") == ["target", "current"]
 assert gaps(b"tools/dev/agents/README.md\0") == []
 for directory in (b"knowledge/", b"knowledges/", b"corpus/"):
+    assert gaps(directory + b"content.md\0") == ["target", "current"]
     assert gaps(directory + b"x.json\0") == ["target", "current"]
 print("PASS same-commit specifications and review-only changes")

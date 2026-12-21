@@ -29,9 +29,21 @@ def check(ops, schemas, views):
     errors = []
     for path in ["README.md", "specifications/current/README.md",
                  "specifications/target/README.md", "project/README.md",
-                 "governance/README.md", "design/README.md", "guides/README.md"]:
+                 "governance/README.md", "design/README.md", "guides/README.md",
+                 "specifications/reconciliation.md", "project/requirements.md",
+                 "design/storage.md", "decisions/recovered.md", "specifications/current/wiki.md"]:
         if not (DOCS / path).is_file():
             errors.append(f"Missing docs/{path}")
+    for name, prefix, count in (("project/requirements.md", "F", 41),
+                                ("decisions/recovered.md", "D", 31)):
+        page = DOCS / name
+        if page.is_file():
+            cells = [line.split("|")[1] for line in page.read_text().splitlines() if line.startswith("|")]
+            keys = re.findall(r"\b" + prefix + r"\d{2}\b", " ".join(cells))
+            for number in range(1, count + 1):
+                key = f"{prefix}{number:02d}"
+                if keys.count(key) != 1:
+                    errors.append(f"{name} must account for {key} exactly once")
     if ops.keys() != schemas.keys():
         errors.append("Contract IDs differ between parameters and registry")
     for key, op in ops.items():

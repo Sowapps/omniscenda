@@ -126,7 +126,12 @@ def baseline(data, name):
     if marker is None or not opener.startswith(marker) or not closes_fence(lines[-1], marker):
         raise ValueError(f"{name}: baseline markers must be inside a top-level fenced code block")
 
-    check_active(lines[:start - 1], name)
+    active = lines[:start - 1]
+    # The provenance heading and disclaimer alone are not an active contract.
+    marker_line = "## Historical source · e914c31".encode()
+    if marker_line in active:
+        active = active[:active.index(marker_line)]
+    check_active(active, name)
     if any(closes_fence(line, marker) for line in lines[start + 1:end]):
         raise ValueError(f"{name}: baseline fence overlaps another code block")
 

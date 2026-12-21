@@ -130,6 +130,7 @@ class IntegrityTests(unittest.TestCase):
             (self.original[:-len(CLOSE)], "terminal baseline block"),
             (self.original + b"Tail\n", "terminal baseline block"),
             (self.original.replace(ACTIVE, b"<!-- comment only -->\n\n"), "active text"),
+            (self.original.replace(ACTIVE, "## Historical source · e914c31\n\nArchived.\n".encode()), "active text"),
             (self.original.replace(FENCE, b""), "fenced code block"),
             (self.original.replace(END, CLOSE + END), "overlaps another code block"),
             (ACTIVE + FENCE + self.original, "overlaps another code block"),
