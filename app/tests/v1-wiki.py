@@ -11,6 +11,7 @@ RENDER = """
 require $argv[1];
 require dirname($argv[1]) . '/PagePaths.php';
 require dirname($argv[1]) . '/ReadingHtml.php';
+require dirname($argv[1]) . '/MeasureGuide.php';
 $args = json_decode(stream_get_contents(STDIN), true, 512, JSON_THROW_ON_ERROR);
 echo App\\PrivateV1\\WikiHtml::render(...$args);
 """

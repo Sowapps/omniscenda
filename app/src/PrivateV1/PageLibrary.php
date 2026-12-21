@@ -215,8 +215,10 @@ final class PageLibrary
         }
         $legacy = array_intersect($state['legacyPaths'] ?? [], array_keys($articles));
         $sourceKeys = [];
+        $sourceEditions = [];
         if (!$export) {
             foreach (ReadingSource::index($state, $lang) as $key => $record) {
+                $sourceEditions[$key] = array_intersect_key($record, ['edition'=>true, 'editionLabel'=>true]);
                 foreach ($record['references'] as $ref) {
                     $sourceKeys[$ref['citationId']] = $key;
                 }
@@ -235,7 +237,7 @@ final class PageLibrary
                 $extracts[$id] = $page;
             }
         }
-        return compact('pages','urls','registry','assets','legacy','edition','sourceKeys','extracts');
+        return compact('pages','urls','registry','assets','legacy','edition','sourceKeys','sourceEditions','extracts');
     }
 
     private static function mediaUrls(array $nodes): array

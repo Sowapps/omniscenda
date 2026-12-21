@@ -1,0 +1,208 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\PrivateV1;
+
+final class MeasureQuery
+{
+    private const CLASSES = [
+        'monument' => 'monument',
+        'building' => 'building',
+        'batiment' => 'building',
+        'edifice' => 'building',
+        'tower' => 'tower',
+        'tour' => 'tower',
+        'mountain' => 'mountain',
+        'montagne' => 'mountain',
+        'river' => 'river',
+        "cours d'eau" => 'river',
+        'fleuve' => 'river',
+        'riviere' => 'river',
+        'bridge' => 'bridge',
+        'pont' => 'bridge',
+        'tunnel' => 'tunnel',
+        'lake' => 'lake',
+        'lac' => 'lake',
+    ];
+
+    private const LEGACY_MONUMENT_CLASSES = [
+        'monument parisien', 'parisian monument', 'monument historique', 'historic monument',
+    ];
+
+    private const PROPERTIES = [
+        'monument' => ['height'],
+        'building' => ['height'],
+        'tower' => ['height'],
+        'mountain' => ['elevation'],
+        'river' => ['length'],
+        'bridge' => ['length', 'height'],
+        'tunnel' => ['length'],
+        'lake' => ['depth'],
+    ];
+
+    private const PROPERTY_WORDS = [
+        'height' => 'height|hauteur|haut\.',
+        'elevation' => 'elevation|altitude|alt\.',
+        'length' => 'length|longueur|long\.',
+        'depth' => 'depth|(?:max\.?|maximum|maximal) depth|profondeur(?: (?:max\.?|maximum|maximale))?|prof\.',
+    ];
+
+    private const SCOPES = [
+        'current' => 'current|actuels?|actuelles?',
+        'original' => "originale?s?|origine|d'origine|a l'origine|initiale?",
+    ];
+
+    private const COMPARISONS = [
+        '>' => 'over|above|more than|greater than|(?:de )?plus de|superieur(?:e)? a',
+        '<' => 'under|below|less than|(?:de )?moins de|inferieur(?:e)? a',
+        '>=' => 'at least|(?:d\x{27})?au moins|superieur(?:e)? ou egal(?:e)? a',
+        '<=' => 'at most|(?:d\x{27})?au plus|inferieur(?:e)? ou egal(?:e)? a',
+    ];
+
+    private const AMOUNT = '[0-9]+(?:[.,][0-9]+)?|[0-9]{1,3}(?: [0-9]{3})+(?:[.,][0-9]+)?';
+    private const UNIT = 'km|kilometres?|kilometers?|m|metres?|meters?';
+
+    /** @return array{category: string, property: ?string, operator: string, metres: string, scope: string, asOf: ?string}|null */
+    public static function parse(string $q, string $lang): ?array
+    {
+        $query = self::normalize($q);
+        $names = implode('|', array_keys(self::CLASSES));
+        if (preg_match("~\A(?<class>$names)s?\b(?<rest>.*)\z~su", $query, $head) !== 1) {
+            return null;
+        }
+
+        $category = self::CLASSES[$head['class']];
+        $rest = $head['rest'];
+        if (preg_match('~<=|>=|[<>≤≥=]~u', $rest, $comparison, PREG_OFFSET_CAPTURE) === 1) {
+            [$word, $offset] = $comparison[0];
+            $operator = strtr($word, ['≤' => '<=', '≥' => '>=']);
+        } else {
+            $words = implode('|', self::COMPARISONS);
+            if (preg_match("~(?<= )($words)(?= [+-]?[0-9])~u", $rest, $comparison, PREG_OFFSET_CAPTURE) !== 1) {
+                return null;
+            }
+            [$word, $offset] = $comparison[0];
+            foreach (self::COMPARISONS as $symbol => $variants) {
+                if (preg_match("~\A(?:$variants)\z~u", $word) === 1) {
+                    $operator = $symbol;
+                    break;
+                }
+            }
+        }
+
+        $qualifier = substr($rest, 0, $offset);
+        $threshold = substr($rest, $offset + strlen($word));
+        $amount = self::AMOUNT;
+        $unit = self::UNIT;
+        if ($operator === '=' || preg_match(
+            "~\A *(?<amount>$amount) *(?<unit>$unit)(?: *@ *(?<date>[0-9]{4}-[0-9]{2}-[0-9]{2}))?\z~u",
+            $threshold,
+            $measure
+        ) !== 1) {
+            throw self::invalidConstraint($category, $lang);
+        }
+
+        $date = $measure['date'] ?? null;
+        if ($date !== null) {
+            [$year, $month, $day] = explode('-', $date);
+            if ($date > gmdate('Y-m-d')) {
+                throw new \InvalidArgumentException(str_starts_with($lang, 'fr')
+                    ? 'Choisissez une date passée ou la date du jour.'
+                    : 'Choose today or a date in the past.');
+            }
+            if (!checkdate((int) $month, (int) $day, (int) $year)) {
+                throw self::invalidConstraint($category, $lang);
+            }
+        }
+
+        [$property, $scope] = self::qualifier($category, $qualifier, $lang);
+        return [
+            'category' => $category,
+            'property' => $property,
+            'operator' => $operator,
+            'metres' => self::metres($measure['amount'], $measure['unit']),
+            'scope' => $scope,
+            'asOf' => $date,
+        ] + (in_array($head['class'], ['fleuve', 'riviere'], true) ? ['subtype'=>$head['class']] : []);
+    }
+
+    public static function category(string $type): ?string
+    {
+        $type = self::normalize($type);
+        return self::CLASSES[$type] ?? (in_array($type, self::LEGACY_MONUMENT_CLASSES, true) ? 'monument' : null);
+    }
+
+    public static function normalize(string $text): string
+    {
+        $text = \Normalizer::normalize($text, \Normalizer::FORM_D) ?: $text;
+        $text = str_replace(['’', '‘', 'ʼ'], "'", mb_strtolower($text, 'UTF-8'));
+        $text = preg_replace('/\p{M}+/u', '', $text) ?? '';
+        return trim(preg_replace('/\h+/u', ' ', $text) ?? '');
+    }
+
+    public static function metres(string $amount, string $unit): string
+    {
+        $amount = preg_replace('/\h+/u', '', $amount) ?? $amount;
+        [$whole, $fraction] = explode('.', str_replace(',', '.', $amount), 2) + [1 => ''];
+        if (str_starts_with(self::normalize($unit), 'k')) {
+            $shifted = str_pad($fraction, 3, '0');
+            $whole .= substr($shifted, 0, 3);
+            $fraction = substr($shifted, 3);
+        }
+        $whole = ltrim($whole, '0') ?: '0';
+        $fraction = rtrim($fraction, '0');
+        return $fraction === '' ? $whole : "$whole.$fraction";
+    }
+
+    /** @return array{?string, string} */
+    private static function qualifier(string $category, string $text, string $lang): array
+    {
+        $properties = self::PROPERTIES[$category];
+        if (trim($text, ' ') === '') {
+            return [count($properties) === 1 ? $properties[0] : null, 'current'];
+        }
+
+        foreach ($properties as $property) {
+            $label = self::PROPERTY_WORDS[$property];
+            if (preg_match("~\A(?: *: *| )(?:(?:de |d'une |of |with |avec )(?:an? |une? )?)?(?:$label) *\z~u", $text) === 1) {
+                return [$property, 'current'];
+            }
+            if ($property !== 'height') {
+                continue;
+            }
+            foreach (self::SCOPES as $scope => $selector) {
+                $scopedHeight = "(?:$label) (?:$selector)|(?:$selector) (?:$label)";
+                if ($category !== 'bridge') {
+                    $scopedHeight .= "|$selector";
+                }
+                if (preg_match("~\A(?: *: *| )(?:$scopedHeight) *\z~u", $text) === 1) {
+                    return [$property, $scope];
+                }
+            }
+        }
+        throw self::invalidConstraint($category, $lang);
+    }
+
+    private static function invalidConstraint(string $category, string $lang): \InvalidArgumentException
+    {
+        $french = preg_match('/\Afr(?:[-_]|\z)/i', $lang) === 1;
+        if ($category === 'monument') {
+            return new \InvalidArgumentException($french
+                ? 'Contrainte de hauteur invalide. Essayez « monument > 300 m ».'
+                : 'Invalid height constraint. Try “monument > 300 m”.');
+        }
+        $example = match ($category) {
+            'building' => $french ? 'bâtiment hauteur > 200 m' : 'building height > 200 m',
+            'tower' => $french ? 'tour hauteur ≥ 50 m' : 'tower height ≥ 50 m',
+            'mountain' => $french ? 'montagne altitude > 4 000 m' : 'mountain elevation > 4 000 m',
+            'river' => $french ? 'fleuve longueur > 1 000 km' : 'river length > 1 000 km',
+            'bridge' => $french ? 'pont longueur > 100 m' : 'bridge length > 100 m',
+            'tunnel' => $french ? 'tunnel longueur ≥ 1,5 km' : 'tunnel length ≥ 1.5 km',
+            'lake' => $french ? 'lac profondeur > 100 m' : 'lake depth > 100 m',
+        };
+        return new \InvalidArgumentException($french
+            ? "Comparaison invalide. Essayez « $example »."
+            : "Invalid comparison. Try “$example”.");
+    }
+}

@@ -27,6 +27,14 @@ python3 -B bin/v1_reader.py --verify < verify.json
 
 The Python entry point reads only the JSON request and the bundled package verifier. It also handles packages above the console transport size limit. When using the PHP console, send the package object's exact JSON as the string value of `package` if it contains fractional numbers. The V1 transport treats fractional JSON inputs as strings.
 
+## Comparing published measurements
+
+Send `{"q":"bridge length > 2 km","lang":"en","limit":10}` to R01, or use `GET /api/reader/search?lang=en&q=bridge%20length%20%3E%202%20km`. The [wiki guide](wiki.md) lists the supported comparisons. Use the same endpoint, language, limit and comparison to continue with `cursor`. Equivalent units work within an endpoint. Restart on HTTP 400 for an invalid filter or incompatible cursor, or HTTP 409 for a changed edition.
+
+The optional `comparison` contains category, property, operator, decimal metres as a string, scope and optional cutoff (`asOf`). A specific French watercourse type can include `subtype`. For an ambiguous bridge, `property` is null, `hits` is empty and `choices` supplies alternative queries. Repeat with the selected `query` as `q`. Otherwise `comparison.comparable` distinguishes a threshold with no matches from a lack of eligible measurements.
+
+Each matching hit includes `measurement` with its original label, value, language, normalized metres, property, scope, validity start where recorded and sources. A source can include a public edition identifier, edition label and reader URL. Follow the URL for citation details. Results also expose permitted parent paths with a truncation flag. Ordinary text hits keep their previous shape.
+
 ## Selection and access
 
 The reading operations use the visitor projection of the general catalogue. Use `fr`, `en` or a supported regional variant. Search, show, citation, traversal and export accept the current `snapshot` ID. Search returns an opaque `next` cursor and matching anchors. A cursor is tied to its original search parameters and edition. Start a new search if the edition changes. Use `sources[].citationId` from `knowledge:show` for direct citation lookup, including legacy local source identifiers. Only the current catalogue snapshot is addressable. Revision commands select the retained and currently readable versions of an individual article. The historical dates available from publication and correction receipts can be filtered using inclusive dates. An empty decision link list indicates that the visitor history has no published decision links.

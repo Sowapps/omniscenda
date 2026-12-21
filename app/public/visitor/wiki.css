@@ -210,6 +210,7 @@ button, input { font: inherit; }
   background: url("/reader/waves.svg") center / 100% 100% no-repeat;
   mask-image: linear-gradient(90deg, black, transparent 30%, transparent 70%, black);
 }
+.atlas-search:has(.query-guide[open])::before { max-block-size: 23rem; }
 .atlas-search h1 {
   font-size: clamp(2.45rem, 6vw, 4.8rem);
   font-weight: 900;
@@ -220,6 +221,34 @@ button, input { font: inherit; }
 .atlas-search .search { margin: auto; max-inline-size: 46.5rem; padding: .375rem; }
 .atlas-search .search input { font-size: 1.06rem; }
 .atlas-search .search button { min-block-size: 3rem; padding-inline: 1.55rem; }
+.query-guide {
+  max-inline-size: 46.5rem;
+  margin-block: 1.25rem 0;
+  text-align: start;
+}
+.atlas .query-guide { margin: .65rem auto 0; }
+.query-guide summary { display: list-item; padding-block: .6rem; color: var(--accent); }
+.query-guide > summary { width: fit-content; font-weight: 400; font-size: .96rem; }
+.atlas .query-guide > summary { margin-inline: auto; }
+.query-guide summary:hover { text-decoration: underline; text-underline-offset: .2em; }
+.query-list { padding: .85rem 0 .25rem; }
+.query-list p { font: inherit; margin: 0 0 .35rem; }
+.query-list p.context { color: var(--muted); font-size: .94rem; margin-block-end: 1rem; }
+.query-list details { border-block-start: 1px solid var(--rule); }
+.query-list details:last-child { border-block-end: 1px solid var(--rule); }
+.query-list summary { color: var(--ink); }
+.query-list ul, .query-choices {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+  gap: 0 1.5rem;
+  padding: 0;
+  margin: 0 0 .65rem;
+  list-style: none;
+}
+.query-list li, .query-choices li { margin: 0; }
+.query-list a, .query-choices a { display: block; padding-block: .6rem; }
+.query-choices { max-inline-size: 46.5rem; }
+.query-choices a { font-weight: 700; }
 .project, .request-prompt, .atlas-examples {
   max-inline-size: 65rem;
   margin-inline: auto;
@@ -366,6 +395,9 @@ figcaption small { display: block; color: var(--muted); }
 }
 .destinations > li, #meanings > .items > li { padding-block: .75rem; border-block-end: 1px solid var(--rule); margin: 0; }
 .destinations .context { white-space: pre-line; }
+.destinations .measure { color: var(--prose); margin: .25rem 0; }
+.measure strong { color: var(--ink); }
+.measure + .context { margin: 0; font-size: .94rem; }
 .destinations > li > a, #meanings > .items > li > a { display: inline-block; font-weight: 700; }
 .destinations .parents { margin-block-end: 0; }
 .destination-type { color: var(--prose); font-weight: 600; }

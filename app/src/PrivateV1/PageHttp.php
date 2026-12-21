@@ -166,7 +166,8 @@ final class PageHttp
         $page = null;
         if ($path === $root || $path === '/api/reader/search') {
             try {
-                [$hits, $next] = self::search($pages, $query, $params, $edition, $requested);
+                [$hits, $next, $details] = self::search($pages, $query, $params, $edition, $requested);
+                $options += $details;
             } catch (\InvalidArgumentException $error) {
                 return $api ? new JsonResponse(['error'=>$error->getMessage()], 400)
                     : new Response(WikiHtml::render(null, [], $lang, $params['q'] ?? '', [], $options + [
@@ -177,13 +178,17 @@ final class PageHttp
                 $hit['url'] = $urls[$hit['id']] . (($hit['anchor'] ?? '') === '' ? '' : '#' . rawurlencode($hit['anchor']));
                 $entry = $pages[$hit['id']];
                 $hit['pageOnly'] = !isset($entry['technical']);
+                PageSearch::addMeasureSources($hit, $library, $requested);
+                if ($api && isset($hit['measurement'])) {
+                    [$hit['paths'], $hit['pathsIncomplete']] = PageSearch::entryPaths($pages, $hit['id']);
+                }
                 $hit['lang'] = $entry['lang'];
                 $hit['type_lang'] = $entry['technical']['languages']['type']['lang']
                     ?? $entry['technical']['lang'] ?? $lang;
             }
             unset($hit);
             if ($api) {
-                return new JsonResponse(['lang'=>$lang, 'edition'=>$edition, 'hits'=>$hits, 'next'=>$next]);
+                return new JsonResponse(['lang'=>$lang, 'edition'=>$edition, 'hits'=>$hits, 'next'=>$next] + $details);
             }
             if ($next !== null) {
                 $options['next'] = PagePaths::withLanguage($root, $requested, $searchParams + ['cursor'=>$next]);
@@ -302,7 +307,16 @@ final class PageHttp
         }
         $cursor = $params['cursor'] ?? null;
         $offset = 0;
-        $binding = hash('sha256', $q . "\0" . $lang . "\0" . $limit);
+        $result = PageSearch::lookup($pages, $q, substr($lang, 0, 2));
+        $hits = $result['hits'];
+        unset($result['hits']);
+        $bindingQuery = $q;
+        if (isset($result['comparison'])) {
+            $filter = $result['comparison'];
+            unset($filter['comparable']);
+            $bindingQuery = "\0measure\0" . json_encode($filter, JSON_THROW_ON_ERROR);
+        }
+        $binding = hash('sha256', $bindingQuery . "\0" . $lang . "\0" . $limit);
         if ($cursor !== null) {
             if (!preg_match('/^([a-f0-9]{64})-([a-f0-9]{64})-([1-9][0-9]{0,8})$/D', $cursor, $parts)
                 || !hash_equals($parts[2], $binding)) {
@@ -313,8 +327,7 @@ final class PageHttp
             }
             $offset = (int)$parts[3];
         }
-        $hits = $q === '' ? [] : PageSearch::find($pages, $q, substr($lang, 0, 2));
         $next = $offset + (int)$limit;
-        return [array_slice($hits, $offset, (int)$limit), count($hits) > $next ? "$edition-$binding-$next" : null];
+        return [array_slice($hits, $offset, (int)$limit), count($hits) > $next ? "$edition-$binding-$next" : null, $result];
     }
 }

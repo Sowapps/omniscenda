@@ -2,13 +2,9 @@
 
 ## Typed search
 
-The [21 December design decision](../../decisions/README.md) calls for a broad example set. Keep one search field and offer concise, runnable examples in French and English. Examples must explain intent without implying the catalogue contains those facts. Ask for clarification when length and height are both plausible. Show which property, scope, threshold and date were applied, with the original wording, normalized measure and authorized source where available. Exercise ordinary terms and names, boundary values, units, historical validity, two plausible interpretations, missing evidence, unsupported properties and prohibited pages. Check keyboard, touch and regional language retention. Keep the initial screen compact.
+Extend the [current measurement comparisons](../current/wiki.md) beyond the eight supported subject groups. Model explicit property identifiers, equivalent units beyond metres and kilometres, translations, uncertainty, negative measurements, validity intervals and source precedence. Evaluate the intended audience, evidence quality and genuinely comparable subjects before adding an example group. A supported query does not guarantee catalogue coverage.
 
-Open design question from 21 December 2026. Which comparisons help readers, and how should they discover and refine them? Before choosing the first properties, compare ordinary lookup, a threshold query, an ambiguous measurement and a search with no comparable evidence. Check whether the catalogue can support each interpretation. Show the proposed journey on a narrow and a wide screen using the [wiki interaction guide](../../design/README.md). Verify that readers can tell what matched, correct a mistaken interpretation and distinguish missing evidence from a documented value outside the filter. The examples do not select a domain or mandate a new interface.
-
-Generalize the [current height filter](../current/wiki.md) beyond monuments. Resolve the category, property, strict comparison, compatible units and validity date. Ask for clarification when more than one interpretation is plausible. Return the original measurement and context alongside the normalized value, its source edition, scope, language and parent path. Explain the distinction between an instance of a class and something containing a part of that class.
-
-Bind cursors to normalized filters as well as the edition. Exercise the same constraints on articles, independently ranked subarticles and their containing parents. Verify that forbidden records contribute neither matches nor counts and unknown or incomparable values never qualify.
+Extend clarification beyond bridge dimensions. Explain on the result page why the presence of a matching component does not make the container an instance of its class. Verify independent ranking and complete ancestry across nested, composed and multiply included articles. Support human usability assessment with representative catalogues, ordinary lookups and empty states. Track conflicting evidence without exposing restricted data. Preserve current query, language, edition and cursor protections.
 
 ## Languages and composition
 
