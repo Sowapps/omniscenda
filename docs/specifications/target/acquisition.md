@@ -2,11 +2,11 @@
 
 ## Initial reference corpus
 
-Verify delivery of the [repository articles](../current/acquisition.md) through the installed reader under the [catalogue decision](../../decisions/README.md). A separate development instance or an exported reading page is insufficient evidence of delivery.
+Under the [catalogue decision](../../decisions/README.md), verify the actual FORGE reader against the [repository inventory](../current/acquisition.md) and [home page requirements](reader.md). Retain separate production authorization.
 
 At acquisition, require complete original article content suitable for publication. If a source cannot support publication even in the project's own words, replace it and continue the subject with suitable evidence. Test replacement through approval. Integration consumes the existing approval without a second editorial or rights review. Verify that only approved public content and citations ship, excluding private evidence, credentials and restricted source copies. Preserve handling of later changes to evidence or permissions.
 
-Verify installation and upgrade against the ordinary application catalogue. Repeat the operation without duplicates, preserve newer local decisions and report conflicts. Check the actual FORGE reader against the eligible inventory and [home page requirements](reader.md). Retain separate production authorization.
+Extend inventory reporting to distinguish local corrections, withdrawn subjects and conflicting editorial origins across deployments.
 
 The [current acquisition contract](../current/acquisition.md) covers delegated workers and imports, questionnaire checks, independent verification, review and application. The remaining work concerns attribution across channels, provider telemetry and deployment qualification.
 
