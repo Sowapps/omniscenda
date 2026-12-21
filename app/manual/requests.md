@@ -13,7 +13,7 @@
 
 When a research question forms one unit, set `context.atomicQuestion` to true to preserve conjunctions inside it. Explicit semicolon and sentence boundaries still separate questions. By default, coordinated properties such as date and place of birth are checked separately.
 
-The resolver recognizes inventory numbers in French and English. For example, enter “Vase bleu : numéro d’inventaire” or “Blue vase: inventory number”. An unresolved object can have a provisional target. Recheck existing requests to pick up the new property. An entry number alone does not answer this question.
+The resolver recognizes inventory numbers in French and English. For example, enter “Vase bleu : numéro d’inventaire” or “Blue vase: inventory number”. An unresolved object can have a provisional target. Recheck existing requests to pick up the new property. An entry number or section heading alone cannot answer this question. Use a documented identifier with a visible citation. Keep leading zeroes in a text value. Conflicting French and English facts, estimates, disputes and missing citations leave a gap.
 
 On a restricted installation, reading coverage from the shared catalogue requires active R02 authority in the general domain even for requests managed elsewhere. Assessments and trace inspection also require their own grants in the request domain.
 
