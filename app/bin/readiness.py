@@ -177,7 +177,7 @@ def storage(home, platform):
     yield check("storage", "warning" if staged else "ok",
                 "Private directories verified; a staging file may reflect an active or interrupted write.",
                 pending_state_write=staged)
-    tool = (platform / "bin/page-migrate.py").is_file()
+    tool = (platform.parent / "tools/dev/checks/page-migrate.py").is_file()
     try:
         with regular_file(home / "data/state.json", private=True) as stream:
             supported = store_schema(bounded_file(stream, DOCUMENT_LIMIT))
