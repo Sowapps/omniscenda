@@ -277,12 +277,19 @@ button, input { font: inherit; }
 }
 :is(.project-links, .request-prompt) a:hover { text-decoration: underline; }
 .request-prompt { justify-content: space-between; padding-block: 1rem; border-block-end: 1px solid var(--rule); }
-.atlas-examples { padding-block-end: 1.5rem; }
-.atlas-examples h2 { margin-block: 1.2rem .2rem; }
+.atlas-examples { padding-block: 1.25rem 1.5rem; }
+.atlas-examples h2 { margin-block: 0 .35rem; }
+.atlas-examples > p { color: var(--prose); margin: 0; }
 .atlas-examples .destinations {
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr));
   column-gap: clamp(1rem, 3vw, 3rem);
-  margin-block-start: 0;
+  margin-block: 0;
+}
+.atlas-examples .destinations > li { padding-block: 0 .45rem; }
+.atlas-examples .destinations > li > a {
+  display: block;
+  min-block-size: 2.75rem;
+  padding-block: .6rem .4rem;
 }
 .article-header { padding-block-end: 1.15rem; border-block-end: 1px solid var(--rule); }
 .page-location { margin-block-end: .65rem; font-size: .94rem; color: var(--muted); }

@@ -24,8 +24,13 @@ final class PageSearch
         }
         $filter['evaluatedOn'] = $filter['asOf'] ?? gmdate('Y-m-d');
         $comparable = false;
-        $hits = MeasureFacts::find($pages, $filter, $lang, $comparable);
-        return ['hits'=>$hits, 'comparison'=>$filter + ['comparable'=>$comparable]];
+        $explanations = null;
+        $hits = MeasureFacts::find($pages, $filter, $lang, $comparable, $explanations);
+        return [
+            'hits'=>$hits,
+            'comparison'=>$filter + ['comparable'=>$comparable],
+            'comparisonExplanations'=>$explanations,
+        ];
     }
 
     /** @return list<array<string,mixed>> */

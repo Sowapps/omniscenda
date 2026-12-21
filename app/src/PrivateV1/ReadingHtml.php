@@ -32,6 +32,37 @@ final class ReadingHtml
         return '<p class="language-note">' . $label . ' · ' . self::escape($names[$lang] ?? $lang) . '</p>';
     }
 
+    public static function comparisonExplanations(array $explanations, string $lang): string
+    {
+        if ($explanations['items'] === []) {
+            return '';
+        }
+        $fr = $lang === 'fr';
+        $heading = $fr ? 'Mesures écartées de la comparaison' : 'Measurements excluded from the comparison';
+        $html = '<section><h2>' . $heading . '</h2><ul class="destinations">';
+        foreach ($explanations['items'] as $entry) {
+            $html .= '<li><strong' . self::language($entry['language']) . '>' . self::escape($entry['title'])
+                . '</strong><p>' . self::escape($entry['reason']) . '</p><ul>';
+            foreach ($entry['evidence'] as $evidence) {
+                $label = self::escape($evidence['originalLabel'] . ' · ' . MeasureFacts::valueText($evidence['originalValue']));
+                $attributes = self::language($evidence['language']);
+                $url = $evidence['url'] ?? '';
+                $text = preg_match('~\A/(?:fr|en)/wiki/[^\x00-\x20\x7f\\\\]+\z~D', $url) === 1
+                    ? '<a href="' . self::escape($url) . '"' . $attributes . '>' . $label . '</a>'
+                    : '<span' . $attributes . '>' . $label . '</span>';
+                $sources = implode(' · ', array_map(self::escape(...), array_column($evidence['sources'], 'title')));
+                $html .= '<li>' . $text . ' <span class="context" lang="und">(' . $sources . ')</span></li>';
+            }
+            $html .= '</ul></li>';
+        }
+        $html .= '</ul>';
+        if ($explanations['truncated']) {
+            $html .= '<p class="context">' . ($fr ? 'D’autres mesures ont été écartées.'
+                : 'Other measurements were also excluded.') . '</p>';
+        }
+        return $html . '</section>';
+    }
+
     public static function render(string $kind, array $data, array $urls, string $language): string
     {
         $fr = str_starts_with($language, 'fr');

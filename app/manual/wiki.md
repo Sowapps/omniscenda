@@ -2,9 +2,13 @@
 
 Open `/en/wiki/` for English or `/fr/wiki/` for French. The **OmniScenda**
 wordmark returns to search. Enter a subject or keyword, or submit an empty
-search to return home. The page highlights up to three articles available
-in your edition. When the project is visible, the illustrated introduction
-links directly to its article, technical record and history.
+search to return home. **Explore the catalogue** links directly to selected
+articles from the current reader edition and shows their subject types when
+available. The selection favors different types among the available candidates,
+with up to three entries including the separate project introduction. That
+introduction links to the article, technical record and history when the project
+is readable. If there are no article suggestions, you can still search or make
+a knowledge request.
 
 The profile icon opens **Member area**. Select **Knowledge requests**,
 **Contributions** or **Notifications**. The personal view checks your
@@ -52,8 +56,10 @@ Run `python3 -B app/tests/v1-wiki.py` from the repository root with PHP and
 mbstring available. The test uses in-memory visitor projections and needs
 no running service.
 
-In the integrated reader, open both language homes with an accessible example
-and follow its link. Check a shared title, a search passage, a technical
+In the integrated reader, open both language homes with populated, sparse and
+empty catalogues. Tab to a suggested article and follow its link. Check both
+themes at narrow and wide widths. After withdrawing an example, reload and
+check that its link is gone. Check a shared title, a search passage, a technical
 record, and a subarticle that is included in more than one place. Change the
 language while viewing a technical record with a query and a section fragment.
 Open Preferences with the keyboard on a narrow phone viewport and on a wide

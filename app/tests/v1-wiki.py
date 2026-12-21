@@ -116,7 +116,7 @@ EXAMPLES = [
         ("third", "Third article"),
         ("parent", "Repeated example"),
         ("fourth", "Fourth article"),
-        ("child", "Outside the three examples"),
+        ("child", "Article from the end of the candidate list"),
     ]
 ]
 PARENTS = [
@@ -188,6 +188,79 @@ def has_destination(urls, path, *, query=None, fragment=""):
     )
 
 
+def home_checks():
+    for lang, locale, empty_text in [
+        ("en", "en-gb", "No suggestions right now."),
+        ("fr", "fr-ca", "Aucune suggestion pour le moment."),
+    ]:
+        root = f"/{lang}/wiki/"
+        suffix = f"?lang={locale}"
+        subjects = {
+            "alpha": ("Alpha", "Book"),
+            "beta": ("Beta", "BOOK"),
+            "delta": ("Delta", " book "),
+            "botany": ("A very long synthetic title " * 12, "Plant"),
+            "harbour": ("Harbour & coast", "Place"),
+        }
+        rows = [
+            {"id": target, "title": title, "lang": "en", "context": kind, "context_lang": "en", "anchor": "passage"}
+            for target, (title, kind) in subjects.items()
+        ]
+        urls = {target: root + target + suffix for target in subjects}
+        urls["botany"] = root + "%C3%A9tude" + suffix
+        urls.update({
+            "wrong-locale": root + "wrong",
+            "escaped-path": root + "escaped%2Fdetail" + suffix,
+            "osdemo-001": root + "demonstration" + suffix,
+        })
+        rejected = [
+            {"id": target, "title": f"Excluded {target}", "context": "Unique type"}
+            for target in ("wrong-locale", "escaped-path", "osdemo-001", "withdrawn")
+        ]
+
+        def show(candidates, paths=urls):
+            return render(None, paths, lang, home=candidates, contentLanguage=locale)
+
+        def exploration(html):
+            section = html.split('<section class="atlas-examples"', 1)[1].split("</section>", 1)[0]
+            return Markup(section)
+
+        populated = show(rows + rejected)
+        examples = exploration(populated)
+        links = examples.links()
+        assert len(links) == 3 and urls["botany"] in links and urls["harbour"] in links
+        assert len(set(links) & {urls[target] for target in ("alpha", "beta", "delta")}) == 1
+        assert exploration(show(list(reversed(rows + rejected)))).links() == links
+        assert all(not urlsplit(link).fragment for link in links)
+        assert examples.tags("a", href=urls["harbour"], lang="en")
+        assert examples.tags("p", **{"class": "context", "lang": "en"})
+        assert "Harbour &amp; coast" in populated
+        assert empty_text not in populated and "Excluded " not in populated
+
+        botany = rows[3]
+        alias = dict(botany, id="botany-alias")
+        sparse = show([botany, botany, alias] + rejected, dict(urls, **{"botany-alias": urls["botany"]}))
+        assert exploration(sparse).links() == [urls["botany"]]
+        withdrawn = dict(urls)
+        del withdrawn["botany"]
+        assert not exploration(show([botany] + rejected, withdrawn)).tags("ul")
+        for empty in (show([], {}), show(rejected), show([botany], withdrawn)):
+            assert empty_text in empty and not exploration(empty).links()
+            assert Markup(empty).tags("form", role="search", action=root)
+            assert Markup(empty).tags("a", href=f"/requests/?lang={lang}")
+
+        project = {"id": "omniscenda", "title": "Omniscenda"}
+        project_path = root + "project"
+        project_urls = dict(urls, omniscenda=project_path + suffix)
+        with_project = show(rows + [project], project_urls)
+        assert len(exploration(with_project).links()) == 2
+        project_only = show([project] + rejected, project_urls)
+        assert empty_text in project_only
+        for route in (project_path, project_path + "/technical", f"/{lang}/history/omniscenda"):
+            assert Markup(project_only).links().count(route + suffix) == 1
+        assert 'class="project-links"' not in show([project])
+
+
 def main():
     pages = scenarios()
     for lang, other, nav, subarticle_link in [
@@ -213,9 +286,8 @@ def main():
         home = pages[f"{lang}_home"]
         assert Markup(home).tags("main", **{"class": "frame atlas"})
         home_links = Markup(home).links()
-        for target in ("parent", "third", "fourth"):
-            assert has_destination(home_links, urls[target])
-        for target in ("child", "group-echo", "help", "external"):
+        assert sum(has_destination(home_links, urls[target]) for target in ("parent", "third", "fourth", "child")) == 3
+        for target in ("group-echo", "help", "external"):
             assert not has_destination(home_links, urls[target])
         for omitted in ("Outside the projection", "Untrusted URL", "Repeated example"):
             assert omitted not in home
@@ -263,7 +335,7 @@ def main():
         breadcrumb = technical.split('<nav class="page-location"', 1)[1].split('</nav>', 1)[0]
         assert f'href="/{lang}/wiki/?lang={locale}"' in breadcrumb
 
-    assert 'class="atlas-examples"' not in render(None, {}, "en", home=EXAMPLES)
+    home_checks()
     assert not Markup(render(None, {}, "fr", error="Page indisponible.")).tags("main", **{"class": "frame atlas"})
     assert 'hreflang=' not in render(article("en"), urls_for("en"), "en")
     assert 'hreflang=' not in render(article("en"), urls_for("en"), "en", alternate="/fr/wiki/")

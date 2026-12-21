@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace App\PrivateV1;
 
-/** Search suggestions are queries, never claims about the catalogue or about an individual subject. */
+/** Localized query examples, comparison labels and explanations. */
 final class MeasureGuide
 {
     /** Four paired groups in reading order. Keep the two languages independently usable. */
@@ -122,5 +122,26 @@ final class MeasureGuide
         return $name . ' · ' . $property . ' ' . $op . ' '
             . self::distance($filter['metres'], $fr)
             . ($filter['asOf'] === null ? '' : ($fr ? ' au ' : ' as of ') . $filter['asOf']);
+    }
+
+    public static function explanation(string $code, string $lang): string
+    {
+        [$fr, $en] = match ($code) {
+            'approximate' => ['La valeur publiée est approximative.', 'The published value is approximate.'],
+            'disputed' => ['La mesure publiée est contestée.', 'The published measurement is disputed.'],
+            'conflicting' => [
+                'Les mesures publiées diffèrent par leur valeur, leur date ou leur périmètre.',
+                'The published measurements differ in value, date or scope.',
+            ],
+            'after_cutoff' => [
+                'La date attestée de la mesure est postérieure à la date de comparaison.',
+                'The recorded measurement date is later than the comparison date.',
+            ],
+            'missing_date' => [
+                'La date requise pour la comparaison n’est pas indiquée.',
+                'The date required for the comparison is missing.',
+            ],
+        };
+        return $lang === 'fr' ? $fr : $en;
     }
 }

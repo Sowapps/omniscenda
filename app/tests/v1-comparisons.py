@@ -1,7 +1,6 @@
 """Offline acceptance cases for Private V1 measurement comparisons.
 
-Run with python3 -B app/tests/v1-comparisons.py after integrating MeasureQuery
-and PageSearch and installing the application's Composer dependencies.
+Run with python3 -B app/tests/v1-comparisons.py. PHP needs intl and mbstring.
 """
 
 import json
@@ -18,9 +17,17 @@ declare(strict_types=1);
 
 use App\PrivateV1\MeasureQuery;
 use App\PrivateV1\MeasureGuide;
+use App\PrivateV1\PageHttp;
+use App\PrivateV1\PageLibrary;
 use App\PrivateV1\PageSearch;
+use App\PrivateV1\WikiHtml;
 
-require getcwd() . '/vendor/autoload.php';
+spl_autoload_register(static function (string $class): void {
+    $prefix = 'App\\PrivateV1\\';
+    if (str_starts_with($class, $prefix)) {
+        require getcwd() . '/src/PrivateV1/' . substr($class, strlen($prefix)) . '.php';
+    }
+});
 
 $request = json_decode(stream_get_contents(STDIN), true, 512, JSON_THROW_ON_ERROR);
 $results = [];
@@ -81,7 +88,62 @@ foreach ($request['cases'] as $case) {
     }
     $results[] = $result;
 }
-echo json_encode($results, JSON_THROW_ON_ERROR);
+$explanations = [];
+$search = new ReflectionMethod(PageHttp::class, 'search');
+$edition = str_repeat('a', 64);
+foreach (['fr', 'en'] as $lang) {
+    $pages = $request['pages'][$lang];
+    $urls = array_column($pages, 'url', 'id');
+    $full = PageSearch::lookup($pages, 'monument >= 299 m', $lang);
+    $wide = PageSearch::lookup($pages, 'monument >= 1 m', $lang);
+    $dated = PageSearch::lookup($pages, 'monument > 300 m @ 2020-06-14', $lang);
+    $withdrawn = $pages;
+    $withdrawn['monument-approximate']['sources'] = [];
+    $withdrawn['monument-conflicting']['sources'] = [array_merge($pages['monument-high']['sources'][0], ['id'=>'s2'])];
+    $restricted = PageSearch::lookup($withdrawn, 'monument >= 299 m', $lang);
+    $query = 'monument >= 299 m';
+    $requested = $lang . '-ca';
+    [$first, $cursor, $details] = $search->invoke(null, $pages, $query, ['limit'=>'1'], $edition, $requested);
+    [$second, , $continued] = $search->invoke(
+        null, $pages, 'monument >= 0.299 km', ['limit'=>'1', 'cursor'=>$cursor], $edition, $requested
+    );
+    $rejected = [];
+    foreach ([
+        [$query, str_repeat('b', 64), $requested],
+        [$query . ' @ 2020-06-15', $edition, $requested],
+        [$query, $edition, $lang],
+    ] as [$changedQuery, $changedEdition, $changedLanguage]) {
+        try {
+            $search->invoke(null, $pages, $changedQuery, ['limit'=>'1', 'cursor'=>$cursor], $changedEdition, $changedLanguage);
+        } catch (DomainException $error) {
+            $rejected[] = $error->getCode();
+        }
+    }
+    $flood = [];
+    for ($i = 24; $i >= 0; --$i) {
+        $flood[sprintf('subject-%02d', $i)] = $pages['monument-approximate'];
+    }
+    $record = $request['raw'][$lang];
+    $before = PageLibrary::build(['catalog'=>[$record['id']=>$record]], $requested, false);
+    $record['sources'][1]['held'] = true;
+    $after = PageLibrary::build(['catalog'=>[$record['id']=>$record]], $requested, false);
+    $explanations[$lang] = [
+        'full'=>$full, 'wide'=>$wide, 'dated'=>$dated, 'restricted'=>$restricted,
+        'first'=>$first, 'second'=>$second, 'details'=>$details, 'continued'=>$continued, 'rejected'=>$rejected,
+        'plain'=>PageSearch::lookup($pages, 'notes', $lang),
+        'ambiguous'=>PageSearch::lookup($pages, 'bridge >= 299 m', $lang),
+        'above'=>PageSearch::lookup($pages, 'monument > 999 m', $lang),
+        'later'=>PageSearch::lookup($pages, 'monument original > 399 m @ 2020-06-14', $lang),
+        'river'=>PageSearch::lookup($pages, 'river length < 3 km @ 2024-02-29', $lang),
+        'bounded'=>PageSearch::lookup($flood, $query, $lang),
+        'empty'=>PageSearch::lookup([], $query, $lang),
+        'before'=>PageSearch::lookup($before['pages'], $query, $lang),
+        'after'=>PageSearch::lookup($after['pages'], $query, $lang),
+        'editionsChanged'=>$before['edition'] !== $after['edition'],
+        'html'=>WikiHtml::render(null, $urls, $lang, $query, $first, $details),
+    ];
+}
+echo json_encode(compact('results', 'explanations'), JSON_THROW_ON_ERROR);
 """
 
 
@@ -93,6 +155,8 @@ def page(identifier, kind, lang, *facts, title=None):
     return {
         "id": identifier,
         "subject_id": identifier,
+        "url": f"/{lang}/wiki/{identifier}?lang={lang}-ca",
+        "lang": lang,
         "title": title or identifier.replace("-", " "),
         "technical": {"type": kind},
         "sources": [SOURCE],
@@ -119,9 +183,11 @@ def fixtures(lang):
         page("monument-low", "Monument", lang, fact(current, "299 m")),
         page("monument-edge", monument, lang, fact(current, "0,3000 km" if fr else "0.3000 km")),
         page("monument-high", "Monument", lang, fact(f"{dated} 2020-06-15", "0.301 km"),
-             fact(f"{original} {'en' if fr else 'in'} 2015", "350 m")),
+             fact(f"{original} {'en' if fr else 'in'} 2015", "350 m"),
+             fact(f"{dated} 9999-12-31", "404 m")),
         page("monument-original", "Monument", lang,
-             dict(fact("Original height in 2010", "0.32 km"), lang="en")),
+             dict(fact("Original height in 2010", "0.32 km"), lang="en"),
+             dict(fact("Original height in 9999", "401 m"), lang="en")),
         page("monument-future", "Monument", lang, fact(f"{dated} 9999-12-31", "950 m")),
         page("monument-undated", "Monument", lang, fact(height, "915 m")),
         page("monument-unknown", "Monument", lang, fact(current, None, status="unknown")),
@@ -130,10 +196,16 @@ def fixtures(lang):
              fact(current, "290 m", status="disputed")),
         page("monument-range", "Monument", lang, comparison, fact(current, "290–310 m", status="disputed")),
         page("monument-conflicting", "Monument", lang, comparison, fact(current, "310 m")),
+        page("monument-approximate", "Monument", lang,
+             dict(fact(current, "302 m", status="estimated"), reason="Synthetic internal note")),
+        page("monument-qualified", "Monument", lang,
+             fact(f"{dated} 2020-06", "environ 303 m" if fr else "about 303 m")),
+        page("monument-interval", "Monument", lang, fact(current, "298–312 m")),
         page("monument-no-reference", "Monument", lang, fact(current, "950 m", refs=())),
         page("monument-missing-source", "Monument", lang, fact(current, "950 m", refs=("s2",))),
+        page("monument-partial-source", "Monument", lang, fact(current, "951 m", status="estimated", refs=("s1", "s2"))),
         page("monument-linked-fact", "Monument", lang,
-             dict(fact(current, "950 m"), target="monument-high")),
+             dict(fact(current, "950 m", status="estimated"), target="monument-high")),
         page("monument-feet", "Monument", lang, fact(current, "950 ft")),
         page("monument-width", "Monument", lang,
              fact("Largeur totale depuis 2020" if fr else "Total width since 2020", "950 m")),
@@ -159,14 +231,19 @@ def fixtures(lang):
              title="Carnet azur" if fr else "Azure notebook"),
     ]
     catalogue = {item["id"]: item for item in pages}
+    conflict = catalogue["monument-conflicting"]
+    conflict["sources"].append({"id": "s2", "title": "Synthetic second measurement note"})
+    conflict["body"][0]["items"][1]["refs"] = ["s2"]
     high = catalogue["monument-high"]
     high["body"] = [{"kind": "section", "key": "dimensions", "children": high["body"]}]
     containing = page("containing-monument", "Monument", lang)
     containing["body"] = [{
         "kind": "include_page", "key": "included-monument", "target": high["id"],
         "children": [dict(high["body"][0], key="included-monument~dimensions",
-                          children=[dict(high["body"][0]["children"][0], key="included-monument~facts")])],
+                          children=[dict(high["body"][0]["children"][0], key="included-monument~facts"),
+                                    dict(catalogue["monument-qualified"]["body"][0], key="included-monument~estimate")])],
     }]
+    containing["sources"] = [SOURCE]
     catalogue[containing["id"]] = containing
     catalogue["ordinary"]["body"].append({
         "kind": "paragraph", "key": "notes", "lang": lang,
@@ -292,11 +369,31 @@ def comparison_cases():
     return cases
 
 
+def raw_article(lang):
+    policy = {"read": True, "reference": True, "quote": False, "export": True, "revoked": False,
+              "attribution": "Synthetic test data"}
+    return {
+        "id": "synthetic-monument", "slug": "synthetic-monument", "type": "Monument", "kind": "subject",
+        "title": "Synthetic & monument", "lang": lang, "revision": 1, "published": True, "allowed": True,
+        "lead": "Synthetic article.", "leadRefs": ["s1"], "sections": [], "relations": [], "policy": policy,
+        "sources": [
+            dict(SOURCE, url="https://example.invalid/synthetic-a", locator="", policy=policy),
+            {"id": "s2", "title": "Synthetic estimate & note", "url": "https://example.invalid/synthetic-b",
+             "locator": "", "policy": policy, "researchCase": "synthetic-addition"},
+        ],
+        "facts": [
+            {"label": "Hauteur totale depuis 2020" if lang == "fr" else "Total height since 2020",
+             "value": "303 m", "status": "estimated", "reason": "", "refs": ["s2"]},
+        ],
+    }
+
+
 def payload():
     numeric = {"small": (1e-5, "0.00001"), "tiny": (1.001e-5, "0.00001001"),
                "large": (1.25001e20, "125001000000000000000"),
                "near": (310.00000000000006, "310.00000000000006")}
     return {"pages": {lang: fixtures(lang) for lang in ("fr", "en")}, "cases": comparison_cases(),
+            "raw": {lang: raw_article(lang) for lang in ("fr", "en")},
             "numeric": {name: decimal for name, (_, decimal) in numeric.items()},
             "numericPages": {name: page(name, "Tower", "en", fact("Height (m)", value))
                              for name, (value, _) in numeric.items()}}
@@ -324,6 +421,86 @@ def check_results(cases, results):
         assert hits == case["hits"], (label, case["hits"], hits)
 
 
+def check_explanations(results):
+    def indexed(result):
+        explanations = result["comparisonExplanations"]
+        keys = [(item["id"], item["code"]) for item in explanations["items"]]
+        assert [identifier for identifier, _ in keys] == sorted(identifier for identifier, _ in keys), keys
+        return dict(zip(keys, explanations["items"]))
+
+    for lang, result in results.items():
+        full = result["full"]
+        assert [hit["id"] for hit in full["hits"]] == ["monument-edge", "monument-high", "monument-low"]
+        explanations = indexed(full)
+        expected = {
+            ("monument-approximate", "approximate"),
+            ("monument-qualified", "approximate"),
+            ("monument-interval", "approximate"),
+            ("monument-competing", "disputed"),
+            ("monument-disputed", "disputed"),
+            ("monument-range", "disputed"),
+            ("monument-conflicting", "conflicting"),
+            ("monument-future", "after_cutoff"),
+            ("monument-high", "after_cutoff"),
+            ("monument-undated", "missing_date"),
+        }
+        assert explanations.keys() == expected, explanations.keys()
+        assert len(full["comparisonExplanations"]["items"]) == len(expected)
+        assert indexed(result["wide"]) == explanations
+        assert result["above"]["hits"] == [] and result["above"]["comparison"]["comparable"]
+        assert indexed(result["above"]) == explanations
+        conflict = explanations["monument-conflicting", "conflicting"]["evidence"]
+        assert [item["originalValue"] for item in conflict] == ["301 m", "310 m"]
+        assert [item["sources"][0]["id"] for item in conflict] == ["s1", "s2"]
+        approx = explanations["monument-approximate", "approximate"]
+        assert approx["reason"] == ("La valeur publiée est approximative." if lang == "fr"
+                                    else "The published value is approximate.")
+        [evidence] = approx["evidence"]
+        assert evidence == {
+            "anchor": "facts", "originalLabel": "Hauteur totale depuis 2020" if lang == "fr" else "Total height since 2020",
+            "originalValue": "302 m", "language": lang, "validFrom": "2020", "status": "estimated",
+            "sources": [SOURCE], "url": f"/{lang}/wiki/monument-approximate?lang={lang}-ca#facts",
+        }, evidence
+        dated = indexed(result["dated"])
+        day = next(item for entry in result["dated"]["comparisonExplanations"]["items"]
+                   if entry["id"] == "monument-high" and entry["code"] == "after_cutoff"
+                   for item in entry["evidence"] if item["originalValue"] == "0.301 km")
+        assert day["validFrom"] == "2020-06-15"
+        assert dated["monument-qualified", "approximate"]["evidence"][0]["validFrom"] == "2020-06"
+        assert dated["monument-undated", "missing_date"]["evidence"][0]["validFrom"] is None
+        later = indexed(result["later"])
+        assert later["monument-original", "after_cutoff"]["evidence"][0]["language"] == "en"
+        assert later["monument-original", "after_cutoff"]["evidence"][0]["validFrom"] == "9999"
+        assert indexed(result["river"])["river", "missing_date"]["evidence"][0]["validFrom"] is None
+        restricted = indexed(result["restricted"])
+        assert restricted.keys() == expected - {
+            ("monument-approximate", "approximate"), ("monument-conflicting", "conflicting"),
+        }
+        assert "monument-conflicting" in {hit["id"] for hit in result["restricted"]["hits"]}
+        assert result["first"] == full["hits"][:1] and result["second"] == full["hits"][1:2]
+        assert result["details"] == result["continued"]
+        assert result["rejected"] == [409, 400, 400]
+        assert "comparisonExplanations" not in result["plain"]
+        assert "comparisonExplanations" not in result["ambiguous"]
+        assert result["empty"]["comparisonExplanations"] == {"items": [], "truncated": False}
+        assert not result["empty"]["comparison"]["comparable"]
+        assert result["editionsChanged"] and result["after"]["comparisonExplanations"]["items"] == []
+        public = indexed(result["before"])["synthetic-monument", "approximate"]["evidence"][0]
+        assert public["sources"] == [
+            {"id": "synthetic-monument:1:s2", "title": "Synthetic estimate & note"}
+        ]
+        assert public["url"].endswith(f"?lang={lang}-ca#facts")
+        bounded = result["bounded"]["comparisonExplanations"]
+        assert bounded["truncated"] and [item["id"] for item in bounded["items"]] == [
+            f"subject-{i:02}" for i in range(20)
+        ]
+        html = result["html"]
+        assert ("Mesures écartées de la comparaison" if lang == "fr" else
+                "Measurements excluded from the comparison") in html
+        assert approx["reason"] in html and "Synthetic internal note" not in html
+        assert f'href="{evidence["url"]}"' in html
+
+
 def main():
     request = payload()
     response = subprocess.run(
@@ -338,9 +515,12 @@ def main():
         raise SystemExit(response.stderr.strip() or f"PHP exited with status {response.returncode}")
     assert not response.stderr, response.stderr
     cases = request["cases"]
-    check_results(cases, json.loads(response.stdout))
+    result = json.loads(response.stdout)
+    check_results(cases, result["results"])
+    check_explanations(result["explanations"])
     print("All 64 guided queries recognized in French and English.")
     print(f"{len(cases)} parse cases and {sum(case['search'] for case in cases)} search cases passed.")
+    print("Bilingual explanations, source withdrawal, date precision, cursor binding and wiki rendering passed.")
 
 
 if __name__ == "__main__":

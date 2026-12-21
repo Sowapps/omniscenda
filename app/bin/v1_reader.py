@@ -137,7 +137,7 @@ def search(ctx, data, lang):
     check_snapshot(data, edition)
     require(cursor_edition is None or cursor_edition == edition, "Search snapshot changed. Restart the search.", 409)
     end = offset + len(result["hits"])
-    details = {k: result[k] for k in ("comparison", "choices") if k in result}
+    details = {k: result[k] for k in ("comparison", "choices", "comparisonExplanations") if k in result}
     return {**details, "snapshot": edition, "hits": result["hits"], "total": result["total"],
             "next": f"{edition}-{binding}-{end}" if result["total"] > end else None}
 

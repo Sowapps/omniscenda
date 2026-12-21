@@ -6,6 +6,7 @@ namespace App\PrivateV1;
 
 final class MeasureFacts
 {
+    private const EXPLANATION_LIMIT = 20;
     private const NUMBER = '[0-9]+(?:[.,][0-9]+)?|[0-9]{1,3}(?:\h[0-9]{3})+(?:[.,][0-9]+)?';
     private const UNIT = 'km|kilometres?|kilometers?|m|metres?|meters?';
     private const DATE = '[0-9]{4}(?:-[0-9]{2}(?:-[0-9]{2})?)?|[a-z]+ [0-9]{4}';
@@ -24,9 +25,15 @@ final class MeasureFacts
      * @param array{category: string, property: string, operator: string, metres: string,
      *     scope: 'current'|'original', asOf: ?string} $filter
      */
-    public static function find(array $pages, array $filter, string $lang, bool &$comparable = false): array
-    {
+    public static function find(
+        array $pages,
+        array $filter,
+        string $lang,
+        bool &$comparable = false,
+        ?array &$explanations = null
+    ): array {
         $comparable = false;
+        $explanations = ['items'=>[], 'truncated'=>false];
         $category = $filter['category'];
         $property = $filter['property'];
         $original = $filter['scope'] === 'original';
@@ -39,7 +46,10 @@ final class MeasureFacts
         $asOf = $filter['asOf'];
         $cutoff = $filter['evaluatedOn'] ?? $asOf ?? gmdate('Y-m-d');
         $french = $lang === 'fr';
+        $needsStart = $monument && !$original;
+        $undatedPattern = $needsStart ? self::labelPattern($category, $property, false, true) : null;
         $hits = [];
+        ksort($pages, SORT_STRING);
         foreach ($pages as $id => $page) {
             $type = $page['technical']['type'] ?? '';
             if (($page['subject_id'] ?? '') === '' || $type === '') {
@@ -52,6 +62,8 @@ final class MeasureFacts
 
             $sources = array_column($page['sources'] ?? [], null, 'id');
             $facts = [];
+            $disputed = false;
+            $seen = [];
             foreach (self::directFacts($page['body']) as [$node, $item]) {
                 $refs = array_fill_keys($item['refs'] ?? [], true);
                 $cited = array_intersect_key($sources, $refs);
@@ -60,33 +72,57 @@ final class MeasureFacts
                     continue;
                 }
                 $label = MeasureQuery::normalize($item['title']);
-                if (preg_match($pattern, $label, $parts, PREG_UNMATCHED_AS_NULL) !== 1) {
+                if (preg_match($pattern, $label, $parts, PREG_UNMATCHED_AS_NULL) !== 1
+                    && ($undatedPattern === null
+                        || preg_match($undatedPattern, $label, $parts, PREG_UNMATCHED_AS_NULL) !== 1)) {
                     continue;
                 }
                 $date = isset($parts['date']) ? self::date($parts['date']) : null;
                 if (isset($parts['date']) && $date === null) {
                     continue;
                 }
+                // A dispute can use a range or words instead of a single number.
+                $value = $item['value'] ?? null;
+                $isDisputed = $item['status'] === 'disputed';
+                $fact = self::measurement($label, $parts, $value, $monument);
                 // A year or month is compared at the precision attested by the source.
-                if ($date === null ? $asOf !== null : $date > substr($cutoff, 0, strlen($date))) {
+                $dateReason = $date === null
+                    ? ($asOf !== null || $needsStart ? 'missing_date' : null)
+                    : ($date > substr($cutoff, 0, strlen($date)) ? 'after_cutoff' : null);
+                $disputed = $disputed || ($isDisputed && $dateReason === null);
+                $approximate = $fact !== null
+                    ? $item['status'] === 'estimated'
+                    : (!$isDisputed && is_string($value) && self::qualifiedValue($label, $parts, $value, $monument));
+                $reason = $dateReason ?? ($isDisputed ? 'disputed' : ($approximate ? 'approximate' : null));
+                if ($reason !== null) {
+                    if (!$explanations['truncated'] && ($fact !== null || $isDisputed || $approximate)
+                        && (is_int($value) || is_float($value) || (is_string($value) && trim($value) !== ''))) {
+                        // The same facts may appear in multiple direct facts blocks.
+                        $key = serialize([$reason, $item['title'], $value, $item['status'], $date, $refs]);
+                        if (!isset($seen[$key])) {
+                            $seen[$key] = true;
+                            self::explain($explanations, $page, (string) $id, $reason, [
+                                self::evidence($page, $node, $item, $date, $cited),
+                            ], $lang);
+                        }
+                    }
                     continue;
                 }
-                if ($item['status'] === 'disputed') {
-                    continue 2;
-                }
-                // A dispute can use a range or words instead of a single number.
-                $fact = self::measurement($label, $parts, $item['value'] ?? null, $monument);
-                if ($fact === null) {
+                if ($fact === null || count($facts) >= 2) {
                     continue;
                 }
                 [$metres, $antenna] = $fact;
                 $key = implode(':', [$metres, $date, $antenna]);
                 $facts[$key] ??= [$metres, $date, $antenna, $node, $item, $cited, $titles];
-                if (count($facts) > 1) {
-                    continue 2;
+                if (count($facts) === 2) {
+                    $pair = [];
+                    foreach ($facts as [, $start, , $anchor, $statement, $citations]) {
+                        $pair[] = self::evidence($page, $anchor, $statement, $start, $citations);
+                    }
+                    self::explain($explanations, $page, (string) $id, 'conflicting', $pair, $lang);
                 }
             }
-            if ($facts === []) {
+            if ($facts === [] || $disputed || count($facts) > 1) {
                 continue;
             }
             [$metres, $date, $antenna, $anchor, $item, $cited, $titles] = reset($facts);
@@ -114,16 +150,42 @@ final class MeasureFacts
                     'property' => $property,
                     'scope' => $filter['scope'],
                     'validFrom' => $date,
-                    'sources' => array_values(array_map(
-                        static fn (array $source): array => ['id' => $source['id'], 'title' => $source['title']],
-                        $cited
-                    )),
+                    'sources' => self::sourceTitles($cited),
                     'language' => $item['lang'] ?? 'und',
                 ],
             ];
         }
-        ksort($hits, SORT_STRING);
         return array_values($hits);
+    }
+
+    private static function explain(
+        array &$explanations, array $page, string $id, string $reason, array $evidence, string $lang
+    ): void {
+        if (count($explanations['items']) >= self::EXPLANATION_LIMIT) {
+            $explanations['truncated'] = true;
+            return;
+        }
+        $explanations['items'][] = [
+            'id'=>$id, 'title'=>$page['title'], 'language'=>$page['lang'] ?? 'und',
+            'code'=>$reason, 'reason'=>MeasureGuide::explanation($reason, $lang), 'evidence'=>$evidence,
+        ];
+    }
+
+    private static function evidence(array $page, string $anchor, array $item, ?string $date, array $cited): array
+    {
+        return [
+            'anchor'=>$anchor, 'originalLabel'=>$item['title'], 'originalValue'=>$item['value'],
+            'language'=>$item['lang'] ?? 'und', 'validFrom'=>$date, 'status'=>$item['status'],
+            'sources'=>self::sourceTitles($cited),
+        ] + (isset($page['url']) ? ['url'=>$page['url'] . '#' . rawurlencode($anchor)] : []);
+    }
+
+    private static function sourceTitles(array $cited): array
+    {
+        return array_values(array_map(
+            static fn (array $source): array => ['id'=>$source['id'], 'title'=>$source['title']],
+            $cited
+        ));
     }
 
     private static function directFacts(array $nodes): \Generator
@@ -137,15 +199,17 @@ final class MeasureFacts
                 continue;
             }
             foreach ($node['items'] as $item) {
-                if (in_array($item['status'] ?? '', ['documented', 'disputed'], true) && !isset($item['target'])) {
+                if (in_array($item['status'] ?? '', ['documented', 'estimated', 'disputed'], true)
+                    && !isset($item['target'])) {
                     yield [$node['key'], $item];
                 }
             }
         }
     }
 
-    private static function labelPattern(string $category, string $property, bool $original): ?string
-    {
+    private static function labelPattern(
+        string $category, string $property, bool $original, bool $undatedMonument = false
+    ): ?string {
         $label = match ("$category:$property") {
             'monument:height', 'building:height', 'tower:height', 'bridge:height' =>
                 'hauteur(?: totale)?(?: actuelle)?|(?:current )?(?:(?:overall|total) )?height',
@@ -160,7 +224,7 @@ final class MeasureFacts
 
         $unit = self::UNIT;
         $suffix = "(?: (?:en|in) (?<labelUnit>$unit)| *\((?<bracketUnit>$unit)\))?";
-        if ($category === 'monument') {
+        if ($category === 'monument' && !$undatedMonument) {
             // Preserve the label and period grammar used by PageSearch::findByHeight.
             $period = $original
                 ? self::ORIGINAL_HEIGHT . '(?: (?:en|in) (?<date>.+?))?'
@@ -176,6 +240,9 @@ final class MeasureFacts
                 . '|(?:original|initial) (?:(?:overall|total) )?height';
         } elseif ($property === 'height') {
             $label = "(?:$label)(?: (?<antenna>" . self::ANTENNA . '))?';
+        }
+        if ($undatedMonument) {
+            return "~\A(?:$label)$suffix\z~";
         }
         $date = self::DATE;
         $marker = $original ? 'depuis|since|en|in' : 'depuis|since';
@@ -234,6 +301,24 @@ final class MeasureFacts
             ? str_contains($label, 'avec antenne') || str_contains($label, 'including')
             : isset($labelParts['antenna']);
         return [$metres, $antenna];
+    }
+
+    private static function qualifiedValue(string $label, array $parts, string $value, bool $monument): bool
+    {
+        $text = MeasureQuery::normalize($value);
+        $prefix = 'environ|approximativement|approximat(?:ely|e)|about|around|roughly|circa|ca\.|approx\.?|~|≈';
+        if (preg_match("/\A(?:$prefix) *(?<value>.+)\z/u", $text, $match) === 1) {
+            return self::measurement($label, $parts, $match['value'], $monument) !== null;
+        }
+        $number = self::NUMBER;
+        $unit = self::UNIT;
+        if (preg_match("~\A(?:(?:de|entre|from|between) )?(?<low>$number) *(?<lowUnit>$unit)?"
+            . "(?: *[-–—] *| (?:a|et|to|and) )(?<high>$number) *(?<highUnit>$unit)?\z~u", $text, $match) !== 1) {
+            return false;
+        }
+        $lowUnit = $match['lowUnit'] ?: ($match['highUnit'] ?? '');
+        return self::measurement($label, $parts, $match['low'] . $lowUnit, $monument) !== null
+            && self::measurement($label, $parts, $match['high'] . ($match['highUnit'] ?? $lowUnit), $monument) !== null;
     }
 
     private static function date(string $date): ?string

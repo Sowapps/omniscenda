@@ -119,6 +119,11 @@ def comparison_journey(home):
     api = read(query)
     command = search(query)
     assert command["total"] == 2 and command["comparison"] == api["comparison"]
+    past = "fleuve > 1 km @ 1990-01-01"
+    explanations = read(past)["comparisonExplanations"]
+    assert search(past)["comparisonExplanations"] == explanations
+    assert {row["code"] for row in explanations["items"]} == {"after_cutoff"}
+    assert "masque" not in json.dumps(explanations)
     assert command["hits"][0]["measurement"] == api["hits"][0]["measurement"]
     measurement = api["hits"][0]["measurement"]
     assert measurement["originalValue"] == "1 040,5 km" and measurement["metres"] == "1040500"

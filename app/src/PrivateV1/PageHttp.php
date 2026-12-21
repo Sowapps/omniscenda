@@ -198,13 +198,9 @@ final class PageHttp
                     $pages[$hit['id']]['parents'] ?? [],
                     static fn(array $parent): bool => isset($urls[$parent['id']])));
             }
-            $featured = array_unique(array_merge(['omniscenda','osdemo-001','osdemo-022','osdemo-019'], array_keys($pages)));
-            foreach ($featured as $key) {
-                if ($query !== '' || count($options['home'] ?? []) >= 3) {
-                    break;
-                }
-                if (isset($pages[$key]['technical'], $urls[$key])) {
-                    $entry = $pages[$key];
+            // Let the home view choose diverse subjects from the entire authorized edition.
+            foreach ($query === '' ? $pages : [] as $key => $entry) {
+                if (isset($entry['technical'], $urls[$key])) {
                     $options['home'][] = ['id'=>$key, 'title'=>$entry['title'], 'anchor'=>'',
                         'lang'=>$entry['lang'], 'context_lang'=>$entry['technical']['languages']['type']['lang']
                             ?? $entry['technical']['lang'] ?? $lang,
