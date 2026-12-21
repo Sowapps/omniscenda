@@ -250,7 +250,15 @@ def suggestion_checks():
                 assert status == (400 if target == invalid else 200), (variant, target, status)
                 links = GuideLinks(document).links
                 assert not links, (variant, target, f"Expected zero suggestions; got {len(links)}")
-                assert Markup(document).tags("form", role="search", action=root)
+                markup = Markup(document)
+                assert markup.tags("form", role="search", action=root)
+                if target == home:
+                    sections = markup.tags("section", **{"class": "atlas-examples"})
+                    assert len(sections) == (0 if variant == "empty" else 1), (locale, variant)
+                    if variant == "withdrawn":
+                        # The held measurement leaves Amber readable. Indigo is inaccessible.
+                        assert markup.tags("a", href=f"{root}peak-amber?lang={locale}")
+                        assert not markup.tags("a", href=f"{root}peak-indigo?lang={locale}")
         for target, (status, document, _) in zip(targets, suggestion_routes("populated", targets)):
             assert status == (400 if target == invalid else 200), (target, status)
             links = GuideLinks(document).links
@@ -563,10 +571,8 @@ def has_destination(urls, path, *, query=None, fragment=""):
 
 
 def home_checks():
-    for lang, locale, empty_text in [
-        ("en", "en-gb", "No suggestions right now."),
-        ("fr", "fr-ca", "Aucune suggestion pour le moment."),
-    ]:
+    for locale in ("en-gb", "fr-ca"):
+        lang = locale[:2]
         root = f"/{lang}/wiki/"
         suffix = f"?lang={locale}"
         subjects = {
@@ -600,7 +606,9 @@ def home_checks():
             return Markup(section)
 
         populated = show(rows + rejected)
+        assert Markup(populated).tags("section", **{"class": "atlas-examples", "aria-labelledby": "atlas-explore"})
         examples = exploration(populated)
+        assert examples.tags("h2", id="atlas-explore")
         links = examples.links()
         assert len(links) == 3 and urls["botany"] in links and urls["harbour"] in links
         assert len(set(links) & {urls[target] for target in ("alpha", "beta", "delta")}) == 1
@@ -609,7 +617,7 @@ def home_checks():
         assert examples.tags("a", href=urls["harbour"], lang="en")
         assert examples.tags("p", **{"class": "context", "lang": "en"})
         assert "Harbour &amp; coast" in populated
-        assert empty_text not in populated and "Excluded " not in populated
+        assert "Excluded " not in populated
 
         botany = rows[3]
         alias = dict(botany, id="botany-alias")
@@ -617,21 +625,32 @@ def home_checks():
         assert exploration(sparse).links() == [urls["botany"]]
         withdrawn = dict(urls)
         del withdrawn["botany"]
-        assert not exploration(show([botany] + rejected, withdrawn)).tags("ul")
-        for empty in (show([], {}), show(rejected), show([botany], withdrawn)):
-            assert empty_text in empty and not exploration(empty).links()
-            assert Markup(empty).tags("form", role="search", action=root)
-            assert Markup(empty).tags("a", href=f"/requests/?lang={lang}")
+        for empty in (show([], {}), show(rejected), show([botany] + rejected, withdrawn)):
+            markup = Markup(empty)
+            assert not markup.tags("section", **{"class": "atlas-examples"})
+            assert not markup.tags("h2", id="atlas-explore")
+            assert markup.tags("form", role="search", action=root)
+            assert markup.tags("a", href=f"/requests/?lang={lang}")
 
         project = {"id": "omniscenda", "title": "Omniscenda"}
         project_path = root + "project"
         project_urls = dict(urls, omniscenda=project_path + suffix)
         with_project = show(rows + [project], project_urls)
-        assert len(exploration(with_project).links()) == 2
+        project_routes = [project_path, project_path + "/technical", f"/{lang}/history/omniscenda"]
+        selected = exploration(with_project).links()
+        assert len(selected) == 2 and all(route + suffix not in selected for route in project_routes)
         project_only = show([project] + rejected, project_urls)
-        assert empty_text in project_only
-        for route in (project_path, project_path + "/technical", f"/{lang}/history/omniscenda"):
-            assert Markup(project_only).links().count(route + suffix) == 1
+        markup = Markup(project_only)
+        assert not markup.tags("section", **{"class": "atlas-examples"})
+        assert not markup.tags("h2", id="atlas-explore")
+        assert markup.tags("form", role="search", action=root)
+        assert markup.tags("a", href=f"/requests/?lang={lang}")
+        for html in (with_project, project_only):
+            assert Markup(html).tags("section", **{"class": "project", "aria-labelledby": "atlas-project"})
+            panel = Markup(html.split('<section class="project"', 1)[1].split("</section>", 1)[0])
+            assert panel.tags("h2", id="atlas-project")
+            assert panel.tags("img", alt="")
+            assert panel.links() == [route + suffix for route in project_routes]
         assert 'class="project-links"' not in show([project])
 
 

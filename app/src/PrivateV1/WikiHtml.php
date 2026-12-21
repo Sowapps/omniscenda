@@ -20,7 +20,6 @@ final class WikiHtml
             'overview'=>'The same information can appear in an article and a technical record. See where it comes from and how it changes over time.',
             'read'=>'Read the article', 'need'=>'Can’t find what you’re looking for?', 'ask'=>'Make a request',
             'next' => 'Next results', 'home' => 'Explore the catalogue', 'back' => 'Back to search',
-            'homeEmpty' => 'No suggestions right now. Try searching by subject or keyword.',
             'intro' => 'Explore articles and trace the facts back to their sources.',
             'location' => 'Page location', 'subarticle' => 'Subarticle', 'articlePath' => 'Article path',
             'parentReturn' => 'Back to the parent article',
@@ -53,7 +52,6 @@ final class WikiHtml
             'overview'=>'Une même information peut apparaître dans un article et dans une fiche technique. Retrouvez son origine et suivez son évolution au fil des versions.',
             'read'=>'Lire l’article', 'need'=>'Vous ne trouvez pas ce que vous cherchez ?', 'ask'=>'Faire une demande',
             'next' => 'Résultats suivants', 'home' => 'Explorer le catalogue', 'back' => 'Retour aux résultats',
-            'homeEmpty' => 'Aucune suggestion pour le moment. Essayez une recherche par sujet ou par mot-clé.',
             'intro' => 'Explorez les articles et remontez aux sources.',
             'location' => 'Emplacement de la page', 'subarticle' => 'Sous-article', 'articlePath' => 'Chemin de l’article',
             'parentReturn' => 'Retour à l’article parent',
@@ -309,16 +307,20 @@ final class WikiHtml
         $hasProject = isset($examples['omniscenda']);
         unset($examples['omniscenda']);
         $highlights = self::destinations(array_values($examples), $urls, $t);
-        $html = '<section class="atlas-examples" aria-labelledby="atlas-explore"><h2 id="atlas-explore">'
-            . $t['home'] . '</h2>' . ($highlights !== '' ? $highlights : '<p>' . $t['homeEmpty'] . '</p>') . '</section>';
+        $html = '';
+        if ($highlights !== '') {
+            $html = '<section class="atlas-examples" aria-labelledby="atlas-explore"><h2 id="atlas-explore">'
+                . $t['home'] . '</h2>' . $highlights . '</section>';
+        }
 
         if ($hasProject) {
             // Derive the links from the canonical, readable project page in this edition.
             $article = $urls['omniscenda'];
             $technical = PagePaths::withLanguage(explode('?', $article, 2)[0] . '/technical', $requested);
             $history = PagePaths::withLanguage("/$lang/history/omniscenda", $requested);
-            $html .= '<section class="project"><img src="/reader/layers.svg" alt="" width="330" height="210">'
-                . '<div><strong>' . $t['discover'] . '</strong><h2>' . $t['project'] . '</h2>'
+            $html .= '<section class="project" aria-labelledby="atlas-project">'
+                . '<img src="/reader/layers.svg" alt="" width="330" height="210">'
+                . '<div><strong>' . $t['discover'] . '</strong><h2 id="atlas-project">' . $t['project'] . '</h2>'
                 . '<p>' . $t['overview'] . '</p><div class="project-links">';
             foreach ([[$article, 'book', 'read'], [$technical, 'data', 'technical'], [$history, 'clock', 'history']] as [$url, $icon, $label]) {
                 $html .= '<a href="' . self::escape($url) . '">' . self::icon($icon) . $t[$label] . '</a>';

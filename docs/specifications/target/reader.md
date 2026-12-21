@@ -2,7 +2,7 @@
 
 ## Catalogue on the home page
 
-Under the [repository catalogue clarification](../../decisions/README.md), show accessible articles from the active edition in Explore the catalogue whenever eligible knowledge exists. Check each link and keep the project introduction visually distinct at phone and desktop widths in both themes. Verify a populated FORGE home page and the search “montagnes de plus de 4 000 m” with Denali and Mount Whitney. Test an edition with only the project article and one with restricted articles. Avoid a redundant empty section and preserve access controls. The exact presentation in an empty edition remains open.
+Under the [repository catalogue clarification](../../decisions/README.md), verify the [home page contract](../current/wiki.md#navigation) on FORGE. Check each link on a populated home page and the visual separation between catalogue and project at phone and desktop widths in both themes. Follow links by keyboard in both languages. Verify the search “montagnes de plus de 4 000 m” with Denali and Mount Whitney. Include editions with only the project article and with restricted articles in integration checks.
 
 ## Typed search
 

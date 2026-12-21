@@ -202,6 +202,24 @@ async function main() {
                     assert.equal((await title.innerText()).trim(), 'OmniScenda', selector);
                 }
                 assert(await page.locator('link[rel~="icon"][href="/omniscenda.svg"]').count());
+                const selection = page.locator('.atlas-examples a');
+                assert(await selection.count() >= 2, 'The installed catalogue should offer two articles');
+                for (const link of await selection.all()) {
+                    await link.focus();
+                    const target = new URL(await link.getAttribute('href'), origin);
+                    await page.keyboard.press('Enter');
+                    await page.waitForURL(target.href);
+                    await page.goBack();
+                    await page.waitForURL(origin + wikiPath);
+                }
+                if (lang === 'fr' && width === 320) {
+                    const query = encodeURIComponent('montagnes de plus de 4 000 m');
+                    assert.equal((await page.goto(origin + wikiPath + '?q=' + query)).status(), 200);
+                    for (const slug of ['denali-montagne', 'mont-whitney']) {
+                        await checkLink(page.locator('main'), wikiPath + slug);
+                    }
+                    await page.goto(origin + wikiPath);
+                }
                 const project = page.locator('.project-links');
                 for (const href of [wikiPath + 'omniscenda', wikiPath + 'omniscenda/technical',
                     `/${lang}/history/omniscenda`]) {
@@ -244,6 +262,12 @@ async function main() {
                         checked ? 'light' : 'dark');
                     assert.equal(await theme.isChecked(), checked, 'Theme after reload');
                     await checkWidth();
+                    assert(await page.evaluate(() => {
+                        const panel = document.querySelector('.project');
+                        const selection = document.querySelector('.atlas-examples');
+                        return panel.getBoundingClientRect().top > selection.getBoundingClientRect().bottom
+                            && getComputedStyle(panel).backgroundColor !== getComputedStyle(selection).backgroundColor;
+                    }), 'Project and catalogue should be visually separate');
                     await page.goto(origin + '/' + lang + '/history/omniscenda');
                     const label = page.locator('.views [aria-current="page"]');
                     assert.match(await label.innerText(), lang === 'fr' ? /actuelle/ : /current/);
