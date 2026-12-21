@@ -4,41 +4,83 @@ from html.parser import HTMLParser
 import json
 from pathlib import Path
 import subprocess
-from urllib.parse import parse_qs, urlsplit
+import sys
+from urllib.parse import parse_qs, urlencode, urlsplit
 
 APP = Path(__file__).resolve().parents[1]
-RENDER = """
-require $argv[1];
-require dirname($argv[1]) . '/PagePaths.php';
-require dirname($argv[1]) . '/ReadingHtml.php';
-require dirname($argv[1]) . '/MeasureGuide.php';
+RENDER = r"""
+spl_autoload_register(static function (string $class) use ($argv): void {
+    if (str_starts_with($class, 'App\\PrivateV1\\')) {
+        require dirname($argv[1]) . '/' . substr($class, strlen('App\\PrivateV1\\')) . '.php';
+    }
+});
 $args = json_decode(stream_get_contents(STDIN), true, 512, JSON_THROW_ON_ERROR);
-echo App\\PrivateV1\\WikiHtml::render(...$args);
+echo App\PrivateV1\WikiHtml::render(...$args);
 """
 
 SERVE = r"""
+// Supply HTTP value objects and in-memory state while using production routing and projection.
 namespace Symfony\Component\HttpFoundation {
     class Request {
-        public function __construct(public object $query, public object $server) {}
+        public object $cookies;
+        public object $headers;
+        public function __construct(public object $query, public object $server) {
+            $this->cookies = $this->headers = new class {
+                public function has(string $key): bool { return false; }
+                public function get(string $key): ?string { return null; }
+            };
+        }
     }
     class Response {
-        public function __construct(public string $content, public int $status = 200) {}
+        public function __construct(public string $content, public int $status = 200, public array $headers = []) {}
+    }
+    class JsonResponse extends Response {
+        public function __construct(array $data, int $status = 200) {
+            parent::__construct(json_encode($data, JSON_THROW_ON_ERROR), $status);
+        }
     }
 }
 namespace App\PrivateV1 {
     class PageEdition {
         public static array $library;
+        public static ?array $state = null;
         public static function read(string $home, string $lang, bool $export, callable $build): array {
+            if (self::$state !== null) {
+                return $build(self::$state);
+            }
             return $lang === 'en-gb' && !$export ? self::$library : ['edition' => 'other-edition'];
         }
     }
 }
 namespace {
-    foreach (['PageHttp', 'PagePaths', 'ReadingHttp', 'WikiHtml', 'ReadingHtml'] as $class) {
-        require "$argv[1]/$class.php";
+    spl_autoload_register(static function (string $class) use ($argv): void {
+        $prefix = 'App\\PrivateV1\\';
+        if (str_starts_with($class, $prefix)) {
+            require $argv[1] . '/' . substr($class, strlen($prefix)) . '.php';
+        }
+    });
+    $args = json_decode(stream_get_contents(STDIN), true, 512, JSON_THROW_ON_ERROR);
+    if (isset($args['state'])) {
+        App\PrivateV1\PageEdition::$state = $args['state'];
+        putenv('OS_READER_MODE=' . $args['mode']);
+        putenv('OS_PAGE_MODE=pages');
+        $responses = [];
+        foreach ($args['targets'] as $target) {
+            $path = parse_url($target, PHP_URL_PATH);
+            $rawQuery = parse_url($target, PHP_URL_QUERY) ?? '';
+            $query = new class ($rawQuery) {
+                public function __construct(private string $raw) {}
+                public function all(): array { parse_str($this->raw, $params); return $params; }
+                public function get(string $key): string { return $this->raw; }
+            };
+            $request = new Symfony\Component\HttpFoundation\Request($query, $query);
+            $response = App\PrivateV1\Visitor::serve($request, $path, '');
+            $responses[] = [$response->status, $response->content, $response->headers];
+        }
+        echo json_encode($responses, JSON_THROW_ON_ERROR);
+        return;
     }
-    [$path, App\PrivateV1\PageEdition::$library] =
-        json_decode(stream_get_contents(STDIN), true, 512, JSON_THROW_ON_ERROR);
+    [$path, App\PrivateV1\PageEdition::$library] = $args;
     $query = new class { public function all(): array { return ['lang' => 'en-gb']; } };
     $server = new class { public function get(string $key): string { return 'lang=en-gb'; } };
     $request = new Symfony\Component\HttpFoundation\Request($query, $server);
@@ -82,6 +124,179 @@ class Markup(HTMLParser):
         return [attrs["href"] for attrs in self.tags("a") if "href" in attrs]
 
 
+class GuideLinks(HTMLParser):
+    def __init__(self, source):
+        super().__init__(convert_charrefs=True)
+        self.details = []
+        self.links = []
+        self.feed(source)
+
+    def handle_starttag(self, tag, attrs):
+        attrs = dict(attrs)
+        if tag == "details":
+            self.details.append("query-guide" in attrs.get("class", "").split())
+        if tag == "a" and any(self.details):
+            self.links.append(attrs["href"])
+
+    def handle_endtag(self, tag):
+        if tag == "details":
+            self.details.pop()
+
+
+def suggestion_state(variant):
+    policy = {"read": True, "reference": True, "quote": False, "export": False,
+              "revoked": False, "attribution": "Synthetic test data"}
+
+    def subject(identifier, kind, label, value, *, allowed=True, held=False):
+        measurement = {"id": "s2", "title": "Synthetic measurement",
+                       "url": f"https://example.invalid/measurement/{identifier}",
+                       "locator": "Table 2", "policy": policy}
+        if held:
+            measurement.update(researchCase="synthetic-addition", held=True)
+        return {
+            "id": identifier, "slug": identifier, "title": identifier.replace("-", " ").title(),
+            "kind": "subject", "type": kind, "lang": "fr", "revision": 1,
+            "published": True, "allowed": allowed, "lead": "Synthetic reader fixture.",
+            "leadRefs": ["s1"], "sections": [], "relations": [], "policy": policy,
+            "sources": [{"id": "s1", "title": "Synthetic public reference",
+                         "url": "https://example.invalid/fixture", "locator": "Table 1", "policy": policy},
+                        measurement],
+            "facts": [{"label": label, "value": value, "status": "documented", "reason": "", "refs": ["s2"]}],
+        }
+
+    if variant == "empty":
+        rows = []
+    elif variant == "single":
+        rows = [subject("peak-amber", "Montagne", "Altitude depuis 2001", "4 500 m")]
+    elif variant == "populated":
+        rows = [
+            subject("peak-amber", "Montagne", "Altitude depuis 2001", "4 500 m"),
+            subject("peak-indigo", "Montagne", "Altitude depuis 2008", "4 800 m"),
+            subject("peak-below", "Montagne", "Altitude depuis 2001", "1 000 m"),
+            subject("bridge-amber", "Pont", "Longueur totale depuis 1970", "2 500 m"),
+            subject("bridge-indigo", "Pont", "Longueur totale depuis 1975", "3 000 m"),
+            subject("river-amber", "Fleuve", "Longueur totale depuis 2000", "1 200 km"),
+            subject("river-indigo", "Fleuve", "Longueur totale depuis 2005", "1 400 km"),
+            subject("lake-private", "Lac", "Profondeur maximale depuis 2000", "150 m", allowed=False),
+            subject("lake-held", "Lac", "Profondeur maximale depuis 2000", "160 m", held=True),
+        ]
+    else:
+        assert variant == "withdrawn", variant
+        rows = [subject("peak-amber", "Montagne", "Altitude depuis 2001", "4 500 m", held=True),
+                subject("peak-indigo", "Montagne", "Altitude depuis 2008", "4 800 m", allowed=False)]
+    return {"catalog": {row["id"]: row for row in rows}}
+
+
+def suggestion_routes(variant, targets, mode="public"):
+    return json.loads(run_php(SERVE, APP / "src/PrivateV1", {
+        "state": suggestion_state(variant), "targets": targets, "mode": mode,
+    }))
+
+
+def suggestion_controls(locale, mountain, lake):
+    root = f"/{locale[:2]}/wiki/"
+    home = root + "?" + urlencode({"lang": locale})
+    search = reader_search_url(locale, mountain)
+    redirect, denied = suggestion_routes("populated", [home, search], mode="restricted")
+    assert redirect == [303, "", {"Location": f"/reader/versions?lang={locale[:2]}"}]
+    assert denied[0] == 403 and "hits" not in json.loads(denied[1])
+
+    queries = [mountain, mountain + " @ 2005-01-01", lake]
+    responses = suggestion_routes("populated", [reader_search_url(locale, q) for q in queries])
+    for (status, document, _), expected in zip(responses, [
+        {"peak-amber", "peak-indigo"}, {"peak-amber"}, set(),
+    ]):
+        assert status == 200, document
+        assert {hit["id"] for hit in json.loads(document)["hits"]} == expected, document
+
+    target = reader_search_url(locale, mountain, limit=1)
+    status, response, _ = suggestion_routes("populated", [target])[0]
+    assert status == 200, response
+    first = json.loads(response)
+    assert first["next"]
+    continuation = reader_search_url(locale, mountain, limit=1, cursor=first["next"])
+    status, response, _ = suggestion_routes("populated", [continuation])[0]
+    assert status == 200, response
+    second = json.loads(response)
+    assert second["next"] is None
+    assert {hit["id"] for hit in first["hits"] + second["hits"]} == {"peak-amber", "peak-indigo"}
+    assert suggestion_routes("withdrawn", [continuation])[0][0] == 409
+    status, response, _ = suggestion_routes("withdrawn", [reader_search_url(locale, "Peak Amber")])[0]
+    assert status == 200 and [hit["id"] for hit in json.loads(response)["hits"]] == ["peak-amber"]
+
+
+def reader_search_url(locale, query, **params):
+    return "/api/reader/search?" + urlencode(dict(lang=locale, q=query, **params))
+
+
+def suggestion_checks():
+    cases = [
+        ("en-gb", "mountains over 4 000 m", "lake depth > 100 m"),
+        ("fr-ca", "montagnes de plus de 4 000 m", "lac profondeur > 100 m"),
+    ]
+    for locale, mountain, lake in cases:
+        suggestion_controls(locale, mountain, lake)
+    print("Bilingual suggestion fixtures passed the rights, date, and pagination controls.")
+    for locale, mountain, _ in cases:
+        root = f"/{locale[:2]}/wiki/"
+        home = root + "?" + urlencode({"lang": locale})
+        search = root + "?" + urlencode({"lang": locale, "q": mountain})
+        invalid = root + "?" + urlencode({"lang": locale, "q": "monument > 300 invalid"})
+
+        targets = [home, search, invalid]
+        for variant in ("empty", "withdrawn", "single"):
+            for target, (status, document, _) in zip(targets, suggestion_routes(variant, targets)):
+                assert status == (400 if target == invalid else 200), (variant, target, status)
+                links = GuideLinks(document).links
+                assert not links, (variant, target, f"Expected zero suggestions; got {len(links)}")
+                assert Markup(document).tags("form", role="search", action=root)
+        for target, (status, document, _) in zip(targets, suggestion_routes("populated", targets)):
+            assert status == (400 if target == invalid else 200), (target, status)
+            links = GuideLinks(document).links
+            if target == home:
+                assert links, (locale, "No suggestions in the populated edition")
+            if not links:
+                continue
+            assert len(links) == len(set(links)), target
+            queries = []
+            for link in links:
+                url = urlsplit(link)
+                params = parse_qs(url.query, keep_blank_values=True, strict_parsing=True)
+                assert not (url.scheme or url.netloc or url.fragment) and url.path == root, link
+                assert params.get("lang") == [locale] and set(params) == {"lang", "q"}, link
+                query, = params["q"]
+                assert query.strip(), link
+                queries.append(query)
+
+            api_links = [reader_search_url(locale, query, limit=1) for query in queries]
+            results = suggestion_routes("populated", links + api_links)
+            counts = []
+            categories = set()
+            for query, html_result, api_result in zip(queries, results[:len(links)], results[len(links):]):
+                web_status, result, _ = html_result
+                api_status, payload, _ = api_result
+                assert web_status == api_status == 200, query
+                assert 'class="query-choices"' not in result, query
+                first = json.loads(payload)
+                assert not first.get("choices") and len(first["hits"]) == 1, (query, first)
+                destinations = result.split('<ul class="destinations">', 1)
+                assert len(destinations) == 2, (locale, query)
+                hit_links = Markup(destinations[1].split("</ul>", 1)[0]).links()
+                hit_url = urlsplit(first["hits"][0]["url"])
+                assert has_destination(hit_links, hit_url.path, query=query, fragment=hit_url.fragment), query
+                assert "lake-private" not in result, query
+                if "comparison" in first:
+                    assert not any(urlsplit(link).path.endswith("/lake-held") for link in hit_links), query
+                    categories.add(first["comparison"]["category"])
+                counts.append(1 if first["next"] is None else 2)
+
+            multi = sum(count >= 2 for count in counts)
+            assert 5 * multi >= 4 * len(counts), (locale, target, multi, len(counts))
+            if target == home:
+                assert len(categories) >= 2, (locale, categories)
+                print(f"{locale}: {len(counts)} rendered suggestions with hits, {multi} with at least two.")
+
+
 def render(page, urls, lang, query="", hits=None, **options):
     args = [page, urls, lang, query, hits or [], options]
     return run_php(RENDER, APP / "src/PrivateV1/WikiHtml.php", args)
@@ -90,7 +305,7 @@ def render(page, urls, lang, query="", hits=None, **options):
 def run_php(script, path, args):
     result = subprocess.run(
         ["php", "-d", "display_errors=stderr", "-r", script, str(path)],
-        input=json.dumps(args), capture_output=True, check=True, text=True, encoding="utf-8",
+        input=json.dumps(args), capture_output=True, check=True, text=True, encoding="utf-8", timeout=15,
     )
     assert not result.stderr, result.stderr
     return result.stdout
@@ -622,8 +837,13 @@ def main():
     source_fact_language_checks()
     reader_route_checks()
     technical_source_checks()
+    suggestion_checks()
     print("Wiki rendering checks passed in French and English.")
 
 
 if __name__ == "__main__":
-    main()
+    if len(sys.argv) > 1 and sys.argv[1] == "--suggestion-route":
+        _, _, variant, target = sys.argv
+        print(json.dumps(suggestion_routes(variant, [target])[0]))
+    else:
+        main()

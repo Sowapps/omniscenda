@@ -1,5 +1,6 @@
-// Read-only Playwright check against the local project article.
+// Read-only Playwright checks. Run with --suggestions for the offline catalogue journey.
 const assert = require('node:assert/strict');
+const { execFileSync } = require('node:child_process');
 const fs = require('node:fs');
 const path = require('node:path');
 function playwright() {
@@ -15,6 +16,111 @@ function playwright() {
     }
 }
 const { chromium } = require(playwright());
+
+async function suggestionJourney(browser) {
+    const origin = 'http://wiki-fixture.invalid';
+    const app = path.resolve(__dirname, '../../../app');
+    let edition = 'empty';
+    const context = await browser.newContext({ serviceWorkers: 'block' });
+    try {
+        await context.route('**/*', async route => {
+            const url = new URL(route.request().url());
+            if (url.origin !== origin) return route.abort();
+            if (['/reader/wiki.css', '/reader/wiki.js'].includes(url.pathname)) {
+                return route.fulfill({ path: path.join(app, 'public/visitor', path.basename(url.pathname)) });
+            }
+            if (!/^\/(en|fr)\/wiki\//.test(url.pathname)) return route.abort();
+            const [status, body, headers] = JSON.parse(execFileSync('python3', [
+                '-IB', path.join(app, 'tests/v1-wiki.py'), '--suggestion-route', edition, url.pathname + url.search
+            ], { encoding: 'utf8', timeout: 5000 }));
+            return route.fulfill({ status, body, headers, contentType: 'text/html; charset=utf-8' });
+        });
+        const page = await context.newPage();
+        page.setDefaultTimeout(4500);
+        const checkWidth = async () => assert(
+            await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), page.url());
+        for (const [family, locale, width, bridge] of [
+            ['fr', 'fr-ca', 320, 'pont > 100 m'],
+            ['en', 'en-gb', 1440, 'bridge > 100 m']
+        ]) {
+            await page.setViewportSize({ width, height: 900 });
+            const root = origin + '/' + family + '/wiki/';
+            const home = root + '?lang=' + locale;
+            const guide = page.locator('.query-guide');
+            const links = guide.locator('a');
+            const search = page.locator('form.search input[name=q]');
+            edition = 'empty';
+            assert.equal((await page.goto(home)).status(), 200);
+            assert.equal(await links.count(), 0, 'No suggestion links in an empty edition');
+            await search.fill('Peak Amber');
+            await search.press('Enter');
+            await page.waitForURL(url => url.searchParams.get('q') === 'Peak Amber');
+            assert.equal(new URL(page.url()).searchParams.get('lang'), locale);
+            assert.equal(await page.locator('.destinations').count(), 0);
+            await checkWidth();
+
+            edition = 'populated';
+            assert.equal((await page.goto(home)).status(), 200);
+            assert.equal(await guide.evaluate(el => el.open), false);
+            await guide.locator(':scope > summary').focus();
+            await page.keyboard.press('Enter');
+            assert.equal(await guide.evaluate(el => el.open), true);
+            await checkWidth();
+            const groups = guide.locator('.query-list details');
+            for (const summary of await groups.locator('summary').all()) {
+                if (!await summary.evaluate(el => el.parentElement.open)) await summary.click();
+                await checkWidth();
+            }
+            const urls = await links.evaluateAll(nodes => nodes.map(node => node.href));
+            assert(urls.length > 0, 'Populated edition should offer search examples');
+            assert.equal(new Set(urls).size, urls.length);
+            for (const url of urls) {
+                const target = new URL(url);
+                assert.equal(target.origin + target.pathname, root);
+                assert.equal(target.searchParams.get('lang'), locale);
+                assert(target.searchParams.get('q')?.trim(), url);
+            }
+            const first = guide.locator('a:visible').first();
+            const clicked = await first.evaluate(node => node.href);
+            await first.focus();
+            await page.keyboard.press('Enter');
+            await page.waitForURL(clicked);
+            let multiple = 0;
+            for (const url of [clicked, ...urls.filter(url => url !== clicked)]) {
+                if (url !== clicked) assert.equal((await page.goto(url)).status(), 200, url);
+                const results = page.locator('.destinations > li');
+                const count = await results.count();
+                assert(count >= 1, url);
+                if (count >= 2) multiple++;
+                assert.equal(await page.locator('.query-choices').count(), 0, url);
+                assert.equal(await search.inputValue(), new URL(url).searchParams.get('q'));
+                await checkWidth();
+            }
+            assert(5 * multiple >= 4 * urls.length, `${locale}: ${multiple}/${urls.length} multi-result examples`);
+            console.log(`PASS ${locale} browser suggestions: ${urls.length} with hits, ${multiple} with at least two`);
+
+            assert.equal((await page.goto(root + '?' + new URLSearchParams({ lang: locale, q: bridge }))).status(), 200);
+            const choices = page.locator('.query-choices a');
+            assert.equal(await choices.count(), 2);
+            await checkWidth();
+            await choices.first().focus();
+            await page.keyboard.press('Enter');
+            await page.locator('.search-term').waitFor();
+            assert.equal(new URL(page.url()).searchParams.get('lang'), locale);
+            assert.match(await search.inputValue(), /longueur|length/);
+            await checkWidth();
+
+            edition = 'withdrawn';
+            assert.equal((await page.goto(home)).status(), 200);
+            assert.equal(await links.count(), 0, 'Withdrawn measurements should no longer supply examples');
+            await search.fill('Peak Amber');
+            await search.press('Enter');
+            await page.locator('.destinations > li').waitFor();
+        }
+    } finally {
+        await context.close();
+    }
+}
 
 async function main() {
     const browser = await chromium.launch({ headless: true });
@@ -33,6 +139,8 @@ async function main() {
             console.log('ready');
             return;
         }
+        await suggestionJourney(browser);
+        if (process.argv[2] === '--suggestions') return;
         const port = Number(process.env.OS_PRIVATE_PORT || 18090);
         assert(Number.isInteger(port) && port > 1023 && port <= 65535);
         const origin = 'http://127.0.0.1:' + port;
@@ -150,38 +258,6 @@ async function main() {
                 }
             }
         }
-        for (const [family, locale] of [['fr', 'fr-ca'], ['en', 'en-gb']]) {
-            await page.setViewportSize({width: family === 'fr' ? 320 : 1440, height: 900});
-            await page.goto(origin + '/' + family + '/wiki/?lang=' + locale);
-            const guide = page.locator('.query-guide');
-            assert.equal(await guide.evaluate(el => el.open), false);
-            await guide.locator(':scope > summary').focus();
-            await page.keyboard.press('Enter');
-            const groups = guide.locator('.query-list details');
-            assert.equal(await groups.count(), 5);
-            for (const summary of await groups.locator('summary').all()) {
-                await summary.click();
-                await checkWidth();
-            }
-            const queries = (await groups.locator('a').evaluateAll(nodes => nodes.map(node => node.href)));
-            assert.equal(new Set(queries).size, 34);
-            const radius = family === 'fr' ? 'rayon moyen volumétrique' : 'volumetric mean radius';
-            assert.equal(queries.filter(url => new URL(url).searchParams.get('q').includes(radius)).length, 2);
-            assert(queries.every(url => new URL(url).searchParams.get('lang') === locale));
-            await groups.nth(2).locator('summary').click();
-            await groups.nth(2).locator('a').first().click();
-            const choices = page.locator('.query-choices a');
-            await choices.first().waitFor();
-            assert.equal(await choices.count(), 2);
-            await checkWidth();
-            await choices.first().focus();
-            await page.keyboard.press('Enter');
-            await page.locator('.search-term').waitFor();
-            assert.equal(new URL(page.url()).searchParams.get('lang'), locale);
-            assert.match(await page.locator('input[name="q"]').inputValue(), /longueur|length/);
-            await checkWidth();
-        }
-        console.log('PASS bilingual comparison examples, bridge clarification and regional language retention');
         const icon = await page.request.head(origin + '/omniscenda.svg');
         assert.equal(icon.status(), 200);
         assert.match(icon.headers()['content-type'], /^image\/svg\+xml/);

@@ -18,9 +18,7 @@ Add a reviewed rename workflow that records competing names, rejected alternativ
 
 Verify that the parent graph stays complete when the original link is hidden in an inclusion. Add a direct path from source citations to their authorized detail.
 
-## Useful search examples
-
-Under the [useful search decision](../../decisions/README.md), replace the static guide with suggestions relevant to the effective reader edition. Every proposed search in both languages must yield at least one permitted result. At least 80% should return two or more. Omit empty and ambiguous suggestions. Preserve useful variety and offer a usable search when none qualify. Check real result links, permissions, dates, pagination, performance, and small and empty catalogues. Diagnose mountains over 4 000 m on each available instance. Keep strict comparisons intact.
+The [current guide](../current/wiki.md) selects useful searches within one readable edition. Under the [useful search decision](../../decisions/README.md), verify the resulting coverage on each available hosted catalogue. Extend performance measurement as the number of subject classes grows.
 
 ## Exploring the growing catalogue
 
