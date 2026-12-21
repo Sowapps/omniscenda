@@ -45,6 +45,7 @@ def validate(manifest):
             require(type(job['seconds']) is int and 1<=job['seconds']<=3600,
                     'Specify a native batch timeout between 1 and 3600 seconds')
         else:
+            require('seconds' not in job,'The batch timeout is only available for Codex')
             require(job.get('isolation','bubblewrap')=='bubblewrap','Unsupported Claude isolation')
         require(re.fullmatch('[a-zA-Z0-9][a-zA-Z0-9._-]{0,79}',job['model']),'Invalid model')
         require(job['effort'] in ('low','medium','high','xhigh'),'Invalid effort')

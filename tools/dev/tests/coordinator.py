@@ -6,6 +6,7 @@ import runpy
 import sys
 import subprocess
 import tempfile
+import time
 import unittest
 from unittest.mock import patch
 agents = Path(__file__).resolve().parents[1] / "agents"
@@ -49,6 +50,22 @@ time.sleep(0.65)
                 run(['/usr/bin/sleep','3'],lambda:False)
             self.assertEqual(run(['/usr/bin/true']),0)
 
+    def test_deadline_survives_slow_checkpoint(self):
+        with tempfile.TemporaryDirectory() as work:
+            calls = []
+            def slow():
+                calls.append(True)
+                time.sleep(1.6)
+                return True
+            # The worker must stop the client while the supervisor is still busy.
+            command = [sys.executable,'-IB','-c',
+                       "import time,pathlib;time.sleep(1.35);pathlib.Path('late').touch()"]
+            code = coordinator.supervise(command,work,123,1,slow,
+                                          dict(PATH=os.environ['PATH'], HOME=work),interval=0.1)
+            self.assertEqual(code,124)
+            self.assertEqual(calls,[True])
+            self.assertFalse((Path(work)/'late').exists())
+
     def test_foreign_server_keeps_its_identically_named_session(self):
         with tempfile.TemporaryDirectory(dir='/tmp') as tmp:
             sock = str(Path(tmp)/'control')
@@ -66,11 +83,39 @@ time.sleep(0.65)
             finally:
                 subprocess.run([*server,'kill-session','-t','=os-123'],check=True)
 
+    def test_shutdown_checks_the_result_and_retries_only_its_session(self):
+        real_run = subprocess.run
+        attempts = []
+        def flaky(argv, **kwargs):
+            if 'kill-session' in argv:
+                attempts.append(argv)
+                if len(attempts) == 1:
+                    return subprocess.CompletedProcess(argv, 1)
+            return real_run(argv, **kwargs)
+        with tempfile.TemporaryDirectory() as work, patch('subprocess.run', flaky):
+            with self.assertRaisesRegex(RuntimeError,'Quota'):
+                coordinator.supervise(['/usr/bin/sleep','5'],work,123,6,lambda:False,
+                                      dict(PATH=os.environ['PATH'], HOME=work),interval=0.1)
+        self.assertEqual(len(attempts),2)
+        self.assertEqual(attempts[0],attempts[1])
+        self.assertEqual(attempts[0][-2:],['-t','=os-123'])
+        self.assertFalse(Path(attempts[0][2]).exists())
+
+    def test_unconfirmed_shutdown_fails(self):
+        with patch.object(coordinator,'stopped',return_value=False), patch('time.sleep'):
+            def unavailable(*args):
+                raise subprocess.TimeoutExpired(args, 5)
+            with self.assertRaisesRegex(RuntimeError,'Cannot verify shutdown'):
+                coordinator.close_session(unavailable,'os-123','fixture')
+
     def test_native_default(self):
         job=dict(issue=7,id='T',type='reviewer',base='0'*40,provider='codex',
                  effort='low',model='fixture',brief='test')
         validate(dict(repository='Sowapps/omniscenda',missions=[job]))
         self.assertEqual((job['isolation'],job['seconds']),('native',900))
+        with self.assertRaisesRegex(ValueError,'only available for Codex'):
+            validate(dict(repository='Sowapps/omniscenda',missions=[
+                dict(job,provider='claude',isolation='bubblewrap')]))
 
     def test_role_specific_sandbox_and_catalog(self):
         job=dict(id='T',type='executor',base='0'*40,provider='codex',
