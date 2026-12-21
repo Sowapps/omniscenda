@@ -72,7 +72,20 @@ def execute(args):
             env={name:os.environ[name] for name in
                  ('PATH','HOME','USER','LOGNAME','LANG','LC_ALL','TERM','COLORTERM','TZ')
                  if name in os.environ}
-            result=sp.run(cmd,pass_fds=(lock,),cwd=work,env=env)
+            report=folder/'REPORT.md'
+            if not args.interactive and (report.exists() or report.is_symlink()):
+                require(args.retry_failed and report.is_file() and not report.is_symlink(),
+                        'Preserve the previous report before retrying')
+                archive=Path(tempfile.mkdtemp(prefix='failed-', dir=folder))
+                report.rename(archive/'REPORT.md')
+            if engine=='claude' and not args.interactive:
+                with report.open('x') as out:
+                    result=sp.run(cmd,pass_fds=(lock,),cwd=work,env=env,stdout=out)
+            else:
+                result=sp.run(cmd,pass_fds=(lock,),cwd=work,env=env)
+            if result.returncode==0 and not args.interactive:
+                require(report.is_file() and not report.is_symlink() and report.read_text().strip(),
+                        'Client returned without a report')
             code=result.returncode
             return code
         finally:

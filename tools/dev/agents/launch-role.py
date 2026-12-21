@@ -30,7 +30,7 @@ def command(job, work, interactive):
               '--ro-bind','/etc','/etc','--dir','/session',
               '--setenv','HOME','/session','--setenv','LANG','C.UTF-8',
               '--setenv','TERM',os.getenv('TERM','xterm'),'--setenv','PATH','/usr/bin:/bin',
-              '--bind',str(work),'/work','--chdir','/work']
+              '--ro-bind' if job['type']=='reviewer' else '--bind',str(work),'/work','--chdir','/work']
         for name in ['bin','sbin','lib','lib64']:
             if Path('/'+name).exists():
                 args.extend(['--symlink','usr/'+name,'/'+name])
@@ -42,12 +42,11 @@ def command(job, work, interactive):
         args+=['--ro-bind',str(binary),'/client-bin','--setenv','DISABLE_AUTOUPDATER','1']
         cli=['/client-bin','--restricted','--strict-mcp-config','--mcp-config','{"mcpServers":{}}',
              '--disable-slash-commands','--model',job['model'],'--effort',job['effort'],
-             '--tools','Bash,Edit,Glob,Grep,Read,Write']
+             '--tools','Bash,Glob,Grep,Read' if job['type']=='reviewer' else 'Bash,Edit,Glob,Grep,Read,Write']
         if not interactive:
             cli+=['--print']
         cli=args+['--']+cli
-    report = ('Présente les résultats, preuves et limites dans ta réponse finale.'
-              if engine=='codex' else 'Consigne les résultats, preuves et limites dans REPORT.md.')
+    report = 'Présente les résultats, preuves et limites dans ta réponse finale.'
     prompt=('Mission '+job['id']+' ('+job['type']+'). Travaille dans le dossier courant, copie du commit '+job['base']+
             '. Aucun sous-agent, aucun envoi, aucun accès opérateur ni publication. Respecte le périmètre. '
             'Ne consulte ni les fichiers du client, ni ses accès. N’utilise aucun crédit supplémentaire. '
