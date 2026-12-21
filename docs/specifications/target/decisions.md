@@ -2,6 +2,8 @@
 
 ## End-to-end editorial autonomy
 
+For the [21 December automated decision requirement](../../decisions/README.md), preserve explicit human refusals and expiry limits across verifier restrictions and renewals. Reject a revoked agent review at preview, recording and application, including an agent registered before editorial roles. Distinguish application of a decision from actual reader visibility. Test a valid private decision whose sources do not permit public display.
+
 Under the [21 December editorial autonomy clarification](../../decisions/README.md), authorized AI agents must be able to complete the ordinary knowledge lifecycle without a human performing or approving any editorial step. Humans may validate, challenge, countervalidate and correct outcomes. Preserve the authority of an explicit human decision and its history. No human response is required for work without such an intervention. This supersedes any interpretation that separate human controllers or a human evidence check are mandatory for automated cases.
 
 See [current acquisition](../current/acquisition.md) for the automated route and [current access](../current/access.md) for scoped identities. Extend qualification from individual transitions to a full hosted cycle with a protected human intervention before and after application. Include a correction, a contested decision, interrupted work, expired grants, exhausted budgets and a recovery rehearsal with dedicated credentials. Confirm the full matrix on HTTP and in the console, including negative cases. Check independent judgement across different clients when another approved provider is available. Preserve the provenance of each finding and any dissent beyond the life of a client session.
