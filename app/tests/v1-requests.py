@@ -13,6 +13,8 @@ from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "bin"))
 import v1_requests as requests
+import v1_api
+import v1_decisions
 from v1_requests import access
 from requests_store import Conflict, InvalidInput, NotFound, RequestStore
 from v1_core import Context, Problem, connect
@@ -76,6 +78,185 @@ class RequestStoreTests(unittest.TestCase):
             ctx.public = False
             ctx.token = token
             return requests.replay(ctx, data) if replay else requests.handle(ctx, data)
+
+    def trace_call(self, op, data, *, cli=True, path=None, actor=None):
+        actor = dict(v1_api.FOUNDER) if actor is None else actor
+        message = {"op": op, "home": str(self.home.resolve()), "public": True,
+                   "cli": cli, "body": json.dumps(data), "path": path or {}}
+        with patch.object(v1_api, "identity", return_value=(actor, None)), patch(
+                "v1_requests.catalogue", return_value={"articles": self.trace_pages}):
+            return v1_api.run(message)
+
+    def trace_context(self, db, op, domain="general"):
+        return Context(db, self.home.resolve(), v1_api.FOUNDER, op, domain, now=123)
+
+    def trace_grant(self, principal, actions, *, domain="general"):
+        with closing(connect(self.home.resolve())) as db:
+            ctx = self.trace_context(db, "O07", domain)
+            if ctx.get("actor", principal, optional=True, global_scope=True) is None:
+                ctx.save("actor", principal, {"kind": "human", "controller": principal,
+                                              "expires": None, "suspensions": {}})
+            return ctx.save("grant", "grant-" + principal + "-" + domain + "-" + actions[0], {
+                "principal": principal, "actions": actions, "ceiling": 1,
+                "issuedAt": 123, "expires": 2**63 - 1,
+            })
+
+    def trace_fixture(self):
+        self.trace_pages = [measure_page("alder", "Alder", "River", measure_fact("Length", "57 km"))]
+        receipt = self.trace_call("A19", {"text": "Alder: length; Alder: elevation", "locale": "en",
+                                         "requestId": "trace-create"})
+        latest = last_assessment(receipt)
+        part, = [part for part in latest["parts"] if part["disposition"] == "gap"]
+        with closing(connect(self.home.resolve())) as db:
+            proposal = self.trace_context(db, "P03").save("proposal", "alder-correction", {
+                "type": "correction", "status": "draft", "base": {"id": "alder", "revision": 1},
+            })
+        link = {"partId": part["id"], "targetId": part["targetId"], "proposalId": proposal["id"],
+                "proposalRevision": proposal["revision"]}
+        return receipt, {"id": receipt["id"], "revision": receipt["revision"],
+                         "previousAssessmentId": latest["id"], "action": "link", "link": link,
+                         "assessment": {"reason": "Research the missing elevation."}, "requestId": "trace-write"}
+
+    def trace_apply(self, ctx, proposal, key, *, outcome="request-changes"):
+        draft = dict(proposal, status="pending")
+        ctx.op = "P08"
+        pending = ctx.save("proposal", draft["id"], draft, draft["revision"])
+        ctx.op = "D07"
+        ctx.save("decision", key, {
+            "kind": "proposal", "subjectId": pending["id"], "subjectRevision": pending["revision"],
+            "status": "recorded", "effectiveAt": ctx.now, "recordAction": "D07", "outcome": outcome,
+            "authority": v1_decisions.principal(ctx), "impact": {"targets": ["subject", "wiki"]},
+        })
+        head_key = v1_decisions.scoped_key("head", ctx, "proposal", pending["id"])
+        old = ctx.get("decision_head", head_key, optional=True)
+        ctx.save("decision_head", head_key, {"decisionId": key}, old["revision"] if old else 0)
+        ctx.op = "D13"
+        with patch.object(v1_decisions, "review_for_decision"):
+            result = v1_decisions.apply_decision(ctx, {
+                "id": key, "decisionId": key, "revision": pending["revision"],
+            })
+        return result["subject"]
+
+    def test_intake_trace_survives_application_replay_and_withdrawal(self):
+        receipt, data = self.trace_fixture()
+        key = receipt["id"]
+        query = {"scope": "review"}
+        self.assertEqual(self.trace_call("A21", query, cli=False, path={"id": key})["intakeOrigins"], [])
+        linked = self.trace_call("A23", data)
+        self.assertEqual(linked["state"], "partially-satisfied")
+        self.assertEqual(linked["history"], receipt["history"])
+        link, = linked["intakeOrigins"]
+        self.assertEqual(link["appliedDecisions"], [])
+        self.assertEqual(self.trace_call("A23", dict(data, requestId="duplicate-link")), linked)
+        with self.assertRaisesRegex(Problem, "Idempotency key already used"):
+            self.trace_call("A23", dict(data, assessment={"reason": "Changed."}))
+        with self.assertRaisesRegex(Problem, "different rationale"):
+            self.trace_call("A23", dict(data, requestId="changed-link", assessment={"reason": "Changed."}))
+
+        with closing(connect(self.home.resolve())) as db, db:
+            db.execute("BEGIN IMMEDIATE")
+            ctx = self.trace_context(db, "P03")
+            proposal = ctx.get("proposal", link["proposalId"])
+            applied = self.trace_apply(ctx, proposal, "decision-exact")
+        current = self.trace_call("A21", query, cli=False, path={"id": key})["intakeOrigins"][0]
+        decision, = current["appliedDecisions"]
+        self.assertTrue(decision["controlling"] and decision["effective"])
+
+        with closing(connect(self.home.resolve())) as db, db:
+            db.execute("BEGIN IMMEDIATE")
+            retargeted = dict(applied, base={"id": "other", "revision": 1})
+            self.trace_apply(self.trace_context(db, "P03"), retargeted, "decision-unrelated")
+
+        seen = self.trace_call("A21", query, cli=False, path={"id": key})
+        applied, = seen["intakeOrigins"][0]["appliedDecisions"]
+        self.assertEqual(applied, {"id": "decision-exact", "subjectRevision": 2, "appliedRevision": 3,
+                                   "outcome": "request-changes", "appliedAt": 123, "controlling": False,
+                                   "effective": False, "wikiStatus": "queued"})
+        self.assertEqual(self.trace_call("A23", {k: v for k, v in data.items() if k != "id"},
+                                         cli=False, path={"id": key}), seen)
+        self.assertNotIn("intakeOrigins", self.trace_call("A21", {"id": key}))
+        self.assertNotIn("decision-exact", json.dumps(self.trace_call("A20", {"scope": "review"})))
+        self.assertNotIn(key, json.dumps(self.trace_call("A28", {})))
+        self.trace_call("A22", {"id": key, "revision": 1, "action": "withdraw", "reason": "Done",
+                                "requestId": "withdraw-request"})
+        withdrawn = self.trace_call("A23", data)
+        self.assertEqual(withdrawn["state"], "withdrawn")
+        self.assertEqual(withdrawn["intakeOrigins"], seen["intakeOrigins"])
+        with self.assertRaisesRegex(Problem, "no longer accepts new links"):
+            self.trace_call("A23", dict(data, revision=2, requestId="new-after-withdrawal"))
+
+    def test_intake_trace_reuses_work_for_independent_receipts(self):
+        first, data = self.trace_fixture()
+        other = {"id": "second-reader"}
+        self.trace_grant(other["id"], ["A19", "A21"])
+        second = self.trace_call("A19", dict(first["payload"], requestId="other-intake"), actor=other)
+        prior = last_assessment(second)
+        part, = [part for part in prior["parts"] if part["disposition"] == "gap"]
+        self.assertEqual(part["targetId"], data["link"]["targetId"])
+        self.trace_call("A23", data)
+        self.trace_call("A23", dict(data, id=second["id"], previousAssessmentId=prior["id"],
+                                    link=dict(data["link"], partId=part["id"]), requestId="other-link"))
+        with self.assertRaises(Problem) as denied:
+            self.trace_call("A21", {"id": first["id"]}, actor=other)
+        self.assertEqual(denied.exception.status, 404)
+        self.assertNotIn("intakeOrigins", self.trace_call("A21", {"id": second["id"]}, actor=other))
+        self.trace_call("A22", {"id": first["id"], "revision": 1, "action": "withdraw", "reason": "Done",
+                                "requestId": "withdraw-one"})
+        self.trace_call("A22", {"id": first["id"], "revision": 2, "action": "archive", "reason": "Archive",
+                                "requestId": "archive-one"})
+        self.trace_call("A23", {"id": second["id"], "revision": 1, "action": "resolve",
+                                "previousAssessmentId": prior["id"], "assessment": assessment(),
+                                "requestId": "refresh-other"})
+        first_review = self.trace_call("A21", {"id": first["id"], "scope": "review"})
+        second_review = self.trace_call("A21", {"id": second["id"], "scope": "review"})
+        self.assertTrue(first_review["archived"])
+        self.assertEqual(second_review["state"], "partially-satisfied")
+        self.assertEqual(first_review["intakeOrigins"][0]["proposalId"],
+                         second_review["intakeOrigins"][0]["proposalId"])
+        self.assertNotIn(first["id"], json.dumps(second_review))
+        self.assertTrue(self.store.show_target(part["targetId"])["active"])
+
+    def test_intake_trace_rejects_wrong_authority_identity_and_versions(self):
+        receipt, data = self.trace_fixture()
+        other = {"id": "other-reader"}
+        self.trace_grant(other["id"], ["A21", "A23"])
+        self.trace_grant(other["id"], ["D09"], domain="elsewhere")
+        with self.assertRaises(Problem) as denied:
+            self.trace_call("A23", data, actor=other)
+        self.assertEqual(denied.exception.status, 403)
+        with self.assertRaises(Problem) as denied:
+            self.trace_call("A21", {"id": receipt["id"], "scope": "review"}, actor=other)
+        self.assertEqual(denied.exception.status, 403)
+        with self.assertRaises(Problem) as missing:
+            self.trace_call("A21", {"id": receipt["id"]}, actor=other)
+        self.assertEqual(missing.exception.status, 404)
+        with closing(connect(self.home.resolve())) as db:
+            for name, domain in (("other-subject", "general"), ("other-domain", "elsewhere")):
+                self.trace_context(db, "P03", domain).save("proposal", name, {
+                    "type": "correction", "status": "draft", "base": {"id": "other", "revision": 1},
+                })
+        with self.assertRaises(Problem) as missing:
+            self.trace_call("A23", dict(data, link=dict(data["link"], proposalId="other-domain")))
+        self.assertEqual(missing.exception.status, 404)
+        for changes, error in (
+            ({"revision": 2}, "Request revision"),
+            ({"previousAssessmentId": "wrong-assessment"}, "Request assessment"),
+            ({"link": dict(data["link"], proposalRevision=2)}, "Proposal revision"),
+            ({"link": dict(data["link"], proposalId="other-subject")}, "Proposal subject"),
+            ({"link": dict(data["link"], partId="answer-0")}, "unresolved part"),
+            ({"link": dict(data["link"], targetId="wrong-target")}, "unresolved part"),
+        ):
+            with self.subTest(changes=changes), self.assertRaisesRegex(Problem, error):
+                self.trace_call("A23", dict(data, **changes))
+        grant = self.trace_grant(other["id"], ["D09"])
+        linked = self.trace_call("A23", data, actor=other)
+        self.assertEqual(linked["intakeOrigins"][0]["linkedBy"], other["id"])
+        self.assertEqual(self.trace_call("A21", {"id": receipt["id"], "scope": "review"}, actor=other), linked)
+        with closing(connect(self.home.resolve())) as db:
+            self.trace_context(db, "O08").save("grant", grant["id"], dict(grant, revokedAt=124), grant["revision"])
+        with self.assertRaises(Problem) as denied:
+            self.trace_call("A23", data, actor=other)
+        self.assertEqual(denied.exception.status, 403)
 
     def test_reopening_preserves_the_original_answer_kind(self):
         artist = measure_page("artist", "Artist", "Person")

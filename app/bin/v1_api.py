@@ -235,7 +235,7 @@ def run(message):
                             "recipient": row["owner"], "kind":"proposal-outcome", "subjectId":row["id"],
                             "proposalId":row["id"], "decisionId":result["decision"]["id"],
                             "reason":result["decision"]["reason"],"outcome":row["status"], "status":"pending"})
-                if op == "A23":
+                if op == "A23" and data.get("action") != "link":
                     key = result["id"]
                     ctx.save("notice", "notice-" + digest([ctx.user,ctx.token]), {
                         "recipient":ctx.get("request", key)["owner"], "kind":"request-outcome",
