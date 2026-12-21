@@ -6,6 +6,8 @@ Under the [21 December initial corpus decision](../../decisions/README.md), buil
 
 Verify that overlapping needs can share research without losing their distinct origins or exposing private receipts. Retry an import without duplicate work. A request, an import or a discovery alone cannot approve a fact. Count only complete articles for the agreed scope with checked identities, cited measurements, applicable dates, permitted uses, an applied editorial decision and verified reader results. Record rejected, disputed and missing evidence separately.
 
+Apply the [editorial autonomy requirement](decisions.md) to programmes, private requests, discoveries, contributions and structured imports. Authorized AI agents must be able to plan, acquire, register imports, verify evidence and permitted uses, draft, review, validate, apply and recheck reader visibility without a human checkpoint. Exercise normal console operations and authorized resumption from another channel. Verify that the application records real agent identities, with no simulated human account or founder credential used for agent work.
+
 Complete live cross-channel qualification beyond the [tested handoffs](../current/acquisition.md). Exercise each remaining transition under the intended identities, including import registration, evidence authentication and independent decisions. Check origin, current grants, revision, reason and receipt after an interruption. Preserve the existing item and keep changes attributable to the acting principal.
 
 Extend authorized discovery beyond the first page of each work list. Link results and imports to programmes without exposing private request contents. Check recovery for incomplete or ambiguous claims through every available interface.
