@@ -35,3 +35,9 @@ Allow reservations for broad reference topics, specialist audiences and machine 
 Add independent resumable partitions, source-scoped idempotency across batches and a bounded queue for rejected records with individual reasons. Verify authorized archival lookup and durable links to answers or refusals after subject changes and large imports. Recheck target revisions at every handoff and demonstrate recovery after crashes during import, qualification, queueing and report acceptance without allocating capacity twice. Establish limits before raising load.
 
 Define how to represent incomplete relationship sets from explicit coverage evidence. The response must never reveal whether a hidden subject exists.
+
+## Catalogue growth and continuity
+
+Under the [catalogue growth decision](../../decisions/README.md), connect a private request to the exact resulting proposals and applied decisions in the application. An authorized examiner must be able to follow that chain, keep partial gaps open, reuse compatible work and resume after interruption. Check conflicting retries, wrong owners, withdrawals, independent duplicate requests and legacy receipts. Never infer a decision from a textual match or expose the requester to readers.
+
+Coordinate bounded editorial batches with independent mandates, per-item state, safe replay and measured usage where available. Pilot new subjects in science, history, computing and culture. Aim for 48 additional complete articles in the development catalogue, with evidence, rights, reviewed relationships and verified reading. Reassess the eight excluded measurements independently. Retain uncertainty and unresolved cases without weakening acceptance.

@@ -17,3 +17,9 @@ Extend the existing three-way template preview with explicit inherited edits, ex
 Add a reviewed rename workflow that records competing names, rejected alternatives and reasons. Preview effects on references, exports, search entries and language variants. Preserve former routes unless reassignment would confuse identities. Verify stable namesake qualifiers and calendar reservations through a rename.
 
 Verify that the parent graph stays complete when the original link is hidden in an inclusion. Add a direct path from source citations to their authorized detail.
+
+## Exploring the growing catalogue
+
+Under the [catalogue growth decision](../../decisions/README.md), help readers explore real permitted examples from the current edition and reach related subjects and authorized citations from the article. Preserve ordinary lookup, accessible small screens, regional languages and the existing design. Test sparse, populated and withdrawn catalogues, keyboard, dark and light modes and restricted data.
+
+Make dated, approximate and conflicting measurements understandable in comparison searches. Preserve strict results and thresholds. Identify non-comparable evidence separately with a reason where public, never leak hidden values or infer a date. Verify both languages, consistent reader APIs, precision, cursor binding and source withdrawal.
