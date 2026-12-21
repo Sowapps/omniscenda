@@ -1,0 +1,78 @@
+"""Rehearse direct startup and concurrent resume without a client account or server."""
+import fcntl, hashlib, json, os, pty, shutil, subprocess as sp, tempfile, time, uuid
+from pathlib import Path
+
+base = Path(__file__).resolve().parents[2]
+with tempfile.TemporaryDirectory() as name:
+    project = Path(name)/'project'
+    kit = project/'local'
+    kit.mkdir(parents=True)
+    dev = project/'tools/dev'
+    shutil.copytree(base/'dev',dev,ignore=shutil.ignore_patterns('__pycache__'))
+    (project/'app').mkdir()
+    (project/'app/composer.json').write_text('{"name":"sowapps/omniscenda"}')
+    (kit/'supervisor').mkdir(mode=0o700)
+    shortcut = kit/'adp.sh'
+    original = b'# Original launcher\n'
+    shortcut.write_bytes(original)
+    receipt = {'adp.sh': {'sha256': hashlib.sha256(original).hexdigest()}}
+    (kit/'MANIFEST.json').write_text(json.dumps(receipt))
+    install = ['python3', '-IB', dev/'inspect-local.py', '--install-shortcut']
+    shortcut.write_bytes(b'# Local edit\n')
+    assert sp.run(install, capture_output=True).returncode == 2
+    assert shortcut.read_bytes() == b'# Local edit\n'
+    shortcut.write_bytes(original)
+    for _ in range(2):
+        sp.run(install, check=True, capture_output=True)
+    assert (kit/'adp.sh.previous').read_bytes() == original
+    script=dev/'agents/supervisor.py'
+    assert all('tmux' not in p.read_text().lower() for p in (script,dev/'adp.sh'))
+    stub="""
+options=lambda mode: []
+def first(folder):
+    import time
+    with open('init-count','a') as f: print('start',file=f)
+    time.sleep(.15)
+    bind(folder,str(uuid.uuid4()))
+def interactive(command):
+    assert command[:2]==['codex','resume']
+    os.execvp('python3',['python3','-IB','client.py',command[-1]])
+"""
+    script.write_text(script.read_text().replace("if __name__ == '__main__':",stub+"\nif __name__ == '__main__':")
+                      .replace("['codex','login','status']","['/usr/bin/true']"))
+    (project/'client.py').write_text("""
+import os,sys
+with open('calls','a') as out:
+    print(os.getpid(),os.ttyname(0),sys.argv[1],file=out)
+input()
+""")
+    clients=[]
+    def run(in_terminal):
+        master,slave=pty.openpty()
+        env=dict(PATH=os.defpath,HOME=name)
+        if in_terminal:
+            env['TMUX']='existing-terminal'
+        p=sp.Popen(['bash',shortcut if in_terminal else dev/'adp.sh'],env=env,cwd=name,stdin=slave,stdout=slave,stderr=slave)
+        clients.append((p,master,os.ttyname(slave)))
+        os.close(slave)
+    locks=[(kit/'supervisor'/n).open('w') for n in ('active.lock','launcher.lock')]
+    try:
+        for f in locks:fcntl.flock(f,fcntl.LOCK_EX)
+        run(True)
+        run(False)
+        for i in range(100):
+            if (project/'calls').exists() and len((project/'calls').read_text().splitlines())==2:break
+            time.sleep(.03)
+        thread=str(uuid.UUID((kit/'supervisor/thread').read_text().strip()))
+        assert (project/'init-count').read_text().splitlines()==['start']
+        assert set((project/'calls').read_text().splitlines())=={f'{p.pid} {tty} {thread}' for p,_,tty in clients}
+        assert sp.check_output(['bash',dev/'adp.sh','--status'],text=True).strip()=='Configured'
+        sp.run(install, check=True, capture_output=True)
+        assert (kit/'supervisor/thread').read_text().strip() == thread
+        print('PASS one conversation, two original terminal and process IDs, both old locks held')
+    finally:
+        for p,master,_ in clients:
+            os.write(master,b'\r')
+            p.wait(timeout=4)
+            os.close(master)
+        for f in locks:f.close()

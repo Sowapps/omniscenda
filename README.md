@@ -26,6 +26,8 @@ Choose **Requests** in the wiki header. Enter your **Personal key** and select *
 
 The [application manual](app/manual/README.md) covers browser, API and command-line workflows. The [request catalogue](app/catalogue/README.md) lets you preview research questions offline. Previewing a question never starts a research task.
 
+The [documentation index](docs/README.md) separates audience guides, current contracts, proposed changes, development tools and project decisions.
+
 ## About the name
 
 **Omni + scenda** expresses the project's aim to bring together knowledge across disciplines. The initials of the two parts give **OS**.

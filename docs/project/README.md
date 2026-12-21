@@ -1,0 +1,23 @@
+# Project brief
+
+Omniscenda brings durable knowledge from different disciplines into one reference for people and software. A subject can be a person, work, event, place, date, concept or precise scientific result. Stable identity, scoped facts and links let an article serve a general reader and a record serve a specialist.
+
+## Principles
+
+- Cover diverse subjects and levels of detail. Prefer enduring utility to popularity. Separate accepting an observation from spending resources to research it.
+- Identify each assertion, its time, scope, language, origin, contrary evidence, uncertainty and reuse rights. Distinguish an unknown answer from a missing field or a disputed claim.
+- Compose human-readable pages and machine-readable projections from the same authorized records. Preserve independent identifiers for related articles. Link to external resources without making their continued availability a condition of reading.
+- Make reading accessible. Preserve field-level language choices and attribution. A public page does not grant blanket permission to redistribute its evidence.
+- Preserve the ability to reconsider a conclusion. A human decision cannot be invalidated by an automated reviewer. Keep prior judgments and reasons auditable.
+
+## Development status
+
+The product includes the bilingual wiki, technical records, personal requests, shared research targets, acquisition planning, evidence, decisions, administration, CLI, HTTP and offline reuse. The request catalogue supplies example questions. It is not a populated knowledge base. A new local install includes the project article.
+
+The optional provider requires separate qualification. Operational scale, provider quality, licensing and release authorization remain independent questions. The previous synthetic acceptance covered one revision. Never carry its verdict forward automatically.
+
+## Next work
+
+Verify the installed supervisor and a bounded independent assignment on the intended development host. Then qualify the acquisition chain from a missing answer to a sourced, reusable revision and a later correction. Confirm the budget, rights and provider separately before any live run. Track proposed work in the [target specification](../specifications/target/README.md).
+
+For handoff, record the branch, reviewed revision, actual checks, open defects, active jobs and next authorized action. A new supervisor should need only this checkout and access arranged separately by the operator.
