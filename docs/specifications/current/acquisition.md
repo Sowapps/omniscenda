@@ -96,6 +96,8 @@ The A01–A18 planning and execution contracts coexist with requests, allocation
 
 The [pinned storage rehearsal](../../../tools/dev/storage-trial.md) reconstructs the catalogue at the recovery baseline on temporary storage. The [inventory comparison](../../../tools/dev/reconcile-catalogues.md) checks two isolated distribution copies, including retained history and link targets. Treat every finding as requiring review. An explicit withdrawal list records intent only. These tools operate independently of runtime distribution, authorization and evidence storage.
 
+The complete pinned bundle supports verification and restoration with the original inventory offline, including resumption into a validated partial output. The comparison evaluates the PHP history projection for older versions and revisions that become historical, in French and English. A loss can result from an intended restriction. Review it without restoring access automatically.
+
 ## Historical source · e914c31
 
 Preserved for comparison. Follow the active contracts above.

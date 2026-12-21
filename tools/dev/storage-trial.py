@@ -1,5 +1,6 @@
 """Offline storage rehearsal for the pinned public catalogue on Linux."""
 import argparse
+from contextlib import contextmanager, ExitStack
 import fcntl
 import hashlib
 import json
@@ -12,6 +13,8 @@ import tempfile
 
 CATALOGUE = Path(__file__).absolute().parents[2] / "app/catalogue"
 BASELINE = "3a20d244aba5abf2a5e5c5896112e42ef632efab48d54a214e5dc2abceb7ea26"
+MANIFEST_SHA256 = "cb0664a12a7c204900c0ef99f8c6bc11fe6e3ae8267daa6f3fe8d9012f5e4b82"
+DIRECTORY_FLAGS = os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW
 TEMP = Path("/tmp")
 PREFIX = "omniscenda-storage-trial-"
 MANIFEST = Path("manifest.json")
@@ -31,16 +34,14 @@ def encode(value):
     return (json.dumps(value, ensure_ascii=False, indent=2, allow_nan=False) + "\n").encode()
 
 
-def read_file(path):
-    with os.fdopen(os.open(path, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK), "rb") as stream:
+def read_file(path, directory=None):
+    fd = os.open(path, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK, dir_fd=directory)
+    with os.fdopen(fd, "rb") as stream:
         require(stat.S_ISREG(os.fstat(stream.fileno()).st_mode), f"Invalid file: {path}")
         return stream.read()
 
 
-def baseline():
-    for directory in (CATALOGUE.parent, CATALOGUE, CATALOGUE / "knowledges"):
-        require(stat.S_ISDIR(directory.lstat().st_mode), f"Invalid source directory: {directory}")
-    inventory = read_file(CATALOGUE / INVENTORY)
+def inventory_entries(inventory):
     require(digest(inventory) == BASELINE, "Source inventory differs from the pinned baseline")
     entries = {}
     for line in inventory.decode("ascii").splitlines():
@@ -49,6 +50,14 @@ def baseline():
         checksum, name = match.groups()
         require(name not in entries, f"Duplicate source file: {name}")
         entries[name] = checksum
+    return entries
+
+
+def baseline():
+    for directory in (CATALOGUE.parent, CATALOGUE, CATALOGUE / "knowledges"):
+        require(stat.S_ISDIR(directory.lstat().st_mode), f"Invalid source directory: {directory}")
+    inventory = read_file(CATALOGUE / INVENTORY)
+    entries = inventory_entries(inventory)
     directory = CATALOGUE / "knowledges"
     require(len(entries) == 104 and {path.name for path in directory.iterdir()} == entries.keys(),
             "Source file membership differs from the pinned 104")
@@ -129,71 +138,124 @@ def projection(originals, records):
         "format": 1, "sourceInventorySha256": BASELINE, "counts": counts,
         "files": {path.as_posix(): digest(files[path]) for path in sorted(files)},
     })
-    return files, counts
+    return files
 
 
-def reconstruct(root, records):
-    restored = {INVENTORY: read_file(root / "reference" / INVENTORY)}
-    for identity in records:
-        unit = root / "knowledge" / identity
-        metadata = json.loads(read_file(unit / "metadata.json"))
-        revisions = unit / "revisions"
+def reconstruct(files):
+    inventory = files[Path("reference") / INVENTORY]
+    entries = inventory_entries(inventory)
+    restored = {INVENTORY: inventory}
+    for path in files:
+        if len(path.parts) != 3 or path.name != "metadata.json":
+            continue
+        unit = path.parent
+        metadata = json.loads(files[path])
         current = metadata["currentRevision"]
         previous = metadata["previousRevisions"]
+        revisions = unit / "revisions"
         members = {
-            "article": json.loads(read_file(revisions / str(current) / "record.json")),
-            "versions": [json.loads(read_file(revisions / str(number) / "record.json"))
+            "article": json.loads(files[revisions / str(current) / "record.json"]),
+            "versions": [json.loads(files[revisions / str(number) / "record.json"])
                          for number in previous],
-            "history": json.loads(read_file(unit / "history.json")),
+            "history": json.loads(files[unit / "history.json"]),
         }
-        original = {key: members[key] for key in metadata["sourceKeyOrder"]}
-        restored[Path("knowledges") / metadata["sourceFile"]] = encode(original)
+        name = metadata["sourceFile"]
+        relative = Path("knowledges") / name
+        require(name in entries and relative not in restored, f"Unexpected source file: {name}")
+        raw = encode({key: members[key] for key in metadata["sourceKeyOrder"]})
+        require(digest(raw) == entries[name], f"Restored fingerprint mismatch: {relative}")
+        restored[relative] = raw
+    require(len(restored) == len(entries) + 1, "Restored file membership differs from inventory")
     return restored
+
+
+@contextmanager
+def open_directory(path, parent=None):
+    fd = os.open(path, DIRECTORY_FLAGS, dir_fd=parent)
+    try:
+        yield fd
+    finally:
+        os.close(fd)
+
+
+@contextmanager
+def locked_root(path):
+    with open_directory(path) as fd:
+        info = os.fstat(fd)
+        require(info.st_uid == os.getuid() and stat.S_IMODE(info.st_mode) == 0o700,
+                "Trial directory must be owned by the caller with mode 0700")
+        fcntl.flock(fd, fcntl.LOCK_EX)
+        yield fd
 
 
 def inspect(root, expected, partial=False):
     directories = {parent for path in expected for parent in path.parents}
-    present = set()
+    present = {}
 
-    def visit(directory):
-        for path in (root / directory).iterdir():
-            relative = path.relative_to(root)
-            mode = path.lstat().st_mode
+    def visit(fd, directory):
+        for name in os.listdir(fd):
+            relative = directory / name
+            mode = os.stat(name, dir_fd=fd, follow_symlinks=False).st_mode
             if stat.S_ISDIR(mode) and relative in directories:
-                visit(relative)
+                with open_directory(name, fd) as child:
+                    visit(child, relative)
             elif stat.S_ISREG(mode) and relative in expected:
-                require(read_file(path) == expected[relative], f"Conflicting file: {relative}")
-                present.add(relative)
+                present[relative] = read_file(name, fd)
             else:
                 raise ValueError(f"Unexpected entry: {relative}")
 
-    visit(Path("."))
+    visit(root, Path("."))
     if not partial or MANIFEST in present:
-        missing = expected.keys() - present
+        missing = expected.keys() - present.keys()
         require(not missing, f"Missing file: {min(missing) if missing else ''}")
     return present
 
 
+def verify_bundle(root):
+    manifest_bytes = read_file(MANIFEST, root)
+    require(digest(manifest_bytes) == MANIFEST_SHA256, "Manifest differs from the pinned baseline")
+    manifest = json.loads(manifest_bytes)
+    # The pinned manifest authenticates the paths and hashes before they are used.
+    expected = {Path(path): checksum for path, checksum in manifest["files"].items()}
+    expected[MANIFEST] = MANIFEST_SHA256
+    files = inspect(root, expected)
+    for path, raw in files.items():
+        require(digest(raw) == expected[path], f"Conflicting file: {path}")
+    return reconstruct(files), manifest["counts"]
+
+
 def publish_file(root, relative, data):
-    path = root / relative
-    path.parent.mkdir(parents=True, exist_ok=True)
-    # Both names are on /tmp. A process kill can leave only an external scratch directory.
+    # Stage outside the destination so an interruption leaves only complete output files.
     with tempfile.TemporaryDirectory(dir=TEMP, prefix=PREFIX + "scratch-") as scratch:
         staged = Path(scratch) / "file"
         with staged.open("xb") as stream:
             stream.write(data)
             stream.flush()
             os.fsync(stream.fileno())
-        os.replace(staged, path)
+        with ExitStack() as stack:
+            directory = root
+            for name in relative.parts[:-1]:
+                try:
+                    os.mkdir(name, dir_fd=directory)
+                except FileExistsError:
+                    pass
+                directory = stack.enter_context(open_directory(name, directory))
+            os.link(staged, relative.name, dst_dir_fd=directory)
+
+
+def require_matching(present, expected):
+    for path, raw in present.items():
+        require(raw == expected[path], f"Conflicting file: {path}")
 
 
 def populate(root, expected):
     present = inspect(root, expected, partial=True)
+    require_matching(present, expected)
     # The caller inserts the completion manifest (or restored inventory) last.
     for path, data in expected.items():
         if path not in present:
             publish_file(root, path, data)
-    inspect(root, expected)
+    require_matching(inspect(root, expected), expected)
 
 
 def new_root():
@@ -204,49 +266,49 @@ def trial_root(value):
     path = Path(value)
     require(str(path) == value and path.parent == TEMP and
             re.fullmatch(PREFIX + r"[a-z0-9_]{8}", path.name),
-            "Use the temporary directory printed by start")
+            "Use a temporary directory printed by start or restore")
     return path
 
 
-def run(action, destination):
-    originals, records = baseline()
-    expected, counts = projection(originals, records)
+def run(action, destination, output=None):
     root = new_root() if action == "start" else trial_root(destination)
+    if output is not None:
+        output = trial_root(output)
+        require(output != root, "Restore output must differ from the trial directory")
     if action == "start":
         print(root, flush=True)
-    fd = os.open(root, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW)
-    try:
-        info = os.fstat(fd)
-        require(info.st_uid == os.getuid() and stat.S_IMODE(info.st_mode) == 0o700,
-                "Trial directory must be owned by the caller with mode 0700")
-        fcntl.flock(fd, fcntl.LOCK_EX)
+    with locked_root(root) as fd:
         if action in {"start", "resume"}:
-            populate(root, expected)
-        else:
-            inspect(root, expected)
-        restored = reconstruct(root, records)
-        require(restored == originals, "Restored files differ from the pinned source bytes")
-        if action == "restore":
+            originals, records = baseline()
+            expected = projection(originals, records)
+            require(digest(expected[MANIFEST]) == MANIFEST_SHA256,
+                    "Generated manifest differs from the pinned baseline")
+            populate(fd, expected)
+        restored, counts = verify_bundle(fd)
+    if action == "restore":
+        if output is None:
             output = new_root()
+        with locked_root(output) as fd:
             print(output, flush=True)
             inventory = restored.pop(INVENTORY)
             restored[INVENTORY] = inventory
-            populate(output, restored)
-    finally:
-        os.close(fd)
-    print(json.dumps({"counts": counts, "manifestSha256": digest(expected[MANIFEST]),
-                      "exactSourceFiles": len(originals)}, sort_keys=True))
+            populate(fd, restored)
+    print(json.dumps({"counts": counts, "manifestSha256": MANIFEST_SHA256,
+                      "exactSourceFiles": len(restored)}, sort_keys=True))
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("action", choices=("start", "resume", "verify", "restore"))
     parser.add_argument("destination", nargs="?")
+    parser.add_argument("output", nargs="?", help="existing output directory for restore")
     args = parser.parse_args()
     if (args.action == "start") != (args.destination is None):
         parser.error("start takes no destination; the other commands require the printed path")
+    if args.output is not None and args.action != "restore":
+        parser.error("only restore accepts an output directory")
     try:
-        run(args.action, args.destination)
+        run(args.action, args.destination, args.output)
     except (OSError, ValueError) as error:
         parser.exit(2, f"{error}\n")
 

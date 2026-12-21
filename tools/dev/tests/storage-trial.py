@@ -34,12 +34,13 @@ class StorageTrialTest(unittest.TestCase):
         self.assertEqual(result.returncode, status, result.stdout + result.stderr)
         return result
 
-    def snapshot(self):
-        return {path.relative_to(self.root): (path.read_bytes(), path.stat().st_ino,
-                                             path.stat().st_mtime_ns)
-                for path in self.root.rglob("*") if path.is_file()}
+    def snapshot(self, root=None):
+        root = root or self.root
+        return {path.relative_to(root): (path.read_bytes(), path.stat().st_ino,
+                                        path.stat().st_mtime_ns)
+                for path in root.rglob("*") if path.is_file()}
 
-    def test_interruption_resume_repeat_and_restore_all_104(self):
+    def interrupt(self, script, *args):
         interrupt = """
 import os
 import runpy
@@ -58,11 +59,15 @@ def stop_after_five(root, path, data):
         os.kill(os.getpid(), signal.SIGKILL)
 
 run.__globals__["publish_file"] = stop_after_five
-run("resume", sys.argv[2])
+run(*sys.argv[2:])
 """
-        killed = subprocess.run([sys.executable, "-IB", "-c", interrupt, SCRIPT, self.root],
-                                check=False)
-        self.assertEqual(killed.returncode, -signal.SIGKILL)
+        result = subprocess.run([sys.executable, "-IB", "-c", interrupt, script, *args],
+                                capture_output=True, text=True, check=False)
+        self.assertEqual(result.returncode, -signal.SIGKILL, result.stderr)
+        return result.stdout.strip()
+
+    def test_interruption_resume_repeat_and_restore_all_104(self):
+        self.interrupt(SCRIPT, "resume", self.root)
         partial = self.snapshot()
         self.assertEqual(len(partial), 5)
         self.assertNotIn(trial.MANIFEST, partial)
@@ -134,6 +139,91 @@ run("resume", sys.argv[2])
         inventory.unlink()
         inventory.write_bytes(original)
         self.command("verify")
+
+    def test_offline_verify_and_interrupted_restore(self):
+        with tempfile.TemporaryDirectory(dir="/tmp") as scratch:
+            workspace = Path(scratch)
+            script = workspace / "tools/dev/storage-trial.py"
+            script.parent.mkdir(parents=True)
+            shutil.copyfile(SCRIPT, script)
+            catalogue = workspace / "app/catalogue"
+            (catalogue / "knowledges").mkdir(parents=True)
+            for relative, raw in self.originals.items():
+                (catalogue / relative).write_bytes(raw)
+
+            def command(*args, status=0):
+                result = subprocess.run([sys.executable, "-IB", script, *args],
+                                        capture_output=True, text=True, check=False)
+                self.assertEqual(result.returncode, status, result.stdout + result.stderr)
+                return result.stdout if status == 0 else result.stderr
+
+            location, receipt = command("start").splitlines()
+            bundle = Path(location)
+            self.addCleanup(shutil.rmtree, bundle)
+            self.assertEqual(json.loads(receipt)["manifestSha256"], trial.MANIFEST_SHA256)
+            (workspace / "app").rename(workspace / "disconnected")
+            self.assertEqual(command("verify", bundle).strip(), receipt)
+
+            # The interrupted command creates and prints its own output directory.
+            output = Path(self.interrupt(script, "restore", bundle))
+            self.addCleanup(shutil.rmtree, output)
+            partial = self.snapshot(output)
+            self.assertEqual(len(partial), 5)
+            self.assertNotIn(trial.INVENTORY, partial)
+
+            relative = next(iter(partial))
+            conflict = output / relative
+            conflict.write_bytes(b"conflict")
+            conflicted = self.snapshot(output)
+            self.assertIn("Conflicting file", command("restore", bundle, output, status=2))
+            self.assertEqual(self.snapshot(output), conflicted)
+            conflict.write_bytes(partial[relative][0])
+
+            directory = output / "knowledges"
+            moved = workspace / "partial"
+            directory.rename(moved)
+            directory.symlink_to(moved, target_is_directory=True)
+            before = self.snapshot(moved)
+            self.assertIn("Unexpected entry", command("restore", bundle, output, status=2))
+            self.assertEqual(self.snapshot(moved), before)
+            directory.unlink()
+            moved.rename(directory)
+
+            alias = trial.new_root()
+            alias.rmdir()
+            alias.symlink_to(output, target_is_directory=True)
+            self.addCleanup(alias.unlink)
+            partial = self.snapshot(output)
+            command("restore", bundle, alias, status=2)
+            command("restore", bundle, bundle, status=2)
+            self.assertEqual(self.snapshot(output), partial)
+
+            argv = [sys.executable, "-IB", script, "restore", bundle, output]
+            with subprocess.Popen(argv, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+                                  text=True) as first:
+                second = command("restore", bundle, output)
+                stdout, stderr = first.communicate(timeout=15)
+                self.assertEqual(first.returncode, 0, stderr)
+                self.assertEqual(stdout, second)
+            self.assertEqual(second.splitlines(), [str(output), receipt])
+            restored = self.snapshot(output)
+            self.assertEqual({path: restored[path] for path in partial}, partial)
+            self.assertEqual({path: data[0] for path, data in restored.items()}, self.originals)
+            command("restore", bundle, output)
+            self.assertEqual(self.snapshot(output), restored)
+
+            manifest = bundle / trial.MANIFEST
+            manifest_bytes = manifest.read_bytes()
+            forged = json.loads(manifest_bytes)
+            member_path = next(path for path in forged["files"] if path.endswith("content.md"))
+            member = bundle / member_path
+            member.write_bytes(b"changed")
+            self.assertIn("Conflicting file", command("verify", bundle, status=2))
+            forged["files"][member_path] = trial.digest(b"changed")
+            forged["files"]["../escape"] = trial.digest(b"")
+            manifest.write_bytes(trial.encode(forged))
+            self.assertIn("Manifest differs", command("restore", bundle, output, status=2))
+            self.assertEqual(self.snapshot(output), restored)
 
     def test_unsafe_destination(self):
         for value in ("/tmp", f"{self.root}/../{self.root.name}", str(self.root) + "/",

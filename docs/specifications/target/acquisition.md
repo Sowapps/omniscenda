@@ -72,7 +72,7 @@ Use the [current chapter](../current/acquisition.md) for implemented programmes,
 
 Validate stored addresses against the running reader, including aliases and language fallbacks. Extend the pinned trial to composed pages and withdrawn evidence before considering any storage migration. Require recovery of the private chain of custody independently of the public inventory.
 
-Require the pinned rehearsal to restore from its own files when the initial directory is unavailable. Resume incomplete output safely. Flag a change to an older revision’s readability even when the revision bytes survive. Preserve legitimate withdrawals and require review of the affected dependencies.
+Extend the [independent restore and history checks](../current/acquisition.md#reversible-storage-checks) to future inventories, real aliases, composed media and active private overlays. Reconcile any loss with the applicable authority before accepting a migration.
 
 ## Historical source · e914c31
 

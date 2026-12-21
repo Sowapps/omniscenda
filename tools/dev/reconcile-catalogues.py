@@ -5,10 +5,101 @@ from decimal import Decimal
 import json
 from pathlib import Path
 import runpy
+import subprocess
 
 
 DELIVERY = runpy.run_path(str(Path(__file__).with_name("catalogue-delivery.py")))
 Conflict = DELIVERY["Conflict"]
+PHP_SOURCE = Path(__file__).resolve().parents[2] / "app" / "src"
+
+# Run the installed reader's history logic with public rows only. Equal from/to
+# avoids building a comparison or resolving its impact on composed pages.
+HISTORY_PROBE = r"""
+spl_autoload_register(static function (string $class) use ($argv): void {
+    if (str_starts_with($class, 'App\\')) {
+        require $argv[1] . '/' . str_replace('\\', '/', substr($class, 4)) . '.php';
+    }
+});
+set_error_handler(static function (int $level, string $message): never {
+    throw new ErrorException($message, 0, $level);
+});
+
+function state(array $files): array {
+    // Apply the same locator-to-URL enrichment as the bundled loader to the
+    // already validated bytes, without reopening paths or booting the app.
+    $withUrls = new ReflectionMethod(App\PrivateV1\BundledKnowledge::class, 'withUrls');
+    $state = ['catalog' => [], 'catalogVersions' => [], 'history' => []];
+    foreach ($files as $raw) {
+        $entry = json_decode($raw, true, 64, JSON_THROW_ON_ERROR);
+        $id = $entry['article']['id'];
+        $state['catalog'][$id] = $withUrls->invoke(null, $entry['article']);
+        $state['catalogVersions'][$id] = array_map(
+            static fn(array $row): array => $withUrls->invoke(null, $row), $entry['versions']
+        );
+        array_push($state['history'], ...$entry['history']);
+    }
+    return $state;
+}
+
+function article(array $state, string $lang, string $id, int $revision): ?array {
+    try {
+        return App\PrivateV1\ReadingHistory::read($state, $lang, $id, $revision, $revision)['article'];
+    } catch (DomainException $error) {
+        if ($error->getMessage() !== 'Article or revision unavailable.') {
+            throw $error;
+        }
+        return null;
+    }
+}
+
+function visibleItems(array $article, string $field): array {
+    return array_count_values(array_map(static function (array $row) use ($field): string {
+        return serialize(match ($field) {
+            'sources' => $row['id'],
+            'relations' => [$row['kind'], $row['target']],
+            'sections' => array_diff_key($row, ['id' => true]),
+            default => $row,
+        });
+    }, $article[$field]));
+}
+
+[$beforeFiles, $afterFiles, $checks] = json_decode(stream_get_contents(STDIN), true, 512, JSON_THROW_ON_ERROR);
+$before = state($beforeFiles);
+$after = state($afterFiles);
+$losses = [];
+foreach ($checks as [$id, $revision, $unchanged]) {
+    $languages = [];
+    foreach (['en', 'fr'] as $lang) {
+        $old = article($before, $lang, $id, $revision);
+        if ($old === null) {
+            continue;
+        }
+        $new = article($after, $lang, $id, $revision);
+        if ($new === null) {
+            $languages[$lang] = ['revision'];
+        } elseif ($unchanged) {
+            $fields = [];
+            foreach (['sources', 'sections', 'facts', 'relations'] as $field) {
+                $remaining = visibleItems($new, $field);
+                foreach (visibleItems($old, $field) as $key => $count) {
+                    if ($count > ($remaining[$key] ?? 0)) {
+                        $fields[] = $field;
+                        break;
+                    }
+                }
+            }
+            if ($old['lead'] !== '' && $new['lead'] === '') {
+                $fields[] = 'lead';
+            }
+            if ($fields) {
+                $languages[$lang] = $fields;
+            }
+        }
+    }
+    $losses[] = $languages;
+}
+echo json_encode($losses, JSON_THROW_ON_ERROR);
+"""
 
 
 def load_catalogue(root):
@@ -16,10 +107,11 @@ def load_catalogue(root):
     lines = {name: line for line, name in enumerate(sorted(files), 1)}
     # Delivery validates the public schema. Decode again without rounding facts
     # to binary floats, which can hide differences between stored JSON numbers.
-    return {
+    catalogue = {
         identity: (lines[name], name, json.loads(files[name], parse_float=Decimal))
         for identity, (name, _) in identities.items()
     }
+    return catalogue, [raw.decode("utf-8") for raw in files.values()]
 
 
 def load_withdrawals(path):
@@ -107,6 +199,38 @@ def check_destination(after, withdrawn, issues):
             issues.append(dict(code="slug_collision", after_lines=lines))
 
 
+def history_issues(before, after, before_files, after_files):
+    checks = []
+    for identity, (_, _, old) in before.items():
+        if identity not in after:
+            continue
+        new = after[identity][2]
+        old_rows, new_rows = revisions(old), revisions(new)
+        for revision, (article, _) in old_rows.items():
+            if revision not in new_rows:
+                continue
+            if revision == old["article"]["revision"] == new["article"]["revision"]:
+                continue
+            checks.append((identity, revision, same_json(article, new_rows[revision][0])))
+    if not checks:
+        return []
+
+    run = subprocess.run(
+        ["php", "-d", "auto_prepend_file=", "-d", "auto_append_file=", "-r", HISTORY_PROBE, "--", str(PHP_SOURCE)],
+        input=json.dumps([before_files, after_files, checks]), capture_output=True, text=True,
+        encoding="utf-8", timeout=60, check=True,
+    )
+    observations = json.loads(run.stdout)
+    if not isinstance(observations, list) or len(observations) != len(checks):
+        raise ValueError("Incomplete history probe.")
+    return [
+        dict(code="historical_readability_loss", before_line=before[identity][0],
+             after_line=after[identity][0], revision=revision, losses=losses)
+        for (identity, revision, _), losses in zip(checks, observations)
+        if losses
+    ]
+
+
 def compare(before, after, declared):
     issues = []
     withdrawn = declared & (before.keys() - after.keys())
@@ -165,7 +289,13 @@ def main(argv=None):
         except (OSError, ValueError, RecursionError, ArithmeticError):
             parser.exit(2, f"Invalid or unreadable {label} input.\n")
 
-    result = compare(inputs["before"], inputs["after"], inputs["withdrawals"])
+    before, before_files = inputs["before"]
+    after, after_files = inputs["after"]
+    result = compare(before, after, inputs["withdrawals"])
+    try:
+        result["issues"].extend(history_issues(before, after, before_files, after_files))
+    except (OSError, ValueError, subprocess.SubprocessError):
+        parser.exit(2, "Could not evaluate catalogue history with the local PHP reader.\n")
     print(json.dumps(result, indent=2, sort_keys=True))
     return int(bool(result["issues"]))
 

@@ -18,16 +18,21 @@ python3 -IB tools/dev/storage-trial.py start
 python3 -IB tools/dev/storage-trial.py resume /tmp/omniscenda-storage-trial-XXXXXXXX
 python3 -IB tools/dev/storage-trial.py verify /tmp/omniscenda-storage-trial-XXXXXXXX
 python3 -IB tools/dev/storage-trial.py restore /tmp/omniscenda-storage-trial-XXXXXXXX
+python3 -IB tools/dev/storage-trial.py restore /tmp/omniscenda-storage-trial-XXXXXXXX /tmp/omniscenda-storage-trial-YYYYYYYY
 python3 -IB tools/dev/tests/storage-trial.py
 ```
 
-Replace the example path with the directory printed by `start`. The tool
-accepts only the pinned repository inventory and its listed public records.
-It reads them in place and writes under private temporary directories in
-`/tmp`. The reader, catalogue and instance remain untouched. `restore`
-prints a second disposable directory containing the reconstructed inventory
-and original file layout. Keep either directory for inspection or remove it
-afterward. The trial requires no credentials or network.
+Replace `XXXXXXXX` with the suffix printed by `start`. The `start` and
+`resume` commands read the pinned repository inventory and public records
+in place. With a complete bundle, `verify` and `restore` use the script and
+bundle alone, even if the original catalogue directory is unavailable.
+The trial uses private directories in `/tmp` and requires no credentials or
+network.
+
+A first `restore` prints a second disposable directory before writing files.
+To resume or replay a restore, pass that existing directory as the second
+path, replacing `YYYYYYYY` with its suffix. Both directories must be owned
+by the caller and have mode 0700.
 
 ## Layout and reconstruction
 
@@ -48,23 +53,30 @@ afterward. The trial requires no credentials or network.
   documents and private evidence are outside the trial and no remote bytes
   are fetched.
 - `reference/knowledges.sha256` preserves the original inventory verbatim.
-  Reconstruction reassembles ordered JSON using the pinned indentation and
-  UTF-8 convention, then compares every byte with the original files. The
-  tool validates the whole trial tree against the pinned source before
-  reconstruction or restoration.
+  Verification checks the manifest against its pinned SHA-256 before using
+  its file list, then checks every path and file digest. Reconstruction
+  reassembles ordered JSON using the pinned indentation and UTF-8 convention
+  and checks the original file membership and SHA-256 values against the
+  independently pinned source inventory.
 
 ## Interruption and conflict
 
-A process lock serializes cooperating commands against the same trial.
-A file is staged on the same filesystem and atomically moved into place.
-The manifest appears last. Keep the printed path if a process is interrupted.
-`resume` checks the existing subset before filling gaps and skips identical
-files. Once the manifest exists, any missing file is a conflict.
-`verify` and `restore` require a complete bundle. A missing manifest is
-treated as incomplete by `resume`. Conflicts require inspection or a fresh
-trial. A hard interruption during staging may leave a separate private
-`omniscenda-storage-trial-scratch-*` directory. Only the directory printed by
-`start` is the resumable bundle.
+A process lock serializes cooperating commands on each bundle or output.
+A file is staged on the same filesystem and atomically linked into place.
+Publication fails if the name already exists. Directory and file opens in
+the bundle and output reject symlinks.
+
+`resume` checks the existing bundle subset before filling gaps. The manifest
+appears last and requires a complete bundle once present. `verify` and
+`restore` both require a complete bundle.
+
+When given an existing output, `restore` checks every existing entry and
+every file byte before adding missing files. Identical files retain their
+inodes and modification times. Conflicting bytes, unexpected entries and
+symlinks abort the command. The source inventory is published last on a
+fresh restore. An interrupted writer may leave a separate private
+`omniscenda-storage-trial-scratch-*` directory. Resume with the bundle or
+output path printed by the command.
 
 This rehearsal assumes a trusted local user and unmodified source paths during
 a run. It tests process interruption, no-clobber conflict handling between
@@ -91,4 +103,9 @@ inventory. The suite killed a writer after five completed files, ran two
 concurrent resumes, checked inode and modification-time stability on replay,
 and checked failure on conflicting bytes with a recomputed manifest, missing
 or unexpected files, symlinks, altered inventory and unsafe destinations.
-The source bytes were compared before and after each test.
+The offline test starts from a temporary catalogue copy, moves its entire
+application tree aside, then verifies and restores the bundle. It kills the
+restore after five files, rejects conflicting output and symlink destinations,
+then resumes twice concurrently at the printed path. It checks all 105 output
+files and replay stability, and rejects changed bundle bytes and a forged
+manifest. The source bytes are compared before and after each test.
