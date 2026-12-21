@@ -41,7 +41,17 @@ Use YYYY-MM-DD for complete dates and YYYY for years. Distinguish chronological 
 
 Assess significance against named reference events in the same scope. Record breadth, persistence, magnitude of change and independent retrospective recognition, including contrary evidence and the assessment date. Mark unknown persistence provisional. A birth can lead a biography without leading a global calendar. Popularity and repetition alone do not establish impact.
 
+## Article addresses and source scope
+
+The 21 December catalogue revision keeps separators in display titles such as HTTP/3. Address allocation converts separators into hyphens, preserves prior claims and reserves calendar paths. A title without any usable words still receives a distinct article path. Follow the URL from a fresh search. See app/tests/v1-paths.py.
+
+Resolved inclusions preserve direct ancestry even when original link display is off. An optional inclusion that loses a required passage disappears along with its citations and credits. Independent parent text remains available. A required inclusion still enforces the missing-content error. Resolution budgets and cycle checks continue to apply. See app/tests/v1-pages.py.
+
+Source details and backlinks use resolved readable pages in this edition, including authorized technical-only citations. A backlink names the page revision. A citation identifier uses the underlying subject revision. Source references use the translated label language for facts, with an ordered factLanguages list for mixed languages. See app/tests/v1-reader.py and v1-wiki.py.
+
 ## Offline use
+
+A reviewed composition that becomes unavailable has no generated replacement extract. R05 refuses the unavailable selection with 404. R13 reports an unavailable prior export and advises stopping use for review. Ordinary extracts still require their own authorization.
 
 From app/ run `python3 -B bin/reuse.py RECORD.json` to check a record and its quotation. Add `--collection DIR` to compare with local records. Run `python3 -B bin/page-package.py PACKAGE.json --render` for a portable composed page. Both require local file access only. Verification cannot restore omitted credits or grant permission to republish. Keep the edition, source references and rights alongside any extract.
 

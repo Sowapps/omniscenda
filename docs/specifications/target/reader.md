@@ -22,10 +22,4 @@ Verify that the parent graph stays complete when the original link is hidden in 
 
 The [current wiki](../current/wiki.md) covers the initial selection by type, related articles, source links and explanations of excluded measurements. Extend the [catalogue growth decision](../../decisions/README.md) to broader evidence sets. Evaluate whether the bounded list of explanations meets reader needs beyond twenty statements. Retain the distinction between attribution and disagreement. Test representative multilingual reading tasks with people using keyboards and small screens before increasing suggestion counts.
 
-### Review findings for the catalogue revision
-
-Require source details and backlinks to come from resolved readable pages in the same edition. Preserve permitted inclusion ancestry even when the editor suppresses the link to the original. Verify the effect of hidden and unresolved pages. Make authorized technical-only citations navigable. Handle horizontal Unicode spacing in publisher locators. Recognize explicit source attribution with parentheses, commas and a trailing unit in both languages. Preserve the wording and exclude these values from strict results.
-
-For titles containing path separators such as HTTP/3, retain the exact title and allocate a unique, safe and navigable article URL in search, suggestions and article links. Preserve existing URL ownership and reserved routes. An article without a title-based path must never be sent to reading help. Check existing catalogues and both language families.
-
-Prevent an unavailable reviewed composition from being exported as a generated replacement extract. Verify revision and notice handling when supporting rights disappear. A missing required passage in an optional child must omit the child without losing independent content in its parent. Retain the failure of mandatory inclusions and enforce resource limits. Apply the actual localized fact label language in source details.
+The [current page and source contract](../current/wiki.md) covers resolved citations, translated labels, optional inclusion failures, paths for titles with separators and extraction after withdrawal. Measure the cost of resolving citation details and paired export editions on larger catalogues. Extend qualification to more locales and overlapping withdrawal causes.

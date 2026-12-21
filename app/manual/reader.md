@@ -47,7 +47,11 @@ The reading operations use the visitor projection of the general catalogue. Use 
 
 Open a search hit’s `url` directly to keep its regional language and passage anchor. A hit with `pageOnly: true`, such as a generated calendar year, opens as a wiki page. Article detail and relation traversal take subject IDs. In citation and source responses, `editionLabel` gives the recorded source edition when available. Use the opaque `edition` value in the source URL.
 
+Source references link to readable pages. Their revision describes the page while an individual citation refers to the source-bearing subject revision. For a multilingual list of facts, read `factLanguages` in the same order as `facts`. A single label language uses `factsLanguage.lang`. The detail page uses these languages for assistive technology.
+
 A traversal returns visible nodes with their shortest distance within the selected walk, and edges with stored direction. `limited` indicates that the depth, node or edge bound excluded an expansion. A relationship may lack a public evidence reference. The recorded revision is the source article's revision. Effective relationship dates are unavailable in the current relationship projection. Impact reports compare resolved composed views and include current reverse dependencies. Coverage beyond a direct composed comparison is marked incomplete.
+
+An unavailable reviewed composition cannot be exported as a generated replacement page. If a previously exported selection becomes unavailable, check R13 for `stop-use-and-review` and obtain a new authorized edition before reuse.
 
 To export a complete authorized edition use `{"scope":"edition"}`. For one extract, supply one `targets` entry and a `node` key or slash-delimited node path. Multiple target pages share one edition and each retains its own dependency inventory. The package contains resolved content, revisions, source references, credits, media and recorded omissions. Keep both the package and its notice cursor. A local digest verifies the supplied inventory. Retain the source documents separately where permitted and check refresh advice before using a previously issued package. Unavailable selections require stopping reuse and reviewing the retained package.
 
