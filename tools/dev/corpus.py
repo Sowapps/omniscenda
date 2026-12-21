@@ -40,6 +40,11 @@ QUEUE_BLOCKS = (
     "lease-expired-or-unrecorded worker-unavailable worker-or-plan-authority-changed "
     "plan-authority-or-capacity-changed"
 )
+QUEUE_PAGE_SIZE = 20
+MAX_QUEUE_PAGES = 5
+TRACE_LIMIT = 20
+MAX_OPAQUE_CURSOR_LENGTH = 512
+REVIEW_GRANTS = {"A21", "A23", "D09"}
 
 
 class DeskError(Exception):
@@ -104,6 +109,44 @@ def console(command, query, key_path):
     if not isinstance(data, dict):
         raise DeskError("Invalid console response. Inspection stopped.")
     return data
+
+
+def read_actor(args, run):
+    actor = run("access:whoami", {"domain": args.domain}, args.key_file)
+    actions = actor["actions"]
+    if not isinstance(actions, list) or not all(isinstance(op, str) for op in actions):
+        raise DeskError("Invalid grant response. Inspection stopped.")
+    return actor
+
+
+def receipt_origins(row, report):
+    origins = row["intakeOrigins"]
+    if not isinstance(origins, list):
+        raise DeskError("Invalid request trace. Inspection stopped.")
+    projected = []
+    for origin in origins[:TRACE_LIMIT]:
+        ids = ("assessmentId", "partId", "targetId", "proposalId")
+        link_revisions = ("requestRevision", "proposalRevision")
+        link = {field: identifier(origin[field]) for field in ids}
+        link.update({field: origin[field] for field in link_revisions})
+        decisions = origin["appliedDecisions"]
+        if not all(is_revision(link[field]) for field in link_revisions) or not isinstance(decisions, list):
+            raise DeskError("Invalid request trace. Inspection stopped.")
+        link["appliedDecisionCount"] = len(decisions)
+        link["appliedDecisions"] = []
+        for decision in decisions[:TRACE_LIMIT]:
+            decision_revisions = ("subjectRevision", "appliedRevision")
+            flags = ("controlling", "effective")
+            entry = {field: decision[field] for field in (*decision_revisions, *flags)}
+            if (not all(is_revision(entry[field]) for field in decision_revisions)
+                    or not all(type(entry[field]) is bool for field in flags)):
+                raise DeskError("Invalid request trace. Inspection stopped.")
+            entry["id"] = identifier(decision["id"])
+            if "wikiStatus" in decision:
+                entry["wikiStatus"] = enum(decision["wikiStatus"], "queued completed failed superseded")
+            link["appliedDecisions"].append(entry)
+        projected.append(link)
+    report.update(originCount=len(origins), intakeOrigins=projected)
 
 
 def summarize(kind, row, data, report):
@@ -207,8 +250,13 @@ def summarize(kind, row, data, report):
             blockers.append("result-not-approved")
 
 
-def links(kind, row, data, actor):
+def links(kind, row, data, actor, report):
     """Yield related lookups using explicit references from the authorized response."""
+    if kind == "request":
+        for origin in report["intakeOrigins"]:
+            yield "proposal", origin["proposalId"], origin["proposalRevision"]
+            for decision in origin["appliedDecisions"]:
+                yield "decision", decision["id"], None
     if kind in ("programme", "proposal", "result"):
         yield "decision", data.get("decisionId", row.get("decisionId")), None
     if kind == "programme":
@@ -254,17 +302,17 @@ def links(kind, row, data, actor):
                 yield "result", item.get("resultId"), None
 
 
-def followups(args, row, data, actor):
-    granted = actor.get("actions")
-    if not isinstance(granted, list):
-        raise DeskError("Invalid grant response. Inspection stopped.")
+def followups(args, row, data, actor, report):
+    granted = actor["actions"]
     entries = []
     seen = {(args.kind, args.id)}
-    for kind, key, revision in links(args.kind, row, data, actor):
+    for kind, key, revision in links(args.kind, row, data, actor, report):
         op, command, _, _ = READS[kind]
-        if op not in granted or not is_id(key) or (kind, key) in seen:
+        # A trace can refer to distinct historical revisions of one proposal.
+        identity = (kind, key, revision) if args.scope and kind == "proposal" else (kind, key)
+        if op not in granted or not is_id(key) or identity in seen:
             continue
-        seen.add((kind, key))
+        seen.add(identity)
         options = [kind, key, "--domain", args.domain]
         if is_revision(revision):
             options.extend(["--revision", str(revision)])
@@ -281,6 +329,8 @@ def followups(args, row, data, actor):
 def inspect(args, run):
     operation, command, envelope, identity_field = READS[args.kind]
     query = {"id": args.id, "domain": args.domain}
+    if args.scope:
+        query["scope"] = args.scope
     if args.kind in HISTORY and args.revision is not None:
         query["revision"] = args.revision
     if args.cursor is not None:
@@ -305,6 +355,11 @@ def inspect(args, run):
         "blockers": [],
         "nextReads": [],
     }
+    if args.scope:
+        actor = read_actor(args, run)
+        if not REVIEW_GRANTS.issubset(actor["actions"]):
+            raise DeskError("Request review grants unavailable. Inspection stopped.")
+        report["scope"] = args.scope
     if stale:
         report["blockers"].append("requested-revision-is-not-current")
         # A current-only operation cannot describe the requested revision.
@@ -314,9 +369,12 @@ def inspect(args, run):
 
     summarize(args.kind, row, data, report)
     # O01 confirms domain grants. Each follow-up still checks object access.
-    if args.kind != "request":
-        actor = run("access:whoami", {"domain": args.domain}, args.key_file)
-        report["nextReads"] = followups(args, row, data, actor)
+    if args.scope:
+        receipt_origins(row, report)
+        report["nextReads"] = followups(args, row, data, actor, report)
+    elif args.kind != "request":
+        actor = read_actor(args, run)
+        report["nextReads"] = followups(args, row, data, actor, report)
     return report, 0
 
 
@@ -330,35 +388,85 @@ LISTS = {
 }
 
 
+def queue_cursor(value, kind, current, seen):
+    if value is None:
+        return None
+    if kind == "request":
+        # A20 accepts an opaque personal cursor verbatim.
+        if (not isinstance(value, str) or not 0 < len(value) <= MAX_OPAQUE_CURSOR_LENGTH
+                or not value.strip() or not value.isprintable()):
+            raise DeskError("Invalid list cursor. Inspection stopped.")
+    else:
+        if not isinstance(value, str) or not re.fullmatch(r"[0-9]{1,19}", value) or int(value) >= 2**63:
+            raise DeskError("Invalid list cursor. Inspection stopped.")
+        value = int(value)
+    if value in seen:
+        raise DeskError("Repeated list cursor. Inspection stopped.")
+    if kind != "request" and value <= (current or 0):
+        raise DeskError("Invalid list cursor. Inspection stopped.")
+    seen.add(value)
+    return value
+
+
+def queue_item(kind, key, revision, row, record, domain, granted):
+    field = {"request": "state", "proposal": "stage"}.get(kind, "status")
+    detail = "import" if kind == "job" and row.get("kind") == "import" else kind
+    item = {"id": key, "revision": revision, "state": enum(row[field], STATES[kind])}
+    if kind == "review":
+        item["conflict"] = bool(record.get("conflicts"))
+    if READS[detail][0] in granted:
+        item["inspect"] = [detail, key, "--domain", domain, "--revision", str(revision)]
+    return item
+
+
 def queue(args, run):
-    query = {"domain": args.domain}
-    actor = run("access:whoami", query, args.key_file)
-    granted = actor["actions"]
-    if not isinstance(granted, list):
-        raise DeskError("Invalid grant response. Inspection stopped.")
-    report = {}
+    query = {"domain": args.domain, "limit": QUEUE_PAGE_SIZE}
+    initial_grants = set(read_actor(args, run)["actions"])
+    granted = initial_grants
+    read_ops = set()
+    pages = {}
     for kind, (op, command) in LISTS.items():
-        if op not in granted:
+        if op not in initial_grants:
             continue
-        page = run(command, dict(query, limit=20), args.key_file)
-        entries = []
-        for record in page["requests" if kind == "request" else "items"]:
-            row = record["review"] if kind == "review" else record
-            key, revision = identifier(row["id"]), row["revision"]
-            if not is_revision(revision):
-                raise DeskError("Invalid item revision.")
-            field = {"request": "state", "proposal": "stage"}.get(kind, "status")
-            state = enum(row[field], STATES[kind])
-            detail = "import" if kind == "job" and row.get("kind") == "import" else kind
-            item = {"id": key, "revision": revision, "state": state}
-            if kind == "review":
-                item["conflict"] = bool(record.get("conflicts"))
-            if READS[detail][0] in granted:
-                item["inspect"] = [detail, key, "--domain", args.domain, "--revision", str(revision)]
-            entries.append(item)
-        report[kind] = {"operation": op, "command": command, "items": entries,
-                        "hasMore": page.get("nextCursor" if kind == "request" else "next") is not None}
-    return report, 0
+        records = {}
+        seen_cursors = set()
+        cursor = None
+        for _ in range(args.pages):
+            if args.pages > 1 and read_ops:
+                granted = set(read_actor(args, run)["actions"])
+                if op not in granted or not read_ops <= granted:
+                    raise DeskError("List grant no longer available. Inspection stopped.")
+            page_query = dict(query, cursor=cursor) if cursor is not None else query.copy()
+            page = run(command, page_query, args.key_file)
+            read_ops.add(op)
+            items = page["requests" if kind == "request" else "items"]
+            if not isinstance(items, list) or len(items) > QUEUE_PAGE_SIZE:
+                raise DeskError("Invalid list page. Inspection stopped.")
+            for record in items:
+                row = record["review"] if kind == "review" else record
+                key, revision = identifier(row["id"]), row["revision"]
+                if not is_revision(revision):
+                    raise DeskError("Invalid item revision.")
+                records.setdefault(key, (revision, row, record))
+            cursor = queue_cursor(page.get("nextCursor" if kind == "request" else "next"),
+                                  kind, cursor, seen_cursors)
+            if cursor is None:
+                break
+        pages[kind] = (op, command, records, cursor is not None)
+
+    if args.pages > 1 and read_ops:
+        granted = set(read_actor(args, run)["actions"])
+        if not read_ops <= granted:
+            raise DeskError("List grant no longer available. Inspection stopped.")
+    return {
+        kind: {
+            "operation": op, "command": command,
+            "items": [queue_item(kind, key, revision, row, record, args.domain, granted)
+                      for key, (revision, row, record) in records.items()],
+            "hasMore": more,
+        }
+        for kind, (op, command, records, more) in pages.items()
+    }, 0
 
 
 def main(argv=None, *, run=console):
@@ -369,6 +477,9 @@ def main(argv=None, *, run=console):
     parser.add_argument("--domain", default="general", type=identifier)
     parser.add_argument("--revision", type=positive_revision)
     parser.add_argument("--cursor", type=page_cursor, help="A15 pagination cursor.")
+    parser.add_argument("--pages", type=int, choices=range(1, MAX_QUEUE_PAGES + 1),
+                        help="Maximum pages per granted queue list (default: 1).")
+    parser.add_argument("--scope", choices=["review"], help="Private A21 request provenance.")
     args = parser.parse_args(argv)
     if args.kind == "queue":
         if args.id is not None or args.revision is not None:
@@ -377,6 +488,11 @@ def main(argv=None, *, run=console):
         parser.error("An identifier is required for this item.")
     if args.cursor is not None and (args.kind != "import" or args.revision is None):
         parser.error("--cursor requires kind import and --revision.")
+    if args.pages is not None and args.kind != "queue":
+        parser.error("--pages requires kind queue.")
+    if args.scope and args.kind != "request":
+        parser.error("--scope requires kind request.")
+    args.pages = args.pages or 1
     try:
         report, code = queue(args, run) if args.kind == "queue" else inspect(args, run)
     except DeskError as error:
