@@ -58,7 +58,7 @@ class Contracts(unittest.TestCase):
     def test_exact_registrations_and_bindings(self):
         self.assertEqual(len(self.base), 96)
         original_extensions = {
-            "A25", "A26", "A27", "A28", "A29", "G01", "G02", "G03", "G04", "G05",
+            "A25", "A26", "A27", "A28", "A29", "A30", "A31", "G01", "G02", "G03", "G04", "G05",
             "S01", "S02", "S03", "W01", "W02", "W03", "W04", "W05",
         }
         self.assertLessEqual(original_extensions, self.extensions.keys())

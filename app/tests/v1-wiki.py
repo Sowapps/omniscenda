@@ -177,6 +177,7 @@ def suggestion_state(variant):
             subject("bridge-indigo", "Pont", "Longueur totale depuis 1975", "3 000 m"),
             subject("river-amber", "Fleuve", "Longueur totale depuis 2000", "1 200 km"),
             subject("river-indigo", "Fleuve", "Longueur totale depuis 2005", "1 400 km"),
+            subject("tower-small", "Tour", "Hauteur", "80 m"),
             subject("lake-private", "Lac", "Profondeur maximale depuis 2000", "150 m", allowed=False),
             subject("lake-held", "Lac", "Profondeur maximale depuis 2000", "160 m", held=True),
         ]
@@ -253,10 +254,7 @@ def suggestion_checks():
         for target, (status, document, _) in zip(targets, suggestion_routes("populated", targets)):
             assert status == (400 if target == invalid else 200), (target, status)
             links = GuideLinks(document).links
-            if target == home:
-                assert links, (locale, "No suggestions in the populated edition")
-            if not links:
-                continue
+            assert links, (locale, target, "No suggestions in the populated edition")
             assert len(links) == len(set(links)), target
             queries = []
             for link in links:
@@ -290,6 +288,7 @@ def suggestion_checks():
                     categories.add(first["comparison"]["category"])
                 counts.append(1 if first["next"] is None else 2)
 
+            assert counts.count(1) == 1 and "tower" in categories, (categories, counts)
             multi = sum(count >= 2 for count in counts)
             assert 5 * multi >= 4 * len(counts), (locale, target, multi, len(counts))
             if target == home:
