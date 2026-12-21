@@ -1,0 +1,119 @@
+{
+  "article": {
+    "allowed": true,
+    "facts": [
+      {
+        "id": "measure",
+        "label": "Exactitude estimée de NIST-F2 en 2014",
+        "reason": "",
+        "refs": [
+          "source-df5dd5b04295e55358389b6d"
+        ],
+        "status": "documented",
+        "value": "Une seconde sur environ 300 millions d’années"
+      }
+    ],
+    "id": "article-e4dc80e549e53d0fa14e148b",
+    "kind": "subject",
+    "lang": "fr",
+    "lead": "Une horloge atomique fournit une mesure du temps en comptant des oscillations dont la fréquence est réglée sur une transition atomique.",
+    "leadRefs": [
+      "source-df5dd5b04295e55358389b6d",
+      "source-6eb30219f65f25b724202725",
+      "source-c084d873e3209e400ac01080"
+    ],
+    "policy": {
+      "attribution": "Horloge atomique",
+      "export": false,
+      "quote": false,
+      "read": true,
+      "reference": true,
+      "revoked": false
+    },
+    "published": true,
+    "relations": [],
+    "revision": 1,
+    "sections": [
+      {
+        "heading": "Exactitude estimée de NIST-F2",
+        "id": "sec-1",
+        "refs": [
+          "source-df5dd5b04295e55358389b6d",
+          "source-6eb30219f65f25b724202725",
+          "source-c084d873e3209e400ac01080"
+        ],
+        "text": "En 2014, le NIST a présenté l’exactitude de sa fontaine atomique NIST-F2 par une équivalence d’une seconde sur environ 300 millions d’années. Cette durée sert à exprimer l’exactitude estimée de l’instrument."
+      },
+      {
+        "heading": "Réalisation de la seconde",
+        "id": "sec-2",
+        "refs": [
+          "source-df5dd5b04295e55358389b6d",
+          "source-6eb30219f65f25b724202725",
+          "source-c084d873e3209e400ac01080"
+        ],
+        "text": "La seconde est définie en fixant à 9 192 631 770 Hz la fréquence de la transition hyperfine de l’état fondamental non perturbé du césium 133. L’horloge ajuste la fréquence des micro-ondes pour maximiser le nombre d’atomes qui changent d’état, puis compte les oscillations."
+      }
+    ],
+    "slug": "article-e4dc80e549e53d0fa14e148b",
+    "sources": [
+      {
+        "edition": "Relevé documentaire du 21 décembre 2026",
+        "id": "source-df5dd5b04295e55358389b6d",
+        "locator": "https://www.nist.gov/news-events/news/2014/04/nist-launches-new-us-time-standard-nist-f2-atomic-clock — Announcement and accuracy estimate",
+        "policy": {
+          "attribution": "NIST · NIST-F2 Atomic Clock, 2014 · Relevé documentaire du 21 décembre 2026",
+          "export": false,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "NIST · NIST-F2 Atomic Clock, 2014 · Relevé documentaire du 21 décembre 2026",
+        "url": ""
+      },
+      {
+        "edition": "Relevé documentaire du 21 décembre 2026",
+        "id": "source-6eb30219f65f25b724202725",
+        "locator": "https://www.nist.gov/pml/owm/si-units-time — Definition of the second",
+        "policy": {
+          "attribution": "NIST · SI Units, Time · Relevé documentaire du 21 décembre 2026",
+          "export": false,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "NIST · SI Units, Time · Relevé documentaire du 21 décembre 2026",
+        "url": ""
+      },
+      {
+        "edition": "Relevé documentaire du 21 décembre 2026",
+        "id": "source-c084d873e3209e400ac01080",
+        "locator": "https://www.nist.gov/how-do-you-measure-it/how-do-you-measure-second — Resonance and microwaves",
+        "policy": {
+          "attribution": "NIST · How Do You Measure a Second? · Relevé documentaire du 21 décembre 2026",
+          "export": false,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "NIST · How Do You Measure a Second? · Relevé documentaire du 21 décembre 2026",
+        "url": ""
+      }
+    ],
+    "title": "Horloge atomique",
+    "type": "Instrument de mesure",
+    "variants": {}
+  },
+  "history": [
+    {
+      "at": "2026-12-21T20:32:31+00:00",
+      "id": "article-e4dc80e549e53d0fa14e148b",
+      "op": "correct",
+      "revision": 1
+    }
+  ],
+  "versions": []
+}

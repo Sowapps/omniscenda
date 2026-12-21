@@ -95,6 +95,8 @@ Use `>`, `<`, `>=`, `<=`, `≥` or `≤`. Use spaces to group thousands. A comma
 
 Check the measurement and follow its source where available. If no eligible measurement meets the threshold, try a different value. If none are available, try a broader subject or remove the cutoff. Conflicting evidence, including a disputed range, can prevent a measurement from qualifying. A new source edition may require a fresh search.
 
+When a result shows “At low water,” the depth uses the water level described in the article. The four Great Lakes results do not give a named datum or an observation date. Height details can identify the points measured, such as ground level to the torch tip. Follow “Cited passage” for the article context. An alternative convention and a date mentioned only in the passage are shown for context. The search uses the direct measurement and its recorded effective date.
+
 ## Height and languages
 
 Try `monument > 300 m`. This filter supports metres and kilometres and distinguishes current and original height. An invalid constraint stays in the search box for correction. A competing disputed measurement excludes a monument from the comparison. Refresh the article or restart the search after an edition conflict (HTTP 409). Older revisions can lack language information. History and source details indicate the available text languages. Check the permitted uses on the source edition before reusing a citation.

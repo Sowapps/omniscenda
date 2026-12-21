@@ -1,0 +1,83 @@
+{
+  "article": {
+    "allowed": true,
+    "facts": [
+      {
+        "id": "measure",
+        "label": "Avantage mécanique idéal à deux brins porteurs",
+        "reason": "",
+        "refs": [
+          "source-e1952b75209ec91aba2baa04"
+        ],
+        "status": "documented",
+        "value": "2"
+      }
+    ],
+    "id": "article-eddc1da0ee1348ab38e08651",
+    "kind": "subject",
+    "lang": "fr",
+    "lead": "Une poulie est une roue qui guide une corde ou un câble. Lorsque le brin quitte la roue, il exerce sa traction suivant la tangente à la roue. Une poulie fixe utilisée seule permet de changer la direction de l’effort.",
+    "leadRefs": [
+      "source-e1952b75209ec91aba2baa04"
+    ],
+    "policy": {
+      "attribution": "Poulie",
+      "export": false,
+      "quote": false,
+      "read": true,
+      "reference": true,
+      "revoked": false
+    },
+    "published": true,
+    "relations": [],
+    "revision": 1,
+    "sections": [
+      {
+        "heading": "Deux brins porteurs",
+        "id": "sec-1",
+        "refs": [
+          "source-e1952b75209ec91aba2baa04"
+        ],
+        "text": "Dans le modèle idéal, deux brins verticaux et parallèles se partagent le poids de la charge. En négligeant les frottements et la masse des organes, l’effort de traction vaut la moitié du poids. L’avantage mécanique vaut donc 2."
+      },
+      {
+        "heading": "Longueur de corde à tirer",
+        "id": "sec-2",
+        "refs": [
+          "source-e1952b75209ec91aba2baa04"
+        ],
+        "text": "Pour lever la charge d’un mètre, il faut tirer deux mètres de corde. Le travail fourni reste égal au travail de levage."
+      }
+    ],
+    "slug": "article-eddc1da0ee1348ab38e08651",
+    "sources": [
+      {
+        "edition": "Relevé documentaire du 21 décembre 2026",
+        "id": "source-e1952b75209ec91aba2baa04",
+        "locator": "https://openstax.org/books/physics/pages/9-3-simple-machines — Section 9.3, pulley systems",
+        "policy": {
+          "attribution": "OpenStax · Physics, Simple Machines · Relevé documentaire du 21 décembre 2026",
+          "export": false,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "OpenStax · Physics, Simple Machines · Relevé documentaire du 21 décembre 2026",
+        "url": ""
+      }
+    ],
+    "title": "Poulie",
+    "type": "Machine simple",
+    "variants": {}
+  },
+  "history": [
+    {
+      "at": "2026-12-21T20:32:15+00:00",
+      "id": "article-eddc1da0ee1348ab38e08651",
+      "op": "correct",
+      "revision": 1
+    }
+  ],
+  "versions": []
+}

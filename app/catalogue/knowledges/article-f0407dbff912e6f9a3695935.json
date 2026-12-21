@@ -1,0 +1,101 @@
+{
+  "article": {
+    "allowed": true,
+    "facts": [
+      {
+        "id": "measure",
+        "label": "Organe de mise en circulation du fluide",
+        "reason": "",
+        "refs": [
+          "source-3fbb72cae0862b36c8f20d55"
+        ],
+        "status": "documented",
+        "value": "Pompe électrique"
+      }
+    ],
+    "id": "article-f0407dbff912e6f9a3695935",
+    "kind": "subject",
+    "lang": "fr",
+    "lead": "Dans un ascenseur hydraulique, une pompe électrique met le fluide en circulation. Des vannes dirigent ce fluide vers le vérin, qui agit sur la cabine directement ou indirectement selon le montage.",
+    "leadRefs": [
+      "source-3fbb72cae0862b36c8f20d55",
+      "source-dd62c5e1efa53b14311343e1"
+    ],
+    "policy": {
+      "attribution": "Ascenseur hydraulique",
+      "export": false,
+      "quote": false,
+      "read": true,
+      "reference": true,
+      "revoked": false
+    },
+    "published": true,
+    "relations": [],
+    "revision": 1,
+    "sections": [
+      {
+        "heading": "Montée de la cabine",
+        "id": "sec-1",
+        "refs": [
+          "source-3fbb72cae0862b36c8f20d55",
+          "source-dd62c5e1efa53b14311343e1"
+        ],
+        "text": "Dans le montage direct, la pompe prélève le fluide dans le réservoir et le refoule vers le cylindre. Lorsque la voie de retour est fermée, le fluide soulève le piston et la cabine monte."
+      },
+      {
+        "heading": "Arrêt et descente",
+        "id": "sec-2",
+        "refs": [
+          "source-3fbb72cae0862b36c8f20d55",
+          "source-dd62c5e1efa53b14311343e1"
+        ],
+        "text": "À l’arrêt, le fluide retenu maintient la cabine en position. L’ouverture de la voie de retour permet au fluide de regagner le réservoir et à la cabine de redescendre."
+      }
+    ],
+    "slug": "article-f0407dbff912e6f9a3695935",
+    "sources": [
+      {
+        "edition": "Relevé documentaire du 21 décembre 2026",
+        "id": "source-3fbb72cae0862b36c8f20d55",
+        "locator": "https://www.gmveurolift.es/en/funcionamiento-de-un-ascensor-hidraulico/ — Definition and motor-pump assembly",
+        "policy": {
+          "attribution": "GMV · How a hydraulic elevator works · Relevé documentaire du 21 décembre 2026",
+          "export": false,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "GMV · How a hydraulic elevator works · Relevé documentaire du 21 décembre 2026",
+        "url": ""
+      },
+      {
+        "edition": "Relevé documentaire du 21 décembre 2026",
+        "id": "source-dd62c5e1efa53b14311343e1",
+        "locator": "https://openlab.citytech.cuny.edu/bt3t1/hydraulic-elevator/ — Pump, valve and piston",
+        "policy": {
+          "attribution": "CUNY City Tech · Hydraulic Elevator · Relevé documentaire du 21 décembre 2026",
+          "export": false,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "CUNY City Tech · Hydraulic Elevator · Relevé documentaire du 21 décembre 2026",
+        "url": ""
+      }
+    ],
+    "title": "Ascenseur hydraulique",
+    "type": "Appareil de levage",
+    "variants": {}
+  },
+  "history": [
+    {
+      "at": "2026-12-21T20:29:40+00:00",
+      "id": "article-f0407dbff912e6f9a3695935",
+      "op": "correct",
+      "revision": 1
+    }
+  ],
+  "versions": []
+}

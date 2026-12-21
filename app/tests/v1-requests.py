@@ -139,8 +139,35 @@ class RequestStoreTests(unittest.TestCase):
         return result["subject"]
 
     def test_provisional_intake_matches_subject_and_retitling(self):
+        self.check_provisional_title("Peak Alder: elevation")
+
+    def test_provisional_identity_survives_catalogue_shift(self):
         self.trace_pages = []
-        receipt = self.trace_call("A19", {"text": "Peak Alder: elevation", "locale": "en",
+        receipt = self.trace_call("A19", {"text": "Alpha: foo and bar; Beta: serial marking; Gamma: special finish",
+                                          "locale": "en", "requestId": "shift"})
+        prior = last_assessment(receipt)
+        part = next(p for p in prior["parts"] if p["query"] == "serial marking")
+        self.assertEqual(part["id"], "need-3-subject")
+        with closing(connect(self.home.resolve())) as db:
+            ctx = self.trace_context(db, "P03")
+            for key in ("beta", "gamma"):
+                ctx.save("proposal", key, {"type": "new", "status": "draft", "title": key.title()})
+        self.trace_pages = [measure_page("alpha", "Alpha", "Object", measure_fact("foo and bar", "one"))]
+        link = dict(partId=part["id"], targetId=part["targetId"], proposalId="gamma", proposalRevision=1)
+        data = dict(id=receipt["id"], revision=receipt["revision"], action="link", link=link,
+                    previousAssessmentId=prior["id"], assessment={"reason": "Trace the marking."})
+        with self.assertRaises(Problem) as denied:
+            self.trace_call("A23", dict(data, requestId="wrong-marking"))
+        self.assertEqual(denied.exception.status, 409)
+        link["proposalId"] = "beta"
+        self.trace_call("A23", dict(data, requestId="right-marking"))
+
+    def test_explicit_property_provisional_title(self):
+        self.check_provisional_title("Peak Alder: private instrument resolution")
+
+    def check_provisional_title(self, question):
+        self.trace_pages = []
+        receipt = self.trace_call("A19", {"text": question, "locale": "en",
                                           "requestId": "alder-new"})
         part, = last_assessment(receipt)["parts"]
         with closing(connect(self.home.resolve())) as db:

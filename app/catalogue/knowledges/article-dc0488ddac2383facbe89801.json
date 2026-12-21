@@ -1,0 +1,101 @@
+{
+  "article": {
+    "allowed": true,
+    "facts": [
+      {
+        "id": "measure",
+        "label": "Organe d’enroulement",
+        "reason": "",
+        "refs": [
+          "source-ed71c5b783623d8209bd30f8"
+        ],
+        "status": "documented",
+        "value": "Tambour"
+      }
+    ],
+    "id": "article-dc0488ddac2383facbe89801",
+    "kind": "subject",
+    "lang": "fr",
+    "lead": "Dans cet exemple de treuil à main, une manivelle solidaire du tambour l’entraîne directement, sans engrenage.",
+    "leadRefs": [
+      "source-ed71c5b783623d8209bd30f8",
+      "source-0fe6ae986fbf0eaa8f668973"
+    ],
+    "policy": {
+      "attribution": "Treuil",
+      "export": false,
+      "quote": false,
+      "read": true,
+      "reference": true,
+      "revoked": false
+    },
+    "published": true,
+    "relations": [],
+    "revision": 1,
+    "sections": [
+      {
+        "heading": "Enroulement du câble",
+        "id": "sec-1",
+        "refs": [
+          "source-ed71c5b783623d8209bd30f8",
+          "source-0fe6ae986fbf0eaa8f668973"
+        ],
+        "text": "La main exerce un effort tangent à la trajectoire de la poignée. La manivelle et le tambour tournent du même angle. Le tambour enroule le câble ou la chaîne et soulève la charge."
+      },
+      {
+        "heading": "Rayon d’enroulement",
+        "id": "sec-2",
+        "refs": [
+          "source-ed71c5b783623d8209bd30f8",
+          "source-0fe6ae986fbf0eaa8f668973"
+        ],
+        "text": "Dans le modèle idéal sans pertes, si le rayon d’enroulement est inférieur à celui de la trajectoire de la poignée, la traction dépasse l’effort tangentiel de la main, qui parcourt une plus grande distance. Certains tambours offrent plusieurs diamètres d’enroulement pour modifier cet avantage."
+      }
+    ],
+    "slug": "article-dc0488ddac2383facbe89801",
+    "sources": [
+      {
+        "edition": "Relevé documentaire du 21 décembre 2026",
+        "id": "source-ed71c5b783623d8209bd30f8",
+        "locator": "https://www.gutenberg.org/files/72009/72009-h/72009-h.htm — The Winch",
+        "policy": {
+          "attribution": "Gutenberg · Scaffolding · Relevé documentaire du 21 décembre 2026",
+          "export": false,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "Gutenberg · Scaffolding · Relevé documentaire du 21 décembre 2026",
+        "url": ""
+      },
+      {
+        "edition": "Relevé documentaire du 21 décembre 2026",
+        "id": "source-0fe6ae986fbf0eaa8f668973",
+        "locator": "https://openstax.org/books/physics/pages/9-3-simple-machines — Section 9.3, wheel and axle",
+        "policy": {
+          "attribution": "OpenStax · Physics, Simple Machines · Relevé documentaire du 21 décembre 2026",
+          "export": false,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "OpenStax · Physics, Simple Machines · Relevé documentaire du 21 décembre 2026",
+        "url": ""
+      }
+    ],
+    "title": "Treuil",
+    "type": "Appareil de levage",
+    "variants": {}
+  },
+  "history": [
+    {
+      "at": "2026-12-21T20:36:03+00:00",
+      "id": "article-dc0488ddac2383facbe89801",
+      "op": "correct",
+      "revision": 1
+    }
+  ],
+  "versions": []
+}
