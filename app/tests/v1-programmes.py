@@ -245,8 +245,12 @@ class Programmes(unittest.TestCase):
                 "mapping": {"key": "ref", "text": "statement", "edition": "edition"}}
         first = self.call("A14", data)["job"]
         self.assertEqual(first["result"], {"staged": 1, "quarantined": 1})
+        self.reject(409, self.call, "A14", dict(data, offset=1))
+        self.reject(409, self.call, "A14", dict(data, pageSize=3))
         final = self.call("A14", dict(data, offset=2))["job"]
         self.assertEqual(final["result"], {"staged": 1, "quarantined": 2, "duplicate": 1})
+        self.assertTrue(self.call("A14", data)["replayed"])
+        self.reject(409, self.call, "A14", dict(data, offset=4))
         self.assertTrue(self.call("A14", dict(data, offset=2))["replayed"])
         rows = self.call("A15", {"id": final["id"]})["items"]
         self.assertEqual([r["status"] for r in rows], ["staged", "quarantined", "quarantined", "duplicate"])

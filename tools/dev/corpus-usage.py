@@ -84,7 +84,7 @@ def snapshot(source):
         sys.path.insert(0, str(ROOT / "app/bin"))
         from model_adapter import capacity
         return [{"minutes": int(k), "used_percent": v["used"], "renewal": v["renews"]}
-                for k, v in capacity().items()] or None
+                for k, v in capacity(observation=True).items()] or None
     except Exception:
         return None
 

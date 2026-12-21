@@ -52,6 +52,11 @@ research can start. Ambiguous identities and unrecognized properties can be
 qualified explicitly. Use shareable terminology when entering a target.
 Submitting a request or ranking a target grants no authority to run research.
 
+A receipt hides an answer if the exact content or its references are no
+longer visible. Withdrawing a linked subject can hide a section even if
+the parent revision is unchanged. Reopening the receipt after restoration
+shows the answer again when it matches the authorized projection.
+
 ## Resolving namesakes
 
 Choose a subject under the question it answers. Other questions retain their own candidates. When only the selection changes, a reviewed rejection on another unchanged question remains effective even if the numbering of its parts changes or a namesake disappears from the catalogue. For older receipts without question positions, check the review after clarification or rechecking the wiki. Only a unique original target with matching dimensions and query can carry the decision across revisions. Editing the wording clears positional choices in the form. A22 accepts a map in context.subjectChoices from one-based question numbers as strings to available subject IDs. The older context.subjectId still selects a subject globally. Refresh the receipt after a conflict. The list shows local time and the detail explains recognized coverage gaps in the selected language.

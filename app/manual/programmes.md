@@ -70,7 +70,11 @@ item key links to the first result. Any content difference, including an
 unmapped field, quarantines that repeat. Inspect its reason with A15. A
 repeat from a stage predating row digests also requires inspection. Earlier
 receipts and results remain unchanged. Each page is an independent transaction. The first page
-starts at offset zero. A page may contain up to 100 entries. Inputs are
+starts at offset zero. A page may contain up to 100 entries. For a retry, keep
+the exact original offset and page size. An overlap, an unrecorded page
+or a changed size at a completed offset returns 409. Inspect A15 for the
+current checkpoint before continuing an older stage without page receipts.
+Inputs are
 trusted registered records and their IDs. The operation has no filesystem or
 network import path.
 

@@ -420,7 +420,7 @@ def check() -> dict:
     return status
 
 
-def _capacity(server):
+def _capacity(server, *, observation=False):
     limits = server.request("account/rateLimits/read", {})["rateLimits"]
     windows = {}
     try:
@@ -439,9 +439,9 @@ def _capacity(server):
         if not (type(minutes) is int and minutes > 0 and type(used) is int and 0 <= used <= 100
                 and type(reset) is int and reset > time.time()):
             raise _Unavailable("invalid_quota_measurement")
-        if used >= 100:
+        if not observation and used >= 100:
             raise _Unavailable("quota_exhausted")
-        if used >= ceiling:
+        if not observation and used >= ceiling:
             raise _Unavailable("quota_reserve")
         windows[str(minutes)] = {"used":used, "renews":reset}
     if not windows:
@@ -449,12 +449,12 @@ def _capacity(server):
     return windows
 
 
-def capacity():
+def capacity(*, observation=False):
     with _service_auth() as fd, _server(_client_binary(), fd, online=True, timeout=12) as server:
         _initialize(server)
         if fd is None or not _chatgpt_account(server):
             raise _Unavailable("chatgpt_account_unverified")
-        return _capacity(server)
+        return _capacity(server, observation=observation)
 
 
 def _json_scalar(value):

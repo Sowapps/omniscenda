@@ -271,7 +271,8 @@ def _measure_subjects(name, catalogue, context, *, fuzzy=True):
 
 def _measure_question(question, explicit_subject, catalogue, context):
     qualifier, comma, rest = question.partition(", ")
-    if comma and MEASURE_SCOPE.match(" " + qualifier) and QUESTION_PREFIX.match(rest):
+    if comma and MEASURE_SCOPE.match(" " + qualifier) and (
+            QUESTION_PREFIX.match(rest) or rest.startswith(("how long is ", "how deep is ", "what s "))):
         question = rest
     else:
         qualifier = ""
@@ -343,7 +344,8 @@ def _interpret(text, catalogue, context, subject):
         (words[match.end():], _predicate(words[:match.start()]))
         for match in re.finditer(r" (?:of|de|du|des|d) ", words)
     ]
-    for candidate, predicate in reversed(divisions):
+    # The longest exact title takes precedence over a suffix shared by another article.
+    for candidate, predicate in divisions:
         if _subjects(candidate, catalogue, context, fuzzy=False):
             return candidate, predicate
     for candidate, predicate in reversed(divisions):
@@ -451,7 +453,7 @@ def _subject_details(article):
 
 
 def _fact_matches(article, predicate):
-    facts = _rows(article, "facts")
+    facts = [row for row in _rows(article, "facts") if row.get("target") is None]
     exact = [row for row in facts if isinstance(row.get("label"), str) and _normalize(row["label"]) == predicate]
     key = FACT_KEYS.get(predicate)
     if exact or key is None:
@@ -623,6 +625,38 @@ def _coverage(part, article, predicate, catalogue):
     gaps = [] if answers else [_gap(part, kind, predicate, "coverage_unavailable", subject_id,
                                     predicate=FACT_KEYS.get(predicate))]
     return answers, gaps
+
+
+def current_answers(pages):
+    """Match a stored answer against the current projection, including its citations."""
+    catalogue = _catalogue(pages)
+
+    def visible(answer):
+        subject = answer.get("subjectId")
+        if not isinstance(subject, str) or type(answer.get("part")) is not int:
+            return False
+        article = catalogue.get(subject)
+        label = answer.get("label")
+        if not article or not isinstance(label, str):
+            return False
+        predicate = _normalize(label)
+        if answer.get("kind") == "subject":
+            predicate = ""
+        elif answer.get("kind") == "fact":
+            raw = _measure_text(label)
+            unit = LABEL_UNIT.search(raw)
+            name = raw[:unit.start()] if unit else raw
+            if _measurement(name):
+                predicate = name
+        candidates, _ = _coverage(answer.get("part"), article, predicate, catalogue)
+        for candidate in candidates:
+            candidate["revision"] = str(candidate["revision"])
+            candidate["reference"] = subject
+            if candidate == answer and type(candidate["value"]) is type(answer["value"]):
+                return True
+        return False
+
+    return visible
 
 
 def _request_parts(text, catalogue, context):

@@ -820,11 +820,14 @@ def stage_import(ctx, data):
     offset = number(data, "offset") if "offset" in data else 0
     size = number(data, "pageSize", minimum=1) if "pageSize" in data else 25
     require(size <= 100, "Page size exceeds limit.")
+    page_id = saved_key("import-page", key, offset)
     if previous:
         operator(ctx, previous)
         require(previous["binding"] == binding, "Import mapping or authority already bound.", 409)
         next_offset = previous["checkpoint"]["nextOffset"]
         if offset < next_offset or (offset == next_offset and previous["status"] == "completed"):
+            receipt = ctx.get("importPage", page_id, optional=True)
+            require(receipt and receipt["pageSize"] == size, "Import page differs or is unverified.", 409)
             return {"job": previous, "replayed": True}
         require(previous["status"] == "queued", "Import is stopped or unavailable.", 409)
     else:
@@ -842,6 +845,7 @@ def stage_import(ctx, data):
     for index in range(offset, stop):
         item = stage_item(ctx, previous, entries[index], index, source, rights, mapping)
         counts[item["status"]] = counts.get(item["status"], 0) + 1
+    ctx.save("importPage", page_id, {"stageId": key, "offset": offset, "pageSize": size, "stop": stop})
     status = "completed" if stop == len(entries) else "queued"
     attempts = [dict(previous["attempts"][-1], status=status)]
     stage = replacement(ctx, "job", previous, status=status, attempts=attempts, result=counts,

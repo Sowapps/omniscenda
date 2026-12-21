@@ -112,6 +112,9 @@ class Integration(unittest.TestCase):
             self.assertEqual(worker.live_reply(job, {}, usage)["claim"], "sample")
             self.assertEqual(usage, {"requests": 1, "total_tokens": 12})
             service.used = 80
+            self.assertEqual(provider.capacity(observation=True)["300"]["used"], 80)
+            with self.assertRaisesRegex(RuntimeError, "quota_reserve"):
+                provider.capacity()
             self.assertEqual(provider.check()["blockers"], ["quota_reserve"])
             with self.assertRaisesRegex(RuntimeError, "quota_reserve"):
                 worker.live_reply(job, {})

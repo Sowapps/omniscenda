@@ -117,7 +117,8 @@ python3 -IB tools/dev/corpus-usage.py pilot show --item job-1
 ```
 
 Record checkpoints from a separate session during work. The application
-probe reads its configured provider. For the engineering account select
+probe reads its configured provider. It records valid windows even at the
+configured stop threshold. A recorded observation never permits execution. For the engineering account select
 `--source supervisor`. An unavailable window gives exit 2 and a null
 observation. Account percentages may include other sessions. Record the
 JSON diagnostic already emitted by the commissioned runner. The monitor

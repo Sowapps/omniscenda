@@ -77,6 +77,22 @@ class RequestStoreTests(unittest.TestCase):
             ctx.token = token
             return requests.replay(ctx, data) if replay else requests.handle(ctx, data)
 
+    def test_direct_answers_and_complete_names(self):
+        river = measure_page("alder", "Alder", "River", measure_fact("Height", "700 m", target="tributary"),
+                             measure_fact("Length at full capacity", "57 km"))
+        title = measure_page("garden", "Garden of Glass", "Work",
+                             relations=[{"kind": "created_by", "target": "artist"}])
+        pages = [river, title, measure_page("glass", "Glass", "Object"),
+                 measure_page("artist", "Artist", "Person")]
+        def parts(text):
+            receipt = self.call("A19", {"text": text, "locale": "en"}, pages=pages)
+            return last_assessment(self.call("A21", {"id": receipt["id"]}, pages=pages))["parts"]
+
+        self.assertEqual(parts("Alder: height")[0]["disposition"], "gap")
+        self.assertEqual(parts("What is the creator of Garden of Glass?")[0]["answer"]["subjectId"], "garden")
+        for text in ("At full capacity, how long is Alder?", "How long is Alder at full capacity?"):
+            self.assertEqual(parts(text)[0]["answer"]["value"], "57 km")
+
     def test_bilingual_measurements_use_direct_cited_facts(self):
         pages = [
             measure_page("river", "Orme", "Fleuve", measure_fact("Overall length", "24 km")),

@@ -102,7 +102,7 @@ final class PublicRead
                         }
                     }
                 }
-                foreach (['facts' => ['label', 'value', 'status', 'reason', 'presentation'],
+                foreach (['facts' => ['label', 'value', 'status', 'reason', 'presentation', 'target'],
                     'sections' => ['heading', 'text']] as $group => $fields) {
                     $remaining = $projected[$group] ?? [];
                     $keys = array_flip($fields);
