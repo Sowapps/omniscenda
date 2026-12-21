@@ -146,6 +146,7 @@ class DiscoveryTests(unittest.TestCase):
         review = self.save({"unexpected": self.answer(self.finding())})
         with self.assertRaisesRegex(Problem, "Complete the questionnaire"):
             self.validate()
+        self.assert_problem(409, "P07", {"id": key, "revision": review["revision"]})
         self.assert_problem(409, "P08", {"id": key, "revision": review["revision"], "checkId": check["checkId"]})
         review = self.save(self.complete(unexpected=self.answer(self.finding())), revision=review["revision"])
         self.validate()

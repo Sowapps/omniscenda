@@ -234,6 +234,22 @@ class Programmes(unittest.TestCase):
         self.assertEqual(receipt["job"]["status"], "completed")
         self.reject(409, self.call, "A10", report, actor=WORKER)
 
+    def test_programme_service_cannot_report_without_a_lease(self):
+        self.write("actor", WORKER["id"], dict(WORKER, programmeWorker=True))
+        plan = self.plan()
+        job = self.call("A08", self.run_data(plan))["job"]
+        attempt = {"id": job["id"], "revision": job["revision"], "attemptId": job["attempts"][0]["id"]}
+        def claim():
+            return self.transact("A08", lambda ctx: claim_acquisition_attempt(ctx, attempt), actor=WORKER)
+        self.reject(403, claim)
+        # Reproduce an already claimed, unleased job from an older local worker.
+        with mock.patch("v1_accounts.programme_worker", return_value=None):
+            claimed = claim()
+        report = self.report(jobId=job["id"], jobRevision=claimed["job"]["revision"],
+                             attemptId=claimed["attemptId"])
+        self.reject(409, self.call, "A10", report, actor=WORKER)
+        self.assertEqual(self.db.execute("SELECT COUNT(*) FROM records WHERE kind='result'").fetchone()[0], 0)
+
     def test_conflicting_registered_rows_are_quarantined_across_pages(self):
         item = {"ref": "same", "edition": "edition-1", "statement": "Recorded value"}
         entries = [item, dict(item, statement="Competing value"), dict(item, scope="other"),

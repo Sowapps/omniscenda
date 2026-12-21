@@ -1,5 +1,19 @@
 # Acquisition and decisions
 
+Under the 21 December editorial revision, named agents can carry a proposal through the ordinary decision and reading interfaces. Separate the author, evidence verifier, reviewer and validator. Use the [mandate matrix](../../../app/manual/accounts.md) and current domain grants. Humans can review, challenge and replace outcomes under existing protections. No human editorial decision is required for an automated case.
+
+A26 registers an import package and A29 imports request targets. Both accept the founder or an authorized author agent. A29 maintains separate author checkpoints. In a programme the service leases and reports the attempt and accounts for its reservation. P14 authenticates retained evidence independently of the author. A verifier may revise an edition profile with S02 and must preserve a human ruling. P07 and P08 check any adopted discovery questionnaire against the current draft. An incomplete questionnaire returns a conflict.
+
+D04 records the review. D06, D07 and D13 require a separate validator, matching revisions and a live dedicated reviewer mandate. D11 permits an independent reassessment of an automated decision. A protected human decision cannot be superseded by automation. After application, verify the reader projection with R01 and R02. Reassess coverage with A23. A private request and a direct draft still have separate identities. Keep their association in a private receipt when no native binding exists.
+
+Qualification on 21 December covered a 24-article development catalogue, three subjects per comparison group and all five routes. Twenty used manual programmes. The other four entered through a contribution, request, discovery and structured import. The isolated restore retained the article identities, decisions, citations and reading results. This is separate from availability in a hosted catalogue. Qualified or approximate measurements and undated current monument heights can be readable without being comparable.
+
+The recovery update rechecks D04 for legacy agents too. A suspended or revoked reviewer blocks an outstanding decision. Current evidence applies human refusals and time limits per use across automated renewals. A native wiki receipt can report `readerVisibleAtApply` separately from processing status. See the [decision contract](../../../app/manual/decisions.md). Programme service leases are bounded by author, account and grant validity. A10 requires the assigned active attempt for this service. A26 preserves new package registrations through recovery, and a committed A29 page can replay while new imports are blocked. [Reconciliation](../../../app/manual/maintenance.md) checks import continuity.
+
+D03 and D09 suppress evidence details once the citation right expires, including historical assessments. A projection outside the general reader catalogue cannot report reader visibility. The trusted local worker helper is for internal legacy claim and report calls. Routed A10 requires a matching A27 lease even on a legacy service.
+
+In restricted reader mode a programme service can receive R02 for automatic target checks. Wrong-domain grants cannot authorize a claim. A27 replay rechecks the full original lease without extending it. A29 reconciliation recomputes added and skipped counts and the resulting cursor and completion flag for each page, including later additions.
+
 Unless explicitly marked local, operations below require an authorized actor in the relevant domain. A job, personal request, subject and editorial decision each have their own identity and lifecycle. Use the contract lookup for required path fields, revision numbers, responses and grants.
 
 | Stage | Entry and result |

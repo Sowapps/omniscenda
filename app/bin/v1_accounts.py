@@ -11,10 +11,30 @@ from v1_core import Context, field, identifier, new_id, require
 KINDS = {"human", "agent", "service"}
 SELF_READS = {"O01", "O06"}
 # Policy revisions require separate approved authority. Account controls stay with the founder.
-FOUNDER_ONLY = {"O02", "O03", "O04", "O05", "O07", "O08", "O11", "A25", "A26", "A29", "G02", "G03"}
+FOUNDER_ONLY = {"O02", "O03", "O04", "O05", "O07", "O08", "O11", "A25", "G02", "G03"}
+AUTHOR_IMPORTS = {"A26", "A29"}
+# Shared reads still require explicit grants and the handler's object checks.
+EDITORIAL_READS = {
+    "A02", "A03", "A09", "A11", "A12", "A15", "A16", "A20", "A21", "A28",
+    "C01", "C04", "D08", "D09", "D14", "D17", "G01", "G05", "L01",
+    "O14", "O15", "O18", "P02", "P04", "P05", "P11",
+    "R01", "R02", "R03", "R04", "R06", "R07", "R08", "R09", "R10", "R11", "R13",
+    "S01", "S03", "T01", "W11",
+}
+EDITORIAL_ACTIONS = {
+    "author": {
+        "A01", "A04", "A05", "A06", "A07", "A08", "A10", "A13", "A14",
+        "A17", "A18", "A19", "A22", "A23", "A24", "C02",
+        "L02", "L03", "P01", "P03", "P06", "P07", "P08", "P09", "P10", "P12",
+        "T02", "W01", "W12",
+    } | AUTHOR_IMPORTS,
+    "verifier": {"P13", "P14", "S02"},
+    "reviewer": {"D01", "D02", "D03", "D04", "D05"},
+    "validator": {"D06", "D07", "D12", "D13", "D15", "D18", "D19"},
+}
 MAX_INTEGER = (1 << 63) - 1
 HEX_32 = re.compile(r"[0-9a-f]{64}")
-ACTOR_FIELDS = ("kind", "identityRef", "controller", "expires", "suspensions", "lastRestoration")
+ACTOR_FIELDS = ("kind", "identityRef", "controller", "editorialRole", "programmeWorker", "expires", "suspensions", "lastRestoration")
 
 
 @lru_cache(maxsize=1)
@@ -43,16 +63,29 @@ def _suspended(row, domain):
     return "*" in suspensions or domain in suspensions
 
 
+def _programme_author(row):
+    return (row is not None and row["kind"] == "agent" and row.get("editorialRole") == "author"
+            and row["controller"] == row["id"])
+
+
 def _controller(ctx, row, status=403):
     controller = row["controller"]
+    if "editorialRole" in row:
+        role = row["editorialRole"]
+        require(row["kind"] == "agent" and controller == row["id"]
+                and isinstance(role, str) and role in EDITORIAL_ACTIONS,
+                "Editorial identity unavailable.", status)
     if controller == row["id"]:
         return None
     # The preauthenticated founder owns registered identities and has no account row.
     if controller == row["owner"]:
         return None
     parent = ctx.get("actor", controller, optional=True, global_scope=True)
-    require(parent is not None and parent["kind"] == "human"
-            and parent["controller"] == controller, "Controller unavailable.", status)
+    if row.get("programmeWorker"):
+        require(row["kind"] == "service" and _programme_author(parent), "Controller unavailable.", status)
+    else:
+        require(parent is not None and parent["kind"] == "human"
+                and parent["controller"] == controller, "Controller unavailable.", status)
     return parent
 
 
@@ -63,13 +96,39 @@ def _active(ctx, row, domain, status):
     require(not _suspended(row, domain), "Actor unavailable.", status)
     parent = _controller(ctx, row, status)
     require(parent is None or not _suspended(parent, domain), "Actor unavailable.", status)
+    if row.get("programmeWorker"):
+        require(parent is not None and (parent["expires"] is None or ctx.now < parent["expires"]),
+                "Programme author unavailable.", status)
+
+
+def programme_worker(ctx):
+    """Resolve the dedicated service flag from the stored account."""
+    if not ctx.admin and ctx.actor.get("kind") == "service":
+        row = ctx.get("actor", ctx.user, optional=True, global_scope=True)
+        if row and row.get("programmeWorker"):
+            return row
+    return None
+
+
+def execution_account_expiry(ctx):
+    """Return the account deadline after live authorization of a worker."""
+    expires = ctx.actor.get("expires")
+    worker = programme_worker(ctx)
+    if worker:
+        author_expires = _controller(ctx, worker)["expires"]
+        if author_expires is not None:
+            expires = author_expires if expires is None else min(expires, author_expires)
+    return expires
 
 
 def _identity(row):
-    return {
+    identity = {
         "id": row["id"], "kind": row["kind"], "controller": row["controller"],
         "founder": False, "expires": row["expires"],
     }
+    if "editorialRole" in row:
+        identity["editorialRole"] = row["editorialRole"]
+    return identity
 
 
 def bind_recovered_key(ctx, principal, identity_ref, fingerprint):
@@ -126,8 +185,22 @@ def _effective_grants(ctx, principal):
             yield grant
 
 
-def _ceilings(ctx):
+def _delegable_operations(row):
     allowed = _actor_operations() - FOUNDER_ONLY - SELF_READS
+    if row.get("programmeWorker"):
+        return allowed & {"A08", "A09", "A10", "A18", "A27", "R02", "W05", "W06", "W07", "W08",
+                          "W09", "W10", "W11", "G04"}
+    if "editorialRole" not in row:
+        return allowed - AUTHOR_IMPORTS
+    if row["editorialRole"] in ("reviewer", "validator"):
+        allowed_for_role = EDITORIAL_ACTIONS[row["editorialRole"]] | {"D11"}
+    else:
+        allowed_for_role = EDITORIAL_ACTIONS[row["editorialRole"]]
+    return allowed & (EDITORIAL_READS | allowed_for_role)
+
+
+def _ceilings(ctx, row):
+    allowed = _delegable_operations(row)
     ceilings = {}
     for grant in _effective_grants(ctx, ctx.user):
         for op in allowed.intersection(grant["actions"]):
@@ -151,7 +224,7 @@ def authorize(ctx):
     require(ctx.op not in FOUNDER_ONLY, "Founder authority required.", 403)
     row = ctx.get("actor", ctx.user, optional=True, global_scope=True)
     _active(ctx, row, ctx.domain, 403)
-    ceilings = _ceilings(ctx)
+    ceilings = _ceilings(ctx, row)
     require(ctx.op in SELF_READS or ctx.op in ceilings, "No active grant for this operation and domain.", 403)
     actor = dict(_identity(row), actions=sorted(SELF_READS | ceilings.keys()), ceiling=ceilings.get(ctx.op, 0))
     if ctx.op == "O01":
@@ -173,6 +246,8 @@ def _activity(ctx, row, domain):
     parent = _controller(ctx, row)
     if _suspended(row, domain) or (parent is not None and _suspended(parent, domain)):
         return "suspended"
+    if row.get("programmeWorker") and parent and parent["expires"] is not None and parent["expires"] <= ctx.now:
+        return "expired"
     return "expired" if row["expires"] is not None and row["expires"] <= ctx.now else "active"
 
 
@@ -223,7 +298,8 @@ def _list_actors(ctx, data, actor):
 
 
 def _register(ctx, data, actor):
-    _known_fields(data, "kind", "identityRef", "controller", "fingerprint", "expires", "recoverActor", "revision")
+    _known_fields(data, "kind", "identityRef", "controller", "editorialRole",
+                  "fingerprint", "expires", "recoverActor", "revision")
     kind = data.get("kind")
     require(isinstance(kind, str) and kind in KINDS, "Invalid kind.")
     identity_ref = identifier(data.get("identityRef"))
@@ -235,7 +311,8 @@ def _register(ctx, data, actor):
     require(ctx.get("accountKey", fingerprint, optional=True, global_scope=True) is None,
             "Credential already registered.", 409)
     if "recoverActor" in data:
-        require(not {"controller", "expires"} & data.keys(), "Recovery cannot change the account.")
+        require(not {"controller", "editorialRole", "expires"} & data.keys(),
+                "Recovery cannot change the account.")
         row = ctx.get("actor", identifier(data["recoverActor"]), global_scope=True)
         require(row["kind"] == kind and row["revision"] == _integer(data.get("revision"), "revision", 1),
                 "The recovery account has changed.", 409)
@@ -243,24 +320,36 @@ def _register(ctx, data, actor):
         bind_recovered_key(ctx, row["id"], identity_ref, fingerprint)
         return _public_actor(ctx, row, ctx.domain)
     require("revision" not in data, "An account revision requires recoverActor.")
+    if "editorialRole" in data:
+        role = data["editorialRole"]
+        require(kind == "agent" and isinstance(role, str) and role in EDITORIAL_ACTIONS,
+                "Invalid editorial role for this actor.")
+        require("controller" not in data, "Editorial agents cannot specify a controller.")
     require(all(row["identityRef"] != identity_ref for _, row in ctx.scan("actor", global_scope=True)),
             "Identity already registered.", 409)
     principal = new_id("actor")
+    worker = False
     if "controller" in data:
         controller = identifier(data["controller"])
         if controller != ctx.user:
             parent = ctx.get("actor", controller, optional=True, global_scope=True)
-            require(parent is not None and parent["kind"] == "human"
-                    and parent["controller"] == controller, "A controlling human is required.", 403)
+            worker = kind == "service" and _programme_author(parent)
+            require(worker or (parent is not None and parent["kind"] == "human"
+                               and parent["controller"] == controller), "Invalid controlling actor.", 403)
             _active(ctx, parent, ctx.domain, 403)
     else:
-        require(kind == "human", "A controller is required.")
+        require(kind == "human" or "editorialRole" in data, "A controller is required.")
         controller = principal
 
-    row = ctx.save("actor", principal, {
+    payload = {
         "kind": kind, "identityRef": identity_ref, "controller": controller,
         "expires": expires, "suspensions": {},
-    }, global_scope=True)
+    }
+    if "editorialRole" in data:
+        payload["editorialRole"] = role
+    if worker:
+        payload["programmeWorker"] = True
+    row = ctx.save("actor", principal, payload, global_scope=True)
     ctx.save("accountKey", fingerprint, {"principal": principal}, global_scope=True)
     return _public_actor(ctx, row, ctx.domain)
 
@@ -379,8 +468,7 @@ def _issue_grant(ctx, data, actor):
     actions = data.get("actions")
     require(isinstance(actions, list) and 0 < len(actions) <= len(_actor_operations())
             and all(isinstance(op, str) for op in actions), "Invalid actions.")
-    allowed = _actor_operations() - FOUNDER_ONLY - SELF_READS
-    require(set(actions) <= allowed, "An operation cannot be delegated.", 403)
+    require(set(actions) <= _delegable_operations(row), "An operation cannot be delegated.", 403)
     require(len(set(actions)) == len(actions), "Duplicate action.")
     ceiling = _integer(data.get("ceiling"), "ceiling")
     expires = _integer(data.get("expires"), "expires", ctx.now + 1)

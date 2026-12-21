@@ -37,6 +37,13 @@ class LegacyTest(unittest.TestCase):
         self.data = self.home / "data" / "state.json"
         self.db = connect(self.home)
         self.addCleanup(self.db.close)
+
+        def authorize_reviewer(ctx):
+            ctx.save("actor", REVIEWER["id"], dict(REVIEWER, expires=None, suspensions={}), global_scope=True)
+            ctx.save("grant", "grant-reviewer", dict(principal=REVIEWER["id"], actions=["D04"],
+                     issuedAt=ctx.now, expires=ctx.now + 3600, ceiling=0))
+
+        self.transaction(authorize_reviewer, self.context("O03"))
         policy = {"read": True, "reference": True, "export": False, "quote": False,
                   "attribution": "Synthetic archive", "revoked": False}
         article = {"id": ID, "slug": "old-station-slug", "title": "Old station", "lead": "Original lead",

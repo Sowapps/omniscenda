@@ -1,5 +1,6 @@
 """One private tmux server for one bounded native Codex batch client."""
 import fcntl
+import json
 from pathlib import Path
 import shutil
 import socket as net
@@ -35,8 +36,13 @@ def supervise(command, work, issue, seconds, checkpoint, env, interval=30, *, wo
     deadline = time.monotonic()+seconds+8
     next_check = time.monotonic()+min(1, interval)
     try:
+        # Long UTF-8 assignments can exceed tmux's command message limit.
+        # The private worker consumes argv once, without a shell or tmux parsing it.
+        args = folder/'argv.json'
+        with args.open('x', encoding='utf-8') as stream:
+            json.dump(list(map(str, command)), stream)
         start = control('new-session','-d','-s',name,sys.executable,'-IB',
-                        str(Path(__file__).resolve()),str(result),str(seconds),str(worker_lock or ""),*command)
+                        str(Path(__file__).resolve()),str(result),str(seconds),str(worker_lock or ""))
         if start.returncode:
             raise RuntimeError('Cannot start the private tmux session')
         while True:
@@ -94,4 +100,8 @@ if __name__ == '__main__':
     if sys.argv[3]:
         guard = Path(sys.argv[3]).open('a')
         fcntl.flock(guard, fcntl.LOCK_EX | fcntl.LOCK_NB)
-    sys.exit(worker(Path(sys.argv[1]), int(sys.argv[2]), sys.argv[4:]))
+    result = Path(sys.argv[1])
+    args = result.with_name('argv.json')
+    command = json.loads(args.read_text(encoding='utf-8'))
+    args.unlink()
+    sys.exit(worker(result, int(sys.argv[2]), command))

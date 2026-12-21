@@ -54,6 +54,20 @@ class AccountsTest(unittest.TestCase):
             "ceiling": ceiling, "expires": expires,
         }, domain=domain)
 
+    def test_programme_worker_obeys_author_lifetime_and_role(self):
+        author = self.register(OTHER_KEY, "agent", "editor:writer", editorialRole="author", expires=150)
+        key = "77" * 32
+        self.rejected(403, self.register, key, "agent", "editor:impostor", controller=author["id"])
+        worker = self.register(key, "service", "editor:worker", controller=author["id"])
+        self.assertEqual(worker["controller"], author["id"])
+        self.rejected(403, self.grant, worker, actions=["D04"])
+        self.grant(worker, actions=["A08", "A27", "A10", "A18"])
+        actor = authenticate(self.db, key, 100)
+        self.call("A27", actor=actor)
+        self.rejected(403, self.call, "A27", actor=actor, now=151)
+        self.call("O04", dict(id=author["id"], revision=1, reason="Pause writer"))
+        self.rejected(403, self.call, "A27", actor=actor)
+
     def test_registration_authentication_and_secret_free_views(self):
         self.assertEqual(self.alice["revision"], 1)
         self.assertEqual(self.alice["controller"], self.alice["id"])
@@ -141,6 +155,119 @@ class AccountsTest(unittest.TestCase):
         self.rejected(403, self.call, "O07", {
             "principal": self.alice["id"], "actions": ["P03"], "ceiling": 5, "expires": 150, "scope": "*",
         })
+
+    def test_editorial_registration_requires_one_explicit_role_and_no_controller(self):
+        for value in (None, "", "Author", "operator", ["author", "reviewer"], {"role": "author"}):
+            self.rejected(400, self.register, OTHER_KEY, "agent", "registry:editor", editorialRole=value)
+        for kind in ("human", "service"):
+            self.rejected(400, self.register, OTHER_KEY, kind, "registry:editor", editorialRole="author")
+        for controller in (None, "founder", self.alice["id"]):
+            self.rejected(400, self.register, OTHER_KEY, "agent", "registry:editor",
+                          editorialRole="author", controller=controller)
+        self.rejected(400, self.register, OTHER_KEY, "agent", "registry:editor")
+        editor = self.register(OTHER_KEY, "agent", "registry:editor", editorialRole="author")
+        self.assertEqual(editor["controller"], editor["id"])
+        self.assertEqual(editor["editorialRole"], "author")
+        self.assertIn(editor, self.call("O02", {"kind": "agent"})["items"])
+        identity = authenticate(self.db, OTHER_KEY, 100)
+        self.assertEqual(identity, resume(self.db, editor["id"], fingerprint(OTHER_KEY), 100))
+        self.assertEqual(self.call("O01", actor=identity)["actions"], ["O01", "O06"])
+        self.rejected(403, self.call, "O03", actor=identity)
+        self.rejected(409, self.register, "44" * 32, "agent", editor["identityRef"], editorialRole="reviewer")
+        reviewer = self.register("55" * 32, "agent", "registry:reader", editorialRole="reviewer")
+        self.rejected(403, self.register, "44" * 32, "service", "registry:new-service",
+                      controller=reviewer["id"])
+        self.assertNotIn("editorialRole", authenticate(self.db, AGENT_KEY, 100))
+        self.assertEqual(self.agent["controller"], self.alice["id"])
+
+    def test_editorial_grants_are_role_specific_and_require_live_domain_authority(self):
+        operations = {
+            "author": ["A01", "A04", "A10", "A13", "A14", "A26", "A29", "L02", "P03", "P07", "P08", "P10"],
+            "verifier": ["P13", "P14", "S02"],
+            "reviewer": ["D01", "D02", "D03", "D04", "D05"],
+            "validator": ["D06", "D07", "D12", "D13", "D15", "D18", "D19"],
+        }
+        for index, (role, allowed) in enumerate(operations.items(), 4):
+            with self.subTest(role=role):
+                key = f"{index:02x}" * 32
+                editor = self.register(key, "agent", f"registry:{role}", editorialRole=role)
+                self.assertEqual(editor["controller"], editor["id"])
+                identity = authenticate(self.db, key, 100)
+                for op in allowed:
+                    self.rejected(403, self.call, op, actor=identity)
+                self.grant(editor, actions=[*allowed, "P11", "D09"], expires=110)
+                for op in (*allowed, "P11", "D09"):
+                    self.assertEqual(self.call(op, actor=identity)["ceiling"], 20)
+                for other_role, other_actions in operations.items():
+                    if other_role != role:
+                        for op in other_actions:
+                            self.rejected(403, self.grant, editor, actions=[allowed[0], op])
+                            self.rejected(403, self.call, op, actor=identity)
+                for op in ("A25", "O07", "G04"):
+                    self.rejected(403, self.grant, editor, actions=[op])
+                if role in ("author", "verifier"):
+                    self.rejected(403, self.grant, editor, actions=["D11"])
+                self.assertEqual(set(self.call("O01", actor=identity)["ceilings"]), {*allowed, "P11", "D09"})
+                for op in allowed:
+                    self.rejected(403, self.call, op, actor=identity, domain="arts")
+                    self.rejected(403, self.call, op, actor=identity, now=110)
+        service = self.register(OTHER_KEY, "service", "registry:importer", controller="founder")
+        for op in ("A26", "A29"):
+            for principal, key in ((self.alice, ALICE_KEY), (self.agent, AGENT_KEY), (service, OTHER_KEY)):
+                self.rejected(403, self.grant, principal, actions=[op])
+                self.rejected(403, self.call, op, actor=authenticate(self.db, key, 100))
+            self.assertTrue(self.call(op)["founder"])
+        with self.db:
+            self.db.execute("BEGIN IMMEDIATE")
+            ctx = Context(self.db, self.home, FOUNDER, "fixture", now=100)
+            ctx.save("grant", "legacy-grant", {
+                "principal": self.agent["id"], "actions": ["A26", "A29", "D04", "P03"],
+                "ceiling": 20, "expires": 150, "issuedAt": 100, "authority": "founder",
+            })
+        legacy = authenticate(self.db, AGENT_KEY, 100)
+        self.assertEqual(self.call("O01", actor=legacy)["ceilings"], {"D04": 20, "P03": 20})
+        self.rejected(403, self.call, "A26", actor=legacy)
+        self.rejected(403, self.call, "A29", actor=legacy)
+
+    def test_editorial_restoration_preserves_role_and_filters_stored_grants(self):
+        editor = self.register(OTHER_KEY, "agent", "registry:restore", editorialRole="author")
+        identity = authenticate(self.db, OTHER_KEY, 100)
+        self.grant(editor, actions=["P03"], ceiling=7)
+        revoked = self.grant(editor, actions=["A26"], expires=150)
+        self.grant(editor, actions=["A29"], expires=105)
+        with self.db:
+            self.db.execute("BEGIN IMMEDIATE")
+            ctx = Context(self.db, self.home, FOUNDER, "fixture", now=100)
+            ctx.save("grant", "restored-grant", {
+                "principal": editor["id"], "actions": ["P11", "P14", "D04", "D07", "O11"],
+                "ceiling": 50, "expires": 150, "issuedAt": 100, "authority": "founder",
+            })
+        self.rejected(403, self.call, "D07", actor=dict(identity, editorialRole="validator", actions=["D07"]))
+        suspended = self.call("O04", {"id": editor["id"], "revision": 1, "scope": "*", "reason": "Review"},
+                              now=101)
+        self.assertEqual(suspended["editorialRole"], "author")
+        self.assertEqual(suspended["invalidateSessionsFor"], [editor["id"]])
+        self.rejected(403, self.call, "A26", actor=identity, now=102)
+        self.call("O08", {"id": revoked["id"], "revision": 1, "reason": "Mandate ended"}, now=102)
+        restored = self.call("O05", {"id": editor["id"], "revision": 2, "scope": "*",
+                                     "suspensionId": suspended["suspensionId"], "reviewRef": "review:clear",
+                                     "reason": "Resume"}, now=105)
+        self.assertEqual(restored["editorialRole"], "author")
+        self.assertEqual(restored["controller"], editor["id"])
+        self.assertEqual((restored["expiredGrantCount"], restored["revokedGrantCount"]), (1, 1))
+        for op in ("A26", "A29", "P14", "D04", "D07", "O11"):
+            self.rejected(403, self.call, op, actor=identity, now=105)
+        self.assertEqual(self.call("O01", actor=identity, now=105)["ceilings"], {"P03": 7, "P11": 50})
+
+        with self.db:
+            # A recovered backup retains the actor but omits its credential.
+            self.db.execute("DELETE FROM records WHERE kind='accountKey' AND id=?", (fingerprint(OTHER_KEY),))
+        recovery = {"recoverActor": editor["id"], "revision": restored["revision"]}
+        self.rejected(400, self.register, OTHER_KEY, "agent", editor["identityRef"],
+                      **recovery, editorialRole="validator")
+        recovered = self.register("88" * 32, "agent", editor["identityRef"], **recovery)
+        self.assertEqual(recovered, {name: restored[name] for name in editor})
+        self.assertEqual(authenticate(self.db, "88" * 32, 105), identity)
 
     def test_scoped_suspension_and_matching_restoration(self):
         self.grant(self.agent, domain="arts")

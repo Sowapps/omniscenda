@@ -19,6 +19,8 @@ AUTHOR_PEER = {"id": "ana-peer", "kind": "human", "controller": "contributor"}
 CURATOR = {"id": "liz", "kind": "human", "controller": "custodian"}
 FOUNDER = {"id": "pat", "kind": "human", "controller": "founder", "founder": True}
 READER = {"id": "zoe", "kind": "human", "controller": "reader"}
+VERIFIER = {"id": "evidence-check", "kind": "agent", "controller": "evidence-check",
+            "editorialRole": "verifier", "actions": ["P13", "P14"]}
 RIGHTS = {"cite": True, "retain": True, "display": False, "translate": False, "redistribute": False}
 
 
@@ -59,12 +61,12 @@ class DraftTests(unittest.TestCase):
             self.call(operation, data, actor, domain)
         self.assertEqual(failure.exception.status, status)
 
-    def register(self, *, custody="retained", upstream=None, **extra):
+    def register(self, *, custody="retained", upstream=None, actor=AUTHOR, **extra):
         rights = dict(RIGHTS, retain=custody == "retained")
         metadata = {"source": "experiment", "edition": "edition-1", "locator": "table 4, row 2",
                     "digest": "a" * 64, "custody": custody, "upstream": upstream or [],
                     "origin": "laboratory", "rights": rights, **extra}
-        return self.call("P10", metadata)
+        return self.call("P10", metadata, actor)
 
     def verify(self, record, *, actor=CURATOR, rights=None, **extra):
         return self.call("P14", {"id": record["evidenceId"], "revision": record["revision"],
@@ -243,6 +245,123 @@ class DraftTests(unittest.TestCase):
         self.assertFalse(restored_first["rights"]["cite"])
         self.assertTrue(self.restore_right(dict(second, revision=restored_first["revision"]),
                                            {"cite": True})["rights"]["cite"])
+
+    def test_scoped_agent_verifier_preserves_independence_and_human_restrictions(self):
+        registration = self.register()
+        request = {"id": registration["evidenceId"], "revision": 1,
+                   "restrictionId": registration["verificationId"], "rights": RIGHTS,
+                   "reason": "Independent verification", "verification": "custody-record"}
+        for actor in (dict(VERIFIER, actions=["P13"]), dict(VERIFIER, editorialRole="author"),
+                      dict(VERIFIER, kind="service"), dict(VERIFIER, controller=AUTHOR["controller"])):
+            self.denied(403, "P14", request, actor)
+        self.denied(404, "P14", request, VERIFIER, "elsewhere")
+        proof = self.verify(registration, actor=VERIFIER)
+        registered_here = self.register(actor=VERIFIER)
+        self.denied(403, "P14", dict(request, id=registered_here["evidenceId"],
+                                     restrictionId=registered_here["verificationId"]), VERIFIER)
+        own = self.restrict(proof, "cite", VERIFIER)
+        human = self.restrict(own, "cite", CURATOR)
+        restored = self.restore_right(dict(own, revision=human["revision"]), {"cite": True}, VERIFIER)
+        self.assertFalse(restored["rights"]["cite"])
+        with self.assertRaisesRegex(Problem, "Human evidence restrictions"):
+            self.restore_right(dict(human, revision=restored["revision"]), {"cite": True}, VERIFIER)
+        self.assertTrue(self.restore_right(dict(human, revision=restored["revision"]),
+                                           {"cite": True}, CURATOR)["rights"]["cite"])
+        self.denied(403, "P03", {"statement": "A verifier cannot write a draft."}, VERIFIER)
+
+    def test_agent_restoration_preserves_human_refusal_and_replays(self):
+        from v1_api import run
+
+        proof = self.verify(self.register(), rights=dict(RIGHTS, cite=False))
+        own = self.restrict(proof, "cite", VERIFIER)
+        key = own["evidenceId"]
+        request = {"op": "P14", "home": self.home, "public": False, "cli": True,
+                   "token": "restore-cite", "body": json.dumps({
+                       "domain": "optics", "id": key, "revision": own["revision"],
+                       "restrictionId": own["restrictionId"], "rights": {"cite": True},
+                       "reason": "Independent review", "verification": "rights-record-20"})}
+        with patch("v1_api.identity", return_value=(VERIFIER, None)), patch(
+                "v1_accounts.authorize", return_value=VERIFIER):
+            restored = run(request)
+            self.assertEqual(restored, run(request))
+            with self.assertRaisesRegex(Problem, "Revision conflict"):
+                run(dict(request, token="restore-cite-new"))
+        self.assertFalse(restored["rights"]["cite"])
+        self.assertIn("cite", restored["unresolved"])
+        self.assertEqual(len(list(self.ctx("P11").scan("evidence_access"))), 4)
+        exposed = self.call("P11", {"id": key})
+        self.assertEqual(exposed["revision"], own["revision"] + 1)
+        self.assertNotIn("locator", exposed)
+
+        human = self.restrict(restored, "cite", CURATOR)
+        self.assertTrue(self.restore_right(human, {"cite": True}, CURATOR)["rights"]["cite"])
+
+    def test_agent_restoration_can_restore_a_permitted_use_within_the_human_expiry(self):
+        end = self.now + 10
+        proof = self.verify(self.register(), rights=dict(RIGHTS, display=True), validUntil=end)
+        for requested, expected in ((self.now + 2, self.now + 2), (self.now + 20, end), (None, end)):
+            with self.subTest(validUntil=requested):
+                own = self.restrict(proof, "cite", VERIFIER)
+                proof = self.restore_right(own, {"cite": True}, VERIFIER, validUntil=requested)
+                self.assertTrue(proof["rights"]["cite"])
+                self.assertEqual(self.ctx("P11").get("evidence", proof["evidenceId"])["expires"]["cite"], expected)
+
+        unrelated = self.restrict(proof, "display", CURATOR)
+        proof = self.restore_right(unrelated, {"display": True}, CURATOR)
+        self.now = end
+        self.assertFalse(self.call("P11", {"id": proof["evidenceId"]})["allowed"])
+        self.assertTrue(self.call("P11", {"id": proof["evidenceId"], "purpose": "display"})["allowed"])
+        own = self.restrict(proof, "cite", VERIFIER)
+        proof = self.restore_right(own, {"cite": True}, VERIFIER)
+        self.assertFalse(proof["rights"]["cite"])
+        human = self.restrict(proof, "cite", CURATOR)
+        self.assertTrue(self.restore_right(human, {"cite": True}, CURATOR)["rights"]["cite"])
+
+    def test_legacy_human_limits_are_recovered_per_use_after_unrelated_revisions(self):
+        save = Context.save
+
+        def legacy_save(ctx, kind, key, content, *args, **kwargs):
+            if kind == "evidence":
+                content = {name: value for name, value in content.items() if name != "humanRights"}
+            return save(ctx, kind, key, content, *args, **kwargs)
+
+        end = self.now + 10
+        with patch.object(Context, "save", legacy_save), patch("v1_drafts.human_right_limits", return_value={}):
+            proof = self.verify(self.register(), rights=dict(RIGHTS, cite=False), validUntil=end)
+            original_revision = proof["revision"]
+            for operation in ("cite", "retain"):
+                own = self.restrict(proof, operation, VERIFIER)
+                proof = self.restore_right(own, {operation: True}, VERIFIER)
+            unrelated = self.restrict(proof, "display", CURATOR)
+            proof = self.restore_right(unrelated, {"display": True}, CURATOR)
+
+        key = proof["evidenceId"]
+        ctx = self.ctx("P11")
+        raw = ctx.get("evidence", key, proof["revision"])
+        current = ctx.get("evidence", key)
+        self.assertFalse(current["rights"]["cite"])
+        self.assertEqual(current["expires"]["retain"], end)
+        self.assertEqual(next(row for _, row in ctx.scan("evidence") if row["id"] == key), current)
+        original = ctx.get("evidence", key, original_revision)
+        self.assertNotIn("humanRights", raw)
+        self.assertTrue(raw["rights"]["cite"])
+        self.assertIsNone(raw["expires"]["retain"])
+        self.assertFalse(self.call("P11", {"id": key})["allowed"])
+        draft = self.call("P03", {"statement": "A claim with legacy evidence", "sources": [key]})
+        self.assertFalse(self.check(draft)["eligible"])
+        self.assertEqual(ctx.get("evidence", key, proof["revision"]), raw)
+        self.now = end
+        self.assertFalse(self.call("P11", {"id": key, "purpose": "retain"})["allowed"])
+
+        own = self.restrict(proof, "cite", VERIFIER)
+        restored = self.restore_right(own, {"cite": True}, VERIFIER)
+        self.assertFalse(restored["rights"]["cite"])
+        self.assertFalse(restored["rights"]["retain"])
+        self.assertTrue(restored["rights"]["display"])
+        current = ctx.get("evidence", key)
+        self.assertFalse(current["declaredRights"]["cite"])
+        self.assertEqual(current["expires"]["retain"], end)
+        self.assertEqual(ctx.get("evidence", key, original_revision), original)
 
     def test_no_restoration_before_initial_verification(self):
         proof = self.register()

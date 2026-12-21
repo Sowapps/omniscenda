@@ -111,6 +111,14 @@ class Context:
     def admin(self):
         return self.actor.get("founder") is True
 
+    def _current(self, kind, data):
+        # Apply preserved human limits to all consumers of pre-mandate evidence.
+        # Explicit historical revisions below remain the original audit record.
+        if kind == "evidence" and data and "humanRights" not in data and data.get("authenticated"):
+            from v1_drafts import protected_evidence
+            return protected_evidence(self, data)
+        return data
+
     def get(self, kind, key, revision=None, *, optional=False, global_scope=False):
         args = [kind, identifier(key)]
         query = "SELECT content FROM records WHERE kind=? AND id=?"
@@ -122,7 +130,7 @@ class Context:
         if data and not global_scope and data["domain"] != self.domain:
             data = None
         require(data is not None or optional, "Record unavailable.", 404)
-        return data
+        return self._current(kind, data) if revision is None else data
 
     def save(self, kind, key, data, expected=0, *, global_scope=False):
         """Create at 0. Updates require the exact current revision. Never trust client metadata."""
@@ -156,7 +164,7 @@ class Context:
                 query += f" AND {col}=?"
                 args.append(value)
         for seq, raw in self.db.execute(query + " ORDER BY seq", args):
-            yield seq, json.loads(raw)
+            yield seq, self._current(kind, json.loads(raw))
 
     def page(self, kind, params, *, visible=lambda item: True, **filters):
         limit, cursor = int(params.get("limit", 30)), int(params.get("cursor", 0))

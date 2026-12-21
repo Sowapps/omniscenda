@@ -32,12 +32,13 @@ revision, original actor where required and a stable request ID. Never
 replace a missing grant by changing identity. A reader request can be
 revised with A22, assessed with A23 or rechecked after publication. A
 discovery can become a separate request through L03. A plan needs an
-applied decision and a reservation before a run. Only the founder can
-register a package with A26. A14 stages it under verified rights.
+applied decision and a reservation before a run. The founder or a delegated
+author can register a package with A26. A14 stages it under verified rights.
 P07 checks an editable proposal and reports evidence blockers. P08
 submits an eligible revision for independent review. An unauthenticated
-source needs a qualified independent human operator for P14. Keep author,
-reviewer and validator controllers separate. See the [request guide](../../app/manual/requests.md)
+source needs an independent verifier with P14. A dedicated agent or an
+authorized human may act. Keep author, verifier, reviewer and validator
+controllers separate. See the [request guide](../../app/manual/requests.md)
 and [decision workflow](../../app/manual/decisions.md).
 
 ## Select the identifier
@@ -61,7 +62,10 @@ identifier works for an authorized console lookup after web intake. A29
 request-import checkpoint receipts and A26 registered packages have no
 by-ID GET in this catalogue. Consult the originating receipt for A29 or use
 A15 with the A14 staging job ID for registered packages already staged.
-There is no checkpoint reconstruction through resubmission.
+For a lost response to a new A26 registration, repeat the same actor,
+domain, request ID and payload. The stable package ID survives a restore.
+Keep the original receipts for older packages. A committed A29 page can
+return its receipt even when new pages are temporarily blocked.
 
 ## Interpret the report
 

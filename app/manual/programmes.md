@@ -16,6 +16,19 @@ plan ID across revisions. An approved successor controls new runs. Stale
 predecessors and competing protected or approved successors block a run.
 An operator grant allows a scoped human to act across owners within the domain.
 An ordinary agent can operate on its own plans and jobs within its grant.
+An author agent may register a package with A26. Supply the entries, their
+canonical digest, the source and rights evidence. Use the resulting package
+ID and revision with A14. Resume with the saved offset and inspect staged
+items with A15. A repeated page preserves the original item and result IDs.
+For new registrations the same A26 request ID, actor, domain and payload
+recover the package even after a restore without transport receipts.
+A changed payload conflicts. For older packages keep the original ID and
+revision and reconcile an uncertain result before starting over.
+For manual research, register a separate service under the author, grant it
+A27, A10 and A18 and use the exact attempt and host for the lease and report.
+The service cannot report an incidental result. Its lease ends no later than
+the service, its author or the effective acquisition and claim grants.
+Settle the reservation before starting an incompatible import.
 An actor ceiling applies to each reservation. A founder still needs approved
 plans and known capacity and is subject to plan and provider ceilings.
 
@@ -101,11 +114,12 @@ Expiry does not clear an unresolved debit.
 
 O14 and O15 read `job` records. O16 must preserve attempts, the checkpoint and
 the reservation when marking a job stopped. An authorized human or meter
-service confirms actual use through A18. The trusted local worker accepts an
-acquisition attempt through `claim_acquisition_attempt(ctx, data)`, with a
-service A08 grant and `id`, `revision` and `attemptId`. Claiming the attempt
-rechecks the plan, pause, window, worker ceiling and capacity, and binds A10
-to the assigned worker. O17 uses `retry_acquisition(ctx, data)`, with the
+service confirms actual use through A18. For HTTP or console reports, claim
+through A27 with the worker host. Keep the same host and worker for A10.
+The earlier `claim_acquisition_attempt(ctx, data)` helper is internal to the
+trusted legacy worker. It uses A08 and binds the internal result handler to
+the assigned worker without issuing a host lease. Never mix that helper
+with a routed A10. Dedicated programme services must use A27. O17 uses `retry_acquisition(ctx, data)`, with the
 job `id`, `revision`, previous `attemptId`, `expiresAt` and `reason`.
 The original slot, plan revision and checkpoint apply. The previous debit
 must be settled. A stopped job requires the founder or a trusted

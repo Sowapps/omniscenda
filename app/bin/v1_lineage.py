@@ -277,6 +277,9 @@ def handle(ctx, data):
     if ctx.op == "S03":
         return {"profileRevision": profile["revision"] if profile else 0, **impact(ctx, source, edition)}
 
+    if ctx.actor.get("editorialRole") == "verifier":
+        require(not profile or profile.get("editorialRole") == "verifier",
+                "A human source decision is protected.", 403)
     expected = number(data, "revision", 0)
     require(expected == (profile["revision"] if profile else 0), "Source profile revision conflict.", 409)
     classification = data.get("classification")
@@ -291,5 +294,7 @@ def handle(ctx, data):
         requests_evidence.revise_source_profile(history, revision, expected_revision=expected or None)
     except ValueError as exc:
         raise Problem(400, str(exc)) from exc
+    if ctx.actor.get("editorialRole") == "verifier":
+        revision["editorialRole"] = "verifier"
     saved = ctx.save(PROFILE, key, dict(revision, classification=classification, actor=ctx.user), expected)
     return {"profile": saved, "impact": impact(ctx, source, edition)}
