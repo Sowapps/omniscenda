@@ -12,6 +12,7 @@ Run from the checkout root on Linux with Python 3.12+, PHP CLI 8.4.1+, Composer 
 | `python3 -IB tools/dev/tests/supervisor.py` | Simulated initial binding and concurrent terminal resume. No provider traffic. |
 | `python3 -IB tools/dev/tests/coordinator.py` | Dedicated tmux sockets, concurrent session isolation, deadline, quota stop and model selection. No provider traffic. |
 | `python3 -IB tools/dev/tests/mission.py` | Git archive, mock client, launch locks, quota ordering and final receipts. No provider traffic. |
+| `node --test tools/dev/tests/requests.cjs` | Synthetic personal and review views in French and English, including unavailable references. |
 | `python3 -IB tools/dev/tests/checkout.py --browser` | Disposable app-only Composer install from HEAD, anonymous and protected HTTP probes, optional Node.js and Playwright check. The test owns its listener. |
 | `python3 -B tools/verify-v1.py --list` | Offline application suite names. Supply selected names to run them against committed app/. |
 | `python3 -IB tools/dev/checks/release-check.py` | Synthetic restore and fallback with installed app/vendor. Optional --previous selects a separate prepared app/ build. |

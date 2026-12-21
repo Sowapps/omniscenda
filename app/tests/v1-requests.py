@@ -11,6 +11,7 @@ from threading import Barrier
 import unittest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "bin"))
+from v1_requests import access
 from requests_store import Conflict, InvalidInput, NotFound, RequestStore
 
 
@@ -89,6 +90,11 @@ class RequestStoreTests(unittest.TestCase):
         self.assertNotIn("article-r4", json.dumps(saved))
         self.assertEqual(saved["revisions"][0]["payload"], alice)
         self.assertEqual(saved["history"][-1]["event"], "archived")
+        legacy = reopened.show("alice", "same-id", answer_access=access([]))
+        self.assertEqual(last_assessment(legacy)["parts"][0]["answerStatus"], "restricted")
+        self.assertNotIn("permitted passage", json.dumps(legacy))
+        for refs in (None, [], ["legacy"], [{}], [{"subjectId": []}]):
+            self.assertFalse(access([])("alice", {"references": refs}))
         saved = reopened.show("alice", "same-id", answer_access=lambda *_: "superseded")
         self.assertEqual(last_assessment(saved)["parts"][0]["answer"]["revision"], "article-r4")
         self.assertEqual(last_assessment(saved)["parts"][0]["answerStatus"], "superseded")

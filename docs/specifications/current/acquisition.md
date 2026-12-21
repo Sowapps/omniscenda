@@ -12,6 +12,8 @@ Unless explicitly marked local, operations below require an authorized actor in 
 | Decide | D06–D15 preview, record, challenge, reopen, supersede, apply and reconcile decisions. D16–D19 support sampling and batch decisions. Human decisions require a human replacement. |
 | Operate | O01–O20 cover actors, grants, audit, policies, jobs, notices and health. O22–O26 are local maintenance. |
 
+In the private request view, A20 summaries carry the recorded state. They cannot establish current availability. Open A21 to check the latest assessment for the current revision. Only parts marked available display their current value and citations. A definition uses the subject title, type and introduction when supplied. Withdrawn, restricted or superseded parts do not count as currently available. Reopening the receipt reflects restored access without changing the historical assessment.
+
 Retain reasons, supporting and contradicting evidence and the settings used for each assessment. A new assessment may use current parameters while preserving earlier decisions. Check downstream effects after application. A withdrawn request cannot silently remove another requester's target.
 
 The [application workers](../../../app/manual/runner.md) run under separate credentials. G01–G05 expose role settings, comparisons and reports. W01–W05 and W11–W12 cover the queue, leases, recovery and occurrences. Do not replay an uncertain claim against another reservation. A technical success never substitutes for an editorial assessment.
