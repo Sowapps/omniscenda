@@ -57,6 +57,9 @@ def identity(db, message, now):
 
 
 def handle(ctx, data):
+    if ctx.op in {"A30", "A31"}:
+        from v1_origins import link_result, show
+        return (show if ctx.op == "A30" else link_result)(ctx, data)
     if ctx.op.startswith("T"):
         from v1_allocation import handle as allocate
         return allocate(ctx, data)
@@ -200,15 +203,17 @@ def run(message):
                 from v1_accounts import authorize
                 ctx.actor = authorize(ctx)
             mutating = entry["access"] == "actor" and ((entry["route"] or "").startswith("POST ")
-                                                      or op in {"C05","W08","W09","W10"})
+                                                      or op in {"A31","C05","W08","W09","W10"})
             cached = None
             durable = None
+            origin_replay = None
             linking = op == "A23" and data.get("action") == "link"
             if linking:
                 from v1_requests import trace_authority
                 trace_authority(ctx)
             if mutating:
-                token = identifier(message.get("token") or data.pop("requestId", None))
+                body_token = data.pop("requestId", None) if op == "A31" else None
+                token = identifier(message.get("token") or body_token or data.pop("requestId", None))
                 ctx.token = token
                 if op == "D11":
                     data.setdefault("requestId", token)
@@ -217,9 +222,15 @@ def run(message):
                 cached = db.execute("SELECT binding,result FROM receipts WHERE actor=? AND token=?",
                                     (ctx.user, token)).fetchone()
                 if cached is None:
-                    from v1_requests import find_link_replay
-                    durable = find_link_replay(ctx, replay_id)
-            if durable:
+                    origin_replay = ctx.get("originReplay", replay_id, optional=True, global_scope=True)
+                    if origin_replay is None:
+                        from v1_requests import find_link_replay
+                        durable = find_link_replay(ctx, replay_id)
+            if origin_replay:
+                require(origin_replay["binding"] == binding, "Idempotency key already used.", 409)
+                from v1_origins import replay
+                result = replay(ctx, origin_replay, data)
+            elif durable:
                 require(durable["id"] == data.get("id") and durable["binding"] == binding,
                         "Idempotency key already used.", 409)
                 from v1_requests import replay_link
@@ -234,6 +245,10 @@ def run(message):
                 elif op == "W12":
                     from v1_occurrences import replay
                     result = replay(ctx, result)
+                elif op == "A13":
+                    from v1_programmes import check_result_evidence
+                    check_result_evidence(ctx, ctx.get("result", data["id"]))
+                    check_result_evidence(ctx, ctx.get("result", data["id"], data["revision"]))
                 if linking:
                     from v1_requests import replay_link
                     result = replay_link(ctx, data)
@@ -260,7 +275,10 @@ def run(message):
                 if op == "O04":
                     db.executemany("DELETE FROM sessions WHERE principal=?",
                                    [(user,) for user in result["invalidateSessionsFor"]])
-                if mutating:
+                if op in {"A31", "P03"}:
+                    from v1_origins import remember
+                    remember(ctx, replay_id, binding, result)
+                if mutating and op not in {"A31", "P03"}:
                     db.execute("INSERT INTO receipts VALUES(?,?,?,?)", (ctx.user, token, binding, canonical(result)))
             if linking and durable is None:
                 # The instance backup excludes transport receipts. Keep only the

@@ -101,6 +101,7 @@ final class WikiHtml
             }
         }
         $error = $options['error'] ?? '';
+        $examples = $options['examples'] ?? [];
         $isHome = $page === null && !$hasQuery && $error === '' && !isset($options['detail']);
         $brand = 'Omniscenda';
         $title = $error !== '' ? $error : ($page['title'] ?? ($hasQuery ? $t['results'] : $brand));
@@ -139,7 +140,7 @@ final class WikiHtml
         if ($error !== '') {
             $html .= '<h1' . ($queryError ? ' id="query-error"' : '') . '>' . self::escape($error) . '</h1>';
             if ($queryError) {
-                $html .= self::examples($wikiHome, $lang, $requested);
+                $html .= self::examples($examples, $wikiHome, $lang, $requested);
             }
         } elseif (isset($options['detail'])) {
             $html .= ReadingHtml::render($options['kind'], $options['detail'], $urls, $requested);
@@ -175,28 +176,29 @@ final class WikiHtml
                 $html .= '<p>' . self::link($t['next'], $next, ' rel="next"') . '</p>';
             }
             $html .= ReadingHtml::comparisonExplanations($options['comparisonExplanations'] ?? ['items'=>[]], $lang);
-            $html .= self::examples($wikiHome, $lang, $requested);
+            $html .= self::examples($examples, $wikiHome, $lang, $requested);
         } else {
             $html .= '<div class="atlas-search"><h1>OmniScenda</h1>'
-                . '<p>' . $t['intro'] . '</p>' . $search . self::examples($wikiHome, $lang, $requested) . '</div>'
+                . '<p>' . $t['intro'] . '</p>' . $search . self::examples($examples, $wikiHome, $lang, $requested) . '</div>'
                 . self::home($options['home'] ?? [], $urls, $lang, $requested, $t);
         }
 
         return $html . '</main></body></html>';
     }
 
-    private static function examples(string $home, string $lang, string $requested): string
+    private static function examples(array $groups, string $home, string $lang, string $requested): string
     {
+        if ($groups === []) {
+            return '';
+        }
         $fr = $lang === 'fr';
         $html = '<details class="query-guide"><summary>' . ($fr ? 'Exemples de recherche' : 'Search examples')
             . '</summary><div class="query-list"><p>' . ($fr
                 ? 'Essayez un exemple, puis ajustez la valeur dans la barre de recherche.'
                 : 'Try an example, then edit the value in the search bar.')
-            . '</p><p class="context">' . ($fr
-                ? 'Les résultats dépendent des mesures publiées dans cette édition.'
-                : 'Results depend on the measurements published in this edition.') . '</p>';
+            . '</p>';
         $open = ' open';
-        foreach (MeasureGuide::examples($lang) as $group => $queries) {
+        foreach ($groups as $group => $queries) {
             $html .= '<details name="example-topic"' . $open . '><summary>' . self::escape($group) . '</summary><ul>';
             $open = '';
             foreach ($queries as $q) {

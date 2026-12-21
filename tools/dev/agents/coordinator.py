@@ -3,6 +3,7 @@ import fcntl
 import json
 from pathlib import Path
 import shutil
+import signal
 import socket as net
 import subprocess as sp
 import sys
@@ -10,8 +11,25 @@ import tempfile
 import time
 
 
-def worker(result, seconds, command):
+def worker(result, seconds, command, measure=False):
     # The client remains bounded even if the monitoring process disappears.
+    if measure:
+        sys.path.insert(0, str(Path(__file__).resolve().parent))
+        import telemetry
+        cancelled = result.with_name("cancel")
+        stopping = False
+
+        def stop(*_):
+            nonlocal stopping
+            stopping = True
+
+        for sig in (signal.SIGHUP, signal.SIGTERM, signal.SIGINT):
+            signal.signal(sig, stop)
+        code, summary = telemetry.run(command, seconds, lambda: stopping or cancelled.exists())
+        tmp = result.with_name("pending")
+        tmp.write_text(json.dumps({"code": code, "usage": summary}))
+        tmp.replace(result)
+        return code
     try:
         code = sp.run(command, stdin=sp.DEVNULL, timeout=seconds).returncode
     except sp.TimeoutExpired:
@@ -20,7 +38,7 @@ def worker(result, seconds, command):
     return code
 
 
-def supervise(command, work, issue, seconds, checkpoint, env, interval=30, *, worker_lock=None):
+def supervise(command, work, issue, seconds, checkpoint, env, interval=30, *, worker_lock=None, usage=None):
     if not 1 <= seconds <= 3600:
         raise ValueError('Expected a bounded client runtime')
     folder = Path(tempfile.mkdtemp(prefix='os-wave-', dir='/tmp'))
@@ -33,6 +51,19 @@ def supervise(command, work, issue, seconds, checkpoint, env, interval=30, *, wo
     def control(*args):
         return sp.run([*tmux,*args], cwd=work, env=env, stdin=sp.DEVNULL,
                       capture_output=True, timeout=5)
+    def read_result():
+        if usage is None:
+            code = int(result.read_text())
+            return code if code >= 0 else 128-code
+        import telemetry
+        row = json.loads(result.read_text())
+        summary = row["usage"]
+        for key in (*telemetry.FIELDS, "observed_compactions"):
+            usage[key] = telemetry.count(summary.get(key))
+        if summary.get("coverage") in ("complete", "partial", "unavailable"):
+            usage["coverage"] = summary["coverage"]
+        return int(row["code"])
+
     deadline = time.monotonic()+seconds+8
     next_check = time.monotonic()+min(1, interval)
     try:
@@ -42,7 +73,8 @@ def supervise(command, work, issue, seconds, checkpoint, env, interval=30, *, wo
         with args.open('x', encoding='utf-8') as stream:
             json.dump(list(map(str, command)), stream)
         start = control('new-session','-d','-s',name,sys.executable,'-IB',
-                        str(Path(__file__).resolve()),str(result),str(seconds),str(worker_lock or ""))
+                        str(Path(__file__).resolve()),str(result),str(seconds),str(worker_lock or ""),
+                        "measure" if usage is not None else "plain")
         if start.returncode:
             raise RuntimeError('Cannot start the private tmux session')
         while True:
@@ -50,8 +82,7 @@ def supervise(command, work, issue, seconds, checkpoint, env, interval=30, *, wo
             if live.returncode:
                 if not result.is_file():
                     raise RuntimeError('Session ended without a client status')
-                code = int(result.read_text())
-                return code if code >= 0 else 128-code
+                return read_result()
             now = time.monotonic()
             if now >= deadline:
                 raise sp.TimeoutExpired(['tmux',name],seconds)
@@ -61,8 +92,19 @@ def supervise(command, work, issue, seconds, checkpoint, env, interval=30, *, wo
                 next_check = time.monotonic()+interval
             time.sleep(0.25)
     finally:
+        if usage is not None and not result.exists() and not stopped(socket):
+            (folder/'cancel').touch()
+            for _ in range(40):
+                if result.exists() or stopped(socket):
+                    break
+                time.sleep(0.05)
         close_session(control, name, socket)
-        shutil.rmtree(folder)
+        try:
+            # The worker may finish while the supervisor is checking quota.
+            if usage is not None and result.is_file():
+                read_result()
+        finally:
+            shutil.rmtree(folder)
 
 
 def stopped(socket):
@@ -104,4 +146,4 @@ if __name__ == '__main__':
     args = result.with_name('argv.json')
     command = json.loads(args.read_text(encoding='utf-8'))
     args.unlink()
-    sys.exit(worker(result, int(sys.argv[2]), command))
+    sys.exit(worker(result, int(sys.argv[2]), command, sys.argv[4:] == ['measure']))

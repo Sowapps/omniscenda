@@ -15,7 +15,7 @@ FOUNDER_ONLY = {"O02", "O03", "O04", "O05", "O07", "O08", "O11", "A25", "G02", "
 AUTHOR_IMPORTS = {"A26", "A29"}
 # Shared reads still require explicit grants and the handler's object checks.
 EDITORIAL_READS = {
-    "A02", "A03", "A09", "A11", "A12", "A15", "A16", "A20", "A21", "A28",
+    "A02", "A03", "A09", "A11", "A12", "A15", "A16", "A20", "A21", "A28", "A30",
     "C01", "C04", "D08", "D09", "D14", "D17", "G01", "G05", "L01",
     "O14", "O15", "O18", "P02", "P04", "P05", "P11",
     "R01", "R02", "R03", "R04", "R06", "R07", "R08", "R09", "R10", "R11", "R13",
@@ -24,7 +24,7 @@ EDITORIAL_READS = {
 EDITORIAL_ACTIONS = {
     "author": {
         "A01", "A04", "A05", "A06", "A07", "A08", "A10", "A13", "A14",
-        "A17", "A18", "A19", "A22", "A23", "A24", "C02",
+        "A17", "A18", "A19", "A22", "A23", "A24", "A31", "C02",
         "L02", "L03", "P01", "P03", "P06", "P07", "P08", "P09", "P10", "P12",
         "T02", "W01", "W12",
     } | AUTHOR_IMPORTS,

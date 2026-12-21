@@ -13,6 +13,7 @@ sys.path.insert(0, str(agents))
 import capacity
 import coordinator
 import mission
+import usage
 
 execute = runpy.run_path(str(agents / "launch-agent.py"))["execute"]
 command = execute.__globals__["command"]
@@ -24,7 +25,12 @@ args = Namespace(issue=1, approved=mission.sha(job), interactive=False, retry_fa
 calls = []
 
 
-def quota(engine, phase, issue):
+def quota(engine, phase, issue, *, samples):
+    if phase == "checkpoint":
+        samples["checkpoints"] += 1
+        samples["available"] += 1
+    else:
+        samples[phase] = [dict(minutes=300, used_percent=54, renewal=999999)]
     calls.append(phase)
     return True
 
@@ -44,7 +50,7 @@ def launch(argv, **kwargs):
         kwargs["stdout"].write("Second review")
         return subprocess.CompletedProcess(argv, 0)
     assert argv[:2] == ["client", "exec"] and "read-only" in argv
-    assert "--ephemeral" in argv and not any("network_access=true" in arg for arg in argv)
+    assert "--json" in argv and "--ephemeral" in argv and not any("network_access=true" in arg for arg in argv)
     assert "approval_policy=\"never\"" in argv
     assert (kwargs["cwd"] / "app/composer.json").is_file()
     assert not (kwargs["cwd"] / "local").exists()
@@ -62,7 +68,9 @@ def launch(argv, **kwargs):
     return subprocess.CompletedProcess(argv, 0)
 
 
-def supervise(cmd, work, issue, seconds, checkpoint, env, *, worker_lock):
+def supervise(cmd, work, issue, seconds, checkpoint, env, *, worker_lock, usage):
+    usage.update(input_tokens=32, cached_input_tokens=22, output_tokens=7,
+                 reasoning_output_tokens=0, total_tokens=39, coverage='complete')
     assert worker_lock == capacity.STATE / '1.worker'
     assert issue == 1 and seconds == 900 and checkpoint()
     assert "GITHUB_TOKEN" not in env
@@ -83,7 +91,13 @@ with tempfile.TemporaryDirectory() as tmp, \
     assert calls == ["before", "checkpoint", "client", "after"]
     assert capacity.report()["active"] == []
     assert (capacity.STATE / "1/REPORT.md").read_text() == "Review complete"
-    assert json.loads((capacity.STATE / "1/status.json").read_text())["state"] == "exited"
+    row = json.loads((capacity.STATE / "1/status.json").read_text())
+    sample = usage.summarize(capacity.STATE)["attempts"][0]
+    assert sample['brief_bytes'] == len(job['brief'].encode())
+    assert sample['account']['checkpoints'] == 1 and sample['account']['after'][0]['used_percent'] == 54
+    assert row["state"] == "exited" and row["report_bytes"] == 15
+    assert row["usage"]["total_tokens"] == 39 and row["elapsed_ms"] >= 0
+    assert row["usage"]["context_reset_events"] is None and row["items"] == []
     try:
         execute(args)
         raise AssertionError("delivered work replayed")
@@ -91,7 +105,7 @@ with tempfile.TemporaryDirectory() as tmp, \
         assert "Existing delivery" in str(exc)
     assert calls.count("client") == 1
     # An empty successful exit cannot reuse an old report as proof.
-    job.update(issue=3)
+    job.update(issue=3, items=["opaque"])
     args.issue, args.approved = 3, mission.sha(job)
     with patch.object(coordinator, "supervise", return_value=0):
         for retry in (False, True):
@@ -106,6 +120,29 @@ with tempfile.TemporaryDirectory() as tmp, \
     assert not (capacity.STATE / "3/REPORT.md").exists()
     assert len(list((capacity.STATE / "3").glob("failed-*/REPORT.md"))) == 1
     args.retry_failed = False
+    data = usage.summarize(capacity.STATE, item="opaque")
+    assert data["by_item"]["opaque"]["retries"] == 1
+    assert data["totals"]["samples"]["elapsed_ms"] == 2
+    assert data["totals"]["sums"]["total_tokens"] is None
+    job.update(issue=4)
+    args.issue, args.approved = 4, mission.sha(job)
+    with patch.object(coordinator, "supervise", return_value=-15):
+        assert execute(args) == -15
+    assert json.loads((capacity.STATE / "4/status.json").read_text())["state"] == "interrupted"
+    job.update(issue=5)
+    args.issue, args.approved = 5, mission.sha(job)
+
+    def invalid_report(*_, **kwargs):
+        (capacity.STATE / "5/REPORT.md").write_bytes(bytes([255]))
+        return 0
+
+    with patch.object(coordinator, "supervise", invalid_report):
+        try:
+            execute(args)
+            raise AssertionError("invalid report")
+        except UnicodeDecodeError:
+            pass
+    assert json.loads((capacity.STATE / "5/status.json").read_text())["state"] == "failed"
     home = Path(tmp)/"account"
     key = home/".claude/.credentials.json"
     key.parent.mkdir(parents=True)

@@ -55,6 +55,7 @@ final class MeasureGuide
         ]],
     ];
 
+    /** Syntax candidates. PageSearch checks them against the active reading edition. */
     public static function examples(string $lang): array
     {
         $index = $lang === 'fr' ? 0 : 1;

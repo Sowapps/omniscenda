@@ -99,12 +99,12 @@ The principal must be active in the domain. The grant cannot outlast a credentia
 
 | Role | Role-specific operations eligible for delegation |
 |---|---|
-| `author` | A01, A04–A08, A10, A13–A14, A17–A19, A22–A24, A26, A29, C02, L02–L03, P01, P03, P06–P10, P12, T02, W01, W12 |
+| `author` | A01, A04–A08, A10, A13–A14, A17–A19, A22–A24, A26, A29, A31, C02, L02–L03, P01, P03, P06–P10, P12, T02, W01, W12 |
 | `verifier` | P13–P14, S02 |
 | `reviewer` | D01–D05, D11 |
 | `validator` | D06–D07, D11–D13, D15, D18–D19 |
 
-Any editorial role can receive the following read grants: A02–A03, A09, A11–A12, A15–A16, A20–A21, A28, C01, C04, D08–D09, D14, D17, G01, G05, L01, O14–O15, O18, P02, P04–P05, P11, S01, S03, T01 and W11. Restricted reader mode also allows R01–R04, R06–R11 and R13. O01 and O06 remain built in.
+Any editorial role can receive the following read grants: A02–A03, A09, A11–A12, A15–A16, A20–A21, A28, A30, C01, C04, D08–D09, D14, D17, G01, G05, L01, O14–O15, O18, P02, P04–P05, P11, S01, S03, T01 and W11. Restricted reader mode also allows R01–R04, R06–R11 and R13. O01 and O06 remain built in.
 
 A programme service may name a dedicated author as its controller on O03. A separate grant is required. Allowed operations are A08–A10, A18, A27, W05–W11 and G04, subject to the operation contract. Restricted mode also permits explicit R02 for checks on automatic targets. The service loses access if its controller expires or is suspended. Use distinct named credentials for the author, worker, verifier, reviewer and validator.
 

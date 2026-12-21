@@ -41,7 +41,7 @@ def command(job, work, interactive):
     exe=shutil.which(engine)
     require(exe is not None, 'Selected client unavailable')
     if engine=='codex':
-        cli=[exe] if interactive else [exe,'exec','--ephemeral','--skip-git-repo-check']
+        cli=[exe] if interactive else [exe,'exec','--ephemeral','--json','--skip-git-repo-check']
         cli+=options('' if interactive else 'exec',exe)
         mode='read-only' if job['type']=='reviewer' else 'workspace-write'
         if mode=='workspace-write':
