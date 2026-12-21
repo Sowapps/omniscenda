@@ -4,6 +4,8 @@
 
 Store normalized interpretations separately from the original wording and revision history. Reconcile repeated or partially satisfied requests as coverage evolves. Keep unresolved parts independent across clarification, namesakes and changes of evidence.
 
+When an unrelated homonym disappears, retain reviewed dispositions for the same question and subject across clarification and rechecking. Verify that shifting part numbers cannot reopen rejected work or move the rejection to another subject. Keep matching information private and retain compatibility with earlier receipts.
+
 Extend the [optional questionnaire](../current/acquisition.md) to cover every new article. Collect applicable candidates for people, organizations, places, dates, events, works, parts and concepts. Record structured roles and temporal scope alongside evidence and explanation. Keep classification, containment, location and professional relationships distinct. Bound follow-up by depth, revisit history, marginal benefit and budget.
 
 ## Prioritize shared targets
