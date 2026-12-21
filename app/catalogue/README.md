@@ -18,3 +18,9 @@ python3 -B bin/catalogue-requests.py --key water.potable.01 | php bin/console re
 ```
 
 Review the returned answers, gaps and candidate matches. Preserve uncertain or conflicting evidence. Validate ambiguous names and subject identity before sharing any research task. Import by target only after this step. No item authorizes execution or spending.
+
+## Approved knowledge
+
+The [knowledges](knowledges/) directory contains the approved articles. The TSV files above remain the research backlog. Each JSON file contains one published article, its available previous versions and dated public history events. Use the article ID for joins and revision numbers for comparisons. The file name is a reading aid. References point to cited material. Source copies, private evidence, requests and credentials stay outside the repository.
+
+To deliver another reviewed change, use the public projection of the applied decision. Preserve the subject ID, references, related IDs, revision sequence and public history. Include one file per identity. Never regenerate from drafts. Verify the resulting reader output and any affected links before release.

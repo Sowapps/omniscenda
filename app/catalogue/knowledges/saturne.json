@@ -1,0 +1,111 @@
+{
+  "article": {
+    "allowed": true,
+    "facts": [
+      {
+        "id": "measure",
+        "label": "Rayon moyen volumétrique",
+        "reason": "",
+        "refs": [
+          "source-f544f3fd4368c4c22095662f"
+        ],
+        "status": "documented",
+        "value": "58 232 km"
+      }
+    ],
+    "id": "article-3d989b659ee06d6d46f38b81",
+    "kind": "subject",
+    "lang": "fr",
+    "lead": "Saturne est la sixième planète à partir du Soleil. Cette géante gazeuse est principalement composée d’hydrogène et d’hélium.",
+    "leadRefs": [
+      "source-f544f3fd4368c4c22095662f",
+      "source-1964e126c6e11f5da91a4556"
+    ],
+    "policy": {
+      "attribution": "Saturne",
+      "export": false,
+      "quote": false,
+      "read": true,
+      "reference": true,
+      "revoked": false
+    },
+    "published": true,
+    "relations": [
+      {
+        "kind": "related_to",
+        "label": "Terre",
+        "refs": [
+          "source-f544f3fd4368c4c22095662f",
+          "source-1964e126c6e11f5da91a4556"
+        ],
+        "target": "article-73f6587bf3db0c986127be53"
+      }
+    ],
+    "revision": 1,
+    "sections": [
+      {
+        "heading": "Un globe aplati",
+        "id": "sec-1",
+        "refs": [
+          "source-f544f3fd4368c4c22095662f",
+          "source-1964e126c6e11f5da91a4556"
+        ],
+        "text": "Au niveau de pression de 1 bar, Saturne mesure 60 268 km du centre à l’équateur et 54 364 km du centre au pôle. Son rayon moyen volumétrique, celui d’une sphère de même volume que le globe, vaut environ 9,14 fois celui de la Terre."
+      },
+      {
+        "heading": "Les anneaux principaux",
+        "id": "sec-2",
+        "refs": [
+          "source-f544f3fd4368c4c22095662f",
+          "source-1964e126c6e11f5da91a4556"
+        ],
+        "text": "Les anneaux de Saturne rassemblent des fragments de glace et de roche dont beaucoup vont de la taille d’un grain de poussière à celle d’une maison. La division de Cassini sépare les anneaux A et B par un intervalle d’environ 4 700 km."
+      }
+    ],
+    "slug": "article-3d989b659ee06d6d46f38b81",
+    "sources": [
+      {
+        "edition": "Relevé documentaire du 21 décembre 2026",
+        "id": "source-f544f3fd4368c4c22095662f",
+        "locator": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/saturnfact.html — Bulk parameters, lignes Volumetric mean radius, Equatorial radius et Polar radius",
+        "policy": {
+          "attribution": "NASA NSSDC — Saturn Fact Sheet · Relevé documentaire du 21 décembre 2026",
+          "export": false,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "NASA NSSDC — Saturn Fact Sheet · Relevé documentaire du 21 décembre 2026",
+        "url": ""
+      },
+      {
+        "edition": "Relevé documentaire du 21 décembre 2026",
+        "id": "source-1964e126c6e11f5da91a4556",
+        "locator": "https://science.nasa.gov/saturn/facts/ — Formation, Structure et Rings",
+        "policy": {
+          "attribution": "NASA Science — Saturn: Facts · Relevé documentaire du 21 décembre 2026",
+          "export": false,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "NASA Science — Saturn: Facts · Relevé documentaire du 21 décembre 2026",
+        "url": ""
+      }
+    ],
+    "title": "Saturne",
+    "type": "Planète",
+    "variants": {}
+  },
+  "versions": [],
+  "history": [
+    {
+      "at": "2026-12-21T14:13:25+00:00",
+      "id": "article-3d989b659ee06d6d46f38b81",
+      "op": "correct",
+      "revision": 1
+    }
+  ]
+}

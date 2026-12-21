@@ -1,0 +1,101 @@
+{
+  "article": {
+    "allowed": true,
+    "facts": [
+      {
+        "id": "measure",
+        "label": "Profondeur maximale",
+        "reason": "",
+        "refs": [
+          "source-7a05049a10e3beb110624653"
+        ],
+        "status": "documented",
+        "value": "406 m"
+      }
+    ],
+    "id": "article-57ef3a841a3aeaed00e8009f",
+    "kind": "subject",
+    "lang": "fr",
+    "lead": "Le lac Supérieur est l’un des Grands Lacs d’Amérique du Nord, façonnés par les glaciers de la dernière période glaciaire. À basses eaux, sa profondeur maximale atteint 406 m.",
+    "leadRefs": [
+      "source-7a05049a10e3beb110624653",
+      "source-5644017bce8d6efbbe5ebfbc"
+    ],
+    "policy": {
+      "attribution": "Lac Supérieur",
+      "export": false,
+      "quote": false,
+      "read": true,
+      "reference": true,
+      "revoked": false
+    },
+    "published": true,
+    "relations": [],
+    "revision": 1,
+    "sections": [
+      {
+        "heading": "Superficie et volume",
+        "id": "sec-1",
+        "refs": [
+          "source-7a05049a10e3beb110624653",
+          "source-5644017bce8d6efbbe5ebfbc"
+        ],
+        "text": "Le plan d’eau couvre 82 100 km². Si l’on considère le Michigan et le Huron comme deux lacs distincts, le Supérieur occupe le premier rang des Grands Lacs à la fois par sa superficie et par son volume."
+      },
+      {
+        "heading": "Profondeur moyenne et rétention",
+        "id": "sec-2",
+        "refs": [
+          "source-7a05049a10e3beb110624653",
+          "source-5644017bce8d6efbbe5ebfbc"
+        ],
+        "text": "À basses eaux, sa profondeur moyenne est de 147 m. L’Agence américaine de protection de l’environnement indique un temps de rétention de 191 ans."
+      }
+    ],
+    "slug": "article-57ef3a841a3aeaed00e8009f",
+    "sources": [
+      {
+        "edition": "Relevé documentaire du 21 décembre 2026",
+        "id": "source-7a05049a10e3beb110624653",
+        "locator": "https://www.epa.gov/greatlakes/physical-features-great-lakes — Lake Superior · Maximum Depth, Average Depth, Water Area, Retention Time",
+        "policy": {
+          "attribution": "US EPA — Physical Features of the Great Lakes · Relevé documentaire du 21 décembre 2026",
+          "export": false,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "US EPA — Physical Features of the Great Lakes · Relevé documentaire du 21 décembre 2026",
+        "url": ""
+      },
+      {
+        "edition": "Relevé documentaire du 21 décembre 2026",
+        "id": "source-5644017bce8d6efbbe5ebfbc",
+        "locator": "https://glisa.umich.edu/sustained-assessment/great-lakes/ — General Information about the Great Lakes, premier paragraphe et tableau",
+        "policy": {
+          "attribution": "GLISA — Sustained Assessment of the Great Lakes · Relevé documentaire du 21 décembre 2026",
+          "export": false,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "GLISA — Sustained Assessment of the Great Lakes · Relevé documentaire du 21 décembre 2026",
+        "url": ""
+      }
+    ],
+    "title": "Lac Supérieur",
+    "type": "Lac",
+    "variants": {}
+  },
+  "versions": [],
+  "history": [
+    {
+      "at": "2026-12-21T18:11:03+00:00",
+      "id": "article-57ef3a841a3aeaed00e8009f",
+      "op": "correct",
+      "revision": 1
+    }
+  ]
+}

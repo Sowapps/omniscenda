@@ -1,0 +1,101 @@
+{
+  "article": {
+    "allowed": true,
+    "facts": [
+      {
+        "id": "measure",
+        "label": "Hauteur",
+        "reason": "",
+        "refs": [
+          "source-515e2a099ca0bce5c1f02654"
+        ],
+        "status": "documented",
+        "value": "92,99 m"
+      }
+    ],
+    "id": "article-cda367cd88bd13ff89a6d50e",
+    "kind": "subject",
+    "lang": "fr",
+    "lead": "La Statue de la Liberté se dresse sur Liberty Island, dans le port de New York. Le sculpteur Frédéric-Auguste Bartholdi lui a donné le nom de La Liberté éclairant le monde.",
+    "leadRefs": [
+      "source-515e2a099ca0bce5c1f02654",
+      "source-860d8d41c401af9a6b6038ff"
+    ],
+    "policy": {
+      "attribution": "Statue de la Liberté",
+      "export": false,
+      "quote": false,
+      "read": true,
+      "reference": true,
+      "revoked": false
+    },
+    "published": true,
+    "relations": [],
+    "revision": 1,
+    "sections": [
+      {
+        "heading": "Fabrication et inauguration",
+        "id": "sec-1",
+        "refs": [
+          "source-515e2a099ca0bce5c1f02654",
+          "source-860d8d41c401af9a6b6038ff"
+        ],
+        "text": "Construite en France entre 1875 et 1884, la statue a été démontée et expédiée à New York en 1885. Elle y a été remontée sur son piédestal, conçu par Richard Morris Hunt, puis inaugurée le 28 octobre 1886."
+      },
+      {
+        "heading": "La statue et sa torche",
+        "id": "sec-2",
+        "refs": [
+          "source-515e2a099ca0bce5c1f02654",
+          "source-860d8d41c401af9a6b6038ff"
+        ],
+        "text": "Le monument mesure 92,99 m du sol à la pointe de la torche, dont 46,05 m au-dessus du piédestal. La torche en place date de 1986 et l’originale est conservée au musée de la Statue de la Liberté."
+      }
+    ],
+    "slug": "article-cda367cd88bd13ff89a6d50e",
+    "sources": [
+      {
+        "edition": "Relevé documentaire du 21 décembre 2026",
+        "id": "source-515e2a099ca0bce5c1f02654",
+        "locator": "https://www.nps.gov/stli/learn/historyculture/statue-statistics.htm — Tableau Location / Imperial / Metric, lignes Top of base to torch et Ground to tip of torch; paragraphe The Torch",
+        "policy": {
+          "attribution": "National Park Service, Statue Statistics · Relevé documentaire du 21 décembre 2026",
+          "export": false,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "National Park Service, Statue Statistics · Relevé documentaire du 21 décembre 2026",
+        "url": ""
+      },
+      {
+        "edition": "Relevé documentaire du 21 décembre 2026",
+        "id": "source-860d8d41c401af9a6b6038ff",
+        "locator": "https://www.nps.gov/stli/learn/statue-of-liberty-facts.htm — Name; Location; Built; Designers; Height",
+        "policy": {
+          "attribution": "National Park Service, Statue of Liberty Facts · Relevé documentaire du 21 décembre 2026",
+          "export": false,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "National Park Service, Statue of Liberty Facts · Relevé documentaire du 21 décembre 2026",
+        "url": ""
+      }
+    ],
+    "title": "Statue de la Liberté",
+    "type": "Monument",
+    "variants": {}
+  },
+  "versions": [],
+  "history": [
+    {
+      "at": "2026-12-21T13:10:22+00:00",
+      "id": "article-cda367cd88bd13ff89a6d50e",
+      "op": "correct",
+      "revision": 1
+    }
+  ]
+}

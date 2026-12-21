@@ -1,0 +1,83 @@
+{
+  "article": {
+    "allowed": true,
+    "facts": [
+      {
+        "id": "measure",
+        "label": "Date de ratification du treizième amendement",
+        "reason": "",
+        "refs": [
+          "source-9e15e1f70545c7e054a886a2"
+        ],
+        "status": "documented",
+        "value": "6 décembre 1865"
+      }
+    ],
+    "id": "article-d2ca3f49d7e88024bce20504",
+    "kind": "subject",
+    "lang": "fr",
+    "lead": "Ratifié en 1865, le treizième amendement abolit l’esclavage aux États-Unis. Il donne à l’abolition une portée nationale après la proclamation d’émancipation de 1863, qui visait les territoires désignés comme étant en rébellion.",
+    "leadRefs": [
+      "source-9e15e1f70545c7e054a886a2"
+    ],
+    "policy": {
+      "attribution": "Treizième amendement à la Constitution des États-Unis, ratifié en 1865",
+      "export": false,
+      "quote": false,
+      "read": true,
+      "reference": true,
+      "revoked": false
+    },
+    "published": true,
+    "relations": [],
+    "revision": 1,
+    "sections": [
+      {
+        "heading": "Le vote et la ratification",
+        "id": "sec-1",
+        "refs": [
+          "source-9e15e1f70545c7e054a886a2"
+        ],
+        "text": "Le Sénat approuve le projet en avril 1864, puis la Chambre des représentants l’adopte le 31 janvier 1865 par 119 voix contre 56. Abraham Lincoln approuve le 1er février la résolution qui soumet le texte aux États. Le seuil des trois quarts des États est atteint le 6 décembre 1865."
+      },
+      {
+        "heading": "L’interdiction et son application",
+        "id": "sec-2",
+        "refs": [
+          "source-9e15e1f70545c7e054a886a2"
+        ],
+        "text": "La première section interdit l’esclavage et la servitude involontaire partout où s’exerce la juridiction des États-Unis, avec une exception pour les peines prononcées après condamnation régulière pour un crime. La seconde section habilite le Congrès à faire appliquer l’amendement par la loi."
+      }
+    ],
+    "slug": "article-d2ca3f49d7e88024bce20504",
+    "sources": [
+      {
+        "edition": "Relevé documentaire du 21 décembre 2026",
+        "id": "source-9e15e1f70545c7e054a886a2",
+        "locator": "https://www.archives.gov/milestone-documents/13th-amendment — Notice, chronologie précédant Teach with this document, et Transcript, sections 1 et 2 et mention finale",
+        "policy": {
+          "attribution": "National Archives and Records Administration — 13th Amendment to the U.S. Constitution: Abolition of Slavery (1865) · Relevé documentaire du 21 décembre 2026",
+          "export": false,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "National Archives and Records Administration — 13th Amendment to the U.S. Constitution: Abolition of Slavery (1865) · Relevé documentaire du 21 décembre 2026",
+        "url": ""
+      }
+    ],
+    "title": "Treizième amendement à la Constitution des États-Unis, ratifié en 1865",
+    "type": "Document historique",
+    "variants": {}
+  },
+  "versions": [],
+  "history": [
+    {
+      "at": "2026-12-21T14:25:48+00:00",
+      "id": "article-d2ca3f49d7e88024bce20504",
+      "op": "correct",
+      "revision": 1
+    }
+  ]
+}

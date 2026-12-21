@@ -1,0 +1,101 @@
+{
+  "article": {
+    "allowed": true,
+    "facts": [
+      {
+        "id": "measure",
+        "label": "Hauteur",
+        "reason": "",
+        "refs": [
+          "source-24c4aa0bdaeca63ec9d00875"
+        ],
+        "status": "documented",
+        "value": "87,8 m"
+      }
+    ],
+    "id": "article-b4d4d10b0782f31fcb5ca232",
+    "kind": "subject",
+    "lang": "fr",
+    "lead": "Le Capitole des États-Unis se trouve à l’extrémité orientale du National Mall, à Washington. Il abrite les salles de séance des deux chambres du Congrès, le Sénat dans l’aile nord et la Chambre des représentants dans l’aile sud.",
+    "leadRefs": [
+      "source-24c4aa0bdaeca63ec9d00875",
+      "source-e7acae68f9db956aa7730243"
+    ],
+    "policy": {
+      "attribution": "Capitole des États-Unis",
+      "export": false,
+      "quote": false,
+      "read": true,
+      "reference": true,
+      "revoked": false
+    },
+    "published": true,
+    "relations": [],
+    "revision": 1,
+    "sections": [
+      {
+        "heading": "Les débuts du Capitole",
+        "id": "sec-1",
+        "refs": [
+          "source-24c4aa0bdaeca63ec9d00875",
+          "source-e7acae68f9db956aa7730243"
+        ],
+        "text": "Le plan de William Thornton, retenu en 1793, prévoyait un corps central entre deux ailes destinées aux chambres du Congrès. La construction a commencé la même année et le Congrès s’y est réuni pour la première fois le 17 novembre 1800."
+      },
+      {
+        "heading": "Le dôme et la statue",
+        "id": "sec-2",
+        "refs": [
+          "source-24c4aa0bdaeca63ec9d00875",
+          "source-e7acae68f9db956aa7730243"
+        ],
+        "text": "L’agrandissement des ailes au XIXe siècle a conduit au remplacement du premier dôme par un dôme en fonte conçu par Thomas U. Walter. La Statue de la Liberté, installée au sommet en 1863, marque le point supérieur de la mesure de 87,8 m prise depuis la ligne de base de la façade est."
+      }
+    ],
+    "slug": "article-b4d4d10b0782f31fcb5ca232",
+    "sources": [
+      {
+        "edition": "Relevé documentaire du 21 décembre 2026",
+        "id": "source-24c4aa0bdaeca63ec9d00875",
+        "locator": "https://www.aoc.gov/explore-capitol-campus/buildings-grounds/capitol-building — Présentation et dimensions du bâtiment, rubrique « Five Levels » et question sur la première réunion du Congrès",
+        "policy": {
+          "attribution": "Architect of the Capitol, « U.S. Capitol Building » · Relevé documentaire du 21 décembre 2026",
+          "export": false,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "Architect of the Capitol, « U.S. Capitol Building » · Relevé documentaire du 21 décembre 2026",
+        "url": ""
+      },
+      {
+        "edition": "Relevé documentaire du 21 décembre 2026",
+        "id": "source-e7acae68f9db956aa7730243",
+        "locator": "https://www.aoc.gov/explore-capitol-campus/buildings-grounds/capitol-building/history — Rubriques « 1790–1793 », « 1793–1829 » et « 1830–1868 »",
+        "policy": {
+          "attribution": "Architect of the Capitol, « History of the U.S. Capitol Building » · Relevé documentaire du 21 décembre 2026",
+          "export": false,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "Architect of the Capitol, « History of the U.S. Capitol Building » · Relevé documentaire du 21 décembre 2026",
+        "url": ""
+      }
+    ],
+    "title": "Capitole des États-Unis",
+    "type": "Bâtiment",
+    "variants": {}
+  },
+  "versions": [],
+  "history": [
+    {
+      "at": "2026-12-21T13:11:11+00:00",
+      "id": "article-b4d4d10b0782f31fcb5ca232",
+      "op": "correct",
+      "revision": 1
+    }
+  ]
+}

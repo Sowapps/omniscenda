@@ -1,5 +1,7 @@
 # Acquisition and decisions
 
+The repository delivery revision supplies 80 approved articles in [the catalogue](../../../app/catalogue/README.md), covering 82 public revisions, 149 current citations and 14 relations. Each file keeps the stable identity, current article, available versions and public history. Private requests and source files stay outside this inventory. Installation and reader verification are tracked separately.
+
 Under the 21 December editorial revision, named agents can carry a proposal through the ordinary decision and reading interfaces. Separate the author, evidence verifier, reviewer and validator. Use the [mandate matrix](../../../app/manual/accounts.md) and current domain grants. Humans can review, challenge and replace outcomes under existing protections. No human editorial decision is required for an automated case.
 
 A26 registers an import package and A29 imports request targets. Both accept the founder or an authorized author agent. A29 maintains separate author checkpoints. In a programme the service leases and reports the attempt and accounts for its reservation. P14 authenticates retained evidence independently of the author. A verifier may revise an edition profile with S02 and must preserve a human ruling. P07 and P08 check any adopted discovery questionnaire against the current draft. An incomplete questionnaire returns a conflict.

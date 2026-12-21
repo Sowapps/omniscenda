@@ -1,0 +1,101 @@
+{
+  "article": {
+    "allowed": true,
+    "facts": [
+      {
+        "id": "measure",
+        "label": "Hauteur",
+        "reason": "",
+        "refs": [
+          "source-706f57651a4f7bb0ac38a3e1"
+        ],
+        "status": "documented",
+        "value": "192 m"
+      }
+    ],
+    "id": "article-f1d55dc9cf036841aabb9d35",
+    "kind": "subject",
+    "lang": "fr",
+    "lead": "Le Gateway Arch est une arche monumentale située à Saint-Louis, dans le Missouri. Elle constitue la pièce centrale d’un site commémoratif consacré au rôle de la ville dans l’expansion des États-Unis vers l’ouest.",
+    "leadRefs": [
+      "source-706f57651a4f7bb0ac38a3e1",
+      "source-68c6d6c3971f48e168caa258"
+    ],
+    "policy": {
+      "attribution": "Gateway Arch",
+      "export": false,
+      "quote": false,
+      "read": true,
+      "reference": true,
+      "revoked": false
+    },
+    "published": true,
+    "relations": [],
+    "revision": 1,
+    "sections": [
+      {
+        "heading": "Conception et construction",
+        "id": "sec-1",
+        "refs": [
+          "source-706f57651a4f7bb0ac38a3e1",
+          "source-68c6d6c3971f48e168caa258"
+        ],
+        "text": "L’architecte Eero Saarinen a conçu l’arche dans le cadre d’un projet qui englobait aussi le paysage environnant. Le chantier de l’arche a commencé en février 1963 et s’est achevé en octobre 1965."
+      },
+      {
+        "heading": "Dimensions et accès au sommet",
+        "id": "sec-2",
+        "refs": [
+          "source-706f57651a4f7bb0ac38a3e1",
+          "source-68c6d6c3971f48e168caa258"
+        ],
+        "text": "La hauteur maximale et la largeur mesurée entre les faces extérieures des deux pieds valent chacune 192 m, selon l’arrondi du National Park Service. Des navettes à capsules desservent la salle d’observation aménagée au sommet."
+      }
+    ],
+    "slug": "article-f1d55dc9cf036841aabb9d35",
+    "sources": [
+      {
+        "edition": "Relevé documentaire du 21 décembre 2026",
+        "id": "source-706f57651a4f7bb0ac38a3e1",
+        "locator": "https://www.nps.gov/jeff/planyourvisit/gateway-arch-fact-sheet.htm — General Facts, lignes Maximum Height, Outer Width et Size of Observation Room",
+        "policy": {
+          "attribution": "National Park Service, Gateway Arch Fact Sheet · Relevé documentaire du 21 décembre 2026",
+          "export": false,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "National Park Service, Gateway Arch Fact Sheet · Relevé documentaire du 21 décembre 2026",
+        "url": ""
+      },
+      {
+        "edition": "Relevé documentaire du 21 décembre 2026",
+        "id": "source-68c6d6c3971f48e168caa258",
+        "locator": "https://www.nps.gov/jeff/faqs.htm — Who designed it?; When was it built?; About the Ride to the Top; Which side is Missouri and which is Illinois?; Why does the memorial consist of more than just the Arch?",
+        "policy": {
+          "attribution": "National Park Service, Frequently Asked Questions — Gateway Arch National Park · Relevé documentaire du 21 décembre 2026",
+          "export": false,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "National Park Service, Frequently Asked Questions — Gateway Arch National Park · Relevé documentaire du 21 décembre 2026",
+        "url": ""
+      }
+    ],
+    "title": "Gateway Arch",
+    "type": "Monument",
+    "variants": {}
+  },
+  "versions": [],
+  "history": [
+    {
+      "at": "2026-12-21T13:14:18+00:00",
+      "id": "article-f1d55dc9cf036841aabb9d35",
+      "op": "correct",
+      "revision": 1
+    }
+  ]
+}

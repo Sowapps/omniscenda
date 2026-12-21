@@ -2,7 +2,7 @@
 
 ## Initial reference corpus
 
-Under the [repository catalogue clarification](../../decisions/README.md), version approved articles in the repository's `knowledges` area of the existing catalogue. Keep research requests distinct. Reconcile all 80 acquired articles by identity, revision, citations and relations. A separate development instance or an exported reading page is insufficient evidence of delivery. The exact directory placement and file format remain open.
+Verify delivery of the [repository articles](../current/acquisition.md) through the installed reader under the [catalogue decision](../../decisions/README.md). A separate development instance or an exported reading page is insufficient evidence of delivery.
 
 At acquisition, require complete original article content suitable for publication. If a source cannot support publication even in the project's own words, replace it and continue the subject with suitable evidence. Test replacement through approval. Integration consumes the existing approval without a second editorial or rights review. Verify that only approved public content and citations ship, excluding private evidence, credentials and restricted source copies. Preserve handling of later changes to evidence or permissions.
 

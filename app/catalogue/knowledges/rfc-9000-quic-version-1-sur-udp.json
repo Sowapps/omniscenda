@@ -1,0 +1,101 @@
+{
+  "article": {
+    "allowed": true,
+    "facts": [
+      {
+        "id": "measure",
+        "label": "Date de publication",
+        "reason": "",
+        "refs": [
+          "source-5aefd311dec285c7a948f79f"
+        ],
+        "status": "documented",
+        "value": "mai 2021"
+      }
+    ],
+    "id": "article-0c96a56a18c664ec12cc9a0e",
+    "kind": "subject",
+    "lang": "fr",
+    "lead": "La RFC 9000 définit le cœur de QUIC version 1, un protocole de transport dont les paquets circulent dans des datagrammes UDP. Une connexion peut porter plusieurs flux simultanés, chacun transmettant des octets dans l’ordre.",
+    "leadRefs": [
+      "source-5aefd311dec285c7a948f79f",
+      "source-6b74d635b99e1791be38e4e5"
+    ],
+    "policy": {
+      "attribution": "RFC 9000 QUIC version 1 sur UDP",
+      "export": false,
+      "quote": false,
+      "read": true,
+      "reference": true,
+      "revoked": false
+    },
+    "published": true,
+    "relations": [],
+    "revision": 1,
+    "sections": [
+      {
+        "heading": "Périmètre de la version 1",
+        "id": "sec-1",
+        "refs": [
+          "source-5aefd311dec285c7a948f79f",
+          "source-6b74d635b99e1791be38e4e5"
+        ],
+        "text": "Cette version respecte les propriétés communes aux versions de QUIC définies dans la RFC 8999. La RFC 9001 décrit l’intégration de TLS, tandis que la RFC 9002 traite de la détection des pertes et du contrôle de congestion."
+      },
+      {
+        "heading": "Continuité lors d’un changement de chemin",
+        "id": "sec-2",
+        "refs": [
+          "source-5aefd311dec285c7a948f79f",
+          "source-6b74d635b99e1791be38e4e5"
+        ],
+        "text": "Les identifiants de connexion permettent de poursuivre un échange sur un nouveau chemin réseau. Dans cette version, la migration est à l’initiative du client. Une connexion peut aussi se poursuivre lorsqu’un équipement de traduction d’adresses change le port UDP associé au client."
+      }
+    ],
+    "slug": "article-0c96a56a18c664ec12cc9a0e",
+    "sources": [
+      {
+        "edition": "Relevé documentaire du 21 décembre 2026",
+        "id": "source-5aefd311dec285c7a948f79f",
+        "locator": "https://www.rfc-editor.org/rfc/rfc9000.txt — En-tête, §§ 1–2 et 23.1, entrées QUIC-INVARIANTS, QUIC-TLS et QUIC-RECOVERY",
+        "policy": {
+          "attribution": "RFC Editor (IETF) — QUIC: A UDP-Based Multiplexed and Secure Transport · Relevé documentaire du 21 décembre 2026",
+          "export": false,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "RFC Editor (IETF) — QUIC: A UDP-Based Multiplexed and Secure Transport · Relevé documentaire du 21 décembre 2026",
+        "url": ""
+      },
+      {
+        "edition": "Relevé documentaire du 21 décembre 2026",
+        "id": "source-6b74d635b99e1791be38e4e5",
+        "locator": "https://www.rfc-editor.org/rfc/rfc9000.txt — §§ 1, 9.2–9.4",
+        "policy": {
+          "attribution": "RFC Editor (IETF) — QUIC: A UDP-Based Multiplexed and Secure Transport · Relevé documentaire du 21 décembre 2026",
+          "export": false,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "RFC Editor (IETF) — QUIC: A UDP-Based Multiplexed and Secure Transport · Relevé documentaire du 21 décembre 2026",
+        "url": ""
+      }
+    ],
+    "title": "RFC 9000 QUIC version 1 sur UDP",
+    "type": "Spécification Internet",
+    "variants": {}
+  },
+  "versions": [],
+  "history": [
+    {
+      "at": "2026-12-21T14:30:08+00:00",
+      "id": "article-0c96a56a18c664ec12cc9a0e",
+      "op": "correct",
+      "revision": 1
+    }
+  ]
+}

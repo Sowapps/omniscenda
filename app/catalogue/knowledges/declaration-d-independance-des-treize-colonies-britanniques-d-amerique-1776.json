@@ -1,0 +1,101 @@
+{
+  "article": {
+    "allowed": true,
+    "facts": [
+      {
+        "id": "measure",
+        "label": "Date d’adoption de la Déclaration par le Congrès continental",
+        "reason": "",
+        "refs": [
+          "source-84495f1335a386b69d3b40df"
+        ],
+        "status": "documented",
+        "value": "1776-07-04"
+      }
+    ],
+    "id": "article-9da55053b44827350e540201",
+    "kind": "subject",
+    "lang": "fr",
+    "lead": "La Déclaration d’indépendance proclame que les treize colonies britanniques d’Amérique forment désormais des États libres et indépendants. Adoptée par le Congrès continental le 4 juillet 1776, elle expose les raisons de leur rupture avec la Grande-Bretagne.",
+    "leadRefs": [
+      "source-84495f1335a386b69d3b40df",
+      "source-c610c8edf862676babe7e7bc"
+    ],
+    "policy": {
+      "attribution": "Déclaration d’indépendance des treize colonies britanniques d’Amérique (1776)",
+      "export": false,
+      "quote": false,
+      "read": true,
+      "reference": true,
+      "revoked": false
+    },
+    "published": true,
+    "relations": [],
+    "revision": 1,
+    "sections": [
+      {
+        "heading": "Le vote et la signature",
+        "id": "sec-1",
+        "refs": [
+          "source-84495f1335a386b69d3b40df",
+          "source-c610c8edf862676babe7e7bc"
+        ],
+        "text": "Le 2 juillet, le Congrès avait déjà voté en faveur de l’indépendance en adoptant la partie correspondante de la résolution de Richard Henry Lee. Après avoir approuvé le texte de la Déclaration, il en a ordonné la mise au net sur parchemin le 19 juillet. Les délégués ont commencé à signer cet exemplaire le 2 août."
+      },
+      {
+        "heading": "La rupture politique",
+        "id": "sec-2",
+        "refs": [
+          "source-84495f1335a386b69d3b40df",
+          "source-c610c8edf862676babe7e7bc"
+        ],
+        "text": "La Déclaration fonde la légitimité du gouvernement sur le consentement des gouvernés et présente une série de griefs contre le roi. Dans sa conclusion, elle délie les colonies de leur allégeance à la Couronne et affirme qu’elles peuvent conclure la paix et nouer des alliances en tant qu’États indépendants."
+      }
+    ],
+    "slug": "article-9da55053b44827350e540201",
+    "sources": [
+      {
+        "edition": "Relevé documentaire du 21 décembre 2026",
+        "id": "source-84495f1335a386b69d3b40df",
+        "locator": "https://www.archives.gov/milestone-documents/declaration-of-independence — Notice, paragraphes sur la résolution de Lee et les décisions des 4 et 19 juillet, puis sur la séance du 2 août",
+        "policy": {
+          "attribution": "National Archives and Records Administration — Declaration of Independence (1776) · Relevé documentaire du 21 décembre 2026",
+          "export": false,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "National Archives and Records Administration — Declaration of Independence (1776) · Relevé documentaire du 21 décembre 2026",
+        "url": ""
+      },
+      {
+        "edition": "Relevé documentaire du 21 décembre 2026",
+        "id": "source-c610c8edf862676babe7e7bc",
+        "locator": "https://www.archives.gov/milestone-documents/declaration-of-independence — Transcript, en-tête, deux premiers paragraphes, liste des griefs et avant-dernier paragraphe",
+        "policy": {
+          "attribution": "National Archives and Records Administration — Declaration of Independence (1776) · Relevé documentaire du 21 décembre 2026",
+          "export": false,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "National Archives and Records Administration — Declaration of Independence (1776) · Relevé documentaire du 21 décembre 2026",
+        "url": ""
+      }
+    ],
+    "title": "Déclaration d’indépendance des treize colonies britanniques d’Amérique (1776)",
+    "type": "Document historique",
+    "variants": {}
+  },
+  "versions": [],
+  "history": [
+    {
+      "at": "2026-12-21T14:07:26+00:00",
+      "id": "article-9da55053b44827350e540201",
+      "op": "correct",
+      "revision": 1
+    }
+  ]
+}
