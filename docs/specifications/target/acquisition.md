@@ -4,7 +4,7 @@
 
 Under the [catalogue intake decision](../../decisions/README.md), qualify the [offline repository candidate](../current/acquisition.md) through review and application to an isolated fresh and upgraded instance. Recheck the preview baseline at intake and verify reader behavior after an addition, revision, withdrawal and restoration. Resolve delivery of composed articles and reconciliation of divergent editorial origins. Keep private evidence and requests outside Git.
 
-Compare the nine literal title matches and JSON with the original research questions. Distinguish answered portions from open work. Track three sets of up to eight approved subjects in observation instruments, mechanical engineering and file formats. Preserve stable request keys, citations, technical fields, editorial decisions and links to actual reader results. Reconcile coverage per question without counting a title match as an answer. Verify both installation and upgrade.
+The [current coverage inventory](../current/acquisition.md#requests-discovery-and-capacity) records the first review of nine literal title matches and JSON. Under the [catalogue intake decision](../../decisions/README.md), follow up the recorded gaps and track three sets of up to eight approved subjects in observation instruments, mechanical engineering and file formats. Preserve stable request keys, citations, technical fields, editorial decisions and links to actual reader results. Reconcile coverage per question without counting a title match as an answer. Verify both installation and upgrade.
 
 ## Initial reference corpus
 

@@ -52,6 +52,8 @@ The 21 December intake revision tests a browser request resumed through the cons
 
 ## Requests, discovery and capacity
 
+The [offline coverage inventory](../../../app/manual/coverage.md) records manual comparisons between public TSV research questions and current bundled article revisions. The first review covers nine literal title matches and one reviewed JSON association. It records answered portions at cited passage IDs and keeps the remaining gaps explicit. The development check detects stale wording, missing articles, changed revisions or file digests, duplicate entries and inconsistent statuses. Editorial decisions and runtime request assessments remain independent of the inventory.
+
 A19 recognizes scoped length, elevation and maximum-depth needs in French and English. It prefers complete matching titles and accepts a leading condition on a measurement question. A21 matches the original answer kind even if a different field now shares its label. It verifies the stored answer and its citations against the current authorized projection even when the parent revision is unchanged. The reader suite exercises withdrawal, restoration and projection indices for linked items. A match requires an eligible direct measurement of the selected subject. See the [request guide](../../../app/manual/requests.md) for scope and exclusions.
 
 The 21 December catalogue revision recognizes “inventory number” and “numéro d’inventaire” for a missing object. A19 can record a provisional need and A23 can reassess it after publication. An identifier must be documented and cited for that object. Another identifier type, a heading, estimates, unsupported values and conflicting facts across the two languages leave a gap. See app/tests/v1-resolve.py.

@@ -1,0 +1,280 @@
+{
+  "schemaVersion": 1,
+  "entries": [
+    {
+      "requestKey": "computing.formats.03",
+      "subjectFr": "JSON",
+      "questionFr": "Comment ce format représente-t-il les données et où sont ses limites ?",
+      "articleId": "article-193c00f45532401b6857855a",
+      "articleTitle": "RFC 8259 Format d’échange de données JSON",
+      "articleRevision": 1,
+      "articleSha256": "cf30113a9a6437db542c4942507ec17d3e210e6b55e8582e525c2745ff869f57",
+      "match": {
+        "kind": "reviewed",
+        "reason": "The request names the format; the article explains it through the RFC 8259 specification."
+      },
+      "status": "partial",
+      "covered": [
+        {
+          "portion": "JSON represents data as text. The root can be an object, an array or a scalar, including a standalone Boolean.",
+          "anchors": [
+            "lead",
+            "sections/sec-1"
+          ]
+        },
+        {
+          "portion": "Open interchange requires UTF-8.",
+          "anchors": [
+            "sections/sec-2"
+          ]
+        }
+      ],
+      "gaps": [
+        "Explain object member and array syntax and the full scalar vocabulary, including string escaping.",
+        "Explain interoperability limits around duplicate object names, numeric precision and range, and parser limits such as nesting depth."
+      ]
+    },
+    {
+      "requestKey": "heritage.mobility.05",
+      "subjectFr": "Tunnel sous la Manche",
+      "questionFr": "Comment cette infrastructure a-t-elle transformé les déplacements ?",
+      "articleId": "article-bea07f637f12b29b4d436254",
+      "articleTitle": "Tunnel sous la Manche",
+      "articleRevision": 1,
+      "articleSha256": "a7b8949b7c1d3692dfb5d8b8eb0711ad56345b937c218420e1c965cf2399dd2e",
+      "match": {
+        "kind": "literal"
+      },
+      "status": "partial",
+      "covered": [
+        {
+          "portion": "The direct cross-Channel rail link carries passenger and freight trains and shuttles for road vehicles.",
+          "anchors": [
+            "lead",
+            "sections/sec-1"
+          ]
+        }
+      ],
+      "gaps": [
+        "Compare routes and journey times with the pre-1994 ferry and air alternatives for passengers, vehicles and freight.",
+        "Establish changes in passenger and freight volumes or modal share after opening."
+      ]
+    },
+    {
+      "requestKey": "heritage.mobility.07",
+      "subjectFr": "Pont du Golden Gate",
+      "questionFr": "Comment cette infrastructure a-t-elle transformé les déplacements ?",
+      "articleId": "article-324b4e44568defb64f8abce2",
+      "articleTitle": "Pont du Golden Gate",
+      "articleRevision": 1,
+      "articleSha256": "c89ccc4c2c9edaa93a4a9b30c241e16b2c56d19da7c6de8d4a6b644b483289b1",
+      "match": {
+        "kind": "literal"
+      },
+      "status": "uncovered",
+      "covered": [],
+      "gaps": [
+        "Identify the destinations connected by the crossing and how the bridge changed routes relative to earlier ferry services.",
+        "Document effects on travel time, road traffic or commuting with a before-and-after comparison."
+      ]
+    },
+    {
+      "requestKey": "heritage.structures.01",
+      "subjectFr": "Tour Eiffel",
+      "questionFr": "Comment ce monument a-t-il été conçu, construit et transformé ?",
+      "articleId": "article-37bb9179d0fa202e6518efaa",
+      "articleTitle": "Tour Eiffel",
+      "articleRevision": 1,
+      "articleSha256": "f9fa681b669a5e883574b1c3b8702ea36082b717a9a7317ca149eb90311310ee",
+      "match": {
+        "kind": "literal"
+      },
+      "status": "partial",
+      "covered": [
+        {
+          "portion": "The original 300-metre project reached completion and inauguration on 31 March 1889 ahead of the Universal Exhibition.",
+          "anchors": [
+            "lead",
+            "sections/sec-1"
+          ]
+        },
+        {
+          "portion": "Broadcasting additions increased the height to 324 m in 2000 and 330 m in March 2022.",
+          "anchors": [
+            "sections/sec-2"
+          ]
+        }
+      ],
+      "gaps": [
+        "Explain the design team, structural design choices and how the tower was intended to withstand wind.",
+        "Describe the foundation, fabrication and assembly stages before completion."
+      ]
+    },
+    {
+      "requestKey": "history.primary.04",
+      "subjectFr": "Code de Hammurabi",
+      "questionFr": "Quelles sont les origines et la portée du document ?",
+      "articleId": "article-8fecfecc01e5fb4f61c413cc",
+      "articleTitle": "Code de Hammurabi",
+      "articleRevision": 1,
+      "articleSha256": "ee611732a5dd5243d52dde4040099d947e4f56f7360510a65d41ec634526acb2",
+      "match": {
+        "kind": "literal"
+      },
+      "status": "partial",
+      "covered": [
+        {
+          "portion": "The basalt law stele originated in Mesopotamia under Hammurabi and carries Old Babylonian cuneiform.",
+          "anchors": [
+            "lead"
+          ]
+        },
+        {
+          "portion": "The Louvre interprets the relief with Shamash as conferring authority to administer justice. The text presents examples of that justice.",
+          "anchors": [
+            "sections/sec-1"
+          ]
+        }
+      ],
+      "gaps": [
+        "Identify the domains addressed by the laws and whom the provisions applied to, with examples.",
+        "Explain the intended audience and distinguish the acts of inscription and display from evidence of actual enforcement."
+      ]
+    },
+    {
+      "requestKey": "places.rivers.06",
+      "subjectFr": "Mississippi (fleuve)",
+      "questionFr": "Quels territoires relie ce cours d’eau et quels usages en dépendent ?",
+      "articleId": "article-fe4f14083d878cda66d26950",
+      "articleTitle": "Mississippi (fleuve)",
+      "articleRevision": 1,
+      "articleSha256": "8b60dc753566e3c65c17325b80901b9d6432991e853c413a03bdd4ca77024278",
+      "match": {
+        "kind": "literal"
+      },
+      "status": "partial",
+      "covered": [
+        {
+          "portion": "The main stem connects Lake Itasca to the Gulf of Mexico through the central United States, with the Missouri as a tributary.",
+          "anchors": [
+            "lead",
+            "sections/sec-1"
+          ]
+        },
+        {
+          "portion": "Upper-river locks and dams support barge navigation. The maintained lower channel gives seagoing vessels access to ports between New Orleans and Baton Rouge.",
+          "anchors": [
+            "sections/sec-2"
+          ]
+        }
+      ],
+      "gaps": [
+        "Identify the main-stem states or regions and upstream port connections beyond the endpoints and lower shipping corridor named in the article.",
+        "Describe documented non-navigation uses of the river, such as municipal water supply or irrigation, and where they depend on it."
+      ]
+    },
+    {
+      "requestKey": "space.solar.01",
+      "subjectFr": "Soleil",
+      "questionFr": "Comment connaît-on la structure de cet astre ?",
+      "articleId": "article-b0844c5ec26683bf39109760",
+      "articleTitle": "Soleil",
+      "articleRevision": 1,
+      "articleSha256": "e363afbc141961395a337496fbb1a616f8a54a747f213932be6456fbbca424f5",
+      "match": {
+        "kind": "literal"
+      },
+      "status": "partial",
+      "covered": [
+        {
+          "portion": "The article identifies fusion in a hot core and describes latitude-dependent rotation of the solar plasma.",
+          "anchors": [
+            "lead",
+            "sections/sec-2"
+          ]
+        }
+      ],
+      "gaps": [
+        "Distinguish the core, radiative zone and convection zone and explain how their properties are inferred.",
+        "Connect helioseismic measurements and solar neutrino observations to specific conclusions about the interior."
+      ]
+    },
+    {
+      "requestKey": "space.solar.04",
+      "subjectFr": "Terre",
+      "questionFr": "Comment connaît-on la structure de cet astre ?",
+      "articleId": "article-73f6587bf3db0c986127be53",
+      "articleTitle": "Terre",
+      "articleRevision": 1,
+      "articleSha256": "cde4277038a893988fba0d6a2556744443eb1f235f290c478caf6f19128e9300",
+      "match": {
+        "kind": "literal"
+      },
+      "status": "partial",
+      "covered": [
+        {
+          "portion": "Equatorial and polar radius measurements establish the globe’s polar flattening.",
+          "anchors": [
+            "sections/sec-1"
+          ]
+        }
+      ],
+      "gaps": [
+        "Describe how the radii and flattening were measured.",
+        "Explain how seismic waves identify boundaries and constrain the crust, mantle and inner and outer core."
+      ]
+    },
+    {
+      "requestKey": "space.solar.08",
+      "subjectFr": "Uranus",
+      "questionFr": "Comment connaît-on la structure de cet astre ?",
+      "articleId": "article-9acce36ffb6ccf14357a763e",
+      "articleTitle": "Uranus",
+      "articleRevision": 1,
+      "articleSha256": "86d0a603ca2dc42c3791e4c78e1a587baba8982e2b0d20e071f90eadec44b1ca",
+      "match": {
+        "kind": "literal"
+      },
+      "status": "partial",
+      "covered": [
+        {
+          "portion": "The article identifies an ice giant and specifies the equatorial radius at the one-bar pressure level.",
+          "anchors": [
+            "lead",
+            "sections/sec-1"
+          ]
+        }
+      ],
+      "gaps": [
+        "Explain what atmospheric observations and gravity measurements constrain about the interior.",
+        "Describe the resulting models of layer composition and the uncertainty in how material is distributed."
+      ]
+    },
+    {
+      "requestKey": "space.solar.10",
+      "subjectFr": "Lune",
+      "questionFr": "Comment connaît-on la structure de cet astre ?",
+      "articleId": "article-914d763e7e371008c1d8bc66",
+      "articleTitle": "Lune",
+      "articleRevision": 1,
+      "articleSha256": "5a4b92a4c801843c3c1d93121be820a7514241366f026f8e149d5d6ee35ba531",
+      "match": {
+        "kind": "literal"
+      },
+      "status": "partial",
+      "covered": [
+        {
+          "portion": "The article describes a rocky, impact-marked surface and reports mean and equatorial radii.",
+          "anchors": [
+            "lead",
+            "sections/sec-1"
+          ]
+        }
+      ],
+      "gaps": [
+        "Explain how observations or samples establish surface composition and how the dimensions were determined.",
+        "Explain how seismology and gravity observations constrain the crust, mantle and core."
+      ]
+    }
+  ]
+}
