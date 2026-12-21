@@ -2,6 +2,8 @@
 
 ## Initial reference corpus
 
+Under the [catalogue decision](../../decisions/README.md), verify package integrity before activation. Honor article and source holds, including restoration, without persisting copies of bundled rows. Report stored and accessible revision counts separately. Test replay and selective release.
+
 Under the [catalogue decision](../../decisions/README.md), verify the actual FORGE reader against the [repository inventory](../current/acquisition.md) and [home page requirements](reader.md). Retain separate production authorization.
 
 At acquisition, require complete original article content suitable for publication. If a source cannot support publication even in the project's own words, replace it and continue the subject with suitable evidence. Test replacement through approval. Integration consumes the existing approval without a second editorial or rights review. Verify that only approved public content and citations ship, excluding private evidence, credentials and restricted source copies. Preserve handling of later changes to evidence or permissions.

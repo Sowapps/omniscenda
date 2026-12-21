@@ -2,6 +2,8 @@
 
 ## Catalogue on the home page
 
+Under the [catalogue decision](../../decisions/README.md), ensure a locally reserved homonym of a long or accented bundled title cannot break unrelated reader pages. Test both languages, stable group identifiers and path reuse.
+
 Under the [repository catalogue clarification](../../decisions/README.md), verify the [home page contract](../current/wiki.md#navigation) on FORGE. Compare the hosted inventory, home links and the search “montagnes de plus de 4 000 m” against the installed baseline. Check that cited editions are legible and listed once per comparison source. Explain any missing results or local restrictions.
 
 ## Typed search
