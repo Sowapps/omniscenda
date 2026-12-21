@@ -13,5 +13,6 @@ Record the date, question, initiator, decision owner, reason, alternatives, scop
 | 2026-12-21 | Operator accepted the illustrated wiki home and visual spelling OmniScenda, with one member icon in the header. | Retain the canonical name and addresses. Keep personal actions inside the member menu and the language and theme controls directly accessible. |
 | 2026-12-21 | Operator requested focused readability and completeness fixes across existing screens. | Preserve the established design. Review real desktop and narrow journeys before and after each correction. |
 | 2026-12-21 | Operator requires the target specification to be updated first at intake and when implementing or modifying a feature. | Record outstanding requirements before delegation, reconcile partial delivery and keep verified behavior in the current specification. |
+| 2026-12-21 | Operator requested a considered search experience with numerous examples. | Select comparisons by reader value and evidence quality, show how to try them and keep ordinary lookup accessible. Engineering will test the examples independently from catalogue coverage. |
 
 The initial records summarize older evidence by date. They do not reconstruct exact approval times or claim that all historic proposals were accepted.
