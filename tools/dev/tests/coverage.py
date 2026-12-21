@@ -20,7 +20,7 @@ class CoverageTests(unittest.TestCase):
 
     def setUp(self):
         self.inventory = deepcopy(self.original)
-        self.entry = self.inventory["entries"][0]
+        self.entry = next(e for e in self.inventory["entries"] if e["requestKey"] == "computing.formats.03")
 
     def check(self, requests=None, articles=None):
         return TOOL["check"](self.inventory, self.requests if requests is None else requests,
@@ -38,6 +38,17 @@ class CoverageTests(unittest.TestCase):
         ]
         self.assertEqual(self.check()["matchCounts"], {"literal": 9, "reviewed": 1})
         self.assertEqual(self.check()["statusCounts"], {"covered": 0, "partial": 9, "uncovered": 1})
+
+    def test_unaddressable_section_does_not_invalidate_lead(self):
+        key = self.entry["articleId"]
+        article, digest = self.articles[key]
+        changed = {**article, "sections": [{"heading": "No stable ID", "refs": article["leadRefs"]}]}
+        articles = {**self.articles, key: (changed, digest)}
+        self.entry["covered"] = [{"portion": "Supported by the introduction.", "anchors": ["lead"]}]
+        self.check(articles=articles)
+        self.entry["covered"][0]["anchors"] = ["sections/sec-1"]
+        with self.assertRaisesRegex(ValueError, "unknown passage anchor"):
+            self.check(articles=articles)
 
     def test_duplicate_keys(self):
         self.inventory["entries"].append(deepcopy(self.entry))

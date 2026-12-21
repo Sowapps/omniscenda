@@ -1,6 +1,6 @@
 # Knowledge requests and shared targets
 
-For a new subject with an unusual technical field, use an explicit form such as `Spectroscope : Pouvoir de résolution du mode haute résolution de NIRSpec`. A provisional target lets a reviewer associate a matching draft with the request. Recheck coverage after publication to see the cited answer.
+For a new subject with an unusual technical field, use an explicit form such as `Spectroscope : Pouvoir de résolution du mode haute résolution de NIRSpec`. A provisional target lets a reviewer associate a matching draft with the request. For a provisional target created before question binding, refresh coverage before linking. Recheck coverage after publication to see the cited answer.
 
 | Operation | How to use it |
 | --- | --- |

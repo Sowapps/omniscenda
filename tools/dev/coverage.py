@@ -101,6 +101,8 @@ def validate_entry(entry, requests, articles, candidates):
     anchors = {"lead": article.get("leadRefs", []) if article.get("lead") else []}
     for collection in ("sections", "facts"):
         for item in article.get(collection, []):
+            if collection == "sections" and "id" not in item:
+                continue
             anchor = f"{collection}/{item['id']}"
             require(anchor not in anchors, f"ambiguous article anchor {anchor}")
             anchors[anchor] = item.get("refs", [])
