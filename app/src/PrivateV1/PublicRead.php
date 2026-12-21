@@ -102,7 +102,7 @@ final class PublicRead
                         }
                     }
                 }
-                foreach (['facts' => ['label', 'value', 'status', 'reason', 'presentation'],
+                foreach (['facts' => ['label', 'value', 'status', 'reason', 'presentation', 'target'],
                     'sections' => ['heading', 'text']] as $group => $fields) {
                     $remaining = $projected[$group] ?? [];
                     $keys = array_flip($fields);
@@ -208,7 +208,7 @@ final class PublicRead
                 $article['_leadRefs'] = $record['leadRefs'];
             }
             $article['sections'] = self::sections($record['sections'], $sources, $targets, $sectionAnchors);
-            $article['facts'] = self::facts($record['facts'], $sources);
+            $article['facts'] = self::facts($record['facts'], $sources, $targets);
             $article['sources'] = array_values($sources);
             $article['relations'] = $relations;
             $articles[] = $article;
@@ -285,7 +285,7 @@ final class PublicRead
         return $sections;
     }
 
-    private static function facts(array $rows, array $sources): array
+    private static function facts(array $rows, array $sources, array $targets): array
     {
         $facts = [];
         foreach ($rows as $row) {
@@ -299,7 +299,14 @@ final class PublicRead
             $value = $row['value'];
             if (($unknown ? $value === null : self::publicValue($value))
                 && self::hasEvidence($row['refs'] ?? null, $sources, $unknown)) {
+                // Dropping the target would turn a related subject's value into a direct fact.
                 $fact = self::pick($row, ['label', 'value', 'status', 'reason', 'refs']);
+                if (array_key_exists('target', $row)) {
+                    if (!self::subjectId($row['target']) || !isset($targets[$row['target']])) {
+                        continue;
+                    }
+                    $fact['target'] = $row['target'];
+                }
                 if (is_string($row['id'] ?? null) && preg_match('/\A[A-Za-z0-9][A-Za-z0-9_.-]{0,63}\z/', $row['id'])) {
                     $fact['id'] = $row['id'];
                 }

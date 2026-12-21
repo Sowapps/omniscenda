@@ -36,7 +36,8 @@ final class Citations
         $visible['sections'] = array_values(array_filter($visible['sections'],
             static fn(array $row): bool => $supported($row['refs'] ?? [])));
         foreach ($visible['facts'] as $row) {
-            if (!$supported($row['refs'] ?? [])) {
+            // Partial extracts omit relations, so linked facts lose their subject.
+            if (isset($row['target']) || !$supported($row['refs'] ?? [])) {
                 $visible['facts'] = [];
                 break;
             }

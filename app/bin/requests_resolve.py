@@ -2,6 +2,7 @@
 
 from collections import Counter
 from copy import deepcopy
+from fractions import Fraction
 import re
 import unicodedata
 
@@ -13,6 +14,47 @@ FACT_LABELS = {
     "release_date": ("release date", "date of release", "date de sortie", "date de parution"),
     "height": ("height", "hauteur"),
 }
+
+MEASURE_LABELS = {
+    "length": ("length", "total length", "overall length", "longueur", "longueur totale"),
+    "elevation": ("elevation", "altitude"),
+    "maximum_depth": ("maximum depth", "max depth", "max. depth", "profondeur maximale",
+                      "profondeur maximum", "profondeur max", "profondeur max."),
+}
+MEASURE_KEYS = {label: key for key, labels in MEASURE_LABELS.items() for label in labels}
+MEASURE_PREFIX = re.compile(
+    r"^(" + "|".join(re.escape(label) for label in sorted(MEASURE_KEYS, key=len, reverse=True))
+    + r")(?= |$)"
+)
+MEASURE_SCOPE = re.compile(
+    r" (?:at|as of|under|when|if|with|without|in|on|since|during|before|after|above|below|including|excluding|"
+    r"au|aux|a|lorsque|lorsqu|quand|si|en|sur|depuis|pendant|avant|apres|avec|sans|hors) (?=\S)"
+)
+MEASURE_SUBJECT_TYPES = {
+    "fleuve": {"fleuve", "river"},
+    "riviere": {"riviere", "river"},
+    "river": {"fleuve", "riviere", "river", "cours d eau"},
+    "cours d eau": {"fleuve", "riviere", "river", "cours d eau"},
+    "lac": {"lac", "lake"},
+    "lake": {"lac", "lake"},
+    "montagne": {"montagne", "mountain"},
+    "mountain": {"montagne", "mountain"},
+    "pont": {"pont", "bridge"},
+    "bridge": {"pont", "bridge"},
+    "tunnel": {"tunnel"},
+}
+MEASURE_UNITS = {
+    "m": (1, ("m", "metre", "metres", "meter", "meters")),
+    "km": (1000, ("km", "kilometre", "kilometres", "kilometer", "kilometers")),
+    "ft": (Fraction("0.3048"), ("ft", "foot", "feet", "pied", "pieds")),
+    "mi": (Fraction("1609.344"), ("mi", "mile", "miles")),
+}
+UNIT_KEYS = {alias: key for key, (_, aliases) in MEASURE_UNITS.items() for alias in aliases}
+UNIT_PATTERN = "|".join(UNIT_KEYS)
+LABEL_UNIT = re.compile(r" (?:en|in) (" + UNIT_PATTERN + r")$| *\((" + UNIT_PATTERN + r")\)$")
+MEASURE_VALUE = re.compile(
+    r"([+-]?(?:[0-9]+|[0-9]{1,3}(?: [0-9]{3})+)(?:[.,][0-9]+)?) *(" + UNIT_PATTERN + r")?"
+)
 
 RELATION_LABELS = {
     "is_a": (),
@@ -93,12 +135,30 @@ VERIFICATION_USES = {
 }
 
 
-def _normalize(text):
+def _fold(text):
     folded = unicodedata.normalize("NFKD", text.casefold())
     folded = folded.replace("œ", "oe").replace("æ", "ae")
-    folded = "".join(char for char in folded if not unicodedata.combining(char))
+    return "".join(char for char in folded if not unicodedata.combining(char))
+
+
+def _normalize(text):
     # A trailing sign can distinguish article titles such as C, C++ and C#.
-    return " ".join(re.findall(r"[^\W_]+(?:[+#]+(?=\W|$))?", folded))
+    return " ".join(re.findall(r"[^\W_]+(?:[+#]+(?=\W|$))?", _fold(text)))
+
+
+def _measure_text(text):
+    # Keep punctuation that can be significant in a condition, amount or date.
+    return " ".join(_fold(text).replace("’", "'").replace("'", " ").replace("−", "-").split())
+
+
+def _measurement(predicate):
+    match = MEASURE_PREFIX.match(predicate)
+    if not match:
+        return None
+    scope = predicate[match.end():].strip()
+    if scope in ("a pleine capacite", "lorsqu il est a pleine capacite", "when it is at full capacity"):
+        scope = "at full capacity"
+    return MEASURE_KEYS[match.group(1)], scope
 
 
 def _one_edit(left, right):
@@ -184,6 +244,87 @@ def _subjects(subject, catalogue, context, *, fuzzy=True):
     return [article for article in choices if selected is None or article["id"] == selected]
 
 
+def _measure_subjects(name, catalogue, context, *, fuzzy=True):
+    normalized = _normalize(name)
+    if not normalized:
+        return []
+    subject = DETERMINER.sub("", normalized)
+    for candidate in dict.fromkeys((normalized, subject)):
+        direct = _subjects(candidate, catalogue, context, fuzzy=False)
+        if direct:
+            return direct
+    described = {}
+    for descriptor, compatible in MEASURE_SUBJECT_TYPES.items():
+        reduced = []
+        if subject.startswith(descriptor + " "):
+            reduced.append(subject[len(descriptor) + 1:])
+        if subject.endswith(" " + descriptor):
+            reduced.append(subject[:-len(descriptor) - 1])
+        for candidate in reduced:
+            described.update((article["id"], article) for article in
+                             _subjects(candidate, catalogue, context, fuzzy=False)
+                             if _normalize(article["type"]) in compatible)
+    if described:
+        return [described[key] for key in sorted(described)]
+    return (_subjects(normalized, catalogue, context) or _subjects(subject, catalogue, context)) if fuzzy else []
+
+
+def _measure_question(question, explicit_subject, catalogue, context):
+    qualifier, comma, rest = question.partition(", ")
+    if comma and MEASURE_SCOPE.match(" " + qualifier) and (
+            QUESTION_PREFIX.match(rest) or rest.startswith(("how long is ", "how deep is ", "what s "))):
+        question = rest
+    else:
+        qualifier = ""
+    words = _predicate(re.sub(r"^what s ", "what is ", question).rstrip("."))
+    if explicit_subject:
+        return (explicit_subject, " ".join(filter(None, (words, qualifier)))) if _measurement(words) else None
+    # A measure's phrasing must not reinterpret a visible title.
+    if _subjects(_normalize(question), catalogue, context, fuzzy=False):
+        return None
+
+    how_long = re.fullmatch(r"how long is (.+)", words)
+    deepest = re.fullmatch(r"how deep is (.+?) at its deepest point(?: (.+))?", words)
+    if how_long:
+        name, predicate = how_long[1], "length"
+    elif deepest:
+        name, predicate = deepest[1], "maximum depth"
+        if deepest[2]:
+            predicate += " " + deepest[2]
+    else:
+        possessive = re.fullmatch(r"(.+?) s (.+)", words)
+        if possessive and _measurement(_predicate(possessive[2])):
+            name, predicate = possessive[1], _predicate(possessive[2])
+        elif _measurement(words):
+            divisions = [
+                (words[match.end():], words[:match.start()])
+                for match in re.finditer(r" (?:of|de|du|des|d) ", words)
+                if not words[:match.start()].endswith(" as")
+            ]
+            # Try the shortest property first, leaving articles with "of"/"de" intact.
+            if not divisions:
+                return "", " ".join(filter(None, (words, qualifier)))
+            name, predicate = divisions[0]
+        else:
+            return None
+    if qualifier:
+        predicate += " " + qualifier
+
+    # Keep an exact name before considering a trailing qualification. Try longer
+    # name fragments first, since a scope marker may occur inside a title.
+    if _measure_subjects(name, catalogue, context, fuzzy=False):
+        return name, predicate
+    markers = list(MEASURE_SCOPE.finditer(name))
+    for marker in reversed(markers):
+        candidate = name[:marker.start()].rstrip(",")
+        if _measure_subjects(candidate, catalogue, context, fuzzy=False):
+            return candidate, predicate + name[marker.start():]
+    if markers:
+        marker = markers[0]
+        return name[:marker.start()].rstrip(","), predicate + name[marker.start():]
+    return name, predicate
+
+
 def _interpret(text, catalogue, context, subject):
     """Return a subject and an entire predicate, preserving qualifiers in the predicate."""
     if subject:
@@ -203,7 +344,8 @@ def _interpret(text, catalogue, context, subject):
         (words[match.end():], _predicate(words[:match.start()]))
         for match in re.finditer(r" (?:of|de|du|des|d) ", words)
     ]
-    for candidate, predicate in reversed(divisions):
+    # The longest exact title takes precedence over a suffix shared by another article.
+    for candidate, predicate in divisions:
         if _subjects(candidate, catalogue, context, fuzzy=False):
             return candidate, predicate
     for candidate, predicate in reversed(divisions):
@@ -241,7 +383,8 @@ RELATION_KEYS = _aliases(RELATION_LABELS)
 
 
 def _property_key(predicate):
-    return FACT_KEYS.get(predicate) or RELATION_KEYS.get(predicate)
+    measure = _measurement(predicate)
+    return measure[0] if measure else FACT_KEYS.get(predicate) or RELATION_KEYS.get(predicate)
 
 
 def _reference(article, locator, *, technical=False):
@@ -293,10 +436,12 @@ def _answer(part, article, kind, label, value, references):
     }
 
 
-def _gap(part, kind, query, reason, subject_id=None, *, predicate=None):
+def _gap(part, kind, query, reason, subject_id=None, *, predicate=None, scope=""):
     gap = {"part": part, "kind": kind, "query": query, "reason": reason, "subjectId": subject_id}
     if predicate:
         gap["predicate"] = predicate
+    if scope:
+        gap["measurementScope"] = scope
     return gap
 
 
@@ -308,7 +453,7 @@ def _subject_details(article):
 
 
 def _fact_matches(article, predicate):
-    facts = _rows(article, "facts")
+    facts = [row for row in _rows(article, "facts") if row.get("target") is None]
     exact = [row for row in facts if isinstance(row.get("label"), str) and _normalize(row["label"]) == predicate]
     key = FACT_KEYS.get(predicate)
     if exact or key is None:
@@ -322,6 +467,7 @@ def _fact_matches(article, predicate):
 def _parts(article, predicate, *, legacy=False, atomic=False):
     if (
         atomic or not predicate or predicate in FACT_KEYS or predicate in RELATION_KEYS
+        or predicate in MEASURE_KEYS
         or _fact_matches(article, predicate)
         or any(
             isinstance(row.get("heading"), str) and _normalize(row["heading"]) == predicate
@@ -330,10 +476,81 @@ def _parts(article, predicate, *, legacy=False, atomic=False):
     ):
         return [predicate]
     parts = re.split(r" (?:and|et) ", predicate)
-    return parts if legacy else [_predicate(part) for part in parts]
+    normalized = [_predicate(part) for part in parts]
+    if _measurement(predicate) and not all(
+        part in MEASURE_KEYS or part in FACT_KEYS or part in RELATION_KEYS for part in normalized
+    ):
+        return [predicate]
+    return parts if legacy else normalized
 
 
-def _coverage(part, article, predicate, catalogue):
+def _quantity(value, label_unit, key):
+    if type(value) not in (str, int, float):
+        return None
+    # Typed JSON numbers may use exponent notation. Text must be a whole
+    # scalar measurement, with no prose, interval or conditional expression.
+    if isinstance(value, str):
+        match = MEASURE_VALUE.fullmatch(_measure_text(value))
+        if not match:
+            return None
+        amount = match[1].replace(" ", "").replace(",", ".")
+        value_unit = UNIT_KEYS.get(match[2])
+    else:
+        amount, value_unit = str(value), None
+    if label_unit and value_unit and label_unit != value_unit:
+        return None
+    unit = value_unit or label_unit
+    if not unit:
+        return None
+    try:
+        metres = Fraction(amount) * MEASURE_UNITS[unit][0]
+    except ValueError:
+        return None
+    return metres if metres >= 0 or key == "elevation" else None
+
+
+def _measure_coverage(part, article, predicate, measure):
+    key, scope = measure
+    answers, quantities = [], set()
+    disputed = False
+    for fact in _rows(article, "facts"):
+        label = fact.get("label")
+        if not isinstance(label, str) or fact.get("target") is not None:
+            continue
+        label_text = _measure_text(label)
+        unit = LABEL_UNIT.search(label_text)
+        label_unit = UNIT_KEYS[unit[1] or unit[2]] if unit else None
+        if _measurement(label_text[:unit.start()] if unit else label_text) != measure:
+            continue
+        sources = _sources(article, fact.get("refs"))
+        if not sources:
+            continue
+        status = fact.get("status")
+        if status == "disputed":
+            disputed = True
+        if status not in ("documented", "estimated"):
+            continue
+        quantity = _quantity(fact.get("value"), label_unit, key)
+        if quantity is None:
+            continue
+        quantities.add(quantity)
+        # A free-text reason may qualify the assertion in ways the projection
+        # cannot match to the request. Require the scope in the label itself.
+        reason = fact.get("reason", "")
+        if status == "documented" and isinstance(reason, str) and not reason.strip():
+            references = [_reference(article, label, technical=True), *sources]
+            answer = _answer(part, article, "fact", label, fact["value"], references)
+            answer.update(status=status, reason=reason)
+            answers.append(answer)
+
+    conflict = disputed or len(quantities) > 1
+    if answers and not conflict:
+        return answers, []
+    reason = "conflicting_values" if conflict else "value_unavailable"
+    return [], [_gap(part, "fact", predicate, reason, article["id"], predicate=key, scope=scope)]
+
+
+def _coverage(part, article, predicate, catalogue, *, stored_kind=None):
     subject_id = article["id"]
     if not predicate:
         lead = article.get("lead")
@@ -344,7 +561,14 @@ def _coverage(part, article, predicate, catalogue):
             _reference(article, article["title"])
         ])], []
 
-    facts = _fact_matches(article, predicate)
+    # Stored answers have already resolved the question. A same-named fact
+    # must not take precedence over a previously selected relation or section.
+    consider_facts = stored_kind in (None, "fact")
+    measure = _measurement(predicate) if consider_facts else None
+    if measure:
+        return _measure_coverage(part, article, predicate, measure)
+
+    facts = _fact_matches(article, predicate) if consider_facts else []
     if facts:
         answers = []
         for fact in facts:
@@ -370,7 +594,7 @@ def _coverage(part, article, predicate, catalogue):
                              predicate=FACT_KEYS.get(predicate)))
         return answers, gaps
 
-    relation = RELATION_KEYS.get(predicate)
+    relation = RELATION_KEYS.get(predicate) if stored_kind in (None, "relation") else None
     if relation:
         answers = []
         # Both answers and gaps depend only on edges to readable subjects.
@@ -406,9 +630,41 @@ def _coverage(part, article, predicate, catalogue):
     return answers, gaps
 
 
+def current_answers(pages):
+    """Match a stored answer against the current projection, including its citations."""
+    catalogue = _catalogue(pages)
+
+    def visible(answer):
+        subject = answer.get("subjectId")
+        if not isinstance(subject, str) or type(answer.get("part")) is not int:
+            return False
+        article = catalogue.get(subject)
+        label = answer.get("label")
+        if not article or not isinstance(label, str):
+            return False
+        predicate = _normalize(label)
+        if answer.get("kind") == "subject":
+            predicate = ""
+        elif answer.get("kind") == "fact":
+            raw = _measure_text(label)
+            unit = LABEL_UNIT.search(raw)
+            name = raw[:unit.start()] if unit else raw
+            if _measurement(name):
+                predicate = name
+        candidates, _ = _coverage(answer["part"], article, predicate, catalogue, stored_kind=answer.get("kind"))
+        for candidate in candidates:
+            candidate["revision"] = str(candidate["revision"])
+            candidate["reference"] = subject
+            if candidate == answer and type(candidate["value"]) is type(answer["value"]):
+                return True
+        return False
+
+    return visible
+
+
 def _request_parts(text, catalogue, context):
     if _subjects(_normalize(text), catalogue, context, fuzzy=False):
-        yield "", _normalize(text)
+        yield "", _normalize(text), text
         return
     for sentence in re.split(r"[?!\n]+", text):
         subject = ""
@@ -420,7 +676,7 @@ def _request_parts(text, catalogue, context):
             if separator:
                 subject = _normalize(left)
                 normalized = _normalize(right)
-            yield subject, normalized
+            yield subject, normalized, right if separator else question
 
 
 def valid_subject_choices(choices):
@@ -463,7 +719,7 @@ def resolve(payload: dict, articles: list[dict], *, legacy_parts=False, part_pos
     part = 0
     starts = []
     selections = context.get("subjectChoices", {})
-    for question_number, (subject, question) in enumerate(_request_parts(text, catalogue, context), 1):
+    for question_number, (subject, question, raw) in enumerate(_request_parts(text, catalogue, context), 1):
         if part_positions is not None:
             starts.append(part)
         verification = verify_request or bool(
@@ -475,8 +731,19 @@ def resolve(payload: dict, articles: list[dict], *, legacy_parts=False, part_pos
             result["gaps"].append(_gap(part, "verification", question, "independent_evidence_required"))
             continue
 
-        name, predicate = _interpret(query, catalogue, context, subject)
-        candidates = _subjects(name, catalogue, context)
+        measure_query = VERIFY_PREFIX.sub("", VERIFY_SUFFIX.sub("", _measure_text(raw).rstrip(".")))
+        # A global selection restricts results without changing where the name ends.
+        measure_context = {key: value for key, value in context.items() if key != "subjectId"}
+        measure_question = _measure_question(measure_query, subject, catalogue, measure_context)
+        if measure_question:
+            name, predicate = measure_question
+            candidates = (_measure_subjects(name, catalogue, measure_context) if name
+                          else _subjects("", catalogue, context))
+            if context.get("subjectId"):
+                candidates = [article for article in candidates if article["id"] == context["subjectId"]]
+        else:
+            name, predicate = _interpret(query, catalogue, context, subject)
+            candidates = _subjects(name, catalogue, context)
         selected = selections.get(str(question_number))
         matches = [article for article in candidates if article["id"] == selected] if selected else candidates
         if len(matches) != 1:
@@ -492,11 +759,13 @@ def resolve(payload: dict, articles: list[dict], *, legacy_parts=False, part_pos
                 continue
             for property_name in _parts({}, predicate, legacy=legacy_parts, atomic=atomic):
                 part += 1
+                measure = _measurement(property_name)
                 key = (_property_key(property_name) if property_name else "subject") if name else None
                 if selected or context.get("subjectId"):
                     key = None
                 result["gaps"].append(_gap(
                     part, "subject", property_name or name or question, "subject_unresolved", predicate=key,
+                    scope=measure[1] if measure else "",
                 ))
                 if verification:
                     result["gaps"].append(_gap(part, "verification", question, "independent_evidence_required"))
@@ -511,9 +780,11 @@ def resolve(payload: dict, articles: list[dict], *, legacy_parts=False, part_pos
             result["answers"].extend(answers)
             result["gaps"].extend(gaps)
             if verification:
+                measure = _measurement(property_name)
                 result["gaps"].append(_gap(
                     part, "verification", property_name or question, "independent_evidence_required", article["id"],
                     predicate=_property_key(property_name) if property_name else "subject",
+                    scope=measure[1] if measure else "",
                 ))
 
     if part_positions is not None:

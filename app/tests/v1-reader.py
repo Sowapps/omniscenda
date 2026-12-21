@@ -174,6 +174,65 @@ def comparison_journey(home):
     read(query, cursor=api["next"], status=409)
     search(query, cursor=command["next"], status=409)
 
+    related = river("tributary", "22 km", "Rivière")
+    owner = river("owner", "2 500 km")
+    owner["facts"][0]["target"] = "tributary"
+    owner["relations"] = [{"kind": "related_to", "target": "tributary", "label": "Affluent", "refs": ["s1"]}]
+    owner["sections"] = [{"id": "detail", "heading": "Description", "text": "Voir [Affluent](tributary).",
+                          "refs": ["s1"]}]
+
+    # Keep request writes separate from the reader's read-only database check.
+    receipts = home / "receipts"
+    (receipts / "data").mkdir(parents=True, mode=0o700)
+    (receipts / "keys").mkdir(mode=0o700)
+    synthetic = receipts / "keys/founder.key"
+    synthetic.write_text("b" * 64, encoding="ascii")
+    synthetic.chmod(0o600)
+
+    def request(command, data, *options):
+        return json.loads(subprocess.run(
+            ["php", str(APP / "bin/console"), command, "--key-file", str(receipts / "keys/founder.key"), *options],
+            input=json.dumps(data), text=True, capture_output=True, check=True, timeout=15,
+            env=dict(PATH=os.environ["PATH"], OS_PRIVATE_HOME=str(receipts))).stdout)
+
+    for allowed in (True, False):
+        related["allowed"] = allowed
+        store(home, {"catalog": {"owner": owner, "tributary": related}})
+        store(receipts, {"catalog": {"owner": owner, "tributary": related}})
+        for call in (read, search):
+            assert not call("fleuve longueur > 1 km")["comparison"]["comparable"]
+        record = json.loads(web_get(home, "/api/reader/pages/owner?lang=fr"))["technical"]
+        if allowed:
+            assert record["facts"][0]["target"] == "tributary"
+            receipt = request("request:create", {"text": "owner: description", "locale": "fr"},
+                              "--request-id", "linked-section")
+            assert "tributary" in json.dumps(receipt), receipt
+        else:
+            assert not record["facts"] and "tributary" not in json.dumps(record)
+            hidden = request("request:show", {"id": receipt["id"]})
+            assert "tributary" not in json.dumps(hidden), hidden
+            assert hidden["history"][-1]["assessment"]["parts"][0]["answerStatus"] == "withdrawn"
+            direct = dict(owner["facts"][0])
+            del direct["target"]
+            snapshot = {"catalog": {"owner": dict(owner, facts=[owner["facts"][0], direct])}}
+            audit = json.loads(subprocess.run(
+                ["php", str(APP / "bin/private.php"), "trace-projection"], input=json.dumps(snapshot),
+                text=True, capture_output=True, check=True, timeout=15,
+                env=dict(PATH=os.environ["PATH"], OS_PRIVATE_HOME=str(receipts))).stdout)
+            assert audit["projection"]["owner"]["items"]["facts"] == [1], audit
+    related["allowed"] = True
+    store(receipts, {"catalog": {"owner": owner, "tributary": related}})
+    assert request("request:show", {"id": receipt["id"]}) == receipt
+
+    # A same-named fact must not replace the relation selected by a synonym.
+    owner["facts"].append({"label": "Related to", "status": "documented", "value": "Other",
+                            "reason": "", "refs": ["s1"]})
+    store(receipts, {"catalog": {"owner": owner, "tributary": related}})
+    relation = request("request:create", {"text": "owner: relations", "locale": "fr"},
+                       "--request-id", "linked-relation")
+    assert relation["history"][-1]["assessment"]["parts"][0]["answer"]["kind"] == "relation"
+    assert request("request:show", {"id": relation["id"]}) == relation
+
     row = article("tower", "Tour de test")
     row["type"] = "Tour"
     row["facts"] = [{"id": "total", "label": "Hauteur totale (m)", "status": "documented",

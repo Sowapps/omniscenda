@@ -65,9 +65,16 @@ Trusted registration writes a scoped `importPackage` with status `registered`,
 entry array), `source` (authenticated edition evidence eligible for citation)
 and `rights` (authenticated evidence eligible for retention and citation).
 A14 checks the exact package revision and binds the mapping and rights before
-staging. Item keys are stable within the stage and repeated keys link to the
-first staged result. Each page is an independent transaction. The first page
-starts at offset zero. A page may contain up to 100 entries. Inputs are
+staging. Within the same stage, an identical registered row with a repeated
+item key links to the first result. Any content difference, including an
+unmapped field, quarantines that repeat. Inspect its reason with A15. A
+repeat from a stage predating row digests also requires inspection. Earlier
+receipts and results remain unchanged. Each page is an independent transaction. The first page
+starts at offset zero. A page may contain up to 100 entries. For a retry, keep
+the exact original offset and page size. An overlap, an unrecorded page
+or a changed size at a completed offset returns 409. Inspect A15 for the
+current checkpoint before continuing an older stage without page receipts.
+Inputs are
 trusted registered records and their IDs. The operation has no filesystem or
 network import path.
 
