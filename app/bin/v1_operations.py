@@ -292,6 +292,11 @@ def job_show(ctx, data):
     return {"job": job_access(ctx, data)}
 
 
+def job_accepts_review(job, *, submitting=False):
+    states = ("running",) if submitting else ("queued", "running")
+    return bool(job and job.get("status") in states and not job.get("stopRequested"))
+
+
 def job_stop(ctx, data):
     job = job_access(ctx, data)
     expected = revision(data, job)
@@ -299,11 +304,15 @@ def job_stop(ctx, data):
     reason = field(data, "reason", 1000)
     status = job.get("status")
     require(status in {"queued", "running", "stopped"}, "Job cannot be stopped in its current state.", 409)
-    if status == "stopped" or job.get("stopRequested"):
+    # D02/D04 operate on a local review lease in the same transaction as the job.
+    # Stopping revokes submission immediately, including for a previously pending stop.
+    local_review = job.get("kind") == "decision-reassessment"
+    if status == "stopped" or (job.get("stopRequested") and not local_review):
         return {"job": job, "stop": job.get("stopRequested"), "confirmed": status == "stopped"}
-    stop = {"id": new_id("stop"), "actor": approved_by, "at": ctx.now, "reason": reason,
-            "checkpoint": job.get("checkpoint")}
-    stopped_now = status == "queued"
+    stop = job.get("stopRequested") or {
+        "id": new_id("stop"), "actor": approved_by, "at": ctx.now, "reason": reason,
+        "checkpoint": job.get("checkpoint")}
+    stopped_now = status == "queued" or local_review
     saved = ctx.save("job", job["id"], dict(job, stopRequested=stop,
                                          status="stopped" if stopped_now else "running"), expected)
     return {"job": saved, "stop": stop, "confirmed": stopped_now}

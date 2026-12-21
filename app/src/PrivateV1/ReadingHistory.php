@@ -123,6 +123,7 @@ final class ReadingHistory
         return [
             'id' => $id,
             'title' => $head['title'],
+            'titleLang' => $head['languages']['title']['lang'] ?? $head['lang'] ?? null,
             'current' => $current,
             'revisions' => $revisions,
             'dates' => self::dates($state, $id, $revisions),

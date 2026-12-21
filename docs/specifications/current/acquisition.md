@@ -17,3 +17,21 @@ In the private request view, A20 summaries carry the recorded state. They cannot
 Retain reasons, supporting and contradicting evidence and the settings used for each assessment. A new assessment may use current parameters while preserving earlier decisions. Check downstream effects after application. A withdrawn request cannot silently remove another requester's target.
 
 The [application workers](../../../app/manual/runner.md) run under separate credentials. G01–G05 expose role settings, comparisons and reports. W01–W05 and W11–W12 cover the queue, leases, recovery and occurrences. Do not replay an uncertain claim against another reservation. A technical success never substitutes for an editorial assessment.
+
+## Requests, discovery and capacity
+
+A19 accepts a need without a draft. The receipt preserves wording and revisions. The resolver checks current coverage, separates gaps and can offer candidate subjects. Compatible research targets can be shared while the receipts stay private. A22 archives a closed receipt independently of the current subject. A29 imports pages with a continuation cursor, scoped to a domain, programme and revision. Conflicting replays reject the page. A14 records staging rejections per item within a batch. See [requests](../../../app/manual/requests.md) and app/tests/v1-requests.py.
+
+The [L01–L03 questionnaire](../../../app/manual/discovery.md) is optional for draft authors. It records scoped findings, candidates, missing knowledge, deferral, absence of evidence and inapplicability. Supported typed links require evidence. Only a selected gap marked for investigation can become a private request through L03, subject to L03 and A19 grants. No automatic acquisition follows.
+
+A24 records the active policy, rationale, confidence and reassessment conditions. Default dimensions are benefit, completeness, demand and preservation. T01 exposes ranked candidates and blockers. T02 binds a target under revision and reservation checks. Claims record the priority revision. Uncertain usage or effects require reconciliation before a retry. See app/tests/v1-priority.py and app/tests/v1-workers.py.
+
+## Decision boundaries
+
+S01–S03 distinguish edition identity, permitted uses and support for an assertion. Evidence of an attribution can establish that a statement was made without establishing its truth. Upstream origins, contradictions and uncertainty inform review. D03 and S03 expose scoped dependencies. D09–D12 preserve prior decisions, freeze settings for reassessment and separate comparison from replacement. A comparison cannot displace a human decision. D13 checks domain authority and revision. D14–D15 inspect and reconcile failed wiki effects. D16–D17 freeze samples by verdict and report disagreements and corrections. See the [decision guide](../../../app/manual/decisions.md), app/tests/v1-lineage.py and app/tests/v1-decisions.py.
+
+## Corrections in the V1 consolidation
+
+A22 can select a namesake by question position using context.subjectChoices. A selection alone preserves unrelated reviewed gaps and rejections by question and local position, even when preceding parts expand. Private assessment metadata binds each gap to its original question, local position, subject and query. Neither A22 nor A23 needs to reconstruct those positions from a later catalogue. A22 and A23 recover older reviewed gaps when the original target and query match uniquely, including a recheck before subject selection. Ambiguous legacy bindings need manual review. A23 rejects unknown actions without replacing other parts. A24 checks dimension names against the active policy. L01 marks obsolete dependencies for rechecking. The office displays localized gap reasons and timestamps. See app/tests/v1-requests.py, v1-priority.py and v1-discovery.py.
+
+D04 returns abstentions to the queue. D01, D02 and D04 respect reassessment job stops. O16 immediately stops local reassessments, including a claimed review. D03 reports reviewActive and canTrackJob. Tracking requires both O15 and access to the individual job. O15 exposes the job under the job field. The review workspace reads that field. Frozen samples link to the decision that controls whether another review is possible. See app/tests/v1-decisions.py and v1-operations.py.

@@ -1,4 +1,5 @@
 """One private tmux server for one bounded native Codex batch client."""
+import fcntl
 from pathlib import Path
 import shutil
 import socket as net
@@ -18,7 +19,7 @@ def worker(result, seconds, command):
     return code
 
 
-def supervise(command, work, issue, seconds, checkpoint, env, interval=30):
+def supervise(command, work, issue, seconds, checkpoint, env, interval=30, *, worker_lock=None):
     if not 1 <= seconds <= 3600:
         raise ValueError('Expected a bounded client runtime')
     folder = Path(tempfile.mkdtemp(prefix='os-wave-', dir='/tmp'))
@@ -35,7 +36,7 @@ def supervise(command, work, issue, seconds, checkpoint, env, interval=30):
     next_check = time.monotonic()+min(1, interval)
     try:
         start = control('new-session','-d','-s',name,sys.executable,'-IB',
-                        str(Path(__file__).resolve()),str(result),str(seconds),*command)
+                        str(Path(__file__).resolve()),str(result),str(seconds),str(worker_lock or ""),*command)
         if start.returncode:
             raise RuntimeError('Cannot start the private tmux session')
         while True:
@@ -89,4 +90,8 @@ def close_session(control, name, socket):
 
 
 if __name__ == '__main__':
-    sys.exit(worker(Path(sys.argv[1]), int(sys.argv[2]), sys.argv[3:]))
+    # Keep a liveness signal independent of the supervising process.
+    if sys.argv[3]:
+        guard = Path(sys.argv[3]).open('a')
+        fcntl.flock(guard, fcntl.LOCK_EX | fcntl.LOCK_NB)
+    sys.exit(worker(Path(sys.argv[1]), int(sys.argv[2]), sys.argv[4:]))

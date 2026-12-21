@@ -373,6 +373,7 @@ def _coverage(part, article, predicate, catalogue):
     relation = RELATION_KEYS.get(predicate)
     if relation:
         answers = []
+        # Both answers and gaps depend only on edges to readable subjects.
         targets = {
             edge["target"] for edge in _rows(article, "relations")
             if edge.get("kind") == relation and isinstance(edge.get("target"), str)
@@ -422,7 +423,15 @@ def _request_parts(text, catalogue, context):
             yield subject, normalized
 
 
-def resolve(payload: dict, articles: list[dict], *, legacy_parts=False) -> dict:
+def valid_subject_choices(choices):
+    return isinstance(choices, dict) and all(
+        isinstance(key, str) and re.fullmatch(r"[1-9][0-9]*", key)
+        and isinstance(value, str) and _normalize(value)
+        for key, value in choices.items()
+    )
+
+
+def resolve(payload: dict, articles: list[dict], *, legacy_parts=False, part_positions=None) -> dict:
     """Return a new receipt from one supplied snapshot, without mutating either argument."""
     fields = ("text", "locale", "context", "intendedUse")
     request = deepcopy({key: payload[key] for key in fields if key in payload})
@@ -440,7 +449,9 @@ def resolve(payload: dict, articles: list[dict], *, legacy_parts=False) -> dict:
     if not isinstance(context, dict) or any(
         key in context and (not isinstance(context[key], str) or not _normalize(context[key]))
         for key in ("subjectId", "subjectType")
-    ) or any(type(context.get(key, False)) is not bool for key in ("verification", "atomicQuestion")):
+    ) or any(type(context.get(key, False)) is not bool for key in ("verification", "atomicQuestion")) or (
+        not valid_subject_choices(context.get("subjectChoices", {}))
+    ):
         return {**result, "error": "invalid_context"}
 
     catalogue = _catalogue(articles)
@@ -450,7 +461,11 @@ def resolve(payload: dict, articles: list[dict], *, legacy_parts=False) -> dict:
     )
     atomic = context.get("atomicQuestion", False)
     part = 0
-    for subject, question in _request_parts(text, catalogue, context):
+    starts = []
+    selections = context.get("subjectChoices", {})
+    for question_number, (subject, question) in enumerate(_request_parts(text, catalogue, context), 1):
+        if part_positions is not None:
+            starts.append(part)
         verification = verify_request or bool(
             VERIFY_PREFIX.match(question) or VERIFY_SIGNAL.search(question)
         )
@@ -461,11 +476,16 @@ def resolve(payload: dict, articles: list[dict], *, legacy_parts=False) -> dict:
             continue
 
         name, predicate = _interpret(query, catalogue, context, subject)
-        matches = _subjects(name, catalogue, context)
+        candidates = _subjects(name, catalogue, context)
+        selected = selections.get(str(question_number))
+        matches = [article for article in candidates if article["id"] == selected] if selected else candidates
         if len(matches) != 1:
-            if matches:
+            if candidates:
                 part += 1
-                result["choices"].extend({"part": part, **_subject_details(article)} for article in matches)
+                result["choices"].extend(
+                    {"part": part, "question": question_number, "query": question, **_subject_details(article)}
+                    for article in candidates
+                )
                 result["gaps"].append(_gap(part, "clarification", question, "ambiguous_subject"))
                 if verification:
                     result["gaps"].append(_gap(part, "verification", question, "independent_evidence_required"))
@@ -473,7 +493,7 @@ def resolve(payload: dict, articles: list[dict], *, legacy_parts=False) -> dict:
             for property_name in _parts({}, predicate, legacy=legacy_parts, atomic=atomic):
                 part += 1
                 key = (_property_key(property_name) if property_name else "subject") if name else None
-                if context.get("subjectId"):
+                if selected or context.get("subjectId"):
                     key = None
                 result["gaps"].append(_gap(
                     part, "subject", property_name or name or question, "subject_unresolved", predicate=key,
@@ -496,6 +516,10 @@ def resolve(payload: dict, articles: list[dict], *, legacy_parts=False) -> dict:
                     predicate=_property_key(property_name) if property_name else "subject",
                 ))
 
+    if part_positions is not None:
+        for number, (start, end) in enumerate(zip(starts, starts[1:] + [part]), 1):
+            for index in range(start + 1, end + 1):
+                part_positions[index] = (number, index - start)
     seen_references = set()
     for answer in result["answers"]:
         for reference in answer["references"]:

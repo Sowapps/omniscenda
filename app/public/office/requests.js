@@ -49,9 +49,26 @@ export async function render(ui) {
     return availability + " · " + t("État enregistré", "Recorded state") + " — " + assessment;
   }
 
+  const reasons = new Map([
+    ["value_unavailable", t("Valeur non disponible", "Value unavailable")],
+    ["conflicting_values", t("Valeurs contradictoires", "Conflicting values")],
+    ["edge_unavailable", t("Relation non établie", "Relationship not established")],
+    ["coverage_unavailable", t("Information manquante", "Information missing")],
+    ["ambiguous_subject", t("Plusieurs sujets possibles", "Several possible subjects")],
+    ["subject_unresolved", t("Sujet non identifié", "Subject not identified")],
+    ["independent_evidence_required", t("Source indépendante requise", "Independent source required")]
+  ]);
+  const reasonText = value => reasons.get(value) ?? value;
+  function updated(value) {
+    const date = new Date(value);
+    if (!value || Number.isNaN(date.getTime())) return value;
+    return el("time", {datetime:value}, new Intl.DateTimeFormat(lang, {
+      dateStyle:"medium", timeStyle:"short"
+    }).format(date));
+  }
   const entry = row => el("article", {},
     el("h2", {}, link("/requests/" + encodeURIComponent(row.id), row.payload.text)),
-    el("small", {}, answerState(row, current(row)?.parts || []), " · ", row.updatedAt));
+    el("small", {}, answerState(row, current(row)?.parts || []), " · ", updated(row.updatedAt)));
 
   function answerValue({value, label}) {
     if (typeof value === "string" && /^\d{4}-\d{2}-\d{2}$/.test(value)) {
@@ -91,8 +108,8 @@ export async function render(ui) {
             : unverified;
         node.append(el("p", {}, part.query && el("strong", {}, part.query + " · "), message));
       } else if (part.reason || part.query) {
-        node.append(el("p", {}, part.query && el("strong", {}, part.query + " · "),
-          part.reason?.replaceAll("_"," ") || ""));
+        node.append(el("p", {}, part.query && el("strong", {}, part.query),
+          part.query && part.reason && " · ", reasonText(part.reason)));
       }
     }
     return node;
@@ -103,9 +120,9 @@ export async function render(ui) {
     const use = el("input", {value:row?.payload.intendedUse || "", maxlength:256});
     const reason = el("input", {required:!!row});
     const submit = el("button", {}, row ? t("Préciser","Clarify") : t("Envoyer ma demande","Submit request"));
-    const form = el("form", {}, el("label", {}, t("Que cherchez-vous ?","What are you looking for?"), text),
+    const form = el("form", {class:"request-form"}, el("label", {}, t("Que cherchez-vous ?","What are you looking for?"), text),
       el("label", {}, t("Usage prévu, facultatif","Intended use, optional"), use),
-      el("label", {class:"row"}, verify, t("Demander une vérification indépendante","Request independent verification")),
+      el("label", {class:"row"}, verify, el("span", {}, t("Demander une vérification indépendante","Request independent verification"))),
       row && el("label", {}, t("Motif de la modification ou du retrait","Reason for clarification or withdrawal"), reason),
       el("div", {class:"actions"}, submit, row && button(t("Retirer ma demande","Withdraw request"), async () => {
         if (!reason.reportValidity()) return;
@@ -116,6 +133,7 @@ export async function render(ui) {
       event.preventDefault();
       const payload = {text:text.value, locale:row?.payload.locale || lang,
         context:{...row?.payload.context, verification:verify.checked}};
+      if (row && text.value !== row.payload.text) delete payload.context.subjectChoices;
       if (use.value.trim()) payload.intendedUse = use.value.trim();
       submit.disabled = true;
       try {
@@ -150,7 +168,7 @@ export async function render(ui) {
         const change = (disposition, target) => apply("review", [{id:part.id, disposition,
           reason:reason.value, ...(target && {target})}]);
         section.append(el("fieldset", {},
-          el("legend", {}, part.query || part.reason?.replaceAll("_"," ") || part.id),
+          el("legend", {}, part.query || reasonText(part.reason) || part.id),
           el("div", {class:"grid"}, el("label",{}, t("Sujet","Subject"), subject),
             el("label",{}, t("Propriété partageable","Shareable property"),predicate)),
           el("div",{class:"actions"},
@@ -190,10 +208,18 @@ export async function render(ui) {
   if (path.id) {
     const row = await api("A21", {id:path.id});
     root.append(link("/requests/",t("Toutes mes demandes","All requests")),el("h2",{},row.payload.text),answers(row));
+    const choiceGroups = new Map();
     for (const choice of row.choices || []) {
-      root.append(button(choice.title + " · " + choice.type, async () => {
+      if (!choiceGroups.has(choice.question)) {
+        const group = el("fieldset", {}, el("legend", {}, choice.query));
+        choiceGroups.set(choice.question, group);
+        root.append(group);
+      }
+      choiceGroups.get(choice.question).append(button(choice.title + " · " + choice.type, async () => {
+        const context = {...row.payload.context};
+        context.subjectChoices = {...context.subjectChoices, [choice.question]:choice.subjectId};
         await api("A22", {id:row.id,revision:row.revision,action:"clarify", reason:"subject-choice",
-          payload:{...row.payload,context:{...row.payload.context,subjectId:choice.subjectId}}});
+          payload:{...row.payload,context}});
         refresh();
       },true));
     }

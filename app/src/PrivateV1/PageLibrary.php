@@ -153,6 +153,14 @@ final class PageLibrary
         if ($compositionIdentity !== []) {
             $editionInput[] = $compositionIdentity;
         }
+        // Inherited bodies contribute only on visible articles without a replacement document.
+        // Reading and export must compute the same edition for the paired projections.
+        $inherited = array_diff_key(array_intersect_key($state['pageBodies'] ?? [],
+            array_column($readable, null, 'id')), $compositions);
+        if ($inherited !== []) {
+            ksort($inherited, SORT_STRING);
+            $editionInput['inherited'] = $inherited;
+        }
         $edition = hash('sha256', serialize($editionInput));
         $documents = self::documents($state, $articles, $registry['groups'], $lang, $compositions);
         $pages = [];

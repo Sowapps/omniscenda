@@ -91,11 +91,11 @@ function signIn() {
   retries.clear();
   root.replaceChildren();
   const key = el("input", {type:"password", required:true, maxlength:256, autocomplete:"off"});
-  const form = el("form", {class:"panel"},
+  const form = el("form", {class:"panel sign-in"},
     el("h2", {}, t("Espace personnel", "Personal space")),
     el("label", {}, t("Clé personnelle", "Personal key"), key),
     el("button", {}, t("Ouvrir une session", "Sign in")),
-    el("p", {}, t("Session d’une heure. La clé reste hors des URL.", "One hour session. Your key stays out of URLs.")));
+    el("p", {class:"muted"}, t("Session d’une heure. La clé reste hors des URL.", "One hour session. Your key stays out of URLs.")));
   form.addEventListener("submit", async event => {
     event.preventDefault();
     const headers = {"Content-Type":"application/json", Authorization:"Bearer " + key.value.trim()};
