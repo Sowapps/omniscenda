@@ -792,13 +792,21 @@ def stage_item(ctx, job, entry, offset, source, rights, mapping):
     seen_key = saved_key("import-key", job["id"], key)
     previous = ctx.get("importKey", seen_key, optional=True)
     if previous:
+        # A stable key alone does not establish that the registered content is identical.
+        # Older stages have no row digest. Hold the repeat for inspection in that case.
+        if previous.get("entryDigest") != digest(entry):
+            reason = ("Conflicting content for an existing import key." if "entryDigest" in previous
+                      else "Cannot confirm a repeat without the original row digest.")
+            return ctx.save("importItem", item_key, {"stageId": job["id"], "offset": offset,
+                "status": "quarantined", "itemKey": key, "reason": reason})
         return ctx.save("importItem", item_key, {"stageId": job["id"], "offset": offset,
             "status": "duplicate", "itemKey": key, "resultId": previous["resultId"]})
     claim = {"id": key, "text": text, "evidence": [source["id"]]}
     payload = result_payload(ctx, {"edition": edition, "accessBasis": rights, "claims": [claim], "gaps": []})
     result_id = saved_key("import-result", job["id"], key)
     reviewed(ctx, "result", result_id, dict(payload, origin="import", importId=job["id"], itemKey=key))
-    ctx.save("importKey", seen_key, {"stageId": job["id"], "itemKey": key, "resultId": result_id})
+    ctx.save("importKey", seen_key, {"stageId": job["id"], "itemKey": key, "resultId": result_id,
+                                     "entryDigest": digest(entry)})
     return ctx.save("importItem", item_key, {
         "stageId": job["id"], "offset": offset, "status": "staged", "itemKey": key, "resultId": result_id})
 

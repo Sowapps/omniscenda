@@ -64,6 +64,8 @@ def automatic_target(domain, body, gap, verification, *, provisional_identity=No
     qualifiers = {}
     if context:
         qualifiers["context"] = digest(context)
+    if gap.get("measurementScope"):
+        qualifiers["measurementScope"] = digest(gap["measurementScope"])
     if verification:
         qualifiers["verification"] = "independent_evidence"
     use = body.get("intendedUse")

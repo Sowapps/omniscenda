@@ -174,6 +174,21 @@ def comparison_journey(home):
     read(query, cursor=api["next"], status=409)
     search(query, cursor=command["next"], status=409)
 
+    related = river("tributary", "22 km", "Rivière")
+    owner = river("owner", "2 500 km")
+    owner["facts"][0]["target"] = "tributary"
+    owner["relations"] = [{"kind": "related_to", "target": "tributary", "label": "Affluent", "refs": ["s1"]}]
+    for allowed in (True, False):
+        related["allowed"] = allowed
+        store(home, {"catalog": {"owner": owner, "tributary": related}})
+        for call in (read, search):
+            assert not call("fleuve longueur > 1 km")["comparison"]["comparable"]
+        record = json.loads(web_get(home, "/api/reader/pages/owner?lang=fr"))["technical"]
+        if allowed:
+            assert record["facts"][0]["target"] == "tributary"
+        else:
+            assert not record["facts"] and "tributary" not in json.dumps(record)
+
     row = article("tower", "Tour de test")
     row["type"] = "Tour"
     row["facts"] = [{"id": "total", "label": "Hauteur totale (m)", "status": "documented",

@@ -18,7 +18,15 @@ Retain reasons, supporting and contradicting evidence and the settings used for 
 
 The [application workers](../../../app/manual/runner.md) run under separate credentials. G01–G05 expose role settings, comparisons and reports. W01–W05 and W11–W12 cover the queue, leases, recovery and occurrences. Do not replay an uncertain claim against another reservation. A technical success never substitutes for an editorial assessment.
 
+## Cross-channel operations
+
+The [optional supervisor tools](../../../tools/dev/corpus.md) list the first page of authorized work and inspect individual receipts through the ordinary console. Resume changes through the standard operations under the acting identity and current revision. The local usage log separates supervisor observations from application reports and keeps unavailable measurements unknown. The [provider guide](../../../app/manual/provider.md) explains the limits of context and compaction observations.
+
+The 21 December intake revision tests a browser request resumed through the console in app/tests/v1-handoff.py. A different owner and a stale revision cannot edit that receipt. The disposable service test in app/tests/v1-channel-replay.py traces a scheduled result and a staged item to separate proposals. These tests establish no live editorial decision. A14 checks stable item content on duplicate staging within a programme revision. See the [programme guide](../../../app/manual/programmes.md) for rejection and retry rules.
+
 ## Requests, discovery and capacity
+
+A19 recognizes scoped length, elevation and maximum-depth needs in French and English. A match requires an eligible direct measurement of the selected subject. See the [request guide](../../../app/manual/requests.md) for scope and exclusions.
 
 A19 accepts a need without a draft. The receipt preserves wording and revisions. The resolver checks current coverage, separates gaps and can offer candidate subjects. Compatible research targets can be shared while the receipts stay private. A22 archives a closed receipt independently of the current subject. A29 imports pages with a continuation cursor, scoped to a domain, programme and revision. Conflicting replays reject the page. A14 records staging rejections per item within a batch. See [requests](../../../app/manual/requests.md) and app/tests/v1-requests.py.
 

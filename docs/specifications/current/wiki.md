@@ -8,6 +8,8 @@ The home page uses up to three permitted article examples. When the project is o
 
 Read the authorized edition before resolving references. GET /api/reader/search accepts lang, q, limit and cursor. GET /api/reader/pages/{id} returns a page. The corresponding /export route accepts edition and optional node. Reuse permission is evaluated separately from reading. For a complete composed edition request /api/reader/package with Accept set to application/vnd.os.pages+json. An edition identifies one projection, use and language. Never combine fragments from incompatible revisions.
 
+The 21 December intake revision preserves a related fact's target in the technical record only while that relation and its subject are visible. A comparison cannot attribute the value to the containing article. Partial extracts that omit relations withhold a facts group containing such a reference. The reader regression in app/tests/v1-reader.py checks both search routes and technical data before and after withdrawal.
+
 ## Page document
 
 An article binds a subject through knowledge.record. A guide or disambiguation page is independent. A date or year can have a subject. Every document supplies schema_version, page_id, revision, purpose, title and ordered body. Keys are unique across the page. A revision preserves surviving keys. Localized text resolves per field.

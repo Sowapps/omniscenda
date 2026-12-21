@@ -45,6 +45,18 @@ def last_assessment(receipt):
     return next(event["assessment"] for event in reversed(receipt["history"]) if "assessment" in event)
 
 
+def measure_fact(label, value, **changes):
+    return {"label": label, "value": value, "status": "documented", "reason": "", "refs": ["s1"], **changes}
+
+
+def measure_page(key, title, kind, *facts, **changes):
+    return {
+        "id": key, "revision": 1, "slug": key, "title": title, "type": kind, "lang": "fr",
+        "facts": list(facts), "sources": [{"id": "s1", "title": "Synthetic survey", "url": "",
+                                         "locator": "Table 1"}], **changes,
+    }
+
+
 class RequestStoreTests(unittest.TestCase):
     def setUp(self):
         work = Path("local")
@@ -54,8 +66,8 @@ class RequestStoreTests(unittest.TestCase):
         self.home = Path(temporary.name)
         self.store = RequestStore(self.home)
 
-    def call(self, operation, data, *, pages=(), token="test-command", replay=False):
-        actor = {"id": "reader", "actions": ["R02", "A23"]}
+    def call(self, operation, data, *, pages=(), token="test-command", replay=False, actions=("R02", "A23")):
+        actor = {"id": "reader", "actions": list(actions)}
         with closing(connect(self.home.resolve())) as db, db, patch.object(
             requests, "catalogue", return_value={"articles": pages}
         ):
@@ -64,6 +76,136 @@ class RequestStoreTests(unittest.TestCase):
             ctx.public = False
             ctx.token = token
             return requests.replay(ctx, data) if replay else requests.handle(ctx, data)
+
+    def test_bilingual_measurements_use_direct_cited_facts(self):
+        pages = [
+            measure_page("river", "Orme", "Fleuve", measure_fact("Overall length", "24 km")),
+            measure_page("mount", "Mont de Brume", "Montagne", measure_fact("Altitude (m)", 730)),
+            measure_page("lake", "Lac d’Argent", "Lac", measure_fact("Profondeur maximale", "18 m")),
+        ]
+        for locale, text, value, subject in (
+            ("fr", "Quelle est la longueur totale du fleuve Orme ?", "24 km", "river"),
+            ("en", "How long is the Orme River?", "24 km", "river"),
+            ("fr", "Quelle est l’altitude du Mont de Brume ?", 730, "mount"),
+            ("en", "What is the elevation of Mont de Brume?", 730, "mount"),
+            ("fr", "Quelle est la profondeur maximale du lac d’Argent ?", "18 m", "lake"),
+            ("en", "What is Lac d’Argent’s maximum depth?", "18 m", "lake"),
+            ("en", "How deep is Lac d’Argent at its deepest point?", "18 m", "lake"),
+        ):
+            with self.subTest(text=text):
+                payload = {"text": text, "locale": locale}
+                row = self.call("A19", payload, pages=pages)
+                self.assertEqual(row["payload"], payload)
+                self.assertEqual(row["state"], "satisfied")
+                part, = last_assessment(row)["parts"]
+                result = part["answer"]
+                self.assertEqual((result["value"], result["subjectId"], result["status"]),
+                                 (value, subject, "documented"))
+                self.assertEqual(result["references"][1]["locator"], "Table 1")
+                self.assertEqual(result["references"][1]["sourceId"], "s1")
+        listed = self.call("A20", {}, pages=pages)["requests"]
+        self.assertEqual([row["state"] for row in listed], ["satisfied"] * 7)
+
+    def test_measurement_scopes_survive_revision_and_recheck(self):
+        base = measure_page("lake", "Lac d’Azur", "Lac", measure_fact("Maximum depth", "15 m"))
+        full = "Quelle est la profondeur maximale du lac d’Azur à pleine capacité ?"
+        dated = "Quelle est la profondeur maximale du lac d’Azur en 2025 ?"
+        first = self.call("A19", {"text": full}, pages=[base])
+        other = self.call("A19", {"text": dated}, pages=[base])
+        empty = dict(base, facts=[])
+        generic = self.call("A19", {"text": "Lac d’Azur: profondeur maximale"}, pages=[empty])
+        scoped = last_assessment(first)["parts"][0]
+        self.assertEqual(scoped["query"], "profondeur maximale a pleine capacite")
+        targets = [self.store.show_target(last_assessment(row)["parts"][0]["targetId"])
+                   for row in (first, other, generic)]
+        self.assertEqual(len({target["id"] for target in targets}), 3)
+        self.assertEqual([target["dimensions"]["predicate"] for target in targets], ["maximum_depth"] * 3)
+        self.assertTrue(all("measurementScope" in target["dimensions"]["qualifiers"] for target in targets[:2]))
+        self.assertEqual(targets[2]["dimensions"]["qualifiers"], {})
+        self.assertNotIn("pleine capacite", json.dumps(targets))
+
+        supported = dict(base, revision=2, facts=[*base["facts"],
+                         measure_fact("Maximum depth at full capacity", "20 m")])
+        peek = self.call("A21", {"id": first["id"]}, pages=[supported])
+        self.assertNotIn("answer", last_assessment(peek)["parts"][0])
+        data = {"id": first["id"], "revision": 1, "action": "resolve",
+                "previousAssessmentId": last_assessment(first)["id"], "assessment": assessment()}
+        rechecked = self.call("A23", data, pages=[supported])
+        self.assertEqual(rechecked["state"], "satisfied")
+        self.assertEqual(last_assessment(rechecked)["parts"][0]["answer"]["value"], "20 m")
+        self.assertFalse(self.store.show_target(scoped["targetId"])["active"])
+        self.assertTrue(self.store.show_target(targets[1]["id"])["active"])
+
+        revised = self.call("A22", {"id": first["id"], "revision": 1, "action": "clarify",
+                                    "reason": "Specify a different condition", "payload": {"text": dated}},
+                            pages=[supported])
+        self.assertEqual(last_assessment(revised)["parts"][0]["targetId"], targets[1]["id"])
+        self.assertEqual([item["payload"]["text"] for item in revised["revisions"]], [full, dated])
+        english = self.call("A19", {"text": "At full capacity, what is the maximum depth of Lac d’Azur?",
+                                    "locale": "en"}, pages=[supported])
+        self.assertEqual(last_assessment(english)["parts"][0]["answer"]["value"], "20 m")
+        for condition in ("at full capacity and after dredging", "at +10 m"):
+            signed = dict(supported, facts=[*supported["facts"],
+                          measure_fact("Maximum depth at −10 m", "8 m")])
+            row = self.call("A19", {"text": f"What is the maximum depth of Lac d’Azur {condition}?"},
+                            pages=[signed])
+            part, = last_assessment(row)["parts"]
+            self.assertEqual((part["disposition"], part["query"]), ("gap", "maximum depth " + condition))
+
+    def test_incomplete_conditional_disputed_and_indirect_measurements_remain_open(self):
+        label = "Total length"
+        answer = measure_fact(label, "24 km")
+        for facts, reason in (
+            ([measure_fact(label, "")], "value_unavailable"),
+            ([measure_fact(label, True)], "value_unavailable"),
+            ([measure_fact(label, 24)], "value_unavailable"),
+            ([measure_fact(label, "24–32 km")], "value_unavailable"),
+            ([measure_fact(label, "24 km at high water")], "value_unavailable"),
+            ([measure_fact(label, "24 km", reason="Only at high water")], "value_unavailable"),
+            ([measure_fact("Total length in 2024", "24 km")], "value_unavailable"),
+            ([measure_fact(label, "24 km", refs=["missing"])], "value_unavailable"),
+            ([measure_fact(label, "24 km", status="estimated")], "value_unavailable"),
+            ([measure_fact(label, "24 km", status="disputed")], "conflicting_values"),
+            ([answer, measure_fact("Longueur", "26 km")], "conflicting_values"),
+            ([answer, measure_fact("Longueur", "22–28 km", status="disputed")], "conflicting_values"),
+            ([measure_fact(label, "24 km", target="hidden")], "value_unavailable"),
+            ([], "value_unavailable"),
+        ):
+            with self.subTest(facts=facts):
+                page = measure_page("river", "Orme", "Fleuve", *facts,
+                                    sections=[{"heading": label, "text": "24 km", "refs": ["s1"]}])
+                row = self.call("A19", {"text": "What is the total length of Orme?"}, pages=[page])
+                part, = last_assessment(row)["parts"]
+                self.assertEqual((part["disposition"], part["reason"]), ("gap", reason))
+                self.assertNotIn("answer", part)
+                self.assertNotIn("hidden", json.dumps(row))
+        page = measure_page("river", "Orme", "Fleuve", answer, measure_fact("Longueur (m)", 24000),
+                            measure_fact("Total length in 2024", "26 km", status="disputed"))
+        row = self.call("A19", {"text": "What is the length of Orme?"}, pages=[page])
+        self.assertEqual(row["state"], "satisfied")
+
+    def test_measurement_namesakes_and_read_scope(self):
+        first = measure_page("lake-1", "Lac de Brume", "Lac", measure_fact("Maximum depth", "12 m"))
+        second = dict(first, id="lake-2", slug="lake-2", facts=[measure_fact("Maximum depth", "15 m")])
+        payload = {"text": "What is the maximum depth of Lac de Brume?"}
+        pages = [first, second]
+        pending = self.call("A19", payload, pages=pages)
+        self.assertEqual([choice["subjectId"] for choice in pending["choices"]], ["lake-1", "lake-2"])
+        revised = self.call("A22", {"id": pending["id"], "revision": 1, "action": "clarify",
+                                    "reason": "Namesake selected", "payload": dict(
+                                        payload, context={"subjectChoices": {"1": "lake-2"}}
+                                    )}, pages=pages)
+        self.assertEqual(last_assessment(revised)["parts"][0]["answer"]["value"], "15 m")
+        restricted = self.call("A21", {"id": revised["id"]}, pages=pages, actions=("A23",))
+        self.assertNotIn("answer", last_assessment(restricted)["parts"][0])
+        unseen = self.call("A19", payload, pages=pages, actions=("A23",))
+        self.assertNotIn("choices", unseen)
+        self.assertNotIn("lake-1", json.dumps(unseen))
+        self.assertNotIn("lake-2", json.dumps(unseen))
+        third = measure_page("lake-3", "Lake in the Clouds", "Lake",
+                             measure_fact("Maximum depth", "7 m"))
+        row = self.call("A19", {"text": "What's the maximum depth of Lake in the Clouds?"}, pages=[third])
+        self.assertEqual(last_assessment(row)["parts"][0]["answer"]["subjectId"], "lake-3")
 
     def test_unknown_review_action_keeps_all_parts_and_bindings(self):
         pages = [{"id": "emile", "revision": 1, "slug": "emile", "title": "Emile",

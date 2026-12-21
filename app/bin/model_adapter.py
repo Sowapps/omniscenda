@@ -20,12 +20,19 @@ _MAX_SCHEMA_BYTES = 64 * 1024
 _MAX_FRAME = 8 * _MAX_BYTES
 _MAX_WIRE = 32 * _MAX_BYTES
 _MAX_DEPTH = 24
+_MAX_SAFE_INT = 2**53 - 1
 _VERSION = "0.179.0"
 _CWD = "/scratch/work"
 _CLIENT_HOME = "/scratch/home/.codex"
 _BWRAP = Path("/usr/bin/bwrap")
 _PRLIMIT = Path("/usr/bin/prlimit")
 _HOST_ENV = {"LANG": "C.UTF-8", "PATH": "/usr/bin:/bin"}
+_UNKNOWN_TELEMETRY = {
+    "context_window_tokens": None,
+    "last_input_tokens": None,
+    "last_total_tokens": None,
+    "compaction_events": None,
+}
 
 
 class _Unavailable(RuntimeError):
@@ -279,10 +286,19 @@ class _Turn:
         self.unphased_answer = None
         self.completed = False
         self.usage = {}
+        self.telemetry = dict(_UNKNOWN_TELEMETRY)
+        self.compactions = set()
 
-    def _item(self, item, completed):
-        if type(item) is not dict or item.get("type") not in ("userMessage", "reasoning", "agentMessage"):
+    def _item(self, item, completed, *, snapshot=False):
+        if type(item) is not dict or item.get("type") not in (
+            "userMessage", "reasoning", "agentMessage", "contextCompaction"
+        ):
             raise _Unavailable("codex_unexpected_turn_item")
+        if item["type"] == "contextCompaction" and (completed or snapshot):
+            item_id = item.get("id")
+            if type(item_id) is str and item_id:
+                self.compactions.add(item_id)
+                self.telemetry["compaction_events"] = len(self.compactions)
         if item["type"] != "agentMessage" or not completed:
             return
         phase, answer = item.get("phase"), item.get("text")
@@ -303,20 +319,34 @@ class _Turn:
             raise _Unavailable("codex_turn_mismatch")
         self.observed_id = turn_id
 
+    def _token_usage(self, usage):
+        if type(usage) is not dict:
+            return
+        totals = usage.get("total")
+        if type(totals) is dict:
+            for key, name in (("inputTokens", "input_tokens"), ("outputTokens", "output_tokens"),
+                              ("cachedInputTokens", "cached_input_tokens"), ("totalTokens", "total_tokens")):
+                value = totals.get(key)
+                if type(value) is int and value >= 0:
+                    self.usage[name] = value
+        window = usage.get("modelContextWindow")
+        last = usage.get("last")
+        self.telemetry["context_window_tokens"] = (
+            window if type(window) is int and 0 < window <= _MAX_SAFE_INT else None
+        )
+        for key, name in (("inputTokens", "last_input_tokens"), ("totalTokens", "last_total_tokens")):
+            value = last.get(key) if type(last) is dict else None
+            self.telemetry[name] = value if type(value) is int and 0 <= value <= _MAX_SAFE_INT else None
+
     def notification(self, message):
         if "id" in message:
             raise _Unavailable("codex_protocol_invalid")
         method = message.get("method")
         if method == "thread/tokenUsage/updated":
-            params = message.get("params", {})
-            if params.get("threadId") == self.thread_id:
+            params = message.get("params")
+            if type(params) is dict and params.get("threadId") == self.thread_id:
                 self._observe_id(params.get("turnId"))
-                totals = params.get("tokenUsage", {}).get("total", {})
-                for key, name in (("inputTokens","input_tokens"), ("outputTokens","output_tokens"),
-                                  ("cachedInputTokens","cached_input_tokens"), ("totalTokens","total_tokens")):
-                    value = totals.get(key)
-                    if type(value) is int and value >= 0:
-                        self.usage[name] = value
+                self._token_usage(params.get("tokenUsage"))
             return
         if method in ("model/rerouted", "error", "item/mcpToolCall/progress"):
             raise _Unavailable("codex_turn_rejected")
@@ -336,10 +366,9 @@ class _Turn:
         if method == "turn/completed":
             if turn.get("status") != "completed" or turn.get("error") is not None:
                 raise _Unavailable("codex_turn_rejected")
-            # Some server releases also include the same completed items in
-            # the terminal snapshot. Validate the types without counting twice.
+            # A terminal snapshot can repeat an already observed compaction.
             for item in turn["items"]:
-                self._item(item, False)
+                self._item(item, False, snapshot=True)
             self.completed = True
 
     def run(self, server, prompt, schema, effort):
@@ -350,8 +379,8 @@ class _Turn:
         turn = result.get("turn")
         if type(turn) is not dict:
             raise _Unavailable("codex_protocol_invalid")
-        self.turn_id = turn.get("id")
-        self._observe_id(self.turn_id)
+        self._observe_id(turn.get("id"))
+        self.turn_id = turn["id"]
         if turn.get("status") not in ("inProgress", "completed") or turn.get("error") is not None:
             raise _Unavailable("codex_turn_rejected")
         while not self.completed:
@@ -560,8 +589,10 @@ def _model(name):
     return value
 
 
-def invoke(prompt: str, schema: dict, model: str, effort: str, timeout: int, *, usage=None) -> dict:
+def invoke(prompt: str, schema: dict, model: str, effort: str, timeout: int, *, usage=None, telemetry=None) -> dict:
     """Run one structured turn or raise a redacted RuntimeError."""
+    if telemetry is not None:
+        telemetry.update(_UNKNOWN_TELEMETRY)
     model = _model(model)
     schema_bytes = _request(prompt, schema, model, effort, timeout)
     try:
@@ -576,7 +607,11 @@ def invoke(prompt: str, schema: dict, model: str, effort: str, timeout: int, *, 
                 _capacity(server)
                 thread_id = _start_thread(server, model)
                 turn = _Turn(thread_id)
-                answer = turn.run(server, prompt, json.loads(schema_bytes), effort)
+                try:
+                    answer = turn.run(server, prompt, json.loads(schema_bytes), effort)
+                finally:
+                    if telemetry is not None and turn.turn_id is not None:
+                        telemetry.update(turn.telemetry)
                 if usage is not None:
                     usage.update(turn.usage, requests=1)
                 server.request("thread/unsubscribe", {"threadId": thread_id})
