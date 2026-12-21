@@ -235,7 +235,8 @@ final class PageLibrary
         // Keep extract-only records out of navigation, inclusions and whole downloads.
         $extracts = [];
         if ($export) {
-            foreach (array_diff_key($partial, $pages) as $id => $article) {
+            // A reviewed composition cannot fall back to a generated extract.
+            foreach (array_diff_key($partial, $pages, $compositions) as $id => $article) {
                 $single = [$id=>$article];
                 $doc = ArticlePages::document($article, $single, $lang);
                 $page = PageResolver::resolve((string)$id, [$id=>$doc], $single, [], [], $lang, true);

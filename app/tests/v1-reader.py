@@ -435,8 +435,101 @@ def source_scope():
     print("Source scope passed with resolved pages and synthetic rights changes.")
 
 
+def extract_guard_fixture():
+    composed = article("composed", "Underlying subject", revision=2)
+    composed["sources"] = [dict(SOURCE, policy=dict(RULE, export=False)), dict(
+        SOURCE, id="s2", url="https://example.invalid/required", researchCase="synthetic-research"),
+        dict(SOURCE, id="s3", url="https://example.invalid/introduction")]
+    composed["leadRefs"] = ["s3"]
+    composed["sections"][0]["refs"] = ["s2"]
+    ordinary = dict(copy.deepcopy(composed), id="ordinary", slug="ordinary", title="Ordinary subject")
+    composed["_composition"] = {"media": {}, "omissions": [], "document": {
+        "schema_version": 1, "page_id": "composed", "revision": 7, "purpose": "article",
+        "subject": {"provider": "knowledge.record", "id": "composed"},
+        "title": {"provider": "text.localized", "values": {"en": "Reviewed composition"}},
+        "body": [{"kind": "paragraph", "key": "introduction", "required": True,
+                  "source": {"provider": "knowledge.passage", "text_id": "detail"}}],
+    }}
+    return {"catalog": {"composed": composed, "ordinary": ordinary}}
+
+
+def extract_guard():
+    result = subprocess.run(["php", "-r", r"""
+    use App\PrivateV1\{PageLibrary, PagePackage};
+
+    spl_autoload_register(static function (string $class) use ($argv): void {
+        $prefix = 'App\\PrivateV1\\';
+        if (str_starts_with($class, $prefix)) {
+            require $argv[1] . '/src/PrivateV1/' . substr($class, strlen($prefix)) . '.php';
+        }
+    });
+    $state = json_decode(stream_get_contents(STDIN), true, 512, JSON_THROW_ON_ERROR);
+    $before = PageLibrary::build($state, 'en', false);
+    $cleared = $state;
+    $cleared['catalog']['composed']['sources'][0]['policy']['export'] = true;
+    $allowed = PageLibrary::build($cleared, 'en', true);
+    $reviewed = PagePackage::make(
+        $allowed['pages'], $allowed['assets'], 'en', $allowed['edition'], 'composed', 'introduction',
+    );
+    $state['catalog']['composed']['sources'][1]['policy']['revoked'] = true;
+    $state['catalog']['ordinary']['sources'][1]['policy']['revoked'] = true;
+    $after = PageLibrary::build($state, 'en', false);
+    $export = PageLibrary::build($state, 'en', true);
+    $outcomes = [];
+    foreach (['composed', 'ordinary'] as $id) {
+        $pages = $export['pages'];
+        if (isset($export['extracts'][$id])) {
+            $pages[$id] = $export['extracts'][$id];
+        }
+        try {
+            $package = PagePackage::make($pages, $export['assets'], 'en', $export['edition'], $id, 'introduction');
+            $outcomes[$id] = [$package['selection']['node_path'], $package['manifest']['pages'][0]];
+        } catch (DomainException $error) {
+            $outcomes[$id] = $error->getCode();
+        }
+    }
+    echo json_encode([$before['pages']['composed']['revision'], $before['edition'], $after['edition'],
+        isset($after['pages']['composed']), $export['edition'], $outcomes,
+        $reviewed['manifest']['pages'][0]], JSON_THROW_ON_ERROR);
+    """, str(APP)], input=json.dumps(extract_guard_fixture()), capture_output=True, check=True, text=True, timeout=15)
+    revision, before, after, visible, export, outcomes, reviewed = json.loads(result.stdout)
+    assert revision == 7 and before != after == export and not visible
+    assert reviewed == {"id": "composed", "revision": 7, "source_ids": ["composed:2:s2"]}
+    assert outcomes["composed"] == 404, outcomes
+    assert outcomes["ordinary"] == [
+        ["introduction"], {"id": "ordinary", "revision": 2, "source_ids": ["ordinary:2:s3"]}]
+    print("Extract guard passed with a revoked required source and an authorized ordinary extract.")
+
+
+def extract_guard_notices():
+    state = extract_guard_fixture()
+    sources = state["catalog"]["composed"]["sources"]
+    with tempfile.TemporaryDirectory() as directory:
+        home = Path(directory)
+        (home / "data").mkdir(mode=0o700)
+        (home / "keys").mkdir(mode=0o700)
+        selection = {"targets": ["composed"], "node": "introduction", "lang": "en"}
+        # Permit reuse of the original source for the initial reviewed export.
+        sources[0]["policy"]["export"] = True
+        store(home, state)
+        export = invoke(home, "R05", selection)
+        assert export["package"]["packages"][0]["manifest"]["pages"][0]["revision"] == 7
+        receipt = {"cursor": export["cursor"], "lang": "en"}
+        path = {"id": export["id"]}
+        assert invoke(home, "R13", receipt, path=path)["notices"][0]["status"] == "current"
+        sources[0]["policy"]["export"] = False
+        sources[1]["policy"] = dict(RULE, revoked=True)
+        store(home, state)
+        invoke(home, "R05", selection, status=404)
+        assert invoke(home, "R13", receipt, path=path)["notices"] == [
+            {"status": "unavailable", "advice": "stop-use-and-review"}]
+    print("R13 passed for a previously exported reviewed composition.")
+
+
 def main():
     source_scope()
+    extract_guard()
+    extract_guard_notices()
     height_cases()
     before = article("selma", "Mobile Selma", text="La version précédente possède quatre disques.")
     selma = article("selma", "Mobile Selma", revision=2, text="Le modèle comporte cinq disques.")
@@ -592,5 +685,9 @@ def main():
 if __name__ == "__main__":
     if sys.argv[1:] == ["--source-scope"]:
         source_scope()
+    elif sys.argv[1:] == ["--extract-guard"]:
+        extract_guard()
+    elif sys.argv[1:] == ["--extract-guard-notices"]:
+        extract_guard_notices()
     else:
         main()
