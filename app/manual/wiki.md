@@ -5,10 +5,10 @@ wordmark returns to search. Enter a subject or keyword, or submit an empty
 search to return home. **Explore the catalogue** links directly to selected
 articles from the current reader edition and shows their subject types when
 available. The selection favors different types among the available candidates,
-with up to three entries including the separate project introduction. That
-introduction links to the article, technical record and history when the project
-is readable. If there are no article suggestions, you can still search or make
-a knowledge request.
+with up to three entries including the project when it is readable. The project
+appears in its own panel with links to the article, technical record and history.
+**Explore the catalogue** appears only when there are suggestions besides the
+project. Search and knowledge requests are available on every wiki home page.
 
 The profile icon opens **Member area**. Select **Knowledge requests**,
 **Contributions** or **Notifications**. The personal view checks your
@@ -20,6 +20,8 @@ session and asks you to sign in if necessary. The icon is always visible.
 - Open a result to read its article. A result pointing to a passage opens
   at that passage. The type, excerpt, and path help distinguish subjects
   that share a title. In French the chooser is labeled **Homonymie**.
+  Bookmarked chooser addresses continue to work for long or accented titles
+  while the chooser is available.
   A generated calendar year opens a timeline of documented dates.
 - Open **Technical record** to see available structured facts and source
   details for the same article. The location links lead back to the article
@@ -57,11 +59,13 @@ Run `python3 -B app/tests/v1-wiki.py` from the repository root with PHP and
 mbstring available. The test uses in-memory visitor projections and needs
 no running service.
 
-In the integrated reader, open both language homes with populated, sparse and
-empty catalogues. Tab to a suggested article and follow its link. Check both
-themes at narrow and wide widths. After withdrawing an example, reload and
-check that its link is gone. Check a shared title, a search passage, a technical
-record, and a subarticle that is included in more than one place. Change the
+In the integrated reader, open both language homes with populated, project-only
+and empty catalogues. Check the separation between the catalogue and project
+panel in both themes at narrow and wide widths. Tab to a suggested article and
+follow its link. With the project alone, check that its links, search and
+requests are available and the catalogue section is absent. After withdrawing
+an example, reload and check that its link is gone. Check a shared title, a search
+passage, a technical record, and a subarticle included in more than one place. Change the
 language while viewing a technical record with a query and a section fragment.
 Open Preferences with the keyboard on a narrow phone viewport and on a wide
 screen. Reload after selecting Light. Follow the requests link in the member menu and

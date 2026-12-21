@@ -1,0 +1,101 @@
+{
+  "article": {
+    "allowed": true,
+    "facts": [
+      {
+        "id": "measure",
+        "label": "Date de publication",
+        "reason": "",
+        "refs": [
+          "source-868ad0b161edee369207e450"
+        ],
+        "status": "documented",
+        "value": "novembre 1987"
+      }
+    ],
+    "id": "article-50b77b3927f8fbb03e027a6a",
+    "kind": "subject",
+    "lang": "fr",
+    "lead": "La RFC 1034 présente le DNS comme un espace de noms hiérarchique auquel sont associés des enregistrements de ressources. Elle décrit le rôle des serveurs de noms et des résolveurs, qui interrogent ces serveurs pour obtenir les données demandées par les applications.",
+    "leadRefs": [
+      "source-868ad0b161edee369207e450",
+      "source-8301612e7f9a75b58ff5793c"
+    ],
+    "policy": {
+      "attribution": "RFC 1034 — Concepts et organisation du système de noms de domaine",
+      "export": false,
+      "quote": false,
+      "read": true,
+      "reference": true,
+      "revoked": false
+    },
+    "published": true,
+    "relations": [],
+    "revision": 1,
+    "sections": [
+      {
+        "heading": "Zones et délégations",
+        "id": "sec-1",
+        "refs": [
+          "source-868ad0b161edee369207e450",
+          "source-8301612e7f9a75b58ff5793c"
+        ],
+        "text": "Les données faisant autorité sont regroupées en zones. Lorsqu’une partie de l’arborescence est déléguée, les enregistrements NS de la zone parente désignent les serveurs de la zone déléguée."
+      },
+      {
+        "heading": "Une recherche d’adresse",
+        "id": "sec-2",
+        "refs": [
+          "source-868ad0b161edee369207e450",
+          "source-8301612e7f9a75b58ff5793c"
+        ],
+        "text": "Dans un exemple de la RFC, une requête d’adresse pour BRL.MIL adressée à C.ISI.EDU reçoit un renvoi vers deux serveurs faisant autorité pour MIL. Ce scénario illustre la recherche par renvois successifs, dont les messages sont spécifiés dans le document compagnon, la RFC 1035."
+      }
+    ],
+    "slug": "article-50b77b3927f8fbb03e027a6a",
+    "sources": [
+      {
+        "edition": "Relevé documentaire du 21 décembre 2026",
+        "id": "source-868ad0b161edee369207e450",
+        "locator": "https://www.rfc-editor.org/rfc/rfc1034.txt — En-tête et § 1, § 2.4, § 4.2.1 et § 6.2.6",
+        "policy": {
+          "attribution": "RFC Editor, Domain Names — Concepts and Facilities · Relevé documentaire du 21 décembre 2026",
+          "export": false,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "RFC Editor, Domain Names — Concepts and Facilities · Relevé documentaire du 21 décembre 2026",
+        "url": ""
+      },
+      {
+        "edition": "Relevé documentaire du 21 décembre 2026",
+        "id": "source-8301612e7f9a75b58ff5793c",
+        "locator": "https://www.rfc-editor.org/rfc/rfc1035.txt — En-tête et § 1, § 3.3.12, § 3.5 et § 4.1",
+        "policy": {
+          "attribution": "RFC Editor, Domain Names — Implementation and Specification · Relevé documentaire du 21 décembre 2026",
+          "export": false,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "RFC Editor, Domain Names — Implementation and Specification · Relevé documentaire du 21 décembre 2026",
+        "url": ""
+      }
+    ],
+    "title": "RFC 1034 — Concepts et organisation du système de noms de domaine",
+    "type": "Norme Internet",
+    "variants": {}
+  },
+  "versions": [],
+  "history": [
+    {
+      "at": "2026-12-21T14:38:57+00:00",
+      "id": "article-50b77b3927f8fbb03e027a6a",
+      "op": "correct",
+      "revision": 1
+    }
+  ]
+}

@@ -18,6 +18,13 @@ def paths(ctx):
     return ctx.get("wiki_paths", "registry-" + digest(ctx.domain), optional=True)
 
 
+def local_ids(ctx):
+    # Include hidden records and failed projections. A local withdrawal must never
+    # fall back to the same article in the repository. This list stays internal.
+    rows = ctx.db.execute("SELECT id FROM records WHERE kind='article' AND domain=? ORDER BY id", (ctx.domain,))
+    return [key for key, in rows]
+
+
 def reserve(ctx, key):
     """Resolve the candidate in both languages before committing its public effect."""
     from v1_legacy import snapshot as overlays
@@ -27,7 +34,7 @@ def reserve(ctx, key):
         value = project(ctx,entry)
         if value:
             articles[entry["id"]] = value
-    changes = {"catalog":articles, "expect":key, "legacyOverlays":overlays(ctx),
+    changes = {"localArticleIds":local_ids(ctx), "catalog":articles, "expect":key, "legacyOverlays":overlays(ctx),
                "reservedPaths":registry["paths"] if registry else {}}
     try:
         reply = subprocess.run(["php",str(Path(__file__).with_name("catalogue.php")),"reserve"],
@@ -319,7 +326,7 @@ def snapshot(home):
                     events.append({"id": key, "revision": revision, "op": "correct",
                                    "at": datetime.fromtimestamp(version["updated"], timezone.utc).isoformat()})
         from v1_legacy import snapshot as overlays
-        return {"catalog": current, "catalogVersions": history, "history": events, "legacyOverlays": overlays(ctx),
+        return {"localArticleIds": local_ids(ctx), "catalog": current, "catalogVersions": history, "history": events, "legacyOverlays": overlays(ctx),
                 "reservedPaths":(paths(ctx) or {}).get("paths",{})}
     finally:
         db.close()

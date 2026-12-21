@@ -1,0 +1,101 @@
+{
+  "article": {
+    "allowed": true,
+    "facts": [
+      {
+        "id": "measure",
+        "label": "Longueur totale",
+        "reason": "",
+        "refs": [
+          "source-9af76cdcc29acdcf4ddfb3e4"
+        ],
+        "status": "documented",
+        "value": "2 737 m"
+      }
+    ],
+    "id": "article-324b4e44568defb64f8abce2",
+    "kind": "subject",
+    "lang": "fr",
+    "lead": "Le pont du Golden Gate est un pont suspendu de San Francisco, en Californie. Il est ouvert à la circulation depuis mai 1937.",
+    "leadRefs": [
+      "source-9af76cdcc29acdcf4ddfb3e4",
+      "source-71b20bf3af12322afe45b81c"
+    ],
+    "policy": {
+      "attribution": "Pont du Golden Gate",
+      "export": false,
+      "quote": false,
+      "read": true,
+      "reference": true,
+      "revoked": false
+    },
+    "published": true,
+    "relations": [],
+    "revision": 1,
+    "sections": [
+      {
+        "heading": "Construction",
+        "id": "sec-1",
+        "refs": [
+          "source-9af76cdcc29acdcf4ddfb3e4",
+          "source-71b20bf3af12322afe45b81c"
+        ],
+        "text": "Le chantier du pont a débuté en janvier 1933 et s’est achevé en avril 1937. Le pont a ouvert le mois suivant."
+      },
+      {
+        "heading": "Longueur et portée",
+        "id": "sec-2",
+        "refs": [
+          "source-9af76cdcc29acdcf4ddfb3e4",
+          "source-71b20bf3af12322afe45b81c"
+        ],
+        "text": "La longueur de 2 737 mètres se mesure entre les culées, accès compris. La travée principale, entre les deux tours, mesure 1 280 mètres. Cette portée décrit seulement la partie centrale de l’ouvrage."
+      }
+    ],
+    "slug": "article-324b4e44568defb64f8abce2",
+    "sources": [
+      {
+        "edition": "Relevé documentaire du 21 décembre 2026",
+        "id": "source-9af76cdcc29acdcf4ddfb3e4",
+        "locator": "https://www.goldengate.org/bridge/history-research/statistics-data/design-construction-stats/ — Length, Width, Height, Weight du pont",
+        "policy": {
+          "attribution": "Golden Gate Bridge, Highway and Transportation District · Design & Construction Stats · Relevé documentaire du 21 décembre 2026",
+          "export": false,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "Golden Gate Bridge, Highway and Transportation District · Design & Construction Stats · Relevé documentaire du 21 décembre 2026",
+        "url": ""
+      },
+      {
+        "edition": "Relevé documentaire du 21 décembre 2026",
+        "id": "source-71b20bf3af12322afe45b81c",
+        "locator": "https://www.nps.gov/places/000/how-long-is-the-golden-gate-bridge.htm — Transcription, ouverture et travée",
+        "policy": {
+          "attribution": "National Park Service · How Long is the Golden Gate Bridge? · Relevé documentaire du 21 décembre 2026",
+          "export": false,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "National Park Service · How Long is the Golden Gate Bridge? · Relevé documentaire du 21 décembre 2026",
+        "url": ""
+      }
+    ],
+    "title": "Pont du Golden Gate",
+    "type": "Pont",
+    "variants": {}
+  },
+  "versions": [],
+  "history": [
+    {
+      "at": "2026-12-21T13:05:33+00:00",
+      "id": "article-324b4e44568defb64f8abce2",
+      "op": "correct",
+      "revision": 1
+    }
+  ]
+}

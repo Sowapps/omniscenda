@@ -1,5 +1,9 @@
 # Reader and page evolution
 
+## Catalogue on the home page
+
+Under the [repository catalogue clarification](../../decisions/README.md), verify the [home page contract](../current/wiki.md#navigation) on FORGE. Compare the hosted inventory, home links and the search “montagnes de plus de 4 000 m” against the installed baseline. Check that cited editions are legible and listed once per comparison source. Explain any missing results or local restrictions.
+
 ## Typed search
 
 Extend the [current measurement comparisons](../current/wiki.md) beyond the nine supported subject groups. Model explicit property identifiers, equivalent units beyond metres and kilometres, translations, uncertainty, negative measurements, validity intervals and source precedence. Evaluate the intended audience, evidence quality and genuinely comparable subjects before adding an example group. A supported query does not guarantee catalogue coverage.

@@ -1,0 +1,101 @@
+{
+  "article": {
+    "allowed": true,
+    "facts": [
+      {
+        "id": "measure",
+        "label": "Longueur totale",
+        "reason": "",
+        "refs": [
+          "source-3d84b1e21030cb7aa8922f23"
+        ],
+        "status": "documented",
+        "value": "2 467 m"
+      }
+    ],
+    "id": "article-fa49e41efd8c6e00405985c6",
+    "kind": "subject",
+    "lang": "fr",
+    "lead": "Le pont du Forth franchit le Firth of Forth, en Écosse. Il porte la ligne ferroviaire qui relie Édimbourg à Aberdeen.",
+    "leadRefs": [
+      "source-3d84b1e21030cb7aa8922f23",
+      "source-92c0124c80267ff09492aa77"
+    ],
+    "policy": {
+      "attribution": "Pont du Forth",
+      "export": false,
+      "quote": false,
+      "read": true,
+      "reference": true,
+      "revoked": false
+    },
+    "published": true,
+    "relations": [],
+    "revision": 1,
+    "sections": [
+      {
+        "heading": "Ouverture",
+        "id": "sec-1",
+        "refs": [
+          "source-3d84b1e21030cb7aa8922f23",
+          "source-92c0124c80267ff09492aa77"
+        ],
+        "text": "Le pont a été inauguré le 4 mars 1890 par le prince de Galles, futur Édouard VII. Le chantier avait duré environ sept ans."
+      },
+      {
+        "heading": "Structure et longueur",
+        "id": "sec-2",
+        "refs": [
+          "source-3d84b1e21030cb7aa8922f23",
+          "source-92c0124c80267ff09492aa77"
+        ],
+        "text": "L’ouvrage ferroviaire est un pont à cantilever, aussi appelé pont en porte-à-faux. Les 2 467 m publiés par Transport Scotland correspondent à la longueur totale de l’ouvrage. Le pont routier du Forth est un ouvrage distinct à structure suspendue."
+      }
+    ],
+    "slug": "article-fa49e41efd8c6e00405985c6",
+    "sources": [
+      {
+        "edition": "Relevé documentaire du 21 décembre 2026",
+        "id": "source-3d84b1e21030cb7aa8922f23",
+        "locator": "https://www.theforthbridges.org/news-and-blogs-from-the-forth-bridges/forth-bridge-135th-anniversary/ — 26 février 2025, paragraphes d’ouverture sous « Find out more about the Forth Bridge 135th anniversary »",
+        "policy": {
+          "attribution": "Transport Scotland (The Forth Bridges) — The Forth Bridge 135th Anniversary · Relevé documentaire du 21 décembre 2026",
+          "export": false,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "Transport Scotland (The Forth Bridges) — The Forth Bridge 135th Anniversary · Relevé documentaire du 21 décembre 2026",
+        "url": ""
+      },
+      {
+        "edition": "Relevé documentaire du 21 décembre 2026",
+        "id": "source-92c0124c80267ff09492aa77",
+        "locator": "https://www.theforthbridges.org/about-the-forth-bridges/forth-road-bridge/ — Bandeau des trois franchissements et rubrique « Long Span Suspension Bridge »",
+        "policy": {
+          "attribution": "Transport Scotland (The Forth Bridges) — Forth Road Bridge · Relevé documentaire du 21 décembre 2026",
+          "export": false,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "Transport Scotland (The Forth Bridges) — Forth Road Bridge · Relevé documentaire du 21 décembre 2026",
+        "url": ""
+      }
+    ],
+    "title": "Pont du Forth",
+    "type": "Pont",
+    "variants": {}
+  },
+  "versions": [],
+  "history": [
+    {
+      "at": "2026-12-21T13:17:30+00:00",
+      "id": "article-fa49e41efd8c6e00405985c6",
+      "op": "correct",
+      "revision": 1
+    }
+  ]
+}

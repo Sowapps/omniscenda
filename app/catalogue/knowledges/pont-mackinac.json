@@ -1,0 +1,119 @@
+{
+  "article": {
+    "allowed": true,
+    "facts": [
+      {
+        "id": "measure",
+        "label": "Longueur totale",
+        "reason": "",
+        "refs": [
+          "source-21106027d1b74507ebba2439"
+        ],
+        "status": "documented",
+        "value": "8 038 m"
+      }
+    ],
+    "id": "article-7d735e475515938d5e43750b",
+    "kind": "subject",
+    "lang": "fr",
+    "lead": "Le pont Mackinac est un pont routier suspendu qui franchit le détroit du même nom, dans le nord du Michigan. Il relie Mackinaw City, au sud, à St. Ignace, au nord, et joint ainsi les deux péninsules de l’État.",
+    "leadRefs": [
+      "source-21106027d1b74507ebba2439",
+      "source-070142cab323e57eaa0879e1",
+      "source-6b8f04afccd2ec0626b49644"
+    ],
+    "policy": {
+      "attribution": "Pont Mackinac",
+      "export": false,
+      "quote": false,
+      "read": true,
+      "reference": true,
+      "revoked": false
+    },
+    "published": true,
+    "relations": [],
+    "revision": 1,
+    "sections": [
+      {
+        "heading": "Construction et ouverture",
+        "id": "sec-1",
+        "refs": [
+          "source-21106027d1b74507ebba2439",
+          "source-070142cab323e57eaa0879e1",
+          "source-6b8f04afccd2ec0626b49644"
+        ],
+        "text": "La Mackinac Bridge Authority a choisi D. B. Steinman comme ingénieur en janvier 1953. Les travaux ont commencé le 7 mai 1954 et le pont a été ouvert à la circulation le 1er novembre 1957."
+      },
+      {
+        "heading": "Longueur totale et partie suspendue",
+        "id": "sec-2",
+        "refs": [
+          "source-21106027d1b74507ebba2439",
+          "source-070142cab323e57eaa0879e1",
+          "source-6b8f04afccd2ec0626b49644"
+        ],
+        "text": "L’ouvrage mesure 8 038 m d’un bout à l’autre. La partie du tablier portée par les câbles s’étend sur environ 2 256 m et comprend la travée principale, qui mesure environ 1 158 m entre les deux pylônes."
+      }
+    ],
+    "slug": "article-7d735e475515938d5e43750b",
+    "sources": [
+      {
+        "edition": "Relevé documentaire du 21 décembre 2026",
+        "id": "source-21106027d1b74507ebba2439",
+        "locator": "https://www.mackinacbridge.org/facts-figures/ — Tableaux « Lengths » et « Important Dates »",
+        "policy": {
+          "attribution": "Mackinac Bridge Authority, « Facts & Figures » · Relevé documentaire du 21 décembre 2026",
+          "export": false,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "Mackinac Bridge Authority, « Facts & Figures » · Relevé documentaire du 21 décembre 2026",
+        "url": ""
+      },
+      {
+        "edition": "Relevé documentaire du 21 décembre 2026",
+        "id": "source-070142cab323e57eaa0879e1",
+        "locator": "https://www.mackinacbridge.org/fares-traffic/frequently-asked-questions/ — Rubrique « Facts », réponses sur l’emplacement et sur les critères de longueur des ponts suspendus",
+        "policy": {
+          "attribution": "Mackinac Bridge Authority, « Frequently Asked Questions » · Relevé documentaire du 21 décembre 2026",
+          "export": false,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "Mackinac Bridge Authority, « Frequently Asked Questions » · Relevé documentaire du 21 décembre 2026",
+        "url": ""
+      },
+      {
+        "edition": "Relevé documentaire du 21 décembre 2026",
+        "id": "source-6b8f04afccd2ec0626b49644",
+        "locator": "https://www.mackinacbridge.org/wp-content/uploads/2016/10/Fact_Sheet.pdf#page=1 — Page 1, rubriques « Facts and Figures » et « Length (in feet) »",
+        "policy": {
+          "attribution": "Mackinac Bridge Authority, « Mackinac Bridge — Linking Michigan’s Peninsulas » · Relevé documentaire du 21 décembre 2026",
+          "export": false,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "Mackinac Bridge Authority, « Mackinac Bridge — Linking Michigan’s Peninsulas » · Relevé documentaire du 21 décembre 2026",
+        "url": ""
+      }
+    ],
+    "title": "Pont Mackinac",
+    "type": "Pont",
+    "variants": {}
+  },
+  "versions": [],
+  "history": [
+    {
+      "at": "2026-12-21T13:11:28+00:00",
+      "id": "article-7d735e475515938d5e43750b",
+      "op": "correct",
+      "revision": 1
+    }
+  ]
+}

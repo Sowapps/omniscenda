@@ -1,0 +1,83 @@
+{
+  "article": {
+    "allowed": true,
+    "facts": [
+      {
+        "id": "measure",
+        "label": "Profondeur maximale",
+        "reason": "",
+        "refs": [
+          "source-eb740782ed30cab09c2beecd"
+        ],
+        "status": "documented",
+        "value": "501 m"
+      }
+    ],
+    "id": "article-00e8452b19f42e4a210ca7cb",
+    "kind": "subject",
+    "lang": "fr",
+    "lead": "Le lac Tahoe est un lac de montagne de la Sierra Nevada. Ses eaux claires atteignent environ 501 m au point le plus profond.",
+    "leadRefs": [
+      "source-eb740782ed30cab09c2beecd"
+    ],
+    "policy": {
+      "attribution": "Lac Tahoe",
+      "export": false,
+      "quote": false,
+      "read": true,
+      "reference": true,
+      "revoked": false
+    },
+    "published": true,
+    "relations": [],
+    "revision": 1,
+    "sections": [
+      {
+        "heading": "Profondeur et apports du bassin",
+        "id": "sec-1",
+        "refs": [
+          "source-eb740782ed30cab09c2beecd"
+        ],
+        "text": "La profondeur moyenne est d’environ 305 m. Depuis la fin des années 1980, l’US Geological Survey collecte des données sur les débits, les sédiments et la qualité de l’eau dans sept des principaux bassins qui alimentent le lac."
+      },
+      {
+        "heading": "Suivi hydrologique",
+        "id": "sec-2",
+        "refs": [
+          "source-eb740782ed30cab09c2beecd"
+        ],
+        "text": "Le Lake Tahoe Hydro Mapper réunit ces observations dans une carte interactive du bassin. Il permet de consulter des données en temps réel sur les débits, la turbidité et les apports de sédiments, ainsi que des données sur l’enneigement provenant du réseau de télémesure SNOTEL."
+      }
+    ],
+    "slug": "article-00e8452b19f42e4a210ca7cb",
+    "sources": [
+      {
+        "edition": "Relevé documentaire du 21 décembre 2026",
+        "id": "source-eb740782ed30cab09c2beecd",
+        "locator": "https://www.usgs.gov/media/images/lake-tahoe-hydro-mapper — Rubrique « Detailed Description », quatre paragraphes, notice datée d’avril 2022 environ",
+        "policy": {
+          "attribution": "U.S. Geological Survey, Nevada Water Science Center, Lake Tahoe Hydro Mapper · Relevé documentaire du 21 décembre 2026",
+          "export": false,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "U.S. Geological Survey, Nevada Water Science Center, Lake Tahoe Hydro Mapper · Relevé documentaire du 21 décembre 2026",
+        "url": ""
+      }
+    ],
+    "title": "Lac Tahoe",
+    "type": "Lac",
+    "variants": {}
+  },
+  "versions": [],
+  "history": [
+    {
+      "at": "2026-12-21T13:13:54+00:00",
+      "id": "article-00e8452b19f42e4a210ca7cb",
+      "op": "correct",
+      "revision": 1
+    }
+  ]
+}

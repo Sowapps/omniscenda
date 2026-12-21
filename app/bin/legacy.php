@@ -54,6 +54,7 @@ try {
         throw new RuntimeException('Invalid legacy snapshot.');
     }
     $state = json_decode($payload, true, 512, JSON_THROW_ON_ERROR);
+    $state = App\PrivateV1\BundledKnowledge::includeIn($state, []);
     $origin = ArticleOverlay::origin($state, $id);
     echo json_encode($origin === null ? ['status'=>404] : ['status'=>200, 'origin'=>$origin], JSON_THROW_ON_ERROR);
 } catch (Throwable) {

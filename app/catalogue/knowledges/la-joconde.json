@@ -1,0 +1,83 @@
+{
+  "article": {
+    "allowed": true,
+    "facts": [
+      {
+        "id": "measure",
+        "label": "Numéro d’inventaire",
+        "reason": "",
+        "refs": [
+          "source-1e0d7870305e5e97d45112ea"
+        ],
+        "status": "documented",
+        "value": "INV 779"
+      }
+    ],
+    "id": "article-708afd9e8a39ed945385872c",
+    "kind": "subject",
+    "lang": "fr",
+    "lead": "La Joconde est un portrait de Lisa Gherardini, épouse de Francesco del Giocondo, peint par Léonard de Vinci à l’huile sur un panneau de peuplier. Commencée vers 1503, l’œuvre est restée en travail jusqu’à la mort du peintre en 1519.",
+    "leadRefs": [
+      "source-1e0d7870305e5e97d45112ea"
+    ],
+    "policy": {
+      "attribution": "La Joconde",
+      "export": false,
+      "quote": false,
+      "read": true,
+      "reference": true,
+      "revoked": false
+    },
+    "published": true,
+    "relations": [],
+    "revision": 1,
+    "sections": [
+      {
+        "heading": "Un portrait ouvert sur le paysage",
+        "id": "sec-1",
+        "refs": [
+          "source-1e0d7870305e5e97d45112ea"
+        ],
+        "text": "Lisa est assise de trois quarts, les mains réunies sur l’accoudoir de son siège. Derrière la balustrade, un chemin sinueux à gauche et un pont à droite ponctuent le paysage montagneux."
+      },
+      {
+        "heading": "De l’atelier à la collection royale",
+        "id": "sec-2",
+        "refs": [
+          "source-1e0d7870305e5e97d45112ea"
+        ],
+        "text": "Léonard emporte le portrait en France en 1516. Le Louvre situe probablement son acquisition par François Ier en 1518 et expose aujourd’hui le panneau au département des Peintures."
+      }
+    ],
+    "slug": "article-708afd9e8a39ed945385872c",
+    "sources": [
+      {
+        "edition": "Relevé documentaire du 21 décembre 2026",
+        "id": "source-1e0d7870305e5e97d45112ea",
+        "locator": "https://collections.louvre.fr/ark:/53355/cl010062370 — Numéro d’inventaire, Artiste / Auteur, Matière et technique, Date de création et Historique de l’œuvre, paragraphes sur la provenance, l’acquisition et la composition",
+        "policy": {
+          "attribution": "Musée du Louvre, « Portrait de Lisa Gherardini, épouse de Francesco del Giocondo, dit La Joconde ou Monna Lisa » · Relevé documentaire du 21 décembre 2026",
+          "export": false,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "Musée du Louvre, « Portrait de Lisa Gherardini, épouse de Francesco del Giocondo, dit La Joconde ou Monna Lisa » · Relevé documentaire du 21 décembre 2026",
+        "url": ""
+      }
+    ],
+    "title": "La Joconde",
+    "type": "Culture et arts",
+    "variants": {}
+  },
+  "versions": [],
+  "history": [
+    {
+      "at": "2026-12-21T14:08:53+00:00",
+      "id": "article-708afd9e8a39ed945385872c",
+      "op": "correct",
+      "revision": 1
+    }
+  ]
+}

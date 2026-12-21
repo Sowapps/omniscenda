@@ -1,0 +1,83 @@
+{
+  "article": {
+    "allowed": true,
+    "facts": [
+      {
+        "id": "measure",
+        "label": "Numéro d’inventaire",
+        "reason": "",
+        "refs": [
+          "source-a6c64a04f719cad63d681369"
+        ],
+        "status": "documented",
+        "value": "INV 777"
+      }
+    ],
+    "id": "article-3eb9c87cff8134fa43c43cb6",
+    "kind": "subject",
+    "lang": "fr",
+    "lead": "La Vierge aux rochers du Louvre est une peinture à l’huile de Léonard de Vinci, datée d’environ 1483 à 1494. Peinte sur bois à l’origine, elle a été transposée sur toile.",
+    "leadRefs": [
+      "source-a6c64a04f719cad63d681369"
+    ],
+    "policy": {
+      "attribution": "La Vierge aux rochers",
+      "export": false,
+      "quote": false,
+      "read": true,
+      "reference": true,
+      "revoked": false
+    },
+    "published": true,
+    "relations": [],
+    "revision": 1,
+    "sections": [
+      {
+        "heading": "Les figures dans la grotte",
+        "id": "sec-1",
+        "refs": [
+          "source-a6c64a04f719cad63d681369"
+        ],
+        "text": "Marie, l’Enfant Jésus, le jeune saint Jean Baptiste et l’ange forment un groupe pyramidal dans une grotte ouverte sur un paysage montagneux. Jésus, soutenu par l’ange, bénit saint Jean, que l’ange désigne du doigt."
+      },
+      {
+        "heading": "De Fontainebleau au Louvre",
+        "id": "sec-2",
+        "refs": [
+          "source-a6c64a04f719cad63d681369"
+        ],
+        "text": "La première mention connue de cette version se trouve à Fontainebleau en 1625. Issue des collections royales, elle est entrée au Louvre en 1793 et figure aujourd’hui dans la Grande Galerie."
+      }
+    ],
+    "slug": "article-3eb9c87cff8134fa43c43cb6",
+    "sources": [
+      {
+        "edition": "Relevé documentaire du 21 décembre 2026",
+        "id": "source-a6c64a04f719cad63d681369",
+        "locator": "https://collections.louvre.fr/ark:/53355/cl010062373 — Numéro d’inventaire, Artiste / Auteur, Matière et technique, Date de création, Données historiques (Provenance, Commentaire, Mode et Date d’acquisition), Emplacement actuel",
+        "policy": {
+          "attribution": "Musée du Louvre, La Vierge, l’Enfant Jésus, saint Jean Baptiste et un ange, dit La Vierge aux rochers · Relevé documentaire du 21 décembre 2026",
+          "export": false,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "Musée du Louvre, La Vierge, l’Enfant Jésus, saint Jean Baptiste et un ange, dit La Vierge aux rochers · Relevé documentaire du 21 décembre 2026",
+        "url": ""
+      }
+    ],
+    "title": "La Vierge aux rochers",
+    "type": "Culture et arts",
+    "variants": {}
+  },
+  "versions": [],
+  "history": [
+    {
+      "at": "2026-12-21T14:33:27+00:00",
+      "id": "article-3eb9c87cff8134fa43c43cb6",
+      "op": "correct",
+      "revision": 1
+    }
+  ]
+}

@@ -1,0 +1,101 @@
+{
+  "article": {
+    "allowed": true,
+    "facts": [
+      {
+        "id": "measure",
+        "label": "Date de publication",
+        "reason": "",
+        "refs": [
+          "source-6260f41c8d688cb6c895e567"
+        ],
+        "status": "documented",
+        "value": "janvier 2005"
+      }
+    ],
+    "id": "article-cc3659ab8a79db48c24e74a7",
+    "kind": "subject",
+    "lang": "fr",
+    "lead": "La RFC 3986 définit une grammaire commune aux identifiants de ressources uniformes, appelés URI. Elle décrit aussi comment déterminer l’URI cible d’une référence relative à partir d’un URI de base.",
+    "leadRefs": [
+      "source-6260f41c8d688cb6c895e567",
+      "source-e642afab73faa6bd3f623a2c"
+    ],
+    "policy": {
+      "attribution": "RFC 3986 Syntaxe générique et résolution des URI",
+      "export": false,
+      "quote": false,
+      "read": true,
+      "reference": true,
+      "revoked": false
+    },
+    "published": true,
+    "relations": [],
+    "revision": 1,
+    "sections": [
+      {
+        "heading": "Portée de la grammaire",
+        "id": "sec-1",
+        "refs": [
+          "source-6260f41c8d688cb6c895e567",
+          "source-e642afab73faa6bd3f623a2c"
+        ],
+        "text": "La syntaxe commune distingue le schéma, l’autorité, le chemin, la requête et le fragment. Cette édition remplace les RFC 1808, 2396 et 2732 et met à jour la RFC 1738 pour la syntaxe générique. Les règles propres à chaque schéma relèvent de sa spécification."
+      },
+      {
+        "heading": "Résolution d’un lien relatif",
+        "id": "sec-2",
+        "refs": [
+          "source-6260f41c8d688cb6c895e567",
+          "source-e642afab73faa6bd3f623a2c"
+        ],
+        "text": "Dans l’exemple de la RFC, la référence ../g appliquée à la base http://a/b/c/d;p?q donne http://a/b/g. Le segment .. fait remonter d’un niveau dans le chemin de base après retrait de son dernier segment."
+      }
+    ],
+    "slug": "article-cc3659ab8a79db48c24e74a7",
+    "sources": [
+      {
+        "edition": "Relevé documentaire du 21 décembre 2026",
+        "id": "source-6260f41c8d688cb6c895e567",
+        "locator": "https://www.rfc-editor.org/rfc/rfc3986.txt — En-tête, résumé et §§ 1, 3 et 5",
+        "policy": {
+          "attribution": "RFC Editor (IETF) — Uniform Resource Identifier (URI): Generic Syntax · Relevé documentaire du 21 décembre 2026",
+          "export": false,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "RFC Editor (IETF) — Uniform Resource Identifier (URI): Generic Syntax · Relevé documentaire du 21 décembre 2026",
+        "url": ""
+      },
+      {
+        "edition": "Relevé documentaire du 21 décembre 2026",
+        "id": "source-e642afab73faa6bd3f623a2c",
+        "locator": "https://www.rfc-editor.org/rfc/rfc3986.txt — §§ 5.2.3–5.2.4 et 5.4.1, exemple ../g",
+        "policy": {
+          "attribution": "RFC Editor (IETF) — Uniform Resource Identifier (URI): Generic Syntax · Relevé documentaire du 21 décembre 2026",
+          "export": false,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "RFC Editor (IETF) — Uniform Resource Identifier (URI): Generic Syntax · Relevé documentaire du 21 décembre 2026",
+        "url": ""
+      }
+    ],
+    "title": "RFC 3986 Syntaxe générique et résolution des URI",
+    "type": "Spécification Internet",
+    "variants": {}
+  },
+  "versions": [],
+  "history": [
+    {
+      "at": "2026-12-21T14:33:03+00:00",
+      "id": "article-cc3659ab8a79db48c24e74a7",
+      "op": "correct",
+      "revision": 1
+    }
+  ]
+}

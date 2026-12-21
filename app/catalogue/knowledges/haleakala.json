@@ -1,0 +1,101 @@
+{
+  "article": {
+    "allowed": true,
+    "facts": [
+      {
+        "id": "measure",
+        "label": "Altitude",
+        "reason": "",
+        "refs": [
+          "source-b94c11a618901b36f94ffdb6"
+        ],
+        "status": "documented",
+        "value": "3 055 m"
+      }
+    ],
+    "id": "article-10754f7e53ff190f792e61bb",
+    "kind": "subject",
+    "lang": "fr",
+    "lead": "Le Haleakalā est un volcan bouclier de l’île de Maui, à Hawaï. Son point culminant, Puʻuʻulaʻula, se trouve dans le parc national de Haleakalā à 3 055 m d’altitude.",
+    "leadRefs": [
+      "source-b94c11a618901b36f94ffdb6",
+      "source-2163096945452b6073ae3068"
+    ],
+    "policy": {
+      "attribution": "Haleakalā",
+      "export": false,
+      "quote": false,
+      "read": true,
+      "reference": true,
+      "revoked": false
+    },
+    "published": true,
+    "relations": [],
+    "revision": 1,
+    "sections": [
+      {
+        "heading": "Un édifice de point chaud",
+        "id": "sec-1",
+        "refs": [
+          "source-b94c11a618901b36f94ffdb6",
+          "source-2163096945452b6073ae3068"
+        ],
+        "text": "Le volcan appartient à une chaîne née du déplacement d’une plaque tectonique au-dessus d’un point chaud du manteau. Les roches visibles sur ses flancs et dans le parc témoignent de plusieurs phases d’activité. Dans la vallée de Kīpahulu, des roches volcaniques de la phase Hāna recouvrent des dépôts plus anciens de la phase Kula."
+      },
+      {
+        "heading": "Du sommet à la côte",
+        "id": "sec-2",
+        "refs": [
+          "source-b94c11a618901b36f94ffdb6",
+          "source-2163096945452b6073ae3068"
+        ],
+        "text": "Les flancs en pente douce et les terrasses de basalte contrastent avec le relief accidenté de la dépression sommitale. Par endroits, le rebord de cette dépression domine son fond de plus de 760 m. À l’est du rebord, la vallée boisée de Kīpahulu descend vers le littoral."
+      }
+    ],
+    "slug": "article-10754f7e53ff190f792e61bb",
+    "sources": [
+      {
+        "edition": "Relevé documentaire du 21 décembre 2026",
+        "id": "source-b94c11a618901b36f94ffdb6",
+        "locator": "https://www.nps.gov/places/puuulaula.htm — Localisation et premier paragraphe après « Amenities »",
+        "policy": {
+          "attribution": "National Park Service, Puʻuʻulaʻula · Relevé documentaire du 21 décembre 2026",
+          "export": false,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "National Park Service, Puʻuʻulaʻula · Relevé documentaire du 21 décembre 2026",
+        "url": ""
+      },
+      {
+        "edition": "Relevé documentaire du 21 décembre 2026",
+        "id": "source-2163096945452b6073ae3068",
+        "locator": "https://home.nps.gov/articles/nps-geodiversity-atlas-haleakala-national-park.htm — Rubriques « Introduction », « Geologic Setting » et « Volcanic Resources »",
+        "policy": {
+          "attribution": "National Park Service, NPS Geodiversity Atlas—Haleakalā National Park, Hawai'i · Relevé documentaire du 21 décembre 2026",
+          "export": false,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "National Park Service, NPS Geodiversity Atlas—Haleakalā National Park, Hawai'i · Relevé documentaire du 21 décembre 2026",
+        "url": ""
+      }
+    ],
+    "title": "Haleakalā",
+    "type": "Montagne",
+    "variants": {}
+  },
+  "versions": [],
+  "history": [
+    {
+      "at": "2026-12-21T13:12:22+00:00",
+      "id": "article-10754f7e53ff190f792e61bb",
+      "op": "correct",
+      "revision": 1
+    }
+  ]
+}
