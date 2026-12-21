@@ -12,12 +12,19 @@ umask(0077);
 require dirname(__DIR__) . '/vendor/autoload.php';
 
 /** Return only public page data, with root-to-match paths through visible inclusions. */
-function searchPages(array $pages, array $input): array
+function searchPages(array $view, array $input): array
 {
+    $pages = $view['pages'];
     $lang = substr($input['lang'], 0, 2);
     $id = $input['id'] ?? null;
     if ($id === null) {
-        $hits = PageSearch::find($pages, $input['q'], $lang);
+        try {
+            $result = PageSearch::lookup($pages, $input['q'], $lang);
+        } catch (InvalidArgumentException $error) {
+            throw new DomainException($error->getMessage(), 400);
+        }
+        $hits = $result['hits'];
+        unset($result['hits']);
     } elseif (isset($pages[$id])) {
         $hits = [['id'=>$id, 'title'=>$pages[$id]['title'], 'anchor'=>'', 'context'=>'']];
     } else {
@@ -32,33 +39,11 @@ function searchPages(array $pages, array $input): array
         $hit['revision'] = $page['revision'];
         $hit['lang'] = $page['lang'];
         $hit['parents'] = $page['parents'];
-        [$hit['paths'], $hit['pathsIncomplete']] = entryPaths($pages, $hit['id']);
+        PageSearch::addMeasureSources($hit, $view, $input['lang']);
+        [$hit['paths'], $hit['pathsIncomplete']] = PageSearch::entryPaths($pages, $hit['id']);
     }
     unset($hit);
-    return compact('hits', 'total');
-}
-
-function entryPaths(array $pages, string $id): array
-{
-    $pending = [[$id, []]];
-    $paths = [];
-    $incomplete = false;
-    while ($pending !== [] && count($paths) < 16) {
-        [$current, $path] = array_shift($pending);
-        $parents = $pages[$current]['parents'];
-        foreach ($parents as $parent) {
-            if ($parent['id'] === $id || in_array($parent['id'], array_column($path, 'id'), true)
-                || count($path) >= 8 || count($pending) >= 64) {
-                $incomplete = true;
-                continue;
-            }
-            $pending[] = [$parent['id'], [$parent + ['url'=>$pages[$parent['id']]['url']], ...$path]];
-        }
-        if ($parents === []) {
-            $paths[] = [...$path, ['id'=>$id, 'title'=>$pages[$id]['title'], 'url'=>$pages[$id]['url']]];
-        }
-    }
-    return [$paths, $incomplete || $pending !== []];
+    return compact('hits', 'total') + ($result ?? []);
 }
 
 /** Keep the stored edge direction. The standard technical view already adds inverse edges. */
@@ -224,7 +209,7 @@ try {
         'search', 'catalogue' => (static function () use ($home, $lang, $request, $operation): array {
             $view = PageHttp::library($home, $lang, false);
             return ['edition'=>$view['edition']] + ($operation === 'search'
-                ? searchPages($view['pages'], $request)
+                ? searchPages($view, $request)
                 : ['articles'=>array_values(array_map(
                     static fn(array $page): array => $page['technical'] + ['url'=>$page['url']],
                     array_filter($view['pages'], static fn(array $page): bool => isset($page['technical']))))]);

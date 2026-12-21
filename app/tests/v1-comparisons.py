@@ -1,0 +1,347 @@
+"""Offline acceptance cases for Private V1 measurement comparisons.
+
+Run with python3 -B app/tests/v1-comparisons.py after integrating MeasureQuery
+and PageSearch and installing the application's Composer dependencies.
+"""
+
+import json
+from pathlib import Path
+import subprocess
+
+
+APP = Path(__file__).resolve().parents[1]
+SOURCE = {"id": "s1", "title": "Synthetic measurement note"}
+INVALID_UNIT = "InvalidArgumentException"
+
+PHP = r"""
+declare(strict_types=1);
+
+use App\PrivateV1\MeasureQuery;
+use App\PrivateV1\MeasureGuide;
+use App\PrivateV1\PageSearch;
+
+require getcwd() . '/vendor/autoload.php';
+
+$request = json_decode(stream_get_contents(STDIN), true, 512, JSON_THROW_ON_ERROR);
+$results = [];
+foreach (['fr', 'en'] as $lang) {
+    $examples = array_merge(...array_values(MeasureGuide::examples($lang)));
+    if (count(array_unique($examples)) !== 32) {
+        throw new LogicException('Expected 32 distinct examples per language.');
+    }
+    foreach ($examples as $q) {
+        $result = PageSearch::lookup($request['pages'][$lang], $q, $lang);
+        if (!isset($result['comparison'])) {
+            throw new LogicException("Plain text instead of a filter for $q");
+        }
+        foreach ($result['choices'] ?? [] as $choice) {
+            $filter = MeasureQuery::parse($choice['query'], $lang);
+            if ($filter['property'] !== $choice['property']) {
+                throw new LogicException("Invalid clarification for $q");
+            }
+        }
+    }
+}
+try {
+    MeasureQuery::parse('bridge length > 2 mi', 'en');
+    throw new LogicException('Unsupported unit accepted.');
+} catch (InvalidArgumentException $e) {
+    if (!str_contains($e->getMessage(), 'bridge length > 100 m')) {
+        throw new LogicException('Correction example missing.');
+    }
+}
+foreach (['fr', 'en'] as $lang) {
+    $digits = str_repeat('1', 450);
+    $answer = PageSearch::lookup([], "bridge > $digits m", $lang);
+    foreach ($answer['choices'] as $choice) {
+        if (mb_strlen($choice['query']) > 512 || MeasureQuery::parse($choice['query'], $lang)['metres'] !== $digits) {
+            throw new LogicException('Clarification must be runnable and lossless.');
+        }
+    }
+}
+foreach ($request['numeric'] as $id => $expected) {
+    $one = [$id => $request['numericPages'][$id]];
+    $hit = PageSearch::lookup($one, 'tower height > 0.000009 m', 'en')['hits'][0] ?? null;
+    if (($hit['measurement']['metres'] ?? null) !== $expected || !str_contains($hit['context'], $expected)
+        || PageSearch::find($one, "tower height > $expected m", 'en') !== []) {
+        throw new LogicException("Unexpected numeric conversion for $id");
+    }
+}
+foreach ($request['cases'] as $case) {
+    $query = $case['query'];
+    $lang = $case['lang'];
+    $result = [];
+    try {
+        $result['parse'] = MeasureQuery::parse($query, $lang);
+    } catch (InvalidArgumentException) {
+        $result['parse'] = 'InvalidArgumentException';
+    }
+    if ($case['search']) {
+        $result['hits'] = PageSearch::find($request['pages'][$lang], $query, $lang);
+    }
+    $results[] = $result;
+}
+echo json_encode($results, JSON_THROW_ON_ERROR);
+"""
+
+
+def fact(title, value, *, status="documented", refs=("s1",)):
+    return {"title": title, "value": value, "status": status, "refs": list(refs)}
+
+
+def page(identifier, kind, lang, *facts, title=None):
+    return {
+        "id": identifier,
+        "subject_id": identifier,
+        "title": title or identifier.replace("-", " "),
+        "technical": {"type": kind},
+        "sources": [SOURCE],
+        "body": [{"kind": "facts", "key": "facts",
+                  "items": [dict(row, lang=row.get("lang", lang)) for row in facts]}],
+    }
+
+
+def fixtures(lang):
+    fr = lang == "fr"
+    height = "Hauteur totale" if fr else "Total height"
+    length = "Longueur totale" if fr else "Total length"
+    altitude = "Altitude" if fr else "Elevation"
+    depth = "Profondeur maximale" if fr else "Maximum depth"
+    dated = f"{height} {'depuis' if fr else 'since'}"
+    current = f"{dated} 2020"
+    original = "Hauteur d’origine" if fr else "Original height"
+    bridge = "Pont" if fr else "Bridge"
+    building = "Bâtiment" if fr else "Building"
+    tower = "Tour" if fr else "Tower"
+    monument = "Monument historique" if fr else "Historic monument"
+    comparison = fact(current, "301 m")
+    pages = [
+        page("monument-low", "Monument", lang, fact(current, "299 m")),
+        page("monument-edge", monument, lang, fact(current, "0,3000 km" if fr else "0.3000 km")),
+        page("monument-high", "Monument", lang, fact(f"{dated} 2020-06-15", "0.301 km"),
+             fact(f"{original} {'en' if fr else 'in'} 2015", "350 m")),
+        page("monument-original", "Monument", lang,
+             dict(fact("Original height in 2010", "0.32 km"), lang="en")),
+        page("monument-future", "Monument", lang, fact(f"{dated} 9999-12-31", "950 m")),
+        page("monument-undated", "Monument", lang, fact(height, "915 m")),
+        page("monument-unknown", "Monument", lang, fact(current, None, status="unknown")),
+        page("monument-disputed", "Monument", lang, fact(current, "301 m", status="disputed")),
+        page("monument-competing", "Monument", lang, comparison,
+             fact(current, "290 m", status="disputed")),
+        page("monument-range", "Monument", lang, comparison, fact(current, "290–310 m", status="disputed")),
+        page("monument-conflicting", "Monument", lang, comparison, fact(current, "310 m")),
+        page("monument-no-reference", "Monument", lang, fact(current, "950 m", refs=())),
+        page("monument-missing-source", "Monument", lang, fact(current, "950 m", refs=("s2",))),
+        page("monument-linked-fact", "Monument", lang,
+             dict(fact(current, "950 m"), target="monument-high")),
+        page("monument-feet", "Monument", lang, fact(current, "950 ft")),
+        page("monument-width", "Monument", lang,
+             fact("Largeur totale depuis 2020" if fr else "Total width since 2020", "950 m")),
+        page("building", building, lang, fact(height, "310 m")),
+        page("building-exact-decimal", building, lang, fact(height, "310.000000000000000001 m")),
+        page("building-without-height", building, lang, fact(length, "450 m")),
+        page("tower", tower, lang, fact(height, "0.301 km"), fact(original, "329 m")),
+        page("tower-museum", "Musée de la tour" if fr else "Tower museum", lang, fact(height, "310 m")),
+        page("mountain", "Montagne" if fr else "Mountain", lang, fact(altitude, "1.25 km")),
+        page("mountain-wrong-dimension", "Montagne" if fr else "Mountain", lang, fact(length, "2 km")),
+        page("river", "Rivière" if fr else "River", lang, fact(length, "2.5 km")),
+        page("river-wrong-dimension", "Rivière" if fr else "River", lang, fact(depth, "4 km")),
+        page("bridge-long", bridge, lang, fact(length, "2 km"), fact(height, "50 m")),
+        page("bridge-tall", bridge, lang, fact(length, "80 m"), fact(height, "0.2 km")),
+        page("bridge-model", "Maquette de pont" if fr else "Bridge model", lang,
+             fact(length, "3 km"), fact(height, "1 km")),
+        page("tunnel", "Tunnel", lang, fact(length, "0.75 km")),
+        page("lake", "Lac" if fr else "Lake", lang, fact(depth, "75 m")),
+        page("lake-average", "Lac" if fr else "Lake", lang,
+             fact("Profondeur moyenne" if fr else "Average depth", "80 m")),
+        page("lake-length", "Lac" if fr else "Lake", lang, fact(length, "2 km")),
+        page("ordinary", "Carnet" if fr else "Notebook", lang,
+             title="Carnet azur" if fr else "Azure notebook"),
+    ]
+    catalogue = {item["id"]: item for item in pages}
+    high = catalogue["monument-high"]
+    high["body"] = [{"kind": "section", "key": "dimensions", "children": high["body"]}]
+    containing = page("containing-monument", "Monument", lang)
+    containing["body"] = [{
+        "kind": "include_page", "key": "included-monument", "target": high["id"],
+        "children": [dict(high["body"][0], key="included-monument~dimensions",
+                          children=[dict(high["body"][0]["children"][0], key="included-monument~facts")])],
+    }]
+    catalogue[containing["id"]] = containing
+    catalogue["ordinary"]["body"].append({
+        "kind": "paragraph", "key": "notes", "lang": lang,
+        "text": "Croquis indigo" if fr else "Indigo sketch",
+    })
+    return catalogue
+
+
+def comparison_cases():
+    cases = []
+
+    def add(lang, query, parsed, hits=None):
+        cases.append({
+            "lang": lang, "query": query, "parse": parsed,
+            "search": hits is not None, "hits": hits,
+        })
+
+    def measure(lang, query, category, prop, op, metres, hits=None, *, scope="current", date=None):
+        add(lang, query, {
+            "category": category, "property": prop, "operator": op,
+            "metres": metres, "scope": scope, "asOf": date,
+            **({"subtype": "riviere"} if query.startswith("rivière ") else {}),
+        }, hits)
+
+    high = {"monument-high": "301"}
+    edge = {"monument-edge": "300"}
+    low = {"monument-low": "299"}
+    for lang, rows in (
+        ("en", [
+            ("monument > 300 m", ">", "300", high),
+            ("monuments height >= 0.3000 km", ">=", "300", edge | high),
+            ("monument current height < 300 metres", "<", "300", low),
+            ("monument height current <= 300 meters", "<=", "300", low | edge),
+            ("monument > 301 m", ">", "301", {}),
+            ("monument ≥ 301.000000000000000001 m", ">=", "301.000000000000000001", {}),
+            ("monument >= 0.300999999999999999999 km", ">=", "300.999999999999999999", high),
+        ]),
+        ("fr", [
+            ("monument > 300 m", ">", "300", high),
+            ("monuments hauteur actuelle ≥ 0,3 kilomètre", ">=", "300", edge | high),
+            ("monument actuel hauteur < 300 mètres", "<", "300", low),
+            ("MONUMENT HAUTEUR ≤ 0300,000 m", "<=", "300", low | edge),
+            ("monument < 299 m", "<", "299", {}),
+            ("monument hauteur >= 301,000 m", ">=", "301", high),
+        ]),
+    ):
+        for query, op, metres, hits in rows:
+            measure(lang, query, "monument", "height", op, metres, hits)
+
+    for lang, original_query, original_below, dated_query in (
+        ("en", "monument original > 0.3 km", "monument height original <= 320 m",
+         "monument height > 300 m"),
+        ("fr", "monument hauteur d’origine > 0,3 km", "monument à l’origine hauteur ≤ 320 m",
+         "monument hauteur > 300 m"),
+    ):
+        measure(lang, original_query, "monument", "height", ">", "300",
+                {"monument-high": "350", "monument-original": "320"}, scope="original")
+        measure(lang, original_below, "monument", "height", "<=", "320",
+                {"monument-original": "320"}, scope="original")
+        for date, hits in (("2020-06-14", {}), ("2020-06-15", high), ("2020-06-16", high)):
+            measure(lang, f"{dated_query} @ {date}", "monument", "height", ">", "300", hits, date=date)
+        for date, hits in (("2009-12-31", {}), ("2010-01-01", {"monument-original": "320"})):
+            measure(lang, f"{original_query} @ {date}",
+                    "monument", "height", ">", "300", hits, scope="original", date=date)
+
+    for lang, rows in (
+        ("en", [
+            ("building height > 310 m", "building", "height", ">", "310",
+             {"building-exact-decimal": "310.000000000000000001"}),
+            ("building height <= 310 m", "building", "height", "<=", "310", {"building": "310"}),
+            ("tower height >= 301 m", "tower", "height", ">=", "301", {"tower": "301"}),
+            ("mountain elevation ≥ 1 250 m", "mountain", "elevation", ">=", "1250", {"mountain": "1250"}),
+            ("river length > 2 kilometers", "river", "length", ">", "2000", {"river": "2500"}),
+            ("bridge length >= 2km", "bridge", "length", ">=", "2000", {"bridge-long": "2000"}),
+            ("bridge height > 50 meters", "bridge", "height", ">", "50", {"bridge-tall": "200"}),
+            ("bridge height ≤ 50 m", "bridge", "height", "<=", "50", {"bridge-long": "50"}),
+            ("tunnel length < 1 kilometre", "tunnel", "length", "<", "1000", {"tunnel": "750"}),
+            ("lake depth >= 75 m", "lake", "depth", ">=", "75", {"lake": "75"}),
+            ("lake depth > 75 m", "lake", "depth", ">", "75", {}),
+        ]),
+        ("fr", [
+            ("bâtiment hauteur ≥ 310 m", "building", "height", ">=", "310",
+             {"building": "310", "building-exact-decimal": "310.000000000000000001"}),
+            ("tour hauteur > 0,3 km", "tower", "height", ">", "300", {"tower": "301"}),
+            ("montagne altitude ≥ 1\u202f250 mètres", "mountain", "elevation", ">=", "1250", {"mountain": "1250"}),
+            ("rivière longueur > 2 kilomètres", "river", "length", ">", "2000", {"river": "2500"}),
+            ("pont longueur >= 2 km", "bridge", "length", ">=", "2000", {"bridge-long": "2000"}),
+            ("pont hauteur > 50 m", "bridge", "height", ">", "50", {"bridge-tall": "200"}),
+            ("pont longueur ≤ 80 m", "bridge", "length", "<=", "80", {"bridge-tall": "80"}),
+            ("tunnel longueur <= 0,75 km", "tunnel", "length", "<=", "750", {"tunnel": "750"}),
+            ("lac profondeur ≥ 0,075 km", "lake", "depth", ">=", "75", {"lake": "75"}),
+            ("lac profondeur > 75 m", "lake", "depth", ">", "75", {}),
+        ]),
+    ):
+        for query, category, prop, op, metres, hits in rows:
+            measure(lang, query, category, prop, op, metres, hits)
+
+    measure("en", "tower original height > 325 m", "tower", "height", ">", "325",
+            {"tower": "329"}, scope="original")
+    measure("fr", "tour hauteur d’origine > 325 m", "tower", "height", ">", "325",
+            {"tower": "329"}, scope="original")
+    measure("en", "bridge > 100 m", "bridge", None, ">", "100")
+    measure("fr", "pont ≥ 0,1 km @ 2024-02-29", "bridge", None, ">=", "100", date="2024-02-29")
+    measure("en", "river length < 3 km @ 2024-02-29", "river", "length", "<", "3000", date="2024-02-29")
+
+    for lang, queries in (
+        ("en", ("monument > 300 ft", "bridge length <= 2 mi", "lake depth > 5 m²", "river length > 3 km/h")),
+        ("fr", ("monument > 300 pieds", "pont hauteur ≥ 2 cm", "lac profondeur > 5 m³", "tunnel longueur > 3 kg")),
+    ):
+        for query in queries:
+            add(lang, query, INVALID_UNIT)
+
+    for lang, title, passage, plain_queries in (
+        ("en", "Azure notebook", "indigo sketch", ("bridge", "bridge height", "Bridge over 42nd Street", "300 m", "indigo > azure")),
+        ("fr", "Carnet azur", "croquis indigo", ("pont", "tour hauteur", "300 mètres", "indigo > azur")),
+    ):
+        add(lang, title, None, {"ordinary": None})
+        add(lang, passage, None, {"ordinary": None})
+        add(lang, "", None, {})
+        for query in plain_queries:
+            add(lang, query, None)
+
+    return cases
+
+
+def payload():
+    numeric = {"small": (1e-5, "0.00001"), "tiny": (1.001e-5, "0.00001001"),
+               "large": (1.25001e20, "125001000000000000000"),
+               "near": (310.00000000000006, "310.00000000000006")}
+    return {"pages": {lang: fixtures(lang) for lang in ("fr", "en")}, "cases": comparison_cases(),
+            "numeric": {name: decimal for name, (_, decimal) in numeric.items()},
+            "numericPages": {name: page(name, "Tower", "en", fact("Height (m)", value))
+                             for name, (value, _) in numeric.items()}}
+
+
+def check_results(cases, results):
+    assert isinstance(results, list) and len(results) == len(cases), results
+    for case, result in zip(cases, results):
+        label = f"{case['lang']} {case['query']!r}"
+        assert result["parse"] == case["parse"], (label, case["parse"], result["parse"])
+        if not case["search"]:
+            continue
+        hits = {}
+        for hit in result["hits"]:
+            identifier = hit["id"]
+            assert identifier not in hits, (label, "duplicate hit", identifier)
+            for field in ("id", "title", "type", "context", "anchor", "reason"):
+                assert isinstance(hit[field], str), (label, field, hit)
+            if case["parse"] is None:
+                hits[identifier] = None
+            else:
+                metres = hit["measurement"]["metres"]
+                assert isinstance(metres, str), (label, identifier, metres)
+                hits[identifier] = metres
+        assert hits == case["hits"], (label, case["hits"], hits)
+
+
+def main():
+    request = payload()
+    response = subprocess.run(
+        ["php", "-r", PHP],
+        cwd=APP,
+        input=json.dumps(request, ensure_ascii=False),
+        capture_output=True,
+        encoding="utf-8",
+        timeout=15,
+    )
+    if response.returncode:
+        raise SystemExit(response.stderr.strip() or f"PHP exited with status {response.returncode}")
+    assert not response.stderr, response.stderr
+    cases = request["cases"]
+    check_results(cases, json.loads(response.stdout))
+    print("All 64 guided queries recognized in French and English.")
+    print(f"{len(cases)} parse cases and {sum(case['search'] for case in cases)} search cases passed.")
+
+
+if __name__ == "__main__":
+    main()

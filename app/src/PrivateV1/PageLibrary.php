@@ -161,6 +161,25 @@ final class PageLibrary
             ksort($inherited, SORT_STRING);
             $editionInput['inherited'] = $inherited;
         }
+        // A public source edition can change without altering the article's citation text.
+        // Include the same public citation bindings in the paired read and export identities.
+        $sourceKeys = [];
+        $sourceEditions = [];
+        foreach (ReadingSource::index($state, $lang) as $key => $record) {
+            foreach ($record['references'] as $ref) {
+                $sourceKeys[$ref['citationId']] = $key;
+            }
+            if (!$export) {
+                $sourceEditions[$key] = array_intersect_key($record, ['edition'=>true, 'editionLabel'=>true]);
+            }
+        }
+        if ($sourceKeys !== []) {
+            ksort($sourceKeys, SORT_STRING);
+            $editionInput['citations'] = $sourceKeys;
+        }
+        if ($export) {
+            $sourceKeys = [];
+        }
         $edition = hash('sha256', serialize($editionInput));
         $documents = self::documents($state, $articles, $registry['groups'], $lang, $compositions);
         $pages = [];
@@ -214,14 +233,6 @@ final class PageLibrary
             }
         }
         $legacy = array_intersect($state['legacyPaths'] ?? [], array_keys($articles));
-        $sourceKeys = [];
-        if (!$export) {
-            foreach (ReadingSource::index($state, $lang) as $key => $record) {
-                foreach ($record['references'] as $ref) {
-                    $sourceKeys[$ref['citationId']] = $key;
-                }
-            }
-        }
         // Keep extract-only records out of navigation, inclusions and whole downloads.
         $extracts = [];
         if ($export) {
@@ -235,7 +246,7 @@ final class PageLibrary
                 $extracts[$id] = $page;
             }
         }
-        return compact('pages','urls','registry','assets','legacy','edition','sourceKeys','extracts');
+        return compact('pages','urls','registry','assets','legacy','edition','sourceKeys','sourceEditions','extracts');
     }
 
     private static function mediaUrls(array $nodes): array

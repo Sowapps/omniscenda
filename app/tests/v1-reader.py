@@ -94,6 +94,112 @@ def inherited_edition(home, state):
     web_get(home, query + "&cursor=" + first["next"], status=409)
 
 
+def comparison_journey(home):
+    def river(key, value, kind="Fleuve"):
+        row = article(key, "Fleuve " + key)
+        row["type"] = kind
+        row["facts"] = [{"label": "Longueur totale depuis 1999", "status": "documented",
+                         "value": value, "reason": "", "refs": ["s1"]}]
+        return row
+
+    rows = [river("ambre", "1 040,5 km"), river("celeste", "856 km"), river("lune", "2 200 km"),
+            river("affluent", "1 500 km", "Rivière"), river("masque", "5 000 km")]
+    rows[-1]["kind"] = "control"
+    state = {"catalog": {row["id"]: row for row in rows}}
+    store(home, state)
+    query = "fleuves de plus de 1 000 km"
+
+    def read(q, *, status=200, **extra):
+        params = dict(q=q, lang="fr-ca", limit=1, **extra)
+        return json.loads(web_get(home, "/api/reader/search?" + urlencode(params), status=status))
+
+    def search(q, *, status=200, **extra):
+        return invoke(home, "R01", dict(q=q, lang="fr-ca", limit=1, **extra), status=status)
+
+    api = read(query)
+    command = search(query)
+    assert command["total"] == 2 and command["comparison"] == api["comparison"]
+    assert command["hits"][0]["measurement"] == api["hits"][0]["measurement"]
+    measurement = api["hits"][0]["measurement"]
+    assert measurement["originalValue"] == "1 040,5 km" and measurement["metres"] == "1040500"
+    assert measurement["validFrom"] == "1999" and measurement["language"] == "fr"
+    source, = measurement["sources"]
+    assert source["edition"] and "lang=fr-ca" in source["url"]
+    assert source["title"] in web_get(home, source["url"])
+    assert api["hits"][0]["paths"][0][-1]["id"] == "ambre"
+    document = web_get(home, "/fr/wiki/?" + urlencode({"lang": "fr-ca", "q": query}))
+    assert "1 000 km" in document and "1 040,5 km" in document and source["url"] in document
+    assert "masque" not in document and "affluent" not in document
+
+    for call, first in [(read, api), (search, command)]:
+        second = call("fleuve longueur > 1000000 m", cursor=first["next"])
+        assert second["hits"][0]["id"] == "lune" and second["next"] is None
+        for changed in ("fleuve ≥ 1000 km", "fleuve > 1000 km @ 2000-01-01", "rivière > 1000 km"):
+            call(changed, cursor=first["next"], status=400)
+        for bad in ("fleuve > 300 kg", "fleuve > 1 km @ 2024-02-30", "fleuve > 1 km @ 9999-12-01"):
+            call(bad, status=400)
+        assert call("cours d’eau > 1000 km")["hits"][0]["id"] == "affluent"
+        assert call("fleuve > 3000 km")["comparison"]["comparable"]
+        assert not call("fleuve > 1 km @ 1990-01-01")["comparison"]["comparable"]
+        ambiguous = call("pont ≥ 120 m @ 2015-03-04")
+        assert not ambiguous["hits"] and len(ambiguous["choices"]) == 2
+        for choice in ambiguous["choices"]:
+            clarified = call(choice["query"])["comparison"]
+            assert clarified["operator"] == ">=" and clarified["metres"] == "120"
+            assert clarified["asOf"] == "2015-03-04" and clarified["property"] == choice["property"]
+        params = {k: v for k, v in first["comparison"].items() if k != "comparable"}
+        assert params["evaluatedOn"] == datetime.now(timezone.utc).date().isoformat()
+        # A cursor generated for the identical live query on another UTC day must expire.
+        def binding(day):
+            terms = dict(params, evaluatedOn=day)
+            if call is read:
+                data = "\0measure\0" + json.dumps(terms, separators=(",", ":")) + "\0fr-ca\0" + "1"
+            else:
+                data = json.dumps(["fr-ca", "comparison", terms, 1], sort_keys=True, separators=(",", ":"))
+            return hashlib.sha256(data.encode()).hexdigest()
+
+        edition, token, position = first["next"].split("-")
+        assert token == binding(params["evaluatedOn"])
+        call(query, cursor="-".join([edition, binding("2001-02-03"), position]), status=400)
+
+    rows[0]["sources"][0]["edition"] = "Updated edition"
+    store(home, state)
+    for call, first in [(read, api), (search, command)]:
+        call(query, cursor=first["next"], status=409)
+        updated = call(query)
+        assert updated["hits"][0]["measurement"]["sources"][0]["url"] != source["url"]
+    rows[0]["sources"][0]["edition"] = SOURCE["edition"]
+    rows[0]["facts"][0]["value"] = "1 050 km"
+    store(home, state)
+    read(query, cursor=api["next"], status=409)
+    search(query, cursor=command["next"], status=409)
+
+    row = article("tower", "Tour de test")
+    row["type"] = "Tour"
+    row["facts"] = [{"id": "total", "label": "Hauteur totale (m)", "status": "documented",
+                     "value": 310.00000000000006, "reason": "", "refs": ["s1"]}]
+    row["variants"] = {"fact.total.label": [{"lang": "en", "text": "Overall height (m)",
+                                              "reviewed": True, "revision": 1}]}
+    store(home, {"catalog": {"tower": row}})
+    data = {"q": "tower height > 310 m", "lang": "en"}
+    for result in (json.loads(web_get(home, "/api/reader/search?" + urlencode(data))),
+                   invoke(home, "R01", data)):
+        measure = result["hits"][0]["measurement"]
+        assert measure["originalLabel"] == "Overall height (m)" and measure["language"] == "en", measure
+        assert measure["metres"] == "310.00000000000006", measure
+    row["facts"][0]["value"] = 0.00001
+    store(home, {"catalog": {"tower": row}})
+    for call in (read, search):
+        found = call("tour hauteur > 0,000009 m")
+        assert found["hits"][0]["measurement"]["metres"] == "0.00001"
+    row["facts"][0]["value"] = 310.00000000000006
+    row["facts"].append({"label": "Hauteur totale", "status": "disputed", "value": "290–320 m",
+                         "reason": "Range", "refs": ["s1"]})
+    store(home, {"catalog": {"tower": row}})
+    for call in (read, search):
+        assert not call("tour hauteur > 310 m")["hits"]
+
+
 def wiki_journey(home):
     results = invoke(home, "R01", {"q": "Mobile canadien", "lang": "fr-CA"})
     hit = results["hits"][0]
@@ -185,7 +291,7 @@ def height_cases():
             }
         }
         echo json_encode($results, JSON_THROW_ON_ERROR);
-        """, str(APP / "src/PrivateV1/PageSearch.php")],
+        """, str(APP / "vendor/autoload.php")],
         input=json.dumps([pages, queries]), capture_output=True, check=True, text=True, timeout=10)
     current, original, strict, bad_unit, bad_property = json.loads(result.stdout)
     assert current == ["current"] and original == ["original"] and strict == []
@@ -223,6 +329,7 @@ def main():
         key_path = home / "keys/founder.key"
         key_path.write_text(key, encoding="ascii")
         key_path.chmod(0o600)
+        comparison_journey(home)
         inherited_edition(home, state)
         initial = store(home, state)
         wiki_journey(home)
@@ -235,6 +342,7 @@ def main():
         assert "internal" not in json.dumps(result)
         broad = invoke(home, "R01", {"text": "Description", "limit": 1})
         assert broad["next"]
+        invoke(home, "R01", {"text": "Description", "limit": 2, "cursor": broad["next"]}, status=400)
         next_page = invoke(home, "R01", {"text": "Description", "limit": 1, "cursor": broad["next"]})
         assert next_page["hits"][0]["id"] != broad["hits"][0]["id"]
         assert invoke(home, "R01", {"q": ""})["total"] == 0

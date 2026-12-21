@@ -139,6 +139,36 @@ async function main() {
                 }
             }
         }
+        for (const [family, locale] of [['fr', 'fr-ca'], ['en', 'en-gb']]) {
+            await page.setViewportSize({width: family === 'fr' ? 320 : 1440, height: 900});
+            await page.goto(origin + '/' + family + '/wiki/?lang=' + locale);
+            const guide = page.locator('.query-guide');
+            assert.equal(await guide.evaluate(el => el.open), false);
+            await guide.locator(':scope > summary').focus();
+            await page.keyboard.press('Enter');
+            const groups = guide.locator('.query-list details');
+            assert.equal(await groups.count(), 4);
+            for (const summary of await groups.locator('summary').all()) {
+                await summary.click();
+                await checkWidth();
+            }
+            const queries = (await groups.locator('a').evaluateAll(nodes => nodes.map(node => node.href)));
+            assert.equal(new Set(queries).size, 32);
+            assert(queries.every(url => new URL(url).searchParams.get('lang') === locale));
+            await groups.nth(2).locator('summary').click();
+            await groups.nth(2).locator('a').first().click();
+            const choices = page.locator('.query-choices a');
+            await choices.first().waitFor();
+            assert.equal(await choices.count(), 2);
+            await checkWidth();
+            await choices.first().focus();
+            await page.keyboard.press('Enter');
+            await page.locator('.search-term').waitFor();
+            assert.equal(new URL(page.url()).searchParams.get('lang'), locale);
+            assert.match(await page.locator('input[name="q"]').inputValue(), /longueur|length/);
+            await checkWidth();
+        }
+        console.log('PASS bilingual comparison examples, bridge clarification and regional language retention');
         const icon = await page.request.head(origin + '/omniscenda.svg');
         assert.equal(icon.status(), 200);
         assert.match(icon.headers()['content-type'], /^image\/svg\+xml/);
