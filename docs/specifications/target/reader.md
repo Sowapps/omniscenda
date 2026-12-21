@@ -25,3 +25,5 @@ The [current wiki](../current/wiki.md) covers the initial selection by type, rel
 ### Review findings for the catalogue revision
 
 Require source details and backlinks to come from resolved readable pages in the same edition. Preserve permitted inclusion ancestry even when the editor suppresses the link to the original. Verify the effect of hidden and unresolved pages. Make authorized technical-only citations navigable. Handle horizontal Unicode spacing in publisher locators. Recognize explicit source attribution with parentheses, commas and a trailing unit in both languages. Preserve the wording and exclude these values from strict results.
+
+For titles containing path separators such as HTTP/3, retain the exact title and allocate a unique, safe and navigable article URL in search, suggestions and article links. Preserve existing URL ownership and reserved routes. An article without a title-based path must never be sent to reading help. Check existing catalogues and both language families.
