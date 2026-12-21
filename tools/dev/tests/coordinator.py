@@ -101,12 +101,34 @@ time.sleep(0.65)
         self.assertEqual(attempts[0][-2:],['-t','=os-123'])
         self.assertFalse(Path(attempts[0][2]).exists())
 
-    def test_unconfirmed_shutdown_fails(self):
-        with patch.object(coordinator,'stopped',return_value=False), patch('time.sleep'):
-            def unavailable(*args):
-                raise subprocess.TimeoutExpired(args, 5)
-            with self.assertRaisesRegex(RuntimeError,'Cannot verify shutdown'):
-                coordinator.close_session(unavailable,'os-123','fixture')
+    def test_unconfirmed_shutdown_preserves_recovery_socket(self):
+        real_run = subprocess.run
+        attempts = []
+        def unavailable(argv, **kwargs):
+            if 'kill-session' in argv:
+                attempts.append(argv)
+                raise subprocess.TimeoutExpired(argv, 5)
+            return real_run(argv, **kwargs)
+        with tempfile.TemporaryDirectory() as work:
+            try:
+                with patch('subprocess.run', unavailable), self.assertRaisesRegex(
+                        RuntimeError,'Cannot verify shutdown') as failure:
+                    coordinator.supervise(['/usr/bin/sleep','8'],work,123,9,lambda:False,
+                                          dict(PATH=os.environ['PATH'], HOME=work),interval=0.1)
+                self.assertEqual(len(attempts),2)
+                sock = Path(attempts[0][2])
+                self.assertIn(str(sock),str(failure.exception))
+                self.assertTrue(sock.is_socket())
+                real_run(['tmux','-S',str(sock),'has-session','-t','=os-123'],check=True)
+            finally:
+                if attempts:
+                    sock = Path(attempts[0][2])
+                    def control(*args):
+                        return real_run(['tmux','-S',str(sock),*args],capture_output=True,timeout=5)
+                    coordinator.close_session(control,'os-123',str(sock))
+                    sock.unlink(missing_ok=True)
+                    (sock.parent/'exit').unlink(missing_ok=True)
+                    sock.parent.rmdir()
 
     def test_native_default(self):
         job=dict(issue=7,id='T',type='reviewer',base='0'*40,provider='codex',
