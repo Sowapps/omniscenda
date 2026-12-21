@@ -79,6 +79,28 @@ class ChannelReplay(unittest.TestCase):
         self.assertEqual(failure.exception.status, status, f"{op}: {failure.exception}")
         self.assertIn(reason, str(failure.exception), op)
 
+    def test_request_trace_requires_general_read_authority(self):
+        from v1_accounts import _actor_operations
+        self.enterContext(patch.dict("os.environ", OS_READER_MODE="restricted"))
+        _actor_operations.cache_clear()
+        self.addCleanup(_actor_operations.cache_clear)
+        actor = self.call(self.curator, "O01")["id"]
+        expires = int(time.time()) + 600
+        self.call(self.founder, "O07", principal=actor, actions=["A19", "A21", "A23", "D09", "R02"],
+                  domain="other", ceiling=1, expires=expires)
+        with patch("v1_requests.catalogue", return_value={"articles": []}) as reader:
+            request = self.call(self.curator, "A19", text="Lantern: height", locale="en", domain="other")
+            details = dict(id=request["id"], scope="review", domain="other")
+            self.call(self.curator, "A21", **details)
+            reader.assert_not_called()
+            self.call(self.founder, "O07", principal=actor, actions=["R02"], ceiling=1, expires=expires)
+            self.call(self.curator, "A21", **details)
+            reader.assert_called_once()
+            self.call(self.founder, "O04", id=actor, revision=1, scope="general", reason="Reader withdrawn")
+            reader.reset_mock()
+            self.call(self.curator, "A21", **details)
+            reader.assert_not_called()
+
     def inventory(self):
         """Read only the disposable store to detect extra business records."""
         uri = (self.home / "application.sqlite").as_uri() + "?mode=ro"

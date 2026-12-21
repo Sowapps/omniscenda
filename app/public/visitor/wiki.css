@@ -277,12 +277,19 @@ button, input { font: inherit; }
 }
 :is(.project-links, .request-prompt) a:hover { text-decoration: underline; }
 .request-prompt { justify-content: space-between; padding-block: 1rem; border-block-end: 1px solid var(--rule); }
-.atlas-examples { padding-block-end: 1.5rem; }
-.atlas-examples h2 { margin-block: 1.2rem .2rem; }
+.atlas-examples { padding-block: 1.25rem 1.5rem; }
+.atlas-examples h2 { margin-block: 0 .35rem; }
+.atlas-examples > p { color: var(--prose); margin: 0; }
 .atlas-examples .destinations {
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr));
   column-gap: clamp(1rem, 3vw, 3rem);
-  margin-block-start: 0;
+  margin-block: 0;
+}
+.atlas-examples .destinations > li { padding-block: 0 .45rem; }
+.atlas-examples .destinations > li > a {
+  display: block;
+  min-block-size: 2.75rem;
+  padding-block: .6rem .4rem;
 }
 .article-header { padding-block-end: 1.15rem; border-block-end: 1px solid var(--rule); }
 .page-location { margin-block-end: .65rem; font-size: .94rem; color: var(--muted); }
@@ -362,7 +369,16 @@ summary { cursor: pointer; font-weight: 700; }
     grid-template-columns: repeat(auto-fit, minmax(min(100%, max(var(--limit), attr(data-width em, 20em))), 1fr));
   }
 }
-.related { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr)); gap:1rem; padding:0; list-style:none; }
+.related {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  gap: .65rem 1rem;
+  padding: 0;
+  list-style: none;
+}
+.related li { margin: 0; }
+.related a, .source-actions a { display: inline-flex; align-items: center; min-block-size: 2rem; }
+.source-actions { display: flex; flex-wrap: wrap; align-items: baseline; gap: .25rem 1rem; }
 .extract { margin-block:1.75rem; border-block:1px solid var(--rule); padding-block:.7rem; }
 .extract summary { color:var(--accent); }
 figure { margin: 0; inline-size: fit-content; max-inline-size: 100%; }
@@ -384,7 +400,9 @@ figcaption small { display: block; color: var(--muted); }
   clip-path: inset(50%);
 }
 .value { font-family: ui-monospace, monospace; }
-.status { display: inline-block; padding: .05em .45em; border: 1px solid var(--edge); border-radius: .35rem; font-size: .86em; }
+.status { color: var(--muted); font-size: .86em; }
+.status::before { content: "· "; }
+.items .value { display: inline-block; max-inline-size: 100%; font-weight: 600; }
 .context, .reason { display: block; color: var(--muted); margin: .15em 0; }
 .destinations, #meanings > .items {
   display: grid;

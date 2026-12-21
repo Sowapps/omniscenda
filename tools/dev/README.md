@@ -16,13 +16,41 @@ See [corpus supervision](corpus.md) for cross-channel inspection and local usage
 | `python3 -IB tools/dev/tests/mission.py` | Git archive, mock client, launch locks, quota ordering and final receipts. No provider traffic. |
 | `node --test tools/dev/tests/requests.cjs` | Synthetic personal and review views in French and English, including unavailable references. |
 | `python3 -IB tools/dev/tests/checkout.py --browser` | Disposable app-only Composer install from HEAD, anonymous and protected HTTP probes, optional Node.js and Playwright check. The test owns its listener. |
-| `python3 -B tools/verify-v1.py --list` | Offline application suite names. Supply selected names to run them against committed app/. |
+| `python3 -B tools/verify-v1.py --list` | [Offline application suites](#v1-application-suites). |
+| `python3 -IB tools/dev/tests/verify-v1.py` | Synthetic verifier checks with a local archive. No Git checkout or Composer dependencies required. |
 | `python3 -IB tools/dev/checks/release-check.py` | Synthetic restore and fallback with installed app/vendor. Optional --previous selects a separate prepared app/ build. |
 | `python3 -IB tools/dev/checks/schedule-rehearse.py` | Offline scheduling, interruption and queue recovery with temporary keys. |
 
 Use `python3 -IB tools/dev/checks/rehearse.py` for the store-only subset. The page comparison takes --before-port and --port for disposable local instances. The measure script takes --base-url for a disposable loopback service. Invoke each with python3 -IB. Never benchmark the shared site. Only run checks relevant to the change.
 
 Browser checks require a Node runtime supported by the installed Playwright release, a resolvable playwright module and matching Chromium builds. The check prefers ordinary Node resolution. On the FORGE it can also resolve the global package through its CLI and use the shared browser cache. Codex assignments require tmux on the development host. Neither tmux nor Playwright is a web runtime dependency. Test lookup with `python3 -IB tools/dev/check-host.py --browser`. No system Chromium or application Node service is required.
+
+## V1 application suites
+
+Run the verifier from the repository root using Python on a POSIX host.
+Running suites requires a Git checkout with a clean `app/` and prepared
+`app/vendor/` dependencies matching the committed lock file.
+
+```sh
+python3 -B tools/verify-v1.py --list
+python3 -B tools/verify-v1.py --jobs 2 wiki requests resolve
+python3 -B tools/verify-v1.py --all --jobs 4
+```
+
+`--jobs` accepts integers from 1 to 4 and defaults to 1. Named suites run once
+in first-requested order for reporting. `--all` reports them alphabetically.
+The verifier extracts the pinned application once and gives each suite its
+own copy, including dependencies, and a disposable working directory used
+for its home and temporary files. Allow disk space for the reference copy under `local/`
+and one private copy per active suite in the system temporary directory.
+Select a suitable temporary volume with TMPDIR before starting the driver.
+The suites use disposable data and do not measure production storage performance.
+
+Results are emitted in order even when suites finish out of order. To save
+both passing and failing results in a single ordered log, redirect stdout
+and stderr together with `> verify.log 2>&1`. A failed suite or a 120-second
+suite timeout makes the verifier exit nonzero. The verifier still reports
+the other selected results and removes its temporary files.
 
 ## Supervision and local installation
 

@@ -9,14 +9,21 @@ final class ReadingSource
 {
     public static function index(array $state, string $lang): array
     {
-        $catalog = PageAdmission::catalog($state);
-        ksort($catalog, SORT_STRING);
+        PageLibrary::build($state, $lang, false, $sources);
+        return $sources;
+    }
 
+    /** The caller supplies only resolved pages from the reading edition. */
+    public static function fromPages(array $catalog, array $pages, string $lang): array
+    {
+        ksort($pages, SORT_STRING);
         $index = [];
         $credits = [];
-        foreach (Visitor::project($catalog, $lang, false) as $article) {
-            $articleId = $article['id'];
-            $revision = $article['revision'];
+        foreach ($pages as $articleId => $page) {
+            $article = $page['technical'];
+            if ($article === null || !$article['sources']) {
+                continue;
+            }
             $stored = $catalog[$articleId]['sources'];
             foreach ($stored as $record) {
                 if (($record['researchHeld'] ?? false) !== false && empty($record['researchCase'])) {
@@ -25,14 +32,15 @@ final class ReadingSource
                 }
             }
             $stored = array_column($stored, null, 'id');
-            $facts = self::factsBySource($article['facts'], $article['lang']);
+            $facts = self::factsBySource($article);
             $publicSources = array_column($article['sources'], null, 'id');
             ksort($publicSources, SORT_STRING);
             foreach ($publicSources as $source) {
                 $sourceId = $source['id'];
                 $record = $stored[$sourceId];
                 $url = $source['url'];
-                $citationId = rawurlencode($articleId) . ':' . $revision . ':' . rawurlencode($sourceId);
+                // Citation anchors identify the underlying subject revision.
+                $citationId = rawurlencode((string) $articleId) . ':' . $article['revision'] . ':' . rawurlencode($sourceId);
                 $edition = $record['edition'] ?? null;
                 $known = is_string($edition) && trim($edition) !== '';
                 $fingerprint = $known && preg_match('/\A[0-9a-f]{64}\z/i', $edition) === 1;
@@ -44,7 +52,7 @@ final class ReadingSource
                 $location = $url === '' ? $source['title'] . "\0" . $source['locator'] : $original;
                 $identity = $known && $original !== ''
                     ? $original . "\0" . $editionKey
-                    : rawurlencode($articleId) . ':' . rawurlencode($sourceId) . "\0" . $location
+                    : rawurlencode((string) $articleId) . ':' . rawurlencode($sourceId) . "\0" . $location
                         . "\0" . $editionKey;
                 $id = hash('sha256', "reading-source\0" . $identity);
                 $uses = self::uses($record['policy']);
@@ -62,21 +70,33 @@ final class ReadingSource
                 if (trim($source['attribution']) !== '') {
                     $credits[$id][$source['attribution']] = $source['attribution'];
                 }
-                $index[$id]['references'][] = [
-                    'id' => $articleId,
-                    'title' => $article['title'],
+                $sourceFacts = $facts[$sourceId] ?? [];
+                $factLanguages = array_column($sourceFacts, 'lang');
+                $languageCount = count(array_unique($factLanguages));
+                $factsLang = $languageCount === 1 ? $factLanguages[0] : $article['lang'];
+                $reference = [
+                    'id' => $page['id'],
+                    'title' => $page['title'],
                     'sourceId' => $sourceId,
                     'locator' => $source['locator'],
-                    'facts' => array_values($facts[$sourceId] ?? []),
-                    'revision' => $revision,
+                    'facts' => array_column($sourceFacts, 'text'),
+                    'revision' => $page['revision'],
                     'citationId' => $citationId,
-                    'titleLanguage' => $article['languages']['title'],
+                    'titleLanguage' => [
+                        'lang' => $page['lang'],
+                        'fallback' => strcasecmp($page['lang'], $lang) !== 0,
+                    ],
                     'factsLanguage' => [
-                        'lang' => $article['lang'],
-                        'fallback' => strcasecmp($article['lang'], $lang) !== 0,
+                        'lang' => $factsLang,
+                        'fallback' => strcasecmp($factsLang, $lang) !== 0,
                     ],
                     'attribution' => $source['attribution'],
                 ];
+                // Mixed references retain the article default and supply languages in fact order.
+                if ($languageCount > 1) {
+                    $reference['factLanguages'] = $factLanguages;
+                }
+                $index[$id]['references'][] = $reference;
             }
         }
         foreach ($credits as $id => $values) {
@@ -110,11 +130,15 @@ final class ReadingSource
         ));
     }
 
-    private static function factsBySource(array $facts, string $lang): array
+    private static function factsBySource(array $article): array
     {
         $bySource = [];
-        $fr = $lang === 'fr';
-        foreach ($facts as $fact) {
+        foreach ($article['facts'] as $fact) {
+            $lang = $article['lang'];
+            if (isset($fact['id'])) {
+                $lang = $article['languages']['fact.' . $fact['id'] . '.label']['lang'] ?? $lang;
+            }
+            $fr = str_starts_with($lang, 'fr');
             $status = match ($fact['status']) {
                 'estimated' => $fr ? 'Estimation' : 'Estimated',
                 'disputed' => $fr ? 'Contesté' : 'Disputed',
@@ -135,7 +159,7 @@ final class ReadingSource
                 continue;
             }
             foreach ($fact['refs'] as $sourceId) {
-                $bySource[$sourceId][$text] = $text;
+                $bySource[$sourceId][$text] ??= ['text' => $text, 'lang' => $lang];
             }
         }
 

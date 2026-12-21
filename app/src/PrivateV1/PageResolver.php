@@ -28,6 +28,7 @@ final class PageResolver
         string $lang,
         bool $export = false,
         array $compositions = [],
+        ?array &$inclusions = null,
     ): array {
         if (!in_array($lang, ['fr', 'en'], true)) {
             throw new DomainException('Invalid page language.');
@@ -35,7 +36,7 @@ final class PageResolver
         $state = [
             'documents' => $documents, 'articles' => $articles, 'groups' => $groups,
             'assets' => $assets, 'lang' => $lang, 'export' => $export, 'compositions' => $compositions,
-            'index' => [], 'active' => [], 'sourceIndex' => [], 'sources' => [], 'credits' => [],
+            'index' => [], 'inclusions' => [], 'active' => [], 'sourceIndex' => [], 'sources' => [], 'credits' => [],
             'authors' => [], 'work' => 0, 'bytes' => 0, 'started' => hrtime(true),
         ];
 
@@ -68,6 +69,7 @@ final class PageResolver
             throw new DomainException('Page exceeds resolution limits.');
         }
 
+        $inclusions = $state['inclusions'];
         return $page;
     }
 
@@ -229,7 +231,7 @@ final class PageResolver
             };
             if ($resolved === null) {
                 if (($node['required'] ?? ($kind === 'figure' && $reviewed)) === true) {
-                    throw new DomainException('Required page content unavailable.', $reviewed ? 404 : 0);
+                    throw new RequiredPageContentUnavailable('Required page content unavailable.', $reviewed ? 404 : 0);
                 }
                 continue;
             }
@@ -390,7 +392,17 @@ final class PageResolver
 
         $result = [];
         if (in_array('body', $parts, true)) {
-            $children = self::expand($entry, $fragment, $key . '~', $depth + 1, $state);
+            $output = [$state['sources'], $state['credits'], $state['authors']];
+            try {
+                $children = self::expand($entry, $fragment, $key . '~', $depth + 1, $state);
+            } catch (RequiredPageContentUnavailable $error) {
+                if (($node['required'] ?? false) === true) {
+                    throw $error;
+                }
+                // Discard the child's output metadata while retaining cumulative resolution costs.
+                [$state['sources'], $state['credits'], $state['authors']] = $output;
+                return null;
+            }
             if ($children !== []) {
                 $result['children'] = $children;
             } elseif (($node['required'] ?? false) === true) {
@@ -404,6 +416,10 @@ final class PageResolver
                 || isset($state['compositions'][$entry['document']['page_id']])) {
                 self::author($entry['article']['attribution'] ?? null, $state);
             }
+        }
+        // Keep direct ancestry separate from the optional link in the page body.
+        if ($result !== [] && count($state['active']) === 1) {
+            $state['inclusions'][$key] = $entry['document']['page_id'];
         }
         if ($result !== [] && ($node['display']['original_link'] ?? true) === true) {
             $result['target'] = $entry['document']['page_id'];

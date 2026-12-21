@@ -16,6 +16,48 @@ $args = json_decode(stream_get_contents(STDIN), true, 512, JSON_THROW_ON_ERROR);
 echo App\\PrivateV1\\WikiHtml::render(...$args);
 """
 
+SERVE = r"""
+namespace Symfony\Component\HttpFoundation {
+    class Request {
+        public function __construct(public object $query, public object $server) {}
+    }
+    class Response {
+        public function __construct(public string $content, public int $status = 200) {}
+    }
+}
+namespace App\PrivateV1 {
+    class PageEdition {
+        public static array $library;
+        public static function read(string $home, string $lang, bool $export, callable $build): array {
+            return $lang === 'en-gb' && !$export ? self::$library : ['edition' => 'other-edition'];
+        }
+    }
+}
+namespace {
+    foreach (['PageHttp', 'PagePaths', 'ReadingHttp', 'WikiHtml', 'ReadingHtml'] as $class) {
+        require "$argv[1]/$class.php";
+    }
+    [$path, App\PrivateV1\PageEdition::$library] =
+        json_decode(stream_get_contents(STDIN), true, 512, JSON_THROW_ON_ERROR);
+    $query = new class { public function all(): array { return ['lang' => 'en-gb']; } };
+    $server = new class { public function get(string $key): string { return 'lang=en-gb'; } };
+    $request = new Symfony\Component\HttpFoundation\Request($query, $server);
+    $response = App\PrivateV1\PageHttp::serve($request, $path, '');
+    echo json_encode([$response->status, $response->content], JSON_THROW_ON_ERROR);
+}
+"""
+
+SOURCE_INDEX = r"""
+spl_autoload_register(static function (string $class) use ($argv): void {
+    if (str_starts_with($class, 'App\\')) {
+        require $argv[1] . '/' . str_replace('\\', '/', substr($class, 4)) . '.php';
+    }
+});
+[$article, $lang] = json_decode(stream_get_contents(STDIN), true, 512, JSON_THROW_ON_ERROR);
+echo json_encode(App\PrivateV1\ReadingSource::index(['catalog' => [$article['id'] => $article]], $lang),
+    JSON_THROW_ON_ERROR);
+"""
+
 QUERY = 'Écho & "mix"'
 PARENT_ANCHOR = "section-parent"
 ARTICLE_ANCHOR = "notes-écho"
@@ -42,12 +84,58 @@ class Markup(HTMLParser):
 
 def render(page, urls, lang, query="", hits=None, **options):
     args = [page, urls, lang, query, hits or [], options]
+    return run_php(RENDER, APP / "src/PrivateV1/WikiHtml.php", args)
+
+
+def run_php(script, path, args):
     result = subprocess.run(
-        ["php", "-d", "display_errors=stderr", "-r", RENDER, str(APP / "src/PrivateV1/WikiHtml.php")],
+        ["php", "-d", "display_errors=stderr", "-r", script, str(path)],
         input=json.dumps(args), capture_output=True, check=True, text=True, encoding="utf-8",
     )
     assert not result.stderr, result.stderr
     return result.stdout
+
+
+def technical_source_checks():
+    page = article("en")
+    technical = page["technical"]
+    technical["id"] = "child:record"
+    technical["sources"] = [
+        {"id": source_id, "title": title, "url": "", "locator": "Table 1"}
+        for source_id, title in [("s:1", "Technical-only source"), ("s2", "Unindexed source")]
+    ]
+    technical["facts"] = [{"label": "Synthetic fact", "value": 4, "refs": ["s:1", "s2"]}]
+    page["sources"] = [
+        {"id": "included:8:s%3A1", "title": "Included source", "url": "", "locator": "Section 1"}
+    ]
+    route = "/en/wiki/echo-mix"
+    detail = "/en/sources/technical-source?lang=en-gb"
+    included = "/en/sources/included-source?lang=en-gb"
+    library = {
+        "pages": {"child": page}, "registry": {"bySlug": {"echo-mix": "child"}},
+        "urls": {"child": route + "?lang=en-gb"}, "edition": "read-edition",
+        "sourceKeys": {
+            "child%3Arecord:8:s%3A1": "technical-source",
+            "child%3Arecord:7:s2": "stale-source",
+            "included:8:s%3A1": "included-source",
+        },
+    }
+
+    def show(path):
+        status, html = json.loads(run_php(SERVE, APP / "src/PrivateV1", [path, library]))
+        assert status == 200
+        return Markup(html).links()
+
+    wiki_links = show(route)
+    assert detail not in wiki_links and wiki_links.count(included) == 1
+    technical_links = show(route + "/technical")
+    assert technical_links.count(detail) == 1, "The technical-only citation must link to its indexed detail."
+    assert technical_links.count(included) == 1
+    assert "/en/sources/stale-source?lang=en-gb" not in technical_links
+    assert "#os-technical-sources-1" in technical_links and "#os-technical-sources-2" in technical_links
+
+    del library["sourceKeys"]["child%3Arecord:8:s%3A1"]
+    assert detail not in show(route + "/technical")
 
 
 def urls_for(lang):
@@ -105,6 +193,78 @@ def detail_checks():
     assert "Usages autorisés" not in withheld
 
 
+def source_fact_language_checks():
+    policy = {
+        "read": True, "reference": True, "quote": False, "export": True, "revoked": False,
+        "attribution": "Synthetic credit",
+    }
+    record = {
+        "id": "child", "slug": "echo-mix", "title": "Écho", "lang": "fr", "revision": 8,
+        "kind": "subject", "type": "Objet", "allowed": True, "published": True,
+        "lead": "Notice synthétique.", "leadRefs": ["lead"], "policy": policy,
+        "sections": [], "relations": [],
+        "sources": [
+            {"id": key, "title": title, "locator": "Section 1", "url": "", "policy": policy}
+            for key, title in [("translated", "Translated source"), ("mixed", "Mixed source"), ("lead", "Lead source")]
+        ],
+        "facts": [
+            {"id": "measure", "label": "Mesure", "value": 4, "status": "documented",
+             "reason": "", "refs": ["translated", "mixed"]},
+            {"id": "verified", "label": "Vérifié", "value": True, "status": "estimated",
+             "reason": "", "refs": ["mixed"]},
+            {"label": "Couleur", "value": "Bleu", "status": "documented", "reason": "", "refs": ["mixed"]},
+            {"label": "Couleur", "value": "Bleu", "status": "documented", "reason": "", "refs": ["mixed"]},
+        ],
+        "variants": {
+            "fact.measure.label": [{"lang": "en", "text": "Measurement <A>", "reviewed": True, "revision": 8}],
+            "fact.verified.label": [{"lang": "en-gb", "text": "Verified", "reviewed": True, "revision": 8}],
+        },
+    }
+
+    def sources(locale):
+        index = json.loads(run_php(SOURCE_INDEX, APP / "src", [record, locale]))
+        return {source["title"]: source for source in index.values()}
+
+    plain_english = sources("en")["Translated source"]
+    reference, = plain_english["references"]
+    assert reference["factsLanguage"] == {"lang": "en", "fallback": False}
+    assert reference["titleLanguage"] == {"lang": "fr", "fallback": True}
+    assert "factLanguages" not in reference
+
+    english = sources("en-gb")
+    translated = english["Translated source"]
+    reference, = translated["references"]
+    assert reference["facts"] == ["Measurement <A> — 4"]
+    assert reference["factsLanguage"] == {"lang": "en", "fallback": True}
+    assert reference["citationId"] == "child:8:translated"
+    assert translated["uses"] == ["read", "reference", "export"]
+    mixed = english["Mixed source"]
+    reference, = mixed["references"]
+    assert reference["facts"] == ["Measurement <A> — 4", "Verified — Yes (Estimated)", "Couleur — Bleu"]
+    assert reference["factsLanguage"] == {"lang": "fr", "fallback": True}
+    assert reference["factLanguages"] == ["en", "en-gb", "fr"]
+    reference, = english["Lead source"]["references"]
+    assert reference["facts"] == []
+    assert reference["factsLanguage"] == {"lang": "fr", "fallback": True}
+    assert "factLanguages" not in reference
+
+    urls = {"child": "/en/wiki/echo-mix?lang=en-gb"}
+    for source in (translated, mixed):
+        html = render(None, urls, "en", kind="sources", detail=source, contentLanguage="en-gb")
+        assert '<p lang="en">Measurement &lt;A&gt; — 4</p>' in html
+        assert Markup(html).links().count(urls["child"]) == 1
+        if source is mixed:
+            assert '<p lang="en-gb">Verified — Yes (Estimated)</p>' in html
+            assert html.count('<p lang="fr">Couleur — Bleu</p>') == 1
+
+    french = sources("fr")
+    reference, = french["Mixed source"]["references"]
+    assert reference["factsLanguage"] == {"lang": "fr", "fallback": False}
+    assert "factLanguages" not in reference
+    assert reference["facts"] == ["Mesure — 4", "Vérifié — Oui (Estimation)", "Couleur — Bleu"]
+    assert french["Mixed source"]["id"] == mixed["id"]
+
+
 EXAMPLES = [
     {"id": target, "title": title, "lang": "en"}
     for target, title in [
@@ -116,7 +276,7 @@ EXAMPLES = [
         ("third", "Third article"),
         ("parent", "Repeated example"),
         ("fourth", "Fourth article"),
-        ("child", "Outside the three examples"),
+        ("child", "Article from the end of the candidate list"),
     ]
 ]
 PARENTS = [
@@ -188,6 +348,191 @@ def has_destination(urls, path, *, query=None, fragment=""):
     )
 
 
+def home_checks():
+    for lang, locale, empty_text in [
+        ("en", "en-gb", "No suggestions right now."),
+        ("fr", "fr-ca", "Aucune suggestion pour le moment."),
+    ]:
+        root = f"/{lang}/wiki/"
+        suffix = f"?lang={locale}"
+        subjects = {
+            "alpha": ("Alpha", "Book"),
+            "beta": ("Beta", "BOOK"),
+            "delta": ("Delta", " book "),
+            "botany": ("A very long synthetic title " * 12, "Plant"),
+            "harbour": ("Harbour & coast", "Place"),
+        }
+        rows = [
+            {"id": target, "title": title, "lang": "en", "context": kind, "context_lang": "en", "anchor": "passage"}
+            for target, (title, kind) in subjects.items()
+        ]
+        urls = {target: root + target + suffix for target in subjects}
+        urls["botany"] = root + "%C3%A9tude" + suffix
+        urls.update({
+            "wrong-locale": root + "wrong",
+            "escaped-path": root + "escaped%2Fdetail" + suffix,
+            "osdemo-001": root + "demonstration" + suffix,
+        })
+        rejected = [
+            {"id": target, "title": f"Excluded {target}", "context": "Unique type"}
+            for target in ("wrong-locale", "escaped-path", "osdemo-001", "withdrawn")
+        ]
+
+        def show(candidates, paths=urls):
+            return render(None, paths, lang, home=candidates, contentLanguage=locale)
+
+        def exploration(html):
+            section = html.split('<section class="atlas-examples"', 1)[1].split("</section>", 1)[0]
+            return Markup(section)
+
+        populated = show(rows + rejected)
+        examples = exploration(populated)
+        links = examples.links()
+        assert len(links) == 3 and urls["botany"] in links and urls["harbour"] in links
+        assert len(set(links) & {urls[target] for target in ("alpha", "beta", "delta")}) == 1
+        assert exploration(show(list(reversed(rows + rejected)))).links() == links
+        assert all(not urlsplit(link).fragment for link in links)
+        assert examples.tags("a", href=urls["harbour"], lang="en")
+        assert examples.tags("p", **{"class": "context", "lang": "en"})
+        assert "Harbour &amp; coast" in populated
+        assert empty_text not in populated and "Excluded " not in populated
+
+        botany = rows[3]
+        alias = dict(botany, id="botany-alias")
+        sparse = show([botany, botany, alias] + rejected, dict(urls, **{"botany-alias": urls["botany"]}))
+        assert exploration(sparse).links() == [urls["botany"]]
+        withdrawn = dict(urls)
+        del withdrawn["botany"]
+        assert not exploration(show([botany] + rejected, withdrawn)).tags("ul")
+        for empty in (show([], {}), show(rejected), show([botany], withdrawn)):
+            assert empty_text in empty and not exploration(empty).links()
+            assert Markup(empty).tags("form", role="search", action=root)
+            assert Markup(empty).tags("a", href=f"/requests/?lang={lang}")
+
+        project = {"id": "omniscenda", "title": "Omniscenda"}
+        project_path = root + "project"
+        project_urls = dict(urls, omniscenda=project_path + suffix)
+        with_project = show(rows + [project], project_urls)
+        assert len(exploration(with_project).links()) == 2
+        project_only = show([project] + rejected, project_urls)
+        assert empty_text in project_only
+        for route in (project_path, project_path + "/technical", f"/{lang}/history/omniscenda"):
+            assert Markup(project_only).links().count(route + suffix) == 1
+        assert 'class="project-links"' not in show([project])
+
+
+def reader_route_checks():
+    external = "https://example.invalid/report?table=1&format=full#measurements"
+    locator = external + " — Table 1, row 4 — exact value"
+    explicit = "http://example.invalid/legacy-report"
+    for lang, locale, related, relation, visit in [
+        ("en", "en-gb", "Related subjects", "Related subject", "Open the source (external site)"),
+        ("fr", "fr-ca", "Sujets liés", "Sujet lié", "Consulter la source (site externe)"),
+    ]:
+        detail = f"/{lang}/sources/current-source?lang={locale}"
+        related_url = f"/{lang}/wiki/report%C3%A9?lang={locale}"
+        other_lang = "en" if lang == "fr" else "fr"
+        urls = {
+            "other": related_url,
+            "external": "https://example.invalid/article",
+            "wrong-language": f"/{other_lang}/wiki/other",
+            "technical": f"/{lang}/wiki/other/technical",
+            "encoded-slash": f"/{lang}/wiki/other%2Ftechnical",
+        }
+        source = {
+            "id": "child:8:s1", "title": 'Source & "report"', "url": "", "locator": locator,
+            "internal": detail, "attribution": "Synthetic publisher",
+        }
+        page = article(lang)
+        page["sources"] = [source]
+        page["body"][0].update(text="Read [the related article](other).", refs=[source["id"], "missing"])
+        technical = page["technical"]
+        technical["sources"] = [{**source, "id": "s1"}]
+        technical["facts"] = [{"label": "Synthetic fact", "value": 4, "refs": ["s1"]}]
+        technical["relations"] = [
+            {"target": "other", "kind": "related_to", "label": "Linked article"},
+            *({"target": key, "kind": "related_to", "label": f"Excluded {key}"}
+              for key in ("withdrawn", "external", "wrong-language", "technical", "encoded-slash")),
+        ]
+
+        def show(technical_view=False, paths=urls):
+            return render(page, paths, lang, QUERY, technical=technical_view, contentLanguage=locale)
+
+        for technical_view in (False, True):
+            html = show(technical_view)
+            markup = Markup(html)
+            assert "Excluded " not in html and "related_to" not in html
+            assert (f'<small class="context">{relation}</small>' in html) == technical_view
+            assert sum(a.startswith(related_url + "&q=") for a in markup.links()) == 2
+            assert markup.tags("a", href=detail)
+            assert markup.tags("a", href=external, rel="noreferrer", **{"aria-label": f'{visit} — {source["title"]}'})
+            assert "example.invalid — Table 1, row 4 — exact value" in html
+            assert locator.replace("&", "&amp;") not in html and "Synthetic publisher" in html
+            assert markup.tags("a", href="#os-sources-1")
+            assert markup.tags("li", id="os-sources-1", tabindex="-1")
+            assert "#os-sources-2" not in markup.links()
+            if technical_view:
+                assert markup.tags("a", href="#os-technical-sources-1")
+                assert markup.links().count(detail) == 2
+            else:
+                assert f'<h2 id="os-related" tabindex="-1">{related}</h2>' in html
+                assert markup.tags("a", href="#os-related")
+
+        separator = "\u202f—\u2009"
+        unicode_locator = external + separator + "Table 1, row 4 — exact value"
+        for url in ("", external):
+            source.update(url=url, locator=unicode_locator)
+            html = show()
+            assert "example.invalid" + separator + "Table 1, row 4 — exact value" in html
+            assert unicode_locator.replace("&", "&amp;") not in html
+            assert Markup(html).tags("a", href=external, rel="noreferrer")
+        source["url"] = ""
+
+        for candidate in (
+            "http://example.invalid/report — Table",
+            "//example.invalid/report — Table",
+            "javascript:alert(1) — Table",
+            "https://name:secret@example.invalid/report — Table",
+            "https://name:secret@example.invalid/report\u202f—\u2009Table",
+            "https:///report — Table",
+            "https://example.invalid/bad path — Table",
+            "https://example.invalid/report",
+            "https://example.invalid/report — ",
+            "Table in https://example.invalid/report — Row 4",
+        ):
+            source["locator"] = candidate
+            markup = Markup(show())
+            assert markup.tags("a", href=detail)
+            assert not markup.tags("a", rel="noreferrer")
+
+        source.update(url=explicit, locator=locator)
+        assert Markup(show()).tags("a", href=explicit, rel="noreferrer")
+        assert not Markup(show()).tags("a", href=external)
+        source["locator"] = explicit + " — Table 1"
+        html = show()
+        assert '<span class="context">example.invalid — Table 1</span>' in html
+        assert Markup(html).tags("a", href=explicit, rel="noreferrer")
+        source["url"] = "https://example.invalid/bad path"
+        assert not Markup(show()).tags("a", rel="noreferrer")
+        source.update(url="", locator="Table 1")
+        del source["internal"]
+        assert 'class="source-actions"' not in show()
+
+        # Simulate the next projection after withdrawal, with unresolved stale references.
+        page["sources"] = []
+        technical["sources"] = []
+        paths = {key: url for key, url in urls.items() if key != "other"}
+        for technical_view in (False, True):
+            html = show(technical_view, paths)
+            markup = Markup(html)
+            assert "Linked article" not in html and "Excluded " not in html
+            assert "Source &amp;" not in html
+            assert not markup.tags("ul", **{"class": "related"})
+            assert not markup.tags("a", rel="noreferrer")
+            assert all(not url.startswith(("#os-related", "#os-sources", "#os-technical-sources", related_url, detail))
+                       for url in markup.links())
+
+
 def main():
     pages = scenarios()
     for lang, other, nav, subarticle_link in [
@@ -213,9 +558,8 @@ def main():
         home = pages[f"{lang}_home"]
         assert Markup(home).tags("main", **{"class": "frame atlas"})
         home_links = Markup(home).links()
-        for target in ("parent", "third", "fourth"):
-            assert has_destination(home_links, urls[target])
-        for target in ("child", "group-echo", "help", "external"):
+        assert sum(has_destination(home_links, urls[target]) for target in ("parent", "third", "fourth", "child")) == 3
+        for target in ("group-echo", "help", "external"):
             assert not has_destination(home_links, urls[target])
         for omitted in ("Outside the projection", "Untrusted URL", "Repeated example"):
             assert omitted not in home
@@ -263,7 +607,7 @@ def main():
         breadcrumb = technical.split('<nav class="page-location"', 1)[1].split('</nav>', 1)[0]
         assert f'href="/{lang}/wiki/?lang={locale}"' in breadcrumb
 
-    assert 'class="atlas-examples"' not in render(None, {}, "en", home=EXAMPLES)
+    home_checks()
     assert not Markup(render(None, {}, "fr", error="Page indisponible.")).tags("main", **{"class": "frame atlas"})
     assert 'hreflang=' not in render(article("en"), urls_for("en"), "en")
     assert 'hreflang=' not in render(article("en"), urls_for("en"), "en", alternate="/fr/wiki/")
@@ -275,6 +619,9 @@ def main():
     assert invalid.tags("input", name="lang", value="en-ca")
     assert invalid.tags("h1", id="query-error")
     detail_checks()
+    source_fact_language_checks()
+    reader_route_checks()
+    technical_source_checks()
     print("Wiki rendering checks passed in French and English.")
 
 

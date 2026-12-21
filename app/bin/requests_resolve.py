@@ -12,6 +12,7 @@ FACT_LABELS = {
     "birth_place": ("birthplace", "birth place", "place of birth", "lieu de naissance"),
     "death_date": ("death date", "date of death", "died", "date de deces", "deces"),
     "release_date": ("release date", "date of release", "date de sortie", "date de parution"),
+    "inventory_number": ("inventory number", "numero d inventaire"),
     "height": ("height", "hauteur"),
 }
 
@@ -456,7 +457,7 @@ def _fact_matches(article, predicate):
     facts = [row for row in _rows(article, "facts") if row.get("target") is None]
     exact = [row for row in facts if isinstance(row.get("label"), str) and _normalize(row["label"]) == predicate]
     key = FACT_KEYS.get(predicate)
-    if exact or key is None:
+    if key is None or (exact and key != "inventory_number"):
         return exact
     return [
         row for row in facts
@@ -569,12 +570,21 @@ def _coverage(part, article, predicate, catalogue, *, stored_kind=None):
         return _measure_coverage(part, article, predicate, measure)
 
     facts = _fact_matches(article, predicate) if consider_facts else []
+    inventory = FACT_KEYS.get(predicate) == "inventory_number"
+    if inventory and not facts:
+        return [], [_gap(part, "fact", predicate, "coverage_unavailable", subject_id,
+                         predicate="inventory_number")]
     if facts:
         answers = []
+        uncertain = False
         for fact in facts:
             status = fact.get("status")
             value = fact.get("value")
             sources = _sources(article, fact.get("refs"))
+            if inventory and (status != "documented" or type(value) not in (str, int)
+                              or not str(value).strip() or not sources):
+                uncertain = True
+                continue
             if status not in ("documented", "estimated", "disputed") or type(value) not in (
                 str, int, float, bool
             ) or not sources:
@@ -584,7 +594,7 @@ def _coverage(part, article, predicate, catalogue, *, stored_kind=None):
             answer.update(status=status, reason=fact.get("reason", ""))
             answers.append(answer)
         gaps = []
-        if not answers:
+        if not answers or uncertain:
             gaps.append(_gap(part, "fact", predicate, "value_unavailable", subject_id,
                              predicate=FACT_KEYS.get(predicate)))
         elif any(answer["status"] == "disputed" for answer in answers) or len({

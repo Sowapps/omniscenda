@@ -19,3 +19,7 @@ Extend the existing decision comparison with exact input revisions across the wh
 Extend reconciliation beyond failed wiki effects. Report uncertain outcomes and receipts. Sample by risk, source independence, subject group and error rate. Document sample selection and uncertainty before comparing programmes or providers.
 
 Define an authorized adjudication queue for challenges and a historical comparison workflow for frozen samples containing superseded decisions. Neither action may overwrite the controlling decision.
+
+## Catalogue growth checks
+
+The isolated [catalogue growth checks](../../decisions/README.md) cover correction, challenge, dissent, withdrawal, export changes and recovery. Confirm target identity, existing data, rights, credentials and an independent restorable backup before a hosted transfer. Rehearse conflicts on a disposable copy. Require a separate transfer decision and an explicit rollback plan.

@@ -158,13 +158,15 @@ async function main() {
             await guide.locator(':scope > summary').focus();
             await page.keyboard.press('Enter');
             const groups = guide.locator('.query-list details');
-            assert.equal(await groups.count(), 4);
+            assert.equal(await groups.count(), 5);
             for (const summary of await groups.locator('summary').all()) {
                 await summary.click();
                 await checkWidth();
             }
             const queries = (await groups.locator('a').evaluateAll(nodes => nodes.map(node => node.href)));
-            assert.equal(new Set(queries).size, 32);
+            assert.equal(new Set(queries).size, 34);
+            const radius = family === 'fr' ? 'rayon moyen volumétrique' : 'volumetric mean radius';
+            assert.equal(queries.filter(url => new URL(url).searchParams.get('q').includes(radius)).length, 2);
             assert(queries.every(url => new URL(url).searchParams.get('lang') === locale));
             await groups.nth(2).locator('summary').click();
             await groups.nth(2).locator('a').first().click();

@@ -7,7 +7,9 @@ explicitly when it differs from `general`.
 
 ```sh
 python3 -IB tools/dev/corpus.py queue --key-file /path/to/authorized.key
+python3 -IB tools/dev/corpus.py queue --pages 3 --domain catalogue --key-file /path/to/authorized.key
 python3 -IB tools/dev/corpus.py request need-example --domain catalogue --revision 2 --key-file /path/to/authorized.key
+python3 -IB tools/dev/corpus.py request need-example --scope review --domain catalogue --revision 2 --key-file /path/to/authorized.key
 python3 -IB tools/dev/corpus.py acquisition-job acquisition-example --revision 4 --key-file /path/to/authorized.key
 ```
 
@@ -21,11 +23,18 @@ reads. The tool has no third-party Python dependencies or installation step.
 
 ## Find and resume work
 
-Start with `queue` for a first page of up to 20 items per granted list.
-The summary uses A20, A02, P04, D01, D08 and O14. Follow the returned
-`inspect` arguments with the same credential. If `hasMore` is true use
-the listed application command with its own cursor. Queue visibility
-depends on the actor and domain. A listed item can still have restrictions.
+`queue` reads one page of up to 20 items per granted list by default.
+`--pages` accepts 1 through 5 and sets the maximum per list. The summary
+uses personal A20, A02, P04, D01, D08 and O14. It follows each list's own
+cursor and keeps the first observation of each ID within that list.
+`hasMore` describes the final page read. The desk keeps cursors private.
+Repeated or invalid cursors stop the command with exit 1 and no report.
+
+In multi-page mode the desk refreshes domain grants before further list
+reads and before reporting. Losing a list grant during the scan stops the
+command. Follow the returned `inspect` arguments with the same credential.
+The application checks access to the item on each read. A scan spans
+separate reads, so concurrent changes can affect coverage and revisions.
 
 For writes, use the standard application command with the actual current
 revision, original actor where required and a stable request ID. Never
@@ -56,6 +65,22 @@ and [decision workflow](../../app/manual/decisions.md).
 | `job` | O15 `job:show` | Job ID. Shows job status and stop or recovery flags. For an acquisition job, follow W05 for usage and effect reconciliation status. |
 | `acquisition-job` | W05 `worker:queue` | Acquisition job ID. Shows queue blockers, unresolved usage and uncertain effects. |
 | `result` | A11 `acquisition:result` | Acquisition result ID. Shows review status and whether current evidence permits access to the result details. |
+
+`request --scope review` uses A21's private editorial scope. It requires
+A21, A23 and D09 in the selected domain. A21 checks access to the receipt
+and the desk refreshes domain grants before reporting. `intakeOrigins`
+shows recorded request revisions, assessment, part, target and proposal
+IDs, and linked proposal revisions. Each projected applied decision
+contains its ID, reviewed and applied subject revisions, controlling and
+effective flags, and a fixed wiki effect status when present. Follow-up
+reads use those explicit IDs and current grants. D09 checks access again.
+
+The report includes up to 20 origins and up to 20 applied decisions per
+origin, in the order A21 returns them. `originCount` and
+`appliedDecisionCount` give the respective totals. Reasons, requester and
+linking actor details, request wording and raw decisions stay private.
+An empty trace records zero links. A stale `--revision` returns exit 3
+and suppresses the trace and follow-ups.
 
 Retain the identifiers returned by the originating workflow. The same
 identifier works for an authorized console lookup after web intake. A29
@@ -95,8 +120,8 @@ return its receipt even when new pages are temporarily blocked.
 - The report carries operational IDs, revisions, fixed labels and counts.
   Keep it within the audience allowed to see those identifiers. The
   wrapper never emits request text, drafts, evidence, raw errors, usage
-  amounts, raw checkpoints or credential paths. Pagination exposes only
-  the A15 numeric read cursor and binds the next read to the job revision.
+  amounts, raw checkpoints or credential paths. The A15 numeric read
+  cursor is included in its revision-bound follow-up arguments.
 
 Run the isolated tests with
 `python3 -IB tools/dev/tests/corpus.py`. They validate the checked-in

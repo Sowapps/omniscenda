@@ -132,7 +132,9 @@ function sourceRecord(array $state, string $lang, array $input): array
     foreach ($index as $source) {
         foreach ($source['references'] as $ref) {
             if ($ref['citationId'] === $input['id'] || citationKey($ref['citationId']) === $input['id']) {
-                return ['id'=>citationKey($ref['citationId']), 'article'=>$ref['id'], 'revision'=>$ref['revision'],
+                // The citation ID binds the subject revision. The backlink describes the resolved page.
+                $revision = (int) explode(':', $ref['citationId'], 3)[1];
+                return ['id'=>citationKey($ref['citationId']), 'article'=>$ref['id'], 'revision'=>$revision,
                     'source'=>array_diff_key($source, ['references'=>true]), 'locator'=>$ref['locator'],
                     'attribution'=>$ref['attribution'], 'quotation'=>null,
                     'quotationReason'=>'No quotation in the public citation projection.'];
