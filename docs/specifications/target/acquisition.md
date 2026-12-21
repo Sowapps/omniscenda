@@ -14,6 +14,8 @@ Track real acquisition and review usage by channel, work item and attempt wherev
 
 Before any authorized production transfer, rehearse preservation of approved revisions, stable identities, links, citations, decisions and rights on an isolated destination. Verify that private requests remain private and the comparison results survive the transfer. Provider, budget, publication and production access require their own decisions.
 
+The initial pilot exposed a gap between request intake and the comparison guide. Recognize unambiguous length, elevation and maximum-depth needs in French and English. Keep a disputed or qualified measurement distinct from an unconditional answer. Test these cases through the normal request service. Exercise a staged import and a scheduled run in a disposable instance, including retry and refusal paths. Trace each resulting proposal to the source attempt or import item and keep unresolved approvals explicit.
+
 ## From need to coverage
 
 Store normalized interpretations separately from the original wording and revision history. Reconcile repeated or partially satisfied requests as coverage evolves. Keep unresolved parts independent across clarification, namesakes and changes of evidence.
