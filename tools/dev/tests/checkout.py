@@ -59,7 +59,9 @@ with tempfile.TemporaryDirectory() as tmp:
             finally:
                 conn.close()
         if args.browser:
-            sp.run(["node", Path(__file__).with_name("wiki.cjs")], check=True, timeout=45,
+            # The full journey follows catalogue links at six language/width pairs.
+            # Keep each browser action bounded separately in wiki.cjs.
+            sp.run(["node", Path(__file__).with_name("wiki.cjs")], check=True, timeout=90,
                    env=dict(os.environ, OS_PRIVATE_PORT=str(port)))
         print("PASS application-only install, repeat startup, public wiki and API, protected requests")
     finally:
