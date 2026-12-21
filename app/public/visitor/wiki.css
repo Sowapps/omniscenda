@@ -292,7 +292,7 @@ button, input { font: inherit; }
 .atlas-examples { padding-block: 1.25rem 1.5rem; }
 .atlas-examples h2 { margin-block: 0 .35rem; }
 .atlas-examples .destinations {
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
   column-gap: clamp(1rem, 3vw, 3rem);
   margin-block: 0;
 }

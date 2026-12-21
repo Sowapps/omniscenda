@@ -75,6 +75,11 @@ def exercise():
     os.umask(0o077)
     with tempfile.TemporaryDirectory() as name:
         app = Instance(Path(name).resolve()/"instance", install=True)
+        def catalogue():
+            return json.loads(subprocess.check_output(["php","bin/catalogue.php","fr","read"],
+                              cwd=APP, env=dict(os.environ, OS_PRIVATE_HOME=app.home)))["articles"]
+        baseline = catalogue()
+        existing = {article["id"] for article in baseline}
         author = app.account("author", ["A10","A13","P03","P07","P08","P10","O18","O19"])
         reviewer = app.account("reviewer", ["D01","D02","D03","D04","D05","P11"])
         evidence = app.evidence(author)
@@ -100,18 +105,15 @@ def exercise():
         notice = next(item for item in inbox["items"] if item.get("kind") == "proposal-outcome")
         app.call(author, "O19", id=notice["id"], revision=notice["revision"])
         assert not app.call(author, "O18", state="unread")["items"]
-        def catalogue():
-            return json.loads(subprocess.check_output(["php","bin/catalogue.php","fr","read"],
-                              cwd=APP, env=dict(os.environ, OS_PRIVATE_HOME=app.home)))["articles"]
         articles = catalogue()
         project, = [article for article in articles if article["id"] == "omniscenda"]
-        added, = [article for article in articles if article["id"] != "omniscenda"]
+        added, = [article for article in articles if article["id"] not in existing]
         assert added["title"] == claims[0]["text"]
         profile = dict(id="Registre fictif", edition="Edition 1", classification="identified",
                        grants=[{"use": use} for use in ("read","reference","store")])
         blocked = app.call(app.root, "S02", **profile, revision=0, reason="Review the use permission",
                            restrictions=[{"use":"reference"}])
-        assert catalogue() == [project]
+        assert catalogue() == baseline
         app.call(app.root, "S02", **profile, revision=blocked["profile"]["revision"],
                  reason="Confirmed permission", restrictions=[])
         assert catalogue() == articles
@@ -206,7 +208,7 @@ def exercise():
         app.expect_read_error(404, "R03", **citation_query)
         app.expect_read_error(409, "R02", snapshot=before_withdrawal["snapshot"], **article_query)
         assert app.call(None, "R02", id=project["id"], lang="fr")["article"]["id"] == project["id"]
-        assert catalogue() == [project]
+        assert catalogue() == baseline
         print("Discovery, publication, backup, linked challenge, retained dissent and reader withdrawal passed.")
 
 

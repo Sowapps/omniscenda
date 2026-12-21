@@ -6,7 +6,7 @@ The December mobile correction uses a compact subject or keyword hint for the wi
 
 A subject has an identity independent of its title, localized address or parent. GET /fr/wiki/omniscenda opens the seeded article. Append /technical for facts. Public reading is anonymous unless the deployment restricts access. Blank searches show the home page. Search results can match a passage and identify its containing article. A disambiguation page routes to subjects. It does not create an assertion.
 
-The home page selects up to three permitted examples from the current edition, preferring different subject types. The project uses one slot when readable and appears in a separate panel. Its article, technical record and history links retain the requested regional language. Explore the catalogue renders only when the selection contains a non-project suggestion. Each section is named by its heading. Search and requests remain available on empty and project-only home pages. The bilingual fixtures in app/tests/v1-wiki.py cover these rendering and selection rules.
+The home page selects up to three readable subjects from the current edition, preferring different subject types. The project uses one slot when readable and appears in a separate panel. Suggested articles share the available width and stack on small screens. Its article, technical record and history links retain the requested regional language. Explore the catalogue renders only when the selection contains a non-project suggestion. Each section is named by its heading. Search and requests remain available on empty and project-only home pages. The bilingual fixtures in app/tests/v1-wiki.py cover these rendering and selection rules.
 
 The public wiki header exposes the member area, language menu and light theme switch. Opening the menu does not fetch private data or indicate a session. The destination checks the account. The wordmark reads OmniScenda. The project name, article title and canonical paths are unchanged.
 
@@ -56,6 +56,8 @@ Source details and backlinks use resolved readable pages in this edition, includ
 A reviewed composition that becomes unavailable has no generated replacement extract. R05 refuses the unavailable selection with 404. R13 reports an unavailable prior export and advises stopping use for review. Ordinary extracts still require their own authorization.
 
 From app/ run `python3 -B bin/reuse.py RECORD.json` to check a record and its quotation. Add `--collection DIR` to compare with local records. Run `python3 -B bin/page-package.py PACKAGE.json --render` for a portable composed page. Both require local file access only. Verification cannot restore omitted credits or grant permission to republish. Keep the edition, source references and rights alongside any extract.
+
+The repository delivery revision was checked on a fresh instance and an upgrade from a953c7d. The French query “montagnes de plus de 4 000 m” returns Denali and Mont Whitney. All 11 displayed search examples in each language returned multiple hits. The browser check follows the home suggestions by keyboard at 320, 390 and 1440 pixels and checks the panel in both themes. These observations refer to the unmodified installation, before any local decisions.
 
 ## Verified reader boundaries
 

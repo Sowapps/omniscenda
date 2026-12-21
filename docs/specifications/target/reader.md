@@ -2,7 +2,7 @@
 
 ## Catalogue on the home page
 
-Under the [repository catalogue clarification](../../decisions/README.md), verify the [home page contract](../current/wiki.md#navigation) on FORGE. Check each link on a populated home page and the visual separation between catalogue and project at phone and desktop widths in both themes. Follow links by keyboard in both languages. Verify the search “montagnes de plus de 4 000 m” with Denali and Mount Whitney. Include editions with only the project article and with restricted articles in integration checks.
+Under the [repository catalogue clarification](../../decisions/README.md), verify the [home page contract](../current/wiki.md#navigation) on FORGE. Compare the hosted inventory, home links and the search “montagnes de plus de 4 000 m” against the installed baseline. Explain any missing results or local restrictions.
 
 ## Typed search
 

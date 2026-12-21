@@ -215,9 +215,10 @@ async function main() {
                 if (lang === 'fr' && width === 320) {
                     const query = encodeURIComponent('montagnes de plus de 4 000 m');
                     assert.equal((await page.goto(origin + wikiPath + '?q=' + query)).status(), 200);
-                    for (const slug of ['denali-montagne', 'mont-whitney']) {
-                        await checkLink(page.locator('main'), wikiPath + slug);
-                    }
+                    const hits = await page.locator('main .destinations a').evaluateAll(
+                        links => links.map(link => new URL(link.href).pathname));
+                    assert(hits.includes(wikiPath + 'denali-montagne'));
+                    assert(hits.includes(wikiPath + 'mont-whitney'));
                     await page.goto(origin + wikiPath);
                 }
                 const project = page.locator('.project-links');

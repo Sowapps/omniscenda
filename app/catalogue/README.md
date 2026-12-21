@@ -1,6 +1,10 @@
-# First request catalogue
+# Omniscenda catalogue
 
-These are original French research questions. They contain no acquired answers or copied articles. The catalogue covers 20 domains in 100 groups. Each group links ten subjects to a question. The item key identifies the request permanently, independently of spelling, rank or future article IDs.
+See [approved knowledge](#approved-knowledge) for the articles installed with the application.
+
+## Initial research requests
+
+These are original French research questions. They contain no acquired answers or copied articles. The backlog covers 20 domains in 100 groups. Each group links ten subjects to a question. The item key identifies the request permanently, independently of spelling, rank or future article IDs.
 
 From the application directory, preview newline-delimited JSON without credentials or network access.
 
