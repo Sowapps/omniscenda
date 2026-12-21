@@ -8,6 +8,8 @@ Separate the author, evidence check, review and decision by attributable mandate
 
 Exercise [the complete acquisition flow](acquisition.md) with no human action between intake and a readable, cited article. Test challenges, corrections, withdrawal, conflicting sources, insufficient rights, expired grants, exhausted budgets and recovery after interruption. Unresolved evidence must lead to a reasoned deferral or refusal without blocking unrelated work. Keep administrative provisioning, provider credentials and production deployment separate from editorial authority.
 
+Check the verifier's ability to maintain edition-specific profiles without replacing explicit human rulings. Revalidate delegated authority before applying a decision. Confirm an independent automated reassessment and a protected human intervention. Preserve a role through suspension, restoration and recovery. Confirm affirmative and negative paths in the console, HTTP and the Office account form.
+
 ## Sources as subjects
 
 Link publishers, outlets and journals to independent knowledge subjects while preserving separate edition-specific credibility, quotation rights and claim support. Record methods, oversight, expertise, corrections and independent corroboration alongside provenance and adverse findings. Treat contested or potentially harmful claims according to the evidence required. Neither popularity, category nor political label establishes truth.
