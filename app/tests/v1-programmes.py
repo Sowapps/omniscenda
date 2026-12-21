@@ -239,7 +239,12 @@ class Programmes(unittest.TestCase):
         plan = self.plan()
         job = self.call("A08", self.run_data(plan))["job"]
         attempt = {"id": job["id"], "revision": job["revision"], "attemptId": job["attempts"][0]["id"]}
-        claimed = self.transact("A08", lambda ctx: claim_acquisition_attempt(ctx, attempt), actor=WORKER)
+        def claim():
+            return self.transact("A08", lambda ctx: claim_acquisition_attempt(ctx, attempt), actor=WORKER)
+        self.reject(403, claim)
+        # Reproduce an already claimed, unleased job from an older local worker.
+        with mock.patch("v1_accounts.programme_worker", return_value=None):
+            claimed = claim()
         report = self.report(jobId=job["id"], jobRevision=claimed["job"]["revision"],
                              attemptId=claimed["attemptId"])
         self.reject(409, self.call, "A10", report, actor=WORKER)

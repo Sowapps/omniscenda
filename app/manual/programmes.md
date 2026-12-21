@@ -114,11 +114,12 @@ Expiry does not clear an unresolved debit.
 
 O14 and O15 read `job` records. O16 must preserve attempts, the checkpoint and
 the reservation when marking a job stopped. An authorized human or meter
-service confirms actual use through A18. The trusted local worker accepts an
-acquisition attempt through `claim_acquisition_attempt(ctx, data)`, with a
-service A08 grant and `id`, `revision` and `attemptId`. Claiming the attempt
-rechecks the plan, pause, window, worker ceiling and capacity, and binds A10
-to the assigned worker. O17 uses `retry_acquisition(ctx, data)`, with the
+service confirms actual use through A18. For HTTP or console reports, claim
+through A27 with the worker host. Keep the same host and worker for A10.
+The earlier `claim_acquisition_attempt(ctx, data)` helper is internal to the
+trusted legacy worker. It uses A08 and binds the internal result handler to
+the assigned worker without issuing a host lease. Never mix that helper
+with a routed A10. Dedicated programme services must use A27. O17 uses `retry_acquisition(ctx, data)`, with the
 job `id`, `revision`, previous `attemptId`, `expiresAt` and `reason`.
 The original slot, plan revision and checkpoint apply. The previous debit
 must be settled. A stopped job requires the founder or a trusted

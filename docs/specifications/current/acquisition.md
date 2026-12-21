@@ -10,6 +10,8 @@ Qualification on 21 December covered a 24-article development catalogue, three s
 
 The recovery update rechecks D04 for legacy agents too. A suspended or revoked reviewer blocks an outstanding decision. Current evidence applies human refusals and time limits per use across automated renewals. A native wiki receipt can report `readerVisibleAtApply` separately from processing status. See the [decision contract](../../../app/manual/decisions.md). Programme service leases are bounded by author, account and grant validity. A10 requires the assigned active attempt for this service. A26 preserves new package registrations through recovery, and a committed A29 page can replay while new imports are blocked. [Reconciliation](../../../app/manual/maintenance.md) checks import continuity.
 
+D03 and D09 suppress evidence details once the citation right expires, including historical assessments. A projection outside the general reader catalogue cannot report reader visibility. The trusted local worker helper is for internal legacy claim and report calls. Routed A10 requires a matching A27 lease even on a legacy service.
+
 Unless explicitly marked local, operations below require an authorized actor in the relevant domain. A job, personal request, subject and editorial decision each have their own identity and lifecycle. Use the contract lookup for required path fields, revision numbers, responses and grants.
 
 | Stage | Entry and result |

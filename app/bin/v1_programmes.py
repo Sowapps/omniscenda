@@ -500,7 +500,9 @@ def run_plan(ctx, data):
 
 
 def claim_acquisition_attempt(ctx, data):
-    """Claim a queued attempt through a trusted, locally authorized worker."""
+    """Internal legacy pairing only. Routed reports require A27 instead."""
+    from v1_accounts import programme_worker
+    require(programme_worker(ctx) is None, "A programme service must claim through A27.", 403)
     require(ctx.op == "A08" and (ctx.admin or ctx.actor.get("kind") == "service"),
             "A scoped worker is required.", 403)
     job = current(ctx, "job", data)

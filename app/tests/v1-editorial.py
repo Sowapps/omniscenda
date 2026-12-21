@@ -59,6 +59,8 @@ class EditorialAutonomy(unittest.TestCase):
                               ceiling=10, expires=expires)
             self.assertEqual(grant["principal"], actor["id"])
             self.assertEqual(set(grant["actions"]), set(actions))
+            self.call(founder, "O07", principal=actor["id"], actions=actions,
+                      domain="optics", ceiling=10, expires=expires)
             self.keys[role] = key
             self.agents[role] = actor["id"]
 
@@ -76,7 +78,7 @@ class EditorialAutonomy(unittest.TestCase):
                     "token": secrets.token_hex(12), "body": json.dumps(body)})
 
     def act(self, role, op, /, **body):
-        return self.call(self.keys[role], op, **body)
+        return self.call(self.keys[role], op, domain=getattr(self, "domain", "general"), **body)
 
     def read(self, op, **body):
         return self.call(None, op, public=True, lang="en", **body)
@@ -196,6 +198,18 @@ class EditorialAutonomy(unittest.TestCase):
         wiki, = [e for e in applied["effects"] if e["target"] == "wiki"]
         self.assertIs(wiki["readerVisibleAtApply"], visible)
         self.assertEqual(self.act("validator", "D13", **effect), applied)
+
+    def test_other_domain_cannot_claim_public_visibility(self):
+        self.domain = "optics"
+        evidence = self.verify_evidence()
+        draft = self.act("author", "P03", title=TITLE, statement=STATEMENT, locale="en",
+                         claims=[CLAIM], sources=[evidence["evidenceId"]])
+        submitted = self.submit(self.act("author", "P07", id=draft["id"], revision=draft["revision"]))
+        self.apply(submitted, self.assess(submitted, evidence), visible=False)
+        self.assertEqual(self.read("R01", q="Zelvar")["hits"], [])
+        with self.assertRaises(Problem) as failure:
+            self.read("R01", q="Zelvar", domain="optics")
+        self.assertEqual(failure.exception.status, 404)
 
     def test_approval_without_display_permission_stays_private(self):
         from unittest.mock import patch

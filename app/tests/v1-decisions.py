@@ -63,7 +63,7 @@ class DecisionsTest(unittest.TestCase):
             self.call(op, data, actor, domain)
         self.assertEqual(failure.exception.status, status)
 
-    def create(self, key="song", kind="proposal", with_evidence=True, cycle=False):
+    def create(self, key="song", kind="proposal", with_evidence=True, cycle=False, cite_until=None):
         def seed(ctx):
             evidence = []
             if with_evidence:
@@ -72,6 +72,7 @@ class DecisionsTest(unittest.TestCase):
                     "source": "register", "edition": "edition1", "locator": "p. 7", "digest": "a" * 64, "authenticatedByController": "curator",
                     "status": "active", "origin": "original", "custody": "retained", "authenticated": True,
                     "rights": {"cite": True, "retain": True}, "upstream": evidence if cycle else [],
+                    "expires": {"cite": cite_until},
                 })
             row = ctx.save(kind, key, {
                 "status": "pending", "authorController": AUTHOR["controller"], "evidence": evidence,
@@ -338,6 +339,22 @@ class DecisionsTest(unittest.TestCase):
                 self.refused(409, "D02", {"id": case["id"], "revision": case["revision"], "duration": 30}, AGENT)
                 self.assertEqual(self.context("D03").get("review", case["id"]), case)
                 self.assertEqual(self.call("O15", {"id": job_id}, stopper)["job"], stop["job"])
+
+    def test_expired_citation_hidden_from_review_and_decision_history(self):
+        assessed = self.assess(self.create(cite_until=self.now + 5))
+        decision = self.record(assessed)
+        for offset in (4, 1):
+            self.now += offset
+            for op, key in (("D03", assessed["id"]), ("D09", decision["id"])):
+                detail = self.call(op, {"id": key})
+                assessment = detail["review"]["assessment"] if op == "D03" else detail["assessment"]
+                evidence = assessment["evidence"]["items"]["song-evidence"]
+                if op == "D03":
+                    self.assertEqual(detail["evidence"]["items"]["song-evidence"], evidence)
+                if offset == 4:
+                    self.assertEqual(evidence["locator"], "p. 7")
+                else:
+                    self.assertEqual(evidence, {"revision": 1, "unavailable": True})
 
     def test_evidence_revision_and_current_eligibility(self):
         case = self.create("changed")

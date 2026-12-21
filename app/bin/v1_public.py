@@ -91,7 +91,7 @@ def apply(ctx, notice):
                 require(visible is not None,"The selected change cannot be applied.",409)
             if visible:
                 reserve(ctx,key)
-    return complete_publication(ctx, notice["id"], notice["revision"], reader_visible=visible is not None)
+    return complete_publication(ctx, notice["id"], notice["revision"], reader_visible=ctx.domain == "general" and visible is not None)
 
 
 def process(ctx, output):

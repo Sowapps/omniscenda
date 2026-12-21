@@ -307,11 +307,11 @@ def review_show(ctx, data):
 
 
 def visible_snapshot(ctx, snapshot):
+    from v1_drafts import evidence_right
     items = {}
     for key, entry in snapshot["items"].items():
         current = ctx.get("evidence", key, optional=True)
-        rights = current.get("rights") if current else None
-        if (isinstance(rights, dict) and rights.get("cite") is True
+        if (evidence_right(current, "cite", ctx.now)
                 and current.get("status") not in ("withdrawn", "restricted", "declined", "excluded", "revoked")):
             items[key] = entry
         else:
