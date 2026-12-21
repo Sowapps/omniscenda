@@ -16,6 +16,8 @@ Before any authorized production transfer, rehearse preservation of approved rev
 
 The initial pilot exposed a gap between request intake and the comparison guide. Recognize unambiguous length, elevation and maximum-depth needs in French and English. Keep a disputed or qualified measurement distinct from an unconditional answer. Test these cases through the normal request service. Exercise a staged import and a scheduled run in a disposable instance, including retry and refusal paths. Trace each resulting proposal to the source attempt or import item and keep unresolved approvals explicit.
 
+In a staged import, distinguish an exact repeat from a conflicting row using the same stable key. The latter must enter quarantine with an explicit reason. Preserve the first result and its provenance. Test within and across pages and on replay. The supervisor must be able to list permitted work without knowing its identifier.
+
 ## From need to coverage
 
 Store normalized interpretations separately from the original wording and revision history. Reconcile repeated or partially satisfied requests as coverage evolves. Keep unresolved parts independent across clarification, namesakes and changes of evidence.
