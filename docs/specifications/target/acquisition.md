@@ -8,6 +8,8 @@ The [current coverage inventory](../current/acquisition.md#requests-discovery-an
 
 The [current handling of explicit properties](../current/acquisition.md) covers provisional targets for a single explicit label. Keep implicit or ambiguous requests outside that fallback.
 
+Before relying on a trial as a faithful migration, compare both inventories for missing revisions, identities, relation endpoints, aliases and content. Distinguish authorized suppression from accidental loss. Report differences without reintroducing hidden content. Keep reader restrictions and source custody separate. This trial adds no authority to deploy.
+
 ## Initial reference corpus
 
 For historical revisions without an overlapping current citation, keep the current safeguards. Investigate explicit, independently reviewed continuity of source permissions before permitting historical reading.
