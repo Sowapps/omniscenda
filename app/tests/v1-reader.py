@@ -187,6 +187,12 @@ def comparison_journey(home):
         measure = result["hits"][0]["measurement"]
         assert measure["originalLabel"] == "Overall height (m)" and measure["language"] == "en", measure
         assert measure["metres"] == "310.00000000000006", measure
+    row["facts"][0]["value"] = 0.00001
+    store(home, {"catalog": {"tower": row}})
+    for call in (read, search):
+        found = call("tour hauteur > 0,000009 m")
+        assert found["hits"][0]["measurement"]["metres"] == "0.00001"
+    row["facts"][0]["value"] = 310.00000000000006
     row["facts"].append({"label": "Hauteur totale", "status": "disputed", "value": "290–320 m",
                          "reason": "Range", "refs": ["s1"]})
     store(home, {"catalog": {"tower": row}})

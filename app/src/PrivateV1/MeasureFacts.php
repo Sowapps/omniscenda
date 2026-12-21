@@ -97,7 +97,7 @@ final class MeasureFacts
 
             $context = $monument
                 ? self::monumentContext($metres, $date, $antenna, $original, $french)
-                : "{$item['title']} – {$item['value']}";
+                : "{$item['title']} – " . self::valueText($item['value']);
             $hits[$id] = [
                 'id' => (string) $id,
                 'title' => $page['title'],
@@ -183,13 +183,36 @@ final class MeasureFacts
         return "~\A(?:$label)$earlyUnit(?: (?:$marker) (?<date>$date)$suffix)?\z~";
     }
 
+    /** Expand numeric JSON without display rounding. Text facts keep their original spelling. */
+    public static function valueText(string|int|float $value): string
+    {
+        if (!is_float($value)) {
+            return (string) $value;
+        }
+        $json = json_encode($value, JSON_THROW_ON_ERROR);
+        if (!str_contains($json, 'e')) {
+            return $json;
+        }
+        [$mantissa, $exponent] = explode('e', $json);
+        $sign = str_starts_with($mantissa, '-') ? '-' : '';
+        [$whole, $fraction] = explode('.', ltrim($mantissa, '-')) + [1=>''];
+        $digits = $whole . rtrim($fraction, '0');
+        $point = strlen($whole) + (int) $exponent;
+        if ($point <= 0) {
+            return $sign . '0.' . str_repeat('0', -$point) . $digits;
+        }
+        if ($point >= strlen($digits)) {
+            return $sign . str_pad($digits, $point, '0');
+        }
+        return $sign . substr($digits, 0, $point) . '.' . substr($digits, $point);
+    }
+
     private static function measurement(string $label, array $labelParts, mixed $value, bool $monument): ?array
     {
         if (!is_string($value) && !is_int($value) && !is_float($value)) {
             return null;
         }
-        // A direct float-to-string cast rounds using PHP's display precision.
-        $number = MeasureQuery::normalize(is_float($value) ? json_encode($value, JSON_THROW_ON_ERROR) : (string) $value);
+        $number = MeasureQuery::normalize(self::valueText($value));
         $unit = self::UNIT;
         $valuePattern = '~\A(?<amount>' . self::NUMBER . ")\h*(?<unit>$unit)?\z~u";
         if (preg_match($valuePattern, $number, $valueParts, PREG_UNMATCHED_AS_NULL) !== 1) {

@@ -59,6 +59,14 @@ foreach (['fr', 'en'] as $lang) {
         }
     }
 }
+foreach ($request['numeric'] as $id => $expected) {
+    $one = [$id => $request['numericPages'][$id]];
+    $hit = PageSearch::lookup($one, 'tower height > 0.000009 m', 'en')['hits'][0] ?? null;
+    if (($hit['measurement']['metres'] ?? null) !== $expected || !str_contains($hit['context'], $expected)
+        || PageSearch::find($one, "tower height > $expected m", 'en') !== []) {
+        throw new LogicException("Unexpected numeric conversion for $id");
+    }
+}
 foreach ($request['cases'] as $case) {
     $query = $case['query'];
     $lang = $case['lang'];
@@ -285,7 +293,13 @@ def comparison_cases():
 
 
 def payload():
-    return {"pages": {lang: fixtures(lang) for lang in ("fr", "en")}, "cases": comparison_cases()}
+    numeric = {"small": (1e-5, "0.00001"), "tiny": (1.001e-5, "0.00001001"),
+               "large": (1.25001e20, "125001000000000000000"),
+               "near": (310.00000000000006, "310.00000000000006")}
+    return {"pages": {lang: fixtures(lang) for lang in ("fr", "en")}, "cases": comparison_cases(),
+            "numeric": {name: decimal for name, (_, decimal) in numeric.items()},
+            "numericPages": {name: page(name, "Tower", "en", fact("Height (m)", value))
+                             for name, (value, _) in numeric.items()}}
 
 
 def check_results(cases, results):
