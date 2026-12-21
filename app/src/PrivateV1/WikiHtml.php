@@ -123,7 +123,10 @@ final class WikiHtml
         $html .= ($isHome ? '' : $search) . '<div class="masthead-actions">'
             . self::memberMenu($lang, $t)
             . self::preferences($lang, $query, $t, $alternate)
-            . '</div></div></header><main id="' . $mainId . '" tabindex="-1" class="frame'
+            . '</div></div>'
+            . '<span class="theme-note" role="status" data-wiki-theme-status="'
+            . self::escape($t['themeUnsaved']) . '"></span>'
+            . '</header><main id="' . $mainId . '" tabindex="-1" class="frame'
             . ($isHome ? ' atlas' : '') . '">';
 
         if ($error !== '') {
@@ -189,9 +192,7 @@ final class WikiHtml
         return $html . '</div></div></details>'
             . '<label class="theme-switch" title="' . $t['light'] . '">'
             . '<input type="checkbox" role="switch" aria-label="' . $t['light'] . '" data-wiki-theme>'
-            . self::icon('sun') . self::icon('moon') . '</label>'
-            . '<span class="theme-note" role="status" data-wiki-theme-status="'
-            . self::escape($t['themeUnsaved']) . '"></span>';
+            . self::icon('sun') . self::icon('moon') . '</label>';
     }
 
     private static function memberMenu(string $lang, array $t): string

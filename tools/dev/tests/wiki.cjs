@@ -128,6 +128,29 @@ async function main() {
                 }
             }
         }
+        const icon = await page.request.head(origin + '/omniscenda.svg');
+        assert.equal(icon.status(), 200);
+        assert.match(icon.headers()['content-type'], /^image\/svg\+xml/);
+        await page.setViewportSize({ width: 320, height: 720 });
+        await page.goto(origin + '/fr/wiki/');
+        await page.locator('.project-links a[href*="/history/"]').click();
+        await page.waitForURL(origin + '/fr/history/omniscenda');
+        await page.locator('input[name="q"]').fill('Omniscenda');
+        await page.locator('input[name="q"]').press('Enter');
+        await page.waitForURL(origin + '/fr/wiki/?q=Omniscenda');
+
+        await page.evaluate(() => {
+            Storage.prototype.setItem = () => { throw new DOMException('Storage disabled'); };
+        });
+        await page.locator('[data-wiki-theme]').click();
+        await page.locator('[data-wiki-theme-status]').waitFor();
+        await page.locator('.preferences summary').click();
+        await page.locator('[data-wiki-alternate]').click({ trial: true });
+        await page.locator('.member summary').click();
+        await page.locator('.member a[href^="/requests/"]').click();
+        await page.locator('input[type="password"]').waitFor();
+        assert.equal(new URL(page.url()).pathname, '/requests/');
+        await checkWidth();
         console.log('PASS bilingual wiki home, keyboard menus and persistent themes at 320, 390 and 1440px');
     } finally {
         await browser.close();
