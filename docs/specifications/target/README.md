@@ -22,4 +22,8 @@ to existing screens. Inspect the wiki, member and administrative journeys for
 missing states, poor hierarchy, clipping and illegible content. Preserve the
 established visual language, routes and access boundaries. Check desktop and
 narrow layouts, keyboard operation and both languages. Check both reader themes.
-Retire corrected cases with their regression checks and current documentation.
+The baseline shows a detached checkbox label and a three-line signed-in
+header at 320 px. Localize request timestamps and gap reasons. Keep session
+forms readable on wide screens, distinguish empty activity data from zero,
+and align dashboard labels with their values. Retire corrected cases with
+their regression checks and current documentation.

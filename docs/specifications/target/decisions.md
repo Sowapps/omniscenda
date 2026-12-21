@@ -13,3 +13,10 @@ Given an evidence change, return affected assertions, dependent articles, caches
 A new run should capture its parent decision, exact input revisions, effective role settings, cost, dissent and outcome. Explain differences in evidence, criteria, rights and model behavior. Keep the prior decision retrievable. An automated reassessment can challenge a human decision. It cannot replace it.
 
 Require domain authority and a revision check for application. For uncertain effects expose a reconciliation receipt. Audit representative samples by risk, source independence, subject group and error rate. Document sample selection and uncertainty before comparing programmes or providers.
+
+## Review findings to resolve
+
+Verify job status in the review workspace. Check the reassessment queue,
+claim, abstention and administrative stop against the same job state.
+Preserve human authority, prior assessments and explicit replacement boundaries.
+Track adjudication visibility and frozen samples containing superseded decisions.

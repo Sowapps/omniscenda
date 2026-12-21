@@ -17,3 +17,9 @@ For template upgrades compare the prior template, local document and proposed te
 ## Address decisions
 
 Prefer a stable localized name. Choose a domain qualifier that distinguishes namesakes and survives routine updates. Preserve former routes unless reassignment would confuse identities. For exact dates and years keep calendar identifiers separate from ordinary title allocation. Record the competing names, rejected alternatives and reason. A change to a URL must account for references, exports, search entries and language variants.
+
+## Review findings to resolve
+
+Check invalid height constraints and future measurements, navigation that
+drops the reader's regional language, hidden inclusion links and incomplete
+source or history details. Preserve access controls and source attribution.

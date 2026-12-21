@@ -17,3 +17,10 @@ A programme can reserve capacity for broad reference topics, specialist audience
 Design for large imports without claiming demonstrated capacity. Provide resumable partitions, source-scoped idempotency keys, cursor-based reads, per-record rejection reasons and a bounded retry queue. Preserve separate private receipts for requests sharing one target. Archive closed receipts independently of live subject revisions. Keep an authorized lookup and a minimal durable link to the answer or refusal.
 
 Require intake and programme grants for changes. Reject stale target revisions and reservation conflicts without consuming capacity twice. Demonstrate crash recovery across import, qualification, queueing and report acceptance before raising load.
+
+## Review findings to resolve
+
+Check multi-part requests for lost parts on a malformed review and for
+cross-subject changes when resolving a namesake. Check partial relation
+coverage against the authorized projection without disclosing hidden subjects.
+Reject unknown scoring dimensions and flag stale questionnaire dependencies.
