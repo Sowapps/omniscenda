@@ -2,9 +2,13 @@
 
 Open `/en/wiki/` for English or `/fr/wiki/` for French. The **OmniScenda**
 wordmark returns to search. Enter a subject or keyword, or submit an empty
-search to return home. The page highlights up to three articles available
-in your edition. When the project is visible, the illustrated introduction
-links directly to its article, technical record and history.
+search to return home. **Explore the catalogue** links directly to selected
+articles from the current reader edition and shows their subject types when
+available. The selection favors different types among the available candidates,
+with up to three entries including the separate project introduction. That
+introduction links to the article, technical record and history when the project
+is readable. If there are no article suggestions, you can still search or make
+a knowledge request.
 
 The profile icon opens **Member area**. Select **Knowledge requests**,
 **Contributions** or **Notifications**. The personal view checks your
@@ -20,6 +24,7 @@ session and asks you to sign in if necessary. The icon is always visible.
 - Open **Technical record** to see available structured facts and source
   details for the same article. The location links lead back to the article
   and to the wiki home. **Back to search** retains the submitted query.
+- **Related subjects** links to available articles in the same edition. A subject can be related without being part of the current article. Open the source details from an available citation. A separate external link identifies the publisher's site when a usable address is available.
 - **Open the full subarticle** opens an included article on its own.
   **Back to the parent article** returns to the inclusion in the named
   parent. When an article is included in several pages, choose one of the
@@ -52,8 +57,10 @@ Run `python3 -B app/tests/v1-wiki.py` from the repository root with PHP and
 mbstring available. The test uses in-memory visitor projections and needs
 no running service.
 
-In the integrated reader, open both language homes with an accessible example
-and follow its link. Check a shared title, a search passage, a technical
+In the integrated reader, open both language homes with populated, sparse and
+empty catalogues. Tab to a suggested article and follow its link. Check both
+themes at narrow and wide widths. After withdrawing an example, reload and
+check that its link is gone. Check a shared title, a search passage, a technical
 record, and a subarticle that is included in more than one place. Change the
 language while viewing a technical record with a query and a section fragment.
 Open Preferences with the keyboard on a narrow phone viewport and on a wide
@@ -62,7 +69,7 @@ verify the destination independently of the wiki.
 
 ## Search examples
 
-Enter a name or phrase for ordinary lookup. Open **Search examples** below the search field to try a comparison. The four groups contain 32 examples per language. Choose one and adjust its value or unit. Examples illustrate how to search. Your edition may have no matching articles.
+Enter a name or phrase for ordinary lookup. Open **Search examples** below the search field to try a comparison. The five groups contain 34 examples per language. Choose one and adjust its value or unit. Examples illustrate how to search. Your edition may have no matching articles.
 
 | Subject | Try in English | Try in French |
 | --- | --- | --- |
@@ -74,8 +81,11 @@ Enter a name or phrase for ordinary lookup. Open **Search examples** below the s
 | Bridge | `bridge length ≥ 2 km` | `pont hauteur > 100 m` |
 | Tunnel | `tunnel length < 800 m` | `tunnel longueur ≥ 1,5 km` |
 | Lake | `lake depth > 100 m` | `lac profondeur ≤ 25 m` |
+| Planet | `planet volumetric mean radius > 6 000 km` | `planètes rayon moyen volumétrique ≤ 6 371,000 km` |
 
 For `bridge > 100 m`, choose length or height. Lake depth means maximum depth. In French, `fleuve` and `rivière` select those specific classifications. Use `cours d’eau` for the wider group. A subject containing a bridge does not become a bridge.
+
+For planets, enter the full property name `volumetric mean radius` or `rayon moyen volumétrique`. The comparison requires a direct, explicitly labelled fact about a planet with a visible citation. It excludes diameters, other radius definitions, dwarf planets and moons.
 
 Use `>`, `<`, `>=`, `<=`, `≥` or `≤`. Use spaces to group thousands. A comma or a point marks a decimal. Use non-negative values in metres or kilometres. Add a cutoff such as `@ 2000-01-01` to require recorded dates no later than that day. A year or month counts at its recorded precision. This is a filter on evidence in the present edition. It does not reconstruct an older catalogue.
 

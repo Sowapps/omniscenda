@@ -1,6 +1,7 @@
 """A19–A24. Private receipts, current read permissions and a shared work index."""
 from collections import Counter
 from contextlib import contextmanager
+import json
 
 from v1_catalogue import catalogue
 from v1_core import Problem, canonical, digest, field, identifier, new_id, require
@@ -28,8 +29,25 @@ class Intake(RequestStore):
             yield self.shared
 
 
+def can_read_catalogue(ctx):
+    """The shared reader projection always belongs to general."""
+    if getattr(ctx, "public", False) or ctx.admin:
+        return True
+    if ctx.domain == "general":
+        return "R02" in ctx.actor.get("actions", ())
+    from v1_accounts import authorize
+    from v1_core import Context
+    try:
+        authorize(Context(ctx.db, ctx.home, ctx.actor, "R02", "general", ctx.now))
+    except Problem as error:
+        if error.status != 403:
+            raise
+        return False
+    return True
+
+
 def articles(ctx, locale):
-    if not ctx.public and not ctx.admin and "R02" not in ctx.actor["actions"]:
+    if not can_read_catalogue(ctx):
         return []
     return catalogue(ctx, locale)["articles"]
 
@@ -184,12 +202,191 @@ def show(ctx, store, principal, key):
     return row
 
 
+def trace_authority(ctx):
+    require(ctx.admin or {"A23", "D09"}.issubset(ctx.actor["actions"]),
+            "Assessment and decision-reading grants required.", 403)
+
+
+def matches_subject(ctx, proposal, identity, *, applied_revision=None):
+    kind = proposal["type"]
+    pointer = proposal.get("target") or proposal.get("base")
+    if identity.startswith("provisional:"):
+        return kind == "new" and pointer is None
+    if kind in ("correction", "relation", "withdrawal", "merge"):
+        # A merge keeps the target and also changes the absorbed base.
+        pointers = (proposal.get("target"), proposal.get("base")) if kind == "merge" else (pointer,)
+        return all(isinstance(item, dict) and type(item.get("revision")) is int
+                   and item["revision"] > 0 for item in pointers) and any(
+            item.get("id") == identity for item in pointers)
+    if kind not in ("new", "source", "split"):
+        return False
+    # New and source proposals publish under their own identity. A split
+    # creates a child and preserves the article named by its target.
+    binding = ctx.get("articleBinding", proposal["id"], optional=True)
+    if binding is None or binding["article"] != identity:
+        return False
+    if applied_revision is None:
+        return True
+    # A later publication cannot make an earlier decision belong to an article
+    # that the proposal had not yet bound.
+    versions = ctx.db.execute(
+        "SELECT content FROM history WHERE kind='article' AND id=? ORDER BY revision",
+        (identity,),
+    )
+    for (content,) in versions:
+        article = json.loads(content)
+        if article["domain"] == ctx.domain and article["proposal"] == proposal["id"]:
+            return article["proposalRevision"] <= applied_revision
+    return False
+
+
+def applied_decisions(ctx, link):
+    from v1_decisions import controlling
+
+    # D13 writes a proposal revision at application. The head alone may point at
+    # a recorded successor, and the current proposal can have moved on.
+    proposal = ctx.get("proposal", link["proposalId"], optional=True)
+    if proposal is None:
+        return []
+    head = controlling(ctx, "proposal", proposal)
+    rows = ctx.db.execute(
+        """SELECT revision, content FROM history WHERE kind='proposal' AND id=?
+           AND revision>=? AND operation='D13' ORDER BY revision""",
+        (proposal["id"], link["proposalRevision"]),
+    )
+    decisions = []
+    for applied_revision, content in rows:
+        applied = json.loads(content)
+        if applied["domain"] != ctx.domain or not applied.get("decisionId"):
+            continue
+        decision = ctx.get("decision", applied["decisionId"], optional=True)
+        reviewed_revision = applied_revision - 1
+        if not (decision and decision["kind"] == "proposal" and decision["subjectId"] == proposal["id"]
+                and decision["status"] == "applied" and decision.get("appliedRevision") == applied_revision
+                and decision["subjectRevision"] == reviewed_revision):
+            continue
+        reviewed = ctx.get("proposal", proposal["id"], reviewed_revision, optional=True)
+        if not reviewed or not matches_subject(ctx, reviewed, link["subjectIdentity"],
+                                               applied_revision=applied_revision):
+            continue
+        result = {key: decision[key] for key in ("id", "subjectRevision", "appliedRevision", "outcome", "appliedAt")}
+        result.update(controlling=head == decision["id"], effective=proposal.get("decisionId") == decision["id"])
+        for key in decision.get("effectIds", []):
+            effect = ctx.get("notice", key, optional=True)
+            if (effect and effect.get("decisionId") == decision["id"] and effect.get("target") == "wiki"
+                    and effect.get("subjectKind") == "proposal" and effect.get("subjectId") == proposal["id"]
+                    and effect.get("subjectRevision") == applied_revision):
+                result["wikiStatus"] = effect["status"]
+                break
+        decisions.append(result)
+    return decisions
+
+
+def review_receipt(ctx, store, index):
+    trace_authority(ctx)
+    row = show(ctx, store, index["principal"], index["id"])
+    fields = ("requestRevision", "assessmentId", "partId", "targetId", "proposalId",
+              "proposalRevision", "reason", "linkedAt", "linkedBy")
+    row["intakeOrigins"] = [
+        {**{key: link[key] for key in fields},
+         "appliedDecisions": applied_decisions(ctx, link)}
+        for _, link in sorted(index.get("intakeOrigins", {}).items())
+    ]
+    return row
+
+
+def link_fields(data):
+    link = data.get("link")
+    require(isinstance(link, dict) and link.keys() == {"partId", "targetId", "proposalId", "proposalRevision"},
+            "Specify a part, target and proposal revision.")
+    for name in ("partId", "targetId", "proposalId"):
+        require(type(link[name]) is str, "Invalid identifier.")
+        identifier(link[name])
+    proposal_revision = link["proposalRevision"]
+    require(type(proposal_revision) is int and 0 < proposal_revision < 2**63, "Invalid proposal revision.")
+    assessment = data["assessment"]
+    require(isinstance(assessment, dict) and assessment.keys() == {"reason"}
+            and type(assessment["reason"]) is str, "Specify a link reason.")
+    return link, field(assessment, "reason")
+
+
+def link_proposal(ctx, store, index, data):
+    trace_authority(ctx)
+    link, reason = link_fields(data)
+    part_id, target_id = link["partId"], link["targetId"]
+    proposal_id, proposal_revision = link["proposalId"], link["proposalRevision"]
+    row = store.show(index["principal"], index["id"])
+    require(type(data["revision"]) is int and row["revision"] == data["revision"],
+            "Request revision has changed.", 409)
+    require(not row["archived"] and row["state"] not in {"withdrawn", "abandoned", "rejected", "satisfied"},
+            "Request no longer accepts new links.", 409)
+    prior = next((event["assessment"] for event in reversed(row["history"])
+                  if event["revision"] == row["revision"] and "assessment" in event), None)
+    require(prior is not None and prior["id"] == data.get("previousAssessmentId"),
+            "Request assessment has changed.", 409)
+    require(any(part["id"] == part_id and part.get("targetId") == target_id
+                and part["disposition"] in {"gap", "unknown"} for part in prior["parts"]),
+            "Select a current unresolved part and its target.", 409)
+    target = store.show_target(target_id)["dimensions"]
+    require(target["accessScope"] == ctx.domain, "Unavailable target.", 404)
+    proposal = ctx.get("proposal", proposal_id)
+    require(proposal["revision"] == proposal_revision, "Proposal revision has changed.", 409)
+    require(proposal["status"] != "withdrawn", "Proposal is withdrawn.", 409)
+    require(matches_subject(ctx, proposal, target["identity"]), "Proposal subject does not match the target.", 409)
+    coordinates = [row["revision"], part_id, target_id, proposal_id, proposal_revision]
+    key = digest([prior["id"], *coordinates])
+    origins = index.get("intakeOrigins", {})
+    existing = origins.get(key)
+    if existing is None:
+        legacy = origins.get(digest(coordinates))
+        if legacy and legacy["assessmentId"] == prior["id"]:
+            existing = legacy
+    if existing:
+        require(existing["reason"] == reason, "This link already has a different rationale.", 409)
+    else:
+        origins[key] = {
+            **link, "requestRevision": row["revision"], "assessmentId": prior["id"],
+            "reason": reason, "subjectIdentity": target["identity"], "linkedAt": ctx.now, "linkedBy": ctx.user,
+        }
+        index = ctx.save("request", index["id"], dict(index, intakeOrigins=origins), index["revision"])
+    return review_receipt(ctx, store, index)
+
+
+def find_link_replay(ctx, key):
+    # Match the transport token namespace across operations and domains.
+    # Only the actor-scoped digest is looked up before checking the intent.
+    path = "$.linkReplays." + key
+    return ctx.db.execute(
+        """SELECT id, json_extract(content, :path) AS binding FROM records
+           WHERE kind='request' AND json_type(content, :path)='text' LIMIT 1""",
+        {"path": path},
+    ).fetchone()
+
+
+def remember_link_replay(ctx, request_id, key, binding):
+    index = ctx.get("request", request_id)
+    replays = index.get("linkReplays", {})
+    if key not in replays:
+        replays[key] = binding
+        ctx.save("request", request_id, dict(index, linkReplays=replays), index["revision"])
+
+
 def replay(ctx, result):
     store = Intake(ctx)
     principal = canonical([ctx.domain, ctx.user])
     if ctx.op == "A23":
-        principal = ctx.get("request", result["id"])["principal"]
+        index = ctx.get("request", result["id"])
+        if "intakeOrigins" in result:
+            return review_receipt(ctx, store, index)
+        principal = index["principal"]
     return show(ctx, store, principal, result["id"])
+
+
+def replay_link(ctx, data):
+    # Transport decoding preserves decimal digits as string subclasses. Check
+    # the nested types before returning an exact replay of a string-valued link.
+    link_fields(data)
+    return review_receipt(ctx, Intake(ctx), ctx.get("request", data["id"]))
 
 
 def check_subject_choices(ctx, store, principal, key, revision, payload):
@@ -274,6 +471,10 @@ def dispatch(ctx, data):
                                    cursor=data.get("cursor"), limit=int(data.get("limit", 30)))
     key = identifier(data["id"])
     if ctx.op == "A21":
+        if "scope" in data:
+            require(data["scope"] == "review", "Invalid request scope.")
+            trace_authority(ctx)
+            return review_receipt(ctx, store, ctx.get("request", key))
         return show(ctx, store, principal, key)
     if ctx.op == "A24":
         return priority(ctx, store, data)
@@ -293,6 +494,9 @@ def dispatch(ctx, data):
             if action != "withdraw":
                 receipt = automatic(ctx, store, principal, receipt, pages=pages)
     else:
+        if data.get("action") == "link":
+            return link_proposal(ctx, store, index, data)
+        require("link" not in data, "Use action link to link a proposal.")
         principal = index["principal"]
         assessment = data["assessment"]
         action = data.get("action")
@@ -303,7 +507,7 @@ def dispatch(ctx, data):
         origins = carried = None
         if action == "resolve":
             current = store.show(principal, key, include_origins=True)
-            require(ctx.public or ctx.admin or "R02" in ctx.actor["actions"],
+            require(can_read_catalogue(ctx),
                     "Reading access required.", 403)
             pages = articles(ctx, current["payload"].get("locale", "fr"))
             positions = {}

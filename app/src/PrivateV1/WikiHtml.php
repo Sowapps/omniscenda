@@ -19,18 +19,21 @@ final class WikiHtml
             'discover'=>'Explore the project', 'project'=>'How does Omniscenda work?',
             'overview'=>'The same information can appear in an article and a technical record. See where it comes from and how it changes over time.',
             'read'=>'Read the article', 'need'=>'Can’t find what you’re looking for?', 'ask'=>'Make a request',
-            'next' => 'Next results', 'home' => 'Example articles', 'back' => 'Back to search',
+            'next' => 'Next results', 'home' => 'Explore the catalogue', 'back' => 'Back to search',
+            'homeEmpty' => 'No suggestions right now. Try searching by subject or keyword.',
             'intro' => 'Explore articles and trace the facts back to their sources.',
             'location' => 'Page location', 'subarticle' => 'Subarticle', 'articlePath' => 'Article path',
             'parentReturn' => 'Back to the parent article',
             'contents' => 'Contents', 'views' => 'Article views', 'wiki' => 'Wiki',
             'technical' => 'Technical record', 'export' => 'Export', 'parents' => 'Included in',
             'history' => 'History', 'extract' => 'Export a section', 'sourceDetails' => 'Edition and citations',
+            'externalSource' => 'Open the source (external site)',
             'textLanguage' => 'Text language',
             'original' => 'Read the standalone page', 'subarticleLink' => 'Open the full subarticle',
             'transcript' => 'Transcript',
             'sources' => 'Sources', 'reference' => 'Reference', 'credits' => 'Credits',
             'evidence' => 'Technical sources', 'facts' => 'Facts', 'relations' => 'Relations',
+            'relatedSubjects' => 'Related subjects', 'relatedTo' => 'Related subject',
             'id' => 'Identifier', 'slug' => 'URL identifier', 'type' => 'Type',
             'lang' => 'Language', 'revision' => 'Revision', 'edition' => 'Edition',
             'documented' => 'Documented', 'estimated' => 'Estimated', 'disputed' => 'Disputed',
@@ -49,18 +52,21 @@ final class WikiHtml
             'discover'=>'Découvrir le projet', 'project'=>'Comment fonctionne Omniscenda ?',
             'overview'=>'Une même information peut apparaître dans un article et dans une fiche technique. Retrouvez son origine et suivez son évolution au fil des versions.',
             'read'=>'Lire l’article', 'need'=>'Vous ne trouvez pas ce que vous cherchez ?', 'ask'=>'Faire une demande',
-            'next' => 'Résultats suivants', 'home' => 'Exemples d’articles', 'back' => 'Retour aux résultats',
+            'next' => 'Résultats suivants', 'home' => 'Explorer le catalogue', 'back' => 'Retour aux résultats',
+            'homeEmpty' => 'Aucune suggestion pour le moment. Essayez une recherche par sujet ou par mot-clé.',
             'intro' => 'Explorez les articles et remontez aux sources.',
             'location' => 'Emplacement de la page', 'subarticle' => 'Sous-article', 'articlePath' => 'Chemin de l’article',
             'parentReturn' => 'Retour à l’article parent',
             'contents' => 'Sommaire', 'views' => 'Vues de l’article', 'wiki' => 'Wiki',
             'technical' => 'Fiche technique', 'export' => 'Exporter', 'parents' => 'Dans',
             'history' => 'Historique', 'extract' => 'Exporter une section', 'sourceDetails' => 'Édition et citations',
+            'externalSource' => 'Consulter la source (site externe)',
             'textLanguage' => 'Langue du texte',
             'original' => 'Lire la page autonome', 'subarticleLink' => 'Ouvrir le sous-article complet',
             'transcript' => 'Transcription',
             'sources' => 'Sources', 'reference' => 'Référence', 'credits' => 'Crédits',
             'evidence' => 'Sources de la fiche technique', 'facts' => 'Faits', 'relations' => 'Relations',
+            'relatedSubjects' => 'Sujets liés', 'relatedTo' => 'Sujet lié',
             'id' => 'Identifiant', 'slug' => 'Identifiant d’URL', 'type' => 'Type',
             'lang' => 'Langue', 'revision' => 'Révision', 'edition' => 'Édition',
             'documented' => 'Documenté', 'estimated' => 'Estimé', 'disputed' => 'Contesté',
@@ -168,6 +174,7 @@ final class WikiHtml
             if (($next = self::path($options['next'] ?? null)) !== null) {
                 $html .= '<p>' . self::link($t['next'], $next, ' rel="next"') . '</p>';
             }
+            $html .= ReadingHtml::comparisonExplanations($options['comparisonExplanations'] ?? ['items'=>[]], $lang);
             $html .= self::examples($wikiHome, $lang, $requested);
         } else {
             $html .= '<div class="atlas-search"><h1>OmniScenda</h1>'
@@ -297,8 +304,13 @@ final class WikiHtml
     private static function home(array $rows, array $urls, string $lang, string $requested, array $t): string
     {
         $examples = self::homeExamples($rows, $urls, $lang, $requested);
-        $html = '';
-        if (isset($examples['omniscenda'])) {
+        $hasProject = isset($examples['omniscenda']);
+        unset($examples['omniscenda']);
+        $highlights = self::destinations(array_values($examples), $urls, $t);
+        $html = '<section class="atlas-examples" aria-labelledby="atlas-explore"><h2 id="atlas-explore">'
+            . $t['home'] . '</h2>' . ($highlights !== '' ? $highlights : '<p>' . $t['homeEmpty'] . '</p>') . '</section>';
+
+        if ($hasProject) {
             // Derive the links from the canonical, readable project page in this edition.
             $article = $urls['omniscenda'];
             $technical = PagePaths::withLanguage(explode('?', $article, 2)[0] . '/technical', $requested);
@@ -310,11 +322,6 @@ final class WikiHtml
                 $html .= '<a href="' . self::escape($url) . '">' . self::icon($icon) . $t[$label] . '</a>';
             }
             $html .= '</div></div></section>';
-            unset($examples['omniscenda']);
-        }
-        $highlights = self::destinations(array_values($examples), $urls, $t);
-        if ($highlights !== '') {
-            $html .= '<section class="atlas-examples"><h2>' . $t['home'] . '</h2>' . $highlights . '</section>';
         }
         return $html . '<div class="request-prompt"><strong>' . $t['need'] . '</strong>'
             . '<a href="/requests/?lang=' . $lang . '">' . $t['ask'] . self::icon('arrow') . '</a></div>';
@@ -322,21 +329,44 @@ final class WikiHtml
 
     private static function homeExamples(array $rows, array $urls, string $lang, string $requested): array
     {
-        $examples = [];
+        $candidates = [];
+        $fields = array_flip(['id', 'title', 'lang', 'context', 'context_lang']);
         foreach ($rows as $item) {
-            $id = (string) $item['id'];
+            $id = (string) ($item['id'] ?? '');
             $path = self::path($urls[$id] ?? null);
             $slugPath = explode('?', $path ?? '', 2)[0];
-            if (!preg_match("~\A/$lang/wiki/[^/?#]+\z~D", $slugPath)
-                || $path !== PagePaths::withLanguage($slugPath, $requested) || str_starts_with($id, 'group-')) {
+            if ($id === '' || str_starts_with($id, 'group-') || str_starts_with($id, 'osdemo-')
+                || trim($item['title'] ?? '') === ''
+                || !self::isArticlePath($slugPath, $lang)
+                || $path !== PagePaths::withLanguage($slugPath, $requested)) {
                 continue;
             }
-            $examples[$id] ??= $item;
-            if (count($examples) === 3) {
-                break;
+            $candidates[$id] ??= array_intersect_key($item, $fields);
+        }
+
+        // Keep the project slot and order other candidates independently of title or input order.
+        $project = array_intersect_key($candidates, ['omniscenda'=>true]);
+        unset($candidates['omniscenda']);
+        uksort($candidates, static fn($a, $b): int => (crc32((string)$a) <=> crc32((string)$b))
+            ?: strcmp((string)$a, (string)$b));
+
+        $types = [];
+        $diverse = [];
+        $seenPaths = $project === [] ? [] : [$urls['omniscenda']=>true];
+        foreach ($candidates as $id => $item) {
+            $path = $urls[$id];
+            if (isset($seenPaths[$path])) {
+                unset($candidates[$id]);
+                continue;
+            }
+            $seenPaths[$path] = true;
+            $type = mb_strtolower(trim($item['context'] ?? ''), 'UTF-8');
+            if ($type !== '' && !isset($types[$type])) {
+                $types[$type] = true;
+                $diverse[$id] = $item;
             }
         }
-        return $examples;
+        return array_slice($project + $diverse + $candidates, 0, 3, true);
     }
 
     private static function page(
@@ -352,12 +382,17 @@ final class WikiHtml
         $article = $page['technical'] ?? null;
         $technical = ($options['technical'] ?? false) === true && $article !== null;
         $sources = self::sources($page['sources'], $t['sources'], $prefix . 'sources', $t);
+        $related = self::relatedItems($article['relations'] ?? [], $urls, $t, $lang, $technical);
+        $relatedId = $prefix . 'related';
         $outline = self::outline($body);
         if ($technical) {
             $technicalSources = $article['sources'] === [] ? '' : '<ul><li>'
                 . self::link($t['evidence'], '#' . $prefix . 'technical-sources') . '</li></ul>';
             $outline = '<li>' . self::link($t['technical'], '#' . $prefix . 'technical')
                 . $technicalSources . '</li>' . $outline;
+        }
+        if (!$technical && $related !== '') {
+            $outline .= '<li>' . self::link($t['relatedSubjects'], '#' . $relatedId) . '</li>';
         }
         if ($sources['html'] !== '') {
             $outline .= '<li>' . self::link($t['sources'], '#' . $prefix . 'sources') . '</li>';
@@ -435,24 +470,12 @@ final class WikiHtml
             $html .= '<p class="prose chooser-introduction">' . $t['chooser'] . '</p>';
         }
         if ($technical) {
-            $html .= self::technical($article, $page, $urls, $t, $prefix);
+            $html .= self::technical($article, $page, $urls, $t, $prefix, $related);
         }
         $html .= self::nodes($body, $urls, $sources['refs'], $t, $lang, 2, chooser: $chooser);
-        if (!$technical && !empty($article['relations'])) {
-            $related = '';
-            foreach ($article['relations'] as $edge) {
-                if (($url = self::path($urls[$edge['target']] ?? null)) !== null) {
-                    $related .= '<li>' . self::link($edge['label'], $url);
-                    if (($edge['type'] ?? '') !== '') {
-                        $related .= '<small class="context">' . self::escape($edge['type']) . '</small>';
-                    }
-                    $related .= '</li>';
-                }
-            }
-            if ($related !== '') {
-                $html .= '<section class="endmatter"><h2>' . $t['relations'] . '</h2><ul class="related">'
-                    . $related . '</ul></section>';
-            }
+        if (!$technical && $related !== '') {
+            $html .= '<section class="endmatter"><h2 id="' . $relatedId . '" tabindex="-1">'
+                . $t['relatedSubjects'] . '</h2><ul class="related">' . $related . '</ul></section>';
         }
         $html .= $sources['html'];
         if (!empty($options['extracts'])) {
@@ -769,20 +792,30 @@ final class WikiHtml
         return $html . '</' . $list . '>';
     }
 
-    private static function technical(array $article, array $page, array $urls, array $t, string $prefix): string
+    private static function relatedItems(array $edges, array $urls, array $t, string $lang, bool $technical): string
     {
-        // The article projection uses local source IDs. The composition may reuse those IDs for other evidence.
-        $internal = array_column($page['sources'], 'internal', 'id');
-        $rows = $article['sources'];
-        $qualifier = rawurlencode($article['id']) . ':' . $article['revision'] . ':';
-        foreach ($rows as &$source) {
-            $qualified = $qualifier . rawurlencode($source['id']);
-            if (isset($internal[$qualified])) {
-                $source['internal'] = $internal[$qualified];
+        $html = '';
+        foreach ($edges as $edge) {
+            // Only the URL map of this resolved edition can supply a destination.
+            $url = self::path($urls[$edge['target']] ?? null);
+            if ($url === null || !self::isArticlePath(explode('?', $url, 2)[0], $lang)
+                || trim($edge['label']) === '') {
+                continue;
             }
+            $kind = $edge['kind'] ?? '';
+            $description = !$technical ? '' : ($kind === 'related_to'
+                ? $t['relatedTo'] : str_replace('_', ' ', $kind));
+            $html .= '<li>' . self::link($edge['label'], $url)
+                . ($description === '' ? '' : '<small class="context">' . self::escape($description) . '</small>')
+                . '</li>';
         }
-        unset($source);
-        $sources = self::sources($rows, $t['evidence'], $prefix . 'technical-sources', $t, 3);
+        return $html;
+    }
+
+    private static function technical(array $article, array $page, array $urls, array $t, string $prefix,
+        string $related): string
+    {
+        $sources = self::sources($article['sources'], $t['evidence'], $prefix . 'technical-sources', $t, 3);
         $html = '<section class="technical">' . self::heading($t['technical'], 2, ' id="' . $prefix
             . 'technical" tabindex="-1"') . '<dl class="metadata">';
         foreach (['id', 'slug', 'type', 'lang', 'revision', 'edition'] as $key) {
@@ -803,15 +836,8 @@ final class WikiHtml
                 $t,
             );
         }
-        if ($article['relations'] !== []) {
-            $html .= '<h3>' . $t['relations'] . '</h3><ul class="items">';
-            foreach ($article['relations'] as $relation) {
-                $title = $relation['label'];
-                $target = self::path($urls[$relation['target']] ?? null);
-                $html .= '<li>' . ($target === null ? self::escape($title) : self::link($title, $target))
-                    . '<small class="context">' . self::escape(str_replace('_', ' ', $relation['kind'])) . '</small></li>';
-            }
-            $html .= '</ul>';
+        if ($related !== '') {
+            $html .= '<h3>' . $t['relations'] . '</h3><ul class="items">' . $related . '</ul>';
         }
         if (($article['attribution'] ?? '') !== '') {
             $html .= '<p class="context">' . self::escape($article['attribution']) . '</p>';
@@ -831,21 +857,36 @@ final class WikiHtml
             $target = $id . '-' . $number;
             $refs[$source['id']] = ['number' => $number, 'target' => $target];
             $title = $source['title'];
-            $url = $source['url'];
-            $parts = parse_url($url);
-            $href = filter_var($url, FILTER_VALIDATE_URL) !== false
-                && in_array(strtolower($parts['scheme'] ?? ''), ['http', 'https'], true)
-                && isset($parts['host']) && !isset($parts['user']) && !isset($parts['pass']);
-            $html .= '<li id="' . $target . '" tabindex="-1">'
-                . ($href ? self::link($title, $url) : self::escape($title));
-            if ($source['locator'] !== '') {
-                $html .= '<span class="context">' . self::escape($source['locator']) . '</span>';
+            $html .= '<li id="' . $target . '" tabindex="-1">' . self::escape($title);
+            $locator = $source['locator'];
+            // A programme citation can store a URL followed by a precise locator in one field.
+            preg_match('~\A(https?://\S+)\h+—\h+(?=\S)~iu', $locator, $match);
+            $locatorUrl = $match[1] ?? '';
+            $candidate = $source['url'];
+            if ($candidate === '' && strncasecmp($locatorUrl, 'https://', 8) === 0) {
+                $candidate = $locatorUrl;
             }
-            if (($internal = self::path($source['internal'] ?? null)) !== null) {
-                $html .= '<small class="context">' . self::link($t['sourceDetails'], $internal) . '</small>';
+            $url = self::externalSourceUrl($candidate);
+            if ($locator !== '') {
+                if ($url !== null && $url === $locatorUrl) {
+                    $locator = parse_url($url, PHP_URL_HOST) . substr($locator, strlen($url));
+                }
+                $html .= '<span class="context">' . self::escape($locator) . '</span>';
             }
             if (($source['attribution'] ?? '') !== '' && $source['attribution'] !== $title) {
                 $html .= '<small class="context">' . self::escape($source['attribution']) . '</small>';
+            }
+            $actions = [];
+            if (($internal = self::path($source['internal'] ?? null)) !== null) {
+                $actions[] = self::link($t['sourceDetails'], $internal,
+                    ' aria-label="' . self::escape($t['sourceDetails'] . ' — ' . $title) . '"');
+            }
+            if ($url !== null) {
+                $actions[] = self::link($t['externalSource'], $url,
+                    ' rel="noreferrer" aria-label="' . self::escape($t['externalSource'] . ' — ' . $title) . '"');
+            }
+            if ($actions !== []) {
+                $html .= '<div class="source-actions">' . implode('', $actions) . '</div>';
             }
             $html .= '</li>';
         }
@@ -854,6 +895,16 @@ final class WikiHtml
             'html' => $html === '' ? '' : '<section class="endmatter">'
                 . self::heading($heading, $depth, ' id="' . $id . '" tabindex="-1"') . '<ol>' . $html . '</ol></section>',
         ];
+    }
+
+    private static function externalSourceUrl(string $url): ?string
+    {
+        if (str_contains($url, '\\') || filter_var($url, FILTER_VALIDATE_URL) === false) {
+            return null;
+        }
+        $parts = parse_url($url);
+        return in_array(strtolower($parts['scheme'] ?? ''), ['http', 'https'], true)
+            && isset($parts['host']) && !isset($parts['user']) && !isset($parts['pass']) ? $url : null;
     }
 
     private static function citations(array $ids, array $refs, array $t, ?string $locale = null): string
@@ -904,6 +955,11 @@ final class WikiHtml
     {
         return is_string($value) && str_starts_with($value, '/') && !str_starts_with($value, '//')
             && strpbrk($value, "\\") === false && !preg_match('/[\x00-\x20\x7f]/', $value) ? $value : null;
+    }
+
+    private static function isArticlePath(string $path, string $lang): bool
+    {
+        return preg_match("~\\A/$lang/wiki/[\\p{L}\\p{M}\\p{N}]+(?:-[\\p{L}\\p{M}\\p{N}]+)*\\z~u", rawurldecode($path)) === 1;
     }
 
     private static function withAnchor(string $url, string $anchor): string

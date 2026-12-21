@@ -198,13 +198,9 @@ final class PageHttp
                     $pages[$hit['id']]['parents'] ?? [],
                     static fn(array $parent): bool => isset($urls[$parent['id']])));
             }
-            $featured = array_unique(array_merge(['omniscenda','osdemo-001','osdemo-022','osdemo-019'], array_keys($pages)));
-            foreach ($featured as $key) {
-                if ($query !== '' || count($options['home'] ?? []) >= 3) {
-                    break;
-                }
-                if (isset($pages[$key]['technical'], $urls[$key])) {
-                    $entry = $pages[$key];
+            // Let the home view choose diverse subjects from the entire authorized edition.
+            foreach ($query === '' ? $pages : [] as $key => $entry) {
+                if (isset($entry['technical'], $urls[$key])) {
                     $options['home'][] = ['id'=>$key, 'title'=>$entry['title'], 'anchor'=>'',
                         'lang'=>$entry['lang'], 'context_lang'=>$entry['technical']['languages']['type']['lang']
                             ?? $entry['technical']['lang'] ?? $lang,
@@ -252,12 +248,16 @@ final class PageHttp
             if (isset($page['technical'])) {
                 $options['history'] = PagePaths::withLanguage("/$lang/history/" . rawurlencode((string)$id), $requested);
             }
-            foreach ($page['sources'] as &$source) {
-                if (isset($library['sourceKeys'][$source['id']])) {
-                    $source['internal'] = PagePaths::withLanguage("/$lang/sources/" . $library['sourceKeys'][$source['id']], $requested);
-                }
+            $sourceRoute = "/$lang/sources/";
+            $page['sources'] = self::linkSources($page['sources'], $library['sourceKeys'], $sourceRoute, $requested);
+            if ($technical) {
+                $article = $page['technical'];
+                // Technical citations have local IDs independent of the composed body.
+                $qualifier = rawurlencode($article['id']) . ':' . $article['revision'] . ':';
+                $page['technical']['sources'] = self::linkSources(
+                    $article['sources'], $library['sourceKeys'], $sourceRoute, $requested, $qualifier
+                );
             }
-            unset($source);
             $options['alternate'] = null;
             if ($id === 'reading-guide') {
                 $options['alternate'] = "/$other/help/reading";
@@ -297,6 +297,19 @@ final class PageHttp
             }
         }
         return new Response(WikiHtml::render($page, $urls, $lang, $query, $hits, $options));
+    }
+
+    private static function linkSources(array $sources, array $keys, string $route, string $language,
+        string $qualifier = ''): array
+    {
+        foreach ($sources as &$source) {
+            $id = $qualifier === '' ? $source['id'] : $qualifier . rawurlencode($source['id']);
+            if (isset($keys[$id])) {
+                $source['internal'] = PagePaths::withLanguage($route . $keys[$id], $language);
+            }
+        }
+        unset($source);
+        return $sources;
     }
 
     private static function search(array $pages, string $q, array $params, string $edition, string $lang): array

@@ -13,6 +13,10 @@
 
 When a research question forms one unit, set `context.atomicQuestion` to true to preserve conjunctions inside it. Explicit semicolon and sentence boundaries still separate questions. By default, coordinated properties such as date and place of birth are checked separately.
 
+The resolver recognizes inventory numbers in French and English. For example, enter “Vase bleu : numéro d’inventaire” or “Blue vase: inventory number”. An unresolved object can have a provisional target. Recheck existing requests to pick up the new property. An entry number or section heading alone cannot answer this question. Use a documented identifier with a visible citation. Keep leading zeroes in a text value. Conflicting French and English facts, estimates, disputes and missing citations leave a gap.
+
+On a restricted installation, reading coverage from the shared catalogue requires active R02 authority in the general domain even for requests managed elsewhere. Assessments and trace inspection also require their own grants in the request domain.
+
 The resolver recognizes length, elevation and maximum depth in French and
 English. For example, ask « Quelle est la longueur totale du fleuve Orme ? »
 or “What is the maximum depth of Lac d’Azur at full capacity?” The second
@@ -63,3 +67,84 @@ unrelated field with the same label cannot replace a section or relation.
 Choose a subject under the question it answers. Other questions retain their own candidates. When only the selection changes, a reviewed rejection on another unchanged question remains effective even if the numbering of its parts changes or a namesake disappears from the catalogue. For older receipts without question positions, check the review after clarification or rechecking the wiki. Only a unique original target with matching dimensions and query can carry the decision across revisions. Editing the wording clears positional choices in the form. A22 accepts a map in context.subjectChoices from one-based question numbers as strings to available subject IDs. The older context.subjectId still selects a subject globally. Refresh the receipt after a conflict. The list shows local time and the detail explains recognized coverage gaps in the selected language.
 
 For A23 use review to amend parts or resolve to recheck coverage. An omitted action retains the earlier whole-assessment behavior. An unknown action is rejected. For A24 use only the dimension names of the active policy.
+
+## Trace an intake through editorial decisions
+
+A23 can bind a current unresolved part with a research target to an existing
+proposal. The founder or an actor with A23 and D09 in the request domain can
+record the link. Get the request revision, latest assessment ID, part ID and
+target ID from A20 with `scope: "review"` or A21 with `scope: "review"`. Get
+the current proposal revision through the authorized editorial workflow.
+Use the same domain for both records.
+
+Send this JSON to `php bin/console request:qualify --key-file FILE --input LINK.json`
+or to `POST /v1/knowledge-requests/need-example/assessments`. Use the same ID in
+the HTTP path and body if both are supplied. Choose one durable idempotency ID
+for each intended write.
+
+```json
+{
+  "id": "need-example",
+  "domain": "general",
+  "revision": 1,
+  "previousAssessmentId": "coverage-example",
+  "action": "link",
+  "assessment": {"reason": "The proposed correction addresses this research target."},
+  "link": {
+    "partId": "need-1-fact",
+    "targetId": "target-example",
+    "proposalId": "proposal-example",
+    "proposalRevision": 3
+  },
+  "requestId": "trace-example-1"
+}
+```
+
+For a known subject, a correction, relation or withdrawal uses the article
+revision in its structured target, falling back to its base when the target
+is absent. A merge can link to either participating article. A new or source
+proposal needs an existing publication binding to that article. A split can
+link to its bound child article. An objection has no article match. A
+provisional target can link to a new proposal with no base or target. The
+rationale records the examiner's judgment about the question and its scope.
+Links never match titles, answer a part, change priorities or grant editorial
+authority. The same work can be linked explicitly from several private receipts.
+
+Read the trace with `GET /v1/knowledge-requests/need-example?scope=review&domain=general`
+or `php bin/console request:show --key-file FILE --input QUERY.json` with
+`{"id":"need-example","scope":"review","domain":"general"}`. The current
+grants must include A21 for this read and A23 and D09 for the review scope.
+Plain A21 remains a personal receipt. A20 and shared targets do not include
+the trace.
+
+The review receipt and link response include `intakeOrigins`. Each entry
+identifies the recorded request revision, assessment, part, target and proposal
+revision, plus who recorded it and why. Its `appliedDecisions` list follows the
+same proposal for the same subject from the linked revision onward, including
+an application at the linked revision. Each decision gives the exact reviewed
+and applied revisions, outcome, application date and current controlling and
+effective flags. `linkedAt` and `appliedAt` are integer Unix timestamps in
+seconds. A corresponding wiki effect reports its processing status
+when present. An applied decision records an editorial outcome. Its wiki
+effect and current reader availability must be checked separately. For new
+and source proposals and for splits, an article match requires a publication
+binding established by the time of the decision.
+Use D09 for the full decision. Check current availability separately and use
+A23 `resolve` to refresh coverage. A new corrective proposal needs its own
+explicit link. Historical links remain visible in review after request
+revision, withdrawal or archive. Older receipts start with an empty trace.
+
+After a lost response, use the same actor, idempotency ID and write to
+retrieve the current review receipt. Current grants still apply. The private
+request stores the replay fingerprint for a successful link, so this also
+works after instance restoration and after the request closes. A changed
+write under the same actor and ID conflicts, including a change of operation
+or domain. Older links whose transport receipts were lost before a durable
+fingerprint was recorded can be inspected with A21 review scope.
+
+Recording the same link with a fresh ID and current preconditions leaves one
+entry for that assessment. Changing its rationale conflicts. A later
+assessment can record its own link and rationale at the same request revision.
+A stale revision or assessment, a closed receipt or a mismatched subject
+rejects a new link. To link previously untargeted work, first qualify the
+unresolved part with a compatible target.

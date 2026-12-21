@@ -2,7 +2,7 @@
 
 ## Typed search
 
-Extend the [current measurement comparisons](../current/wiki.md) beyond the eight supported subject groups. Model explicit property identifiers, equivalent units beyond metres and kilometres, translations, uncertainty, negative measurements, validity intervals and source precedence. Evaluate the intended audience, evidence quality and genuinely comparable subjects before adding an example group. A supported query does not guarantee catalogue coverage.
+Extend the [current measurement comparisons](../current/wiki.md) beyond the nine supported subject groups. Model explicit property identifiers, equivalent units beyond metres and kilometres, translations, uncertainty, negative measurements, validity intervals and source precedence. Evaluate the intended audience, evidence quality and genuinely comparable subjects before adding an example group. A supported query does not guarantee catalogue coverage.
 
 Extend clarification beyond bridge dimensions. Explain on the result page why the presence of a matching component does not make the container an instance of its class. Verify independent ranking and complete ancestry across nested, composed and multiply included articles. Support human usability assessment with representative catalogues, ordinary lookups and empty states. Track conflicting evidence without exposing restricted data. Preserve current query, language, edition and cursor protections.
 
@@ -17,3 +17,9 @@ Extend the existing three-way template preview with explicit inherited edits, ex
 Add a reviewed rename workflow that records competing names, rejected alternatives and reasons. Preview effects on references, exports, search entries and language variants. Preserve former routes unless reassignment would confuse identities. Verify stable namesake qualifiers and calendar reservations through a rename.
 
 Verify that the parent graph stays complete when the original link is hidden in an inclusion. Add a direct path from source citations to their authorized detail.
+
+## Exploring the growing catalogue
+
+The [current wiki](../current/wiki.md) covers the initial selection by type, related articles, source links and explanations of excluded measurements. Extend the [catalogue growth decision](../../decisions/README.md) to broader evidence sets. Evaluate whether the bounded list of explanations meets reader needs beyond twenty statements. Retain the distinction between attribution and disagreement. Test representative multilingual reading tasks with people using keyboards and small screens before increasing suggestion counts.
+
+The [current page and source contract](../current/wiki.md) covers resolved citations, translated labels, optional inclusion failures, paths for titles with separators and extraction after withdrawal. Measure the cost of resolving citation details and paired export editions on larger catalogues. Extend qualification to more locales and overlapping withdrawal causes.

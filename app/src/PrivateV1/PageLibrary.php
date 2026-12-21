@@ -101,7 +101,7 @@ final class PageLibrary
         return $documents;
     }
 
-    public static function build(array $state, string $lang, bool $export): array
+    public static function build(array $state, string $lang, bool $export, ?array &$readingSources = null): array
     {
         $catalog = PageAdmission::catalog($state);
         $readable = Visitor::project($catalog, $lang, false, true);
@@ -161,11 +161,29 @@ final class PageLibrary
             ksort($inherited, SORT_STRING);
             $editionInput['inherited'] = $inherited;
         }
+        $documents = self::documents($state, $articles, $registry['groups'], $lang, $compositions);
+        $pages = [];
+        $inclusions = [];
+        foreach ($documents as $id => $doc) {
+            try {
+                $pages[$id] = PageResolver::resolve(
+                    (string)$id, $documents, $articles, $registry['groups'], $assets, $lang, $export, $compositions,
+                    $inclusions[$id],
+                );
+            } catch (DomainException $error) {
+                if (!isset($compositions[$id]) && $error->getCode() !== 404) {
+                    throw $error;
+                }
+            }
+        }
         // A public source edition can change without altering the article's citation text.
         // Include the same public citation bindings in the paired read and export identities.
         $sourceKeys = [];
         $sourceEditions = [];
-        foreach (ReadingSource::index($state, $lang) as $key => $record) {
+        // A paired export uses the reading edition's bindings. Read builds reuse their resolved pages.
+        $readingSources = $export ? ReadingSource::index($state, $requested)
+            : ReadingSource::fromPages($catalog, $pages, $requested);
+        foreach ($readingSources as $key => $record) {
             foreach ($record['references'] as $ref) {
                 $sourceKeys[$ref['citationId']] = $key;
             }
@@ -181,19 +199,6 @@ final class PageLibrary
             $sourceKeys = [];
         }
         $edition = hash('sha256', serialize($editionInput));
-        $documents = self::documents($state, $articles, $registry['groups'], $lang, $compositions);
-        $pages = [];
-        foreach ($documents as $id => $doc) {
-            try {
-                $pages[$id] = PageResolver::resolve(
-                    (string)$id, $documents, $articles, $registry['groups'], $assets, $lang, $export, $compositions,
-                );
-            } catch (DomainException $error) {
-                if (!isset($compositions[$id]) && $error->getCode() !== 404) {
-                    throw $error;
-                }
-            }
-        }
         foreach ($calendar as $id => $view) {
             if (isset($pages[$id])) {
                 foreach (['body','sources','credits'] as $field) {
@@ -218,17 +223,11 @@ final class PageLibrary
         }
         unset($page);
         $assets += array_intersect_key($compositionMedia, $reviewedMedia);
-        foreach (array_intersect_key($documents, $pages) as $id => $doc) {
-            $links = isset($compositions[$id]) ? self::inclusionLinks($pages[$id]['body']) : [];
-            if (!isset($compositions[$id])) {
-                foreach ($doc['body'] as $node) {
-                    $links[$node['key']] = $node['source']['target_id'] ?? '';
-                }
-            }
-            foreach ($links as $anchor => $target) {
+        foreach (array_intersect_key($pages, $documents) as $id => $parent) {
+            foreach ($inclusions[$id] ?? [] as $anchor => $target) {
                 if (isset($pages[$target])) {
-                    $pages[$target]['parents'][] = ['id'=>(string)$id,'title'=>$pages[$id]['title'],
-                        'lang'=>$pages[$id]['lang'],'anchor'=>(string)$anchor];
+                    $pages[$target]['parents'][] = ['id'=>(string)$id,'title'=>$parent['title'],
+                        'lang'=>$parent['lang'],'anchor'=>(string)$anchor];
                 }
             }
         }
@@ -236,7 +235,8 @@ final class PageLibrary
         // Keep extract-only records out of navigation, inclusions and whole downloads.
         $extracts = [];
         if ($export) {
-            foreach (array_diff_key($partial, $pages) as $id => $article) {
+            // A reviewed composition cannot fall back to a generated extract.
+            foreach (array_diff_key($partial, $pages, $compositions) as $id => $article) {
                 $single = [$id=>$article];
                 $doc = ArticlePages::document($article, $single, $lang);
                 $page = PageResolver::resolve((string)$id, [$id=>$doc], $single, [], [], $lang, true);
@@ -259,20 +259,6 @@ final class PageLibrary
             $urls += self::mediaUrls($node['children'] ?? []);
         }
         return $urls;
-    }
-
-    private static function inclusionLinks(array $nodes): array
-    {
-        $links = [];
-        foreach ($nodes as $node) {
-            if ($node['kind'] === 'include_page' && isset($node['target'])) {
-                $links[$node['key']] = $node['target'];
-            }
-            if (in_array($node['kind'], ['section', 'layout'], true)) {
-                $links += self::inclusionLinks($node['children']);
-            }
-        }
-        return $links;
     }
 
     private static function calendarImportance(array $calendar): array

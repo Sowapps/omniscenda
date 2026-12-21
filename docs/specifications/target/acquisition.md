@@ -4,13 +4,13 @@
 
 The [current acquisition contract](../current/acquisition.md) covers delegated workers and imports, questionnaire checks, independent verification, review and application. The remaining work concerns attribution across channels, provider telemetry and deployment qualification.
 
-Under the [21 December initial corpus decision](../../decisions/README.md), build real, reusable articles in the ordinary catalogue across the eight subject groups in the [comparison guide](../../../app/manual/wiki.md). Keep demonstration records isolated. Identify the initial programme and preserve each need's origin through assessment, research, decision and correction. Exercise the available intake channels with a primary route and complementary cases selected for their usefulness. Choose the primary route on evidence from a pilot. Equal shares are unnecessary.
+Under the [21 December initial corpus decision](../../decisions/README.md), build real, reusable articles in the ordinary catalogue across the original eight subject groups in the [comparison guide](../../../app/manual/wiki.md). Keep demonstration records isolated. Identify the initial programme and preserve each need's origin through assessment, research, decision and correction. Exercise the available intake channels with a primary route and complementary cases selected for their usefulness. Choose the primary route on evidence from a pilot. Equal shares are unnecessary.
 
 Verify that overlapping needs can share research without losing their distinct origins or exposing private receipts. Retry an import without duplicate work. A request, an import or a discovery alone cannot approve a fact. Count only complete articles for the agreed scope with checked identities, cited measurements, applicable dates, permitted uses, an applied editorial decision and verified reader results. Record rejected, disputed and missing evidence separately.
 
 For the [editorial autonomy requirement](decisions.md), retain the links between each intake, the resulting proposals and the applied decisions within the product. Verify native cross-channel provenance without requiring a private mapping file. Keep the text of private requests out of reader results.
 
-Extend authorized discovery beyond the first page of each work list. Link results and imports to programmes without exposing private request contents. Check recovery for incomplete or ambiguous claims through every available interface.
+Extend authorized discovery beyond the bounded multi-page inspection in the development console. Link results and imports to programmes without exposing private request contents. Check recovery for incomplete or ambiguous claims through every available interface.
 
 Qualify the [local monitoring tools](../../../tools/dev/corpus.md) on real provider jobs and reviews. Verify costs, quota before, during and after work, context utilization and compaction observations where available. Cover the full decision chain and reconcile external reservations after interruption. Check attribution when attempts serve several articles. Demonstrate that resumption after a compaction causes no repeat charge or lost decision.
 
@@ -35,3 +35,9 @@ Allow reservations for broad reference topics, specialist audiences and machine 
 Add independent resumable partitions, source-scoped idempotency across batches and a bounded queue for rejected records with individual reasons. Verify authorized archival lookup and durable links to answers or refusals after subject changes and large imports. Recheck target revisions at every handoff and demonstrate recovery after crashes during import, qualification, queueing and report acceptance without allocating capacity twice. Establish limits before raising load.
 
 Define how to represent incomplete relationship sets from explicit coverage evidence. The response must never reveal whether a hidden subject exists.
+
+## Catalogue growth and continuity
+
+The [current acquisition contract](../current/acquisition.md) covers explicit private links, applied decision history, recovery, inventory identifiers and authority checks. Under the [catalogue growth decision](../../decisions/README.md), extend qualification to the hosted catalogue after inventory and access checks. Measure lookup costs as the number of receipts grows. Keep partial gaps open until a cited answer is available.
+
+The development intake across four additional disciplines is complete. Maintain the [acquisition controls](../current/acquisition.md) when extending the catalogue. Review new independent sources for the eight measurements still outside strict comparisons. Distinguish missing dates, approximations and source-specific labels. Check rights and precision on new evidence before changing any conclusion. Extend provider reporting where independent client context measurements become available.

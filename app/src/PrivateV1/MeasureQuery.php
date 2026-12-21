@@ -6,6 +6,8 @@ namespace App\PrivateV1;
 
 final class MeasureQuery
 {
+    public const VOLUMETRIC_MEAN_RADIUS_LABEL_PATTERN = 'rayon moyen volumetrique|volumetric mean radius';
+
     private const CLASSES = [
         'monument' => 'monument',
         'building' => 'building',
@@ -24,6 +26,8 @@ final class MeasureQuery
         'tunnel' => 'tunnel',
         'lake' => 'lake',
         'lac' => 'lake',
+        'planet' => 'planet',
+        'planete' => 'planet',
     ];
 
     private const LEGACY_MONUMENT_CLASSES = [
@@ -39,6 +43,7 @@ final class MeasureQuery
         'bridge' => ['length', 'height'],
         'tunnel' => ['length'],
         'lake' => ['depth'],
+        'planet' => ['volumetric_mean_radius'],
     ];
 
     private const PROPERTY_WORDS = [
@@ -46,6 +51,7 @@ final class MeasureQuery
         'elevation' => 'elevation|altitude|alt\.',
         'length' => 'length|longueur|long\.',
         'depth' => 'depth|(?:max\.?|maximum|maximal) depth|profondeur(?: (?:max\.?|maximum|maximale))?|prof\.',
+        'volumetric_mean_radius' => self::VOLUMETRIC_MEAN_RADIUS_LABEL_PATTERN,
     ];
 
     private const SCOPES = [
@@ -163,6 +169,9 @@ final class MeasureQuery
     {
         $properties = self::PROPERTIES[$category];
         if (trim($text, ' ') === '') {
+            if ($category === 'planet') {
+                throw self::invalidConstraint($category, $lang);
+            }
             return [count($properties) === 1 ? $properties[0] : null, 'current'];
         }
 
@@ -203,6 +212,7 @@ final class MeasureQuery
             'bridge' => $french ? 'pont longueur > 100 m' : 'bridge length > 100 m',
             'tunnel' => $french ? 'tunnel longueur ≥ 1,5 km' : 'tunnel length ≥ 1.5 km',
             'lake' => $french ? 'lac profondeur > 100 m' : 'lake depth > 100 m',
+            'planet' => $french ? 'planète rayon moyen volumétrique > 6 000 km' : 'planet volumetric mean radius > 6 000 km',
         };
         return new \InvalidArgumentException($french
             ? "Comparaison invalide. Essayez « $example »."

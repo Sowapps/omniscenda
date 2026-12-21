@@ -27,8 +27,9 @@ class DeskTests(unittest.TestCase):
             calls.append((command, body))
             return next(pending)
 
+        positional = [kind] if key is None else [kind, key]
         with redirect_stdout(out), redirect_stderr(err):
-            code = desk.main([kind, key, "--key-file", KEY_PATH, *options], run=run or fake)
+            code = desk.main([*positional, "--key-file", KEY_PATH, *options], run=run or fake)
         self.assertNotIn(PRIVATE, out.getvalue() + err.getvalue())
         self.assertNotIn(KEY_PATH, out.getvalue() + err.getvalue())
         self.assertIsNone(next(pending, None))
@@ -58,6 +59,89 @@ class DeskTests(unittest.TestCase):
         self.assertNotIn("inspect", report["proposal"]["items"][0])
         self.assertEqual(report["request"]["items"][0]["inspect"][:2], ["request", "n1"])
 
+    def test_queue_pages_keep_cursors_separate_and_first_record_by_id(self):
+        grants = {"actions": ["A20", "A21", "P04", "P05"]}
+        opaque_cursor = f"{PRIVATE}+/="
+        request = {"id": "request-1", "revision": 1, "state": "accepted", "payload": PRIVATE}
+        proposal = {"id": "proposal-1", "revision": 1, "stage": "draft", "reason": PRIVATE}
+        code, report, err, calls = self.invoke("queue", None, "--pages", "2", "--domain", "catalogue",
+            responses=[
+                grants, {"requests": [request], "nextCursor": opaque_cursor},
+                grants, {"requests": [dict(request, revision=2), dict(request, id="request-2")],
+                         "nextCursor": "another-cursor"},
+                grants, {"items": [proposal], "next": "0012"},
+                grants, {"items": [dict(proposal, id="proposal-2")], "next": None},
+                {"actions": ["A20", "P04", "P05"]},
+            ])
+        self.assertEqual((code, err), (0, ""))
+        domain = {"domain": "catalogue"}
+        first = dict(domain, limit=20)
+        whoami = ("access:whoami", domain)
+        self.assertEqual(calls, [whoami, ("request:list", first),
+                                 whoami, ("request:list", dict(first, cursor=opaque_cursor)),
+                                 whoami, ("proposal:list", first),
+                                 whoami, ("proposal:list", dict(first, cursor=12)), whoami])
+        self.assertTrue(report["request"]["hasMore"])
+        self.assertFalse(report["proposal"]["hasMore"])
+        self.assertEqual([(item["id"], item["revision"]) for item in report["request"]["items"]],
+                         [("request-1", 1), ("request-2", 1)])
+        self.assertNotIn("inspect", report["request"]["items"][0])
+        self.assertEqual(report["proposal"]["items"][1]["inspect"],
+                         ["proposal", "proposal-2", "--domain", "catalogue", "--revision", "1"])
+
+    def test_queue_rejects_bad_cursors_and_discards_partial_output(self):
+        for kind, field, cursor_field, grant, first, bad in [
+            ("request", "requests", "nextCursor", "A20", "opaque-1", "opaque-1"),
+            ("request", "requests", "nextCursor", "A20", "opaque-1", 18),
+            ("request", "requests", "nextCursor", "A20", "opaque-1", "\n"),
+            ("request", "requests", "nextCursor", "A20", "opaque-1", "x" * 513),
+            ("proposal", "items", "next", "P04", "10", "0010"),
+            ("proposal", "items", "next", "P04", "10", "9"),
+            ("proposal", "items", "next", "P04", "10", str(2**63)),
+            ("proposal", "items", "next", "P04", "10", PRIVATE),
+        ]:
+            with self.subTest(kind=kind, cursor=bad):
+                grants = {"actions": [grant]}
+                code, report, err, calls = self.invoke("queue", None, "--pages", "2", responses=[
+                    grants, {field: [], cursor_field: first}, grants, {field: [], cursor_field: bad},
+                ])
+                self.assertEqual((code, report, len(calls)), (1, None, 4))
+                self.assertIn("list cursor", err)
+
+    def test_queue_loss_of_grant_and_console_refusal_stop_scan(self):
+        grants = {"actions": ["A20", "P04"]}
+        page = {"requests": [], "nextCursor": "resume"}
+        for responses in ([grants, page, {"actions": ["P04"]}],
+                          [grants, {"requests": []}, grants, {"items": []}, {"actions": ["A20"]}]):
+            with self.subTest(responses=responses):
+                code, report, err, _ = self.invoke("queue", None, "--pages", "2", responses=responses)
+                self.assertEqual((code, report), (1, None))
+                self.assertIn("List grant no longer available", err)
+
+        replies = [subprocess.CompletedProcess([], 0, json.dumps(result).encode())
+                   for result in (grants, page, grants)]
+        replies.append(subprocess.CompletedProcess([], 1, PRIVATE.encode(), PRIVATE.encode()))
+        with patch.object(desk.subprocess, "run", side_effect=replies) as process:
+            code, report, err, _ = self.invoke("queue", None, "--pages", "2", responses=[], run=desk.console)
+        self.assertEqual((code, report, process.call_count), (1, None, 4))
+        self.assertIn("Inspection stopped", err)
+
+    def test_queue_bounds_and_cli_option_scope(self):
+        grants = {"actions": ["O14"]}
+        replies = []
+        for page in range(desk.MAX_QUEUE_PAGES):
+            replies.extend([grants, {"items": [], "next": str(page + 1)}])
+        code, report, _, calls = self.invoke("queue", None, "--pages", "5", responses=[*replies, grants])
+        self.assertEqual(code, 0)
+        self.assertTrue(report["job"]["hasMore"])
+        self.assertEqual(sum(cmd == "job:list" for cmd, _ in calls), 5)
+        for args in (["queue", "--pages", "0"], ["queue", "--pages", "6"],
+                     ["request", "item-1", "--pages", "1"], ["queue", "--scope", "review"],
+                     ["queue", "--cursor", "12"]):
+            with self.subTest(args=args), redirect_stderr(io.StringIO()), self.assertRaises(SystemExit) as exc:
+                desk.main([*args, "--key-file", KEY_PATH], run=lambda *call: self.fail(call))
+            self.assertEqual(exc.exception.code, 2)
+
     def test_registered_actor_reads_and_arguments(self):
         def config(name):
             return json.loads((desk.ROOT / "app/config" / f"{name}.json").read_text())
@@ -77,10 +161,19 @@ class DeskTests(unittest.TestCase):
                 self.assertIn(envelope or identity, fields)
         self.assertEqual(registry["O01"]["command"], "access:whoami")
         self.assertTrue(registry["O01"]["route"].startswith("GET "))
+        for kind, (op, command) in desk.LISTS.items():
+            self.assertEqual(registry[op]["command"], command)
+            self.assertEqual(registry[op]["access"], "actor")
+            self.assertTrue(registry[op]["route"].startswith("GET "))
+            self.assertLessEqual({"domain", "cursor", "limit"}, schemas[op]["input"]["properties"].keys())
+            fields = ("requests", "nextCursor") if kind == "request" else ("items", "next")
+            self.assertLessEqual(set(fields), schemas[op]["response"]["properties"].keys())
+        self.assertEqual(schemas["A21"]["input"]["properties"]["scope"]["enum"], ["review"])
+        self.assertIn("intakeOrigins", schemas["A21"]["response"]["properties"])
 
     def test_request_distinguishes_recorded_state_from_availability(self):
         row = dict(id="item-1", revision=3, state="satisfied", archived=False,
-                   payload={"text": PRIVATE}, history=[
+                   payload={"text": PRIVATE}, intakeOrigins=[PRIVATE], history=[
                        {"revision": 2, "assessment": {"parts": [{"answerStatus": "available"}]}},
                        {"revision": 3, "assessment": {"parts": [
                            {"disposition": "answered", "answerStatus": "withdrawn", "reason": PRIVATE}
@@ -93,7 +186,81 @@ class DeskTests(unittest.TestCase):
         self.assertEqual(calls, [("request:show", {"id": "item-1", "domain": "general"})])
         self.assertEqual(report["state"], "satisfied")
         self.assertEqual(report["answerAvailability"], {"withdrawn": 1})
+        self.assertNotIn("intakeOrigins", report)
         self.assertIn("answer-availability-changed-or-unverified", report["blockers"])
+
+    def test_request_review_projects_explicit_lineage_and_read_hints(self):
+        decision = {"id": "decision-1", "subjectRevision": 4, "appliedRevision": 5,
+                    "controlling": False, "effective": True, "wikiStatus": "completed",
+                    "outcome": PRIVATE, "appliedAt": 123, "rawDecision": PRIVATE}
+        origin = {"requestRevision": 1, "assessmentId": "assessment-1", "partId": "part-1",
+                  "targetId": "target-1", "proposalId": "proposal-1", "proposalRevision": 3,
+                  "linkedBy": PRIVATE, "reason": PRIVATE, "linkedAt": 120,
+                  "appliedDecisions": [decision, dict(decision, id="decision-2", wikiStatus=PRIVATE)]}
+        row = dict(id="item-1", revision=2, state="withdrawn", archived=True, history=[],
+                   payload={"text": PRIVATE}, intakeOrigins=[origin, dict(origin, proposalRevision=4)])
+        grants = {"actions": ["A21", "A23", "D09", "P05"]}
+        code, report, err, calls = self.invoke("request", "item-1", "--scope", "review",
+            "--domain", "catalogue", "--revision", "2", responses=[row, grants])
+        self.assertEqual((code, err), (0, ""))
+        self.assertEqual(calls, [("request:show", {"id": "item-1", "domain": "catalogue", "scope": "review"}),
+                                 ("access:whoami", {"domain": "catalogue"})])
+        self.assertTrue(report["archived"])
+        self.assertEqual(report["originCount"], 2)
+        self.assertEqual(report["intakeOrigins"][0], {
+            "requestRevision": 1, "assessmentId": "assessment-1", "partId": "part-1",
+            "targetId": "target-1", "proposalId": "proposal-1", "proposalRevision": 3,
+            "appliedDecisionCount": 2, "appliedDecisions": [
+                {"id": "decision-1", "subjectRevision": 4, "appliedRevision": 5,
+                 "controlling": False, "effective": True, "wikiStatus": "completed"},
+                {"id": "decision-2", "subjectRevision": 4, "appliedRevision": 5,
+                 "controlling": False, "effective": True, "wikiStatus": "unknown"},
+            ],
+        })
+        self.assertEqual([link["arguments"] for link in report["nextReads"]], [
+            ["proposal", "proposal-1", "--domain", "catalogue", "--revision", "3"],
+            ["decision", "decision-1", "--domain", "catalogue"],
+            ["decision", "decision-2", "--domain", "catalogue"],
+            ["proposal", "proposal-1", "--domain", "catalogue", "--revision", "4"],
+        ])
+        code, report, _, _ = self.invoke("request", "item-1", "--scope", "review",
+                                         responses=[row, {"actions": ["A21", "A23", "D09"]}])
+        self.assertEqual(code, 0)
+        self.assertEqual([link["operation"] for link in report["nextReads"]], ["D09", "D09"])
+
+    def test_request_review_bounds_empty_trace_staleness_and_revocation(self):
+        options = ("request", "item-1", "--scope", "review")
+        grants = {"actions": ["A21", "A23", "D09"]}
+        row = dict(id="item-1", revision=3, state="accepted", history=[], intakeOrigins=[])
+        code, report, _, _ = self.invoke(*options, responses=[row, grants])
+        self.assertEqual((code, report["originCount"], report["intakeOrigins"]), (0, 0, []))
+        code, report, _, _ = self.invoke(*options, "--revision", "2", responses=[row, grants])
+        self.assertEqual((code, report["nextReads"]), (3, []))
+        self.assertNotIn("intakeOrigins", report)
+        for reply, rights in ((row, {"actions": ["A21", "D09"]}), (dict(row, intakeOrigins=PRIVATE), grants)):
+            code, report, err, _ = self.invoke(*options, responses=[reply, rights])
+            self.assertEqual((code, report), (1, None))
+            self.assertIn("Inspection stopped", err)
+
+        decision = dict(id="decision-1", subjectRevision=2, appliedRevision=3,
+                        controlling=True, effective=True)
+        origin = dict(requestRevision=2, assessmentId="assessment-1", partId="part-1",
+                      targetId="target-1", proposalId="proposal-1", proposalRevision=2,
+                      appliedDecisions=[decision] * 21)
+        code, report, _, _ = self.invoke(*options, responses=[dict(row, intakeOrigins=[origin] * 21), grants])
+        self.assertEqual((code, report["originCount"], len(report["intakeOrigins"])), (0, 21, 20))
+        linked, = report["nextReads"]
+        self.assertEqual(linked["operation"], "D09")
+        self.assertEqual(report["intakeOrigins"][0]["appliedDecisionCount"], 21)
+        self.assertEqual(len(report["intakeOrigins"][0]["appliedDecisions"]), 20)
+
+    def test_request_review_console_refusal_skips_grant_read(self):
+        response = subprocess.CompletedProcess([], 1, PRIVATE.encode(), PRIVATE.encode())
+        with patch.object(desk.subprocess, "run", return_value=response) as process:
+            code, report, err, _ = self.invoke("request", "item-1", "--scope", "review",
+                                                responses=[], run=desk.console)
+        self.assertEqual((code, report, process.call_count), (1, None, 1))
+        self.assertIn("Inspection stopped", err)
 
     def test_historical_programme_and_stale_current_lookup(self):
         programme = {"plan": {"id": "item-1", "revision": 2, "status": "approved"},
