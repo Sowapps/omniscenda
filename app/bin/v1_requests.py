@@ -1,4 +1,5 @@
 """A19–A24. Private receipts, current read permissions and a shared work index."""
+from collections import Counter
 from contextlib import contextmanager
 
 from v1_catalogue import catalogue
@@ -98,8 +99,8 @@ def coverage(ctx, row, pages, *, positions=None):
     return parts, resolution
 
 
-def unchanged_reviews(row, pages, resolution, positions):
-    """Match gaps by question and local position, even when a choice expands an earlier question."""
+def unchanged_reviews(store, row, parts, origins):
+    """Retain reviewed gaps only across a change of subject selections."""
     if len(row["revisions"]) < 2:
         return []
     old, new = row["revisions"][-2]["payload"], row["payload"]
@@ -113,29 +114,42 @@ def unchanged_reviews(row, pages, resolution, positions):
     after, selected = without_choices(new)
     if before != after or previous == selected:
         return []
-    prior = next((event["assessment"]["parts"] for event in reversed(row["history"])
-                  if event["revision"] == row["revision"] - 1 and "assessment" in event), [])
-    reviewed = {(part["id"], part.get("query")): part for part in prior
-                if part.get("reviewed") and "answerStatus" not in part}
+    prior = next((event["assessment"] for event in reversed(row["history"])
+                  if event["revision"] == row["revision"] - 1 and "assessment" in event), {})
+    reviewed = [p for p in prior.get("parts", []) if p.get("reviewed") and "answerStatus" not in p]
     if not reviewed:
         return []
+    original = prior.get("origins")
+    if original is None:
+        # Legacy receipts lack question positions. Recover a rejection only from a
+        # unique original target, never from a global number in a different catalogue.
+        original = {}
+        initial = next((e["assessment"]["parts"] for e in row["history"]
+                        if e["revision"] == row["revision"] - 1 and "assessment" in e), [])
+        by_key = {p["id"]: p["targetId"] for p in initial if "targetId" in p}
+        counts = Counter(by_key.values())
+        for part in reviewed:
+            target = by_key.get(part["id"])
+            if not target or counts[target] != 1:
+                continue
+            dimensions = store.show_target(target)["dimensions"]
+            matches = [p for p in parts if p.get("target") == dimensions and p.get("query") == part.get("query")]
+            if len(matches) == 1:
+                original[part["id"]] = origins[matches[0]["id"]]
+    retained = {original[p["id"]]: p for p in reviewed if p["id"] in original}
+    return [dict(retained[value], id=key) for key, value in origins.items() if value in retained]
 
-    def gaps(result, offsets):
-        for gap in result["gaps"]:
-            question, index = offsets[gap["part"]]
-            if previous.get(str(question)) == selected.get(str(question)):
-                identity = (question, index, gap["kind"], gap["query"], gap["subjectId"], gap.get("predicate"))
-                yield identity, (f"need-{gap['part']}-{gap['kind']}", gap["query"])
 
-    offsets = {}
-    original = resolve(old, pages, part_positions=offsets)
-    retained = {}
-    for identity, key in gaps(original, offsets):
-        part = reviewed.get(key)
-        if part:
-            retained[identity] = part
-    return [dict(retained[identity], id=key) for identity, (key, _) in gaps(resolution, positions)
-            if identity in retained]
+def gap_origins(body, resolution, positions):
+    """Private, server-derived identities independent of the catalogue's global part numbering."""
+    selected = body.get("context", {}).get("subjectChoices", {})
+    origins = {}
+    for gap in resolution["gaps"]:
+        question, index = positions[gap["part"]]
+        key = f"need-{gap['part']}-{gap['kind']}"
+        origins[key] = digest([question, index, selected.get(str(question)), gap["kind"],
+                               gap["query"], gap["subjectId"], gap.get("predicate")])
+    return origins
 
 
 def automatic(ctx, store, principal, row, *, pages=None):
@@ -143,10 +157,12 @@ def automatic(ctx, store, principal, row, *, pages=None):
         pages = articles(ctx, row["payload"].get("locale", "fr"))
     positions = {}
     parts, resolution = coverage(ctx, row, pages, positions=positions)
-    carried = unchanged_reviews(row, pages, resolution, positions)
+    origins = gap_origins(row["payload"], resolution, positions)
+    carried = unchanged_reviews(store, row, parts, origins)
     assessment = {"parts": parts, "guideRevision": "coverage-1", "reason": resolution["status"]}
     receipt = store.qualify("coverage", principal, row["id"], row["revision"], new_id("coverage"),
-                            assessment, answer_access=access(pages), part_update="resolve", carried=carried)
+                            assessment, answer_access=access(pages), part_update="resolve",
+                            carried=carried, origins=origins)
     if resolution["choices"]:
         receipt["choices"] = resolution["choices"]
     return receipt
@@ -265,7 +281,8 @@ def dispatch(ctx, data):
             payload = data.get("payload")
             pages = (check_subject_choices(ctx, store, principal, key, revision, payload)
                      if action in ("revise", "clarify") else None)
-            receipt = store.revise(principal, key, revision, reason, action=action, payload=payload)
+            receipt = store.revise(principal, key, revision, reason, action=action, payload=payload,
+                                   include_origins=action != "withdraw")
             if action != "withdraw":
                 receipt = automatic(ctx, store, principal, receipt, pages=pages)
     else:
@@ -276,14 +293,17 @@ def dispatch(ctx, data):
             if "target" in part:
                 part["target"]["accessScope"] = ctx.domain
             require("answer" not in part, "Answers must come from the current reading projection.")
+        origins = None
         if action == "resolve":
             current = store.show(principal, key)
             require(ctx.public or ctx.admin or "R02" in ctx.actor["actions"],
                     "Reading access required.", 403)
             pages = articles(ctx, current["payload"].get("locale", "fr"))
-            assessment["parts"], _ = coverage(ctx, current, pages)
+            positions = {}
+            assessment["parts"], result = coverage(ctx, current, pages, positions=positions)
+            origins = gap_origins(current["payload"], result, positions)
         receipt = store.qualify(ctx.user, principal, key, revision, ctx.token, assessment,
-                                previous_assessment_id=data.get("previousAssessmentId"), part_update=action)
+                                previous_assessment_id=data.get("previousAssessmentId"), part_update=action, origins=origins)
     ctx.save("request", key, dict(index, status=receipt["state"]), index["revision"])
     return show(ctx, store, principal, key)
 

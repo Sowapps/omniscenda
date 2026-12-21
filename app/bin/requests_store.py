@@ -296,7 +296,7 @@ class RequestStore:
             "createdAt": row["created_at"], "updatedAt": row["updated_at"],
         }
 
-    def _receipt(self, db, row):
+    def _receipt(self, db, row, *, include_origins=False):
         key = (row["actor"], row["id"])
         revisions = [
             {"revision": rev["number"], "payload": json.loads(rev["payload"])}
@@ -314,6 +314,8 @@ class RequestStore:
             }
             if event["receipt"] is not None:
                 entry["assessment"] = json.loads(event["receipt"])
+                if not include_origins:
+                    entry["assessment"].pop("origins", None)
             history.append(entry)
         summary = self._summary(row, revisions[-1]["payload"])
         return {**summary, "revisions": revisions, "history": history}
@@ -399,7 +401,7 @@ class RequestStore:
             "nextCursor": rows[limit - 1]["id"] if len(rows) > limit else None,
         }
 
-    def revise(self, actor, request_id, revision, reason, *, payload=None, action="revise"):
+    def revise(self, actor, request_id, revision, reason, *, payload=None, action="revise", include_origins=False):
         _text(actor, "actor")
         _text(request_id, "request id")
         _text(reason, "reason")
@@ -429,7 +431,7 @@ class RequestStore:
             self._clear_bindings(db, actor, request_id)
             row = self._request(db, actor, request_id)
             self._event(db, row, actor, action, reason)
-            return _visible_answers(self._receipt(db, row), actor, None)
+            return _visible_answers(self._receipt(db, row, include_origins=include_origins), actor, None)
 
     @staticmethod
     def _target_id(db, dimensions):
@@ -440,7 +442,7 @@ class RequestStore:
         return db.execute("SELECT id FROM targets WHERE dimensions = ?", (dimensions,)).fetchone()[0]
 
     def qualify(self, reviewer, actor, request_id, revision, assessment_id, assessment, *,
-                previous_assessment_id=None, answer_access=None, part_update=None, carried=None):
+                previous_assessment_id=None, answer_access=None, part_update=None, carried=None, origins=None):
         _text(reviewer, "reviewer")
         _text(actor, "actor")
         _text(request_id, "request id")
@@ -475,16 +477,26 @@ class RequestStore:
                 if (previous[0] if previous is not None else None) != previous_assessment_id:
                     raise Conflict("request assessment has changed")
                 if part_update:
-                    prior_parts = json.loads(previous["receipt"])["parts"] if previous else []
+                    earlier = json.loads(previous["receipt"]) if previous else {}
+                    prior_parts = earlier.get("parts", [])
                     if part_update == "review":
+                        if "origins" in earlier:
+                            assessment["origins"] = earlier["origins"]
                         if previous and previous["performed_by"] == "coverage" and previous[0].startswith("coverage-"):
                             for part in prior_parts:
                                 if "targetId" in part:
                                     part["automatic"] = True
                         assessment["parts"] = _amend_parts(prior_parts, assessment["parts"])
                     elif part_update == "resolve":
+                        if origins is not None:
+                            assessment["origins"] = origins
                         if not previous and carried:
                             prior_parts = carried
+                        elif origins is not None and "origins" in earlier:
+                            # Rechecking can shift part numbers even within the same request revision.
+                            keys = {value: key for key, value in origins.items()}
+                            prior_parts = [dict(p, id=keys[earlier["origins"][p["id"]]]) for p in prior_parts
+                                           if earlier["origins"].get(p["id"]) in keys]
                         reviewed = {(part["id"], part.get("query")): part
                                     for part in prior_parts if part.get("reviewed")}
                         assessment["parts"] = [
