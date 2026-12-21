@@ -4,11 +4,43 @@ from pathlib import Path
 import os
 import json
 import runpy
+import subprocess
 import tempfile
 
 Instance = runpy.run_path(str(Path(__file__).with_name("v1-workflow.py")))["Instance"]
 web_get = runpy.run_path(str(Path(__file__).with_name("v1-reader.py")))["web_get"]
 from v1_public import snapshot
+
+def inclusion_ancestry():
+    make = runpy.run_path(str(Path(__file__).with_name("v1-reader.py")))["article"]
+    rows = {k: make(k, k.title()) for k in ("child", "parent", "grandparent")}
+    for owner, target in (("parent", "child"), ("grandparent", "parent")):
+        document = dict(schema_version=1, revision=1, purpose="article", page_id=owner,
+                        subject=dict(provider="knowledge.record", id=owner),
+                        title=dict(provider="knowledge.field", field="title"),
+                        body=[dict(kind="section", key="group", heading=dict(fr="Fiches"),
+                                   children=[dict(kind="include_page", key="entry",
+                                                  source=dict(provider="pages.by_id", page_id=target),
+                                                  display=dict(original_link=False))])])
+        rows[owner]["_composition"] = dict(document=document, media={}, omissions=[])
+    code = r"""
+    require 'vendor/autoload.php';
+    $state = json_decode(stream_get_contents(STDIN), true, flags: JSON_THROW_ON_ERROR);
+    $pages = App\PrivateV1\PageLibrary::build($state, 'fr', false)['pages'];
+    echo json_encode($pages, JSON_THROW_ON_ERROR);
+    """
+    def build():
+        return json.loads(subprocess.check_output(
+            ["php", "-r", code], cwd=Path(__file__).resolve().parents[1], input=json.dumps({"catalog": rows}).encode()))
+    pages = build()
+    assert [p["id"] for p in pages["child"]["parents"]] == ["parent"]
+    assert pages["child"]["parents"][0]["anchor"] == "entry"
+    assert [p["id"] for p in pages["parent"]["parents"]] == ["grandparent"]
+    included, = pages["parent"]["body"][0]["children"]
+    assert included["children"] and "target" not in included
+    rows["parent"]["published"] = False
+    assert not build()["child"]["parents"]
+
 
 def figure(app, evidence):
     from v1_api import run
@@ -92,6 +124,7 @@ def exercise(app):
 
 if __name__ == "__main__":
     os.umask(0o077)
+    inclusion_ancestry()
     with tempfile.TemporaryDirectory() as name:
         exercise(Instance(Path(name)/"instance"))
         print("Reviewed article, gap, questionnaire, edited composition, search and offline export passed.")

@@ -183,10 +183,12 @@ final class PageLibrary
         $edition = hash('sha256', serialize($editionInput));
         $documents = self::documents($state, $articles, $registry['groups'], $lang, $compositions);
         $pages = [];
+        $inclusions = [];
         foreach ($documents as $id => $doc) {
             try {
                 $pages[$id] = PageResolver::resolve(
                     (string)$id, $documents, $articles, $registry['groups'], $assets, $lang, $export, $compositions,
+                    $inclusions[$id],
                 );
             } catch (DomainException $error) {
                 if (!isset($compositions[$id]) && $error->getCode() !== 404) {
@@ -218,17 +220,11 @@ final class PageLibrary
         }
         unset($page);
         $assets += array_intersect_key($compositionMedia, $reviewedMedia);
-        foreach (array_intersect_key($documents, $pages) as $id => $doc) {
-            $links = isset($compositions[$id]) ? self::inclusionLinks($pages[$id]['body']) : [];
-            if (!isset($compositions[$id])) {
-                foreach ($doc['body'] as $node) {
-                    $links[$node['key']] = $node['source']['target_id'] ?? '';
-                }
-            }
-            foreach ($links as $anchor => $target) {
+        foreach (array_intersect_key($pages, $documents) as $id => $parent) {
+            foreach ($inclusions[$id] ?? [] as $anchor => $target) {
                 if (isset($pages[$target])) {
-                    $pages[$target]['parents'][] = ['id'=>(string)$id,'title'=>$pages[$id]['title'],
-                        'lang'=>$pages[$id]['lang'],'anchor'=>(string)$anchor];
+                    $pages[$target]['parents'][] = ['id'=>(string)$id,'title'=>$parent['title'],
+                        'lang'=>$parent['lang'],'anchor'=>(string)$anchor];
                 }
             }
         }
@@ -259,20 +255,6 @@ final class PageLibrary
             $urls += self::mediaUrls($node['children'] ?? []);
         }
         return $urls;
-    }
-
-    private static function inclusionLinks(array $nodes): array
-    {
-        $links = [];
-        foreach ($nodes as $node) {
-            if ($node['kind'] === 'include_page' && isset($node['target'])) {
-                $links[$node['key']] = $node['target'];
-            }
-            if (in_array($node['kind'], ['section', 'layout'], true)) {
-                $links += self::inclusionLinks($node['children']);
-            }
-        }
-        return $links;
     }
 
     private static function calendarImportance(array $calendar): array

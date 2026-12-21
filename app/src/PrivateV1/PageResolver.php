@@ -28,6 +28,7 @@ final class PageResolver
         string $lang,
         bool $export = false,
         array $compositions = [],
+        ?array &$inclusions = null,
     ): array {
         if (!in_array($lang, ['fr', 'en'], true)) {
             throw new DomainException('Invalid page language.');
@@ -35,7 +36,7 @@ final class PageResolver
         $state = [
             'documents' => $documents, 'articles' => $articles, 'groups' => $groups,
             'assets' => $assets, 'lang' => $lang, 'export' => $export, 'compositions' => $compositions,
-            'index' => [], 'active' => [], 'sourceIndex' => [], 'sources' => [], 'credits' => [],
+            'index' => [], 'inclusions' => [], 'active' => [], 'sourceIndex' => [], 'sources' => [], 'credits' => [],
             'authors' => [], 'work' => 0, 'bytes' => 0, 'started' => hrtime(true),
         ];
 
@@ -68,6 +69,7 @@ final class PageResolver
             throw new DomainException('Page exceeds resolution limits.');
         }
 
+        $inclusions = $state['inclusions'];
         return $page;
     }
 
@@ -404,6 +406,10 @@ final class PageResolver
                 || isset($state['compositions'][$entry['document']['page_id']])) {
                 self::author($entry['article']['attribution'] ?? null, $state);
             }
+        }
+        // Keep direct ancestry separate from the optional link in the page body.
+        if ($result !== [] && count($state['active']) === 1) {
+            $state['inclusions'][$key] = $entry['document']['page_id'];
         }
         if ($result !== [] && ($node['display']['original_link'] ?? true) === true) {
             $result['target'] = $entry['document']['page_id'];
