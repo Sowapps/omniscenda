@@ -191,13 +191,16 @@ final class ReadingHtml
             $html .= '<section class="endmatter"><h3' . self::language($titleLang) . '>'
                 . self::link($urls[$ref['id']], $ref['title']) . '</h3>' . self::note($titleLang, $language)
                 . '<p class="context">' . self::escape($ref['locator']) . '</p>';
-            if ($ref['facts'] && $ref['factsLanguage']['fallback']) {
+            $factsLang = $ref['factsLanguage']['lang'] ?? null;
+            $factLanguages = $ref['factLanguages'] ?? null;
+            if ($ref['facts'] && $factLanguages === null && ($ref['factsLanguage']['fallback'] ?? false)) {
                 $html .= '<small>' . ($fr ? 'Langue d’origine' : 'Original language') . ' · '
-                    . self::escape($ref['factsLanguage']['lang']) . '</small>';
+                    . self::escape($factsLang) . '</small>';
             }
-            foreach ($ref['facts'] as $text) {
-                $html .= '<p' . self::language($ref['factsLanguage']['lang'] ?? null) . '>'
-                    . self::escape($text) . '</p>';
+            foreach ($ref['facts'] as $position => $text) {
+                $factLang = $factLanguages[$position] ?? $factsLang;
+                $html .= '<p' . self::language($factLang) . '>' . self::escape($text) . '</p>'
+                    . ($factLanguages === null ? '' : self::note($factLang, $language));
             }
             $html .= '</section>';
         }

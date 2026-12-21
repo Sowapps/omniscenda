@@ -231,7 +231,7 @@ final class PageResolver
             };
             if ($resolved === null) {
                 if (($node['required'] ?? ($kind === 'figure' && $reviewed)) === true) {
-                    throw new DomainException('Required page content unavailable.', $reviewed ? 404 : 0);
+                    throw new RequiredPageContentUnavailable('Required page content unavailable.', $reviewed ? 404 : 0);
                 }
                 continue;
             }
@@ -392,7 +392,17 @@ final class PageResolver
 
         $result = [];
         if (in_array('body', $parts, true)) {
-            $children = self::expand($entry, $fragment, $key . '~', $depth + 1, $state);
+            $output = [$state['sources'], $state['credits'], $state['authors']];
+            try {
+                $children = self::expand($entry, $fragment, $key . '~', $depth + 1, $state);
+            } catch (RequiredPageContentUnavailable $error) {
+                if (($node['required'] ?? false) === true) {
+                    throw $error;
+                }
+                // Discard the child's output metadata while retaining cumulative resolution costs.
+                [$state['sources'], $state['credits'], $state['authors']] = $output;
+                return null;
+            }
             if ($children !== []) {
                 $result['children'] = $children;
             } elseif (($node['required'] ?? false) === true) {

@@ -32,7 +32,7 @@ final class ReadingSource
                 }
             }
             $stored = array_column($stored, null, 'id');
-            $facts = self::factsBySource($article['facts'], $article['lang']);
+            $facts = self::factsBySource($article);
             $publicSources = array_column($article['sources'], null, 'id');
             ksort($publicSources, SORT_STRING);
             foreach ($publicSources as $source) {
@@ -70,12 +70,16 @@ final class ReadingSource
                 if (trim($source['attribution']) !== '') {
                     $credits[$id][$source['attribution']] = $source['attribution'];
                 }
-                $index[$id]['references'][] = [
+                $sourceFacts = $facts[$sourceId] ?? [];
+                $factLanguages = array_column($sourceFacts, 'lang');
+                $languageCount = count(array_unique($factLanguages));
+                $factsLang = $languageCount === 1 ? $factLanguages[0] : $article['lang'];
+                $reference = [
                     'id' => $page['id'],
                     'title' => $page['title'],
                     'sourceId' => $sourceId,
                     'locator' => $source['locator'],
-                    'facts' => array_values($facts[$sourceId] ?? []),
+                    'facts' => array_column($sourceFacts, 'text'),
                     'revision' => $page['revision'],
                     'citationId' => $citationId,
                     'titleLanguage' => [
@@ -83,11 +87,16 @@ final class ReadingSource
                         'fallback' => strcasecmp($page['lang'], $lang) !== 0,
                     ],
                     'factsLanguage' => [
-                        'lang' => $article['lang'],
-                        'fallback' => strcasecmp($article['lang'], $lang) !== 0,
+                        'lang' => $factsLang,
+                        'fallback' => strcasecmp($factsLang, $lang) !== 0,
                     ],
                     'attribution' => $source['attribution'],
                 ];
+                // Mixed references retain the article default and supply languages in fact order.
+                if ($languageCount > 1) {
+                    $reference['factLanguages'] = $factLanguages;
+                }
+                $index[$id]['references'][] = $reference;
             }
         }
         foreach ($credits as $id => $values) {
@@ -121,11 +130,15 @@ final class ReadingSource
         ));
     }
 
-    private static function factsBySource(array $facts, string $lang): array
+    private static function factsBySource(array $article): array
     {
         $bySource = [];
-        $fr = $lang === 'fr';
-        foreach ($facts as $fact) {
+        foreach ($article['facts'] as $fact) {
+            $lang = $article['lang'];
+            if (isset($fact['id'])) {
+                $lang = $article['languages']['fact.' . $fact['id'] . '.label']['lang'] ?? $lang;
+            }
+            $fr = str_starts_with($lang, 'fr');
             $status = match ($fact['status']) {
                 'estimated' => $fr ? 'Estimation' : 'Estimated',
                 'disputed' => $fr ? 'Contesté' : 'Disputed',
@@ -146,7 +159,7 @@ final class ReadingSource
                 continue;
             }
             foreach ($fact['refs'] as $sourceId) {
-                $bySource[$sourceId][$text] = $text;
+                $bySource[$sourceId][$text] ??= ['text' => $text, 'lang' => $lang];
             }
         }
 

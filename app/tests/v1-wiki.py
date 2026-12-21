@@ -47,6 +47,17 @@ namespace {
 }
 """
 
+SOURCE_INDEX = r"""
+spl_autoload_register(static function (string $class) use ($argv): void {
+    if (str_starts_with($class, 'App\\')) {
+        require $argv[1] . '/' . str_replace('\\', '/', substr($class, 4)) . '.php';
+    }
+});
+[$article, $lang] = json_decode(stream_get_contents(STDIN), true, 512, JSON_THROW_ON_ERROR);
+echo json_encode(App\PrivateV1\ReadingSource::index(['catalog' => [$article['id'] => $article]], $lang),
+    JSON_THROW_ON_ERROR);
+"""
+
 QUERY = 'Écho & "mix"'
 PARENT_ANCHOR = "section-parent"
 ARTICLE_ANCHOR = "notes-écho"
@@ -180,6 +191,78 @@ def detail_checks():
         assert excluded not in rendered
     withheld = render(None, urls, "fr", kind="sources", detail=dict(source, uses=[]), contentLanguage="fr-ca")
     assert "Usages autorisés" not in withheld
+
+
+def source_fact_language_checks():
+    policy = {
+        "read": True, "reference": True, "quote": False, "export": True, "revoked": False,
+        "attribution": "Synthetic credit",
+    }
+    record = {
+        "id": "child", "slug": "echo-mix", "title": "Écho", "lang": "fr", "revision": 8,
+        "kind": "subject", "type": "Objet", "allowed": True, "published": True,
+        "lead": "Notice synthétique.", "leadRefs": ["lead"], "policy": policy,
+        "sections": [], "relations": [],
+        "sources": [
+            {"id": key, "title": title, "locator": "Section 1", "url": "", "policy": policy}
+            for key, title in [("translated", "Translated source"), ("mixed", "Mixed source"), ("lead", "Lead source")]
+        ],
+        "facts": [
+            {"id": "measure", "label": "Mesure", "value": 4, "status": "documented",
+             "reason": "", "refs": ["translated", "mixed"]},
+            {"id": "verified", "label": "Vérifié", "value": True, "status": "estimated",
+             "reason": "", "refs": ["mixed"]},
+            {"label": "Couleur", "value": "Bleu", "status": "documented", "reason": "", "refs": ["mixed"]},
+            {"label": "Couleur", "value": "Bleu", "status": "documented", "reason": "", "refs": ["mixed"]},
+        ],
+        "variants": {
+            "fact.measure.label": [{"lang": "en", "text": "Measurement <A>", "reviewed": True, "revision": 8}],
+            "fact.verified.label": [{"lang": "en-gb", "text": "Verified", "reviewed": True, "revision": 8}],
+        },
+    }
+
+    def sources(locale):
+        index = json.loads(run_php(SOURCE_INDEX, APP / "src", [record, locale]))
+        return {source["title"]: source for source in index.values()}
+
+    plain_english = sources("en")["Translated source"]
+    reference, = plain_english["references"]
+    assert reference["factsLanguage"] == {"lang": "en", "fallback": False}
+    assert reference["titleLanguage"] == {"lang": "fr", "fallback": True}
+    assert "factLanguages" not in reference
+
+    english = sources("en-gb")
+    translated = english["Translated source"]
+    reference, = translated["references"]
+    assert reference["facts"] == ["Measurement <A> — 4"]
+    assert reference["factsLanguage"] == {"lang": "en", "fallback": True}
+    assert reference["citationId"] == "child:8:translated"
+    assert translated["uses"] == ["read", "reference", "export"]
+    mixed = english["Mixed source"]
+    reference, = mixed["references"]
+    assert reference["facts"] == ["Measurement <A> — 4", "Verified — Yes (Estimated)", "Couleur — Bleu"]
+    assert reference["factsLanguage"] == {"lang": "fr", "fallback": True}
+    assert reference["factLanguages"] == ["en", "en-gb", "fr"]
+    reference, = english["Lead source"]["references"]
+    assert reference["facts"] == []
+    assert reference["factsLanguage"] == {"lang": "fr", "fallback": True}
+    assert "factLanguages" not in reference
+
+    urls = {"child": "/en/wiki/echo-mix?lang=en-gb"}
+    for source in (translated, mixed):
+        html = render(None, urls, "en", kind="sources", detail=source, contentLanguage="en-gb")
+        assert '<p lang="en">Measurement &lt;A&gt; — 4</p>' in html
+        assert Markup(html).links().count(urls["child"]) == 1
+        if source is mixed:
+            assert '<p lang="en-gb">Verified — Yes (Estimated)</p>' in html
+            assert html.count('<p lang="fr">Couleur — Bleu</p>') == 1
+
+    french = sources("fr")
+    reference, = french["Mixed source"]["references"]
+    assert reference["factsLanguage"] == {"lang": "fr", "fallback": False}
+    assert "factLanguages" not in reference
+    assert reference["facts"] == ["Mesure — 4", "Vérifié — Oui (Estimation)", "Couleur — Bleu"]
+    assert french["Mixed source"]["id"] == mixed["id"]
 
 
 EXAMPLES = [
@@ -536,6 +619,7 @@ def main():
     assert invalid.tags("input", name="lang", value="en-ca")
     assert invalid.tags("h1", id="query-error")
     detail_checks()
+    source_fact_language_checks()
     reader_route_checks()
     technical_source_checks()
     print("Wiki rendering checks passed in French and English.")

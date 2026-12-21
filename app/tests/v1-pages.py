@@ -1,4 +1,4 @@
-"""One reviewed multilingual article with a documented gap, a questionnaire and a page edit."""
+"""Exercise optional inclusions and a reviewed multilingual article workflow."""
 import hashlib
 from pathlib import Path
 import os
@@ -7,9 +7,108 @@ import runpy
 import subprocess
 import tempfile
 
-Instance = runpy.run_path(str(Path(__file__).with_name("v1-workflow.py")))["Instance"]
-web_get = runpy.run_path(str(Path(__file__).with_name("v1-reader.py")))["web_get"]
-from v1_public import snapshot
+
+def optional_inclusion():
+    def document(identifier, body, article=False):
+        result = dict(schema_version=1, revision=1, purpose="article" if article else "guide",
+                      page_id=identifier, title=dict(provider="text.localized", values=dict(en=identifier)),
+                      body=body)
+        if article:
+            result["subject"] = dict(provider="knowledge.record", id=identifier)
+        return result
+
+    def include(key, target, **options):
+        return dict(kind="include_page", key=key, source=dict(provider="pages.by_id", page_id=target), **options)
+
+    def passage(key, text_id, **options):
+        return dict(kind="paragraph", key=key, source=dict(provider="knowledge.passage", text_id=text_id), **options)
+
+    def article(identifier, text):
+        return dict(id=identifier, revision=1, lang="en", lead=text, sections=[],
+                    relations=[], attribution=f"{identifier} author",
+                    passages=[dict(id="available", text=text, refs=["source"])],
+                    sources=[dict(id="source", title=f"{identifier} source", attribution=f"{identifier} citation")])
+
+    code = r"""
+    require 'src/PrivateV1/PageSchema.php';
+    require 'src/PrivateV1/RequiredPageContentUnavailable.php';
+    require 'src/PrivateV1/PageResolver.php';
+    [$documents, $articles, $reviewed, $export] =
+        json_decode(stream_get_contents(STDIN), true, flags: JSON_THROW_ON_ERROR);
+    try {
+        $inclusions = null;
+        $page = App\PrivateV1\PageResolver::resolve(
+            'parent', $documents, $articles, [], [], 'en', $export, $reviewed, $inclusions
+        );
+        $result = ['page' => $page, 'inclusions' => $inclusions];
+    } catch (DomainException $error) {
+        $result = ['error' => $error->getMessage(), 'code' => $error->getCode()];
+    }
+    echo json_encode($result, JSON_THROW_ON_ERROR);
+    """
+
+    def resolve(export=False, reviewed=None):
+        return json.loads(subprocess.check_output(
+            ["php", "-r", code], cwd=Path(__file__).resolve().parents[1],
+            input=json.dumps([documents, articles, reviewed or {}, export]).encode(), timeout=10,
+        ))
+
+    parent = article("parent", "Independent sourced paragraph.")
+    child = article("child", "Child text with a [related page](leaf).")
+    child["relations"] = [dict(target="leaf")]
+    leaf = article("leaf", "Nested sourced paragraph.")
+    articles = dict(parent=parent, child=child, leaf=leaf)
+    last = dict(kind="paragraph", key="after", source=dict(provider="text.localized", values=dict(en="After.")))
+    siblings = [passage("before", "available"), include("entry", "child"), last]
+    required = passage("required", "withdrawn", required=True)
+    child_body = [passage("child-text", "available"), include("nested", "leaf"), required]
+    documents = dict(parent=document("parent", siblings, article=True),
+                     child=document("child", child_body, article=True),
+                     leaf=document("leaf", [passage("leaf-text", "available")], article=True))
+    reviewed = {"child": {}}
+    child["passages"].append(dict(id="withdrawn", text="Required text.", refs=["withdrawn"]))
+    child["sources"].append(dict(id="withdrawn", title="Withdrawn source"))
+    page = resolve(reviewed=reviewed)
+    assert page["inclusions"] == {"entry": "child"}
+    entry = page["page"]["body"][1]
+    assert entry["target"] == "child" and entry["children"][1]["target"] == "leaf"
+
+    child["sources"].pop()
+    for export in (False, True):
+        for compositions in ({}, reviewed):
+            result = resolve(export, compositions)
+            assert "page" in result, result
+            page = result["page"]
+            assert [(node["key"], node["text"]) for node in page["body"]] == [
+                ("before", "Independent sourced paragraph."), ("after", "After."),
+            ]
+            assert page["body"][0]["refs"] == ["parent:1:source"]
+            assert page["body"][0]["author_credits"] == ["parent author"]
+            assert [source["id"] for source in page["sources"]] == ["parent:1:source"]
+            assert page["credits"] == ["parent citation", "parent author"]
+            assert not result["inclusions"]
+    siblings[1]["required"] = True
+    for compositions, status in (({}, 0), (reviewed, 404)):
+        assert resolve(reviewed=compositions) == dict(error="Required page content unavailable.", code=status)
+    del siblings[1]["required"]
+
+    child_body.insert(0, include("cycle", "parent"))
+    assert resolve() == dict(error="Cyclic page inclusion.", code=0)
+    child_body.pop(0)
+    for index in range(25):
+        key = f"depth-{index}"
+        documents[key] = document(key, [include("next", f"depth-{index + 1}")])
+    siblings[1] = include("entry", "depth-0")
+    assert resolve() == dict(error="Page exceeds resolution depth.", code=0)
+
+    siblings[:] = [include(f"entry-{index}", "child") for index in range(12)]
+    child["passages"].extend(dict(id=f"unused-{index}") for index in range(220))
+    limit = dict(error="Page exceeds resolution limits.", code=0)
+    assert resolve() == limit
+    del child["passages"][2:]
+    child["passages"][0]["text"] = "a" * 400_000
+    assert resolve() == limit
+
 
 def inclusion_ancestry():
     make = runpy.run_path(str(Path(__file__).with_name("v1-reader.py")))["article"]
@@ -40,6 +139,21 @@ def inclusion_ancestry():
     assert included["children"] and "target" not in included
     rows["parent"]["published"] = False
     assert not build()["child"]["parents"]
+    rows["parent"]["published"] = True
+    parent_body = rows["parent"]["_composition"]["document"]["body"]
+    parent_body.append(dict(kind="paragraph", key="independent",
+                            source=dict(provider="text.localized", values=dict(en="Independent paragraph."))))
+    rows["child"]["_composition"] = dict(document=dict(
+        schema_version=1, revision=1, purpose="article", page_id="child",
+        subject=dict(provider="knowledge.record", id="child"),
+        title=dict(provider="knowledge.field", field="title"),
+        body=[dict(kind="paragraph", key="missing", required=True,
+                   source=dict(provider="knowledge.passage", text_id="withdrawn"))],
+    ), media={}, omissions=[])
+    pages = build()
+    assert "child" not in pages
+    assert [node["key"] for node in pages["parent"]["body"]] == ["independent"]
+    assert [p["id"] for p in pages["parent"]["parents"]] == ["grandparent"]
 
 
 def figure(app, evidence):
@@ -67,6 +181,8 @@ def figure(app, evidence):
 
 
 def exercise(app):
+    from v1_public import snapshot
+    web_get = runpy.run_path(str(Path(__file__).with_name("v1-reader.py")))["web_get"]
     home = Path(app.home)
     author = app.account("writer", ["P03","P05","P07","P08","P10","L01","L02","C01","C02"])
     reviewer = app.account("reader", ["D01","D02","D03","D04","D05","P11"])
@@ -124,6 +240,8 @@ def exercise(app):
 
 if __name__ == "__main__":
     os.umask(0o077)
+    optional_inclusion()
+    Instance = runpy.run_path(str(Path(__file__).with_name("v1-workflow.py")))["Instance"]
     inclusion_ancestry()
     with tempfile.TemporaryDirectory() as name:
         exercise(Instance(Path(name)/"instance"))
