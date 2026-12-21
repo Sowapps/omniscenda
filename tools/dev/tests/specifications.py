@@ -12,4 +12,6 @@ assert gaps(code + target) == ["current"]
 assert gaps(code + target + current) == []
 assert gaps(b"app/tests/example.py\0app/manual/example.md\0tools/dev/docs.py\0") == []
 assert gaps(target) == []
-print("PASS missing specification warnings and review-only changes")
+assert gaps(b"tools/dev/agents/launch-agent.py\0") == ["target", "current"]
+assert gaps(b"tools/dev/agents/README.md\0") == []
+print("PASS same-commit specifications and review-only changes")

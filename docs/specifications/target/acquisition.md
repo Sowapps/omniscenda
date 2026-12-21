@@ -8,15 +8,23 @@ Under the [21 December initial corpus decision](../../decisions/README.md), buil
 
 Verify that overlapping needs can share research without losing their distinct origins or exposing private receipts. Retry an import without duplicate work. A request, an import or a discovery alone cannot approve a fact. Count only complete articles for the agreed scope with checked identities, cited measurements, applicable dates, permitted uses, an applied editorial decision and verified reader results. Record rejected, disputed and missing evidence separately.
 
-For the [editorial autonomy requirement](decisions.md), retain the links between each intake, the resulting proposals and the applied decisions within the product. Verify native cross-channel provenance without requiring a private mapping file. Keep the text of private requests out of reader results.
+The [current private trace](../current/acquisition.md) covers the five editorial paths. Extend the [editorial autonomy requirement](decisions.md) to imported request lists, legacy overlays and older provisional links without a verified subject. Keep private request text out of reader results.
 
 Extend authorized discovery beyond the bounded multi-page inspection in the development console. Link results and imports to programmes without exposing private request contents. Check recovery for incomplete or ambiguous claims through every available interface.
+
+The [measured engineering attempts](../current/acquisition.md) cover explicitly linked Codex batches. Under the [monitoring decision](../../decisions/README.md), verify context occupancy, compaction and reset counts when exposed on actual runs. Extend end-to-end attribution beyond individual supervised attempts. Preserve unknown historical measurements.
 
 Qualify the [local monitoring tools](../../../tools/dev/corpus.md) on real provider jobs and reviews. Verify costs, quota before, during and after work, context utilization and compaction observations where available. Cover the full decision chain and reconcile external reservations after interruption. Check attribution when attempts serve several articles. Demonstrate that resumption after a compaction causes no repeat charge or lost decision.
 
 Before any authorized production transfer, rehearse preservation of approved revisions, stable identities, links, citations, decisions and rights on an isolated destination. Verify that private requests remain private and the comparison results survive the transfer. Provider, budget, publication and production access require their own decisions.
 
 Retain structured fields and exact evidence scope across an import, result and draft. Extend duplicate and conflict handling beyond a single registered stage as part of the archival work below.
+
+## Measured acquisition revision
+
+For later clarifications, establish equivalence to the original discovery before allowing attribution beyond the first request revision. A changed subject must stay separate.
+
+Under the [measured acquisition decision](../../decisions/README.md), verify the chain on eight accepted items and document incomplete attribution separately. Check the eight measurements previously excluded from strict comparisons and preserve unresolved qualifications.
 
 ## From need to coverage
 

@@ -138,6 +138,30 @@ class RequestStoreTests(unittest.TestCase):
             })
         return result["subject"]
 
+    def test_provisional_intake_matches_subject_and_retitling(self):
+        self.trace_pages = []
+        receipt = self.trace_call("A19", {"text": "Peak Alder: elevation", "locale": "en",
+                                          "requestId": "alder-new"})
+        part, = last_assessment(receipt)["parts"]
+        with closing(connect(self.home.resolve())) as db:
+            ctx = self.trace_context(db, "P03")
+            for key, title in (("elm", "Peak Elm"), ("alder", "Peak Alder")):
+                ctx.save("proposal", key, {"type": "new", "status": "draft", "title": title})
+        link = dict(partId=part["id"], targetId=part["targetId"], proposalId="elm", proposalRevision=1)
+        data = dict(id=receipt["id"], revision=receipt["revision"], action="link", link=link,
+                    previousAssessmentId=last_assessment(receipt)["id"], assessment={"reason": "Trace elevation."})
+        with self.assertRaises(Problem) as denied:
+            self.trace_call("A23", dict(data, requestId="wrong-peak"))
+        self.assertEqual(denied.exception.status, 409)
+        link["proposalId"] = "alder"
+        self.trace_call("A23", dict(data, requestId="right-peak"))
+        with closing(connect(self.home.resolve())) as db, db:
+            db.execute("BEGIN IMMEDIATE")
+            ctx = self.trace_context(db, "P03")
+            self.trace_apply(ctx, dict(ctx.get("proposal", "alder"), title="Peak Elm"), "changed-peak")
+        reviewed = self.trace_call("A21", {"id": receipt["id"], "scope": "review"})
+        self.assertEqual(reviewed["intakeOrigins"][0]["appliedDecisions"], [])
+
     def test_intake_trace_survives_application_replay_and_withdrawal(self):
         receipt, data = self.trace_fixture()
         key = receipt["id"]

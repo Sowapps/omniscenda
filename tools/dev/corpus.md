@@ -128,7 +128,11 @@ Run the isolated tests with
 operation catalogue and simulate console responses and failures without an
 instance, PHP process or key.
 
+For a proposal spanning several routes, inspect A30 before resuming the [ordinary console steps](../../app/manual/programmes.md#follow-acquisition-origins). Keep origin identifiers private.
+
 ## Observe quota and usage
+
+For independently supervised engineering sessions, use the [mission receipt report](agents/usage.md). Keep those observations separate from application attempts.
 
 Use a distinct stable instance label and the actual job identifier. The
 monitor is optional. It cannot commission or settle a job. Protect its

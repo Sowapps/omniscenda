@@ -697,7 +697,7 @@ def valid_subject_choices(choices):
     )
 
 
-def resolve(payload: dict, articles: list[dict], *, legacy_parts=False, part_positions=None) -> dict:
+def resolve(payload: dict, articles: list[dict], *, legacy_parts=False, part_positions=None, missing_names=None) -> dict:
     """Return a new receipt from one supplied snapshot, without mutating either argument."""
     fields = ("text", "locale", "context", "intendedUse")
     request = deepcopy({key: payload[key] for key in fields if key in payload})
@@ -771,6 +771,8 @@ def resolve(payload: dict, articles: list[dict], *, legacy_parts=False, part_pos
                 part += 1
                 measure = _measurement(property_name)
                 key = (_property_key(property_name) if property_name else "subject") if name else None
+                if missing_names is not None and name:
+                    missing_names[part] = _normalize(name)
                 if selected or context.get("subjectId"):
                     key = None
                 result["gaps"].append(_gap(

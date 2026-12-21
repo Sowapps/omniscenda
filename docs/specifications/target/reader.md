@@ -18,6 +18,8 @@ Add a reviewed rename workflow that records competing names, rejected alternativ
 
 Verify that the parent graph stays complete when the original link is hidden in an inclusion. Add a direct path from source citations to their authorized detail.
 
+The [current guide](../current/wiki.md) selects useful searches within one readable edition. Under the [useful search decision](../../decisions/README.md), verify the resulting coverage on each available hosted catalogue. Extend performance measurement as the number of subject classes grows.
+
 ## Exploring the growing catalogue
 
 The [current wiki](../current/wiki.md) covers the initial selection by type, related articles, source links and explanations of excluded measurements. Extend the [catalogue growth decision](../../decisions/README.md) to broader evidence sets. Evaluate whether the bounded list of explanations meets reader needs beyond twenty statements. Retain the distinction between attribution and disagreement. Test representative multilingual reading tasks with people using keyboards and small screens before increasing suggestion counts.

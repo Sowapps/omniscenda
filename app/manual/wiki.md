@@ -69,7 +69,7 @@ verify the destination independently of the wiki.
 
 ## Search examples
 
-Enter a name or phrase for ordinary lookup. Open **Search examples** below the search field to try a comparison. The five groups contain 34 examples per language. Choose one and adjust its value or unit. Examples illustrate how to search. Your edition may have no matching articles.
+Enter a name or phrase for ordinary lookup. When **Search examples** appears below the search field, open it and choose a comparison. The guide selects from 34 candidates per language using the current readable edition. Every link has a match and at least four in five have multiple matches. If the catalogue is too sparse, enter a comparison directly. Changing the value, unit, date or edition can change the results.
 
 | Subject | Try in English | Try in French |
 | --- | --- | --- |

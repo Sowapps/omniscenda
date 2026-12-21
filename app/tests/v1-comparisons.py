@@ -37,7 +37,7 @@ foreach (['fr', 'en'] as $lang) {
         throw new LogicException('Expected 34 distinct examples per language.');
     }
     foreach ($examples as $q) {
-        $result = PageSearch::lookup($request['pages'][$lang], $q, $lang);
+        $result = PageSearch::lookup([], $q, $lang);
         if (!isset($result['comparison'])) {
             throw new LogicException("Plain text instead of a filter for $q");
         }

@@ -39,6 +39,67 @@ final class PageSearch
         return self::lookup($pages, $query, $lang)['hits'];
     }
 
+    /** Select comparison examples from the same authorized pages used by lookup. */
+    public static function suggestions(array $pages, string $lang): array
+    {
+        $byCategory = [];
+        foreach ($pages as $id => $page) {
+            if (!isset($page['technical']['type'])) {
+                continue;
+            }
+            $category = MeasureQuery::category($page['technical']['type']);
+            if ($category !== null) {
+                $byCategory[$category][$id] = $page;
+            }
+        }
+        if ($byCategory === []) {
+            return [];
+        }
+        // Check only the relevant class and stop once two distinct pages qualify.
+        $batches = array_map(static fn(array $group): array => array_chunk($group, 32, true), $byCategory);
+        $today = gmdate('Y-m-d');
+        $qualified = $covered = [];
+        $multiple = 0;
+        foreach (MeasureGuide::examples($lang) as $group => $queries) {
+            foreach ($queries as $query) {
+                $filter = MeasureQuery::parse($query, $lang);
+                if (!isset($filter['property'])) {
+                    continue;
+                }
+                $category = $filter['category'];
+                $filter['evaluatedOn'] = $filter['asOf'] ?? $today;
+                $count = 0;
+                foreach ($batches[$category] ?? [] as $batch) {
+                    $count += count(MeasureFacts::find($batch, $filter, $lang));
+                    if ($count >= 2) {
+                        ++$multiple;
+                        $covered[$category] = true;
+                        break;
+                    }
+                }
+                if ($count > 0) {
+                    $qualified[] = [$group, $query, $category, $count];
+                }
+            }
+        }
+
+        // One singleton per uncovered class adds variety. At most one in five displayed links
+        // may be a singleton. Keep ordinary search available on a sparse edition.
+        $singleSlots = intdiv($multiple, 4);
+        $groups = [];
+        foreach ($qualified as [$group, $query, $category, $count]) {
+            if ($count === 1) {
+                if ($singleSlots === 0 || isset($covered[$category])) {
+                    continue;
+                }
+                --$singleSlots;
+                $covered[$category] = true;
+            }
+            $groups[$group][] = $query;
+        }
+        return $groups;
+    }
+
     private static function textMatches(array $pages, string $query, string $lang): array
     {
         $phrase = self::tokens($query);

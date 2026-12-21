@@ -10,6 +10,8 @@ import subprocess as sp
 import sys
 import tarfile
 import tempfile
+import time
+import telemetry
 import capacity
 import coordinator
 from mission import LOCAL,ROOT,require,resolve,sha,source
@@ -28,14 +30,14 @@ def checkout(base,work):
             archive.extractall(work,filter='data')
 
 
-def receipt(folder,job,state,code=None):
+def receipt(folder,job,state,code=None,**metrics):
     item=dict(issue=job['issue'],mission=job['id'],fingerprint=sha(job),state=state,
-              time=datetime.now(timezone.utc).isoformat(timespec='seconds'),exit_code=code)
+              time=datetime.now(timezone.utc).isoformat(timespec='seconds'),exit_code=code,items=job.get('items', []),**metrics)
     path=folder/'pending'
     path.write_text(json.dumps(item)+'\n')
-    path.replace(folder/'status.json')
     with (folder/'history.jsonl').open('a') as history:
         print(json.dumps(item),file=history)
+    path.replace(folder/'status.json')
 
 
 def execute(args):
@@ -62,13 +64,17 @@ def execute(args):
             require(shutil.which('tmux'),'Codex assignments require a private tmux server')
             sp.run(['codex','login','status'],check=True,timeout=10,capture_output=True)
             role['check_model'](job)
-        require(quota(engine,'before',args.issue),'No verified quota remaining')
+        samples = dict(before=None, after=None, checkpoints=0, available=0)
+        require(quota(engine,'before',args.issue,samples=samples),'No verified quota remaining')
         if not folder.exists():
             with tempfile.TemporaryDirectory(dir=capacity.STATE) as scratch:
                 delivery=Path(scratch)/'task'
                 checkout(job['base'],delivery/'work')
                 (delivery/'mandate.json').write_text(json.dumps(job,ensure_ascii=False,indent=2)+'\n')
                 delivery.rename(folder)
+        usage = telemetry.empty()
+        started = time.monotonic_ns()
+        report_bytes = None
         receipt(folder,job,'running')
         code=124
         try:
@@ -88,22 +94,31 @@ def execute(args):
                 report.rename(archive/'REPORT.md')
             if engine=='codex':
                 code=coordinator.supervise(cmd,work,args.issue,job['seconds'],
-                    lambda: quota(engine,'checkpoint',args.issue),env,
-                    worker_lock=capacity.STATE/f'{args.issue}.worker')
+                    lambda: quota(engine,'checkpoint',args.issue,samples=samples),env,
+                    worker_lock=capacity.STATE/f'{args.issue}.worker',usage=usage)
             elif not args.interactive:
                 with report.open('x') as out:
                     code=sp.run(cmd,pass_fds=(lock,),cwd=work,env=env,stdout=out).returncode
             else:
                 code=sp.run(cmd,pass_fds=(lock,),cwd=work,env=env).returncode
+            if not args.interactive and not report.is_symlink() and report.is_file():
+                report_bytes = report.stat().st_size
             if code==0 and not args.interactive:
-                if report.is_symlink() or not report.is_file() or not report.read_text().strip():
-                    code=1
+                code=1
+                if report.is_symlink() or not report.is_file() or not report.read_text(encoding="utf-8").strip():
                     raise ValueError('Client returned without a report')
+                code=0
             return code
         finally:
             state='exited' if code==0 else ('interrupted' if code==124 or code<0 else 'failed')
-            receipt(folder,job,state,code)
-            quota(engine,'after',args.issue)
+            if state == 'interrupted' and usage['coverage'] == 'complete':
+                usage['coverage'] = 'partial'
+            elapsed = (time.monotonic_ns()-started)//1_000_000
+            try:
+                quota(engine,'after',args.issue,samples=samples)
+            finally:
+                receipt(folder,job,state,code,usage=usage,report_bytes=report_bytes,
+                        elapsed_ms=elapsed,brief_bytes=len(job['brief'].encode()),account=samples)
 
 
 if __name__=='__main__':

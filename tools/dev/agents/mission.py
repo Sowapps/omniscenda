@@ -33,6 +33,10 @@ def validate(manifest):
     for job in jobs:
         number=job['issue']
         require(type(number) is int and number>0 and number not in numbers,'Duplicate or invalid issue')
+        items = job.get('items', [])
+        require(isinstance(items, list) and len(items) <= 32
+                and all(isinstance(item, str) and re.fullmatch(r'[A-Za-z0-9_-]{1,64}', item) for item in items)
+                and len(set(items)) == len(items), 'Expected distinct opaque item identifiers')
         numbers.add(number)
         require(re.fullmatch('[A-Z][A-Z0-9-]{0,47}',job['id']) and job['id'] not in ids,'Invalid mission ID')
         ids.add(job['id'])

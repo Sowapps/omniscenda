@@ -165,6 +165,9 @@ final class PageHttp
         $hits = [];
         $page = null;
         if ($path === $root || $path === '/api/reader/search') {
+            if (!$api) {
+                $options['examples'] = PageSearch::suggestions($pages, $lang);
+            }
             try {
                 [$hits, $next, $details] = self::search($pages, $query, $params, $edition, $requested);
                 $options += $details;

@@ -127,3 +127,34 @@ must be settled. A stopped job requires the founder or a trusted
 execution and recovery.
 
 A stale revision, blocked authority, exhausted budget or unavailable capacity refuses the mutation.
+
+## Follow acquisition origins
+
+Use the console with the current domain and a scoped actor. Both commands
+take the current proposal ID and revision. A stale revision gives 409.
+No command below changes an approval.
+
+* A30 `acquisition:origins` takes `{"id":"proposal-1","revision":2}`.
+  Grant A30, P05 and D09 and verify proposal access. The response includes
+  `origins`, `appliedDecisions` and `articleCorrections`. Rights limit the
+  coordinates returned. A11 enables result lookup, A09 and A15 add plan or
+  package details. A21 and A23 enable linked requests. L01 allows matching
+  owned discovery conversions. A hidden or unlinked origin cannot establish
+  absence of prior work. Private request text and reasons are omitted.
+* A31 `acquisition:link-result` takes e.g.
+  `{"id":"proposal-1","revision":2,"resultId":"result-1","resultRevision":3,"claimId":"height"}`.
+  Grant A31, A11 and A13 to the author. The editable proposal must already
+  include the exact finding from an approved result with valid evidence.
+  It returns the bound identifiers and revisions. A conflicting binding
+  gives 409. Use A13 for a new proposal. Access failures can return 403 or
+  404. Revoked evidence blocks replay.
+
+For a contribution, resume P03 with the original request identifier and
+input. For a discovery, convert the finding with L03 and keep its request
+identifier. Only revision one carries the discovery origin. A revised request can be linked separately. For either kind of request, inspect A21, link the current part
+and proposal with A23, then check A21 with review scope. When a subject is
+provisional, match its title before linking. Reassess coverage after
+publication. For a manual programme resume A09 and A11. For an import
+inspect A15 and A11. Use A30 before repeating work. P03 and A31 preserve
+replay references for new operations across restore. An identical request
+identifier with changed input conflicts. Reconcile older attempts manually.

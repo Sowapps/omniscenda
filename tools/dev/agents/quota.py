@@ -75,8 +75,14 @@ def observe(provider, phase, issue):
                 time=datetime.now(timezone.utc).isoformat(timespec='seconds'))
 
 
-def record(provider, phase, issue):
+def record(provider, phase, issue, *, samples=None):
     item = observe(provider,phase,issue)
+    if samples is not None:
+        if phase == 'checkpoint':
+            samples['checkpoints'] += 1
+            samples['available'] += int(bool(item['windows']))
+        else:
+            samples[phase] = item['windows']
     STATE.mkdir(mode=0o700,parents=True,exist_ok=True)
     with (STATE/'quota.jsonl').open('a') as log:
         print(json.dumps(item),file=log)
