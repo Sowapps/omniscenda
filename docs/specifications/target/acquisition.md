@@ -1,5 +1,11 @@
 # Acquisition policy and scale
 
+## Repository delivery and question coverage
+
+Under the [catalogue intake decision](../../decisions/README.md), automate a scoped diff and idempotent delivery of applied public articles into the existing repository inventory. Test additions, revisions, withdrawals, reinstatement, local conflicts and repeated runs. Keep private evidence and requests outside Git. Check recovery after interruption.
+
+Compare the nine literal title matches and JSON with the original research questions. Distinguish answered portions from open work. Track three sets of up to eight approved subjects in observation instruments, mechanical engineering and file formats. Preserve stable request keys, citations, technical fields, editorial decisions and links to actual reader results. Reconcile coverage per question without counting a title match as an answer. Verify both installation and upgrade.
+
 ## Initial reference corpus
 
 For historical revisions without an overlapping current citation, keep the current safeguards. Investigate explicit, independently reviewed continuity of source permissions before permitting historical reading.

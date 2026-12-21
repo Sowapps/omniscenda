@@ -6,6 +6,8 @@ Under the [repository catalogue clarification](../../decisions/README.md), verif
 
 ## Typed search
 
+Under the [catalogue intake decision](../../decisions/README.md), represent the measurement date, qualifiers, water-level reference and monument height convention in comparison explanations. Test four Great Lakes and two monument conventions in the wiki and API. Revisit eight existing exclusions against additional evidence without treating qualified values as strict measurements. Measure reader performance before and after the next intake.
+
 Extend the [current measurement comparisons](../current/wiki.md) beyond the nine supported subject groups. Model explicit property identifiers, equivalent units beyond metres and kilometres, translations, uncertainty, negative measurements, validity intervals and source precedence. Evaluate the intended audience, evidence quality and genuinely comparable subjects before adding an example group. A supported query does not guarantee catalogue coverage.
 
 Extend clarification beyond bridge dimensions. Explain on the result page why the presence of a matching component does not make the container an instance of its class. Verify independent ranking and complete ancestry across nested, composed and multiply included articles. Support human usability assessment with representative catalogues, ordinary lookups and empty states. Track conflicting evidence without exposing restricted data. Preserve current query, language, edition and cursor protections.
