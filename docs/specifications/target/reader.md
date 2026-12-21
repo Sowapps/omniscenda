@@ -2,6 +2,8 @@
 
 ## Typed search
 
+Cover the [21 December design decision](../../decisions/README.md) for all finite non-negative stored numeric measurements. A number serialized using an exponent must compare identically to its expanded decimal text. Test very small and large numbers and preserve precision at ordinary thresholds. Keep the query grammar decimal.
+
 Extend the [current measurement comparisons](../current/wiki.md) beyond the eight supported subject groups. Model explicit property identifiers, equivalent units beyond metres and kilometres, translations, uncertainty, negative measurements, validity intervals and source precedence. Evaluate the intended audience, evidence quality and genuinely comparable subjects before adding an example group. A supported query does not guarantee catalogue coverage.
 
 Extend clarification beyond bridge dimensions. Explain on the result page why the presence of a matching component does not make the container an instance of its class. Verify independent ranking and complete ancestry across nested, composed and multiply included articles. Support human usability assessment with representative catalogues, ordinary lookups and empty states. Track conflicting evidence without exposing restricted data. Preserve current query, language, edition and cursor protections.
