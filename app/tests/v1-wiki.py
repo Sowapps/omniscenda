@@ -261,6 +261,103 @@ def home_checks():
         assert 'class="project-links"' not in show([project])
 
 
+def reader_route_checks():
+    external = "https://example.invalid/report?table=1&format=full#measurements"
+    locator = external + " — Table 1, row 4 — exact value"
+    explicit = "http://example.invalid/legacy-report"
+    for lang, locale, related, relation, visit in [
+        ("en", "en-gb", "Related subjects", "Related subject", "Open the source (external site)"),
+        ("fr", "fr-ca", "Sujets liés", "Sujet lié", "Consulter la source (site externe)"),
+    ]:
+        detail = f"/{lang}/sources/current-source?lang={locale}"
+        related_url = f"/{lang}/wiki/report%C3%A9?lang={locale}"
+        other_lang = "en" if lang == "fr" else "fr"
+        urls = {
+            "other": related_url,
+            "external": "https://example.invalid/article",
+            "wrong-language": f"/{other_lang}/wiki/other",
+            "technical": f"/{lang}/wiki/other/technical",
+            "encoded-slash": f"/{lang}/wiki/other%2Ftechnical",
+        }
+        source = {
+            "id": "child:8:s1", "title": 'Source & "report"', "url": "", "locator": locator,
+            "internal": detail, "attribution": "Synthetic publisher",
+        }
+        page = article(lang)
+        page["sources"] = [source]
+        page["body"][0].update(text="Read [the related article](other).", refs=[source["id"], "missing"])
+        technical = page["technical"]
+        technical["sources"] = [{**source, "id": "s1"}]
+        del technical["sources"][0]["internal"]
+        technical["facts"] = [{"label": "Synthetic fact", "value": 4, "refs": ["s1"]}]
+        technical["relations"] = [
+            {"target": "other", "kind": "related_to", "label": "Linked article"},
+            *({"target": key, "kind": "related_to", "label": f"Excluded {key}"}
+              for key in ("withdrawn", "external", "wrong-language", "technical", "encoded-slash")),
+        ]
+
+        def show(technical_view=False, paths=urls):
+            return render(page, paths, lang, QUERY, technical=technical_view, contentLanguage=locale)
+
+        for technical_view in (False, True):
+            html = show(technical_view)
+            markup = Markup(html)
+            assert "Excluded " not in html and "related_to" not in html
+            assert f'<small class="context">{relation}</small>' in html
+            assert sum(a.startswith(related_url + "&q=") for a in markup.links()) == 2
+            assert markup.tags("a", href=detail)
+            assert markup.tags("a", href=external, rel="noreferrer", **{"aria-label": f'{visit} — {source["title"]}'})
+            assert locator.replace("&", "&amp;") in html and "Synthetic publisher" in html
+            assert markup.tags("a", href="#os-sources-1")
+            assert markup.tags("li", id="os-sources-1", tabindex="-1")
+            assert "#os-sources-2" not in markup.links()
+            if technical_view:
+                assert markup.tags("a", href="#os-technical-sources-1")
+                assert markup.links().count(detail) == 2
+            else:
+                assert f'<h2 id="os-related" tabindex="-1">{related}</h2>' in html
+                assert markup.tags("a", href="#os-related")
+
+        for candidate in (
+            "http://example.invalid/report — Table",
+            "//example.invalid/report — Table",
+            "javascript:alert(1) — Table",
+            "https://name:secret@example.invalid/report — Table",
+            "https:///report — Table",
+            "https://example.invalid/bad path — Table",
+            "https://example.invalid/report",
+            "https://example.invalid/report — ",
+            "Table in https://example.invalid/report — Row 4",
+        ):
+            source["locator"] = candidate
+            markup = Markup(show())
+            assert markup.tags("a", href=detail)
+            assert not markup.tags("a", rel="noreferrer")
+
+        source.update(url=explicit, locator=locator)
+        assert Markup(show()).tags("a", href=explicit, rel="noreferrer")
+        assert not Markup(show()).tags("a", href=external)
+        source["url"] = "https://example.invalid/bad path"
+        assert not Markup(show()).tags("a", rel="noreferrer")
+        source.update(url="", locator="Table 1")
+        del source["internal"]
+        assert 'class="source-actions"' not in show()
+
+        # Simulate the next projection after withdrawal, with unresolved stale references.
+        page["sources"] = []
+        technical["sources"] = []
+        paths = {key: url for key, url in urls.items() if key != "other"}
+        for technical_view in (False, True):
+            html = show(technical_view, paths)
+            markup = Markup(html)
+            assert "Linked article" not in html and "Excluded " not in html
+            assert "Source &amp;" not in html
+            assert not markup.tags("ul", **{"class": "related"})
+            assert not markup.tags("a", rel="noreferrer")
+            assert all(not url.startswith(("#os-related", "#os-sources", "#os-technical-sources", related_url, detail))
+                       for url in markup.links())
+
+
 def main():
     pages = scenarios()
     for lang, other, nav, subarticle_link in [
@@ -347,6 +444,7 @@ def main():
     assert invalid.tags("input", name="lang", value="en-ca")
     assert invalid.tags("h1", id="query-error")
     detail_checks()
+    reader_route_checks()
     print("Wiki rendering checks passed in French and English.")
 
 

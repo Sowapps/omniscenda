@@ -27,11 +27,13 @@ final class WikiHtml
             'contents' => 'Contents', 'views' => 'Article views', 'wiki' => 'Wiki',
             'technical' => 'Technical record', 'export' => 'Export', 'parents' => 'Included in',
             'history' => 'History', 'extract' => 'Export a section', 'sourceDetails' => 'Edition and citations',
+            'externalSource' => 'Open the source (external site)',
             'textLanguage' => 'Text language',
             'original' => 'Read the standalone page', 'subarticleLink' => 'Open the full subarticle',
             'transcript' => 'Transcript',
             'sources' => 'Sources', 'reference' => 'Reference', 'credits' => 'Credits',
             'evidence' => 'Technical sources', 'facts' => 'Facts', 'relations' => 'Relations',
+            'relatedSubjects' => 'Related subjects', 'relatedTo' => 'Related subject',
             'id' => 'Identifier', 'slug' => 'URL identifier', 'type' => 'Type',
             'lang' => 'Language', 'revision' => 'Revision', 'edition' => 'Edition',
             'documented' => 'Documented', 'estimated' => 'Estimated', 'disputed' => 'Disputed',
@@ -58,11 +60,13 @@ final class WikiHtml
             'contents' => 'Sommaire', 'views' => 'Vues de l’article', 'wiki' => 'Wiki',
             'technical' => 'Fiche technique', 'export' => 'Exporter', 'parents' => 'Dans',
             'history' => 'Historique', 'extract' => 'Exporter une section', 'sourceDetails' => 'Édition et citations',
+            'externalSource' => 'Consulter la source (site externe)',
             'textLanguage' => 'Langue du texte',
             'original' => 'Lire la page autonome', 'subarticleLink' => 'Ouvrir le sous-article complet',
             'transcript' => 'Transcription',
             'sources' => 'Sources', 'reference' => 'Référence', 'credits' => 'Crédits',
             'evidence' => 'Sources de la fiche technique', 'facts' => 'Faits', 'relations' => 'Relations',
+            'relatedSubjects' => 'Sujets liés', 'relatedTo' => 'Sujet lié',
             'id' => 'Identifiant', 'slug' => 'Identifiant d’URL', 'type' => 'Type',
             'lang' => 'Langue', 'revision' => 'Révision', 'edition' => 'Édition',
             'documented' => 'Documenté', 'estimated' => 'Estimé', 'disputed' => 'Contesté',
@@ -333,7 +337,7 @@ final class WikiHtml
             $slugPath = explode('?', $path ?? '', 2)[0];
             if ($id === '' || str_starts_with($id, 'group-') || str_starts_with($id, 'osdemo-')
                 || trim($item['title'] ?? '') === ''
-                || !preg_match("~\\A/$lang/wiki/[\\p{L}\\p{M}\\p{N}]+(?:-[\\p{L}\\p{M}\\p{N}]+)*\\z~u", rawurldecode($slugPath))
+                || !self::isArticlePath($slugPath, $lang)
                 || $path !== PagePaths::withLanguage($slugPath, $requested)) {
                 continue;
             }
@@ -378,12 +382,17 @@ final class WikiHtml
         $article = $page['technical'] ?? null;
         $technical = ($options['technical'] ?? false) === true && $article !== null;
         $sources = self::sources($page['sources'], $t['sources'], $prefix . 'sources', $t);
+        $related = self::relatedItems($article['relations'] ?? [], $urls, $t, $lang, $technical);
+        $relatedId = $prefix . 'related';
         $outline = self::outline($body);
         if ($technical) {
             $technicalSources = $article['sources'] === [] ? '' : '<ul><li>'
                 . self::link($t['evidence'], '#' . $prefix . 'technical-sources') . '</li></ul>';
             $outline = '<li>' . self::link($t['technical'], '#' . $prefix . 'technical')
                 . $technicalSources . '</li>' . $outline;
+        }
+        if (!$technical && $related !== '') {
+            $outline .= '<li>' . self::link($t['relatedSubjects'], '#' . $relatedId) . '</li>';
         }
         if ($sources['html'] !== '') {
             $outline .= '<li>' . self::link($t['sources'], '#' . $prefix . 'sources') . '</li>';
@@ -461,24 +470,12 @@ final class WikiHtml
             $html .= '<p class="prose chooser-introduction">' . $t['chooser'] . '</p>';
         }
         if ($technical) {
-            $html .= self::technical($article, $page, $urls, $t, $prefix);
+            $html .= self::technical($article, $page, $urls, $t, $prefix, $related);
         }
         $html .= self::nodes($body, $urls, $sources['refs'], $t, $lang, 2, chooser: $chooser);
-        if (!$technical && !empty($article['relations'])) {
-            $related = '';
-            foreach ($article['relations'] as $edge) {
-                if (($url = self::path($urls[$edge['target']] ?? null)) !== null) {
-                    $related .= '<li>' . self::link($edge['label'], $url);
-                    if (($edge['type'] ?? '') !== '') {
-                        $related .= '<small class="context">' . self::escape($edge['type']) . '</small>';
-                    }
-                    $related .= '</li>';
-                }
-            }
-            if ($related !== '') {
-                $html .= '<section class="endmatter"><h2>' . $t['relations'] . '</h2><ul class="related">'
-                    . $related . '</ul></section>';
-            }
+        if (!$technical && $related !== '') {
+            $html .= '<section class="endmatter"><h2 id="' . $relatedId . '" tabindex="-1">'
+                . $t['relatedSubjects'] . '</h2><ul class="related">' . $related . '</ul></section>';
         }
         $html .= $sources['html'];
         if (!empty($options['extracts'])) {
@@ -795,7 +792,28 @@ final class WikiHtml
         return $html . '</' . $list . '>';
     }
 
-    private static function technical(array $article, array $page, array $urls, array $t, string $prefix): string
+    private static function relatedItems(array $edges, array $urls, array $t, string $lang, bool $technical): string
+    {
+        $html = '';
+        foreach ($edges as $edge) {
+            // Only the URL map of this resolved edition can supply a destination.
+            $url = self::path($urls[$edge['target']] ?? null);
+            if ($url === null || !self::isArticlePath(explode('?', $url, 2)[0], $lang)
+                || trim($edge['label']) === '') {
+                continue;
+            }
+            $kind = $edge['kind'] ?? '';
+            $description = $kind === 'related_to' ? $t['relatedTo']
+                : ($technical ? str_replace('_', ' ', $kind) : '');
+            $html .= '<li>' . self::link($edge['label'], $url)
+                . ($description === '' ? '' : '<small class="context">' . self::escape($description) . '</small>')
+                . '</li>';
+        }
+        return $html;
+    }
+
+    private static function technical(array $article, array $page, array $urls, array $t, string $prefix,
+        string $related): string
     {
         // The article projection uses local source IDs. The composition may reuse those IDs for other evidence.
         $internal = array_column($page['sources'], 'internal', 'id');
@@ -829,15 +847,8 @@ final class WikiHtml
                 $t,
             );
         }
-        if ($article['relations'] !== []) {
-            $html .= '<h3>' . $t['relations'] . '</h3><ul class="items">';
-            foreach ($article['relations'] as $relation) {
-                $title = $relation['label'];
-                $target = self::path($urls[$relation['target']] ?? null);
-                $html .= '<li>' . ($target === null ? self::escape($title) : self::link($title, $target))
-                    . '<small class="context">' . self::escape(str_replace('_', ' ', $relation['kind'])) . '</small></li>';
-            }
-            $html .= '</ul>';
+        if ($related !== '') {
+            $html .= '<h3>' . $t['relations'] . '</h3><ul class="items">' . $related . '</ul>';
         }
         if (($article['attribution'] ?? '') !== '') {
             $html .= '<p class="context">' . self::escape($article['attribution']) . '</p>';
@@ -857,21 +868,24 @@ final class WikiHtml
             $target = $id . '-' . $number;
             $refs[$source['id']] = ['number' => $number, 'target' => $target];
             $title = $source['title'];
-            $url = $source['url'];
-            $parts = parse_url($url);
-            $href = filter_var($url, FILTER_VALIDATE_URL) !== false
-                && in_array(strtolower($parts['scheme'] ?? ''), ['http', 'https'], true)
-                && isset($parts['host']) && !isset($parts['user']) && !isset($parts['pass']);
-            $html .= '<li id="' . $target . '" tabindex="-1">'
-                . ($href ? self::link($title, $url) : self::escape($title));
+            $html .= '<li id="' . $target . '" tabindex="-1">' . self::escape($title);
             if ($source['locator'] !== '') {
                 $html .= '<span class="context">' . self::escape($source['locator']) . '</span>';
             }
-            if (($internal = self::path($source['internal'] ?? null)) !== null) {
-                $html .= '<small class="context">' . self::link($t['sourceDetails'], $internal) . '</small>';
-            }
             if (($source['attribution'] ?? '') !== '' && $source['attribution'] !== $title) {
                 $html .= '<small class="context">' . self::escape($source['attribution']) . '</small>';
+            }
+            $actions = [];
+            if (($internal = self::path($source['internal'] ?? null)) !== null) {
+                $actions[] = self::link($t['sourceDetails'], $internal,
+                    ' aria-label="' . self::escape($t['sourceDetails'] . ' — ' . $title) . '"');
+            }
+            if (($url = self::externalSourceUrl($source['url'], $source['locator'])) !== null) {
+                $actions[] = self::link($t['externalSource'], $url,
+                    ' rel="noreferrer" aria-label="' . self::escape($t['externalSource'] . ' — ' . $title) . '"');
+            }
+            if ($actions !== []) {
+                $html .= '<div class="source-actions">' . implode('', $actions) . '</div>';
             }
             $html .= '</li>';
         }
@@ -880,6 +894,23 @@ final class WikiHtml
             'html' => $html === '' ? '' : '<section class="endmatter">'
                 . self::heading($heading, $depth, ' id="' . $id . '" tabindex="-1"') . '<ol>' . $html . '</ol></section>',
         ];
+    }
+
+    private static function externalSourceUrl(string $url, string $locator): ?string
+    {
+        if ($url === '') {
+            // A programme citation can store a URL followed by a precise locator in one field.
+            if (!preg_match('~\A(https://\S+)\h+—\h+(?=\S)~iu', $locator, $match)) {
+                return null;
+            }
+            $url = $match[1];
+        }
+        if (str_contains($url, '\\') || filter_var($url, FILTER_VALIDATE_URL) === false) {
+            return null;
+        }
+        $parts = parse_url($url);
+        return in_array(strtolower($parts['scheme'] ?? ''), ['http', 'https'], true)
+            && isset($parts['host']) && !isset($parts['user']) && !isset($parts['pass']) ? $url : null;
     }
 
     private static function citations(array $ids, array $refs, array $t, ?string $locale = null): string
@@ -930,6 +961,11 @@ final class WikiHtml
     {
         return is_string($value) && str_starts_with($value, '/') && !str_starts_with($value, '//')
             && strpbrk($value, "\\") === false && !preg_match('/[\x00-\x20\x7f]/', $value) ? $value : null;
+    }
+
+    private static function isArticlePath(string $path, string $lang): bool
+    {
+        return preg_match("~\\A/$lang/wiki/[\\p{L}\\p{M}\\p{N}]+(?:-[\\p{L}\\p{M}\\p{N}]+)*\\z~u", rawurldecode($path)) === 1;
     }
 
     private static function withAnchor(string $url, string $anchor): string

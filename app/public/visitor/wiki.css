@@ -369,7 +369,16 @@ summary { cursor: pointer; font-weight: 700; }
     grid-template-columns: repeat(auto-fit, minmax(min(100%, max(var(--limit), attr(data-width em, 20em))), 1fr));
   }
 }
-.related { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr)); gap:1rem; padding:0; list-style:none; }
+.related {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  gap: .65rem 1rem;
+  padding: 0;
+  list-style: none;
+}
+.related li { margin: 0; }
+.related a, .source-actions a { display: inline-flex; align-items: center; min-block-size: 2rem; }
+.source-actions { display: flex; flex-wrap: wrap; align-items: baseline; gap: .25rem 1rem; }
 .extract { margin-block:1.75rem; border-block:1px solid var(--rule); padding-block:.7rem; }
 .extract summary { color:var(--accent); }
 figure { margin: 0; inline-size: fit-content; max-inline-size: 100%; }
