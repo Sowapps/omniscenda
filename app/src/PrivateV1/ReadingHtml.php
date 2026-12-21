@@ -35,8 +35,8 @@ final class ReadingHtml
     public static function render(string $kind, array $data, array $urls, string $language): string
     {
         $fr = str_starts_with($language, 'fr');
-        $titleLang = $kind === 'history' && $data['to'] === $data['current']
-            ? ($data['article']['languages']['title']['lang'] ?? null) : null;
+        $titleLang = $data['titleLang'] ?? ($kind === 'history' && $data['to'] === $data['current']
+            ? ($data['article']['languages']['title']['lang'] ?? null) : null);
         $heading = $kind === 'history' ? ($fr ? 'Historique' : 'History')
             : ($fr ? 'Édition et citations' : 'Edition and citations');
         return '<article><header class="article-header"><span class="context">' . $heading

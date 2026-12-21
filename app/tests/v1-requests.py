@@ -87,6 +87,30 @@ class RequestStoreTests(unittest.TestCase):
         replayed = self.call("A23", {"id": row["id"]}, pages=pages, replay=True)
         self.assertEqual(replayed, reviewed)
 
+    def test_subject_choice_keeps_unrelated_rejection_when_part_numbers_shift(self):
+        pages = [{"id": key, "revision": 1, "slug": key, "title": title, "type": "person", "lang": "en"}
+                 for key, title in (("emile-1", "Emile"), ("emile-2", "Emile"), ("lea", "Lea"))]
+        row = self.call("A19", {"text": "Emile: birth date and birthplace? Lea: birth date",
+                                "locale": "en"}, pages=pages)
+        previous = last_assessment(row)
+        gap = previous["parts"][-1]
+        self.call("A23", {"id": row["id"], "revision": row["revision"], "action": "review",
+                          "previousAssessmentId": previous["id"],
+                          "assessment": assessment({"id": gap["id"], "disposition": "rejected"})}, pages=pages)
+        payload = dict(row["payload"], context={"subjectChoices": {"1": "emile-1"}})
+        data = {"id": row["id"], "revision": row["revision"], "reason": "Subject selected",
+                "action": "clarify", "payload": payload}
+        revised = self.call("A22", data, pages=pages)
+        first, second, third = last_assessment(revised)["parts"]
+        self.assertNotEqual(third["id"], gap["id"])
+        self.assertEqual((third["disposition"], third["reviewed"], third["query"]), ("rejected", True, gap["query"]))
+        self.assertFalse(self.store.show_target(gap["targetId"])["active"])
+        self.assertTrue(all("targetId" in part for part in (first, second)))
+        edited = self.call("A22", dict(data, revision=revised["revision"], action="revise",
+                                      payload={"locale": "en", "text": "Lea: birth date"}), pages=pages)
+        self.assertEqual(last_assessment(edited)["parts"][0]["disposition"], "gap")
+        self.assertTrue(self.store.show_target(gap["targetId"])["active"])
+
     def test_clarifying_one_namesake_preserves_other_questions(self):
         pages = [{"id": key, "revision": 1, "slug": key, "title": title, "type": "person", "lang": "en"}
                  for key, title in (("emile-1", "Emile"), ("emile-2", "Emile"), ("lea", "Lea"))]

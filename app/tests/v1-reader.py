@@ -75,6 +75,25 @@ def web_get(home, url, status=200):
     return body
 
 
+def inherited_edition(home, state):
+    query = "/api/reader/search?lang=fr&q=Description&limit=1"
+    def body(value):
+        return [{"kind": "paragraph", "key": "extra", "source": {
+            "provider": "text.localized", "values": {"fr": value}}}]
+
+    store(home, dict(state, pageBodies={"selma": body("Avant")}))
+    first = json.loads(web_get(home, query))
+    assert first["next"]
+    export = "/api/reader/pages/selma/export?lang=fr&edition=" + first["edition"]
+    assert "Avant" in web_get(home, export)
+    store(home, dict(state, pageBodies={"selma": body("Avant"), "internal": body("Hidden")}))
+    assert json.loads(web_get(home, query))["edition"] == first["edition"]
+    store(home, dict(state, pageBodies={"selma": body("Après")}))
+    assert json.loads(web_get(home, query))["edition"] != first["edition"]
+    web_get(home, export, status=409)
+    web_get(home, query + "&cursor=" + first["next"], status=409)
+
+
 def wiki_journey(home):
     results = invoke(home, "R01", {"q": "Mobile canadien", "lang": "fr-CA"})
     hit = results["hits"][0]
@@ -146,6 +165,12 @@ def height_cases():
         "current": page("current", [f"Overall height since {today}", "Overall height since 9999-01-01"]),
         "original": page("original", [f"Original height in {today[:7]}"]),
     }
+    contested = page("contested", ["Overall height since 2020"])
+    items = contested["body"][0]["items"]
+    items.append(dict(items[0], status="disputed", value="290 m"))
+    pages["contested"] = contested
+    pages["disputed"] = page("disputed", ["Overall height since 2020"])
+    pages["disputed"]["body"][0]["items"][0]["status"] = "disputed"
     queries = ["monument > 300 m", "monument original > 0.3 km", "monument > 301 m",
                "monument > 300 ft", "monument width > 300 m"]
     result = subprocess.run(["php", "-r", r"""
@@ -198,6 +223,7 @@ def main():
         key_path = home / "keys/founder.key"
         key_path.write_text(key, encoding="ascii")
         key_path.chmod(0o600)
+        inherited_edition(home, state)
         initial = store(home, state)
         wiki_journey(home)
         result = invoke(home, "R01", {"text": "cinq disques", "limit": 1})

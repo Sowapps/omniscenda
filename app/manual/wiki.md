@@ -62,4 +62,4 @@ verify the destination independently of the wiki.
 
 ## Height and languages
 
-Try `monument > 300 m`. This filter supports metres and kilometres and distinguishes current and original height. An invalid constraint stays in the search box for correction. Older revisions can lack language information. History and source details indicate the available text languages. Check the permitted uses on the source edition before reusing a citation.
+Try `monument > 300 m`. This filter supports metres and kilometres and distinguishes current and original height. An invalid constraint stays in the search box for correction. A competing disputed measurement excludes a monument from the comparison. Refresh the article or restart the search after an edition conflict (HTTP 409). Older revisions can lack language information. History and source details indicate the available text languages. Check the permitted uses on the source edition before reusing a citation.

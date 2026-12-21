@@ -38,6 +38,6 @@ Submitting a request or ranking a target grants no authority to run research.
 
 ## Resolving namesakes
 
-Choose a subject under the question it answers. Other questions retain their own candidates. Editing the wording clears positional choices in the form. A22 accepts a map in context.subjectChoices from one-based question numbers as strings to available subject IDs. The older context.subjectId still selects a subject globally. Refresh the receipt after a conflict. The list shows local time and the detail explains recognized coverage gaps in the selected language.
+Choose a subject under the question it answers. Other questions retain their own candidates. When only the selection changes, a reviewed rejection on another unchanged question remains effective even if the numbering of its parts changes. Editing the wording clears positional choices in the form. A22 accepts a map in context.subjectChoices from one-based question numbers as strings to available subject IDs. The older context.subjectId still selects a subject globally. Refresh the receipt after a conflict. The list shows local time and the detail explains recognized coverage gaps in the selected language.
 
 For A23 use review to amend parts or resolve to recheck coverage. An omitted action retains the earlier whole-assessment behavior. An unknown action is rejected. For A24 use only the dimension names of the active policy.

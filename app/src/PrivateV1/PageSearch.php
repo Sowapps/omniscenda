@@ -154,7 +154,7 @@ final class PageSearch
             }
             $facts = self::heightFacts($page['body'], array_column($page['sources'] ?? [], 'title', 'id'), $original, $today);
             // Conflicting measurements or scopes need a reviewed disposition before comparison.
-            if (count($facts) !== 1) {
+            if (count($facts) !== 1 || array_key_exists('disputed', $facts)) {
                 continue;
             }
             [$value, $date, $antenna, $anchor, $sources] = reset($facts);
@@ -202,14 +202,20 @@ final class PageSearch
             foreach ($node['items'] as $item) {
                 $refs = array_fill_keys($item['refs'] ?? [], true);
                 $titles = array_intersect_key($sources, $refs);
-                if (($item['status'] ?? '') !== 'documented' || $refs === [] || count($titles) !== count($refs)
+                if (!in_array($item['status'] ?? '', ['documented', 'disputed'], true)
+                    || $refs === [] || count($titles) !== count($refs)
                     || isset($item['target'])) {
                     continue;
                 }
                 $height = self::heightFact($item['title'], $item['value'] ?? null, $original);
                 // Compare at the recorded precision, including a month or year already under way.
                 if ($height !== null && $height[1] <= substr($today, 0, strlen($height[1]))) {
-                    $facts[implode(':', $height)] ??= [...$height, $node['key'], array_unique($titles)];
+                    if ($item['status'] === 'disputed') {
+                        // A disputed measurement cannot qualify or silently break a tie.
+                        $facts['disputed'] = null;
+                    } else {
+                        $facts[implode(':', $height)] ??= [...$height, $node['key'], array_unique($titles)];
+                    }
                 }
             }
         }

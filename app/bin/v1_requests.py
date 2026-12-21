@@ -71,9 +71,9 @@ def automatic_target(domain, body, gap, verification, *, provisional_identity=No
             "intendedUse": digest(use) if use is not None else None, "accessScope": domain}
 
 
-def coverage(ctx, row, pages):
+def coverage(ctx, row, pages, *, positions=None):
     body = row["payload"]
-    resolution = resolve(body, pages)
+    resolution = resolve(body, pages, part_positions=positions)
     require(resolution["status"] != "invalid", "Invalid request.")
     parts = []
     for answer in resolution["answers"]:
@@ -98,13 +98,55 @@ def coverage(ctx, row, pages):
     return parts, resolution
 
 
+def unchanged_reviews(row, pages, resolution, positions):
+    """Match gaps by question and local position, even when a choice expands an earlier question."""
+    if len(row["revisions"]) < 2:
+        return []
+    old, new = row["revisions"][-2]["payload"], row["payload"]
+
+    def without_choices(body):
+        context = dict(body.get("context", {}))
+        choices = context.pop("subjectChoices", {})
+        return dict(body, context=context), choices
+
+    before, previous = without_choices(old)
+    after, selected = without_choices(new)
+    if before != after or previous == selected:
+        return []
+    prior = next((event["assessment"]["parts"] for event in reversed(row["history"])
+                  if event["revision"] == row["revision"] - 1 and "assessment" in event), [])
+    reviewed = {(part["id"], part.get("query")): part for part in prior
+                if part.get("reviewed") and "answerStatus" not in part}
+    if not reviewed:
+        return []
+
+    def gaps(result, offsets):
+        for gap in result["gaps"]:
+            question, index = offsets[gap["part"]]
+            if previous.get(str(question)) == selected.get(str(question)):
+                identity = (question, index, gap["kind"], gap["query"], gap["subjectId"], gap.get("predicate"))
+                yield identity, (f"need-{gap['part']}-{gap['kind']}", gap["query"])
+
+    offsets = {}
+    original = resolve(old, pages, part_positions=offsets)
+    retained = {}
+    for identity, key in gaps(original, offsets):
+        part = reviewed.get(key)
+        if part:
+            retained[identity] = part
+    return [dict(retained[identity], id=key) for identity, (key, _) in gaps(resolution, positions)
+            if identity in retained]
+
+
 def automatic(ctx, store, principal, row, *, pages=None):
     if pages is None:
         pages = articles(ctx, row["payload"].get("locale", "fr"))
-    parts, resolution = coverage(ctx, row, pages)
+    positions = {}
+    parts, resolution = coverage(ctx, row, pages, positions=positions)
+    carried = unchanged_reviews(row, pages, resolution, positions)
     assessment = {"parts": parts, "guideRevision": "coverage-1", "reason": resolution["status"]}
     receipt = store.qualify("coverage", principal, row["id"], row["revision"], new_id("coverage"),
-                            assessment, answer_access=access(pages), part_update="resolve")
+                            assessment, answer_access=access(pages), part_update="resolve", carried=carried)
     if resolution["choices"]:
         receipt["choices"] = resolution["choices"]
     return receipt

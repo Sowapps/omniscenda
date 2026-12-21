@@ -504,11 +504,11 @@ export async function render(ui) {
         !current && empty(t("La révision examinée ou la décision de référence a changé.",
           "The reviewed revision or controlling decision has changed.")),
         ...assignmentControls(review,
-          current && (!live || review.assessment?.recommendation === "abstain") &&
+          data.reviewActive && current && (!live || review.assessment?.recommendation === "abstain") &&
           actor?.id !== subject.owner && actor?.controller !== subject.authorController, rerender)),
       evidence.sectionNode
     ];
-    if (current && live && ours && review.status === "claimed" && can("D04")) {
+    if (data.reviewActive && current && live && ours && review.status === "claimed" && can("D04")) {
       information.push(section(t("Évaluer les affirmations", "Assess claims"), assessmentForm(data, evidence, rerender)));
     }
     if (review.assessment) {
@@ -528,7 +528,7 @@ export async function render(ui) {
       facts([[t("Décision réexaminée", "Reconsidered decision"), decisionLink(review.predecessorId)],
         [t("Périmètre", "Scope"), review.scope === "replacement" ? t("Remplacement possible", "Replacement allowed") :
           t("Comparaison", "Comparison")], [reasonLabel, review.reason]]),
-      review.jobId && jobStatus(review.jobId)));
+      data.canTrackJob && jobStatus(review.jobId)));
     if (can("D06") && current && data.assessmentCurrent && review.assessment?.recommendation !== "abstain" &&
         actor?.controller !== subject.authorController && actor?.id !== subject.owner &&
         actor?.controller !== review.assessment?.actor.controller && actor?.id !== review.assessment?.actor.id) {

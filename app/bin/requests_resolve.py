@@ -431,7 +431,7 @@ def valid_subject_choices(choices):
     )
 
 
-def resolve(payload: dict, articles: list[dict], *, legacy_parts=False) -> dict:
+def resolve(payload: dict, articles: list[dict], *, legacy_parts=False, part_positions=None) -> dict:
     """Return a new receipt from one supplied snapshot, without mutating either argument."""
     fields = ("text", "locale", "context", "intendedUse")
     request = deepcopy({key: payload[key] for key in fields if key in payload})
@@ -461,8 +461,11 @@ def resolve(payload: dict, articles: list[dict], *, legacy_parts=False) -> dict:
     )
     atomic = context.get("atomicQuestion", False)
     part = 0
+    starts = []
     selections = context.get("subjectChoices", {})
     for question_number, (subject, question) in enumerate(_request_parts(text, catalogue, context), 1):
+        if part_positions is not None:
+            starts.append(part)
         verification = verify_request or bool(
             VERIFY_PREFIX.match(question) or VERIFY_SIGNAL.search(question)
         )
@@ -513,6 +516,10 @@ def resolve(payload: dict, articles: list[dict], *, legacy_parts=False) -> dict:
                     predicate=_property_key(property_name) if property_name else "subject",
                 ))
 
+    if part_positions is not None:
+        for number, (start, end) in enumerate(zip(starts, starts[1:] + [part]), 1):
+            for index in range(start + 1, end + 1):
+                part_positions[index] = (number, index - start)
     seen_references = set()
     for answer in result["answers"]:
         for reference in answer["references"]:

@@ -206,7 +206,15 @@ class DecisionsTest(unittest.TestCase):
                 job_id = reopened["job"]["id"]
                 job = self.call("O15", {"id": job_id}, stopper)["job"]
                 stop = self.call("O16", {"id": job_id, "revision": job["revision"], "reason": "Pause."}, stopper)
-                self.assertEqual(stop["confirmed"], state == "queued")
+                self.assertTrue(stop["confirmed"])
+                self.assertEqual(stop["job"]["status"], "stopped")
+                self.assertEqual(self.call("O16", {"id": job_id, "revision": stop["job"]["revision"],
+                                                  "reason": "Again."}, stopper), stop)
+                for actor, permitted in ((HUMAN, False), (dict(REVIEWER, actions=ACTIONS + ["O15"]), False),
+                                         (dict(HUMAN, actions=ACTIONS + ["O15"]), True)):
+                    detail = self.call("D03", {"id": case["id"]}, actor)
+                    self.assertEqual(detail["canTrackJob"], permitted)
+                    self.assertFalse(detail["reviewActive"])
                 if state == "running":
                     self.refused(409, "D04", self.assessment_input(case, "decline", []), REVIEWER)
                 blocked = self.call("D01", {"conflict": True}, REVIEWER)["items"]

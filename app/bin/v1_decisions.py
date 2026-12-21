@@ -3,7 +3,7 @@ from collections import Counter, defaultdict
 import random
 
 from v1_core import Problem, digest, field, identifier, new_id, require
-from v1_operations import job_accepts_review
+from v1_operations import job_accepts_review, visible as job_visible
 
 SUBJECTS = ("proposal", "plan", "result")
 OUTCOMES = {
@@ -238,7 +238,11 @@ def review_show(ctx, data):
     current = subject(ctx, case["kind"], case["subjectId"])
     snapshot = evidence_snapshot(ctx, row)
     assessment = case.get("assessment")
-    output = {"review": dict(case, assessment=visible_assessment(ctx, case)), "subject": row,
+    job = review_job(ctx, case)
+    output = {"review": dict(case, assessment=visible_assessment(ctx, case)),
+            "canTrackJob": bool(job and allowed(ctx, "O15") and job_visible(ctx, job)),
+            "reviewActive": not case.get("jobId") or job_accepts_review(job),
+            "subject": row,
             "currentSubjectRevision": current["revision"],
             "changedFields": sorted(key for key in payload(row).keys() | payload(current).keys()
                                     if row.get(key) != current.get(key)),

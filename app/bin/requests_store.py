@@ -440,7 +440,7 @@ class RequestStore:
         return db.execute("SELECT id FROM targets WHERE dimensions = ?", (dimensions,)).fetchone()[0]
 
     def qualify(self, reviewer, actor, request_id, revision, assessment_id, assessment, *,
-                previous_assessment_id=None, answer_access=None, part_update=None):
+                previous_assessment_id=None, answer_access=None, part_update=None, carried=None):
         _text(reviewer, "reviewer")
         _text(actor, "actor")
         _text(request_id, "request id")
@@ -483,6 +483,8 @@ class RequestStore:
                                     part["automatic"] = True
                         assessment["parts"] = _amend_parts(prior_parts, assessment["parts"])
                     elif part_update == "resolve":
+                        if not previous and carried:
+                            prior_parts = carried
                         reviewed = {(part["id"], part.get("query")): part
                                     for part in prior_parts if part.get("reviewed")}
                         assessment["parts"] = [
