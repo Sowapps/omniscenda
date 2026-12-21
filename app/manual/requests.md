@@ -4,7 +4,7 @@
 | --- | --- |
 | A19 · `request:create` | Open **Knowledge requests** at `/requests/`. Describe what you are looking for and optionally add an intended use or request independent verification. The private receipt includes available answers, their citations, and any remaining gaps. An available value can coexist with a need for independent evidence. |
 | A20 · `request:list` | Browse your requests, including archived receipts. Use the state, archive and cursor filters in the API or console. Reviewers with an assessment grant can list their domain's review queue at `/admin/requests` or with `scope: "review"`. |
-| A21 · `request:show` | Open a receipt by ID. Consult the current answer parts and their supporting revisions, then the history. A citation can become unavailable if its supporting revision or access changes. |
+| A21 · `request:show` | Open a receipt by ID. Consult the current answer parts and their supporting revisions, then the history. Structured wiki answers display readable subject information alongside their citations. |
 | A22 · `request:revise` | Use the current request revision and record a reason. Clarify the subject or wording, withdraw the request, or archive a closed receipt. Withdrawal removes this request's contribution to its targets. |
 | A23 · `request:qualify` | Enter a rationale. Use **Check coverage** to refresh the answers against the wiki, even when coverage is partial. Use the controls for each unresolved part to link research, ask for clarification, or decline that part. Send the current request revision and previous assessment ID. |
 | A24 · `target:prioritize` | Expand a target's **Priority** panel. Submit its current revision, rationale, confidence and applicable scores. The response gives the effective priority and its constraints. |
@@ -12,6 +12,14 @@
 | A29 · `request:import` | With founder authority, submit a programme ID, revision and a page of items with stable item keys and target dimensions. Omit the cursor for the first page, then reuse the returned `nextCursor`. Use a null or omitted `nextCursor` on the last page. Replaying a page with the same items returns its receipt. Reconcile active reservations before importing. |
 
 When a research question forms one unit, set `context.atomicQuestion` to true to preserve conjunctions inside it. Explicit semicolon and sentence boundaries still separate questions. By default, coordinated properties such as date and place of birth are checked separately.
+
+The personal list shows the recorded request state. For requests recorded as
+answered or partially answered, open the receipt to verify current availability.
+The receipt and review queue show which answer parts are still available and
+whether any reference has become unavailable. A change to a supporting revision
+or to reading access can affect one part while other parts remain available.
+The recorded state comes from the assessment history. The history shows the
+information the service returns under current reading permissions.
 
 Use the console with your scoped key file and a JSON request on standard input.
 Choose a new request ID for each new write and reuse that ID if you retry the

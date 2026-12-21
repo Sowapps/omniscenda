@@ -7,25 +7,75 @@ export async function render(ui) {
     "partially-satisfied":t("Réponse partielle","Partially answered"),
     rejected:t("Refusée","Declined"), abandoned:t("Classée sans suite","Closed")
   };
+  const current = row => row.history?.findLast(e => e.revision === row.revision && e.assessment)?.assessment;
+  const isAvailable = part => part.answerStatus === "available" && !!part.answer;
+  const isUnavailable = part => ["withdrawn", "restricted", "superseded"].includes(part.answerStatus);
+  const isAnswerPart = part => part.answerStatus || part.answer || part.disposition === "answered";
+  const unverified = t("Disponibilité non vérifiée", "Availability unverified");
+
+  function answerState(row, parts) {
+    const recorded = labels[row.state] || row.state;
+    const hadAnswer = ["satisfied", "partially-satisfied"].includes(row.state);
+    let availability;
+    if (parts.some(isAvailable)) {
+      availability = parts.every(part => part.disposition === "answered" && isAvailable(part))
+        ? labels.satisfied : labels["partially-satisfied"];
+    } else if (parts.some(part => isAnswerPart(part) && !isUnavailable(part))) {
+      availability = unverified;
+    } else if (parts.some(isUnavailable)) {
+      availability = t("Aucune réponse actuellement disponible", "No answer currently available");
+    } else if (hadAnswer) {
+      availability = unverified;
+    }
+    if (!availability || availability === recorded) return recorded;
+    const assessment = row.state === "satisfied"
+      ? t("Demande satisfaite lors de l’examen", "Answered at review time") : recorded;
+    return availability + " · " + t("État enregistré", "Recorded state") + " — " + assessment;
+  }
+
   const entry = row => el("article", {},
     el("h2", {}, link("/requests/" + encodeURIComponent(row.id), row.payload.text)),
-    el("small", {}, labels[row.state], " · ", row.updatedAt));
-  const current = row => row.history.filter(e => e.revision === row.revision && e.assessment).at(-1)?.assessment;
+    el("small", {}, answerState(row, current(row)?.parts || []), " · ", row.updatedAt));
+
+  function answerValue({value, label}) {
+    if (typeof value === "string" && /^\d{4}-\d{2}-\d{2}$/.test(value)) {
+      const date = new Date(value);
+      if (!Number.isNaN(date.getTime()) && date.toISOString().slice(0, 10) === value) {
+        return new Intl.DateTimeFormat(lang, {dateStyle:"long",timeZone:"UTC"}).format(date);
+      }
+    }
+    if (["string", "number", "boolean"].includes(typeof value)) return String(value);
+    if (value && typeof value === "object") {
+      const {title, type, lead} = value;
+      const text = [title !== label && title, type, lead]
+        .filter(field => typeof field === "string" && field.trim()).join(" · ");
+      if (text) return text;
+      if (typeof title === "string" && title.trim() && title === label) return "";
+    }
+    return t("Valeur indisponible", "Value unavailable");
+  }
+
   function answers(row) {
-    const node = el("section", {}, el("h2", {}, labels[row.state] || row.state));
-    for (const part of current(row)?.parts || []) {
-      if (part.answer) {
+    const parts = current(row)?.parts || [];
+    const node = el("section", {}, el("h2", {}, answerState(row, parts)));
+    for (const part of parts) {
+      if (isAvailable(part)) {
         const answer = part.answer;
-        const value = /^\d{4}-\d{2}-\d{2}$/.test(answer.value)
-          ? new Intl.DateTimeFormat(lang, {dateStyle:"long",timeZone:"UTC"}).format(new Date(answer.value))
-          : String(answer.value);
-        node.append(el("p", {}, el("strong", {}, answer.label + " · "), value));
-        for (const ref of answer.references) {
+        const value = answerValue(answer);
+        node.append(el("p", {}, el("strong", {}, answer.label), value && " · " + value));
+        for (const ref of answer.references || []) {
           const label = [ref.title || ref.subjectId, ref.locator, "v" + ref.revision].filter(Boolean).join(" · ");
-          node.append(el("p", {}, ref.url?.startsWith("/") ? el("a", {href:ref.url}, label) : label));
+          const local = ref.url?.startsWith("/") && URL.canParse(ref.url, location.origin)
+            && new URL(ref.url, location.origin).origin === location.origin;
+          node.append(el("p", {}, local ? el("a", {href:ref.url}, label) : label));
         }
-      } else if (part.answerStatus) {
-        node.append(el("p", {}, t("Référence désormais indisponible.", "Reference no longer available.")));
+      } else if (isAnswerPart(part)) {
+        const message = part.answerStatus === "superseded"
+          ? t("Référence remplacée. Voir l’historique.", "Reference superseded. See history.")
+          : isUnavailable(part)
+            ? t("Référence désormais indisponible.", "Reference no longer available.")
+            : unverified;
+        node.append(el("p", {}, part.query && el("strong", {}, part.query + " · "), message));
       } else if (part.reason || part.query) {
         node.append(el("p", {}, part.query && el("strong", {}, part.query + " · "),
           part.reason?.replaceAll("_"," ") || ""));
