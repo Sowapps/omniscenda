@@ -74,6 +74,8 @@ Validate stored addresses against the running reader, including aliases and lang
 
 Extend the [independent restore and history checks](../current/acquisition.md#reversible-storage-checks) to future inventories, real aliases, composed media and active private overlays. Reconcile any loss with the applicable authority before accepting a migration.
 
+Guarantee byte-identical candidate archives for unchanged inputs across clock changes. A retry must reuse the existing identical file without replacing it. Refuse an existing different output. Compare the clean-install route map after a homonym and a withdrawal against the version with reservations.
+
 ## Historical source · e914c31
 
 Preserved for comparison. Follow the active contracts above.
