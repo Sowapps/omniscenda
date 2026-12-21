@@ -60,6 +60,27 @@ Open Preferences with the keyboard on a narrow phone viewport and on a wide
 screen. Reload after selecting Light. Follow the requests link in the member menu and
 verify the destination independently of the wiki.
 
+## Search examples
+
+Enter a name or phrase for ordinary lookup. Open **Search examples** below the search field to try a comparison. The four groups contain 32 examples per language. Choose one and adjust its value or unit. Examples illustrate how to search. Your edition may have no matching articles.
+
+| Subject | Try in English | Try in French |
+| --- | --- | --- |
+| Monument | `monument > 300 m` | `monument hauteur d’origine < 100 m` |
+| Building | `building height > 200 m` | `bâtiment hauteur ≤ 50 m` |
+| Tower | `tower height ≥ 0.5 km` | `tour hauteur < 120 m` |
+| Mountain | `mountains over 4 000 m` | `montagne altitude ≥ 2 500 m` |
+| Watercourse | `rivers over 1 000 km` | `fleuves de plus de 1 000 km` |
+| Bridge | `bridge length ≥ 2 km` | `pont hauteur > 100 m` |
+| Tunnel | `tunnel length < 800 m` | `tunnel longueur ≥ 1,5 km` |
+| Lake | `lake depth > 100 m` | `lac profondeur ≤ 25 m` |
+
+For `bridge > 100 m`, choose length or height. Lake depth means maximum depth. In French, `fleuve` and `rivière` select those specific classifications. Use `cours d’eau` for the wider group. A subject containing a bridge does not become a bridge.
+
+Use `>`, `<`, `>=`, `<=`, `≥` or `≤`. Use spaces to group thousands. A comma or a point marks a decimal. Use non-negative values in metres or kilometres. Add a cutoff such as `@ 2000-01-01` to require recorded dates no later than that day. A year or month counts at its recorded precision. This is a filter on evidence in the present edition. It does not reconstruct an older catalogue.
+
+Check the measurement and follow its source where available. If no eligible measurement meets the threshold, try a different value. If none are available, try a broader subject or remove the cutoff. Conflicting evidence, including a disputed range, can prevent a measurement from qualifying. A new source edition may require a fresh search.
+
 ## Height and languages
 
 Try `monument > 300 m`. This filter supports metres and kilometres and distinguishes current and original height. An invalid constraint stays in the search box for correction. A competing disputed measurement excludes a monument from the comparison. Refresh the article or restart the search after an edition conflict (HTTP 409). Older revisions can lack language information. History and source details indicate the available text languages. Check the permitted uses on the source edition before reusing a citation.

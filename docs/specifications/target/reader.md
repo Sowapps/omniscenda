@@ -2,9 +2,9 @@
 
 ## Typed search
 
-Generalize the [current height filter](../current/wiki.md) beyond monuments. Resolve the category, property, strict comparison, compatible units and validity date. Ask for clarification when more than one interpretation is plausible. Return the original measurement and context alongside the normalized value, its source edition, scope, language and parent path. Explain the distinction between an instance of a class and something containing a part of that class.
+Extend the [current measurement comparisons](../current/wiki.md) beyond the eight supported subject groups. Model explicit property identifiers, equivalent units beyond metres and kilometres, translations, uncertainty, negative measurements, validity intervals and source precedence. Evaluate the intended audience, evidence quality and genuinely comparable subjects before adding an example group. A supported query does not guarantee catalogue coverage.
 
-Bind cursors to normalized filters as well as the edition. Exercise the same constraints on articles, independently ranked subarticles and their containing parents. Verify that forbidden records contribute neither matches nor counts and unknown or incomparable values never qualify.
+Extend clarification beyond bridge dimensions. Explain on the result page why the presence of a matching component does not make the container an instance of its class. Verify independent ranking and complete ancestry across nested, composed and multiply included articles. Support human usability assessment with representative catalogues, ordinary lookups and empty states. Track conflicting evidence without exposing restricted data. Preserve current query, language, edition and cursor protections.
 
 ## Languages and composition
 

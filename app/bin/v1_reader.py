@@ -123,15 +123,22 @@ def search(ctx, data, lang):
     cursor_edition = None
     if "cursor" in data:
         cursor = string(data, "cursor", maximum=143).split("-")
-        require(len(cursor) == 3 and sha(cursor[1]) == binding, "Invalid search cursor.")
+        require(len(cursor) == 3, "Invalid search cursor.")
         cursor_edition = sha(cursor[0])
         offset = number({"cursor": cursor[2]}, "cursor", 1, 999_999_999)
     result = bridge(ctx, lang, "search", **lookup, offset=offset, limit=limit)
+    binding = digest([lang, lookup, limit])
+    if "comparison" in result:
+        parsed = {k: v for k, v in result["comparison"].items() if k != "comparable"}
+        binding = digest([lang, "comparison", parsed, limit])
+    if cursor_edition is not None:
+        require(sha(cursor[1]) == binding, "Invalid search cursor.")
     edition = result["edition"]
     check_snapshot(data, edition)
     require(cursor_edition is None or cursor_edition == edition, "Search snapshot changed. Restart the search.", 409)
     end = offset + len(result["hits"])
-    return {"snapshot": edition, "hits": result["hits"], "total": result["total"],
+    details = {k: result[k] for k in ("comparison", "choices") if k in result}
+    return {**details, "snapshot": edition, "hits": result["hits"], "total": result["total"],
             "next": f"{edition}-{binding}-{end}" if result["total"] > end else None}
 
 

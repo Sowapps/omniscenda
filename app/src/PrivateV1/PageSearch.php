@@ -11,25 +11,31 @@ final class PageSearch
     private const DIRECT_PASSAGE = 3;
     private const CONTAINED_PASSAGE = 2;
     private const PARENT_CONTEXT = 1;
-    private const LENGTH_NUMBER = '[0-9]+(?:[.,][0-9]+)?|[0-9]{1,3}(?:\h[0-9]{3})+(?:[.,][0-9]+)?';
-    private const LENGTH_UNIT = 'km|kilometres?|kilometers?|m|metres?|meters?';
-    private const MONTHS = [
-        'janvier' => 1, 'fevrier' => 2, 'mars' => 3, 'avril' => 4, 'mai' => 5, 'juin' => 6,
-        'juillet' => 7, 'aout' => 8, 'septembre' => 9, 'octobre' => 10, 'novembre' => 11, 'decembre' => 12,
-        'january' => 1, 'february' => 2, 'march' => 3, 'april' => 4, 'may' => 5, 'june' => 6,
-        'july' => 7, 'august' => 8, 'september' => 9, 'october' => 10, 'november' => 11, 'december' => 12,
-    ];
 
-    /**
-     * Search one already authorized, localized set of resolved pages, keyed by page ID.
-     *
-     * @return list<array{id: string, title: string, type: string, context: string, context_lang?: string, anchor: string, reason: string}>
-     */
+    /** Return the same comparison and choices to every reader of a single authorized projection. */
+    public static function lookup(array $pages, string $query, string $lang): array
+    {
+        $filter = MeasureQuery::parse($query, $lang);
+        if ($filter === null) {
+            return ['hits'=>self::textMatches($pages, $query, $lang)];
+        }
+        if ($filter['property'] === null) {
+            return ['hits'=>[], 'comparison'=>$filter, 'choices'=>MeasureGuide::choices($filter, $lang)];
+        }
+        $filter['evaluatedOn'] = $filter['asOf'] ?? gmdate('Y-m-d');
+        $comparable = false;
+        $hits = MeasureFacts::find($pages, $filter, $lang, $comparable);
+        return ['hits'=>$hits, 'comparison'=>$filter + ['comparable'=>$comparable]];
+    }
+
+    /** @return list<array<string,mixed>> */
     public static function find(array $pages, string $query, string $lang): array
     {
-        if (preg_match('/\A\s*monuments?\b.*[<>≤≥=]/isu', $query) === 1) {
-            return self::findByHeight($pages, $query, $lang === 'fr');
-        }
+        return self::lookup($pages, $query, $lang)['hits'];
+    }
+
+    private static function textMatches(array $pages, string $query, string $lang): array
+    {
         $phrase = self::tokens($query);
         if ($phrase === []) {
             return [];
@@ -128,174 +134,44 @@ final class PageSearch
         return array_column($hits, 1);
     }
 
-    private static function findByHeight(array $pages, string $query, bool $french): array
+    /** Enrich just the requested slice using the same public edition index as the reader. */
+    public static function addMeasureSources(array &$hit, array $library, string $requested): void
     {
-        $selector = 'current|actuels?|actuelles?|originale?s?|origine|d\x{27}origine|a l\x{27}origine';
-        $qualifier = "(?:(?:height|hauteur)(?: (?<after>$selector))?|(?<before>$selector)(?: (?:height|hauteur))?)";
-        $pattern = "~\Amonuments?(?: $qualifier)?\h*(?<operator><=|>=|<|>|≤|≥)\h*"
-            . '(?<amount>' . self::LENGTH_NUMBER . ')\h*(?<unit>' . self::LENGTH_UNIT . ')\z~u';
-        if (preg_match($pattern, self::heightText($query), $parts) !== 1) {
-            throw new \InvalidArgumentException($french
-                ? 'Contrainte de hauteur invalide. Essayez « monument > 300 m ».'
-                : 'Invalid height constraint. Try “monument > 300 m”.');
+        if (!isset($hit['measurement'])) {
+            return;
         }
-        $scope = ($parts['after'] ?? '') ?: ($parts['before'] ?? '');
-        $original = $scope !== '' && !in_array($scope, ['current', 'actuel', 'actuels', 'actuelle', 'actuelles'], true);
-        $threshold = self::metres($parts['amount'], $parts['unit']);
-        $today = gmdate('Y-m-d');
-        $hits = [];
-        foreach ($pages as $id => $page) {
-            $type = $page['technical']['type'] ?? '';
-            // Legacy editions expose a display type, with no machine-readable monument class.
-            if (($page['subject_id'] ?? '') === '' || !in_array(self::heightText($type), [
-                'monument', 'monument parisien', 'parisian monument', 'monument historique', 'historic monument',
-            ], true)) {
-                continue;
+        $lang = substr($requested, 0, 2);
+        foreach ($hit['measurement']['sources'] as &$source) {
+            $key = $library['sourceKeys'][$source['id']] ?? null;
+            if ($key !== null) {
+                $source += $library['sourceEditions'][$key] ?? [];
+                $source['url'] = PagePaths::withLanguage("/$lang/sources/$key", $requested);
             }
-            $facts = self::heightFacts($page['body'], array_column($page['sources'] ?? [], 'title', 'id'), $original, $today);
-            // Conflicting measurements or scopes need a reviewed disposition before comparison.
-            if (count($facts) !== 1 || array_key_exists('disputed', $facts)) {
-                continue;
-            }
-            [$value, $date, $antenna, $anchor, $sources] = reset($facts);
-            $comparison = self::compareMetres($value, $threshold);
-            $matches = match ($parts['operator']) {
-                '<' => $comparison < 0,
-                '>' => $comparison > 0,
-                '<=', '≤' => $comparison <= 0,
-                '>=', '≥' => $comparison >= 0,
-            };
-            if (!$matches) {
-                continue;
-            }
-
-            $label = $original
-                ? ($french ? 'Hauteur d’origine' : 'Original height')
-                : ($french ? 'Hauteur totale actuelle' : 'Current overall height');
-            $unitValue = ($french ? str_replace('.', ',', $value) : $value) . ' m';
-            $extent = $antenna ? ($french ? ' avec antenne' : ' including antenna') : '';
-            $period = $date === '' ? '' : ($original ? " ($date)" : ($french ? " depuis $date" : " since $date"));
-            $hits[$id] = [
-                'id' => (string) $id, 'title' => $page['title'], 'type' => $type,
-                'context' => "$label – $unitValue$extent$period · " . implode(' · ', $sources),
-                // The measurement wording is localized, but cited titles have no language in this projection.
-                'context_lang' => 'und',
-                'anchor' => $anchor,
-                'reason' => $french ? 'Mesure attestée' : 'Documented measurement',
-            ];
         }
-        ksort($hits, SORT_STRING);
-        return array_values($hits);
+        unset($source);
     }
 
-    private static function heightFacts(array $nodes, array $sources, bool $original, string $today): array
+    public static function entryPaths(array $pages, string $id): array
     {
-        $facts = [];
-        foreach ($nodes as $node) {
-            if (in_array($node['kind'], ['section', 'layout'], true)) {
-                $facts += self::heightFacts($node['children'] ?? [], $sources, $original, $today);
-                continue;
-            }
-            if ($node['kind'] !== 'facts' || ($node['key'] ?? '') === '') {
-                continue;
-            }
-            foreach ($node['items'] as $item) {
-                $refs = array_fill_keys($item['refs'] ?? [], true);
-                $titles = array_intersect_key($sources, $refs);
-                if (!in_array($item['status'] ?? '', ['documented', 'disputed'], true)
-                    || $refs === [] || count($titles) !== count($refs)
-                    || isset($item['target'])) {
+        $pending = [[$id, []]];
+        $paths = [];
+        $incomplete = false;
+        while ($pending !== [] && count($paths) < 16) {
+            [$current, $path] = array_shift($pending);
+            $parents = $pages[$current]['parents'];
+            foreach ($parents as $parent) {
+                if ($parent['id'] === $id || in_array($parent['id'], array_column($path, 'id'), true)
+                    || count($path) >= 8 || count($pending) >= 64) {
+                    $incomplete = true;
                     continue;
                 }
-                $height = self::heightFact($item['title'], $item['value'] ?? null, $original);
-                // Compare at the recorded precision, including a month or year already under way.
-                if ($height !== null && $height[1] <= substr($today, 0, strlen($height[1]))) {
-                    if ($item['status'] === 'disputed') {
-                        // A disputed measurement cannot qualify or silently break a tie.
-                        $facts['disputed'] = null;
-                    } else {
-                        $facts[implode(':', $height)] ??= [...$height, $node['key'], array_unique($titles)];
-                    }
-                }
+                $pending[] = [$parent['id'], [$parent + ['url'=>$pages[$parent['id']]['url']], ...$path]];
+            }
+            if ($parents === []) {
+                $paths[] = [...$path, ['id'=>$id, 'title'=>$pages[$id]['title'], 'url'=>$pages[$id]['url']]];
             }
         }
-        return $facts;
-    }
-
-    /** Interpret directly cited legacy labels for the whole monument and a stated period. */
-    private static function heightFact(string $title, mixed $value, bool $original): ?array
-    {
-        if (!is_string($value) && !is_int($value) && !is_float($value)) {
-            return null;
-        }
-        $period = $original
-            ? "(?:hauteur (?:d'|a l')origine|hauteur (?:initiale|originale)|original height)"
-                . '(?: (?:en|in) (?<date>.+?))?'
-            : '(?:hauteur (?:totale(?: actuelle)?(?: avec antenne)?|avec antenne)|'
-                . '(?:current )?(?:(?:overall|total) height(?: including (?:the )?antenna)?|'
-                . 'height including (?:the )?antenna))'
-                . ' (?:depuis|since) (?<date>.+?)';
-        $unit = self::LENGTH_UNIT;
-        $label = "~\A$period(?: (?:en|in) (?<labelUnit>$unit)| *\((?<bracketUnit>$unit)\))?\z~";
-        $measurement = '~\A(?<amount>' . self::LENGTH_NUMBER . ")\h*(?<valueUnit>$unit)?\z~u";
-        if (preg_match($label, self::heightText($title), $labelParts) !== 1
-            || preg_match($measurement, self::heightText((string) $value), $valueParts) !== 1) {
-            return null;
-        }
-        $labelUnit = ($labelParts['labelUnit'] ?? '') ?: ($labelParts['bracketUnit'] ?? '');
-        $valueUnit = $valueParts['valueUnit'] ?? '';
-        $unit = $valueUnit ?: $labelUnit;
-        $dateText = $labelParts['date'] ?? '';
-        $date = $dateText === '' ? '' : self::heightDate($dateText);
-        if ($unit === '' || $date === null || (!$original && $date === '')
-            || ($valueUnit !== '' && $labelUnit !== '' && $valueUnit[0] !== $labelUnit[0])) {
-            return null;
-        }
-        $metres = self::metres($valueParts['amount'], $unit);
-        $antenna = !$original && (str_contains($labelParts[0], 'avec antenne')
-            || str_contains($labelParts[0], 'including'));
-        return $metres === '0' ? null : [$metres, $date, $antenna];
-    }
-
-    private static function heightDate(string $date): ?string
-    {
-        if (preg_match('/\A([a-z]+) ([0-9]{4})\z/', $date, $parts) === 1 && isset(self::MONTHS[$parts[1]])) {
-            $date = sprintf('%s-%02d', $parts[2], self::MONTHS[$parts[1]]);
-        }
-        if (preg_match('/\A([0-9]{4})(?:-([0-9]{2})(?:-([0-9]{2}))?)?\z/', $date, $parts) !== 1
-            || !checkdate((int) ($parts[2] ?? 1), (int) ($parts[3] ?? 1), (int) $parts[1])) {
-            return null;
-        }
-        return $date;
-    }
-
-    private static function heightText(string $text): string
-    {
-        $text = \Normalizer::normalize($text, \Normalizer::FORM_D) ?: $text;
-        $text = str_replace('’', "'", mb_strtolower($text, 'UTF-8'));
-        $text = preg_replace('/\p{M}+/u', '', $text) ?? '';
-        return trim(preg_replace('/\h+/u', ' ', $text) ?? '');
-    }
-
-    private static function metres(string $amount, string $unit): string
-    {
-        [$whole, $fraction] = explode('.', str_replace([' ', ','], ['', '.'], $amount), 2) + [1 => ''];
-        if ($unit[0] === 'k') {
-            $shifted = str_pad($fraction, 3, '0');
-            $whole .= substr($shifted, 0, 3);
-            $fraction = substr($shifted, 3);
-        }
-        $whole = ltrim($whole, '0') ?: '0';
-        $fraction = rtrim($fraction, '0');
-        return $fraction === '' ? $whole : "$whole.$fraction";
-    }
-
-    private static function compareMetres(string $left, string $right): int
-    {
-        // Compare decimals exactly, including thresholds immediately beside an attested value.
-        $leftWhole = explode('.', $left, 2)[0];
-        $rightWhole = explode('.', $right, 2)[0];
-        return strlen($leftWhole) <=> strlen($rightWhole) ?: strcmp($left, $right);
+        return [$paths, $incomplete || $pending !== []];
     }
 
     public static function introduction(array $page): string

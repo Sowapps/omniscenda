@@ -132,6 +132,9 @@ final class WikiHtml
 
         if ($error !== '') {
             $html .= '<h1' . ($queryError ? ' id="query-error"' : '') . '>' . self::escape($error) . '</h1>';
+            if ($queryError) {
+                $html .= self::examples($wikiHome, $lang, $requested);
+            }
         } elseif (isset($options['detail'])) {
             $html .= ReadingHtml::render($options['kind'], $options['detail'], $urls, $requested);
         } elseif ($page !== null) {
@@ -145,22 +148,86 @@ final class WikiHtml
                 }
             }
             unset($hit);
-            $results = self::destinations($hits, $urls, $t, $options['searchParents'] ?? []);
-            $html .= '<h1>' . $t['results'] . '</h1><p class="search-term">' . self::escape($query) . '</p>';
+            $results = self::destinations($hits, $urls, $t, $options['searchParents'] ?? [], $lang);
+            $filter = $options['comparison'] ?? null;
+            $choices = $options['choices'] ?? [];
+            if ($choices !== []) {
+                $html .= self::clarify($choices, $wikiHome, $lang, $requested);
+            } else {
+                $term = $filter === null ? $query : MeasureGuide::description($filter, $lang);
+                $html .= '<h1>' . $t['results'] . '</h1><p class="search-term">' . self::escape($term) . '</p>';
+            }
             if ($exact > 1) {
                 $html .= '<p class="context">' . $t['chooser'] . '</p>';
             }
-            $html .= $results === '' ? '<p>' . $t['empty'] . '</p>' : $results;
+            if ($results !== '') {
+                $html .= $results;
+            } elseif ($choices === []) {
+                $html .= $filter === null ? '<p>' . $t['empty'] . '</p>' : self::emptyComparison($filter, $lang);
+            }
             if (($next = self::path($options['next'] ?? null)) !== null) {
                 $html .= '<p>' . self::link($t['next'], $next, ' rel="next"') . '</p>';
             }
+            $html .= self::examples($wikiHome, $lang, $requested);
         } else {
             $html .= '<div class="atlas-search"><h1>OmniScenda</h1>'
-                . '<p>' . $t['intro'] . '</p>' . $search . '</div>'
+                . '<p>' . $t['intro'] . '</p>' . $search . self::examples($wikiHome, $lang, $requested) . '</div>'
                 . self::home($options['home'] ?? [], $urls, $lang, $requested, $t);
         }
 
         return $html . '</main></body></html>';
+    }
+
+    private static function examples(string $home, string $lang, string $requested): string
+    {
+        $fr = $lang === 'fr';
+        $html = '<details class="query-guide"><summary>' . ($fr ? 'Exemples de recherche' : 'Search examples')
+            . '</summary><div class="query-list"><p>' . ($fr
+                ? 'Essayez un exemple, puis ajustez la valeur dans la barre de recherche.'
+                : 'Try an example, then edit the value in the search bar.')
+            . '</p><p class="context">' . ($fr
+                ? 'Les résultats dépendent des mesures publiées dans cette édition.'
+                : 'Results depend on the measurements published in this edition.') . '</p>';
+        $open = ' open';
+        foreach (MeasureGuide::examples($lang) as $group => $queries) {
+            $html .= '<details name="example-topic"' . $open . '><summary>' . self::escape($group) . '</summary><ul>';
+            $open = '';
+            foreach ($queries as $q) {
+                $html .= '<li>' . self::link($q, PagePaths::withLanguage($home, $requested, ['q'=>$q])) . '</li>';
+            }
+            $html .= '</ul></details>';
+        }
+        return $html . '</div></details>';
+    }
+
+    private static function clarify(array $choices, string $home, string $lang, string $requested): string
+    {
+        $fr = $lang === 'fr';
+        $html = '<h1>' . ($fr ? 'Quelle mesure du pont comparer ?' : 'Which bridge measurement do you mean?')
+            . '</h1><ul class="query-choices">';
+        foreach ($choices as $choice) {
+            $q = $choice['query'];
+            $label = $choice['property'] === 'length'
+                ? ($fr ? 'Longueur du pont' : 'Bridge length')
+                : ($fr ? 'Hauteur du pont' : 'Bridge height');
+            $html .= '<li>' . self::link($label, PagePaths::withLanguage($home, $requested, ['q'=>$q])) . '</li>';
+        }
+        return $html . '</ul>';
+    }
+
+    private static function emptyComparison(array $filter, string $lang): string
+    {
+        $fr = $lang === 'fr';
+        if ($filter['comparable']) {
+            return '<p>' . ($fr
+                ? 'Aucune des mesures disponibles ne correspond à ce seuil. Essayez une autre valeur.'
+                : 'None of the available measurements meet this threshold. Try a different value.') . '</p>';
+        }
+        return '<p>' . ($fr
+            ? 'Cette édition ne contient aucune mesure comparable pour cette recherche.'
+            : 'This edition has no comparable measurements for this search.') . '</p><p class="context">' . ($fr
+            ? 'Seules les mesures sourcées et non contestées sont retenues.'
+            : 'Only sourced, undisputed measurements qualify.') . '</p>';
     }
 
     private static function searchForm(string $wikiHome, string $query, array $t, string $requested, bool $queryError): string
@@ -589,7 +656,7 @@ final class WikiHtml
         return $html;
     }
 
-    private static function destinations(array $rows, array $urls, array $t, array $parentsById = []): string
+    private static function destinations(array $rows, array $urls, array $t, array $parentsById = [], string $lang = 'en'): string
     {
         $html = '';
         $titles = [];
@@ -607,10 +674,14 @@ final class WikiHtml
             $showPath = $titles[mb_strtolower(trim($item['title']))] > 1;
             $html .= '<li>' . self::destination($item, self::withAnchor($url, $item['anchor'] ?? ''),
                 $item['lang'] ?? null, $showPath ? $t['articlePath'] : '');
-            foreach (['context', 'reason'] as $field) {
-                if (($item[$field] ?? '') !== '') {
-                    $html .= '<p class="' . $field . '"' . self::language($item[$field . '_lang'] ?? null)
-                        . '>' . self::escape($item[$field]) . '</p>';
+            if (isset($item['measurement'])) {
+                $html .= self::measurement($item['measurement'], $lang);
+            } else {
+                foreach (['context', 'reason'] as $field) {
+                    if (($item[$field] ?? '') !== '') {
+                        $html .= '<p class="' . $field . '"' . self::language($item[$field . '_lang'] ?? null)
+                            . '>' . self::escape($item[$field]) . '</p>';
+                    }
                 }
             }
             $parents = self::parentLinks($parentsById[$item['id']] ?? [], $urls);
@@ -620,6 +691,26 @@ final class WikiHtml
             $html .= '</li>';
         }
         return $html === '' ? '' : '<ul class="destinations">' . $html . '</ul>';
+    }
+
+    private static function measurement(array $measure, string $lang): string
+    {
+        $fr = $lang === 'fr';
+        $original = MeasureFacts::valueText($measure['originalValue']);
+        $normalized = MeasureGuide::distance($measure['metres'], $fr);
+        $html = '<p class="measure"><span' . self::language($measure['language']) . '>'
+            . self::escape($measure['originalLabel']) . ' · <strong>' . self::escape($original) . '</strong></span>';
+        if (preg_replace('/\s+/u', '', $normalized) !== preg_replace('/\s+/u', '', $original)) {
+            $html .= ' <span class="context">(' . self::escape($normalized) . ')</span>';
+        }
+        $links = [];
+        foreach ($measure['sources'] as $source) {
+            $url = self::path($source['url'] ?? null);
+            $label = $source['title'] . (isset($source['editionLabel']) ? ' · ' . $source['editionLabel'] : '');
+            $links[] = $url === null ? self::escape($label) : self::link($label, $url, ' lang="und"');
+        }
+        return $html . '</p><p class="context">Source'
+            . (count($links) === 1 ? '' : 's') . ' · ' . implode(' · ', $links) . '</p>';
     }
 
     private static function destination(array $item, string $target, ?string $lang, string $pathLabel = ''): string
