@@ -6,6 +6,8 @@ The 21 December editorial revision extends O03 with an optional `editorialRole` 
 
 The Office registration form offers the same optional role. Use the actor console or HTTP interface for agent actions. Browser sessions remain personal. Tests cover forbidden delegation, expiry, suspension, identity separation, restored authority and credential recovery.
 
+In the 21 December catalogue revision, private request links require A23 and D09 in the request domain. Reading a trace with A21 also requires A21. The founder retains administrative access. Restricted catalogue coverage additionally checks current R02 in the general domain, including for assessments made elsewhere. Replays enforce the same authority. See the [request guide](../../../app/manual/requests.md).
+
 | Entry | Authentication | Request and result |
 |---|---|---|
 | GET /fr/wiki/ and /en/wiki/ | Anonymous by default. Restricted mode requires reader access. | Optional q, localized HTML. A subject slug opens a page. |
