@@ -6,7 +6,7 @@ Under the [repository catalogue clarification](../../decisions/README.md), verif
 
 ## Typed search
 
-The [current measurement contract](../current/wiki.md#comparing-measurements) covers lot 2 under the [catalogue intake decision](../../decisions/README.md). Extend condition coverage beyond the reviewed catalogue passages. Revisit eight existing exclusions against additional evidence and reconcile the prose qualifications on Lake Tahoe and Willis Tower with their direct facts. Measure reader performance before and after the next intake.
+The [current measurement contract](../current/wiki.md#comparing-measurements) covers lot 2 under the [catalogue intake decision](../../decisions/README.md). Extend condition coverage beyond the reviewed catalogue passages. Keep the [reviewed exclusions](../../../app/manual/measurements.md) unless better evidence establishes a comparable value. Reconcile the prose qualifications on Lake Tahoe and Willis Tower with their direct facts. Measure reader performance before and after the next intake.
 
 Extend the [current measurement comparisons](../current/wiki.md) beyond the nine supported subject groups. Model explicit property identifiers, equivalent units beyond metres and kilometres, translations, uncertainty, negative measurements, validity intervals and source precedence. Evaluate the intended audience, evidence quality and genuinely comparable subjects before adding an example group. A supported query does not guarantee catalogue coverage.
 
