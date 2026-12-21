@@ -22,4 +22,4 @@ Define an authorized adjudication queue for challenges and a historical comparis
 
 ## Catalogue growth checks
 
-Under the [catalogue growth decision](../../decisions/README.md), qualify a correction, challenge and withdrawal through the authorized interfaces. Check preserved dissent, current visibility, published references, denied access, export invalidation and recovery. Verify identity, history, provenance and rights on an isolated restored catalogue before considering any hosted transfer.
+The isolated [catalogue growth checks](../../decisions/README.md) cover correction, challenge, dissent, withdrawal, export changes and recovery. Confirm target identity, existing data, rights, credentials and an independent restorable backup before a hosted transfer. Rehearse conflicts on a disposable copy. Require a separate transfer decision and an explicit rollback plan.
