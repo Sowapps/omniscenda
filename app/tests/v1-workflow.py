@@ -30,6 +30,14 @@ class Instance:
         return run(dict(home=self.home, public=True, key=key, op=op, token=secrets.token_hex(12),
                         body=json.dumps(data, ensure_ascii=False)))
 
+    def expect_read_error(self, status, op, **data):
+        try:
+            self.call(None, op, **data)
+        except Problem as error:
+            assert error.status == status, (op, status, error.status, str(error))
+        else:
+            raise AssertionError(f"{op} unexpectedly succeeded (expected {status})")
+
     def account(self, name, actions, kind="human", controller=None):
         key = secrets.token_hex(32)
         params = dict(controller=controller) if controller else {}
@@ -120,27 +128,86 @@ def exercise():
                 restricted=True, authority="offline-exercise")
         assert (preview_dir/"RECONCILIATION.json").is_file() and not (preview_dir/"keys").exists()
         decision = applied["decision"]["id"]
+        original = app.call(app.root, "D09", id=decision)
+        assert original["article"]["id"] == added["id"]
+        assert original["assessment"]["recommendation"] == "approve"
+        assert original["assessment"]["findings"]["discovery"]["verdict"] == "supported"
+        article_query = dict(id=added["id"], lang="fr")
+        published = app.call(None, "R02", **article_query)
+        assert published["article"]["id"] == added["id"]
+        assert published["article"]["title"] == added["title"]
+        source, = published["article"]["sources"]
+        assert source["title"] == f'{profile["id"]} · {profile["edition"]}'
+        assert source["citationId"] == f'{added["id"]}:{published["revision"]}:{source["id"]}'
+        citation_query = dict(id=source["citationId"], lang="fr")
+        citation = app.call(None, "R03", snapshot=published["snapshot"], **citation_query)
+        assert citation["id"] == source["citationId"]
+        assert citation["article"] == added["id"] and citation["revision"] == published["revision"]
+        assert citation["locator"] == source["locator"] == "folio 4"
+
         robot = app.account("observer", ["D10","D11","D12","D06"], kind="agent", controller="founder")
-        app.call(robot, "D10", id=decision, reason="Conflicting source", requestedReview="Recheck the citation")
+        ground = "The cited record does not establish the observation's provenance"
+        requested_review = "Recheck the provenance behind the attribution"
+        challenge = app.call(robot, "D10", id=decision, reason=ground,
+                             evidence=[evidence], requestedReview=requested_review)
+        assert challenge["kind"] == "decision-challenge" and challenge["status"] == "queued"
+        assert challenge["queue"] == "adjudication" and challenge["decisionId"] == decision
+        assert challenge["ground"] == ground and challenge["requestedReview"] == requested_review
+        assert challenge["evidence"] == [evidence]
+        challenged = app.call(app.root, "D09", id=decision)
+        assert challenged["controllingDecisionId"] == challenged["effectiveDecisionId"] == decision
         assert catalogue() == articles
         opened = app.call(app.root, "D11", id=decision, revision=applied["subject"]["revision"],
-                          configurationRevision=0, scope="replacement", reason="Reconsider attribution")
+                          configurationRevision=0, scope="replacement", reason="Reconsider attribution",
+                          challengeId=challenge["id"])
         case = opened["review"]
-        leased = app.call(reviewer, "D02", id=case["id"], revision=case["revision"], duration=600)
-        examined = app.call(reviewer, "D04", id=leased["id"], revision=leased["revision"],
+        assert case["challengeId"] == challenge["id"] and case["predecessorId"] == decision
+        assert opened["effectiveDecisionId"] == decision
+        reassessor = app.account("reassessor", ["D02", "D03", "D04"])
+        leased = app.call(reassessor, "D02", id=case["id"], revision=case["revision"], duration=600)
+        dissent = "I disagree with the original finding that the retained edition supports the attribution."
+        examined = app.call(reassessor, "D04", id=leased["id"], revision=leased["revision"],
                             assignmentId=leased["assignment"]["id"], evidenceInspected=[evidence],
                             findings=[dict(claimId="discovery", verdict="insufficient", evidence=[evidence],
                                            reason="Insufficient provenance")],
-                            recommendation="hold", reason="Requires confirmation")
+                            recommendation="hold", reason="Requires confirmation", dissent=dissent)
+        comparison = app.call(reassessor, "D03", id=case["id"])
+        assert comparison["comparison"]["changedClaimIds"] == ["discovery"]
+        assert comparison["comparison"]["previousAssessment"] == original["assessment"]
+        assert comparison["review"]["assessment"]["dissent"] == dissent
         args = dict(kind="proposal", subjectId=draft["id"], revision=applied["subject"]["revision"],
                     reviewId=case["id"], reviewRevision=examined["revision"], outcome="hold")
-        assert app.call(robot, "D06", **args)["status"] == "blocked"
+        blocked = app.call(robot, "D06", **args)
+        assert blocked["status"] == "blocked" and blocked["reason"] == "Protected human decision.", blocked
         preview = app.call(app.root, "D06", **args)
         successor = app.call(app.root, "D12", id=decision, previewId=preview["id"], reason="Hold pending review")
+        recorded = app.call(app.root, "D09", id=successor["id"])
+        assert recorded["controllingDecisionId"] == successor["id"]
+        assert recorded["effectiveDecisionId"] == decision
+        before_withdrawal = app.call(None, "R02", **article_query)
+        assert before_withdrawal["article"] == published["article"]
+        before_citation = app.call(None, "R03", snapshot=before_withdrawal["snapshot"], **citation_query)
+        assert before_citation == dict(citation, snapshot=before_withdrawal["snapshot"])
         assert catalogue() == articles
-        app.call(app.root, "D13", id=successor["id"], decisionId=successor["id"], revision=args["revision"])
+        withdrawn = app.call(app.root, "D13", id=successor["id"], decisionId=successor["id"], revision=args["revision"])
+        assert withdrawn["subject"]["status"] == "hold"
+        wiki, = [effect for effect in withdrawn["effects"] if effect["target"] == "wiki"]
+        assert wiki["status"] == "completed" and wiki["readerVisibleAtApply"] is False, wiki
+        history = app.call(app.root, "D09", id=successor["id"])
+        assert history["controllingDecisionId"] == history["effectiveDecisionId"] == successor["id"]
+        assert history["decision"]["predecessorId"] == decision
+        assert history["previousAssessment"] == original["assessment"]
+        assert history["assessment"] == comparison["review"]["assessment"]
+        assert history["assessment"]["recommendation"] == "hold"
+        assert history["assessment"]["findings"]["discovery"]["verdict"] == "insufficient"
+        assert history["assessment"]["actor"]["id"] != original["assessment"]["actor"]["id"]
+        assert app.call(app.root, "D09", id=decision)["decision"]["successorId"] == successor["id"]
+        app.expect_read_error(404, "R02", **article_query)
+        app.expect_read_error(404, "R03", **citation_query)
+        app.expect_read_error(409, "R02", snapshot=before_withdrawal["snapshot"], **article_query)
+        assert app.call(None, "R02", id=project["id"], lang="fr")["article"]["id"] == project["id"]
         assert catalogue() == [project]
-        print("Discovery, review, publication, backup, isolation, challenge and human reversal passed.")
+        print("Discovery, publication, backup, linked challenge, retained dissent and reader withdrawal passed.")
 
 
 if __name__ == "__main__":
