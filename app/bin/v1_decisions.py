@@ -3,6 +3,7 @@ from collections import Counter, defaultdict
 import random
 
 from v1_core import Problem, digest, field, identifier, new_id, require
+from v1_operations import job_accepts_review
 
 SUBJECTS = ("proposal", "plan", "result")
 OUTCOMES = {
@@ -182,6 +183,14 @@ def valid_assignment(ctx, case):
     return bool(assignment and assignment["expiresAt"] > ctx.now)
 
 
+def abstained(case):
+    return (case.get("assessment") or {}).get("recommendation") == "abstain"
+
+
+def review_job(ctx, case):
+    return ctx.get("job", case["jobId"], optional=True) if case.get("jobId") else None
+
+
 def review_conflicts(ctx, case, actor):
     try:
         row = current_review_subject(ctx, case)
@@ -191,9 +200,14 @@ def review_conflicts(ctx, case, actor):
         return ["stale-subject"]
     if not independent(actor, row):
         return ["shared-author-controller"]
-    if case["status"] in ("claimed", "assessed") and valid_assignment(ctx, case):
+    if (case["status"] in ("claimed", "assessed") and valid_assignment(ctx, case)
+            and not abstained(case)):
+        if case["status"] == "claimed" and case.get("jobId") and not job_accepts_review(
+                review_job(ctx, case), submitting=True):
+            return ["case-closed"]
         return ["active-assignment" if case["status"] == "claimed" else "assessment-current"]
-    if case["status"] not in ("queued", "claimed", "assessed"):
+    if (case["status"] not in ("queued", "claimed", "assessed")
+            or case.get("jobId") and not job_accepts_review(review_job(ctx, case))):
         return ["case-closed"]
     return []
 
@@ -233,7 +247,7 @@ def review_show(ctx, data):
             "effectiveDecisionId": current.get("decisionId"),
             "currentSettings": configuration(ctx),
             "canReopen": allowed(ctx, "D11") and ctx.actor.get("kind") == "human",
-            "assessmentCurrent": bool(assessment and valid_assignment(ctx, case)
+            "assessmentCurrent": bool(assessment and not abstained(case) and valid_assignment(ctx, case)
                                       and snapshot == assessment["evidence"]
                                       and row["revision"] == current["revision"])}
     if "dependency" in data:
@@ -291,7 +305,6 @@ def review_claim(ctx, data):
     if case.get("jobId"):
         from v1_roles import claim_role_run
         job = ctx.get("job", case["jobId"])
-        require(job["status"] in ("queued", "running"), "Reassessment is no longer active.", 409)
         run = job.get("roleRun")
         if run and (ctx.admin or "G04" in ctx.actor.get("actions", ())):
             run = claim_role_run(ctx, job, assignment["id"], {"reviewer":ctx.actor})
@@ -317,6 +330,9 @@ def review_assess(ctx, data):
     actor = assigned_actor(ctx, case, data)
     row = current_review_subject(ctx, case)
     require(independent(actor, row), "Independent reviewer required.", 403)
+    job = review_job(ctx, case)
+    require(not case.get("jobId") or job_accepts_review(job, submitting=True),
+            "Reassessment is no longer active.", 409)
     snapshot = evidence_snapshot(ctx, row)
     require(digest(snapshot) == case["assignment"]["evidenceDigest"],
             "Evidence changed during the assignment. A fresh review is required.", 409)
@@ -343,19 +359,23 @@ def review_assess(ctx, data):
         "findings": findings, "recommendation": recommendation, "reason": field(data, "reason"),
         "dissent": text_or_empty(data, "dissent"), "uncertainty": text_or_empty(data, "uncertainty"),
     }
-    updated = save_update(ctx, "review", case, status="assessed", assessment=assessment)
+    if recommendation == "abstain":
+        updated = save_update(ctx, "review", case, status="queued", assessment=assessment, assignment=None)
+    else:
+        updated = save_update(ctx, "review", case, status="assessed", assessment=assessment)
     if case.get("sampleId") and recommendation in OUTCOMES:
         ctx.save("audit_observation", new_id("observation"), {
             "sampleId": case["sampleId"], "decisionId": case["predecessorId"],
             "reviewId": updated["id"], "reviewRevision": updated["revision"],
             "at": ctx.now, "recommendation": recommendation, "actorKind": actor["kind"],
         })
-    if case.get("jobId"):
-        job = ctx.get("job", case["jobId"])
-        if job["status"] in ("queued", "running"):
-            save_update(ctx, "job", job, status="completed",
-                        result={"reviewId": updated["id"], "reviewRevision": updated["revision"],
-                                "recommendation": recommendation})
+    if job:
+        result = {"reviewId": updated["id"], "reviewRevision": updated["revision"],
+                  "recommendation": recommendation}
+        if recommendation == "abstain":
+            save_update(ctx, "job", job, status="queued", worker=None, windowEnd=None, result=result)
+        else:
+            save_update(ctx, "job", job, status="completed", result=result)
     return updated
 
 

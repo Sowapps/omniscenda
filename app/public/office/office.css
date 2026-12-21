@@ -24,13 +24,13 @@ nav a {display:block}
 nav a {color:var(--dim); text-decoration:none; padding:.42rem .85rem; border-inline-start:2px solid transparent}
 nav [aria-current],nav a:hover {color:var(--accent); background:var(--tint); border-color:currentColor}
 h1,h2,h3 {line-height:1.16; text-wrap:balance; margin:0 0 .75em; letter-spacing:-.025em}
-h1 {font-size:clamp(2rem,3.8vw,3.2rem)}
+h1 {font-size:clamp(1.7rem,3.2vw,2.55rem)}
 h2 {font-size:1.35rem}
 section,article,.panel {padding-block:1.35rem; border-top:1px solid var(--line)}
 .grid {display:grid; grid-template-columns:repeat(auto-fit,minmax(min(22rem,100%),1fr)); gap:1.5rem}
 form {display:grid; gap:1rem; margin-bottom:1.5rem}
 label {display:grid; font-weight:600; gap:.35rem}
-label:has(> input[type=checkbox]) {display:flex; align-items:center; gap:.55rem; margin:.4rem 0}
+label:has(> input[type=checkbox]) {display:flex; flex-wrap:nowrap; align-items:center; gap:.55rem; margin:.4rem 0}
 label > input[type=checkbox] {order:-1; width:1.15rem; height:1.15rem; flex:none}
 fieldset {min-inline-size:0; border:1px solid currentColor; margin:.5rem 0; padding:.75rem}
 input,select,textarea,button {border:1px solid var(--line); color:var(--ink); background:var(--tint);
@@ -51,6 +51,20 @@ pre {overflow:auto; max-height:32rem; background:var(--tint); padding:1rem; whit
 table {border-collapse:collapse; width:100%; display:block; overflow-x:auto}
 th,td {padding:.65rem; border-bottom:1px solid var(--line); text-align:start; vertical-align:top}
 details {margin-block:1rem}
+.sign-in,.request-form {max-width:42rem}
+.sign-in {padding:clamp(1rem,2vw,1.75rem); background:var(--tint); border:1px solid var(--line); border-radius:.6rem}
+.sign-in :is(h2,p) {margin:0}
+.sign-in input {background:var(--paper)}
+#content > a + form, .grid + button, label + button, details + button {margin-top:1rem}
+fieldset {border-color:var(--line); border-radius:.45rem}
+legend {max-width:100%; padding-inline:.35rem; font-weight:650}
+.properties {display:grid; margin:1rem 0; gap:0}
+.properties > div {display:grid; grid-template-columns:minmax(10rem,32%) 1fr; gap:1rem; padding:.55rem 0}
+.properties > div + div {border-top:1px solid var(--line)}
+.properties :is(dd,ul) {margin:0}
+.properties ul {padding-inline-start:1.2rem}
+.properties li::marker {color:var(--accent)}
+#status:not(:empty) {padding:.7rem 1rem; background:var(--tint); border-inline-start:.2rem solid currentColor}
 @media(max-width:52rem){
   .frame {display:block}
   nav {margin:0 0 1.6rem}
@@ -58,4 +72,13 @@ details {margin-block:1rem}
   nav details {display:none}
   header {gap:1rem}
   #options {font-size:.92rem}
+}
+@media(max-width:36rem){
+  header {gap:.6rem; padding:.8rem 0}
+  #options {width:100%; justify-content:space-between; gap:.4rem; font-size:.875rem}
+  #options button {padding:.55rem .45rem}
+  #options a {padding-block:.6rem}
+  .properties > div {grid-template-columns:1fr; gap:.15rem}
+  nav {margin-bottom:1.1rem}
+  h2 {font-size:1.18rem}
 }

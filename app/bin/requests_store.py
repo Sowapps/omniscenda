@@ -446,6 +446,8 @@ class RequestStore:
         _text(request_id, "request id")
         _positive_integer(revision, "revision")
         _text(assessment_id, "assessment id")
+        if part_update not in (None, "review", "resolve"):
+            raise InvalidInput("unrecognized assessment action")
         if previous_assessment_id is not None:
             _text(previous_assessment_id, "previous assessment id")
         body = _validate_assessment(assessment)

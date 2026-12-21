@@ -4,7 +4,7 @@ from contextlib import contextmanager
 from v1_catalogue import catalogue
 from v1_core import Problem, canonical, digest, field, identifier, new_id, require
 from requests_store import RequestStore, Conflict, NotFound
-from requests_resolve import resolve
+from requests_resolve import resolve, valid_subject_choices
 from requests_priority import default_policy, prioritize
 
 
@@ -59,7 +59,7 @@ def automatic_target(domain, body, gap, verification, *, provisional_identity=No
     if not predicate or not identity:
         return None
     context = {key: value for key, value in body.get("context", {}).items()
-               if key not in {"subjectId", "subjectType", "verification"}}
+               if key not in {"subjectId", "subjectType", "subjectChoices", "verification"}}
     qualifiers = {}
     if context:
         qualifiers["context"] = digest(context)
@@ -98,8 +98,9 @@ def coverage(ctx, row, pages):
     return parts, resolution
 
 
-def automatic(ctx, store, principal, row):
-    pages = articles(ctx, row["payload"].get("locale", "fr"))
+def automatic(ctx, store, principal, row, *, pages=None):
+    if pages is None:
+        pages = articles(ctx, row["payload"].get("locale", "fr"))
     parts, resolution = coverage(ctx, row, pages)
     assessment = {"parts": parts, "guideRevision": "coverage-1", "reason": resolution["status"]}
     receipt = store.qualify("coverage", principal, row["id"], row["revision"], new_id("coverage"),
@@ -124,6 +125,31 @@ def replay(ctx, result):
     if ctx.op == "A23":
         principal = ctx.get("request", result["id"])["principal"]
     return show(ctx, store, principal, result["id"])
+
+
+def check_subject_choices(ctx, store, principal, key, revision, payload):
+    if not isinstance(payload, dict) or not isinstance(payload.get("context"), dict):
+        return None
+    context = payload["context"]
+    selections = context.get("subjectChoices", {})
+    require(valid_subject_choices(selections), "Invalid subject choices.")
+    if not selections:
+        return None
+    current = store.show(principal, key)
+    require(current["revision"] == revision, "Request revision has changed.", 409)
+    old = current["payload"]
+    previous = old.get("context", {}).get("subjectChoices", {}) if old["text"] == payload.get("text") else {}
+    kept = {part: subject for part, subject in selections.items() if previous.get(part) == subject}
+    if kept == selections:
+        return None
+    locale = payload.get("locale", "fr")
+    require(isinstance(locale, str), "Invalid locale.")
+    pages = articles(ctx, locale)
+    baseline = dict(payload, context=dict(context, subjectChoices=kept))
+    available = {(str(choice["question"]), choice["subjectId"]) for choice in resolve(baseline, pages)["choices"]}
+    require(all((part, subject) in available for part, subject in selections.items() if part not in kept),
+            "Select a current subject choice.", 409)
+    return pages
 
 
 def priority(ctx, store, data):
@@ -194,9 +220,12 @@ def dispatch(ctx, data):
         if action == "archive":
             receipt = store.archive(principal, key, revision, reason)
         else:
-            receipt = store.revise(principal, key, revision, reason, action=action, payload=data.get("payload"))
+            payload = data.get("payload")
+            pages = (check_subject_choices(ctx, store, principal, key, revision, payload)
+                     if action in ("revise", "clarify") else None)
+            receipt = store.revise(principal, key, revision, reason, action=action, payload=payload)
             if action != "withdraw":
-                receipt = automatic(ctx, store, principal, receipt)
+                receipt = automatic(ctx, store, principal, receipt, pages=pages)
     else:
         principal = index["principal"]
         assessment = data["assessment"]

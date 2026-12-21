@@ -10,6 +10,7 @@ app = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(app / "bin"))
 from v1_core import Context, Problem, connect
 from v1_decisions import complete_publication, handle, open_review, publication_input
+from v1_operations import handle as operations
 
 ACTIONS = [f"D{i:02}" for i in range(1, 20)]
 AUTHOR = {"id": "ana", "controller": "author", "kind": "human", "actions": []}
@@ -42,7 +43,8 @@ class DecisionsTest(unittest.TestCase):
         return result
 
     def call(self, op, data=None, actor=HUMAN, domain="music"):
-        return self.transact(self.context(op, actor, domain), lambda ctx: handle(ctx, data or {}))
+        handler = operations if op in ("O15", "O16") else handle
+        return self.transact(self.context(op, actor, domain), lambda ctx: handler(ctx, data or {}))
 
     def refused(self, status, op, data, actor=HUMAN, domain="music"):
         with self.assertRaises(Problem) as failure:
@@ -167,6 +169,57 @@ class DecisionsTest(unittest.TestCase):
         self.now += 60
         self.refused(409, "D13", self.application(decision))
 
+    def test_abstention_requeues_review_and_preserves_history(self):
+        first = self.record(self.assess(self.create("abstention", "plan", False), refs=[]))
+        reopened = self.reopen(first, 1)
+        claimed = self.claim(reopened["review"])
+        abstained = self.call("D04", self.assessment_input(claimed, "abstain", []), REVIEWER)
+        self.assertEqual(abstained["status"], "queued")
+        self.assertIsNone(abstained["assignment"])
+        self.assertEqual(abstained["assessment"]["recommendation"], "abstain")
+        detail = self.call("D03", {"id": abstained["id"]}, REVIEWER)
+        self.assertFalse(detail["assessmentCurrent"])
+        self.assertEqual(detail["controllingDecisionId"], first["id"])
+        eligible = self.call("D01", {"conflict": False}, AGENT)["items"]
+        self.assertIn(abstained["id"], [item["review"]["id"] for item in eligible])
+        job_id = reopened["job"]["id"]
+        job = self.call("O15", {"id": job_id}, dict(HUMAN, actions=["O15"]))["job"]
+        self.assertEqual((job["status"], job["attempts"]), ("queued", 1))
+        self.assertEqual(job["result"]["reviewRevision"], abstained["revision"])
+        claimed_again = self.claim(abstained, actor=AGENT)
+        self.refused(403, "D04", self.assessment_input(claimed_again, "decline", []), REVIEWER)
+        assessed = self.call("D04", self.assessment_input(claimed_again, "decline", []), AGENT)
+        job = self.call("O15", {"id": job_id}, dict(HUMAN, actions=["O15"]))["job"]
+        self.assertEqual((job["status"], job["attempts"]), ("completed", 2))
+        self.assertEqual(job["result"]["reviewRevision"], assessed["revision"])
+        self.assertEqual(self.context("D03").get("review", abstained["id"], abstained["revision"]), abstained)
+        self.now += 60
+        self.refused(409, "D02", {"id": assessed["id"], "revision": assessed["revision"], "duration": 30}, AGENT)
+
+    def test_admin_stop_blocks_reassessment_claim_and_submission(self):
+        first = self.record(self.assess(self.create("stop", "plan", False), refs=[]))
+        stopper = dict(HUMAN, actions=["O15", "O16"])
+        for state in ("queued", "running"):
+            with self.subTest(state=state):
+                reopened = self.reopen(first, 1, requestId="stop-" + state)
+                case = self.claim(reopened["review"], duration=2) if state == "running" else reopened["review"]
+                job_id = reopened["job"]["id"]
+                job = self.call("O15", {"id": job_id}, stopper)["job"]
+                stop = self.call("O16", {"id": job_id, "revision": job["revision"], "reason": "Pause."}, stopper)
+                self.assertEqual(stop["confirmed"], state == "queued")
+                if state == "running":
+                    self.refused(409, "D04", self.assessment_input(case, "decline", []), REVIEWER)
+                blocked = self.call("D01", {"conflict": True}, REVIEWER)["items"]
+                conflicts = {item["review"]["id"]: item["conflicts"] for item in blocked}
+                self.assertEqual(conflicts[case["id"]], ["case-closed"])
+                if state == "running":
+                    self.now += 2
+                eligible = self.call("D01", {"conflict": False}, AGENT)["items"]
+                self.assertNotIn(case["id"], [item["review"]["id"] for item in eligible])
+                self.refused(409, "D02", {"id": case["id"], "revision": case["revision"], "duration": 30}, AGENT)
+                self.assertEqual(self.context("D03").get("review", case["id"]), case)
+                self.assertEqual(self.call("O15", {"id": job_id}, stopper)["job"], stop["job"])
+
     def test_evidence_revision_and_current_eligibility(self):
         case = self.create("changed")
         claimed = self.claim(case)
@@ -243,6 +296,13 @@ class DecisionsTest(unittest.TestCase):
         result = self.call("D17", {"id": sample["id"]})
         self.assertEqual((result["completed"], result["corrections"]), (1, 1))
         self.assertEqual(result["sample"]["selectedIds"], sample["selectedIds"])
+        historical = self.call("D16", dict(params, decisionIds=[decision["id"]]))
+        self.assertEqual(historical["selectedIds"], [decision["id"]])
+        detail = self.call("D09", {"id": decision["id"]})
+        self.assertEqual(detail["controllingDecisionId"], successor["id"])
+        self.refused(409, "D11", {"id": decision["id"], "revision": detail["currentSubjectRevision"],
+                                "configurationRevision": 0, "requestId": "historical-review",
+                                "reason": "Sample reassessment.", "sampleId": historical["id"]})
 
     def test_dependency_preview_and_comparison_only(self):
         case = self.assess(self.create())

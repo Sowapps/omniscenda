@@ -292,6 +292,11 @@ def job_show(ctx, data):
     return {"job": job_access(ctx, data)}
 
 
+def job_accepts_review(job, *, submitting=False):
+    states = ("running",) if submitting else ("queued", "running")
+    return bool(job and job.get("status") in states and not job.get("stopRequested"))
+
+
 def job_stop(ctx, data):
     job = job_access(ctx, data)
     expected = revision(data, job)

@@ -59,6 +59,15 @@ class PriorityTest(unittest.TestCase):
             plan=self.plan, target=target, policy=self.policy, now=now,
         )
 
+    def test_unknown_score_dimension_is_rejected_without_recording_an_assessment(self):
+        unknown = dict(self.assessment, scores={"benfeit": None})
+        with self.assertRaisesRegex(ValueError, "score dimension"):
+            prioritize(self.target, unknown, self.policy, now=120, actor=self.agent)
+        self.assertNotIn("priorityHistory", self.target)
+        accepted = prioritize(self.target, self.assessment, self.policy, now=120, actor=self.agent)
+        replay = prioritize(accepted["target"], self.assessment, self.policy, now=120, actor=self.agent)
+        self.assertEqual(replay, accepted)
+
     def simulate(self, targets, *, now=120, windows=None, rows=()):
         return simulate_programme(self.plan, targets, self.policy,
                                    [self.window] if windows is None else windows, rows, now=now)

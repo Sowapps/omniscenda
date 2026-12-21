@@ -14,6 +14,7 @@ export async function render(ui) {
     queued: t("En attente", "Queued"), claimed: t("Attribué", "Assigned"),
     assessed: t("Évalué", "Assessed"), pending: t("À décider", "Pending"),
     recorded: t("Enregistrée", "Recorded"), applied: t("Appliquée", "Applied"),
+    running: t("En cours", "Running"), stopped: t("Arrêté", "Stopped"),
     completed: t("Terminé", "Completed"), failed: t("En échec", "Failed"),
     refused: t("Refusé", "Refused"), superseded: t("Remplacé", "Superseded"),
     subject: t("Sujet", "Subject"), wiki: "Wiki",
@@ -325,7 +326,8 @@ export async function render(ui) {
     const live = review.assignment?.expiresAt > now();
     const ours = review.assignment?.actor.id === actor?.id;
     const controls = [];
-    if (can("D02") && mayClaim && !live && ["queued", "claimed", "assessed"].includes(review.status)) {
+    if (can("D02") && mayClaim && (review.status !== "claimed" || !live) &&
+        ["queued", "claimed", "assessed"].includes(review.status)) {
       const duration = input({type: "number", min: 1, max: 86400, value: 1800, required: true});
       controls.push(form(t("Prendre le dossier", "Claim review"),
         [field(t("Durée de l’attribution (secondes)", "Assignment duration (seconds)"), duration)], async () => {
@@ -502,7 +504,8 @@ export async function render(ui) {
         !current && empty(t("La révision examinée ou la décision de référence a changé.",
           "The reviewed revision or controlling decision has changed.")),
         ...assignmentControls(review,
-          current && actor?.id !== subject.owner && actor?.controller !== subject.authorController, rerender)),
+          current && (!live || review.assessment?.recommendation === "abstain") &&
+          actor?.id !== subject.owner && actor?.controller !== subject.authorController, rerender)),
       evidence.sectionNode
     ];
     if (current && live && ours && review.status === "claimed" && can("D04")) {
@@ -548,7 +551,7 @@ export async function render(ui) {
       button(t("Consulter l’état du travail", "Check job status"), async () => {
         let job;
         try {
-          job = await api("O15", {id});
+          ({job} = await api("O15", {id}));
         } catch (error) {
           if (error.status !== 503) throw error;
           receipt.replaceChildren(empty(t("Le suivi détaillé du travail est indisponible.",
@@ -556,6 +559,7 @@ export async function render(ui) {
           return;
         }
         receipt.replaceChildren(facts([[t("État", "Status"), word(job.status)],
+          [t("Arrêt demandé", "Stop requested"), job.stopRequested && date(job.stopRequested.at)],
           [t("Tentatives", "Attempts"), typeof job.attempts === "number" ? job.attempts : job.attempts?.length],
           [t("Résultat", "Result"), job.result?.reviewId ? reviewLink(job.result.reviewId) : null]]),
           job.result?.items && batchResults(job.result.items));
@@ -894,9 +898,8 @@ export async function render(ui) {
           facts(Object.entries(receipt.disagreementsByActorKind).map(([key, count]) => [word(key), count]))),
         el("h3", {}, t("Décisions sélectionnées", "Selected decisions")),
         list(sample.selection, item => [
-          decisionLink(item.id), " · " + word(item.stratum), el("p", {}, item.reason),
-          can("D11") && can("D09") && el("p", {}, link(decisionUrl(item.id) + "?sample=" + encodeURIComponent(sample.id),
-            t("Réexaminer pour cet échantillon", "Reassess for this sample")))
+          can("D09") ? link(decisionUrl(item.id) + "?sample=" + encodeURIComponent(sample.id), item.id) : item.id,
+          " · " + word(item.stratum), el("p", {}, item.reason)
         ], t("Aucune décision sélectionnée.", "No decisions selected.")),
         el("h3", {}, t("Revues en attente", "Pending reviews")),
         list(receipt.unresolved, decisionLink, t("Aucune revue en attente.", "No pending reviews."))));

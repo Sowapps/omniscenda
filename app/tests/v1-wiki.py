@@ -10,6 +10,7 @@ APP = Path(__file__).resolve().parents[1]
 RENDER = """
 require $argv[1];
 require dirname($argv[1]) . '/PagePaths.php';
+require dirname($argv[1]) . '/ReadingHtml.php';
 $args = json_decode(stream_get_contents(STDIN), true, 512, JSON_THROW_ON_ERROR);
 echo App\\PrivateV1\\WikiHtml::render(...$args);
 """
@@ -59,6 +60,42 @@ def urls_for(lang):
         "help": f"/{lang}/help/reading",
         "external": "//example.invalid/wiki/article",
     }
+
+
+def detail_checks():
+    urls = {"child": "/fr/wiki/echo-mixage?lang=fr-ca"}
+    history = {
+        "id": "child", "title": "Echo", "current": 8, "to": 8, "from": None,
+        "revisions": [8], "dates": {}, "impact": [], "impactIncomplete": False, "related": [],
+        "article": {
+            "lang": "en", "lead": "An English lead",
+            "languages": {"title": {"lang": "fr-ca"}, "lead": {"lang": "en"}},
+            "sections": [{"heading": "Notes", "headingLang": "fr", "text": "An English passage", "textLang": "en"}],
+        },
+    }
+    markup = Markup(render(None, urls, "fr", kind="history", detail=history, contentLanguage="fr-ca"))
+    assert markup.tags("h1", lang="fr-ca") and markup.tags("h3", lang="fr")
+    assert len(markup.tags("p", lang="en")) == 2
+    assert urls["child"] in markup.links()
+
+    reference = {
+        "id": "child", "title": "Echo", "locator": "Section 1", "facts": ["Documented fact"],
+        "titleLanguage": {"lang": "fr-ca"}, "factsLanguage": {"lang": "en", "fallback": True},
+    }
+    source = {
+        "title": "Synthetic source", "url": "https://example.invalid/synthetic", "attribution": "Synthetic credit",
+        "edition": None, "uses": ["read", "reference", "unrecognized-use"],
+        "references": [dict(reference, id="hidden", title="Hidden article"), reference],
+    }
+    rendered = render(None, urls, "fr", kind="sources", detail=source, contentLanguage="fr-ca")
+    assert Markup(rendered).tags("h3", lang="fr-ca")
+    assert Markup(rendered).tags("p", lang="en")
+    assert "Usages autorisés" in rendered and "<li>Lire</li><li>Référencer</li>" in rendered
+    assert "Langue d’origine · en" in rendered
+    for excluded in ("Citer un extrait", "Exporter", "unrecognized-use", "Hidden article"):
+        assert excluded not in rendered
+    withheld = render(None, urls, "fr", kind="sources", detail=dict(source, uses=[]), contentLanguage="fr-ca")
+    assert "Usages autorisés" not in withheld
 
 
 EXAMPLES = [
@@ -215,12 +252,22 @@ def main():
         for route in [path, path + "/technical", f"/{lang}/history/omniscenda"]:
             assert route + "?lang=" + locale in regional.links()
         assert 'class="project-links"' not in render(None, urls, lang, home=[], contentLanguage=locale)
+        technical = render(article(lang), urls_for(lang), lang, technical=True, contentLanguage=locale)
+        breadcrumb = technical.split('<nav class="page-location"', 1)[1].split('</nav>', 1)[0]
+        assert f'href="/{lang}/wiki/?lang={locale}"' in breadcrumb
 
     assert 'class="atlas-examples"' not in render(None, {}, "en", home=EXAMPLES)
     assert not Markup(render(None, {}, "fr", error="Page indisponible.")).tags("main", **{"class": "frame atlas"})
     assert 'hreflang=' not in render(article("en"), urls_for("en"), "en")
     assert 'hreflang=' not in render(article("en"), urls_for("en"), "en", alternate="/fr/wiki/")
     assert "No results found." in render(None, {}, "en", "missing")
+    invalid_query = '  monument > 300 "ft"  '
+    invalid = Markup(render(None, {}, "en", invalid_query, error="Invalid height constraint.",
+                            queryError=True, contentLanguage="en-ca"))
+    assert invalid.tags("input", name="q", value=invalid_query, **{"aria-invalid": "true"})
+    assert invalid.tags("input", name="lang", value="en-ca")
+    assert invalid.tags("h1", id="query-error")
+    detail_checks()
     print("Wiki rendering checks passed in French and English.")
 
 

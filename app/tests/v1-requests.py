@@ -9,10 +9,13 @@ import sys
 import tempfile
 from threading import Barrier
 import unittest
+from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "bin"))
+import v1_requests as requests
 from v1_requests import access
 from requests_store import Conflict, InvalidInput, NotFound, RequestStore
+from v1_core import Context, Problem, connect
 
 
 def dimensions(identity="subject:1", **changes):
@@ -50,6 +53,58 @@ class RequestStoreTests(unittest.TestCase):
         self.addCleanup(temporary.cleanup)
         self.home = Path(temporary.name)
         self.store = RequestStore(self.home)
+
+    def call(self, operation, data, *, pages=(), token="test-command", replay=False):
+        actor = {"id": "reader", "actions": ["R02", "A23"]}
+        with closing(connect(self.home.resolve())) as db, db, patch.object(
+            requests, "catalogue", return_value={"articles": pages}
+        ):
+            db.execute("BEGIN IMMEDIATE")
+            ctx = Context(db, self.home.resolve(), actor, operation)
+            ctx.public = False
+            ctx.token = token
+            return requests.replay(ctx, data) if replay else requests.handle(ctx, data)
+
+    def test_unknown_review_action_keeps_all_parts_and_bindings(self):
+        pages = [{"id": "emile", "revision": 1, "slug": "emile", "title": "Emile",
+                  "type": "person", "lang": "en"}]
+        row = self.call("A19", {"text": "Emile? Emile: birth date; birthplace", "locale": "en"}, pages=pages)
+        previous = last_assessment(row)
+        answered, first, second = previous["parts"]
+        data = {"id": row["id"], "revision": row["revision"], "previousAssessmentId": previous["id"],
+                "assessment": assessment({"id": first["id"], "disposition": "rejected"})}
+        with self.assertRaisesRegex(InvalidInput, "assessment action"):
+            self.call("A23", dict(data, action="revie"), pages=pages)
+        self.assertEqual(self.call("A21", {"id": row["id"]}, pages=pages)["history"], row["history"])
+        self.assertTrue(self.store.show_target(first["targetId"])["active"])
+        reviewed = self.call("A23", dict(data, action="review"), pages=pages)
+        self.assertEqual(last_assessment(reviewed)["parts"], [
+            answered, {"id": first["id"], "disposition": "rejected", "reviewed": True, "query": first["query"]},
+            second,
+        ])
+        self.assertFalse(self.store.show_target(first["targetId"])["active"])
+        self.assertTrue(self.store.show_target(second["targetId"])["active"])
+        replayed = self.call("A23", {"id": row["id"]}, pages=pages, replay=True)
+        self.assertEqual(replayed, reviewed)
+
+    def test_clarifying_one_namesake_preserves_other_questions(self):
+        pages = [{"id": key, "revision": 1, "slug": key, "title": title, "type": "person", "lang": "en"}
+                 for key, title in (("emile-1", "Emile"), ("emile-2", "Emile"), ("lea", "Lea"))]
+        row = self.call("A19", {"text": "Emile? Lea? Emile: birth date", "locale": "en"}, pages=pages)
+        self.assertEqual([choice["question"] for choice in row["choices"]], [1, 1, 3, 3])
+        payload = dict(row["payload"], context={"subjectChoices": {"1": "lea"}})
+        data = {"id": row["id"], "revision": row["revision"], "reason": "Subject selected",
+                "action": "clarify", "payload": payload}
+        with self.assertRaisesRegex(Problem, "current subject choice"):
+            self.call("A22", data, pages=pages)
+        revised = self.call("A22", dict(data, payload=dict(
+            payload, context={"subjectChoices": {"1": "emile-1"}}
+        )), pages=pages)
+        self.assertEqual(revised["revision"], row["revision"] + 1)
+        self.assertEqual([part["answer"]["subjectId"] for part in last_assessment(revised)["parts"]
+                          if "answer" in part], ["emile-1", "lea"])
+        self.assertEqual([choice["question"] for choice in revised["choices"]], [3, 3])
+        self.assertEqual(self.call("A22", {"id": row["id"]}, pages=pages, replay=True), revised)
 
     def test_partial_coverage_sharing_withdrawal_and_archive(self):
         alice = {"text": "Private translation Alice", "locale": "en", "context": {"hint": "secret A"}}

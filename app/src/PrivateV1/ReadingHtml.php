@@ -16,14 +16,33 @@ final class ReadingHtml
         return '<a href="' . self::escape($url) . '">' . self::escape($text) . '</a>';
     }
 
+    private static function language(?string $lang): string
+    {
+        return $lang ? ' lang="' . self::escape($lang) . '"' : '';
+    }
+
+    private static function note(?string $lang, string $requested): string
+    {
+        if (!$lang || strcasecmp($lang, $requested) === 0) {
+            return '';
+        }
+        $fr = str_starts_with($requested, 'fr');
+        $label = $fr ? 'Langue du texte' : 'Text language';
+        $names = $fr ? ['en'=>'anglais', 'fr'=>'français'] : ['en'=>'English', 'fr'=>'French'];
+        return '<p class="language-note">' . $label . ' · ' . self::escape($names[$lang] ?? $lang) . '</p>';
+    }
+
     public static function render(string $kind, array $data, array $urls, string $language): string
     {
         $fr = str_starts_with($language, 'fr');
+        $titleLang = $kind === 'history' && $data['to'] === $data['current']
+            ? ($data['article']['languages']['title']['lang'] ?? null) : null;
         $heading = $kind === 'history' ? ($fr ? 'Historique' : 'History')
             : ($fr ? 'Édition et citations' : 'Edition and citations');
         return '<article><header class="article-header"><span class="context">' . $heading
-            . '</span><h1>' . self::escape($data['title']) . '</h1></header>'
-            . ($kind === 'history' ? self::history($data, $urls, $fr, $language) : self::source($data, $urls, $fr)) . '</article>';
+            . '</span><h1' . self::language($titleLang) . '>' . self::escape($data['title']) . '</h1>'
+            . self::note($titleLang, $language) . '</header>'
+            . ($kind === 'history' ? self::history($data, $urls, $fr, $language) : self::source($data, $urls, $fr, $language)) . '</article>';
     }
 
     private static function history(array $data, array $urls, bool $fr, string $language): string
@@ -78,11 +97,17 @@ final class ReadingHtml
             }
         }
         $row = $data['article'];
+        $leadLang = $row['languages']['lead']['lang'] ?? $row['lang'] ?? null;
         $html .= '<h2>' . ($fr ? 'Aperçu de la version ' : 'Preview of version ') . $data['to'] . '</h2>'
-            . '<p>' . self::escape($row['lead']) . '</p>';
+            . '<p' . self::language($leadLang) . '>' . self::escape($row['lead']) . '</p>'
+            . self::note($leadLang, $language);
         foreach ($row['sections'] as $part) {
-            $html .= '<h3>' . self::escape($part['heading']) . '</h3><p>'
-                . self::escape(preg_replace('/\[([^\]]+)\]\([^)]+\)/u', '$1', $part['text'])) . '</p>';
+            $heading = $part['headingLang'] ?? $row['lang'] ?? null;
+            $text = $part['textLang'] ?? $row['lang'] ?? null;
+            $html .= '<h3' . self::language($heading) . '>' . self::escape($part['heading']) . '</h3>'
+                . self::note($heading, $language) . '<p' . self::language($text) . '>'
+                . self::escape(preg_replace('/\[([^\]]+)\]\([^)]+\)/u', '$1', $part['text'])) . '</p>'
+                . ($text === $heading ? '' : self::note($text, $language));
         }
         if ($data['impact'] || $data['impactIncomplete']) {
             $html .= '<h2>' . ($fr ? 'Pages composées concernées' : 'Affected composed pages') . '</h2>';
@@ -115,7 +140,7 @@ final class ReadingHtml
         return $html;
     }
 
-    private static function source(array $data, array $urls, bool $fr): string
+    private static function source(array $data, array $urls, bool $fr, string $language): string
     {
         $html = '<p>' . self::escape($data['attribution']) . '</p>';
         if (preg_match('~^https?://~i', $data['url']) && filter_var($data['url'], FILTER_VALIDATE_URL)) {
@@ -131,16 +156,28 @@ final class ReadingHtml
             if (!isset($urls[$ref['id']])) {
                 continue;
             }
-            $html .= '<section class="endmatter"><h3>' . self::link($urls[$ref['id']], $ref['title']) . '</h3>'
+            $titleLang = $ref['titleLanguage']['lang'] ?? null;
+            $html .= '<section class="endmatter"><h3' . self::language($titleLang) . '>'
+                . self::link($urls[$ref['id']], $ref['title']) . '</h3>' . self::note($titleLang, $language)
                 . '<p class="context">' . self::escape($ref['locator']) . '</p>';
             if ($ref['facts'] && $ref['factsLanguage']['fallback']) {
                 $html .= '<small>' . ($fr ? 'Langue d’origine' : 'Original language') . ' · '
                     . self::escape($ref['factsLanguage']['lang']) . '</small>';
             }
             foreach ($ref['facts'] as $text) {
-                $html .= '<p>' . self::escape($text) . '</p>';
+                $html .= '<p' . self::language($ref['factsLanguage']['lang'] ?? null) . '>'
+                    . self::escape($text) . '</p>';
             }
             $html .= '</section>';
+        }
+        $labels = $fr
+            ? ['read'=>'Lire', 'reference'=>'Référencer', 'quote'=>'Citer un extrait', 'export'=>'Exporter']
+            : ['read'=>'Read', 'reference'=>'Reference', 'quote'=>'Quote an excerpt', 'export'=>'Export'];
+        $allowed = array_intersect_key($labels, array_fill_keys($data['uses'] ?? [], true));
+        if ($allowed !== []) {
+            $heading = $fr ? 'Usages autorisés' : 'Permitted uses';
+            $html .= '<section class="endmatter"><h2>' . $heading . '</h2><ul><li>'
+                . implode('</li><li>', $allowed) . '</li></ul></section>';
         }
         return $html;
     }

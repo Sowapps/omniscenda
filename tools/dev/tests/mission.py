@@ -62,9 +62,11 @@ def launch(argv, **kwargs):
     return subprocess.CompletedProcess(argv, 0)
 
 
-def supervise(cmd, work, issue, seconds, checkpoint, env):
+def supervise(cmd, work, issue, seconds, checkpoint, env, *, worker_lock):
+    assert worker_lock == capacity.STATE / '1.worker'
     assert issue == 1 and seconds == 900 and checkpoint()
     assert "GITHUB_TOKEN" not in env
+    assert env["GIT_CEILING_DIRECTORIES"] == str(work.parent)
     return launch(cmd, cwd=work).returncode
 
 

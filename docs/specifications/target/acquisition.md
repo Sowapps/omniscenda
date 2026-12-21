@@ -2,25 +2,18 @@
 
 ## From need to coverage
 
-The intake rule is to accept a question without a draft. Preserve the submitted wording and separately maintain normalized interpretations. Match an existing answer before allocating work. A partial answer leaves an explicit gap. An ambiguous request should yield candidate interpretations or a clarification request. Never silently collapse namesakes.
+Store normalized interpretations separately from the original wording and revision history. Reconcile repeated or partially satisfied requests as coverage evolves. Keep unresolved parts independent across clarification, namesakes and changes of evidence.
 
-For every new article, collect typed link candidates. Ask for people, organizations, places, dates, events, works, parts and concepts indicated by its type. For each applicable question return a resolved ID, ambiguous candidates, a missing target, no evidence or not applicable. Record the source, role, time and explanation. A hierarchy, a part, a location and a professional relationship require different predicates. Restrict fan-out by depth, revisit history, marginal benefit and budget.
+Extend the [optional questionnaire](../current/acquisition.md) to cover every new article. Collect applicable candidates for people, organizations, places, dates, events, works, parts and concepts. Record structured roles and temporal scope alongside evidence and explanation. Keep classification, containment, location and professional relationships distinct. Bound follow-up by depth, revisit history, marginal benefit and budget.
 
 ## Prioritize shared targets
 
-Compare durable human benefit, usefulness to underserved audiences, urgency of dependencies, coverage, evidential feasibility and acquisition cost. Keep value separate from confidence. Record why a fact is worth seeking now, worth accepting if supplied or best deferred. Avoid live news tracking. A rare result can be valuable without broad demand. Reader traffic alone cannot measure benefit.
+Extend prioritization to underserved audiences, dependency urgency, evidential feasibility and acquisition cost. Keep value separate from confidence. Compare long-term usefulness, uncertainty and coverage gaps before spending resources. Distinguish facts worth seeking now, accepting if offered or deferring until a recorded condition. Avoid live news tracking. A rare result can be valuable without broad demand. Reader traffic alone cannot measure benefit.
 
-A programme can reserve capacity for broad reference topics, specialist audiences and machine readers. Computing may connect operating systems, hardware, programming languages, people and institutions. Compare breadth to depth on explicit coverage gaps. Preserve reasons, evidence, uncertainty, policy revision and the next reassessment condition.
+Allow reservations for broad reference topics, specialist audiences and machine readers. For example, a computing programme can connect systems, hardware, languages, people and institutions. Make breadth versus depth decisions auditable through evidence, policy revision and the next reassessment condition.
 
 ## Volume and archival
 
-Design for large imports without claiming demonstrated capacity. Provide resumable partitions, source-scoped idempotency keys, cursor-based reads, per-record rejection reasons and a bounded retry queue. Preserve separate private receipts for requests sharing one target. Archive closed receipts independently of live subject revisions. Keep an authorized lookup and a minimal durable link to the answer or refusal.
+Add independent resumable partitions, source-scoped idempotency across batches and a bounded queue for rejected records with individual reasons. Verify authorized archival lookup and durable links to answers or refusals after subject changes and large imports. Recheck target revisions at every handoff and demonstrate recovery after crashes during import, qualification, queueing and report acceptance without allocating capacity twice. Establish limits before raising load.
 
-Require intake and programme grants for changes. Reject stale target revisions and reservation conflicts without consuming capacity twice. Demonstrate crash recovery across import, qualification, queueing and report acceptance before raising load.
-
-## Review findings to resolve
-
-Check multi-part requests for lost parts on a malformed review and for
-cross-subject changes when resolving a namesake. Check partial relation
-coverage against the authorized projection without disclosing hidden subjects.
-Reject unknown scoring dimensions and flag stale questionnaire dependencies.
+Define how to represent incomplete relationship sets from explicit coverage evidence. The response must never reveal whether a hidden subject exists.

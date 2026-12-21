@@ -59,3 +59,7 @@ language while viewing a technical record with a query and a section fragment.
 Open Preferences with the keyboard on a narrow phone viewport and on a wide
 screen. Reload after selecting Light. Follow the requests link in the member menu and
 verify the destination independently of the wiki.
+
+## Height and languages
+
+Try `monument > 300 m`. This filter supports metres and kilometres and distinguishes current and original height. An invalid constraint stays in the search box for correction. Older revisions can lack language information. History and source details indicate the available text languages. Check the permitted uses on the source edition before reusing a citation.

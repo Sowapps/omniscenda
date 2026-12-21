@@ -94,3 +94,7 @@ Run the standalone suite from an integrated checkout with
 a temporary subdirectory of the working directory. Set `V1_DECISIONS_TEST_ROOT`
 to select a different authorized directory. The test substitutes the drafts
 eligibility hook and exercises the real shared revision store.
+
+## Following reassessment
+
+Open the job status to see its state, attempts and any requested stop. After abstention, another eligible reviewer can claim the queued case. Existing completed jobs remain historical. Use an authorized D11 for a fresh comparison if needed. A stop request prevents a new claim or assessment. For a running job, wait for confirmation before considering it stopped. A frozen sample keeps its original decisions. Follow the decision link to check which actions are available.

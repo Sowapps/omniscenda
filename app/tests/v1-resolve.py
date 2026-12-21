@@ -153,6 +153,35 @@ class ResolveTest(unittest.TestCase):
         self.assertEqual(result["gaps"][0]["query"], "member_of")
         self.assertNotIn("private-1", json.dumps(result))
 
+    def test_partial_relation_coverage_matches_the_visible_projection(self):
+        payload = {"text": "Émile Beaumont: created; member_of"}
+        visible = deepcopy(self.pages)
+        visible[0]["technical"]["relations"] = self.person["relations"][:1]
+        mixed = deepcopy(self.pages)
+        mixed[0]["technical"]["relations"].append(
+            {"kind": "member_of", "target": "private-group", "label": "Hidden group"}
+        )
+        result = resolve(payload, mixed)
+        self.assertEqual(result, resolve(payload, visible))
+        self.assertEqual(result["status"], "partial")
+        self.assertEqual([answer["value"]["subjectId"] for answer in result["answers"]], ["work-1"])
+        self.assertEqual([(gap["kind"], gap["query"]) for gap in result["gaps"]], [("relation", "member_of")])
+
+    def test_subject_choice_is_stable_when_an_earlier_question_splits(self):
+        other = article("person-2", "Émile Beaumont", kind="musician")
+        pages = [page(other), *self.pages]
+        payload = {"text": "Émile Beaumont: birth date and birthplace? Émile Beaumont?"}
+        initial = resolve(payload, pages)
+        self.assertEqual([(item["part"], item["question"]) for item in initial["choices"]],
+                         [(1, 1), (1, 1), (2, 2), (2, 2)])
+        payload["context"] = {"subjectChoices": {"1": "person-1", "2": "person-2"}}
+        resolved = resolve(payload, pages)
+        self.assertEqual([(item["part"], item["subjectId"]) for item in resolved["answers"]],
+                         [(1, "person-1"), (3, "person-2")])
+        unavailable = resolve(payload, self.pages)
+        self.assertEqual([item["subjectId"] for item in unavailable["answers"]], ["person-1"])
+        self.assertEqual([item["subjectId"] for item in unavailable["choices"]], ["person-1"])
+
     def test_missing_citation_does_not_answer(self):
         self.date["refs"].append("missing-id")
         result = resolve({"text": "When was Emile Beaumont born?"}, self.pages)

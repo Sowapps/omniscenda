@@ -15,15 +15,17 @@ This directory contains outstanding design work. Its examples are candidate cont
 - Qualify each live provider and client revision separately on its intended host. Verify account, network, isolation, unknown quota, interruption and return to idle. Synthetic responses do not establish live quality.
 - Before a change to an external contract, specify its migration, old-client behavior, rollback boundary and authorized audience. Record unresolved product decisions separately from engineering choices.
 
-## Interface consistency
+## Keeping this specification current
 
-The [21 December decision](../../decisions/README.md) calls for focused corrections
-to existing screens. Inspect the wiki, member and administrative journeys for
-missing states, poor hierarchy, clipping and illegible content. Preserve the
-established visual language, routes and access boundaries. Check desktop and
-narrow layouts, keyboard operation and both languages. Check both reader themes.
-The baseline shows a detached checkbox label and a three-line signed-in
-header at 320 px. Localize request timestamps and gap reasons. Keep session
-forms readable on wide screens, distinguish empty activity data from zero,
-and align dashboard labels with their values. Retire corrected cases with
-their regression checks and current documentation.
+Record a new or changed product request here first, before planning or assigning
+implementation. Link the decision and state the acceptance conditions. When
+implementing or changing behavior, update the affected target section first.
+Retain incomplete parts and retire only verified portions with their contract,
+tests and user instructions in the same change. Record the delivered behavior
+in the [current specification](../current/README.md). A delivery may span several
+commits. A single supported example does not close a general requirement.
+Record any unchanged contract and reason in the review.
+
+The [interface review](../../decisions/README.md) covers existing screens. Keep
+the [visual checks](../../design/README.md) for subsequent changes. Track any
+remaining screen-specific defect explicitly in the affected chapter.

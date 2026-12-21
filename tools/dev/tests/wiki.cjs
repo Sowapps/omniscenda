@@ -152,6 +152,26 @@ async function main() {
         assert.equal(new URL(page.url()).pathname, '/requests/');
         await checkWidth();
         console.log('PASS bilingual wiki home, keyboard menus and persistent themes at 320, 390 and 1440px');
+
+        for (const locale of ['fr-ca', 'en-gb']) {
+            const lang = locale.slice(0, 2);
+            const query = 'monument > 300 invalid';
+            const invalid = origin + '/' + lang + '/wiki/?' + new URLSearchParams({lang:locale, q:query});
+            assert.equal((await page.goto(invalid)).status(), 400);
+            const input = page.locator('form.search input[name=q]');
+            assert.equal(await input.inputValue(), query);
+            assert.equal(await input.getAttribute('aria-describedby'), 'query-error');
+            await page.locator('#query-error').waitFor();
+            await checkWidth();
+            await input.fill('Omniscenda');
+            await input.press('Enter');
+            await page.waitForURL(url => url.searchParams.get('q') === 'Omniscenda');
+            assert.equal(new URL(page.url()).searchParams.get('lang'), locale);
+            await page.goto(origin + '/requests/?lang=' + lang);
+            await page.locator('.sign-in input[type=password]').waitFor();
+            await checkWidth();
+        }
+        console.log('PASS invalid height recovery and regional language retention');
     } finally {
         await browser.close();
     }
