@@ -22,7 +22,7 @@ Retain structured fields and exact evidence scope across an import, result and d
 
 ## Measured acquisition revision
 
-Protect the discovery conversion from a later subject replacement. Link only the originating receipt revision, preserve the original trace and test A22 followed by A23 and A30.
+For later clarifications, establish equivalence to the original discovery before allowing attribution beyond the first request revision. A changed subject must stay separate.
 
 Under the [measured acquisition decision](../../decisions/README.md), verify the chain on eight accepted items and document incomplete attribution separately. Check the eight measurements previously excluded from strict comparisons and preserve unresolved qualifications.
 

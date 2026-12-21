@@ -39,7 +39,7 @@ class OriginsTests(unittest.TestCase):
         self.validator = self.validator_id = "validator"
         self.grant(self.curator, ["A01", "A03", "A08", "A09", "A11", "A13", "A15",
                                   "A10", "A30", "A31", "P03", "P05", "P06", "P07", "P08", "P10", "D09"])
-        self.grant(self.curator, ["A19", "A21", "A23", "L01", "L02", "L03"])
+        self.grant(self.curator, ["A19", "A21", "A22", "A23", "L01", "L02", "L03"])
         self.grant(self.worker, ["A08", "A27", "A10", "A18"], kind="service", controller=self.curator)
         self.grant(self.reviewer, ["D01", "D02", "D04", "P14"])
         self.grant(self.validator, ["D06", "D07", "D13"])
@@ -249,6 +249,18 @@ class OriginsTests(unittest.TestCase):
         self.assertEqual([row["channel"] for row in self.trace(approved)["origins"]], ["contribution"])
         self.refused(409, self.curator, "A31", token="manual-binding",
                      reason="Current evidence or use rights unavailable", **first)
+
+    def test_replacing_a_discovered_subject_keeps_only_the_request_origin(self):
+        old = self.discovery_request()
+        first = self.call(self.curator, "P03", title="Fictional Lantern", statement="A lamp.", locale="en")
+        self.link_request(old, first)
+        revised = self.call(self.curator, "A22", id=old["id"], revision=old["revision"], action="revise",
+                            reason="Replace the subject", payload={"text": "Other Bridge: length", "locale": "en"})
+        second = self.call(self.curator, "P03", title="Other Bridge", statement="A bridge.", locale="en")
+        self.link_request(revised, second)
+        self.assertIn("discovery", [entry["channel"] for entry in self.trace(first)["origins"]])
+        self.assertCountEqual([entry["channel"] for entry in self.trace(second)["origins"]],
+                              ["contribution", "request"])
 
     def test_native_and_historical_bindings(self):
         imported = self.import_result()

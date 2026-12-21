@@ -151,7 +151,7 @@ No command below changes an approval.
 
 For a contribution, resume P03 with the original request identifier and
 input. For a discovery, convert the finding with L03 and keep its request
-identifier. For either kind of request, inspect A21, link the current part
+identifier. Only revision one carries the discovery origin. A revised request can be linked separately. For either kind of request, inspect A21, link the current part
 and proposal with A23, then check A21 with review scope. When a subject is
 provisional, match its title before linking. Reassess coverage after
 publication. For a manual programme resume A09 and A11. For an import

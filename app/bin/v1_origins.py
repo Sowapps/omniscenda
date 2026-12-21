@@ -133,7 +133,8 @@ def request_origins(ctx, draft):
             origin.update(channel="request", requestId=request["id"], appliedDecisions=applied_decisions(ctx, link))
             yield origin
             discovery = discoveries.get(request["id"])
-            if discovery:
+            # L03 creates revision one. A22 can replace the whole need under the same ID.
+            if discovery and link["requestRevision"] == 1:
                 yield dict(origin, **discovery, channel="discovery")
 
 

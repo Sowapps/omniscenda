@@ -70,7 +70,7 @@ class Contracts(unittest.TestCase):
                 for key in ("access", "command", "route"):
                     self.assertEqual(row[key], catalogue[operation][key])
                 if row["route"] is None:
-                    authenticated = {"C05","W06","W07","W08","W09","W10"}
+                    authenticated = {"A30","A31","C05","W06","W07","W08","W09","W10"}
                     self.assertEqual(row["access"], "actor" if operation in authenticated else "local")
                     continue
                 method, path = row["route"].split()
