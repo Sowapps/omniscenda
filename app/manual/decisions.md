@@ -39,7 +39,7 @@ response. Supply identifiers and JSON values as shown.
 The outcomes are `approve`, `decline`, `request-changes`, `hold` and
 `exclude`. Only humans can permanently exclude a subject. The corresponding
 subject states are `approved`, `declined`, `changes`, `hold` and `excluded`.
-For dedicated reviewers the D04 grant and current controller are checked again at preview, recording and application. Resolve a suspension or obtain a fresh eligible review before retrying.
+For agent reviewers, including those registered without an editorial role, the D04 grant and current controller are checked again at preview, recording and application. Resolve a suspension or obtain a fresh eligible review before retrying.
 
 The transport supplies trusted actor IDs, controller IDs, actor kind, founder
 status and actions. Dedicated agents also carry their registered editorial
@@ -104,7 +104,7 @@ resolve known IDs within the domain for `evidence`, `edition`, `assertion`,
 the frozen assessment. Assertion IDs are scanned in the selected domain. A
 D11 request still binds a single explicit decision and revision.
 
-D13 records the subject outcome and a wiki receipt. The local adapter checks live authority and resolves the new article inside a savepoint. Look up failures with D14. D15 retries only the selected failed effect. Source restrictions apply on each read. A supplementary citation can disappear without hiding claims whose reviewed support is still valid.
+D13 records the subject outcome and a wiki receipt. When the adapter evaluates a native article, `readerVisibleAtApply` records whether it produced a readable projection at that moment. A completed wiki effect can still be private when display rights are absent. An omitted flag gives no visibility guarantee. Check R01 and R02 for current access. The local adapter checks live authority and resolves the new article inside a savepoint. Look up failures with D14. D15 retries only the selected failed effect. Source restrictions apply on each read. A supplementary citation can disappear without hiding claims whose reviewed support is still valid.
 
 Run the standalone suite from an integrated checkout with
 `python3.12 -B app/tests/v1-decisions.py -v`. It uses a fresh SQLite database in

@@ -20,8 +20,14 @@ An author agent may register a package with A26. Supply the entries, their
 canonical digest, the source and rights evidence. Use the resulting package
 ID and revision with A14. Resume with the saved offset and inspect staged
 items with A15. A repeated page preserves the original item and result IDs.
+For new registrations the same A26 request ID, actor, domain and payload
+recover the package even after a restore without transport receipts.
+A changed payload conflicts. For older packages keep the original ID and
+revision and reconcile an uncertain result before starting over.
 For manual research, register a separate service under the author, grant it
 A27, A10 and A18 and use the exact attempt and host for the lease and report.
+The service cannot report an incidental result. Its lease ends no later than
+the service, its author or the effective acquisition and claim grants.
 Settle the reservation before starting an incompatible import.
 An actor ceiling applies to each reservation. A founder still needs approved
 plans and known capacity and is subject to plan and provider ceilings.

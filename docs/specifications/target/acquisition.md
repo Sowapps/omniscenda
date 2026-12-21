@@ -2,8 +2,6 @@
 
 ## Initial reference corpus
 
-Close the recovery gaps identified during the [21 December initial corpus qualification](../../decisions/README.md). Preserve accepted A26 package identity after a lost response and restricted restoration. Recheck A29 page continuity, cursors, item bindings and targets during reconciliation. Replay a committed page without duplicating work even under a later reservation. Bound A27 and W08 leases to the service and its author. Require an assigned attempt for a dedicated programme service to report A10. Verify the boundaries with synthetic failures and separate domains.
-
 The [current acquisition contract](../current/acquisition.md) covers delegated workers and imports, questionnaire checks, independent verification, review and application. The remaining work concerns attribution across channels, provider telemetry and deployment qualification.
 
 Under the [21 December initial corpus decision](../../decisions/README.md), build real, reusable articles in the ordinary catalogue across the eight subject groups in the [comparison guide](../../../app/manual/wiki.md). Keep demonstration records isolated. Identify the initial programme and preserve each need's origin through assessment, research, decision and correction. Exercise the available intake channels with a primary route and complementary cases selected for their usefulness. Choose the primary route on evidence from a pilot. Equal shares are unnecessary.

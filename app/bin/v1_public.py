@@ -70,6 +70,7 @@ def apply(ctx, notice):
         prior = ctx.get("article", key)
         require(prior["revision"] == pointer.get("revision") or prior["proposal"] == row["id"],
                 "Target revision changed.", 409)
+    visible = None
     if row["status"] == "approved" or prior:
         content = {"proposal": row["id"], "proposalRevision": row["revision"], "decision": row["decisionId"],
                    "status": "visible" if row["status"] == "approved" and row["type"] != "withdrawal" else "hidden"}
@@ -90,7 +91,7 @@ def apply(ctx, notice):
                 require(visible is not None,"The selected change cannot be applied.",409)
             if visible:
                 reserve(ctx,key)
-    return complete_publication(ctx, notice["id"], notice["revision"])
+    return complete_publication(ctx, notice["id"], notice["revision"], reader_visible=visible is not None)
 
 
 def process(ctx, output):

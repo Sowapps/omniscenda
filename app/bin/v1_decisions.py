@@ -504,11 +504,13 @@ def review_for_decision(ctx, actor, kind, row, spec, predecessor, *, applying=Fa
         require(ctx.get("decision", predecessor)["recordedAt"] <= case["openedAt"],
                 "Assessment predates the predecessor.", 409)
     reviewer = assessment["actor"]
-    if reviewer.get("editorialRole") == "reviewer":
+    if reviewer["kind"] == "agent":
         from v1_accounts import authorize as authorize_actor
         from v1_core import Context
         active = authorize_actor(Context(ctx.db, ctx.home, reviewer, "D04", ctx.domain, ctx.now))
-        require(active.get("editorialRole") == "reviewer" and active["controller"] == reviewer["controller"],
+        require(active["kind"] == "agent" and active["controller"] == reviewer["controller"]
+                and active.get("editorialRole") == reviewer.get("editorialRole")
+                and active.get("editorialRole") in (None, "reviewer"),
                 "Review authority changed.", 403)
     require(independent(actor, row) and independent(reviewer, row) and separate(actor, reviewer),
             "Separate author, reviewer and validator controllers are required.", 403)
@@ -856,7 +858,7 @@ def publication_input(ctx, receipt_id):
     return {"receipt": receipt, "decision": decision, "subject": row}
 
 
-def complete_publication(ctx, receipt_id, revision, error=None):
+def complete_publication(ctx, receipt_id, revision, error=None, *, reader_visible=None):
     """Acknowledge an operational wiki result from the trusted local adapter."""
     receipt = ctx.get("notice", receipt_id)
     require(receipt.get("kind") == "decision-effect" and receipt["target"] == "wiki",
@@ -867,6 +869,8 @@ def complete_publication(ctx, receipt_id, revision, error=None):
         publication_input(ctx, receipt_id)
     else:
         error = field({"error": error}, "error", 512)
+    if reader_visible is not None and error is None:
+        receipt = dict(receipt, readerVisibleAtApply=bool(reader_visible))
     return save_update(ctx, "notice", receipt, status="completed" if error is None else "failed",
                        attempts=receipt["attempts"] + 1, error=error)
 

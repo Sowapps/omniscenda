@@ -9,10 +9,11 @@ import sys
 import tempfile
 import time
 import unittest
+from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "bin"))
 from v1_api import run
-from v1_core import Problem, digest
+from v1_core import Context, Problem, connect, digest
 
 
 EDITION = "Synthetic edition 1"
@@ -56,16 +57,18 @@ class ChannelReplay(unittest.TestCase):
             message["path"] = {}
         return run(message)
 
-    def account(self, label, actions, *, kind="human", controller=None):
+    def account(self, label, actions, *, kind="human", controller=None, expires=None):
         key = secrets.token_hex(32)
         fields = {"controller": controller} if controller else {}
         if self.automated and kind != "service":
             kind = "agent"
             fields["editorialRole"] = "author" if label == "curator" else label
+        if expires is not None:
+            fields["expires"] = expires
         actor = self.call(self.founder, "O03", identityRef="channel-replay-" + label, kind=kind,
                           fingerprint=hashlib.sha256(key.encode("ascii")).hexdigest(), **fields)
         self.call(self.founder, "O07", principal=actor["id"], actions=actions,
-                  ceiling=10, expires=int(time.time()) + 600)
+                  ceiling=10, expires=expires if expires is not None else int(time.time()) + 600)
         return key, actor["id"]
 
     def refused(self, status, key, op, *, reason, **data):
@@ -185,18 +188,20 @@ class ChannelReplay(unittest.TestCase):
         case, = [item["review"] for item in inbox["items"] if item["review"]["subjectId"] == result["id"]]
         return result, case, stage
 
-    def manual_programme(self, evidence):
+    def queue_programme(self, evidence, *, author=None, execution="manual", provider=PROVIDER):
+        author = author or self.curator
         now = int(time.time())
         claims = [{"id": "lantern-count", "kind": "attribution", "text": OBSERVATION,
                    "evidence": [evidence]}]
         plan = self.call(
-            self.curator, "A01", topic="Fictional lantern inventory", scope="One synthetic register",
-            sources=[evidence], claims=claims, execution="manual", provider=PROVIDER,
+            author, "A01", topic="Fictional lantern inventory", scope="One synthetic register",
+            sources=[evidence], claims=claims, execution=execution, provider=provider,
             recurrence="once", timeZone="UTC", deadline=now + 600, limits={"budget": 10, "perRun": 5},
         )
         approved = self.approve(plan["review"], claims)
-        self.assertEqual(self.call(self.curator, "A03", id=approved["id"])["plan"], approved)
-        self.call(self.founder, "A25", provider=PROVIDER, domains=["general"], unit="items",
+        self.assertEqual(self.call(author, "A03", id=approved["id"])["plan"], approved)
+        self.call(self.founder, "A25", provider=provider, domains=["general"],
+                  unit="items" if execution == "manual" else "requests",
                   required=["daily"], windows=[{
                       "id": "fixture-day", "class": "daily", "startsAt": now - 60,
                       "endsAt": now + 600, "observedAt": now, "refreshAt": now + 300,
@@ -204,11 +209,15 @@ class ChannelReplay(unittest.TestCase):
                   }])
         run_request = {"planId": approved["id"], "revision": approved["revision"], "windowStart": now,
                        "windowEnd": now + 240, "amount": 5, "expiresAt": now + 180}
-        self.refused(409, self.curator, "A08", **dict(run_request, revision=plan["plan"]["revision"]),
+        self.refused(409, author, "A08", **dict(run_request, revision=plan["plan"]["revision"]),
                      reason="Revision conflict")
-        queued = self.call(self.curator, "A08", token="queue-manual", **run_request)
-        self.assertEqual(self.call(self.curator, "A08", token="queue-manual", **run_request), queued)
-        self.assertEqual(self.call(self.curator, "A08", **run_request), queued)
+        queued = self.call(author, "A08", token="queue-manual", **run_request)
+        self.assertEqual(self.call(author, "A08", token="queue-manual", **run_request), queued)
+        self.assertEqual(self.call(author, "A08", **run_request), queued)
+        return queued, claims, approved
+
+    def manual_programme(self, evidence):
+        queued, claims, approved = self.queue_programme(evidence)
         job, reservation = queued["job"], queued["reservation"]
         self.assertEqual((job["planId"], job["planRevision"]), (approved["id"], approved["revision"]))
         attempt, = job["attempts"]
@@ -296,6 +305,81 @@ class ChannelReplay(unittest.TestCase):
 
 class DelegatedChannelReplay(ChannelReplay):
     automated = True
+
+    def check_runner_expiry(self, author_lifetime, service_lifetime, *, revoke_claim=False):
+        now = int(time.time())
+        clock = self.enterContext(patch("v1_api.time.time", return_value=now))
+        author, author_id = self.account("author", ["A01", "A03", "A08"],
+                                         expires=now + author_lifetime)
+        actions = ["A08", "A10", "W06", "W07", "W08", "W09", "W10"]
+        service, service_id = self.account("bounded-worker", actions, kind="service",
+                                           controller=author_id, expires=now + service_lifetime)
+        claim_grant = self.call(self.founder, "O07", principal=service_id, actions=["A27"],
+                                ceiling=10, expires=now + service_lifetime)
+        evidence, revision = self.evidence()
+        passages = self.home / "passages"
+        passages.mkdir(mode=0o700)
+        content = (self.home / "synthetic-register.txt").read_bytes()
+        passage = passages / hashlib.sha256(content).hexdigest()
+        passage.touch(mode=0o600)
+        passage.write_bytes(content)
+        queued, claims, _ = self.queue_programme(evidence, author=author,
+                                                 execution="synthetic", provider="synthetic")
+        job = queued["job"]
+        attempt, = job["attempts"]
+        claim = dict(id=job["id"], revision=job["revision"], attemptId=attempt["id"], hostId="fixture-host")
+        expiry = now + min(author_lifetime, service_lifetime)
+        if revoke_claim:
+            expiry = now + 30
+            self.call(self.founder, "O08", id=claim_grant["id"], revision=claim_grant["revision"],
+                      effectiveAt=expiry, reason="Scheduled fixture revocation")
+            self.call(self.founder, "O07", principal=service_id, actions=["A27"], ceiling=1,
+                      expires=expiry + 10)
+        before = self.inventory()
+        self.refused(403, service, "A10", origin="Incidental observation", edition=EDITION,
+                     accessBasis=evidence, claims=claims, gaps=[], reason="assigned attempt")
+        self.refused(403, service, "A27", **claim, domain="other", reason="No active grant")
+        self.assertEqual(self.inventory(), before)
+        self.assertGreater(queued["reservation"]["expiresAt"], expiry)
+        mandate = self.call(service, "W06", id=job["id"])
+        ref, = mandate["sources"]
+        self.assertEqual((ref["evidenceId"], ref["revision"]), (evidence, revision))
+        lease = self.call(service, "A27", token="claim-bounded", **claim)
+        self.assertEqual(lease["expiresAt"], expiry)
+        self.assertEqual(lease["job"]["attempts"][0]["leaseExpiresAt"], expiry)
+        self.assertEqual(self.call(service, "A27", token="claim-bounded", **claim), lease)
+        running = lease["job"]
+        if author_lifetime < service_lifetime:
+            # An attempt claimed before the correction can still carry a longer lease.
+            with closing(connect(self.home)) as db, db:
+                db.execute("BEGIN IMMEDIATE")
+                ctx = Context(db, self.home, {"id": service_id}, "fixture", now=now)
+                attempt_with_legacy_expiry = dict(running["attempts"][0], leaseExpiresAt=now + service_lifetime)
+                running = ctx.save("job", job["id"], dict(running, attempts=[attempt_with_legacy_expiry]),
+                                   running["revision"])
+        binding = dict(id=job["id"], revision=running["revision"],
+                       attemptId=attempt["id"], generation=claim["hostId"])
+        clock.return_value = expiry - 1
+        read = self.call(service, "W07", **binding, source=ref, uses=["retrieve", "cite"])
+        source = dict(ref, grantId=read["grantId"])
+        check = dict(binding, phase="report", sources=[source])
+        receipt = self.call(service, "W08", token="bounded-check", **check)
+        self.assertEqual(receipt["validUntil"], expiry)
+        self.refused(409, service, "W08", token="bounded-check", **check, reason="fresh execution check")
+        clock.return_value = expiry
+        status, reason = ((409, "lease unavailable or expired") if revoke_claim else
+                          (401, "Programme author unavailable" if author_lifetime < service_lifetime
+                           else "Actor unavailable"))
+        self.refused(status, service, "W08", **check, reason=reason)
+
+    def test_runner_lease_expires_with_author(self):
+        self.check_runner_expiry(60, 120)
+
+    def test_runner_lease_expires_with_service(self):
+        self.check_runner_expiry(120, 60)
+
+    def test_runner_lease_expires_with_sufficient_claim_grant(self):
+        self.check_runner_expiry(120, 120, revoke_claim=True)
 
     def test_import_streams_and_protected_profiles(self):
         target = dict(identity="sample:1", predicate="built", qualifiers={}, language="en",

@@ -33,6 +33,13 @@ class DecisionsTest(unittest.TestCase):
         self.addCleanup(self.db.close)
         self.now = 1800000000
 
+        def register_legacy(ctx):
+            for actor in (REVIEWER, AGENT):
+                ctx.save("actor", actor["id"], dict(actor, expires=None, suspensions={}), global_scope=True)
+                ctx.save("grant", "grant-" + actor["id"], dict(principal=actor["id"], actions=["D04"],
+                         issuedAt=ctx.now, expires=ctx.now + 86400, ceiling=0))
+        self.transact(self.context("O03", dict(HUMAN, id="reviewer")), register_legacy)
+
 
     def context(self, op, actor=HUMAN, domain="music"):
         return Context(self.db, self.home, actor, op, domain=domain, now=self.now)
@@ -143,6 +150,18 @@ class DecisionsTest(unittest.TestCase):
         effects = self.call("D14", {"id": decision["id"], "target": "wiki"})["items"]
         self.assertEqual(effects[0]["status"], "superseded")
         self.assertEqual(self.call("D13", self.application(successor))["subject"]["status"], "declined")
+
+    def test_revoked_legacy_agent_review_cannot_support_a_decision(self):
+        assessed = self.assess(self.create("legacy-revocation", "plan", False), refs=[])
+        validator = editorial_agent("agent-validator", "validator", ["D06", "D07", "D13"])
+        decision = self.record(assessed, actor=validator)
+
+        def revoke(ctx):
+            grant = ctx.get("grant", "grant-bob")
+            ctx.save("grant", grant["id"], dict(grant, revokedAt=ctx.now), grant["revision"])
+
+        self.transact(self.context("O08"), revoke)
+        self.refused(403, "D13", self.application(decision), validator)
 
     def test_dedicated_agents_submit_decide_and_independently_reassess(self):
         author = editorial_agent("agent-author", "author", ["P03", "P07", "P08", "P10", "D02"])

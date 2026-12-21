@@ -1,6 +1,7 @@
 """Private proposal drafts, measurement receipts and evidence-use controls."""
 from datetime import UTC, date, datetime
 from decimal import Decimal
+import json
 import re
 
 from v1_core import digest, field, identifier, new_id, require
@@ -178,10 +179,11 @@ def evidence_right(row, operation, now):
 
 
 def evidence_support(ctx, author, row):
-    return (row is not None and row.get("custody") == "retained"
-            and bool(row.get("authenticatedByController"))
-            and row["authenticatedByController"] != author
-            and evidence_right(row, "retain", ctx.now) and evidence_right(row, "cite", ctx.now))
+    if (row is None or row.get("custody") != "retained" or not row.get("authenticatedByController")
+            or row["authenticatedByController"] == author):
+        return False
+    row = protected_evidence(ctx, row)
+    return evidence_right(row, "retain", ctx.now) and evidence_right(row, "cite", ctx.now)
 
 
 def eligible(ctx, row):
@@ -467,6 +469,58 @@ def effective_rights(row, now):
     return {operation: evidence_right(row, operation, now) for operation in RIGHTS}
 
 
+def human_right_limits(ctx, row):
+    if "humanRights" in row:
+        return row["humanRights"]
+    if not row.get("authenticated"):
+        return {}
+    # Legacy events identify the uses actually reviewed. Full evidence snapshots
+    # also contain values carried over from other actors and other uses.
+    events = ctx.db.execute("""
+        SELECT json_extract(content, '$.evidenceRevision') AS previous_revision,
+               json_extract(content, '$.operations')
+        FROM records
+        WHERE kind = 'evidence_access' AND domain = ?
+          AND json_extract(content, '$.evidenceId') = ?
+          AND json_extract(content, '$.type') = 'restoration'
+          AND json_extract(content, '$.editorialRole') IS NULL
+          AND json_extract(content, '$.evidenceRevision') < ?
+        ORDER BY previous_revision DESC
+    """, (row["domain"], row["id"], row["revision"]))
+    limits = {}
+    for previous, operations in events:
+        reviewed = set(json.loads(operations)) - limits.keys()
+        if reviewed:
+            snapshot = ctx.get("evidence", row["id"], previous + 1)
+            for operation in reviewed:
+                limits[operation] = {"allowed": snapshot["declaredRights"][operation],
+                                     "validUntil": snapshot["expires"].get(operation)}
+            if len(limits) == len(RIGHTS):
+                break
+    return limits
+
+
+def limit_rights(rights, expires, limits):
+    rights, expires = dict(rights), dict(expires)
+    for operation, ruling in limits.items():
+        if not ruling["allowed"]:
+            rights[operation] = False
+        limit = ruling["validUntil"]
+        end = expires.get(operation)
+        if limit is not None and (end is None or end > limit):
+            expires[operation] = limit
+    return rights, expires
+
+
+def protected_evidence(ctx, row):
+    # Existing rows may already carry a renewal that exceeded a human ruling.
+    if "humanRights" in row or not row.get("authenticated"):
+        return row
+    limits = human_right_limits(ctx, row)
+    rights, expires = limit_rights(row.get("rights", {}), row.get("expires", {}), limits)
+    return dict(row, rights=rights, expires=expires, humanRights=limits)
+
+
 def evidence_locator(data):
     value = field(data, "locator", maximum=1024)
     require(not re.match(r"\s*(?:file:|/|\\|[a-z]:[\\/]|\.\.?[/\\])", value, re.IGNORECASE)
@@ -495,7 +549,7 @@ def register(ctx, data):
                     "custody": custody, "upstream": upstream, "origin": field(data, "origin", maximum=512),
                     "registeredByController": controller(ctx), "authenticated": False,
                     "declaredRights": declared, "rights": dict.fromkeys(RIGHTS, False),
-                    "restrictions": [], "expires": {}, "status": "unverified"})
+                    "humanRights": {}, "restrictions": [], "expires": {}, "status": "unverified"})
     event = access_event(ctx, row, "verification", RIGHTS, reason="Independent verification required.")
     return {"evidenceId": row["id"], "revision": row["revision"], "authenticated": False,
             "verificationId": event["id"], "rights": row["rights"]}
@@ -562,6 +616,10 @@ def current_evidence(ctx, data):
 def changed_rights(ctx, row, content):
     events = [ctx.get("evidence_access", key) for key in content["restrictions"]]
     restricted = {operation for event in events for operation in event["operations"]}
+    if "humanRights" not in content:
+        content["humanRights"] = human_right_limits(ctx, row)
+    content["declaredRights"], content["expires"] = limit_rights(
+        content["declaredRights"], content["expires"], content["humanRights"])
     content["rights"] = {operation: content["authenticated"] and operation not in restricted
                         and content["declaredRights"][operation] for operation in RIGHTS}
     return ctx.save("evidence", row["id"], content, row["revision"])
@@ -634,11 +692,16 @@ def restore(ctx, data):
     verification = field(data, "verification")
     until = data.get("validUntil")
     require(until is None or type(until) is int and ctx.now < until < 2**63, "Invalid rights expiry.")
+    limits = human_right_limits(ctx, row)
+    if ctx.actor.get("kind") == "human":
+        limits = dict(limits, **{operation: {"allowed": allowed, "validUntil": until}
+                                for operation, allowed in renewed.items()})
     refreshed = access_event(ctx, row, "restoration", renewed, restrictionId=event["id"],
                              reason=reason, verification=verification, validUntil=until)
     updated = changed_rights(ctx, row, dict(payload(row), authenticated=True, status="verified",
                                           authenticatedByController=operator if initial
                                           else row["authenticatedByController"],
+                                          humanRights=limits,
                                           declaredRights=dict(row["declaredRights"], **renewed),
                                           expires=dict(row["expires"], **dict.fromkeys(renewed, until)),
                                           restrictions=[key for key in active if key != event["id"]]))

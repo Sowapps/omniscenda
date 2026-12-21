@@ -161,7 +161,7 @@ class EditorialAutonomy(unittest.TestCase):
                          {key: value for key, value in findings[0].items() if key != "claimId"})
         return assessed
 
-    def apply(self, submitted, assessed):
+    def apply(self, submitted, assessed, *, visible=True):
         request = {
             "kind": "proposal", "subjectId": submitted["proposalId"], "revision": submitted["revision"],
             "reviewId": assessed["id"], "reviewRevision": assessed["revision"], "outcome": "approve",
@@ -193,7 +193,19 @@ class EditorialAutonomy(unittest.TestCase):
         self.assertEqual(applied["subject"]["owner"], self.agents["author"])
         self.assertEqual({row["target"]: row["status"] for row in applied["effects"]},
                          {"subject": "completed", "wiki": "completed"}, applied["effects"])
+        wiki, = [e for e in applied["effects"] if e["target"] == "wiki"]
+        self.assertIs(wiki["readerVisibleAtApply"], visible)
         self.assertEqual(self.act("validator", "D13", **effect), applied)
+
+    def test_approval_without_display_permission_stays_private(self):
+        from unittest.mock import patch
+        with patch.dict(RIGHTS, display=False):
+            evidence = self.verify_evidence()
+        draft = self.act("author", "P03", title=TITLE, statement=STATEMENT, locale="en",
+                         claims=[CLAIM], sources=[evidence["evidenceId"]])
+        submitted = self.submit(self.act("author", "P07", id=draft["id"], revision=draft["revision"]))
+        self.apply(submitted, self.assess(submitted, evidence), visible=False)
+        self.assertEqual(self.read("R01", q="Zelvar")["hits"], [])
 
     def test_editorial_autonomy(self):
         evidence = self.verify_evidence()

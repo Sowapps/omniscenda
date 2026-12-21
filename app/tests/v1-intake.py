@@ -6,6 +6,7 @@ import os
 from pathlib import Path
 import runpy
 import subprocess
+import sys
 import tempfile
 import time
 
@@ -221,6 +222,125 @@ def research_handoff():
         print("Shared target, synthetic worker handoff, sourced closure and import replay passed.")
 
 
+def recovery_replay():
+    from unittest.mock import patch
+    from v1_api import FOUNDER, run
+    from v1_core import Context, Problem, connect, digest
+    from v1_maintenance import copy_database, schema
+
+    def call(home, op, token, *, actor=FOUNDER, **data):
+        # Exercise the transport and live grants without opening or generating credentials.
+        with patch("v1_api.identity", return_value=(actor, None)):
+            return run(dict(home=str(home), public=True, op=op, token=token, body=json.dumps(data)))
+
+    def conflict(message, *args, **data):
+        try:
+            call(*args, **data)
+        except Problem as error:
+            assert error.status == 409 and message in str(error), error
+        else:
+            raise AssertionError("Expected conflict: " + message)
+
+    with tempfile.TemporaryDirectory() as temp:
+        original, restored = (Path(temp).resolve() / name for name in ("original", "restored"))
+        for home in (original, restored):
+            home.mkdir(mode=0o700)
+        (restored / "requests").mkdir(mode=0o700)
+
+        with closing(connect(original)) as db:
+            db.execute("BEGIN IMMEDIATE")
+            for domain in ("general", "other"):
+                ctx = Context(db, original, FOUNDER, "P14", domain)
+                # Record IDs are global, so each domain has separate evidence.
+                ctx.save("evidence", f"evidence-{domain}", dict(edition="Synthetic edition",
+                         authenticated=True, rights={"cite": True, "retain": True}))
+            db.commit()
+        author = call(original, "O03", "author-register", kind="agent", identityRef="synthetic-author",
+                      editorialRole="author", fingerprint="a" * 64)
+        assert author["controller"] == author["id"]
+        call(original, "O07", "author-grant", principal=author["id"], actions=["A14", "A26", "A29"],
+             ceiling=100, expires=int(time.time()) + 600)
+
+        entries = [dict(key="entry", text="Synthetic finding", edition="Synthetic edition")]
+        registration = dict(entries=entries, digest=digest(entries), source="evidence-general",
+                            rights="evidence-general")
+        package = call(original, "A26", "register", actor=author, **registration)
+        stage = dict(packageId=package["id"], packageRevision=package["revision"],
+                     digest=registration["digest"], source=registration["source"], rights=registration["rights"],
+                     mapping={"key": "key", "text": "text", "edition": "edition"})
+        first_stage = call(original, "A14", "stage", actor=author, **stage)
+        assert first_stage["job"]["result"] == {"staged": 1}
+
+        dimensions = dict(identity="synthetic-subject", predicate="date", qualifiers={},
+                          language="en", period=None, intendedUse=None, accessScope="general")
+        page = dict(programme="synthetic-recovery", revision=1, nextCursor="next",
+                    items=[dict(key="entry", target=dimensions)])
+        accepted = call(original, "A29", "page", actor=author, **page)
+        assert accepted == {"nextCursor": "next", "done": False, "added": 1, "skipped": 0}
+        with closing(connect(original)) as db:
+            db.execute("BEGIN IMMEDIATE")
+            ctx = Context(db, original, FOUNDER, "A17")
+            reservation = ctx.save("capacityReservation", "later-reservation", {"status": "reserved"})
+            db.commit()
+            # Use the backup copier, which retains business rows and excludes transport receipts.
+            db.execute("ATTACH DATABASE ? AS intake", (str(original / "requests/requests.sqlite3"),))
+            db.execute("BEGIN")
+            assert db.execute("SELECT count(*) FROM receipts").fetchone()[0] > 0
+            copy_database(db, "main", restored / "application.sqlite", schema(db, "main"))
+            copy_database(db, "intake", restored / "requests/requests.sqlite3", schema(db, "intake"))
+
+        with closing(connect(restored)) as db:
+            assert db.execute("SELECT count(*) FROM receipts").fetchone()[0] == 0
+        changed = [dict(entries[0], text="A different synthetic finding")]
+        conflict("registration differs", restored, "A26", "register", actor=author,
+                 **dict(registration, entries=changed, digest=digest(changed)))
+        conflict("registration differs", restored, "A26", "register", actor=author,
+                 **dict(registration, rights="different-rights"))
+        assert call(restored, "A26", "register", actor=author, **registration) == package
+        replayed = call(restored, "A14", "stage", actor=author, **stage)
+        assert replayed == {"job": first_stage["job"], "replayed": True}
+        with closing(connect(restored)) as db:
+            assert db.execute("SELECT count(*) FROM records WHERE kind='importPackage'").fetchone()[0] == 1
+            assert db.execute("SELECT count(*) FROM records WHERE kind='result'").fetchone()[0] == 1
+
+        following = dict(page, cursor="next", nextCursor=None)
+        for status in ("reserved", "uncertain"):
+            assert call(restored, "A29", f"replay-{status}", actor=author, **page) == accepted
+            conflict("replay differs", restored, "A29", f"changed-{status}", actor=author,
+                     **dict(page, items=[dict(key="entry", target=dict(dimensions, predicate="place"))]))
+            conflict("replay differs", restored, "A29", f"cursor-{status}", actor=author,
+                     **dict(page, nextCursor="changed"))
+            conflict("Reconcile active attempts", restored, "A29", f"new-{status}", actor=author, **following)
+            conflict("Reconcile active attempts", restored, "A29", f"founder-{status}", **page)
+            with closing(connect(restored)) as db:
+                db.execute("BEGIN IMMEDIATE")
+                ctx = Context(db, restored, FOUNDER, "A18")
+                next_status = "uncertain" if status == "reserved" else "settled"
+                reservation = ctx.save("capacityReservation", reservation["id"], {"status": next_status},
+                                       expected=reservation["revision"])
+                db.commit()
+        assert call(restored, "A29", "new-reserved", actor=author, **following) == {
+            "nextCursor": None, "done": True, "added": 0, "skipped": 1,
+        }
+        assert call(restored, "A29", "page", actor=author, **page) == accepted
+        other_actor = call(restored, "A26", "register", **registration)
+        assert other_actor["id"] != package["id"]
+        other_request = call(restored, "A26", "other-request", **registration)
+        assert other_request["id"] != other_actor["id"]
+        # Strip the founder's transport receipt to exercise domain isolation in the business records.
+        with closing(connect(restored)) as db:
+            db.execute("DELETE FROM receipts WHERE actor = ? AND token = ?", (FOUNDER["id"], "register"))
+        other_domain = call(restored, "A26", "register", domain="other",
+                            **dict(registration, source="evidence-other", rights="evidence-other"))
+        assert other_domain["id"] != other_actor["id"]
+        print("A26/A14 recovery and A29 reservation-safe replay passed without transport receipts.")
+
+
 if __name__ == "__main__":
-    exercise()
-    research_handoff()
+    sys.path.insert(0, str(ROOT / "bin"))
+    if sys.argv[1:] == ["--recovery-only"]:
+        recovery_replay()
+    else:
+        exercise()
+        research_handoff()
+        recovery_replay()

@@ -101,6 +101,26 @@ def _active(ctx, row, domain, status):
                 "Programme author unavailable.", status)
 
 
+def programme_worker(ctx):
+    """Resolve the dedicated service flag from the stored account."""
+    if not ctx.admin and ctx.actor.get("kind") == "service":
+        row = ctx.get("actor", ctx.user, optional=True, global_scope=True)
+        if row and row.get("programmeWorker"):
+            return row
+    return None
+
+
+def execution_account_expiry(ctx):
+    """Return the account deadline after live authorization of a worker."""
+    expires = ctx.actor.get("expires")
+    worker = programme_worker(ctx)
+    if worker:
+        author_expires = _controller(ctx, worker)["expires"]
+        if author_expires is not None:
+            expires = author_expires if expires is None else min(expires, author_expires)
+    return expires
+
+
 def _identity(row):
     identity = {
         "id": row["id"], "kind": row["kind"], "controller": row["controller"],

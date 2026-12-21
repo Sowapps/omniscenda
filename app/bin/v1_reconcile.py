@@ -86,6 +86,57 @@ def verify_preview(preview, sha256, manifest):
     return field(result, "authority", 512)
 
 
+def verify_import_lineage(db):
+    # Page receipts and item bindings are immutable. Shared request bindings can change.
+    for table in ("import_pages", "import_items"):
+        missing = db.execute(f"""
+            SELECT * FROM main.{table} EXCEPT SELECT * FROM checkpoint.{table} LIMIT 1
+        """).fetchone()
+        require(missing is None, "Current checkpoint lacks recovery backup import pages or bindings.", 409)
+    missing = db.execute("""
+        SELECT id, dimensions FROM main.targets AS target
+        WHERE EXISTS (SELECT 1 FROM main.import_items WHERE target_id = target.id)
+        EXCEPT SELECT id, dimensions FROM checkpoint.targets LIMIT 1
+    """).fetchone()
+    require(missing is None, "Current checkpoint lacks recovery backup import targets.", 409)
+
+    # Cursors are opaque. An import can advance only along preserved pages from
+    # the initial JSON null cursor to an unused cursor or a terminal JSON null.
+    for schema in ("main", "checkpoint"):
+        for programme, revision, next_cursor, done in db.execute(
+                f"SELECT programme, revision, next_cursor, done FROM {schema}.imports"):
+            scope = (programme, revision)
+            pages = dict(db.execute(f"""
+                SELECT cursor, next_cursor FROM {schema}.import_pages
+                WHERE programme=? AND revision=?
+            """, scope))
+            cursor, completed, seen = "null", False, set()
+            while cursor in pages and cursor not in seen:
+                seen.add(cursor)
+                cursor = pages[cursor]
+                if cursor == "null":
+                    completed = True
+                    break
+            require(seen and len(seen) == len(pages) and (completed or cursor not in seen)
+                    and (cursor, int(completed)) == (next_cursor, done),
+                    "Invalid import page continuity or checkpoint cursor.", 409)
+
+            bindings = dict(db.execute(f"""
+                SELECT item_key, dimensions FROM {schema}.import_items
+                JOIN {schema}.targets ON targets.id = import_items.target_id
+                WHERE programme=? AND revision=?
+            """, scope))
+            imported = set()
+            for (items,) in db.execute(f"""
+                SELECT page_input FROM {schema}.import_pages WHERE programme=? AND revision=?
+            """, scope):
+                for key, dimensions in json.loads(items):
+                    require(key in bindings and bindings[key] == dimensions,
+                            "Import page does not match its item bindings and targets.", 409)
+                    imported.add(key)
+            require(imported == bindings.keys(), "Import bindings lack a committed page.", 409)
+
+
 def verify_lineage(base, current):
     # Current records can supersede earlier decisions. Immutable history must still belong to this store.
     for name, tables in ((APPLICATION, ("history",)), (REQUESTS, ("revisions", "events"))):
@@ -95,6 +146,8 @@ def verify_lineage(base, current):
             for table in tables:
                 missing = db.execute(f"SELECT * FROM main.{table} EXCEPT SELECT * FROM checkpoint.{table} LIMIT 1")
                 require(missing.fetchone() is None, "Current checkpoint lacks recovery backup history.", 409)
+            if name == REQUESTS:
+                verify_import_lineage(db)
     old = legacy_state((base / LEGACY).read_bytes()) or {}
     new = legacy_state((current / LEGACY).read_bytes()) or {}
     history = old.get("history", [])

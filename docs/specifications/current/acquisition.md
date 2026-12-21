@@ -6,6 +6,10 @@ A26 registers an import package and A29 imports request targets. Both accept the
 
 D04 records the review. D06, D07 and D13 require a separate validator, matching revisions and a live dedicated reviewer mandate. D11 permits an independent reassessment of an automated decision. A protected human decision cannot be superseded by automation. After application, verify the reader projection with R01 and R02. Reassess coverage with A23. A private request and a direct draft still have separate identities. Keep their association in a private receipt when no native binding exists.
 
+Qualification on 21 December covered a 24-article development catalogue, three subjects per comparison group and all five routes. Twenty used manual programmes. The other four entered through a contribution, request, discovery and structured import. The isolated restore retained the article identities, decisions, citations and reading results. This is separate from availability in a hosted catalogue. Qualified or approximate measurements and undated current monument heights can be readable without being comparable.
+
+The recovery update rechecks D04 for legacy agents too. A suspended or revoked reviewer blocks an outstanding decision. Current evidence applies human refusals and time limits per use across automated renewals. A native wiki receipt can report `readerVisibleAtApply` separately from processing status. See the [decision contract](../../../app/manual/decisions.md). Programme service leases are bounded by author, account and grant validity. A10 requires the assigned active attempt for this service. A26 preserves new package registrations through recovery, and a committed A29 page can replay while new imports are blocked. [Reconciliation](../../../app/manual/maintenance.md) checks import continuity.
+
 Unless explicitly marked local, operations below require an authorized actor in the relevant domain. A job, personal request, subject and editorial decision each have their own identity and lifecycle. Use the contract lookup for required path fields, revision numbers, responses and grants.
 
 | Stage | Entry and result |
