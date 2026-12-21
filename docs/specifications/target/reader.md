@@ -1,9 +1,5 @@
 # Reader and page evolution
 
-## Article history
-
-Apply the [21 December readability decision](../../decisions/README.md) to the selected revision. Show its text as information without a button shape or interactive affordance. Keep the current version identifiable and other revisions accessible by keyboard. Check both themes and languages on narrow and desktop screens.
-
 ## Typed search
 
 Generalize the [current height filter](../current/wiki.md) beyond monuments. Resolve the category, property, strict comparison, compatible units and validity date. Ask for clarification when more than one interpretation is plausible. Return the original measurement and context alongside the normalized value, its source edition, scope, language and parent path. Explain the distinction between an instance of a class and something containing a part of that class.
