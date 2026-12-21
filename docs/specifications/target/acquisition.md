@@ -4,9 +4,7 @@
 
 The [current acquisition contract](../current/acquisition.md) covers delegated workers and imports, questionnaire checks, independent verification, review and application. The remaining work concerns attribution across channels, provider telemetry and deployment qualification.
 
-Under the [21 December initial corpus decision](../../decisions/README.md), build real, reusable articles in the ordinary catalogue across the original eight subject groups in the [comparison guide](../../../app/manual/wiki.md). Keep demonstration records isolated. Identify the initial programme and preserve each need's origin through assessment, research, decision and correction. Exercise the available intake channels with a primary route and complementary cases selected for their usefulness. Choose the primary route on evidence from a pilot. Equal shares are unnecessary.
-
-Verify that overlapping needs can share research without losing their distinct origins or exposing private receipts. Retry an import without duplicate work. A request, an import or a discovery alone cannot approve a fact. Count only complete articles for the agreed scope with checked identities, cited measurements, applicable dates, permitted uses, an applied editorial decision and verified reader results. Record rejected, disputed and missing evidence separately.
+The [initial reference catalogue](../current/acquisition.md) covers the original eight groups, a primary intake route and complementary paths. For future campaigns retain the original programme, separate demonstrations and verify overlapping needs across more channels and revisions. A request, an import or a discovery alone cannot approve a fact. Count only complete articles for the agreed scope with checked identities, cited measurements, applicable dates, permitted uses, an applied editorial decision and verified reader results. Record rejected, disputed and missing evidence separately.
 
 The [current private trace](../current/acquisition.md) covers the five editorial paths. Extend the [editorial autonomy requirement](decisions.md) to imported request lists, legacy overlays and older provisional links without a verified subject. Keep private request text out of reader results.
 
@@ -24,7 +22,7 @@ Retain structured fields and exact evidence scope across an import, result and d
 
 For later clarifications, establish equivalence to the original discovery before allowing attribution beyond the first request revision. A changed subject must stay separate.
 
-Under the [measured acquisition decision](../../decisions/README.md), verify the chain on eight accepted items and document incomplete attribution separately. Check the eight measurements previously excluded from strict comparisons and preserve unresolved qualifications.
+The [current contract](../current/acquisition.md) records the eight-item qualification and review of excluded measurements. Extend comparison support only where evidence resolves precision, attribution and effective dates. Keep unresolved qualifications intact.
 
 ## From need to coverage
 
