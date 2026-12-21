@@ -2,6 +2,8 @@
 
 ## Initial reference corpus
 
+Verify a named worker service under the automated programme author. The service must stay within its execution duties and lose access when the author is suspended or expires. Check that the ordinary author cannot issue grants, report capacity or perform independent review. Limit delegated registration of imports to explicit domain authority and preserve ownership across retries.
+
 Under the [21 December initial corpus decision](../../decisions/README.md), build real, reusable articles in the ordinary catalogue across the eight subject groups in the [comparison guide](../../../app/manual/wiki.md). Keep demonstration records isolated. Identify the initial programme and preserve each need's origin through assessment, research, decision and correction. Exercise the available intake channels with a primary route and complementary cases selected for their usefulness. Choose the primary route on evidence from a pilot. Equal shares are unnecessary.
 
 Verify that overlapping needs can share research without losing their distinct origins or exposing private receipts. Retry an import without duplicate work. A request, an import or a discovery alone cannot approve a fact. Count only complete articles for the agreed scope with checked identities, cited measurements, applicable dates, permitted uses, an applied editorial decision and verified reader results. Record rejected, disputed and missing evidence separately.
