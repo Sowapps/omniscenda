@@ -12,6 +12,8 @@ The recovery update rechecks D04 for legacy agents too. A suspended or revoked r
 
 D03 and D09 suppress evidence details once the citation right expires, including historical assessments. A projection outside the general reader catalogue cannot report reader visibility. The trusted local worker helper is for internal legacy claim and report calls. Routed A10 requires a matching A27 lease even on a legacy service.
 
+In restricted reader mode a programme service can receive R02 for automatic target checks. Wrong-domain grants cannot authorize a claim. A27 replay rechecks the full original lease without extending it. A29 reconciliation recomputes added and skipped counts and the resulting cursor and completion flag for each page, including later additions.
+
 Unless explicitly marked local, operations below require an authorized actor in the relevant domain. A job, personal request, subject and editorial decision each have their own identity and lifecycle. Use the contract lookup for required path fields, revision numbers, responses and grants.
 
 | Stage | Entry and result |

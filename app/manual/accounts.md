@@ -106,7 +106,7 @@ The principal must be active in the domain. The grant cannot outlast a credentia
 
 Any editorial role can receive the following read grants: A02–A03, A09, A11–A12, A15–A16, A20–A21, A28, C01, C04, D08–D09, D14, D17, G01, G05, L01, O14–O15, O18, P02, P04–P05, P11, S01, S03, T01 and W11. Restricted reader mode also allows R01–R04, R06–R11 and R13. O01 and O06 remain built in.
 
-A programme service may name a dedicated author as its controller on O03. A separate grant is required. Allowed operations are A08–A10, A18, A27, W05–W11 and G04, subject to the operation contract. The service loses access if its controller expires or is suspended. Use distinct named credentials for the author, worker, verifier, reviewer and validator.
+A programme service may name a dedicated author as its controller on O03. A separate grant is required. Allowed operations are A08–A10, A18, A27, W05–W11 and G04, subject to the operation contract. Restricted mode also permits explicit R02 for checks on automatic targets. The service loses access if its controller expires or is suspended. Use distinct named credentials for the author, worker, verifier, reviewer and validator.
 
 The matrix limits both O07 and the action IDs and ceilings computed at authorization time, including after O05 and credential recovery. A26 and A29 may be delegated only to explicit `author` agents. Dedicated reviewers and validators can use D11 on automated decisions. Human decisions remain protected. D13 requires the current validator and the live grant for the underlying D07 or D12 action, with D19 also required for batch decisions. Operation handlers enforce their own independence, rights and protected-decision checks.
 

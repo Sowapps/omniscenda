@@ -206,6 +206,17 @@ def active_lease(ctx, job, attempt, host):
     return worker_access(ctx, job, ctx.actor, host)
 
 
+def replay_claim(ctx, data, receipt):
+    """Return the original claim only while its full lease is still valid."""
+    job = acquisition(ctx, data["id"])
+    attempt = job["attempts"][-1]
+    require(attempt["id"] == data["attemptId"], "Attempt changed.", 409)
+    live = active_lease(ctx, job, attempt, data["hostId"])
+    require(ctx.now < receipt["expiresAt"] <= min(attempt["leaseExpiresAt"], live["leaseExpiresAt"]),
+            "Worker lease shortened or expired.", 409)
+    return receipt
+
+
 def heartbeat(ctx, data):
     job, attempt = current_attempt(ctx, data)
     lease = active_lease(ctx, job, attempt, identifier(data.get("hostId")))

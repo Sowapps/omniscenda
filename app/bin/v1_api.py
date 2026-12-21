@@ -214,7 +214,10 @@ def run(message):
                 require(cached["binding"] == binding, "Idempotency key already used.", 409)
                 require(op != "W08", "Obtain a fresh execution check.", 409)
                 result = json.loads(cached["result"])
-                if op == "W12":
+                if op == "A27":
+                    from v1_workers import replay_claim
+                    result = replay_claim(ctx, data, result)
+                elif op == "W12":
                     from v1_occurrences import replay
                     result = replay(ctx, result)
                 if op in ("A19", "A22", "A23"):

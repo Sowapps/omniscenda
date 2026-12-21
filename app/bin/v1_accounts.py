@@ -188,7 +188,7 @@ def _effective_grants(ctx, principal):
 def _delegable_operations(row):
     allowed = _actor_operations() - FOUNDER_ONLY - SELF_READS
     if row.get("programmeWorker"):
-        return allowed & {"A08", "A09", "A10", "A18", "A27", "W05", "W06", "W07", "W08",
+        return allowed & {"A08", "A09", "A10", "A18", "A27", "R02", "W05", "W06", "W07", "W08",
                           "W09", "W10", "W11", "G04"}
     if "editorialRole" not in row:
         return allowed - AUTHOR_IMPORTS

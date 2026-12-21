@@ -13,7 +13,9 @@ from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "bin"))
 from v1_api import run
+from v1_accounts import authorize
 from v1_core import Context, Problem, connect, digest
+from v1_programmes import claim_acquisition_attempt
 
 
 EDITION = "Synthetic edition 1"
@@ -230,11 +232,16 @@ class ChannelReplay(unittest.TestCase):
         report = {"jobId": job["id"], "jobRevision": leased["job"]["revision"],
                   "attemptId": attempt["id"], "hostId": claim["hostId"],
                   "edition": EDITION, "accessBasis": evidence, "claims": claims, "gaps": []}
-        self.refused(403, self.worker, "A10", **dict(report, hostId="other-fixture-host"),
+        self.refused(400, self.worker, "A10", cli=False,
+                     **{key: value for key, value in report.items() if key != "hostId"},
+                     reason="Invalid identifier")
+        self.refused(403, self.worker, "A10", cli=False, **dict(report, hostId="other-fixture-host"),
                      reason="host differs from lease")
-        submitted = self.call(self.worker, "A10", token="report-manual", **report)
+        submitted = self.call(self.worker, "A10", token="report-manual", cli=False, **report)
         self.assertEqual(self.call(self.worker, "A10", token="report-manual", **report), submitted)
         self.refused(409, self.worker, "A10", **report, reason="Job revision conflict")
+        self.refused(409, self.worker, "A27", token="claim-manual", **claim,
+                     reason="lease unavailable or expired")
         result = submitted["result"]
         self.assertEqual((result["jobId"], result["attemptId"]), (job["id"], attempt["id"]))
         self.assertEqual(result["claims"], claims)
@@ -302,9 +309,66 @@ class ChannelReplay(unittest.TestCase):
                     "proposal": 2, "resultProposal": 2, "article": 0}
         self.assertEqual({kind: counts.get(kind, 0) for kind in expected}, expected)
 
+    def test_internal_claim_cannot_report_through_route(self):
+        evidence, _ = self.evidence()
+        queued, claims, _ = self.queue_programme(evidence)
+        job = queued["job"]
+        attempt, = job["attempts"]
+        claim = dict(id=job["id"], revision=job["revision"], attemptId=attempt["id"])
+        with closing(connect(self.home)) as db, db:
+            db.execute("BEGIN IMMEDIATE")
+            ctx = Context(db, self.home, {"id": self.worker_id}, "A08", now=int(time.time()))
+            ctx.actor = authorize(ctx)
+            if self.automated:
+                with self.assertRaisesRegex(Problem, "must claim through A27") as failure:
+                    claim_acquisition_attempt(ctx, claim)
+                self.assertEqual(failure.exception.status, 403)
+                self.assertEqual(ctx.get("job", job["id"]), job)
+                return
+            running = claim_acquisition_attempt(ctx, claim)["job"]
+        self.assertNotIn("leaseExpiresAt", running["attempts"][0])
+        before = self.inventory()
+        self.refused(404, self.worker, "A10", cli=False, jobId=job["id"],
+                     jobRevision=running["revision"], attemptId=attempt["id"], hostId="fixture-host",
+                     edition=EDITION, accessBasis=evidence, claims=claims, gaps=[],
+                     reason="Acquisition job unavailable")
+        self.assertEqual(self.inventory(), before)
+
 
 class DelegatedChannelReplay(ChannelReplay):
     automated = True
+
+    def test_claim_replay_rechecks_shortened_and_revoked_grant(self):
+        now = int(time.time())
+        clock = self.enterContext(patch("v1_api.time.time", return_value=now))
+        service, service_id = self.account("replay-worker", ["A08", "A10"], kind="service",
+                                           controller=self.call(self.curator, "O01")["id"])
+        grant = self.call(self.founder, "O07", principal=service_id, actions=["A27"],
+                          ceiling=5, expires=now + 120)
+        self.call(self.founder, "O07", principal=service_id, actions=["A27"], ceiling=1,
+                  expires=now + 180)
+        evidence, _ = self.evidence()
+        queued, _, plan = self.queue_programme(evidence)
+        job = queued["job"]
+        attempt, = job["attempts"]
+        claim = dict(id=job["id"], revision=job["revision"], attemptId=attempt["id"],
+                     hostId="fixture-host", token="claim-replay")
+        lease = self.call(service, "A27", **claim)
+        self.assertEqual(lease["expiresAt"], now + 120)
+        before = self.inventory()
+        self.assertEqual(self.call(service, "A27", **claim), lease)
+        self.assertEqual(self.call(self.curator, "A09", planId=plan["id"])["items"], [lease["job"]])
+
+        expiry = now + 30
+        self.call(self.founder, "O08", id=grant["id"], revision=grant["revision"],
+                  effectiveAt=expiry, reason="Shorten the sufficient fixture grant")
+        self.refused(409, service, "A27", **claim, reason="Worker lease shortened")
+
+        clock.return_value = expiry
+        self.assertEqual(self.call(service, "O01")["ceilings"]["A27"], 1)
+        self.refused(403, service, "A27", **claim, reason="operation ceiling")
+        self.assertEqual(self.call(self.curator, "A09", planId=plan["id"])["items"], [lease["job"]])
+        self.assertEqual(self.inventory(), before)
 
     def check_runner_expiry(self, author_lifetime, service_lifetime, *, revoke_claim=False):
         now = int(time.time())

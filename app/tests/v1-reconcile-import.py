@@ -83,16 +83,19 @@ class ImportRecoveryTest(unittest.TestCase):
         self.assertFalse((self.root / "successor").exists())
 
     def test_accepts_same_checkpoint_and_contiguous_progress(self):
-        first = self.page(None, "z", ["first"])
+        first = self.page(None, "zé", ["first", "first"])
         base = self.archive("base")
-        second = self.page("z", "null", ["first", "second"])
+        second = self.page("zé", "null", ["first", "second", "second"])
         advanced = self.archive("advanced")
         last = self.page("null", None, [])
         self.page(None, None, ["other"], domain="arts")
         self.page(None, None, [], revision=2)
         completed = self.archive("completed")
-        self.assertEqual(self.page(None, "z", ["first"]), first)
-        self.assertEqual(self.page("z", "null", ["first", "second"]), second)
+        self.assertEqual(first, {"nextCursor": "zé", "done": False, "added": 1, "skipped": 1})
+        self.assertEqual(second, {"nextCursor": "null", "done": False, "added": 1, "skipped": 2})
+        self.assertEqual(last, {"nextCursor": None, "done": True, "added": 0, "skipped": 0})
+        self.assertEqual(self.page(None, "zé", ["first", "first"]), first)
+        self.assertEqual(self.page("zé", "null", ["first", "second", "second"]), second)
         self.assertEqual(self.page("null", None, []), last)
 
         class Inspected(Exception):
@@ -117,7 +120,7 @@ class ImportRecoveryTest(unittest.TestCase):
     def test_refuses_partial_import_loss_and_invalid_continuations(self):
         self.page(None, "second", ["first"])
         base = self.archive("base")
-        self.page("second", "third", ["second"])
+        self.page("second", "third", ["first", "second", "second"])
         request_db = RequestStore(self.home).path
         mutations = (
             ("cursor", "UPDATE imports SET next_cursor='null'"),
@@ -131,6 +134,17 @@ class ImportRecoveryTest(unittest.TestCase):
             ("disconnected page", """UPDATE import_pages SET cursor='"unreachable"' WHERE cursor='"second"'"""),
             ("cycle", """UPDATE import_pages SET next_cursor='"second"' WHERE cursor='"second"'"""),
             ("receipt", """UPDATE import_pages SET receipt='{}' WHERE cursor='null'"""),
+            ("new empty receipt", """UPDATE import_pages SET receipt='{}' WHERE cursor='"second"'"""),
+            ("new receipt added", """UPDATE import_pages SET receipt=json_set(receipt, '$.added', 2)
+                                     WHERE cursor='"second"'"""),
+            ("new receipt skipped", """UPDATE import_pages SET receipt=json_set(receipt, '$.skipped', 1)
+                                       WHERE cursor='"second"'"""),
+            ("new receipt cursor", """UPDATE import_pages SET receipt=json_set(receipt, '$.nextCursor', 'other')
+                                      WHERE cursor='"second"'"""),
+            ("new receipt completion", """UPDATE import_pages SET receipt=json_set(receipt, '$.done', json('true'))
+                                          WHERE cursor='"second"'"""),
+            ("new receipt completion type", """UPDATE import_pages SET receipt=json_set(receipt, '$.done', 0)
+                                               WHERE cursor='"second"'"""),
         )
         for index, (case, sql) in enumerate(mutations):
             with self.subTest(case=case), closing(sqlite3.connect(request_db)) as db:
@@ -142,7 +156,8 @@ class ImportRecoveryTest(unittest.TestCase):
                     db.commit()
                     try:
                         approval = self.approval(base, self.archive(f"changed-{index}"))
-                        with patch("v1_reconcile.prepare") as prepare, self.assertRaises(Problem) as failure:
+                        with patch("v1_reconcile.prepare", side_effect=AssertionError(case)) as prepare, \
+                                self.assertRaises(Problem) as failure:
                             reconcile(*approval)
                         self.assertEqual(failure.exception.status, 409)
                         self.assertIn("import", str(failure.exception).lower())

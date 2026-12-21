@@ -106,34 +106,38 @@ def verify_import_lineage(db):
         for programme, revision, next_cursor, done in db.execute(
                 f"SELECT programme, revision, next_cursor, done FROM {schema}.imports"):
             scope = (programme, revision)
-            pages = dict(db.execute(f"""
-                SELECT cursor, next_cursor FROM {schema}.import_pages
+            pages = {cursor: (following, items, receipt) for cursor, following, items, receipt in db.execute(f"""
+                SELECT cursor, next_cursor, page_input, receipt FROM {schema}.import_pages
                 WHERE programme=? AND revision=?
-            """, scope))
-            cursor, completed, seen = "null", False, set()
-            while cursor in pages and cursor not in seen:
-                seen.add(cursor)
-                cursor = pages[cursor]
-                if cursor == "null":
-                    completed = True
-                    break
-            require(seen and len(seen) == len(pages) and (completed or cursor not in seen)
-                    and (cursor, int(completed)) == (next_cursor, done),
-                    "Invalid import page continuity or checkpoint cursor.", 409)
-
+            """, scope)}
             bindings = dict(db.execute(f"""
                 SELECT item_key, dimensions FROM {schema}.import_items
                 JOIN {schema}.targets ON targets.id = import_items.target_id
                 WHERE programme=? AND revision=?
             """, scope))
+            cursor, completed, seen = "null", False, set()
             imported = set()
-            for (items,) in db.execute(f"""
-                SELECT page_input FROM {schema}.import_pages WHERE programme=? AND revision=?
-            """, scope):
-                for key, dimensions in json.loads(items):
+            while cursor in pages and cursor not in seen:
+                seen.add(cursor)
+                cursor, page_input, receipt = pages[cursor]
+                completed = cursor == "null"
+                items = json.loads(page_input)
+                previous_count = len(imported)
+                for key, dimensions in items:
                     require(key in bindings and bindings[key] == dimensions,
                             "Import page does not match its item bindings and targets.", 409)
                     imported.add(key)
+                added = len(imported) - previous_count
+                expected = {"nextCursor": json.loads(cursor), "done": completed,
+                            "added": added, "skipped": len(items) - added}
+                # Match the request store's JSON encoding, including numeric and boolean types.
+                require(receipt == json.dumps(expected, ensure_ascii=True, sort_keys=True, separators=(",", ":")),
+                        "Import page receipt does not match the ordered import.", 409)
+                if completed:
+                    break
+            require(seen and len(seen) == len(pages) and (completed or cursor not in seen)
+                    and (cursor, int(completed)) == (next_cursor, done),
+                    "Invalid import page continuity or checkpoint cursor.", 409)
             require(imported == bindings.keys(), "Import bindings lack a committed page.", 409)
 
 

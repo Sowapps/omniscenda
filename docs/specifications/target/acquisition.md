@@ -2,8 +2,6 @@
 
 ## Initial reference corpus
 
-For the [21 December channel decision](../../decisions/README.md), allow explicit R02 for an author-bound service in restricted mode when checking automatic targets. Preserve the A27 host and lease boundary at A10. Document the internal legacy claim path and prevent mixing it with a routed submission. Do not present an expired or revoked A27 lease as usable on replay. Validate receipts for later A29 pages against the ordered inputs, targets and cursor.
-
 The [current acquisition contract](../current/acquisition.md) covers delegated workers and imports, questionnaire checks, independent verification, review and application. The remaining work concerns attribution across channels, provider telemetry and deployment qualification.
 
 Under the [21 December initial corpus decision](../../decisions/README.md), build real, reusable articles in the ordinary catalogue across the eight subject groups in the [comparison guide](../../../app/manual/wiki.md). Keep demonstration records isolated. Identify the initial programme and preserve each need's origin through assessment, research, decision and correction. Exercise the available intake channels with a primary route and complementary cases selected for their usefulness. Choose the primary route on evidence from a pilot. Equal shares are unnecessary.
