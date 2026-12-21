@@ -7,7 +7,7 @@ namespace App\PrivateV1;
 /** Localized query examples, comparison labels and explanations. */
 final class MeasureGuide
 {
-    /** Four paired groups in reading order. Keep the two languages independently usable. */
+    /** Paired groups in reading order. Keep the two languages independently usable. */
     private const EXAMPLES = [
         ['Relief et eaux', 'Land and water', [
             ['montagnes de plus de 4 000 m', 'mountains over 4 000 m'],
@@ -48,6 +48,10 @@ final class MeasureGuide
             ['pont longueur > 1 km @ 1980-12-31', 'bridge length > 1 km @ 1980-12-31'],
             ['montagne altitude > 3 km @ 2015-09-01', 'mountain elevation > 3 km @ 2015-09-01'],
             ['tunnel longueur ≥ 5 km @ 2005-01-01', 'tunnel length ≥ 5 km @ 2005-01-01'],
+        ]],
+        ['Planètes', 'Planets', [
+            ['planète rayon moyen volumétrique > 6 000 km', 'planet volumetric mean radius > 6 000 km'],
+            ['planètes rayon moyen volumétrique ≤ 6 371,000 km', 'planets volumetric mean radius ≤ 6 371.000 km'],
         ]],
     ];
 
@@ -105,12 +109,14 @@ final class MeasureGuide
         $fr = $lang === 'fr';
         $names = $fr
             ? ['monument'=>'Monuments', 'building'=>'Bâtiments', 'tower'=>'Tours', 'mountain'=>'Montagnes',
-                'river'=>'Cours d’eau', 'bridge'=>'Ponts', 'tunnel'=>'Tunnels', 'lake'=>'Lacs']
+                'river'=>'Cours d’eau', 'bridge'=>'Ponts', 'tunnel'=>'Tunnels', 'lake'=>'Lacs', 'planet'=>'Planètes']
             : ['monument'=>'Monuments', 'building'=>'Buildings', 'tower'=>'Towers', 'mountain'=>'Mountains',
-                'river'=>'Rivers', 'bridge'=>'Bridges', 'tunnel'=>'Tunnels', 'lake'=>'Lakes'];
+                'river'=>'Rivers', 'bridge'=>'Bridges', 'tunnel'=>'Tunnels', 'lake'=>'Lakes', 'planet'=>'Planets'];
         $labels = $fr
-            ? ['length'=>'Longueur totale', 'height'=>'Hauteur totale', 'elevation'=>'Altitude', 'depth'=>'Profondeur maximale']
-            : ['length'=>'Total length', 'height'=>'Overall height', 'elevation'=>'Elevation', 'depth'=>'Maximum depth'];
+            ? ['length'=>'Longueur totale', 'height'=>'Hauteur totale', 'elevation'=>'Altitude',
+                'depth'=>'Profondeur maximale', 'volumetric_mean_radius'=>'Rayon moyen volumétrique']
+            : ['length'=>'Total length', 'height'=>'Overall height', 'elevation'=>'Elevation',
+                'depth'=>'Maximum depth', 'volumetric_mean_radius'=>'Volumetric mean radius'];
         $property = $filter['scope'] === 'original' ? ($fr ? 'Hauteur d’origine' : 'Original height')
             : $labels[$filter['property']];
         $op = ['<='=>'≤', '>='=>'≥'][$filter['operator']] ?? $filter['operator'];

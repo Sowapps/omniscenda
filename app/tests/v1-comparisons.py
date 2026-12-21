@@ -33,8 +33,8 @@ $request = json_decode(stream_get_contents(STDIN), true, 512, JSON_THROW_ON_ERRO
 $results = [];
 foreach (['fr', 'en'] as $lang) {
     $examples = array_merge(...array_values(MeasureGuide::examples($lang)));
-    if (count(array_unique($examples)) !== 32) {
-        throw new LogicException('Expected 32 distinct examples per language.');
+    if (count($examples) !== 34 || count(array_unique($examples)) !== 34) {
+        throw new LogicException('Expected 34 distinct examples per language.');
     }
     foreach ($examples as $q) {
         $result = PageSearch::lookup($request['pages'][$lang], $q, $lang);
@@ -89,6 +89,7 @@ foreach ($request['cases'] as $case) {
     $results[] = $result;
 }
 $explanations = [];
+$planets = [];
 $search = new ReflectionMethod(PageHttp::class, 'search');
 $edition = str_repeat('a', 64);
 foreach (['fr', 'en'] as $lang) {
@@ -142,8 +143,36 @@ foreach (['fr', 'en'] as $lang) {
         'editionsChanged'=>$before['edition'] !== $after['edition'],
         'html'=>WikiHtml::render(null, $urls, $lang, $query, $first, $details),
     ];
+
+    $planet = $request['rawPlanet'][$lang];
+    $queryHead = $lang === 'fr' ? 'planète rayon moyen volumétrique' : 'planet volumetric mean radius';
+    $query = "$queryHead >= 6 371 km";
+    [$first, $cursor, $details] = $search->invoke(null, $pages, $query, ['limit'=>'1'], $edition, $requested);
+    [$second, , $continued] = $search->invoke(
+        null, $pages, "$queryHead ≥ 6371000 m", ['limit'=>'1', 'cursor'=>$cursor], $edition, $requested
+    );
+    $rejected = null;
+    try {
+        $search->invoke(null, $pages, "$queryHead > 6371000 m", ['limit'=>'1', 'cursor'=>$cursor], $edition, $requested);
+    } catch (DomainException $error) {
+        $rejected = $error->getCode();
+    }
+
+    $before = PageLibrary::build(['catalog'=>[$planet['id']=>$planet]], $requested, false);
+    $planet['sources'][1]['held'] = true;
+    $after = PageLibrary::build(['catalog'=>[$planet['id']=>$planet]], $requested, false);
+    $planets[$lang] = [
+        'first'=>$first, 'second'=>$second, 'details'=>$details, 'continued'=>$continued, 'rejected'=>$rejected,
+        'before'=>PageSearch::lookup($before['pages'], $query, $lang),
+        'after'=>PageSearch::lookup($after['pages'], $query, $lang),
+        'editionsChanged'=>$before['edition'] !== $after['edition'],
+        'dated'=>PageSearch::lookup($pages, "$query @ 2020-06-30", $lang),
+        'datedBefore'=>PageSearch::lookup($before['pages'], "$query @ 2020-06-30", $lang),
+        'datedAfter'=>PageSearch::lookup($after['pages'], "$query @ 2020-06-30", $lang),
+        'html'=>WikiHtml::render(null, $urls, $lang, $query, $first, $details),
+    ];
 }
-echo json_encode(compact('results', 'explanations'), JSON_THROW_ON_ERROR);
+echo json_encode(compact('results', 'explanations', 'planets'), JSON_THROW_ON_ERROR);
 """
 
 
@@ -163,6 +192,43 @@ def page(identifier, kind, lang, *facts, title=None):
         "body": [{"kind": "facts", "key": "facts",
                   "items": [dict(row, lang=row.get("lang", lang)) for row in facts]}],
     }
+
+
+def planet_label(lang):
+    return "Rayon moyen volumétrique" if lang == "fr" else "Volumetric mean radius"
+
+
+def planet_fixtures(lang):
+    fr = lang == "fr"
+    label = planet_label(lang)
+    kind = "Planète" if fr else "Planet"
+    value = "6 371,000 km" if fr else "6 371.000 km"
+    radius = fact(label, value)
+    since = "depuis" if fr else "since"
+    rows = [
+        page("planet-edge", kind, lang, radius, title="Planète indigo" if fr else "Planet Indigo"),
+        page("planet-precise", kind, lang,
+             fact(f"{label} {since} 2020-06", "6\u202f371.000000000000000001 km")),
+        page("planet-future", kind, lang, fact(f"{label} {since} 9999", value)),
+        page("planet-no-reference", kind, lang, fact(label, value, refs=())),
+        page("planet-hidden-source", kind, lang, fact(label, value, refs=("s2",))),
+        page("planet-related", kind, lang, dict(radius, target="planet-edge")),
+        page("planet-unitless", kind, lang, fact(label, "6 371,000")),
+        page("planet-estimated", kind, lang, fact(label, value, status="estimated")),
+        page("planet-conflicting", kind, lang, radius, fact(label, "7 000 km")),
+        page("planet-disputed", kind, lang, radius, fact(label, "6 100–6 500 km", status="disputed")),
+        page("dwarf", "Planète naine" if fr else "Dwarf planet", lang, radius),
+        page("moon", "Lune" if fr else "Moon", lang, radius),
+        page("planet-other-labels", kind, lang, *[
+            fact(other, value) for other in (
+                ("Rayon", "Rayon moyen", "Rayon équatorial", "Diamètre moyen volumétrique") if fr else
+                ("Radius", "Mean radius", "Equatorial radius", "Volumetric mean diameter")
+            )
+        ]),
+    ]
+    included = page("planet-included", kind, lang)
+    included["body"] = [{"kind": "include_page", "key": "included", "children": rows[0]["body"]}]
+    return {row["id"]: row for row in [*rows, included]}
 
 
 def fixtures(lang):
@@ -249,7 +315,7 @@ def fixtures(lang):
         "kind": "paragraph", "key": "notes", "lang": lang,
         "text": "Croquis indigo" if fr else "Indigo sketch",
     })
-    return catalogue
+    return catalogue | planet_fixtures(lang)
 
 
 def comparison_cases():
@@ -349,6 +415,28 @@ def comparison_cases():
     measure("fr", "pont ≥ 0,1 km @ 2024-02-29", "bridge", None, ">=", "100", date="2024-02-29")
     measure("en", "river length < 3 km @ 2024-02-29", "river", "length", "<", "3000", date="2024-02-29")
 
+    for lang, noun, rounded, boundary, wrong in (
+        ("en", "planet", "6 371.000", "6 371.000000000000000001", ("radius", "mean radius", "diameter")),
+        ("fr", "planète", "6 371,000", "6 371,000000000000000001", ("rayon", "rayon moyen", "diamètre")),
+    ):
+        query = f"{noun} {planet_label(lang).lower()}"
+        edge = {"planet-edge": "6371000"}
+        precise = {"planet-precise": "6371000.000000000000001"}
+        prop = "volumetric_mean_radius"
+        measure(lang, f"{query} ≥ {rounded} km", "planet", prop, ">=", "6371000", edge | precise)
+        measure(lang, f"{query} > {rounded} km", "planet", prop, ">", "6371000", precise)
+        measure(lang, f"{query} > {boundary} km", "planet", prop, ">", precise["planet-precise"], {})
+        measure(lang, f"{query} ≤ 6371000 m", "planet", prop, "<=", "6371000", edge)
+        measure(lang, f"{query} > 1 km @ 2020-05-31", "planet", prop, ">", "1000", {}, date="2020-05-31")
+        measure(lang, f"{query} > 1 km @ 2020-06-01", "planet", prop, ">", "1000", precise, date="2020-06-01")
+        add(lang, noun, None)
+        add(lang, query, None)
+        add(lang, f"{noun} indigo", None, {"planet-edge": None})
+        add(lang, f"{noun} > 1 km", INVALID_UNIT)
+        for label in wrong:
+            add(lang, f"{noun} {label} > 1 km", INVALID_UNIT)
+        add(lang, f"{query} > 1 mi", INVALID_UNIT)
+
     for lang, queries in (
         ("en", ("monument > 300 ft", "bridge length <= 2 mi", "lake depth > 5 m²", "river length > 3 km/h")),
         ("fr", ("monument > 300 pieds", "pont hauteur ≥ 2 cm", "lac profondeur > 5 m³", "tunnel longueur > 3 kg")),
@@ -392,8 +480,16 @@ def payload():
     numeric = {"small": (1e-5, "0.00001"), "tiny": (1.001e-5, "0.00001001"),
                "large": (1.25001e20, "125001000000000000000"),
                "near": (310.00000000000006, "310.00000000000006")}
+    raw_planets = {}
+    for lang in ("fr", "en"):
+        planet = raw_article(lang)
+        planet.update(id="synthetic-planet", slug="synthetic-planet", title="Synthetic planet", type="Planète")
+        planet["facts"][0].update(label=planet_label(lang), status="documented",
+                                  value="6 371,000 km" if lang == "fr" else "6 371.000 km")
+        raw_planets[lang] = planet
     return {"pages": {lang: fixtures(lang) for lang in ("fr", "en")}, "cases": comparison_cases(),
             "raw": {lang: raw_article(lang) for lang in ("fr", "en")},
+            "rawPlanet": raw_planets,
             "numeric": {name: decimal for name, (_, decimal) in numeric.items()},
             "numericPages": {name: page(name, "Tower", "en", fact("Height (m)", value))
                              for name, (value, _) in numeric.items()}}
@@ -501,6 +597,36 @@ def check_explanations(results):
         assert f'href="{evidence["url"]}"' in html
 
 
+def check_planets(results):
+    for lang, result in results.items():
+        [first], [second] = result["first"], result["second"]
+        assert first["id"] == "planet-edge" and second["id"] == "planet-precise"
+        assert result["details"] == result["continued"]
+        assert result["rejected"] == 400
+        explanations = result["details"]["comparisonExplanations"]["items"]
+        assert {(item["id"], item["code"]) for item in explanations} == {
+            ("planet-conflicting", "conflicting"), ("planet-disputed", "disputed"),
+            ("planet-estimated", "approximate"), ("planet-future", "after_cutoff"),
+        }
+        missing_date = next(item for item in result["dated"]["comparisonExplanations"]["items"]
+                            if item["id"] == "planet-edge")
+        assert missing_date["code"] == "missing_date" and missing_date["evidence"][0]["validFrom"] is None
+        [before] = result["before"]["hits"]
+        assert before["measurement"] == {
+            "originalLabel": planet_label(lang),
+            "originalValue": "6 371,000 km" if lang == "fr" else "6 371.000 km",
+            "metres": "6371000", "property": "volumetric_mean_radius", "scope": "current",
+            "validFrom": None, "language": lang,
+            "sources": [{"id": "synthetic-planet:1:s2", "title": "Synthetic estimate & note"}],
+        }, before
+        assert result["editionsChanged"] and not result["after"]["comparison"]["comparable"]
+        assert result["after"]["hits"] == [] and result["after"]["comparisonExplanations"]["items"] == []
+        [excluded] = result["datedBefore"]["comparisonExplanations"]["items"]
+        assert excluded["code"] == "missing_date"
+        assert result["datedAfter"]["comparisonExplanations"]["items"] == []
+        assert f'{"Planètes" if lang == "fr" else "Planets"} · {planet_label(lang)}' in result["html"]
+
+
 def main():
     request = payload()
     response = subprocess.run(
@@ -518,7 +644,8 @@ def main():
     result = json.loads(response.stdout)
     check_results(cases, result["results"])
     check_explanations(result["explanations"])
-    print("All 64 guided queries recognized in French and English.")
+    check_planets(result["planets"])
+    print("All 68 guided queries recognized in French and English.")
     print(f"{len(cases)} parse cases and {sum(case['search'] for case in cases)} search cases passed.")
     print("Bilingual explanations, source withdrawal, date precision, cursor binding and wiki rendering passed.")
 

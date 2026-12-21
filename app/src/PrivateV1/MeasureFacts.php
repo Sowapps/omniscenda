@@ -216,6 +216,7 @@ final class MeasureFacts
             'river:length', 'bridge:length', 'tunnel:length' => 'longueur(?: totale)?|(?:(?:overall|total) )?length',
             'mountain:elevation' => 'altitude|elevation',
             'lake:depth' => 'profondeur max(?:imale|imum|\.?)|(?:maximum|max\.?) depth',
+            'planet:volumetric_mean_radius' => MeasureQuery::VOLUMETRIC_MEAN_RADIUS_LABEL_PATTERN,
             default => null,
         };
         if ($label === null || ($original && $property !== 'height')) {

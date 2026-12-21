@@ -68,7 +68,7 @@ verify the destination independently of the wiki.
 
 ## Search examples
 
-Enter a name or phrase for ordinary lookup. Open **Search examples** below the search field to try a comparison. The four groups contain 32 examples per language. Choose one and adjust its value or unit. Examples illustrate how to search. Your edition may have no matching articles.
+Enter a name or phrase for ordinary lookup. Open **Search examples** below the search field to try a comparison. The five groups contain 34 examples per language. Choose one and adjust its value or unit. Examples illustrate how to search. Your edition may have no matching articles.
 
 | Subject | Try in English | Try in French |
 | --- | --- | --- |
@@ -80,8 +80,11 @@ Enter a name or phrase for ordinary lookup. Open **Search examples** below the s
 | Bridge | `bridge length ≥ 2 km` | `pont hauteur > 100 m` |
 | Tunnel | `tunnel length < 800 m` | `tunnel longueur ≥ 1,5 km` |
 | Lake | `lake depth > 100 m` | `lac profondeur ≤ 25 m` |
+| Planet | `planet volumetric mean radius > 6 000 km` | `planètes rayon moyen volumétrique ≤ 6 371,000 km` |
 
 For `bridge > 100 m`, choose length or height. Lake depth means maximum depth. In French, `fleuve` and `rivière` select those specific classifications. Use `cours d’eau` for the wider group. A subject containing a bridge does not become a bridge.
+
+For planets, enter the full property name `volumetric mean radius` or `rayon moyen volumétrique`. The comparison requires a direct, explicitly labelled fact about a planet with a visible citation. It excludes diameters, other radius definitions, dwarf planets and moons.
 
 Use `>`, `<`, `>=`, `<=`, `≥` or `≤`. Use spaces to group thousands. A comma or a point marks a decimal. Use non-negative values in metres or kilometres. Add a cutoff such as `@ 2000-01-01` to require recorded dates no later than that day. A year or month counts at its recorded precision. This is a filter on evidence in the present edition. It does not reconstruct an older catalogue.
 
