@@ -14,3 +14,12 @@ This directory contains outstanding design work. Its examples are candidate cont
 - Establish measured limits for storage, latency, backlog age, worker concurrency and cost with bounded workloads before a capacity commitment. A small fixture establishes behavior only.
 - Qualify each live provider and client revision separately on its intended host. Verify account, network, isolation, unknown quota, interruption and return to idle. Synthetic responses do not establish live quality.
 - Before a change to an external contract, specify its migration, old-client behavior, rollback boundary and authorized audience. Record unresolved product decisions separately from engineering choices.
+
+## Interface consistency
+
+The [21 December decision](../../decisions/README.md) calls for focused corrections
+to existing screens. Inspect the wiki, member and administrative journeys for
+missing states, poor hierarchy, clipping and illegible content. Preserve the
+established visual language, routes and access boundaries. Check desktop and
+narrow layouts, keyboard operation and both languages. Check both reader themes.
+Retire corrected cases with their regression checks and current documentation.
