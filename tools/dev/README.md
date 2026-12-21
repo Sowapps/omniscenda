@@ -41,8 +41,10 @@ python3 -B tools/verify-v1.py --all --jobs 4
 in first-requested order for reporting. `--all` reports them alphabetically.
 The verifier extracts the pinned application once and gives each suite its
 own copy, including dependencies, and a disposable working directory used
-for its home and temporary files. Allow disk space for the reference copy
-and one copy per active suite under `local/`.
+for its home and temporary files. Allow disk space for the reference copy under `local/`
+and one private copy per active suite in the system temporary directory.
+Select a suitable temporary volume with TMPDIR before starting the driver.
+The suites use disposable data and do not measure production storage performance.
 
 Results are emitted in order even when suites finish out of order. To save
 both passing and failing results in a single ordered log, redirect stdout

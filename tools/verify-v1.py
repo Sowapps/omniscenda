@@ -53,7 +53,7 @@ def run_suite(name, path, work):
 def run_suites(selected, tests, base, jobs):
     def run(name):
         try:
-            with tempfile.TemporaryDirectory(prefix=f"{name}-", dir=base) as directory:
+            with tempfile.TemporaryDirectory(prefix=f"os-v1-{name}-") as directory:
                 suite = Path(directory)
                 work = suite / "work"
                 work.mkdir()
