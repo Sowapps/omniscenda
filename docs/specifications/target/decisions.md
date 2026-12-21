@@ -23,3 +23,74 @@ Define an authorized adjudication queue for challenges and a historical comparis
 ## Catalogue growth checks
 
 The isolated [catalogue growth checks](../../decisions/README.md) cover correction, challenge, dissent, withdrawal, export changes and recovery. Confirm target identity, existing data, rights, credentials and an independent restorable backup before a hosted transfer. Rehearse conflicts on a disposable copy. Require a separate transfer decision and an explicit rollback plan.
+
+## Decision continuity
+
+The [decision lifecycle](../current/decisions.md) and [publication boundary](../current/publication.md) cover scoped actions today. Verify independent recovery of the original claim, cited use, source revision, rationale, actor authority, policy version and later effects before claiming that a released article preserves the decision history. Explicitly identify a source profile, its owner, each edition and each use. A positive review of one use cannot transfer credibility or rights to another use. Record objections and non-applied proposals without exposing their private contents.
+
+## Historical source · e914c31
+
+Preserved for comparison. Follow the active contracts above.
+
+``````text
+<!-- baseline:start -->
+# Assessment, decisions and retrospective oversight
+
+**Target** · Proposed changes
+
+D04 records one structured finding per assertion. Bind `supported`, `contradicted`, `insufficient` or `ambiguous` to an exact subject, claim, evidence set and revision. Only a current independent `supported` finding permits ordinary delegated approval after the separate source-use gate. Enforce this rule at recording and application, including legacy callers. Reassess changed material. Preserve adverse findings, missing verdicts and reviewer recusals as distinct outcomes. An authorized human can reopen a source or content decision with reasons and inspect its effects. An automated decision cannot undo a protected human ruling.
+
+## Sources as knowledge
+
+**Founder direction.** Sources qualify as subjects at every confidence level, including unevaluated sources and those declined as evidence. Reuse an existing identity. Connect the publisher, outlet, author, document, edition and passage at the appropriate level. Keep claims about the source open to the same evidence and challenge rules as other knowledge.
+
+**Proposed decision guide.** Record the claim, intended use, domain, period, evidence, uncertainty, reasons, actor and policy revision. Assess expertise, methods, editorial oversight, transparency, independence, traceability, accuracy, corrections, integrity and relevant recognition. Explain material findings through documented conduct. Neither political affiliation nor disagreement with an existing record establishes unreliability. Assess reuse rights separately.
+
+Trace support back to the underlying observations, documents or datasets. Shared origins count once for the fact they support. A citation loop alone leaves that fact unverified. An authenticated article can establish what its publisher said while the reported event remains unverified. Distinguish independent analysis of shared data from independent observations.
+
+From a claim, show the permitted evidence and the reason a source was accepted, limited or rejected. From a source, show its history, assessments by use and affected claims within the viewer's access. Reassess affected decisions after corrections, retractions or changes in ownership. Retain the original reasoning and independent support.
+
+## Claim validation
+
+SUP-004 applies the following rules to each assertion and its dependent links. A numerical source rating never authorizes admission.
+
+| Evidence at the reviewed revision | Decision within delegated scope |
+| --- | --- |
+| Direct, verifiable support with matching identity, date and meaning | Admit after separate assessment, permitted use and current authority checks. One primary record can establish its own recorded act. |
+| Preliminary result or disputed interpretation | Assess the narrower attributed statement independently. Preserve scope, competing evidence and uncertainty. Hold unsupported generalizations. |
+| Conflicting values | First compare definitions, time, units and edition. Keep compatible qualifiers. Hold an unresolved choice and expose only separately supported positions. |
+| No verifiable basis, circular support alone or ambiguous identity | Record the gap and what would resolve it. A failed search cannot prove nonexistence. |
+| Contradicted assertion | Decline the exact claim with reasons. Preserve admissible independent claims and allow a fresh challenge. |
+
+Separate the author, reviewer and validator. Record shared controllers and require a permitted independence profile before delegation. Recheck restrictions and protected decisions immediately before applying an effect. On conflict, isolate the affected group and continue unrelated work. Reassessment creates a linked opinion. Only an authorized successor changes the effective decision.
+
+## Reassessment with current settings
+
+The private decision detail offers **Reassess with current settings** for an acquisition, source edition or assertion. Show the effective decision, selected revision, related claims, authorization, estimated work and changes in settings before dispatch. Default to the selected scope and comparison only. Do not fetch a newer source edition or reprocess an entire article implicitly. A refreshed edition requires separate acquisition authority and its own identity.
+
+| Operator intent | Contract | Observable result |
+| --- | --- | --- |
+| Recover an interrupted job | O17 and the original frozen configuration, subject to current grants and holds | A linked attempt resumes the checkpoint. Completed effects return existing receipts. A retired setting blocks that attempt explicitly. |
+| Reassess now | D11 with controlling decision, target revision, reason, comparison scope, expected current configuration revision and request ID | Resolve and freeze the latest approved settings at acceptance. Return a new case and job linked to the prior decision. A duplicate request returns that case. A different request can intentionally reassess unchanged inputs. |
+| Inspect the result | D03, D08, D09 and O12 with case, subject or decision filters | Show earlier and new findings side by side, what changed in evidence, settings or rules, and which decision is still effective. Distinguish agreement, disagreement, insufficient evidence, unavailable evidence and incomplete execution. |
+| Change the effective decision | D06, D12 and D13 with explicit authority, fresh assessment, expected predecessor and current subject revision | Record a successor and its application separately. Refuse stale application or an AI override of a human ruling. A comparison alone confers no authority. |
+
+Use the operation credentials below. In the pilot, the private web workspace uses the same scoped role key in memory. An authorized operator can filter by time, role, model, source, subject, configuration revision and outcome. Show the reason, exact affected claim and evidence location for each difference. Compare independently produced findings before revealing the old verdict to the reviewer. Separate a change of sources from a change of model or rules. An unexplained difference stays unexplained.
+
+Append an event for the request, assignment, decision or abstention, failure, cancellation and actual effect. Keep linked run, attempt, prior decision and subject IDs, event time, actor, authority, selected and effective revisions, permitted evidence references and digests, role settings, guide and policy versions, model and provider when known, concise justification, uncertainty, quota observations and applied effects. Retain the permitted versioned settings and guides behind their identifiers. Mark missing legacy fields as unknown. Exclude credentials, private reasoning and unnecessary transcripts. If evidence must be removed, preserve only permitted metadata and the reason it can no longer be consulted. Historical access follows current rights. No historical restore or deterministic reproduction is assumed.
+
+## Selective reassessment and quality monitoring
+
+Extend D03 and D11 to resolve an upstream edition, assertion revision, role guide, rule or model against a frozen dependency index. Show the triggering digest and evidence trail for each affected decision. Traverse links once per original decision and scope. Report missing links, disputed identities and cycles separately. Count a mirrored document once. A source change needs a separate acquisition and rights decision. A rule change that affects only attribution may require a new export without a new factual assessment.
+
+The private decision view shows the previous outcome, published effect, proposed checks, selected revision, current rights and human protections. Return additional work as a list of eligible, excluded and uncertain scopes with measured bounds or unknown cost. Require the exact preview version at submission. A late human ruling cancels the proposed effect. A withdrawn source takes effect before reassessment. Keep independent evidence visible. If an approved release cannot refresh every projection, D15 lists failed effects and replays only those effects.
+
+D16 freezes an ordered population, scope, interval, sampling rule and version, seed, IDs and reasons. Include approvals, refusals and deferrals, plus a separate count of unclassifiable items. Oversample rare outcomes explicitly. D17 reports selection counts, reviews completed, disagreements by role, corrections, unresolved gaps and elapsed time. Report correction rates over completed reviews with the reviewed denominator. Weight by stratum population before estimating a population rate and withhold that estimate when a stratum lacks evidence. A second assessment is an opinion until someone with the correct authority resolves it.
+
+The private audit view uses a named session, and the operations below require the listed bearer or role key. O13 combines these figures with per-role model usage, missing observations, stale sources and spent reservations. An unknown counter never means zero. A reproducible selection requires a durable sample ID even if the underlying population has since changed.
+
+## Further assessment
+
+Retain the [counterexamples](../../reports/sup-004-decision-challenge.md) for future authority-policy comparisons. Check new controller types and authority tiers against applied and pending decisions before introducing a policy.
+<!-- baseline:end -->
+``````

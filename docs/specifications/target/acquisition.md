@@ -65,3 +65,104 @@ Define how to represent incomplete relationship sets from explicit coverage evid
 The [current acquisition contract](../current/acquisition.md) covers explicit private links, applied decision history, recovery, inventory identifiers and authority checks. Under the [catalogue growth decision](../../decisions/README.md), extend qualification to the hosted catalogue after inventory and access checks. Measure lookup costs as the number of receipts grows. Keep partial gaps open until a cited answer is available.
 
 The development intake across four additional disciplines is complete. Maintain the [acquisition controls](../current/acquisition.md) when extending the catalogue. Reassess the [eight reviewed exclusions](../../../app/manual/measurements.md) if new surveys establish compatible scope. Distinguish missing dates, approximations and source-specific labels. Check rights and precision on new evidence before changing any conclusion. Extend provider reporting where independent client context measurements become available.
+
+## Continuity of the acquisition design
+
+Use the [current chapter](../current/acquisition.md) for implemented programmes, source-use review, controlled scheduling, tracing and request links. Preserve the distinctions in the historical design between benefit, confidence, cost, coverage and authorization. A bounded exercise does not qualify daily unattended operation. Require evidence for each discovery dimension and unsuccessful outcome, calibration across audiences, and safe resumption under changed grants, budget, identity and source availability. Keep example pilots distinct from authorized work.
+
+## Historical source · e914c31
+
+Preserved for comparison. Follow the active contracts above.
+
+``````text
+<!-- baseline:start -->
+# Acquisition, research and imports
+
+**Target** · Proposed changes
+
+## Lasting value
+
+**Founder direction.** Prioritize knowledge with lasting value. Real-time coverage is outside scope. Assess what remains useful after the immediate context has passed. A single event can have lasting historical significance. A documented software change can remain useful after that version retires.
+
+**Design guidance.** Keep observations and datasets as evidence when appropriate. For reproducible results, record the method, version and conditions. Preserve irreplaceable observations and distinguish measured values from computed ones. Apply acquisition defaults by domain and refine them for specific needs. A supplied detail may warrant review even when no active search is justified.
+
+## Knowledge requests
+
+**Agreed direction, 20 December.** A human or agent can describe a need without supplying an answer. Preserve the wording and origin. Interpret spelling and intent separately. A request may concern an entire subject, a fact, a relation, a translation, media, a source or a verification. Several requests may share a target. One request may span several targets. Track research assignments separately from requests and admitted knowledge.
+
+**Check existing coverage first.** Return the permitted answer and a direct reference to the relevant passage or fact as soon as the need is met. Record the supporting revision and close the request without dispatching research. Later revisions leave that outcome intact. An article about a person alone cannot answer a question about their marriage. For partial coverage, return what is available and queue only the gap. Clarify ambiguous identities before linking. A verification request may need independent evidence even when a value exists.
+
+**SUP-004 design.** Start each request as proposed. Keep separate histories even when work is shared and record every transition with its reason. Accept a resolved need, ask for clarification on ambiguity or reject an ineligible request with reasons. Derive partial or full satisfaction from the requested parts actually delivered. A completed investigation can return an unknown with supporting evidence. If the requester needs a value, keep that gap visible. Withdrawal affects only the originating request. Abandonment requires a recorded reason. Recheck coverage before dispatch.
+
+Share a target only across compatible identity, predicate, qualifiers, language, period, intended use and access scope. Never merge by spelling alone. The receipt belongs to the requester. Do not expose other requesters or restricted matches. Preserve the completion revision even after correction. Recheck access before displaying it and flag superseded or withdrawn answers.
+
+Large programmes can generate targets incrementally with resumable imports and a searchable archive of closed requests. Retention periods and automation thresholds remain open.
+
+## Discovering related knowledge
+
+**Founder direction.** Examine possible links while preparing the first revision. Use the evidence already gathered to identify related subjects, including those absent from the catalogue. A precise detail can be worth accepting when offered even if actively seeking it would have little benefit.
+
+**Proposed review.** Combine common questions with versioned questions for each applicable type. Ask about specific roles, such as who organized an event, who participated and where it took place. Allow unexpected links. For each question record findings, no evidence in the material checked, inapplicability with a reason, or deferred review. Record the scope checked. A missing answer is an incomplete review. Only evidence can support a claim of absence.
+
+For each finding keep the proposed relation, source location, relevant period or version and identity resolution. Reuse an existing subject, flag ambiguity or retain an identified gap. Distinguish a mention from a supported relation and a classification from an association. Recheck affected answers when evidence changes. A missing target need not block an otherwise supported article.
+
+Decide separately whether to admit supplied evidence, how to represent the detail and whether to spend resources finding more. Preserve precise conditions on a fact. Give it a separate record when it needs independent citation, history or reuse. Allow intake without active search, reassessment on a trigger, or scheduled investigation. Explain the choice using expected impact, uncertainty and cost. Avoid enumerating every possible combination.
+
+## Assessing usefulness
+
+Evaluate benefit to humanity independently of demand. Consider who could benefit, how much, over what period and with what uncertainty. A rare disease can have few requests yet profound consequences for those affected. Record the reasoning alongside three other dimensions — links and gaps in the corpus, user needs and preservation of knowledge at risk.
+
+**Agreed direction, 20 December.** Rate dimensions separately on an extensible 0–100 scale. Store unknown separately from zero. Record the rationale, confidence and decision guide revision for each assessment. Recalculate priority as needs, urgency, dependencies, cost and feasibility change. A low estimate alone cannot justify exclusion.
+
+Anyone may suggest importance. Agents assess it independently. Authorized humans can set a temporary or lasting priority with a reason. Agents cannot override a protected human decision. Each mission has a bounded scope and budget. Discoveries at any depth can return to the global queue for independent prioritization.
+
+Preserve unsuccessful attempts, obstacles and conditions for a new attempt. Distinguish unknown, inaccessible, nonexistent, disputed and indeterminable information. A new source or capability can trigger reassessment.
+
+## Resource allocation and strategic programmes
+
+Initial adjustable shares of available capacity are 30% for benefit to humanity, 25% for completeness and consistency, 15% for user requests, 10% for preservation, 10% for corrections and updates, and 10% for open exploration. Redistribute unused capacity and review outcomes. These targets authorize no spending.
+
+Programmes can run together. Each needs a measurable objective, budget, progress report and stopping conditions. Reserve capacity to attract specific audiences, including people, AI agents and AI engines. Computing examples include AI, operating systems, Windows, Linux, the web, PHP, Linus Torvalds, CPUs and graphics cards. The list is open.
+
+**SUP-004 design.** Fund each programme within the available capacity. Charge shared work once and credit every objective it serves. Define representative questions for each audience. Test a person's ability to find and understand an answer, an agent's ability to retrieve an exact version and an engine's ability to index, cite and refresh permitted facts. Track actual adoption separately. Audience priority never grants access or reuse rights.
+
+### Capacity and scale
+
+After mandatory holds and due reviews, serve due rechecks before new topics. Within each tier select the eligible class furthest below its share of the current allocation. Account for committed and reserved work in the same budget unit. Assign one paying class before dispatch. Honour authorized priority overrides within eligible work. Otherwise choose the oldest due target at the highest effective priority, with stable ID as the final tie-breaker. Record the rule revision, estimated cost, reason and next reconsideration time. Return unused shares to eligible classes for this window. Report aging work and cap recursive discovery per mission.
+
+Keep the backlog in an indexed transactional store. Retain the existing application queue for bounded execution. Import by programme revision and stable item key, checkpoint each page and archive closed requests under a retention policy. The same transaction records the reservation and pending dispatch. Deliver it by stable attempt ID and reconcile a missing acknowledgment before retrying. Recover in-flight reservations before resuming imports. A large declared catalogue does not imply an equally large active queue.
+
+## Proposed pilot · Choose the next question
+
+Start with gaps around known articles. A popular search alone does not establish importance or evidence. Prefer unresolved contradictions, missing links that block navigation, then new subjects. Record the reason and share work across matching requests. A discovery during other work enters the same queue with provenance.
+
+1. SUP-004 freezes two questions each in music and heritage, one unseen per domain, the allowed uses and the budget. A separate curator retains expected answers.
+2. In parallel, check source eligibility and identities. Distinguish work, edition, author and role. A matching name alone cannot establish identity.
+3. The author proposes individual claims with citations. A separate reviewer checks them. A validator decides within delegated authority. Software enforces dates, rights and human protections. Conflicts stay visible for review.
+4. Verify the resulting article, reverse link, export and human reversal. Report decisions, abstentions, quota and cost per supported change. Stop on unknown consumption.
+
+The earlier McCartney link and incorrect Dylan expiry hold are regression cases. A fresh trial requires a new allowance. Broad catalogue intake can follow reliable transfer to unseen questions.
+
+## Role settings and reports
+
+Extend the local role file with explicitly authorized per-run overrides. Compare proposed defaults, role values, overrides and resolved settings before approval. A changed guide creates a new revision. Distinguish guide, schema, policy and model changes. Existing work keeps its frozen settings unless a new hold, grant change or retired setting prevents further dispatch.
+
+Allow declared additional report fields without relaxing required fields. Require explicit outcomes for recusal, missing evidence and unresolved conditions. A recusal cannot stand in for a negative assessment. Show shared provider and upstream dependencies. Generate an operator summary grouped by outcome, unresolved action, evidence location, effect, actor and observed quota window. Show both elapsed time and waiting time. Keep provider account movements separate from per-call usage.
+
+## Application worker
+
+Extend the bounded local worker with a heartbeat, aggregate capacity reservation and a durable handoff across hosts. Check the retrieval grant and per-use policy before each restricted request. Bind the retrieved edition and upstream ID to any extracted assertions. Group related findings under one topic while preserving a separate claim, identity check, approval and effect per assertion. Prefer a known subject. A proposed new subject needs a positive identity, independent collision review and reserved address before admission. Do not generate a second subject to escape a hold.
+
+### Scheduling and recovery
+
+1. Reconcile unresolved leases and withdrawals first. Block dispatch if a human pause, withdrawal, unresolved spend, missing required quota measurement or expired authority applies. An advisory challenge may proceed only with permitted evidence and explicit scope. A later ruling invalidates stale effect previews.
+2. Within each authorized budget, take due rights reviews before ordinary rechecks, then new topics. Apply the capacity and scale rules within tiers. Show deferred work and age by class. Require an operator decision on starvation or an expired window. Never make up a missed schedule by silently replaying it.
+3. The acquisition plan view requests A03 with the plan revision, source policy, role revisions and current limits. Show eligibility, duplicate groups, waiting reasons and known cost bounds. Reserve A17 and the next job in one transaction on start. Recheck scope and issue a single-use attempt lease before dispatch. Include attribution, scope, current evidence and subject revision in the receipt. An identical request returns the prior receipt.
+4. The job view uses O14–O17 and A16–A18. Expose last successful step, actor, confirmed consumption, unresolved requests, active reservations and explicit recovery options. On restart block previously running attempts, reconcile effects and release accounted capacity. A local receipt retry cannot reinvoke the provider. Human cancellation must retain any late usage receipt without applying late content.
+5. The private schedule and plan detail web views use scoped sessions. HTTP and console operations use their listed grants. Before any recurring execution, exercise a stopped worker, a provider refusal and a late human restriction in a one-off private run. An accessible schedule alone grants no permission to run it.
+
+## Future operating conditions
+
+The first recurring study still needs an explicit operating mandate and a verified cost basis. Keep production-scale planning separate from application development. Preserve the [scheduled and incidental acquisition requirements](../../project/exigences.md#f40).
+<!-- baseline:end -->
+``````

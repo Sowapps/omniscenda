@@ -56,3 +56,5 @@ The [hosting guide](app/hosting.md) covers the Apache entry point, HTTPS, storag
 From the repository root, run `python3 -B tools/verify-v1.py --list` for the offline suites or `python3 -B tools/verify-v1.py wiki requests resolve` for a first check. The verifier uses the committed application and temporary data. The separate optics example uses synthetic material.
 
 The [optional acquisition provider](app/manual/provider.md) requires a separately configured worker account. No accounts, credentials, personal settings or production database are included.
+
+Use the [specification register](docs/specifications/README.md) to trace a current interface, its original contract and outstanding work.

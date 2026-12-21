@@ -3,6 +3,7 @@ import argparse
 import json
 from pathlib import Path
 import re
+import subprocess
 import sys
 from urllib.parse import unquote, urlsplit
 
@@ -21,6 +22,10 @@ def load(name):
 
 
 def check(ops, schemas, views):
+    subprocess.run([sys.executable, "-IB", str(ROOT / "tools/dev/spec-integrity.py")],
+                   cwd=ROOT, check=True)
+    spec = DOCS / "specifications"
+    recovered = {spec / row[66:] for row in (spec / "baseline.sha256").read_text().splitlines()}
     errors = []
     for path in ["README.md", "specifications/current/README.md",
                  "specifications/target/README.md", "project/README.md",
@@ -50,12 +55,16 @@ def check(ops, schemas, views):
     for directory in [ROOT, DOCS, ROOT / "app", ROOT / "app/manual", ROOT / "app/catalogue",
                       ROOT / "tools/dev"]:
         for page in directory.glob("**/*.md" if directory == DOCS else "*.md"):
-            for link in re.findall(r"\]\(([^) ]+)\)", page.read_text()):
+            content = page.read_text()
+            if page in recovered:
+                # The verified terminal block preserves paths from a different revision.
+                content = content.split("\n<!-- baseline:start -->\n", 1)[0]
+            for link in re.findall(r"\]\(([^) ]+)\)", content):
                 url = urlsplit(link)
                 if url.scheme or url.netloc or not url.path or url.path.startswith("/"):
                     continue
                 target = (page.parent / unquote(url.path)).resolve()
-                if not target.is_relative_to(ROOT) or not target.is_file():
+                if not target.is_relative_to(ROOT) or (not target.is_file() and not (url.path.endswith("/") and target.is_dir())):
                     errors.append(f"{page.relative_to(ROOT)} links to missing {link}")
     if errors:
         sys.exit("\n".join(errors))

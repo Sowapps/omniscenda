@@ -17,7 +17,7 @@ def git(*args):
 
 def specification_gaps(names):
     paths = [name.decode() for name in names.split(b'\0') if name]
-    product = any(p.startswith(('app/', 'tools/dev/agents/')) and not p.startswith(('app/tests/', 'app/manual/'))
+    product = any(p.startswith(('app/', 'tools/dev/agents/', 'knowledge/', 'knowledges/', 'corpus/')) and not p.startswith(('app/tests/', 'app/manual/'))
                   and not p.endswith('.md') for p in paths)
     if not product:
         return []
@@ -49,6 +49,7 @@ def staged():
         content=git('show',':'+name)
         if re.search(rb'-{5}BEGIN [A-Z ]*PRIVATE KEY-{5}|github_pat_[a-zA-Z0-9_]{20,}|gh[pousr]_[a-zA-Z0-9]{20,}|/mnt/[a-z]/Users/',content):
             raise ValueError('Review sensitive content: '+name)
+    sp.run([sys.executable, '-IB', TOOLS.parent/'spec-integrity.py', '--staged'], cwd=ROOT, check=True)
     if specification_review('--cached'):
         raise ValueError('Implementation and specification must be committed together')
     print('Staged paths and content checked. Review the diff, provenance and release rights separately.')

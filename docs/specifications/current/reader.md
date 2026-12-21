@@ -1,0 +1,64 @@
+# Reading and retrieval
+
+Start with [the wiki](wiki.md) and [reading operations](../../../app/manual/reader.md). Resolve a title, alias, homonym or exact ID in one authorized snapshot. Keep that snapshot through article, citation, traversal and comparison requests where the interface accepts it. Inspect the effective language and fallback for each field. Restrict results, snippets, counts, links and historical revisions according to current access. Avoid treating an empty search as evidence that a private item exists.
+
+For automation use [agent reads](../../../app/manual/agent-reads.md) and the enabled registry. Check source and publication restrictions before reusing a result. The optics routes in the historical appendix have a distinct snapshot and export scope. Verify reader, wiki, comparison, paths, agent reads and history cases against the relevant service.
+
+## Historical source · e914c31
+
+Preserved for comparison. Follow the active contracts above.
+
+``````text
+<!-- baseline:start -->
+# Reading, relations and reuse
+
+**Current** · Implemented locally
+
+## Visitor catalogue on the private service
+
+The composed search result carries lang for its title, type_lang for its type label and context_lang for a nonempty excerpt. The HTML result and standalone disambiguation choices use the language of the displayed excerpt, including a numeric first sentence. Text from a single known language retains its tag. Mixed languages use mul, unknown language uses und and nonlinguistic content uses zxx. A composite measurement with an untagged citation title uses und. The loopback service describes its JSON routes at `GET /openapi.json`. HEAD returns headers only. Neither requires credentials. The description includes configured visitor routes and identifies protected POST bodies, bearer requirements and roles. It omits CLI-only worker assignments. Current authority, cross-field conditions, evidence and output detail remain subject to the individual contracts.
+
+Composed search accepts a constrained measurement expression such as `monument >300m`, `monument hauteur d’origine >= 0,3 km` or `monument current height < 400 m`. Only known monument types with unambiguous supported measurements qualify. Current height is the default. The response names the measurement, scope, source and recorded period when available. It cannot infer an original height from current height. A blank query has no hits. Date and year pages distinguish cited events from publication dates and explain exclusions. The calendar uses chronological order without an approved importance comparison. The method is displayed in the reader. Exported items preserve the context text.
+
+GET and HEAD requests require no credentials on loopback. A disabled reader returns 403. Responses use no-store. Only explicitly published, allowed subjects with readable source terms enter the projection. Internal checks, private workspace records and drafts have no automatic release path.
+
+- `/api/reader?lang=fr` returns JSON with the requested language and a list of articles. Supported language families are French and English with optional two-letter region. Titles, leads and section fields use reviewed text of the same revision. The response exposes actual field languages, including fallbacks.
+- `/api/reader/export?id=ID&lang=fr` returns one authorized JSON attachment or 404. `/api/reader/package?lang=fr` returns the complete exportable projection. Each export checks article and source terms. The browser rechecks the current selection and export after receipt. The offline package tool compares two reads before writing a new file.
+- Each article carries an opaque ID, title-based slug with encoded ID suffix, type, revision, original language, lead, sections, facts, references, attribution and directed relations. Source IDs are local to an article. Facts carry a value, status, explanation and source references. An unknown value is null. Uncertainty remains explicit. Chronologies use documented dates and marked years. Discographies use marked releases.
+- See [composed retrieval](publication.md) for search against visible subjects and included passages. Part, subtype, instance and thematic links remain distinct. Reverse links are computed among visible subjects. Generic links yield to more specific relationships. A shared title is insufficient to join two subjects.
+
+A sealed import or a released proposal supplies the visitor catalogue. The authenticated queue shares its store. Protected acquisitions keep the original excerpts in review even after content approval. Visitor admission produces a separately filtered article.
+
+## Public history and reuse
+
+The composed JSON page, search, download and notice routes accept a French or English language with an optional two-letter or three-digit region. Selection prioritizes reviewed fields at the requested revision. Region-specific results retain their own edition. Canonical paths, package interface language and media use the base language. The document title and included text carry actual language tags. Use the same language preference for refresh.
+
+Run `python3 -B bin/page-inspect.py PACKAGE [--expect FILE] [--expected-digest HEX]` with local file access, no credentials or server. It validates a version 1, 2 or 3 package and emits an ordered inventory, languages, references, attribution, media descriptors and omissions. Optional JSON expectations compare selected fields and ordered arrays. Exit 0 indicates success, 1 invalid input, 2 invalid command and 3 differences. A digest verifies bytes against an expected value. It conveys no permission.
+
+In composed mode, anonymous GET or HEAD `/{locale}/history/{id}` and `/{locale}/sources/{key}` give localized reading views. JSON counterparts `/api/reader/history/{id}` and `/api/reader/sources/{key}` take optional `lang`. Both honor the regional locale for JSON and current reader restrictions. Missing and inaccessible items return 404. Positive integer `from` and `to` select historical versions. By default compare the latest two visible revisions. Results include permitted article fields, bounded changes and revision numbers. `related` lists linked articles. `impact` identifies composed pages and selections affected by the comparison in the current layout. `comparisonOmitted` signals withheld or unmatched fields. `impactIncomplete` warns that the affected set may be partial. Source keys come from the citations view. Unknown editions remain separate and may represent the same original. Source details include authorized references, uses, attribution and linked public claims.
+
+Anonymous GET or HEAD `/api/reader/notices/{id}` takes `edition`, optional `revision`, `lang`, `node` and `schema`. Supply the original package schema (2 or 3) to keep it on refresh. The edition alone cannot identify the package version and the default is 2. For a selective download, send the original `selection.node_path` joined by `/` as `node`. The response preserves the selected path or advises stopping reuse if it is unavailable. A unique valid section ID survives text changes. Composed pages can preserve links across translations and edits by matching an unambiguous set of retained citations. Previously issued text fragments can resolve as HTML aliases while visible and uniquely attributable. An ambiguous fragment, a withdrawn section or an old package path can require a new selection. It compares a page with the current exportable catalogue and returns an advisory status and refresh location. Unavailable IDs always yield the same stop-use advice. No subscriptions, remote deletion or private lookup. A changed edition can reflect other pages. Verify the actual selection locally before reuse.
+
+Run `python3 -B bin/page-package.py PACKAGE --inventory --expected-digest HEX` with OS read access to verify a full edition, page or extract against a separately retained manifest digest. The JSON inventory describes revisions and explicit dependencies. `--render` reconstructs readable text. Integrity alone cannot prove current permission or factual accuracy.
+
+With local file access, `python3 -B bin/page-refresh.py PREVIOUS CURRENT --expected-digest HEX` verifies the two packages, checks the expected current manifest and reports changes, omissions and possible withdrawals. A full catalogue comparison returns one `page_absent` per missing page sorted by identifier. Each notice includes `page_id` for public identifiers. A dependency_absent notice can name the removed public source ID (including a revision-scoped key such as `child:7:s2`) or the asset ID and rendition digest in dependencies. Absence alone does not establish a legal withdrawal. A forced kill before replacement can leave a private staging file. Verify the last good copy and the process exit before clearing it. Add `--refresh DEST` for atomic replacement of a matching previous file or creation at a new path. Keep a separate original for repeat comparison. An incompatible selection stops refresh. Regional packages keep the requested locale in lowercase. Offline refresh refuses a different locale, including a change from `en-ca` to `en`. Earlier packages that only record the base language cannot establish which variant was requested. Use a private local directory whose writers honor the same lock.
+
+## Optics HTTP API
+
+| ID | HTTP | Input summary | Output | Availability | Auth |
+| --- | --- | --- | --- | --- | --- |
+| R01 | `POST /v1/search` | Snapshot, text or identifier, language, limit, cursor | Visible candidates and next cursor | Opt-in | None |
+| R02 | `GET /v1/knowledge/{id}` | ID, snapshot, optional max depth | Exact record, revision, context, omissions or abstention | Default | None |
+| R03 | `GET /v1/citations/{id}` | Citation ID, snapshot | Source edition, locator, permitted quotation or reason | Default | None |
+| R04 | `POST /v1/traverse` | Snapshot, target, relation role, direction, depth, bound | Visible nodes, edges and limits | Opt-in | None |
+| R05 | `POST /v1/exports` | Snapshot, 1–16 distinct targets, optional format | Local package manifest, digests and omissions | Opt-in | None |
+
+R05 writes to the configured host state. The [navigation schemas](../../../tools/prototypes/w06/contracts/navigation.schema.json) carry exact field constraints.
+
+## Private workspace
+
+`list` receives `{}` and returns actor, version, records, queue, missions, history and operational status. `export` receives a record ID and returns one available record. The [record contract](../../../app/src/PrivateV1/Workflow.php) uses one UTF-8 string for each title, description, claim and quotation. No language variants are stored. The pilot has English interface labels and displays supplied text unchanged.
+
+The private Reader indexes every returned record separately, including its claim, quotation and source metadata. A software test admitted as a record can therefore appear in search and related records. The Wiki tab renders the supplied description verbatim, then a dated claim, citation and evidence. It does not assemble a contextual article from multiple claims.
+<!-- baseline:end -->
+``````

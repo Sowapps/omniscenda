@@ -12,7 +12,7 @@ Omniscenda brings durable knowledge from different disciplines into one referenc
 
 ## Development status
 
-The product includes the bilingual wiki, technical records, personal requests, shared research targets, acquisition planning, evidence, decisions, administration, CLI, HTTP and offline reuse. The request catalogue supplies example questions. It is not a populated knowledge base. A new local install includes the project article.
+The product includes the bilingual wiki, technical records, personal requests, shared research targets, acquisition planning, evidence, decisions, administration, CLI, HTTP and offline reuse. The request catalogue supplies prompts. A fresh installation also has the project article and the reviewed [distribution catalogue](../../app/catalogue/README.md). The distribution contains approved editorial text and references. The evidence and work behind these records require separate custody.
 
 The optional provider requires separate qualification. Operational scale, provider quality, licensing and release authorization remain independent questions. The previous synthetic acceptance covered one revision. Never carry its verdict forward automatically.
 

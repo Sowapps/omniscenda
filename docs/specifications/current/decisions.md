@@ -1,0 +1,36 @@
+# Review, decision and implementation
+
+Use [the decision manual](../../../app/manual/decisions.md) for D01–D19, exact input shapes, preconditions, failures and receipts. Check the actor, grant, role independence, current assignment and subject revision. Claim findings require their own support. Preview and recording precede application. Inspect the resulting effects and retry only eligible failures with the appropriate receipt. An accepted draft may still lack an applied publication.
+
+The operator permits an autonomous AI chain subject to the same authority and independence checks. A human may intervene. Retain the special protection of explicit human decisions. Objection, reopening and supersession preserve the earlier record. Source or rights changes can make an otherwise valid conclusion unreadable. Recheck the permitted scope before exposing the trace. Verify decisions, editorial roles, lineage, origins and withdrawal. The earlier workflow in the appendix has its own operation vocabulary.
+
+## Historical source · e914c31
+
+Preserved for comparison. Follow the active contracts above.
+
+``````text
+<!-- baseline:start -->
+# Evidence, decisions and reversal
+
+**Current** · Implemented locally
+
+Use the private mutation envelope with proposal `id` and `reason`. HTTP uses POST with the role bearer key. The CLI uses the matching operation and a private role key file. A successful receipt returns the proposal ID, version and status. Re-read `list` to see the source decision, assessor and effects on published records.
+
+| HTTP and CLI | Permitted actor | Effect |
+| --- | --- | --- |
+| `/api/allow` · `allow` | Validator or founder | Admit evidence for review |
+| `/api/exclude` · `exclude` | Validator or founder | Restrict the source edition and re-evaluate affected visibility |
+| `/api/assess` · `assess` | Reviewer or founder | Require `verdict` and a reason after source admission. Store the assessor and bind the finding to the proposal, subject revision, author, record and evidence. |
+| `/api/approve` · `approve` | Validator or founder | Apply an eligible revision or confirm a current approval under the human control rules |
+| `/api/changes` · `changes` | Validator or founder | Request a correction |
+| `/api/reject` · `reject` | Validator or founder | Reject the pending proposal |
+| `/api/withdraw` · `withdraw` | Validator or founder | Withdraw a current approval |
+| `/api/reconsider` · `reconsider` | Founder | Use article ID, reason and a boolean published flag. With sourceId, hold or release every use of its URL. For media use asset ID and integer assetRevision, omitting sourceId. |
+
+Role eligibility is only the first check. The service rejects superseded decisions, self-approval and delegated overrides of protected human decisions. A paused or finished mission blocks approval. The founder can still withdraw approval or exclude evidence. A business refusal returns HTTP 409. [Workflow implementation](../../../app/src/PrivateV1/Workflow.php) · [Rehearsal and limits](../../reports/sup-004-private-acquisition.md)
+
+**Verdict.** Only `supported` allows delegated approval or a new delegated release. A finding of `contradicted`, `ambiguous` or `insufficient` remains in history and stops automated handoff. An authorized human retains discretion under the independence rules. A reviewer can separately return `decline` to the dispatcher without assessing the proposal. A free-text opinion alone cannot substitute for a verdict. The service checks the explicit decision and its binding. It cannot verify the truth of the reason.
+
+**What can be reconstructed.** The private `list` history includes the successful action, actor, role, time, reason, version and result. Proposal decisions include an evidence digest. The legacy workflow does not capture model settings or guide versions. A pending proposal with an admitted source and only a legacy opinion can receive a new assessment. Resuming a mission changes its status. It does not reassess a closed decision with today's settings. An identical request replay can return the existing receipt.
+<!-- baseline:end -->
+``````

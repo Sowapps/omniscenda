@@ -12,3 +12,5 @@
 | Prepare a development checkout | [Developer tools](../tools/dev/README.md) |
 
 Use this index as the main link hub. Keep one owner for each contract and link to it from summaries. Run `python3 -IB tools/dev/docs.py find A19` from the repository root to look up an operation without a server or login.
+
+Use the [specification register](specifications/README.md) to trace a current interface, its original contract and outstanding work.

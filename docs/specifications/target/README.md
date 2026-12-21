@@ -10,7 +10,7 @@ This directory contains outstanding design work. Its examples are candidate cont
 
 ## Recover the original contracts
 
-Under the [contract recovery decision](../../decisions/README.md), reconcile all nineteen original specification files with the current service. Retain the full baseline, newer changes, decision authority, tests and open gaps. Inventory the original requirements, proposals, open questions, dated decisions and storage studies. Check for omissions during future development. Preserve the distinction between historical descriptions and supported interfaces.
+Maintain the [reconciliation](../reconciliation.md) and original decision scope under the [contract recovery decision](../../decisions/README.md). Obtain new evidence for every unqualified scenario before closing it. Verify the active contracts against each release independently of the preserved source.
 
 On a disposable copy compare all approved records, revisions, metadata, evidence custody, links, media and withdrawal conditions across a reversible storage trial. Verify exact reconstruction, idempotence, interruption, corruption and missing dependencies. Preserve the deployed reader and its installation contract. Permanent format, deployment and acceptance require separate decisions.
 
@@ -35,3 +35,34 @@ Record any unchanged contract and reason in the review.
 The [interface review](../../decisions/README.md) covers existing screens. Keep
 the [visual checks](../../design/README.md) for subsequent changes. Track any
 remaining screen-specific defect explicitly in the affected chapter.
+
+## Outstanding cross-domain work
+
+- [Composition](composition.md) ties the authoring model to the ordered tree, media, portability and downgrade checks.
+- [Publication](publication.md) covers inclusion, dates, identity, release policy and retrieval.
+- [Qualification](qualification.md) tracks end-to-end acceptance, capacity, migration and restoration.
+
+Use [reconciliation](../reconciliation.md) to compare the preserved design with later implementation. Historical examples below are scoped to their original service. They do not automatically add new release obligations.
+
+## Historical source · e914c31
+
+Preserved for comparison. Follow the active contracts above.
+
+``````text
+<!-- baseline:start -->
+# Target technical specification
+
+Use this directory for design proposals and remaining qualification criteria. The [current application specification](../current/application.md) owns the implemented transport, authorization and screen inventories. The active development review tracks defects separately from new design. The frozen pre-integration inventory is preserved at d17f24c.
+
+- [Cross-domain qualification](qualification.md) · End-to-end criteria, model execution, capacity and future deployment
+- [Reading](reader.md) · Structured search beyond V1, regional variants and independent retrieval
+- [Composition](composition.md) · Portable documents, inclusion and extensions
+- [Publication](publication.md) · Address policies, search and delivery
+- [Acquisition](acquisition.md) · Lasting value, coverage, priority and proposed pilot
+- [Decisions](decisions.md) · Source assessment, quality monitoring and policy changes
+
+## Acceptance and transfer
+
+For a new operation document inputs, result, access, errors and affected consumers. Publish the exact contract in the application catalogue once implemented. Check CLI, HTTP and web against the same revision. Preserve unresolved differences and the decision evidence. An interface registration alone cannot establish functional acceptance.
+<!-- baseline:end -->
+``````
