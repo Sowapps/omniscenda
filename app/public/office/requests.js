@@ -7,7 +7,23 @@ export async function render(ui) {
     "partially-satisfied":t("Réponse partielle","Partially answered"),
     rejected:t("Refusée","Declined"), abandoned:t("Classée sans suite","Closed")
   };
-  const current = row => row.history?.findLast(e => e.revision === row.revision && e.assessment)?.assessment;
+  function current(row) {
+    const history = row.history || [];
+    for (let i = history.length - 1; i >= 0; i--) {
+      const event = history[i];
+      if (event.revision === row.revision && event.assessment) return event.assessment;
+    }
+  }
+
+  function localReference(url) {
+    if (typeof url !== "string" || !url.startsWith("/") || url.startsWith("//")) return false;
+    try {
+      return new URL(url, location.origin).origin === location.origin;
+    } catch {
+      return false;
+    }
+  }
+
   const isAvailable = part => part.answerStatus === "available" && !!part.answer;
   const isUnavailable = part => ["withdrawn", "restricted", "superseded"].includes(part.answerStatus);
   const isAnswerPart = part => part.answerStatus || part.answer || part.disposition === "answered";
@@ -65,9 +81,7 @@ export async function render(ui) {
         node.append(el("p", {}, el("strong", {}, answer.label), value && " · " + value));
         for (const ref of answer.references || []) {
           const label = [ref.title || ref.subjectId, ref.locator, "v" + ref.revision].filter(Boolean).join(" · ");
-          const local = ref.url?.startsWith("/") && URL.canParse(ref.url, location.origin)
-            && new URL(ref.url, location.origin).origin === location.origin;
-          node.append(el("p", {}, local ? el("a", {href:ref.url}, label) : label));
+          node.append(el("p", {}, localReference(ref.url) ? el("a", {href:ref.url}, label) : label));
         }
       } else if (isAnswerPart(part)) {
         const message = part.answerStatus === "superseded"
