@@ -2,6 +2,8 @@
 
 ## Typed search
 
+For the initial corpus decision, preserve the subject of a linked measurement from the public projection through search and request resolution. Hide a fact when its target is not authorized. Check both reader APIs and the technical view with an accessible target and after withdrawal.
+
 Extend the [current measurement comparisons](../current/wiki.md) beyond the eight supported subject groups. Model explicit property identifiers, equivalent units beyond metres and kilometres, translations, uncertainty, negative measurements, validity intervals and source precedence. Evaluate the intended audience, evidence quality and genuinely comparable subjects before adding an example group. A supported query does not guarantee catalogue coverage.
 
 Extend clarification beyond bridge dimensions. Explain on the result page why the presence of a matching component does not make the container an instance of its class. Verify independent ranking and complete ancestry across nested, composed and multiply included articles. Support human usability assessment with representative catalogues, ordinary lookups and empty states. Track conflicting evidence without exposing restricted data. Preserve current query, language, edition and cursor protections.
