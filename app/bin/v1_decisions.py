@@ -12,6 +12,11 @@ OUTCOMES = {
 }
 VERDICTS = ("supported", "contradicted", "insufficient", "ambiguous")
 DAY = 86400
+EDITORIAL_MANDATES = {
+    **dict.fromkeys(("D02", "D04", "D05"), ("reviewer",)),
+    **dict.fromkeys(("D06", "D07", "D12", "D13", "D15", "D18", "D19"), ("validator",)),
+    "D11": ("reviewer", "validator"),
+}
 
 
 def number(data, key, low=1, high=2**63 - 1):
@@ -59,6 +64,10 @@ def revision(row, data, key="revision"):
 
 
 def allowed(ctx, op):
+    mandates = EDITORIAL_MANDATES.get(op)
+    if mandates and ctx.actor.get("kind") == "agent" and "editorialRole" in ctx.actor:
+        return (ctx.actor["editorialRole"] in mandates and ctx.actor.get("controller") == ctx.user
+                and op in ctx.actor.get("actions", ()))
     return ctx.admin or op in ctx.actor.get("actions", [])
 
 
@@ -72,6 +81,8 @@ def principal(ctx):
         "controller": identifier(ctx.actor.get("controller")),
         "kind": choice(ctx.actor, "kind", ("human", "agent", "service")),
         "founder": ctx.admin,
+        **({"editorialRole": ctx.actor["editorialRole"]}
+           if ctx.actor.get("kind") == "agent" and "editorialRole" in ctx.actor else {}),
         **{key: ctx.actor[key] for key in ("grantId", "grantRevision", "model", "provider")
            if key in ctx.actor and type(ctx.actor[key]) in (str, int)},
     }
@@ -81,6 +92,10 @@ def independent(actor, row):
     controller = row.get("authorController")
     return bool(isinstance(controller, str) and controller
                 and actor["controller"] != controller and actor["id"] != row["owner"])
+
+
+def separate(first, second):
+    return first["id"] != second["id"] and first["controller"] != second["controller"]
 
 
 def subject(ctx, kind, key):
@@ -191,6 +206,17 @@ def review_job(ctx, case):
     return ctx.get("job", case["jobId"], optional=True) if case.get("jobId") else None
 
 
+def check_reassessment(ctx, case, row, actor):
+    if not case.get("jobId") or not (case.get("openedBy") or actor.get("editorialRole")):
+        return
+    predecessor = ctx.get("decision", case["predecessorId"])
+    if actor.get("editorialRole"):
+        check_protection(ctx, actor, case["kind"], row, predecessor["id"])
+    earlier = ctx.get("review", predecessor["reviewId"], predecessor["reviewRevision"])
+    require(separate(actor, predecessor["authority"]) and separate(actor, earlier["assessment"]["actor"]),
+            "Reassessment requires independence from the preceding reviewer and validator.", 403)
+
+
 def review_conflicts(ctx, case, actor):
     try:
         row = current_review_subject(ctx, case)
@@ -200,6 +226,12 @@ def review_conflicts(ctx, case, actor):
         return ["stale-subject"]
     if not independent(actor, row):
         return ["shared-author-controller"]
+    try:
+        check_reassessment(ctx, case, row, actor)
+    except Problem as exc:
+        if exc.status != 403:
+            raise
+        return ["reassessment-authority"]
     if (case["status"] in ("claimed", "assessed") and valid_assignment(ctx, case)
             and not abstained(case)):
         if case["status"] == "claimed" and case.get("jobId") and not job_accepts_review(
@@ -250,7 +282,7 @@ def review_show(ctx, data):
             "controllingDecisionId": controlling(ctx, case["kind"], current),
             "effectiveDecisionId": current.get("decisionId"),
             "currentSettings": configuration(ctx),
-            "canReopen": allowed(ctx, "D11") and ctx.actor.get("kind") == "human",
+            "canReopen": can_reopen(ctx, case["kind"], current),
             "assessmentCurrent": bool(assessment and not abstained(case) and valid_assignment(ctx, case)
                                       and snapshot == assessment["evidence"]
                                       and row["revision"] == current["revision"])}
@@ -299,7 +331,8 @@ def review_claim(ctx, data):
     revision(case, data)
     actor = principal(ctx)
     conflicts = review_conflicts(ctx, case, actor)
-    require(not conflicts, ", ".join(conflicts), 403 if "shared-author-controller" in conflicts else 409)
+    require(not conflicts, ", ".join(conflicts),
+            403 if set(conflicts) & {"shared-author-controller", "reassessment-authority"} else 409)
     duration = number(data, "duration", 1, DAY)
     row = current_review_subject(ctx, case)
     assignment = {"id": new_id("assignment"), "actor": actor,
@@ -334,6 +367,7 @@ def review_assess(ctx, data):
     actor = assigned_actor(ctx, case, data)
     row = current_review_subject(ctx, case)
     require(independent(actor, row), "Independent reviewer required.", 403)
+    check_reassessment(ctx, case, row, actor)
     job = review_job(ctx, case)
     require(not case.get("jobId") or job_accepts_review(job, submitting=True),
             "Reassessment is no longer active.", 409)
@@ -470,8 +504,13 @@ def review_for_decision(ctx, actor, kind, row, spec, predecessor, *, applying=Fa
         require(ctx.get("decision", predecessor)["recordedAt"] <= case["openedAt"],
                 "Assessment predates the predecessor.", 409)
     reviewer = assessment["actor"]
-    require(independent(actor, row) and independent(reviewer, row)
-            and actor["controller"] != reviewer["controller"] and actor["id"] != reviewer["id"],
+    if reviewer.get("editorialRole") == "reviewer":
+        from v1_accounts import authorize as authorize_actor
+        from v1_core import Context
+        active = authorize_actor(Context(ctx.db, ctx.home, reviewer, "D04", ctx.domain, ctx.now))
+        require(active.get("editorialRole") == "reviewer" and active["controller"] == reviewer["controller"],
+                "Review authority changed.", 403)
+    require(independent(actor, row) and independent(reviewer, row) and separate(actor, reviewer),
             "Separate author, reviewer and validator controllers are required.", 403)
     require(evidence_snapshot(ctx, row) == assessment["evidence"], "Reviewed evidence changed.", 409)
     if kind == "proposal":
@@ -667,10 +706,40 @@ def dependency_index(ctx, dependency):
             "uncertain": uncertain, "estimatedCost": None}
 
 
+def check_reopening(ctx, actor, kind, row, decision_id):
+    if actor["kind"] == "human":
+        return
+    require(independent(actor, row), "Reopening requires independence from the author.", 403)
+    check_protection(ctx, actor, kind, row, decision_id)
+
+
+def can_reopen(ctx, kind, row):
+    if not allowed(ctx, "D11"):
+        return False
+    if ctx.actor.get("kind") == "human":
+        return True
+    if ctx.actor.get("kind") != "agent" or "editorialRole" not in ctx.actor:
+        return False
+    decision_id = controlling(ctx, kind, row)
+    if not decision_id or row["status"] not in ("pending", *OUTCOMES.values()):
+        return False
+    try:
+        check_reopening(ctx, principal(ctx), kind, row, decision_id)
+    except Problem as exc:
+        if exc.status != 403:
+            raise
+        return False
+    return True
+
+
 def reopen(ctx, data):
     actor = principal(ctx)
-    require(actor["kind"] == "human", "Reopening requires human authority.", 403)
+    require(actor["kind"] == "human" or actor.get("editorialRole") in EDITORIAL_MANDATES["D11"],
+            "A human operator or a granted reviewer or validator mandate is required.", 403)
     decision = ctx.get("decision", data.get("id"))
+    kind = decision["kind"]
+    row = subject(ctx, kind, decision["subjectId"])
+    check_reopening(ctx, actor, kind, row, decision["id"])
     key = scoped_key("reopen", ctx, ctx.user, identifier(data.get("requestId")))
     binding = digest(data)
     existing = ctx.get("review", key, optional=True)
@@ -678,8 +747,6 @@ def reopen(ctx, data):
         require(existing["requestBinding"] == binding, "Request ID already used.", 409)
         return {"review": existing, "job": ctx.get("job", existing["jobId"]),
                 "effectiveDecisionId": existing["effectiveDecisionIdAtOpen"]}
-    kind = decision["kind"]
-    row = subject(ctx, kind, decision["subjectId"])
     revision(row, data)
     require(controlling(ctx, kind, row) == decision["id"], "Controlling decision changed.", 409)
     require(row["status"] in ("pending", *OUTCOMES.values()), "Subject cannot be reopened.", 409)
@@ -707,7 +774,7 @@ def reopen(ctx, data):
         require(any(item["decisionId"] == decision["id"] for item in analysis["eligible"]),
                 "Selected decision is outside the dependency preview.", 409)
     from v1_roles import freeze_role_run, reassess_role_run
-    previous_case = ctx.get("review", decision["reviewId"])
+    previous_case = ctx.get("review", decision["reviewId"], decision["reviewRevision"])
     previous_job = ctx.get("job", previous_case["jobId"]) if previous_case.get("jobId") else None
     job = ctx.save("job", new_id("job"), {
         "roleRun": reassess_role_run(ctx, previous_job) if previous_job else freeze_role_run(ctx),
@@ -721,6 +788,7 @@ def reopen(ctx, data):
         "scope": scope, "reason": reason, "sampleId": sample_id,
         "challengeId": trigger["id"] if trigger else None, "dependencyAnalysis": analysis,
         "effectiveDecisionIdAtOpen": row.get("decisionId"),
+        **({"openedBy": actor} if actor.get("editorialRole") else {}),
     })
     return {"review": review, "job": job, "effectiveDecisionId": row.get("decisionId")}
 
@@ -813,6 +881,8 @@ def reconcile(ctx, data):
     row = subject(ctx, decision["kind"], decision["subjectId"])
     require(row["revision"] == effect["subjectRevision"] and row.get("decisionId") == decision["id"]
             and controlling(ctx, decision["kind"], row) == decision["id"], "Effect has been superseded.", 409)
+    if ctx.actor.get("kind") == "agent" and "editorialRole" in ctx.actor:
+        check_protection(ctx, principal(ctx), decision["kind"], row, decision["id"])
     return save_update(ctx, "notice", effect, status="queued", reconciliationReason=field(data, "reason"))
 
 

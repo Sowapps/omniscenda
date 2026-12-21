@@ -2,17 +2,13 @@
 
 ## Initial reference corpus
 
-During qualification of the [21 December initial corpus decision](../../decisions/README.md), require the eligibility check and submission to agree on incomplete discovery answers. Exercise an adopted partial questionnaire, resume the same proposal, complete it and submit it once. Recheck active reviewer authority at decision and application time without invalidating previously applied decisions.
-
-Verify a named worker service under the automated programme author. The service must stay within its execution duties and lose access when the author is suspended or expires. Check that the ordinary author cannot issue grants, report capacity or perform independent review. Limit delegated registration of imports to explicit domain authority and preserve ownership across retries.
+The [current acquisition contract](../current/acquisition.md) covers delegated workers and imports, questionnaire checks, independent verification, review and application. The remaining work concerns attribution across channels, provider telemetry and deployment qualification.
 
 Under the [21 December initial corpus decision](../../decisions/README.md), build real, reusable articles in the ordinary catalogue across the eight subject groups in the [comparison guide](../../../app/manual/wiki.md). Keep demonstration records isolated. Identify the initial programme and preserve each need's origin through assessment, research, decision and correction. Exercise the available intake channels with a primary route and complementary cases selected for their usefulness. Choose the primary route on evidence from a pilot. Equal shares are unnecessary.
 
 Verify that overlapping needs can share research without losing their distinct origins or exposing private receipts. Retry an import without duplicate work. A request, an import or a discovery alone cannot approve a fact. Count only complete articles for the agreed scope with checked identities, cited measurements, applicable dates, permitted uses, an applied editorial decision and verified reader results. Record rejected, disputed and missing evidence separately.
 
-Apply the [editorial autonomy requirement](decisions.md) to programmes, private requests, discoveries, contributions and structured imports. Authorized AI agents must be able to plan, acquire, register imports, verify evidence and permitted uses, draft, review, validate, apply and recheck reader visibility without a human checkpoint. Exercise normal console operations and authorized resumption from another channel. Verify that the application records real agent identities, with no simulated human account or founder credential used for agent work.
-
-Complete live cross-channel qualification beyond the [tested handoffs](../current/acquisition.md). Exercise each remaining transition under the intended identities, including import registration, evidence authentication and independent decisions. Check origin, current grants, revision, reason and receipt after an interruption. Preserve the existing item and keep changes attributable to the acting principal.
+For the [editorial autonomy requirement](decisions.md), retain the links between each intake, the resulting proposals and the applied decisions within the product. Verify native cross-channel provenance without requiring a private mapping file. Keep the text of private requests out of reader results.
 
 Extend authorized discovery beyond the first page of each work list. Link results and imports to programmes without exposing private request contents. Check recovery for incomplete or ambiguous claims through every available interface.
 

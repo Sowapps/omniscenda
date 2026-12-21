@@ -1,5 +1,11 @@
 # Access and transport
 
+## Delegated editorial accounts
+
+The 21 December editorial revision extends O03 with an optional `editorialRole` for named agents. Choose exactly one of author, verifier, reviewer or validator and omit the controller. Each has a distinct identity and controls its own actions. Use O07 for explicit operations, expiry, ceiling and domain. Roles carry no implicit grants. A programme service may use the author as controller for execution. Suspension or expiry of that author stops the service. Human and legacy accounts retain their controller model. The [account guide](../../../app/manual/accounts.md) gives the operation matrix, registration fields and errors.
+
+The Office registration form offers the same optional role. Use the actor console or HTTP interface for agent actions. Browser sessions remain personal. Tests cover forbidden delegation, expiry, suspension, identity separation, restored authority and credential recovery.
+
 | Entry | Authentication | Request and result |
 |---|---|---|
 | GET /fr/wiki/ and /en/wiki/ | Anonymous by default. Restricted mode requires reader access. | Optional q, localized HTML. A subject slug opens a page. |

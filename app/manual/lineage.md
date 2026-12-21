@@ -94,7 +94,9 @@ operation records only the profile decision.
 
 Use `source:profile`, `source:revise` and `source:impact` with a personal key
 or the corresponding HTTP operations with a bearer key or personal session.
-A profile revision needs a delegated human operator and an idempotency key.
+A profile revision needs S02 and an idempotency key. A delegated verifier
+may create a profile or amend a verifier decision. A human ruling remains
+protected against automated changes. Use a named key for an agent.
 The decision layer checks support at preview, recording, application and
 publication. The visitor projection checks current permissions again before
 serving an article or a previous revision.

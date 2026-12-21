@@ -1,5 +1,11 @@
 # Acquisition and decisions
 
+Under the 21 December editorial revision, named agents can carry a proposal through the ordinary decision and reading interfaces. Separate the author, evidence verifier, reviewer and validator. Use the [mandate matrix](../../../app/manual/accounts.md) and current domain grants. Humans can review, challenge and replace outcomes under existing protections. No human editorial decision is required for an automated case.
+
+A26 registers an import package and A29 imports request targets. Both accept the founder or an authorized author agent. A29 maintains separate author checkpoints. In a programme the service leases and reports the attempt and accounts for its reservation. P14 authenticates retained evidence independently of the author. A verifier may revise an edition profile with S02 and must preserve a human ruling. P07 and P08 check any adopted discovery questionnaire against the current draft. An incomplete questionnaire returns a conflict.
+
+D04 records the review. D06, D07 and D13 require a separate validator, matching revisions and a live dedicated reviewer mandate. D11 permits an independent reassessment of an automated decision. A protected human decision cannot be superseded by automation. After application, verify the reader projection with R01 and R02. Reassess coverage with A23. A private request and a direct draft still have separate identities. Keep their association in a private receipt when no native binding exists.
+
 Unless explicitly marked local, operations below require an authorized actor in the relevant domain. A job, personal request, subject and editorial decision each have their own identity and lifecycle. Use the contract lookup for required path fields, revision numbers, responses and grants.
 
 | Stage | Entry and result |

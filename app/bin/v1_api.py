@@ -104,7 +104,9 @@ def handle(ctx, data):
     elif ctx.op.startswith("S"):
         import v1_lineage as module
         if ctx.op == "S02":
-            require(ctx.actor["kind"] == "human", "A human source operator is required.", 403)
+            require(ctx.actor["kind"] == "human" or (ctx.actor["kind"] == "agent"
+                    and ctx.actor.get("editorialRole") == "verifier" and ctx.actor["controller"] == ctx.user),
+                    "A human operator or delegated source verifier is required.", 403)
     elif ctx.op.startswith("R"):
         import v1_reader as module
     elif ctx.op <= "O08":

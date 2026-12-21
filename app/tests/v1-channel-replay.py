@@ -24,6 +24,8 @@ RIGHTS = {"cite": True, "retain": True, "display": False,
 
 
 class ChannelReplay(unittest.TestCase):
+    automated = False
+
     def setUp(self):
         self.home = Path(self.enterContext(tempfile.TemporaryDirectory())).resolve()
         keys = self.home / "keys"
@@ -33,14 +35,16 @@ class ChannelReplay(unittest.TestCase):
         key_file.touch(mode=0o600, exist_ok=False)
         key_file.write_text(self.founder, encoding="ascii")
 
-        self.curator, curator = self.account("curator", [
+        imports = ["A26", "A29"] if self.automated else []
+        self.curator, curator = self.account("curator", imports + [
             "P10", "P05", "A01", "A03", "A08", "A09", "A11", "A12", "A13", "A14", "A15",
         ])
         self.worker, self.worker_id = self.account(
             "worker", ["A08", "A27", "A10", "A18"], kind="service", controller=curator,
         )
         self.reviewer, self.reviewer_id = self.account("reviewer", ["D01", "D02", "D04"])
-        self.validator, self.validator_id = self.account("validator", ["D06", "D07", "D13", "P14"])
+        self.validator, self.validator_id = self.account("validator", ["D06", "D07", "D13"])
+        self.verifier, _ = self.account("verifier", ["P14", "P13", "S02"])
         self.assertEqual(len({"founder", curator, self.reviewer_id, self.validator_id}), 4)
         self.assertEqual(self.call(self.worker, "O01")["controller"], curator)
 
@@ -55,6 +59,9 @@ class ChannelReplay(unittest.TestCase):
     def account(self, label, actions, *, kind="human", controller=None):
         key = secrets.token_hex(32)
         fields = {"controller": controller} if controller else {}
+        if self.automated and kind != "service":
+            kind = "agent"
+            fields["editorialRole"] = "author" if label == "curator" else label
         actor = self.call(self.founder, "O03", identityRef="channel-replay-" + label, kind=kind,
                           fingerprint=hashlib.sha256(key.encode("ascii")).hexdigest(), **fields)
         self.call(self.founder, "O07", principal=actor["id"], actions=actions,
@@ -87,7 +94,7 @@ class ChannelReplay(unittest.TestCase):
         self.refused(409, self.founder, "A26", **unverified, digest=digest(unverified["entries"]),
                      reason="Current evidence or use rights unavailable")
         verified = self.call(
-            self.validator, "P14", id=evidence, revision=registered["revision"],
+            self.verifier, "P14", id=evidence, revision=registered["revision"],
             restrictionId=registered["verificationId"], rights=RIGHTS,
             reason="Checked the fictional register and its use permissions", verification="fixture-leaf-1",
         )
@@ -129,9 +136,11 @@ class ChannelReplay(unittest.TestCase):
         entries = [line, dict(line, edition="Wrong synthetic edition"), line]
         registration = {"entries": entries, "digest": digest(entries),
                         "source": evidence, "rights": evidence}
-        self.refused(403, self.curator, "A26", **registration, reason="Founder authority required")
-        package = self.call(self.founder, "A26", token="register-package", **registration)
-        self.assertEqual(self.call(self.founder, "A26", token="register-package", **registration), package)
+        if not self.automated:
+            self.refused(403, self.curator, "A26", **registration, reason="No active grant")
+        registrar = self.curator if self.automated else self.founder
+        package = self.call(registrar, "A26", token="register-package", **registration)
+        self.assertEqual(self.call(registrar, "A26", token="register-package", **registration), package)
         stage = {"packageId": package["id"], "packageRevision": package["revision"],
                  "digest": registration["digest"], "source": evidence, "rights": evidence,
                  "mapping": {"key": "key", "text": "text", "edition": "edition"}, "pageSize": 2}
@@ -265,7 +274,7 @@ class ChannelReplay(unittest.TestCase):
         manual, manual_review = self.manual_programme(evidence)
         selections = [self.draft(imported, import_review), self.draft(manual, manual_review)]
 
-        denied = self.call(self.founder, "P13", id=evidence, revision=revision, operation="cite",
+        denied = self.call(self.verifier, "P13", id=evidence, revision=revision, operation="cite",
                            reason="Suspend citation for the rights regression check", reviewDate="2099-01-01")
         self.assertFalse(denied["rights"]["cite"])
         self.refused(409, self.curator, "A14", **stage, reason="Current evidence or use rights unavailable")
@@ -283,6 +292,32 @@ class ChannelReplay(unittest.TestCase):
                     "plan": 1, "result": 2, "review": 3, "decision": 3,
                     "proposal": 2, "resultProposal": 2, "article": 0}
         self.assertEqual({kind: counts.get(kind, 0) for kind in expected}, expected)
+
+
+class DelegatedChannelReplay(ChannelReplay):
+    automated = True
+
+    def test_import_streams_and_protected_profiles(self):
+        target = dict(identity="sample:1", predicate="built", qualifiers={}, language="en",
+                      period=None, intendedUse="reading", accessScope="general")
+        start = dict(programme="survey", revision=1, nextCursor="next",
+                     items=[dict(key="first", target=target)])
+        other, _ = self.account("author", ["A29"])
+        for key in (self.curator, other, self.founder):
+            self.assertEqual(self.call(key, "A29", **start)["nextCursor"], "next")
+        finish = dict(programme="survey", revision=1, cursor="next", items=start["items"])
+        for key in (other, self.founder, self.curator):
+            self.assertTrue(self.call(key, "A29", **finish)["done"])
+        self.refused(403, self.verifier, "A29", **start, reason="No active grant")
+
+        profile = dict(id="Atlas", edition="edition-1", classification="identified",
+                       grants=[{"use": "read"}], restrictions=[])
+        agent = self.call(self.verifier, "S02", revision=0, **profile, reason="Verified this edition.")
+        self.assertEqual(agent["profile"]["editorialRole"], "verifier")
+        self.call(self.founder, "S02", revision=1, **profile, reason="Review the edition manually.")
+        with self.assertRaisesRegex(Problem, "protected") as failure:
+            self.call(self.verifier, "S02", revision=2, **profile, reason="Try replacing a human decision.")
+        self.assertEqual(failure.exception.status, 403)
 
 
 if __name__ == "__main__":

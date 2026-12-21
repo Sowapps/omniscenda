@@ -44,6 +44,12 @@ def controller(ctx):
     return identifier(ctx.actor.get("controller"))
 
 
+def require_author(ctx):
+    if ctx.actor.get("kind") == "agent" and "editorialRole" in ctx.actor:
+        require(ctx.actor["editorialRole"] == "author" and controller(ctx) == ctx.user,
+                "The author mandate is required.", 403)
+
+
 def assert_scope(ctx, data):
     require(data.get("scope", ctx.domain) == ctx.domain, "Unavailable scope.", 404)
 
@@ -54,6 +60,8 @@ def payload(row):
 
 
 def proposal(ctx, data, *, mutation=False):
+    if mutation:
+        require_author(ctx)
     current = ctx.get("proposal", identifier(data.get("id")))
     require(current["owner"] == ctx.user or (ctx.admin and not mutation), "Record unavailable.", 404)
     if mutation:
@@ -145,6 +153,7 @@ def duplicate_hints(ctx, row):
 
 
 def save_draft(ctx, data, **extra):
+    require_author(ctx)
     kind = data.get("type", "new")
     require(kind in TYPES, "Invalid proposal type.")
     content = edit_fields(ctx, data, kind, ctx.now)
@@ -239,6 +248,7 @@ def receipt_key(ctx, external_id):
 
 
 def measure(ctx, data):
+    require_author(ctx)
     assert_scope(ctx, data)
     external_id = identifier(data.get("proposal_id", data.get("id")))
     if "contract" in data or "operation" in data or "proposal_schema" in data:
@@ -335,6 +345,7 @@ def show(ctx, data):
 
 
 def save_revision(ctx, row, changes):
+    require_author(ctx)
     content = payload(row)
     if row.get("decisionId"):
         content["previousDecisionId"] = content.pop("decisionId")
@@ -366,6 +377,9 @@ def revise(ctx, data):
 
 
 def check_findings(ctx, row):
+    if "discovery" in row:
+        from v1_discovery import validate_for_submission
+        validate_for_submission(ctx, row)
     if row["type"] in ("merge","split"):
         from v1_identity import pointers
         pointers(row)
@@ -414,9 +428,6 @@ def submit(ctx, data):
         return {"proposalId": row["id"], "revision": row["revision"], "status": row["status"],
                 "submitted": False, "reason": "Run a new check with current eligible evidence.",
                 "blockers": findings["blockers"]}
-    if "discovery" in row:
-        from v1_discovery import validate_for_submission
-        validate_for_submission(ctx, row)
     from v1_decisions import open_review
 
     proposed = ctx.save("proposal", row["id"], dict(payload(row), status="pending", checkId=saved["id"],
@@ -428,6 +439,7 @@ def submit(ctx, data):
 
 def withdraw(ctx, data):
     from v1_decisions import controlling
+    require_author(ctx)
     row = proposal(ctx, data)
     require(row["owner"] == ctx.user, "Record unavailable.", 404)
     expected = revision(data.get("revision"))
@@ -463,6 +475,8 @@ def evidence_locator(data):
 
 
 def access_event(ctx, row, kind, operations, **details):
+    if ctx.actor.get("kind") == "agent" and ctx.actor.get("editorialRole") == "verifier":
+        details["editorialRole"] = "verifier"
     return ctx.save("evidence_access", new_id(kind),
                     dict(details, evidenceId=row["id"], evidenceRevision=row["revision"],
                          type=kind, operations=list(operations), founder=ctx.admin, actor=ctx.user))
@@ -536,7 +550,10 @@ def attach(ctx, data):
 
 def current_evidence(ctx, data):
     assert_scope(ctx, data)
-    require(ctx.actor.get("kind") == "human", "A human evidence operator is required.", 403)
+    if ctx.actor.get("kind") != "human":
+        require(ctx.actor.get("kind") == "agent" and ctx.actor.get("editorialRole") == "verifier"
+                and controller(ctx) == ctx.user and ctx.op in ctx.actor.get("actions", ()),
+                "A human operator or a granted verifier mandate is required.", 403)
     row = ctx.get("evidence", identifier(data.get("id")))
     require(row["revision"] == revision(data.get("revision")), "Revision conflict.", 409)
     return row
@@ -608,6 +625,8 @@ def restore(ctx, data):
             "This restriction has already been resolved.", 409)
     require(initial or row["authenticated"], "Verify the evidence before restoring other rights.", 409)
     require(ctx.admin or not event["founder"] or initial, "Founder protection applies.", 403)
+    require(initial or ctx.actor.get("kind") == "human" or event.get("editorialRole") == "verifier",
+            "Human evidence restrictions require human restoration.", 403)
     renewed = rights_input(data.get("rights"), complete=initial)
     require(set(renewed) <= set(event["operations"]), "Renew only the rights covered by this event.")
     require(row["custody"] != "external" or not renewed.get("retain"), "External evidence has no retained copy.")

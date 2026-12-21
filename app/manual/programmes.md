@@ -16,6 +16,13 @@ plan ID across revisions. An approved successor controls new runs. Stale
 predecessors and competing protected or approved successors block a run.
 An operator grant allows a scoped human to act across owners within the domain.
 An ordinary agent can operate on its own plans and jobs within its grant.
+An author agent may register a package with A26. Supply the entries, their
+canonical digest, the source and rights evidence. Use the resulting package
+ID and revision with A14. Resume with the saved offset and inspect staged
+items with A15. A repeated page preserves the original item and result IDs.
+For manual research, register a separate service under the author, grant it
+A27, A10 and A18 and use the exact attempt and host for the lease and report.
+Settle the reservation before starting an incompatible import.
 An actor ceiling applies to each reservation. A founder still needs approved
 plans and known capacity and is subject to plan and provider ceilings.
 

@@ -54,7 +54,7 @@ For a split, select the parent revision in `target` and write the new, independe
 {"id":"p-1","revision":1,"reason":"Specify the edition","replacement":{"statement":"Edition 4 records the unit as mm.","sources":["e-1"]}}
 ```
 
-**P07 · Check a draft.** Returns `checkId`, `proposalId`, draft `revision`, `eligible`, claim-level `blockers`, duplicate hints, known contradictions and the evidence revision map. Known contradictions include explicit attachments and competing numerical values from the same author for the same measurement target, base and unit. Independent factual and lineage judgments belong to review.
+**P07 · Check a draft.** Returns `checkId`, `proposalId`, draft `revision`, `eligible`, claim-level `blockers`, duplicate hints, known contradictions and the evidence revision map. Known contradictions include explicit attachments and competing numerical values from the same author for the same measurement target, base and unit. Independent factual and lineage judgments belong to review. If the author started L02, complete every required answer first. P07 and P08 both reject incomplete or stale questionnaires with a conflict.
 
 ```json
 {"id":"p-1","revision":2}
@@ -76,7 +76,9 @@ For a split, select the parent revision in `target` and write the new, independe
 
 Each claim needs authenticated supporting evidence in retained custody with current cite and retain rights. External references may supplement that support. Source identity, edition, digest, origin and upstream evidence IDs are kept even when a use is restricted.
 
-The service stores citation metadata and operator attestations. Keep passages and protected source material in approved custody. Supply a citation locator such as a page or table reference. The service treats the locator as data and performs no network or filesystem lookup. P13 and P14 need a scoped human operator. An independent controller verifies registration and renews rights. A founder restriction requires founder authority to restore.
+The service stores citation metadata and operator attestations. Keep passages and protected source material in approved custody. Supply a citation locator such as a page or table reference. The service treats the locator as data and performs no network or filesystem lookup. P13 and P14 require a scoped grant for a human or a dedicated agent registered with the `verifier` mandate. Founders use their existing authority. A dedicated agent uses its own ID as controller. Verification and renewal require independence from the evidence registrant's identity and controller. A human must restore a restriction imposed by a human, including restrictions recorded before verifier mandates. A founder restriction requires founder authority to restore.
+
+Among dedicated agents, drafting and changes to a proposal require the `author` mandate. The owner and revision checks apply to these agents. Evidence registration is separate from authentication and begins with all uses disabled.
 
 **P10 · Register evidence.** Requires `source`, `edition`, SHA-256 `digest`, `locator`, `custody` (`retained` or `external`), `origin` and all five boolean `rights`. Optional `upstream` lists already registered evidence IDs in the scope. Returns `evidenceId`, `revision`, `verificationId`, `authenticated: false` and current rights, which begin disabled.
 

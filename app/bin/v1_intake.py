@@ -79,7 +79,9 @@ def handle(ctx, data):
         return claim(ctx, data)
     if ctx.op == "A28":
         return targets(ctx, data)
-    require(ctx.admin, "Founder authorization required.", 403)
+    delegated = (ctx.op in {"A26", "A29"} and ctx.actor.get("kind") == "agent"
+                 and ctx.actor.get("editorialRole") == "author" and ctx.op in ctx.actor.get("actions", ()))
+    require(ctx.admin or delegated, "Founder or delegated author authorization required.", 403)
     if ctx.op == "A25":
         return observe(ctx, data)
     if ctx.op == "A26":
@@ -90,7 +92,12 @@ def handle(ctx, data):
     for item in items:
         item["target"]["accessScope"] = ctx.domain
     try:
-        return Intake(ctx).import_page(digest([ctx.domain, identifier(data["programme"])]), str(number(data,"revision",minimum=1)),
+        # Preserve existing founder checkpoints. A delegated stream cannot
+        # terminate or replay another principal's request import.
+        scope = [ctx.domain, identifier(data["programme"])]
+        if not ctx.admin:
+            scope.append(ctx.user)
+        return Intake(ctx).import_page(digest(scope), str(number(data,"revision",minimum=1)),
                                        data.get("cursor"), data.get("nextCursor"), items)
     except Conflict as error:
         raise Problem(409,str(error)) from None

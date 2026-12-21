@@ -19,6 +19,8 @@ AUTHOR_PEER = {"id": "ana-peer", "kind": "human", "controller": "contributor"}
 CURATOR = {"id": "liz", "kind": "human", "controller": "custodian"}
 FOUNDER = {"id": "pat", "kind": "human", "controller": "founder", "founder": True}
 READER = {"id": "zoe", "kind": "human", "controller": "reader"}
+VERIFIER = {"id": "evidence-check", "kind": "agent", "controller": "evidence-check",
+            "editorialRole": "verifier", "actions": ["P13", "P14"]}
 RIGHTS = {"cite": True, "retain": True, "display": False, "translate": False, "redistribute": False}
 
 
@@ -59,12 +61,12 @@ class DraftTests(unittest.TestCase):
             self.call(operation, data, actor, domain)
         self.assertEqual(failure.exception.status, status)
 
-    def register(self, *, custody="retained", upstream=None, **extra):
+    def register(self, *, custody="retained", upstream=None, actor=AUTHOR, **extra):
         rights = dict(RIGHTS, retain=custody == "retained")
         metadata = {"source": "experiment", "edition": "edition-1", "locator": "table 4, row 2",
                     "digest": "a" * 64, "custody": custody, "upstream": upstream or [],
                     "origin": "laboratory", "rights": rights, **extra}
-        return self.call("P10", metadata)
+        return self.call("P10", metadata, actor)
 
     def verify(self, record, *, actor=CURATOR, rights=None, **extra):
         return self.call("P14", {"id": record["evidenceId"], "revision": record["revision"],
@@ -243,6 +245,29 @@ class DraftTests(unittest.TestCase):
         self.assertFalse(restored_first["rights"]["cite"])
         self.assertTrue(self.restore_right(dict(second, revision=restored_first["revision"]),
                                            {"cite": True})["rights"]["cite"])
+
+    def test_scoped_agent_verifier_preserves_independence_and_human_restrictions(self):
+        registration = self.register()
+        request = {"id": registration["evidenceId"], "revision": 1,
+                   "restrictionId": registration["verificationId"], "rights": RIGHTS,
+                   "reason": "Independent verification", "verification": "custody-record"}
+        for actor in (dict(VERIFIER, actions=["P13"]), dict(VERIFIER, editorialRole="author"),
+                      dict(VERIFIER, kind="service"), dict(VERIFIER, controller=AUTHOR["controller"])):
+            self.denied(403, "P14", request, actor)
+        self.denied(404, "P14", request, VERIFIER, "elsewhere")
+        proof = self.verify(registration, actor=VERIFIER)
+        registered_here = self.register(actor=VERIFIER)
+        self.denied(403, "P14", dict(request, id=registered_here["evidenceId"],
+                                     restrictionId=registered_here["verificationId"]), VERIFIER)
+        own = self.restrict(proof, "cite", VERIFIER)
+        human = self.restrict(own, "cite", CURATOR)
+        restored = self.restore_right(dict(own, revision=human["revision"]), {"cite": True}, VERIFIER)
+        self.assertFalse(restored["rights"]["cite"])
+        with self.assertRaisesRegex(Problem, "Human evidence restrictions"):
+            self.restore_right(dict(human, revision=restored["revision"]), {"cite": True}, VERIFIER)
+        self.assertTrue(self.restore_right(dict(human, revision=restored["revision"]),
+                                           {"cite": True}, CURATOR)["rights"]["cite"])
+        self.denied(403, "P03", {"statement": "A verifier cannot write a draft."}, VERIFIER)
 
     def test_no_restoration_before_initial_verification(self):
         proof = self.register()

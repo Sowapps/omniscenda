@@ -10,6 +10,7 @@ app = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(app / "bin"))
 from v1_core import Context, Problem, connect
 from v1_decisions import complete_publication, handle, open_review, publication_input
+from v1_drafts import handle as drafts
 from v1_operations import handle as operations
 
 ACTIONS = [f"D{i:02}" for i in range(1, 20)]
@@ -17,6 +18,10 @@ AUTHOR = {"id": "ana", "controller": "author", "kind": "human", "actions": []}
 REVIEWER = {"id": "bob", "controller": "reviewer", "kind": "agent", "actions": ACTIONS}
 HUMAN = {"id": "cam", "controller": "validator", "kind": "human", "actions": ACTIONS}
 AGENT = {"id": "dia", "controller": "automated", "kind": "agent", "actions": ACTIONS}
+
+
+def editorial_agent(key, role, actions):
+    return {"id": key, "controller": key, "kind": "agent", "editorialRole": role, "actions": actions}
 
 
 class DecisionsTest(unittest.TestCase):
@@ -104,11 +109,11 @@ class DecisionsTest(unittest.TestCase):
     def application(self, decision):
         return {"id": decision["id"], "decisionId": decision["id"], "revision": decision["subjectRevision"]}
 
-    def reopen(self, decision, rev, **extra):
+    def reopen(self, decision, rev, *, actor=HUMAN, **extra):
         data = {"id": decision["id"], "revision": rev, "configurationRevision": 0,
                 "requestId": "new-look", "reason": "A reasoned request for a second look.",
                 "scope": "replacement", **extra}
-        return self.call("D11", data)
+        return self.call("D11", data, actor)
 
     def withdraw_evidence(self, key):
         ctx = self.context("P13")
@@ -138,6 +143,93 @@ class DecisionsTest(unittest.TestCase):
         effects = self.call("D14", {"id": decision["id"], "target": "wiki"})["items"]
         self.assertEqual(effects[0]["status"], "superseded")
         self.assertEqual(self.call("D13", self.application(successor))["subject"]["status"], "declined")
+
+    def test_dedicated_agents_submit_decide_and_independently_reassess(self):
+        author = editorial_agent("agent-author", "author", ["P03", "P07", "P08", "P10", "D02"])
+        verifier = editorial_agent("agent-verifier", "verifier", ["P14"])
+        reviewer = editorial_agent("agent-reviewer", "reviewer", ["D02", "D04", "D06", "D11"])
+        validator = editorial_agent("agent-validator", "validator",
+                                    ["D02", "D03", "D06", "D07", "D11", "D12", "D13", "D15"])
+        fresh_reviewer = dict(reviewer, id="fresh-reviewer", controller="fresh-reviewer")
+
+        def register(ctx):
+            for actor in (reviewer, fresh_reviewer):
+                ctx.save("actor", actor["id"], dict(actor, expires=None, suspensions={}), global_scope=True)
+                ctx.save("grant", "grant-" + actor["id"], {
+                    "principal": actor["id"], "actions": ["D04"], "ceiling": 0,
+                    "issuedAt": ctx.now, "expires": ctx.now + 600,
+                })
+
+        self.transact(self.context("O03"), register)
+
+        def contribute(op, actor, data):
+            return self.transact(self.context(op, actor), lambda ctx: drafts(ctx, data))
+
+        rights = {"cite": True, "retain": True, "display": False, "translate": False, "redistribute": False}
+        evidence = contribute("P10", author, {"source": "Register", "edition": "1", "locator": "p. 7",
+                                             "digest": "a" * 64, "custody": "retained", "origin": "record",
+                                             "rights": rights})
+        evidence_id = evidence["evidenceId"]
+        contribute("P14", verifier, {"id": evidence_id, "revision": evidence["revision"],
+                                     "restrictionId": evidence["verificationId"], "rights": rights,
+                                     "reason": "Independent verification", "verification": "custody-reference"})
+        draft = contribute("P03", author, {"statement": "The date is recorded.", "claims": [
+            {"id": "claim", "text": "The date is recorded.", "evidence": [evidence_id]}
+        ]})
+        self.assertEqual(draft["authorController"], author["id"])
+        checked = contribute("P07", author, {"id": draft["id"], "revision": draft["revision"]})
+        submitted = contribute("P08", author, {"id": draft["id"], "revision": draft["revision"],
+                                              "checkId": checked["checkId"]})
+        case = self.context("D02", reviewer).get("review", submitted["reviewId"])
+        claim_input = {"id": case["id"], "revision": case["revision"], "duration": 60}
+        for actor in (author, validator, dict(reviewer, actions=[]), dict(reviewer, controller=author["id"])):
+            self.refused(403, "D02", claim_input, actor)
+        claim = self.claim(case, actor=reviewer)
+        assessed = self.call("D04", self.assessment_input(claim, refs=[evidence_id]), reviewer)
+        self.assertEqual(assessed["assessment"]["actor"]["editorialRole"], "reviewer")
+        self.refused(403, "D06", self.item(assessed), reviewer)
+        decision = self.record(assessed, actor=validator)
+        self.assertEqual(decision["authority"]["editorialRole"], "validator")
+        self.refused(403, "D13", self.application(decision), dict(validator, actions=["D13"]))
+        self.refused(403, "D13", self.application(decision), dict(validator, editorialRole="reviewer"))
+        def set_suspensions(ctx, scopes):
+            account = ctx.get("actor", reviewer["id"], global_scope=True)
+            ctx.save("actor", reviewer["id"], dict(account, suspensions=scopes),
+                     account["revision"], global_scope=True)
+
+        self.transact(self.context("O04"), lambda ctx: set_suspensions(ctx, {"music": {}}))
+        self.refused(403, "D13", self.application(decision), validator)
+        self.transact(self.context("O05"), lambda ctx: set_suspensions(ctx, {}))
+        applied = self.call("D13", self.application(decision), validator)
+        self.assertEqual(applied["subject"]["status"], "approved")
+        self.assertTrue(self.call("D03", {"id": case["id"]}, validator)["canReopen"])
+
+        resumed = self.reopen(decision, applied["subject"]["revision"], actor=validator)
+        self.assertEqual(resumed, self.reopen(decision, applied["subject"]["revision"], actor=validator))
+        self.assertEqual(resumed["review"]["openedBy"]["id"], validator["id"])
+        second = resumed["review"]
+        self.refused(403, "D02", {"id": second["id"], "revision": second["revision"], "duration": 60}, reviewer)
+        fresh = self.claim(second, actor=fresh_reviewer)
+        assessed = self.call("D04", self.assessment_input(fresh, "decline", refs=[evidence_id]), fresh_reviewer)
+        self.assertEqual(self.call("D06", self.item(assessed, "exclude"), validator)["reason"],
+                         "Permanent exclusions require human authority.")
+        successor = self.record(assessed, "decline", actor=validator, predecessor=decision["id"])
+        self.refused(409, "D13", self.application(decision), validator)
+        latest = self.call("D13", self.application(successor), validator)
+        self.assertEqual(latest["subject"]["status"], "declined")
+
+        intervention = self.reopen(successor, latest["subject"]["revision"])
+        human_assessment = self.assess(intervention["review"], "approve", refs=[evidence_id])
+        human = self.record(human_assessment, actor=HUMAN, predecessor=successor["id"])
+        human_applied = self.call("D13", self.application(human))
+        self.assertFalse(self.call("D03", {"id": case["id"]}, validator)["canReopen"])
+        with self.assertRaisesRegex(Problem, "Protected human decision"):
+            self.reopen(human, human_applied["subject"]["revision"], actor=validator, requestId="human-recheck")
+        wiki = next(item for item in human_applied["effects"] if item["target"] == "wiki")
+        failed = self.transact(self.context("local"), lambda ctx: complete_publication(
+            ctx, wiki["id"], wiki["revision"], "Synthetic projection failure"))
+        self.refused(403, "D15", {"id": human["id"], "receiptId": failed["id"],
+                                "revision": failed["revision"], "reason": "Retry projection"}, validator)
 
     def test_superseded_unapplied_decision_and_future_effect(self):
         first = self.record(self.assess(self.create("old", "plan", False), refs=[]), actor=AGENT)
