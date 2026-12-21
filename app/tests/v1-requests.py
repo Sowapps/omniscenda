@@ -139,8 +139,14 @@ class RequestStoreTests(unittest.TestCase):
         return result["subject"]
 
     def test_provisional_intake_matches_subject_and_retitling(self):
+        self.check_provisional_title("Peak Alder: elevation")
+
+    def test_explicit_property_provisional_title(self):
+        self.check_provisional_title("Peak Alder: private instrument resolution")
+
+    def check_provisional_title(self, question):
         self.trace_pages = []
-        receipt = self.trace_call("A19", {"text": "Peak Alder: elevation", "locale": "en",
+        receipt = self.trace_call("A19", {"text": question, "locale": "en",
                                           "requestId": "alder-new"})
         part, = last_assessment(receipt)["parts"]
         with closing(connect(self.home.resolve())) as db:

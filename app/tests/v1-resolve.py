@@ -60,6 +60,22 @@ class ResolveTest(unittest.TestCase):
         )
         self.pages = [page(self.person), page(self.work)]
 
+    def test_explicit_property_for_missing_subject(self):
+        query = {"text": "Spectroscope : Pouvoir de résolution du mode haute résolution de NIRSpec"}
+        gap, = resolve(query, [])["gaps"]
+        self.assertEqual(gap["predicate"], "explicit_property")
+        for text in ("what is the resolving power of NIRSpec", "Spectroscope :"):
+            self.assertFalse(any(g.get("predicate") == "explicit_property"
+                                 for g in resolve({"text": text}, [])["gaps"]))
+        self.assertFalse(any(g.get("predicate") for g in resolve(
+            dict(query, context={"subjectId": "pinned"}), [])["gaps"]))
+        fact = dict(self.date, label=query["text"].split(": ")[1], value="Environ 2 700")
+        obj = article("spec", "Spectroscope", kind="Instrument", facts=[fact], sources=self.person["sources"])
+        answer, = resolve(query, [page(obj)])["answers"]
+        self.assertEqual(answer["value"], fact["value"])
+        obj["sources"] = []
+        self.assertFalse(resolve(query, [page(obj)])["answers"])
+
     def test_inventory_number_from_missing_object_to_cited_fact(self):
         for question in ("Vase bleu : numéro d’inventaire", "Vase bleu: inventory number"):
             payload = {"text": question}

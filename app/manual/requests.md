@@ -1,5 +1,7 @@
 # Knowledge requests and shared targets
 
+For a new subject with an unusual technical field, use an explicit form such as `Spectroscope : Pouvoir de résolution du mode haute résolution de NIRSpec`. A provisional target lets a reviewer associate a matching draft with the request. Recheck coverage after publication to see the cited answer.
+
 | Operation | How to use it |
 | --- | --- |
 | A19 · `request:create` | Open **Knowledge requests** at `/requests/`. Describe what you are looking for and optionally add an intended use or request independent verification. The private receipt includes available answers, their citations, and any remaining gaps. An available value can coexist with a need for independent evidence. |

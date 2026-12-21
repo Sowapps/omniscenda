@@ -6,6 +6,8 @@ Under the [catalogue intake decision](../../decisions/README.md), qualify the [o
 
 The [current coverage inventory](../current/acquisition.md#requests-discovery-and-capacity) records the first review of nine literal title matches and JSON. Under the [catalogue intake decision](../../decisions/README.md), follow up the recorded gaps and track three sets of up to eight approved subjects in observation instruments, mechanical engineering and file formats. Preserve stable request keys, citations, technical fields, editorial decisions and links to actual reader results. Reconcile coverage per question without counting a title match as an answer. Verify both installation and upgrade.
 
+The [current handling of explicit properties](../current/acquisition.md) covers provisional targets for a single explicit label. Keep implicit or ambiguous requests outside that fallback.
+
 ## Initial reference corpus
 
 For historical revisions without an overlapping current citation, keep the current safeguards. Investigate explicit, independently reviewed continuity of source permissions before permitting historical reading.
