@@ -17,7 +17,7 @@ def git(*args):
 
 def specification_gaps(names):
     paths = [name.decode() for name in names.split(b'\0') if name]
-    product = any(p.startswith('app/') and not p.startswith(('app/tests/', 'app/manual/'))
+    product = any(p.startswith(('app/', 'tools/dev/agents/')) and not p.startswith(('app/tests/', 'app/manual/'))
                   and not p.endswith('.md') for p in paths)
     if not product:
         return []
@@ -30,7 +30,7 @@ def specification_review(*revisions):
     missing = specification_gaps(names)
     if missing:
         print('REVIEW application changed without a corresponding edit in ' + ', '.join(missing)
-              + '. Check the full feature history and document any unchanged contract.', file=sys.stderr)
+              + '. Stage the matching specification changes with this implementation.', file=sys.stderr)
     return missing
 
 
@@ -49,7 +49,8 @@ def staged():
         content=git('show',':'+name)
         if re.search(rb'-{5}BEGIN [A-Z ]*PRIVATE KEY-{5}|github_pat_[a-zA-Z0-9_]{20,}|gh[pousr]_[a-zA-Z0-9]{20,}|/mnt/[a-z]/Users/',content):
             raise ValueError('Review sensitive content: '+name)
-    specification_review('--cached')
+    if specification_review('--cached'):
+        raise ValueError('Implementation and specification must be committed together')
     print('Staged paths and content checked. Review the diff, provenance and release rights separately.')
 
 
@@ -65,9 +66,14 @@ def main():
     if args.action=='specifications':
         base=git('rev-parse','--verify','--end-of-options',args.value+'^{commit}').decode().strip()
         start=git('merge-base',base,'HEAD').decode().strip()
-        if specification_review(start,'HEAD'):
+        failed = False
+        for revision in git('rev-list', '--no-merges', start+'..HEAD').decode().splitlines():
+            if specification_review(revision+'^', revision):
+                print('Incomplete specification commit ' + revision, file=sys.stderr)
+                failed = True
+        if failed:
             sys.exit(2)
-        print('No missing specification path detected. Review the content and acceptance evidence.')
+        print('Specification paths checked per commit. Review content and acceptance evidence.')
         return
     ident=git('config','user.name').decode().strip()+' <'+git('config','user.email').decode().strip()+'>'
     with tempfile.TemporaryDirectory() as work:

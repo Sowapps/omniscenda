@@ -130,6 +130,8 @@ instance, PHP process or key.
 
 ## Observe quota and usage
 
+For independently supervised engineering sessions, use the [mission receipt report](agents/usage.md). Keep those observations separate from application attempts.
+
 Use a distinct stable instance label and the actual job identifier. The
 monitor is optional. It cannot commission or settle a job. Protect its
 private database under local/state/corpus-usage. Operator labels must be
