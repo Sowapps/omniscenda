@@ -1,18 +1,21 @@
-"""Run one reviewed job in the foreground. A tmux pane can own this command."""
+"""Supervise one approved job and retain its private receipt and report."""
 import argparse
 from datetime import datetime, timezone
 import json
 import os
 from pathlib import Path
 import runpy
+import shutil
 import subprocess as sp
 import sys
 import tarfile
 import tempfile
 import capacity
+import coordinator
 from mission import LOCAL,ROOT,require,resolve,sha,source
 
-command=runpy.run_path(str(Path(__file__).with_name('launch-role.py')))['command']
+role=runpy.run_path(str(Path(__file__).with_name('launch-role.py')))
+command=role['command']
 quota=runpy.run_path(str(Path(__file__).with_name('quota.py')))['record']
 
 
@@ -55,7 +58,10 @@ def execute(args):
             require(auth.get('loggedIn') and auth.get('authMethod')=='claude.ai' and
                     auth.get('subscriptionType') in ('pro','max','ultra'),'Claude subscription required')
         else:
+            require(not args.interactive,'Use batch mode for supervised Codex assignments')
+            require(shutil.which('tmux'),'Codex assignments require a private tmux server')
             sp.run(['codex','login','status'],check=True,timeout=10,capture_output=True)
+            role['check_model'](job)
         require(quota(engine,'before',args.issue),'No verified quota remaining')
         if not folder.exists():
             with tempfile.TemporaryDirectory(dir=capacity.STATE) as scratch:
@@ -64,13 +70,13 @@ def execute(args):
                 (delivery/'mandate.json').write_text(json.dumps(job,ensure_ascii=False,indent=2)+'\n')
                 delivery.rename(folder)
         receipt(folder,job,'running')
-        code=1
+        code=124
         try:
             cmd=command(job,work,args.interactive)
             print('Starting',job['id'],'in',work,flush=True)
             # Do not forward repository tokens or the application's environment.
             env={name:os.environ[name] for name in
-                 ('PATH','HOME','USER','LOGNAME','LANG','LC_ALL','TERM','COLORTERM','TZ')
+                 ('PATH','HOME','USER','LOGNAME','LANG','LC_ALL','TERM','COLORTERM','TZ','PLAYWRIGHT_BROWSERS_PATH')
                  if name in os.environ}
             report=folder/'REPORT.md'
             if not args.interactive and (report.exists() or report.is_symlink()):
@@ -78,18 +84,22 @@ def execute(args):
                         'Preserve the previous report before retrying')
                 archive=Path(tempfile.mkdtemp(prefix='failed-', dir=folder))
                 report.rename(archive/'REPORT.md')
-            if engine=='claude' and not args.interactive:
+            if engine=='codex':
+                code=coordinator.supervise(cmd,work,args.issue,job['seconds'],
+                    lambda: quota(engine,'checkpoint',args.issue),env)
+            elif not args.interactive:
                 with report.open('x') as out:
-                    result=sp.run(cmd,pass_fds=(lock,),cwd=work,env=env,stdout=out)
+                    code=sp.run(cmd,pass_fds=(lock,),cwd=work,env=env,stdout=out).returncode
             else:
-                result=sp.run(cmd,pass_fds=(lock,),cwd=work,env=env)
-            if result.returncode==0 and not args.interactive:
-                require(report.is_file() and not report.is_symlink() and report.read_text().strip(),
-                        'Client returned without a report')
-            code=result.returncode
+                code=sp.run(cmd,pass_fds=(lock,),cwd=work,env=env).returncode
+            if code==0 and not args.interactive:
+                if report.is_symlink() or not report.is_file() or not report.read_text().strip():
+                    code=1
+                    raise ValueError('Client returned without a report')
             return code
         finally:
-            receipt(folder,job,'exited' if code==0 else 'failed',code)
+            state='exited' if code==0 else ('interrupted' if code==124 or code<0 else 'failed')
+            receipt(folder,job,state,code)
             quota(engine,'after',args.issue)
 
 
@@ -106,5 +116,5 @@ if __name__=='__main__':
     try:
         require(args.issue>0,'Expected a positive issue number')
         sys.exit(execute(args))
-    except (ValueError,TypeError,KeyError,OSError,sp.SubprocessError,tarfile.TarError) as error:
+    except (RuntimeError,ValueError,TypeError,KeyError,OSError,sp.SubprocessError,tarfile.TarError) as error:
         sys.exit(str(error))

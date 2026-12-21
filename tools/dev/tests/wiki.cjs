@@ -1,11 +1,35 @@
 // Read-only Playwright check against the local project article.
 const assert = require('node:assert/strict');
-const { chromium } = require('playwright');
+const fs = require('node:fs');
+const path = require('node:path');
+function playwright() {
+    try {
+        return require.resolve('playwright');
+    } catch (error) {
+        const cli = '/usr/local/bin/playwright';
+        if (error.code !== 'MODULE_NOT_FOUND' || !fs.existsSync(cli)) throw error;
+        const directory = path.dirname(fs.realpathSync(cli));
+        const cache = '/srv/forge/tools/ms-playwright';
+        if (fs.existsSync(cache)) process.env.PLAYWRIGHT_BROWSERS_PATH ||= cache;
+        return require.resolve(directory);
+    }
+}
+const { chromium } = require(playwright());
 
 async function main() {
     const browser = await chromium.launch({ headless: true });
     try {
         if (process.argv[2] === '--check') {
+            const full = await chromium.launch({ channel: 'chromium', headless: true });
+            try {
+                const page = await full.newPage({ offline: true });
+                await page.setContent('<button onclick="this.textContent=42">Test</button>');
+                await page.locator('button').click();
+                assert.equal(await page.locator('button').innerText(), '42');
+                assert((await page.screenshot()).length);
+            } finally {
+                await full.close();
+            }
             console.log('ready');
             return;
         }

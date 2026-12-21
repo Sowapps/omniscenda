@@ -13,11 +13,13 @@ import uuid
 
 OPS = Path(__file__).resolve().parent
 options = runpy.run_path(str(OPS/'codex-options.py'))['options']
+SUPERVISOR_EFFORT = ('-c', 'model_reasoning_effort="high"')
 
 
 def display():
     """Apply the operator's interface preferences to this interactive client only."""
-    return ['-c', 'tui.status_line=["current-dir","git-branch","model-with-reasoning","context-used","five-hour-limit","weekly-limit"]',
+    return ['--no-alt-screen', '-c', 'tui.fullscreen_transcript=false',
+            '-c', 'tui.status_line=["current-dir","git-branch","model-with-reasoning","context-used","five-hour-limit","weekly-limit"]',
             '-c', 'tui.status_line_use_colors=true']
 
 
@@ -47,7 +49,7 @@ def bind(folder, value):
 def first(folder):
     prompt = (OPS/'initial.md').read_text().replace('{ops}', str(OPS))
     print('Omniscenda · initialisation de la conversation de pilotage…', flush=True)
-    with sp.Popen(['codex','exec','--json',*options('exec'),'-c','approval_policy="never"','--sandbox','read-only',prompt],
+    with sp.Popen(['codex','exec','--json',*options('exec'),*SUPERVISOR_EFFORT,'--sandbox','read-only',prompt],
                   stdin=sp.DEVNULL, stdout=sp.PIPE, text=True) as proc:
         done = threading.Event()
         heartbeat = threading.Thread(target=progress, args=(done,), daemon=True)
@@ -107,7 +109,7 @@ def main():
         raise ValueError('Expected a private supervisor folder.')
     if not (sys.stdin.isatty() and sys.stdout.isatty()):
         raise ValueError('Run the supervisor in an interactive terminal.')
-    resume = ['codex','resume',*options('resume'),*display(),'-c','approval_policy="never"','--sandbox','workspace-write']
+    resume = ['codex','resume',*options('resume'),*SUPERVISOR_EFFORT,*display(),'--sandbox','workspace-write']
     # Serialize only the initial binding. The interactive client receives no lock.
     if not path.exists():
         fd = os.open(folder/'initialize.lock', os.O_CREAT | os.O_RDWR | os.O_NOFOLLOW, 0o600)

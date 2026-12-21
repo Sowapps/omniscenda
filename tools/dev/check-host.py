@@ -44,6 +44,7 @@ check("Local state excluded", output("git", "check-ignore", "local/adp.sh") == "
       and not output("git", "ls-files", "local/"))
 check("Writable checkout", os.access(ROOT, os.W_OK))
 if args.agents or args.access:
+    check("tmux for Codex assignments", shutil.which("tmux"))
     options = runpy.run_path(str(DEV / "agents/codex-options.py"))["options"]
     check("Codex", output("codex", "--version"))
     for mode in ("exec", "resume", ""):

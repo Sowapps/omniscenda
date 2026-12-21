@@ -40,12 +40,19 @@ def probe(port, origin):
     get("/", 403, tls=False)
     get("/", 403, host="other.invalid")
     get("/", 403, headers={"Origin": "https://other.invalid"})
-    get("/local/adp.sh", 404)
-    get("/composer.json", 404)
+    for private_path in ("/local/adp.sh", "/tools/dev/adp.sh", "/docs/specifications/current/README.md",
+                         "/bin/console", "/composer.json"):
+        get(private_path, 404)
     if os.environ.get("OS_READER_MODE") != "restricted":
         if b"Omniscenda" not in get("/fr/wiki/omniscenda", 200)[1]:
             raise RuntimeError("Project article unavailable")
         get("/en/wiki/", 200)
+    else:
+        for language in ("fr", "en"):
+            headers, _ = get(f"/{language}/wiki/omniscenda", 303)
+            if headers.get("Location") != f"/reader/versions?lang={language}":
+                raise RuntimeError("Unexpected restricted reader redirect")
+        get("/api/reader/search?q=omniscenda", 403)
     print("Apache routes, API access and origin checks passed.")
 
 

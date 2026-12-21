@@ -13,6 +13,8 @@
 | python3 -B app/bin/v1_mcp.py | Local stdio with --home. Restricted reading also needs --key-file. | Search, show and citation tools. The same reader policy applies. |
 | GET /readyz | Internal host probe with the expected Host | Plain OK if ready. Never use as an application login test. |
 
+For hosted installations serve only app/web. Run the [hosting checks](../../../app/hosting.md) in both reader modes on separate disposable instances or by restarting a test instance between modes. Anonymous requests for a restricted wiki article redirect to the sign-in view for that language. Requests for the development launcher or private files must return 404. The optional acquisition adapter belongs to an authorized worker. Agent supervision runs outside the web runtime.
+
 A private gateway can require its own login on every route. Hosted application traffic uses HTTPS and the configured public origin. Local development uses loopback. Keep keys outside URLs, logs and documents. Browser writes require the intended Origin. Check the [account guide](../../../app/manual/accounts.md) for registration, grants and revocation.
 
 For a mutation requiring idempotency, persist the request ID before sending it. Replay the same intent and identifier after a lost response. Re-read state on a version conflict. Reconcile any uncertain external effect before running it again.

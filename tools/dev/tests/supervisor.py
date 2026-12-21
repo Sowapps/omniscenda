@@ -17,6 +17,14 @@ with tempfile.TemporaryDirectory() as name:
     shortcut.write_bytes(original)
     receipt = {'adp.sh': {'sha256': hashlib.sha256(original).hexdigest()}}
     (kit/'MANIFEST.json').write_text(json.dumps(receipt))
+    delivery = project/'delivery.json'
+    delivery.write_text(json.dumps(receipt))
+    (kit/'probe.py').write_text('# additional local tool')
+    result = sp.run(['python3', '-IB', dev/'inspect-local.py', '--baseline', delivery],
+                    capture_output=True, text=True)
+    assert result.returncode == 2 and 'probe.py' in result.stdout
+    receipt['probe.py'] = {'sha256': hashlib.sha256((kit/'probe.py').read_bytes()).hexdigest()}
+    (kit/'MANIFEST.json').write_text(json.dumps(receipt))
     install = ['python3', '-IB', dev/'inspect-local.py', '--install-shortcut']
     shortcut.write_bytes(b'# Local edit\n')
     assert sp.run(install, capture_output=True).returncode == 2
@@ -25,6 +33,12 @@ with tempfile.TemporaryDirectory() as name:
     for _ in range(2):
         sp.run(install, check=True, capture_output=True)
     assert (kit/'adp.sh.previous').read_bytes() == original
+    assert os.access(shortcut, os.X_OK)
+    assert sp.check_output([shortcut,'--status'], text=True).strip() == 'First launch pending'
+    assert os.access(dev/'adp.sh', os.X_OK)
+    shortcut.chmod(0o600)
+    sp.run(install, check=True, capture_output=True)
+    assert os.access(shortcut, os.X_OK) and (kit/'adp.sh.previous').read_bytes()==original
     script=dev/'agents/supervisor.py'
     assert all('tmux' not in p.read_text().lower() for p in (script,dev/'adp.sh'))
     stub="""
@@ -36,6 +50,8 @@ def first(folder):
     bind(folder,str(uuid.uuid4()))
 def interactive(command):
     assert command[:2]==['codex','resume']
+    assert 'model_reasoning_effort="high"' in command and '--no-alt-screen' in command
+    assert 'tui.fullscreen_transcript=false' in command and not any('approval_policy' in x for x in command)
     os.execvp('python3',['python3','-IB','client.py',command[-1]])
 """
     script.write_text(script.read_text().replace("if __name__ == '__main__':",stub+"\nif __name__ == '__main__':")
@@ -52,7 +68,7 @@ input()
         env=dict(PATH=os.defpath,HOME=name)
         if in_terminal:
             env['TMUX']='existing-terminal'
-        p=sp.Popen(['bash',shortcut if in_terminal else dev/'adp.sh'],env=env,cwd=name,stdin=slave,stdout=slave,stderr=slave)
+        p=sp.Popen([shortcut if in_terminal else dev/'adp.sh'],env=env,cwd=name,stdin=slave,stdout=slave,stderr=slave)
         clients.append((p,master,os.ttyname(slave)))
         os.close(slave)
     locks=[(kit/'supervisor'/n).open('w') for n in ('active.lock','launcher.lock')]

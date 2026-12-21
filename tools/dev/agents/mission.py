@@ -39,6 +39,13 @@ def validate(manifest):
         require(job['type'] in ['executor','reviewer'],'Only delivery and review tasks can be delegated')
         require(re.fullmatch('[a-f0-9]{40}',job['base']),'Specify the reviewed product commit')
         require(job['provider'] in ('codex','claude'),'Explicit provider required')
+        if job['provider']=='codex':
+            require(job.setdefault('isolation','native')=='native','Codex requires native isolation')
+            job.setdefault('seconds',900)
+            require(type(job['seconds']) is int and 1<=job['seconds']<=3600,
+                    'Specify a native batch timeout between 1 and 3600 seconds')
+        else:
+            require(job.get('isolation','bubblewrap')=='bubblewrap','Unsupported Claude isolation')
         require(re.fullmatch('[a-zA-Z0-9][a-zA-Z0-9._-]{0,79}',job['model']),'Invalid model')
         require(job['effort'] in ('low','medium','high','xhigh'),'Invalid effort')
         require(isinstance(job['brief'],str) and 0<len(job['brief'].strip())<=24000,'Missing task brief')

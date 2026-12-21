@@ -11,6 +11,7 @@ from unittest.mock import patch
 agents = Path(__file__).resolve().parents[1] / "agents"
 sys.path.insert(0, str(agents))
 import capacity
+import coordinator
 import mission
 
 execute = runpy.run_path(str(agents / "launch-agent.py"))["execute"]
@@ -43,6 +44,7 @@ def launch(argv, **kwargs):
         kwargs["stdout"].write("Second review")
         return subprocess.CompletedProcess(argv, 0)
     assert argv[:2] == ["client", "exec"] and "read-only" in argv
+    assert "--ephemeral" in argv and not any("network_access=true" in arg for arg in argv)
     assert "approval_policy=\"never\"" in argv
     assert (kwargs["cwd"] / "app/composer.json").is_file()
     assert not (kwargs["cwd"] / "local").exists()
@@ -60,15 +62,23 @@ def launch(argv, **kwargs):
     return subprocess.CompletedProcess(argv, 0)
 
 
+def supervise(cmd, work, issue, seconds, checkpoint, env):
+    assert issue == 1 and seconds == 900 and checkpoint()
+    assert "GITHUB_TOKEN" not in env
+    return launch(cmd, cwd=work).returncode
+
+
 real_run = subprocess.run
 with tempfile.TemporaryDirectory() as tmp, \
         patch.object(capacity, "STATE", Path(tmp) / "waves"), \
         patch.object(capacity, "RESERVE", 0), \
         patch.dict(execute.__globals__, resolve=lambda args: [job], quota=quota), \
+        patch.object(coordinator, "supervise", supervise), \
+        patch.dict(execute.__globals__["role"], check_model=lambda job: None), \
         patch.dict(command.__globals__, options=lambda *args: []), \
         patch("shutil.which", return_value="client"), patch.object(subprocess, "run", launch):
     assert execute(args) == 0
-    assert calls == ["before", "client", "after"]
+    assert calls == ["before", "checkpoint", "client", "after"]
     assert capacity.report()["active"] == []
     assert (capacity.STATE / "1/REPORT.md").read_text() == "Review complete"
     assert json.loads((capacity.STATE / "1/status.json").read_text())["state"] == "exited"
@@ -78,6 +88,22 @@ with tempfile.TemporaryDirectory() as tmp, \
     except ValueError as exc:
         assert "Existing delivery" in str(exc)
     assert calls.count("client") == 1
+    # An empty successful exit cannot reuse an old report as proof.
+    job.update(issue=3)
+    args.issue, args.approved = 3, mission.sha(job)
+    with patch.object(coordinator, "supervise", return_value=0):
+        for retry in (False, True):
+            args.retry_failed = retry
+            if retry:
+                (capacity.STATE / "3/REPORT.md").write_text("stale")
+            try:
+                execute(args)
+                raise AssertionError("accepted missing report")
+            except ValueError as exc:
+                assert "without a report" in str(exc)
+    assert not (capacity.STATE / "3/REPORT.md").exists()
+    assert len(list((capacity.STATE / "3").glob("failed-*/REPORT.md"))) == 1
+    args.retry_failed = False
     home = Path(tmp)/"account"
     key = home/".claude/.credentials.json"
     key.parent.mkdir(parents=True)
