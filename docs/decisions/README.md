@@ -11,5 +11,7 @@ Record the date, question, initiator, decision owner, reason, alternatives, scop
 | 2026-12-21 | Operator required selective recovery and separate product and engineering tools. | The original distribution omitted the specification directories. Restore the useful content and verify capability coverage independently of the packaging list. |
 | 2026-12-21 | Engineering proposal for review on the recovery branch. | Keep ordinary Codex development sessions on the native client sandbox. Reserve extra process isolation for workflows with an independent reason. Host qualification remains open. |
 | 2026-12-21 | Operator accepted the illustrated wiki home and visual spelling OmniScenda, with one member icon in the header. | Retain the canonical name and addresses. Keep personal actions inside the member menu and the language and theme controls directly accessible. |
+| 2026-12-21 | Operator requested focused readability and completeness fixes across existing screens. | Preserve the established design. Review real desktop and narrow journeys before and after each correction. |
+| 2026-12-21 | Operator requires the target specification to be updated first at intake and when implementing or modifying a feature. | Record outstanding requirements before delegation, reconcile partial delivery and keep verified behavior in the current specification. |
 
 The initial records summarize older evidence by date. They do not reconstruct exact approval times or claim that all historic proposals were accepted.

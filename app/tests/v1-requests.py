@@ -9,10 +9,13 @@ import sys
 import tempfile
 from threading import Barrier
 import unittest
+from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "bin"))
+import v1_requests as requests
 from v1_requests import access
 from requests_store import Conflict, InvalidInput, NotFound, RequestStore
+from v1_core import Context, Problem, connect
 
 
 def dimensions(identity="subject:1", **changes):
@@ -50,6 +53,129 @@ class RequestStoreTests(unittest.TestCase):
         self.addCleanup(temporary.cleanup)
         self.home = Path(temporary.name)
         self.store = RequestStore(self.home)
+
+    def call(self, operation, data, *, pages=(), token="test-command", replay=False):
+        actor = {"id": "reader", "actions": ["R02", "A23"]}
+        with closing(connect(self.home.resolve())) as db, db, patch.object(
+            requests, "catalogue", return_value={"articles": pages}
+        ):
+            db.execute("BEGIN IMMEDIATE")
+            ctx = Context(db, self.home.resolve(), actor, operation)
+            ctx.public = False
+            ctx.token = token
+            return requests.replay(ctx, data) if replay else requests.handle(ctx, data)
+
+    def test_unknown_review_action_keeps_all_parts_and_bindings(self):
+        pages = [{"id": "emile", "revision": 1, "slug": "emile", "title": "Emile",
+                  "type": "person", "lang": "en"}]
+        row = self.call("A19", {"text": "Emile? Emile: birth date; birthplace", "locale": "en"}, pages=pages)
+        previous = last_assessment(row)
+        answered, first, second = previous["parts"]
+        data = {"id": row["id"], "revision": row["revision"], "previousAssessmentId": previous["id"],
+                "assessment": assessment({"id": first["id"], "disposition": "rejected"})}
+        with self.assertRaisesRegex(InvalidInput, "assessment action"):
+            self.call("A23", dict(data, action="revie"), pages=pages)
+        self.assertEqual(self.call("A21", {"id": row["id"]}, pages=pages)["history"], row["history"])
+        self.assertTrue(self.store.show_target(first["targetId"])["active"])
+        reviewed = self.call("A23", dict(data, action="review"), pages=pages)
+        self.assertEqual(last_assessment(reviewed)["parts"], [
+            answered, {"id": first["id"], "disposition": "rejected", "reviewed": True, "query": first["query"]},
+            second,
+        ])
+        self.assertFalse(self.store.show_target(first["targetId"])["active"])
+        self.assertTrue(self.store.show_target(second["targetId"])["active"])
+        replayed = self.call("A23", {"id": row["id"]}, pages=pages, replay=True)
+        self.assertEqual(replayed, reviewed)
+
+    def test_subject_choice_keeps_unrelated_rejection_when_part_numbers_shift(self):
+        pages = [{"id": key, "revision": 1, "slug": key, "title": title, "type": "person", "lang": "en"}
+                 for key, title in (("emile-1", "Emile"), ("emile-2", "Emile"), ("lea", "Lea"))]
+        row = self.call("A19", {"text": "Emile: birth date and birthplace? Lea: birth date",
+                                "locale": "en"}, pages=pages)
+        previous = last_assessment(row)
+        gap = previous["parts"][-1]
+        self.call("A23", {"id": row["id"], "revision": row["revision"], "action": "review",
+                          "previousAssessmentId": previous["id"],
+                          "assessment": assessment({"id": gap["id"], "disposition": "rejected"})}, pages=pages)
+        payload = dict(row["payload"], context={"subjectChoices": {"1": "emile-1"}})
+        data = {"id": row["id"], "revision": row["revision"], "reason": "Subject selected",
+                "action": "clarify", "payload": payload}
+        revised = self.call("A22", data, pages=pages)
+        first, second, third = last_assessment(revised)["parts"]
+        self.assertNotEqual(third["id"], gap["id"])
+        self.assertEqual((third["disposition"], third["reviewed"], third["query"]), ("rejected", True, gap["query"]))
+        self.assertFalse(self.store.show_target(gap["targetId"])["active"])
+        self.assertTrue(all("targetId" in part for part in (first, second)))
+        edited = self.call("A22", dict(data, revision=revised["revision"], action="revise",
+                                      payload={"locale": "en", "text": "Lea: birth date"}), pages=pages)
+        self.assertEqual(last_assessment(edited)["parts"][0]["disposition"], "gap")
+        self.assertTrue(self.store.show_target(gap["targetId"])["active"])
+
+    def test_catalogue_shift_keeps_rejection_on_the_original_question(self):
+        self.catalogue_shift()
+
+    def test_legacy_rejection_survives_catalogue_shift_by_unique_target(self):
+        self.catalogue_shift(legacy=True)
+
+    def test_rechecking_before_subject_choice_keeps_legacy_rejection(self):
+        self.catalogue_shift(legacy=True, recheck_first=True)
+
+    def test_rechecking_before_subject_choice_keeps_current_rejection(self):
+        self.catalogue_shift(recheck_first=True)
+
+    def catalogue_shift(self, legacy=False, recheck_first=False):
+        pages = [{"id": key, "revision": 1, "slug": key, "title": title, "type": "person", "lang": "en"}
+                 for key, title in (("emile-1", "Emile"), ("emile-2", "Emile"), ("lea", "Lea"),
+                                    ("nora-1", "Nora"), ("nora-2", "Nora"))]
+        payload = {"text": "Emile? Nora: birth date and birthplace? Lea: birth date", "locale": "en"}
+        if legacy:
+            with patch.object(requests, "gap_origins", return_value=None):
+                row = self.call("A19", payload, pages=pages)
+        else:
+            row = self.call("A19", payload, pages=pages)
+        previous = last_assessment(row)
+        gap = previous["parts"][-1]
+        data = {"id": row["id"], "revision": row["revision"], "action": "review",
+                "previousAssessmentId": previous["id"],
+                "assessment": assessment({"id": gap["id"], "disposition": "rejected"})}
+        reviewed = self.call("A23", data, pages=pages)
+        if recheck_first:
+            first = self.call("A23", dict(data, action="resolve", previousAssessmentId=last_assessment(reviewed)["id"]),
+                              pages=pages[:-1], token="resolve-1")
+            self.assertEqual(last_assessment(first)["parts"][-1]["disposition"], "rejected")
+            self.assertFalse(self.store.show_target(gap["targetId"])["active"])
+        payload = dict(row["payload"], context={"subjectChoices": {"1": "emile-1"}})
+        revised = self.call("A22", {"id": row["id"], "revision": row["revision"], "reason": "Subject",
+                                    "action": "clarify", "payload": payload}, pages=pages[:-1])
+        current = last_assessment(revised)
+        self.assertNotEqual(current["parts"][-1]["id"], gap["id"])
+        self.assertEqual([p["disposition"] for p in current["parts"]], ["answered", "gap", "gap", "rejected"])
+        self.assertFalse(self.store.show_target(gap["targetId"])["active"])
+        rechecked = self.call("A23", dict(data, revision=revised["revision"], action="resolve",
+                                          previousAssessmentId=current["id"]), pages=pages, token="resolve-2")
+        self.assertEqual(last_assessment(rechecked)["parts"][-1]["disposition"], "rejected")
+        self.assertFalse(self.store.show_target(gap["targetId"])["active"])
+        for receipt in (row, reviewed, revised, rechecked):
+            self.assertTrue(all("origins" not in e.get("assessment", {}) for e in receipt["history"]))
+
+    def test_clarifying_one_namesake_preserves_other_questions(self):
+        pages = [{"id": key, "revision": 1, "slug": key, "title": title, "type": "person", "lang": "en"}
+                 for key, title in (("emile-1", "Emile"), ("emile-2", "Emile"), ("lea", "Lea"))]
+        row = self.call("A19", {"text": "Emile? Lea? Emile: birth date", "locale": "en"}, pages=pages)
+        self.assertEqual([choice["question"] for choice in row["choices"]], [1, 1, 3, 3])
+        payload = dict(row["payload"], context={"subjectChoices": {"1": "lea"}})
+        data = {"id": row["id"], "revision": row["revision"], "reason": "Subject selected",
+                "action": "clarify", "payload": payload}
+        with self.assertRaisesRegex(Problem, "current subject choice"):
+            self.call("A22", data, pages=pages)
+        revised = self.call("A22", dict(data, payload=dict(
+            payload, context={"subjectChoices": {"1": "emile-1"}}
+        )), pages=pages)
+        self.assertEqual(revised["revision"], row["revision"] + 1)
+        self.assertEqual([part["answer"]["subjectId"] for part in last_assessment(revised)["parts"]
+                          if "answer" in part], ["emile-1", "lea"])
+        self.assertEqual([choice["question"] for choice in revised["choices"]], [3, 3])
+        self.assertEqual(self.call("A22", {"id": row["id"]}, pages=pages, replay=True), revised)
 
     def test_partial_coverage_sharing_withdrawal_and_archive(self):
         alice = {"text": "Private translation Alice", "locale": "en", "context": {"hint": "secret A"}}

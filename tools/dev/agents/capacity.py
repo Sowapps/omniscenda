@@ -13,6 +13,10 @@ RESERVE = int(os.getenv('OS_RESERVE_MIB','2048'))
 
 
 def occupied(path):
+    return locked(path) or locked(path.with_suffix('.worker'))
+
+
+def locked(path):
     if not path.exists():
         return False
     with path.open('r') as stream:
@@ -77,6 +81,8 @@ def reserve(issue):
         with (STATE/'dispatch.lock').open('a') as registry:
             fcntl.flock(registry,fcntl.LOCK_EX)
             check(report())
+            if locked(STATE/f'{issue}.worker'):
+                raise ValueError('Mission worker is still running.')
             try:
                 fcntl.flock(mission,fcntl.LOCK_EX | fcntl.LOCK_NB)
             except BlockingIOError:

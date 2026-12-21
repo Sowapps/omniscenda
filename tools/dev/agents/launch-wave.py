@@ -4,7 +4,7 @@ import json
 import subprocess
 import sys
 import capacity
-from mission import resolve,sha,source
+from mission import resolve,sha,source,run
 
 parser=argparse.ArgumentParser(description=__doc__)
 actions=parser.add_subparsers(dest='action',required=True)
@@ -14,6 +14,12 @@ args=parser.parse_args()
 try:
     if args.action=='plan':
         for job in resolve(args):
+            spec = 'docs/specifications/'
+            delta = run('git','diff','--no-ext-diff','--name-only',job['base'],'--',spec)
+            new = run('git','ls-files','--others','--exclude-standard','--',spec)
+            if delta or new:
+                print('REVIEW the pinned task omits local specification changes',
+                      delta, new, file=sys.stderr)
             print(json.dumps(job,ensure_ascii=False,indent=2))
             print('Approval fingerprint',sha(job))
     else:

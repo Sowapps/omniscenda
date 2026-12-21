@@ -135,11 +135,14 @@ final class PageSearch
         $pattern = "~\Amonuments?(?: $qualifier)?\h*(?<operator><=|>=|<|>|≤|≥)\h*"
             . '(?<amount>' . self::LENGTH_NUMBER . ')\h*(?<unit>' . self::LENGTH_UNIT . ')\z~u';
         if (preg_match($pattern, self::heightText($query), $parts) !== 1) {
-            return [];
+            throw new \InvalidArgumentException($french
+                ? 'Contrainte de hauteur invalide. Essayez « monument > 300 m ».'
+                : 'Invalid height constraint. Try “monument > 300 m”.');
         }
         $scope = ($parts['after'] ?? '') ?: ($parts['before'] ?? '');
         $original = $scope !== '' && !in_array($scope, ['current', 'actuel', 'actuels', 'actuelle', 'actuelles'], true);
         $threshold = self::metres($parts['amount'], $parts['unit']);
+        $today = gmdate('Y-m-d');
         $hits = [];
         foreach ($pages as $id => $page) {
             $type = $page['technical']['type'] ?? '';
@@ -149,9 +152,9 @@ final class PageSearch
             ], true)) {
                 continue;
             }
-            $facts = self::heightFacts($page['body'], array_column($page['sources'] ?? [], 'title', 'id'), $original);
+            $facts = self::heightFacts($page['body'], array_column($page['sources'] ?? [], 'title', 'id'), $original, $today);
             // Conflicting measurements or scopes need a reviewed disposition before comparison.
-            if (count($facts) !== 1) {
+            if (count($facts) !== 1 || array_key_exists('disputed', $facts)) {
                 continue;
             }
             [$value, $date, $antenna, $anchor, $sources] = reset($facts);
@@ -185,12 +188,12 @@ final class PageSearch
         return array_values($hits);
     }
 
-    private static function heightFacts(array $nodes, array $sources, bool $original): array
+    private static function heightFacts(array $nodes, array $sources, bool $original, string $today): array
     {
         $facts = [];
         foreach ($nodes as $node) {
             if (in_array($node['kind'], ['section', 'layout'], true)) {
-                $facts += self::heightFacts($node['children'] ?? [], $sources, $original);
+                $facts += self::heightFacts($node['children'] ?? [], $sources, $original, $today);
                 continue;
             }
             if ($node['kind'] !== 'facts' || ($node['key'] ?? '') === '') {
@@ -199,13 +202,20 @@ final class PageSearch
             foreach ($node['items'] as $item) {
                 $refs = array_fill_keys($item['refs'] ?? [], true);
                 $titles = array_intersect_key($sources, $refs);
-                if (($item['status'] ?? '') !== 'documented' || $refs === [] || count($titles) !== count($refs)
+                if (!in_array($item['status'] ?? '', ['documented', 'disputed'], true)
+                    || $refs === [] || count($titles) !== count($refs)
                     || isset($item['target'])) {
                     continue;
                 }
                 $height = self::heightFact($item['title'], $item['value'] ?? null, $original);
-                if ($height !== null) {
-                    $facts[implode(':', $height)] ??= [...$height, $node['key'], array_unique($titles)];
+                // Compare at the recorded precision, including a month or year already under way.
+                if ($height !== null && $height[1] <= substr($today, 0, strlen($height[1]))) {
+                    if ($item['status'] === 'disputed') {
+                        // A disputed measurement cannot qualify or silently break a tie.
+                        $facts['disputed'] = null;
+                    } else {
+                        $facts[implode(':', $height)] ??= [...$height, $node['key'], array_unique($titles)];
+                    }
                 }
             }
         }

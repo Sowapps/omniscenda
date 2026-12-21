@@ -1,5 +1,6 @@
 """Offline R01–R13 test through the V1 dispatcher and a disposable catalogue."""
 import copy
+from datetime import datetime, timezone
 import hashlib
 import html
 import json
@@ -11,7 +12,7 @@ import sqlite3
 import subprocess
 import sys
 import tempfile
-from urllib.parse import urlsplit
+from urllib.parse import urlencode, urlsplit
 
 APP = Path(__file__).resolve().parents[1]
 RULE = {"read": True, "reference": True, "quote": False, "export": True, "revoked": False,
@@ -74,6 +75,25 @@ def web_get(home, url, status=200):
     return body
 
 
+def inherited_edition(home, state):
+    query = "/api/reader/search?lang=fr&q=Description&limit=1"
+    def body(value):
+        return [{"kind": "paragraph", "key": "extra", "source": {
+            "provider": "text.localized", "values": {"fr": value}}}]
+
+    store(home, dict(state, pageBodies={"selma": body("Avant")}))
+    first = json.loads(web_get(home, query))
+    assert first["next"]
+    export = "/api/reader/pages/selma/export?lang=fr&edition=" + first["edition"]
+    assert "Avant" in web_get(home, export)
+    store(home, dict(state, pageBodies={"selma": body("Avant"), "internal": body("Hidden")}))
+    assert json.loads(web_get(home, query))["edition"] == first["edition"]
+    store(home, dict(state, pageBodies={"selma": body("Après")}))
+    assert json.loads(web_get(home, query))["edition"] != first["edition"]
+    web_get(home, export, status=409)
+    web_get(home, query + "&cursor=" + first["next"], status=409)
+
+
 def wiki_journey(home):
     results = invoke(home, "R01", {"q": "Mobile canadien", "lang": "fr-CA"})
     hit = results["hits"][0]
@@ -99,6 +119,17 @@ def wiki_journey(home):
     web_get(home, urlsplit(hit["url"]).path + "?lang=en-gb", status=400)
     web_get(home, hit["url"] + "&lang=fr", status=400)
 
+    query = "  monument > 300 ft  "
+    params = urlencode({"lang": "fr-CA", "q": query})
+    invalid = web_get(home, "/fr/wiki/?" + params, status=400)
+    assert 'value="' + html.escape(query) + '"' in invalid
+    assert 'name="lang" value="fr-ca"' in invalid
+    assert 'aria-describedby="query-error"' in invalid
+    problem = json.loads(web_get(home, "/api/reader/search?" + params, status=400))
+    assert list(problem) == ["error"] and "Contrainte de hauteur invalide" in problem["error"]
+    no_match = urlencode({"lang": "fr-CA", "q": "monument > 300 m"})
+    assert json.loads(web_get(home, "/api/reader/search?" + no_match))["hits"] == []
+
     restricted = invoke(home, "R01", {"id": "read-only"})["hits"][0]
     readable = web_get(home, restricted["url"])
     assert "Lecture sans export" in readable and "/export?" not in readable
@@ -117,7 +148,52 @@ def wiki_journey(home):
     invoke(home, "R04", {"target": date_hit["id"]}, status=404)
 
 
+def height_cases():
+    def page(identifier, labels):
+        return {
+            "id": identifier, "subject_id": identifier, "title": identifier,
+            "technical": {"type": "Monument"}, "sources": [SOURCE],
+            "body": [{"kind": "facts", "key": "facts", "items": [
+                {"title": label, "value": "301 m", "status": "documented", "refs": ["s1"]}
+                for label in labels
+            ]}],
+        }
+
+    today = datetime.now(timezone.utc).date().isoformat()
+    pages = {
+        "future": page("future", ["Overall height since 9999", "Original height in 9999-12"]),
+        "current": page("current", [f"Overall height since {today}", "Overall height since 9999-01-01"]),
+        "original": page("original", [f"Original height in {today[:7]}"]),
+    }
+    contested = page("contested", ["Overall height since 2020"])
+    items = contested["body"][0]["items"]
+    items.append(dict(items[0], status="disputed", value="290 m"))
+    pages["contested"] = contested
+    pages["disputed"] = page("disputed", ["Overall height since 2020"])
+    pages["disputed"]["body"][0]["items"][0]["status"] = "disputed"
+    queries = ["monument > 300 m", "monument original > 0.3 km", "monument > 301 m",
+               "monument > 300 ft", "monument width > 300 m"]
+    result = subprocess.run(["php", "-r", r"""
+        require $argv[1];
+        [$pages, $queries] = json_decode(stream_get_contents(STDIN), true, 512, JSON_THROW_ON_ERROR);
+        $results = [];
+        foreach ($queries as $query) {
+            try {
+                $results[] = array_column(App\PrivateV1\PageSearch::find($pages, $query, 'en'), 'id');
+            } catch (InvalidArgumentException $error) {
+                $results[] = $error->getMessage();
+            }
+        }
+        echo json_encode($results, JSON_THROW_ON_ERROR);
+        """, str(APP / "src/PrivateV1/PageSearch.php")],
+        input=json.dumps([pages, queries]), capture_output=True, check=True, text=True, timeout=10)
+    current, original, strict, bad_unit, bad_property = json.loads(result.stdout)
+    assert current == ["current"] and original == ["original"] and strict == []
+    assert bad_unit.startswith("Invalid height constraint") and bad_property == bad_unit
+
+
 def main():
+    height_cases()
     before = article("selma", "Mobile Selma", text="La version précédente possède quatre disques.")
     selma = article("selma", "Mobile Selma", revision=2, text="Le modèle comporte cinq disques.")
     selma["sources"] = [SOURCE, dict(SOURCE, id="older source", url="https://example.invalid/legacy")]
@@ -147,6 +223,7 @@ def main():
         key_path = home / "keys/founder.key"
         key_path.write_text(key, encoding="ascii")
         key_path.chmod(0o600)
+        inherited_edition(home, state)
         initial = store(home, state)
         wiki_journey(home)
         result = invoke(home, "R01", {"text": "cinq disques", "limit": 1})

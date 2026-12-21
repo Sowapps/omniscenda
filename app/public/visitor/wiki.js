@@ -156,7 +156,7 @@ document.addEventListener('click', event => {
 search?.addEventListener('submit', event => {
   if (event.defaultPrevented || !searchInput) return;
   const target = new URL(search.action);
-  target.search = new URLSearchParams({q: searchInput.value});
+  target.search = new URLSearchParams(new FormData(search));
   rememberNavigation(target);
 });
 
@@ -229,8 +229,9 @@ if (heading) {
   }
 
   const anchor = document.getElementById(fragmentId(current.hash));
-  const includedOriginal = anchor?.parentElement.matches('.node-include_page')
-    ? anchor.parentElement.querySelector(':scope > .original') : null;
+  const inclusion = anchor?.matches('.node-include_page') ? anchor : anchor?.parentElement;
+  const includedOriginal = inclusion?.matches('.node-include_page')
+    ? inclusion.querySelector(':scope > .original') : null;
   if (includedOriginal && searchBack) {
     const sectionBack = searchBack.cloneNode(true);
     if (fromSearch) returnToPrevious(sectionBack);

@@ -79,6 +79,22 @@ for (const lang of ["fr", "en"]) {
   const recorded = french ? "État enregistré" : "Recorded state";
   const unverified = french ? "Disponibilité non vérifiée" : "Availability unverified";
 
+  test(lang + " displays a localized gap, timestamp and separate subject choices", async () => {
+    const row = receipt("needs-clarification", [
+      {disposition:"clarification", reason:"subject_unresolved", query:"Nova"}
+    ]);
+    row.updatedAt = "2026-12-21T09:26:37.402508+00:00";
+    row.choices = [1, 2].map(n => ({
+      question:n, query:"Question " + n, title:"Nova", type:"Star", subjectId:"star" + n
+    }));
+    const root = await show(lang, "detail", row);
+    assert.ok(content(root).includes(french ? "Sujet non identifié" : "Subject not identified"));
+    assert.deepEqual(descendants(root, "legend").map(content), ["Question 1", "Question 2"]);
+    const [stamp] = descendants(await show(lang, "list", row), "time");
+    assert.equal(stamp.attrs.datetime, row.updatedAt);
+    assert.doesNotMatch(content(stamp), /T09:26/);
+  });
+
   test(lang + " structured answers, dates, scalars and citations", async () => {
     const lead = french ? "Un texte de définition." : "A definition in plain text.";
     const refs = [

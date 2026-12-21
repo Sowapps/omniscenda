@@ -14,3 +14,18 @@ This directory contains outstanding design work. Its examples are candidate cont
 - Establish measured limits for storage, latency, backlog age, worker concurrency and cost with bounded workloads before a capacity commitment. A small fixture establishes behavior only.
 - Qualify each live provider and client revision separately on its intended host. Verify account, network, isolation, unknown quota, interruption and return to idle. Synthetic responses do not establish live quality.
 - Before a change to an external contract, specify its migration, old-client behavior, rollback boundary and authorized audience. Record unresolved product decisions separately from engineering choices.
+
+## Keeping this specification current
+
+Record a new or changed product request here first, before planning or assigning
+implementation. Link the decision and state the acceptance conditions. When
+implementing or changing behavior, update the affected target section first.
+Retain incomplete parts and retire only verified portions with their contract,
+tests and user instructions in the same change. Record the delivered behavior
+in the [current specification](../current/README.md). A delivery may span several
+commits. A single supported example does not close a general requirement.
+Record any unchanged contract and reason in the review.
+
+The [interface review](../../decisions/README.md) covers existing screens. Keep
+the [visual checks](../../design/README.md) for subsequent changes. Track any
+remaining screen-specific defect explicitly in the affected chapter.

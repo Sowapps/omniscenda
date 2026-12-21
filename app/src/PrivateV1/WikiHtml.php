@@ -119,7 +119,8 @@ final class WikiHtml
             . '<a class="brand" href="' . self::escape(PagePaths::withLanguage($wikiHome, $requested)) . '">'
             . '<img class="mark" src="/omniscenda.svg" alt="" width="34" height="34">'
             . '<span>OmniScenda</span></a>';
-        $search = self::searchForm($wikiHome, $query, $t, $requested);
+        $queryError = $options['queryError'] ?? false;
+        $search = self::searchForm($wikiHome, $query, $t, $requested, $queryError);
         $html .= ($isHome ? '' : $search) . '<div class="masthead-actions">'
             . self::memberMenu($lang, $t)
             . self::preferences($lang, $query, $t, $alternate)
@@ -130,7 +131,7 @@ final class WikiHtml
             . ($isHome ? ' atlas' : '') . '">';
 
         if ($error !== '') {
-            $html .= '<h1>' . self::escape($error) . '</h1>';
+            $html .= '<h1' . ($queryError ? ' id="query-error"' : '') . '>' . self::escape($error) . '</h1>';
         } elseif (isset($options['detail'])) {
             $html .= ReadingHtml::render($options['kind'], $options['detail'], $urls, $requested);
         } elseif ($page !== null) {
@@ -162,12 +163,13 @@ final class WikiHtml
         return $html . '</main></body></html>';
     }
 
-    private static function searchForm(string $wikiHome, string $query, array $t, string $requested): string
+    private static function searchForm(string $wikiHome, string $query, array $t, string $requested, bool $queryError): string
     {
         return '<form class="search" role="search" method="get" action="' . $wikiHome . '">'
             . (strlen($requested) > 2 ? '<input type="hidden" name="lang" value="' . self::escape($requested) . '">' : '')
             . self::icon('search') . '<input type="search" name="q" maxlength="512" aria-label="' . self::escape($t['query'])
-            . '" placeholder="' . $t['hint'] . '" value="' . self::escape($query) . '">'
+            . '" placeholder="' . $t['hint'] . '" value="' . self::escape($query) . '"'
+            . ($queryError ? ' aria-invalid="true" aria-describedby="query-error"' : '') . '>'
             . '<button type="submit"><span>' . $t['search'] . '</span>' . self::icon('search') . '</button></form>';
     }
 
@@ -313,7 +315,8 @@ final class WikiHtml
         };
         if ($location !== '') {
             $html .= '<nav class="page-location" aria-label="' . $t['location'] . '"><ol><li>'
-                . self::link($t['wiki'], "/$lang/wiki/") . '</li>';
+                . self::link($t['wiki'], PagePaths::withLanguage("/$lang/wiki/", $options['contentLanguage'] ?? $lang))
+                . '</li>';
             if ($technical && $view !== null) {
                 $html .= '<li>' . self::link($page['title'], $view, self::language($titleLang)) . '</li>';
             }

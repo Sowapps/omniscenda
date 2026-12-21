@@ -151,6 +151,7 @@ class OperationsTest(unittest.TestCase):
         self.assertEqual(first["stop"]["checkpoint"], {"offset": 4})
         self.assertEqual(first["job"]["activeReservation"], "reservation-A")
         self.assertEqual(first["job"]["usageReceipt"], {"id": "usage-A"})
+        self.assertEqual(self.call("O15", {"id": "work"}), {"job": first["job"]})
         self.refuse(409, self.call, "O16", {"id": "work", "revision": 1, "reason": "Stale"})
         repeated = self.call("O16", {"id": "work", "revision": 2, "reason": "Again"})
         self.assertEqual(repeated["stop"], first["stop"])

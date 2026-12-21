@@ -78,6 +78,8 @@ def execute(args):
             env={name:os.environ[name] for name in
                  ('PATH','HOME','USER','LOGNAME','LANG','LC_ALL','TERM','COLORTERM','TZ','PLAYWRIGHT_BROWSERS_PATH')
                  if name in os.environ}
+            # A Git command in the archive must not resolve the supervisor's checkout.
+            env['GIT_CEILING_DIRECTORIES']=str(work.parent)
             report=folder/'REPORT.md'
             if not args.interactive and (report.exists() or report.is_symlink()):
                 require(args.retry_failed and report.is_file() and not report.is_symlink(),
@@ -86,7 +88,8 @@ def execute(args):
                 report.rename(archive/'REPORT.md')
             if engine=='codex':
                 code=coordinator.supervise(cmd,work,args.issue,job['seconds'],
-                    lambda: quota(engine,'checkpoint',args.issue),env)
+                    lambda: quota(engine,'checkpoint',args.issue),env,
+                    worker_lock=capacity.STATE/f'{args.issue}.worker')
             elif not args.interactive:
                 with report.open('x') as out:
                     code=sp.run(cmd,pass_fds=(lock,),cwd=work,env=env,stdout=out).returncode

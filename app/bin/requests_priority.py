@@ -151,8 +151,10 @@ def prioritize(target, assessment, policy, *, now, actor):
     confidence = assessment["confidence"]
     if confidence is not None:
         _integer(confidence, "confidence", 0, 100)
-    for name, value in assessment["scores"].items():
-        _text(name, "score dimension")
+    scores = assessment["scores"]
+    if not isinstance(scores, dict) or scores.keys() - policy["weights"].keys():
+        raise ValueError("Unknown or invalid score dimension.")
+    for value in scores.values():
         if value is not None:
             _integer(value, "score", 0, 100)
     for field in ("text", "locale", "intendedUse"):

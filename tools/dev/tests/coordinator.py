@@ -12,12 +12,29 @@ from unittest.mock import patch
 agents = Path(__file__).resolve().parents[1] / "agents"
 sys.path.insert(0,str(agents))
 import coordinator
+import capacity
 from mission import validate
 
 role = runpy.run_path(str(agents/'launch-role.py'))
 
 
 class CoordinatorTests(unittest.TestCase):
+    def test_live_worker_without_coordinator_lock(self):
+        with tempfile.TemporaryDirectory() as work, patch.object(capacity, 'STATE', Path(work)):
+            root = Path(work)
+            (root/'123.mission').touch()
+            def check():
+                self.assertEqual(capacity.report()['active'], ['123'])
+                with self.assertRaises(ValueError):
+                    with capacity.reserve(123):
+                        self.fail('Duplicate task admitted')
+                return False
+            with self.assertRaisesRegex(RuntimeError, 'Quota'):
+                coordinator.supervise(['/usr/bin/sleep','5'], work, 123, 6, check,
+                                      dict(PATH=os.environ['PATH'], HOME=work),
+                                      worker_lock=root/'123.worker')
+            self.assertEqual(capacity.report()['active'], [])
+
     def test_isolated_tmux(self):
         with tempfile.TemporaryDirectory() as work:
             root=Path(work)

@@ -3,7 +3,7 @@
 import re
 
 import v1_requests
-from v1_core import Context, digest, field, identifier, require
+from v1_core import Context, Problem, digest, field, identifier, require
 from v1_decisions import authorize, scoped_key
 from v1_drafts import (
     assert_scope, controller, evidence_locator, evidence_support, proposal, require_editable, save_revision,
@@ -270,10 +270,10 @@ def validate_for_submission(ctx, row):
             "Complete the questionnaire before submission.", 409)
 
 
-def _view(row, types):
+def _view(row, types, *, dependencies_current=True):
     saved = row.get("discovery", {})
     valid = (saved.get("version") == VERSION and saved.get("binding") == _draft_binding(row)
-             and saved.get("types") == types)
+             and saved.get("types") == types and dependencies_current)
     answers = saved["answers"] if valid else {}
     questions = _questions(types)
     return {"proposalId": row["id"], "revision": row["revision"], "questionnaireVersion": VERSION,
@@ -284,7 +284,16 @@ def _view(row, types):
 def _show(ctx, data):
     _fields(data, "id types scope")
     row = _draft(ctx, data)
-    return _view(row, _types(data.get("types", row.get("discovery", {}).get("types", []))))
+    saved = row.get("discovery", {})
+    types = _types(data.get("types", saved.get("types", [])))
+    if saved and saved.get("types") == types:
+        try:
+            _current_review(ctx, row)
+        except Problem as error:
+            if error.status not in (404, 409):
+                raise
+            return _view(row, types, dependencies_current=False)
+    return _view(row, types)
 
 
 def _save(ctx, data):

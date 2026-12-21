@@ -166,17 +166,26 @@ class DiscoveryTests(unittest.TestCase):
         self.validate()
 
     def test_revalidate_target_and_evidence_revisions(self):
-        self.save(self.complete(unexpected=self.answer(self.finding())))
+        saved = self.save(self.complete(unexpected=self.answer(self.finding())))
+        query = {"id": self.row["id"]}
+        self.assertFalse(self.call("L01", query)["needsRecheck"])
         self.pages[0]["revision"] = "r4"
+        stale = self.call("L01", query)
+        self.assertTrue(stale["needsRecheck"])
+        self.assertEqual(stale["revision"], saved["revision"])
+        self.assertEqual(stale["answers"], {})
         with self.assertRaisesRegex(Problem, "dependencies changed"):
             self.validate()
         self.pages.clear()
+        self.assertEqual(self.call("L01", query), stale)
         with self.assertRaisesRegex(Problem, "unavailable in the reading projection"):
             self.validate()
         self.pages.append({"id": "subject-1", "revision": "r3", "title": "Cedar Society"})
+        self.assertEqual(self.call("L01", query)["answers"], saved["answers"])
         self.call("P13", {"id": self.evidence, "revision": 2, "operation": "cite",
                           "reason": "Restrict display of citation", "reviewDate": "2032-01-03"},
                   actor=REVIEWER)
+        self.assertTrue(self.call("L01", query)["needsRecheck"])
         with self.assertRaisesRegex(Problem, "Independently authenticated retained evidence"):
             self.validate()
 

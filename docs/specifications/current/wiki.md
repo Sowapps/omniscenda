@@ -38,3 +38,15 @@ Assess significance against named reference events in the same scope. Record bre
 ## Offline use
 
 From app/ run `python3 -B bin/reuse.py RECORD.json` to check a record and its quotation. Add `--collection DIR` to compare with local records. Run `python3 -B bin/page-package.py PACKAGE.json --render` for a portable composed page. Both require local file access only. Verification cannot restore omitted credits or grant permission to republish. Keep the edition, source references and rights alongside any extract.
+
+## Verified reader boundaries
+
+The wiki searches authorized pages. A directly matching passage ranks ahead of its inclusion in a parent. Matching context can identify a parent without exposing internal validation records. The specialized monument filter compares decimal heights in metres or kilometres and distinguishes current from original height. It excludes contradictory and incomparable measurements. The page cursor binds the query text, language, limit and edition. See app/tests/v1-reader.py.
+
+Knowledge fields select reviewed language variants independently within French and English, including regional requests. A fallback retains the subject identity. Composed documents use the base language. Address allocation uses localized names and contextual qualifiers for namesakes, with reserved date and year routes. Registered aliases can redirect to a canonical address.
+
+C02 compares the previous template, local document and proposed template by stable key. It reports conflicts and preserves compatible local edits. Application requires the draft owner's authority, the current revision and preview digest. Invalid cycles and unsupported required features fail validation. A missing required dependency withholds the composition. See app/tests/v1-composition.py and the [composition guide](../../../app/manual/composition.md).
+
+R13 rechecks a known export under the current rights. An export check covers the selected record only. Track broader invalidation in the [oversight target](../target/decisions.md).
+
+A malformed monument comparison returns HTTP 400. The wiki keeps the input and regional language for correction. The API returns an error object. Future measurements are excluded. A competing disputed measurement prevents comparison. The edition includes inherited bodies on readable articles without replacement compositions. Changing one invalidates old cursors and export links with HTTP 409. An earlier revision marks the current title with its own language. See app/tests/v1-reader.py. History marks language changes in the preview when available. Source detail displays recognized common permitted uses from the authorized projection. See app/tests/v1-wiki.py and the browser checks.

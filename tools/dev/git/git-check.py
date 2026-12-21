@@ -15,6 +15,25 @@ def git(*args):
     return sp.check_output(['git','--no-replace-objects',*args],cwd=ROOT)
 
 
+def specification_gaps(names):
+    paths = [name.decode() for name in names.split(b'\0') if name]
+    product = any(p.startswith('app/') and not p.startswith(('app/tests/', 'app/manual/'))
+                  and not p.endswith('.md') for p in paths)
+    if not product:
+        return []
+    return [area for area in ('target', 'current')
+            if not any(p.startswith('docs/specifications/'+area+'/') and p.endswith('.md') for p in paths)]
+
+
+def specification_review(*revisions):
+    names = git('diff','--name-only','--no-renames','-z',*revisions,'--')
+    missing = specification_gaps(names)
+    if missing:
+        print('REVIEW application changed without a corresponding edit in ' + ', '.join(missing)
+              + '. Check the full feature history and document any unchanged contract.', file=sys.stderr)
+    return missing
+
+
 def staged():
     sp.run(['git','diff','--cached','--check'],cwd=ROOT,check=True)
     names=git('diff','--cached','--name-only','--diff-filter=ACMRT','-z','--no-renames')
@@ -30,18 +49,26 @@ def staged():
         content=git('show',':'+name)
         if re.search(rb'-{5}BEGIN [A-Z ]*PRIVATE KEY-{5}|github_pat_[a-zA-Z0-9_]{20,}|gh[pousr]_[a-zA-Z0-9]{20,}|/mnt/[a-z]/Users/',content):
             raise ValueError('Review sensitive content: '+name)
+    specification_review('--cached')
     print('Staged paths and content checked. Review the diff, provenance and release rights separately.')
 
 
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('action',choices=['staged','message','history'])
+    parser.add_argument('action',choices=['staged','message','history','specifications'])
     parser.add_argument('value',nargs='?')
     args=parser.parse_args()
     if args.action=='staged':
         return staged()
     if not args.value:
         parser.error('Supply a message file or commit reference')
+    if args.action=='specifications':
+        base=git('rev-parse','--verify','--end-of-options',args.value+'^{commit}').decode().strip()
+        start=git('merge-base',base,'HEAD').decode().strip()
+        if specification_review(start,'HEAD'):
+            sys.exit(2)
+        print('No missing specification path detected. Review the content and acceptance evidence.')
+        return
     ident=git('config','user.name').decode().strip()+' <'+git('config','user.email').decode().strip()+'>'
     with tempfile.TemporaryDirectory() as work:
         policy=Path(work)/'policy.json'

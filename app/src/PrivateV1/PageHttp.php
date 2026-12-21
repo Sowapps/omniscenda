@@ -165,7 +165,14 @@ final class PageHttp
         $hits = [];
         $page = null;
         if ($path === $root || $path === '/api/reader/search') {
-            [$hits, $next] = self::search($pages, $query, $params, $edition, $requested);
+            try {
+                [$hits, $next] = self::search($pages, $query, $params, $edition, $requested);
+            } catch (\InvalidArgumentException $error) {
+                return $api ? new JsonResponse(['error'=>$error->getMessage()], 400)
+                    : new Response(WikiHtml::render(null, [], $lang, $params['q'] ?? '', [], $options + [
+                        'error'=>$error->getMessage(), 'queryError'=>true,
+                    ]), 400);
+            }
             foreach ($hits as &$hit) {
                 $hit['url'] = $urls[$hit['id']] . (($hit['anchor'] ?? '') === '' ? '' : '#' . rawurlencode($hit['anchor']));
                 $entry = $pages[$hit['id']];

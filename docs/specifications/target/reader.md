@@ -2,18 +2,18 @@
 
 ## Typed search
 
-Extend the reader query with typed restrictions. The example “monument > 300 m” needs a category, the intended property, a strict comparison, a unit and a validity date. Resolve ambiguous properties explicitly. Normalize compatible units and preserve the original measurement and context. Exclude unknown and incomparable values from positive matches. Disclose the distinction between an item having a part and being an instance of a class.
+Generalize the [current height filter](../current/wiki.md) beyond monuments. Resolve the category, property, strict comparison, compatible units and validity date. Ask for clarification when more than one interpretation is plausible. Return the original measurement and context alongside the normalized value, its source edition, scope, language and parent path. Explain the distinction between an instance of a class and something containing a part of that class.
 
-Return the qualifying fact, source edition, scope, language and parent path with the subject. Rank a direct biography match independently of the containing artist. Explain why the artist matched. Do not generate separate ordinary search hits for internal checks.
-
-Preserve public and restricted reading rules before filtering, ranking and counting. Invalid units and ambiguous constraints should produce a recoverable query error. A search cursor must identify its edition and normalized filters.
+Bind cursors to normalized filters as well as the edition. Exercise the same constraints on articles, independently ranked subarticles and their containing parents. Verify that forbidden records contribute neither matches nor counts and unknown or incomparable values never qualify.
 
 ## Languages and composition
 
-Extend field negotiation to additional languages and regional variants. Retain the requested locale, selected locale and reason for fallback per field. Missing translations must not create subjects or imply that the original source was written in the display language.
+Extend negotiation beyond the two supported language families. Preserve regional distinctions through composed fields. Expose the requested and selected locale and a reason for each fallback. Keep subject identity and original source language independent of the display choice.
 
-For template upgrades compare the prior template, local document and proposed template by stable node key. Return a preview of inherited edits, local conflicts, affected parents and changes to exports. Require the current revisions and editing authority to apply. Preserve local sections during reordering. Prevent cycles and reject unknown required features. A failed inclusion must not expose withdrawn text or media through a fallback.
+Extend the existing three-way template preview with explicit inherited edits, export differences and affected parents even when there are conflicts. Test local reordering against changes inherited from a template and withdrawal of required text or media.
 
 ## Address decisions
 
-Prefer a stable localized name. Choose a domain qualifier that distinguishes namesakes and survives routine updates. Preserve former routes unless reassignment would confuse identities. For exact dates and years keep calendar identifiers separate from ordinary title allocation. Record the competing names, rejected alternatives and reason. A change to a URL must account for references, exports, search entries and language variants.
+Add a reviewed rename workflow that records competing names, rejected alternatives and reasons. Preview effects on references, exports, search entries and language variants. Preserve former routes unless reassignment would confuse identities. Verify stable namesake qualifiers and calendar reservations through a rename.
+
+Verify that the parent graph stays complete when the original link is hidden in an inclusion. Add a direct path from source citations to their authorized detail.

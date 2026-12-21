@@ -53,8 +53,9 @@ function screens(ui) {
     return local.toISOString().slice(0, 19);
   };
   const enumText = value => value == null ? "—" : label(value);
-  const definition = entries => el("dl", {}, entries.filter(([, value]) => value != null)
-    .flatMap(([name, value]) => [el("dt", {}, name), el("dd", {}, typeof value === "number" ? val(value) : value)]));
+  const definition = entries => el("dl", {class:"properties"}, entries.filter(([, value]) => value != null)
+    .map(([name, value]) => el("div", {}, el("dt", {}, name),
+      el("dd", {}, typeof value === "number" ? val(value) : value))));
   const fields = (row, keys) => definition(keys.map(key => [label(key), row[key] == null ? null : val(row[key])]));
   const section = (name, ...children) => el("section", {class:"panel"}, el("h2", {}, name), children);
   const fold = (name, ...children) => el("details", {}, el("summary", {}, name), children);
@@ -266,8 +267,10 @@ function screens(ui) {
           [t("Éléments par type", "Records by type"), el("ul", {}, Object.entries(data.funnel)
             .map(([key, count]) => el("li", {}, funnel[key] ?? key, " · ", val(count))))],
           [t("Décisions renversées", "Decision reversals"), data.reversals],
-          [t("Couverture par état", "Coverage by status"), el("ul", {}, Object.entries(data.coverage)
-            .map(([key, count]) => el("li", {}, label(key), " · ", val(count))))],
+          [t("Couverture par état", "Coverage by status"), Object.keys(data.coverage).length
+            ? el("ul", {}, Object.entries(data.coverage)
+            .map(([key, count]) => el("li", {}, label(key), " · ", val(count))))
+            : t("Aucune donnée de couverture", "No coverage data")],
           [t("Événements", "Events"), data.traffic ? data.traffic.events : t("Inconnu pour ce filtre", "Unknown for this filter")],
           [t("Latence moyenne (ms)", "Mean latency (ms)"), data.traffic?.meanLatencyMs],
           [t("Latence maximale (ms)", "Maximum latency (ms)"), data.traffic?.maxLatencyMs],
