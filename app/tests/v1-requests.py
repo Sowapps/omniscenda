@@ -4,6 +4,7 @@ from concurrent.futures import ThreadPoolExecutor
 from contextlib import closing
 import json
 from pathlib import Path
+import shutil
 import sqlite3
 import sys
 import tempfile
@@ -17,7 +18,7 @@ import v1_api
 import v1_decisions
 from v1_requests import access
 from requests_store import Conflict, InvalidInput, NotFound, RequestStore
-from v1_core import Context, Problem, connect
+from v1_core import Context, Problem, connect, digest
 
 
 def dimensions(identity="subject:1", **changes):
@@ -79,10 +80,10 @@ class RequestStoreTests(unittest.TestCase):
             ctx.token = token
             return requests.replay(ctx, data) if replay else requests.handle(ctx, data)
 
-    def trace_call(self, op, data, *, cli=True, path=None, actor=None):
+    def trace_call(self, op, data, *, cli=True, path=None, actor=None, token=None):
         actor = dict(v1_api.FOUNDER) if actor is None else actor
         message = {"op": op, "home": str(self.home.resolve()), "public": True,
-                   "cli": cli, "body": json.dumps(data), "path": path or {}}
+                   "cli": cli, "body": json.dumps(data), "path": path or {}, "token": token}
         with patch.object(v1_api, "identity", return_value=(actor, None)), patch(
                 "v1_requests.catalogue", return_value={"articles": self.trace_pages}):
             return v1_api.run(message)
@@ -215,6 +216,146 @@ class RequestStoreTests(unittest.TestCase):
                          second_review["intakeOrigins"][0]["proposalId"])
         self.assertNotIn(first["id"], json.dumps(second_review))
         self.assertTrue(self.store.show_target(part["targetId"])["active"])
+
+    def test_intake_trace_keeps_distinct_assessments_at_one_revision(self):
+        receipt, data = self.trace_fixture()
+        first, = self.trace_call("A23", data)["intakeOrigins"]
+        with closing(connect(self.home.resolve())) as db:
+            ctx = self.trace_context(db, "A23")
+            index = ctx.get("request", receipt["id"])
+            # Use the key format from older instance backups.
+            legacy_key = digest([first[field] for field in (
+                "requestRevision", "partId", "targetId", "proposalId", "proposalRevision")])
+            origin, = index["intakeOrigins"].values()
+            ctx.save("request", index["id"], dict(index, intakeOrigins={legacy_key: origin}), index["revision"])
+        self.assertEqual(self.trace_call("A23", dict(data, requestId="legacy-duplicate"))["intakeOrigins"], [first])
+
+        updated = self.trace_call("A23", {
+            "id": receipt["id"], "revision": receipt["revision"], "action": "resolve",
+            "previousAssessmentId": first["assessmentId"], "assessment": assessment(), "requestId": "recheck",
+        })
+        self.assertEqual(updated["revision"], receipt["revision"])
+        latest = last_assessment(updated)
+        next_link = dict(data, previousAssessmentId=latest["id"], requestId="second-assessment-link",
+                         assessment={"reason": "The missing value is still worth checking."})
+        origins = self.trace_call("A23", next_link)["intakeOrigins"]
+        by_assessment = {origin["assessmentId"]: origin for origin in origins}
+        self.assertEqual(len(origins), 2)
+        self.assertEqual(by_assessment[first["assessmentId"]], first)
+        self.assertEqual(by_assessment[latest["id"]]["reason"], next_link["assessment"]["reason"])
+        self.assertEqual(self.trace_call("A23", data)["intakeOrigins"], origins)
+
+    def test_intake_trace_replays_on_restored_stores_after_withdrawal(self):
+        from v1_maintenance import APPLICATION, REQUESTS, handle as maintenance
+
+        receipt, data = self.trace_fixture()
+        other = {"id": "second-examiner"}
+        grant = self.trace_grant(other["id"], ["A23", "D09", "A22"])
+        data["assessment"] = {"reason": "1.25"}
+        linked, = self.trace_call("A23", data, actor=other)["intakeOrigins"]
+        duplicate = dict(data, requestId="second-delivery")
+        self.assertEqual(self.trace_call("A23", duplicate, actor=other)["intakeOrigins"], [linked])
+        self.trace_call("A22", {"id": receipt["id"], "revision": 1, "action": "withdraw",
+                                "reason": "Done", "requestId": "close-trace"})
+
+        with tempfile.TemporaryDirectory(dir=self.home.parent) as tmp:
+            root = Path(tmp).resolve()
+            archive, preview, restored = (root / name for name in ("instance.zip", "preview", "restored"))
+            with closing(connect(self.home.resolve())) as db:
+                operator = {"id": "local", "kind": "operator"}
+                maintenance(Context(db, self.home.resolve(), operator, "O23"), {"action": "install"})
+                backup = maintenance(Context(db, self.home.resolve(), operator, "O24"),
+                                     {"scope": "instance", "destination": str(archive)})
+                maintenance(Context(db, self.home.resolve(), operator, "O26"), {
+                    "backup": str(archive), "sha256": backup["sha256"], "target": str(preview),
+                    "restricted": True, "authority": "synthetic fixture",
+                })
+            # Mount only the two restored stores in a disposable test instance.
+            restored.mkdir(mode=0o700)
+            RequestStore(restored)
+            shutil.copy2(preview / (APPLICATION + ".snapshot"), restored / APPLICATION)
+            shutil.copy2(preview / (REQUESTS + ".snapshot"), restored / "requests" / REQUESTS)
+            with patch.object(self, "home", restored), closing(connect(restored)) as db:
+                self.assertEqual(db.execute("SELECT COUNT(*) FROM receipts").fetchone()[0], 0)
+                body = {key: value for key, value in data.items() if key not in {"id", "requestId"}}
+                replayed = self.trace_call("A23", body, cli=False, path={"id": receipt["id"]},
+                                           token=data["requestId"], actor=other)
+                self.assertEqual(replayed["state"], "withdrawn")
+                self.assertEqual(replayed["intakeOrigins"], [linked])
+                self.assertEqual(self.trace_call("A23", duplicate, actor=other), replayed)
+                for changes in ({"assessment": {"reason": "Changed."}}, {"revision": 2},
+                                {"previousAssessmentId": "different"}, {"id": "different"},
+                                {"domain": "other"}, {"action": "review", "assessment": assessment()}):
+                    if "domain" in changes:
+                        self.trace_grant(other["id"], ["A23", "D09"], domain="other")
+                    with self.subTest(changes=changes), self.assertRaisesRegex(Problem, "Idempotency key already used"):
+                        self.trace_call("A23", dict(data, **changes), actor=other)
+                with self.assertRaises(Problem) as malformed:
+                    self.trace_call("A23", dict(data, assessment={"reason": 1.25}), actor=other)
+                self.assertEqual(malformed.exception.status, 400)
+                with self.assertRaisesRegex(Problem, "Idempotency key already used"):
+                    self.trace_call("A22", {"id": receipt["id"], "revision": 2, "action": "archive",
+                                            "reason": "Archive", "requestId": data["requestId"]}, actor=other)
+                for attempt in (dict(data, revision=2), dict(data, revision=2, requestId="new-token")):
+                    with self.assertRaisesRegex(Problem, "no longer accepts new links"):
+                        self.trace_call("A23", attempt)
+                ctx = self.trace_context(db, "O08")
+                ctx.save("grant", grant["id"], dict(grant, revokedAt=124), grant["revision"])
+                with self.assertRaises(Problem) as denied:
+                    self.trace_call("A23", data, actor=other)
+                self.assertEqual(denied.exception.status, 403)
+
+    def test_intake_trace_follows_publication_subjects(self):
+        receipt, data = self.trace_fixture()
+        with closing(connect(self.home.resolve())) as db, db:
+            db.execute("BEGIN IMMEDIATE")
+            ctx = self.trace_context(db, "P03")
+            alder = {"id": "alder", "revision": 1}
+            other = {"id": "other", "revision": 1}
+            for kind, subject, expected in (
+                ("new", "alder", False), ("source", "alder", False), ("objection", "alder", False),
+                ("correction", "alder", True), ("relation", "alder", True), ("withdrawal", "alder", True),
+                ("correction", "other", False), ("merge", "alder", True), ("merge", "other", True),
+                ("split", "alder", False), ("new", "provisional:sample", False),
+            ):
+                with self.subTest(kind=kind, subject=subject):
+                    row = {"id": kind, "type": kind, "target": alder, "base": other if kind != "new" else None}
+                    self.assertEqual(requests.matches_subject(ctx, row, subject), expected)
+            untargeted = {"id": "untargeted", "type": "new"}
+            self.assertTrue(requests.matches_subject(ctx, untargeted, "provisional:sample"))
+            proposal = ctx.save("proposal", "new-with-hint", dict(untargeted, target=alder, status="draft"))
+        with self.assertRaisesRegex(Problem, "Proposal subject does not match"):
+            self.trace_call("A23", dict(data, link=dict(data["link"], proposalId=proposal["id"])))
+
+        with closing(connect(self.home.resolve())) as db, db:
+            db.execute("BEGIN IMMEDIATE")
+            ctx = self.trace_context(db, "P03")
+            prior = self.trace_apply(ctx, proposal, "unpublished")
+            applied = self.trace_apply(ctx, prior, "published", outcome="approve")
+            ctx.save("article", "alder", {"status": "visible", "proposal": proposal["id"],
+                                          "proposalRevision": applied["revision"], "decision": "published"})
+            ctx.save("articleBinding", proposal["id"], {"article": "alder"})
+            self.assertTrue(requests.matches_subject(ctx, proposal, "alder"))
+            self.assertFalse(requests.matches_subject(ctx, proposal, "alder", applied_revision=prior["revision"]))
+            self.assertTrue(requests.matches_subject(ctx, proposal, "alder", applied_revision=applied["revision"]))
+            ctx.save("articleBinding", "split", {"article": "child"})
+            split = {"id": "split", "type": "split", "target": alder}
+            self.assertTrue(requests.matches_subject(ctx, split, "child"))
+            self.assertFalse(requests.matches_subject(ctx, split, "alder"))
+            # Keep the older link as audit history, including when it was
+            # recorded before the article really existed.
+            index = ctx.get("request", receipt["id"])
+            origin = dict(data["link"], proposalId=proposal["id"], requestRevision=receipt["revision"],
+                          assessmentId=data["previousAssessmentId"], subjectIdentity="alder",
+                          linkedAt=ctx.now, linkedBy=ctx.user, reason=data["assessment"]["reason"])
+            legacy_key = digest([origin[field] for field in (
+                "requestRevision", "partId", "targetId", "proposalId", "proposalRevision")])
+            ctx.save("request", index["id"], dict(index, intakeOrigins={legacy_key: origin}), index["revision"])
+        linked, = self.trace_call("A21", {"id": receipt["id"], "scope": "review"})["intakeOrigins"]
+        decision, = linked["appliedDecisions"]
+        self.assertEqual(decision["id"], "published")
+        self.assertEqual(type(linked["linkedAt"]), int)
+        self.assertEqual(type(decision["appliedAt"]), int)
 
     def test_intake_trace_rejects_wrong_authority_identity_and_versions(self):
         receipt, data = self.trace_fixture()

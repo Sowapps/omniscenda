@@ -202,15 +202,29 @@ def run(message):
             mutating = entry["access"] == "actor" and ((entry["route"] or "").startswith("POST ")
                                                       or op in {"C05","W08","W09","W10"})
             cached = None
+            durable = None
+            linking = op == "A23" and data.get("action") == "link"
+            if linking:
+                from v1_requests import trace_authority
+                trace_authority(ctx)
             if mutating:
                 token = identifier(message.get("token") or data.pop("requestId", None))
                 ctx.token = token
                 if op == "D11":
                     data.setdefault("requestId", token)
                 binding = digest([op, domain, data])
+                replay_id = digest([ctx.user, token])
                 cached = db.execute("SELECT binding,result FROM receipts WHERE actor=? AND token=?",
                                     (ctx.user, token)).fetchone()
-            if cached:
+                if cached is None:
+                    from v1_requests import find_link_replay
+                    durable = find_link_replay(ctx, replay_id)
+            if durable:
+                require(durable["id"] == data.get("id") and durable["binding"] == binding,
+                        "Idempotency key already used.", 409)
+                from v1_requests import replay_link
+                result = replay_link(ctx, data)
+            elif cached:
                 require(cached["binding"] == binding, "Idempotency key already used.", 409)
                 require(op != "W08", "Obtain a fresh execution check.", 409)
                 result = json.loads(cached["result"])
@@ -220,7 +234,10 @@ def run(message):
                 elif op == "W12":
                     from v1_occurrences import replay
                     result = replay(ctx, result)
-                if op in ("A19", "A22", "A23"):
+                if linking:
+                    from v1_requests import replay_link
+                    result = replay_link(ctx, data)
+                elif op in ("A19", "A22", "A23"):
                     from v1_requests import replay
                     result = replay(ctx, result)
             else:
@@ -245,6 +262,11 @@ def run(message):
                                    [(user,) for user in result["invalidateSessionsFor"]])
                 if mutating:
                     db.execute("INSERT INTO receipts VALUES(?,?,?,?)", (ctx.user, token, binding, canonical(result)))
+            if linking and durable is None:
+                # The instance backup excludes transport receipts. Keep only the
+                # actor-scoped token digest and intent fingerprint on the request.
+                from v1_requests import remember_link_replay
+                remember_link_replay(ctx, result["id"], replay_id, binding)
         if op == "O03":
             target = result["id"]
         audit(200)

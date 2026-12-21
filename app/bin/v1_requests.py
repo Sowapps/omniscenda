@@ -207,14 +207,37 @@ def trace_authority(ctx):
             "Assessment and decision-reading grants required.", 403)
 
 
-def matches_subject(ctx, proposal, identity):
+def matches_subject(ctx, proposal, identity, *, applied_revision=None):
+    kind = proposal["type"]
     pointer = proposal.get("target") or proposal.get("base")
     if identity.startswith("provisional:"):
-        return proposal["type"] == "new" and pointer is None
-    if pointer is not None:
-        return (pointer.get("id") if isinstance(pointer, dict) else pointer) == identity
+        return kind == "new" and pointer is None
+    if kind in ("correction", "relation", "withdrawal", "merge"):
+        # A merge keeps the target and also changes the absorbed base.
+        pointers = (proposal.get("target"), proposal.get("base")) if kind == "merge" else (pointer,)
+        return all(isinstance(item, dict) and type(item.get("revision")) is int
+                   and item["revision"] > 0 for item in pointers) and any(
+            item.get("id") == identity for item in pointers)
+    if kind not in ("new", "source", "split"):
+        return False
+    # New and source proposals publish under their own identity. A split
+    # creates a child and preserves the article named by its target.
     binding = ctx.get("articleBinding", proposal["id"], optional=True)
-    return binding is not None and binding["article"] == identity
+    if binding is None or binding["article"] != identity:
+        return False
+    if applied_revision is None:
+        return True
+    # A later publication cannot make an earlier decision belong to an article
+    # that the proposal had not yet bound.
+    versions = ctx.db.execute(
+        "SELECT content FROM history WHERE kind='article' AND id=? ORDER BY revision",
+        (identity,),
+    )
+    for (content,) in versions:
+        article = json.loads(content)
+        if article["domain"] == ctx.domain and article["proposal"] == proposal["id"]:
+            return article["proposalRevision"] <= applied_revision
+    return False
 
 
 def applied_decisions(ctx, link):
@@ -243,13 +266,16 @@ def applied_decisions(ctx, link):
                 and decision["subjectRevision"] == reviewed_revision):
             continue
         reviewed = ctx.get("proposal", proposal["id"], reviewed_revision, optional=True)
-        if not reviewed or not matches_subject(ctx, reviewed, link["subjectIdentity"]):
+        if not reviewed or not matches_subject(ctx, reviewed, link["subjectIdentity"],
+                                               applied_revision=applied_revision):
             continue
         result = {key: decision[key] for key in ("id", "subjectRevision", "appliedRevision", "outcome", "appliedAt")}
         result.update(controlling=head == decision["id"], effective=proposal.get("decisionId") == decision["id"])
         for key in decision.get("effectIds", []):
             effect = ctx.get("notice", key, optional=True)
-            if effect and effect.get("decisionId") == decision["id"] and effect.get("target") == "wiki":
+            if (effect and effect.get("decisionId") == decision["id"] and effect.get("target") == "wiki"
+                    and effect.get("subjectKind") == "proposal" and effect.get("subjectId") == proposal["id"]
+                    and effect.get("subjectRevision") == applied_revision):
                 result["wikiStatus"] = effect["status"]
                 break
         decisions.append(result)
@@ -264,24 +290,31 @@ def review_receipt(ctx, store, index):
     row["intakeOrigins"] = [
         {**{key: link[key] for key in fields},
          "appliedDecisions": applied_decisions(ctx, link)}
-        for link in index.get("intakeOrigins", {}).values()
+        for _, link in sorted(index.get("intakeOrigins", {}).items())
     ]
     return row
 
 
-def link_proposal(ctx, store, index, data):
-    trace_authority(ctx)
+def link_fields(data):
     link = data.get("link")
     require(isinstance(link, dict) and link.keys() == {"partId", "targetId", "proposalId", "proposalRevision"},
             "Specify a part, target and proposal revision.")
-    part_id = identifier(link["partId"])
-    target_id = identifier(link["targetId"])
-    proposal_id = identifier(link["proposalId"])
+    for name in ("partId", "targetId", "proposalId"):
+        require(type(link[name]) is str, "Invalid identifier.")
+        identifier(link[name])
     proposal_revision = link["proposalRevision"]
     require(type(proposal_revision) is int and 0 < proposal_revision < 2**63, "Invalid proposal revision.")
     assessment = data["assessment"]
-    require(isinstance(assessment, dict) and assessment.keys() == {"reason"}, "Specify a link reason.")
-    reason = field(assessment, "reason")
+    require(isinstance(assessment, dict) and assessment.keys() == {"reason"}
+            and type(assessment["reason"]) is str, "Specify a link reason.")
+    return link, field(assessment, "reason")
+
+
+def link_proposal(ctx, store, index, data):
+    trace_authority(ctx)
+    link, reason = link_fields(data)
+    part_id, target_id = link["partId"], link["targetId"]
+    proposal_id, proposal_revision = link["proposalId"], link["proposalRevision"]
     row = store.show(index["principal"], index["id"])
     require(type(data["revision"]) is int and row["revision"] == data["revision"],
             "Request revision has changed.", 409)
@@ -300,10 +333,16 @@ def link_proposal(ctx, store, index, data):
     require(proposal["revision"] == proposal_revision, "Proposal revision has changed.", 409)
     require(proposal["status"] != "withdrawn", "Proposal is withdrawn.", 409)
     require(matches_subject(ctx, proposal, target["identity"]), "Proposal subject does not match the target.", 409)
-    key = digest([row["revision"], part_id, target_id, proposal_id, proposal_revision])
+    coordinates = [row["revision"], part_id, target_id, proposal_id, proposal_revision]
+    key = digest([prior["id"], *coordinates])
     origins = index.get("intakeOrigins", {})
-    if key in origins:
-        require(origins[key]["reason"] == reason, "This link already has a different rationale.", 409)
+    existing = origins.get(key)
+    if existing is None:
+        legacy = origins.get(digest(coordinates))
+        if legacy and legacy["assessmentId"] == prior["id"]:
+            existing = legacy
+    if existing:
+        require(existing["reason"] == reason, "This link already has a different rationale.", 409)
     else:
         origins[key] = {
             **link, "requestRevision": row["revision"], "assessmentId": prior["id"],
@@ -311,6 +350,25 @@ def link_proposal(ctx, store, index, data):
         }
         index = ctx.save("request", index["id"], dict(index, intakeOrigins=origins), index["revision"])
     return review_receipt(ctx, store, index)
+
+
+def find_link_replay(ctx, key):
+    # Match the transport token namespace across operations and domains.
+    # Only the actor-scoped digest is looked up before checking the intent.
+    path = "$.linkReplays." + key
+    return ctx.db.execute(
+        """SELECT id, json_extract(content, :path) AS binding FROM records
+           WHERE kind='request' AND json_type(content, :path)='text' LIMIT 1""",
+        {"path": path},
+    ).fetchone()
+
+
+def remember_link_replay(ctx, request_id, key, binding):
+    index = ctx.get("request", request_id)
+    replays = index.get("linkReplays", {})
+    if key not in replays:
+        replays[key] = binding
+        ctx.save("request", request_id, dict(index, linkReplays=replays), index["revision"])
 
 
 def replay(ctx, result):
@@ -322,6 +380,13 @@ def replay(ctx, result):
             return review_receipt(ctx, store, index)
         principal = index["principal"]
     return show(ctx, store, principal, result["id"])
+
+
+def replay_link(ctx, data):
+    # Transport decoding preserves decimal digits as string subclasses. Check
+    # the nested types before returning an exact replay of a string-valued link.
+    link_fields(data)
+    return review_receipt(ctx, Intake(ctx), ctx.get("request", data["id"]))
 
 
 def check_subject_choices(ctx, store, principal, key, revision, payload):
