@@ -230,6 +230,118 @@ def reader_search_url(locale, query, **params):
     return "/api/reader/search?" + urlencode(dict(lang=locale, q=query, **params))
 
 
+def measurement_condition_routes():
+    articles = {}
+    for path in (APP / "catalogue/knowledges").glob("*.json"):
+        articles[path.stem] = json.loads(path.read_text(encoding="utf-8"))["article"]
+    state = {"catalog": {row["id"]: row for row in articles.values()}}
+
+    def routes(targets):
+        responses = json.loads(run_php(SERVE, APP / "src/PrivateV1", {
+            "state": state, "targets": targets, "mode": "public",
+        }))
+        assert all(status == 200 for status, _, _ in responses), [r[0] for r in responses]
+        return [content for _, content, _ in responses]
+
+    def targets(lang, query):
+        return [reader_search_url(lang, query), f"/{lang}/wiki/?" + urlencode({"q": query})]
+
+    lake_values = {"lac-superieur": "406", "lac-michigan": "282", "lac-huron": "229", "lac-erie": "64"}
+    for lang, lake, tower, low_water, torch, architectural, antenna in (
+        ("fr", "lac profondeur > 1 m", "tour hauteur > 1 m", "À basses eaux",
+         "Du sol à la pointe de la torche", "Hauteur architecturale selon le CTBUH", "Antenne comprise"),
+        ("en", "lake depth > 1 m", "tower height > 1 m", "At low water",
+         "From ground level to the torch tip", "Architectural height under CTBUH criteria", "Including antenna"),
+    ):
+        lake_api, lake_html, monument_api, monument_html, tower_api, tower_html = routes([
+            *targets(lang, lake), *targets(lang, "monument > 1 m"), *targets(lang, tower),
+        ])
+        hits = {hit["id"]: hit["measurement"] for hit in json.loads(lake_api)["hits"]}
+        for slug, metres in lake_values.items():
+            hit = hits[articles[slug]["id"]]
+            assert hit["metres"] == metres and hit["validFrom"] is None and hit["language"] == "fr"
+            conditions = hit["conditions"]
+            assert conditions["waterLevelReference"] == "low_water" and "datePrecision" not in conditions
+            assert conditions["contextEvidence"]["anchor"] == "introduction"
+            assert conditions["contextEvidence"]["sources"] == [hit["sources"][0]["id"]]
+        assert lake_html.count(low_water) == 4 and lake_html.count("#introduction") == 4
+
+        monuments = json.loads(monument_api)
+        assert not monuments["hits"]
+        assert {entry["id"] for entry in monuments["comparisonExplanations"]["items"]} == {
+            articles[slug]["id"] for slug in ("statue-de-la-liberte", "washington-monument", "gateway-arch")
+        }
+        exclusions = {entry["id"]: entry for entry in monuments["comparisonExplanations"]["items"]}
+        statue, washington, gateway = (
+            exclusions[articles[slug]["id"]] for slug in ("statue-de-la-liberte", "washington-monument", "gateway-arch")
+        )
+        for entry in (statue, washington, gateway):
+            assert entry["code"] == "missing_date" and entry["evidence"][0]["validFrom"] is None
+        statue_conditions = statue["evidence"][0]["conditions"]
+        assert statue_conditions["heightConvention"] == "ground_to_torch_tip"
+        assert statue_conditions["alternateHeight"]["heightConvention"] == "pedestal_to_torch_tip"
+        assert statue_conditions["alternateHeight"]["metres"] == "46.05"
+        washington_conditions = washington["evidence"][0]["conditions"]
+        assert washington_conditions["qualifiers"] == ["approximate"]
+        alternative = washington_conditions["alternateHeight"]
+        assert alternative["heightConvention"] == "architectural_ctbuh" and alternative["metres"] == "169.046"
+        assert alternative["surveyYears"] == ["2013", "2014"]
+        assert alternative["sources"] != washington_conditions["contextEvidence"]["sources"]
+        assert gateway["evidence"][0]["conditions"]["qualifiers"] == ["rounded"]
+        assert torch in monument_html and architectural in monument_html
+
+        eiffel = next(hit["measurement"] for hit in json.loads(tower_api)["hits"]
+                      if hit["id"] == articles["tour-eiffel"]["id"])
+        assert eiffel["validFrom"] is None and eiffel["conditions"]["documentedFrom"] == "2022-03"
+        assert eiffel["conditions"]["heightConvention"] == "including_antenna"
+        assert antenna in tower_html and "2022-03" in tower_html
+
+        [dated_api] = routes([reader_search_url(lang, lake + " @ 2026-12-21")])
+        dated = json.loads(dated_api)
+        assert not dated["hits"]
+        dated_lakes = {entry["id"]: entry for entry in dated["comparisonExplanations"]["items"]}
+        for slug in lake_values:
+            entry = dated_lakes[articles[slug]["id"]]
+            assert entry["code"] == "missing_date"
+            assert entry["evidence"][0]["conditions"]["waterLevelReference"] == "low_water"
+        assert dated_lakes[articles["lac-yellowstone"]["id"]]["code"] == "attributed"
+
+        river = "cours d’eau longueur > 1 m" if lang == "fr" else "river length > 1 m"
+        tunnel = "tunnel longueur > 1 m" if lang == "fr" else "tunnel length > 1 m"
+        for query, slugs, reason in [
+            (river, ("mississippi-fleuve", "missouri-riviere", "rio-grande-fleuve"), "approximate"),
+            (tunnel, ("tunnel-sous-la-manche",), "attributed"),
+        ]:
+            [response] = routes([reader_search_url(lang, query)])
+            result = json.loads(response)
+            for slug in slugs:
+                identifier = articles[slug]["id"]
+                assert all(hit["id"] != identifier for hit in result["hits"])
+                assert any(entry["id"] == identifier and entry["code"] == reason
+                           for entry in result["comparisonExplanations"]["items"]), (slug, result)
+
+    # A local prose correction must invalidate the condition independently of the direct fact.
+    superior = articles["lac-superieur"]
+    superior["lead"] = superior["lead"].replace("À basses eaux, sa", "Sa")
+    washington = articles["washington-monument"]
+    washington["sections"][1]["text"] = washington["sections"][1]["text"].split(" Pour son relevé")[0]
+    lake_api, monument_api = routes([
+        reader_search_url("fr", "lac profondeur > 1 m"), reader_search_url("fr", "monument > 1 m"),
+    ])
+    record = next(hit["measurement"] for hit in json.loads(lake_api)["hits"] if hit["id"] == superior["id"])
+    assert "conditions" not in record and record["metres"] == "406"
+    record = next(entry["evidence"][0] for entry in json.loads(monument_api)["comparisonExplanations"]["items"]
+                  if entry["id"] == washington["id"])
+    assert record["conditions"]["qualifiers"] == ["approximate"] and "alternateHeight" not in record["conditions"]
+    # A passage with an independent, visible citation cannot supply the condition for this fact.
+    michigan = articles["lac-michigan"]
+    michigan["leadRefs"] = [ref for ref in michigan["leadRefs"] if ref not in michigan["facts"][0]["refs"]]
+    [lake_api] = routes([reader_search_url("en", "lake depth > 1 m")])
+    record = next(hit["measurement"] for hit in json.loads(lake_api)["hits"] if hit["id"] == michigan["id"])
+    assert "conditions" not in record and record["metres"] == "282"
+    print("Catalogue measurement conditions and eight existing exclusions passed in French and English.")
+
+
 def suggestion_checks():
     cases = [
         ("en-gb", "mountains over 4 000 m", "lake depth > 100 m"),
@@ -856,6 +968,7 @@ def main():
     reader_route_checks()
     technical_source_checks()
     suggestion_checks()
+    measurement_condition_routes()
     print("Wiki rendering checks passed in French and English.")
 
 

@@ -6,7 +6,7 @@ Under the [repository catalogue clarification](../../decisions/README.md), verif
 
 ## Typed search
 
-Under the [catalogue intake decision](../../decisions/README.md), represent the measurement date, qualifiers, water-level reference and monument height convention in comparison explanations. Test four Great Lakes and two monument conventions in the wiki and API. Revisit eight existing exclusions against additional evidence without treating qualified values as strict measurements. Measure reader performance before and after the next intake.
+The [current measurement contract](../current/wiki.md#comparing-measurements) covers lot 2 under the [catalogue intake decision](../../decisions/README.md). Extend condition coverage beyond the reviewed catalogue passages. Revisit eight existing exclusions against additional evidence and reconcile the prose qualifications on Lake Tahoe and Willis Tower with their direct facts. Measure reader performance before and after the next intake.
 
 Extend the [current measurement comparisons](../current/wiki.md) beyond the nine supported subject groups. Model explicit property identifiers, equivalent units beyond metres and kilometres, translations, uncertainty, negative measurements, validity intervals and source precedence. Evaluate the intended audience, evidence quality and genuinely comparable subjects before adding an example group. A supported query does not guarantee catalogue coverage.
 

@@ -702,7 +702,7 @@ final class WikiHtml
             $html .= '<li>' . self::destination($item, self::withAnchor($url, $item['anchor'] ?? ''),
                 $item['lang'] ?? null, $showPath ? $t['articlePath'] : '');
             if (isset($item['measurement'])) {
-                $html .= self::measurement($item['measurement'], $lang);
+                $html .= self::measurement($item['measurement'], $lang, $url);
             } else {
                 foreach (['context', 'reason'] as $field) {
                     if (($item[$field] ?? '') !== '') {
@@ -720,7 +720,7 @@ final class WikiHtml
         return $html === '' ? '' : '<ul class="destinations">' . $html . '</ul>';
     }
 
-    private static function measurement(array $measure, string $lang): string
+    private static function measurement(array $measure, string $lang, string $articleUrl): string
     {
         $fr = $lang === 'fr';
         $original = MeasureFacts::valueText($measure['originalValue']);
@@ -740,7 +740,8 @@ final class WikiHtml
             }
             $links[] = $url === null ? self::escape($label) : self::link($label, $url, ' lang="und"');
         }
-        return $html . '</p><p class="context">Source'
+        return $html . '</p>' . ReadingHtml::measurementConditions($measure['conditions'] ?? [], $lang, $articleUrl)
+            . '<p class="context">Source'
             . (count($links) === 1 ? '' : 's') . ' · ' . implode(' · ', $links) . '</p>';
     }
 

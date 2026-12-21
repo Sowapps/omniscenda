@@ -100,6 +100,9 @@ final class MeasureFacts
                 $reason = $attributed ? 'attributed'
                     : ($dateReason ?? ($isDisputed ? 'disputed' : ($approximate ? 'approximate' : null)));
                 if ($reason !== null) {
+                    $qualifiers = array_keys(array_filter([
+                        'attributed'=>$attributed, 'disputed'=>$isDisputed, 'approximate'=>$approximate,
+                    ]));
                     if (!$explanations['truncated'] && ($fact !== null || $isDisputed || $approximate)
                         && (is_int($value) || is_float($value) || (is_string($value) && trim($value) !== ''))) {
                         // The same facts may appear in multiple direct facts blocks.
@@ -107,7 +110,9 @@ final class MeasureFacts
                         if (!isset($seen[$key])) {
                             $seen[$key] = true;
                             self::explain($explanations, $page, (string) $id, $reason, [
-                                self::evidence($page, $node, $item, $date, $cited),
+                                self::evidence($page, $node, $item, $date, $cited)
+                                + MeasureConditions::forFact($page, $item, $date, $cited, $filter,
+                                    $fact[1] ?? false, $qualifiers),
                             ], $lang);
                         }
                     }
@@ -121,8 +126,9 @@ final class MeasureFacts
                 $facts[$key] ??= [$metres, $date, $antenna, $node, $item, $cited, $titles];
                 if (count($facts) === 2) {
                     $pair = [];
-                    foreach ($facts as [, $start, , $anchor, $statement, $citations]) {
-                        $pair[] = self::evidence($page, $anchor, $statement, $start, $citations);
+                    foreach ($facts as [, $start, $includesAntenna, $anchor, $statement, $citations]) {
+                        $pair[] = self::evidence($page, $anchor, $statement, $start, $citations)
+                            + MeasureConditions::forFact($page, $statement, $start, $citations, $filter, $includesAntenna);
                     }
                     self::explain($explanations, $page, (string) $id, 'conflicting', $pair, $lang);
                 }
@@ -157,7 +163,7 @@ final class MeasureFacts
                     'validFrom' => $date,
                     'sources' => self::sourceTitles($cited),
                     'language' => $item['lang'] ?? 'und',
-                ],
+                ] + MeasureConditions::forFact($page, $item, $date, $cited, $filter, $antenna),
             ];
         }
         return array_values($hits);
