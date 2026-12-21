@@ -117,7 +117,13 @@ class RequestStoreTests(unittest.TestCase):
     def test_legacy_rejection_survives_catalogue_shift_by_unique_target(self):
         self.catalogue_shift(legacy=True)
 
-    def catalogue_shift(self, legacy=False):
+    def test_rechecking_before_subject_choice_keeps_legacy_rejection(self):
+        self.catalogue_shift(legacy=True, recheck_first=True)
+
+    def test_rechecking_before_subject_choice_keeps_current_rejection(self):
+        self.catalogue_shift(recheck_first=True)
+
+    def catalogue_shift(self, legacy=False, recheck_first=False):
         pages = [{"id": key, "revision": 1, "slug": key, "title": title, "type": "person", "lang": "en"}
                  for key, title in (("emile-1", "Emile"), ("emile-2", "Emile"), ("lea", "Lea"),
                                     ("nora-1", "Nora"), ("nora-2", "Nora"))]
@@ -133,6 +139,11 @@ class RequestStoreTests(unittest.TestCase):
                 "previousAssessmentId": previous["id"],
                 "assessment": assessment({"id": gap["id"], "disposition": "rejected"})}
         reviewed = self.call("A23", data, pages=pages)
+        if recheck_first:
+            first = self.call("A23", dict(data, action="resolve", previousAssessmentId=last_assessment(reviewed)["id"]),
+                              pages=pages[:-1], token="resolve-1")
+            self.assertEqual(last_assessment(first)["parts"][-1]["disposition"], "rejected")
+            self.assertFalse(self.store.show_target(gap["targetId"])["active"])
         payload = dict(row["payload"], context={"subjectChoices": {"1": "emile-1"}})
         revised = self.call("A22", {"id": row["id"], "revision": row["revision"], "reason": "Subject",
                                     "action": "clarify", "payload": payload}, pages=pages[:-1])

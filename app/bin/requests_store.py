@@ -365,11 +365,11 @@ class RequestStore:
                     raise Conflict("request id already belongs to a different submission")
             return _visible_answers(self._receipt(db, row), actor, None)
 
-    def show(self, actor, request_id, *, answer_access=None):
+    def show(self, actor, request_id, *, answer_access=None, include_origins=False):
         _text(actor, "actor")
         _text(request_id, "request id")
         with self._transaction() as db:
-            receipt = self._receipt(db, self._request(db, actor, request_id))
+            receipt = self._receipt(db, self._request(db, actor, request_id), include_origins=include_origins)
         return _visible_answers(receipt, actor, answer_access)
 
     def list_requests(self, actor, *, state=None, archived=False, cursor=None, limit=50):
@@ -490,13 +490,8 @@ class RequestStore:
                     elif part_update == "resolve":
                         if origins is not None:
                             assessment["origins"] = origins
-                        if not previous and carried:
+                        if carried is not None:
                             prior_parts = carried
-                        elif origins is not None and "origins" in earlier:
-                            # Rechecking can shift part numbers even within the same request revision.
-                            keys = {value: key for key, value in origins.items()}
-                            prior_parts = [dict(p, id=keys[earlier["origins"][p["id"]]]) for p in prior_parts
-                                           if earlier["origins"].get(p["id"]) in keys]
                         reviewed = {(part["id"], part.get("query")): part
                                     for part in prior_parts if part.get("reviewed")}
                         assessment["parts"] = [

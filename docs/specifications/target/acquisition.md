@@ -4,8 +4,6 @@
 
 Store normalized interpretations separately from the original wording and revision history. Reconcile repeated or partially satisfied requests as coverage evolves. Keep unresolved parts independent across clarification, namesakes and changes of evidence.
 
-For legacy receipts with a unique original target, preserve the rejection whether rechecking occurs before or after a subject choice. Verify both orders and the privacy of replayed and reviewed receipts.
-
 Extend the [optional questionnaire](../current/acquisition.md) to cover every new article. Collect applicable candidates for people, organizations, places, dates, events, works, parts and concepts. Record structured roles and temporal scope alongside evidence and explanation. Keep classification, containment, location and professional relationships distinct. Bound follow-up by depth, revisit history, marginal benefit and budget.
 
 ## Prioritize shared targets

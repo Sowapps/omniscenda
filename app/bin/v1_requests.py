@@ -114,8 +114,12 @@ def unchanged_reviews(store, row, parts, origins):
     after, selected = without_choices(new)
     if before != after or previous == selected:
         return []
+    return matched_reviews(store, row, row["revision"] - 1, parts, origins)
+
+
+def matched_reviews(store, row, revision, parts, origins):
     prior = next((event["assessment"] for event in reversed(row["history"])
-                  if event["revision"] == row["revision"] - 1 and "assessment" in event), {})
+                  if event["revision"] == revision and "assessment" in event), {})
     reviewed = [p for p in prior.get("parts", []) if p.get("reviewed") and "answerStatus" not in p]
     if not reviewed:
         return []
@@ -125,7 +129,7 @@ def unchanged_reviews(store, row, parts, origins):
         # unique original target, never from a global number in a different catalogue.
         original = {}
         initial = next((e["assessment"]["parts"] for e in row["history"]
-                        if e["revision"] == row["revision"] - 1 and "assessment" in e), [])
+                        if e["revision"] == revision and "assessment" in e), [])
         by_key = {p["id"]: p["targetId"] for p in initial if "targetId" in p}
         counts = Counter(by_key.values())
         for part in reviewed:
@@ -293,17 +297,19 @@ def dispatch(ctx, data):
             if "target" in part:
                 part["target"]["accessScope"] = ctx.domain
             require("answer" not in part, "Answers must come from the current reading projection.")
-        origins = None
+        origins = carried = None
         if action == "resolve":
-            current = store.show(principal, key)
+            current = store.show(principal, key, include_origins=True)
             require(ctx.public or ctx.admin or "R02" in ctx.actor["actions"],
                     "Reading access required.", 403)
             pages = articles(ctx, current["payload"].get("locale", "fr"))
             positions = {}
             assessment["parts"], result = coverage(ctx, current, pages, positions=positions)
             origins = gap_origins(current["payload"], result, positions)
+            carried = matched_reviews(store, current, revision, assessment["parts"], origins)
         receipt = store.qualify(ctx.user, principal, key, revision, ctx.token, assessment,
-                                previous_assessment_id=data.get("previousAssessmentId"), part_update=action, origins=origins)
+                                previous_assessment_id=data.get("previousAssessmentId"), part_update=action,
+                                origins=origins, carried=carried)
     ctx.save("request", key, dict(index, status=receipt["state"]), index["revision"])
     return show(ctx, store, principal, key)
 
