@@ -2,6 +2,8 @@
 
 ## Initial reference corpus
 
+Resolve the initial corpus review findings. Preserve target identity through projection audits and reject indirect facts in ordinary answers. Reopen receipts against the exact currently visible answer even when a linked subject changes without a parent revision. Cover compound titles and leading measurement conditions. Reject A14 overlaps that do not match an earlier page. Keep measured quota windows visible to monitoring when admission is stopped.
+
 Under the [21 December initial corpus decision](../../decisions/README.md), build real, reusable articles in the ordinary catalogue across the eight subject groups in the [comparison guide](../../../app/manual/wiki.md). Keep demonstration records isolated. Identify the initial programme and preserve each need's origin through assessment, research, decision and correction. Exercise the available intake channels with a primary route and complementary cases selected for their usefulness. Choose the primary route on evidence from a pilot. Equal shares are unnecessary.
 
 Verify that overlapping needs can share research without losing their distinct origins or exposing private receipts. Retry an import without duplicate work. A request, an import or a discovery alone cannot approve a fact. Count only complete articles for the agreed scope with checked identities, cited measurements, applicable dates, permitted uses, an applied editorial decision and verified reader results. Record rejected, disputed and missing evidence separately.
