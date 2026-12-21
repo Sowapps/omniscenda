@@ -90,6 +90,7 @@ foreach ($request['cases'] as $case) {
 }
 $explanations = [];
 $planets = [];
+$attributions = [];
 $search = new ReflectionMethod(PageHttp::class, 'search');
 $edition = str_repeat('a', 64);
 foreach (['fr', 'en'] as $lang) {
@@ -148,6 +149,7 @@ foreach (['fr', 'en'] as $lang) {
     $planet = $request['rawPlanet'][$lang];
     $queryHead = $lang === 'fr' ? 'planète rayon moyen volumétrique' : 'planet volumetric mean radius';
     $query = "$queryHead >= 6 371 km";
+    $attributions[$lang] = PageSearch::lookup($request['attributedPages'][$lang], "$queryHead > 1 km", $lang);
     [$first, $cursor, $details] = $search->invoke(null, $pages, $query, ['limit'=>'1'], $edition, $requested);
     [$second, , $continued] = $search->invoke(
         null, $pages, "$queryHead ≥ 6371000 m", ['limit'=>'1', 'cursor'=>$cursor], $edition, $requested
@@ -173,7 +175,7 @@ foreach (['fr', 'en'] as $lang) {
         'html'=>WikiHtml::render(null, $urls, $lang, $query, $first, $details),
     ];
 }
-echo json_encode(compact('results', 'explanations', 'planets'), JSON_THROW_ON_ERROR);
+echo json_encode(compact('results', 'explanations', 'planets', 'attributions'), JSON_THROW_ON_ERROR);
 """
 
 
@@ -197,6 +199,31 @@ def page(identifier, kind, lang, *facts, title=None):
 
 def planet_label(lang):
     return "Rayon moyen volumétrique" if lang == "fr" else "Volumetric mean radius"
+
+
+def attribution_fixtures(lang):
+    fr = lang == "fr"
+    label = planet_label(lang)
+    marker = "selon" if fr else "according to"
+    source = f"{marker} {SOURCE['title']}"
+    value = "7\u202f000,500" if fr else "7\u202f000.500"
+    other_property = "Diamètre moyen volumétrique" if fr else "Volumetric mean diameter"
+    kind = "Planète" if fr else "Planet"
+    statements = {
+        "bare": fact(f"{label} {source}", f"{value} km"),
+        "comma": fact(f"{label},\u00a0{source} (km)", value),
+        "parentheses": fact(f"{label} ({source})", f"{value} km"),
+        "outer-unit": fact(f"{label}, ({source} (2020, rev. 2)) (km)", 7000.5),
+        "inner-unit": fact(f"{label} ({source} (km))", value),
+        "early-unit": fact(f"{label} (km), {source}", value, status="disputed"),
+        "wrong-property": fact(f"{other_property}, {source} (km)", value),
+        "empty-source": fact(f"{label}, {marker} (km)", f"{value} km"),
+        "empty-parentheses": fact(f"{label} ({marker} ) (km)", value),
+        "unreadable-source": fact(f"{label}, {source} (km)", value, refs=("s2",)),
+    }
+    pages = {name: page(name, kind, lang, item) for name, item in statements.items()}
+    pages["early-unit"]["body"][0]["items"].append(dict(fact(label, "2 km"), lang=lang))
+    return pages
 
 
 def planet_fixtures(lang):
@@ -493,6 +520,7 @@ def payload():
     return {"pages": {lang: fixtures(lang) for lang in ("fr", "en")}, "cases": comparison_cases(),
             "raw": {lang: raw_article(lang) for lang in ("fr", "en")},
             "rawPlanet": raw_planets,
+            "attributedPages": {lang: attribution_fixtures(lang) for lang in ("fr", "en")},
             "numeric": {name: decimal for name, (_, decimal) in numeric.items()},
             "numericPages": {name: page(name, "Tower", "en", fact("Height (m)", value))
                              for name, (value, _) in numeric.items()}}
@@ -632,6 +660,27 @@ def check_planets(results):
         assert f'{"Planètes" if lang == "fr" else "Planets"} · {planet_label(lang)}' in result["html"]
 
 
+def check_attributions(results, pages):
+    expected = {"bare", "comma", "parentheses", "outer-unit", "inner-unit", "early-unit"}
+    for lang, result in results.items():
+        [strict] = result["hits"]
+        assert strict["id"] == "early-unit" and strict["measurement"]["metres"] == "2000", strict
+        explanations = result["comparisonExplanations"]
+        assert not explanations["truncated"]
+        items = explanations["items"]
+        assert len(items) == len(expected) and {item["id"] for item in items} == expected, items
+        reason = ("Cette mesure est attribuée à une source précise." if lang == "fr"
+                  else "This measurement is attributed to a specific source.")
+        for item in items:
+            assert item["code"] == "attributed" and item["reason"] == reason, item
+            [evidence] = item["evidence"]
+            original = pages[lang][item["id"]]["body"][0]["items"][0]
+            assert evidence["originalLabel"] == original["title"], evidence
+            assert evidence["originalValue"] == original["value"], evidence
+            assert type(evidence["originalValue"]) is type(original["value"]), evidence
+            assert evidence["sources"] == [SOURCE] and evidence["language"] == lang, evidence
+
+
 def main():
     request = payload()
     response = subprocess.run(
@@ -650,9 +699,11 @@ def main():
     check_results(cases, result["results"])
     check_explanations(result["explanations"])
     check_planets(result["planets"])
+    check_attributions(result["attributions"], request["attributedPages"])
     print("All 68 guided queries recognized in French and English.")
     print(f"{len(cases)} parse cases and {sum(case['search'] for case in cases)} search cases passed.")
     print("Bilingual explanations, source withdrawal, date precision, cursor binding and wiki rendering passed.")
+    print("Bilingual attribution punctuation, evidence preservation and strict exclusion passed.")
 
 
 if __name__ == "__main__":

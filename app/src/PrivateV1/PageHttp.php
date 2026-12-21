@@ -248,12 +248,16 @@ final class PageHttp
             if (isset($page['technical'])) {
                 $options['history'] = PagePaths::withLanguage("/$lang/history/" . rawurlencode((string)$id), $requested);
             }
-            foreach ($page['sources'] as &$source) {
-                if (isset($library['sourceKeys'][$source['id']])) {
-                    $source['internal'] = PagePaths::withLanguage("/$lang/sources/" . $library['sourceKeys'][$source['id']], $requested);
-                }
+            $sourceRoute = "/$lang/sources/";
+            $page['sources'] = self::linkSources($page['sources'], $library['sourceKeys'], $sourceRoute, $requested);
+            if ($technical) {
+                $article = $page['technical'];
+                // Technical citations have local IDs independent of the composed body.
+                $qualifier = rawurlencode($article['id']) . ':' . $article['revision'] . ':';
+                $page['technical']['sources'] = self::linkSources(
+                    $article['sources'], $library['sourceKeys'], $sourceRoute, $requested, $qualifier
+                );
             }
-            unset($source);
             $options['alternate'] = null;
             if ($id === 'reading-guide') {
                 $options['alternate'] = "/$other/help/reading";
@@ -293,6 +297,19 @@ final class PageHttp
             }
         }
         return new Response(WikiHtml::render($page, $urls, $lang, $query, $hits, $options));
+    }
+
+    private static function linkSources(array $sources, array $keys, string $route, string $language,
+        string $qualifier = ''): array
+    {
+        foreach ($sources as &$source) {
+            $id = $qualifier === '' ? $source['id'] : $qualifier . rawurlencode($source['id']);
+            if (isset($keys[$id])) {
+                $source['internal'] = PagePaths::withLanguage($route . $keys[$id], $language);
+            }
+        }
+        unset($source);
+        return $sources;
     }
 
     private static function search(array $pages, string $q, array $params, string $edition, string $lang): array

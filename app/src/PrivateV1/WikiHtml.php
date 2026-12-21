@@ -815,18 +815,7 @@ final class WikiHtml
     private static function technical(array $article, array $page, array $urls, array $t, string $prefix,
         string $related): string
     {
-        // The article projection uses local source IDs. The composition may reuse those IDs for other evidence.
-        $internal = array_column($page['sources'], 'internal', 'id');
-        $rows = $article['sources'];
-        $qualifier = rawurlencode($article['id']) . ':' . $article['revision'] . ':';
-        foreach ($rows as &$source) {
-            $qualified = $qualifier . rawurlencode($source['id']);
-            if (isset($internal[$qualified])) {
-                $source['internal'] = $internal[$qualified];
-            }
-        }
-        unset($source);
-        $sources = self::sources($rows, $t['evidence'], $prefix . 'technical-sources', $t, 3);
+        $sources = self::sources($article['sources'], $t['evidence'], $prefix . 'technical-sources', $t, 3);
         $html = '<section class="technical">' . self::heading($t['technical'], 2, ' id="' . $prefix
             . 'technical" tabindex="-1"') . '<dl class="metadata">';
         foreach (['id', 'slug', 'type', 'lang', 'revision', 'edition'] as $key) {
@@ -870,9 +859,16 @@ final class WikiHtml
             $title = $source['title'];
             $html .= '<li id="' . $target . '" tabindex="-1">' . self::escape($title);
             $locator = $source['locator'];
-            $url = self::externalSourceUrl($source['url'], $locator);
+            // A programme citation can store a URL followed by a precise locator in one field.
+            preg_match('~\A(https?://\S+)\h+—\h+(?=\S)~iu', $locator, $match);
+            $locatorUrl = $match[1] ?? '';
+            $candidate = $source['url'];
+            if ($candidate === '' && strncasecmp($locatorUrl, 'https://', 8) === 0) {
+                $candidate = $locatorUrl;
+            }
+            $url = self::externalSourceUrl($candidate);
             if ($locator !== '') {
-                if ($url !== null && str_starts_with($locator, $url . ' — ')) {
+                if ($url !== null && $url === $locatorUrl) {
                     $locator = parse_url($url, PHP_URL_HOST) . substr($locator, strlen($url));
                 }
                 $html .= '<span class="context">' . self::escape($locator) . '</span>';
@@ -885,7 +881,7 @@ final class WikiHtml
                 $actions[] = self::link($t['sourceDetails'], $internal,
                     ' aria-label="' . self::escape($t['sourceDetails'] . ' — ' . $title) . '"');
             }
-            if (($url = self::externalSourceUrl($source['url'], $source['locator'])) !== null) {
+            if ($url !== null) {
                 $actions[] = self::link($t['externalSource'], $url,
                     ' rel="noreferrer" aria-label="' . self::escape($t['externalSource'] . ' — ' . $title) . '"');
             }
@@ -901,15 +897,8 @@ final class WikiHtml
         ];
     }
 
-    private static function externalSourceUrl(string $url, string $locator): ?string
+    private static function externalSourceUrl(string $url): ?string
     {
-        if ($url === '') {
-            // A programme citation can store a URL followed by a precise locator in one field.
-            if (!preg_match('~\A(https://\S+)\h+—\h+(?=\S)~iu', $locator, $match)) {
-                return null;
-            }
-            $url = $match[1];
-        }
         if (str_contains($url, '\\') || filter_var($url, FILTER_VALIDATE_URL) === false) {
             return null;
         }

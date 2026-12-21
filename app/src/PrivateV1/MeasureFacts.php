@@ -73,9 +73,9 @@ final class MeasureFacts
                 }
                 $label = MeasureQuery::normalize($item['title']);
                 // An explicit attribution is context, never a strict measurement.
-                $qualified = preg_split('~ (?:selon|according to) (?=\S)~u', $label, 2);
-                $attributed = count($qualified) === 2;
-                $label = $qualified[0];
+                $unqualified = self::unattributedLabel($label);
+                $attributed = $unqualified !== null;
+                $label = $unqualified ?? $label;
                 if (preg_match($pattern, $label, $parts, PREG_UNMATCHED_AS_NULL) !== 1
                     && ($undatedPattern === null
                         || preg_match($undatedPattern, $label, $parts, PREG_UNMATCHED_AS_NULL) !== 1)) {
@@ -210,6 +210,21 @@ final class MeasureFacts
                 }
             }
         }
+    }
+
+    private static function unattributedLabel(string $label): ?string
+    {
+        $unit = ' *\((?:' . self::UNIT . ')\)';
+        $pattern = '~\A(?<baseLabel>.+?)(?:(?<wrapped> *,? *\() *| *, *| )'
+            . '(?:selon|according to) +(?<source>.*?)(?<sourceUnit>' . $unit . ')?'
+            . '(?(wrapped) *\)(?<outerUnit>' . $unit . ')?)\z~u';
+        if (preg_match($pattern, $label, $parts, PREG_UNMATCHED_AS_NULL) !== 1
+            || preg_match('/[\p{L}\p{N}]/u', $parts['source']) !== 1) {
+            return null;
+        }
+
+        // Keep units in the label passed to the existing property and measurement grammar.
+        return $parts['baseLabel'] . $parts['sourceUnit'] . $parts['outerUnit'];
     }
 
     private static function labelPattern(

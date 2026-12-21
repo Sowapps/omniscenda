@@ -16,6 +16,37 @@ $args = json_decode(stream_get_contents(STDIN), true, 512, JSON_THROW_ON_ERROR);
 echo App\\PrivateV1\\WikiHtml::render(...$args);
 """
 
+SERVE = r"""
+namespace Symfony\Component\HttpFoundation {
+    class Request {
+        public function __construct(public object $query, public object $server) {}
+    }
+    class Response {
+        public function __construct(public string $content, public int $status = 200) {}
+    }
+}
+namespace App\PrivateV1 {
+    class PageEdition {
+        public static array $library;
+        public static function read(string $home, string $lang, bool $export, callable $build): array {
+            return $lang === 'en-gb' && !$export ? self::$library : ['edition' => 'other-edition'];
+        }
+    }
+}
+namespace {
+    foreach (['PageHttp', 'PagePaths', 'ReadingHttp', 'WikiHtml', 'ReadingHtml'] as $class) {
+        require "$argv[1]/$class.php";
+    }
+    [$path, App\PrivateV1\PageEdition::$library] =
+        json_decode(stream_get_contents(STDIN), true, 512, JSON_THROW_ON_ERROR);
+    $query = new class { public function all(): array { return ['lang' => 'en-gb']; } };
+    $server = new class { public function get(string $key): string { return 'lang=en-gb'; } };
+    $request = new Symfony\Component\HttpFoundation\Request($query, $server);
+    $response = App\PrivateV1\PageHttp::serve($request, $path, '');
+    echo json_encode([$response->status, $response->content], JSON_THROW_ON_ERROR);
+}
+"""
+
 QUERY = 'Écho & "mix"'
 PARENT_ANCHOR = "section-parent"
 ARTICLE_ANCHOR = "notes-écho"
@@ -42,12 +73,58 @@ class Markup(HTMLParser):
 
 def render(page, urls, lang, query="", hits=None, **options):
     args = [page, urls, lang, query, hits or [], options]
+    return run_php(RENDER, APP / "src/PrivateV1/WikiHtml.php", args)
+
+
+def run_php(script, path, args):
     result = subprocess.run(
-        ["php", "-d", "display_errors=stderr", "-r", RENDER, str(APP / "src/PrivateV1/WikiHtml.php")],
+        ["php", "-d", "display_errors=stderr", "-r", script, str(path)],
         input=json.dumps(args), capture_output=True, check=True, text=True, encoding="utf-8",
     )
     assert not result.stderr, result.stderr
     return result.stdout
+
+
+def technical_source_checks():
+    page = article("en")
+    technical = page["technical"]
+    technical["id"] = "child:record"
+    technical["sources"] = [
+        {"id": source_id, "title": title, "url": "", "locator": "Table 1"}
+        for source_id, title in [("s:1", "Technical-only source"), ("s2", "Unindexed source")]
+    ]
+    technical["facts"] = [{"label": "Synthetic fact", "value": 4, "refs": ["s:1", "s2"]}]
+    page["sources"] = [
+        {"id": "included:8:s%3A1", "title": "Included source", "url": "", "locator": "Section 1"}
+    ]
+    route = "/en/wiki/echo-mix"
+    detail = "/en/sources/technical-source?lang=en-gb"
+    included = "/en/sources/included-source?lang=en-gb"
+    library = {
+        "pages": {"child": page}, "registry": {"bySlug": {"echo-mix": "child"}},
+        "urls": {"child": route + "?lang=en-gb"}, "edition": "read-edition",
+        "sourceKeys": {
+            "child%3Arecord:8:s%3A1": "technical-source",
+            "child%3Arecord:7:s2": "stale-source",
+            "included:8:s%3A1": "included-source",
+        },
+    }
+
+    def show(path):
+        status, html = json.loads(run_php(SERVE, APP / "src/PrivateV1", [path, library]))
+        assert status == 200
+        return Markup(html).links()
+
+    wiki_links = show(route)
+    assert detail not in wiki_links and wiki_links.count(included) == 1
+    technical_links = show(route + "/technical")
+    assert technical_links.count(detail) == 1, "The technical-only citation must link to its indexed detail."
+    assert technical_links.count(included) == 1
+    assert "/en/sources/stale-source?lang=en-gb" not in technical_links
+    assert "#os-technical-sources-1" in technical_links and "#os-technical-sources-2" in technical_links
+
+    del library["sourceKeys"]["child%3Arecord:8:s%3A1"]
+    assert detail not in show(route + "/technical")
 
 
 def urls_for(lang):
@@ -288,7 +365,6 @@ def reader_route_checks():
         page["body"][0].update(text="Read [the related article](other).", refs=[source["id"], "missing"])
         technical = page["technical"]
         technical["sources"] = [{**source, "id": "s1"}]
-        del technical["sources"][0]["internal"]
         technical["facts"] = [{"label": "Synthetic fact", "value": 4, "refs": ["s1"]}]
         technical["relations"] = [
             {"target": "other", "kind": "related_to", "label": "Linked article"},
@@ -319,11 +395,22 @@ def reader_route_checks():
                 assert f'<h2 id="os-related" tabindex="-1">{related}</h2>' in html
                 assert markup.tags("a", href="#os-related")
 
+        separator = "\u202f—\u2009"
+        unicode_locator = external + separator + "Table 1, row 4 — exact value"
+        for url in ("", external):
+            source.update(url=url, locator=unicode_locator)
+            html = show()
+            assert "example.invalid" + separator + "Table 1, row 4 — exact value" in html
+            assert unicode_locator.replace("&", "&amp;") not in html
+            assert Markup(html).tags("a", href=external, rel="noreferrer")
+        source["url"] = ""
+
         for candidate in (
             "http://example.invalid/report — Table",
             "//example.invalid/report — Table",
             "javascript:alert(1) — Table",
             "https://name:secret@example.invalid/report — Table",
+            "https://name:secret@example.invalid/report\u202f—\u2009Table",
             "https:///report — Table",
             "https://example.invalid/bad path — Table",
             "https://example.invalid/report",
@@ -338,6 +425,10 @@ def reader_route_checks():
         source.update(url=explicit, locator=locator)
         assert Markup(show()).tags("a", href=explicit, rel="noreferrer")
         assert not Markup(show()).tags("a", href=external)
+        source["locator"] = explicit + " — Table 1"
+        html = show()
+        assert '<span class="context">example.invalid — Table 1</span>' in html
+        assert Markup(html).tags("a", href=explicit, rel="noreferrer")
         source["url"] = "https://example.invalid/bad path"
         assert not Markup(show()).tags("a", rel="noreferrer")
         source.update(url="", locator="Table 1")
@@ -446,6 +537,7 @@ def main():
     assert invalid.tags("h1", id="query-error")
     detail_checks()
     reader_route_checks()
+    technical_source_checks()
     print("Wiki rendering checks passed in French and English.")
 
 
