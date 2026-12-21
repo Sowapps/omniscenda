@@ -550,7 +550,7 @@ def _measure_coverage(part, article, predicate, measure):
     return [], [_gap(part, "fact", predicate, reason, article["id"], predicate=key, scope=scope)]
 
 
-def _coverage(part, article, predicate, catalogue):
+def _coverage(part, article, predicate, catalogue, *, stored_kind=None):
     subject_id = article["id"]
     if not predicate:
         lead = article.get("lead")
@@ -561,11 +561,14 @@ def _coverage(part, article, predicate, catalogue):
             _reference(article, article["title"])
         ])], []
 
-    measure = _measurement(predicate)
+    # Stored answers have already resolved the question. A same-named fact
+    # must not take precedence over a previously selected relation or section.
+    consider_facts = stored_kind in (None, "fact")
+    measure = _measurement(predicate) if consider_facts else None
     if measure:
         return _measure_coverage(part, article, predicate, measure)
 
-    facts = _fact_matches(article, predicate)
+    facts = _fact_matches(article, predicate) if consider_facts else []
     if facts:
         answers = []
         for fact in facts:
@@ -591,7 +594,7 @@ def _coverage(part, article, predicate, catalogue):
                              predicate=FACT_KEYS.get(predicate)))
         return answers, gaps
 
-    relation = RELATION_KEYS.get(predicate)
+    relation = RELATION_KEYS.get(predicate) if stored_kind in (None, "relation") else None
     if relation:
         answers = []
         # Both answers and gaps depend only on edges to readable subjects.
@@ -648,7 +651,7 @@ def current_answers(pages):
             name = raw[:unit.start()] if unit else raw
             if _measurement(name):
                 predicate = name
-        candidates, _ = _coverage(answer.get("part"), article, predicate, catalogue)
+        candidates, _ = _coverage(answer["part"], article, predicate, catalogue, stored_kind=answer.get("kind"))
         for candidate in candidates:
             candidate["revision"] = str(candidate["revision"])
             candidate["reference"] = subject

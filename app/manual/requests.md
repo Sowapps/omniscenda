@@ -55,7 +55,8 @@ Submitting a request or ranking a target grants no authority to run research.
 A receipt hides an answer if the exact content or its references are no
 longer visible. Withdrawing a linked subject can hide a section even if
 the parent revision is unchanged. Reopening the receipt after restoration
-shows the answer again when it matches the authorized projection.
+shows the answer again when it matches the authorized projection. An
+unrelated field with the same label cannot replace a section or relation.
 
 ## Resolving namesakes
 

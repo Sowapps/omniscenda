@@ -77,6 +77,25 @@ class RequestStoreTests(unittest.TestCase):
             ctx.token = token
             return requests.replay(ctx, data) if replay else requests.handle(ctx, data)
 
+    def test_reopening_preserves_the_original_answer_kind(self):
+        artist = measure_page("artist", "Artist", "Person")
+        work = measure_page("alder", "Alder", "Work", measure_fact("Created by", "Other"),
+                            relations=[{"kind": "created_by", "target": "artist"}],
+                            sections=[{"heading": "Origin", "text": "Visible section", "refs": ["s1"]}])
+        for question, kind, lost in [
+            ("creator", "relation", dict(work, relations=[])),
+            ("origin", "section", dict(work, sections=[])),
+        ]:
+            first = self.call("A19", {"text": "Alder: " + question, "locale": "en"}, pages=[work, artist])
+            self.assertEqual(last_assessment(first)["parts"][0]["answer"]["kind"], kind)
+            def reopen(article):
+                current = self.call("A21", {"id": first["id"]}, pages=[article, artist])
+                return last_assessment(current)["parts"][0]
+            other = [*work["facts"], measure_fact("Origin", "Other")]
+            self.assertEqual(reopen(dict(work, facts=other))["answer"]["kind"], kind)
+            self.assertEqual(reopen(dict(lost, facts=other))["answerStatus"], "withdrawn")
+            self.assertEqual(reopen(work)["answer"], last_assessment(first)["parts"][0]["answer"])
+
     def test_direct_answers_and_complete_names(self):
         river = measure_page("alder", "Alder", "River", measure_fact("Height", "700 m", target="tributary"),
                              measure_fact("Length at full capacity", "57 km"))

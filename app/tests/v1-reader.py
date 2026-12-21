@@ -224,6 +224,15 @@ def comparison_journey(home):
     store(receipts, {"catalog": {"owner": owner, "tributary": related}})
     assert request("request:show", {"id": receipt["id"]}) == receipt
 
+    # A same-named fact must not replace the relation selected by a synonym.
+    owner["facts"].append({"label": "Related to", "status": "documented", "value": "Other",
+                            "reason": "", "refs": ["s1"]})
+    store(receipts, {"catalog": {"owner": owner, "tributary": related}})
+    relation = request("request:create", {"text": "owner: relations", "locale": "fr"},
+                       "--request-id", "linked-relation")
+    assert relation["history"][-1]["assessment"]["parts"][0]["answer"]["kind"] == "relation"
+    assert request("request:show", {"id": relation["id"]}) == relation
+
     row = article("tower", "Tour de test")
     row["type"] = "Tour"
     row["facts"] = [{"id": "total", "label": "Hauteur totale (m)", "status": "documented",
