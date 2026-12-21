@@ -22,7 +22,7 @@ Retain structured fields and exact evidence scope across an import, result and d
 
 ## Measured acquisition revision
 
-Under the [measured acquisition decision](../../decisions/README.md), link manual programmes, requests, contributions, discoveries and imports to proposals, applied decisions and corrections. Resume each from the ordinary console with scoped permissions and a stable revision. Allow several origins for the same work. Reject an unauthorized link and a conflicting replay. Prevent accidental duplication on retry. Do not copy private text to reader results. Verify the chain on eight accepted items and document incomplete attribution separately. Check the eight measurements previously excluded from strict comparisons and preserve unresolved qualifications.
+Under the [measured acquisition decision](../../decisions/README.md), link manual programmes, requests, contributions, discoveries and imports to proposals, applied decisions and corrections. Resume each from the ordinary console with scoped permissions and a stable revision. Allow several origins for the same work. Reject an unauthorized link and a conflicting replay. For provisional subjects verify the requested identity against the draft at linking and decision time. Check unrelated drafts and subsequent retitling. Prevent accidental duplication on retry. Do not copy private text to reader results. Verify the chain on eight accepted items and document incomplete attribution separately. Check the eight measurements previously excluded from strict comparisons and preserve unresolved qualifications.
 
 ## From need to coverage
 
