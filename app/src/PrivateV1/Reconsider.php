@@ -33,6 +33,12 @@ final class Reconsider
                 $held[] = $key;
             }
         }
+        if (isset($state['catalog']['omniscenda'])) {
+            foreach (array_diff_key(BundledKnowledge::read(), $state['catalog']) as $id => $entry) {
+                $state['bundleHolds'][$id] = true;
+                $held[] = $id;
+            }
+        }
         // The guide can serve assets even when the restored catalogue is empty.
         $media = array_map(static fn(array $asset): int => $asset['revision'], PageMedia::assets('en'));
         foreach ($media as $id => $revision) {
@@ -100,6 +106,13 @@ final class Reconsider
             return $response;
         }
         $article = $state['catalog'][$id] ?? null;
+        $bundled = $article === null && isset($state['catalog']['omniscenda']);
+        if ($bundled) {
+            $article = BundledKnowledge::read()[$id]['article'] ?? null;
+            if ($article !== null && ($state['bundleHolds'][$id] ?? false)) {
+                $article['published'] = false;
+            }
+        }
         self::check(is_array($article), 'Unknown article.');
         $wasPublished = $article['published'] ?? null;
         self::check(is_bool($wasPublished), 'Invalid article publication state.');
@@ -125,11 +138,15 @@ final class Reconsider
         $response = ['id' => $id, 'version' => $version, 'status' => $status];
         $next = $state;
         if ($reference === null) {
-            $next['catalog'][$id]['published'] = $published;
+            if ($bundled) {
+                $next['bundleHolds'][$id] = !$published;
+            } else {
+                $next['catalog'][$id]['published'] = $published;
+            }
         } else {
             $status = $published ? 'reference-released' : 'reference-held';
             $response['status'] = $status;
-            $previousHold = false;
+            $previousHold = PageAdmission::heldUrl($state, $reference);
             foreach ($state['catalog'] as $key => $record) {
                 foreach ($record['sources'] ?? [] as $i => $item) {
                     if (ResearchImpact::sameOriginal($item['url'] ?? '', $reference)) {

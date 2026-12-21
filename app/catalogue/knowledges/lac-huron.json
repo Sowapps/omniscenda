@@ -1,0 +1,101 @@
+{
+  "article": {
+    "allowed": true,
+    "facts": [
+      {
+        "id": "measure",
+        "label": "Profondeur maximale",
+        "reason": "",
+        "refs": [
+          "source-874c2dba0f0f18453cb90a90"
+        ],
+        "status": "documented",
+        "value": "229 m"
+      }
+    ],
+    "id": "article-d99146fcd691b7c78f901bae",
+    "kind": "subject",
+    "lang": "fr",
+    "lead": "Le lac Huron est l’un des Grands Lacs d’Amérique du Nord. Sa profondeur maximale à basses eaux est de 229 m.",
+    "leadRefs": [
+      "source-874c2dba0f0f18453cb90a90",
+      "source-5644017bce8d6efbbe5ebfbc"
+    ],
+    "policy": {
+      "attribution": "Lac Huron",
+      "export": false,
+      "quote": false,
+      "read": true,
+      "reference": true,
+      "revoked": false
+    },
+    "published": true,
+    "relations": [],
+    "revision": 1,
+    "sections": [
+      {
+        "heading": "Superficie et rivage",
+        "id": "sec-1",
+        "refs": [
+          "source-874c2dba0f0f18453cb90a90",
+          "source-5644017bce8d6efbbe5ebfbc"
+        ],
+        "text": "Le plan d’eau couvre 59 600 km². Dans le tableau comparatif de GLISA, qui distingue le Huron du Michigan, le Huron possède le plus long rivage des cinq Grands Lacs. La baie Georgienne et l’île Manitoulin contribuent à la longueur de ce rivage."
+      },
+      {
+        "heading": "Profondeur moyenne et rétention",
+        "id": "sec-2",
+        "refs": [
+          "source-874c2dba0f0f18453cb90a90",
+          "source-5644017bce8d6efbbe5ebfbc"
+        ],
+        "text": "La profondeur moyenne du lac est de 59 m à basses eaux. L’Agence américaine de protection de l’environnement indique un temps de rétention de 22 ans."
+      }
+    ],
+    "slug": "article-d99146fcd691b7c78f901bae",
+    "sources": [
+      {
+        "edition": "Relevé documentaire du 21 décembre 2026",
+        "id": "source-874c2dba0f0f18453cb90a90",
+        "locator": "https://www.epa.gov/greatlakes/physical-features-great-lakes — Lake Huron · Maximum Depth, Average Depth, Water Area, Retention Time",
+        "policy": {
+          "attribution": "US EPA — Physical Features of the Great Lakes · Relevé documentaire du 21 décembre 2026",
+          "export": false,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "US EPA — Physical Features of the Great Lakes · Relevé documentaire du 21 décembre 2026",
+        "url": ""
+      },
+      {
+        "edition": "Relevé documentaire du 21 décembre 2026",
+        "id": "source-5644017bce8d6efbbe5ebfbc",
+        "locator": "https://glisa.umich.edu/sustained-assessment/great-lakes/ — General Information about the Great Lakes, premier paragraphe et tableau",
+        "policy": {
+          "attribution": "GLISA — Sustained Assessment of the Great Lakes · Relevé documentaire du 21 décembre 2026",
+          "export": false,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "GLISA — Sustained Assessment of the Great Lakes · Relevé documentaire du 21 décembre 2026",
+        "url": ""
+      }
+    ],
+    "title": "Lac Huron",
+    "type": "Lac",
+    "variants": {}
+  },
+  "versions": [],
+  "history": [
+    {
+      "at": "2026-12-21T18:11:36+00:00",
+      "id": "article-d99146fcd691b7c78f901bae",
+      "op": "correct",
+      "revision": 1
+    }
+  ]
+}

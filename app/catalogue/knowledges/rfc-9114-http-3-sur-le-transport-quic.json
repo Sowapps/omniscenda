@@ -1,0 +1,111 @@
+{
+  "article": {
+    "allowed": true,
+    "facts": [
+      {
+        "id": "measure",
+        "label": "Date de publication",
+        "reason": "",
+        "refs": [
+          "source-9a9309ddd72e12067e4f66ee"
+        ],
+        "status": "documented",
+        "value": "juin 2022"
+      }
+    ],
+    "id": "article-fcc94e0aebef96509673a4b3",
+    "kind": "subject",
+    "lang": "fr",
+    "lead": "La RFC 9114 définit HTTP/3, la manière d’exprimer sur QUIC la sémantique HTTP décrite par la RFC 9110. Elle conserve le modèle de requête et de réponse et confie la gestion des flux au transport QUIC défini par la RFC 9000.",
+    "leadRefs": [
+      "source-9a9309ddd72e12067e4f66ee",
+      "source-5176c9a823588d02129b293e"
+    ],
+    "policy": {
+      "attribution": "RFC 9114 HTTP/3 sur le transport QUIC",
+      "export": false,
+      "quote": false,
+      "read": true,
+      "reference": true,
+      "revoked": false
+    },
+    "published": true,
+    "relations": [
+      {
+        "kind": "related_to",
+        "label": "RFC 9000 QUIC version 1 sur UDP",
+        "refs": [
+          "source-9a9309ddd72e12067e4f66ee",
+          "source-5176c9a823588d02129b293e"
+        ],
+        "target": "article-0c96a56a18c664ec12cc9a0e"
+      }
+    ],
+    "revision": 1,
+    "sections": [
+      {
+        "heading": "Un flux par échange",
+        "id": "sec-1",
+        "refs": [
+          "source-9a9309ddd72e12067e4f66ee",
+          "source-5176c9a823588d02129b293e"
+        ],
+        "text": "Le client ouvre un flux bidirectionnel pour chaque requête, et le serveur y envoie sa réponse. Plusieurs échanges peuvent progresser sur la même connexion, chacun sur son propre flux."
+      },
+      {
+        "heading": "Annonce d’un service HTTP/3",
+        "id": "sec-2",
+        "refs": [
+          "source-9a9309ddd72e12067e4f66ee",
+          "source-5176c9a823588d02129b293e"
+        ],
+        "text": "Une origine peut signaler un point d’accès équivalent au moyen du champ de réponse Alt-Svc, défini par la RFC 7838. L’exemple du document annonce HTTP/3 avec l’identifiant h3 sur le port UDP 50781 du même hôte."
+      }
+    ],
+    "slug": "article-fcc94e0aebef96509673a4b3",
+    "sources": [
+      {
+        "edition": "Relevé documentaire du 21 décembre 2026",
+        "id": "source-9a9309ddd72e12067e4f66ee",
+        "locator": "https://www.rfc-editor.org/rfc/rfc9114.txt — En-tête, §§ 1–2, 4.1 et 12.1, entrées HTTP et QUIC-TRANSPORT",
+        "policy": {
+          "attribution": "RFC Editor (IETF) — HTTP/3 · Relevé documentaire du 21 décembre 2026",
+          "export": false,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "RFC Editor (IETF) — HTTP/3 · Relevé documentaire du 21 décembre 2026",
+        "url": ""
+      },
+      {
+        "edition": "Relevé documentaire du 21 décembre 2026",
+        "id": "source-5176c9a823588d02129b293e",
+        "locator": "https://www.rfc-editor.org/rfc/rfc9114.txt — §§ 3.1.1 et 12.1, entrée ALTSVC",
+        "policy": {
+          "attribution": "RFC Editor (IETF) — HTTP/3 · Relevé documentaire du 21 décembre 2026",
+          "export": false,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "RFC Editor (IETF) — HTTP/3 · Relevé documentaire du 21 décembre 2026",
+        "url": ""
+      }
+    ],
+    "title": "RFC 9114 HTTP/3 sur le transport QUIC",
+    "type": "Spécification Internet",
+    "variants": {}
+  },
+  "versions": [],
+  "history": [
+    {
+      "at": "2026-12-21T14:30:49+00:00",
+      "id": "article-fcc94e0aebef96509673a4b3",
+      "op": "correct",
+      "revision": 1
+    }
+  ]
+}

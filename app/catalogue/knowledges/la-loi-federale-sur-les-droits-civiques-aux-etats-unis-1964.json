@@ -1,0 +1,101 @@
+{
+  "article": {
+    "allowed": true,
+    "facts": [
+      {
+        "id": "measure",
+        "label": "Date de signature par Lyndon B. Johnson de la loi fédérale sur les droits civiques de 1964",
+        "reason": "",
+        "refs": [
+          "source-6a414e2ab3ef0da915b8c812"
+        ],
+        "status": "documented",
+        "value": "1964-07-02"
+      }
+    ],
+    "id": "article-b918127281b2d0cee9811b8e",
+    "kind": "subject",
+    "lang": "fr",
+    "lead": "La loi fédérale sur les droits civiques de 1964 a interdit la ségrégation dans les établissements ouverts au public qu’elle visait et instauré des protections contre les discriminations au travail. Issue d’un projet porté par John F. Kennedy en 1963, elle a été signée par Lyndon B. Johnson le 2 juillet 1964, quelques heures après le vote final du Congrès.",
+    "leadRefs": [
+      "source-6a414e2ab3ef0da915b8c812",
+      "source-08a8fbd8fd19afe909aa2392"
+    ],
+    "policy": {
+      "attribution": "La loi fédérale sur les droits civiques aux États-Unis (1964)",
+      "export": false,
+      "quote": false,
+      "read": true,
+      "reference": true,
+      "revoked": false
+    },
+    "published": true,
+    "relations": [],
+    "revision": 1,
+    "sections": [
+      {
+        "heading": "L’accès aux établissements ouverts au public",
+        "id": "sec-1",
+        "refs": [
+          "source-6a414e2ab3ef0da915b8c812",
+          "source-08a8fbd8fd19afe909aa2392"
+        ],
+        "text": "Le titre II a garanti l’égalité d’accès aux services d’établissements tels que les hôtels, les restaurants et les cinémas entrant dans son champ. Il interdisait les distinctions fondées sur la race, la couleur, la religion ou l’origine nationale."
+      },
+      {
+        "heading": "L’emploi et le calendrier d’application",
+        "id": "sec-2",
+        "refs": [
+          "source-6a414e2ab3ef0da915b8c812",
+          "source-08a8fbd8fd19afe909aa2392"
+        ],
+        "text": "Le titre VII a créé une commission fédérale pour l’égalité des chances dans l’emploi. L’interdiction des pratiques discriminatoires à l’embauche et au licenciement prévue par l’article 703 est entrée en vigueur un an après la promulgation."
+      }
+    ],
+    "slug": "article-b918127281b2d0cee9811b8e",
+    "sources": [
+      {
+        "edition": "Relevé documentaire du 21 décembre 2026",
+        "id": "source-6a414e2ab3ef0da915b8c812",
+        "locator": "https://www.archives.gov/milestone-documents/civil-rights-act — Notice historique, ouverture et paragraphes sur le projet Kennedy et le vote final, puis transcription, titre II, art. 201(a)–(b)",
+        "policy": {
+          "attribution": "National Archives — Civil Rights Act (1964) · Relevé documentaire du 21 décembre 2026",
+          "export": false,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "National Archives — Civil Rights Act (1964) · Relevé documentaire du 21 décembre 2026",
+        "url": ""
+      },
+      {
+        "edition": "Relevé documentaire du 21 décembre 2026",
+        "id": "source-08a8fbd8fd19afe909aa2392",
+        "locator": "https://www.archives.gov/milestone-documents/civil-rights-act — Transcription, titre VII, art. 703(a)(1), 705(a) et 716(a)–(b)",
+        "policy": {
+          "attribution": "National Archives — Civil Rights Act (1964) · Relevé documentaire du 21 décembre 2026",
+          "export": false,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "National Archives — Civil Rights Act (1964) · Relevé documentaire du 21 décembre 2026",
+        "url": ""
+      }
+    ],
+    "title": "La loi fédérale sur les droits civiques aux États-Unis (1964)",
+    "type": "Document historique",
+    "variants": {}
+  },
+  "versions": [],
+  "history": [
+    {
+      "at": "2026-12-21T14:34:24+00:00",
+      "id": "article-b918127281b2d0cee9811b8e",
+      "op": "correct",
+      "revision": 1
+    }
+  ]
+}

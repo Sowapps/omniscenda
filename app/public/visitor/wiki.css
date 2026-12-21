@@ -252,9 +252,21 @@ button, input { font: inherit; }
 .project, .request-prompt, .atlas-examples {
   max-inline-size: 65rem;
   margin-inline: auto;
+}
+.request-prompt, .atlas-examples {
   border-block-start: 1px solid var(--rule);
 }
-.project { display: flex; align-items: center; gap: 5%; padding-block: 2.4rem; }
+.project {
+  display: flex;
+  align-items: center;
+  gap: 5%;
+  margin-block: 1rem 1.5rem;
+  padding: clamp(1rem, 3vw, 2rem);
+  background: var(--panel);
+  border: 1px solid var(--rule);
+  border-radius: .9rem;
+}
+.project > div { min-inline-size: 0; }
 .project img {
   flex: none;
   width: 32%;
@@ -279,9 +291,8 @@ button, input { font: inherit; }
 .request-prompt { justify-content: space-between; padding-block: 1rem; border-block-end: 1px solid var(--rule); }
 .atlas-examples { padding-block: 1.25rem 1.5rem; }
 .atlas-examples h2 { margin-block: 0 .35rem; }
-.atlas-examples > p { color: var(--prose); margin: 0; }
 .atlas-examples .destinations {
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
   column-gap: clamp(1rem, 3vw, 3rem);
   margin-block: 0;
 }
@@ -452,7 +463,7 @@ figcaption small { display: block; color: var(--muted); }
   .project-links { column-gap: .9rem; }
 }
 @media (max-width: 46rem) {
-  .project { display: block; padding-block: 1.5rem 1rem; }
+  .project { display: block; }
   .project img { width: 100%; height: 8.5rem; object-fit: contain; margin-block-end: 1.25rem; }
   .project-links { justify-content: space-between; }
   .project-links a { font-size: .9rem; }

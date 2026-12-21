@@ -1,0 +1,101 @@
+{
+  "article": {
+    "allowed": true,
+    "facts": [
+      {
+        "id": "measure",
+        "label": "Date de publication",
+        "reason": "",
+        "refs": [
+          "source-8301612e7f9a75b58ff5793c"
+        ],
+        "status": "documented",
+        "value": "novembre 1987"
+      }
+    ],
+    "id": "article-0e3b0e1296a45ad6c405d789",
+    "kind": "subject",
+    "lang": "fr",
+    "lead": "La RFC 1035 décrit les formats et les échanges du système de noms de domaine. Elle précise comment les requêtes, les réponses et les enregistrements sont représentés, en complément des concepts exposés dans la RFC 1034.",
+    "leadRefs": [
+      "source-8301612e7f9a75b58ff5793c",
+      "source-868ad0b161edee369207e450"
+    ],
+    "policy": {
+      "attribution": "RFC 1035 — Formats des messages et des enregistrements DNS",
+      "export": false,
+      "quote": false,
+      "read": true,
+      "reference": true,
+      "revoked": false
+    },
+    "published": true,
+    "relations": [],
+    "revision": 1,
+    "sections": [
+      {
+        "heading": "Composition d’un message DNS",
+        "id": "sec-1",
+        "refs": [
+          "source-8301612e7f9a75b58ff5793c",
+          "source-868ad0b161edee369207e450"
+        ],
+        "text": "Un en-tête indique notamment si le message est une requête ou une réponse. La section de question identifie le nom, le type et la classe recherchés, tandis que les sections de réponse, d’autorité et d’informations supplémentaires contiennent des enregistrements de ressources lorsqu’elles sont remplies."
+      },
+      {
+        "heading": "Recherche d’un nom à partir d’une adresse",
+        "id": "sec-2",
+        "refs": [
+          "source-8301612e7f9a75b58ff5793c",
+          "source-868ad0b161edee369207e450"
+        ],
+        "text": "Le domaine IN-ADDR.ARPA permet d’associer une adresse IPv4 à un nom d’hôte au moyen d’un enregistrement PTR. Pour l’adresse 10.2.0.52, l’exemple de la RFC montre que la recherche porte sur 52.0.2.10.IN-ADDR.ARPA, où les quatre octets de l’adresse apparaissent dans l’ordre inverse."
+      }
+    ],
+    "slug": "article-0e3b0e1296a45ad6c405d789",
+    "sources": [
+      {
+        "edition": "Relevé documentaire du 21 décembre 2026",
+        "id": "source-8301612e7f9a75b58ff5793c",
+        "locator": "https://www.rfc-editor.org/rfc/rfc1035.txt — En-tête et § 1, § 3.3.12, § 3.5 et § 4.1",
+        "policy": {
+          "attribution": "RFC Editor, Domain Names — Implementation and Specification · Relevé documentaire du 21 décembre 2026",
+          "export": false,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "RFC Editor, Domain Names — Implementation and Specification · Relevé documentaire du 21 décembre 2026",
+        "url": ""
+      },
+      {
+        "edition": "Relevé documentaire du 21 décembre 2026",
+        "id": "source-868ad0b161edee369207e450",
+        "locator": "https://www.rfc-editor.org/rfc/rfc1034.txt — En-tête et § 1, § 2.4, § 4.2.1 et § 6.2.6",
+        "policy": {
+          "attribution": "RFC Editor, Domain Names — Concepts and Facilities · Relevé documentaire du 21 décembre 2026",
+          "export": false,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "RFC Editor, Domain Names — Concepts and Facilities · Relevé documentaire du 21 décembre 2026",
+        "url": ""
+      }
+    ],
+    "title": "RFC 1035 — Formats des messages et des enregistrements DNS",
+    "type": "Norme Internet",
+    "variants": {}
+  },
+  "versions": [],
+  "history": [
+    {
+      "at": "2026-12-21T14:39:15+00:00",
+      "id": "article-0e3b0e1296a45ad6c405d789",
+      "op": "correct",
+      "revision": 1
+    }
+  ]
+}

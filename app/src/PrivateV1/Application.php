@@ -27,11 +27,13 @@ final class Application
         if (proc_close($process) !== 0) {
             throw new \RuntimeException('Cannot load editorial decisions.');
         }
-        return json_decode($bytes, true, 64, JSON_THROW_ON_ERROR);
+        // Include the exact checked-out content in the edition cache fingerprint.
+        return ['bundle'=>BundledKnowledge::read()] + json_decode($bytes, true, 64, JSON_THROW_ON_ERROR);
     }
 
     public static function merge(array $state, array $applied): array
     {
+        $state = BundledKnowledge::includeIn($state, $applied);
         $state = ArticleOverlay::merge($state, $applied);
         foreach ($applied['reservedPaths'] ?? [] as $lang=>$registry) {
             foreach ($registry as $field=>$entries) {

@@ -2,6 +2,14 @@
 
 ## Initial reference corpus
 
+For historical revisions without an overlapping current citation, keep the current safeguards. Investigate explicit, independently reviewed continuity of source permissions before permitting historical reading.
+
+Under the [catalogue decision](../../decisions/README.md), verify the actual FORGE reader against the [repository inventory](../current/acquisition.md) and [home page requirements](reader.md). Retain separate production authorization.
+
+At acquisition, require complete original article content suitable for publication. If a source cannot support publication even in the project's own words, replace it and continue the subject with suitable evidence. Test replacement through approval. Integration consumes the existing approval without a second editorial or rights review. Verify that only approved public content and citations ship, excluding private evidence, credentials and restricted source copies. Preserve handling of later changes to evidence or permissions.
+
+Extend inventory reporting to distinguish local corrections, withdrawn subjects and conflicting editorial origins across deployments.
+
 The [current acquisition contract](../current/acquisition.md) covers delegated workers and imports, questionnaire checks, independent verification, review and application. The remaining work concerns attribution across channels, provider telemetry and deployment qualification.
 
 The [initial reference catalogue](../current/acquisition.md) covers the original eight groups, a primary intake route and complementary paths. For future campaigns retain the original programme, separate demonstrations and verify overlapping needs across more channels and revisions. A request, an import or a discovery alone cannot approve a fact. Count only complete articles for the agreed scope with checked identities, cited measurements, applicable dates, permitted uses, an applied editorial decision and verified reader results. Record rejected, disputed and missing evidence separately.

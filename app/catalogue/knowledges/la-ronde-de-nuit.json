@@ -1,0 +1,83 @@
+{
+  "article": {
+    "allowed": true,
+    "facts": [
+      {
+        "id": "measure",
+        "label": "Numéro d’inventaire",
+        "reason": "",
+        "refs": [
+          "source-157c244ff197a645c583f6e0"
+        ],
+        "status": "documented",
+        "value": "SK-C-5"
+      }
+    ],
+    "id": "article-e7092d6d4de1b2de3890813f",
+    "kind": "subject",
+    "lang": "fr",
+    "lead": "La Ronde de nuit est un portrait collectif de la milice civique d’Amsterdam peint à l’huile sur toile par Rembrandt en 1642. Le tableau était destiné à la grande salle du Kloveniersdoelen, siège des arquebusiers de la ville.",
+    "leadRefs": [
+      "source-157c244ff197a645c583f6e0"
+    ],
+    "policy": {
+      "attribution": "La Ronde de nuit",
+      "export": false,
+      "quote": false,
+      "read": true,
+      "reference": true,
+      "revoked": false
+    },
+    "published": true,
+    "relations": [],
+    "revision": 1,
+    "sections": [
+      {
+        "heading": "Deux points de lumière",
+        "id": "sec-1",
+        "refs": [
+          "source-157c244ff197a645c583f6e0"
+        ],
+        "text": "La fillette qui se détache dans la lumière à l’arrière-plan est, selon le Rijksmuseum, la mascotte de la compagnie. Au premier plan, le contraste avec le costume noir de Frans Banninck Cocq souligne la main du capitaine au moment du départ."
+      },
+      {
+        "heading": "De l’hôtel de ville au musée",
+        "id": "sec-2",
+        "refs": [
+          "source-157c244ff197a645c583f6e0"
+        ],
+        "text": "Transportée à l’hôtel de ville d’Amsterdam en 1715, l’œuvre est prêtée au musée par la Ville depuis 1808. Elle est exposée au Rijksmuseum dans la galerie de la Ronde de nuit."
+      }
+    ],
+    "slug": "article-e7092d6d4de1b2de3890813f",
+    "sources": [
+      {
+        "edition": "Relevé documentaire du 21 décembre 2026",
+        "id": "source-157c244ff197a645c583f6e0",
+        "locator": "https://www.rijksmuseum.nl/en/collection/SK-C-5 — En-tête et texte de présentation, Object number, Physical characteristics, Acquisition and rights (Credit line et Provenance)",
+        "policy": {
+          "attribution": "Rijksmuseum, The Night Watch Militia Company of District II under the Command of Captain Frans Banninck Cocq · Relevé documentaire du 21 décembre 2026",
+          "export": false,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "Rijksmuseum, The Night Watch Militia Company of District II under the Command of Captain Frans Banninck Cocq · Relevé documentaire du 21 décembre 2026",
+        "url": ""
+      }
+    ],
+    "title": "La Ronde de nuit",
+    "type": "Culture et arts",
+    "variants": {}
+  },
+  "versions": [],
+  "history": [
+    {
+      "at": "2026-12-21T14:33:43+00:00",
+      "id": "article-e7092d6d4de1b2de3890813f",
+      "op": "correct",
+      "revision": 1
+    }
+  ]
+}

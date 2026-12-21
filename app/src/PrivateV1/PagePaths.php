@@ -66,7 +66,9 @@ final class PagePaths
             }
         }
 
+        $prior = self::repairGroupIds($prior, $articles);
         $priorGroups = $prior['groups'] ?? [];
+        $occupiedIds = $articles + ($prior['byId'] ?? []) + $priorGroups;
         [$previous, $claims] = self::history($prior, $priorGroups);
         $paths = [];
         foreach (array_keys($articles) as $id) {
@@ -135,25 +137,33 @@ final class PagePaths
             $base = $subjects[$members[0]]['base'];
             $oldId = $oldGroupsByTitle[$title] ?? $oldGroupsByMembers[implode(':', $members)] ?? null;
             $oldPath = $oldId === null ? null : ($previous['group:' . $oldId] ?? null);
-            if ($oldPath !== null && $oldId === 'group-' . $oldPath
-                && !isset($groups[$oldId]) && self::groupAvailable($oldPath, $claims, $articles, $oldId)) {
+            if ($oldPath !== null && !isset($articles[$oldId]) && !isset($groups[$oldId])
+                && !self::reserved($oldPath) && self::available($claims, $oldPath, 'group:' . $oldId)) {
                 $path = $oldPath;
-            } elseif (count($bare[$base]) === 1 && self::groupAvailable($base, $claims, $articles)) {
+                $id = $oldId;
+            } elseif (count($bare[$base]) === 1 && self::groupPathAvailable($base, $claims, $articles)) {
                 $path = $base;
+                $id = self::groupId('group-' . $path, $occupiedIds);
             } else {
                 $unplacedGroups[] = [$base, $members];
                 continue;
             }
-            self::placeGroup($path, $members, $articles, $groups, $paths, $claims);
+            self::placeGroup($id, $path, $members, $articles, $groups, $paths, $claims);
+            $occupiedIds[$id] = true;
+            if (isset($priorGroups[$id]['replaces'])) {
+                $groups[$id]['replaces'] = $priorGroups[$id]['replaces'];
+            }
         }
         foreach ($unplacedGroups as [$base, $members]) {
             $qualifier = $lang === 'fr' ? 'homonymie' : 'disambiguation';
             $qualified = $base . '-' . $qualifier;
             $path = $qualified;
-            for ($i = 2; !self::groupAvailable($path, $claims, $articles); ++$i) {
+            for ($i = 2; !self::groupPathAvailable($path, $claims, $articles); ++$i) {
                 $path = $qualified . '-' . $i;
             }
-            self::placeGroup($path, $members, $articles, $groups, $paths, $claims);
+            $id = self::groupId('group-' . $path, $occupiedIds);
+            self::placeGroup($id, $path, $members, $articles, $groups, $paths, $claims);
+            $occupiedIds[$id] = true;
         }
 
         self::qualify($articles, $subjects, $lang, $paths, $claims);
@@ -317,14 +327,60 @@ final class PagePaths
         return !isset($claims[$slug]) || $claims[$slug] === $owner;
     }
 
-    private static function groupAvailable(string $slug, array $claims, array $articles, ?string $priorId = null): bool
+    private static function groupPathAvailable(string $slug, array $claims, array $articles): bool
     {
-        $id = 'group-' . $slug;
-        return !self::reserved($slug) && !isset($articles[$id])
-            && (!isset($claims[$slug]) || $priorId === $id && $claims[$slug] === 'group:' . $id);
+        return !self::reserved($slug) && !isset($claims[$slug]) && !isset($articles['group-' . $slug]);
+    }
+
+    private static function groupId(string $legacy, array $occupied): string
+    {
+        if (preg_match(self::ID, $legacy) === 1 && !isset($occupied[$legacy])) {
+            return $legacy;
+        }
+        for ($attempt = 0; ; ++$attempt) {
+            $id = 'group-' . substr(hash('sha256', $legacy . ':' . $attempt), 0, 32);
+            if (!isset($occupied[$id])) {
+                return $id;
+            }
+        }
+    }
+
+    private static function repairGroupIds(array $prior, array $articles): array
+    {
+        $groups = $prior['groups'] ?? [];
+        $occupied = $articles + ($prior['byId'] ?? []) + $groups;
+        $replacements = [];
+        foreach ($groups as $id => $group) {
+            if (is_string($group['replaces'] ?? null)) {
+                $replacements[$group['replaces']] = $id;
+            }
+        }
+        foreach ($groups as $id => $group) {
+            if (preg_match(self::ID, (string) $id) === 1) {
+                continue;
+            }
+            $replacement = $replacements[$id] ?? self::groupId((string) $id, $occupied);
+            $occupied[$replacement] = true;
+            $replacements[$id] = $replacement;
+            // Reservation storage keeps old keys. Prefer the replacement's latest path.
+            if (isset($prior['byId'][$id])) {
+                $prior['byId'][$replacement] ??= $prior['byId'][$id];
+                unset($prior['byId'][$id]);
+            }
+            $prior['groups'][$replacement] ??= $group + ['replaces' => $id];
+            unset($prior['groups'][$id]);
+        }
+        foreach ($prior['aliases'] ?? [] as $path => $id) {
+            if (is_string($id) && isset($replacements[$id])) {
+                $prior['aliases'][$path] = $replacements[$id];
+            }
+        }
+
+        return $prior;
     }
 
     private static function placeGroup(
+        string $id,
         string $path,
         array $members,
         array $articles,
@@ -332,7 +388,6 @@ final class PagePaths
         array &$paths,
         array &$claims
     ): void {
-        $id = 'group-' . $path;
         $owner = 'group:' . $id;
         $groups[$id] = ['title' => $articles[$members[0]]['title'], 'slug' => $path, 'members' => $members];
         $claims[$path] = $owner;

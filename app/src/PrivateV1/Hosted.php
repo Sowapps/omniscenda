@@ -40,6 +40,11 @@ final class Hosted
             }
         }
         if ($probe) {
+            try {
+                BundledKnowledge::read();
+            } catch (\Throwable) {
+                return $unavailable;
+            }
             return new Response('OK', 200, ['Content-Type'=>'text/plain']);
         }
         if ($read && explode('?', $request->getRequestUri(), 2)[0] === '/') {

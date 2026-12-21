@@ -1,0 +1,101 @@
+{
+  "article": {
+    "allowed": true,
+    "facts": [
+      {
+        "id": "measure",
+        "label": "Date de signature du traité de cession de la Louisiane",
+        "reason": "",
+        "refs": [
+          "source-e769ca7822a288d91c37efd3"
+        ],
+        "status": "documented",
+        "value": "30 avril 1803"
+      }
+    ],
+    "id": "article-4dbedb71d0aec0beeb826206",
+    "kind": "subject",
+    "lang": "fr",
+    "lead": "En 1803, la France cède aux États-Unis le territoire de la Louisiane par un traité signé à Paris. L’acquisition double la superficie du pays et étend son territoire vers l’ouest.",
+    "leadRefs": [
+      "source-e769ca7822a288d91c37efd3",
+      "source-88aa37b26291f515fb6f2406"
+    ],
+    "policy": {
+      "attribution": "Traité de cession de la Louisiane signé à Paris en 1803",
+      "export": false,
+      "quote": false,
+      "read": true,
+      "reference": true,
+      "revoked": false
+    },
+    "published": true,
+    "relations": [],
+    "revision": 1,
+    "sections": [
+      {
+        "heading": "Du port au territoire",
+        "id": "sec-1",
+        "refs": [
+          "source-e769ca7822a288d91c37efd3",
+          "source-88aa37b26291f515fb6f2406"
+        ],
+        "text": "Les négociateurs américains Robert Livingston et James Monroe cherchaient à acquérir le port de La Nouvelle-Orléans et les Florides. L’offre française porte finalement sur l’ensemble de la Louisiane, et deux conventions financières portent le montant total de l’accord à 15 millions de dollars."
+      },
+      {
+        "heading": "De la signature à la remise des postes",
+        "id": "sec-2",
+        "refs": [
+          "source-e769ca7822a288d91c37efd3",
+          "source-88aa37b26291f515fb6f2406"
+        ],
+        "text": "Le traité prévoit que les ratifications seront échangées dans les six mois suivant la signature. Il charge le commissaire français de remettre les postes militaires, dont ceux de La Nouvelle-Orléans, aux représentants américains après ratification par les deux parties."
+      }
+    ],
+    "slug": "article-4dbedb71d0aec0beeb826206",
+    "sources": [
+      {
+        "edition": "Relevé documentaire du 21 décembre 2026",
+        "id": "source-e769ca7822a288d91c37efd3",
+        "locator": "https://www.archives.gov/milestone-documents/louisiana-purchase-treaty — Transcript, Treaty of Cession, articles I, V et X et formule finale",
+        "policy": {
+          "attribution": "National Archives and Records Administration — Louisiana Purchase Treaty (1803) · Relevé documentaire du 21 décembre 2026",
+          "export": false,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "National Archives and Records Administration — Louisiana Purchase Treaty (1803) · Relevé documentaire du 21 décembre 2026",
+        "url": ""
+      },
+      {
+        "edition": "Relevé documentaire du 21 décembre 2026",
+        "id": "source-88aa37b26291f515fb6f2406",
+        "locator": "https://www.archives.gov/milestone-documents/louisiana-purchase-treaty — Notice, deux premiers paragraphes, et Transcript, note introductive",
+        "policy": {
+          "attribution": "National Archives and Records Administration — Louisiana Purchase Treaty (1803) · Relevé documentaire du 21 décembre 2026",
+          "export": false,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "National Archives and Records Administration — Louisiana Purchase Treaty (1803) · Relevé documentaire du 21 décembre 2026",
+        "url": ""
+      }
+    ],
+    "title": "Traité de cession de la Louisiane signé à Paris en 1803",
+    "type": "Document historique",
+    "variants": {}
+  },
+  "versions": [],
+  "history": [
+    {
+      "at": "2026-12-21T14:25:29+00:00",
+      "id": "article-4dbedb71d0aec0beeb826206",
+      "op": "correct",
+      "revision": 1
+    }
+  ]
+}

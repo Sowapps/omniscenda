@@ -1,0 +1,83 @@
+{
+  "article": {
+    "allowed": true,
+    "facts": [
+      {
+        "id": "measure",
+        "label": "Numéros d’entrée",
+        "reason": "",
+        "refs": [
+          "source-803196f759fe907c1d5968d7"
+        ],
+        "status": "documented",
+        "value": "NIII 2447, MNB 2118, MNC 1433"
+      }
+    ],
+    "id": "article-43b2869ab2148ad7282cab45",
+    "kind": "subject",
+    "lang": "fr",
+    "lead": "La Victoire de Samothrace est un monument grec hellénistique qui représente Niké, la Victoire ailée, posée sur une proue de navire. Le Louvre situe sa création entre 200 et 175 avant notre ère.",
+    "leadRefs": [
+      "source-803196f759fe907c1d5968d7"
+    ],
+    "policy": {
+      "attribution": "Victoire de Samothrace",
+      "export": false,
+      "quote": false,
+      "read": true,
+      "reference": true,
+      "revoked": false
+    },
+    "published": true,
+    "relations": [],
+    "revision": 1,
+    "sections": [
+      {
+        "heading": "Une figure et sa proue",
+        "id": "sec-1",
+        "refs": [
+          "source-803196f759fe907c1d5968d7"
+        ],
+        "text": "La statue est en marbre de Paros, tandis que la proue et le socle rectangulaire sont en marbre de Lartos. L’aile droite visible est une restitution en plâtre. La statue se présente sans tête ni bras."
+      },
+      {
+        "heading": "Du site antique au Louvre",
+        "id": "sec-2",
+        "refs": [
+          "source-803196f759fe907c1d5968d7"
+        ],
+        "text": "Charles Champoiseau a découvert le monument à Paléopolis, sur l’île de Samothrace, en 1863. Le Louvre enregistre trois arrivées liées aux missions Champoiseau, en 1864, en 1879 et en 1891. L’ensemble est exposé sur le palier de Samothrace dans l’aile Denon."
+      }
+    ],
+    "slug": "article-43b2869ab2148ad7282cab45",
+    "sources": [
+      {
+        "edition": "Relevé documentaire du 21 décembre 2026",
+        "id": "source-803196f759fe907c1d5968d7",
+        "locator": "https://collections.louvre.fr/ark:/53355/cl010252531 — Numéro d’inventaire (numéros d’entrée) / Description / Caractéristiques matérielles / Lieux et dates / Données historiques / Localisation de l’œuvre",
+        "policy": {
+          "attribution": "Musée du Louvre, Victoire de Samothrace · Relevé documentaire du 21 décembre 2026",
+          "export": false,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "Musée du Louvre, Victoire de Samothrace · Relevé documentaire du 21 décembre 2026",
+        "url": ""
+      }
+    ],
+    "title": "Victoire de Samothrace",
+    "type": "Culture et arts",
+    "variants": {}
+  },
+  "versions": [],
+  "history": [
+    {
+      "at": "2026-12-21T14:19:49+00:00",
+      "id": "article-43b2869ab2148ad7282cab45",
+      "op": "correct",
+      "revision": 1
+    }
+  ]
+}

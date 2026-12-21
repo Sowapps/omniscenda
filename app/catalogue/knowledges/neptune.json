@@ -1,0 +1,111 @@
+{
+  "article": {
+    "allowed": true,
+    "facts": [
+      {
+        "id": "measure",
+        "label": "Rayon moyen volumétrique",
+        "reason": "",
+        "refs": [
+          "source-a39309e18f3991a8e6609007"
+        ],
+        "status": "documented",
+        "value": "24 622 km"
+      }
+    ],
+    "id": "article-1b0b3f439882e4d459206acd",
+    "kind": "subject",
+    "lang": "fr",
+    "lead": "Neptune est la huitième planète à partir du Soleil et la plus éloignée de lui. Cette géante de glace accomplit une révolution autour du Soleil en environ 165 années terrestres.",
+    "leadRefs": [
+      "source-a39309e18f3991a8e6609007",
+      "source-3ee737434bd8241152a0949a"
+    ],
+    "policy": {
+      "attribution": "Neptune",
+      "export": false,
+      "quote": false,
+      "read": true,
+      "reference": true,
+      "revoked": false
+    },
+    "published": true,
+    "relations": [
+      {
+        "kind": "related_to",
+        "label": "Terre",
+        "refs": [
+          "source-a39309e18f3991a8e6609007",
+          "source-3ee737434bd8241152a0949a"
+        ],
+        "target": "article-73f6587bf3db0c986127be53"
+      }
+    ],
+    "revision": 1,
+    "sections": [
+      {
+        "heading": "Taille du globe",
+        "id": "sec-1",
+        "refs": [
+          "source-a39309e18f3991a8e6609007",
+          "source-3ee737434bd8241152a0949a"
+        ],
+        "text": "Le rayon moyen volumétrique de Neptune, celui d’une sphère de même volume, vaut environ 3,86 fois celui de la Terre. Le rayon équatorial atteint 24 764 km au niveau où la pression atmosphérique est de 1 bar."
+      },
+      {
+        "heading": "Une découverte guidée par le calcul",
+        "id": "sec-2",
+        "refs": [
+          "source-a39309e18f3991a8e6609007",
+          "source-3ee737434bd8241152a0949a"
+        ],
+        "text": "Les écarts entre la trajectoire observée d’Uranus et sa trajectoire prévue ont conduit Urbain Le Verrier à calculer la position d’une planète encore inconnue. En 1846, à l’observatoire de Berlin, Johann Gottfried Galle a repéré Neptune dès sa première nuit de recherche à partir de cette prédiction."
+      }
+    ],
+    "slug": "article-1b0b3f439882e4d459206acd",
+    "sources": [
+      {
+        "edition": "Relevé documentaire du 21 décembre 2026",
+        "id": "source-a39309e18f3991a8e6609007",
+        "locator": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/neptunefact.html — Bulk parameters, lignes Volumetric mean radius et Equatorial radius",
+        "policy": {
+          "attribution": "NASA NSSDC — Neptune Fact Sheet · Relevé documentaire du 21 décembre 2026",
+          "export": false,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "NASA NSSDC — Neptune Fact Sheet · Relevé documentaire du 21 décembre 2026",
+        "url": ""
+      },
+      {
+        "edition": "Relevé documentaire du 21 décembre 2026",
+        "id": "source-3ee737434bd8241152a0949a",
+        "locator": "https://science.nasa.gov/neptune/facts/ — En-tête, Introduction, Orbit and Rotation et Discovery and Namesake",
+        "policy": {
+          "attribution": "NASA Science — Neptune Facts · Relevé documentaire du 21 décembre 2026",
+          "export": false,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "NASA Science — Neptune Facts · Relevé documentaire du 21 décembre 2026",
+        "url": ""
+      }
+    ],
+    "title": "Neptune",
+    "type": "Planète",
+    "variants": {}
+  },
+  "versions": [],
+  "history": [
+    {
+      "at": "2026-12-21T14:14:06+00:00",
+      "id": "article-1b0b3f439882e4d459206acd",
+      "op": "correct",
+      "revision": 1
+    }
+  ]
+}

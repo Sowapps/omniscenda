@@ -1,0 +1,83 @@
+{
+  "article": {
+    "allowed": true,
+    "facts": [
+      {
+        "id": "measure",
+        "label": "Date de publication",
+        "reason": "",
+        "refs": [
+          "source-e66782fa608ea01933c4bad4"
+        ],
+        "status": "documented",
+        "value": "octobre 2008"
+      }
+    ],
+    "id": "article-f40cbfb7db3242c080cc6fdb",
+    "kind": "subject",
+    "lang": "fr",
+    "lead": "La RFC 5321 spécifie le protocole de base qui transporte le courrier électronique entre systèmes sur Internet. Cette édition remplace la RFC 2821 et met à jour la RFC 1123.",
+    "leadRefs": [
+      "source-e66782fa608ea01933c4bad4"
+    ],
+    "policy": {
+      "attribution": "RFC 5321 — Transport du courrier électronique par SMTP",
+      "export": false,
+      "quote": false,
+      "read": true,
+      "reference": true,
+      "revoked": false
+    },
+    "published": true,
+    "relations": [],
+    "revision": 1,
+    "sections": [
+      {
+        "heading": "Enveloppe et contenu",
+        "id": "sec-1",
+        "refs": [
+          "source-e66782fa608ea01933c4bad4"
+        ],
+        "text": "Avec MAIL, le client fournit le chemin de retour, qui peut être vide pour certaines notifications. Une ou plusieurs commandes RCPT désignent les destinataires de l’enveloppe. Le client transmet le contenu après acceptation de DATA. La RFC 5322 définit la syntaxe des en-têtes et du corps du message. MIME permet de structurer ce corps."
+      },
+      {
+        "heading": "Choix du serveur de courrier",
+        "id": "sec-2",
+        "refs": [
+          "source-e66782fa608ea01933c4bad4"
+        ],
+        "text": "Le client SMTP recherche les enregistrements MX du domaine destinataire, dont le format est défini par la RFC 1035. Après résolution des éventuels alias, si la recherche DNS aboutit à une liste de MX vide, le client suppose un MX de préférence 0 visant le nom résolu. Entre deux hôtes annoncés avec des préférences de 10 et de 20, celui de préférence 10 est prioritaire."
+      }
+    ],
+    "slug": "article-f40cbfb7db3242c080cc6fdb",
+    "sources": [
+      {
+        "edition": "Relevé documentaire du 21 décembre 2026",
+        "id": "source-e66782fa608ea01933c4bad4",
+        "locator": "https://www.rfc-editor.org/rfc/rfc5321.txt — En-tête et résumé, § 1.1–1.2, § 2.3.1, § 2.3.9, § 3.3, § 4.1.1.2 et § 5.1",
+        "policy": {
+          "attribution": "RFC Editor, Simple Mail Transfer Protocol · Relevé documentaire du 21 décembre 2026",
+          "export": false,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "RFC Editor, Simple Mail Transfer Protocol · Relevé documentaire du 21 décembre 2026",
+        "url": ""
+      }
+    ],
+    "title": "RFC 5321 — Transport du courrier électronique par SMTP",
+    "type": "Spécification Internet",
+    "variants": {}
+  },
+  "versions": [],
+  "history": [
+    {
+      "at": "2026-12-21T14:38:32+00:00",
+      "id": "article-f40cbfb7db3242c080cc6fdb",
+      "op": "correct",
+      "revision": 1
+    }
+  ]
+}

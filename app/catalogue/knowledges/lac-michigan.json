@@ -1,0 +1,101 @@
+{
+  "article": {
+    "allowed": true,
+    "facts": [
+      {
+        "id": "measure",
+        "label": "Profondeur maximale",
+        "reason": "",
+        "refs": [
+          "source-2dff1f45c01c4c73175850b5"
+        ],
+        "status": "documented",
+        "value": "282 m"
+      }
+    ],
+    "id": "article-f1fa96925deee379f7343acd",
+    "kind": "subject",
+    "lang": "fr",
+    "lead": "Le lac Michigan fait partie des Grands Lacs d’Amérique du Nord. Sa profondeur maximale est de 282 m à basses eaux.",
+    "leadRefs": [
+      "source-2dff1f45c01c4c73175850b5",
+      "source-5644017bce8d6efbbe5ebfbc"
+    ],
+    "policy": {
+      "attribution": "Lac Michigan",
+      "export": false,
+      "quote": false,
+      "read": true,
+      "reference": true,
+      "revoked": false
+    },
+    "published": true,
+    "relations": [],
+    "revision": 1,
+    "sections": [
+      {
+        "heading": "Superficie et profondeur moyenne",
+        "id": "sec-1",
+        "refs": [
+          "source-2dff1f45c01c4c73175850b5",
+          "source-5644017bce8d6efbbe5ebfbc"
+        ],
+        "text": "Le plan d’eau s’étend sur 57 800 km². À basses eaux, sa profondeur moyenne est de 85 m. L’Agence américaine de protection de l’environnement indique un temps de rétention de 99 ans."
+      },
+      {
+        "heading": "Origine glaciaire et bassin versant",
+        "id": "sec-2",
+        "refs": [
+          "source-2dff1f45c01c4c73175850b5",
+          "source-5644017bce8d6efbbe5ebfbc"
+        ],
+        "text": "Le Michigan appartient à un ensemble de lacs façonnés par les glaciers de la dernière période glaciaire. Son bassin versant est de superficie voisine de ceux du lac Supérieur et du lac Huron."
+      }
+    ],
+    "slug": "article-f1fa96925deee379f7343acd",
+    "sources": [
+      {
+        "edition": "Relevé documentaire du 21 décembre 2026",
+        "id": "source-2dff1f45c01c4c73175850b5",
+        "locator": "https://www.epa.gov/greatlakes/physical-features-great-lakes — Lake Michigan · Maximum Depth, Average Depth, Water Area, Retention Time",
+        "policy": {
+          "attribution": "US EPA — Physical Features of the Great Lakes · Relevé documentaire du 21 décembre 2026",
+          "export": false,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "US EPA — Physical Features of the Great Lakes · Relevé documentaire du 21 décembre 2026",
+        "url": ""
+      },
+      {
+        "edition": "Relevé documentaire du 21 décembre 2026",
+        "id": "source-5644017bce8d6efbbe5ebfbc",
+        "locator": "https://glisa.umich.edu/sustained-assessment/great-lakes/ — General Information about the Great Lakes, premier paragraphe et tableau",
+        "policy": {
+          "attribution": "GLISA — Sustained Assessment of the Great Lakes · Relevé documentaire du 21 décembre 2026",
+          "export": false,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "GLISA — Sustained Assessment of the Great Lakes · Relevé documentaire du 21 décembre 2026",
+        "url": ""
+      }
+    ],
+    "title": "Lac Michigan",
+    "type": "Lac",
+    "variants": {}
+  },
+  "versions": [],
+  "history": [
+    {
+      "at": "2026-12-21T18:11:21+00:00",
+      "id": "article-f1fa96925deee379f7343acd",
+      "op": "correct",
+      "revision": 1
+    }
+  ]
+}

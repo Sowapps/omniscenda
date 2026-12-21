@@ -1,0 +1,111 @@
+{
+  "article": {
+    "allowed": true,
+    "facts": [
+      {
+        "id": "measure",
+        "label": "Rayon moyen volumétrique",
+        "reason": "",
+        "refs": [
+          "source-58315d9324656b1889a3fc14"
+        ],
+        "status": "documented",
+        "value": "25 362 km"
+      }
+    ],
+    "id": "article-9acce36ffb6ccf14357a763e",
+    "kind": "subject",
+    "lang": "fr",
+    "lead": "Uranus est une géante de glace, septième planète à partir du Soleil. En l’observant en 1781, William Herschel a découvert la première planète repérée à l’aide d’un télescope.",
+    "leadRefs": [
+      "source-58315d9324656b1889a3fc14",
+      "source-1c4bb8634dfa879ffd650033"
+    ],
+    "policy": {
+      "attribution": "Uranus",
+      "export": false,
+      "quote": false,
+      "read": true,
+      "reference": true,
+      "revoked": false
+    },
+    "published": true,
+    "relations": [
+      {
+        "kind": "related_to",
+        "label": "Terre",
+        "refs": [
+          "source-58315d9324656b1889a3fc14",
+          "source-1c4bb8634dfa879ffd650033"
+        ],
+        "target": "article-73f6587bf3db0c986127be53"
+      }
+    ],
+    "revision": 1,
+    "sections": [
+      {
+        "heading": "Taille du globe",
+        "id": "sec-1",
+        "refs": [
+          "source-58315d9324656b1889a3fc14",
+          "source-1c4bb8634dfa879ffd650033"
+        ],
+        "text": "Le rayon moyen volumétrique d’Uranus est celui d’une sphère de même volume que la planète et vaut près de quatre fois celui de la Terre. À l’équateur, la distance du centre au niveau de pression de 1 bar atteint 25 559 km."
+      },
+      {
+        "heading": "Inclinaison et révolution",
+        "id": "sec-2",
+        "refs": [
+          "source-58315d9324656b1889a3fc14",
+          "source-1c4bb8634dfa879ffd650033"
+        ],
+        "text": "L’axe de rotation d’Uranus est incliné de 97,77° par rapport à la perpendiculaire à son plan orbital. Une révolution dure environ 84 années terrestres."
+      }
+    ],
+    "slug": "article-9acce36ffb6ccf14357a763e",
+    "sources": [
+      {
+        "edition": "Relevé documentaire du 21 décembre 2026",
+        "id": "source-58315d9324656b1889a3fc14",
+        "locator": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/uranusfact.html — Bulk parameters, lignes Volumetric mean radius et Equatorial radius",
+        "policy": {
+          "attribution": "NASA NSSDC — Uranus Fact Sheet · Relevé documentaire du 21 décembre 2026",
+          "export": false,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "NASA NSSDC — Uranus Fact Sheet · Relevé documentaire du 21 décembre 2026",
+        "url": ""
+      },
+      {
+        "edition": "Relevé documentaire du 21 décembre 2026",
+        "id": "source-1c4bb8634dfa879ffd650033",
+        "locator": "https://science.nasa.gov/uranus/facts/ — Introduction, Formation, Structure et Orbit and Rotation",
+        "policy": {
+          "attribution": "NASA Science — Uranus: Facts · Relevé documentaire du 21 décembre 2026",
+          "export": false,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "NASA Science — Uranus: Facts · Relevé documentaire du 21 décembre 2026",
+        "url": ""
+      }
+    ],
+    "title": "Uranus",
+    "type": "Planète",
+    "variants": {}
+  },
+  "versions": [],
+  "history": [
+    {
+      "at": "2026-12-21T14:13:44+00:00",
+      "id": "article-9acce36ffb6ccf14357a763e",
+      "op": "correct",
+      "revision": 1
+    }
+  ]
+}

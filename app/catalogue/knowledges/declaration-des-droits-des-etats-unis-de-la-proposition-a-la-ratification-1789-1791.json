@@ -1,0 +1,111 @@
+{
+  "article": {
+    "allowed": true,
+    "facts": [
+      {
+        "id": "measure",
+        "label": "Date de ratification des dix premiers amendements à la Constitution des États-Unis",
+        "reason": "",
+        "refs": [
+          "source-81d5be054d8d3d45700a5e4b"
+        ],
+        "status": "documented",
+        "value": "1791-12-15"
+      }
+    ],
+    "id": "article-a4dc64f4e0783ae532c6d8d4",
+    "kind": "subject",
+    "lang": "fr",
+    "lead": "La Déclaration des droits des États-Unis réunit les dix premiers amendements à la Constitution fédérale. Ratifiés le 15 décembre 1791, ils fixent des garanties individuelles et des limites au pouvoir du nouveau gouvernement.",
+    "leadRefs": [
+      "source-81d5be054d8d3d45700a5e4b",
+      "source-1dd940dac0e7eac214054d90"
+    ],
+    "policy": {
+      "attribution": "Déclaration des droits des États-Unis, de la proposition à la ratification (1789–1791)",
+      "export": false,
+      "quote": false,
+      "read": true,
+      "reference": true,
+      "revoked": false
+    },
+    "published": true,
+    "relations": [
+      {
+        "kind": "related_to",
+        "label": "Constitution des États-Unis signée à Philadelphie (1787)",
+        "refs": [
+          "source-81d5be054d8d3d45700a5e4b",
+          "source-1dd940dac0e7eac214054d90"
+        ],
+        "target": "article-9d81e5d303a64048913fb6d1"
+      }
+    ],
+    "revision": 1,
+    "sections": [
+      {
+        "heading": "Douze articles soumis aux États",
+        "id": "sec-1",
+        "refs": [
+          "source-81d5be054d8d3d45700a5e4b",
+          "source-1dd940dac0e7eac214054d90"
+        ],
+        "text": "Lors des débats sur la Constitution, ses adversaires redoutent les abus du pouvoir central et réclament des garanties écrites. Le 25 septembre 1789, le premier Congrès soumet douze articles aux législatures des États. Les articles 3 à 12 atteignent le seuil de ratification des trois quarts des législatures et deviennent les dix premiers amendements."
+      },
+      {
+        "heading": "Des libertés et des garanties judiciaires",
+        "id": "sec-2",
+        "refs": [
+          "source-81d5be054d8d3d45700a5e4b",
+          "source-1dd940dac0e7eac214054d90"
+        ],
+        "text": "Le premier amendement protège notamment la liberté d’expression et de la presse en limitant le pouvoir législatif du Congrès. Le sixième garantit aux personnes poursuivies au pénal un procès public et rapide devant un jury impartial, ainsi que l’assistance d’un avocat pour leur défense."
+      }
+    ],
+    "slug": "article-a4dc64f4e0783ae532c6d8d4",
+    "sources": [
+      {
+        "edition": "Relevé documentaire du 21 décembre 2026",
+        "id": "source-81d5be054d8d3d45700a5e4b",
+        "locator": "https://www.archives.gov/milestone-documents/bill-of-rights — Notice, de l’ouverture au paragraphe sur la proposition du 25 septembre 1789. Transcript, préambule et résolution",
+        "policy": {
+          "attribution": "National Archives and Records Administration — Bill of Rights (1791) · Relevé documentaire du 21 décembre 2026",
+          "export": false,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "National Archives and Records Administration — Bill of Rights (1791) · Relevé documentaire du 21 décembre 2026",
+        "url": ""
+      },
+      {
+        "edition": "Relevé documentaire du 21 décembre 2026",
+        "id": "source-1dd940dac0e7eac214054d90",
+        "locator": "https://www.archives.gov/milestone-documents/bill-of-rights — Transcript, articles 3 et 8 de la résolution de 1789",
+        "policy": {
+          "attribution": "National Archives and Records Administration — Bill of Rights (1791) · Relevé documentaire du 21 décembre 2026",
+          "export": false,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "National Archives and Records Administration — Bill of Rights (1791) · Relevé documentaire du 21 décembre 2026",
+        "url": ""
+      }
+    ],
+    "title": "Déclaration des droits des États-Unis, de la proposition à la ratification (1789–1791)",
+    "type": "Document historique",
+    "variants": {}
+  },
+  "versions": [],
+  "history": [
+    {
+      "at": "2026-12-21T14:09:13+00:00",
+      "id": "article-a4dc64f4e0783ae532c6d8d4",
+      "op": "correct",
+      "revision": 1
+    }
+  ]
+}

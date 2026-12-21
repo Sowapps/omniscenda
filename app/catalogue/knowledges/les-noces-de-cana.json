@@ -1,0 +1,83 @@
+{
+  "article": {
+    "allowed": true,
+    "facts": [
+      {
+        "id": "measure",
+        "label": "Numéro d’inventaire",
+        "reason": "",
+        "refs": [
+          "source-1ff64605345ad7e76c937047"
+        ],
+        "status": "documented",
+        "value": "INV 142"
+      }
+    ],
+    "id": "article-2c7ccce4aad2355108bc1d4e",
+    "kind": "subject",
+    "lang": "fr",
+    "lead": "Véronèse peint Les Noces de Cana en 1562–1563 pour le réfectoire des bénédictins de San Giorgio Maggiore, à Venise. Cette huile sur toile se trouve aujourd’hui au département des Peintures du Louvre.",
+    "leadRefs": [
+      "source-1ff64605345ad7e76c937047"
+    ],
+    "policy": {
+      "attribution": "Les Noces de Cana",
+      "export": false,
+      "quote": false,
+      "read": true,
+      "reference": true,
+      "revoked": false
+    },
+    "published": true,
+    "relations": [],
+    "revision": 1,
+    "sections": [
+      {
+        "heading": "Format du tableau",
+        "id": "sec-1",
+        "refs": [
+          "source-1ff64605345ad7e76c937047"
+        ],
+        "text": "La toile mesure 6,77 mètres de haut sur 9,94 mètres de large. Ce format horizontal donne une ampleur monumentale à la scène de noces annoncée par le titre."
+      },
+      {
+        "heading": "De Venise au Louvre",
+        "id": "sec-2",
+        "refs": [
+          "source-1ff64605345ad7e76c937047"
+        ],
+        "text": "Le tableau est prélevé en 1797 lors d’une conquête militaire, puis transporté au Louvre l’année suivante. Il appartient à l’État français et est exposé dans la salle des États."
+      }
+    ],
+    "slug": "article-2c7ccce4aad2355108bc1d4e",
+    "sources": [
+      {
+        "edition": "Relevé documentaire du 21 décembre 2026",
+        "id": "source-1ff64605345ad7e76c937047",
+        "locator": "https://collections.louvre.fr/ark:/53355/cl010064382 — Numéro d’inventaire, Artiste / Auteur, Dénomination / Titre, Caractéristiques matérielles, Données historiques et Localisation de l’œuvre",
+        "policy": {
+          "attribution": "Musée du Louvre, Les Noces de Cana · Relevé documentaire du 21 décembre 2026",
+          "export": false,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "Musée du Louvre, Les Noces de Cana · Relevé documentaire du 21 décembre 2026",
+        "url": ""
+      }
+    ],
+    "title": "Les Noces de Cana",
+    "type": "Culture et arts",
+    "variants": {}
+  },
+  "versions": [],
+  "history": [
+    {
+      "at": "2026-12-21T14:31:07+00:00",
+      "id": "article-2c7ccce4aad2355108bc1d4e",
+      "op": "correct",
+      "revision": 1
+    }
+  ]
+}

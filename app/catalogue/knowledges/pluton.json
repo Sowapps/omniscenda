@@ -1,0 +1,101 @@
+{
+  "article": {
+    "allowed": true,
+    "facts": [
+      {
+        "id": "measure",
+        "label": "Rayon moyen volumétrique",
+        "reason": "",
+        "refs": [
+          "source-406fc90fc1b3119924a81488"
+        ],
+        "status": "documented",
+        "value": "1 188 km"
+      }
+    ],
+    "id": "article-b5ae1a2fc46a5e0566bd90b9",
+    "kind": "subject",
+    "lang": "fr",
+    "lead": "Pluton est une planète naine de la ceinture de Kuiper, au-delà de Neptune. Découverte en 1930, elle a été reclassée dans cette catégorie par l’Union astronomique internationale en 2006.",
+    "leadRefs": [
+      "source-406fc90fc1b3119924a81488",
+      "source-ac5215d0b0a14b79bb16fa14"
+    ],
+    "policy": {
+      "attribution": "Pluton",
+      "export": false,
+      "quote": false,
+      "read": true,
+      "reference": true,
+      "revoked": false
+    },
+    "published": true,
+    "relations": [],
+    "revision": 1,
+    "sections": [
+      {
+        "heading": "Dimensions et orbite",
+        "id": "sec-1",
+        "refs": [
+          "source-406fc90fc1b3119924a81488",
+          "source-ac5215d0b0a14b79bb16fa14"
+        ],
+        "text": "Son rayon moyen volumétrique représente 18,6 % de celui de la Terre. Son orbite elliptique l’amène à environ 30 fois la distance moyenne Terre-Soleil au plus près du Soleil et à environ 49 fois cette distance au plus loin."
+      },
+      {
+        "heading": "Charon",
+        "id": "sec-2",
+        "refs": [
+          "source-406fc90fc1b3119924a81488",
+          "source-ac5215d0b0a14b79bb16fa14"
+        ],
+        "text": "Charon est le plus grand des cinq satellites connus de Pluton et mesure environ la moitié de sa taille. Il effectue sa révolution en quelque 153 heures, soit la durée d’une rotation de Pluton. Vu de Pluton, Charon reste ainsi au-dessus de la même région."
+      }
+    ],
+    "slug": "article-b5ae1a2fc46a5e0566bd90b9",
+    "sources": [
+      {
+        "edition": "Relevé documentaire du 21 décembre 2026",
+        "id": "source-406fc90fc1b3119924a81488",
+        "locator": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/plutofact.html — Pluto/Earth Comparison → Bulk parameters, lignes Equatorial radius et Volumetric mean radius",
+        "policy": {
+          "attribution": "NASA NSSDC, Pluto Fact Sheet · Relevé documentaire du 21 décembre 2026",
+          "export": false,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "NASA NSSDC, Pluto Fact Sheet · Relevé documentaire du 21 décembre 2026",
+        "url": ""
+      },
+      {
+        "edition": "Relevé documentaire du 21 décembre 2026",
+        "id": "source-ac5215d0b0a14b79bb16fa14",
+        "locator": "https://science.nasa.gov/dwarf-planets/pluto/facts/ — Introduction / Formation / Orbit and Rotation, premier paragraphe / Moons, trois premiers paragraphes",
+        "policy": {
+          "attribution": "NASA Science, Pluto Facts · Relevé documentaire du 21 décembre 2026",
+          "export": false,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "NASA Science, Pluto Facts · Relevé documentaire du 21 décembre 2026",
+        "url": ""
+      }
+    ],
+    "title": "Pluton",
+    "type": "Planète naine",
+    "variants": {}
+  },
+  "versions": [],
+  "history": [
+    {
+      "at": "2026-12-21T14:12:22+00:00",
+      "id": "article-b5ae1a2fc46a5e0566bd90b9",
+      "op": "correct",
+      "revision": 1
+    }
+  ]
+}

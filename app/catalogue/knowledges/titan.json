@@ -1,0 +1,111 @@
+{
+  "article": {
+    "allowed": true,
+    "facts": [
+      {
+        "id": "measure",
+        "label": "Période orbitale autour de Saturne",
+        "reason": "",
+        "refs": [
+          "source-a2f92346382c99480a54c065"
+        ],
+        "status": "documented",
+        "value": "15 jours et 22 heures"
+      }
+    ],
+    "id": "article-6cfe4d40be72a61164ff620b",
+    "kind": "subject",
+    "lang": "fr",
+    "lead": "Titan est un satellite naturel de Saturne doté d’une atmosphère dense, principalement composée d’azote. Des lacs et des mers d’hydrocarbures liquides occupent une partie de sa surface.",
+    "leadRefs": [
+      "source-a2f92346382c99480a54c065",
+      "source-d6fe3dbfebef8f8a3c67efd7"
+    ],
+    "policy": {
+      "attribution": "Titan",
+      "export": false,
+      "quote": false,
+      "read": true,
+      "reference": true,
+      "revoked": false
+    },
+    "published": true,
+    "relations": [
+      {
+        "kind": "related_to",
+        "label": "Saturne",
+        "refs": [
+          "source-a2f92346382c99480a54c065",
+          "source-d6fe3dbfebef8f8a3c67efd7"
+        ],
+        "target": "article-3d989b659ee06d6d46f38b81"
+      }
+    ],
+    "revision": 1,
+    "sections": [
+      {
+        "heading": "Orbite autour de Saturne",
+        "id": "sec-1",
+        "refs": [
+          "source-a2f92346382c99480a54c065",
+          "source-d6fe3dbfebef8f8a3c67efd7"
+        ],
+        "text": "Titan met environ 15 jours et 22 heures à faire le tour de Saturne. Comme il tourne sur lui-même dans le même temps, il présente toujours la même face à sa planète."
+      },
+      {
+        "heading": "Du méthane dans l’air et au sol",
+        "id": "sec-2",
+        "refs": [
+          "source-a2f92346382c99480a54c065",
+          "source-d6fe3dbfebef8f8a3c67efd7"
+        ],
+        "text": "Le méthane présent dans l’atmosphère se condense en nuages qui donnent parfois des pluies de méthane. À la surface, le méthane et l’éthane liquides creusent des chenaux et alimentent des lacs."
+      }
+    ],
+    "slug": "article-6cfe4d40be72a61164ff620b",
+    "sources": [
+      {
+        "edition": "Relevé documentaire du 21 décembre 2026",
+        "id": "source-a2f92346382c99480a54c065",
+        "locator": "https://science.nasa.gov/saturn/moons/titan/facts/ — Orbit and Rotation, premier paragraphe",
+        "policy": {
+          "attribution": "NASA Science, Titan: Facts · Relevé documentaire du 21 décembre 2026",
+          "export": false,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "NASA Science, Titan: Facts · Relevé documentaire du 21 décembre 2026",
+        "url": ""
+      },
+      {
+        "edition": "Relevé documentaire du 21 décembre 2026",
+        "id": "source-d6fe3dbfebef8f8a3c67efd7",
+        "locator": "https://science.nasa.gov/saturn/moons/titan/facts/ — Introduction / Surface, premier paragraphe / Atmosphere, composition et dernier paragraphe",
+        "policy": {
+          "attribution": "NASA Science, Titan: Facts · Relevé documentaire du 21 décembre 2026",
+          "export": false,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "NASA Science, Titan: Facts · Relevé documentaire du 21 décembre 2026",
+        "url": ""
+      }
+    ],
+    "title": "Titan",
+    "type": "Satellite naturel",
+    "variants": {}
+  },
+  "versions": [],
+  "history": [
+    {
+      "at": "2026-12-21T14:14:25+00:00",
+      "id": "article-6cfe4d40be72a61164ff620b",
+      "op": "correct",
+      "revision": 1
+    }
+  ]
+}
