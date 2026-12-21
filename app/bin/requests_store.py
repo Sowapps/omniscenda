@@ -638,7 +638,7 @@ class RequestStore:
             return {"nextCursor": None, "done": False}
         return {"nextCursor": json.loads(row["next_cursor"]), "done": bool(row["done"])}
 
-    def import_page(self, programme, revision, cursor, next_cursor, items):
+    def import_page(self, programme, revision, cursor, next_cursor, items, *, before_new_page=None):
         key = (_text(programme, "programme"), _text(revision, "programme revision"))
         for value in (cursor, next_cursor):
             if value is not None:
@@ -655,7 +655,6 @@ class RequestStore:
         page_input = _json(page_items)
         current, following = _json(cursor), _json(next_cursor)
         with self._transaction(write=True) as db:
-            db.execute("INSERT INTO imports VALUES (?, ?, 'null', 0) ON CONFLICT DO NOTHING", key)
             prior = db.execute(
                 """SELECT next_cursor, page_input, receipt FROM import_pages
                    WHERE programme = ? AND revision = ? AND cursor = ?""", (*key, current)
@@ -664,6 +663,9 @@ class RequestStore:
                 if (prior["next_cursor"], prior["page_input"]) != (following, page_input):
                     raise Conflict("import replay differs from the original page")
                 return json.loads(prior["receipt"])
+            if before_new_page is not None:
+                before_new_page()
+            db.execute("INSERT INTO imports VALUES (?, ?, 'null', 0) ON CONFLICT DO NOTHING", key)
             checkpoint = db.execute(
                 "SELECT next_cursor, done FROM imports WHERE programme = ? AND revision = ?", key
             ).fetchone()

@@ -1,8 +1,9 @@
 const identifier = /^[a-zA-Z0-9][a-zA-Z0-9_.:-]{0,127}$/;
 const pathPart = value => identifier.test(value ?? "") ? encodeURIComponent(value) : null;
 const jobStates = ["queued", "running", "stopped", "failed", "completed"];
-const founderOnly = new Set(["O02", "O03", "O04", "O05", "O07", "O08", "O11", "A25", "A26", "A29","G02","G03"]);
+const founderOnly = new Set(["O02", "O03", "O04", "O05", "O07", "O08", "O11", "A25", "G02", "G03"]);
 const selectors = ["kind", "operation", "status", "provider", "planId"];
+const editorialRoles = ["author", "verifier", "reviewer", "validator"];
 const hex = bytes => Array.from(bytes, byte => byte.toString(16).padStart(2, "0")).join("");
 
 function screens(ui) {
@@ -18,6 +19,9 @@ function screens(ui) {
     scope:t("Périmètre", "Scope"), expires:t("Expiration", "Expiry"),
     authority:t("Autorité", "Authority"), effectiveAt:t("Prise d’effet", "Effective time"),
     updated:t("Mise à jour", "Updated"), controller:t("Responsable", "Controller"),
+    editorialRole:t("Rôle éditorial", "Editorial role"),
+    author:t("Auteur", "Author"), verifier:t("Vérificateur", "Verifier"),
+    reviewer:t("Relecteur", "Reviewer"), validator:t("Validateur", "Validator"),
     identityRef:t("Référence d’identité vérifiée", "Verified identity reference"),
     principal:t("Compte bénéficiaire", "Recipient account"), ceiling:t("Plafond", "Ceiling"),
     owner:t("Propriétaire", "Owner"), outcome:t("Issue", "Outcome"), at:t("Date", "Time"),
@@ -341,6 +345,7 @@ function screens(ui) {
   function accountSummary(row) {
     return definition([
       [label("id"), row.id], [label("identityRef"), row.identityRef], [label("kind"), enumText(row.kind)],
+      [label("editorialRole"), row.editorialRole == null ? null : enumText(row.editorialRole)],
       [label("controller"), row.controller], [label("domain"), row.domain], [label("status"), enumText(row.status)],
       [label("revision"), row.revision], [label("expires"), row.expires == null
         ? t("Sans échéance", "No expiry") : date(row.expires)]
@@ -351,10 +356,35 @@ function screens(ui) {
     const inputs = recovery ? {identityRef:refInput("identityRef", {required:true})} : {
       kind:input("kind", {values:["human", "agent", "service"], required:true}),
       identityRef:refInput("identityRef", {required:true}),
+      editorialRole:options("editorialRole", editorialRoles, t("Aucun rôle éditorial", "No editorial role")),
       controller:refInput("controller", {value:""}),
       expires:timeInput("expires")
     };
-    inputs.kind?.node.addEventListener("change", () => { inputs.controller.node.required = inputs.kind.node.value !== "human"; });
+    let fields;
+    if (recovery) {
+      fields = grid(inputs);
+    } else {
+      const {kind, identityRef, editorialRole, controller, expires} = inputs;
+      const roleField = el("div", {}, editorialRole.label);
+      const serviceHint = el("p", {id:"service-controller-hint", class:"muted"},
+        t("Pour un service exécutant, vous pouvez indiquer l’identifiant d’un auteur IA enregistré.",
+          "For an execution service, you can enter the ID of a registered AI author."));
+      const controllerField = el("div", {}, controller.label, serviceHint);
+      const updateFields = () => {
+        const isAgent = kind.node.value === "agent";
+        roleField.hidden = editorialRole.node.disabled = !isAgent;
+        if (!isAgent) editorialRole.node.value = "";
+        controllerField.hidden = controller.node.disabled = isAgent && editorialRole.node.value !== "";
+        controller.node.required = !controller.node.disabled && kind.node.value !== "human";
+        serviceHint.hidden = kind.node.value !== "service";
+        if (serviceHint.hidden) controller.node.removeAttribute("aria-describedby");
+        else controller.node.setAttribute("aria-describedby", serviceHint.id);
+      };
+      kind.node.addEventListener("change", updateFields);
+      editorialRole.node.addEventListener("change", updateFields);
+      updateFields();
+      fields = el("div", {class:"grid"}, kind.label, identityRef.label, roleField, controllerField, expires.label);
+    }
     const output = receipt();
     const keyField = el("textarea", {readonly:true, spellcheck:"false", autocomplete:"off", rows:2});
     const saved = el("input", {type:"checkbox", required:true});
@@ -399,10 +429,10 @@ function screens(ui) {
       keyField.focus();
     }, true);
     const submit = recovery ? t("Associer la nouvelle clé", "Bind new key") : t("Enregistrer le compte", "Register account");
-    const editor = form(submit, [grid(inputs), generate, display], async () => {
-      const row = values(inputs);
+    const editor = form(submit, [fields, generate, display], async () => {
+      const row = values(Object.fromEntries(Object.entries(inputs).filter(([, field]) => !field.node.disabled)));
       if (recovery) Object.assign(row, {kind:recovery.kind, recoverActor:recovery.id, revision:recovery.revision});
-      if (!recovery && row.kind !== "human" && !row.controller) {
+      if (!recovery && row.kind !== "human" && !row.editorialRole && !row.controller) {
         throw Error(t("Indiquez le responsable du compte.", "Enter the account controller."));
       }
       if ([row.identityRef, row.controller].some(value => /^[a-f0-9]{64}$/i.test(value ?? ""))) {
@@ -510,7 +540,9 @@ function screens(ui) {
         editor.reset();
         notice(t("Délégation accordée.", "Grant issued."));
       });
-    return section(t("Nouvelle délégation", "New grant"), editor, output);
+    return section(t("Nouvelle délégation", "New grant"),
+      el("p", {}, t("Les imports A26 et A29 sont réservés aux agents ayant le rôle Auteur.",
+        "Import grants A26 and A29 require an agent with the Author role.")), editor, output);
   }
 
   async function grants() {

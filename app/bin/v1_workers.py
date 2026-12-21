@@ -129,21 +129,24 @@ def worker_grants(ctx, job, worker, reservation):
 
 
 def worker_access(ctx, job, worker, host):
+    from v1_accounts import _effective_grants, execution_account_expiry
+
     reservation = reservation_for(ctx, job, job["attempts"][-1])
     a08 = worker_grants(ctx, job, worker, reservation)
     plan = check_run(a08, job, reservation)
     view = programmes.capacity(a08, reservation["provider"], ctx.now)
     expires = min(ctx.now + LEASE_SECONDS, job["windowEnd"], reservation["expiresAt"],
                   *(window["refreshAt"] for window in view["windows"]))
-    if a08.actor.get("expires") is not None:
-        expires = min(expires, a08.actor["expires"])
+    account_expiry = execution_account_expiry(a08)
+    if account_expiry is not None:
+        expires = min(expires, account_expiry)
     if not a08.admin:
-        from v1_accounts import _effective_grants
-
         grants = list(_effective_grants(a08, a08.user))
         for operation in ("A08", "A27"):
-            expires = min(expires, max(grant["expires"] for grant in grants
-                          if operation in grant["actions"] and grant["ceiling"] >= reservation["amount"]))
+            grant_expiry = max(min(grant["expires"], grant.get("revokedAt", grant["expires"]))
+                               for grant in grants if operation in grant["actions"]
+                               and grant["ceiling"] >= reservation["amount"])
+            expires = min(expires, grant_expiry)
     require(expires > ctx.now, "Worker lease cannot be issued.", 409)
     return {"controller": plan["authorController"], "worker": worker["id"], "hostId": host, "workerFounder": a08.admin,
             "heartbeatAt": ctx.now, "leaseExpiresAt": expires}
@@ -201,6 +204,17 @@ def active_lease(ctx, job, attempt, host):
             == (attempt.get("worker"), attempt.get("controller"), attempt.get("hostId")),
             "Worker, controller or host differs from lease.", 403)
     return worker_access(ctx, job, ctx.actor, host)
+
+
+def replay_claim(ctx, data, receipt):
+    """Return the original claim only while its full lease is still valid."""
+    job = acquisition(ctx, data["id"])
+    attempt = job["attempts"][-1]
+    require(attempt["id"] == data["attemptId"], "Attempt changed.", 409)
+    live = active_lease(ctx, job, attempt, data["hostId"])
+    require(ctx.now < receipt["expiresAt"] <= min(attempt["leaseExpiresAt"], live["leaseExpiresAt"]),
+            "Worker lease shortened or expired.", 409)
+    return receipt
 
 
 def heartbeat(ctx, data):

@@ -10,7 +10,7 @@ import tarfile
 import tempfile
 
 ROOT = Path(__file__).resolve().parents[1]
-WITH_WORK_DIR = {"assets", "composition", "contracts", "maintenance", "reconcile"}
+WITH_WORK_DIR = {"assets", "composition", "contracts", "maintenance", "reconcile", "reconcile-import"}
 
 
 def git(*args):

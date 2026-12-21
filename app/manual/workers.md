@@ -26,6 +26,13 @@ receipt. Execution requires W01 and A08 authority and observes both ceilings.
 
 ## W02 · worker:heartbeat
 
+A restricted reader installation requires R02 for a worker checking
+automatically assessed targets. Grant it explicitly in the intended
+domain. Replaying a lost A27 response does not renew the lease. The
+original receipt is returned only while the same worker, host, authority
+and attempt still cover the entire original deadline. On a refusal,
+inspect W05 and the current grants before any further work.
+
 After A27 issues the worker's lease, send `POST /v1/jobs/job-1/heartbeats`.
 
 ```json

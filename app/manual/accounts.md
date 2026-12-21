@@ -6,7 +6,7 @@ The historical founder credential is authenticated by the transport. The founder
 
 ## Integration
 
-- Call `authenticate(db, key, now)` for a named key. It returns `id`, `kind`, `controller`, `founder` and credential `expires`, or raises `Problem(401)`.
+- Call `authenticate(db, key, now)` for a named key. It returns `id`, `kind`, `controller`, `founder` and credential `expires`, or raises `Problem(401)`. An editorial agent also has `editorialRole`.
 - Call `resume(db, principal, fingerprint, now)` after validating the named session token and expiry. It resolves the same live identity and requires the stored fingerprint to belong to that principal. Authenticate the founder separately.
 - Inside the transport's `BEGIN IMMEDIATE` transaction, call `authorize(ctx)` before any authorized operation or idempotent replay. Assign the returned actor to `ctx.actor`. It includes effective action IDs for this domain and a `ceiling` for the **current action**. With multiple overlapping grants, the ceiling is the largest active ceiling for that action only. O01 also reports per-action ceilings for explicit named grants. The built-in named reads have ceiling zero.
 - For O01–O08, call `handle(ctx, data)`. It rechecks authority against the same transaction. The founder's actor comes from the trusted transport and defaults to the maximum supported integer ceiling when the transport supplies no smaller ceiling.
@@ -49,7 +49,7 @@ Founder input `{"kind":"agent","scope":"arts","status":"active","limit":10}`. Th
 
 `actor:register` · `POST /v1/actors`
 
-After recovery, an actor omitted from key issuance retains their identity. O02 shows `keyRequired: true`. Resolve suspensions through O05 first. The founder verifies the identity again under Accounts and generates a new key. In the console or API send `recoverActor` (the existing ID), current `revision`, matching `kind` and `identityRef`, and the fresh `fingerprint`. The operation binds one key to the active account. It preserves ownership, controller, expiry and grants and refuses an already keyed account.
+After recovery, an actor omitted from key issuance retains their identity. O02 shows `keyRequired: true`. Resolve suspensions through O05 first. The founder verifies the identity again under Accounts and generates a new key. In the console or API send `recoverActor` (the existing ID), current `revision`, matching `kind` and `identityRef`, and the fresh `fingerprint`. The operation binds one key to the active account. It preserves ownership, controller, editorial role, expiry and grants, and refuses an already keyed account. Supply the editorial role only when creating the identity.
 
 Founder input in `arts`.
 
@@ -57,7 +57,9 @@ Founder input in `arts`.
 {"kind":"agent","identityRef":"registry:research-agent","controller":"actor-alice","fingerprint":"1a2b3c4d1a2b3c4d1a2b3c4d1a2b3c4d1a2b3c4d1a2b3c4d1a2b3c4d1a2b3c4d","expires":1800000000}
 ```
 
-The example fingerprint is synthetic. Use an opaque, verified and unique directory or service reference, and a fresh credential fingerprint. The founder verifies the reference before submitting it. An agent or service requires a controller. A human defaults to self-control and may explicitly select a controller. A controller is the founder who registers the actor or an active self-controlled human. The stored controller ID denotes the group used for independence checks. A controller's credential expiry affects their own authentication. A controller's suspension also blocks the accounts they control in the same scope.
+The example fingerprint is synthetic. Use an opaque, verified and unique directory or service reference, and a fresh credential fingerprint. The founder verifies the reference before submitting it. A service or an agent without an editorial role requires a controller. A human defaults to self-control and may explicitly select a controller. Select the registering founder or an active self-controlled human as controller. A programme service may instead select a dedicated author as described below. The stored controller ID denotes the group used for independence checks. A controller's credential expiry affects their own authentication. A controller's suspension also blocks the accounts they control in the same scope.
+
+To register an editorial agent, send `kind: "agent"` and one `editorialRole` selected from `author`, `verifier`, `reviewer` or `validator`. Omit `controller` entirely. The server uses the agent's own ID as its controller. Keep a distinct verified identity reference for each agent. O01 and account projections include the role. Existing identities retain their controller and grant model.
 
 The result is the actor projection from O02 with a server-generated ID and revision 1. Registration confers only the built-in named reads.
 
@@ -92,6 +94,21 @@ The optional `principal` defaults to the named actor or to all principals for th
 Founder input in `arts` may be `{"principal":"actor-alice","actions":["P03"],"scope":"arts","ceiling":20,"expires":1790000000}`. Omission of scope uses the request domain. The response is the new grant record, with a generated ID, revision 1 and status `active`. Authority is derived from the verified founder actor.
 
 The principal must be active in the domain. The grant cannot outlast a credential with a scheduled expiry or exceed the founder actor's ceiling. The module rejects founder self-grants, duplicate actions and actions reserved to the founder or outside the named-actor catalogue.
+
+#### Editorial agent grants
+
+| Role | Role-specific operations eligible for delegation |
+|---|---|
+| `author` | A01, A04–A08, A10, A13–A14, A17–A19, A22–A24, A26, A29, C02, L02–L03, P01, P03, P06–P10, P12, T02, W01, W12 |
+| `verifier` | P13–P14, S02 |
+| `reviewer` | D01–D05, D11 |
+| `validator` | D06–D07, D11–D13, D15, D18–D19 |
+
+Any editorial role can receive the following read grants: A02–A03, A09, A11–A12, A15–A16, A20–A21, A28, C01, C04, D08–D09, D14, D17, G01, G05, L01, O14–O15, O18, P02, P04–P05, P11, S01, S03, T01 and W11. Restricted reader mode also allows R01–R04, R06–R11 and R13. O01 and O06 remain built in.
+
+A programme service may name a dedicated author as its controller on O03. A separate grant is required. Allowed operations are A08–A10, A18, A27, W05–W11 and G04, subject to the operation contract. Restricted mode also permits explicit R02 for checks on automatic targets. The service loses access if its controller expires or is suspended. Use distinct named credentials for the author, worker, verifier, reviewer and validator.
+
+The matrix limits both O07 and the action IDs and ceilings computed at authorization time, including after O05 and credential recovery. A26 and A29 may be delegated only to explicit `author` agents. Dedicated reviewers and validators can use D11 on automated decisions. Human decisions remain protected. D13 requires the current validator and the live grant for the underlying D07 or D12 action, with D19 also required for batch decisions. Operation handlers enforce their own independence, rights and protected-decision checks.
 
 ### O08 · Revoke a grant
 

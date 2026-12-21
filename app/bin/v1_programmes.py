@@ -500,7 +500,9 @@ def run_plan(ctx, data):
 
 
 def claim_acquisition_attempt(ctx, data):
-    """Claim a queued attempt through a trusted, locally authorized worker."""
+    """Internal legacy pairing only. Routed reports require A27 instead."""
+    from v1_accounts import programme_worker
+    require(programme_worker(ctx) is None, "A programme service must claim through A27.", 403)
     require(ctx.op == "A08" and (ctx.admin or ctx.actor.get("kind") == "service"),
             "A scoped worker is required.", 403)
     job = current(ctx, "job", data)
@@ -619,7 +621,11 @@ def result_payload(ctx, data):
 
 
 def report_result(ctx, data):
+    from v1_accounts import programme_worker
+
+    worker = programme_worker(ctx)
     if "jobId" not in data:
+        require(worker is None, "A programme service must report an assigned attempt.", 403)
         origin = field(data, "origin")
         key = new_id("result")
         return reviewed(ctx, "result", key, dict(result_payload(ctx, data), origin=origin))
@@ -630,6 +636,9 @@ def report_result(ctx, data):
     require(identifier(data.get("attemptId")) == attempt["id"] and attempt["status"] == "running",
             "A current running attempt is required.", 409)
     require(attempt.get("worker") == ctx.user, "The assigned worker must report this attempt.", 403)
+    if worker:
+        require(attempt.get("leaseExpiresAt", 0) > ctx.now, "Worker lease unavailable or expired.", 409)
+        require(attempt.get("controller") == worker["controller"], "Worker controller differs from lease.", 403)
     reservation = ctx.get("capacityReservation", attempt["reservationId"])
     require(reservation["status"] == "reserved" and reservation["expiresAt"] > ctx.now
             and job["windowStart"] <= ctx.now < job["windowEnd"], "Attempt has expired.", 409)

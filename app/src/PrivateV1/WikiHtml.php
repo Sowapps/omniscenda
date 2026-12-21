@@ -10,7 +10,7 @@ final class WikiHtml
         'en' => [
             'chooser'=>'Several subjects share this title. Choose the one you want to read about.',
             'group'=>'Disambiguation', 'exact'=>'Exact title',
-            'skip' => 'Skip to content', 'search' => 'Search', 'query' => 'Search knowledge', 'hint' => 'Search a subject or keyword…',
+            'skip' => 'Skip to content', 'search' => 'Search', 'query' => 'Search knowledge', 'hint' => 'Subject or keyword',
             'member' => 'Member area', 'interfaceLanguage' => 'Interface language',
             'light' => 'Light theme', 'languageUnavailable' => 'No equivalent page is available.',
             'themeUnsaved' => 'The theme could only be applied to this page.',
@@ -40,7 +40,7 @@ final class WikiHtml
             'chooser'=>'Plusieurs sujets portent ce titre. Choisissez celui que vous voulez lire.',
             'group'=>'Homonymie', 'exact'=>'Titre exact',
             'skip' => 'Aller au contenu', 'search' => 'Rechercher', 'query' => 'Rechercher dans les connaissances',
-            'hint' => 'Rechercher un sujet, un mot-clé…',
+            'hint' => 'Sujet ou mot-clé',
             'member' => 'Espace membre', 'interfaceLanguage' => 'Langue de l’interface',
             'light' => 'Thème clair', 'languageUnavailable' => 'Aucune page équivalente disponible.',
             'themeUnsaved' => 'Le thème s’applique uniquement à cette page.',

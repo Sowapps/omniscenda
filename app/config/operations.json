@@ -44,7 +44,7 @@
   "D19": {"command":"decision:batch-record","route":"POST /v1/decision-batches","access":"actor","input":"Digest, selected items, assessments and reasons","output":"Job reference and individual decision receipts"},
   "O01": {"command":"access:whoami","route":"GET /v1/me","access":"actor","input":"Authenticated context","output":"Actor type, scoped abilities, expiry"},
   "O02": {"command":"actor:list","route":"GET /v1/actors","access":"actor","input":"Kind, scope, status","output":"Visible people, services, agents and controllers"},
-  "O03": {"command":"actor:register","route":"POST /v1/actors","access":"actor","input":"Verified identity reference, kind, controller","output":"Actor ID with no implicit decision power"},
+  "O03": {"command":"actor:register","route":"POST /v1/actors","access":"actor","input":"Verified identity reference, kind, controller or delegated editorial role","output":"Actor ID with no implicit decision power"},
   "O04": {"command":"actor:suspend","route":"POST /v1/actors/{id}/suspensions","access":"actor","input":"Scope, authority, reason","output":"Blocked future actions and affected assignments"},
   "O05": {"command":"actor:restore","route":"POST /v1/actors/{id}/restorations","access":"actor","input":"Suspension, review and reason","output":"Reactivation result and expired grants"},
   "O06": {"command":"grant:list","route":"GET /v1/grants","access":"actor","input":"Principal, domain, operation, period","output":"Applicable grants and limits"},

@@ -19,6 +19,15 @@ role = runpy.run_path(str(agents/'launch-role.py'))
 
 
 class CoordinatorTests(unittest.TestCase):
+    def test_long_multilingual_assignment(self):
+        with tempfile.TemporaryDirectory() as work:
+            body = "été 世界 $HOME ' " * 1500
+            command = [sys.executable, "-IB", "-c",
+                       "import pathlib,sys;pathlib.Path('received').write_text(sys.argv[1])", body]
+            self.assertEqual(coordinator.supervise(command, work, 124, 10, lambda: True,
+                                                   {"PATH": "/usr/bin:/bin"}, interval=.1), 0)
+            self.assertEqual((Path(work) / 'received').read_text(), body)
+
     def test_live_worker_without_coordinator_lock(self):
         with tempfile.TemporaryDirectory() as work, patch.object(capacity, 'STATE', Path(work)):
             root = Path(work)

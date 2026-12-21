@@ -1,6 +1,6 @@
 """Operator observations, registered import data and worker handoff."""
-from v1_core import Problem, identifier, new_id, require, digest
-from v1_programmes import evidence_rows, names, number, reservations, sequence
+from v1_core import Problem, digest, identifier, require
+from v1_programmes import evidence_rows, names, number, reservations, saved_key, sequence
 from v1_requests import Intake
 from requests_priority import default_policy, effective_priority
 from requests_store import Conflict
@@ -41,14 +41,22 @@ def observe(ctx, data):
 
 
 def package(ctx, data):
+    # The package survives backup even when the transport receipt is excluded.
+    key = saved_key("package", ctx.domain, ctx.user, ctx.token)
+    prior = ctx.get("importPackage", key, optional=True)
     entries = data["entries"]
-    require(isinstance(entries, list) and 0 < len(entries) <= 10000 and digest(entries) == data["digest"],
-            "Invalid package.")
     source, rights = identifier(data["source"]), identifier(data["rights"])
-    evidence_rows(ctx, [source, rights], available=True)
-    evidence_rows(ctx, [rights], available=True, right="retain")
-    row = ctx.save("importPackage", new_id("package"), dict(entries=entries, digest=data["digest"],
-                   source=source, rights=rights, status="registered"))
+    valid = isinstance(entries, list) and 0 < len(entries) <= 10000 and digest(entries) == data["digest"]
+    if prior is not None:
+        require(valid and (prior["digest"], prior["source"], prior["rights"]) == (data["digest"], source, rights),
+                "Package registration differs from the original request.", 409)
+        row = prior
+    else:
+        require(valid, "Invalid package.")
+        evidence_rows(ctx, [source, rights], available=True)
+        evidence_rows(ctx, [rights], available=True, right="retain")
+        row = ctx.save("importPackage", key, dict(entries=entries, digest=data["digest"],
+                       source=source, rights=rights, status="registered"))
     return {k: v for k, v in row.items() if k != "entries"}
 
 
@@ -79,18 +87,29 @@ def handle(ctx, data):
         return claim(ctx, data)
     if ctx.op == "A28":
         return targets(ctx, data)
-    require(ctx.admin, "Founder authorization required.", 403)
+    delegated = (ctx.op in {"A26", "A29"} and ctx.actor.get("kind") == "agent"
+                 and ctx.actor.get("editorialRole") == "author" and ctx.op in ctx.actor.get("actions", ()))
+    require(ctx.admin or delegated, "Founder or delegated author authorization required.", 403)
     if ctx.op == "A25":
         return observe(ctx, data)
     if ctx.op == "A26":
         return package(ctx, data)
-    require(not any(r["status"] in ("uncertain", "reserved") for r in reservations(ctx)),
-            "Reconcile active attempts before import.", 409)
+
+    def check_reservations():
+        require(not any(r["status"] in ("uncertain", "reserved") for r in reservations(ctx)),
+                "Reconcile active attempts before import.", 409)
+
     items = sequence(data, "items")
     for item in items:
         item["target"]["accessScope"] = ctx.domain
     try:
-        return Intake(ctx).import_page(digest([ctx.domain, identifier(data["programme"])]), str(number(data,"revision",minimum=1)),
-                                       data.get("cursor"), data.get("nextCursor"), items)
+        # Preserve existing founder checkpoints. A delegated stream cannot
+        # terminate or replay another principal's request import.
+        scope = [ctx.domain, identifier(data["programme"])]
+        if not ctx.admin:
+            scope.append(ctx.user)
+        return Intake(ctx).import_page(digest(scope), str(number(data, "revision", minimum=1)),
+                                       data.get("cursor"), data.get("nextCursor"), items,
+                                       before_new_page=check_reservations)
     except Conflict as error:
-        raise Problem(409,str(error)) from None
+        raise Problem(409, str(error)) from None

@@ -39,8 +39,14 @@ response. Supply identifiers and JSON values as shown.
 The outcomes are `approve`, `decline`, `request-changes`, `hold` and
 `exclude`. Only humans can permanently exclude a subject. The corresponding
 subject states are `approved`, `declined`, `changes`, `hold` and `excluded`.
+For agent reviewers, including those registered without an editorial role, the D04 grant and current controller are checked again at preview, recording and application. Resolve a suspension or obtain a fresh eligible review before retrying.
+
 The transport supplies trusted actor IDs, controller IDs, actor kind, founder
-status and actions. Any available grant identity and revision can be carried as
+status and actions. Dedicated agents also carry their registered editorial
+mandate and use their own actor ID as controller. These agents need the
+`reviewer` mandate for D02, D04 and D05 and the `validator` mandate for D06,
+D07, D12, D13, D15, D18 and D19. The named actions still require live,
+domain-scoped grants. Any available grant identity and revision can be carried as
 `grantId` and `grantRevision`. The current validator must retain the recording
 and application actions. Batch validators also retain the batch action.
 
@@ -60,6 +66,17 @@ An applied decision stays on the subject until a controlling successor is
 explicitly applied. A pending predecessor stops controlling the subject as soon
 as its successor is recorded. Failed or queued wiki effects of a replaced
 decision are marked superseded.
+
+A human with D11 may reopen a decision for comparison or replacement. A
+dedicated reviewer or validator with D11 may reopen an automated decision
+when independent of the author and when the decision and subject are eligible
+for automation. A dedicated validator may retry a failed effect of an
+automated decision with D15 subject to the same decision protections.
+For a reassessment opened or performed by a dedicated agent, the new reviewer
+must be independent of both the preceding decision's reviewer and its
+validator. Replacement still requires a fresh replacement assessment for
+the exact predecessor and a validator independent of the author and current
+reviewer. A comparison preserves the controlling decision.
 
 Scores for sampled disagreements are measured against each selected decision's
 first completed sample assessment. A correction requires a differing outcome
@@ -87,13 +104,13 @@ resolve known IDs within the domain for `evidence`, `edition`, `assertion`,
 the frozen assessment. Assertion IDs are scanned in the selected domain. A
 D11 request still binds a single explicit decision and revision.
 
-D13 records the subject outcome and a wiki receipt. The local adapter checks live authority and resolves the new article inside a savepoint. Look up failures with D14. D15 retries only the selected failed effect. Source restrictions apply on each read. A supplementary citation can disappear without hiding claims whose reviewed support is still valid.
+D13 records the subject outcome and a wiki receipt. When the adapter evaluates a native article, `readerVisibleAtApply` records whether it produced a readable projection at that moment. A completed wiki effect can still be private when display rights are absent or the subject belongs to another domain. D03 and D09 also conceal historical citation details once current permission expires. An omitted flag gives no visibility guarantee. Check R01 and R02 for current access. The local adapter checks live authority and resolves the new article inside a savepoint. Look up failures with D14. D15 retries only the selected failed effect. Source restrictions apply on each read. A supplementary citation can disappear without hiding claims whose reviewed support is still valid.
 
 Run the standalone suite from an integrated checkout with
 `python3.12 -B app/tests/v1-decisions.py -v`. It uses a fresh SQLite database in
 a temporary subdirectory of the working directory. Set `V1_DECISIONS_TEST_ROOT`
-to select a different authorized directory. The test substitutes the drafts
-eligibility hook and exercises the real shared revision store.
+to select a different authorized directory. The suite exercises draft
+eligibility and the shared revision store with simulated actor contexts.
 
 ## Following reassessment
 

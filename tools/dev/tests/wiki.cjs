@@ -41,6 +41,8 @@ async function main() {
         await page.route('**/*', route =>
             new URL(route.request().url()).origin === origin ? route.continue() : route.abort());
         for (const [lang, width, heading, field] of [
+            ['fr', 320, 'Le nom du projet', 'Sigle'],
+            ['en', 320, 'The project name', 'Abbreviation'],
             ['fr', 1440, 'Le nom du projet', 'Sigle'],
             ['en', 390, 'The project name', 'Abbreviation']
         ]) {
@@ -54,6 +56,15 @@ async function main() {
             for (const [url, label] of [[link.href, heading], [wiki + 'omniscenda/technical', field]]) {
                 assert.equal((await page.goto(url)).status(), 200);
                 await page.getByText(label, { exact: false }).first().waitFor();
+                const search = page.locator('form.search input[name=q]');
+                assert(await search.evaluate(input => {
+                    const style = getComputedStyle(input);
+                    const canvas = document.createElement('canvas').getContext('2d');
+                    canvas.font = style.font;
+                    const width = input.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight);
+                    return input.placeholder.length > 0 && input.getAttribute('aria-label')?.length > 0
+                        && canvas.measureText(input.placeholder).width <= width;
+                }), 'Search hint should fit the input');
                 assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
                 assert(await page.locator('body').innerText().then(s => s.includes('Omniscenda')));
             }
