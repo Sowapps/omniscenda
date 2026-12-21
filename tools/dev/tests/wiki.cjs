@@ -125,6 +125,17 @@ async function main() {
                         checked ? 'light' : 'dark');
                     assert.equal(await theme.isChecked(), checked, 'Theme after reload');
                     await checkWidth();
+                    await page.goto(origin + '/' + lang + '/history/omniscenda');
+                    const label = page.locator('.views [aria-current="page"]');
+                    assert.match(await label.innerText(), lang === 'fr' ? /actuelle/ : /current/);
+                    assert(await label.evaluate(node => {
+                        const style = getComputedStyle(node);
+                        return !node.closest('a, button, [role="button"]') && node.tabIndex < 0 &&
+                            style.cursor !== 'pointer' && style.borderRadius === '0px' &&
+                            style.borderTopWidth === '0px' && style.backgroundColor === 'rgba(0, 0, 0, 0)';
+                    }), 'The displayed revision should read as text');
+                    await checkWidth();
+                    await page.goto(origin + wikiPath);
                 }
             }
         }

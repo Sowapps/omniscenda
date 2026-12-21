@@ -24,7 +24,7 @@ session and asks you to sign in if necessary. The icon is always visible.
   **Back to the parent article** returns to the inclusion in the named
   parent. When an article is included in several pages, choose one of the
   listed parents.
-- Use **History** to see recorded dates next to the available revisions.
+- Use **History** to see recorded dates next to the available revisions. Bold text identifies the displayed revision. Follow a link to read a different revision. The current label identifies the latest version.
   **Export** appears when the full page is available for reuse. The
   section menu lists available extracts.
 
