@@ -1,0 +1,163 @@
+// Read-only Playwright check against the local project article.
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+function playwright() {
+    try {
+        return require.resolve('playwright');
+    } catch (error) {
+        const cli = '/usr/local/bin/playwright';
+        if (error.code !== 'MODULE_NOT_FOUND' || !fs.existsSync(cli)) throw error;
+        const directory = path.dirname(fs.realpathSync(cli));
+        const cache = '/srv/forge/tools/ms-playwright';
+        if (fs.existsSync(cache)) process.env.PLAYWRIGHT_BROWSERS_PATH ||= cache;
+        return require.resolve(directory);
+    }
+}
+const { chromium } = require(playwright());
+
+async function main() {
+    const browser = await chromium.launch({ headless: true });
+    try {
+        if (process.argv[2] === '--check') {
+            const full = await chromium.launch({ channel: 'chromium', headless: true });
+            try {
+                const page = await full.newPage({ offline: true });
+                await page.setContent('<button onclick="this.textContent=42">Test</button>');
+                await page.locator('button').click();
+                assert.equal(await page.locator('button').innerText(), '42');
+                assert((await page.screenshot()).length);
+            } finally {
+                await full.close();
+            }
+            console.log('ready');
+            return;
+        }
+        const port = Number(process.env.OS_PRIVATE_PORT || 18090);
+        assert(Number.isInteger(port) && port > 1023 && port <= 65535);
+        const origin = 'http://127.0.0.1:' + port;
+        const page = await browser.newPage({ serviceWorkers: 'block' });
+        page.setDefaultTimeout(4500);
+        await page.route('**/*', route =>
+            new URL(route.request().url()).origin === origin ? route.continue() : route.abort());
+        for (const [lang, width, heading, field] of [
+            ['fr', 1440, 'Le nom du projet', 'Sigle'],
+            ['en', 390, 'The project name', 'Abbreviation']
+        ]) {
+            await page.setViewportSize({ width, height: 900 });
+            const wiki = origin + '/' + lang + '/wiki/';
+            assert.equal((await page.goto(wiki + '?q=Omniscenda')).status(), 200);
+            const first = page.locator('a[href*="/' + lang + '/wiki/omniscenda"]').first();
+            await first.waitFor();
+            const link = new URL(await first.getAttribute('href'), wiki);
+            assert.equal(link.pathname, '/' + lang + '/wiki/omniscenda');
+            for (const [url, label] of [[link.href, heading], [wiki + 'omniscenda/technical', field]]) {
+                assert.equal((await page.goto(url)).status(), 200);
+                await page.getByText(label, { exact: false }).first().waitFor();
+                assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+                assert(await page.locator('body').innerText().then(s => s.includes('Omniscenda')));
+            }
+        }
+        console.log('PASS project search, direct links, article and record at desktop and mobile widths');
+
+        const accountRequests = [];
+        page.on('request', request => {
+            if (new URL(request.url()).pathname.endsWith('/v1/me')) accountRequests.push(request.url());
+        });
+        const checkLink = (container, href) =>
+            container.locator(`a[href="${href}"], a[href="${origin}${href}"]`).waitFor();
+        const checkWidth = async () =>
+            assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth),
+                `Horizontal overflow at ${page.viewportSize().width}px on ${page.url()}`);
+
+        for (const [lang, memberName] of [['fr', 'Espace membre'], ['en', 'Member area']]) {
+            for (const width of [320, 390, 1440]) {
+                await page.setViewportSize({ width, height: 900 });
+                const wikiPath = `/${lang}/wiki/`;
+                accountRequests.length = 0;
+                assert.equal((await page.goto(origin + wikiPath)).status(), 200);
+                assert.equal(page.url(), origin + wikiPath);
+                for (const selector of ['.brand', 'h1']) {
+                    const title = page.locator(selector);
+                    await title.waitFor();
+                    assert.equal((await title.innerText()).trim(), 'OmniScenda', selector);
+                }
+                assert(await page.locator('link[rel~="icon"][href="/omniscenda.svg"]').count());
+                const project = page.locator('.project-links');
+                for (const href of [wikiPath + 'omniscenda', wikiPath + 'omniscenda/technical',
+                    `/${lang}/history/omniscenda`]) {
+                    await checkLink(project, href);
+                }
+                await checkWidth();
+                assert.deepEqual(accountRequests, [], 'Wiki home requested /v1/me');
+
+                const member = page.locator('.member');
+                const summary = member.locator('summary');
+                assert.equal(await summary.getAttribute('aria-label'), memberName);
+                await summary.focus();
+                await page.keyboard.press('Enter');
+                for (const section of ['requests', 'inbox', 'contribute']) {
+                    await checkLink(member, `/${section}/?lang=${lang}`);
+                }
+                await checkWidth();
+                await page.keyboard.press('Tab');
+                assert.equal(await member.locator('a:focus').count(), 1);
+                await page.keyboard.press('Escape');
+                await member.locator('a').first().waitFor({ state: 'hidden' });
+                assert(await summary.evaluate(element => element === document.activeElement));
+                const preferences = page.locator('.preferences');
+                const alternate = preferences.locator('[data-wiki-alternate]');
+                await preferences.locator('summary').focus();
+                await page.keyboard.press('Enter');
+                await alternate.waitFor();
+                await checkWidth();
+                await page.keyboard.press('Escape');
+                assert(await preferences.locator('summary').evaluate(e => e === document.activeElement));
+                const theme = page.getByRole('switch').and(page.locator('[data-wiki-theme]'));
+                for (const checked of [false, true]) {
+                    if ((await theme.isChecked()) !== checked) {
+                        await theme.focus();
+                        await page.keyboard.press('Space');
+                    }
+                    assert.equal(await theme.isChecked(), checked);
+                    assert.equal((await page.reload()).status(), 200);
+                    assert.equal(await page.evaluate(() => getComputedStyle(document.documentElement).colorScheme),
+                        checked ? 'light' : 'dark');
+                    assert.equal(await theme.isChecked(), checked, 'Theme after reload');
+                    await checkWidth();
+                }
+            }
+        }
+        const icon = await page.request.head(origin + '/omniscenda.svg');
+        assert.equal(icon.status(), 200);
+        assert.match(icon.headers()['content-type'], /^image\/svg\+xml/);
+        await page.setViewportSize({ width: 320, height: 720 });
+        await page.goto(origin + '/fr/wiki/');
+        await page.locator('.project-links a[href*="/history/"]').click();
+        await page.waitForURL(origin + '/fr/history/omniscenda');
+        await page.locator('input[name="q"]').fill('Omniscenda');
+        await page.locator('input[name="q"]').press('Enter');
+        await page.waitForURL(origin + '/fr/wiki/?q=Omniscenda');
+
+        await page.evaluate(() => {
+            Storage.prototype.setItem = () => { throw new DOMException('Storage disabled'); };
+        });
+        await page.locator('[data-wiki-theme]').click();
+        await page.locator('[data-wiki-theme-status]').waitFor();
+        await page.locator('.preferences summary').click();
+        await page.locator('[data-wiki-alternate]').click({ trial: true });
+        await page.locator('.member summary').click();
+        await page.locator('.member a[href^="/requests/"]').click();
+        await page.locator('input[type="password"]').waitFor();
+        assert.equal(new URL(page.url()).pathname, '/requests/');
+        await checkWidth();
+        console.log('PASS bilingual wiki home, keyboard menus and persistent themes at 320, 390 and 1440px');
+    } finally {
+        await browser.close();
+    }
+}
+
+main().catch(error => {
+    console.error(error.message);
+    process.exitCode = 1;
+});

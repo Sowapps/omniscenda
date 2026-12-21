@@ -417,7 +417,6 @@ a:hover {
 .status:empty { display: none; }
 .brand, .preferences, .theme { display: flex; align-items: center; gap: .6rem; flex-wrap: wrap; }
 .brand { text-decoration: none; }
-.mark { letter-spacing: -.09em; color: var(--accent); font-size: 1.65rem; }
 .preferences { font-size: .875rem; }
 .theme { gap: .25rem; }
 .preferences a { margin-inline-start: .4rem; }

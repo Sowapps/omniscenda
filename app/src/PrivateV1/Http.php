@@ -56,7 +56,7 @@ final class Http
         } catch (Throwable) {
             $result = new JsonResponse(['error'=>'Service unavailable. Check the local installation.'], 503);
         }
-        $forms = preg_match('~^/(fr|en)/(wiki|help)/~', $request->getPathInfo()) ? "'self'" : "'none'";
+        $forms = preg_match('~^/(fr|en)/(wiki|help|history|sources)/~', $request->getPathInfo()) ? "'self'" : "'none'";
         $result->headers->add([
             'Cache-Control'=>'no-store', 'X-Content-Type-Options'=>'nosniff', 'Referrer-Policy'=>'no-referrer',
             'Content-Security-Policy'=>"default-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action $forms; object-src 'none'",
@@ -82,6 +82,13 @@ final class Http
             return (new JsonResponse(self::description($hosted)))->prepare($r);
         }
         $route = explode('?', $path, 2)[0];
+        if ($route === '/omniscenda.svg' && in_array($r->getRealMethod(), ['GET','HEAD'], true)) {
+            $icon = file_get_contents(dirname(__DIR__, 2) . '/public/omniscenda.svg');
+            if ($icon === false) {
+                throw new \RuntimeException('Missing application icon.');
+            }
+            return (new Response($icon, 200, ['Content-Type'=>'image/svg+xml']))->prepare($r);
+        }
         if (str_starts_with($route, '/v1/') || str_starts_with($route, '/v2/')) {
             return Application::route($r, $route, $home);
         }

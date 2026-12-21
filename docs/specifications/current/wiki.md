@@ -1,0 +1,40 @@
+# Wiki, composition and reuse
+
+## Navigation
+
+A subject has an identity independent of its title, localized address or parent. GET /fr/wiki/omniscenda opens the seeded article. Append /technical for facts. Public reading is anonymous unless the deployment restricts access. Blank searches show the home page. Search results can match a passage and identify its containing article. A disambiguation page routes to subjects. It does not create an assertion.
+
+The home page uses up to three permitted article examples. When the project is one of them, its introduction replaces its list entry. Its article, technical record and history links retain the requested regional language. The public wiki header exposes the member area, language menu and light theme switch. Opening the menu does not fetch private data or indicate a session. The destination checks the account. The wordmark reads OmniScenda. The project name, article title and canonical paths are unchanged.
+
+Read the authorized edition before resolving references. GET /api/reader/search accepts lang, q, limit and cursor. GET /api/reader/pages/{id} returns a page. The corresponding /export route accepts edition and optional node. Reuse permission is evaluated separately from reading. For a complete composed edition request /api/reader/package with Accept set to application/vnd.os.pages+json. An edition identifies one projection, use and language. Never combine fragments from incompatible revisions.
+
+## Page document
+
+An article binds a subject through knowledge.record. A guide or disambiguation page is independent. A date or year can have a subject. Every document supplies schema_version, page_id, revision, purpose, title and ordered body. Keys are unique across the page. A revision preserves surviving keys. Localized text resolves per field.
+
+| Node | Source or structure | Use |
+|---|---|---|
+| section, layout, separator | Children with a heading or a display flow, or a separator alone | Compose a hierarchy, columns, gallery or stack. |
+| paragraph | text.localized, knowledge.field, knowledge.passage or pages.fragment | Introductory text or a referenced passage. |
+| include_page | knowledge.related_page, pages.by_id or pages.fragment | Embed another page or its selected parts. |
+| list | knowledge.related_collection or pages.title_group | Render a collection or route between namesakes. |
+| figure | media.asset or knowledge.related_media | Resolve an asset by ID or by directed relation. |
+| sections, facts, timeline | Corresponding knowledge source | Render a projection of the subject. |
+
+For a biography included in the artist article, a node can explicitly request both title and body.
+
+```json
+{"key":"life","kind":"include_page","source":{"provider":"knowledge.related_page","relation":"biography","target_id":"life-record","page_role":"article"},"select":{"parts":["title","body"]}}
+```
+
+The example illustrates a node, not an installed record. The full document validator accepts up to 256 KiB, 512 nodes, 64 siblings and 12 levels. From app/ use `php bin/page-validate.php --input PAGE.json` with optional `--fixture FIXTURE.json`. This offline command needs file access only. Exit 0 means resolved, 1 invalid input and 2 unresolved references. See [composition operations](../../../app/manual/composition.md) for proposal revision and media handling.
+
+## Dates and significance
+
+Use YYYY-MM-DD for complete dates and YYYY for years. Distinguish chronological precision, factual confidence and prominence. A timeline groups dated facts within its scope. It need not expose every known fact as a highlight.
+
+Assess significance against named reference events in the same scope. Record breadth, persistence, magnitude of change and independent retrospective recognition, including contrary evidence and the assessment date. Mark unknown persistence provisional. A birth can lead a biography without leading a global calendar. Popularity and repetition alone do not establish impact.
+
+## Offline use
+
+From app/ run `python3 -B bin/reuse.py RECORD.json` to check a record and its quotation. Add `--collection DIR` to compare with local records. Run `python3 -B bin/page-package.py PACKAGE.json --render` for a portable composed page. Both require local file access only. Verification cannot restore omitted credits or grant permission to republish. Keep the edition, source references and rights alongside any extract.

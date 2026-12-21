@@ -37,13 +37,19 @@ def access(pages):
     available = {item["id"]: item for item in pages}
 
     def check(actor, answer):
-        for ref in answer["references"]:
+        # Legacy receipts with only a textual reference cannot prove current access.
+        references = answer.get("references")
+        if not isinstance(references, list) or not references:
+            return False
+        for ref in references:
+            if not isinstance(ref, dict) or not isinstance(ref.get("subjectId"), str) or "revision" not in ref:
+                return False
             current = available.get(ref["subjectId"])
             if not current or str(current["revision"]) != str(ref["revision"]):
                 return "withdrawn"
             if "sourceId" in ref and not any(s["id"] == ref["sourceId"] for s in current.get("sources", [])):
                 return "withdrawn"
-        return bool(answer["references"])
+        return True
     return check
 
 

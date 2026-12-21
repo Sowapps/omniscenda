@@ -1,0 +1,88 @@
+"""Resolve one explicit task from a private file or a reviewed issue manifest."""
+import hashlib
+import json
+import os
+from pathlib import Path
+import re
+import subprocess as sp
+
+ROOT = Path(__file__).resolve().parents[3]
+LOCAL = ROOT/'local'
+PRODUCT = 'Sowapps/omniscenda'
+
+
+def run(*cmd):
+    return sp.check_output(cmd,cwd=ROOT,timeout=20,text=True,stdin=sp.DEVNULL).strip()
+
+
+def require(ok, message):
+    if not ok:
+        raise ValueError(message)
+
+
+def sha(data):
+    return hashlib.sha256(json.dumps(data,sort_keys=True,ensure_ascii=False).encode()).hexdigest()
+
+
+def validate(manifest):
+    require(manifest.get('repository')==PRODUCT,'Unexpected product')
+    jobs=manifest['missions']
+    require(isinstance(jobs,list) and jobs,'No jobs')
+    numbers=set()
+    ids=set()
+    for job in jobs:
+        number=job['issue']
+        require(type(number) is int and number>0 and number not in numbers,'Duplicate or invalid issue')
+        numbers.add(number)
+        require(re.fullmatch('[A-Z][A-Z0-9-]{0,47}',job['id']) and job['id'] not in ids,'Invalid mission ID')
+        ids.add(job['id'])
+        require(job['type'] in ['executor','reviewer'],'Only delivery and review tasks can be delegated')
+        require(re.fullmatch('[a-f0-9]{40}',job['base']),'Specify the reviewed product commit')
+        require(job['provider'] in ('codex','claude'),'Explicit provider required')
+        if job['provider']=='codex':
+            require(job.setdefault('isolation','native')=='native','Codex requires native isolation')
+            job.setdefault('seconds',900)
+            require(type(job['seconds']) is int and 1<=job['seconds']<=3600,
+                    'Specify a native batch timeout between 1 and 3600 seconds')
+        else:
+            require('seconds' not in job,'The batch timeout is only available for Codex')
+            require(job.get('isolation','bubblewrap')=='bubblewrap','Unsupported Claude isolation')
+        require(re.fullmatch('[a-zA-Z0-9][a-zA-Z0-9._-]{0,79}',job['model']),'Invalid model')
+        require(job['effort'] in ('low','medium','high','xhigh'),'Invalid effort')
+        require(isinstance(job['brief'],str) and 0<len(job['brief'].strip())<=24000,'Missing task brief')
+    return jobs
+
+
+def issue(number):
+    repo=os.environ.get('OS_MISSION_REPO',PRODUCT)
+    require(re.fullmatch('Sowapps/[A-Za-z0-9_.-]+',repo) and type(number) is int and number>0,
+            'Invalid mission repository or issue')
+    row=json.loads(run('gh','api','--hostname','github.com',f'repos/{repo}/issues/{number}'))
+    require('pull_request' not in row and row['state']=='open' and row['number']==number,'Open issue required')
+    return row
+
+
+def resolve(args):
+    if args.manifest:
+        content=args.manifest.read_text()
+    else:
+        content=issue(args.from_issue)['body']
+    manifest=json.loads(content)
+    if args.from_issue:
+        for job in manifest['missions']:
+            require(job['issue']!=args.from_issue,'Select a distinct assignment')
+            job['brief']=issue(job['issue'])['body']
+    jobs=validate(manifest)
+    origin=run('git','remote','get-url','origin')
+    host='github.com'
+    require(origin in {f'https://{host}/{PRODUCT}',f'https://{host}/{PRODUCT}.git',
+            f'git@{host}:{PRODUCT}.git',f'ssh://git@{host}/{PRODUCT}.git'},'Unexpected product origin')
+    for base in {j['base'] for j in jobs}:
+        require(run('git','cat-file','-t',base)=='commit','Unavailable commit')
+    return jobs
+
+
+def source(parser):
+    group=parser.add_mutually_exclusive_group(required=True)
+    group.add_argument('--manifest',type=Path)
+    group.add_argument('--from-issue',type=int)

@@ -10,13 +10,17 @@ final class WikiHtml
         'en' => [
             'chooser'=>'Several subjects share this title. Choose the one you want to read about.',
             'group'=>'Disambiguation', 'exact'=>'Exact title',
-            'skip' => 'Skip to content', 'search' => 'Search', 'query' => 'Search knowledge', 'hint' => 'Keyword or title',
-            'preferences' => 'Preferences', 'interfaceLanguage' => 'Interface language', 'theme' => 'Theme',
-            'dark' => 'Dark', 'light' => 'Light', 'languageUnavailable' => 'No equivalent page is available.',
+            'skip' => 'Skip to content', 'search' => 'Search', 'query' => 'Search knowledge', 'hint' => 'Search a subject or keyword…',
+            'member' => 'Member area', 'interfaceLanguage' => 'Interface language',
+            'light' => 'Light theme', 'languageUnavailable' => 'No equivalent page is available.',
             'themeUnsaved' => 'The theme could only be applied to this page.',
-            'results' => 'Search results', 'empty' => 'No results found.', 'requests' => 'Requests',
+            'results' => 'Search results', 'empty' => 'No results found.', 'requests' => 'Knowledge requests',
+            'contributions'=>'Contributions', 'notifications'=>'Notifications',
+            'discover'=>'Explore the project', 'project'=>'How does Omniscenda work?',
+            'overview'=>'The same information can appear in an article and a technical record. See where it comes from and how it changes over time.',
+            'read'=>'Read the article', 'need'=>'Can’t find what you’re looking for?', 'ask'=>'Make a request',
             'next' => 'Next results', 'home' => 'Example articles', 'back' => 'Back to search',
-            'intro' => 'Find articles and technical records in the current edition.',
+            'intro' => 'Explore articles and trace the facts back to their sources.',
             'location' => 'Page location', 'subarticle' => 'Subarticle', 'articlePath' => 'Article path',
             'parentReturn' => 'Back to the parent article',
             'contents' => 'Contents', 'views' => 'Article views', 'wiki' => 'Wiki',
@@ -36,13 +40,17 @@ final class WikiHtml
             'chooser'=>'Plusieurs sujets portent ce titre. Choisissez celui que vous voulez lire.',
             'group'=>'Homonymie', 'exact'=>'Titre exact',
             'skip' => 'Aller au contenu', 'search' => 'Rechercher', 'query' => 'Rechercher dans les connaissances',
-            'hint' => 'Mot-clé ou titre',
-            'preferences' => 'Préférences', 'interfaceLanguage' => 'Langue de l’interface', 'theme' => 'Thème',
-            'dark' => 'Sombre', 'light' => 'Clair', 'languageUnavailable' => 'Aucune page équivalente disponible.',
+            'hint' => 'Rechercher un sujet, un mot-clé…',
+            'member' => 'Espace membre', 'interfaceLanguage' => 'Langue de l’interface',
+            'light' => 'Thème clair', 'languageUnavailable' => 'Aucune page équivalente disponible.',
             'themeUnsaved' => 'Le thème s’applique uniquement à cette page.',
-            'results' => 'Résultats de recherche', 'empty' => 'Aucun résultat.', 'requests' => 'Demandes',
+            'results' => 'Résultats de recherche', 'empty' => 'Aucun résultat.', 'requests' => 'Demandes de connaissances',
+            'contributions'=>'Contributions', 'notifications'=>'Notifications',
+            'discover'=>'Découvrir le projet', 'project'=>'Comment fonctionne Omniscenda ?',
+            'overview'=>'Une même information peut apparaître dans un article et dans une fiche technique. Retrouvez son origine et suivez son évolution au fil des versions.',
+            'read'=>'Lire l’article', 'need'=>'Vous ne trouvez pas ce que vous cherchez ?', 'ask'=>'Faire une demande',
             'next' => 'Résultats suivants', 'home' => 'Exemples d’articles', 'back' => 'Retour aux résultats',
-            'intro' => 'Trouvez des articles et des fiches techniques dans l’édition courante.',
+            'intro' => 'Explorez les articles et remontez aux sources.',
             'location' => 'Emplacement de la page', 'subarticle' => 'Sous-article', 'articlePath' => 'Chemin de l’article',
             'parentReturn' => 'Retour à l’article parent',
             'contents' => 'Sommaire', 'views' => 'Vues de l’article', 'wiki' => 'Wiki',
@@ -103,17 +111,22 @@ final class WikiHtml
         $html = '<!doctype html><html lang="' . $lang . '"><head><meta charset="utf-8">'
             . '<meta name="viewport" content="width=device-width, initial-scale=1">'
             . '<title>' . self::escape($title . ($title === $brand ? '' : ' · ' . $brand)) . '</title>'
+            . '<link rel="icon" type="image/svg+xml" href="/omniscenda.svg">'
             . '<link rel="stylesheet" href="/reader/wiki.css">'
             . '<script defer src="/reader/wiki.js"></script></head><body>'
             . '<a class="skip" href="#' . $mainId . '">' . $t['skip'] . '</a>'
             . '<header class="masthead"><div class="masthead-inner">'
-            . '<a class="brand" href="' . self::escape(PagePaths::withLanguage($wikiHome, $requested)) . '"><span class="mark" aria-hidden="true">O</span>'
-            . '<span>' . $brand . '</span></a>';
+            . '<a class="brand" href="' . self::escape(PagePaths::withLanguage($wikiHome, $requested)) . '">'
+            . '<img class="mark" src="/omniscenda.svg" alt="" width="34" height="34">'
+            . '<span>OmniScenda</span></a>';
         $search = self::searchForm($wikiHome, $query, $t, $requested);
         $html .= ($isHome ? '' : $search) . '<div class="masthead-actions">'
-            . self::link($t['requests'], '/requests/?lang=' . $lang, ' class="request-link"')
+            . self::memberMenu($lang, $t)
             . self::preferences($lang, $query, $t, $alternate)
-            . '</div></div></header><main id="' . $mainId . '" tabindex="-1" class="frame'
+            . '</div></div>'
+            . '<span class="theme-note" role="status" data-wiki-theme-status="'
+            . self::escape($t['themeUnsaved']) . '"></span>'
+            . '</header><main id="' . $mainId . '" tabindex="-1" class="frame'
             . ($isHome ? ' atlas' : '') . '">';
 
         if ($error !== '') {
@@ -141,12 +154,9 @@ final class WikiHtml
                 $html .= '<p>' . self::link($t['next'], $next, ' rel="next"') . '</p>';
             }
         } else {
-            $html .= '<div class="atlas-search"><h1>' . $brand . '</h1>'
-                . '<p>' . $t['intro'] . '</p>' . $search . '</div>';
-            $highlights = self::destinations(self::homeExamples($options['home'] ?? [], $urls, $lang), $urls, $t);
-            if ($highlights !== '') {
-                $html .= '<section class="atlas-examples"><h2>' . $t['home'] . '</h2>' . $highlights . '</section>';
-            }
+            $html .= '<div class="atlas-search"><h1>OmniScenda</h1>'
+                . '<p>' . $t['intro'] . '</p>' . $search . '</div>'
+                . self::home($options['home'] ?? [], $urls, $lang, $requested, $t);
         }
 
         return $html . '</main></body></html>';
@@ -156,19 +166,18 @@ final class WikiHtml
     {
         return '<form class="search" role="search" method="get" action="' . $wikiHome . '">'
             . (strlen($requested) > 2 ? '<input type="hidden" name="lang" value="' . self::escape($requested) . '">' : '')
-            . '<input type="search" name="q" maxlength="512" aria-label="' . self::escape($t['query'])
+            . self::icon('search') . '<input type="search" name="q" maxlength="512" aria-label="' . self::escape($t['query'])
             . '" placeholder="' . $t['hint'] . '" value="' . self::escape($query) . '">'
-            . '<button type="submit">' . $t['search'] . '</button></form>';
+            . '<button type="submit"><span>' . $t['search'] . '</span>' . self::icon('search') . '</button></form>';
     }
 
     private static function preferences(string $lang, string $query, array $t, ?string $alternate): string
     {
         $names = ['en' => 'English', 'fr' => 'Français'];
         $other = $lang === 'fr' ? 'en' : 'fr';
-        $html = '<details class="preferences" data-wiki-preferences><summary>'
-            . '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">'
-            . '<path d="M3 7h3m5 0h10M3 17h10m5 0h3"/><circle cx="8.5" cy="7" r="2.5"/><circle cx="15.5" cy="17" r="2.5"/></svg>'
-            . '<span>' . $t['preferences'] . '</span>'
+        $html = '<details class="preferences" name="wiki-menu" data-wiki-preferences>'
+            . '<summary aria-label="' . $t['interfaceLanguage'] . ' · ' . $names[$lang] . '">'
+            . self::icon('globe') . strtoupper($lang) . self::icon('down')
             . '</summary><div class="preferences-panel"><div class="preference-group"><p>' . $t['interfaceLanguage']
             . '</p><div class="preference-options"><span aria-current="true"' . self::language($lang) . '>'
             . $names[$lang] . '</span>';
@@ -180,21 +189,77 @@ final class WikiHtml
         if ($alternate === null) {
             $html .= '<p class="preference-note">' . $t['languageUnavailable'] . '</p>';
         }
-        return $html . '</div><fieldset class="preference-group"><legend>' . $t['theme'] . '</legend>'
-            . '<div class="preference-options"><label><input type="radio" name="wiki-theme" value="dark"'
-            . ' data-wiki-theme checked> ' . $t['dark'] . '</label>'
-            . '<label><input type="radio" name="wiki-theme" value="light" data-wiki-theme> ' . $t['light']
-            . '</label></div></fieldset><p class="preference-note" role="status" data-wiki-theme-status="'
-            . self::escape($t['themeUnsaved']) . '"></p></div></details>';
+        return $html . '</div></div></details>'
+            . '<label class="theme-switch" title="' . $t['light'] . '">'
+            . '<input type="checkbox" role="switch" aria-label="' . $t['light'] . '" data-wiki-theme>'
+            . self::icon('sun') . self::icon('moon') . '</label>';
     }
 
-    private static function homeExamples(array $rows, array $urls, string $lang): array
+    private static function memberMenu(string $lang, array $t): string
+    {
+        $suffix = '/?lang=' . $lang;
+        return '<details class="member" name="wiki-menu"><summary title="' . $t['member']
+            . '" aria-label="' . $t['member'] . '">' . self::icon('person') . '</summary>'
+            . '<div class="preferences-panel"><strong>' . $t['member'] . '</strong>'
+            . self::link($t['requests'], '/requests' . $suffix)
+            . self::link($t['contributions'], '/contribute' . $suffix)
+            . self::link($t['notifications'], '/inbox' . $suffix)
+            . '</div></details>';
+    }
+
+    private static function icon(string $name): string
+    {
+        $path = match ($name) {
+            'person' => 'M16 8a4 4 0 1 1-8 0 4 4 0 1 1 8 0M4 21a8 7 0 0 1 16 0',
+            'globe' => 'M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0M2 12h20M12 2C6 7 6 17 12 22C18 17 18 7 12 2',
+            'down' => 'M6 9l6 6 6-6',
+            'sun' => 'M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0M12 1v2m0 18v2M1 12h2m18 0h2M4 4l1.5 1.5m13 13L20 20M4 20l1.5-1.5m13-13L20 4',
+            'moon' => 'M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z',
+            'search' => 'M18 10.5a7.5 7.5 0 1 1-15 0 7.5 7.5 0 1 1 15 0M16 16l5 5',
+            'arrow' => 'M3 12h17m-6-6 6 6-6 6',
+            'book' => 'M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14',
+            'data' => 'M3 4h18v16H3zM3 10h18M3 15h18M10 10v10',
+            'clock' => 'M3 6v5h5M3 11a9 9 0 1 1 2.5 7M12 7v5l3 2',
+        };
+        return '<svg class="icon icon-' . $name . '" aria-hidden="true" viewBox="0 0 24 24" width="20" height="20">'
+            . '<path d="' . $path . '"/></svg>';
+    }
+
+    private static function home(array $rows, array $urls, string $lang, string $requested, array $t): string
+    {
+        $examples = self::homeExamples($rows, $urls, $lang, $requested);
+        $html = '';
+        if (isset($examples['omniscenda'])) {
+            // Derive the links from the canonical, readable project page in this edition.
+            $article = $urls['omniscenda'];
+            $technical = PagePaths::withLanguage(explode('?', $article, 2)[0] . '/technical', $requested);
+            $history = PagePaths::withLanguage("/$lang/history/omniscenda", $requested);
+            $html .= '<section class="project"><img src="/reader/layers.svg" alt="" width="330" height="210">'
+                . '<div><strong>' . $t['discover'] . '</strong><h2>' . $t['project'] . '</h2>'
+                . '<p>' . $t['overview'] . '</p><div class="project-links">';
+            foreach ([[$article, 'book', 'read'], [$technical, 'data', 'technical'], [$history, 'clock', 'history']] as [$url, $icon, $label]) {
+                $html .= '<a href="' . self::escape($url) . '">' . self::icon($icon) . $t[$label] . '</a>';
+            }
+            $html .= '</div></div></section>';
+            unset($examples['omniscenda']);
+        }
+        $highlights = self::destinations(array_values($examples), $urls, $t);
+        if ($highlights !== '') {
+            $html .= '<section class="atlas-examples"><h2>' . $t['home'] . '</h2>' . $highlights . '</section>';
+        }
+        return $html . '<div class="request-prompt"><strong>' . $t['need'] . '</strong>'
+            . '<a href="/requests/?lang=' . $lang . '">' . $t['ask'] . self::icon('arrow') . '</a></div>';
+    }
+
+    private static function homeExamples(array $rows, array $urls, string $lang, string $requested): array
     {
         $examples = [];
         foreach ($rows as $item) {
             $id = (string) $item['id'];
             $path = self::path($urls[$id] ?? null);
-            if ($path === null || !preg_match("~\A/$lang/wiki/[^/?#]+\z~D", $path) || str_starts_with($id, 'group-')) {
+            $slugPath = explode('?', $path ?? '', 2)[0];
+            if (!preg_match("~\A/$lang/wiki/[^/?#]+\z~D", $slugPath)
+                || $path !== PagePaths::withLanguage($slugPath, $requested) || str_starts_with($id, 'group-')) {
                 continue;
             }
             $examples[$id] ??= $item;
@@ -202,7 +267,7 @@ final class WikiHtml
                 break;
             }
         }
-        return array_values($examples);
+        return $examples;
     }
 
     private static function page(

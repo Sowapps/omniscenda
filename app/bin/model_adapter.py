@@ -1,13 +1,604 @@
-"""The live provider is an optional deployment integration."""
+"""One isolated Codex app-server turn for the private acquisition worker."""
+
+from contextlib import contextmanager
+from decimal import Decimal, InvalidOperation
+import json
+import math
+import os
+from pathlib import Path
+import re
+import selectors
+import shutil
+import signal
+import stat
+import subprocess
+import time
 
 
-def check():
-    return {"available": False, "blockers": ["Install an approved provider adapter."]}
+_MAX_BYTES = 1024 * 1024
+_MAX_SCHEMA_BYTES = 64 * 1024
+_MAX_FRAME = 8 * _MAX_BYTES
+_MAX_WIRE = 32 * _MAX_BYTES
+_MAX_DEPTH = 24
+_VERSION = "0.179.0"
+_CWD = "/scratch/work"
+_CLIENT_HOME = "/scratch/home/.codex"
+_BWRAP = Path("/usr/bin/bwrap")
+_PRLIMIT = Path("/usr/bin/prlimit")
+_HOST_ENV = {"LANG": "C.UTF-8", "PATH": "/usr/bin:/bin"}
+
+
+class _Unavailable(RuntimeError):
+    """A fixed readiness reason safe for callers and reports."""
+
+
+def _client_binary():
+    candidate = shutil.which("codex")
+    if not candidate:
+        raise _Unavailable("codex_unavailable")
+    binary = Path(candidate).resolve()
+    if binary.name == "codex.js":
+        # Mount the npm package's native binary without mounting Node, its
+        # package tree or the home directory in which it was installed.
+        packages = binary.parents[1] / "node_modules" / "@openai"
+        candidates = sorted(packages.glob(
+            "codex-linux-*/vendor/*-unknown-linux-musl/bin/codex"
+        ))
+        if len(candidates) != 1:
+            raise _Unavailable("native_codex_unavailable")
+        binary = candidates[0].resolve()
+    if not binary.is_file() or not os.access(binary, os.X_OK):
+        raise _Unavailable("native_codex_unavailable")
+    return binary
+
+
+@contextmanager
+def _service_auth():
+    """Only Codex reads its explicitly selected, owner-only credential."""
+    path = os.environ.get("OS_MODEL_AUTH_FILE")
+    if not path:
+        yield None
+        return
+    target = Path(path)
+    if not target.is_absolute() or target.resolve() != target or target.name != "auth.json":
+        raise _Unavailable("chatgpt_auth_file_invalid")
+    with target.open("rb") as source:
+        info = os.fstat(source.fileno())
+        if not stat.S_ISREG(info.st_mode) or info.st_uid != os.geteuid() or info.st_mode & 0o077:
+            raise _Unavailable("chatgpt_auth_file_invalid")
+        yield source.fileno()
+
+
+def _sandbox(binary, auth_fd, online):
+    command = [
+        str(_PRLIMIT), "--core=0", f"--fsize={_MAX_WIRE}", "--",
+        str(_BWRAP), "--unshare-all", "--unshare-user", "--disable-userns",
+        "--cap-drop", "ALL", "--die-with-parent", "--clearenv",
+        "--hostname", "os-model-adapter", "--proc", "/proc", "--dev", "/dev",
+        "--size", str(32 * _MAX_BYTES), "--tmpfs", "/scratch",
+        "--dir", "/scratch/home", "--dir", _CLIENT_HOME, "--dir", "/scratch/tmp", "--dir", _CWD,
+        "--setenv", "HOME", "/scratch/home",
+        "--setenv", "TMPDIR", "/scratch/tmp", "--setenv", "PATH", "/empty",
+        "--setenv", "LANG", "C.UTF-8", "--ro-bind", str(binary), "/codex", "--chdir", _CWD,
+    ]
+    if auth_fd is not None:
+        command.extend(("--ro-bind", f"/proc/self/fd/{auth_fd}", f"{_CLIENT_HOME}/auth.json"))
+    if online:
+        # The service owns egress policy. The model has no network tool and
+        # never receives any host sockets. Only the trusted client uses DNS/TLS.
+        command.extend(("--share-net", "--ro-bind", "/etc/resolv.conf", "/etc/resolv.conf",
+                        "--ro-bind", "/etc/ssl/certs", "/etc/ssl/certs"))
+    return command + [
+        "--", "/codex", "app-server", "--listen", "stdio://", "--strict-config",
+        "--disable", "multi_agent", "--disable", "multi_agent_v2",
+        "--disable", "apps", "--disable", "plugins",
+        "--disable", "browser_use", "--disable", "in_app_browser",
+        "--config", 'forced_login_method="chatgpt"',
+        "--config", 'cli_auth_credentials_store="file"',
+        "--config", 'web_search="disabled"',
+    ]
+
+
+@contextmanager
+def _server(binary, auth_fd, *, online=False, timeout):
+    if timeout <= 0:
+        raise _Unavailable("codex_timeout")
+    if not all(os.access(path, os.X_OK) for path in (_BWRAP, _PRLIMIT)):
+        raise _Unavailable("sandbox_unavailable")
+    deadline = time.monotonic() + timeout
+    with subprocess.Popen(
+        _sandbox(binary, auth_fd, online), cwd="/", env=_HOST_ENV,
+        start_new_session=True, pass_fds=() if auth_fd is None else (auth_fd,),
+        stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL,
+    ) as process:
+        clean_exit = False
+        try:
+            yield _Stdio(process, deadline)
+        finally:
+            process.stdin.close()
+            process.stdin = None
+            try:
+                # A final notification can fill the pipe while Codex is shutting down.
+                process.communicate(timeout=8)
+                clean_exit = process.returncode == 0
+            except subprocess.TimeoutExpired:
+                # The PID namespace reaps descendants even if they started
+                # their own process groups.
+                try:
+                    os.killpg(process.pid, signal.SIGKILL)
+                except ProcessLookupError:
+                    pass
+                process.wait()
+        if not clean_exit:
+            phase = "online" if online else "offline"
+            raise _Unavailable(f"codex_{phase}_exit_{process.returncode}")
+
+
+class _Stdio:
+    def __init__(self, process, deadline):
+        self.input_fd = process.stdin.fileno()
+        self.output_fd = process.stdout.fileno()
+        os.set_blocking(self.input_fd, False)
+        self.deadline = deadline
+        self.buffer = bytearray()
+        self.received = 0
+        self.request_id = 0
+
+    def _remaining(self):
+        remaining = self.deadline - time.monotonic()
+        if remaining <= 0:
+            raise _Unavailable("codex_timeout")
+        return remaining
+
+    def _drain(self):
+        chunk = os.read(self.output_fd, 65536)
+        if not chunk:
+            raise _Unavailable("codex_closed_stdio")
+        self.received += len(chunk)
+        self.buffer.extend(chunk)
+        if self.received > _MAX_WIRE or len(self.buffer) > _MAX_FRAME:
+            raise _Unavailable("codex_protocol_size_limit")
+
+    def _ready(self, writing=False):
+        with selectors.DefaultSelector() as selector:
+            selector.register(self.output_fd, selectors.EVENT_READ)
+            if writing:
+                selector.register(self.input_fd, selectors.EVENT_WRITE)
+            return {key.fd for key, _ in selector.select(self._remaining())}
+
+    def send(self, message):
+        pending = memoryview(json.dumps(message, ensure_ascii=False).encode("utf-8") + b"\n")
+        while pending:
+            ready = self._ready(writing=True)
+            if self.output_fd in ready:
+                self._drain()
+            if self.input_fd in ready:
+                pending = pending[os.write(self.input_fd, pending):]
+
+    def read(self):
+        while True:
+            self._remaining()
+            end = self.buffer.find(b"\n")
+            if end >= 0:
+                line = self.buffer[:end]
+                del self.buffer[:end + 1]
+                break
+            if self.output_fd in self._ready():
+                self._drain()
+        try:
+            message = json.loads(line.decode("utf-8"), object_pairs_hook=_pairs,
+                                 parse_constant=_reject_constant)
+        except (ValueError, RecursionError):
+            raise _Unavailable("codex_protocol_invalid") from None
+        if type(message) is not dict:
+            raise _Unavailable("codex_protocol_invalid")
+        if "id" in message and "method" in message:
+            raise _Unavailable("codex_requested_client_action")
+        if "id" not in message and type(message.get("method")) is not str:
+            raise _Unavailable("codex_protocol_invalid")
+        return message
+
+    def request(self, method, params, on_notification=None):
+        self.request_id += 1
+        self.send({"id": self.request_id, "method": method, "params": params})
+        while True:
+            message = self.read()
+            if "id" in message:
+                if type(message["id"]) is not int or message["id"] != self.request_id:
+                    raise _Unavailable("codex_protocol_invalid")
+                result = message.get("result")
+                if "error" in message or type(result) is not dict:
+                    raise _Unavailable("codex_request_rejected")
+                return result
+            if on_notification is not None:
+                on_notification(message)
+
+
+def _initialize(server):
+    result = server.request("initialize", {
+        "clientInfo": {"name": "os_model_adapter", "version": "1.0"},
+        "capabilities": {"experimentalApi": True, "explicitGatewayOauth": True},
+    })
+    agent = result.get("userAgent", "")
+    if type(agent) is not str:
+        raise _Unavailable("codex_protocol_version_unverified")
+    match = re.match(r"os_model_adapter/([0-9]+\.[0-9]+\.[0-9]+)(?: |$)", agent)
+    if not match or match[1] != _VERSION:
+        raise _Unavailable("codex_protocol_version_unverified")
+    if result.get("codexHome") != _CLIENT_HOME or result.get("platformOs") != "linux":
+        raise _Unavailable("codex_isolated_home_unverified")
+    server.send({"method": "initialized"})
+    return match[1]
+
+
+def _chatgpt_account(server):
+    result = server.request("account/read", {"refreshToken": False})
+    account = result.get("account")
+    return (
+        result.get("requiresOpenaiAuth") is True
+        and type(account) is dict and account.get("type") == "chatgpt"
+    )
+
+
+def _start_thread(server, model):
+    response = server.request("thread/start", {
+        "model": model, "modelProvider": "openai", "allowProviderModelFallback": False,
+        "cwd": _CWD, "approvalPolicy": "never", "sandbox": "read-only",
+        "ephemeral": True, "isolatedDynamicTools": True, "dynamicTools": [],
+        "baseInstructions": "Answer the task with a JSON object conforming to its response schema.",
+        "developerInstructions": "Use only the supplied input. Do not request tools or delegate work.",
+        "environments": [], "serviceTier": "default",
+    })
+    thread = response.get("thread")
+    sandbox = response.get("sandbox")
+    if (
+        response.get("isolatedDynamicTools") is not True or type(thread) is not dict
+        or thread.get("ephemeral") is not True or thread.get("turns") != []
+        or not thread.get("id") or type(thread["id"]) is not str
+        or thread.get("gitInfo") is not None or thread.get("path") is not None
+        or thread.get("parentThreadId") is not None or thread.get("forkedFromId") is not None
+        or thread.get("environments") != [] or response.get("instructionSources") != []
+        or response.get("runtimeWorkspaceRoots") not in ([], [_CWD])
+        or response.get("cwd") != _CWD or thread.get("cwd") != _CWD
+        or response.get("modelProvider") != "openai" or response.get("model") != model
+        or thread.get("modelProvider") != "openai" or thread.get("model") != model
+        or response.get("approvalPolicy") != "never" or type(sandbox) is not dict
+        or sandbox.get("type") != "readOnly" or sandbox.get("networkAccess") is not False
+        or response.get("serviceTier") != "default"
+    ):
+        raise _Unavailable("codex_isolated_thread_unverified")
+    return thread["id"]
+
+
+class _Turn:
+    def __init__(self, thread_id):
+        self.thread_id = thread_id
+        self.turn_id = None
+        self.observed_id = None
+        self.final = None
+        self.unphased_answer = None
+        self.completed = False
+        self.usage = {}
+
+    def _item(self, item, completed):
+        if type(item) is not dict or item.get("type") not in ("userMessage", "reasoning", "agentMessage"):
+            raise _Unavailable("codex_unexpected_turn_item")
+        if item["type"] != "agentMessage" or not completed:
+            return
+        phase, answer = item.get("phase"), item.get("text")
+        if type(answer) is not str or item.get("questions"):
+            raise _Unavailable("codex_response_invalid")
+        if phase == "final_answer" and self.final is None:
+            self.final = answer
+        elif phase is None and self.unphased_answer is None:
+            self.unphased_answer = answer
+        elif phase not in ("commentary", "partial_answer"):
+            raise _Unavailable("codex_ambiguous_answer")
+
+    def _observe_id(self, turn_id):
+        if (
+            type(turn_id) is not str or not turn_id
+            or self.observed_id not in (None, turn_id) or self.turn_id not in (None, turn_id)
+        ):
+            raise _Unavailable("codex_turn_mismatch")
+        self.observed_id = turn_id
+
+    def notification(self, message):
+        if "id" in message:
+            raise _Unavailable("codex_protocol_invalid")
+        method = message.get("method")
+        if method == "thread/tokenUsage/updated":
+            params = message.get("params", {})
+            if params.get("threadId") == self.thread_id:
+                self._observe_id(params.get("turnId"))
+                totals = params.get("tokenUsage", {}).get("total", {})
+                for key, name in (("inputTokens","input_tokens"), ("outputTokens","output_tokens"),
+                                  ("cachedInputTokens","cached_input_tokens"), ("totalTokens","total_tokens")):
+                    value = totals.get(key)
+                    if type(value) is int and value >= 0:
+                        self.usage[name] = value
+            return
+        if method in ("model/rerouted", "error", "item/mcpToolCall/progress"):
+            raise _Unavailable("codex_turn_rejected")
+        if method not in ("item/started", "item/completed", "turn/started", "turn/completed"):
+            return
+        params = message.get("params")
+        if type(params) is not dict or params.get("threadId") != self.thread_id or self.completed:
+            raise _Unavailable("codex_turn_mismatch")
+        if method.startswith("item/"):
+            self._observe_id(params.get("turnId"))
+            self._item(params.get("item"), method == "item/completed")
+            return
+        turn = params.get("turn")
+        if type(turn) is not dict or type(turn.get("items")) is not list:
+            raise _Unavailable("codex_protocol_invalid")
+        self._observe_id(turn.get("id"))
+        if method == "turn/completed":
+            if turn.get("status") != "completed" or turn.get("error") is not None:
+                raise _Unavailable("codex_turn_rejected")
+            # Some server releases also include the same completed items in
+            # the terminal snapshot. Validate the types without counting twice.
+            for item in turn["items"]:
+                self._item(item, False)
+            self.completed = True
+
+    def run(self, server, prompt, schema, effort):
+        result = server.request("turn/start", {
+            "threadId": self.thread_id, "input": [{"type": "text", "text": prompt, "text_elements": []}],
+            "outputSchema": schema, "effort": effort, "environments": [], "serviceTierForTurn": "default",
+        }, self.notification)
+        turn = result.get("turn")
+        if type(turn) is not dict:
+            raise _Unavailable("codex_protocol_invalid")
+        self.turn_id = turn.get("id")
+        self._observe_id(self.turn_id)
+        if turn.get("status") not in ("inProgress", "completed") or turn.get("error") is not None:
+            raise _Unavailable("codex_turn_rejected")
+        while not self.completed:
+            self.notification(server.read())
+        answer = self.final if self.final is not None else self.unphased_answer
+        if answer is None:
+            raise _Unavailable("codex_response_missing")
+        return answer
+
+
+def check() -> dict:
+    """Verify the actual isolated process and its account without starting a turn."""
+    status = {
+        "available": False, "version": None, "isolated_dynamic_tools": False,
+        "chatgpt_account": False, "provider_access_verified": False, "blockers": [],
+    }
+    try:
+        if not os.environ.get("OS_MODEL_AUTH_FILE"):
+            raise _Unavailable("chatgpt_service_auth_unconfigured")
+        binary = _client_binary()
+        with _service_auth() as fd, _server(binary, fd, online=fd is not None, timeout=15) as server:
+            status["version"] = _initialize(server)
+            thread_id = _start_thread(server, _model("provider-default"))
+            server.request("thread/unsubscribe", {"threadId": thread_id})
+            status["isolated_dynamic_tools"] = True
+            if fd is None:
+                raise _Unavailable("chatgpt_service_auth_unconfigured")
+            status["chatgpt_account"] = _chatgpt_account(server)
+            if not status["chatgpt_account"]:
+                raise _Unavailable("chatgpt_account_unverified")
+            _capacity(server)
+        status["available"] = True
+    except _Unavailable as error:
+        status["blockers"].append(str(error))
+    except (OSError, RuntimeError, subprocess.SubprocessError, OverflowError, ValueError, KeyError, TypeError):
+        status["blockers"].append("isolated_probe_failed")
+    return status
+
+
+def _capacity(server):
+    limits = server.request("account/rateLimits/read", {})["rateLimits"]
+    windows = {}
+    try:
+        ceiling = int(os.environ.get("OS_MODEL_STOP_PERCENT", "100"))
+    except ValueError:
+        raise _Unavailable("invalid_quota_reserve") from None
+    if not 1 <= ceiling <= 100:
+        raise _Unavailable("invalid_quota_reserve")
+    for label in ("primary", "secondary"):
+        window = limits.get(label)
+        if not window:
+            continue
+        minutes = window.get("windowDurationMins")
+        used = window.get("usedPercent")
+        reset = window.get("resetsAt")
+        if not (type(minutes) is int and minutes > 0 and type(used) is int and 0 <= used <= 100
+                and type(reset) is int and reset > time.time()):
+            raise _Unavailable("invalid_quota_measurement")
+        if used >= 100:
+            raise _Unavailable("quota_exhausted")
+        if used >= ceiling:
+            raise _Unavailable("quota_reserve")
+        windows[str(minutes)] = {"used":used, "renews":reset}
+    if not windows:
+        raise _Unavailable("quota_unknown")
+    return windows
 
 
 def capacity():
-    raise RuntimeError("No live provider adapter installed.")
+    with _service_auth() as fd, _server(_client_binary(), fd, online=True, timeout=12) as server:
+        _initialize(server)
+        if fd is None or not _chatgpt_account(server):
+            raise _Unavailable("chatgpt_account_unverified")
+        return _capacity(server)
 
 
-def invoke(*args, **kwargs):
-    raise RuntimeError("No live provider adapter installed.")
+def _json_scalar(value):
+    return value is None or type(value) in (bool, str, int) or (
+        type(value) is float and math.isfinite(value)
+    )
+
+
+def _same_scalar(left, right):
+    if type(left) in (int, Decimal) and type(right) in (int, Decimal):
+        return left == right
+    return type(left) is type(right) and left == right
+
+
+_SCALAR_TYPES = {
+    "string": (str,), "boolean": (bool,), "integer": (int,),
+    "number": (int, Decimal), "null": (type(None),),
+}
+
+
+def _prepare_schema(schema, depth=0):
+    """Check the supported strict JSON Schema subset before any dispatch."""
+    if depth > _MAX_DEPTH or type(schema) is not dict:
+        raise ValueError
+    if "description" in schema and type(schema["description"]) is not str:
+        raise ValueError
+    if "anyOf" in schema:
+        branches = schema["anyOf"]
+        if depth == 0 or set(schema) - {"anyOf", "description"} or type(branches) is not list or not branches:
+            raise ValueError
+        for branch in branches:
+            _prepare_schema(branch, depth + 1)
+        return
+    kind = schema.get("type")
+    allowed = {"type", "description"}
+    if depth == 0 and kind != "object":
+        raise ValueError
+    if kind == "object":
+        allowed.update(("properties", "required", "additionalProperties"))
+        properties = schema.get("properties")
+        required = schema.get("required")
+        if (
+            type(properties) is not dict or any(type(key) is not str for key in properties)
+            or type(required) is not list or any(type(key) is not str for key in required)
+            or len(required) != len(properties) or set(required) != properties.keys()
+            or schema.get("additionalProperties") is not False
+        ):
+            raise ValueError
+        for child in properties.values():
+            _prepare_schema(child, depth + 1)
+    elif kind == "array":
+        allowed.add("items")
+        _prepare_schema(schema.get("items"), depth + 1)
+    elif type(kind) is str and kind in _SCALAR_TYPES:
+        allowed.update(("enum", "const"))
+        if "enum" in schema:
+            choices = schema["enum"]
+            if type(choices) is not list or not choices or not all(_json_scalar(x) for x in choices):
+                raise ValueError
+        if "const" in schema and not _json_scalar(schema["const"]):
+            raise ValueError
+    else:
+        raise ValueError
+    if schema.keys() - allowed:
+        raise ValueError
+
+
+def _matches(value, schema):
+    if "anyOf" in schema:
+        return any(_matches(value, branch) for branch in schema["anyOf"])
+    kind = schema["type"]
+    if kind == "object":
+        properties = schema["properties"]
+        return type(value) is dict and value.keys() == properties.keys() and all(
+            _matches(value[key], child) for key, child in properties.items()
+        )
+    if kind == "array":
+        return type(value) is list and all(_matches(item, schema["items"]) for item in value)
+    type_matches = type(value) in _SCALAR_TYPES[kind]
+    if kind == "integer" and type(value) is Decimal:
+        type_matches = value == value.to_integral_value()
+    return (
+        type_matches
+        and ("enum" not in schema or any(_same_scalar(value, x) for x in schema["enum"]))
+        and ("const" not in schema or _same_scalar(value, schema["const"]))
+    )
+
+
+def _pairs(pairs):
+    result = {}
+    for key, value in pairs:
+        if key in result:
+            raise ValueError
+        result[key] = value
+    return result
+
+
+def _finite_float(number):
+    value = float(number)
+    if not math.isfinite(value):
+        raise ValueError
+    return value
+
+
+def _reject_constant(_):
+    raise ValueError
+
+
+def _request(prompt, schema, model, effort, timeout):
+    if (
+        type(prompt) is not str or len(prompt) > _MAX_BYTES
+        or type(model) is not str or not re.fullmatch(r"[a-zA-Z0-9][a-zA-Z0-9._-]{0,127}", model)
+        or type(effort) is not str or not re.fullmatch(r"[a-z][a-z0-9_-]{0,31}", effort)
+        or type(timeout) is not int or timeout < 1
+    ):
+        raise RuntimeError("Invalid model adapter request.")
+    try:
+        _prepare_schema(schema)
+        schema_bytes = json.dumps(schema, ensure_ascii=False, allow_nan=False).encode("utf-8")
+        prompt_bytes = prompt.encode("utf-8")
+    except (ValueError, TypeError, RecursionError, OverflowError):
+        raise RuntimeError("Unsupported model adapter prompt or response schema.") from None
+    if len(prompt_bytes) > _MAX_BYTES or len(schema_bytes) > _MAX_SCHEMA_BYTES:
+        raise RuntimeError("The model adapter request exceeds the size limit.")
+    return schema_bytes
+
+
+def _model(name):
+    value = os.environ.get("OS_MODEL_NAME", "") if name == "provider-default" else name
+    if not isinstance(value, str) or not re.fullmatch(r"[a-zA-Z0-9][a-zA-Z0-9._-]{0,127}", value) or value == "provider-default":
+        raise _Unavailable("model_unconfigured")
+    return value
+
+
+def invoke(prompt: str, schema: dict, model: str, effort: str, timeout: int, *, usage=None) -> dict:
+    """Run one structured turn or raise a redacted RuntimeError."""
+    model = _model(model)
+    schema_bytes = _request(prompt, schema, model, effort, timeout)
+    try:
+        binary = _client_binary()
+        with _service_auth() as fd:
+            if fd is None:
+                raise _Unavailable("chatgpt_service_auth_unconfigured")
+            with _server(binary, fd, online=True, timeout=timeout) as server:
+                _initialize(server)
+                if not _chatgpt_account(server):
+                    raise _Unavailable("chatgpt_account_unverified")
+                _capacity(server)
+                thread_id = _start_thread(server, model)
+                turn = _Turn(thread_id)
+                answer = turn.run(server, prompt, json.loads(schema_bytes), effort)
+                if usage is not None:
+                    usage.update(turn.usage, requests=1)
+                server.request("thread/unsubscribe", {"threadId": thread_id})
+    except _Unavailable as error:
+        raise RuntimeError(f"Provider unavailable ({error}).") from None
+    except (OSError, RuntimeError, subprocess.SubprocessError, OverflowError, ValueError, KeyError, TypeError):
+        raise RuntimeError("The isolated Codex process failed.") from None
+    try:
+        if len(answer.encode("utf-8")) > _MAX_BYTES:
+            raise ValueError
+        exact = json.loads(answer, object_pairs_hook=_pairs,
+                           parse_constant=_reject_constant, parse_float=Decimal)
+        if not _matches(exact, json.loads(schema_bytes, parse_float=Decimal)):
+            raise ValueError
+        value = json.loads(answer, parse_float=_finite_float)
+        json.dumps(value, ensure_ascii=False).encode("utf-8")
+        return value
+    except (ValueError, InvalidOperation, RecursionError):
+        raise RuntimeError("The Codex response failed schema validation.") from None
+
+
+if __name__ == "__main__":
+    result = check()
+    print(json.dumps(result))
+    raise SystemExit(0 if result["available"] else 2)

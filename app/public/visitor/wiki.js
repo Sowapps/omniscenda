@@ -21,11 +21,22 @@ const isArticle = url => url.origin === location.origin && url.pathname.startsWi
 const sameArticle = (a, b) => a.pathname.replace(/\/technical$/, '') === b.pathname.replace(/\/technical$/, '');
 
 const preferences = document.querySelector('[data-wiki-preferences]');
-preferences?.addEventListener('keydown', event => {
-  if (event.key === 'Escape' && preferences.open) {
-    event.preventDefault();
-    preferences.open = false;
-    preferences.querySelector('summary').focus();
+const menus = document.querySelectorAll('.masthead-actions details');
+for (const menu of menus) {
+  menu.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && menu.open) {
+      event.preventDefault();
+      menu.open = false;
+      menu.querySelector('summary').focus();
+    }
+  });
+  menu.addEventListener('focusout', event => {
+    if (event.relatedTarget && !menu.contains(event.relatedTarget)) menu.open = false;
+  });
+}
+document.addEventListener('click', event => {
+  for (const menu of menus) {
+    if (!menu.contains(event.target)) menu.open = false;
   }
 });
 
@@ -312,27 +323,23 @@ if (!document.querySelector('.reading > .technical')) {
   }
 }
 
-const themes = [...document.querySelectorAll('[data-wiki-theme]')];
-if (themes.length) {
+const lightTheme = document.querySelector('[data-wiki-theme]');
+if (lightTheme) {
   const preference = 'os-wiki-light';
-  const status = preferences.querySelector('[data-wiki-theme-status]');
+  const status = document.querySelector('[data-wiki-theme-status]');
   try {
-    const saved = localStorage.getItem(preference);
-    const theme = themes.find(input => input.value === (saved === 'true' ? 'light' : 'dark'));
-    if (theme) theme.checked = true;
+    lightTheme.checked = localStorage.getItem(preference) === 'true';
   } catch {
-    // The native controls still apply the theme to the current page.
+    // The checkbox also works without persistent storage or scripting.
   }
-  for (const theme of themes) {
-    theme.addEventListener('change', () => {
-      try {
-        localStorage.setItem(preference, String(theme.value === 'light'));
-        status.textContent = '';
-      } catch {
-        status.textContent = status.dataset.wikiThemeStatus;
-      }
-    });
-  }
+  lightTheme.addEventListener('change', () => {
+    try {
+      localStorage.setItem(preference, String(lightTheme.checked));
+      status.textContent = '';
+    } catch {
+      status.textContent = status.dataset.wikiThemeStatus;
+    }
+  });
 }
 
 const outline = document.querySelector('[data-wiki-outline]');

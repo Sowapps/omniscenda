@@ -11,10 +11,11 @@ import uuid
 from pathlib import Path
 from zipfile import BadZipFile, ZipFile
 
+ROOT = Path(__file__).resolve().parents[3] / "app"
+sys.path.insert(0, str(ROOT / "bin"))
 import recovery
 
 
-ROOT = Path(__file__).resolve().parents[1]
 STORE_WORK = r"""
 require $argv[1] . '/vendor/autoload.php';
 
@@ -277,8 +278,9 @@ def rehearse(work):
 
 
 def main():
-    local = ROOT / "local"
+    local = ROOT.parent / "local"
     try:
+        local.mkdir(exist_ok=True)
         require(local.is_dir() and not local.is_symlink(),
                 "Create a real local/ directory in the disposable platform tree.")
         os.umask(0o077)
