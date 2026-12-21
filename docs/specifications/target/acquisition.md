@@ -12,11 +12,17 @@ For the [editorial autonomy requirement](decisions.md), retain the links between
 
 Extend authorized discovery beyond the bounded multi-page inspection in the development console. Link results and imports to programmes without exposing private request contents. Check recovery for incomplete or ambiguous claims through every available interface.
 
+Under the [monitoring decision](../../decisions/README.md), record per-mission input, cached input, output and total tokens, context occupancy, compactions and resets where the provider explicitly exposes them. Distinguish a fresh task from a reset, and partial counts from complete measurements. Attribute measured work to articles only through explicit links, keeping shared work separate. Include elapsed time, retries and payload sizes in the operator report. Make gaps explicit, including historical gaps. Require idempotent collection, no persisted client event streams and no change to approvals, authority or publication. Check a real run and interrupted or incomplete streams.
+
 Qualify the [local monitoring tools](../../../tools/dev/corpus.md) on real provider jobs and reviews. Verify costs, quota before, during and after work, context utilization and compaction observations where available. Cover the full decision chain and reconcile external reservations after interruption. Check attribution when attempts serve several articles. Demonstrate that resumption after a compaction causes no repeat charge or lost decision.
 
 Before any authorized production transfer, rehearse preservation of approved revisions, stable identities, links, citations, decisions and rights on an isolated destination. Verify that private requests remain private and the comparison results survive the transfer. Provider, budget, publication and production access require their own decisions.
 
 Retain structured fields and exact evidence scope across an import, result and draft. Extend duplicate and conflict handling beyond a single registered stage as part of the archival work below.
+
+## Measured acquisition revision
+
+Under the [measured acquisition decision](../../decisions/README.md), link manual programmes, requests, contributions, discoveries and imports to proposals, applied decisions and corrections. Resume each from the ordinary console with scoped permissions and a stable revision. Allow several origins for the same work. Reject an unauthorized link and a conflicting replay. Prevent accidental duplication on retry. Do not copy private text to reader results. Verify the chain on eight accepted items and document incomplete attribution separately. Check the eight measurements previously excluded from strict comparisons and preserve unresolved qualifications.
 
 ## From need to coverage
 
