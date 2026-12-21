@@ -102,6 +102,8 @@ The complete pinned bundle supports verification and restoration with the origin
 
 On the programme service use A03 to inspect, A05 to simulate without writing and A08 to commit work and its reservation. The earlier scenario’s A03 and A17 labels for forecasting and launch are obsolete. Verify duplicate handling and recovery separately. In the PHP pilot `researchauthorize` is a local check on the assigned lease before provider use. Stop on denial. After restore apply both [reconciliation steps](operations.md).
 
+The delivery CLI uses fixed ZIP member timestamps. A later retry with identical inputs reuses the candidate without replacing its inode. Different output at the same path remains a conflict. The [route trial](../../../tools/dev/tests/catalogue-paths.py) shows why the article ZIP cannot recover reserved names. Paired instance state preserves the tested homonym and withdrawal bindings in an inert preview.
+
 ## Historical source · e914c31
 
 Preserved for comparison. Follow the active contracts above.

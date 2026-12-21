@@ -10,7 +10,7 @@ from pathlib import Path
 import re
 import stat
 import tempfile
-from zipfile import ZipFile
+from zipfile import ZipFile, ZipInfo
 
 
 ARTICLE_ID = re.compile(r"article-[0-9a-f]{24}")
@@ -278,8 +278,8 @@ def write_candidate(output, root, baseline, files):
         # ZipInfo's default timestamp makes identical inputs produce identical bytes.
         with ZipFile(pending, "w") as archive:
             for name, data in sorted(files.items()):
-                archive.writestr(f"knowledges/{name}", data)
-            archive.writestr(MANIFEST, inventory(files))
+                archive.writestr(ZipInfo(f"knowledges/{name}"), data)
+            archive.writestr(ZipInfo(MANIFEST), inventory(files))
         pending.flush()
         os.fsync(pending.fileno())
         require(load_inventory(root)[0] == baseline, "Repository inventory changed during delivery.")
