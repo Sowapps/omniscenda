@@ -4,6 +4,7 @@ Record the date, question, initiator, decision owner, reason, alternatives, scop
 
 | Date | Authority and decision | Reason and consequence |
 |---|---|---|
+| 2026-12-22 | The operator approved eight subjects in mathematics and optics, two original illustrations, restriction checks and selective index updates. | Use the existing [intake](../specifications/target/acquisition.md), verify [media](../specifications/target/composition.md) and compare [storage costs](../specifications/target/publication.md) before release. The implementation is an engineering choice. |
 | 2026-12-22 | The operator extended automatic local commits to applied, publishable decisions across all six origins. | Supervise a dedicated branch, serialize delivery with editorial writes and retain reviewed remote promotion. This extends the earlier campaign boundary. No production activation. |
 | 2026-12-22 | The operator authorized eight epistemology subjects and automatic Git commits limited to this campaign. | Use applied decisions and explicit delivery scope on a dedicated branch with reviewed promotion. Preserve independent approval, withdrawal, restoration and recovery. No standing trigger. |
 | 2026-12-22 | The operator approved raw and formatted wiki views of the same generated Markdown. | Ship a verified reading copy with the application. Use the existing visibility rules for each edition and revision. Keep the usual wiki, history and reuse controls. |

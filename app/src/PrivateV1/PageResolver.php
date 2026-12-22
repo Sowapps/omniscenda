@@ -29,6 +29,7 @@ final class PageResolver
         bool $export = false,
         array $compositions = [],
         ?array &$inclusions = null,
+        array $bundledFigures = [],
     ): array {
         if (!in_array($lang, ['fr', 'en'], true)) {
             throw new DomainException('Invalid page language.');
@@ -36,6 +37,7 @@ final class PageResolver
         $state = [
             'documents' => $documents, 'articles' => $articles, 'groups' => $groups,
             'assets' => $assets, 'lang' => $lang, 'export' => $export, 'compositions' => $compositions,
+            'bundledFigures' => $bundledFigures,
             'index' => [], 'inclusions' => [], 'active' => [], 'sourceIndex' => [], 'sources' => [], 'credits' => [],
             'authors' => [], 'work' => 0, 'bytes' => 0, 'started' => hrtime(true),
         ];
@@ -621,8 +623,10 @@ final class PageResolver
             return null;
         }
         $composition = $state['compositions'][$pageId] ?? null;
-        if ($composition !== null) {
-            $file = $composition['figures'][$node['key']] ?? null;
+        $bundled = $state['bundledFigures'][$pageId] ?? null;
+        $bundledPlacement = $bundled !== null && $bundled['node'] === $node;
+        if ($composition !== null || $bundledPlacement) {
+            $file = $bundledPlacement ? $bundled['file'] : ($composition['figures'][$node['key']] ?? null);
             $media = $file === null ? null : PageMedia::reviewedPlacement($file, $node['display'], $state['lang']);
             if ($media === null) {
                 return null;

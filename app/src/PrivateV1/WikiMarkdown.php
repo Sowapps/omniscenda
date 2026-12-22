@@ -131,10 +131,32 @@ final class WikiMarkdown
         return is_string($data) ? $data : null;
     }
 
-    private static function index(): ?array
+    private static function index(?string $subject = null): ?array
     {
         try {
-            $index = json_decode(self::bytes('index.json') ?? '', true, 16, JSON_THROW_ON_ERROR);
+            $directory = json_decode(self::bytes('index.json') ?? '', true, 16, JSON_THROW_ON_ERROR);
+            $parts = $directory['parts'] ?? null;
+            if (($directory['format'] ?? null) !== 2 || !is_array($parts) || count($parts) !== 16) {
+                return null;
+            }
+            $index = [];
+            foreach (str_split($subject === null ? '0123456789abcdef' : substr($subject, -1)) as $digit) {
+                $name = "index-$digit.json";
+                $raw = self::bytes($name);
+                if ($raw === null || hash('sha256', $raw) !== ($parts[$name] ?? null)) {
+                    return null;
+                }
+                $part = json_decode($raw, true, 16, JSON_THROW_ON_ERROR);
+                if (!is_array($part)) {
+                    return null;
+                }
+                foreach ($part as $id=>$item) {
+                    if (!is_string($id) || !str_ends_with($id, $digit) || !is_array($item)) {
+                        return null;
+                    }
+                    $index[$id] = $item;
+                }
+            }
         } catch (JsonException) {
             return null;
         }
@@ -161,7 +183,7 @@ final class WikiMarkdown
         if (!isset($grant['revisions'][$number]) || !preg_match('/\A[a-z0-9-]+\z/D', $id)) {
             return null;
         }
-        $index = self::index();
+        $index = self::index($id);
         $item = $index[$id] ?? null;
         if (($item['digest'] ?? null) !== $grant['digest']) {
             return null;

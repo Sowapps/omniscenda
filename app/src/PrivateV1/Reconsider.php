@@ -10,6 +10,12 @@ final class Reconsider
 {
     private const FIELDS = ['id', 'version', 'requestId', 'reason', 'published', 'sourceId', 'assetRevision'];
 
+    public static function mediaRevisions(?array $bundle = null): array
+    {
+        return array_map(static fn(array $asset): int => $asset['revision'], PageMedia::assets('en'))
+            + BundledKnowledge::illustrationRevisions($bundle);
+    }
+
     /** A backup cannot prove that a later human withdrawal did not happen. */
     public static function onRestore(array $state): array
     {
@@ -33,15 +39,16 @@ final class Reconsider
                 $held[] = $key;
             }
         }
+        $bundle = null;
         if (isset($state['catalog']['omniscenda'])) {
-            foreach (array_diff_key(BundledKnowledge::read(), $state['catalog']) as $id => $entry) {
+            $bundle = BundledKnowledge::read();
+            foreach (array_diff_key($bundle, $state['catalog']) as $id => $entry) {
                 $state['bundleHolds'][$id] = true;
                 $held[] = $id;
             }
         }
-        // The guide can serve assets even when the restored catalogue is empty.
-        $media = array_map(static fn(array $asset): int => $asset['revision'], PageMedia::assets('en'));
-        foreach ($media as $id => $revision) {
+        $media = self::mediaRevisions($bundle);
+        foreach (array_keys($media) as $id) {
             $state['mediaHolds'][$id] = true;
         }
         if ($held || $media) {
@@ -91,8 +98,7 @@ final class Reconsider
         if (array_key_exists('assetRevision', $input)) {
             self::check(!array_key_exists('sourceId', $input), 'Choose one review target.');
             $revision = $input['assetRevision'];
-            $asset = PageMedia::assets('en')[$id] ?? null;
-            self::check(is_int($revision) && $asset !== null && $asset['revision'] === $revision,
+            self::check(is_int($revision) && (self::mediaRevisions()[$id] ?? null) === $revision,
                 'Unknown media revision.');
             $status = $published ? 'media-released' : 'media-held';
             $response = ['id'=>$id, 'assetRevision'=>$revision, 'version'=>++$version, 'status'=>$status];

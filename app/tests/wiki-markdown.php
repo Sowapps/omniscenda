@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 use App\PrivateV1\{BundledKnowledge, MarkdownView, PageLibrary, ProjectArticle, WikiMarkdown};
 
+require_once dirname(__DIR__) . '/packages/php-service/src/Knowledge/LosslessJsonCodec.php';
+
 spl_autoload_register(static function (string $class): void {
     $prefix = 'App\\PrivateV1\\';
     if (str_starts_with($class, $prefix)) {

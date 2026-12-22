@@ -1,7 +1,13 @@
 """Build a read-only campaign delta from an authorized public snapshot."""
 
+import io
+import os
 from pathlib import Path
+import re
 import runpy
+import subprocess
+import tarfile
+from tempfile import TemporaryDirectory
 
 
 KNOWLEDGE = runpy.run_path(str(Path(__file__).with_name("knowledge.py")))
@@ -45,24 +51,120 @@ def project(root: Path, snapshot: dict, scope: dict, groups: dict,
             omissions: dict, *, mode: str = "targeted", restored=None) -> dict[str, bytes | None]:
     """Return repository-relative byte replacements and deletions without writing files."""
     require(mode in ("targeted", "full"), "Unknown projection mode.")
-    require(isinstance(omissions, dict)
-            and all(isinstance(revisions, list) and all(type(rev) is int for rev in revisions)
-                    for revisions in omissions.values()),
-            "Expected an explicit map of revision omissions.")
     for directory in (root, root / "app"):
         require(not directory.is_symlink() and directory.is_dir(), "Expected a real repository directory.")
     source = KNOWLEDGE["scan"](root / "knowledges")
     installed = KNOWLEDGE["installed_files"](root / "app/catalogue")
+    return project_files(source, installed, snapshot, scope, groups, omissions, mode=mode, restored=restored)
+
+
+def commit_files(git, base, mode):
+    """Load catalogue blobs once per object, while retaining every managed path."""
+    tree = git("ls-tree", "-rz", "--full-tree", base, "--", "knowledges", "app/catalogue")
+    records = [record.split(b"\t", 1) for record in tree.split(b"\0")[:-1]]
+    for metadata, _ in records:
+        bits, kind, _ = metadata.split()
+        require(kind == b"blob" and bits in (b"100644", b"100755"), "Unexpected catalogue file type.")
+    if mode == "full" or git("config", "--default", "false", "--get", "core.autocrlf").strip().lower() != b"false":
+        return None
+    paths = {b"app", b"app/catalogue", b"knowledges"}
+    for _, raw_path in records:
+        paths.add(raw_path)
+        parent = raw_path.rpartition(b"/")[0]
+        while parent and parent not in paths:
+            paths.add(parent)
+            parent = parent.rpartition(b"/")[0]
+
+    # Archive attributes may exclude paths or substitute bytes. Keep the existing
+    # archive path when those rules apply or Git cannot query the pinned attributes.
+    try:
+        attributes = git("check-attr", "--source=" + base, "-z", "--stdin", "-a",
+                         data=b"".join(path + b"\0" for path in sorted(paths))).split(b"\0")
+    except subprocess.CalledProcessError:
+        return None
+    conversions = {b"export-ignore", b"export-subst", b"eol", b"text", b"crlf",
+                   b"working-tree-encoding", b"ident", b"filter"}
+    if conversions.intersection(attributes[1::3]):
+        return None
+
+    source, installed = {}, {}
+    for metadata, raw_path in records:
+        object_id = metadata.split()[2]
+        path = raw_path.decode()
+        if path.startswith("knowledges/"):
+            source[path.removeprefix("knowledges/")] = object_id
+        elif path.startswith("app/catalogue/"):
+            name = path.removeprefix("app/catalogue/")
+            if (name in (KNOWLEDGE["MANIFEST"], KNOWLEDGE["PROJECT"]) or KNOWLEDGE["is_illustration"](name)
+                    or name.startswith(("knowledges/", "markdown/"))):
+                installed[name] = object_id
+            else:
+                require(name not in ("knowledges", "markdown", "illustrations"), "Expected a real catalogue directory.")
+
+    require("index.json" in source and KNOWLEDGE["MANIFEST"] in installed
+            and KNOWLEDGE["PROJECT"] in installed, "Incomplete pinned catalogue.")
+    objects = dict.fromkeys([*source.values(), *installed.values()])
+    raw = git("cat-file", "--batch", data=b"".join(object_id + b"\n" for object_id in objects))
+    offset = 0
+    for object_id in objects:
+        end = raw.index(b"\n", offset)
+        header = raw[offset:end].split()
+        require(len(header) == 3 and header[:2] == [object_id, b"blob"], "Missing pinned catalogue blob.")
+        start = end + 1
+        offset = start + int(header[2]) + 1
+        require(raw[offset - 1:offset] == b"\n", "Incomplete pinned catalogue blob.")
+        objects[object_id] = raw[start:offset - 1]
+    require(offset == len(raw), "Unexpected pinned catalogue data.")
+    return ({path: objects[object_id] for path, object_id in source.items()},
+            {path: objects[object_id] for path, object_id in installed.items()})
+
+
+def project_commit(root: Path, base: str, snapshot: dict, scope: dict, groups: dict,
+                   omissions: dict, *, mode: str = "targeted", restored=None) -> dict[str, bytes | None]:
+    """Project a pinned local Git tree without relying on the working catalogue."""
+    require(mode in ("targeted", "full"), "Unknown projection mode.")
+    require(re.fullmatch(r"(?:[a-f0-9]{40}|[a-f0-9]{64})", base), "Use a full parent commit ID.")
+
+    def git(*args, data=None):
+        return subprocess.check_output(["git", "--no-replace-objects", *args], cwd=root, input=data,
+                                       env={**os.environ, "GIT_NO_LAZY_FETCH": "1", "GIT_ALLOW_PROTOCOL": ""})
+
+    require(git("cat-file", "-t", base) == b"commit\n", "Expected a parent commit.")
+    files = commit_files(git, base, mode)
+    if files is not None:
+        return project_files(*files, snapshot, scope, groups, omissions, mode=mode, restored=restored)
+
+    with TemporaryDirectory() as directory:
+        parent = Path(directory)
+        archive = git("archive", base, "--", "knowledges", "app/catalogue")
+        with tarfile.open(fileobj=io.BytesIO(archive)) as tar:
+            require(all(member.isdir() or member.isfile() for member in tar), "Unexpected catalogue file type.")
+            tar.extractall(parent, filter="data")
+        return project(parent, snapshot, scope, groups, omissions, mode=mode, restored=restored)
+
+
+def project_files(source, installed, snapshot, scope, groups, omissions, *, mode, restored):
+    require(isinstance(omissions, dict)
+            and all(isinstance(revisions, list) and all(type(rev) is int for rev in revisions)
+                    for revisions in omissions.values()),
+            "Expected an explicit map of revision omissions.")
     before, raw_project, names, depth, previous_groups, assets = KNOWLEDGE["reference"](source)
     require(depth == KNOWLEDGE["DEFAULT_DEPTH"], "Expected the four-level reference catalogue.")
-    KNOWLEDGE["compare"](KNOWLEDGE["package_verified"](source, before, raw_project, names, depth), installed)
+    KNOWLEDGE["compare"](KNOWLEDGE["package_verified"](source, before, raw_project, names, depth, assets), installed)
 
     files = {filename: installed["knowledges/" + filename] for filename, _ in before.values()}
     planned, changes = DELIVERY["plan"](snapshot, scope, files, before, restored=restored)
+    removed = {}
     entries = before.copy()
     for change in changes:
         identity, filename = change["id"], change["file"]
         if change["operation"] == "withdraw":
+            if identity in assets:
+                pair = assets.pop(identity)
+                require(set(pair) == {"index.json", "diagram.png", "diagram.json"},
+                        "An attachment would lose its owner.")
+                prefix = KNOWLEDGE["dossier"](identity, depth) + "/assets/"
+                removed.update({prefix + name: None for name in pair})
             del entries[identity]
         elif change["operation"] != "unchanged":
             entry = DELIVERY["decode"](planned[filename])
@@ -94,11 +196,12 @@ def project(root: Path, snapshot: dict, scope: dict, groups: dict,
         expected = KNOWLEDGE["catalogue_files"](planned, DELIVERY["inventory"](planned), raw_project)
         KNOWLEDGE["compare"](expected,
                              {name: raw for name, raw in next_installed.items()
-                              if not name.startswith("markdown/")})
+                              if not name.startswith("markdown/") and not KNOWLEDGE["is_illustration"](name)})
     else:
         next_source, next_installed = regenerate(
             KNOWLEDGE, installed, before, entries, names, depth, previous_groups, next_groups,
             assets, planned, changes)
+        next_source.update(removed)
 
     delta = {}
     for prefix, old, new in (("knowledges/", source, next_source),

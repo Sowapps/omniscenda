@@ -1,5 +1,6 @@
 """Import a reviewed delivery, verify the reference tree or build the application projection."""
 import argparse
+import base64
 from copy import deepcopy
 from functools import partial
 import os
@@ -352,7 +353,71 @@ def reading_metadata(path, source, lang, addresses):
     return {"sha256": DELIVERY["sha"](source), "links": links}
 
 
-def package_verified(files, entries, project, names, depth):
+def reading_indexes(manifest):
+    """Bound each Markdown metadata change to deterministic delivery parts."""
+    parts = {digit: {} for digit in "0123456789abcdef"}
+    for identity, item in manifest.items():
+        parts[identity[-1]][identity] = item
+    blobs = {f"index-{digit}.json": encode(part) for digit, part in parts.items()}
+    directory = {name: DELIVERY["sha"](data) for name, data in blobs.items()}
+    blobs["index.json"] = encode({"format": 2, "parts": directory})
+    return {"markdown/" + name: raw for name, raw in blobs.items()}
+
+
+def reading_index(installed):
+    directory = decode(installed["markdown/index.json"])
+    require(directory.get("format") == 2 and isinstance(directory.get("parts"), dict)
+            and set(directory["parts"]) == {f"index-{d}.json" for d in "0123456789abcdef"},
+            "Unsupported Markdown inventory")
+    items = {}
+    for filename, digest in directory["parts"].items():
+        raw = installed["markdown/" + filename]
+        require(DELIVERY["sha"](raw) == digest, "Changed Markdown index part")
+        part = decode(raw)
+        require(all(filename == f"index-{key[-1]}.json" for key in part), "Misplaced reading")
+        items.update(part)
+    return items
+
+
+def illustration_files(entries, assets, digests):
+    """Issue only the reviewed pair for the exact installed article."""
+    payloads = {}
+    for identity, files in assets.items():
+        if "diagram.json" not in files:
+            continue
+        placement = decode(files["diagram.json"])
+        require(isinstance(placement, dict) and set(placement) ==
+                {"id", "revision", "digest", "asset", "alt", "caption", "file"}
+                and encode(placement) == files["diagram.json"] and placement["id"] == identity
+                and type(placement["revision"]) is int and placement["revision"] > 0, "Invalid diagram placement.")
+        file = placement["file"]
+        image = files.get("diagram.png", b"")
+        require(isinstance(file, dict) and "bytes" not in file and 0 < len(image) <= 16 * 1024 * 1024,
+                "Invalid diagram file.")
+        name, row = entries[identity]
+        if placement["revision"] != row["article"]["revision"]:
+            continue
+        require(placement["digest"] == digests[name], "Stale diagram binding.")
+        file["bytes"] = base64.b64encode(image).decode("ascii")
+        raw = encode(placement)
+        command = (r'require $argv[1]; $item = json_decode(stream_get_contents(STDIN), true, 9, JSON_THROW_ON_ERROR);'
+                   r'exit(App\PrivateV1\PageComposition::validBundledIllustration($item) ? 0 : 1);')
+        result = subprocess.run(["php", "-r", command, ROOT / "app/src/PrivateV1/PageComposition.php"],
+                                input=raw, timeout=30)
+        require(result.returncode == 0, "Invalid diagram file or placement.")
+        payloads[identity + ".json"] = raw
+    if not payloads:
+        return {}
+    result = {"illustrations/" + name: raw for name, raw in payloads.items()}
+    result["illustrations.sha256"] = DELIVERY["inventory"](payloads)
+    return result
+
+
+def is_illustration(name):
+    return name == "illustrations.sha256" or name.startswith("illustrations/")
+
+
+def package_verified(files, entries, project, names, depth, assets):
     """Package a reference tree that has already passed reference()."""
     installed = projection(entries, project)
     if depth is None:
@@ -372,22 +437,35 @@ def package_verified(files, entries, project, names, depth):
             installed[f"markdown/{identity}.{revision}.{lang}.md"] = source
             documents.setdefault(str(revision), {})[lang] = reading_metadata(page, source, lang, addresses)
         manifest[identity] = {"digest": DELIVERY["sha"](installed[key]), "documents": documents}
-    installed["markdown/index.json"] = encode(manifest)
+    installed.update(reading_indexes(manifest))
+    digests = {name: manifest[key]["digest"] for key, (name, _) in entries.items()}
+    installed.update(illustration_files(entries, assets, digests))
     return installed
 
 
 def application_files(files):
     """Package verified Markdown bytes. Local destinations use identities, never file paths at runtime."""
-    entries, project, names, depth, _, _ = reference(files)
-    return package_verified(files, entries, project, names, depth)
+    entries, project, names, depth, _, assets = reference(files)
+    return package_verified(files, entries, project, names, depth, assets)
+
+
+def optional_directory(path, name):
+    directory = path / name
+    if not directory.exists() and not directory.is_symlink():
+        return {}
+    return {name + "/" + key: data for key, data in scan(directory).items()}
+
+
+def installed_illustrations(path):
+    files = optional_directory(path, "illustrations")
+    inventory = path / "illustrations.sha256"
+    if inventory.exists() or inventory.is_symlink():
+        files[inventory.name] = read(inventory)
+    return files
 
 
 def installed_files(path):
-    files = catalogue(path)
-    markdown = path / "markdown"
-    if markdown.exists() or markdown.is_symlink():
-        files.update({"markdown/" + key: data for key, data in scan(markdown).items()})
-    return files
+    return catalogue(path) | optional_directory(path, "markdown") | installed_illustrations(path)
 
 
 def staged():
@@ -396,6 +474,7 @@ def staged():
         return subprocess.check_output(["git", "--no-replace-objects", *args], cwd=ROOT, input=data)
     paths = {}
     for item in git("ls-files", "--stage", "-z", "--", "knowledges/", "app/catalogue/knowledges/", "app/catalogue/markdown/",
+                    "app/catalogue/illustrations/", "app/catalogue/illustrations.sha256",
                     "app/catalogue/" + MANIFEST, "app/catalogue/" + PROJECT).split(b"\0"):
         if not item:
             continue
@@ -486,6 +565,9 @@ def convert(args):
     files = render(entries, project, names, depth=depth, groups=groups, assets=assets)
     built = compile_tree(files)
     compare(built, expected)
+    if expanding:
+        digests = {name: DELIVERY["sha"](built["knowledges/" + name]) for name, _ in entries.values()}
+        compare(illustration_files(entries, assets, digests), installed_illustrations(args.catalogue))
     write_once(args.output, files)
     return built
 

@@ -10,6 +10,8 @@ An unknown extensionless web path returns a localized HTML 404 with home and sea
 
 ## Markdown reading
 
+Installation verifies all sixteen parts of the Markdown index and all reading copies. The individual reading path reuses the edition grant and reads just the directory and the selected part. A single reading looks up the digest for the last hexadecimal digit of the subject ID in `markdown/index.json`, then verifies the corresponding `markdown/index-X.json` before using its document metadata. The bilingual project article shares partition a. A missing, altered or misrouted part cannot authorize reading. The prior flat index can be restored with the previous application. The authoritative four-level paths and visible Markdown URLs are unchanged.
+
 On a readable article or technical record, Markdown opens the formatted view. Append `/markdown` or `/markdown/raw` to an article address for the formatted or raw HTML view. Both use the same verified UTF-8 bytes from the [installed catalogue](../../../tools/dev/knowledge.md). The language label identifies the document even when the interface uses another language. The mode switch retains the search, regional language and optional positive `revision` number. Returning to Wiki opens the current article.
 
 The formatted view renders headings, paragraphs, lists and approved local destinations. Repository destinations without an authorized web equivalent remain text. Raw shows escaped, selectable text including Markdown syntax. Neither view runs markup from the document or creates a new right to download, reuse or export. Normal wiki and technical views keep their existing controls.

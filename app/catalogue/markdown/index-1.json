@@ -1,0 +1,229 @@
+{
+  "article-03c60666cae628eef97dee01": {
+    "digest": "66a9f010da7bacce5ba620cbc07b36107ef17fa4b550dcdebcb320776cdaf2b1",
+    "documents": {
+      "2": {
+        "fr": {
+          "sha256": "5d64b7d128e98f86650fd0987d5f96fb92561a06559552f84d4133d671bb8546",
+          "links": {
+            "../../../../../README.md": [
+              "catalogue"
+            ],
+            "record.json": [
+              "technical",
+              "article-03c60666cae628eef97dee01"
+            ],
+            "history.json": [
+              "history",
+              "article-03c60666cae628eef97dee01"
+            ],
+            "revisions/1/README.md": [
+              "revision",
+              "article-03c60666cae628eef97dee01",
+              1
+            ]
+          }
+        }
+      },
+      "1": {
+        "fr": {
+          "sha256": "d32e0ca4b1fe7cd163ad5a197e526c9ee3a9bdaa4e4274e8a9a52f1759844c62",
+          "links": {
+            "../../README.md": [
+              "article",
+              "article-03c60666cae628eef97dee01"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "article-3d989b659ee06d6d46f38b81": {
+    "digest": "addf69a10c143a3c486cd35bbeefb7c624b6c6ed77a74b17256fba70eb9a5179",
+    "documents": {
+      "1": {
+        "fr": {
+          "sha256": "467034dc7c1dbe964fab1f0bd0bb31e8de6c051f22fc8896d124fd42a88cf24e",
+          "links": {
+            "../../../../../README.md": [
+              "catalogue"
+            ],
+            "../../../../../73/f6/58/7b/article-73f6587bf3db0c986127be53/README.md": [
+              "article",
+              "article-73f6587bf3db0c986127be53"
+            ],
+            "record.json": [
+              "technical",
+              "article-3d989b659ee06d6d46f38b81"
+            ],
+            "history.json": [
+              "history",
+              "article-3d989b659ee06d6d46f38b81"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "article-4965a7d8cf9ffb7b0f184431": {
+    "digest": "23e9a8e518117ca5687f833e3499bb7445a16805371beb1ca264362e51e06aa8",
+    "documents": {
+      "1": {
+        "fr": {
+          "sha256": "ce9708b92151e5ced365887c593c75c93cbf27e1753f4f2cc9d086f2dce5ff86",
+          "links": {
+            "../../../../../README.md": [
+              "catalogue"
+            ],
+            "record.json": [
+              "technical",
+              "article-4965a7d8cf9ffb7b0f184431"
+            ],
+            "history.json": [
+              "history",
+              "article-4965a7d8cf9ffb7b0f184431"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "article-695c4cee526074bc97eb1711": {
+    "digest": "bcd5c4db70b775f54d3153a923edf0c4d452ffdd13d751cbf8be6429720ac895",
+    "documents": {
+      "1": {
+        "fr": {
+          "sha256": "b1f7889d0a099f83d7087567860a8e9513d03db6752d1de96daa0d97b40122ad",
+          "links": {
+            "../../../../../README.md": [
+              "catalogue"
+            ],
+            "record.json": [
+              "technical",
+              "article-695c4cee526074bc97eb1711"
+            ],
+            "history.json": [
+              "history",
+              "article-695c4cee526074bc97eb1711"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "article-9d81e5d303a64048913fb6d1": {
+    "digest": "560f5382a6e9e12c2650b7e1fe049e2b685d41c4d12d2caf4015b4e13e9191e7",
+    "documents": {
+      "1": {
+        "fr": {
+          "sha256": "1f1bcf81f82ae3b79bc234845d9e3aea795cb307f6ab424467f07e08f1b99c90",
+          "links": {
+            "../../../../../README.md": [
+              "catalogue"
+            ],
+            "record.json": [
+              "technical",
+              "article-9d81e5d303a64048913fb6d1"
+            ],
+            "history.json": [
+              "history",
+              "article-9d81e5d303a64048913fb6d1"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "article-9da55053b44827350e540201": {
+    "digest": "892f0a6def378e725128e4d4e43da9de1cd53fb50c604042f80485cb30a0be22",
+    "documents": {
+      "1": {
+        "fr": {
+          "sha256": "14c9d1d54959c95a422a6e124f47e3524f4b390b96321ce984a25f77744f13f6",
+          "links": {
+            "../../../../../README.md": [
+              "catalogue"
+            ],
+            "record.json": [
+              "technical",
+              "article-9da55053b44827350e540201"
+            ],
+            "history.json": [
+              "history",
+              "article-9da55053b44827350e540201"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "article-da03b0a3277509601a084191": {
+    "digest": "2b59538a067020fa8e2f093475a86f5abd31c3f91f102cf2ebb0f915dee8c060",
+    "documents": {
+      "1": {
+        "fr": {
+          "sha256": "a1aa7c1bcba3f5d2b246a1f8cb2285d9ea366c5d996c73a46ecd1104aa7c1fca",
+          "links": {
+            "../../../../../README.md": [
+              "catalogue"
+            ],
+            "record.json": [
+              "technical",
+              "article-da03b0a3277509601a084191"
+            ],
+            "history.json": [
+              "history",
+              "article-da03b0a3277509601a084191"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "article-dc0488ddac2383facbe89801": {
+    "digest": "bfdf25b765cce5b7fdbe17bcdb1b206e3e356142fe652298a720bbcd1bf3dd14",
+    "documents": {
+      "1": {
+        "fr": {
+          "sha256": "e4c3479fdbd63524b2f16b01a08905b5fa932fbd64610806a7edce50bbd3d8a6",
+          "links": {
+            "../../../../../README.md": [
+              "catalogue"
+            ],
+            "record.json": [
+              "technical",
+              "article-dc0488ddac2383facbe89801"
+            ],
+            "history.json": [
+              "history",
+              "article-dc0488ddac2383facbe89801"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "article-eddc1da0ee1348ab38e08651": {
+    "digest": "87a3915de4b302f2c390cdf42acb9642391c28bf9c559925267fa6b3f884f828",
+    "documents": {
+      "1": {
+        "fr": {
+          "sha256": "041507dacfc9bb1ace9ccfc6db02a6f9e37cfbf6ac75602229826eb2afb2bd5d",
+          "links": {
+            "../../../../../README.md": [
+              "catalogue"
+            ],
+            "record.json": [
+              "technical",
+              "article-eddc1da0ee1348ab38e08651"
+            ],
+            "history.json": [
+              "history",
+              "article-eddc1da0ee1348ab38e08651"
+            ]
+          }
+        }
+      }
+    }
+  }
+}

@@ -385,6 +385,8 @@ publish(*args, checkpoint=checkpoint)
         self.assert_commit(self.publish())
 
     def test_real_guard_and_hooks_in_linked_worktree(self):
+        validator = Path("app/src/PrivateV1/PageComposition.php")
+        self.write(validator, (SOURCE / validator).read_bytes())
         for directory in ("docs/specifications", "knowledges", "app/catalogue"):
             shutil.copytree(SOURCE / directory, self.root / directory, dirs_exist_ok=True)
         for name in (GUARD, "git/pre-commit.py", "git/commit-msg.py", "git/metadata.py",

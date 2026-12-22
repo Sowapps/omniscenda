@@ -1,8 +1,12 @@
 # Acquisition policy and scale
 
-Regression baseline · article-f4adc17e547b8edb75143952 revision 2 (upsert).
+Regression baseline · article-03c60666cae628eef97dee01 revision 2 (upsert).
 
 Each delivery advances the regression baseline with the [installed inventory](../current/acquisition.md). Exercise correction, replay, withdrawal and restoration against this edition before release.
+
+## Numbers and optics
+
+The [installed edition](../current/acquisition.md) covers the first four number and first four optics questions. Preserve the subject, decision and cited passages on corrections. Preserve the measured interval and uniform illumination assumptions of the second revisions. Recheck the geometric model, grazing limit and wavelength domain if the examples change.
 
 ## Next acquisition priorities
 
@@ -16,7 +20,7 @@ The [native acquisition campaign](../current/acquisition.md) under the [22 Decem
 
 Under the [catalogue intake decision](../../decisions/README.md), extend the [offline repository candidate](../current/acquisition.md) to support composed articles and reconcile divergent editorial origins. Keep private evidence and requests outside Git.
 
-The [coverage inventory](../current/acquisition.md#requests-discovery-and-capacity) covers the first 54 assessments. Check aliases and independent sources before further intake. Reassess coverage with changes to articles or questions. Keep unassessed requests separate from gaps in reviewed questions.
+The [coverage inventory](../current/acquisition.md#requests-discovery-and-capacity) covers 62 assessments. Check aliases and independent sources before further intake. Reassess coverage with changes to articles or questions. Keep unassessed requests separate from gaps in reviewed questions.
 
 The [current handling of explicit properties](../current/acquisition.md) covers provisional targets for a single explicit label. Keep implicit or ambiguous requests outside that fallback.
 

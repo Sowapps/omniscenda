@@ -44,10 +44,20 @@ final class PageEdition
         $slot = $directory . '/' . substr($lang, 0, 2) . (strlen($lang) > 2 ? '-regional' : '')
             . ($export ? '-export' : '-read');
         $path = $slot . '.json';
+        $inventories = BundledKnowledge::inventories();
         $applied = Application::catalogue($home);
+        if (!isset($applied['bundle'])) {
+            $applied['bundle'] = BundledKnowledge::read();
+        }
+        $deliver = static function (array $result) use ($inventories, $applied): array {
+            BundledKnowledge::requireUnchanged($inventories, $applied['bundle']);
+            return $result;
+        };
         $projection = hash('sha256', json_encode($applied, self::JSON));
         $fingerprint = static fn(): string => hash('sha256', self::fingerprint($data, $lang) . $projection);
-        $lookup = static function () use ($data, $path, $fingerprint, $export): ?array {
+        // Use the current verified bundle for bytes, never a cached rendition.
+        $issued = PageComposition::issuedFiles($applied['bundle'], substr($lang, 0, 2));
+        $lookup = static function () use ($data, $path, $fingerprint, $export, $issued, $deliver): ?array {
             // Store locks the data directory itself for publication and recovery.
             $lock = @fopen($data, 'rb');
             if ($lock === false) {
@@ -57,7 +67,17 @@ final class PageEdition
                 if (!flock($lock, LOCK_SH)) {
                     throw new RuntimeException('Cannot lock the store for edition lookup.');
                 }
-                return self::cached($path, $fingerprint(), $export);
+                $result = self::cached($path, $fingerprint(), $export);
+                foreach ($result['assets'] ?? [] as $url => $file) {
+                    if (str_starts_with((string) $url, '/media/composition/')) {
+                        $current = $issued[$url] ?? null;
+                        if ($current === null || array_diff_key($current, ['bytes'=>true]) !== $file) {
+                            return null;
+                        }
+                        $result['assets'][$url] = $current;
+                    }
+                }
+                return $result === null ? null : $deliver($result);
             } finally {
                 fclose($lock);
             }
@@ -80,7 +100,7 @@ final class PageEdition
                 return $result;
             }
 
-            $built = (new Store($data))->transaction(static function (array $state) use ($fingerprint, $lang, $export, $build, $applied): array {
+            $built = (new Store($data))->transaction(static function (array $state) use ($fingerprint, $lang, $export, $build, $applied, $issued): array {
                 $state = Application::merge($state, $applied);
                 $input = $fingerprint();
                 for ($attempt = 0; $attempt < 3; ++$attempt) {
@@ -99,8 +119,18 @@ final class PageEdition
                     if (!is_array($result)) {
                         throw new UnexpectedValueException('The edition builder must return an array.');
                     }
-                    // Reviewed media and the current-grant result are request-local.
+                    // Only public, bundle-bound placements may cache their metadata.
                     $live = PageComposition::present($view['catalog'] ?? []);
+                    $uncached = $result;
+                    foreach ($result['assets'] ?? [] as $url => $file) {
+                        if (str_starts_with((string) $url, '/media/composition/')) {
+                            if (!isset($issued[$url]) || $issued[$url] !== $file) {
+                                $live = true;
+                                break;
+                            }
+                            unset($result['assets'][$url]['bytes']);
+                        }
+                    }
                     if (!$live) {
                         $record = json_encode(compact('input', 'export', 'from', 'until', 'result'), self::JSON);
                         if (json_decode($record, true, 512, JSON_THROW_ON_ERROR)['result'] !== $result) {
@@ -111,14 +141,14 @@ final class PageEdition
                         throw new RuntimeException('Edition dependencies changed during projection.');
                     }
                     if (self::inWindow(microtime(true), $from, $until)) {
-                        return $live ? ['live' => $result] : ['record' => $record];
+                        return $live ? ['live' => $uncached] : ['record' => $record];
                     }
                 }
                 throw new RuntimeException('Rights changed repeatedly during edition projection.');
             });
 
             if (isset($built['live'])) {
-                return $built['live'];
+                return $deliver($built['live']);
             }
             $record = $built['record'];
             self::publish($path, hash('sha256', $record) . "\n" . $record);
