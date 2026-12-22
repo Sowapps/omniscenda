@@ -6,7 +6,7 @@ The [two Markdown views](../current/wiki.md#markdown-reading) implement the [Mar
 
 ## History and precision
 
-Use localized page responses on denied history journeys and preserve machine responses for API callers. Verify the precision of the Lake Tahoe and Willis Tower measurements against their cited sources and correct any mismatch through editorial review. Preserve previous editions and verify search and both Markdown views.
+Maintain the [localized history refusal](../current/wiki.md#language-entry-and-missing-pages) across authenticated and anonymous journeys. Verify the precision of the Lake Tahoe and Willis Tower measurements against their cited sources and correct any mismatch through editorial review. Preserve previous editions and verify search and both Markdown views.
 
 ## Language entry and error rendering
 

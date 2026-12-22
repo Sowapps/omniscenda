@@ -2,6 +2,8 @@
 
 ## Language entry and missing pages
 
+An unauthorized history page request in French or English returns a localized HTML 403 with no protected resources. The response conceals whether the subject exists. HEAD omits the body. The corresponding API denial remains JSON.
+
 The December language-entry revision accepts anonymous GET and HEAD on `/fr`, `/fr/`, `/en` and `/en/`. A 302 sends the reader to the matching wiki home. Local legacy mode selects the corresponding language on `/reader/`. The path takes priority over Accept-Language. The redirect carries only an unambiguous nonempty scalar search `q` of up to 512 characters without ASCII control characters and a compatible region in `lang`. Repeated or normalized parameter names drop the query. Restricted error pages require no reader stylesheet or script. The destination still enforces the active reader policy.
 
 An unknown extensionless web path returns a localized HTML 404 with home and search navigation. An explicit French or English prefix selects the language. Otherwise the fallback uses Accept-Language with English as the default. No requested address or private record is printed. HEAD responses have no body. API namespaces, readiness, media, missing file requests and unsupported methods retain their own responses. Run `python3 -IB app/tests/v1-reader.py --navigation` with installed dependencies and the [hosted checks](../../../app/hosting.md) on Apache.

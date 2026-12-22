@@ -5,6 +5,7 @@ import json
 from pathlib import Path
 import subprocess
 import sys
+import tempfile
 from urllib.parse import parse_qs, urlencode, urlsplit
 
 APP = Path(__file__).resolve().parents[1]
@@ -64,6 +65,15 @@ namespace {
         App\PrivateV1\PageEdition::$state = $args['state'];
         putenv('OS_READER_MODE=' . $args['mode']);
         putenv('OS_PAGE_MODE=pages');
+        $home = $args['home'] ?? '';
+        if ($home !== '') {
+            (new App\PrivateV1\Store($home . '/data'))->transaction(
+                static function (array &$state) use ($args): array {
+                    $state = $args['state'];
+                    return [];
+                }
+            );
+        }
         $responses = [];
         foreach ($args['targets'] as $target) {
             $path = parse_url($target, PHP_URL_PATH);
@@ -74,7 +84,7 @@ namespace {
                 public function get(string $key): string { return $this->raw; }
             };
             $request = new Symfony\Component\HttpFoundation\Request($query, $query);
-            $response = App\PrivateV1\Visitor::serve($request, $path, '');
+            $response = App\PrivateV1\Visitor::serve($request, $path, $home);
             $responses[] = [$response->status, $response->content, $response->headers];
         }
         echo json_encode($responses, JSON_THROW_ON_ERROR);
@@ -192,6 +202,64 @@ def suggestion_routes(variant, targets, mode="public"):
     return json.loads(run_php(SERVE, APP / "src/PrivateV1", {
         "state": suggestion_state(variant), "targets": targets, "mode": mode,
     }))
+
+
+def history_routes():
+    state = suggestion_state("single")
+    current = state["catalog"]["peak-amber"]
+    current.update(revision=3, lead="Visible current text.")
+    earlier = dict(current, revision=2, lead="Visible earlier text.")
+    held_source = dict(current["sources"][0], locator="Withdrawn passage")
+    held = dict(current, revision=1, lead="Withheld earlier text.", sources=[held_source])
+    hidden = dict(current, id="hidden-peak", allowed=False, title="Private title")
+    state["catalog"][hidden["id"]] = hidden
+    state["catalogVersions"] = {"peak-amber": [held, earlier]}
+
+    def visit(home, paths, mode="public"):
+        return json.loads(run_php(SERVE, APP / "src/PrivateV1", {
+            "state": state, "home": str(home), "targets": paths, "mode": mode,
+        }))
+
+    with tempfile.TemporaryDirectory() as directory:
+        home = Path(directory)
+        (home / "data").mkdir(mode=0o700)
+        (home / "keys").mkdir(mode=0o700)
+        api = "/api/reader/history/peak-amber"
+        for lang, preview, invalid, missing, denied in (
+            ("fr", "Aperçu de la version 2", "Paramètres incorrects.", "Page indisponible.", "Accès à l’historique refusé."),
+            ("en", "Preview of version 2", "Invalid parameters.", "Page unavailable.", "History access denied."),
+        ):
+            history = f"/{lang}/history/peak-amber"
+            unavailable = [history + "?to=1", f"/{lang}/history/hidden-peak", f"/{lang}/history/unknown"]
+            visible, bad_query, *missing_pages = visit(home, [history + "?to=2", history + "?to=0", *unavailable])
+            assert visible[0] == 200 and Markup(visible[1]).tags("html", lang=lang)
+            assert preview in visible[1] and "Visible earlier text." in visible[1]
+            assert 'aria-current="page">Version 2' in visible[1]
+            assert "Visible current text." not in visible[1] and "Withheld earlier text." not in visible[1]
+            assert bad_query[0] == 400 and f"<h1>{invalid}</h1>" in bad_query[1]
+            assert all(page == missing_pages[0] for page in missing_pages)
+            status, body, headers = missing_pages[0]
+            assert status == 404 and f"<h1>{missing}</h1>" in body
+            assert headers["Content-Type"].startswith("text/html") and headers["Content-Language"] == lang
+
+            paths = [api + f"?lang={lang}&to={revision}" for revision in (2, 0, 1)]
+            earlier_json, invalid_json, missing_json = visit(home, paths)
+            assert [item[0] for item in (earlier_json, invalid_json, missing_json)] == [200, 400, 404]
+            data = json.loads(earlier_json[1])
+            assert data["current"] == 3 and data["to"] == 2 and data["revisions"] == [2, 3]
+            assert data["article"]["lead"] == "Visible earlier text."
+            assert json.loads(invalid_json[1]) == {"error": invalid}
+            assert json.loads(missing_json[1]) == {"error": missing}
+
+            denied_page, denied_hidden, denied_api = visit(home, [history + "?to=2", unavailable[1], api], "restricted")
+            assert denied_page == denied_hidden
+            status, body, headers = denied_page
+            assert status == 403 and f"<h1>{denied}</h1>" in body
+            assert headers["Content-Type"].startswith("text/html") and headers["Content-Language"] == lang
+            assert Markup(body).tags("form", action=f"/{lang}/wiki/") and "/reader/wiki." not in body
+            assert "peak-amber" not in body and "Private title" not in body
+            assert denied_api[0] == 403 and json.loads(denied_api[1]) == {"error": "Reader unavailable."}
+    print("Bilingual history routes passed for anonymous reads, historical revisions, and reader restrictions.")
 
 
 def suggestion_controls(locale, mountain, lake):
@@ -1005,6 +1073,7 @@ def main():
     assert invalid.tags("input", name="lang", value="en-ca")
     assert invalid.tags("h1", id="query-error")
     detail_checks()
+    history_routes()
     source_fact_language_checks()
     reader_route_checks()
     for test in ("markdown-view.php", "wiki-markdown.php"):
