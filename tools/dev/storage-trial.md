@@ -11,7 +11,7 @@ separate decision.
 
 ## Run
 
-From the repository root, run:
+Use a separate checkout at `44c931a9251b4354940e9150febdbeeefb3c9d80` for this historical experiment. It contains the rehearsal tools and the pinned inventory. Later catalogues deliberately fail the original fingerprint check. From that checkout run the following commands.
 
 ```sh
 python3 -IB tools/dev/storage-trial.py start
