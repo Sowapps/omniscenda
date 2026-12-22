@@ -1,0 +1,72 @@
+{
+  "allowed": true,
+  "facts": [
+    {
+      "id": "measure",
+      "label": "Altitude",
+      "reason": "",
+      "refs": [
+        "source-994b1a66ecfd9f48fd805c05"
+      ],
+      "status": "documented",
+      "value": "1 345 m"
+    }
+  ],
+  "id": "article-c9c63cea27bb9475a7509c25",
+  "kind": "subject",
+  "lang": "fr",
+  "lead": "Le Ben Nevis est le point culminant de Grande-Bretagne. Son altitude est indiquée à 1 345 m sur les cartes.",
+  "leadRefs": [
+    "source-994b1a66ecfd9f48fd805c05"
+  ],
+  "policy": {
+    "attribution": "Ben Nevis",
+    "export": false,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "relations": [],
+  "revision": 1,
+  "sections": [
+    {
+      "heading": "Mesure du sommet",
+      "id": "sec-1",
+      "refs": [
+        "source-994b1a66ecfd9f48fd805c05"
+      ],
+      "text": "Après la remise en état de la borne, un relevé réalisé avec des instruments plus précis a établi l’altitude du point naturel le plus élevé à 1 344,527 m. La valeur cartographique correspond à cette mesure arrondie au mètre près."
+    },
+    {
+      "heading": "Relevé de 1949",
+      "id": "sec-2",
+      "refs": [
+        "source-994b1a66ecfd9f48fd805c05"
+      ],
+      "text": "La mesure précédente datait de 1949 et donnait, après arrondi, une altitude de 1 344 m. Les deux relevés diffèrent de quelques centimètres, un écart suffisant pour modifier l’arrondi. Cet écart ne traduit pas un mouvement géologique."
+    }
+  ],
+  "slug": "article-c9c63cea27bb9475a7509c25",
+  "sources": [
+    {
+      "edition": "Relevé documentaire du 21 décembre 2026",
+      "id": "source-994b1a66ecfd9f48fd805c05",
+      "locator": "https://www.ordnancesurvey.co.uk/blog/britains-tallest-mountain-is-taller — Relevé après restauration de la borne et explication de Mark Greaves",
+      "policy": {
+        "attribution": "Ordnance Survey — Great Britain’s tallest mountain is taller · Relevé documentaire du 21 décembre 2026",
+        "export": false,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Ordnance Survey — Great Britain’s tallest mountain is taller · Relevé documentaire du 21 décembre 2026",
+      "url": ""
+    }
+  ],
+  "title": "Ben Nevis",
+  "type": "Montagne",
+  "variants": {}
+}

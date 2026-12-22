@@ -8,13 +8,11 @@ The static inventory supplies a baseline. Local holds, source uses, restoration 
 
 Rehearse the [paired reservations and media recovery](../current/publication.md) with later notices and real media on each successor host. Compare live redirects, denials, package media types, cached results and restore permissions before activating an instance.
 
-## Reversible layout and publication trials
+## Storage scale and repository publication
 
-Under the [storage trial decision](../../decisions/README.md), retain one repository, independent dossiers and optional cleared assets. Derive a stable path from the persistent ID alone. Compare three and four fixed prefix levels, preferring four for the trial. Test explicit format migrations to five, six and other supported depths without moving a live catalogue. Preserve IDs, aliases, history, dependency scope, homonyms and the project record. Compare a clean reconstruction with an upgrade and a rollback. A missing parent must not block an independently supported subject.
+The four-level repository format, migration, attachment integrity and linked reading views are documented in [current publication](../current/publication.md#knowledge-source-and-delivery). Use the [prior architecture results](../../design/storage.md) as baseline. Measure targeted checkout, directory growth, history, global index updates and dependency changes before making any scale commitment. Exercise changing historical permissions separately from preserving prior Git editions. Preserve reimport identities and investigate reconciliation of separate proposals for the same concept.
 
-Demonstrate reproducible Markdown from structured content, navigable theme links and bounded reads with exact revision and asset verification. Measure path and history costs separately. Keep derived indexes replaceable. Prove a single correction need not rebuild unrelated records. A small trial cannot establish capacity for billions of items.
-
-Exercise automatic commit preparation only in a disposable repository. Reconcile applied decisions, publication eligibility, deduplication, interruptions, withdrawal and restore before considering live activation. Neither a layout nor an automatic publication policy has been adopted.
+Connect eligible applied revisions to repository publication only under a separate decision. Trial evidence covers interruption and duplicate suppression on disposable data. Qualify repository eligibility separately from reader export permission, including corrections, withdrawal, restoration, concurrent decisions and incomplete receipts. Keep automatic publication disabled until adopted.
 
 ## Complete data adaptation
 

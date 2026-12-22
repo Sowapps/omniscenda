@@ -13,7 +13,8 @@ import tempfile
 from zipfile import ZipFile, ZipInfo
 
 
-ARTICLE_ID = re.compile(r"article-[0-9a-f]{24}")
+ID_DIGITS = 24
+ARTICLE_ID = re.compile(rf"article-([0-9a-f]{{{ID_DIGITS}}})")
 HASH = re.compile(r"[0-9a-f]{64}")
 FILENAME = re.compile(r"[a-z0-9][a-z0-9-]*\.json")
 MANIFEST = "knowledges.sha256"
@@ -41,8 +42,9 @@ def sha(data):
     return hashlib.sha256(data).hexdigest()
 
 
-def encode(value):
-    return (json.dumps(value, ensure_ascii=False, sort_keys=True, indent=2) + "\n").encode()
+def encode(value, *, sort_keys=True):
+    """Sort delivery payloads by default. Reference imports must preserve their original field order."""
+    return (json.dumps(value, ensure_ascii=False, sort_keys=sort_keys, indent=2, allow_nan=False) + "\n").encode()
 
 
 def unique_object(pairs):
@@ -169,7 +171,7 @@ def load_inventory(root):
     manifest = read_regular(root / MANIFEST)
     files = {}
     identities = {}
-    for path in sorted(directory.glob("*.json")):
+    for path in sorted(directory.iterdir()):
         require(matches(FILENAME, path.name), "Invalid repository filename.")
         data = read_regular(path)
         entry = decode(data)
@@ -214,6 +216,24 @@ def authorization(scope):
                 "Invalid identity authorization.")
 
 
+def check_revision_advance(old_versions, new_versions):
+    require(max(new_versions) > max(old_versions), "Stale or divergent revision.")
+    for revision in old_versions.keys() & new_versions.keys():
+        old_article, old_event = old_versions[revision]
+        new_article, new_event = new_versions[revision]
+        require(encode(old_article) == encode(new_article), "Divergent historical revision.")
+        require(old_event == new_event, "Divergent historical event.")
+    return sorted(old_versions.keys() - new_versions.keys())
+
+
+def check_targets(current):
+    present = {row["id"] for row in current} | {"omniscenda"}
+    for row in current:
+        for relation in row["relations"]:
+            require(isinstance(relation["target"], str) and relation["target"] in present,
+                    "Missing current relation target in " + row["id"] + ". Include its reviewed revision.")
+
+
 def plan(snapshot, scope, files, identities):
     events = projection(snapshot)
     authorization(scope)
@@ -221,6 +241,7 @@ def plan(snapshot, scope, files, identities):
     changes = []
     for identity, item in sorted(scope.items()):
         action = item["action"]
+        omitted = []
         old_name, old_entry = identities.get(identity, (None, None))
         name = old_name or f"{identity}.json"
         before = files.get(old_name)
@@ -245,13 +266,7 @@ def plan(snapshot, scope, files, identities):
                 operation = "revise" if old_entry else "restore" if action == "restore" else "add"
                 if old_entry and after != before:
                     require(action == "upsert", "Restoration would replace an existing identity.")
-                    old_versions = entry_revisions(old_entry, identity)
-                    require(max(new_versions) > max(old_versions), "Stale or divergent revision.")
-                    for revision in old_versions.keys() & new_versions.keys():
-                        old_article, old_event = old_versions[revision]
-                        new_article, new_event = new_versions[revision]
-                        require(encode(old_article) == encode(new_article), "Divergent historical revision.")
-                        require(old_event == new_event, "Divergent historical event.")
+                    omitted = check_revision_advance(entry_revisions(old_entry, identity), new_versions)
                 require(old_name is not None or name not in files, "Repository filename collision.")
             if before == after:
                 operation = "unchanged"
@@ -265,13 +280,11 @@ def plan(snapshot, scope, files, identities):
             raise Conflict(f"{identity}: {exc}") from None
         changes.append({"id": identity, "operation": operation, "file": name,
                         "before": actual, "after": sha(after) if after is not None else None})
+        if omitted:
+            changes[-1]["omittedRevisions"] = omitted
     require(result, "The repository loader requires a nonempty inventory.")
     current = [decode(data)["article"] for data in result.values()]
-    present = {row["id"] for row in current} | {"omniscenda"}
-    for row in current:
-        for relation in row["relations"]:
-            require(isinstance(relation["target"], str) and relation["target"] in present,
-                    "Missing current relation target in " + row["id"] + ". Include its reviewed revision.")
+    check_targets(current)
     return result, changes
 
 

@@ -1,0 +1,72 @@
+{
+  "allowed": true,
+  "facts": [
+    {
+      "id": "measure",
+      "label": "Altitude",
+      "reason": "",
+      "refs": [
+        "source-946452279419da29bfccd1ec"
+      ],
+      "status": "documented",
+      "value": "4 421 m"
+    }
+  ],
+  "id": "article-098fdf58d6ba713a5ec929d2",
+  "kind": "subject",
+  "lang": "fr",
+  "lead": "Le mont Whitney est un sommet de la Sierra Nevada, à la limite du parc national de Sequoia et de la forêt nationale d’Inyo. Il culmine à 4 421 m, l’altitude la plus élevée des 48 États contigus des États-Unis.",
+  "leadRefs": [
+    "source-946452279419da29bfccd1ec"
+  ],
+  "policy": {
+    "attribution": "Mont Whitney",
+    "export": false,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "relations": [],
+  "revision": 1,
+  "sections": [
+    {
+      "heading": "Un sommet masqué depuis les routes du parc",
+      "id": "sec-1",
+      "refs": [
+        "source-946452279419da29bfccd1ec"
+      ],
+      "text": "La Great Western Divide traverse le centre du parc national de Sequoia du nord au sud. Cette chaîne masque le mont Whitney depuis les routes du parc, alors que le sommet est visible depuis les environs de Lone Pine, sur le versant oriental de la Sierra Nevada."
+    },
+    {
+      "heading": "Deux approches du sommet",
+      "id": "sec-2",
+      "refs": [
+        "source-946452279419da29bfccd1ec"
+      ],
+      "text": "À l’est, l’itinéraire le plus court part de Whitney Portal et parcourt environ 17 km jusqu’au sommet. À l’ouest, le High Sierra Trail part de Giant Forest et couvre environ 100 km à l’aller."
+    }
+  ],
+  "slug": "article-098fdf58d6ba713a5ec929d2",
+  "sources": [
+    {
+      "edition": "Relevé documentaire du 21 décembre 2026",
+      "id": "source-946452279419da29bfccd1ec",
+      "locator": "https://www.nps.gov/seki/planyourvisit/whitney.htm — Rubriques « Seeing Mt. Whitney », « Climbing Mt. Whitney » et « Trail Routes », fiche mise à jour le 25 août 2025",
+      "policy": {
+        "attribution": "National Park Service, Seeing and Climbing Mt. Whitney · Relevé documentaire du 21 décembre 2026",
+        "export": false,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "National Park Service, Seeing and Climbing Mt. Whitney · Relevé documentaire du 21 décembre 2026",
+      "url": ""
+    }
+  ],
+  "title": "Mont Whitney",
+  "type": "Montagne",
+  "variants": {}
+}

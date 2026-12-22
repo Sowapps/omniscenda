@@ -1,0 +1,72 @@
+{
+  "allowed": true,
+  "facts": [
+    {
+      "id": "measure",
+      "label": "Numéro d’inventaire",
+      "reason": "",
+      "refs": [
+        "source-fbb81fca2c5b5e6d55dd8315"
+      ],
+      "status": "documented",
+      "value": "SB 8"
+    }
+  ],
+  "id": "article-8fecfecc01e5fb4f61c413cc",
+  "kind": "subject",
+  "lang": "fr",
+  "lead": "Le Code de Hammurabi est une stèle de basalte portant un texte de lois en langue paléo-babylonienne, gravé en signes cunéiformes. Le Louvre situe sa fabrication en Mésopotamie sous le règne de Hammurabi, entre 1792 et 1750 avant notre ère.",
+  "leadRefs": [
+    "source-fbb81fca2c5b5e6d55dd8315"
+  ],
+  "policy": {
+    "attribution": "Code de Hammurabi",
+    "export": false,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "relations": [],
+  "revision": 1,
+  "sections": [
+    {
+      "heading": "Le roi devant Shamash",
+      "id": "sec-1",
+      "refs": [
+        "source-fbb81fca2c5b5e6d55dd8315"
+      ],
+      "text": "Le relief qui couronne la stèle met Hammurabi face au dieu Shamash. Assis sur un trône, Shamash tend un cercle et un bâton. Pour le Louvre, cette rencontre avec le dieu donne au roi l’autorité de rendre la justice dont le texte livre des exemples."
+    },
+    {
+      "heading": "La découverte à Suse",
+      "id": "sec-2",
+      "refs": [
+        "source-fbb81fca2c5b5e6d55dd8315"
+      ],
+      "text": "La mission archéologique de Jacques de Morgan a découvert la stèle à Suse en 1901–1902. Entrée dans les collections par partage de fouilles, elle est présentée hors vitrine au département des Antiquités orientales du Louvre."
+    }
+  ],
+  "slug": "article-8fecfecc01e5fb4f61c413cc",
+  "sources": [
+    {
+      "edition": "Relevé documentaire du 21 décembre 2026",
+      "id": "source-fbb81fca2c5b5e6d55dd8315",
+      "locator": "https://collections.louvre.fr/ark:/53355/cl010174436 — Numéro d’inventaire (numéro principal) / Description et inscriptions / Caractéristiques matérielles / Lieux et dates / Données historiques / Localisation de l’œuvre",
+      "policy": {
+        "attribution": "Musée du Louvre, Code de Hammurabi · Relevé documentaire du 21 décembre 2026",
+        "export": false,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Musée du Louvre, Code de Hammurabi · Relevé documentaire du 21 décembre 2026",
+      "url": ""
+    }
+  ],
+  "title": "Code de Hammurabi",
+  "type": "Culture et arts",
+  "variants": {}
+}

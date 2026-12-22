@@ -1,0 +1,90 @@
+{
+  "allowed": true,
+  "facts": [
+    {
+      "id": "measure",
+      "label": "Éléments de suspension",
+      "reason": "",
+      "refs": [
+        "source-de114ce2f2377e455e6d35a9"
+      ],
+      "status": "documented",
+      "value": "Câbles ou courroies"
+    }
+  ],
+  "id": "article-2779ba04709ff2f58da3665d",
+  "kind": "subject",
+  "lang": "fr",
+  "lead": "Un ascenseur électrique à traction déplace la cabine en faisant tourner une poulie motrice. Les éléments de suspension sont des câbles ou des courroies qui passent sur cette poulie et portent la cabine et le contrepoids.",
+  "leadRefs": [
+    "source-de114ce2f2377e455e6d35a9",
+    "source-cd12af504a44ed8debbd56d7"
+  ],
+  "policy": {
+    "attribution": "Ascenseur électrique à traction",
+    "export": false,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "relations": [],
+  "revision": 1,
+  "sections": [
+    {
+      "heading": "Mouvement de la cabine et du contrepoids",
+      "id": "sec-1",
+      "refs": [
+        "source-de114ce2f2377e455e6d35a9",
+        "source-cd12af504a44ed8debbd56d7"
+      ],
+      "text": "Lorsque la cabine se déplace verticalement dans la gaine, le contrepoids se déplace en sens opposé. Sa présence réduit l’énergie à fournir."
+    },
+    {
+      "heading": "Liaison entre le moteur et la poulie",
+      "id": "sec-2",
+      "refs": [
+        "source-de114ce2f2377e455e6d35a9",
+        "source-cd12af504a44ed8debbd56d7"
+      ],
+      "text": "Dans une machine avec réducteur, celui-ci relie le moteur électrique à la poulie. Dans une machine sans réducteur, le moteur, le frein et la poulie de traction font partie du même ensemble."
+    }
+  ],
+  "slug": "article-2779ba04709ff2f58da3665d",
+  "sources": [
+    {
+      "edition": "Relevé documentaire du 21 décembre 2026",
+      "id": "source-de114ce2f2377e455e6d35a9",
+      "locator": "https://www.otis.com/en/uk/w/the-basic-workings-of-a-lift — Traction lifts, hoistway and drive",
+      "policy": {
+        "attribution": "Otis · The Basic Workings of a Lift · Relevé documentaire du 21 décembre 2026",
+        "export": false,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Otis · The Basic Workings of a Lift · Relevé documentaire du 21 décembre 2026",
+      "url": ""
+    },
+    {
+      "edition": "Relevé documentaire du 21 décembre 2026",
+      "id": "source-cd12af504a44ed8debbd56d7",
+      "locator": "https://www.otis.com/ar-EG/tools-resources/high-rise-safety-systems — Gearless machine",
+      "policy": {
+        "attribution": "Otis · High-Rise Elevator Safety Systems · Relevé documentaire du 21 décembre 2026",
+        "export": false,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Otis · High-Rise Elevator Safety Systems · Relevé documentaire du 21 décembre 2026",
+      "url": ""
+    }
+  ],
+  "title": "Ascenseur électrique à traction",
+  "type": "Appareil de levage",
+  "variants": {}
+}

@@ -1,14 +1,16 @@
 # Build and review the knowledge catalogue
 
-[Browse the source tree](../../knowledges/README.md). Each approved article lives under a readable directory. Its permanent ID is in `metadata.json`. A rename of a folder confers no authority to change the ID, route, language or revision. Preserve prior folder names on later imports. Keep the index under version control. Rebuilding from installation files alone cannot recover custom folder names. Homonyms retain existing directories and receive a distinct ID suffix when needed. In a lead or paragraph prefix a line beginning with two hashes and a space with a backslash. Add one more backslash if the text already escapes that marker. Withdrawals with incoming links require reviewed changes to all current referring records in the same delivery. Historical links remain intact. Use the index for the mapping and the exact installation filename and record ordering.
+[Browse the source tree](../../knowledges/README.md) by domain, topic and article. Each item has a technical address independent of its title, alias, classification and creation order. Format 2 uses the first four pairs of hexadecimal digits after `article-` and retains the full ID as the last directory. The [Moon](../../knowledges/91/4d/76/3e/article-914d763e7e371008c1d8bc66/README.md) illustrates the reading view. Generate paths with `dossier` in [knowledge.py](knowledge.py).
 
-| File in a subject directory | Purpose |
+The index stores the format and depth once. Each entry retains its original alias, permanent ID, delivery filename and top-level field order. Groups map the same IDs to editorial domain/topic slugs. Keep the index with the source tree. Installation files alone cannot recover prior custom aliases or groups. A fresh incoming ID is listed under the unclassified topic until assigned. Resolve duplicate concepts before assigning a new identity.
+
+| Item | Purpose |
 |---|---|
-| README.md | Title, lead and ordered sections in the original language. A single level-one heading and the level-two section headings separate the fields. |
-| metadata.json | Stable ID, revision, facts, scope, field references, policy, variants and section descriptors in matching order. |
-| sources.json | Public citation records, labels, locators, attribution and permitted actions. |
-| relations.json | Directed links with their support and target IDs. The reader derives reverse navigation. |
-| history.json | Ordered public events. Earlier editions use the same content files under `revisions/<number>/`. |
+| record.json | Current structured article, prose, facts, sources, support, permissions and directed relations. |
+| README.md | Generated full text with citations, navigation and history. |
+| history.json | Ordered public events. |
+| revisions/ | Earlier revision numbers with their structured articles and generated reading views. |
+| assets/ | Optional repository attachments. The local index.json maps each safe lowercase filename to its SHA-256 digest. Keep only reviewed files here. A missing, altered or unlisted attachment fails verification. Assets remain outside the application delivery. |
 
 For the separate project article, bilingual metadata is the source. Its two Markdown pages are verified reading views. The 1,000 research prompts and coverage assessments retain their own [workflow](../../app/catalogue/README.md). The current approved articles have no bundled binary dependencies. Keep private evidence, composition media, history restrictions and [reserved routes](catalogue-routes.md) in controlled custody.
 
@@ -22,7 +24,14 @@ python3 -IB tools/dev/knowledge.py build --output /tmp/os-built-catalogue
 python3 -IB tools/dev/knowledge.py expand --catalogue /tmp/os-built-catalogue --output /tmp/os-reference
 python3 -IB tools/dev/knowledge.py check --source /tmp/os-reference --catalogue /tmp/os-built-catalogue
 python3 -IB tools/dev/tests/knowledge.py
+python3 -IB tools/dev/knowledge.py migrate --depth 5 --output /tmp/os-five
+python3 -IB tools/dev/knowledge.py migrate --source /tmp/os-five --depth 4 --output /tmp/os-four
+python3 -IB tools/dev/knowledge.py migrate --legacy --output /tmp/os-original
 ```
+
+The migration reads both formats. Omitting the depth preserves the existing partition depth, or selects four for a legacy input. Depths 1 through 12 consume complete pairs of the current identifier. Use `--groups FILE` for a complete reviewed mapping. The optional `--legacy` writes a copy in the earlier split format. Preserve the original format 2 index for a later upgrade because the split format cannot store groups. Attached subjects prevent a downgrade. Never replace the reviewed input until the rebuilt projection, link traversal and rollback have been compared. For recovery from installation files without a reference use `expand --fresh` explicitly. Review newly assigned aliases and groups before adoption.
+
+For a subject restored after withdrawal, the delivery process uses the ID as its new installation filename. Restore any prior classification explicitly through the reviewed groups mapping. A restricted public projection can omit previous revisions. The delivery receipt lists those numbers under `omittedRevisions` for each affected ID. Expansion rejects any such difference unless `--omissions FILE` supplies exactly the reviewed mapping from ID to sorted revision numbers. Never reinsert a held revision to resolve a mismatch. A legacy conversion also fails if the old Markdown grammar cannot represent a future structured title or heading without loss.
 
 For an approved editorial change, generate a delivery candidate through the ordinary decision and publication process. Extract only its validated catalogue members into an isolated directory and include the approved project JSON alongside its inventory. Run `expand` on this directory and compare the resulting tree with the reference. Review changed text, provenance, scope, previous revisions, alias reservations and declared withdrawals. Preserve the existing identity mapping for unchanged subjects. Build from the reviewed source and use the [history comparison](reconcile-catalogues.md) before staging the reference and the matching application projection together. Review all deletions explicitly. Do not edit the installed copy independently.
 

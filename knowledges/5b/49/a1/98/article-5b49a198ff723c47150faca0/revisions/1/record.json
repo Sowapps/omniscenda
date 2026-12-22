@@ -1,0 +1,90 @@
+{
+  "allowed": true,
+  "facts": [
+    {
+      "id": "measure",
+      "label": "Hauteur",
+      "reason": "",
+      "refs": [
+        "source-f5845b0fe64bd60ca01419aa"
+      ],
+      "status": "documented",
+      "value": "169,29 m"
+    }
+  ],
+  "id": "article-5b49a198ff723c47150faca0",
+  "kind": "subject",
+  "lang": "fr",
+  "lead": "Le Washington Monument est un obélisque de pierre érigé à Washington, dans la capitale des États-Unis. Il commémore George Washington, premier président du pays.",
+  "leadRefs": [
+    "source-f5845b0fe64bd60ca01419aa",
+    "source-1db89e137180b2f00e88a57c"
+  ],
+  "policy": {
+    "attribution": "Washington Monument",
+    "export": false,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "relations": [],
+  "revision": 1,
+  "sections": [
+    {
+      "heading": "Un chantier en deux phases",
+      "id": "sec-1",
+      "refs": [
+        "source-f5845b0fe64bd60ca01419aa",
+        "source-1db89e137180b2f00e88a57c"
+      ],
+      "text": "Robert Mills a dessiné l’obélisque, dont la première phase de construction s’est déroulée de 1848 à 1854 sous financement privé. Le chantier public, mené de 1876 à 1884, a été achevé par Thomas Casey et le corps du génie de l’armée américaine. Le changement de teinte du parement tient notamment à l’emploi de marbre provenant d’une autre carrière lors de la reprise."
+    },
+    {
+      "heading": "Sommet et niveau d’observation",
+      "id": "sec-2",
+      "refs": [
+        "source-f5845b0fe64bd60ca01419aa",
+        "source-1db89e137180b2f00e88a57c"
+      ],
+      "text": "Le National Park Service donne une hauteur totale d’environ 169,29 m. L’ascenseur dessert une salle d’observation située plus bas, à 152,4 m, au pied de la pointe pyramidale."
+    }
+  ],
+  "slug": "article-5b49a198ff723c47150faca0",
+  "sources": [
+    {
+      "edition": "Relevé documentaire du 21 décembre 2026",
+      "id": "source-f5845b0fe64bd60ca01419aa",
+      "locator": "https://www.nps.gov/wamo/faqs.htm — How tall is the Monument?; What is inside the Washington Monument?; Why does the color change on the outside of the monument?; Is there any steel or rebar in the Washington Monument?",
+      "policy": {
+        "attribution": "National Park Service, Frequently Asked Questions — Washington Monument · Relevé documentaire du 21 décembre 2026",
+        "export": false,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "National Park Service, Frequently Asked Questions — Washington Monument · Relevé documentaire du 21 décembre 2026",
+      "url": ""
+    },
+    {
+      "edition": "Relevé documentaire du 21 décembre 2026",
+      "id": "source-1db89e137180b2f00e88a57c",
+      "locator": "https://www.nps.gov/wamo/learn/historyculture/index.htm — Texte d’ouverture sous History & Culture, paragraphes sur George Washington et les deux phases de construction",
+      "policy": {
+        "attribution": "National Park Service, History & Culture — Washington Monument · Relevé documentaire du 21 décembre 2026",
+        "export": false,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "National Park Service, History & Culture — Washington Monument · Relevé documentaire du 21 décembre 2026",
+      "url": ""
+    }
+  ],
+  "title": "Washington Monument",
+  "type": "Monument",
+  "variants": {}
+}

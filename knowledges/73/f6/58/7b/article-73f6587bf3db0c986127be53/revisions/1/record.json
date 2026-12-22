@@ -1,0 +1,90 @@
+{
+  "allowed": true,
+  "facts": [
+    {
+      "id": "measure",
+      "label": "Rayon moyen volumétrique",
+      "reason": "",
+      "refs": [
+        "source-342cb54ce3523cef9eedc017"
+      ],
+      "status": "documented",
+      "value": "6 371,000 km"
+    }
+  ],
+  "id": "article-73f6587bf3db0c986127be53",
+  "kind": "subject",
+  "lang": "fr",
+  "lead": "La Terre est la troisième planète à partir du Soleil et la plus grande des quatre planètes rocheuses. Son océan mondial couvre environ 71 % de sa surface.",
+  "leadRefs": [
+    "source-342cb54ce3523cef9eedc017",
+    "source-e2a342821f3efa8251c94ff3"
+  ],
+  "policy": {
+    "attribution": "Terre",
+    "export": false,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "relations": [],
+  "revision": 1,
+  "sections": [
+    {
+      "heading": "Dimensions du globe",
+      "id": "sec-1",
+      "refs": [
+        "source-342cb54ce3523cef9eedc017",
+        "source-e2a342821f3efa8251c94ff3"
+      ],
+      "text": "Le rayon équatorial terrestre mesure 6 378,137 km et le rayon polaire 6 356,752 km. Cet écart d’un peu plus de 21 km traduit l’aplatissement du globe aux pôles."
+    },
+    {
+      "heading": "Inclinaison et saisons",
+      "id": "sec-2",
+      "refs": [
+        "source-342cb54ce3523cef9eedc017",
+        "source-e2a342821f3efa8251c94ff3"
+      ],
+      "text": "L’axe de rotation de la Terre est incliné d’environ 23,4° par rapport à la perpendiculaire au plan de son orbite. Quand un hémisphère penche vers le Soleil, il reçoit des rayons plus directs et connaît l’été, tandis que l’autre connaît l’hiver."
+    }
+  ],
+  "slug": "article-73f6587bf3db0c986127be53",
+  "sources": [
+    {
+      "edition": "Relevé documentaire du 21 décembre 2026",
+      "id": "source-342cb54ce3523cef9eedc017",
+      "locator": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html — Bulk parameters, lignes des trois rayons et de l’aplatissement",
+      "policy": {
+        "attribution": "NASA NSSDC — Earth Fact Sheet · Relevé documentaire du 21 décembre 2026",
+        "export": false,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "NASA NSSDC — Earth Fact Sheet · Relevé documentaire du 21 décembre 2026",
+      "url": ""
+    },
+    {
+      "edition": "Relevé documentaire du 21 décembre 2026",
+      "id": "source-e2a342821f3efa8251c94ff3",
+      "locator": "https://science.nasa.gov/earth/facts/ — Présentation après Quick Facts, Orbit and Rotation, Surface",
+      "policy": {
+        "attribution": "NASA Science — Facts About Earth · Relevé documentaire du 21 décembre 2026",
+        "export": false,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "NASA Science — Facts About Earth · Relevé documentaire du 21 décembre 2026",
+      "url": ""
+    }
+  ],
+  "title": "Terre",
+  "type": "Planète",
+  "variants": {}
+}
