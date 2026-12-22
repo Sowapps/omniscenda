@@ -6,7 +6,7 @@ The inventory trial can preserve the submitted public catalogue. It cannot certi
 
 ## Regression checks
 
-Repeat a late media conversion failure in an optional and a mandatory figure for reading and export. Preserve the authorized article on optional failure and refuse an unsafe mandatory projection. In the pilot discography compare an independent prose change with loss of a source dependency. Preserve supported rows and revalidate each album association against exact inputs before display. Do not silently relax evidence pins.
+Exercise future media formats against the [optional failure contract](../current/composition.md). In the pilot discography compare an independent prose change with loss of a source dependency. Preserve supported rows and revalidate each album association against exact inputs before display.
 
 ## Historical source · e914c31
 

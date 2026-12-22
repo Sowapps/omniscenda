@@ -8,8 +8,8 @@ Reconcile each identified gap against the preserved contract below. The operator
 
 ## Recovery regression cases
 
-- Under restricted mode test a founder, a personal delegate with every general reader grant, another missing R13, a suspended delegate and a visitor. Verify the wiki, legacy reader, media, package and direct operation routes separately. Require the complete session for composed surfaces and leave documents such as O21 outside the reading grant set.
-- Compare public and restricted OpenAPI with the actual dispatcher, including nine reader paths, session Origin, request framing, status and content type. Exercise old and current vendor media types explicitly. Record any deliberate incompatibility and handling before changing negotiation.
+- Verify the [delegated reader](../current/access.md#restricted-composed-reader) through each hosted gateway after changes in grant or routing configuration. Compare direct bearer operations against composed session access.
+- Compare public and restricted OpenAPI with the actual dispatcher, including nine reader paths, session Origin, request framing, status and content type. Maintain the [package compatibility check](../current/reader.md).
 - Exercise competing short and long quota windows, lost receipts, interrupted attempts, revised authorization, higher withdrawal watermarks, stale restores and matching restricted projections. Record exact software, profile and authority, expected result, observed denial or success, receipt and remaining uncertainty for each case.
 
 ## Historical source · e914c31

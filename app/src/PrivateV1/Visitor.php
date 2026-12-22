@@ -25,7 +25,10 @@ final class Visitor
             $identity = Application::call($home, 'O01', '{}', ['session'=>$request->cookies->get('os_session')]);
             $actor = json_decode($identity->getContent(), true, 16, JSON_THROW_ON_ERROR);
             // Legacy pages can compose all visitor views, including history, media and exports.
-            $needed = array_keys(array_filter(Application::operations(), static fn($op)=>$op['access'] === 'public'));
+            $needed = array_keys(array_filter(Application::operations(),
+                static fn(array $op, string $id): bool => str_starts_with($id, 'R') && $op['access'] === 'public',
+                ARRAY_FILTER_USE_BOTH
+            ));
             if (!$identity->isSuccessful() || array_diff($needed, $actor['actions'] ?? [])) {
                 return new JsonResponse(['error'=>'Full reader access required.'], 403);
             }
@@ -36,7 +39,7 @@ final class Visitor
             return new JsonResponse(['error'=>'Reader unavailable.'], 403);
         }
         if (getenv('OS_PAGE_MODE') === 'legacy' && $path === '/api/reader/package'
-            && str_contains(strtolower((string)$request->headers->get('Accept')), 'application/vnd.os.')) {
+            && PageHttp::requestsPackage($request)) {
             return new JsonResponse(['error'=>'Composed edition unavailable.'], 406);
         }
         if (PageHttp::handles($request, $path)) {

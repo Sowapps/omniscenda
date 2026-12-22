@@ -11,6 +11,14 @@ final class PageHttp
 {
     private const MEDIA_TYPE = 'application/vnd.os.pages+json';
 
+    private const PREVIOUS_TYPE = 'application/vnd.uk.pages+json';
+
+    public static function requestsPackage(Request $request): bool
+    {
+        $accept = strtolower((string)$request->headers->get('Accept'));
+        return str_contains($accept, 'application/vnd.os.') || str_contains($accept, 'application/vnd.uk.');
+    }
+
     public static function handles(Request $request, string $path): bool
     {
         if (getenv('OS_PAGE_MODE') === 'legacy') {
@@ -21,7 +29,7 @@ final class PageHttp
             || preg_match(ReadingHttp::ROUTE, $path)
             || str_starts_with($path, '/media/')
             || preg_match('~^/(fr|en)/(wiki|help)(/|$)~D', $path)
-            || ($path === '/api/reader/package' && str_contains(strtolower((string)$request->headers->get('Accept')), 'application/vnd.os.'));
+            || ($path === '/api/reader/package' && self::requestsPackage($request));
     }
 
     public static function library(string $home, string $lang, bool $export): array
@@ -102,7 +110,8 @@ final class PageHttp
             return PageMedia::response($assets, $path, $r);
         }
         $whole = $path === '/api/reader/package';
-        if ($whole && strtolower(trim((string)$r->headers->get('Accept'))) !== self::MEDIA_TYPE) {
+        $type = strtolower(trim((string)$r->headers->get('Accept')));
+        if ($whole && !in_array($type, [self::MEDIA_TYPE, self::PREVIOUS_TYPE], true)) {
             throw new DomainException('Unsupported package.', 406);
         }
         $api = str_starts_with($path, '/api/');
@@ -153,7 +162,8 @@ final class PageHttp
             $package = PagePackage::make($pages, $library['assets'], $requested, $edition, $id, $params['node'] ?? null, (int)$schema);
             return new JsonResponse($package, 200, [
                 'Content-Disposition'=>'attachment; filename="omniscenda.json"',
-                'Content-Type'=>$whole ? self::MEDIA_TYPE : 'application/json',
+                'Content-Type'=>$whole ? $type : 'application/json',
+                'Vary'=>'Accept',
             ]);
         }
         if ($path === "/$lang/wiki") {

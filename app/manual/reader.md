@@ -59,7 +59,7 @@ To export a complete authorized edition use `{"scope":"edition"}`. For one extra
 
 `snapshot:list` with `scope=general` lists the current edition and dated groups of permitted article revisions. Filter by ISO `date` or follow `next` as `cursor`. A group identifies publication and correction events. Open its members with R08. Only the current edition is an export snapshot.
 
-Default wiki and public reading routes need no credentials. With `OS_READER_MODE=restricted`, sign in at `/reader/versions`. Composed wiki pages require every general public reading grant. A known limitation also checks the nondelegable API-description operation, so a fully authorized personal reader can still receive 403. Individual operations accept their specific grant with a bearer key or session. Legacy access without that session stays closed.
+Default wiki and public reading routes need no credentials. With `OS_READER_MODE=restricted`, sign in at `/reader/versions`. Composed wiki pages require every general public reading grant. The API description operation O21 is separate. A missing reader operation or suspended session denies access. Individual operations accept their specific grant with a bearer key or session. Legacy access without that session stays closed.
 
 The console command `php bin/console export:verify` reads an R12 JSON object up to 64 MiB from standard input or `--input FILE`. It needs neither a key nor a running or installed instance.
 
@@ -70,3 +70,5 @@ Work from the application directory. Keep packages and the private copy outside 
 - [page-refresh.py](../bin/page-refresh.py) compares a previous and current package. Pin the expected digest independently and use `--refresh DEST.json` only for compatible selections. Exit 2 reports incompatible selections.
 - [repository.py](../bin/repository.py) adds, checks, compares and restores packages. Record each new index digest independently and check it on subsequent reads. Inspect impact and issue notices before attempting a restore. A blocking notice prevents an unsafe restore. It cannot retrieve a copy already distributed.
 - [clearance.py](../bin/clearance.py) checks explicit uses against the package, an inventory and its trusted digest. Pass the repository and current index for notice checks. Reevaluate existing copies after a withdrawal or expiry. Release instructions remain separate from package integrity.
+
+Send the exact Accept value `application/vnd.os.pages+json` to /api/reader/package for a composed package. The former UK vendor type is accepted with the same scope and its original type. Legacy page mode refuses either with 406.

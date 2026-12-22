@@ -112,10 +112,50 @@ verify(exchange($home,'GET',$path,[],$token)[0] === 403, 'Registration grants no
 verify($code === 200, 'Read grant');
 verify(exchange($home, 'GET', $path, [], $token)[1]['requests'] === [], 'Separate private queues');
 verify(exchange($home, 'GET', $path.'/'.$item['id'], [], $token)[0] === 404, 'Private request');
+
+putenv('OS_READER_MODE=restricted');
+$all = array_keys(array_filter(Application::operations(),
+    static fn(array $op, string $id): bool => str_starts_with($id, 'R') && $op['access'] === 'public',
+    ARRAY_FILTER_USE_BOTH
+));
+$visit = static function (string $url, string $accept = '') use ($home, $token): Symfony\Component\HttpFoundation\Response {
+    $request = Request::create($url, 'GET', [], ['os_session'=>$token], [], ['HTTP_ACCEPT'=>$accept]);
+    return App\PrivateV1\Visitor::serve($request, $url, $home);
+};
+$package = '/api/reader/package';
+$currentType = 'application/vnd.os.pages+json';
+$oldType = 'application/vnd.uk.pages+json';
+foreach ([array_values(array_diff($all, ['R13'])), ['R13']] as $step=>$grant) {
+    [$code] = exchange($home, 'POST', '/v1/grants', ['principal'=>$registered['id'],
+        'actions'=>$grant, 'ceiling'=>1, 'expires'=>time()+600], null, $key);
+    verify($code === 200, 'Read grant registration');
+    verify($visit($wiki)->getStatusCode() === ($step ? 200 : 403), 'Reader decision');
+    if (!$step) {
+        foreach ([$package, '/media/missing', '/api/reader'] as $url) {
+            verify($visit($url, $oldType)->getStatusCode() === 403, 'Partial grants refused');
+        }
+    }
+}
+foreach ([$currentType, $oldType] as $type) {
+    $response = $visit($package, $type);
+    verify($response->getStatusCode() === 200 && $response->headers->get('Content-Type') === $type,
+        'Composed package negotiation');
+    $content = json_decode($response->getContent(), true, 96, JSON_THROW_ON_ERROR);
+    verify(isset($content['pages']) && $content === ($previous ?? $content), 'Same authorized pages');
+    $previous = $content;
+}
+verify($visit($package, 'application/vnd.uk.unknown')->getStatusCode() === 406, 'No silent fallback');
+putenv('OS_PAGE_MODE=legacy');
+verify($visit($package, $oldType)->getStatusCode() === 406, 'Legacy mode isolation');
+putenv('OS_PAGE_MODE');
+putenv('OS_READER_MODE=public');
 $actorPath = '/v1/actors/'.$registered['id'];
 [$code,$hold] = exchange($home,'POST',$actorPath.'/suspensions',
     ['revision'=>1,'scope'=>'*','reason'=>'Pause'],null,$key);
 verify($code === 200, 'Global suspension');
+putenv('OS_READER_MODE=restricted');
+verify($visit($wiki)->getStatusCode() === 403, 'Suspended reader refused');
+putenv('OS_READER_MODE=public');
 [$code] = exchange($home,'POST',$actorPath.'/restorations',
     ['revision'=>2,'scope'=>'*','suspensionId'=>$hold['suspensionId'],'reviewRef'=>'audit-1','reason'=>'Reviewed'],null,$key);
 verify($code === 200, 'Restoration');

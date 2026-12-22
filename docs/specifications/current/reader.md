@@ -4,6 +4,8 @@ Start with [the wiki](wiki.md) and [reading operations](../../../app/manual/read
 
 For automation use [agent reads](../../../app/manual/agent-reads.md) and the enabled registry. Check source and publication restrictions before reusing a result. The optics routes in the historical appendix have a distinct snapshot and export scope. Verify reader, wiki, comparison, paths, agent reads and history cases against the relevant service.
 
+For GET /api/reader/package the exact Accept types `application/vnd.os.pages+json` and `application/vnd.uk.pages+json` select the same authorized composed edition. The response echoes the requested vendor type. Legacy page mode refuses either with 406. An unsupported vendor selection cannot fall through to a different catalogue.
+
 ## Historical source · e914c31
 
 Preserved for comparison. Follow the active contracts above.
