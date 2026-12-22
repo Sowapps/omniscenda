@@ -693,6 +693,16 @@
       ]
     ],
     [
+      "nombre-rationnel",
+      "article-46e93e58c4116f34d793b66e",
+      "article-46e93e58c4116f34d793b66e.json",
+      [
+        "article",
+        "history",
+        "versions"
+      ]
+    ],
+    [
       "nombre-reel",
       "article-c82c1bfcfc57899acf0aa886",
       "article-c82c1bfcfc57899acf0aa886.json",
@@ -1383,6 +1393,7 @@
     "article-3eb9c87cff8134fa43c43cb6": "arts/peinture",
     "article-43b2869ab2148ad7282cab45": "arts/sculpture",
     "article-45b77ead280ba7098e838b37": "techniques/mecanismes",
+    "article-46e93e58c4116f34d793b66e": "mathematiques/nombres",
     "article-4824cf5fa5b82d26b9a2436a": "techniques/instruments",
     "article-4965a7d8cf9ffb7b0f184431": "techniques/mecanismes",
     "article-4bc421c1e20be36fda00e2d5": "architecture/batiments-et-tours",
