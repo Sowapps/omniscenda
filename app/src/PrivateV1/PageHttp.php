@@ -13,6 +13,8 @@ final class PageHttp
 
     private const PREVIOUS_TYPE = 'application/vnd.uk.pages+json';
 
+    private const UNAVAILABLE = ['fr'=>'Page indisponible.', 'en'=>'Page unavailable.'];
+
     public static function requestsPackage(Request $request): bool
     {
         $accept = strtolower((string)$request->headers->get('Accept'));
@@ -83,17 +85,32 @@ final class PageHttp
             if ($status === 503) {
                 error_log('Page delivery failed in ' . basename($e->getFile()) . ' line ' . $e->getLine() . ' (' . $e::class . ')');
             }
-            $message = match ($status) {
-                400 => ['Paramètres incorrects.', 'Invalid parameters.'],
-                404 => ['Page indisponible.', 'Page unavailable.'],
-                406 => ['Version indisponible.', 'Version unavailable.'],
-                409 => ['La version a changé. Relancez la recherche.', 'Edition changed. Restart your search.'],
-                default => ['Service indisponible. Réessayez dans un instant.', 'Service unavailable. Try again shortly.'],
-            };
-            $error = $message[$lang === 'fr' ? 0 : 1];
+            if ($web && $status === 404) {
+                return Http::isWebPath($path) ? self::missingPage($lang)
+                    : new JsonResponse(['error'=>'Route unavailable.'], 404);
+            }
+            $error = (match ($status) {
+                400 => ['fr'=>'Paramètres incorrects.', 'en'=>'Invalid parameters.'],
+                404 => self::UNAVAILABLE,
+                406 => ['fr'=>'Version indisponible.', 'en'=>'Version unavailable.'],
+                409 => ['fr'=>'La version a changé. Relancez la recherche.', 'en'=>'Edition changed. Restart your search.'],
+                default => ['fr'=>'Service indisponible. Réessayez dans un instant.',
+                    'en'=>'Service unavailable. Try again shortly.'],
+            })[$lang];
             return $web ? new Response(WikiHtml::render(null, [], $lang, '', [], ['error'=>$error]), $status)
                 : new JsonResponse(['error'=>$error], $status);
         }
+    }
+
+    public static function missingPage(string $lang): Response
+    {
+        $options = ['error'=>self::UNAVAILABLE[$lang], 'omitReaderAssets'=>getenv('OS_READER_MODE') === 'restricted'];
+        if (getenv('OS_PAGE_MODE') === 'legacy') {
+            $options['homePath'] = "/$lang";
+        }
+        return new Response(WikiHtml::render(null, [], $lang, '', [], $options), 404, [
+            'Content-Type'=>'text/html; charset=utf-8', 'Content-Language'=>$lang,
+        ]);
     }
 
     private static function resolve(string $home, Request $r, string $path, string $lang, array $params): Response

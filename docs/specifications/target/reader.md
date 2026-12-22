@@ -1,5 +1,9 @@
 # Reader and page evolution
 
+## Language entry and error rendering
+
+The [language entry contract](../current/wiki.md#language-entry-and-missing-pages) covers the application and its Apache listener under the [language entry decision](../../decisions/README.md). Include missing files below wiki and help paths, exact decoded parameter names and a restricted fallback independent of protected stylesheets and scripts. Verify the same behavior through the external gateway with an authorized reader, including redirect chains, access denial, expired sessions and the distinction between page and API errors. Anonymous redirects to sign-in cannot establish this result.
+
 ## Catalogue on the home page
 
 Under the [repository catalogue clarification](../../decisions/README.md), verify the [home page contract](../current/wiki.md#navigation) on FORGE. Compare the hosted inventory, home links and the search “montagnes de plus de 4 000 m” against the installed baseline. Check that cited editions are legible and listed once per comparison source. Explain any missing results or local restrictions.

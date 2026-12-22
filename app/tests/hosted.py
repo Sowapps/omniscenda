@@ -14,18 +14,18 @@ def probe(port, origin):
     if not domain or origin != "https://" + domain:
         raise ValueError("Set OS_PUBLIC_ORIGIN to the HTTPS origin without a trailing slash.")
 
-    def get(path, status, *, host=domain, tls=True, headers=None):
+    def get(path, status, *, host=domain, tls=True, headers=None, method="GET"):
         request = {"Host": host, "Accept-Language": "fr"}
         if tls:
             request["X-Forwarded-Proto"] = "https"
         request.update(headers or {})
         conn = http.client.HTTPConnection("127.0.0.1", port, timeout=5)
         try:
-            conn.request("GET", path, headers=request)
+            conn.request(method, path, headers=request)
             response = conn.getresponse()
             body = response.read()
             if response.status != status:
-                raise RuntimeError(f"{path} expected {status}, received {response.status}")
+                raise RuntimeError(f"{method} {path} expected {status}, received {response.status}")
             return response.headers, body
         finally:
             conn.close()
@@ -33,6 +33,38 @@ def probe(port, origin):
     get("/readyz", 200, tls=False)
     if get("/", 302)[0].get("Location") != "/fr/wiki/":
         raise RuntimeError("Unexpected wiki redirect")
+    restricted = os.environ.get("OS_READER_MODE") == "restricted"
+    for language, other in (("fr", "en"), ("en", "fr")):
+        wiki = f"/{language}/wiki/"
+        preferences = {"Accept-Language": other}
+        for root in (f"/{language}", f"/{language}/"):
+            for method in ("GET", "HEAD"):
+                headers, body = get(root, 302, method=method, headers=preferences)
+                if headers.get("Location") != wiki or body:
+                    raise RuntimeError(f"Unexpected language redirect for {method} {root}")
+            headers, _ = get(root, 404, method="POST")
+            if not headers.get("Content-Type", "").startswith("application/json") or headers.get("Location"):
+                raise RuntimeError(f"Unexpected POST response for {root}")
+        headers, body = get(wiki, 303 if restricted else 200, method="HEAD")
+        if body or headers.get("Location") != (f"/reader/versions?lang={language}" if restricted else None):
+            raise RuntimeError(f"Unexpected wiki HEAD response for {wiki}")
+        missing = f"/{language}/unknown-hosted-page"
+        for method in ("GET", "HEAD"):
+            headers, body = get(missing, 404, method=method, headers=preferences)
+            if (not headers.get("Content-Type", "").startswith("text/html")
+                    or headers.get("Content-Language") != language):
+                raise RuntimeError(f"Unexpected localized error for {method} {missing}")
+            if restricted and b"/reader/wiki." in body:
+                raise RuntimeError("Restricted fallback references protected assets")
+            if (method == "GET" and f'<html lang="{language}">'.encode() not in body) or (method == "HEAD" and body):
+                raise RuntimeError(f"Unexpected body for {method} {missing}")
+    headers, _ = get("/fr/?lang=en&q=%C3%A9cho+mix", 302)
+    if headers.get("Location") != "/fr/wiki/?q=%C3%A9cho%20mix":
+        raise RuntimeError("Unexpected language entry query handling")
+    for path in ("/api/unknown", "/v1/unknown", "/missing.css"):
+        headers, body = get(path, 404)
+        if not headers.get("Content-Type", "").startswith("application/json") or not json.loads(body)["error"]:
+            raise RuntimeError(f"Unexpected error for {path}")
     if "HTTPS only" not in json.loads(get("/openapi.json", 200)[1])["info"]["description"]:
         raise RuntimeError("Unexpected API document")
     get("/workspace/", 200)
@@ -43,7 +75,7 @@ def probe(port, origin):
     for private_path in ("/local/adp.sh", "/tools/dev/adp.sh", "/docs/specifications/current/README.md",
                          "/bin/console", "/composer.json"):
         get(private_path, 404)
-    if os.environ.get("OS_READER_MODE") != "restricted":
+    if not restricted:
         if b"Omniscenda" not in get("/fr/wiki/omniscenda", 200)[1]:
             raise RuntimeError("Project article unavailable")
         get("/en/wiki/", 200)
