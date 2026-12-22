@@ -26,6 +26,28 @@ class Reference(unittest.TestCase):
         self.assertIn("omniscenda/README.en.md", self.data)
         self.assertIn("omniscenda/README.md", self.data)
 
+    def test_article_headings_and_names(self):
+        article = K["decode"](self.app["knowledges/" + self.index[0][2]])["article"]
+        article["lead"] += "\n\n## Nested"
+        article["sections"][0]["text"] += "\n\n## Another\n\n\\## Literal"
+        self.assertEqual(K["join_article"](K["split_article"](article), ""), article)
+        raw = self.app["omniscenda.json"]
+        a, b = ("article-" + c * 24 for c in "ab")
+        record = dict(article=article, versions=[], history=[])
+        records = {a: ("a.json", record), b: ("b.json", record)}
+        name = K["folder"](article["title"], b, set())
+        output = K["render"](records, raw, {b: name})
+        rows = K["decode"](output["index.json"])["entries"]
+        self.assertEqual({i: n for n, i, _, _ in rows}, {b: name, a: name + "-" + a})
+
+    def test_bilingual_closed_schema(self):
+        for field in (None, "facts", "sections", "sources"):
+            data = K["decode"](self.app["omniscenda.json"])
+            target = data if not field else data[field] if field == "sources" else data[field][0]
+            target["internal"] = "Excluded note"
+            with self.assertRaises(ValueError):
+                K["project_files"](K["encode"](data))
+
     def test_lost_parts(self):
         for suffix in ("metadata.json", "sources.json", "relations.json", "history.json", "README.md"):
             with self.subTest(suffix=suffix), self.assertRaises((ValueError, KeyError)):

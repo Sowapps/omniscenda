@@ -224,6 +224,21 @@ class DeliveryTests(unittest.TestCase):
         self.success(snapshot(new), scope, "revise", output=True)
         self.assertEqual(json.loads(self.unpack()["old-name.json"]), new)
 
+    def test_withdrawal_requires_reviewed_incoming_links(self):
+        self.other["article"]["relations"].append(
+            dict(kind="related", target=FIRST, label="Example", refs=["source-1"]))
+        self.files["other.json"] = encode(self.other)
+        self.install(self.files)
+        scope = {FIRST: dict(action="withdraw", expected=sha(self.files["old-name.json"]))}
+        self.conflict(snapshot(hidden=[FIRST]), scope, "Missing current relation")
+        self.assertFalse(self.output.exists())
+        revised = entry(SECOND, 2)
+        revised["versions"] = [self.other["article"]]
+        revised["history"] = self.other["history"] + revised["history"]
+        scope[SECOND] = dict(action="upsert", expected=sha(self.files["other.json"]))
+        self.success(snapshot(revised, hidden=[FIRST]), scope, "withdraw", output=True)
+        self.assertEqual(json.loads(self.unpack()["other.json"]), revised)
+
     def test_withdrawal_and_restoration(self):
         scope = {FIRST: dict(action="withdraw", expected=sha(self.files["old-name.json"]))}
         self.conflict(snapshot(self.old), scope, "still public")

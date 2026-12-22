@@ -266,6 +266,12 @@ def plan(snapshot, scope, files, identities):
         changes.append({"id": identity, "operation": operation, "file": name,
                         "before": actual, "after": sha(after) if after is not None else None})
     require(result, "The repository loader requires a nonempty inventory.")
+    current = [decode(data)["article"] for data in result.values()]
+    present = {row["id"] for row in current} | {"omniscenda"}
+    for row in current:
+        for relation in row["relations"]:
+            require(isinstance(relation["target"], str) and relation["target"] in present,
+                    "Missing current relation target in " + row["id"] + ". Include its reviewed revision.")
     return result, changes
 
 

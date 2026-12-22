@@ -16,6 +16,8 @@ The repository [knowledge catalogue](../../../knowledges/README.md) is the sourc
 
 Use [separate media recovery](operations.md) for historical and restricted composition objects. A restored file cannot override a current restriction. A closed application archive and its preview alone cannot supply absent object bytes.
 
+The importer reserves existing names before allocating homonyms and escapes embedded Markdown headings in paragraphs. The bilingual record accepts only its documented fields and local citations. A withdrawal that would orphan a current relation fails before candidate creation. Include any reviewed dependent revisions in the same delivery. Preserve the earlier editions.
+
 ## Historical source · e914c31
 
 Preserved for comparison. Follow the active contracts above.

@@ -1,6 +1,6 @@
 # Build and review the knowledge catalogue
 
-[Browse the source tree](../../knowledges/README.md). Each approved article lives under a readable directory. Its permanent ID is in `metadata.json`. A rename of a folder confers no authority to change the ID, route, language or revision. Preserve prior folder names on later imports. Use the index for the mapping and the exact installation filename and record ordering.
+[Browse the source tree](../../knowledges/README.md). Each approved article lives under a readable directory. Its permanent ID is in `metadata.json`. A rename of a folder confers no authority to change the ID, route, language or revision. Preserve prior folder names on later imports. Keep the index under version control. Rebuilding from installation files alone cannot recover custom folder names. Homonyms retain existing directories and receive a distinct ID suffix when needed. In a lead or paragraph prefix a line beginning with two hashes and a space with a backslash. Add one more backslash if the text already escapes that marker. Withdrawals with incoming links require reviewed changes to all current referring records in the same delivery. Historical links remain intact. Use the index for the mapping and the exact installation filename and record ordering.
 
 | File in a subject directory | Purpose |
 |---|---|

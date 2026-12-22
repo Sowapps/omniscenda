@@ -31,18 +31,64 @@ def folder(title, identity, taken):
     plain = unicodedata.normalize("NFKD", re.sub("[’‘–—]", "-", title.casefold()).replace("œ", "oe"))
     stem = re.sub("[^a-z0-9]+", "-", plain.encode("ascii", "ignore").decode())[:110].strip("-")
     stem = stem or identity
-    return stem if stem not in taken else stem + "-" + identity
+    if stem not in taken:
+        return stem
+    base = stem + "-" + identity
+    candidate = base
+    number = 1
+    while candidate in taken:
+        number += 1
+        candidate = f"{base}-{number}"
+    return candidate
+
+
+def escape_body(text):
+    return re.sub(r"(?m)^(?=\\*## )", lambda _: "\\", text)
+
+
+def unescape_body(text):
+    return re.sub(r"(?m)^\\(?=\\*## )", "", text)
 
 
 def document(title, lead, sections):
+    lead = escape_body(lead)
     return ("# " + title + "\n\n" + lead +
-            "".join("\n\n## " + section["heading"] + "\n\n" + section["text"]
+            "".join("\n\n## " + section["heading"] + "\n\n" + escape_body(section["text"])
                     for section in sections) + "\n").encode()
 
 
 def project_files(raw):
     record = decode(raw)
-    require(record["id"] == "omniscenda", "Unexpected project record.")
+    def text(value):
+        return isinstance(value, str) and bool(value.strip())
+
+    def pair(values):
+        return isinstance(values, list) and len(values) == 2 and all(map(text, values))
+
+    require(isinstance(record, dict) and record.keys() == {
+        "id", "title", "lead", "type", "sections", "facts", "sources"}
+        and record["id"] == "omniscenda" and text(record["title"])
+        and pair(record["type"]) and pair(record["lead"]), "Invalid project metadata.")
+    sources = record["sources"]
+    require(isinstance(sources, dict) and sources and all(
+        re.fullmatch(r"[a-z0-9-]+", key) and text(path)
+        and re.fullmatch(r"README\.md|app/manual/[a-z0-9-]+\.md", path)
+        for key, path in sources.items()), "Invalid project source.")
+    seen = set()
+    for field in ("facts", "sections"):
+        require(isinstance(record[field], list) and record[field], "Invalid project collection.")
+        for row in record[field]:
+            require(isinstance(row, dict) and isinstance(row.get("refs"), list) and row["refs"]
+                    and all(text(ref) and ref in sources for ref in row["refs"]),
+                    "Invalid project reference.")
+            if field == "facts":
+                require(row.keys() == {"id", "label", "value", "refs"} and text(row["id"])
+                        and row["id"] not in seen and pair(row["label"]) and text(row["value"]),
+                        "Invalid project fact.")
+                seen.add(row["id"])
+            else:
+                require(row.keys() == {"heading", "text", "refs"} and pair(row["heading"])
+                        and pair(row["text"]), "Invalid project section.")
     result = {"omniscenda/metadata.json": raw}
     for i, name in enumerate(("README.md", "README.en.md")):
         result["omniscenda/" + name] = document(record["title"], record["lead"][i], [
@@ -67,9 +113,11 @@ def join_article(files, prefix):
     require(body.startswith("# ") and body.endswith("\n"), "Invalid Markdown title or terminator.")
     chunks = body[2:-1].split("\n\n## ")
     data["title"], data["lead"] = chunks[0].split("\n\n", 1)
+    data["lead"] = unescape_body(data["lead"])
     require(len(chunks) == len(data["sections"]) + 1, "Section count mismatch.")
     for item, text in zip(data["sections"], chunks[1:]):
         item["heading"], item["text"] = text.split("\n\n", 1)
+        item["text"] = unescape_body(item["text"])
     for field in ("sources", "relations"):
         data[field] = decode(files[prefix + field + ".json"])
     return decode(DELIVERY["encode"](data))
@@ -79,11 +127,12 @@ def render(entries, raw_project, names=None):
     """Expand every revision. Folder names are display labels, never identities."""
     files = project_files(raw_project)
     names = names or {}
+    reserved = {names[key] for key in entries if key in names}
     used = {"omniscenda"}
     index = []
     for identity, (filename, record) in sorted(entries.items()):
         article = record["article"]
-        name = names.get(identity) or folder(article["title"], identity, used)
+        name = names.get(identity) or folder(article["title"], identity, used | reserved)
         require(NAME.fullmatch(name) and name not in used, "Duplicate or unsafe folder.")
         used.add(name)
         prefix = name + "/"

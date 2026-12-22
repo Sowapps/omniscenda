@@ -50,6 +50,8 @@ remaining screen-specific defect explicitly in the affected chapter.
 
 Use [reconciliation](../reconciliation.md) to compare the preserved design with later implementation. Historical examples below are scoped to their original service. They do not automatically add new release obligations.
 
+Recheck the [catalogue importer](../current/publication.md) before new deliveries. Before promotion, test corrections against route-only drift and field-specific citations.
+
 ## Historical source · e914c31
 
 Preserved for comparison. Follow the active contracts above.
