@@ -8,7 +8,7 @@ Reconcile each identified gap against the preserved contract below. The operator
 
 ## Supervised engineering
 
-Use the [measured forecast](../current/operations.md#engineering-forecasts) and retest its assumptions when dependencies or input sizes change. Compare forecasts to actual elapsed time. Maintain the [native client limits](../current/operations.md#engineering-assignments). Recover trustworthy terminal evidence without inferring approval. Exercise a subscription-only independent review without access to private material.
+Use the [measured forecast](../current/operations.md#engineering-forecasts) and retest its assumptions when dependencies or input sizes change. Compare forecasts to actual elapsed time. Maintain the [native client limits](../current/operations.md#engineering-assignments). Recover trustworthy terminal evidence without inferring approval. Require an independent subscription-only review to use just the supplied public context. Check billing status separately from observation coverage.
 
 ## Recovery regression cases
 

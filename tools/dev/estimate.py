@@ -18,6 +18,7 @@ def sample(record, agents):
     rows = {a["name"]: number(a["duration"]) for a in agents}
     initial, cycle = record["parallel"], record["review"]
     if (len(rows) != len(agents) or not initial or not cycle
+            or not all(isinstance(name, str) and name in rows for name in initial + cycle)
             or len(set(initial + cycle)) != len(initial + cycle)):
         raise ValueError("Select distinct assignments and a review cycle")
     dev = max(rows[name] for name in initial)
@@ -33,20 +34,27 @@ def forecast(plan, samples):
     if not capacity:
         raise ValueError("No available slot")
     work = [name for group in plan["groups"] for name in group]
-    if (not all(plan["groups"]) or len(set(work)) != len(work)
-            or not all(isinstance(name, str) and name.strip() for name in work)):
+    if (not all(isinstance(group, list) and group for group in plan["groups"])
+            or not all(isinstance(name, str) and name.strip() for name in work)
+            or len(set(work)) != len(work)):
         raise ValueError("List distinct work items in dependency order")
     counts = dict(round=sum(math.ceil(len(group) / capacity) for group in plan["groups"]),
                   review=number(plan["reviews"], count=True),
                   delivery=number(plan["deliveries"], count=True))
     allowance = sum(number(v) for v in plan["allowances"].values())
     volumes = {name: number(n, count=True) for name, n in plan["volumes"].items()}
-    output = dict(samples=len(samples), items=len(work), counts=counts, volumes=volumes,
+    volume_seconds = 0
+    for name, rate in plan.get("batch_costs", {}).items():
+        size = number(rate["units"], count=True)
+        if not size or name not in volumes:
+            raise ValueError("A measured batch needs a positive size and a known volume")
+        volume_seconds += math.ceil(volumes[name] / size) * number(rate["seconds"])
+    output = dict(batch_seconds=volume_seconds, samples=len(samples), items=len(work), counts=counts, volumes=volumes,
                   allowances=plan["allowances"])
     for label, fn in (("median", median), ("maximum", max)):
         unit = {k: fn(s[k] for s in samples) for k in counts}
-        total = sum(unit[k] * counts[k] for k in counts)
-        output[label] = dict(unit=unit, measured_model_seconds=round(total, 3),
+        total = volume_seconds + sum(unit[k] * counts[k] for k in counts)
+        output[label] = dict(unit=unit, estimated_seconds=round(total, 3),
                              minutes=5 * math.ceil((total + allowance) / 300))
     return output
 
@@ -59,10 +67,13 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("plan", type=Path)
     path = parser.parse_args().plan
-    plan = load(path)
-    samples = [sample(row, load(path.parent / row["receipt"])["agents"])
-               for row in plan["history"]]
-    print(json.dumps(forecast(plan, samples), indent=2, allow_nan=False))
+    try:
+        plan = load(path)
+        samples = [sample(row, load(path.parent / row["receipt"])["agents"])
+                   for row in plan["history"]]
+        print(json.dumps(forecast(plan, samples), indent=2, allow_nan=False))
+    except (ValueError, KeyError, TypeError, AttributeError, OSError, OverflowError) as error:
+        parser.error(str(error))
 
 
 if __name__ == "__main__":

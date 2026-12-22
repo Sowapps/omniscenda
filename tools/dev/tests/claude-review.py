@@ -56,7 +56,7 @@ class ClaudeReviewTests(unittest.TestCase):
         stack.enter_context(patch('shutil.which',return_value='/fixture/claude'))
         stack.enter_context(patch.object(capacity,'STATE',self.folder.parent))
         stack.enter_context(patch.object(capacity,'RESERVE',0))
-        stack.enter_context(patch.dict(record.__globals__,STATE=self.root,subscription_status=lambda: (False, [])))
+        stack.enter_context(patch.dict(record.__globals__,STATE=self.root,subscription_status=lambda: (True, [])))
         stack.enter_context(patch.dict(launcher,resolve=lambda args: [self.job], quota=self.quota))
         stack.enter_context(patch.dict(os.environ,ANTHROPIC_API_KEY='fixture',GITHUB_TOKEN='fixture'))
 
@@ -105,10 +105,17 @@ class ClaudeReviewTests(unittest.TestCase):
         self.assertEqual(self.calls,['auth','before','client','checkpoint','after'])
         row = self.status()
         self.assertEqual((row['state'],row['exit_code']),('exited',0))
-        self.assertEqual(row['account'],dict(before=[],after=[],checkpoints=1,available=0))
+        self.assertEqual(row['account'],dict(before=[],after=[],checkpoints=1,available=0,
+            missing_minutes={'before':[300,10080], 'after':[300,10080]}))
         self.assertEqual((self.folder/'REPORT.md').read_text(),'Review fixture')
         self.assertEqual(list((self.folder/'work').iterdir()),[])
         self.assertEqual(capacity.report()['active'],[])
+
+    def test_declared_billing_is_insufficient(self):
+        for status in (lambda: (False, []), lambda: (_ for _ in ()).throw(TimeoutError())):
+            with patch.dict(record.__globals__,subscription_status=status), self.assertRaises(ValueError):
+                execute(self.args)
+            self.assertFalse(self.folder.exists())
 
     def test_exhausted_before(self):
         self.quota_phases['before'] = self.exhausted()

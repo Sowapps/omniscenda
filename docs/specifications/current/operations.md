@@ -2,7 +2,7 @@
 
 ## Engineering assignments
 
-The [supervisor](../../../tools/dev/agents/README.md) runs bounded native Codex assignments or tool-free Claude reviews with explicit public input. Unknown readings are recorded and do not stop work. Confirmed exhaustion blocks new work and stops the affected running client. An unavailable account or unverified billing authority prevents a Claude review. A successful report still needs independent disposition.
+The [supervisor](../../../tools/dev/agents/README.md) runs bounded native Codex assignments or tool-free Claude reviews with explicit public input. Unknown readings are recorded and do not stop work. Confirmed exhaustion blocks new work and stops the affected running client. The native client must confirm that extra usage is disabled before a Claude review. A subsequent indication of enabled billing halts it. Missing numeric windows alone do not prevent review. A successful report still needs independent disposition.
 
 ## Engineering forecasts
 

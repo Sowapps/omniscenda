@@ -69,7 +69,7 @@ def claude_review(cmd, cwd, env, context, report, seconds, checkpoint, lock, *, 
                 while True:
                     now = time.monotonic()
                     if now>=next_check:
-                        require(checkpoint(),'Claude quota exhausted at checkpoint')
+                        require(checkpoint(),'Claude quota exhausted at checkpoint or billing changed')
                         next_check = time.monotonic()+interval
                         continue
                     try:
@@ -148,7 +148,8 @@ def execute(args):
             role['check_model'](job)
         samples = dict(before=None, after=None, checkpoints=0, available=0)
         require(quota(engine,'before',args.issue,samples=samples),
-                'Claude quota exhausted before review' if engine=='claude' else 'Codex quota exhausted')
+                'Claude extra usage must be disabled and verified' if 'billing_unverified' in samples else
+                f'{engine.title()} quota exhausted before review')
         if not folder.exists():
             with tempfile.TemporaryDirectory(dir=capacity.STATE) as staging:
                 delivery=Path(staging)/'task'
@@ -205,7 +206,7 @@ def execute(args):
                 permitted = quota(engine,'after',args.issue,samples=samples)
                 if engine=='claude' and not permitted and code==0:
                     state='interrupted'
-                    raise ValueError('Claude quota exhausted after review')
+                    raise ValueError('Claude quota exhausted after review or billing changed')
             finally:
                 receipt(folder,job,state,code,usage=usage,report_bytes=report_bytes,
                         elapsed_ms=elapsed,brief_bytes=len(job['brief'].encode()),account=samples,**client_metrics)

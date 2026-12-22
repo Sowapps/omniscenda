@@ -92,9 +92,10 @@ def subscription_status():
     raise ValueError("No client usage response")
 
 
-def claude_windows():
+def claude_windows(billing):
     try:
-        _, windows = subscription_status()
+        disabled, windows = subscription_status()
+        billing['extra_usage_off'] = disabled
         if windows:
             return windows
     except (ValueError, KeyError, TypeError, AttributeError, OSError, sp.SubprocessError):
@@ -115,15 +116,15 @@ def status_line_windows():
 
 
 def observe(provider, phase, issue):
-    windows = []
+    windows, billing = [], {}
     try:
-        for minutes, used, end in (codex_windows if provider=='codex' else claude_windows)():
+        for minutes, used, end in (codex_windows() if provider=='codex' else claude_windows(billing)):
             if (type(minutes) is int and minutes>0 and type(used) in (float,int)
                     and 0<=used<=100 and type(end) is int and time.time()<end):
                 windows.append(dict(minutes=minutes,used_percent=used,renewal=end))
     except (ValueError,TypeError,AttributeError,OSError,KeyError,RecursionError,sp.SubprocessError):
         windows = []
-    return dict(provider=provider,phase=phase,issue=issue,windows=windows,
+    return dict(provider=provider,phase=phase,issue=issue,windows=windows,**billing,
                 time=datetime.now(timezone.utc).isoformat(timespec='seconds'))
 
 
@@ -136,12 +137,20 @@ def record(provider, phase, issue, *, samples=None):
             samples['available'] += int(bool(item['windows']))
         else:
             samples[phase] = item['windows']
+        if provider == 'claude' and phase != 'checkpoint':
+            samples.setdefault('missing_minutes', {})[phase] = sorted(
+                {300, 10080} - {row['minutes'] for row in item['windows']})
         if provider == 'claude' and exhausted:
             samples.setdefault('exhausted_phase',phase)
     STATE.mkdir(mode=0o700,parents=True,exist_ok=True)
     with (STATE/'quota.jsonl').open('a') as log:
         print(json.dumps(item),file=log)
     print(json.dumps(item),flush=True)
+    if provider == 'claude' and samples is not None:
+        off = item.get('extra_usage_off')
+        if off is False or (phase == 'before' and off is not True):
+            samples['billing_unverified'] = phase
+            return False
     return not exhausted
 
 

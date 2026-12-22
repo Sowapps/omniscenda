@@ -15,8 +15,10 @@ class Estimate(unittest.TestCase):
         plan = dict(slots=2, groups=[["a", "b", "c"], ["d"]], reviews=2,
                     deliveries=1, volumes={"items": 900}, allowances={"unknown": 60})
         result = model["forecast"](plan, [sample])
-        self.assertEqual(result["median"]["measured_model_seconds"], 850)
+        self.assertEqual(result["median"]["estimated_seconds"], 850)
         self.assertEqual(result["maximum"]["minutes"], 20)
+        sized = plan | {"batch_costs": {"items": {"units": 400, "seconds": 30}}}
+        self.assertEqual(model["forecast"](sized, [sample])["batch_seconds"], 90)
         for override in (dict(slots=0), dict(groups=[["a"], ["a"]]), dict(reviews=True),
                          dict(allowances=dict(test=float("nan")))):
             with self.assertRaises(ValueError):
