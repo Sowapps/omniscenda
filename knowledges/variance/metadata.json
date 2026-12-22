@@ -1,0 +1,48 @@
+{
+  "allowed": true,
+  "facts": [
+    {
+      "id": "measure",
+      "label": "Diviseur de la variance corrigée d’un échantillon de taille n > 1",
+      "reason": "",
+      "refs": [
+        "source-4eeecf0833be1a8405cb58d2"
+      ],
+      "status": "documented",
+      "value": "n − 1"
+    }
+  ],
+  "id": "article-0cf85dffe244a90a5fd609c5",
+  "kind": "subject",
+  "lang": "fr",
+  "leadRefs": [
+    "source-4eeecf0833be1a8405cb58d2"
+  ],
+  "policy": {
+    "attribution": "Variance",
+    "export": false,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "revision": 1,
+  "sections": [
+    {
+      "id": "sec-1",
+      "refs": [
+        "source-4eeecf0833be1a8405cb58d2"
+      ]
+    },
+    {
+      "id": "sec-2",
+      "refs": [
+        "source-4eeecf0833be1a8405cb58d2"
+      ]
+    }
+  ],
+  "slug": "article-0cf85dffe244a90a5fd609c5",
+  "type": "Notion statistique",
+  "variants": {}
+}

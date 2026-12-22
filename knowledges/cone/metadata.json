@@ -1,0 +1,48 @@
+{
+  "allowed": true,
+  "facts": [
+    {
+      "id": "measure",
+      "label": "Volume du cône circulaire droit",
+      "reason": "",
+      "refs": [
+        "source-e710c128cb82a5a502a14560"
+      ],
+      "status": "documented",
+      "value": "πr²h/3"
+    }
+  ],
+  "id": "article-122d34af10005ee3c924f384",
+  "kind": "subject",
+  "lang": "fr",
+  "leadRefs": [
+    "source-e710c128cb82a5a502a14560"
+  ],
+  "policy": {
+    "attribution": "Cône",
+    "export": false,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "revision": 1,
+  "sections": [
+    {
+      "id": "sec-1",
+      "refs": [
+        "source-e710c128cb82a5a502a14560"
+      ]
+    },
+    {
+      "id": "sec-2",
+      "refs": [
+        "source-e710c128cb82a5a502a14560"
+      ]
+    }
+  ],
+  "slug": "article-122d34af10005ee3c924f384",
+  "type": "Objet géométrique",
+  "variants": {}
+}

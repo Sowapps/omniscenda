@@ -1,0 +1,83 @@
+{
+  "article": {
+    "allowed": true,
+    "facts": [
+      {
+        "id": "measure",
+        "label": "Volume du cône circulaire droit",
+        "reason": "",
+        "refs": [
+          "source-e710c128cb82a5a502a14560"
+        ],
+        "status": "documented",
+        "value": "πr²h/3"
+      }
+    ],
+    "id": "article-122d34af10005ee3c924f384",
+    "kind": "subject",
+    "lang": "fr",
+    "lead": "Une surface conique circulaire finie se forme en reliant un point fixe, le sommet, à chaque point d’un cercle de base. Le sommet se situe hors du plan de ce cercle.",
+    "leadRefs": [
+      "source-e710c128cb82a5a502a14560"
+    ],
+    "policy": {
+      "attribution": "Cône",
+      "export": false,
+      "quote": false,
+      "read": true,
+      "reference": true,
+      "revoked": false
+    },
+    "published": true,
+    "relations": [],
+    "revision": 1,
+    "sections": [
+      {
+        "heading": "Base et hauteur",
+        "id": "sec-1",
+        "refs": [
+          "source-e710c128cb82a5a502a14560"
+        ],
+        "text": "La surface latérale et le disque de base délimitent le solide. La hauteur se mesure perpendiculairement au plan de base depuis le sommet. Le cône est droit si cette perpendiculaire atteint le centre du disque, et oblique dans les autres cas."
+      },
+      {
+        "heading": "Calcul du volume",
+        "id": "sec-2",
+        "refs": [
+          "source-e710c128cb82a5a502a14560"
+        ],
+        "text": "Le volume vaut un tiers du produit de l’aire de base par la hauteur. Pour une base circulaire, il vaut πr²h/3, où r désigne le rayon du disque, h la hauteur perpendiculaire et π la constante pi."
+      }
+    ],
+    "slug": "article-122d34af10005ee3c924f384",
+    "sources": [
+      {
+        "edition": "Relevé documentaire du 22 décembre 2026",
+        "id": "source-e710c128cb82a5a502a14560",
+        "locator": "https://mathworld.wolfram.com/Cone.html — Surface, axe et formules (7) à (10)",
+        "policy": {
+          "attribution": "Wolfram MathWorld · Cone · Relevé documentaire du 22 décembre 2026",
+          "export": false,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "Wolfram MathWorld · Cone · Relevé documentaire du 22 décembre 2026",
+        "url": ""
+      }
+    ],
+    "title": "Cône",
+    "type": "Objet géométrique",
+    "variants": {}
+  },
+  "history": [
+    {
+      "at": "2026-12-22T07:14:01+00:00",
+      "id": "article-122d34af10005ee3c924f384",
+      "op": "correct",
+      "revision": 1
+    }
+  ],
+  "versions": []
+}

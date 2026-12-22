@@ -1,0 +1,101 @@
+{
+  "article": {
+    "allowed": true,
+    "facts": [
+      {
+        "id": "measure",
+        "label": "Somme des angles intérieurs dans le plan euclidien",
+        "reason": "",
+        "refs": [
+          "source-80b8e6db0e31cf5119d5ff9c"
+        ],
+        "status": "documented",
+        "value": "180°"
+      }
+    ],
+    "id": "article-5f75ba1c43b26958d99a08c4",
+    "kind": "subject",
+    "lang": "fr",
+    "lead": "Dans le plan euclidien, un triangle non dégénéré est un polygone convexe à trois côtés et trois sommets. Son contour délimite un intérieur distinct.",
+    "leadRefs": [
+      "source-80b8e6db0e31cf5119d5ff9c",
+      "source-d8f64fbb9e88361da58e182e"
+    ],
+    "policy": {
+      "attribution": "Triangle",
+      "export": false,
+      "quote": false,
+      "read": true,
+      "reference": true,
+      "revoked": false
+    },
+    "published": true,
+    "relations": [],
+    "revision": 1,
+    "sections": [
+      {
+        "heading": "Angles et côtés",
+        "id": "sec-1",
+        "refs": [
+          "source-80b8e6db0e31cf5119d5ff9c",
+          "source-d8f64fbb9e88361da58e182e"
+        ],
+        "text": "Certains côtés ou certains angles peuvent être égaux. Les trois angles intérieurs totalisent 180°. Si l’un est droit, les deux autres se partagent les 90° restants. Le côté opposé à l’angle droit s’appelle l’hypoténuse."
+      },
+      {
+        "heading": "Calcul de l’aire",
+        "id": "sec-2",
+        "refs": [
+          "source-80b8e6db0e31cf5119d5ff9c",
+          "source-d8f64fbb9e88361da58e182e"
+        ],
+        "text": "Pour calculer l’aire, on multiplie les longueurs de deux côtés par le sinus de l’angle qu’ils forment, puis on divise le résultat par deux. Si les côtés choisis sont perpendiculaires, le sinus vaut un et l’aire se réduit à la moitié du produit de leurs longueurs."
+      }
+    ],
+    "slug": "article-5f75ba1c43b26958d99a08c4",
+    "sources": [
+      {
+        "edition": "Relevé documentaire du 22 décembre 2026",
+        "id": "source-80b8e6db0e31cf5119d5ff9c",
+        "locator": "https://mathworld.wolfram.com/Triangle.html — Définition, triangle rectangle et équation (3)",
+        "policy": {
+          "attribution": "Wolfram MathWorld · Triangle · Relevé documentaire du 22 décembre 2026",
+          "export": false,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "Wolfram MathWorld · Triangle · Relevé documentaire du 22 décembre 2026",
+        "url": ""
+      },
+      {
+        "edition": "Relevé documentaire du 22 décembre 2026",
+        "id": "source-d8f64fbb9e88361da58e182e",
+        "locator": "https://mathworld.wolfram.com/TriangleArea.html — Formules (1) à (3)",
+        "policy": {
+          "attribution": "Wolfram MathWorld · Triangle Area · Relevé documentaire du 22 décembre 2026",
+          "export": false,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "Wolfram MathWorld · Triangle Area · Relevé documentaire du 22 décembre 2026",
+        "url": ""
+      }
+    ],
+    "title": "Triangle",
+    "type": "Figure géométrique",
+    "variants": {}
+  },
+  "history": [
+    {
+      "at": "2026-12-22T07:03:27+00:00",
+      "id": "article-5f75ba1c43b26958d99a08c4",
+      "op": "correct",
+      "revision": 1
+    }
+  ],
+  "versions": []
+}

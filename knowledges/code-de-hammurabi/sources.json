@@ -13,5 +13,35 @@
     },
     "title": "Musée du Louvre, Code de Hammurabi · Relevé documentaire du 21 décembre 2026",
     "url": ""
+  },
+  {
+    "edition": "Relevé documentaire du 22 décembre 2026",
+    "id": "source-35660ab70d249938b9edc1c2",
+    "locator": "https://www.louvre.fr/le-code-de-hammurabi — Présentation, roi garant de la justice et cas 196",
+    "policy": {
+      "attribution": "Musée du Louvre · Le Code de Hammurabi · Relevé documentaire du 22 décembre 2026",
+      "export": false,
+      "quote": false,
+      "read": true,
+      "reference": true,
+      "revoked": false
+    },
+    "title": "Musée du Louvre · Le Code de Hammurabi · Relevé documentaire du 22 décembre 2026",
+    "url": ""
+  },
+  {
+    "edition": "Relevé documentaire du 22 décembre 2026",
+    "id": "source-6a21af02215423fa8bc7a0ee",
+    "locator": "https://avalon.law.yale.edu/ancient/hamcode.asp — Traduction de L. W. King, épilogue, paragraphe E-Sagil",
+    "policy": {
+      "attribution": "Yale Law School · Avalon Project, Code of Hammurabi · Relevé documentaire du 22 décembre 2026",
+      "export": false,
+      "quote": false,
+      "read": true,
+      "reference": true,
+      "revoked": false
+    },
+    "title": "Yale Law School · Avalon Project, Code of Hammurabi · Relevé documentaire du 22 décembre 2026",
+    "url": ""
   }
 ]

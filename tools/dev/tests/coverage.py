@@ -26,6 +26,15 @@ class CoverageTests(unittest.TestCase):
         return TOOL["check"](self.inventory, self.requests if requests is None else requests,
                              self.articles if articles is None else articles)
 
+    def test_native_campaign(self):
+        names = {e["requestKey"]: e for e in self.inventory["entries"]}
+        for group in ("geometry", "statistics"):
+            for number in range(1, 11):
+                entry = names[f"math.{group}.{number:02}"]
+                self.assertEqual(entry["status"], "covered")
+                self.assertFalse(entry["gaps"])
+        self.assertGreaterEqual(self.check()["requestsReviewed"], 54)
+
     def test_initial_review(self):
         initial_keys = {
             "computing.formats.03", "heritage.mobility.05", "heritage.mobility.07",
@@ -36,8 +45,12 @@ class CoverageTests(unittest.TestCase):
         self.inventory["entries"] = [
             entry for entry in self.inventory["entries"] if entry["requestKey"] in initial_keys
         ]
+        for entry in self.inventory["entries"]:
+            self.assertGreaterEqual(entry["articleRevision"], 2)
+            anchors = {a for part in entry["covered"] for a in part["anchors"]}
+            self.assertTrue({"sections/sec-3", "sections/sec-4"} <= anchors)
         self.assertEqual(self.check()["matchCounts"], {"literal": 9, "reviewed": 1})
-        self.assertEqual(self.check()["statusCounts"], {"covered": 0, "partial": 9, "uncovered": 1})
+        self.assertEqual(self.check()["statusCounts"], {"covered": 10, "partial": 0, "uncovered": 0})
 
     def test_unaddressable_section_does_not_invalidate_lead(self):
         key = self.entry["articleId"]
@@ -64,6 +77,7 @@ class CoverageTests(unittest.TestCase):
                 TOOL["load_articles"](path)
 
     def test_invalid_statuses_and_anchors(self):
+        self.entry["gaps"] = ["Example of an unresolved detail."]
         for status in ("complete", "covered", "uncovered"):
             with self.subTest(status=status), self.assertRaisesRegex(ValueError, "status"):
                 self.entry["status"] = status

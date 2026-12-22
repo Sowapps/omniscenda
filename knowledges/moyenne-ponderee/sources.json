@@ -1,0 +1,32 @@
+[
+  {
+    "edition": "Relevé documentaire du 22 décembre 2026",
+    "id": "source-4d298c84810177524909d5fd",
+    "locator": "https://mathworld.wolfram.com/WeightedMean.html — Moyenne discrète et poids relatifs",
+    "policy": {
+      "attribution": "Wolfram MathWorld · Weighted Mean · Relevé documentaire du 22 décembre 2026",
+      "export": false,
+      "quote": false,
+      "read": true,
+      "reference": true,
+      "revoked": false
+    },
+    "title": "Wolfram MathWorld · Weighted Mean · Relevé documentaire du 22 décembre 2026",
+    "url": ""
+  },
+  {
+    "edition": "Relevé documentaire du 22 décembre 2026",
+    "id": "source-30d43e589edb4280a1c7530c",
+    "locator": "https://numpy.org/doc/stable/reference/generated/numpy.average.html — Parameters, weights",
+    "policy": {
+      "attribution": "NumPy · numpy.average · Relevé documentaire du 22 décembre 2026",
+      "export": false,
+      "quote": false,
+      "read": true,
+      "reference": true,
+      "revoked": false
+    },
+    "title": "NumPy · numpy.average · Relevé documentaire du 22 décembre 2026",
+    "url": ""
+  }
+]

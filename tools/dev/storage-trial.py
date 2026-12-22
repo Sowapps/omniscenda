@@ -12,8 +12,8 @@ import tempfile
 
 
 CATALOGUE = Path(__file__).absolute().parents[2] / "app/catalogue"
-BASELINE = "3a20d244aba5abf2a5e5c5896112e42ef632efab48d54a214e5dc2abceb7ea26"
-MANIFEST_SHA256 = "cb0664a12a7c204900c0ef99f8c6bc11fe6e3ae8267daa6f3fe8d9012f5e4b82"
+BASELINE = "e9b1bb186d64ccb6281e0e207f4524cc8a3eccb5322b49d0f2a250e677c93b72"
+MANIFEST_SHA256 = "164dd804a768309fe1755bbdf9ab0d39755eb02bd565df64ca33c285e612d9f7"
 DIRECTORY_FLAGS = os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW
 TEMP = Path("/tmp")
 PREFIX = "omniscenda-storage-trial-"
@@ -59,8 +59,8 @@ def baseline():
     inventory = read_file(CATALOGUE / INVENTORY)
     entries = inventory_entries(inventory)
     directory = CATALOGUE / "knowledges"
-    require(len(entries) == 104 and {path.name for path in directory.iterdir()} == entries.keys(),
-            "Source file membership differs from the pinned 104")
+    require(len(entries) == 124 and {path.name for path in directory.iterdir()} == entries.keys(),
+            "Source file membership differs from the pinned 124")
     originals = {INVENTORY: inventory}
     records = {}
     for name, checksum in entries.items():

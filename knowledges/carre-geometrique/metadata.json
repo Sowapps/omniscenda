@@ -1,0 +1,48 @@
+{
+  "allowed": true,
+  "facts": [
+    {
+      "id": "measure",
+      "label": "Nombre d’angles droits",
+      "reason": "",
+      "refs": [
+        "source-15768f2723a4e225ec1c7d2d"
+      ],
+      "status": "documented",
+      "value": "4"
+    }
+  ],
+  "id": "article-a88a3833b93b9749c69ee608",
+  "kind": "subject",
+  "lang": "fr",
+  "leadRefs": [
+    "source-15768f2723a4e225ec1c7d2d"
+  ],
+  "policy": {
+    "attribution": "Carré géométrique",
+    "export": false,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "revision": 1,
+  "sections": [
+    {
+      "id": "sec-1",
+      "refs": [
+        "source-15768f2723a4e225ec1c7d2d"
+      ]
+    },
+    {
+      "id": "sec-2",
+      "refs": [
+        "source-15768f2723a4e225ec1c7d2d"
+      ]
+    }
+  ],
+  "slug": "article-a88a3833b93b9749c69ee608",
+  "type": "Objet géométrique",
+  "variants": {}
+}

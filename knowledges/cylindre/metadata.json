@@ -1,0 +1,48 @@
+{
+  "allowed": true,
+  "facts": [
+    {
+      "id": "measure",
+      "label": "Volume du cylindre circulaire droit",
+      "reason": "",
+      "refs": [
+        "source-d7a24ed418d3f46fc6462ab8"
+      ],
+      "status": "documented",
+      "value": "πr²h"
+    }
+  ],
+  "id": "article-3de52726b17a932febc368c2",
+  "kind": "subject",
+  "lang": "fr",
+  "leadRefs": [
+    "source-d7a24ed418d3f46fc6462ab8"
+  ],
+  "policy": {
+    "attribution": "Cylindre",
+    "export": false,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "revision": 1,
+  "sections": [
+    {
+      "id": "sec-1",
+      "refs": [
+        "source-d7a24ed418d3f46fc6462ab8"
+      ]
+    },
+    {
+      "id": "sec-2",
+      "refs": [
+        "source-d7a24ed418d3f46fc6462ab8"
+      ]
+    }
+  ],
+  "slug": "article-3de52726b17a932febc368c2",
+  "type": "Objet géométrique",
+  "variants": {}
+}

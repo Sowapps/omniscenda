@@ -1,0 +1,51 @@
+{
+  "allowed": true,
+  "facts": [
+    {
+      "id": "measure",
+      "label": "Étendue du coefficient de Pearson défini",
+      "reason": "",
+      "refs": [
+        "source-99a85220d0433887cbe36b53"
+      ],
+      "status": "documented",
+      "value": "De −1 à +1"
+    }
+  ],
+  "id": "article-695c4cee526074bc97eb1711",
+  "kind": "subject",
+  "lang": "fr",
+  "leadRefs": [
+    "source-99a85220d0433887cbe36b53",
+    "source-c7cae98fb61c61b7bcd84119"
+  ],
+  "policy": {
+    "attribution": "Coefficient de corrélation",
+    "export": false,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "revision": 1,
+  "sections": [
+    {
+      "id": "sec-1",
+      "refs": [
+        "source-99a85220d0433887cbe36b53",
+        "source-c7cae98fb61c61b7bcd84119"
+      ]
+    },
+    {
+      "id": "sec-2",
+      "refs": [
+        "source-99a85220d0433887cbe36b53",
+        "source-c7cae98fb61c61b7bcd84119"
+      ]
+    }
+  ],
+  "slug": "article-695c4cee526074bc97eb1711",
+  "type": "Notion statistique",
+  "variants": {}
+}

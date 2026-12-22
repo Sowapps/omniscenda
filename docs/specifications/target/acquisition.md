@@ -1,14 +1,14 @@
 # Acquisition policy and scale
 
-## Native development campaign
+## Follow-up to the native development campaign
 
-Under the [22 December native acquisition decision](../../decisions/README.md), obtain exactly 20 new published subjects through application programmes on the development host. Qualify two real subjects before expanding. Use actual assignments, reservations, source custody, independent reviews and applied decisions. Reuse an existing identity for each of the ten prior coverage gaps. Preserve request origins, publication rules and historical revisions. Measure usage and refusal separately. Check 124 distinct approved subjects, their installed reader projections and the separate project article. No direct authoring of catalogue JSON or simulated decisions.
+The [native acquisition campaign](../current/acquisition.md) under the [22 December decision](../../decisions/README.md) established a baseline for subsequent work. For a future delivery, preserve the origin, applied decision and supporting evidence of each revision. Recheck the selected identities, existing paths and explicit coverage gaps against a fresh installation and an upgrade. Retain the separate project article. Use the application's own editorial workflow and keep the repository projection reproducible.
 
 ## Repository delivery and question coverage
 
 Under the [catalogue intake decision](../../decisions/README.md), extend the [offline repository candidate](../current/acquisition.md) to support composed articles and reconcile divergent editorial origins. Keep private evidence and requests outside Git.
 
-The [current coverage inventory](../current/acquisition.md#requests-discovery-and-capacity) covers the first 34 assessments. Resolve the nine partial answers and one uncovered question before counting them as answered. Check aliases and independent sources before further intake. Reassess coverage with changes to articles or questions.
+The [coverage inventory](../current/acquisition.md#requests-discovery-and-capacity) covers the first 54 assessments. Check aliases and independent sources before further intake. Reassess coverage with changes to articles or questions. Keep unassessed requests separate from gaps in reviewed questions.
 
 The [current handling of explicit properties](../current/acquisition.md) covers provisional targets for a single explicit label. Keep implicit or ambiguous requests outside that fallback.
 
