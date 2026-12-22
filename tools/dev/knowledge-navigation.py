@@ -26,7 +26,7 @@ def _bullets(links):
 
 
 def _group_label(slug):
-    labels = {"geographie": "Géographie", "systeme-solaire": "Système solaire",
+    labels = {"epistemologie": "Épistémologie", "geographie": "Géographie", "systeme-solaire": "Système solaire",
               "batiments-et-tours": "Bâtiments et tours", "telescopes": "Télescopes",
               "mathematiques": "Mathématiques", "geometrie": "Géométrie", "rfc": "RFC",
               "mecanismes": "Mécanismes", "cours-d-eau": "Cours d’eau", "non-classe": "Non classé"}
