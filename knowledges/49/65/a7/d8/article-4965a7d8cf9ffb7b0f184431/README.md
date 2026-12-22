@@ -12,6 +12,10 @@ La cabine et le contrepoids sont suspendus à des câbles ou à des courroies qu
 
 Une cabine lourdement chargée est plus lourde que le contrepoids. En descendant, elle entraîne le moteur, qui produit de l’électricité. L’énergie récupérée sert à recharger les accumulateurs. 〔1, 2〕
 
+## Fiche technique
+
+- Sens du déplacement par rapport à la cabine — Opposé 〔1〕
+
 ## Sources
 
 1. Otis · The Basic Workings of a Lift · Relevé documentaire du 21 décembre 2026 — https://www.otis.com/en/uk/w/the-basic-workings-of-a-lift — Traction lifts, hoistway and drive

@@ -12,6 +12,10 @@ Le lac couvre environ 341 km² et s’étend sur 32 km du nord au sud. La fiche 
 
 À la fin de l’été, les eaux se répartissent en couches, les plus profondes étant plus froides que la couche de surface. Dans le secteur de West Thumb, des sources chaudes et des geysers se déversent dans les eaux froides du lac. 〔1, 2, 3〕
 
+## Fiche technique
+
+- Profondeur maximale selon Park Facts — 131 m 〔1〕
+
 ## Sources
 
 1. National Park Service, Park Facts · Relevé documentaire du 21 décembre 2026 — https://www.nps.gov/yell/planyourvisit/parkfacts.htm — Rubrique « Yellowstone Lake » de la fiche mise à jour le 18 avril 2025

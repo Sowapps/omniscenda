@@ -1,6 +1,6 @@
 # Mississippi (fleuve)
 
-Version 1 · [Version actuelle](../../README.md)
+Archive du dépôt · Version 1 · [Version actuelle](../../README.md)
 
 Le Mississippi traverse le centre des États-Unis depuis le lac Itasca jusqu’au golfe du Mexique. Le Missouri est l’un de ses affluents, tandis que le Mississippi lui-même forme une voie de navigation commerciale. 〔1, 2〕
 
@@ -11,6 +11,10 @@ Le National Park Service estime la longueur du cours principal à environ 3 780 
 ## Navigation commerciale
 
 Les barges empruntent un réseau d’écluses et de barrages sur le haut Mississippi. En aval de Baton Rouge, le chenal entretenu jusqu’à Head of Passes permet aux navires de mer de desservir les ports situés entre La Nouvelle-Orléans et Baton Rouge. 〔1, 2〕
+
+## Fiche technique
+
+- Longueur totale — environ 3 780 km 〔1〕
 
 ## Sources
 

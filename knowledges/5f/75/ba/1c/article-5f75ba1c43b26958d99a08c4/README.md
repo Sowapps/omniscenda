@@ -12,6 +12,10 @@ Certains côtés ou certains angles peuvent être égaux. Les trois angles inté
 
 Pour calculer l’aire, on multiplie les longueurs de deux côtés par le sinus de l’angle qu’ils forment, puis on divise le résultat par deux. Si les côtés choisis sont perpendiculaires, le sinus vaut un et l’aire se réduit à la moitié du produit de leurs longueurs. 〔1, 2〕
 
+## Fiche technique
+
+- Somme des angles intérieurs dans le plan euclidien — 180° 〔1〕
+
 ## Sources
 
 1. Wolfram MathWorld · Triangle · Relevé documentaire du 22 décembre 2026 — https://mathworld.wolfram.com/Triangle.html — Définition, triangle rectangle et équation (3)

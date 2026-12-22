@@ -222,7 +222,8 @@ class DeliveryTests(unittest.TestCase):
                     self.assertFalse(self.output.exists())
         new["versions"].pop(0)
         new["history"].pop(0)
-        self.success(snapshot(new), scope, "revise", output=True)
+        receipt = self.success(snapshot(new), scope, "revise", output=True)
+        self.assertEqual(receipt["changes"][0]["omittedRevisions"], [1])
         self.assertEqual(json.loads(self.unpack()["old-name.json"]), new)
 
     def test_withdrawal_requires_reviewed_incoming_links(self):

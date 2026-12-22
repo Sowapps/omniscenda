@@ -12,6 +12,10 @@ Cette édition, publiée comme STD 98, remplace la RFC 7234 et s’appuie sur la
 
 Lorsqu’il ne peut pas servir une réponse conservée, le cache peut interroger le serveur avec une requête conditionnelle fondée sur un validateur comme ETag. Une réponse 304 permet de mettre à jour les champs de la réponse conservée correspondante et de réutiliser son contenu. 〔1, 2〕
 
+## Fiche technique
+
+- Date de publication — juin 2022 〔1〕
+
 ## Sources
 
 1. RFC Editor, RFC 9111 — HTTP Caching · Relevé documentaire du 21 décembre 2026 — https://www.rfc-editor.org/rfc/rfc9111.txt — En-tête, résumé, § 3–4, § 4.2–4.2.3, § 5.1–5.3 et § 9.1

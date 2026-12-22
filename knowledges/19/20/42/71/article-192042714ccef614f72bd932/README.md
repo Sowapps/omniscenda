@@ -12,6 +12,10 @@ Une station triaxiale enregistre les composantes nord-sud, est-ouest et vertical
 
 En 2015, Ringler et ses collègues ont estimé l’erreur sur la sensibilité en milieu de bande à ±6 % avec un niveau de confiance de 99 %, à partir des amplitudes verticales de microséismes de périodes de 4 à 8 secondes mesurées par des capteurs large bande colocalisés du réseau IRIS/USGS. 〔1, 2, 3〕
 
+## Fiche technique
+
+- Erreur sur la sensibilité en milieu de bande, étude IRIS/USGS de 2015 à 99 % de confiance — ±6 % 〔1〕
+
 ## Sources
 
 1. USGS · Ringler et al., 2015 · Relevé documentaire du 21 décembre 2026 — https://www.usgs.gov/publications/uncertainty-estimates-broadband-seismometer-sensitivities-using-microseisms — Abstract, microseisms, IRIS/USGS

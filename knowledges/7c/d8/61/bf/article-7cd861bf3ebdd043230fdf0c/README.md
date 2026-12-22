@@ -12,6 +12,10 @@ Le parc compte plus de 350 reliefs appelés fells. Parmi ses sommets figurent au
 
 Scafell Pike est aussi un lieu de mémoire des morts de guerre. Une montée directe vers le sommet part de Lake Head, à Wasdale. 〔1, 2〕
 
+## Fiche technique
+
+- Altitude — 978 m 〔1〕
+
 ## Sources
 
 1. National Trust — Climbing Scafell Pike · Relevé documentaire du 21 décembre 2026 — https://www.nationaltrust.org.uk/visit/lake-district/wasdale/climbing-scafell-pike — Introduction et accès depuis Wasdale

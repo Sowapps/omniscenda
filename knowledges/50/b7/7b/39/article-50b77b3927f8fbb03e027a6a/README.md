@@ -12,6 +12,10 @@ Les données faisant autorité sont regroupées en zones. Lorsqu’une partie de
 
 Dans un exemple de la RFC, une requête d’adresse pour BRL.MIL adressée à C.ISI.EDU reçoit un renvoi vers deux serveurs faisant autorité pour MIL. Ce scénario illustre la recherche par renvois successifs, dont les messages sont spécifiés dans le document compagnon, la RFC 1035. 〔1, 2〕
 
+## Fiche technique
+
+- Date de publication — novembre 1987 〔1〕
+
 ## Sources
 
 1. RFC Editor, Domain Names — Concepts and Facilities · Relevé documentaire du 21 décembre 2026 — https://www.rfc-editor.org/rfc/rfc1034.txt — En-tête et § 1, § 2.4, § 4.2.1 et § 6.2.6

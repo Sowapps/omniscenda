@@ -12,6 +12,10 @@ Un parallélogramme à quatre angles droits est un rectangle. Lorsque les quatre
 
 On prend un côté comme base et on utilise la hauteur qui lui correspond. Cette hauteur se mesure perpendiculairement à la base. L’aire est le produit de la longueur de la base par cette hauteur. 〔1〕
 
+## Fiche technique
+
+- Paires de côtés opposés parallèles — 2 〔1〕
+
 ## Sources
 
 1. Wolfram MathWorld · Parallelogram · Relevé documentaire du 22 décembre 2026 — https://mathworld.wolfram.com/Parallelogram.html — Définition, diagonales, aire (4)

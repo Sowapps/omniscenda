@@ -12,6 +12,10 @@ Le rayon moyen volumétrique de Mars dépasse légèrement la moitié de celui d
 
 Une rotation sur elle-même prend environ 24,6 heures, une durée proche de celle de la rotation terrestre. Mars connaît des saisons sous l’effet de l’inclinaison de son axe, et la forme elliptique de son orbite leur donne des durées inégales. 〔1, 2〕
 
+## Fiche technique
+
+- Rayon moyen volumétrique — 3 389,5 km 〔1〕
+
 ## Sources
 
 1. NASA NSSDC — Mars Fact Sheet · Relevé documentaire du 21 décembre 2026 — https://nssdc.gsfc.nasa.gov/planetary/factsheet/marsfact.html — Mars/Earth Comparison → Bulk parameters, lignes des trois rayons

@@ -12,6 +12,10 @@ Le tracé remonte le canyon de Pine Creek puis traverse la falaise. La construct
 
 Le relevé des équipements indique 5 613 pieds pour le tunnel. La conversion donne environ 1 711 mètres. La mention de 1,1 mile dans le guide du parc est un arrondi plus large. 〔1, 2〕
 
+## Fiche technique
+
+- Longueur totale — 1 711 m 〔1〕
+
 ## Sources
 
 1. National Park Service · Zion National Park Profile 2024 · Relevé documentaire du 21 décembre 2026 — https://www.nps.gov/zion/getinvolved/upload/2024-Park-Profile-12092025-reduced.pdf\#page=14 — p. 14, Front-country Facilities, Zion-Mt Carmel Tunnel

@@ -12,6 +12,10 @@ Le télescope spatial James-Webb observe des sources lointaines dans l’infraro
 
 L’expansion de l’Univers décale la lumière émise dans le visible ou l’ultraviolet vers des longueurs d’onde plus grandes. Les spectres permettent de mesurer ce décalage. 〔1〕
 
+## Fiche technique
+
+- Résolution angulaire à 2 µm — Légèrement meilleure que 0,1 seconde d’arc 〔1〕
+
 ## Sources
 
 1. NASA · Webb FAQs · Relevé documentaire du 21 décembre 2026 — https://science.nasa.gov/mission/webb/faqs-full/ — Angular resolution, redshift and scientific instruments

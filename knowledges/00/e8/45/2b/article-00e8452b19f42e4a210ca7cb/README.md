@@ -12,6 +12,10 @@ La profondeur moyenne est d’environ 305 m. Depuis la fin des années 1980, l�
 
 Le Lake Tahoe Hydro Mapper réunit ces observations dans une carte interactive du bassin. Il permet de consulter des données en temps réel sur les débits, la turbidité et les apports de sédiments, ainsi que des données sur l’enneigement provenant du réseau de télémesure SNOTEL. 〔1〕
 
+## Fiche technique
+
+- Profondeur maximale — 501 m 〔1〕
+
 ## Sources
 
 1. U.S. Geological Survey, Nevada Water Science Center, Lake Tahoe Hydro Mapper · Relevé documentaire du 21 décembre 2026 — https://www.usgs.gov/media/images/lake-tahoe-hydro-mapper — Rubrique « Detailed Description », quatre paragraphes, notice datée d’avril 2022 environ

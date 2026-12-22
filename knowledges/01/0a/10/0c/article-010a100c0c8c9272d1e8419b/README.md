@@ -12,6 +12,10 @@ Chaque paire de sommets détermine une arête, ce qui donne six arêtes au total
 
 Chacune des quatre faces triangulaires peut servir de base. Une fois la base choisie, les trois autres faces se rejoignent au quatrième sommet, celui qui se trouve hors du plan de la base. 〔1〕
 
+## Fiche technique
+
+- Nombre de faces triangulaires — 4 〔1〕
+
 ## Sources
 
 1. Wolfram MathWorld · Tetrahedron · Relevé documentaire du 22 décembre 2026 — https://mathworld.wolfram.com/Tetrahedron.html — Définition et description par sommets

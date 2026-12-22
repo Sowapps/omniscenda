@@ -1,6 +1,6 @@
 # Tour Eiffel
 
-Version 1 · [Version actuelle](../../README.md)
+Archive du dépôt · Version 1 · [Version actuelle](../../README.md)
 
 La tour Eiffel a été inaugurée à Paris en 1889, quelques semaines avant l’Exposition universelle. Son sommet accueille des antennes de diffusion dont l’installation a modifié la hauteur de l’ouvrage au fil du temps. 〔1, 2〕
 
@@ -11,6 +11,10 @@ Le projet portait à l’origine le nom de « tour de 300 mètres ». Le 31 mars
 ## Des antennes de télévision à la radio numérique
 
 En 2000, l’ajout d’une antenne UHF et de son support pour la télévision numérique terrestre a porté la hauteur à 324 m. La pose d’une antenne de radio numérique DAB+ en mars 2022 a relevé le point culminant à 330 m. 〔1, 2〕
+
+## Fiche technique
+
+- Hauteur — 330 m 〔1〕
 
 ## Sources
 

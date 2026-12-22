@@ -12,6 +12,10 @@ Cette version respecte les propriétés communes aux versions de QUIC définies 
 
 Les identifiants de connexion permettent de poursuivre un échange sur un nouveau chemin réseau. Dans cette version, la migration est à l’initiative du client. Une connexion peut aussi se poursuivre lorsqu’un équipement de traduction d’adresses change le port UDP associé au client. 〔1, 2〕
 
+## Fiche technique
+
+- Date de publication — mai 2021 〔1〕
+
 ## Sources
 
 1. RFC Editor (IETF) — QUIC: A UDP-Based Multiplexed and Secure Transport · Relevé documentaire du 21 décembre 2026 — https://www.rfc-editor.org/rfc/rfc9000.txt — En-tête, §§ 1–2 et 23.1, entrées QUIC-INVARIANTS, QUIC-TLS et QUIC-RECOVERY

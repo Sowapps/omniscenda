@@ -12,6 +12,10 @@ Le nombre d’espaces en début de ligne marque le niveau d’imbrication. Un ti
 
 Les tabulations sont interdites dans l’indentation pour éviter des lectures divergentes. Cette règle porte sur le retrait des blocs. 〔1〕
 
+## Fiche technique
+
+- Indentation des blocs en YAML 1.2.2 — Espaces 〔1〕
+
 ## Sources
 
 1. YAML Language Development Team · YAML 1.2.2 · Relevé documentaire du 21 décembre 2026 — https://yaml.org/spec/1.2.2/ — Chapters 2, 3 and 6.1

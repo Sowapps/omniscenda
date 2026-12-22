@@ -303,8 +303,6 @@ def scan(path):
 
 def read_catalogue(path):
     manifest, files, entries = DELIVERY["load_inventory"](path)
-    directory = path / "knowledges"
-    require({p.name for p in directory.iterdir()} == files.keys(), "Unexpected delivery files.")
     return catalogue_files(files, manifest, read(path / PROJECT)), entries
 
 
@@ -365,8 +363,9 @@ def write_once(path, files):
     compare(files, scan(path))
 
 
-def check_reimport(before, after):
+def check_reimport(before, after, omissions=None):
     """Do not transfer a reserved filename or rewrite a retained revision during expansion."""
+    missing = {}
     owners = {name: key for key, (name, _) in before.items()}
     for key, (name, row) in after.items():
         require(owners.get(name, key) == key, "Repository filename changed owner.")
@@ -375,7 +374,12 @@ def check_reimport(before, after):
             require(name == previous_name, "Repository identity changed filename.")
             if DELIVERY["encode"](old) != DELIVERY["encode"](row):
                 revisions = DELIVERY["entry_revisions"]
-                DELIVERY["check_revision_advance"](revisions(old, key), revisions(row, key))
+                omitted = DELIVERY["check_revision_advance"](revisions(old, key), revisions(row, key))
+                if omitted:
+                    missing[key] = omitted
+    declared = {} if omissions is None else omissions
+    require(DELIVERY["encode"](missing) == DELIVERY["encode"](declared),
+            "Revision omissions differ from review. Check delivery records before expanding.")
 
 
 def convert(args):
@@ -386,7 +390,7 @@ def convert(args):
         entries, project, names, depth, groups, assets = reference(scan(args.source))
     if expanding:
         expected, candidate = read_catalogue(args.catalogue)
-        check_reimport(entries, candidate)
+        check_reimport(entries, candidate, decode(read(args.omissions)) if args.omissions else None)
         entries = candidate
         project = expected[PROJECT]
     else:
@@ -413,12 +417,15 @@ def main():
     parser.add_argument("--source", type=Path, default=ROOT / "knowledges")
     parser.add_argument("--catalogue", type=Path, default=ROOT / "app/catalogue")
     parser.add_argument("--output", type=Path)
+    parser.add_argument("--omissions", type=Path, help="Exact reviewed ID to omitted revision list for expansion")
     parser.add_argument("--fresh", action="store_true", help="Expand without a source tree or prior aliases")
     parser.add_argument("--depth", type=int, help="Number of two-digit ID partitions")
     parser.add_argument("--groups", type=Path, help="Complete reviewed ID to domain/topic mapping")
     parser.add_argument("--legacy", action="store_true", help="Produce a separate original-format copy")
     args = parser.parse_args()
     conversion = args.action in ("expand", "migrate")
+    if args.omissions and (args.action != "expand" or args.fresh):
+        parser.error("Revision comparison requires expand with a prior source")
     if args.fresh and args.action != "expand":
         parser.error("Only expand accepts --fresh")
     if args.legacy and (args.depth is not None or args.groups):

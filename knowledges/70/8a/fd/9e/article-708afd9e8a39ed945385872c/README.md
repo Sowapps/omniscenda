@@ -12,6 +12,10 @@ Lisa est assise de trois quarts, les mains réunies sur l’accoudoir de son si�
 
 Léonard emporte le portrait en France en 1516. Le Louvre situe probablement son acquisition par François Ier en 1518 et expose aujourd’hui le panneau au département des Peintures. 〔1〕
 
+## Fiche technique
+
+- Numéro d’inventaire — INV 779 〔1〕
+
 ## Sources
 
 1. Musée du Louvre, « Portrait de Lisa Gherardini, épouse de Francesco del Giocondo, dit La Joconde ou Monna Lisa » · Relevé documentaire du 21 décembre 2026 — https://collections.louvre.fr/ark:/53355/cl010062370 — Numéro d’inventaire, Artiste / Auteur, Matière et technique, Date de création et Historique de l’œuvre, paragraphes sur la provenance, l’acquisition et la composition

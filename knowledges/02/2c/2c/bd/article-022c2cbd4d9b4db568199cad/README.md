@@ -12,6 +12,10 @@ Le miroir principal renvoie la lumière vers un miroir secondaire plus petit. Ce
 
 Au début de la mission, après le lancement de 1990, une aberration du miroir principal affectait la netteté des images. 〔1, 2〕
 
+## Fiche technique
+
+- Résolution angulaire en lumière visible — 0,05 seconde d’arc 〔1〕
+
 ## Sources
 
 1. NASA · Hubble Optics · Relevé documentaire du 21 décembre 2026 — https://science.nasa.gov/mission/hubble/observatory/design/optics/ — Optics, mise au point et diamètre angulaire

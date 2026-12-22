@@ -12,6 +12,10 @@ Dans un fluide confiné au repos, une variation de pression se transmet intégra
 
 Une pompe à moteur électrique envoie le fluide au vérin par un système de vannes. Le vérin agit sur la cabine directement ou indirectement. 〔1, 2〕
 
+## Fiche technique
+
+- Force idéale sur le piston — Différence de pression × surface utile 〔1〕
+
 ## Sources
 
 1. OpenStax · College Physics 2e, Pascal’s Principle · Relevé documentaire du 21 décembre 2026 — https://openstax.org/books/college-physics-2e/pages/11-5-pascals-principle — Section 11.5, relationship between forces

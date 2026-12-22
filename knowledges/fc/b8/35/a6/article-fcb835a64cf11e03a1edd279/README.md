@@ -12,6 +12,10 @@ Les formes vectorielles sont définies par leur géométrie. Le dessin peut ains
 
 Une image matricielle conserve sa propre grille de pixels dans le document SVG. À l’agrandissement, cette partie du dessin reste limitée par la résolution de l’image incorporée. 〔1〕
 
+## Fiche technique
+
+- Langage de balisage utilisé par SVG — XML 〔1〕
+
 ## Sources
 
 1. W3C · About SVG · Relevé documentaire du 21 décembre 2026 — https://www.w3.org/Graphics/SVG/About — 2d Graphics in XML

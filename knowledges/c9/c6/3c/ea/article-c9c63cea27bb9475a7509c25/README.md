@@ -12,6 +12,10 @@ Après la remise en état de la borne, un relevé réalisé avec des instruments
 
 La mesure précédente datait de 1949 et donnait, après arrondi, une altitude de 1 344 m. Les deux relevés diffèrent de quelques centimètres, un écart suffisant pour modifier l’arrondi. Cet écart ne traduit pas un mouvement géologique. 〔1〕
 
+## Fiche technique
+
+- Altitude — 1 345 m 〔1〕
+
 ## Sources
 
 1. Ordnance Survey — Great Britain’s tallest mountain is taller · Relevé documentaire du 21 décembre 2026 — https://www.ordnancesurvey.co.uk/blog/britains-tallest-mountain-is-taller — Relevé après restauration de la borne et explication de Mark Greaves

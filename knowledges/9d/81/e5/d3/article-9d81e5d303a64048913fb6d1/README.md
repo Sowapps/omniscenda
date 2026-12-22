@@ -12,6 +12,10 @@ La convention avait été convoquée pour réviser les Articles de la Confédér
 
 Des conventions d’État se prononcent ensuite sur la ratification de la Constitution, et plusieurs demandent qu’on y ajoute des garanties. Le nouveau Congrès se réunit à New York en 1789 et propose dès cette année-là des amendements aux législatures des États. 〔1, 2〕
 
+## Fiche technique
+
+- Date de signature de la Constitution par les délégués à Philadelphie — 1787-09-17 〔1〕
+
 ## Sources
 
 1. National Archives and Records Administration — Constitution of the United States (1787) · Relevé documentaire du 21 décembre 2026 — https://www.archives.gov/milestone-documents/constitution — Notice, quatre paragraphes précédant « More information »

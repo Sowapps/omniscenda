@@ -12,6 +12,10 @@ De Three Forks au Mississippi, le Missouri parcourt environ 3 770 km selon le Na
 
 Le Missouri National Recreational River se situe à la jonction des parties glaciaire et non glaciaire du plateau du Missouri. Sur l’un des tronçons décrits par le National Park Service, des escarpements abrupts dominent la plaine inondable au sud. Sur un autre tronçon, la plaine est large et formée de sédiments sableux déposés par le Missouri depuis le Pléistocène. 〔1, 2〕
 
+## Fiche technique
+
+- Longueur totale — environ 3 770 km 〔1〕
+
 ## Sources
 
 1. National Park Service, Missouri National Recreational River — Natural Features &amp; Ecosystems · Relevé documentaire du 21 décembre 2026 — https://www.nps.gov/mnrr/learn/nature/naturalfeaturesandecosystems.htm — Premier paragraphe ; « Regional Differences », premier paragraphe ; « Geology Of The Missouri National Recreational River », deux paragraphes. Page mise à jour le 24 septembre 2020

@@ -12,6 +12,10 @@ La Great Western Divide traverse le centre du parc national de Sequoia du nord a
 
 À l’est, l’itinéraire le plus court part de Whitney Portal et parcourt environ 17 km jusqu’au sommet. À l’ouest, le High Sierra Trail part de Giant Forest et couvre environ 100 km à l’aller. 〔1〕
 
+## Fiche technique
+
+- Altitude — 4 421 m 〔1〕
+
 ## Sources
 
 1. National Park Service, Seeing and Climbing Mt. Whitney · Relevé documentaire du 21 décembre 2026 — https://www.nps.gov/seki/planyourvisit/whitney.htm — Rubriques « Seeing Mt. Whitney », « Climbing Mt. Whitney » et « Trail Routes », fiche mise à jour le 25 août 2025

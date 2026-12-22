@@ -12,6 +12,10 @@ Le tunnel mesure 11,6 km selon la charte de l’exploitant publiée en 2026. L�
 
 Le tunnel a été ouvert à la circulation le 19 juillet 1965. Fermé après l’accident du 24 mars 1999, il a rouvert le 9 mars 2002 après des travaux de rénovation et de modernisation. La charte de 2026 recense 37 abris pressurisés reliés à une galerie de secours. 〔1, 2〕
 
+## Fiche technique
+
+- Longueur totale — 11,6 km 〔1〕
+
 ## Sources
 
 1. Tunnel du Mont Blanc – GEIE — Charte des services du Tunnel du Mont Blanc (2026) · Relevé documentaire du 21 décembre 2026 — https://www.tunnelmb.net/public/files/301/01--carta-dei-servizi-fra-2026.pdf\#page=6 — Pages 5 à 8 du PDF, « Qui sommes-nous ? », « Fiche technique » et « Notre histoire », entrées 1953, 1965, 1999 et 2002

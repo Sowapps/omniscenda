@@ -12,6 +12,10 @@ Le Sénat approuve le projet en avril 1864, puis la Chambre des représentants l
 
 La première section interdit l’esclavage et la servitude involontaire partout où s’exerce la juridiction des États-Unis, avec une exception pour les peines prononcées après condamnation régulière pour un crime. La seconde section habilite le Congrès à faire appliquer l’amendement par la loi. 〔1〕
 
+## Fiche technique
+
+- Date de ratification du treizième amendement — 6 décembre 1865 〔1〕
+
 ## Sources
 
 1. National Archives and Records Administration — 13th Amendment to the U.S. Constitution: Abolition of Slavery (1865) · Relevé documentaire du 21 décembre 2026 — https://www.archives.gov/milestone-documents/13th-amendment — Notice, chronologie précédant Teach with this document, et Transcript, sections 1 et 2 et mention finale

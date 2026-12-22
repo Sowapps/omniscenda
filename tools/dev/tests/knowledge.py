@@ -271,6 +271,13 @@ class Reference(unittest.TestCase):
                 self.assertIn(path, links(old))
         moon = self.entries[LUNE][1]["article"]
         article = self.reference[K["dossier"](LUNE, index["depth"]) + "/README.md"].decode()
+        previous = K["dossier"](LUNE, index["depth"]) + "/revisions/1/README.md"
+        self.assertIn("1 737,4 km", self.reference[previous].decode())
+        self.assertIn("Articles liés", self.reference[previous].decode())
+        for alias in ("mercure", "washington-monument"):
+            key = next(i for name, i, *_ in index["entries"] if name == alias)
+            page = K["dossier"](key, index["depth"]) + "/revisions/1/README.md"
+            self.assertIn("Référence remplacée", self.reference[page].decode())
         self.assertIn(moon["lead"], article)
         self.assertIn(moon["sections"][0]["text"], article)
 
@@ -288,6 +295,12 @@ class Reference(unittest.TestCase):
             K["check_reimport"](candidate, entries)
         with self.assertRaises(ValueError):
             K["check_reimport"](entries, {LUNE: ("other.json", old)})
+        truncated = dict(updated, versions=updated["versions"][1:], history=updated["history"][1:])
+        partial = {**entries, LUNE: (filename, truncated)}
+        for declaration in (None, {LUNE: [2]}, {LUNE: [True]}):
+            with self.assertRaisesRegex(ValueError, "omissions"):
+                K["check_reimport"](entries, partial, declaration)
+        K["check_reimport"](entries, partial, {LUNE: [1]})
         changed = K["render"](candidate, project, names, depth=depth, groups=groups)
         prefix = K["dossier"](LUNE, depth) + "/"
         delta = {key for key in changed.keys() | self.reference.keys() if changed.get(key) != self.reference.get(key)}

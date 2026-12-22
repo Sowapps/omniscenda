@@ -12,6 +12,10 @@ Titan met environ 15 jours et 22 heures à faire le tour de Saturne. Comme il to
 
 Le méthane présent dans l’atmosphère se condense en nuages qui donnent parfois des pluies de méthane. À la surface, le méthane et l’éthane liquides creusent des chenaux et alimentent des lacs. 〔1, 2〕
 
+## Fiche technique
+
+- Période orbitale autour de Saturne — 15 jours et 22 heures 〔1〕
+
 ## Sources
 
 1. NASA Science, Titan: Facts · Relevé documentaire du 21 décembre 2026 — https://science.nasa.gov/saturn/moons/titan/facts/ — Orbit and Rotation, premier paragraphe

@@ -12,6 +12,10 @@ Pour n observations, avec n supérieur à un, on additionne les carrés des éca
 
 Elle résume la dispersion si aucun écart ne domine. Une valeur extrême peut toutefois dominer le résultat et donner une impression trompeuse de la dispersion des autres observations. Sa racine, l’écart type, rétablit l’unité initiale. 〔1〕
 
+## Fiche technique
+
+- Diviseur de la variance corrigée d’un échantillon de taille n &gt; 1 — n − 1 〔1〕
+
 ## Sources
 
 1. NIST · Measures of Scale · Relevé documentaire du 22 décembre 2026 — https://www.itl.nist.gov/div898/handbook/eda/section3/eda356.htm — Variance et standard deviation

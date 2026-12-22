@@ -1,6 +1,6 @@
 # Soleil
 
-Version 1 · [Version actuelle](../../README.md)
+Archive du dépôt · Version 1 · [Version actuelle](../../README.md)
 
 Le Soleil est l’étoile autour de laquelle gravitent les planètes du Système solaire. Il tire son énergie de la fusion nucléaire dans son cœur, où la température atteint environ 15 millions de degrés Celsius. 〔1, 2〕
 
@@ -11,6 +11,10 @@ Le rayon moyen volumétrique du Soleil, celui d’une sphère de même volume, e
 ## Rotation selon la latitude
 
 Le plasma solaire tourne à des vitesses différentes selon la latitude. Un tour prend environ 25 jours terrestres à l’équateur et environ 36 jours près des pôles. 〔1, 2〕
+
+## Fiche technique
+
+- Rayon moyen volumétrique — 695 700 km 〔1〕
 
 ## Sources
 

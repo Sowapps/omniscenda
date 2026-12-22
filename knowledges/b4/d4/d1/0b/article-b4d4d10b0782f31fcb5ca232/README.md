@@ -12,6 +12,10 @@ Le plan de William Thornton, retenu en 1793, prévoyait un corps central entre d
 
 L’agrandissement des ailes au XIXe siècle a conduit au remplacement du premier dôme par un dôme en fonte conçu par Thomas U. Walter. La Statue de la Liberté, installée au sommet en 1863, marque le point supérieur de la mesure de 87,8 m prise depuis la ligne de base de la façade est. 〔1, 2〕
 
+## Fiche technique
+
+- Hauteur — 87,8 m 〔1〕
+
 ## Sources
 
 1. Architect of the Capitol, « U.S. Capitol Building » · Relevé documentaire du 21 décembre 2026 — https://www.aoc.gov/explore-capitol-campus/buildings-grounds/capitol-building — Présentation et dimensions du bâtiment, rubrique « Five Levels » et question sur la première réunion du Congrès

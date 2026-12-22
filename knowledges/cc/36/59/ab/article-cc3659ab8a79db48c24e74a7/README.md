@@ -12,6 +12,10 @@ La syntaxe commune distingue le schéma, l’autorité, le chemin, la requête e
 
 Dans l’exemple de la RFC, la référence ../g appliquée à la base http://a/b/c/d;p?q donne http://a/b/g. Le segment .. fait remonter d’un niveau dans le chemin de base après retrait de son dernier segment. 〔1, 2〕
 
+## Fiche technique
+
+- Date de publication — janvier 2005 〔1〕
+
 ## Sources
 
 1. RFC Editor (IETF) — Uniform Resource Identifier (URI): Generic Syntax · Relevé documentaire du 21 décembre 2026 — https://www.rfc-editor.org/rfc/rfc3986.txt — En-tête, résumé et §§ 1, 3 et 5

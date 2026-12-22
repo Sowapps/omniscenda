@@ -20,6 +20,10 @@ Le Golden Gate Bridge District indique que l’ouverture du pont en mai 1937 a �
 
 Selon Loomis, qui cite le rapport du District de 1938–1939, le trafic mensuel moyen des ferries est passé d’environ 125 000 véhicules en mai 1937 à moins de 70 000 en juillet 1938. Dans son budget 2018–2019, le district recense 582 607 passages de véhicules sur le pont du 28 mai au 30 juin 1937, période partielle qui inclut tout le mois de juin, puis 3 326 521 de juillet 1937 à juin 1938 et 4 047 224 sur l’exercice suivant (+21,67 %). La part du trafic transférée des ferries au pont reste inconnue. 〔3, 4, 5〕
 
+## Fiche technique
+
+- Longueur totale — 2 737 m 〔1〕
+
 ## Sources
 
 1. Golden Gate Bridge, Highway and Transportation District · Design &amp; Construction Stats · Relevé documentaire du 21 décembre 2026 — https://www.goldengate.org/bridge/history-research/statistics-data/design-construction-stats/ — Length, Width, Height, Weight du pont

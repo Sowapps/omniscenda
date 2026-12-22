@@ -12,6 +12,10 @@ Construite en France entre 1875 et 1884, la statue a été démontée et expédi
 
 Le monument mesure 92,99 m du sol à la pointe de la torche, dont 46,05 m au-dessus du piédestal. La torche en place date de 1986 et l’originale est conservée au musée de la Statue de la Liberté. 〔1, 2〕
 
+## Fiche technique
+
+- Hauteur — 92,99 m 〔1〕
+
 ## Sources
 
 1. National Park Service, Statue Statistics · Relevé documentaire du 21 décembre 2026 — https://www.nps.gov/stli/learn/historyculture/statue-statistics.htm — Tableau Location / Imperial / Metric, lignes Top of base to torch et Ground to tip of torch; paragraphe The Torch

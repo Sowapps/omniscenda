@@ -12,6 +12,10 @@ Une proclamation préliminaire du 22 septembre 1862 avait annoncé que la mesure
 
 L’application de la proclamation progresse avec les forces fédérales à mesure qu’elles prennent le contrôle des territoires visés. Le texte prévoit aussi que des hommes noirs puissent servir dans l’armée et la marine de l’Union. 〔1, 2〕
 
+## Fiche technique
+
+- Date de la proclamation définitive d’émancipation — 1er janvier 1863 〔1〕
+
 ## Sources
 
 1. National Archives and Records Administration — Emancipation Proclamation (1863) · Relevé documentaire du 21 décembre 2026 — https://www.archives.gov/milestone-documents/emancipation-proclamation — Transcript, rappel de la proclamation préliminaire, liste des territoires, dispositions et formule finale

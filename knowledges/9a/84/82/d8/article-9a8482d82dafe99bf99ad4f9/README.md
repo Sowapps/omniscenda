@@ -12,6 +12,10 @@ Il y a environ 7 700 ans, le mont Mazama s’est effondré à la suite d’une i
 
 La pluie et la fonte des neiges alimentent le lac, qui ne reçoit aucun cours d’eau. L’eau quitte le bassin par évaporation et par infiltration à travers la roche. La profondeur moyenne est de 350 m. 〔1, 2, 3〕
 
+## Fiche technique
+
+- Profondeur maximale — 592 m 〔1〕
+
 ## Sources
 
 1. National Park Service, An Introduction to Crater Lake · Relevé documentaire du 21 décembre 2026 — https://www.nps.gov/crla/planyourvisit/upload/Introduction-to-Crater-Lake-508.pdf\#page=2 — Page 2 du PDF, tableau « Statistics », lignes « Greatest depth » et « Average depth »

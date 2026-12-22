@@ -12,6 +12,10 @@ Le plan d’eau couvre 82 100 km². Si l’on considère le Michigan et le Huron
 
 À basses eaux, sa profondeur moyenne est de 147 m. L’Agence américaine de protection de l’environnement indique un temps de rétention de 191 ans. 〔1, 2〕
 
+## Fiche technique
+
+- Profondeur maximale — 406 m 〔1〕
+
 ## Sources
 
 1. US EPA — Physical Features of the Great Lakes · Relevé documentaire du 21 décembre 2026 — https://www.epa.gov/greatlakes/physical-features-great-lakes — Lake Superior · Maximum Depth, Average Depth, Water Area, Retention Time

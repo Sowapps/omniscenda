@@ -20,6 +20,10 @@ La triangulation a permis de mesurer des arcs de méridien et de comparer la lon
 
 Les temps de trajet et les changements de direction des ondes sismiques renseignent sur leur vitesse en profondeur. Une hausse brusque marque le Moho, limite entre la croûte et le manteau. À l’entrée du noyau externe, les ondes de compression P ralentissent fortement et les ondes de cisaillement S cessent de se propager, ce qui indique un milieu liquide. Le comportement des ondes dans la graine indique que le noyau interne est solide. 〔4〕
 
+## Fiche technique
+
+- Rayon moyen volumétrique — 6 371,000 km 〔1〕
+
 ## Sources
 
 1. NASA NSSDC — Earth Fact Sheet · Relevé documentaire du 21 décembre 2026 — https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html — Bulk parameters, lignes des trois rayons et de l’aplatissement

@@ -12,6 +12,10 @@ Les intensités relatives ainsi que la présence ou l’absence de certaines rai
 
 Le pouvoir de résolution s’écrit R = λ/Δλ, où Δλ est l’écart spectral résolu à la longueur d’onde λ. Pour NIRSpec, il vaut environ 100 avec le prisme, et 1 000 ou 2 700 selon le réseau utilisé. Le mode à 2 700 sépare les longueurs d’onde les plus proches. 〔1, 2, 3〕
 
+## Fiche technique
+
+- Pouvoir de résolution du mode haute résolution de NIRSpec — Environ 2 700 〔1〕
+
 ## Sources
 
 1. STScI · NIRSpec Bright Object Time-Series Spectroscopy · Relevé documentaire du 21 décembre 2026 — https://jwst-docs.stsci.edu/jwst-near-infrared-spectrograph/nirspec-observing-modes/nirspec-bright-object-time-series-spectroscopy — Disperser and filter combinations, PRISM/CLEAR and G140H

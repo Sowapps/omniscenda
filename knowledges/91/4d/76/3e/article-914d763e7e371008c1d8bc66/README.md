@@ -20,6 +20,10 @@ Apollo 15 a mesuré par fluorescence X les rapports aluminium sur silicium et ma
 
 La topographie mesurée par LRO, combinée au champ de gravité mesuré par GRAIL, permet d’estimer l’épaisseur de la croûte et donc la profondeur du sommet du manteau. Aux sites d’Apollo 12 et 14, les 30 km d’épaisseur concordent avec les observations sismiques. La recherche d’ondes réfléchies ou converties à la rencontre du noyau dans les sismogrammes Apollo suggère une graine solide, un noyau externe fluide et, au-dessus, une couche partiellement fondue à la base du manteau. 〔6, 7〕
 
+## Fiche technique
+
+- Rayon moyen volumétrique — 1 737,4 km 〔1〕
+
 ## Sources
 
 1. NASA NSSDC, Moon Fact Sheet · Relevé documentaire du 21 décembre 2026 — https://nssdc.gsfc.nasa.gov/planetary/factsheet/moonfact.html — Moon/Earth Comparison → Bulk parameters, lignes Volumetric mean radius et Equatorial radius

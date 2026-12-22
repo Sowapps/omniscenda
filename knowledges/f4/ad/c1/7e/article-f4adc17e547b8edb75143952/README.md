@@ -12,6 +12,10 @@ Sears Roebuck a été le promoteur et le premier propriétaire de la tour. En d�
 
 La rénovation a rouvert le hall de Wacker Drive avec une installation de Jacob Hashimoto. Sur le mur extérieur qui donne sur Jackson Boulevard, Olafur Eliasson a réalisé Atmospheric wave wall, une composition de pièces métalliques concaves dont les ombres changent au fil de la journée. 〔1, 2, 3〕
 
+## Fiche technique
+
+- Hauteur — 442 m 〔1〕
+
 ## Sources
 
 1. EQ Office, site Willis Tower, « Iconic Willis Tower Becomes Largest Building in the U.S. to Earn LEED Platinum Certification » · Relevé documentaire du 21 décembre 2026 — https://www.willistower.com/news/iconic-willis-tower-becomes-largest-building-in-the-u-s-to-earn-leed — Communiqué du 19 décembre 2019, liste des améliorations et encadré « About Willis Tower »

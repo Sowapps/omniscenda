@@ -12,6 +12,10 @@ Le client ouvre un flux bidirectionnel pour chaque requête, et le serveur y env
 
 Une origine peut signaler un point d’accès équivalent au moyen du champ de réponse Alt-Svc, défini par la RFC 7838. L’exemple du document annonce HTTP/3 avec l’identifiant h3 sur le port UDP 50781 du même hôte. 〔1, 2〕
 
+## Fiche technique
+
+- Date de publication — juin 2022 〔1〕
+
 ## Sources
 
 1. RFC Editor (IETF) — HTTP/3 · Relevé documentaire du 21 décembre 2026 — https://www.rfc-editor.org/rfc/rfc9114.txt — En-tête, §§ 1–2, 4.1 et 12.1, entrées HTTP et QUIC-TRANSPORT

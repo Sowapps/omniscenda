@@ -12,6 +12,10 @@ Les quartiles répartissent approximativement les observations ordonnées en qua
 
 Sur un échantillon fini, le rang recherché peut tomber entre deux observations ordonnées. Plusieurs méthodes permettent alors d’interpoler, avec des résultats qui peuvent différer, surtout sur les petits échantillons. Pour comparer des quartiles, il faut préciser la convention de calcul employée. 〔1, 2〕
 
+## Fiche technique
+
+- Centiles de référence — 25e, 50e et 75e 〔1〕
+
 ## Sources
 
 1. Wolfram MathWorld · Quartile · Relevé documentaire du 22 décembre 2026 — https://mathworld.wolfram.com/Quartile.html — Définition et conventions

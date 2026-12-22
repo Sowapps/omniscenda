@@ -12,6 +12,10 @@ Le plan d’eau couvre 59 600 km². Dans le tableau comparatif de GLISA, qui dis
 
 La profondeur moyenne du lac est de 59 m à basses eaux. L’Agence américaine de protection de l’environnement indique un temps de rétention de 22 ans. 〔1, 2〕
 
+## Fiche technique
+
+- Profondeur maximale — 229 m 〔1〕
+
 ## Sources
 
 1. US EPA — Physical Features of the Great Lakes · Relevé documentaire du 21 décembre 2026 — https://www.epa.gov/greatlakes/physical-features-great-lakes — Lake Huron · Maximum Depth, Average Depth, Water Area, Retention Time

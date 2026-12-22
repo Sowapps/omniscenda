@@ -1,6 +1,6 @@
 # Washington Monument
 
-Version 1 · [Version actuelle](../../README.md)
+Archive du dépôt · Version 1 · [Version actuelle](../../README.md)
 
 Le Washington Monument est un obélisque de pierre érigé à Washington, dans la capitale des États-Unis. Il commémore George Washington, premier président du pays. 〔1, 2〕
 
@@ -12,7 +12,11 @@ Robert Mills a dessiné l’obélisque, dont la première phase de construction 
 
 Le National Park Service donne une hauteur totale d’environ 169,29 m. L’ascenseur dessert une salle d’observation située plus bas, à 152,4 m, au pied de la pointe pyramidale. 〔1, 2〕
 
+## Fiche technique
+
+- Hauteur — 169,29 m 〔1〕
+
 ## Sources
 
-1. National Park Service, Frequently Asked Questions — Washington Monument · Relevé documentaire du 21 décembre 2026 — https://www.nps.gov/wamo/faqs.htm — How tall is the Monument?; What is inside the Washington Monument?; Why does the color change on the outside of the monument?; Is there any steel or rebar in the Washington Monument?
-2. National Park Service, History &amp; Culture — Washington Monument · Relevé documentaire du 21 décembre 2026 — https://www.nps.gov/wamo/learn/historyculture/index.htm — Texte d’ouverture sous History &amp; Culture, paragraphes sur George Washington et les deux phases de construction
+1. Référence remplacée depuis cette version.
+2. Référence remplacée depuis cette version.

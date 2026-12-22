@@ -12,6 +12,10 @@ Marie, l’Enfant Jésus, le jeune saint Jean Baptiste et l’ange forment un gr
 
 La première mention connue de cette version se trouve à Fontainebleau en 1625. Issue des collections royales, elle est entrée au Louvre en 1793 et figure aujourd’hui dans la Grande Galerie. 〔1〕
 
+## Fiche technique
+
+- Numéro d’inventaire — INV 777 〔1〕
+
 ## Sources
 
 1. Musée du Louvre, La Vierge, l’Enfant Jésus, saint Jean Baptiste et un ange, dit La Vierge aux rochers · Relevé documentaire du 21 décembre 2026 — https://collections.louvre.fr/ark:/53355/cl010062373 — Numéro d’inventaire, Artiste / Auteur, Matière et technique, Date de création, Données historiques (Provenance, Commentaire, Mode et Date d’acquisition), Emplacement actuel

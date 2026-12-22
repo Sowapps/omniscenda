@@ -12,6 +12,10 @@ Les négociateurs américains Robert Livingston et James Monroe cherchaient à a
 
 Le traité prévoit que les ratifications seront échangées dans les six mois suivant la signature. Il charge le commissaire français de remettre les postes militaires, dont ceux de La Nouvelle-Orléans, aux représentants américains après ratification par les deux parties. 〔1, 2〕
 
+## Fiche technique
+
+- Date de signature du traité de cession de la Louisiane — 30 avril 1803 〔1〕
+
 ## Sources
 
 1. National Archives and Records Administration — Louisiana Purchase Treaty (1803) · Relevé documentaire du 21 décembre 2026 — https://www.archives.gov/milestone-documents/louisiana-purchase-treaty — Transcript, Treaty of Cession, articles I, V et X et formule finale

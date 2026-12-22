@@ -12,6 +12,10 @@ De part et d’autre de la table, les figures s’organisent en deux plans paral
 
 Pierre Landry acquiert la toile vers 1926. Le Louvre la lui achète en 1972 et la présente dans l’aile Sully. 〔1〕
 
+## Fiche technique
+
+- Numéro d’inventaire — RF 1972 8 〔1〕
+
 ## Sources
 
 1. Musée du Louvre, Le Tricheur à l’as de carreau · Relevé documentaire du 21 décembre 2026 — https://collections.louvre.fr/ark:/53355/cl010066276 — Numéro d’inventaire, Inscriptions, Matière et technique, Date de création, Données historiques (Historique et Commentaire), indication d’exposition

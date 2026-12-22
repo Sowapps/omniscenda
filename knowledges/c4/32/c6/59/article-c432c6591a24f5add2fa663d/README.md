@@ -12,6 +12,10 @@ Lorsque les foyers sont placés en (−c, 0) et (c, 0), les coordonnées x et y 
 
 Les longueurs vérifient b² = a² − c². Si les foyers coïncident, leur distance est nulle. Le demi-petit axe a alors la même longueur que le demi-grand axe et la courbe est un cercle. 〔1〕
 
+## Fiche technique
+
+- Somme des distances aux foyers — 2a, avec a le demi-grand axe 〔1〕
+
 ## Sources
 
 1. Wolfram MathWorld · Ellipse · Relevé documentaire du 22 décembre 2026 — https://mathworld.wolfram.com/Ellipse.html — Définition focale et équations (1) et (2)

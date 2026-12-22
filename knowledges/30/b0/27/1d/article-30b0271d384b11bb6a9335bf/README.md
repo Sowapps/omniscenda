@@ -12,6 +12,10 @@ Un champ contenant une virgule, un saut de ligne ou un guillemet double devrait 
 
 Un saut de ligne à l’intérieur d’un champ peut faire occuper plusieurs lignes physiques à un seul enregistrement. Le nombre de champs devrait rester constant d’un enregistrement à l’autre. 〔1〕
 
+## Fiche technique
+
+- Séparateur de champs selon la RFC 4180 — Virgule 〔1〕
+
 ## Sources
 
 1. RFC Editor · RFC 4180 · Relevé documentaire du 21 décembre 2026 — https://www.rfc-editor.org/info/rfc4180/ — Section 2, definition of the CSV format

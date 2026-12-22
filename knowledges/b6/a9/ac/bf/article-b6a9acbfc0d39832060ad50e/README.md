@@ -12,6 +12,10 @@ Cet écart mesure l’étalement de la moitié centrale des données. Il est peu
 
 Dans cet exemple, les 8 minutes renseignent peu sur les extrémités de la distribution. Le temps maximal reste inconnu à partir de ce seul écart. Sur une série finie, la valeur obtenue peut aussi dépendre de la convention de calcul des quartiles. 〔1, 2〕
 
+## Fiche technique
+
+- Calcul à partir des quartiles — Q3 − Q1 〔1〕
+
 ## Sources
 
 1. NIST · Measures of Scale · Relevé documentaire du 22 décembre 2026 — https://www.itl.nist.gov/div898/handbook/eda/section3/eda356.htm — Interquartile range

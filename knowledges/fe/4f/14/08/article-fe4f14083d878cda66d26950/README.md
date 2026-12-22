@@ -20,6 +20,10 @@ Selon la NASA, dix États bordent le cours principal du Mississippi, qui sert pa
 
 Minneapolis utilise aussi l’eau du Mississippi pour son alimentation en eau potable. D’après le plan municipal de gestion des ressources en eau, la prise d’eau de Minneapolis Water Works se situe à Fridley, en amont de Minneapolis. L’eau prélevée dans le fleuve y est destinée à la consommation après traitement. 〔5〕
 
+## Fiche technique
+
+- Longueur totale — environ 3 780 km 〔1〕
+
 ## Sources
 
 1. National Park Service, Mississippi National River &amp; Recreation Area — Mississippi River Facts · Relevé documentaire du 21 décembre 2026 — https://www.nps.gov/miss/riverfacts.htm — « Introduction to the River », premier et troisième paragraphes ; « Dimensions », sous-section « Length » ; paragraphe sur le chenal de navigation avant « Background Information ». Page mise à jour le 16 juin 2026

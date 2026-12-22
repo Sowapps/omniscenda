@@ -20,6 +20,10 @@ Dans le cœur, la fusion de noyaux d’hydrogène en hélium fournit l’énergi
 
 Les oscillations de surface dues aux modes acoustiques révèlent que l’écart de rotation entre l’équateur et les pôles s’atténue rapidement à la base de la zone convective. Les mesures souterraines de neutrinos, confrontées aux modèles solaires et aux résultats de l’héliosismologie, confortent l’origine de l’énergie dans la fusion du cœur. Le changement de saveur des neutrinos explique le déficit initial de neutrinos électroniques. 〔5, 6〕
 
+## Fiche technique
+
+- Rayon moyen volumétrique — 695 700 km 〔1〕
+
 ## Sources
 
 1. NASA NSSDC, Sun Fact Sheet · Relevé documentaire du 21 décembre 2026 — https://nssdc.gsfc.nasa.gov/planetary/factsheet/sunfact.html — Sun/Earth Comparison → Bulk parameters, ligne Volumetric mean radius

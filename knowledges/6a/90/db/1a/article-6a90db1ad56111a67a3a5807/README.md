@@ -12,6 +12,10 @@ On note a et b les longueurs de deux côtés voisins. Elles suffisent à exprime
 
 Les deux diagonales ont la même longueur, √(a² + b²), la racine carrée de la somme des carrés de a et b. Les quatre sommets se trouvent sur un même cercle, dont le rayon vaut la moitié de cette longueur. 〔1〕
 
+## Fiche technique
+
+- Nombre d’angles droits — 4 〔1〕
+
 ## Sources
 
 1. Wolfram MathWorld · Rectangle · Relevé documentaire du 22 décembre 2026 — https://mathworld.wolfram.com/Rectangle.html — Définition et équations (1) à (3)

@@ -12,6 +12,10 @@ La description du Ben Macdui par Mountaineering Scotland situe les cirques du no
 
 Cairn Gorm, dont le centre de ski marque le point de départ de cet itinéraire, est un sommet distinct du Ben Macdui. 〔1, 2〕
 
+## Fiche technique
+
+- Altitude — 1 309 m 〔1〕
+
 ## Sources
 
 1. Ordnance Survey — OS creates National Park visualisations · Relevé documentaire du 21 décembre 2026 — https://www.ordnancesurvey.co.uk/blog/national-park-visualisations — Highest points, ligne Cairngorms

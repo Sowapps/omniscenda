@@ -12,6 +12,10 @@ Un tour complet correspond à 360°. Le rapport entre la longueur du contour et 
 
 Le cercle délimite un disque. Pour obtenir son aire, on élève le rayon au carré, puis on multiplie le résultat par π. L’aire vaut ainsi πr². 〔1, 2〕
 
+## Fiche technique
+
+- Rapport entre circonférence et diamètre — π 〔1〕
+
 ## Sources
 
 1. Wolfram MathWorld · Circle · Relevé documentaire du 22 décembre 2026 — https://mathworld.wolfram.com/Circle.html — Définition, diamètre et formules (1) et (4)

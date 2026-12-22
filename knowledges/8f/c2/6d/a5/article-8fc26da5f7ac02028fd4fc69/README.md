@@ -12,6 +12,10 @@ Son rayon moyen volumétrique représente environ 38 % de celui de la Terre. Le 
 
 La NASA estime le rayon du noyau métallique à environ 2 074 km, soit près de 85 % du rayon de Mercure. Elle ne précise pas dans ce passage quel rayon de la planète sert de référence. Le manteau et la croûte forment ensemble une enveloppe d’environ 400 km. 〔1, 2, 3〕
 
+## Fiche technique
+
+- Rayon moyen volumétrique — 2 439,7 km 〔1〕
+
 ## Sources
 
 1. NASA NSSDC — Mercury Fact Sheet · Relevé documentaire du 21 décembre 2026 — https://nssdc.gsfc.nasa.gov/planetary/factsheet/mercuryfact.html — Mercury/Earth Comparison → Bulk parameters, lignes des trois rayons

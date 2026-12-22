@@ -12,6 +12,10 @@ Ce mode emploie, parmi ses opérations, la transformée en cosinus discrète, ap
 
 Après modification d’une photographie, l’enregistrer de nouveau avec une compression JPEG avec perte peut dégrader davantage les données de l’image. Ce risque vient du nouveau codage lors de l’enregistrement. 〔1, 2〕
 
+## Fiche technique
+
+- Compression JPEG séquentielle de base par DCT — Avec perte 〔1〕
+
 ## Sources
 
 1. Library of Congress · JPEG DCT Compression Encoding, Baseline · Relevé documentaire du 21 décembre 2026 — https://international.loc.gov/preservation/digital/formats/fdd/fdd000149.shtml — FDD 000149, Identification and description

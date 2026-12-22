@@ -12,6 +12,10 @@ Chaque capteur capacitif comporte un côté sous vide et un côté exposé à l�
 
 La résolution instrumentale est de 0,003 pouce de mercure. Les valeurs communiquées ont une résolution de 0,005 pouce de mercure. Ces pas décrivent la finesse du relevé à deux étapes différentes. 〔1, 2〕
 
+## Fiche technique
+
+- Exactitude annoncée pour le capteur ASOS — ± 0,02 pouce de mercure 〔1〕
+
 ## Sources
 
 1. National Weather Service · Barometric Pressure Sensor · Relevé documentaire du 21 décembre 2026 — https://www.weather.gov/asos/BarometricPressureSensor.html — ASOS sensor specifications and operation

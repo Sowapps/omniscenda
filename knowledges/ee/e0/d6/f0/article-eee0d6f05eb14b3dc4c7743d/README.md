@@ -12,6 +12,10 @@ Les dents de la roue motrice entraînent celles de la roue menée. Pendant une m
 
 Le rapport de la vitesse de sortie à celle d’entrée vaut le nombre de dents de la roue motrice divisé par celui de la roue menée. Avec 12 dents motrices et 36 dents menées, trois tours d’entrée donnent un tour de sortie. 〔1〕
 
+## Fiche technique
+
+- Sens de rotation de deux roues extérieures en prise — Opposés 〔1〕
+
 ## Sources
 
 1. Open University · Manufacturing · Relevé documentaire du 21 décembre 2026 — https://www.open.edu/openlearn/mod/oucontent/view.php?id=3226&amp;section=1.13 — Section 1.13, Gears and gearing

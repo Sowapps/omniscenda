@@ -12,6 +12,10 @@ Si l’on répétait les prélèvements sous les hypothèses du modèle, environ
 
 Une fois l’intervalle calculé, le paramètre fixe se trouve entre ses bornes ou en dehors. Lire le niveau de confiance comme la probabilité que cet intervalle précis le contienne, ou comme la proportion d’individus comprise entre les bornes, serait trompeur. 〔1〕
 
+## Fiche technique
+
+- Objet du niveau de confiance — Procédure de construction 〔1〕
+
 ## Sources
 
 1. NIST · Confidence Limits for the Mean · Relevé documentaire du 22 décembre 2026 — https://www.itl.nist.gov/div898/handbook/eda/section3/eda352.htm — Interprétation du niveau de confiance et largeur

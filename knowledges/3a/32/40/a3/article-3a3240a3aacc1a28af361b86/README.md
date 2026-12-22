@@ -12,6 +12,10 @@ Le rayon moyen volumétrique de Jupiter vaut presque onze fois celui de la Terre
 
 Des vents dirigés en sens opposés d’une bande à l’autre structurent les nuages en zones claires et en bandes sombres. La Grande Tache rouge est une tempête de l’atmosphère de Jupiter. 〔1, 2〕
 
+## Fiche technique
+
+- Rayon moyen volumétrique — 69 911 km 〔1〕
+
 ## Sources
 
 1. NASA NSSDC — Jupiter Fact Sheet · Relevé documentaire du 21 décembre 2026 — https://nssdc.gsfc.nasa.gov/planetary/factsheet/jupiterfact.html — Bulk parameters, lignes Volumetric mean radius et Equatorial radius

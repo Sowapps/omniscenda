@@ -12,6 +12,10 @@ Le plan d’eau s’étend sur 57 800 km². À basses eaux, sa profondeur moyenn
 
 Le Michigan appartient à un ensemble de lacs façonnés par les glaciers de la dernière période glaciaire. Son bassin versant est de superficie voisine de ceux du lac Supérieur et du lac Huron. 〔1, 2〕
 
+## Fiche technique
+
+- Profondeur maximale — 282 m 〔1〕
+
 ## Sources
 
 1. US EPA — Physical Features of the Great Lakes · Relevé documentaire du 21 décembre 2026 — https://www.epa.gov/greatlakes/physical-features-great-lakes — Lake Michigan · Maximum Depth, Average Depth, Water Area, Retention Time

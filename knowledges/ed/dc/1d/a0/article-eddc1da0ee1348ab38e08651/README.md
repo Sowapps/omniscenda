@@ -12,6 +12,10 @@ Dans le modèle idéal, deux brins verticaux et parallèles se partagent le poid
 
 Pour lever la charge d’un mètre, il faut tirer deux mètres de corde. Le travail fourni reste égal au travail de levage. 〔1〕
 
+## Fiche technique
+
+- Avantage mécanique idéal à deux brins porteurs — 2 〔1〕
+
 ## Sources
 
 1. OpenStax · Physics, Simple Machines · Relevé documentaire du 21 décembre 2026 — https://openstax.org/books/physics/pages/9-3-simple-machines — Section 9.3, pulley systems

@@ -12,6 +12,10 @@ Lorsque la cabine se déplace verticalement dans la gaine, le contrepoids se dé
 
 Dans une machine avec réducteur, celui-ci relie le moteur électrique à la poulie. Dans une machine sans réducteur, le moteur, le frein et la poulie de traction font partie du même ensemble. 〔1, 2〕
 
+## Fiche technique
+
+- Éléments de suspension — Câbles ou courroies 〔1〕
+
 ## Sources
 
 1. Otis · The Basic Workings of a Lift · Relevé documentaire du 21 décembre 2026 — https://www.otis.com/en/uk/w/the-basic-workings-of-a-lift — Traction lifts, hoistway and drive

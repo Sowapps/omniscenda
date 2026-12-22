@@ -12,6 +12,10 @@ Yr Wyddfa est le nom gallois de la montagne, appelée Snowdon en anglais. Eryri 
 
 Un chemin de fer de montagne part de Llanberis et se dirige vers le sommet d’Yr Wyddfa. 〔1, 2〕
 
+## Fiche technique
+
+- Altitude — 1 085 m 〔1〕
+
 ## Sources
 
 1. Ordnance Survey — OS creates National Park visualisations · Relevé documentaire du 21 décembre 2026 — https://www.ordnancesurvey.co.uk/blog/national-park-visualisations — Highest points, Snowdonia

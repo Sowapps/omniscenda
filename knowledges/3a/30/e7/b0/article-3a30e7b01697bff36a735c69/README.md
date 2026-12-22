@@ -12,6 +12,10 @@ Dans une suite de plusieurs octets, les premiers bits du premier octet signalent
 
 Pour une valeur donnée, une suite plus longue que nécessaire est invalide. Les points de code U+D800 à U+DFFF, réservés aux substituts d’UTF-16, sont exclus de l’encodage direct en UTF-8. 〔1〕
 
+## Fiche technique
+
+- Longueur d’une valeur scalaire Unicode en UTF-8 — 1 à 4 octets 〔1〕
+
 ## Sources
 
 1. RFC Editor · RFC 3629 · Relevé documentaire du 21 décembre 2026 — https://www.rfc-editor.org/info/rfc3629/ — Sections 1, 3 and 4

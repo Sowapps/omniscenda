@@ -12,6 +12,10 @@ La déclinaison est l’angle entre le nord magnétique et le nord géographique
 
 Pour la boussole A-10 NH, Suunto annonce une précision de 2,5 degrés. Cette valeur caractérise ce modèle, tandis que celle de la NOAA s’applique à la déclinaison calculée. 〔1, 2, 3〕
 
+## Fiche technique
+
+- Précision indicative de la déclinaison calculée par la NOAA — Environ 0,5 degré 〔1〕
+
 ## Sources
 
 1. NOAA NCEI · Magnetic Declination Calculator Help · Relevé documentaire du 21 décembre 2026 — https://www.ngdc.noaa.gov/geomag/calculators/help/declinationHelp.html — Accuracy and low horizontal field warnings

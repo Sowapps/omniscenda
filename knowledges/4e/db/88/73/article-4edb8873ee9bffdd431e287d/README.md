@@ -12,6 +12,10 @@ La norme STD 97 remplace les RFC 2818, 7231, 7232, 7233, 7235, 7538, 7615 et 769
 
 Lors d’une requête GET conditionnelle, le champ If-None-Match peut porter l’étiquette ETag d’une représentation déjà conservée par le client. Si la comparaison faible établit une correspondance avec l’étiquette de la représentation sélectionnée, le serveur d’origine renvoie une réponse 304 sans contenu. 〔1, 2〕
 
+## Fiche technique
+
+- Date de publication — juin 2022 〔1〕
+
 ## Sources
 
 1. RFC Editor, RFC 9110 — HTTP Semantics · Relevé documentaire du 21 décembre 2026 — https://www.rfc-editor.org/rfc/rfc9110.txt — En-tête, résumé, § 1.2–1.4 et § 19.1–19.2

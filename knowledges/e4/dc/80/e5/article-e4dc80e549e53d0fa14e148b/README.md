@@ -12,6 +12,10 @@ En 2014, le NIST a présenté l’exactitude de sa fontaine atomique NIST-F2 par
 
 La seconde est définie en fixant à 9 192 631 770 Hz la fréquence de la transition hyperfine de l’état fondamental non perturbé du césium 133. L’horloge ajuste la fréquence des micro-ondes pour maximiser le nombre d’atomes qui changent d’état, puis compte les oscillations. 〔1, 2, 3〕
 
+## Fiche technique
+
+- Exactitude estimée de NIST-F2 en 2014 — Une seconde sur environ 300 millions d’années 〔1〕
+
 ## Sources
 
 1. NIST · NIST-F2 Atomic Clock, 2014 · Relevé documentaire du 21 décembre 2026 — https://www.nist.gov/news-events/news/2014/04/nist-launches-new-us-time-standard-nist-f2-atomic-clock — Announcement and accuracy estimate

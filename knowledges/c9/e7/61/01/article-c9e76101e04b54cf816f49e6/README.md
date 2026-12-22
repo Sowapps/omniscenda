@@ -12,6 +12,10 @@ Un relevé photogrammétrique de 1953 servait de référence avant que des donn�
 
 L’équipe a sondé la glace sommitale sans pouvoir localiser avec certitude le point culminant de la roche. Les 6 190 m correspondent donc à la surface de la glace au sommet sud lors du levé. 〔1, 2〕
 
+## Fiche technique
+
+- Altitude — 6 190 m 〔1〕
+
 ## Sources
 
 1. National Park Service, Denali Summit Survey · Relevé documentaire du 21 décembre 2026 — https://www.nps.gov/articles/denali-crp-summit-survey.htm — Légende de la première photographie et paragraphes allant des noms de la montagne à l’analyse des données GPS

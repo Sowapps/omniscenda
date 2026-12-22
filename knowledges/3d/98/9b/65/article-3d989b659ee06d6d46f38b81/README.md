@@ -12,6 +12,10 @@ Au niveau de pression de 1 bar, Saturne mesure 60 268 km du centre à l’équat
 
 Les anneaux de Saturne rassemblent des fragments de glace et de roche dont beaucoup vont de la taille d’un grain de poussière à celle d’une maison. La division de Cassini sépare les anneaux A et B par un intervalle d’environ 4 700 km. 〔1, 2〕
 
+## Fiche technique
+
+- Rayon moyen volumétrique — 58 232 km 〔1〕
+
 ## Sources
 
 1. NASA NSSDC — Saturn Fact Sheet · Relevé documentaire du 21 décembre 2026 — https://nssdc.gsfc.nasa.gov/planetary/factsheet/saturnfact.html — Bulk parameters, lignes Volumetric mean radius, Equatorial radius et Polar radius

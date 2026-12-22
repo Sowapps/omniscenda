@@ -12,6 +12,10 @@ Cette édition remplace les RFC 7540 et 8740 et déconseille désormais le méca
 
 Dans l’exemple d’une réponse contenant une image JPEG, une trame HEADERS porte le code 200 et le type de contenu. Une trame DATA porte les octets de l’image, et son indicateur END\_STREAM marque la fin de l’envoi du serveur sur ce flux. 〔1, 2〕
 
+## Fiche technique
+
+- Date de publication — juin 2022 〔1〕
+
 ## Sources
 
 1. RFC Editor, RFC 9113 — HTTP/2 · Relevé documentaire du 21 décembre 2026 — https://www.rfc-editor.org/rfc/rfc9113.txt — En-tête, statut du document, § 1–2, § 8.3.1–8.3.2 et § 12.1–12.2

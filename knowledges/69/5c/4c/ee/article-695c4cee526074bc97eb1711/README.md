@@ -12,6 +12,10 @@ Pour chaque paire, on multiplie les écarts des deux valeurs à leurs moyennes r
 
 Un coefficient nul peut coexister avec une relation non linéaire. Le nuage de points aide à repérer une courbure ou des valeurs atypiques. Une association observée ne suffit pas à établir une causalité. 〔1, 2〕
 
+## Fiche technique
+
+- Étendue du coefficient de Pearson défini — De −1 à +1 〔1〕
+
 ## Sources
 
 1. NIST Dataplot · Correlation · Relevé documentaire du 22 décembre 2026 — https://www.itl.nist.gov/div898/software/dataplot/refman2/auxillar/correlat.htm — Pearson, définition et interprétation

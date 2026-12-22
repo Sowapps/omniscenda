@@ -12,6 +12,10 @@ Le cabinet Shreve, Lamb &amp; Harmon a conçu le bâtiment sous la direction de 
 
 L’observatoire du 86e étage est à ciel ouvert, tandis que celui du 102e étage est aménagé dans un espace fermé. La hauteur de 443 m se mesure du sol à la pointe de l’antenne, au-dessus des observatoires. 〔1, 2, 3〕
 
+## Fiche technique
+
+- Hauteur — 443 m 〔1〕
+
 ## Sources
 
 1. Empire State Building, « Empire State Building Facts: Height, Floors &amp; Figures » · Relevé documentaire du 21 décembre 2026 — https://www.esbnyc.com/about/facts-figures — Introduction et rubrique « How tall is the Empire State Building? »

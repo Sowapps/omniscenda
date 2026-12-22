@@ -12,6 +12,10 @@ Le volcan appartient à une chaîne née du déplacement d’une plaque tectoniq
 
 Les flancs en pente douce et les terrasses de basalte contrastent avec le relief accidenté de la dépression sommitale. Par endroits, le rebord de cette dépression domine son fond de plus de 760 m. À l’est du rebord, la vallée boisée de Kīpahulu descend vers le littoral. 〔1, 2〕
 
+## Fiche technique
+
+- Altitude — 3 055 m 〔1〕
+
 ## Sources
 
 1. National Park Service, Puʻuʻulaʻula · Relevé documentaire du 21 décembre 2026 — https://www.nps.gov/places/puuulaula.htm — Localisation et premier paragraphe après « Amenities »

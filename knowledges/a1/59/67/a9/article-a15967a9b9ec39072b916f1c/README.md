@@ -12,6 +12,10 @@ Deux groupes de 10 et 30 observations, de moyennes respectives 2 et 6, donnent u
 
 Des poids égaux redonnent la moyenne arithmétique des valeurs à combiner. Appliqués aux deux moyennes de groupe, ils donnent 4. Ce résultat accorde la même importance aux groupes et serait trompeur si l’on cherchait la moyenne de toutes les observations. 〔1, 2〕
 
+## Fiche technique
+
+- Diviseur avec des poids non normalisés — Somme des poids 〔1〕
+
 ## Sources
 
 1. Wolfram MathWorld · Weighted Mean · Relevé documentaire du 22 décembre 2026 — https://mathworld.wolfram.com/WeightedMean.html — Moyenne discrète et poids relatifs

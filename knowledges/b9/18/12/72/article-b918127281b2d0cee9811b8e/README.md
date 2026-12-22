@@ -12,6 +12,10 @@ Le titre II a garanti l’égalité d’accès aux services d’établissements 
 
 Le titre VII a créé une commission fédérale pour l’égalité des chances dans l’emploi. L’interdiction des pratiques discriminatoires à l’embauche et au licenciement prévue par l’article 703 est entrée en vigueur un an après la promulgation. 〔1, 2〕
 
+## Fiche technique
+
+- Date de signature par Lyndon B. Johnson de la loi fédérale sur les droits civiques de 1964 — 1964-07-02 〔1〕
+
 ## Sources
 
 1. National Archives — Civil Rights Act (1964) · Relevé documentaire du 21 décembre 2026 — https://www.archives.gov/milestone-documents/civil-rights-act — Notice historique, ouverture et paragraphes sur le projet Kennedy et le vote final, puis transcription, titre II, art. 201(a)–(b)

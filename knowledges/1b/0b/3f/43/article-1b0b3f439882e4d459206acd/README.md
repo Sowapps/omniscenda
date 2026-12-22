@@ -12,6 +12,10 @@ Le rayon moyen volumétrique de Neptune, celui d’une sphère de même volume, 
 
 Les écarts entre la trajectoire observée d’Uranus et sa trajectoire prévue ont conduit Urbain Le Verrier à calculer la position d’une planète encore inconnue. En 1846, à l’observatoire de Berlin, Johann Gottfried Galle a repéré Neptune dès sa première nuit de recherche à partir de cette prédiction. 〔1, 2〕
 
+## Fiche technique
+
+- Rayon moyen volumétrique — 24 622 km 〔1〕
+
 ## Sources
 
 1. NASA NSSDC — Neptune Fact Sheet · Relevé documentaire du 21 décembre 2026 — https://nssdc.gsfc.nasa.gov/planetary/factsheet/neptunefact.html — Bulk parameters, lignes Volumetric mean radius et Equatorial radius

@@ -12,6 +12,10 @@ La Dentellière représente une femme occupée à faire de la dentelle. Johannes
 
 La ville de Rotterdam refuse en 1869 le legs de la collection de D. Vis Blokhuyzen, dont fait partie le tableau. La peinture passe en vente à Paris en avril 1870, puis le Louvre l’acquiert auprès d’Eugène Féral en juin de la même année. 〔1〕
 
+## Fiche technique
+
+- Numéro d’inventaire — MI 1448 〔1〕
+
 ## Sources
 
 1. Musée du Louvre, « La Dentellière » · Relevé documentaire du 21 décembre 2026 — https://collections.louvre.fr/ark:/53355/cl010064918 — Numéro d’inventaire, Artiste / Auteur, Description / Décor, Caractéristiques matérielles, Date de création et Historique de l’œuvre

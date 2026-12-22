@@ -20,6 +20,10 @@ Le méthane absorbe une partie du rouge de la lumière réfléchie par Uranus. C
 
 Le champ gravitationnel mesuré lors du survol de Voyager 2, associé à la masse, au rayon et à la rotation d’Uranus, contraint la répartition de la densité en profondeur. Plusieurs compositions restent compatibles avec ces mesures. Dans les modèles étudiés par Morf, Müller et Helled, limiter chaque couche à trois constituants conduit à davantage d’eau. En autoriser quatre permet de mélanger de l’hydrogène et de l’hélium en profondeur et d’obtenir des modèles plus riches en roches. Les auteurs jugent toutefois les solutions à quatre constituants par couche moins fiables. 〔4〕
 
+## Fiche technique
+
+- Rayon moyen volumétrique — 25 362 km 〔1〕
+
 ## Sources
 
 1. NASA NSSDC — Uranus Fact Sheet · Relevé documentaire du 21 décembre 2026 — https://nssdc.gsfc.nasa.gov/planetary/factsheet/uranusfact.html — Bulk parameters, lignes Volumetric mean radius et Equatorial radius

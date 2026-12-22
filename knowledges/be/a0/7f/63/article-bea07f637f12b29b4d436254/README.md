@@ -20,6 +20,10 @@ En janvier 1963, Le Monde signale un vol Paris–Londres prévu en 60 minutes, a
 
 En 1993, selon Commercial Motor, P&amp;O annonce 75 minutes de traversée en mer, hors accès et attentes, pour son service mixte de passagers et de fret entre Douvres et Calais avec le Pride of Burgundy. En 2018, Getlink compare 35 minutes de traversée en navette ferroviaire pour véhicules et camions entre Coquelles et Folkestone à 90 minutes en ferry entre Douvres et Calais, hors accès et attentes. Getlink dénombre environ 0,4 million de camions en navette en 1995 et 1,6 million en 2017, puis 1 198 052 en 2024, en baisse de 1 % sur 2023. Getlink compte séparément 1 417 trains de fret conventionnel en 2023 et 1 233 en 2024 (−13 %). Ces volumes ne suffisent pas à mesurer le report entre modes. 〔9, 5, 10, 11, 12〕
 
+## Fiche technique
+
+- Longueur totale selon la légende de la première vignette de Getlink — 50,5 km 〔1〕
+
 ## Sources
 
 1. Getlink — Le tunnel sous la Manche · Relevé documentaire du 21 décembre 2026 — https://www.getlinkgroup.com/groupe/eurotunnel/le-tunnel-sous-la-manche/ — « L’infrastructure » ; « Les installations du Lien Fixe en images », vignettes 1 à 3 ; « Les terminaux de Coquelles et de Folkestone », paragraphe sur l’embarquement

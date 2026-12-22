@@ -12,6 +12,10 @@ Lors des débats sur la Constitution, ses adversaires redoutent les abus du pouv
 
 Le premier amendement protège notamment la liberté d’expression et de la presse en limitant le pouvoir législatif du Congrès. Le sixième garantit aux personnes poursuivies au pénal un procès public et rapide devant un jury impartial, ainsi que l’assistance d’un avocat pour leur défense. 〔1, 2〕
 
+## Fiche technique
+
+- Date de ratification des dix premiers amendements à la Constitution des États-Unis — 1791-12-15 〔1〕
+
 ## Sources
 
 1. National Archives and Records Administration — Bill of Rights (1791) · Relevé documentaire du 21 décembre 2026 — https://www.archives.gov/milestone-documents/bill-of-rights — Notice, de l’ouverture au paragraphe sur la proposition du 25 septembre 1789. Transcript, préambule et résolution

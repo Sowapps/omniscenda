@@ -1,6 +1,6 @@
 # Tunnel sous la Manche
 
-Version 1 · [Version actuelle](../../README.md)
+Archive du dépôt · Version 1 · [Version actuelle](../../README.md)
 
 Le tunnel sous la Manche est un ouvrage ferroviaire qui relie la France et le Royaume-Uni. Inauguré le 6 mai 1994, il accueille des trains de voyageurs, des trains de marchandises et des navettes ferroviaires pour véhicules routiers. 〔1, 2〕
 
@@ -11,6 +11,10 @@ La légende de la première vignette de Getlink indique 50,5 km pour l’ouvrage
 ## Accès de service
 
 Entre les deux tunnels ferroviaires passe une galerie accessible aux véhicules de maintenance. Des passages transversaux relient chacun des tunnels à cette galerie tous les 375 m et permettent de l’utiliser pour évacuer les voyageurs en cas de besoin. 〔1, 2〕
+
+## Fiche technique
+
+- Longueur totale selon la légende de la première vignette de Getlink — 50,5 km 〔1〕
 
 ## Sources
 

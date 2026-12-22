@@ -12,6 +12,10 @@ Son rayon moyen volumétrique représente 18,6 % de celui de la Terre. Son orbit
 
 Charon est le plus grand des cinq satellites connus de Pluton et mesure environ la moitié de sa taille. Il effectue sa révolution en quelque 153 heures, soit la durée d’une rotation de Pluton. Vu de Pluton, Charon reste ainsi au-dessus de la même région. 〔1, 2〕
 
+## Fiche technique
+
+- Rayon moyen volumétrique — 1 188 km 〔1〕
+
 ## Sources
 
 1. NASA NSSDC, Pluto Fact Sheet · Relevé documentaire du 21 décembre 2026 — https://nssdc.gsfc.nasa.gov/planetary/factsheet/plutofact.html — Pluto/Earth Comparison → Bulk parameters, lignes Equatorial radius et Volumetric mean radius

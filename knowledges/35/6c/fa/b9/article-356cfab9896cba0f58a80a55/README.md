@@ -12,6 +12,10 @@ Lorsque chaque observation a le même poids, la moyenne donne la part que chacun
 
 Une valeur extrême peut éloigner la moyenne du centre usuel. Dans cette série, la médiane vaut 2 alors que la moyenne vaut 4. En remplaçant 9 par 90, la moyenne monte à 31 et la médiane reste à 2. 〔1〕
 
+## Fiche technique
+
+- Diviseur pour n observations de même poids — n 〔1〕
+
 ## Sources
 
 1. NIST · Measures of Location · Relevé documentaire du 22 décembre 2026 — https://www.itl.nist.gov/div898/handbook/eda/section3/eda351.htm — Mean, normal and skewed distributions

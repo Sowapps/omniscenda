@@ -12,6 +12,10 @@ Le mode répond à la question de la valeur la plus fréquente. Dans la série 1
 
 Pour une mesure quasi continue sans valeurs répétées, on peut chercher la classe dominante dans un histogramme à classes de même largeur. La classe qui ressort dépend du découpage choisi. L’interpréter comme une valeur précise qui se répète serait trompeur. 〔1〕
 
+## Fiche technique
+
+- Critère du mode empirique — Effectif maximal 〔1〕
+
 ## Sources
 
 1. NIST · Measures of Location · Relevé documentaire du 22 décembre 2026 — https://www.itl.nist.gov/div898/handbook/eda/section3/eda351.htm — Mode et histogramme

@@ -12,6 +12,10 @@ La norme STD 99 remplace les dispositions de la RFC 7230 sur les messages et les
 
 Le codage de transfert chunked permet d’envoyer un corps dont la taille totale est inconnue au départ en une suite de blocs, chacun précédé de sa longueur en octets écrite en hexadécimal. Un bloc de longueur zéro signale la fin des données, après quoi peuvent venir des champs de fin de message, puis une ligne vide. Le destinataire peut ainsi reconnaître la fin du message sur une connexion qui reste ouverte. 〔1, 2〕
 
+## Fiche technique
+
+- Date de publication — juin 2022 〔1〕
+
 ## Sources
 
 1. RFC Editor, RFC 9112 — HTTP/1.1 · Relevé documentaire du 21 décembre 2026 — https://www.rfc-editor.org/rfc/rfc9112.txt — En-tête, résumé, § 1 et § 13.1

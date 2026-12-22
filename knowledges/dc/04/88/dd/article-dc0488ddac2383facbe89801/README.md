@@ -12,6 +12,10 @@ La main exerce un effort tangent à la trajectoire de la poignée. La manivelle 
 
 Dans le modèle idéal sans pertes, si le rayon d’enroulement est inférieur à celui de la trajectoire de la poignée, la traction dépasse l’effort tangentiel de la main, qui parcourt une plus grande distance. Certains tambours offrent plusieurs diamètres d’enroulement pour modifier cet avantage. 〔1, 2〕
 
+## Fiche technique
+
+- Organe d’enroulement — Tambour 〔1〕
+
 ## Sources
 
 1. Gutenberg · Scaffolding · Relevé documentaire du 21 décembre 2026 — https://www.gutenberg.org/files/72009/72009-h/72009-h.htm — The Winch

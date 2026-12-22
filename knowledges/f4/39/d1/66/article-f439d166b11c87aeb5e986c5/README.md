@@ -12,6 +12,10 @@ Le corps est sculpté dans du calcaire peint. L’incrustation des yeux associe 
 
 La statue a été découverte le 19 novembre 1850 dans un puits au nord du Sérapéum, à Saqqara. Acquise par achat, elle a été inscrite à l’inventaire en décembre 1854. Le Louvre la présente dans la salle consacrée à l’Ancien Empire. 〔1〕
 
+## Fiche technique
+
+- Numéro d’inventaire — E 3023 〔1〕
+
 ## Sources
 
 1. Musée du Louvre, Le scribe accroupi · Relevé documentaire du 21 décembre 2026 — https://collections.louvre.fr/ark:/53355/cl010006582 — Numéro d’inventaire (numéro principal) / Description / Caractéristiques matérielles / Lieux et dates / Données historiques / Localisation de l’œuvre

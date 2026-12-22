@@ -20,6 +20,10 @@ Pour le concours, le projet réunit l’entrepreneur Gustave Eiffel, les ingéni
 
 Les travaux de fondation commencent le 26 janvier 1887. Les massifs de béton reposent sur du gravier compact. À Levallois-Perret, le dessin et le calcul des pièces précèdent leur préassemblage en éléments d’environ cinq mètres. Sur le chantier, des boulons maintiennent d’abord les éléments ensemble pendant le montage. Ces boulons provisoires cèdent ensuite la place aux rivets posés à chaud. 〔3〕
 
+## Fiche technique
+
+- Hauteur — 330 m 〔1〕
+
 ## Sources
 
 1. Site officiel de la tour Eiffel, De 300 à 330 mètres : l’histoire de la taille de la Tour · Relevé documentaire du 21 décembre 2026 — https://www.toureiffel.paris/fr/actualites/histoire-et-culture/de-300-330-metres-lhistoire-de-la-taille-de-la-tour — Transcription introductive; rubriques 2000 et 2022

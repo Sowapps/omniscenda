@@ -12,6 +12,10 @@ Le National Park Service situe la longueur totale du fleuve à environ 3 030 km.
 
 En 1978, le Congrès des États-Unis a désigné environ 315 km du cours dans le sud-ouest du Texas au titre du programme national Wild and Scenic Rivers. Le tronçon commence dans le parc national de Big Bend et traverse les canyons de Mariscal et de Boquillas avant de se prolonger en aval du parc. Sur cette portion, la désignation ne couvre que la moitié du fleuve située du côté américain. 〔1, 2, 3〕
 
+## Fiche technique
+
+- Longueur totale — environ 3 030 km 〔1〕
+
 ## Sources
 
 1. National Park Service — Southwest River Environments · Relevé documentaire du 21 décembre 2026 — https://www.nps.gov/articles/southwest-river-environments.htm — « The Rio Grande », paragraphe d’ouverture et lignes « Length » et « Tributaries ». Page mise à jour le 8 octobre 2015

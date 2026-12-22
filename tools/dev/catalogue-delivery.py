@@ -171,7 +171,7 @@ def load_inventory(root):
     manifest = read_regular(root / MANIFEST)
     files = {}
     identities = {}
-    for path in sorted(directory.glob("*.json")):
+    for path in sorted(directory.iterdir()):
         require(matches(FILENAME, path.name), "Invalid repository filename.")
         data = read_regular(path)
         entry = decode(data)
@@ -223,6 +223,7 @@ def check_revision_advance(old_versions, new_versions):
         new_article, new_event = new_versions[revision]
         require(encode(old_article) == encode(new_article), "Divergent historical revision.")
         require(old_event == new_event, "Divergent historical event.")
+    return sorted(old_versions.keys() - new_versions.keys())
 
 
 def check_targets(current):
@@ -240,6 +241,7 @@ def plan(snapshot, scope, files, identities):
     changes = []
     for identity, item in sorted(scope.items()):
         action = item["action"]
+        omitted = []
         old_name, old_entry = identities.get(identity, (None, None))
         name = old_name or f"{identity}.json"
         before = files.get(old_name)
@@ -264,7 +266,7 @@ def plan(snapshot, scope, files, identities):
                 operation = "revise" if old_entry else "restore" if action == "restore" else "add"
                 if old_entry and after != before:
                     require(action == "upsert", "Restoration would replace an existing identity.")
-                    check_revision_advance(entry_revisions(old_entry, identity), new_versions)
+                    omitted = check_revision_advance(entry_revisions(old_entry, identity), new_versions)
                 require(old_name is not None or name not in files, "Repository filename collision.")
             if before == after:
                 operation = "unchanged"
@@ -278,6 +280,8 @@ def plan(snapshot, scope, files, identities):
             raise Conflict(f"{identity}: {exc}") from None
         changes.append({"id": identity, "operation": operation, "file": name,
                         "before": actual, "after": sha(after) if after is not None else None})
+        if omitted:
+            changes[-1]["omittedRevisions"] = omitted
     require(result, "The repository loader requires a nonempty inventory.")
     current = [decode(data)["article"] for data in result.values()]
     check_targets(current)

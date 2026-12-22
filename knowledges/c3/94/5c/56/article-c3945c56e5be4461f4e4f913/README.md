@@ -12,6 +12,10 @@ Des câbles ou des courroies passant sur la poulie motrice suspendent la cabine 
 
 Une pompe à moteur électrique envoie le fluide vers un vérin par un système de vannes. Le vérin agit sur la cabine directement ou indirectement. 〔1, 2〕
 
+## Fiche technique
+
+- Déplacement de la cabine dans la gaine — Vertical 〔1〕
+
 ## Sources
 
 1. Otis · The Basic Workings of a Lift · Relevé documentaire du 21 décembre 2026 — https://www.otis.com/en/uk/w/the-basic-workings-of-a-lift — Traction lifts, hoistway and drive

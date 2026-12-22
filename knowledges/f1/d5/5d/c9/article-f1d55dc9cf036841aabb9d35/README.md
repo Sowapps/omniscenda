@@ -12,6 +12,10 @@ L’architecte Eero Saarinen a conçu l’arche dans le cadre d’un projet qui 
 
 La hauteur maximale et la largeur mesurée entre les faces extérieures des deux pieds valent chacune 192 m, selon l’arrondi du National Park Service. Des navettes à capsules desservent la salle d’observation aménagée au sommet. 〔1, 2〕
 
+## Fiche technique
+
+- Hauteur — 192 m 〔1〕
+
 ## Sources
 
 1. National Park Service, Gateway Arch Fact Sheet · Relevé documentaire du 21 décembre 2026 — https://www.nps.gov/jeff/planyourvisit/gateway-arch-fact-sheet.htm — General Facts, lignes Maximum Height, Outer Width et Size of Observation Room

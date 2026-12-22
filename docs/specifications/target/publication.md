@@ -10,7 +10,7 @@ Rehearse the [paired reservations and media recovery](../current/publication.md)
 
 ## Storage scale and repository publication
 
-The four-level repository format, migration, attachment integrity and linked reading views are documented in [current publication](../current/publication.md#knowledge-source-and-delivery). Use the [prior architecture results](../../design/storage.md) as baseline. Measure targeted checkout, directory growth, history, global index updates and dependency changes before making any scale commitment. Preserve reimport identities and investigate reconciliation of separate proposals for the same concept.
+The four-level repository format, migration, attachment integrity and linked reading views are documented in [current publication](../current/publication.md#knowledge-source-and-delivery). Use the [prior architecture results](../../design/storage.md) as baseline. Measure targeted checkout, directory growth, history, global index updates and dependency changes before making any scale commitment. Exercise changing historical permissions separately from preserving prior Git editions. Preserve reimport identities and investigate reconciliation of separate proposals for the same concept.
 
 Connect eligible applied revisions to repository publication only under a separate decision. Trial evidence covers interruption and duplicate suppression on disposable data. Qualify repository eligibility separately from reader export permission, including corrections, withdrawal, restoration, concurrent decisions and incomplete receipts. Keep automatic publication disabled until adopted.
 

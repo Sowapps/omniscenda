@@ -12,6 +12,10 @@ Après la bataille, les morts sont d’abord enterrés à la hâte sur le champ 
 
 Lincoln présente la guerre de Sécession comme une épreuve pour la survie de la démocratie et invite les vivants à poursuivre le combat au nom de l’égalité. À Gettysburg, le Dedication Day commémore l’inauguration et le discours du 19 novembre 1863. 〔1, 2〕
 
+## Fiche technique
+
+- Date à laquelle Abraham Lincoln a prononcé le discours de Gettysburg — 19 novembre 1863 〔1〕
+
 ## Sources
 
 1. National Park Service, National Cemetery Virtual Tour · Relevé documentaire du 21 décembre 2026 — https://www.nps.gov/gett/learn/photosmultimedia/cemetery-tour.htm — Arrêts 1, 3 et 5 (délai, création du cimetière et inauguration)

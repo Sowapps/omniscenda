@@ -12,6 +12,10 @@ Le chantier a débuté en 1973 sur d’anciens terrains ferroviaires entre Front
 
 L’antenne sommitale a été assemblée en 39 éléments mis en place par hélicoptère en 1975. La hauteur de la base au sommet de cette antenne est de 553,33 m. La tour a ouvert au public le 26 juin 1976. 〔1, 2〕
 
+## Fiche technique
+
+- Hauteur — 553,33 m 〔1〕
+
 ## Sources
 
 1. CN Tower, Common questions · Relevé documentaire du 21 décembre 2026 — https://www.cntower.ca/plan-your-visit/at-the-tower/common-questions — General, How tall is the CN Tower?

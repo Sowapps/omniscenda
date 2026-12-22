@@ -12,6 +12,10 @@ Robert Mills a dessiné l’obélisque, dont la première phase de construction 
 
 La FAQ du National Park Service indique une hauteur de 555 pieds et 5⅛ pouces, soit environ 169,29 m, et situe la salle d’observation à 152,4 m. Pour son relevé de 2013–2014, le National Geodetic Survey publie une hauteur architecturale de 169,046 m selon les critères du CTBUH. 〔1, 2, 3〕
 
+## Fiche technique
+
+- Hauteur — 169,29 m 〔1〕
+
 ## Sources
 
 1. National Park Service, Frequently Asked Questions — Washington Monument · Relevé documentaire du 21 décembre 2026 — https://www.nps.gov/wamo/faqs.htm — How tall is the Monument?; What is inside the Washington Monument?; Why does the color change on the outside of the monument?; Is there any steel or rebar in the Washington Monument?

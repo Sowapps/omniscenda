@@ -12,6 +12,10 @@ Au début du projet, la hauteur envisagée était d’environ 610 m. Les études
 
 Une lecture japonaise des chiffres 6, 3 et 4 donne les syllabes « mu », « sa » et « shi ». Ce rapprochement a guidé le choix d’un nombre facile à retenir qui rappelle Musashi, l’ancienne province dont faisait partie le site de la tour. 〔1〕
 
+## Fiche technique
+
+- Hauteur — 634 m 〔1〕
+
 ## Sources
 
 1. TOKYO SKYTREE, 東京スカイツリーのスペック（高さ634m） · Relevé documentaire du 21 décembre 2026 — https://www.tokyo-skytree.jp/about/spec/ — 最高高さ６３４ｍ; 高さ634mの決定; 印象に残る数字

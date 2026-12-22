@@ -12,6 +12,10 @@ Le rayon moyen volumétrique de Vénus atteint 95 % de celui de la Terre. Les ra
 
 Vénus met environ 243 jours terrestres pour tourner sur elle-même et 225 pour faire le tour du Soleil. Elle tourne sur son axe en sens inverse de la Terre, de sorte que le Soleil s’y lève à l’ouest. 〔1, 2〕
 
+## Fiche technique
+
+- Rayon moyen volumétrique — 6 051,8 km 〔1〕
+
 ## Sources
 
 1. NASA NSSDC — Venus Fact Sheet · Relevé documentaire du 21 décembre 2026 — https://nssdc.gsfc.nasa.gov/planetary/factsheet/venusfact.html — Venus/Earth Comparison → Bulk parameters, lignes des trois rayons
