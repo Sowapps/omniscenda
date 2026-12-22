@@ -12,4 +12,5 @@
 - [Informatique](navigation/informatique/README.md)
 - [Mathématiques](navigation/mathematiques/README.md)
 - [Philosophie](navigation/philosophie/README.md)
+- [Physique](navigation/physique/README.md)
 - [Techniques](navigation/techniques/README.md)
