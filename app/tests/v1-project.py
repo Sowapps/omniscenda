@@ -22,6 +22,8 @@ def main():
         subprocess.run([php, "-d", "zend.assertions=1", "-d", "assert.exception=1",
                         APP / "tests/bundled-holds.php"], cwd=APP, check=True, timeout=15)
 
+        subprocess.run([php, APP / "tests/bundled-illustrations.php"], cwd=APP, check=True, timeout=30)
+
         def run(*args):
             return json.loads(subprocess.check_output(
                 [php, *args], env=dict(PATH=os.defpath, OS_PRIVATE_HOME=str(home)),

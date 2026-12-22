@@ -24,6 +24,8 @@ def write_fixture(root, files):
 
 
 def copy_tools(root):
+    validator = "app/src/PrivateV1/PageComposition.php"
+    write_fixture(root, {validator: (ROOT / validator).read_bytes()})
     names = ("knowledge.py", "knowledge-navigation.py", "catalogue-delivery.py")
     write_fixture(root, {f"tools/dev/{name}": TOOL.with_name(name).read_bytes() for name in names})
 
@@ -283,7 +285,7 @@ class Reference(unittest.TestCase):
         self.assertIn(moon["sections"][0]["text"], article)
 
     def test_reimport_and_targeted_correction(self):
-        entries, project, names, depth, groups, _ = K["reference"](self.reference)
+        entries, project, names, depth, groups, assets = K["reference"](self.reference)
         filename, old = entries[LUNE]
         revision = old["article"]["revision"] + 1
         updated = dict(old, article=dict(old["article"], revision=revision, lead="Correction de démonstration."),
@@ -302,7 +304,7 @@ class Reference(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "omissions"):
                 K["check_reimport"](entries, partial, declaration)
         K["check_reimport"](entries, partial, {LUNE: [1]})
-        changed = K["render"](candidate, project, names, depth=depth, groups=groups)
+        changed = K["render"](candidate, project, names, depth=depth, groups=groups, assets=assets)
         prefix = K["dossier"](LUNE, depth) + "/"
         delta = {key for key in changed.keys() | self.reference.keys() if changed.get(key) != self.reference.get(key)}
         self.assertTrue(delta and all(path.startswith(prefix) for path in delta))

@@ -301,9 +301,9 @@ final readonly class Service
                 }
                 if ($op === 'list' && $actor['role'] === 'founder') {
                     $result['research'] = Research::view($state);
-                    foreach (PageMedia::assets('en') as $id => $asset) {
+                    foreach (Reconsider::mediaRevisions() as $id => $revision) {
                         $result['media'][] = [
-                            'id'=>$id, 'assetRevision'=>$asset['revision'], 'held'=>!empty($state['mediaHolds'][$id]),
+                            'id'=>$id, 'assetRevision'=>$revision, 'held'=>!empty($state['mediaHolds'][$id]),
                         ];
                     }
                 }

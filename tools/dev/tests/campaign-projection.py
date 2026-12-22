@@ -1,11 +1,15 @@
 """Exercise campaign projection on disposable copies of both catalogue trees."""
 
+import base64
 from copy import deepcopy
+import os
 from pathlib import Path
 import runpy
 from shutil import copytree
+import subprocess
 from tempfile import TemporaryDirectory
 import unittest
+import zlib
 from unittest.mock import patch
 
 
@@ -47,9 +51,10 @@ class CampaignProjection(unittest.TestCase):
         self.first = dict(history=self.first["history"], article=self.first["article"], versions=[])
         self.generate()
 
-    def generate(self, *, assets=None):
+    def generate(self, *, assets=None, project_raw=None):
         entries = {FIRST: ("first.json", self.first), SECOND: ("other.json", self.other)}
-        project_raw = (ROOT / "app/catalogue/omniscenda.json").read_bytes()
+        if project_raw is None:
+            project_raw = (ROOT / "app/catalogue/omniscenda.json").read_bytes()
         source = K["render"](entries, project_raw, {FIRST: "prior-alias", SECOND: "other"},
                              depth=4, groups={FIRST: GROUP, SECOND: "science/other"}, assets=assets)
         self.apply({"knowledges/" + name: raw for name, raw in source.items()})
@@ -89,6 +94,93 @@ class CampaignProjection(unittest.TestCase):
                          b"Independent research backlog\n")
         return source, installed
 
+    def git(self, *args):
+        return subprocess.check_output(
+            ["git", "-c", "user.name=Test", "-c", "user.email=test@example.invalid", *args],
+            cwd=self.root, env={"PATH": os.environ["PATH"], "GIT_CONFIG_GLOBAL": os.devnull,
+                                "GIT_CONFIG_NOSYSTEM": "1"}).decode().strip()
+
+    def commit_baseline(self):
+        self.git("add", ".")
+        self.git("commit", "--quiet", "-m", "Disposable projection baseline")
+        return self.git("rev-parse", "HEAD")
+
+    def test_pinned_projection_validates_both_copies_and_ignores_worktree_edits(self):
+        self.other["article"]["relations"] = [relation(FIRST)]
+        self.other = advance(self.other, relations=[])
+        attachment = b"Verified repository-only asset"
+        self.generate(assets={FIRST: {"sample.bin": attachment,
+                                     "index.json": K["encode"]({"sample.bin": D["sha"](attachment)})}})
+        args = (snapshot(advance(self.first, title="Corrected title")), {FIRST: self.allow("upsert")}, {}, {})
+        self.git("init", "--quiet", "--template=", "--initial-branch=benchmark")
+        base = self.commit_baseline()
+        installed = self.root / f"app/catalogue/markdown/{SECOND}.1.en.md"
+        installed.write_bytes(installed.read_bytes() + b"Divergent working copy\n")
+        project_commit = PROJECTION["project_commit"]
+        expected = project_commit(self.root, base, *args, mode="full")
+        self.assertEqual(project_commit(self.root, base, *args), expected)
+        self.assertIn(b"Corrected title", expected[f"app/catalogue/markdown/{SECOND}.1.en.md"])
+        self.assertFalse(any("/assets/" in path for path in expected))
+        with self.assertRaisesRegex(ValueError, "Projection differs"):
+            project_commit(self.root, self.commit_baseline(), *args)
+
+        self.git("checkout", base, "--", str(installed.relative_to(self.root)))
+        (self.root / FIRST_PATH / "assets/sample.bin").write_bytes(b"Divergent attachment")
+        with self.assertRaisesRegex(ValueError, "Attachment checksum mismatch"):
+            project_commit(self.root, self.commit_baseline(), *args)
+
+    def test_parent_and_byte_conversion_parity(self):
+        self.git("init", "--quiet", "--template=", "--initial-branch=benchmark")
+        baseline = self.commit_baseline()
+        tree = self.git("rev-parse", "HEAD^{tree}")
+        args = (snapshot(advance(self.first)), {FIRST: self.allow("upsert")}, {}, {})
+
+        def reject(base, message):
+            for mode in ("full", "targeted"):
+                with self.subTest(mode=mode), self.assertRaisesRegex(ValueError, message):
+                    PROJECTION["project_commit"](self.root, base, *args, mode=mode)
+
+        reject(tree, "parent commit")
+        self.git("config", "core.autocrlf", "true")
+        reject(baseline, "Repository inventory mismatch")
+        self.git("config", "core.autocrlf", "false")
+        self.apply({".gitattributes": b"app/catalogue/markdown/index.json text eol=crlf\n"})
+        reject(self.commit_baseline(), "Projection differs")
+        self.git("update-index", "--add", "--cacheinfo", "160000", baseline, "app/catalogue/independent")
+        self.git("commit", "--quiet", "-m", "Unexpected gitlink")
+        reject(self.git("rev-parse", "HEAD"), "file type")
+
+    def test_pinned_projection_honors_archive_exclusions(self):
+        self.apply({".gitattributes": b"app/catalogue/markdown export-ignore\n"})
+        self.git("init", "--quiet", "--template=", "--initial-branch=benchmark")
+        base = self.commit_baseline()
+        args = (snapshot(advance(self.first)), {FIRST: self.allow("upsert")}, {}, {})
+        for mode in ("full", "targeted"):
+            with self.subTest(mode=mode), self.assertRaisesRegex(ValueError, "Projection differs"):
+                PROJECTION["project_commit"](self.root, base, *args, mode=mode)
+
+    def test_project_links_resolve_on_addition_without_rewriting_project_pages(self):
+        project = K["decode"]((ROOT / "app/catalogue/omniscenda.json").read_bytes())
+        link = "../" + THIRD_PATH.removeprefix("knowledges/") + "/README.md"
+        project["lead"][0] += f" [New subject]({link})"
+        self.generate(project_raw=K["encode"](project))
+        delta = self.checked_project(snapshot(entry(THIRD)), {THIRD: dict(action="upsert", expected=None)},
+                                     {THIRD: GROUP})
+        self.assertNotIn("app/catalogue/markdown/omniscenda.1.fr.md", delta)
+        metadata = K["decode"](delta["app/catalogue/markdown/index-a.json"])
+        self.assertEqual(metadata["omniscenda"]["documents"]["1"]["fr"]["links"][link], ["article", THIRD])
+
+    def test_inventory_rejects_missing_or_changed_parts(self):
+        _, installed = self.verify_installation()
+        part = "markdown/index-a.json"
+        with self.assertRaisesRegex(ValueError, "Changed Markdown index part"):
+            K["reading_index"]({**installed, part: installed[part] + b" "})
+        header = "markdown/index.json"
+        directory = K["decode"](installed[header])
+        del directory["parts"]["index-a.json"]
+        with self.assertRaisesRegex(ValueError, "Unsupported Markdown inventory"):
+            K["reading_index"]({**installed, header: K["encode"](directory)})
+
     def test_scoped_addition_and_replay(self):
         new = entry(THIRD)
         new["article"]["relations"] = [relation(FIRST)]
@@ -108,7 +200,7 @@ class CampaignProjection(unittest.TestCase):
         self.assertEqual(source[FIRST_PATH.removeprefix("knowledges/") + "/record.json"],
                          before[FIRST_PATH.removeprefix("knowledges/") + "/record.json"])
         self.assertEqual(D["decode"](installed["knowledges/other.json"]), self.other)
-        reading = D["decode"](installed["markdown/index.json"])[THIRD]["documents"]["1"]["en"]
+        reading = K["reading_index"](installed)[THIRD]["documents"]["1"]["en"]
         self.assertIn(["article", FIRST], reading["links"].values())
         self.assertEqual(self.checked_project(public, scope, groups), {})
         with self.assertRaisesRegex(ValueError, "Only an added subject"):
@@ -127,6 +219,44 @@ class CampaignProjection(unittest.TestCase):
         current = advance(self.first)
         with self.assertRaisesRegex(ValueError, "Only an added subject"):
             self.checked_project(snapshot(current), {FIRST: self.allow("upsert")}, {FIRST: GROUP})
+
+    def test_illustration_is_not_inherited_by_a_correction(self):
+        image = base64.b64decode("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII=")
+        labels = {"fr": "Essai", "en": "Test"}
+        file = dict(mime="image/png", sha256=D["sha"](image), size=len(image), dimensions=dict(width=1, height=1),
+                    credit=labels, license="Fixture", export=False)
+        article = self.root / "app/catalogue/knowledges/first.json"
+        placement = dict(id=FIRST, revision=1, digest=D["sha"](article.read_bytes()), asset="os-example",
+                         alt=labels, caption=labels, file=file)
+        pair = {"diagram.png": image, "diagram.json": K["encode"](placement)}
+        pair["index.json"] = K["encode"]({key: D["sha"](value) for key, value in pair.items()})
+        self.generate(assets={FIRST: pair})
+        source, installed = self.verify_installation()
+        issued = f"illustrations/{FIRST}.json"
+        self.assertEqual(D["decode"](installed[issued])["file"]["bytes"], base64.b64encode(image).decode())
+        # Recompute the file hash and CRC around an invalid deflate stream.
+        data = b"IDAT" + b"x" * 11
+        invalid = image[:37] + data + zlib.crc32(data).to_bytes(4, "big") + image[-12:]
+        for raw, title in ((invalid, labels), (image, dict(labels, fr="<b>Essai</b>"))):
+            info = dict(placement, caption=title, file=dict(file, size=len(raw), sha256=D["sha"](raw)))
+            bad = {"diagram.png": raw, "diagram.json": K["encode"](info)}
+            with self.assertRaisesRegex(ValueError, "Invalid diagram"):
+                K["illustration_files"]({FIRST: ("first.json", self.first)}, {FIRST: bad},
+                                        {"first.json": placement["digest"]})
+        with self.assertRaisesRegex(ValueError, "Stale diagram"):
+            K["illustration_files"]({FIRST: ("first.json", self.first)}, {FIRST: pair}, {"first.json": "0"*64})
+        current = advance(self.first)
+        delta = self.checked_project(snapshot(current), {FIRST: self.allow("upsert")})
+        self.assertIsNone(delta["app/catalogue/" + issued])
+        self.assertIsNone(delta["app/catalogue/illustrations.sha256"])
+        withdrawn = self.checked_project(snapshot(hidden=[FIRST]), {FIRST: self.allow("withdraw")})
+        for name in pair:
+            self.assertIsNone(withdrawn[f"{FIRST_PATH}/assets/{name}"])
+        self.assertIsNone(withdrawn["app/catalogue/" + issued])
+        self.assertIsNone(withdrawn["app/catalogue/illustrations.sha256"])
+        self.assertFalse(any("/assets/" in name for name in delta))
+        self.apply(delta)
+        self.verify_installation()
 
     def test_correction_retains_identity_history_and_assets(self):
         attachment = b"Reviewed asset\x00"
@@ -311,7 +441,7 @@ class CampaignProjection(unittest.TestCase):
         self.apply(delta)
         _, installed = self.verify_installation()
         self.assertEqual(D["decode"](installed["knowledges/other.json"]), corrected)
-        links = D["decode"](installed["markdown/index.json"])[SECOND]["documents"]["1"]["en"]["links"]
+        links = K["reading_index"](installed)[SECOND]["documents"]["1"]["en"]["links"]
         self.assertNotIn(["article", FIRST], links.values())
 
     def test_delta_applies_to_a_copy_of_the_repository_catalogue(self):

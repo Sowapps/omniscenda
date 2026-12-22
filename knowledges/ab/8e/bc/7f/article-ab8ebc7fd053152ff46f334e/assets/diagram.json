@@ -1,0 +1,29 @@
+{
+  "id": "article-ab8ebc7fd053152ff46f334e",
+  "revision": 1,
+  "digest": "943664fbf0639489b698eb3fd3f01d20f6154805b7b3a381353be929bdfcdb3d",
+  "asset": "os-ray-refraction",
+  "alt": {
+    "fr": "Le rayon jaune arrive à 30° de la normale verticale. Dans le milieu d’indice 1,5, le rayon transmis en vert se rapproche de la normale et fait environ 19,5° avec elle.",
+    "en": "The yellow ray approaches at 30° to the vertical normal. In the medium of index 1.5, the green transmitted ray bends towards the normal to about 19.5°."
+  },
+  "caption": {
+    "fr": "De l’indice 1 à l’indice 1,5, une incidence de 30° donne un angle de réfraction d’environ 19,5°. Seul le trajet transmis est représenté après l’interface.",
+    "en": "From index 1 to 1.5, a ray at 30° refracts at about 19.5°. Only the transmitted path is shown after the interface."
+  },
+  "file": {
+    "mime": "image/png",
+    "sha256": "5ceaf2598a068a2f20d45c184598dabb41cdf3367d324dcabbf92d546aa9d50a",
+    "size": 45619,
+    "dimensions": {
+      "width": 1080,
+      "height": 720
+    },
+    "credit": {
+      "fr": "Schéma original OmniScenda",
+      "en": "Original OmniScenda diagram"
+    },
+    "license": "OmniScenda · lecture et paquets OS uniquement / OS reader and packages only",
+    "export": true
+  }
+}

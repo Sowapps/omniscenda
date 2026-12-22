@@ -18,7 +18,7 @@ import uuid
 DIRECTORY = os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW
 READ_FILE = os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK
 MANIFEST = "campaign-commit.json"
-PREFIXES = ("knowledges/", "app/catalogue/knowledges/", "app/catalogue/markdown/")
+PREFIXES = ("knowledges/", "app/catalogue/knowledges/", "app/catalogue/markdown/", "app/catalogue/illustrations/")
 SPECIFICATIONS = ("docs/specifications/current/", "docs/specifications/target/")
 
 
@@ -126,7 +126,7 @@ def validate_changes(changes):
         parts = path.split("/")
         require(all(part and part.lower() not in {".", "..", ".git"} for part in parts),
                 f"Invalid campaign path: {path!r}")
-        require(path == "app/catalogue/knowledges.sha256" or path.startswith(PREFIXES)
+        require(path in ("app/catalogue/knowledges.sha256", "app/catalogue/illustrations.sha256") or path.startswith(PREFIXES)
                 or (path.startswith(SPECIFICATIONS) and path.endswith(".md")),
                 f"Path is outside the campaign scope: {path!r}")
         require(data is None or isinstance(data, bytes), f"Expected bytes or None: {path!r}")

@@ -60,9 +60,12 @@ def regenerate(k, installed, before, entries, names, depth, old_groups, groups, 
         return {}, {}
 
     paths, index = k["subject_paths"](entries, names, depth)
-    reference = {"index.json": k["reference_index"](index, depth, groups)}
+    reference = {}
+    # Corrections preserve aliases, filenames, record order and group assignments.
+    if before.keys() != entries.keys():
+        reference["index.json"] = k["reference_index"](index, depth, groups)
     candidate = {}
-    installed_index = k["decode"](installed["markdown/index.json"])
+    installed_index = k["reading_index"](installed)
     old_documents = {}
     digests = {name: installed_index[key]["digest"] for key, (name, _) in before.items()}
     for identity, name in changed.items():
@@ -94,6 +97,12 @@ def regenerate(k, installed, before, entries, names, depth, old_groups, groups, 
     navigation, reading = navigation_delta(k, before, entries, paths, old_groups, groups, changed)
     reference.update(navigation)
     addresses = k["reading_addresses"](entries, paths)
+    # The project record carries its own Markdown prose and may link to a newly
+    # available dossier or revision even when its reading bytes stay unchanged.
+    for page, revision, lang in k["reading_documents"](paths["omniscenda"], None):
+        raw = installed[f"markdown/omniscenda.{revision}.{lang}.md"]
+        installed_index["omniscenda"]["documents"][str(revision)][lang] = k["reading_metadata"](
+            page, raw, lang, addresses)
     for identity, pages in reading.items():
         documents = installed_index[identity]["documents"]
         for page, revision, lang in k["reading_documents"](paths[identity], entries[identity][1]):
@@ -104,6 +113,9 @@ def regenerate(k, installed, before, entries, names, depth, old_groups, groups, 
                 documents.setdefault(key, {})[lang] = k["reading_metadata"](page, raw, lang, addresses)
             elif identity in changed:
                 documents[key] = old_documents[identity][key]
-    candidate["markdown/index.json"] = k["encode"]({key: installed_index[key] for key in paths})
+    candidate.update(k["reading_indexes"]({key: installed_index[key] for key in paths}))
+    media = k["illustration_files"](entries, assets, digests)
+    candidate.update({key: None for key in installed if k["is_illustration"](key) and key not in media})
+    candidate.update(media)
     candidate[k["MANIFEST"]] = k["DELIVERY"]["inventory_from_digests"](digests)
     return reference, candidate

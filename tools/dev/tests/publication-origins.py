@@ -70,6 +70,8 @@ class PublicationOrigins(unittest.TestCase):
         for path in (f"knowledges/{source}", f"app/catalogue/{markdown}",
                      f"app/catalogue/knowledges/{filename}", "app/catalogue/markdown/index.json"):
             self.assertIn(path, changed)
+        parts = [path for path in changed if path.startswith("app/catalogue/markdown/index-")]
+        self.assertEqual(parts, [f"app/catalogue/markdown/index-{key[-1]}.json"])
 
         self.assertIsNone(self.sync())
         self.assertEqual(self.git("rev-parse", "HEAD"), commit)

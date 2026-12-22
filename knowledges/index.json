@@ -243,6 +243,26 @@
       ]
     ],
     [
+      "diffraction",
+      "article-03c60666cae628eef97dee01",
+      "article-03c60666cae628eef97dee01.json",
+      [
+        "article",
+        "history",
+        "versions"
+      ]
+    ],
+    [
+      "dispersion-de-la-lumiere",
+      "article-a5c96fcdc19cacdd53ef86d0",
+      "article-a5c96fcdc19cacdd53ef86d0.json",
+      [
+        "article",
+        "history",
+        "versions"
+      ]
+    ],
+    [
       "ecart-interquartile",
       "article-b6a9acbfc0d39832060ad50e",
       "article-b6a9acbfc0d39832060ad50e.json",
@@ -286,6 +306,16 @@
       "engrenage",
       "article-eee0d6f05eb14b3dc4c7743d",
       "article-eee0d6f05eb14b3dc4c7743d.json",
+      [
+        "article",
+        "history",
+        "versions"
+      ]
+    ],
+    [
+      "entier-naturel",
+      "article-8a9e098fd885fb4e2234c875",
+      "article-8a9e098fd885fb4e2234c875.json",
       [
         "article",
         "history",
@@ -683,6 +713,36 @@
       ]
     ],
     [
+      "nombre-irrationnel",
+      "article-1e1c61bada82036e0fe25ee4",
+      "article-1e1c61bada82036e0fe25ee4.json",
+      [
+        "article",
+        "history",
+        "versions"
+      ]
+    ],
+    [
+      "nombre-rationnel",
+      "article-46e93e58c4116f34d793b66e",
+      "article-46e93e58c4116f34d793b66e.json",
+      [
+        "article",
+        "history",
+        "versions"
+      ]
+    ],
+    [
+      "nombre-reel",
+      "article-c82c1bfcfc57899acf0aa886",
+      "article-c82c1bfcfc57899acf0aa886.json",
+      [
+        "article",
+        "history",
+        "versions"
+      ]
+    ],
+    [
       "parallelogramme",
       "article-18b60b9b184f09cd42c40335",
       "article-18b60b9b184f09cd42c40335.json",
@@ -796,6 +856,26 @@
       "rectangle",
       "article-6a90db1ad56111a67a3a5807",
       "article-6a90db1ad56111a67a3a5807.json",
+      [
+        "article",
+        "history",
+        "versions"
+      ]
+    ],
+    [
+      "reflexion-optique",
+      "article-2c8507ed364ba7ebcffc9834",
+      "article-2c8507ed364ba7ebcffc9834.json",
+      [
+        "article",
+        "history",
+        "versions"
+      ]
+    ],
+    [
+      "refraction",
+      "article-ab8ebc7fd053152ff46f334e",
+      "article-ab8ebc7fd053152ff46f334e.json",
       [
         "article",
         "history",
@@ -1329,6 +1409,7 @@
     "article-010a100c0c8c9272d1e8419b": "mathematiques/geometrie",
     "article-022c2cbd4d9b4db568199cad": "astronomie/telescopes",
     "article-023c9b697325d866caa11c7e": "astronomie/systeme-solaire",
+    "article-03c60666cae628eef97dee01": "physique/optique",
     "article-098fdf58d6ba713a5ec929d2": "geographie/montagnes",
     "article-0b1bdfa93e4aee6ca8201758": "geographie/lacs",
     "article-0c96a56a18c664ec12cc9a0e": "informatique/rfc",
@@ -1343,12 +1424,14 @@
     "article-193c00f45532401b6857855a": "informatique/rfc",
     "article-1b0b3f439882e4d459206acd": "astronomie/systeme-solaire",
     "article-1d457300c940afb3bdbdc407": "informatique/formats",
+    "article-1e1c61bada82036e0fe25ee4": "mathematiques/nombres",
     "article-239504fd7bbcac9724411a8d": "geographie/montagnes",
     "article-26287f0af78a6c7a4d24049d": "mathematiques/statistiques",
     "article-2779ba04709ff2f58da3665d": "techniques/ascenseurs",
     "article-291dce50e1397f7a8ce378eb": "techniques/instruments",
     "article-292941d9f6883d00a23e7184": "mathematiques/geometrie",
     "article-2c7ccce4aad2355108bc1d4e": "arts/peinture",
+    "article-2c8507ed364ba7ebcffc9834": "physique/optique",
     "article-30b0271d384b11bb6a9335bf": "informatique/formats",
     "article-324b4e44568defb64f8abce2": "architecture/ponts",
     "article-356cfab9896cba0f58a80a55": "mathematiques/statistiques",
@@ -1363,6 +1446,7 @@
     "article-3eb9c87cff8134fa43c43cb6": "arts/peinture",
     "article-43b2869ab2148ad7282cab45": "arts/sculpture",
     "article-45b77ead280ba7098e838b37": "techniques/mecanismes",
+    "article-46e93e58c4116f34d793b66e": "mathematiques/nombres",
     "article-4824cf5fa5b82d26b9a2436a": "techniques/instruments",
     "article-4965a7d8cf9ffb7b0f184431": "techniques/mecanismes",
     "article-4bc421c1e20be36fda00e2d5": "architecture/batiments-et-tours",
@@ -1393,6 +1477,7 @@
     "article-7d735e475515938d5e43750b": "architecture/ponts",
     "article-7e9f23fba04a52ca1100dfca": "architecture/batiments-et-tours",
     "article-845574402774fe14f82c4733": "mathematiques/geometrie",
+    "article-8a9e098fd885fb4e2234c875": "mathematiques/nombres",
     "article-8cd74f7b97e25df9cfc91f9a": "astronomie/telescopes",
     "article-8fc26da5f7ac02028fd4fc69": "astronomie/systeme-solaire",
     "article-8fecfecc01e5fb4f61c413cc": "histoire/textes-fondateurs",
@@ -1407,9 +1492,11 @@
     "article-a15967a9b9ec39072b916f1c": "mathematiques/statistiques",
     "article-a4dc64f4e0783ae532c6d8d4": "histoire/textes-fondateurs",
     "article-a5298034c6ead926b6e934a8": "mathematiques/statistiques",
+    "article-a5c96fcdc19cacdd53ef86d0": "physique/optique",
     "article-a88a3833b93b9749c69ee608": "mathematiques/geometrie",
     "article-aad1df63553dd4e88f5670ad": "histoire/discours-et-programmes",
     "article-aada7fcc5be7f87a2d8d9347": "arts/peinture",
+    "article-ab8ebc7fd053152ff46f334e": "physique/optique",
     "article-b0844c5ec26683bf39109760": "astronomie/systeme-solaire",
     "article-b13664b51f14622a08212faf": "informatique/formats",
     "article-b218f1d0a36ed9758fbee264": "informatique/rfc",
@@ -1423,6 +1510,7 @@
     "article-c3945c56e5be4461f4e4f913": "techniques/ascenseurs",
     "article-c432c6591a24f5add2fa663d": "mathematiques/geometrie",
     "article-c63010250223dc7c49943aa6": "histoire/actes-juridiques",
+    "article-c82c1bfcfc57899acf0aa886": "mathematiques/nombres",
     "article-c9c63cea27bb9475a7509c25": "geographie/montagnes",
     "article-c9e76101e04b54cf816f49e6": "geographie/montagnes",
     "article-cb52dbca93a835f612f22938": "philosophie/epistemologie",

@@ -1,0 +1,111 @@
+{
+  "article": {
+    "allowed": true,
+    "facts": [
+      {
+        "id": "measure",
+        "label": "Exemple de nombre irrationnel",
+        "reason": "",
+        "refs": [
+          "source-dc31b18275d30719e1a74e7a"
+        ],
+        "status": "documented",
+        "value": "Racine carrée de deux"
+      }
+    ],
+    "id": "article-1e1c61bada82036e0fe25ee4",
+    "kind": "subject",
+    "lang": "fr",
+    "lead": "Un nombre irrationnel est un nombre réel qui ne peut pas s’écrire comme quotient de deux entiers avec un dénominateur non nul. La racine carrée de deux, notée √2, en est un exemple. C’est le nombre positif dont le carré vaut exactement 2.",
+    "leadRefs": [
+      "source-dc31b18275d30719e1a74e7a",
+      "source-7de6cbd1b623cf62775ad909"
+    ],
+    "policy": {
+      "attribution": "Nombre irrationnel",
+      "export": false,
+      "quote": false,
+      "read": true,
+      "reference": true,
+      "revoked": false
+    },
+    "published": true,
+    "relations": [
+      {
+        "kind": "related_to",
+        "label": "Nombre réel",
+        "refs": [
+          "source-dc31b18275d30719e1a74e7a",
+          "source-7de6cbd1b623cf62775ad909"
+        ],
+        "target": "article-c82c1bfcfc57899acf0aa886"
+      }
+    ],
+    "revision": 1,
+    "sections": [
+      {
+        "heading": "Encadrer une racine",
+        "id": "sec-1",
+        "refs": [
+          "source-dc31b18275d30719e1a74e7a",
+          "source-7de6cbd1b623cf62775ad909"
+        ],
+        "text": "Pour situer √2 sur une droite numérique, on peut prendre deux repères décimaux positifs et comparer leurs carrés à 2. Le carré de 1,41 vaut 1,9881 et celui de 1,42 vaut 2,0164. La racine se situe donc entre 1,41 et 1,42. Ces deux bornes rationnelles donnent un intervalle, tandis que √2 désigne la valeur exacte."
+      },
+      {
+        "heading": "Interpréter les décimales",
+        "id": "sec-2",
+        "refs": [
+          "source-dc31b18275d30719e1a74e7a",
+          "source-7de6cbd1b623cf62775ad909"
+        ],
+        "text": "En base dix, les décimales d’un irrationnel se poursuivent sans qu’un bloc finisse par se répéter indéfiniment. Le début du développement affiché par une calculatrice montre seulement un nombre fini de chiffres. Il ne suffit donc pas à établir que le nombre est irrationnel."
+      }
+    ],
+    "slug": "article-1e1c61bada82036e0fe25ee4",
+    "sources": [
+      {
+        "edition": "Relevé documentaire du 22 décembre 2026",
+        "id": "source-dc31b18275d30719e1a74e7a",
+        "locator": "https://mathworld.wolfram.com/IrrationalNumber.html — Définition et exemple de la racine carrée de deux",
+        "policy": {
+          "attribution": "Eric W. Weisstein · Irrational Number · Wolfram MathWorld · Relevé documentaire du 22 décembre 2026",
+          "export": false,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "Eric W. Weisstein · Irrational Number · Wolfram MathWorld · Relevé documentaire du 22 décembre 2026",
+        "url": ""
+      },
+      {
+        "edition": "Relevé documentaire du 22 décembre 2026",
+        "id": "source-7de6cbd1b623cf62775ad909",
+        "locator": "https://math.libretexts.org/Bookshelves/Algebra/Elementary_Algebra_1e_%28OpenStax%29/01%3A_Foundations/1.09%3A_The_Real_Numbers — Identify Rational and Irrational Numbers, Real Numbers, résumé et exercices",
+        "policy": {
+          "attribution": "OpenStax · Elementary Algebra, 1.9 The Real Numbers · Mathematics LibreTexts · Relevé documentaire du 22 décembre 2026",
+          "export": false,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "OpenStax · Elementary Algebra, 1.9 The Real Numbers · Mathematics LibreTexts · Relevé documentaire du 22 décembre 2026",
+        "url": ""
+      }
+    ],
+    "title": "Nombre irrationnel",
+    "type": "Mathématiques",
+    "variants": {}
+  },
+  "history": [
+    {
+      "at": "2026-12-22T18:27:39+00:00",
+      "id": "article-1e1c61bada82036e0fe25ee4",
+      "op": "correct",
+      "revision": 1
+    }
+  ],
+  "versions": []
+}

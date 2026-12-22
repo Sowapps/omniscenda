@@ -1,0 +1,100 @@
+{
+  "allowed": true,
+  "facts": [
+    {
+      "id": "measure",
+      "label": "Propriété du milieu dispersif",
+      "reason": "",
+      "refs": [
+        "source-3767efd747dc06fc9713f258"
+      ],
+      "status": "documented",
+      "value": "Variation de l’indice de réfraction avec la longueur d’onde"
+    }
+  ],
+  "id": "article-a5c96fcdc19cacdd53ef86d0",
+  "kind": "subject",
+  "lang": "fr",
+  "lead": "La dispersion de la lumière vient de la variation de l’indice de réfraction d’un milieu avec la longueur d’onde. Comme un faisceau blanc réunit de nombreuses longueurs d’onde, ses composantes peuvent suivre des directions différentes lorsqu’il traverse un prisme.",
+  "leadRefs": [
+    "source-3767efd747dc06fc9713f258",
+    "source-3614925998e0460e42ec4238"
+  ],
+  "policy": {
+    "attribution": "Dispersion de la lumière",
+    "export": false,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "relations": [
+    {
+      "kind": "related_to",
+      "label": "Réfraction",
+      "refs": [
+        "source-3767efd747dc06fc9713f258",
+        "source-3614925998e0460e42ec4238"
+      ],
+      "target": "article-ab8ebc7fd053152ff46f334e"
+    }
+  ],
+  "revision": 1,
+  "sections": [
+    {
+      "heading": "Deux réfractions",
+      "id": "sec-1",
+      "refs": [
+        "source-3767efd747dc06fc9713f258",
+        "source-3614925998e0460e42ec4238"
+      ],
+      "text": "La lumière est réfractée en entrant dans le prisme, puis en ressortant. À chaque face, les angles des rayons se mesurent depuis la normale locale, perpendiculaire à cette face au point de passage. Les deux faces traversées sont inclinées l’une par rapport à l’autre. Les changements de direction successifs séparent les composantes du faisceau à la sortie."
+    },
+    {
+      "heading": "Du rouge au violet",
+      "id": "sec-2",
+      "refs": [
+        "source-3767efd747dc06fc9713f258",
+        "source-3614925998e0460e42ec4238"
+      ],
+      "text": "Dans un verre en dispersion normale dans le visible, l’indice est plus élevé pour le violet que pour le rouge. Le violet ressort alors plus dévié que le rouge. L’ordre des déviations dépend du milieu et du domaine de longueurs d’onde. Le prisme rend visibles les composantes déjà présentes dans la lumière incidente."
+    }
+  ],
+  "slug": "article-a5c96fcdc19cacdd53ef86d0",
+  "sources": [
+    {
+      "edition": "Relevé documentaire du 22 décembre 2026",
+      "id": "source-3767efd747dc06fc9713f258",
+      "locator": "https://phys.libretexts.org/Bookshelves/College_Physics/College_Physics_1e_%28OpenStax%29/25%3A_Geometric_Optics/25.05%3A_Dispersion_-_Rainbows_and_Prisms — Prisme, figure 3 et tableau 1 des indices selon la longueur d’onde",
+      "policy": {
+        "attribution": "OpenStax · College Physics, 25.5 Dispersion – Rainbows and Prisms · Physics LibreTexts · Relevé documentaire du 22 décembre 2026",
+        "export": false,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "OpenStax · College Physics, 25.5 Dispersion – Rainbows and Prisms · Physics LibreTexts · Relevé documentaire du 22 décembre 2026",
+      "url": ""
+    },
+    {
+      "edition": "Relevé documentaire du 22 décembre 2026",
+      "id": "source-3614925998e0460e42ec4238",
+      "locator": "https://phys.libretexts.org/Bookshelves/College_Physics/College_Physics_1e_%28OpenStax%29/25%3A_Geometric_Optics/25.03%3A_The_Law_of_Refraction — Définition de l’indice, loi de Snell et exemple 2",
+      "policy": {
+        "attribution": "OpenStax · College Physics, 25.3 The Law of Refraction · Physics LibreTexts · Relevé documentaire du 22 décembre 2026",
+        "export": false,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "OpenStax · College Physics, 25.3 The Law of Refraction · Physics LibreTexts · Relevé documentaire du 22 décembre 2026",
+      "url": ""
+    }
+  ],
+  "title": "Dispersion de la lumière",
+  "type": "Optique",
+  "variants": {}
+}

@@ -1,0 +1,100 @@
+{
+  "allowed": true,
+  "facts": [
+    {
+      "id": "measure",
+      "label": "Écriture fractionnaire",
+      "reason": "",
+      "refs": [
+        "source-4595ad313709ff1c95372d5c"
+      ],
+      "status": "documented",
+      "value": "Quotient de deux entiers dont le dénominateur est non nul"
+    }
+  ],
+  "id": "article-46e93e58c4116f34d793b66e",
+  "kind": "subject",
+  "lang": "fr",
+  "lead": "Un nombre rationnel est un nombre qui peut s’écrire p/q, où p et q sont des entiers et q est différent de zéro. L’ensemble de ces nombres se note ℚ. Cette écriture permet d’exprimer la valeur exacte d’une part obtenue par un partage en portions égales.",
+  "leadRefs": [
+    "source-4595ad313709ff1c95372d5c",
+    "source-7de6cbd1b623cf62775ad909"
+  ],
+  "policy": {
+    "attribution": "Nombre rationnel",
+    "export": false,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "relations": [
+    {
+      "kind": "related_to",
+      "label": "Nombre réel",
+      "refs": [
+        "source-4595ad313709ff1c95372d5c",
+        "source-7de6cbd1b623cf62775ad909"
+      ],
+      "target": "article-c82c1bfcfc57899acf0aa886"
+    }
+  ],
+  "revision": 1,
+  "sections": [
+    {
+      "heading": "Partager une longueur",
+      "id": "sec-1",
+      "refs": [
+        "source-4595ad313709ff1c95372d5c",
+        "source-7de6cbd1b623cf62775ad909"
+      ],
+      "text": "Si l’on partage une longueur de trois mètres en quatre parties égales, chaque partie mesure exactement 3/4 m. Cette longueur peut aussi s’écrire 0,75 m. Le dénominateur indique ici le nombre de parties égales entre lesquelles on répartit la longueur de départ."
+    },
+    {
+      "heading": "Reconnaître le même quotient",
+      "id": "sec-2",
+      "refs": [
+        "source-4595ad313709ff1c95372d5c",
+        "source-7de6cbd1b623cf62775ad909"
+      ],
+      "text": "Les fractions 6/8 et 3/4 représentent le même nombre. On passe de la première à la seconde en divisant le numérateur et le dénominateur par deux. Les entiers eux-mêmes sont rationnels, puisque chacun peut s’écrire avec le dénominateur 1. Ainsi, −2 s’écrit −2/1 et zéro s’écrit 0/1."
+    }
+  ],
+  "slug": "article-46e93e58c4116f34d793b66e",
+  "sources": [
+    {
+      "edition": "Relevé documentaire du 22 décembre 2026",
+      "id": "source-4595ad313709ff1c95372d5c",
+      "locator": "https://mathworld.wolfram.com/RationalNumber.html — Définition initiale par les quotients",
+      "policy": {
+        "attribution": "Eric W. Weisstein · Rational Number · Wolfram MathWorld · Relevé documentaire du 22 décembre 2026",
+        "export": false,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Eric W. Weisstein · Rational Number · Wolfram MathWorld · Relevé documentaire du 22 décembre 2026",
+      "url": ""
+    },
+    {
+      "edition": "Relevé documentaire du 22 décembre 2026",
+      "id": "source-7de6cbd1b623cf62775ad909",
+      "locator": "https://math.libretexts.org/Bookshelves/Algebra/Elementary_Algebra_1e_%28OpenStax%29/01%3A_Foundations/1.09%3A_The_Real_Numbers — Identify Rational and Irrational Numbers, Real Numbers, résumé et exercices",
+      "policy": {
+        "attribution": "OpenStax · Elementary Algebra, 1.9 The Real Numbers · Mathematics LibreTexts · Relevé documentaire du 22 décembre 2026",
+        "export": false,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "OpenStax · Elementary Algebra, 1.9 The Real Numbers · Mathematics LibreTexts · Relevé documentaire du 22 décembre 2026",
+      "url": ""
+    }
+  ],
+  "title": "Nombre rationnel",
+  "type": "Mathématiques",
+  "variants": {}
+}

@@ -16,7 +16,7 @@ The top-level object contains `schemaVersion` (integer `1`) and `entries` (a non
 | `covered` | Array of objects with a distinct `portion` description and an `anchors` array pointing to cited passages in the bound revision. Use `lead`, `sections/<id>` or `facts/<id>`. These are data locators within the article, independent of wiki URLs. |
 | `gaps` | Array of distinct descriptions of missing parts of the original question. |
 
-Read the coverage entries for Earth and the Golden Gate Bridge alongside their second revisions. The measurements of Earth now include how meridian arcs and seismic waves inform the model. The bridge article compares the earlier ferry route and subsequent traffic. The inventory binds these answers to the added sections. All 54 assessments are covered. Other research questions remain unassessed.
+Read the coverage entries for Earth and the Golden Gate Bridge alongside their second revisions. The measurements of Earth now include how meridian arcs and seismic waves inform the model. The bridge article compares the earlier ferry route and subsequent traffic. The inventory binds these answers to the added sections. All 62 assessments are covered. For the first four numbers and the first four optical phenomena, read each topic with its question and compare the cited definitions or mechanisms and the limits of the example. Other research questions remain unassessed.
 
 ## Reproduce the inventory check
 

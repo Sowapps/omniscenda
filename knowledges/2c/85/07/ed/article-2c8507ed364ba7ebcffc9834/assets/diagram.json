@@ -1,0 +1,29 @@
+{
+  "id": "article-2c8507ed364ba7ebcffc9834",
+  "revision": 1,
+  "digest": "208e6345edd436f7d663db878fb6b1d3c21f32e7e3ded8f375a5a38f99c701f4",
+  "asset": "os-ray-reflection",
+  "alt": {
+    "fr": "Au-dessus du miroir horizontal, le rayon jaune descend vers la droite. Le rayon vert remonte vers la droite. Chacun fait 30° avec la normale verticale.",
+    "en": "Above a horizontal mirror, the yellow ray travels down and right. The green ray travels up and right. Each makes a 30° angle with the vertical normal."
+  },
+  "caption": {
+    "fr": "Sur le miroir plan, chaque rayon fait 30° avec la normale en pointillé. Les 4 % indiqués plus haut concernent un autre cas, celui d’un rayon perpendiculaire à une interface air-verre.",
+    "en": "Each ray makes a 30° angle with the dashed normal to the plane mirror. The 4% figure above applies to a different case, a ray at normal incidence on an air–glass interface."
+  },
+  "file": {
+    "mime": "image/png",
+    "sha256": "747536abecfda7a327100f63fbb3207fa8b4b32c8eb7705ed9f95a81432dbd75",
+    "size": 61832,
+    "dimensions": {
+      "width": 1080,
+      "height": 720
+    },
+    "credit": {
+      "fr": "Schéma original OmniScenda",
+      "en": "Original OmniScenda diagram"
+    },
+    "license": "OmniScenda · lecture et paquets OS uniquement / OS reader and packages only",
+    "export": true
+  }
+}

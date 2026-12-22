@@ -1,5 +1,7 @@
 # Reviewable page composition
 
+The installed edition may supply a reviewed original diagram for the current bundle revision. Open its article in the wiki for the caption, alternative text and credit. The generated media URL is placement-specific. A hold, replacement, missing file or invalid binding removes it. Readable article text remains available when only its illustration is withheld. Package inclusion requires both permissions. Use the founder list to obtain the asset ID and current assetRevision. Submit these with the current version, unique requestId, published flag and reason to reconsider. A held diagram can be released independently after review. Restoring the article alone keeps its diagram held. This optional placement does not create an editable private C02 document.
+
 The composition module implements four private operations on the existing V1 page authoring document. Page and proposal revisions are independent. The author edits a draft in its current domain. The standard proposal check, submission, review and decision retain their existing roles.
 
 | Operation | Input | Result |
