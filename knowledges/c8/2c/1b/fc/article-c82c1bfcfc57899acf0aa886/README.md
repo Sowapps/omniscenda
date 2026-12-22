@@ -10,7 +10,7 @@ La droite numérique permet d’ordonner des valeurs écrites de différentes fa
 
 ## Situer une mesure
 
-Une température comprise entre −1 °C et 0 °C se situe entre ces deux repères. Une mesure approchée donne une indication sur sa position, avec la précision de l’affichage. La même distinction vaut en calcul. Une valeur décimale arrondie peut aider à placer √2 sur un dessin, tandis que le symbole √2 désigne sa valeur exacte. 〔1, 2〕
+Si une mesure permet seulement de situer une température entre −1 °C et 0 °C, on représente cette incertitude par un intervalle sur la droite. Le nombre de décimales affichées ne suffit pas à fixer cet intervalle. En calcul, une valeur arrondie peut aider à placer √2 sur un dessin, tandis que le symbole √2 désigne sa valeur exacte. 〔1, 2〕
 
 ## Fiche technique
 
@@ -25,3 +25,4 @@ Une température comprise entre −1 °C et 0 °C se situe entre ces deux repèr
 
 - [Fiche structurée (JSON)](record.json)
 - [Historique (JSON)](history.json)
+- [Version 1](revisions/1/README.md)
