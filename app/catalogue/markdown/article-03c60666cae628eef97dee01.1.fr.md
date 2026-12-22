@@ -1,6 +1,6 @@
 # Diffraction
 
-[Catalogue](../../../../../README.md) · [Physique](../../../../../navigation/physique/README.md) · [Optique](../../../../../navigation/physique/optique.md)
+Archive du dépôt · Version 1 · [Version actuelle](../../README.md)
 
 Quand une lumière monochromatique arrive perpendiculairement sur une fente simple, les ondes issues des différentes parties de l’ouverture se superposent. En champ lointain, elles se renforcent dans la direction initiale et s’annulent dans certaines directions lorsque leurs décalages se compensent. Ces interférences produisent une tache centrale lumineuse et, lorsque la largeur de la fente le permet, des bandes latérales séparées par des minima. 〔1〕
 
@@ -19,8 +19,3 @@ Pour une fente de largeur a et une longueur d’onde λ, les minima satisfont a 
 ## Sources
 
 1. OpenStax · College Physics, 27.5 Single Slit Diffraction · Physics LibreTexts · Relevé documentaire du 22 décembre 2026 — https://phys.libretexts.org/Bookshelves/College\_Physics/College\_Physics\_1e\_%28OpenStax%29/27%3A\_Wave\_Optics/27.05%3A\_Single\_Slit\_Diffraction — Figure 1, interférences destructives et résumé
-
-## Versions et données
-
-- [Fiche structurée (JSON)](record.json)
-- [Historique (JSON)](history.json)

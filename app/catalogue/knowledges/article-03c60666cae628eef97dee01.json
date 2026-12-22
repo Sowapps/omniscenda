@@ -4,19 +4,19 @@
     "facts": [
       {
         "id": "measure",
-        "label": "Premier minimum positif pour une fente simple en incidence normale, en champ lointain",
+        "label": "Premier minimum positif en champ lointain pour une fente simple idéale de largeur a > λ",
         "reason": "",
         "refs": [
           "source-de62768da3fd283bf7548b46"
         ],
         "status": "documented",
-        "value": "a sin θ = λ"
+        "value": "a sin θ = λ pour une onde plane monochromatique cohérente en incidence normale, sous éclairement uniforme"
       }
     ],
     "id": "article-03c60666cae628eef97dee01",
     "kind": "subject",
     "lang": "fr",
-    "lead": "Quand une lumière monochromatique arrive perpendiculairement sur une fente simple, les ondes issues des différentes parties de l’ouverture se superposent. En champ lointain, elles se renforcent dans la direction initiale et s’annulent dans certaines directions lorsque leurs décalages se compensent. Ces interférences produisent une tache centrale lumineuse et, lorsque la largeur de la fente le permet, des bandes latérales séparées par des minima.",
+    "lead": "La diffraction se manifeste notamment par l’étalement de la lumière au passage d’une fente. Prenons une fente simple idéale, éclairée uniformément par une onde plane monochromatique et cohérente arrivant perpendiculairement à son plan. Les contributions issues des différentes parties de l’ouverture partent en phase. Loin de la fente, elles se renforcent dans la direction initiale. Dans d’autres directions, les différences de trajet peuvent les faire s’annuler. Ces interférences produisent une tache centrale lumineuse et, si la largeur de la fente le permet, des bandes latérales.",
     "leadRefs": [
       "source-de62768da3fd283bf7548b46"
     ],
@@ -30,7 +30,7 @@
     },
     "published": true,
     "relations": [],
-    "revision": 1,
+    "revision": 2,
     "sections": [
       {
         "heading": "Position des minima",
@@ -38,7 +38,7 @@
         "refs": [
           "source-de62768da3fd283bf7548b46"
         ],
-        "text": "Pour une fente de largeur a et une longueur d’onde λ, les minima satisfont a sin θ = mλ, où m est un entier non nul et θ l’angle mesuré depuis la direction initiale. Le premier minimum du côté positif correspond à m = 1. Pour a = 10 λ, il se trouve à environ 5,7°, contre 2,9° pour a = 20 λ."
+        "text": "Une onde plane, monochromatique et cohérente éclaire uniformément une fente simple idéale en incidence normale. En champ lointain, les minima qui séparent les bandes lumineuses, lorsqu’ils existent, satisfont a sin θ = mλ. La largeur de la fente est notée a, la longueur d’onde λ et l’angle mesuré depuis la direction initiale θ. Le nombre m est un entier non nul. Le premier minimum du côté positif correspond à m = 1. Pour a = 10 λ, il se trouve à environ 5,7°, contre 2,9° pour a = 20 λ."
       },
       {
         "heading": "Limite rasante",
@@ -46,7 +46,7 @@
         "refs": [
           "source-de62768da3fd283bf7548b46"
         ],
-        "text": "À a = λ, la formule place les premiers minima à ±90°, en direction rasante. Ils sont donc invisibles sur un écran placé en face de la fente. Pour a < λ, aucun angle ne satisfait la condition d’un minimum."
+        "text": "Pour a = λ, la formule donne une direction limite à ±90°. Cette solution rasante du modèle ne correspond pas à une frange visible sur un écran placé en face de la fente. Pour a < λ, aucun angle ne satisfait la condition d’un minimum."
       }
     ],
     "slug": "article-03c60666cae628eef97dee01",
@@ -77,7 +77,86 @@
       "id": "article-03c60666cae628eef97dee01",
       "op": "correct",
       "revision": 1
+    },
+    {
+      "at": "2026-12-22T18:51:11+00:00",
+      "id": "article-03c60666cae628eef97dee01",
+      "op": "correct",
+      "revision": 2
     }
   ],
-  "versions": []
+  "versions": [
+    {
+      "allowed": true,
+      "facts": [
+        {
+          "id": "measure",
+          "label": "Premier minimum positif pour une fente simple en incidence normale, en champ lointain",
+          "reason": "",
+          "refs": [
+            "source-de62768da3fd283bf7548b46"
+          ],
+          "status": "documented",
+          "value": "a sin θ = λ"
+        }
+      ],
+      "id": "article-03c60666cae628eef97dee01",
+      "kind": "subject",
+      "lang": "fr",
+      "lead": "Quand une lumière monochromatique arrive perpendiculairement sur une fente simple, les ondes issues des différentes parties de l’ouverture se superposent. En champ lointain, elles se renforcent dans la direction initiale et s’annulent dans certaines directions lorsque leurs décalages se compensent. Ces interférences produisent une tache centrale lumineuse et, lorsque la largeur de la fente le permet, des bandes latérales séparées par des minima.",
+      "leadRefs": [
+        "source-de62768da3fd283bf7548b46"
+      ],
+      "policy": {
+        "attribution": "Diffraction",
+        "export": false,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "published": true,
+      "relations": [],
+      "revision": 1,
+      "sections": [
+        {
+          "heading": "Position des minima",
+          "id": "sec-1",
+          "refs": [
+            "source-de62768da3fd283bf7548b46"
+          ],
+          "text": "Pour une fente de largeur a et une longueur d’onde λ, les minima satisfont a sin θ = mλ, où m est un entier non nul et θ l’angle mesuré depuis la direction initiale. Le premier minimum du côté positif correspond à m = 1. Pour a = 10 λ, il se trouve à environ 5,7°, contre 2,9° pour a = 20 λ."
+        },
+        {
+          "heading": "Limite rasante",
+          "id": "sec-2",
+          "refs": [
+            "source-de62768da3fd283bf7548b46"
+          ],
+          "text": "À a = λ, la formule place les premiers minima à ±90°, en direction rasante. Ils sont donc invisibles sur un écran placé en face de la fente. Pour a < λ, aucun angle ne satisfait la condition d’un minimum."
+        }
+      ],
+      "slug": "article-03c60666cae628eef97dee01",
+      "sources": [
+        {
+          "edition": "Relevé documentaire du 22 décembre 2026",
+          "id": "source-de62768da3fd283bf7548b46",
+          "locator": "https://phys.libretexts.org/Bookshelves/College_Physics/College_Physics_1e_%28OpenStax%29/27%3A_Wave_Optics/27.05%3A_Single_Slit_Diffraction — Figure 1, interférences destructives et résumé",
+          "policy": {
+            "attribution": "OpenStax · College Physics, 27.5 Single Slit Diffraction · Physics LibreTexts · Relevé documentaire du 22 décembre 2026",
+            "export": false,
+            "quote": false,
+            "read": true,
+            "reference": true,
+            "revoked": false
+          },
+          "title": "OpenStax · College Physics, 27.5 Single Slit Diffraction · Physics LibreTexts · Relevé documentaire du 22 décembre 2026",
+          "url": ""
+        }
+      ],
+      "title": "Diffraction",
+      "type": "Optique",
+      "variants": {}
+    }
+  ]
 }
