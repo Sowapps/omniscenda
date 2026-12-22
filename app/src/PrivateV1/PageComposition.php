@@ -6,7 +6,7 @@ namespace App\PrivateV1;
 
 use DomainException;
 
-/** Convert a live, reviewed attachment into a document and placement-scoped media. */
+/** Project reviewed attachments as placement-scoped media. */
 final class PageComposition
 {
     private const DIMENSIONS = [
@@ -18,6 +18,51 @@ final class PageComposition
         'video/mp4' => ['width', 'height', 'duration_ms'],
     ];
     private const MEDIA_FIELDS = ['mime', 'sha256', 'size', 'dimensions', 'bytes', 'credit', 'license', 'export'];
+
+    public static function validBundledIllustration(array $attachment): bool
+    {
+        if (!is_string($attachment['asset'] ?? null)
+            || preg_match('/\Aos-[a-z0-9]+(?:-[a-z0-9]+)*\z/', $attachment['asset']) !== 1
+            || strlen($attachment['asset']) > 64
+            || ($attachment['file']['mime'] ?? null) !== 'image/png') {
+            return false;
+        }
+        foreach (['alt', 'caption'] as $field) {
+            $values = $attachment[$field] ?? null;
+            if (!is_array($values) || count($values) !== 2
+                || !self::plainText($values['fr'] ?? null, 2048) || !self::plainText($values['en'] ?? null, 2048)) {
+                return false;
+            }
+        }
+        $file = $attachment['file'];
+        return is_int($file['size'] ?? null) && $file['size'] <= 16 * 1024 * 1024
+            && ($file['dimensions']['width'] ?? PHP_INT_MAX) <= 4096
+            && ($file['dimensions']['height'] ?? PHP_INT_MAX) <= 4096
+            && self::validMedia($file, bundledPng: true);
+    }
+
+    public static function bundled(array $attachments, array $articles, array $holds, string $lang): array
+    {
+        $figures = [];
+        foreach (array_intersect_key($attachments, $articles) as $id => $attachment) {
+            $asset = $attachment['asset'];
+            if ($articles[$id]['revision'] !== $attachment['revision'] || !empty($holds[$asset])) {
+                continue;
+            }
+            $node = [
+                'key' => 'bundled-illustration', 'kind' => 'figure', 'required' => false,
+                'source' => ['provider' => 'media.asset', 'asset_id' => $asset],
+                'select' => ['rendition' => 'responsive_image'],
+                'display' => ['alt' => $attachment['alt'], 'caption' => $attachment['caption']],
+            ];
+            $figures[$id] = [
+                'node' => $node,
+                'file' => self::placement($id, $attachment['revision'], $node, $attachment['file'], $lang,
+                    $attachment['issuedDigest']),
+            ];
+        }
+        return $figures;
+    }
 
     public static function present(array $catalog): bool
     {
@@ -80,22 +125,53 @@ final class PageComposition
                 continue;
             }
 
-            // Whole-rendition pins are implicit in the trusted attachment. Bind the
-            // public revision to the exact placement and selected output supplied here.
-            $identity = hash('sha256', serialize([
-                $document['page_id'], $document['revision'], $node, $file['mime'], $file['sha256'],
-                $file['dimensions'], $file['credit'], $file['license'],
-            ]));
-            $figures[$key] = [
-                'url' => "/media/composition/$lang/$identity",
-                'asset_id' => $asset,
-                'revision' => $identity,
-            ] + $file;
+            $figures[$key] = self::placement($document['page_id'], $document['revision'], $node, $file, $lang);
         }
         return $figures;
     }
 
-    private static function validMedia(mixed $file): bool
+    private static function placement(
+        string $id, int $revision, array $node, array $file, string $lang, ?string $issuedDigest = null,
+    ): array {
+        $binding = [$id, $revision, $node, $file['mime'], $file['sha256'],
+            $file['dimensions'], $file['credit'], $file['license']];
+        if ($issuedDigest !== null) {
+            $binding[] = $issuedDigest;
+        }
+        $identity = hash('sha256', serialize($binding));
+        return [
+            'url' => "/media/composition/$lang/$identity",
+            'asset_id' => $node['source']['asset_id'],
+            'revision' => $identity,
+        ] + $file;
+    }
+
+    private static function completePng(string $bytes): bool
+    {
+        $end = strlen($bytes);
+        $offset = 8;
+        $imageData = false;
+        while ($offset <= $end - 12) {
+            $length = unpack('N', $bytes, $offset)[1];
+            if ($length > $end - $offset - 12) {
+                return false;
+            }
+            $type = substr($bytes, $offset + 4, 4);
+            $payload = substr($bytes, $offset + 4, $length + 4);
+            $offset += $length + 8;
+            if (hash('crc32b', $payload, true) !== substr($bytes, $offset, 4)) {
+                return false;
+            }
+            $offset += 4;
+            if ($type === 'IEND') {
+                return $imageData && $length === 0 && $offset === $end;
+            }
+            $imageData = $imageData || ($type === 'IDAT' && $length > 0);
+        }
+        return false;
+    }
+
+    private static function validMedia(mixed $file, bool $bundledPng = false): bool
     {
         if (!is_array($file) || count($file) !== count(self::MEDIA_FIELDS)
             || array_diff(self::MEDIA_FIELDS, array_keys($file)) !== []
@@ -138,7 +214,7 @@ final class PageComposition
         if (str_starts_with($mime, 'image/')) {
             $image = @getimagesizefromstring($bytes);
             return $image !== false && $image[0] === $file['dimensions']['width']
-                && $image[1] === $file['dimensions']['height'];
+                && $image[1] === $file['dimensions']['height'] && (!$bundledPng || self::completePng($bytes));
         }
         return true;
     }

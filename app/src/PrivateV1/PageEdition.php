@@ -45,6 +45,9 @@ final class PageEdition
             . ($export ? '-export' : '-read');
         $path = $slot . '.json';
         $applied = Application::catalogue($home);
+        if (!isset($applied['bundle']) && BundledKnowledge::hasIllustrationInventory()) {
+            $applied['bundle'] = BundledKnowledge::read();
+        }
         $projection = hash('sha256', json_encode($applied, self::JSON));
         $fingerprint = static fn(): string => hash('sha256', self::fingerprint($data, $lang) . $projection);
         $lookup = static function () use ($data, $path, $fingerprint, $export): ?array {
@@ -101,6 +104,12 @@ final class PageEdition
                     }
                     // Reviewed media and the current-grant result are request-local.
                     $live = PageComposition::present($view['catalog'] ?? []);
+                    foreach (array_keys($result['assets'] ?? []) as $url) {
+                        if (str_starts_with((string) $url, '/media/composition/')) {
+                            $live = true;
+                            break;
+                        }
+                    }
                     if (!$live) {
                         $record = json_encode(compact('input', 'export', 'from', 'until', 'result'), self::JSON);
                         if (json_decode($record, true, 512, JSON_THROW_ON_ERROR)['result'] !== $result) {

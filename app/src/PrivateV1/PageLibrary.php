@@ -123,7 +123,12 @@ final class PageLibrary
         $canonical = $requested === $lang ? $articles : Subject::index(Visitor::project($catalog, $lang, $export));
         $registry = PagePaths::build($canonical, $lang, $state['pageRegistry'][$lang] ?? []);
         $assets = self::assets($state, $lang);
-        $compositions = PageComposition::prepare($catalog, Subject::index($readable), $state['mediaHolds'] ?? [], $lang);
+        $readArticles = $export ? Subject::index($readable) : $articles;
+        $holds = $state['mediaHolds'] ?? [];
+        $compositions = PageComposition::prepare($catalog, $readArticles, $holds, $lang);
+        $bundledFigures = PageComposition::bundled(
+            array_diff_key($state['_bundledIllustrations'] ?? [], $compositions), $readArticles, $holds, $lang,
+        );
         $compositionIdentity = [];
         $compositionMedia = [];
         foreach ($compositions as $id => $composition) {
@@ -153,6 +158,13 @@ final class PageLibrary
         if ($compositionIdentity !== []) {
             $editionInput[] = $compositionIdentity;
         }
+        if ($bundledFigures !== []) {
+            foreach ($bundledFigures as $figure) {
+                $file = $figure['file'];
+                $editionInput['illustrations'][$file['url']] = $file['export'];
+                $compositionMedia[$file['url']] = $file;
+            }
+        }
         // Inherited bodies contribute only on visible articles without a replacement document.
         // Reading and export must compute the same edition for the paired projections.
         $inherited = array_diff_key(array_intersect_key($state['pageBodies'] ?? [],
@@ -162,13 +174,16 @@ final class PageLibrary
             $editionInput['inherited'] = $inherited;
         }
         $documents = self::documents($state, $articles, $registry['groups'], $lang, $compositions);
+        foreach (array_intersect_key($bundledFigures, $documents) as $id => $figure) {
+            $documents[$id]['body'][] = $figure['node'];
+        }
         $pages = [];
         $inclusions = [];
         foreach ($documents as $id => $doc) {
             try {
                 $pages[$id] = PageResolver::resolve(
                     (string)$id, $documents, $articles, $registry['groups'], $assets, $lang, $export, $compositions,
-                    $inclusions[$id],
+                    $inclusions[$id], $bundledFigures,
                 );
             } catch (DomainException $error) {
                 if (!isset($compositions[$id]) && $error->getCode() !== 404) {

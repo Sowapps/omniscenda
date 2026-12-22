@@ -2,6 +2,12 @@
 
 Use [composition](../../../app/manual/composition.md), [rendering](../../../app/manual/render.md), [media custody](../../../app/manual/assets.md) and [the editor](../../../app/manual/editor.md). The page tree orders presentation. References identify separately reviewable subjects and revisions. Preserve the distinction between structural inclusion, an ordinary relation and a media reference. Names, titles and paths can change independently of identity.
 
+## Original diagrams
+
+A public illustration uses a separate, sorted SHA-256 inventory at app/catalogue/illustrations.sha256. Each listed illustrations/<id>.json pins the subject ID, current revision, article digest, media asset, bilingual alt text and caption, and reviewed PNG file with credit, use scope and export flag. Only the exact installed article can show it. Local replacements, compositions, restrictions and missing or inconsistent bytes suppress the optional placement. The existing composition route checks current eligibility again. A package also requires export rights for both article and figure. No private composition bytes are installed from the reference tree. Exercise app/tests/bundled-illustrations.php on an isolated edition, including the old URL after a hold.
+
+## Compositions
+
 C01 reads a composition and C02 submits a revision. C03 and C04 handle media editions, C05 provisions or restricts their source, C06 manages templates and C07 relates media. Apply the operation-specific domain and actor checks. Pin the source revision, attribution, rights, selected region or interval and dependencies. A file in a directory cannot authorize its use. A restricted source must not reappear through a parent, cache, history or alternate rendering.
 
 Exercise the composition, assets, pages and occurrences suites. Include a missing dependency, a cycle, an unavailable required part and denial after withdrawal. The repository delivery CLI currently excludes composed records requiring reconciliation. See [remaining work](../target/composition.md).
