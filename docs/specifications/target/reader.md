@@ -6,7 +6,7 @@ The [two Markdown views](../current/wiki.md#markdown-reading) implement the [Mar
 
 ## History and precision
 
-Maintain the [localized history refusal](../current/wiki.md#language-entry-and-missing-pages) across authenticated and anonymous journeys. Verify the precision of the Lake Tahoe and Willis Tower measurements against their cited sources and correct any mismatch through editorial review. Preserve previous editions and verify search and both Markdown views.
+Maintain the [localized history refusal](../current/wiki.md#language-entry-and-missing-pages) across authenticated and anonymous journeys. Preserve the [reviewed measurement precision](../current/wiki.md#comparing-measurements) on both reading surfaces. Preserve previous editions and verify search and both Markdown views.
 
 ## Language entry and error rendering
 
@@ -22,7 +22,7 @@ Under the [native acquisition decision](../../decisions/README.md), repeat [thre
 
 ## Typed search
 
-The [current measurement contract](../current/wiki.md#comparing-measurements) covers lot 2 under the [catalogue intake decision](../../decisions/README.md), including the binding of prose-derived conditions to complete reviewed paragraphs and their citations. Extend condition coverage beyond the reviewed catalogue passages. Keep the [reviewed exclusions](../../../app/manual/measurements.md) unless better evidence establishes a comparable value. Reconcile the prose qualifications on Lake Tahoe and Willis Tower with their direct facts. Repeat the [reader timing sample](../current/wiki.md#comparing-measurements) on larger editions.
+The [current measurement contract](../current/wiki.md#comparing-measurements) covers lot 2 under the [catalogue intake decision](../../decisions/README.md), including the binding of prose-derived conditions to complete reviewed paragraphs and their citations. Extend condition coverage beyond the reviewed catalogue passages. Keep the [reviewed exclusions](../../../app/manual/measurements.md) unless better evidence establishes a comparable value. Keep the two corrected approximations outside strict comparisons. Repeat the [reader timing sample](../current/wiki.md#comparing-measurements) on larger editions.
 
 Extend the [current measurement comparisons](../current/wiki.md) beyond the nine supported subject groups. Model explicit property identifiers, additional units beyond metric thresholds from millimetres to kilometres, translations, uncertainty, negative measurements, validity intervals and source precedence. Evaluate the intended audience, evidence quality and genuinely comparable subjects before adding an example group. A supported query does not guarantee catalogue coverage.
 

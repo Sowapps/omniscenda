@@ -83,6 +83,8 @@ The wiki searches authorized pages. A directly matching passage ranks ahead of i
 
 ### Comparing measurements
 
+The second revisions of Lake Tahoe and Willis Tower mark the rounded technical values as approximate in agreement with their leads. The [USGS description](https://www.usgs.gov/media/images/lake-tahoe-hydro-mapper) reports 1,645 feet and the [tower announcement](https://www.willistower.com/news/iconic-willis-tower-becomes-largest-building-in-the-u-s-to-earn-leed) gives 1,450 feet. At 0.3048 metres per foot these are approximately 501 m and 442 m. They remain searchable by name and are excluded from strict comparisons. Prior revisions stay available under the ordinary history policy.
+
 English and French thresholds accept millimetres, centimetres, metres and kilometres in words or standard abbreviated form. Decimal digit shifts retain exact strict and inclusive bounds. Invalid bridge queries give separate length and height examples. An ambiguous bridge threshold keeps the value and cutoff for each offered interpretation. The rules for admissible measured facts are unchanged.
 
 A local development sample searched for “montagnes de plus de 4 000 m” via the PHP history bridge on a prepared instance, with one cold call and nine warm calls. At 80 and 104 bundled subjects, the warm medians were 146.9 ms and 150.1 ms respectively. The cold calls took 234.9 ms and 249.4 ms. This small sample does not predict production latency.

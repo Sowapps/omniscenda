@@ -388,6 +388,8 @@ def measurement_condition_routes():
         for query, slugs, reason in [
             (river, ("mississippi-fleuve", "missouri-riviere", "rio-grande-fleuve"), "approximate"),
             (tunnel, ("tunnel-sous-la-manche",), "attributed"),
+            (lake, ("lac-tahoe",), "approximate"),
+            (building, ("willis-tower",), "approximate"),
         ]:
             [response] = routes([reader_search_url(lang, query)])
             result = json.loads(response)
@@ -448,7 +450,7 @@ def measurement_condition_routes():
     record = next(entry["evidence"][0] for entry in json.loads(monument_api)["comparisonExplanations"]["items"]
                   if entry["id"] == washington["id"])
     assert record["conditions"]["qualifiers"] == ["approximate"] and "alternateHeight" not in record["conditions"]
-    print("Catalogue measurement conditions and eight existing exclusions passed in French and English.")
+    print("Catalogue measurement conditions and reviewed exclusions passed in French and English.")
 
 
 def suggestion_checks():
