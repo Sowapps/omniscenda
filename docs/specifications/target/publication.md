@@ -8,6 +8,10 @@ The static inventory supplies a baseline. Local holds, source uses, restoration 
 
 Rehearse the [paired reservations and media recovery](../current/publication.md) with later notices and real media on each successor host. Compare live redirects, denials, package media types, cached results and restore permissions before activating an instance.
 
+## Reference migration
+
+Under the [migration mandate](../../decisions/README.md), prepare a lossless conversion of every approved revision and the bilingual project. Compare the candidate with the existing catalogue before promotion. Qualify four pairs of the immutable ID and the full ID, scriptable depth changes, independent dossiers with structured records, optional local attachments and generated Markdown. Link the root, subject groups, individual subjects and related entries. Keep addresses independent of names, groups, chronology and parent creation order. Check retries, identity conflicts, staged changes and rollback, including a clean checkout and a targeted correction. The installed projection must remain byte-identical. Give each responsibility a single reusable implementation, including file access, format definitions and address derivation.
+
 ## Reversible layout and publication trials
 
 Under the [storage trial decision](../../decisions/README.md), retain one repository, independent dossiers and optional cleared assets. Derive a stable path from the persistent ID alone. Compare three and four fixed prefix levels, preferring four for the trial. Test explicit format migrations to five, six and other supported depths without moving a live catalogue. Preserve IDs, aliases, history, dependency scope, homonyms and the project record. Compare a clean reconstruction with an upgrade and a rollback. A missing parent must not block an independently supported subject.

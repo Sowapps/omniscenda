@@ -4,6 +4,7 @@ Record the date, question, initiator, decision owner, reason, alternatives, scop
 
 | Date | Authority and decision | Reason and consequence |
 |---|---|---|
+| 2026-12-22 | Migration mandate. The operator approved preparing and qualifying the catalogue migration, with one reusable implementation per responsibility. | Preserve installed articles, editorial decisions and previous formats for reversal. Keep the physical layout decision distinct from trial evidence and automatic publication. |
 | 2026-12-22 | Operator requires immediate private intake and a plan approved after read-only analysis. | This supersedes public edits at intake. The target remains the first product document updated after approval. |
 | 2026-12-22 | Language entry decision. Operator approved explicit language entry and human-readable web errors. | Preserve API behavior and restrictions. Engineering will check both supported languages and slash variants. |
 | 2026-12-22 | Storage trial decision. Operator requires deterministic placement over time, separate from human navigation. | Build on D01, F17, D30 and the [storage analysis](../design/storage.md). Evaluate versioned depth changes and publication recovery in isolation. Adoption and live automation remain open. |
