@@ -382,7 +382,9 @@ def retry_controls(locale):
     ])
     assert malformed[0] == 400 and "unsafe" not in malformed[1]
     restart = "Relancez la recherche." if lang == "fr" else "Restart your search."
-    for document in (bad[1], changed[1]):
+    bare, = suggestion_routes("populated", [f"/{lang}/wiki/?cursor=invalid"])
+    assert bare[0] == 400 and Markup(bare[1]).tags("input", name="q", value="")
+    for document in (bad[1], changed[1], bare[1]):
         assert f"</h1><p>{restart}</p>" in document
     api_bad, = suggestion_routes("populated", [reader_search_url(locale, query, cursor="bad")])
     message = "Paramètres incorrects." if lang == "fr" else "Invalid parameters."

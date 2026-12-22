@@ -62,6 +62,7 @@ async function reader(page, lang) {
     const locale = lang === 'fr' ? 'fr-ca' : 'en-gb';
     const {url: outage, body, stale} = data.recovery[lang];
     const retry = outage + '&cursor=';
+    const bare = root + '?cursor=invalid';
     const states = [
         [root, 200], [query('Omniscenda'), 200], [query('absent-seed-7654321'), 200],
         [query('monument > 300 invalid'), 400], [query('bridge length > 100 foo'), 400],
@@ -70,7 +71,7 @@ async function reader(page, lang) {
         [root + 'omniscenda', 200], [root + 'omniscenda/technical', 200],
         [root + 'omniscenda/markdown', 200], [root + 'omniscenda/markdown/raw', 200],
         ['/' + lang + '/history/omniscenda', 200],
-        [retry + 'invalid', 400], [retry + stale, 409], [outage, 503]
+        [retry + 'invalid', 400], [retry + stale, 409], [outage, 503], [bare, 400]
     ];
     for (const [url, expected] of states) {
         if (url === outage) {
@@ -79,18 +80,20 @@ async function reader(page, lang) {
             }), {times: 1});
         }
         assert.equal((await page.goto(localUrl(url))).status(), expected, url);
-        const recover = expected >= 400 && url.includes('?q=');
+        const recover = expected >= 400 && (url.includes('?q=') || url === bare);
         const form = page.locator('form.search[role="search"][method="get"]');
         const field = form.locator('input[name="q"]');
         if (recover) {
             assert.equal(await form.getAttribute('action'), root);
             assert.ok(await field.isEditable());
-            assert.equal(await field.inputValue(), new URL(localUrl(url)).searchParams.get('q'));
+            assert.equal(await field.inputValue(), new URL(localUrl(url)).searchParams.get('q') ?? '');
             const submit = form.locator('button[type="submit"]');
             assert.ok(await submit.isVisible() && await submit.isEnabled());
             const explanation = page.locator('main > h1 + p');
             assert.ok(await explanation.isVisible() && (await explanation.innerText()).trim());
-            if (url.startsWith(retry) || url === outage) {
+            if (url === bare) {
+                assert.equal(await form.locator('input[name="lang"],input[name="cursor"]').count(), 0);
+            } else if (url.startsWith(retry) || url === outage) {
                 assert.equal(await form.locator('input[name="lang"]').inputValue(), locale);
                 assert.equal(await form.locator('input[name="cursor"]').count(), 0);
             } else {

@@ -51,7 +51,7 @@ final class PageHttp
     {
         $web = !str_starts_with($path, '/api/') && !str_starts_with($path, '/media/');
         $lang = str_starts_with($path, '/en/') ? 'en' : 'fr';
-        $retry = [];
+        $retry = null;
         try {
             $params = $request->query->all();
             $detail = preg_match(ReadingHttp::ROUTE, $path, $route);
@@ -113,7 +113,7 @@ final class PageHttp
                 default => ['fr'=>'Service indisponible.', 'en'=>'Service unavailable.'],
             })[$lang];
             $hint = match ($status) {
-                400, 409 => $status === 409 || ($web && $retry && isset($params['cursor']))
+                400, 409 => $status === 409 || ($retry !== null && isset($params['cursor']))
                     ? ($lang === 'fr' ? 'Relancez la recherche.' : 'Restart your search.')
                     : '',
                 503 => $lang === 'fr' ? 'Réessayez dans un instant.' : 'Try again shortly.',
@@ -135,11 +135,11 @@ final class PageHttp
     }
 
     private static function errorPage(
-        string $lang, int $status, string $error, string $hint = '', array $retry = []
+        string $lang, int $status, string $error, string $hint = '', ?array $retry = null
     ): Response {
         $options = ['error'=>$error, 'hint'=>$hint,
             'omitReaderAssets'=>$status === 403 || getenv('OS_READER_MODE') === 'restricted'];
-        if ($retry) {
+        if ($retry !== null) {
             $other = $lang === 'fr' ? 'en' : 'fr';
             $options['contentLanguage'] = $retry['lang'] ?? $lang;
             $options['alternate'] = "/$other/wiki/";
