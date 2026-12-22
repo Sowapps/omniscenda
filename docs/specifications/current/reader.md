@@ -6,6 +6,12 @@ For automation use [agent reads](../../../app/manual/agent-reads.md) and the ena
 
 For GET /api/reader/package the exact Accept types `application/vnd.os.pages+json` and `application/vnd.uk.pages+json` select the same authorized composed edition. The response echoes the requested vendor type. Legacy page mode refuses either with 406. An unsupported vendor selection cannot fall through to a different catalogue.
 
+## History preview
+
+In composed mode, `/{locale}/history/{id}` renders history in HTML and `/api/reader/history/{id}` returns JSON. A reader-wide access refusal returns 403. Once reader access is granted, a missing or hidden article or revision returns the same 404. Positive integers `from` and `to` select the comparison endpoints. The preview uses the revision selected by `to`, which defaults to the current revision.
+
+The HTML preview displays the selected revision's projected facts with their wording and effective label language. The separate comparison can show changes between visible revisions. It omits generated `source-` and `ref-` citation tokens from citation-only documented fact suffixes and preserves substantive qualifiers, reasons and bracketed text. JSON retains the source identifiers and the original comparison fields.
+
 ## Historical source · e914c31
 
 Preserved for comparison. Follow the active contracts above.

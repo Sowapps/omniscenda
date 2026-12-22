@@ -141,6 +141,13 @@ final class ReadingHtml
 
     private static function history(array $data, array $urls, bool $fr, string $language): string
     {
+        $row = $data['article'];
+        $factLanguages = [];
+        foreach ($row['facts'] ?? [] as $fact) {
+            $label = $fact['label'];
+            $lang = self::factLanguage($row, $fact, 'label');
+            $factLanguages[$label] = ($factLanguages[$label] ?? $lang) === $lang ? $lang : 'und';
+        }
         $root = ($fr ? '/fr' : '/en') . '/history/' . rawurlencode($data['id']);
         $html = '<p>' . self::link($urls[$data['id']], $fr ? 'Retour à la fiche actuelle' : 'Back to the current article')
             . '</p><nav class="views" aria-label="Versions">';
@@ -171,26 +178,33 @@ final class ReadingHtml
                     'source'=>'Source', 'fact'=>$fr ? 'Fait' : 'Fact', 'relation'=>$fr ? 'Lien' : 'Link',
                     default=>$fr ? 'Texte' : 'Text',
                 };
-                $html .= '<section class="endmatter"><h3>' . $label . ($change['kind'] === 'source' ? ''
-                    : ' · ' . self::escape($change['field'])) . '</h3>';
+                $fact = $change['kind'] === 'fact';
+                $labelLang = $fact && $change['after'] !== '' ? ($factLanguages[$change['field']] ?? 'und') : 'und';
+                $heading = self::escape($change['field']);
+                if ($fact) {
+                    $heading = '<span' . self::language($labelLang) . '>' . $heading . '</span>';
+                }
+                $html .= '<section class="endmatter"><h3>' . $label
+                    . ($change['kind'] === 'source' ? '' : ' · ' . $heading) . '</h3>';
                 foreach (['before'=>$fr ? 'Avant' : 'Before', 'after'=>$fr ? 'Après' : 'After'] as $field=>$caption) {
                     if ($change[$field] !== '') {
-                        $value = $change[$field];
-                        if ($change['kind'] === 'fact') {
-                            $value = preg_replace('/ \[documented · ref-[a-f0-9-]+\]$/D', '', $value);
-                            if ($fr) {
-                                $value = strtr($value, ['[documented'=>'[documenté','[estimated'=>'[estimation',
-                                    '[disputed'=>'[contesté','[unknown'=>'[inconnu']);
+                        $value = $fact ? self::factChangeText($change[$field], $fr) : $change[$field];
+                        $fieldLabel = '';
+                        if (isset($change[$field . 'Field'])) {
+                            $fieldLabel = self::escape($change[$field . 'Field']);
+                            if ($fact) {
+                                // The comparison supplies language metadata only for the selected revision.
+                                $fieldLabel = '<span' . self::language($field === 'after' ? $labelLang : 'und')
+                                    . '>' . $fieldLabel . '</span>';
                             }
+                            $fieldLabel .= ' · ';
                         }
-                        $fieldLabel = isset($change[$field . 'Field']) ? self::escape($change[$field . 'Field']) . ' · ' : '';
                         $html .= '<p><strong>' . $caption . '</strong> · ' . $fieldLabel . self::escape($value) . '</p>';
                     }
                 }
                 $html .= '</section>';
             }
         }
-        $row = $data['article'];
         $leadLang = $row['languages']['lead']['lang'] ?? $row['lang'] ?? null;
         $html .= '<h2>' . ($fr ? 'Aperçu de la version ' : 'Preview of version ') . $data['to'] . '</h2>'
             . '<p' . self::language($leadLang) . '>' . self::escape($row['lead']) . '</p>'
@@ -203,6 +217,7 @@ final class ReadingHtml
                 . self::escape(preg_replace('/\[([^\]]+)\]\([^)]+\)/u', '$1', $part['text'])) . '</p>'
                 . ($text === $heading ? '' : self::note($text, $language));
         }
+        $html .= self::previewFacts($row, $urls, $fr);
         if ($data['impact'] || $data['impactIncomplete']) {
             $html .= '<h2>' . ($fr ? 'Pages composées concernées' : 'Affected composed pages') . '</h2>';
             if ($data['impactIncomplete']) {
@@ -232,6 +247,69 @@ final class ReadingHtml
             $html .= '</ul>';
         }
         return $html;
+    }
+
+    private static function factChangeText(string $value, bool $fr): string
+    {
+        // A complete citation-only suffix is attached by ReadingHistory after the value.
+        $reference = '(?:ref|source)-[a-f0-9][a-f0-9-]*';
+        $plain = preg_replace('/ \[documented · ' . $reference . '(?:, ' . $reference . ')*\]\z/u', '', $value);
+        if ($plain !== $value) {
+            return $plain;
+        }
+        if ($fr) {
+            $statuses = ['documented'=>'documenté', 'estimated'=>'estimation', 'disputed'=>'contesté', 'unknown'=>'inconnu'];
+            $qualifiers = '(?: · (?:[^\[\]]|\[[^\[\]]*\])*)?';
+            $value = preg_replace_callback('/ \[(documented|estimated|disputed|unknown)(?=' . $qualifiers . '\]\z)/u',
+                static fn(array $match): string => ' [' . $statuses[$match[1]], $value);
+        }
+        return $value;
+    }
+
+    private static function factLanguage(array $article, array $fact, string $field): ?string
+    {
+        $path = 'fact.' . ($fact['id'] ?? '') . '.' . $field;
+        if ($path === 'fact.article.granularity.value') {
+            $path = 'granularity';
+        }
+        return $article['languages'][$path]['lang'] ?? $article['lang'] ?? null;
+    }
+
+    private static function previewFacts(array $article, array $urls, bool $fr): string
+    {
+        $facts = $article['facts'] ?? [];
+        if ($facts === []) {
+            return '';
+        }
+        $statuses = $fr ? ['estimated'=>'Estimation', 'disputed'=>'Contesté', 'unknown'=>'Inconnu']
+            : ['estimated'=>'Estimated', 'disputed'=>'Disputed', 'unknown'=>'Unknown'];
+        $html = '<section class="endmatter"><h3>' . ($fr ? 'Faits' : 'Facts') . '</h3><ul class="items">';
+        foreach ($facts as $fact) {
+            $html .= '<li><span' . self::language(self::factLanguage($article, $fact, 'label')) . '>'
+                . self::escape($fact['label']) . '</span>';
+            $value = $fact['value'];
+            if ($value !== null) {
+                $text = match ($value) {
+                    true => $fr ? 'Oui' : 'Yes',
+                    false => $fr ? 'Non' : 'No',
+                    default => MeasureFacts::valueText($value),
+                };
+                $lang = is_string($value) ? self::factLanguage($article, $fact, 'value') : null;
+                $html .= ' · <span' . self::language($lang) . '>' . self::escape($text) . '</span>';
+            }
+            if (isset($statuses[$fact['status']])) {
+                $html .= ' <span class="status">' . $statuses[$fact['status']] . '</span>';
+            }
+            if (isset($urls[$fact['target'] ?? ''])) {
+                $html .= ' · ' . self::link($urls[$fact['target']], $fr ? 'Fiche liée' : 'Related article');
+            }
+            if ($fact['reason'] !== '') {
+                $html .= '<p class="reason"' . self::language(self::factLanguage($article, $fact, 'reason')) . '>'
+                    . self::escape($fact['reason']) . '</p>';
+            }
+            $html .= '</li>';
+        }
+        return $html . '</ul></section>';
     }
 
     private static function source(array $data, array $urls, bool $fr, string $language): string

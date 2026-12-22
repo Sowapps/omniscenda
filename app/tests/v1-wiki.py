@@ -262,6 +262,94 @@ def history_routes():
     print("Bilingual history routes passed for anonymous reads, historical revisions, and reader restrictions.")
 
 
+def history_preview_routes():
+    cases = (
+        ("lac-tahoe", "Profondeur maximale", "501 m"),
+        ("willis-tower", "Hauteur", "442 m"),
+    )
+    state = suggestion_state("single")
+    current = state["catalog"]["peak-amber"]
+    current["sources"][0]["id"] = "source-a1"
+    current["sources"][1]["id"] = "ref-b2"
+    current["leadRefs"] = ["source-a1"]
+    measurement = dict(current["facts"][0], id="measure", refs=["ref-b2", "source-a1"],
+                       value="4 500 m [documented · ref-cafe] & <repère> [documented]")
+    qualified = dict(measurement, id="qualified", label="Autre altitude", status="estimated",
+                     value="4 400 m", refs=["ref-b2"], reason="Fourchette [documented observation]")
+    withheld = dict(measurement, id="withheld", label="Withheld measurement", value="9 999 m", held=True)
+    current.update(revision=2, facts=[measurement, qualified, withheld], variants={
+        "fact.measure.label": [{"lang": "en-gb", "text": "Elevation <survey>", "reviewed": True, "revision": 2}],
+    })
+    earlier = dict(current, revision=1, variants={}, facts=[
+        dict(measurement, value="4 480 m"), dict(qualified, value="4 410 m"), withheld,
+    ])
+    state["catalogVersions"] = {"peak-amber": [earlier]}
+    ids = []
+    for slug, label, value in cases:
+        entry = json.loads((APP / "catalogue/knowledges" / f"{slug}.json").read_text(encoding="utf-8"))
+        row = entry["article"]
+        identifier = row["id"]
+        ids.append(identifier)
+        state["catalog"][identifier] = row
+        state["catalogVersions"][identifier] = entry["versions"]
+
+    with tempfile.TemporaryDirectory() as directory:
+        home = Path(directory)
+        (home / "data").mkdir(mode=0o700)
+        (home / "keys").mkdir(mode=0o700)
+        for lang, locale, heading, before, after in (
+            ("fr", "fr-ca", "Faits", "Avant", "Après"),
+            ("en", "en-gb", "Facts", "Before", "After"),
+        ):
+            targets = [
+                f"/{lang}/history/{identifier}?lang={locale}&to={revision}"
+                for identifier in [*ids, "peak-amber"] for revision in (1, 2)
+            ]
+            targets += ["/api/reader/history/peak-amber?" + urlencode({"lang": locale, "from": 1, "to": 2})]
+            responses = json.loads(run_php(SERVE, APP / "src/PrivateV1", {
+                "state": state, "home": str(home), "targets": targets, "mode": "public",
+            }))
+            assert all(status == 200 for status, _, _ in responses), [r[0] for r in responses]
+            pages = [body for _, body, _ in responses[:-1]]
+
+            def facts(body):
+                return body.split(f"<h3>{heading}</h3>", 1)[1].split("</ul>", 1)[0]
+
+            for index, (_, label, value) in enumerate(cases):
+                old_html, new_html = pages[2 * index:2 * index + 2]
+                for body, selected, other in (
+                    (old_html, value, f"environ {value}"), (new_html, f"environ {value}", value),
+                ):
+                    preview = facts(body)
+                    assert f'<span lang="fr">{label}</span>' in preview
+                    assert f'<span lang="fr">{selected}</span>' in preview
+                    assert f'<span lang="fr">{other}</span>' not in preview
+                assert f'<strong>{before}</strong> · {value}</p>' in new_html
+                assert f'<strong>{after}</strong> · environ {value}</p>' in new_html
+                assert f'<h3>{"Fait" if lang == "fr" else "Fact"} · <span lang="fr">{label}</span></h3>' in new_html
+                assert "[documented · source-" not in new_html
+
+            earlier_html, current_html = pages[-2:]
+            preview = facts(current_html)
+            assert '<span lang="fr">4 480 m</span>' in facts(earlier_html)
+            assert "4 480 m" not in preview and "4 500 m" not in facts(earlier_html)
+            label_lang, label = ("en-gb", "Elevation &lt;survey&gt;") if lang == "en" else ("fr", measurement["label"])
+            assert f'<span lang="{label_lang}">{label}</span>' in preview
+            literal = "4 500 m [documented · ref-cafe] &amp; &lt;repère&gt; [documented]"
+            assert f'<span lang="fr">{literal}</span>' in preview
+            after_label = f'<span lang="{label_lang}">{label}</span> · ' if lang == "en" else ""
+            assert f"<strong>{after}</strong> · {after_label}{literal}</p>" in current_html
+            status = "estimation" if lang == "fr" else "estimated"
+            assert f"4 400 m [{status} · Fourchette [documented observation] · ref-b2]" in current_html
+            assert all("Withheld measurement" not in body and "9 999 m" not in body for body in pages)
+            data = json.loads(responses[-1][1])
+            assert data["comparisonOmitted"]
+            fact, = [change for change in data["changes"] if change["field"] in (measurement["label"], "Elevation <survey>")]
+            assert fact["after"] == measurement["value"] + " [documented · ref-b2, source-a1]"
+            assert [item["id"] for item in data["article"]["facts"]] == ["measure", "qualified"]
+    print("Bilingual history previews passed for Tahoe, Willis, projected facts and citation suffixes.")
+
+
 def suggestion_controls(locale, mountain, lake):
     root = f"/{locale[:2]}/wiki/"
     home = root + "?" + urlencode({"lang": locale})
@@ -1076,6 +1164,7 @@ def main():
     assert invalid.tags("h1", id="query-error")
     detail_checks()
     history_routes()
+    history_preview_routes()
     source_fact_language_checks()
     reader_route_checks()
     for test in ("markdown-view.php", "wiki-markdown.php"):
