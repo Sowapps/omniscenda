@@ -1,4 +1,4 @@
-"""Preview a mandate or check running missions. Launch each approved assignment separately."""
+"""Preview mandates, check running missions or reconcile terminal Codex evidence."""
 import argparse
 import json
 import subprocess
@@ -10,6 +10,8 @@ parser=argparse.ArgumentParser(description=__doc__)
 actions=parser.add_subparsers(dest='action',required=True)
 source(actions.add_parser('plan'))
 actions.add_parser('status')
+reconcile=actions.add_parser('reconcile')
+reconcile.add_argument('issue',type=int)
 args=parser.parse_args()
 try:
     if args.action=='plan':
@@ -22,6 +24,10 @@ try:
                       delta, new, file=sys.stderr)
             print(json.dumps(job,ensure_ascii=False,indent=2))
             print('Approval fingerprint',sha(job))
+    elif args.action=='reconcile':
+        import coordinator
+        import recovery
+        print(json.dumps(recovery.reconcile(capacity.STATE,args.issue,coordinator.stopped)))
     else:
         print(json.dumps(capacity.report()))
         for receipt in sorted(capacity.STATE.glob('*/status.json')):

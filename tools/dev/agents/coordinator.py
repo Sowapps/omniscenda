@@ -11,7 +11,7 @@ import tempfile
 import time
 
 
-def worker(result, seconds, command, measure=False):
+def worker(result, seconds, command, measure=False, *, attempt=None):
     # The client remains bounded even if the monitoring process disappears.
     if measure:
         sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -26,6 +26,10 @@ def worker(result, seconds, command, measure=False):
         for sig in (signal.SIGHUP, signal.SIGTERM, signal.SIGINT):
             signal.signal(sig, stop)
         code, summary = telemetry.run(command, seconds, lambda: stopping or cancelled.exists())
+        if attempt is not None:
+            import recovery
+            recovery.seal(attempt, int(attempt.parent.name), str(result.with_name("socket")),
+                          code, summary)
         tmp = result.with_name("pending")
         tmp.write_text(json.dumps({"code": code, "usage": summary}))
         tmp.replace(result)
@@ -41,6 +45,14 @@ def worker(result, seconds, command, measure=False):
 def supervise(command, work, issue, seconds, checkpoint, env, interval=30, *, worker_lock=None, usage=None):
     if not 1 <= seconds <= 3600:
         raise ValueError('Expected a bounded client runtime')
+    attempt = None
+    if usage is not None and worker_lock is not None:
+        lock = Path(worker_lock)
+        # The batch launcher passes the private mission work and lock paths.
+        delivery = lock.parent/str(issue)
+        if Path(work) == delivery/'work' and lock == lock.parent/f'{issue}.worker':
+            import recovery
+            attempt = recovery.begin(delivery, issue)
     folder = Path(tempfile.mkdtemp(prefix='os-wave-', dir='/tmp'))
     result = folder/'exit'
     socket = str(folder/'socket')
@@ -74,7 +86,7 @@ def supervise(command, work, issue, seconds, checkpoint, env, interval=30, *, wo
             json.dump(list(map(str, command)), stream)
         start = control('new-session','-d','-s',name,sys.executable,'-IB',
                         str(Path(__file__).resolve()),str(result),str(seconds),str(worker_lock or ""),
-                        "measure" if usage is not None else "plain")
+                        "measure" if usage is not None else "plain", str(attempt or ""))
         if start.returncode:
             raise RuntimeError('Cannot start the private tmux session')
         while True:
@@ -146,4 +158,5 @@ if __name__ == '__main__':
     args = result.with_name('argv.json')
     command = json.loads(args.read_text(encoding='utf-8'))
     args.unlink()
-    sys.exit(worker(result, int(sys.argv[2]), command, sys.argv[4:] == ['measure']))
+    attempt = Path(sys.argv[5]) if len(sys.argv) > 5 and sys.argv[5] else None
+    sys.exit(worker(result, int(sys.argv[2]), command, sys.argv[4] == 'measure', attempt=attempt))
