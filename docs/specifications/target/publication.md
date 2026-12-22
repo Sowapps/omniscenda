@@ -8,6 +8,10 @@ The static inventory supplies a baseline. Local holds, source uses, restoration 
 
 The candidate inventory alone cannot reproduce reserved paths. Carry a separate recovery inventory for reservations, aliases and local holds. Rebuild a homonym, an old route, a withdrawn item and a composition with its actual media bytes on a clean destination. Compare both language routes, history, denials, package media types, cached results and later notices before accepting equivalence.
 
+## Complete data adaptation
+
+The [22 December operator correction](../../decisions/README.md) extends the trial to all real records. Use the requested root `knowledges/` and one directory per identity. Retain all revisions, Markdown content, structured metadata, links, citations, policy and any media, including both project languages. Build the application projection from that root and detect drift before integration. Keep prompts and coverage distinct. Carry protected decisions, evidence, address ownership and restrictions in their authorized scope. Require an authenticated custody match per citation and preserve original material separately when correcting a gap. Test reconstruction, idempotent retry, upgrade, withdrawals, independent failure and recovery.
+
 ## Historical source · e914c31
 
 Preserved for comparison. Follow the active contracts above.
