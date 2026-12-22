@@ -33,7 +33,7 @@ final class ProjectArticle
                 'locator'=>$path, 'policy'=>$policy];
         }
         foreach ($data['sections'] as $section) {
-            $key = hash('sha256', $section['heading'][0] . "\0" . $section['text'][0]);
+            $key = Visitor::sectionKey(['heading'=>$section['heading'][0], 'text'=>$section['text'][0]]);
             $sections[] = ['heading'=>$localized("$key.heading", $section['heading']),
                 'text'=>$localized("$key.text", $section['text']), 'refs'=>$section['refs']];
         }

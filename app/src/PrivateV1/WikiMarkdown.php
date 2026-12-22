@@ -12,17 +12,44 @@ final class WikiMarkdown
 {
     private const ROOT = __DIR__ . '/../../catalogue/markdown';
 
-    /** Run under the edition lock and the same rights window as the normal page builder. */
-    public static function grants(array $state, array $pages, string $locale, ?array $bundle = null): array
+    private static function baseline(?array $bundle): array
     {
-        if (!isset($state['catalog']['omniscenda']) || !is_dir(self::ROOT)) {
-            return [];
-        }
         $bundle ??= BundledKnowledge::read();
         $project = ProjectArticle::record();
         $bundle['omniscenda'] = ['article'=>$project, 'versions'=>[], 'digest'=>$project['evidenceDigest']];
-        $allowed = [];
+        return $bundle;
+    }
+
+    /** Fail readiness on partial installations, independently of access to individual subjects. */
+    public static function checkInstallation(): void
+    {
+        $index = self::index();
+        $bundle = self::baseline(null);
+        if (!$index || count($index) !== count($bundle)) {
+            throw new DomainException('Incomplete Markdown inventory.');
+        }
         foreach ($bundle as $id=>$item) {
+            if (($index[$id]['digest'] ?? null) !== $item['digest']) {
+                throw new DomainException('Mismatched Markdown inventory.');
+            }
+            foreach ([$item['article'], ...$item['versions']] as $row) {
+                foreach ($id === 'omniscenda' ? ['fr','en'] : [$row['lang']] as $lang) {
+                    if (self::document($index[$id], $id, $row['revision'], $lang) === null) {
+                        throw new DomainException('Missing or inconsistent reading copy.');
+                    }
+                }
+            }
+        }
+    }
+
+    /** Run under the edition lock and the same rights window as the normal page builder. */
+    public static function grants(array $state, array $pages, string $locale, ?array $bundle = null): array
+    {
+        if (!isset($state['catalog']['omniscenda'])) {
+            return [];
+        }
+        $allowed = [];
+        foreach (self::baseline($bundle) as $id=>$item) {
             $head = $item['article'];
             $visible = $pages[$id]['technical'] ?? null;
             if (!$visible || ($state['catalog'][$id] ?? null) !== $head
@@ -57,6 +84,23 @@ final class WikiMarkdown
                 return false;
             }
         }
+        // Match passages after the reader removes links and resolves supported translations.
+        foreach (['title','lead'] as $field) {
+            $lang = $visible['languages'][$field]['lang'] ?? $source['lang'];
+            if (self::passage($source, $field, $source[$field], $lang) !== $visible[$field]) {
+                return false;
+            }
+        }
+        foreach ($source['sections'] as $i=>$section) {
+            $key = Visitor::sectionKey($section);
+            $part = $visible['sections'][$i];
+            foreach (['heading','text'] as $field) {
+                $lang = $part[$field . 'Lang'] ?? $source['lang'];
+                if (self::passage($source, "$key.$field", $section[$field], $lang) !== $part[$field]) {
+                    return false;
+                }
+            }
+        }
         // Readers also see incoming links. Check the original outgoing set independently.
         foreach ($source['relations'] as $edge) {
             foreach ($visible['relations'] as $link) {
@@ -69,6 +113,14 @@ final class WikiMarkdown
         return true;
     }
 
+    private static function passage(array $source, string $key, string $text, string $lang): string
+    {
+        if ($source['lang'] === $lang) {
+            return $text;
+        }
+        return Languages::resolve($source['variants'][$key] ?? [], $lang, $source['revision'])['text'] ?? '';
+    }
+
     private static function bytes(string $name): ?string
     {
         $path = self::ROOT . '/' . $name;
@@ -77,6 +129,27 @@ final class WikiMarkdown
         }
         $data = @file_get_contents($path);
         return is_string($data) ? $data : null;
+    }
+
+    private static function index(): ?array
+    {
+        try {
+            $index = json_decode(self::bytes('index.json') ?? '', true, 16, JSON_THROW_ON_ERROR);
+        } catch (JsonException) {
+            return null;
+        }
+        return is_array($index) ? $index : null;
+    }
+
+    private static function document(array $item, string $id, int $number, string $lang): ?array
+    {
+        $doc = $item['documents'][$number][$lang] ?? null;
+        if (!is_array($doc) || !is_array($doc['links'] ?? null) || !in_array($lang, ['fr','en'], true)) {
+            return null;
+        }
+        $bytes = self::bytes("$id.$number.$lang.md");
+        return $bytes !== null && hash('sha256', $bytes) === ($doc['sha256'] ?? null)
+            ? [$bytes, $doc['links']] : null;
     }
 
     /** The caller resolves the supplied ID through the authorized page registry first. */
@@ -88,11 +161,7 @@ final class WikiMarkdown
         if (!isset($grant['revisions'][$number]) || !preg_match('/\A[a-z0-9-]+\z/D', $id)) {
             return null;
         }
-        try {
-            $index = json_decode(self::bytes('index.json') ?? '', true, 16, JSON_THROW_ON_ERROR);
-        } catch (JsonException) {
-            return null;
-        }
+        $index = self::index();
         $item = $index[$id] ?? null;
         if (($item['digest'] ?? null) !== $grant['digest']) {
             return null;
@@ -100,17 +169,14 @@ final class WikiMarkdown
         $family = substr($locale, 0, 2);
         $documents = $item['documents'][$number] ?? [];
         $lang = isset($documents[$family]) ? $family : ($family === 'fr' ? 'en' : 'fr');
-        $doc = $documents[$lang] ?? null;
-        if (!is_array($doc) || !is_array($doc['links'] ?? null)) {
+        $document = self::document($item, $id, $number, $lang);
+        if ($document === null) {
             return null;
         }
-        $source = self::bytes("$id.$number.$lang.md");
-        if ($source === null || hash('sha256', $source) !== ($doc['sha256'] ?? null)) {
-            return null;
-        }
+        [$source, $targets] = $document;
         $base = explode('?', $library['urls'][$id], 2)[0];
         $links = [];
-        foreach ($doc['links'] as $relative=>$target) {
+        foreach ($targets as $relative=>$target) {
             if (!is_array($target) || !is_string($target[0] ?? null)) {
                 return null;
             }
@@ -125,10 +191,14 @@ final class WikiMarkdown
                 'article' => PagePaths::withLanguage($url, $locale),
                 'history' => PagePaths::withLanguage("/$family/history/" . rawurlencode($other), $locale),
                 'technical' => PagePaths::withLanguage($url . '/technical', $locale),
-                'revision' => isset($grant['revisions'][$target[2] ?? 0])
+                'revision' => $other === $id && isset($grant['revisions'][$target[2] ?? 0])
                     ? PagePaths::withLanguage($url . '/markdown', $locale, ['revision'=>$target[2]]) : null,
                 default => null,
             };
+            if ($links[$relative] === null) {
+                // Both modes must keep the original bytes, including any historical link.
+                return null;
+            }
         }
         return [
             'mode'=>$mode, 'source'=>$source, 'lang'=>$lang, 'revision'=>$number, 'links'=>$links,

@@ -481,7 +481,7 @@ final class WikiHtml
             $sourceLang = $markdown['lang'];
             $raw = $markdownMode === 'raw';
             return $html . '<p class="markdown-meta">Markdown · ' . $t['revision'] . ' ' . $markdown['revision']
-                . ' · ' . $t['textLanguage'] . ' ' . $t['languageNames'][$sourceLang] . '</p>'
+                . ' · ' . $t['languageNames'][$sourceLang] . '</p>'
                 . '<div class="markdown-view"' . self::language($sourceLang)
                 . ' data-markdown-mode="' . ($raw ? 'raw' : 'formatted') . '">'
                 . ($raw ? '<h1' . self::language($titleLang) . '>' . self::escape($page['title']) . '</h1>' : '')

@@ -18,6 +18,7 @@ function checkReading(bool $ok, string $test): void
     }
 }
 
+WikiMarkdown::checkInstallation();
 $state = BundledKnowledge::includeIn(['catalog'=>['omniscenda'=>ProjectArticle::record()]], []);
 $moon = 'article-914d763e7e371008c1d8bc66';
 $earth = 'article-73f6587bf3db0c986127be53';
@@ -26,9 +27,14 @@ foreach (['fr-ca', 'en-gb'] as $locale) {
     $library = PageLibrary::build($state, $locale, false);
     $library['markdown'] = WikiMarkdown::grants($state, $library['pages'], $locale);
     $total = 0;
+    $blocked = array_intersect_key($library['registry']['bySlug'], array_flip(['mercure','washington-monument']));
     foreach ($library['markdown'] as $id=>$item) {
         foreach ($item['revisions'] as $rev=>$_) {
             $reading = WikiMarkdown::view($library, $id, $locale, 'formatted', ['revision'=>$rev]);
+            if (in_array($id, $blocked, true) && $rev === 2) {
+                checkReading($reading === null, 'Current Markdown link to withheld history');
+                continue;
+            }
             checkReading($reading !== null, "$id $rev $locale");
             $doc = $reading['source'];
             $html = MarkdownView::render($doc, $reading['links'], false);
@@ -58,6 +64,17 @@ foreach (['fr-ca', 'en-gb'] as $locale) {
     $partial = $library['pages'];
     array_pop($partial[$moon]['technical']['sections']);
     checkReading(!isset(WikiMarkdown::grants($state, $partial, $locale)[$moon]), 'Partial article');
+    foreach (['lead','section'] as $passage) {
+        $filtered = $library['pages'];
+        $article = &$filtered[$moon]['technical'];
+        if ($passage === 'lead') {
+            $article['lead'] = 'Visible portion';
+        } else {
+            $article['sections'][0]['text'] = 'Visible portion';
+        }
+        unset($article);
+        checkReading(!isset(WikiMarkdown::grants($state, $filtered, $locale)[$moon]), 'Filtered ' . $passage);
+    }
     $overlay = $state;
     $overlay['catalog'][$moon]['allowed'] = false;
     checkReading(!isset(WikiMarkdown::grants($overlay, $library['pages'], $locale)[$moon]), 'Local override');

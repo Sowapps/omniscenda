@@ -205,7 +205,7 @@ final class Visitor
         return $visible;
     }
 
-    private static function sectionKey(array $section): string
+    public static function sectionKey(array $section): string
     {
         return hash('sha256', $section['heading'] . "\0" . $section['text']);
     }

@@ -2,7 +2,7 @@
 
 ## Wiki Markdown views
 
-The [two Markdown views](../current/wiki.md#markdown-reading) implement the [Markdown decision](../../decisions/README.md). Preserve source identity, edition rights and the ordinary reading and export paths on each delivery. Verify authenticated access through the FORGE gateway separately from direct application testing.
+The [two Markdown views](../current/wiki.md#markdown-reading) implement the [Markdown decision](../../decisions/README.md). Preserve source identity, edition rights and the ordinary reading and export paths on each delivery. Require a complete reading package at preparation and readiness. Exclude documents that would reveal a withheld historical link or content removed from a passage. Verify authenticated access through the FORGE gateway separately from direct application testing.
 
 ## Language entry and error rendering
 
