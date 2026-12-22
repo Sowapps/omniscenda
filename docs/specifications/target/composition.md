@@ -8,6 +8,8 @@ During a live successor transfer verify full graph resolution, active withdrawal
 
 Integrate two original diagrams with approved optics subjects. Preserve the four-level reference, accessible text alternatives, legible mobile and desktop presentation and the independent authority of each article and figure. Verify visibility and loss of permission on direct retrieval and in the reader and package. No remote dependency, public private-store path or inferred use permission. Test restricted reimport, missing media, replacement and rollback.
 
+For original public instructional figures, project an independently reviewed PNG and bilingual placement into a verified subject-bound delivery. Use app/catalogue/illustrations/<id>.json with keys id (article ID), revision (article revision), digest (SHA-256 of installed article file), asset (stable media ID), alt and caption (fr/en maps), file (the existing reviewed media payload with base64 bytes and explicit export decision). Bind exact issued metadata and content to an independent inventory. Only use this attachment on the admitted bundle revision without composition or local override. Route it through the reviewed placement and package authorization. Preserve unrelated bodies and text if the illustration is unavailable, suppressed, corrupt or missing. A held article or asset must leave no active URL. Keep live private media outside the package. Repository publication does not set a project licence.
+
 ## Regression checks
 
 Exercise future media formats against the [optional failure contract](../current/composition.md). Verify new release associations independently of prose changes and retain the album revision and evidence checks in the current discography.
