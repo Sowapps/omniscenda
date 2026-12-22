@@ -16,7 +16,7 @@ Keep original instructional figures separate from evidence and private compositi
 
 Reduce logical reads and changed index bytes for a local edit. Retain a verified complete reference and a full rebuild fallback. Reject non-commit parents and non-file catalogue entries consistently. Compare both modes under Git conversions. Reuse shared rendering, forbid stale dependencies and measure real byte counts, cold and repeated operation on 132, 1,000 and 10,000 subjects. Verification must include changes to titles, incoming links, histories, rights, assets and restoration. Keep D01 and four-level stable paths.
 
-The [campaign handoff](../current/publication.md#targeted-generation) now avoids duplicate Git blob reads and temporary index writes on the direct path. Continue to measure those savings separately from the final delta. Reduce final writes for changed monolithic indexes and baseline reads in the continuous synchronizer. Measure filesystem and Git object store I/O under controlled cold and repeated conditions before drawing storage capacity conclusions.
+The [campaign handoff](../current/publication.md#targeted-generation) now avoids duplicate Git blob reads and temporary index writes on the direct path. Continue to measure those savings separately from the final delta. The Markdown directory and parts reduce changed bytes. The article inventory, reference membership changes and continuous synchronizer baseline reads remain catalogue-wide. Measure these separately before further partitioning. Measure filesystem and Git object store I/O under controlled cold and repeated conditions before drawing storage capacity conclusions.
 
 ## Continuous publication
 

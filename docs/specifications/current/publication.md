@@ -14,6 +14,8 @@ The campaign handoff reads the selected paths from the pinned local Git tree. It
 
 Run `python3 -IB tools/dev/tests/benchmark-campaign-projection.py --installed 1000 10000` for a title correction on the checked-in edition and on synthetic catalogues in disposable Git repositories. The first and repeated runs compare the deltas and complete outputs byte for byte. Reads count Git stdout and file contents read during projection. Writes count extracted files and applied deltas, with their index totals reported separately. Git object store I/O, filesystem block writes, operating system cache state and distribution are outside the measurement.
 
+For the same title change in the 132-subject edition, the final delta dropped from 133,341 to 45,826 bytes. At 1,000 and 10,000 synthetic subjects it dropped from 755,815 to 234,425 and from 7,473,364 to 2,226,522 bytes. Both modes produced identical files on first and repeated runs. At 10,000 the verified direct path read 46,493,503 logical bytes versus 146,246,715 for the full archive path. The smaller Markdown writes did not remove the need to verify the complete baseline.
+
 ## Release boundaries
 
 Follow each accepted decision through the applied revision and the intended public edition. Check the actual reader under its policy. Use [acquisition](acquisition.md), [the catalogue procedure](../../../app/catalogue/README.md), [reading](../../../app/manual/reader.md) and [maintenance](../../../app/manual/maintenance.md). Keep project-held support available to authorized verification separately from what the public may read or export.

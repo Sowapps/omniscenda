@@ -4,7 +4,7 @@
 
 The [two Markdown views](../current/wiki.md#markdown-reading) implement the [Markdown decision](../../decisions/README.md). Preserve source identity, edition rights and the ordinary reading and export paths on each delivery. Require a complete reading package at preparation and readiness. Exclude documents that would reveal a withheld historical link or content removed from a passage. Verify authenticated access through the FORGE gateway separately from direct application testing.
 
-The [installed Markdown index](../current/wiki.md#markdown-reading) should support single-subject lookups without the full catalogue. Partition by the last hexadecimal digit of the stable identity, with a small digest directory and independently verified parts. Keep the four-level reference untouched. Verify installation completeness and fail closed for absent, misrouted or altered parts. Compare single-revision changes with prior monolithic index rewrites.
+The [installed Markdown index](../current/wiki.md#markdown-reading) now looks up one subject in a verified final-digit part. Preserve the digest directory and independent part checks. The surrounding edition still requires the article inventory. Keep the four-level reference untouched. Verify installation completeness and fail closed for absent, misrouted or altered parts. Compare single-revision changes with prior monolithic index rewrites.
 
 ## History and precision
 
