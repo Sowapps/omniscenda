@@ -4,4 +4,5 @@
 
 ## Articles
 
+- [Entier naturel](../../8a/9e/09/8f/article-8a9e098fd885fb4e2234c875/README.md)
 - [Nombre réel](../../c8/2c/1b/fc/article-c82c1bfcfc57899acf0aa886/README.md)

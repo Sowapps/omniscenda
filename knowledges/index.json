@@ -293,6 +293,16 @@
       ]
     ],
     [
+      "entier-naturel",
+      "article-8a9e098fd885fb4e2234c875",
+      "article-8a9e098fd885fb4e2234c875.json",
+      [
+        "article",
+        "history",
+        "versions"
+      ]
+    ],
+    [
       "epistemologie",
       "article-e5afaffd0551d0afc7bc01d5",
       "article-e5afaffd0551d0afc7bc01d5.json",
@@ -1403,6 +1413,7 @@
     "article-7d735e475515938d5e43750b": "architecture/ponts",
     "article-7e9f23fba04a52ca1100dfca": "architecture/batiments-et-tours",
     "article-845574402774fe14f82c4733": "mathematiques/geometrie",
+    "article-8a9e098fd885fb4e2234c875": "mathematiques/nombres",
     "article-8cd74f7b97e25df9cfc91f9a": "astronomie/telescopes",
     "article-8fc26da5f7ac02028fd4fc69": "astronomie/systeme-solaire",
     "article-8fecfecc01e5fb4f61c413cc": "histoire/textes-fondateurs",
