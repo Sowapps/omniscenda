@@ -68,6 +68,21 @@ final class BundledKnowledge
         return is_file(self::ILLUSTRATIONS . '.sha256');
     }
 
+    /** Installed media remain reviewable while a placement or its article is held. */
+    public static function illustrationRevisions(?array $bundle = null): array
+    {
+        $revisions = [];
+        foreach ($bundle ?? (self::hasIllustrationInventory() ? self::read() : []) as $entry) {
+            $illustration = $entry['illustration'] ?? null;
+            if ($illustration !== null) {
+                $asset = $illustration['asset'];
+                // Multiple placements of an asset share its hold at the latest issued revision.
+                $revisions[$asset] = max($revisions[$asset] ?? 0, $illustration['revision']);
+            }
+        }
+        return $revisions;
+    }
+
     private static function illustrations(array $items): array
     {
         $inventory = self::optionalFile(self::ILLUSTRATIONS . '.sha256', 1024 * 1024);
@@ -104,7 +119,8 @@ final class BundledKnowledge
             $item = $items[$id];
             if (!is_array($attachment) || count($attachment) !== 7
                 || ($attachment['id'] ?? null) !== $id
-                || ($attachment['revision'] ?? null) !== $item['article']['revision']
+                || !is_int($attachment['revision'] ?? null) || $attachment['revision'] < 1
+                || $attachment['revision'] !== $item['article']['revision']
                 || ($attachment['digest'] ?? null) !== $item['digest']
                 || !PageComposition::validBundledIllustration($attachment)) {
                 continue;

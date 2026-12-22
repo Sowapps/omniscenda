@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-use App\PrivateV1\{Application, BundledKnowledge, PageHttp, PageLibrary, PageMedia, PagePackage, ProjectArticle, Store, WikiHtml};
+use App\PrivateV1\{Application, PageHttp, PageLibrary, PageMedia, PagePackage, ProjectArticle, Reconsider, Service, Store, WikiHtml};
 use Symfony\Component\HttpFoundation\Request;
 
 $app = dirname(__DIR__);
@@ -52,6 +52,15 @@ function package(array $library, string $id, int $schema = 3): string
     ), JSON_THROW_ON_ERROR | JSON_UNESCAPED_SLASHES);
 }
 
+function fixtureCommands(string $home): Closure
+{
+    $service = new Service($home);
+    $service->grant('founder', true);
+    $key = file_get_contents("$home/keys/founder.key");
+    return static fn(string $operation, array $input = []): array =>
+        $service->call($key, $operation, json_encode((object)$input, JSON_THROW_ON_ERROR));
+}
+
 try {
     foreach (["$fixture/src/PrivateV1", "$catalogue/knowledges", "$catalogue/illustrations", "$home/data", "$home/keys"] as $dir) {
         check(mkdir($dir, 0700, true), 'Cannot create disposable fixture directories.');
@@ -63,6 +72,8 @@ try {
     if (is_file("$app/vendor/autoload.php")) {
         require "$app/vendor/autoload.php";
     } else {
+        require "$app/packages/php-service/src/Knowledge/JsonCodec.php";
+        require "$app/packages/php-service/src/ExactJson.php";
         spl_autoload_register(static function (string $class) use ($app): void {
             $path = "$app/src/" . str_replace('\\', '/', substr($class, 4)) . '.php';
             if (str_starts_with($class, 'App\\') && is_file($path)) {
@@ -82,7 +93,7 @@ try {
         'facts'=>[],'relations'=>[],'policy'=>$policy,
         'sources'=>[['id'=>'source','title'=>'Fixture reference','locator'=>'Page 1','url'=>$sourceUrl,'policy'=>$policy]],
     ];
-    $sibling = array_replace($article, ['id'=>$other,'slug'=>$other,'title'=>'Other fixture','sources'=>[
+    $sibling = array_replace($article, ['id'=>$other,'slug'=>$other,'title'=>'Other fixture','revision'=>3,'sources'=>[
         ['id'=>'source','title'=>'Other reference','locator'=>'Page 1','url'=>'https://example.invalid/other','policy'=>$policy],
     ]]);
     $articles = [$id=>$article, $other=>$sibling];
@@ -107,7 +118,9 @@ try {
         'alt'=>['fr'=>'Un pixel rouge','en'=>'One red pixel'],
         'caption'=>['fr'=>'Légende du test','en'=>'Test caption'],'file'=>payload($bytes, true),
     ];
-    $second = array_replace($attachment, ['id'=>$other,'digest'=>$digests[$other],'asset'=>'os-other-figure']);
+    $second = array_replace($attachment, [
+        'id'=>$other,'digest'=>$digests[$other],'asset'=>'os-other-figure','revision'=>$sibling['revision'],
+    ]);
     $issue = static function (array $first, ?array $second = null) use ($catalogue, $inventory): void {
         $entries = $second === null ? [$first] : [$first, $second];
         $lines = '';
@@ -120,7 +133,7 @@ try {
         file_put_contents($inventory, $lines);
     };
 
-    $state = ['catalog'=>['omniscenda'=>ProjectArticle::record()]];
+    $state = ['version'=>0, 'catalog'=>['omniscenda'=>ProjectArticle::record()]];
     $store = new Store("$home/data");
     $save = static fn(array $next): array => $store->transaction(static function (array &$value) use ($next): array {
         $value = $next;
@@ -155,20 +168,98 @@ try {
     check(file_get_contents("$home/data/state.json") === $snapshot, 'Reading must preserve persisted state.');
 
     // Exercise the common retrieval authorization both with and without the HTTP dependency.
-    $direct = static function (string $url) use ($read, $home): ?string {
+    $direct = static function (string $url, ?string $instance = null) use ($home): ?string {
+        $instance ??= $home;
         if (class_exists(Request::class)) {
-            $response = PageHttp::serve(Request::create($url), $url, $home);
+            $response = PageHttp::serve(Request::create($url), $url, $instance);
             check(in_array($response->getStatusCode(), [200, 404], true), 'Unexpected direct media status.');
             return $response->getStatusCode() === 200 ? $response->getContent() : null;
         }
         $load = new ReflectionMethod(PageMedia::class, 'load');
-        return $load->invoke(null, $read()['assets'], $url, false)['bytes'] ?? null;
+        return $load->invoke(null, PageHttp::library($instance, 'en', false)['assets'], $url, false)['bytes'] ?? null;
     };
     check($direct($url) === $bytes, 'Read the exact bytes at the active URL.');
-    $save($state + ['mediaHolds'=>['os-test-figure'=>true]]);
+
+    $command = fixtureCommands($home);
+    $store->backup("$fixture/before-hold.json");
+    $before = $command('list');
+    $decision = static fn(int $serial, array $listing, bool $publish): array => [
+        'version'=>$listing['version'], 'requestId'=>sprintf('00000000-0000-0000-0000-%012d', $serial),
+        'id'=>$attachment['asset'], 'assetRevision'=>$attachment['revision'], 'published'=>$publish,
+        'reason'=>'Review independent fixture media.',
+    ];
+    $hold = $decision(1, $before, false);
+    $held = $command('reconsider', $hold);
+    $beforeMedia = array_column($before['media'], null, 'id');
+    check($beforeMedia[$attachment['asset']] === [
+        'id'=>$attachment['asset'], 'assetRevision'=>$attachment['revision'], 'held'=>false,
+    ] && $beforeMedia[$second['asset']]['assetRevision'] === $sibling['revision']
+        && isset($beforeMedia['guide-citation']), 'List both installed revisions alongside guide media.');
+    check($held === [
+        'id'=>$attachment['asset'], 'assetRevision'=>$attachment['revision'], 'version'=>$before['version'] + 1,
+        'status'=>'media-held',
+    ] && $command('reconsider', $hold) === $held, 'Record the media hold and replay its receipt.');
+    $afterHold = $command('list');
+    $heldMedia = array_column($afterHold['media'], null, 'id');
+    check($heldMedia[$attachment['asset']]['held'] && !$heldMedia[$second['asset']]['held'],
+        'List the held revision and the available sibling.');
+    $events = array_column($afterHold['history'], null, 'op');
+    check(count($afterHold['history']) === count($before['history']) + 1
+        && ($events['reconsider-media']['reason'] ?? null) === $hold['reason']
+        && $events['reconsider-media']['previousPublished'] && !$events['reconsider-media']['published'],
+        'Persist one independent media decision with its reason and previous state.');
+    $wrongRevision = array_replace($decision(2, $afterHold, true), ['assetRevision'=>$attachment['revision'] + 1]);
+    $heldSnapshot = file_get_contents("$home/data/state.json");
+    try {
+        $command('reconsider', $wrongRevision);
+        throw new RuntimeException('An unknown revision must be refused.');
+    } catch (DomainException $error) {
+        check($error->getMessage() === 'Unknown media revision.', 'Refuse an unknown revision.');
+    }
+    check(file_get_contents("$home/data/state.json") === $heldSnapshot, 'A refused release must preserve state.');
+
     check($direct($url) === null && figure($read(), $id) === null && $direct($otherUrl) === $bytes,
         'A media hold must remove only its own figure.');
-    check(!str_contains(package($export(), $id), $url), 'A held figure must disappear from the package.');
+    check(figure($read('fr'), $id) === null && $read()['pages'][$id]['body'] === $plain['pages'][$id]['body'],
+        'Hold the figure across languages and preserve the original article body.');
+    foreach ([2, 3] as $schema) {
+        $heldPackage = package($export(), $id, $schema);
+        check(!str_contains($heldPackage, $url) && !str_contains($heldPackage, base64_encode($bytes))
+            && str_contains($heldPackage, 'Independent fixture text.'), 'Export the text without the held figure.');
+    }
+    $released = $command('reconsider', $decision(3, $afterHold, true));
+    $releasedMedia = array_column($command('list')['media'], null, 'id');
+    check($released['status'] === 'media-released' && !$releasedMedia[$attachment['asset']]['held']
+        && $direct($url) === $bytes && str_contains(package($export(), $id), base64_encode($bytes)),
+        'Release restores direct and package access under the existing rights.');
+
+    $restored = "$fixture/restored";
+    foreach (["$restored/data", "$restored/keys"] as $dir) {
+        check(mkdir($dir, 0700, true), 'Cannot create disposable restore directories.');
+    }
+    (new Store("$restored/data"))->restore("$fixture/before-hold.json", Reconsider::onRestore(...));
+    $restoreCommand = fixtureCommands($restored);
+    $restoredList = $restoreCommand('list');
+    $restoredMedia = array_column($restoredList['media'], null, 'id');
+    check($restoredMedia[$attachment['asset']]['held'] && $restoredMedia[$second['asset']]['held']
+        && $restoredMedia['guide-citation']['held'], 'Restore places the installed revisions on hold.');
+    $restoreEvent = array_column($restoredList['history'], null, 'op')['restore'];
+    check($restoreEvent['media'][$attachment['asset']] === $attachment['revision']
+        && $restoreEvent['media'][$second['asset']] === $sibling['revision'], 'Record both held revisions at restore.');
+    $articleRelease = $decision(4, $restoredList, true);
+    unset($articleRelease['assetRevision']);
+    $articleRelease['id'] = $id;
+    check($restoreCommand('reconsider', $articleRelease)['status'] === 'published',
+        'Review the article independently after restoration.');
+    check($direct($url, $restored) === null && figure(PageHttp::library($restored, 'en', false), $id) === null,
+        'Restoring the text preserves the independent media hold.');
+    $restoredPackage = package(PageHttp::library($restored, 'en', true), $id);
+    check(str_contains($restoredPackage, 'Independent fixture text.')
+        && !str_contains($restoredPackage, base64_encode($bytes)), 'Export restored text with the figure still held.');
+    check($restoreCommand('reconsider', $decision(5, $restoreCommand('list'), true))['status'] === 'media-released'
+        && $direct($url, $restored) === $bytes && $direct($otherUrl, $restored) === null,
+        'A separate media review releases only the requested figure after restore.');
+
     $save($state + ['bundleHolds'=>[$id=>true]]);
     check(!isset($read()['pages'][$id]) && !isset($export()['pages'][$id]) && $direct($url) === null,
         'A held article must have no page or active media.');
@@ -214,6 +305,9 @@ try {
     $figurePath = "$catalogue/illustrations/$id.json";
     unlink($figurePath);
     check($direct($url) === null && $direct($otherUrl) === $bytes, 'One missing attachment must leave siblings available.');
+    $remainingMedia = array_column($command('list')['media'], null, 'id');
+    check(!isset($remainingMedia[$attachment['asset']]) && isset($remainingMedia[$second['asset']]),
+        'List only verified installed figures.');
     check($read()['pages'][$id]['body'] === $plain['pages'][$id]['body'], 'The underlying body must survive exactly.');
     $issue($attachment, $second);
     file_put_contents($figurePath, "\n", FILE_APPEND);
@@ -247,10 +341,23 @@ try {
     $after = $read();
     check(figure($after, $id) === null && figure($after, $other) === null && $direct($url) === null,
         'Files left behind after inventory removal must grant nothing.');
+    // Keep the store constant while the deployment changes, including its last attachment.
+    $export();
+    $issue($attachment, $second);
+    $read();
+    $export();
+    $articles[$id]['lead'] = 'Replacement after removal.';
+    $articles[$id]['revision']++;
+    $writeArticles();
+    unlink($inventory);
+    foreach ([$read(), $export()] as $reloaded) {
+        check(str_contains(json_encode($reloaded['pages'][$id], JSON_THROW_ON_ERROR), 'Replacement after removal.'),
+            'A warm cache must not restore the previous text after removing the last diagram.');
+    }
     foreach (glob("$home/.page-editions/*.json") as $path) {
         check(!str_contains(file_get_contents($path), base64_encode($bytes)), 'No cache slot may contain a figure payload.');
     }
-    echo 'Bundled figures, edition cache, placement, direct retrieval and packages passed ('
+    echo 'Bundled figures, media decisions and restore, edition cache, placement, direct retrieval and packages passed ('
         . (class_exists(Request::class) ? 'HTTP' : 'media loader') . ").\n";
 } finally {
     if (is_dir($fixture)) {
