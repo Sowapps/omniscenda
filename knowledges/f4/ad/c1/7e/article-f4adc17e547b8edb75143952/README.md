@@ -14,7 +14,7 @@ La rénovation a rouvert le hall de Wacker Drive avec une installation de Jacob 
 
 ## Fiche technique
 
-- Hauteur — 442 m 〔1〕
+- Hauteur — environ 442 m 〔1〕
 
 ## Sources
 
@@ -26,3 +26,4 @@ La rénovation a rouvert le hall de Wacker Drive avec une installation de Jacob 
 
 - [Fiche structurée (JSON)](record.json)
 - [Historique (JSON)](history.json)
+- [Version 1](revisions/1/README.md)
