@@ -6,6 +6,10 @@ For data migration freeze the input revision and record identities, versions, ad
 
 Reconcile each identified gap against the preserved contract below. The operator permits end-to-end AI processing within delegated roles. Human reconsideration and protected decisions remain in scope. A demonstration or an example plan does not supersede the authority and error rules of the installed service.
 
+## Supervised engineering
+
+Size plans from measured comparable operations and their dependencies. Compare forecasts to actual elapsed time. Bound native client assignments, recover trustworthy terminal evidence without inferring approval and distinguish unavailable usage readings from confirmed exhaustion. Exercise a subscription-only independent review without access to private material.
+
 ## Recovery regression cases
 
 - Verify the [delegated reader](../current/access.md#restricted-composed-reader) through each hosted gateway after changes in grant or routing configuration. Compare direct bearer operations against composed session access.

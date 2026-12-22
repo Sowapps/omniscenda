@@ -4,6 +4,10 @@
 
 The [two Markdown views](../current/wiki.md#markdown-reading) implement the [Markdown decision](../../decisions/README.md). Preserve source identity, edition rights and the ordinary reading and export paths on each delivery. Require a complete reading package at preparation and readiness. Exclude documents that would reveal a withheld historical link or content removed from a passage. Verify authenticated access through the FORGE gateway separately from direct application testing.
 
+## History and precision
+
+Use localized page responses on denied history journeys and preserve machine responses for API callers. Verify the precision of the Lake Tahoe and Willis Tower measurements against their cited sources and correct any mismatch through editorial review. Preserve previous editions and verify search and both Markdown views.
+
 ## Language entry and error rendering
 
 The [language entry contract](../current/wiki.md#language-entry-and-missing-pages) covers the application and its Apache listener under the [language entry decision](../../decisions/README.md). Include missing files below wiki and help paths, exact decoded parameter names and a restricted fallback independent of protected stylesheets and scripts. Verify the same behavior through the external gateway with an authorized reader, including redirect chains, access denial, expired sessions and the distinction between page and API errors. Anonymous redirects to sign-in cannot establish this result.
