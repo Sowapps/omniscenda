@@ -154,10 +154,17 @@ def project_files(source, installed, snapshot, scope, groups, omissions, *, mode
 
     files = {filename: installed["knowledges/" + filename] for filename, _ in before.values()}
     planned, changes = DELIVERY["plan"](snapshot, scope, files, before, restored=restored)
+    removed = {}
     entries = before.copy()
     for change in changes:
         identity, filename = change["id"], change["file"]
         if change["operation"] == "withdraw":
+            if identity in assets:
+                pair = assets.pop(identity)
+                require(set(pair) == {"index.json", "diagram.png", "diagram.json"},
+                        "An attachment would lose its owner.")
+                prefix = KNOWLEDGE["dossier"](identity, depth) + "/assets/"
+                removed.update({prefix + name: None for name in pair})
             del entries[identity]
         elif change["operation"] != "unchanged":
             entry = DELIVERY["decode"](planned[filename])
@@ -194,6 +201,7 @@ def project_files(source, installed, snapshot, scope, groups, omissions, *, mode
         next_source, next_installed = regenerate(
             KNOWLEDGE, installed, before, entries, names, depth, previous_groups, next_groups,
             assets, planned, changes)
+        next_source.update(removed)
 
     delta = {}
     for prefix, old, new in (("knowledges/", source, next_source),

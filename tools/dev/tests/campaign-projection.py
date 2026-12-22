@@ -249,6 +249,11 @@ class CampaignProjection(unittest.TestCase):
         delta = self.checked_project(snapshot(current), {FIRST: self.allow("upsert")})
         self.assertIsNone(delta["app/catalogue/" + issued])
         self.assertIsNone(delta["app/catalogue/illustrations.sha256"])
+        withdrawn = self.checked_project(snapshot(hidden=[FIRST]), {FIRST: self.allow("withdraw")})
+        for name in pair:
+            self.assertIsNone(withdrawn[f"{FIRST_PATH}/assets/{name}"])
+        self.assertIsNone(withdrawn["app/catalogue/" + issued])
+        self.assertIsNone(withdrawn["app/catalogue/illustrations.sha256"])
         self.assertFalse(any("/assets/" in name for name in delta))
         self.apply(delta)
         self.verify_installation()
