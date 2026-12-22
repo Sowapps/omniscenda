@@ -17,13 +17,16 @@ def sample(record, agents):
     """The selection of comparable roles is explicit. Never bill parallel work twice."""
     rows = {a["name"]: number(a["duration"]) for a in agents}
     initial, cycle = record["parallel"], record["review"]
-    if (len(rows) != len(agents) or not initial or not cycle
+    if (len(rows) != len(agents) or not isinstance(initial, list) or not initial
+            or not isinstance(cycle, list) or len(cycle) != 2
             or not all(isinstance(name, str) and name in rows for name in initial + cycle)
             or len(set(initial + cycle)) != len(initial + cycle)):
         raise ValueError("Select distinct assignments and a review cycle")
     dev = max(rows[name] for name in initial)
     review = sum(rows[name] for name in cycle)
-    other = number(number(record["elapsed"]) - dev - review)
+    elapsed = number(record["elapsed"])
+    other = elapsed - dev - review
+    other = 0 if abs(other) <= 4 * math.ulp(elapsed) else number(other)
     return dict(round=dev, review=review, delivery=other)
 
 

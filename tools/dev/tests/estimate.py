@@ -7,6 +7,15 @@ model = runpy.run_path(str(Path(__file__).resolve().parents[1] / "estimate.py"))
 
 
 class Estimate(unittest.TestCase):
+    def test_fractional_seconds_and_contract(self):
+        agents = [dict(name=k, duration=v) for k, v in zip("abc", (0.2, 0.06, 0.04))]
+        row = dict(parallel=["a"], review=["b", "c"], elapsed=0.3)
+        self.assertEqual(model["sample"](row, agents)["delivery"], 0)
+        for override in (dict(parallel="a"), dict(review="bc"), dict(review=["b"]),
+                         dict(elapsed=0.29999)):
+            with self.assertRaises(ValueError):
+                model["sample"](row | override, agents)
+
     def test_rounds(self):
         agents = [dict(name=k, duration=v) for k, v in zip("abcd", (120, 200, 30, 70))]
         row = dict(parallel=["a", "b"], review=["c", "d"], elapsed=350)

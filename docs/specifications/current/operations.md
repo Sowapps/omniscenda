@@ -6,7 +6,7 @@ The [supervisor](../../../tools/dev/agents/README.md) runs bounded native Codex 
 
 ## Engineering forecasts
 
-A supervisor runs `python3 -IB tools/dev/estimate.py PLAN.json` with private receipt paths and measured seconds. The [planning procedure](../../governance/README.md#sizing-a-plan) describes the input and assumptions. Standard output reports model seconds and rounded minutes. Invalid selections, missing samples and inconsistent times fail without editing records.
+A supervisor runs `python3 -IB tools/dev/estimate.py PLAN.json` with private receipt paths and measured seconds. The [planning procedure](../../governance/README.md#sizing-a-plan) describes the input and assumptions. Standard output reports model seconds and rounded minutes. Each sample names a nonempty parallel list and exactly two serial reviews. Invalid selections, missing samples and inconsistent times fail without editing records. A floating-point rounding error of up to four units in the last place of elapsed time counts as zero residual.
 
 ## Installation and maintenance
 
