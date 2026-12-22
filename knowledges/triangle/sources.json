@@ -1,0 +1,32 @@
+[
+  {
+    "edition": "Relevé documentaire du 22 décembre 2026",
+    "id": "source-80b8e6db0e31cf5119d5ff9c",
+    "locator": "https://mathworld.wolfram.com/Triangle.html — Définition, triangle rectangle et équation (3)",
+    "policy": {
+      "attribution": "Wolfram MathWorld · Triangle · Relevé documentaire du 22 décembre 2026",
+      "export": false,
+      "quote": false,
+      "read": true,
+      "reference": true,
+      "revoked": false
+    },
+    "title": "Wolfram MathWorld · Triangle · Relevé documentaire du 22 décembre 2026",
+    "url": ""
+  },
+  {
+    "edition": "Relevé documentaire du 22 décembre 2026",
+    "id": "source-d8f64fbb9e88361da58e182e",
+    "locator": "https://mathworld.wolfram.com/TriangleArea.html — Formules (1) à (3)",
+    "policy": {
+      "attribution": "Wolfram MathWorld · Triangle Area · Relevé documentaire du 22 décembre 2026",
+      "export": false,
+      "quote": false,
+      "read": true,
+      "reference": true,
+      "revoked": false
+    },
+    "title": "Wolfram MathWorld · Triangle Area · Relevé documentaire du 22 décembre 2026",
+    "url": ""
+  }
+]

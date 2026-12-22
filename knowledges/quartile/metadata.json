@@ -1,0 +1,51 @@
+{
+  "allowed": true,
+  "facts": [
+    {
+      "id": "measure",
+      "label": "Centiles de référence",
+      "reason": "",
+      "refs": [
+        "source-92cc814ebe48d93816983d34"
+      ],
+      "status": "documented",
+      "value": "25e, 50e et 75e"
+    }
+  ],
+  "id": "article-6d410fb93fe53cdfef42057a",
+  "kind": "subject",
+  "lang": "fr",
+  "leadRefs": [
+    "source-92cc814ebe48d93816983d34",
+    "source-c34c66e73e53f7addc481e89"
+  ],
+  "policy": {
+    "attribution": "Quartile",
+    "export": false,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "revision": 1,
+  "sections": [
+    {
+      "id": "sec-1",
+      "refs": [
+        "source-92cc814ebe48d93816983d34",
+        "source-c34c66e73e53f7addc481e89"
+      ]
+    },
+    {
+      "id": "sec-2",
+      "refs": [
+        "source-92cc814ebe48d93816983d34",
+        "source-c34c66e73e53f7addc481e89"
+      ]
+    }
+  ],
+  "slug": "article-6d410fb93fe53cdfef42057a",
+  "type": "Notion statistique",
+  "variants": {}
+}

@@ -1,0 +1,48 @@
+{
+  "allowed": true,
+  "facts": [
+    {
+      "id": "measure",
+      "label": "Rapport du diamètre au rayon",
+      "reason": "",
+      "refs": [
+        "source-65b68ebf77b07b687bb0b8b0"
+      ],
+      "status": "documented",
+      "value": "2"
+    }
+  ],
+  "id": "article-292941d9f6883d00a23e7184",
+  "kind": "subject",
+  "lang": "fr",
+  "leadRefs": [
+    "source-65b68ebf77b07b687bb0b8b0"
+  ],
+  "policy": {
+    "attribution": "Sphère",
+    "export": false,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "revision": 1,
+  "sections": [
+    {
+      "id": "sec-1",
+      "refs": [
+        "source-65b68ebf77b07b687bb0b8b0"
+      ]
+    },
+    {
+      "id": "sec-2",
+      "refs": [
+        "source-65b68ebf77b07b687bb0b8b0"
+      ]
+    }
+  ],
+  "slug": "article-292941d9f6883d00a23e7184",
+  "type": "Objet géométrique",
+  "variants": {}
+}

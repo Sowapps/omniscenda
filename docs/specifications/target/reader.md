@@ -4,11 +4,15 @@
 
 Under the [repository catalogue clarification](../../decisions/README.md), verify the [home page contract](../current/wiki.md#navigation) on FORGE. Compare the hosted inventory, home links and the search “montagnes de plus de 4 000 m” against the installed baseline. Check that cited editions are legible and listed once per comparison source. Explain any missing results or local restrictions.
 
+## Comparison increment
+
+Under the [native acquisition decision](../../decisions/README.md), repeat [threshold and ambiguity checks](../current/wiki.md#comparing-measurements) on new subject groups and editions. When a reviewed subject changes, verify the revision, complete paragraph and source again before carrying a condition forward. Test both languages and keep the condition absent on a mismatched citation.
+
 ## Typed search
 
 The [current measurement contract](../current/wiki.md#comparing-measurements) covers lot 2 under the [catalogue intake decision](../../decisions/README.md), including the binding of prose-derived conditions to complete reviewed paragraphs and their citations. Extend condition coverage beyond the reviewed catalogue passages. Keep the [reviewed exclusions](../../../app/manual/measurements.md) unless better evidence establishes a comparable value. Reconcile the prose qualifications on Lake Tahoe and Willis Tower with their direct facts. Repeat the [reader timing sample](../current/wiki.md#comparing-measurements) on larger editions.
 
-Extend the [current measurement comparisons](../current/wiki.md) beyond the nine supported subject groups. Model explicit property identifiers, equivalent units beyond metres and kilometres, translations, uncertainty, negative measurements, validity intervals and source precedence. Evaluate the intended audience, evidence quality and genuinely comparable subjects before adding an example group. A supported query does not guarantee catalogue coverage.
+Extend the [current measurement comparisons](../current/wiki.md) beyond the nine supported subject groups. Model explicit property identifiers, additional units beyond metric thresholds from millimetres to kilometres, translations, uncertainty, negative measurements, validity intervals and source precedence. Evaluate the intended audience, evidence quality and genuinely comparable subjects before adding an example group. A supported query does not guarantee catalogue coverage.
 
 Extend clarification beyond bridge dimensions. Explain on the result page why the presence of a matching component does not make the container an instance of its class. Verify independent ranking and complete ancestry across nested, composed and multiply included articles. Support human usability assessment with representative catalogues, ordinary lookups and empty states. Track conflicting evidence without exposing restricted data. Preserve current query, language, edition and cursor protections.
 

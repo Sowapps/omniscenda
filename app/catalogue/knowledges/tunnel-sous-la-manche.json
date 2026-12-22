@@ -31,7 +31,7 @@
     },
     "published": true,
     "relations": [],
-    "revision": 1,
+    "revision": 2,
     "sections": [
       {
         "heading": "Longueur de la traversée",
@@ -50,6 +50,31 @@
           "source-afe4c1019394bf7f3aff7196"
         ],
         "text": "Entre les deux tunnels ferroviaires passe une galerie accessible aux véhicules de maintenance. Des passages transversaux relient chacun des tunnels à cette galerie tous les 375 m et permettent de l’utiliser pour évacuer les voyageurs en cas de besoin."
+      },
+      {
+        "heading": "Voyageurs",
+        "id": "sec-3",
+        "refs": [
+          "source-c48d4cf2a2dd4cea26d06a5b",
+          "source-7dbc59d642e5ed8c00ccdea7",
+          "source-a06785de3ac8f163110754bb",
+          "source-e99bda237951dc147d0756dc",
+          "source-b86771d88c3adccfdf5c31bd",
+          "source-f44afab6ad4bf5a16269b882"
+        ],
+        "text": "En janvier 1963, Le Monde signale un vol Paris–Londres prévu en 60 minutes, annulé pour cause de météo. En juin, il rapporte les durées annoncées pour la Flèche d’argent, soit 4 h 30 entre Paris-Nord et Londres Victoria en train et avion, dont 25 minutes de vol du Touquet à Gatwick. Selon la Commission européenne, avant Eurostar, Londres–Paris prenait 6 h en train et aéroglisseur ou catamaran, et 8 h avec le ferry. Au lancement commercial du 14 novembre 1994, Associated Press relève 3 h 06 entre Paris et Waterloo et, lors d’un essai unique de l’Arc de triomphe à Trafalgar Square, 3 h 55 par mode, avion ou Eurostar, accès urbains compris. Après l’ouverture du premier tronçon britannique à grande vitesse en septembre 2003, la Commission indique 2 h 40 en moyenne entre gares et un meilleur temps de 2 h 35. Le Hansard rapporte 4,9 millions de voyageurs en 1996 sur Londres–Paris et Londres–Bruxelles. Getlink compte 11 201 093 voyageurs Eurostar via le tunnel en 2024 (+5 % sur 2023), sur un réseau qui a évolué. Ces chiffres ne permettent pas de déduire une croissance à périmètre constant entre 1996 et 2024, car le premier porte sur deux liaisons et le second sur tous les passages de voyageurs Eurostar via le tunnel."
+      },
+      {
+        "heading": "Véhicules et fret",
+        "id": "sec-4",
+        "refs": [
+          "source-dfa87ced6cb10c5db96511ea",
+          "source-a06785de3ac8f163110754bb",
+          "source-bc16d851953171c2159fa259",
+          "source-4083b8b01cb8209c4e207993",
+          "source-f13c64bb71b9962711212397"
+        ],
+        "text": "En 1993, selon Commercial Motor, P&O annonce 75 minutes de traversée en mer, hors accès et attentes, pour son service mixte de passagers et de fret entre Douvres et Calais avec le Pride of Burgundy. En 2018, Getlink compare 35 minutes de traversée en navette ferroviaire pour véhicules et camions entre Coquelles et Folkestone à 90 minutes en ferry entre Douvres et Calais, hors accès et attentes. Getlink dénombre environ 0,4 million de camions en navette en 1995 et 1,6 million en 2017, puis 1 198 052 en 2024, en baisse de 1 % sur 2023. Getlink compte séparément 1 417 trains de fret conventionnel en 2023 et 1 233 en 2024 (−13 %). Ces volumes ne suffisent pas à mesurer le report entre modes."
       }
     ],
     "slug": "article-bea07f637f12b29b4d436254",
@@ -83,19 +108,266 @@
         },
         "title": "Getlink, espace presse — 1994–2024 : Le Tunnel sous la Manche – 30 ans d’une histoire unique · Relevé documentaire du 21 décembre 2026",
         "url": ""
+      },
+      {
+        "edition": "Relevé documentaire du 22 décembre 2026",
+        "id": "source-c48d4cf2a2dd4cea26d06a5b",
+        "locator": "https://transport.ec.europa.eu/document/download/627594e8-102b-49d1-a63f-1a1d82c1807f_en?filename=2006_08_air_rail_competition_case_study.pdf&prefLang=de#page=16 — Étude Londres–Paris, §3.1 à 3.6, p. 16",
+        "policy": {
+          "attribution": "Commission européenne · Air and rail competition · Relevé documentaire du 22 décembre 2026",
+          "export": false,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "Commission européenne · Air and rail competition · Relevé documentaire du 22 décembre 2026",
+        "url": ""
+      },
+      {
+        "edition": "Relevé documentaire du 22 décembre 2026",
+        "id": "source-7dbc59d642e5ed8c00ccdea7",
+        "locator": "https://archives.nd.edu/observer/1994-11-15_v26_052.pdf#page=6 — Page 6, graphique The great race et article de David Crary",
+        "policy": {
+          "attribution": "Associated Press · The Observer, 15 novembre 1994 · Relevé documentaire du 22 décembre 2026",
+          "export": false,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "Associated Press · The Observer, 15 novembre 1994 · Relevé documentaire du 22 décembre 2026",
+        "url": ""
+      },
+      {
+        "edition": "Relevé documentaire du 22 décembre 2026",
+        "id": "source-a06785de3ac8f163110754bb",
+        "locator": "https://www.getlinkgroup.com/content/uploads/2025/03/20250306-getlink-annual-results-2024.pdf#page=9 — Page 9, Truck Shuttle, High-Speed Passenger Trains et Train Operators’ Rail Freight Services",
+        "policy": {
+          "attribution": "Getlink · Résultats annuels 2024 · Relevé documentaire du 22 décembre 2026",
+          "export": false,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "Getlink · Résultats annuels 2024 · Relevé documentaire du 22 décembre 2026",
+        "url": ""
+      },
+      {
+        "edition": "Relevé documentaire du 22 décembre 2026",
+        "id": "source-e99bda237951dc147d0756dc",
+        "locator": "https://api.parliament.uk/historic-hansard/written-answers/1997/nov/11/channel-tunnel — Hansard, HC Deb, volume 300, colonne 477W, réponse à la question 14552",
+        "policy": {
+          "attribution": "UK Parliament · Hansard, 11 novembre 1997 · Relevé documentaire du 22 décembre 2026",
+          "export": false,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "UK Parliament · Hansard, 11 novembre 1997 · Relevé documentaire du 22 décembre 2026",
+        "url": ""
+      },
+      {
+        "edition": "Relevé documentaire du 22 décembre 2026",
+        "id": "source-b86771d88c3adccfdf5c31bd",
+        "locator": "https://www.lemonde.fr/archives/article/1963/01/02/paris-londres-en-24-heures-un-jour-d-avion-et-une-nuit-de-train_2226261_1819218.html — Début, conditions météorologiques et dernier paragraphe, durée prévue du vol annulé",
+        "policy": {
+          "attribution": "Le Monde · Paris-Londres en 24 heures, 2 janvier 1963 · Relevé documentaire du 22 décembre 2026",
+          "export": false,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "Le Monde · Paris-Londres en 24 heures, 2 janvier 1963 · Relevé documentaire du 22 décembre 2026",
+        "url": ""
+      },
+      {
+        "edition": "Relevé documentaire du 22 décembre 2026",
+        "id": "source-f44afab6ad4bf5a16269b882",
+        "locator": "https://www.lemonde.fr/archives/article/1963/06/12/la-fleche-d-argent-liaison-aero-ferroviaire-entre-londres-et-paris_2232246_1819218.html — Trajet Paris-Nord, Le Touquet, Gatwick et Londres Victoria",
+        "policy": {
+          "attribution": "Le Monde · La Flèche d’argent, 12 juin 1963 · Relevé documentaire du 22 décembre 2026",
+          "export": false,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "Le Monde · La Flèche d’argent, 12 juin 1963 · Relevé documentaire du 22 décembre 2026",
+        "url": ""
+      },
+      {
+        "edition": "Relevé documentaire du 22 décembre 2026",
+        "id": "source-dfa87ced6cb10c5db96511ea",
+        "locator": "https://www.getlinkgroup.com/content/uploads/2019/09/Presentation-Investor-Day-19June2018-1.pdf#page=18 — Page 18, tableau de comparaison des traversées",
+        "policy": {
+          "attribution": "Getlink · Investor Day 2018 · Relevé documentaire du 22 décembre 2026",
+          "export": false,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "Getlink · Investor Day 2018 · Relevé documentaire du 22 décembre 2026",
+        "url": ""
+      },
+      {
+        "edition": "Relevé documentaire du 22 décembre 2026",
+        "id": "source-bc16d851953171c2159fa259",
+        "locator": "https://www.getlinkgroup.com/content/uploads/2019/09/Presentation-Investor-Day-19June2018-1.pdf#page=37 — PDF, p. 37, camions depuis 1995",
+        "policy": {
+          "attribution": "Getlink · Investor Day 2018 · Relevé documentaire du 22 décembre 2026",
+          "export": false,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "Getlink · Investor Day 2018 · Relevé documentaire du 22 décembre 2026",
+        "url": ""
+      },
+      {
+        "edition": "Relevé documentaire du 22 décembre 2026",
+        "id": "source-4083b8b01cb8209c4e207993",
+        "locator": "https://archive.commercialmotor.com/article/27th-may-1993/28/hot-profits — P&O, liaison Douvres–Calais par transbordeur mixte en 1993",
+        "policy": {
+          "attribution": "Commercial Motor · Hot profits, 27 mai 1993 · Relevé documentaire du 22 décembre 2026",
+          "export": false,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "Commercial Motor · Hot profits, 27 mai 1993 · Relevé documentaire du 22 décembre 2026",
+        "url": ""
+      },
+      {
+        "edition": "Relevé documentaire du 22 décembre 2026",
+        "id": "source-f13c64bb71b9962711212397",
+        "locator": "https://www.getlinkgroup.com/en/our-group/eurotunnel/ — Traversée entre les deux terminaux",
+        "policy": {
+          "attribution": "Getlink · Eurotunnel, a key player in low-carbon transport · Relevé documentaire du 22 décembre 2026",
+          "export": false,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "Getlink · Eurotunnel, a key player in low-carbon transport · Relevé documentaire du 22 décembre 2026",
+        "url": ""
       }
     ],
     "title": "Tunnel sous la Manche",
     "type": "Tunnel",
     "variants": {}
   },
-  "versions": [],
   "history": [
     {
       "at": "2026-12-21T13:22:14+00:00",
       "id": "article-bea07f637f12b29b4d436254",
       "op": "correct",
       "revision": 1
+    },
+    {
+      "at": "2026-12-22T07:47:01+00:00",
+      "id": "article-bea07f637f12b29b4d436254",
+      "op": "correct",
+      "revision": 2
+    }
+  ],
+  "versions": [
+    {
+      "allowed": true,
+      "facts": [
+        {
+          "id": "measure",
+          "label": "Longueur totale selon la légende de la première vignette de Getlink",
+          "reason": "",
+          "refs": [
+            "source-4a3dd1ebcfdd5a5bfeb36463"
+          ],
+          "status": "documented",
+          "value": "50,5 km"
+        }
+      ],
+      "id": "article-bea07f637f12b29b4d436254",
+      "kind": "subject",
+      "lang": "fr",
+      "lead": "Le tunnel sous la Manche est un ouvrage ferroviaire qui relie la France et le Royaume-Uni. Inauguré le 6 mai 1994, il accueille des trains de voyageurs, des trains de marchandises et des navettes ferroviaires pour véhicules routiers.",
+      "leadRefs": [
+        "source-4a3dd1ebcfdd5a5bfeb36463",
+        "source-afe4c1019394bf7f3aff7196"
+      ],
+      "policy": {
+        "attribution": "Tunnel sous la Manche",
+        "export": false,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "published": true,
+      "relations": [],
+      "revision": 1,
+      "sections": [
+        {
+          "heading": "Longueur de la traversée",
+          "id": "sec-1",
+          "refs": [
+            "source-4a3dd1ebcfdd5a5bfeb36463",
+            "source-afe4c1019394bf7f3aff7196"
+          ],
+          "text": "La légende de la première vignette de Getlink indique 50,5 km pour l’ouvrage, dont 37 km sous la mer. Le texte de la fiche et le communiqué du 6 mai 2024 donnent 50 km, sans expliquer la différence. Deux tunnels à voie unique assurent la circulation ferroviaire, chacun dans un sens en exploitation normale."
+        },
+        {
+          "heading": "Accès de service",
+          "id": "sec-2",
+          "refs": [
+            "source-4a3dd1ebcfdd5a5bfeb36463",
+            "source-afe4c1019394bf7f3aff7196"
+          ],
+          "text": "Entre les deux tunnels ferroviaires passe une galerie accessible aux véhicules de maintenance. Des passages transversaux relient chacun des tunnels à cette galerie tous les 375 m et permettent de l’utiliser pour évacuer les voyageurs en cas de besoin."
+        }
+      ],
+      "slug": "article-bea07f637f12b29b4d436254",
+      "sources": [
+        {
+          "edition": "Relevé documentaire du 21 décembre 2026",
+          "id": "source-4a3dd1ebcfdd5a5bfeb36463",
+          "locator": "https://www.getlinkgroup.com/groupe/eurotunnel/le-tunnel-sous-la-manche/ — « L’infrastructure » ; « Les installations du Lien Fixe en images », vignettes 1 à 3 ; « Les terminaux de Coquelles et de Folkestone », paragraphe sur l’embarquement",
+          "policy": {
+            "attribution": "Getlink — Le tunnel sous la Manche · Relevé documentaire du 21 décembre 2026",
+            "export": false,
+            "quote": false,
+            "read": true,
+            "reference": true,
+            "revoked": false
+          },
+          "title": "Getlink — Le tunnel sous la Manche · Relevé documentaire du 21 décembre 2026",
+          "url": ""
+        },
+        {
+          "edition": "Relevé documentaire du 21 décembre 2026",
+          "id": "source-afe4c1019394bf7f3aff7196",
+          "locator": "https://presse.getlinkgroup.com/actualites/1994-2024-le-tunnel-sous-la-manche-30-ans-dune-histoire-unique-c90c-f6b8a.html — Communiqué du 6 mai 2024, deux premiers paragraphes sous « Un pari audacieux, une réussite exceptionnelle »",
+          "policy": {
+            "attribution": "Getlink, espace presse — 1994–2024 : Le Tunnel sous la Manche – 30 ans d’une histoire unique · Relevé documentaire du 21 décembre 2026",
+            "export": false,
+            "quote": false,
+            "read": true,
+            "reference": true,
+            "revoked": false
+          },
+          "title": "Getlink, espace presse — 1994–2024 : Le Tunnel sous la Manche – 30 ans d’une histoire unique · Relevé documentaire du 21 décembre 2026",
+          "url": ""
+        }
+      ],
+      "title": "Tunnel sous la Manche",
+      "type": "Tunnel",
+      "variants": {}
     }
   ]
 }

@@ -1,0 +1,101 @@
+{
+  "article": {
+    "allowed": true,
+    "facts": [
+      {
+        "id": "measure",
+        "label": "Diviseur avec des poids non normalisés",
+        "reason": "",
+        "refs": [
+          "source-4d298c84810177524909d5fd"
+        ],
+        "status": "documented",
+        "value": "Somme des poids"
+      }
+    ],
+    "id": "article-a15967a9b9ec39072b916f1c",
+    "kind": "subject",
+    "lang": "fr",
+    "lead": "La moyenne pondérée tient compte de l’importance relative des valeurs. On additionne les produits de chaque valeur par son poids et on divise par la somme des poids, qui sont non négatifs et de somme strictement positive.",
+    "leadRefs": [
+      "source-4d298c84810177524909d5fd",
+      "source-30d43e589edb4280a1c7530c"
+    ],
+    "policy": {
+      "attribution": "Moyenne pondérée",
+      "export": false,
+      "quote": false,
+      "read": true,
+      "reference": true,
+      "revoked": false
+    },
+    "published": true,
+    "relations": [],
+    "revision": 1,
+    "sections": [
+      {
+        "heading": "Combiner des groupes",
+        "id": "sec-1",
+        "refs": [
+          "source-4d298c84810177524909d5fd",
+          "source-30d43e589edb4280a1c7530c"
+        ],
+        "text": "Deux groupes de 10 et 30 observations, de moyennes respectives 2 et 6, donnent une moyenne commune de 5 quand chaque moyenne de groupe est pondérée par son effectif. Chaque observation compte alors autant."
+      },
+      {
+        "heading": "Choisir les poids",
+        "id": "sec-2",
+        "refs": [
+          "source-4d298c84810177524909d5fd",
+          "source-30d43e589edb4280a1c7530c"
+        ],
+        "text": "Des poids égaux redonnent la moyenne arithmétique des valeurs à combiner. Appliqués aux deux moyennes de groupe, ils donnent 4. Ce résultat accorde la même importance aux groupes et serait trompeur si l’on cherchait la moyenne de toutes les observations."
+      }
+    ],
+    "slug": "article-a15967a9b9ec39072b916f1c",
+    "sources": [
+      {
+        "edition": "Relevé documentaire du 22 décembre 2026",
+        "id": "source-4d298c84810177524909d5fd",
+        "locator": "https://mathworld.wolfram.com/WeightedMean.html — Moyenne discrète et poids relatifs",
+        "policy": {
+          "attribution": "Wolfram MathWorld · Weighted Mean · Relevé documentaire du 22 décembre 2026",
+          "export": false,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "Wolfram MathWorld · Weighted Mean · Relevé documentaire du 22 décembre 2026",
+        "url": ""
+      },
+      {
+        "edition": "Relevé documentaire du 22 décembre 2026",
+        "id": "source-30d43e589edb4280a1c7530c",
+        "locator": "https://numpy.org/doc/stable/reference/generated/numpy.average.html — Parameters, weights",
+        "policy": {
+          "attribution": "NumPy · numpy.average · Relevé documentaire du 22 décembre 2026",
+          "export": false,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "NumPy · numpy.average · Relevé documentaire du 22 décembre 2026",
+        "url": ""
+      }
+    ],
+    "title": "Moyenne pondérée",
+    "type": "Notion statistique",
+    "variants": {}
+  },
+  "history": [
+    {
+      "at": "2026-12-22T07:18:37+00:00",
+      "id": "article-a15967a9b9ec39072b916f1c",
+      "op": "correct",
+      "revision": 1
+    }
+  ],
+  "versions": []
+}

@@ -1,0 +1,83 @@
+{
+  "article": {
+    "allowed": true,
+    "facts": [
+      {
+        "id": "measure",
+        "label": "Nombre d’angles droits",
+        "reason": "",
+        "refs": [
+          "source-15768f2723a4e225ec1c7d2d"
+        ],
+        "status": "documented",
+        "value": "4"
+      }
+    ],
+    "id": "article-a88a3833b93b9749c69ee608",
+    "kind": "subject",
+    "lang": "fr",
+    "lead": "Dans le plan euclidien, le carré est un quadrilatère convexe régulier. Ses quatre côtés ont la même longueur et chacun de ses quatre angles est droit.",
+    "leadRefs": [
+      "source-15768f2723a4e225ec1c7d2d"
+    ],
+    "policy": {
+      "attribution": "Carré géométrique",
+      "export": false,
+      "quote": false,
+      "read": true,
+      "reference": true,
+      "revoked": false
+    },
+    "published": true,
+    "relations": [],
+    "revision": 1,
+    "sections": [
+      {
+        "heading": "Angles et diagonales",
+        "id": "sec-1",
+        "refs": [
+          "source-15768f2723a4e225ec1c7d2d"
+        ],
+        "text": "Ses quatre angles droits en font un rectangle, qui est aussi un parallélogramme. Les deux diagonales du carré se coupent à angle droit et leur point de rencontre est le milieu de chacune."
+      },
+      {
+        "heading": "Périmètre et aire",
+        "id": "sec-2",
+        "refs": [
+          "source-15768f2723a4e225ec1c7d2d"
+        ],
+        "text": "Si a désigne la longueur d’un côté, le périmètre vaut 4a, soit quatre fois cette longueur. L’aire vaut a², le produit de la longueur du côté par elle-même. Quand on double cette longueur, l’aire est multipliée par quatre."
+      }
+    ],
+    "slug": "article-a88a3833b93b9749c69ee608",
+    "sources": [
+      {
+        "edition": "Relevé documentaire du 22 décembre 2026",
+        "id": "source-15768f2723a4e225ec1c7d2d",
+        "locator": "https://mathworld.wolfram.com/Square.html — Définition, diagonales, équations (1) et (2)",
+        "policy": {
+          "attribution": "Wolfram MathWorld · Square · Relevé documentaire du 22 décembre 2026",
+          "export": false,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "Wolfram MathWorld · Square · Relevé documentaire du 22 décembre 2026",
+        "url": ""
+      }
+    ],
+    "title": "Carré géométrique",
+    "type": "Objet géométrique",
+    "variants": {}
+  },
+  "history": [
+    {
+      "at": "2026-12-22T07:13:09+00:00",
+      "id": "article-a88a3833b93b9749c69ee608",
+      "op": "correct",
+      "revision": 1
+    }
+  ],
+  "versions": []
+}

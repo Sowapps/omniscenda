@@ -28,7 +28,7 @@
     "revoked": false
   },
   "published": true,
-  "revision": 1,
+  "revision": 2,
   "sections": [
     {
       "id": "sec-1",
@@ -42,6 +42,18 @@
       "refs": [
         "source-342cb54ce3523cef9eedc017",
         "source-e2a342821f3efa8251c94ff3"
+      ]
+    },
+    {
+      "id": "sec-3",
+      "refs": [
+        "source-62eec8c5bc8b3225e68fdc38"
+      ]
+    },
+    {
+      "id": "sec-4",
+      "refs": [
+        "source-381f7cbcbee16b9084f8ee1e"
       ]
     }
   ],

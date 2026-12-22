@@ -57,13 +57,13 @@
       "questionFr": "Comment ce format représente-t-il les données et où sont ses limites ?",
       "articleId": "article-193c00f45532401b6857855a",
       "articleTitle": "RFC 8259 Format d’échange de données JSON",
-      "articleRevision": 1,
-      "articleSha256": "cf30113a9a6437db542c4942507ec17d3e210e6b55e8582e525c2745ff869f57",
+      "articleRevision": 2,
+      "articleSha256": "91e2d301d65b1226031021168db7a2caecad07433132129fe503e9bfeda91833",
       "match": {
         "kind": "reviewed",
         "reason": "The request names the format; the article explains it through the RFC 8259 specification."
       },
-      "status": "partial",
+      "status": "covered",
       "covered": [
         {
           "portion": "JSON represents data as text. The root can be an object, an array or a scalar, including a standalone Boolean.",
@@ -77,12 +77,16 @@
           "anchors": [
             "sections/sec-2"
           ]
+        },
+        {
+          "portion": "Object, array and scalar syntax, escapes, duplicate names, numeric precision and parser limits.",
+          "anchors": [
+            "sections/sec-3",
+            "sections/sec-4"
+          ]
         }
       ],
-      "gaps": [
-        "Explain object member and array syntax and the full scalar vocabulary, including string escaping.",
-        "Explain interoperability limits around duplicate object names, numeric precision and range, and parser limits such as nesting depth."
-      ]
+      "gaps": []
     },
     {
       "requestKey": "computing.formats.04",
@@ -440,12 +444,12 @@
       "questionFr": "Comment cette infrastructure a-t-elle transformé les déplacements ?",
       "articleId": "article-bea07f637f12b29b4d436254",
       "articleTitle": "Tunnel sous la Manche",
-      "articleRevision": 1,
-      "articleSha256": "a7b8949b7c1d3692dfb5d8b8eb0711ad56345b937c218420e1c965cf2399dd2e",
+      "articleRevision": 2,
+      "articleSha256": "2cffcf96e7011a658758aa6e86ae65e6117030c8c29ee261b96553fa61cb20c7",
       "match": {
         "kind": "literal"
       },
-      "status": "partial",
+      "status": "covered",
       "covered": [
         {
           "portion": "The direct cross-Channel rail link carries passenger and freight trains and shuttles for road vehicles.",
@@ -453,12 +457,16 @@
             "lead",
             "sections/sec-1"
           ]
+        },
+        {
+          "portion": "Travel times by air, sea and rail, vehicle crossings and distinct trends for passengers, trucks and freight trains.",
+          "anchors": [
+            "sections/sec-3",
+            "sections/sec-4"
+          ]
         }
       ],
-      "gaps": [
-        "Compare routes and journey times with the pre-1994 ferry and air alternatives for passengers, vehicles and freight.",
-        "Establish changes in passenger and freight volumes or modal share after opening."
-      ]
+      "gaps": []
     },
     {
       "requestKey": "heritage.mobility.07",
@@ -466,17 +474,22 @@
       "questionFr": "Comment cette infrastructure a-t-elle transformé les déplacements ?",
       "articleId": "article-324b4e44568defb64f8abce2",
       "articleTitle": "Pont du Golden Gate",
-      "articleRevision": 1,
-      "articleSha256": "c89ccc4c2c9edaa93a4a9b30c241e16b2c56d19da7c6de8d4a6b644b483289b1",
+      "articleRevision": 2,
+      "articleSha256": "566eff338417fdb4e2eda4630c556d70c7e742282c804d423e86fcb3e4a215b2",
       "match": {
         "kind": "literal"
       },
-      "status": "uncovered",
-      "covered": [],
-      "gaps": [
-        "Identify the destinations connected by the crossing and how the bridge changed routes relative to earlier ferry services.",
-        "Document effects on travel time, road traffic or commuting with a before-and-after comparison."
-      ]
+      "status": "covered",
+      "covered": [
+        {
+          "portion": "The road crossing and ferry routes, service withdrawal and measured changes in ferry and bridge traffic.",
+          "anchors": [
+            "sections/sec-3",
+            "sections/sec-4"
+          ]
+        }
+      ],
+      "gaps": []
     },
     {
       "requestKey": "heritage.structures.01",
@@ -484,12 +497,12 @@
       "questionFr": "Comment ce monument a-t-il été conçu, construit et transformé ?",
       "articleId": "article-37bb9179d0fa202e6518efaa",
       "articleTitle": "Tour Eiffel",
-      "articleRevision": 1,
-      "articleSha256": "f9fa681b669a5e883574b1c3b8702ea36082b717a9a7317ca149eb90311310ee",
+      "articleRevision": 2,
+      "articleSha256": "defffa0b6e6f7556f90e66f24acc72f39e50472b9bae1ed9ba53d0b711680266",
       "match": {
         "kind": "literal"
       },
-      "status": "partial",
+      "status": "covered",
       "covered": [
         {
           "portion": "The original 300-metre project reached completion and inauguration on 31 March 1889 ahead of the Universal Exhibition.",
@@ -503,12 +516,16 @@
           "anchors": [
             "sections/sec-2"
           ]
+        },
+        {
+          "portion": "The design team, resistance to wind, foundations, component preparation and assembly.",
+          "anchors": [
+            "sections/sec-3",
+            "sections/sec-4"
+          ]
         }
       ],
-      "gaps": [
-        "Explain the design team, structural design choices and how the tower was intended to withstand wind.",
-        "Describe the foundation, fabrication and assembly stages before completion."
-      ]
+      "gaps": []
     },
     {
       "requestKey": "history.primary.04",
@@ -516,12 +533,12 @@
       "questionFr": "Quelles sont les origines et la portée du document ?",
       "articleId": "article-8fecfecc01e5fb4f61c413cc",
       "articleTitle": "Code de Hammurabi",
-      "articleRevision": 1,
-      "articleSha256": "ee611732a5dd5243d52dde4040099d947e4f56f7360510a65d41ec634526acb2",
+      "articleRevision": 2,
+      "articleSha256": "b96661e7c04a9caade25b802bed35f2f8d74d999a22f9cee28a59ee45c32ec4c",
       "match": {
         "kind": "literal"
       },
-      "status": "partial",
+      "status": "covered",
       "covered": [
         {
           "portion": "The basalt law stele originated in Mesopotamia under Hammurabi and carries Old Babylonian cuneiform.",
@@ -534,12 +551,516 @@
           "anchors": [
             "sections/sec-1"
           ]
+        },
+        {
+          "portion": "Examples of provisions and social status, intended readers and limits on inferring enforcement.",
+          "anchors": [
+            "sections/sec-3",
+            "sections/sec-4"
+          ]
         }
       ],
-      "gaps": [
-        "Identify the domains addressed by the laws and whom the provisions applied to, with examples.",
-        "Explain the intended audience and distinguish the acts of inscription and display from evidence of actual enforcement."
-      ]
+      "gaps": []
+    },
+    {
+      "requestKey": "math.geometry.01",
+      "subjectFr": "Triangle",
+      "questionFr": "Quelles propriétés définissent cet objet géométrique ?",
+      "articleId": "article-5f75ba1c43b26958d99a08c4",
+      "articleTitle": "Triangle",
+      "articleRevision": 1,
+      "articleSha256": "7df780c676b8822cdaf24eb31a4d562003681990df57e5c8fbc5c1364939e730",
+      "match": {
+        "kind": "literal"
+      },
+      "status": "covered",
+      "covered": [
+        {
+          "portion": "Three non-collinear vertices, sides, angles and area in the Euclidean plane.",
+          "anchors": [
+            "lead",
+            "sections/sec-1",
+            "sections/sec-2",
+            "facts/measure"
+          ]
+        }
+      ],
+      "gaps": []
+    },
+    {
+      "requestKey": "math.geometry.02",
+      "subjectFr": "Cercle",
+      "questionFr": "Quelles propriétés définissent cet objet géométrique ?",
+      "articleId": "article-845574402774fe14f82c4733",
+      "articleTitle": "Cercle",
+      "articleRevision": 1,
+      "articleSha256": "c8f123e0db8e0edde1b0ab317f6a49ab52c110aac39088256d4ce68eb72ba039",
+      "match": {
+        "kind": "literal"
+      },
+      "status": "covered",
+      "covered": [
+        {
+          "portion": "A fixed distance to a centre, the length of the curve and the area of its disk.",
+          "anchors": [
+            "lead",
+            "sections/sec-1",
+            "sections/sec-2",
+            "facts/measure"
+          ]
+        }
+      ],
+      "gaps": []
+    },
+    {
+      "requestKey": "math.geometry.03",
+      "subjectFr": "Carré géométrique",
+      "questionFr": "Quelles propriétés définissent cet objet géométrique ?",
+      "articleId": "article-a88a3833b93b9749c69ee608",
+      "articleTitle": "Carré géométrique",
+      "articleRevision": 1,
+      "articleSha256": "052d43c32011fcbbadf925baf80dff006501a2fba370c6ae379ee79392fa8f38",
+      "match": {
+        "kind": "literal"
+      },
+      "status": "covered",
+      "covered": [
+        {
+          "portion": "Equal sides and right angles, properties of the diagonals and area.",
+          "anchors": [
+            "lead",
+            "sections/sec-1",
+            "sections/sec-2",
+            "facts/measure"
+          ]
+        }
+      ],
+      "gaps": []
+    },
+    {
+      "requestKey": "math.geometry.04",
+      "subjectFr": "Rectangle",
+      "questionFr": "Quelles propriétés définissent cet objet géométrique ?",
+      "articleId": "article-6a90db1ad56111a67a3a5807",
+      "articleTitle": "Rectangle",
+      "articleRevision": 1,
+      "articleSha256": "f977e2111ac42684e0058cef28c205e22c5db85d0dbe20a9c609a575a0b70e97",
+      "match": {
+        "kind": "literal"
+      },
+      "status": "covered",
+      "covered": [
+        {
+          "portion": "Right angles, lengths, area and the circle through the four vertices.",
+          "anchors": [
+            "lead",
+            "sections/sec-1",
+            "sections/sec-2",
+            "facts/measure"
+          ]
+        }
+      ],
+      "gaps": []
+    },
+    {
+      "requestKey": "math.geometry.05",
+      "subjectFr": "Parallélogramme",
+      "questionFr": "Quelles propriétés définissent cet objet géométrique ?",
+      "articleId": "article-18b60b9b184f09cd42c40335",
+      "articleTitle": "Parallélogramme",
+      "articleRevision": 1,
+      "articleSha256": "c19a7deff82617a9d7a99c5076005f067d840293fe5a94270d586a4e99ba1f7d",
+      "match": {
+        "kind": "literal"
+      },
+      "status": "covered",
+      "covered": [
+        {
+          "portion": "Two pairs of parallel opposite sides, special cases and area.",
+          "anchors": [
+            "lead",
+            "sections/sec-1",
+            "sections/sec-2",
+            "facts/measure"
+          ]
+        }
+      ],
+      "gaps": []
+    },
+    {
+      "requestKey": "math.geometry.06",
+      "subjectFr": "Ellipse",
+      "questionFr": "Quelles propriétés définissent cet objet géométrique ?",
+      "articleId": "article-c432c6591a24f5add2fa663d",
+      "articleTitle": "Ellipse",
+      "articleRevision": 1,
+      "articleSha256": "39b3a7d54deeaac238452395faa16ee79675b18fb3c67cf324836eb6ea877b42",
+      "match": {
+        "kind": "literal"
+      },
+      "status": "covered",
+      "covered": [
+        {
+          "portion": "Constant sum of distances to two foci, axes and the special case of a circle.",
+          "anchors": [
+            "lead",
+            "sections/sec-1",
+            "sections/sec-2",
+            "facts/measure"
+          ]
+        }
+      ],
+      "gaps": []
+    },
+    {
+      "requestKey": "math.geometry.07",
+      "subjectFr": "Sphère",
+      "questionFr": "Quelles propriétés définissent cet objet géométrique ?",
+      "articleId": "article-292941d9f6883d00a23e7184",
+      "articleTitle": "Sphère",
+      "articleRevision": 1,
+      "articleSha256": "25d1d061e8308b22bbe4f9f4e7186288cd9c65b40d779401ad166ceb41c40162",
+      "match": {
+        "kind": "literal"
+      },
+      "status": "covered",
+      "covered": [
+        {
+          "portion": "Points at a fixed distance from the centre, surface area and distinction from the solid ball.",
+          "anchors": [
+            "lead",
+            "sections/sec-1",
+            "sections/sec-2",
+            "facts/measure"
+          ]
+        }
+      ],
+      "gaps": []
+    },
+    {
+      "requestKey": "math.geometry.08",
+      "subjectFr": "Cylindre",
+      "questionFr": "Quelles propriétés définissent cet objet géométrique ?",
+      "articleId": "article-3de52726b17a932febc368c2",
+      "articleTitle": "Cylindre",
+      "articleRevision": 1,
+      "articleSha256": "42fef8a43b78ab3becdb7b383dcf01e8396fad2a150909be38479070899a0a69",
+      "match": {
+        "kind": "literal"
+      },
+      "status": "covered",
+      "covered": [
+        {
+          "portion": "Base, height, oblique versus right cylinders, volume and surface area.",
+          "anchors": [
+            "lead",
+            "sections/sec-1",
+            "sections/sec-2",
+            "facts/measure"
+          ]
+        }
+      ],
+      "gaps": []
+    },
+    {
+      "requestKey": "math.geometry.09",
+      "subjectFr": "Cône",
+      "questionFr": "Quelles propriétés définissent cet objet géométrique ?",
+      "articleId": "article-122d34af10005ee3c924f384",
+      "articleTitle": "Cône",
+      "articleRevision": 1,
+      "articleSha256": "3a144fc4618a3ae59c88866452d7dff67d591f3e07d192f67e5cc5e4803b607f",
+      "match": {
+        "kind": "literal"
+      },
+      "status": "covered",
+      "covered": [
+        {
+          "portion": "Apex, base and perpendicular height, with the volume formula.",
+          "anchors": [
+            "lead",
+            "sections/sec-1",
+            "sections/sec-2",
+            "facts/measure"
+          ]
+        }
+      ],
+      "gaps": []
+    },
+    {
+      "requestKey": "math.geometry.10",
+      "subjectFr": "Tétraèdre",
+      "questionFr": "Quelles propriétés définissent cet objet géométrique ?",
+      "articleId": "article-010a100c0c8c9272d1e8419b",
+      "articleTitle": "Tétraèdre",
+      "articleRevision": 1,
+      "articleSha256": "1a7721782deb67edf246d07ced51cce3e61b68e83679b8706a4e9f0c708b0d97",
+      "match": {
+        "kind": "literal"
+      },
+      "status": "covered",
+      "covered": [
+        {
+          "portion": "Four triangular faces, vertices and edges, and the choice of base.",
+          "anchors": [
+            "lead",
+            "sections/sec-1",
+            "sections/sec-2",
+            "facts/measure"
+          ]
+        }
+      ],
+      "gaps": []
+    },
+    {
+      "requestKey": "math.statistics.01",
+      "subjectFr": "Médiane statistique",
+      "questionFr": "Quand cette mesure est-elle pertinente et quand induit-elle en erreur ?",
+      "articleId": "article-b4279060331004cb90663574",
+      "articleTitle": "Médiane statistique",
+      "articleRevision": 1,
+      "articleSha256": "897d321e75b1faa6231a649609bd16318b4872228e7860f3350025330b60b5a6",
+      "match": {
+        "kind": "literal"
+      },
+      "status": "covered",
+      "covered": [
+        {
+          "portion": "A central rank resistant to extremes, and what the central value leaves out.",
+          "anchors": [
+            "lead",
+            "sections/sec-1",
+            "sections/sec-2",
+            "facts/measure"
+          ]
+        }
+      ],
+      "gaps": []
+    },
+    {
+      "requestKey": "math.statistics.02",
+      "subjectFr": "Moyenne arithmétique",
+      "questionFr": "Quand cette mesure est-elle pertinente et quand induit-elle en erreur ?",
+      "articleId": "article-356cfab9896cba0f58a80a55",
+      "articleTitle": "Moyenne arithmétique",
+      "articleRevision": 1,
+      "articleSha256": "883002689af960812a2ec230d454ec6073c3a3044f16dcb38602ddfa6b31a156",
+      "match": {
+        "kind": "literal"
+      },
+      "status": "covered",
+      "covered": [
+        {
+          "portion": "Equal redistribution of a total, and the influence of extreme values on the arithmetic mean.",
+          "anchors": [
+            "lead",
+            "sections/sec-1",
+            "sections/sec-2",
+            "facts/measure"
+          ]
+        }
+      ],
+      "gaps": []
+    },
+    {
+      "requestKey": "math.statistics.03",
+      "subjectFr": "Écart type",
+      "questionFr": "Quand cette mesure est-elle pertinente et quand induit-elle en erreur ?",
+      "articleId": "article-f43e4ef838370e27481956fd",
+      "articleTitle": "Écart type",
+      "articleRevision": 1,
+      "articleSha256": "bd60b01d4a09b2957b8a6b21ae927428a1b4c0cdf7d390a38634bc384d94e1de",
+      "match": {
+        "kind": "literal"
+      },
+      "status": "covered",
+      "covered": [
+        {
+          "portion": "Spread in the original units and sensitivity to large deviations.",
+          "anchors": [
+            "lead",
+            "sections/sec-1",
+            "sections/sec-2",
+            "facts/measure"
+          ]
+        }
+      ],
+      "gaps": []
+    },
+    {
+      "requestKey": "math.statistics.04",
+      "subjectFr": "Variance",
+      "questionFr": "Quand cette mesure est-elle pertinente et quand induit-elle en erreur ?",
+      "articleId": "article-0cf85dffe244a90a5fd609c5",
+      "articleTitle": "Variance",
+      "articleRevision": 1,
+      "articleSha256": "239a0229cf635032a1c625c597fc38794040f8fd7dab0896662310075657c335",
+      "match": {
+        "kind": "literal"
+      },
+      "status": "covered",
+      "covered": [
+        {
+          "portion": "Squared deviations, the choice of denominator and the limits of interpreting squared units.",
+          "anchors": [
+            "lead",
+            "sections/sec-1",
+            "sections/sec-2",
+            "facts/measure"
+          ]
+        }
+      ],
+      "gaps": []
+    },
+    {
+      "requestKey": "math.statistics.05",
+      "subjectFr": "Quartile",
+      "questionFr": "Quand cette mesure est-elle pertinente et quand induit-elle en erreur ?",
+      "articleId": "article-6d410fb93fe53cdfef42057a",
+      "articleTitle": "Quartile",
+      "articleRevision": 1,
+      "articleSha256": "42927ab9a00d712b780ff3508b50439f4872ea91faaf4d2099cde26055f2d92c",
+      "match": {
+        "kind": "literal"
+      },
+      "status": "covered",
+      "covered": [
+        {
+          "portion": "Position in an ordered sample and differences between conventions for determining the cutoffs.",
+          "anchors": [
+            "lead",
+            "sections/sec-1",
+            "sections/sec-2",
+            "facts/measure"
+          ]
+        }
+      ],
+      "gaps": []
+    },
+    {
+      "requestKey": "math.statistics.06",
+      "subjectFr": "Mode statistique",
+      "questionFr": "Quand cette mesure est-elle pertinente et quand induit-elle en erreur ?",
+      "articleId": "article-26287f0af78a6c7a4d24049d",
+      "articleTitle": "Mode statistique",
+      "articleRevision": 1,
+      "articleSha256": "1bd2e5e8bd684e3ad5b479579c69ed6eddb8388a36f79ff544eb450dc7f3d414",
+      "match": {
+        "kind": "literal"
+      },
+      "status": "covered",
+      "covered": [
+        {
+          "portion": "Most frequent values and how grouping affects interpretation.",
+          "anchors": [
+            "lead",
+            "sections/sec-1",
+            "sections/sec-2",
+            "facts/measure"
+          ]
+        }
+      ],
+      "gaps": []
+    },
+    {
+      "requestKey": "math.statistics.07",
+      "subjectFr": "Intervalle de confiance",
+      "questionFr": "Quand cette mesure est-elle pertinente et quand induit-elle en erreur ?",
+      "articleId": "article-a5298034c6ead926b6e934a8",
+      "articleTitle": "Intervalle de confiance",
+      "articleRevision": 1,
+      "articleSha256": "257c5e6a70a44c97ee7815a5bb00759146b66930d849a83909ae58f826a52ef6",
+      "match": {
+        "kind": "literal"
+      },
+      "status": "covered",
+      "covered": [
+        {
+          "portion": "Repeated sampling interpretation of the interval procedure and limits of a single interval.",
+          "anchors": [
+            "lead",
+            "sections/sec-1",
+            "sections/sec-2",
+            "facts/measure"
+          ]
+        }
+      ],
+      "gaps": []
+    },
+    {
+      "requestKey": "math.statistics.08",
+      "subjectFr": "Coefficient de corrélation",
+      "questionFr": "Quand cette mesure est-elle pertinente et quand induit-elle en erreur ?",
+      "articleId": "article-695c4cee526074bc97eb1711",
+      "articleTitle": "Coefficient de corrélation",
+      "articleRevision": 1,
+      "articleSha256": "bcd5c4db70b775f54d3153a923edf0c4d452ffdd13d751cbf8be6429720ac895",
+      "match": {
+        "kind": "literal"
+      },
+      "status": "covered",
+      "covered": [
+        {
+          "portion": "Direction and strength of linear association, with limitations visible in a scatter plot.",
+          "anchors": [
+            "lead",
+            "sections/sec-1",
+            "sections/sec-2",
+            "facts/measure"
+          ]
+        }
+      ],
+      "gaps": []
+    },
+    {
+      "requestKey": "math.statistics.09",
+      "subjectFr": "Écart interquartile",
+      "questionFr": "Quand cette mesure est-elle pertinente et quand induit-elle en erreur ?",
+      "articleId": "article-b6a9acbfc0d39832060ad50e",
+      "articleTitle": "Écart interquartile",
+      "articleRevision": 1,
+      "articleSha256": "db1095e3331caf76979a190c38b38990df51ae6ae37759028ad38ca6f8caddff",
+      "match": {
+        "kind": "literal"
+      },
+      "status": "covered",
+      "covered": [
+        {
+          "portion": "Spread of the middle half and the limited information it gives about extremes.",
+          "anchors": [
+            "lead",
+            "sections/sec-1",
+            "sections/sec-2",
+            "facts/measure"
+          ]
+        }
+      ],
+      "gaps": []
+    },
+    {
+      "requestKey": "math.statistics.10",
+      "subjectFr": "Moyenne pondérée",
+      "questionFr": "Quand cette mesure est-elle pertinente et quand induit-elle en erreur ?",
+      "articleId": "article-a15967a9b9ec39072b916f1c",
+      "articleTitle": "Moyenne pondérée",
+      "articleRevision": 1,
+      "articleSha256": "5167e2aa889c681ddb388eff672cb6bbe053bc3bf107f5f03fd92fae7fd1fadc",
+      "match": {
+        "kind": "literal"
+      },
+      "status": "covered",
+      "covered": [
+        {
+          "portion": "Combining groups with appropriate weights and how the choice of weights affects the result.",
+          "anchors": [
+            "lead",
+            "sections/sec-1",
+            "sections/sec-2",
+            "facts/measure"
+          ]
+        }
+      ],
+      "gaps": []
     },
     {
       "requestKey": "places.rivers.06",
@@ -547,12 +1068,12 @@
       "questionFr": "Quels territoires relie ce cours d’eau et quels usages en dépendent ?",
       "articleId": "article-fe4f14083d878cda66d26950",
       "articleTitle": "Mississippi (fleuve)",
-      "articleRevision": 1,
-      "articleSha256": "8b60dc753566e3c65c17325b80901b9d6432991e853c413a03bdd4ca77024278",
+      "articleRevision": 2,
+      "articleSha256": "5d3d439e486a2df6ea7858df629aea475c704982d274102074848498068ae0e0",
       "match": {
         "kind": "literal"
       },
-      "status": "partial",
+      "status": "covered",
       "covered": [
         {
           "portion": "The main stem connects Lake Itasca to the Gulf of Mexico through the central United States, with the Missouri as a tributary.",
@@ -566,12 +1087,16 @@
           "anchors": [
             "sections/sec-2"
           ]
+        },
+        {
+          "portion": "The ten riparian states, the upstream grain connection and Minneapolis water supply at Fridley.",
+          "anchors": [
+            "sections/sec-3",
+            "sections/sec-4"
+          ]
         }
       ],
-      "gaps": [
-        "Identify the main-stem states or regions and upstream port connections beyond the endpoints and lower shipping corridor named in the article.",
-        "Describe documented non-navigation uses of the river, such as municipal water supply or irrigation, and where they depend on it."
-      ]
+      "gaps": []
     },
     {
       "requestKey": "space.observation.01",
@@ -779,12 +1304,12 @@
       "questionFr": "Comment connaît-on la structure de cet astre ?",
       "articleId": "article-b0844c5ec26683bf39109760",
       "articleTitle": "Soleil",
-      "articleRevision": 1,
-      "articleSha256": "e363afbc141961395a337496fbb1a616f8a54a747f213932be6456fbbca424f5",
+      "articleRevision": 2,
+      "articleSha256": "ed1c4e1f9f23e2f39011292362a22f94e600acb3fcb9abd368600e1404f6325d",
       "match": {
         "kind": "literal"
       },
-      "status": "partial",
+      "status": "covered",
       "covered": [
         {
           "portion": "The article identifies fusion in a hot core and describes latitude-dependent rotation of the solar plasma.",
@@ -792,12 +1317,16 @@
             "lead",
             "sections/sec-2"
           ]
+        },
+        {
+          "portion": "Energy transport and the acoustic and neutrino observations that constrain the interior.",
+          "anchors": [
+            "sections/sec-3",
+            "sections/sec-4"
+          ]
         }
       ],
-      "gaps": [
-        "Distinguish the core, radiative zone and convection zone and explain how their properties are inferred.",
-        "Connect helioseismic measurements and solar neutrino observations to specific conclusions about the interior."
-      ]
+      "gaps": []
     },
     {
       "requestKey": "space.solar.04",
@@ -805,24 +1334,28 @@
       "questionFr": "Comment connaît-on la structure de cet astre ?",
       "articleId": "article-73f6587bf3db0c986127be53",
       "articleTitle": "Terre",
-      "articleRevision": 1,
-      "articleSha256": "cde4277038a893988fba0d6a2556744443eb1f235f290c478caf6f19128e9300",
+      "articleRevision": 2,
+      "articleSha256": "20f08acf6794d7e5afbd65c071cda48021d3532ef5dfecbe0da1881aebe11890",
       "match": {
         "kind": "literal"
       },
-      "status": "partial",
+      "status": "covered",
       "covered": [
         {
           "portion": "Equatorial and polar radius measurements establish the globe’s polar flattening.",
           "anchors": [
             "sections/sec-1"
           ]
+        },
+        {
+          "portion": "Meridian measurements, ellipsoid fitting and seismic evidence for the boundaries and the state of the core.",
+          "anchors": [
+            "sections/sec-3",
+            "sections/sec-4"
+          ]
         }
       ],
-      "gaps": [
-        "Describe how the radii and flattening were measured.",
-        "Explain how seismic waves identify boundaries and constrain the crust, mantle and inner and outer core."
-      ]
+      "gaps": []
     },
     {
       "requestKey": "space.solar.08",
@@ -830,12 +1363,12 @@
       "questionFr": "Comment connaît-on la structure de cet astre ?",
       "articleId": "article-9acce36ffb6ccf14357a763e",
       "articleTitle": "Uranus",
-      "articleRevision": 1,
-      "articleSha256": "86d0a603ca2dc42c3791e4c78e1a587baba8982e2b0d20e071f90eadec44b1ca",
+      "articleRevision": 2,
+      "articleSha256": "21906cc607001302ea782b7862ac92d3fd9fa3d4fa1b985b05926019933b71d5",
       "match": {
         "kind": "literal"
       },
-      "status": "partial",
+      "status": "covered",
       "covered": [
         {
           "portion": "The article identifies an ice giant and specifies the equatorial radius at the one-bar pressure level.",
@@ -843,12 +1376,16 @@
             "lead",
             "sections/sec-1"
           ]
+        },
+        {
+          "portion": "Atmospheric absorption, gravity constraints on density and the uncertainty in model compositions.",
+          "anchors": [
+            "sections/sec-3",
+            "sections/sec-4"
+          ]
         }
       ],
-      "gaps": [
-        "Explain what atmospheric observations and gravity measurements constrain about the interior.",
-        "Describe the resulting models of layer composition and the uncertainty in how material is distributed."
-      ]
+      "gaps": []
     },
     {
       "requestKey": "space.solar.10",
@@ -856,12 +1393,12 @@
       "questionFr": "Comment connaît-on la structure de cet astre ?",
       "articleId": "article-914d763e7e371008c1d8bc66",
       "articleTitle": "Lune",
-      "articleRevision": 1,
-      "articleSha256": "5a4b92a4c801843c3c1d93121be820a7514241366f026f8e149d5d6ee35ba531",
+      "articleRevision": 2,
+      "articleSha256": "70b0c56eb136b502e03ca6bb874bbff550f4bc15337cbab0e2c5027665950940",
       "match": {
         "kind": "literal"
       },
-      "status": "partial",
+      "status": "covered",
       "covered": [
         {
           "portion": "The article describes a rocky, impact-marked surface and reports mean and equatorial radii.",
@@ -869,12 +1406,16 @@
             "lead",
             "sections/sec-1"
           ]
+        },
+        {
+          "portion": "Surface chemistry, laser ranging and constraints on the interior from gravity and seismic measurements.",
+          "anchors": [
+            "sections/sec-3",
+            "sections/sec-4"
+          ]
         }
       ],
-      "gaps": [
-        "Explain how observations or samples establish surface composition and how the dimensions were determined.",
-        "Explain how seismology and gravity observations constrain the crust, mantle and core."
-      ]
+      "gaps": []
     }
   ]
 }

@@ -28,5 +28,20 @@
     },
     "title": "Site officiel de la tour Eiffel, La tour Eiffel : 133 ans et 330 mètres de hauteur · Relevé documentaire du 21 décembre 2026",
     "url": ""
+  },
+  {
+    "edition": "Relevé documentaire du 22 décembre 2026",
+    "id": "source-f1348dd6d36fe35e66612048",
+    "locator": "https://www.toureiffel.paris/fr/le-monument/histoire — L’invention de la tour Eiffel, résistance au vent et construction",
+    "policy": {
+      "attribution": "Société d’exploitation de la tour Eiffel · Histoire de la tour · Relevé documentaire du 22 décembre 2026",
+      "export": false,
+      "quote": false,
+      "read": true,
+      "reference": true,
+      "revoked": false
+    },
+    "title": "Société d’exploitation de la tour Eiffel · Histoire de la tour · Relevé documentaire du 22 décembre 2026",
+    "url": ""
   }
 ]

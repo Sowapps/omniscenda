@@ -66,7 +66,7 @@ run(*sys.argv[2:])
         self.assertEqual(result.returncode, -signal.SIGKILL, result.stderr)
         return result.stdout.strip()
 
-    def test_interruption_resume_repeat_and_restore_all_104(self):
+    def test_interruption_resume_repeat_and_restore_all_124(self):
         self.interrupt(SCRIPT, "resume", self.root)
         partial = self.snapshot()
         self.assertEqual(len(partial), 5)
@@ -83,15 +83,15 @@ run(*sys.argv[2:])
         self.assertEqual({path: complete[path] for path in partial}, partial)
         receipt = json.loads(self.command("verify").stdout)
         self.assertEqual(receipt["counts"], {
-            "articles": 104, "revisions": 106, "historyEvents": 106,
-            "currentCitations": 190, "currentRelations": 14,
+            "articles": 124, "revisions": 136, "historyEvents": 136,
+            "currentCitations": 250, "currentRelations": 14,
             "historicalRevisionsWithMissingCurrentCitationIds": 2,
             "relationsWithoutBundledTarget": 0, "mediaReferences": 0,
         })
-        self.assertEqual(receipt["exactSourceFiles"], 105)
+        self.assertEqual(receipt["exactSourceFiles"], 125)
         manifest = self.root / trial.MANIFEST
         self.assertEqual(receipt["manifestSha256"], trial.digest(manifest.read_bytes()))
-        self.assertEqual(len(complete), 738)
+        self.assertEqual(len(complete), 918)
         self.command("resume")
         self.assertEqual(self.snapshot(), complete)
 

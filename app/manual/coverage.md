@@ -16,7 +16,7 @@ The top-level object contains `schemaVersion` (integer `1`) and `entries` (a non
 | `covered` | Array of objects with a distinct `portion` description and an `anchors` array pointing to cited passages in the bound revision. Use `lead`, `sections/<id>` or `facts/<id>`. These are data locators within the article, independent of wiki URLs. |
 | `gaps` | Array of distinct descriptions of missing parts of the original question. |
 
-A partial assessment can preserve a relevant observed feature while leaving the method that establishes it open. For instance, the Earth article documents polar flattening through its radii, while how the radii were obtained and how the interior is inferred remain open. The Golden Gate article supplies chronology and dimensions. Its effects on travel remain uncovered.
+Read the coverage entries for Earth and the Golden Gate Bridge alongside their second revisions. The measurements of Earth now include how meridian arcs and seismic waves inform the model. The bridge article compares the earlier ferry route and subsequent traffic. The inventory binds these answers to the added sections. All 54 assessments are covered. Other research questions remain unassessed.
 
 ## Reproduce the inventory check
 
@@ -30,4 +30,4 @@ python3 -IB tools/dev/tests/coverage.py
 
 The first command lists literal title candidates by request key. The second checks every recorded assessment and prints counts and any literal candidates outside the inventory. Exit status zero means the inventory is internally consistent with the bundled data. A stale or invalid entry exits nonzero and identifies the first error. Editorial decisions, actual reader visibility, rights and whether the passages answer the question still require separate review. The inventory is an offline reference and carries no authority to alter requests, rank acquisition work or approve an article.
 
-To add entries, use existing TSV keys and the approved bundled files from the intended delivery. Compute each file's digest with `sha256sum app/catalogue/knowledges/ARTICLE.json`. Read the passages and their cited source locators, record the covered portions and precise gaps, and rerun the checks. The same schema accommodates the next 24 subjects with one entry per request key. When an input changes, revisit the question, subject association, evidence and gaps before updating the recorded revision or digest.
+To add entries, use existing TSV keys and the approved bundled files from the intended delivery. Compute each file's digest with `sha256sum app/catalogue/knowledges/ARTICLE.json`. Read the passages and their cited source locators, record the covered portions and precise gaps, and rerun the checks. When an input changes, revisit the question, subject association, evidence and gaps before updating the recorded revision or digest.

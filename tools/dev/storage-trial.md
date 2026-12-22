@@ -92,13 +92,13 @@ remain outside this run.
 ## Evidence
 
 The pinned input inventory SHA-256 is
-`3a20d244aba5abf2a5e5c5896112e42ef632efab48d54a214e5dc2abceb7ea26`.
+`e9b1bb186d64ccb6281e0e207f4524cc8a3eccb5322b49d0f2a250e677c93b72`.
 The trial manifest SHA-256 is
-`cb0664a12a7c204900c0ef99f8c6bc11fe6e3ae8267daa6f3fe8d9012f5e4b82`.
+`164dd804a768309fe1755bbdf9ab0d39755eb02bd565df64ca33c285e612d9f7`.
 
-The test suite checked 104 articles, 106 revisions and 106 history events,
-190 current citations and 14 current relations. Every recorded relation
-target was in the bundle. The restore recreated 105 files, including the
+The test suite checked 124 articles, 136 revisions and 136 history events,
+250 current citations and 14 current relations. Every recorded relation
+target was in the bundle. The restore recreated 125 files, including the
 inventory. The suite killed a writer after five completed files, ran two
 concurrent resumes, checked inode and modification-time stability on replay,
 and checked failure on conflicting bytes with a recomputed manifest, missing
@@ -106,6 +106,6 @@ or unexpected files, symlinks, altered inventory and unsafe destinations.
 The offline test starts from a temporary catalogue copy, moves its entire
 application tree aside, then verifies and restores the bundle. It kills the
 restore after five files, rejects conflicting output and symlink destinations,
-then resumes twice concurrently at the printed path. It checks all 105 output
+then resumes twice concurrently at the printed path. It checks all 125 output
 files and replay stability, and rejects changed bundle bytes and a forged
 manifest. The source bytes are compared before and after each test.

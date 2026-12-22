@@ -1,0 +1,51 @@
+{
+  "allowed": true,
+  "facts": [
+    {
+      "id": "measure",
+      "label": "Somme des angles intérieurs dans le plan euclidien",
+      "reason": "",
+      "refs": [
+        "source-80b8e6db0e31cf5119d5ff9c"
+      ],
+      "status": "documented",
+      "value": "180°"
+    }
+  ],
+  "id": "article-5f75ba1c43b26958d99a08c4",
+  "kind": "subject",
+  "lang": "fr",
+  "leadRefs": [
+    "source-80b8e6db0e31cf5119d5ff9c",
+    "source-d8f64fbb9e88361da58e182e"
+  ],
+  "policy": {
+    "attribution": "Triangle",
+    "export": false,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "revision": 1,
+  "sections": [
+    {
+      "id": "sec-1",
+      "refs": [
+        "source-80b8e6db0e31cf5119d5ff9c",
+        "source-d8f64fbb9e88361da58e182e"
+      ]
+    },
+    {
+      "id": "sec-2",
+      "refs": [
+        "source-80b8e6db0e31cf5119d5ff9c",
+        "source-d8f64fbb9e88361da58e182e"
+      ]
+    }
+  ],
+  "slug": "article-5f75ba1c43b26958d99a08c4",
+  "type": "Figure géométrique",
+  "variants": {}
+}

@@ -28,5 +28,20 @@
     },
     "title": "RFC Editor (IETF) — The JavaScript Object Notation (JSON) Data Interchange Format · Relevé documentaire du 21 décembre 2026",
     "url": ""
+  },
+  {
+    "edition": "Relevé documentaire du 22 décembre 2026",
+    "id": "source-35d6e8643c7da238b41a6aa6",
+    "locator": "https://www.rfc-editor.org/rfc/rfc8259.html — Sections 3 à 7 et 9, syntaxe et limites",
+    "policy": {
+      "attribution": "RFC Editor · RFC 8259 · Relevé documentaire du 22 décembre 2026",
+      "export": false,
+      "quote": false,
+      "read": true,
+      "reference": true,
+      "revoked": false
+    },
+    "title": "RFC Editor · RFC 8259 · Relevé documentaire du 22 décembre 2026",
+    "url": ""
   }
 ]

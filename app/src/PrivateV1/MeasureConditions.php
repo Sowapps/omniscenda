@@ -32,7 +32,10 @@ final class MeasureConditions
         // Eiffel Tower
         'article-37bb9179d0fa202e6518efaa' => [
             '330 m',
-            'article-37bb9179d0fa202e6518efaa:1:source-74a1b502c8873e4898607bf0',
+            [
+                'article-37bb9179d0fa202e6518efaa:1:source-74a1b502c8873e4898607bf0',
+                'article-37bb9179d0fa202e6518efaa:2:source-74a1b502c8873e4898607bf0',
+            ],
             'En 2000, l’ajout d’une antenne UHF et de son support pour la télévision numérique terrestre a porté la hauteur à 324 m. La pose d’une antenne de radio numérique DAB+ en mars 2022 a relevé le point culminant à 330 m.',
             ['heightConvention'=>'including_antenna', 'documentedFrom'=>'2022-03'],
         ],
@@ -120,8 +123,8 @@ final class MeasureConditions
         if ($review === null) {
             return null;
         }
-        [$value, $citation, $text] = $review;
-        if ($item['value'] !== $value || !isset($cited[$citation])) {
+        [$value, $citations, $text] = $review;
+        if ($item['value'] !== $value || array_intersect_key($cited, array_flip((array) $citations)) === []) {
             return null;
         }
 

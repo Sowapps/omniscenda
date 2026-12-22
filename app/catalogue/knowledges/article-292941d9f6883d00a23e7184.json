@@ -1,0 +1,83 @@
+{
+  "article": {
+    "allowed": true,
+    "facts": [
+      {
+        "id": "measure",
+        "label": "Rapport du diamètre au rayon",
+        "reason": "",
+        "refs": [
+          "source-65b68ebf77b07b687bb0b8b0"
+        ],
+        "status": "documented",
+        "value": "2"
+      }
+    ],
+    "id": "article-292941d9f6883d00a23e7184",
+    "kind": "subject",
+    "lang": "fr",
+    "lead": "Dans l’espace euclidien à trois dimensions, une sphère est la surface formée des points situés à une même distance positive R d’un centre fixe. Cette distance est le rayon.",
+    "leadRefs": [
+      "source-65b68ebf77b07b687bb0b8b0"
+    ],
+    "policy": {
+      "attribution": "Sphère",
+      "export": false,
+      "quote": false,
+      "read": true,
+      "reference": true,
+      "revoked": false
+    },
+    "published": true,
+    "relations": [],
+    "revision": 1,
+    "sections": [
+      {
+        "heading": "Diamètre et boule",
+        "id": "sec-1",
+        "refs": [
+          "source-65b68ebf77b07b687bb0b8b0"
+        ],
+        "text": "Un diamètre mesure 2R et ses deux extrémités, situées sur la sphère, sont dites antipodales. La sphère forme la limite de la boule. Le volume intérieur à cette surface est celui de la boule."
+      },
+      {
+        "heading": "Aire et volume",
+        "id": "sec-2",
+        "refs": [
+          "source-65b68ebf77b07b687bb0b8b0"
+        ],
+        "text": "L’aire de la sphère vaut 4πR² et le volume de la boule vaut 4πR³/3, où π désigne la constante pi. Quand le rayon double, l’aire est multipliée par quatre et le volume par huit."
+      }
+    ],
+    "slug": "article-292941d9f6883d00a23e7184",
+    "sources": [
+      {
+        "edition": "Relevé documentaire du 22 décembre 2026",
+        "id": "source-65b68ebf77b07b687bb0b8b0",
+        "locator": "https://mathworld.wolfram.com/Sphere.html — Définition et équations (1) et (2)",
+        "policy": {
+          "attribution": "Wolfram MathWorld · Sphere · Relevé documentaire du 22 décembre 2026",
+          "export": false,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "Wolfram MathWorld · Sphere · Relevé documentaire du 22 décembre 2026",
+        "url": ""
+      }
+    ],
+    "title": "Sphère",
+    "type": "Objet géométrique",
+    "variants": {}
+  },
+  "history": [
+    {
+      "at": "2026-12-22T07:13:44+00:00",
+      "id": "article-292941d9f6883d00a23e7184",
+      "op": "correct",
+      "revision": 1
+    }
+  ],
+  "versions": []
+}
