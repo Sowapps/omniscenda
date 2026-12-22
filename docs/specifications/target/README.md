@@ -12,11 +12,11 @@ This directory contains outstanding design work. Its examples are candidate cont
 
 Maintain the [reconciliation](../reconciliation.md) and original decision scope under the [contract recovery decision](../../decisions/README.md). Obtain new evidence for every unqualified scenario before closing it. Verify the active contracts against each release independently of the preserved source.
 
-On a disposable copy compare all approved records, revisions, metadata, evidence custody, links, media and withdrawal conditions across a reversible storage trial. Verify exact reconstruction, idempotence, interruption, corruption and missing dependencies. Preserve the deployed reader and its installation contract. Permanent format, deployment and acceptance require separate decisions.
+Before each new catalogue format or release compare all revisions, dependencies and authorization boundaries with the [existing recovery checks](../current/publication.md). Qualify activation and rollback independently of offline recovery.
 
 ## Complete the recovery corrections
 
-Under the [22 December recovery follow-up](../../decisions/README.md), resolve the documented delegated reader, restricted OpenAPI and session gaps, handle the old composed package type explicitly, and allow scoped autonomous legacy editorial work while protecting human rulings. Apply the [qualification cases](qualification.md) and [authority requirements](decisions.md). Reproduce optional media failures and independent discography edits in [composition](composition.md). Complete missing evidence in controlled custody. Rehearse a root knowledge tree, exact delivery, address continuity and restricted recovery including media on a copy under the [publication criteria](publication.md). Verify active and withdrawn identities and fail closed on missing dependencies. Preserve the running catalogue.
+Preserve the [recovery follow-up](../../decisions/README.md) through the current [delegation](../current/access.md), [interface](../current/application.md), [composition](../current/composition.md), [reader](../current/reader.md) and [publication](../current/publication.md) checks. Requalify permissions, withdrawn dependencies and route ownership on each affected deployment.
 
 The [main delivery request](../../decisions/README.md) requires the full repository source tree on main and preservation of the previously working application. Compare the installed projection byte for byte, exercise both old and new clients, restore held and withdrawn content under current restrictions, and compare the final main tree with the tested tree after promotion.
 

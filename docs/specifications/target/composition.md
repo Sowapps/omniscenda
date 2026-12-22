@@ -2,7 +2,7 @@
 
 [Current composition](../current/composition.md) includes reviewed page revisions, source custody, templates and bound media. Keep the original portability and evolution criteria open wherever current behaviour has no evidence. Track separate rendition and fragment permission, translation, conflicting revisions and downgrade. Test a valid fragment, a denied parent, an unknown required extension and an older consumer receiving a withdrawal. No fallback may expand the authorized region.
 
-The inventory trial can preserve the submitted public catalogue. It cannot certify transfer of the independent page graph, private media files or usage rights. Require a separate reconstruction of component ancestry, citations, accessible alternatives, derivative provenance, failed dependencies and authorized media bytes at the destination before selecting a permanent representation.
+During a live successor transfer verify full graph resolution, active withdrawal rules and media rights after the [offline media recovery](../current/operations.md). Keep private object inventories out of the installation package.
 
 ## Regression checks
 

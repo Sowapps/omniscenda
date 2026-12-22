@@ -14,6 +14,8 @@ The [route recovery tool](../../../tools/dev/catalogue-routes.md) binds the exac
 
 The repository [knowledge catalogue](../../../knowledges/README.md) is the source for 104 subjects with 106 public revisions and the bilingual project article. Each subject carries Markdown, structured metadata, links, citations and history. [Build the application projection](../../../tools/dev/knowledge.md) and verify byte parity before installation. The installed reader continues to use the self-contained files under app/catalogue. A mismatch fails worktree and staged checks. Neither private supporting notes nor instance reservations belong in the public directory.
 
+Use [separate media recovery](operations.md) for historical and restricted composition objects. A restored file cannot override a current restriction. A closed application archive and its preview alone cannot supply absent object bytes.
+
 ## Historical source · e914c31
 
 Preserved for comparison. Follow the active contracts above.

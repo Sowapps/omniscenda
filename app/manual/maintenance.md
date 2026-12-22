@@ -50,6 +50,48 @@ Use an absent target outside the source instance. Record the current recovery au
 
 The target contains owner-only inert snapshots and `RECONCILIATION.json`. Keep it offline. Continue a restore preview with the reconciliation command below. A rollback preview needs the matching older application and its recovery procedure.
 
+### Preserve composition media on an offline copy
+
+O24 preserves composition records and custody metadata. The companion below
+preserves the separate V1 composition files under `media/<sha256>`. Make the
+O24 archive and O26 preview from a quiescent private copy, then use that same
+copy as the media source. Keep the O24 SHA-256 from its receipt, the O26
+preview, and the companion SHA-256 from the create result under independent
+private custody. Preserve the exact bytes of `RECONCILIATION.json`.
+
+Run from `app/`. Use canonical absolute paths with owner-only parent
+directories. Choose a new companion filename and a new restoration directory.
+
+```sh
+python3 -B bin/media-backup.py create \
+  --source /private/source-copy \
+  --backup /private/recovery/before-change.zip --backup-sha256 "$BACKUP_SHA256" \
+  --preview /private/recovery/preview --target /private/recovery/media.zip
+
+python3 -B bin/media-backup.py restore \
+  --backup /private/recovery/before-change.zip --backup-sha256 "$BACKUP_SHA256" \
+  --preview /private/recovery/preview \
+  --media-backup /private/recovery/media.zip --media-sha256 "$MEDIA_SHA256" \
+  --target /private/recovery/media-snapshot
+```
+
+Both commands verify the O24 archive and match the O26 receipt and snapshot
+members to it. Creation reads the digest-named media files required by the
+verified custody records, including historical and restricted revisions.
+It checks rendition and composition pins and stores one copy of each verified
+object with a private inventory of byte counts and source revisions. Missing
+objects, invalid references, inconsistent counts, modified bytes and unsafe
+files cause refusal. Unregistered files are outside this inventory.
+
+Restore needs only the two archives, their independently recorded digests and
+the original preview. It checks every object again and creates an owner-only
+directory containing `objects/` and `media-inventory.json`. The output is an
+inert custody snapshot. Keep it offline pending separate review of rights,
+withdrawals and recovery authority. The ordinary reconciliation command below
+has no media import step. The companion covers the private Python V1
+composition custody store. Legacy PHP media and external evidence have their
+own custody procedures.
+
 ## Reconcile a fresh instance
 
 Use the standalone console after O25 and O26. Obtain a verified O24 checkpoint whose state reflects the latest decisions at the recovery cutoff. It can be a separately held archive when the source instance is unavailable. Use the same archive for both inputs only when the recovery authority has reviewed it as current. A verified old archive alone gives no evidence about later withdrawals or revocations.

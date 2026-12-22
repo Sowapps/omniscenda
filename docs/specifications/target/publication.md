@@ -6,7 +6,7 @@ Verify primary subjects and independently addressable children, multilingual and
 
 The static inventory supplies a baseline. Local holds, source uses, restoration and authority remain independent. Check the behaviour after losing the previous service and after restoring with newer restrictions before treating a candidate as portable.
 
-The [paired reservation rehearsal](../current/publication.md) checks homonyms, aliases, withdrawals and collisions. Verify live activation independently. Rebuild a composition and its actual media bytes on a clean destination. Compare both language routes, history, denials, package media types, cached results and later notices before accepting equivalence.
+Rehearse the [paired reservations and media recovery](../current/publication.md) with later notices and real media on each successor host. Compare live redirects, denials, package media types, cached results and restore permissions before activating an instance.
 
 ## Complete data adaptation
 
