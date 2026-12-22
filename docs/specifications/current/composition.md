@@ -6,7 +6,7 @@ C01 reads a composition and C02 submits a revision. C03 and C04 handle media edi
 
 Exercise the composition, assets, pages and occurrences suites. Include a missing dependency, a cycle, an unavailable required part and denial after withdrawal. The repository delivery CLI currently excludes composed records requiring reconciliation. See [remaining work](../target/composition.md).
 
-If an optional figure fails during conversion or probing, omit that placement while retaining authorized siblings and text. Required or unspecified figures retain strict failure behavior. Validation, source rights, custody and resource limits still apply. The separate discography case remains under review.
+If an optional figure fails during conversion or probing, omit that placement while retaining authorized siblings and text. Required or unspecified figures retain strict failure behavior. Validation, source rights, custody and resource limits still apply. The pilot verifies each discography row from current authorized sources and matching date facts. Independent prose changes preserve supported rows. An album link still depends on the reviewed album revision, citation and relationship.
 
 ## Historical source · e914c31
 

@@ -6,7 +6,7 @@ The inventory trial can preserve the submitted public catalogue. It cannot certi
 
 ## Regression checks
 
-Exercise future media formats against the [optional failure contract](../current/composition.md). In the pilot discography compare an independent prose change with loss of a source dependency. Preserve supported rows and revalidate each album association against exact inputs before display.
+Exercise future media formats against the [optional failure contract](../current/composition.md). Verify new release associations independently of prose changes and retain the album revision and evidence checks in the current discography.
 
 ## Historical source · e914c31
 

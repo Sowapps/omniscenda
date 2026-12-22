@@ -149,10 +149,11 @@ final class Http
         $forbidden = ['description'=>'Transport, Host or Origin check failed.','content'=>$error];
         $unavailable = ['description'=>'Local installation or service unavailable.','content'=>$error];
         $addRead = static function (
-            string $summary, array $response, array $parameters, array $errors, string $description = ''
+            string $summary, array $response, array $parameters, array $errors, string $description = '',
+            array $security = [],
         ) use ($forbidden, $unavailable, $error): array {
             $get = [
-                'summary'=>$summary, 'security'=>[], 'responses'=>[
+                'summary'=>$summary, 'security'=>$security, 'responses'=>[
                     '200'=>['description'=>'Current authorized projection','content'=>$response],
                     '403'=>$forbidden, '503'=>$unavailable,
                 ],
@@ -184,6 +185,7 @@ final class Http
         ];
 
         $reader = getenv('OS_READER_MODE');
+        $restricted = $reader === 'restricted';
         $pages = getenv('OS_PAGE_MODE') !== 'legacy';
         $mediaType = 'application/vnd.os.pages+json';
         $article = $fields(array_fill_keys(['id','slug','title','type','lang','lead','attribution'], $string) + [
@@ -249,7 +251,7 @@ final class Http
                 ]]],
             ];
         }
-        foreach (($reader === false || $reader === 'public') ? $reads : [] as $suffix=>[$title,$query,$output]) {
+        foreach (($reader === false || $reader === 'public' || $restricted) ? $reads : [] as $suffix=>[$title,$query,$output]) {
             $params = [];
             if (preg_match('/\{(id|key)\}/', $suffix, $pathParameter)) {
                 $params[] = ['name'=>$pathParameter[1],'in'=>'path','required'=>true,
@@ -262,12 +264,12 @@ final class Http
             if ($suffix === '/package') {
                 $errors['406'] = 'Requested OS package media type is unavailable.';
                 $description = $pages
-                    ? 'Send exactly `Accept: application/vnd.os.pages+json` for a composed edition. '
-                        . 'The media type is case insensitive. Other Accept values containing application/vnd.os. '
+                    ? 'Send exactly `Accept: application/vnd.os.pages+json` for a composed edition, or use the previous application/vnd.uk.pages+json type. '
+                        . 'The media type is case insensitive. Other Accept values containing application/vnd.os. or application/vnd.uk. '
                         . 'return 406. The legacy JSON projection accepts only lang.'
-                    : 'Returns the legacy JSON projection. Accept values containing application/vnd.os. return 406.';
+                    : 'Returns the legacy JSON projection. Accept values containing application/vnd.os. or application/vnd.uk. return 406.';
                 if ($pages) {
-                    $response[$mediaType] = ['schema'=>$package];
+                    $response[$mediaType] = $response['application/vnd.uk.pages+json'] = ['schema'=>$package];
                     $query .= ' edition schema';
                 }
             }
@@ -305,7 +307,13 @@ final class Http
                 }
                 $params[] = $parameter;
             }
-            $paths['/api/reader' . $suffix] = $addRead($title, $response, $params, $errors, $description);
+            if ($restricted) {
+                $errors[403] = 'Missing or insufficient personal session for full reader access, '
+                    . 'or a failed transport, Host or Origin check.';
+            }
+            $paths['/api/reader' . $suffix] = $addRead(
+                $title, $response, $params, $errors, $description, $restricted ? [['personalSession'=>[]]] : [],
+            );
         }
 
         $record = array_fill_keys(explode(' ', 'id title description claim date source edition locator quote relation'), $string);

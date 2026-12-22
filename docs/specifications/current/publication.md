@@ -8,6 +8,8 @@ Use the bundled holds, project, paths, reader, lineage, return and reconciliatio
 
 The offline [reader tools](../../../app/manual/reader.md#offline-package-lifecycle) compare local packages, refresh a copy, manage a private repository and check reuse grants. Check eligibility again after a notice. The repository candidate omits the instance’s reserved paths. Match actual aliases and unavailable routes separately.
 
+The [route recovery tool](../../../tools/dev/catalogue-routes.md) binds the exact closed public snapshot and inventory to a private reservation file. It restores an inert reader input with inactive owners and alias claims. An unmatched snapshot, conflicting owner or changed input is refused. Repeating an identical recovery keeps the existing output.
+
 ## Historical source · e914c31
 
 Preserved for comparison. Follow the active contracts above.

@@ -112,11 +112,41 @@ final class Application
             }
             $paths[$path][strtolower($method)] = $action;
         }
-        foreach (['/v1/session'=>'bearer','/v1/session/logout'=>'personalSession'] as $url=>$security) {
-            $paths[$url]['post'] = ['summary'=>$url === '/v1/session' ? 'Start personal session' : 'End personal session',
-                'security'=>[[$security=>[]]],'requestBody'=>['content'=>$json],
-                'responses'=>['200'=>['description'=>'Actor ID and HttpOnly cookie change','content'=>$json],
-                    '401'=>['description'=>'Sign in required'],'403'=>['description'=>'Personal account and same origin required']]];
+        $sessionError = ['application/json'=>['schema'=>[
+            'type'=>'object', 'properties'=>['error'=>['type'=>'string']], 'required'=>['error'],
+        ]]];
+        foreach (['/v1/session', '/v1/session/logout'] as $url) {
+            $login = $url === '/v1/session';
+            $origin = 'Must match the configured HTTPS or loopback origin.';
+            if (!$login) {
+                $origin .= ' Required when a session cookie is sent. Optional for bearer authentication without a session cookie.';
+            }
+            $errors = [
+                400=>'Invalid JSON object, content type or query parameters.',
+                401=>'Missing, invalid or expired authentication.',
+                403=>$login ? 'Transport or origin check failed, or a personal bearer credential is required.'
+                    : 'Transport or origin check failed.',
+                413=>'Request body exceeds 256 KiB.',
+                503=>'Local installation or service unavailable.',
+            ];
+            $paths[$url]['post'] = [
+                'summary'=>$login ? 'Start personal session' : 'End personal session',
+                'security'=>$login ? [['bearer'=>[]]] : [['personalSession'=>[]],['bearer'=>[]]],
+                'parameters'=>[[
+                    'name'=>'Origin', 'in'=>'header', 'required'=>$login,
+                    'description'=>$origin, 'schema'=>['type'=>'string'],
+                ]],
+                'requestBody'=>[
+                    'required'=>false, 'content'=>$json,
+                    'description'=>'Send Content-Type: application/json or another JSON media type recognized by the framework. '
+                        . 'Omit query parameters. An empty body is treated as {}. Use {} or one JSON object with unique member names. '
+                        . 'The optional domain field must be an identifier and defaults to general. Other fields are ignored.',
+                ],
+                'responses'=>['200'=>['description'=>'Actor ID and HttpOnly cookie change','content'=>$json]]
+                    + array_map(static fn(string $description): array => [
+                        'description'=>$description, 'content'=>$sessionError,
+                    ], $errors),
+            ];
         }
         return OperationSchema::enrich($paths, self::operations());
     }

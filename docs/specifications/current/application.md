@@ -6,7 +6,7 @@ From the repository root run `python3 -IB tools/dev/docs.py find A19`. From the 
 
 The comparison preserves the original 133 operation IDs and 40 registered view definitions. A30 and A31 add editorial trace operations. O03 extends identity registration. The parameter changes are described in [reconciliation](../reconciliation.md). Verify with the contract, HTTP, identity and workflow suites. The optics demonstration has its own schemas and fixtures. Legacy examples do not grant office authority.
 
-The [installed HTTP dispatcher](../../../app/src/PrivateV1/Http.php) still routes the session-gated reader surface in restricted mode. Its generated description omits nine reader paths in that mode. Consult [the session adapter](../../../app/src/PrivateV1/Application.php) for matching Origin and JSON body checks on login and logout. The generated description alone omits these constraints.
+The [installed HTTP dispatcher](../../../app/src/PrivateV1/Http.php) describes all nine reader paths under restricted composed mode. The legacy mode describes its three paths. The [session adapter](../../../app/src/PrivateV1/Application.php) specifies matching Origin, JSON framing and error responses for login and logout. Confirm route and role at runtime.
 
 ## Historical source · e914c31
 

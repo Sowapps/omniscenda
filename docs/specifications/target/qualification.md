@@ -9,7 +9,7 @@ Reconcile each identified gap against the preserved contract below. The operator
 ## Recovery regression cases
 
 - Verify the [delegated reader](../current/access.md#restricted-composed-reader) through each hosted gateway after changes in grant or routing configuration. Compare direct bearer operations against composed session access.
-- Compare public and restricted OpenAPI with the actual dispatcher, including nine reader paths, session Origin, request framing, status and content type. Maintain the [package compatibility check](../current/reader.md).
+- Recheck deployed session transport, disabled route exposure, [OpenAPI](../current/application.md) and [package compatibility](../current/reader.md) when changing gateways or serving modes.
 - Exercise competing short and long quota windows, lost receipts, interrupted attempts, revised authorization, higher withdrawal watermarks, stale restores and matching restricted projections. Record exact software, profile and authority, expected result, observed denial or success, receipt and remaining uncertainty for each case.
 
 ## Historical source · e914c31
