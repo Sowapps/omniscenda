@@ -44,15 +44,20 @@ final class PageEdition
         $slot = $directory . '/' . substr($lang, 0, 2) . (strlen($lang) > 2 ? '-regional' : '')
             . ($export ? '-export' : '-read');
         $path = $slot . '.json';
+        $inventories = BundledKnowledge::inventories();
         $applied = Application::catalogue($home);
         if (!isset($applied['bundle'])) {
             $applied['bundle'] = BundledKnowledge::read();
         }
+        $deliver = static function (array $result) use ($inventories, $applied): array {
+            BundledKnowledge::requireUnchanged($inventories, $applied['bundle']);
+            return $result;
+        };
         $projection = hash('sha256', json_encode($applied, self::JSON));
         $fingerprint = static fn(): string => hash('sha256', self::fingerprint($data, $lang) . $projection);
         // Use the current verified bundle for bytes, never a cached rendition.
         $issued = PageComposition::issuedFiles($applied['bundle'], substr($lang, 0, 2));
-        $lookup = static function () use ($data, $path, $fingerprint, $export, $issued): ?array {
+        $lookup = static function () use ($data, $path, $fingerprint, $export, $issued, $deliver): ?array {
             // Store locks the data directory itself for publication and recovery.
             $lock = @fopen($data, 'rb');
             if ($lock === false) {
@@ -72,7 +77,7 @@ final class PageEdition
                         $result['assets'][$url] = $current;
                     }
                 }
-                return $result;
+                return $result === null ? null : $deliver($result);
             } finally {
                 fclose($lock);
             }
@@ -143,7 +148,7 @@ final class PageEdition
             });
 
             if (isset($built['live'])) {
-                return $built['live'];
+                return $deliver($built['live']);
             }
             $record = $built['record'];
             self::publish($path, hash('sha256', $record) . "\n" . $record);

@@ -345,6 +345,20 @@ try {
     $after = $read();
     check(figure($after, $id) === null && figure($after, $other) === null && $direct($url) === null,
         'Files left behind after inventory removal must grant nothing.');
+    foreach ([$inventory, "$catalogue/illustrations/$other.json"] as $withdrawn) {
+        $issue($attachment, $second);
+        $changed = false;
+        try {
+            \App\PrivateV1\PageEdition::read($home, $withdrawn === $inventory ? 'en-nz' : 'en-au', false, static function () use ($withdrawn): array {
+                unlink($withdrawn);
+                return ['assets' => []];
+            });
+        } catch (RuntimeException $exception) {
+            $changed = str_contains($exception->getMessage(), 'changed during projection');
+        }
+        check($changed, 'A concurrent withdrawal must prevent delivery even on the first read.');
+    }
+    unlink($inventory);
     // Keep the store constant while the deployment changes, including its last attachment.
     $export();
     $issue($attachment, $second);

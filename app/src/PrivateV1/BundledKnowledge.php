@@ -130,6 +130,33 @@ final class BundledKnowledge
         return $illustrations;
     }
 
+    /** Detect a deployment crossing a page read without decoding the entire catalogue twice. */
+    public static function inventories(): array
+    {
+        return [
+            @hash_file('sha256', self::ROOT . '.sha256'),
+            self::optionalFile(self::ILLUSTRATIONS . '.sha256', 1024 * 1024),
+        ];
+    }
+
+    public static function requireUnchanged(array $inventories, array $bundle): void
+    {
+        clearstatcache(true);
+        foreach ($bundle as $id => $entry) {
+            if (!isset($entry['illustration'])) {
+                continue;
+            }
+            $bytes = is_link(self::ILLUSTRATIONS) ? null
+                : self::optionalFile(self::ILLUSTRATIONS . "/$id.json", self::MAX_ATTACHMENT_BYTES);
+            if ($bytes === null || hash('sha256', $bytes) !== $entry['illustration']['issuedDigest']) {
+                throw new RuntimeException('Issued illustration changed during projection.');
+            }
+        }
+        if ($inventories !== self::inventories()) {
+            throw new RuntimeException('Installed inventory changed during projection.');
+        }
+    }
+
     private static function optionalFile(string $path, int $maximum): ?string
     {
         clearstatcache(true, $path);
