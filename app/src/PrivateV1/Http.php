@@ -147,7 +147,8 @@ final class Http
         $segments = array_filter(explode('&', (string)$request->server->get('QUERY_STRING')), 'strlen');
         $query = [];
         $locale = $language;
-        if (count($params) === count($segments)) {
+        $names = array_map(static fn(string $part): string => urldecode(explode('=', $part, 2)[0]), $segments);
+        if (array_keys($params) === array_values($names)) {
             $term = $params['q'] ?? null;
             if (is_string($term) && preg_match('/\A[^\x00-\x1f\x7f]{1,512}\z/u', $term)) {
                 $query['q'] = $term;
@@ -163,7 +164,7 @@ final class Http
         return (new Response('', 302, ['Location'=>$location]))->prepare($request);
     }
 
-    private static function isWebPath(string $path): bool
+    public static function isWebPath(string $path): bool
     {
         // Keep API namespaces, probes and file requests on their existing response paths.
         return $path !== '/' && !preg_match('~\A/(?:api|v1|v2|media|readyz)(?:/|\z)~', $path)

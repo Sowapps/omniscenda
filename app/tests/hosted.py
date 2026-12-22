@@ -54,6 +54,8 @@ def probe(port, origin):
             if (not headers.get("Content-Type", "").startswith("text/html")
                     or headers.get("Content-Language") != language):
                 raise RuntimeError(f"Unexpected localized error for {method} {missing}")
+            if restricted and b"/reader/wiki." in body:
+                raise RuntimeError("Restricted fallback references protected assets")
             if (method == "GET" and f'<html lang="{language}">'.encode() not in body) or (method == "HEAD" and body):
                 raise RuntimeError(f"Unexpected body for {method} {missing}")
     headers, _ = get("/fr/?lang=en&q=%C3%A9cho+mix", 302)

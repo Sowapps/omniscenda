@@ -127,11 +127,14 @@ def navigation():
             assert headers["location"] == legacy
             assert './entry.js' in web_exchange(home, legacy, pages="legacy")[1]
             assert f'action="/{language}"' in web_exchange(home, wiki, status=404, pages="legacy")[1]
+            _, fallback = web_exchange(home, f"/{language}/unknown", status=404, reader="restricted")
+            assert '/reader/wiki.' not in fallback and '<form' in fallback
             web_exchange(home, legacy, status=403, pages="legacy", reader="restricted")
 
         for query, expected in (
             ("?q=%C3%A9cho+%26+mix&lang=FR-CA&next=//elsewhere.invalid", "?lang=fr-ca&q=%C3%A9cho%20%26%20mix"),
             ("?q=notes&lang=en", "?q=notes"),
+            ("?q%00extra=term", ""), ("?+q=term", ""), ("?%71=term", "?q=term"),
             ("?q=a&q=b", ""), ("?q[]=a", ""), ("?q=%0d%0aLocation%3Aevil", ""),
         ):
             headers, _ = web_exchange(home, "/fr/" + query, status=302, accept_language="en")
@@ -139,7 +142,7 @@ def navigation():
         headers, body = web_exchange(home, "/unknown-web-page", status=404, accept_language="fr")
         assert headers["vary"] == "Accept-Language" and 'lang="fr"' in body
         for path in ("/api/unknown", "/v1/unknown", "/v2/unknown",
-                     "/reader/missing.js", "/missing.css", "/openapi.json?ignored=yes", "/readyz", "/?ignored=yes"):
+                     "/fr/wiki/missing.css", "/en/help/missing%2Ejs", "/reader/missing.js", "/missing.css", "/openapi.json?ignored=yes", "/readyz", "/?ignored=yes"):
             headers, body = web_exchange(home, path, status=404)
             assert headers["content-type"].startswith("application/json") and json.loads(body)["error"], path
         _, body = web_exchange(home, "/media/missing", status=404)

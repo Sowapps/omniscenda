@@ -86,7 +86,8 @@ final class PageHttp
                 error_log('Page delivery failed in ' . basename($e->getFile()) . ' line ' . $e->getLine() . ' (' . $e::class . ')');
             }
             if ($web && $status === 404) {
-                return self::missingPage($lang);
+                return Http::isWebPath($path) ? self::missingPage($lang)
+                    : new JsonResponse(['error'=>'Route unavailable.'], 404);
             }
             $error = (match ($status) {
                 400 => ['fr'=>'Paramètres incorrects.', 'en'=>'Invalid parameters.'],
@@ -103,7 +104,7 @@ final class PageHttp
 
     public static function missingPage(string $lang): Response
     {
-        $options = ['error'=>self::UNAVAILABLE[$lang]];
+        $options = ['error'=>self::UNAVAILABLE[$lang], 'omitReaderAssets'=>getenv('OS_READER_MODE') === 'restricted'];
         if (getenv('OS_PAGE_MODE') === 'legacy') {
             $options['homePath'] = "/$lang";
         }
