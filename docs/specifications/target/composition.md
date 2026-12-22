@@ -10,6 +10,10 @@ Integrate two original diagrams with approved optics subjects. Preserve the four
 
 The [bundle reader](../current/composition.md#original-diagrams) handles optional verified diagrams. Require two independently reviewed subject bindings, direct retrieval on a current installation and removal under restriction before accepting the installed edition. Keep private compositions separate.
 
+## Illustration lifecycle checks
+
+Exercise the actual media listing, hold and release, plus restoration under restriction, with a bundled figure revision. Ensure removing the last figure cannot resurrect an earlier cached article, with and without SQLite. Check bounded PNG decoding and plain-text metadata on both delivery and read paths. Preserve authorized text on malformed input.
+
 ## Regression checks
 
 Exercise future media formats against the [optional failure contract](../current/composition.md). Verify new release associations independently of prose changes and retain the album revision and evidence checks in the current discography.
