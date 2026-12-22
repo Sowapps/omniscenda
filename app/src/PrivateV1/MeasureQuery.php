@@ -67,7 +67,7 @@ final class MeasureQuery
     ];
 
     private const AMOUNT = '[0-9]+(?:[.,][0-9]+)?|[0-9]{1,3}(?: [0-9]{3})+(?:[.,][0-9]+)?';
-    private const UNIT = 'km|kilometres?|kilometers?|m|metres?|meters?';
+    private const UNIT = 'km|kilomet(?:re|er)s?|m|met(?:re|er)s?|cm|centimet(?:re|er)s?|mm|millimet(?:re|er)s?';
 
     /** @return array{category: string, property: ?string, operator: string, metres: string, scope: string, asOf: ?string}|null */
     public static function parse(string $q, string $lang): ?array
@@ -85,7 +85,7 @@ final class MeasureQuery
             $operator = strtr($word, ['≤' => '<=', '≥' => '>=']);
         } else {
             $words = implode('|', self::COMPARISONS);
-            if (preg_match("~(?<= )($words)(?= [+-]?[0-9])~u", $rest, $comparison, PREG_OFFSET_CAPTURE) !== 1) {
+            if (preg_match("~(?<= )($words)(?= [+-−]?(?:[.,])?[0-9])~u", $rest, $comparison, PREG_OFFSET_CAPTURE) !== 1) {
                 return null;
             }
             [$word, $offset] = $comparison[0];
@@ -154,10 +154,22 @@ final class MeasureQuery
     {
         $amount = preg_replace('/\h+/u', '', $amount) ?? $amount;
         [$whole, $fraction] = explode('.', str_replace(',', '.', $amount), 2) + [1 => ''];
-        if (str_starts_with(self::normalize($unit), 'k')) {
-            $shifted = str_pad($fraction, 3, '0');
-            $whole .= substr($shifted, 0, 3);
-            $fraction = substr($shifted, 3);
+        $unit = self::normalize($unit);
+        $shift = match (true) {
+            str_starts_with($unit, 'k') => 3,
+            str_starts_with($unit, 'c') => -2,
+            $unit === 'mm' || str_starts_with($unit, 'milli') => -3,
+            default => 0,
+        };
+        // Move the decimal point in the digit string to preserve strict bounds.
+        $digits = $whole . $fraction;
+        $point = strlen($whole) + $shift;
+        if ($point <= 0) {
+            $whole = '0';
+            $fraction = str_repeat('0', -$point) . $digits;
+        } else {
+            $whole = str_pad(substr($digits, 0, $point), $point, '0');
+            $fraction = substr($digits, $point);
         }
         $whole = ltrim($whole, '0') ?: '0';
         $fraction = rtrim($fraction, '0');
@@ -204,12 +216,16 @@ final class MeasureQuery
                 ? 'Contrainte de hauteur invalide. Essayez « monument > 300 m ».'
                 : 'Invalid height constraint. Try “monument > 300 m”.');
         }
+        if ($category === 'bridge') {
+            return new \InvalidArgumentException($french
+                ? 'Comparaison de pont invalide. Essayez « pont longueur > 100 m » ou « pont hauteur > 100 m ».'
+                : 'Invalid bridge comparison. Try “bridge length > 100 m” or “bridge height > 100 m”.');
+        }
         $example = match ($category) {
             'building' => $french ? 'bâtiment hauteur > 200 m' : 'building height > 200 m',
             'tower' => $french ? 'tour hauteur ≥ 50 m' : 'tower height ≥ 50 m',
             'mountain' => $french ? 'montagne altitude > 4 000 m' : 'mountain elevation > 4 000 m',
             'river' => $french ? 'fleuve longueur > 1 000 km' : 'river length > 1 000 km',
-            'bridge' => $french ? 'pont longueur > 100 m' : 'bridge length > 100 m',
             'tunnel' => $french ? 'tunnel longueur ≥ 1,5 km' : 'tunnel length ≥ 1.5 km',
             'lake' => $french ? 'lac profondeur > 100 m' : 'lake depth > 100 m',
             'planet' => $french ? 'planète rayon moyen volumétrique > 6 000 km' : 'planet volumetric mean radius > 6 000 km',

@@ -67,6 +67,8 @@ The wiki searches authorized pages. A directly matching passage ranks ahead of i
 
 ### Comparing measurements
 
+English and French thresholds accept millimetres, centimetres, metres and kilometres in words or standard abbreviated form. Decimal digit shifts retain exact strict and inclusive bounds. Invalid bridge queries give separate length and height examples. An ambiguous bridge threshold keeps the value and cutoff for each offered interpretation. The rules for admissible measured facts are unchanged.
+
 A local development sample searched for “montagnes de plus de 4 000 m” via the PHP history bridge on a prepared instance, with one cold call and nine warm calls. At 80 and 104 bundled subjects, the warm medians were 146.9 ms and 150.1 ms respectively. The cold calls took 234.9 ms and 249.4 ms. This small sample does not predict production latency.
 
 The [additional evidence review](../../../app/manual/measurements.md) retains all eight exclusions in the original comparison set. The reasons and additional source links distinguish corroboration from a replacement measurement.
