@@ -1,0 +1,90 @@
+{
+  "allowed": true,
+  "facts": [
+    {
+      "id": "measure",
+      "label": "Date de la proclamation définitive d’émancipation",
+      "reason": "",
+      "refs": [
+        "source-7123a9b2ba13397f45064e58"
+      ],
+      "status": "documented",
+      "value": "1er janvier 1863"
+    }
+  ],
+  "id": "article-3b39e72a74dfd4079a728b56",
+  "kind": "subject",
+  "lang": "fr",
+  "lead": "Le 1er janvier 1863, pendant la guerre de Sécession, le président Abraham Lincoln proclame libres les personnes réduites en esclavage dans les territoires en rébellion qu’il désigne. Dès la proclamation préliminaire du 22 septembre 1862, l’émancipation était devenue un objectif de guerre de l’Union, qui combattait initialement pour empêcher la sécession.",
+  "leadRefs": [
+    "source-7123a9b2ba13397f45064e58",
+    "source-cd0679e5284e36627552183e"
+  ],
+  "policy": {
+    "attribution": "Proclamation d’émancipation de Lincoln aux États-Unis en 1863",
+    "export": false,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "relations": [],
+  "revision": 1,
+  "sections": [
+    {
+      "heading": "Les territoires visés",
+      "id": "sec-1",
+      "refs": [
+        "source-7123a9b2ba13397f45064e58",
+        "source-cd0679e5284e36627552183e"
+      ],
+      "text": "Une proclamation préliminaire du 22 septembre 1862 avait annoncé que la mesure viserait les États ou parties d’États encore en rébellion au début de 1863. Le texte définitif laisse hors de son champ les États esclavagistes restés dans l’Union et exempte expressément certains territoires confédérés déjà contrôlés par les forces fédérales, dont La Nouvelle-Orléans."
+    },
+    {
+      "heading": "La liberté et l’avancée de l’Union",
+      "id": "sec-2",
+      "refs": [
+        "source-7123a9b2ba13397f45064e58",
+        "source-cd0679e5284e36627552183e"
+      ],
+      "text": "L’application de la proclamation progresse avec les forces fédérales à mesure qu’elles prennent le contrôle des territoires visés. Le texte prévoit aussi que des hommes noirs puissent servir dans l’armée et la marine de l’Union."
+    }
+  ],
+  "slug": "article-3b39e72a74dfd4079a728b56",
+  "sources": [
+    {
+      "edition": "Relevé documentaire du 21 décembre 2026",
+      "id": "source-7123a9b2ba13397f45064e58",
+      "locator": "https://www.archives.gov/milestone-documents/emancipation-proclamation — Transcript, rappel de la proclamation préliminaire, liste des territoires, dispositions et formule finale",
+      "policy": {
+        "attribution": "National Archives and Records Administration — Emancipation Proclamation (1863) · Relevé documentaire du 21 décembre 2026",
+        "export": false,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "National Archives and Records Administration — Emancipation Proclamation (1863) · Relevé documentaire du 21 décembre 2026",
+      "url": ""
+    },
+    {
+      "edition": "Relevé documentaire du 21 décembre 2026",
+      "id": "source-cd0679e5284e36627552183e",
+      "locator": "https://www.archives.gov/milestone-documents/emancipation-proclamation — Notice, paragraphes sur les buts de guerre, le champ territorial et les effets militaires",
+      "policy": {
+        "attribution": "National Archives and Records Administration — Emancipation Proclamation (1863) · Relevé documentaire du 21 décembre 2026",
+        "export": false,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "National Archives and Records Administration — Emancipation Proclamation (1863) · Relevé documentaire du 21 décembre 2026",
+      "url": ""
+    }
+  ],
+  "title": "Proclamation d’émancipation de Lincoln aux États-Unis en 1863",
+  "type": "Document historique",
+  "variants": {}
+}

@@ -1,0 +1,100 @@
+{
+  "allowed": true,
+  "facts": [
+    {
+      "id": "measure",
+      "label": "Rayon moyen volumétrique",
+      "reason": "",
+      "refs": [
+        "source-66626be8dbbeca4c2a925e8d"
+      ],
+      "status": "documented",
+      "value": "69 911 km"
+    }
+  ],
+  "id": "article-3a3240a3aacc1a28af361b86",
+  "kind": "subject",
+  "lang": "fr",
+  "lead": "Jupiter est la plus grande planète du Système solaire. Cette géante gazeuse tourne sur elle-même en environ 9,9 heures, la durée de rotation la plus courte de toutes les planètes.",
+  "leadRefs": [
+    "source-66626be8dbbeca4c2a925e8d",
+    "source-5c1689618fcadc72d72eb8d9"
+  ],
+  "policy": {
+    "attribution": "Jupiter",
+    "export": false,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "relations": [
+    {
+      "kind": "related_to",
+      "label": "Terre",
+      "refs": [
+        "source-66626be8dbbeca4c2a925e8d",
+        "source-5c1689618fcadc72d72eb8d9"
+      ],
+      "target": "article-73f6587bf3db0c986127be53"
+    }
+  ],
+  "revision": 1,
+  "sections": [
+    {
+      "heading": "Dimensions",
+      "id": "sec-1",
+      "refs": [
+        "source-66626be8dbbeca4c2a925e8d",
+        "source-5c1689618fcadc72d72eb8d9"
+      ],
+      "text": "Le rayon moyen volumétrique de Jupiter vaut presque onze fois celui de la Terre. Il correspond au rayon d’une sphère de même volume, tandis que le rayon équatorial atteint 71 492 km au niveau où la pression atmosphérique est de 1 bar."
+    },
+    {
+      "heading": "Bandes nuageuses",
+      "id": "sec-2",
+      "refs": [
+        "source-66626be8dbbeca4c2a925e8d",
+        "source-5c1689618fcadc72d72eb8d9"
+      ],
+      "text": "Des vents dirigés en sens opposés d’une bande à l’autre structurent les nuages en zones claires et en bandes sombres. La Grande Tache rouge est une tempête de l’atmosphère de Jupiter."
+    }
+  ],
+  "slug": "article-3a3240a3aacc1a28af361b86",
+  "sources": [
+    {
+      "edition": "Relevé documentaire du 21 décembre 2026",
+      "id": "source-66626be8dbbeca4c2a925e8d",
+      "locator": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/jupiterfact.html — Bulk parameters, lignes Volumetric mean radius et Equatorial radius",
+      "policy": {
+        "attribution": "NASA NSSDC — Jupiter Fact Sheet · Relevé documentaire du 21 décembre 2026",
+        "export": false,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "NASA NSSDC — Jupiter Fact Sheet · Relevé documentaire du 21 décembre 2026",
+      "url": ""
+    },
+    {
+      "edition": "Relevé documentaire du 21 décembre 2026",
+      "id": "source-5c1689618fcadc72d72eb8d9",
+      "locator": "https://science.nasa.gov/jupiter/facts/ — En-tête, Introduction, Orbit and Rotation, Surface et Atmosphere (Belts and Zones)",
+      "policy": {
+        "attribution": "NASA Science — Jupiter Facts · Relevé documentaire du 21 décembre 2026",
+        "export": false,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "NASA Science — Jupiter Facts · Relevé documentaire du 21 décembre 2026",
+      "url": ""
+    }
+  ],
+  "title": "Jupiter",
+  "type": "Planète",
+  "variants": {}
+}

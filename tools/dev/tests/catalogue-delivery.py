@@ -76,7 +76,8 @@ class DeliveryTests(unittest.TestCase):
     def invoke(self, public, allowed, *, output=False):
         source_file = self.work / "v1_public.snapshot"
         allowed_file = self.work / "allow.json"
-        source_file.write_bytes(encode(public))
+        # Feed malformed input (including NaN and infinity) to the reader independently of the strict writer.
+        source_file.write_text(json.dumps(public, allow_nan=True), encoding="utf-8")
         allowed_file.write_bytes(encode(allowed))
         command = [sys.executable, "-IB", str(SCRIPT), "--snapshot", str(source_file),
                    "--allow", str(allowed_file), "--catalogue", str(self.root)]
