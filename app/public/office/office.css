@@ -1,12 +1,12 @@
 :root {
   color-scheme:dark; --paper:#0f181f; --ink:#edf5f8; --dim:#acbfc8; --tint:#17252e;
-  --line:#364c58; --accent:#74d7da; --contrast:#09272e; --error:#ffb8a8;
+  --line:#364c58; --control:#758c98; --accent:#74d7da; --contrast:#09272e; --error:#ffb8a8;
   --gap:clamp(1rem, 3.2vw, 3.75rem); font:100%/1.5 system-ui,sans-serif;
   background:var(--paper); color:var(--ink);
 }
 :root.light {
   color-scheme:light; --paper:#fff; --ink:#152736; --dim:#435865; --tint:#f3f7f9;
-  --line:#b8cbd0; --accent:#006873; --contrast:white; --error:#982e1a;
+  --line:#b8cbd0; --control:#70828b; --accent:#006873; --contrast:white; --error:#982e1a;
 }
 * {box-sizing:border-box; min-width:0}
 body {margin:auto; max-width:110rem; padding:0 var(--gap) 3rem; overflow-wrap:anywhere}
@@ -20,7 +20,7 @@ nav select {display:none}
 nav details {margin:0 0 .7rem}
 nav summary {padding:.4rem 0; font-weight:650; color:var(--ink)}
 nav a {display:block}
-#content > a + h2 {margin-top:1.2rem}
+#content > :is(a, .actions, .row, button) + :is(h2, form, article, section, .panel, .grid) {margin-top:1.2rem}
 nav a {color:var(--dim); text-decoration:none; padding:.42rem .85rem; border-inline-start:2px solid transparent}
 nav [aria-current],nav a:hover {color:var(--accent); background:var(--tint); border-color:currentColor}
 h1,h2,h3 {line-height:1.16; text-wrap:balance; margin:0 0 .75em; letter-spacing:-.025em}
@@ -33,7 +33,7 @@ label {display:grid; font-weight:600; gap:.35rem}
 label:has(> input[type=checkbox]) {display:flex; flex-wrap:nowrap; align-items:center; gap:.55rem; margin:.4rem 0}
 label > input[type=checkbox] {order:-1; width:1.15rem; height:1.15rem; flex:none}
 fieldset {min-inline-size:0; border:1px solid currentColor; margin:.5rem 0; padding:.75rem}
-input,select,textarea,button {border:1px solid var(--line); color:var(--ink); background:var(--tint);
+input,select,textarea,button {border:1px solid var(--control); color:var(--ink); background:var(--tint);
   border-radius:.3rem; font:inherit; font-weight:400; padding:.64rem .8rem; max-width:100%}
 textarea {min-height:6rem; resize:vertical}
 input:not([type=checkbox],[type=radio]),select,textarea {width:100%}
@@ -55,7 +55,7 @@ details {margin-block:1rem}
 .sign-in {padding:clamp(1rem,2vw,1.75rem); background:var(--tint); border:1px solid var(--line); border-radius:.6rem}
 .sign-in :is(h2,p) {margin:0}
 .sign-in input {background:var(--paper)}
-#content > a + form, .grid + button, label + button, details + button {margin-top:1rem}
+.grid + button, label + button, details + button {margin-top:1rem}
 fieldset {border-color:var(--line); border-radius:.45rem}
 legend {max-width:100%; padding-inline:.35rem; font-weight:650}
 .properties {display:grid; margin:1rem 0; gap:0}
@@ -76,8 +76,8 @@ legend {max-width:100%; padding-inline:.35rem; font-weight:650}
 @media(max-width:36rem){
   header {gap:.6rem; padding:.8rem 0}
   #options {width:100%; justify-content:space-between; gap:.4rem; font-size:.875rem}
-  #options button {padding:.55rem .45rem}
-  #options a {padding-block:.6rem}
+  #options button {padding:.55rem .28rem; min-height:2.75rem}
+  #options a {display:flex; align-items:center; min-height:2.75rem}
   .properties > div {grid-template-columns:1fr; gap:.15rem}
   nav {margin-bottom:1.1rem}
   h2 {font-size:1.18rem}

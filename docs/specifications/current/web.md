@@ -4,6 +4,10 @@ The public reader routes are distinct from the office shell and the optics demon
 
 The current home preserves the OmniScenda visual name, a member entry, language and theme settings. Check the anonymous and restricted states separately. Exercise keyboard access, mobile widths, links, application errors and both languages with the [checkout test](../../../tools/dev/tests/checkout.py). The development gateway can require a separate login before the application sees an HTTP request.
 
+## Office controls
+
+The registered views use separate colors for control boundaries and decorative rules. On small screens the account, theme and language controls use compact horizontal padding and retain a full-height touch target. Actions above forms and sections have their own spacing. Check the menu after changing theme in both languages with a session open.
+
 ## Historical source · e914c31
 
 Preserved for comparison. Follow the active contracts above.
