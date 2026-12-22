@@ -1,5 +1,11 @@
 # Operating the service
 
+## Engineering forecasts
+
+A supervisor runs `python3 -IB tools/dev/estimate.py PLAN.json` with private receipt paths and measured seconds. The [planning procedure](../../governance/README.md#sizing-a-plan) describes the input and assumptions. Standard output reports model seconds and rounded minutes. Invalid selections, missing samples and inconsistent times fail without editing records.
+
+## Installation and maintenance
+
 Use [operations](../../../app/manual/operations.md), [worker controls](../../../app/manual/workers.md), [runner](../../../app/manual/runner.md) and [maintenance](../../../app/manual/maintenance.md) for current inputs, authorities and results. O20 reports health. O22 handles index rebuilding. O23–O26 cover verification and backup operations. Keep private instance data and operator access outside the web root and deployment archive. Test a restoration into a new destination with known evidence, active restrictions and negative read checks before considering a switch.
 
 Programme work requires the configured worker, policy, budget and domain. A preview is not a dispatch. Check receipts before retrying and keep work with unknown outcomes separate. The model adapter is optional. Do not infer provider access from a synthetic check.
