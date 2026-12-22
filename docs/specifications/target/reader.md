@@ -1,5 +1,9 @@
 # Reader and page evolution
 
+## Wiki Markdown views
+
+Under the [Markdown decision](../../decisions/README.md), expose formatted and raw readings of the same generated document. Retain normal reading. Make both views accessible in the article controls and use the exact same source bytes for the selected identity, revision and source language. Bind the document to the packaged catalogue and its digest, independent of any repository checkout. Resolve relative links through authorized wiki destinations only. Reject unavailable history, withheld material, stale content, substitutions and partial projections. Escape raw text, disallow active markup and unauthorized URLs and keep reading distinct from export. Test current, earlier and missing revisions, restricted readers, locale fallback, narrow and wide layouts, fresh installation and upgrades.
+
 ## Language entry and error rendering
 
 The [language entry contract](../current/wiki.md#language-entry-and-missing-pages) covers the application and its Apache listener under the [language entry decision](../../decisions/README.md). Include missing files below wiki and help paths, exact decoded parameter names and a restricted fallback independent of protected stylesheets and scripts. Verify the same behavior through the external gateway with an authorized reader, including redirect chains, access denial, expired sessions and the distinction between page and API errors. Anonymous redirects to sign-in cannot establish this result.
