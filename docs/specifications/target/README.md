@@ -14,6 +14,10 @@ Maintain the [reconciliation](../reconciliation.md) and original decision scope 
 
 On a disposable copy compare all approved records, revisions, metadata, evidence custody, links, media and withdrawal conditions across a reversible storage trial. Verify exact reconstruction, idempotence, interruption, corruption and missing dependencies. Preserve the deployed reader and its installation contract. Permanent format, deployment and acceptance require separate decisions.
 
+## Complete the recovery corrections
+
+Under the [22 December recovery follow-up](../../decisions/README.md), resolve the documented delegated reader, restricted OpenAPI and session gaps, handle the old composed package type explicitly, and allow scoped autonomous legacy editorial work while protecting human rulings. Apply the [qualification cases](qualification.md) and [authority requirements](decisions.md). Reproduce optional media failures and independent discography edits in [composition](composition.md). Complete missing evidence in controlled custody. Rehearse a root knowledge tree, exact delivery, address continuity and restricted recovery including media on a copy under the [publication criteria](publication.md). Verify active and withdrawn identities and fail closed on missing dependencies. Preserve the running catalogue.
+
 ## Qualification still required
 
 - Compare representative fresh and upgraded instances. Include anonymous and restricted readers, a delegated worker, reviewed corrections and export withdrawal. Capture software revision, configuration revision, evidence rights and result. Keep credentials and raw evidence private.
