@@ -41,7 +41,7 @@ final class Hosted
         }
         if ($probe) {
             try {
-                BundledKnowledge::read();
+                WikiMarkdown::checkInstallation();
             } catch (\Throwable) {
                 return $unavailable;
             }

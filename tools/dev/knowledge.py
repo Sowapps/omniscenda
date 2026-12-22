@@ -3,6 +3,7 @@ import argparse
 from copy import deepcopy
 from functools import partial
 import os
+import posixpath
 from pathlib import Path
 import re
 import runpy
@@ -310,12 +311,66 @@ def catalogue(path):
     return read_catalogue(path)[0]
 
 
+def application_files(files):
+    """Package verified Markdown bytes. Local destinations use identities, never file paths at runtime."""
+    entries, project, names, depth, _, _ = reference(files)
+    installed = projection(entries, project)
+    if depth is None:
+        return installed
+    paths, _ = subject_paths(entries, names, depth)
+    addresses = {"README.md": ["catalogue"]}
+    documents = {}
+    manifest = {}
+    for identity, path in paths.items():
+        project_item = identity == "omniscenda"
+        key = PROJECT if project_item else "knowledges/" + entries[identity][0]
+        manifest[identity] = {"digest": DELIVERY["sha"](installed[key]), "documents": {}}
+        addresses[path + "/README.md"] = ["article", identity]
+        if project_item:
+            for language, name in (("fr", "README.md"), ("en", "README.en.md")):
+                documents[path + "/" + name] = (identity, 1, language)
+            continue
+        row = entries[identity][1]
+        addresses[path + "/history.json"] = ["history", identity]
+        addresses[path + "/record.json"] = ["technical", identity]
+        for article in [row["article"], *row["versions"]]:
+            rev = article["revision"]
+            prefix = path + "/"
+            if article is not row["article"]:
+                prefix = revision_path(prefix, rev)
+                addresses[prefix + "README.md"] = ["revision", identity, rev]
+            documents[prefix + "README.md"] = (identity, rev, article["lang"])
+    for path, (identity, revision, lang) in documents.items():
+        require(lang in ("fr", "en"), "Unsupported Markdown language.")
+        source = files[path]
+        links = {}
+        for link in re.findall(r"(?<!\\)\]\(([^)]+)\)", source.decode()):
+            target = posixpath.normpath(posixpath.join(posixpath.dirname(path), link))
+            if target in addresses:
+                links[link] = addresses[target]
+        name = f"{identity}.{revision}.{lang}.md"
+        installed["markdown/" + name] = source
+        manifest[identity]["documents"].setdefault(str(revision), {})[lang] = {
+            "sha256": DELIVERY["sha"](source), "links": links,
+        }
+    installed["markdown/index.json"] = encode(manifest)
+    return installed
+
+
+def installed_files(path):
+    files = catalogue(path)
+    markdown = path / "markdown"
+    if markdown.exists() or markdown.is_symlink():
+        files.update({"markdown/" + key: data for key, data in scan(markdown).items()})
+    return files
+
+
 def staged():
     """Read the actual index including deletions, independently of unstaged edits."""
     def git(*args, data=None):
         return subprocess.check_output(["git", "--no-replace-objects", *args], cwd=ROOT, input=data)
     paths = {}
-    for item in git("ls-files", "--stage", "-z", "--", "knowledges/", "app/catalogue/knowledges/",
+    for item in git("ls-files", "--stage", "-z", "--", "knowledges/", "app/catalogue/knowledges/", "app/catalogue/markdown/",
                     "app/catalogue/" + MANIFEST, "app/catalogue/" + PROJECT).split(b"\0"):
         if not item:
             continue
@@ -444,13 +499,14 @@ def main():
         if conversion:
             built = convert(args)
         elif args.action == "build":
-            built = compile_tree(scan(args.source))
+            built = application_files(scan(args.source))
             write_once(args.output, built)
         else:
-            source, installed = staged() if args.staged else (scan(args.source), catalogue(args.catalogue))
-            built = compile_tree(source)
+            source, installed = staged() if args.staged else (scan(args.source), installed_files(args.catalogue))
+            built = application_files(source)
             compare(built, installed)
-        print(f"Verified {len(built) - 2} approved subjects, their histories and the bilingual project article.")
+        count = sum(name.startswith("knowledges/") for name in built)
+        print(f"Verified {count} approved subjects, their histories and the bilingual project article.")
     except (OSError, KeyError, TypeError, IndexError, ValueError, AttributeError, subprocess.SubprocessError) as e:
         sys.exit(f"Knowledge check failed: {e}")
 

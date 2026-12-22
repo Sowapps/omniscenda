@@ -36,8 +36,15 @@ final class PageHttp
 
     public static function library(string $home, string $lang, bool $export): array
     {
-        return PageEdition::read($home, $lang, $export, static fn(array $state): array =>
-            PageLibrary::build($state, $lang, $export));
+        return PageEdition::read($home, $lang, $export, static function (
+            array $state, string $edition = '', ?array $bundle = null
+        ) use ($lang, $export): array {
+            $library = PageLibrary::build($state, $lang, $export);
+            if (!$export) {
+                $library['markdown'] = WikiMarkdown::grants($state, $library['pages'], $lang, $bundle);
+            }
+            return $library;
+        });
     }
 
     public static function serve(Request $request, string $path, string $home): Response
@@ -58,7 +65,9 @@ final class PageHttp
                 }
                 $lang = $family;
             }
+            $markdown = preg_match('~^/(?:fr|en)/wiki/[^/]+/markdown(?:/raw)?$~D', $path) === 1;
             $allowed = match (true) {
+                $markdown => ['q','lang','revision'],
                 $detail === 1 => ['from','to','lang','edition','revision','node','schema'],
                 str_starts_with($path, '/reader') => ['id','slug','lang','q','view'],
                 $webPage => ['q','cursor','lang'],
@@ -76,6 +85,9 @@ final class PageHttp
                 if (!is_string($value) || !preg_match('/\A[^\x00-\x1f\x7f]{0,512}\z/u', $value)) {
                     throw new DomainException('Invalid parameter.', 400);
                 }
+            }
+            if ($markdown && isset($params['revision']) && !preg_match('/^[1-9][0-9]{0,15}$/D', $params['revision'])) {
+                throw new DomainException('Invalid revision.', 400);
             }
             return $detail ? ReadingHttp::serve($home, $lang, $route, $params)
                 : self::resolve($home, $request, $path, $lang, $params);
@@ -242,15 +254,22 @@ final class PageHttp
                 throw new DomainException('Missing.', 404);
             }
             $technical = false;
+            $mode = null;
+            $suffix = '';
+            $viewParams = $searchParams + array_intersect_key($params, ['revision'=>true]);
             if ($path === "/$lang/help/reading" && !isset($pages['reading-guide']['technical'])) {
                 $id = 'reading-guide';
-            } elseif (preg_match('~^/(?:fr|en)/wiki/([^/]+)(/technical)?$~D', $path, $m)) {
+            } elseif (preg_match('~^/(?:fr|en)/wiki/([^/]+)(/technical|/markdown(?:/raw)?)?$~D', $path, $m)) {
                 $slug = rawurldecode($m[1]);
-                $technical = isset($m[2]);
+                $suffix = $m[2] ?? '';
+                $technical = $suffix === '/technical';
+                $mode = match ($suffix) {
+                    '/markdown'=>'formatted', '/markdown/raw'=>'raw', default=>null,
+                };
                 $id = $paths['bySlug'][$slug] ?? $paths['aliases'][$slug] ?? '';
                 if (isset($paths['aliases'][$slug], $urls[$id])) {
-                    $canonical = explode('?', $urls[$id], 2)[0] . ($technical ? '/technical' : '');
-                    return new Response('', 302, ['Location'=>PagePaths::withLanguage($canonical, $requested, $searchParams)]);
+                    $canonical = explode('?', $urls[$id], 2)[0] . $suffix;
+                    return new Response('', 302, ['Location'=>PagePaths::withLanguage($canonical, $requested, $viewParams)]);
                 }
             } else {
                 throw new DomainException('Missing.', 404);
@@ -272,7 +291,12 @@ final class PageHttp
             if ($technical && !isset($page['technical'])) {
                 throw new DomainException('Missing.', 404);
             }
-            $view = explode('?', $urls[$id], 2)[0] . ($technical ? '' : '/technical');
+            $markdown = WikiMarkdown::view($library, (string)$id, $requested, $mode, $viewParams);
+            if ($mode !== null && $markdown === null) {
+                throw new DomainException('Missing.', 404);
+            }
+            $options['markdown'] = $markdown;
+            $view = explode('?', $urls[$id], 2)[0] . ($technical || $mode !== null ? '' : '/technical');
             $options['view'] = PagePaths::withLanguage($view, $requested, $searchParams);
             $options['technical'] = $technical;
             if (isset($page['technical'])) {
@@ -306,12 +330,12 @@ final class PageHttp
             } else {
                 $translated = self::library($home, $other, false);
                 if (isset($translated['urls'][$id]) && (!$technical || isset($translated['pages'][$id]['technical']))) {
-                    $alternate = $translated['urls'][$id] . ($technical ? '/technical' : '');
-                    $options['alternate'] = PagePaths::withLanguage($alternate, $other, $searchParams);
+                    $alternate = $translated['urls'][$id] . $suffix;
+                    $options['alternate'] = PagePaths::withLanguage($alternate, $other, $viewParams);
                 }
             }
-            $download = self::library($home, $requested, true);
-            if ($edition === $download['edition']) {
+            $download = $mode === null ? self::library($home, $requested, true) : null;
+            if ($download !== null && $edition === $download['edition']) {
                 $endpoint = '/api/reader/pages/' . rawurlencode((string)$id) . "/export?lang=$requested&edition=$edition";
                 if (isset($download['pages'][$id])) {
                     $options['export'] = $endpoint;
