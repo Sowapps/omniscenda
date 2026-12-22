@@ -4,6 +4,8 @@ Use [composition](../../../app/manual/composition.md), [rendering](../../../app/
 
 ## Original diagrams
 
+The optics edition illustrates Réfraction and Réflexion optique. The latter diagram concerns the oblique mirror example. Its angles are independent of the normal-incidence power calculation. These are original teaching figures for OS reading and eligible packages. They establish no general licence.
+
 A public illustration uses a separate, sorted SHA-256 inventory at app/catalogue/illustrations.sha256. Each listed illustrations/<id>.json pins the subject ID, current revision, article digest, media asset, bilingual alt text and caption, and reviewed PNG file with credit, use scope and export flag. Only the exact installed article can show it. Local replacements, compositions, restrictions and missing or inconsistent bytes suppress the optional placement. The existing composition route checks current eligibility again. A package also requires export rights for both article and figure. No private composition bytes are installed from the reference tree. The edition key includes the installed articles even without SQLite or an illustration inventory. Generation and delivery call the same PHP validator for plain text and a bounded PNG profile with CRC, decompression, exact scanline size and filter checks. Exercise app/tests/bundled-illustrations.php on an isolated edition, including the old URL after a hold.
 
 ## Compositions

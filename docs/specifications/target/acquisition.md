@@ -6,7 +6,7 @@ Each delivery advances the regression baseline with the [installed inventory](..
 
 ## Numbers and optics
 
-Assess the first four number and first four optics requests through the [editorial workflow](../current/acquisition.md). Check identity and source eligibility first. Retain individual evidence, independent review, application and the public edition for each accepted subject. Do not equate approval with answering every request. Test the installed, historical, linked Markdown and search views together.
+The [installed edition](../current/acquisition.md) covers the first four number and first four optics questions. Preserve the subject, decision and cited passages on corrections. Recheck the geometric model, grazing limit and wavelength domain if the examples change.
 
 ## Next acquisition priorities
 
@@ -20,7 +20,7 @@ The [native acquisition campaign](../current/acquisition.md) under the [22 Decem
 
 Under the [catalogue intake decision](../../decisions/README.md), extend the [offline repository candidate](../current/acquisition.md) to support composed articles and reconcile divergent editorial origins. Keep private evidence and requests outside Git.
 
-The [coverage inventory](../current/acquisition.md#requests-discovery-and-capacity) covers the first 54 assessments. Check aliases and independent sources before further intake. Reassess coverage with changes to articles or questions. Keep unassessed requests separate from gaps in reviewed questions.
+The [coverage inventory](../current/acquisition.md#requests-discovery-and-capacity) covers 62 assessments. Check aliases and independent sources before further intake. Reassess coverage with changes to articles or questions. Keep unassessed requests separate from gaps in reviewed questions.
 
 The [current handling of explicit properties](../current/acquisition.md) covers provisional targets for a single explicit label. Keep implicit or ambiguous requests outside that fallback.
 

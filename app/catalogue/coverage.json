@@ -813,6 +813,106 @@
       "gaps": []
     },
     {
+      "requestKey": "math.numbers.01",
+      "subjectFr": "Nombre réel",
+      "questionFr": "Quelle est la définition et à quels problèmes s’applique-t-elle ?",
+      "articleId": "article-c82c1bfcfc57899acf0aa886",
+      "articleTitle": "Nombre réel",
+      "articleRevision": 1,
+      "articleSha256": "af2eee4206e345c4f7b0a7fbc00275cdcd08c48cced051e06ecfc5d33cb1dad8",
+      "match": {
+        "kind": "literal"
+      },
+      "status": "covered",
+      "covered": [
+        {
+          "portion": "Real number line, comparison of exact values and positioning an approximate measurement.",
+          "anchors": [
+            "lead",
+            "sections/sec-1",
+            "sections/sec-2",
+            "facts/measure"
+          ]
+        }
+      ],
+      "gaps": []
+    },
+    {
+      "requestKey": "math.numbers.02",
+      "subjectFr": "Entier naturel",
+      "questionFr": "Quelle est la définition et à quels problèmes s’applique-t-elle ?",
+      "articleId": "article-8a9e098fd885fb4e2234c875",
+      "articleTitle": "Entier naturel",
+      "articleRevision": 1,
+      "articleSha256": "95116dd4827cd07b8a80cd5329f2630ad1ecaab06256be3368998e10a2649195",
+      "match": {
+        "kind": "literal"
+      },
+      "status": "covered",
+      "covered": [
+        {
+          "portion": "The two conventions for the first natural number, counting and ordinal positions.",
+          "anchors": [
+            "lead",
+            "sections/sec-1",
+            "sections/sec-2",
+            "facts/measure"
+          ]
+        }
+      ],
+      "gaps": []
+    },
+    {
+      "requestKey": "math.numbers.03",
+      "subjectFr": "Nombre rationnel",
+      "questionFr": "Quelle est la définition et à quels problèmes s’applique-t-elle ?",
+      "articleId": "article-46e93e58c4116f34d793b66e",
+      "articleTitle": "Nombre rationnel",
+      "articleRevision": 1,
+      "articleSha256": "f45f61c17508df1cf0399030f8386be8af69728f1b6cf41bb62ce852a872e61f",
+      "match": {
+        "kind": "literal"
+      },
+      "status": "covered",
+      "covered": [
+        {
+          "portion": "Integer ratios, equivalent quotients and dividing a length into parts.",
+          "anchors": [
+            "lead",
+            "sections/sec-1",
+            "sections/sec-2",
+            "facts/measure"
+          ]
+        }
+      ],
+      "gaps": []
+    },
+    {
+      "requestKey": "math.numbers.04",
+      "subjectFr": "Nombre irrationnel",
+      "questionFr": "Quelle est la définition et à quels problèmes s’applique-t-elle ?",
+      "articleId": "article-1e1c61bada82036e0fe25ee4",
+      "articleTitle": "Nombre irrationnel",
+      "articleRevision": 1,
+      "articleSha256": "20afde07fb68e7587da488e9953dc5665df0bb83a98ece54dec2ffa706f5a906",
+      "match": {
+        "kind": "literal"
+      },
+      "status": "covered",
+      "covered": [
+        {
+          "portion": "Non-rational real numbers, bounding a square root and interpreting finite decimal approximations.",
+          "anchors": [
+            "lead",
+            "sections/sec-1",
+            "sections/sec-2",
+            "facts/measure"
+          ]
+        }
+      ],
+      "gaps": []
+    },
+    {
       "requestKey": "math.statistics.01",
       "subjectFr": "Médiane statistique",
       "questionFr": "Quand cette mesure est-elle pertinente et quand induit-elle en erreur ?",
@@ -1052,6 +1152,106 @@
       "covered": [
         {
           "portion": "Combining groups with appropriate weights and how the choice of weights affects the result.",
+          "anchors": [
+            "lead",
+            "sections/sec-1",
+            "sections/sec-2",
+            "facts/measure"
+          ]
+        }
+      ],
+      "gaps": []
+    },
+    {
+      "requestKey": "physics.optics.01",
+      "subjectFr": "Réfraction",
+      "questionFr": "Quel mécanisme physique explique ce phénomène optique ?",
+      "articleId": "article-ab8ebc7fd053152ff46f334e",
+      "articleTitle": "Réfraction",
+      "articleRevision": 1,
+      "articleSha256": "943664fbf0639489b698eb3fd3f01d20f6154805b7b3a381353be929bdfcdb3d",
+      "match": {
+        "kind": "literal"
+      },
+      "status": "covered",
+      "covered": [
+        {
+          "portion": "Refraction at an interface, propagation speed, normal incidence and an oblique ray.",
+          "anchors": [
+            "lead",
+            "sections/sec-1",
+            "sections/sec-2",
+            "facts/measure"
+          ]
+        }
+      ],
+      "gaps": []
+    },
+    {
+      "requestKey": "physics.optics.02",
+      "subjectFr": "Réflexion optique",
+      "questionFr": "Quel mécanisme physique explique ce phénomène optique ?",
+      "articleId": "article-2c8507ed364ba7ebcffc9834",
+      "articleTitle": "Réflexion optique",
+      "articleRevision": 1,
+      "articleSha256": "208e6345edd436f7d663db878fb6b1d3c21f32e7e3ded8f375a5a38f99c701f4",
+      "match": {
+        "kind": "literal"
+      },
+      "status": "covered",
+      "covered": [
+        {
+          "portion": "Continuity of tangential fields at normal incidence, direction of a reflected ray and rough surfaces.",
+          "anchors": [
+            "lead",
+            "sections/sec-1",
+            "sections/sec-2",
+            "facts/measure"
+          ]
+        }
+      ],
+      "gaps": []
+    },
+    {
+      "requestKey": "physics.optics.03",
+      "subjectFr": "Diffraction",
+      "questionFr": "Quel mécanisme physique explique ce phénomène optique ?",
+      "articleId": "article-03c60666cae628eef97dee01",
+      "articleTitle": "Diffraction",
+      "articleRevision": 1,
+      "articleSha256": "f33ee2e0a75e827c91cd55184a339416119386c0d60c3fd29d4bcaa871ea9801",
+      "match": {
+        "kind": "literal"
+      },
+      "status": "covered",
+      "covered": [
+        {
+          "portion": "Interference at a single slit, far-field minima and the grazing limit of the model.",
+          "anchors": [
+            "lead",
+            "sections/sec-1",
+            "sections/sec-2",
+            "facts/measure"
+          ]
+        }
+      ],
+      "gaps": []
+    },
+    {
+      "requestKey": "physics.optics.04",
+      "subjectFr": "Dispersion de la lumière",
+      "questionFr": "Quel mécanisme physique explique ce phénomène optique ?",
+      "articleId": "article-a5c96fcdc19cacdd53ef86d0",
+      "articleTitle": "Dispersion de la lumière",
+      "articleRevision": 1,
+      "articleSha256": "fea15d44eb556c0b323cf0442667008fd74626112872d3517e01e08d3f10d3b5",
+      "match": {
+        "kind": "literal"
+      },
+      "status": "covered",
+      "covered": [
+        {
+          "portion": "Wavelength dependence of the refractive index and the separation of colours through a prism.",
           "anchors": [
             "lead",
             "sections/sec-1",
