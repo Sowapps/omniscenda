@@ -1,21 +1,8 @@
 // Read-only Playwright checks. Run with --suggestions for the offline catalogue journey.
 const assert = require('node:assert/strict');
 const { execFileSync } = require('node:child_process');
-const fs = require('node:fs');
 const path = require('node:path');
-function playwright() {
-    try {
-        return require.resolve('playwright');
-    } catch (error) {
-        const cli = '/usr/local/bin/playwright';
-        if (error.code !== 'MODULE_NOT_FOUND' || !fs.existsSync(cli)) throw error;
-        const directory = path.dirname(fs.realpathSync(cli));
-        const cache = '/srv/forge/tools/ms-playwright';
-        if (fs.existsSync(cache)) process.env.PLAYWRIGHT_BROWSERS_PATH ||= cache;
-        return require.resolve(directory);
-    }
-}
-const { chromium } = require(playwright());
+const chromium = require('./browser.cjs');
 
 async function suggestionJourney(browser) {
     const origin = 'http://wiki-fixture.invalid';
@@ -421,7 +408,17 @@ async function main() {
             const input = page.locator('form.search input[name=q]');
             assert.equal(await input.inputValue(), query);
             assert.equal(await input.getAttribute('aria-describedby'), 'query-error');
-            await page.locator('#query-error').waitFor();
+            const heading = lang === 'fr' ? 'Recherche invalide' : 'Invalid search';
+            assert.equal(await page.locator('main h1').innerText(), heading);
+            assert.equal(await page.title(), heading + ' · Omniscenda');
+            const help = page.locator('main p#query-error');
+            assert.equal(await help.innerText(), lang === 'fr'
+                ? 'La contrainte de hauteur est invalide. Essayez « monument > 300 m ».'
+                : 'Invalid height constraint. Try “monument > 300 m”.');
+            assert.ok(await help.evaluate(node => getComputedStyle(node).fontSize === getComputedStyle(document.body).fontSize));
+            const validExample = page.locator('.query-guide[open] a').first();
+            assert.ok(await validExample.isVisible());
+            assert.ok(new URL(await validExample.getAttribute('href'), origin).searchParams.has('q'));
             await checkWidth();
             await input.fill('Omniscenda');
             await input.press('Enter');

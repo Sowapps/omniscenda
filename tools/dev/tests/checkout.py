@@ -3,6 +3,7 @@ import argparse
 import http.client
 import json
 import os
+import runpy
 from pathlib import Path
 import signal
 import socket
@@ -15,7 +16,11 @@ import time
 root = Path(__file__).resolve().parents[3]
 parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument("--browser", action="store_true", help="Also run the optional Playwright journey")
+parser.add_argument("--visual", type=Path, metavar="DIRECTORY", help="Inspect registered views and save private captures")
+parser.add_argument("--all-readings", action="store_true", help="Include the installed reader inventory in --visual")
 args = parser.parse_args()
+if args.all_readings and args.visual is None:
+    parser.error("--all-readings requires --visual")
 os.umask(0o077)
 with tempfile.TemporaryDirectory() as tmp:
     folder = Path(tmp)
@@ -40,6 +45,9 @@ with tempfile.TemporaryDirectory() as tmp:
     first_pid = None
     try:
         for extra in (["--check"], [], []):
+            if args.visual and not extra and first_pid is None:
+                # The workflow helper provisions only this new temporary instance.
+                instance = runpy.run_path(str(app / "tests/v1-workflow.py"))["Instance"](home, install=True)
             sp.run(cmd + extra, cwd=app, env=env, stdout=sp.DEVNULL, check=True, timeout=30)
             if extra:
                 assert not home.exists()
@@ -63,6 +71,29 @@ with tempfile.TemporaryDirectory() as tmp:
             # Keep each browser action bounded separately in wiki.cjs.
             sp.run(["node", Path(__file__).with_name("wiki.cjs")], check=True, timeout=90,
                    env=dict(os.environ, OS_PRIVATE_PORT=str(port)))
+        if args.visual:
+            args.visual.mkdir(parents=True, exist_ok=True)
+            out = tempfile.mkdtemp(prefix="views-", dir=args.visual)
+            print("Visual report", out, flush=True)
+            tools = Path(__file__).resolve().parent
+            readings = {}
+            if args.all_readings:
+                readings = json.loads(sp.check_output(
+                    ["php", tools / "reading-inventory.php", home], cwd=app, env=env, timeout=60))
+            views = json.loads((app / "config/views.json").read_bytes())
+            routes = runpy.run_path(str(tools / "view-fixtures.py"))["seed"](instance, views)
+            # Never put test credentials in a command line, log, screenshot or persistent profile.
+            wiki = runpy.run_path(str(app / "tests/v1-wiki.py"))
+            recovery = {}
+            for locale in ("fr-ca", "en-gb"):
+                url = f"/{locale[:2]}/wiki/?q=Omniscenda&lang={locale}"
+                (status, body, _), = wiki["outage_responses"]("public", [url])
+                assert status == 503
+                recovery[locale[:2]] = dict(url=url, body=body, stale=wiki["stale_cursor"](locale, "Omniscenda"))
+            payload = dict(views=views, routes=routes, readings=readings, auth=instance.root, recovery=recovery)
+            sp.run(["node", tools / "visual.cjs", out], check=True,
+                   timeout=3600 if args.all_readings else 600,
+                   env=dict(os.environ, OS_PRIVATE_PORT=str(port)), input=json.dumps(payload).encode())
         print("PASS application-only install, repeat startup, public wiki and API, protected requests")
     finally:
         if record.exists():

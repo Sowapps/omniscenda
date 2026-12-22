@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-use App\PrivateV1\{Application, PageHttp, PageLibrary, PageMedia, PagePackage, ProjectArticle, Reconsider, Service, Store, WikiHtml};
+use App\PrivateV1\{Application, PageHttp, PageLibrary, PageMedia, PagePackage, ProjectArticle, ReadingHistory, Reconsider, Service, Store, WikiHtml};
 use Symfony\Component\HttpFoundation\Request;
 
 $app = dirname(__DIR__);
@@ -97,12 +97,13 @@ try {
         ['id'=>'source','title'=>'Other reference','locator'=>'Page 1','url'=>'https://example.invalid/other','policy'=>$policy],
     ]]);
     $articles = [$id=>$article, $other=>$sibling];
-    $writeArticles = static function () use (&$articles, $catalogue): array {
+    $writeArticles = static function (array $archive = []) use (&$articles, $catalogue): array {
         $digests = [];
         foreach ($articles as $key => $row) {
-            $json = json_encode(['article'=>$row,'versions'=>[],'history'=>[
-                ['id'=>$key,'revision'=>$row['revision']],
-            ]], JSON_THROW_ON_ERROR);
+            $versions = $archive[$key] ?? [];
+            $history = array_map(static fn(array $version): array => ['id'=>$key,'revision'=>$version['revision']],
+                [...$versions, $row]);
+            $json = json_encode(['article'=>$row,'versions'=>$versions,'history'=>$history], JSON_THROW_ON_ERROR);
             file_put_contents("$catalogue/knowledges/$key.json", $json);
             $digests[$key] = hash('sha256', $json);
         }
@@ -375,7 +376,114 @@ try {
     foreach (glob("$home/.page-editions/*.json") as $path) {
         check(!str_contains(file_get_contents($path), base64_encode($bytes)), 'No cache slot may contain a figure payload.');
     }
-    echo 'Bundled figures, media decisions and restore, edition cache, placement, direct retrieval and packages passed ('
+
+    $readHistory = static fn(int $revision): array => $store->transaction(
+        static fn(array $saved): array => ReadingHistory::read(Application::merge($saved, []), 'en', $id, to: $revision),
+    );
+    $articles[$id] = $article;
+    $oldBytes = png("\x00\xff\x00");
+    $oldFigure = array_replace($attachment, ['digest'=>$writeArticles()[$id],'file'=>payload($oldBytes, true)]);
+    $issue($oldFigure, $second);
+    $oldUrl = figure($read(), $id)['url'] ?? '';
+    $oldPackage = package($export(), $id);
+    check($oldUrl !== '' && $direct($oldUrl) === $oldBytes
+        && str_contains($oldPackage, $article['lead']) && str_contains($oldPackage, base64_encode($oldBytes)),
+        'The old lot originally grants its text, media and export.');
+
+    $currentArticle = array_replace($article, [
+        'revision'=>2,'lead'=>'Current text with an independent reference.','leadRefs'=>['current'],
+        'sections'=>[['heading'=>'Current passage','text'=>'Current section.','refs'=>['current']]],
+        'sources'=>[$article['sources'][0] + ['researchCase'=>'fixture-reference'], array_replace($article['sources'][0], [
+            'id'=>'current','title'=>'Current reference','url'=>'https://example.invalid/current',
+        ])],
+    ]);
+    $articles[$id] = $currentArticle;
+    $archive = [$id=>[$article]];
+    $currentFigure = array_replace($oldFigure, [
+        'revision'=>2,'digest'=>$writeArticles($archive)[$id],'file'=>payload($replacementBytes, true),
+    ]);
+    $issue($currentFigure, $second);
+    $currentUrl = figure($read(), $id)['url'] ?? '';
+    check($currentUrl !== $oldUrl && $currentUrl !== '' && $direct($currentUrl) === $replacementBytes
+        && $direct($oldUrl) === null && str_contains(package($export(), $id), base64_encode($replacementBytes)),
+        'The current figure is available for reading and export before reconsideration.');
+    $oldHistory = $readHistory(1);
+    check($oldHistory['revisions'] === [1, 2] && in_array($sourceUrl, array_column($oldHistory['article']['sources'], 'url'), true)
+        && !str_contains(json_encode($oldHistory, JSON_THROW_ON_ERROR | JSON_UNESCAPED_SLASHES), $currentUrl),
+        'The retained revision exposes its authorized reference without the current illustration.');
+
+    $referenceHold = $decision(6, $command('list'), false);
+    unset($referenceHold['assetRevision']);
+    $referenceHold = array_replace($referenceHold, ['id'=>$id,'sourceId'=>'source']);
+    check($command('reconsider', $referenceHold)['status'] === 'reference-held', 'Hold the historical reference.');
+    $mediaHold = array_replace($decision(7, $command('list'), false), ['assetRevision'=>$currentFigure['revision']]);
+    check($command('reconsider', $mediaHold)['status'] === 'media-held', 'Hold the current illustration independently.');
+    $restrictedSnapshot = file_get_contents("$home/data/state.json");
+    $historyUnavailable = static function () use ($readHistory): void {
+        try {
+            $readHistory(1);
+        } catch (DomainException $error) {
+            check($error->getMessage() === 'Article or revision unavailable.', 'Expected the ordinary history denial.');
+            return;
+        }
+        throw new RuntimeException('the restricted historical revision is still readable.');
+    };
+    $checkCurrentHolds = static function () use ($historyUnavailable, $readHistory, $read, $export, $direct, $id,
+        $currentArticle, $currentUrl, $oldUrl, $oldBytes, $replacementBytes): void {
+        $historyUnavailable();
+        $library = $read();
+        check($readHistory(2)['revisions'] === [2] && ($library['pages'][$id]['revision'] ?? null) === 2
+            && figure($library, $id) === null
+            && $direct($currentUrl) === null && $direct($oldUrl) === null,
+            'preserve current history and deny held media.');
+        foreach ([2, 3] as $schema) {
+            $package = package($export(), $id, $schema);
+            check(str_contains($package, $currentArticle['lead']) && !str_contains($package, $currentUrl)
+                && !str_contains($package, $oldUrl) && !str_contains($package, base64_encode($oldBytes))
+                && !str_contains($package, base64_encode($replacementBytes)),
+                'export current text without illustration payloads.');
+        }
+    };
+    $checkCurrentHolds();
+
+    unset($articles[$id]);
+    // Withdraw the subject from both inventories while keeping a readable control subject.
+    check(unlink("$catalogue/knowledges/$id.json") && unlink($figurePath), 'Remove the withdrawn subject files.');
+    $writeArticles();
+    $issue($second);
+    check(!isset($read()['pages'][$id]) && !isset($export()['pages'][$id])
+        && $direct($currentUrl) === null && $direct($oldUrl) === null,
+        'withdrawal removes the subject from warm editions.');
+    $historyUnavailable();
+
+    $articles = [$id=>$article, $other=>$sibling];
+    check($writeArticles()[$id] === $oldFigure['digest'], 'Reinstall the exact old article bytes.');
+    $issue($oldFigure, $second);
+    $historyUnavailable();
+    $reinstalledMedia = array_column($command('list')['media'], null, 'id');
+    check($reinstalledMedia[$oldFigure['asset']] === [
+        'id'=>$oldFigure['asset'], 'assetRevision'=>$oldFigure['revision'], 'held'=>true,
+    ], 'the media hold follows the asset to the reinstalled revision.');
+    check(!isset($read()['pages'][$id]) && $direct($oldUrl) === null && $direct($currentUrl) === null
+        && isset($read()['pages'][$other]) && $direct($otherUrl) === $bytes,
+        'the old lot cannot reauthorize held text or media.');
+    foreach ([2, 3] as $schema) {
+        try {
+            package($export(), $id, $schema);
+            throw new RuntimeException('the reinstalled old lot permits a restricted export.');
+        } catch (DomainException $error) {
+            check($error->getCode() === 404, 'Expected the ordinary package denial.');
+        }
+    }
+
+    $articles[$id] = $currentArticle;
+    check($writeArticles($archive)[$id] === $currentFigure['digest'], 'Resume the exact current article bytes.');
+    $issue($currentFigure, $second);
+    $checkCurrentHolds();
+    check(file_get_contents("$home/data/state.json") === $restrictedSnapshot,
+        'bundle changes and reads preserve the same restricted state.');
+
+    echo 'Bundled figures, media decisions and restore, edition cache, placement, direct retrieval, packages and restricted reinstallation passed ('
         . (class_exists(Request::class) ? 'HTTP' : 'media loader') . ").\n";
 } finally {
     if (is_dir($fixture)) {

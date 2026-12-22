@@ -1,6 +1,6 @@
 # Omniscenda
 
-[Browse the knowledge catalogue](knowledges/README.md) · [Build and verify the installed articles](tools/dev/knowledge.md)
+[Version 1.0.0 release notes](docs/project/v1.0.0.md) · [Browse the knowledge catalogue](knowledges/README.md) · [Build and verify the installed articles](tools/dev/knowledge.md)
 
 **Omniscenda (OS)** is a knowledge base for people and software. Read about a subject in the wiki, look up individual facts in its technical record, or query the same information through the API. Each view helps you follow a claim back to its sources and see what remains uncertain.
 
@@ -14,13 +14,13 @@ Open the [English wiki](http://127.0.0.1:18090/en/wiki/) or [Wiki en français](
 
 1. Search for **Omniscenda** and open the [project article](http://127.0.0.1:18090/en/wiki/omniscenda).
 2. Select **Technical record**. Find the abbreviation **OS** and follow its reference to the source.
-3. Use **Preferences** to switch languages or change the theme without leaving the article.
+3. Open the language menu or use the theme switch in the header without leaving the article.
 
 On articles with multiple revisions, use **History** to compare changes. Where reuse is permitted, **Export** packages the selected content with attribution and a receipt. The bundled project article is available for reading and reference only.
 
 ## Sign in and contribute
 
-Choose **Requests** in the wiki header. Enter your **Personal key** and select **Sign in**. This opens a one-hour browser session. If the wiki itself requires sign-in, use the same personal key when prompted. Ask the instance administrator for access if you have no key.
+Open **Member area** in the wiki header and choose **Knowledge requests**. Enter your **Personal key** and select **Sign in**. This opens a one-hour browser session. If the wiki itself requires sign-in, use the same personal key when prompted. Ask the instance administrator for access if you have no key.
 
 - **Ask a question.** Describe a subject or a missing fact. Your private request shows available answers, supporting references and gaps that still need research.
 - **Contribute or review.** With the appropriate permissions, propose a revision, examine its evidence or request reconsideration of a decision.

@@ -8,7 +8,7 @@ Finish the analysis before asking for a decision. State the problem, users, fact
 
 ## Sizing a plan
 
-A remark or question never starts an intervention. Keep relevant evidence, including the question behind each answer, in the controlled record immediately. Separate approved rules, proposals, open work, completed work and verification. Analyze read-only, record the full scoped plan and wait for its explicit approval before editing or dispatching. Give a duration while proposing work. At execution record start and deadline, report the active assignment count and estimated finish, and keep later estimates separate.
+A remark or question never starts an intervention. Keep relevant evidence, including the question behind each answer, in the controlled record immediately. Separate approved rules, proposals, open work, completed work and verification. Analyze read-only, record the full scoped plan and wait for its explicit approval before editing or dispatching. Give a duration while proposing work. At execution record start and deadline, report the active assignment count and estimated finish, and keep later estimates separate. Report the execution percentage with its scope and denominator. Distinguish implemented features from reviews, delivery and catalogue coverage.
 
 Map responsibilities to independently testable tasks. Identify existing mechanisms, new components, affected records, revisions, relations, files, required scenarios, review cycles, migrations, delivery and rollback. Schedule independent tasks together within the available capacity. Use comparable timed work and state differences in volume or complexity. Leave the final lot for comparison, lessons and a concrete next proposal.
 
@@ -39,6 +39,8 @@ At completion record actual duration by operation, elapsed time against original
 Verification-only work can report coverage of a defined review scope. Give development credit only for delivered changes.
 
 ## Delivery
+
+Review the [rendered pages](../specifications/current/web.md#visual-verification), including failure states, before asking for acceptance. Record which combinations were measured, inspected visually or omitted. When a version meets its requirements, propose delivery and closure. Give a concrete reason for any proposed delay and submit it for operator approval.
 
 Review explicit staged paths, access boundaries, authorship, rights and sensitive data. Run applicable checks from [developer tools](../../tools/dev/README.md). Keep generated identities and client transcripts out of Git. Use the operator-approved Git identity. Open a focused pull request to develop. Record evidence, risks and reviewer disposition. Merge and promote to main only under explicit authority. Close linked tasks when their actual acceptance conditions are met.
 
