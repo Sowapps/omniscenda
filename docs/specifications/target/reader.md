@@ -4,6 +4,10 @@
 
 Under the [repository catalogue clarification](../../decisions/README.md), verify the [home page contract](../current/wiki.md#navigation) on FORGE. Compare the hosted inventory, home links and the search “montagnes de plus de 4 000 m” against the installed baseline. Check that cited editions are legible and listed once per comparison source. Explain any missing results or local restrictions.
 
+## Comparison increment
+
+Under the [native acquisition decision](../../decisions/README.md), improve bilingual measurement search for equivalent units and ambiguous dimensions, preserving strict bounds, comparability and citation checks.
+
 ## Typed search
 
 The [current measurement contract](../current/wiki.md#comparing-measurements) covers lot 2 under the [catalogue intake decision](../../decisions/README.md), including the binding of prose-derived conditions to complete reviewed paragraphs and their citations. Extend condition coverage beyond the reviewed catalogue passages. Keep the [reviewed exclusions](../../../app/manual/measurements.md) unless better evidence establishes a comparable value. Reconcile the prose qualifications on Lake Tahoe and Willis Tower with their direct facts. Repeat the [reader timing sample](../current/wiki.md#comparing-measurements) on larger editions.

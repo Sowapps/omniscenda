@@ -1,5 +1,9 @@
 # Acquisition policy and scale
 
+## Native development campaign
+
+Under the [22 December native acquisition decision](../../decisions/README.md), obtain exactly 20 new published subjects through application programmes on the development host. Qualify two real subjects before expanding. Use actual assignments, reservations, source custody, independent reviews and applied decisions. Reuse an existing identity for each of the ten prior coverage gaps. Preserve request origins, publication rules and historical revisions. Measure usage and refusal separately. Check 124 distinct approved subjects, their installed reader projections and the separate project article. No direct authoring of catalogue JSON or simulated decisions.
+
 ## Repository delivery and question coverage
 
 Under the [catalogue intake decision](../../decisions/README.md), extend the [offline repository candidate](../current/acquisition.md) to support composed articles and reconcile divergent editorial origins. Keep private evidence and requests outside Git.
