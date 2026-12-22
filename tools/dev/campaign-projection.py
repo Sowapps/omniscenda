@@ -5,6 +5,7 @@ import runpy
 
 
 KNOWLEDGE = runpy.run_path(str(Path(__file__).with_name("knowledge.py")))
+regenerate = runpy.run_path(str(Path(__file__).with_name("knowledge-targeted.py")))["regenerate"]
 DELIVERY = KNOWLEDGE["DELIVERY"]
 require = DELIVERY["require"]
 
@@ -41,8 +42,9 @@ def update_groups(groups, previous_groups, entries, changes, scope):
 
 
 def project(root: Path, snapshot: dict, scope: dict, groups: dict,
-            omissions: dict) -> dict[str, bytes | None]:
+            omissions: dict, *, mode: str = "targeted", restored=None) -> dict[str, bytes | None]:
     """Return repository-relative byte replacements and deletions without writing files."""
+    require(mode in ("targeted", "full"), "Unknown projection mode.")
     require(isinstance(omissions, dict)
             and all(isinstance(revisions, list) and all(type(rev) is int for rev in revisions)
                     for revisions in omissions.values()),
@@ -53,10 +55,10 @@ def project(root: Path, snapshot: dict, scope: dict, groups: dict,
     installed = KNOWLEDGE["installed_files"](root / "app/catalogue")
     before, raw_project, names, depth, previous_groups, assets = KNOWLEDGE["reference"](source)
     require(depth == KNOWLEDGE["DEFAULT_DEPTH"], "Expected the four-level reference catalogue.")
-    KNOWLEDGE["compare"](KNOWLEDGE["application_files"](source), installed)
+    KNOWLEDGE["compare"](KNOWLEDGE["package_verified"](source, before, raw_project, names, depth), installed)
 
     files = {filename: installed["knowledges/" + filename] for filename, _ in before.values()}
-    planned, changes = DELIVERY["plan"](snapshot, scope, files, before)
+    planned, changes = DELIVERY["plan"](snapshot, scope, files, before, restored=restored)
     entries = before.copy()
     for change in changes:
         identity, filename = change["id"], change["file"]
@@ -76,22 +78,33 @@ def project(root: Path, snapshot: dict, scope: dict, groups: dict,
     # Reserve the original aliases for the entire batch, including withdrawn subjects.
     taken = {"omniscenda", *names.values()}
     for identity in sorted(entries.keys() - before.keys()):
-        alias = KNOWLEDGE["folder"](entries[identity][1]["article"]["title"], identity, taken)
+        if restored and identity in restored:
+            alias = restored[identity]["alias"]
+            require(KNOWLEDGE["NAME"].fullmatch(alias) and alias not in taken,
+                    "Historical alias is unavailable.")
+        else:
+            alias = KNOWLEDGE["folder"](entries[identity][1]["article"]["title"], identity, taken)
         names[identity] = alias
         taken.add(alias)
 
-    next_source = KNOWLEDGE["render"](entries, raw_project, names, depth=depth,
-                                      groups=next_groups, assets=assets)
-    next_installed = KNOWLEDGE["application_files"](next_source)
-    expected = KNOWLEDGE["catalogue_files"](planned, DELIVERY["inventory"](planned), raw_project)
-    KNOWLEDGE["compare"](expected,
-                         {name: raw for name, raw in next_installed.items()
-                          if not name.startswith("markdown/")})
+    if mode == "full":
+        next_source = KNOWLEDGE["render"](entries, raw_project, names, depth=depth,
+                                          groups=next_groups, assets=assets)
+        next_installed = KNOWLEDGE["application_files"](next_source)
+        expected = KNOWLEDGE["catalogue_files"](planned, DELIVERY["inventory"](planned), raw_project)
+        KNOWLEDGE["compare"](expected,
+                             {name: raw for name, raw in next_installed.items()
+                              if not name.startswith("markdown/")})
+    else:
+        next_source, next_installed = regenerate(
+            KNOWLEDGE, installed, before, entries, names, depth, previous_groups, next_groups,
+            assets, planned, changes)
 
     delta = {}
     for prefix, old, new in (("knowledges/", source, next_source),
                              ("app/catalogue/", installed, next_installed)):
-        for name in sorted(old.keys() | new.keys()):
+        candidates = old.keys() | new.keys() if mode == "full" else new
+        for name in sorted(candidates):
             if old.get(name) != new.get(name):
                 delta[prefix + name] = new.get(name)
     return delta

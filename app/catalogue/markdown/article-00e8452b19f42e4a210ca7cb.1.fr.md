@@ -1,6 +1,6 @@
 # Lac Tahoe
 
-[Catalogue](../../../../../README.md) · [Géographie](../../../../../navigation/geographie/README.md) · [Lacs](../../../../../navigation/geographie/lacs.md)
+Archive du dépôt · Version 1 · [Version actuelle](../../README.md)
 
 Le lac Tahoe est un lac de montagne de la Sierra Nevada. Ses eaux claires atteignent environ 501 m au point le plus profond. 〔1〕
 
@@ -19,8 +19,3 @@ Le Lake Tahoe Hydro Mapper réunit ces observations dans une carte interactive d
 ## Sources
 
 1. U.S. Geological Survey, Nevada Water Science Center, Lake Tahoe Hydro Mapper · Relevé documentaire du 21 décembre 2026 — https://www.usgs.gov/media/images/lake-tahoe-hydro-mapper — Rubrique « Detailed Description », quatre paragraphes, notice datée d’avril 2022 environ
-
-## Versions et données
-
-- [Fiche structurée (JSON)](record.json)
-- [Historique (JSON)](history.json)

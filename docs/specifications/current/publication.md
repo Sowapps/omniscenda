@@ -1,5 +1,19 @@
 # Publication, custody and reuse
 
+## Publication signals
+
+The private instance owner runs `python3 -IB app/bin/publication-signals.py --home ABSOLUTE_DIRECTORY`. This read-only CLI lists eligible native decisions in the common catalogue. Its JSON `items` give the D09 decision ID, article ID and revision, and a withdrawal flag. Unavailable or unsafe stores fail. There is no HTTP exposure or Git access.
+
+The shared decision and article records form a durable signal regardless of programme, import, incidental result, request, discovery or contribution provenance. Multiple origins yield one signal. Require a controlling applied approval, matching proposal, article binding and completed subject and wiki effects. D09 also excludes a revision copied from a prior producer. The signal excludes unpublished data except explicit applied withdrawals. Recheck the live decision and projection before committing.
+
+## Targeted generation
+
+After verifying the full parent and inventory, the [projection](../../../tools/dev/campaign-projection.py) regenerates affected records, incoming links, navigation, current and historic Markdown and application metadata. Both modes share the [page renderer](../../../tools/dev/knowledge-navigation.py) and inventory serializer. The targeted mode selects affected pages and reuses unchanged digests. It returns replacements and deletions. Pass `mode="full"` to rebuild from the same authorized input. Both paths reject inconsistent history and links without writing the checkout.
+
+Run `python3 -IB tools/dev/tests/benchmark-campaign-projection.py --installed 1000 10000` for one change on copies of the installed edition and synthetic trees. Compare the output byte for byte. The benchmark reports logical bytes read and rewritten and elapsed projection and write time. It excludes Git and distribution. The full baseline and shared indexes still grow with the catalogue.
+
+## Release boundaries
+
 Follow each accepted decision through the applied revision and the intended public edition. Check the actual reader under its policy. Use [acquisition](acquisition.md), [the catalogue procedure](../../../app/catalogue/README.md), [reading](../../../app/manual/reader.md) and [maintenance](../../../app/manual/maintenance.md). Keep project-held support available to authorized verification separately from what the public may read or export.
 
 The repository loader verifies the inventory, overlays local state and honors local restrictions. A draft, a decision, an applied public projection, a repository entry, a hosted article and an export are distinct checkpoints. Check earlier citations, source restrictions and conflicting local identities on upgrade, withdrawal and restore. The shipped projection by itself does not contain every private decision, original evidence byte, grant or media entitlement. No subsequent release can be inferred solely from its checksum.
@@ -9,6 +23,12 @@ Use the bundled holds, project, paths, reader, lineage, return and reconciliatio
 The offline [reader tools](../../../app/manual/reader.md#offline-package-lifecycle) compare local packages, refresh a copy, manage a private repository and check reuse grants. Check eligibility again after a notice. The repository candidate omits the instance’s reserved paths. Match actual aliases and unavailable routes separately.
 
 The [route recovery tool](../../../tools/dev/catalogue-routes.md) binds the exact closed public snapshot and inventory to a private reservation file. It restores an inert reader input with inactive owners and alias claims. An unmatched snapshot, conflicting owner or changed input is refused. Repeating an identical recovery keeps the existing output.
+
+## Supervised synchronization
+
+The private instance owner runs the [local synchronizer](../../../tools/dev/publication-sync.py) from a dedicated reviewed feature checkout. See the [command and recovery procedure](../../../tools/dev/README.md#follow-applied-publications). A bounded watcher or a single drain consumes the latest producing revision per in-scope subject. It uses the common decision reader and public projection with a SQLite writer reservation from final post-hook validation through promotion. Git preparation and hooks leave editorial writes available. It does not expose a Git interface to the application. No password, service credential or private review enters the commit.
+
+One eligible subject advances the branch by one commit. A withdrawal and required incoming link corrections, or new linked targets, can share one atomic commit when the entire dependency group is approved and in scope. A newer decision supersedes a pending one. A revision already installed or delivered is skipped. A lead without supported sections or a history with unusable revisions is deferred. Try other complete changes before reporting unresolved work. An implicit loss of visibility or changed bytes for an installed revision blocks delivery in scope. While a newer edition awaits delivery, every previously installed revision and its event must remain visible and identical. A concurrent change during selection defers the poll. Restoration checks alias availability before selection. Never infer withdrawal authority from missing content. An explicit withdrawal removes the projection. Restoration checks reachable history for the stable dossier and requires identical prior editions and events, the previous group, alias and filename. An incomplete clone or conflicting metadata requires reconciliation. A withdrawal superseded before observation cannot create a retrospective Git commit. The journal stores scope, head, pending action and latest deliveries. Replay after a branch advance verifies the original transaction even if editorial authority has since changed. Multiple provenance labels never multiply commits.
 
 ## Campaign commits
 

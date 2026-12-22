@@ -11,7 +11,9 @@ final class ReadingHistory
     private const UNAVAILABLE = 'Article or revision unavailable.';
     private const DIFF_LIMIT = 240;
 
-    public static function read(array $state, string $lang, string $id, ?int $from = null, ?int $to = null): array
+    public static function read(array $state, string $lang, string $id, ?int $from = null, ?int $to = null,
+        ?callable $formatFact = null,
+    ): array
     {
         $referenceHolds = [];
         $publications = [];
@@ -110,7 +112,7 @@ final class ReadingHistory
         if ($before !== null && $from !== $to) {
             $beforeOmissions = $omissions[$from] ?? [];
             $afterOmissions = $omissions[$to] ?? [];
-            $changes = self::changes($before, $article, $head, $beforeOmissions, $afterOmissions);
+            $changes = self::changes($before, $article, $head, $beforeOmissions, $afterOmissions, $formatFact);
             $comparisonOmitted = $beforeOmissions !== [] || $afterOmissions !== [];
             $project = static fn(int $revision): array => $revision === $current ? $visible
                 : Subject::index(Visitor::project(array_replace($catalog, [$id => $snapshots[$revision]]), $lang, false));
@@ -310,7 +312,7 @@ final class ReadingHistory
     }
 
     private static function changes(
-        array $before, array $after, array $head, array $beforeOmissions, array $afterOmissions,
+        array $before, array $after, array $head, array $beforeOmissions, array $afterOmissions, ?callable $formatFact,
     ): array
     {
         $previous = self::fields($before);
@@ -337,7 +339,7 @@ final class ReadingHistory
             $matches = ReadingHistoryFields::acrossRevisions($oldItems, $newItems, $head[$collection], $collection);
             foreach ($oldItems as $index => $item) {
                 if (isset($matches[$index]) || !isset($afterOmissions[$collection])) {
-                    $change = self::fieldChange($collection, $item, $newItems[$matches[$index] ?? -1] ?? null);
+                    $change = self::fieldChange($collection, $item, $newItems[$matches[$index] ?? -1] ?? null, $formatFact);
                     if ($change !== null) {
                         $changes[] = $change;
                     }
@@ -345,20 +347,25 @@ final class ReadingHistory
             }
             if (!isset($beforeOmissions[$collection])) {
                 foreach (array_diff_key($newItems, array_flip($matches)) as $item) {
-                    $changes[] = self::fieldChange($collection, null, $item);
+                    $changes[] = self::fieldChange($collection, null, $item, $formatFact);
                 }
             }
         }
         return $changes;
     }
 
-    private static function fieldChange(string $collection, ?array $before, ?array $after): ?array
+    private static function fieldChange(string $collection, ?array $before, ?array $after, ?callable $formatFact): ?array
     {
         $label = $collection === 'sections' ? 'heading' : 'label';
         $old = self::fieldValue($collection, $before);
         $new = self::fieldValue($collection, $after);
         if ($old === $new && ($before[$label] ?? null) === ($after[$label] ?? null)) {
             return null;
+        }
+        // Detect changes on the complete record. Format the public comparison before truncation.
+        if ($collection === 'facts' && $formatFact !== null) {
+            $old = self::fieldValue($collection, $before, $formatFact);
+            $new = self::fieldValue($collection, $after, $formatFact);
         }
         $change = ['kind' => $collection === 'sections' ? 'text' : 'fact',
             'field' => self::bounded($after[$label] ?? $before[$label]),
@@ -370,7 +377,7 @@ final class ReadingHistory
         return $change;
     }
 
-    private static function fieldValue(string $collection, ?array $item): string
+    private static function fieldValue(string $collection, ?array $item, ?callable $formatFact = null): string
     {
         if ($item === null) {
             return '';
@@ -380,6 +387,9 @@ final class ReadingHistory
             return $item['text'] . ' [' . $refs . ']';
         }
         $value = is_bool($item['value']) ? ($item['value'] ? 'true' : 'false') : (string)$item['value'];
+        if ($formatFact !== null) {
+            return $formatFact($value, $item);
+        }
         $qualifiers = array_filter([$item['status'], $item['reason'], $item['presentation'] ?? '', $refs],
             static fn(string $part): bool => $part !== '');
         return $value . ' [' . implode(' · ', $qualifiers) . ']';

@@ -43,14 +43,15 @@ def validate(manifest):
         require(job['type'] in ['executor','reviewer'],'Only delivery and review tasks can be delegated')
         require(re.fullmatch('[a-f0-9]{40}',job['base']),'Specify the reviewed product commit')
         require(job['provider'] in ('codex','claude'),'Explicit provider required')
-        if job['provider']=='codex':
-            require(job.setdefault('isolation','native')=='native','Codex requires native isolation')
-            job.setdefault('seconds',900)
-            require(type(job['seconds']) is int and 1<=job['seconds']<=3600,
-                    'Specify a native batch timeout between 1 and 3600 seconds')
-        else:
-            require('seconds' not in job,'The batch timeout is only available for Codex')
-            require(job.get('isolation','bubblewrap')=='bubblewrap','Unsupported Claude isolation')
+        require(job.setdefault('isolation','native')=='native','Native client required')
+        job.setdefault('seconds',900)
+        require(type(job['seconds']) is int and 1<=job['seconds']<=3600,
+                'Specify a native batch timeout between 1 and 3600 seconds')
+        if job['provider']=='claude':
+            require(job['type']=='reviewer','Claude is available for batch review only')
+            context=job.get('public_context')
+            require(isinstance(context,str) and context.strip() and len(context.encode())<=64*1024,
+                    'Supply explicit public_context of up to 64 KiB for Claude review')
         require(re.fullmatch('[a-zA-Z0-9][a-zA-Z0-9._-]{0,79}',job['model']),'Invalid model')
         require(job['effort'] in ('low','medium','high','xhigh'),'Invalid effort')
         require(isinstance(job['brief'],str) and 0<len(job['brief'].strip())<=24000,'Missing task brief')

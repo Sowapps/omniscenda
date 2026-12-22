@@ -1,4 +1,4 @@
-"""Offline five-channel provenance checks using synthetic records and no credentials."""
+"""Offline provenance and publication signal checks using synthetic records and no credentials."""
 from concurrent.futures import ThreadPoolExecutor
 from contextlib import closing
 from itertools import count
@@ -6,6 +6,7 @@ import json
 from pathlib import Path
 import runpy
 import shutil
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -42,7 +43,7 @@ class OriginsTests(unittest.TestCase):
         self.grant(self.curator, ["A19", "A21", "A22", "A23", "L01", "L02", "L03"])
         self.grant(self.worker, ["A08", "A27", "A10", "A18"], kind="service", controller=self.curator)
         self.grant(self.reviewer, ["D01", "D02", "D04", "P14"])
-        self.grant(self.validator, ["D06", "D07", "D13"])
+        self.grant(self.validator, ["D06", "D07", "D11", "D12", "D13", "D15"])
         self.enterContext(patch.object(v1_api, "identity", side_effect=lambda _, message, now: (
             v1_api.FOUNDER if message["fixtureActor"] == "founder" else {"id": message["fixtureActor"]}, None,
         )))
@@ -77,30 +78,54 @@ class OriginsTests(unittest.TestCase):
             self.call(actor, op, **data)
         self.assertEqual(failure.exception.status, status)
 
-    def approve(self, case, claims):
+    def record_decision(self, case, claims, outcome="approve", predecessor=None):
         review = self.call(self.reviewer, "D02", id=case["id"], revision=case["revision"], duration=120)
         assessed = self.call(self.reviewer, "D04", id=review["id"], revision=review["revision"],
                              assignmentId=review["assignment"]["id"], evidenceInspected=[self.evidence],
                              findings=[dict(claimId=c["id"], verdict="supported", evidence=c["evidence"],
                                             reason="Supported by the fictional register") for c in claims],
-                             recommendation="approve", reason="Independent fixture assessment")
+                             recommendation=outcome, reason="Independent fixture assessment")
         preview = self.call(self.validator, "D06", kind=case["kind"], subjectId=case["subjectId"],
                             revision=case["subjectRevision"], reviewId=case["id"],
-                            reviewRevision=assessed["revision"], outcome="approve")
+                            reviewRevision=assessed["revision"], outcome=outcome)
         self.assertEqual(preview["status"], "ready", preview.get("reason"))
-        decision = self.call(self.validator, "D07", previewId=preview["id"], reason="Approve synthetic subject")
+        if predecessor:
+            return self.call(self.validator, "D12", id=predecessor, previewId=preview["id"],
+                             reason="Reconsider synthetic subject")
+        return self.call(self.validator, "D07", previewId=preview["id"], reason="Decide synthetic subject")
+
+    def approve(self, case, claims):
+        decision = self.record_decision(case, claims)
         applied = self.call(self.validator, "D13", id=decision["id"], decisionId=decision["id"],
                             revision=case["subjectRevision"])
         self.assertEqual(applied["decision"]["status"], "applied")
         return applied["subject"]
 
-    def publish(self, draft):
+    def submit(self, draft):
         coordinates = dict(id=draft["id"], revision=draft["revision"])
         check = self.call(self.curator, "P07", **coordinates)
         submitted = self.call(self.curator, "P08", **coordinates, checkId=check["checkId"])
         self.assertTrue(submitted["submitted"], submitted)
-        return self.approve(dict(id=submitted["reviewId"], revision=1, kind="proposal",
-                                 subjectId=draft["id"], subjectRevision=submitted["revision"]), draft["claims"])
+        return dict(id=submitted["reviewId"], revision=1, kind="proposal",
+                    subjectId=draft["id"], subjectRevision=submitted["revision"])
+
+    def publish(self, draft):
+        return self.approve(self.submit(draft), draft["claims"])
+
+    def run_signals(self, home=None):
+        command = Path(v1_api.__file__).with_name("publication-signals.py")
+        return subprocess.run([sys.executable, "-IB", str(command), "--home", str(home or self.home)],
+                              capture_output=True, text=True, timeout=5)
+
+    def signals(self):
+        result = self.run_signals()
+        self.assertEqual(result.returncode, 0, result.stderr)
+        return json.loads(result.stdout)["items"]
+
+    def signal_of(self, proposal, *, withdrawn=False):
+        detail = self.call(self.curator, "D09", id=proposal["decisionId"])
+        self.assertIs(detail["producedCurrentArticle"], True)
+        return dict(decisionId=detail["decision"]["id"], article=detail["article"], withdrawn=withdrawn)
 
     def import_result(self):
         line = {"name": "shade", "text": "The fictional lantern has a blue shade.",
@@ -168,6 +193,7 @@ class OriginsTests(unittest.TestCase):
         imported = self.import_result()
         manual, case = self.manual_programme(self.evidence)
         manual = self.approve(case, manual["claims"])
+        self.assertEqual(self.signals(), [])
         claims = manual["claims"] + imported["claims"]
         contribution = dict(statement="The fictional lantern is recorded.", title="Fictional Lantern",
                             claims=claims, locale="en")
@@ -212,6 +238,7 @@ class OriginsTests(unittest.TestCase):
                               ["contribution", "programme", "import", "request", "request", "discovery"])
         for origin in history["origins"]:
             self.assertEqual([row["id"] for row in origin["appliedDecisions"]], [approved["decisionId"]])
+        self.assertEqual(self.signals(), [self.signal_of(approved)])
         self.assertNotIn("Private link rationale", json.dumps(history))
         with closing(connect(self.home)) as db:
             ctx = Context(db, self.home, v1_api.FOUNDER, "R02")
@@ -233,6 +260,8 @@ class OriginsTests(unittest.TestCase):
         self.assertEqual(original["article"], latest["article"])
         self.assertIs(original["producedCurrentArticle"], False)
         self.assertIs(latest["producedCurrentArticle"], True)
+        expected = [self.signal_of(corrected)]
+        self.assertEqual(self.signals(), expected)
         history = self.trace(approved)
         change, = history["articleCorrections"]
         self.assertEqual(change["proposalId"], corrected["id"])
@@ -240,6 +269,7 @@ class OriginsTests(unittest.TestCase):
         self.assertEqual(change["decision"]["wikiStatus"], "completed")
 
         self.restore()
+        self.assertEqual(self.signals(), expected)
         self.assertEqual(self.call(self.curator, "P03", token="contribution", **contribution), draft)
         self.assertEqual(self.call(self.curator, "A31", token="manual-binding", **first), receipts[0])
         self.assertEqual(self.trace(approved), history)
@@ -254,6 +284,7 @@ class OriginsTests(unittest.TestCase):
         self.assertNotIn(request["id"], json.dumps(visible))
         self.call(self.founder, "P13", id=self.evidence, revision=2, operation="cite",
                   reason="Withdraw citation", reviewDate="2099-01-01")
+        self.assertEqual(self.signals(), [])
         self.assertEqual([row["channel"] for row in self.trace(approved)["origins"]], ["contribution"])
         self.refused(409, self.curator, "A31", token="manual-binding",
                      reason="Current evidence or use rights unavailable", **first)
@@ -292,6 +323,7 @@ class OriginsTests(unittest.TestCase):
             self.assertEqual(origin["channel"], channel)
             self.assertEqual(origin["proposalRevision"], draft["revision"])
             self.assertEqual(origin["appliedDecisions"][0]["id"], approved["decisionId"])
+            self.assertIn(self.signal_of(approved), self.signals())
 
         # A client-written request context cannot manufacture the discovery origin.
         discovered = self.discovery_request()
@@ -304,6 +336,7 @@ class OriginsTests(unittest.TestCase):
             self.link_request(receipt, draft)
             approved = self.publish(draft)
             self.assertCountEqual([row["channel"] for row in self.trace(approved)["origins"]], channels)
+            self.assertIn(self.signal_of(approved), self.signals())
 
         reported = self.call(self.curator, "A10", origin="import", edition="Synthetic edition 1",
                              accessBasis=self.evidence, claims=manual["claims"], gaps=[])
@@ -325,6 +358,93 @@ class OriginsTests(unittest.TestCase):
         self.assertEqual(origins["contribution"]["appliedDecisions"][0]["id"], approved["decisionId"])
         independent = self.publish(alternative)
         self.assertEqual([row["channel"] for row in self.trace(independent)["origins"]], ["contribution"])
+        self.assertIn(self.signal_of(independent), self.signals())
+
+        reported = self.call(self.curator, "A10", origin="incidental", edition="Synthetic edition 1", accessBasis=self.evidence,
+                             claims=[dict(claim, text="The lantern was returned to the register.")], gaps=[])
+        result = self.approve(reported["review"], reported["result"]["claims"])
+        receipt = self.call(self.curator, "A13", id=result["id"], revision=result["revision"], claimIds=[claim["id"]])
+        incident = self.publish(receipt["proposals"][0]["receipt"])
+        origin, = self.trace(incident)["origins"]
+        self.assertEqual(origin["channel"], "incidental-result")
+        self.assertEqual(origin["appliedDecisions"][0]["id"], incident["decisionId"])
+        self.assertIn(self.signal_of(incident), self.signals())
+
+    def test_signal_requires_applied_effects_and_follows_withdrawal_and_restoration(self):
+        data = dict(title="Fictional Lantern", statement="A lamp was recorded.", locale="en", sources=[self.evidence])
+        draft = self.call(self.curator, "P03", **data)
+        self.assertEqual(self.signals(), [])
+        review = self.submit(draft)
+        decision = self.record_decision(review, draft["claims"])
+        self.assertEqual(self.signals(), [])
+        with patch("v1_public.reserve", side_effect=Problem(409, "Synthetic reservation failure")):
+            receipt = self.call(self.validator, "D13", id=decision["id"], decisionId=decision["id"],
+                                revision=review["subjectRevision"])
+        wiki, = [effect for effect in receipt["effects"] if effect["target"] == "wiki"]
+        self.assertEqual(wiki["status"], "failed")
+        self.assertEqual(self.signals(), [])
+        fixed = self.call(self.validator, "D15", id=decision["id"], receiptId=wiki["id"], revision=wiki["revision"],
+                          reason="Retry the synthetic reservation")
+        self.assertEqual(fixed["status"], "completed")
+        published = self.signal_of(receipt["subject"])
+        self.assertEqual(self.signals(), [published])
+
+        draft = self.call(self.curator, "P03", type="withdrawal", target=published["article"], **data)
+        withdrawn = self.signal_of(self.publish(draft), withdrawn=True)
+        self.assertEqual(withdrawn["article"], dict(published["article"], revision=2))
+        self.assertEqual(self.signals(), [withdrawn])
+
+        draft = self.call(self.curator, "P03", type="correction", base=withdrawn["article"], **data)
+        restored = self.signal_of(self.publish(draft))
+        self.assertEqual(restored["article"], dict(published["article"], revision=3))
+        store = self.home / "application.sqlite"
+        before = store.read_bytes()
+        self.assertEqual(self.signals(), [restored])
+        self.assertEqual(self.signals(), [restored])
+        self.assertEqual(store.read_bytes(), before)
+
+    def test_signal_refuses_non_private_and_missing_store(self):
+        empty = self.root / "empty"
+        empty.mkdir(mode=0o700)
+        missing = self.run_signals(empty)
+        self.assertNotEqual(missing.returncode, 0)
+        self.assertEqual(missing.stdout, "")
+        self.assertFalse((empty / "application.sqlite").exists())
+        alias = self.root / "alias"
+        alias.symlink_to(self.home, target_is_directory=True)
+        refused = self.run_signals(alias)
+        self.assertNotEqual(refused.returncode, 0)
+        self.assertEqual(refused.stdout, "")
+        self.assertIn("Private instance required.", refused.stderr)
+        exposed = self.root / "exposed"
+        exposed.mkdir()
+        exposed.chmod(0o755)
+        refused = self.run_signals(exposed)
+        self.assertNotEqual(refused.returncode, 0)
+        self.assertIn("Private instance required.", refused.stderr)
+
+    def test_merge_reversal_does_not_attribute_new_revisions_to_old_decisions(self):
+        data = dict(statement="A lamp was recorded.", locale="en", sources=[self.evidence])
+        first = self.signal_of(self.publish(self.call(self.curator, "P03", title="First lamp", **data)))
+        second = self.signal_of(self.publish(self.call(self.curator, "P03", title="Second lamp", **data)))
+        self.assertCountEqual(self.signals(), [first, second])
+        merge = self.publish(self.call(self.curator, "P03", type="merge", title="Combined lamp",
+                                       target=first["article"], base=second["article"], **data))
+        merged = self.signal_of(merge)
+        self.assertEqual(self.signals(), [merged])
+        predecessor = merged["decisionId"]
+        case = self.call(self.validator, "D11", id=predecessor, revision=merge["revision"],
+                         configurationRevision=0, scope="replacement", reason="Reassess the synthetic merge")["review"]
+        decision = self.record_decision(case, merge["claims"], outcome="hold", predecessor=predecessor)
+        self.assertEqual(self.signals(), [])
+        applied = self.call(self.validator, "D13", id=decision["id"], decisionId=decision["id"],
+                            revision=case["subjectRevision"])
+        self.assertEqual([effect["status"] for effect in applied["effects"]], ["completed", "completed"])
+        self.assertEqual(self.signals(), [])
+        for original in (first, second):
+            detail = self.call(self.curator, "D09", id=original["decisionId"])
+            self.assertEqual(detail["article"], dict(original["article"], revision=3))
+            self.assertIs(detail["producedCurrentArticle"], False)
 
 
 if __name__ == "__main__":

@@ -30,13 +30,13 @@ final class Visitor
                 ARRAY_FILTER_USE_BOTH
             ));
             if (!$identity->isSuccessful() || array_diff($needed, $actor['actions'] ?? [])) {
-                return new JsonResponse(['error'=>'Full reader access required.'], 403);
+                return self::denied($path, 'Full reader access required.');
             }
         } elseif ($mode !== false && $mode !== 'public') {
             if ($mode === 'restricted' && preg_match('~^/(fr|en)/wiki(?:/|$)~', $path, $language)) {
                 return new Response('', 303, ['Location'=>'/reader/versions?lang='.$language[1]]);
             }
-            return new JsonResponse(['error'=>'Reader unavailable.'], 403);
+            return self::denied($path, 'Reader unavailable.');
         }
         if (getenv('OS_PAGE_MODE') === 'legacy' && $path === '/api/reader/package'
             && PageHttp::requestsPackage($request)) {
@@ -89,6 +89,15 @@ final class Visitor
             ]);
         }
         return new JsonResponse(['lang'=>$lang, 'articles'=>$articles]);
+    }
+
+    private static function denied(string $path, string $error): Response
+    {
+        if (!str_starts_with($path, '/api/') && preg_match(ReadingHttp::ROUTE, $path, $route)
+            && $route[1] === 'history') {
+            return PageHttp::deniedHistory(substr($path, 1, 2));
+        }
+        return new JsonResponse(['error'=>$error], 403);
     }
 
     /** The caller supplies one current state, including current restrictions. */

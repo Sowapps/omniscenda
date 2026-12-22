@@ -122,6 +122,16 @@ def navigation():
             headers, body = web_exchange(home, wiki, method="HEAD", reader="restricted", status=303)
             assert headers["location"] == f"/reader/versions?lang={language}" and body == ""
 
+            history = f"/{language}/history/{hidden['id']}"
+            for mode, status in (("public", 404), ("restricted", 403)):
+                headers, body = web_exchange(home, history, method="HEAD", reader=mode, status=status,
+                                             accept_language=other)
+                assert headers["content-type"].startswith("text/html") and headers["content-language"] == language
+                assert body == "" and "location" not in headers
+            api = f"/api/reader/history/{hidden['id']}?lang={language}"
+            headers, body = web_exchange(home, api, method="HEAD", reader="restricted", status=403)
+            assert headers["content-type"].startswith("application/json") and body == ""
+
             headers, _ = web_exchange(home, f"/{language}/", pages="legacy", status=302)
             legacy = f"/reader/?lang={language}"
             assert headers["location"] == legacy
