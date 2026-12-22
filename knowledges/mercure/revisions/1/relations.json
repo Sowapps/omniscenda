@@ -1,0 +1,11 @@
+[
+  {
+    "kind": "related_to",
+    "label": "Terre",
+    "refs": [
+      "source-f470835410793a8a74500ef3",
+      "source-9219c1922fc22cc80e49e987"
+    ],
+    "target": "article-73f6587bf3db0c986127be53"
+  }
+]

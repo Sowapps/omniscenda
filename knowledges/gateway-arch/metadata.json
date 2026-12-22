@@ -1,0 +1,51 @@
+{
+  "allowed": true,
+  "facts": [
+    {
+      "id": "measure",
+      "label": "Hauteur",
+      "reason": "",
+      "refs": [
+        "source-706f57651a4f7bb0ac38a3e1"
+      ],
+      "status": "documented",
+      "value": "192 m"
+    }
+  ],
+  "id": "article-f1d55dc9cf036841aabb9d35",
+  "kind": "subject",
+  "lang": "fr",
+  "leadRefs": [
+    "source-706f57651a4f7bb0ac38a3e1",
+    "source-68c6d6c3971f48e168caa258"
+  ],
+  "policy": {
+    "attribution": "Gateway Arch",
+    "export": false,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "revision": 1,
+  "sections": [
+    {
+      "id": "sec-1",
+      "refs": [
+        "source-706f57651a4f7bb0ac38a3e1",
+        "source-68c6d6c3971f48e168caa258"
+      ]
+    },
+    {
+      "id": "sec-2",
+      "refs": [
+        "source-706f57651a4f7bb0ac38a3e1",
+        "source-68c6d6c3971f48e168caa258"
+      ]
+    }
+  ],
+  "slug": "article-f1d55dc9cf036841aabb9d35",
+  "type": "Monument",
+  "variants": {}
+}

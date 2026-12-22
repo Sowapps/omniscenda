@@ -10,6 +10,10 @@ The offline [reader tools](../../../app/manual/reader.md#offline-package-lifecyc
 
 The [route recovery tool](../../../tools/dev/catalogue-routes.md) binds the exact closed public snapshot and inventory to a private reservation file. It restores an inert reader input with inactive owners and alias claims. An unmatched snapshot, conflicting owner or changed input is refused. Repeating an identical recovery keeps the existing output.
 
+## Knowledge source and delivery
+
+The repository [knowledge catalogue](../../../knowledges/README.md) is the source for 104 subjects with 106 public revisions and the bilingual project article. Each subject carries Markdown, structured metadata, links, citations and history. [Build the application projection](../../../tools/dev/knowledge.md) and verify byte parity before installation. The installed reader continues to use the self-contained files under app/catalogue. A mismatch fails worktree and staged checks. Neither private supporting notes nor instance reservations belong in the public directory.
+
 ## Historical source · e914c31
 
 Preserved for comparison. Follow the active contracts above.

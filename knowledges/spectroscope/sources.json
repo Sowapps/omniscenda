@@ -1,0 +1,47 @@
+[
+  {
+    "edition": "Relevé documentaire du 21 décembre 2026",
+    "id": "source-87a363334dd5e7f90ecd48b4",
+    "locator": "https://jwst-docs.stsci.edu/jwst-near-infrared-spectrograph/nirspec-observing-modes/nirspec-bright-object-time-series-spectroscopy — Disperser and filter combinations, PRISM/CLEAR and G140H",
+    "policy": {
+      "attribution": "STScI · NIRSpec Bright Object Time-Series Spectroscopy · Relevé documentaire du 21 décembre 2026",
+      "export": false,
+      "quote": false,
+      "read": true,
+      "reference": true,
+      "revoked": false
+    },
+    "title": "STScI · NIRSpec Bright Object Time-Series Spectroscopy · Relevé documentaire du 21 décembre 2026",
+    "url": ""
+  },
+  {
+    "edition": "Relevé documentaire du 21 décembre 2026",
+    "id": "source-5ebe4d8587c32c3496e0c12c",
+    "locator": "https://science.nasa.gov/asset/webb/spectroscopy-modes-of-webbs-scientific-instruments/ — Description of spectroscopy and brightness by wavelength",
+    "policy": {
+      "attribution": "NASA · Spectroscopy Modes of Webb’s Scientific Instruments · Relevé documentaire du 21 décembre 2026",
+      "export": false,
+      "quote": false,
+      "read": true,
+      "reference": true,
+      "revoked": false
+    },
+    "title": "NASA · Spectroscopy Modes of Webb’s Scientific Instruments · Relevé documentaire du 21 décembre 2026",
+    "url": ""
+  },
+  {
+    "edition": "Relevé documentaire du 21 décembre 2026",
+    "id": "source-ea7699113cddd9c8200db007",
+    "locator": "https://dms.cosmos.esa.int/COSMOS/doc_fetch.php?id=3101799#page=1 — Gratings and resolving power",
+    "policy": {
+      "attribution": "ESA · NIRSpec · Relevé documentaire du 21 décembre 2026",
+      "export": false,
+      "quote": false,
+      "read": true,
+      "reference": true,
+      "revoked": false
+    },
+    "title": "ESA · NIRSpec · Relevé documentaire du 21 décembre 2026",
+    "url": ""
+  }
+]

@@ -4,7 +4,7 @@
 
 The [requirements](../project/requirements.md) and [decision chronology](../decisions/recovered.md) govern the comparison. The original project organization table (D05) provisionally named `knowledge/` at the repository root after J01 and pilot authorization. Keep the root light. The same table provides for `ai/`, `communication/`, `legal/`, `tests/` and host integration when real deliverables require them. Documentation responsibilities include project, governance, research, sources, reports, guides and specifications. Restricted evidence needs its own custody controls.
 
-F17 prefers a directory with Markdown, assets and metadata for each item. It leaves the list and schema open. W04-T0 illustrates sharded record families under `corpus/units`, `claims`, `evidence` and `decisions`. D30 selects individual JSON records for a first prototype. It does not ratify those literal paths. The later operator request names `knowledges`. Keep the singular, plural and illustrative paths distinct until the permanent root is settled. Treat the observed installation path as a delivery interface.
+F17 prefers a directory with Markdown, assets and metadata for each item. It leaves the list and schema open. W04-T0 illustrates sharded record families under `corpus/units`, `claims`, `evidence` and `decisions`. D30 selects individual JSON records for a first prototype. It does not ratify those literal paths. The later operator request names `knowledges`. Under the full adaptation request the [reference implementation](../../tools/dev/knowledge.md) uses [knowledges/](../../knowledges/README.md) at the root. The application directory is its generated delivery interface. The reversible experiment below remains a separate test of the original pinned edition.
 
 ## Design evidence to carry forward
 
@@ -48,7 +48,7 @@ JSON carries the reconstructable data in this experiment. Markdown is derived. T
 
 ## Conditions before migration
 
-1. Decide the authoritative root and the boundary between editable records and installable projections. Compare D01, D05, D29, D30, F17 and the later plural request. Retain the application-only installation contract. Eliminate independent edits to two copies.
+1. Verify the source and installation projection together. Enforce byte equality and keep the application-only installation contract.
 2. On two fresh installations and an upgraded one, compare each public revision, content field, language, relation, reference, reverse link, address, alias, redirect, access denial, export and notice. Include homonyms, corrected citations, missing media, expiry, current withdrawals and private overlays.
 3. Rebuild the private chain separately from a controlled backup. Reconcile all proposals, decisions, supporting records and digests. Test replacing an unsuitable source without losing a supported subject. Block only unsupported claims and restricted actions. Keep the decision to release material separate.
 4. Inject a missing or altered blob, stale manifest, unauthorized path, conflicting write and interrupted restore. Repeat without duplicates. Restore the previous distribution under current restrictions. Require independent review of the [comparison receipt](../../tools/dev/reconcile-catalogues.md) and reader results.

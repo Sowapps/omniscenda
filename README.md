@@ -1,5 +1,7 @@
 # Omniscenda
 
+[Browse the knowledge catalogue](knowledges/README.md) · [Build and verify the installed articles](tools/dev/knowledge.md)
+
 **Omniscenda (OS)** is a knowledge base for people and software. Read about a subject in the wiki, look up individual facts in its technical record, or query the same information through the API. Each view helps you follow a claim back to its sources and see what remains uncertain.
 
 When a question has only a partial answer, you can request the missing detail. Contributors can build on existing evidence, propose corrections and review changes. The history preserves earlier revisions and the reasons behind decisions.

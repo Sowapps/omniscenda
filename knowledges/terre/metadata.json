@@ -1,0 +1,51 @@
+{
+  "allowed": true,
+  "facts": [
+    {
+      "id": "measure",
+      "label": "Rayon moyen volumétrique",
+      "reason": "",
+      "refs": [
+        "source-342cb54ce3523cef9eedc017"
+      ],
+      "status": "documented",
+      "value": "6 371,000 km"
+    }
+  ],
+  "id": "article-73f6587bf3db0c986127be53",
+  "kind": "subject",
+  "lang": "fr",
+  "leadRefs": [
+    "source-342cb54ce3523cef9eedc017",
+    "source-e2a342821f3efa8251c94ff3"
+  ],
+  "policy": {
+    "attribution": "Terre",
+    "export": false,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "revision": 1,
+  "sections": [
+    {
+      "id": "sec-1",
+      "refs": [
+        "source-342cb54ce3523cef9eedc017",
+        "source-e2a342821f3efa8251c94ff3"
+      ]
+    },
+    {
+      "id": "sec-2",
+      "refs": [
+        "source-342cb54ce3523cef9eedc017",
+        "source-e2a342821f3efa8251c94ff3"
+      ]
+    }
+  ],
+  "slug": "article-73f6587bf3db0c986127be53",
+  "type": "Planète",
+  "variants": {}
+}

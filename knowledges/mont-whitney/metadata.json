@@ -1,0 +1,48 @@
+{
+  "allowed": true,
+  "facts": [
+    {
+      "id": "measure",
+      "label": "Altitude",
+      "reason": "",
+      "refs": [
+        "source-946452279419da29bfccd1ec"
+      ],
+      "status": "documented",
+      "value": "4 421 m"
+    }
+  ],
+  "id": "article-098fdf58d6ba713a5ec929d2",
+  "kind": "subject",
+  "lang": "fr",
+  "leadRefs": [
+    "source-946452279419da29bfccd1ec"
+  ],
+  "policy": {
+    "attribution": "Mont Whitney",
+    "export": false,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "revision": 1,
+  "sections": [
+    {
+      "id": "sec-1",
+      "refs": [
+        "source-946452279419da29bfccd1ec"
+      ]
+    },
+    {
+      "id": "sec-2",
+      "refs": [
+        "source-946452279419da29bfccd1ec"
+      ]
+    }
+  ],
+  "slug": "article-098fdf58d6ba713a5ec929d2",
+  "type": "Montagne",
+  "variants": {}
+}

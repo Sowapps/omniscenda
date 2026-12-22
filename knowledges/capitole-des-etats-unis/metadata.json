@@ -1,0 +1,51 @@
+{
+  "allowed": true,
+  "facts": [
+    {
+      "id": "measure",
+      "label": "Hauteur",
+      "reason": "",
+      "refs": [
+        "source-24c4aa0bdaeca63ec9d00875"
+      ],
+      "status": "documented",
+      "value": "87,8 m"
+    }
+  ],
+  "id": "article-b4d4d10b0782f31fcb5ca232",
+  "kind": "subject",
+  "lang": "fr",
+  "leadRefs": [
+    "source-24c4aa0bdaeca63ec9d00875",
+    "source-e7acae68f9db956aa7730243"
+  ],
+  "policy": {
+    "attribution": "Capitole des États-Unis",
+    "export": false,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "revision": 1,
+  "sections": [
+    {
+      "id": "sec-1",
+      "refs": [
+        "source-24c4aa0bdaeca63ec9d00875",
+        "source-e7acae68f9db956aa7730243"
+      ]
+    },
+    {
+      "id": "sec-2",
+      "refs": [
+        "source-24c4aa0bdaeca63ec9d00875",
+        "source-e7acae68f9db956aa7730243"
+      ]
+    }
+  ],
+  "slug": "article-b4d4d10b0782f31fcb5ca232",
+  "type": "Bâtiment",
+  "variants": {}
+}

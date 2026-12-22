@@ -74,7 +74,7 @@ Validate stored addresses against the running reader, including aliases and lang
 
 Extend the [independent restore and history checks](../current/acquisition.md#reversible-storage-checks) to future inventories, real aliases, composed media and active private overlays. Reconcile any loss with the applicable authority before accepting a migration.
 
-Eliminate the differences in the [homonym and withdrawal trial](../current/acquisition.md#reversible-storage-checks) before claiming route continuity on a new installation. Preserve private ownership, withdrawn claims and policy state independently of public article files.
+Verify the [paired route recovery](../current/publication.md) during future live cutovers and preserve newer inactive claims even if an older delivery is restored.
 
 ## Historical source · e914c31
 

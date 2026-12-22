@@ -1,0 +1,48 @@
+{
+  "allowed": true,
+  "facts": [
+    {
+      "id": "measure",
+      "label": "Date de publication",
+      "reason": "",
+      "refs": [
+        "source-e66782fa608ea01933c4bad4"
+      ],
+      "status": "documented",
+      "value": "octobre 2008"
+    }
+  ],
+  "id": "article-f40cbfb7db3242c080cc6fdb",
+  "kind": "subject",
+  "lang": "fr",
+  "leadRefs": [
+    "source-e66782fa608ea01933c4bad4"
+  ],
+  "policy": {
+    "attribution": "RFC 5321 — Transport du courrier électronique par SMTP",
+    "export": false,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "revision": 1,
+  "sections": [
+    {
+      "id": "sec-1",
+      "refs": [
+        "source-e66782fa608ea01933c4bad4"
+      ]
+    },
+    {
+      "id": "sec-2",
+      "refs": [
+        "source-e66782fa608ea01933c4bad4"
+      ]
+    }
+  ],
+  "slug": "article-f40cbfb7db3242c080cc6fdb",
+  "type": "Spécification Internet",
+  "variants": {}
+}

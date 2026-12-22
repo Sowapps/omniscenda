@@ -10,7 +10,7 @@ The [paired reservation rehearsal](../current/publication.md) checks homonyms, a
 
 ## Complete data adaptation
 
-The [22 December operator correction](../../decisions/README.md) extends the trial to all real records. Use the requested root `knowledges/` and one directory per identity. Retain all revisions, Markdown content, structured metadata, links, citations, policy and any media, including both project languages. Build the application projection from that root and detect drift before integration. Keep prompts and coverage distinct. Carry protected decisions, evidence, address ownership and restrictions in their authorized scope. Require an authenticated custody match per citation and preserve original material separately when correcting a gap. Test reconstruction, idempotent retry, upgrade, withdrawals, independent failure and recovery.
+The [22 December operator correction](../../decisions/README.md) is reflected in the [reference tree](../current/publication.md#knowledge-source-and-delivery). Extend the existing checks to future composed records with binary dependencies. Preserve independent evidence custody, changing route reservations and newer restrictions when future editions arrive.
 
 ## Historical source · e914c31
 

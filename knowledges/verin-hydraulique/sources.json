@@ -1,0 +1,32 @@
+[
+  {
+    "edition": "Relevé documentaire du 21 décembre 2026",
+    "id": "source-f3305d1714de81f1c7caf7a2",
+    "locator": "https://openstax.org/books/college-physics-2e/pages/11-5-pascals-principle — Section 11.5, relationship between forces",
+    "policy": {
+      "attribution": "OpenStax · College Physics 2e, Pascal’s Principle · Relevé documentaire du 21 décembre 2026",
+      "export": false,
+      "quote": false,
+      "read": true,
+      "reference": true,
+      "revoked": false
+    },
+    "title": "OpenStax · College Physics 2e, Pascal’s Principle · Relevé documentaire du 21 décembre 2026",
+    "url": ""
+  },
+  {
+    "edition": "Relevé documentaire du 21 décembre 2026",
+    "id": "source-d73a1aeb4de0518e7f3b5b13",
+    "locator": "https://www.gmveurolift.es/en/funcionamiento-de-un-ascensor-hidraulico/ — Definition and motor-pump assembly",
+    "policy": {
+      "attribution": "GMV · How a hydraulic elevator works · Relevé documentaire du 21 décembre 2026",
+      "export": false,
+      "quote": false,
+      "read": true,
+      "reference": true,
+      "revoked": false
+    },
+    "title": "GMV · How a hydraulic elevator works · Relevé documentaire du 21 décembre 2026",
+    "url": ""
+  }
+]

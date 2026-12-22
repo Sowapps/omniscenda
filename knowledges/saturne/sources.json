@@ -1,0 +1,32 @@
+[
+  {
+    "edition": "Relevé documentaire du 21 décembre 2026",
+    "id": "source-f544f3fd4368c4c22095662f",
+    "locator": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/saturnfact.html — Bulk parameters, lignes Volumetric mean radius, Equatorial radius et Polar radius",
+    "policy": {
+      "attribution": "NASA NSSDC — Saturn Fact Sheet · Relevé documentaire du 21 décembre 2026",
+      "export": false,
+      "quote": false,
+      "read": true,
+      "reference": true,
+      "revoked": false
+    },
+    "title": "NASA NSSDC — Saturn Fact Sheet · Relevé documentaire du 21 décembre 2026",
+    "url": ""
+  },
+  {
+    "edition": "Relevé documentaire du 21 décembre 2026",
+    "id": "source-1964e126c6e11f5da91a4556",
+    "locator": "https://science.nasa.gov/saturn/facts/ — Formation, Structure et Rings",
+    "policy": {
+      "attribution": "NASA Science — Saturn: Facts · Relevé documentaire du 21 décembre 2026",
+      "export": false,
+      "quote": false,
+      "read": true,
+      "reference": true,
+      "revoked": false
+    },
+    "title": "NASA Science — Saturn: Facts · Relevé documentaire du 21 décembre 2026",
+    "url": ""
+  }
+]

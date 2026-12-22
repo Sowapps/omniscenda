@@ -1,0 +1,54 @@
+{
+  "allowed": true,
+  "facts": [
+    {
+      "id": "measure",
+      "label": "Hauteur",
+      "reason": "",
+      "refs": [
+        "source-ab52de691c09a5f18a303d40"
+      ],
+      "status": "documented",
+      "value": "442 m"
+    }
+  ],
+  "id": "article-f4adc17e547b8edb75143952",
+  "kind": "subject",
+  "lang": "fr",
+  "leadRefs": [
+    "source-ab52de691c09a5f18a303d40",
+    "source-a8906e7bf5005726b65a95b6",
+    "source-852280c7e483082c6797a132"
+  ],
+  "policy": {
+    "attribution": "Willis Tower",
+    "export": false,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "revision": 1,
+  "sections": [
+    {
+      "id": "sec-1",
+      "refs": [
+        "source-ab52de691c09a5f18a303d40",
+        "source-a8906e7bf5005726b65a95b6",
+        "source-852280c7e483082c6797a132"
+      ]
+    },
+    {
+      "id": "sec-2",
+      "refs": [
+        "source-ab52de691c09a5f18a303d40",
+        "source-a8906e7bf5005726b65a95b6",
+        "source-852280c7e483082c6797a132"
+      ]
+    }
+  ],
+  "slug": "article-f4adc17e547b8edb75143952",
+  "type": "Bâtiment",
+  "variants": {}
+}

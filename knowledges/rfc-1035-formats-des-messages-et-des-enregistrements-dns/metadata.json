@@ -1,0 +1,51 @@
+{
+  "allowed": true,
+  "facts": [
+    {
+      "id": "measure",
+      "label": "Date de publication",
+      "reason": "",
+      "refs": [
+        "source-8301612e7f9a75b58ff5793c"
+      ],
+      "status": "documented",
+      "value": "novembre 1987"
+    }
+  ],
+  "id": "article-0e3b0e1296a45ad6c405d789",
+  "kind": "subject",
+  "lang": "fr",
+  "leadRefs": [
+    "source-8301612e7f9a75b58ff5793c",
+    "source-868ad0b161edee369207e450"
+  ],
+  "policy": {
+    "attribution": "RFC 1035 — Formats des messages et des enregistrements DNS",
+    "export": false,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "revision": 1,
+  "sections": [
+    {
+      "id": "sec-1",
+      "refs": [
+        "source-8301612e7f9a75b58ff5793c",
+        "source-868ad0b161edee369207e450"
+      ]
+    },
+    {
+      "id": "sec-2",
+      "refs": [
+        "source-8301612e7f9a75b58ff5793c",
+        "source-868ad0b161edee369207e450"
+      ]
+    }
+  ],
+  "slug": "article-0e3b0e1296a45ad6c405d789",
+  "type": "Norme Internet",
+  "variants": {}
+}

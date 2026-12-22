@@ -1,0 +1,32 @@
+[
+  {
+    "edition": "Relevé documentaire du 21 décembre 2026",
+    "id": "source-5aefd311dec285c7a948f79f",
+    "locator": "https://www.rfc-editor.org/rfc/rfc9000.txt — En-tête, §§ 1–2 et 23.1, entrées QUIC-INVARIANTS, QUIC-TLS et QUIC-RECOVERY",
+    "policy": {
+      "attribution": "RFC Editor (IETF) — QUIC: A UDP-Based Multiplexed and Secure Transport · Relevé documentaire du 21 décembre 2026",
+      "export": false,
+      "quote": false,
+      "read": true,
+      "reference": true,
+      "revoked": false
+    },
+    "title": "RFC Editor (IETF) — QUIC: A UDP-Based Multiplexed and Secure Transport · Relevé documentaire du 21 décembre 2026",
+    "url": ""
+  },
+  {
+    "edition": "Relevé documentaire du 21 décembre 2026",
+    "id": "source-6b74d635b99e1791be38e4e5",
+    "locator": "https://www.rfc-editor.org/rfc/rfc9000.txt — §§ 1, 9.2–9.4",
+    "policy": {
+      "attribution": "RFC Editor (IETF) — QUIC: A UDP-Based Multiplexed and Secure Transport · Relevé documentaire du 21 décembre 2026",
+      "export": false,
+      "quote": false,
+      "read": true,
+      "reference": true,
+      "revoked": false
+    },
+    "title": "RFC Editor (IETF) — QUIC: A UDP-Based Multiplexed and Secure Transport · Relevé documentaire du 21 décembre 2026",
+    "url": ""
+  }
+]

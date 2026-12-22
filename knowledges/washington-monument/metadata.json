@@ -1,0 +1,54 @@
+{
+  "allowed": true,
+  "facts": [
+    {
+      "id": "measure",
+      "label": "Hauteur",
+      "reason": "",
+      "refs": [
+        "source-deb7b0c46bbdd74f8c43fd75"
+      ],
+      "status": "documented",
+      "value": "169,29 m"
+    }
+  ],
+  "id": "article-5b49a198ff723c47150faca0",
+  "kind": "subject",
+  "lang": "fr",
+  "leadRefs": [
+    "source-deb7b0c46bbdd74f8c43fd75",
+    "source-3b3e9bc11fcfe60cb257649b",
+    "source-ce26d74dfe61cfa032a7e269"
+  ],
+  "policy": {
+    "attribution": "Washington Monument",
+    "export": false,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "revision": 2,
+  "sections": [
+    {
+      "id": "sec-1",
+      "refs": [
+        "source-deb7b0c46bbdd74f8c43fd75",
+        "source-3b3e9bc11fcfe60cb257649b",
+        "source-ce26d74dfe61cfa032a7e269"
+      ]
+    },
+    {
+      "id": "sec-2",
+      "refs": [
+        "source-deb7b0c46bbdd74f8c43fd75",
+        "source-3b3e9bc11fcfe60cb257649b",
+        "source-ce26d74dfe61cfa032a7e269"
+      ]
+    }
+  ],
+  "slug": "article-5b49a198ff723c47150faca0",
+  "type": "Monument",
+  "variants": {}
+}

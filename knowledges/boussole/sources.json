@@ -1,0 +1,47 @@
+[
+  {
+    "edition": "Relevé documentaire du 21 décembre 2026",
+    "id": "source-6318bb2405b3ce077bc5410f",
+    "locator": "https://www.ngdc.noaa.gov/geomag/calculators/help/declinationHelp.html — Accuracy and low horizontal field warnings",
+    "policy": {
+      "attribution": "NOAA NCEI · Magnetic Declination Calculator Help · Relevé documentaire du 21 décembre 2026",
+      "export": false,
+      "quote": false,
+      "read": true,
+      "reference": true,
+      "revoked": false
+    },
+    "title": "NOAA NCEI · Magnetic Declination Calculator Help · Relevé documentaire du 21 décembre 2026",
+    "url": ""
+  },
+  {
+    "edition": "Relevé documentaire du 21 décembre 2026",
+    "id": "source-e227bffb45b83c7db04f327a",
+    "locator": "https://www.ncei.noaa.gov/products/magnetic-declination — Definition and compass orientation",
+    "policy": {
+      "attribution": "NOAA NCEI · Magnetic Declination · Relevé documentaire du 21 décembre 2026",
+      "export": false,
+      "quote": false,
+      "read": true,
+      "reference": true,
+      "revoked": false
+    },
+    "title": "NOAA NCEI · Magnetic Declination · Relevé documentaire du 21 décembre 2026",
+    "url": ""
+  },
+  {
+    "edition": "Relevé documentaire du 21 décembre 2026",
+    "id": "source-7140e461f9a1dcc5b6fa6df9",
+    "locator": "https://www.suunto.com/Products/Compasses/Suunto-A-10/Suunto-A-10-NH-Compass/ — Specifications, compass accuracy",
+    "policy": {
+      "attribution": "Suunto · A-10 NH · Relevé documentaire du 21 décembre 2026",
+      "export": false,
+      "quote": false,
+      "read": true,
+      "reference": true,
+      "revoked": false
+    },
+    "title": "Suunto · A-10 NH · Relevé documentaire du 21 décembre 2026",
+    "url": ""
+  }
+]

@@ -1,0 +1,51 @@
+{
+  "allowed": true,
+  "facts": [
+    {
+      "id": "measure",
+      "label": "Date de signature par Lyndon B. Johnson de la loi fédérale sur les droits civiques de 1964",
+      "reason": "",
+      "refs": [
+        "source-6a414e2ab3ef0da915b8c812"
+      ],
+      "status": "documented",
+      "value": "1964-07-02"
+    }
+  ],
+  "id": "article-b918127281b2d0cee9811b8e",
+  "kind": "subject",
+  "lang": "fr",
+  "leadRefs": [
+    "source-6a414e2ab3ef0da915b8c812",
+    "source-08a8fbd8fd19afe909aa2392"
+  ],
+  "policy": {
+    "attribution": "La loi fédérale sur les droits civiques aux États-Unis (1964)",
+    "export": false,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "revision": 1,
+  "sections": [
+    {
+      "id": "sec-1",
+      "refs": [
+        "source-6a414e2ab3ef0da915b8c812",
+        "source-08a8fbd8fd19afe909aa2392"
+      ]
+    },
+    {
+      "id": "sec-2",
+      "refs": [
+        "source-6a414e2ab3ef0da915b8c812",
+        "source-08a8fbd8fd19afe909aa2392"
+      ]
+    }
+  ],
+  "slug": "article-b918127281b2d0cee9811b8e",
+  "type": "Document historique",
+  "variants": {}
+}

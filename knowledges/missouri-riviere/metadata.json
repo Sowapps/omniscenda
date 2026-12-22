@@ -1,0 +1,51 @@
+{
+  "allowed": true,
+  "facts": [
+    {
+      "id": "measure",
+      "label": "Longueur totale",
+      "reason": "",
+      "refs": [
+        "source-b98f26d4794c663367088cba"
+      ],
+      "status": "documented",
+      "value": "environ 3 770 km"
+    }
+  ],
+  "id": "article-594ad6cf947e5dbb2f5dccdb",
+  "kind": "subject",
+  "lang": "fr",
+  "leadRefs": [
+    "source-b98f26d4794c663367088cba",
+    "source-288dae0904dfc1a1c7e9d381"
+  ],
+  "policy": {
+    "attribution": "Missouri (rivière)",
+    "export": false,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "revision": 1,
+  "sections": [
+    {
+      "id": "sec-1",
+      "refs": [
+        "source-b98f26d4794c663367088cba",
+        "source-288dae0904dfc1a1c7e9d381"
+      ]
+    },
+    {
+      "id": "sec-2",
+      "refs": [
+        "source-b98f26d4794c663367088cba",
+        "source-288dae0904dfc1a1c7e9d381"
+      ]
+    }
+  ],
+  "slug": "article-594ad6cf947e5dbb2f5dccdb",
+  "type": "Rivière",
+  "variants": {}
+}

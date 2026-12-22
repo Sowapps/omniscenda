@@ -104,6 +104,8 @@ On the programme service use A03 to inspect, A05 to simulate without writing and
 
 The delivery CLI uses fixed ZIP member timestamps. A later retry with identical inputs reuses the candidate without replacing its inode. Different output at the same path remains a conflict. The [route trial](../../../tools/dev/tests/catalogue-paths.py) shows why the article ZIP cannot recover reserved names. Paired instance state preserves the tested homonym and withdrawal bindings in an inert preview.
 
+The [source compiler](../../../tools/dev/knowledge.md) expands an authorized delivery into the repository tree and rebuilds the exact application files from the reviewed sources. Preserve prior subject directories and IDs. The 1,000 research prompts and coverage assessments retain their separate workflow.
+
 ## Historical source · e914c31
 
 Preserved for comparison. Follow the active contracts above.

@@ -1,0 +1,32 @@
+[
+  {
+    "edition": "Relevé documentaire du 21 décembre 2026",
+    "id": "source-cf2c46493029ecf65ae80b61",
+    "locator": "https://www.nps.gov/articles/denali-crp-summit-survey.htm — Légende de la première photographie et paragraphes allant des noms de la montagne à l’analyse des données GPS",
+    "policy": {
+      "attribution": "National Park Service, Denali Summit Survey · Relevé documentaire du 21 décembre 2026",
+      "export": false,
+      "quote": false,
+      "read": true,
+      "reference": true,
+      "revoked": false
+    },
+    "title": "National Park Service, Denali Summit Survey · Relevé documentaire du 21 décembre 2026",
+    "url": ""
+  },
+  {
+    "edition": "Relevé documentaire du 21 décembre 2026",
+    "id": "source-479d43c4c934e4fd9249b787",
+    "locator": "https://www.nps.gov/dena/learn/management/upload/Supt-Annual-Report_2015-2017.pdf#page=17 — Page 17 du PDF, corps de la rubrique « GIS: New Height for Denali »",
+    "policy": {
+      "attribution": "National Park Service, Superintendent’s Report 2015–2017 · Relevé documentaire du 21 décembre 2026",
+      "export": false,
+      "quote": false,
+      "read": true,
+      "reference": true,
+      "revoked": false
+    },
+    "title": "National Park Service, Superintendent’s Report 2015–2017 · Relevé documentaire du 21 décembre 2026",
+    "url": ""
+  }
+]

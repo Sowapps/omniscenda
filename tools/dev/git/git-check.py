@@ -54,6 +54,7 @@ def staged():
         if re.search(rb'-{5}BEGIN [A-Z ]*PRIVATE KEY-{5}|github_pat_[a-zA-Z0-9_]{20,}|gh[pousr]_[a-zA-Z0-9]{20,}|/mnt/[a-z]/Users/',content):
             raise ValueError('Review sensitive content: '+name)
     sp.run([sys.executable, '-IB', TOOLS.parent/'spec-integrity.py', '--staged'], cwd=ROOT, check=True)
+    sp.run([sys.executable, '-IB', TOOLS.parent/'knowledge.py', 'check', '--staged'], cwd=ROOT, check=True)
     if specification_review('--cached'):
         raise ValueError('Implementation and specification must be committed together')
     print('Staged paths and content checked. Review the diff, provenance and release rights separately.')

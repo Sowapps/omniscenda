@@ -1,0 +1,32 @@
+[
+  {
+    "edition": "Relevé documentaire du 21 décembre 2026",
+    "id": "source-3d61dd12068fee9f7dabffb9",
+    "locator": "https://www.ordnancesurvey.co.uk/blog/national-park-visualisations — Highest points, Snowdonia",
+    "policy": {
+      "attribution": "Ordnance Survey — OS creates National Park visualisations · Relevé documentaire du 21 décembre 2026",
+      "export": false,
+      "quote": false,
+      "read": true,
+      "reference": true,
+      "revoked": false
+    },
+    "title": "Ordnance Survey — OS creates National Park visualisations · Relevé documentaire du 21 décembre 2026",
+    "url": ""
+  },
+  {
+    "edition": "Relevé documentaire du 21 décembre 2026",
+    "id": "source-077d5742f266cd21d402fe7c",
+    "locator": "https://snowdonrailway.co.uk/news/snowdon-or-yr-wyddfa-everything-you-need-to-know/ — Are Snowdon and Yr Wyddfa the same? et hauteur du sommet",
+    "policy": {
+      "attribution": "Snowdon Mountain Railway — Snowdon or Yr Wyddfa? · Relevé documentaire du 21 décembre 2026",
+      "export": false,
+      "quote": false,
+      "read": true,
+      "reference": true,
+      "revoked": false
+    },
+    "title": "Snowdon Mountain Railway — Snowdon or Yr Wyddfa? · Relevé documentaire du 21 décembre 2026",
+    "url": ""
+  }
+]

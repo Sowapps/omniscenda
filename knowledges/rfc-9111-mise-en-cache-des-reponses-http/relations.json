@@ -1,0 +1,11 @@
+[
+  {
+    "kind": "related_to",
+    "label": "RFC 9110 — Sémantique commune de HTTP",
+    "refs": [
+      "source-1c5af24b6da4c62c07bff790",
+      "source-90ebe09d310f373d1f49f687"
+    ],
+    "target": "article-4edb8873ee9bffdd431e287d"
+  }
+]

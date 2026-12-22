@@ -1,0 +1,32 @@
+[
+  {
+    "edition": "Relevé documentaire du 21 décembre 2026",
+    "id": "source-f9f3291bbcba60f9fe0e7edd",
+    "locator": "https://www.ordnancesurvey.co.uk/blog/national-park-visualisations — Highest points, ligne Cairngorms",
+    "policy": {
+      "attribution": "Ordnance Survey — OS creates National Park visualisations · Relevé documentaire du 21 décembre 2026",
+      "export": false,
+      "quote": false,
+      "read": true,
+      "reference": true,
+      "revoked": false
+    },
+    "title": "Ordnance Survey — OS creates National Park visualisations · Relevé documentaire du 21 décembre 2026",
+    "url": ""
+  },
+  {
+    "edition": "Relevé documentaire du 21 décembre 2026",
+    "id": "source-2f22751e7f25f59ad690560b",
+    "locator": "https://www.mountaineering.scot/activities/hillwalking/car-free-walks — Ben Macdui, itinéraire depuis le centre de ski",
+    "policy": {
+      "attribution": "Mountaineering Scotland — Car-free walks · Relevé documentaire du 21 décembre 2026",
+      "export": false,
+      "quote": false,
+      "read": true,
+      "reference": true,
+      "revoked": false
+    },
+    "title": "Mountaineering Scotland — Car-free walks · Relevé documentaire du 21 décembre 2026",
+    "url": ""
+  }
+]

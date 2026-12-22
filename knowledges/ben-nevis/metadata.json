@@ -1,0 +1,48 @@
+{
+  "allowed": true,
+  "facts": [
+    {
+      "id": "measure",
+      "label": "Altitude",
+      "reason": "",
+      "refs": [
+        "source-994b1a66ecfd9f48fd805c05"
+      ],
+      "status": "documented",
+      "value": "1 345 m"
+    }
+  ],
+  "id": "article-c9c63cea27bb9475a7509c25",
+  "kind": "subject",
+  "lang": "fr",
+  "leadRefs": [
+    "source-994b1a66ecfd9f48fd805c05"
+  ],
+  "policy": {
+    "attribution": "Ben Nevis",
+    "export": false,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "revision": 1,
+  "sections": [
+    {
+      "id": "sec-1",
+      "refs": [
+        "source-994b1a66ecfd9f48fd805c05"
+      ]
+    },
+    {
+      "id": "sec-2",
+      "refs": [
+        "source-994b1a66ecfd9f48fd805c05"
+      ]
+    }
+  ],
+  "slug": "article-c9c63cea27bb9475a7509c25",
+  "type": "Montagne",
+  "variants": {}
+}

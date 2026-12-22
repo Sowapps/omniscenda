@@ -65,7 +65,7 @@ def check(ops, schemas, views):
             errors.append(f"Inconsistent view {view['path']}")
         paths.add(view["path"])
     for directory in [ROOT, DOCS, ROOT / "app", ROOT / "app/manual", ROOT / "app/catalogue",
-                      ROOT / "tools/dev"]:
+                      ROOT / "tools/dev", ROOT / "knowledges"]:
         for page in directory.glob("**/*.md" if directory == DOCS else "*.md"):
             content = page.read_text()
             if page in recovered:

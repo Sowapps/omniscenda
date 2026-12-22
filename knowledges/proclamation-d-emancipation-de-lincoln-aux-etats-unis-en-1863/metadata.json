@@ -1,0 +1,51 @@
+{
+  "allowed": true,
+  "facts": [
+    {
+      "id": "measure",
+      "label": "Date de la proclamation définitive d’émancipation",
+      "reason": "",
+      "refs": [
+        "source-7123a9b2ba13397f45064e58"
+      ],
+      "status": "documented",
+      "value": "1er janvier 1863"
+    }
+  ],
+  "id": "article-3b39e72a74dfd4079a728b56",
+  "kind": "subject",
+  "lang": "fr",
+  "leadRefs": [
+    "source-7123a9b2ba13397f45064e58",
+    "source-cd0679e5284e36627552183e"
+  ],
+  "policy": {
+    "attribution": "Proclamation d’émancipation de Lincoln aux États-Unis en 1863",
+    "export": false,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "revision": 1,
+  "sections": [
+    {
+      "id": "sec-1",
+      "refs": [
+        "source-7123a9b2ba13397f45064e58",
+        "source-cd0679e5284e36627552183e"
+      ]
+    },
+    {
+      "id": "sec-2",
+      "refs": [
+        "source-7123a9b2ba13397f45064e58",
+        "source-cd0679e5284e36627552183e"
+      ]
+    }
+  ],
+  "slug": "article-3b39e72a74dfd4079a728b56",
+  "type": "Document historique",
+  "variants": {}
+}

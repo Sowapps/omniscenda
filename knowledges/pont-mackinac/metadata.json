@@ -1,0 +1,54 @@
+{
+  "allowed": true,
+  "facts": [
+    {
+      "id": "measure",
+      "label": "Longueur totale",
+      "reason": "",
+      "refs": [
+        "source-21106027d1b74507ebba2439"
+      ],
+      "status": "documented",
+      "value": "8 038 m"
+    }
+  ],
+  "id": "article-7d735e475515938d5e43750b",
+  "kind": "subject",
+  "lang": "fr",
+  "leadRefs": [
+    "source-21106027d1b74507ebba2439",
+    "source-070142cab323e57eaa0879e1",
+    "source-6b8f04afccd2ec0626b49644"
+  ],
+  "policy": {
+    "attribution": "Pont Mackinac",
+    "export": false,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "revision": 1,
+  "sections": [
+    {
+      "id": "sec-1",
+      "refs": [
+        "source-21106027d1b74507ebba2439",
+        "source-070142cab323e57eaa0879e1",
+        "source-6b8f04afccd2ec0626b49644"
+      ]
+    },
+    {
+      "id": "sec-2",
+      "refs": [
+        "source-21106027d1b74507ebba2439",
+        "source-070142cab323e57eaa0879e1",
+        "source-6b8f04afccd2ec0626b49644"
+      ]
+    }
+  ],
+  "slug": "article-7d735e475515938d5e43750b",
+  "type": "Pont",
+  "variants": {}
+}

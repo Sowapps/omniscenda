@@ -1,0 +1,48 @@
+{
+  "allowed": true,
+  "facts": [
+    {
+      "id": "measure",
+      "label": "Résolution angulaire à 2 µm",
+      "reason": "",
+      "refs": [
+        "source-16acb5d204c315197fa7d570"
+      ],
+      "status": "documented",
+      "value": "Légèrement meilleure que 0,1 seconde d’arc"
+    }
+  ],
+  "id": "article-f67bca1ae0803b9e7c17f3b3",
+  "kind": "subject",
+  "lang": "fr",
+  "leadRefs": [
+    "source-16acb5d204c315197fa7d570"
+  ],
+  "policy": {
+    "attribution": "Télescope spatial James-Webb",
+    "export": false,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "revision": 1,
+  "sections": [
+    {
+      "id": "sec-1",
+      "refs": [
+        "source-16acb5d204c315197fa7d570"
+      ]
+    },
+    {
+      "id": "sec-2",
+      "refs": [
+        "source-16acb5d204c315197fa7d570"
+      ]
+    }
+  ],
+  "slug": "article-f67bca1ae0803b9e7c17f3b3",
+  "type": "Télescope spatial",
+  "variants": {}
+}

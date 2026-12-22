@@ -1,0 +1,48 @@
+{
+  "allowed": true,
+  "facts": [
+    {
+      "id": "measure",
+      "label": "Sens de rotation de deux roues extérieures en prise",
+      "reason": "",
+      "refs": [
+        "source-7a77732e7f45e9cd6fcca73b"
+      ],
+      "status": "documented",
+      "value": "Opposés"
+    }
+  ],
+  "id": "article-eee0d6f05eb14b3dc4c7743d",
+  "kind": "subject",
+  "lang": "fr",
+  "leadRefs": [
+    "source-7a77732e7f45e9cd6fcca73b"
+  ],
+  "policy": {
+    "attribution": "Engrenage",
+    "export": false,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "revision": 1,
+  "sections": [
+    {
+      "id": "sec-1",
+      "refs": [
+        "source-7a77732e7f45e9cd6fcca73b"
+      ]
+    },
+    {
+      "id": "sec-2",
+      "refs": [
+        "source-7a77732e7f45e9cd6fcca73b"
+      ]
+    }
+  ],
+  "slug": "article-eee0d6f05eb14b3dc4c7743d",
+  "type": "Transmission mécanique",
+  "variants": {}
+}

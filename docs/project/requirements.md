@@ -22,7 +22,7 @@ Use the original identifier within its own register. F here means the founder ca
 | F14 | Include versions, organizations, experiments and unknowns | Scope stays open. Date and qualify contested records. Evaluate sensitivity per use. |
 | F15 | Remove links to a closed service and use a replacement | [Lineage](../../app/manual/lineage.md) helps assess dependants. Test historic, cached and exported references before promising complete replacement. |
 | F16 | Intend commercial application use while excluding direct information resale | Q08–09 remain open. Keep access, attribution and distribution decisions distinct. |
-| F17 | Prefer a directory per item with Markdown, assets and metadata | [Storage rehearsal](../../tools/dev/storage-trial.md) evaluates this layout. Permanent schema and folder spelling remain unresolved. |
+| F17 | Prefer a directory per item with Markdown, assets and metadata | [Storage rehearsal](../../tools/dev/storage-trial.md) evaluates this layout. The source implementation uses the later plural spelling. Future media formats remain open. |
 | F18 | Include other Git hosts in research | W01 market scope. Retain search provenance before making an absence claim. |
 | F19 | Study reasons for abandonment | W01 failure studies. Separate documented causes from conjecture. |
 | F20 | Keep search open to multiple approaches | [Reader target](../specifications/target/reader.md). Retain direct access and rebuildable indexes without a mandatory retrieval provider. |

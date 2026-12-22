@@ -1,0 +1,51 @@
+{
+  "allowed": true,
+  "facts": [
+    {
+      "id": "measure",
+      "label": "Période orbitale autour de Saturne",
+      "reason": "",
+      "refs": [
+        "source-a2f92346382c99480a54c065"
+      ],
+      "status": "documented",
+      "value": "15 jours et 22 heures"
+    }
+  ],
+  "id": "article-6cfe4d40be72a61164ff620b",
+  "kind": "subject",
+  "lang": "fr",
+  "leadRefs": [
+    "source-a2f92346382c99480a54c065",
+    "source-d6fe3dbfebef8f8a3c67efd7"
+  ],
+  "policy": {
+    "attribution": "Titan",
+    "export": false,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "revision": 1,
+  "sections": [
+    {
+      "id": "sec-1",
+      "refs": [
+        "source-a2f92346382c99480a54c065",
+        "source-d6fe3dbfebef8f8a3c67efd7"
+      ]
+    },
+    {
+      "id": "sec-2",
+      "refs": [
+        "source-a2f92346382c99480a54c065",
+        "source-d6fe3dbfebef8f8a3c67efd7"
+      ]
+    }
+  ],
+  "slug": "article-6cfe4d40be72a61164ff620b",
+  "type": "Satellite naturel",
+  "variants": {}
+}
