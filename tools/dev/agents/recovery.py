@@ -13,6 +13,7 @@ import tempfile
 
 from mission import require, sha
 from telemetry import unique_object
+from usage import account as validate_account
 
 
 def sync_directory(path):
@@ -207,9 +208,7 @@ def pending_digest(path, job, receipt, client_state, report):
                 and isinstance(brief, str) and type(row['brief_bytes']) is int
                 and row['brief_bytes'] == len(brief.encode())
                 and isinstance(account, dict) and {'before', 'after', 'checkpoints', 'available'} <= account.keys()
-                and all(account[key] is None or isinstance(account[key], list) for key in ('before', 'after'))
-                and all(type(account[key]) is int for key in ('checkpoints', 'available'))
-                and 0 <= account['available'] <= account['checkpoints'], error)
+                and validate_account(account) is not None, error)
         json.dumps(row, allow_nan=False)
     except (ValueError, KeyError, TypeError, RecursionError):
         raise ValueError(error) from None

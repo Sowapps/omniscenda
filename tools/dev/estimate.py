@@ -57,8 +57,12 @@ def forecast(plan, samples):
     for label, fn in (("median", median), ("maximum", max)):
         unit = {k: fn(s[k] for s in samples) for k in counts}
         total = volume_seconds + sum(unit[k] * counts[k] for k in counts)
+        seconds = total + allowance
+        boundary = round(seconds / 300) * 300
+        if boundary > 0 and abs(seconds - boundary) <= 4 * math.ulp(boundary):
+            seconds = boundary
         output[label] = dict(unit=unit, estimated_seconds=round(total, 3),
-                             minutes=5 * math.ceil((total + allowance) / 300))
+                             minutes=5 * math.ceil(seconds / 300))
     return output
 
 

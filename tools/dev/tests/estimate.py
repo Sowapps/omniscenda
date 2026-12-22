@@ -16,6 +16,15 @@ class Estimate(unittest.TestCase):
             with self.assertRaises(ValueError):
                 model["sample"](row | override, agents)
 
+    def test_five_minute_boundary(self):
+        plan = dict(slots=1, groups=[["single"]], reviews=3, deliveries=0,
+                    volumes={}, allowances={"setup": 13.8})
+        sample = dict(round=30, review=85.4, delivery=0)
+        for setup, minutes in ((13.8, 5), (13.80001, 10)):
+            result = model["forecast"](plan | dict(allowances=dict(setup=setup)), [sample])
+            for label in ("median", "maximum"):
+                self.assertEqual(result[label]["minutes"], minutes)
+
     def test_rounds(self):
         agents = [dict(name=k, duration=v) for k, v in zip("abcd", (120, 200, 30, 70))]
         row = dict(parallel=["a", "b"], review=["c", "d"], elapsed=350)

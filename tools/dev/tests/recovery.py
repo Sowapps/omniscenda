@@ -278,6 +278,8 @@ with (folder.parent/'17.mission').open('rb') as guard:
         malformed = [raw[:30], raw.rstrip(b'\n'), b'[]\n', b'{"issue": 18,' + raw[1:],
                      recovery.record_bytes({key: value for key, value in row.items() if key != 'account'})]
         malformed.extend(recovery.record_bytes(row | {key: value}) for key, value in changes.items())
+        for window in (None, {}, dict(minutes=300, used_percent=101), dict(minutes=False, used_percent=10)):
+            malformed.append(recovery.record_bytes(row | {"account": row["account"] | {"before": [window]}}))
         for data in malformed:
             with self.subTest(pending=data):
                 pending.write_bytes(data)
