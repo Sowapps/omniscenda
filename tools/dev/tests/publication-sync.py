@@ -84,8 +84,8 @@ class PublicationSync(unittest.TestCase):
         _, _, entries = S["D"]["load_inventory"](self.root / "app/catalogue")
         self.assertEqual([e["revision"] for e in entries[key][1]["history"]], [1, 3])
 
-    def publish(self, **params):
-        draft = self.os.call(self.os.curator, "P03", title="Fictional Lantern", statement="Recorded.",
+    def publish(self, title="Fictional Lantern", **params):
+        draft = self.os.call(self.os.curator, "P03", title=title, statement="Recorded.",
                              locale="en", claims=[dict(id="lamp", text="First entry.", evidence=[self.os.evidence])],
                              **params)
         return self.os.signal_of(self.os.publish(draft))
@@ -117,6 +117,58 @@ class PublicationSync(unittest.TestCase):
                 patch.object(self.instance, "events", return_value=[]):
             with self.assertRaisesRegex(ValueError, "Quarantine"):
                 self.sync()
+
+    def test_installed_edition_must_survive_a_successor(self):
+        f = G["F"]
+        key = f["SECOND"]
+        first = f["entry"](key)
+        successor = f["advance"](first)
+        entries = {key: ("old.json", first)}
+        events = {key: dict(withdrawn=False, article=dict(revision=2))}
+        check = S["release_check"]
+        check(entries, [], f["snapshot"](successor), events)
+        for hidden in (dict(versions=[], history=successor["history"][1:]),
+                       dict(versions=[dict(first["article"], lead="Edited")]),
+                       dict(history=[dict(first["history"][0], at="2020-12-01T10:00:00Z"),
+                                     successor["history"][-1]])):
+            with self.assertRaisesRegex(ValueError, "Quarantine"):
+                check(entries, [], f["snapshot"](successor | hidden), events)
+
+    def test_concurrent_publication_defers_poll_then_drains_once(self):
+        original = self.instance.projection
+        def interleave():
+            data = original()
+            self.publish()
+            return data
+        with patch.object(self.instance, "projection", interleave), self.assertRaises(S["Deferred"]):
+            self.sync()
+        self.assertEqual(self.git("rev-parse", "HEAD"), self.base)
+        self.assertIsNotNone(self.sync())
+        self.assertIsNone(self.sync())
+
+    def test_reserved_alias_does_not_starve_an_independent_subject(self):
+        first = self.publish()
+        self.sync()
+        key = first["article"]["id"]
+        withdrawn = self.publish(type="withdrawal", target=first["article"])
+        self.sync()
+        self.publish(type="correction", base=withdrawn["article"])
+        guard = S["restore_guard"]
+
+        def conflict(root, parent, identity, *args):
+            result = guard(root, parent, identity, *args)
+            return dict(result, alias="omniscenda") if identity == key else result
+
+        with patch.dict(S["select"].__globals__, restore_guard=conflict):
+            with self.assertRaisesRegex(S["Deferred"], "Historical alias"):
+                self.sync()
+            independent = self.publish(title="Mountain Road")["article"]["id"]
+            self.assertIsNotNone(self.sync())
+            _, _, entries = S["D"]["load_inventory"](self.root / "app/catalogue")
+            self.assertNotIn(key, entries)
+            self.assertIn(independent, entries)
+        self.assertIsNotNone(self.sync())
+        self.assertIsNone(self.sync())
 
     def test_withdrawal_closes_over_incoming_reference(self):
         fixture = G["F"]

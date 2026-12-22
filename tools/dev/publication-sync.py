@@ -126,6 +126,14 @@ def release_check(entries, scope, snapshot_, events):
             require(encode(current) == encode(entry),
                     f"Quarantine {key}. Public projection changed without a new revision.")
         else:
+            # The next revision may be incomplete. It cannot authorize retention
+            # of an edition or event that is no longer in the public history.
+            prior = {a["revision"]: a for a in current["versions"]}
+            events_by_rev = {e["revision"]: e for e in current["history"]}
+            for revision, (article, event) in D["entry_revisions"](entry, key).items():
+                require(encode(prior.get(revision)) == encode(article)
+                        and encode(events_by_rev.get(revision)) == encode(event),
+                        f"Quarantine {key}. Installed public history changed.")
             require(signal and not signal["withdrawn"] and signal["article"]["revision"] > rev,
                     f"Quarantine {key}. No current authority for a revision change.")
     return history
@@ -144,7 +152,10 @@ def dependencies(key, events, entries, snapshot_):
             pending.extend(source for source, (_, row) in entries.items()
                            if any(r["target"] == item for r in row["article"]["relations"]))
         else:
-            for edge in snapshot_["catalog"][item]["relations"]:
+            projected = snapshot_["catalog"].get(item)
+            require(projected and projected["revision"] == events[item]["article"]["revision"],
+                    "Approval changed during selection")
+            for edge in projected["relations"]:
                 target = edge["target"]
                 if target != "omniscenda" and target not in entries:
                     pending.append(target)
@@ -174,6 +185,10 @@ def prepare(root, parent, instance, files, entries, snapshot_, history, events, 
     _, changes = D["plan"](snapshot_, scope, files, entries, restored=restores)
     require(not any(item.get("omittedRevisions") for item in changes),
             "Revision omissions need independent reconciliation")
+    if restores:
+        # Use the same alias allocator and collision checks as final delivery.
+        groups = {k: v["group"] for k, v in permits.items() if v["group"] is not None}
+        C["PROJECTION"]["project"](root, snapshot_, scope, groups, {}, restored=restores)
     rows = [counts(row["article"], len(row["history"]))
             for identity, (_, row) in entries.items() if identity not in permits]
     rows.extend(counts(snapshot_["catalog"][key], len(history[key]))
@@ -186,6 +201,13 @@ def select(root, instance, state):
     scope = state["scope"]["subjects"]
     snapshot_ = instance.projection()
     events = {e["article"]["id"]: e for e in instance.events()}
+    for key, event in events.items():
+        if scope and key not in scope:
+            continue
+        article = snapshot_["catalog"].get(key)
+        if ((article is None) != event["withdrawn"]
+                or (article and article["revision"] != event["article"]["revision"])):
+            raise Deferred("Publication changed between projection and approval reads")
     require(state["latest"].keys() <= set(snapshot_["localArticleIds"]),
             "Quarantine. A previously delivered subject disappeared from the instance.")
     history = release_check(entries, scope, snapshot_, events)
