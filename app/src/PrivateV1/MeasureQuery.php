@@ -8,6 +8,9 @@ final class MeasureQuery
 {
     public const VOLUMETRIC_MEAN_RADIUS_LABEL_PATTERN = 'rayon moyen volumetrique|volumetric mean radius';
 
+    private const HEIGHT_HINT = 'Essayez « monument > 300 m ».';
+    private const HEIGHT_ERROR = 'Contrainte de hauteur invalide. ' . self::HEIGHT_HINT;
+
     private const CLASSES = [
         'monument' => 'monument',
         'building' => 'building',
@@ -208,12 +211,20 @@ final class MeasureQuery
         throw self::invalidConstraint($category, $lang);
     }
 
+    /** Keep the API wording stable while using a sentence in the search form. */
+    public static function explanation(\InvalidArgumentException $error): string
+    {
+        return $error->getMessage() === self::HEIGHT_ERROR
+            ? 'La contrainte de hauteur est invalide. ' . self::HEIGHT_HINT
+            : $error->getMessage();
+    }
+
     private static function invalidConstraint(string $category, string $lang): \InvalidArgumentException
     {
         $french = preg_match('/\Afr(?:[-_]|\z)/i', $lang) === 1;
         if ($category === 'monument') {
             return new \InvalidArgumentException($french
-                ? 'Contrainte de hauteur invalide. Essayez « monument > 300 m ».'
+                ? self::HEIGHT_ERROR
                 : 'Invalid height constraint. Try “monument > 300 m”.');
         }
         if ($category === 'bridge') {

@@ -140,15 +140,20 @@ final class Http
         return new JsonResponse((new Service($home))->call($auth[1], $match[1], $r->getContent()));
     }
 
+    public static function hasExactQueryNames(Request $request, array $params): bool
+    {
+        $segments = array_filter(explode('&', (string)$request->server->get('QUERY_STRING')), 'strlen');
+        $names = array_map(static fn(string $part): string => urldecode(explode('=', $part, 2)[0]), $segments);
+        return array_keys($params) === array_values($names);
+    }
+
     private static function languageEntry(Request $request, string $language): Response
     {
         // Only forward an unambiguous search term and a locale compatible with the path.
         $params = $request->query->all();
-        $segments = array_filter(explode('&', (string)$request->server->get('QUERY_STRING')), 'strlen');
         $query = [];
         $locale = $language;
-        $names = array_map(static fn(string $part): string => urldecode(explode('=', $part, 2)[0]), $segments);
-        if (array_keys($params) === array_values($names)) {
+        if (self::hasExactQueryNames($request, $params)) {
             $term = $params['q'] ?? null;
             if (is_string($term) && preg_match('/\A[^\x00-\x1f\x7f]{1,512}\z/u', $term)) {
                 $query['q'] = $term;

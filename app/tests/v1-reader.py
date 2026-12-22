@@ -381,6 +381,8 @@ def wiki_journey(home):
     assert 'value="' + html.escape(query) + '"' in invalid
     assert 'name="lang" value="fr-ca"' in invalid
     assert 'aria-describedby="query-error"' in invalid
+    assert '<h1>Recherche invalide</h1>' in invalid
+    assert '<p id="query-error">La contrainte de hauteur est invalide. Essayez « monument &gt; 300 m ».</p>' in invalid
     problem = json.loads(web_get(home, "/api/reader/search?" + params, status=400))
     assert list(problem) == ["error"] and "Contrainte de hauteur invalide" in problem["error"]
     no_match = urlencode({"lang": "fr-CA", "q": "monument > 300 m"})

@@ -9,6 +9,8 @@ This directory covers implemented interfaces. Start with the [access matrix](acc
 | Operation types, errors, retries and field bindings | [Transport](../../../app/manual/transport.md) |
 | Maintenance and continuity | [Recovery guide](../../guides/recovery.md) |
 
+The [1.0.0 release notes](../../project/v1.0.0.md) identify the source baseline, reader changes and boundaries of the qualification. Continue to verify deployment, scale and optional providers separately.
+
 ## Find the exact contract
 
 `python3 -IB tools/dev/docs.py find request:create` returns the operation ID, CLI name, HTTP method and path, required access, input and response schemas and related views. Search by ID, path or view title. This local file lookup needs no account. Example for a view: `python3 -IB tools/dev/docs.py find /admin/roles`.

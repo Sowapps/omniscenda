@@ -51,6 +51,7 @@ final class PageHttp
     {
         $web = !str_starts_with($path, '/api/') && !str_starts_with($path, '/media/');
         $lang = str_starts_with($path, '/en/') ? 'en' : 'fr';
+        $retry = null;
         try {
             $params = $request->query->all();
             $detail = preg_match(ReadingHttp::ROUTE, $path, $route);
@@ -78,7 +79,7 @@ final class PageHttp
                 default => ['lang','edition'],
             };
             if (array_diff(array_keys($params), $allowed)
-                || count($params) !== count(array_filter(explode('&', (string)$request->server->get('QUERY_STRING')), 'strlen'))) {
+                || !Http::hasExactQueryNames($request, $params)) {
                 throw new DomainException('Invalid parameters.', 400);
             }
             foreach ($params as $value) {
@@ -88,6 +89,9 @@ final class PageHttp
             }
             if ($markdown && isset($params['revision']) && !preg_match('/^[1-9][0-9]{0,15}$/D', $params['revision'])) {
                 throw new DomainException('Invalid revision.', 400);
+            }
+            if ($path === "/$lang/wiki/") {
+                $retry = array_intersect_key($params, ['q'=>true, 'lang'=>true]);
             }
             return $detail ? ReadingHttp::serve($home, $lang, $route, $params)
                 : self::resolve($home, $request, $path, $lang, $params);
@@ -105,12 +109,18 @@ final class PageHttp
                 400 => ['fr'=>'Paramètres incorrects.', 'en'=>'Invalid parameters.'],
                 404 => self::UNAVAILABLE,
                 406 => ['fr'=>'Version indisponible.', 'en'=>'Version unavailable.'],
-                409 => ['fr'=>'La version a changé. Relancez la recherche.', 'en'=>'Edition changed. Restart your search.'],
-                default => ['fr'=>'Service indisponible. Réessayez dans un instant.',
-                    'en'=>'Service unavailable. Try again shortly.'],
+                409 => ['fr'=>'La version a changé.', 'en'=>'Edition changed.'],
+                default => ['fr'=>'Service indisponible.', 'en'=>'Service unavailable.'],
             })[$lang];
-            return $web ? new Response(WikiHtml::render(null, [], $lang, '', [], ['error'=>$error]), $status)
-                : new JsonResponse(['error'=>$error], $status);
+            $hint = match ($status) {
+                400, 409 => $status === 409 || ($retry !== null && isset($params['cursor']))
+                    ? ($lang === 'fr' ? 'Relancez la recherche.' : 'Restart your search.')
+                    : '',
+                503 => $lang === 'fr' ? 'Réessayez dans un instant.' : 'Try again shortly.',
+                default => '',
+            };
+            return $web ? self::errorPage($lang, $status, $error, $hint, $retry)
+                : new JsonResponse(['error'=>trim("$error $hint")], $status);
         }
     }
 
@@ -124,13 +134,20 @@ final class PageHttp
         return self::errorPage($lang, 403, $lang === 'fr' ? 'Accès à l’historique refusé.' : 'History access denied.');
     }
 
-    private static function errorPage(string $lang, int $status, string $error): Response
-    {
-        $options = ['error'=>$error, 'omitReaderAssets'=>$status === 403 || getenv('OS_READER_MODE') === 'restricted'];
+    private static function errorPage(
+        string $lang, int $status, string $error, string $hint = '', ?array $retry = null
+    ): Response {
+        $options = ['error'=>$error, 'hint'=>$hint,
+            'omitReaderAssets'=>$status === 403 || getenv('OS_READER_MODE') === 'restricted'];
+        if ($retry !== null) {
+            $other = $lang === 'fr' ? 'en' : 'fr';
+            $options['contentLanguage'] = $retry['lang'] ?? $lang;
+            $options['alternate'] = "/$other/wiki/";
+        }
         if (getenv('OS_PAGE_MODE') === 'legacy') {
             $options['homePath'] = "/$lang";
         }
-        return new Response(WikiHtml::render(null, [], $lang, '', [], $options), $status, [
+        return new Response(WikiHtml::render(null, [], $lang, $retry['q'] ?? '', [], $options), $status, [
             'Content-Type'=>'text/html; charset=utf-8', 'Content-Language'=>$lang,
         ]);
     }
@@ -206,6 +223,9 @@ final class PageHttp
             ]);
         }
         if ($path === "/$lang/wiki") {
+            if (isset($params['cursor'])) {
+                $searchParams['cursor'] = $params['cursor'];
+            }
             return new Response('', 302, ['Location'=>PagePaths::withLanguage($root, $requested, $searchParams)]);
         }
         $other = $lang === 'fr' ? 'en' : 'fr';
@@ -223,7 +243,8 @@ final class PageHttp
             } catch (\InvalidArgumentException $error) {
                 return $api ? new JsonResponse(['error'=>$error->getMessage()], 400)
                     : new Response(WikiHtml::render(null, [], $lang, $params['q'] ?? '', [], $options + [
-                        'error'=>$error->getMessage(), 'queryError'=>true,
+                        'error'=>MeasureQuery::explanation($error), 'queryError'=>true,
+                        'omitReaderAssets'=>getenv('OS_READER_MODE') === 'restricted',
                     ]), 400);
             }
             foreach ($hits as &$hit) {
