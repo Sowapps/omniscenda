@@ -2,7 +2,7 @@
 
 ## Wiki Markdown views
 
-Under the [Markdown decision](../../decisions/README.md), expose formatted and raw readings of the same generated document. Retain normal reading. Make both views accessible in the article controls and use the exact same source bytes for the selected identity, revision and source language. Bind the document to the packaged catalogue and its digest, independent of any repository checkout. Resolve relative links through authorized wiki destinations only. Reject unavailable history, withheld material, stale content, substitutions and partial projections. Escape raw text, disallow active markup and unauthorized URLs and keep reading distinct from export. Test current, earlier and missing revisions, restricted readers, locale fallback, narrow and wide layouts, fresh installation and upgrades.
+The [two Markdown views](../current/wiki.md#markdown-reading) implement the [Markdown decision](../../decisions/README.md). Preserve source identity, edition rights and the ordinary reading and export paths on each delivery. Verify authenticated access through the FORGE gateway separately from direct application testing.
 
 ## Language entry and error rendering
 

@@ -24,6 +24,8 @@ final class WikiHtml
             'location' => 'Page location', 'subarticle' => 'Subarticle', 'articlePath' => 'Article path',
             'parentReturn' => 'Back to the parent article',
             'contents' => 'Contents', 'views' => 'Article views', 'wiki' => 'Wiki',
+            'formatted' => 'Formatted', 'raw' => 'Raw',
+            'languageNames' => ['en'=>'English', 'fr'=>'French'],
             'technical' => 'Technical record', 'export' => 'Export', 'parents' => 'Included in',
             'history' => 'History', 'extract' => 'Export a section', 'sourceDetails' => 'Edition and citations',
             'externalSource' => 'Open the source (external site)',
@@ -56,6 +58,8 @@ final class WikiHtml
             'location' => 'Emplacement de la page', 'subarticle' => 'Sous-article', 'articlePath' => 'Chemin de l’article',
             'parentReturn' => 'Retour à l’article parent',
             'contents' => 'Sommaire', 'views' => 'Vues de l’article', 'wiki' => 'Wiki',
+            'formatted' => 'Formaté', 'raw' => 'Brut',
+            'languageNames' => ['en'=>'anglais', 'fr'=>'français'],
             'technical' => 'Fiche technique', 'export' => 'Exporter', 'parents' => 'Dans',
             'history' => 'Historique', 'extract' => 'Exporter une section', 'sourceDetails' => 'Édition et citations',
             'externalSource' => 'Consulter la source (site externe)',
@@ -383,27 +387,12 @@ final class WikiHtml
         ?string $searchUrl,
         array $options,
     ): string {
-        $body = $page['body'];
         $article = $page['technical'] ?? null;
         $technical = ($options['technical'] ?? false) === true && $article !== null;
-        $sources = self::sources($page['sources'], $t['sources'], $prefix . 'sources', $t);
-        $related = self::relatedItems($article['relations'] ?? [], $urls, $t, $lang, $technical);
-        $relatedId = $prefix . 'related';
-        $outline = self::outline($body);
-        if ($technical) {
-            $technicalSources = $article['sources'] === [] ? '' : '<ul><li>'
-                . self::link($t['evidence'], '#' . $prefix . 'technical-sources') . '</li></ul>';
-            $outline = '<li>' . self::link($t['technical'], '#' . $prefix . 'technical')
-                . $technicalSources . '</li>' . $outline;
-        }
-        if (!$technical && $related !== '') {
-            $outline .= '<li>' . self::link($t['relatedSubjects'], '#' . $relatedId) . '</li>';
-        }
-        if ($sources['html'] !== '') {
-            $outline .= '<li>' . self::link($t['sources'], '#' . $prefix . 'sources') . '</li>';
-        }
-
         $chooser = $options['chooser'] ?? false;
+        $markdown = $chooser ? [] : ($options['markdown'] ?? []);
+        $markdownMode = $markdown['mode'] ?? null;
+        $formatted = self::path($markdown['formatted'] ?? null);
         $parents = self::parentLinks($page['parents'], $urls);
         $view = self::path($options['view'] ?? null);
         // A composed document may supply a title distinct from its subject's title.
@@ -429,24 +418,45 @@ final class WikiHtml
             }
             $html .= '<li aria-current="page">' . $location . '</li></ol></nav>';
         }
-        $html .= '<h1><span' . self::language($titleLang) . '>' . self::escape($page['title']) . '</span>'
-            . ($chooser ? ' <span class="chooser-heading-note">— ' . $t['group'] . '</span>' : '') . '</h1>';
-        $html .= self::languageNote($titleLang, $lang, $t);
-        if (!empty($article['type'])) {
-            $html .= '<p class="identity-type"' . self::language($article['languages']['type']['lang'] ?? $article['lang'])
-                . '>' . self::escape($article['type']) . '</p>';
+        if ($markdownMode === null) {
+            $html .= '<h1><span' . self::language($titleLang) . '>' . self::escape($page['title']) . '</span>'
+                . ($chooser ? ' <span class="chooser-heading-note">— ' . $t['group'] . '</span>' : '') . '</h1>';
+            $html .= self::languageNote($titleLang, $lang, $t);
+            if (!empty($article['type'])) {
+                $html .= '<p class="identity-type"' . self::language($article['languages']['type']['lang'] ?? $article['lang'])
+                    . '>' . self::escape($article['type']) . '</p>';
+            }
         }
         if ($parents !== '') {
             $html .= '<nav class="parents" aria-label="' . $t['parentReturn'] . '"><span>' . $t['parentReturn']
                 . '</span><ul>' . $parents . '</ul></nav>';
         }
         $controls = '';
-        if ($article !== null) {
+        if ($markdownMode !== null) {
+            $technicalView = $view !== null && str_ends_with(explode('?', $view, 2)[0], '/technical');
+            $wiki = ($technicalView ? null : $view) ?? self::path($urls[$page['id'] ?? $article['id'] ?? ''] ?? null);
+            if ($wiki !== null) {
+                $controls .= self::link($t['wiki'], $wiki);
+            }
+            if ($technicalView) {
+                $controls .= self::link($t['technical'], $view);
+            }
+            foreach (['formatted'=>$formatted, 'raw'=>self::path($markdown['raw'] ?? null)] as $mode => $url) {
+                if ($mode === $markdownMode) {
+                    $controls .= '<span class="selected" aria-current="page">' . $t[$mode] . '</span>';
+                } elseif ($url !== null) {
+                    $controls .= self::link($t[$mode], $url);
+                }
+            }
+        } elseif ($article !== null) {
             $current = $technical ? 'technical' : 'wiki';
             $other = $technical ? 'wiki' : 'technical';
             $selected = '<span class="selected" aria-current="page">' . $t[$current] . '</span>';
             $switch = $view === null ? '' : self::link($t[$other], $view);
             $controls = $technical ? $switch . $selected : $selected . $switch;
+        }
+        if ($markdownMode === null && $formatted !== null) {
+            $controls .= self::link('Markdown', $formatted);
         }
         if (($history = self::path($options['history'] ?? null)) !== null) {
             $controls .= self::link($t['history'], $history);
@@ -454,18 +464,49 @@ final class WikiHtml
         if ($article !== null && !$chooser) {
             $query = '?id=' . rawurlencode($article['id']) . '&lang=' . ($options['contentLanguage'] ?? $lang);
             $controls .= self::link($lang === 'fr' ? 'Explorer les liens' : 'Explore links', '/explore/' . $query);
-            if (isset($options['export']) || !empty($options['extracts'])) {
+            if ($markdownMode === null && (isset($options['export']) || !empty($options['extracts']))) {
                 $controls .= self::link($lang === 'fr' ? 'Réutiliser' : 'Reuse', '/exports/' . $query);
             }
         }
-        if (($export = self::path($options['export'] ?? null)) !== null && !$chooser) {
+        $export = self::path($options['export'] ?? null);
+        if ($markdownMode === null && $export !== null && !$chooser) {
             $controls .= self::link($t['export'], $export, ' class="export"');
         }
         if ($controls !== '') {
             $html .= '<nav class="views" aria-label="' . self::escape($t['views']) . '">' . $controls . '</nav>';
         }
 
-        $html .= '</header><div class="article-layout">';
+        $html .= '</header>';
+        if ($markdownMode !== null) {
+            $sourceLang = $markdown['lang'];
+            $raw = $markdownMode === 'raw';
+            return $html . '<p class="markdown-meta">Markdown · ' . $t['revision'] . ' ' . $markdown['revision']
+                . ' · ' . $t['textLanguage'] . ' ' . $t['languageNames'][$sourceLang] . '</p>'
+                . '<div class="markdown-view"' . self::language($sourceLang)
+                . ' data-markdown-mode="' . ($raw ? 'raw' : 'formatted') . '">'
+                . ($raw ? '<h1' . self::language($titleLang) . '>' . self::escape($page['title']) . '</h1>' : '')
+                . MarkdownView::render($markdown['source'], $markdown['links'], $raw) . '</div></article>';
+        }
+
+        $body = $page['body'];
+        $sources = self::sources($page['sources'], $t['sources'], $prefix . 'sources', $t);
+        $related = self::relatedItems($article['relations'] ?? [], $urls, $t, $lang, $technical);
+        $relatedId = $prefix . 'related';
+        $outline = self::outline($body);
+        if ($technical) {
+            $technicalSources = $article['sources'] === [] ? '' : '<ul><li>'
+                . self::link($t['evidence'], '#' . $prefix . 'technical-sources') . '</li></ul>';
+            $outline = '<li>' . self::link($t['technical'], '#' . $prefix . 'technical')
+                . $technicalSources . '</li>' . $outline;
+        }
+        if (!$technical && $related !== '') {
+            $outline .= '<li>' . self::link($t['relatedSubjects'], '#' . $relatedId) . '</li>';
+        }
+        if ($sources['html'] !== '') {
+            $outline .= '<li>' . self::link($t['sources'], '#' . $prefix . 'sources') . '</li>';
+        }
+
+        $html .= '<div class="article-layout">';
         if ($outline !== '' && !$chooser) {
             $html .= '<aside class="outline"><details open><summary>' . $t['contents'] . '</summary>'
                 . '<nav aria-label="' . $t['contents'] . '" data-wiki-outline><ul>' . $outline . '</ul></nav></details></aside>';
@@ -505,7 +546,7 @@ final class WikiHtml
             }
             $html .= '</ul></section>';
         }
-        if ($chooser && isset($export)) {
+        if ($chooser && $export !== null) {
             $html .= '<p class="chooser-export">' . self::link($t['export'], $export) . '</p>';
         }
         return $html . '</div></div></article>';
@@ -1004,8 +1045,7 @@ final class WikiHtml
         if ($lang === null || $lang === '' || strcasecmp($lang, $locale) === 0) {
             return '';
         }
-        $names = $locale === 'fr' ? ['en'=>'anglais', 'fr'=>'français'] : ['en'=>'English', 'fr'=>'French'];
-        return '<p class="language-note">' . $t['textLanguage'] . ' · ' . self::escape($names[$lang] ?? $lang) . '</p>';
+        return '<p class="language-note">' . $t['textLanguage'] . ' · ' . self::escape($t['languageNames'][$lang] ?? $lang) . '</p>';
     }
 
     private static function escape(string $text): string

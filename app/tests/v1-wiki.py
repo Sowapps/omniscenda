@@ -1007,6 +1007,8 @@ def main():
     detail_checks()
     source_fact_language_checks()
     reader_route_checks()
+    for test in ("markdown-view.php", "wiki-markdown.php"):
+        subprocess.run(["php", str(APP / "tests" / test)], check=True)
     technical_source_checks()
     suggestion_checks()
     measurement_condition_routes()

@@ -342,6 +342,29 @@ button, input { font: inherit; }
 .views a:hover { border-color: var(--accent); }
 .views .export { margin-inline-start: auto; }
 
+.markdown-meta { margin-block: 1.15rem .65rem; color: var(--muted); font-size: .94rem; }
+.markdown-view { max-inline-size: 78ch; color: var(--prose); font-size: 1.05rem; }
+.markdown-view[data-markdown-mode="raw"] { max-inline-size: 60rem; }
+.markdown-view :is(h1, h2, h3, h4, h5, h6, strong) { color: var(--ink); }
+.markdown-view :is(h2, h3, h4, h5, h6) { margin-block: 1.5em .55em; }
+.markdown-view blockquote {
+  margin-inline: 0;
+  padding-inline-start: 1em;
+  border-inline-start: .2rem solid var(--edge);
+}
+.markdown-view code { font-family: ui-monospace, monospace; }
+.markdown-view pre {
+  margin-block: .85rem 1.4rem;
+  padding: clamp(.85rem, 2.5vw, 1.5rem);
+  color: var(--ink);
+  background: var(--panel);
+  border: 1px solid var(--rule);
+  border-radius: .55rem;
+  font-size: .9rem;
+  white-space: pre-wrap;
+  tab-size: 4;
+}
+
 .article-layout { display: grid; gap: 1.2rem clamp(1.4rem, 3vw, 3.5rem); margin-block-start: 1.5rem; }
 .reading { min-inline-size: 0; }
 .outline { min-inline-size: 0; }

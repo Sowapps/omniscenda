@@ -14,6 +14,10 @@ The index stores the format and depth once. Each entry retains its original alia
 
 For the separate project article, bilingual metadata is the source. Its two Markdown pages are verified reading views. The 1,000 research prompts and coverage assessments retain their own [workflow](../../app/catalogue/README.md). The current approved articles have no bundled binary dependencies. Keep private evidence, composition media, history restrictions and [reserved routes](catalogue-routes.md) in controlled custody.
 
+## Wiki reading copies
+
+For format 2, `build` also emits `markdown/` under the installation catalogue. It copies verified article and revision Markdown verbatim and indexes them by permanent identity, revision and source language. Each entry binds a delivery digest, document digest and resolved local destinations. Deliver this directory with the matching catalogue outside the web root. The [wiki](../../docs/specifications/current/wiki.md#markdown-reading) needs neither Git nor the development tools. Rebuild the directory as a unit after changes. Both normal and staged checks compare every byte with the reference, including its link targets. The legacy format carries no reading copies.
+
 ## Commands
 
 From the repository root with Python 3, use a fresh destination outside both input trees. Commands never update the live application or replace an existing divergent file. Retry an interrupted write to the same output. The check compares exact bytes and membership, including version history and the project record.

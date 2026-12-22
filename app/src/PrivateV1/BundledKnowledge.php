@@ -21,7 +21,8 @@ final class BundledKnowledge
         $inventory = '';
         foreach ($paths as $path) {
             $bytes = file_get_contents($path);
-            $inventory .= hash('sha256', $bytes) . '  ' . basename($path) . "\n";
+            $digest = hash('sha256', $bytes);
+            $inventory .= $digest . '  ' . basename($path) . "\n";
             $entry = json_decode($bytes, true, 64, JSON_THROW_ON_ERROR);
             $row = $entry['article'] ?? [];
             $id = $row['id'] ?? '';
@@ -45,6 +46,7 @@ final class BundledKnowledge
             }
             $entry['article'] = self::withUrls($row);
             $entry['versions'] = array_map(self::withUrls(...), $entry['versions']);
+            $entry['digest'] = $digest;
             $items[$id] = $entry;
         }
         if ($inventory !== file_get_contents(self::ROOT . '.sha256')) {

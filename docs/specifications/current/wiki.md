@@ -6,6 +6,14 @@ The December language-entry revision accepts anonymous GET and HEAD on `/fr`, `/
 
 An unknown extensionless web path returns a localized HTML 404 with home and search navigation. An explicit French or English prefix selects the language. Otherwise the fallback uses Accept-Language with English as the default. No requested address or private record is printed. HEAD responses have no body. API namespaces, readiness, media, missing file requests and unsupported methods retain their own responses. Run `python3 -IB app/tests/v1-reader.py --navigation` with installed dependencies and the [hosted checks](../../../app/hosting.md) on Apache.
 
+## Markdown reading
+
+On a readable article or technical record, Markdown opens the formatted view. Append `/markdown` or `/markdown/raw` to an article address for the formatted or raw HTML view. Both use the same verified UTF-8 bytes from the [installed catalogue](../../../tools/dev/knowledge.md). The language label identifies the document even when the interface uses another language. The mode switch retains the search, regional language and optional positive `revision` number. Returning to Wiki opens the current article.
+
+The formatted view renders headings, paragraphs, lists and approved local destinations. Repository destinations without an authorized web equivalent remain text. Raw shows escaped, selectable text including Markdown syntax. Neither view runs markup from the document or creates a new right to download, reuse or export. Normal wiki and technical views keep their existing controls.
+
+The application checks the current subject, its retained versions and the visibility of the entire selected document under the edition's reading rules. Historical links require an available revision. A withheld relation, a partial projection, a divergent local article, an absent document or a digest mismatch hides the control and direct access returns HTTP 404. Malformed revision numbers return HTTP 400. Restricted deployments require reader access. See `app/tests/v1-wiki.py` and the browser journey in `tools/dev/tests/wiki.cjs`.
+
 ## Navigation
 
 The December mobile correction uses a compact subject or keyword hint for the wiki search field. The accessible name remains descriptive in both languages. The browser check measures the text against the available input width at 320 pixels on the article and technical record.
