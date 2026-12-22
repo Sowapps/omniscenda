@@ -238,7 +238,13 @@ def check_targets(current):
                     "Missing current relation target in " + row["id"] + ". Include its reviewed revision.")
 
 
-def plan(snapshot, scope, files, identities):
+def projected_entry(snapshot, events, identity):
+    return {"article": snapshot["catalog"][identity],
+            "versions": snapshot["catalogVersions"][identity],
+            "history": events.get(identity, [])}
+
+
+def plan(snapshot, scope, files, identities, *, restored=None):
     events = projection(snapshot)
     authorization(scope)
     result = files.copy()
@@ -248,6 +254,10 @@ def plan(snapshot, scope, files, identities):
         omitted = []
         old_name, old_entry = identities.get(identity, (None, None))
         name = old_name or f"{identity}.json"
+        if restored and identity in restored:
+            name = restored[identity]["filename"]
+            require(action == "restore" and not old_name and matches(FILENAME, name)
+                    and name not in result, "Invalid or occupied historical filename.")
         before = files.get(old_name)
         actual = sha(before) if before is not None else None
         try:
@@ -259,9 +269,7 @@ def plan(snapshot, scope, files, identities):
                 operation = "withdraw"
             else:
                 require(identity in snapshot["catalog"], "Identity has no current public projection.")
-                entry = {"article": snapshot["catalog"][identity],
-                         "versions": snapshot["catalogVersions"][identity],
-                         "history": events.get(identity, [])}
+                entry = projected_entry(snapshot, events, identity)
                 new_versions = entry_revisions(entry, identity)
                 # JSON distinguishes booleans from numbers, which Python equality equates.
                 after = encode(entry)

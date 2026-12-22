@@ -76,7 +76,8 @@ def authorized(permits, read_snapshot, read_decision):
     return snapshot
 
 
-def deliver(root, journal, branch, base, permits, specifications, message, read_snapshot, read_decision):
+def deliver(root, journal, branch, base, permits, specifications, message, read_snapshot, read_decision,
+            *, guard_promotion=None, restored=None):
     """Build from the pinned parent even when resuming an interrupted checkout.
 
     Only the explicitly authorized actions can modify the catalogue. The caller
@@ -99,7 +100,7 @@ def deliver(root, journal, branch, base, permits, specifications, message, read_
     try:
         snapshot = authorized(permits, read_snapshot, read_decision)
     except ValueError:
-        if receipt.is_dir():
+        if (receipt / 'campaign-commit.json').is_file():
             publish(root, receipt, branch, base, specifications, message, cancel=True)
         raise
     scope = {k: {"action": v["action"], "expected": v["expected"]} for k, v in permits.items()}
@@ -115,11 +116,13 @@ def deliver(root, journal, branch, base, permits, specifications, message, read_
         with tarfile.open(fileobj=io.BytesIO(archive)) as source:
             require(all(f.isdir() or f.isfile() for f in source), "Unexpected catalogue file type.")
             source.extractall(parent, filter="data")
-        changes = PROJECTION["project"](parent, snapshot, scope, groups, omissions)
+        changes = PROJECTION["project"](parent, snapshot, scope, groups, omissions, restored=restored)
     require(changes, "No new catalogue change in this batch.")
     changes.update(specifications)
 
     def verify(phase):
+        if phase == "before_promotion" and guard_promotion is not None:
+            guard_promotion()
         if phase in ("before_commit", "before_promotion"):
             authorized(permits, read_snapshot, read_decision)
 

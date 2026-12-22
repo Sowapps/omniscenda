@@ -42,7 +42,7 @@ def update_groups(groups, previous_groups, entries, changes, scope):
 
 
 def project(root: Path, snapshot: dict, scope: dict, groups: dict,
-            omissions: dict, *, mode: str = "targeted") -> dict[str, bytes | None]:
+            omissions: dict, *, mode: str = "targeted", restored=None) -> dict[str, bytes | None]:
     """Return repository-relative byte replacements and deletions without writing files."""
     require(mode in ("targeted", "full"), "Unknown projection mode.")
     require(isinstance(omissions, dict)
@@ -58,7 +58,7 @@ def project(root: Path, snapshot: dict, scope: dict, groups: dict,
     KNOWLEDGE["compare"](KNOWLEDGE["package_verified"](source, before, raw_project, names, depth), installed)
 
     files = {filename: installed["knowledges/" + filename] for filename, _ in before.values()}
-    planned, changes = DELIVERY["plan"](snapshot, scope, files, before)
+    planned, changes = DELIVERY["plan"](snapshot, scope, files, before, restored=restored)
     entries = before.copy()
     for change in changes:
         identity, filename = change["id"], change["file"]
@@ -78,7 +78,12 @@ def project(root: Path, snapshot: dict, scope: dict, groups: dict,
     # Reserve the original aliases for the entire batch, including withdrawn subjects.
     taken = {"omniscenda", *names.values()}
     for identity in sorted(entries.keys() - before.keys()):
-        alias = KNOWLEDGE["folder"](entries[identity][1]["article"]["title"], identity, taken)
+        if restored and identity in restored:
+            alias = restored[identity]["alias"]
+            require(KNOWLEDGE["NAME"].fullmatch(alias) and alias not in taken,
+                    "Historical alias is unavailable.")
+        else:
+            alias = KNOWLEDGE["folder"](entries[identity][1]["article"]["title"], identity, taken)
         names[identity] = alias
         taken.add(alias)
 

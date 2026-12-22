@@ -1,6 +1,6 @@
 """Supervised local publication for one reviewed branch and one private instance."""
 import argparse
-from contextlib import closing, contextmanager
+from contextlib import closing, contextmanager, nullcontext
 import fcntl
 import os
 from pathlib import Path
@@ -34,12 +34,18 @@ class Instance:
         with closing(SIGNALS["connect"](self.home, readonly=True)) as reader:
             location = (self.home / "application.sqlite").as_uri()
             with closing(sqlite3.connect(location + "?mode=rw", uri=True, timeout=4)) as lock:
-                lock.execute("BEGIN IMMEDIATE")
-                self.reader = reader
+                self.reader, self.lock = reader, lock
+                self.inode = (self.home / "application.sqlite").stat()
                 try:
                     yield
                 finally:
-                    self.reader = None
+                    self.reader = self.lock = None
+
+    def guard_promotion(self):
+        # Do not keep D09 audit or unrelated editorial writers behind Git hooks.
+        self.lock.execute("BEGIN IMMEDIATE")
+        require(os.path.samestat(self.inode, (self.home / "application.sqlite").stat()),
+                "Instance changed during publication")
 
     def context(self):
         return SIGNALS["Context"](self.reader, self.home, {"id": "local"},
@@ -72,10 +78,11 @@ def write_state(path, data):
         os.close(fd)
 
 
-def contracts(root, base, key, permit, totals):
+def contracts(root, base, permits, totals):
     """Update both reviewed markers. Never insert an editorial string into the contracts."""
-    require(D["matches"](D["ARTICLE_ID"], key), "Unexpected article identifier")
-    label = f"{key} revision {permit['revision']} ({permit['action']})"
+    require(all(D["matches"](D["ARTICLE_ID"], key) for key in permits), "Unexpected article identifier")
+    label = ", ".join(f"{key} revision {permit['revision']} ({permit['action']})"
+                      for key, permit in sorted(permits.items()))
     changes = {}
     for area, prefix in (("target", "Regression baseline"), ("current", "Last synchronized change")):
         path = f"docs/specifications/{area}/acquisition.md"
@@ -93,49 +100,115 @@ def counts(article, revisions):
     return (1, revisions, len(article["sources"]), len(article["relations"]))
 
 
+restore_guard = runpy.run_path(str(HERE / "restore-guard.py"))["validate"]
+
+
+class Deferred(ValueError):
+    """No eligible complete batch is ready yet."""
+
+
+def release_check(entries, scope, snapshot_, events):
+    """Missing authority is a stop, never permission to erase a repository identity."""
+    local = set(snapshot_["localArticleIds"])
+    history = D["projection"](snapshot_)
+    for key in entries.keys() & local:
+        if scope and key not in scope:
+            continue
+        _, entry = entries[key]
+        rev = entry["article"]["revision"]
+        signal = events.get(key)
+        if key not in snapshot_["catalog"]:
+            require(signal and signal["withdrawn"] and signal["article"]["revision"] > rev,
+                    f"Quarantine {key}. Public visibility lost without an authorized withdrawal.")
+            continue
+        current = D["projected_entry"](snapshot_, history, key)
+        if current["article"]["revision"] == rev:
+            require(encode(current) == encode(entry),
+                    f"Quarantine {key}. Public projection changed without a new revision.")
+        else:
+            require(signal and not signal["withdrawn"] and signal["article"]["revision"] > rev,
+                    f"Quarantine {key}. No current authority for a revision change.")
+    return history
+
+
+def dependencies(key, events, entries, snapshot_):
+    """Close over new targets and dependants of withdrawals, including cycles."""
+    required, pending = set(), [key]
+    while pending:
+        item = pending.pop()
+        if item in required:
+            continue
+        require(item in events, f"Missing related approval for {item}")
+        required.add(item)
+        if events[item]["withdrawn"]:
+            pending.extend(source for source, (_, row) in entries.items()
+                           if any(r["target"] == item for r in row["article"]["relations"]))
+        else:
+            for edge in snapshot_["catalog"][item]["relations"]:
+                target = edge["target"]
+                if target != "omniscenda" and target not in entries:
+                    pending.append(target)
+    return sorted(required)
+
+
+def prepare(root, parent, instance, files, entries, snapshot_, history, events, keys, default_group):
+    permits, restores = {}, {}
+    for key in keys:
+        event = events[key]
+        revision = event["article"]["revision"]
+        name, entry = entries.get(key, (None, None))
+        action = "withdraw" if event["withdrawn"] else "upsert"
+        group = None
+        if entry is None and not event["withdrawn"]:
+            previous = restore_guard(root, parent, key, snapshot_, D)
+            group = default_group
+            if previous:
+                restores[key] = previous
+                group, action = previous["group"], "restore"
+        permit = dict(action=action, expected=sha(files[name]) if name else None,
+                      decision=event["decisionId"], revision=revision,
+                      digest=C["revision_digest"](snapshot_, key), group=group, omittedRevisions=[])
+        C["confirm"](key, permit, instance.decision(permit["decision"]), snapshot_)
+        permits[key] = permit
+    scope = {k: {"action": p["action"], "expected": p["expected"]} for k, p in permits.items()}
+    _, changes = D["plan"](snapshot_, scope, files, entries, restored=restores)
+    require(not any(item.get("omittedRevisions") for item in changes),
+            "Revision omissions need independent reconciliation")
+    rows = [counts(row["article"], len(row["history"]))
+            for identity, (_, row) in entries.items() if identity not in permits]
+    rows.extend(counts(snapshot_["catalog"][key], len(history[key]))
+                for key in keys if not events[key]["withdrawn"])
+    return dict(permits=permits, restores=restores, totals=list(map(sum, zip(*rows))))
+
+
 def select(root, instance, state):
     _, files, entries = D["load_inventory"](root / "app/catalogue")
     scope = state["scope"]["subjects"]
-    snapshot_ = None
-    for event in instance.events():
-        key = event["article"]["id"]
+    snapshot_ = instance.projection()
+    events = {e["article"]["id"]: e for e in instance.events()}
+    require(state["latest"].keys() <= set(snapshot_["localArticleIds"]),
+            "Quarantine. A previously delivered subject disappeared from the instance.")
+    history = release_check(entries, scope, snapshot_, events)
+    ready = {}
+    for key, event in events.items():
         if scope and key not in scope:
             continue
-        revision = event["article"]["revision"]
         previous = state["latest"].get(key)
-        name, entry = entries.get(key, (None, None))
-        last = max(entry["article"]["revision"] if entry else 0,
+        entry = entries.get(key)
+        last = max(entry[1]["article"]["revision"] if entry else 0,
                    previous["revision"] if previous else 0)
-        if revision <= last or (event["withdrawn"] and not entry):
-            continue
-        if snapshot_ is None:
-            snapshot_ = instance.projection()
-        if not event["withdrawn"]:
-            article = snapshot_["catalog"][key]
-            try:
-                D["public_article"](article, key)
-            except D["Conflict"] as error:
-                print(f"Deferred {key} ({error})", file=sys.stderr)
-                continue
-        group = None
-        action = "withdraw" if event["withdrawn"] else "upsert"
-        if entry is None:
-            group = state["scope"]["group"]
-            if previous and previous["action"] == "withdraw":
-                action = "restore"
-                group = previous["group"]
-        elif event["withdrawn"]:
-            group = K["reference"](K["scan"](root / "knowledges"))[4][key]
-        permit = dict(action=action, expected=sha(files[name]) if name else None,
-                      decision=event["decisionId"], revision=revision,
-                      digest=C["revision_digest"](snapshot_, key),
-                      group=group if not entry else None, omittedRevisions=[])
-        C["confirm"](key, permit, instance.decision(permit["decision"]), snapshot_)
-        rows = [counts(row["article"], len(row["history"]))
-                for identity, (_, row) in entries.items() if identity != key]
-        if not event["withdrawn"]:
-            rows.append(counts(article, 1 + len(snapshot_["catalogVersions"][key])))
-        return dict(key=key, permit=permit, group=group, totals=list(map(sum, zip(*rows))))
+        if event["article"]["revision"] > last and (entry or not event["withdrawn"]):
+            ready[key] = event
+    deferred = []
+    for key in sorted(ready, key=lambda k: not ready[k]["withdrawn"]):
+        try:
+            keys = dependencies(key, ready, entries, snapshot_)
+            return prepare(root, state["head"], instance, files, entries, snapshot_, history,
+                           ready, keys, state["scope"]["group"])
+        except ValueError as error:
+            deferred.append(f"Deferred {key} ({error})")
+    if deferred:
+        raise Deferred("\n".join(deferred))
     return None
 
 
@@ -162,7 +235,7 @@ def step(root, instance, branch, base, subjects, group):
         require(state["scope"] == settings, "Scope changed. Review the existing journal.")
         parent = state["head"]
         head = git(root, "rev-parse", "HEAD").decode().strip()
-        with instance.reserve():
+        with instance.reserve() if head == parent else nullcontext():
             if not state["pending"]:
                 require(head == parent, "Unexpected branch advance")
                 state["pending"] = select(root, instance, state)
@@ -172,29 +245,40 @@ def step(root, instance, branch, base, subjects, group):
                     return None
                 write_state(path, state)
             pending = state["pending"]
-            key, permit = pending["key"], pending["permit"]
-            docs = contracts(root, parent, key, permit, pending['totals'])
-            message = f"Synchronize {key} revision {permit['revision']}"
-            def decision(decision_id):
-                require(any(e["decisionId"] == decision_id and e["article"]["id"] == key
-                            and e["article"]["revision"] == permit["revision"]
-                            and e["withdrawn"] == (permit["action"] == "withdraw")
-                            for e in instance.events()), "Signal superseded")
-                return instance.decision(decision_id)
+            permits = pending["permits"]
+            docs = contracts(root, parent, permits, pending["totals"])
+            key = next(iter(permits))
+            message = (f"Synchronize {key} revision {permits[key]['revision']}" if len(permits) == 1
+                       else f"Synchronize {len(permits)} linked editorial decisions")
+
+            def verified_projection():
+                data = instance.projection()
+                live = {e["article"]["id"]: e for e in instance.events()}
+                if instance.lock.in_transaction:
+                    _, _, candidate = D["load_inventory"](root / "app/catalogue")
+                    release_check(candidate, settings["subjects"], data, live)
+                for identity, permit in permits.items():
+                    event = live.get(identity)
+                    require(event and event["decisionId"] == permit["decision"]
+                            and event["article"]["revision"] == permit["revision"]
+                            and event["withdrawn"] == (permit["action"] == "withdraw"),
+                            "Signal superseded")
+                return data
 
             try:
-                commit = C["deliver"](root, journal, branch, parent, {key: permit}, docs,
-                                      message, instance.projection, decision)
+                commit = C["deliver"](root, journal, branch, parent, permits, docs,
+                                      message, verified_projection, instance.decision,
+                                      guard_promotion=instance.guard_promotion, restored=pending["restores"])
             except ValueError:
-                # A superseded preparation can be retired only after verified rollback.
+                # A changed projection can be reconsidered only after a proven rollback.
                 if (head == parent and git(root, "rev-parse", "HEAD").decode().strip() == parent
-                        and not git(root, "status", "--porcelain")
-                        and not any(e["decisionId"] == permit["decision"] for e in instance.events())):
+                        and not git(root, "status", "--porcelain")):
                     state["pending"] = None
                     write_state(path, state)
                 raise
-            state["latest"][key] = dict(revision=permit["revision"], action=permit["action"],
-                                        group=pending["group"], commit=commit)
+            for identity, permit in permits.items():
+                state["latest"][identity] = dict(revision=permit["revision"], action=permit["action"],
+                                                 commit=commit)
             state.update(head=commit, pending=None)
             write_state(path, state)
             return commit
@@ -215,7 +299,14 @@ def main():
     instance = Instance(args.home)
     end = time.monotonic() + args.watch
     while True:
-        result = step(ROOT, instance, args.branch, args.base, args.subject or [], args.group)
+        try:
+            result = step(ROOT, instance, args.branch, args.base, args.subject or [], args.group)
+        except Deferred as error:
+            if time.monotonic() >= end:
+                raise
+            print(error, file=sys.stderr)
+            time.sleep(2)
+            continue
         if result:
             print(result, flush=True)
         if args.watch and time.monotonic() >= end:

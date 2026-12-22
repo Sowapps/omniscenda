@@ -2,6 +2,7 @@
 from contextlib import contextmanager
 from pathlib import Path
 import runpy
+import sqlite3
 import unittest
 from unittest.mock import patch
 
@@ -93,12 +94,77 @@ class PublicationSync(unittest.TestCase):
         draft = self.os.call(self.os.curator, "P03", title="Lead only", statement="Intro.",
                              locale="en", sources=[self.os.evidence])
         self.os.publish(draft)
-        self.assertIsNone(self.sync())
+        with self.assertRaises(S['Deferred']):
+            self.sync()
         complete = self.publish()
         self.assertIsNotNone(self.sync())
         _, _, entries = S["D"]["load_inventory"](self.root / "app/catalogue")
         self.assertIn(complete["article"]["id"], entries)
         self.assertEqual(len(entries), 3)
+        with self.assertRaises(S['Deferred']):
+            self.sync()
+
+    def test_visibility_loss_or_changed_projection_is_not_an_authorized_withdrawal(self):
+        key = self.publish()["article"]["id"]
+        self.sync()
+        data = self.instance.projection()
+        data["catalog"][key]["lead"] = "Silently changed"
+        with patch.object(self.instance, "projection", return_value=data):
+            with self.assertRaisesRegex(ValueError, "Quarantine"):
+                self.sync()
+        hidden = G["F"]["snapshot"](hidden=[key])
+        with patch.object(self.instance, "projection", return_value=hidden), \
+                patch.object(self.instance, "events", return_value=[]):
+            with self.assertRaisesRegex(ValueError, "Quarantine"):
+                self.sync()
+
+    def test_withdrawal_closes_over_incoming_reference(self):
+        fixture = G["F"]
+        a, b = fixture["FIRST"], fixture["SECOND"]
+        first = fixture["entry"](a)
+        first["history"][0]["op"] = "publish"
+        second = fixture["entry"](b)
+        second["article"]["relations"] = [fixture["relation"](a)]
+        tree = fixture["CampaignProjection"]()
+        tree.root, tree.first, tree.other = self.root, first, second
+        tree.generate()
+        self.git("add", "knowledges", "app/catalogue")
+        self.git("commit", "-m", "Record incoming link")
+        self.base = self.git("rev-parse", "HEAD")
+        data = fixture["snapshot"](fixture["advance"](second, relations=[]), hidden=[a])
+        events = [dict(article=dict(id=k, revision=2), withdrawn=k == a, decisionId="d-" + k)
+                  for k in (a, b)]
+
+        def decision(key):
+            row = self.repo.current
+            return dict(row, decision=dict(row["decision"], id=key),
+                        article=dict(id=key[2:], revision=2),
+                        controllingDecisionId=key, effectiveDecisionId=key)
+
+        with patch.object(self.instance, "projection", return_value=data), \
+                patch.object(self.instance, "events", return_value=events), \
+                patch.object(self.instance, "decision", decision):
+            self.assertIsNotNone(self.sync())
+            self.assertIsNone(self.sync())
+            self.assertEqual(self.git("rev-parse", "HEAD^"), self.base)
+            _, _, entries = S["D"]["load_inventory"](self.root / "app/catalogue")
+            self.assertNotIn(a, entries)
+            self.assertEqual(entries[b][1]["article"]["relations"], [])
+
+    def test_changed_projection_discards_pending_candidate(self):
+        key = self.publish()["article"]["id"]
+        original = self.instance.projection
+        def projection():
+            data = original()
+            if self.instance.lock.in_transaction:
+                data["catalog"][key]["lead"] = "Changed after preparation."
+            return data
+
+        with patch.object(self.instance, "projection", projection), self.assertRaises(ValueError):
+            self.sync()
+        self.assertEqual(self.git("status", "--porcelain"), "")
+        self.assertEqual(self.git("rev-parse", "HEAD"), self.base)
+        self.assertIsNotNone(self.sync())
         self.assertIsNone(self.sync())
 
     def test_concurrent_supervisor(self):
@@ -116,6 +182,25 @@ class PublicationSync(unittest.TestCase):
             self.assertIsNotNone(self.sync())
         self.assertIsNone(self.sync())
 
+    def test_writes_available_until_final_authority_check(self):
+        self.publish()
+        original = self.instance.guard_promotion
+        seen = []
+
+        def guard():
+            with sqlite3.connect(self.os.home / "application.sqlite", timeout=0) as writer:
+                writer.execute("BEGIN IMMEDIATE")
+                writer.rollback()
+                original()
+                with self.assertRaisesRegex(sqlite3.OperationalError, "locked"):
+                    writer.execute("BEGIN IMMEDIATE")
+                seen.append(True)
+            writer.close()
+
+        with patch.object(self.instance, "guard_promotion", guard):
+            self.assertIsNotNone(self.sync())
+        self.assertEqual(seen, [True])
+
     def test_crash_after_ref_update(self):
         self.publish()
         write = S["write_state"]
@@ -130,7 +215,8 @@ class PublicationSync(unittest.TestCase):
                 self.sync()
         commit = self.git("rev-parse", "HEAD")
         self.assertNotEqual(commit, self.base)
-        self.assertEqual(self.sync(), commit)
+        with patch.object(self.instance, "reserve", side_effect=AssertionError("Unnecessary DB access")):
+            self.assertEqual(self.sync(), commit)
         self.assertIsNone(self.sync())
 
 
