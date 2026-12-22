@@ -1,0 +1,48 @@
+{
+  "allowed": true,
+  "facts": [
+    {
+      "id": "measure",
+      "label": "Numéro d’inventaire",
+      "reason": "",
+      "refs": [
+        "source-1e0d7870305e5e97d45112ea"
+      ],
+      "status": "documented",
+      "value": "INV 779"
+    }
+  ],
+  "id": "article-708afd9e8a39ed945385872c",
+  "kind": "subject",
+  "lang": "fr",
+  "leadRefs": [
+    "source-1e0d7870305e5e97d45112ea"
+  ],
+  "policy": {
+    "attribution": "La Joconde",
+    "export": false,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "revision": 1,
+  "sections": [
+    {
+      "id": "sec-1",
+      "refs": [
+        "source-1e0d7870305e5e97d45112ea"
+      ]
+    },
+    {
+      "id": "sec-2",
+      "refs": [
+        "source-1e0d7870305e5e97d45112ea"
+      ]
+    }
+  ],
+  "slug": "article-708afd9e8a39ed945385872c",
+  "type": "Culture et arts",
+  "variants": {}
+}

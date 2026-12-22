@@ -1,0 +1,54 @@
+{
+  "allowed": true,
+  "facts": [
+    {
+      "id": "measure",
+      "label": "Précision indicative de la déclinaison calculée par la NOAA",
+      "reason": "",
+      "refs": [
+        "source-6318bb2405b3ce077bc5410f"
+      ],
+      "status": "documented",
+      "value": "Environ 0,5 degré"
+    }
+  ],
+  "id": "article-4824cf5fa5b82d26b9a2436a",
+  "kind": "subject",
+  "lang": "fr",
+  "leadRefs": [
+    "source-6318bb2405b3ce077bc5410f",
+    "source-e227bffb45b83c7db04f327a",
+    "source-7140e461f9a1dcc5b6fa6df9"
+  ],
+  "policy": {
+    "attribution": "Boussole",
+    "export": false,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "revision": 1,
+  "sections": [
+    {
+      "id": "sec-1",
+      "refs": [
+        "source-6318bb2405b3ce077bc5410f",
+        "source-e227bffb45b83c7db04f327a",
+        "source-7140e461f9a1dcc5b6fa6df9"
+      ]
+    },
+    {
+      "id": "sec-2",
+      "refs": [
+        "source-6318bb2405b3ce077bc5410f",
+        "source-e227bffb45b83c7db04f327a",
+        "source-7140e461f9a1dcc5b6fa6df9"
+      ]
+    }
+  ],
+  "slug": "article-4824cf5fa5b82d26b9a2436a",
+  "type": "Instrument de mesure",
+  "variants": {}
+}

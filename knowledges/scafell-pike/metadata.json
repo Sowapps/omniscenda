@@ -1,0 +1,51 @@
+{
+  "allowed": true,
+  "facts": [
+    {
+      "id": "measure",
+      "label": "Altitude",
+      "reason": "",
+      "refs": [
+        "source-fe22952787a49e1aeb4ba75d"
+      ],
+      "status": "documented",
+      "value": "978 m"
+    }
+  ],
+  "id": "article-7cd861bf3ebdd043230fdf0c",
+  "kind": "subject",
+  "lang": "fr",
+  "leadRefs": [
+    "source-fe22952787a49e1aeb4ba75d",
+    "source-e57b0fdd064aee67365f20f2"
+  ],
+  "policy": {
+    "attribution": "Scafell Pike",
+    "export": false,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "revision": 1,
+  "sections": [
+    {
+      "id": "sec-1",
+      "refs": [
+        "source-fe22952787a49e1aeb4ba75d",
+        "source-e57b0fdd064aee67365f20f2"
+      ]
+    },
+    {
+      "id": "sec-2",
+      "refs": [
+        "source-fe22952787a49e1aeb4ba75d",
+        "source-e57b0fdd064aee67365f20f2"
+      ]
+    }
+  ],
+  "slug": "article-7cd861bf3ebdd043230fdf0c",
+  "type": "Montagne",
+  "variants": {}
+}

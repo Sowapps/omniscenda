@@ -1,0 +1,32 @@
+[
+  {
+    "edition": "Relevé documentaire du 21 décembre 2026",
+    "id": "source-b94c11a618901b36f94ffdb6",
+    "locator": "https://www.nps.gov/places/puuulaula.htm — Localisation et premier paragraphe après « Amenities »",
+    "policy": {
+      "attribution": "National Park Service, Puʻuʻulaʻula · Relevé documentaire du 21 décembre 2026",
+      "export": false,
+      "quote": false,
+      "read": true,
+      "reference": true,
+      "revoked": false
+    },
+    "title": "National Park Service, Puʻuʻulaʻula · Relevé documentaire du 21 décembre 2026",
+    "url": ""
+  },
+  {
+    "edition": "Relevé documentaire du 21 décembre 2026",
+    "id": "source-2163096945452b6073ae3068",
+    "locator": "https://home.nps.gov/articles/nps-geodiversity-atlas-haleakala-national-park.htm — Rubriques « Introduction », « Geologic Setting » et « Volcanic Resources »",
+    "policy": {
+      "attribution": "National Park Service, NPS Geodiversity Atlas—Haleakalā National Park, Hawai'i · Relevé documentaire du 21 décembre 2026",
+      "export": false,
+      "quote": false,
+      "read": true,
+      "reference": true,
+      "revoked": false
+    },
+    "title": "National Park Service, NPS Geodiversity Atlas—Haleakalā National Park, Hawai'i · Relevé documentaire du 21 décembre 2026",
+    "url": ""
+  }
+]

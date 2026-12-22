@@ -25,6 +25,8 @@ Review the returned answers, gaps and candidate matches. Preserve uncertain or c
 
 ## Approved knowledge
 
+The repository source is under `knowledges/` at the project root. Use `python3 -IB tools/dev/knowledge.py check` there and follow `tools/dev/knowledge.md`. This installation directory is the exact generated projection.
+
 The [knowledges](knowledges/) directory contains the approved articles. The TSV files above remain the research backlog. Each JSON file contains one published article, its available previous versions and dated public history events. Use the article ID for joins and revision numbers for comparisons. The file name is a reading aid. References point to cited material. Source copies, private evidence, requests and credentials stay outside the repository.
 
 To deliver another reviewed change, use the public projection of the applied decision. Preserve the subject ID, references, related IDs, revision sequence and public history. Include one file per identity. Never regenerate from drafts. Verify the resulting reader output and any affected links before release.
@@ -93,6 +95,8 @@ Run `python3 -IB app/tests/v1-project.py` from the repository root with the appl
 
 ### Integrity and local decisions
 
-After an approved file change, run `LC_ALL=C bash -c 'sha256sum *.json > ../knowledges.sha256'` inside `app/catalogue/knowledges/`. Commit the inventory with the files. The preparation and readiness checks reject a partial or mixed delivery. The hashes describe the files in the release tree. They do not confer editorial approval.
+After an approved file change, run `LC_ALL=C bash -c 'sha256sum *.json > ../knowledges.sha256'` inside `app/catalogue/knowledges/`. Expand the approved candidate and commit the reviewed source, generated files and inventory together. The preparation and readiness checks reject a partial or mixed delivery. The hashes describe the files in the release tree. They do not confer editorial approval.
 
 The founder can use the existing reconsider operation with an article ID, current store version, request ID, reason and published flag. Include a source ID to act on a reference. A restored PHP store holds bundled articles individually. Release each only after reconciling later decisions. A local hold takes precedence over a repository update. Historical citations still require current authorization, so an archived file may contain more revisions than the history page offers.
+
+Candidate ZIP entries have fixed timestamps. Identical inputs produce identical archive bytes across clock changes. A retry preserves an identical file and refuses any different file at that path. For a candidate created with older timestamp behavior, use a fresh destination and compare the member inventory. An article archive excludes the instance's reserved routes and aliases. Retain the matching recovery state separately.

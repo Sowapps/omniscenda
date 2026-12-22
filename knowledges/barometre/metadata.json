@@ -1,0 +1,51 @@
+{
+  "allowed": true,
+  "facts": [
+    {
+      "id": "measure",
+      "label": "Exactitude annoncée pour le capteur ASOS",
+      "reason": "",
+      "refs": [
+        "source-3aa485735ae64da74f7f5d11"
+      ],
+      "status": "documented",
+      "value": "± 0,02 pouce de mercure"
+    }
+  ],
+  "id": "article-9060673fb28f8f0db5e9431d",
+  "kind": "subject",
+  "lang": "fr",
+  "leadRefs": [
+    "source-3aa485735ae64da74f7f5d11",
+    "source-d194e72dd78b488c0fa3078c"
+  ],
+  "policy": {
+    "attribution": "Baromètre",
+    "export": false,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "revision": 1,
+  "sections": [
+    {
+      "id": "sec-1",
+      "refs": [
+        "source-3aa485735ae64da74f7f5d11",
+        "source-d194e72dd78b488c0fa3078c"
+      ]
+    },
+    {
+      "id": "sec-2",
+      "refs": [
+        "source-3aa485735ae64da74f7f5d11",
+        "source-d194e72dd78b488c0fa3078c"
+      ]
+    }
+  ],
+  "slug": "article-9060673fb28f8f0db5e9431d",
+  "type": "Instrument de mesure",
+  "variants": {}
+}

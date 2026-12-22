@@ -1,0 +1,51 @@
+{
+  "allowed": true,
+  "facts": [
+    {
+      "id": "measure",
+      "label": "Rayon moyen volumétrique",
+      "reason": "",
+      "refs": [
+        "source-e85b4d379433115536e1c855"
+      ],
+      "status": "documented",
+      "value": "695 700 km"
+    }
+  ],
+  "id": "article-b0844c5ec26683bf39109760",
+  "kind": "subject",
+  "lang": "fr",
+  "leadRefs": [
+    "source-e85b4d379433115536e1c855",
+    "source-4aafcd0ca1d4e62e2e031aed"
+  ],
+  "policy": {
+    "attribution": "Soleil",
+    "export": false,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "revision": 1,
+  "sections": [
+    {
+      "id": "sec-1",
+      "refs": [
+        "source-e85b4d379433115536e1c855",
+        "source-4aafcd0ca1d4e62e2e031aed"
+      ]
+    },
+    {
+      "id": "sec-2",
+      "refs": [
+        "source-e85b4d379433115536e1c855",
+        "source-4aafcd0ca1d4e62e2e031aed"
+      ]
+    }
+  ],
+  "slug": "article-b0844c5ec26683bf39109760",
+  "type": "Étoile",
+  "variants": {}
+}

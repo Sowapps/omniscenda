@@ -1,0 +1,47 @@
+[
+  {
+    "edition": "Relevé documentaire du 21 décembre 2026",
+    "id": "source-cac59f54d78ec94d0dce2331",
+    "locator": "https://www.nps.gov/crla/planyourvisit/upload/Introduction-to-Crater-Lake-508.pdf#page=2 — Page 2 du PDF, tableau « Statistics », lignes « Greatest depth » et « Average depth »",
+    "policy": {
+      "attribution": "National Park Service, An Introduction to Crater Lake · Relevé documentaire du 21 décembre 2026",
+      "export": false,
+      "quote": false,
+      "read": true,
+      "reference": true,
+      "revoked": false
+    },
+    "title": "National Park Service, An Introduction to Crater Lake · Relevé documentaire du 21 décembre 2026",
+    "url": ""
+  },
+  {
+    "edition": "Relevé documentaire du 21 décembre 2026",
+    "id": "source-f85c9fc09e0ebebf0d29ac53",
+    "locator": "https://www.nps.gov/places/crater-lake.htm — Sections « From a Mountain to a Lake » et « Wizard Island Plus Three »",
+    "policy": {
+      "attribution": "National Park Service, Crater Lake · Relevé documentaire du 21 décembre 2026",
+      "export": false,
+      "quote": false,
+      "read": true,
+      "reference": true,
+      "revoked": false
+    },
+    "title": "National Park Service, Crater Lake · Relevé documentaire du 21 décembre 2026",
+    "url": ""
+  },
+  {
+    "edition": "Relevé documentaire du 21 décembre 2026",
+    "id": "source-9924e79299e0e3ce46745de9",
+    "locator": "https://www.nps.gov/crla/faqs.htm — Rubrique « about the Lake », questions sur la profondeur, l’origine de l’eau et le niveau du lac",
+    "policy": {
+      "attribution": "National Park Service, Frequently Asked Questions · Relevé documentaire du 21 décembre 2026",
+      "export": false,
+      "quote": false,
+      "read": true,
+      "reference": true,
+      "revoked": false
+    },
+    "title": "National Park Service, Frequently Asked Questions · Relevé documentaire du 21 décembre 2026",
+    "url": ""
+  }
+]

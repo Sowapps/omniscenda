@@ -8,10 +8,9 @@ final class ArticlePages
 {
     private const MCCARTNEY = 'osdemo-022';
     private const DISCOGRAPHY = 'osdemo-024';
-    private const RELEASE_REVIEW_REVISION = 1;
-
     // The pilot has no typed release IDs on its facts. Each reviewed association
     // binds a discography citation and date to one album ID and album revision.
+    // Recheck those inputs in the current projection after a discography edit.
     private const PILOT_RELEASES = [
         'osdemo-031' => ['ref' => 'm1', 'catalogue' => 'mccartney', 'date' => '1970-04-17', 'revision' => 1],
         'osdemo-032' => ['ref' => 'm2', 'catalogue' => 'mccartney-ii', 'date' => '1980-05-16', 'revision' => 1],
@@ -103,11 +102,12 @@ final class ArticlePages
         if ($id !== self::DISCOGRAPHY) {
             return self::unmappedReleases($discography);
         }
-        if ($discography['revision'] !== self::RELEASE_REVIEW_REVISION) {
+        if (!isset($articles[$id])) {
             return [];
         }
 
         $rows = [];
+        $discography = $current;
         $sources = array_column($discography['sources'], 'url', 'id');
         foreach (self::PILOT_RELEASES as $id => $mapping) {
             $url = 'https://www.paulmccartney.com/discography/albums/' . $mapping['catalogue'];
@@ -116,14 +116,19 @@ final class ArticlePages
                 continue;
             }
             $facts = self::matchingDates($discography, $mapping['date'], [$ref]);
-            if (count($facts) !== 1 || ($facts[0]['presentation'] ?? 'release') !== 'release') {
+            if (count($facts) !== 1 || ($facts[0]['presentation'] ?? 'release') !== 'release'
+                || ($facts[0]['target'] ?? $id) !== $id
+                || array_diff($facts[0]['refs'], array_keys($sources)) !== []) {
                 continue;
             }
             $fact = $facts[0];
             $album = self::related($discography, $articles, 'includes', $id);
             if ($album !== null && $album['revision'] === $mapping['revision']) {
-                $albumRefs = array_keys(array_column($album['sources'], 'url', 'id'), $url, true);
-                if (count(self::matchingDates($album, $mapping['date'], $albumRefs)) === 1) {
+                $albumSources = array_column($album['sources'], 'url', 'id');
+                $albumRefs = array_keys($albumSources, $url, true);
+                $albumFacts = self::matchingDates($album, $mapping['date'], $albumRefs);
+                if (count($albumFacts) === 1 && !isset($albumFacts[0]['target'])
+                    && array_diff($albumFacts[0]['refs'], array_keys($albumSources)) === []) {
                     $rows[$id] = self::releaseRow($fact, $mapping['date'], $album);
                     continue;
                 }

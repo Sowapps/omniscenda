@@ -1,0 +1,32 @@
+[
+  {
+    "edition": "Relevé documentaire du 21 décembre 2026",
+    "id": "source-515e2a099ca0bce5c1f02654",
+    "locator": "https://www.nps.gov/stli/learn/historyculture/statue-statistics.htm — Tableau Location / Imperial / Metric, lignes Top of base to torch et Ground to tip of torch; paragraphe The Torch",
+    "policy": {
+      "attribution": "National Park Service, Statue Statistics · Relevé documentaire du 21 décembre 2026",
+      "export": false,
+      "quote": false,
+      "read": true,
+      "reference": true,
+      "revoked": false
+    },
+    "title": "National Park Service, Statue Statistics · Relevé documentaire du 21 décembre 2026",
+    "url": ""
+  },
+  {
+    "edition": "Relevé documentaire du 21 décembre 2026",
+    "id": "source-860d8d41c401af9a6b6038ff",
+    "locator": "https://www.nps.gov/stli/learn/statue-of-liberty-facts.htm — Name; Location; Built; Designers; Height",
+    "policy": {
+      "attribution": "National Park Service, Statue of Liberty Facts · Relevé documentaire du 21 décembre 2026",
+      "export": false,
+      "quote": false,
+      "read": true,
+      "reference": true,
+      "revoked": false
+    },
+    "title": "National Park Service, Statue of Liberty Facts · Relevé documentaire du 21 décembre 2026",
+    "url": ""
+  }
+]

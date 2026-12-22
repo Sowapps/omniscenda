@@ -46,3 +46,5 @@ The private application returns the actual served MIME, SHA-256, byte count, dim
 Region coordinates are zero-based encoded pixels. Time uses milliseconds with an exclusive end. A region or time fragment must exclude part of the rendition. Video selections that cannot be encoded within the given time interval are refused. PDF rendering suppresses annotations and keeps the original document's actions out of the served result. Encrypted PDFs are refused.
 
 The Linux runtime uses Bubblewrap and prlimit, with FFmpeg and ffprobe for raster, audio and video, Poppler for PDF metadata and rendering, and Pillow for whole-PDF encoding. Utility failures, unsupported codecs, invalid measurements and exhausted limits cause refusal. Custody and projection enforce per-file, dimension, duration, page-count, process and aggregate size limits. Legacy PHP media remain available through their existing paths.
+
+A late conversion failure on a figure marked optional leaves a placement omission. Reading and reuse preserve the remaining authorized material. Required figures and source validation stay strict.

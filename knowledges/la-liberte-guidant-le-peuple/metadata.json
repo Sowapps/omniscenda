@@ -1,0 +1,48 @@
+{
+  "allowed": true,
+  "facts": [
+    {
+      "id": "measure",
+      "label": "Numéro d’inventaire",
+      "reason": "",
+      "refs": [
+        "source-341a03daecd33177b5527f7f"
+      ],
+      "status": "documented",
+      "value": "RF 129"
+    }
+  ],
+  "id": "article-924aef512777266211359d60",
+  "kind": "subject",
+  "lang": "fr",
+  "leadRefs": [
+    "source-341a03daecd33177b5527f7f"
+  ],
+  "policy": {
+    "attribution": "La Liberté guidant le peuple",
+    "export": false,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "revision": 1,
+  "sections": [
+    {
+      "id": "sec-1",
+      "refs": [
+        "source-341a03daecd33177b5527f7f"
+      ]
+    },
+    {
+      "id": "sec-2",
+      "refs": [
+        "source-341a03daecd33177b5527f7f"
+      ]
+    }
+  ],
+  "slug": "article-924aef512777266211359d60",
+  "type": "Culture et arts",
+  "variants": {}
+}

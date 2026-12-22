@@ -27,4 +27,8 @@ A session or bearer with the operation grant can inspect and edit the author's d
 
 Submission and release check the reviewed document, evidence and pinned editions. The reader resolves permitted content on each projection. A selected fragment exposes only the resulting bytes. A restricted required dependency withholds the page. Export independently checks redistribution.
 
+The pilot discography rechecks each reviewed release against the current discography projection. An independent prose revision preserves rows with a unique documented release fact, the reviewed date and the exact local citation ID and catalogue URL. References on a displayed row belong to the current discography revision. Losing the pinned citation removes that row even if another citation remains. An album link and type require a unique visible inclusion, the pinned album revision and a unique direct documented fact for the same date supported by the catalogue URL in the album's own citations. A still-supported discography row can display its own label and date without that link or type. Export checks the same dependencies against its separately authorized projection.
+
+Run `php tests/discography.php` from the application root to check the pilot with synthetic records, without Composer or a server.
+
 From the application root, run `python3 -B tests/v1-pages.py` for the integrated journey and `python3 -B tests/v1-composition.py --work-dir DIRECTORY` for authoring checks.

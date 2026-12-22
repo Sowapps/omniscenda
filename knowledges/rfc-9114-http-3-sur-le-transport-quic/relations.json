@@ -1,0 +1,11 @@
+[
+  {
+    "kind": "related_to",
+    "label": "RFC 9000 QUIC version 1 sur UDP",
+    "refs": [
+      "source-9a9309ddd72e12067e4f66ee",
+      "source-5176c9a823588d02129b293e"
+    ],
+    "target": "article-0c96a56a18c664ec12cc9a0e"
+  }
+]

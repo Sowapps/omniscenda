@@ -1,0 +1,51 @@
+{
+  "allowed": true,
+  "facts": [
+    {
+      "id": "measure",
+      "label": "Profondeur maximale",
+      "reason": "",
+      "refs": [
+        "source-022e49d3ffa2c4c4a1274d40"
+      ],
+      "status": "documented",
+      "value": "64 m"
+    }
+  ],
+  "id": "article-b6f72af825c7832a1e3e4e38",
+  "kind": "subject",
+  "lang": "fr",
+  "leadRefs": [
+    "source-022e49d3ffa2c4c4a1274d40",
+    "source-5644017bce8d6efbbe5ebfbc"
+  ],
+  "policy": {
+    "attribution": "Lac Érié",
+    "export": false,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "revision": 1,
+  "sections": [
+    {
+      "id": "sec-1",
+      "refs": [
+        "source-022e49d3ffa2c4c4a1274d40",
+        "source-5644017bce8d6efbbe5ebfbc"
+      ]
+    },
+    {
+      "id": "sec-2",
+      "refs": [
+        "source-022e49d3ffa2c4c4a1274d40",
+        "source-5644017bce8d6efbbe5ebfbc"
+      ]
+    }
+  ],
+  "slug": "article-b6f72af825c7832a1e3e4e38",
+  "type": "Lac",
+  "variants": {}
+}

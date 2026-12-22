@@ -1,0 +1,51 @@
+{
+  "allowed": true,
+  "facts": [
+    {
+      "id": "measure",
+      "label": "Date d’approbation de la loi américaine du prêt-bail",
+      "reason": "",
+      "refs": [
+        "source-37f869d5844ab7d7d1891872"
+      ],
+      "status": "documented",
+      "value": "1941-03-11"
+    }
+  ],
+  "id": "article-e2ca50bf8111e515c35ddd99",
+  "kind": "subject",
+  "lang": "fr",
+  "leadRefs": [
+    "source-37f869d5844ab7d7d1891872",
+    "source-cb3519f8bc950e5ef12b263b"
+  ],
+  "policy": {
+    "attribution": "La loi américaine du prêt-bail de 1941",
+    "export": false,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "revision": 1,
+  "sections": [
+    {
+      "id": "sec-1",
+      "refs": [
+        "source-37f869d5844ab7d7d1891872",
+        "source-cb3519f8bc950e5ef12b263b"
+      ]
+    },
+    {
+      "id": "sec-2",
+      "refs": [
+        "source-37f869d5844ab7d7d1891872",
+        "source-cb3519f8bc950e5ef12b263b"
+      ]
+    }
+  ],
+  "slug": "article-e2ca50bf8111e515c35ddd99",
+  "type": "Document historique",
+  "variants": {}
+}

@@ -1,0 +1,51 @@
+{
+  "allowed": true,
+  "facts": [
+    {
+      "id": "measure",
+      "label": "Rayon moyen volumétrique",
+      "reason": "",
+      "refs": [
+        "source-66626be8dbbeca4c2a925e8d"
+      ],
+      "status": "documented",
+      "value": "69 911 km"
+    }
+  ],
+  "id": "article-3a3240a3aacc1a28af361b86",
+  "kind": "subject",
+  "lang": "fr",
+  "leadRefs": [
+    "source-66626be8dbbeca4c2a925e8d",
+    "source-5c1689618fcadc72d72eb8d9"
+  ],
+  "policy": {
+    "attribution": "Jupiter",
+    "export": false,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "revision": 1,
+  "sections": [
+    {
+      "id": "sec-1",
+      "refs": [
+        "source-66626be8dbbeca4c2a925e8d",
+        "source-5c1689618fcadc72d72eb8d9"
+      ]
+    },
+    {
+      "id": "sec-2",
+      "refs": [
+        "source-66626be8dbbeca4c2a925e8d",
+        "source-5c1689618fcadc72d72eb8d9"
+      ]
+    }
+  ],
+  "slug": "article-3a3240a3aacc1a28af361b86",
+  "type": "Planète",
+  "variants": {}
+}

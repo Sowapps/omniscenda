@@ -1,0 +1,51 @@
+{
+  "allowed": true,
+  "facts": [
+    {
+      "id": "measure",
+      "label": "Hauteur",
+      "reason": "",
+      "refs": [
+        "source-74a1b502c8873e4898607bf0"
+      ],
+      "status": "documented",
+      "value": "330 m"
+    }
+  ],
+  "id": "article-37bb9179d0fa202e6518efaa",
+  "kind": "subject",
+  "lang": "fr",
+  "leadRefs": [
+    "source-74a1b502c8873e4898607bf0",
+    "source-9528829ab277bdda2fae0868"
+  ],
+  "policy": {
+    "attribution": "Tour Eiffel",
+    "export": false,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "revision": 1,
+  "sections": [
+    {
+      "id": "sec-1",
+      "refs": [
+        "source-74a1b502c8873e4898607bf0",
+        "source-9528829ab277bdda2fae0868"
+      ]
+    },
+    {
+      "id": "sec-2",
+      "refs": [
+        "source-74a1b502c8873e4898607bf0",
+        "source-9528829ab277bdda2fae0868"
+      ]
+    }
+  ],
+  "slug": "article-37bb9179d0fa202e6518efaa",
+  "type": "Tour",
+  "variants": {}
+}

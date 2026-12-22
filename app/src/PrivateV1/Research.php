@@ -54,12 +54,17 @@ final class Research
             }
         }
         foreach ($s['history'] ?? [] as $event) {
-            if ($admission !== null && $event['role'] === 'validator' && $event['id'] === $id
-                && $event['op'] === 'publish' && ($event['proposal'] ?? null) === $admission['proposal']
+            if (($event['id'] ?? null) !== $id) {
+                continue;
+            }
+            $role = $event['role'] ?? null;
+            $op = $event['op'] ?? null;
+            if ($admission !== null && $role === 'validator'
+                && $op === 'publish' && ($event['proposal'] ?? null) === $admission['proposal']
                 && ($event['rightsReviewed'] ?? false) === true) {
                 $delegated = true;
             }
-            if ($event['role'] === 'founder' && $event['id'] === $id && in_array($event['op'], ['correct','reconsider','publish'], true)) {
+            if ($role === 'founder' && in_array($op, ['correct','reconsider','publish'], true)) {
                 return 'A human decision controls this subject.';
             }
         }

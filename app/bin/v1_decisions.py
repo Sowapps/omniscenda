@@ -481,6 +481,19 @@ def check_article_target(ctx, actor, row):
                 "Choose one measurement by unit and fact ID on a readable revision.",409)
 
 
+def check_review_independence(ctx, actor, row, reviewer):
+    if reviewer["kind"] == "agent":
+        from v1_accounts import authorize as authorize_actor
+        from v1_core import Context
+        active = authorize_actor(Context(ctx.db, ctx.home, reviewer, "D04", ctx.domain, ctx.now))
+        require(active["kind"] == "agent" and active["controller"] == reviewer["controller"]
+                and active.get("editorialRole") == reviewer.get("editorialRole")
+                and active.get("editorialRole") in (None, "reviewer"),
+                "Review authority changed.", 403)
+    require(independent(actor, row) and independent(reviewer, row) and separate(actor, reviewer),
+            "Separate author, reviewer and validator controllers are required.", 403)
+
+
 def review_for_decision(ctx, actor, kind, row, spec, predecessor, *, applying=False):
     require(row["revision"] == spec["subjectRevision"] and spec["kind"] == kind
             and row["id"] == spec["subjectId"], "Subject revision changed.", 409)
@@ -503,17 +516,7 @@ def review_for_decision(ctx, actor, kind, row, spec, predecessor, *, applying=Fa
                 "Fresh replacement assessment for the exact predecessor is required.", 409)
         require(ctx.get("decision", predecessor)["recordedAt"] <= case["openedAt"],
                 "Assessment predates the predecessor.", 409)
-    reviewer = assessment["actor"]
-    if reviewer["kind"] == "agent":
-        from v1_accounts import authorize as authorize_actor
-        from v1_core import Context
-        active = authorize_actor(Context(ctx.db, ctx.home, reviewer, "D04", ctx.domain, ctx.now))
-        require(active["kind"] == "agent" and active["controller"] == reviewer["controller"]
-                and active.get("editorialRole") == reviewer.get("editorialRole")
-                and active.get("editorialRole") in (None, "reviewer"),
-                "Review authority changed.", 403)
-    require(independent(actor, row) and independent(reviewer, row) and separate(actor, reviewer),
-            "Separate author, reviewer and validator controllers are required.", 403)
+    check_review_independence(ctx, actor, row, assessment["actor"])
     require(evidence_snapshot(ctx, row) == assessment["evidence"], "Reviewed evidence changed.", 409)
     if kind == "proposal":
         from v1_legacy import has_binding, bind_review_target

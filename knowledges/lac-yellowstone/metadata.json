@@ -1,0 +1,54 @@
+{
+  "allowed": true,
+  "facts": [
+    {
+      "id": "measure",
+      "label": "Profondeur maximale selon Park Facts",
+      "reason": "",
+      "refs": [
+        "source-6953641959ce7b7b1f11566f"
+      ],
+      "status": "documented",
+      "value": "131 m"
+    }
+  ],
+  "id": "article-0b1bdfa93e4aee6ca8201758",
+  "kind": "subject",
+  "lang": "fr",
+  "leadRefs": [
+    "source-6953641959ce7b7b1f11566f",
+    "source-51bcaeead89fad796499ad1e",
+    "source-1f8500061592b153156ffcdb"
+  ],
+  "policy": {
+    "attribution": "Lac Yellowstone",
+    "export": false,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "revision": 1,
+  "sections": [
+    {
+      "id": "sec-1",
+      "refs": [
+        "source-6953641959ce7b7b1f11566f",
+        "source-51bcaeead89fad796499ad1e",
+        "source-1f8500061592b153156ffcdb"
+      ]
+    },
+    {
+      "id": "sec-2",
+      "refs": [
+        "source-6953641959ce7b7b1f11566f",
+        "source-51bcaeead89fad796499ad1e",
+        "source-1f8500061592b153156ffcdb"
+      ]
+    }
+  ],
+  "slug": "article-0b1bdfa93e4aee6ca8201758",
+  "type": "Lac",
+  "variants": {}
+}

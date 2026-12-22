@@ -1,0 +1,51 @@
+{
+  "allowed": true,
+  "facts": [
+    {
+      "id": "measure",
+      "label": "Organe de mise en circulation du fluide",
+      "reason": "",
+      "refs": [
+        "source-3fbb72cae0862b36c8f20d55"
+      ],
+      "status": "documented",
+      "value": "Pompe électrique"
+    }
+  ],
+  "id": "article-f0407dbff912e6f9a3695935",
+  "kind": "subject",
+  "lang": "fr",
+  "leadRefs": [
+    "source-3fbb72cae0862b36c8f20d55",
+    "source-dd62c5e1efa53b14311343e1"
+  ],
+  "policy": {
+    "attribution": "Ascenseur hydraulique",
+    "export": false,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "revision": 1,
+  "sections": [
+    {
+      "id": "sec-1",
+      "refs": [
+        "source-3fbb72cae0862b36c8f20d55",
+        "source-dd62c5e1efa53b14311343e1"
+      ]
+    },
+    {
+      "id": "sec-2",
+      "refs": [
+        "source-3fbb72cae0862b36c8f20d55",
+        "source-dd62c5e1efa53b14311343e1"
+      ]
+    }
+  ],
+  "slug": "article-f0407dbff912e6f9a3695935",
+  "type": "Appareil de levage",
+  "variants": {}
+}

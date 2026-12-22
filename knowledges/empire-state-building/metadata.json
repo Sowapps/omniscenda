@@ -1,0 +1,54 @@
+{
+  "allowed": true,
+  "facts": [
+    {
+      "id": "measure",
+      "label": "Hauteur",
+      "reason": "",
+      "refs": [
+        "source-dc0dfe113847e3560a5fe51a"
+      ],
+      "status": "documented",
+      "value": "443 m"
+    }
+  ],
+  "id": "article-d4189714bdffa764b63caee9",
+  "kind": "subject",
+  "lang": "fr",
+  "leadRefs": [
+    "source-dc0dfe113847e3560a5fe51a",
+    "source-8b48fe397a664c7cff905929",
+    "source-d5db5a545d6e5941a2760610"
+  ],
+  "policy": {
+    "attribution": "Empire State Building",
+    "export": false,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "revision": 1,
+  "sections": [
+    {
+      "id": "sec-1",
+      "refs": [
+        "source-dc0dfe113847e3560a5fe51a",
+        "source-8b48fe397a664c7cff905929",
+        "source-d5db5a545d6e5941a2760610"
+      ]
+    },
+    {
+      "id": "sec-2",
+      "refs": [
+        "source-dc0dfe113847e3560a5fe51a",
+        "source-8b48fe397a664c7cff905929",
+        "source-d5db5a545d6e5941a2760610"
+      ]
+    }
+  ],
+  "slug": "article-d4189714bdffa764b63caee9",
+  "type": "Bâtiment",
+  "variants": {}
+}

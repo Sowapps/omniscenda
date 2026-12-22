@@ -1,0 +1,48 @@
+{
+  "allowed": true,
+  "facts": [
+    {
+      "id": "measure",
+      "label": "Numéro d’inventaire",
+      "reason": "",
+      "refs": [
+        "source-2c385c218686a8f74f6b6281"
+      ],
+      "status": "documented",
+      "value": "RF 1972 8"
+    }
+  ],
+  "id": "article-aada7fcc5be7f87a2d8d9347",
+  "kind": "subject",
+  "lang": "fr",
+  "leadRefs": [
+    "source-2c385c218686a8f74f6b6281"
+  ],
+  "policy": {
+    "attribution": "Le Tricheur à l’as de carreau",
+    "export": false,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "revision": 1,
+  "sections": [
+    {
+      "id": "sec-1",
+      "refs": [
+        "source-2c385c218686a8f74f6b6281"
+      ]
+    },
+    {
+      "id": "sec-2",
+      "refs": [
+        "source-2c385c218686a8f74f6b6281"
+      ]
+    }
+  ],
+  "slug": "article-aada7fcc5be7f87a2d8d9347",
+  "type": "Culture et arts",
+  "variants": {}
+}

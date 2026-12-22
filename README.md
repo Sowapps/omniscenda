@@ -1,5 +1,7 @@
 # Omniscenda
 
+[Browse the knowledge catalogue](knowledges/README.md) · [Build and verify the installed articles](tools/dev/knowledge.md)
+
 **Omniscenda (OS)** is a knowledge base for people and software. Read about a subject in the wiki, look up individual facts in its technical record, or query the same information through the API. Each view helps you follow a claim back to its sources and see what remains uncertain.
 
 When a question has only a partial answer, you can request the missing detail. Contributors can build on existing evidence, propose corrections and review changes. The history preserves earlier revisions and the reasons behind decisions.
@@ -56,3 +58,5 @@ The [hosting guide](app/hosting.md) covers the Apache entry point, HTTPS, storag
 From the repository root, run `python3 -B tools/verify-v1.py --list` for the offline suites or `python3 -B tools/verify-v1.py wiki requests resolve` for a first check. The verifier uses the committed application and temporary data. The separate optics example uses synthetic material.
 
 The [optional acquisition provider](app/manual/provider.md) requires a separately configured worker account. No accounts, credentials, personal settings or production database are included.
+
+Use the [specification register](docs/specifications/README.md) to trace a current interface, its original contract and outstanding work.

@@ -1,0 +1,32 @@
+[
+  {
+    "edition": "Relevé documentaire du 21 décembre 2026",
+    "id": "source-a2f92346382c99480a54c065",
+    "locator": "https://science.nasa.gov/saturn/moons/titan/facts/ — Orbit and Rotation, premier paragraphe",
+    "policy": {
+      "attribution": "NASA Science, Titan: Facts · Relevé documentaire du 21 décembre 2026",
+      "export": false,
+      "quote": false,
+      "read": true,
+      "reference": true,
+      "revoked": false
+    },
+    "title": "NASA Science, Titan: Facts · Relevé documentaire du 21 décembre 2026",
+    "url": ""
+  },
+  {
+    "edition": "Relevé documentaire du 21 décembre 2026",
+    "id": "source-d6fe3dbfebef8f8a3c67efd7",
+    "locator": "https://science.nasa.gov/saturn/moons/titan/facts/ — Introduction / Surface, premier paragraphe / Atmosphere, composition et dernier paragraphe",
+    "policy": {
+      "attribution": "NASA Science, Titan: Facts · Relevé documentaire du 21 décembre 2026",
+      "export": false,
+      "quote": false,
+      "read": true,
+      "reference": true,
+      "revoked": false
+    },
+    "title": "NASA Science, Titan: Facts · Relevé documentaire du 21 décembre 2026",
+    "url": ""
+  }
+]

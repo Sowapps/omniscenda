@@ -1,0 +1,51 @@
+{
+  "allowed": true,
+  "facts": [
+    {
+      "id": "measure",
+      "label": "Date de publication",
+      "reason": "",
+      "refs": [
+        "source-868ad0b161edee369207e450"
+      ],
+      "status": "documented",
+      "value": "novembre 1987"
+    }
+  ],
+  "id": "article-50b77b3927f8fbb03e027a6a",
+  "kind": "subject",
+  "lang": "fr",
+  "leadRefs": [
+    "source-868ad0b161edee369207e450",
+    "source-8301612e7f9a75b58ff5793c"
+  ],
+  "policy": {
+    "attribution": "RFC 1034 — Concepts et organisation du système de noms de domaine",
+    "export": false,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "revision": 1,
+  "sections": [
+    {
+      "id": "sec-1",
+      "refs": [
+        "source-868ad0b161edee369207e450",
+        "source-8301612e7f9a75b58ff5793c"
+      ]
+    },
+    {
+      "id": "sec-2",
+      "refs": [
+        "source-868ad0b161edee369207e450",
+        "source-8301612e7f9a75b58ff5793c"
+      ]
+    }
+  ],
+  "slug": "article-50b77b3927f8fbb03e027a6a",
+  "type": "Norme Internet",
+  "variants": {}
+}

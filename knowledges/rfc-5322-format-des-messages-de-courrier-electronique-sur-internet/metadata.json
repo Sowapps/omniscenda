@@ -1,0 +1,48 @@
+{
+  "allowed": true,
+  "facts": [
+    {
+      "id": "measure",
+      "label": "Date de publication",
+      "reason": "",
+      "refs": [
+        "source-a567ec6266c31a57d5d02ff2"
+      ],
+      "status": "documented",
+      "value": "octobre 2008"
+    }
+  ],
+  "id": "article-f010d700caec54c92867dcfe",
+  "kind": "subject",
+  "lang": "fr",
+  "leadRefs": [
+    "source-a567ec6266c31a57d5d02ff2"
+  ],
+  "policy": {
+    "attribution": "RFC 5322 — Format des messages de courrier électronique sur Internet",
+    "export": false,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "revision": 1,
+  "sections": [
+    {
+      "id": "sec-1",
+      "refs": [
+        "source-a567ec6266c31a57d5d02ff2"
+      ]
+    },
+    {
+      "id": "sec-2",
+      "refs": [
+        "source-a567ec6266c31a57d5d02ff2"
+      ]
+    }
+  ],
+  "slug": "article-f010d700caec54c92867dcfe",
+  "type": "Spécification Internet",
+  "variants": {}
+}

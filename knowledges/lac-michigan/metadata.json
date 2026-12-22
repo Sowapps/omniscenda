@@ -1,0 +1,51 @@
+{
+  "allowed": true,
+  "facts": [
+    {
+      "id": "measure",
+      "label": "Profondeur maximale",
+      "reason": "",
+      "refs": [
+        "source-2dff1f45c01c4c73175850b5"
+      ],
+      "status": "documented",
+      "value": "282 m"
+    }
+  ],
+  "id": "article-f1fa96925deee379f7343acd",
+  "kind": "subject",
+  "lang": "fr",
+  "leadRefs": [
+    "source-2dff1f45c01c4c73175850b5",
+    "source-5644017bce8d6efbbe5ebfbc"
+  ],
+  "policy": {
+    "attribution": "Lac Michigan",
+    "export": false,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "revision": 1,
+  "sections": [
+    {
+      "id": "sec-1",
+      "refs": [
+        "source-2dff1f45c01c4c73175850b5",
+        "source-5644017bce8d6efbbe5ebfbc"
+      ]
+    },
+    {
+      "id": "sec-2",
+      "refs": [
+        "source-2dff1f45c01c4c73175850b5",
+        "source-5644017bce8d6efbbe5ebfbc"
+      ]
+    }
+  ],
+  "slug": "article-f1fa96925deee379f7343acd",
+  "type": "Lac",
+  "variants": {}
+}

@@ -1,0 +1,32 @@
+[
+  {
+    "edition": "Relevé documentaire du 21 décembre 2026",
+    "id": "source-e85b4d379433115536e1c855",
+    "locator": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/sunfact.html — Sun/Earth Comparison → Bulk parameters, ligne Volumetric mean radius",
+    "policy": {
+      "attribution": "NASA NSSDC, Sun Fact Sheet · Relevé documentaire du 21 décembre 2026",
+      "export": false,
+      "quote": false,
+      "read": true,
+      "reference": true,
+      "revoked": false
+    },
+    "title": "NASA NSSDC, Sun Fact Sheet · Relevé documentaire du 21 décembre 2026",
+    "url": ""
+  },
+  {
+    "edition": "Relevé documentaire du 21 décembre 2026",
+    "id": "source-4aafcd0ca1d4e62e2e031aed",
+    "locator": "https://science.nasa.gov/sun/facts/ — 10 things, passages sur la gravité, le plasma et le cœur / Orbit and Rotation",
+    "policy": {
+      "attribution": "NASA Science, Sun Facts · Relevé documentaire du 21 décembre 2026",
+      "export": false,
+      "quote": false,
+      "read": true,
+      "reference": true,
+      "revoked": false
+    },
+    "title": "NASA Science, Sun Facts · Relevé documentaire du 21 décembre 2026",
+    "url": ""
+  }
+]

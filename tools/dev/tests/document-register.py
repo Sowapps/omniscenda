@@ -1,0 +1,50 @@
+"""Exercise active document checks on an isolated copy, outside Git."""
+from pathlib import Path
+import shutil
+import subprocess
+import sys
+import tempfile
+import unittest
+
+
+ROOT = Path(__file__).resolve().parents[3]
+
+
+class RegisterTests(unittest.TestCase):
+    def setUp(self):
+        temp = tempfile.TemporaryDirectory()
+        self.addCleanup(temp.cleanup)
+        self.root = Path(temp.name)
+        for directory in ("docs", "app", "tools", "knowledges"):
+            shutil.copytree(ROOT / directory, self.root / directory, symlinks=True,
+                            ignore=shutil.ignore_patterns("vendor", "var", ".env*", "__pycache__", "node_modules"))
+        for name in ("README.md", "AGENTS.md", "CLAUDE.md"):
+            shutil.copyfile(ROOT / name, self.root / name)
+
+    def verify(self, error=None):
+        result = subprocess.run([sys.executable, "-IB", "tools/dev/docs.py", "check"],
+                                cwd=self.root, capture_output=True, text=True)
+        if error is None:
+            self.assertEqual(result.returncode, 0, result.stderr)
+        else:
+            self.assertNotEqual(result.returncode, 0)
+            self.assertIn(error, result.stderr)
+
+    def test_active_links_and_registers(self):
+        self.verify()
+        for name, old, new, error in (
+            ("project/requirements.md", "| F17 |", "| F18 |", "F17"),
+            ("decisions/recovered.md", "D29 |", "D30 |", "D29"),
+            ("specifications/current/reader.md", "# Reading", "[test](unknown.md)\n# Reading", "unknown.md"),
+        ):
+            with self.subTest(name=name):
+                page = self.root / "docs" / name
+                original = page.read_text()
+                self.assertIn(old, original)
+                page.write_text(original.replace(old, new, 1))
+                self.verify(error)
+                page.write_text(original)
+
+
+if __name__ == "__main__":
+    unittest.main()

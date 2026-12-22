@@ -12,7 +12,7 @@ Omniscenda brings durable knowledge from different disciplines into one referenc
 
 ## Development status
 
-The product includes the bilingual wiki, technical records, personal requests, shared research targets, acquisition planning, evidence, decisions, administration, CLI, HTTP and offline reuse. The request catalogue supplies example questions. It is not a populated knowledge base. A new local install includes the project article.
+The product includes the bilingual wiki, technical records, personal requests, shared research targets, acquisition planning, evidence, decisions, administration, CLI, HTTP and offline reuse. The request catalogue supplies prompts. A fresh installation also has the project article and the reviewed [distribution catalogue](../../app/catalogue/README.md). The distribution contains approved editorial text and references. The evidence and work behind these records require separate custody.
 
 The optional provider requires separate qualification. Operational scale, provider quality, licensing and release authorization remain independent questions. The previous synthetic acceptance covered one revision. Never carry its verdict forward automatically.
 
@@ -21,3 +21,5 @@ The optional provider requires separate qualification. Operational scale, provid
 Verify the installed supervisor and a bounded independent assignment on the intended development host. Then qualify the acquisition chain from a missing answer to a sourced, reusable revision and a later correction. Confirm the budget, rights and provider separately before any live run. Track proposed work in the [target specification](../specifications/target/README.md).
 
 For handoff, record the branch, reviewed revision, actual checks, open defects, active jobs and next authorized action. A new supervisor should need only this checkout and access arranged separately by the operator.
+
+See the [founder catalogue](requirements.md) and its evidence boundaries.

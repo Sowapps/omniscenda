@@ -1,0 +1,51 @@
+{
+  "allowed": true,
+  "facts": [
+    {
+      "id": "measure",
+      "label": "Rayon moyen volumétrique",
+      "reason": "",
+      "refs": [
+        "source-a39309e18f3991a8e6609007"
+      ],
+      "status": "documented",
+      "value": "24 622 km"
+    }
+  ],
+  "id": "article-1b0b3f439882e4d459206acd",
+  "kind": "subject",
+  "lang": "fr",
+  "leadRefs": [
+    "source-a39309e18f3991a8e6609007",
+    "source-3ee737434bd8241152a0949a"
+  ],
+  "policy": {
+    "attribution": "Neptune",
+    "export": false,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "revision": 1,
+  "sections": [
+    {
+      "id": "sec-1",
+      "refs": [
+        "source-a39309e18f3991a8e6609007",
+        "source-3ee737434bd8241152a0949a"
+      ]
+    },
+    {
+      "id": "sec-2",
+      "refs": [
+        "source-a39309e18f3991a8e6609007",
+        "source-3ee737434bd8241152a0949a"
+      ]
+    }
+  ],
+  "slug": "article-1b0b3f439882e4d459206acd",
+  "type": "Planète",
+  "variants": {}
+}

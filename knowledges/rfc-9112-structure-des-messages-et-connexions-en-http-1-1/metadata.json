@@ -1,0 +1,51 @@
+{
+  "allowed": true,
+  "facts": [
+    {
+      "id": "measure",
+      "label": "Date de publication",
+      "reason": "",
+      "refs": [
+        "source-0c330075eb1a9cc0f229108d"
+      ],
+      "status": "documented",
+      "value": "juin 2022"
+    }
+  ],
+  "id": "article-6b1f90003eb9f8a538fadb3c",
+  "kind": "subject",
+  "lang": "fr",
+  "leadRefs": [
+    "source-0c330075eb1a9cc0f229108d",
+    "source-3b627a5450580aa8bd3522e7"
+  ],
+  "policy": {
+    "attribution": "RFC 9112 — Structure des messages et connexions en HTTP/1.1",
+    "export": false,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "revision": 1,
+  "sections": [
+    {
+      "id": "sec-1",
+      "refs": [
+        "source-0c330075eb1a9cc0f229108d",
+        "source-3b627a5450580aa8bd3522e7"
+      ]
+    },
+    {
+      "id": "sec-2",
+      "refs": [
+        "source-0c330075eb1a9cc0f229108d",
+        "source-3b627a5450580aa8bd3522e7"
+      ]
+    }
+  ],
+  "slug": "article-6b1f90003eb9f8a538fadb3c",
+  "type": "Norme Internet",
+  "variants": {}
+}

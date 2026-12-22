@@ -1,0 +1,32 @@
+[
+  {
+    "edition": "Relevé documentaire du 21 décembre 2026",
+    "id": "source-1cf569a922cb3eeeeb02ed91",
+    "locator": "https://science.nasa.gov/mission/hubble/observatory/design/optics/ — Optics, mise au point et diamètre angulaire",
+    "policy": {
+      "attribution": "NASA · Hubble Optics · Relevé documentaire du 21 décembre 2026",
+      "export": false,
+      "quote": false,
+      "read": true,
+      "reference": true,
+      "revoked": false
+    },
+    "title": "NASA · Hubble Optics · Relevé documentaire du 21 décembre 2026",
+    "url": ""
+  },
+  {
+    "edition": "Relevé documentaire du 21 décembre 2026",
+    "id": "source-f9cf2a92a36b265b88556900",
+    "locator": "https://science.nasa.gov/mission/hubble/observatory/design/ — Optical Telescope Assembly, trajet de la lumière",
+    "policy": {
+      "attribution": "NASA · Hubble Design · Relevé documentaire du 21 décembre 2026",
+      "export": false,
+      "quote": false,
+      "read": true,
+      "reference": true,
+      "revoked": false
+    },
+    "title": "NASA · Hubble Design · Relevé documentaire du 21 décembre 2026",
+    "url": ""
+  }
+]

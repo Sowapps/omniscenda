@@ -1,0 +1,48 @@
+{
+  "allowed": true,
+  "facts": [
+    {
+      "id": "measure",
+      "label": "Numéro d’inventaire",
+      "reason": "",
+      "refs": [
+        "source-1ff64605345ad7e76c937047"
+      ],
+      "status": "documented",
+      "value": "INV 142"
+    }
+  ],
+  "id": "article-2c7ccce4aad2355108bc1d4e",
+  "kind": "subject",
+  "lang": "fr",
+  "leadRefs": [
+    "source-1ff64605345ad7e76c937047"
+  ],
+  "policy": {
+    "attribution": "Les Noces de Cana",
+    "export": false,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "revision": 1,
+  "sections": [
+    {
+      "id": "sec-1",
+      "refs": [
+        "source-1ff64605345ad7e76c937047"
+      ]
+    },
+    {
+      "id": "sec-2",
+      "refs": [
+        "source-1ff64605345ad7e76c937047"
+      ]
+    }
+  ],
+  "slug": "article-2c7ccce4aad2355108bc1d4e",
+  "type": "Culture et arts",
+  "variants": {}
+}
