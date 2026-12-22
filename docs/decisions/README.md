@@ -4,6 +4,7 @@ Record the date, question, initiator, decision owner, reason, alternatives, scop
 
 | Date | Authority and decision | Reason and consequence |
 |---|---|---|
+| 2026-12-22 | The operator authorized eight epistemology subjects and automatic Git commits limited to this campaign. | Use applied decisions and explicit delivery scope on a dedicated branch with reviewed promotion. Preserve independent approval, withdrawal, restoration and recovery. No standing trigger. |
 | 2026-12-22 | The operator approved raw and formatted wiki views of the same generated Markdown. | Ship a verified reading copy with the application. Use the existing visibility rules for each edition and revision. Keep the usual wiki, history and reuse controls. |
 | 2026-12-22 | The operator confirmed four levels of ID pairs followed by the full subject ID and human navigation via generated Markdown. | Use stable physical addresses and linked domains, topics, full articles, citations, relations and history. This resolves layout adoption under the storage trial decision. |
 | 2026-12-22 | Migration mandate. The operator approved preparing and qualifying the catalogue migration, with one reusable implementation per responsibility. | Preserve installed articles, editorial decisions and previous formats for reversal. Keep the physical layout decision distinct from trial evidence and automatic publication. |
