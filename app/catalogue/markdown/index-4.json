@@ -72,6 +72,33 @@
       }
     }
   },
+  "article-2c8507ed364ba7ebcffc9834": {
+    "digest": "208e6345edd436f7d663db878fb6b1d3c21f32e7e3ded8f375a5a38f99c701f4",
+    "documents": {
+      "1": {
+        "fr": {
+          "sha256": "3038b5a15cc73a5c652e7327d285f931474dce69030dcb679bc60cddc2577dd8",
+          "links": {
+            "../../../../../README.md": [
+              "catalogue"
+            ],
+            "../../../../../ab/8e/bc/7f/article-ab8ebc7fd053152ff46f334e/README.md": [
+              "article",
+              "article-ab8ebc7fd053152ff46f334e"
+            ],
+            "record.json": [
+              "technical",
+              "article-2c8507ed364ba7ebcffc9834"
+            ],
+            "history.json": [
+              "history",
+              "article-2c8507ed364ba7ebcffc9834"
+            ]
+          }
+        }
+      }
+    }
+  },
   "article-5f75ba1c43b26958d99a08c4": {
     "digest": "7df780c676b8822cdaf24eb31a4d562003681990df57e5c8fbc5c1364939e730",
     "documents": {

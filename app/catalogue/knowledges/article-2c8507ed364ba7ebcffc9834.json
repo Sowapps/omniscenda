@@ -1,0 +1,130 @@
+{
+  "article": {
+    "allowed": true,
+    "facts": [
+      {
+        "id": "measure",
+        "label": "Réflexion à incidence normale à l’interface plane air-verre d’indices 1 et 1,5",
+        "reason": "",
+        "refs": [
+          "source-ecc6ca608dbc3af8290f22a2"
+        ],
+        "status": "documented",
+        "value": "4 % de la puissance incidente"
+      }
+    ],
+    "id": "article-2c8507ed364ba7ebcffc9834",
+    "kind": "subject",
+    "lang": "fr",
+    "lead": "À incidence normale sur une interface nue et plane entre l’air d’indice 1 et le verre d’indice 1,5, tous deux transparents et non magnétiques, une onde réfléchie apparaît pour assurer la continuité simultanée des champs électrique et magnétique parallèles à la surface. En l’absence de courant de surface, l’onde transmise seule ne suffit pas à satisfaire ces deux conditions avec l’onde incidente. La fraction de puissance réfléchie vaut ((1 − 1,5)/(1 + 1,5))² = 4 %.",
+    "leadRefs": [
+      "source-ecc6ca608dbc3af8290f22a2",
+      "source-89875aad89b76bb2e442ff22",
+      "source-3614925998e0460e42ec4238"
+    ],
+    "policy": {
+      "attribution": "Réflexion optique",
+      "export": false,
+      "quote": false,
+      "read": true,
+      "reference": true,
+      "revoked": false
+    },
+    "published": true,
+    "relations": [
+      {
+        "kind": "related_to",
+        "label": "Réfraction",
+        "refs": [
+          "source-ecc6ca608dbc3af8290f22a2",
+          "source-89875aad89b76bb2e442ff22",
+          "source-3614925998e0460e42ec4238"
+        ],
+        "target": "article-ab8ebc7fd053152ff46f334e"
+      }
+    ],
+    "revision": 1,
+    "sections": [
+      {
+        "heading": "Angles de réflexion",
+        "id": "sec-1",
+        "refs": [
+          "source-ecc6ca608dbc3af8290f22a2",
+          "source-89875aad89b76bb2e442ff22",
+          "source-3614925998e0460e42ec4238"
+        ],
+        "text": "Le rayon réfléchi repart dans le milieu d’incidence. On mesure les deux angles depuis la normale, la droite perpendiculaire à la surface au point d’impact. Sur un miroir plan, un angle d’incidence de 30° donne un angle de réflexion de 30°, soit 60° avec le plan du miroir."
+      },
+      {
+        "heading": "Réflexion diffuse",
+        "id": "sec-2",
+        "refs": [
+          "source-ecc6ca608dbc3af8290f22a2",
+          "source-89875aad89b76bb2e442ff22",
+          "source-3614925998e0460e42ec4238"
+        ],
+        "text": "Dans l’approximation de l’optique géométrique, chaque facette d’une surface rugueuse suit cette même loi avec sa propre normale. Les orientations des facettes répartissent ainsi la lumière réfléchie dans plusieurs directions."
+      }
+    ],
+    "slug": "article-2c8507ed364ba7ebcffc9834",
+    "sources": [
+      {
+        "edition": "Relevé documentaire du 22 décembre 2026",
+        "id": "source-ecc6ca608dbc3af8290f22a2",
+        "locator": "https://phys.libretexts.org/Bookshelves/Optics/BSc_Optics_%28Konijnenberg_Adam_and_Urbach%29/01%3A_Basic_Electromagnetic_and_Wave_Optics/1.10%3A_Reflection_and_Transmission_at_an_Interface — Conditions aux limites sur les composantes tangentielles et coefficients de Fresnel à incidence normale",
+        "policy": {
+          "attribution": "Sander Konijnenberg, Aurèle J.L. Adam et H. Paul Urbach · TU Delft Open, 1.10 Reflection and Transmission at an Interface · Physics LibreTexts · Relevé documentaire du 22 décembre 2026",
+          "export": false,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "Sander Konijnenberg, Aurèle J.L. Adam et H. Paul Urbach · TU Delft Open, 1.10 Reflection and Transmission at an Interface · Physics LibreTexts · Relevé documentaire du 22 décembre 2026",
+        "url": ""
+      },
+      {
+        "edition": "Relevé documentaire du 22 décembre 2026",
+        "id": "source-89875aad89b76bb2e442ff22",
+        "locator": "https://phys.libretexts.org/Bookshelves/College_Physics/College_Physics_1e_%28OpenStax%29/25%3A_Geometric_Optics/25.02%3A_The_Law_of_Reflection — Figures 1 à 3 et résumé, normale et miroir",
+        "policy": {
+          "attribution": "OpenStax · College Physics, 25.2 The Law of Reflection · Physics LibreTexts · Relevé documentaire du 22 décembre 2026",
+          "export": false,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "OpenStax · College Physics, 25.2 The Law of Reflection · Physics LibreTexts · Relevé documentaire du 22 décembre 2026",
+        "url": ""
+      },
+      {
+        "edition": "Relevé documentaire du 22 décembre 2026",
+        "id": "source-3614925998e0460e42ec4238",
+        "locator": "https://phys.libretexts.org/Bookshelves/College_Physics/College_Physics_1e_%28OpenStax%29/25%3A_Geometric_Optics/25.03%3A_The_Law_of_Refraction — Définition de l’indice, loi de Snell et exemple 2",
+        "policy": {
+          "attribution": "OpenStax · College Physics, 25.3 The Law of Refraction · Physics LibreTexts · Relevé documentaire du 22 décembre 2026",
+          "export": false,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "OpenStax · College Physics, 25.3 The Law of Refraction · Physics LibreTexts · Relevé documentaire du 22 décembre 2026",
+        "url": ""
+      }
+    ],
+    "title": "Réflexion optique",
+    "type": "Optique",
+    "variants": {}
+  },
+  "history": [
+    {
+      "at": "2026-12-22T18:39:21+00:00",
+      "id": "article-2c8507ed364ba7ebcffc9834",
+      "op": "correct",
+      "revision": 1
+    }
+  ],
+  "versions": []
+}

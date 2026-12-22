@@ -1,6 +1,6 @@
 # Acquisition policy and scale
 
-Regression baseline · article-a5c96fcdc19cacdd53ef86d0 revision 1 (upsert).
+Regression baseline · article-2c8507ed364ba7ebcffc9834 revision 1 (upsert).
 
 Each delivery advances the regression baseline with the [installed inventory](../current/acquisition.md). Exercise correction, replay, withdrawal and restoration against this edition before release.
 
