@@ -24,6 +24,12 @@ The offline [reader tools](../../../app/manual/reader.md#offline-package-lifecyc
 
 The [route recovery tool](../../../tools/dev/catalogue-routes.md) binds the exact closed public snapshot and inventory to a private reservation file. It restores an inert reader input with inactive owners and alias claims. An unmatched snapshot, conflicting owner or changed input is refused. Repeating an identical recovery keeps the existing output.
 
+## Supervised synchronization
+
+The private instance owner runs the [local synchronizer](../../../tools/dev/publication-sync.py) from a dedicated reviewed feature checkout. See the [command and recovery procedure](../../../tools/dev/README.md#follow-applied-publications). A bounded watcher or a single drain consumes the latest producing revision per in-scope subject. It uses the common decision reader and public projection under a SQLite writer reservation through promotion. It does not expose a Git interface to the application. No password, service credential or private review enters the commit.
+
+One eligible subject advances the branch by one commit. A newer decision supersedes a pending one. A revision already installed or delivered is skipped. A lead without the required supported sections is deferred with a diagnostic. Inconsistent histories, unreviewed omissions and broken dependencies require reconciliation. A withdrawal removes the projection. Restoration on the same watch uses the retained reading group and the same technical ID. The journal stores scope, head, pending action and latest deliveries. Replay after a branch advance verifies the original transaction even if editorial authority has since changed. Multiple provenance labels never multiply commits.
+
 ## Campaign commits
 
 The [campaign decision](../../decisions/README.md) authorizes a local, explicitly scoped handoff. A trusted coordinator calls [deliver](../../../tools/dev/campaign.py) with a pinned feature branch, expected parent, reviewed per-identity delivery permits and both specification updates. It supplies the public snapshot and live D09 reads. Each permit binds the applied decision, article revision, expected prior file and digest of the public revision set, independently of reader export. A withdrawal requires a scoped action, an unavailable public entry and a matching current decision. A restoration must be explicitly permitted.

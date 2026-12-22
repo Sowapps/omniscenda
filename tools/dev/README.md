@@ -4,6 +4,18 @@ Run from the checkout root on Linux with Python 3.12+, PHP CLI 8.4.1+, Composer 
 
 See [corpus supervision](corpus.md) for cross-channel inspection and local usage observations.
 
+## Follow applied publications
+
+On a clean dedicated worktree, the instance owner can inspect eligible decisions with `python3 -IB app/bin/publication-signals.py --home ABSOLUTE_DIRECTORY`. The output is private. For [supervised synchronization](../../docs/specifications/current/publication.md#supervised-synchronization) use the reviewed branch name, full parent ID, instance directory and subject scope.
+
+```sh
+python3 -IB tools/dev/publication-sync.py --home "$INSTANCE" --branch feat/editorial --base "$PARENT" --subject "$ARTICLE" --watch 600
+```
+
+Repeat `--subject` for several identities. Use `--all-current` only with authority to synchronize the whole common catalogue, including new identities. New subjects use `--group domain/topic` or the unclassified catalogue group. Existing groups are preserved. Omit `--watch` to drain once. The polling interval is two seconds when idle, with a watch budget of up to 3,600 seconds. Finish each transaction before stopping.
+
+The command prints local commit IDs. It neither pushes nor merges. Retain the private journal below `local/sync-*` and repeat the same arguments, including the original base, after interruption. Check a scope mismatch, stale authority, partial effect or foreign change before retrying. Do not remove locks or reset files on an uncertain outcome. Start a new reviewed branch for a new scope. The watcher follows current authority and can coalesce superseded revisions. It is not a permanent web worker.
+
 ## Choose a check
 
 | Command | Scope and access |

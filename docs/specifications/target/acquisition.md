@@ -1,5 +1,9 @@
 # Acquisition policy and scale
 
+Regression baseline · Initial inventory before continuous synchronization.
+
+Each delivery advances the regression baseline with the [installed inventory](../current/acquisition.md). Exercise correction, replay, withdrawal and restoration against this edition before release.
+
 ## Next acquisition priorities
 
 The [eight-subject campaign](../current/acquisition.md#philosophy-of-knowledge) fulfills the [intake decision](../../decisions/README.md). Preserve distinctions between competing theories, ensure targeted updates and test changes to shared citations across related subjects. Any additional intake requires a separate scope.
