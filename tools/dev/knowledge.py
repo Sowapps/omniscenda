@@ -21,7 +21,8 @@ decode = DELIVERY["decode"]
 read = DELIVERY["read_regular"]
 MANIFEST = DELIVERY["MANIFEST"]
 encode = partial(DELIVERY["encode"], sort_keys=False)
-render_navigation = runpy.run_path(str(Path(__file__).with_name("knowledge-navigation.py")))["render_navigation"]
+NAVIGATION = runpy.run_path(str(Path(__file__).with_name("knowledge-navigation.py")))
+render_navigation = NAVIGATION["render_navigation"]
 DEFAULT_DEPTH = 4
 GROUP = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*/[a-z0-9]+(?:-[a-z0-9]+)*")
 PROJECT = "omniscenda.json"
@@ -177,11 +178,14 @@ def subject_paths(entries, names, depth):
     return paths, sorted(index)
 
 
-def subject_files(prefix, record, legacy):
+def subject_files(prefix, record, legacy, *, previous=None):
     files = {prefix + "history.json": encode(record["history"])}
+    retained = {article["revision"]: article for article in previous["versions"]} if previous else {}
     for article in [*record["versions"], record["article"]]:
-        previous = article is not record["article"]
-        path = revision_path(prefix, article["revision"]) if previous else prefix
+        archived = article is not record["article"]
+        if archived and retained.get(article["revision"]) is article:
+            continue
+        path = revision_path(prefix, article["revision"]) if archived else prefix
         parts = split_article(article) if legacy else {"record.json": encode(article)}
         for rel, data in parts.items():
             files[path + rel] = data
@@ -194,6 +198,12 @@ def check_groups(groups, identities):
                     for name in groups.values()), "Expected a domain/topic for each subject.")
 
 
+def reference_index(index, depth, groups):
+    if depth is None:
+        return encode({"format": 1, "entries": index})
+    return encode({"format": 2, "depth": depth, "entries": index, "groups": dict(sorted(groups.items()))})
+
+
 def render(entries, raw_project, names=None, *, depth=None, groups=None, assets=None):
     """Expand a delivery. A missing depth requests the original reversible split format."""
     legacy = depth is None
@@ -204,17 +214,15 @@ def render(entries, raw_project, names=None, *, depth=None, groups=None, assets=
         files.update(subject_files(prefix, row, legacy))
     if legacy:
         require(not assets and groups is None, "Legacy output cannot retain groups or attachments.")
-        metadata = {"format": 1, "entries": index}
         files["README.md"] = legacy_index(index, entries)
     else:
         check_groups(groups, entries)
-        metadata = {"format": 2, "depth": depth, "entries": index, "groups": dict(sorted(groups.items()))}
         files.update(render_navigation(entries, paths, groups, document, revision_path))
         for identity, attachments in (assets or {}).items():
             require(identity in entries, "An attachment would lose its owner.")
             for name, data in attachments.items():
                 files[paths[identity] + "/assets/" + name] = data
-    files["index.json"] = encode(metadata)
+    files["index.json"] = reference_index(index, depth, groups)
     return files
 
 
@@ -311,50 +319,67 @@ def catalogue(path):
     return read_catalogue(path)[0]
 
 
-def application_files(files):
-    """Package verified Markdown bytes. Local destinations use identities, never file paths at runtime."""
-    entries, project, names, depth, _, _ = reference(files)
+def reading_documents(path, row):
+    if row is None:
+        return [(path + "/README.md", 1, "fr"), (path + "/README.en.md", 1, "en")]
+    return [(path + "/README.md", row["article"]["revision"], row["article"]["lang"]),
+            *((revision_path(path + "/", old["revision"]) + "README.md", old["revision"], old["lang"])
+              for old in row["versions"])]
+
+
+def reading_addresses(entries, paths):
+    addresses = {"README.md": ["catalogue"]}
+    for identity, path in paths.items():
+        addresses[path + "/README.md"] = ["article", identity]
+        if identity == "omniscenda":
+            continue
+        addresses[path + "/history.json"] = ["history", identity]
+        addresses[path + "/record.json"] = ["technical", identity]
+        for article in entries[identity][1]["versions"]:
+            revision = article["revision"]
+            archive = revision_path(path + "/", revision) + "README.md"
+            addresses[archive] = ["revision", identity, revision]
+    return addresses
+
+
+def reading_metadata(path, source, lang, addresses):
+    require(lang in ("fr", "en"), "Unsupported Markdown language.")
+    links = {}
+    for link in re.findall(r"(?<!\\)\]\(([^)]+)\)", source.decode()):
+        target = posixpath.normpath(posixpath.join(posixpath.dirname(path), link))
+        if target in addresses:
+            links[link] = addresses[target]
+    return {"sha256": DELIVERY["sha"](source), "links": links}
+
+
+def package_verified(files, entries, project, names, depth):
+    """Package a reference tree that has already passed reference()."""
     installed = projection(entries, project)
     if depth is None:
         return installed
     paths, _ = subject_paths(entries, names, depth)
-    addresses = {"README.md": ["catalogue"]}
-    documents = {}
+    addresses = reading_addresses(entries, paths)
     manifest = {}
     for identity, path in paths.items():
-        project_item = identity == "omniscenda"
-        key = PROJECT if project_item else "knowledges/" + entries[identity][0]
-        manifest[identity] = {"digest": DELIVERY["sha"](installed[key]), "documents": {}}
-        addresses[path + "/README.md"] = ["article", identity]
-        if project_item:
-            for language, name in (("fr", "README.md"), ("en", "README.en.md")):
-                documents[path + "/" + name] = (identity, 1, language)
-            continue
-        row = entries[identity][1]
-        addresses[path + "/history.json"] = ["history", identity]
-        addresses[path + "/record.json"] = ["technical", identity]
-        for article in [row["article"], *row["versions"]]:
-            rev = article["revision"]
-            prefix = path + "/"
-            if article is not row["article"]:
-                prefix = revision_path(prefix, rev)
-                addresses[prefix + "README.md"] = ["revision", identity, rev]
-            documents[prefix + "README.md"] = (identity, rev, article["lang"])
-    for path, (identity, revision, lang) in documents.items():
-        require(lang in ("fr", "en"), "Unsupported Markdown language.")
-        source = files[path]
-        links = {}
-        for link in re.findall(r"(?<!\\)\]\(([^)]+)\)", source.decode()):
-            target = posixpath.normpath(posixpath.join(posixpath.dirname(path), link))
-            if target in addresses:
-                links[link] = addresses[target]
-        name = f"{identity}.{revision}.{lang}.md"
-        installed["markdown/" + name] = source
-        manifest[identity]["documents"].setdefault(str(revision), {})[lang] = {
-            "sha256": DELIVERY["sha"](source), "links": links,
-        }
+        if identity == "omniscenda":
+            key, row = PROJECT, None
+        else:
+            filename, row = entries[identity]
+            key = "knowledges/" + filename
+        documents = {}
+        for page, revision, lang in reading_documents(path, row):
+            source = files[page]
+            installed[f"markdown/{identity}.{revision}.{lang}.md"] = source
+            documents.setdefault(str(revision), {})[lang] = reading_metadata(page, source, lang, addresses)
+        manifest[identity] = {"digest": DELIVERY["sha"](installed[key]), "documents": documents}
     installed["markdown/index.json"] = encode(manifest)
     return installed
+
+
+def application_files(files):
+    """Package verified Markdown bytes. Local destinations use identities, never file paths at runtime."""
+    entries, project, names, depth, _, _ = reference(files)
+    return package_verified(files, entries, project, names, depth)
 
 
 def installed_files(path):
@@ -427,7 +452,7 @@ def check_reimport(before, after, omissions=None):
         if key in before:
             previous_name, old = before[key]
             require(name == previous_name, "Repository identity changed filename.")
-            if DELIVERY["encode"](old) != DELIVERY["encode"](row):
+            if old is not row and DELIVERY["encode"](old) != DELIVERY["encode"](row):
                 revisions = DELIVERY["entry_revisions"]
                 omitted = DELIVERY["check_revision_advance"](revisions(old, key), revisions(row, key))
                 if omitted:

@@ -10,7 +10,7 @@
           "source-ab52de691c09a5f18a303d40"
         ],
         "status": "documented",
-        "value": "442 m"
+        "value": "environ 442 m"
       }
     ],
     "id": "article-f4adc17e547b8edb75143952",
@@ -32,7 +32,7 @@
     },
     "published": true,
     "relations": [],
-    "revision": 1,
+    "revision": 2,
     "sections": [
       {
         "heading": "Origine et rénovation",
@@ -107,13 +107,128 @@
     "type": "Bâtiment",
     "variants": {}
   },
-  "versions": [],
+  "versions": [
+    {
+      "allowed": true,
+      "facts": [
+        {
+          "id": "measure",
+          "label": "Hauteur",
+          "reason": "",
+          "refs": [
+            "source-ab52de691c09a5f18a303d40"
+          ],
+          "status": "documented",
+          "value": "442 m"
+        }
+      ],
+      "id": "article-f4adc17e547b8edb75143952",
+      "kind": "subject",
+      "lang": "fr",
+      "lead": "La Willis Tower est une tour de bureaux située sur Wacker Drive, dans le centre de Chicago. Le site de la tour lui attribue 110 étages et une hauteur d’environ 442 m.",
+      "leadRefs": [
+        "source-ab52de691c09a5f18a303d40",
+        "source-a8906e7bf5005726b65a95b6",
+        "source-852280c7e483082c6797a132"
+      ],
+      "policy": {
+        "attribution": "Willis Tower",
+        "export": false,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "published": true,
+      "relations": [],
+      "revision": 1,
+      "sections": [
+        {
+          "heading": "Origine et rénovation",
+          "id": "sec-1",
+          "refs": [
+            "source-ab52de691c09a5f18a303d40",
+            "source-a8906e7bf5005726b65a95b6",
+            "source-852280c7e483082c6797a132"
+          ],
+          "text": "Sears Roebuck a été le promoteur et le premier propriétaire de la tour. En décembre 2019, EQ Office a annoncé l’obtention de la certification environnementale LEED Platine selon le référentiel v4.1. Les travaux décrits à cette occasion comprenaient la modernisation du chauffage et de la climatisation ainsi que l’installation d’éclairages à DEL."
+        },
+        {
+          "heading": "Œuvres intégrées au bâtiment",
+          "id": "sec-2",
+          "refs": [
+            "source-ab52de691c09a5f18a303d40",
+            "source-a8906e7bf5005726b65a95b6",
+            "source-852280c7e483082c6797a132"
+          ],
+          "text": "La rénovation a rouvert le hall de Wacker Drive avec une installation de Jacob Hashimoto. Sur le mur extérieur qui donne sur Jackson Boulevard, Olafur Eliasson a réalisé Atmospheric wave wall, une composition de pièces métalliques concaves dont les ombres changent au fil de la journée."
+        }
+      ],
+      "slug": "article-f4adc17e547b8edb75143952",
+      "sources": [
+        {
+          "edition": "Relevé documentaire du 21 décembre 2026",
+          "id": "source-ab52de691c09a5f18a303d40",
+          "locator": "https://www.willistower.com/news/iconic-willis-tower-becomes-largest-building-in-the-u-s-to-earn-leed — Communiqué du 19 décembre 2019, liste des améliorations et encadré « About Willis Tower »",
+          "policy": {
+            "attribution": "EQ Office, site Willis Tower, « Iconic Willis Tower Becomes Largest Building in the U.S. to Earn LEED Platinum Certification » · Relevé documentaire du 21 décembre 2026",
+            "export": false,
+            "quote": false,
+            "read": true,
+            "reference": true,
+            "revoked": false
+          },
+          "title": "EQ Office, site Willis Tower, « Iconic Willis Tower Becomes Largest Building in the U.S. to Earn LEED Platinum Certification » · Relevé documentaire du 21 décembre 2026",
+          "url": ""
+        },
+        {
+          "edition": "Relevé documentaire du 21 décembre 2026",
+          "id": "source-a8906e7bf5005726b65a95b6",
+          "locator": "https://www.willistower.com/news/the-transformation-continues-with-new-wacker-lobby-and-art-installation — Premier paragraphe et passage sur la présentation permanente de l’œuvre dans le hall",
+          "policy": {
+            "attribution": "EQ Office, site Willis Tower, « The Transformation Continues with New Wacker Lobby and Art Installation Unveiling » · Relevé documentaire du 21 décembre 2026",
+            "export": false,
+            "quote": false,
+            "read": true,
+            "reference": true,
+            "revoked": false
+          },
+          "title": "EQ Office, site Willis Tower, « The Transformation Continues with New Wacker Lobby and Art Installation Unveiling » · Relevé documentaire du 21 décembre 2026",
+          "url": ""
+        },
+        {
+          "edition": "Relevé documentaire du 21 décembre 2026",
+          "id": "source-852280c7e483082c6797a132",
+          "locator": "https://willistower.com/news/olafureliasson — Ouverture du communiqué daté du 12 janvier 2021 et description des surfaces concaves",
+          "policy": {
+            "attribution": "EQ Office, site Willis Tower, « Art Installation by Olafur Eliasson Debuts at Willis Tower » · Relevé documentaire du 21 décembre 2026",
+            "export": false,
+            "quote": false,
+            "read": true,
+            "reference": true,
+            "revoked": false
+          },
+          "title": "EQ Office, site Willis Tower, « Art Installation by Olafur Eliasson Debuts at Willis Tower » · Relevé documentaire du 21 décembre 2026",
+          "url": ""
+        }
+      ],
+      "title": "Willis Tower",
+      "type": "Bâtiment",
+      "variants": {}
+    }
+  ],
   "history": [
     {
       "at": "2026-12-21T13:14:47+00:00",
       "id": "article-f4adc17e547b8edb75143952",
       "op": "correct",
       "revision": 1
+    },
+    {
+      "at": "2026-12-22T15:26:32+00:00",
+      "id": "article-f4adc17e547b8edb75143952",
+      "op": "correct",
+      "revision": 2
     }
   ]
 }

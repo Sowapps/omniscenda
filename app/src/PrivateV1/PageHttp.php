@@ -116,11 +116,21 @@ final class PageHttp
 
     public static function missingPage(string $lang): Response
     {
-        $options = ['error'=>self::UNAVAILABLE[$lang], 'omitReaderAssets'=>getenv('OS_READER_MODE') === 'restricted'];
+        return self::errorPage($lang, 404, self::UNAVAILABLE[$lang]);
+    }
+
+    public static function deniedHistory(string $lang): Response
+    {
+        return self::errorPage($lang, 403, $lang === 'fr' ? 'Accès à l’historique refusé.' : 'History access denied.');
+    }
+
+    private static function errorPage(string $lang, int $status, string $error): Response
+    {
+        $options = ['error'=>$error, 'omitReaderAssets'=>$status === 403 || getenv('OS_READER_MODE') === 'restricted'];
         if (getenv('OS_PAGE_MODE') === 'legacy') {
             $options['homePath'] = "/$lang";
         }
-        return new Response(WikiHtml::render(null, [], $lang, '', [], $options), 404, [
+        return new Response(WikiHtml::render(null, [], $lang, '', [], $options), $status, [
             'Content-Type'=>'text/html; charset=utf-8', 'Content-Language'=>$lang,
         ]);
     }

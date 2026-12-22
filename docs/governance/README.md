@@ -6,6 +6,20 @@ The operator sets the outcome, approves the plan and reserves changes of directi
 
 Finish the analysis before asking for a decision. State the problem, users, facts, affected components, intended result, exclusions, evidence and estimate. For a development plan show its contribution against an explicit baseline. Target at least five percentage points on a defined measure. Do not recast a checklist as overall maturity. Separate source completion from hosting and acquisition volume.
 
+## Sizing a plan
+
+A remark or question never starts an intervention. Keep relevant evidence, including the question behind each answer, in the controlled record immediately. Separate approved rules, proposals, open work, completed work and verification. Analyze read-only, record the full scoped plan and wait for its explicit approval before editing or dispatching. Give a duration while proposing work. At execution record start and deadline, report the active assignment count and estimated finish, and keep later estimates separate.
+
+Map responsibilities to independently testable tasks. Identify existing mechanisms, new components, affected records, revisions, relations, files, required scenarios, review cycles, migrations, delivery and rollback. Schedule independent tasks together within the available capacity. Use comparable timed work and state differences in volume or complexity. Leave the final lot for comparison, lessons and a concrete next proposal.
+
+Run [estimate.py](../../tools/dev/estimate.py) with a private JSON object. Use seconds for every time input.
+
+- `groups` lists successive arrays of unique task names. Each group consumes its task count divided by `slots`, rounded up to whole parallel rounds. `reviews` counts sequential review and recheck pairs. `deliveries` counts complete integration and release steps.
+- `history` lists objects with `receipt` relative to the plan file, actual `elapsed` and two lists of distinct assignment names, `parallel` and `review`. Each receipt has an `agents` array with unique `name` and `duration` fields. Choose samples with one comparable parallel round and a subsequent review pair. Use the longest parallel duration, the sum of serial reviews and the remaining elapsed time. The remainder includes supervision, fixes and waits.
+- Record data counts in `volumes` and explicit unmeasured time by reason in `allowances`. Counts guide sample selection. For measured additional serial work only, supply optional `batch_costs` keyed by volume with `units` and `seconds` per comparable batch. Each started batch contributes its measured time. Avoid counting work already represented in a parallel group or release. Multiply each component median and maximum by its count, add allowances and round each total up to five minutes. Median and maximum are component estimates, not percentiles of elapsed totals. This small-sample range has no statistical confidence guarantee.
+
+At completion record actual duration by operation, elapsed time against original and revised ranges, changed scope and causes of error. Retain the original observations. Split unlike samples and update the next estimate accordingly. Report individual assignment cost, duration, output size, tokens and observed context events separately from shared account usage. Label unavailable observations.
+
 ## During work
 
 1. Confirm the approved scope, branch and concurrent work. Use a short-lived branch from develop. Keep the mounted development site out of experiments.

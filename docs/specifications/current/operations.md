@@ -1,5 +1,15 @@
 # Operating the service
 
+## Engineering assignments
+
+The [supervisor](../../../tools/dev/agents/README.md) runs bounded native Codex assignments or tool-free Claude reviews with explicit public input. Unknown readings are recorded and do not stop work. Confirmed exhaustion blocks new work and stops the affected running client. The native client must confirm that extra usage is disabled before a Claude review. A subsequent indication of enabled billing halts it. Missing numeric windows alone do not prevent review. A successful report still needs independent disposition. After loss of the coordinator, the supervisor can reconcile a completed Codex attempt with its original mandate, worker receipt, exact report, verified session closure and free locks. A missing or mismatched receipt remains uncertain. Recovery preserves the original status and records the result separately. A stopped supervisor may have written a complete terminal pending file before the final status replacement. Recovery verifies ownership, regular file type, mandate and items, state, exit, time, report size, usage and the structure of each available quota window. Its separate record binds both the worker receipt and any terminal pending bytes. The status command exposes the reconciled client outcome only after verifying that record for the same attempt. An ambiguous pending file or a changed report leaves the attempt unresolved.
+
+## Engineering forecasts
+
+A supervisor runs `python3 -IB tools/dev/estimate.py PLAN.json` with private receipt paths and measured seconds. The [planning procedure](../../governance/README.md#sizing-a-plan) describes the input and assumptions. Standard output reports model seconds and rounded minutes. Floating-point noise within four units in the last place of a positive five-minute boundary leaves that boundary unchanged. Each sample names a nonempty parallel list and exactly two serial reviews. Invalid selections, missing samples and inconsistent times fail without editing records. A floating-point rounding error of up to four units in the last place of elapsed time counts as zero residual.
+
+## Installation and maintenance
+
 Use [operations](../../../app/manual/operations.md), [worker controls](../../../app/manual/workers.md), [runner](../../../app/manual/runner.md) and [maintenance](../../../app/manual/maintenance.md) for current inputs, authorities and results. O20 reports health. O22 handles index rebuilding. O23–O26 cover verification and backup operations. Keep private instance data and operator access outside the web root and deployment archive. Test a restoration into a new destination with known evidence, active restrictions and negative read checks before considering a switch.
 
 Programme work requires the configured worker, policy, budget and domain. A preview is not a dispatch. Check receipts before retrying and keep work with unknown outcomes separate. The model adapter is optional. Do not infer provider access from a synthetic check.

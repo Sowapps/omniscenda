@@ -634,6 +634,20 @@ def decision_list(ctx, data):
     return page_records(ctx, "decision", data, visible)
 
 
+def produced_article(ctx, decision, article):
+    if (not article or article.get("decision") != decision["id"]
+            or article.get("proposal") != decision["subjectId"]
+            or article.get("proposalRevision") != decision.get("appliedRevision")):
+        return False
+    # Reversing a merge can copy an earlier producer's fields onto a new revision.
+    earlier = ctx.db.execute(
+        """SELECT 1 FROM history WHERE kind='article' AND id=? AND revision<?
+           AND json_extract(content, '$.decision')=? LIMIT 1""",
+        (article["id"], article["revision"], decision["id"]),
+    ).fetchone()
+    return earlier is None
+
+
 def decision_show(ctx, data):
     decision = ctx.get("decision", data.get("id"))
     row = subject(ctx, decision["kind"], decision["subjectId"])
@@ -645,9 +659,7 @@ def decision_show(ctx, data):
     article = ctx.get("article", binding["article"], optional=True) if binding else None
     return {"decision": decision, "controllingDecisionId": head, "effectiveDecisionId": row.get("decisionId"),
             "currentSubjectRevision": row["revision"],
-            "producedCurrentArticle": bool(article and article.get("decision") == decision["id"]
-                                           and article.get("proposal") == row["id"]
-                                           and article.get("proposalRevision") == decision.get("appliedRevision")),
+            "producedCurrentArticle": produced_article(ctx, decision, article),
             "article": {"id":article["id"], "revision":article["revision"]} if article else None,
             "appliedRevision": decision.get("appliedRevision"), "effects": decision_effects(ctx, data)["items"],
             "assessment": visible_assessment(ctx, review),

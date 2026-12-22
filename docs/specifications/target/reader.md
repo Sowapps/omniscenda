@@ -4,6 +4,12 @@
 
 The [two Markdown views](../current/wiki.md#markdown-reading) implement the [Markdown decision](../../decisions/README.md). Preserve source identity, edition rights and the ordinary reading and export paths on each delivery. Require a complete reading package at preparation and readiness. Exclude documents that would reveal a withheld historical link or content removed from a passage. Verify authenticated access through the FORGE gateway separately from direct application testing.
 
+## History and precision
+
+Maintain the [localized history refusal](../current/wiki.md#language-entry-and-missing-pages) across authenticated and anonymous journeys. Preserve the [reviewed measurement precision](../current/wiki.md#comparing-measurements) on both reading surfaces. Preserve previous editions and verify search and both Markdown views.
+
+Verify the [HTML history preview](../current/reader.md#history-preview) for both Tahoe and Willis revisions in French and English. Check that the selected revision displays its own projected measurements, including approximation wording and the effective language of fact labels. Check that generated `source-` and `ref-` citations are omitted before truncation for short and long fact changes and that useful bracketed text, qualifiers and reasons remain readable. Exercise an omitted fact, an unavailable revision (404) and a reader-wide refusal (403). Gateway and authenticated verification remain covered by the language entry criteria below.
+
 ## Language entry and error rendering
 
 The [language entry contract](../current/wiki.md#language-entry-and-missing-pages) covers the application and its Apache listener under the [language entry decision](../../decisions/README.md). Include missing files below wiki and help paths, exact decoded parameter names and a restricted fallback independent of protected stylesheets and scripts. Verify the same behavior through the external gateway with an authorized reader, including redirect chains, access denial, expired sessions and the distinction between page and API errors. Anonymous redirects to sign-in cannot establish this result.
@@ -18,7 +24,7 @@ Under the [native acquisition decision](../../decisions/README.md), repeat [thre
 
 ## Typed search
 
-The [current measurement contract](../current/wiki.md#comparing-measurements) covers lot 2 under the [catalogue intake decision](../../decisions/README.md), including the binding of prose-derived conditions to complete reviewed paragraphs and their citations. Extend condition coverage beyond the reviewed catalogue passages. Keep the [reviewed exclusions](../../../app/manual/measurements.md) unless better evidence establishes a comparable value. Reconcile the prose qualifications on Lake Tahoe and Willis Tower with their direct facts. Repeat the [reader timing sample](../current/wiki.md#comparing-measurements) on larger editions.
+The [current measurement contract](../current/wiki.md#comparing-measurements) covers lot 2 under the [catalogue intake decision](../../decisions/README.md), including the binding of prose-derived conditions to complete reviewed paragraphs and their citations. Extend condition coverage beyond the reviewed catalogue passages. Keep the [reviewed exclusions](../../../app/manual/measurements.md) unless better evidence establishes a comparable value. Keep the two corrected approximations outside strict comparisons. Repeat the [reader timing sample](../current/wiki.md#comparing-measurements) on larger editions.
 
 Extend the [current measurement comparisons](../current/wiki.md) beyond the nine supported subject groups. Model explicit property identifiers, additional units beyond metric thresholds from millimetres to kilometres, translations, uncertainty, negative measurements, validity intervals and source precedence. Evaluate the intended audience, evidence quality and genuinely comparable subjects before adding an example group. A supported query does not guarantee catalogue coverage.
 

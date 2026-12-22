@@ -4,6 +4,7 @@ import posixpath
 from collections import Counter
 
 
+ROOT_PAGE = "README.md"
 _MARKDOWN = str.maketrans({
     **{char: "\\" + char for char in "\\`*_[]#!~|"},
     "&": "&amp;",
@@ -59,76 +60,137 @@ def article_page(article, document, navigation, current_sources, extra):
     return document(_plain(article["title"]), lead, [*sections, *extra])
 
 
-def render_navigation(entries, paths, groups, document, revision_path):
-    """Render the complete reading tree. The caller supplies validated paths and topic assignments."""
-    root = "README.md"
-    index = {}
+def subject_labels(entries):
     titles = {identity: row["article"]["title"] for identity, (_, row) in entries.items()}
     titles["omniscenda"] = "OmniScenda"
-    counts = Counter(value.casefold() for value in titles.values())
-    for identity in entries:
-        domain, theme = groups[identity].split("/")
-        index.setdefault(domain, {}).setdefault(theme, []).append(identity)
+    counts = Counter(title.casefold() for title in titles.values())
+    return {identity: (title, counts[title.casefold()] > 1) for identity, title in titles.items()}
 
-    def subject_order(identity):
-        return titles[identity].casefold(), identity
 
-    def subject_link(page, identity):
-        label = titles[identity]
-        if counts[label.casefold()] > 1:
+def navigation_index(groups):
+    members = {}
+    for identity, group in groups.items():
+        members.setdefault(group, set()).add(identity)
+    domains = {}
+    for group in members:
+        domain, topic = group.split("/")
+        domains.setdefault(domain, set()).add(topic)
+    return members, domains
+
+
+def _domain_page(domain):
+    return f"navigation/{domain}/README.md"
+
+
+def _topic_page(group):
+    return f"navigation/{group}.md"
+
+
+class Navigation:
+    """Render individual reading pages using the same catalogue-wide labels and links."""
+
+    def __init__(self, entries, paths, groups, document, revision_path, *, render_article=article_page):
+        self.entries = entries
+        self.paths = paths
+        self.groups = groups
+        self.document = document
+        self.revision_path = revision_path
+        self.render_article = render_article
+        self.labels = subject_labels(entries)
+        self.members, self.domains = navigation_index(groups)
+
+    def _subject_order(self, identity):
+        return self.labels[identity][0].casefold(), identity
+
+    def _subject_link(self, page, identity):
+        label, ambiguous = self.labels[identity]
+        if ambiguous:
             label += " · " + identity
-        return _link(page, paths[identity] + "/README.md", label)
+        return _link(page, self.paths[identity] + "/README.md", label)
 
-    def related(page, article):
-        targets = {relation["target"] for relation in article["relations"]} & paths.keys()
+    def _related(self, page, article):
+        targets = {relation["target"] for relation in article["relations"]} & self.paths.keys()
         if not targets:
             return []
-        links = (subject_link(page, target) for target in sorted(targets, key=subject_order))
+        links = (self._subject_link(page, target) for target in sorted(targets, key=self._subject_order))
         return [{"heading": "Articles liés", "text": _bullets(links)}]
 
-    files = {}
-    domains = []
-    for domain, themes in sorted(index.items()):
-        domain_page = f"navigation/{domain}/README.md"
-        domain_label = _group_label(domain)
-        domains.append(_link(root, domain_page, domain_label))
-        theme_links = []
-        for theme, subjects in sorted(themes.items()):
-            theme_page = f"navigation/{domain}/{theme}.md"
-            theme_label = _group_label(theme)
-            theme_links.append(_link(domain_page, theme_page, theme_label))
-            subjects = sorted(subjects, key=subject_order)
-            files[theme_page] = document(
-                _plain(theme_label), _link(theme_page, domain_page, domain_label),
-                [{"heading": "Articles", "text": _bullets(subject_link(theme_page, i) for i in subjects)}],
-            )
-            for identity in subjects:
-                folder = paths[identity]
-                page = folder + "/README.md"
-                row = entries[identity][1]
-                lead = " · ".join((_link(page, root, "Catalogue"), _link(page, domain_page, domain_label),
-                                  _link(page, theme_page, theme_label)))
-                current_sources = {item["id"] for item in row["article"]["sources"]}
-                sections = related(page, row["article"])
-                history = [_link(page, folder + "/record.json", "Fiche structurée (JSON)"),
-                           _link(page, folder + "/history.json", "Historique (JSON)")]
-                for previous in reversed(row["versions"]):
-                    revision = previous["revision"]
-                    old = revision_path(folder + "/", revision) + "README.md"
-                    history.append(_link(page, old, f"Version {revision}"))
-                    back = _link(old, page, "Version actuelle")
-                    files[old] = article_page(previous, document, f"Archive du dépôt · Version {revision} · {back}",
-                                              current_sources, related(old, previous))
-                sections.append({"heading": "Versions et données", "text": _bullets(history)})
-                files[page] = article_page(row["article"], document, lead, current_sources, sections)
-        files[domain_page] = document(_plain(domain_label), _link(domain_page, root, "Catalogue"),
-                                      [{"heading": "Thèmes", "text": _bullets(theme_links)}])
+    def catalogue(self):
+        project = self.paths["omniscenda"]
+        lead = " · ".join((
+            _link(ROOT_PAGE, project + "/README.md", "Le projet"),
+            _link(ROOT_PAGE, project + "/README.en.md", "Project in English"),
+            _link(ROOT_PAGE, "../tools/dev/knowledge.md", "Guide de contribution"),
+        ))
+        links = (_link(ROOT_PAGE, _domain_page(domain), _group_label(domain)) for domain in sorted(self.domains))
+        raw = self.document("Catalogue des connaissances", lead,
+                            [{"heading": "Domaines", "text": _bullets(links)}])
+        return ROOT_PAGE, raw
 
-    project = paths["omniscenda"]
-    lead = " · ".join((
-        _link(root, project + "/README.md", "Le projet"),
-        _link(root, project + "/README.en.md", "Project in English"),
-        _link(root, "../tools/dev/knowledge.md", "Guide de contribution"),
-    ))
-    files[root] = document("Catalogue des connaissances", lead, [{"heading": "Domaines", "text": _bullets(domains)}])
+    def domain(self, domain):
+        page = _domain_page(domain)
+        if domain not in self.domains:
+            return page, None
+        links = (_link(page, _topic_page(f"{domain}/{topic}"), _group_label(topic))
+                 for topic in sorted(self.domains[domain]))
+        raw = self.document(_plain(_group_label(domain)), _link(page, ROOT_PAGE, "Catalogue"),
+                            [{"heading": "Thèmes", "text": _bullets(links)}])
+        return page, raw
+
+    def topic(self, group):
+        page = _topic_page(group)
+        if group not in self.members:
+            return page, None
+        domain, topic = group.split("/")
+        subjects = sorted(self.members[group], key=self._subject_order)
+        links = (self._subject_link(page, identity) for identity in subjects)
+        raw = self.document(_plain(_group_label(topic)), _link(page, _domain_page(domain), _group_label(domain)),
+                            [{"heading": "Articles", "text": _bullets(links)}])
+        return page, raw
+
+    def reading(self, identity, articles=None):
+        """Render selected revisions, or all editions of this subject by default."""
+        row = self.entries[identity][1]
+        current = row["article"]
+        if articles is None:
+            articles = [*reversed(row["versions"]), current]
+        base = self.paths[identity] + "/"
+        page = base + "README.md"
+        current_sources = {source["id"] for source in current["sources"]}
+        files = {}
+        for article in articles:
+            if article is current:
+                group = self.groups[identity]
+                domain, topic = group.split("/")
+                destination = page
+                lead = " · ".join((_link(page, ROOT_PAGE, "Catalogue"),
+                                   _link(page, _domain_page(domain), _group_label(domain)),
+                                   _link(page, _topic_page(group), _group_label(topic))))
+                sections = self._related(destination, article)
+                history = [_link(page, base + "record.json", "Fiche structurée (JSON)"),
+                           _link(page, base + "history.json", "Historique (JSON)")]
+                for old in reversed(row["versions"]):
+                    revision = old["revision"]
+                    archive = self.revision_path(base, revision) + "README.md"
+                    history.append(_link(page, archive, f"Version {revision}"))
+                sections.append({"heading": "Versions et données", "text": _bullets(history)})
+            else:
+                revision = article["revision"]
+                destination = self.revision_path(base, revision) + "README.md"
+                back = _link(destination, page, "Version actuelle")
+                lead = f"Archive du dépôt · Version {revision} · {back}"
+                sections = self._related(destination, article)
+            files[destination] = self.render_article(article, self.document, lead, current_sources, sections)
+        return files
+
+
+def render_navigation(entries, paths, groups, document, revision_path):
+    """Render the complete reading tree. The caller supplies validated paths and topic assignments."""
+    navigation = Navigation(entries, paths, groups, document, revision_path)
+    files = dict(navigation.topic(group) for group in sorted(navigation.members))
+    files.update(navigation.domain(domain) for domain in sorted(navigation.domains))
+    for identity in entries:
+        files.update(navigation.reading(identity))
+    page, raw = navigation.catalogue()
+    files[page] = raw
     return files

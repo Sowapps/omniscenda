@@ -107,3 +107,19 @@ the CLI into a temporary checkout with synthetic histories. Also run
 `python3 -IB tools/dev/tests/telemetry.py` for stream and coordinator checks.
 See the [acquisition target](../../../docs/specifications/target/acquisition.md)
 for remaining qualification work.
+
+## Terminal recovery
+
+Use `python3 -B tools/dev/agents/launch-wave.py reconcile NUMBER` for a stopped
+Codex supervisor with sealed worker evidence. A complete terminal `pending`
+file is eligible when it is an owned regular file and agrees with the current
+mandate and verified client result. The history append may still be missing.
+The command records `reconciled.json` privately alongside `terminal.json` and
+retains the original pending file, status, history and report. Partial, unsafe
+or mismatched pending evidence leaves the attempt unresolved.
+
+`python3 -B tools/dev/agents/launch-wave.py status` can show
+`reconciled_client_state` (`exited`, `failed` or `interrupted`) on an interrupted
+supervisor row once it verifies the saved reconciliation for the current
+attempt. Usage totals continue to follow `history.jsonl`. See the
+[current qualification contract](../../../docs/specifications/current/qualification.md).

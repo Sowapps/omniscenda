@@ -44,7 +44,7 @@ def new_id(prefix):
     return prefix + "-" + secrets.token_hex(12)
 
 
-def connect(home, *, migrate=False):
+def connect(home, *, migrate=False, readonly=False):
     home = Path(home)
     require(home.is_absolute() and home.is_dir() and home.resolve() == home
             and home.owner() and home.stat().st_uid == os.geteuid()
@@ -55,7 +55,8 @@ def connect(home, *, migrate=False):
         and path.stat().st_mode & 0o077 == 0)), "Unsafe application store.", 503)
     previous = os.umask(0o077)
     try:
-        db = sqlite3.connect(path, timeout=4, isolation_level=None)
+        database = path.as_uri() + "?mode=ro" if readonly else path
+        db = sqlite3.connect(database, uri=readonly, timeout=4, isolation_level=None)
     finally:
         os.umask(previous)
     db.row_factory = sqlite3.Row
@@ -63,6 +64,9 @@ def connect(home, *, migrate=False):
     version = db.execute("PRAGMA user_version").fetchone()[0]
     require(version <= 1, "Application upgrade required.", 503)
     if not version:
+        if readonly:
+            db.close()
+            raise Problem(409, "A versioned application store is required.")
         if db.execute("SELECT 1 FROM sqlite_schema LIMIT 1").fetchone():
             if migrate:
                 return db

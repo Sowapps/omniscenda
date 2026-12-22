@@ -6,6 +6,10 @@ For data migration freeze the input revision and record identities, versions, ad
 
 Reconcile each identified gap against the preserved contract below. The operator permits end-to-end AI processing within delegated roles. Human reconsideration and protected decisions remain in scope. A demonstration or an example plan does not supersede the authority and error rules of the installed service.
 
+## Supervised engineering
+
+Use the [measured forecast](../current/operations.md#engineering-forecasts) and retest its assumptions when dependencies or input sizes change. Compare forecasts to actual elapsed time. Test receipt shape, serial review pairs, exact five-minute boundaries and fractional durations. Maintain the [native client limits](../current/operations.md#engineering-assignments). Preserve [terminal evidence recovery](../current/operations.md#engineering-assignments) across client upgrades. Keep incomplete older attempts unresolved. Retest the [late supervisor stop](../current/operations.md#engineering-assignments) on both sides of the history append. Preserve the refusal of malformed quota windows or conflicting evidence and verify that the displayed client result still matches the current attempt. Require an independent subscription-only review to use just the supplied public context. Check billing status separately from observation coverage.
+
 ## Recovery regression cases
 
 - Verify the [delegated reader](../current/access.md#restricted-composed-reader) through each hosted gateway after changes in grant or routing configuration. Compare direct bearer operations against composed session access.
