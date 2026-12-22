@@ -10,6 +10,12 @@ The offline [reader tools](../../../app/manual/reader.md#offline-package-lifecyc
 
 The [route recovery tool](../../../tools/dev/catalogue-routes.md) binds the exact closed public snapshot and inventory to a private reservation file. It restores an inert reader input with inactive owners and alias claims. An unmatched snapshot, conflicting owner or changed input is refused. Repeating an identical recovery keeps the existing output.
 
+## Campaign commits
+
+The [campaign decision](../../decisions/README.md) authorizes a local, explicitly scoped handoff. A trusted coordinator calls [deliver](../../../tools/dev/campaign.py) with a pinned feature branch, expected parent, reviewed per-identity delivery permits and both specification updates. It supplies the public snapshot and live D09 reads. Each permit binds the applied decision, article revision, expected prior file and digest of the public revision set, independently of reader export. A withdrawal requires a scoped action, an unavailable public entry and a matching current decision. A restoration must be explicitly permitted.
+
+The handoff rebuilds from the pinned parent and rechecks approvals before the commit. It refuses stale decisions, partial effects, divergent inputs and unrelated worktree edits. Replay with the same arguments and private journal recovers a completed commit or resumes preparation. It never pushes, merges or installs a standing trigger. See the [procedure](../../../tools/dev/knowledge.md#campaign-handoff).
+
 ## Knowledge source and delivery
 
 The [catalogue](../../../knowledges/README.md) contains 124 subjects with 136 retained public revisions and the bilingual project article. The [four-level decision](../../decisions/README.md) places each subject by the first four pairs of the immutable ID suffix and the complete ID. Titles, insertion order, related subjects and topics do not affect that path. The reviewed index preserves aliases, delivery names, field order, depth and theme assignments. Reimport matches existing identities and rejects conflicting ownership or divergent retained revisions. Delivery reports omitted revision numbers and expansion compares those omissions with the exact reviewed list. Restoration after withdrawal keeps the ID path. Supply the reviewed group assignment again when the earlier index entry is absent. Identity assignment remains an editorial responsibility.

@@ -1,0 +1,281 @@
+"""Exercise campaign projection on disposable copies of both catalogue trees."""
+
+from copy import deepcopy
+from pathlib import Path
+import runpy
+from shutil import copytree
+from tempfile import TemporaryDirectory
+import unittest
+
+
+ROOT = Path(__file__).resolve().parents[3]
+PROJECTION = runpy.run_path(str(ROOT / "tools/dev/campaign-projection.py"))
+FIXTURES = runpy.run_path(str(Path(__file__).with_name("catalogue-delivery.py")))
+K = PROJECTION["KNOWLEDGE"]
+D = PROJECTION["DELIVERY"]
+project = PROJECTION["project"]
+entry, snapshot = FIXTURES["entry"], FIXTURES["snapshot"]
+FIRST, SECOND, THIRD = (FIXTURES[name] for name in ("FIRST", "SECOND", "THIRD"))
+GROUP = "philosophy/epistemology"
+FIRST_PATH = "knowledges/" + K["dossier"](FIRST, 4)
+THIRD_PATH = "knowledges/" + K["dossier"](THIRD, 4)
+
+
+def advance(previous, **changes):
+    head = previous["article"]
+    revision = head["revision"] + 1
+    article = {**head, **changes, "revision": revision}
+    event = dict(previous["history"][-1], revision=revision, op="correct")
+    return dict(article=article, versions=[*previous["versions"], head],
+                history=[*previous["history"], event])
+
+
+def relation(target):
+    return dict(kind="related", target=target, label="Related subject", refs=["source-1"])
+
+
+class CampaignProjection(unittest.TestCase):
+    def setUp(self):
+        temp = TemporaryDirectory()
+        self.addCleanup(temp.cleanup)
+        self.root = Path(temp.name)
+        self.first = entry(FIRST)
+        self.other = entry(SECOND)
+        self.first["history"][0]["op"] = "publish"
+        # Exercise noncanonical field order at both the entry and revision levels.
+        self.first = dict(history=self.first["history"], article=self.first["article"], versions=[])
+        self.generate()
+
+    def generate(self, *, assets=None):
+        entries = {FIRST: ("first.json", self.first), SECOND: ("other.json", self.other)}
+        project_raw = (ROOT / "app/catalogue/omniscenda.json").read_bytes()
+        source = K["render"](entries, project_raw, {FIRST: "prior-alias", SECOND: "other"},
+                             depth=4, groups={FIRST: GROUP, SECOND: "science/other"}, assets=assets)
+        self.apply({"knowledges/" + name: raw for name, raw in source.items()})
+        self.apply({"app/catalogue/" + name: raw for name, raw in K["application_files"](source).items()})
+        self.apply({"app/catalogue/questions.tsv": b"Independent research backlog\n"})
+
+    def apply(self, delta):
+        for name, data in delta.items():
+            path = self.root / name
+            if data is None:
+                path.unlink()
+            else:
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_bytes(data)
+
+    def checked_project(self, public, scope, groups=None, omissions=None):
+        before = K["scan"](self.root)
+        args = (public, scope, {} if groups is None else groups, {} if omissions is None else omissions)
+        original_args = deepcopy(args)
+        try:
+            return project(self.root, *args)
+        finally:
+            self.assertEqual(K["scan"](self.root), before)
+            self.assertEqual(args, original_args)
+
+    def allow(self, action, filename="first.json"):
+        raw = (self.root / "app/catalogue/knowledges" / filename).read_bytes()
+        return dict(action=action, expected=D["sha"](raw))
+
+    def verify_installation(self):
+        source = K["scan"](self.root / "knowledges")
+        installed = K["installed_files"](self.root / "app/catalogue")
+        self.assertEqual(K["application_files"](source), installed)
+        self.assertEqual((self.root / "app/catalogue/questions.tsv").read_bytes(),
+                         b"Independent research backlog\n")
+        return source, installed
+
+    def test_scoped_addition_and_replay(self):
+        new = entry(THIRD)
+        new["article"]["relations"] = [relation(FIRST)]
+        unscoped = entry(SECOND, 10)
+        public = snapshot(new, unscoped)
+        public["reservedPaths"]["private-marker"] = "excluded"
+        public["legacyOverlays"][SECOND] = {"private-marker": "excluded"}
+        scope, groups = {THIRD: dict(action="upsert", expected=None)}, {THIRD: GROUP}
+        before, _ = self.verify_installation()
+        delta = self.checked_project(public, scope, groups)
+        self.assertEqual(self.checked_project(public, scope, groups), delta)
+        self.assertEqual(delta[f"{THIRD_PATH}/record.json"], K["encode"](new["article"], sort_keys=True))
+        self.assertIn(f"app/catalogue/knowledges/{THIRD}.json", delta)
+        self.assertTrue(all(data is not None and b"private-marker" not in data for data in delta.values()))
+        self.apply(delta)
+        source, installed = self.verify_installation()
+        self.assertEqual(source[FIRST_PATH.removeprefix("knowledges/") + "/record.json"],
+                         before[FIRST_PATH.removeprefix("knowledges/") + "/record.json"])
+        self.assertEqual(D["decode"](installed["knowledges/other.json"]), self.other)
+        reading = D["decode"](installed["markdown/index.json"])[THIRD]["documents"]["1"]["en"]
+        self.assertIn(["article", FIRST], reading["links"].values())
+        self.assertEqual(self.checked_project(public, scope, groups), {})
+        with self.assertRaisesRegex(ValueError, "Only an added subject"):
+            self.checked_project(public, scope, {THIRD: "science/other"})
+
+    def test_group_scope_and_shape(self):
+        public = snapshot(entry(THIRD))
+        scope = {THIRD: dict(action="upsert", expected=None)}
+        for groups, message in (
+            ({}, "Missing group"),
+            ({THIRD: GROUP, FIRST: GROUP}, "outside the delivery scope"),
+            ({THIRD: "../unsafe"}, "domain/topic"),
+        ):
+            with self.subTest(groups=groups), self.assertRaisesRegex(ValueError, message):
+                self.checked_project(public, scope, groups)
+        current = advance(self.first)
+        with self.assertRaisesRegex(ValueError, "Only an added subject"):
+            self.checked_project(snapshot(current), {FIRST: self.allow("upsert")}, {FIRST: GROUP})
+
+    def test_correction_retains_identity_history_and_assets(self):
+        attachment = b"Reviewed asset\x00"
+        assets = {FIRST: {"sample.bin": attachment,
+                          "index.json": K["encode"]({"sample.bin": D["sha"](attachment)})}}
+        self.generate(assets=assets)
+        before, _ = self.verify_installation()
+        current = advance(self.first, title="Corrected title", lead="Corrected text.")
+        scope = {FIRST: self.allow("upsert")}
+        delta = self.checked_project(snapshot(current), scope)
+        old_record = (self.root / FIRST_PATH / "record.json").read_bytes()
+        self.assertEqual(delta[f"{FIRST_PATH}/revisions/1/record.json"], old_record)
+        self.assertFalse(any("/assets/" in name for name in delta))
+        self.assertEqual(delta[f"app/catalogue/markdown/{FIRST}.1.en.md"],
+                         delta[f"{FIRST_PATH}/revisions/1/README.md"])
+        self.apply(delta)
+        after, installed = self.verify_installation()
+        self.assertEqual(after["index.json"], before["index.json"])
+        self.assertEqual(D["decode"](installed["knowledges/first.json"]), current)
+        self.assertEqual(self.checked_project(snapshot(current), scope), {})
+        with self.assertRaisesRegex(ValueError, "attachment would lose its owner"):
+            self.checked_project(snapshot(hidden=[FIRST]), {FIRST: self.allow("withdraw")})
+
+    def test_withdrawal_and_restoration(self):
+        withdraw = {FIRST: self.allow("withdraw")}
+        hidden = snapshot(hidden=[FIRST])
+        delta = self.checked_project(hidden, withdraw)
+        for path in (f"{FIRST_PATH}/record.json", f"{FIRST_PATH}/README.md",
+                     "app/catalogue/knowledges/first.json", f"app/catalogue/markdown/{FIRST}.1.en.md"):
+            self.assertIsNone(delta[path])
+        self.apply(delta)
+        self.verify_installation()
+        self.assertEqual(self.checked_project(hidden, withdraw), {})
+
+        restore = {FIRST: dict(action="restore", expected=None)}
+        groups = {FIRST: GROUP}
+        delta = self.checked_project(snapshot(self.first), restore, groups)
+        self.assertIn(f"{FIRST_PATH}/record.json", delta)
+        self.assertIn(f"app/catalogue/knowledges/{FIRST}.json", delta)
+        self.apply(delta)
+        source, _ = self.verify_installation()
+        self.assertEqual(K["reference"](source)[4][FIRST], GROUP)
+        self.assertEqual(self.checked_project(snapshot(self.first), restore, groups), {})
+
+    def test_batch_does_not_transfer_an_alias_or_filename(self):
+        new = entry(THIRD)
+        new["article"]["title"] = "Prior alias"
+        public = snapshot(new, hidden=[FIRST])
+        scope = {FIRST: self.allow("withdraw"), THIRD: dict(action="upsert", expected=None)}
+        delta = self.checked_project(public, scope, {THIRD: GROUP})
+        rows = D["decode"](delta["knowledges/index.json"])["entries"]
+        alias = next(name for name, identity, *_ in rows if identity == THIRD)
+        self.assertEqual(alias, "prior-alias-" + THIRD)
+
+        # A reviewed baseline filename can coincide with a different ID's default delivery filename.
+        entries = {FIRST: (THIRD + ".json", self.first), SECOND: ("other.json", self.other)}
+        project_raw = (self.root / "app/catalogue/omniscenda.json").read_bytes()
+        source = K["render"](entries, project_raw, {FIRST: "prior-alias", SECOND: "other"},
+                             depth=4, groups={FIRST: GROUP, SECOND: "science/other"})
+        (self.root / "app/catalogue/knowledges/first.json").unlink()
+        self.apply({"knowledges/" + name: raw for name, raw in source.items()})
+        self.apply({"app/catalogue/" + name: raw for name, raw in K["application_files"](source).items()})
+        scope[FIRST] = self.allow("withdraw", THIRD + ".json")
+        with self.assertRaisesRegex(ValueError, "Repository filename collision"):
+            self.checked_project(public, scope, {THIRD: GROUP})
+
+    def test_divergence_and_stale_baseline(self):
+        scope = {FIRST: self.allow("upsert")}
+        revised = advance(self.first)
+        stale = {FIRST: dict(action="upsert", expected="0" * 64)}
+        with self.assertRaisesRegex(ValueError, "Baseline file hash differs"):
+            self.checked_project(snapshot(revised), stale)
+        divergent = deepcopy(revised)
+        divergent["versions"][0]["lead"] = "Rewritten history."
+        with self.assertRaisesRegex(ValueError, "Divergent historical revision"):
+            self.checked_project(snapshot(divergent), scope)
+        divergent = deepcopy(revised)
+        divergent["history"][0]["op"] = "correct"
+        with self.assertRaisesRegex(ValueError, "Divergent historical event"):
+            self.checked_project(snapshot(divergent), scope)
+        divergent = deepcopy(self.first)
+        divergent["article"]["lead"] = "Same revision, different text."
+        with self.assertRaisesRegex(ValueError, "Stale or divergent revision"):
+            self.checked_project(snapshot(divergent), scope)
+
+        page = self.root / FIRST_PATH / "README.md"
+        original = page.read_bytes()
+        page.write_bytes(original + b"\nDivergent source copy.\n")
+        with self.assertRaisesRegex(ValueError, "Projection differs"):
+            self.checked_project(snapshot(revised), scope)
+        page.write_bytes(original)
+        reading = self.root / f"app/catalogue/markdown/{FIRST}.1.en.md"
+        reading.write_bytes(reading.read_bytes() + b"\nDivergent installed copy.\n")
+        with self.assertRaisesRegex(ValueError, "Projection differs"):
+            self.checked_project(snapshot(revised), scope)
+
+    def test_omissions_must_match_exactly(self):
+        self.first = advance(self.first)
+        self.generate()
+        full = advance(self.first)
+        partial = deepcopy(full)
+        partial["versions"].pop(0)
+        partial["history"].pop(0)
+        scope = {FIRST: self.allow("upsert")}
+        for declaration in ({}, {FIRST: [2]}, {FIRST: [1, 1]}, {FIRST: [True]},
+                            {FIRST: (1,)}, {FIRST: [1], SECOND: []}):
+            with self.subTest(declaration=declaration), self.assertRaisesRegex(ValueError, "omissions"):
+                self.checked_project(snapshot(partial), scope, omissions=declaration)
+        with self.assertRaisesRegex(ValueError, "omissions"):
+            self.checked_project(snapshot(full), scope, omissions={FIRST: [1]})
+        delta = self.checked_project(snapshot(partial), scope, omissions={FIRST: [1]})
+        self.assertIsNone(delta[f"{FIRST_PATH}/revisions/1/record.json"])
+        self.assertIsNone(delta[f"{FIRST_PATH}/revisions/1/README.md"])
+        self.assertIsNone(delta[f"app/catalogue/markdown/{FIRST}.1.en.md"])
+        self.apply(delta)
+        _, installed = self.verify_installation()
+        self.assertEqual(D["decode"](installed["knowledges/first.json"]), partial)
+        self.assertEqual(self.checked_project(snapshot(partial), scope), {})
+
+    def test_orphaned_current_relations_require_reviewed_corrections(self):
+        self.other["article"]["relations"] = [relation(FIRST)]
+        self.generate()
+        scope = {FIRST: self.allow("withdraw")}
+        corrected = advance(self.other, relations=[])
+        public = snapshot(corrected, hidden=[FIRST])
+        with self.assertRaisesRegex(ValueError, "Missing current relation target"):
+            self.checked_project(public, scope)
+        scope[SECOND] = self.allow("upsert", "other.json")
+        delta = self.checked_project(public, scope)
+        self.apply(delta)
+        _, installed = self.verify_installation()
+        self.assertEqual(D["decode"](installed["knowledges/other.json"]), corrected)
+        links = D["decode"](installed["markdown/index.json"])[SECOND]["documents"]["1"]["en"]["links"]
+        self.assertNotIn(["article", FIRST], links.values())
+
+    def test_delta_applies_to_a_copy_of_the_repository_catalogue(self):
+        self.root = self.root / "repository-copy"
+        copytree(ROOT / "knowledges", self.root / "knowledges")
+        copytree(ROOT / "app/catalogue", self.root / "app/catalogue")
+        public = snapshot(entry(THIRD))
+        scope, groups = {THIRD: dict(action="upsert", expected=None)}, {THIRD: GROUP}
+        before = K["scan"](self.root)
+        delta = self.checked_project(public, scope, groups)
+        self.apply(delta)
+        after = K["scan"](self.root)
+        self.assertEqual(delta, {name: after.get(name) for name in before.keys() | after.keys()
+                                 if before.get(name) != after.get(name)})
+        source = K["scan"](self.root / "knowledges")
+        installed = K["installed_files"](self.root / "app/catalogue")
+        self.assertEqual(K["application_files"](source), installed)
+        self.assertEqual(self.checked_project(public, scope, groups), {})
+
+
+if __name__ == "__main__":
+    unittest.main()

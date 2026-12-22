@@ -18,6 +18,16 @@ For the separate project article, bilingual metadata is the source. Its two Mark
 
 For format 2, `build` also emits `markdown/` under the installation catalogue. It copies verified article and revision Markdown verbatim and indexes them by permanent identity, revision and source language. Each entry binds a delivery digest, document digest and resolved local destinations. Deliver this directory with the matching catalogue outside the web root. The [wiki](../../docs/specifications/current/wiki.md#markdown-reading) needs neither Git nor the development tools. Rebuild the directory as a unit after changes. Both normal and staged checks compare every byte with the reference, including its link targets. The legacy format carries no reading copies.
 
+## Campaign handoff
+
+The [one-shot coordinator interface](campaign.py) runs on the supervisor side. There is no daemon or automatic merge. Call `deliver(root, journal, branch, base, permits, specifications, message, read_snapshot, read_decision)` only from an authorized campaign. Use an absolute worktree root on a clean dedicated `feat/` branch and a private persistent journal directory below `local/`. Supply a reviewed parent commit ID, a single-line commit title and the reviewed current and target specification contents as repository-relative paths mapped to bytes.
+
+Key permits by permanent article ID. Each entry contains the delivery action (`upsert`, `withdraw`, `restore`), `expected` (prior installed file SHA-256 or null for a new file), `decision` (applied approval ID), `revision` (current article revision), `digest` (use `revision_digest(snapshot, identity)` on the approved public projection, null for withdrawal), `group` (reviewed domain/topic for additions and restorations, otherwise null) and `omittedRevisions` (exact list, normally empty). Hold a single writer for these identities until the result is reconciled. The handoff cannot transact atomically across the editorial database and Git. Reconcile any subsequent reversal before promoting the branch.
+
+The trusted caller supplies two callbacks. `read_snapshot()` returns a new public snapshot from the same authorized instance. `read_decision(id)` consults D09 under a scoped identity. Retain the permit, mandate and inputs privately before dispatch. Credentials, review details and decision IDs never belong in the delivered files. Normal reader export rights remain independent. The coordinator compares the release at entry and before committing. A conflict raises an exception. Review edits and pending Git operations before resuming with the same journal and inputs. Preserve any competing change. A successful call returns the local commit ID. Verify branch contents and authority again before a separate pull request.
+
+Run `python3 -IB tools/dev/tests/campaign.py`, `python3 -IB tools/dev/tests/campaign-projection.py` and `python3 -IB tools/dev/tests/campaign-commit.py` on the developer checkout.
+
 ## Commands
 
 From the repository root with Python 3, use a fresh destination outside both input trees. Commands never update the live application or replace an existing divergent file. Retry an interrupted write to the same output. The check compares exact bytes and membership, including version history and the project record.
