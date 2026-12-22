@@ -83,7 +83,7 @@ final class WikiHtml
     ): string {
         $lang = $lang === 'fr' ? 'fr' : 'en';
         $t = self::LABELS[$lang];
-        $wikiHome = "/$lang/wiki/";
+        $wikiHome = $options['homePath'] ?? "/$lang/wiki/";
         $requested = $options['contentLanguage'] ?? $lang;
         $searchUrl = PagePaths::withLanguage($wikiHome, $requested, ['q'=>$query]);
         $hasQuery = trim($query) !== '';
@@ -117,8 +117,9 @@ final class WikiHtml
             . '<meta name="viewport" content="width=device-width, initial-scale=1">'
             . '<title>' . self::escape($title . ($title === $brand ? '' : ' · ' . $brand)) . '</title>'
             . '<link rel="icon" type="image/svg+xml" href="/omniscenda.svg">'
-            . '<link rel="stylesheet" href="/reader/wiki.css">'
-            . '<script defer src="/reader/wiki.js"></script></head><body>'
+            . (($options['omitReaderAssets'] ?? false) ? '' : '<link rel="stylesheet" href="/reader/wiki.css">'
+                . '<script defer src="/reader/wiki.js"></script>')
+            . '</head><body>'
             . '<a class="skip" href="#' . $mainId . '">' . $t['skip'] . '</a>'
             . '<header class="masthead"><div class="masthead-inner">'
             . '<a class="brand" href="' . self::escape(PagePaths::withLanguage($wikiHome, $requested)) . '">'

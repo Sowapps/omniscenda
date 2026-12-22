@@ -16,7 +16,7 @@ Finish the analysis before asking for a decision. State the problem, users, fact
 
 ## Specification review
 
-1. Record a product request in the target before planning, including the decision, use case, access rules and observable acceptance conditions. Amend the existing entry for repeated or changed requirements.
+1. Keep the private record current on receipt. Analyze read-only, report the diagnosis and obtain explicit approval of the plan before any intervention, including documentation. Update the target first in the approved scope, including the decision, use case, access rules and observable acceptance conditions. Amend the existing entry for repeated or changed requirements.
 2. Before assigning work, compare the pinned target and current chapters to the working tree. Include the sections, exclusions and checks in the brief. The plan preview warns about local specification differences. Keep an intentionally historical review pinned.
 3. At implementation, revise the target first. Move verified parts into the current contract in the same commit as the implementation, tests and manual changes. Identify partial delivery, version compatibility and open questions. Compare the rendered result for any interface change.
 4. Review the entire branch with `python3 -IB tools/dev/git/git-check.py specifications origin/develop` before opening the feature PR. Exit 2 flags non-merge commits missing specification paths. The staged check blocks application or engineering agent changes missing either chapter. Never edit unrelated documentation to silence a warning.

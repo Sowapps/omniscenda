@@ -1,5 +1,9 @@
 # Acquisition policy and scale
 
+## Next acquisition priorities
+
+Under the [next intake decision](../../decisions/README.md), include epistemology and related subjects about knowledge in the next authorized campaign. Check existing identities, variants and aliases first. Define a bounded selection, distinguish concepts, claims and competing interpretations, and retain independently checked sources and meaningful relations. Exercise the normal acquisition and contribution channels. This priority does not initiate a campaign.
+
 ## Follow-up to the native development campaign
 
 The [native acquisition campaign](../current/acquisition.md) under the [22 December decision](../../decisions/README.md) established a baseline for subsequent work. For a future delivery, preserve the origin, applied decision and supporting evidence of each revision. Recheck the selected identities, existing paths and explicit coverage gaps against a fresh installation and an upgrade. Retain the separate project article. Use the application's own editorial workflow and keep the repository projection reproducible.

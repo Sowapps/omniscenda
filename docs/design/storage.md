@@ -6,6 +6,12 @@ The [requirements](../project/requirements.md) and [decision chronology](../deci
 
 F17 prefers a directory with Markdown, assets and metadata for each item. It leaves the list and schema open. W04-T0 illustrates sharded record families under `corpus/units`, `claims`, `evidence` and `decisions`. D30 selects individual JSON records for a first prototype. It does not ratify those literal paths. The later operator request names `knowledges`. Under the full adaptation request the [reference implementation](../../tools/dev/knowledge.md) uses [knowledges/](../../knowledges/README.md) at the root. The application directory is its generated delivery interface. The reversible experiment below remains a separate test of the original pinned edition.
 
+## Single-repository baseline
+
+D01 requires one Git repository capable of preserving the project. W01 already tested the effect of internal partitions, targeted checkout and history. In the 40,000-file sample the complete clone retained 14.62 MB of packs with 33 commits and 9.61 MB with one. A partial clone after selected retrieval retained 2.15 MB but still needed access to historical objects. These measurements do not establish hosting capacity. Compare equivalent histories, asset rewrites and recovery guarantees rather than just counting paths.
+
+Keep one editorial authority. Try physical layout and binary changes first, then selective access and rebuildable indexes, then hosting alternatives before seeking a change to D01. A mirror, backup or generated delivery cannot replace authoritative records. D29 requires custody of indispensable evidence. Where it lives and who may receive it remain distinct decisions. D30 selected S1, R1 and I1 for a reversible prototype. A storage trial cannot settle the final format.
+
 ## Design evidence to carry forward
 
 | Studies at e914c31 | Design consequence and next check |

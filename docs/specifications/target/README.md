@@ -29,8 +29,10 @@ For future changes under the [main delivery request](../../decisions/README.md),
 
 ## Keeping this specification current
 
-Record a new or changed product request here first, before planning or assigning
-implementation. Link the decision and state the acceptance conditions. When
+Record incoming requests and their evidence immediately in private follow-up.
+Analyze the relevant contracts and report the diagnosis before proposing a plan.
+Obtain explicit approval before any intervention, including documentation edits.
+Update the affected target first in the authorized work, before dispatch or implementation. Link the decision and state the acceptance conditions. When
 implementing or changing behavior, update the affected target section first.
 Retain incomplete parts and retire only verified portions with their contract,
 tests and user instructions in the same change. Record the delivered behavior
