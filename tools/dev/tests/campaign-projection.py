@@ -128,6 +128,27 @@ class CampaignProjection(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "Attachment checksum mismatch"):
             project_commit(self.root, self.commit_baseline(), *args)
 
+    def test_parent_and_byte_conversion_parity(self):
+        self.git("init", "--quiet", "--template=", "--initial-branch=benchmark")
+        baseline = self.commit_baseline()
+        tree = self.git("rev-parse", "HEAD^{tree}")
+        args = (snapshot(advance(self.first)), {FIRST: self.allow("upsert")}, {}, {})
+
+        def reject(base, message):
+            for mode in ("full", "targeted"):
+                with self.subTest(mode=mode), self.assertRaisesRegex(ValueError, message):
+                    PROJECTION["project_commit"](self.root, base, *args, mode=mode)
+
+        reject(tree, "parent commit")
+        self.git("config", "core.autocrlf", "true")
+        reject(baseline, "Repository inventory mismatch")
+        self.git("config", "core.autocrlf", "false")
+        self.apply({".gitattributes": b"app/catalogue/markdown/index.json text eol=crlf\n"})
+        reject(self.commit_baseline(), "Projection differs")
+        self.git("update-index", "--add", "--cacheinfo", "160000", baseline, "app/catalogue/independent")
+        self.git("commit", "--quiet", "-m", "Unexpected gitlink")
+        reject(self.git("rev-parse", "HEAD"), "file type")
+
     def test_pinned_projection_honors_archive_exclusions(self):
         self.apply({".gitattributes": b"app/catalogue/markdown export-ignore\n"})
         self.git("init", "--quiet", "--template=", "--initial-branch=benchmark")

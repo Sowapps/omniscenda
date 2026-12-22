@@ -58,10 +58,15 @@ def project(root: Path, snapshot: dict, scope: dict, groups: dict,
     return project_files(source, installed, snapshot, scope, groups, omissions, mode=mode, restored=restored)
 
 
-def commit_files(git, base):
+def commit_files(git, base, mode):
     """Load catalogue blobs once per object, while retaining every managed path."""
     tree = git("ls-tree", "-rz", "--full-tree", base, "--", "knowledges", "app/catalogue")
     records = [record.split(b"\t", 1) for record in tree.split(b"\0")[:-1]]
+    for metadata, _ in records:
+        bits, kind, _ = metadata.split()
+        require(kind == b"blob" and bits in (b"100644", b"100755"), "Unexpected catalogue file type.")
+    if mode == "full" or git("config", "--default", "false", "--get", "core.autocrlf").strip().lower() != b"false":
+        return None
     paths = {b"app", b"app/catalogue", b"knowledges"}
     for _, raw_path in records:
         paths.add(raw_path)
@@ -77,14 +82,14 @@ def commit_files(git, base):
                          data=b"".join(path + b"\0" for path in sorted(paths))).split(b"\0")
     except subprocess.CalledProcessError:
         return None
-    if any(attribute in (b"export-ignore", b"export-subst") and value == b"set"
-           for attribute, value in zip(attributes[1::3], attributes[2::3])):
+    conversions = {b"export-ignore", b"export-subst", b"eol", b"text", b"crlf",
+                   b"working-tree-encoding", b"ident", b"filter"}
+    if conversions.intersection(attributes[1::3]):
         return None
 
     source, installed = {}, {}
     for metadata, raw_path in records:
-        mode, kind, object_id = metadata.split()
-        require(kind == b"blob" and mode in (b"100644", b"100755"), "Unexpected catalogue file type.")
+        object_id = metadata.split()[2]
         path = raw_path.decode()
         if path.startswith("knowledges/"):
             source[path.removeprefix("knowledges/")] = object_id
@@ -124,7 +129,8 @@ def project_commit(root: Path, base: str, snapshot: dict, scope: dict, groups: d
         return subprocess.check_output(["git", "--no-replace-objects", *args], cwd=root, input=data,
                                        env={**os.environ, "GIT_NO_LAZY_FETCH": "1", "GIT_ALLOW_PROTOCOL": ""})
 
-    files = commit_files(git, base) if mode == "targeted" else None
+    require(git("cat-file", "-t", base) == b"commit\n", "Expected a parent commit.")
+    files = commit_files(git, base, mode)
     if files is not None:
         return project_files(*files, snapshot, scope, groups, omissions, mode=mode, restored=restored)
 
