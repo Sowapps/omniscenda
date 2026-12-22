@@ -1,0 +1,48 @@
+{
+  "allowed": true,
+  "facts": [
+    {
+      "id": "measure",
+      "label": "Numéro d’inventaire",
+      "reason": "",
+      "refs": [
+        "source-98c5273eed52bd2aa01758b8"
+      ],
+      "status": "documented",
+      "value": "E 3023"
+    }
+  ],
+  "id": "article-f439d166b11c87aeb5e986c5",
+  "kind": "subject",
+  "lang": "fr",
+  "leadRefs": [
+    "source-98c5273eed52bd2aa01758b8"
+  ],
+  "policy": {
+    "attribution": "Le Scribe accroupi",
+    "export": false,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "revision": 1,
+  "sections": [
+    {
+      "id": "sec-1",
+      "refs": [
+        "source-98c5273eed52bd2aa01758b8"
+      ]
+    },
+    {
+      "id": "sec-2",
+      "refs": [
+        "source-98c5273eed52bd2aa01758b8"
+      ]
+    }
+  ],
+  "slug": "article-f439d166b11c87aeb5e986c5",
+  "type": "Culture et arts",
+  "variants": {}
+}

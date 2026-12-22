@@ -122,6 +122,21 @@ class DeliveryTests(unittest.TestCase):
         self.install(delivered)
         self.success(public, scope, "unchanged", output=True)
 
+    def test_identical_archive_across_clock_changes(self):
+        def write(path, now):
+            with patch("time.time", return_value=now):
+                DELIVERY["write_candidate"](path, self.root, inventory(self.files), self.files)
+
+        write(self.output, 1700000000)
+        first = self.output.stat()
+        other = self.work / "later.zip"
+        write(other, 1800000000)
+        self.assertEqual(self.output.read_bytes(), other.read_bytes())
+        write(self.output, 1900000000)
+        self.assertEqual(first.st_ino, self.output.stat().st_ino)
+        with ZipFile(self.output) as candidate:
+            self.assertEqual({row.date_time for row in candidate.infolist()}, {(1980, 1, 1, 0, 0, 0)})
+
     def test_revision_and_history(self):
         new = entry(FIRST, 2)
         new["versions"] = [self.old["article"]]
@@ -208,6 +223,21 @@ class DeliveryTests(unittest.TestCase):
         new["history"].pop(0)
         self.success(snapshot(new), scope, "revise", output=True)
         self.assertEqual(json.loads(self.unpack()["old-name.json"]), new)
+
+    def test_withdrawal_requires_reviewed_incoming_links(self):
+        self.other["article"]["relations"].append(
+            dict(kind="related", target=FIRST, label="Example", refs=["source-1"]))
+        self.files["other.json"] = encode(self.other)
+        self.install(self.files)
+        scope = {FIRST: dict(action="withdraw", expected=sha(self.files["old-name.json"]))}
+        self.conflict(snapshot(hidden=[FIRST]), scope, "Missing current relation")
+        self.assertFalse(self.output.exists())
+        revised = entry(SECOND, 2)
+        revised["versions"] = [self.other["article"]]
+        revised["history"] = self.other["history"] + revised["history"]
+        scope[SECOND] = dict(action="upsert", expected=sha(self.files["other.json"]))
+        self.success(snapshot(revised, hidden=[FIRST]), scope, "withdraw", output=True)
+        self.assertEqual(json.loads(self.unpack()["other.json"]), revised)
 
     def test_withdrawal_and_restoration(self):
         scope = {FIRST: dict(action="withdraw", expected=sha(self.files["old-name.json"]))}

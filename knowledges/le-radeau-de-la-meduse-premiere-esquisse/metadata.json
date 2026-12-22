@@ -1,0 +1,48 @@
+{
+  "allowed": true,
+  "facts": [
+    {
+      "id": "measure",
+      "label": "Numéro d’inventaire",
+      "reason": "",
+      "refs": [
+        "source-2044b6027e3d375c08ae3b51"
+      ],
+      "status": "documented",
+      "value": "RF 2229"
+    }
+  ],
+  "id": "article-6f2b10edc7af4aeb2273f36e",
+  "kind": "subject",
+  "lang": "fr",
+  "leadRefs": [
+    "source-2044b6027e3d375c08ae3b51"
+  ],
+  "policy": {
+    "attribution": "Le Radeau de la Méduse (première esquisse)",
+    "export": false,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "revision": 1,
+  "sections": [
+    {
+      "id": "sec-1",
+      "refs": [
+        "source-2044b6027e3d375c08ae3b51"
+      ]
+    },
+    {
+      "id": "sec-2",
+      "refs": [
+        "source-2044b6027e3d375c08ae3b51"
+      ]
+    }
+  ],
+  "slug": "article-6f2b10edc7af4aeb2273f36e",
+  "type": "Culture et arts",
+  "variants": {}
+}

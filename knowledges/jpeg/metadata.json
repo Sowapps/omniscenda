@@ -1,0 +1,51 @@
+{
+  "allowed": true,
+  "facts": [
+    {
+      "id": "measure",
+      "label": "Compression JPEG séquentielle de base par DCT",
+      "reason": "",
+      "refs": [
+        "source-fbf2f6df35e5d0caa5c6be30"
+      ],
+      "status": "documented",
+      "value": "Avec perte"
+    }
+  ],
+  "id": "article-b13664b51f14622a08212faf",
+  "kind": "subject",
+  "lang": "fr",
+  "leadRefs": [
+    "source-fbf2f6df35e5d0caa5c6be30",
+    "source-6d72802eee460f76ffcccd23"
+  ],
+  "policy": {
+    "attribution": "JPEG",
+    "export": false,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "revision": 1,
+  "sections": [
+    {
+      "id": "sec-1",
+      "refs": [
+        "source-fbf2f6df35e5d0caa5c6be30",
+        "source-6d72802eee460f76ffcccd23"
+      ]
+    },
+    {
+      "id": "sec-2",
+      "refs": [
+        "source-fbf2f6df35e5d0caa5c6be30",
+        "source-6d72802eee460f76ffcccd23"
+      ]
+    }
+  ],
+  "slug": "article-b13664b51f14622a08212faf",
+  "type": "Codage d’image",
+  "variants": {}
+}

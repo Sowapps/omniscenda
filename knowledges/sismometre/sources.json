@@ -1,0 +1,47 @@
+[
+  {
+    "edition": "Relevé documentaire du 21 décembre 2026",
+    "id": "source-58c23bce604ccf5505933754",
+    "locator": "https://www.usgs.gov/publications/uncertainty-estimates-broadband-seismometer-sensitivities-using-microseisms — Abstract, microseisms, IRIS/USGS",
+    "policy": {
+      "attribution": "USGS · Ringler et al., 2015 · Relevé documentaire du 21 décembre 2026",
+      "export": false,
+      "quote": false,
+      "read": true,
+      "reference": true,
+      "revoked": false
+    },
+    "title": "USGS · Ringler et al., 2015 · Relevé documentaire du 21 décembre 2026",
+    "url": ""
+  },
+  {
+    "edition": "Relevé documentaire du 21 décembre 2026",
+    "id": "source-0f20395250e79faea0561e5a",
+    "locator": "https://www.usgs.gov/programs/earthquake-hazards/seismographs-keeping-track-earthquakes — Mass, supporting structure and three station components",
+    "policy": {
+      "attribution": "USGS · Seismographs, Keeping Track of Earthquakes · Relevé documentaire du 21 décembre 2026",
+      "export": false,
+      "quote": false,
+      "read": true,
+      "reference": true,
+      "revoked": false
+    },
+    "title": "USGS · Seismographs, Keeping Track of Earthquakes · Relevé documentaire du 21 décembre 2026",
+    "url": ""
+  },
+  {
+    "edition": "Relevé documentaire du 21 décembre 2026",
+    "id": "source-7e252f6a0a9757b656068226",
+    "locator": "https://www.usgs.gov/observatories/hvo/science/monitoring-earthquakes-hawaii — Broadband seismometers",
+    "policy": {
+      "attribution": "USGS · Monitoring Earthquakes in Hawaii · Relevé documentaire du 21 décembre 2026",
+      "export": false,
+      "quote": false,
+      "read": true,
+      "reference": true,
+      "revoked": false
+    },
+    "title": "USGS · Monitoring Earthquakes in Hawaii · Relevé documentaire du 21 décembre 2026",
+    "url": ""
+  }
+]

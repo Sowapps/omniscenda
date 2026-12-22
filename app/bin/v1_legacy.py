@@ -25,7 +25,9 @@ def read_origin(ctx, key):
         )
         envelope = json.loads(output.stdout)
         origin = envelope.get("origin")
-        if envelope.get("status") == 200 and isinstance(origin, dict) and origin.get("id") == key:
+        if (envelope.get("status") == 200 and isinstance(origin, dict) and origin.get("id") == key
+                and "protectedReason" in origin
+                and (origin["protectedReason"] is None or isinstance(origin["protectedReason"], str))):
             return origin
         if envelope.get("status") in (404, 409):
             raise Problem(envelope["status"], "Legacy article unavailable.")
@@ -54,6 +56,8 @@ def project(ctx, display):
 
 def resolve_target(ctx, actor, row):
     """Return the live legacy origin and overlay head, or None for the native target path."""
+    from v1_decisions import check_protection, controlling
+
     if row.get("type") not in TYPES:
         return None
     pointer = row.get("target") or row.get("base")
@@ -70,14 +74,23 @@ def resolve_target(ctx, actor, row):
             "Article unavailable.", 404)
     require(type(pointer.get("revision")) is int and 0 < pointer["revision"] < MAX_REVISION,
             "An exact target revision is required.", 409)
-    require(actor.get("kind") == "human" and actor.get("founder") is True,
-            "Existing legacy publications require founder review.", 403)
     origin = read_origin(ctx, key)
+    # Live authority is separate from the persisted origin and its existing review digest.
+    reason = origin.pop("protectedReason")
+    require(reason is None or (actor["kind"] == "human" and actor["founder"]), reason, 403)
     if head is not None:
+        prior = ctx.get("proposal", head["proposal"])
+        check_protection(ctx, actor, "proposal", prior, head["decision"])
+        current_decision = controlling(ctx, "proposal", prior)
+        # A recorded intervention can precede its wiki effect. The current proposal
+        # has already had its own decision lineage checked by the decision workflow.
+        if current_decision != head["decision"] and prior["id"] != row["id"]:
+            check_protection(ctx, actor, "proposal", prior, current_decision)
         baseline = head["origin"]
         require(all(origin[field] == baseline[field] for field in ("revision", "fingerprint"))
                 and set(baseline["references"]).issubset(origin["references"]),
                 "Legacy article or its current rights changed.", 409)
+        require(origin["paths"] == baseline["paths"], "Legacy article canonical paths changed.", 409)
         origin = baseline
     expected = origin["revision"] + (head["revision"] if head else 0)
     require(expected < MAX_REVISION, "Article revision limit reached.", 409)
@@ -109,7 +122,7 @@ def bind_review_target(spec, target, *, preview):
 
 def apply_effect(ctx, info):
     """Consume trusted publication_input inside v1_public's SQLite savepoint."""
-    from v1_decisions import complete_publication, principal
+    from v1_decisions import authorize, check_review_independence, complete_publication, principal
 
     row, decision, receipt = info["subject"], info["decision"], info["receipt"]
     if row.get("type") not in TYPES:
@@ -133,6 +146,12 @@ def apply_effect(ctx, info):
     if target is None:
         return None
     bind_review_target(decision, target, preview=False)
+    if ctx.op == "D15":
+        authorize(ctx, decision["recordAction"])
+        if decision.get("batch"):
+            authorize(ctx, "D19")
+        case = ctx.get("review", decision["reviewId"], decision["reviewRevision"])
+        check_review_independence(ctx, actor, row, case["assessment"]["actor"])
     origin, head = target["origin"], target["head"]
     previous = head["priorRevision"] if bound else (head["revision"] if head else 0)
     display = None
@@ -169,7 +188,9 @@ def presentation(ctx, entry):
                 raise
         if article is None:
             mode = "hidden"
+    authority = ctx.get("decision", entry["decision"])["authority"]
     return {"revision": revision, "mode": mode, "article": article,
+            "founder": authority["kind"] == "human" and authority["founder"],
             "at": datetime.fromtimestamp(entry["updated"], timezone.utc).isoformat()}
 
 

@@ -1,0 +1,32 @@
+[
+  {
+    "edition": "Relevé documentaire du 21 décembre 2026",
+    "id": "source-9af76cdcc29acdcf4ddfb3e4",
+    "locator": "https://www.goldengate.org/bridge/history-research/statistics-data/design-construction-stats/ — Length, Width, Height, Weight du pont",
+    "policy": {
+      "attribution": "Golden Gate Bridge, Highway and Transportation District · Design & Construction Stats · Relevé documentaire du 21 décembre 2026",
+      "export": false,
+      "quote": false,
+      "read": true,
+      "reference": true,
+      "revoked": false
+    },
+    "title": "Golden Gate Bridge, Highway and Transportation District · Design & Construction Stats · Relevé documentaire du 21 décembre 2026",
+    "url": ""
+  },
+  {
+    "edition": "Relevé documentaire du 21 décembre 2026",
+    "id": "source-71b20bf3af12322afe45b81c",
+    "locator": "https://www.nps.gov/places/000/how-long-is-the-golden-gate-bridge.htm — Transcription, ouverture et travée",
+    "policy": {
+      "attribution": "National Park Service · How Long is the Golden Gate Bridge? · Relevé documentaire du 21 décembre 2026",
+      "export": false,
+      "quote": false,
+      "read": true,
+      "reference": true,
+      "revoked": false
+    },
+    "title": "National Park Service · How Long is the Golden Gate Bridge? · Relevé documentaire du 21 décembre 2026",
+    "url": ""
+  }
+]

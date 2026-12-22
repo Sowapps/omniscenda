@@ -1,0 +1,32 @@
+[
+  {
+    "edition": "Relevé documentaire du 21 décembre 2026",
+    "id": "source-fe22952787a49e1aeb4ba75d",
+    "locator": "https://www.nationaltrust.org.uk/visit/lake-district/wasdale/climbing-scafell-pike — Introduction et accès depuis Wasdale",
+    "policy": {
+      "attribution": "National Trust — Climbing Scafell Pike · Relevé documentaire du 21 décembre 2026",
+      "export": false,
+      "quote": false,
+      "read": true,
+      "reference": true,
+      "revoked": false
+    },
+    "title": "National Trust — Climbing Scafell Pike · Relevé documentaire du 21 décembre 2026",
+    "url": ""
+  },
+  {
+    "edition": "Relevé documentaire du 21 décembre 2026",
+    "id": "source-e57b0fdd064aee67365f20f2",
+    "locator": "https://lakedistrict.gov.uk/authority/contact-us/media-centre/facts-and-figures/ — Lake District National Park area, sommets et paysage",
+    "policy": {
+      "attribution": "Lake District National Park — Facts and figures · Relevé documentaire du 21 décembre 2026",
+      "export": false,
+      "quote": false,
+      "read": true,
+      "reference": true,
+      "revoked": false
+    },
+    "title": "Lake District National Park — Facts and figures · Relevé documentaire du 21 décembre 2026",
+    "url": ""
+  }
+]

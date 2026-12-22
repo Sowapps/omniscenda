@@ -1,0 +1,51 @@
+{
+  "allowed": true,
+  "facts": [
+    {
+      "id": "measure",
+      "label": "Hauteur",
+      "reason": "",
+      "refs": [
+        "source-515e2a099ca0bce5c1f02654"
+      ],
+      "status": "documented",
+      "value": "92,99 m"
+    }
+  ],
+  "id": "article-cda367cd88bd13ff89a6d50e",
+  "kind": "subject",
+  "lang": "fr",
+  "leadRefs": [
+    "source-515e2a099ca0bce5c1f02654",
+    "source-860d8d41c401af9a6b6038ff"
+  ],
+  "policy": {
+    "attribution": "Statue de la Liberté",
+    "export": false,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "revision": 1,
+  "sections": [
+    {
+      "id": "sec-1",
+      "refs": [
+        "source-515e2a099ca0bce5c1f02654",
+        "source-860d8d41c401af9a6b6038ff"
+      ]
+    },
+    {
+      "id": "sec-2",
+      "refs": [
+        "source-515e2a099ca0bce5c1f02654",
+        "source-860d8d41c401af9a6b6038ff"
+      ]
+    }
+  ],
+  "slug": "article-cda367cd88bd13ff89a6d50e",
+  "type": "Monument",
+  "variants": {}
+}

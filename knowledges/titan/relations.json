@@ -1,0 +1,11 @@
+[
+  {
+    "kind": "related_to",
+    "label": "Saturne",
+    "refs": [
+      "source-a2f92346382c99480a54c065",
+      "source-d6fe3dbfebef8f8a3c67efd7"
+    ],
+    "target": "article-3d989b659ee06d6d46f38b81"
+  }
+]

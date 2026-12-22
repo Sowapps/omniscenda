@@ -1,0 +1,51 @@
+{
+  "allowed": true,
+  "facts": [
+    {
+      "id": "measure",
+      "label": "Date de ratification des dix premiers amendements à la Constitution des États-Unis",
+      "reason": "",
+      "refs": [
+        "source-81d5be054d8d3d45700a5e4b"
+      ],
+      "status": "documented",
+      "value": "1791-12-15"
+    }
+  ],
+  "id": "article-a4dc64f4e0783ae532c6d8d4",
+  "kind": "subject",
+  "lang": "fr",
+  "leadRefs": [
+    "source-81d5be054d8d3d45700a5e4b",
+    "source-1dd940dac0e7eac214054d90"
+  ],
+  "policy": {
+    "attribution": "Déclaration des droits des États-Unis, de la proposition à la ratification (1789–1791)",
+    "export": false,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "revision": 1,
+  "sections": [
+    {
+      "id": "sec-1",
+      "refs": [
+        "source-81d5be054d8d3d45700a5e4b",
+        "source-1dd940dac0e7eac214054d90"
+      ]
+    },
+    {
+      "id": "sec-2",
+      "refs": [
+        "source-81d5be054d8d3d45700a5e4b",
+        "source-1dd940dac0e7eac214054d90"
+      ]
+    }
+  ],
+  "slug": "article-a4dc64f4e0783ae532c6d8d4",
+  "type": "Document historique",
+  "variants": {}
+}

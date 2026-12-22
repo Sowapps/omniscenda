@@ -1,0 +1,51 @@
+{
+  "allowed": true,
+  "facts": [
+    {
+      "id": "measure",
+      "label": "Rayon moyen volumétrique",
+      "reason": "",
+      "refs": [
+        "source-f470835410793a8a74500ef3"
+      ],
+      "status": "documented",
+      "value": "2 439,7 km"
+    }
+  ],
+  "id": "article-8fc26da5f7ac02028fd4fc69",
+  "kind": "subject",
+  "lang": "fr",
+  "leadRefs": [
+    "source-f470835410793a8a74500ef3",
+    "source-9219c1922fc22cc80e49e987"
+  ],
+  "policy": {
+    "attribution": "Mercure",
+    "export": false,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "revision": 1,
+  "sections": [
+    {
+      "id": "sec-1",
+      "refs": [
+        "source-f470835410793a8a74500ef3",
+        "source-9219c1922fc22cc80e49e987"
+      ]
+    },
+    {
+      "id": "sec-2",
+      "refs": [
+        "source-f470835410793a8a74500ef3",
+        "source-9219c1922fc22cc80e49e987"
+      ]
+    }
+  ],
+  "slug": "article-8fc26da5f7ac02028fd4fc69",
+  "type": "Planète",
+  "variants": {}
+}

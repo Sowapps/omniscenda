@@ -1,6 +1,6 @@
 """Connect the authoring tree to a proposal's stable subject and current dependencies."""
 from v1_core import Problem, digest, field, identifier, require
-from v1_composition import validate_document, reviewed_composition, page_dependencies, revision, shape
+from v1_composition import validate_document, reviewed_composition, page_dependencies, revision, shape, walk
 
 
 def identity(ctx, row):
@@ -123,15 +123,20 @@ def project(ctx,row):
     if not reviewed:
         return None
     media = {}
+    omissions = [{"key": item["key"]} for item in reviewed["omissions"]]
     if reviewed["media"]:
         from v1_assets import projected_assets
-        assets = projected_assets(ctx,reviewed)
+        optional = {node["key"] for node in walk(reviewed["document"]["body"])
+                    if node["kind"] == "figure" and not node.get("required", True)}
+        assets = projected_assets(ctx, reviewed, optional_keys=optional)
         try:
             reusable = reviewed_composition(ctx,row,for_export=True,allow_optional_omissions=True,
                                             require_current_impact=False)["media"]
         except Problem:
             reusable = {}
         for key, pin in reviewed["media"].items():
-            media[key] = dict(assets[key], credit=pin["credit"], license=pin["license"], export=key in reusable)
-    return {"document":reviewed["document"], "media":media,
-            "omissions":[{"key":item["key"]} for item in reviewed["omissions"]]}
+            if key in assets:
+                media[key] = dict(assets[key], credit=pin["credit"], license=pin["license"], export=key in reusable)
+            else:
+                omissions.append({"key": key})
+    return {"document": reviewed["document"], "media": media, "omissions": omissions}

@@ -1,0 +1,51 @@
+{
+  "allowed": true,
+  "facts": [
+    {
+      "id": "measure",
+      "label": "Date de publication",
+      "reason": "",
+      "refs": [
+        "source-5f51c3bccb2aa1d3c8456011"
+      ],
+      "status": "documented",
+      "value": "juin 2022"
+    }
+  ],
+  "id": "article-7664a956d632114b9f38a2fd",
+  "kind": "subject",
+  "lang": "fr",
+  "leadRefs": [
+    "source-5f51c3bccb2aa1d3c8456011",
+    "source-6bde3c9ad653b0afa5f5661e"
+  ],
+  "policy": {
+    "attribution": "RFC 9113 — Trames et multiplexage de HTTP/2",
+    "export": false,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "revision": 1,
+  "sections": [
+    {
+      "id": "sec-1",
+      "refs": [
+        "source-5f51c3bccb2aa1d3c8456011",
+        "source-6bde3c9ad653b0afa5f5661e"
+      ]
+    },
+    {
+      "id": "sec-2",
+      "refs": [
+        "source-5f51c3bccb2aa1d3c8456011",
+        "source-6bde3c9ad653b0afa5f5661e"
+      ]
+    }
+  ],
+  "slug": "article-7664a956d632114b9f38a2fd",
+  "type": "Spécification Internet",
+  "variants": {}
+}

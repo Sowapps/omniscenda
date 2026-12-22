@@ -1,0 +1,32 @@
+[
+  {
+    "edition": "Relevé documentaire du 21 décembre 2026",
+    "id": "source-406fc90fc1b3119924a81488",
+    "locator": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/plutofact.html — Pluto/Earth Comparison → Bulk parameters, lignes Equatorial radius et Volumetric mean radius",
+    "policy": {
+      "attribution": "NASA NSSDC, Pluto Fact Sheet · Relevé documentaire du 21 décembre 2026",
+      "export": false,
+      "quote": false,
+      "read": true,
+      "reference": true,
+      "revoked": false
+    },
+    "title": "NASA NSSDC, Pluto Fact Sheet · Relevé documentaire du 21 décembre 2026",
+    "url": ""
+  },
+  {
+    "edition": "Relevé documentaire du 21 décembre 2026",
+    "id": "source-ac5215d0b0a14b79bb16fa14",
+    "locator": "https://science.nasa.gov/dwarf-planets/pluto/facts/ — Introduction / Formation / Orbit and Rotation, premier paragraphe / Moons, trois premiers paragraphes",
+    "policy": {
+      "attribution": "NASA Science, Pluto Facts · Relevé documentaire du 21 décembre 2026",
+      "export": false,
+      "quote": false,
+      "read": true,
+      "reference": true,
+      "revoked": false
+    },
+    "title": "NASA Science, Pluto Facts · Relevé documentaire du 21 décembre 2026",
+    "url": ""
+  }
+]

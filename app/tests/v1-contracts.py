@@ -42,6 +42,14 @@ foreach (['Application','Http','OperationSchema'] as $name) {
 """
 
 
+def describe(reader_mode, page_mode, hosted=False):
+    return json.loads(php(PHP_START + r"""
+        putenv($argv[2] === 'unset' ? 'OS_READER_MODE' : 'OS_READER_MODE=' . $argv[2]);
+        putenv('OS_PAGE_MODE=' . $argv[3]);
+        echo json_encode(Http::description($argv[4] === 'True'), JSON_THROW_ON_ERROR);
+    """, reader_mode, page_mode, hosted))
+
+
 class Contracts(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
@@ -49,11 +57,7 @@ class Contracts(unittest.TestCase):
         cls.rows = cls.manifest["operations"]
         cls.base = read(CONFIG / "operations.json")
         cls.extensions = read(CONFIG / "extensions.json")
-        cls.openapi = json.loads(php(PHP_START + r"""
-            $description = Http::description();
-            $description['paths'] = OperationSchema::enrich($description['paths'], Application::operations());
-            echo json_encode($description, JSON_THROW_ON_ERROR);
-        """))
+        cls.openapi = describe("public", "pages")
 
     def test_exact_registrations_and_bindings(self):
         self.assertEqual(len(self.base), 96)
@@ -105,6 +109,66 @@ class Contracts(unittest.TestCase):
         self.assertIn("without a query string", description["get"]["description"])
         self.assertEqual(description["get"]["description"], description["head"]["description"])
         self.assertIn("/api/researchpreview", paths)
+
+    def test_reader_openapi_modes(self):
+        prefix = "/api/reader"
+        legacy = {"", "/export", "/package"}
+        composed = {"/search", "/pages/{id}", "/pages/{id}/export", "/history/{id}",
+                    "/sources/{key}", "/notices/{id}"}
+        modes = [
+            ("unset", "", False, legacy | composed),
+            ("public", "pages", False, legacy | composed),
+            ("restricted", "pages", False, legacy | composed),
+            ("restricted", "pages", True, legacy | composed),
+            ("public", "legacy", False, legacy),
+            ("restricted", "legacy", False, legacy),
+            ("", "pages", False, set()),
+            ("disabled", "pages", False, set()),
+        ]
+        for reader, page, hosted, expected in modes:
+            with self.subTest(reader=reader, page=page, hosted=hosted):
+                paths = describe(reader, page, hosted)["paths"]
+                self.assertEqual({path for path in paths if path.startswith(prefix)},
+                                 {prefix + suffix for suffix in expected})
+                for suffix in expected:
+                    methods = paths[prefix + suffix]
+                    self.assertEqual(methods.keys(), {"get", "head"})
+                    security = [{"personalSession": []}] if reader == "restricted" else []
+                    for verb, action in methods.items():
+                        self.assertEqual(action["security"], security)
+                        forbidden = action["responses"]["403"]
+                        if reader == "restricted":
+                            self.assertIn("reader access", forbidden["description"])
+                        self.assertEqual("content" in forbidden, verb == "get")
+                    self.assertTrue(all("content" not in response
+                                        for response in methods["head"]["responses"].values()))
+                if expected:
+                    package = paths[prefix + "/package"]["get"]["responses"]
+                    media = {"application/json"}
+                    if page != "legacy":
+                        media.update({"application/vnd.os.pages+json", "application/vnd.uk.pages+json"})
+                    self.assertEqual(package["200"]["content"].keys(), media)
+                    self.assertIn("406", package)
+
+    def test_session_openapi(self):
+        paths = self.openapi["paths"]
+        login = paths["/v1/session"]["post"]
+        logout = paths["/v1/session/logout"]["post"]
+        self.assertEqual(login["security"], [{"bearer": []}])
+        self.assertEqual(logout["security"], [{"personalSession": []}, {"bearer": []}])
+        for operation, origin_required in ((login, True), (logout, False)):
+            origin, = operation["parameters"]
+            self.assertEqual((origin["name"], origin["in"], origin["required"]),
+                             ("Origin", "header", origin_required))
+            self.assertIn("match", origin["description"])
+            body = operation["requestBody"]
+            self.assertFalse(body["required"])
+            self.assertEqual(body["content"]["application/json"]["schema"]["type"], "object")
+            for requirement in ("empty body", "JSON media type", "query parameters", "unique member names"):
+                self.assertIn(requirement, body["description"])
+            self.assertIn("Set-Cookie", operation["responses"]["200"]["headers"])
+            self.assertLessEqual({"400", "401", "403", "413", "503"}, operation["responses"].keys())
+        self.assertIn("session cookie is sent", logout["parameters"][0]["description"])
 
     def test_registration_drift_sensitive_name_and_future_extension(self):
         result = php(PHP_START + r"""

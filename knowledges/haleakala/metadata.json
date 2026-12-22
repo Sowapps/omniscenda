@@ -1,0 +1,51 @@
+{
+  "allowed": true,
+  "facts": [
+    {
+      "id": "measure",
+      "label": "Altitude",
+      "reason": "",
+      "refs": [
+        "source-b94c11a618901b36f94ffdb6"
+      ],
+      "status": "documented",
+      "value": "3 055 m"
+    }
+  ],
+  "id": "article-10754f7e53ff190f792e61bb",
+  "kind": "subject",
+  "lang": "fr",
+  "leadRefs": [
+    "source-b94c11a618901b36f94ffdb6",
+    "source-2163096945452b6073ae3068"
+  ],
+  "policy": {
+    "attribution": "Haleakalā",
+    "export": false,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "revision": 1,
+  "sections": [
+    {
+      "id": "sec-1",
+      "refs": [
+        "source-b94c11a618901b36f94ffdb6",
+        "source-2163096945452b6073ae3068"
+      ]
+    },
+    {
+      "id": "sec-2",
+      "refs": [
+        "source-b94c11a618901b36f94ffdb6",
+        "source-2163096945452b6073ae3068"
+      ]
+    }
+  ],
+  "slug": "article-10754f7e53ff190f792e61bb",
+  "type": "Montagne",
+  "variants": {}
+}

@@ -1,0 +1,48 @@
+{
+  "allowed": true,
+  "facts": [
+    {
+      "id": "measure",
+      "label": "Numéros d’entrée",
+      "reason": "",
+      "refs": [
+        "source-803196f759fe907c1d5968d7"
+      ],
+      "status": "documented",
+      "value": "NIII 2447, MNB 2118, MNC 1433"
+    }
+  ],
+  "id": "article-43b2869ab2148ad7282cab45",
+  "kind": "subject",
+  "lang": "fr",
+  "leadRefs": [
+    "source-803196f759fe907c1d5968d7"
+  ],
+  "policy": {
+    "attribution": "Victoire de Samothrace",
+    "export": false,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "revision": 1,
+  "sections": [
+    {
+      "id": "sec-1",
+      "refs": [
+        "source-803196f759fe907c1d5968d7"
+      ]
+    },
+    {
+      "id": "sec-2",
+      "refs": [
+        "source-803196f759fe907c1d5968d7"
+      ]
+    }
+  ],
+  "slug": "article-43b2869ab2148ad7282cab45",
+  "type": "Culture et arts",
+  "variants": {}
+}

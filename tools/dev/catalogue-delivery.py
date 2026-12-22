@@ -10,7 +10,7 @@ from pathlib import Path
 import re
 import stat
 import tempfile
-from zipfile import ZipFile
+from zipfile import ZipFile, ZipInfo
 
 
 ARTICLE_ID = re.compile(r"article-[0-9a-f]{24}")
@@ -266,6 +266,12 @@ def plan(snapshot, scope, files, identities):
         changes.append({"id": identity, "operation": operation, "file": name,
                         "before": actual, "after": sha(after) if after is not None else None})
     require(result, "The repository loader requires a nonempty inventory.")
+    current = [decode(data)["article"] for data in result.values()]
+    present = {row["id"] for row in current} | {"omniscenda"}
+    for row in current:
+        for relation in row["relations"]:
+            require(isinstance(relation["target"], str) and relation["target"] in present,
+                    "Missing current relation target in " + row["id"] + ". Include its reviewed revision.")
     return result, changes
 
 
@@ -278,8 +284,8 @@ def write_candidate(output, root, baseline, files):
         # ZipInfo's default timestamp makes identical inputs produce identical bytes.
         with ZipFile(pending, "w") as archive:
             for name, data in sorted(files.items()):
-                archive.writestr(f"knowledges/{name}", data)
-            archive.writestr(MANIFEST, inventory(files))
+                archive.writestr(ZipInfo(f"knowledges/{name}"), data)
+            archive.writestr(ZipInfo(MANIFEST), inventory(files))
         pending.flush()
         os.fsync(pending.fileno())
         require(load_inventory(root)[0] == baseline, "Repository inventory changed during delivery.")

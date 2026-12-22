@@ -8,6 +8,7 @@ from unittest.mock import patch
 from zipfile import ZipFile
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "bin"))
+from v1_accounts import authorize
 from v1_core import Context, Problem, connect
 from v1_catalogue import catalogue
 from v1_decisions import handle, open_review
@@ -20,9 +21,11 @@ from v1_reader import bridge, search
 ACTIONS = [f"D{i:02}" for i in range(1, 20)]
 FOUNDER = {"id": "founder", "controller": "founder", "kind": "human", "founder": True}
 AUTHOR = {"id": "author", "controller": "author", "kind": "human"}
-REVIEWER = {"id": "reviewer", "controller": "reviewer", "kind": "agent", "actions": ACTIONS}
+REVIEWER = {"id": "reviewer", "controller": "reviewer", "kind": "agent",
+            "editorialRole": "reviewer", "actions": ["D02", "D04"]}
 VALIDATOR = {"id": "validator", "controller": "validator", "kind": "human", "actions": ACTIONS}
-AGENT = dict(VALIDATOR, id="agent", controller="agent", kind="agent")
+AGENT = dict(VALIDATOR, id="agent", controller="agent", kind="agent", editorialRole="validator",
+             actions=["D06", "D07", "D11", "D12", "D13", "D15"])
 ID = "old-station"
 
 
@@ -38,12 +41,14 @@ class LegacyTest(unittest.TestCase):
         self.db = connect(self.home)
         self.addCleanup(self.db.close)
 
-        def authorize_reviewer(ctx):
-            ctx.save("actor", REVIEWER["id"], dict(REVIEWER, expires=None, suspensions={}), global_scope=True)
-            ctx.save("grant", "grant-reviewer", dict(principal=REVIEWER["id"], actions=["D04"],
-                     issuedAt=ctx.now, expires=ctx.now + 3600, ceiling=0))
+        def seed_authority(ctx):
+            for actor in (REVIEWER, AGENT):
+                key = actor["id"]
+                ctx.save("actor", key, dict(actor, expires=None, suspensions={}), global_scope=True)
+                ctx.save("grant", "grant-" + key, dict(principal=key, actions=actor["actions"],
+                         issuedAt=ctx.now, expires=ctx.now + 3600, ceiling=0))
 
-        self.transaction(authorize_reviewer, self.context("O03"))
+        self.transaction(seed_authority, self.context("O03"))
         policy = {"read": True, "reference": True, "export": False, "quote": False,
                   "attribution": "Synthetic archive", "revoked": False}
         article = {"id": ID, "slug": "old-station-slug", "title": "Old station", "lead": "Original lead",
@@ -78,6 +83,8 @@ class LegacyTest(unittest.TestCase):
 
     def call(self, operation, data, actor=FOUNDER):
         def run(ctx):
+            if actor.get("editorialRole"):
+                ctx = Context(ctx.db, ctx.home, authorize(ctx), ctx.op, ctx.domain, ctx.now)
             result = handle(ctx, data)
             return process(ctx, result) if operation in ("D13", "D15") else result
         return self.transaction(run, self.context(operation, actor))
@@ -96,33 +103,37 @@ class LegacyTest(unittest.TestCase):
             return open_review(ctx, "proposal", row)
         return self.transaction(seed, self.context("P08", AUTHOR))
 
-    def assess(self, review, outcome):
-        claimed = self.call("D02", {"id": review["id"], "revision": review["revision"], "duration": 60}, REVIEWER)
+    def assess(self, review, outcome, actor=REVIEWER):
+        claimed = self.call("D02", {"id": review["id"], "revision": review["revision"], "duration": 60}, actor)
         evidence = review["subjectId"] + "-cite"
         return self.call("D04", {"id": claimed["id"], "revision": claimed["revision"],
             "assignmentId": claimed["assignment"]["id"], "recommendation": outcome, "reason": "Read the register.",
             "evidenceInspected": [evidence], "findings": [{"claimId": "date", "verdict": "supported",
-                "reason": "Matches the reviewed passage.", "evidence": [evidence]}]}, REVIEWER)
+                "reason": "Matches the reviewed passage.", "evidence": [evidence]}]}, actor)
 
     def preview(self, review, outcome="approve", actor=FOUNDER):
         return self.call("D06", {"kind": "proposal", "subjectId": review["subjectId"],
             "revision": review["subjectRevision"], "reviewId": review["id"], "reviewRevision": review["revision"],
             "outcome": outcome}, actor)
 
-    def record(self, review, outcome="approve", predecessor=None):
-        preview = self.preview(review, outcome)
+    def record(self, review, outcome="approve", predecessor=None, actor=FOUNDER):
+        preview = self.preview(review, outcome, actor)
         self.assertEqual(preview["status"], "ready", preview)
         data = {"previewId": preview["id"], "reason": "Reviewed changes."}
         if predecessor:
             data["id"] = predecessor["id"]
-        return self.call("D12" if predecessor else "D07", data)
+        return self.call("D12" if predecessor else "D07", data, actor)
 
-    def apply(self, decision):
+    def apply(self, decision, actor=FOUNDER):
         return self.call("D13", {"id": decision["id"], "decisionId": decision["id"],
-                                  "revision": decision["subjectRevision"]})
+                                  "revision": decision["subjectRevision"]}, actor)
 
     def hits(self, lang="fr"):
         return search(self.context(), {"id": ID}, lang)["hits"]
+
+    def set_legacy_path(self, lang, path):
+        self.legacy.setdefault("pageRegistry", {})[lang] = {"byId": {ID: path}}
+        self.write_legacy()
 
     def test_correct_withdraw_and_restore_at_stable_urls(self):
         originals = {lang: self.hits(lang)[0] for lang in ("fr", "en")}
@@ -153,7 +164,8 @@ class LegacyTest(unittest.TestCase):
         self.assertEqual(failure.exception.status, 404)
         reopen = self.call("D11", {"id": withdrawal["id"], "revision": 2, "configurationRevision": 0,
             "requestId": "reconsider-withdrawal", "reason": "New independent review.", "scope": "replacement"})
-        review = self.assess(reopen["review"], "decline")
+        reassessor = dict(VALIDATOR, id="reassessor", controller="reassessor")
+        review = self.assess(reopen["review"], "decline", reassessor)
         self.assertEqual(self.preview(review, "decline", actor=AGENT)["status"], "blocked")
         self.assertEqual(self.apply(self.record(review, "decline", withdrawal))["effects"][1]["status"], "completed")
         self.assertEqual(self.hits()[0]["revision"], 10)
@@ -175,10 +187,11 @@ class LegacyTest(unittest.TestCase):
         self.assertEqual(self.hits()[0]["revision"], 7)
         data = {"id": decision["id"], "receiptId": receipt["id"], "revision": receipt["revision"],
                 "reason": "Check the reviewed effect again."}
-        blocked = self.call("D15", data, AGENT)
-        self.assertEqual((blocked["status"], blocked["error"]), ("failed", "Current decision validator required."))
+        with self.assertRaises(Problem) as failure:
+            self.call("D15", data, AGENT)
+        self.assertEqual((failure.exception.status, str(failure.exception)), (403, "Protected human decision."))
         self.assertIsNone(self.context().get(KIND, ID, optional=True))
-        restored = self.call("D15", dict(data, revision=blocked["revision"]))
+        restored = self.call("D15", data)
         self.assertEqual(restored["status"], "completed")
         self.assertEqual(self.hits()[0]["revision"], 8)
 
@@ -186,7 +199,7 @@ class LegacyTest(unittest.TestCase):
         review = self.assess(self.proposal("protect", 7), "approve")
         for actor in (AGENT, VALIDATOR):
             self.assertEqual(self.preview(review, actor=actor)["reason"],
-                             "Existing legacy publications require founder review.")
+                             "Protected subject requires human review.")
         decision = self.record(review)
         self.legacy["history"].append({"op": "reconsider", "url": "https://example.test/register", "published": False})
         self.write_legacy()
@@ -209,6 +222,106 @@ class LegacyTest(unittest.TestCase):
         row = ctx.get("evidence", "protect-cite")
         self.transaction(lambda c: c.save("evidence", row["id"], dict(row, rights={}), row["revision"]), ctx)
         self.assertEqual(snapshot(self.home)["legacyOverlays"][ID]["current"]["mode"], "hidden")
+        self.assertEqual(self.hits(), [])
+
+    def test_agent_corrects_and_withdraws_without_a_human_decision(self):
+        self.legacy["protected"].clear()
+        self.write_legacy()
+        original = self.hits()[0]
+        original_bytes = self.data.read_bytes()
+        review = self.assess(self.proposal("agent-correction", 7), "approve")
+        for controller in ("reviewer", "author"):
+            self.assertEqual(self.preview(review, actor=dict(VALIDATOR, controller=controller))["reason"],
+                             "Separate author, reviewer and validator controllers are required.")
+        decision = self.record(review, actor=AGENT)
+        receipt = self.apply(decision, AGENT)
+        self.assertEqual(receipt["effects"][1]["status"], "completed", receipt)
+        current = self.hits()[0]
+        self.assertEqual((current["revision"], current["url"]), (8, original["url"]))
+        self.assertEqual(bridge(self.context(), "en", "history", id=ID)["revisions"], [6, 7, 8])
+        review = self.assess(self.proposal("agent-withdrawal", 8, "withdrawal"), "approve")
+        withdrawal = self.record(review, actor=AGENT)
+        receipt = self.apply(withdrawal, AGENT)
+        self.assertEqual(receipt["effects"][1]["status"], "completed", receipt)
+        self.assertEqual(self.apply(withdrawal, AGENT), receipt)
+        self.assertEqual(self.hits(), [])
+        self.assertEqual(self.data.read_bytes(), original_bytes)
+
+    def test_founder_overlay_controls_later_proposals(self):
+        self.legacy["protected"].clear()
+        self.write_legacy()
+        correction = self.record(self.assess(self.proposal("human-correction", 7), "approve"))
+        self.assertEqual(self.apply(correction)["effects"][1]["status"], "completed")
+        for kind in ("correction", "withdrawal"):
+            review = self.assess(self.proposal("later-" + kind, 8, kind), "approve")
+            self.assertEqual(self.preview(review, actor=AGENT)["reason"], "Protected human decision.")
+            self.assertEqual(self.preview(review, actor=VALIDATOR)["reason"], "Founder decision is protected.")
+
+    def test_recorded_human_intervention_blocks_pending_agent_withdrawal(self):
+        self.legacy["protected"].clear()
+        self.write_legacy()
+        correction = self.record(self.assess(self.proposal("agent-correction", 7), "approve"), actor=AGENT)
+        self.assertEqual(self.apply(correction, AGENT)["effects"][1]["status"], "completed")
+        review = self.assess(self.proposal("agent-withdrawal", 8, "withdrawal"), "approve")
+        withdrawal = self.record(review, actor=AGENT)
+        reopen = self.call("D11", {"id": correction["id"], "revision": 2, "configurationRevision": 0,
+            "requestId": "reconsider-correction", "reason": "Reassess the correction.", "scope": "replacement"})
+        reassessor = dict(VALIDATOR, id="reassessor", controller="reassessor")
+        self.record(self.assess(reopen["review"], "approve", reassessor), predecessor=correction)
+        with self.assertRaises(Problem) as failure:
+            self.apply(withdrawal, AGENT)
+        self.assertEqual((failure.exception.status, str(failure.exception)), (403, "Protected human decision."))
+        self.assertEqual(self.hits()[0]["revision"], 8)
+
+    def test_php_protection_changes_before_recording_and_application(self):
+        self.legacy["protected"].clear()
+        self.write_legacy()
+        review = self.assess(self.proposal("late-protection", 7), "approve")
+        preview = self.preview(review, actor=AGENT)
+        self.assertEqual(preview["status"], "ready", preview)
+        self.legacy["researchProtected"] = {ID: True}
+        self.write_legacy()
+        with self.assertRaises(Problem) as failure:
+            self.call("D07", {"previewId": preview["id"], "reason": "Reviewed changes."}, AGENT)
+        self.assertEqual(failure.exception.status, 403)
+        self.legacy["researchProtected"].clear()
+        self.write_legacy()
+        decision = self.record(review, actor=AGENT)
+        self.legacy["history"].append({"op": "correct", "role": "founder", "id": ID})
+        self.write_legacy()
+        with self.assertRaises(Problem) as failure:
+            self.apply(decision, AGENT)
+        self.assertEqual((failure.exception.status, str(failure.exception)),
+                         (403, "A human decision controls this subject."))
+        self.assertIsNone(self.context().get(KIND, ID, optional=True))
+        self.assertEqual(self.hits()[0]["revision"], 7)
+
+    def test_protection_is_rechecked_for_effect_replay_and_reader(self):
+        self.legacy["protected"].clear()
+        self.write_legacy()
+        decision = self.record(self.assess(self.proposal("agent-retry", 7), "approve"), actor=AGENT)
+        process_effects = process
+
+        def intervene(ctx, output):
+            self.legacy["protected"][ID] = True
+            self.write_legacy()
+            return process_effects(ctx, output)
+
+        with patch(__name__ + ".process", side_effect=intervene):
+            receipt = self.apply(decision, AGENT)["effects"][1]
+        self.assertEqual((receipt["status"], receipt["error"]),
+                         ("failed", "Protected subject requires human review."))
+        retry = {"id": decision["id"], "receiptId": receipt["id"], "revision": receipt["revision"],
+                 "reason": "Check the reviewed effect again."}
+        failed = self.call("D15", retry, AGENT)
+        self.assertEqual((failed["status"], failed["error"]), (receipt["status"], receipt["error"]))
+        self.assertIsNone(self.context().get(KIND, ID, optional=True))
+        self.legacy["protected"].clear()
+        self.write_legacy()
+        self.assertEqual(self.call("D15", dict(retry, revision=failed["revision"]), AGENT)["status"], "completed")
+        self.assertEqual(self.hits()[0]["revision"], 8)
+        self.legacy["protected"][ID] = True
+        self.write_legacy()
         self.assertEqual(self.hits(), [])
 
     def test_changed_legacy_base_and_bridge_integrity_fail_closed(self):
@@ -239,6 +352,71 @@ class LegacyTest(unittest.TestCase):
         with self.assertRaises(Problem) as failure:
             read_origin(self.context(), ID)
         self.assertEqual(failure.exception.status, 503)
+
+    def test_route_change_blocks_preview_record_and_apply(self):
+        first = self.record(self.assess(self.proposal("first", 7), "approve"))
+        self.assertEqual(self.apply(first)["effects"][1]["status"], "completed")
+        ctx = self.context()
+        origin = read_origin(ctx, ID)
+        head = ctx.get(KIND, ID)
+        review = self.assess(self.proposal("later", 8), "approve")
+        preview = self.preview(review)
+        self.assertEqual(preview["status"], "ready")
+        record = {"previewId": preview["id"], "reason": "Reviewed changes."}
+        conflict = "Legacy article canonical paths changed."
+
+        self.set_legacy_path("fr", "gare-renommee")
+        self.assertEqual(read_origin(ctx, ID), dict(origin, paths=dict(origin["paths"], fr="gare-renommee")))
+        blocked = self.preview(review)
+        self.assertEqual((blocked["status"], blocked.get("reason")), ("blocked", conflict))
+        with self.assertRaises(Problem) as failure:
+            self.call("D07", record)
+        self.assertEqual((failure.exception.status, str(failure.exception)), (409, conflict))
+
+        self.set_legacy_path("fr", origin["paths"]["fr"])
+        decision = self.call("D07", record)
+        self.set_legacy_path("en", "renamed-station")
+        self.assertEqual(read_origin(ctx, ID), dict(origin, paths=dict(origin["paths"], en="renamed-station")))
+        with self.assertRaises(Problem) as failure:
+            self.apply(decision)
+        self.assertEqual((failure.exception.status, str(failure.exception)), (409, conflict))
+        self.assertEqual(ctx.get("decision", decision["id"])["status"], "recorded")
+        self.assertEqual(ctx.get(KIND, ID), head)
+        self.assertIsNone(ctx.get("articleBinding", "later", optional=True))
+
+        self.set_legacy_path("en", origin["paths"]["en"])
+        self.assertEqual(self.apply(decision)["effects"][1]["status"], "completed")
+        self.assertEqual(self.hits("en")[0]["revision"], 9)
+
+    def test_route_change_blocks_effect_and_reconciliation(self):
+        first = self.record(self.assess(self.proposal("first", 7), "approve"))
+        self.assertEqual(self.apply(first)["effects"][1]["status"], "completed")
+        ctx = self.context()
+        head = ctx.get(KIND, ID)
+        decision = self.record(self.assess(self.proposal("later", 8), "approve"))
+        old_path = head["origin"]["paths"]["en"]
+        conflict = "Legacy article canonical paths changed."
+        process_effects = process
+
+        def intervene(ctx, output):
+            self.set_legacy_path("en", "renamed-station")
+            return process_effects(ctx, output)
+
+        with patch(__name__ + ".process", side_effect=intervene):
+            receipt = self.apply(decision)["effects"][1]
+        self.assertEqual((receipt["status"], receipt["error"]), ("failed", conflict))
+        retry = {"id": decision["id"], "receiptId": receipt["id"], "revision": receipt["revision"],
+                 "reason": "Recheck the reviewed paths."}
+        failed = self.call("D15", retry)
+        self.assertEqual((failed["status"], failed["error"]), ("failed", conflict))
+        self.assertEqual(ctx.get(KIND, ID), head)
+        self.assertIsNone(ctx.get("articleBinding", "later", optional=True))
+        self.assertEqual(self.hits("en"), [])
+
+        self.set_legacy_path("en", old_path)
+        restored = self.call("D15", dict(retry, revision=failed["revision"]))
+        self.assertEqual(restored["status"], "completed")
+        self.assertEqual(self.hits("en")[0]["revision"], 9)
 
 
 if __name__ == "__main__":

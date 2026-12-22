@@ -2,7 +2,7 @@
 
 ## Delegated editorial accounts
 
-The 21 December editorial revision extends O03 with an optional `editorialRole` for named agents. Choose exactly one of author, verifier, reviewer or validator and omit the controller. Each has a distinct identity and controls its own actions. Use O07 for explicit operations, expiry, ceiling and domain. Roles carry no implicit grants. A programme service may use the author as controller for execution. Suspension or expiry of that author stops the service. Human and legacy accounts retain their controller model. The [account guide](../../../app/manual/accounts.md) gives the operation matrix, registration fields and errors.
+The 21 December editorial revision extends O03 with an optional `editorialRole` for named agents. Choose exactly one of author, verifier, reviewer or validator and omit the controller. Each has a distinct identity and controls its own actions. Use O07 for explicit operations, expiry, ceiling and domain. Roles carry no implicit grants. A programme service may use the author as controller for execution. Suspension or expiry of that author stops the service. Human and legacy accounts retain their controller model. The [account guide](../../../app/manual/accounts.md) gives the operation matrix, registration fields and errors. The [historical editorial path](../../../app/manual/legacy.md) now supports separately authorized agent validation of eligible corrections and withdrawals.
 
 The Office registration form offers the same optional role. Use the actor console or HTTP interface for agent actions. Browser sessions remain personal. Tests cover forbidden delegation, expiry, suspension, identity separation, restored authority and credential recovery.
 
@@ -28,3 +28,138 @@ A private gateway can require its own login on every route. Hosted application t
 For a mutation requiring idempotency, persist the request ID before sending it. Replay the same intent and identifier after a lost response. Re-read state on a version conflict. Reconcile any uncertain external effect before running it again.
 
 HTTP errors include 400 for malformed input, 401 for a missing credential, 403 for denied access or origin, 404 for unavailable objects, 409 for conflicting state, 413 for excess input and 503 for service failure. CLI exits 0 on success, 1 on refusal and 2 on invalid arguments. Check the per-operation schema for body limits and special formats.
+
+## Compatibility boundaries
+
+Use the [application contract](application.md) to distinguish the optics service, the installed reader and the authenticated office. For private operations the actual domain and current grant govern each call. Check O01 for the active identity and O06 for grants within authority. Worker access, an editorial assignment and a public reading policy have distinct scopes. Project or instance membership alone confers no authority over another domain. Recheck restricted and public behaviour on the intended installation. The local installer and the hosted web entry have separate configuration. See [hosting](../../../app/hosting.md) and [accounts](../../../app/manual/accounts.md).
+
+## Restricted composed reader
+
+With restricted reading enabled, the visitor adapter requires a live personal session with every general public R operation. O21 describes the API and is outside this grant set. Incomplete and suspended accounts are refused. Anonymous wiki visitors are directed to sign in. Individual operations still check their own access.
+
+## Historical source · e914c31
+
+Preserved for comparison. Follow the active contracts above.
+
+``````text
+<!-- baseline:start -->
+# Access and authentication
+
+**Current** · Implemented locally
+
+Addresses identify loopback services after startup. They imply neither a running process nor authorization to publish. **None** means no application account, password, passphrase, key or cookie. Local shell use always requires an OS session and appropriate filesystem permissions.
+
+## Research and evidence
+
+Local `python3 -B bin/research.py` subcommands preview, sample and simulate require OS access to the private instance and its current founder key. They have no HTTP route. Keep their output private.
+
+The local equivalent for the three evidence JSON routes is `php bin/private.php reader PATH` with OS read access to the instance. Use the same API path including query string. No role key or running web server is required. Restricted reader mode still blocks access.
+
+- Anonymous loopback GET and HEAD use `/{fr|en}/history/{id}`, `/{fr|en}/sources/{key}`, `/api/reader/history/{id}`, `/api/reader/sources/{key}` and `/api/reader/notices/{id}`. No credentials. Reader restrictions cover these routes. The two local package utilities require only OS access to selected files.
+- The private Enquêtes tab at `/` requires a founder bearer key. Its script and stylesheet at `/research.js` and `/research.css` require no credentials and contain no records. Founder-only POST and console calls use the individual research operations listed under acquisition. The list operation includes research only for this role.
+- The separate worker has no web login. Local PHP CLI calls use the worker key for setup, claim, failure and discovery results. The author, reviewer and validator keys sign their own report submissions. Local Python orchestration needs access to those four files. Online assessment additionally requires an explicitly selected signed-in ChatGPT credential, current capacity and approved publisher policies. The local drain signal requires only OS access to the private research directory.
+
+## Optics demonstration
+
+Use the platform startup commands from the platform root. Authentication for both `php -S` invocations is **none**. Default port 8080 enables two read operations. The development profile on port 18089 enables five more. The synthetic host fixes the audience and proposal identity. A withheld record can still return 403.
+
+| Entry | Authentication | Scope |
+| --- | --- | --- |
+| GET or HEAD [development reader](http://127.0.0.1:18089/reader/), `/reader`, `/reader/index.html`, `/reader/reader.js`, `/reader/reader.css` | None | Optics data and static assets |
+| Seven HTTP operations, R01–R05 and P01–P02 in the current specification | None | Synthetic host policy, including the demo-only proposal identity. A receipt ID selects a result. It is not a credential. |
+| GET `/explore/` and `/proposals/` | None | Temporary router only. Both are absent on main. |
+
+## Private workspace
+
+The office and the wiki use the [application access classes](application.md). Public reading requires no account. In restricted mode the composed wiki requires a session with all reader operations. Anonymous localized wiki links redirect to the sign-in flow at `/reader/versions`. Other unauthenticated visitor endpoints return 403. Scoped software clients can use an individual authorized R operation instead. GET /media/composition/{locale}/{digest} follows the wiki gate and serves only permitted bytes.
+
+Use the [private startup guide](../../../app/private.md) or the restored demo. Use 127.0.0.1 by default or ::1 when explicitly configured. Client address and Host must match the configured loopback and port. Origin must match if present. See [visitor routes](publication.md) for all composed page methods, parameters and errors.
+
+| Entry | Authentication | Scope |
+| --- | --- | --- |
+| GET or HEAD [workspace](http://127.0.0.1:18090/), `/workspace.js`, `/workspace.css`, `/reader.js`, `/reader.css`, `/admin.js`, `/admin.css`, `/admission.js` | None | Login page and static files only |
+| GET or HEAD `/openapi.json` | None on the configured loopback origin | Enabled JSON methods and security requirements, no grants or instance data |
+| Reader, Acquisitions, Publication, History at `/` | Role key supplied to the form, held in memory | Same grants as the API. No username, password, passphrase or session cookie. Sign out to clear the session. |
+| GET or HEAD `/reader/`, `/reader`, `/reader/index.html`, `/reader/visitor.css`, `/reader/{entry,article,messages,find,timeline,discography}.js`, `/reader/wiki.css`, `/reader/wiki.js` | None | Compatibility redirects and static assets. In restricted mode use the full reader session described above. |
+| GET or HEAD `/{locale}/wiki/` and child paths, `/{locale}/help/reading`, `/api/reader/search`, `/api/reader/pages/{pageId}` with optional `/export`, `/media/{assetId}/{revision}/{rendition}` | None | Visible pages, software reuse and media. In restricted mode use the full reader session described above. |
+| GET or HEAD `/api/reader`, `/api/reader/export`, `/api/reader/package` | None | Local public projection, one export by ID or full exportable selection. In restricted mode use the full reader session described above. |
+
+For the restored copy on Hyperion, run `python3 -B local/operations/p03/open.py` from the repository root. Read the indicated file `local/operations/p03/reader-demo/keys/founder.key` privately. A different instance uses its own keys under `UK_PRIVATE_HOME/keys/`. Only the local operator can issue and revoke grants. Keep the key value out of documentation, arguments, URLs, logs and screenshots. A revoked key must be replaced through the operator.
+
+Each row below covers both **POST** with a JSON object and **PHP CLI** with JSON on stdin. **Bearer** means `Authorization: Bearer <role-key>` on every request. **File** means `php bin/private.php call OP KEY_FILE` with that role's private key file. No other login factor is used. Missing or invalid HTTP credentials with a valid JSON request return 401. Business rules can reject an authenticated action. [Role checks](../../../app/src/PrivateV1/Workflow.php)
+
+| HTTP path | CLI operation | HTTP auth | CLI auth | Allowed roles before business checks |
+| --- | --- | --- | --- | --- |
+| `/api/list` | `list` | Bearer | File | All four, including private queue and history |
+| `/api/export` | `export` | Bearer | File | All four, applied record only |
+| `/api/project` | `project` | Bearer | File | Founder |
+| `/api/protect` | `protect` | Bearer | File | Founder, irreversible private evidence restriction |
+| `/api/preview` | `preview` | Bearer | File | All four, authors limited to their own proposal. Confirmable preview only for founder or eligible validator |
+| `/api/publish` | `publish` | Bearer | File | Founder or delegated validator on an eligible first release |
+| `/api/pause` | `pause` | Bearer | File | Founder |
+| `/api/resume` | `resume` | Bearer | File | Founder, including reopening |
+| `/api/finish` | `finish` | Bearer | File | Founder |
+| `/api/submit` | `submit` | Bearer | File | Author |
+| `/api/assess` | `assess` | Bearer | File | Reviewer or founder |
+| `/api/allow` | `allow` | Bearer | File | Validator or founder |
+| `/api/exclude` | `exclude` | Bearer | File | Validator or founder |
+| `/api/approve` | `approve` | Bearer | File | Validator or founder |
+| `/api/changes` | `changes` | Bearer | File | Validator or founder |
+| `/api/reject` | `reject` | Bearer | File | Validator or founder |
+| `/api/withdraw` | `withdraw` | Bearer | File | Validator or founder |
+| `/api/reconsider` | `reconsider` | Bearer | File | Founder only, withdraw or restore an article, hold or release a source URL or a media asset across all placements |
+
+## Shell entry points
+
+Start in `app/` for the first table. A command that creates credentials can itself require only OS access. Never infer that remote clients have this authority.
+
+| Command | Authentication and prerequisites |
+| --- | --- |
+| `php bin/private.php help`, `init` | None. Init needs a fresh writable private location and creates a founder key. |
+| `php bin/private.php issue ROLE`, `revoke ROLE` | None at application level. Trusted instance owner controls private key files. |
+| `php bin/private.php serve`, `python3 -B bin/runtime.py HOME` | None for the operator. Existing private instance. The visitor routes above are anonymous. Set `UK_READER_MODE=restricted` to disable them. Direct serve accepts `UK_PRIVATE_PORT` on loopback. |
+| `php bin/reader-import.php ARTICLES ASSESSMENT DECISIONS SOURCES OPERATOR_PLAN` | Local operator with filesystem access only. Requires an explicit UK_PRIVATE_HOME and authenticated review files from separate roles. No HTTP endpoint. |
+| Same command with `--correct KEY_FILE` | Local operator plus the current founder key file. One independently reviewed correction to an existing article. No HTTP endpoint. |
+| Same command with `--append` | Local operator and review files as for the original load. One extension of an unchanged initial sample. No HTTP endpoint. |
+| `python3 -B local/operations/p05/reader.py` from the repository root | Local OS access on Hyperion. No application credentials. Starts or reuses the 33-subject demonstration on port 18092. The former p04 helper targets a different home. |
+| `python3 -B local/operations/p09/preview.py` from the repository root | Local trial owner, no application credentials for startup or wiki. Port 18093, private pilot on loopback. Administration needs the matching role key. Use --check to exit after probing. |
+| `python3 -B bin/install.py` | Local operator only. No application password, shell credential or extra key for startup. |
+| `python3 -B bin/rehearse.py` | No application credentials required from the operator. Isolated disposable instances and keys under the platform's local directory. |
+| `python3 -B bin/measure.py` | Anonymous HTTP reads on a disposable local instance. |
+| `python3 -B bin/package.py create`, `verify`, `restore` | Anonymous HTTP for creation. Local package access for verification or offline reading. No key. |
+| `php bin/page-validate.php --input FILE [--fixture FILE]` | Local document and optional fixture read access only. No server, login or publication grant. |
+| `python3 -B bin/page-package.py FILE [--render] [--extract-media NEW_DIR]` | Local package access and optional new directory. No application credentials. |
+| `python3 -B bin/page-migrate.py --before-port OLD --port NEW` | Anonymous requests on two disposable loopback instances. No keys. |
+| `php bin/private.php backup FILE`, `restore FILE` | None. Private data and archive permissions. No archive password or passphrase. Store the archive privately. |
+| `python3 -B bin/recovery.py backup FILE` or `restore FILE` | No supplied key or passphrase. Restore creates and uses a fresh founder key locally to pause open work. |
+| `python3 -B bin/start.py` | None for server-only startup. Displays the founder file path. |
+| `python3 -B bin/start.py --manifest NUMBER --collection DIR` | Authorized manifest, signed-in GitHub CLI and Codex accounts, three role key files, issued on first initialization. |
+| `php bin/acquire.php KEY_FILE` for discovery or submission | Author key file, sent as bearer to 127.0.0.1 on UK_PRIVATE_PORT or 18090 by default. Verify the listener first. |
+| `python3 -B bin/isolated.py ROLE …` | Operator supplies one delegated role by name. Its private key is mounted as `/role.key`. |
+| `python3 -B bin/dispatch.py …` | Three delegated key files read by the coordinator. No provider login for this command. |
+| `python3 -B bin/role.py receive` or `reply`, `python3 -B bin/exchange.py receive` or `reply` | None at application level. Dedicated mailbox access via filesystem isolation. |
+| `python3 -B bin/reuse.py RECORD.json` | None. Offline read permission for the export and optional authorized source directory. |
+
+From the repository root, the following operational helpers are separate from product routes. Files in `local/` are workstation-specific.
+
+| Entry | Authentication |
+| --- | --- |
+| `python3 -B local/operations/p03/open.py` | None for startup. OS access to the restored copy or pilot backup inputs. The web session needs its own founder key. |
+| `bash local/adp.sh` | Existing Codex login and access to the saved supervisor thread. No UK application credential. |
+| `python3 -B tools/wave/launch-wave.py plan` | None for a local manifest. GitHub CLI login for issue retrieval. |
+| `python3 -B tools/wave/launch-wave.py status` or `stop` | Local registry and OS access. No application credential. Stop requires separate authority. |
+| `python3 -B tools/wave/launch-agent.py`, `launch-role.py`, `launch-wave.py launch` or `resume` in the same directory | Approved issue and [launcher prerequisites](../../../tools/wave/README.md). GitHub CLI session and authenticated selected provider, with local registry access. Role launcher uses Codex. |
+| Local proposal demo and lifecycle checks, `python3 -B local/operations/trace.py` | None. Local fixture, repository or current transcript access as applicable. |
+| `python3 -B local/operations/check-access.py` | None. Reads local specs and source. Optional `--live` checks the restored private demo without credentials. |
+| `bash tools/mesurer-reprise.sh`, Git pre-push event via `tools/git/pre-push.sh` | None for the local checks. A remote Git transfer has its own authorization and transport credentials. |
+| `bash docs/reports/w02-audit/scripts/replay.sh`, `bash docs/research/w02-experiments/scripts/preparer.sh`, `bash docs/research/w03-comparison/scripts/prepare.sh` | None. Historical research helpers require local files and, for downloads, anonymous public network access. |
+
+## Mission grants and local operations
+
+Set UK_PRIVATE_HOME to the canonical absolute instance path. The local operator runs `php bin/private.php grants list`, `issue ID ROLE CONTROLLER MISSION EXPIRES OP [OP ...]` or `revoke ID` with the current founder key on standard input. Help is anonymous. Output is JSON metadata. The key stays in keys/delegate.ID/key. ID is single-use. Expiry is Unix seconds up to 24 hours ahead. Sodium signs the scope locally. Use the same controller for actors under common control. Never transfer the signing seed or grants to a new installation.
+
+Delegated calls use the usual bearer header or CLI key file. Each signed grant names one ordinary mission and a subset of operations. Reserve the identifiers founder, author, reviewer, validator and worker for built-in roles. Include list explicitly for a read-only browser session. Without it, use the permitted API or console operations directly. The author can submit, the reviewer can assess, the validator can allow, approve, request changes, reject or withdraw within the ordinary decision rules. Controller separation and human protection still apply. The private service rejects out-of-scope actions and records bounded denial metadata. Grant administration, research and founder reconsideration remain outside the scope.
+
+Local diagnostics (`bin/readiness.py` via Python and `bin/private.php runtime` via PHP) use filesystem access alone. The fixture scheduler requires the private OS owner and an active local founder file for dispatch and reconciliation. No web routes. See Operations for the command contracts.
+<!-- baseline:end -->
+``````

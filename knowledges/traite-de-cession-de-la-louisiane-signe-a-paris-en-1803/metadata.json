@@ -1,0 +1,51 @@
+{
+  "allowed": true,
+  "facts": [
+    {
+      "id": "measure",
+      "label": "Date de signature du traité de cession de la Louisiane",
+      "reason": "",
+      "refs": [
+        "source-e769ca7822a288d91c37efd3"
+      ],
+      "status": "documented",
+      "value": "30 avril 1803"
+    }
+  ],
+  "id": "article-4dbedb71d0aec0beeb826206",
+  "kind": "subject",
+  "lang": "fr",
+  "leadRefs": [
+    "source-e769ca7822a288d91c37efd3",
+    "source-88aa37b26291f515fb6f2406"
+  ],
+  "policy": {
+    "attribution": "Traité de cession de la Louisiane signé à Paris en 1803",
+    "export": false,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "revision": 1,
+  "sections": [
+    {
+      "id": "sec-1",
+      "refs": [
+        "source-e769ca7822a288d91c37efd3",
+        "source-88aa37b26291f515fb6f2406"
+      ]
+    },
+    {
+      "id": "sec-2",
+      "refs": [
+        "source-e769ca7822a288d91c37efd3",
+        "source-88aa37b26291f515fb6f2406"
+      ]
+    }
+  ],
+  "slug": "article-4dbedb71d0aec0beeb826206",
+  "type": "Document historique",
+  "variants": {}
+}

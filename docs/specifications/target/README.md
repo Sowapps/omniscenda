@@ -8,6 +8,18 @@ This directory contains outstanding design work. Its examples are candidate cont
 | Select useful, lasting subjects at scale | [Acquisition](acquisition.md) | Reconcile repeated and partially satisfied requests without duplicate work. |
 | Explain decisions over time | [Evidence and oversight](decisions.md) | Reproduce an assessment and distinguish its changed inputs. |
 
+## Recover the original contracts
+
+Maintain the [reconciliation](../reconciliation.md) and original decision scope under the [contract recovery decision](../../decisions/README.md). Obtain new evidence for every unqualified scenario before closing it. Verify the active contracts against each release independently of the preserved source.
+
+Before each new catalogue format or release compare all revisions, dependencies and authorization boundaries with the [existing recovery checks](../current/publication.md). Qualify activation and rollback independently of offline recovery.
+
+## Complete the recovery corrections
+
+Preserve the [recovery follow-up](../../decisions/README.md) through the current [delegation](../current/access.md), [interface](../current/application.md), [composition](../current/composition.md), [reader](../current/reader.md) and [publication](../current/publication.md) checks. Requalify permissions, withdrawn dependencies and route ownership on each affected deployment.
+
+For future changes under the [main delivery request](../../decisions/README.md), compare the [reference catalogue](../current/publication.md) and its installed projection byte for byte. Exercise old and new clients, restore held and withdrawn content under current restrictions, and compare the final main tree with the tested tree after promotion.
+
 ## Qualification still required
 
 - Compare representative fresh and upgraded instances. Include anonymous and restricted readers, a delegated worker, reviewed corrections and export withdrawal. Capture software revision, configuration revision, evidence rights and result. Keep credentials and raw evidence private.
@@ -29,3 +41,36 @@ Record any unchanged contract and reason in the review.
 The [interface review](../../decisions/README.md) covers existing screens. Keep
 the [visual checks](../../design/README.md) for subsequent changes. Track any
 remaining screen-specific defect explicitly in the affected chapter.
+
+## Outstanding cross-domain work
+
+- [Composition](composition.md) ties the authoring model to the ordered tree, media, portability and downgrade checks.
+- [Publication](publication.md) covers inclusion, dates, identity, release policy and retrieval.
+- [Qualification](qualification.md) tracks end-to-end acceptance, capacity, migration and restoration.
+
+Use [reconciliation](../reconciliation.md) to compare the preserved design with later implementation. Historical examples below are scoped to their original service. They do not automatically add new release obligations.
+
+Recheck the [catalogue importer](../current/publication.md) before new deliveries. Repeat [historical correction](../current/decisions.md) tests when canonical ownership or citation mapping changes.
+
+## Historical source · e914c31
+
+Preserved for comparison. Follow the active contracts above.
+
+``````text
+<!-- baseline:start -->
+# Target technical specification
+
+Use this directory for design proposals and remaining qualification criteria. The [current application specification](../current/application.md) owns the implemented transport, authorization and screen inventories. The active development review tracks defects separately from new design. The frozen pre-integration inventory is preserved at d17f24c.
+
+- [Cross-domain qualification](qualification.md) · End-to-end criteria, model execution, capacity and future deployment
+- [Reading](reader.md) · Structured search beyond V1, regional variants and independent retrieval
+- [Composition](composition.md) · Portable documents, inclusion and extensions
+- [Publication](publication.md) · Address policies, search and delivery
+- [Acquisition](acquisition.md) · Lasting value, coverage, priority and proposed pilot
+- [Decisions](decisions.md) · Source assessment, quality monitoring and policy changes
+
+## Acceptance and transfer
+
+For a new operation document inputs, result, access, errors and affected consumers. Publish the exact contract in the application catalogue once implemented. Check CLI, HTTP and web against the same revision. Preserve unresolved differences and the decision evidence. An interface registration alone cannot establish functional acceptance.
+<!-- baseline:end -->
+``````

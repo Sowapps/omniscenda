@@ -1,0 +1,32 @@
+[
+  {
+    "edition": "Relevé documentaire du 21 décembre 2026",
+    "id": "source-ed71c5b783623d8209bd30f8",
+    "locator": "https://www.gutenberg.org/files/72009/72009-h/72009-h.htm — The Winch",
+    "policy": {
+      "attribution": "Gutenberg · Scaffolding · Relevé documentaire du 21 décembre 2026",
+      "export": false,
+      "quote": false,
+      "read": true,
+      "reference": true,
+      "revoked": false
+    },
+    "title": "Gutenberg · Scaffolding · Relevé documentaire du 21 décembre 2026",
+    "url": ""
+  },
+  {
+    "edition": "Relevé documentaire du 21 décembre 2026",
+    "id": "source-0fe6ae986fbf0eaa8f668973",
+    "locator": "https://openstax.org/books/physics/pages/9-3-simple-machines — Section 9.3, wheel and axle",
+    "policy": {
+      "attribution": "OpenStax · Physics, Simple Machines · Relevé documentaire du 21 décembre 2026",
+      "export": false,
+      "quote": false,
+      "read": true,
+      "reference": true,
+      "revoked": false
+    },
+    "title": "OpenStax · Physics, Simple Machines · Relevé documentaire du 21 décembre 2026",
+    "url": ""
+  }
+]

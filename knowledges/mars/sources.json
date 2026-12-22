@@ -1,0 +1,32 @@
+[
+  {
+    "edition": "Relevé documentaire du 21 décembre 2026",
+    "id": "source-ce5c354b72f2a77645cf3cf5",
+    "locator": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/marsfact.html — Mars/Earth Comparison → Bulk parameters, lignes des trois rayons",
+    "policy": {
+      "attribution": "NASA NSSDC — Mars Fact Sheet · Relevé documentaire du 21 décembre 2026",
+      "export": false,
+      "quote": false,
+      "read": true,
+      "reference": true,
+      "revoked": false
+    },
+    "title": "NASA NSSDC — Mars Fact Sheet · Relevé documentaire du 21 décembre 2026",
+    "url": ""
+  },
+  {
+    "edition": "Relevé documentaire du 21 décembre 2026",
+    "id": "source-563141e08f9d936c48f0a30b",
+    "locator": "https://science.nasa.gov/mars/facts/ — Chapeau, Surface, Orbit and Rotation",
+    "policy": {
+      "attribution": "NASA Science — Mars Facts · Relevé documentaire du 21 décembre 2026",
+      "export": false,
+      "quote": false,
+      "read": true,
+      "reference": true,
+      "revoked": false
+    },
+    "title": "NASA Science — Mars Facts · Relevé documentaire du 21 décembre 2026",
+    "url": ""
+  }
+]

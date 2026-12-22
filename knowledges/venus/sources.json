@@ -1,0 +1,32 @@
+[
+  {
+    "edition": "Relevé documentaire du 21 décembre 2026",
+    "id": "source-5b908dc007541f410481c8bd",
+    "locator": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/venusfact.html — Venus/Earth Comparison → Bulk parameters, lignes des trois rayons",
+    "policy": {
+      "attribution": "NASA NSSDC — Venus Fact Sheet · Relevé documentaire du 21 décembre 2026",
+      "export": false,
+      "quote": false,
+      "read": true,
+      "reference": true,
+      "revoked": false
+    },
+    "title": "NASA NSSDC — Venus Fact Sheet · Relevé documentaire du 21 décembre 2026",
+    "url": ""
+  },
+  {
+    "edition": "Relevé documentaire du 21 décembre 2026",
+    "id": "source-984739ba5dd960b7071ab3b0",
+    "locator": "https://science.nasa.gov/venus/facts/ — Introduction, Orbit and Rotation",
+    "policy": {
+      "attribution": "NASA Science — Venus Facts · Relevé documentaire du 21 décembre 2026",
+      "export": false,
+      "quote": false,
+      "read": true,
+      "reference": true,
+      "revoked": false
+    },
+    "title": "NASA Science — Venus Facts · Relevé documentaire du 21 décembre 2026",
+    "url": ""
+  }
+]

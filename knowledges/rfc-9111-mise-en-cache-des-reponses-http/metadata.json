@@ -1,0 +1,51 @@
+{
+  "allowed": true,
+  "facts": [
+    {
+      "id": "measure",
+      "label": "Date de publication",
+      "reason": "",
+      "refs": [
+        "source-1c5af24b6da4c62c07bff790"
+      ],
+      "status": "documented",
+      "value": "juin 2022"
+    }
+  ],
+  "id": "article-b218f1d0a36ed9758fbee264",
+  "kind": "subject",
+  "lang": "fr",
+  "leadRefs": [
+    "source-1c5af24b6da4c62c07bff790",
+    "source-90ebe09d310f373d1f49f687"
+  ],
+  "policy": {
+    "attribution": "RFC 9111 — Mise en cache des réponses HTTP",
+    "export": false,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "revision": 1,
+  "sections": [
+    {
+      "id": "sec-1",
+      "refs": [
+        "source-1c5af24b6da4c62c07bff790",
+        "source-90ebe09d310f373d1f49f687"
+      ]
+    },
+    {
+      "id": "sec-2",
+      "refs": [
+        "source-1c5af24b6da4c62c07bff790",
+        "source-90ebe09d310f373d1f49f687"
+      ]
+    }
+  ],
+  "slug": "article-b218f1d0a36ed9758fbee264",
+  "type": "Norme Internet",
+  "variants": {}
+}

@@ -1,0 +1,51 @@
+{
+  "allowed": true,
+  "facts": [
+    {
+      "id": "measure",
+      "label": "Date à laquelle Abraham Lincoln a prononcé le discours de Gettysburg",
+      "reason": "",
+      "refs": [
+        "source-12a818f4d9e7a3c7638f90e1"
+      ],
+      "status": "documented",
+      "value": "19 novembre 1863"
+    }
+  ],
+  "id": "article-d7e33e2f913fde54eec1c8e9",
+  "kind": "subject",
+  "lang": "fr",
+  "leadRefs": [
+    "source-12a818f4d9e7a3c7638f90e1",
+    "source-fb16636b4995adae7d93eec1"
+  ],
+  "policy": {
+    "attribution": "Le discours de Gettysburg en Pennsylvanie (1863)",
+    "export": false,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "revision": 1,
+  "sections": [
+    {
+      "id": "sec-1",
+      "refs": [
+        "source-12a818f4d9e7a3c7638f90e1",
+        "source-fb16636b4995adae7d93eec1"
+      ]
+    },
+    {
+      "id": "sec-2",
+      "refs": [
+        "source-12a818f4d9e7a3c7638f90e1",
+        "source-fb16636b4995adae7d93eec1"
+      ]
+    }
+  ],
+  "slug": "article-d7e33e2f913fde54eec1c8e9",
+  "type": "Document historique",
+  "variants": {}
+}

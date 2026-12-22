@@ -1,0 +1,51 @@
+{
+  "allowed": true,
+  "facts": [
+    {
+      "id": "measure",
+      "label": "Date de publication",
+      "reason": "",
+      "refs": [
+        "source-9a9309ddd72e12067e4f66ee"
+      ],
+      "status": "documented",
+      "value": "juin 2022"
+    }
+  ],
+  "id": "article-fcc94e0aebef96509673a4b3",
+  "kind": "subject",
+  "lang": "fr",
+  "leadRefs": [
+    "source-9a9309ddd72e12067e4f66ee",
+    "source-5176c9a823588d02129b293e"
+  ],
+  "policy": {
+    "attribution": "RFC 9114 HTTP/3 sur le transport QUIC",
+    "export": false,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "revision": 1,
+  "sections": [
+    {
+      "id": "sec-1",
+      "refs": [
+        "source-9a9309ddd72e12067e4f66ee",
+        "source-5176c9a823588d02129b293e"
+      ]
+    },
+    {
+      "id": "sec-2",
+      "refs": [
+        "source-9a9309ddd72e12067e4f66ee",
+        "source-5176c9a823588d02129b293e"
+      ]
+    }
+  ],
+  "slug": "article-fcc94e0aebef96509673a4b3",
+  "type": "Spécification Internet",
+  "variants": {}
+}

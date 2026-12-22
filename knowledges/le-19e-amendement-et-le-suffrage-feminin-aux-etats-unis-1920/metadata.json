@@ -1,0 +1,51 @@
+{
+  "allowed": true,
+  "facts": [
+    {
+      "id": "measure",
+      "label": "Date à laquelle le 19e amendement a atteint le seuil de ratification",
+      "reason": "",
+      "refs": [
+        "source-a19c27debb3f55213ada59f7"
+      ],
+      "status": "documented",
+      "value": "1920-08-18"
+    }
+  ],
+  "id": "article-c63010250223dc7c49943aa6",
+  "kind": "subject",
+  "lang": "fr",
+  "leadRefs": [
+    "source-a19c27debb3f55213ada59f7",
+    "source-54b84b2215c4a15ce65135e3"
+  ],
+  "policy": {
+    "attribution": "Le 19e amendement et le suffrage féminin aux États-Unis (1920)",
+    "export": false,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "revision": 1,
+  "sections": [
+    {
+      "id": "sec-1",
+      "refs": [
+        "source-a19c27debb3f55213ada59f7",
+        "source-54b84b2215c4a15ce65135e3"
+      ]
+    },
+    {
+      "id": "sec-2",
+      "refs": [
+        "source-a19c27debb3f55213ada59f7",
+        "source-54b84b2215c4a15ce65135e3"
+      ]
+    }
+  ],
+  "slug": "article-c63010250223dc7c49943aa6",
+  "type": "Document historique",
+  "variants": {}
+}

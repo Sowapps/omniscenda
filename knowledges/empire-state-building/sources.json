@@ -1,0 +1,47 @@
+[
+  {
+    "edition": "Relevé documentaire du 21 décembre 2026",
+    "id": "source-dc0dfe113847e3560a5fe51a",
+    "locator": "https://www.esbnyc.com/about/facts-figures — Introduction et rubrique « How tall is the Empire State Building? »",
+    "policy": {
+      "attribution": "Empire State Building, « Empire State Building Facts: Height, Floors & Figures » · Relevé documentaire du 21 décembre 2026",
+      "export": false,
+      "quote": false,
+      "read": true,
+      "reference": true,
+      "revoked": false
+    },
+    "title": "Empire State Building, « Empire State Building Facts: Height, Floors & Figures » · Relevé documentaire du 21 décembre 2026",
+    "url": ""
+  },
+  {
+    "edition": "Relevé documentaire du 21 décembre 2026",
+    "id": "source-8b48fe397a664c7cff905929",
+    "locator": "https://www.esbnyc.com/about/architecture-design — Rubrique « Empire State Building Architecture, by Shreve, Lamb & Harmon » et paragraphe précédent",
+    "policy": {
+      "attribution": "Empire State Building, « Empire State Building Architecture: The Art Deco Icon » · Relevé documentaire du 21 décembre 2026",
+      "export": false,
+      "quote": false,
+      "read": true,
+      "reference": true,
+      "revoked": false
+    },
+    "title": "Empire State Building, « Empire State Building Architecture: The Art Deco Icon » · Relevé documentaire du 21 décembre 2026",
+    "url": ""
+  },
+  {
+    "edition": "Relevé documentaire du 21 décembre 2026",
+    "id": "source-d5db5a545d6e5941a2760610",
+    "locator": "https://www.esbnyc.com/visit/faq — Rubrique « Other Questions », réponses sur le nombre d’étages et la hauteur",
+    "policy": {
+      "attribution": "Empire State Building, « FAQs: Tickets, Hours, & Directions » · Relevé documentaire du 21 décembre 2026",
+      "export": false,
+      "quote": false,
+      "read": true,
+      "reference": true,
+      "revoked": false
+    },
+    "title": "Empire State Building, « FAQs: Tickets, Hours, & Directions » · Relevé documentaire du 21 décembre 2026",
+    "url": ""
+  }
+]

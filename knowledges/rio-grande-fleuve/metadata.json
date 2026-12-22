@@ -1,0 +1,54 @@
+{
+  "allowed": true,
+  "facts": [
+    {
+      "id": "measure",
+      "label": "Longueur totale",
+      "reason": "",
+      "refs": [
+        "source-12dc887c56add185f145631b"
+      ],
+      "status": "documented",
+      "value": "environ 3 030 km"
+    }
+  ],
+  "id": "article-686a51945a8995728ecfebe3",
+  "kind": "subject",
+  "lang": "fr",
+  "leadRefs": [
+    "source-12dc887c56add185f145631b",
+    "source-89d57f68e95853efec404f69",
+    "source-710357e1a6aa27859d0c4026"
+  ],
+  "policy": {
+    "attribution": "Rio Grande (fleuve)",
+    "export": false,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "revision": 1,
+  "sections": [
+    {
+      "id": "sec-1",
+      "refs": [
+        "source-12dc887c56add185f145631b",
+        "source-89d57f68e95853efec404f69",
+        "source-710357e1a6aa27859d0c4026"
+      ]
+    },
+    {
+      "id": "sec-2",
+      "refs": [
+        "source-12dc887c56add185f145631b",
+        "source-89d57f68e95853efec404f69",
+        "source-710357e1a6aa27859d0c4026"
+      ]
+    }
+  ],
+  "slug": "article-686a51945a8995728ecfebe3",
+  "type": "Fleuve",
+  "variants": {}
+}

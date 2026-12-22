@@ -1,0 +1,51 @@
+{
+  "allowed": true,
+  "facts": [
+    {
+      "id": "measure",
+      "label": "Date de signature de la Constitution par les délégués à Philadelphie",
+      "reason": "",
+      "refs": [
+        "source-5f727890ba12cd31ac74fe85"
+      ],
+      "status": "documented",
+      "value": "1787-09-17"
+    }
+  ],
+  "id": "article-9d81e5d303a64048913fb6d1",
+  "kind": "subject",
+  "lang": "fr",
+  "leadRefs": [
+    "source-5f727890ba12cd31ac74fe85",
+    "source-0070080f7b98df03215aaf18"
+  ],
+  "policy": {
+    "attribution": "Constitution des États-Unis signée à Philadelphie (1787)",
+    "export": false,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "revision": 1,
+  "sections": [
+    {
+      "id": "sec-1",
+      "refs": [
+        "source-5f727890ba12cd31ac74fe85",
+        "source-0070080f7b98df03215aaf18"
+      ]
+    },
+    {
+      "id": "sec-2",
+      "refs": [
+        "source-5f727890ba12cd31ac74fe85",
+        "source-0070080f7b98df03215aaf18"
+      ]
+    }
+  ],
+  "slug": "article-9d81e5d303a64048913fb6d1",
+  "type": "Document historique",
+  "variants": {}
+}

@@ -445,8 +445,8 @@ def isolate(data, entry, fragment, deadline):
     ], data, deadline)
 
 
-def projected_assets(ctx, reviewed, *, for_export=False):
-    """Project reviewed figures inside the caller's transaction; fail closed on missing custody."""
+def projected_assets(ctx, reviewed, *, for_export=False, optional_keys=()):
+    """Project reviewed figures; allow late conversion omissions only for opted-in placements."""
     if reviewed is None or not reviewed["media"]:
         return {}
     require(ctx.db.in_transaction, "Media projection requires a consistent API transaction.", 503)
@@ -471,8 +471,13 @@ def projected_assets(ctx, reviewed, *, for_export=False):
             require(consumed <= MAX_PROJECTION, "Media projection input limit exceeded.", 409)
             raw = read_blob(ctx, entry["sha256"])
             require(len(raw) == entry["size"], "Measured custody size changed.", 409)
-            mime, data = isolate(raw, entry, pin["fragment"], deadline)
-            dimensions = entry["dimensions"] if data is raw else probe(mime, data, deadline)
+            try:
+                mime, data = isolate(raw, entry, pin["fragment"], deadline)
+                dimensions = entry["dimensions"] if data is raw else probe(mime, data, deadline)
+            except Problem:
+                if key not in optional_keys:
+                    raise
+                continue
             fragment = pin["fragment"]
             if fragment and fragment["kind"] == "time":
                 require(dimensions["duration_ms"] <= fragment["end_ms"] - fragment["start_ms"],

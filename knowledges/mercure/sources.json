@@ -1,0 +1,47 @@
+[
+  {
+    "edition": "Relevé documentaire du 21 décembre 2026",
+    "id": "source-bfb7de56fbe6d89e8d0dc1d2",
+    "locator": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/mercuryfact.html — Mercury/Earth Comparison → Bulk parameters, lignes des trois rayons",
+    "policy": {
+      "attribution": "NASA NSSDC — Mercury Fact Sheet · Relevé documentaire du 21 décembre 2026",
+      "export": false,
+      "quote": false,
+      "read": true,
+      "reference": true,
+      "revoked": false
+    },
+    "title": "NASA NSSDC — Mercury Fact Sheet · Relevé documentaire du 21 décembre 2026",
+    "url": ""
+  },
+  {
+    "edition": "Relevé documentaire du 21 décembre 2026",
+    "id": "source-e000077832a19664d1eee36d",
+    "locator": "https://science.nasa.gov/mercury/facts/ — Chapeau, Orbit and Rotation, Formation, Structure",
+    "policy": {
+      "attribution": "NASA Science — Mercury Facts · Relevé documentaire du 21 décembre 2026",
+      "export": false,
+      "quote": false,
+      "read": true,
+      "reference": true,
+      "revoked": false
+    },
+    "title": "NASA Science — Mercury Facts · Relevé documentaire du 21 décembre 2026",
+    "url": ""
+  },
+  {
+    "edition": "Relevé documentaire du 21 décembre 2026",
+    "id": "source-5c573800edf8d1c142b8adab",
+    "locator": "https://science.nasa.gov/mercury/facts/ — Structure",
+    "policy": {
+      "attribution": "NASA Science — Mercury Facts · Relevé documentaire du 21 décembre 2026",
+      "export": false,
+      "quote": false,
+      "read": true,
+      "reference": true,
+      "revoked": false
+    },
+    "title": "NASA Science — Mercury Facts · Relevé documentaire du 21 décembre 2026",
+    "url": ""
+  }
+]

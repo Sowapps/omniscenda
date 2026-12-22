@@ -1,0 +1,32 @@
+[
+  {
+    "edition": "Relevé documentaire du 21 décembre 2026",
+    "id": "source-868ad0b161edee369207e450",
+    "locator": "https://www.rfc-editor.org/rfc/rfc1034.txt — En-tête et § 1, § 2.4, § 4.2.1 et § 6.2.6",
+    "policy": {
+      "attribution": "RFC Editor, Domain Names — Concepts and Facilities · Relevé documentaire du 21 décembre 2026",
+      "export": false,
+      "quote": false,
+      "read": true,
+      "reference": true,
+      "revoked": false
+    },
+    "title": "RFC Editor, Domain Names — Concepts and Facilities · Relevé documentaire du 21 décembre 2026",
+    "url": ""
+  },
+  {
+    "edition": "Relevé documentaire du 21 décembre 2026",
+    "id": "source-8301612e7f9a75b58ff5793c",
+    "locator": "https://www.rfc-editor.org/rfc/rfc1035.txt — En-tête et § 1, § 3.3.12, § 3.5 et § 4.1",
+    "policy": {
+      "attribution": "RFC Editor, Domain Names — Implementation and Specification · Relevé documentaire du 21 décembre 2026",
+      "export": false,
+      "quote": false,
+      "read": true,
+      "reference": true,
+      "revoked": false
+    },
+    "title": "RFC Editor, Domain Names — Implementation and Specification · Relevé documentaire du 21 décembre 2026",
+    "url": ""
+  }
+]

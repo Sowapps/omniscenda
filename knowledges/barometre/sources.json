@@ -1,0 +1,32 @@
+[
+  {
+    "edition": "Relevé documentaire du 21 décembre 2026",
+    "id": "source-3aa485735ae64da74f7f5d11",
+    "locator": "https://www.weather.gov/asos/BarometricPressureSensor.html — ASOS sensor specifications and operation",
+    "policy": {
+      "attribution": "National Weather Service · Barometric Pressure Sensor · Relevé documentaire du 21 décembre 2026",
+      "export": false,
+      "quote": false,
+      "read": true,
+      "reference": true,
+      "revoked": false
+    },
+    "title": "National Weather Service · Barometric Pressure Sensor · Relevé documentaire du 21 décembre 2026",
+    "url": ""
+  },
+  {
+    "edition": "Relevé documentaire du 21 décembre 2026",
+    "id": "source-d194e72dd78b488c0fa3078c",
+    "locator": "https://www.weather.gov/crp/weather_education — Atmospheric pressure",
+    "policy": {
+      "attribution": "National Weather Service · Basic Weather Education · Relevé documentaire du 21 décembre 2026",
+      "export": false,
+      "quote": false,
+      "read": true,
+      "reference": true,
+      "revoked": false
+    },
+    "title": "National Weather Service · Basic Weather Education · Relevé documentaire du 21 décembre 2026",
+    "url": ""
+  }
+]

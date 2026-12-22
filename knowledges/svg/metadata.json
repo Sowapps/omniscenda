@@ -1,0 +1,48 @@
+{
+  "allowed": true,
+  "facts": [
+    {
+      "id": "measure",
+      "label": "Langage de balisage utilisé par SVG",
+      "reason": "",
+      "refs": [
+        "source-6b2530f8932dbd7b399e34b7"
+      ],
+      "status": "documented",
+      "value": "XML"
+    }
+  ],
+  "id": "article-fcb835a64cf11e03a1edd279",
+  "kind": "subject",
+  "lang": "fr",
+  "leadRefs": [
+    "source-6b2530f8932dbd7b399e34b7"
+  ],
+  "policy": {
+    "attribution": "SVG",
+    "export": false,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "revision": 1,
+  "sections": [
+    {
+      "id": "sec-1",
+      "refs": [
+        "source-6b2530f8932dbd7b399e34b7"
+      ]
+    },
+    {
+      "id": "sec-2",
+      "refs": [
+        "source-6b2530f8932dbd7b399e34b7"
+      ]
+    }
+  ],
+  "slug": "article-fcb835a64cf11e03a1edd279",
+  "type": "Format d’image vectorielle",
+  "variants": {}
+}

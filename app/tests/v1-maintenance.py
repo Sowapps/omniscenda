@@ -2,13 +2,18 @@
 import argparse
 from contextlib import closing
 import fcntl
+import hashlib
+from io import BytesIO
 import json
 import os
 from pathlib import Path
 import sqlite3
+import subprocess
 import sys
 import tempfile
 import unittest
+import warnings
+import wave
 from zipfile import ZipFile
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "bin"))
@@ -203,6 +208,163 @@ class MaintenanceTest(unittest.TestCase):
         self.rejected(403, "O23")
         hardlink.unlink()
         self.assertEqual(self.call("O23")["action"], "verify")
+
+    def media_fixture(self, *, broken_pin=False):
+        self.fixture()
+        media = self.home / "media"
+        media.mkdir(mode=0o700)
+        ctx = Context(self.db, self.home, {"id": "editor"}, "C05", now=1)
+        objects = {}
+        custody = []
+        for revision, tone in enumerate((b"\x80", b"\x90"), start=1):
+            stream = BytesIO()
+            with wave.open(stream, "wb") as audio:
+                audio.setparams((1, 1, 8000, 0, "NONE", "not compressed"))
+                audio.writeframes(tone * 80)
+            raw = stream.getvalue()
+            sha = hashlib.sha256(raw).hexdigest()
+            (media / sha).write_bytes(raw)
+            objects[sha] = raw
+            metadata = dict(sha256=sha, size=len(raw), mime="audio/wav", dimensions={"duration_ms": 10},
+                            evidence={"id": "proof", "revision": 1}, license="Synthetic")
+            source = ctx.save("composition_media_source", "audio", dict(metadata, status="authorized"),
+                              revision - 1)
+            custody.append(source)
+            rendition = dict(metadata, source={"id": "audio", "revision": revision}, derivedFrom=None)
+            ctx.save("media_edition", "asset", {"renditions": {"original": rendition}}, revision - 1)
+        source = custody[-1]
+        ctx.save("composition_media_source", "audio", dict(source, status="restricted"), 2)
+        figure = {"key": "sound", "kind": "figure", "source": {"asset_id": "asset"},
+                  "select": {"rendition": "original"}}
+        pin = {"assetId": "asset", "revision": 9 if broken_pin else 1, "rendition": "original",
+               "sha256": custody[0]["sha256"], "evidence": custody[0]["evidence"]}
+        ctx.save("proposal", "composition", {"composition": {"document": {"body": [figure]},
+                                                              "media": {"sound": pin}}})
+        (media / ("0" * 64)).write_bytes(b"Unregistered synthetic file")
+        archive, receipt = self.archive()
+        preview = self.root / "preview"
+        self.call("O26", {"backup": str(archive), "sha256": receipt["sha256"], "target": str(preview),
+                          "restricted": True, "authority": "synthetic-recovery"})
+        self.media_args = ["--backup", str(archive), "--backup-sha256", receipt["sha256"],
+                           "--preview", str(preview)]
+        return media, objects, preview
+
+    def media_call(self, action, target, *options, succeeds=True):
+        script = Path(__file__).resolve().parents[1] / "bin/media-backup.py"
+        result = subprocess.run([sys.executable, "-B", str(script), action, *self.media_args,
+                                 "--target", str(target), *map(str, options)],
+                                capture_output=True, text=True, check=False, timeout=15)
+        self.assertEqual(result.returncode, 0 if succeeds else 1, result.stderr)
+        if succeeds:
+            return json.loads(result.stdout)
+        self.assertIn("Media recovery failed:", result.stderr)
+        self.assertNotIn("Traceback", result.stderr)
+
+    def test_media_companion_round_trip_and_refusals(self):
+        media, objects, preview = self.media_fixture()
+        package = self.root / "media.zip"
+        target = self.root / "restored-objects"
+        source = ("--source", self.home)
+        sha, raw = next(iter(objects.items()))
+        path = media / sha
+        path.unlink()
+        for substitute in ("missing", "altered", "directory", "fifo", "symlink", "hardlink", "open-mode"):
+            with self.subTest(substitute=substitute):
+                if substitute == "altered":
+                    path.write_bytes(b"?" + raw[1:])
+                elif substitute == "directory":
+                    path.mkdir(mode=0o700)
+                elif substitute == "fifo":
+                    os.mkfifo(path, 0o600)
+                elif substitute == "symlink":
+                    path.symlink_to(self.home / "keys/founder.key")
+                elif substitute == "hardlink":
+                    os.link(self.home / "keys/founder.key", path)
+                elif substitute == "open-mode":
+                    path.write_bytes(raw)
+                    path.chmod(0o644)
+                self.media_call("create", package, *source, succeeds=False)
+                self.assertFalse(package.exists())
+                if substitute == "directory":
+                    path.rmdir()
+                elif substitute != "missing":
+                    path.unlink()
+        path.write_bytes(raw)
+        before = {item.name: item.read_bytes() for item in preview.iterdir()}
+        created = self.media_call("create", package, *source)
+        self.assertEqual(created["objects"], 2)
+        self.assertEqual(package.stat().st_mode & 0o777, 0o600)
+        original = package.read_bytes()
+        self.media_call("create", package, *source, succeeds=False)
+        self.assertEqual(package.read_bytes(), original)
+        retry = self.root / "media-retry.zip"
+        self.assertEqual(self.media_call("create", retry, *source), created)
+        self.assertEqual(retry.read_bytes(), original)
+        self.assertEqual({key: (media / key).read_bytes() for key in objects}, objects)
+        restore = ("--media-backup", package, "--media-sha256", created["sha256"])
+        for key in objects:
+            (media / key).unlink()
+        media.rename(self.root / "detached-media")
+        receipt = preview / "RECONCILIATION.json"
+        altered = dict(json.loads(before[receipt.name]), authority="different-authority")
+        receipt.write_bytes(canonical(altered).encode() + b"\n")
+        self.media_call("restore", target, *restore, succeeds=False)
+        receipt.write_bytes(before[receipt.name])
+        self.assertFalse(target.exists())
+        self.media_call("restore", target, "--media-backup", package, "--media-sha256", "0" * 64,
+                        succeeds=False)
+        snapshot = preview / (APPLICATION + ".snapshot")
+        snapshot.write_bytes(before[snapshot.name] + b"?")
+        self.media_call("restore", target, *restore, succeeds=False)
+        snapshot.write_bytes(before[snapshot.name])
+        for defect in ("loss", "corruption", "collision", "traversal", "non-file", "inventory"):
+            with self.subTest(defect=defect):
+                changed_path = self.root / (defect + ".zip")
+                with ZipFile(package) as valid, ZipFile(changed_path, "w") as changed:
+                    for member in valid.infolist():
+                        data = valid.read(member)
+                        if defect == "inventory" and member.filename == "media-inventory.json":
+                            data = data.replace(b'"bytes":124', b'"bytes":125')
+                        if member.filename == "objects/" + sha:
+                            if defect == "loss":
+                                continue
+                            if defect == "corruption":
+                                data = b"?" + data[1:]
+                            if defect == "collision":
+                                with warnings.catch_warnings():
+                                    warnings.simplefilter("ignore", UserWarning)
+                                    changed.writestr(member, data)
+                                    changed.writestr(member, data)
+                                continue
+                            if defect == "traversal":
+                                member.filename = "../unexpected"
+                            if defect == "non-file":
+                                member.external_attr = 0o120777 << 16
+                        changed.writestr(member, data)
+                changed_sha = hashlib.sha256(changed_path.read_bytes()).hexdigest()
+                self.media_call("restore", target, "--media-backup", changed_path,
+                                "--media-sha256", changed_sha, succeeds=False)
+                self.assertFalse(target.exists())
+
+        restored = self.media_call("restore", target, *restore)
+        self.assertEqual(restored["status"], "restricted")
+        self.assertEqual({item.name for item in target.iterdir()}, {"objects", "media-inventory.json"})
+        self.assertEqual({item.name: item.read_bytes() for item in (target / "objects").iterdir()}, objects)
+        for path in [target, *target.rglob("*")]:
+            self.assertEqual(path.stat().st_mode & 0o777, 0o700 if path.is_dir() else 0o600)
+        inventory = json.loads((target / "media-inventory.json").read_bytes())
+        self.assertEqual(inventory["restoreReceiptSha256"], hashlib.sha256(before[receipt.name]).hexdigest())
+        self.assertEqual(inventory["backupSha256"], restored["backupSha256"])
+        self.assertEqual({key: len(entry["sources"]) for key, entry in inventory["objects"].items()},
+                         {sha: 1, next(key for key in objects if key != sha): 2})
+        self.assertEqual({item.name: item.read_bytes() for item in preview.iterdir()}, before)
+        self.media_call("restore", target, *restore, succeeds=False)
+
+    def test_media_companion_rejects_missing_pinned_edition(self):
+        self.media_fixture(broken_pin=True)
+        package = self.root / "media.zip"
+        self.media_call("create", package, "--source", self.home, succeeds=False)
+        self.assertFalse(package.exists())
 
 
 if __name__ == "__main__":

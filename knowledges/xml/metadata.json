@@ -1,0 +1,48 @@
+{
+  "allowed": true,
+  "facts": [
+    {
+      "id": "measure",
+      "label": "Éléments racines d’un document XML bien formé",
+      "reason": "",
+      "refs": [
+        "source-97a075713c9e8656be8d62fc"
+      ],
+      "status": "documented",
+      "value": "1"
+    }
+  ],
+  "id": "article-1d457300c940afb3bdbdc407",
+  "kind": "subject",
+  "lang": "fr",
+  "leadRefs": [
+    "source-97a075713c9e8656be8d62fc"
+  ],
+  "policy": {
+    "attribution": "XML",
+    "export": false,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "revision": 1,
+  "sections": [
+    {
+      "id": "sec-1",
+      "refs": [
+        "source-97a075713c9e8656be8d62fc"
+      ]
+    },
+    {
+      "id": "sec-2",
+      "refs": [
+        "source-97a075713c9e8656be8d62fc"
+      ]
+    }
+  ],
+  "slug": "article-1d457300c940afb3bdbdc407",
+  "type": "Langage de balisage",
+  "variants": {}
+}

@@ -240,6 +240,7 @@ def exercise(app):
 
 if __name__ == "__main__":
     os.umask(0o077)
+    subprocess.run(["php", Path(__file__).with_name("discography.php")], check=True, timeout=15)
     optional_inclusion()
     Instance = runpy.run_path(str(Path(__file__).with_name("v1-workflow.py")))["Instance"]
     inclusion_ancestry()
