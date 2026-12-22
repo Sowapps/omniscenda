@@ -243,6 +243,16 @@
       ]
     ],
     [
+      "diffraction",
+      "article-03c60666cae628eef97dee01",
+      "article-03c60666cae628eef97dee01.json",
+      [
+        "article",
+        "history",
+        "versions"
+      ]
+    ],
+    [
       "dispersion-de-la-lumiere",
       "article-a5c96fcdc19cacdd53ef86d0",
       "article-a5c96fcdc19cacdd53ef86d0.json",
@@ -1399,6 +1409,7 @@
     "article-010a100c0c8c9272d1e8419b": "mathematiques/geometrie",
     "article-022c2cbd4d9b4db568199cad": "astronomie/telescopes",
     "article-023c9b697325d866caa11c7e": "astronomie/systeme-solaire",
+    "article-03c60666cae628eef97dee01": "physique/optique",
     "article-098fdf58d6ba713a5ec929d2": "geographie/montagnes",
     "article-0b1bdfa93e4aee6ca8201758": "geographie/lacs",
     "article-0c96a56a18c664ec12cc9a0e": "informatique/rfc",

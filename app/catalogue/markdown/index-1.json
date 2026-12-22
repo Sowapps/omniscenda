@@ -1,4 +1,27 @@
 {
+  "article-03c60666cae628eef97dee01": {
+    "digest": "f33ee2e0a75e827c91cd55184a339416119386c0d60c3fd29d4bcaa871ea9801",
+    "documents": {
+      "1": {
+        "fr": {
+          "sha256": "1feb3ce279b29f99587bcfc345a97aebbe7ecd591a9a313d6c9f8f9a6e72af8b",
+          "links": {
+            "../../../../../README.md": [
+              "catalogue"
+            ],
+            "record.json": [
+              "technical",
+              "article-03c60666cae628eef97dee01"
+            ],
+            "history.json": [
+              "history",
+              "article-03c60666cae628eef97dee01"
+            ]
+          }
+        }
+      }
+    }
+  },
   "article-3d989b659ee06d6d46f38b81": {
     "digest": "addf69a10c143a3c486cd35bbeefb7c624b6c6ed77a74b17256fba70eb9a5179",
     "documents": {
