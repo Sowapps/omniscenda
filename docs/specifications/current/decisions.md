@@ -6,6 +6,8 @@ The operator permits an autonomous AI chain subject to the same authority and in
 
 In this service D11 freezes configuration references for a specific decision and revision. D16 and D17 freeze the sampled population and expose completed reviews, coverage and unresolved cases. A weighted rate requires every stratum to be represented among completed reviews and no unclassifiable case. Preserve the distinction between the sample and all decisions.
 
+The [historical editorial path](../../../app/manual/legacy.md) checks current PHP protection and the controlling service decision when a validator acts on a correction or withdrawal. A delegated effect requires independent review and current mandates. A later protection can suppress an overlay even after its decision receipt. Recheck the authorized reader and reconcile any discrepancy. The base publication remains unchanged.
+
 ## Historical source · e914c31
 
 Preserved for comparison. Follow the active contracts above.

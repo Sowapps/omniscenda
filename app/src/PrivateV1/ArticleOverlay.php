@@ -10,7 +10,8 @@ final class ArticleOverlay
     /** Resolve the same technical article and paths used by R01's identifier lookup. */
     public static function origin(array $state, string $id): ?array
     {
-        return self::describe(self::reader($state), $id);
+        $origin = self::describe(self::reader($state), $id);
+        return $origin === null ? null : $origin + ['protectedReason'=>Research::protectedReason($state, $id)];
     }
 
     /** Called before the independent SQLite article maps are merged. */
@@ -33,7 +34,9 @@ final class ArticleOverlay
             $origin = $overlay['origin'];
             $current = $overlay['current'];
             $actual = self::describe($reader, $id);
+            $protected = Research::protectedReason($state, $id) !== null;
             if ($current['mode'] === 'hidden' || $actual === null || $origin['id'] !== $id
+                || ($protected && ($current['founder'] ?? false) !== true)
                 || $actual['fingerprint'] !== $origin['fingerprint'] || $actual['paths'] !== $origin['paths']
                 || array_diff($origin['references'], $actual['references'])) {
                 self::mask($state, $id);
@@ -47,6 +50,9 @@ final class ArticleOverlay
             }
             $state['catalogVersions'][$id][] = $base;
             foreach ($overlay['versions'] as $edition) {
+                if ($protected && ($edition['founder'] ?? false) !== true) {
+                    continue;
+                }
                 $copy = self::revision($base, $edition);
                 if ($copy === null) {
                     continue;

@@ -28,7 +28,7 @@ The isolated [catalogue growth checks](../../decisions/README.md) cover correcti
 
 The [decision lifecycle](../current/decisions.md) and [publication boundary](../current/publication.md) cover scoped actions today. Verify independent recovery of the original claim, cited use, source revision, rationale, actor authority, policy version and later effects before claiming that a released article preserves the decision history. Explicitly identify a source profile, its owner, each edition and each use. A positive review of one use cannot transfer credibility or rights to another use. Record objections and non-applied proposals without exposing their private contents.
 
-Require an independent assessment before revealing the prior verdict. Retain the versions behind frozen references and show gaps when they cannot be recovered. State the denominator, stratum coverage, missing and unclassifiable cases for each rate. Exercise corrections and withdrawals originating in the legacy catalogue separately from native delegated validation. Preserve the authority of prior human decisions.
+Require an independent assessment before revealing the prior verdict. Retain the versions behind frozen references and show gaps when they cannot be recovered. State the denominator, stratum coverage, missing and unclassifiable cases for each rate. Use the [legacy editorial checks](../current/decisions.md) for ordinary historical corrections and withdrawals. Verify simultaneous PHP protection changes and SQLite effects on live instances. Preserve the authority of prior human decisions.
 
 ## Historical source · e914c31
 
