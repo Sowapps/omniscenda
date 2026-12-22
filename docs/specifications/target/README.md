@@ -18,6 +18,8 @@ On a disposable copy compare all approved records, revisions, metadata, evidence
 
 Under the [22 December recovery follow-up](../../decisions/README.md), resolve the documented delegated reader, restricted OpenAPI and session gaps, handle the old composed package type explicitly, and allow scoped autonomous legacy editorial work while protecting human rulings. Apply the [qualification cases](qualification.md) and [authority requirements](decisions.md). Reproduce optional media failures and independent discography edits in [composition](composition.md). Complete missing evidence in controlled custody. Rehearse a root knowledge tree, exact delivery, address continuity and restricted recovery including media on a copy under the [publication criteria](publication.md). Verify active and withdrawn identities and fail closed on missing dependencies. Preserve the running catalogue.
 
+The [main delivery request](../../decisions/README.md) requires the full repository source tree on main and preservation of the previously working application. Compare the installed projection byte for byte, exercise both old and new clients, restore held and withdrawn content under current restrictions, and compare the final main tree with the tested tree after promotion.
+
 ## Qualification still required
 
 - Compare representative fresh and upgraded instances. Include anonymous and restricted readers, a delegated worker, reviewed corrections and export withdrawal. Capture software revision, configuration revision, evidence rights and result. Keep credentials and raw evidence private.
