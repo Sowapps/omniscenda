@@ -1,5 +1,6 @@
 """Check the wiki's visitor rendering contract with in-memory projections."""
 
+from hashlib import sha256
 from html.parser import HTMLParser
 import json
 from pathlib import Path
@@ -46,6 +47,10 @@ namespace App\PrivateV1 {
         public static array $library;
         public static ?array $state = null;
         public static function read(string $home, string $lang, bool $export, callable $build): array {
+            if (isset(self::$state['simulateOutage'])) {
+                ini_set('error_log', '/dev/null');
+                throw new \RuntimeException('Test outage');
+            }
             if (self::$state !== null) {
                 return $build(self::$state);
             }
@@ -84,7 +89,9 @@ namespace {
                 public function get(string $key): string { return $this->raw; }
             };
             $request = new Symfony\Component\HttpFoundation\Request($query, $query);
-            $response = App\PrivateV1\Visitor::serve($request, $path, $home);
+            $response = ($args['direct'] ?? false)
+                ? App\PrivateV1\PageHttp::serve($request, $path, $home)
+                : App\PrivateV1\Visitor::serve($request, $path, $home);
             $responses[] = [$response->status, $response->content, $response->headers];
         }
         echo json_encode($responses, JSON_THROW_ON_ERROR);
@@ -353,7 +360,39 @@ def history_preview_routes():
     print("Bilingual history previews passed for Tahoe, Willis, projected facts and citation suffixes.")
 
 
+def retry_controls(locale):
+    lang = locale[:2]
+    other = "fr" if lang == "en" else "en"
+    query = 'Echo <"&>'
+    url = f"/{lang}/wiki/?" + urlencode({"lang": locale, "q": query})
+    binding = sha256("\0".join([query, locale, "20"]).encode()).hexdigest()
+    stale = "0" * 64 + "-" + binding + "-1"
+    bad, changed, malformed = suggestion_routes("populated", [
+        url + "&cursor=broken", url + "&cursor=" + stale, url + "&q[]=unsafe",
+    ])
+    assert malformed[0] == 400 and "unsafe" not in malformed[1]
+    outage, api = json.loads(run_php(SERVE, APP / "src/PrivateV1", {
+        "state": {"simulateOutage": True}, "mode": "restricted", "direct": True,
+        "targets": [url, reader_search_url(locale, query)],
+    }))
+    assert "/reader/wiki." not in outage[1] and api[0] == 503
+    assert json.loads(api[1]) == {"error": (
+        "Service indisponible. Réessayez dans un instant." if lang == "fr"
+        else "Service unavailable. Try again shortly."
+    )}
+    for expected, (status, document, headers) in [(400, bad), (409, changed), (503, outage)]:
+        assert status == expected, (locale, expected, status)
+        markup = Markup(document)
+        assert markup.tags("input", name="q", value=query)
+        assert markup.tags("input", name="lang", value=locale)
+        alternate, = markup.tags("a", hreflang=other)
+        link = urlsplit(alternate["href"])
+        assert link.path == f"/{other}/wiki/" and parse_qs(link.query) == {"q": [query]}
+        assert "cursor" not in document and 'aria-invalid="true"' not in document
+
+
 def suggestion_controls(locale, mountain, lake):
+    retry_controls(locale)
     root = f"/{locale[:2]}/wiki/"
     home = root + "?" + urlencode({"lang": locale})
     search = reader_search_url(locale, mountain)
