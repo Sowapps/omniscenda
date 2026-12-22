@@ -21,7 +21,9 @@ Build the same image for development and production. Keep origins, credentials a
 | Request | Access and result |
 |---|---|
 | GET or HEAD `/readyz` | Internal probe with canonical Host, no credentials. HTTP allowed here only. 200 for accessible storage, 503 for invalid configuration or missing storage. Keep it behind the gateway. |
-| GET `/`, `/fr/wiki/`, `/en/wiki/` | The root selects a language from Accept-Language. Wiki access follows reader mode. |
+| GET or HEAD `/` | Select a language from Accept-Language. |
+| GET or HEAD `/fr`, `/en`, with or without a trailing slash | 302 to the selected wiki home, or to the legacy reader in legacy mode. The destination enforces reader access. A compatible regional lang and an unambiguous search term can be carried forward. |
+| GET or HEAD `/fr/wiki/`, `/en/wiki/` | Wiki access follows reader mode. Unknown web pages use a localized HTML 404. API errors retain their JSON contracts. |
 | GET `/workspace/` and `/openapi.json` | Sign-in shell and HTTP contract, no application credential. Private actions require a role key or a scoped account as documented for each operation. |
 | POST `/v1/session` and `/v1/session/logout` | JSON object and matching Origin. Login uses a personal bearer key. Logout uses the session. Hosted cookies are Secure, HttpOnly and SameSite Strict. |
 

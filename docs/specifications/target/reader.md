@@ -2,7 +2,7 @@
 
 ## Language entry and error rendering
 
-Under the [language entry decision](../../decisions/README.md), preserve explicit French or English on GET and HEAD language roots, redirect to the corresponding wiki home without loops and keep ordinary web errors in localized HTML. Check both slash forms, conflicting language preferences, safe handling of queries, missing pages and empty HEAD bodies. Preserve restricted access, API status and JSON errors, non-page resources and unsupported methods. Compare the hosted entry and direct application surfaces separately.
+The [language entry contract](../current/wiki.md#language-entry-and-missing-pages) covers the application and its Apache listener under the [language entry decision](../../decisions/README.md). Verify the same behavior through the external gateway with an authorized reader, including redirect chains, access denial, expired sessions and the distinction between page and API errors. Anonymous redirects to sign-in cannot establish this result.
 
 ## Catalogue on the home page
 

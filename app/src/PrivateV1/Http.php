@@ -56,7 +56,9 @@ final class Http
         } catch (Throwable) {
             $result = new JsonResponse(['error'=>'Service unavailable. Check the local installation.'], 503);
         }
-        $forms = preg_match('~^/(fr|en)/(wiki|help|history|sources)/~', $request->getPathInfo()) ? "'self'" : "'none'";
+        $pageError = $result->getStatusCode() === 404 && $result->headers->has('Content-Language');
+        $forms = $pageError || preg_match('~^/(fr|en)/(wiki|help|history|sources)/~', $request->getPathInfo())
+            ? "'self'" : "'none'";
         $result->headers->add([
             'Cache-Control'=>'no-store', 'X-Content-Type-Options'=>'nosniff', 'Referrer-Policy'=>'no-referrer',
             'Content-Security-Policy'=>"default-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action $forms; object-src 'none'",
@@ -78,11 +80,15 @@ final class Http
             }
         }
         $path = $r->getRequestUri();
-        if ($path === '/openapi.json' && in_array($r->getRealMethod(), ['GET','HEAD'], true)) {
+        $read = in_array($r->getRealMethod(), ['GET','HEAD'], true);
+        if ($path === '/openapi.json' && $read) {
             return (new JsonResponse(self::description($hosted)))->prepare($r);
         }
         $route = explode('?', $path, 2)[0];
-        if ($route === '/omniscenda.svg' && in_array($r->getRealMethod(), ['GET','HEAD'], true)) {
+        if ($read && preg_match('~\A/(fr|en)/?\z~', $route, $language)) {
+            return self::languageEntry($r, $language[1]);
+        }
+        if ($route === '/omniscenda.svg' && $read) {
             $icon = file_get_contents(dirname(__DIR__, 2) . '/public/omniscenda.svg');
             if ($icon === false) {
                 throw new \RuntimeException('Missing application icon.');
@@ -92,19 +98,22 @@ final class Http
         if (str_starts_with($route, '/v1/') || str_starts_with($route, '/v2/')) {
             return Application::route($r, $route, $home);
         }
-        if (in_array($r->getRealMethod(), ['GET','HEAD'], true) && ($screen = Application::screen($route))) {
+        if ($read && ($screen = Application::screen($route))) {
             return $screen->prepare($r);
         }
-        if (in_array($r->getRealMethod(), ['GET', 'HEAD'], true)
+        if ($read
             && ($route === '/reader' || str_starts_with($route, '/reader/') || str_starts_with($route, '/api/reader')
                 || PageHttp::handles($r, $route))) {
             $response = Visitor::serve($r, $route, $home);
+            if ($response instanceof JsonResponse && $response->getStatusCode() === 404 && self::isWebPath($route)) {
+                return self::missingPage($r, $route);
+            }
             return $response->prepare($r);
         }
         if ($hosted && $route === '/workspace/') {
             $path = '/';
         }
-        if (isset(self::FILES[$path]) && in_array($r->getRealMethod(), ['GET','HEAD'], true)) {
+        if (isset(self::FILES[$path]) && $read) {
             $file = self::FILES[$path];
             $type = match (pathinfo($file, PATHINFO_EXTENSION)) {
                 'js'=>'text/javascript', 'css'=>'text/css', 'html'=>'text/html',
@@ -114,6 +123,9 @@ final class Http
                 throw new \RuntimeException('Missing asset.');
             }
             return new Response($bytes, 200, ['Content-Type'=>"$type; charset=utf-8"]);
+        }
+        if ($read && self::isWebPath($route)) {
+            return self::missingPage($r, $route);
         }
         if ($r->getRealMethod() !== 'POST' || !preg_match('~^/api/([a-z]+)$~D', $path, $match)) {
             return new JsonResponse(['error'=>'Route unavailable.'], 404);
@@ -126,6 +138,46 @@ final class Http
             return new JsonResponse(['error'=>'Access denied.'], 401);
         }
         return new JsonResponse((new Service($home))->call($auth[1], $match[1], $r->getContent()));
+    }
+
+    private static function languageEntry(Request $request, string $language): Response
+    {
+        // Only forward an unambiguous search term and a locale compatible with the path.
+        $params = $request->query->all();
+        $segments = array_filter(explode('&', (string)$request->server->get('QUERY_STRING')), 'strlen');
+        $query = [];
+        $locale = $language;
+        if (count($params) === count($segments)) {
+            $term = $params['q'] ?? null;
+            if (is_string($term) && preg_match('/\A[^\x00-\x1f\x7f]{1,512}\z/u', $term)) {
+                $query['q'] = $term;
+            }
+            $requested = $params['lang'] ?? null;
+            if (is_string($requested) && preg_match('/\A' . $language . '-(?:[a-z]{2}|[0-9]{3})\z/i', $requested)) {
+                $locale = strtolower($requested);
+            }
+        }
+        $location = getenv('OS_PAGE_MODE') === 'legacy'
+            ? '/reader/?' . http_build_query(['lang'=>$locale] + $query, '', '&', PHP_QUERY_RFC3986)
+            : PagePaths::withLanguage("/$language/wiki/", $locale, $query);
+        return (new Response('', 302, ['Location'=>$location]))->prepare($request);
+    }
+
+    private static function isWebPath(string $path): bool
+    {
+        // Keep API namespaces, probes and file requests on their existing response paths.
+        return $path !== '/' && !preg_match('~\A/(?:api|v1|v2|media|readyz)(?:/|\z)~', $path)
+            && !str_contains(rawurldecode(basename(rtrim($path, '/'))), '.');
+    }
+
+    private static function missingPage(Request $request, string $path): Response
+    {
+        if (preg_match('~\A/(fr|en)(?:/|\z)~', $path, $language)) {
+            return PageHttp::missingPage($language[1])->prepare($request);
+        }
+        $response = PageHttp::missingPage($request->getPreferredLanguage(['en','fr']) ?? 'en');
+        $response->setVary('Accept-Language');
+        return $response->prepare($request);
     }
 
     /** Discover the local JSON surface without probing protected records or disclosing grants. */

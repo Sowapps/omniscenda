@@ -83,7 +83,7 @@ final class WikiHtml
     ): string {
         $lang = $lang === 'fr' ? 'fr' : 'en';
         $t = self::LABELS[$lang];
-        $wikiHome = "/$lang/wiki/";
+        $wikiHome = $options['homePath'] ?? "/$lang/wiki/";
         $requested = $options['contentLanguage'] ?? $lang;
         $searchUrl = PagePaths::withLanguage($wikiHome, $requested, ['q'=>$query]);
         $hasQuery = trim($query) !== '';

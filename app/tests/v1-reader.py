@@ -52,27 +52,100 @@ def invoke(home, op, data=None, *, status=200, path=None, cli=False, public=True
 
 
 def web_get(home, url, status=200):
+    headers, body = web_exchange(home, url, status=status)
+    return headers.get("location", body) if 300 <= status < 400 else body
+
+
+def web_exchange(home, url, *, status=200, method="GET", accept_language="", reader="public", pages="pages"):
     target = urlsplit(url)._replace(fragment="").geturl()
     result = subprocess.run(
         ["php", "-r", r"""
         require $argv[1] . '/vendor/autoload.php';
-        putenv('OS_READER_MODE=public');
-        putenv('OS_PAGE_MODE=pages');
+        putenv('OS_READER_MODE=' . $argv[6]);
+        putenv('OS_PAGE_MODE=' . $argv[7]);
         putenv('OS_PRIVATE_LOOPBACK=127.0.0.1');
         $request = Symfony\Component\HttpFoundation\Request::create(
-            'http://' . App\PrivateV1\Http::address() . $argv[3], 'GET', [], [], [],
-            ['REMOTE_ADDR'=>'127.0.0.1']);
+            'http://' . App\PrivateV1\Http::address() . $argv[3], $argv[4], [], [], [],
+            ['REMOTE_ADDR'=>'127.0.0.1', 'HTTP_ACCEPT_LANGUAGE'=>$argv[5]]);
         $route = new ReflectionMethod(App\PrivateV1\Http::class, 'route');
         $response = $route->invoke(null, $request, $argv[2], false);
-        echo $response->getStatusCode(), "\n",
-            $response->isRedirect() ? $response->headers->get('location') : $response->getContent();
-        """, str(APP), str(home), target],
+        echo json_encode([$response->getStatusCode(), array_map(static fn($v) => $v[0], $response->headers->all()),
+            $response->getContent()], JSON_THROW_ON_ERROR);
+        """, str(APP), str(home), target, method, accept_language, reader, pages],
         capture_output=True, text=True, timeout=25,
     )
-    assert result.returncode == 0, (url, result.stderr)
-    code, body = result.stdout.split("\n", 1)
-    assert int(code) == status, (url, code, body, result.stderr)
-    return body
+    assert result.returncode == 0, (url, method, result.stderr)
+    code, headers, body = json.loads(result.stdout)
+    assert code == status, (url, method, code, body, result.stderr)
+    return headers, body
+
+
+def navigation():
+    with tempfile.TemporaryDirectory() as directory:
+        home = Path(directory)
+        (home / "data").mkdir(mode=0o700)
+        (home / "keys").mkdir(mode=0o700)
+        hidden = article("hidden-navigation-fixture", "Hidden navigation fixture")
+        store(home, {"catalog": {hidden["id"]: dict(hidden, allowed=False)}})
+
+        for language, other, message in (("fr", "en", "Page indisponible."), ("en", "fr", "Page unavailable.")):
+            wiki = f"/{language}/wiki/"
+            for root in (f"/{language}", f"/{language}/"):
+                for method in ("GET", "HEAD"):
+                    headers, body = web_exchange(home, root, method=method, status=302, accept_language=other)
+                    assert headers["location"] == wiki and body == ""
+                headers, body = web_exchange(home, root, status=404, method="POST")
+                assert "location" not in headers and json.loads(body)["error"] == "Route unavailable."
+            for method in ("GET", "HEAD"):
+                headers, body = web_exchange(home, wiki, method=method)
+                assert "location" not in headers
+                if method == "GET":
+                    assert f'<html lang="{language}">' in body
+                else:
+                    assert body == ""
+                headers, body = web_exchange(home, wiki + hidden["id"], method=method, status=404)
+                assert headers["content-type"].startswith("text/html")
+                assert headers["content-language"] == language
+                if method == "GET":
+                    assert f"<h1>{message}</h1>" in body
+                    missing = web_exchange(home, wiki + "another-missing-page", status=404)[1]
+                    assert body == missing
+                else:
+                    assert body == ""
+            headers, body = web_exchange(home, f"/{language}/unknown-web-page?lang={other}", status=404,
+                                         accept_language=other)
+            assert headers["content-language"] == language and f"<h1>{message}</h1>" in body
+            assert f'action="{wiki}"' in body and 'href="#os-content"' in body and "unknown-web-page" not in body
+
+            headers, _ = web_exchange(home, f"/{language}", reader="restricted", status=302)
+            assert headers["location"] == wiki
+            headers, body = web_exchange(home, wiki, method="HEAD", reader="restricted", status=303)
+            assert headers["location"] == f"/reader/versions?lang={language}" and body == ""
+
+            headers, _ = web_exchange(home, f"/{language}/", pages="legacy", status=302)
+            legacy = f"/reader/?lang={language}"
+            assert headers["location"] == legacy
+            assert './entry.js' in web_exchange(home, legacy, pages="legacy")[1]
+            assert f'action="/{language}"' in web_exchange(home, wiki, status=404, pages="legacy")[1]
+            web_exchange(home, legacy, status=403, pages="legacy", reader="restricted")
+
+        for query, expected in (
+            ("?q=%C3%A9cho+%26+mix&lang=FR-CA&next=//elsewhere.invalid", "?lang=fr-ca&q=%C3%A9cho%20%26%20mix"),
+            ("?q=notes&lang=en", "?q=notes"),
+            ("?q=a&q=b", ""), ("?q[]=a", ""), ("?q=%0d%0aLocation%3Aevil", ""),
+        ):
+            headers, _ = web_exchange(home, "/fr/" + query, status=302, accept_language="en")
+            assert headers["location"] == "/fr/wiki/" + expected
+        headers, body = web_exchange(home, "/unknown-web-page", status=404, accept_language="fr")
+        assert headers["vary"] == "Accept-Language" and 'lang="fr"' in body
+        for path in ("/api/unknown", "/v1/unknown", "/v2/unknown",
+                     "/reader/missing.js", "/missing.css", "/openapi.json?ignored=yes", "/readyz", "/?ignored=yes"):
+            headers, body = web_exchange(home, path, status=404)
+            assert headers["content-type"].startswith("application/json") and json.loads(body)["error"], path
+        _, body = web_exchange(home, "/media/missing", status=404)
+        assert body == ""
+        assert web_exchange(home, "/omniscenda.svg")[0]["content-type"].startswith("image/svg+xml")
+    print("Direct language entry, localized errors, resource boundaries and reader modes passed.")
 
 
 def inherited_edition(home, state):
@@ -527,6 +600,7 @@ def extract_guard_notices():
 
 
 def main():
+    navigation()
     source_scope()
     extract_guard()
     extract_guard_notices()
@@ -683,7 +757,9 @@ def main():
 
 
 if __name__ == "__main__":
-    if sys.argv[1:] == ["--source-scope"]:
+    if sys.argv[1:] == ["--navigation"]:
+        navigation()
+    elif sys.argv[1:] == ["--source-scope"]:
         source_scope()
     elif sys.argv[1:] == ["--extract-guard"]:
         extract_guard()
