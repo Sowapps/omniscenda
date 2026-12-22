@@ -10,7 +10,7 @@ Rehearse the [paired reservations and media recovery](../current/publication.md)
 
 ## Diagram delivery
 
-Keep original instructional figures separate from evidence and private compositions. Verify the [reference attachment](../current/publication.md#knowledge-source-and-delivery), placement and installed bytes together. Rehearse a corrected subject, failed binding, removal, restricted reimport and recovery. No implicit reuse on the next revision or rollback to a stale review.
+Keep original instructional figures separate from evidence and private compositions. Verify the [reference attachment](../current/publication.md#knowledge-source-and-delivery), placement and installed bytes together. Keep the [expansion check](../current/publication.md#knowledge-source-and-delivery) for missing or altered placements, including a restricted reimport and recovery. No implicit reuse on the next revision or rollback to a stale review.
 
 ## Selective index access
 

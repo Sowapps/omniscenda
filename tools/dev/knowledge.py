@@ -1,7 +1,6 @@
 """Import a reviewed delivery, verify the reference tree or build the application projection."""
 import argparse
 import base64
-import struct
 from copy import deepcopy
 from functools import partial
 import os
@@ -390,31 +389,23 @@ def illustration_files(entries, assets, digests):
         require(isinstance(placement, dict) and set(placement) ==
                 {"id", "revision", "digest", "asset", "alt", "caption", "file"}
                 and encode(placement) == files["diagram.json"] and placement["id"] == identity
-                and type(placement["revision"]) is int and placement["revision"] > 0
-                and re.fullmatch(r"os-[a-z0-9]+(?:-[a-z0-9]+)*", placement["asset"])
-                and len(placement["asset"]) <= 64, "Invalid diagram placement.")
+                and type(placement["revision"]) is int and placement["revision"] > 0, "Invalid diagram placement.")
         file = placement["file"]
         image = files.get("diagram.png", b"")
-        require(isinstance(file, dict) and set(file) ==
-                {"mime", "sha256", "size", "dimensions", "credit", "license", "export"}
-                and file["mime"] == "image/png" and image.startswith(b"\x89PNG\r\n\x1a\n")
-                and image[12:16] == b"IHDR" and image.endswith(b"IEND\xaeB\x60\x82")
-                and file["sha256"] == DELIVERY["sha"](image) and file["size"] == len(image)
-                and len(image) <= 16 * 1024 * 1024 and type(file["export"]) is bool
-                and file["dimensions"] == dict(zip(("width", "height"), struct.unpack(">II", image[16:24])))
-                and all(0 < value <= 4096 for value in file["dimensions"].values())
-                and isinstance(file["license"], str) and 0 < len(file["license"].strip()) <= 256,
+        require(isinstance(file, dict) and "bytes" not in file and 0 < len(image) <= 16 * 1024 * 1024,
                 "Invalid diagram file.")
-        for labels in (placement["alt"], placement["caption"], file["credit"]):
-            require(isinstance(labels, dict) and set(labels) == {"fr", "en"}
-                    and all(isinstance(s, str) and s.strip() and len(s.encode()) <= 2048 for s in labels.values()),
-                    "Missing diagram attribution or reading text.")
         name, row = entries[identity]
         if placement["revision"] != row["article"]["revision"]:
             continue
         require(placement["digest"] == digests[name], "Stale diagram binding.")
         file["bytes"] = base64.b64encode(image).decode("ascii")
-        payloads[identity + ".json"] = encode(placement)
+        raw = encode(placement)
+        command = (r'require $argv[1]; $item = json_decode(stream_get_contents(STDIN), true, 9, JSON_THROW_ON_ERROR);'
+                   r'exit(App\PrivateV1\PageComposition::validBundledIllustration($item) ? 0 : 1);')
+        result = subprocess.run(["php", "-r", command, ROOT / "app/src/PrivateV1/PageComposition.php"],
+                                input=raw, timeout=30)
+        require(result.returncode == 0, "Invalid diagram file or placement.")
+        payloads[identity + ".json"] = raw
     if not payloads:
         return {}
     result = {"illustrations/" + name: raw for name, raw in payloads.items()}
@@ -458,16 +449,23 @@ def application_files(files):
     return package_verified(files, entries, project, names, depth, assets)
 
 
-def installed_files(path):
-    files = catalogue(path)
-    for name in ("markdown", "illustrations"):
-        directory = path / name
-        if directory.exists() or directory.is_symlink():
-            files.update({name + "/" + key: data for key, data in scan(directory).items()})
+def optional_directory(path, name):
+    directory = path / name
+    if not directory.exists() and not directory.is_symlink():
+        return {}
+    return {name + "/" + key: data for key, data in scan(directory).items()}
+
+
+def installed_illustrations(path):
+    files = optional_directory(path, "illustrations")
     inventory = path / "illustrations.sha256"
     if inventory.exists() or inventory.is_symlink():
         files[inventory.name] = read(inventory)
     return files
+
+
+def installed_files(path):
+    return catalogue(path) | optional_directory(path, "markdown") | installed_illustrations(path)
 
 
 def staged():
@@ -567,6 +565,9 @@ def convert(args):
     files = render(entries, project, names, depth=depth, groups=groups, assets=assets)
     built = compile_tree(files)
     compare(built, expected)
+    if expanding:
+        digests = {name: DELIVERY["sha"](built["knowledges/" + name]) for name, _ in entries.values()}
+        compare(illustration_files(entries, assets, digests), installed_illustrations(args.catalogue))
     write_once(args.output, files)
     return built
 

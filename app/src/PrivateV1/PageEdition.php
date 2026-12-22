@@ -45,7 +45,7 @@ final class PageEdition
             . ($export ? '-export' : '-read');
         $path = $slot . '.json';
         $applied = Application::catalogue($home);
-        if (!isset($applied['bundle']) && BundledKnowledge::hasIllustrationInventory()) {
+        if (!isset($applied['bundle'])) {
             $applied['bundle'] = BundledKnowledge::read();
         }
         $projection = hash('sha256', json_encode($applied, self::JSON));

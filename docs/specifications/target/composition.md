@@ -12,7 +12,7 @@ The [bundle reader](../current/composition.md#original-diagrams) handles optiona
 
 ## Illustration lifecycle checks
 
-Exercise the actual media listing, hold and release, plus restoration under restriction, with a bundled figure revision. Ensure removing the last figure cannot resurrect an earlier cached article, with and without SQLite. Check bounded PNG decoding and plain-text metadata on both delivery and read paths. Preserve authorized text on malformed input.
+Exercise the actual media listing, hold and release, plus restoration under restriction, with a bundled figure revision. Keep the [shared validation and cache checks](../current/composition.md#original-diagrams) for releases with and without SQLite. Qualify new PNG profiles separately. Preserve authorized text on malformed input.
 
 ## Regression checks
 

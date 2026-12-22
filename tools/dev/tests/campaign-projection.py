@@ -9,6 +9,7 @@ from shutil import copytree
 import subprocess
 from tempfile import TemporaryDirectory
 import unittest
+import zlib
 from unittest.mock import patch
 
 
@@ -233,6 +234,15 @@ class CampaignProjection(unittest.TestCase):
         source, installed = self.verify_installation()
         issued = f"illustrations/{FIRST}.json"
         self.assertEqual(D["decode"](installed[issued])["file"]["bytes"], base64.b64encode(image).decode())
+        # Recompute the file hash and CRC around an invalid deflate stream.
+        data = b"IDAT" + b"x" * 11
+        invalid = image[:37] + data + zlib.crc32(data).to_bytes(4, "big") + image[-12:]
+        for raw, title in ((invalid, labels), (image, dict(labels, fr="<b>Essai</b>"))):
+            info = dict(placement, caption=title, file=dict(file, size=len(raw), sha256=D["sha"](raw)))
+            bad = {"diagram.png": raw, "diagram.json": K["encode"](info)}
+            with self.assertRaisesRegex(ValueError, "Invalid diagram"):
+                K["illustration_files"]({FIRST: ("first.json", self.first)}, {FIRST: bad},
+                                        {"first.json": placement["digest"]})
         with self.assertRaisesRegex(ValueError, "Stale diagram"):
             K["illustration_files"]({FIRST: ("first.json", self.first)}, {FIRST: pair}, {"first.json": "0"*64})
         current = advance(self.first)

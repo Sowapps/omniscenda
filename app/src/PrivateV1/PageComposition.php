@@ -146,11 +146,16 @@ final class PageComposition
         ] + $file;
     }
 
+    /** Static, non-interlaced, 8-bit PNGs with no metadata or palette. */
     private static function completePng(string $bytes): bool
     {
         $end = strlen($bytes);
+        if ($end < 45 || substr($bytes, 0, 8) !== "\x89PNG\r\n\x1a\n") {
+            return false;
+        }
         $offset = 8;
-        $imageData = false;
+        $data = '';
+        $stride = $height = 0;
         while ($offset <= $end - 12) {
             $length = unpack('N', $bytes, $offset)[1];
             if ($length > $end - $offset - 12) {
@@ -158,15 +163,38 @@ final class PageComposition
             }
             $type = substr($bytes, $offset + 4, 4);
             $payload = substr($bytes, $offset + 4, $length + 4);
-            $offset += $length + 8;
-            if (hash('crc32b', $payload, true) !== substr($bytes, $offset, 4)) {
+            if (hash('crc32b', $payload, true) !== substr($bytes, $offset + $length + 8, 4)) {
                 return false;
             }
-            $offset += 4;
-            if ($type === 'IEND') {
-                return $imageData && $length === 0 && $offset === $end;
+            $offset += $length + 12;
+            if ($stride === 0) {
+                if ($type !== 'IHDR' || $length !== 13 || substr($payload, 14) !== "\0\0\0"
+                    || ord($payload[12]) !== 8) {
+                    return false;
+                }
+                $channels = [0=>1, 2=>3, 4=>2, 6=>4][ord($payload[13])] ?? 0;
+                ['width'=>$width, 'height'=>$height] = unpack('Nwidth/Nheight', $payload, 4);
+                $stride = 1 + $width * $channels;
+                if (!$channels || !$width || !$height || $width > 4096 || $height > 4096
+                    || $stride * $height > 16 * 1024 * 1024) {
+                    return false;
+                }
+            } elseif ($type === 'IDAT') {
+                $data .= substr($payload, 4);
+            } elseif ($type === 'IEND' && !$length && $offset === $end && $data !== '') {
+                $rows = @gzuncompress($data, $stride * $height);
+                if ($rows === false || strlen($rows) !== $stride * $height) {
+                    return false;
+                }
+                for ($i = 0; $i < strlen($rows); $i += $stride) {
+                    if (ord($rows[$i]) > 4) {
+                        return false;
+                    }
+                }
+                return true;
+            } else {
+                return false;
             }
-            $imageData = $imageData || ($type === 'IDAT' && $length > 0);
         }
         return false;
     }
