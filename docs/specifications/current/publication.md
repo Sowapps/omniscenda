@@ -1,5 +1,13 @@
 # Publication, custody and reuse
 
+## Publication signals
+
+The private instance owner runs `python3 -IB app/bin/publication-signals.py --home ABSOLUTE_DIRECTORY`. This read-only CLI lists eligible native decisions in the common catalogue. Its JSON `items` give the D09 decision ID, article ID and revision, and a withdrawal flag. Unavailable or unsafe stores fail. There is no HTTP exposure or Git access.
+
+The shared decision and article records form a durable signal regardless of programme, import, incidental result, request, discovery or contribution provenance. Multiple origins yield one signal. Require a controlling applied approval, matching proposal, article binding and completed subject and wiki effects. D09 also excludes a revision copied from a prior producer. The signal excludes unpublished data except explicit applied withdrawals. Recheck the live decision and projection before committing.
+
+## Release boundaries
+
 Follow each accepted decision through the applied revision and the intended public edition. Check the actual reader under its policy. Use [acquisition](acquisition.md), [the catalogue procedure](../../../app/catalogue/README.md), [reading](../../../app/manual/reader.md) and [maintenance](../../../app/manual/maintenance.md). Keep project-held support available to authorized verification separately from what the public may read or export.
 
 The repository loader verifies the inventory, overlays local state and honors local restrictions. A draft, a decision, an applied public projection, a repository entry, a hosted article and an export are distinct checkpoints. Check earlier citations, source restrictions and conflicting local identities on upgrade, withdrawal and restore. The shipped projection by itself does not contain every private decision, original evidence byte, grant or media entitlement. No subsequent release can be inferred solely from its checksum.
