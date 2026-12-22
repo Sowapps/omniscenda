@@ -28,7 +28,7 @@
     "revoked": false
   },
   "published": true,
-  "revision": 1,
+  "revision": 2,
   "sections": [
     {
       "id": "sec-1",
@@ -42,6 +42,22 @@
       "refs": [
         "source-9af76cdcc29acdcf4ddfb3e4",
         "source-71b20bf3af12322afe45b81c"
+      ]
+    },
+    {
+      "id": "sec-3",
+      "refs": [
+        "source-40a0e5f65c21329135085860",
+        "source-0aa8ab21b852a76bfbf37aed",
+        "source-b0fd1b23214c77cf8dd9f229"
+      ]
+    },
+    {
+      "id": "sec-4",
+      "refs": [
+        "source-40a0e5f65c21329135085860",
+        "source-0aa8ab21b852a76bfbf37aed",
+        "source-b0fd1b23214c77cf8dd9f229"
       ]
     }
   ],

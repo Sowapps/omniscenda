@@ -87,11 +87,13 @@ Enter a name or phrase for ordinary lookup. When **Search examples** appears bel
 | Lake | `lake depth > 100 m` | `lac profondeur ≤ 25 m` |
 | Planet | `planet volumetric mean radius > 6 000 km` | `planètes rayon moyen volumétrique ≤ 6 371,000 km` |
 
-For `bridge > 100 m`, choose length or height. Lake depth means maximum depth. In French, `fleuve` and `rivière` select those specific classifications. Use `cours d’eau` for the wider group. A subject containing a bridge does not become a bridge.
+For `bridge > 10 000 cm` or `pont > 100 000 mm`, choose length or height. Each choice keeps the operator, exact threshold and any cutoff date. Lake depth means maximum depth. In French, `fleuve` and `rivière` select those specific classifications. Use `cours d’eau` for the wider group. A subject containing a bridge does not become a bridge.
 
 For planets, enter the full property name `volumetric mean radius` or `rayon moyen volumétrique`. The comparison requires a direct, explicitly labelled fact about a planet with a visible citation. It excludes diameters, other radius definitions, dwarf planets and moons.
 
-Use `>`, `<`, `>=`, `<=`, `≥` or `≤`. Use spaces to group thousands. A comma or a point marks a decimal. Use non-negative values in metres or kilometres. Add a cutoff such as `@ 2000-01-01` to require recorded dates no later than that day. A year or month counts at its recorded precision. This is a filter on evidence in the present edition. It does not reconstruct an older catalogue.
+Use `>`, `<`, `>=`, `<=`, `≥` or `≤`. Use spaces to group thousands. A comma or a point marks a decimal. Enter non-negative thresholds in `km`, `m`, `cm` or `mm`. Full names work in English (including US spellings) and French, for example `building height > 20 000 centimeters` and `bâtiment hauteur > 200 000 millimètres`. The two thresholds are exactly 200 m. Use an inclusive operator to include equality.
+
+Add a cutoff such as `@ 2000-01-01` to require recorded dates no later than that day. A year or month counts at its recorded precision. This is a filter on evidence in the present edition. It does not reconstruct an older catalogue.
 
 Check the measurement and follow its source where available. If no eligible measurement meets the threshold, try a different value. If none are available, try a broader subject or remove the cutoff. Conflicting evidence, including a disputed range, can prevent a measurement from qualifying. A new source edition may require a fresh search.
 
@@ -99,4 +101,4 @@ When a result shows “At low water,” the depth uses the water level described
 
 ## Height and languages
 
-Try `monument > 300 m`. This filter supports metres and kilometres and distinguishes current and original height. An invalid constraint stays in the search box for correction. A competing disputed measurement excludes a monument from the comparison. Refresh the article or restart the search after an edition conflict (HTTP 409). Older revisions can lack language information. History and source details indicate the available text languages. Check the permitted uses on the source edition before reusing a citation.
+Try `monument > 300 m`. This filter distinguishes current and original height. An invalid constraint stays in the search box for correction. A competing disputed measurement excludes a monument from the comparison. Refresh the article or restart the search after an edition conflict (HTTP 409). Older revisions can lack language information. History and source details indicate the available text languages. Check the permitted uses on the source edition before reusing a citation.

@@ -1,0 +1,83 @@
+{
+  "article": {
+    "allowed": true,
+    "facts": [
+      {
+        "id": "measure",
+        "label": "Volume du cylindre circulaire droit",
+        "reason": "",
+        "refs": [
+          "source-d7a24ed418d3f46fc6462ab8"
+        ],
+        "status": "documented",
+        "value": "πr²h"
+      }
+    ],
+    "id": "article-3de52726b17a932febc368c2",
+    "kind": "subject",
+    "lang": "fr",
+    "lead": "Dans le cas usuel d’un cylindre circulaire solide, toute section parallèle aux bases est un disque de même rayon que les bases. Les centres de ces disques sont alignés.",
+    "leadRefs": [
+      "source-d7a24ed418d3f46fc6462ab8"
+    ],
+    "policy": {
+      "attribution": "Cylindre",
+      "export": false,
+      "quote": false,
+      "read": true,
+      "reference": true,
+      "revoked": false
+    },
+    "published": true,
+    "relations": [],
+    "revision": 1,
+    "sections": [
+      {
+        "heading": "Droit ou oblique",
+        "id": "sec-1",
+        "refs": [
+          "source-d7a24ed418d3f46fc6462ab8"
+        ],
+        "text": "Dans un cylindre droit, les centres des disques se succèdent le long d’une droite perpendiculaire aux bases. Dans un cylindre oblique, la droite qui les relie est inclinée par rapport à cette perpendiculaire."
+      },
+      {
+        "heading": "Volume et aires",
+        "id": "sec-2",
+        "refs": [
+          "source-d7a24ed418d3f46fc6462ab8"
+        ],
+        "text": "Pour un cylindre circulaire droit, r désigne le rayon des disques, h la hauteur et π la constante pi. Le volume vaut πr²h et l’aire latérale vaut 2πrh. Les deux disques de base ajoutent ensemble 2πr² à l’aire latérale pour former l’aire totale."
+      }
+    ],
+    "slug": "article-3de52726b17a932febc368c2",
+    "sources": [
+      {
+        "edition": "Relevé documentaire du 22 décembre 2026",
+        "id": "source-d7a24ed418d3f46fc6462ab8",
+        "locator": "https://mathworld.wolfram.com/Cylinder.html — Définition, section circulaire et formules (4) à (7)",
+        "policy": {
+          "attribution": "Wolfram MathWorld · Cylinder · Relevé documentaire du 22 décembre 2026",
+          "export": false,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "Wolfram MathWorld · Cylinder · Relevé documentaire du 22 décembre 2026",
+        "url": ""
+      }
+    ],
+    "title": "Cylindre",
+    "type": "Objet géométrique",
+    "variants": {}
+  },
+  "history": [
+    {
+      "at": "2026-12-22T07:13:53+00:00",
+      "id": "article-3de52726b17a932febc368c2",
+      "op": "correct",
+      "revision": 1
+    }
+  ],
+  "versions": []
+}

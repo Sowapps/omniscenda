@@ -1,0 +1,32 @@
+[
+  {
+    "edition": "Relevé documentaire du 22 décembre 2026",
+    "id": "source-92cc814ebe48d93816983d34",
+    "locator": "https://mathworld.wolfram.com/Quartile.html — Définition et conventions",
+    "policy": {
+      "attribution": "Wolfram MathWorld · Quartile · Relevé documentaire du 22 décembre 2026",
+      "export": false,
+      "quote": false,
+      "read": true,
+      "reference": true,
+      "revoked": false
+    },
+    "title": "Wolfram MathWorld · Quartile · Relevé documentaire du 22 décembre 2026",
+    "url": ""
+  },
+  {
+    "edition": "Relevé documentaire du 22 décembre 2026",
+    "id": "source-c34c66e73e53f7addc481e89",
+    "locator": "https://www.itl.nist.gov/div898/handbook/prc/section2/prc262.htm — Estimation et comparaison des conventions",
+    "policy": {
+      "attribution": "NIST · Percentiles · Relevé documentaire du 22 décembre 2026",
+      "export": false,
+      "quote": false,
+      "read": true,
+      "reference": true,
+      "revoked": false
+    },
+    "title": "NIST · Percentiles · Relevé documentaire du 22 décembre 2026",
+    "url": ""
+  }
+]

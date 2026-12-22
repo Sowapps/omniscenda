@@ -1,0 +1,51 @@
+{
+  "allowed": true,
+  "facts": [
+    {
+      "id": "measure",
+      "label": "Rang centile associé",
+      "reason": "",
+      "refs": [
+        "source-ee37d9eb1397acc9d256168b"
+      ],
+      "status": "documented",
+      "value": "50e centile"
+    }
+  ],
+  "id": "article-b4279060331004cb90663574",
+  "kind": "subject",
+  "lang": "fr",
+  "leadRefs": [
+    "source-ee37d9eb1397acc9d256168b",
+    "source-3151125ece987b431764afd2"
+  ],
+  "policy": {
+    "attribution": "Médiane statistique",
+    "export": false,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "revision": 1,
+  "sections": [
+    {
+      "id": "sec-1",
+      "refs": [
+        "source-ee37d9eb1397acc9d256168b",
+        "source-3151125ece987b431764afd2"
+      ]
+    },
+    {
+      "id": "sec-2",
+      "refs": [
+        "source-ee37d9eb1397acc9d256168b",
+        "source-3151125ece987b431764afd2"
+      ]
+    }
+  ],
+  "slug": "article-b4279060331004cb90663574",
+  "type": "Notion statistique",
+  "variants": {}
+}

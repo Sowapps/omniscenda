@@ -1,0 +1,51 @@
+{
+  "allowed": true,
+  "facts": [
+    {
+      "id": "measure",
+      "label": "Rayon moyen volumétrique",
+      "reason": "",
+      "refs": [
+        "source-f863390c5f2683cae95fc5a3"
+      ],
+      "status": "documented",
+      "value": "1 737,4 km"
+    }
+  ],
+  "id": "article-914d763e7e371008c1d8bc66",
+  "kind": "subject",
+  "lang": "fr",
+  "leadRefs": [
+    "source-f863390c5f2683cae95fc5a3",
+    "source-28ada79a77ca282e5426720c"
+  ],
+  "policy": {
+    "attribution": "Lune",
+    "export": false,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "revision": 1,
+  "sections": [
+    {
+      "id": "sec-1",
+      "refs": [
+        "source-f863390c5f2683cae95fc5a3",
+        "source-28ada79a77ca282e5426720c"
+      ]
+    },
+    {
+      "id": "sec-2",
+      "refs": [
+        "source-f863390c5f2683cae95fc5a3",
+        "source-28ada79a77ca282e5426720c"
+      ]
+    }
+  ],
+  "slug": "article-914d763e7e371008c1d8bc66",
+  "type": "Satellite naturel",
+  "variants": {}
+}

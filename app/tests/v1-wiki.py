@@ -294,6 +294,9 @@ def measurement_condition_routes():
         eiffel = towers[articles["tour-eiffel"]["id"]]
         assert eiffel["validFrom"] is None and eiffel["conditions"]["documentedFrom"] == "2022-03"
         assert eiffel["conditions"]["heightConvention"] == "including_antenna"
+        assert eiffel["conditions"]["contextEvidence"]["sources"] == [
+            articles["tour-eiffel"]["id"] + ":2:source-74a1b502c8873e4898607bf0"
+        ]
         assert antenna in tower_html and "2022-03" in tower_html
         assert towers[articles["tour-cn"]["id"]]["conditions"]["heightConvention"] == "base_to_antenna_tip"
         building = "bâtiment hauteur > 1 m" if lang == "fr" else "building height > 1 m"
@@ -327,6 +330,15 @@ def measurement_condition_routes():
                            for entry in result["comparisonExplanations"]["items"]), (slug, result)
 
     # A local prose correction must invalidate the condition independently of the direct fact.
+    # An unchanged paragraph is insufficient without a reviewed revision and source.
+    tower = articles["tour-eiffel"]
+    for revision in (1, 3):
+        tower["revision"] = revision
+        [response] = routes([reader_search_url("fr", "tour hauteur > 1 m")])
+        hit = next(h for h in json.loads(response)["hits"] if h["id"] == tower["id"])
+        conditions = hit["measurement"].get("conditions", {})
+        assert ("heightConvention" in conditions) == (revision == 1)
+    tower["revision"] = 2
     superior = articles["lac-superieur"]
     superior["lead"] = superior["lead"].replace("À basses eaux, sa", "Sa")
     huron = articles["lac-huron"]

@@ -1,0 +1,32 @@
+[
+  {
+    "edition": "Relevé documentaire du 22 décembre 2026",
+    "id": "source-ee37d9eb1397acc9d256168b",
+    "locator": "https://www.itl.nist.gov/div898/handbook/eda/section3/eda351.htm — Median, Cauchy distribution, robustness",
+    "policy": {
+      "attribution": "NIST · Measures of Location · Relevé documentaire du 22 décembre 2026",
+      "export": false,
+      "quote": false,
+      "read": true,
+      "reference": true,
+      "revoked": false
+    },
+    "title": "NIST · Measures of Location · Relevé documentaire du 22 décembre 2026",
+    "url": ""
+  },
+  {
+    "edition": "Relevé documentaire du 22 décembre 2026",
+    "id": "source-3151125ece987b431764afd2",
+    "locator": "https://mathworld.wolfram.com/Quartile.html — Définition, Q2",
+    "policy": {
+      "attribution": "Wolfram MathWorld · Quartile · Relevé documentaire du 22 décembre 2026",
+      "export": false,
+      "quote": false,
+      "read": true,
+      "reference": true,
+      "revoked": false
+    },
+    "title": "Wolfram MathWorld · Quartile · Relevé documentaire du 22 décembre 2026",
+    "url": ""
+  }
+]

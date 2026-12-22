@@ -1,0 +1,48 @@
+{
+  "allowed": true,
+  "facts": [
+    {
+      "id": "measure",
+      "label": "Diviseur pour n observations de même poids",
+      "reason": "",
+      "refs": [
+        "source-3543ac2c65b68907166153cb"
+      ],
+      "status": "documented",
+      "value": "n"
+    }
+  ],
+  "id": "article-356cfab9896cba0f58a80a55",
+  "kind": "subject",
+  "lang": "fr",
+  "leadRefs": [
+    "source-3543ac2c65b68907166153cb"
+  ],
+  "policy": {
+    "attribution": "Moyenne arithmétique",
+    "export": false,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "revision": 1,
+  "sections": [
+    {
+      "id": "sec-1",
+      "refs": [
+        "source-3543ac2c65b68907166153cb"
+      ]
+    },
+    {
+      "id": "sec-2",
+      "refs": [
+        "source-3543ac2c65b68907166153cb"
+      ]
+    }
+  ],
+  "slug": "article-356cfab9896cba0f58a80a55",
+  "type": "Notion statistique",
+  "variants": {}
+}

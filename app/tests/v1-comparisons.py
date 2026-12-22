@@ -53,8 +53,9 @@ try {
     MeasureQuery::parse('bridge length > 2 mi', 'en');
     throw new LogicException('Unsupported unit accepted.');
 } catch (InvalidArgumentException $e) {
-    if (!str_contains($e->getMessage(), 'bridge length > 100 m')) {
-        throw new LogicException('Correction example missing.');
+    if (!str_contains($e->getMessage(), 'bridge length > 100 m')
+        || !str_contains($e->getMessage(), 'bridge height > 100 m')) {
+        throw new LogicException('Bridge correction examples missing.');
     }
 }
 foreach (['fr', 'en'] as $lang) {
@@ -108,7 +109,7 @@ foreach (['fr', 'en'] as $lang) {
     $requested = $lang . '-ca';
     [$first, $cursor, $details] = $search->invoke(null, $pages, $query, ['limit'=>'1'], $edition, $requested);
     [$second, , $continued] = $search->invoke(
-        null, $pages, 'monument >= 0.299 km', ['limit'=>'1', 'cursor'=>$cursor], $edition, $requested
+        null, $pages, 'monument >= 29 900 cm', ['limit'=>'1', 'cursor'=>$cursor], $edition, $requested
     );
     $rejected = [];
     foreach ([
@@ -130,11 +131,15 @@ foreach (['fr', 'en'] as $lang) {
     $before = PageLibrary::build(['catalog'=>[$record['id']=>$record]], $requested, false);
     $record['sources'][1]['held'] = true;
     $after = PageLibrary::build(['catalog'=>[$record['id']=>$record]], $requested, false);
+    $bridge = $lang === 'fr' ? 'pont' : 'bridge';
+    $ambiguousQuery = "$bridge ≥ 50 000.000000000000001 mm @ 2024-02-29";
+    $ambiguous = PageSearch::lookup($pages, $ambiguousQuery, $lang);
     $explanations[$lang] = [
         'full'=>$full, 'wide'=>$wide, 'dated'=>$dated, 'restricted'=>$restricted,
         'first'=>$first, 'second'=>$second, 'details'=>$details, 'continued'=>$continued, 'rejected'=>$rejected,
         'plain'=>PageSearch::lookup($pages, 'notes', $lang),
-        'ambiguous'=>PageSearch::lookup($pages, 'bridge >= 299 m', $lang),
+        'ambiguous'=>$ambiguous,
+        'clarification'=>WikiHtml::render(null, $urls, $lang, $ambiguousQuery, [], $ambiguous),
         'above'=>PageSearch::lookup($pages, 'monument > 999 m', $lang),
         'later'=>PageSearch::lookup($pages, 'monument original > 399 m @ 2020-06-14', $lang),
         'river'=>PageSearch::lookup($pages, 'river length < 3 km @ 2024-02-29', $lang),
@@ -152,7 +157,7 @@ foreach (['fr', 'en'] as $lang) {
     $attributions[$lang] = PageSearch::lookup($request['attributedPages'][$lang], "$queryHead > 1 km", $lang);
     [$first, $cursor, $details] = $search->invoke(null, $pages, $query, ['limit'=>'1'], $edition, $requested);
     [$second, , $continued] = $search->invoke(
-        null, $pages, "$queryHead ≥ 6371000 m", ['limit'=>'1', 'cursor'=>$cursor], $edition, $requested
+        null, $pages, "$queryHead ≥ 6371000000 mm", ['limit'=>'1', 'cursor'=>$cursor], $edition, $requested
     );
     $rejected = null;
     try {
@@ -367,6 +372,23 @@ def comparison_cases():
     high = {"monument-high": "301"}
     edge = {"monument-edge": "300"}
     low = {"monument-low": "299"}
+    for lang, building, centimetres, millimetres, sep in (
+        ("en", "building height", "centimeters", "millimetres", "."),
+        ("fr", "bâtiment hauteur", "centimètres", "millimètres", ","),
+    ):
+        precise = {"building-exact-decimal": "310.000000000000000001"}
+        exact = {"building": "310"}
+        for op, value, unit, threshold, hits in (
+            (">", "31 000", centimetres, "310", precise),
+            ("<=", "310 000", millimetres, "310", exact),
+            (">=", f"31 000{sep}0000000000000001", "cm", precise["building-exact-decimal"], precise),
+            ("<", f"310 000{sep}000000000000001", "mm", precise["building-exact-decimal"], exact),
+            (">", f"310 000{sep}000000000000001", "mm", precise["building-exact-decimal"], {}),
+            (">", f"0{sep}01", "cm", "0.0001", exact | precise),
+            (">", f"0{sep}001", "mm", "0.000001", exact | precise),
+            (">", f"000{sep}000", "mm", "0", exact | precise),
+        ):
+            measure(lang, f"{building} {op} {value} {unit}", "building", "height", op, threshold, hits)
     for lang, rows in (
         ("en", [
             ("monument > 300 m", ">", "300", high),
@@ -443,6 +465,10 @@ def comparison_cases():
             {"tower": "329"}, scope="original")
     measure("en", "bridge > 100 m", "bridge", None, ">", "100")
     measure("fr", "pont ≥ 0,1 km @ 2024-02-29", "bridge", None, ">=", "100", date="2024-02-29")
+    measure("en", "bridge height above 5 000 centimetres", "bridge", "height", ">", "50",
+            {"bridge-tall": "200"})
+    measure("fr", "pont hauteur d’au plus 50 000 millimètres", "bridge", "height", "<=", "50",
+            {"bridge-long": "50"})
     measure("en", "river length < 3 km @ 2024-02-29", "river", "length", "<", "3000", date="2024-02-29")
 
     for lang, noun, rounded, boundary, wrong in (
@@ -468,8 +494,12 @@ def comparison_cases():
         add(lang, f"{query} > 1 mi", INVALID_UNIT)
 
     for lang, queries in (
-        ("en", ("monument > 300 ft", "bridge length <= 2 mi", "lake depth > 5 m²", "river length > 3 km/h")),
-        ("fr", ("monument > 300 pieds", "pont hauteur ≥ 2 cm", "lac profondeur > 5 m³", "tunnel longueur > 3 kg")),
+        ("en", ("monument > 300 ft", "bridge length <= 2 mi", "lake depth > 5 m²", "river length > 3 km/h",
+                "bridge length > 2 cm²", "bridge height > 1e3 cm", "bridge length over .5 mm",
+                "bridge length > 1,000.2 mm", "bridge height >= 1 00 cm", "bridge height = 5 cm")),
+        ("fr", ("monument > 300 pieds", "pont hauteur ≥ 2 cmm", "lac profondeur > 5 m³", "tunnel longueur > 3 kg",
+                "pont longueur > 5 mm/s", "pont hauteur > -2 mm", "pont hauteur de plus de ,5 cm",
+                "pont hauteur > 2 cm @ 2024-02-30", "pont hauteur > 2", "pont longueur et hauteur > 2 cm")),
     ):
         for query in queries:
             add(lang, query, INVALID_UNIT)
@@ -611,7 +641,21 @@ def check_explanations(results):
         assert result["details"] == result["continued"]
         assert result["rejected"] == [409, 400, 400]
         assert "comparisonExplanations" not in result["plain"]
-        assert "comparisonExplanations" not in result["ambiguous"]
+        ambiguous = result["ambiguous"]
+        assert ambiguous["hits"] == [] and "comparisonExplanations" not in ambiguous
+        assert ambiguous["comparison"] == {
+            "category": "bridge", "property": None, "operator": ">=",
+            "metres": "50.000000000000000001", "scope": "current", "asOf": "2024-02-29",
+        }
+        bridge = "pont" if lang == "fr" else "bridge"
+        properties = ("longueur", "hauteur") if lang == "fr" else ("length", "height")
+        amount = "50,000000000000000001" if lang == "fr" else "50.000000000000000001"
+        assert ambiguous["choices"] == [
+            {"property": prop, "query": f"{bridge} {label} >= {amount} m @ 2024-02-29"}
+            for prop, label in zip(("length", "height"), properties)
+        ]
+        labels = ("Longueur du pont", "Hauteur du pont") if lang == "fr" else ("Bridge length", "Bridge height")
+        assert all(label in result["clarification"] for label in labels)
         assert result["empty"]["comparisonExplanations"] == {"items": [], "truncated": False}
         assert not result["empty"]["comparison"]["comparable"]
         assert result["editionsChanged"] and result["after"]["comparisonExplanations"]["items"] == []

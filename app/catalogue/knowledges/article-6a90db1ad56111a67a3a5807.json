@@ -1,0 +1,83 @@
+{
+  "article": {
+    "allowed": true,
+    "facts": [
+      {
+        "id": "measure",
+        "label": "Nombre d’angles droits",
+        "reason": "",
+        "refs": [
+          "source-3e0d94b31fd7cf7d2c1267dd"
+        ],
+        "status": "documented",
+        "value": "4"
+      }
+    ],
+    "id": "article-6a90db1ad56111a67a3a5807",
+    "kind": "subject",
+    "lang": "fr",
+    "lead": "Dans le plan euclidien, le rectangle se définit comme un quadrilatère dont les quatre angles sont droits. Ses côtés opposés ont la même longueur deux à deux.",
+    "leadRefs": [
+      "source-3e0d94b31fd7cf7d2c1267dd"
+    ],
+    "policy": {
+      "attribution": "Rectangle",
+      "export": false,
+      "quote": false,
+      "read": true,
+      "reference": true,
+      "revoked": false
+    },
+    "published": true,
+    "relations": [],
+    "revision": 1,
+    "sections": [
+      {
+        "heading": "Longueurs et aire",
+        "id": "sec-1",
+        "refs": [
+          "source-3e0d94b31fd7cf7d2c1267dd"
+        ],
+        "text": "On note a et b les longueurs de deux côtés voisins. Elles suffisent à exprimer l’aire du rectangle, qui vaut ab, le produit de ces deux longueurs. Quand a et b sont égales, le rectangle est un carré."
+      },
+      {
+        "heading": "Diagonales et cercle",
+        "id": "sec-2",
+        "refs": [
+          "source-3e0d94b31fd7cf7d2c1267dd"
+        ],
+        "text": "Les deux diagonales ont la même longueur, √(a² + b²), la racine carrée de la somme des carrés de a et b. Les quatre sommets se trouvent sur un même cercle, dont le rayon vaut la moitié de cette longueur."
+      }
+    ],
+    "slug": "article-6a90db1ad56111a67a3a5807",
+    "sources": [
+      {
+        "edition": "Relevé documentaire du 22 décembre 2026",
+        "id": "source-3e0d94b31fd7cf7d2c1267dd",
+        "locator": "https://mathworld.wolfram.com/Rectangle.html — Définition et équations (1) à (3)",
+        "policy": {
+          "attribution": "Wolfram MathWorld · Rectangle · Relevé documentaire du 22 décembre 2026",
+          "export": false,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "Wolfram MathWorld · Rectangle · Relevé documentaire du 22 décembre 2026",
+        "url": ""
+      }
+    ],
+    "title": "Rectangle",
+    "type": "Objet géométrique",
+    "variants": {}
+  },
+  "history": [
+    {
+      "at": "2026-12-22T07:13:18+00:00",
+      "id": "article-6a90db1ad56111a67a3a5807",
+      "op": "correct",
+      "revision": 1
+    }
+  ],
+  "versions": []
+}

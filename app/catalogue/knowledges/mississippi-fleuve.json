@@ -31,7 +31,7 @@
     },
     "published": true,
     "relations": [],
-    "revision": 1,
+    "revision": 2,
     "sections": [
       {
         "heading": "Du lac Itasca au delta",
@@ -50,6 +50,23 @@
           "source-2049296976dd7a24929040bb"
         ],
         "text": "Les barges empruntent un réseau d’écluses et de barrages sur le haut Mississippi. En aval de Baton Rouge, le chenal entretenu jusqu’à Head of Passes permet aux navires de mer de desservir les ports situés entre La Nouvelle-Orléans et Baton Rouge."
+      },
+      {
+        "heading": "États riverains et fret",
+        "id": "sec-3",
+        "refs": [
+          "source-40126b37395f3b5c9bbe1827",
+          "source-0e0fb866dd2cd35d4196e8b6"
+        ],
+        "text": "Selon la NASA, dix États bordent le cours principal du Mississippi, qui sert par endroits de frontière entre eux. Il s’agit du Minnesota, du Wisconsin, de l’Iowa, de l’Illinois, du Missouri, du Kentucky, du Tennessee, de l’Arkansas, de la Louisiane et du Mississippi. Cette liste se limite au cours principal et se distingue de celle des États du bassin de drainage. Au port de Saint Paul, dans le Minnesota, des céréales arrivées par camion sont chargées sur des barges qui descendent le fleuve jusqu’à La Nouvelle-Orléans."
+      },
+      {
+        "heading": "Eau potable à Minneapolis",
+        "id": "sec-4",
+        "refs": [
+          "source-69b4a53b50dc4106268e6ff1"
+        ],
+        "text": "Minneapolis utilise aussi l’eau du Mississippi pour son alimentation en eau potable. D’après le plan municipal de gestion des ressources en eau, la prise d’eau de Minneapolis Water Works se situe à Fridley, en amont de Minneapolis. L’eau prélevée dans le fleuve y est destinée à la consommation après traitement."
       }
     ],
     "slug": "article-fe4f14083d878cda66d26950",
@@ -83,19 +100,161 @@
         },
         "title": "U.S. Geological Survey, Water Science School — Rivers of the World: World's Longest Rivers · Relevé documentaire du 21 décembre 2026",
         "url": ""
+      },
+      {
+        "edition": "Relevé documentaire du 22 décembre 2026",
+        "id": "source-40126b37395f3b5c9bbe1827",
+        "locator": "https://science.nasa.gov/earth/earth-observatory/how-rivers-shape-states-147242/ — Paragraphe sur les limites d’États du cours principal du Mississippi",
+        "policy": {
+          "attribution": "NASA Earth Observatory · How Rivers Shape States · Relevé documentaire du 22 décembre 2026",
+          "export": false,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "NASA Earth Observatory · How Rivers Shape States · Relevé documentaire du 22 décembre 2026",
+        "url": ""
+      },
+      {
+        "edition": "Relevé documentaire du 22 décembre 2026",
+        "id": "source-0e0fb866dd2cd35d4196e8b6",
+        "locator": "https://sppa.com/feed-the-world/ — Entretien avec Ben Doane, transbordement des céréales",
+        "policy": {
+          "attribution": "Saint Paul Port Authority · River Shipping Feeds the World · Relevé documentaire du 22 décembre 2026",
+          "export": false,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "Saint Paul Port Authority · River Shipping Feeds the World · Relevé documentaire du 22 décembre 2026",
+        "url": ""
+      },
+      {
+        "edition": "Relevé documentaire du 22 décembre 2026",
+        "id": "source-69b4a53b50dc4106268e6ff1",
+        "locator": "https://www2.minneapolismn.gov/media/content-assets/www2-documents/departments/Water-Resources-Management-Plan-Report.pdf#page=157 — PDF p. 157, Source Water Assessment, prise d’eau à Fridley",
+        "policy": {
+          "attribution": "Ville de Minneapolis · Water Resources Management Plan Report (2019) · Relevé documentaire du 22 décembre 2026",
+          "export": false,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "Ville de Minneapolis · Water Resources Management Plan Report (2019) · Relevé documentaire du 22 décembre 2026",
+        "url": ""
       }
     ],
     "title": "Mississippi (fleuve)",
     "type": "Fleuve",
     "variants": {}
   },
-  "versions": [],
   "history": [
     {
       "at": "2026-12-21T13:13:31+00:00",
       "id": "article-fe4f14083d878cda66d26950",
       "op": "correct",
       "revision": 1
+    },
+    {
+      "at": "2026-12-22T07:28:02+00:00",
+      "id": "article-fe4f14083d878cda66d26950",
+      "op": "correct",
+      "revision": 2
+    }
+  ],
+  "versions": [
+    {
+      "allowed": true,
+      "facts": [
+        {
+          "id": "measure",
+          "label": "Longueur totale",
+          "reason": "",
+          "refs": [
+            "source-400d774a51323ebd40c65a65"
+          ],
+          "status": "documented",
+          "value": "environ 3 780 km"
+        }
+      ],
+      "id": "article-fe4f14083d878cda66d26950",
+      "kind": "subject",
+      "lang": "fr",
+      "lead": "Le Mississippi traverse le centre des États-Unis depuis le lac Itasca jusqu’au golfe du Mexique. Le Missouri est l’un de ses affluents, tandis que le Mississippi lui-même forme une voie de navigation commerciale.",
+      "leadRefs": [
+        "source-400d774a51323ebd40c65a65",
+        "source-2049296976dd7a24929040bb"
+      ],
+      "policy": {
+        "attribution": "Mississippi (fleuve)",
+        "export": false,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "published": true,
+      "relations": [],
+      "revision": 1,
+      "sections": [
+        {
+          "heading": "Du lac Itasca au delta",
+          "id": "sec-1",
+          "refs": [
+            "source-400d774a51323ebd40c65a65",
+            "source-2049296976dd7a24929040bb"
+          ],
+          "text": "Le National Park Service estime la longueur du cours principal à environ 3 780 km, du lac Itasca à l’embouchure. Dans le delta, l’érosion et l’accumulation de sédiments peuvent faire évoluer la longueur mesurée au fil du temps."
+        },
+        {
+          "heading": "Navigation commerciale",
+          "id": "sec-2",
+          "refs": [
+            "source-400d774a51323ebd40c65a65",
+            "source-2049296976dd7a24929040bb"
+          ],
+          "text": "Les barges empruntent un réseau d’écluses et de barrages sur le haut Mississippi. En aval de Baton Rouge, le chenal entretenu jusqu’à Head of Passes permet aux navires de mer de desservir les ports situés entre La Nouvelle-Orléans et Baton Rouge."
+        }
+      ],
+      "slug": "article-fe4f14083d878cda66d26950",
+      "sources": [
+        {
+          "edition": "Relevé documentaire du 21 décembre 2026",
+          "id": "source-400d774a51323ebd40c65a65",
+          "locator": "https://www.nps.gov/miss/riverfacts.htm — « Introduction to the River », premier et troisième paragraphes ; « Dimensions », sous-section « Length » ; paragraphe sur le chenal de navigation avant « Background Information ». Page mise à jour le 16 juin 2026",
+          "policy": {
+            "attribution": "National Park Service, Mississippi National River & Recreation Area — Mississippi River Facts · Relevé documentaire du 21 décembre 2026",
+            "export": false,
+            "quote": false,
+            "read": true,
+            "reference": true,
+            "revoked": false
+          },
+          "title": "National Park Service, Mississippi National River & Recreation Area — Mississippi River Facts · Relevé documentaire du 21 décembre 2026",
+          "url": ""
+        },
+        {
+          "edition": "Relevé documentaire du 21 décembre 2026",
+          "id": "source-2049296976dd7a24929040bb",
+          "locator": "https://www.usgs.gov/water-science-school/science/rivers-world-worlds-longest-rivers — Liste « United States and Canada », entrée « Mississippi », et paragraphes précédant les listes. Page datée du 17 septembre 2026",
+          "policy": {
+            "attribution": "U.S. Geological Survey, Water Science School — Rivers of the World: World's Longest Rivers · Relevé documentaire du 21 décembre 2026",
+            "export": false,
+            "quote": false,
+            "read": true,
+            "reference": true,
+            "revoked": false
+          },
+          "title": "U.S. Geological Survey, Water Science School — Rivers of the World: World's Longest Rivers · Relevé documentaire du 21 décembre 2026",
+          "url": ""
+        }
+      ],
+      "title": "Mississippi (fleuve)",
+      "type": "Fleuve",
+      "variants": {}
     }
   ]
 }

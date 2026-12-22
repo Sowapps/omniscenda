@@ -1,0 +1,101 @@
+{
+  "article": {
+    "allowed": true,
+    "facts": [
+      {
+        "id": "measure",
+        "label": "Calcul à partir des quartiles",
+        "reason": "",
+        "refs": [
+          "source-bfa2e7becaf2903cf2668c9d"
+        ],
+        "status": "documented",
+        "value": "Q3 − Q1"
+      }
+    ],
+    "id": "article-b6a9acbfc0d39832060ad50e",
+    "kind": "subject",
+    "lang": "fr",
+    "lead": "L’écart interquartile est la différence entre le troisième quartile, au 75e centile, et le premier quartile, au 25e centile. Il s’exprime dans l’unité des observations.",
+    "leadRefs": [
+      "source-bfa2e7becaf2903cf2668c9d",
+      "source-27676c3236984c067b6256cc"
+    ],
+    "policy": {
+      "attribution": "Écart interquartile",
+      "export": false,
+      "quote": false,
+      "read": true,
+      "reference": true,
+      "revoked": false
+    },
+    "published": true,
+    "relations": [],
+    "revision": 1,
+    "sections": [
+      {
+        "heading": "Mesurer le milieu",
+        "id": "sec-1",
+        "refs": [
+          "source-bfa2e7becaf2903cf2668c9d",
+          "source-27676c3236984c067b6256cc"
+        ],
+        "text": "Cet écart mesure l’étalement de la moitié centrale des données. Il est peu sensible aux valeurs très éloignées du centre. Si le premier quartile vaut 12 minutes et le troisième 20 minutes, l’écart interquartile vaut 8 minutes."
+      },
+      {
+        "heading": "Délimiter la lecture",
+        "id": "sec-2",
+        "refs": [
+          "source-bfa2e7becaf2903cf2668c9d",
+          "source-27676c3236984c067b6256cc"
+        ],
+        "text": "Dans cet exemple, les 8 minutes renseignent peu sur les extrémités de la distribution. Le temps maximal reste inconnu à partir de ce seul écart. Sur une série finie, la valeur obtenue peut aussi dépendre de la convention de calcul des quartiles."
+      }
+    ],
+    "slug": "article-b6a9acbfc0d39832060ad50e",
+    "sources": [
+      {
+        "edition": "Relevé documentaire du 22 décembre 2026",
+        "id": "source-bfa2e7becaf2903cf2668c9d",
+        "locator": "https://www.itl.nist.gov/div898/handbook/eda/section3/eda356.htm — Interquartile range",
+        "policy": {
+          "attribution": "NIST · Measures of Scale · Relevé documentaire du 22 décembre 2026",
+          "export": false,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "NIST · Measures of Scale · Relevé documentaire du 22 décembre 2026",
+        "url": ""
+      },
+      {
+        "edition": "Relevé documentaire du 22 décembre 2026",
+        "id": "source-27676c3236984c067b6256cc",
+        "locator": "https://mathworld.wolfram.com/Quartile.html — Définition et conventions",
+        "policy": {
+          "attribution": "Wolfram MathWorld · Quartile · Relevé documentaire du 22 décembre 2026",
+          "export": false,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "Wolfram MathWorld · Quartile · Relevé documentaire du 22 décembre 2026",
+        "url": ""
+      }
+    ],
+    "title": "Écart interquartile",
+    "type": "Notion statistique",
+    "variants": {}
+  },
+  "history": [
+    {
+      "at": "2026-12-22T07:18:27+00:00",
+      "id": "article-b6a9acbfc0d39832060ad50e",
+      "op": "correct",
+      "revision": 1
+    }
+  ],
+  "versions": []
+}

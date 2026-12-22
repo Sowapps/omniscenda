@@ -1,0 +1,48 @@
+{
+  "allowed": true,
+  "facts": [
+    {
+      "id": "measure",
+      "label": "Somme des distances aux foyers",
+      "reason": "",
+      "refs": [
+        "source-9e4624c700802d3af048b213"
+      ],
+      "status": "documented",
+      "value": "2a, avec a le demi-grand axe"
+    }
+  ],
+  "id": "article-c432c6591a24f5add2fa663d",
+  "kind": "subject",
+  "lang": "fr",
+  "leadRefs": [
+    "source-9e4624c700802d3af048b213"
+  ],
+  "policy": {
+    "attribution": "Ellipse",
+    "export": false,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "revision": 1,
+  "sections": [
+    {
+      "id": "sec-1",
+      "refs": [
+        "source-9e4624c700802d3af048b213"
+      ]
+    },
+    {
+      "id": "sec-2",
+      "refs": [
+        "source-9e4624c700802d3af048b213"
+      ]
+    }
+  ],
+  "slug": "article-c432c6591a24f5add2fa663d",
+  "type": "Objet géométrique",
+  "variants": {}
+}

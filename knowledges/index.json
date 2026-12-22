@@ -92,13 +92,53 @@
       ]
     ],
     [
+      "carre-geometrique",
+      "article-a88a3833b93b9749c69ee608",
+      "article-a88a3833b93b9749c69ee608.json",
+      [
+        "article",
+        "history",
+        "versions"
+      ]
+    ],
+    [
+      "cercle",
+      "article-845574402774fe14f82c4733",
+      "article-845574402774fe14f82c4733.json",
+      [
+        "article",
+        "history",
+        "versions"
+      ]
+    ],
+    [
       "code-de-hammurabi",
       "article-8fecfecc01e5fb4f61c413cc",
       "code-de-hammurabi.json",
       [
         "article",
-        "versions",
-        "history"
+        "history",
+        "versions"
+      ]
+    ],
+    [
+      "coefficient-de-correlation",
+      "article-695c4cee526074bc97eb1711",
+      "article-695c4cee526074bc97eb1711.json",
+      [
+        "article",
+        "history",
+        "versions"
+      ]
+    ],
+    [
+      "cone",
+      "article-122d34af10005ee3c924f384",
+      "article-122d34af10005ee3c924f384.json",
+      [
+        "article",
+        "history",
+        "versions"
       ]
     ],
     [
@@ -142,6 +182,16 @@
       ]
     ],
     [
+      "cylindre",
+      "article-3de52726b17a932febc368c2",
+      "article-3de52726b17a932febc368c2.json",
+      [
+        "article",
+        "history",
+        "versions"
+      ]
+    ],
+    [
       "declaration-d-independance-des-treize-colonies-britanniques-d-amerique-1776",
       "article-9da55053b44827350e540201",
       "declaration-d-independance-des-treize-colonies-britanniques-d-amerique-1776.json",
@@ -169,6 +219,36 @@
         "article",
         "versions",
         "history"
+      ]
+    ],
+    [
+      "ecart-interquartile",
+      "article-b6a9acbfc0d39832060ad50e",
+      "article-b6a9acbfc0d39832060ad50e.json",
+      [
+        "article",
+        "history",
+        "versions"
+      ]
+    ],
+    [
+      "ecart-type",
+      "article-f43e4ef838370e27481956fd",
+      "article-f43e4ef838370e27481956fd.json",
+      [
+        "article",
+        "history",
+        "versions"
+      ]
+    ],
+    [
+      "ellipse",
+      "article-c432c6591a24f5add2fa663d",
+      "article-c432c6591a24f5add2fa663d.json",
+      [
+        "article",
+        "history",
+        "versions"
       ]
     ],
     [
@@ -215,6 +295,16 @@
       "horloge-atomique",
       "article-e4dc80e549e53d0fa14e148b",
       "article-e4dc80e549e53d0fa14e148b.json",
+      [
+        "article",
+        "history",
+        "versions"
+      ]
+    ],
+    [
+      "intervalle-de-confiance",
+      "article-a5298034c6ead926b6e934a8",
+      "article-a5298034c6ead926b6e934a8.json",
       [
         "article",
         "history",
@@ -447,8 +537,8 @@
       "lune.json",
       [
         "article",
-        "versions",
-        "history"
+        "history",
+        "versions"
       ]
     ],
     [
@@ -459,6 +549,16 @@
         "article",
         "versions",
         "history"
+      ]
+    ],
+    [
+      "mediane-statistique",
+      "article-b4279060331004cb90663574",
+      "article-b4279060331004cb90663574.json",
+      [
+        "article",
+        "history",
+        "versions"
       ]
     ],
     [
@@ -477,8 +577,8 @@
       "mississippi-fleuve.json",
       [
         "article",
-        "versions",
-        "history"
+        "history",
+        "versions"
       ]
     ],
     [
@@ -492,6 +592,16 @@
       ]
     ],
     [
+      "mode-statistique",
+      "article-26287f0af78a6c7a4d24049d",
+      "article-26287f0af78a6c7a4d24049d.json",
+      [
+        "article",
+        "history",
+        "versions"
+      ]
+    ],
+    [
       "mont-whitney",
       "article-098fdf58d6ba713a5ec929d2",
       "mont-whitney.json",
@@ -502,6 +612,26 @@
       ]
     ],
     [
+      "moyenne-arithmetique",
+      "article-356cfab9896cba0f58a80a55",
+      "article-356cfab9896cba0f58a80a55.json",
+      [
+        "article",
+        "history",
+        "versions"
+      ]
+    ],
+    [
+      "moyenne-ponderee",
+      "article-a15967a9b9ec39072b916f1c",
+      "article-a15967a9b9ec39072b916f1c.json",
+      [
+        "article",
+        "history",
+        "versions"
+      ]
+    ],
+    [
       "neptune",
       "article-1b0b3f439882e4d459206acd",
       "neptune.json",
@@ -509,6 +639,16 @@
         "article",
         "versions",
         "history"
+      ]
+    ],
+    [
+      "parallelogramme",
+      "article-18b60b9b184f09cd42c40335",
+      "article-18b60b9b184f09cd42c40335.json",
+      [
+        "article",
+        "history",
+        "versions"
       ]
     ],
     [
@@ -547,8 +687,8 @@
       "pont-du-golden-gate.json",
       [
         "article",
-        "versions",
-        "history"
+        "history",
+        "versions"
       ]
     ],
     [
@@ -582,9 +722,29 @@
       ]
     ],
     [
+      "quartile",
+      "article-6d410fb93fe53cdfef42057a",
+      "article-6d410fb93fe53cdfef42057a.json",
+      [
+        "article",
+        "history",
+        "versions"
+      ]
+    ],
+    [
       "radiotelescope",
       "article-8cd74f7b97e25df9cfc91f9a",
       "article-8cd74f7b97e25df9cfc91f9a.json",
+      [
+        "article",
+        "history",
+        "versions"
+      ]
+    ],
+    [
+      "rectangle",
+      "article-6a90db1ad56111a67a3a5807",
+      "article-6a90db1ad56111a67a3a5807.json",
       [
         "article",
         "history",
@@ -647,8 +807,8 @@
       "rfc-8259-format-d-echange-de-donnees-json.json",
       [
         "article",
-        "versions",
-        "history"
+        "history",
+        "versions"
       ]
     ],
     [
@@ -757,14 +917,24 @@
       "soleil.json",
       [
         "article",
-        "versions",
-        "history"
+        "history",
+        "versions"
       ]
     ],
     [
       "spectroscope",
       "article-291dce50e1397f7a8ce378eb",
       "article-291dce50e1397f7a8ce378eb.json",
+      [
+        "article",
+        "history",
+        "versions"
+      ]
+    ],
+    [
+      "sphere",
+      "article-292941d9f6883d00a23e7184",
+      "article-292941d9f6883d00a23e7184.json",
       [
         "article",
         "history",
@@ -817,8 +987,18 @@
       "terre.json",
       [
         "article",
-        "versions",
-        "history"
+        "history",
+        "versions"
+      ]
+    ],
+    [
+      "tetraedre",
+      "article-010a100c0c8c9272d1e8419b",
+      "article-010a100c0c8c9272d1e8419b.json",
+      [
+        "article",
+        "history",
+        "versions"
       ]
     ],
     [
@@ -857,8 +1037,8 @@
       "tour-eiffel.json",
       [
         "article",
-        "versions",
-        "history"
+        "history",
+        "versions"
       ]
     ],
     [
@@ -892,6 +1072,16 @@
       ]
     ],
     [
+      "triangle",
+      "article-5f75ba1c43b26958d99a08c4",
+      "article-5f75ba1c43b26958d99a08c4.json",
+      [
+        "article",
+        "history",
+        "versions"
+      ]
+    ],
+    [
       "tunnel-de-zion-mount-carmel",
       "article-da03b0a3277509601a084191",
       "tunnel-de-zion-mount-carmel.json",
@@ -917,8 +1107,8 @@
       "tunnel-sous-la-manche.json",
       [
         "article",
-        "versions",
-        "history"
+        "history",
+        "versions"
       ]
     ],
     [
@@ -937,14 +1127,24 @@
       "uranus.json",
       [
         "article",
-        "versions",
-        "history"
+        "history",
+        "versions"
       ]
     ],
     [
       "utf-8",
       "article-3a30e7b01697bff36a735c69",
       "article-3a30e7b01697bff36a735c69.json",
+      [
+        "article",
+        "history",
+        "versions"
+      ]
+    ],
+    [
+      "variance",
+      "article-0cf85dffe244a90a5fd609c5",
+      "article-0cf85dffe244a90a5fd609c5.json",
       [
         "article",
         "history",

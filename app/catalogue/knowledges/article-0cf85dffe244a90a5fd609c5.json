@@ -1,0 +1,83 @@
+{
+  "article": {
+    "allowed": true,
+    "facts": [
+      {
+        "id": "measure",
+        "label": "Diviseur de la variance corrigée d’un échantillon de taille n > 1",
+        "reason": "",
+        "refs": [
+          "source-4eeecf0833be1a8405cb58d2"
+        ],
+        "status": "documented",
+        "value": "n − 1"
+      }
+    ],
+    "id": "article-0cf85dffe244a90a5fd609c5",
+    "kind": "subject",
+    "lang": "fr",
+    "lead": "La variance corrigée mesure la dispersion d’un échantillon autour de sa moyenne. Elle s’exprime dans le carré de l’unité des observations.",
+    "leadRefs": [
+      "source-4eeecf0833be1a8405cb58d2"
+    ],
+    "policy": {
+      "attribution": "Variance",
+      "export": false,
+      "quote": false,
+      "read": true,
+      "reference": true,
+      "revoked": false
+    },
+    "published": true,
+    "relations": [],
+    "revision": 1,
+    "sections": [
+      {
+        "heading": "Calculer la variance",
+        "id": "sec-1",
+        "refs": [
+          "source-4eeecf0833be1a8405cb58d2"
+        ],
+        "text": "Pour n observations, avec n supérieur à un, on additionne les carrés des écarts à la moyenne et on divise par n moins un. Les carrés empêchent les écarts de signes opposés de se compenser. Pour 2 et 4 mètres, la moyenne est de 3 mètres, les carrés valent chacun 1 mètre carré et la variance corrigée vaut 2 mètres carrés."
+      },
+      {
+        "heading": "Interpréter la dispersion",
+        "id": "sec-2",
+        "refs": [
+          "source-4eeecf0833be1a8405cb58d2"
+        ],
+        "text": "Elle résume la dispersion si aucun écart ne domine. Une valeur extrême peut toutefois dominer le résultat et donner une impression trompeuse de la dispersion des autres observations. Sa racine, l’écart type, rétablit l’unité initiale."
+      }
+    ],
+    "slug": "article-0cf85dffe244a90a5fd609c5",
+    "sources": [
+      {
+        "edition": "Relevé documentaire du 22 décembre 2026",
+        "id": "source-4eeecf0833be1a8405cb58d2",
+        "locator": "https://www.itl.nist.gov/div898/handbook/eda/section3/eda356.htm — Variance et standard deviation",
+        "policy": {
+          "attribution": "NIST · Measures of Scale · Relevé documentaire du 22 décembre 2026",
+          "export": false,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "NIST · Measures of Scale · Relevé documentaire du 22 décembre 2026",
+        "url": ""
+      }
+    ],
+    "title": "Variance",
+    "type": "Notion statistique",
+    "variants": {}
+  },
+  "history": [
+    {
+      "at": "2026-12-22T07:18:46+00:00",
+      "id": "article-0cf85dffe244a90a5fd609c5",
+      "op": "correct",
+      "revision": 1
+    }
+  ],
+  "versions": []
+}
