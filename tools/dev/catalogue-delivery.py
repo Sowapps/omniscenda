@@ -161,7 +161,11 @@ def entry_revisions(entry, identity):
 
 
 def inventory(files):
-    return "".join(f"{sha(data)}  {name}\n" for name, data in sorted(files.items())).encode("ascii")
+    return inventory_from_digests({name: sha(data) for name, data in files.items()})
+
+
+def inventory_from_digests(digests):
+    return "".join(f"{digest}  {name}\n" for name, digest in sorted(digests.items())).encode("ascii")
 
 
 def load_inventory(root):

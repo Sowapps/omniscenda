@@ -12,7 +12,7 @@ Rehearse the [paired reservations and media recovery](../current/publication.md)
 
 The [supervised synchronizer](../current/publication.md#supervised-synchronization) follows applied publications from programme, import, incidental result, request, discovery and contribution without preparing another campaign. The [application signal](../current/publication.md#publication-signals) covers the common catalogue. Exercise delivery across all six origins and interruption points. Only the trusted supervisor may commit locally on a dedicated branch. Keep Git and credentials out of the web service. Require a reviewed base, exact public revision and independent access and effect checks. Serialize writers, reconcile interrupted or repeated delivery, refuse superseded work and preserve withdrawal and restoration history. Synchronize reference, generated reading views, relationships, installed catalogue and contract together. No automatic push or merge.
 
-Maintain [targeted generation](../current/publication.md#targeted-generation) and complete fallback. Recheck byte equality and volumes on evolving historical and asset dependencies. Investigate smaller baseline reads before extrapolating beyond 10,000 subjects.
+Maintain [targeted generation](../current/publication.md#targeted-generation) and complete fallback with a shared renderer. Recheck byte equality and volumes on evolving historical and asset dependencies. Investigate smaller baseline reads before extrapolating beyond 10,000 subjects.
 
 ## Storage scale and repository publication
 

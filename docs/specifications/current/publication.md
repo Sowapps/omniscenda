@@ -8,7 +8,7 @@ The shared decision and article records form a durable signal regardless of prog
 
 ## Targeted generation
 
-After verifying the full parent and inventory, the [projection](../../../tools/dev/campaign-projection.py) regenerates affected records, incoming links, navigation, current and historic Markdown and application metadata. It returns replacements and deletions. Pass `mode="full"` to rebuild from the same authorized input. Both paths reject inconsistent history and links without writing the checkout.
+After verifying the full parent and inventory, the [projection](../../../tools/dev/campaign-projection.py) regenerates affected records, incoming links, navigation, current and historic Markdown and application metadata. Both modes share the [page renderer](../../../tools/dev/knowledge-navigation.py) and inventory serializer. The targeted mode selects affected pages and reuses unchanged digests. It returns replacements and deletions. Pass `mode="full"` to rebuild from the same authorized input. Both paths reject inconsistent history and links without writing the checkout.
 
 Run `python3 -IB tools/dev/tests/benchmark-campaign-projection.py --installed 1000 10000` for one change on copies of the installed edition and synthetic trees. Compare the output byte for byte. The benchmark reports logical bytes read and rewritten and elapsed projection and write time. It excludes Git and distribution. The full baseline and shared indexes still grow with the catalogue.
 
