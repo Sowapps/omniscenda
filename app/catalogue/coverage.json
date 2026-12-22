@@ -818,8 +818,8 @@
       "questionFr": "Quelle est la définition et à quels problèmes s’applique-t-elle ?",
       "articleId": "article-c82c1bfcfc57899acf0aa886",
       "articleTitle": "Nombre réel",
-      "articleRevision": 1,
-      "articleSha256": "af2eee4206e345c4f7b0a7fbc00275cdcd08c48cced051e06ecfc5d33cb1dad8",
+      "articleRevision": 2,
+      "articleSha256": "cc4d8f22172f9418dd0f9ca0e29baf8c748c9d1754951330a6c6049c76c38b00",
       "match": {
         "kind": "literal"
       },
@@ -1218,8 +1218,8 @@
       "questionFr": "Quel mécanisme physique explique ce phénomène optique ?",
       "articleId": "article-03c60666cae628eef97dee01",
       "articleTitle": "Diffraction",
-      "articleRevision": 1,
-      "articleSha256": "f33ee2e0a75e827c91cd55184a339416119386c0d60c3fd29d4bcaa871ea9801",
+      "articleRevision": 2,
+      "articleSha256": "66a9f010da7bacce5ba620cbc07b36107ef17fa4b550dcdebcb320776cdaf2b1",
       "match": {
         "kind": "literal"
       },

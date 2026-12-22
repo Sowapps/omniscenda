@@ -6,7 +6,7 @@ Each delivery advances the regression baseline with the [installed inventory](..
 
 ## Numbers and optics
 
-The [installed edition](../current/acquisition.md) covers the first four number and first four optics questions. Preserve the subject, decision and cited passages on corrections. Recheck the geometric model, grazing limit and wavelength domain if the examples change.
+The [installed edition](../current/acquisition.md) covers the first four number and first four optics questions. Preserve the subject, decision and cited passages on corrections. Preserve the measured interval and uniform illumination assumptions of the second revisions. Recheck the geometric model, grazing limit and wavelength domain if the examples change.
 
 ## Next acquisition priorities
 
