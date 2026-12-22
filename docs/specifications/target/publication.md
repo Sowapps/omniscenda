@@ -8,6 +8,10 @@ The static inventory supplies a baseline. Local holds, source uses, restoration 
 
 Rehearse the [paired reservations and media recovery](../current/publication.md) with later notices and real media on each successor host. Compare live redirects, denials, package media types, cached results and restore permissions before activating an instance.
 
+## Diagram delivery
+
+Keep original instructional figures separate from evidence and private compositions. Verify the [reference attachment](../current/publication.md#knowledge-source-and-delivery), placement and installed bytes together. Rehearse a corrected subject, failed binding, removal, restricted reimport and recovery. No implicit reuse on the next revision or rollback to a stale review.
+
 ## Selective index access
 
 Reduce logical reads and changed index bytes for a local edit. Retain a verified complete reference and a full rebuild fallback. Reuse shared rendering, forbid stale dependencies and measure real byte counts, cold and repeated operation on 132, 1,000 and 10,000 subjects. Verification must include changes to titles, incoming links, histories, rights, assets and restoration. Keep D01 and four-level stable paths.

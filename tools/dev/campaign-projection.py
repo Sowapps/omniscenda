@@ -90,10 +90,11 @@ def commit_files(git, base):
             source[path.removeprefix("knowledges/")] = object_id
         elif path.startswith("app/catalogue/"):
             name = path.removeprefix("app/catalogue/")
-            if name in (KNOWLEDGE["MANIFEST"], KNOWLEDGE["PROJECT"]) or name.startswith(("knowledges/", "markdown/")):
+            if (name in (KNOWLEDGE["MANIFEST"], KNOWLEDGE["PROJECT"]) or KNOWLEDGE["is_illustration"](name)
+                    or name.startswith(("knowledges/", "markdown/"))):
                 installed[name] = object_id
             else:
-                require(name not in ("knowledges", "markdown"), "Expected a real catalogue directory.")
+                require(name not in ("knowledges", "markdown", "illustrations"), "Expected a real catalogue directory.")
 
     require("index.json" in source and KNOWLEDGE["MANIFEST"] in installed
             and KNOWLEDGE["PROJECT"] in installed, "Incomplete pinned catalogue.")
@@ -143,7 +144,7 @@ def project_files(source, installed, snapshot, scope, groups, omissions, *, mode
             "Expected an explicit map of revision omissions.")
     before, raw_project, names, depth, previous_groups, assets = KNOWLEDGE["reference"](source)
     require(depth == KNOWLEDGE["DEFAULT_DEPTH"], "Expected the four-level reference catalogue.")
-    KNOWLEDGE["compare"](KNOWLEDGE["package_verified"](source, before, raw_project, names, depth), installed)
+    KNOWLEDGE["compare"](KNOWLEDGE["package_verified"](source, before, raw_project, names, depth, assets), installed)
 
     files = {filename: installed["knowledges/" + filename] for filename, _ in before.values()}
     planned, changes = DELIVERY["plan"](snapshot, scope, files, before, restored=restored)
@@ -182,7 +183,7 @@ def project_files(source, installed, snapshot, scope, groups, omissions, *, mode
         expected = KNOWLEDGE["catalogue_files"](planned, DELIVERY["inventory"](planned), raw_project)
         KNOWLEDGE["compare"](expected,
                              {name: raw for name, raw in next_installed.items()
-                              if not name.startswith("markdown/")})
+                              if not name.startswith("markdown/") and not KNOWLEDGE["is_illustration"](name)})
     else:
         next_source, next_installed = regenerate(
             KNOWLEDGE, installed, before, entries, names, depth, previous_groups, next_groups,

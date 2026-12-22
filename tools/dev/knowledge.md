@@ -10,9 +10,9 @@ The index stores the format and depth once. Each entry retains its original alia
 | README.md | Generated full text with citations, navigation and history. |
 | history.json | Ordered public events. |
 | revisions/ | Earlier revision numbers with their structured articles and generated reading views. |
-| assets/ | Optional repository attachments. The local index.json maps each safe lowercase filename to its SHA-256 digest. Keep only reviewed files here. A missing, altered or unlisted attachment fails verification. Assets remain outside the application delivery. |
+| assets/ | Optional repository attachments. The local index.json maps each safe lowercase filename to its SHA-256 digest. Keep only reviewed files here. A missing, altered or unlisted attachment fails verification. Only a reviewed diagram.json with diagram.png can enter the optional illustration inventory. All other attachments stay outside the application. |
 
-For the separate project article, bilingual metadata is the source. Its two Markdown pages are verified reading views. The 1,000 research prompts and coverage assessments retain their own [workflow](../../app/catalogue/README.md). The current approved articles have no bundled binary dependencies. Keep private evidence, composition media, history restrictions and [reserved routes](catalogue-routes.md) in controlled custody.
+For the separate project article, bilingual metadata is the source. Its two Markdown pages are verified reading views. The 1,000 research prompts and coverage assessments retain their own [workflow](../../app/catalogue/README.md). The diagram metadata binds id, revision, digest of the installed article, asset, bilingual alt and caption, and file attributes. Use the reviewed PNG with its MIME type, SHA-256, byte size, dimensions, credits, licence scope and export decision. Build supplies bytes in base64. Remove both source attachments and their inventory entries to unpublish. Rebuild and compare the entire package before replacing the installed edition. A revision change removes the placement until the next review. Keep private evidence, composition media, history restrictions and [reserved routes](catalogue-routes.md) in controlled custody.
 
 ## Wiki reading copies
 

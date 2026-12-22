@@ -1,5 +1,6 @@
 """Exercise campaign projection on disposable copies of both catalogue trees."""
 
+import base64
 from copy import deepcopy
 import os
 from pathlib import Path
@@ -196,6 +197,30 @@ class CampaignProjection(unittest.TestCase):
         current = advance(self.first)
         with self.assertRaisesRegex(ValueError, "Only an added subject"):
             self.checked_project(snapshot(current), {FIRST: self.allow("upsert")}, {FIRST: GROUP})
+
+    def test_illustration_is_not_inherited_by_a_correction(self):
+        image = base64.b64decode("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII=")
+        labels = {"fr": "Essai", "en": "Test"}
+        file = dict(mime="image/png", sha256=D["sha"](image), size=len(image), dimensions=dict(width=1, height=1),
+                    credit=labels, license="Fixture", export=False)
+        article = self.root / "app/catalogue/knowledges/first.json"
+        placement = dict(id=FIRST, revision=1, digest=D["sha"](article.read_bytes()), asset="os-example",
+                         alt=labels, caption=labels, file=file)
+        pair = {"diagram.png": image, "diagram.json": K["encode"](placement)}
+        pair["index.json"] = K["encode"]({key: D["sha"](value) for key, value in pair.items()})
+        self.generate(assets={FIRST: pair})
+        source, installed = self.verify_installation()
+        issued = f"illustrations/{FIRST}.json"
+        self.assertEqual(D["decode"](installed[issued])["file"]["bytes"], base64.b64encode(image).decode())
+        with self.assertRaisesRegex(ValueError, "Stale diagram"):
+            K["illustration_files"]({FIRST: ("first.json", self.first)}, {FIRST: pair}, {"first.json": "0"*64})
+        current = advance(self.first)
+        delta = self.checked_project(snapshot(current), {FIRST: self.allow("upsert")})
+        self.assertIsNone(delta["app/catalogue/" + issued])
+        self.assertIsNone(delta["app/catalogue/illustrations.sha256"])
+        self.assertFalse(any("/assets/" in name for name in delta))
+        self.apply(delta)
+        self.verify_installation()
 
     def test_correction_retains_identity_history_and_assets(self):
         attachment = b"Reviewed asset\x00"

@@ -1,5 +1,7 @@
 """Import a reviewed delivery, verify the reference tree or build the application projection."""
 import argparse
+import base64
+import struct
 from copy import deepcopy
 from functools import partial
 import os
@@ -378,7 +380,53 @@ def reading_index(installed):
     return items
 
 
-def package_verified(files, entries, project, names, depth):
+def illustration_files(entries, assets, digests):
+    """Issue only the reviewed pair for the exact installed article."""
+    payloads = {}
+    for identity, files in assets.items():
+        if "diagram.json" not in files:
+            continue
+        placement = decode(files["diagram.json"])
+        require(isinstance(placement, dict) and set(placement) ==
+                {"id", "revision", "digest", "asset", "alt", "caption", "file"}
+                and encode(placement) == files["diagram.json"] and placement["id"] == identity
+                and type(placement["revision"]) is int and placement["revision"] > 0
+                and re.fullmatch(r"os-[a-z0-9]+(?:-[a-z0-9]+)*", placement["asset"])
+                and len(placement["asset"]) <= 64, "Invalid diagram placement.")
+        file = placement["file"]
+        image = files.get("diagram.png", b"")
+        require(isinstance(file, dict) and set(file) ==
+                {"mime", "sha256", "size", "dimensions", "credit", "license", "export"}
+                and file["mime"] == "image/png" and image.startswith(b"\x89PNG\r\n\x1a\n")
+                and image[12:16] == b"IHDR" and image.endswith(b"IEND\xaeB\x60\x82")
+                and file["sha256"] == DELIVERY["sha"](image) and file["size"] == len(image)
+                and len(image) <= 16 * 1024 * 1024 and type(file["export"]) is bool
+                and file["dimensions"] == dict(zip(("width", "height"), struct.unpack(">II", image[16:24])))
+                and all(0 < value <= 4096 for value in file["dimensions"].values())
+                and isinstance(file["license"], str) and 0 < len(file["license"].strip()) <= 256,
+                "Invalid diagram file.")
+        for labels in (placement["alt"], placement["caption"], file["credit"]):
+            require(isinstance(labels, dict) and set(labels) == {"fr", "en"}
+                    and all(isinstance(s, str) and s.strip() and len(s.encode()) <= 2048 for s in labels.values()),
+                    "Missing diagram attribution or reading text.")
+        name, row = entries[identity]
+        if placement["revision"] != row["article"]["revision"]:
+            continue
+        require(placement["digest"] == digests[name], "Stale diagram binding.")
+        file["bytes"] = base64.b64encode(image).decode("ascii")
+        payloads[identity + ".json"] = encode(placement)
+    if not payloads:
+        return {}
+    result = {"illustrations/" + name: raw for name, raw in payloads.items()}
+    result["illustrations.sha256"] = DELIVERY["inventory"](payloads)
+    return result
+
+
+def is_illustration(name):
+    return name == "illustrations.sha256" or name.startswith("illustrations/")
+
+
+def package_verified(files, entries, project, names, depth, assets):
     """Package a reference tree that has already passed reference()."""
     installed = projection(entries, project)
     if depth is None:
@@ -399,20 +447,26 @@ def package_verified(files, entries, project, names, depth):
             documents.setdefault(str(revision), {})[lang] = reading_metadata(page, source, lang, addresses)
         manifest[identity] = {"digest": DELIVERY["sha"](installed[key]), "documents": documents}
     installed.update(reading_indexes(manifest))
+    digests = {name: manifest[key]["digest"] for key, (name, _) in entries.items()}
+    installed.update(illustration_files(entries, assets, digests))
     return installed
 
 
 def application_files(files):
     """Package verified Markdown bytes. Local destinations use identities, never file paths at runtime."""
-    entries, project, names, depth, _, _ = reference(files)
-    return package_verified(files, entries, project, names, depth)
+    entries, project, names, depth, _, assets = reference(files)
+    return package_verified(files, entries, project, names, depth, assets)
 
 
 def installed_files(path):
     files = catalogue(path)
-    markdown = path / "markdown"
-    if markdown.exists() or markdown.is_symlink():
-        files.update({"markdown/" + key: data for key, data in scan(markdown).items()})
+    for name in ("markdown", "illustrations"):
+        directory = path / name
+        if directory.exists() or directory.is_symlink():
+            files.update({name + "/" + key: data for key, data in scan(directory).items()})
+    inventory = path / "illustrations.sha256"
+    if inventory.exists() or inventory.is_symlink():
+        files[inventory.name] = read(inventory)
     return files
 
 
@@ -422,6 +476,7 @@ def staged():
         return subprocess.check_output(["git", "--no-replace-objects", *args], cwd=ROOT, input=data)
     paths = {}
     for item in git("ls-files", "--stage", "-z", "--", "knowledges/", "app/catalogue/knowledges/", "app/catalogue/markdown/",
+                    "app/catalogue/illustrations/", "app/catalogue/illustrations.sha256",
                     "app/catalogue/" + MANIFEST, "app/catalogue/" + PROJECT).split(b"\0"):
         if not item:
             continue

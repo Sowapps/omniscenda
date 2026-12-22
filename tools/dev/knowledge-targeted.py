@@ -114,5 +114,8 @@ def regenerate(k, installed, before, entries, names, depth, old_groups, groups, 
             elif identity in changed:
                 documents[key] = old_documents[identity][key]
     candidate.update(k["reading_indexes"]({key: installed_index[key] for key in paths}))
+    media = k["illustration_files"](entries, assets, digests)
+    candidate.update({key: None for key in installed if k["is_illustration"](key) and key not in media})
+    candidate.update(media)
     candidate[k["MANIFEST"]] = k["DELIVERY"]["inventory_from_digests"](digests)
     return reference, candidate
