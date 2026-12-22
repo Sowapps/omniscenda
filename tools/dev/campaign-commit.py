@@ -1,14 +1,17 @@
 """Resumable local Git commits for a dedicated campaign worktree."""
 
 from contextlib import contextmanager, ExitStack
+import base64
 import fcntl
 import hashlib
 import json
 import os
 from pathlib import Path
 import re
+import shutil
 import stat
 import subprocess
+import tempfile
 import uuid
 
 
@@ -62,7 +65,17 @@ def read_file(directory, name):
     with os.fdopen(fd, "rb") as stream:
         mode = os.fstat(stream.fileno()).st_mode
         require(stat.S_ISREG(mode), f"Expected a regular file: {name}")
-        return stream.read(), "100755" if mode & stat.S_IXUSR else "100644"
+        return stream.read(), stat.S_IMODE(mode)
+
+
+def fingerprint(data, permissions, exact=False):
+    if data is None:
+        return None
+    mode = "100755" if permissions & stat.S_IXUSR else "100644"
+    result = [mode, digest(data)]
+    if exact:
+        result.append(permissions)
+    return result
 
 
 def clear_pending(directory, name):
@@ -150,13 +163,12 @@ class Transaction:
                         for path, data in changes.items()},
         }
 
-    def git(self, *args, data=None, reflog=None):
-        env = self.env if reflog is None else dict(self.env, GIT_REFLOG_ACTION=reflog)
+    def git(self, *args, data=None, env=None):
         return subprocess.run(
             ["git", "-c", "core.fsmonitor=false", "-c", "core.fsync=all",
              "-c", "core.fsyncMethod=fsync", "-c", "core.logAllRefUpdates=true",
              "-c", "maintenance.auto=false", "-c", "gc.auto=0", *args],
-            cwd=self.root, env=env, input=data, stdout=subprocess.PIPE,
+            cwd=self.root, env=self.env if env is None else env, input=data, stdout=subprocess.PIPE,
             stderr=subprocess.PIPE, check=True, pass_fds=self.lock_fds,
         ).stdout
 
@@ -183,51 +195,60 @@ class Transaction:
         return entries
 
     def status(self, permitted=(), pending=()):
-        private = None
-        if self.journal.is_relative_to(self.root):
-            private = self.journal.relative_to(self.root).as_posix()
+        # OS supervision and installed dependencies are never campaign inputs.
+        private = ("local/", "app/vendor/")
+        require(not self.git("ls-files", "-z", "--", *private), "Tracked private or dependency files")
+        excluded = [":(top,exclude)" + path for path in private]
         output = self.git("status", "--porcelain=v1", "-z", "--no-renames",
-                          "--untracked-files=all", "--ignored=traditional", "--ignore-submodules=none")
+                          "--untracked-files=all", "--ignored=traditional", "--ignore-submodules=none",
+                          "--", ".", *excluded)
         for record in git_records(output):
             flags, path = record[:2], os.fsdecode(record[3:])
             if flags in (b"??", b"!!"):
-                if private and (path.rstrip("/") == private or path.startswith(private + "/")):
-                    continue
                 if path in pending:
                     continue
             require(path in permitted, f"Foreign worktree or index change: {path!r}")
 
-    def fingerprint(self, path):
+    def contents(self, path):
         parts = path.split("/")
         with directory_at(self.root_fd, parts[:-1]) as parent:
-            data, mode = read_file(parent, parts[-1])
-        return None if data is None else [mode, digest(data)]
+            return read_file(parent, parts[-1])
 
     def save(self, plan):
         data = json.dumps(plan, sort_keys=True).encode("utf-8") + b"\n"
         replace_file(self.journal_fd, MANIFEST, MANIFEST + ".pending", data, 0o600)
 
-    def verify_progress(self, plan, before, expected):
+    def destinations(self, plan, expected):
+        destinations = {}
+        for path, checksum in self.request["changes"].items():
+            target = None
+            if checksum is not None:
+                mode = expected[path][0]
+                target = [mode, checksum]
+                if "original_data" in plan:
+                    original = plan["original"][path]
+                    permissions = 0o755 if mode == "100755" else 0o644
+                    target.append(original[2] if original and original[:2] == target else permissions)
+            destinations[path] = target
+        return destinations
+
+    def verify_progress(self, plan, before, expected, scratch, destinations):
         index = self.index()
         require(index == before or index == expected, "Foreign index changes")
-        scratch = ".campaign-commit-" + plan["id"] + ".pending"
         pending = {str(Path(path).with_name(scratch)) for path in self.changes}
         self.status(self.changes, pending)
-        for path, checksum in self.request["changes"].items():
-            old = plan["original"][path]
-            new = None if checksum is None else [expected[path][0], checksum]
-            actual = self.fingerprint(path)
-            require(actual == old or actual == new, f"Foreign worktree change: {path!r}")
+        for path, target in destinations.items():
+            actual = fingerprint(*self.contents(path), exact="original_data" in plan)
+            require(actual == plan["original"][path] or actual == target,
+                    f"Foreign worktree change: {path!r}")
 
-    def apply(self, scratch, plan, expected):
-        for path, data in self.changes.items():
-            checksum = self.request["changes"][path]
-            old = plan["original"][path]
-            new = None if checksum is None else [expected[path][0], checksum]
+    def apply(self, scratch, changes, previous, desired):
+        for path, data in changes.items():
+            old, new = previous[path], desired[path]
             parts = path.split("/")
             with directory_at(self.root_fd, parts[:-1], create=data is not None) as parent:
-                current_data, mode = read_file(parent, parts[-1])
-                current = None if current_data is None else [mode, digest(current_data)]
+                exact = any(value and len(value) == 3 for value in (old, new))
+                current = fingerprint(*read_file(parent, parts[-1]), exact=exact)
                 require(current == old or current == new, f"Foreign worktree change: {path!r}")
                 if parent is None:
                     continue
@@ -238,6 +259,8 @@ class Transaction:
                     os.fsync(parent)
                 else:
                     mode = 0o755 if new[0] == "100755" else 0o644
+                    if exact:
+                        mode = new[2]
                     replace_file(parent, parts[-1], scratch, data, mode)
 
     def candidate(self, before):
@@ -266,30 +289,103 @@ class Transaction:
         if records:
             self.git("update-index", "-z", "--index-info", data=b"".join(records))
 
-    def verify_staged(self, expected):
+    def verify_staged(self, expected, destinations):
         require(self.index() == expected, "Staged tree differs from the campaign")
         require(not self.git("diff-files", "--raw", "--no-renames", "-z"),
                 "Worktree differs from the campaign index")
         self.status(self.changes)
-        for path in self.changes:
-            self.verify_destination(path, expected)
+        for path, target in destinations.items():
+            exact = target is not None and len(target) == 3
+            require(fingerprint(*self.contents(path), exact=exact) == target,
+                    f"Worktree differs from campaign: {path!r}")
 
     def verify_destination(self, path, index):
         checksum = self.request["changes"][path]
         target = None if checksum is None else [index[path][0], checksum]
-        require(self.fingerprint(path) == target, f"Worktree differs from campaign: {path!r}")
+        require(fingerprint(*self.contents(path)) == target,
+                f"Worktree differs from campaign: {path!r}")
+
+    def rollback_data(self, plan):
+        data = {}
+        saved = plan.get("original_data", {})
+        for path, original in plan["original"].items():
+            if original is None:
+                data[path] = None
+                continue
+            if path in saved:
+                content = base64.b64decode(saved[path], validate=True)
+            else:
+                # Older journals only recorded the fingerprint of the original bytes.
+                content = self.git("cat-file", "--filters", f"{self.base}:{path}")
+            require(digest(content) == original[1], f"Cannot restore original bytes: {path!r}")
+            data[path] = content
+        return data
+
+    def rollback(self, plan, before, expected, scratch, destinations):
+        data = self.rollback_data(plan)
+        require(self.head() == self.base, "HEAD moved during campaign rollback")
+        self.verify_progress(plan, before, expected, scratch, destinations)
+        self.apply(scratch, data, destinations, plan["original"])
+        require(self.head() == self.base, "HEAD moved during campaign rollback")
+        self.verify_progress(plan, before, expected, scratch, destinations)
+        self.stage(expected, before)
+        self.git("update-index", "--really-refresh")
+        require(self.index() == before, "Foreign index changes during campaign rollback")
+        self.status()
+        for path, original in plan["original"].items():
+            require(fingerprint(*self.contents(path), exact="original_data" in plan) == original,
+                    f"Foreign worktree change during campaign rollback: {path!r}")
+        clear_pending(self.journal_fd, MANIFEST)
+
+    def matches_commit(self, plan, commit):
+        headers, separator, body = self.git("cat-file", "commit", commit).partition(b"\n\n")
+        parents = [line for line in headers.splitlines() if line.startswith(b"parent ")]
+        trees = [line for line in headers.splitlines() if line.startswith(b"tree ")]
+        return (separator and parents == [b"parent " + self.base.encode()]
+                and trees == [f"tree {plan.get('tree')}".encode()]
+                and body == self.message.encode() + b"\n")
+
+    def commit(self, plan, expected, destinations):
+        action = "campaign-commit " + plan["id"]
+        # Native hooks share the worktree and object store, with a private HEAD and index.
+        with tempfile.TemporaryDirectory(prefix="candidate-", dir=self.journal) as temporary:
+            isolated = Path(temporary)
+            (isolated / "HEAD").write_text(self.base + "\n", encoding="ascii")
+            (isolated / "commondir").write_text(str(self.common_dir) + "\n", encoding="utf-8")
+            (isolated / "config.worktree").symlink_to(self.git_dir / "config.worktree")
+            shutil.copyfile(self.git_dir / "index", isolated / "index")
+            shared = os.fsdecode(self.git("rev-parse", "--path-format=absolute",
+                                          "--shared-index-path")).rstrip("\n")
+            if shared:
+                shutil.copyfile(shared, isolated / Path(shared).name)
+            env = dict(self.env, GIT_DIR=str(isolated), GIT_WORK_TREE=str(self.root))
+            ref_storage = self.git("config", "--default=files", "--get", "extensions.refStorage")
+            if ref_storage == b"reftable\n":
+                # The reftable backend stores the detached HEAD in its own local stack.
+                (isolated / "reftable").mkdir()
+                self.git("update-ref", "--no-deref", "HEAD", self.base, env=env)
+            config = ("config", "--list", "--name-only", "--null", "--includes")
+            require(self.git(*config) == self.git(*config, env=env),
+                    "Git configuration differs under the isolated HEAD")
+            hooks = ("rev-parse", "--path-format=absolute", "--git-path", "hooks")
+            require(self.git(*hooks) == self.git(*hooks, env=env),
+                    "Git hooks differ under the isolated HEAD")
+            self.git("commit", "--cleanup=verbatim", "-m", self.message,
+                     env=dict(env, GIT_REFLOG_ACTION=action))
+            commit = self.git("rev-parse", "--verify", "HEAD", env=env).decode().strip()
+        require(self.matches_commit(plan, commit),
+                "Commit differs from the prepared campaign tree, parent or message")
+        self.verify_staged(expected, destinations)
+        require(self.head() == self.base, "HEAD moved before promotion")
+        self.git("update-ref", "--no-deref", "-m", f"{action}: {self.message}",
+                 self.ref, commit, self.base)
 
     def finish(self, plan, head):
         result = plan.get("result")
         if result is None:
             action = "campaign-commit " + plan["id"]
-            headers, separator, body = self.git("cat-file", "commit", head).partition(b"\n\n")
-            parents = [line for line in headers.splitlines() if line.startswith(b"parent ")]
-            trees = [line for line in headers.splitlines() if line.startswith(b"tree ")]
             reflog = self.git("reflog", "show", "-1", "--format=%H%x00%gs", self.ref)
-            require(separator and parents == [b"parent " + self.base.encode()]
-                    and trees == [f"tree {plan.get('tree')}".encode()]
-                    and body == self.message.encode() + b"\n"
+            require(self.matches_commit(plan, head)
                     and reflog.startswith(f"{head}\0{action}: ".encode()),
                     "HEAD diverged from the campaign transaction")
         else:
@@ -317,26 +413,35 @@ class Transaction:
         if plan is None:
             require(self.index() == before, "Foreign index changes")
             self.status()
-            original = {path: self.fingerprint(path) for path in self.changes}
+            contents = {path: self.contents(path) for path in self.changes}
+            original = {path: fingerprint(*content, exact=True)
+                        for path, content in contents.items()}
             require(all((value is not None) == (path in before)
                         for path, value in original.items()),
                     "Campaign destinations differ from the base index")
             plan = {"request": self.request, "id": uuid.uuid4().hex,
-                    "original": original}
+                    "original": original, "original_data": {
+                        path: base64.b64encode(data).decode("ascii")
+                        for path, (data, _) in contents.items() if data is not None}}
             # Check every destination before making the request durable.
             expected = self.candidate(before)
+            plan["entries"] = {p: expected.get(p) for p in self.changes}
             self.save(plan)
             checkpoint("prepared")
         else:
             expected = self.candidate(before)
-        self.verify_progress(plan, before, expected)
-        require(self.head() == self.base, "HEAD moved during the campaign")
         scratch = ".campaign-commit-" + plan["id"] + ".pending"
-        self.apply(scratch, plan, expected)
+        destinations = self.destinations(plan, expected)
+        if plan.get("rollback"):
+            self.rollback(plan, before, expected, scratch, destinations)
+            return self.run(checkpoint)
+        self.verify_progress(plan, before, expected, scratch, destinations)
+        require(self.head() == self.base, "HEAD moved during the campaign")
+        self.apply(scratch, self.changes, plan["original"], destinations)
         self.stage(before, expected)
         # Refresh stat data before diff-files so raw index updates do not look dirty.
         self.git("update-index", "--really-refresh")
-        self.verify_staged(expected)
+        self.verify_staged(expected, destinations)
         if expected == before:
             require(self.head() == self.base, "HEAD moved during the campaign")
             self.status()
@@ -349,28 +454,42 @@ class Transaction:
                     "The staged Git guard is missing")
         subprocess.run(["python3", "-IB", str(guard), "staged"], cwd=self.root,
                        env=self.env, pass_fds=self.lock_fds, check=True)
-        self.verify_staged(expected)
+        self.verify_staged(expected, destinations)
         tree = self.git("write-tree").decode().strip()
         require(plan.get("tree", tree) == tree, "Staged tree differs from the prepared commit")
         plan["tree"] = tree
         self.save(plan)
-        checkpoint("before_commit")
+        try:
+            checkpoint("before_commit")
+        except ValueError as refusal:
+            try:
+                require(self.head() == self.base, "HEAD moved before campaign rollback")
+                self.verify_staged(expected, destinations)
+                plan["rollback"] = True
+                self.save(plan)
+                self.rollback(plan, before, expected, scratch, destinations)
+            except (ValueError, OSError, subprocess.CalledProcessError) as error:
+                refusal.add_note(f"Campaign rollback incomplete: {error}")
+            raise
         require(self.head() == self.base, "HEAD moved before commit")
-        self.verify_staged(expected)
-        self.git("commit", "--cleanup=verbatim", "-m", self.message,
-                 reflog="campaign-commit " + plan["id"])
+        self.verify_staged(expected, destinations)
+        self.commit(plan, expected, destinations)
         checkpoint("after_commit")
         return self.finish(plan, self.head())
 
 
-def publish(root, journal, branch, base, changes, message, checkpoint=None):
+def publish(root, journal, branch, base, changes, message, checkpoint=None, *, recover_only=False, cancel=False):
     """Commit campaign changes locally and return the full commit ID.
 
     To resume after an exception or process exit, call again with the same root,
     journal, branch, base, changes and message. Keep the journal after success.
+    With recover_only, pass just the reviewed specification bytes. This mode
+    only verifies an existing commit against the original request and receipt.
+    With cancel, restore an interrupted preparation that lost approval.
     A no-op returns base. An optional checkpoint callback accepts a phase name:
     "prepared", "before_commit" or "after_commit". The locks remain held while
-    it runs. It may raise or terminate the process to simulate interruption.
+    it runs. A ValueError at "before_commit" rolls back verified campaign changes.
+    Other exceptions and process exits leave the journal available for replay.
     The worktree and journal must be dedicated to the campaign. Ordinary Git
     lock files left by an interrupted Git process require separate inspection.
     """
@@ -400,6 +519,7 @@ def publish(root, journal, branch, base, changes, message, checkpoint=None):
         location = transaction.git("rev-parse", "--path-format=absolute",
                                    "--git-dir", "--git-common-dir")
         git_dir, common_dir = map(Path, os.fsdecode(location).rstrip("\n").split("\n"))
+        transaction.git_dir, transaction.common_dir = git_dir, common_dir
         git_fd = stack.enter_context(directory_at(anchor, git_dir.parts[1:]))
         common_fd = stack.enter_context(directory_at(anchor, common_dir.parts[1:]))
         require(git_fd is not None and common_fd is not None, "Git directory is missing")
@@ -419,4 +539,35 @@ def publish(root, journal, branch, base, changes, message, checkpoint=None):
         journal_lock = stack.enter_context(lock(journal_fd, "campaign-commit.lock"))
         transaction.journal_fd = journal_fd
         transaction.lock_fds = (git_lock, branch_lock, journal_lock)
+        if recover_only or cancel:
+            raw, _ = read_file(journal_fd, MANIFEST)
+            require(raw is not None, "Missing campaign journal")
+            plan = json.loads(raw)
+            recorded = plan["request"]["changes"]
+            docs = {p: d for p, d in recorded.items() if p.startswith(SPECIFICATIONS)}
+            require(docs == transaction.request["changes"], "Different campaign specifications")
+            transaction.changes = validate_changes(dict.fromkeys(recorded))
+            transaction.request["changes"] = recorded
+            require(plan["request"] == transaction.request and re.fullmatch(r"[a-f0-9]{32}", plan["id"]),
+                    "Different campaign request")
+            head = transaction.head()
+            if cancel:
+                require(head == base and "result" not in plan and set(plan["entries"]) == set(recorded),
+                        "Cannot cancel an advanced or foreign campaign")
+                before = transaction.tree()
+                expected = before.copy()
+                for path, entry in plan["entries"].items():
+                    if entry is None:
+                        expected.pop(path, None)
+                    else:
+                        expected[path] = tuple(entry)
+                scratch = ".campaign-commit-" + plan["id"] + ".pending"
+                targets = transaction.destinations(plan, expected)
+                transaction.verify_progress(plan, before, expected, scratch, targets)
+                plan["rollback"] = True
+                transaction.save(plan)
+                transaction.rollback(plan, before, expected, scratch, targets)
+                return base
+            require(head != base, "No campaign commit to recover")
+            return transaction.finish(plan, head)
         return transaction.run(checkpoint if checkpoint is not None else lambda phase: None)

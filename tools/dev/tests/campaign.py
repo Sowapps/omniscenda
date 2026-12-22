@@ -57,10 +57,56 @@ class Campaign(unittest.TestCase):
         self.assertEqual(self.git("rev-list", "--count", "HEAD"), "2")
         self.assertEqual(self.git("status", "--porcelain"), "")
 
+    def test_recover_after_supersession(self):
+        publish = C["publish"]
+
+        def interrupted(*args, **kwargs):
+            verify = kwargs["checkpoint"]
+
+            def stop(phase):
+                verify(phase)
+                if phase == "after_commit":
+                    raise InterruptedError
+
+            return publish(*args, checkpoint=stop)
+
+        with patch.dict(C["deliver"].__globals__, publish=interrupted):
+            with self.assertRaises(InterruptedError):
+                self.deliver()
+        commit = self.git("rev-parse", "HEAD")
+        self.assertNotEqual(commit, self.base)
+        self.snapshot.clear()
+        self.assertEqual(self.deliver(lambda key: self.fail("Unexpected D09")), commit)
+        self.permit["decision"] = "different"
+        with self.assertRaises((ValueError, RuntimeError)):
+            self.deliver()
+        self.assertEqual(self.git("rev-parse", "HEAD"), commit)
+        self.assertEqual(self.git("status", "--porcelain"), "")
+
     def test_changed_authority_before_commit(self):
         calls = iter([self.current, dict(self.current, effectiveDecisionId="other")])
         with self.assertRaises(ValueError):
             self.deliver(lambda key: next(calls))
+        self.assertEqual(self.git("rev-parse", "HEAD"), self.base)
+        self.assertNotEqual(self.deliver(), self.base)
+
+    def test_interrupted_preparation_then_supersession(self):
+        publish = C["publish"]
+
+        def interrupted(*args, **kwargs):
+            def stop(phase):
+                if phase == "before_commit":
+                    raise InterruptedError
+
+            return publish(*args, checkpoint=stop)
+
+        with patch.dict(C["deliver"].__globals__, publish=interrupted):
+            with self.assertRaises(InterruptedError):
+                self.deliver()
+        self.assertTrue(self.git("status", "--porcelain"))
+        with self.assertRaises(ValueError):
+            self.deliver(lambda key: dict(self.current, effectiveDecisionId="other"))
+        self.assertEqual(self.git("status", "--porcelain"), "")
         self.assertEqual(self.git("rev-parse", "HEAD"), self.base)
         self.assertNotEqual(self.deliver(), self.base)
 

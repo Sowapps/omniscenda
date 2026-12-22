@@ -142,6 +142,86 @@ args = root, journal, tests["BRANCH"], base, tests["CHANGES"], tests["TITLE"]
         self.assert_commit(committed)
         self.assertEqual((self.root / ".git/hooks-ran").read_text(), "pre-commit\ncommit-msg\n")
 
+    def test_process_exit_after_isolated_commit_before_promotion(self):
+        command = self.worker("""
+import subprocess
+run = subprocess.run
+def interrupt(command, **kwargs):
+    result = run(command, **kwargs)
+    if "commit" in command:
+        os._exit(73)
+    return result
+subprocess.run = interrupt
+publish(*args)
+""")
+        run = subprocess.run(command, capture_output=True, text=True, timeout=10)
+        self.assertEqual(run.returncode, 73, run.stderr)
+        self.assertEqual(self.git("rev-parse", BRANCH).strip(), self.base)
+        self.assert_commit(self.publish())
+
+    def test_denied_authority_restores_original_files_and_releases_worktree(self):
+        self.write(".gitattributes", f"{OLD} text eol=crlf\n".encode())
+        self.git("add", ".gitattributes")
+        self.git("commit", "-m", "Configure synthetic checkout conversion")
+        self.base = self.git("rev-parse", "HEAD").strip()
+        (self.root / ".git/hooks-ran").unlink()
+        original = self.root / OLD
+        original.unlink()
+        self.git("checkout-index", "--index", "--", OLD)
+        original.chmod(0o600)
+        self.assertEqual(self.git("status", "--porcelain"), "")
+
+        def deny(phase):
+            if phase == "before_commit":
+                raise ValueError("Authority denied")
+
+        with self.assertRaisesRegex(ValueError, "Authority denied"):
+            self.publish(checkpoint=deny)
+        self.assertEqual(self.git("rev-parse", "HEAD").strip(), self.base)
+        self.assertEqual(self.git("status", "--porcelain"), "")
+        self.assertEqual(original.read_bytes(), b"old\r\n")
+        self.assertEqual(original.stat().st_mode & 0o777, 0o600)
+        self.assertFalse((self.journal / "campaign-commit.json").exists())
+        self.assertFalse((self.root / ".git/hooks-ran").exists())
+        self.assert_commit(self.publish(journal=self.journal.with_name("next-permit")))
+
+    def test_denied_authority_preserves_foreign_file_and_index_edits(self):
+        def deny(phase):
+            if phase == "before_commit":
+                self.write("README.md", b"foreign index\n")
+                self.git("add", "README.md")
+                self.write(CURRENT, b"foreign worktree\n")
+                raise ValueError("Authority denied")
+
+        with self.assertRaisesRegex(ValueError, "Authority denied"):
+            self.publish(checkpoint=deny)
+        self.assertEqual(self.git("rev-parse", "HEAD").strip(), self.base)
+        self.assertEqual(self.git("show", ":README.md"), "foreign index\n")
+        self.assertEqual((self.root / CURRENT).read_bytes(), b"foreign worktree\n")
+        self.assertEqual(self.git("show", ":" + CURRENT), "Current\n")
+        self.assertTrue((self.journal / "campaign-commit.json").exists())
+
+    def test_process_exit_during_authority_rollback(self):
+        command = self.worker("""
+replace = os.replace
+def interrupt(source, dest, **kwargs):
+    if dest == Path(tests["OLD"]).name:
+        os._exit(73)
+    return replace(source, dest, **kwargs)
+
+def checkpoint(phase):
+    if phase == "before_commit":
+        os.replace = interrupt
+        raise ValueError("Authority denied")
+
+publish(*args, checkpoint=checkpoint)
+""")
+        run = subprocess.run(command, capture_output=True, text=True, timeout=10)
+        self.assertEqual(run.returncode, 73, run.stderr)
+        self.assertEqual(self.git("rev-parse", "HEAD").strip(), self.base)
+        self.assertFalse((self.root / MARKDOWN).exists())
+        self.assert_commit(self.publish())
+
     def interrupt(self, phase):
         command = self.worker("""
 def checkpoint(phase):
@@ -201,6 +281,12 @@ publish(*args, checkpoint=checkpoint)
         self.git("commit", "--allow-empty", "-m", "Advance independently")
         with self.assertRaisesRegex(ValueError, "expected campaign base"):
             self.publish()
+
+    def test_supervisor_state_and_installed_dependencies_are_outside_delivery(self):
+        for path in ("local/checks/log", "app/vendor/autoload.php"):
+            self.write(path, b"private")
+        self.publish()
+        self.assertFalse(self.git("ls-files", "--", "local/", "app/vendor/"))
 
     def test_refuses_foreign_index_worktree_and_ignored_changes(self):
         self.write("README.md", b"foreign\n")
@@ -337,6 +423,78 @@ publish(*args, checkpoint=checkpoint)
         self.assertEqual(self.git("rev-parse", "HEAD").strip(), self.base)
         self.hook("pre-commit", "exit 0")
         self.assert_commit(self.publish())
+
+    def test_hook_staging_an_extra_file_cannot_advance_branch(self):
+        self.hook("pre-commit", "printf 'extra\\n' > extra.txt\ngit add extra.txt")
+        self.hook("post-commit", "rm extra.txt")
+        with self.assertRaisesRegex(ValueError, "Commit differs from the prepared"):
+            self.publish()
+        self.assertEqual(self.git("rev-parse", BRANCH).strip(), self.base)
+        self.assertEqual(self.git("diff", "--cached", "--name-only", "--", "extra.txt"), "")
+        self.hook("pre-commit", "exit 0")
+        self.hook("post-commit", "exit 0")
+        self.assert_commit(self.publish())
+
+    def test_hook_changing_message_cannot_advance_branch(self):
+        self.hook("commit-msg", "printf 'Different title\\n' > \"$1\"")
+        with self.assertRaisesRegex(ValueError, "Commit differs from the prepared"):
+            self.publish()
+        self.assertEqual(self.git("rev-parse", BRANCH).strip(), self.base)
+        self.hook("commit-msg", "exit 0")
+        self.assert_commit(self.publish())
+
+    def test_hook_changing_candidate_parent_cannot_advance_branch(self):
+        self.hook("post-commit", """
+set -e
+git log -1 --format=%s > "$GIT_DIR/title"
+candidate=$(git commit-tree "HEAD^{tree}" -F "$GIT_DIR/title")
+git update-ref --no-deref HEAD "$candidate"
+""")
+        with self.assertRaisesRegex(ValueError, "Commit differs from the prepared"):
+            self.publish()
+        self.assertEqual(self.git("rev-parse", BRANCH).strip(), self.base)
+        self.hook("post-commit", "exit 0")
+        self.assert_commit(self.publish())
+
+    def test_promotion_atomically_rejects_a_moved_branch(self):
+        other = self.git("commit-tree", self.base + "^{tree}", "-p", self.base,
+                         "-m", "Concurrent commit").strip()
+        run = subprocess.run
+
+        def move_before_update(command, **kwargs):
+            if "update-ref" in command:
+                run(["git", "update-ref", "refs/heads/" + BRANCH, other, self.base],
+                    cwd=self.root, check=True)
+            return run(command, **kwargs)
+
+        with patch.object(subprocess, "run", move_before_update):
+            with self.assertRaises(subprocess.CalledProcessError) as failure:
+                self.publish()
+        self.assertIn(b"but expected", failure.exception.stderr)
+        self.assertEqual(self.git("rev-parse", BRANCH).strip(), other)
+
+    def test_configured_hooks_and_worktree_config_are_used(self):
+        self.git("config", "extensions.worktreeConfig", "true")
+        self.git("config", "--worktree", "user.name", "Worktree Identity")
+        self.git("config", "--worktree", "core.hooksPath", ".git/custom-hooks")
+        self.git("update-index", "--split-index")
+        hook = self.write(".git/custom-hooks/pre-commit", b"""#!/bin/sh
+set -e
+git diff --cached --name-only > .git/custom-hook-ran
+""")
+        hook.chmod(0o755)
+        self.assert_commit(self.publish())
+        self.assertIn(CURRENT, (self.root / ".git/custom-hook-ran").read_text())
+        self.assertFalse((self.root / ".git/hooks-ran").exists())
+        self.assertEqual(self.git("log", "-1", "--format=%an").strip(), "Worktree Identity")
+
+    def test_isolation_refuses_to_drop_conditionally_included_config(self):
+        config = self.write(".git/campaign-config", b"[user]\nname = Campaign Identity\n")
+        self.git("config", f"includeIf.onbranch:{BRANCH}.path", str(config))
+        with self.assertRaisesRegex(ValueError, "Git configuration differs"):
+            self.publish()
+        self.assertEqual(self.git("rev-parse", BRANCH).strip(), self.base)
+        self.assertFalse((self.root / ".git/hooks-ran").exists())
 
     def test_staged_guard_failure_prevents_commit_and_hooks(self):
         self.git("rm", GUARD)

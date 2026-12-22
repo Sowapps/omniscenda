@@ -89,7 +89,17 @@ def deliver(root, journal, branch, base, permits, specifications, message, read_
     for area in ("current", "target"):
         require(any(path.startswith(f"docs/specifications/{area}/") for path in specifications),
                 "Both specification areas are required.")
-    snapshot = authorized(permits, read_snapshot, read_decision)
+    receipt = Path(journal) / sha(encode(permits))
+    head = subprocess.check_output(["git", "rev-parse", "--verify", "HEAD"], cwd=root).decode().strip()
+    if head != base:
+        # A receipt is historical evidence. This path cannot stage or commit.
+        return publish(root, receipt, branch, base, specifications, message, recover_only=True)
+    try:
+        snapshot = authorized(permits, read_snapshot, read_decision)
+    except ValueError:
+        if receipt.is_dir():
+            publish(root, receipt, branch, base, specifications, message, cancel=True)
+        raise
     scope = {k: {"action": v["action"], "expected": v["expected"]} for k, v in permits.items()}
     DELIVERY["authorization"](scope)
     groups = {k: v["group"] for k, v in permits.items() if v["group"] is not None}
@@ -111,5 +121,4 @@ def deliver(root, journal, branch, base, permits, specifications, message, read_
         if phase == "before_commit":
             authorized(permits, read_snapshot, read_decision)
 
-    receipt = Path(journal) / sha(encode(permits))
     return publish(root, receipt, branch, base, changes, message, checkpoint=verify)
