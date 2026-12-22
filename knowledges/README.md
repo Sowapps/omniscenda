@@ -11,4 +11,5 @@
 - [Histoire](navigation/histoire/README.md)
 - [Informatique](navigation/informatique/README.md)
 - [Mathématiques](navigation/mathematiques/README.md)
+- [Philosophie](navigation/philosophie/README.md)
 - [Techniques](navigation/techniques/README.md)

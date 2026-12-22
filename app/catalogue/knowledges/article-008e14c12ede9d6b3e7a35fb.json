@@ -1,0 +1,111 @@
+{
+  "article": {
+    "allowed": true,
+    "facts": [
+      {
+        "id": "measure",
+        "label": "Modalités possibles du témoignage",
+        "reason": "",
+        "refs": [
+          "source-7d3ef191428e1b7ee25d844a"
+        ],
+        "status": "documented",
+        "value": "Parole et écrit"
+      }
+    ],
+    "id": "article-008e14c12ede9d6b3e7a35fb",
+    "kind": "subject",
+    "lang": "fr",
+    "lead": "En philosophie de la connaissance, le témoignage est une source de connaissance qui consiste à apprendre quelque chose en s’appuyant sur ce qu’une autre personne affirme. L’affirmation peut être transmise par la parole ou par l’écrit, dans les échanges ordinaires comme dans un cadre judiciaire.",
+    "leadRefs": [
+      "source-7d3ef191428e1b7ee25d844a",
+      "source-206cd48258574f7257890c1d"
+    ],
+    "policy": {
+      "attribution": "Témoignage en épistémologie",
+      "export": false,
+      "quote": false,
+      "read": true,
+      "reference": true,
+      "revoked": false
+    },
+    "published": true,
+    "relations": [
+      {
+        "kind": "related_to",
+        "label": "Épistémologie",
+        "refs": [
+          "source-7d3ef191428e1b7ee25d844a",
+          "source-206cd48258574f7257890c1d"
+        ],
+        "target": "article-e5afaffd0551d0afc7bc01d5"
+      }
+    ],
+    "revision": 1,
+    "sections": [
+      {
+        "heading": "Apprendre par autrui",
+        "id": "sec-1",
+        "refs": [
+          "source-7d3ef191428e1b7ee25d844a",
+          "source-206cd48258574f7257890c1d"
+        ],
+        "text": "Une voyageuse demande l’heure du départ à un autre passager ou lit l’heure annoncée dans un message. Dans les deux cas, elle s’appuie sur une affirmation transmise par quelqu’un. La question est de savoir à quelles conditions elle peut raisonnablement tenir cette information pour vraie."
+      },
+      {
+        "heading": "Deux façons de justifier la confiance",
+        "id": "sec-2",
+        "refs": [
+          "source-7d3ef191428e1b7ee25d844a",
+          "source-206cd48258574f7257890c1d"
+        ],
+        "text": "Selon l’approche réductionniste, il faut des raisons positives de juger le témoignage fiable, qui ne reposent pas en dernier ressort sur le seul témoignage. Selon l’approche non réductionniste, on peut accepter une affirmation par défaut tant qu’aucune raison de douter ne reste sans réponse. Un indice que le passager a confondu deux trains compte donc dans les deux approches. Des positions intermédiaires existent."
+      }
+    ],
+    "slug": "article-008e14c12ede9d6b3e7a35fb",
+    "sources": [
+      {
+        "edition": "Relevé documentaire du 22 décembre 2026",
+        "id": "source-7d3ef191428e1b7ee25d844a",
+        "locator": "https://plato.stanford.edu/entries/epistemology/ — § 5.5 Testimony",
+        "policy": {
+          "attribution": "Stanford Encyclopedia of Philosophy · Epistemology · Relevé documentaire du 22 décembre 2026",
+          "export": false,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "Stanford Encyclopedia of Philosophy · Epistemology · Relevé documentaire du 22 décembre 2026",
+        "url": ""
+      },
+      {
+        "edition": "Relevé documentaire du 22 décembre 2026",
+        "id": "source-206cd48258574f7257890c1d",
+        "locator": "https://plato.stanford.edu/entries/testimony-episprob/ — Introduction et § 1.1 Reductionism, § 1.2 Non-Reductionism",
+        "policy": {
+          "attribution": "Stanford Encyclopedia of Philosophy · Epistemological Problems of Testimony · Relevé documentaire du 22 décembre 2026",
+          "export": false,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "Stanford Encyclopedia of Philosophy · Epistemological Problems of Testimony · Relevé documentaire du 22 décembre 2026",
+        "url": ""
+      }
+    ],
+    "title": "Témoignage en épistémologie",
+    "type": "Source de connaissance",
+    "variants": {}
+  },
+  "history": [
+    {
+      "at": "2026-12-22T11:43:39+00:00",
+      "id": "article-008e14c12ede9d6b3e7a35fb",
+      "op": "correct",
+      "revision": 1
+    }
+  ],
+  "versions": []
+}

@@ -2,7 +2,7 @@
 
 ## Next acquisition priorities
 
-Under the [next intake decision](../../decisions/README.md), include epistemology and related subjects about knowledge in the next authorized campaign. Check existing identities, variants and aliases first. Define a bounded selection, distinguish concepts, claims and competing interpretations, and retain independently checked sources and meaningful relations. Exercise the normal acquisition and contribution channels. This priority does not initiate a campaign.
+The [eight-subject campaign](../current/acquisition.md#philosophy-of-knowledge) fulfills the [intake decision](../../decisions/README.md). Preserve distinctions between competing theories, ensure targeted updates and test changes to shared citations across related subjects. Any additional intake requires a separate scope.
 
 ## Follow-up to the native development campaign
 

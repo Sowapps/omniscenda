@@ -143,6 +143,16 @@
       ]
     ],
     [
+      "connaissance",
+      "article-18b4f5d933e6965817dedc18",
+      "article-18b4f5d933e6965817dedc18.json",
+      [
+        "article",
+        "history",
+        "versions"
+      ]
+    ],
+    [
       "constitution-des-etats-unis-signee-a-philadelphie-1787",
       "article-9d81e5d303a64048913fb6d1",
       "constitution-des-etats-unis-signee-a-philadelphie-1787.json",
@@ -170,6 +180,16 @@
         "article",
         "versions",
         "history"
+      ]
+    ],
+    [
+      "croyance",
+      "article-91f9e39064e22793cb226e1b",
+      "article-91f9e39064e22793cb226e1b.json",
+      [
+        "article",
+        "history",
+        "versions"
       ]
     ],
     [
@@ -273,6 +293,16 @@
       ]
     ],
     [
+      "epistemologie",
+      "article-e5afaffd0551d0afc7bc01d5",
+      "article-e5afaffd0551d0afc7bc01d5.json",
+      [
+        "article",
+        "history",
+        "versions"
+      ]
+    ],
+    [
       "gateway-arch",
       "article-f1d55dc9cf036841aabb9d35",
       "gateway-arch.json",
@@ -330,6 +360,16 @@
         "article",
         "versions",
         "history"
+      ]
+    ],
+    [
+      "justification-epistemique",
+      "article-0e633c0763bd932242009373",
+      "article-0e633c0763bd932242009373.json",
+      [
+        "article",
+        "history",
+        "versions"
       ]
     ],
     [
@@ -713,6 +753,16 @@
       ]
     ],
     [
+      "probleme-de-gettier",
+      "article-cf23ca5c975f29b778f09905",
+      "article-cf23ca5c975f29b778f09905.json",
+      [
+        "article",
+        "history",
+        "versions"
+      ]
+    ],
+    [
       "proclamation-d-emancipation-de-lincoln-aux-etats-unis-en-1863",
       "article-3b39e72a74dfd4079a728b56",
       "proclamation-d-emancipation-de-lincoln-aux-etats-unis-en-1863.json",
@@ -903,6 +953,16 @@
       ]
     ],
     [
+      "scepticisme",
+      "article-cb52dbca93a835f612f22938",
+      "article-cb52dbca93a835f612f22938.json",
+      [
+        "article",
+        "history",
+        "versions"
+      ]
+    ],
+    [
       "sismometre",
       "article-192042714ccef614f72bd932",
       "article-192042714ccef614f72bd932.json",
@@ -976,6 +1036,16 @@
       "telescope-spatial-james-webb",
       "article-f67bca1ae0803b9e7c17f3b3",
       "article-f67bca1ae0803b9e7c17f3b3.json",
+      [
+        "article",
+        "history",
+        "versions"
+      ]
+    ],
+    [
+      "temoignage-en-epistemologie",
+      "article-008e14c12ede9d6b3e7a35fb",
+      "article-008e14c12ede9d6b3e7a35fb.json",
       [
         "article",
         "history",
@@ -1183,6 +1253,16 @@
       ]
     ],
     [
+      "verite",
+      "article-6eb6b04052a3257c41c5e7c4",
+      "article-6eb6b04052a3257c41c5e7c4.json",
+      [
+        "article",
+        "history",
+        "versions"
+      ]
+    ],
+    [
       "victoire-de-samothrace",
       "article-43b2869ab2148ad7282cab45",
       "victoire-de-samothrace.json",
@@ -1244,6 +1324,7 @@
     ]
   ],
   "groups": {
+    "article-008e14c12ede9d6b3e7a35fb": "philosophie/epistemologie",
     "article-00e8452b19f42e4a210ca7cb": "geographie/lacs",
     "article-010a100c0c8c9272d1e8419b": "mathematiques/geometrie",
     "article-022c2cbd4d9b4db568199cad": "astronomie/telescopes",
@@ -1253,8 +1334,10 @@
     "article-0c96a56a18c664ec12cc9a0e": "informatique/rfc",
     "article-0cf85dffe244a90a5fd609c5": "mathematiques/statistiques",
     "article-0e3b0e1296a45ad6c405d789": "informatique/rfc",
+    "article-0e633c0763bd932242009373": "philosophie/epistemologie",
     "article-10754f7e53ff190f792e61bb": "geographie/montagnes",
     "article-122d34af10005ee3c924f384": "mathematiques/geometrie",
+    "article-18b4f5d933e6965817dedc18": "philosophie/epistemologie",
     "article-18b60b9b184f09cd42c40335": "mathematiques/geometrie",
     "article-192042714ccef614f72bd932": "techniques/instruments",
     "article-193c00f45532401b6857855a": "informatique/rfc",
@@ -1298,6 +1381,7 @@
     "article-6b1f90003eb9f8a538fadb3c": "informatique/rfc",
     "article-6cfe4d40be72a61164ff620b": "astronomie/systeme-solaire",
     "article-6d410fb93fe53cdfef42057a": "mathematiques/statistiques",
+    "article-6eb6b04052a3257c41c5e7c4": "philosophie/epistemologie",
     "article-6ef5d5a6f161d000f3f3558b": "arts/sculpture",
     "article-6f2b10edc7af4aeb2273f36e": "arts/peinture",
     "article-708afd9e8a39ed945385872c": "arts/peinture",
@@ -1314,6 +1398,7 @@
     "article-8fecfecc01e5fb4f61c413cc": "histoire/textes-fondateurs",
     "article-9060673fb28f8f0db5e9431d": "techniques/instruments",
     "article-914d763e7e371008c1d8bc66": "astronomie/systeme-solaire",
+    "article-91f9e39064e22793cb226e1b": "philosophie/epistemologie",
     "article-924aef512777266211359d60": "arts/peinture",
     "article-9a8482d82dafe99bf99ad4f9": "geographie/lacs",
     "article-9acce36ffb6ccf14357a763e": "astronomie/systeme-solaire",
@@ -1340,8 +1425,10 @@
     "article-c63010250223dc7c49943aa6": "histoire/actes-juridiques",
     "article-c9c63cea27bb9475a7509c25": "geographie/montagnes",
     "article-c9e76101e04b54cf816f49e6": "geographie/montagnes",
+    "article-cb52dbca93a835f612f22938": "philosophie/epistemologie",
     "article-cc3659ab8a79db48c24e74a7": "informatique/rfc",
     "article-cda367cd88bd13ff89a6d50e": "architecture/monuments",
+    "article-cf23ca5c975f29b778f09905": "philosophie/epistemologie",
     "article-d2ca3f49d7e88024bce20504": "histoire/actes-juridiques",
     "article-d4189714bdffa764b63caee9": "architecture/batiments-et-tours",
     "article-d7e33e2f913fde54eec1c8e9": "histoire/discours-et-programmes",
@@ -1351,6 +1438,7 @@
     "article-e09e438f6065c1da0bfde11d": "informatique/formats",
     "article-e2ca50bf8111e515c35ddd99": "histoire/actes-juridiques",
     "article-e4dc80e549e53d0fa14e148b": "techniques/instruments",
+    "article-e5afaffd0551d0afc7bc01d5": "philosophie/epistemologie",
     "article-e7092d6d4de1b2de3890813f": "arts/peinture",
     "article-ec0d5b732215b1d9e87162e4": "architecture/tunnels",
     "article-eddc1da0ee1348ab38e08651": "techniques/mecanismes",
