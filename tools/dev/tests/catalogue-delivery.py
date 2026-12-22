@@ -76,7 +76,8 @@ class DeliveryTests(unittest.TestCase):
     def invoke(self, public, allowed, *, output=False):
         source_file = self.work / "v1_public.snapshot"
         allowed_file = self.work / "allow.json"
-        source_file.write_bytes(encode(public))
+        # Feed malformed input (including NaN and infinity) to the reader independently of the strict writer.
+        source_file.write_text(json.dumps(public, allow_nan=True), encoding="utf-8")
         allowed_file.write_bytes(encode(allowed))
         command = [sys.executable, "-IB", str(SCRIPT), "--snapshot", str(source_file),
                    "--allow", str(allowed_file), "--catalogue", str(self.root)]
@@ -221,7 +222,8 @@ class DeliveryTests(unittest.TestCase):
                     self.assertFalse(self.output.exists())
         new["versions"].pop(0)
         new["history"].pop(0)
-        self.success(snapshot(new), scope, "revise", output=True)
+        receipt = self.success(snapshot(new), scope, "revise", output=True)
+        self.assertEqual(receipt["changes"][0]["omittedRevisions"], [1])
         self.assertEqual(json.loads(self.unpack()["old-name.json"]), new)
 
     def test_withdrawal_requires_reviewed_incoming_links(self):

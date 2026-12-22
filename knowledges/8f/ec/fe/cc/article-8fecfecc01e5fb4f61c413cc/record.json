@@ -1,0 +1,118 @@
+{
+  "allowed": true,
+  "facts": [
+    {
+      "id": "measure",
+      "label": "Numéro d’inventaire",
+      "reason": "",
+      "refs": [
+        "source-fbb81fca2c5b5e6d55dd8315"
+      ],
+      "status": "documented",
+      "value": "SB 8"
+    }
+  ],
+  "id": "article-8fecfecc01e5fb4f61c413cc",
+  "kind": "subject",
+  "lang": "fr",
+  "lead": "Le Code de Hammurabi est une stèle de basalte portant un texte de lois en langue paléo-babylonienne, gravé en signes cunéiformes. Le Louvre situe sa fabrication en Mésopotamie sous le règne de Hammurabi, entre 1792 et 1750 avant notre ère.",
+  "leadRefs": [
+    "source-fbb81fca2c5b5e6d55dd8315"
+  ],
+  "policy": {
+    "attribution": "Code de Hammurabi",
+    "export": false,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "relations": [],
+  "revision": 2,
+  "sections": [
+    {
+      "heading": "Le roi devant Shamash",
+      "id": "sec-1",
+      "refs": [
+        "source-fbb81fca2c5b5e6d55dd8315"
+      ],
+      "text": "Le relief qui couronne la stèle met Hammurabi face au dieu Shamash. Assis sur un trône, Shamash tend un cercle et un bâton. Pour le Louvre, cette rencontre avec le dieu donne au roi l’autorité de rendre la justice dont le texte livre des exemples."
+    },
+    {
+      "heading": "La découverte à Suse",
+      "id": "sec-2",
+      "refs": [
+        "source-fbb81fca2c5b5e6d55dd8315"
+      ],
+      "text": "La mission archéologique de Jacques de Morgan a découvert la stèle à Suse en 1901–1902. Entrée dans les collections par partage de fouilles, elle est présentée hors vitrine au département des Antiquités orientales du Louvre."
+    },
+    {
+      "heading": "Décisions et statut",
+      "id": "sec-3",
+      "refs": [
+        "source-35660ab70d249938b9edc1c2"
+      ],
+      "text": "Le Louvre présente l’inscription comme un recueil de décisions du roi de Babylone. Les cas abordent notamment la famille, le travail, le commerce et la propriété. Le statut des personnes peut déterminer la sanction prévue. Ainsi, dans le cas 196, lorsqu’une personne lèse l’œil d’une autre, la sanction réciproque est prévue pour des personnes de même statut."
+    },
+    {
+      "heading": "Le plaignant dans l’épilogue",
+      "id": "sec-4",
+      "refs": [
+        "source-6a21af02215423fa8bc7a0ee"
+      ],
+      "text": "Dans l’épilogue, un plaignant qui a subi un tort se présente devant l’image du roi et consulte l’inscription pour comprendre son affaire. La scène donne un exemple du public auquel le texte s’adresse et du rôle de garant de la justice que le roi y revendique. L’inscription et sa présentation éclairent cet usage prévu. Elles laissent ouvertes la question de sa lecture effective par chaque justiciable et celle de l’application systématique des décisions par les tribunaux."
+    }
+  ],
+  "slug": "article-8fecfecc01e5fb4f61c413cc",
+  "sources": [
+    {
+      "edition": "Relevé documentaire du 21 décembre 2026",
+      "id": "source-fbb81fca2c5b5e6d55dd8315",
+      "locator": "https://collections.louvre.fr/ark:/53355/cl010174436 — Numéro d’inventaire (numéro principal) / Description et inscriptions / Caractéristiques matérielles / Lieux et dates / Données historiques / Localisation de l’œuvre",
+      "policy": {
+        "attribution": "Musée du Louvre, Code de Hammurabi · Relevé documentaire du 21 décembre 2026",
+        "export": false,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Musée du Louvre, Code de Hammurabi · Relevé documentaire du 21 décembre 2026",
+      "url": ""
+    },
+    {
+      "edition": "Relevé documentaire du 22 décembre 2026",
+      "id": "source-35660ab70d249938b9edc1c2",
+      "locator": "https://www.louvre.fr/le-code-de-hammurabi — Présentation, roi garant de la justice et cas 196",
+      "policy": {
+        "attribution": "Musée du Louvre · Le Code de Hammurabi · Relevé documentaire du 22 décembre 2026",
+        "export": false,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Musée du Louvre · Le Code de Hammurabi · Relevé documentaire du 22 décembre 2026",
+      "url": ""
+    },
+    {
+      "edition": "Relevé documentaire du 22 décembre 2026",
+      "id": "source-6a21af02215423fa8bc7a0ee",
+      "locator": "https://avalon.law.yale.edu/ancient/hamcode.asp — Traduction de L. W. King, épilogue, paragraphe E-Sagil",
+      "policy": {
+        "attribution": "Yale Law School · Avalon Project, Code of Hammurabi · Relevé documentaire du 22 décembre 2026",
+        "export": false,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Yale Law School · Avalon Project, Code of Hammurabi · Relevé documentaire du 22 décembre 2026",
+      "url": ""
+    }
+  ],
+  "title": "Code de Hammurabi",
+  "type": "Culture et arts",
+  "variants": {}
+}

@@ -1,0 +1,72 @@
+{
+  "allowed": true,
+  "facts": [
+    {
+      "id": "measure",
+      "label": "Numéro d’inventaire",
+      "reason": "",
+      "refs": [
+        "source-18aa78b613b008a530a3926e"
+      ],
+      "status": "documented",
+      "value": "LL 299"
+    }
+  ],
+  "id": "article-6ef5d5a6f161d000f3f3558b",
+  "kind": "subject",
+  "lang": "fr",
+  "lead": "La Vénus de Milo est une statue grecque d’époque hellénistique qui représente Aphrodite, le buste nu et les jambes drapées. Le Louvre la date du troisième quart du IIe siècle avant notre ère.",
+  "leadRefs": [
+    "source-18aa78b613b008a530a3926e"
+  ],
+  "policy": {
+    "attribution": "Vénus de Milo",
+    "export": false,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "relations": [],
+  "revision": 1,
+  "sections": [
+    {
+      "heading": "Un marbre en deux parties",
+      "id": "sec-1",
+      "refs": [
+        "source-18aa78b613b008a530a3926e"
+      ],
+      "text": "La statue est taillée dans du marbre de Paros et ses deux éléments principaux se rejoignent aux hanches. Le bras gauche, aujourd’hui perdu, était une pièce rapportée dont la cavité de fixation est encore visible."
+    },
+    {
+      "heading": "De Milo au Louvre",
+      "id": "sec-2",
+      "refs": [
+        "source-18aa78b613b008a530a3926e"
+      ],
+      "text": "La statue a été découverte sur l’île de Milo en 1820. Offerte à Louis XVIII par le marquis de Rivière, elle est entrée au Louvre par don en 1821 et y est exposée dans l’aile Sully."
+    }
+  ],
+  "slug": "article-6ef5d5a6f161d000f3f3558b",
+  "sources": [
+    {
+      "edition": "Relevé documentaire du 21 décembre 2026",
+      "id": "source-18aa78b613b008a530a3926e",
+      "locator": "https://collections.louvre.fr/ark:/53355/cl010277627 — Numéro d’inventaire (numéro d’entrée) / Description / Caractéristiques matérielles / Lieux et dates / Données historiques / Localisation de l’œuvre",
+      "policy": {
+        "attribution": "Musée du Louvre, Vénus de Milo · Relevé documentaire du 21 décembre 2026",
+        "export": false,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Musée du Louvre, Vénus de Milo · Relevé documentaire du 21 décembre 2026",
+      "url": ""
+    }
+  ],
+  "title": "Vénus de Milo",
+  "type": "Culture et arts",
+  "variants": {}
+}

@@ -1,0 +1,72 @@
+{
+  "allowed": true,
+  "facts": [
+    {
+      "id": "measure",
+      "label": "Éléments racines d’un document XML bien formé",
+      "reason": "",
+      "refs": [
+        "source-97a075713c9e8656be8d62fc"
+      ],
+      "status": "documented",
+      "value": "1"
+    }
+  ],
+  "id": "article-1d457300c940afb3bdbdc407",
+  "kind": "subject",
+  "lang": "fr",
+  "lead": "XML représente le contenu d’un document au moyen d’éléments délimités par des balises. Un document XML bien formé possède exactement un élément racine.",
+  "leadRefs": [
+    "source-97a075713c9e8656be8d62fc"
+  ],
+  "policy": {
+    "attribution": "XML",
+    "export": false,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "relations": [],
+  "revision": 1,
+  "sections": [
+    {
+      "heading": "Contenu et balises",
+      "id": "sec-1",
+      "refs": [
+        "source-97a075713c9e8656be8d62fc"
+      ],
+      "text": "Un élément peut contenir du texte et des éléments enfants. Quand il possède une balise ouvrante et une balise fermante, leurs noms doivent correspondre. Un élément vide peut s’écrire sous forme abrégée, avec une barre oblique avant le chevron fermant."
+    },
+    {
+      "heading": "Imbrication et validité",
+      "id": "sec-2",
+      "refs": [
+        "source-97a075713c9e8656be8d62fc"
+      ],
+      "text": "Un élément enfant doit se fermer avant l’élément qui le contient. La bonne formation ne suffit pas à garantir la conformité à une définition de type de document."
+    }
+  ],
+  "slug": "article-1d457300c940afb3bdbdc407",
+  "sources": [
+    {
+      "edition": "Relevé documentaire du 21 décembre 2026",
+      "id": "source-97a075713c9e8656be8d62fc",
+      "locator": "https://www.w3.org/TR/xml/ — Fifth Edition, sections 2.1, 2.8 and 3",
+      "policy": {
+        "attribution": "W3C · Extensible Markup Language 1.0 · Relevé documentaire du 21 décembre 2026",
+        "export": false,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "W3C · Extensible Markup Language 1.0 · Relevé documentaire du 21 décembre 2026",
+      "url": ""
+    }
+  ],
+  "title": "XML",
+  "type": "Langage de balisage",
+  "variants": {}
+}

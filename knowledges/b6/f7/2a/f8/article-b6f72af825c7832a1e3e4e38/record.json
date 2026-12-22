@@ -1,0 +1,90 @@
+{
+  "allowed": true,
+  "facts": [
+    {
+      "id": "measure",
+      "label": "Profondeur maximale",
+      "reason": "",
+      "refs": [
+        "source-022e49d3ffa2c4c4a1274d40"
+      ],
+      "status": "documented",
+      "value": "64 m"
+    }
+  ],
+  "id": "article-b6f72af825c7832a1e3e4e38",
+  "kind": "subject",
+  "lang": "fr",
+  "lead": "Le lac Érié fait partie des Grands Lacs d’Amérique du Nord. À basses eaux, sa profondeur maximale est de 64 m.",
+  "leadRefs": [
+    "source-022e49d3ffa2c4c4a1274d40",
+    "source-5644017bce8d6efbbe5ebfbc"
+  ],
+  "policy": {
+    "attribution": "Lac Érié",
+    "export": false,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "relations": [],
+  "revision": 1,
+  "sections": [
+    {
+      "heading": "Superficie et volume",
+      "id": "sec-1",
+      "refs": [
+        "source-022e49d3ffa2c4c4a1274d40",
+        "source-5644017bce8d6efbbe5ebfbc"
+      ],
+      "text": "Le plan d’eau couvre 25 700 km² et présente le plus faible volume des Grands Lacs. À basses eaux, sa profondeur moyenne est de 19 m."
+    },
+    {
+      "heading": "Rétention et écoulement",
+      "id": "sec-2",
+      "refs": [
+        "source-022e49d3ffa2c4c4a1274d40",
+        "source-5644017bce8d6efbbe5ebfbc"
+      ],
+      "text": "L’Agence américaine de protection de l’environnement indique pour le lac Érié un temps de rétention de 2,6 ans. Les eaux de l’ensemble des Grands Lacs gagnent l’Atlantique par le Saint-Laurent."
+    }
+  ],
+  "slug": "article-b6f72af825c7832a1e3e4e38",
+  "sources": [
+    {
+      "edition": "Relevé documentaire du 21 décembre 2026",
+      "id": "source-022e49d3ffa2c4c4a1274d40",
+      "locator": "https://www.epa.gov/greatlakes/physical-features-great-lakes — Lake Erie · Maximum Depth, Average Depth, Water Area, Retention Time",
+      "policy": {
+        "attribution": "US EPA — Physical Features of the Great Lakes · Relevé documentaire du 21 décembre 2026",
+        "export": false,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "US EPA — Physical Features of the Great Lakes · Relevé documentaire du 21 décembre 2026",
+      "url": ""
+    },
+    {
+      "edition": "Relevé documentaire du 21 décembre 2026",
+      "id": "source-5644017bce8d6efbbe5ebfbc",
+      "locator": "https://glisa.umich.edu/sustained-assessment/great-lakes/ — General Information about the Great Lakes, premier paragraphe et tableau",
+      "policy": {
+        "attribution": "GLISA — Sustained Assessment of the Great Lakes · Relevé documentaire du 21 décembre 2026",
+        "export": false,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "GLISA — Sustained Assessment of the Great Lakes · Relevé documentaire du 21 décembre 2026",
+      "url": ""
+    }
+  ],
+  "title": "Lac Érié",
+  "type": "Lac",
+  "variants": {}
+}

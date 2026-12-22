@@ -1,0 +1,90 @@
+{
+  "allowed": true,
+  "facts": [
+    {
+      "id": "measure",
+      "label": "Rapport entre circonférence et diamètre",
+      "reason": "",
+      "refs": [
+        "source-8247d95836f539f7f028181e"
+      ],
+      "status": "documented",
+      "value": "π"
+    }
+  ],
+  "id": "article-845574402774fe14f82c4733",
+  "kind": "subject",
+  "lang": "fr",
+  "lead": "Dans le plan euclidien, un cercle est l’ensemble des points situés à une même distance positive r d’un centre. Cette distance est le rayon, et le diamètre vaut 2r.",
+  "leadRefs": [
+    "source-8247d95836f539f7f028181e",
+    "source-51c7688825a11092162e488d"
+  ],
+  "policy": {
+    "attribution": "Cercle",
+    "export": false,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "relations": [],
+  "revision": 1,
+  "sections": [
+    {
+      "heading": "Longueur du contour",
+      "id": "sec-1",
+      "refs": [
+        "source-8247d95836f539f7f028181e",
+        "source-51c7688825a11092162e488d"
+      ],
+      "text": "Un tour complet correspond à 360°. Le rapport entre la longueur du contour et le diamètre est la constante π, qui vaut environ 3,14159. Avec un diamètre de 100 m, un tour mesure 100π m. En fonction du rayon, la circonférence vaut 2πr. Elle double quand le rayon double."
+    },
+    {
+      "heading": "Aire du disque",
+      "id": "sec-2",
+      "refs": [
+        "source-8247d95836f539f7f028181e",
+        "source-51c7688825a11092162e488d"
+      ],
+      "text": "Le cercle délimite un disque. Pour obtenir son aire, on élève le rayon au carré, puis on multiplie le résultat par π. L’aire vaut ainsi πr²."
+    }
+  ],
+  "slug": "article-845574402774fe14f82c4733",
+  "sources": [
+    {
+      "edition": "Relevé documentaire du 22 décembre 2026",
+      "id": "source-8247d95836f539f7f028181e",
+      "locator": "https://mathworld.wolfram.com/Circle.html — Définition, diamètre et formules (1) et (4)",
+      "policy": {
+        "attribution": "Wolfram MathWorld · Circle · Relevé documentaire du 22 décembre 2026",
+        "export": false,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Wolfram MathWorld · Circle · Relevé documentaire du 22 décembre 2026",
+      "url": ""
+    },
+    {
+      "edition": "Relevé documentaire du 22 décembre 2026",
+      "id": "source-51c7688825a11092162e488d",
+      "locator": "https://www.mathsisfun.com/geometry/circle.html — Radius, Diameter and Circumference",
+      "policy": {
+        "attribution": "Math Is Fun · Circle · Relevé documentaire du 22 décembre 2026",
+        "export": false,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Math Is Fun · Circle · Relevé documentaire du 22 décembre 2026",
+      "url": ""
+    }
+  ],
+  "title": "Cercle",
+  "type": "Figure géométrique",
+  "variants": {}
+}

@@ -1,7 +1,7 @@
 """Import a reviewed delivery, verify the reference tree or build the application projection."""
 import argparse
 from copy import deepcopy
-import json
+from functools import partial
 import os
 from pathlib import Path
 import re
@@ -18,13 +18,36 @@ DELIVERY = runpy.run_path(str(Path(__file__).with_name("catalogue-delivery.py"))
 require = DELIVERY["require"]
 decode = DELIVERY["decode"]
 read = DELIVERY["read_regular"]
-MANIFEST = "knowledges.sha256"
+MANIFEST = DELIVERY["MANIFEST"]
+encode = partial(DELIVERY["encode"], sort_keys=False)
+render_navigation = runpy.run_path(str(Path(__file__).with_name("knowledge-navigation.py")))["render_navigation"]
+DEFAULT_DEPTH = 4
+GROUP = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*/[a-z0-9]+(?:-[a-z0-9]+)*")
 PROJECT = "omniscenda.json"
 NAME = re.compile(r"[a-z0-9][a-z0-9-]{0,149}")
 
 
-def encode(value):
-    return (json.dumps(value, ensure_ascii=False, indent=2, allow_nan=False) + "\n").encode()
+def check_depth(depth):
+    limit = DELIVERY["ID_DIGITS"] // 2
+    require(type(depth) is int and 1 <= depth <= limit, f"Depth must be between 1 and {limit}.")
+    return depth
+
+
+def dossier(identity, depth):
+    """The sole address rule for a partitioned subject. Names and groupings are display metadata."""
+    match = DELIVERY["ARTICLE_ID"].fullmatch(identity)
+    require(match, "Invalid subject ID.")
+    suffix = match[1]
+    return "/".join([*(suffix[n:n + 2] for n in range(0, 2 * check_depth(depth), 2)), identity])
+
+
+def source_path(identity, alias, depth):
+    return alias if depth is None else dossier(identity, depth)
+
+
+def revision_path(prefix, revision):
+    require(type(revision) is int and revision > 0, "Invalid historical revision.")
+    return f"{prefix}revisions/{revision}/"
 
 
 def folder(title, identity, taken):
@@ -123,26 +146,7 @@ def join_article(files, prefix):
     return decode(DELIVERY["encode"](data))
 
 
-def render(entries, raw_project, names=None):
-    """Expand every revision. Folder names are display labels, never identities."""
-    files = project_files(raw_project)
-    names = names or {}
-    reserved = {names[key] for key in entries if key in names}
-    used = {"omniscenda"}
-    index = []
-    for identity, (filename, record) in sorted(entries.items()):
-        article = record["article"]
-        name = names.get(identity) or folder(article["title"], identity, used | reserved)
-        require(NAME.fullmatch(name) and name not in used, "Duplicate or unsafe folder.")
-        used.add(name)
-        prefix = name + "/"
-        index.append([name, identity, filename, list(record)])
-        files[prefix + "history.json"] = encode(record["history"])
-        for rev in [*record["versions"], article]:
-            location = prefix if rev is article else prefix + "revisions/" + str(rev["revision"]) + "/"
-            for rel, data in split_article(rev).items():
-                files[location + rel] = data
-    files["index.json"] = encode({"format": 1, "entries": sorted(index)})
+def legacy_index(index, entries):
     lines = ["# Knowledge catalogue", "",
              "Browse the approved French articles below. The [project article](omniscenda/README.md) "
              "is also available [in English](omniscenda/README.en.md).", "",
@@ -155,40 +159,135 @@ def render(entries, raw_project, names=None):
         link = re.sub(r"([\\|\[\]<>])", r"\\\1", article["title"])
         lines.append(f"| [{link}]({folder_name}/README.md) | {article['revision']} | "
                      f"{len(article['sources'])} | {len(article['relations'])} |")
-    files["README.md"] = ("\n".join(lines) + "\n").encode()
+    return ("\n".join(lines) + "\n").encode()
+
+
+def subject_paths(entries, names, depth):
+    reserved = {names[key] for key in entries if key in names}
+    used = {"omniscenda"}
+    paths = {"omniscenda": "omniscenda"}
+    index = []
+    for identity, (filename, record) in sorted(entries.items()):
+        alias = names.get(identity) or folder(record["article"]["title"], identity, used | reserved)
+        require(NAME.fullmatch(alias) and alias not in used, "Duplicate or unsafe folder.")
+        used.add(alias)
+        paths[identity] = source_path(identity, alias, depth)
+        index.append([alias, identity, filename, list(record)])
+    return paths, sorted(index)
+
+
+def subject_files(prefix, record, legacy):
+    files = {prefix + "history.json": encode(record["history"])}
+    for article in [*record["versions"], record["article"]]:
+        previous = article is not record["article"]
+        path = revision_path(prefix, article["revision"]) if previous else prefix
+        parts = split_article(article) if legacy else {"record.json": encode(article)}
+        for rel, data in parts.items():
+            files[path + rel] = data
     return files
 
 
-def compile_tree(files):
+def check_groups(groups, identities):
+    require(isinstance(groups, dict) and groups.keys() == set(identities)
+            and all(isinstance(name, str) and len(name) <= 150 and GROUP.fullmatch(name)
+                    for name in groups.values()), "Expected a domain/topic for each subject.")
+
+
+def render(entries, raw_project, names=None, *, depth=None, groups=None, assets=None):
+    """Expand a delivery. A missing depth requests the original reversible split format."""
+    legacy = depth is None
+    files = project_files(raw_project)
+    paths, index = subject_paths(entries, names or {}, depth)
+    for identity, (_, row) in entries.items():
+        prefix = paths[identity] + "/"
+        files.update(subject_files(prefix, row, legacy))
+    if legacy:
+        require(not assets and groups is None, "Legacy output cannot retain groups or attachments.")
+        metadata = {"format": 1, "entries": index}
+        files["README.md"] = legacy_index(index, entries)
+    else:
+        check_groups(groups, entries)
+        metadata = {"format": 2, "depth": depth, "entries": index, "groups": dict(sorted(groups.items()))}
+        files.update(render_navigation(entries, paths, groups, document, revision_path))
+        for identity, attachments in (assets or {}).items():
+            require(identity in entries, "An attachment would lose its owner.")
+            for name, data in attachments.items():
+                files[paths[identity] + "/assets/" + name] = data
+    files["index.json"] = encode(metadata)
+    return files
+
+
+def read_assets(files, prefix):
+    """Only listed, checksum-bound repository attachments travel with their subject."""
+    root = prefix + "assets/"
+    manifest = root + "index.json"
+    if manifest not in files:
+        return {}
+    raw = files[manifest]
+    inventory = decode(raw)
+    require(isinstance(inventory, dict) and inventory and encode(inventory) == raw,
+            "Invalid attachment inventory.")
+    parts = {"index.json": raw}
+    for name, digest in inventory.items():
+        require(re.fullmatch(r"[a-z0-9][a-z0-9._-]{0,127}", name) and name != "index.json",
+                "Invalid attachment name.")
+        data = files[root + name]
+        require(DELIVERY["sha"](data) == digest, "Attachment checksum mismatch.")
+        parts[name] = data
+    return parts
+
+
+def read_subject(files, prefix, order, legacy):
+    def article(path):
+        return join_article(files, path) if legacy else decode(files[path + "record.json"])
+
+    events = decode(files[prefix + "history.json"])
+    previous = [article(revision_path(prefix, e["revision"])) for e in events[:-1]]
+    parts = dict(article=article(prefix), versions=previous, history=events)
+    return {key: parts[key] for key in order}
+
+
+def reference(files):
+    """Validate all inputs and derived files once before changing formats or publishing."""
     index = decode(files["index.json"])
-    require(index["format"] == 1, "Unsupported reference format.")
-    entries, outputs, names = {}, {}, {}
+    version = index["format"]
+    require(type(version) is int and version in (1, 2), "Unsupported reference format.")
+    legacy = version == 1
+    depth = None if legacy else check_depth(index["depth"])
+    groups = None if legacy else index["groups"]
+    entries, filenames, names, assets = {}, set(), {}, {}
     for name, identity, filename, order in index["entries"]:
         require(NAME.fullmatch(name) and DELIVERY["ARTICLE_ID"].fullmatch(identity)
                 and DELIVERY["FILENAME"].fullmatch(filename), "Invalid address or file name.")
-        require(identity not in entries and filename not in outputs, "Duplicate identity or file.")
+        require(identity not in entries and filename not in filenames, "Duplicate identity or file.")
         require(sorted(order) == ["article", "history", "versions"], "Invalid record order.")
-        prefix = name + "/"
-        events = decode(files[prefix + "history.json"])
-        previous = [join_article(files, prefix + "revisions/" + str(e["revision"]) + "/")
-                    for e in events[:-1]]
-        article = join_article(files, prefix)
-        row = dict(article=article, versions=previous, history=events)
-        row = {k: row[k] for k in order}
+        prefix = source_path(identity, name, depth) + "/"
+        row = read_subject(files, prefix, order, legacy)
         DELIVERY["entry_revisions"](row, identity)
         entries[identity] = filename, row
+        filenames.add(filename)
         names[identity] = name
-        outputs[filename] = encode(row)
+        if not legacy and (items := read_assets(files, prefix)):
+            assets[identity] = items
     require(entries, "No reference articles.")
-    for _, row in entries.values():
-        article = row["article"]
-        for relation in article["relations"]:
-            require(relation["target"] in entries or relation["target"] == "omniscenda",
-                    "Missing current relation target in " + article["id"])
+    DELIVERY["check_targets"]([row["article"] for _, row in entries.values()])
     raw = files["omniscenda/metadata.json"]
-    require(render(entries, raw, names) == files, "Unexpected file, missing part or inconsistent source.")
-    return {**{"knowledges/" + k: v for k, v in outputs.items()},
-            MANIFEST: DELIVERY["inventory"](outputs), PROJECT: raw}
+    compare(render(entries, raw, names, depth=depth, groups=groups, assets=assets), files)
+    return entries, raw, names, depth, groups, assets
+
+
+def catalogue_files(files, manifest, project):
+    return {**{"knowledges/" + name: raw for name, raw in files.items()}, MANIFEST: manifest, PROJECT: project}
+
+
+def projection(entries, raw_project):
+    outputs = {filename: encode(row) for filename, row in entries.values()}
+    return catalogue_files(outputs, DELIVERY["inventory"](outputs), raw_project)
+
+
+def compile_tree(files):
+    entries, raw, *_ = reference(files)
+    return projection(entries, raw)
 
 
 def scan(path):
@@ -202,10 +301,13 @@ def scan(path):
     return result
 
 
+def read_catalogue(path):
+    manifest, files, entries = DELIVERY["load_inventory"](path)
+    return catalogue_files(files, manifest, read(path / PROJECT)), entries
+
+
 def catalogue(path):
-    require(stat.S_ISDIR(path.lstat().st_mode), "Invalid catalogue directory.")
-    return {**{"knowledges/" + p: b for p, b in scan(path / "knowledges").items()},
-            MANIFEST: read(path / MANIFEST), PROJECT: read(path / PROJECT)}
+    return read_catalogue(path)[0]
 
 
 def staged():
@@ -261,32 +363,86 @@ def write_once(path, files):
     compare(files, scan(path))
 
 
+def check_reimport(before, after, omissions=None):
+    """Do not transfer a reserved filename or rewrite a retained revision during expansion."""
+    missing = {}
+    owners = {name: key for key, (name, _) in before.items()}
+    for key, (name, row) in after.items():
+        require(owners.get(name, key) == key, "Repository filename changed owner.")
+        if key in before:
+            previous_name, old = before[key]
+            require(name == previous_name, "Repository identity changed filename.")
+            if DELIVERY["encode"](old) != DELIVERY["encode"](row):
+                revisions = DELIVERY["entry_revisions"]
+                omitted = DELIVERY["check_revision_advance"](revisions(old, key), revisions(row, key))
+                if omitted:
+                    missing[key] = omitted
+    declared = {} if omissions is None else omissions
+    require(DELIVERY["encode"](missing) == DELIVERY["encode"](declared),
+            "Revision omissions differ from review. Check delivery records before expanding.")
+
+
+def convert(args):
+    expanding = args.action == "expand"
+    if args.fresh:
+        names, groups, assets, depth, entries = {}, {}, {}, None, {}
+    else:
+        entries, project, names, depth, groups, assets = reference(scan(args.source))
+    if expanding:
+        expected, candidate = read_catalogue(args.catalogue)
+        check_reimport(entries, candidate, decode(read(args.omissions)) if args.omissions else None)
+        entries = candidate
+        project = expected[PROJECT]
+    else:
+        expected = projection(entries, project)
+    if args.legacy:
+        groups, depth = None, None
+    else:
+        depth = args.depth if args.depth is not None else depth or DEFAULT_DEPTH
+        if args.groups:
+            groups = decode(read(args.groups))
+        else:
+            groups = {identity: (groups or {}).get(identity, "catalogue/non-classe") for identity in entries}
+    files = render(entries, project, names, depth=depth, groups=groups, assets=assets)
+    built = compile_tree(files)
+    compare(built, expected)
+    write_once(args.output, files)
+    return built
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("action", choices=("check", "expand", "build"))
+    parser.add_argument("action", choices=("check", "expand", "build", "migrate"))
     parser.add_argument("--staged", action="store_true")
     parser.add_argument("--source", type=Path, default=ROOT / "knowledges")
     parser.add_argument("--catalogue", type=Path, default=ROOT / "app/catalogue")
     parser.add_argument("--output", type=Path)
+    parser.add_argument("--omissions", type=Path, help="Exact reviewed ID to omitted revision list for expansion")
+    parser.add_argument("--fresh", action="store_true", help="Expand without a source tree or prior aliases")
+    parser.add_argument("--depth", type=int, help="Number of two-digit ID partitions")
+    parser.add_argument("--groups", type=Path, help="Complete reviewed ID to domain/topic mapping")
+    parser.add_argument("--legacy", action="store_true", help="Produce a separate original-format copy")
     args = parser.parse_args()
+    conversion = args.action in ("expand", "migrate")
+    if args.omissions and (args.action != "expand" or args.fresh):
+        parser.error("Revision comparison requires expand with a prior source")
+    if args.fresh and args.action != "expand":
+        parser.error("Only expand accepts --fresh")
+    if args.legacy and (args.depth is not None or args.groups):
+        parser.error("Legacy output has no depth or topic groups")
+    if not conversion and (args.depth is not None or args.groups or args.legacy):
+        parser.error("Format options require expand or migrate")
     if args.staged and args.action != "check":
         parser.error("Staging is read only")
     if (args.action == "check") != (args.output is None):
-        parser.error("Specify --output only for expand or build")
+        parser.error("Specify --output for expand, migrate or build only")
     try:
         if args.output and any(args.output.resolve().is_relative_to(base.resolve())
                                or base.resolve().is_relative_to(args.output.resolve())
                                for base in (args.catalogue, args.source)):
             raise ValueError("Choose a separate output directory.")
-        if args.action == "expand":
-            _, _, entries = DELIVERY["load_inventory"](args.catalogue)
-            names = {}
-            if (args.source / "index.json").exists():
-                names = {i: n for n, i, _, _ in decode(read(args.source / "index.json"))["entries"]}
-            source = render(entries, read(args.catalogue / PROJECT), names)
-            built = compile_tree(source)
-            compare(built, catalogue(args.catalogue))
-            write_once(args.output, source)
+        if conversion:
+            built = convert(args)
         elif args.action == "build":
             built = compile_tree(scan(args.source))
             write_once(args.output, built)
