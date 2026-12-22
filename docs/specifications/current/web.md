@@ -6,7 +6,11 @@ The current home preserves the OmniScenda visual name, a member entry, language 
 
 ## Office controls
 
-The registered views use separate colors for control boundaries and decorative rules. On small screens the account, theme and language controls use compact horizontal padding and retain a full-height touch target. Actions above forms and sections have their own spacing. Check the menu after changing theme in both languages with a session open.
+The registered views use separate colors for control boundaries and decorative rules. On small screens the account, theme and language controls use compact horizontal padding and retain a full-height touch target. Changing the theme at 320 pixels keeps all three controls on one line. Actions above forms and sections have their own spacing. Check the menu after changing theme in both languages with a session open.
+
+## Visual verification
+
+The [development checkout](../../../tools/dev/README.md) accepts `--visual DIRECTORY`. It creates a new temporary application with synthetic fixtures for the concrete paths of the registered screens. The test visits them in both languages and themes at 320, 768 and 1440 pixels. Check the generated screenshots and the layout report together. A missing protected view, unexpected API failure, sign-in prompt in an authorized view or failed layout check is a test failure. A successful automated check alone cannot certify visual quality.
 
 ## Historical source · e914c31
 

@@ -1,21 +1,8 @@
 // Read-only Playwright checks. Run with --suggestions for the offline catalogue journey.
 const assert = require('node:assert/strict');
 const { execFileSync } = require('node:child_process');
-const fs = require('node:fs');
 const path = require('node:path');
-function playwright() {
-    try {
-        return require.resolve('playwright');
-    } catch (error) {
-        const cli = '/usr/local/bin/playwright';
-        if (error.code !== 'MODULE_NOT_FOUND' || !fs.existsSync(cli)) throw error;
-        const directory = path.dirname(fs.realpathSync(cli));
-        const cache = '/srv/forge/tools/ms-playwright';
-        if (fs.existsSync(cache)) process.env.PLAYWRIGHT_BROWSERS_PATH ||= cache;
-        return require.resolve(directory);
-    }
-}
-const { chromium } = require(playwright());
+const chromium = require('./browser.cjs');
 
 async function suggestionJourney(browser) {
     const origin = 'http://wiki-fixture.invalid';

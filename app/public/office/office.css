@@ -75,8 +75,8 @@ legend {max-width:100%; padding-inline:.35rem; font-weight:650}
 }
 @media(max-width:36rem){
   header {gap:.6rem; padding:.8rem 0}
-  #options {width:100%; justify-content:space-between; gap:.4rem; font-size:.875rem}
-  #options button {padding:.55rem .28rem; min-height:2.75rem}
+  #options {width:100%; justify-content:space-between; gap:.25rem; font-size:.875rem}
+  #options button {padding:.55rem .24rem; letter-spacing:-.02em; min-height:2.75rem}
   #options a {display:flex; align-items:center; min-height:2.75rem}
   .properties > div {grid-template-columns:1fr; gap:.15rem}
   nav {margin-bottom:1.1rem}
