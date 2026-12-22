@@ -4,6 +4,10 @@
 
 During a live successor transfer verify full graph resolution, active withdrawal rules and media rights after the [offline media recovery](../current/operations.md). Keep private object inventories out of the installation package.
 
+## Original instructional diagrams
+
+Integrate two original diagrams with approved optics subjects. Preserve the four-level reference, accessible text alternatives, legible mobile and desktop presentation and the independent authority of each article and figure. Verify visibility and loss of permission on direct retrieval and in the reader and package. No remote dependency, public private-store path or inferred use permission. Test restricted reimport, missing media, replacement and rollback.
+
 ## Regression checks
 
 Exercise future media formats against the [optional failure contract](../current/composition.md). Verify new release associations independently of prose changes and retain the album revision and evidence checks in the current discography.

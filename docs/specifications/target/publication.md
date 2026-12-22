@@ -8,6 +8,10 @@ The static inventory supplies a baseline. Local holds, source uses, restoration 
 
 Rehearse the [paired reservations and media recovery](../current/publication.md) with later notices and real media on each successor host. Compare live redirects, denials, package media types, cached results and restore permissions before activating an instance.
 
+## Selective index access
+
+Reduce logical reads and changed index bytes for a local edit. Retain a verified complete reference and a full rebuild fallback. Reuse shared rendering, forbid stale dependencies and measure real byte counts, cold and repeated operation on 132, 1,000 and 10,000 subjects. Verification must include changes to titles, incoming links, histories, rights, assets and restoration. Keep D01 and four-level stable paths.
+
 ## Continuous publication
 
 The [supervised synchronizer](../current/publication.md#supervised-synchronization) follows applied publications from programme, import, incidental result, request, discovery and contribution without preparing another campaign. The [application signal](../current/publication.md#publication-signals) covers the common catalogue. Repeat [six distinct journeys](../../../tools/dev/tests/publication-origins.py) and the multi-origin case. Preserve the verified withdrawal group, historical visibility through successor revisions, and independent progress under restoration alias conflicts. Exercise overlapping publications during selection. Investigate independently authorized handling of visibility losses outside withdrawal and of revisions superseded between observations. Only the trusted supervisor may commit locally on a dedicated branch. Keep Git and credentials out of the web service. Require a reviewed base, exact public revision and independent access and effect checks. Serialize writers, reconcile interrupted or repeated delivery, refuse superseded work and preserve withdrawal and restoration history. Synchronize reference, generated reading views, relationships, installed catalogue and contract together. No automatic push or merge.
