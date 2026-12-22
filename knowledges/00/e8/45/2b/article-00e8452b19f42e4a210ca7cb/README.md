@@ -14,7 +14,7 @@ Le Lake Tahoe Hydro Mapper réunit ces observations dans une carte interactive d
 
 ## Fiche technique
 
-- Profondeur maximale — 501 m 〔1〕
+- Profondeur maximale — environ 501 m 〔1〕
 
 ## Sources
 
@@ -24,3 +24,4 @@ Le Lake Tahoe Hydro Mapper réunit ces observations dans une carte interactive d
 
 - [Fiche structurée (JSON)](record.json)
 - [Historique (JSON)](history.json)
+- [Version 1](revisions/1/README.md)

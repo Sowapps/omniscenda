@@ -1,6 +1,6 @@
 # Acquisition policy and scale
 
-Regression baseline · Initial inventory before continuous synchronization.
+Regression baseline · article-00e8452b19f42e4a210ca7cb revision 2 (upsert).
 
 Each delivery advances the regression baseline with the [installed inventory](../current/acquisition.md). Exercise correction, replay, withdrawal and restoration against this edition before release.
 
