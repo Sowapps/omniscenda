@@ -11,7 +11,7 @@ final class ProjectArticle
 {
     private const SOURCE = 'https://github.com/Sowapps/omniscenda/blob/5258e3dffa0a0bd0eee7ba2b35eebb20ee792167/';
 
-    public static function install(array &$state, string $actor): array
+    public static function record(): array
     {
         $bytes = file_get_contents(dirname(__DIR__, 2) . '/catalogue/omniscenda.json');
         if ($bytes === false) {
@@ -20,9 +20,6 @@ final class ProjectArticle
         $data = json_decode($bytes, true, 16, JSON_THROW_ON_ERROR);
         $id = $data['id'];
         $digest = hash('sha256', $bytes);
-        if (array_key_exists($id, $state['catalog'] ?? [])) {
-            return ['id'=>$id, 'status'=>'preserved'];
-        }
         $policy = ['read'=>true, 'reference'=>true, 'quote'=>false, 'export'=>false,
             'attribution'=>'Omniscenda', 'revoked'=>false];
         $variants = [];
@@ -36,7 +33,7 @@ final class ProjectArticle
                 'locator'=>$path, 'policy'=>$policy];
         }
         foreach ($data['sections'] as $section) {
-            $key = hash('sha256', $section['heading'][0] . "\0" . $section['text'][0]);
+            $key = Visitor::sectionKey(['heading'=>$section['heading'][0], 'text'=>$section['text'][0]]);
             $sections[] = ['heading'=>$localized("$key.heading", $section['heading']),
                 'text'=>$localized("$key.text", $section['text']), 'refs'=>$section['refs']];
         }
@@ -44,7 +41,7 @@ final class ProjectArticle
             $fact['label'] = $localized('fact.' . $fact['id'] . '.label', $fact['label']);
             $facts[] = $fact + ['status'=>'documented', 'reason'=>''];
         }
-        $state['catalog'][$id] = [
+        return [
             'id'=>$id, 'slug'=>Subject::slug($data['title'], $id),
             'title'=>$localized('title', [$data['title'], $data['title']]),
             'kind'=>'subject', 'type'=>$localized('type', $data['type']), 'lang'=>'fr',
@@ -53,6 +50,17 @@ final class ProjectArticle
             'sections'=>$sections, 'facts'=>$facts, 'relations'=>[], 'sources'=>$sources,
             'variants'=>$variants, 'evidenceDigest'=>$digest,
         ];
+    }
+
+    public static function install(array &$state, string $actor): array
+    {
+        $record = self::record();
+        $id = $record['id'];
+        $digest = $record['evidenceDigest'];
+        if (array_key_exists($id, $state['catalog'] ?? [])) {
+            return ['id'=>$id, 'status'=>'preserved'];
+        }
+        $state['catalog'][$id] = $record;
         $state['catalogVersion'] ??= 1;
         // Adding a bundled article must not recompute paths for unrelated records.
         $addition = [
@@ -65,9 +73,9 @@ final class ProjectArticle
         $state['legacyPaths'] = $addition['legacyPaths'];
         foreach (['fr','en'] as $lang) {
             $article = PageLibrary::build($state, $lang, false)['pages'][$id]['technical'] ?? [];
-            if (count($article['sections'] ?? []) !== count($sections)
-                || count($article['facts'] ?? []) !== count($facts)
-                || count($article['sources'] ?? []) !== count($sources)) {
+            if (count($article['sections'] ?? []) !== count($record['sections'])
+                || count($article['facts'] ?? []) !== count($record['facts'])
+                || count($article['sources'] ?? []) !== count($record['sources'])) {
                 throw new DomainException('Incomplete project article or unavailable sources.');
             }
         }

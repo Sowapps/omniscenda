@@ -174,8 +174,9 @@ class Reference(unittest.TestCase):
             self.assertEqual(rollback, self.data)
             self.assertEqual(K["compile_tree"](rollback), self.app)
             self.run_cli(cwd, "build", "--source", "depth-6", "--output", "built")
-            self.assertEqual(K["scan"](cwd / "built"), self.app)
-            self.run_cli(cwd, "check", "--source", "rollback", "--catalogue", "built")
+            self.assertEqual(K["catalogue"](cwd / "built"), self.app)
+            self.assertEqual(K["scan"](cwd / "built"), K["application_files"](K["scan"](cwd / "depth-6")))
+            self.run_cli(cwd, "check", "--source", "depth-6", "--catalogue", "built")
 
     def test_migration_preserves_homonyms(self):
         _, template = self.entries[LUNE]
@@ -347,7 +348,7 @@ class Reference(unittest.TestCase):
         else:
             write_fixture(cwd / "legacy", self.data)
             self.run_cli(cwd, "migrate", "--source", "legacy", "--output", "knowledges")
-        write_fixture(cwd / "app/catalogue", self.app)
+        write_fixture(cwd / "app/catalogue", K["application_files"](K["scan"](cwd / "knowledges")))
         git("init", "--template=")
         git("add", "knowledges", "app/catalogue")
 

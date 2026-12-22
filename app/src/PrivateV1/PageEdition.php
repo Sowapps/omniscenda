@@ -95,7 +95,7 @@ final class PageEdition
                     }
 
                     $edition = hash('sha256', json_encode([$input, $from, $until], self::JSON));
-                    $result = $build($view, $edition);
+                    $result = $build($view, $edition, $applied['bundle'] ?? null);
                     if (!is_array($result)) {
                         throw new UnexpectedValueException('The edition builder must return an array.');
                     }

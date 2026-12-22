@@ -122,6 +122,106 @@ async function suggestionJourney(browser) {
     }
 }
 
+async function markdownJourney(page, origin, checkWidth) {
+    const views = page.locator('.views');
+    const control = name => views.getByRole('link', { name, exact: true });
+    const markdown = page.locator('.markdown-view');
+    const formatted = markdown.and(page.locator('[data-markdown-mode="formatted"]'));
+    const raw = markdown.and(page.locator('[data-markdown-mode="raw"]')).locator('pre code');
+    const moon = /^(?:Lune|Moon)$/i;
+
+    const destination = async link => {
+        const url = new URL(await link.evaluate(node => node.href));
+        assert.equal(url.origin, origin, url.href);
+        return url;
+    };
+    const follow = async (link, url) => {
+        await link.click();
+        await page.waitForURL(url.href);
+    };
+
+    for (const [lang, region, formattedName, rawName] of [
+        ['fr', 'fr-ca', 'Formaté', 'Brut'],
+        ['en', 'en-gb', 'Formatted', 'Raw']
+    ]) {
+        const wiki = `/${lang}/wiki/`;
+        const article = wiki + 'lune';
+        const excerpt = lang === 'fr' ? /satellite naturel/i : /satellite naturel|natural satellite/i;
+        const readFormatted = async () => {
+            await formatted.waitFor();
+            await views.getByText(formattedName, { exact: true }).waitFor();
+            await formatted.locator('p').filter({ hasText: excerpt }).first().waitFor();
+            await checkWidth();
+        };
+        const readRaw = async () => {
+            await raw.waitFor();
+            await views.getByText(rawName, { exact: true }).waitFor();
+            const source = await raw.textContent();
+            assert.match(source, /^# (?:Lune|Moon)\s*$/im, page.url());
+            assert.match(source, excerpt, page.url());
+            assert.equal(await raw.locator('a').count(), 0, page.url());
+            await checkWidth();
+            return source;
+        };
+
+        for (const width of [1440, 320, 390]) {
+            await page.setViewportSize({ width, height: 900 });
+            const locale = width === 1440 ? lang : region;
+            const start = origin + article + (locale === lang ? '' : '?lang=' + locale);
+            assert.equal((await page.goto(start)).status(), 200, start);
+            await page.locator('main').getByRole('heading', { level: 1, name: moon }).waitFor();
+            await checkWidth();
+
+            const articleTarget = async (link, suffix, revision = null) => {
+                const url = await destination(link);
+                assert.equal(url.pathname, article + suffix, url.href);
+                assert.equal(url.searchParams.get('lang') ?? lang, locale, url.href);
+                assert.equal(url.searchParams.get('revision'), revision, url.href);
+                return url;
+            };
+            const entry = control('Markdown');
+            const formattedUrl = await articleTarget(entry, '/markdown');
+            await follow(entry, formattedUrl);
+            await readFormatted();
+
+            const earthLinks = await formatted.getByRole('link', { name: /^(?:Terre|Earth)$/i }).all();
+            assert(earthLinks.length > 0, page.url());
+            for (const link of earthLinks) {
+                const url = await destination(link);
+                assert(url.pathname.startsWith(wiki), url.href);
+                assert.match(url.pathname.slice(wiki.length), /^(?:terre|earth)(?:\/markdown)?$/, url.href);
+            }
+            const versions = formatted.getByRole('link', { name: /^(?:Version|Révision|Revision) 1$/i });
+            const versionUrls = [];
+            for (const link of await versions.all()) {
+                versionUrls.push(await articleTarget(link, '/markdown', '1'));
+            }
+
+            assert(versionUrls.length > 0, page.url());
+            const rawControl = control(rawName);
+            await follow(rawControl, await articleTarget(rawControl, '/markdown/raw'));
+            const currentSource = await readRaw();
+            const formattedControl = control(formattedName);
+            assert.equal((await articleTarget(formattedControl, '/markdown')).href, formattedUrl.href);
+
+            if (width === 1440) {
+                await follow(formattedControl, formattedUrl);
+                await follow(versions.first(), versionUrls[0]);
+                await readFormatted();
+                await follow(rawControl, await articleTarget(rawControl, '/markdown/raw', '1'));
+                assert.notEqual(await readRaw(), currentSource, 'Moon revision 1 should have distinct source');
+            }
+
+            const back = control('Wiki');
+            await follow(back, await articleTarget(back, ''));
+            await page.locator('main').getByRole('heading', { level: 1, name: moon }).waitFor();
+            assert.equal(await markdown.count(), 0, page.url());
+            await checkWidth();
+            console.log(`PASS ${locale} Markdown at ${width}px (${earthLinks.length} Earth links, ${versionUrls.length} revision 1 links)`);
+        }
+    }
+}
+
 async function main() {
     const browser = await chromium.launch({ headless: true });
     try {
@@ -332,6 +432,7 @@ async function main() {
             await checkWidth();
         }
         console.log('PASS invalid height recovery and regional language retention');
+        await markdownJourney(page, origin, checkWidth);
     } finally {
         await browser.close();
     }

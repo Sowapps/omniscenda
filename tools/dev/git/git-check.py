@@ -18,7 +18,7 @@ def git(*args):
 def specification_gaps(names):
     paths = [name.decode() for name in names.split(b'\0') if name]
     product = any(
-        p.startswith(('knowledge/', 'knowledges/', 'corpus/', 'app/catalogue/knowledges/'))
+        p.startswith(('knowledge/', 'knowledges/', 'corpus/', 'app/catalogue/knowledges/', 'app/catalogue/markdown/'))
         or (p.startswith(('app/', 'tools/dev/agents/'))
             and not p.startswith(('app/tests/', 'app/manual/')) and not p.endswith('.md'))
         for p in paths
