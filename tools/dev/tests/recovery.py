@@ -5,6 +5,7 @@ import json
 import os
 from pathlib import Path
 import runpy
+import signal
 import subprocess
 import sys
 import tempfile
@@ -18,6 +19,7 @@ import capacity
 import coordinator
 from mission import sha
 import recovery
+import telemetry
 
 
 class RecoveryTests(unittest.TestCase):
@@ -29,7 +31,10 @@ class RecoveryTests(unittest.TestCase):
         self.work = self.folder/'work'
         self.folder.mkdir(mode=0o700)
         self.work.mkdir()
-        self.job = dict(issue=17, id='RECOVERY', provider='codex')
+        sockets = tempfile.TemporaryDirectory(prefix='os-wave-', dir='/tmp')
+        self.addCleanup(sockets.cleanup)
+        self.socket = str(Path(sockets.name)/'socket')
+        self.job = dict(issue=17, id='RECOVERY', provider='codex', brief='Fixture', items=['case'])
         self.status = self.folder/'status.json'
         self.report = self.folder/'REPORT.md'
         self.running = json.dumps(dict(issue=17, mission='RECOVERY', fingerprint=sha(self.job),
@@ -43,10 +48,16 @@ class RecoveryTests(unittest.TestCase):
     def reconcile(self):
         return recovery.reconcile(self.state, 17, coordinator.stopped)
 
-    def cli(self):
+    def cli(self, *args):
         with patch.object(capacity, 'STATE', self.state), \
-                patch.object(sys, 'argv', [str(agents/'launch-wave.py'), 'reconcile', '17']):
+                patch.object(sys, 'argv', [str(agents/'launch-wave.py'), *args]):
             runpy.run_path(str(agents/'launch-wave.py'), run_name='__main__')
+
+    def status_row(self):
+        with patch.object(capacity, 'report', return_value={}), patch('builtins.print') as output:
+            self.cli('status')
+        self.assertEqual(output.call_count, 2)
+        return json.loads(output.call_args.args[0])
 
     def wait_for(self, condition):
         until = time.monotonic()+5
@@ -60,7 +71,7 @@ class RecoveryTests(unittest.TestCase):
         if report is not None:
             self.report.write_text(report)
         (self.state/'17.worker').touch()
-        recovery.seal(attempt, 17, '/tmp/os-wave-fixture0/socket', code, {})
+        recovery.seal(attempt, 17, self.socket, code, telemetry.empty())
         return attempt
 
     def test_worker_seals_after_supervisor_is_killed(self):
@@ -104,7 +115,7 @@ with (state/'17.mission').open('rb') as guard:
             self.wait_for(lambda: coordinator.stopped(str(socket))
                           and not capacity.locked(self.state/'17.worker'))
             with patch('builtins.print') as output:
-                self.cli()
+                self.cli('reconcile', '17')
             result = json.loads(output.call_args.args[0])
             self.assertEqual(result['client_state'], 'exited')
             self.assertEqual(result['exit_code'], 0)
@@ -117,6 +128,7 @@ with (state/'17.mission').open('rb') as guard:
             self.assertEqual(self.history.read_text(), self.running+'\n')
             self.assertEqual(self.report.read_text(), 'Synthetic report')
             self.assertTrue(terminal.is_file())
+            self.assertEqual(self.status_row()['reconciled_client_state'], 'exited')
         finally:
             (self.folder/'finish').touch(exist_ok=True)
             if supervisor.poll() is None:
@@ -192,6 +204,100 @@ with (state/'17.mission').open('rb') as guard:
         with self.assertRaisesRegex(ValueError, 'No unique recovery attempt'):
             self.reconcile()
         self.assertTrue((attempt/'terminal.json').is_file())
+
+    def test_recovers_pending_from_supervisor_stopped_before_status_replace(self):
+        attempt = self.fixture_receipt()
+        terminal = attempt/'terminal.json'
+        pending = self.folder/'pending'
+        program = """
+import fcntl, json, os, runpy, signal, sys
+from pathlib import Path
+sys.path.insert(0, sys.argv[1])
+folder = Path(sys.argv[2])
+job = json.loads((folder/'mandate.json').read_text())
+terminal = json.loads(Path(sys.argv[3]).read_text())
+receipt = runpy.run_path(str(Path(sys.argv[1])/'launch-agent.py'))['receipt']
+def die(*args, **kwargs):
+    os.kill(os.getpid(), signal.SIGKILL)
+with (folder.parent/'17.mission').open('rb') as guard:
+    fcntl.flock(guard, fcntl.LOCK_EX)
+    Path.replace = die
+    receipt(folder, job, 'exited', 0, usage=terminal['usage'], report_bytes=7,
+            elapsed_ms=3, brief_bytes=7, account=dict(before=[], after=[], checkpoints=0, available=0))
+"""
+        worker = subprocess.run([sys.executable, '-IB', '-c', program,
+                                 str(agents), str(self.folder), str(terminal)], timeout=5)
+        self.assertEqual(worker.returncode, -signal.SIGKILL)
+        self.assertTrue(self.history.read_bytes().endswith(pending.read_bytes()))
+        self.assertEqual(self.status.read_text(), self.running)
+        self.assertNotIn('reconciled_client_state', self.status_row())
+        self.assertFalse((attempt/'reconciled.json').exists())
+        originals = {path: (path.read_bytes(), path.stat().st_ino) for path in
+                     (self.status, self.history, pending, terminal, self.report, attempt/'running.json')}
+        result = self.reconcile()
+        self.assertEqual(result['pending_sha256'], recovery.digest(originals[pending][0]))
+        path = attempt/'reconciled.json'
+        inode = path.stat().st_ino
+        self.assertEqual(self.reconcile(), result)
+        self.assertEqual(path.stat().st_ino, inode)
+        row = self.status_row()
+        self.assertEqual((row['state'], row['reconciled_client_state']), ('interrupted', 'exited'))
+        for source, original in originals.items():
+            self.assertEqual((source.read_bytes(), source.stat().st_ino), original)
+        for changed in (pending, path, self.report):
+            with self.subTest(changed=changed.name):
+                data = changed.read_bytes()
+                changed.write_bytes(data + b' ')
+                self.assertNotIn('reconciled_client_state', self.status_row())
+                changed.write_bytes(data)
+        self.status.unlink()
+        self.status.write_text(self.running)
+        self.assertNotIn('reconciled_client_state', self.status_row())
+
+    def test_pending_requires_complete_matching_regular_receipt(self):
+        attempt = self.fixture_receipt(124, report=None)
+        terminal = json.loads((attempt/'terminal.json').read_bytes())
+        pending = self.folder/'pending'
+        write_receipt = runpy.run_path(str(agents/'launch-agent.py'))['receipt']
+        open_path = Path.open
+
+        def stop_before_history(path, *args, **kwargs):
+            if path == self.history:
+                raise InterruptedError
+            return open_path(path, *args, **kwargs)
+
+        with patch.object(Path, 'open', stop_before_history):
+            with self.assertRaises(InterruptedError):
+                write_receipt(self.folder, self.job, 'interrupted', 124, usage=terminal['usage'],
+                              report_bytes=None, elapsed_ms=0, brief_bytes=7,
+                              account=dict(before=[], after=[], checkpoints=0, available=0))
+        raw = pending.read_bytes()
+        row = json.loads(raw)
+        changes = dict(issue=18, mission='OTHER', fingerprint='wrong', items=[], state='running',
+                       exit_code=124.0, report_bytes=0, usage={}, time='2020-01-01T00:00:00+00:00')
+        malformed = [raw[:30], raw.rstrip(b'\n'), b'[]\n', b'{"issue": 18,' + raw[1:],
+                     recovery.record_bytes({key: value for key, value in row.items() if key != 'account'})]
+        malformed.extend(recovery.record_bytes(row | {key: value}) for key, value in changes.items())
+        for data in malformed:
+            with self.subTest(pending=data):
+                pending.write_bytes(data)
+                with self.assertRaisesRegex(ValueError, 'receipt is pending'):
+                    self.reconcile()
+                self.assertEqual(pending.read_bytes(), data)
+        pending.unlink()
+        pending.symlink_to(self.status)
+        with self.assertRaises(OSError):
+            self.reconcile()
+        pending.unlink()
+        os.mkfifo(pending)
+        with self.assertRaisesRegex(ValueError, 'owned regular file'):
+            self.reconcile()
+        pending.unlink()
+        self.assertFalse((attempt/'reconciled.json').exists())
+        pending.write_bytes(raw)
+        self.assertEqual(self.history.read_text(), self.running+'\n')
+        self.assertEqual(self.reconcile()['client_state'], 'interrupted')
+        self.assertEqual(self.history.read_text(), self.running+'\n')
 
     def test_rejects_changed_mandate_report_and_exit_code(self):
         attempt = self.fixture_receipt()

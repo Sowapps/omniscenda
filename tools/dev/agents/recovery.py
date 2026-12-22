@@ -12,6 +12,7 @@ import stat
 import tempfile
 
 from mission import require, sha
+from telemetry import unique_object
 
 
 def sync_directory(path):
@@ -47,9 +48,13 @@ def read(path):
         return stream.read()
 
 
+def record_bytes(row):
+    return (json.dumps(row, sort_keys=True) + '\n').encode()
+
+
 def publish(path, row):
     """Make a complete record visible atomically, retaining any existing record."""
-    data = (json.dumps(row, sort_keys=True) + '\n').encode()
+    data = record_bytes(row)
     try:
         existing = read(path)
     except FileNotFoundError:
@@ -88,7 +93,7 @@ def identity(attempt, issue):
             and status.get('state') == 'running' and 'exit_code' in status
             and status['exit_code'] is None,
             'Running status does not match the mandate fingerprint')
-    return expected | {'running_sha256': digest(raw), 'attempt': attempt.name}
+    return expected | {'running_sha256': digest(raw), 'attempt': attempt.name}, job
 
 
 def begin(folder, issue):
@@ -126,7 +131,7 @@ def report_evidence(folder, *, durable=False):
 
 
 def seal(attempt, issue, socket, code, usage):
-    evidence = identity(attempt, issue)
+    evidence, _ = identity(attempt, issue)
     report = report_evidence(attempt.parent, durable=True)
     sync_directory(attempt.parent)
     payload = evidence | dict(
@@ -161,13 +166,13 @@ def current_attempt(folder):
     return matches[0]
 
 
-def reconcile(state, issue, stopped):
+@contextmanager
+def current_terminal(state, issue):
     require(type(issue) is int and issue > 0, 'Expected a positive issue number')
     folder = state/str(issue)
     private(state)
     private(folder)
     with idle(state/f'{issue}.mission', 'Supervisor'):
-        require(not os.path.lexists(folder/'pending'), 'Supervisor receipt is pending')
         attempt = current_attempt(folder)
         # A worker may still be starting. Avoid taking its lock before it has sealed.
         try:
@@ -175,27 +180,86 @@ def reconcile(state, issue, stopped):
         except FileNotFoundError:
             raise ValueError('No terminal receipt for the current attempt') from None
         with idle(state/f'{issue}.worker', 'Worker'):
-            receipt = json.loads(raw)
-            require(isinstance(receipt, dict) and type(receipt.get('version')) is int
-                    and receipt['version'] == 1
-                    and all(receipt.get(key) == value
-                            for key, value in identity(attempt, issue).items()),
-                    'Terminal receipt does not match the mandate and attempt')
-            payload = {key: value for key, value in receipt.items() if key != 'seal_sha256'}
-            require(receipt.get('seal_sha256') == sha(payload), 'Terminal receipt checksum differs')
-            socket = receipt.get('socket')
-            require(isinstance(socket, str) and re.fullmatch(r'/tmp/os-wave-[a-z0-9_]+/socket', socket)
-                    and stopped(socket), 'Cannot verify private session shutdown')
-            code = receipt.get('exit_code')
-            require(type(code) is int and -signal.NSIG < code <= 255, 'Invalid client exit code')
-            report = report_evidence(folder)
-            require('report' in receipt and receipt['report'] == report,
-                    'Report differs from the terminal receipt')
-            require(code != 0 or (report and report['usable']),
-                    'Successful client exit requires a nonblank UTF-8 report')
-            client_state = 'exited' if code == 0 else (
-                'interrupted' if code == 124 or code < 0 else 'failed')
-            recovered = dict(receipt, client_state=client_state,
-                             terminal_sha256=digest(raw))
-            publish(attempt/'reconciled.json', recovered)
-            return recovered
+            yield attempt, raw
+
+
+def pending_digest(path, job, receipt, client_state, report):
+    try:
+        with regular(path) as stream:
+            raw = stream.read()
+    except FileNotFoundError:
+        return None
+    error = 'Supervisor receipt is pending and is incomplete or conflicts with the terminal receipt'
+    try:
+        expected = dict(issue=receipt['issue'], mission=receipt['mission'],
+                        fingerprint=receipt['fingerprint'], state=client_state,
+                        exit_code=receipt['exit_code'], items=job.get('items', []),
+                        usage=receipt['usage'], report_bytes=report['bytes'] if report else None)
+        row = json.loads(raw.decode('utf-8'), object_pairs_hook=unique_object)
+        require(raw.endswith(b'\n') and isinstance(row, dict), error)
+        # JSON encoding distinguishes booleans and floats from integer counters.
+        require(record_bytes({key: row[key] for key in expected}) == record_bytes(expected), error)
+        time = datetime.fromisoformat(row['time'])
+        account = row['account']
+        brief = job.get('brief')
+        require(time.tzinfo is not None and time >= datetime.fromisoformat(receipt['time'])
+                and type(row['elapsed_ms']) is int and row['elapsed_ms'] >= 0
+                and isinstance(brief, str) and type(row['brief_bytes']) is int
+                and row['brief_bytes'] == len(brief.encode())
+                and isinstance(account, dict) and {'before', 'after', 'checkpoints', 'available'} <= account.keys()
+                and all(account[key] is None or isinstance(account[key], list) for key in ('before', 'after'))
+                and all(type(account[key]) is int for key in ('checkpoints', 'available'))
+                and 0 <= account['available'] <= account['checkpoints'], error)
+        json.dumps(row, allow_nan=False)
+    except (ValueError, KeyError, TypeError, RecursionError):
+        raise ValueError(error) from None
+    return digest(raw)
+
+
+def verified_result(attempt, issue, raw, stopped):
+    receipt = json.loads(raw)
+    evidence, job = identity(attempt, issue)
+    require(isinstance(receipt, dict) and type(receipt.get('version')) is int
+            and receipt['version'] == 1
+            and all(receipt.get(key) == value for key, value in evidence.items()),
+            'Terminal receipt does not match the mandate and attempt')
+    payload = {key: value for key, value in receipt.items() if key != 'seal_sha256'}
+    require(receipt.get('seal_sha256') == sha(payload), 'Terminal receipt checksum differs')
+    socket = receipt.get('socket')
+    require(isinstance(socket, str) and re.fullmatch(r'/tmp/os-wave-[a-z0-9_]+/socket', socket)
+            and stopped(socket), 'Cannot verify private session shutdown')
+    code = receipt.get('exit_code')
+    require(type(code) is int and -signal.NSIG < code <= 255, 'Invalid client exit code')
+    report = report_evidence(attempt.parent)
+    require('report' in receipt and receipt['report'] == report,
+            'Report differs from the terminal receipt')
+    require(code != 0 or (report and report['usable']),
+            'Successful client exit requires a nonblank UTF-8 report')
+    client_state = 'exited' if code == 0 else (
+        'interrupted' if code == 124 or code < 0 else 'failed')
+    recovered = dict(receipt, client_state=client_state, terminal_sha256=digest(raw))
+    pending = pending_digest(attempt.parent/'pending', job, receipt, client_state, report)
+    if pending is not None:
+        recovered['pending_sha256'] = pending
+    return recovered
+
+
+def reconcile(state, issue, stopped):
+    with current_terminal(state, issue) as (attempt, raw):
+        recovered = verified_result(attempt, issue, raw, stopped)
+        publish(attempt/'reconciled.json', recovered)
+        return recovered
+
+
+def reconciled_state(state, issue, status, stopped):
+    """Return the verified client outcome for the status snapshot, without writing."""
+    try:
+        with current_terminal(state, issue) as (attempt, raw):
+            existing = read(attempt/'reconciled.json')
+            if status == read(attempt/'running.json'):
+                recovered = verified_result(attempt, issue, raw, stopped)
+                if existing == record_bytes(recovered):
+                    return recovered['client_state']
+    except (OSError, ValueError, TypeError, KeyError, RecursionError):
+        pass
+    return None

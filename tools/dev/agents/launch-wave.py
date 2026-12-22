@@ -4,6 +4,8 @@ import json
 import subprocess
 import sys
 import capacity
+import coordinator
+import recovery
 from mission import resolve,sha,source,run
 
 parser=argparse.ArgumentParser(description=__doc__)
@@ -25,15 +27,20 @@ try:
             print(json.dumps(job,ensure_ascii=False,indent=2))
             print('Approval fingerprint',sha(job))
     elif args.action=='reconcile':
-        import coordinator
-        import recovery
         print(json.dumps(recovery.reconcile(capacity.STATE,args.issue,coordinator.stopped)))
     else:
         print(json.dumps(capacity.report()))
         for receipt in sorted(capacity.STATE.glob('*/status.json')):
-            row=json.loads(receipt.read_text())
+            raw=receipt.read_bytes()
+            row=json.loads(raw)
+            row.pop('reconciled_client_state',None)
             if row['state']=='running' and not capacity.occupied(capacity.STATE/(receipt.parent.name+'.mission')):
                 row['state']='interrupted'
+                issue=row.get('issue')
+                if type(issue) is int and receipt.parent.name==str(issue):
+                    result=recovery.reconciled_state(capacity.STATE,issue,raw,coordinator.stopped)
+                    if result is not None:
+                        row['reconciled_client_state']=result
             print(json.dumps(row))
 except (OSError,ValueError,TypeError,KeyError,subprocess.SubprocessError) as error:
     sys.exit(str(error))
