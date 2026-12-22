@@ -75,7 +75,9 @@ final class ReadingHttp
                     $state = Application::merge($state, $applied);
                     $result = $kind === 'history'
                         ? ReadingHistory::read($state, $requested, $id, isset($params['from']) ? (int)$params['from'] : null,
-                            isset($params['to']) ? (int)$params['to'] : null)
+                            isset($params['to']) ? (int)$params['to'] : null,
+                            $api ? null : static fn(string $value, array $item): string =>
+                                ReadingHtml::factChangeText($value, $item, $lang === 'fr'))
                         : (ReadingSource::index($state, $requested)[$id] ?? throw new DomainException('Missing.'));
                     if ($api) {
                         return [$result, []];

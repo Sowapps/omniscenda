@@ -188,7 +188,7 @@ final class ReadingHtml
                     . ($change['kind'] === 'source' ? '' : ' · ' . $heading) . '</h3>';
                 foreach (['before'=>$fr ? 'Avant' : 'Before', 'after'=>$fr ? 'Après' : 'After'] as $field=>$caption) {
                     if ($change[$field] !== '') {
-                        $value = $fact ? self::factChangeText($change[$field], $fr) : $change[$field];
+                        $value = $change[$field];
                         $fieldLabel = '';
                         if (isset($change[$field . 'Field'])) {
                             $fieldLabel = self::escape($change[$field . 'Field']);
@@ -249,21 +249,20 @@ final class ReadingHtml
         return $html;
     }
 
-    private static function factChangeText(string $value, bool $fr): string
+    public static function factChangeText(string $value, array $item, bool $fr): string
     {
-        // A complete citation-only suffix is attached by ReadingHistory after the value.
-        $reference = '(?:ref|source)-[a-f0-9][a-f0-9-]*';
-        $plain = preg_replace('/ \[documented · ' . $reference . '(?:, ' . $reference . ')*\]\z/u', '', $value);
-        if ($plain !== $value) {
-            return $plain;
+        $status = $item['status'];
+        $reason = $item['reason'];
+        $presentation = $item['presentation'] ?? '';
+        if ($status === 'documented' && $reason === '' && $presentation === '') {
+            return $value;
         }
         if ($fr) {
-            $statuses = ['documented'=>'documenté', 'estimated'=>'estimation', 'disputed'=>'contesté', 'unknown'=>'inconnu'];
-            $qualifiers = '(?: · (?:[^\[\]]|\[[^\[\]]*\])*)?';
-            $value = preg_replace_callback('/ \[(documented|estimated|disputed|unknown)(?=' . $qualifiers . '\]\z)/u',
-                static fn(array $match): string => ' [' . $statuses[$match[1]], $value);
+            $status = ['documented'=>'documenté', 'estimated'=>'estimation', 'disputed'=>'contesté',
+                'unknown'=>'inconnu'][$status] ?? $status;
         }
-        return $value;
+        $qualifiers = array_filter([$status, $reason, $presentation], static fn(string $part): bool => $part !== '');
+        return $value . ' [' . implode(' · ', $qualifiers) . ']';
     }
 
     private static function factLanguage(array $article, array $fact, string $field): ?string

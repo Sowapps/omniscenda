@@ -8,7 +8,7 @@ The [two Markdown views](../current/wiki.md#markdown-reading) implement the [Mar
 
 Maintain the [localized history refusal](../current/wiki.md#language-entry-and-missing-pages) across authenticated and anonymous journeys. Preserve the [reviewed measurement precision](../current/wiki.md#comparing-measurements) on both reading surfaces. Preserve previous editions and verify search and both Markdown views.
 
-Under the HISTORY-PREVIEW mandate, verify the [HTML history preview](../current/reader.md#history-preview) for both Tahoe and Willis revisions in French and English. Check that the selected revision displays its own projected measurements, including approximation wording and the effective language of fact labels. Check that generated `source-` and `ref-` citations receive the same treatment in simple fact changes and that useful bracketed text, qualifiers and reasons remain readable. Exercise an omitted fact, an unavailable revision (404) and a reader-wide refusal (403). Gateway and authenticated verification remain covered by the language entry criteria below.
+Verify the [HTML history preview](../current/reader.md#history-preview) for both Tahoe and Willis revisions in French and English. Check that the selected revision displays its own projected measurements, including approximation wording and the effective language of fact labels. Check that generated `source-` and `ref-` citations are omitted before truncation for short and long fact changes and that useful bracketed text, qualifiers and reasons remain readable. Exercise an omitted fact, an unavailable revision (404) and a reader-wide refusal (403). Gateway and authenticated verification remain covered by the language entry criteria below.
 
 ## Language entry and error rendering
 

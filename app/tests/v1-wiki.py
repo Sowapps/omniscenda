@@ -277,11 +277,12 @@ def history_preview_routes():
     qualified = dict(measurement, id="qualified", label="Autre altitude", status="estimated",
                      value="4 400 m", refs=["ref-b2"], reason="Fourchette [documented observation]")
     withheld = dict(measurement, id="withheld", label="Withheld measurement", value="9 999 m", held=True)
-    current.update(revision=2, facts=[measurement, qualified, withheld], variants={
+    lengthy = dict(measurement, id="lengthy", label="Long measurement", refs=["source-a1"], value="X" * 216)
+    current.update(revision=2, facts=[measurement, qualified, lengthy, withheld], variants={
         "fact.measure.label": [{"lang": "en-gb", "text": "Elevation <survey>", "reviewed": True, "revision": 2}],
     })
     earlier = dict(current, revision=1, variants={}, facts=[
-        dict(measurement, value="4 480 m"), dict(qualified, value="4 410 m"), withheld,
+        dict(measurement, value="4 480 m"), dict(qualified, value="4 410 m"), dict(lengthy, value="Earlier"), withheld,
     ])
     state["catalogVersions"] = {"peak-amber": [earlier]}
     ids = []
@@ -340,13 +341,15 @@ def history_preview_routes():
             after_label = f'<span lang="{label_lang}">{label}</span> · ' if lang == "en" else ""
             assert f"<strong>{after}</strong> · {after_label}{literal}</p>" in current_html
             status = "estimation" if lang == "fr" else "estimated"
-            assert f"4 400 m [{status} · Fourchette [documented observation] · ref-b2]" in current_html
+            assert f"4 400 m [{status} · Fourchette [documented observation]]" in current_html
+            assert "X" * 216 + "</p>" in current_html
+            assert "ref-b2" not in current_html and "source-a1" not in current_html
             assert all("Withheld measurement" not in body and "9 999 m" not in body for body in pages)
             data = json.loads(responses[-1][1])
             assert data["comparisonOmitted"]
             fact, = [change for change in data["changes"] if change["field"] in (measurement["label"], "Elevation <survey>")]
             assert fact["after"] == measurement["value"] + " [documented · ref-b2, source-a1]"
-            assert [item["id"] for item in data["article"]["facts"]] == ["measure", "qualified"]
+            assert [item["id"] for item in data["article"]["facts"]] == ["measure", "qualified", "lengthy"]
     print("Bilingual history previews passed for Tahoe, Willis, projected facts and citation suffixes.")
 
 
