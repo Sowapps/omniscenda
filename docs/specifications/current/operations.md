@@ -1,5 +1,9 @@
 # Operating the service
 
+## Engineering assignments
+
+The [supervisor](../../../tools/dev/agents/README.md) runs bounded native Codex assignments or tool-free Claude reviews with explicit public input. Unknown readings are recorded and do not stop work. Confirmed exhaustion blocks new work and stops the affected running client. An unavailable account or unverified billing authority prevents a Claude review. A successful report still needs independent disposition.
+
 ## Engineering forecasts
 
 A supervisor runs `python3 -IB tools/dev/estimate.py PLAN.json` with private receipt paths and measured seconds. The [planning procedure](../../governance/README.md#sizing-a-plan) describes the input and assumptions. Standard output reports model seconds and rounded minutes. Invalid selections, missing samples and inconsistent times fail without editing records.

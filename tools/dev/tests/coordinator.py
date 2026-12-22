@@ -161,7 +161,7 @@ time.sleep(0.65)
                  effort='low',model='fixture',brief='test')
         validate(dict(repository='Sowapps/omniscenda',missions=[job]))
         self.assertEqual((job['isolation'],job['seconds']),('native',900))
-        with self.assertRaisesRegex(ValueError,'only available for Codex'):
+        with self.assertRaisesRegex(ValueError,'Native client required'):
             validate(dict(repository='Sowapps/omniscenda',missions=[
                 dict(job,provider='claude',isolation='bubblewrap')]))
 
