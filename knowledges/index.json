@@ -683,6 +683,16 @@
       ]
     ],
     [
+      "nombre-reel",
+      "article-c82c1bfcfc57899acf0aa886",
+      "article-c82c1bfcfc57899acf0aa886.json",
+      [
+        "article",
+        "history",
+        "versions"
+      ]
+    ],
+    [
       "parallelogramme",
       "article-18b60b9b184f09cd42c40335",
       "article-18b60b9b184f09cd42c40335.json",
@@ -1423,6 +1433,7 @@
     "article-c3945c56e5be4461f4e4f913": "techniques/ascenseurs",
     "article-c432c6591a24f5add2fa663d": "mathematiques/geometrie",
     "article-c63010250223dc7c49943aa6": "histoire/actes-juridiques",
+    "article-c82c1bfcfc57899acf0aa886": "mathematiques/nombres",
     "article-c9c63cea27bb9475a7509c25": "geographie/montagnes",
     "article-c9e76101e04b54cf816f49e6": "geographie/montagnes",
     "article-cb52dbca93a835f612f22938": "philosophie/epistemologie",
