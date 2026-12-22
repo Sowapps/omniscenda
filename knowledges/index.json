@@ -243,6 +243,16 @@
       ]
     ],
     [
+      "dispersion-de-la-lumiere",
+      "article-a5c96fcdc19cacdd53ef86d0",
+      "article-a5c96fcdc19cacdd53ef86d0.json",
+      [
+        "article",
+        "history",
+        "versions"
+      ]
+    ],
+    [
       "ecart-interquartile",
       "article-b6a9acbfc0d39832060ad50e",
       "article-b6a9acbfc0d39832060ad50e.json",
@@ -1460,6 +1470,7 @@
     "article-a15967a9b9ec39072b916f1c": "mathematiques/statistiques",
     "article-a4dc64f4e0783ae532c6d8d4": "histoire/textes-fondateurs",
     "article-a5298034c6ead926b6e934a8": "mathematiques/statistiques",
+    "article-a5c96fcdc19cacdd53ef86d0": "physique/optique",
     "article-a88a3833b93b9749c69ee608": "mathematiques/geometrie",
     "article-aad1df63553dd4e88f5670ad": "histoire/discours-et-programmes",
     "article-aada7fcc5be7f87a2d8d9347": "arts/peinture",
