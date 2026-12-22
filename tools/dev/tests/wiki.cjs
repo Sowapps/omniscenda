@@ -421,7 +421,14 @@ async function main() {
             const input = page.locator('form.search input[name=q]');
             assert.equal(await input.inputValue(), query);
             assert.equal(await input.getAttribute('aria-describedby'), 'query-error');
-            await page.locator('#query-error').waitFor();
+            const heading = lang === 'fr' ? 'Recherche invalide' : 'Invalid search';
+            assert.equal(await page.locator('main h1').innerText(), heading);
+            assert.equal(await page.title(), heading + ' · Omniscenda');
+            const help = page.locator('main p#query-error');
+            assert.equal(await help.innerText(), lang === 'fr'
+                ? 'La contrainte de hauteur est invalide. Essayez « monument > 300 m ».'
+                : 'Invalid height constraint. Try “monument > 300 m”.');
+            assert.ok(await help.evaluate(node => getComputedStyle(node).fontSize === getComputedStyle(document.body).fontSize));
             await checkWidth();
             await input.fill('Omniscenda');
             await input.press('Enter');

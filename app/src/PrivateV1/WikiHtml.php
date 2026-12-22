@@ -14,7 +14,7 @@ final class WikiHtml
             'member' => 'Member area', 'interfaceLanguage' => 'Interface language',
             'light' => 'Light theme', 'languageUnavailable' => 'No equivalent page is available.',
             'themeUnsaved' => 'The theme could only be applied to this page.',
-            'results' => 'Search results', 'empty' => 'No results found.', 'requests' => 'Knowledge requests',
+            'invalidSearch' => 'Invalid search', 'results' => 'Search results', 'empty' => 'No results found.', 'requests' => 'Knowledge requests',
             'contributions'=>'Contributions', 'notifications'=>'Notifications',
             'discover'=>'Explore the project', 'project'=>'How does Omniscenda work?',
             'overview'=>'The same information can appear in an article and a technical record. See where it comes from and how it changes over time.',
@@ -48,7 +48,7 @@ final class WikiHtml
             'member' => 'Espace membre', 'interfaceLanguage' => 'Langue de l’interface',
             'light' => 'Thème clair', 'languageUnavailable' => 'Aucune page équivalente disponible.',
             'themeUnsaved' => 'Le thème s’applique uniquement à cette page.',
-            'results' => 'Résultats de recherche', 'empty' => 'Aucun résultat.', 'requests' => 'Demandes de connaissances',
+            'invalidSearch' => 'Recherche invalide', 'results' => 'Résultats de recherche', 'empty' => 'Aucun résultat.', 'requests' => 'Demandes de connaissances',
             'contributions'=>'Contributions', 'notifications'=>'Notifications',
             'discover'=>'Découvrir le projet', 'project'=>'Comment fonctionne Omniscenda ?',
             'overview'=>'Une même information peut apparaître dans un article et dans une fiche technique. Retrouvez son origine et suivez son évolution au fil des versions.',
@@ -106,7 +106,9 @@ final class WikiHtml
         $examples = $options['examples'] ?? [];
         $isHome = $page === null && !$hasQuery && $error === '' && !isset($options['detail']);
         $brand = 'Omniscenda';
-        $title = $error !== '' ? $error : ($page['title'] ?? ($hasQuery ? $t['results'] : $brand));
+        $queryError = $error !== '' && ($options['queryError'] ?? false);
+        $errorTitle = $queryError ? $t['invalidSearch'] : $error;
+        $title = $error !== '' ? $errorTitle : ($page['title'] ?? ($hasQuery ? $t['results'] : $brand));
         if ($options['chooser'] ?? false) {
             $title .= ' — ' . $t['group'];
         }
@@ -129,7 +131,6 @@ final class WikiHtml
             . '<a class="brand" href="' . self::escape(PagePaths::withLanguage($wikiHome, $requested)) . '">'
             . '<img class="mark" src="/omniscenda.svg" alt="" width="34" height="34">'
             . '<span>OmniScenda</span></a>';
-        $queryError = $options['queryError'] ?? false;
         $search = self::searchForm($wikiHome, $query, $t, $requested, $queryError);
         $html .= ($isHome ? '' : $search) . '<div class="masthead-actions">'
             . self::memberMenu($lang, $t)
@@ -141,8 +142,9 @@ final class WikiHtml
             . ($isHome ? ' atlas' : '') . '">';
 
         if ($error !== '') {
-            $html .= '<h1' . ($queryError ? ' id="query-error"' : '') . '>' . self::escape($error) . '</h1>';
+            $html .= '<h1>' . self::escape($errorTitle) . '</h1>';
             if ($queryError) {
+                $html .= '<p id="query-error">' . self::escape($error) . '</p>';
                 $html .= self::examples($examples, $wikiHome, $lang, $requested);
             }
         } elseif (isset($options['detail'])) {

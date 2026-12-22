@@ -223,7 +223,7 @@ final class PageHttp
             } catch (\InvalidArgumentException $error) {
                 return $api ? new JsonResponse(['error'=>$error->getMessage()], 400)
                     : new Response(WikiHtml::render(null, [], $lang, $params['q'] ?? '', [], $options + [
-                        'error'=>$error->getMessage(), 'queryError'=>true,
+                        'error'=>MeasureQuery::explanation($error), 'queryError'=>true,
                     ]), 400);
             }
             foreach ($hits as &$hit) {

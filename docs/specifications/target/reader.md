@@ -14,7 +14,7 @@ Verify the [HTML history preview](../current/reader.md#history-preview) for both
 
 ## Visual hierarchy and recovery
 
-Separate a localized short title from query diagnostics and correction examples in ordinary text. Preserve the entered expression, language, accessible field description, HTTP status and existing JSON responses. Check the corrected form and error paths at narrow and wide sizes in both themes and languages. Exercise other failures independently.
+Keep the [query diagnostic](../current/wiki.md#invalid-search) separate from the page title across all new comparisons. Test narrow and wide screens, both themes, regional language, keyboard recovery and the unchanged API diagnostic. Exercise non-search failures independently.
 
 ## Language entry and error rendering
 

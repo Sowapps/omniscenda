@@ -1,5 +1,9 @@
 # Wiki, composition and reuse
 
+## Invalid search
+
+An invalid comparison returns HTML 400 with a short localized heading and the explanation in a paragraph at normal text size. The search field retains the expression, marks it invalid and references that paragraph. The user can correct and resubmit in the requested language. JSON search keeps the original 400 error object. Other reader errors do not mark the query field invalid.
+
 ## Language entry and missing pages
 
 An unauthorized history page request in French or English returns a localized HTML 403 with no protected resources. The response conceals whether the subject exists. HEAD omits the body. The corresponding API denial remains JSON.
