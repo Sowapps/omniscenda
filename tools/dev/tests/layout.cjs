@@ -52,10 +52,15 @@ function inspect() {
         if(ratio < (large?3:4.5)) flags.add('contrast '+describe(el)+' '+ratio.toFixed(2));
     }
     for (const image of items('img')) if (!image.complete || !image.naturalWidth) flags.add('image '+describe(image));
+    for (const label of items('.views strong[aria-current="page"]')) {
+        const s = getComputedStyle(label);
+        if (s.cursor === 'pointer' || s.backgroundColor !== 'rgba(0, 0, 0, 0)' ||
+            label.closest('button,a') || label.tabIndex >= 0) flags.add('interactive history label');
+    }
     const error = document.querySelector('#query-error');
     if (error && (error.tagName !== 'P' || getComputedStyle(error).fontSize !== getComputedStyle(document.body).fontSize)) {
         flags.add('query explanation');
     }
-    return {heading, flags:[...flags], height:document.documentElement.scrollHeight};
+    return {heading, scheme:getComputedStyle(document.documentElement).colorScheme, flags:[...flags], height:document.documentElement.scrollHeight};
 }
 module.exports = inspect;

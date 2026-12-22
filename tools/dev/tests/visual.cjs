@@ -22,8 +22,7 @@ async function capture(page, label, lang, office, matrix = true) {
     const number = ++cases;
     for (const width of [320, 768, 1440]) {
         await page.setViewportSize({width, height: 840});
-        const themes = matrix ? [false, true] : [ (lang === 'fr') === (width === 768) ];
-        for (const light of themes) {
+        for (const light of [false, true]) {
             if (office) {
                 const isLight = () => page.evaluate(() => document.documentElement.classList.contains('light'));
                 if (await isLight() !== light) await page.locator('#options button').first().click();
@@ -40,13 +39,14 @@ async function capture(page, label, lang, office, matrix = true) {
             }
             const result = await page.evaluate(inspect);
             const theme = light ? 'light' : 'dark';
+            if (result.scheme !== theme) result.flags.push('theme not applied');
             const name = [number, lang, width, theme].join('-');
             if (result.flags.length) {
                 console.error('Layout', name, label, result.flags);
                 ++failures;
             }
             const record = {name, label, lang, width, theme, ...result};
-            if (matrix || width === (lang === 'fr' ? 320 : 1440) || result.flags.length) {
+            if (matrix || (width === (lang === 'fr' ? 320 : 1440) && light === (lang === 'en')) || result.flags.length) {
                 record.capture = name + '.jpg';
                 await page.screenshot({path: path.join(directory, record.capture), fullPage: true,
                     type: 'jpeg', quality: 78, animations: 'disabled', timeout: 15000});
@@ -59,6 +59,9 @@ async function capture(page, label, lang, office, matrix = true) {
 async function reader(page, lang) {
     const root = '/' + lang + '/wiki/';
     const query = value => root + '?' + new URLSearchParams({q: value});
+    const locale = lang === 'fr' ? 'fr-ca' : 'en-gb';
+    const {url: outage, body, stale} = data.recovery[lang];
+    const retry = outage + '&cursor=';
     const states = [
         [root, 200], [query('Omniscenda'), 200], [query('absent-seed-7654321'), 200],
         [query('monument > 300 invalid'), 400], [query('bridge length > 100 foo'), 400],
@@ -66,10 +69,31 @@ async function reader(page, lang) {
         ['/' + lang + '/history/omniscenda?to=0', 400], ['/' + lang + '/help/reading', 200],
         [root + 'omniscenda', 200], [root + 'omniscenda/technical', 200],
         [root + 'omniscenda/markdown', 200], [root + 'omniscenda/markdown/raw', 200],
-        ['/' + lang + '/history/omniscenda', 200]
+        ['/' + lang + '/history/omniscenda', 200],
+        [retry + 'invalid', 400], [retry + stale, 409], [outage, 503]
     ];
     for (const [url, expected] of states) {
+        if (url === outage) {
+            await page.route(localUrl(url), route => route.fulfill({
+                status: 503, contentType: 'text/html; charset=utf-8', body
+            }), {times: 1});
+        }
         assert.equal((await page.goto(localUrl(url))).status(), expected, url);
+        if (expected === 400 && url.includes('?q=') && !url.startsWith(retry)) {
+            const field = page.locator('form.search input[aria-invalid="true"][aria-describedby="query-error"]');
+            assert.equal(await field.inputValue(), new URL(localUrl(url)).searchParams.get('q'));
+            assert.ok(await page.locator('main > h1 + p#query-error').isVisible());
+            assert.ok((await page.locator('#query-error').innerText()).trim());
+            assert.ok(await page.locator('form.search button[type="submit"]').isEnabled());
+        }
+        if (url.startsWith(retry) || url === outage) {
+            assert.equal(await page.locator('input[name="q"]').inputValue(), 'Omniscenda');
+            assert.equal(await page.locator('input[name="lang"]').inputValue(), locale);
+            assert.equal(await page.locator('input[name="cursor"]').count(), 0);
+            if (expected === 409 || expected === 503) {
+                assert.ok(await page.locator('main > h1 + p').isVisible());
+            }
+        }
         await capture(page, url, lang, false);
     }
     const seen = new Set(states.map(([url]) => url));

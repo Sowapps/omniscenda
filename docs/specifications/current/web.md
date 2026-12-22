@@ -10,7 +10,7 @@ The registered views use separate colors for control boundaries and decorative r
 
 ## Visual verification
 
-The [development checkout](../../../tools/dev/README.md) accepts `--visual DIRECTORY`. It creates a new temporary application with synthetic fixtures for the concrete paths of the registered screens. The test visits them in both languages and themes at 320, 768 and 1440 pixels. Check the generated screenshots and the layout report together. A missing protected view, unexpected API failure, sign-in prompt in an authorized view or failed layout check is a test failure. A successful automated check alone cannot certify visual quality.
+The [development checkout](../../../tools/dev/README.md) accepts `--visual DIRECTORY`. It creates a new temporary application with synthetic fixtures for the concrete paths of the registered screens. The test visits them in both languages and themes at 320, 768 and 1440 pixels. Check the generated screenshots and the layout report together. A missing protected view, unexpected API failure, sign-in prompt in an authorized view or failed layout check is a test failure. With `--all-readings`, the same widths and themes apply to every additional reading. The report checks computed color schemes, history labels and failed search recovery. The outage fixture renders the server's 503 HTML with a simulated edition failure on the loopback origin. It retains one capture per additional reading plus any flagged layout. A successful automated check alone cannot certify visual quality.
 
 ## Historical source · e914c31
 

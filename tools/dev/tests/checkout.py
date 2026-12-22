@@ -83,7 +83,14 @@ with tempfile.TemporaryDirectory() as tmp:
             views = json.loads((app / "config/views.json").read_bytes())
             routes = runpy.run_path(str(tools / "view-fixtures.py"))["seed"](instance, views)
             # Never put test credentials in a command line, log, screenshot or persistent profile.
-            payload = dict(views=views, routes=routes, readings=readings, auth=instance.root)
+            wiki = runpy.run_path(str(app / "tests/v1-wiki.py"))
+            recovery = {}
+            for locale in ("fr-ca", "en-gb"):
+                url = f"/{locale[:2]}/wiki/?q=Omniscenda&lang={locale}"
+                (status, body, _), = wiki["outage_responses"]("public", [url])
+                assert status == 503
+                recovery[locale[:2]] = dict(url=url, body=body, stale=wiki["stale_cursor"](locale, "Omniscenda"))
+            payload = dict(views=views, routes=routes, readings=readings, auth=instance.root, recovery=recovery)
             sp.run(["node", tools / "visual.cjs", out], check=True,
                    timeout=3600 if args.all_readings else 600,
                    env=dict(os.environ, OS_PRIVATE_PORT=str(port)), input=json.dumps(payload).encode())

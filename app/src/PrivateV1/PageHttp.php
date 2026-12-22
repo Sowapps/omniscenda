@@ -79,7 +79,7 @@ final class PageHttp
                 default => ['lang','edition'],
             };
             if (array_diff(array_keys($params), $allowed)
-                || count($params) !== count(array_filter(explode('&', (string)$request->server->get('QUERY_STRING')), 'strlen'))) {
+                || !Http::hasExactQueryNames($request, $params)) {
                 throw new DomainException('Invalid parameters.', 400);
             }
             foreach ($params as $value) {
@@ -221,6 +221,9 @@ final class PageHttp
             ]);
         }
         if ($path === "/$lang/wiki") {
+            if (isset($params['cursor'])) {
+                $searchParams['cursor'] = $params['cursor'];
+            }
             return new Response('', 302, ['Location'=>PagePaths::withLanguage($root, $requested, $searchParams)]);
         }
         $other = $lang === 'fr' ? 'en' : 'fr';

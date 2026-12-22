@@ -360,21 +360,39 @@ def history_preview_routes():
     print("Bilingual history previews passed for Tahoe, Willis, projected facts and citation suffixes.")
 
 
+def stale_cursor(locale, query):
+    binding = sha256("\0".join([query, locale, "20"]).encode()).hexdigest()
+    return "0" * 64 + "-" + binding + "-1"
+
+
+def outage_responses(mode, targets):
+    return json.loads(run_php(SERVE, APP / "src/PrivateV1", {
+        "state": {"simulateOutage": True}, "mode": mode, "direct": True, "targets": targets,
+    }))
+
+
 def retry_controls(locale):
     lang = locale[:2]
     other = "fr" if lang == "en" else "en"
     query = 'Echo <"&>'
     url = f"/{lang}/wiki/?" + urlencode({"lang": locale, "q": query})
-    binding = sha256("\0".join([query, locale, "20"]).encode()).hexdigest()
-    stale = "0" * 64 + "-" + binding + "-1"
+    stale = stale_cursor(locale, query)
     bad, changed, malformed = suggestion_routes("populated", [
         url + "&cursor=broken", url + "&cursor=" + stale, url + "&q[]=unsafe",
     ])
     assert malformed[0] == 400 and "unsafe" not in malformed[1]
-    outage, api = json.loads(run_php(SERVE, APP / "src/PrivateV1", {
-        "state": {"simulateOutage": True}, "mode": "restricted", "direct": True,
-        "targets": [url, reader_search_url(locale, query)],
-    }))
+    for route in [f"/{lang}/wiki/", "/api/reader/search"]:
+        for name in ["q%00extra", "+q", "q=other&q"]:
+            target = f"{route}?lang={locale}&{name}=should-not-echo"
+            status, body, _ = suggestion_routes("populated", [target])[0]
+            assert status == 400 and "should-not-echo" not in body
+    alias = url.replace("/wiki/?", "/wiki?") + "&cursor=" + stale
+    status, _, headers = suggestion_routes("populated", [alias])[0]
+    assert status == 302 and parse_qs(urlsplit(headers["Location"]).query) == {
+        "lang": [locale], "q": [query], "cursor": [stale],
+    }
+    assert suggestion_routes("populated", [headers["Location"]])[0][0] == 409
+    outage, api = outage_responses("restricted", [url, reader_search_url(locale, query)])
     assert "/reader/wiki." not in outage[1] and api[0] == 503
     assert json.loads(api[1]) == {"error": (
         "Service indisponible. Réessayez dans un instant." if lang == "fr"

@@ -72,7 +72,7 @@ final class Visitor
         if (!is_string($lang) || !preg_match('/^(fr|en)(-(?:[a-z]{2}|[0-9]{3}))?$/iD', $lang)
             || $single && (!is_string($id) || !preg_match('/^[a-zA-Z0-9-]{1,64}$/D', $id))
             || array_diff(array_keys($query), $single ? ['id','lang'] : ['lang'])
-            || count($query) !== count(array_filter(explode('&', (string)$request->server->get('QUERY_STRING')), 'strlen'))) {
+            || !Http::hasExactQueryNames($request, $query)) {
             return new JsonResponse(['error'=>'Invalid parameters.'], 400);
         }
         // Only explicitly released subjects can cross the private application boundary.
