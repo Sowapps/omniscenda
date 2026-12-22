@@ -1,9 +1,11 @@
 """Exercise campaign projection on disposable copies of both catalogue trees."""
 
 from copy import deepcopy
+import os
 from pathlib import Path
 import runpy
 from shutil import copytree
+import subprocess
 from tempfile import TemporaryDirectory
 import unittest
 from unittest.mock import patch
@@ -47,9 +49,10 @@ class CampaignProjection(unittest.TestCase):
         self.first = dict(history=self.first["history"], article=self.first["article"], versions=[])
         self.generate()
 
-    def generate(self, *, assets=None):
+    def generate(self, *, assets=None, project_raw=None):
         entries = {FIRST: ("first.json", self.first), SECOND: ("other.json", self.other)}
-        project_raw = (ROOT / "app/catalogue/omniscenda.json").read_bytes()
+        if project_raw is None:
+            project_raw = (ROOT / "app/catalogue/omniscenda.json").read_bytes()
         source = K["render"](entries, project_raw, {FIRST: "prior-alias", SECOND: "other"},
                              depth=4, groups={FIRST: GROUP, SECOND: "science/other"}, assets=assets)
         self.apply({"knowledges/" + name: raw for name, raw in source.items()})
@@ -88,6 +91,61 @@ class CampaignProjection(unittest.TestCase):
         self.assertEqual((self.root / "app/catalogue/questions.tsv").read_bytes(),
                          b"Independent research backlog\n")
         return source, installed
+
+    def git(self, *args):
+        return subprocess.check_output(
+            ["git", "-c", "user.name=Test", "-c", "user.email=test@example.invalid", *args],
+            cwd=self.root, env={"PATH": os.environ["PATH"], "GIT_CONFIG_GLOBAL": os.devnull,
+                                "GIT_CONFIG_NOSYSTEM": "1"}).decode().strip()
+
+    def commit_baseline(self):
+        self.git("add", ".")
+        self.git("commit", "--quiet", "-m", "Disposable projection baseline")
+        return self.git("rev-parse", "HEAD")
+
+    def test_pinned_projection_validates_both_copies_and_ignores_worktree_edits(self):
+        self.other["article"]["relations"] = [relation(FIRST)]
+        self.other = advance(self.other, relations=[])
+        attachment = b"Verified repository-only asset"
+        self.generate(assets={FIRST: {"sample.bin": attachment,
+                                     "index.json": K["encode"]({"sample.bin": D["sha"](attachment)})}})
+        args = (snapshot(advance(self.first, title="Corrected title")), {FIRST: self.allow("upsert")}, {}, {})
+        self.git("init", "--quiet", "--template=", "--initial-branch=benchmark")
+        base = self.commit_baseline()
+        installed = self.root / f"app/catalogue/markdown/{SECOND}.1.en.md"
+        installed.write_bytes(installed.read_bytes() + b"Divergent working copy\n")
+        project_commit = PROJECTION["project_commit"]
+        expected = project_commit(self.root, base, *args, mode="full")
+        self.assertEqual(project_commit(self.root, base, *args), expected)
+        self.assertIn(b"Corrected title", expected[f"app/catalogue/markdown/{SECOND}.1.en.md"])
+        self.assertFalse(any("/assets/" in path for path in expected))
+        with self.assertRaisesRegex(ValueError, "Projection differs"):
+            project_commit(self.root, self.commit_baseline(), *args)
+
+        self.git("checkout", base, "--", str(installed.relative_to(self.root)))
+        (self.root / FIRST_PATH / "assets/sample.bin").write_bytes(b"Divergent attachment")
+        with self.assertRaisesRegex(ValueError, "Attachment checksum mismatch"):
+            project_commit(self.root, self.commit_baseline(), *args)
+
+    def test_pinned_projection_honors_archive_exclusions(self):
+        self.apply({".gitattributes": b"app/catalogue/markdown export-ignore\n"})
+        self.git("init", "--quiet", "--template=", "--initial-branch=benchmark")
+        base = self.commit_baseline()
+        args = (snapshot(advance(self.first)), {FIRST: self.allow("upsert")}, {}, {})
+        for mode in ("full", "targeted"):
+            with self.subTest(mode=mode), self.assertRaisesRegex(ValueError, "Projection differs"):
+                PROJECTION["project_commit"](self.root, base, *args, mode=mode)
+
+    def test_project_links_resolve_on_addition_without_rewriting_project_pages(self):
+        project = K["decode"]((ROOT / "app/catalogue/omniscenda.json").read_bytes())
+        link = "../" + THIRD_PATH.removeprefix("knowledges/") + "/README.md"
+        project["lead"][0] += f" [New subject]({link})"
+        self.generate(project_raw=K["encode"](project))
+        delta = self.checked_project(snapshot(entry(THIRD)), {THIRD: dict(action="upsert", expected=None)},
+                                     {THIRD: GROUP})
+        self.assertNotIn("app/catalogue/markdown/omniscenda.1.fr.md", delta)
+        metadata = K["decode"](delta["app/catalogue/markdown/index.json"])
+        self.assertEqual(metadata["omniscenda"]["documents"]["1"]["fr"]["links"][link], ["article", THIRD])
 
     def test_scoped_addition_and_replay(self):
         new = entry(THIRD)

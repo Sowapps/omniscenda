@@ -60,7 +60,10 @@ def regenerate(k, installed, before, entries, names, depth, old_groups, groups, 
         return {}, {}
 
     paths, index = k["subject_paths"](entries, names, depth)
-    reference = {"index.json": k["reference_index"](index, depth, groups)}
+    reference = {}
+    # Corrections preserve aliases, filenames, record order and group assignments.
+    if before.keys() != entries.keys():
+        reference["index.json"] = k["reference_index"](index, depth, groups)
     candidate = {}
     installed_index = k["decode"](installed["markdown/index.json"])
     old_documents = {}
@@ -94,6 +97,12 @@ def regenerate(k, installed, before, entries, names, depth, old_groups, groups, 
     navigation, reading = navigation_delta(k, before, entries, paths, old_groups, groups, changed)
     reference.update(navigation)
     addresses = k["reading_addresses"](entries, paths)
+    # The project record carries its own Markdown prose and may link to a newly
+    # available dossier or revision even when its reading bytes stay unchanged.
+    for page, revision, lang in k["reading_documents"](paths["omniscenda"], None):
+        raw = installed[f"markdown/omniscenda.{revision}.{lang}.md"]
+        installed_index["omniscenda"]["documents"][str(revision)][lang] = k["reading_metadata"](
+            page, raw, lang, addresses)
     for identity, pages in reading.items():
         documents = installed_index[identity]["documents"]
         for page, revision, lang in k["reading_documents"](paths[identity], entries[identity][1]):

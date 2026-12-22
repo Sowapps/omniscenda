@@ -4,12 +4,9 @@ Call deliver from a trusted campaign coordinator. The callbacks obtain a fresh
 public projection and D09 responses from OS. No credentials enter this module.
 """
 from pathlib import Path
-import io
 import re
 import runpy
 import subprocess
-import tarfile
-import tempfile
 
 
 HERE = Path(__file__).resolve().parent
@@ -108,15 +105,7 @@ def deliver(root, journal, branch, base, permits, specifications, message, read_
     groups = {k: v["group"] for k, v in permits.items() if v["group"] is not None}
     omissions = {k: v["omittedRevisions"] for k, v in permits.items() if v["omittedRevisions"] != []}
     # Rebuild from Git, never from potentially partial worktree files.
-    with tempfile.TemporaryDirectory() as tmp:
-        parent = Path(tmp)
-        archive = subprocess.check_output(
-            ["git", "--no-replace-objects", "archive", base, "--", "knowledges", "app/catalogue"],
-            cwd=root)
-        with tarfile.open(fileobj=io.BytesIO(archive)) as source:
-            require(all(f.isdir() or f.isfile() for f in source), "Unexpected catalogue file type.")
-            source.extractall(parent, filter="data")
-        changes = PROJECTION["project"](parent, snapshot, scope, groups, omissions, restored=restored)
+    changes = PROJECTION["project_commit"](root, base, snapshot, scope, groups, omissions, restored=restored)
     require(changes, "No new catalogue change in this batch.")
     changes.update(specifications)
 

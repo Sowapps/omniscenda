@@ -3,8 +3,11 @@
 import argparse
 import hashlib
 import json
+import os
 from pathlib import Path
 import runpy
+import subprocess
+import tarfile
 from tempfile import TemporaryDirectory
 from time import perf_counter
 from unittest.mock import patch
@@ -12,6 +15,9 @@ from unittest.mock import patch
 
 FIXTURES = runpy.run_path(str(Path(__file__).with_name("campaign-projection.py")))
 K, D, ROOT = (FIXTURES[key] for key in ("K", "D", "ROOT"))
+project_commit = FIXTURES["PROJECTION"]["project_commit"]
+INDEXES = {"knowledges/index.json", "app/catalogue/markdown/index.json",
+           "app/catalogue/" + K["MANIFEST"]}
 
 
 def synthetic(count):
@@ -32,33 +38,52 @@ def synthetic(count):
     return source, K["application_files"](source), identities[0]
 
 
-def measure(root, args, mode):
-    bytes_read = 0
+def measure(root, base, args, mode):
+    metrics = dict(git_stdout_bytes=0, filesystem_bytes_read=0,
+                   scratch_bytes_written=0, scratch_index_bytes_written=0)
+    check_output, read_regular, makefile = subprocess.check_output, D["read_regular"], tarfile.TarFile.makefile
 
-    def count_bytes(reader):
-        def measured(path):
-            nonlocal bytes_read
-            files = reader(path)
-            bytes_read += sum(map(len, files.values()))
-            return files
-        return measured
+    def measured_git(*args, **kwargs):
+        raw = check_output(*args, **kwargs)
+        metrics["git_stdout_bytes"] += len(raw)
+        return raw
+
+    def measured_read(path):
+        raw = read_regular(path)
+        metrics["filesystem_bytes_read"] += len(raw)
+        return raw
+
+    def measured_extract(tar, member, path):
+        makefile(tar, member, path)
+        size = Path(path).stat().st_size
+        metrics["scratch_bytes_written"] += size
+        if member.name in INDEXES:
+            metrics["scratch_index_bytes_written"] += size
 
     start = perf_counter()
-    with patch.dict(K, scan=count_bytes(K["scan"]), installed_files=count_bytes(K["installed_files"])):
-        delta = FIXTURES["project"](root, *args, mode=mode)
-    return delta, {"projection_seconds": round(perf_counter() - start, 6), "bytes_read": bytes_read}
+    with (patch.object(subprocess, "check_output", measured_git),
+          patch.object(tarfile.TarFile, "makefile", measured_extract),
+          patch.dict(K["scan"].__globals__, read=measured_read),
+          patch.dict(D["load_inventory"].__globals__, read_regular=measured_read)):
+        delta = project_commit(root, base, *args, mode=mode)
+    metrics["projection_seconds"] = round(perf_counter() - start, 6)
+    metrics["bytes_read"] = metrics["git_stdout_bytes"] + metrics["filesystem_bytes_read"]
+    return delta, metrics
 
 
 def apply(root, changes):
-    written = 0
+    written = index_written = 0
     for name, raw in changes.items():
         file = root / name
         if raw is None:
             file.unlink()
         else:
             file.parent.mkdir(parents=True, exist_ok=True)
-            written += file.write_bytes(raw)
-    return written
+            size = file.write_bytes(raw)
+            written += size
+            if name in INDEXES:
+                index_written += size
+    return written, index_written
 
 
 def benchmark(source, installed, identity, fixture):
@@ -70,35 +95,51 @@ def benchmark(source, installed, identity, fixture):
     baseline = {"knowledges/" + key: raw for key, raw in source.items()}
     baseline.update({"app/catalogue/" + key: raw for key, raw in installed.items()})
 
-    with TemporaryDirectory(prefix="campaign-projection-") as directory:
+    def git(root, *args):
+        return subprocess.check_output(["git", "-c", "user.name=Test", "-c", "user.email=test@example.invalid",
+                                        *args], cwd=root)
+
+    rounds = []
+    environment = {"PATH": os.environ["PATH"], "GIT_CONFIG_GLOBAL": os.devnull, "GIT_CONFIG_NOSYSTEM": "1"}
+    with TemporaryDirectory(prefix="campaign-projection-") as directory, patch.dict(os.environ, environment, clear=True):
         root = Path(directory)
         apply(root, baseline)
-        expected, full = measure(root, args, "full")
-        observed, targeted = measure(root, args, "targeted")
-        if observed != expected:
-            raise ValueError("Targeted and full projections differ byte for byte.")
-        final = baseline.copy()
-        for key, raw in expected.items():
-            if raw is None:
-                del final[key]
-            else:
-                final[key] = raw
-        for delta, metrics in ((expected, full), (observed, targeted)):
-            start = perf_counter()
-            metrics["bytes_rewritten"] = apply(root, delta)
-            metrics["write_seconds"] = round(perf_counter() - start, 6)
-            metrics["files_removed"] = sum(raw is None for raw in delta.values())
-            K["compare"](final, K["scan"](root))
-            apply(root, {key: baseline.get(key) for key in delta})
+        git(root, "init", "--quiet", "--template=", "--initial-branch=benchmark")
+        git(root, "add", "--", "knowledges", "app/catalogue")
+        git(root, "commit", "--quiet", "-m", "Disposable projection baseline")
+        base = git(root, "rev-parse", "HEAD").decode().strip()
+        for label, order in (("first", ("full", "targeted")), ("repeat", ("targeted", "full"))):
+            expected = None
+            results = {"run": label}
+            for mode in order:
+                delta, metrics = measure(root, base, args, mode)
+                if expected is None:
+                    expected = delta
+                elif delta != expected:
+                    raise ValueError("Targeted and full projections differ byte for byte.")
+                start = perf_counter()
+                written, indexes = apply(root, delta)
+                metrics["write_seconds"] = round(perf_counter() - start, 6)
+                metrics["delta_bytes_written"] = written
+                metrics["delta_index_bytes_written"] = indexes
+                metrics["bytes_rewritten"] = written + metrics["scratch_bytes_written"]
+                metrics["files_removed"] = sum(raw is None for raw in delta.values())
+                final = {key: raw for key, raw in (baseline | delta).items() if raw is not None}
+                actual = {prefix + name: raw for prefix in ("knowledges/", "app/catalogue/")
+                          for name, raw in K["scan"](root / prefix).items()}
+                K["compare"](final, actual)
+                apply(root, {key: baseline.get(key) for key in delta})
+                results[mode] = metrics
+            rounds.append(results)
 
-    return {"fixture": fixture, "subjects": len(entries), "byte_equal": True,
-            "full": full, "targeted": targeted}
+    return {"fixture": fixture, "subjects": len(entries), "byte_equal": True, "runs": rounds}
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__, epilog=(
-        "Read bytes count catalogue inputs during projection. Rewritten bytes count actual delta writes. "
-        "Fixture creation, equality checks and resetting the fixture are outside the timings."))
+        "Reads count Git stdout and file contents read during projection. Writes count archive extraction "
+        "and actual delta writes. Git storage I/O and OS caches are not measured. Fixture creation, "
+        "equality checks and resetting the fixture are outside the timings."))
     parser.add_argument("counts", type=int, nargs="*", help="Synthetic catalogue sizes (default: 12)")
     parser.add_argument("--installed", action="store_true", help="Also test the checked-in edition")
     args = parser.parse_args()
