@@ -14,7 +14,7 @@ Verify the [HTML history preview](../current/reader.md#history-preview) for both
 
 ## Visual hierarchy and recovery
 
-Keep the [query diagnostic](../current/wiki.md#invalid-search) separate from the page title across all new comparisons. Test narrow and wide screens, both themes, regional language, keyboard recovery and the unchanged API diagnostic. Keep recovery instructions below short headings on stale-edition and service errors. Check examples against the visible edition when retrying a comparison. Retain a validated search and regional language across pagination and service failures. Use exact decoded names on reader routes. Preserve the cursor during canonical wiki redirection so the destination can validate it. Discard invalid request parameters and expired cursors from the retry form. Keep restricted errors independent of reader resources.
+Keep the [query diagnostic](../current/wiki.md#invalid-search) separate from the page title across all new comparisons. Test narrow and wide screens, both themes, regional language, keyboard recovery and the unchanged API diagnostic. Keep recovery instructions below short headings on stale-edition and service errors. Check examples against the visible edition when retrying a comparison. Retain a validated search and regional language across pagination and service failures. Use exact decoded names on reader routes. Preserve the cursor during canonical wiki redirection so the destination can validate it. Provide a retry instruction and verify form submission with the keyboard on each recoverable error. Discard invalid request parameters and expired cursors from the retry form. Keep restricted errors independent of reader resources.
 
 ## Language entry and error rendering
 

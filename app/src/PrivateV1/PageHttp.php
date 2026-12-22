@@ -113,7 +113,9 @@ final class PageHttp
                 default => ['fr'=>'Service indisponible.', 'en'=>'Service unavailable.'],
             })[$lang];
             $hint = match ($status) {
-                409 => $lang === 'fr' ? 'Relancez la recherche.' : 'Restart your search.',
+                400, 409 => $status === 409 || ($web && $retry && isset($params['cursor']))
+                    ? ($lang === 'fr' ? 'Relancez la recherche.' : 'Restart your search.')
+                    : '',
                 503 => $lang === 'fr' ? 'Réessayez dans un instant.' : 'Try again shortly.',
                 default => '',
             };

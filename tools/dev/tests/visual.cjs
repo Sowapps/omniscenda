@@ -79,22 +79,40 @@ async function reader(page, lang) {
             }), {times: 1});
         }
         assert.equal((await page.goto(localUrl(url))).status(), expected, url);
-        if (expected === 400 && url.includes('?q=') && !url.startsWith(retry)) {
-            const field = page.locator('form.search input[aria-invalid="true"][aria-describedby="query-error"]');
+        const recover = expected >= 400 && url.includes('?q=');
+        const form = page.locator('form.search[role="search"][method="get"]');
+        const field = form.locator('input[name="q"]');
+        if (recover) {
+            assert.equal(await form.getAttribute('action'), root);
+            assert.ok(await field.isEditable());
             assert.equal(await field.inputValue(), new URL(localUrl(url)).searchParams.get('q'));
-            assert.ok(await page.locator('main > h1 + p#query-error').isVisible());
-            assert.ok((await page.locator('#query-error').innerText()).trim());
-            assert.ok(await page.locator('form.search button[type="submit"]').isEnabled());
-        }
-        if (url.startsWith(retry) || url === outage) {
-            assert.equal(await page.locator('input[name="q"]').inputValue(), 'Omniscenda');
-            assert.equal(await page.locator('input[name="lang"]').inputValue(), locale);
-            assert.equal(await page.locator('input[name="cursor"]').count(), 0);
-            if (expected === 409 || expected === 503) {
-                assert.ok(await page.locator('main > h1 + p').isVisible());
+            const submit = form.locator('button[type="submit"]');
+            assert.ok(await submit.isVisible() && await submit.isEnabled());
+            const explanation = page.locator('main > h1 + p');
+            assert.ok(await explanation.isVisible() && (await explanation.innerText()).trim());
+            if (url.startsWith(retry) || url === outage) {
+                assert.equal(await form.locator('input[name="lang"]').inputValue(), locale);
+                assert.equal(await form.locator('input[name="cursor"]').count(), 0);
+            } else {
+                assert.equal(await field.getAttribute('aria-invalid'), 'true');
+                assert.equal(await field.getAttribute('aria-describedby'), 'query-error');
+                assert.equal(await explanation.getAttribute('id'), 'query-error');
             }
         }
         await capture(page, url, lang, false);
+        if (recover) {
+            await field.fill('Omniscenda');
+            const [response] = await Promise.all([
+                page.waitForResponse(r => r.request().isNavigationRequest()), field.press('Enter')
+            ]);
+            assert.equal(response.status(), 200);
+            const target = new URL(response.url());
+            assert.equal(target.pathname, root);
+            assert.equal(target.searchParams.get('q'), 'Omniscenda');
+            assert.equal(target.searchParams.get('lang'), url.includes('lang=') ? locale : null);
+            assert.ok(!target.searchParams.has('cursor'));
+            await page.waitForLoadState('load');
+        }
     }
     const seen = new Set(states.map(([url]) => url));
     for (const [kind, url, expected] of data.readings[lang] || []) {

@@ -381,6 +381,12 @@ def retry_controls(locale):
         url + "&cursor=broken", url + "&cursor=" + stale, url + "&q[]=unsafe",
     ])
     assert malformed[0] == 400 and "unsafe" not in malformed[1]
+    restart = "Relancez la recherche." if lang == "fr" else "Restart your search."
+    for document in (bad[1], changed[1]):
+        assert f"</h1><p>{restart}</p>" in document
+    api_bad, = suggestion_routes("populated", [reader_search_url(locale, query, cursor="bad")])
+    message = "Paramètres incorrects." if lang == "fr" else "Invalid parameters."
+    assert api_bad[0] == 400 and json.loads(api_bad[1]) == {"error": message}
     for route in [f"/{lang}/wiki/", "/api/reader/search"]:
         for name in ["q%00extra", "+q", "q=other&q"]:
             target = f"{route}?lang={locale}&{name}=should-not-echo"
