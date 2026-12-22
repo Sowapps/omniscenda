@@ -163,8 +163,12 @@ try {
     }
     $html = WikiHtml::render($en['pages'][$id], $en['urls'], 'en', '', []);
     check(str_contains($html, $url) && str_contains($html, 'One red pixel'), 'Render the reviewed figure and its alternative.');
-    check(file_get_contents($cache) === $stableCache && !is_file("$home/.page-editions/en-export.json"),
-        'Reviewed bytes must stay out of the edition cache.');
+    check(file_get_contents($cache) !== $stableCache && is_file("$home/.page-editions/en-export.json"),
+        'Public editions may cache text and validated placement metadata.');
+    foreach (glob("$home/.page-editions/*.json") as $path) {
+        check(!str_contains(file_get_contents($path), base64_encode($bytes)), 'Never cache a public illustration payload.');
+    }
+    check($read() === $en && $export() === $portable, 'Reopen the verified bytes on warm read and export.');
     check(file_get_contents("$home/data/state.json") === $snapshot, 'Reading must preserve persisted state.');
 
     // Exercise the common retrieval authorization both with and without the HTTP dependency.

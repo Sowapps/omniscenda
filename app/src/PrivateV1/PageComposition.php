@@ -64,6 +64,23 @@ final class PageComposition
         return $figures;
     }
 
+    /** Existing edition grants select the URLs. Never grant a placement from this map alone. */
+    public static function issuedFiles(array $bundle, string $lang): array
+    {
+        $items = $articles = [];
+        foreach ($bundle as $id => $entry) {
+            if (isset($entry['illustration'])) {
+                $items[$id] = $entry['illustration'];
+                $articles[$id] = $entry['article'];
+            }
+        }
+        $files = [];
+        foreach (self::bundled($items, $articles, [], $lang) as $figure) {
+            $files[$figure['file']['url']] = $figure['file'];
+        }
+        return $files;
+    }
+
     public static function present(array $catalog): bool
     {
         foreach ($catalog as $row) {
