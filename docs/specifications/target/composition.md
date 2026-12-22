@@ -6,7 +6,7 @@ During a live successor transfer verify full graph resolution, active withdrawal
 
 ## Original instructional diagrams
 
-Keep the two [installed ray diagrams](../current/composition.md#original-diagrams) bound to the reviewed subjects. Preserve mobile legibility, bilingual alternatives, direct retrieval and denial after withdrawal. No remote dependency or inferred permission.
+Keep the two [installed ray diagrams](../current/composition.md#original-diagrams) bound to the reviewed subjects. Keep the oblique geometry distinct from the air–glass power calculation in each language. Preserve mobile legibility, bilingual alternatives, direct retrieval and denial after withdrawal. No remote dependency or inferred permission.
 
 The [bundle reader](../current/composition.md#original-diagrams) handles optional verified diagrams. Require two independently reviewed subject bindings, direct retrieval on a current installation and removal under restriction before accepting the installed edition. Keep private compositions separate.
 

@@ -8,8 +8,8 @@
     "en": "Above a horizontal mirror, the yellow ray travels down and right. The green ray travels up and right. Each makes a 30° angle with the vertical normal."
   },
   "caption": {
-    "fr": "Sur un miroir plan, les angles d’incidence et de réflexion sont égaux. Le trait pointillé indique la normale.",
-    "en": "At a plane mirror, the angles of incidence and reflection are equal. The dashed line marks the normal."
+    "fr": "Sur le miroir plan, chaque rayon fait 30° avec la normale en pointillé. Les 4 % indiqués plus haut concernent un autre cas, celui d’un rayon perpendiculaire à une interface air-verre.",
+    "en": "Each ray makes a 30° angle with the dashed normal to the plane mirror. The 4% figure above applies to a different case, a ray at normal incidence on an air–glass interface."
   },
   "file": {
     "mime": "image/png",
