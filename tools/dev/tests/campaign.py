@@ -35,7 +35,7 @@ class Campaign(unittest.TestCase):
         self.permit = dict(action="upsert", expected=None, decision="decision", revision=1,
                            digest=C["revision_digest"](self.snapshot, KEY), group=F["GROUP"], omittedRevisions=[])
         self.current = dict(
-            article=dict(id=KEY, revision=1), currentSubjectRevision=4, appliedRevision=4,
+            article=dict(id=KEY, revision=1), producedCurrentArticle=True, currentSubjectRevision=4, appliedRevision=4,
             controllingDecisionId="decision", effectiveDecisionId="decision",
             decision=dict(id="decision", kind="proposal", status="applied", outcome="approve", appliedRevision=4),
             effects=[dict(target=t, status="completed") for t in ("subject", "wiki")])
@@ -109,6 +109,27 @@ class Campaign(unittest.TestCase):
         self.assertEqual(self.git("status", "--porcelain"), "")
         self.assertEqual(self.git("rev-parse", "HEAD"), self.base)
         self.assertNotEqual(self.deliver(), self.base)
+
+    def test_old_proposal_still_bound_to_current_article(self):
+        for value in (False, None):
+            with self.assertRaisesRegex(ValueError, "did not produce"):
+                self.deliver(lambda key: dict(self.current, producedCurrentArticle=value))
+        self.assertEqual(self.git("rev-parse", "HEAD"), self.base)
+
+    def test_supersession_inside_commit_hook(self):
+        marker = self.root / ".git/replaced"
+        hook = self.root / ".git/hooks/pre-commit"
+        hook.write_text("#!/bin/sh\ntouch .git/replaced\n")
+        hook.chmod(0o755)
+
+        def live(key):
+            return dict(self.current, producedCurrentArticle=not marker.exists())
+
+        with self.assertRaisesRegex(ValueError, "did not produce"):
+            self.deliver(live)
+        self.assertTrue(marker.exists())
+        self.assertEqual(self.git("rev-parse", "HEAD"), self.base)
+        self.assertEqual(self.git("status", "--porcelain"), "")
 
     def test_refused_changes(self):
         for changed in [dict(self.current, currentSubjectRevision=5),

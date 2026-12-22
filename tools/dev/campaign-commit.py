@@ -345,7 +345,7 @@ class Transaction:
                 and trees == [f"tree {plan.get('tree')}".encode()]
                 and body == self.message.encode() + b"\n")
 
-    def commit(self, plan, expected, destinations):
+    def commit(self, plan, expected, destinations, verify):
         action = "campaign-commit " + plan["id"]
         # Native hooks share the worktree and object store, with a private HEAD and index.
         with tempfile.TemporaryDirectory(prefix="candidate-", dir=self.journal) as temporary:
@@ -375,6 +375,8 @@ class Transaction:
             commit = self.git("rev-parse", "--verify", "HEAD", env=env).decode().strip()
         require(self.matches_commit(plan, commit),
                 "Commit differs from the prepared campaign tree, parent or message")
+        self.verify_staged(expected, destinations)
+        verify("before_promotion")
         self.verify_staged(expected, destinations)
         require(self.head() == self.base, "HEAD moved before promotion")
         self.git("update-ref", "--no-deref", "-m", f"{action}: {self.message}",
@@ -459,21 +461,25 @@ class Transaction:
         require(plan.get("tree", tree) == tree, "Staged tree differs from the prepared commit")
         plan["tree"] = tree
         self.save(plan)
-        try:
-            checkpoint("before_commit")
-        except ValueError as refusal:
+
+        def verify(phase):
             try:
-                require(self.head() == self.base, "HEAD moved before campaign rollback")
-                self.verify_staged(expected, destinations)
-                plan["rollback"] = True
-                self.save(plan)
-                self.rollback(plan, before, expected, scratch, destinations)
-            except (ValueError, OSError, subprocess.CalledProcessError) as error:
-                refusal.add_note(f"Campaign rollback incomplete: {error}")
-            raise
+                checkpoint(phase)
+            except ValueError as refusal:
+                try:
+                    require(self.head() == self.base, "HEAD moved before campaign rollback")
+                    self.verify_staged(expected, destinations)
+                    plan["rollback"] = True
+                    self.save(plan)
+                    self.rollback(plan, before, expected, scratch, destinations)
+                except (ValueError, OSError, subprocess.CalledProcessError) as error:
+                    refusal.add_note(f"Campaign rollback incomplete: {error}")
+                raise
+
+        verify("before_commit")
         require(self.head() == self.base, "HEAD moved before commit")
         self.verify_staged(expected, destinations)
-        self.commit(plan, expected, destinations)
+        self.commit(plan, expected, destinations, verify)
         checkpoint("after_commit")
         return self.finish(plan, self.head())
 
@@ -487,7 +493,7 @@ def publish(root, journal, branch, base, changes, message, checkpoint=None, *, r
     only verifies an existing commit against the original request and receipt.
     With cancel, restore an interrupted preparation that lost approval.
     A no-op returns base. An optional checkpoint callback accepts a phase name:
-    "prepared", "before_commit" or "after_commit". The locks remain held while
+    "prepared", "before_commit", "before_promotion" or "after_commit". The locks remain held while
     it runs. A ValueError at "before_commit" rolls back verified campaign changes.
     Other exceptions and process exits leave the journal available for replay.
     The worktree and journal must be dedicated to the campaign. Ordinary Git

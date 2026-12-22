@@ -49,6 +49,8 @@ def confirm(identity, permit, current, snapshot):
     require(type(current["appliedRevision"]) is int and current["appliedRevision"] > 0
             and current["appliedRevision"] == current["currentSubjectRevision"] == decision["appliedRevision"],
             "The reviewed proposal changed.")
+    require(current.get("producedCurrentArticle") is True,
+            "The decision did not produce the current article revision.")
     require(encode(current["article"]) == encode({"id": identity, "revision": number}),
             "Decision does not identify this article revision.")
     effects = current["effects"]
@@ -118,7 +120,7 @@ def deliver(root, journal, branch, base, permits, specifications, message, read_
     changes.update(specifications)
 
     def verify(phase):
-        if phase == "before_commit":
+        if phase in ("before_commit", "before_promotion"):
             authorized(permits, read_snapshot, read_decision)
 
     return publish(root, receipt, branch, base, changes, message, checkpoint=verify)

@@ -224,7 +224,15 @@ class OriginsTests(unittest.TestCase):
         correction = self.call(self.curator, "P03", type="correction", title="Fictional Lantern",
                                statement=contribution["statement"], claims=claims, locale="en",
                                base={"id": article_id, "revision": article["revision"]})
+        def detail(proposal):
+            return self.call(self.curator, "D09", id=proposal["decisionId"])
+
+        self.assertIs(detail(approved)["producedCurrentArticle"], True)
         corrected = self.publish(correction)
+        original, latest = detail(approved), detail(corrected)
+        self.assertEqual(original["article"], latest["article"])
+        self.assertIs(original["producedCurrentArticle"], False)
+        self.assertIs(latest["producedCurrentArticle"], True)
         history = self.trace(approved)
         change, = history["articleCorrections"]
         self.assertEqual(change["proposalId"], corrected["id"])

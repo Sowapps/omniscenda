@@ -645,6 +645,9 @@ def decision_show(ctx, data):
     article = ctx.get("article", binding["article"], optional=True) if binding else None
     return {"decision": decision, "controllingDecisionId": head, "effectiveDecisionId": row.get("decisionId"),
             "currentSubjectRevision": row["revision"],
+            "producedCurrentArticle": bool(article and article.get("decision") == decision["id"]
+                                           and article.get("proposal") == row["id"]
+                                           and article.get("proposalRevision") == decision.get("appliedRevision")),
             "article": {"id":article["id"], "revision":article["revision"]} if article else None,
             "appliedRevision": decision.get("appliedRevision"), "effects": decision_effects(ctx, data)["items"],
             "assessment": visible_assessment(ctx, review),

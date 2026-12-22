@@ -201,6 +201,19 @@ publish(*args)
         self.assertEqual(self.git("show", ":" + CURRENT), "Current\n")
         self.assertTrue((self.journal / "campaign-commit.json").exists())
 
+    def test_denied_authority_preserves_permissions_changed_by_another_writer(self):
+        def deny(phase):
+            if phase == "before_commit":
+                (self.root / CURRENT).chmod(0o600)
+                raise ValueError("Authority denied")
+
+        with self.assertRaisesRegex(ValueError, "Authority denied"):
+            self.publish(checkpoint=deny)
+        self.assertEqual(self.git("rev-parse", BRANCH).strip(), self.base)
+        self.assertEqual((self.root / CURRENT).stat().st_mode & 0o777, 0o600)
+        self.assertEqual(self.git("show", ":" + CURRENT), "Current\n")
+        self.assertTrue((self.journal / "campaign-commit.json").exists())
+
     def test_process_exit_during_authority_rollback(self):
         command = self.worker("""
 replace = os.replace
