@@ -8,6 +8,14 @@ The static inventory supplies a baseline. Local holds, source uses, restoration 
 
 Rehearse the [paired reservations and media recovery](../current/publication.md) with later notices and real media on each successor host. Compare live redirects, denials, package media types, cached results and restore permissions before activating an instance.
 
+## Reversible layout and publication trials
+
+Under the [storage trial decision](../../decisions/README.md), retain one repository, independent dossiers and optional cleared assets. Derive a stable path from the persistent ID alone. Compare three and four fixed prefix levels, preferring four for the trial. Test explicit format migrations to five, six and other supported depths without moving a live catalogue. Preserve IDs, aliases, history, dependency scope, homonyms and the project record. Compare a clean reconstruction with an upgrade and a rollback. A missing parent must not block an independently supported subject.
+
+Demonstrate reproducible Markdown from structured content, navigable theme links and bounded reads with exact revision and asset verification. Measure path and history costs separately. Keep derived indexes replaceable. Prove a single correction need not rebuild unrelated records. A small trial cannot establish capacity for billions of items.
+
+Exercise automatic commit preparation only in a disposable repository. Reconcile applied decisions, publication eligibility, deduplication, interruptions, withdrawal and restore before considering live activation. Neither a layout nor an automatic publication policy has been adopted.
+
 ## Complete data adaptation
 
 The [22 December operator correction](../../decisions/README.md) is reflected in the [reference tree](../current/publication.md#knowledge-source-and-delivery). Extend the existing checks to future composed records with binary dependencies. Preserve independent evidence custody, changing route reservations and newer restrictions when future editions arrive.

@@ -4,6 +4,10 @@ Record the date, question, initiator, decision owner, reason, alternatives, scop
 
 | Date | Authority and decision | Reason and consequence |
 |---|---|---|
+| 2026-12-22 | Operator requires immediate private intake and a plan approved after read-only analysis. | This supersedes public edits at intake. The target remains the first product document updated after approval. |
+| 2026-12-22 | Language entry decision. Operator approved explicit language entry and human-readable web errors. | Preserve API behavior and restrictions. Engineering will check both supported languages and slash variants. |
+| 2026-12-22 | Storage trial decision. Operator requires deterministic placement over time, separate from human navigation. | Build on D01, F17, D30 and the [storage analysis](../design/storage.md). Evaluate versioned depth changes and publication recovery in isolation. Adoption and live automation remain open. |
+| 2026-12-22 | Next intake decision. Operator requests epistemology and related knowledge subjects. | Set the priority for the next campaign without starting intake. |
 | 2026-12-17 | Operator approved the wiki visual direction and a dark default. | Keep an accessible light option. Display density can vary independently. Review the rendered result at several widths. |
 | 2026-12-18 to 2026-12-19 | Operator directed public reading by default and separate editorial controls. | Reading an eligible subject should require no application key. A deployment can restrict the audience separately. |
 | 2026-12-19 | Operator supported composed articles, independent subarticles and dates as navigable relationships. | Context belongs on the parent. Detailed knowledge remains separately addressable. A navigation ambiguity alone creates no new subject. |

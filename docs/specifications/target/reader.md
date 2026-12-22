@@ -1,5 +1,9 @@
 # Reader and page evolution
 
+## Language entry and error rendering
+
+Under the [language entry decision](../../decisions/README.md), preserve explicit French or English on GET and HEAD language roots, redirect to the corresponding wiki home without loops and keep ordinary web errors in localized HTML. Check both slash forms, conflicting language preferences, safe handling of queries, missing pages and empty HEAD bodies. Preserve restricted access, API status and JSON errors, non-page resources and unsupported methods. Compare the hosted entry and direct application surfaces separately.
+
 ## Catalogue on the home page
 
 Under the [repository catalogue clarification](../../decisions/README.md), verify the [home page contract](../current/wiki.md#navigation) on FORGE. Compare the hosted inventory, home links and the search “montagnes de plus de 4 000 m” against the installed baseline. Check that cited editions are legible and listed once per comparison source. Explain any missing results or local restrictions.
