@@ -90,6 +90,7 @@ def resolve_target(ctx, actor, row):
         require(all(origin[field] == baseline[field] for field in ("revision", "fingerprint"))
                 and set(baseline["references"]).issubset(origin["references"]),
                 "Legacy article or its current rights changed.", 409)
+        require(origin["paths"] == baseline["paths"], "Legacy article canonical paths changed.", 409)
         origin = baseline
     expected = origin["revision"] + (head["revision"] if head else 0)
     require(expected < MAX_REVISION, "Article revision limit reached.", 409)

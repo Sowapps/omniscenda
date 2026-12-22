@@ -131,6 +131,10 @@ class LegacyTest(unittest.TestCase):
     def hits(self, lang="fr"):
         return search(self.context(), {"id": ID}, lang)["hits"]
 
+    def set_legacy_path(self, lang, path):
+        self.legacy.setdefault("pageRegistry", {})[lang] = {"byId": {ID: path}}
+        self.write_legacy()
+
     def test_correct_withdraw_and_restore_at_stable_urls(self):
         originals = {lang: self.hits(lang)[0] for lang in ("fr", "en")}
         original_bytes = self.data.read_bytes()
@@ -348,6 +352,71 @@ class LegacyTest(unittest.TestCase):
         with self.assertRaises(Problem) as failure:
             read_origin(self.context(), ID)
         self.assertEqual(failure.exception.status, 503)
+
+    def test_route_change_blocks_preview_record_and_apply(self):
+        first = self.record(self.assess(self.proposal("first", 7), "approve"))
+        self.assertEqual(self.apply(first)["effects"][1]["status"], "completed")
+        ctx = self.context()
+        origin = read_origin(ctx, ID)
+        head = ctx.get(KIND, ID)
+        review = self.assess(self.proposal("later", 8), "approve")
+        preview = self.preview(review)
+        self.assertEqual(preview["status"], "ready")
+        record = {"previewId": preview["id"], "reason": "Reviewed changes."}
+        conflict = "Legacy article canonical paths changed."
+
+        self.set_legacy_path("fr", "gare-renommee")
+        self.assertEqual(read_origin(ctx, ID), dict(origin, paths=dict(origin["paths"], fr="gare-renommee")))
+        blocked = self.preview(review)
+        self.assertEqual((blocked["status"], blocked.get("reason")), ("blocked", conflict))
+        with self.assertRaises(Problem) as failure:
+            self.call("D07", record)
+        self.assertEqual((failure.exception.status, str(failure.exception)), (409, conflict))
+
+        self.set_legacy_path("fr", origin["paths"]["fr"])
+        decision = self.call("D07", record)
+        self.set_legacy_path("en", "renamed-station")
+        self.assertEqual(read_origin(ctx, ID), dict(origin, paths=dict(origin["paths"], en="renamed-station")))
+        with self.assertRaises(Problem) as failure:
+            self.apply(decision)
+        self.assertEqual((failure.exception.status, str(failure.exception)), (409, conflict))
+        self.assertEqual(ctx.get("decision", decision["id"])["status"], "recorded")
+        self.assertEqual(ctx.get(KIND, ID), head)
+        self.assertIsNone(ctx.get("articleBinding", "later", optional=True))
+
+        self.set_legacy_path("en", origin["paths"]["en"])
+        self.assertEqual(self.apply(decision)["effects"][1]["status"], "completed")
+        self.assertEqual(self.hits("en")[0]["revision"], 9)
+
+    def test_route_change_blocks_effect_and_reconciliation(self):
+        first = self.record(self.assess(self.proposal("first", 7), "approve"))
+        self.assertEqual(self.apply(first)["effects"][1]["status"], "completed")
+        ctx = self.context()
+        head = ctx.get(KIND, ID)
+        decision = self.record(self.assess(self.proposal("later", 8), "approve"))
+        old_path = head["origin"]["paths"]["en"]
+        conflict = "Legacy article canonical paths changed."
+        process_effects = process
+
+        def intervene(ctx, output):
+            self.set_legacy_path("en", "renamed-station")
+            return process_effects(ctx, output)
+
+        with patch(__name__ + ".process", side_effect=intervene):
+            receipt = self.apply(decision)["effects"][1]
+        self.assertEqual((receipt["status"], receipt["error"]), ("failed", conflict))
+        retry = {"id": decision["id"], "receiptId": receipt["id"], "revision": receipt["revision"],
+                 "reason": "Recheck the reviewed paths."}
+        failed = self.call("D15", retry)
+        self.assertEqual((failed["status"], failed["error"]), ("failed", conflict))
+        self.assertEqual(ctx.get(KIND, ID), head)
+        self.assertIsNone(ctx.get("articleBinding", "later", optional=True))
+        self.assertEqual(self.hits("en"), [])
+
+        self.set_legacy_path("en", old_path)
+        restored = self.call("D15", dict(retry, revision=failed["revision"]))
+        self.assertEqual(restored["status"], "completed")
+        self.assertEqual(self.hits("en")[0]["revision"], 9)
 
 
 if __name__ == "__main__":

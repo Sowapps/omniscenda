@@ -148,8 +148,22 @@ final class ArticleOverlay
             if ($ids === [] || array_intersect($ids, array_column($base['sources'], 'id'))) {
                 return null;
             }
+            // Older projections without leadRefs used the correction's bibliography.
+            $leadRefs = array_key_exists('leadRefs', $change) ? $change['leadRefs'] : $ids;
+            if (!is_array($leadRefs) || !array_is_list($leadRefs)
+                || ($change['lead'] !== '' && $leadRefs === [])) {
+                return null;
+            }
+            foreach ($leadRefs as $ref) {
+                if (!is_string($ref) || !in_array($ref, $ids, true)) {
+                    return null;
+                }
+            }
+            if (count($leadRefs) !== count(array_unique($leadRefs))) {
+                return null;
+            }
             $article['lead'] = $change['lead'];
-            $article['leadRefs'] = $ids;
+            $article['leadRefs'] = $leadRefs;
             $article['sections'] = $change['sections'];
             $article['facts'] = $change['facts'];
             $article['policy']['export'] = $base['policy']['export'] && $change['policy']['export'];

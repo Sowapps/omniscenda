@@ -8,6 +8,8 @@ In this service D11 freezes configuration references for a specific decision and
 
 The [historical editorial path](../../../app/manual/legacy.md) checks current PHP protection and the controlling service decision when a validator acts on a correction or withdrawal. A delegated effect requires independent review and current mandates. A later protection can suppress an overlay even after its decision receipt. Recheck the authorized reader and reconcile any discrepancy. The base publication remains unchanged.
 
+An existing historical binding must match both current canonical paths, including on retry. A stale binding blocks a new decision or fails the deferred effect. The previous revision remains recorded. The reader keeps the correction’s lead citations distinct from section evidence, validates their membership, and retains the bibliography fallback only for projections without the lead reference field.
+
 ## Historical source · e914c31
 
 Preserved for comparison. Follow the active contracts above.

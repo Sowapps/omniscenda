@@ -18,7 +18,7 @@ Before each new catalogue format or release compare all revisions, dependencies 
 
 Preserve the [recovery follow-up](../../decisions/README.md) through the current [delegation](../current/access.md), [interface](../current/application.md), [composition](../current/composition.md), [reader](../current/reader.md) and [publication](../current/publication.md) checks. Requalify permissions, withdrawn dependencies and route ownership on each affected deployment.
 
-The [main delivery request](../../decisions/README.md) requires the full repository source tree on main and preservation of the previously working application. Compare the installed projection byte for byte, exercise both old and new clients, restore held and withdrawn content under current restrictions, and compare the final main tree with the tested tree after promotion.
+For future changes under the [main delivery request](../../decisions/README.md), compare the [reference catalogue](../current/publication.md) and its installed projection byte for byte. Exercise old and new clients, restore held and withdrawn content under current restrictions, and compare the final main tree with the tested tree after promotion.
 
 ## Qualification still required
 
@@ -50,7 +50,7 @@ remaining screen-specific defect explicitly in the affected chapter.
 
 Use [reconciliation](../reconciliation.md) to compare the preserved design with later implementation. Historical examples below are scoped to their original service. They do not automatically add new release obligations.
 
-Recheck the [catalogue importer](../current/publication.md) before new deliveries. Before promotion, test corrections against route-only drift and field-specific citations.
+Recheck the [catalogue importer](../current/publication.md) before new deliveries. Repeat [historical correction](../current/decisions.md) tests when canonical ownership or citation mapping changes.
 
 ## Historical source · e914c31
 
