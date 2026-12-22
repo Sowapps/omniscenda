@@ -6,6 +6,7 @@ import runpy
 from shutil import copytree
 from tempfile import TemporaryDirectory
 import unittest
+from unittest.mock import patch
 
 
 ROOT = Path(__file__).resolve().parents[3]
@@ -69,7 +70,9 @@ class CampaignProjection(unittest.TestCase):
         args = (public, scope, {} if groups is None else groups, {} if omissions is None else omissions)
         original_args = deepcopy(args)
         try:
-            return project(self.root, *args)
+            delta = project(self.root, *args)
+            self.assertEqual(delta, project(self.root, *args, mode="full"))
+            return delta
         finally:
             self.assertEqual(K["scan"](self.root), before)
             self.assertEqual(args, original_args)
@@ -148,12 +151,19 @@ class CampaignProjection(unittest.TestCase):
             self.checked_project(snapshot(hidden=[FIRST]), {FIRST: self.allow("withdraw")})
 
     def test_withdrawal_and_restoration(self):
+        self.other["article"]["relations"] = [relation(FIRST)]
+        self.other = advance(self.other, relations=[])
+        self.generate()
         withdraw = {FIRST: self.allow("withdraw")}
         hidden = snapshot(hidden=[FIRST])
         delta = self.checked_project(hidden, withdraw)
         for path in (f"{FIRST_PATH}/record.json", f"{FIRST_PATH}/README.md",
-                     "app/catalogue/knowledges/first.json", f"app/catalogue/markdown/{FIRST}.1.en.md"):
+                     "app/catalogue/knowledges/first.json", f"app/catalogue/markdown/{FIRST}.1.en.md",
+                     "knowledges/navigation/philosophy/README.md",
+                     "knowledges/navigation/" + GROUP + ".md"):
             self.assertIsNone(delta[path])
+        incoming = f"app/catalogue/markdown/{SECOND}.1.en.md"
+        self.assertNotIn(FIRST.encode(), delta[incoming])
         self.apply(delta)
         self.verify_installation()
         self.assertEqual(self.checked_project(hidden, withdraw), {})
@@ -163,10 +173,54 @@ class CampaignProjection(unittest.TestCase):
         delta = self.checked_project(snapshot(self.first), restore, groups)
         self.assertIn(f"{FIRST_PATH}/record.json", delta)
         self.assertIn(f"app/catalogue/knowledges/{FIRST}.json", delta)
+        self.assertIn(FIRST.encode(), delta[incoming])
         self.apply(delta)
         source, _ = self.verify_installation()
         self.assertEqual(K["reference"](source)[4][FIRST], GROUP)
         self.assertEqual(self.checked_project(snapshot(self.first), restore, groups), {})
+
+    def test_title_collision_updates_incoming_archives_and_other_groups(self):
+        self.other["article"]["relations"] = [relation(FIRST)]
+        self.other = advance(self.other, relations=[])
+        self.generate()
+        revised = advance(self.first, title="Distinct title")
+        rendered = []
+        original = K["NAVIGATION"]["article_page"]
+
+        def trace(article, *args, **kwargs):
+            rendered.append((article["id"], article["revision"]))
+            return original(article, *args, **kwargs)
+
+        with patch.dict(K["NAVIGATION"], article_page=trace):
+            delta = self.checked_project(snapshot(revised), {FIRST: self.allow("upsert")})
+        self.assertCountEqual(rendered, [(FIRST, 1), (FIRST, 2), (SECOND, 1)])
+        self.assertIn(b"Distinct title", delta[f"app/catalogue/markdown/{SECOND}.1.en.md"])
+        self.assertNotIn(f"app/catalogue/markdown/{SECOND}.2.en.md", delta)
+        self.assertNotIn(SECOND.encode() + b"]", delta["knowledges/navigation/science/other.md"])
+        self.assertNotIn("knowledges/navigation/science/README.md", delta)
+        self.apply(delta)
+        self.verify_installation()
+
+    def test_retained_archives_only_render_when_citation_visibility_changes(self):
+        source = dict(self.first["article"]["sources"][0], id="source-2")
+        self.first = advance(self.first, sources=[*self.first["article"]["sources"], source])
+        self.first = advance(self.first)
+        self.generate()
+        revised = advance(self.first, sources=self.first["article"]["sources"][:1])
+        rendered = []
+        original = K["NAVIGATION"]["article_page"]
+
+        def trace(article, *args, **kwargs):
+            rendered.append(article["revision"])
+            return original(article, *args, **kwargs)
+
+        with patch.dict(K["NAVIGATION"], article_page=trace):
+            delta = self.checked_project(snapshot(revised), {FIRST: self.allow("upsert")})
+        self.assertCountEqual(rendered, [2, 3, 4])
+        self.assertNotIn(f"{FIRST_PATH}/revisions/2/record.json", delta)
+        self.assertIn("Référence remplacée".encode(), delta[f"{FIRST_PATH}/revisions/2/README.md"])
+        self.apply(delta)
+        self.verify_installation()
 
     def test_batch_does_not_transfer_an_alias_or_filename(self):
         new = entry(THIRD)
@@ -209,13 +263,14 @@ class CampaignProjection(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "Stale or divergent revision"):
             self.checked_project(snapshot(divergent), scope)
 
-        page = self.root / FIRST_PATH / "README.md"
+        untouched = self.root / "knowledges" / K["dossier"](SECOND, 4)
+        page = untouched / "README.md"
         original = page.read_bytes()
         page.write_bytes(original + b"\nDivergent source copy.\n")
         with self.assertRaisesRegex(ValueError, "Projection differs"):
             self.checked_project(snapshot(revised), scope)
         page.write_bytes(original)
-        reading = self.root / f"app/catalogue/markdown/{FIRST}.1.en.md"
+        reading = self.root / f"app/catalogue/markdown/{SECOND}.1.en.md"
         reading.write_bytes(reading.read_bytes() + b"\nDivergent installed copy.\n")
         with self.assertRaisesRegex(ValueError, "Projection differs"):
             self.checked_project(snapshot(revised), scope)

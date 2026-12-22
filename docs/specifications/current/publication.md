@@ -6,6 +6,12 @@ The private instance owner runs `python3 -IB app/bin/publication-signals.py --ho
 
 The shared decision and article records form a durable signal regardless of programme, import, incidental result, request, discovery or contribution provenance. Multiple origins yield one signal. Require a controlling applied approval, matching proposal, article binding and completed subject and wiki effects. D09 also excludes a revision copied from a prior producer. The signal excludes unpublished data except explicit applied withdrawals. Recheck the live decision and projection before committing.
 
+## Targeted generation
+
+After verifying the full parent and inventory, the [projection](../../../tools/dev/campaign-projection.py) regenerates affected records, incoming links, navigation, current and historic Markdown and application metadata. It returns replacements and deletions. Pass `mode="full"` to rebuild from the same authorized input. Both paths reject inconsistent history and links without writing the checkout.
+
+Run `python3 -IB tools/dev/tests/benchmark-campaign-projection.py --installed 1000 10000` for one change on copies of the installed edition and synthetic trees. Compare the output byte for byte. The benchmark reports logical bytes read and rewritten and elapsed projection and write time. It excludes Git and distribution. The full baseline and shared indexes still grow with the catalogue.
+
 ## Release boundaries
 
 Follow each accepted decision through the applied revision and the intended public edition. Check the actual reader under its policy. Use [acquisition](acquisition.md), [the catalogue procedure](../../../app/catalogue/README.md), [reading](../../../app/manual/reader.md) and [maintenance](../../../app/manual/maintenance.md). Keep project-held support available to authorized verification separately from what the public may read or export.
