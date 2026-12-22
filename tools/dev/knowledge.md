@@ -16,7 +16,7 @@ For the separate project article, bilingual metadata is the source. Its two Mark
 
 ## Wiki reading copies
 
-For format 2, `build` also emits `markdown/` under the installation catalogue. It copies verified article and revision Markdown verbatim and indexes them by permanent identity, revision and source language. Each entry binds a delivery digest, document digest and resolved local destinations. Deliver this directory with the matching catalogue outside the web root. The [wiki](../../docs/specifications/current/wiki.md#markdown-reading) needs neither Git nor the development tools. Rebuild the directory as a unit after changes. Both normal and staged checks compare every byte with the reference, including its link targets. The legacy format carries no reading copies.
+For format 2, `build` also emits `markdown/` under the installation catalogue. The format 2 Markdown inventory lists the SHA-256 digests of sixteen JSON files by final hexadecimal digit of the subject ID. A reader verifies the selected part. Installation verifies all parts. It copies verified article and revision Markdown verbatim and indexes them by permanent identity, revision and source language. Each entry binds a delivery digest, document digest and resolved local destinations. Deliver this directory with the matching catalogue outside the web root. The [wiki](../../docs/specifications/current/wiki.md#markdown-reading) needs neither Git nor the development tools. Rebuild the directory as a unit after changes. Both normal and staged checks compare every byte with the reference, including its link targets. The legacy format carries no reading copies.
 
 ## Campaign handoff
 

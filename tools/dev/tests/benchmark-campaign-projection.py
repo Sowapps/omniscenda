@@ -17,7 +17,8 @@ FIXTURES = runpy.run_path(str(Path(__file__).with_name("campaign-projection.py")
 K, D, ROOT = (FIXTURES[key] for key in ("K", "D", "ROOT"))
 project_commit = FIXTURES["PROJECTION"]["project_commit"]
 INDEXES = {"knowledges/index.json", "app/catalogue/markdown/index.json",
-           "app/catalogue/" + K["MANIFEST"]}
+           "app/catalogue/" + K["MANIFEST"],
+           *("app/catalogue/" + name for name in K["reading_indexes"]({}))}
 
 
 def synthetic(count):

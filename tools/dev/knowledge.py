@@ -352,6 +352,32 @@ def reading_metadata(path, source, lang, addresses):
     return {"sha256": DELIVERY["sha"](source), "links": links}
 
 
+def reading_indexes(manifest):
+    """Bound each Markdown metadata change to deterministic delivery parts."""
+    parts = {digit: {} for digit in "0123456789abcdef"}
+    for identity, item in manifest.items():
+        parts[identity[-1]][identity] = item
+    blobs = {f"index-{digit}.json": encode(part) for digit, part in parts.items()}
+    directory = {name: DELIVERY["sha"](data) for name, data in blobs.items()}
+    blobs["index.json"] = encode({"format": 2, "parts": directory})
+    return {"markdown/" + name: raw for name, raw in blobs.items()}
+
+
+def reading_index(installed):
+    directory = decode(installed["markdown/index.json"])
+    require(directory.get("format") == 2 and isinstance(directory.get("parts"), dict)
+            and set(directory["parts"]) == {f"index-{d}.json" for d in "0123456789abcdef"},
+            "Unsupported Markdown inventory")
+    items = {}
+    for filename, digest in directory["parts"].items():
+        raw = installed["markdown/" + filename]
+        require(DELIVERY["sha"](raw) == digest, "Changed Markdown index part")
+        part = decode(raw)
+        require(all(filename == f"index-{key[-1]}.json" for key in part), "Misplaced reading")
+        items.update(part)
+    return items
+
+
 def package_verified(files, entries, project, names, depth):
     """Package a reference tree that has already passed reference()."""
     installed = projection(entries, project)
@@ -372,7 +398,7 @@ def package_verified(files, entries, project, names, depth):
             installed[f"markdown/{identity}.{revision}.{lang}.md"] = source
             documents.setdefault(str(revision), {})[lang] = reading_metadata(page, source, lang, addresses)
         manifest[identity] = {"digest": DELIVERY["sha"](installed[key]), "documents": documents}
-    installed["markdown/index.json"] = encode(manifest)
+    installed.update(reading_indexes(manifest))
     return installed
 
 

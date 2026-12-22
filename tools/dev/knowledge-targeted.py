@@ -65,7 +65,7 @@ def regenerate(k, installed, before, entries, names, depth, old_groups, groups, 
     if before.keys() != entries.keys():
         reference["index.json"] = k["reference_index"](index, depth, groups)
     candidate = {}
-    installed_index = k["decode"](installed["markdown/index.json"])
+    installed_index = k["reading_index"](installed)
     old_documents = {}
     digests = {name: installed_index[key]["digest"] for key, (name, _) in before.items()}
     for identity, name in changed.items():
@@ -113,6 +113,6 @@ def regenerate(k, installed, before, entries, names, depth, old_groups, groups, 
                 documents.setdefault(key, {})[lang] = k["reading_metadata"](page, raw, lang, addresses)
             elif identity in changed:
                 documents[key] = old_documents[identity][key]
-    candidate["markdown/index.json"] = k["encode"]({key: installed_index[key] for key in paths})
+    candidate.update(k["reading_indexes"]({key: installed_index[key] for key in paths}))
     candidate[k["MANIFEST"]] = k["DELIVERY"]["inventory_from_digests"](digests)
     return reference, candidate

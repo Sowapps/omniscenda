@@ -144,8 +144,19 @@ class CampaignProjection(unittest.TestCase):
         delta = self.checked_project(snapshot(entry(THIRD)), {THIRD: dict(action="upsert", expected=None)},
                                      {THIRD: GROUP})
         self.assertNotIn("app/catalogue/markdown/omniscenda.1.fr.md", delta)
-        metadata = K["decode"](delta["app/catalogue/markdown/index.json"])
+        metadata = K["decode"](delta["app/catalogue/markdown/index-a.json"])
         self.assertEqual(metadata["omniscenda"]["documents"]["1"]["fr"]["links"][link], ["article", THIRD])
+
+    def test_inventory_rejects_missing_or_changed_parts(self):
+        _, installed = self.verify_installation()
+        part = "markdown/index-a.json"
+        with self.assertRaisesRegex(ValueError, "Changed Markdown index part"):
+            K["reading_index"]({**installed, part: installed[part] + b" "})
+        header = "markdown/index.json"
+        directory = K["decode"](installed[header])
+        del directory["parts"]["index-a.json"]
+        with self.assertRaisesRegex(ValueError, "Unsupported Markdown inventory"):
+            K["reading_index"]({**installed, header: K["encode"](directory)})
 
     def test_scoped_addition_and_replay(self):
         new = entry(THIRD)
@@ -166,7 +177,7 @@ class CampaignProjection(unittest.TestCase):
         self.assertEqual(source[FIRST_PATH.removeprefix("knowledges/") + "/record.json"],
                          before[FIRST_PATH.removeprefix("knowledges/") + "/record.json"])
         self.assertEqual(D["decode"](installed["knowledges/other.json"]), self.other)
-        reading = D["decode"](installed["markdown/index.json"])[THIRD]["documents"]["1"]["en"]
+        reading = K["reading_index"](installed)[THIRD]["documents"]["1"]["en"]
         self.assertIn(["article", FIRST], reading["links"].values())
         self.assertEqual(self.checked_project(public, scope, groups), {})
         with self.assertRaisesRegex(ValueError, "Only an added subject"):
@@ -369,7 +380,7 @@ class CampaignProjection(unittest.TestCase):
         self.apply(delta)
         _, installed = self.verify_installation()
         self.assertEqual(D["decode"](installed["knowledges/other.json"]), corrected)
-        links = D["decode"](installed["markdown/index.json"])[SECOND]["documents"]["1"]["en"]["links"]
+        links = K["reading_index"](installed)[SECOND]["documents"]["1"]["en"]["links"]
         self.assertNotIn(["article", FIRST], links.values())
 
     def test_delta_applies_to_a_copy_of_the_repository_catalogue(self):
