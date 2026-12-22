@@ -693,6 +693,16 @@
       ]
     ],
     [
+      "nombre-irrationnel",
+      "article-1e1c61bada82036e0fe25ee4",
+      "article-1e1c61bada82036e0fe25ee4.json",
+      [
+        "article",
+        "history",
+        "versions"
+      ]
+    ],
+    [
       "nombre-rationnel",
       "article-46e93e58c4116f34d793b66e",
       "article-46e93e58c4116f34d793b66e.json",
@@ -1373,6 +1383,7 @@
     "article-193c00f45532401b6857855a": "informatique/rfc",
     "article-1b0b3f439882e4d459206acd": "astronomie/systeme-solaire",
     "article-1d457300c940afb3bdbdc407": "informatique/formats",
+    "article-1e1c61bada82036e0fe25ee4": "mathematiques/nombres",
     "article-239504fd7bbcac9724411a8d": "geographie/montagnes",
     "article-26287f0af78a6c7a4d24049d": "mathematiques/statistiques",
     "article-2779ba04709ff2f58da3665d": "techniques/ascenseurs",
