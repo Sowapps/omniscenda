@@ -1166,6 +1166,9 @@ def main():
     assert invalid.tags("input", name="lang", value="en-ca")
     assert invalid.tags("p", id="query-error")
     assert not invalid.tags("h1", id="query-error")
+    stale = render(None, {}, "en", error="Edition changed.", hint="Restart your search.")
+    assert "<h1>Edition changed.</h1><p>Restart your search.</p>" in stale
+    assert "aria-invalid" not in stale
     detail_checks()
     history_routes()
     history_preview_routes()

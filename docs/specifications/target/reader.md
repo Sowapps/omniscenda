@@ -14,7 +14,7 @@ Verify the [HTML history preview](../current/reader.md#history-preview) for both
 
 ## Visual hierarchy and recovery
 
-Keep the [query diagnostic](../current/wiki.md#invalid-search) separate from the page title across all new comparisons. Test narrow and wide screens, both themes, regional language, keyboard recovery and the unchanged API diagnostic. Exercise non-search failures independently.
+Keep the [query diagnostic](../current/wiki.md#invalid-search) separate from the page title across all new comparisons. Test narrow and wide screens, both themes, regional language, keyboard recovery and the unchanged API diagnostic. Keep recovery instructions below short headings on stale-edition and service errors. Check examples against the visible edition when retrying a comparison.
 
 ## Language entry and error rendering
 

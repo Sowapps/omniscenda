@@ -105,12 +105,16 @@ final class PageHttp
                 400 => ['fr'=>'Paramètres incorrects.', 'en'=>'Invalid parameters.'],
                 404 => self::UNAVAILABLE,
                 406 => ['fr'=>'Version indisponible.', 'en'=>'Version unavailable.'],
-                409 => ['fr'=>'La version a changé. Relancez la recherche.', 'en'=>'Edition changed. Restart your search.'],
-                default => ['fr'=>'Service indisponible. Réessayez dans un instant.',
-                    'en'=>'Service unavailable. Try again shortly.'],
+                409 => ['fr'=>'La version a changé.', 'en'=>'Edition changed.'],
+                default => ['fr'=>'Service indisponible.', 'en'=>'Service unavailable.'],
             })[$lang];
-            return $web ? new Response(WikiHtml::render(null, [], $lang, '', [], ['error'=>$error]), $status)
-                : new JsonResponse(['error'=>$error], $status);
+            $hint = match ($status) {
+                409 => $lang === 'fr' ? 'Relancez la recherche.' : 'Restart your search.',
+                503 => $lang === 'fr' ? 'Réessayez dans un instant.' : 'Try again shortly.',
+                default => '',
+            };
+            return $web ? new Response(WikiHtml::render(null, [], $lang, '', [], compact('error', 'hint')), $status)
+                : new JsonResponse(['error'=>trim("$error $hint")], $status);
         }
     }
 

@@ -429,6 +429,9 @@ async function main() {
                 ? 'La contrainte de hauteur est invalide. Essayez « monument > 300 m ».'
                 : 'Invalid height constraint. Try “monument > 300 m”.');
             assert.ok(await help.evaluate(node => getComputedStyle(node).fontSize === getComputedStyle(document.body).fontSize));
+            const validExample = page.locator('.query-guide[open] a').first();
+            assert.ok(await validExample.isVisible());
+            assert.ok(new URL(await validExample.getAttribute('href'), origin).searchParams.has('q'));
             await checkWidth();
             await input.fill('Omniscenda');
             await input.press('Enter');

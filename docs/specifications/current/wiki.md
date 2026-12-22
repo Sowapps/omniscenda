@@ -2,7 +2,7 @@
 
 ## Invalid search
 
-An invalid comparison returns HTML 400 with a short localized heading and the explanation in a paragraph at normal text size. The search field retains the expression, marks it invalid and references that paragraph. The user can correct and resubmit in the requested language. JSON search keeps the original 400 error object. Other reader errors do not mark the query field invalid.
+An invalid comparison returns HTML 400 with a short localized heading and the explanation in a paragraph at normal text size. The search field retains the expression, marks it invalid and references that paragraph. The user can correct and resubmit in the requested language. JSON search keeps the original 400 error object. Syntax hints describe valid input, even when the comparison has no matches. When the edition supplies matching examples, the list opens on a failed comparison. Other reader errors do not mark the query field invalid. Edition conflicts and unavailable services render their next action in a separate paragraph while retaining the complete JSON message.
 
 ## Language entry and missing pages
 

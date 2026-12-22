@@ -145,7 +145,9 @@ final class WikiHtml
             $html .= '<h1>' . self::escape($errorTitle) . '</h1>';
             if ($queryError) {
                 $html .= '<p id="query-error">' . self::escape($error) . '</p>';
-                $html .= self::examples($examples, $wikiHome, $lang, $requested);
+                $html .= self::examples($examples, $wikiHome, $lang, $requested, true);
+            } elseif (($options['hint'] ?? '') !== '') {
+                $html .= '<p>' . self::escape($options['hint']) . '</p>';
             }
         } elseif (isset($options['detail'])) {
             $html .= ReadingHtml::render($options['kind'], $options['detail'], $urls, $requested);
@@ -191,13 +193,15 @@ final class WikiHtml
         return $html . '</main></body></html>';
     }
 
-    private static function examples(array $groups, string $home, string $lang, string $requested): string
+    private static function examples(array $groups, string $home, string $lang, string $requested, bool $retry = false): string
     {
         if ($groups === []) {
             return '';
         }
         $fr = $lang === 'fr';
-        $html = '<details class="query-guide"><summary>' . ($fr ? 'Exemples de recherche' : 'Search examples')
+        $label = $retry ? ($fr ? 'Exemples avec résultats' : 'Examples with results')
+            : ($fr ? 'Exemples de recherche' : 'Search examples');
+        $html = '<details class="query-guide"' . ($retry ? ' open' : '') . '><summary>' . $label
             . '</summary><div class="query-list"><p>' . ($fr
                 ? 'Essayez un exemple, puis ajustez la valeur dans la barre de recherche.'
                 : 'Try an example, then edit the value in the search bar.')
