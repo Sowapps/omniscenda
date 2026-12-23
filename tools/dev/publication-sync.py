@@ -21,6 +21,7 @@ require, encode, decode, sha = (D[k] for k in ("require", "encode", "decode", "s
 SIGNALS = runpy.run_path(str(ROOT / "app/bin/publication-signals.py"))
 from v1_decisions import decision_show
 from v1_public import snapshot
+HANDOFF = runpy.run_path(str(ROOT / 'app/bin/publication-handoff.py'))
 
 
 class Instance:
@@ -56,6 +57,9 @@ class Instance:
 
     def decision(self, key):
         return decision_show(self.context(), {"id": key})
+
+    def predecessor(self, article):
+        return HANDOFF['predecessor'](self.context(), article)
 
     def projection(self):
         return snapshot(self.home)
@@ -197,6 +201,13 @@ def prepare(root, parent, instance, files, entries, snapshot_, history, events, 
     return dict(permits=permits, restores=restores, totals=list(map(sum, zip(*rows))))
 
 
+def validate_links(data, key, available, conflicts):
+    links = HANDOFF["targets"](data, key)
+    hidden = set(data["localArticleIds"]) - data["catalog"].keys()
+    require(links <= available and links.isdisjoint(hidden) and links.isdisjoint(conflicts),
+            "Hidden or conflicting dependency in current or historical relations")
+
+
 def select(root, instance, state, conflicts=None):
     _, files, entries = D["load_inventory"](root / "app/catalogue")
     scope = state["scope"]["subjects"]
@@ -222,6 +233,9 @@ def select(root, instance, state, conflicts=None):
             elif key in entries:
                 try:
                     check_entry(key, entries[key][1], snapshot_, history, events.get(key))
+                    if events[key]["withdrawn"]:
+                        require(instance.predecessor(events[key]["article"]) == HANDOFF["digest"](entries[key][1]),
+                                "Withdrawal belongs to another edition")
                 except ValueError:
                     conflicts[key] = "Incompatible history, visibility or authority"
     ready = {}
@@ -242,9 +256,9 @@ def select(root, instance, state, conflicts=None):
             keys = dependencies(key, ready, entries, snapshot_)
             if conflicts is not None:
                 for identity in keys:
-                    row = snapshot_["catalog"].get(identity, {})
-                    require(not any(edge["target"] in conflicts for edge in row.get("relations", [])),
-                            "Dependent article in conflict")
+                    if not ready[identity]["withdrawn"]:
+                        available = entries.keys() | set(keys)
+                        validate_links(snapshot_, identity, available, conflicts)
             proposal = prepare(root, state["head"], instance, files, entries, snapshot_, history,
                                ready, keys, state["scope"]["group"])
             if conflicts is not None:

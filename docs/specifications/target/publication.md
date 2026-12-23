@@ -26,6 +26,8 @@ Maintain [targeted generation](../current/publication.md#targeted-generation) an
 
 ## Supervised batch publication
 
+Keep the [verified retry and withdrawal cases](../../../tools/dev/tests/publication-batch.py) in release checks. Qualify equivalent behavior on the hosting team's actual transfer channel before enabling unattended exchanges.
+
 [Bounded batch delivery](../current/publication.md#remote-publication-batches) now covers local and second-instance inputs. Qualify an actual trusted transfer route with the hosting team separately. Test revocations between export, import, remote acceptance and reader activation. Preserve the independent custody boundary. Do not treat a short-lived file as an online authority check. Resolve reserved routes and composed revisions before broadening that format.
 
 ## Storage scale and repository publication

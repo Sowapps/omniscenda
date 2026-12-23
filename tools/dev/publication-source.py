@@ -45,6 +45,9 @@ def validate_scope(packet):
             and isinstance(events, list) and isinstance(decisions, dict),
             "Invalid handoff scope.")
     seen, keys = set(), set()
+    withdrawals = packet["withdrawals"]
+    require(isinstance(withdrawals, dict) and withdrawals.keys() == set(subjects) - projection["catalog"].keys()
+            and all(D["matches"](D["HASH"], v) for v in withdrawals.values()), "Invalid withdrawal scope or binding.")
     for event in events:
         require(event.keys() == {"decisionId", "article", "withdrawn"}
                 and event["article"].keys() == {"id", "revision"}
@@ -80,7 +83,7 @@ class Handoff:
         self._digest = digest
         packet = D["decode"](self._read())
         require(isinstance(packet, dict) and packet.keys() == {
-            "version", "source", "issuedAt", "expiresAt", "projection", "events", "decisions"
+            "version", "source", "issuedAt", "expiresAt", "projection", "events", "decisions", "withdrawals"
         } and type(packet["version"]) is int and packet["version"] == H["VERSION"]
             and packet["source"] == source, "Unexpected handoff format or source.")
         self._issued, self._expires = packet["issuedAt"], packet["expiresAt"]
@@ -131,6 +134,10 @@ class Handoff:
     def projection(self):
         self._verify()
         return deepcopy(self._packet["projection"])
+
+    def predecessor(self, article):
+        self._verify()
+        return self._packet["withdrawals"][article["id"]]
 
     def decision(self, key):
         self._verify()

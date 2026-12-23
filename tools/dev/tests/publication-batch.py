@@ -51,8 +51,8 @@ class Delivery(unittest.TestCase):
         batch = self.batch(key)
         network = B["network"]
 
-        def interrupted(*args):
-            result = network(*args)
+        def interrupted(*args, **kwargs):
+            result = network(*args, **kwargs)
             if args[1] == "push":
                 raise InterruptedError
             return result
@@ -131,10 +131,10 @@ class Delivery(unittest.TestCase):
         batch = self.batch(key)
         network = B["network"]
 
-        def reject(*args):
+        def reject(*args, **kwargs):
             if args[1] == "push":
                 raise TimeoutError
-            return network(*args)
+            return network(*args, **kwargs)
 
         with patch.dict(Batch.flush.__globals__, network=reject), self.assertRaises(TimeoutError):
             batch.run()
@@ -284,6 +284,134 @@ class Delivery(unittest.TestCase):
         self.assertEqual([(why, n) for why, n, _ in deliveries], [("limit", 10), ("flush", 1)])
         self.assertEqual(result["confirmed"], deliveries[-1][-1])
         self.assertEqual(self.git("rev-parse", result["confirmed"] + "^"), deliveries[0][-1])
+
+    def test_remote_deleted_during_push(self):
+        article = self.article()
+        batch = self.batch(article["id"])
+        before = batch.run()["confirmed"]
+        self.article(type="correction", base=article)
+        send = B["send"]
+
+        def deleted(root, target, ref, expected):
+            self.assertEqual(root, self.root)
+            self.assertEqual(before, expected)
+            self.git("--git-dir=" + str(self.origin), "update-ref", "-d", ref, expected)
+            send(root, target, ref, expected)
+
+        with patch.dict(Batch.flush.__globals__, send=deleted), self.assertRaisesRegex(ValueError, "push failed"):
+            batch.run()
+        self.assertFalse(self.remote())
+
+    def test_existing_pre_push_veto_is_preserved(self):
+        hooks = self.root / "local/test-hooks"
+        hooks.mkdir()
+        original = hooks / "pre-push"
+        original.write_text("#!/bin/sh\ncat > local/ref-check\nexit 1\n")
+        original.chmod(0o700)
+        self.git("config", "core.hooksPath", str(hooks))
+        batch = self.batch(self.article()["id"])
+        with self.assertRaisesRegex(ValueError, "push failed"):
+            batch.run()
+        self.assertFalse(self.remote())
+        self.assertIn("refs/heads/feat/first", (self.root / "local/ref-check").read_text())
+        self.assertEqual(self.git("config", "--get", "core.hooksPath"), str(hooks))
+
+    def test_prior_publication_no_longer_visible(self):
+        a, b = self.article()["id"], self.article("Fog bow")["id"]
+        batch = self.batch(a, b)
+        source = self.fixture.instance
+        events = source.events
+        projection = source.projection
+        def omit(key):
+            return [e for e in events() if e["article"]["id"] != key]
+        def restrict():
+            data = projection()
+            del data["catalog"][a], data["catalogVersions"][a]
+            data["history"] = [event for event in data["history"] if event["id"] != a]
+            return data
+        with patch.object(source, "events", lambda: omit(b)):
+            first = batch.run()["confirmed"]
+        with patch.object(source, "projection", restrict), patch.object(source, "events", lambda: omit(a)):
+            result = batch.run()
+        self.assertEqual(result["previous"][0]["confirmed"], first)
+        self.assertIn(a, result["conflicts"])
+        _, _, entries = S["D"]["load_inventory"](batch.work / "app/catalogue")
+        self.assertNotIn(a, entries)
+        self.assertIn(b, entries)
+        self.assertEqual(self.remote(), first)
+        self.assertEqual(self.remote(result["branch"]), result["confirmed"])
+
+    def test_withdrawal_from_different_lineage(self):
+        article = self.article()
+        key = article["id"]
+        other = self.fork_instance()
+        with patch.object(self.fixture.os, "home", other):
+            fork = self.article("Other edition", type="correction", base=article)
+            self.article(type="withdrawal", target=fork)
+        self.article("Delivered edition", type="correction", base=article)
+        self.batch(key).run()
+        self.promote("feat/first")
+        self.base = self.remote("develop")
+        packet = other.parent / "withdrawal"
+        source = runpy.run_path(str(HERE.parent / "publication-source.py"))
+        digest = source["H"]["export"](other, [key], "peer", packet)
+        for label, instance in (("transfer", source["Handoff"](packet, digest, "peer")),
+                                ("local", S["Instance"](other))):
+            batch = self.batch(key, name="feat/" + label, instance=instance)
+            result = batch.run()
+            self.assertIn(key, result["conflicts"])
+            self.assertFalse(self.remote(result["branch"]))
+
+    def test_stale_links_in_current_or_previous_edition(self):
+        f = P["G"]["F"]
+        a, b = f["FIRST"], f["SECOND"]
+        first = f["entry"](a)
+        first["article"]["relations"] = [f["relation"](b)]
+        for row in (first, f["advance"](first, relations=[])):
+            data = f["snapshot"](row, hidden=[b])
+            with self.assertRaisesRegex(ValueError, "relation target"):
+                S["HANDOFF"]["public_scope"](data, {a})
+            with self.assertRaisesRegex(ValueError, "dependency"):
+                S["validate_links"](data, a, {a, b}, {})
+
+    def test_expired_handoff_can_reconcile_a_lost_ack(self):
+        key = self.article()["id"]
+        source = runpy.run_path(str(HERE.parent / "publication-source.py"))
+        path = self.fixture.os.root / "handoff"
+        digest = source["H"]["export"](self.fixture.os.home, [key], "peer", path)
+        instance = source["Handoff"](path, digest, "peer")
+        batch = self.batch(key, instance=instance, binding={"sha256": digest, "source": "peer"})
+        original = B["send"]
+        def interrupt(*args):
+            original(*args)
+            raise InterruptedError
+        with patch.dict(Batch.flush.__globals__, send=interrupt), self.assertRaises(InterruptedError):
+            batch.run()
+        with patch.object(source["time"], "time", return_value=instance._expires):
+            with self.assertRaisesRegex(ValueError, "expired"):
+                instance.projection()
+            status = B["receipt"](self.root, "feat/first")
+            self.assertIsNone(status["sending"])
+            self.assertEqual(status["confirmed"], self.remote())
+
+    def test_local_ref_updated_before_cursor_and_develop_advanced(self):
+        a, b = self.article()["id"], self.article("Fog bow")["id"]
+        self.batch(a).run()
+        batch = self.batch(b, name="feat/second")
+        write = S["write_state"]
+        def interrupt(path, state):
+            if not state["pending"]:
+                raise InterruptedError
+            write(path, state)
+        with patch.dict(S["step"].__globals__, write_state=interrupt), self.assertRaises(InterruptedError):
+            batch.run()
+        original = batch.work
+        self.promote("feat/first")
+        result = batch.run()
+        previous = B["read"](S["journal_path"](original, "feat/second") / "cursor.json")
+        self.assertIsNone(previous["pending"])
+        self.assertEqual(previous["head"], B["head"](original))
+        self.assertEqual(self.git("rev-parse", result["confirmed"] + "^"), self.remote())
 
     def test_supervisor_thresholds(self):
         due = B["due"]

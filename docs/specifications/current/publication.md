@@ -42,6 +42,10 @@ Before work, before sending and every 30 minutes during supervision, fetch the u
 
 Send only generated commits on the dedicated feature branch on action, completion, ten subject changes or 30 minutes during supervision. Linked groups stay atomic. Recheck source decisions and projection bytes before pushing. The source and Git do not share a transaction. Record an uncertain send before the network operation and compare the remote commit on recovery. A confirmed branch is distinct from integration and a versioned deployment. Recheck withdrawals and current visibility before either. Never force-push.
 
+Before each push, revalidate the candidate including earlier commits still outside develop. Check references from historical as well as current editions. Compare the source's exact preceding public edition chain, including events, with the installed entry before accepting a batch withdrawal. Refuse an unverifiable predecessor. Rebuild independent work on a new branch if a previously sent subject disappears from the current public projection. Preserve earlier branch receipts for reconciliation.
+
+The writer checks the advertised destination in the Git pre-push transaction and preserves an existing hook's veto. A deleted or unexpectedly moved destination cannot be silently recreated. A receipt-only action reconciles an already accepted update without reopening a source package. On recovery, finish an existing local commit receipt before regenerating against an updated upstream.
+
 A producer with private instance access may export a bounded file for independently approved transfer. It carries public articles and histories, withdrawal signals and minimal decision receipts. The [receiver](../../../tools/dev/publication-source.py) checks the source, explicit scope, owner-only file, independent SHA-256, five-minute validity, receipt and data consistency. Identity and digest must come from a trusted source independently of the payload. This cannot detect a subsequent source revocation. No account data, private evidence, store copy or live credentials are required by the receiver. Keep this transfer outside Git.
 
 ## Campaign commits

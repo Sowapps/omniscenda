@@ -12,9 +12,9 @@ import time
 BIN = Path(__file__).resolve().parent
 sys.path.insert(0, str(BIN))
 from repository import atomic_write, encode, require, sha256
-from v1_core import Context, Problem, connect, identifier
+from v1_core import Context, Problem, connect, digest, identifier
 from v1_decisions import decision_show
-from v1_public import snapshot
+from v1_public import project, public_editions, snapshot
 
 current_signals = runpy.run_path(str(BIN / "publication-signals.py"))["current_signals"]
 ARTICLE_ID = re.compile(r"article-[0-9a-f]{24}")
@@ -37,12 +37,28 @@ def minimal_decision(detail):
     return result
 
 
+def predecessor(ctx, article):
+    """Bind the immediately preceding public edition without exporting withdrawn text."""
+    number = article["revision"] - 1
+    require(number > 0, "Missing withdrawal predecessor.")
+    previous = ctx.get("article", article["id"], number)
+    projected = project(ctx, previous)
+    require(projected is not None, "Withdrawal needs an independently verifiable predecessor.")
+    return digest(public_editions(ctx, previous, projected))
+
+
+def targets(data, key):
+    rows = [data["catalog"][key], *data["catalogVersions"][key]]
+    return {link["target"] for row in rows for link in row["relations"]} - {"omniscenda"}
+
+
 def public_scope(data, subjects):
     require(subjects <= set(data["localArticleIds"]), "A scoped article is missing from the projection.")
     require(subjects.isdisjoint(data["legacyOverlays"]), "A scoped legacy overlay needs reconciliation.")
     catalog = {key: data["catalog"][key] for key in sorted(subjects & data["catalog"].keys())}
     versions = {key: data["catalogVersions"][key] for key in catalog}
     for key, row in catalog.items():
+        require(targets(data, key) <= data["catalog"].keys(), "A relation target is not visible.")
         revisions = [row, *versions[key]]
         require(all("_composition" not in revision for revision in revisions),
                 "Composed revisions need a separate delivery contract.")
@@ -80,18 +96,20 @@ def export(home, subjects, source, destination):
         require({event["article"]["id"] for event in events} == scope,
                 "Every requested subject needs a current publication signal.")
         projection = public_scope(snapshot(home), scope)
-        decisions = {}
+        decisions, withdrawals = {}, {}
         for event in events:
             article = event["article"]
             visible = projection["catalog"].get(article["id"])
             require((visible is None and event["withdrawn"]) or
                     (visible is not None and not event["withdrawn"] and visible["revision"] == article["revision"]),
                     "Publication changed between approval and projection.")
+            if event["withdrawn"]:
+                withdrawals[article["id"]] = predecessor(ctx, article)
             key = event["decisionId"]
             decisions[key] = minimal_decision(decision_show(ctx, {"id": key}))
         expires = issued + VALID_SECONDS
         data = encode(dict(version=VERSION, source=source, issuedAt=issued, expiresAt=expires,
-                           projection=projection, events=events, decisions=decisions))
+                           projection=projection, events=events, decisions=decisions, withdrawals=withdrawals))
         db.execute("ROLLBACK")
         # The public snapshot opens its own read connection. Refuse an export
         # assembled across any intervening commit or store replacement.

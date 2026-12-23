@@ -9,6 +9,7 @@ import re
 import runpy
 import subprocess
 import sys
+import tempfile
 import time
 
 HERE = Path(__file__).resolve().parent
@@ -37,12 +38,43 @@ def remote_id(root):
     return sha(urls[0])
 
 
-def network(root, *args):
+def network(root, *args, hooks=None):
     env = dict(os.environ, GIT_TERMINAL_PROMPT="0")
-    result = subprocess.run(["git", "--no-replace-objects", *args], cwd=root, env=env,
+    options = ["-c", "core.hooksPath=" + hooks] if hooks else []
+    result = subprocess.run(["git", "--no-replace-objects", *options, *args], cwd=root, env=env,
                             stdin=subprocess.DEVNULL, capture_output=True, timeout=120)
     require(result.returncode == 0, f"Git {args[0]} failed. Reconcile remote refs before retrying.")
     return result.stdout
+
+
+def guard_ref(expected, original, arguments):
+    """Check Git's actual advertisement and preserve any existing repository hook."""
+    lines = sys.stdin.buffer.read()
+    fields = lines.splitlines()
+    if fields:
+        if len(fields) != 1 or fields[0].split()[1:] != [item.encode() for item in expected]:
+            sys.exit("Publication branch changed before push")
+    # Keep the caller's original hook environment for nested Git operations.
+    if original:
+        env = os.environ.copy()
+        env.pop("GIT_CONFIG_PARAMETERS", None)
+        sys.exit(subprocess.run([original, *arguments], input=lines, env=env).returncode)
+
+
+def send(root, target, ref, expected):
+    """Use a normal fast-forward push, checking the old object on Git's own connection."""
+    original = git(root, "rev-parse", "--path-format=absolute", "--git-path", "hooks/pre-push")
+    path = Path(os.fsdecode(original).rstrip("\n"))
+    hook = str(path) if path.is_file() and os.access(path, os.X_OK) else None
+    with tempfile.TemporaryDirectory(prefix="publication-") as directory:
+        guard = Path(directory) / "pre-push"
+        fields = [target, ref, expected or "0" * len(target)]
+        with os.fdopen(os.open(guard, os.O_CREAT | os.O_EXCL | os.O_WRONLY, 0o700), "w") as out:
+            out.write(f"#!{sys.executable} -IB\nimport runpy, sys\n"
+                      f"runpy.run_path({__file__!r})['guard_ref']({fields!r}, {hook!r}, sys.argv[1:])\n")
+        require(os.access(guard, os.X_OK), "Unavailable push guard")
+        network(root, "push", "--porcelain", "--no-follow-tags", "--recurse-submodules=no",
+                "origin", target + ":" + ref, hooks=directory)
 
 
 def tips(root, branch):
@@ -126,7 +158,7 @@ def outgoing(work, rows, parent, target):
     require(parent == target, "Unreviewed branch change")
 
 
-def current(instance, rows):
+def current(instance, rows, available, conflicts):
     """Recheck the public bytes and effective decisions including all linked changes."""
     with instance.reserve():
         instance.guard_promotion()
@@ -140,16 +172,49 @@ def current(instance, rows):
                         or signal["withdrawn"] != (permit["action"] == "withdraw")
                         or C["revision_digest"](projection, key) != permit["digest"]):
                     return False
+                if not signal["withdrawn"]:
+                    try:
+                        S["validate_links"](projection, key, available, conflicts)
+                    except ValueError:
+                        return False
                 C["confirm"](key, permit, instance.decision(permit["decision"]), projection)
     return True
+
+def delivery_folder(root, branch):
+    require(re.fullmatch(r"feat/[a-z0-9][a-z0-9-]{0,62}", branch), "Use a dedicated feat/ branch")
+    folder = root / "local" / ("batch-" + sha(encode(branch)))
+    require(folder.resolve() == folder, "Unsafe batch directory")
+    return folder
+
+
+def confirm(path, state, remote):
+    if state["sending"] and remote == state["sending"]:
+        state.update(confirmed=remote, sending=None)
+        S["write_state"](path, state)
+    require(remote == state["confirmed"], "Unexpected remote publication branch. Reconcile without force.")
+
+
+def receipt(root, branch, *, pending_only=False):
+    """Observe an existing transaction without granting another send."""
+    with writer(root):
+        path = delivery_folder(root, branch) / "delivery.json"
+        if pending_only and not path.exists():
+            return None
+        state = read(path)
+        require(state["scope"]["branch"] == branch and state["scope"]["origin"] == remote_id(root),
+                "Unknown batch or origin")
+        if pending_only and not state["sending"]:
+            return None
+        confirm(path, state, tips(root, state["branch"])[1])
+        return {key: state[key] for key in ("branch", "confirmed", "sending", "previous")}
+
 
 class Batch:
     """Own only generated feature worktrees. Never switch the caller's checkout."""
 
     def __init__(self, root, instance, branch, base, subjects, group, *, binding=None, restore=()):
         self.root, self.instance = root, instance
-        require(re.fullmatch(r"feat/[a-z0-9][a-z0-9-]{0,62}", branch) and COMMIT.fullmatch(base),
-                "Specify a dedicated feat/ branch and full base")
+        require(COMMIT.fullmatch(base), "Specify a full base")
         require(subjects and all(D["matches"](D["ARTICLE_ID"], key) for key in subjects),
                 "Supply an explicit publication scope")
         S["K"]["check_groups"]({"new": group}, {"new"})
@@ -157,14 +222,13 @@ class Batch:
         self.scope = dict(branch=branch, base=base, home=str(instance.home), subjects=sorted(set(subjects)),
                           restore=sorted(set(restore)),
                           group=group, origin=remote_id(root), binding=binding)
-        self.folder = root / "local" / ("batch-" + sha(encode(branch)))
+        self.folder = delivery_folder(root, branch)
         self.path = self.folder / "delivery.json"
 
     def save(self):
         S["write_state"](self.path, self.state)
 
     def start(self):
-        require(self.folder.resolve() == self.folder, "Unsafe batch directory")
         self.folder.mkdir(mode=0o700, parents=True, exist_ok=True)
         info = self.folder.stat()
         require(info.st_uid == os.getuid() and not info.st_mode & 0o077, "Private journal required")
@@ -205,19 +269,22 @@ class Batch:
             self.save()
         require(git(self.work, "branch", "--show-current").decode().strip() == branch, "Branch changed")
 
-    def confirm(self, remote):
-        state = self.state
-        if state["sending"] and remote == state["sending"]:
-            state.update(confirmed=remote, sending=None)
-            self.save()
-        require(remote == state["confirmed"], "Unexpected remote publication branch. Reconcile without force.")
+    def step(self, conflicts):
+        return S["step"](self.work, self.instance, self.state["branch"], self.state["base"],
+                         self.scope["subjects"], self.scope["group"], conflicts=conflicts,
+                         restore=self.scope["restore"], reviewed=self.scope["base"])
 
     def update(self):
         """Reconcile a lost acknowledgement first. Regenerate on a new base, retaining old work."""
         state = self.state
         require(remote_id(self.root) == self.scope["origin"], "Origin changed")
         develop, remote = refresh(self.root, state["base"], state["branch"])
-        self.confirm(remote)
+        confirm(self.path, state, remote)
+        if state["initialized"]:
+            cursor = self.cursor()
+            if cursor.get("pending") and head(self.work) != cursor["head"]:
+                # Finish the sealed local commit before deciding whether to replay on a newer base.
+                self.step({})
         if develop != state["base"]:
             if not state["initialized"]:
                 state["base"] = develop
@@ -232,7 +299,7 @@ class Batch:
                 and not git(self.work, "status", "--porcelain"),
                 "Reconcile interrupted or foreign local changes before updating the base")
         self.generation(base)
-        self.confirm(tips(self.root, self.state["branch"])[1])
+        confirm(self.path, self.state, tips(self.root, self.state["branch"])[1])
         self.open_work()
 
     def flush(self, rows, reason):
@@ -242,16 +309,20 @@ class Batch:
         require(head(self.work) == target and not git(self.work, "status", "--porcelain"),
                 "Foreign work in the publication checkout")
         outgoing(self.work, rows, parent, target)
-        if not current(self.instance, rows):
+        cursor = self.cursor()
+        # A previous send of this branch may still be outside develop. Check the
+        # whole candidate, including prior additions whose visibility has changed.
+        latest = {k: v for row in cursor["transactions"] for k, v in row["permits"].items()}
+        _, _, available = D["load_inventory"](self.work / "app/catalogue")
+        if not current(self.instance, [*rows, {"permits": latest}], available.keys(), self.conflicts):
             self.regenerate(state["base"])
             return False
         state["sending"] = target
         self.save()
         ref = "refs/heads/" + state["branch"]
-        network(self.root, "push", "--porcelain", "--no-follow-tags", "--recurse-submodules=no",
-                "origin", target + ":" + ref)
+        send(self.root, target, ref, state["confirmed"])
         remote = tips(self.root, state["branch"])[1]
-        self.confirm(remote)
+        confirm(self.path, state, remote)
         require(state["confirmed"] == target, "Remote publication is unconfirmed")
         print(json.dumps(dict(branch=state["branch"], confirmed=target, reason=reason)), flush=True)
         return True
@@ -267,13 +338,11 @@ class Batch:
         end = started + watch
         self.update()
         state = self.state
-        conflicts = {}
+        self.conflicts = {}
         rebuilds = 0
         while True:
-            conflicts.clear()
-            result = S["step"](self.work, self.instance, state["branch"], state["base"],
-                               self.scope["subjects"], self.scope["group"], conflicts=conflicts,
-                               restore=self.scope["restore"], reviewed=self.scope["base"])
+            self.conflicts.clear()
+            result = self.step(self.conflicts)
             cursor = self.cursor()
             rows = transactions(cursor, state["confirmed"] or state["base"])
             count = sum(len(row["permits"]) for row in rows)
@@ -290,7 +359,7 @@ class Batch:
                 started = time.monotonic()
             if finish:
                 return dict(branch=state["branch"], confirmed=state["confirmed"],
-                            conflicts=conflicts, previous=state["previous"])
+                            conflicts=self.conflicts, previous=state["previous"])
             if not result:
                 time.sleep(min(2, max(0, end - time.monotonic())))
 
@@ -298,19 +367,29 @@ class Batch:
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     source = parser.add_mutually_exclusive_group(required=True)
+    source.add_argument("--receipt", action="store_true", help="Only reconcile the pending remote commit")
     source.add_argument("--home", type=Path)
     source.add_argument("--handoff", type=Path)
     parser.add_argument("--sha256")
     parser.add_argument("--source")
     parser.add_argument("--branch", required=True)
-    parser.add_argument("--base", required=True)
-    parser.add_argument("--subject", action="append", required=True)
+    parser.add_argument("--base")
+    parser.add_argument("--subject", action="append")
     parser.add_argument("--restore", action="append", default=[], help="Reviewed restoration subject")
     parser.add_argument("--group", default="catalogue/non-classe")
     parser.add_argument("--watch", type=int, default=0)
     args = parser.parse_args()
+    if args.receipt:
+        result = receipt(S["ROOT"], args.branch)
+        print(json.dumps(result, sort_keys=True))
+        return 2 if result["sending"] else 0
+    require(args.base and args.subject, "A reviewed base and explicit subjects are required")
     binding = None
     if args.handoff:
+        recovered = receipt(S["ROOT"], args.branch, pending_only=True)
+        if recovered:
+            print(json.dumps(recovered, sort_keys=True), flush=True)
+        require(not args.watch, "Use immediate delivery for a short-lived source packet")
         require(args.sha256 and args.source, "Specify the independent digest and source")
         adapter = runpy.run_path(str(HERE / "publication-source.py"))["Handoff"]
         instance = adapter(args.handoff, args.sha256, args.source)
