@@ -147,7 +147,7 @@ def check(folder, run):
         failures = []
         try:
             stack("exec", "-T", "-w", "/srv/omniscenda/app/tests", "wiki", "python3", "-IB",
-                  "-", "-v", "--work-dir", "/tmp", "CustodyTests.test_region_pixel_selection",
+                  "-", "-v", "--require-all", "--work-dir", "/tmp", "CustodyTests.test_region_pixel_selection",
                   "CustodyTests.test_time_fragment_contains_only_selected_wav_samples",
                   "CustodyTests.test_pdf_page_and_passive_whole",
                   "CustodyTests.test_no_fallback_when_tool_missing",

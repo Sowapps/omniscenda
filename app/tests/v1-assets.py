@@ -388,6 +388,10 @@ class CustodyTests(unittest.TestCase):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--work-dir", required=True, type=Path)
+    parser.add_argument("--require-all", action="store_true", help="Reject skipped qualification cases")
     options, arguments = parser.parse_known_args()
     CustodyTests.work_dir = options.work_dir.resolve()
-    unittest.main(argv=[sys.argv[0], *arguments])
+    result = unittest.main(argv=[sys.argv[0], *arguments], exit=False).result
+    if options.require_all and (result.skipped or not result.testsRun):
+        sys.exit("Required media cases were skipped or missing.")
+    sys.exit(0 if result.wasSuccessful() else 1)
