@@ -1313,6 +1313,16 @@
       ]
     ],
     [
+      "valeur-absolue",
+      "article-0156c463f7baf9ed5fbc9928",
+      "article-0156c463f7baf9ed5fbc9928.json",
+      [
+        "article",
+        "history",
+        "versions"
+      ]
+    ],
+    [
       "variance",
       "article-0cf85dffe244a90a5fd609c5",
       "article-0cf85dffe244a90a5fd609c5.json",
@@ -1427,6 +1437,7 @@
     "article-008e14c12ede9d6b3e7a35fb": "philosophie/epistemologie",
     "article-00e8452b19f42e4a210ca7cb": "geographie/lacs",
     "article-010a100c0c8c9272d1e8419b": "mathematiques/geometrie",
+    "article-0156c463f7baf9ed5fbc9928": "mathematiques/nombres",
     "article-022c2cbd4d9b4db568199cad": "astronomie/telescopes",
     "article-023c9b697325d866caa11c7e": "astronomie/systeme-solaire",
     "article-03c60666cae628eef97dee01": "physique/optique",

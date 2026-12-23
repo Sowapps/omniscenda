@@ -1,0 +1,91 @@
+{
+  "article": {
+    "allowed": true,
+    "facts": [
+      {
+        "id": "measure",
+        "label": "Distance de x à zéro sur la droite réelle",
+        "reason": "",
+        "refs": [
+          "source-e0df83dd4375b9ffdd27d4af"
+        ],
+        "status": "documented",
+        "value": "|x| = x si x ≥ 0 et |x| = −x si x < 0"
+      }
+    ],
+    "id": "article-0156c463f7baf9ed5fbc9928",
+    "kind": "subject",
+    "lang": "fr",
+    "lead": "La valeur absolue d’un réel x mesure la distance de x à zéro sur la droite réelle : |x| = x si x ≥ 0 et |x| = −x si x < 0.",
+    "leadRefs": [
+      "source-e0df83dd4375b9ffdd27d4af"
+    ],
+    "policy": {
+      "attribution": "Valeur absolue",
+      "export": false,
+      "quote": false,
+      "read": true,
+      "reference": true,
+      "revoked": false
+    },
+    "published": true,
+    "relations": [],
+    "revision": 1,
+    "sections": [
+      {
+        "heading": "Le signe détermine le calcul",
+        "id": "sec-1",
+        "refs": [
+          "source-e0df83dd4375b9ffdd27d4af"
+        ],
+        "text": "Pour un nombre négatif, on prend son opposé. Pour un nombre positif ou nul, on garde sa valeur. En particulier, |0| = 0."
+      },
+      {
+        "heading": "Six unités entre −4 et 2",
+        "id": "sec-2",
+        "refs": [
+          "source-e0df83dd4375b9ffdd27d4af"
+        ],
+        "text": "On soustrait les coordonnées, puis on prend la valeur absolue : |−4 − 2| = |−6| = 6. Dans l’autre sens, |2 − (−4)| = |6| = 6."
+      },
+      {
+        "heading": "Les limites d’une distance",
+        "id": "sec-3",
+        "refs": [
+          "source-e0df83dd4375b9ffdd27d4af"
+        ],
+        "text": "La valeur absolue efface le signe : |x| = 4 admet les deux solutions −4 et 4. Comme une distance est toujours positive ou nulle, |x| = −4 n’a aucune solution."
+      }
+    ],
+    "slug": "article-0156c463f7baf9ed5fbc9928",
+    "sources": [
+      {
+        "edition": "Relevé documentaire du 23 décembre 2026",
+        "id": "source-e0df83dd4375b9ffdd27d4af",
+        "locator": "https://mathworld.wolfram.com/AbsoluteValue.html — Définition pour un nombre réel et expression en fonction du signe",
+        "policy": {
+          "attribution": "Wolfram MathWorld · Absolute Value · Relevé documentaire du 23 décembre 2026",
+          "export": false,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "Wolfram MathWorld · Absolute Value · Relevé documentaire du 23 décembre 2026",
+        "url": ""
+      }
+    ],
+    "title": "Valeur absolue",
+    "type": "Mathématiques",
+    "variants": {}
+  },
+  "history": [
+    {
+      "at": "2026-12-23T17:19:49+00:00",
+      "id": "article-0156c463f7baf9ed5fbc9928",
+      "op": "correct",
+      "revision": 1
+    }
+  ],
+  "versions": []
+}
