@@ -301,6 +301,22 @@ def project_content(ctx, article):
     return visible
 
 
+def public_editions(ctx, article, visible):
+    """Use one projection of the edition chain for reads and withdrawal checks."""
+    key = article["id"]
+    versions, events = [], []
+    for revision in range(1, article["revision"] + 1):
+        version = article if revision == article["revision"] else ctx.get("article", key, revision)
+        if version is not article:
+            previous = project(ctx, version)
+            if not previous:
+                continue
+            versions.append(previous)
+        events.append({"id": key, "revision": revision, "op": "correct",
+                       "at": datetime.fromtimestamp(version["updated"], timezone.utc).isoformat()})
+    return {"article": visible, "versions": versions, "history": events}
+
+
 def snapshot(home):
     path = home / "application.sqlite"
     require(path.is_file() and not path.is_symlink() and path.stat().st_nlink == 1, "Invalid instance.")
@@ -315,16 +331,9 @@ def snapshot(home):
             visible = project(ctx, article)
             if visible:
                 current[key] = visible
-                history[key] = []
-                for revision in range(1, article["revision"] + 1):
-                    version = article if revision == article["revision"] else ctx.get("article", key, revision)
-                    if version is not article:
-                        previous = project(ctx, version)
-                        if not previous:
-                            continue
-                        history[key].append(previous)
-                    events.append({"id": key, "revision": revision, "op": "correct",
-                                   "at": datetime.fromtimestamp(version["updated"], timezone.utc).isoformat()})
+                entry = public_editions(ctx, article, visible)
+                history[key] = entry["versions"]
+                events.extend(entry["history"])
         from v1_legacy import snapshot as overlays
         return {"localArticleIds": local_ids(ctx), "catalog": current, "catalogVersions": history, "history": events, "legacyOverlays": overlays(ctx),
                 "reservedPaths":(paths(ctx) or {}).get("paths",{})}
