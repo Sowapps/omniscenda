@@ -111,14 +111,27 @@ def check(folder, run):
             require(original == identity, "Database replaced during recreation")
             stack("exec", "-T", "wiki", "python3", "-IB", "tests/hosted.py", "--port", PORT)
             print("PASS hosted", mode, flush=True)
+        # Run the existing application fixtures under the service identity and isolation.
+        # The test suite resolves its imports relative to the tests directory.
+        failures = []
+        try:
+            stack("exec", "-T", "-w", "/srv/omniscenda/app/tests", "wiki", "python3", "-IB",
+                  "-", "--work-dir", "/tmp", "CustodyTests.test_region_pixel_selection",
+                  "CustodyTests.test_time_fragment_contains_only_selected_wav_samples",
+                  "CustodyTests.test_pdf_page_and_passive_whole",
+                  "CustodyTests.test_no_fallback_when_tool_missing",
+                  stdin=(folder / "app/tests/v1-assets.py").read_text())
+        except sp.CalledProcessError:
+            failures.append("media conversions")
+        try:
+            stack("exec", "-T", "wiki", "python3", "-IB", "tests/hosted.py", "--port", PORT, "--full")
+        except sp.CalledProcessError:
+            failures.append("full runtime probe")
         stack("stop", "wiki")
 
-        def offline(*args, stdin=None):
-            stack("run", "--rm", "--no-deps", "--pull", "never", "-T", "--entrypoint", "python3",
-                  "wiki", "-IB", *args, stdin=stdin)
-
-        offline("-", stdin=(folder / "tools/dev/tests/container-state.py").read_text())
-        offline("-c", 'import runpy; runpy.run_path("tests/hosted.py")["check_runtime"]()')
+        stack("run", "--rm", "--no-deps", "--pull", "never", "-T", "--entrypoint", "python3",
+              "wiki", "-IB", "-", stdin=(folder / "tools/dev/tests/container-state.py").read_text())
+        require(not failures, "Container qualification failed for " + ", ".join(failures))
     finally:
         try:
             stack("down", "--volumes", "--timeout", "15")

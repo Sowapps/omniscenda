@@ -2,7 +2,7 @@
 
 Use this definition for any environment that runs the project image. Promote a qualified image by digest. Give each instance its own Compose project, public origin, access mode, private storage and trusted gateway. Keep these settings outside the source tree. Follow the [hosting contract](../app/hosting.md) for preparation, access, recovery and release checks. The current hosting team builds a separate image from the source tag.
 
-From the repository root, `python3 -IB tools/dev/tests/container.py` validates the committed definitions without using a daemon. With a local rootless engine, the same command with `--run` creates a uniquely named Omniscenda project, tests the service and removes the rehearsal stack, volume and temporary image tag. Only use the project’s own resources. No browser port or live data is needed.
+From the repository root, `python3 -IB tools/dev/tests/container.py` validates the committed definitions without using a daemon. With a local rootless engine, the same command with `--run` creates a uniquely named Omniscenda project, tests the service and removes the rehearsal stack, volume and temporary image tag. The runner exercises image, audio and PDF conversion in the service, then stops the server before testing recovery. A conversion failure keeps the overall result negative even if recovery succeeds. Only use the project’s own resources. No browser port or live data is needed.
 
 ## Container build
 
