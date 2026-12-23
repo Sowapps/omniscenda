@@ -1,31 +1,20 @@
 # Hosting Omniscenda
 
-Build the same image for development and production. Keep origins, credentials and persistent data separate. The development gateway must protect every path before traffic reaches the application, including API, media and static assets.
+## Source delivery
 
-## Container build
+The hosting team builds the site from an approved Git tag and operates the live instance. Its inputs are the tagged source and this hosting contract. The isolated [development rehearsal](../tools/dev/containers/README.md) is separate from site delivery. Keep the two environments' origins, credentials, data and routing separate.
 
-Use a clean export of the reviewed revision. The application directory is the entire build context. The default base `sowapps/web5-php:8.5` is supplied by the hosting platform. It must be available to the builder. A compatible immutable reference can be supplied as `OS_BASE_IMAGE`. Record its digest and the resulting image ID. Never build from a live instance or pass secrets as build arguments.
+| Site setting | Required value |
+| --- | --- |
+| Source and document root | Repository at the release tag. Only `app/web/` is served, including its tracked `.htaccess`. |
+| Build | PHP 8.5 variant. The locked Composer install and platform check below run in `app/`. The repository root has no Composer manifest. Keep the local package and the tracked catalogue in the source. |
+| System packages | Python 3.12+ with SQLite, `python3-yaml` (PyYAML ≥ 6.0), `python3-pil` (Pillow ≥ 10.2), `bubblewrap`, `util-linux`, `ffmpeg` and `poppler-utils`. See [Python dependencies](requirements.txt) and the [PHP manifest](composer.json). |
+| Persistent parent | A dedicated local directory outside `app/`, such as `/srv/data`. Retain the entire parent between replacements. Set `OS_PRIVATE_HOME=/srv/data/instance` or the matching canonical child path. Prepare before routing traffic as described below. |
+| Gateway and health | Apache on the site's internal listener, normally port 80. GET `/readyz` with the canonical Host, kept internal. See [runtime](#runtime) for TLS, headers and request limits. |
+| Environment | `OS_PUBLIC_ORIGIN`, `OS_READER_MODE` and `OS_PRIVATE_HOME` as below. Keep `OS_PAGE_MODE` unset or set to `pages`. |
+| Host acceptance | Check package installation, Composer working directory, private volume, preparation, internal routes, real gateway, isolated media and [recovery](manual/maintenance.md) before going live. |
 
-Example for an isolated rehearsal, from the reviewed checkout in a fresh shell. The commands export only committed files and run Compose from that export. The Compose project, origin and image name below are examples. Use a unique project and volume for each instance.
-
-```sh
-set -eu
-work=$(mktemp -d)
-git archive --output="$work/source.tar" HEAD app
-tar -xf "$work/source.tar" -C "$work"
-cd "$work"
-export OS_IMAGE=omniscenda:trial
-export OS_PUBLIC_ORIGIN=https://wiki.example.invalid
-export OS_READER_MODE=restricted
-docker compose --env-file /dev/null -p os-trial -f app/compose.yaml config --quiet
-docker compose --env-file /dev/null -p os-trial -f app/compose.yaml build wiki
-docker compose --env-file /dev/null -p os-trial -f app/compose.yaml up --no-build --pull never --wait -d
-docker compose --env-file /dev/null -p os-trial -f app/compose.yaml exec -T wiki python3 -IB tests/hosted.py --port 8080 --full
-```
-
-The [image](Dockerfile) installs Composer packages during build. Its working directory is `/srv/omniscenda/app`. The [entry point](docker/start.sh) runs preparation before Apache as `www-data`. The [Compose service](compose.yaml) uses an isolated network with no published port, a read-only root filesystem, a temporary /tmp and a persistent parent volume at `/srv/data`. Use a stable service UID and keep this volume across container replacement. Do not mount the checkout over the packaged application. The internal port is 8080. Only a trusted gateway may share this network with the service. Provision the gateway separately with the rules below. A direct untrusted client must not control the forwarded scheme.
-
-For a release, promote the tested image by digest. Keep storage, traffic and origins independent of development. Starting with `--no-build --pull never` assumes that exact image is present. A healthy HTTP probe does not establish that the container permits nested media isolation. Stop on failed health or media isolation and retain the prior data and image. Keep the existing capability and network restrictions in place. A Compose syntax check does not qualify a build, runtime or live gateway.
+The development gateway must protect every path before traffic reaches the application, including API, media and static assets.
 
 ## Runtime requirements for image builders
 
@@ -52,6 +41,6 @@ For a release, promote the tested image by digest. Keep storage, traffic and ori
 | GET `/workspace/` and `/openapi.json` | Sign-in shell and HTTP contract, no application credential. Private actions require a role key or a scoped account as documented for each operation. |
 | POST `/v1/session` and `/v1/session/logout` | JSON object and matching Origin. Login uses a personal bearer key. Logout uses the session. Hosted cookies are Secure, HttpOnly and SameSite Strict. |
 
-For the packaged image use the Compose command above, which runs `tests/hosted.py` from the application directory on port 8080. For a separate builder serving on port 80 from a repository checkout, the equivalent is `python3 -IB app/tests/hosted.py --full` from its repository root as the service user. The check simulates gateway forwarding and tests isolated media execution. The public-mode test expects the initial project article. Restricted mode checks the sign-in redirects and denies anonymous reader API access. Both modes check that private files, development tools and the specification tree are inaccessible. Keep tmux, developer login state and browser tests out of the web runtime. Success exits zero. It does not check the external gateway.
+For the site serving on port 80, the internal probe is `python3 -IB app/tests/hosted.py --full` from its repository root as the service user. For an alternate internal port append `--port NUMBER`. The check simulates gateway forwarding and tests isolated media execution. The public-mode test expects the initial project article. Restricted mode checks the sign-in redirects and denies anonymous reader API access. Both modes check that private files, development tools and the specification tree are inaccessible. Keep tmux, developer login state and browser tests out of the web runtime. Success exits zero. It does not check the external gateway.
 
 From outside, verify anonymous denial at the development gateway, then open the project article, sign in with a test account, perform an authorized read and sign out. Verify that private data and tooling cannot be served. Recreate the container and verify the same instance and article. Before upgrades, back up persistent state, evidence and keys separately. Rehearse restore offline. Roll back to a compatible image and data checkpoint together.

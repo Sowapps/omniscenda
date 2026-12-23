@@ -1,4 +1,4 @@
-# Build from the reviewed app/ tree. The hosting platform supplies this PHP variant.
+# Local rehearsal with the same PHP variant as the site builder.
 ARG BASE_IMAGE=sowapps/web5-php:8.5
 FROM ${BASE_IMAGE} AS platform
 ENV TZ=Europe/Paris
@@ -11,7 +11,9 @@ RUN apt-get update \
 
 FROM platform AS build
 WORKDIR /build
-COPY --chown=www-data:www-data . /build/
+COPY --chown=www-data:www-data app/ /build/
+COPY --chown=www-data:www-data tools/dev/containers/docker/ /build/docker/
+COPY --chown=www-data:www-data tools/dev/containers/container-state.py /build/tests/
 RUN chown www-data:www-data /build
 USER www-data
 ENV HOME=/tmp

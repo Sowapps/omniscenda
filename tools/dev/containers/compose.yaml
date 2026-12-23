@@ -3,7 +3,8 @@ services:
   wiki:
     image: ${OS_IMAGE:?Set OS_IMAGE to the release image reference}
     build:
-      context: .
+      context: ../../..
+      dockerfile: tools/dev/containers/Dockerfile
       args:
         BASE_IMAGE: ${OS_BASE_IMAGE:-sowapps/web5-php:8.5}
     environment:

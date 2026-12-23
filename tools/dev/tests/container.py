@@ -12,6 +12,7 @@ from uuid import uuid4
 ROOT = Path(__file__).resolve().parents[3]
 ORIGIN = "https://wiki.example.invalid"
 PORT = "8080"
+REHEARSAL = Path("tools/dev/containers")
 
 
 def require(condition, message):
@@ -22,18 +23,18 @@ def require(condition, message):
 def export_app(folder):
     revision = sp.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip()
     with tempfile.TemporaryFile() as output:
-        sp.run(["git", "archive", revision, "app"], cwd=ROOT, stdout=output, check=True)
+        sp.run(["git", "archive", revision, "app", REHEARSAL], cwd=ROOT, stdout=output, check=True)
         output.seek(0)
         with tarfile.open(fileobj=output) as source:
             require(all(entry.isfile() or entry.isdir() for entry in source), "Unexpected archive entry")
             source.extractall(folder, filter="data")
     print("Source", revision, flush=True)
-    return folder / "app"
+    return folder / REHEARSAL
 
 
 def check(folder, run):
-    app = export_app(folder)
-    project = "os-test-" + uuid4().hex
+    definition = export_app(folder)
+    project = "omniscenda-test-" + uuid4().hex
     image = "omniscenda-test:" + project
     # Ignore ambient Docker contexts, Compose project overrides and dotenv files.
     env = dict(PATH=os.environ["PATH"], HOME=str(folder), DOCKER_CONFIG=str(folder / "docker"),
@@ -44,7 +45,7 @@ def check(folder, run):
     compose = ["compose", "--env-file", "/dev/null", "-p", project, "-f", "compose.yaml"]
 
     def docker(*args, capture=False, timeout=180):
-        result = sp.run(["docker", *args], env=env, cwd=app, text=True, check=True,
+        result = sp.run(["docker", *args], env=env, cwd=definition, text=True, check=True,
                         stdout=sp.PIPE if capture else None, timeout=timeout)
         if capture:
             return result.stdout.strip()
@@ -57,7 +58,8 @@ def check(folder, run):
         model = json.loads(stack("config", "--format", "json", capture=True))
         require(model["name"] == project and set(model["services"]) == {"wiki"}, "Wrong project")
         wiki = model["services"]["wiki"]
-        require(wiki["image"] == image and Path(wiki["build"]["context"]) == app, "Wrong image context")
+        require(wiki["image"] == image and Path(wiki["build"]["context"]).resolve() == folder.resolve()
+                and wiki["build"]["dockerfile"] == str(REHEARSAL / "Dockerfile"), "Wrong image context")
         require(wiki["environment"] == {"OS_PUBLIC_ORIGIN": ORIGIN, "OS_READER_MODE": mode},
                 "Unexpected environment")
         require(not wiki.get("ports") and not wiki.get("privileged") and not wiki.get("cap_add")
@@ -71,13 +73,20 @@ def check(folder, run):
                 "Unexpected mount")
 
     for name in ("start.sh", "health.sh"):
-        sp.run(["sh", "-n", app / "docker" / name], check=True)
+        sp.run(["sh", "-n", definition / "docker" / name], check=True)
     for mode in ("restricted", "public"):
         verify_config(mode)
     print("PASS offline Compose, private volume, both modes and shell syntax", flush=True)
     if not run:
         return
 
+    # Resolve only the account's rootless engine. Keep client state inside the rehearsal.
+    endpoint = Path("/run/user") / str(os.getuid()) / "docker.sock"
+    require(endpoint.is_socket(), "Local rootless Docker socket unavailable")
+    env["DOCKER_HOST"] = "unix://" + str(endpoint)
+    env["BUILDX_CONFIG"] = str(folder / "buildx")
+    options = json.loads(docker("info", "--format", "{{json .SecurityOptions}}", capture=True))
+    require("name=rootless" in options, "Expected the rootless rehearsal engine")
     docker("version", "--format", "{{.Server.Version}}")
     print("Isolated project", project, flush=True)
     try:
