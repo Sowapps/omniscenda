@@ -12,7 +12,8 @@ from v1_accounts import authorize
 from v1_core import Context, Problem, connect
 from v1_catalogue import catalogue
 from v1_decisions import handle, open_review
-from v1_legacy import KIND, read_origin
+from v1_fields import edit_fields
+from v1_legacy import KIND, check_enrichment, read_origin
 from v1_maintenance import handle as maintenance, legacy_bytes
 from v1_public import process, snapshot
 from v1_reader import bridge, search
@@ -89,27 +90,45 @@ class LegacyTest(unittest.TestCase):
             return process(ctx, result) if operation in ("D13", "D15") else result
         return self.transaction(run, self.context(operation, actor))
 
-    def proposal(self, key, revision, kind="correction"):
+    def proposal(self, key, revision, kind="correction", *, enrichment=False, target=ID, heading=None):
         def seed(ctx):
             evidence = key + "-cite"
             ctx.save("evidence", evidence, {"source": "register", "edition": "fixture", "locator": "p. 9",
                 "digest": "a" * 64, "origin": "original", "upstream": [], "authenticated": True,
                 "authenticatedByController": "registrar", "custody": "retained", "status": "active",
-                "rights": {use: True for use in ("retain", "cite", "display", "redistribute")}})
-            row = ctx.save("proposal", key, {"status": "pending", "type": kind, "authorController": "author",
-                "statement": "Corrected lead", "title": "Proposed title", "locale": "en",
-                "base": {"id": ID, "revision": revision}, "evidence": [evidence],
-                "claims": [{"id": "date", "heading": "Date", "text": "Corrected date", "evidence": [evidence]}]})
+                "rights": {use: True for use in ("retain", "cite", "display", "redistribute", "translate")}})
+            statement = "New context" if enrichment else "Corrected lead"
+            claims = [{"id": "date", "heading": "Date", "text": "Corrected date", "evidence": [evidence]}]
+            if enrichment:
+                claims[0]["text"] = "Additional date"
+                claims.insert(0, {"id": "context", "text": statement, "evidence": [evidence]})
+                if heading:
+                    claims[0]["heading"] = heading
+            row = {"status": "pending", "type": kind, "authorController": "author",
+                   "statement": statement, "title": "Proposed title", "locale": "en",
+                   "base": {"id": target, "revision": revision} if revision else None, "evidence": [evidence],
+                   "claims": claims, **({"enrichment": True} if enrichment else {})}
+            if kind == "new":
+                row = edit_fields(ctx, {
+                    "category": "Reference",
+                    "facts": [{"id": "opened", "label": "Opening", "status": "documented",
+                               "value": "1905", "evidence": [evidence]}],
+                    "variants": [{"field": "lead", "lang": "fr", "text": "Introduction française"}],
+                }, dict(row, sources=[evidence], relations=[
+                    {"kind": "located_in", "target": ID, "label": "Station", "refs": [evidence]},
+                ]))
+            row = ctx.save("proposal", key, row)
             return open_review(ctx, "proposal", row)
         return self.transaction(seed, self.context("P08", AUTHOR))
 
     def assess(self, review, outcome, actor=REVIEWER):
         claimed = self.call("D02", {"id": review["id"], "revision": review["revision"], "duration": 60}, actor)
         evidence = review["subjectId"] + "-cite"
+        row = self.context().get("proposal", review["subjectId"], review["subjectRevision"])
         return self.call("D04", {"id": claimed["id"], "revision": claimed["revision"],
             "assignmentId": claimed["assignment"]["id"], "recommendation": outcome, "reason": "Read the register.",
-            "evidenceInspected": [evidence], "findings": [{"claimId": "date", "verdict": "supported",
-                "reason": "Matches the reviewed passage.", "evidence": [evidence]}]}, actor)
+            "evidenceInspected": [evidence], "findings": [{"claimId": claim["id"], "verdict": "supported",
+                "reason": "Matches the reviewed passage.", "evidence": [evidence]} for claim in row["claims"]]}, actor)
 
     def preview(self, review, outcome="approve", actor=FOUNDER):
         return self.call("D06", {"kind": "proposal", "subjectId": review["subjectId"],
@@ -134,6 +153,77 @@ class LegacyTest(unittest.TestCase):
     def set_legacy_path(self, lang, path):
         self.legacy.setdefault("pageRegistry", {})[lang] = {"byId": {ID: path}}
         self.write_legacy()
+
+    def test_additive_legacy_effect_preserves_incumbent_and_refuses_another_overlay(self):
+        ctx = self.context()
+        pointer = {"id": ID, "revision": 7}
+        self.assertEqual(check_enrichment(ctx, pointer), "en")
+        with self.assertRaisesRegex(Problem, "Protected subject"):
+            check_enrichment(self.context(actor=AGENT), pointer)
+        with self.assertRaisesRegex(Problem, "Target revision changed"):
+            check_enrichment(ctx, dict(pointer, revision=6))
+        original_bytes = self.data.read_bytes()
+        decision = self.record(self.assess(self.proposal("enrich", 7, enrichment=True), "approve"))
+        receipt = self.apply(decision)["effects"][1]
+        self.assertEqual(receipt["status"], "completed", receipt)
+        self.assertTrue(receipt["readerVisibleAtApply"])
+        overlay = snapshot(self.home)["legacyOverlays"][ID]["current"]
+        self.assertTrue(overlay["enrichment"])
+        self.assertEqual(overlay["article"]["lead"], "")
+        self.assertEqual(len(overlay["article"]["sections"]), 1)
+        article, = bridge(ctx, "fr", "catalogue")["articles"]
+        self.assertEqual((article["revision"], article["title"], article["lead"], article["type"]),
+                         (8, "Ancienne gare", "Original lead", "Building"))
+        self.assertEqual([part["text"] for part in article["sections"]],
+                         ["Original date", "New context\n\nAdditional date"])
+        self.assertEqual(bridge(ctx, "en", "history", id=ID)["revisions"], [6, 7, 8])
+        with self.assertRaisesRegex(Problem, "existing legacy overlay"):
+            check_enrichment(ctx, dict(pointer, revision=8))
+        competing = self.assess(self.proposal("stacked", 8, enrichment=True), "approve")
+        self.assertIn("existing legacy overlay", self.preview(competing)["reason"])
+        self.assertEqual(self.data.read_bytes(), original_bytes)
+
+        withdrawal = self.record(self.assess(self.proposal("withdraw-enriched", 8, "withdrawal"), "approve"))
+        self.assertEqual(self.apply(withdrawal)["effects"][1]["status"], "completed")
+        self.assertEqual(self.hits(), [])
+
+    def test_native_additive_effect_keeps_the_base_and_can_be_replayed(self):
+        ctx = self.context()
+        original = self.record(self.assess(self.proposal("native-original", None, "new"), "approve"))
+        self.assertEqual(self.apply(original)["effects"][1]["status"], "completed")
+        key = ctx.get("articleBinding", "native-original")["article"]
+        self.assertEqual(check_enrichment(ctx, {"id": key, "revision": 1}), "en")
+        previous = next(row for row in bridge(ctx, "fr", "catalogue")["articles"] if row["id"] == key)
+        review = self.assess(self.proposal("native-enrichment", 1, enrichment=True, target=key,
+                                           heading="New context"), "approve")
+        decision = self.record(review)
+        receipt = self.apply(decision)
+        self.assertEqual(receipt["effects"][1]["status"], "completed", receipt)
+        self.assertTrue(receipt["effects"][1]["readerVisibleAtApply"])
+        self.assertEqual(self.apply(decision), receipt)
+        article = next(row for row in bridge(ctx, "fr", "catalogue")["articles"] if row["id"] == key)
+        self.assertEqual((article["revision"], article["lead"], article["type"]),
+                         (2, "Introduction française", "Reference"))
+        self.assertTrue(previous["facts"])
+        self.assertTrue(previous["relations"])
+        self.assertEqual(article["facts"], previous["facts"])
+        self.assertEqual(article["relations"], previous["relations"])
+        self.assertEqual(article["sources"][:1], previous["sources"])
+        self.assertEqual([(part["heading"], part["text"]) for part in article["sections"]],
+                         [("Date", "Corrected date"), ("New context", "New context"),
+                          ("Date", "Additional date")])
+        self.assertEqual(bridge(ctx, "en", "history", id=key)["revisions"], [1, 2])
+
+    def test_conflicting_enrichment_does_not_replace_the_legacy_article(self):
+        article = self.legacy["catalog"][ID]
+        article["sections"][0]["text"] = "New context\n\nAdditional date"
+        self.write_legacy()
+        decision = self.record(self.assess(self.proposal("conflict", 7, enrichment=True), "approve"))
+        effect = self.apply(decision)["effects"][1]
+        self.assertEqual(effect["status"], "failed")
+        self.assertIsNone(self.context().get(KIND, ID, optional=True))
+        self.assertIsNone(self.context().get("articleBinding", "conflict", optional=True))
+        self.assertEqual(self.hits()[0]["revision"], 7)
 
     def test_correct_withdraw_and_restore_at_stable_urls(self):
         originals = {lang: self.hits(lang)[0] for lang in ("fr", "en")}

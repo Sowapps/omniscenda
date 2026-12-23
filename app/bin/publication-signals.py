@@ -1,4 +1,4 @@
-"""List current native publication decisions for the owner of the private OS instance."""
+"""List current publication decisions for the owner of the private OS instance."""
 import argparse
 from contextlib import closing
 from pathlib import Path
@@ -7,7 +7,8 @@ import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from v1_core import Context, Problem, canonical, connect
-from v1_decisions import controlling, produced_article
+from v1_decisions import controlling, enriched_display, produced_article
+from v1_legacy import KIND, project as project_delta
 from v1_public import project
 
 
@@ -24,8 +25,17 @@ def completed_effects(ctx, decision):
     return targets == {"subject", "wiki"}
 
 
-def current_signals(ctx):
+def candidates(ctx):
     for _, article in ctx.scan("article"):
+        yield article, False
+    for _, head in ctx.scan(KIND):
+        display = enriched_display(head)
+        if display:
+            yield display, True
+
+
+def current_signals(ctx):
+    for article, installed in candidates(ctx):
         key = article.get("decision")
         decision = ctx.get("decision", key, optional=True) if key else None
         if (not decision or decision["kind"] != "proposal" or decision["status"] != "applied"
@@ -38,11 +48,13 @@ def current_signals(ctx):
         binding = ctx.get("articleBinding", proposal["id"], optional=True)
         if not binding or binding.get("article") != article["id"] or not completed_effects(ctx, decision):
             continue
+        if bool(binding.get("legacy")) != installed or (installed and not proposal.get("enrichment")):
+            continue
         withdrawn = proposal["type"] == "withdrawal"
         if withdrawn:
             if article["status"] != "hidden":
                 continue
-        elif project(ctx, article) is None:
+        elif (project_delta if installed else project)(ctx, article) is None:
             continue
         yield {"decisionId": key, "article": {"id": article["id"], "revision": article["revision"]},
                "withdrawn": withdrawn}

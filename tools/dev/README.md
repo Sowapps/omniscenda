@@ -78,7 +78,51 @@ Offline checks use synthetic data and a disposable bare remote. Run `python3 -IB
 
 Use `python3 -IB tools/dev/checks/rehearse.py` for the store-only subset. The page comparison takes --before-port and --port for disposable local instances. The measure script takes --base-url for a disposable loopback service. Invoke each with python3 -IB. Never benchmark the shared site. Only run checks relevant to the change.
 
-Run `python3 -IB tools/dev/tests/checkout.py --visual local/visual` from the repository root for a visual review of all registered views and representative wiki states. Each invocation writes a fresh private subdirectory under the requested path. Use `--all-readings` with that command to include the installed reading inventory. The report covers both themes at each width for each language. Additional readings retain one screenshot per language plus all flagged layouts. Keep this output outside published paths. The test provisions disposable local data, uses only its loopback server and discards the temporary instance. It does not need a real account. Inspect screenshots for layout, empty states, control hierarchy and false affordances. The JSON lines report lists the route, viewport, theme, language and flags. The contrast heuristic checks opaque RGB text against opaque backgrounds. It skips complex composites and cannot replace a manual review.
+### Review the rendered examples
+
+Run `python3 -IB tools/dev/tests/checkout.py --visual local/visual` from the
+repository root. Each run writes private artifacts to a fresh subdirectory and
+discards its temporary loopback instance. It uses bundled reading data and
+synthetic workflow records. Keep the output outside published paths. Use
+`--all-readings` to include the installed reading inventory. Additional readings
+run the same checks and retain one screenshot per language plus any flagged
+layouts.
+
+- Open `index.html` offline to compare representative examples for a language,
+  width and theme. Each thumbnail links to the full page. Highlighted cards
+  indicate incomplete examples or flagged layouts. Rebuild a partial board
+  with `node tools/dev/tests/view-board.cjs RUN_DIRECTORY`.
+- Use `index.json` to compose review boards. Each representative case has a
+  stable `id`, a language, a concrete route and capture filenames keyed by
+  width and theme. Registered cases also give the route pattern, operation IDs,
+  session requirement and the screen-specific selector used as evidence.
+  Compare the dark and light captures at 320, 768 and 1440 pixels in French
+  and English.
+- Check `outcome` for `captured`, `missing` or `incomplete`. A missing dynamic
+  address, a missing screen witness, an unexpected failure or a sign-in screen
+  in place of authorized content makes the run fail. Partial runs keep evidence
+  already collected. Every representative state starts with review marked
+  `pending`. Record manual review separately.
+- Use `results.jsonl` for the individual layout measurements and flags,
+  including additional readings. Review the content, hierarchy and interactive
+  affordances in the screenshots. The contrast heuristic covers opaque RGB
+  text and backgrounds. It skips complex composites.
+
+The representative set includes public reading, technical and Markdown views,
+a calendar year, source editions, historical previews, query errors with
+keyboard recovery, export preparation and anonymous sign-in states. Menu
+examples use actual pointer and keyboard events. The language switch checks
+theme persistence. The 503 example uses the application's error renderer
+with a simulated edition failure.
+
+The office examples cover the default local policy with a disposable personal
+session for protected views. Role-specific grants, read-only inspection, the
+restricted reader deployment, expired sessions, hosted gateways and legacy
+reader mode need separate runs. Some workflow pages show their initial form
+or empty list. Alternate workflow outcomes, download contents and the full
+range of installed content require their own checks. Compare current and
+previous historical previews manually for the effective wording and language
+of individual fields.
 
 Browser checks require a Node runtime supported by the installed Playwright release, a resolvable playwright module and matching Chromium builds. The check prefers ordinary Node resolution. On the FORGE it can also resolve the global package through its CLI and use the shared browser cache. Codex assignments require tmux on the development host. Neither tmux nor Playwright is a web runtime dependency. Test lookup with `python3 -IB tools/dev/check-host.py --browser`. No system Chromium or application Node service is required.
 

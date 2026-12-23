@@ -12,6 +12,7 @@ from v1_core import Problem, canonical, digest, identifier, require
 KIND = "legacyArticle"
 TYPES = ("correction", "withdrawal")
 MAX_REVISION = 2**63 - 1
+ENRICHMENT_OVERLAY = "Enrichment requires an article without an existing legacy overlay."
 
 
 def read_origin(ctx, key):
@@ -45,8 +46,35 @@ def has_binding(ctx, row):
     return binding(ctx, row) is not None
 
 
-def project(ctx, display):
+def check_enrichment(ctx, pointer):
+    """Return the pinned base language or refuse before commissioning work."""
+    from v1_decisions import check_protection, controlling, principal
     from v1_public import project as project_article
+
+    require(isinstance(pointer, dict) and type(pointer.get("revision")) is int
+            and 0 < pointer["revision"] < MAX_REVISION, "An exact target revision is required.", 409)
+    key = identifier(pointer.get("id"))
+    native = ctx.get("article", key, optional=True, global_scope=True)
+    head = ctx.get(KIND, key, optional=True, global_scope=True)
+    require(native is None or head is None, "Ambiguous article identity.", 409)
+    if native is None:
+        target = resolve_target(ctx, principal(ctx), {"type": "correction", "enrichment": True, "base": pointer},
+                                preflight=True)
+        return target["origin"]["lang"]
+    require(native["domain"] == ctx.domain, "Article unavailable.", 404)
+    require(native["revision"] == pointer["revision"], "Target revision changed.", 409)
+    prior = ctx.get("proposal", native["proposal"])
+    check_protection(ctx, principal(ctx), "proposal", prior, controlling(ctx, "proposal", prior))
+    article = project_article(ctx, native)
+    require(article is not None, "Article unavailable.", 404)
+    require("_composition" not in article, "A reviewed page composition requires separate review.", 409)
+    return article["lang"]
+
+
+def project(ctx, display):
+    from v1_public import project as project_article, project_content
+    if display.get("enrichment") is True:
+        return project_content(ctx, display)
     if "decision" not in display:
         # Older overlays stored only the pinned proposal, even on reinstatement.
         original = ctx.get("proposal", display["proposal"], display["proposalRevision"])
@@ -54,12 +82,15 @@ def project(ctx, display):
     return project_article(ctx, display)
 
 
-def resolve_target(ctx, actor, row):
+def resolve_target(ctx, actor, row, *, preflight=False):
     """Return the live legacy origin and overlay head, or None for the native target path."""
     from v1_decisions import check_protection, controlling
 
     if row.get("type") not in TYPES:
         return None
+    if row.get("enrichment") is True:
+        require(row["type"] == "correction" and row.get("target") is None and isinstance(row.get("base"), dict),
+                "Enrichment requires only a pinned correction base.", 409)
     pointer = row.get("target") or row.get("base")
     require(isinstance(pointer, dict), "A target revision is required.", 409)
     key = identifier(pointer.get("id"))
@@ -77,7 +108,14 @@ def resolve_target(ctx, actor, row):
     origin = read_origin(ctx, key)
     # Live authority is separate from the persisted origin and its existing review digest.
     reason = origin.pop("protectedReason")
+    enrichment_block = origin.pop("enrichmentBlock", None)
+    illustration = origin.pop("enrichmentIllustration", None)
     require(reason is None or (actor["kind"] == "human" and actor["founder"]), reason, 403)
+    if row.get("enrichment") is True:
+        require(head is None or bound is not None, ENRICHMENT_OVERLAY, 409)
+        require(enrichment_block is None, enrichment_block, 409)
+        if illustration is not None:
+            origin["enrichmentIllustration"] = illustration
     if head is not None:
         prior = ctx.get("proposal", head["proposal"])
         check_protection(ctx, actor, "proposal", prior, head["decision"])
@@ -103,7 +141,7 @@ def resolve_target(ctx, actor, row):
         require(head is None or head["status"] == "origin" or (
             head["status"] == "corrected" and project(ctx, head["display"]) is not None),
             "Article unavailable.", 404)
-    require(row["type"] != "correction" or row.get("locale") == origin["lang"],
+    require(preflight or row["type"] != "correction" or row.get("locale") == origin["lang"],
             "The correction must use the legacy article language.", 409)
     return {"origin": origin, "head": head, "targetRevision": pointer["revision"]}
 
@@ -161,6 +199,8 @@ def apply_effect(ctx, info):
         display = {"id": origin["id"], "revision": origin["revision"] + (head["revision"] if head else 0) + 1,
                    "status": "visible", "proposal": row["id"], "proposalRevision": row["revision"],
                    "decision": decision["id"]}
+        if row.get("enrichment") is True:
+            display["enrichment"] = True
         require(project(ctx, display) is not None, "Correction lacks currently readable evidence.", 409)
     elif row["status"] == "declined":
         predecessor = ctx.get(KIND, origin["id"], previous) if previous else None
@@ -174,12 +214,17 @@ def apply_effect(ctx, info):
     if not bound:
         ctx.save("articleBinding", row["id"], {"article": origin["id"], "legacy": True,
                                               "targetRevision": target["targetRevision"]})
+    if status == "corrected" and row.get("enrichment") is True:
+        from v1_public import reserve
+        reserve(ctx, origin["id"])
+        return complete_publication(ctx, receipt["id"], receipt["revision"], reader_visible=True)
     return complete_publication(ctx, receipt["id"], receipt["revision"])
 
 
 def presentation(ctx, entry):
     revision = entry["origin"]["revision"] + entry["revision"]
     mode, article = entry["status"], None
+    enrichment = (entry["display"] or {}).get("enrichment") is True
     if mode == "corrected":
         try:
             article = project(ctx, dict(entry["display"], revision=revision))
@@ -191,7 +236,8 @@ def presentation(ctx, entry):
     authority = ctx.get("decision", entry["decision"])["authority"]
     return {"revision": revision, "mode": mode, "article": article,
             "founder": authority["kind"] == "human" and authority["founder"],
-            "at": datetime.fromtimestamp(entry["updated"], timezone.utc).isoformat()}
+            "at": datetime.fromtimestamp(entry["updated"], timezone.utc).isoformat(),
+            **({"enrichment": True} if enrichment else {})}
 
 
 def snapshot(ctx):

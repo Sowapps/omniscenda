@@ -25,6 +25,16 @@ def local_ids(ctx):
     return [key for key, in rows]
 
 
+def catalogue_projection(home, operation, changes):
+    try:
+        reply = subprocess.run(["php",str(Path(__file__).with_name("catalogue.php")),operation],
+                               input=canonical(changes),text=True,timeout=8,capture_output=True,check=True,
+                               env={"PATH":os.environ["PATH"],"OS_PRIVATE_HOME":str(home)})
+        return json.loads(reply.stdout)
+    except (ValueError,OSError,subprocess.SubprocessError):
+        raise Problem(409,"Cannot resolve the proposed page and its dependencies.") from None
+
+
 def reserve(ctx, key):
     """Resolve the candidate in both languages before committing its public effect."""
     from v1_legacy import snapshot as overlays
@@ -36,13 +46,7 @@ def reserve(ctx, key):
             articles[entry["id"]] = value
     changes = {"localArticleIds":local_ids(ctx), "catalog":articles, "expect":key, "legacyOverlays":overlays(ctx),
                "reservedPaths":registry["paths"] if registry else {}}
-    try:
-        reply = subprocess.run(["php",str(Path(__file__).with_name("catalogue.php")),"reserve"],
-                               input=canonical(changes),text=True,timeout=8,capture_output=True,check=True,
-                               env={"PATH":os.environ["PATH"],"OS_PRIVATE_HOME":str(ctx.home)})
-        mapped = json.loads(reply.stdout)
-    except (ValueError,OSError,subprocess.SubprocessError):
-        raise Problem(409,"Cannot resolve the proposed page and its dependencies.") from None
+    mapped = catalogue_projection(ctx.home, "reserve", changes)
     if not registry or registry["paths"] != mapped:
         ctx.save("wiki_paths","registry-" + digest(ctx.domain),{"paths":mapped},
                  registry["revision"] if registry else 0)
@@ -77,6 +81,12 @@ def apply(ctx, notice):
         prior = ctx.get("article", key)
         require(prior["revision"] == pointer.get("revision") or prior["proposal"] == row["id"],
                 "Target revision changed.", 409)
+        if row.get("enrichment") is True:
+            from v1_decisions import check_protection, controlling, principal
+            actor = principal(ctx)
+            require(actor == info["decision"]["authority"], "Current decision validator required.", 403)
+            incumbent = ctx.get("proposal", prior["proposal"])
+            check_protection(ctx, actor, "proposal", incumbent, controlling(ctx, "proposal", incumbent))
     visible = None
     if row["status"] == "approved" or prior:
         content = {"proposal": row["id"], "proposalRevision": row["revision"], "decision": row["decisionId"],
@@ -94,7 +104,7 @@ def apply(ctx, notice):
                  (ctx.get("articleBinding", row["id"], optional=True) or {}).get("revision", 0))
         if entry["status"]=="visible":
             visible = project(ctx,entry)
-            if row.get("measurement") or row["type"]=="relation":
+            if row.get("measurement") or row["type"]=="relation" or row.get("enrichment") is True:
                 require(visible is not None,"The selected change cannot be applied.",409)
             if visible:
                 reserve(ctx,key)
@@ -128,10 +138,11 @@ def project(ctx, article):
         if article["status"]!="visible":
             return None
         row = ctx.get("proposal",article["proposal"],article["proposalRevision"])
-        if not row.get("measurement") and row["type"]!="relation":
+        if not row.get("measurement") and row["type"]!="relation" and row.get("enrichment") is not True:
             break
-        pointer = row.get("target") or row["base"]
-        if pointer["id"]!=article["id"] or pointer["revision"]>=article["revision"]:
+        pointer = row.get("target") or row.get("base")
+        if (not isinstance(pointer, dict) or pointer.get("id") != article["id"]
+                or type(pointer.get("revision")) is not int or not 0 < pointer["revision"] < article["revision"]):
             return None
         edits.append((article,row))
         article = ctx.get("article",pointer["id"],pointer["revision"])
@@ -142,7 +153,7 @@ def project(ctx, article):
     # recent value per field before inspecting its evidence at this revision.
     retained, replaced = [], set()
     for edit, row in edits:
-        if row.get("measurement"):
+        if row.get("measurement") and row.get("enrichment") is not True:
             field = measurement_field(result, row["measurement"])
             if not field:
                 return None
@@ -154,7 +165,10 @@ def project(ctx, article):
         delta = project_content(ctx,edit)
         if not delta:
             return None
-        if row.get("measurement"):
+        if row.get("enrichment") is True:
+            if not append_enrichment(result, delta):
+                return None
+        elif row.get("measurement"):
             change = row["measurement"]
             fact = measurement_field(result,change)
             if not fact:
@@ -167,13 +181,58 @@ def project(ctx, article):
             if not delta["relations"]:
                 return None
             result["relations"].extend(delta["relations"])
-        result["sources"] = list({s["id"]:s for s in result["sources"]+delta["sources"]}.values())
+        if row.get("enrichment") is not True:
+            result["sources"] = list({s["id"]:s for s in result["sources"]+delta["sources"]}.values())
         result["policy"]["export"] &= delta["policy"]["export"]
         result["revision"] = edit["revision"]
         for variants in result.get("variants",{}).values():
             for variant in variants:
                 variant["revision"] = edit["revision"]
     return result
+
+
+def append_enrichment(base, delta):
+    if base["lang"] != delta["lang"] or "_composition" in base:
+        return False
+    sources = {source["id"]: source for source in base["sources"]}
+    additions = []
+    for source in delta["sources"]:
+        prior = sources.get(source["id"])
+        if prior is None:
+            additions.append(source)
+        elif prior != source:
+            return False
+    sections = {(part.get("heading"), part.get("text")) for part in base["sections"]}
+    if any((part["heading"], part["text"]) in sections for part in delta["sections"]):
+        return False
+    # Older articles use their whole bibliography for the introduction.
+    if base["lead"]:
+        base.setdefault("leadRefs", list(sources))
+    base["sections"].extend(delta["sections"])
+    base["sources"].extend(additions)
+    return True
+
+
+def enrichment_sections(row, sections):
+    """Keep the repeated statement as prose, with the references of its claim."""
+    claims = row["claims"]
+    if (row["type"] != "correction" or row.get("target") is not None
+            or "articleFields" in row or row.get("measurement") or row.get("composition")
+            or row.get("relations") or len(claims) < 2 or len(claims) != len(sections)
+            or claims[0]["text"] != row["statement"]
+            or any(not claim.get("heading") or claim["text"] == row["statement"] for claim in claims[1:])):
+        return None
+    if not claims[0].get("heading"):
+        first, following, *rest = sections
+        sections = [dict(following, text=first["text"] + "\n\n" + following["text"],
+                         refs=list(dict.fromkeys(first["refs"] + following["refs"]))), *rest]
+    keys = {(part["heading"], part["text"]) for part in sections}
+    if len(keys) != len(sections) or any(
+            not part["refs"] or not part["heading"].strip() or not part["text"].strip()
+            or re.search(r"[\x00-\x08\x0b\x0c\x0e-\x1f\x7f]", part["heading"] + part["text"])
+            or re.search(r"\[[^\]\r\n]+\]\([^)\r\n]+\)", part["text"]) for part in sections):
+        return None
+    return sections
 
 
 def measurement_field(article,change):
@@ -283,6 +342,9 @@ def project_content(ctx, article):
     visible = project_fields(ctx, article, row, public, public_ids, allowed=allowed)
     if visible is not None:
         visible["relations"] = relations
+        if row.get("enrichment") is True:
+            sections = enrichment_sections(row, visible["sections"])
+            return dict(visible, lead="", leadRefs=[], sections=sections) if sections else None
         # A default claim supports the lead. Do not generate a heading and a second copy of it.
         if "sections" not in row.get("articleFields", {}):
             unique = []

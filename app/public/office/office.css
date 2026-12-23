@@ -45,6 +45,14 @@ button:disabled {opacity:.55; cursor:progress}
 small,.muted,dt {color:var(--dim)}
 p {max-width:80ch; margin:.5em 0 1em}
 dd {margin:.3em 0 1em}
+.coverage-counts {display:flex; flex-wrap:wrap; gap:.6rem 1.5rem}
+.coverage-counts div {display:flex; align-items:baseline; gap:.45rem}
+.coverage-counts dd {font-weight:700; margin:0}
+.coverage-findings {margin-block:1rem}
+.coverage-findings details {border-block-start:1px solid var(--line)}
+.coverage-findings summary {padding-block:.65rem}
+.coverage-findings dl {padding:.8rem 1rem; margin:.1rem 0 1rem; background:var(--tint)}
+.coverage-findings dd:last-child {margin:0}
 .error {color:var(--error)}
 #status:empty {display:none}
 #inspection-indicator {padding:.6rem 1rem; background:var(--tint); border-inline-start:.2rem solid var(--accent); font-weight:650}

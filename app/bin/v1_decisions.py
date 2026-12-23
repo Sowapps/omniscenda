@@ -525,6 +525,9 @@ def review_for_decision(ctx, actor, kind, row, spec, predecessor, *, applying=Fa
             target = check_article_target(ctx, actor, row)
             bind_review_target(spec, target, preview="authority" not in spec)
     if spec["outcome"] == "approve":
+        if not predecessor:
+            from v1_coverage import check_approval
+            check_approval(ctx, kind, row, assessment, actor)
         check_support(ctx, kind, row, assessment)
     if spec["outcome"] == "exclude":
         require(actor["kind"] == "human", "Permanent exclusions require human authority.", 403)
@@ -648,6 +651,17 @@ def produced_article(ctx, decision, article):
     return earlier is None
 
 
+def enriched_display(head):
+    """Only the live producer of an additive edition can claim it, never a reversal."""
+    display = head.get("display") if head else None
+    if (display and display.get("enrichment") is True and head["status"] == "corrected"
+            and display["decision"] == head["decision"] and display["proposal"] == head["proposal"]
+            and display["id"] == head["id"]
+            and display["revision"] == head["origin"]["revision"] + head["revision"]):
+        return display
+    return None
+
+
 def decision_show(ctx, data):
     decision = ctx.get("decision", data.get("id"))
     row = subject(ctx, decision["kind"], decision["subjectId"])
@@ -657,6 +671,9 @@ def decision_show(ctx, data):
     earlier = ctx.get("review", prior["reviewId"], prior["reviewRevision"], optional=True) if prior else None
     binding = ctx.get("articleBinding", row["id"], optional=True) if decision["kind"] == "proposal" else None
     article = ctx.get("article", binding["article"], optional=True) if binding else None
+    if binding and binding.get("legacy") and row.get("enrichment"):
+        from v1_legacy import KIND
+        article = enriched_display(ctx.get(KIND, binding["article"], optional=True))
     return {"decision": decision, "controllingDecisionId": head, "effectiveDecisionId": row.get("decisionId"),
             "currentSubjectRevision": row["revision"],
             "producedCurrentArticle": produced_article(ctx, decision, article),
@@ -872,6 +889,9 @@ def publication_input(ctx, receipt_id):
         assessment = case["assessment"]
         require(evidence_snapshot(ctx, row) == assessment["evidence"], "Reviewed evidence changed.", 409)
         reviewed = ctx.get(receipt["subjectKind"], row["id"], decision["subjectRevision"])
+        if not decision.get("predecessorId"):
+            from v1_coverage import check_approval
+            check_approval(ctx, receipt["subjectKind"], reviewed, assessment, decision["authority"])
         check_support(ctx, receipt["subjectKind"], reviewed, assessment)
     return {"receipt": receipt, "decision": decision, "subject": row}
 

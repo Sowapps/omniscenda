@@ -22,6 +22,58 @@ SYNC = runpy.run_path(str(HERE.parent / "publication-sync.py"))
 ORIGINS = runpy.run_path(str(ROOT / "app/tests/v1-origins.py"))
 
 
+class InstalledAddition(unittest.TestCase):
+    source = "synthetic-producer"
+
+    def test_installed_enrichment_archives_previous_markdown_and_survives_upgrade(self):
+        fixture = runpy.run_path(str(ROOT / "app/tests/v1-campaign.py"))["Campaign"]()
+        self.addCleanup(fixture.doCleanups)
+        fixture.setUp()
+        self.path = fixture.root / "handoff.json"
+        identity = "article-f1fa96925deee379f7343acd"
+        fixture.commission_revision(identity, "Lac Michigan")
+        result = fixture.tick(fixture.supplement)
+        self.assertEqual(result["status"], "published", result)
+        fingerprint = EXPORT(fixture.home, [identity], self.source, self.path)
+        handoff = Handoff(self.path, fingerprint, self.source)
+        projection = PublicationSource.confirm(self, handoff, dict(id=identity, revision=2))
+        instance = SYNC["Instance"](fixture.home)
+        with instance.reserve():
+            self.assertEqual(instance.events(), handoff.events())
+            self.assertEqual(instance.projection()["catalog"], projection["catalog"])
+        files, entries = C["DELIVERY"]["load_inventory"](ROOT / "app/catalogue")[1:]
+        filename, prior = entries[identity]
+        after = projection["catalog"][identity]
+        sources = prior["article"]["sources"]
+        self.assertEqual(after["sources"][:len(sources)], sources)
+        self.assertEqual(C["DELIVERY"]["encode"](projection["catalogVersions"][identity]),
+                         C["DELIVERY"]["encode"]([*prior["versions"], prior["article"]]))
+        scope = {identity:dict(action="upsert", expected=sha256(files[filename]).hexdigest())}
+        diff = C["PROJECTION"]["project"](ROOT, projection, scope, {}, {})
+        path = "knowledges/" + C["PROJECTION"]["KNOWLEDGE"]["dossier"](identity, 4)
+        self.assertIn(b"Instrumentation", diff[path + "/README.md"])
+        self.assertNotIn(b"Instrumentation", diff[path + "/revisions/1/README.md"])
+        self.assertTrue(all(k.startswith(("knowledges/", "app/catalogue/")) for k in diff))
+
+        # Reinstall the exact packet without mutating this checkout or the original fixture.
+        app = fixture.root / "app"
+        shutil.copytree(ROOT / "app", app)
+        for key, body in diff.items():
+            if key.startswith("app/catalogue/"):
+                path = fixture.root / key
+                path.parent.mkdir(parents=True, exist_ok=True)
+                if body is None:
+                    path.unlink()
+                else:
+                    path.write_bytes(body)
+        reread = fixture.root / "replay.json"
+        subprocess.run([sys.executable, "-IB", "-c",
+                        "import runpy,sys; runpy.run_path('bin/publication-handoff.py')['export']"
+                        "(sys.argv[1],[sys.argv[2]],'replay',sys.argv[3])",
+                        fixture.home, identity, reread], cwd=app, check=True, timeout=30)
+        self.assertEqual(json.loads(reread.read_bytes())["projection"], projection)
+
+
 class PublicationSource(unittest.TestCase):
     source = "synthetic-producer"
 

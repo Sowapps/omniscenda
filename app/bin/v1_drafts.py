@@ -168,7 +168,14 @@ def create_proposal(ctx, data):
     """Create a draft for the authorized contributor, including calls from A13."""
     require(isinstance(data, dict), "Expected an object.")
     assert_scope(ctx, data)
-    return save_draft(ctx, data)
+    result = getattr(ctx, "campaign_result", None)
+    extra = {"campaignResult": result} if result else {}
+    target = getattr(ctx, "enrichment_target", None)
+    if target is not None:
+        require(data.get("type") == "correction" and data.get("base") == target
+                and "target" not in data, "Invalid campaign correction.", 409)
+        return save_draft(ctx, data, enrichment=True, **extra)
+    return save_draft(ctx, data, **extra)
 
 
 def evidence_right(row, operation, now):
@@ -367,6 +374,8 @@ def revise(ctx, data):
     assert_scope(ctx, replacement)
     require("type" not in replacement or replacement["type"] == row["type"],
             "Use a new proposal to change its type.")
+    require(not row.get("campaignResult") and not row.get("enrichment"),
+            "Recommission campaign material before revising it.", 409)
     require("measurement" not in row, "Create a new measurement receipt for a replacement.", 409)
     content = edit_fields(ctx, replacement, row["type"], row["time"], row)
     content.update(reason=reason, response=field(data, "response") if "response" in data else reason,

@@ -1,5 +1,7 @@
 # Programmes and evidence in the office
 
+In a three-role campaign, enter essential questions one per line. To extend an existing article, use its exact title, ID and current revision on a new one-off plan. Describe only the commissioned addition. Inspect the latest coverage counts on the programme. Open each question to compare independent reasons when A11 is granted. The linked result keeps its assessment. Evidence restrictions can hide these details. A clean coverage report still requires the ordinary decisions.
+
 For the shared agenda, inspection and one-click launch, see [campaign operation](campaign.md).
 
 Sign in with a scoped office session and open **Research programmes** at

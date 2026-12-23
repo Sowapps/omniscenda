@@ -1,5 +1,15 @@
 # Acquisition policy and scale
 
+## Relevant coverage and enrichment
+
+Assess the important questions raised by a subject against the evidence available for that subject. A concise answer can be complete. Counts of words, sources, links or headings cannot certify this. Distinguish an essential omission, an optional extension, an explicit uncertainty and a justified exclusion. Require support for substantive explanations, context, meaningful comparisons and connections. Flag an unexplained measurement when it matters. Preserve the difference between a verified fact and a suggested research question.
+
+Maintain the [coverage and targeted additions contract](../current/acquisition.md#coverage-and-targeted-additions) and [repository handoff](../current/publication.md#publication-signals). Qualify a real approved addition with authorized evidence and service capacity before scheduling a batch. Verify the effect on the subject and continuity of its earlier edition. Treat suggestions as research needs. Preserve unresolved findings across reviews. Extending an already overlaid installed article or revising its structured fields needs a separately reviewed path.
+
+Preserve the [initial decision safeguards](../current/acquisition.md#coverage-and-targeted-additions) across provider changes. Keep creation and addition tests independently runnable on the same disposable fixture. Reconcile later source restrictions and conflicting installed revisions explicitly before further delivery.
+
+Use the [decision register](../../decisions/README.md) and the existing [discovery direction](#discovering-related-knowledge). Qualify on disposable instances. Live provider commissioning and editorial changes to existing releases are separate.
+
 ## Production operation
 
 See [F40 in the founding requirements](../../project/requirements.md) for the active scheduling reference. The archived path below belongs to the original source.

@@ -2,7 +2,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 const chromium = require('./browser.cjs');
-const {origin, inspector, member, operator, plan, captures} = JSON.parse(fs.readFileSync(0, 'utf8'));
+const {origin, inspector, member, operator, plan, captures, after, editor} = JSON.parse(fs.readFileSync(0, 'utf8'));
 
 async function exercise(browser) {
     const page = await browser.newPage({baseURL: origin, viewport: {width: 1366, height: 900}});
@@ -26,6 +26,31 @@ async function exercise(browser) {
             method:'POST', headers:{'Content-Type':'application/json','Idempotency-Key':crypto.randomUUID()},
             body: JSON.stringify(body)
         })).status, [url, data]);
+    }
+    if (after) {
+        const route = '/admin/acquisitions/' + plan;
+        const question = 'Qui entretient la coupole ?';
+        await login('/office/inspection', inspector);
+        await page.goto(route);
+        await page.getByText('Couverture du dernier résultat').waitFor();
+        assert.equal(await page.getByText(question, {exact:false}).count(), 0);
+        await capture('shared-counts');
+        assert.equal(await post('/v1/session/logout', {}), 200);
+        await login('/admin/acquisitions', editor);
+        for (const [lang, width] of [['fr',1366], ['en',320]]) {
+            await page.setViewportSize({width, height:850});
+            await page.goto(route + '?lang=' + lang);
+            await page.getByText(lang === 'fr' ? 'Couverture du dernier résultat' : 'Latest result coverage').waitFor();
+            const summary = page.locator('summary').filter({hasText:question});
+            await summary.click();
+            await summary.scrollIntoViewIfNeeded();
+            assert.equal(await page.getByText(/Contexte complémentaire/).count(), 3);
+            await capture('coverage-' + lang);
+            await page.getByRole('link', {name:lang === 'fr' ? 'Voir le résultat' : 'View result', exact:true}).click();
+            await page.locator('summary').filter({hasText:question}).waitFor();
+        }
+        assert.deepEqual(errors, []);
+        return;
     }
     for (const [lang, width] of [['fr',1366], ['en',375], ['fr',320]]) {
         await page.setViewportSize({width, height:850});

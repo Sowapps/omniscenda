@@ -93,7 +93,10 @@ with tempfile.TemporaryDirectory() as tmp:
             payload = dict(views=views, routes=routes, readings=readings, auth=instance.root, recovery=recovery)
             sp.run(["node", tools / "visual.cjs", out], check=True,
                    timeout=3600 if args.all_readings else 600,
-                   env=dict(os.environ, OS_PRIVATE_PORT=str(port)), input=json.dumps(payload).encode())
+                   env={k: v for k, v in os.environ.items() if k in
+                        {"PATH", "PLAYWRIGHT_BROWSERS_PATH", "NODE_PATH", "LANG", "LC_ALL"}} |
+                       {"OS_PRIVATE_PORT": str(port), "HOME": tmp},
+                   input=json.dumps(payload).encode())
         print("PASS application-only install, repeat startup, public wiki and API, protected requests")
     finally:
         if record.exists():
