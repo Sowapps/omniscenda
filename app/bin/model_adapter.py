@@ -2,6 +2,7 @@
 
 from contextlib import contextmanager
 from decimal import Decimal, InvalidOperation
+import fcntl
 import json
 import math
 import os
@@ -12,6 +13,7 @@ import shutil
 import signal
 import stat
 import subprocess
+import tempfile
 import time
 
 
@@ -22,11 +24,8 @@ _MAX_WIRE = 32 * _MAX_BYTES
 _MAX_DEPTH = 24
 _MAX_SAFE_INT = 2**53 - 1
 _VERSION = "0.179.0"
-_CWD = "/scratch/work"
-_CLIENT_HOME = "/scratch/home/.codex"
-_BWRAP = Path("/usr/bin/bwrap")
 _PRLIMIT = Path("/usr/bin/prlimit")
-_HOST_ENV = {"LANG": "C.UTF-8", "PATH": "/usr/bin:/bin"}
+_SHUTDOWN_SECONDS = 8
 _UNKNOWN_TELEMETRY = {
     "context_window_tokens": None,
     "last_input_tokens": None,
@@ -45,8 +44,7 @@ def _client_binary():
         raise _Unavailable("codex_unavailable")
     binary = Path(candidate).resolve()
     if binary.name == "codex.js":
-        # Mount the npm package's native binary without mounting Node, its
-        # package tree or the home directory in which it was installed.
+        # Run the npm package's native binary directly, without Node.
         packages = binary.parents[1] / "node_modules" / "@openai"
         candidates = sorted(packages.glob(
             "codex-linux-*/vendor/*-unknown-linux-musl/bin/codex"
@@ -61,88 +59,112 @@ def _client_binary():
 
 @contextmanager
 def _service_auth():
-    """Only Codex reads its explicitly selected, owner-only credential."""
+    """Open the explicitly selected credential for private staging."""
     path = os.environ.get("OS_MODEL_AUTH_FILE")
     if not path:
         yield None
         return
     target = Path(path)
-    if not target.is_absolute() or target.resolve() != target or target.name != "auth.json":
-        raise _Unavailable("chatgpt_auth_file_invalid")
-    with target.open("rb") as source:
+    try:
+        if not target.is_absolute() or target.resolve() != target or target.name != "auth.json":
+            raise _Unavailable("chatgpt_auth_file_invalid")
+        fd = os.open(target, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK)
+    except (OSError, RuntimeError, ValueError):
+        raise _Unavailable("chatgpt_auth_file_invalid") from None
+    with os.fdopen(fd, "rb") as source:
         info = os.fstat(source.fileno())
         if not stat.S_ISREG(info.st_mode) or info.st_uid != os.geteuid() or info.st_mode & 0o077:
             raise _Unavailable("chatgpt_auth_file_invalid")
         yield source.fileno()
 
 
-def _sandbox(binary, auth_fd, online):
-    command = [
+@contextmanager
+def _stage_auth(auth_fd, client_home):
+    """Give the trusted client an immutable descriptor, never a credential file in /tmp."""
+    dest = os.memfd_create("model-service", os.MFD_CLOEXEC | os.MFD_ALLOW_SEALING)
+    try:
+        os.fchmod(dest, 0o600)
+        offset = 0
+        while offset <= _MAX_BYTES:
+            copied = os.sendfile(dest, auth_fd, offset, _MAX_BYTES + 1 - offset)
+            if not copied:
+                if offset == 0:
+                    raise _Unavailable("chatgpt_auth_file_invalid")
+                os.lseek(dest, 0, os.SEEK_SET)
+                fcntl.fcntl(dest, fcntl.F_ADD_SEALS,
+                            fcntl.F_SEAL_WRITE | fcntl.F_SEAL_GROW | fcntl.F_SEAL_SHRINK | fcntl.F_SEAL_SEAL)
+                (client_home / "auth.json").symlink_to(f"/proc/self/fd/{dest}")
+                yield dest
+                return
+            offset += copied
+        raise _Unavailable("chatgpt_auth_file_invalid")
+    finally:
+        os.close(dest)
+
+
+def _command(binary):
+    return [
         str(_PRLIMIT), "--core=0", f"--fsize={_MAX_WIRE}", "--",
-        str(_BWRAP), "--unshare-all", "--unshare-user", "--disable-userns",
-        "--cap-drop", "ALL", "--die-with-parent", "--clearenv",
-        "--hostname", "os-model-adapter", "--proc", "/proc", "--dev", "/dev",
-        "--size", str(32 * _MAX_BYTES), "--tmpfs", "/scratch",
-        "--dir", "/scratch/home", "--dir", _CLIENT_HOME, "--dir", "/scratch/tmp", "--dir", _CWD,
-        "--setenv", "HOME", "/scratch/home",
-        "--setenv", "TMPDIR", "/scratch/tmp", "--setenv", "PATH", "/empty",
-        "--setenv", "LANG", "C.UTF-8", "--ro-bind", str(binary), "/codex", "--chdir", _CWD,
-    ]
-    if auth_fd is not None:
-        command.extend(("--ro-bind", f"/proc/self/fd/{auth_fd}", f"{_CLIENT_HOME}/auth.json"))
-    if online:
-        # The service owns egress policy. The model has no network tool and
-        # never receives any host sockets. Only the trusted client uses DNS/TLS.
-        command.extend(("--share-net", "--ro-bind", "/etc/resolv.conf", "/etc/resolv.conf",
-                        "--ro-bind", "/etc/ssl/certs", "/etc/ssl/certs"))
-    return command + [
-        "--", "/codex", "app-server", "--listen", "stdio://", "--strict-config",
+        str(binary), "app-server", "--listen", "stdio://", "--strict-config",
+        "--disable", "shell_tool", "--disable", "unified_exec",
         "--disable", "multi_agent", "--disable", "multi_agent_v2",
         "--disable", "apps", "--disable", "plugins",
         "--disable", "browser_use", "--disable", "in_app_browser",
         "--config", 'forced_login_method="chatgpt"',
         "--config", 'cli_auth_credentials_store="file"',
         "--config", 'web_search="disabled"',
+        "--config", "mcp_servers={}",
+        "--config", 'sandbox_mode="read-only"',
+        "--config", 'approval_policy="never"',
     ]
 
 
 @contextmanager
-def _server(binary, auth_fd, *, online=False, timeout):
+def _server(binary, auth_fd, *, timeout):
     if timeout <= 0:
         raise _Unavailable("codex_timeout")
-    if not all(os.access(path, os.X_OK) for path in (_BWRAP, _PRLIMIT)):
-        raise _Unavailable("sandbox_unavailable")
+    if auth_fd is None:
+        raise _Unavailable("chatgpt_service_auth_unconfigured")
+    if not os.access(_PRLIMIT, os.X_OK):
+        raise _Unavailable("codex_limits_unavailable")
     deadline = time.monotonic() + timeout
-    with subprocess.Popen(
-        _sandbox(binary, auth_fd, online), cwd="/", env=_HOST_ENV,
-        start_new_session=True, pass_fds=() if auth_fd is None else (auth_fd,),
-        stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL,
-    ) as process:
-        clean_exit = False
+    with tempfile.TemporaryDirectory(prefix="os-model-adapter-", dir="/tmp") as directory:
+        root = Path(directory)
+        home, cwd, tmp = (root / name for name in ("home", "work", "tmp"))
+        client_home = home / ".codex"
+        for path in (home, cwd, tmp, client_home):
+            path.mkdir(mode=0o700)
+        env = {
+            "HOME": str(home), "CODEX_HOME": str(client_home),
+            "TMPDIR": str(tmp), "PATH": str(root / "empty"), "LANG": "C.UTF-8",
+        }
+        with _stage_auth(auth_fd, client_home) as descriptor:
+            process = subprocess.Popen(
+                _command(binary), cwd=cwd, env=env, start_new_session=True, close_fds=True,
+                pass_fds=(descriptor,), stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL,
+            )
         try:
-            yield _Stdio(process, deadline)
+            server = _Stdio(process, deadline, cwd, client_home)
+            yield server
+            server.finish(process)
         finally:
-            process.stdin.close()
-            process.stdin = None
             try:
-                # A final notification can fill the pipe while Codex is shutting down.
-                process.communicate(timeout=8)
-                clean_exit = process.returncode == 0
-            except subprocess.TimeoutExpired:
-                # The PID namespace reaps descendants even if they started
-                # their own process groups.
-                try:
-                    os.killpg(process.pid, signal.SIGKILL)
-                except ProcessLookupError:
-                    pass
-                process.wait()
-        if not clean_exit:
-            phase = "online" if online else "offline"
-            raise _Unavailable(f"codex_{phase}_exit_{process.returncode}")
+                # End the session's process group on error and reap its leader.
+                if process.returncode is None:
+                    try:
+                        os.killpg(process.pid, signal.SIGKILL)
+                    except ProcessLookupError:
+                        pass
+                    process.wait(timeout=_SHUTDOWN_SECONDS)
+            finally:
+                process.stdin.close()
+                process.stdout.close()
 
 
 class _Stdio:
-    def __init__(self, process, deadline):
+    def __init__(self, process, deadline, cwd, client_home):
+        self.cwd = str(cwd)
+        self.client_home = str(client_home)
         self.input_fd = process.stdin.fileno()
         self.output_fd = process.stdout.fileno()
         os.set_blocking(self.input_fd, False)
@@ -150,6 +172,22 @@ class _Stdio:
         self.buffer = bytearray()
         self.received = 0
         self.request_id = 0
+
+    def finish(self, process):
+        process.stdin.close()
+        self.deadline = time.monotonic() + _SHUTDOWN_SECONDS
+        # Drain final notifications with the same wire budget as the turn.
+        while True:
+            if self.output_fd not in self._ready():
+                continue
+            chunk = os.read(self.output_fd, 65536)
+            if not chunk:
+                break
+            self.received += len(chunk)
+            if self.received > _MAX_WIRE:
+                raise _Unavailable("codex_protocol_size_limit")
+        if process.wait(timeout=self._remaining()) != 0:
+            raise _Unavailable(f"codex_online_exit_{process.returncode}")
 
     def _remaining(self):
         remaining = self.deadline - time.monotonic()
@@ -232,7 +270,7 @@ def _initialize(server):
     match = re.match(r"os_model_adapter/([0-9]+\.[0-9]+\.[0-9]+)(?: |$)", agent)
     if not match or match[1] != _VERSION:
         raise _Unavailable("codex_protocol_version_unverified")
-    if result.get("codexHome") != _CLIENT_HOME or result.get("platformOs") != "linux":
+    if result.get("codexHome") != server.client_home or result.get("platformOs") != "linux":
         raise _Unavailable("codex_isolated_home_unverified")
     server.send({"method": "initialized"})
     return match[1]
@@ -248,9 +286,10 @@ def _chatgpt_account(server):
 
 
 def _start_thread(server, model):
+    cwd = server.cwd
     response = server.request("thread/start", {
         "model": model, "modelProvider": "openai", "allowProviderModelFallback": False,
-        "cwd": _CWD, "approvalPolicy": "never", "sandbox": "read-only",
+        "cwd": cwd, "approvalPolicy": "never", "sandbox": "read-only",
         "ephemeral": True, "isolatedDynamicTools": True, "dynamicTools": [],
         "baseInstructions": "Answer the task with a JSON object conforming to its response schema.",
         "developerInstructions": "Use only the supplied input. Do not request tools or delegate work.",
@@ -265,8 +304,8 @@ def _start_thread(server, model):
         or thread.get("gitInfo") is not None or thread.get("path") is not None
         or thread.get("parentThreadId") is not None or thread.get("forkedFromId") is not None
         or thread.get("environments") != [] or response.get("instructionSources") != []
-        or response.get("runtimeWorkspaceRoots") not in ([], [_CWD])
-        or response.get("cwd") != _CWD or thread.get("cwd") != _CWD
+        or response.get("runtimeWorkspaceRoots") not in ([], [cwd])
+        or response.get("cwd") != cwd or thread.get("cwd") != cwd
         or response.get("modelProvider") != "openai" or response.get("model") != model
         or thread.get("modelProvider") != "openai" or thread.get("model") != model
         or response.get("approvalPolicy") != "never" or type(sandbox) is not dict
@@ -363,12 +402,11 @@ class _Turn:
         if type(turn) is not dict or type(turn.get("items")) is not list:
             raise _Unavailable("codex_protocol_invalid")
         self._observe_id(turn.get("id"))
+        for item in turn["items"]:
+            self._item(item, False, snapshot=method == "turn/completed")
         if method == "turn/completed":
             if turn.get("status") != "completed" or turn.get("error") is not None:
                 raise _Unavailable("codex_turn_rejected")
-            # A terminal snapshot can repeat an already observed compaction.
-            for item in turn["items"]:
-                self._item(item, False, snapshot=True)
             self.completed = True
 
     def run(self, server, prompt, schema, effort):
@@ -377,12 +415,14 @@ class _Turn:
             "outputSchema": schema, "effort": effort, "environments": [], "serviceTierForTurn": "default",
         }, self.notification)
         turn = result.get("turn")
-        if type(turn) is not dict:
+        if type(turn) is not dict or type(turn.get("items")) is not list:
             raise _Unavailable("codex_protocol_invalid")
         self._observe_id(turn.get("id"))
         self.turn_id = turn["id"]
         if turn.get("status") not in ("inProgress", "completed") or turn.get("error") is not None:
             raise _Unavailable("codex_turn_rejected")
+        for item in turn["items"]:
+            self._item(item, False, snapshot=turn["status"] == "completed")
         while not self.completed:
             self.notification(server.read())
         answer = self.final if self.final is not None else self.unphased_answer
@@ -401,13 +441,11 @@ def check() -> dict:
         if not os.environ.get("OS_MODEL_AUTH_FILE"):
             raise _Unavailable("chatgpt_service_auth_unconfigured")
         binary = _client_binary()
-        with _service_auth() as fd, _server(binary, fd, online=fd is not None, timeout=15) as server:
+        with _service_auth() as fd, _server(binary, fd, timeout=15) as server:
             status["version"] = _initialize(server)
             thread_id = _start_thread(server, _model("provider-default"))
             server.request("thread/unsubscribe", {"threadId": thread_id})
             status["isolated_dynamic_tools"] = True
-            if fd is None:
-                raise _Unavailable("chatgpt_service_auth_unconfigured")
             status["chatgpt_account"] = _chatgpt_account(server)
             if not status["chatgpt_account"]:
                 raise _Unavailable("chatgpt_account_unverified")
@@ -450,11 +488,19 @@ def _capacity(server, *, observation=False):
 
 
 def capacity(*, observation=False):
-    with _service_auth() as fd, _server(_client_binary(), fd, online=True, timeout=12) as server:
-        _initialize(server)
-        if fd is None or not _chatgpt_account(server):
-            raise _Unavailable("chatgpt_account_unverified")
-        return _capacity(server, observation=observation)
+    try:
+        with _service_auth() as fd:
+            if fd is None:
+                raise _Unavailable("chatgpt_service_auth_unconfigured")
+            with _server(_client_binary(), fd, timeout=12) as server:
+                _initialize(server)
+                if not _chatgpt_account(server):
+                    raise _Unavailable("chatgpt_account_unverified")
+                return _capacity(server, observation=observation)
+    except _Unavailable:
+        raise
+    except (OSError, RuntimeError, subprocess.SubprocessError, OverflowError, ValueError, KeyError, TypeError):
+        raise RuntimeError("The isolated Codex process failed.") from None
 
 
 def _json_scalar(value):
@@ -600,7 +646,7 @@ def invoke(prompt: str, schema: dict, model: str, effort: str, timeout: int, *, 
         with _service_auth() as fd:
             if fd is None:
                 raise _Unavailable("chatgpt_service_auth_unconfigured")
-            with _server(binary, fd, online=True, timeout=timeout) as server:
+            with _server(binary, fd, timeout=timeout) as server:
                 _initialize(server)
                 if not _chatgpt_account(server):
                     raise _Unavailable("chatgpt_account_unverified")

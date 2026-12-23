@@ -2,7 +2,13 @@
 
 ## Engineering assignments
 
+[Host checks](../../../tools/dev/check-host.py) derive Claude flags from the same [native arguments](../../../tools/dev/agents/claude-options.py) as the quota probe and reviewer. Neither development client requires a project isolation wrapper. The separate [role tests](../../../tools/dev/tests/role-boundaries.py) verify mailbox and delegated credential rules. These optional operator utilities use Linux namespaces on a compatible host and do not launch the model client.
+
 The [supervisor](../../../tools/dev/agents/README.md) runs bounded native Codex assignments or tool-free Claude reviews with explicit public input. Unknown readings are recorded and do not stop work. Confirmed exhaustion blocks new work and stops the affected running client. The native client must confirm that extra usage is disabled before a Claude review. A subsequent indication of enabled billing halts it. Missing numeric windows alone do not prevent review. A successful report still needs independent disposition. After loss of the coordinator, the supervisor can reconcile a completed Codex attempt with its original mandate, worker receipt, exact report, verified session closure and free locks. A missing or mismatched receipt remains uncertain. Recovery preserves the original status and records the result separately. A stopped supervisor may have written a complete terminal pending file before the final status replacement. Recovery verifies ownership, regular file type, mandate and items, state, exit, time, report size, usage and the structure of each available quota window. Its separate record binds both the worker receipt and any terminal pending bytes. The status command exposes the reconciled client outcome only after verifying that record for the same attempt. An ambiguous pending file or a changed report leaves the attempt unresolved.
+
+## Acquisition client
+
+Use the platform root and the same absolute private `OS_PRIVATE_HOME` as the service. In addition to the application dependencies, use Python 3.12+ with PyYAML. The [native acquisition provider](../../../app/manual/provider.md) requires Linux, prlimit and Codex 0.179.0. Select a dedicated owner-only credential with `OS_MODEL_AUTH_FILE`. Only the client receives an immutable descriptor for the selected identity. The native read-only thread must confirm that its tools have no network access and its environment list is empty. A private temporary client home is discarded after each call. There is no API billing fallback.
 
 ## Engineering forecasts
 

@@ -4,6 +4,7 @@ from datetime import datetime, timezone
 import json
 import os
 from pathlib import Path
+import runpy
 import signal
 import stat
 import subprocess as sp
@@ -63,11 +64,8 @@ def subscription_status():
                                                 "skip_behaviors": True}))]
     env = {k: os.environ[k] for k in ("PATH", "USER", "HOME", "LANG") if k in os.environ}
     with tempfile.TemporaryDirectory() as work:
-        result = sp.run(["claude", "--print", "--restricted", "--tools", "",
-                         "--permission-mode", "dontAsk", "--strict-mcp-config", "--mcp-config",
-                         '{"mcpServers":{}}', "--no-session-persistence", "--verbose",
-                         "--input-format", "stream-json", "--output-format", "stream-json",
-                         "--settings", '{"disableAllHooks":true,"forceLoginMethod":"claudeai"}'],
+        native = runpy.run_path(str(Path(__file__).with_name("claude-options.py")))["options"]
+        result = sp.run(["claude", *native()],
                         input="".join(json.dumps(r) + "\n" for r in requests), cwd=work, env=env,
                         capture_output=True, timeout=12, text=True, check=True)
     for line in result.stdout.splitlines():

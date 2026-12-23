@@ -4,10 +4,11 @@ import os
 from pathlib import Path
 import runpy
 import sys
+import tempfile
 import time
 import unittest
 from contextlib import contextmanager, nullcontext
-from unittest.mock import patch
+from unittest.mock import Mock, patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "bin"))
 import model_adapter as provider
@@ -18,6 +19,8 @@ fixtures = runpy.run_path(str(Path(__file__).with_name("v1-runner.py")))
 
 
 class Service:
+    cwd = "/fixture/work"
+    client_home = "/fixture/home/.codex"
     used = 5
     turns = 0
     usage = {"total": {"totalTokens": 12}}
@@ -31,7 +34,7 @@ class Service:
     def request(self, method, params, notify=None):
         if method == "initialize":
             return {"userAgent": "os_model_adapter/0.179.0", "platformOs": "linux",
-                    "codexHome": "/scratch/home/.codex"}
+                    "codexHome": self.client_home}
         if method == "account/read":
             assert params["refreshToken"] is False
             return {"requiresOpenaiAuth": True, "account": {"type": "chatgpt"}}
@@ -39,7 +42,8 @@ class Service:
             return {"rateLimits": {"primary": {"usedPercent": self.used,
                 "resetsAt": int(time.time()) + 600, "windowDurationMins": 300}}}
         if method == "thread/start":
-            assert params["dynamicTools"] == [] and params["ephemeral"]
+            assert params["dynamicTools"] == [] and params["isolatedDynamicTools"]
+            assert params["environments"] == [] and params["ephemeral"]
             assert params["sandbox"] == "read-only" and params["approvalPolicy"] == "never"
             thread = dict(id="sample", turns=[], ephemeral=True, environments=[],
                           **{k: params[k] for k in ("cwd", "modelProvider", "model")})
@@ -48,6 +52,7 @@ class Service:
         if method == "thread/unsubscribe":
             return {}
         assert method == "turn/start"
+        assert params["environments"] == []
         self.turns += 1
         props = params["outputSchema"]["properties"]
         answer = ({"binding": props["binding"]["const"], "claims": [], "gaps": ["Missing"]}
@@ -172,7 +177,172 @@ class Integration(unittest.TestCase):
     def test_unconfigured_never_spawns(self):
         with patch.dict(os.environ, {}, clear=True), patch.object(provider, "_server") as server:
             self.assertFalse(provider.check()["available"])
+            with self.assertRaisesRegex(RuntimeError, "chatgpt_service_auth_unconfigured"):
+                provider.capacity()
             server.assert_not_called()
+
+    def test_native_thread_rejects_weakened_controls(self):
+        service = Service()
+        request = service.request
+        for field, value in (
+            ("isolatedDynamicTools", False),
+            ("sandbox", {"type": "readOnly", "networkAccess": True}),
+            ("instructionSources", ["synthetic-instruction"]),
+            ("runtimeWorkspaceRoots", ["/unexpected"]),
+        ):
+            def changed(method, params, notify=None):
+                result = request(method, params, notify)
+                if method == "thread/start":
+                    result[field] = value
+                return result
+
+            with self.subTest(field=field), patch.object(service, "request", side_effect=changed):
+                with offline_service(service):
+                    self.assertEqual(provider.check()["blockers"], ["codex_isolated_thread_unverified"])
+        self.assertEqual(service.turns, 0)
+
+    def test_turn_start_rejects_tool_in_response_snapshot(self):
+        service = Mock()
+        service.request.return_value = {"turn": {
+            "id": "turn", "status": "inProgress", "items": [{"type": "mcpToolCall"}],
+        }}
+        with self.assertRaisesRegex(RuntimeError, "codex_unexpected_turn_item"):
+            provider._Turn("sample").run(service, "fixture", {}, "low")
+
+
+class NativeLaunch(unittest.TestCase):
+    def setUp(self):
+        source_dir = self.enterContext(tempfile.TemporaryDirectory())
+        self.source = Path(source_dir) / "auth.json"
+        self.source.touch(mode=0o600)
+        self.source.write_bytes(b"synthetic-auth-marker")
+        self.enterContext(patch.dict(os.environ, {
+            "OS_MODEL_AUTH_FILE": str(self.source), "OS_MODEL_NAME": "sample",
+            "HOME": "/unusable-profile", "CODEX_HOME": "/unusable-client-home",
+            "OPENAI_API_KEY": "synthetic-environment-marker",
+        }, clear=True))
+        self.enterContext(patch.object(provider, "_client_binary", return_value="/synthetic/codex"))
+        self.enterContext(patch.object(provider.os, "access", return_value=True))
+        self.spawn = self.enterContext(patch.object(provider.subprocess, "Popen"))
+        self.kill = self.enterContext(patch.object(provider.os, "killpg"))
+
+    def attach_process(self, output=b"", exit_code=0):
+        reader, writer = os.pipe()
+        with os.fdopen(writer, "wb") as stream:
+            stream.write(output)
+        stdout = self.enterContext(os.fdopen(reader, "rb"))
+        reader, writer = os.pipe()
+        self.enterContext(os.fdopen(reader, "rb"))
+        stdin = self.enterContext(os.fdopen(writer, "wb"))
+        process = Mock(pid=1234, returncode=None, stdin=stdin, stdout=stdout)
+
+        def wait(*, timeout):
+            self.assertGreater(timeout, 0)
+            process.returncode = exit_code
+            return exit_code
+
+        process.wait.side_effect = wait
+        self.spawn.return_value = process
+        return process
+
+    def test_native_command_stages_only_selected_state_and_reaps(self):
+        process = self.attach_process(b'{"method":"final-notification"}\n')
+        with provider._service_auth() as fd:
+            with provider._server("/synthetic/codex", fd, timeout=1) as server:
+                args, options = self.spawn.call_args
+                command = args[0]
+                self.assertEqual(command[1:8], ["--core=0", f"--fsize={provider._MAX_WIRE}", "--",
+                    "/synthetic/codex", "app-server", "--listen", "stdio://"])
+                self.assertEqual(command[8], "--strict-config")
+                flags = set(zip(command[9::2], command[10::2], strict=True))
+                for feature in ("shell_tool", "unified_exec", "multi_agent", "multi_agent_v2",
+                                "apps", "plugins", "browser_use", "in_app_browser"):
+                    self.assertIn(("--disable", feature), flags)
+                for config in ('web_search="disabled"', "mcp_servers={}", 'sandbox_mode="read-only"',
+                               'approval_policy="never"', 'forced_login_method="chatgpt"'):
+                    self.assertIn(("--config", config), flags)
+                self.assertEqual(set(options["env"]), {"HOME", "CODEX_HOME", "TMPDIR", "PATH", "LANG"})
+                self.assertTrue(options["close_fds"] and options["start_new_session"])
+                self.assertEqual(len(options["pass_fds"]), 1)
+                self.assertEqual(options["stderr"], provider.subprocess.DEVNULL)
+                self.assertEqual(str(options["cwd"]), server.cwd)
+                staged = Path(server.client_home) / "auth.json"
+                root = staged.parents[2]
+                self.assertEqual(root.stat().st_mode & 0o777, 0o700)
+                self.assertEqual(os.readlink(staged), f"/proc/self/fd/{options['pass_fds'][0]}")
+                self.assertNotIn(str(self.source), str(self.spawn.call_args))
+            self.assertFalse(root.exists())
+        self.assertEqual(self.source.read_bytes(), b"synthetic-auth-marker")
+        self.assertTrue(process.stdin.closed and process.stdout.closed)
+        process.wait.assert_called_once()
+        self.kill.assert_not_called()
+
+    def test_selected_identity_is_sealed_and_never_stored_in_the_temporary_tree(self):
+        with tempfile.TemporaryDirectory() as home, provider._service_auth() as fd:
+            link = Path(home) / "auth.json"
+            with provider._stage_auth(fd, Path(home)):
+                self.assertTrue(link.is_symlink())
+                self.assertEqual(link.stat().st_mode & 0o777, 0o600)
+                self.assertEqual(link.read_bytes(), b"synthetic-auth-marker")
+                with self.assertRaises(PermissionError):
+                    link.write_bytes(b"blocked")
+            self.assertFalse(link.exists())
+
+    def test_failures_remove_staged_state_and_redact_spawn_errors(self):
+        def failed_spawn(command, **options):
+            self.root = options["cwd"].parent
+            raise OSError("private synthetic detail")
+
+        self.spawn.side_effect = failed_spawn
+        self.assertEqual(provider.check()["blockers"], ["isolated_probe_failed"])
+        self.assertFalse(self.root.exists())
+        with self.assertRaisesRegex(RuntimeError, r"^The isolated Codex process failed\.$"):
+            provider.capacity()
+        self.assertFalse(self.root.exists())
+
+    def test_unsafe_credential_is_rejected_before_spawn(self):
+        self.source.chmod(0o644)
+        self.assertEqual(provider.check()["blockers"], ["chatgpt_auth_file_invalid"])
+        self.source.chmod(0o600)
+        with patch.object(provider, "_MAX_BYTES", 1):
+            self.assertEqual(provider.check()["blockers"], ["chatgpt_auth_file_invalid"])
+        self.spawn.assert_not_called()
+
+    def test_client_tool_request_closes_and_reaps_the_session(self):
+        process = self.attach_process(b'{"id":42,"method":"item/commandExecution/requestApproval"}\n')
+        with self.assertRaisesRegex(RuntimeError, "codex_requested_client_action"):
+            provider.capacity()
+        self.kill.assert_called_once_with(process.pid, provider.signal.SIGKILL)
+        process.wait.assert_called_once()
+        self.assertTrue(process.stdin.closed and process.stdout.closed)
+        self.assertFalse(self.spawn.call_args.kwargs["cwd"].parent.exists())
+
+    def test_failed_shutdown_is_rejected_and_cleans_up(self):
+        for error, output, exit_code, wire_limit in (
+            ("codex_online_exit_2", b"", 2, provider._MAX_WIRE),
+            ("codex_protocol_size_limit", b"private synthetic overflow", 0, 4),
+        ):
+            with self.subTest(error=error):
+                process = self.attach_process(output, exit_code)
+                with patch.object(provider, "_MAX_WIRE", wire_limit), provider._service_auth() as fd:
+                    with self.assertRaisesRegex(RuntimeError, error):
+                        with provider._server("/synthetic/codex", fd, timeout=1):
+                            pass
+                self.assertTrue(process.stdin.closed and process.stdout.closed)
+                process.wait.assert_called_once()
+                self.assertFalse(self.spawn.call_args.kwargs["cwd"].parent.exists())
+
+    def test_shutdown_timeout_kills_reaps_and_removes_state(self):
+        process = self.attach_process()
+        process.wait.side_effect = [provider.subprocess.TimeoutExpired("synthetic", 8), -9]
+        with provider._service_auth() as fd:
+            with self.assertRaises(provider.subprocess.TimeoutExpired):
+                with provider._server("/synthetic/codex", fd, timeout=1):
+                    pass
+        self.kill.assert_called_once_with(process.pid, provider.signal.SIGKILL)
+        self.assertEqual(process.wait.call_count, 2)
+        self.assertTrue(process.stdin.closed and process.stdout.closed)
+        self.assertFalse(self.spawn.call_args.kwargs["cwd"].parent.exists())
 
 
 if __name__ == "__main__":

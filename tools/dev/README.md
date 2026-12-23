@@ -22,7 +22,9 @@ The command prints local commit IDs. It neither pushes nor merges. Retain the pr
 |---|---|
 | `python3 -IB tools/dev/docs.py check` | Read registry, views and local document links. No account. |
 | `python3 -IB tools/dev/docs.py find A19` | Show related commands, routes, fields and views as JSON. No account. |
-| `python3 -IB tools/dev/check-host.py --agents` | Local binaries, client options and checkout. Add --access for GitHub write grant and client login. Use --claude only for that provider. |
+| `python3 -IB tools/dev/check-host.py --agents` | Local binaries, client options and checkout. Add --access for GitHub write grant and client login. Use --claude to check its native review and quota options. |
+| `python3 -IB tools/dev/tests/host-clients.py` | Exercise client prerequisite checks without a live call. |
+| `python3 -IB tools/dev/tests/role-boundaries.py` | Test the mailbox and delegated role contracts with synthetic files and intercepted processes. |
 | `python3 -IB tools/dev/tests/supervisor.py` | Simulated initial binding and concurrent terminal resume. No provider traffic. |
 | `python3 -IB tools/dev/tests/coordinator.py` | Dedicated tmux sockets, concurrent session isolation, deadline, quota stop and model selection. No provider traffic. |
 | `python3 -IB tools/dev/tests/mission.py` | Git archive, mock client, launch locks, quota ordering and final receipts. No provider traffic. |

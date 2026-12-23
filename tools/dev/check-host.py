@@ -3,6 +3,7 @@ import argparse
 import importlib.util
 import os
 from pathlib import Path
+import re
 import runpy
 import shutil
 import subprocess as sp
@@ -14,7 +15,7 @@ parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument("--agents", action="store_true", help="Check Codex development clients")
 parser.add_argument("--access", action="store_true", help="Also verify GitHub and client login")
 parser.add_argument("--browser", action="store_true", help="Check the Playwright browser cache")
-parser.add_argument("--claude", action="store_true", help="Check the optional isolated client")
+parser.add_argument("--claude", action="store_true", help="Check native Claude review and usage options")
 args = parser.parse_args()
 missing = []
 
@@ -65,11 +66,16 @@ if args.access:
     check("GitHub repository write grant", output("gh", "api", "repos/Sowapps/omniscenda",
           "--jq", "select(.permissions.push == true) | .full_name") == "Sowapps/omniscenda")
 if args.claude:
-    check("Claude", output("claude", "--version"))
-    check("Bubblewrap user namespaces", output("bwrap", "--unshare-all", "--share-net",
-          "--die-with-parent", "--ro-bind", "/usr", "/usr", "--symlink", "usr/lib", "/lib",
-          "--symlink", "usr/lib64", "/lib64", "--proc", "/proc", "--dev", "/dev",
-          "--", "/usr/bin/printf", "ready") == "ready")
+    version = output("claude", "--version")
+    check("Claude", version)
+    native = runpy.run_path(str(DEV / "agents/claude-options.py"))["options"]
+    required = {flag for flag in native() + native(dict(model="", effort="")) if flag.startswith("--")}
+    help_text = output("claude", "--help") if version else ""
+    declared = set(re.findall(r"^[ \t]*(?:-\w,[ \t]+)?(--[a-z][a-z0-9-]*)(?=[\s,=]|$)",
+                              help_text, re.MULTILINE))
+    check("Claude native review and usage options", required <= declared)
+    if help_text and required - declared:
+        print("INFO  Claude options missing from help: " + ", ".join(sorted(required - declared)))
 if args.browser:
     check("Node and Playwright", output("node", str(DEV / "tests/wiki.cjs"), "--check") == "ready")
 sys.exit(1 if missing else 0)
