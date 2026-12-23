@@ -1,0 +1,91 @@
+{
+  "article": {
+    "allowed": true,
+    "facts": [
+      {
+        "id": "measure",
+        "label": "Grandeurs qui se superposent",
+        "reason": "",
+        "refs": [
+          "source-bc1222da12180c92ba755921"
+        ],
+        "status": "documented",
+        "value": "Les champs électriques des ondes lumineuses"
+      }
+    ],
+    "id": "article-f02fb66867aae74557f1c8fe",
+    "kind": "subject",
+    "lang": "fr",
+    "lead": "Dans une interférence lumineuse, les champs électriques des ondes qui se recouvrent s’additionnent, et leur déphasage détermine où l’intensité augmente ou diminue.",
+    "leadRefs": [
+      "source-bc1222da12180c92ba755921"
+    ],
+    "policy": {
+      "attribution": "Interférence lumineuse",
+      "export": false,
+      "quote": false,
+      "read": true,
+      "reference": true,
+      "revoked": false
+    },
+    "published": true,
+    "relations": [],
+    "revision": 1,
+    "sections": [
+      {
+        "heading": "Formation des franges",
+        "id": "sec-1",
+        "refs": [
+          "source-bc1222da12180c92ba755921"
+        ],
+        "text": "Lorsque deux faisceaux se croisent, leur déphasage peut varier d’un point à l’autre de l’écran. Cette variation produit une alternance de zones claires et sombres."
+      },
+      {
+        "heading": "Intensité dans une frange claire ou sombre",
+        "id": "sec-2",
+        "refs": [
+          "source-bc1222da12180c92ba755921"
+        ],
+        "text": "Deux faisceaux cohérents, légèrement inclinés l’un par rapport à l’autre, ont la même fréquence, la même polarisation et chacun une intensité I. Dans le modèle scalaire idéal, en phase, l’amplitude double et l’intensité vaut 4I. En opposition de phase, les champs s’annulent localement et l’intensité vaut zéro."
+      },
+      {
+        "heading": "Stabilité et contraste",
+        "id": "sec-3",
+        "refs": [
+          "source-bc1222da12180c92ba755921"
+        ],
+        "text": "Des franges stables exigent une cohérence de phase suffisante pendant la mesure et des polarisations non orthogonales. Un contraste plus faible réduit l’écart entre zones claires et sombres. L’interférence redistribue l’énergie lumineuse entre ces zones."
+      }
+    ],
+    "slug": "article-f02fb66867aae74557f1c8fe",
+    "sources": [
+      {
+        "edition": "Relevé documentaire du 23 décembre 2026",
+        "id": "source-bc1222da12180c92ba755921",
+        "locator": "https://www.rp-photonics.com/interference.html — Début, conditions et figure 1, discussion des amplitudes et de l’énergie",
+        "policy": {
+          "attribution": "Rüdiger Paschotta · Interference · RP Photonics Encyclopedia · Relevé documentaire du 23 décembre 2026",
+          "export": false,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "Rüdiger Paschotta · Interference · RP Photonics Encyclopedia · Relevé documentaire du 23 décembre 2026",
+        "url": ""
+      }
+    ],
+    "title": "Interférence lumineuse",
+    "type": "Optique",
+    "variants": {}
+  },
+  "history": [
+    {
+      "at": "2026-12-23T17:14:34+00:00",
+      "id": "article-f02fb66867aae74557f1c8fe",
+      "op": "correct",
+      "revision": 1
+    }
+  ],
+  "versions": []
+}

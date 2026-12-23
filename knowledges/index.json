@@ -373,6 +373,16 @@
       ]
     ],
     [
+      "interference-lumineuse",
+      "article-f02fb66867aae74557f1c8fe",
+      "article-f02fb66867aae74557f1c8fe.json",
+      [
+        "article",
+        "history",
+        "versions"
+      ]
+    ],
+    [
       "intervalle-de-confiance",
       "article-a5298034c6ead926b6e934a8",
       "article-a5298034c6ead926b6e934a8.json",
@@ -1543,6 +1553,7 @@
     "article-eddc1da0ee1348ab38e08651": "techniques/mecanismes",
     "article-eee0d6f05eb14b3dc4c7743d": "techniques/mecanismes",
     "article-f010d700caec54c92867dcfe": "informatique/rfc",
+    "article-f02fb66867aae74557f1c8fe": "physique/optique",
     "article-f0407dbff912e6f9a3695935": "techniques/ascenseurs",
     "article-f1d55dc9cf036841aabb9d35": "architecture/monuments",
     "article-f1fa96925deee379f7343acd": "geographie/lacs",
