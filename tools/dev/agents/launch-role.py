@@ -28,12 +28,8 @@ def command(job, work, interactive):
     require(exe is not None, 'Selected client unavailable')
     if engine=='claude':
         require(job['type']=='reviewer' and not interactive,'Claude is available for batch review only')
-        return [exe,'--print','--restricted','--output-format','json','--no-session-persistence',
-                '--tools','','--strict-mcp-config','--mcp-config','{"mcpServers":{}}',
-                '--setting-sources','','--settings',json.dumps(dict(
-                    disableAllHooks=True, forceLoginMethod='claudeai', claudeMdExcludes=['/**'])),
-                '--disable-slash-commands','--permission-mode','dontAsk',
-                '--model',job['model'],'--effort',job['effort']]
+        native = runpy.run_path(str(Path(__file__).with_name("claude-options.py")))["options"]
+        return [exe, *native(job)]
     cli=[exe] if interactive else [exe,'exec','--ephemeral','--json','--skip-git-repo-check']
     cli+=options('' if interactive else 'exec',exe)
     mode='read-only' if job['type']=='reviewer' else 'workspace-write'

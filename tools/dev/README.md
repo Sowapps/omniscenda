@@ -22,11 +22,14 @@ The command prints local commit IDs. It neither pushes nor merges. Retain the pr
 |---|---|
 | `python3 -IB tools/dev/docs.py check` | Read registry, views and local document links. No account. |
 | `python3 -IB tools/dev/docs.py find A19` | Show related commands, routes, fields and views as JSON. No account. |
-| `python3 -IB tools/dev/check-host.py --agents` | Local binaries, client options and checkout. Add --access for GitHub write grant and client login. Use --claude only for that provider. |
+| `python3 -IB tools/dev/check-host.py --agents` | Local binaries, client options and checkout. Add --access for GitHub write grant and client login. Use --claude to check its native review and quota options. |
+| `python3 -IB tools/dev/tests/host-clients.py` | Exercise client prerequisite checks without a live call. |
+| `python3 -IB tools/dev/tests/role-boundaries.py` | Test the mailbox and delegated role contracts with synthetic files and intercepted processes. |
 | `python3 -IB tools/dev/tests/supervisor.py` | Simulated initial binding and concurrent terminal resume. No provider traffic. |
 | `python3 -IB tools/dev/tests/coordinator.py` | Dedicated tmux sockets, concurrent session isolation, deadline, quota stop and model selection. No provider traffic. |
 | `python3 -IB tools/dev/tests/mission.py` | Git archive, mock client, launch locks, quota ordering and final receipts. No provider traffic. |
 | `node --test tools/dev/tests/requests.cjs` | Synthetic personal and review views in French and English, including unavailable references. |
+| `python3 -IB tools/dev/tests/container.py` | Validate the committed container definition with Compose offline. Add `--run` only on a designated local rootless engine with access to Ubuntu packages and locked dependencies. See the [container guide](../../docker/README.md). Builds a disposable image, recreates the service, exercises both reader policies, isolated media and offline recovery, then drops its own test project and volume. No gateway or production traffic. |
 | `python3 -IB tools/dev/tests/checkout.py --browser` | Disposable app-only Composer install from HEAD, anonymous and protected HTTP probes, optional Node.js and Playwright check. The test owns its listener. |
 | `python3 -B tools/verify-v1.py --list` | [Offline application suites](#v1-application-suites). |
 | `python3 -IB tools/dev/tests/verify-v1.py` | Synthetic verifier checks with a local archive. No Git checkout or Composer dependencies required. |

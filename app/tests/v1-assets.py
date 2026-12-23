@@ -281,10 +281,9 @@ class CustodyTests(unittest.TestCase):
         fragment = dict(kind="region", revision=1, x=4, y=1, width=3, height=2)
         output, data = self.project(self.reviewed(row, fragment=fragment))
         self.assertEqual(output["dimensions"], {"width": 3, "height": 2})
-        pixels = assets.media_tool("ffmpeg", ["-v", "error", *assets.input_args("image/png"),
-                                   "-pix_fmt", "rgb24", "-f", "rawvideo", "pipe:1"],
-                                   data, time.monotonic() + 10)
-        self.assertEqual(pixels, b"\x00\xff\x00" * 6)
+        from PIL import Image
+        with Image.open(BytesIO(data), formats=["PNG"]) as image:
+            self.assertEqual(image.convert("RGB").tobytes(), b"\x00\xff\x00" * 6)
         for invalid in (dict(fragment, x=0, y=0, width=8, height=6), dict(fragment, x=7)):
             with self.assertRaises(Problem):
                 self.project(self.reviewed(row, fragment=invalid))
@@ -360,14 +359,14 @@ class CustodyTests(unittest.TestCase):
         self.assertEqual(denied.exception.status, 503)
 
     def test_pdf_refusal_when_poppler_is_missing(self):
-        if Path("/usr/bin/pdfinfo").is_file() and Path("/usr/bin/pdftoppm").is_file():
-            self.skipTest("Poppler is installed")
-        with self.assertRaises(Problem) as denied:
+        with patch.object(assets.wire, "endpoint", return_value=None), \
+                patch.object(assets.os, "access", return_value=False), self.assertRaises(Problem) as denied:
             self.call(self.request(pdf(), "application/pdf"))
         self.assertEqual(denied.exception.status, 503)
 
-    @unittest.skipUnless(all(Path("/usr/bin", tool).is_file() for tool in ("pdfinfo", "pdftoppm")),
-                         "Poppler is unavailable")
+    @unittest.skipUnless(assets.wire.endpoint() is not None or
+                         all(Path("/usr/bin", tool).is_file() for tool in ("pdfinfo", "pdftoppm")),
+                         "No local Poppler or media service")
     def test_pdf_page_and_passive_whole(self):
         raw = pdf()
         row = self.call(self.request(raw, "application/pdf"))
@@ -389,6 +388,10 @@ class CustodyTests(unittest.TestCase):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--work-dir", required=True, type=Path)
+    parser.add_argument("--require-all", action="store_true", help="Reject skipped qualification cases")
     options, arguments = parser.parse_known_args()
     CustodyTests.work_dir = options.work_dir.resolve()
-    unittest.main(argv=[sys.argv[0], *arguments])
+    result = unittest.main(argv=[sys.argv[0], *arguments], exit=False).result
+    if options.require_all and (result.skipped or not result.testsRun):
+        sys.exit("Required media cases were skipped or missing.")
+    sys.exit(0 if result.wasSuccessful() else 1)
