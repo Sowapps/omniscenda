@@ -15,7 +15,7 @@ from v1_campaign import LocalAPI, run_next
 from v1_core import Problem
 
 
-class Campaign(unittest.TestCase):
+class CampaignFixture(unittest.TestCase):
     def setUp(self):
         old = os.umask(0o077)
         self.addCleanup(os.umask, old)
@@ -77,16 +77,45 @@ class Campaign(unittest.TestCase):
         data = json.loads(prompt)
         self.turns.append(data.get("role", "author"))
         usage.update(requests=1, total_tokens=90)
+        from v1_coverage import required
+        coverage = [dict(question=q, status="covered", reason="The lead identifies the object.", claimIds=["dome"])
+                    for q in data.get("questions", required({}))]
         if "binding" in data:
-            return dict(binding=data["binding"], claims=[dict(id="dome", kind="attribution", heading="",
+            return dict(binding=data["binding"], coverage=coverage, claims=[dict(id="dome", kind="attribution", heading="",
                         text="Le registre mentionne une coupole.", evidence=[self.evidence]),
                         dict(id="scope", kind="attribution", heading="Inventaire",
                              text="La coupole abrite un télescope fictif.", evidence=[self.evidence])], gaps=[])
-        return dict(approve=True, reasons=["The supplied record supports the attribution."] * len(data["claims"]))
+        return dict(approve=True, coverage=coverage, reasons=["The supplied record supports the attribution."] * len(data["claims"]))
 
     def tick(self, invoke=None):
         return run_next(self.team, "general", self.selected, invoke=invoke or self.provider)
 
+    def coverage(self):
+        return self.app.call(self.author, "A03", id=next(iter(self.selected)))["coverage"]
+
+    def commission_revision(self, article, title="Observatoire fictif", revision=1):
+        prior = self.app.call(self.author, "A03", id=next(iter(self.selected)))["plan"]
+        fields = ("scope", "sources", "claims", "provider", "sourcePolicy", "roleRevisions",
+                  "execution", "recurrence", "timeZone", "deadline", "limits", "schedule")
+        data = {k:prior[k] for k in fields}
+        # Use the caller-facing local calendar, never generated occurrence properties.
+        data["schedule"] = {k:data["schedule"][k] for k in
+                            ("startLocal", "amount", "windowSeconds", "priority", "exceptions")}
+        row = self.app.call(self.author, "A01", topic=title, questions=["Quel instrument est décrit ?"],
+                            enrich=dict(id=article, revision=revision), **data)
+        approved = self.app.decide(self.team["reviewer"].key, dict(revision=1, reviewId=row["review"]["id"]),
+                                   "plan", row["plan"]["id"], data["claims"])["subject"]
+        self.selected = {approved["id"]: approved["revision"]}
+
+    def supplement(self, *args, **kwargs):
+        reply = self.provider(*args, **kwargs)
+        if "claims" in reply:
+            reply["claims"][0]["text"] = "La coupole abrite un instrument."
+            reply["claims"][1].update(heading="Instrumentation", text="Le registre mentionne un télescope.")
+        return reply
+
+
+class Campaign(CampaignFixture):
     def test_lead_without_a_supported_section_is_held(self):
         def incomplete(*args, **kwargs):
             result = self.provider(*args, **kwargs)
@@ -132,7 +161,7 @@ class Campaign(unittest.TestCase):
         count = []
         def intervene(run, role, operation, **data):
             if operation == "D13":
-                count.append(operation)
+                count.append(data)
                 if len(count) == 2:
                     self.app.call(self.app.root, "A06", id=run.plan["id"], revision=run.plan["revision"],
                                   reason="Pause before publication")
@@ -140,6 +169,8 @@ class Campaign(unittest.TestCase):
         with patch.object(EditorialRun, "act", intervene):
             self.assertEqual(self.tick()["status"], "reconcile")
         self.assertEqual(len(count), 2)
+        with self.assertRaisesRegex(Problem, "paused"):
+            self.team["validator"]("D13", dict(count[-1], domain="general"), "resume-paused")
         self.assertEqual(self.tick()["status"], "blocked")
         self.assertEqual(len(self.turns), 3)
         from v1_public import snapshot
@@ -233,6 +264,26 @@ class Campaign(unittest.TestCase):
         state = json.loads((self.home / ("campaign-" + result["jobId"] + ".json")).read_text())
         self.assertFalse(state["pending"])
         self.assertFalse(state["verdicts"]["validator"]["approve"])
+        self.assertTrue(self.coverage()["blocked"])
+        self.assertEqual(self.coverage()["refusals"], ["validator"])
+        from v1_core import Context, connect
+        from contextlib import closing
+        with closing(connect(self.home, readonly=True)) as db:
+            ctx = Context(db, self.home, {"id":"fixture"}, "A11")
+            row = ctx.get("result", result["resultId"])
+            review = next(r for _, r in ctx.scan("review") if r["subjectId"] == row["id"])
+        reviewer = self.team["reviewer"].key
+        assigned = self.app.call(reviewer, "D02", id=review["id"], revision=1, duration=300)
+        assessed = self.app.call(reviewer, "D04", id=review["id"], revision=assigned["revision"],
+                                 assignmentId=assigned["assignment"]["id"], evidenceInspected=[self.evidence],
+                                 findings=[dict(claimId=c["id"], verdict="supported", evidence=c["evidence"],
+                                                reason="Supported") for c in row["claims"]],
+                                 recommendation="approve", reason="Reconsider")
+        preview = self.app.call(self.team["validator"].key, "D06", kind="result", subjectId=row["id"],
+                                revision=row["revision"], reviewId=review["id"],
+                                reviewRevision=assessed["revision"], outcome="approve")
+        self.assertIn("evaluator refused", preview["reason"])
+        self.assertNotIn("id", preview)
 
     def test_lost_evaluator_stops_next_charge(self):
         actor = self.team["reviewer"]("O01", {})

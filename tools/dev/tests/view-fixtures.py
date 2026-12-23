@@ -1,26 +1,39 @@
-"""Exercise every dynamic registered view with a test-only workflow instance."""
+"""Resolve visual example addresses from the disposable workflow instance."""
 
 import time
-from urllib.parse import quote
+from string import Formatter
+from urllib.parse import quote, urlencode
 
 
 def seed(instance, views):
-    paths = {v['path'] for v in views if '{id}' in v['path']}
+    from v1_core import Problem
+
+    paths = {view["path"] for view in views}
     addresses = {}
 
     def call(op, **data):
         return instance.call(instance.root, op, **data)
 
-    def bind(path, op, id, **parameters):
+    def bind(path, op, id, *, query=None, **parameters):
         values = dict(id=id, **parameters)
+        fields = {field for _, field, _, _ in Formatter().parse(path) if field is not None}
+        assert fields == values.keys(), path
         assert all(isinstance(value, str) and value for value in values.values()), op
         call(op, **values)
-        addresses[path] = path.format(**{key: quote(value, safe="") for key, value in values.items()})
+        address = path.format(**{key: quote(value, safe="") for key, value in values.items()})
+        if query:
+            address += "?" + urlencode(query)
+        if path in paths:
+            addresses[path] = address
 
     def source():
         article = call("R02", id="omniscenda")["article"]
         citation = call("R03", id=article["sources"][0]["citationId"])["source"]
-        bind("/sources/{id}/{edition}", "R11", citation["id"], edition=citation["edition"] or "unknown")
+        key = dict(id=citation["id"], edition=citation["edition"] or "unknown")
+        bind("/sources/{id}/{edition}", "R11", **key)
+        if "/admin/sources" in paths:
+            call("S01", **key)
+            addresses["/admin/sources"] = "/admin/sources?" + urlencode(key)
 
     def proposal():
         draft = call("P03", statement="The fictional North Dome houses a teaching telescope.")
@@ -60,8 +73,19 @@ def seed(instance, views):
         call("O11", id=id, revision=0, rules=[rule], reason="Synthetic visual qualification policy")
         bind("/admin/policies/{id}", "O09", id)
 
-    bind("/reader/history/{id}", "R07", "omniscenda")
-    for action in (source, proposal, request, programme, research, policy):
-        action()
-    assert addresses.keys() == paths, paths.symmetric_difference(addresses)
+    def history():
+        bind("/reader/history/{id}", "R07", "omniscenda", query={"revision": 1})
+
+    for path in ("/explore/", "/exports/"):
+        if path in paths:
+            addresses[path] = path + "?" + urlencode({"id": "omniscenda"})
+    for action in (history, source, proposal, request, programme, research, policy):
+        try:
+            action()
+        except (Problem, LookupError):
+            # Keep preparing independent cases. The matrix will report missing
+            # addresses or missing content without persisting exception data.
+            print("Incomplete visual fixture:", action.__name__, flush=True)
+    # Keep unmatched registrations in the browser payload. Its index records the
+    # missing example alongside the successful ones and the run exits nonzero.
     return addresses

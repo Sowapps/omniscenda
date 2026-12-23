@@ -1,5 +1,13 @@
 # Operate a scheduled acquisition
 
+## Coverage and additions
+
+Start with the exact title and scope. Decide which missing explanations matter to the reader. Include context and interpretation of measurements where useful. A short article can be adequate. Avoid unsupported detail and repetition. Supply up to 12 distinct essential questions in A01 `questions`. A new article without explicit questions gets a general adequacy check. The author, reviewer and validator answer independently using the commissioned sources. A required question must be supported. Any role can flag another essential gap. An optional or uncertain extension stays visible for later review. A source gap in the submitted assertions still blocks publication.
+
+For an addition, set `enrich` to an object with the current article `id` and integer `revision`, use `recurrence=once` and supply explicit questions. Describe the approved context and scope of the addition. Review the existing article first. Public reading rights do not allow sending the incumbent article to a model. Only the approved brief, target reference and authorized evidence are used. Existing content is preserved by the application. Reviewers assess the added material. Never infer permission to correct an article from a matching title.
+
+The supported path adds cited French prose to an existing native or first installed edition without a custom composition. A new approved plan is needed for another target. A prior local overlay, restricted evidence or a conflicting publication needs reconciliation. Check the programme result and D09, the visible article and its previous revision, then the separate delivery receipt. Do not retry an uncertain paid call. See [the office](programmes-web.md) and [the contract](programmes.md).
+
 ## Supervision
 
 A founder registers a dedicated O03 agent with `supervisor=true`, its own controller and no editorial role. Grant only the approved domain, actions, ceiling and expiry with O07. Use A02 and A03 for the shared agenda and detail, W11 for windows, A09 for runs and A16 for capacity. O01 and O06 describe the caller and its grants. No personal request inbox or editorial source content is needed.

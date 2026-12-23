@@ -11,7 +11,20 @@ final class ArticleOverlay
     public static function origin(array $state, string $id): ?array
     {
         $origin = self::describe(self::reader($state), $id);
-        return $origin === null ? null : $origin + ['protectedReason'=>Research::protectedReason($state, $id)];
+        if ($origin === null) {
+            return null;
+        }
+        $origin['protectedReason'] = Research::protectedReason($state, $id);
+        $row = $state['catalog'][$id];
+        if (array_key_exists('_composition', $row)) {
+            $origin['enrichmentBlock'] = 'A reviewed page composition requires separate review.';
+        } elseif ($row['lead'] !== '' && !array_key_exists('leadRefs', $row) && $origin['references'] === []) {
+            $origin['enrichmentBlock'] = 'The legacy introduction has no readable bibliography.';
+        }
+        if (isset($state['_bundledIllustrations'][$id]['issuedDigest'])) {
+            $origin['enrichmentIllustration'] = $state['_bundledIllustrations'][$id]['issuedDigest'];
+        }
+        return $origin;
     }
 
     /** Called before the independent SQLite article maps are merged. */
@@ -29,6 +42,7 @@ final class ArticleOverlay
             self::reservePaths($state, (string) $key, $overlay['origin']['paths']);
         }
         $reader = self::reader($state);
+        $bundle = $applied['bundle'] ?? null;
         foreach ($overlays as $key => $overlay) {
             $id = (string) $key;
             $origin = $overlay['origin'];
@@ -43,8 +57,11 @@ final class ArticleOverlay
                 continue;
             }
             $base = $reader['catalog'][$id];
-            $head = self::revision($base, $current);
-            if ($head === null) {
+            $sourceIds = array_column($reader['articles'][$base['lang']][$id]['sources'], 'id');
+            $head = self::revision($base, $current, $sourceIds);
+            $issued = $state['_installedAdditions'][$id] ?? null;
+            if ($head === null || ($issued !== null && self::ordered($issued) !==
+                    self::ordered([$head, self::event($id, $current)]))) {
                 self::mask($state, $id);
                 continue;
             }
@@ -53,7 +70,7 @@ final class ArticleOverlay
                 if ($protected && ($edition['founder'] ?? false) !== true) {
                     continue;
                 }
-                $copy = self::revision($base, $edition);
+                $copy = self::revision($base, $edition, $sourceIds);
                 if ($copy === null) {
                     continue;
                 }
@@ -62,7 +79,21 @@ final class ArticleOverlay
             }
             $state['catalog'][$id] = $head;
             $state['history'][] = self::event($id, $current);
+            if ((($current['enrichment'] ?? false) === true || $current['mode'] === 'origin')
+                && isset($origin['enrichmentIllustration'])
+                && empty($state['bundleHolds'][$id]) && empty($state['pageBodies'][$id])) {
+                // The pinned, already placed illustration is independent of the added prose.
+                $bundle ??= BundledKnowledge::read();
+                $entry = $bundle[$id] ?? [];
+                $illustration = $entry['illustration'] ?? null;
+                if (($illustration['issuedDigest'] ?? null) === $origin['enrichmentIllustration']
+                    && $entry['article'] === $reader['raw'][$id]) {
+                    $illustration['revision'] = $head['revision'];
+                    $state['_bundledIllustrations'][$id] = $illustration;
+                }
+            }
         }
+        unset($state['_installedAdditions']);
         return $state;
     }
 
@@ -131,7 +162,7 @@ final class ArticleOverlay
         return ['op'=>'correct', 'id'=>$id, 'revision'=>$edition['revision'], 'at'=>$edition['at']];
     }
 
-    private static function revision(array $base, array $edition): ?array
+    private static function revision(array $base, array $edition, array $sourceIds): ?array
     {
         if ($edition['revision'] <= $base['revision']) {
             return null;
@@ -148,27 +179,33 @@ final class ArticleOverlay
             if ($ids === [] || array_intersect($ids, array_column($base['sources'], 'id'))) {
                 return null;
             }
-            // Older projections without leadRefs used the correction's bibliography.
-            $leadRefs = array_key_exists('leadRefs', $change) ? $change['leadRefs'] : $ids;
-            if (!is_array($leadRefs) || !array_is_list($leadRefs)
-                || ($change['lead'] !== '' && $leadRefs === [])) {
-                return null;
-            }
-            foreach ($leadRefs as $ref) {
-                if (!is_string($ref) || !in_array($ref, $ids, true)) {
+            if (($edition['enrichment'] ?? false) === true) {
+                if (!self::appendSections($article, $change, $sourceIds)) {
                     return null;
                 }
+            } else {
+                // Older projections without leadRefs used the correction's bibliography.
+                $leadRefs = array_key_exists('leadRefs', $change) ? $change['leadRefs'] : $ids;
+                if (!is_array($leadRefs) || !array_is_list($leadRefs)
+                    || ($change['lead'] !== '' && $leadRefs === [])) {
+                    return null;
+                }
+                foreach ($leadRefs as $ref) {
+                    if (!is_string($ref) || !in_array($ref, $ids, true)) {
+                        return null;
+                    }
+                }
+                if (count($leadRefs) !== count(array_unique($leadRefs))) {
+                    return null;
+                }
+                $article['lead'] = $change['lead'];
+                $article['leadRefs'] = $leadRefs;
+                $article['sections'] = $change['sections'];
+                $article['facts'] = $change['facts'];
+                $article['variants'] = array_intersect_key($base['variants'] ?? [], ['title'=>true]);
             }
-            if (count($leadRefs) !== count(array_unique($leadRefs))) {
-                return null;
-            }
-            $article['lead'] = $change['lead'];
-            $article['leadRefs'] = $leadRefs;
-            $article['sections'] = $change['sections'];
-            $article['facts'] = $change['facts'];
             $article['policy']['export'] = $base['policy']['export'] && $change['policy']['export'];
             array_push($article['sources'], ...$change['sources']);
-            $article['variants'] = array_intersect_key($base['variants'] ?? [], ['title'=>true]);
         } elseif ($edition['mode'] !== 'origin') {
             return null;
         }
@@ -185,5 +222,47 @@ final class ArticleOverlay
             }, $variants);
         }
         return $article;
+    }
+
+    private static function appendSections(array &$article, array $change, array $sourceIds): bool
+    {
+        if (array_key_exists('_composition', $article) || $change['sections'] === []) {
+            return false;
+        }
+        // Check the delta with the same citation and section filters as the reader.
+        $delta = array_replace($change, ['lead'=>'', 'relations'=>[], 'facts'=>[]]);
+        $visible = Visitor::project([$delta['id']=>$delta], $delta['lang'], false)[0] ?? null;
+        if ($visible === null || count($visible['sections']) !== count($delta['sections'])
+            || count($visible['sources']) !== count($delta['sources'])) {
+            return false;
+        }
+        $keys = [];
+        $ids = [];
+        foreach ($article['sections'] as $part) {
+            if (is_string($part['heading'] ?? null) && is_string($part['text'] ?? null)) {
+                $keys[Visitor::sectionKey($part)] = true;
+            }
+            if (is_string($part['id'] ?? null)) {
+                $ids[$part['id']] = true;
+            }
+        }
+        foreach ($delta['sections'] as $part) {
+            $key = Visitor::sectionKey($part);
+            if (isset($keys[$key]) || (isset($part['id']) && isset($ids[$part['id']]))) {
+                return false;
+            }
+            $keys[$key] = true;
+            if (isset($part['id'])) {
+                $ids[$part['id']] = true;
+            }
+        }
+        if ($article['lead'] !== '' && !array_key_exists('leadRefs', $article)) {
+            if ($sourceIds === []) {
+                return false;
+            }
+            $article['leadRefs'] = $sourceIds;
+        }
+        array_push($article['sections'], ...$delta['sections']);
+        return true;
     }
 }

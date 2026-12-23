@@ -14,7 +14,7 @@ sys.path.insert(0, str(BIN))
 from repository import atomic_write, encode, require, sha256
 from v1_core import Context, Problem, connect, digest, identifier
 from v1_decisions import decision_show
-from v1_public import project, public_editions, snapshot
+from v1_public import catalogue_projection, project, public_editions, snapshot
 
 current_signals = runpy.run_path(str(BIN / "publication-signals.py"))["current_signals"]
 ARTICLE_ID = re.compile(r"article-[0-9a-f]{24}")
@@ -50,6 +50,25 @@ def predecessor(ctx, article):
 def targets(data, key):
     rows = [data["catalog"][key], *data["catalogVersions"][key]]
     return {link["target"] for row in rows for link in row["relations"]} - {"omniscenda"}
+
+
+def delivery_snapshot(home, scope):
+    """Expand only approved installed additions, using the same renderer as the live reader."""
+    data = snapshot(home)
+    keys = sorted(key for key in scope if key in data["legacyOverlays"]
+                  and data["legacyOverlays"][key]["current"].get("enrichment"))
+    if keys:
+        require(set(keys).isdisjoint(data["localArticleIds"]), "Ambiguous delivery identity.")
+        entries = catalogue_projection(home, "delivery", dict(data, deliver=keys))
+        require(isinstance(entries, dict) and entries.keys() == set(keys), "Incomplete installed projection.")
+        for key, entry in entries.items():
+            del data["legacyOverlays"][key]
+            data["localArticleIds"].append(key)
+            data["catalog"][key] = entry["article"]
+            data["catalogVersions"][key] = entry["versions"]
+            data["history"].extend(entry["history"])
+        data["localArticleIds"].sort()
+    return data
 
 
 def public_scope(data, subjects):
@@ -98,7 +117,7 @@ def export(home, subjects, source, destination, *, expected=None):
         if expected is not None and (len(events) != 1 or events[0]["withdrawn"]
                 or expected != (events[0]["article"]["revision"], events[0]["decisionId"])):
             raise Problem(409, "The reviewed publication changed.")
-        projection = public_scope(snapshot(home), scope)
+        projection = public_scope(delivery_snapshot(home, scope), scope)
         decisions, withdrawals = {}, {}
         for event in events:
             article = event["article"]

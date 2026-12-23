@@ -10,10 +10,12 @@ require getcwd() . '/vendor/autoload.php';
 $inventory = [];
 foreach (['fr', 'en'] as $lang) {
     $library = PageHttp::library($argv[1], $lang, false);
-    $add = static function (string $kind, string $url, int $status = 200) use (&$inventory, $lang): void {
-        $inventory[$lang][] = [$kind, $url, $status];
+    $title = null;
+    $add = static function (string $kind, string $url, int $status = 200) use (&$inventory, $lang, &$title): void {
+        $inventory[$lang][] = [$kind, $url, $status, $title];
     };
     foreach ($library['urls'] as $id => $url) {
+        $title = $library['pages'][$id]['title'] ?? null;
         $path = explode('?', $url)[0];
         $row = $library['pages'][$id]['technical'] ?? null;
         if ($row === null) {
@@ -37,6 +39,7 @@ foreach (['fr', 'en'] as $lang) {
             $add('raw', $path . '/markdown/raw' . $query, $visible ? 200 : 404);
         }
     }
+    $title = null;
     foreach (array_keys($library['sourceEditions']) as $key) {
         $add('source', "/$lang/sources/" . rawurlencode((string) $key));
     }

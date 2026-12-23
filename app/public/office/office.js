@@ -135,12 +135,12 @@ function settings(canSignOut = !!actor) {
   const options = $("#options");
   const alternate = new URL(location.href);
   alternate.searchParams.set("lang", t("en", "fr"));
-  const theme = button("", () => {
+  const theme = el("button", {type:"button", class:"secondary", onclick: () => {
     document.documentElement.classList.toggle("light");
     const light = document.documentElement.classList.contains("light");
     try { localStorage.setItem("os-wiki-light", String(light)); } catch {}
     showTheme();
-  }, true);
+  }});
   function showTheme() {
     theme.textContent = document.documentElement.classList.contains("light") ?
       t("Mode sombre", "Dark mode") : t("Mode clair", "Light mode");

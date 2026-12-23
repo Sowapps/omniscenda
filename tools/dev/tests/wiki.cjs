@@ -1,27 +1,138 @@
-// Read-only Playwright checks. Run with --suggestions for the offline catalogue journey.
+// Read-only Playwright checks. Use --suggestions or --member-menu for offline journeys.
 const assert = require('node:assert/strict');
 const { execFileSync } = require('node:child_process');
 const path = require('node:path');
 const chromium = require('./browser.cjs');
 
-async function suggestionJourney(browser) {
-    const origin = 'http://wiki-fixture.invalid';
+const fixtureOrigin = 'http://wiki-fixture.invalid';
+
+async function routeWikiFixture(context, edition) {
     const app = path.resolve(__dirname, '../../../app');
+    await context.route('**/*', async route => {
+        const url = new URL(route.request().url());
+        if (url.origin !== fixtureOrigin) return route.abort();
+        if (['/reader/wiki.css', '/reader/wiki.js'].includes(url.pathname)) {
+            return route.fulfill({ path: path.join(app, 'public/visitor', path.basename(url.pathname)) });
+        }
+        if (!/^\/(en|fr)\/wiki\//.test(url.pathname)) return route.abort();
+        const [status, body, headers] = JSON.parse(execFileSync('python3', [
+            '-IB', path.join(app, 'tests/v1-wiki.py'), '--suggestion-route', edition(), url.pathname + url.search
+        ], { encoding: 'utf8', timeout: 5000 }));
+        return route.fulfill({ status, body, headers, contentType: 'text/html; charset=utf-8' });
+    });
+}
+
+async function memberMenuJourney(browser) {
+    for (const [width, height, touch] of [[320, 568, true], [390, 240, true], [768, 720, false], [1440, 900, false]]) {
+        const context = await browser.newContext({
+            viewport: { width, height }, hasTouch: touch, serviceWorkers: 'block'
+        });
+        try {
+            await routeWikiFixture(context, () => 'empty');
+            const page = await context.newPage();
+            page.setDefaultTimeout(4500);
+            const backgroundRequests = [];
+            page.on('request', request => {
+                if (['fetch', 'xhr'].includes(request.resourceType())) backgroundRequests.push(request.url());
+            });
+            const member = page.locator('.member');
+            const summary = page.locator('.member summary');
+            const panel = member.locator('.preferences-panel');
+            const links = member.locator('a');
+            const preferences = page.locator('.preferences summary');
+            const alternate = page.locator('[data-wiki-alternate]');
+            const theme = page.locator('[data-wiki-theme]');
+            const outside = page.locator('.masthead');
+            const pointer = touch ? 'tap' : 'click';
+            const isFocused = locator => locator.evaluate(node => node === document.activeElement);
+
+            for (const [lang, heading, requests] of [
+                ['fr', 'Espace membre', 'Demandes de connaissances'],
+                ['en', 'Member area', 'Knowledge requests']
+            ]) {
+                assert.equal((await page.goto(fixtureOrigin + '/' + lang + '/wiki/')).status(), 200);
+                assert.equal(await summary.getAttribute('aria-label'), heading);
+                assert.equal(await summary.locator('svg[aria-hidden="true"]').count(), 1);
+                await panel.waitFor({ state: 'hidden' });
+                for (const light of [false, true]) {
+                    await theme.setChecked(light);
+                    assert.equal(await page.evaluate(() => getComputedStyle(document.documentElement).colorScheme),
+                        light ? 'light' : 'dark');
+                    await summary.press(light ? 'Enter' : 'Space');
+                    await panel.waitFor();
+                    assert.equal(await panel.locator('strong').innerText(), heading);
+                    assert.equal(await links.count(), 3);
+                    assert(await panel.evaluate(node => {
+                        const box = node.getBoundingClientRect();
+                        return box.left >= 0 && box.right <= innerWidth && box.top >= 0 && box.bottom <= innerHeight
+                            && document.documentElement.scrollWidth <= innerWidth;
+                    }), `Member panel should fit ${width}×${height} (${lang}, ${light ? 'light' : 'dark'})`);
+
+                    const icons = new Set();
+                    for (const [index, [path, label]] of [
+                        ['requests', requests], ['contribute', 'Contributions'], ['inbox', 'Notifications']
+                    ].entries()) {
+                        const link = panel.getByRole('link', { name: label, exact: true });
+                        assert.equal(await link.getAttribute('href'), `/${path}/?lang=${lang}`);
+                        const icon = link.locator('svg[aria-hidden="true"] path');
+                        icons.add(await icon.getAttribute('d'));
+                        await page.keyboard.press('Tab');
+                        assert(await isFocused(link), `Tab should focus ${label} at position ${index + 1}`);
+                        assert(await link.evaluate(node => {
+                            const style = getComputedStyle(node);
+                            const row = node.getBoundingClientRect();
+                            const container = node.parentElement.getBoundingClientRect();
+                            return row.width >= 44 && row.height >= 44 && row.top >= container.top
+                                && row.bottom <= container.bottom + 1 && style.textDecorationLine === 'none'
+                                && style.borderBlockStartWidth === '0px' && style.borderBlockEndWidth === '0px'
+                                && style.outlineStyle === 'solid' && parseFloat(style.outlineWidth) >= 2;
+                        }), `Action should stay visible with a full-size target and a focus outline (${label})`);
+                    }
+                    assert.equal(icons.size, 3, 'Each action should have a distinct icon');
+                    await page.keyboard.press('Escape');
+                    await panel.waitFor({ state: 'hidden' });
+                    assert(await isFocused(summary), 'Escape should restore focus to the member summary');
+
+                    await summary[pointer]();
+                    await panel.waitFor();
+                    if (!touch) {
+                        const first = links.first();
+                        const before = await first.evaluate(node => getComputedStyle(node).backgroundColor);
+                        await first.hover();
+                        assert.notEqual(await first.evaluate(node => getComputedStyle(node).backgroundColor), before);
+                    }
+                    await outside[pointer]({ position: { x: 1, y: 1 } });
+                    await panel.waitFor({ state: 'hidden' });
+
+                    await summary.press('Enter');
+                    await links.last().focus();
+                    await page.keyboard.press('Tab');
+                    assert(await isFocused(preferences));
+                    await panel.waitFor({ state: 'hidden' });
+                    await page.keyboard.press('Enter');
+                    await alternate.waitFor();
+                    assert.equal(await alternate.getAttribute('hreflang'), lang === 'fr' ? 'en' : 'fr');
+                    await summary[pointer]();
+                    await panel.waitFor();
+                    await alternate.waitFor({ state: 'hidden' });
+                    await summary[pointer]();
+                    await panel.waitFor({ state: 'hidden' });
+                }
+            }
+            assert.deepEqual(backgroundRequests, [], 'Member menu and preferences should not fetch account data');
+        } finally {
+            await context.close();
+        }
+    }
+    console.log('PASS member menu in French and English, both themes, at 320, 390, 768 and 1440px');
+}
+
+async function suggestionJourney(browser) {
+    const origin = fixtureOrigin;
     let edition = 'empty';
     const context = await browser.newContext({ serviceWorkers: 'block' });
     try {
-        await context.route('**/*', async route => {
-            const url = new URL(route.request().url());
-            if (url.origin !== origin) return route.abort();
-            if (['/reader/wiki.css', '/reader/wiki.js'].includes(url.pathname)) {
-                return route.fulfill({ path: path.join(app, 'public/visitor', path.basename(url.pathname)) });
-            }
-            if (!/^\/(en|fr)\/wiki\//.test(url.pathname)) return route.abort();
-            const [status, body, headers] = JSON.parse(execFileSync('python3', [
-                '-IB', path.join(app, 'tests/v1-wiki.py'), '--suggestion-route', edition, url.pathname + url.search
-            ], { encoding: 'utf8', timeout: 5000 }));
-            return route.fulfill({ status, body, headers, contentType: 'text/html; charset=utf-8' });
-        });
+        await routeWikiFixture(context, () => edition);
         const page = await context.newPage();
         page.setDefaultTimeout(4500);
         const checkWidth = async () => assert(
@@ -226,6 +337,8 @@ async function main() {
             console.log('ready');
             return;
         }
+        if (process.argv[2] !== '--suggestions') await memberMenuJourney(browser);
+        if (process.argv[2] === '--member-menu') return;
         await suggestionJourney(browser);
         if (process.argv[2] === '--suggestions') return;
         const port = Number(process.env.OS_PRIVATE_PORT || 18090);

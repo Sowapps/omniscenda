@@ -30,6 +30,8 @@ A subject has an identity independent of its title, localized address or parent.
 
 The home page selects up to three readable subjects from the current edition, preferring different subject types. The project uses one slot when readable and appears in a separate panel. Suggested articles share the available width and stack on small screens. Its article, technical record and history links retain the requested regional language. Explore the catalogue renders only when the selection contains a non-project suggestion. Each section is named by its heading. Search and requests remain available on empty and project-only home pages. The bilingual fixtures in app/tests/v1-wiki.py cover these rendering and selection rules.
 
+The account icon opens three full-width actions with named destinations and decorative icons. A single rule separates the heading from the actions. Each row supports hover, visible keyboard focus and a minimum 44-pixel target at standard sizing. The menu scrolls on short screens. Run `node tools/dev/tests/wiki.cjs --member-menu` for both languages, both themes, touch and keyboard checks at four widths.
+
 The public wiki header exposes the member area, language menu and light theme switch. Opening the menu does not fetch private data or indicate a session. The destination checks the account. The wordmark reads OmniScenda. The project name, article title and canonical paths are unchanged.
 
 Related subjects link to current, readable articles. A citation can include a separate link to the publisher. For a recognized address followed by a locator, the wiki shows the host and precise locator alongside the external link. The reader data retains the full address. Fact statuses are plain text. See app/tests/v1-wiki.py.
