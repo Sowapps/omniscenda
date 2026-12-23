@@ -61,7 +61,9 @@ class Instance:
         return HANDOFF['predecessor'](self.context(), article)
 
     def projection(self):
-        return HANDOFF["delivery_snapshot"](self.home, {e["article"]["id"] for e in self.events()})
+        events = (self.events() if getattr(self, "reader", None) is not None
+                  else SIGNALS["read_signals"](self.home)["items"])
+        return HANDOFF["delivery_snapshot"](self.home, {e["article"]["id"] for e in events})
 
 
 def git(root, *args):

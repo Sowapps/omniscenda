@@ -770,6 +770,10 @@ def report_result(ctx, data):
     if plan.get("execution","manual") != "manual":
         from v1_broker import verify_submission
         payload["retrieval"] = verify_submission(ctx,job,data)
+        if "coverage" in payload:
+            # Even uncited passages may have informed a finding.
+            payload["evidenceRevisions"].update(
+                {ref["evidenceId"]: ref["revision"] for ref in payload["retrieval"]})
     report = reviewed(ctx, "result", saved_key("result", attempt["id"]), payload)
     attempts = job["attempts"][:-1] + [dict(attempt, status="completed")]
     finished = replacement(ctx, "job", job, status="completed", attempts=attempts,

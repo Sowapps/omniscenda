@@ -49,9 +49,9 @@ final class BundledKnowledge
                     throw new RuntimeException('Inconsistent bundled history.');
                 }
             }
-            if ($originals !== null) {
+            if (isset($originals[$id])) {
                 // Transport must retain exact earlier revisions, before resolving reader URLs.
-                $originals[$id] = $entry;
+                $originals[$id] = json_decode($bytes, false, 64, JSON_THROW_ON_ERROR);
             }
             $entry['article'] = self::withUrls($row);
             $entry['versions'] = array_map(self::withUrls(...), $entry['versions']);

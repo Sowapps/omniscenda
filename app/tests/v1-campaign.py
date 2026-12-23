@@ -143,7 +143,8 @@ class Campaign(unittest.TestCase):
         def finding(q, state="covered", refs=("x",)):
             return dict(question=q, status=state, claimIds=list(refs), reason="Motif")
         def check(rows):
-            return assessment(plan, [{"id":"x"}, {"id":"y"}], [], dict.fromkeys(roles, rows))
+            return assessment(plan, [{"id":"x"}, {"id":"y"}], [],
+                              dict(reports=dict.fromkeys(roles, rows), approvals=dict(reviewer=True, validator=True)))
         self.assertFalse(check([finding("Où ?"), finding("Quand ?")])["blocked"])
         for state in ("optional", "uncertain", "excluded", "essential"):
             self.assertTrue(check([finding("Où ?"), finding("Quand ?", state, ())])["blocked"])
@@ -215,6 +216,46 @@ class Campaign(unittest.TestCase):
         self.assertEqual(data["history"][:-1], original["history"])
         self.assertEqual(data["catalog"][article]["sections"][:-1], original["article"]["sections"])
 
+    def test_installed_addition_loses_delivery_on_restriction(self):
+        article = "article-f1fa96925deee379f7343acd"
+        self.commission_revision(article, "Lac Michigan")
+        def scoped(*args, **kwargs):
+            prompt = json.loads(args[0])
+            self.assertEqual(prompt["enrich"], dict(id=article, revision=1))
+            self.assertEqual(prompt["questions"], ["Quel instrument est décrit ?"])
+            self.assertNotIn("temps de rétention", args[0])
+            return self.supplement(*args, **kwargs)
+        self.assertEqual(self.tick(scoped)["status"], "published")
+        from v1_core import Context, connect
+        from contextlib import closing
+        with closing(connect(self.home)) as db:
+            ctx = Context(db, self.home, {"id": "fixture"}, "P14")
+            evidence = ctx.get("evidence", self.evidence)
+            ctx.save("evidence", evidence["id"], dict(evidence, rights=dict(evidence["rights"], display=False)),
+                     evidence["revision"])
+        handoff = runpy.run_path(str(Path(__file__).parents[1] / "bin/publication-handoff.py"))
+        with self.assertRaisesRegex(ValueError, "publication signal"):
+            handoff["export"](self.home, [article], "qualification", self.root / "denied.json")
+        self.assertFalse((self.root / "denied.json").exists())
+        self.assertEqual(self.coverage(), {"available": False})
+
+    def test_conflicting_installed_section_is_never_confirmed(self):
+        article = "article-f1fa96925deee379f7343acd"
+        self.commission_revision(article, "Lac Michigan")
+        original = json.loads((Path(__file__).parents[1] / "catalogue/knowledges/lac-michigan.json").read_text())
+        def conflict(*args, **kwargs):
+            reply = self.provider(*args, **kwargs)
+            if "claims" in reply:
+                section = original["article"]["sections"][0]
+                reply["claims"].append(dict(reply["claims"][1], id="collision",
+                                            heading=section["heading"], text=section["text"]))
+            return reply
+        self.assertEqual(self.tick(conflict)["status"], "reconcile")
+        from v1_public import snapshot
+        self.assertNotIn(article, snapshot(self.home)["legacyOverlays"])
+        self.assertEqual(self.tick()["status"], "reconcile")
+        self.assertEqual(len(self.turns), 3)
+
     def test_missing_target_never_starts(self):
         self.commission_revision("article-" + "0"*24)
         self.assertEqual(self.tick()["status"], "blocked")
@@ -265,7 +306,7 @@ class Campaign(unittest.TestCase):
         count = []
         def intervene(run, role, operation, **data):
             if operation == "D13":
-                count.append(operation)
+                count.append(data)
                 if len(count) == 2:
                     self.app.call(self.app.root, "A06", id=run.plan["id"], revision=run.plan["revision"],
                                   reason="Pause before publication")
@@ -273,6 +314,8 @@ class Campaign(unittest.TestCase):
         with patch.object(EditorialRun, "act", intervene):
             self.assertEqual(self.tick()["status"], "reconcile")
         self.assertEqual(len(count), 2)
+        with self.assertRaisesRegex(Problem, "paused"):
+            self.team["validator"]("D13", dict(count[-1], domain="general"), "resume-paused")
         self.assertEqual(self.tick()["status"], "blocked")
         self.assertEqual(len(self.turns), 3)
         from v1_public import snapshot
@@ -366,6 +409,26 @@ class Campaign(unittest.TestCase):
         state = json.loads((self.home / ("campaign-" + result["jobId"] + ".json")).read_text())
         self.assertFalse(state["pending"])
         self.assertFalse(state["verdicts"]["validator"]["approve"])
+        self.assertTrue(self.coverage()["blocked"])
+        self.assertEqual(self.coverage()["refusals"], ["validator"])
+        from v1_core import Context, connect
+        from contextlib import closing
+        with closing(connect(self.home, readonly=True)) as db:
+            ctx = Context(db, self.home, {"id":"fixture"}, "A11")
+            row = ctx.get("result", result["resultId"])
+            review = next(r for _, r in ctx.scan("review") if r["subjectId"] == row["id"])
+        reviewer = self.team["reviewer"].key
+        assigned = self.app.call(reviewer, "D02", id=review["id"], revision=1, duration=300)
+        assessed = self.app.call(reviewer, "D04", id=review["id"], revision=assigned["revision"],
+                                 assignmentId=assigned["assignment"]["id"], evidenceInspected=[self.evidence],
+                                 findings=[dict(claimId=c["id"], verdict="supported", evidence=c["evidence"],
+                                                reason="Supported") for c in row["claims"]],
+                                 recommendation="approve", reason="Reconsider")
+        preview = self.app.call(self.team["validator"].key, "D06", kind="result", subjectId=row["id"],
+                                revision=row["revision"], reviewId=review["id"],
+                                reviewRevision=assessed["revision"], outcome="approve")
+        self.assertIn("evaluator refused", preview["reason"])
+        self.assertNotIn("id", preview)
 
     def test_lost_evaluator_stops_next_charge(self):
         actor = self.team["reviewer"]("O01", {})

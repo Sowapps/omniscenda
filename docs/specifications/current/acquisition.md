@@ -8,6 +8,8 @@ A one-off programme can name an existing French article and its exact revision. 
 
 A03 gives the latest result's counts for the selected plan. Access to A11 permits inspection of reasons and per-role findings, including the individual result history. Shared inspection shows counts only. Unavailable evidence hides details. Coverage is a review of the commissioned scope. A count does not establish accuracy, authority to publish or completion of a whole subject.
 
+An initial decision on a commissioned result or its linked draft rechecks the approved programme, pause, assignments, refusals and consulted evidence. Keep every consulted passage revision in the result, including uncited context. An authorized later reconsideration is a separate recorded decision. Ordinary corrections and editorial safety actions remain available. Recommission an edited campaign draft.
+
 ## Programme operation
 
 The [campaign worker](../../../app/manual/campaign.md) processes one due or already queued occurrence at a time for pinned plans or explicitly followed programme families. It runs under the author and service identities and two independent editorial actors. The general-domain French article path requires registered passages, accepted role revisions, a Codex request reservation covering three turns and a complete supported proposal. It uses the application decision, attribution, evidence and publication paths. A queued job alone proves no execution. A provider refusal, unavailable service, unresolved use or lack of eligibility cannot count as publication. Local publication is separate from Git confirmation.

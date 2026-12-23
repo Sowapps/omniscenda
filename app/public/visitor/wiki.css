@@ -543,6 +543,7 @@ figcaption small { display: block; color: var(--muted); }
   /* Keep the search action clear of the expanded member panel. */
   .masthead:has(.member[open]) + .atlas .atlas-search { padding-block-start: 5.5rem; }
   .masthead-inner:has(.member[open]) > .search { margin-block-start: 12.5rem; }
+  .masthead-inner { reading-flow: flex-visual; }
   .masthead .search { max-inline-size: none; flex-basis: 100%; order: 1; }
   .project-links { column-gap: .9rem; }
 }

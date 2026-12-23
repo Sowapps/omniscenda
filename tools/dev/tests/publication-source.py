@@ -42,7 +42,12 @@ class InstalledAddition(unittest.TestCase):
             self.assertEqual(instance.events(), handoff.events())
             self.assertEqual(instance.projection()["catalog"], projection["catalog"])
         files, entries = C["DELIVERY"]["load_inventory"](ROOT / "app/catalogue")[1:]
-        filename = entries[identity][0]
+        filename, prior = entries[identity]
+        after = projection["catalog"][identity]
+        sources = prior["article"]["sources"]
+        self.assertEqual(after["sources"][:len(sources)], sources)
+        self.assertEqual(C["DELIVERY"]["encode"](projection["catalogVersions"][identity]),
+                         C["DELIVERY"]["encode"]([*prior["versions"], prior["article"]]))
         scope = {identity:dict(action="upsert", expected=sha256(files[filename]).hexdigest())}
         diff = C["PROJECTION"]["project"](ROOT, projection, scope, {}, {})
         path = "knowledges/" + C["PROJECTION"]["KNOWLEDGE"]["dossier"](identity, 4)

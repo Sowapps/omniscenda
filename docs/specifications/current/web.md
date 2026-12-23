@@ -18,6 +18,8 @@ The [development checkout](../../../tools/dev/README.md) accepts `--visual DIREC
 
 The example index records a concrete route, expected access and result, data origin, rendered witness, captures and an independent manual review status for each case. The checkout requires a witness per registered view. Reader examples include open language and member menus, keyboard focus, hover, closure, failed sign-in, errors and recovery. Protected examples use disposable sessions. Keep images and indexes private.
 
+The matrix follows each member link in both languages before and after authentication. Check the actual selected historical number and fact, the requested reading path and the heading from the installed inventory. Restrict the browser process environment to test settings. The narrow masthead follows visual tab order in browsers supporting CSS reading flow.
+
 ## Historical source · e914c31
 
 Preserved for comparison. Follow the active contracts above.

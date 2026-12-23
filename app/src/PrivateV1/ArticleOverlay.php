@@ -57,7 +57,7 @@ final class ArticleOverlay
                 continue;
             }
             $base = $reader['catalog'][$id];
-            $sourceIds = array_column($reader['articles']['en'][$id]['sources'], 'id');
+            $sourceIds = array_column($reader['articles'][$base['lang']][$id]['sources'], 'id');
             $head = self::revision($base, $current, $sourceIds);
             $issued = $state['_installedAdditions'][$id] ?? null;
             if ($head === null || ($issued !== null && self::ordered($issued) !==

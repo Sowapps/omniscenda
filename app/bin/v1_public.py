@@ -202,11 +202,12 @@ def append_enrichment(base, delta):
             additions.append(source)
         elif prior != source:
             return False
-    sections = {(part["heading"], part["text"]) for part in base["sections"]}
+    sections = {(part.get("heading"), part.get("text")) for part in base["sections"]}
     if any((part["heading"], part["text"]) in sections for part in delta["sections"]):
         return False
     # Older articles use their whole bibliography for the introduction.
-    base.setdefault("leadRefs", list(sources))
+    if base["lead"]:
+        base.setdefault("leadRefs", list(sources))
     base["sections"].extend(delta["sections"])
     base["sources"].extend(additions)
     return True

@@ -199,7 +199,8 @@ class EditorialRun(Runner):
         return schema
 
     def submit(self, extracted):
-        super().submit(dict(extracted, coverage=self.reports))
+        votes = {role: verdict["approve"] for role, verdict in self.verdicts.items()}
+        super().submit(dict(extracted, coverage=dict(reports=self.reports, approvals=votes)))
 
     def answer(self, fixture, projected, valid_until, binding):
         if self.plan.get("enrich"):
@@ -244,8 +245,9 @@ class EditorialRun(Runner):
         if self.applied_result:
             if ctx.op in {"P03", "D13"}:
                 check_subject(ctx, plan)
-                if ctx.op == "P03" and plan.get("enrich"):
-                    ctx.enrichment_target = plan["enrich"]
+                if ctx.op == "P03":
+                    ctx.campaign_result = result["id"]
+                    ctx.enrichment_target = plan.get("enrich")
             require(result == self.applied_result, "Result decision changed.", 409)
 
     def act(self, role, operation, **data):

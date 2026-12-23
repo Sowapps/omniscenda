@@ -57,13 +57,19 @@ def findings(rows, plan, claims):
     return rows
 
 
-def assessment(plan, claims, gaps, reports):
+def assessment(plan, claims, gaps, submission):
     """Collapse repeat questions conservatively, keeping the original independent findings."""
     from v1_programmes import CAMPAIGN_ROLES
 
+    require(isinstance(submission, dict) and submission.keys() == {"reports", "approvals"},
+            "Campaign reports and independent approvals are required.")
+    reports, approvals = submission["reports"], submission["approvals"]
     complete = len(claims) >= 2 and not gaps
     expected = set(CAMPAIGN_ROLES if complete else ("author",))
     require(isinstance(reports, dict) and reports.keys() == expected, "Missing coverage assessment.")
+    require(isinstance(approvals, dict) and approvals.keys() == expected - {"author"}
+            and all(type(value) is bool for value in approvals.values()), "Missing evaluator verdict.")
+    refusals = sorted(role for role, approved in approvals.items() if not approved)
     mandatory = {key(q) for q in required(plan)}
     issues = {}
     for role, rows in reports.items():
@@ -80,7 +86,7 @@ def assessment(plan, claims, gaps, reports):
         issue["status"] = ("essential" if issue["blocking"] else
                            next(s for s in ("uncertain", "optional", "covered", "excluded") if s in states))
     return dict(counts={s: sum(q["status"] == s for q in issues.values()) for s in STATES},
-                blocked=not complete or any(i["blocking"] for i in issues.values()),
+                refusals=refusals, blocked=bool(refusals) or not complete or any(i["blocking"] for i in issues.values()),
                 questions=list(issues.values()))
 
 
@@ -101,7 +107,33 @@ def summary(ctx, job):
             raise
         return {"available": False}
     from v1_supervision import is_supervisor
-    out = dict(available=True, blocked=report["blocked"], updated=result["updated"], counts=report["counts"])
+    out = dict(available=True, refused=bool(report["refusals"]), blocked=report["blocked"], updated=result["updated"], counts=report["counts"])
     if ctx.admin or ("A11" in ctx.actor.get("actions", ()) and not is_supervisor(ctx.actor)):
-        out.update(questions=report["questions"], resultId=result["id"])
+        out.update(questions=report["questions"], refusals=report["refusals"], resultId=result["id"])
     return out
+
+def check_approval(ctx, kind, subject, assessment, validator):
+    """Apply the same safeguards to initial approvals resumed outside the worker."""
+    from v1_programmes import approved, campaign_plan, check_result_evidence
+
+    if kind == "proposal" and subject.get("campaignResult"):
+        result = ctx.get("result", subject["campaignResult"])
+        require(result["status"] == "approved" and result["claims"] == subject["claims"],
+                "The campaign result changed.", 409)
+    elif kind == "result" and subject.get("jobId"):
+        result = subject
+    else:
+        return
+    job = ctx.get("job", result["jobId"])
+    plan = ctx.get("plan", job["planId"])
+    if not campaign_plan(plan):
+        return
+    require(result.get("coverage", {}).get("blocked") is False,
+            "An evaluator refused or essential coverage is missing.", 409)
+    require(plan["revision"] == job["planRevision"], "Stale programme.", 409)
+    approved(ctx, plan, at=ctx.now)
+    check_result_evidence(ctx, result)
+    actors = job["roleRun"]["attempts"][result["attemptId"]]["actors"]
+    for role, actor in (("reviewer", assessment["actor"]), ("validator", validator)):
+        require(all(actors[role][key] == actor[key] for key in ("id", "controller")),
+                "Use the commissioned evaluators for the initial approval.", 403)

@@ -379,7 +379,9 @@ export async function render(ui) {
       validator:t("Validation", "Validator")};
     const counts = Object.entries(labels).filter(([key]) => report.counts[key])
       .map(([key, label]) => [label, report.counts[key]]);
-    return section(title, paragraph(report.blocked ?
+    const refused = report.refused || report.refusals?.length > 0;
+    return section(title, paragraph(refused ?
+      t("Publication suspendue après un refus éditorial.", "Publication held after editorial refusal.") : report.blocked ?
       t("Publication suspendue pour couverture insuffisante.", "Publication held for insufficient coverage.") :
       t("Aucune lacune bloquante signalée.", "No blocking omissions reported.")),
       el("dl", {class:"coverage-counts"}, counts.map(([label, count]) =>

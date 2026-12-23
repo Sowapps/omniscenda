@@ -444,14 +444,6 @@ def check_protection(ctx, actor, kind, row, predecessor):
 
 
 def check_support(ctx, kind, row, assessment):
-    if kind == "result":
-        if row.get("jobId"):
-            from v1_programmes import campaign_plan
-            job = ctx.get("job", row["jobId"])
-            if campaign_plan(ctx.get("plan", job["planId"], job["planRevision"])):
-                require(row.get("coverage", {}).get("blocked") is False,
-                        "Campaign coverage required for a new approval.", 409)
-        require(not row.get("coverage", {}).get("blocked"), "Resolve essential omissions before approval.", 409)
     from v1_lineage import check
     result = check(ctx, kind, row, assessment)
     if kind == "proposal":
@@ -533,6 +525,9 @@ def review_for_decision(ctx, actor, kind, row, spec, predecessor, *, applying=Fa
             target = check_article_target(ctx, actor, row)
             bind_review_target(spec, target, preview="authority" not in spec)
     if spec["outcome"] == "approve":
+        if not predecessor:
+            from v1_coverage import check_approval
+            check_approval(ctx, kind, row, assessment, actor)
         check_support(ctx, kind, row, assessment)
     if spec["outcome"] == "exclude":
         require(actor["kind"] == "human", "Permanent exclusions require human authority.", 403)
@@ -894,6 +889,9 @@ def publication_input(ctx, receipt_id):
         assessment = case["assessment"]
         require(evidence_snapshot(ctx, row) == assessment["evidence"], "Reviewed evidence changed.", 409)
         reviewed = ctx.get(receipt["subjectKind"], row["id"], decision["subjectRevision"])
+        if not decision.get("predecessorId"):
+            from v1_coverage import check_approval
+            check_approval(ctx, receipt["subjectKind"], reviewed, assessment, decision["authority"])
         check_support(ctx, receipt["subjectKind"], reviewed, assessment)
     return {"receipt": receipt, "decision": decision, "subject": row}
 

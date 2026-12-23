@@ -137,17 +137,14 @@ async function capture(page, state, number, matrix = true) {
     }
 }
 
-async function open(page, state, allowCanonical = false) {
+async function open(page, state) {
     const url = localUrl(state.route);
     const response = await page.goto(url.href);
     state.stage = 'HTTP status and final address';
     assert.equal(response.status(), state.status);
     assert.match(response.headers()['content-type'], /^text\/html\b/);
-    if (allowCanonical) {
-        assert.ok(new URL(page.url()).pathname.startsWith('/' + state.lang + '/'));
-    } else {
-        assert.equal(relative(page.url()), relative(url));
-    }
+    assert.equal(new URL(page.url()).origin, origin);
+    assert.equal(relative(page.url()), relative(url));
     state.finalRoute = relative(page.url());
 }
 
@@ -185,6 +182,16 @@ async function reader(page, lang) {
             await language(page, lang);
             await visibleContent(page, state.witness, 'main');
             assert.equal(await page.locator('.sign-in').count(), 0);
+            if (/^(willis|tahoe)-revision-/.test(state.id)) {
+                state.stage = 'requested edition and its measurement';
+                const revision = Number(localUrl(state.route).searchParams.get('to'));
+                const version = await page.locator('.views strong[aria-current=page]').innerText();
+                assert.equal(Number(version.match(/\d+/)?.[0]), revision);
+                const value = state.id.startsWith('willis') ? '442 m' : '501 m';
+                const text = (await page.locator('main li').allInnerTexts()).join(' ').replace(/\s+/g,' ');
+                assert.ok(text.includes(value));
+                assert.equal(text.includes('environ ' + value), revision === 2);
+            }
             if (state.id === 'technical') {
                 const link = page.locator('main a[href^="/' + lang + '/sources/"]').first();
                 if (await link.count()) source = await link.getAttribute('href');
@@ -235,16 +242,21 @@ async function reader(page, lang) {
         });
     }
 
-    for (const [kind, route, status] of data.readings[lang] || []) {
+    for (const [kind, route, status, title] of data.readings[lang] || []) {
         if (seen.has(route)) continue;
         seen.add(route);
         ++index.additionalReadings.count;
         const state = plan({id: 'reading:' + kind, route, status, surface: 'wiki'}, lang);
         await attempt(state, async number => {
-            await open(page, state, true);
+            await open(page, state);
             state.stage = 'additional reading content and language';
             await language(page, lang);
             await visibleContent(page, state.status === 200 ? 'article' : 'h1', 'main');
+            if (status === 200 && title) {
+                state.stage = 'expected title for the selected reading';
+                const heading = await page.locator('main h1').innerText();
+                assert.ok(heading === title || (kind === 'page' && heading.startsWith(title + ' — ')));
+            }
             await capture(page, state, number, false);
         }, true);
         if (seen.size % 100 === 0) console.log(lang, seen.size, kind);
@@ -351,6 +363,20 @@ async function signInStates(page, lang) {
     }
 }
 
+async function followMenu(page, authenticated) {
+    for (const lang of languages) {
+        for (const target of ['requests', 'contribute', 'inbox']) {
+            const route = '/' + target + '/?lang=' + lang;
+            await page.goto(origin + '/' + lang + '/wiki/');
+            await page.locator('.member summary').click();
+            await page.locator('.member a[href="' + route + '"]').click();
+            await page.waitForURL(origin + route);
+            await page.locator(authenticated ? '#sign-out' : '#content .sign-in').waitFor();
+            await language(page, lang);
+        }
+    }
+}
+
 async function run() {
     writeIndex();
     const browser = await chromium.launch();
@@ -371,6 +397,7 @@ async function run() {
             await signInStates(page, lang);
             await office(page, lang, 'anonymous');
         }
+        await followMenu(page, false);
         try {
             const response = await page.request.post(origin + '/v1/session', {
                 headers: {Origin: origin, Authorization: 'Bearer ' + data.auth.trim()},
@@ -380,6 +407,7 @@ async function run() {
         } finally {
             delete data.auth;
         }
+        await followMenu(page, true);
         for (const lang of languages) await office(page, lang, 'personal-session');
     } finally {
         await browser.close();
