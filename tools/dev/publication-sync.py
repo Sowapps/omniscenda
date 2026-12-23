@@ -112,31 +112,32 @@ def release_check(entries, scope, snapshot_, events):
     local = set(snapshot_["localArticleIds"])
     history = D["projection"](snapshot_)
     for key in entries.keys() & local:
-        if scope and key not in scope:
-            continue
-        _, entry = entries[key]
-        rev = entry["article"]["revision"]
-        signal = events.get(key)
-        if key not in snapshot_["catalog"]:
-            require(signal and signal["withdrawn"] and signal["article"]["revision"] > rev,
-                    f"Quarantine {key}. Public visibility lost without an authorized withdrawal.")
-            continue
-        current = D["projected_entry"](snapshot_, history, key)
-        if current["article"]["revision"] == rev:
-            require(encode(current) == encode(entry),
-                    f"Quarantine {key}. Public projection changed without a new revision.")
-        else:
-            # The next revision may be incomplete. It cannot authorize retention
-            # of an edition or event that is no longer in the public history.
-            prior = {a["revision"]: a for a in current["versions"]}
-            events_by_rev = {e["revision"]: e for e in current["history"]}
-            for revision, (article, event) in D["entry_revisions"](entry, key).items():
-                require(encode(prior.get(revision)) == encode(article)
-                        and encode(events_by_rev.get(revision)) == encode(event),
-                        f"Quarantine {key}. Installed public history changed.")
-            require(signal and not signal["withdrawn"] and signal["article"]["revision"] > rev,
-                    f"Quarantine {key}. No current authority for a revision change.")
+        if not scope or key in scope:
+            check_entry(key, entries[key][1], snapshot_, history, events.get(key))
     return history
+
+
+def check_entry(key, entry, snapshot_, history, signal):
+    rev = entry["article"]["revision"]
+    if key not in snapshot_["catalog"]:
+        require(signal and signal["withdrawn"] and signal["article"]["revision"] > rev,
+                f"Quarantine {key}. Public visibility lost without an authorized withdrawal.")
+        return
+    current = D["projected_entry"](snapshot_, history, key)
+    if current["article"]["revision"] == rev:
+        require(encode(current) == encode(entry),
+                f"Quarantine {key}. Public projection changed without a new revision.")
+    else:
+        # The next revision may be incomplete. It cannot authorize retention
+        # of an edition or event that is no longer in the public history.
+        prior = {a["revision"]: a for a in current["versions"]}
+        events_by_rev = {e["revision"]: e for e in current["history"]}
+        for revision, (article, event) in D["entry_revisions"](entry, key).items():
+            require(encode(prior.get(revision)) == encode(article)
+                    and encode(events_by_rev.get(revision)) == encode(event),
+                    f"Quarantine {key}. Installed public history changed.")
+        require(signal and not signal["withdrawn"] and signal["article"]["revision"] > rev,
+                f"Quarantine {key}. No current authority for a revision change.")
 
 
 def dependencies(key, events, entries, snapshot_):
@@ -196,7 +197,7 @@ def prepare(root, parent, instance, files, entries, snapshot_, history, events, 
     return dict(permits=permits, restores=restores, totals=list(map(sum, zip(*rows))))
 
 
-def select(root, instance, state):
+def select(root, instance, state, conflicts=None):
     _, files, entries = D["load_inventory"](root / "app/catalogue")
     scope = state["scope"]["subjects"]
     snapshot_ = instance.projection()
@@ -210,10 +211,24 @@ def select(root, instance, state):
             raise Deferred("Publication changed between projection and approval reads")
     require(state["latest"].keys() <= set(snapshot_["localArticleIds"]),
             "Quarantine. A previously delivered subject disappeared from the instance.")
-    history = release_check(entries, scope, snapshot_, events)
+    if conflicts is None:
+        history = release_check(entries, scope, snapshot_, events)
+    else:
+        history = D["projection"](snapshot_)
+        local = set(snapshot_["localArticleIds"])
+        for key in scope:
+            if key not in local or key not in events:
+                conflicts[key] = "No current approval at source"
+            elif key in entries:
+                try:
+                    check_entry(key, entries[key][1], snapshot_, history, events.get(key))
+                except ValueError:
+                    conflicts[key] = "Incompatible history, visibility or authority"
     ready = {}
     for key, event in events.items():
         if scope and key not in scope:
+            continue
+        if conflicts is not None and key in conflicts:
             continue
         previous = state["latest"].get(key)
         entry = entries.get(key)
@@ -225,16 +240,38 @@ def select(root, instance, state):
     for key in sorted(ready, key=lambda k: not ready[k]["withdrawn"]):
         try:
             keys = dependencies(key, ready, entries, snapshot_)
-            return prepare(root, state["head"], instance, files, entries, snapshot_, history,
-                           ready, keys, state["scope"]["group"])
+            if conflicts is not None:
+                for identity in keys:
+                    row = snapshot_["catalog"].get(identity, {})
+                    require(not any(edge["target"] in conflicts for edge in row.get("relations", [])),
+                            "Dependent article in conflict")
+            proposal = prepare(root, state["head"], instance, files, entries, snapshot_, history,
+                               ready, keys, state["scope"]["group"])
+            if conflicts is not None:
+                for identity, permit in proposal["permits"].items():
+                    if permit["action"] == "restore":
+                        require(identity in state["scope"]["restore"], "Restoration needs an explicit scope")
+                    if permit["action"] in ("restore", "withdraw"):
+                        path = "knowledges/" + K["dossier"](identity, K["DEFAULT_DEPTH"])
+                        original = state["scope"]["reviewed"]
+                        require(not git(root, "diff", "--name-only", original, state["scope"]["base"], "--", path),
+                                "Reviewed subject changed upstream")
+            return proposal
         except ValueError as error:
-            deferred.append(f"Deferred {key} ({error})")
+            if conflicts is not None:
+                conflicts[key] = "Deferred publication or dependency"
+            else:
+                deferred.append(f"Deferred {key} ({error})")
     if deferred:
         raise Deferred("\n".join(deferred))
     return None
 
 
-def step(root, instance, branch, base, subjects, group):
+def journal_path(root, branch):
+    return root / "local" / ("sync-" + sha(encode(branch)))
+
+
+def step(root, instance, branch, base, subjects, group, *, conflicts=None, restore=(), reviewed=None):
     """Drain one item. The fixed cursor survives a stop anywhere in campaign.deliver."""
     root = Path(root).resolve()
     require(branch.startswith("feat/") and re.fullmatch("[a-f0-9]{40}|[a-f0-9]{64}", base),
@@ -242,12 +279,14 @@ def step(root, instance, branch, base, subjects, group):
     require(git(root, "branch", "--show-current").decode().strip() == branch, "Wrong branch")
     require(all(D["matches"](D["ARTICLE_ID"], key) for key in subjects), "Invalid subject")
     K["check_groups"]({"new": group}, {"new"})
-    journal = root / "local" / ("sync-" + sha(encode(branch)))
+    journal = journal_path(root, branch)
     require(journal.resolve() == journal, "Unsafe journal")
     journal.mkdir(mode=0o700, parents=True, exist_ok=True)
     require(not journal.stat().st_mode & 0o077, "Private journal required")
     settings = dict(branch=branch, home=str(instance.home), base=base,
                     subjects=sorted(set(subjects)), group=group)
+    if conflicts is not None:
+        settings.update(restore=sorted(restore), reviewed=reviewed or base)
     path = journal / "cursor.json"
     fd = os.open(journal / "sync.lock", os.O_WRONLY | os.O_CREAT | os.O_NOFOLLOW, 0o600)
     with os.fdopen(fd, "a") as stream:
@@ -260,7 +299,7 @@ def step(root, instance, branch, base, subjects, group):
         with instance.reserve() if head == parent else nullcontext():
             if not state["pending"]:
                 require(head == parent, "Unexpected branch advance")
-                state["pending"] = select(root, instance, state)
+                state["pending"] = select(root, instance, state, conflicts)
                 if state["pending"] is None:
                     if not path.exists():
                         write_state(path, state)
@@ -278,7 +317,8 @@ def step(root, instance, branch, base, subjects, group):
                 live = {e["article"]["id"]: e for e in instance.events()}
                 if instance.lock.in_transaction:
                     _, _, candidate = D["load_inventory"](root / "app/catalogue")
-                    release_check(candidate, settings["subjects"], data, live)
+                    scope = permits if conflicts is not None else settings["subjects"]
+                    release_check(candidate, scope, data, live)
                 for identity, permit in permits.items():
                     event = live.get(identity)
                     require(event and event["decisionId"] == permit["decision"]
@@ -300,7 +340,9 @@ def step(root, instance, branch, base, subjects, group):
                 raise
             for identity, permit in permits.items():
                 state["latest"][identity] = dict(revision=permit["revision"], action=permit["action"],
-                                                 commit=commit)
+                                                 commit=commit, decision=permit["decision"], digest=permit["digest"])
+            if conflicts is not None:
+                state.setdefault("transactions", []).append({"parent": parent, "commit": commit, "permits": permits})
             state.update(head=commit, pending=None)
             write_state(path, state)
             return commit

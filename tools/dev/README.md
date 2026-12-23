@@ -16,6 +16,36 @@ Repeat `--subject` for several identities. Use `--all-current` only with authori
 
 The command prints local commit IDs. It neither pushes nor merges. Retain the private journal below `local/sync-*` and repeat the same arguments, including the original base, after interruption. Check a scope mismatch, stale authority, partial effect or foreign change before retrying. Do not remove locks or reset files on an uncertain outcome. Start a new reviewed branch for a new scope. A deferred batch gives independent items a chance to progress. An unresolved batch exits with an error after the watch budget. Quarantine stops the watch immediately. Reconcile source rights, missing approvals and current visibility before promotion. The watcher follows current authority and can coalesce superseded revisions. It is not a permanent web worker.
 
+## Publish a batch
+
+Use [remote publication batches](../../docs/specifications/current/publication.md#remote-publication-batches) when the assignment includes remote preservation. Select a trusted full FORGE checkout and its reviewed `origin` with one fetch and push destination. Confirm the full develop commit, the publication decisions and the exact IDs. Use one new branch name per batch. Do not use the running web checkout. From the repository root run
+
+```sh
+python3 -IB tools/dev/publication-batch.py --home "$INSTANCE" \
+  --base "$REVIEWED_DEVELOP" --branch feat/catalogue-june \
+  --subject "$SUBJECT" --group science/optics
+```
+
+This action commits and pushes. Repeat `--subject` for every approved identity, including dependent changes. Apply one group for new subjects. Use a separate reviewed batch for another group. An explicitly approved restoration also needs `--restore "$SUBJECT"`. An ordinary correction cannot silently bring back a removed dossier.
+
+- Without a watch, drain eligible changes and flush immediately. With `--watch 3600` follow the specified decisions for at most an hour. Flush on the first of ten subject changes, 30 minutes of activity or completion. Never split a linked change. Stop terminates supervision. No daemon or automatic restart is installed.
+- The writer fetches develop before starting, every 30 minutes and before push. A new approved catalogue base creates a clean generation under `local/batch-*/`. Older worktrees and commits remain available. If the branch changes to a suffix such as `-r1`, review the replacement against develop and reconcile any previous branch before opening or merging a PR. Never merge competing generations. A changed code base or unexpected remote branch needs review.
+- Keep the private journal, worktrees, origin and original arguments. On interruption inspect remote refs, source status and any pending send. With continuing authority repeat the same command. A remote SHA matching a pending send is acknowledged without resending. For a stopped mandate inspect only. If authority expired or the source was withdrawn, obtain a new review before further action.
+- The result lists the current branch, last confirmed commit, earlier generations and conflicts. Exit 0 means no unresolved conflicts, including a no-op with no new commit. Exit 2 can indicate partial success or an argument error. Inspect the result. Other failures require reconciliation. A branch confirmation never authorizes promotion. Review the diff, active decisions, private-data exclusions and reader restrictions before integration through develop, main and an approved tag.
+
+### Supply a second instance
+
+Only under a separate transfer mandate, run on the producer as its owner with a new destination in a protected private directory outside the web root and repository.
+
+```sh
+python3 -IB app/bin/publication-handoff.py --home "$INSTANCE" \
+  --subject "$SUBJECT" --source "$SOURCE" --destination "$PACKET"
+```
+
+Transmit the private file through the authorized channel. Verify the producer and printed digest independently. Copy the file with owner-only permissions. On FORGE substitute `--handoff "$PACKET" --source "$SOURCE" --sha256 "$DIGEST"` for `--home` in the batch command. Use immediate delivery. Packets expire after five minutes and are limited to 32 MiB. Keep a separate source confirmation for any future promotion. Reconcile stale packets against prior sends before accepting a new one. Legacy overlays, private review material and composed pages are outside the handoff contract. Hosting consumes tagged source through its own build, never a live Git checkout.
+
+Offline checks use synthetic data and a disposable bare remote. Run `python3 -IB tools/dev/tests/publication-source.py`, `python3 -IB tools/dev/tests/publication-sync.py` and `python3 -IB tools/dev/tests/publication-batch.py`.
+
 ## Choose a check
 
 | Command | Scope and access |
