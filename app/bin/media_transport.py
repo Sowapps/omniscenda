@@ -1,5 +1,6 @@
 """Bounded local messages for an isolated decoder. Never send paths or command lines."""
 import json
+import math
 import os
 from pathlib import Path
 import socket
@@ -40,6 +41,7 @@ def send(stream, fields, data, deadline):
     stream.sendall(HEADER.pack(len(raw), len(data)) + raw)
     stream.settimeout(remaining(deadline))
     stream.sendall(data)
+    stream.shutdown(socket.SHUT_WR)
 
 
 def _unique(items):
@@ -49,7 +51,7 @@ def _unique(items):
     return result
 
 
-def receive(stream, deadline):
+def receive(stream, deadline, *, from_client=False):
     def read(size):
         buf = bytearray(size)
         view = memoryview(buf)
@@ -67,7 +69,16 @@ def receive(stream, deadline):
     fields = json.loads(read(length), object_pairs_hook=_unique)
     if type(fields) is not dict:
         raise ValueError("Invalid message")
-    return fields, read(size)
+    if from_client:
+        requested = fields.get("deadline")
+        if type(requested) not in (int, float) or not math.isfinite(requested):
+            raise ValueError("Invalid media deadline")
+        deadline = min(deadline, requested)
+    data = read(size)
+    stream.settimeout(remaining(deadline))
+    if stream.recv(1):
+        raise ValueError("Trailing bytes after media frame")
+    return fields, data
 
 
 def validate_reply(operation, result, output):

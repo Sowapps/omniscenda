@@ -36,6 +36,13 @@ class Protocol(unittest.TestCase):
         with self.assertRaises(ValueError):
             wire.receive(self.server, self.deadline)
 
+    def test_trailing_bytes_after_valid_reply(self):
+        data = b'{"status":200}'
+        self.client.sendall(wire.HEADER.pack(len(data), 0) + data + b"extra")
+        self.client.shutdown(socket.SHUT_WR)
+        with self.assertRaisesRegex(ValueError, "Trailing bytes"):
+            wire.receive(self.server, self.deadline)
+
     def test_expired_deadline(self):
         with self.assertRaises(TimeoutError):
             wire.receive(self.server, time.monotonic() - 1)
@@ -77,11 +84,12 @@ class Protocol(unittest.TestCase):
 
     def test_deadline_includes_queue_time(self):
         for deadline in (0, True, "unknown"):
-            wire.send(self.client, {"deadline": deadline}, b"", self.deadline)
-            with patch.object(worker, "process") as process:
-                worker.handle(self.server)
+            client, server = socket.socketpair()
+            with client, server, patch.object(worker, "process") as process:
+                wire.send(client, {"deadline": deadline}, b"", self.deadline)
+                worker.handle(server)
                 process.assert_not_called()
-            self.assertEqual(wire.receive(self.client, self.deadline), ({"status": 409}, b""))
+                self.assertEqual(wire.receive(client, self.deadline), ({"status": 409}, b""))
         wire.send(self.client, {"deadline": self.deadline}, b"", self.deadline)
         with patch.object(worker, "process", return_value=({"status": 200}, b"")) as process:
             worker.handle(self.server)
