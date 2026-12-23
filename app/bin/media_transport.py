@@ -1,0 +1,80 @@
+"""Bounded local messages for an isolated decoder. Never send paths or command lines."""
+import json
+import os
+from pathlib import Path
+import socket
+import struct
+import time
+
+from v1_core import Problem, require
+
+MAX_BYTES = 16 * 1024 * 1024
+DIRECTORY = Path("/run/omniscenda-media")
+HEADER = struct.Struct("!II")
+MAX_HEADER = 2048
+
+
+def endpoint():
+    # The packaged web image always has this mount point, even when the worker is down.
+    if DIRECTORY.is_dir():
+        return DIRECTORY / "decoder.sock"
+    if "OS_MEDIA_SOCKET" in os.environ:
+        path = Path(os.environ["OS_MEDIA_SOCKET"])
+        require(path.is_absolute(), "Invalid media socket.", 503)
+        return path
+    return None
+
+
+def remaining(deadline):
+    seconds = deadline - time.monotonic()
+    if seconds <= 0:
+        raise TimeoutError
+    return seconds
+
+
+def send(stream, fields, data, deadline):
+    raw = json.dumps(fields, allow_nan=False, separators=(",", ":")).encode()
+    if len(raw) > MAX_HEADER or len(data) > MAX_BYTES:
+        raise ValueError("Media frame too large")
+    stream.settimeout(remaining(deadline))
+    stream.sendall(HEADER.pack(len(raw), len(data)) + raw)
+    stream.settimeout(remaining(deadline))
+    stream.sendall(data)
+
+
+def receive(stream, deadline):
+    def read(size):
+        buf = bytearray(size)
+        view = memoryview(buf)
+        while view:
+            stream.settimeout(remaining(deadline))
+            count = stream.recv_into(view)
+            if not count:
+                raise ValueError("Incomplete media frame")
+            view = view[count:]
+        return bytes(buf)
+
+    length, size = HEADER.unpack(read(HEADER.size))
+    if not 0 < length <= MAX_HEADER or size > MAX_BYTES:
+        raise ValueError("Invalid media frame bounds")
+    fields = json.loads(read(length))
+    if type(fields) is not dict:
+        raise ValueError("Invalid message")
+    return fields, read(size)
+
+
+def request(path, operation, mime, data, deadline, fragment=None):
+    require(os.access(path, os.R_OK), "Media service unavailable.", 503)
+    try:
+        # UNIX socket connection permissions are checked even on a read-only mount.
+        with socket.socket(socket.AF_UNIX, socket.SOCK_STREAM) as stream:
+            stream.settimeout(remaining(deadline))
+            stream.connect(str(path))
+            send(stream, dict(operation=operation, mime=mime, fragment=fragment), data, deadline)
+            result, output = receive(stream, deadline)
+        if result.get("status") == 409:
+            raise Problem(409, "Media processing refused.")
+        require(result.get("status") == 200, "Media service unavailable.", 503)
+        return result, output
+    except (OSError, ValueError, RecursionError):
+        raise Problem(503, "Media service unavailable.") from None

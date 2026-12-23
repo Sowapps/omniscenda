@@ -8,7 +8,7 @@ The hosting team builds the site from an approved Git tag and operates the live 
 | --- | --- |
 | Source and document root | Repository at the release tag. Only `app/web/` is served, including its tracked `.htaccess`. |
 | Build | PHP 8.5 variant. The locked Composer install and platform check below run in `app/`. The repository root has no Composer manifest. Keep the local package and the tracked catalogue in the source. |
-| System packages | Python 3.12+ with SQLite, `python3-yaml` (PyYAML ≥ 6.0), `python3-pil` (Pillow ≥ 10.2), `bubblewrap`, `util-linux`, `ffmpeg` and `poppler-utils`. See [Python dependencies](requirements.txt) and the [PHP manifest](composer.json). |
+| System packages | Python 3.12+ with SQLite, `python3-yaml` (PyYAML ≥ 6.0), `python3-pil` (Pillow ≥ 10.2), `util-linux`, `ffmpeg` and `poppler-utils` for the separate decoder. See [Python dependencies](requirements.txt) and the [PHP manifest](composer.json). |
 | Persistent parent | A dedicated local directory outside `app/`, such as `/srv/data`. Retain the entire parent between replacements. Set `OS_PRIVATE_HOME=/srv/data/instance` or the matching canonical child path. Prepare before routing traffic as described below. |
 | Gateway and health | Apache on the site's internal listener, normally port 80. GET `/readyz` with the canonical Host, kept internal. See [runtime](#runtime) for TLS, headers and request limits. |
 | Environment | `OS_PUBLIC_ORIGIN`, `OS_READER_MODE` and `OS_PRIVATE_HOME` as below. Keep `OS_PAGE_MODE` unset or set to `pages`. |
@@ -20,7 +20,13 @@ The development gateway must protect every path before traffic reaches the appli
 
 - Use the reviewed Git tree. Exclude private tooling, credentials and runtime data. Use Linux x86-64, Apache 2.4 prefork with mod_php and PHP CLI 8.5, Composer 2 and Python 3.12+ with SQLite. Use the same PHP extensions for Apache and CLI as declared in `app/composer.json`. Enable native ctype, mbstring, iconv, intl, POSIX and sodium. The PHP runtime needs `proc_open` and access to `python3` and `php` on PATH. The hosted entry does not use pcntl.
 - From the repository root run `composer --working-dir=app install --no-dev --no-plugins --no-scripts --optimize-autoloader --no-interaction` then `composer --working-dir=app check-platform-reqs --no-dev`. Include `app/packages/php-service` in the build. Composer writes `app/vendor`.
-- Provide the libraries from `app/requirements.txt` to isolated Python processes. System packages or an image-managed environment work if `python3 -IB` can import them. For workers and media include PyYAML, Pillow, Bubblewrap, util-linux (prlimit), FFmpeg and Poppler utilities. Check actual process isolation as the service user. Do not grant the application privileged container access. Provider credentials and live acquisition are separate.
+- Provide the libraries from `app/requirements.txt` to isolated Python processes. System packages or an image-managed environment work if `python3 -IB` can import them. For workers and media include PyYAML, Pillow, util-linux (prlimit), FFmpeg and Poppler utilities. Check actual process isolation as the service user. Do not grant the application privileged container access. Provider credentials and live acquisition are separate.
+
+## Hosted media
+
+The web and decoder processes require separate containers. The web service connects to `/run/omniscenda-media/decoder.sock` on a dedicated read-only volume. Mount only that IPC volume writable at `/run/decoder` in the decoder. Initialize the directory as the service UID, mode 0700. Use the same UID on each side. The [worker](bin/media_service.py) runs as `python3 -IB bin/media_service.py` from the application directory, with its source modules, a root-owned regular file at `/etc/omniscenda-decoder` and the media dependencies. Check service health with the same command plus `--check`. The marker identifies the image role. The runtime must enforce the isolation.
+
+Use a read-only root filesystem, a bounded private temporary directory, no capabilities, no new privileges, no network and no instance, login files or host control socket for the decoder. Limit the decoder to two CPUs, 1 GiB and 200 processes. Its private IPC volume is replaceable. The hosted profile requires no Bubblewrap or additional system call permissions. Keep the release pending until the platform supports this topology and real media conversion passes.
 
 ## Runtime
 

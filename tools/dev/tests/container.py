@@ -36,9 +36,10 @@ def check(folder, run):
     definition = export_app(folder)
     project = "omniscenda-test-" + uuid4().hex
     image = "omniscenda-test:" + project
+    media_image = image + "-media"
     # Ignore ambient Docker contexts, Compose project overrides and dotenv files.
     env = dict(PATH=os.environ["PATH"], HOME=str(folder), DOCKER_CONFIG=str(folder / ".docker-client"),
-               COMPOSE_DISABLE_ENV_FILE="1", OS_IMAGE=image, OS_PUBLIC_ORIGIN=ORIGIN,
+               COMPOSE_DISABLE_ENV_FILE="1", OS_IMAGE=image, OS_MEDIA_IMAGE=media_image, OS_PUBLIC_ORIGIN=ORIGIN,
                OS_READER_MODE="public")
     if os.environ.get("OS_BASE_IMAGE"):
         env["OS_BASE_IMAGE"] = os.environ["OS_BASE_IMAGE"]
@@ -56,21 +57,35 @@ def check(folder, run):
     def verify_config(mode):
         env["OS_READER_MODE"] = mode
         model = json.loads(stack("config", "--format", "json", capture=True))
-        require(model["name"] == project and set(model["services"]) == {"wiki"}, "Wrong project")
-        wiki = model["services"]["wiki"]
-        require(wiki["image"] == image and Path(wiki["build"]["context"]).resolve() == folder.resolve()
-                and wiki["build"]["dockerfile"] == str(CONTAINERS / "Dockerfile"), "Wrong image context")
-        require(wiki["environment"] == {"OS_PUBLIC_ORIGIN": ORIGIN, "OS_READER_MODE": mode},
-                "Unexpected environment")
-        require(not wiki.get("ports") and not wiki.get("privileged") and not wiki.get("cap_add")
-                and not wiki.get("network_mode") and wiki["read_only"]
-                and wiki["cap_drop"] == ["ALL"] and wiki["security_opt"] == ["no-new-privileges:true"],
-                "Unexpected exposure or access")
-        require(list(model["volumes"]) == ["data"] and not model["volumes"]["data"].get("external")
-                and model["volumes"]["data"]["name"] == project + "_data", "Shared storage")
-        volume, = wiki["volumes"]
-        require((volume["type"], volume["source"], volume["target"]) == ("volume", "data", "/srv/data"),
-                "Unexpected mount")
+        services = model["services"]
+        require(model["name"] == project and set(services) == {"wiki", "media"}, "Wrong project")
+        wiki, media = services["wiki"], services["media"]
+        require(wiki["environment"] == {"OS_PUBLIC_ORIGIN": ORIGIN, "OS_READER_MODE": mode}
+                and not media.get("environment"), "Unexpected environment")
+        require(not wiki.get("network_mode") and media["network_mode"] == "none"
+                and not media.get("networks") and wiki["depends_on"]["media"]["condition"] == "service_healthy",
+                "Unexpected service connectivity")
+        for service, reference, target in ((wiki, image, "runtime"), (media, media_image, "media")):
+            build = service["build"]
+            require(service["image"] == reference and build["target"] == target
+                    and Path(build["context"]).resolve() == folder.resolve()
+                    and build["dockerfile"] == str(CONTAINERS / "Dockerfile"), "Wrong image context")
+            require(not service.get("ports") and not service.get("privileged") and not service.get("cap_add")
+                    and service["read_only"] and service["cap_drop"] == ["ALL"]
+                    and service["security_opt"] == ["no-new-privileges:true"]
+                    and int(service["mem_limit"]) == 1024**3 and service["cpus"] == 2
+                    and service["pids_limit"] == 200 and service["init"], "Unexpected exposure or access")
+        require(set(model["volumes"]) == {"data", "ipc"}, "Unexpected storage")
+        for name, volume in model["volumes"].items():
+            require(not volume.get("external") and volume["name"] == project + "_" + name, "Shared storage")
+
+        def mounts(service):
+            return sorted((v["type"], v["source"], v["target"], v.get("read_only", False))
+                          for v in service["volumes"])
+
+        require(mounts(wiki) == [("volume", "data", "/srv/data", False),
+                                 ("volume", "ipc", "/run/omniscenda-media", True)]
+                and mounts(media) == [("volume", "ipc", "/run/decoder", False)], "Unexpected mounts")
 
     for name in ("start.sh", "health.sh"):
         sp.run(["sh", "-n", definition / "runtime" / name], check=True)
@@ -90,15 +105,21 @@ def check(folder, run):
     docker("version", "--format", "{{.Server.Version}}")
     print("Isolated project", project, flush=True)
     try:
-        stack("build", "wiki", timeout=3600)
+        stack("build", "wiki", "media", timeout=3600)
         built = docker("image", "inspect", "--format", "{{.Id}}", image, capture=True)
         print("Image ID", built, flush=True)
+        decoder = docker("image", "inspect", "--format", "{{.Id}}", media_image, capture=True)
+        require(built != decoder, "The service images must be distinct")
+        print("Media image ID", decoder, flush=True)
         previous = None
         original = None
         for mode in ("public", "restricted", "public"):
             verify_config(mode)
             stack("up", "--pull", "never", "--no-build", "--force-recreate", "--wait",
                   "--wait-timeout", "150", "-d", "wiki")
+            media_id = stack("ps", "--quiet", "media", capture=True)
+            require(media_id and docker("inspect", "--format", "{{.Image}}", media_id, capture=True)
+                    == decoder, "Unexpected decoder image")
             current = stack("ps", "--quiet", "wiki", capture=True)
             require(current and current != previous, "Service was not recreated")
             previous = current
@@ -111,6 +132,13 @@ def check(folder, run):
             require(original == identity, "Database replaced during recreation")
             stack("exec", "-T", "wiki", "python3", "-IB", "tests/hosted.py", "--port", PORT)
             print("PASS hosted", mode, flush=True)
+        for service in ("media", "wiki"):
+            stack("exec", "-T", service, "python3", "-IB", "-c",
+                  "import os, shutil; assert os.geteuid() != 0 and not shutil.which('bwrap')")
+        stack("exec", "-T", "media", "python3", "-IB", "-c",
+              "import socket, os; assert {name for _, name in socket.if_nameindex()} <= {'lo'}; "
+              "assert not any(map(os.path.exists, ['/srv/data', '/var/run/docker.sock', '/srv/omniscenda']))")
+        print("PASS unprivileged services without Bubblewrap, private networkless decoder", flush=True)
         # Run the existing application fixtures under the service identity and isolation.
         # The test suite resolves its imports relative to the tests directory.
         failures = []
@@ -127,6 +155,19 @@ def check(folder, run):
             stack("exec", "-T", "wiki", "python3", "-IB", "tests/hosted.py", "--port", PORT, "--full")
         except sp.CalledProcessError:
             failures.append("full runtime probe")
+        stack("stop", "media")
+        stack("exec", "-T", "wiki", "python3", "-IB", "-", stdin="""
+import sys, time
+sys.path.insert(0, "bin")
+from v1_assets import check_tools, Problem
+try:
+    check_tools(time.monotonic() + 3)
+except Problem as error:
+    assert error.status == 503
+else:
+    raise RuntimeError("Decoder outage did not fail closed")
+print("PASS decoder outage refused")
+""")
         stack("stop", "wiki")
 
         stack("run", "--rm", "--no-deps", "--pull", "never", "-T", "--entrypoint", "python3",
@@ -136,8 +177,9 @@ def check(folder, run):
         try:
             stack("down", "--volumes", "--timeout", "15")
         finally:
-            if docker("image", "ls", "--quiet", image, capture=True):
-                docker("image", "rm", image)
+            for tag in (image, media_image):
+                if docker("image", "ls", "--quiet", tag, capture=True):
+                    docker("image", "rm", tag)
 
 
 if __name__ == "__main__":

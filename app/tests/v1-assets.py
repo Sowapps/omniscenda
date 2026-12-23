@@ -281,10 +281,9 @@ class CustodyTests(unittest.TestCase):
         fragment = dict(kind="region", revision=1, x=4, y=1, width=3, height=2)
         output, data = self.project(self.reviewed(row, fragment=fragment))
         self.assertEqual(output["dimensions"], {"width": 3, "height": 2})
-        pixels = assets.media_tool("ffmpeg", ["-v", "error", *assets.input_args("image/png"),
-                                   "-pix_fmt", "rgb24", "-f", "rawvideo", "pipe:1"],
-                                   data, time.monotonic() + 10)
-        self.assertEqual(pixels, b"\x00\xff\x00" * 6)
+        from PIL import Image
+        with Image.open(BytesIO(data), formats=["PNG"]) as image:
+            self.assertEqual(image.convert("RGB").tobytes(), b"\x00\xff\x00" * 6)
         for invalid in (dict(fragment, x=0, y=0, width=8, height=6), dict(fragment, x=7)):
             with self.assertRaises(Problem):
                 self.project(self.reviewed(row, fragment=invalid))
