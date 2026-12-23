@@ -10,7 +10,7 @@ The current home preserves the OmniScenda visual name, a member entry, language 
 
 ## Office controls
 
-The registered views use separate colors for control boundaries and decorative rules. On small screens the account, theme and language controls use compact horizontal padding and retain a full-height touch target. Changing the theme at 320 pixels keeps all three controls on one line. Actions above forms and sections have their own spacing. Check the menu after changing theme in both languages with a session open.
+The registered views use separate colors for control boundaries and decorative rules. On small screens the account, theme and language controls use compact horizontal padding and retain a full-height touch target. Changing the theme at 320 pixels keeps all three controls on one line. Actions above forms and sections have their own spacing. The theme switch preserves current notices. The visual check requires the same visible error after a rejected sign-in or export across every width and theme. Check the menu after changing theme in both languages with a session open.
 
 ## Visual verification
 

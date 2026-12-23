@@ -102,6 +102,10 @@ async function theme(page, surface, light) {
 }
 
 async function capture(page, state, number, matrix = true) {
+    const rejected = state.id === 'sign-in-refused' || state.apiStatus >= 400;
+    const message = rejected ? page.locator('#status.error') : null;
+    const feedback = message ? (await message.innerText()).trim() : '';
+    if (message) assert.ok(feedback);
     for (const width of widths) {
         await page.setViewportSize({width, height: 840});
         for (const appearance of themes) {
@@ -112,6 +116,11 @@ async function capture(page, state, number, matrix = true) {
             state.stage = 'interaction or screenshot at ' + width + ' ' + appearance;
             const interactive = /^(member-|preferences-open)/.test(state.id);
             const finish = interactive ? await examples.menu(page, state.id, state.lang) : null;
+            if (message) {
+                state.stage = 'visible refusal at ' + width + ' ' + appearance;
+                assert.ok(await message.isVisible());
+                assert.equal((await message.innerText()).trim(), feedback);
+            }
             const result = await page.evaluate(inspect);
             if (result.scheme !== appearance) result.flags.push('theme not applied');
             const name = [number, state.lang, width, appearance].join('-');

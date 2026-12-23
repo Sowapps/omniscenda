@@ -4,6 +4,8 @@
 
 Maintain the [example inventory](../current/web.md) with every new view. Add new alternate states alongside the code, including protected access, menus, errors and recovery. Make full captures accessible from compact private review boards. Keep human review separate from automated layout checks. Verify hosted access separately.
 
+Changing display preferences must preserve visible feedback. Verify any expected refusal at capture time in both themes and every tested width.
+
 Keep route and subject identity, selected facts and navigation destinations under regression tests. Retain keyboard order checks across supported browsers.
 
 Include the [member menu](../current/wiki.md#navigation) in every future heading and navigation regression review, alongside language and theme controls.
