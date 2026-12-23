@@ -3,6 +3,7 @@ import argparse
 import json
 import os
 from pathlib import Path
+import signal
 import subprocess as sp
 import tarfile
 import tempfile
@@ -79,8 +80,8 @@ def check(folder, run):
 
     docker("version", "--format", "{{.Server.Version}}")
     print("Isolated project", project, flush=True)
-    stack("build", "wiki", timeout=900)
     try:
+        stack("build", "wiki", timeout=900)
         built = docker("image", "inspect", "--format", "{{.Id}}", image, capture=True)
         print("Image ID", built, flush=True)
         previous = None
@@ -105,13 +106,17 @@ def check(folder, run):
         stack("run", "--rm", "--no-deps", "--pull", "never", "-T", "--entrypoint", "python3",
               "wiki", "-IB", "tests/container-state.py")
     finally:
-        stack("down", "--volumes", "--timeout", "15")
-        docker("image", "rm", image)
+        try:
+            stack("down", "--volumes", "--timeout", "15")
+        finally:
+            if docker("image", "ls", "--quiet", image, capture=True):
+                docker("image", "rm", image)
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--run", action="store_true", help="Build and test on the local Docker engine")
     args = parser.parse_args()
+    signal.signal(signal.SIGTERM, signal.default_int_handler)
     with tempfile.TemporaryDirectory(prefix="os-container-") as work:
         check(Path(work), args.run)

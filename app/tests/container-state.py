@@ -3,7 +3,11 @@ import json
 import os
 from pathlib import Path
 import subprocess
+import sys
 import tempfile
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "bin"))
+from v1_maintenance import LEGACY, SCHEMAS, describe_file, legacy_state
 
 
 def console(operation, payload, *, reject=False):
@@ -12,7 +16,7 @@ def console(operation, payload, *, reject=False):
         input=json.dumps(payload),
     )
     if reject:
-        if result.returncode != 1:
+        if result.returncode != 1 or "Backup digest differs." not in result.stderr:
             raise RuntimeError(f"{operation} did not reject the invalid digest as expected")
         return
     if result.returncode:
@@ -38,6 +42,15 @@ def exercise():
         result = console("backup:restore", dict(
             proof, target=str(preview), restricted=True, authority="container-rehearsal",
         ))
+        members = receipt["manifest"]["members"]
+        if set(members) != set(SCHEMAS) or result["manifest"] != receipt["manifest"]:
+            raise RuntimeError("Restore manifest differs")
+        for name, metadata in members.items():
+            if describe_file(preview / (name + ".snapshot")) != metadata:
+                raise RuntimeError(f"Incorrect restored snapshot for {name}")
+        state = legacy_state((preview / (LEGACY + ".snapshot")).read_bytes())
+        if "omniscenda" not in state["catalog"]:
+            raise RuntimeError("Restored catalogue lacks the project article")
         if (result["status"] != "restricted" or not (preview / "RECONCILIATION.json").is_file()
                 or (preview / "keys").exists()):
             raise RuntimeError("Unexpected recovery preview")
