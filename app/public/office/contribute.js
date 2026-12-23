@@ -12,7 +12,8 @@ function pointer(id, revision) {
 }
 
 export async function render(ui) {
-  const {root, path, view, actor, lang, t, params, api, el, link, notice, button, detail, report, refresh} = ui;
+  const {root, path, view, actor, lang, t, params, api, el, link, notice, button, detail, report, refresh,
+    submissionClosed, submissionNotice} = ui;
   const types = {
     new:t("Nouveau contenu", "New content"), correction:t("Correction", "Correction"),
     relation:t("Relation", "Relation"), source:t("Source", "Source"), objection:t("Objection", "Objection"),
@@ -53,7 +54,7 @@ export async function render(ui) {
   const tracker = (id, name = id) => link(ref(id), name);
   const all = () => link("/contribute/", t("Mes contributions", "My contributions"));
   const editorLink = id => link(ref(id, "/edit"), t("Modifier ou soumettre", "Edit or submit"));
-  const canEditView = () => ["P06", "P07", "P10", "P11", "P12"].some(allowed);
+  const canEditView = () => !submissionClosed("P06") && ["P06", "P07", "P10", "P11", "P12"].some(allowed);
   const decisionLink = id => allowed("D09") ? link("/admin/decisions/" + idPath(id), id) : id;
   const date = value => typeof value === "number" && Number.isFinite(new Date(value * 1000).getTime())
     ? new Intl.DateTimeFormat(lang, {dateStyle:"medium", timeZone:"UTC"}).format(new Date(value * 1000))
@@ -151,6 +152,7 @@ export async function render(ui) {
   }
 
   function browse() {
+    if (submissionClosed("P03")) root.append(submissionNotice());
     root.append(el("div", {class:"actions"}, allowed("P03") &&
       link("/contribute/new", t("Nouvelle contribution", "New contribution")),
       (allowed("P01") || allowed("P02")) && link("/proposals/", t("Proposer une mesure", "Measurement proposal")),
@@ -328,6 +330,7 @@ export async function render(ui) {
 
   function create() {
     root.append(all());
+    if (submissionClosed("P03")) return root.append(submissionNotice());
     if (!allowed("P03")) return root.append(unavailable());
     const type = select(types, "new");
     const target = referenceFields(t("Contenu visé", "Target record"));
@@ -389,6 +392,7 @@ export async function render(ui) {
 
   function measurements() {
     root.append(all());
+    if (submissionClosed("P01")) root.append(submissionNotice());
     if (!allowed("P01") && !allowed("P02")) return root.append(unavailable());
     function receipt(node, response) {
       const disposition = {needs_qualification:t("À qualifier", "Needs qualification"), hold:stages.hold};
@@ -699,14 +703,18 @@ export async function render(ui) {
       allowed("C01") && ["new","source","correction","relation","merge","split"].includes(row.type)
         && link(ref(row.id, "/composition"), "Composition")));
     if (editing) {
-      const editor = editable && !row.measurement && allowed("P06") ? editDraft(row) : null;
+      const canChange = editable && !submissionClosed("P06");
+      if (submissionClosed("P06")) root.append(submissionNotice());
+      const editor = canChange && !row.measurement && allowed("P06") ? editDraft(row) : null;
       const canProceed = () => !editor?.changed() || problem(
         "Enregistrez vos modifications avant de continuer.", "Save your edits before continuing.");
       if (editor) root.append(editor.section);
-      if (editable && row.measurement && allowed("P01")) root.append(link("/proposals/",
+      if (canChange && row.measurement && allowed("P01")) root.append(link("/proposals/",
         t("Préparer une nouvelle mesure", "Prepare a new measurement")));
-      if (allowed("P11") || (editable && (allowed("P10") || allowed("P12")))) root.append(evidenceTools(row, editable, canProceed));
-      if (editable && allowed("P07")) root.append(checkDraft(row, canProceed));
+      if (allowed("P11") || (canChange && (allowed("P10") || allowed("P12")))) {
+        root.append(evidenceTools(row, canChange, canProceed));
+      }
+      if (canChange && allowed("P07")) root.append(checkDraft(row, canProceed));
       return;
     }
     const history = el("div", {class:"actions"},

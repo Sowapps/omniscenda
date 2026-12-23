@@ -2,7 +2,9 @@ export async function render(ui) {
   const {root, path, view, actor, lang, t, api, el, link, button, detail, report, notice} = ui;
   const can = op => actor?.founder === true || actor?.actions?.includes(op);
   const human = actor?.kind === "human";
-  const operator = row => actor?.founder || human || row.owner === actor?.id;
+  const supervisor = actor?.kind === "agent" && actor.supervisor === true;
+  const operator = row => actor?.founder || human || supervisor ||
+    Boolean(actor?.id && [row.owner, row.programmeCreator].includes(actor.id));
   const dash = "—";
   const acquisitions = "/admin/acquisitions";
   const evidence = "/admin/evidence/";
@@ -34,6 +36,7 @@ export async function render(ui) {
   const scope = t("Périmètre", "Scope");
   const topic = t("Sujet exact", "Exact topic");
   const planId = t("Identifiant du programme", "Plan ID");
+  const creatorLabel = t("Créateur du programme", "Programme creator");
   const evidenceId = t("Identifiant de preuve", "Evidence ID");
   const resultId = t("Identifiant du résultat", "Result ID");
   const amount = t("Montant (unité du fournisseur)", "Amount (provider units)");
@@ -222,7 +225,8 @@ export async function render(ui) {
       heading.focus();
     });
     const node = el("section", {}, heading, filters, rows, more);
-    return {node, start:auto ? () => load(initial ?? {}) : null};
+    return {node, start:auto ? () => load(initial ?? {}) : null,
+      refresh:() => load(query ?? initial ?? {})};
   }
 
   function planEditor(plan, done) {
@@ -241,32 +245,40 @@ export async function render(ui) {
     const sync = () => { settings.hidden = settings.disabled = !enabled.checked; calendar[0].input.required = enabled.checked; };
     enabled.addEventListener("change", sync);
     sync();
-    const fields = [
-      text("topic", t("Sujet", "Topic"), base.topic), area("scope", scope, base.scope),
-      lines("sources", t("Identifiants des preuves sources", "Source evidence IDs"), base.sources),
+    const operational = [
       select("recurrence", t("Récurrence", "Recurrence"), cadence, base.recurrence ?? "once"),
       text("timeZone", t("Fuseau de récurrence (IANA)", "Recurrence time zone (IANA)"), base.timeZone ?? "UTC", true, 100),
       instant("deadline", t("Échéance", "Deadline"), base.deadline),
-      select("execution", t("Exécution", "Execution"), {manual:t("Manuelle","Manual"),
-        synthetic:t("Simulation","Synthetic"),fixture:t("Jeu de test","Fixture"),codex:"Codex"}, base.execution ?? "manual"),
-      id("provider", provider, base.provider), number("budget", t("Budget total", "Total budget"), 1, base.limits?.budget),
+      number("budget", t("Budget total", "Total budget"), 1, base.limits?.budget),
       number("perRun", t("Plafond par exécution", "Per-run limit"), 1, base.limits?.perRun)
     ];
     const why = plan && area("reason", reason);
-    const claims = claimEditor(base.claims ?? []);
-    const policy = id("sourcePolicy", t("Identifiant de la politique des sources", "Source policy ID"), base.sourcePolicy, false);
-    const roles = repeatable(t("Versions des rôles", "Role revisions"), t("Ajouter un rôle", "Add role"),
+    const fields = supervisor ? operational : [
+      text("topic", t("Sujet", "Topic"), base.topic), area("scope", scope, base.scope),
+      lines("sources", t("Identifiants des preuves sources", "Source evidence IDs"), base.sources),
+      ...operational,
+      select("execution", t("Exécution", "Execution"), {manual:t("Manuelle","Manual"),
+        synthetic:t("Simulation","Synthetic"),fixture:t("Jeu de test","Fixture"),codex:"Codex"}, base.execution ?? "manual"),
+      id("provider", provider, base.provider)
+    ];
+    const claims = supervisor ? null : claimEditor(base.claims ?? []);
+    const policy = supervisor ? null :
+      id("sourcePolicy", t("Identifiant de la politique des sources", "Source policy ID"), base.sourcePolicy, false);
+    const roles = supervisor ? null : repeatable(t("Versions des rôles", "Role revisions"), t("Ajouter un rôle", "Add role"),
       Object.entries(base.roleRevisions ?? {}).map(([role, revision]) => ({role, revision})),
       (row = {}) => [id("role", t("Identifiant du rôle", "Role ID"), row.role), number("revision", rev, 1, row.revision)]);
     return form(fields, plan ? t("Proposer la révision", "Propose revision") : t("Soumettre le programme", "Submit plan"),
       async data => {
         const {budget, perRun, ...other} = data;
-        const roleEntries = roles.read().map(row => [row.role, row.revision]);
-        if (new Set(roleEntries.map(([role]) => role)).size !== roleEntries.length) {
-          throw Error(t("Chaque rôle doit être unique.", "Each role must be unique."));
+        const payload = {...other, limits:{budget, perRun}};
+        if (!supervisor) {
+          const roleEntries = roles.read().map(row => [row.role, row.revision]);
+          if (new Set(roleEntries.map(([role]) => role)).size !== roleEntries.length) {
+            throw Error(t("Chaque rôle doit être unique.", "Each role must be unique."));
+          }
+          Object.assign(payload, {claims:claims.read(), sourcePolicy:policy.read() ?? null,
+            roleRevisions:Object.fromEntries(roleEntries)});
         }
-        const payload = {...other, limits:{budget, perRun}, claims:claims.read(),
-          sourcePolicy:policy.read() ?? null, roleRevisions:Object.fromEntries(roleEntries)};
         if (enabled.checked) payload.schedule = values(calendar);
         else if (base.schedule) payload.schedule = null;
         if (!plan) return done(await api("A01", payload));
@@ -282,8 +294,8 @@ export async function render(ui) {
         if (!Object.keys(changes).length) throw Error(t("Aucune modification.", "No changes."));
         return done(await api("A04", {id:plan.id, revision:plan.revision, reason:why.read(), changes}));
       }, el("div", {}, grid(fields), el("label", {}, enabled,
-        t("Préparer des échéances dans le fuseau choisi","Schedule windows in the selected time zone")), settings, claims.node,
-        accordion(t("Politique des sources et rôles", "Source policy and roles"), policy.node, roles.node),
+        t("Préparer des échéances dans le fuseau choisi","Schedule windows in the selected time zone")), settings, claims?.node,
+        !supervisor && accordion(t("Politique des sources et rôles", "Source policy and roles"), policy.node, roles.node),
         why && why.node));
   }
 
@@ -305,7 +317,7 @@ export async function render(ui) {
   function runList(boundId) {
     const runStates = Object.fromEntries(["queued", "running", "stopped", "failed", "completed"].map(key => [key, statuses[key]]));
     const filters = [optionalSelect("status", t("État", "Status"), runStates),
-      id("worker", t("Identifiant de l’agent", "Worker ID"), undefined, false),
+      ...(!supervisor ? [id("worker", t("Identifiant de l’agent", "Worker ID"), undefined, false)] : []),
       instant("since", t("À partir du", "From"), undefined, false),
       instant("before", t("Strictement avant le", "Before"), undefined, false)];
     if (!boundId) filters.unshift(id("planId", planId, undefined, false));
@@ -321,8 +333,9 @@ export async function render(ui) {
   }
 
   async function windows(plans) {
-    if (!can("W11") || !can("W01")) return;
-    const scheduled = plans.filter(p => p.schedule);
+    if (!can("W11")) return;
+    const scheduled = plans.filter(p => p.schedule && (supervisor || actor?.founder ||
+      (operator(p) && p.authorController === actor?.controller)));
     for (let i=0; i<scheduled.length; i+=30) {
       const batch = scheduled.slice(i,i+30);
       try {
@@ -338,15 +351,16 @@ export async function render(ui) {
     if (!row) return null;
     const labels = {due:t("À lancer","Due"), future:t("À venir","Upcoming"), recorded:t("Enregistrée","Recorded"),
       missed:t("Échue","Missed"), skipped:t("Ignorée","Skipped"), blocked:t("Bloquée","Blocked"),
-      expired:t("Expirée","Expired")};
+      expired:t("Expirée","Expired"), "occurrence-bound":t("Déjà liée","Already bound")};
     return el("div", {}, facts([
       [t("Échéance calculée","Scheduled window"), labels[row.state]],
       [t("Début","Start"), row.localStart && row.localStart+" "+row.timeZone],
       [t("Motif","Reason"), row.reason],
       [t("Prochaine fenêtre","Next window"), row.nextWindow && date(row.nextWindow.windowStart,row.timeZone)],
       [t("Exécution","Run"), row.jobId && jobRef(row.jobId)]
-    ]), reload && row.state==="due" && can("W12") && can("A08") &&
-      button(t("Mettre cette échéance en file","Queue this occurrence"), async () => {
+    ]), reload && row.state==="due" && row.canSubmit === true &&
+      can("W12") && can("A08") &&
+      button(t("Lancer cette échéance","Launch this occurrence"), async () => {
         try {
           const result = await api("W12", {planId:plan.id, revision:plan.revision, windowStart:row.windowStart});
           await reload(t("Échéance enregistrée","Occurrence recorded"), jobRef(result.job.id));
@@ -363,13 +377,18 @@ export async function render(ui) {
       const planStates = Object.fromEntries(["pending", "approved", "declined", "hold", "excluded", "superseded"]
         .map(key => [key, statuses[key]]));
       const agenda = paged(t("Agenda des programmes", "Plan schedule"), "A02", t("Filtrer les programmes", "Filter plans"),
-        [optionalSelect("status", t("État", "Status"), planStates), id("owner", t("Responsable", "Owner"), undefined, false),
+        [optionalSelect("status", t("État", "Status"), planStates),
+          id("owner", supervisor ? creatorLabel : t("Responsable", "Owner"), undefined, false),
           text("topic", topic, undefined, false), instant("dueBefore", t("Échéance au plus tard le", "Due by"), undefined, false)],
         plan => el("article", {}, el("h3", {}, planLink(plan.id, null, plan.topic)),
-          paragraph(plan.scope), revisioned(plan, [[t("Échéance", "Deadline"), date(plan.deadline, plan.timeZone)],
+          plan.scope && paragraph(plan.scope), revisioned(plan, [[creatorLabel, plan.programmeCreator ?? plan.owner],
+            [t("Échéance", "Deadline"), date(plan.deadline, plan.timeZone)],
             [t("Récurrence", "Recurrence"), cadence[plan.recurrence]], [provider, plan.provider],
             [t("Lacunes", "Gaps"), plan.gaps?.length ? list(plan.gaps, String) : null],
-            [t("Priorité", "Priority"), plan.effectivePriority]]), occurrence(plan)), page => windows(page.items), {}, true);
+            [t("Priorité", "Priority"), plan.effectivePriority]]), occurrence(plan, async title => {
+              await agenda.refresh();
+              notice(title);
+            })), page => windows(page.items), {}, true);
       root.append(agenda.node);
       loads.push(agenda.start);
     }
@@ -498,7 +517,7 @@ export async function render(ui) {
     let generation = 0;
     async function load(version) {
       const request = ++generation;
-      const {plan, currentRevision, pause, costCeiling, progress, nextRun, nextRunState} =
+      const {plan, currentRevision, pause, costCeiling, progress, nextRun, nextRunState, controlling, canRevise} =
         await api("A03", {id:path.id, ...(version == null ? {} : {revision:version})});
       if (request !== generation) return;
       const current = plan.revision === currentRevision;
@@ -514,18 +533,19 @@ export async function render(ui) {
           report(error);
         }
       };
-      content.replaceChildren(section(plan.topic, paragraph(plan.scope), revisioned(plan, [
+      content.replaceChildren(section(plan.topic, plan.scope && paragraph(plan.scope), revisioned(plan, [
         [t("Version actuelle", "Current revision"), currentRevision],
         [t("Version précédente", "Previous version"), plan.previousPlanId &&
           planLink(plan.previousPlanId, plan.previousPlanRevision, plan.previousPlanId + " · " + revision(plan.previousPlanRevision))],
         [t("Décision", "Decision"), decisionLink(plan.decisionId)],
-        [reason, plan.reason], [t("Responsable", "Owner"), plan.owner], [provider, plan.provider],
+        [reason, plan.reason], [creatorLabel, plan.programmeCreator ?? plan.owner],
+        [provider, plan.provider],
         [t("Récurrence", "Recurrence"), cadence[plan.recurrence]], [t("Fuseau de récurrence", "Recurrence time zone"), plan.timeZone],
         [t("Échéance", "Deadline"), date(plan.deadline, plan.timeZone)], [t("Budget total", "Total budget"), costCeiling],
         [t("Plafond par exécution", "Per-run limit"), plan.limits.perRun],
-        [t("Preuves sources", "Source evidence"), evidenceRefs(plan.sources)],
-        [t("Constats", "Findings"), showClaims(plan.claims)]
-      ]), detail({execution:plan.execution ?? "manual",sourcePolicy:plan.sourcePolicy, roleRevisions:plan.roleRevisions}),
+        [t("Preuves sources", "Source evidence"), plan.sources && evidenceRefs(plan.sources)],
+        [t("Constats", "Findings"), plan.claims && showClaims(plan.claims)]
+      ]), !supervisor && detail({execution:plan.execution ?? "manual",sourcePolicy:plan.sourcePolicy, roleRevisions:plan.roleRevisions}),
       !current && empty("Version historique en lecture seule.", "Historical revision is read-only.")),
       section(t("Avancement", "Progress"), facts([
         [t("Pause du programme", "Programme pause"), pause ? status(pause.status) : t("Aucune", "None")],
@@ -540,8 +560,8 @@ export async function render(ui) {
       if (current && (can("T01") || can("T02"))) content.append(targets(plan, reload));
       const canResume = paused && (actor?.founder || (!pause.founder &&
         (pause.protected ? human && pause.actorId === actor?.id : human || pause.actorId === actor?.id)));
-      if (current && operator(plan)) {
-        if (can("A04") && !["hold", "excluded"].includes(plan.status)) {
+      if (current && operator(plan) && (!supervisor || controlling)) {
+        if (can("A04") && (supervisor ? canRevise : !["hold", "excluded"].includes(plan.status))) {
           content.append(section(t("Modifier le programme", "Revise plan"), planEditor(plan, ({plan: successor, review, changed}) =>
             reload(t("Nouvelle version soumise à relecture", "New version submitted for review"),
               planLink(successor.id, null, successor.topic), reviewLink(review), detail(changed)))));

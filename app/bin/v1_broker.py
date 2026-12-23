@@ -48,7 +48,8 @@ def commissioning(ctx, job):
                  attempt.get("leaseExpiresAt") or expiry)
     unit = ctx.get("capacity", job["provider"], global_scope=True)["unit"]
     chosen = job["roleRun"]["roles"]["author"]
-    check_retirement(ctx, "author", chosen)
+    for role, frozen in job["roleRun"]["roles"].items():
+        check_retirement(ctx, role, frozen)
     settings = chosen["settings"]
     if mode == "codex":
         require(job["provider"] == settings["provider"] and unit == "requests" and "A18" in actions

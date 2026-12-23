@@ -8,6 +8,7 @@ from v1_core import Problem, canonical, digest, field, identifier, new_id, requi
 from requests_store import RequestStore, Conflict, NotFound
 from requests_resolve import _normalize, current_answers, resolve, valid_subject_choices
 from requests_priority import default_policy, prioritize
+from v1_submissions import require_submission
 
 
 class Intake(RequestStore):
@@ -464,6 +465,7 @@ def priority(ctx, store, data):
 
 
 def dispatch(ctx, data):
+    require_submission(ctx, data)
     store = Intake(ctx)
     principal = canonical([ctx.domain, ctx.user])
     if ctx.op == "A19":

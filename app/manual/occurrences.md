@@ -41,7 +41,7 @@ uses the same rules.
 ## W11 · Preview occurrences
 
 Use `GET /v1/occurrences?planIds=plan-a,plan-b` with 1 to 30 distinct plan IDs
-from the same authorized domain. W11 and W01 authority are required. Opening
+from the same authorized domain. The normal controller needs W11 and W01. A [named supervisor](campaign.md#supervision) with W11 may preview across creators in its domain. Opening
 a due window also requires A08 authority and both run ceilings. The
 simulator leaves jobs, reservations, and receipts unchanged. Each due row
 is evaluated independently against current commitments. The result is
@@ -78,7 +78,7 @@ idempotency key and reuse it for the identical request after a lost reply.
 {"planId":"plan-a","revision":2,"windowStart":1797841800}
 ```
 
-W12 verifies W01 and A08 grants and their ceilings, as well as the W12
+A named supervisor uses scoped W12 and A08 authority without W01. For a normal controller, W12 verifies W01 and A08 grants and their ceilings, as well as the W12
 ceiling. W01 and A08 perform the same plan, capacity, and reservation checks
 used for explicit windows. A successful response contains the A08
 `job` and `reservation`, optional `allocation`, and `replayed` for direct

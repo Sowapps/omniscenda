@@ -5,6 +5,7 @@ import json
 import re
 
 from v1_core import digest, field, identifier, new_id, require
+from v1_submissions import require_submission
 
 
 RIGHTS = ("cite", "retain", "display", "translate", "redistribute")
@@ -723,4 +724,5 @@ def handle(ctx, data):
     require(isinstance(data, dict), "Expected an object.")
     require(ctx.op in OPERATIONS, "Unknown contribution operation.", 404)
     assert_scope(ctx, data)
+    require_submission(ctx, data)
     return OPERATIONS[ctx.op](ctx, data)

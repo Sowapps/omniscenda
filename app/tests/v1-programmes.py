@@ -148,6 +148,25 @@ class Programmes(unittest.TestCase):
         self.assertEqual((settled["overrun"], settled["capacity"]["available"]), (3, 17))
         self.assertEqual(self.call("A18", release), settled)
 
+    def test_supervisor_run_retains_operational_guards(self):
+        supervisor = {"id": "supervisor", "controller": "supervisor", "kind": "agent",
+                      "supervisor": True, "actions": ["A06", "A07", "A08", "A09"], "ceiling": 30}
+        plan = self.plan()
+        self.write("job", "other-work", {"kind": "decision-reassessment", "status": "queued"})
+        inputs = self.run_data(plan)
+        self.reject(403, self.call, "A08", dict(inputs, amount=31), actor=supervisor)
+        self.assertEqual(self.call("A09", {}, actor=supervisor)["items"], [])
+        queued = self.call("A08", inputs, actor=supervisor)
+        self.assertEqual(self.call("A08", inputs, actor=supervisor), queued)
+        self.assertEqual(self.call("A09", {}, actor=supervisor)["items"], [queued["job"]])
+        self.assertEqual(self.call("A16", {"provider": "provider"})["available"], 20)
+        self.assertFalse({"result", "roleRun", "sourcePolicy"} & queued["job"].keys())
+        ref = {"id": plan["id"], "revision": plan["revision"]}
+        pause = self.call("A06", dict(ref, reason="Stop shared work"), actor=supervisor)
+        self.assertEqual(pause["stopped"], [{"id": queued["job"]["id"], "checkpoint": {"step": "reserved"}}])
+        self.reject(409, self.call, "A07", dict(ref, pauseRevision=pause["pause"]["revision"],
+                                               reason="Wait for settlement"), actor=supervisor)
+
     def test_overlapping_provider_windows_and_serialized_reservations(self):
         first = self.plan()
         second = self.plan(domain="history")

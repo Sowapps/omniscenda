@@ -346,6 +346,7 @@ function screens(ui) {
     return definition([
       [label("id"), row.id], [label("identityRef"), row.identityRef], [label("kind"), enumText(row.kind)],
       [label("editorialRole"), row.editorialRole == null ? null : enumText(row.editorialRole)],
+      [t("Supervision des programmes", "Programme supervision"), row.supervisor === true ? t("Oui", "Yes") : null],
       [label("controller"), row.controller], [label("domain"), row.domain], [label("status"), enumText(row.status)],
       [label("revision"), row.revision], [label("expires"), row.expires == null
         ? t("Sans échéance", "No expiry") : date(row.expires)]
@@ -353,6 +354,7 @@ function screens(ui) {
   }
 
   function register(recovery = null) {
+    const supervisor = el("input", {type:"checkbox"});
     const inputs = recovery ? {identityRef:refInput("identityRef", {required:true})} : {
       kind:input("kind", {values:["human", "agent", "service"], required:true}),
       identityRef:refInput("identityRef", {required:true}),
@@ -366,15 +368,20 @@ function screens(ui) {
     } else {
       const {kind, identityRef, editorialRole, controller, expires} = inputs;
       const roleField = el("div", {}, editorialRole.label);
+      const supervisorField = el("label", {class:"row"}, supervisor,
+        t("Agent de supervision des programmes", "Programme supervisor agent"));
       const serviceHint = el("p", {id:"service-controller-hint", class:"muted"},
         t("Pour un service exécutant, vous pouvez indiquer l’identifiant d’un auteur IA enregistré.",
           "For an execution service, you can enter the ID of a registered AI author."));
       const controllerField = el("div", {}, controller.label, serviceHint);
       const updateFields = () => {
         const isAgent = kind.node.value === "agent";
-        roleField.hidden = editorialRole.node.disabled = !isAgent;
+        supervisorField.hidden = supervisor.disabled = !isAgent;
+        if (!isAgent) supervisor.checked = false;
+        roleField.hidden = editorialRole.node.disabled = !isAgent || supervisor.checked;
         if (!isAgent) editorialRole.node.value = "";
-        controllerField.hidden = controller.node.disabled = isAgent && editorialRole.node.value !== "";
+        controllerField.hidden = controller.node.disabled = isAgent &&
+          (supervisor.checked || editorialRole.node.value !== "");
         controller.node.required = !controller.node.disabled && kind.node.value !== "human";
         serviceHint.hidden = kind.node.value !== "service";
         if (serviceHint.hidden) controller.node.removeAttribute("aria-describedby");
@@ -382,8 +389,9 @@ function screens(ui) {
       };
       kind.node.addEventListener("change", updateFields);
       editorialRole.node.addEventListener("change", updateFields);
+      supervisor.addEventListener("change", updateFields);
       updateFields();
-      fields = el("div", {class:"grid"}, kind.label, identityRef.label, roleField, controllerField, expires.label);
+      fields = el("div", {class:"grid"}, kind.label, identityRef.label, supervisorField, roleField, controllerField, expires.label);
     }
     const output = receipt();
     const keyField = el("textarea", {readonly:true, spellcheck:"false", autocomplete:"off", rows:2});
@@ -432,7 +440,8 @@ function screens(ui) {
     const editor = form(submit, [fields, generate, display], async () => {
       const row = values(Object.fromEntries(Object.entries(inputs).filter(([, field]) => !field.node.disabled)));
       if (recovery) Object.assign(row, {kind:recovery.kind, recoverActor:recovery.id, revision:recovery.revision});
-      if (!recovery && row.kind !== "human" && !row.editorialRole && !row.controller) {
+      if (!recovery && supervisor.checked) row.supervisor = true;
+      if (!recovery && row.kind !== "human" && !row.editorialRole && !row.supervisor && !row.controller) {
         throw Error(t("Indiquez le responsable du compte.", "Enter the account controller."));
       }
       if ([row.identityRef, row.controller].some(value => /^[a-f0-9]{64}$/i.test(value ?? ""))) {

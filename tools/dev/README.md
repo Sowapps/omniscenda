@@ -1,5 +1,15 @@
 # Development tools
 
+## Receive a campaign publication
+
+From a dedicated clean writer checkout, use the [application export](../../app/manual/campaign.md) and an independently trusted receipt channel. Each file is named after its article with a .json suffix. Both directories must be private. Keep secrets and instance files off this transport.
+
+```sh
+python3 -IB tools/dev/publication-inbox.py --inbox /private/incoming --receipts /private/proofs --source iw1 --base FULL_REVIEWED_DEVELOP_SHA
+```
+
+Preview first. With an authorized delivery add `--run`. Process promptly within the five-minute lifetime. Check each outcome and the remote branch SHA. A repeat with the same receipt reconciles the same delivery. Keep unresolved records for investigation. A missing, altered, stale or conflicting packet needs reconciliation with the source instance. Never refresh the timestamp or overwrite a branch. A confirmed branch still needs normal review through develop and main. Monitor the origin for withdrawals and use the existing publication batch for authorized corrections and withdrawals. Transport and activation are host responsibilities.
+
 Run from the checkout root on Linux with Python 3.12+, PHP CLI 8.4.1+, Composer 2 and Git. The web application and its command-line workers run from app/ without this directory. Keep tests outside a mounted service checkout.
 
 See [corpus supervision](corpus.md) for cross-channel inspection and local usage observations.

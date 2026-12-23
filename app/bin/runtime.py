@@ -33,6 +33,7 @@ def configured_port():
 
 _PORT = configured_port()
 _MODE = os.environ.get('OS_READER_MODE', 'public')
+_SUBMISSIONS = 'open' if os.environ.get('OS_SUBMISSIONS', 'open') == 'open' else 'closed'
 _START_TIMEOUT = 3.0
 _LOCK_TIMEOUT = 4.0
 _POLL_INTERVAL = 0.05
@@ -152,6 +153,9 @@ def _owns_listener(home: Path, script: Path, php: Path, pid: int,
         mode = next((entry for entry in environ if entry.startswith(b'OS_READER_MODE=')), b'OS_READER_MODE=public')
         if mode != b'OS_READER_MODE=' + os.fsencode(_MODE):
             raise RuntimeError("Running reader mode differs. Check the existing instance before restarting.")
+        submissions = next((item for item in environ if item.startswith(b'OS_SUBMISSIONS=')), b'OS_SUBMISSIONS=open')
+        if submissions != b'OS_SUBMISSIONS=' + os.fsencode(_SUBMISSIONS):
+            raise RuntimeError("Running submission policy differs. Check the existing instance before restarting.")
         pages = next((entry for entry in environ if entry.startswith(b'OS_PAGE_MODE=')), b'OS_PAGE_MODE=pages')
         if pages != b'OS_PAGE_MODE=' + os.fsencode(_PAGES):
             raise RuntimeError("Page mode mismatch. Check the existing instance before restarting.")
@@ -197,7 +201,7 @@ def _start(home: Path, script: Path, php: Path, state_path: Path, boot: str) -> 
             cwd=script.parent.parent,
             env={"PATH": os.defpath, "OS_PRIVATE_HOME": str(home),
                  "OS_PRIVATE_PORT": str(_PORT), "OS_READER_MODE": _MODE,
-                 "OS_PRIVATE_LOOPBACK": _HOST, "OS_PAGE_MODE": _PAGES},
+                 "OS_PRIVATE_LOOPBACK": _HOST, "OS_PAGE_MODE": _PAGES, "OS_SUBMISSIONS": _SUBMISSIONS},
             stdin=subprocess.PIPE, stdout=log, stderr=log, start_new_session=True, umask=0o077,
         )
     with process.stdin as gate:

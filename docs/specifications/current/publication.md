@@ -1,5 +1,7 @@
 # Publication, custody and reuse
 
+The [independent inbox](../../../tools/dev/README.md#receive-a-campaign-publication) matches each one-article packet against a separately supplied origin, article and digest receipt. The sole Git writer retains its evidence, uses the reviewed base, reconciles the previous remote tip and confirms a dedicated branch before reporting preservation. A stale packet cannot authorize a new send. Transport, reconciliation of later changes and promotion to main remain separate.
+
 ## Publication signals
 
 The private instance owner runs `python3 -IB app/bin/publication-signals.py --home ABSOLUTE_DIRECTORY`. This read-only CLI lists eligible native decisions in the common catalogue. Its JSON `items` give the D09 decision ID, article ID and revision, and a withdrawal flag. Unavailable or unsafe stores fail. There is no HTTP exposure or Git access.

@@ -1,5 +1,9 @@
 # Web surfaces
 
+The programme agenda shows cross-creator windows and operational progress within a granted domain. A signed-in operator can launch an authorized due occurrence from its detail. The separate inspection entry offers read-only supervision. See [operating instructions](../../../app/manual/campaign.md).
+
+The instance setting `OS_SUBMISSIONS=closed` removes member submission controls and rejects corresponding writes at the server. It preserves reading, withdrawal, receipts and authorized internal work. Results show the query in a compact heading, the count on this page and a single list with excerpts and match explanations. Narrow layouts wrap. Keyboard focus marks the heading edge.
+
 The public reader routes are distinct from the office shell and the optics demonstration. See [wiki navigation](wiki.md), [reading views](../../../app/manual/reading-web.md), [the editor](../../../app/manual/editor.md) and the [office registry](../../../app/config/views.json). Resolve data access on every operation. A visible menu or loaded shell proves neither membership nor a grant.
 
 The current home preserves the OmniScenda visual name, a member entry, language and theme settings. Check the anonymous and restricted states separately. Exercise keyboard access, mobile widths, links, application errors and both languages with the [checkout test](../../../tools/dev/tests/checkout.py). The development gateway can require a separate login before the application sees an HTTP request.

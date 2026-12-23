@@ -3,6 +3,7 @@ from heapq import nsmallest
 
 from v1_core import Context, Problem, canonical, field, identifier, require
 import v1_programmes as programmes
+import v1_supervision as supervision
 
 
 LEASE_SECONDS = 300
@@ -491,15 +492,23 @@ def recover(ctx, data):
 def due_window(ctx, window, execute):
     require(isinstance(window, dict) and window.keys() <= RUN_FIELDS, "Unexpected run window input.")
     plan = programmes.current(ctx, "plan", window, "planId")
-    require(ctx.admin or plan["authorController"] == ctx.actor.get("controller"),
-            "Plan unavailable.", 404)
-    programmes.operator(ctx, plan)
+    observe = ctx.op == "W11"
+    if observe:
+        require(not execute, "Occurrence inspection is read-only.", 403)
+        # Evaluate the source policy for the prospective run. This context is
+        # used only for the read-only eligibility checks below.
+        run = Context(ctx.db, ctx.home, ctx.actor, "A08", ctx.domain, ctx.now)
+    else:
+        require(ctx.admin or plan["authorController"] == ctx.actor.get("controller")
+                or supervision.permits(ctx, {"W12"}), "Plan unavailable.", 404)
+        programmes.operator(ctx, plan)
+        run = scoped(ctx, "A08")
     run_slot = programmes.slot(plan, window)
     amount = programmes.number(window, "amount", minimum=1)
     expiry = programmes.number(window, "expiresAt", minimum=run_slot["windowStart"] + 1)
-    check_ceiling(ctx, amount)
-    run = scoped(ctx, "A08")
-    check_ceiling(run, amount)
+    if not observe:
+        check_ceiling(ctx, amount)
+        check_ceiling(run, amount)
     provider = identifier(window.get("provider", plan["provider"]))
     require(provider == plan["provider"] and amount <= plan["limits"]["perRun"],
             "Window exceeds the approved provider or run limit.", 409)
@@ -510,7 +519,7 @@ def due_window(ctx, window, execute):
     if job:
         reservation = ctx.get("capacityReservation", key)
         try:
-            programmes.check_binding(run, reservation, plan, window, run_slot)
+            programmes.check_binding(run, reservation, plan, window, run_slot, observe=observe)
         except Problem as error:
             if execute or error.status != 409:
                 raise
@@ -531,13 +540,13 @@ def due_window(ctx, window, execute):
         check_pending_usage(run, provider)
         reservation = ctx.get("capacityReservation", key, optional=True)
         if reservation:
-            programmes.check_binding(run, reservation, plan, window, run_slot)
+            programmes.check_binding(run, reservation, plan, window, run_slot, observe=observe)
             require(reservation["status"] == "reserved", "Reservation unavailable.", 409)
             programmes.approved(run, plan, at=run.now)
             programmes.check_capacity_binding(run, reservation)
             preview = reservation
         else:
-            preview = programmes.allocation(run, plan, window, run.now)
+            preview = programmes.allocation(run, plan, window, run.now, observe=observe)
     except Problem as error:
         if error.status not in (404, 409):
             raise
