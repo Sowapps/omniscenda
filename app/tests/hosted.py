@@ -33,6 +33,10 @@ def probe(port, origin):
     get("/readyz", 200, tls=False)
     if get("/", 302)[0].get("Location") != "/fr/wiki/":
         raise RuntimeError("Unexpected wiki redirect")
+    if os.environ.get("OS_SUBMISSIONS", "open") != "open":
+        _, denied = get("/api/submit", 403, method="POST", headers={"Content-Type": "application/json"})
+        if json.loads(denied).get("error") != "Submissions are closed.":
+            raise RuntimeError("The web listener did not enforce closed submissions.")
     restricted = os.environ.get("OS_READER_MODE") == "restricted"
     for language, other in (("fr", "en"), ("en", "fr")):
         wiki = f"/{language}/wiki/"
