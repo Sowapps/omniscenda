@@ -1,6 +1,6 @@
 # Omniscenda
 
-[Version 1.0.0 release notes](docs/project/v1.0.0.md) · [Browse the knowledge catalogue](knowledges/README.md) · [Build and verify the installed articles](tools/dev/knowledge.md)
+[Version 1.0.1 release notes](docs/project/v1.0.1.md) · [Docker](docker/README.md) · [Browse the knowledge catalogue](knowledges/README.md) · [Build and verify the installed articles](tools/dev/knowledge.md)
 
 **Omniscenda (OS)** is a knowledge base for people and software. Read about a subject in the wiki, look up individual facts in its technical record, or query the same information through the API. Each view helps you follow a claim back to its sources and see what remains uncertain.
 

@@ -14,7 +14,7 @@ Omniscenda brings durable knowledge from different disciplines into one referenc
 
 The product includes the bilingual wiki, technical records, personal requests, shared research targets, acquisition planning, evidence, decisions, administration, CLI, HTTP and offline reuse. The request catalogue supplies prompts. A fresh installation also has the project article and the reviewed [distribution catalogue](../../app/catalogue/README.md). The distribution contains approved editorial text and references. The evidence and work behind these records require separate custody.
 
-See the [version 1.0.0 release notes](v1.0.0.md) for the application baseline and acceptance boundary. The optional provider requires separate qualification. Operational scale, provider quality, licensing and release authorization remain independent questions. The previous synthetic acceptance covered one revision. Never carry its verdict forward automatically.
+See [version 1.0.1](v1.0.1.md) for the container and client changes and the [version 1.0.0 release notes](v1.0.0.md) for the application baseline and acceptance boundary. The optional provider requires separate qualification. Operational scale, provider quality, licensing and release authorization remain independent questions. The previous synthetic acceptance covered one revision. Never carry its verdict forward automatically.
 
 ## Next work
 
