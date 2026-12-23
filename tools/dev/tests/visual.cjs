@@ -415,6 +415,7 @@ async function run() {
         index.summary = {registeredViews: inventory.length, representativeStates: index.states.length,
             missingOrIncomplete: missing, layoutFailures, browserErrors};
         writeIndex();
+        require('./view-board.cjs')(directory, index);
     }
     console.log('Visual summary', JSON.stringify(index.summary), JSON.stringify(index.additionalReadings));
     if (index.summary.missingOrIncomplete || index.issues.length || index.additionalReadings.failures ||

@@ -88,6 +88,10 @@ synthetic workflow records. Keep the output outside published paths. Use
 run the same checks and retain one screenshot per language plus any flagged
 layouts.
 
+- Open `index.html` offline to compare representative examples for a language,
+  width and theme. Each thumbnail links to the full page. Highlighted cards
+  indicate incomplete examples or flagged layouts. Rebuild a partial board
+  with `node tools/dev/tests/view-board.cjs RUN_DIRECTORY`.
 - Use `index.json` to compose review boards. Each representative case has a
   stable `id`, a language, a concrete route and capture filenames keyed by
   width and theme. Registered cases also give the route pattern, operation IDs,
