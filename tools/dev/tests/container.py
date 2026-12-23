@@ -55,13 +55,18 @@ def check(folder, run):
     def stack(*args, **kwargs):
         return docker(*compose, *args, **kwargs)
 
-    def verify_config(mode):
+    def verify_config(mode, submissions=None):
         env["OS_READER_MODE"] = mode
+        if submissions is None:
+            env.pop("OS_SUBMISSIONS", None)
+        else:
+            env["OS_SUBMISSIONS"] = submissions
         model = json.loads(stack("config", "--format", "json", capture=True))
         services = model["services"]
         require(model["name"] == project and set(services) == {"wiki", "media"}, "Wrong project")
         wiki, media = services["wiki"], services["media"]
-        require(wiki["environment"] == {"OS_PUBLIC_ORIGIN": ORIGIN, "OS_READER_MODE": mode}
+        require(wiki["environment"] == {"OS_PUBLIC_ORIGIN": ORIGIN, "OS_READER_MODE": mode,
+                                        "OS_SUBMISSIONS": submissions if submissions is not None else "open"}
                 and not media.get("environment"), "Unexpected environment")
         require(not wiki.get("network_mode") and media["network_mode"] == "none"
                 and not media.get("networks") and wiki["depends_on"]["media"]["condition"] == "service_healthy",
@@ -91,7 +96,8 @@ def check(folder, run):
     for name in ("start.sh", "health.sh"):
         sp.run(["sh", "-n", definition / "runtime" / name], check=True)
     for mode in ("restricted", "public"):
-        verify_config(mode)
+        for setting in (None, "", "open", "closed"):
+            verify_config(mode, setting)
     print("PASS offline Compose, private volume, both modes and shell syntax", flush=True)
     if not run:
         return
@@ -114,8 +120,8 @@ def check(folder, run):
         print("Media image ID", decoder, flush=True)
         previous = None
         original = None
-        for mode in ("public", "restricted", "public"):
-            verify_config(mode)
+        for mode, setting in (("public", "closed"), ("restricted", "closed"), ("public", "open")):
+            verify_config(mode, setting)
             stack("up", "--pull", "never", "--no-build", "--force-recreate", "--wait",
                   "--wait-timeout", "150", "-d", "wiki")
             media_id = stack("ps", "--quiet", "media", capture=True)

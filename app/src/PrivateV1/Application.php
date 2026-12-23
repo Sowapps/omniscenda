@@ -9,6 +9,9 @@ use Symfony\Component\HttpFoundation\{Cookie, JsonResponse, Request, Response};
 final class Application
 {
     private const COOKIE = 'os_session';
+    private const INSPECTION_PREFIX = 'inspection-';
+    private const INSPECTION_SCREEN = '/office/inspection';
+    private const INSPECTION_LOGIN = '/v1/session/inspection';
 
     public static function catalogue(string $home): array
     {
@@ -57,7 +60,7 @@ final class Application
         if ($path === '/office/views.json') {
             return new JsonResponse(['views'=>$views, 'operations'=>self::operations(), 'public'=>self::readable()]);
         }
-        $asset = null;
+        $asset = $path === self::INSPECTION_SCREEN ? 'index.html' : null;
         if (preg_match('~^/office/(office\.css|office\.js|[a-z]+\.js)$~D', $path, $match)
             && in_array($match[1], array_merge(['office.css','office.js'],
                 array_map(fn($v)=>$v['group'].'.js', $views)), true)) {
@@ -115,8 +118,9 @@ final class Application
         $sessionError = ['application/json'=>['schema'=>[
             'type'=>'object', 'properties'=>['error'=>['type'=>'string']], 'required'=>['error'],
         ]]];
-        foreach (['/v1/session', '/v1/session/logout'] as $url) {
-            $login = $url === '/v1/session';
+        foreach (['/v1/session', self::INSPECTION_LOGIN, '/v1/session/logout'] as $url) {
+            $inspection = $url === self::INSPECTION_LOGIN;
+            $login = $url !== '/v1/session/logout';
             $origin = 'Must match the configured HTTPS or loopback origin.';
             if (!$login) {
                 $origin .= ' Required when a session cookie is sent. Optional for bearer authentication without a session cookie.';
@@ -124,13 +128,20 @@ final class Application
             $errors = [
                 400=>'Invalid JSON object, content type or query parameters.',
                 401=>'Missing, invalid or expired authentication.',
-                403=>$login ? 'Transport or origin check failed, or a personal bearer credential is required.'
-                    : 'Transport or origin check failed.',
+                403=>match (true) {
+                    $inspection => 'Transport or origin check failed, a session cookie is present, or supervisor authority is missing.',
+                    $login => 'Transport or origin check failed, or a personal bearer credential is required.',
+                    default => 'Transport or origin check failed, or an inspection cookie and a bearer credential were combined.',
+                },
                 413=>'Request body exceeds 256 KiB.',
                 503=>'Local installation or service unavailable.',
             ];
             $paths[$url]['post'] = [
-                'summary'=>$login ? 'Start personal session' : 'End personal session',
+                'summary'=>match (true) {
+                    $inspection => 'Start read-only supervisor inspection session',
+                    $login => 'Start personal session',
+                    default => 'End browser session',
+                },
                 'security'=>$login ? [['bearer'=>[]]] : [['personalSession'=>[]],['bearer'=>[]]],
                 'parameters'=>[[
                     'name'=>'Origin', 'in'=>'header', 'required'=>$login,
@@ -147,6 +158,11 @@ final class Application
                         'description'=>$description, 'content'=>$sessionError,
                     ], $errors),
             ];
+            if ($inspection) {
+                $paths[$url]['post']['description'] = 'Requires an authorized supervisor agent and no session cookie. '
+                    . 'The cookie lasts at most 15 minutes. It permits only approved inspection operations within live grants. '
+                    . 'Use the cookie without a bearer credential. GET /v1/me returns the effective inspection profile.';
+            }
         }
         return OperationSchema::enrich($paths, self::operations());
     }
@@ -163,6 +179,11 @@ final class Application
         return in_array(getenv('OS_READER_MODE'), [false, 'public'], true);
     }
 
+    public static function submissionsOpen(): bool
+    {
+        return in_array(getenv('OS_SUBMISSIONS', true), [false, 'open'], true);
+    }
+
     /** Credentials and the exact JSON request travel only on the private input pipe. */
     public static function call(string $home, string $op, string $body, array $metadata, bool $secure = false): Response
     {
@@ -174,7 +195,9 @@ final class Application
             JSON_THROW_ON_ERROR);
         $process = proc_open(['python3', '-IB', "$app/bin/v1_api.py"],
             [['pipe','r'], ['pipe','w'], ['file','/dev/null','a']], $pipes, $app,
-            ['PATH'=>getenv('PATH') ?: '/usr/bin:/bin', 'OS_PRIVATE_HOME'=>$home, 'OS_READER_MODE'=>getenv('OS_READER_MODE') ?: 'public']);
+            ['PATH'=>getenv('PATH') ?: '/usr/bin:/bin', 'OS_PRIVATE_HOME'=>$home,
+                'OS_READER_MODE'=>getenv('OS_READER_MODE') ?: 'public',
+                'OS_SUBMISSIONS'=>self::submissionsOpen() ? 'open' : 'closed']);
         if (!is_resource($process)) {
             throw new \RuntimeException('Application unavailable.');
         }
@@ -198,12 +221,15 @@ final class Application
             throw new \RuntimeException('Application unavailable.');
         }
         $response = JsonResponse::fromJsonString($result, $status);
-        if ($status === 200 && in_array($op, ['login','logout'], true)) {
+        if ($status === 200 && in_array($op, ['login','inspection-login','logout'], true)) {
             $value = json_decode($result, true, 16, JSON_THROW_ON_ERROR);
             $response->headers->setCookie(Cookie::create(self::COOKIE, $value['session'] ?? null,
-                isset($value['session']) ? time()+3600 : 1, '/', null, $secure, true, false, Cookie::SAMESITE_STRICT));
-            unset($value['session']);
+                $value['sessionExpires'] ?? 1, '/', null, $secure, true, false, Cookie::SAMESITE_STRICT));
+            unset($value['session'], $value['sessionExpires']);
             $response->setData($value);
+        } elseif ($status === 401 && str_starts_with($metadata['session'] ?? '', self::INSPECTION_PREFIX)) {
+            $response->headers->setCookie(Cookie::create(self::COOKIE, null, 1, '/', null, $secure,
+                true, false, Cookie::SAMESITE_STRICT));
         }
         return $response;
     }
@@ -217,7 +243,8 @@ final class Application
     {
         $method = $r->getRealMethod();
         $routes = self::operations() + [
-            'login'=>['route'=>'POST /v1/session'], 'logout'=>['route'=>'POST /v1/session/logout'],
+            'login'=>['route'=>'POST /v1/session'], 'inspection-login'=>['route'=>'POST ' . self::INSPECTION_LOGIN],
+            'logout'=>['route'=>'POST /v1/session/logout'],
         ];
         foreach ($routes as $op=>$entry) {
             if (!$entry['route']) {
@@ -239,12 +266,17 @@ final class Application
                 $key = $auth[1];
             }
             $session = $r->cookies->get(self::COOKIE);
+            $inspection = str_starts_with($session ?? '', self::INSPECTION_PREFIX) || $op === 'inspection-login';
+            $origin = $r->headers->get('origin');
+            if ($inspection && $origin !== null && $origin !== $r->getSchemeAndHttpHost()) {
+                return new JsonResponse(['error'=>'Invalid request origin.'], 403);
+            }
             $token = $r->headers->get('idempotency-key');
             if ($verb === 'POST') {
                 if ($r->getContentTypeFormat() !== 'json' || $r->query->count()) {
                     return new JsonResponse(['error'=>'Send a JSON body only.'], 400);
                 }
-                if (($session || $op === 'login') && !$r->headers->has('origin')) {
+                if (($session || in_array($op, ['login','inspection-login'], true)) && $origin === null) {
                     return new JsonResponse(['error'=>'Origin required.'], 403);
                 }
                 $body = $r->getContent();

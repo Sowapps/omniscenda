@@ -185,6 +185,9 @@ def suggestion_state(variant):
         rows = []
     elif variant == "single":
         rows = [subject("peak-amber", "Montagne", "Altitude depuis 2001", "4 500 m")]
+    elif variant == "paginated":
+        rows = [subject(f"peak-{index:02d}", "Montagne", "Altitude depuis 2001", "4 500 m")
+                for index in range(1, 22)]
     elif variant == "populated":
         rows = [
             subject("peak-amber", "Montagne", "Altitude depuis 2001", "4 500 m"),
@@ -209,6 +212,62 @@ def suggestion_routes(variant, targets, mode="public"):
     return json.loads(run_php(SERVE, APP / "src/PrivateV1", {
         "state": suggestion_state(variant), "targets": targets, "mode": mode,
     }))
+
+
+def result_page_routes():
+    for locale, counts, empty_label, bridge in (
+        ("en-gb", ("20 results on this page", "1 result on this page"),
+         "No results on this page.", "bridge > 1 m"),
+        ("fr-ca", ("20 résultats sur cette page", "1 résultat sur cette page"),
+         "Aucun résultat sur cette page.", "pont > 1 m"),
+    ):
+        lang = locale[:2]
+        root = f"/{lang}/wiki/"
+
+        def target(query):
+            return root + "?" + urlencode({"lang": locale, "q": query})
+
+        long_query = "unmatched".ljust(512, "x")
+        first, empty, invalid = suggestion_routes("paginated", [
+            target("peak"), target(long_query), target("monument > 300 invalid"),
+        ])
+        status, document, _ = first
+        assert status == 200
+        next_link, = Markup(document).tags("a", rel="next")
+        continuation = urlsplit(next_link["href"])
+        assert continuation.path == root
+        params = parse_qs(continuation.query)
+        assert params["q"] == ["peak"] and params["lang"] == [locale] and params["cursor"]
+        second, = suggestion_routes("paginated", [next_link["href"]])
+
+        hits = []
+        for (status, document, _), count, expected in zip((first, second), counts, (20, 1)):
+            assert status == 200
+            markup = Markup(document)
+            assert markup.tags("main", **{"class": "frame search-page", "tabindex": "-1"})
+            assert markup.tags("h1", **{"aria-describedby": "search-summary"})
+            assert '<bdi class="search-term">peak</bdi>' in document
+            assert f'id="search-summary" class="search-summary">{count}</p>' in document
+            assert markup.tags("input", name="lang", value=locale)
+            assert len(markup.tags("a", rel="next")) == (1 if expected == 20 else 0)
+            links = [link for link in markup.links() if urlsplit(link).path.startswith(root + "peak-")]
+            assert len(links) == expected
+            hits.extend(links)
+        assert len(set(hits)) == 21
+
+        assert empty[0] == 200 and empty_label in empty[1]
+        assert f'<bdi class="search-term">{long_query}</bdi>' in empty[1]
+        assert not Markup(empty[1]).tags("a", rel="next")
+        assert not Markup(empty[1]).tags("ul", **{"class": "destinations"})
+        assert invalid[0] == 400 and '<bdi>monument &gt; 300 invalid</bdi>' in invalid[1]
+        assert Markup(invalid[1]).tags("input", name="q", **{"aria-describedby": "query-error", "aria-invalid": "true"})
+        assert not Markup(invalid[1]).tags("p", id="search-summary")
+
+        choice, = suggestion_routes("populated", [target(bridge)])
+        assert choice[0] == 200 and Markup(choice[1]).tags("ul", **{"class": "query-choices"})
+        assert not Markup(choice[1]).tags("p", id="search-summary")
+        assert 'class="search-term"' not in choice[1]
+    print("Bilingual result pages passed the 20/1 pagination, empty, invalid and clarification checks.")
 
 
 def history_routes():
@@ -385,7 +444,7 @@ def retry_controls(locale):
     bare, = suggestion_routes("populated", [f"/{lang}/wiki/?cursor=invalid"])
     assert bare[0] == 400 and Markup(bare[1]).tags("input", name="q", value="")
     for document in (bad[1], changed[1], bare[1]):
-        assert f"</h1><p>{restart}</p>" in document
+        assert f'</h1><p><a href="/{lang}/wiki/">{restart}</a></p>' in document
     api_bad, = suggestion_routes("populated", [reader_search_url(locale, query, cursor="bad")])
     message = "Paramètres incorrects." if lang == "fr" else "Invalid parameters."
     assert api_bad[0] == 400 and json.loads(api_bad[1]) == {"error": message}
@@ -913,8 +972,9 @@ def scenarios():
              "reason": exact, "context": "Original release", "context_lang": "en"},
         ]
         pages[f"{lang}_home"] = render(None, urls, lang, home=EXAMPLES, alternate=other_root)
+        unavailable = {"id": "external", "title": "Outside the projection", "reason": ""}
         pages[f"{lang}_search"] = render(
-            None, urls, lang, QUERY, hits, home=EXAMPLES, alternate=other_root,
+            None, urls, lang, QUERY, hits + [unavailable], home=EXAMPLES, alternate=other_root,
             searchParents={"child": PARENTS}, next=root + "?q=Echo&cursor=test",
         )
         pages[f"{lang}_technical"] = render(
@@ -1178,13 +1238,16 @@ def main():
 
         search = pages[f"{lang}_search"]
         search_markup = Markup(search)
-        assert not search_markup.tags("main", **{"class": "frame atlas"})
+        assert search_markup.tags("main", **{"class": "frame search-page"})
         assert search_markup.tags("input", name="q", value=QUERY)
+        assert '<bdi class="search-term">Écho &amp; &quot;mix&quot;</bdi>' in search
+        count = "2 résultats sur cette page" if lang == "fr" else "2 results on this page"
+        assert f'id="search-summary" class="search-summary">{count}</p>' in search
         assert len(search_markup.tags("span", **{"class": "destination-path"})) == 2
         assert has_destination(search_markup.links(), urls["child"], query=QUERY, fragment="notes-%C3%A9cho")
         assert has_destination(search_markup.links(), urls["parent"], query=QUERY, fragment=PARENT_ANCHOR)
         assert has_destination(search_markup.links(), f"/{other}/wiki/", query=QUERY)
-        assert "Unlisted parent" not in search and "Third article" not in search
+        assert all(text not in search for text in ("Unlisted parent", "Third article", "Outside the projection"))
         assert search_markup.tags("a", rel="next")
 
         technical = Markup(pages[f"{lang}_technical"])
@@ -1223,7 +1286,7 @@ def main():
     assert not Markup(render(None, {}, "fr", error="Page indisponible.")).tags("main", **{"class": "frame atlas"})
     assert 'hreflang=' not in render(article("en"), urls_for("en"), "en")
     assert 'hreflang=' not in render(article("en"), urls_for("en"), "en", alternate="/fr/wiki/")
-    assert "No results found." in render(None, {}, "en", "missing")
+    assert "No results on this page." in render(None, {}, "en", "missing")
     invalid_query = '  monument > 300 "ft"  '
     invalid = Markup(render(None, {}, "en", invalid_query, error="Invalid height constraint.",
                             queryError=True, contentLanguage="en-ca"))
@@ -1242,6 +1305,7 @@ def main():
     for test in ("markdown-view.php", "wiki-markdown.php"):
         subprocess.run(["php", str(APP / "tests" / test)], check=True)
     technical_source_checks()
+    result_page_routes()
     suggestion_checks()
     measurement_condition_routes()
     print("Wiki rendering checks passed in French and English.")

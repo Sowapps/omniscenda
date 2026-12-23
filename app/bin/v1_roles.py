@@ -401,7 +401,9 @@ def claim_role_run(ctx, job, attempt_id, assignments, *, queued_at=None):
         kind = choice(actor.get("kind"), ("human", "agent", "service"), "actor kind")
         scope = chosen["settings"]["eligible_controllers"]
         require(not scope or controller in scope, "Controller outside the frozen role profile.", 403)
-        require(actor.get("founder") is True or "G04" in actor.get("actions", ()),
+        # Only the local campaign precondition can supply authenticated decision actors.
+        commissioned = getattr(ctx, "campaign_evaluators", {}).get(role) is actor
+        require(commissioned or actor.get("founder") is True or "G04" in actor.get("actions", ()),
                 "Report action is not granted.", 403)
         actors[role] = {"id": actor_id, "controller": controller, "kind": kind,
                         **{key: actor[key] for key in ("grantId", "grantRevision")

@@ -12,6 +12,8 @@ import time
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from v1_core import Context, Problem, canonical, connect, digest, identifier, require
 from v1_contracts import DecimalText, TransportValidation
+from v1_supervision import READ_ACTIONS, is_supervisor
+from v1_submissions import blocked_actions, require_submission
 
 ROOT = Path(__file__).resolve().parents[1]
 OPERATIONS = json.loads((ROOT / "config/operations.json").read_text())
@@ -19,6 +21,9 @@ OPERATIONS.update(json.loads((ROOT / "config/extensions.json").read_text()))
 CONTRACTS = TransportValidation(ROOT / "config/parameters.json", OPERATIONS)
 FOUNDER = {"id": "founder", "kind": "human", "controller": "founder", "founder": True,
            "actions": list(OPERATIONS), "ceiling": 2**31 - 1}
+INSPECTION_PREFIX = "inspection-"
+INSPECTION_SECONDS = 15 * 60
+INSPECTION_OPERATIONS = READ_ACTIONS | {"O01", "O06"}
 
 
 def fingerprint(key):
@@ -134,7 +139,8 @@ def decode(message):
                       parse_float=float if message["op"] in ("R12", "C02", "C06") else DecimalText,
                       parse_constant=lambda _: require(False, "Invalid number."))
     require(isinstance(data, dict), "Send a JSON object.")
-    data = CONTRACTS.check_and_bind(message,data)
+    contract = dict(message, op="login") if message["op"] == "inspection-login" else message
+    data = CONTRACTS.check_and_bind(contract,data)
     route = OPERATIONS.get(message["op"], {}).get("route") or ""
     if route.startswith("GET ") and message["op"] != "G01":
         for key in ("limit", "revision", "priority", "offset", "depth", "bound", "maxDepth"):
@@ -152,12 +158,21 @@ def decode(message):
     return data
 
 
-def run(message):
+def run(message, *, precondition=None):
     op = message["op"]
-    session = op in ("login", "logout")
+    session = op in ("login", "inspection-login", "logout")
     entry = OPERATIONS["O01" if session else op]
     local = entry["access"] == "local"
     public = entry["access"] == "public" and message["public"]
+    cookie = message.get("session") or ""
+    # The prefix travels in the cookie and is part of the stored token digest.
+    inspection = cookie.startswith(INSPECTION_PREFIX)
+    if inspection:
+        require(not message.get("key"), "Use one authentication method.", 403)
+        require(op == "logout" or (op in INSPECTION_OPERATIONS and (entry["route"] or "").startswith("GET ")),
+                "Operation unavailable in inspection mode.", 403)
+    if op == "inspection-login":
+        require(not cookie, "End the current session first.", 403)
     require((not local and entry["route"]) or message.get("cli"), "Offline command.", 403)
     data = decode(message)
     if op == "R12":
@@ -181,27 +196,49 @@ def run(message):
     try:
         if not local:
             db.execute("BEGIN" if public or op == "W11" else "BEGIN IMMEDIATE")
+            now = int(time.time())  # The writer lock may outlive a short grant.
         if local:
             actor = {"id": "local", "kind": "operator"}
-        elif not public:
+        elif not public and not (inspection and op == "logout"):
             actor, proof = identity(db, message, now)
+            if inspection:
+                require(is_supervisor(actor), "Session expired.", 401)
+            elif cookie and not message.get("key"):
+                require(actor["kind"] == "human", "Session expired.", 401)
         ctx = Context(db, message["home"], actor, op, domain, now)
         ctx.public = message["public"]
         if op.startswith("R") and not public and not local:
             ctx.authorized_read = True
         if session:
-            db.execute("DELETE FROM sessions WHERE expires<=? OR token=?",
-                       (now, fingerprint(message.get("session") or "")))
-            result = {"id": ctx.user}
-            if op == "login":
-                require(message.get("key") and actor["kind"] == "human", "Personal key required.", 403)
+            session_digest = fingerprint(cookie)
+            if inspection:
+                row = db.execute("SELECT principal FROM sessions WHERE token=?", (session_digest,)).fetchone()
+                require(row, "Session expired.", 401)
+                actor = {"id": row["principal"]}
+            db.execute("DELETE FROM sessions WHERE expires<=? OR token=?", (now, session_digest))
+            result = {"id": actor["id"]}
+            if op != "logout":
+                if op == "inspection-login":
+                    require(message.get("key") and is_supervisor(actor), "Supervisor key required.", 403)
+                    from v1_accounts import authorize
+                    authorize(Context(db, message["home"], actor, "O01", domain, now))
+                else:
+                    require(message.get("key") and actor["kind"] == "human", "Personal key required.", 403)
                 token = secrets.token_hex(32)
+                expires = now + 3600
+                if op == "inspection-login":
+                    token = INSPECTION_PREFIX + token
+                    expires = now + INSPECTION_SECONDS
+                    if actor.get("expires") is not None:
+                        expires = min(expires, actor["expires"])
                 result["session"] = token
-                db.execute("INSERT INTO sessions VALUES(?,?,?,?)", (fingerprint(token), ctx.user, proof, now+3600))
+                result["sessionExpires"] = expires
+                db.execute("INSERT INTO sessions VALUES(?,?,?,?)", (fingerprint(token), ctx.user, proof, expires))
         else:
             if not (public or local or ctx.admin):
                 from v1_accounts import authorize
                 ctx.actor = authorize(ctx)
+            require_submission(ctx, data)
             mutating = entry["access"] == "actor" and ((entry["route"] or "").startswith("POST ")
                                                       or op in {"A31","C05","W08","W09","W10"})
             cached = None
@@ -256,7 +293,11 @@ def run(message):
                     from v1_requests import replay
                     result = replay(ctx, result)
             else:
+                if precondition is not None:
+                    precondition(ctx)
                 result = handle(ctx, data)
+                if op == "O01":
+                    result = dict(result, closedSubmissionActions=sorted(blocked_actions(ctx)))
                 if op in ("D13", "D15"):
                     from v1_public import process
                     result = process(ctx, result)
@@ -285,6 +326,19 @@ def run(message):
                 # actor-scoped token digest and intent fingerprint on the request.
                 from v1_requests import remember_link_replay
                 remember_link_replay(ctx, result["id"], replay_id, binding)
+            if inspection and op == "W11":
+                for item in result["items"]:
+                    if "canSubmit" in item:
+                        item["canSubmit"] = False
+            if inspection and op == "O01":
+                result = {
+                    "id": ctx.user, "kind": "agent", "controller": result["controller"],
+                    "founder": False, "domain": domain, "ceiling": result["ceiling"],
+                    "sessionMode": "inspection", "supervisor": True,
+                    "actions": sorted(INSPECTION_OPERATIONS.intersection(result["actions"])),
+                    "ceilings": {key: value for key, value in result["ceilings"].items()
+                                 if key in INSPECTION_OPERATIONS},
+                }
         if op == "O03":
             target = result["id"]
         audit(200)

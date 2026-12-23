@@ -39,6 +39,10 @@ final class Hosted
                 return $unavailable;
             }
         }
+        if (!Application::submissionsOpen() && $request->getRealMethod() === 'POST'
+            && $request->getRequestUri() === '/api/submit') {
+            return self::legacySubmission($request, $home);
+        }
         if ($probe) {
             try {
                 WikiMarkdown::checkInstallation();
@@ -52,5 +56,22 @@ final class Hosted
             return new Response('', 302, ['Location'=>"/$language/wiki/", 'Vary'=>'Accept-Language']);
         }
         return null;
+    }
+
+    public static function legacySubmission(Request $request, string $home): ?Response
+    {
+        // A named legacy author submits only to the mission in the current grant.
+        // The shared role credential carries no such assignment.
+        if (preg_match('/^Bearer (d1\.[!-~]{1,253})$/D', (string)$request->headers->get('authorization'), $auth)) {
+            try {
+                $actor = (new Access($home . '/keys'))->authenticate($auth[1]);
+                if ($actor['role'] === 'author' && in_array('submit', $actor['operations'], true)) {
+                    return null;
+                }
+            } catch (\DomainException) {
+                return new JsonResponse(['error'=>'Access denied.'], 401);
+            }
+        }
+        return new JsonResponse(['error'=>'Submissions are closed.'], 403);
     }
 }

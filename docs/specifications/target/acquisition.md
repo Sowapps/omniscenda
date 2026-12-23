@@ -1,5 +1,17 @@
 # Acquisition policy and scale
 
+## Production operation
+
+See [F40 in the founding requirements](../../project/requirements.md) for the active scheduling reference. The archived path below belongs to the original source.
+
+The [operating decision](../../decisions/README.md) is implemented in the [application campaign](../current/acquisition.md#programme-operation), [access controls](../current/access.md), [reader and office](../current/web.md) and [repository intake](../current/publication.md). The following acceptance criteria remain applicable on each host. Disposable application tests use a provider double and isolated Git remote. Live provider commissioning, supervised first publication, protected transport, verified upstream delivery and deployment recovery remain open until evidenced on the intended hosts.
+
+- Give an explicitly authorized named supervisor access to the shared schedule, runs, capacity and progress across creators within each granted domain. Separate inspection from programme actions. Preserve attribution, protected human pauses, approval, quotas, independent decisions and suspension. The browser needs a short read-only agent session with server-side enforcement independent of bearer rights. Never treat an agent as a human. Test direct writes, expiry, logout and denied scopes.
+- Allow a signed-in operator to launch or schedule approved work from the programme screen, inspect the outcome and stop work. A separate application process must act on due windows without an open browser. Preserve occurrence identity across retries, report missed windows, prevent duplicate spending and reconcile interrupted calls before resuming.
+- Exercise the application from eligible sources and an authorized provider through independent verification, review and applied publication. Prove refusal, stopped worker and late restriction handling before recurring use. Bind commissioned assessors to the frozen, still-authorized roles before charging. A single-role process cannot claim a three-role plan. Check restricted reading authority before spending. Isolate incompatible stored schedules and reservations without losing the creator of pending plans. When claim and preview occur in different seconds, use the earliest authorization deadline. Keep verdicts independent. Record adverse findings privately. An interruption must leave a durable reconciliation point. Confirm reader visibility and bind the handoff to the exact decision and revision. No provider credentials in web or decoder. Hand off only approved records to the single Git writer, confirm remote receipt and reconcile withdrawal, retry and delivery. Keep host activation and production evidence explicit.
+- Offer an instance switch for visitor submissions. Enforce it at the server and in the member interface without disabling search, reading or internal programme work. Test both settings, including direct submissions. The isolated media service must load and perform its existing conversions without the submission policy.
+- Verify bilingual results hierarchy, visible query and count, focus and narrow screens, including empty and invalid queries. Verify release and rollback on FORGE before requesting hosting activation.
+
 Regression baseline · article-03c60666cae628eef97dee01 revision 2 (upsert).
 
 Each delivery advances the regression baseline with the [installed inventory](../current/acquisition.md). Exercise correction, replay, withdrawal and restoration against this edition before release.

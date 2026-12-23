@@ -1,5 +1,7 @@
 # Programmes and evidence in the office
 
+For the shared agenda, inspection and one-click launch, see [campaign operation](campaign.md).
+
 Sign in with a scoped office session and open **Research programmes** at
 `/admin/acquisitions`. Use the office language switch for French or English.
 On a narrow screen, the navigation menu contains the same destinations. All

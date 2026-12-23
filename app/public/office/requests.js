@@ -1,5 +1,6 @@
 export async function render(ui) {
-  const {root, path, view, t, api, el, link, lang, button, detail, report, notice, refresh} = ui;
+  const {root, path, view, t, api, el, link, lang, button, detail, report, notice, refresh,
+    submissionClosed, submissionNotice} = ui;
   const labels = {
     proposed:t("Proposée","Proposed"), accepted:t("Recherche à mener","Research needed"),
     satisfied:t("Réponse disponible","Answered"), withdrawn:t("Retirée","Withdrawn"),
@@ -114,6 +115,13 @@ export async function render(ui) {
     }
     return node;
   }
+  function withdraw(row, reason) {
+    return button(t("Retirer ma demande","Withdraw request"), async () => {
+      if (!reason.reportValidity()) return;
+      await api("A22", {id:row.id, revision:row.revision, reason:reason.value, action:"withdraw"});
+      refresh();
+    }, true);
+  }
   function editor(row) {
     const text = el("textarea", {required:true,maxlength:4000}, row?.payload.text || "");
     const verify = el("input", {type:"checkbox", checked:row?.payload.context?.verification});
@@ -124,11 +132,7 @@ export async function render(ui) {
       el("label", {}, t("Usage prévu, facultatif","Intended use, optional"), use),
       el("label", {class:"row"}, verify, el("span", {}, t("Demander une vérification indépendante","Request independent verification"))),
       row && el("label", {}, t("Motif de la modification ou du retrait","Reason for clarification or withdrawal"), reason),
-      el("div", {class:"actions"}, submit, row && button(t("Retirer ma demande","Withdraw request"), async () => {
-        if (!reason.reportValidity()) return;
-        await api("A22", {id:row.id, revision:row.revision, reason:reason.value, action:"withdraw"});
-        refresh();
-      }, true)));
+      el("div", {class:"actions"}, submit, row && withdraw(row, reason)));
     form.onsubmit = async event => {
       event.preventDefault();
       const payload = {text:text.value, locale:row?.payload.locale || lang,
@@ -209,7 +213,7 @@ export async function render(ui) {
     const row = await api("A21", {id:path.id});
     root.append(link("/requests/",t("Toutes mes demandes","All requests")),el("h2",{},row.payload.text),answers(row));
     const choiceGroups = new Map();
-    for (const choice of row.choices || []) {
+    for (const choice of submissionClosed("A22") ? [] : row.choices || []) {
       if (!choiceGroups.has(choice.question)) {
         const group = el("fieldset", {}, el("legend", {}, choice.query));
         choiceGroups.set(choice.question, group);
@@ -223,8 +227,16 @@ export async function render(ui) {
         refresh();
       },true));
     }
-    if (!["withdrawn","satisfied","rejected","abandoned"].includes(row.state)) root.append(editor(row));
-    else if (!row.archived) root.append(button(t("Archiver","Archive"),async () => {
+    if (!["withdrawn","satisfied","rejected","abandoned"].includes(row.state)) {
+      if (submissionClosed("A22")) {
+        root.append(submissionNotice());
+        const reason = el("input", {required:true});
+        root.append(el("div", {class:"request-form"},
+          el("label", {}, t("Motif du retrait","Reason for withdrawal"), reason), withdraw(row, reason)));
+      } else {
+        root.append(editor(row));
+      }
+    } else if (!row.archived) root.append(button(t("Archiver","Archive"),async () => {
       await api("A22",{id:row.id,revision:row.revision,reason:"archive",action:"archive"});
       refresh();
     },true));
@@ -243,7 +255,7 @@ export async function render(ui) {
     cursor = page.next || page.nextCursor;
     more.hidden = !cursor;
   }
-  if (!admin) root.append(editor());
+  if (!admin) root.append(submissionClosed("A19") ? submissionNotice() : editor());
   root.append(list,more);
   await load();
 }

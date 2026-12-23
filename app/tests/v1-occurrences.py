@@ -98,6 +98,15 @@ class Occurrences(unittest.TestCase):
         return {kind: count for kind, count in self.db.execute(
             "SELECT kind, COUNT(*) FROM records GROUP BY kind")}
 
+    def test_incompatible_stored_window_isolated(self):
+        from unittest.mock import patch
+        with patch("v1_programmes.minimum_amount", return_value=1):
+            self.plan("old", schedule={"amount": 1}, execution="codex",
+                      roleRevisions={"author": 1, "reviewer": 1, "validator": 1})
+        rows = self.preview("old,plan")
+        self.assertEqual([(row["planId"], row["state"]) for row in rows],
+                         [("plan", "due"), ("old", "blocked")])
+
     def test_schedule_validation_and_legacy_plan(self):
         legacy = self.plan("legacy", schedule=None)
         self.assertEqual(self.preview("legacy")[0]["state"], "unscheduled")

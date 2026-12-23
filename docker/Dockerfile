@@ -42,7 +42,8 @@ WORKDIR /srv/decoder
 COPY --chmod=u=rwX,go=rX app/bin/media_service.py app/bin/media_transport.py app/bin/v1_assets.py \
     app/bin/requests_evidence.py app/bin/v1_composition.py app/bin/v1_core.py app/bin/v1_decisions.py \
     app/bin/v1_drafts.py app/bin/v1_lineage.py app/bin/v1_operations.py ./
-RUN install -d -m 0700 -o www-data -g www-data /run/decoder \
+RUN python3 -IB -c 'import sys; sys.path.insert(0, "/srv/decoder"); import media_service' \
+ && install -d -m 0700 -o www-data -g www-data /run/decoder \
  && touch /run/decoder/.volume /etc/omniscenda-decoder
 USER www-data
 HEALTHCHECK --interval=30s --timeout=40s --start-period=60s --retries=3 \

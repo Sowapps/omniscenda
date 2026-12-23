@@ -4,6 +4,8 @@ Use this definition for any environment that runs the project image. Promote a q
 
 From the repository root, `python3 -IB tools/dev/tests/container.py` validates the committed definitions without using a daemon. With a local rootless engine, the same command with `--run` creates a uniquely named Omniscenda project, tests the service and removes the rehearsal stack, volume and temporary image tag. The runner exercises image, audio and PDF conversion in the service, then stops the server before testing recovery. A conversion failure keeps the overall result negative even if recovery succeeds. Only use the project’s own resources. No browser port or live data is needed.
 
+Set `OS_SUBMISSIONS=closed` for the public launch and recreate the web service to apply changes. See [host activation](../app/hosting.md#public-rollout-and-optional-scheduled-service). This stack does not enable scheduled spending or mount provider credentials.
+
 ## Media isolation
 
 Build the web and media targets together from the same commit. Give them different immutable image references. The media service has no network interface beyond loopback and no instance storage. Only its private socket directory is shared with the web service, read-only on the web side. Keep the same service UID on both sides. The worker accepts one bounded request at a time. It validates media and fragment coordinates and constructs each command internally. The Compose limits apply independently to both containers. Do not mount the Docker socket or grant extra capabilities. Readiness of the web listener alone does not establish worker readiness.

@@ -7,6 +7,7 @@ from functools import lru_cache
 from pathlib import Path
 
 from v1_core import Context, field, identifier, new_id, require
+from v1_supervision import CONTROL_ACTIONS, READ_ACTIONS, is_supervisor
 
 KINDS = {"human", "agent", "service"}
 SELF_READS = {"O01", "O06"}
@@ -34,7 +35,8 @@ EDITORIAL_ACTIONS = {
 }
 MAX_INTEGER = (1 << 63) - 1
 HEX_32 = re.compile(r"[0-9a-f]{64}")
-ACTOR_FIELDS = ("kind", "identityRef", "controller", "editorialRole", "programmeWorker", "expires", "suspensions", "lastRestoration")
+ACTOR_FIELDS = ("kind", "identityRef", "controller", "editorialRole", "supervisor",
+                "programmeWorker", "expires", "suspensions", "lastRestoration")
 
 
 @lru_cache(maxsize=1)
@@ -70,6 +72,9 @@ def _programme_author(row):
 
 def _controller(ctx, row, status=403):
     controller = row["controller"]
+    if row.get("supervisor") is True:
+        require(is_supervisor(row) and not row.get("programmeWorker"),
+                "Supervisor identity unavailable.", status)
     if "editorialRole" in row:
         role = row["editorialRole"]
         require(row["kind"] == "agent" and controller == row["id"]
@@ -128,6 +133,8 @@ def _identity(row):
     }
     if "editorialRole" in row:
         identity["editorialRole"] = row["editorialRole"]
+    if is_supervisor(row):
+        identity["supervisor"] = True
     return identity
 
 
@@ -187,6 +194,8 @@ def _effective_grants(ctx, principal):
 
 def _delegable_operations(row):
     allowed = _actor_operations() - FOUNDER_ONLY - SELF_READS
+    if is_supervisor(row):
+        return allowed & (READ_ACTIONS | CONTROL_ACTIONS)
     if row.get("programmeWorker"):
         return allowed & {"A08", "A09", "A10", "A18", "A27", "R02", "W05", "W06", "W07", "W08",
                           "W09", "W10", "W11", "G04"}
@@ -299,7 +308,7 @@ def _list_actors(ctx, data, actor):
 
 def _register(ctx, data, actor):
     _known_fields(data, "kind", "identityRef", "controller", "editorialRole",
-                  "fingerprint", "expires", "recoverActor", "revision")
+                  "supervisor", "fingerprint", "expires", "recoverActor", "revision")
     kind = data.get("kind")
     require(isinstance(kind, str) and kind in KINDS, "Invalid kind.")
     identity_ref = identifier(data.get("identityRef"))
@@ -311,7 +320,7 @@ def _register(ctx, data, actor):
     require(ctx.get("accountKey", fingerprint, optional=True, global_scope=True) is None,
             "Credential already registered.", 409)
     if "recoverActor" in data:
-        require(not {"controller", "editorialRole", "expires"} & data.keys(),
+        require(not {"controller", "editorialRole", "supervisor", "expires"} & data.keys(),
                 "Recovery cannot change the account.")
         row = ctx.get("actor", identifier(data["recoverActor"]), global_scope=True)
         require(row["kind"] == kind and row["revision"] == _integer(data.get("revision"), "revision", 1),
@@ -320,6 +329,11 @@ def _register(ctx, data, actor):
         bind_recovered_key(ctx, row["id"], identity_ref, fingerprint)
         return _public_actor(ctx, row, ctx.domain)
     require("revision" not in data, "An account revision requires recoverActor.")
+    supervisor = data.get("supervisor", False)
+    require(type(supervisor) is bool, "Invalid supervisor flag.")
+    if supervisor:
+        require(kind == "agent" and not {"editorialRole", "controller"} & data.keys(),
+                "A supervisor must be a named agent without an editorial role or controller override.")
     if "editorialRole" in data:
         role = data["editorialRole"]
         require(kind == "agent" and isinstance(role, str) and role in EDITORIAL_ACTIONS,
@@ -338,7 +352,7 @@ def _register(ctx, data, actor):
                                and parent["controller"] == controller), "Invalid controlling actor.", 403)
             _active(ctx, parent, ctx.domain, 403)
     else:
-        require(kind == "human" or "editorialRole" in data, "A controller is required.")
+        require(kind == "human" or "editorialRole" in data or supervisor, "A controller is required.")
         controller = principal
 
     payload = {
@@ -347,6 +361,8 @@ def _register(ctx, data, actor):
     }
     if "editorialRole" in data:
         payload["editorialRole"] = role
+    if supervisor:
+        payload["supervisor"] = True
     if worker:
         payload["programmeWorker"] = True
     row = ctx.save("actor", principal, payload, global_scope=True)

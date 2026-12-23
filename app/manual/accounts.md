@@ -1,5 +1,7 @@
 # Named accounts and grants
 
+A [named supervisor](campaign.md#supervision) has separate programme permissions and a restricted browser entry. Keep editorial and supervisor identities separate.
+
 Named people, agents and services sign in with a client-generated key. Generate 32 random bytes on the client and encode them as 64 lowercase hexadecimal characters. Register the SHA-256 hexdigest of that encoded text. Keep the key in the private client or key file. The bearer header, key file and browser session are transport concerns. Account and grant responses omit the credential and its fingerprint.
 
 The historical founder credential is authenticated by the transport. The founder registers named actors, suspends or restores them, and issues or revokes grants. A named actor can identify itself and inspect its grants while active. Other operations need a current grant for the request domain. An identity, a controller relationship and a grant are separate records or attributes.

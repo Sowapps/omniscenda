@@ -38,6 +38,7 @@ services:
     environment:
       OS_PUBLIC_ORIGIN: ${OS_PUBLIC_ORIGIN:?Set OS_PUBLIC_ORIGIN}
       OS_READER_MODE: ${OS_READER_MODE:?Set OS_READER_MODE to public or restricted}
+      OS_SUBMISSIONS: ${OS_SUBMISSIONS-open}
     volumes:
       - data:/srv/data
       - ipc:/run/omniscenda-media:ro
