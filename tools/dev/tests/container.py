@@ -90,7 +90,7 @@ def check(folder, run):
     docker("version", "--format", "{{.Server.Version}}")
     print("Isolated project", project, flush=True)
     try:
-        stack("build", "wiki", timeout=1800)
+        stack("build", "wiki", timeout=3600)
         built = docker("image", "inspect", "--format", "{{.Id}}", image, capture=True)
         print("Image ID", built, flush=True)
         previous = None

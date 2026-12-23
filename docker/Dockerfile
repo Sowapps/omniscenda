@@ -28,9 +28,8 @@ RUN composer install --no-dev --no-plugins --no-scripts --optimize-autoloader --
 
 FROM platform AS runtime
 WORKDIR /srv/omniscenda/app
-COPY --from=build --chown=0:0 /build/ ./
-RUN chmod -R u=rwX,go=rX . \
- && install -d -m 0700 -o www-data -g www-data /srv/data \
+COPY --from=build --chown=0:0 --chmod=u=rwX,go=rX /build/ ./
+RUN install -d -m 0700 -o www-data -g www-data /srv/data \
  && touch /srv/data/.volume \
  && install -m 0644 docker/php.ini /etc/php/8.5/apache2/conf.d/90-omniscenda.ini \
  && install -m 0644 docker/php.ini /etc/php/8.5/cli/conf.d/90-omniscenda.ini
