@@ -153,10 +153,12 @@ class Contracts(unittest.TestCase):
     def test_session_openapi(self):
         paths = self.openapi["paths"]
         login = paths["/v1/session"]["post"]
+        inspection = paths["/v1/session/inspection"]["post"]
         logout = paths["/v1/session/logout"]["post"]
         self.assertEqual(login["security"], [{"bearer": []}])
+        self.assertEqual(inspection["security"], [{"bearer": []}])
         self.assertEqual(logout["security"], [{"personalSession": []}, {"bearer": []}])
-        for operation, origin_required in ((login, True), (logout, False)):
+        for operation, origin_required in ((login, True), (inspection, True), (logout, False)):
             origin, = operation["parameters"]
             self.assertEqual((origin["name"], origin["in"], origin["required"]),
                              ("Origin", "header", origin_required))
@@ -169,6 +171,57 @@ class Contracts(unittest.TestCase):
             self.assertIn("Set-Cookie", operation["responses"]["200"]["headers"])
             self.assertLessEqual({"400", "401", "403", "413", "503"}, operation["responses"].keys())
         self.assertIn("session cookie is sent", logout["parameters"][0]["description"])
+        self.assertIn("15 minutes", inspection["description"])
+        profile = paths["/v1/me"]["get"]["responses"]["200"]["content"]["application/json"]["schema"]
+        self.assertEqual(profile["properties"]["sessionMode"]["enum"], ["inspection"])
+        self.assertNotIn("sessionMode", profile["required"])
+
+    def test_inspection_origin_gate(self):
+        result = php(r"""
+            namespace Symfony\Component\HttpFoundation {
+                class Response {
+                    public function __construct(public array $body, public int $status) {}
+                }
+                class JsonResponse extends Response {}
+                class Request {
+                    public object $headers;
+                    public object $cookies;
+                    public object $query;
+                    public function __construct(?string $origin, ?string $cookie) {
+                        $bag = fn(array $values) => new class($values) {
+                            public function __construct(private array $values) {}
+                            public function get(string $key): mixed { return $this->values[$key] ?? null; }
+                            public function has(string $key): bool { return isset($this->values[$key]); }
+                            public function count(): int { return count($this->values); }
+                        };
+                        $this->headers = $bag(['origin'=>$origin]);
+                        $this->cookies = $bag(['os_session'=>$cookie]);
+                        $this->query = $bag([]);
+                    }
+                    public function getRealMethod(): string { return 'POST'; }
+                    public function getSchemeAndHttpHost(): string { return 'https://fixture.invalid'; }
+                    public function getContentTypeFormat(): string { return 'json'; }
+                    public function getContent(): string { throw new \LogicException('Forwarded'); }
+                }
+            }
+            namespace {
+                use App\PrivateV1\Application;
+                use Symfony\Component\HttpFoundation\Request;
+                require $argv[1] . '/src/PrivateV1/Application.php';
+                $codes = [];
+                foreach (['/v1/session/inspection'=>null, '/v1/session/logout'=>'inspection-fixture'] as $path=>$cookie) {
+                    foreach ([null, 'https://foreign.invalid', 'https://fixture.invalid'] as $origin) {
+                        try {
+                            $codes[] = Application::route(new Request($origin, $cookie), $path, 'unused')->status;
+                        } catch (\LogicException $error) {
+                            $codes[] = $error->getMessage();
+                        }
+                    }
+                }
+                echo json_encode($codes, JSON_THROW_ON_ERROR);
+            }
+        """)
+        self.assertEqual(json.loads(result), [403, 403, "Forwarded", 403, 403, "Forwarded"])
 
     def test_registration_drift_sensitive_name_and_future_extension(self):
         result = php(PHP_START + r"""

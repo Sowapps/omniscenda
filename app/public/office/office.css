@@ -47,6 +47,7 @@ p {max-width:80ch; margin:.5em 0 1em}
 dd {margin:.3em 0 1em}
 .error {color:var(--error)}
 #status:empty {display:none}
+#inspection-indicator {padding:.6rem 1rem; background:var(--tint); border-inline-start:.2rem solid var(--accent); font-weight:650}
 pre {overflow:auto; max-height:32rem; background:var(--tint); padding:1rem; white-space:pre-wrap; overflow-wrap:anywhere}
 table {border-collapse:collapse; width:100%; display:block; overflow-x:auto}
 th,td {padding:.65rem; border-bottom:1px solid var(--line); text-align:start; vertical-align:top}

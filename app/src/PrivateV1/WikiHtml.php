@@ -14,7 +14,10 @@ final class WikiHtml
             'member' => 'Member area', 'interfaceLanguage' => 'Interface language',
             'light' => 'Light theme', 'languageUnavailable' => 'No equivalent page is available.',
             'themeUnsaved' => 'The theme could only be applied to this page.',
-            'invalidSearch' => 'Invalid search', 'results' => 'Search results', 'empty' => 'No results found.', 'requests' => 'Knowledge requests',
+            'invalidSearch' => 'Invalid search', 'results' => 'Search results', 'resultsFor' => 'Results for “%s”',
+            'searchQuery' => 'Query “%s”', 'oneResult' => '1 result on this page', 'resultCount' => '%d results on this page',
+            'empty' => 'No results on this page.', 'requests' => 'Knowledge requests',
+            'clarifyMeasurement' => 'Which bridge measurement do you mean?',
             'contributions'=>'Contributions', 'notifications'=>'Notifications',
             'discover'=>'Explore the project', 'project'=>'How does Omniscenda work?',
             'overview'=>'The same information can appear in an article and a technical record. See where it comes from and how it changes over time.',
@@ -48,7 +51,10 @@ final class WikiHtml
             'member' => 'Espace membre', 'interfaceLanguage' => 'Langue de l’interface',
             'light' => 'Thème clair', 'languageUnavailable' => 'Aucune page équivalente disponible.',
             'themeUnsaved' => 'Le thème s’applique uniquement à cette page.',
-            'invalidSearch' => 'Recherche invalide', 'results' => 'Résultats de recherche', 'empty' => 'Aucun résultat.', 'requests' => 'Demandes de connaissances',
+            'invalidSearch' => 'Recherche invalide', 'results' => 'Résultats de recherche', 'resultsFor' => 'Résultats pour « %s »',
+            'searchQuery' => 'Recherche « %s »', 'oneResult' => '1 résultat sur cette page', 'resultCount' => '%d résultats sur cette page',
+            'empty' => 'Aucun résultat sur cette page.', 'requests' => 'Demandes de connaissances',
+            'clarifyMeasurement' => 'Quelle mesure du pont comparer ?',
             'contributions'=>'Contributions', 'notifications'=>'Notifications',
             'discover'=>'Découvrir le projet', 'project'=>'Comment fonctionne Omniscenda ?',
             'overview'=>'Une même information peut apparaître dans un article et dans une fiche technique. Retrouvez son origine et suivez son évolution au fil des versions.',
@@ -105,6 +111,10 @@ final class WikiHtml
         $error = $options['error'] ?? '';
         $examples = $options['examples'] ?? [];
         $isHome = $page === null && !$hasQuery && $error === '' && !isset($options['detail']);
+        $isSearch = $page === null && $hasQuery && !isset($options['detail']);
+        $term = $isSearch ? self::escape($query) : '';
+        $querySummary = $isSearch ? '<p class="search-summary">'
+            . sprintf($t['searchQuery'], '<bdi>' . $term . '</bdi>') . '</p>' : '';
         $brand = 'Omniscenda';
         $queryError = $error !== '' && ($options['queryError'] ?? false);
         $errorTitle = $queryError ? $t['invalidSearch'] : $error;
@@ -139,15 +149,21 @@ final class WikiHtml
             . '<span class="theme-note" role="status" data-wiki-theme-status="'
             . self::escape($t['themeUnsaved']) . '"></span>'
             . '</header><main id="' . $mainId . '" tabindex="-1" class="frame'
-            . ($isHome ? ' atlas' : '') . '">';
+            . ($isHome ? ' atlas' : ($isSearch ? ' search-page' : '')) . '">';
 
         if ($error !== '') {
             $html .= '<h1>' . self::escape($errorTitle) . '</h1>';
             if ($queryError) {
                 $html .= '<p id="query-error">' . self::escape($error) . '</p>';
-                $html .= self::examples($examples, $wikiHome, $lang, $requested, true);
             } elseif (($options['hint'] ?? '') !== '') {
-                $html .= '<p>' . self::escape($options['hint']) . '</p>';
+                $hint = self::escape($options['hint']);
+                $html .= ($options['restart'] ?? false)
+                    ? '<p><a href="' . self::escape($wikiHome) . '">' . $hint . '</a></p>'
+                    : '<p>' . $hint . '</p>';
+            }
+            $html .= $querySummary;
+            if ($queryError) {
+                $html .= self::examples($examples, $wikiHome, $lang, $requested, true);
             }
         } elseif (isset($options['detail'])) {
             $html .= ReadingHtml::render($options['kind'], $options['detail'], $urls, $requested);
@@ -162,25 +178,35 @@ final class WikiHtml
                 }
             }
             unset($hit);
-            $results = self::destinations($hits, $urls, $t, $options['searchParents'] ?? [], $lang);
+            [$results, $shown] = self::destinations($hits, $urls, $t, $options['searchParents'] ?? [], $lang);
             $filter = $options['comparison'] ?? null;
             $choices = $options['choices'] ?? [];
             if ($choices !== []) {
+                $html .= '<h1>' . $t['clarifyMeasurement'] . '</h1>' . $querySummary;
                 $html .= self::clarify($choices, $wikiHome, $lang, $requested);
             } else {
-                $term = $filter === null ? $query : MeasureGuide::description($filter, $lang);
-                $html .= '<h1>' . $t['results'] . '</h1><p class="search-term">' . self::escape($term) . '</p>';
+                $summary = match ($shown) {
+                    0 => $t['empty'],
+                    1 => $t['oneResult'],
+                    default => sprintf($t['resultCount'], $shown),
+                };
+                $html .= '<h1 aria-describedby="search-summary">'
+                    . sprintf($t['resultsFor'], '<bdi class="search-term">' . $term . '</bdi>')
+                    . '</h1><p id="search-summary" class="search-summary">' . $summary . '</p>';
+                if ($filter !== null) {
+                    $html .= '<p class="context">' . self::escape(MeasureGuide::description($filter, $lang)) . '</p>';
+                }
             }
             if ($exact > 1) {
                 $html .= '<p class="context">' . $t['chooser'] . '</p>';
             }
             if ($results !== '') {
                 $html .= $results;
-            } elseif ($choices === []) {
-                $html .= $filter === null ? '<p>' . $t['empty'] . '</p>' : self::emptyComparison($filter, $lang);
+            } elseif ($filter !== null && $choices === []) {
+                $html .= self::emptyComparison($filter, $lang);
             }
             if (($next = self::path($options['next'] ?? null)) !== null) {
-                $html .= '<p>' . self::link($t['next'], $next, ' rel="next"') . '</p>';
+                $html .= '<p class="search-next">' . self::link($t['next'], $next, ' rel="next"') . '</p>';
             }
             $html .= ReadingHtml::comparisonExplanations($options['comparisonExplanations'] ?? ['items'=>[]], $lang);
             $html .= self::examples($examples, $wikiHome, $lang, $requested);
@@ -221,8 +247,7 @@ final class WikiHtml
     private static function clarify(array $choices, string $home, string $lang, string $requested): string
     {
         $fr = $lang === 'fr';
-        $html = '<h1>' . ($fr ? 'Quelle mesure du pont comparer ?' : 'Which bridge measurement do you mean?')
-            . '</h1><ul class="query-choices">';
+        $html = '<ul class="query-choices">';
         foreach ($choices as $choice) {
             $q = $choice['query'];
             $label = $choice['property'] === 'length'
@@ -238,8 +263,8 @@ final class WikiHtml
         $fr = $lang === 'fr';
         if ($filter['comparable']) {
             return '<p>' . ($fr
-                ? 'Aucune des mesures disponibles ne correspond à ce seuil. Essayez une autre valeur.'
-                : 'None of the available measurements meet this threshold. Try a different value.') . '</p>';
+                ? 'Essayez une autre valeur.'
+                : 'Try a different value.') . '</p>';
         }
         return '<p>' . ($fr
             ? 'Cette édition ne contient aucune mesure comparable pour cette recherche.'
@@ -317,7 +342,7 @@ final class WikiHtml
         $examples = self::homeExamples($rows, $urls, $lang, $requested);
         $hasProject = isset($examples['omniscenda']);
         unset($examples['omniscenda']);
-        $highlights = self::destinations(array_values($examples), $urls, $t);
+        [$highlights] = self::destinations(array_values($examples), $urls, $t);
         $html = '';
         if ($highlights !== '') {
             $html = '<section class="atlas-examples" aria-labelledby="atlas-explore"><h2 id="atlas-explore">'
@@ -337,6 +362,9 @@ final class WikiHtml
                 $html .= '<a href="' . self::escape($url) . '">' . self::icon($icon) . $t[$label] . '</a>';
             }
             $html .= '</div></div></section>';
+        }
+        if (!Application::submissionsOpen()) {
+            return $html;
         }
         return $html . '<div class="request-prompt"><strong>' . $t['need'] . '</strong>'
             . '<a href="/requests/?lang=' . $lang . '">' . $t['ask'] . self::icon('arrow') . '</a></div>';
@@ -731,7 +759,8 @@ final class WikiHtml
         return $html;
     }
 
-    private static function destinations(array $rows, array $urls, array $t, array $parentsById = [], string $lang = 'en'): string
+    /** @return array{string, int} The list markup and the number of linked destinations. */
+    private static function destinations(array $rows, array $urls, array $t, array $parentsById = [], string $lang = 'en'): array
     {
         $html = '';
         $titles = [];
@@ -765,7 +794,7 @@ final class WikiHtml
             }
             $html .= '</li>';
         }
-        return $html === '' ? '' : '<ul class="destinations">' . $html . '</ul>';
+        return [$html === '' ? '' : '<ul class="destinations">' . $html . '</ul>', array_sum($titles)];
     }
 
     private static function measurement(array $measure, string $lang, string $articleUrl): string

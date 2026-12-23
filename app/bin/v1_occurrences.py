@@ -7,6 +7,7 @@ from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
 from v1_core import Problem, identifier, require
 import v1_programmes as programmes
+import v1_supervision as supervision
 import v1_workers as workers
 
 
@@ -84,7 +85,7 @@ def parsed_schedule(plan, value):
             "Invalid schedule fields.")
     anchor = local_value(value["startLocal"], START_FORMAT, datetime.fromisoformat, "startLocal")
     duration = programmes.number(value, "windowSeconds", minimum=1)
-    amount = programmes.number(value, "amount", minimum=1)
+    amount = programmes.number(value, "amount", minimum=programmes.minimum_amount(plan))
     priority = value.get("priority", 0)
     require(duration <= 86400 and amount <= plan["limits"]["perRun"],
             "Schedule exceeds the window or per-run limit.")
@@ -124,6 +125,8 @@ def schedule_fields(plan, value):
 
 def checked_plan(ctx, plan_id):
     plan = ctx.get("plan", plan_id)
+    if supervision.permits(ctx, {"W11", "W12"}) or supervision.personal_operator(ctx):
+        return plan
     require(ctx.admin or plan["authorController"] == ctx.actor.get("controller"),
             "Plan unavailable.", 404)
     programmes.operator(ctx, plan)
@@ -139,7 +142,7 @@ def run_input(ctx, plan, schedule, window, slot):
                "windowStart": window["windowStart"], "windowEnd": window["windowEnd"]}
     if reservation:
         command["expiresAt"] = reservation["expiresAt"]
-        programmes.check_binding(ctx, reservation, plan, command, slot)
+        programmes.check_binding(ctx, reservation, plan, command, slot, observe=ctx.op == "W11")
         attempt = programmes.saved_key("attempt", key, 1)
         require(reservation["jobId"] == key and reservation["attemptId"] == attempt,
                 "Invalid occurrence reservation binding.", 409)
@@ -164,7 +167,12 @@ def simulate(ctx, plan):
     if plan.get("schedule") is None:
         return dict(view, state="unscheduled")
 
-    schedule = parsed_schedule(plan, plan["schedule"])
+    try:
+        schedule = parsed_schedule(plan, plan["schedule"])
+    except Problem as error:
+        if error.status != 400:
+            raise
+        return dict(view, state="blocked", reason="Stored schedule needs revision.")
     index = schedule.latest(ctx.now)
     next_window = schedule.next_window(index + 1)
     view.update(priority=schedule.priority, nextWindow=next_window)
@@ -185,17 +193,37 @@ def simulate(ctx, plan):
     if ctx.now >= window["windowEnd"] and workers.acquisition(ctx, key, optional=True) is None:
         return dict(view, state="missed")
     try:
-        run = workers.scoped(ctx, "A08")
-        workers.check_ceiling(ctx, schedule.amount)
-        workers.check_ceiling(run, schedule.amount)
-        command, _ = run_input(run, plan, schedule, window, slot)
+        command, _ = run_input(ctx, plan, schedule, window, slot)
         eligibility = workers.due_window(ctx, command, False)
+        if eligibility["state"] == "due":
+            programmes.check_creating_author(ctx, plan)
     except Problem as error:
         if error.status not in (403, 404, 409):
             raise
         return dict(view, state="blocked", reason=str(error),
                     expectedShortfall=getattr(error, "amount", None))
-    return dict(view, **{key: value for key, value in eligibility.items() if key not in view})
+    result = dict(view, **{key: value for key, value in eligibility.items() if key not in view})
+    if result["state"] == "due":
+        result["canSubmit"] = can_submit(ctx, schedule.amount)
+    return result
+
+
+def submission_scope(ctx):
+    return ctx if supervision.permits(ctx, {"W12"}) else workers.scoped(ctx, "W01")
+
+
+def can_submit(ctx, amount):
+    if not ctx.admin and not {"W12", "A08"} <= set(ctx.actor.get("actions", ())):
+        return False
+    try:
+        submitter = workers.scoped(ctx, "W12")
+        for operation in (submitter, submission_scope(submitter), workers.scoped(submitter, "A08")):
+            workers.check_ceiling(operation, amount)
+    except Problem as error:
+        if error.status != 403:
+            raise
+        return False
+    return True
 
 
 def list_occurrences(ctx, data):
@@ -203,9 +231,8 @@ def list_occurrences(ctx, data):
     require(len(data["planIds"]) <= MAX_PLANS * 129 - 1, "Too many plan IDs.")
     ids = data["planIds"].split(",")
     require(1 <= len(ids) <= MAX_PLANS and len(set(ids)) == len(ids), "Invalid planIds.")
-    scope = workers.scoped(ctx, "W01")
-    plans = [checked_plan(scope, identifier(key)) for key in ids]
-    items = [simulate(scope, plan) for plan in plans]
+    plans = [checked_plan(ctx, identifier(key)) for key in ids]
+    items = [simulate(ctx, plan) for plan in plans]
     items.sort(key=lambda item: (item["state"] != "due", -item.get("priority", 0),
                                  item.get("windowStart", programmes.MAX_INT), item["planId"]))
     return {"items": items, "asOf": ctx.now}
@@ -213,7 +240,7 @@ def list_occurrences(ctx, data):
 
 def submit(ctx, data):
     require(data.keys() == {"planId", "revision", "windowStart"}, "Select exactly one occurrence.")
-    scope = workers.scoped(ctx, "W01")
+    scope = submission_scope(ctx)
     run = workers.scoped(scope, "A08")
     plan = checked_plan(scope, data["planId"])
     require(plan["revision"] == programmes.number(data, "revision", minimum=1),
@@ -242,11 +269,11 @@ def submit(ctx, data):
 
 def replay(ctx, receipt):
     """Recheck live access to a cached transport receipt without submitting again."""
-    scope = workers.scoped(ctx, "W01")
+    scope = submission_scope(ctx)
     run = workers.scoped(scope, "A08")
     reservation = receipt["reservation"]
-    checked_plan(scope, reservation["planId"])
-    programmes.operator(run, reservation)
+    plan = checked_plan(scope, reservation["planId"])
+    programmes.operator(run, plan if supervision.permits(ctx, {"W12"}) else reservation)
     for operation in (ctx, scope, run):
         workers.check_ceiling(operation, reservation["amount"])
     return receipt

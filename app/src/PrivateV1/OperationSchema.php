@@ -95,7 +95,7 @@ final class OperationSchema
             unset($response);
             $paths[$path][$verb] = $action;
         }
-        foreach (['/v1/session', '/v1/session/logout'] as $path) {
+        foreach (['/v1/session', '/v1/session/inspection', '/v1/session/logout'] as $path) {
             if (isset($paths[$path]['post'])) {
                 $action = &$paths[$path]['post'];
                 $action['x-contract-version'] = $manifest['version'];
@@ -104,7 +104,7 @@ final class OperationSchema
                     'type' => 'object', 'properties' => ['id' => ['type' => 'string']], 'required' => ['id'],
                 ]);
                 $action['responses']['200']['headers']['Set-Cookie'] = [
-                    'description' => 'Sets or clears the HttpOnly personal session cookie.',
+                    'description' => 'Sets or clears the HttpOnly browser session cookie.',
                     'schema' => ['type' => 'string'],
                 ];
                 unset($action);

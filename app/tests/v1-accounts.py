@@ -68,6 +68,40 @@ class AccountsTest(unittest.TestCase):
         self.call("O04", dict(id=author["id"], revision=1, reason="Pause writer"))
         self.rejected(403, self.call, "A27", actor=actor)
 
+    def test_supervisor_requires_a_separate_live_grant_for_every_domain_action(self):
+        key = "54" * 32
+        for kind, fields in (
+            ("human", {"supervisor": True}),
+            ("service", {"supervisor": True, "controller": self.alice["id"]}),
+            ("agent", {"supervisor": 1}),
+            ("agent", {"supervisor": True, "editorialRole": "author"}),
+            ("agent", {"supervisor": True, "controller": self.alice["id"]}),
+        ):
+            self.rejected(400, self.register, key, kind, "staff:supervisor", **fields)
+
+        supervisor = self.register(key, "agent", "staff:supervisor", supervisor=True, expires=300)
+        actor = authenticate(self.db, key, 100)
+        self.assertIs(actor["supervisor"], True)
+        self.assertEqual(actor["controller"], actor["id"])
+        self.assertEqual(self.call("O01", actor=actor)["actions"], ["O01", "O06"])
+        for operation in ("A01", "A11", "A17", "A27", "D07", "O13", "P11", "W01", "W05"):
+            self.rejected(403, self.grant, supervisor, actions=[operation])
+        self.grant(supervisor, actions=["W11", "A03", "A09"], ceiling=0)
+        self.grant(supervisor, actions=["A05", "A08"], domain="history")
+        for action in ("W11", "A03", "A09"):
+            self.call(action, actor=actor)
+        self.rejected(403, self.call, "A08", actor=actor)
+        self.rejected(403, self.call, "W11", actor=actor, domain="history")
+        self.rejected(403, self.call, "W11", actor=actor, now=180)
+        self.assertEqual(self.call("A08", actor=actor, domain="history")["ceiling"], 20)
+        suspended = self.call("O04", dict(id=actor["id"], revision=1, scope="general", reason="Review"))
+        self.rejected(403, self.call, "W11", actor=actor)
+        self.call("A08", actor=actor, domain="history")
+        self.call("O05", dict(id=actor["id"], revision=2, scope="general",
+                              suspensionId=suspended["suspensionId"], reviewRef="checked", reason="Restored"))
+        self.assertIs(authenticate(self.db, key, 100)["supervisor"], True)
+        self.call("W11", actor=actor)
+
     def test_registration_authentication_and_secret_free_views(self):
         self.assertEqual(self.alice["revision"], 1)
         self.assertEqual(self.alice["controller"], self.alice["id"])

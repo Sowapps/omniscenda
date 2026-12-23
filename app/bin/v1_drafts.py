@@ -723,4 +723,7 @@ def handle(ctx, data):
     require(isinstance(data, dict), "Expected an object.")
     require(ctx.op in OPERATIONS, "Unknown contribution operation.", 404)
     assert_scope(ctx, data)
+    # Decoder images use draft helpers without the web intake policy.
+    from v1_submissions import require_submission
+    require_submission(ctx, data)
     return OPERATIONS[ctx.op](ctx, data)

@@ -7,6 +7,12 @@ const t = (fr, en) => lang === "en" ? en : fr;
 const root = $("#content");
 const status = $("#status");
 const domain = params.get("domain") || "general";
+const inspectionPath = "/office/inspection";
+const inspectionLabel = t("Supervision en lecture seule", "Read-only supervision");
+const inspectionView = {path:inspectionPath, session:true, group:"inspection", ops:["O01", "W11"],
+  fr:"Supervision", en:"Supervision"};
+const inspectionScreens = new Set([inspectionPath, "/admin/acquisitions", "/admin/acquisitions/{id}",
+  "/admin/capacity", "/admin/grants"]);
 let actor = null;
 let setup;
 let view;
@@ -38,7 +44,13 @@ function notice(message = "", error = false) {
 
 function report(error) {
   notice(error.message || String(error), true);
-  if (error.status === 401) signIn();
+  if (error.status === 401) {
+    const inspection = actor?.sessionMode === "inspection" || view?.path === inspectionPath;
+    actor = null;
+    $("#inspection-indicator").hidden = true;
+    $("#sign-out")?.remove();
+    signIn(inspection);
+  }
 }
 
 function button(label, work, secondary = false) {
@@ -64,6 +76,9 @@ async function send(url, options) {
 
 async function api(id, input = {}) {
   const op = setup.operations[id];
+  if (actor?.sessionMode === "inspection" && !actor.actions.includes(id)) {
+    throw Error(t("Opération indisponible en supervision.", "Operation unavailable in inspection mode."));
+  }
   const data = {...input};
   if (domain !== "general" && op.access === "actor") data.domain ??= domain;
   const [method, pattern] = op.route.split(" ");
@@ -87,21 +102,25 @@ async function api(id, input = {}) {
   return result;
 }
 
-function signIn() {
+function signIn(inspection = false) {
   retries.clear();
   root.replaceChildren();
   const key = el("input", {type:"password", required:true, maxlength:256, autocomplete:"off"});
   const form = el("form", {class:"panel sign-in"},
-    el("h2", {}, t("Espace personnel", "Personal space")),
-    el("label", {}, t("Clé personnelle", "Personal key"), key),
+    el("h2", {}, inspection ? inspectionLabel : t("Espace personnel", "Personal space")),
+    el("label", {}, inspection ? t("Clé de supervision", "Supervisor key") : t("Clé personnelle", "Personal key"), key),
     el("button", {}, t("Ouvrir une session", "Sign in")),
-    el("p", {class:"muted"}, t("Session d’une heure. La clé reste hors des URL.", "One hour session. Your key stays out of URLs.")));
+    el("p", {class:"muted"}, inspection ? t("Session de quinze minutes maximum.", "Session lasts up to fifteen minutes.") :
+      t("Session d’une heure. La clé reste hors des URL.", "One hour session. Your key stays out of URLs.")),
+    inspection ? link("/admin/", t("Espace personnel", "Personal space")) : link(inspectionPath, inspectionLabel));
   form.addEventListener("submit", async event => {
     event.preventDefault();
     const headers = {"Content-Type":"application/json", Authorization:"Bearer " + key.value.trim()};
     key.value = "";
     try {
-      await send("/v1/session", {method:"POST", headers, body:"{}"});
+      await send(inspection ? "/v1/session/inspection" : "/v1/session", {
+        method:"POST", headers, body:inspection ? JSON.stringify({domain}) : "{}"
+      });
       location.reload();
     } catch (e) { notice(t("Connexion refusée.", "Sign-in failed."), true); }
   });
@@ -112,7 +131,7 @@ function detail(value, label = t("Données techniques", "Technical data")) {
   return el("details", {}, el("summary", {}, label), el("pre", {}, JSON.stringify(value, null, 2)));
 }
 
-function settings() {
+function settings(canSignOut = !!actor) {
   const options = $("#options");
   const alternate = new URL(location.href);
   alternate.searchParams.set("lang", t("en", "fr"));
@@ -129,17 +148,52 @@ function settings() {
   try { document.documentElement.classList.toggle("light", localStorage.getItem("os-wiki-light") === "true"); } catch {}
   showTheme();
   options.append(el("a", {href:alternate.href}, t("English","Français")), theme);
-  if (actor) options.append(button(t("Déconnexion","Sign out"), async () => {
-    await send("/v1/session/logout", {method:"POST", headers:{"Content-Type":"application/json"}, body:"{}"});
-    location.reload();
-  }, true));
+  if (canSignOut) {
+    const signOut = button(t("Déconnexion","Sign out"), async () => {
+      await send("/v1/session/logout", {method:"POST", headers:{"Content-Type":"application/json"}, body:"{}"});
+      location.reload();
+    }, true);
+    signOut.id = "sign-out";
+    options.append(signOut);
+  }
+}
+
+function inspectionHome(inspection) {
+  if (!inspection) {
+    root.append(el("p", {}, t("Fermez la session personnelle pour ouvrir une session de supervision.",
+      "Sign out of the personal session to start an inspection session.")));
+    return;
+  }
+  const scope = el("input", {required:true, maxlength:128, value:domain});
+  root.append(el("form", {class:"panel", onsubmit:event => {
+    event.preventDefault();
+    const url = new URL(location.href);
+    url.searchParams.set("domain", scope.value.trim());
+    location.assign(url.href);
+  }}, el("label", {}, t("Domaine", "Domain"), scope), el("button", {}, t("Ouvrir", "Open"))));
+  if (!actor.actions.includes("W11")) return;
+  const ids = el("input", {required:true, maxlength:3869});
+  const results = el("div", {"aria-live":"polite"});
+  const lookup = el("form", {onsubmit:async event => {
+    event.preventDefault();
+    results.replaceChildren();
+    notice();
+    try {
+      const {items} = await api("W11", {planIds:ids.value.split(",").map(id => id.trim()).join(",")});
+      const windows = detail(items, t("Fenêtres calculées", "Calculated windows"));
+      windows.open = true;
+      results.append(windows);
+    } catch (error) { report(error); }
+  }}, el("label", {}, t("Identifiants des programmes, séparés par des virgules", "Comma-separated plan IDs"), ids),
+    el("button", {}, t("Afficher les créneaux", "Show windows")));
+  root.append(el("section", {}, el("h2", {}, t("Échéances des programmes", "Scheduled occurrences")), lookup, results));
 }
 
 async function main() {
   document.documentElement.lang = lang;
   $("#brand").href = "/" + lang + "/wiki/" + (locale === lang ? "" : "?lang=" + locale);
   setup = await send("/office/views.json");
-  view = setup.views.find(row => {
+  view = [inspectionView, ...setup.views].find(row => {
     const keys = [];
     const pattern = row.path.replace(/\{(\w+)\}/g, (_, key) => { keys.push(key); return "([^/]+)"; });
     const match = location.pathname.match(new RegExp("^" + pattern + "$"));
@@ -150,20 +204,42 @@ async function main() {
   document.title = view[lang] + " · Omniscenda";
   $("h1").textContent = view[lang];
   const privateView = view.session || (!setup.public && view.group === "reading");
-  if (privateView) {
-    try { actor = await api("O01"); } catch (error) { if (error.status !== 401) throw error; }
+  try {
+    const profile = await api("O01");
+    if (privateView || profile.sessionMode === "inspection") actor = profile;
+  } catch (error) {
+    if (error.status !== 401 && privateView) {
+      settings(error.status === 403);
+      throw error;
+    }
+  }
+  const inspection = actor?.sessionMode === "inspection";
+  if (inspection) {
+    const indicator = $("#inspection-indicator");
+    indicator.textContent = inspectionLabel;
+    indicator.hidden = false;
+  }
+  const closed = new Set(actor?.closedSubmissionActions ?? []);
+  if (closed.size) actor.actions = actor.actions.filter(id => !closed.has(id));
+  if (closed.has("P01") && view.path === "/proposals/") {
+    $("h1").textContent = t("Reçus de mesure", "Measurement receipts");
+    document.title = $("h1").textContent + " · Omniscenda";
   }
   settings();
   const menu = el("select", {"aria-label":t("Navigation", "Navigation"),
     onchange:e=>location.assign(e.target.value)}, el("option", {value:location.href}, t("Naviguer vers…","Go to…")));
   $("nav").append(menu);
   const sections = new Map();
-  const admin = view.path.startsWith("/admin/");
+  const admin = inspection || view.path.startsWith("/admin/");
   const names = {personal:t("Mon espace","Personal space"), system:t("Administration","Administration"),
     decisions:t("Validation","Review"), programmes:t("Acquisition","Acquisition"),
     reading:t("Consultation","Reading"), docs:t("Ressources","Resources")};
-  for (const row of setup.views) {
+  for (const row of [inspectionView, ...setup.views]) {
+    if (row === inspectionView && !inspection) continue;
     if (row.path.includes("{")) continue;
+    if (row.path === "/contribute/new" && closed.has("P03")) continue;
+    if (row.path === "/proposals/" && closed.has("P01") && !actor.actions.includes("P02")) continue;
+    if (inspection && (!inspectionScreens.has(row.path) || !row.ops.some(id=>actor.actions.includes(id)))) continue;
     const managed = row.path.startsWith("/admin/");
     if (managed && !admin && row.path !== "/admin/") continue;
     if (managed && actor && !row.ops.some(id=>actor.actions.includes(id))) continue;
@@ -177,7 +253,8 @@ async function main() {
       menu.append(choices);
     }
     const {panel,choices} = sections.get(group);
-    const a = link(row.path, row[lang]);
+    const a = link(row.path, row.path === "/proposals/" && closed.has("P01")
+      ? t("Reçus de mesure", "Measurement receipts") : row[lang]);
     choices.append(el("option", {value:a.href,selected:row === view},row[lang]));
     if (row === view) a.setAttribute("aria-current", "page");
     panel.append(a);
@@ -186,10 +263,18 @@ async function main() {
     panel.open = !!panel.querySelector("[aria-current]") || (admin ? group === "system" :
       group === "personal" || group === "reading");
   }
-  if (privateView && !actor) return signIn();
+  if (privateView && !actor) return signIn(view.path === inspectionPath);
+  if (view.path === inspectionPath) return inspectionHome(inspection);
+  if (inspection && (!inspectionScreens.has(view.path) || !view.ops.some(id=>actor.actions.includes(id)))) {
+    root.append(el("p", {}, t("Écran indisponible en supervision.", "Screen unavailable in inspection mode.")),
+      link(inspectionPath, inspectionLabel));
+    return;
+  }
   const page = await import("./" + view.group + ".js");
   const ui = {root, path, view, actor, domain, lang, t, params, api, el, link, notice, button, detail, report,
-              refresh: () => location.reload(), operations:setup.operations, public:setup.public};
+              refresh: () => location.reload(), operations:setup.operations, public:setup.public,
+              submissionClosed: id => closed.has(id),
+              submissionNotice: () => el("p", {role:"status"}, t("Les dépôts sont fermés.", "Submissions are closed."))};
   if (view.group === "reading") ui.lang = locale;
   await page.render(ui);
 }

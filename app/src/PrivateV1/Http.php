@@ -80,6 +80,10 @@ final class Http
             }
         }
         $path = $r->getRequestUri();
+        if (!$hosted && !Application::submissionsOpen() && $r->getRealMethod() === 'POST'
+            && $path === '/api/submit' && ($response = Hosted::legacySubmission($r, $home))) {
+            return $response;
+        }
         $read = in_array($r->getRealMethod(), ['GET','HEAD'], true);
         if ($path === '/openapi.json' && $read) {
             return (new JsonResponse(self::description($hosted)))->prepare($r);

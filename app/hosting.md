@@ -1,5 +1,13 @@
 # Hosting Omniscenda
 
+## Public rollout and optional scheduled service
+
+Set `OS_SUBMISSIONS=closed` explicitly in the web runtime for a read-only launch with member submissions closed. The default when omitted remains open for compatibility. Only the exact value `open` opens submissions. Verify the effective environment after restart. Check a public search, a member receipt and a denied submission with a disposable member. Keep external writes blocked at the gateway during rollback to versions without this setting.
+
+The office and V1 routes need the existing HTTPS origin and same-origin cookies. Preserve the Authorization and Idempotency-Key headers and exclude credentials, cookies, bodies and private paths from diagnostics. No additional web packages or database migration are required. The inspection entry is `/office/inspection`. Registration, domain grants and service activation are separate from shipping the image.
+
+For automatic runs use the [campaign contract](manual/campaign.md) in a separate trusted process on the same release and instance, never in the web or media process. Provision the existing PHP, Composer and Python runtime plus the isolated provider client and its dedicated service authorization there only. Keep the two handoff paths private. Grant no Git access to the site. Stop new dispatch, reconcile active work and retain receipts before a release change. Snapshot the private instance with writers stopped and exercise restoration in isolation. Revert web and worker together and recheck reading and submission policy before reopening.
+
 ## Source delivery
 
 The hosting team builds the site from an approved Git tag and operates the live instance. Its inputs are the tagged source and this hosting contract. The project also provides a reusable [container definition](../docker/README.md) for environments running their own image. The hosting platform builds independently. Keep the two environments' origins, credentials, data and routing separate.

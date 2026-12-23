@@ -1,5 +1,15 @@
 # Acquisition and decisions
 
+## Programme operation
+
+The [campaign worker](../../../app/manual/campaign.md) processes one due or already queued occurrence at a time for pinned plans or explicitly followed programme families. It runs under the author and service identities and two independent editorial actors. The general-domain French article path requires registered passages, accepted role revisions, a Codex request reservation covering three turns and a complete supported proposal. It uses the application decision, attribution, evidence and publication paths. A queued job alone proves no execution. A provider refusal, unavailable service, unresolved use or lack of eligibility cannot count as publication. Local publication is separate from Git confirmation.
+
+Operational revisions preserve the author and original creator. Three-role Codex schedules and explicit reservations need three requests or more. Pausing an unclaimed Codex job settles at zero. Claimed work requires reconciliation. A27 requires the complete team for a three-role campaign. When preview and claim cross a clock tick the worker uses the earlier deadline for passage reads and execution. W08 verifies the binding and the campaign rechecks grants. In restricted mode the author and validator need R02 before dispatch. An incompatible old schedule is blocked individually and a stored reservation must meet the minimum before attachment. Calendar-only human changes retain the creator even before initial approval. Reviewer and validator receive the same claims without prior judgments. Private campaign journals retain adverse findings and identify unfinished effects by job across restarts. The worker requires reader visibility at application and the same decision and revision on export.
+
+The disposable campaign fixture covers refusal, missing sections, duplicate checks, interruption, a late source restriction, an intervening pause and repeat operation. The browser test exercises a single launch. Provider responses are simulated. The external service, ongoing capacity observations and scheduling process require explicit host commissioning.
+
+## Catalogue baseline
+
 Last synchronized change · article-03c60666cae628eef97dee01 revision 2 (upsert). 140 subjects, 156 public revisions, 281 current citations and 26 relations.
 
 Each file in [the catalogue](../../../app/catalogue/README.md) keeps the stable identity, current article, available versions and public history. Private requests and source files stay outside this inventory. The automatic catalogue revision loads this baseline in memory on new and existing standard installations that contain the project article. Changing the checked-out files invalidates cached reader editions. The same catalogue feeds publication path reservation, editorial origin lookup and the ordinary read paths. Local records take precedence by identity even when a withdrawal or a failed projection removes a subject from view. Existing reviewed overlays remain bound to their origin. No new approval, duplicate import or replacement of private state is needed. See app/tests/v1-project.py. Hosted acceptance remains separate.

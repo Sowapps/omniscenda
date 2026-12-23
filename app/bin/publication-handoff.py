@@ -69,7 +69,7 @@ def public_scope(data, subjects):
                 legacyOverlays={}, reservedPaths={})
 
 
-def export(home, subjects, source, destination):
+def export(home, subjects, source, destination, *, expected=None):
     """Create a fresh private file and return the SHA-256 to record independently."""
     identifier(source)
     home = Path(home)
@@ -95,6 +95,9 @@ def export(home, subjects, source, destination):
                         key=lambda event: event["article"]["id"])
         require({event["article"]["id"] for event in events} == scope,
                 "Every requested subject needs a current publication signal.")
+        if expected is not None and (len(events) != 1 or events[0]["withdrawn"]
+                or expected != (events[0]["article"]["revision"], events[0]["decisionId"])):
+            raise Problem(409, "The reviewed publication changed.")
         projection = public_scope(snapshot(home), scope)
         decisions, withdrawals = {}, {}
         for event in events:

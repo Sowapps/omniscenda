@@ -3,6 +3,7 @@ from datetime import datetime
 from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
 from v1_core import Problem, digest, field, identifier, new_id, require
+import v1_supervision as supervision
 
 
 LIVE_JOBS = {"queued", "running"}
@@ -52,8 +53,13 @@ def saved_key(prefix, *parts):
 
 
 def operator(ctx, row):
-    require(ctx.admin or ctx.actor.get("kind") == "human" or row["owner"] == ctx.user,
-            "Operation requires the owner or a scoped human operator.", 403)
+    if supervision.is_supervisor(ctx.actor):
+        require(supervision.permits(ctx, supervision.CONTROL_ACTIONS),
+                "A scoped supervisor action is required.", 403)
+        return
+    require(ctx.admin or ctx.actor.get("kind") == "human" or row["owner"] == ctx.user
+            or row.get("programmeCreator") == ctx.user,
+            "Operation requires the programme creator, owner or a scoped human operator.", 403)
 
 
 def controller(ctx):
@@ -86,14 +92,28 @@ def claims(ctx, data):
     return result
 
 
-def reviewed(ctx, kind, key, payload):
+def reviewed(ctx, kind, key, payload, *, author_controller=None):
     from v1_decisions import open_review
 
-    row = ctx.save(kind, key, dict(payload, status="pending", authorController=controller(ctx)))
+    row = ctx.save(kind, key, dict(payload, status="pending",
+                                 authorController=author_controller or controller(ctx)))
     return {kind: row, "review": open_review(ctx, kind, row)}
 
 
-def plan_fields(ctx, data):
+CAMPAIGN_ROLES = ("author", "reviewer", "validator")
+
+
+def campaign_plan(plan):
+    return plan.get("execution") == "codex" and all(
+        plan.get("roleRevisions", {}).get(role) for role in CAMPAIGN_ROLES)
+
+
+def minimum_amount(plan):
+    """Three commissioned roles share the reservation. Single-turn runners stay valid."""
+    return len(CAMPAIGN_ROLES) if campaign_plan(plan) else 1
+
+
+def plan_fields(ctx, data, *, frozen_roles=None):
     sources = names(data, "sources")
     evidence_rows(ctx, sources)
     time_zone = field(data, "timeZone", 100)
@@ -128,13 +148,15 @@ def plan_fields(ctx, data):
                 "A live plan needs an explicit role revision, provider and policy.")
     elif mode != "manual":
         require(data.get("provider") == "synthetic", "A test plan needs the synthetic provider.")
-    frozen = freeze_role_run(ctx, overrides, source_policy=source_policy, revisions=revisions)
+    frozen = frozen_roles if frozen_roles is not None else freeze_role_run(
+        ctx, overrides, source_policy=source_policy, revisions=revisions)
     payload = {"topic": field(data, "topic"), "scope": field(data, "scope"), "sources": sources,
             "roleOverrides": overrides, "roleRun": frozen, "execution":mode,
             "recurrence": recurrence, "timeZone": time_zone, "deadline": deadline,
             "provider": identifier(data.get("provider")), "sourcePolicy": source_policy,
             "roleRevisions": revisions, "limits": {"budget": budget, "perRun": per_run},
             "claims": claims(ctx, {"claims": data.get("claims", [])})}
+    require(per_run >= minimum_amount(payload), "Reserve all commissioned turns.")
     if data.get("schedule") is not None:
         from v1_occurrences import schedule_fields
         payload["schedule"] = schedule_fields(payload, data["schedule"])
@@ -161,7 +183,18 @@ def revise_plan(ctx, data):
     editable = {"topic", "scope", "sources", "recurrence", "timeZone", "deadline",
                 "provider", "limits", "claims", "sourcePolicy", "roleRevisions", "roleOverrides", "execution", "schedule"}
     require(isinstance(changes, dict) and changes and changes.keys() <= editable, "Invalid changes.")
-    payload = plan_fields(ctx, dict(row, **changes))
+    shared = supervision.permits(ctx, {"A04"})
+    creator = row.get("programmeCreator")
+    operational = (shared or ((ctx.admin or ctx.actor.get("kind") == "human")
+                   and row["status"] in ("pending", "approved") and changes.keys() <= supervision.PLAN_CHANGES))
+    if operational:
+        original = current_approval(ctx, row) if shared or row["status"] == "approved" else row
+        creator = original.get("programmeCreator", original["owner"])
+        require(changes.keys() <= supervision.PLAN_CHANGES,
+                "Supervisors may revise scheduling and budget fields.", 403)
+    payload = plan_fields(ctx, dict(row, **changes), frozen_roles=row.get("roleRun") if operational else None)
+    if creator:
+        payload["programmeCreator"] = creator
     if row.get("targetAttachments"):
         payload.update(targetAttachments=row["targetAttachments"], targetAttachmentReason=row["targetAttachmentReason"])
     require(any(payload.get(key) != row.get(key) for key in changes), "Plan changes have no effect.", 409)
@@ -169,17 +202,28 @@ def revise_plan(ctx, data):
     impact = sorted(key for key in payload.keys() | changes.keys() if row.get(key) != payload.get(key))
     result = reviewed(ctx, "plan", new_id("plan"),
                       dict(payload, programmeId=row["programmeId"], previousPlanId=row["id"],
-                           previousPlanRevision=row["revision"], reason=reason))
+                           previousPlanRevision=row["revision"], reason=reason),
+                      author_controller=row["authorController"] if "programmeCreator" in payload else None)
+    if shared:
+        result = {"plan": supervision.plan_view(result["plan"]),
+                  "review": supervision.fields(result["review"], "id", "status", "revision")}
+        impact = sorted(key for key in supervision.PLAN_CHANGES if key in impact)
     return dict(result, changed=impact)
 
 
 def list_plans(ctx, data):
     due = query_number(data, "dueBefore") if "dueBefore" in data else None
-    return page(ctx, "plan", data, visible=lambda row: (
+    owner = identifier(data["owner"]) if "owner" in data else None
+    shared = supervision.permits(ctx, {"A02"})
+    result = page(ctx, "plan", data, visible=lambda row: (
         (due is None or row["deadline"] <= due)
-        and ("topic" not in data or data["topic"] == row["topic"])),
-        owner=identifier(data["owner"]) if "owner" in data else None,
+        and ("topic" not in data or data["topic"] == row["topic"])
+        and (not shared or owner is None or owner == row.get("programmeCreator", row["owner"]))),
+        owner=None if shared else owner,
         status=identifier(data["status"]) if "status" in data else None)
+    if shared:
+        result["items"] = [supervision.plan_view(row) for row in result["items"]]
+    return result
 
 
 def show_plan(ctx, data):
@@ -195,16 +239,30 @@ def show_plan(ctx, data):
             pending.append(job)
     next_job = min(pending, key=lambda job: (job["windowStart"], job["id"]), default=None)
     next_run = {key: next_job[key] for key in ("id", "windowStart", "windowEnd")} if next_job else None
-    return {"plan": row, "currentRevision": head["revision"], "pause": pause_row(ctx, head),
+    pause = pause_row(ctx, head)
+    result = {"plan": row, "currentRevision": head["revision"], "pause": pause,
             "costCeiling": row["limits"]["budget"], "progress": counts, "nextRun": next_run,
             "nextRunState": "queued" if next_run else "explicit-window-required"}
+    if supervision.permits(ctx, {"A03"}):
+        result.update(plan=supervision.plan_view(row), pause=supervision.pause_view(pause),
+                      controlling=False, canRevise=False)
+        if revision == head["revision"]:
+            try:
+                current_approval(ctx, head)
+            except Problem as error:
+                if error.status not in (404, 409):
+                    raise
+            else:
+                result.update(controlling=True, canRevise=not any(
+                    plan["status"] == "pending" for plan in successors(ctx, head)))
+    return result
 
 
 def pause_row(ctx, plan):
     return ctx.get("planPause", plan["programmeId"], optional=True)
 
 
-def approved(ctx, row, *, at, check_pause=True):
+def current_approval(ctx, row):
     require(row.get("status") == "approved" and row.get("decisionId"),
             "A current approved plan is required.", 409)
     ancestor = row
@@ -218,6 +276,11 @@ def approved(ctx, row, *, at, check_pause=True):
         ancestor = parent
     require(not any(plan["status"] in {"approved", *PROTECTED_STATES}
                     for plan in successors(ctx, row)), "The plan has a controlling successor.", 409)
+    return ancestor
+
+
+def approved(ctx, row, *, at, check_pause=True):
+    current_approval(ctx, row)
     require(at < row["deadline"], "Plan deadline has passed.", 409)
     if check_pause:
         paused = pause_row(ctx, row)
@@ -234,6 +297,15 @@ def approved(ctx, row, *, at, check_pause=True):
                 "Current source policy does not permit this operation.", 409)
 
 
+def check_creating_author(ctx, plan):
+    if supervision.permits(ctx, {"A05", "A08", "W11"}):
+        from v1_accounts import _active
+
+        author = ctx.get("actor", plan["authorController"], optional=True, global_scope=True)
+        if author is not None:
+            _active(ctx, author, ctx.domain, 409)
+
+
 def programme_jobs(ctx, programme):
     return (row for _, row in ctx.scan("job")
             if row.get("kind") == "acquisition" and row.get("programmeId") == programme)
@@ -242,6 +314,9 @@ def programme_jobs(ctx, programme):
 def pause_plan(ctx, data):
     row = current(ctx, "plan", data)
     operator(ctx, row)
+    shared = supervision.permits(ctx, {"A06"})
+    if shared:
+        current_approval(ctx, row)
     previous = pause_row(ctx, row)
     require(not previous or previous["status"] != "paused", "Programme is already paused.", 409)
     until = number(data, "until", minimum=ctx.now + 1) if "until" in data else None
@@ -254,10 +329,19 @@ def pause_plan(ctx, data):
     active = []
     for job in programme_jobs(ctx, row["programmeId"]):
         if job["status"] in LIVE_JOBS:
-            attempts = job["attempts"][:-1] + [dict(job["attempts"][-1], status="stopped")]
-            stopped = replacement(ctx, "job", job, status="stopped", attempts=attempts,
-                                  stopReason=reason, retryAllowed=False)
-            active.append({"id": job["id"], "checkpoint": stopped["checkpoint"]})
+            if ctx.get("plan", job["planId"]).get("execution") == "codex":
+                from v1_workers import stop_attempt
+                stopped = stop_attempt(ctx, job, job["attempts"][-1], reason)["job"]
+            else:
+                # Legacy/manual work has no compulsory service lease.
+                attempts = job["attempts"][:-1] + [dict(job["attempts"][-1], status="stopped")]
+                stopped = replacement(ctx, "job", job, status="stopped", attempts=attempts,
+                                      stopReason=reason, retryAllowed=False)
+            checkpoint = stopped["checkpoint"]
+            active.append({"id": job["id"], "checkpoint": (
+                supervision.fields(checkpoint, "step") if shared else checkpoint)})
+    if shared:
+        paused = supervision.pause_view(paused)
     return {"pause": paused, "stopped": active}
 
 
@@ -278,6 +362,8 @@ def resume_plan(ctx, data):
             "Outstanding usage must be reconciled.", 409)
     result = replacement(ctx, "planPause", previous, status="resumed",
                          resumeReason=field(data, "reason"), resumedBy=ctx.user)
+    if supervision.permits(ctx, {"A07"}):
+        result = supervision.pause_view(result)
     return {"pause": result, "nextRun": None, "nextRunState": "explicit-window-required"}
 
 
@@ -369,18 +455,19 @@ def slot(plan, data):
     return {"windowStart": start, "windowEnd": end, "occurrence": occurrence}
 
 
-def allocation(ctx, plan, data, at):
+def allocation(ctx, plan, data, at, *, observe=False):
     approved(ctx, plan, at=at)
+    check_creating_author(ctx, plan)
     from v1_workers import check_pending_usage, check_programme_budget
     check_programme_budget(ctx, plan)
     check_pending_usage(ctx, plan["provider"])
     run_slot = slot(plan, data)
     require(run_slot["windowStart"] <= at < run_slot["windowEnd"], "Run window is closed.", 409)
-    amount = number(data, "amount", minimum=1)
+    amount = number(data, "amount", minimum=minimum_amount(plan))
     provider = identifier(data.get("provider", plan["provider"]))
     require(provider == plan["provider"], "Provider differs from the approved plan.", 409)
     require(amount <= plan["limits"]["perRun"], "Run amount exceeds the plan limit.", 409)
-    if not ctx.admin:
+    if not (ctx.admin or observe):
         require(type(ctx.actor.get("ceiling")) is int and amount <= ctx.actor["ceiling"],
                 "Run amount exceeds the actor ceiling.", 403)
     charges = list(reservations(ctx, programme=plan["programmeId"]))
@@ -406,8 +493,9 @@ def run_key(ctx, plan, run_slot):
     return saved_key("acquisition", ctx.domain, plan["programmeId"], run_slot["occurrence"])
 
 
-def check_binding(ctx, row, plan, data, run_slot):
-    operator(ctx, row)
+def check_binding(ctx, row, plan, data, run_slot, *, observe=False):
+    if not observe:
+        operator(ctx, row)
     require(all(row.get(key) == value for key, value in dict(
         run_slot, planId=plan["id"], planRevision=plan["revision"],
         provider=data.get("provider", plan["provider"]), amount=data.get("amount"),
@@ -471,7 +559,9 @@ def run_plan(ctx, data):
     existing = ctx.get("job", job_id, optional=True)
     if existing:
         return {"job": existing, "reservation": reservation}
+    require(reservation["amount"] >= minimum_amount(plan), "Reservation below the commissioned minimum.", 409)
     approved(ctx, plan, at=ctx.now)
+    check_creating_author(ctx, plan)
     require(reservation["status"] == "reserved" and reservation["expiresAt"] > ctx.now
             and reservation["windowStart"] <= ctx.now < reservation["windowEnd"],
             "The reservation cannot be attached to a job.", 409)
@@ -557,10 +647,15 @@ def list_runs(ctx, data):
     since = query_number(data, "since") if "since" in data else 0
     before = query_number(data, "before") if "before" in data else MAX_INT
     status = identifier(data["status"]) if "status" in data else None
-    return page(ctx, "job", data, status=status, visible=lambda row: (
+    shared = supervision.permits(ctx, {"A09"})
+    require(not shared or "worker" not in data, "Worker filtering is unavailable to supervisors.", 403)
+    result = page(ctx, "job", data, status=status, visible=lambda row: (
         row.get("kind") == "acquisition" and since <= row["windowStart"] < before
         and ("planId" not in data or data["planId"] == row["planId"])
         and ("worker" not in data or data["worker"] == row.get("worker"))))
+    if shared:
+        result["items"] = [supervision.job_view(row) for row in result["items"]]
+    return result
 
 
 def show_capacity(ctx, data):
@@ -912,6 +1007,8 @@ def handle(ctx, data):
                                   receipt["reservation"])
         if binding:
             receipt["allocation"] = binding
+        if supervision.permits(ctx, {"A08"}):
+            receipt = supervision.run_view(receipt)
     elif ctx.op == "A18":
         from v1_allocation import release_for_reservation
         release_for_reservation(ctx, receipt["reservation"])
