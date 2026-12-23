@@ -14,6 +14,7 @@ import stat
 import subprocess
 import time
 
+import media_transport as wire
 import requests_evidence
 import v1_composition as composition
 from v1_core import Problem, field, identifier, require
@@ -21,7 +22,7 @@ from v1_drafts import hex_digest, payload
 from v1_lineage import available, current_profile, default_profile, now_utc
 
 KIND = "composition_media_source"
-MAX_BYTES = 16 * 1024 * 1024
+MAX_BYTES = wire.MAX_BYTES
 MAX_PROJECTION = 32 * 1024 * 1024
 MAX_SECONDS = 120
 MAX_PIXELS = 4096 * 4096
@@ -88,17 +89,37 @@ def read_blob(ctx, sha256):
 
 def media_tool(tool, args, data, deadline, *, limit=MAX_BYTES):
     """Run a local decoder with sealed input, bounded output and no network or instance access."""
-    executable = "/usr/bin/" + tool
-    require(all(os.access(path, os.X_OK) for path in
-                (executable, "/usr/bin/bwrap", "/usr/bin/prlimit")),
+    require(wire.endpoint() is None and os.access("/usr/bin/bwrap", os.X_OK),
             "An isolated media utility is unavailable.", 503)
-    command = [
+    wrapper = [
         "/usr/bin/bwrap", "--unshare-all", "--die-with-parent", "--clearenv",
         "--ro-bind", "/usr", "/usr", "--symlink", "usr/lib", "/lib",
         "--symlink", "usr/lib64", "/lib64", "--proc", "/proc", "--dev", "/dev",
-        "--setenv", "LC_ALL", "C", "--setenv", "OPENBLAS_NUM_THREADS", "1",
-        "--setenv", "LD_LIBRARY_PATH", "/usr/lib/x86_64-linux-gnu/blas:/usr/lib/x86_64-linux-gnu/lapack",
-        "--", "/usr/bin/prlimit", f"--fsize={limit}:{limit}", "--as=1073741824:1073741824",
+    ]
+    for name, value in DECODER_ENV.items():
+        wrapper.extend(("--setenv", name, value))
+    return _run(wrapper + ["--"], tool, args, data, deadline, limit)
+
+
+DECODER_ENV = {
+    "LC_ALL": "C", "OPENBLAS_NUM_THREADS": "1",
+    "LD_LIBRARY_PATH": "/usr/lib/x86_64-linux-gnu/blas:/usr/lib/x86_64-linux-gnu/lapack",
+}
+
+
+def container_tool(tool, args, data, deadline, *, limit=MAX_BYTES):
+    """Only the isolated worker image provides this deployment marker."""
+    require(Path("/etc/omniscenda-decoder").is_file(), "Missing media isolation.", 503)
+    return _run([], tool, args, data, deadline, limit)
+
+
+def _run(prefix, tool, args, data, deadline, limit):
+    require(tool in ("ffmpeg", "ffprobe", "pdfinfo", "pdftoppm"), "Unknown media utility.", 503)
+    executable = "/usr/bin/" + tool
+    require(all(os.access(path, os.X_OK) for path in (executable, "/usr/bin/prlimit")),
+            "An isolated media utility is unavailable.", 503)
+    command = prefix + [
+        "/usr/bin/prlimit", f"--fsize={limit}:{limit}", "--as=1073741824:1073741824",
         "--cpu=8:8", "--nofile=64:64", "--core=0:0", "--", executable, *args,
     ]
     try:
@@ -115,7 +136,7 @@ def media_tool(tool, args, data, deadline, *, limit=MAX_BYTES):
             remaining = deadline - time.monotonic()
             require(remaining > 0, "Media processing limit exceeded.", 409)
             result = subprocess.run(command, stdin=source, stdout=output, stderr=errors,
-                                    timeout=min(remaining, 12), check=False, cwd="/")
+                                    timeout=min(remaining, 12), check=False, cwd="/", env=DECODER_ENV)
             require(result.returncode == 0 and not os.fstat(errors.fileno()).st_size,
                     "Media utility refused the file or isolation failed.", 409)
             output.seek(0)
@@ -171,17 +192,44 @@ def check_container(mime, data):
     require(matches, "Custody bytes do not match the declared media type.", 409)
 
 
+def check_tools(deadline, run=None):
+    if run is None:
+        path = wire.endpoint()
+        if path is not None:
+            wire.request(path, "health", None, b"", deadline)
+            return
+        run = media_tool
+    for name in ("prlimit", "ffmpeg", "ffprobe", "pdfinfo", "pdftoppm"):
+        require(os.access("/usr/bin/" + name, os.X_OK), "Media dependency unavailable.", 503)
+    run("ffprobe", ["-version"], b"", deadline)
+
+
 def probe(mime, data, deadline):
+    path = wire.endpoint()
+    if path is None:
+        return measure(mime, data, deadline, media_tool)
+    result, output = wire.request(path, "probe", mime, data, deadline)
+    dimensions = result.get("dimensions")
+    require(not output and type(dimensions) is dict, "Invalid media response.", 503)
+    expected = {"application/pdf": {"pages"}, "video/mp4": {"width", "height", "duration_ms"}}
+    fields = expected.get(mime, {"duration_ms"} if mime.startswith("audio/") else {"width", "height"})
+    limits = {"width": 4096, "height": 4096, "duration_ms": MAX_SECONDS * 1000, "pages": MAX_PAGES}
+    require(dimensions.keys() == fields and all(type(n) is int and 0 < n <= limits[k]
+            for k, n in dimensions.items()), "Invalid media dimensions.", 503)
+    return dimensions
+
+
+def measure(mime, data, deadline, run):
     check_container(mime, data)
     if mime == "application/pdf":
         require(os.access("/usr/bin/pdftoppm", os.X_OK), "An isolated PDF renderer is unavailable.", 503)
-        info = media_tool("pdfinfo", [INPUT], data, deadline, limit=65536)
+        info = run("pdfinfo", [INPUT], data, deadline, limit=65536)
         require(re.search(rb"^Encrypted:[ \t]+no\b", info, re.M), "Encrypted PDFs are not supported.", 409)
         pages = re.search(rb"^Pages:[ \t]+([0-9]+)[ \t]*$", info, re.M)
         require(pages and 1 <= int(pages[1]) <= MAX_PAGES, "Invalid or oversized PDF page count.", 409)
         return {"pages": int(pages[1])}
     try:
-        document = json.loads(media_tool("ffprobe", [
+        document = json.loads(run("ffprobe", [
             "-v", "error", "-err_detect", "explode", *input_args(mime),
             "-show_streams", "-show_frames", "-show_format", "-show_entries",
             "stream=index,codec_type,codec_name,width,height,sample_rate,channels:stream_disposition=attached_pic"
@@ -364,14 +412,14 @@ def check_rendition(ctx, asset, version, rendition, uses):
     raise Problem(409, "Media edition lineage exceeds limits.")
 
 
-def render_pdf_page(data, number, deadline):
-    return media_tool("pdftoppm", [
+def render_pdf_page(data, number, deadline, run):
+    return run("pdftoppm", [
         "-f", str(number), "-l", str(number), "-singlefile", "-hide-annotations",
         "-scale-to", "1600", "-png", INPUT,
     ], data, deadline)
 
 
-def passive_pdf(data, pages, deadline):
+def passive_pdf(data, pages, deadline, run):
     # Pillow reads only bounded PNGs generated by the isolated renderer.
     try:
         from PIL import Image
@@ -380,7 +428,7 @@ def passive_pdf(data, pages, deadline):
     with ExitStack() as stack:
         images = []
         for number in range(1, pages + 1):
-            png = render_pdf_page(data, number, deadline)
+            png = render_pdf_page(data, number, deadline, run)
             source = stack.enter_context(Image.open(BytesIO(png), formats=["PNG"]))
             pixel_dimensions(*source.size)
             image = source.convert("RGB")
@@ -399,11 +447,26 @@ def milliseconds(value):
 
 def isolate(data, entry, fragment, deadline):
     mime = entry["mime"]
+    if fragment is None and mime != "application/pdf":
+        return mime, data
+    path = wire.endpoint()
+    if path is None:
+        return convert(data, entry, fragment, deadline, media_tool)
+    result, output = wire.request(path, "convert", mime, data, deadline, fragment)
+    expected = ("application/pdf" if fragment is None else "video/mp4" if mime == "video/mp4"
+                else "audio/wav" if mime.startswith("audio/") else "image/png")
+    require(result.get("mime") == expected and output, "Invalid media conversion.", 503)
+    check_container(expected, output)
+    return expected, output
+
+
+def convert(data, entry, fragment, deadline, run):
+    mime = entry["mime"]
     dimensions = entry["dimensions"]
     if fragment is None:
         if mime == "application/pdf":
             try:
-                return mime, passive_pdf(data, dimensions["pages"], deadline)
+                return mime, passive_pdf(data, dimensions["pages"], deadline, run)
             except OSError:
                 raise Problem(409, "Passive PDF encoding failed.") from None
         return mime, data
@@ -411,7 +474,7 @@ def isolate(data, entry, fragment, deadline):
     kind = composition.fragment_shape(fragment, "Reviewed fragment")
     composition.check_bounds(fragment, entry)
     if kind == "page":
-        return "image/png", render_pdf_page(data, fragment["number"], deadline)
+        return "image/png", render_pdf_page(data, fragment["number"], deadline, run)
     args = ["-nostdin", "-v", "error", "-xerror", "-err_detect", "explode", "-noautorotate",
             *input_args(mime), "-filter_threads", "1", "-map_metadata", "-1", "-map_chapters", "-1"]
     if kind == "region":
@@ -420,7 +483,7 @@ def isolate(data, entry, fragment, deadline):
         crop = "crop={width}:{height}:{x}:{y}:exact=1".format(**fragment)
         args.extend(("-map", "0:v:0", "-an", "-vf", "format=rgba," + crop))
         if mime.startswith("image/"):
-            return "image/png", media_tool("ffmpeg", [
+            return "image/png", run("ffmpeg", [
                 *args, "-frames:v", "1", "-threads", "1", "-c:v", "png", "-f", "image2pipe", "pipe:1",
             ], data, deadline)
     else:
@@ -431,14 +494,14 @@ def isolate(data, entry, fragment, deadline):
         span = f"start={origin}:end={milliseconds(end)}"
         audio = f"atrim={span},asetpts=PTS-STARTPTS"
         if mime.startswith("audio/"):
-            return "audio/wav", media_tool("ffmpeg", [
+            return "audio/wav", run("ffmpeg", [
                 *args, "-map", "0:a:0", "-af", audio, "-threads", "1",
                 "-c:a", "pcm_s16le", "-f", "wav", "pipe:1",
             ], data, deadline)
         args.extend(("-map", "0:v:0", "-map", "0:a:0?", "-vf", f"trim={span},setpts=PTS-{origin}/TB",
                      "-af", f"atrim={span},asetpts=PTS-{origin}/TB", "-c:a", "alac",
                      "-t", milliseconds(end - start)))
-    return "video/mp4", media_tool("ffmpeg", [
+    return "video/mp4", run("ffmpeg", [
         *args, "-threads", "1", "-c:v", "libx264", "-bf", "0",
         "-fps_mode", "passthrough", "-pix_fmt", "yuv444p",
         "-movflags", "frag_keyframe+empty_moov", "-f", "mp4", "pipe:1",
@@ -474,14 +537,17 @@ def projected_assets(ctx, reviewed, *, for_export=False, optional_keys=()):
             try:
                 mime, data = isolate(raw, entry, pin["fragment"], deadline)
                 dimensions = entry["dimensions"] if data is raw else probe(mime, data, deadline)
+                fragment = pin["fragment"]
+                if fragment and fragment["kind"] == "region":
+                    require(all(dimensions.get(axis) == fragment[axis] for axis in ("width", "height")),
+                            "The encoded region differs from its selection.", 409)
+                if fragment and fragment["kind"] == "time":
+                    require(0 < dimensions.get("duration_ms", 0) <= fragment["end_ms"] - fragment["start_ms"],
+                            "The encoded time fragment exceeds its selection.", 409)
             except Problem:
                 if key not in optional_keys:
                     raise
                 continue
-            fragment = pin["fragment"]
-            if fragment and fragment["kind"] == "time":
-                require(dimensions["duration_ms"] <= fragment["end_ms"] - fragment["start_ms"],
-                        "The encoded time fragment exceeds its selection.", 409)
             outputs[request] = {
                 "mime": mime, "sha256": hashlib.sha256(data).hexdigest(),
                 "size": len(data), "dimensions": dimensions, "bytes": base64.b64encode(data).decode("ascii"),

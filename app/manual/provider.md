@@ -4,7 +4,7 @@ The application can serve the wiki, process requests and run offline tests with 
 
 ## Prepare a worker
 
-Use Linux with Bubblewrap user namespaces, util-linux (prlimit), DNS and a trusted CA store. Install the native Codex CLI on PATH. The adapter checks the 0.179.0 protocol and fails closed on a different version. Qualify changes to the protocol against the worker before updating the version guard. Development clients have separate requirements.
+Use Linux with procfs, util-linux (prlimit), DNS and a trusted CA store. Install the native Codex CLI on PATH. The adapter checks the 0.179.0 protocol and fails closed on a different version. Qualify changes to the protocol against the worker before updating the version guard. Development clients have separate requirements.
 
 | Worker environment | Value |
 |---|---|
@@ -13,6 +13,8 @@ Use Linux with Bubblewrap user namespaces, util-linux (prlimit), DNS and a trust
 | OS_MODEL_STOP_PERCENT | Optional integer from 1 to 100. Stop when any reported window reaches it. Default 100. |
 
 The operator must verify that paid overage and extra credits are disabled. The adapter neither buys credits nor requests a quota reset. A service key and a job authorization are separate from provider sign-in. Never mount a developer home or grant the web service privileged container access.
+
+The trusted client runs under a dedicated worker account. The adapter uses a private temporary home and exposes the selected identity through a sealed in-memory descriptor. No developer profile is copied. Changes to this disposable identity do not update the source. Renew service credentials separately when needed. Use a disposable worker account with a memory-backed private temporary filesystem. Abrupt termination may leave client-generated state there. The execution deadline excludes bounded shutdown and reaping (up to eight seconds each). The native thread must be ephemeral, read-only and tool-free, with no tool network, workspace environment or approval requests. The client itself needs network access to the provider. The worker account and its filesystem permissions remain a separate administrative boundary.
 
 ## Check and run
 

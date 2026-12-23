@@ -98,13 +98,10 @@ def check_runtime():
     if subprocess.check_output(["php", "-r", 'echo PHP_MAJOR_VERSION, ".", PHP_MINOR_VERSION;'],
                                timeout=5) != b"8.5":
         raise RuntimeError("Expected PHP CLI 8.5")
-    for binary in ("prlimit", "bwrap", "ffmpeg", "ffprobe", "pdfinfo", "pdftoppm"):
-        if not os.access(Path("/usr/bin") / binary, os.X_OK):
-            raise RuntimeError(f"Missing media dependency {binary}")
     sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "bin"))
-    from v1_assets import media_tool
+    from v1_assets import check_tools
     import time
-    media_tool("ffprobe", ["-version"], b"", time.monotonic() + 5)
+    check_tools(time.monotonic() + 5)
     print("PHP CLI, Python libraries and isolated media probe passed.")
 
 
