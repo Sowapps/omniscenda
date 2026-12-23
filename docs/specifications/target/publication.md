@@ -24,6 +24,14 @@ The [supervised synchronizer](../current/publication.md#supervised-synchronizati
 
 Maintain [targeted generation](../current/publication.md#targeted-generation) and complete fallback with a shared renderer. Recheck byte equality and volumes on evolving historical and asset dependencies. Investigate smaller baseline reads before extrapolating beyond 10,000 subjects.
 
+## Supervised batch publication
+
+Extend the local synchronizer with an explicit bounded FORGE batch. One writer consumes local approvals or a minimal private, independently pinned public handoff from another instance. Keep the source database, secrets, private evidence and grants out of transport and Git. Bind current applied decisions, immutable identities, previous editions, dependencies and withdrawals. Recheck authority before sending. No service credentials in the reader and no Git operations on the live site.
+
+Refresh before work, before push and every 30 minutes while supervising. Push to a dedicated branch on operator action, at batch completion, after ten publications or after 30 active minutes, whichever comes first. Do not start a permanent watcher. Preserve the journal on stop. Confirm remote commit IDs before counting backup. A push grants no merge or deployment authority.
+
+Regenerate shared outputs against an updated safe base instead of merging generated text. Preserve independent work when one identity conflicts. Quarantine incompatible histories, rights changes, aliases, withdrawals and their dependent changes. Prove normal delivery, no-op retries, interruption around remote acceptance, divergence and two-instance recovery on isolated Git remotes. Keep actual hosting integration separate from these checks.
+
 ## Storage scale and repository publication
 
 The four-level repository format, migration, attachment integrity and linked reading views are documented in [current publication](../current/publication.md#knowledge-source-and-delivery). Use the [prior architecture results](../../design/storage.md) as baseline. Measure targeted checkout, directory growth, history, global index updates and dependency changes before making any scale commitment. Exercise changing historical permissions separately from preserving prior Git editions. Preserve reimport identities and investigate reconciliation of separate proposals for the same concept.
