@@ -12,7 +12,8 @@
 !packages/
 !public/
 !src/
-!tests/
+!tests/hosted.py
+!tests/container-state.py
 !web/
 !docker/
 **/.git

@@ -1,0 +1,117 @@
+"""Verify the committed application with Compose. Runtime tests are explicitly opt-in."""
+import argparse
+import json
+import os
+from pathlib import Path
+import subprocess as sp
+import tarfile
+import tempfile
+from uuid import uuid4
+
+ROOT = Path(__file__).resolve().parents[3]
+ORIGIN = "https://wiki.example.invalid"
+PORT = "8080"
+
+
+def require(condition, message):
+    if not condition:
+        raise RuntimeError(message)
+
+
+def export_app(folder):
+    revision = sp.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip()
+    with tempfile.TemporaryFile() as output:
+        sp.run(["git", "archive", revision, "app"], cwd=ROOT, stdout=output, check=True)
+        output.seek(0)
+        with tarfile.open(fileobj=output) as source:
+            require(all(entry.isfile() or entry.isdir() for entry in source), "Unexpected archive entry")
+            source.extractall(folder, filter="data")
+    print("Source", revision, flush=True)
+    return folder / "app"
+
+
+def check(folder, run):
+    app = export_app(folder)
+    project = "os-test-" + uuid4().hex
+    image = "omniscenda-test:" + project
+    # Ignore ambient Docker contexts, Compose project overrides and dotenv files.
+    env = dict(PATH=os.environ["PATH"], HOME=str(folder), DOCKER_CONFIG=str(folder / "docker"),
+               COMPOSE_DISABLE_ENV_FILE="1", OS_IMAGE=image, OS_PUBLIC_ORIGIN=ORIGIN,
+               OS_READER_MODE="public")
+    if os.environ.get("OS_BASE_IMAGE"):
+        env["OS_BASE_IMAGE"] = os.environ["OS_BASE_IMAGE"]
+    compose = ["compose", "--env-file", "/dev/null", "-p", project, "-f", "compose.yaml"]
+
+    def docker(*args, capture=False, timeout=180):
+        result = sp.run(["docker", *args], env=env, cwd=app, text=True, check=True,
+                        stdout=sp.PIPE if capture else None, timeout=timeout)
+        if capture:
+            return result.stdout.strip()
+
+    def stack(*args, **kwargs):
+        return docker(*compose, *args, **kwargs)
+
+    def verify_config(mode):
+        env["OS_READER_MODE"] = mode
+        model = json.loads(stack("config", "--format", "json", capture=True))
+        require(model["name"] == project and set(model["services"]) == {"wiki"}, "Wrong project")
+        wiki = model["services"]["wiki"]
+        require(wiki["image"] == image and Path(wiki["build"]["context"]) == app, "Wrong image context")
+        require(wiki["environment"] == {"OS_PUBLIC_ORIGIN": ORIGIN, "OS_READER_MODE": mode},
+                "Unexpected environment")
+        require(not wiki.get("ports") and not wiki.get("privileged") and not wiki.get("cap_add")
+                and not wiki.get("network_mode") and wiki["read_only"]
+                and wiki["cap_drop"] == ["ALL"] and wiki["security_opt"] == ["no-new-privileges:true"],
+                "Unexpected exposure or access")
+        require(list(model["volumes"]) == ["data"] and not model["volumes"]["data"].get("external")
+                and model["volumes"]["data"]["name"] == project + "_data", "Shared storage")
+        volume, = wiki["volumes"]
+        require((volume["type"], volume["source"], volume["target"]) == ("volume", "data", "/srv/data"),
+                "Unexpected mount")
+
+    for name in ("start.sh", "health.sh"):
+        sp.run(["sh", "-n", app / "docker" / name], check=True)
+    for mode in ("restricted", "public"):
+        verify_config(mode)
+    print("PASS offline Compose, private volume, both modes and shell syntax", flush=True)
+    if not run:
+        return
+
+    docker("version", "--format", "{{.Server.Version}}")
+    print("Isolated project", project, flush=True)
+    stack("build", "wiki", timeout=900)
+    try:
+        built = docker("image", "inspect", "--format", "{{.Id}}", image, capture=True)
+        print("Image ID", built, flush=True)
+        previous = None
+        original = None
+        for mode in ("public", "restricted", "public"):
+            verify_config(mode)
+            stack("up", "--pull", "never", "--no-build", "--force-recreate", "--wait",
+                  "--wait-timeout", "150", "-d", "wiki")
+            current = stack("ps", "--quiet", "wiki", capture=True)
+            require(current and current != previous, "Service was not recreated")
+            previous = current
+            require(docker("inspect", "--format", "{{.Image}}", current, capture=True) == built,
+                    "Unexpected runtime image")
+            identity = stack("exec", "-T", "wiki", "stat", "-c", "%u %i %w",
+                             "/srv/data/instance/application.sqlite", capture=True)
+            if original is None:
+                original = identity
+            require(original == identity, "Database replaced during recreation")
+            stack("exec", "-T", "wiki", "python3", "-IB", "tests/hosted.py", "--port", PORT, "--full")
+            print("PASS hosted", mode, flush=True)
+        stack("stop", "wiki")
+        stack("run", "--rm", "--no-deps", "--pull", "never", "-T", "--entrypoint", "python3",
+              "wiki", "-IB", "tests/container-state.py")
+    finally:
+        stack("down", "--volumes", "--timeout", "15")
+        docker("image", "rm", image)
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--run", action="store_true", help="Build and test on the local Docker engine")
+    args = parser.parse_args()
+    with tempfile.TemporaryDirectory(prefix="os-container-") as work:
+        check(Path(work), args.run)

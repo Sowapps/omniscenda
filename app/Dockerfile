@@ -16,7 +16,9 @@ RUN chown www-data:www-data /build
 USER www-data
 ENV HOME=/tmp
 RUN composer install --no-dev --no-plugins --no-scripts --optimize-autoloader --no-interaction \
- && composer check-platform-reqs --no-dev
+ && composer check-platform-reqs --no-dev \
+ && test -r tests/hosted.py && test -r tests/container-state.py \
+ && test -r web/.htaccess && test -r catalogue/knowledges.sha256
 
 FROM platform AS runtime
 WORKDIR /srv/omniscenda/app
