@@ -85,7 +85,7 @@ def parsed_schedule(plan, value):
             "Invalid schedule fields.")
     anchor = local_value(value["startLocal"], START_FORMAT, datetime.fromisoformat, "startLocal")
     duration = programmes.number(value, "windowSeconds", minimum=1)
-    amount = programmes.number(value, "amount", minimum=1)
+    amount = programmes.number(value, "amount", minimum=programmes.minimum_amount(plan))
     priority = value.get("priority", 0)
     require(duration <= 86400 and amount <= plan["limits"]["perRun"],
             "Schedule exceeds the window or per-run limit.")
@@ -125,7 +125,7 @@ def schedule_fields(plan, value):
 
 def checked_plan(ctx, plan_id):
     plan = ctx.get("plan", plan_id)
-    if supervision.permits(ctx, {"W11", "W12"}):
+    if supervision.permits(ctx, {"W11", "W12"}) or supervision.personal_operator(ctx):
         return plan
     require(ctx.admin or plan["authorController"] == ctx.actor.get("controller"),
             "Plan unavailable.", 404)

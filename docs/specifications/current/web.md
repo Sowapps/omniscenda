@@ -1,6 +1,6 @@
 # Web surfaces
 
-The programme agenda shows cross-creator windows and operational progress within a granted domain. A signed-in operator can launch an authorized due occurrence from its detail. The separate inspection entry offers read-only supervision. See [operating instructions](../../../app/manual/campaign.md).
+The programme agenda shows cross-creator windows and operational progress within a granted domain. It orders loaded pages by due status and priority. The inspection response cannot advertise a submit action. Closed measurement intake labels its existing receipt lookup separately. A broken search cursor offers both a clean restart link and a retry form. A signed-in operator can launch an authorized due occurrence from its detail. The separate inspection entry offers read-only supervision. See [operating instructions](../../../app/manual/campaign.md).
 
 The instance setting `OS_SUBMISSIONS=closed` removes member submission controls and rejects corresponding writes at the server. It preserves reading, withdrawal, receipts and authorized internal work. Results show the query in a compact heading, the count on this page and a single list with excerpts and match explanations. Narrow layouts wrap. Keyboard focus marks the heading edge. The hosted probe checks the submission denial at the Apache listener when closed. Compose exercises closed and reopened settings against the same volume. The decoder only imports reusable draft helpers. Its image build checks the isolated module set without the web submission policy.
 

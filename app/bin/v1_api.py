@@ -196,6 +196,7 @@ def run(message, *, precondition=None):
     try:
         if not local:
             db.execute("BEGIN" if public or op == "W11" else "BEGIN IMMEDIATE")
+            now = int(time.time())  # The writer lock may outlive a short grant.
         if local:
             actor = {"id": "local", "kind": "operator"}
         elif not public and not (inspection and op == "logout"):
@@ -325,6 +326,10 @@ def run(message, *, precondition=None):
                 # actor-scoped token digest and intent fingerprint on the request.
                 from v1_requests import remember_link_replay
                 remember_link_replay(ctx, result["id"], replay_id, binding)
+            if inspection and op == "W11":
+                for item in result["items"]:
+                    if "canSubmit" in item:
+                        item["canSubmit"] = False
             if inspection and op == "O01":
                 result = {
                     "id": ctx.user, "kind": "agent", "controller": result["controller"],

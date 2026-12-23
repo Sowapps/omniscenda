@@ -187,7 +187,8 @@ def claim(ctx, data):
         for role, settings in run["roles"].items():
             check_retirement(ctx, role, settings)
         if ctx.admin or "G04" in ctx.actor.get("actions", ()):
-            run = claim_role_run(ctx, job, attempt["id"], {"author":ctx.actor})
+            evaluators = getattr(ctx, "campaign_evaluators", {})
+            run = claim_role_run(ctx, job, attempt["id"], {"author": ctx.actor, **evaluators})
     from v1_allocation import claim_for_job
     allocation = claim_for_job(ctx, job, reservation_for(ctx, job, attempt))
     claimed = update_attempt(ctx, job, dict(attempt, **lease, status="running"), status="running",
@@ -500,7 +501,8 @@ def due_window(ctx, window, execute):
         run = Context(ctx.db, ctx.home, ctx.actor, "A08", ctx.domain, ctx.now)
     else:
         require(ctx.admin or plan["authorController"] == ctx.actor.get("controller")
-                or supervision.permits(ctx, {"W12"}), "Plan unavailable.", 404)
+                or supervision.permits(ctx, {"W12"}) or (supervision.personal_operator(ctx)
+                and "W12" in ctx.actor["actions"]), "Plan unavailable.", 404)
         programmes.operator(ctx, plan)
         run = scoped(ctx, "A08")
     run_slot = programmes.slot(plan, window)

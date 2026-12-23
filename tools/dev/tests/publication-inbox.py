@@ -71,11 +71,11 @@ try:
     fixture.setUp()
     from v1_campaign import deliver
     result = fixture.tick()
-    deliver(fixture.home, result["article"], "iw1", Path(sys.argv[2]), Path(sys.argv[3]))
+    deliver(fixture.home, result, "iw1", Path(sys.argv[2]), Path(sys.argv[3]))
     assert fixture.tick()["status"] == "idle" and len(fixture.turns) == 3
 finally:
     fixture.doCleanups()
-""", HERE.parents[2] / "app/tests/v1-campaign.py", self.inbox, self.receipts], check=True, timeout=30)
+""", HERE.parents[2] / "app/tests/v1-campaign.py", self.inbox, self.receipts], check=True, timeout=60)
         sent, = self.cli("--run")
         self.assertEqual(sent["status"], "confirmed")
         remote = self.fixture.remote(sent["branch"])

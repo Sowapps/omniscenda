@@ -4,6 +4,8 @@
 
 The [campaign worker](../../../app/manual/campaign.md) processes one due or already queued occurrence at a time for pinned plans or explicitly followed programme families. It runs under the author and service identities and two independent editorial actors. The general-domain French article path requires registered passages, accepted role revisions, a Codex request reservation covering three turns and a complete supported proposal. It uses the application decision, attribution, evidence and publication paths. A queued job alone proves no execution. A provider refusal, unavailable service, unresolved use or lack of eligibility cannot count as publication. Local publication is separate from Git confirmation.
 
+Operational revisions preserve the author and original creator. Three-role Codex schedules and explicit reservations need three requests or more. Pausing an unclaimed Codex job settles at zero. Claimed work requires reconciliation. A27 binds the eligible assessment actors and W08 rechecks their grants. Reviewer and validator receive the same claims without prior judgments. Private campaign journals retain adverse findings and identify unfinished effects by job across restarts. The worker requires reader visibility at application and the same decision and revision on export.
+
 The disposable campaign fixture covers refusal, missing sections, duplicate checks, interruption, a late source restriction, an intervening pause and repeat operation. The browser test exercises a single launch. Provider responses are simulated. The external service, ongoing capacity observations and scheduling process require explicit host commissioning.
 
 ## Catalogue baseline

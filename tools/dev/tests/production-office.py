@@ -27,6 +27,7 @@ def exercise(captures):
         app.call(app.root, "O07", principal=actor["id"], ceiling=50, expires=int(time.time())+600,
                  actions=["W11", "A02", "A03", "A09", "A16", "A06", "A07", "A08", "W12"])
         member = app.account("visitor", ["A19", "A20", "A21", "P03"])
+        operator = app.account("operator", ["A02", "A03", "A09", "W01", "W11", "W12", "A08"])
         with socket.socket() as sock:
             sock.bind(("127.0.0.1", 0))
             port = sock.getsockname()[1]
@@ -42,7 +43,7 @@ def exercise(captures):
                 time.sleep(.05)
             else:
                 raise RuntimeError("The test instance did not start.")
-            payload = dict(origin=f"http://127.0.0.1:{port}", inspector=key, member=member, operator=app.root,
+            payload = dict(origin=f"http://127.0.0.1:{port}", inspector=key, member=member, operator=operator,
                            plan=next(iter(instance.selected)), captures=str(captures))
             sp.run(["node", HERE / "production-office.cjs"], cwd=APP, input=json.dumps(payload),
                    text=True, timeout=100, check=True)

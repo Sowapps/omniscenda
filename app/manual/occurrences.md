@@ -21,7 +21,7 @@ can still use explicit run windows through A08 and W01.
 - `windowSeconds` is an elapsed duration between 1 and 86,400 seconds.
   The deadline shortens the final window to end at the deadline. The start
   is inclusive and the end is exclusive.
-- `amount` is a positive integer in the approved provider's capacity unit,
+- `amount` is a positive integer in the approved provider's capacity unit, at least three for a Codex plan with commissioned author, reviewer and validator,
   bounded by the plan's per-run limit. The current programme budget, grants
   and observed capacity apply at submission.
 - `priority` is an integer from −1,000 to 1,000 and defaults to zero. A larger
@@ -41,7 +41,7 @@ uses the same rules.
 ## W11 · Preview occurrences
 
 Use `GET /v1/occurrences?planIds=plan-a,plan-b` with 1 to 30 distinct plan IDs
-from the same authorized domain. The normal controller needs W11 and W01. A [named supervisor](campaign.md#supervision) with W11 may preview across creators in its domain. Opening
+from the same authorized domain. The normal controller needs W11 and W01. A scoped personal operator also needs A03 for other creators' windows. A [named supervisor](campaign.md#supervision) with W11 may preview across creators in its domain. Opening
 a due window also requires A08 authority and both run ceilings. The
 simulator leaves jobs, reservations, and receipts unchanged. Each due row
 is evaluated independently against current commitments. The result is

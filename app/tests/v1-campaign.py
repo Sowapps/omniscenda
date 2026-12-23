@@ -72,6 +72,8 @@ class Campaign(unittest.TestCase):
         self.turns = []
 
     def provider(self, prompt, schema, model, effort, seconds, *, usage, telemetry=None):
+        from model_adapter import _request
+        _request(prompt, schema, model, effort, seconds)
         data = json.loads(prompt)
         self.turns.append(data.get("role", "author"))
         usage.update(requests=1, total_tokens=90)
@@ -101,9 +103,10 @@ class Campaign(unittest.TestCase):
             return result
         result = self.tick(refuse)
         self.assertEqual(result["status"], "held")
-        self.assertEqual(result["actual"], 2)
+        self.assertEqual(result["actual"], 3)
+        self.assertEqual(result["refusals"], ["reviewer", "validator"])
         self.assertEqual(self.tick()["status"], "idle")
-        self.assertEqual(self.turns, ["author", "reviewer"])
+        self.assertEqual(self.turns, ["author", "reviewer", "validator"])
 
     def test_unknown_charge(self):
         def interrupted(*args, **kwargs):
@@ -111,7 +114,7 @@ class Campaign(unittest.TestCase):
             raise RuntimeError("Unknown provider result")
         outcome = self.tick(interrupted)
         self.assertEqual(outcome["status"], "reconcile", outcome)
-        self.assertEqual(self.tick()["status"], "idle")
+        self.assertEqual(self.tick()["status"], "reconcile")
         self.assertEqual(self.turns, ["lost"], outcome)
 
     def test_restriction_before_review(self):
@@ -134,8 +137,8 @@ class Campaign(unittest.TestCase):
                     self.app.call(self.app.root, "A06", id=run.plan["id"], revision=run.plan["revision"],
                                   reason="Pause before publication")
             return act(run, role, operation, **data)
-        with patch.object(EditorialRun, "act", intervene), self.assertRaises(Problem):
-            self.tick()
+        with patch.object(EditorialRun, "act", intervene):
+            self.assertEqual(self.tick()["status"], "reconcile")
         self.assertEqual(len(count), 2)
         self.assertEqual(self.tick()["status"], "blocked")
         self.assertEqual(len(self.turns), 3)
@@ -176,6 +179,136 @@ class Campaign(unittest.TestCase):
         with self.assertRaises(Problem):
             v1_campaign.call(self.team["author"], "general", "A03", id=plan["id"],
                              precondition=lambda ctx: v1_campaign.new_topic(ctx, plan["topic"]))
+
+    def test_human_calendar_revision_keeps_author(self):
+        from v1_campaign import following
+        owner = next(iter(self.selected))
+        original = self.app.call(self.author, "A03", id=owner)["plan"]
+        operator = self.app.account("planner", ["A03", "A04"])
+        successor = self.app.call(operator, "A04", id=owner, revision=original["revision"],
+                                  reason="Extend", changes={"deadline": original["deadline"]+120})
+        revised = successor["plan"]
+        self.assertEqual(revised["authorController"], original["authorController"])
+        self.assertEqual(revised["programmeCreator"], original["owner"])
+        approved = self.app.decide(self.team["reviewer"].key, dict(revision=revised["revision"],
+                    reviewId=successor["review"]["id"]), "plan", revised["id"], revised["claims"])["subject"]
+        selected = following(self.team, "general", {owner})
+        self.assertEqual(selected, {approved["id"]: approved["revision"]})
+        self.assertEqual(run_next(self.team, "general", selected, invoke=self.provider)["status"], "published")
+
+    def test_pause_queued_settles_without_charge(self):
+        key = next(iter(self.selected))
+        due = self.app.call(self.author, "W11", planIds=key)["items"][0]
+        ref = dict(id=key, revision=self.selected[key])
+        self.app.call(self.author, "W12", planId=key, revision=ref["revision"], windowStart=due["windowStart"])
+        pause = self.app.call(self.app.root, "A06", **ref, reason="Stop before dispatch")
+        self.assertEqual(len(pause["stopped"]), 1)
+        self.app.call(self.app.root, "A07", **ref, pauseRevision=pause["pause"]["revision"], reason="Ready")
+        self.assertEqual(self.turns, [])
+        self.assertEqual(self.app.call(self.app.root, "A16", provider="codex")["available"], 30)
+
+    def test_too_small_for_campaign(self):
+        key = next(iter(self.selected))
+        plan = self.app.call(self.author, "A03", id=key)["plan"]
+        for amount in (1, 2):
+            with self.assertRaises(Problem):
+                self.app.call(self.app.root, "A04", id=key, revision=plan["revision"], reason="Reduce",
+                              changes={"schedule":dict(plan["schedule"], amount=amount)})
+            with self.assertRaises(Problem):
+                now = int(time.time())
+                self.app.call(self.app.root, "A08", planId=key, revision=plan["revision"],
+                              windowStart=now, windowEnd=now+300, amount=amount, expiresAt=now+280)
+        self.assertEqual(self.app.call(self.author, "A09", status="queued")["items"], [])
+
+    def test_independent_refusal_is_preserved(self):
+        def disagree(*args, **kwargs):
+            payload = json.loads(args[0])
+            self.assertNotIn("assessment", payload)
+            result = self.provider(*args, **kwargs)
+            if payload.get("role") == "validator":
+                result["approve"] = False
+            return result
+        result = self.tick(disagree)
+        self.assertEqual(result["refusals"], ["validator"])
+        state = json.loads((self.home / ("campaign-" + result["jobId"] + ".json")).read_text())
+        self.assertFalse(state["pending"])
+        self.assertFalse(state["verdicts"]["validator"]["approve"])
+
+    def test_lost_evaluator_stops_next_charge(self):
+        actor = self.team["reviewer"]("O01", {})
+        def revoke(*args, **kwargs):
+            reply = self.provider(*args, **kwargs)
+            self.app.call(self.app.root, "O04", id=actor["id"], revision=1, scope="*",
+                          reason="No further evaluations")
+            return reply
+        self.assertEqual(self.tick(revoke)["status"], "reconcile")
+        self.assertEqual(self.turns, ["author"])
+
+    def test_interrupted_handoff_keeps_identity(self):
+        from v1_campaign import deliver
+        paths = [self.root / name for name in ("packets", "receipts")]
+        for path in paths:
+            path.mkdir()
+        with patch("v1_campaign.deliver", side_effect=KeyboardInterrupt):
+            result = run_next(self.team, "general", self.selected, invoke=self.provider, handoff=("iw1", *paths))
+        self.assertEqual(result["status"], "reconcile")
+        self.assertEqual(self.tick()["status"], "reconcile")
+        self.assertEqual(len(self.turns), 3)
+        state = json.loads((self.home / ("campaign-pending-" + result["jobId"] + ".json")).read_text())
+        self.assertEqual(state["phase"], "handoff")
+        with self.assertRaises(Problem):
+            deliver(self.home, dict(state["outcome"], articleRevision=9999), "iw1", *paths)
+        self.assertFalse(list(paths[0].iterdir()))
+        self.assertEqual(deliver(self.home, state["outcome"], "iw1", *paths)["status"], "exported")
+
+    def test_service_restart_without_provider(self):
+        import subprocess
+        import sys
+        key = next(iter(self.selected))
+        command = [sys.executable, "-IB", str(Path(__file__).resolve().parents[1] / "bin/v1_campaign.py"),
+                   "--home", str(self.home), "--keys", str(self.root),
+                   "--programme", key + "@" + str(self.selected[key]), "--run", "--watch", "1"]
+        for _ in range(2):
+            process = subprocess.run(command, env={"PATH": os.environ["PATH"]},
+                                     capture_output=True, timeout=15, text=True)
+            self.assertEqual(process.returncode, 2)
+            self.assertEqual(json.loads(process.stdout)["status"], "blocked")
+        self.assertFalse(self.app.call(self.author, "A09", status="queued")["items"])
+
+    def test_noncontrolling_programme_does_not_starve_due_work(self):
+        self.selected = {"absent": 1, **self.selected}
+        result = self.tick()
+        self.assertEqual(result["status"], "published")
+        self.assertEqual(result["programmes"][0]["planId"], "absent")
+
+    def test_service_termination_during_turn(self):
+        import subprocess
+        import sys
+        key = next(iter(self.selected))
+        script = Path(__file__).resolve().parents[1] / "bin/v1_campaign.py"
+        # Deliver a real service stop to the CLI in a child with no model credentials.
+        process = subprocess.run([sys.executable, "-IB", "-c", """
+import os, runpy, signal, sys
+from pathlib import Path
+sys.argv = sys.argv[1:]
+sys.path.insert(0, str(Path(sys.argv[0]).parent))
+import model_adapter
+def turn(*args, **kwargs):
+    try:
+        os.kill(os.getpid(), signal.SIGTERM)
+    finally:
+        print("unwound", flush=True)
+model_adapter.check = lambda: {"available": True}
+model_adapter.invoke = turn
+runpy.run_path(sys.argv[0], run_name="__main__")
+""", script, "--home", self.home, "--keys", self.root, "--follow", key, "--run"],
+            env={"PATH": os.environ["PATH"]}, capture_output=True, timeout=30, text=True)
+        self.assertEqual(process.returncode, 2)
+        marker, outcome = process.stdout.splitlines()
+        self.assertEqual(marker, "unwound")
+        self.assertEqual(json.loads(outcome)["status"], "reconcile")
+        self.assertEqual(self.tick()["status"], "reconcile")
+        self.assertFalse(self.turns)
 
     def test_schedule(self):
         outcome = self.tick()

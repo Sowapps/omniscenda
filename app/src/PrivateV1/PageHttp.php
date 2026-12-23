@@ -137,7 +137,7 @@ final class PageHttp
     private static function errorPage(
         string $lang, int $status, string $error, string $hint = '', ?array $retry = null
     ): Response {
-        $options = ['error'=>$error, 'hint'=>$hint,
+        $options = ['error'=>$error, 'hint'=>$hint, 'restart'=>$hint !== '' && in_array($status, [400,409], true),
             'omitReaderAssets'=>$status === 403 || getenv('OS_READER_MODE') === 'restricted'];
         if ($retry !== null) {
             $other = $lang === 'fr' ? 'en' : 'fr';

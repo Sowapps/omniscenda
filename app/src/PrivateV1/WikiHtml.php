@@ -156,7 +156,10 @@ final class WikiHtml
             if ($queryError) {
                 $html .= '<p id="query-error">' . self::escape($error) . '</p>';
             } elseif (($options['hint'] ?? '') !== '') {
-                $html .= '<p>' . self::escape($options['hint']) . '</p>';
+                $hint = self::escape($options['hint']);
+                $html .= ($options['restart'] ?? false)
+                    ? '<p><a href="' . self::escape($wikiHome) . '">' . $hint . '</a></p>'
+                    : '<p>' . $hint . '</p>';
             }
             $html .= $querySummary;
             if ($queryError) {

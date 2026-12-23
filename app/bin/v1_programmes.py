@@ -100,6 +100,12 @@ def reviewed(ctx, kind, key, payload, *, author_controller=None):
     return {kind: row, "review": open_review(ctx, kind, row)}
 
 
+def minimum_amount(plan):
+    """Three commissioned roles share the reservation. Single-turn runners stay valid."""
+    return 3 if plan.get("execution") == "codex" and all(
+        plan.get("roleRevisions", {}).get(role) for role in ("author", "reviewer", "validator")) else 1
+
+
 def plan_fields(ctx, data, *, frozen_roles=None):
     sources = names(data, "sources")
     evidence_rows(ctx, sources)
@@ -143,6 +149,7 @@ def plan_fields(ctx, data, *, frozen_roles=None):
             "provider": identifier(data.get("provider")), "sourcePolicy": source_policy,
             "roleRevisions": revisions, "limits": {"budget": budget, "perRun": per_run},
             "claims": claims(ctx, {"claims": data.get("claims", [])})}
+    require(per_run >= minimum_amount(payload), "Reserve all commissioned turns.")
     if data.get("schedule") is not None:
         from v1_occurrences import schedule_fields
         payload["schedule"] = schedule_fields(payload, data["schedule"])
@@ -171,12 +178,14 @@ def revise_plan(ctx, data):
     require(isinstance(changes, dict) and changes and changes.keys() <= editable, "Invalid changes.")
     shared = supervision.permits(ctx, {"A04"})
     creator = row.get("programmeCreator")
-    if shared:
+    operational = (shared or ((ctx.admin or ctx.actor.get("kind") == "human")
+                   and row["status"] == "approved" and changes.keys() <= supervision.PLAN_CHANGES))
+    if operational:
         original = current_approval(ctx, row)
         creator = original["owner"]
         require(changes.keys() <= supervision.PLAN_CHANGES,
                 "Supervisors may revise scheduling and budget fields.", 403)
-    payload = plan_fields(ctx, dict(row, **changes), frozen_roles=row.get("roleRun") if shared else None)
+    payload = plan_fields(ctx, dict(row, **changes), frozen_roles=row.get("roleRun") if operational else None)
     if creator:
         payload["programmeCreator"] = creator
     if row.get("targetAttachments"):
@@ -313,9 +322,14 @@ def pause_plan(ctx, data):
     active = []
     for job in programme_jobs(ctx, row["programmeId"]):
         if job["status"] in LIVE_JOBS:
-            attempts = job["attempts"][:-1] + [dict(job["attempts"][-1], status="stopped")]
-            stopped = replacement(ctx, "job", job, status="stopped", attempts=attempts,
-                                  stopReason=reason, retryAllowed=False)
+            if ctx.get("plan", job["planId"]).get("execution") == "codex":
+                from v1_workers import stop_attempt
+                stopped = stop_attempt(ctx, job, job["attempts"][-1], reason)["job"]
+            else:
+                # Legacy/manual work has no compulsory service lease.
+                attempts = job["attempts"][:-1] + [dict(job["attempts"][-1], status="stopped")]
+                stopped = replacement(ctx, "job", job, status="stopped", attempts=attempts,
+                                      stopReason=reason, retryAllowed=False)
             checkpoint = stopped["checkpoint"]
             active.append({"id": job["id"], "checkpoint": (
                 supervision.fields(checkpoint, "step") if shared else checkpoint)})
@@ -442,7 +456,7 @@ def allocation(ctx, plan, data, at, *, observe=False):
     check_pending_usage(ctx, plan["provider"])
     run_slot = slot(plan, data)
     require(run_slot["windowStart"] <= at < run_slot["windowEnd"], "Run window is closed.", 409)
-    amount = number(data, "amount", minimum=1)
+    amount = number(data, "amount", minimum=minimum_amount(plan))
     provider = identifier(data.get("provider", plan["provider"]))
     require(provider == plan["provider"], "Provider differs from the approved plan.", 409)
     require(amount <= plan["limits"]["perRun"], "Run amount exceeds the plan limit.", 409)

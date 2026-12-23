@@ -444,7 +444,7 @@ def retry_controls(locale):
     bare, = suggestion_routes("populated", [f"/{lang}/wiki/?cursor=invalid"])
     assert bare[0] == 400 and Markup(bare[1]).tags("input", name="q", value="")
     for document in (bad[1], changed[1], bare[1]):
-        assert f"</h1><p>{restart}</p>" in document
+        assert f'</h1><p><a href="/{lang}/wiki/">{restart}</a></p>' in document
     api_bad, = suggestion_routes("populated", [reader_search_url(locale, query, cursor="bad")])
     message = "Paramètres incorrects." if lang == "fr" else "Invalid parameters."
     assert api_bad[0] == 400 and json.loads(api_bad[1]) == {"error": message}

@@ -37,6 +37,13 @@ async function exercise(browser) {
         assert(await page.locator('main h1').innerText().then(s => s.includes('montagne')));
         assert(await page.locator('main .destinations > li').count() >= 2);
         await capture(lang + '-search-' + width);
+        await page.goto('/' + lang + '/wiki/?q=montagne&cursor=invalid');
+        const restart = page.locator('main h1 + p a');
+        assert.equal(await restart.getAttribute('href'), '/' + lang + '/wiki/');
+        assert.equal(await input.inputValue(), 'montagne');
+        await restart.focus();
+        await restart.press('Enter');
+        await page.waitForURL(origin + '/' + lang + '/wiki/');
     }
     await login('/office/inspection', inspector);
     await page.locator('#inspection-indicator').waitFor();
@@ -44,6 +51,9 @@ async function exercise(browser) {
     await page.getByText('Observatoire fictif', {exact:false}).first().waitFor();
     await page.getByText('À lancer', {exact:true}).first().waitFor();
     await capture('shared-agenda');
+    const window = await page.evaluate(async id =>
+        (await (await fetch('/v1/occurrences?planIds=' + id)).json()).items[0], plan);
+    assert.equal(window.canSubmit, false);
     await page.goto('/admin/acquisitions/' + plan);
     await page.getByText('À lancer', {exact:true}).first().waitFor();
     assert.equal(await page.getByRole('button', {name:/Lancer cette échéance/}).count(), 0);

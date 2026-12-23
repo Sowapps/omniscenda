@@ -10,6 +10,10 @@ def is_supervisor(actor):
             and "editorialRole" not in actor and actor.get("id") == actor.get("controller"))
 
 
+def personal_operator(ctx):
+    return ctx.actor.get("kind") == "human" and {"A03", "W11", "W01"} <= set(ctx.actor.get("actions", ()))
+
+
 def permits(ctx, actions):
     return (not ctx.admin and is_supervisor(ctx.actor) and ctx.op in actions
             and ctx.op in ctx.actor.get("actions", ()))
@@ -20,9 +24,11 @@ def fields(row, *keys):
 
 
 def plan_view(row):
+    from v1_programmes import minimum_amount as _minimum
     return dict(fields(row, "id", "domain", "owner", "revision", "updated", "status", "topic",
                        "programmeId", "previousPlanId", "previousPlanRevision", "provider",
-                       "timeZone", "recurrence", "deadline", "schedule", "limits"),
+                       "timeZone", "recurrence", "deadline", "schedule", "limits", "effectivePriority"),
+                minimumAmount=_minimum(row),
                 programmeCreator=row.get("programmeCreator", row["owner"]))
 
 

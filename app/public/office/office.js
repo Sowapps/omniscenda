@@ -221,6 +221,10 @@ async function main() {
   }
   const closed = new Set(actor?.closedSubmissionActions ?? []);
   if (closed.size) actor.actions = actor.actions.filter(id => !closed.has(id));
+  if (closed.has("P01") && view.path === "/proposals/") {
+    $("h1").textContent = t("Reçus de mesure", "Measurement receipts");
+    document.title = $("h1").textContent + " · Omniscenda";
+  }
   settings();
   const menu = el("select", {"aria-label":t("Navigation", "Navigation"),
     onchange:e=>location.assign(e.target.value)}, el("option", {value:location.href}, t("Naviguer vers…","Go to…")));
@@ -249,7 +253,8 @@ async function main() {
       menu.append(choices);
     }
     const {panel,choices} = sections.get(group);
-    const a = link(row.path, row[lang]);
+    const a = link(row.path, row.path === "/proposals/" && closed.has("P01")
+      ? t("Reçus de mesure", "Measurement receipts") : row[lang]);
     choices.append(el("option", {value:a.href,selected:row === view},row[lang]));
     if (row === view) a.setAttribute("aria-current", "page");
     panel.append(a);

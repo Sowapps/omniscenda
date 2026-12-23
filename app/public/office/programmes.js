@@ -195,6 +195,7 @@ export async function render(ui) {
     const rows = el("div");
     const heading = el("h2", {tabindex:"-1"}, title);
     let query, cursor, generation = 0;
+    const displayed = [];
     const more = button(t("Afficher la suite", "Load more"), async () => {
       if (cursor != null) await load(query, cursor);
     }, true);
@@ -205,12 +206,19 @@ export async function render(ui) {
       if (request !== generation || (after != null && filters !== query)) return;
       if (after == null) {
         rows.replaceChildren();
+        displayed.length = 0;
         query = filters;
       }
       if (onPage) await onPage(page);
       if (request !== generation) return;
       const items = page.items.map(draw);
-      rows.append(...items);
+      if (op === "A02") {
+        displayed.push(...items.map((node, i) => ({node, slot:page.items[i].window})));
+        displayed.sort((a,b) => Number(b.slot?.state === "due") - Number(a.slot?.state === "due")
+          || (b.slot?.priority ?? 0) - (a.slot?.priority ?? 0)
+          || (a.slot?.windowStart ?? Infinity) - (b.slot?.windowStart ?? Infinity));
+        rows.replaceChildren(...displayed.map(row => row.node));
+      } else rows.append(...items);
       if (after == null && !items.length) rows.append(empty("Aucun élément trouvé.", "No items found."));
       if (after != null) {
         const first = items[0] ?? heading;
@@ -229,6 +237,11 @@ export async function render(ui) {
       refresh:() => load(query ?? initial ?? {})};
   }
 
+  function minimumAmount(plan) {
+    return plan.minimumAmount ?? (plan.execution === "codex" &&
+      ["author","reviewer","validator"].every(role => plan.roleRevisions?.[role]) ? 3 : 1);
+  }
+
   function planEditor(plan, done) {
     const base = plan ?? {};
     const saved = base.schedule ?? {};
@@ -236,7 +249,7 @@ export async function render(ui) {
       field("startLocal", t("Début dans le fuseau du programme", "Start in plan time zone"),
         {kind:"local", value:saved.startLocal}),
       number("windowSeconds", t("Durée en secondes","Duration in seconds"), 1, saved.windowSeconds, true, 86400),
-      number("amount", t("Unités par échéance","Units per occurrence"), 1, saved.amount),
+      number("amount", t("Unités par échéance","Units per occurrence"), minimumAmount(base), saved.amount),
       number("priority", t("Priorité","Priority"), -1000, saved.priority ?? 0, true, 1000),
       lines("exceptions", t("Dates exclues (AAAA-MM-JJ)","Excluded dates (YYYY-MM-DD)"), saved.exceptions)
     ];
@@ -281,6 +294,10 @@ export async function render(ui) {
         }
         if (enabled.checked) payload.schedule = values(calendar);
         else if (base.schedule) payload.schedule = null;
+        const minimum = minimumAmount({...base, ...payload});
+        if (perRun < minimum || (payload.schedule && payload.schedule.amount < minimum)) {
+          throw Error(t("Prévoyez au moins trois unités pour les trois rôles.", "Reserve at least three units for all three roles."));
+        }
         if (!plan) return done(await api("A01", payload));
         function normalize(value) {
           if (Array.isArray(value)) return value.map(normalize);
@@ -334,7 +351,7 @@ export async function render(ui) {
 
   async function windows(plans) {
     if (!can("W11")) return;
-    const scheduled = plans.filter(p => p.schedule && (supervisor || actor?.founder ||
+    const scheduled = plans.filter(p => p.schedule && (supervisor || actor?.founder || (human && can("W01") && can("A03")) ||
       (operator(p) && p.authorController === actor?.controller)));
     for (let i=0; i<scheduled.length; i+=30) {
       const batch = scheduled.slice(i,i+30);
@@ -385,7 +402,7 @@ export async function render(ui) {
             [t("Échéance", "Deadline"), date(plan.deadline, plan.timeZone)],
             [t("Récurrence", "Recurrence"), cadence[plan.recurrence]], [provider, plan.provider],
             [t("Lacunes", "Gaps"), plan.gaps?.length ? list(plan.gaps, String) : null],
-            [t("Priorité", "Priority"), plan.effectivePriority]]), occurrence(plan, async title => {
+            [t("Priorité", "Priority"), plan.window?.priority ?? plan.schedule?.priority ?? plan.effectivePriority]]), occurrence(plan, async title => {
               await agenda.refresh();
               notice(title);
             })), page => windows(page.items), {}, true);
@@ -442,6 +459,7 @@ export async function render(ui) {
     if (queue) operations.A08 = t("Mettre une exécution en file", "Queue a run");
     const action = select("action", t("Action", "Action"), operations, simulate ? "A05" : "A08");
     const fields = windowFields(true);
+    fields[2].input.min = minimumAmount(plan);
     const pretend = fields.pop();
     const simulatedTime = el("div", {}, pretend.node);
     const updateAction = () => {

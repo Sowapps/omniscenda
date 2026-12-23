@@ -155,7 +155,7 @@ export async function render(ui) {
     if (submissionClosed("P03")) root.append(submissionNotice());
     root.append(el("div", {class:"actions"}, allowed("P03") &&
       link("/contribute/new", t("Nouvelle contribution", "New contribution")),
-      (allowed("P01") || allowed("P02")) && link("/proposals/", t("Proposer une mesure", "Measurement proposal")),
+      (allowed("P01") || allowed("P02")) && link("/proposals/", submissionClosed("P01") ? t("Reçus de mesure", "Measurement receipts") : t("Proposer une mesure", "Measurement proposal")),
       allowed("O18") && link("/inbox/", t("Mes notifications", "My notices"))));
     if (!allowed("P04")) return root.append(unavailable());
     const stage = select(stages, "", t("Toutes", "All"));
