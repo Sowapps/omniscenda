@@ -1,13 +1,15 @@
 # Shared application image. Supply the instance settings at runtime.
 ARG OS_BASE_IMAGE=ubuntu:26.04
+ARG OS_MEDIA_BASE_IMAGE=ubuntu:24.04
 FROM ${OS_BASE_IMAGE} AS platform
 ENV TZ=Europe/Paris
 RUN apt-get update \
  && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \
         apache2 libapache2-mod-php8.5 php8.5-cli php8.5-intl php8.5-mbstring \
         php8.5-curl php8.5-zip php8.5-xml ca-certificates python3 python3-yaml python3-pil \
-        util-linux ffmpeg poppler-utils media-types curl \
+        media-types curl \
  && rm -rf /var/lib/apt/lists/* \
+ && test ! -e /usr/bin/bwrap \
  && php -r 'exit(PHP_MAJOR_VERSION === 8 && PHP_MINOR_VERSION === 5 && PHP_INT_SIZE === 8 ? 0 : 1);' \
  && python3 -IB -c 'import sqlite3, sys, yaml, PIL; sys.exit(not (sys.version_info >= (3,12) and int(yaml.__version__.split(".")[0]) >= 6 and tuple(map(int,PIL.__version__.split(".")[:2])) >= (10,2)))'
 
@@ -26,7 +28,16 @@ RUN composer install --no-dev --no-plugins --no-scripts --optimize-autoloader --
  && test -r tests/hosted.py \
  && test -r web/.htaccess && test -r catalogue/knowledges.sha256
 
-FROM platform AS media
+# The 26.04 FFmpeg dependency tree pulls in Bubblewrap via glycin-loaders.
+FROM ${OS_MEDIA_BASE_IMAGE} AS decoder
+RUN apt-get update \
+ && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \
+        python3 python3-pil util-linux ffmpeg poppler-utils \
+ && rm -rf /var/lib/apt/lists/* \
+ && test ! -e /usr/bin/bwrap \
+ && python3 -IB -c 'import sqlite3, sys, PIL; sys.exit(not (sys.version_info >= (3,12) and tuple(map(int,PIL.__version__.split(".")[:2])) >= (10,2)))'
+
+FROM decoder AS media
 WORKDIR /srv/decoder
 COPY --chmod=u=rwX,go=rX app/bin/media_service.py app/bin/media_transport.py app/bin/v1_assets.py \
     app/bin/requests_evidence.py app/bin/v1_composition.py app/bin/v1_core.py app/bin/v1_decisions.py \

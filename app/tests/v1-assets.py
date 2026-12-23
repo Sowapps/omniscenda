@@ -359,14 +359,14 @@ class CustodyTests(unittest.TestCase):
         self.assertEqual(denied.exception.status, 503)
 
     def test_pdf_refusal_when_poppler_is_missing(self):
-        if Path("/usr/bin/pdfinfo").is_file() and Path("/usr/bin/pdftoppm").is_file():
-            self.skipTest("Poppler is installed")
-        with self.assertRaises(Problem) as denied:
+        with patch.object(assets.wire, "endpoint", return_value=None), \
+                patch.object(assets.os, "access", return_value=False), self.assertRaises(Problem) as denied:
             self.call(self.request(pdf(), "application/pdf"))
         self.assertEqual(denied.exception.status, 503)
 
-    @unittest.skipUnless(all(Path("/usr/bin", tool).is_file() for tool in ("pdfinfo", "pdftoppm")),
-                         "Poppler is unavailable")
+    @unittest.skipUnless(assets.wire.endpoint() is not None or
+                         all(Path("/usr/bin", tool).is_file() for tool in ("pdfinfo", "pdftoppm")),
+                         "No local Poppler or media service")
     def test_pdf_page_and_passive_whole(self):
         raw = pdf()
         row = self.call(self.request(raw, "application/pdf"))

@@ -41,8 +41,9 @@ def check(folder, run):
     env = dict(PATH=os.environ["PATH"], HOME=str(folder), DOCKER_CONFIG=str(folder / ".docker-client"),
                COMPOSE_DISABLE_ENV_FILE="1", OS_IMAGE=image, OS_MEDIA_IMAGE=media_image, OS_PUBLIC_ORIGIN=ORIGIN,
                OS_READER_MODE="public")
-    if os.environ.get("OS_BASE_IMAGE"):
-        env["OS_BASE_IMAGE"] = os.environ["OS_BASE_IMAGE"]
+    for base in ("OS_BASE_IMAGE", "OS_MEDIA_BASE_IMAGE"):
+        if os.environ.get(base):
+            env[base] = os.environ[base]
     compose = ["compose", "--env-file", "/dev/null", "-p", project, "-f", "compose.yaml"]
 
     def docker(*args, capture=False, timeout=180, stdin=None):
@@ -135,6 +136,8 @@ def check(folder, run):
         for service in ("media", "wiki"):
             stack("exec", "-T", service, "python3", "-IB", "-c",
                   "import os, shutil; assert os.geteuid() != 0 and not shutil.which('bwrap')")
+        stack("exec", "-T", "wiki", "python3", "-IB", "-c",
+              "import shutil; assert not any(map(shutil.which, ['ffmpeg', 'ffprobe', 'pdfinfo', 'pdftoppm']))")
         stack("exec", "-T", "media", "python3", "-IB", "-c",
               "import socket, os; assert {name for _, name in socket.if_nameindex()} <= {'lo'}; "
               "assert not any(map(os.path.exists, ['/srv/data', '/var/run/docker.sock', '/srv/omniscenda']))")
@@ -144,10 +147,11 @@ def check(folder, run):
         failures = []
         try:
             stack("exec", "-T", "-w", "/srv/omniscenda/app/tests", "wiki", "python3", "-IB",
-                  "-", "--work-dir", "/tmp", "CustodyTests.test_region_pixel_selection",
+                  "-", "-v", "--work-dir", "/tmp", "CustodyTests.test_region_pixel_selection",
                   "CustodyTests.test_time_fragment_contains_only_selected_wav_samples",
                   "CustodyTests.test_pdf_page_and_passive_whole",
                   "CustodyTests.test_no_fallback_when_tool_missing",
+                  "CustodyTests.test_pdf_refusal_when_poppler_is_missing",
                   stdin=(folder / "app/tests/v1-assets.py").read_text())
         except sp.CalledProcessError:
             failures.append("media conversions")

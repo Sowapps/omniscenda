@@ -8,7 +8,7 @@ The hosting team builds the site from an approved Git tag and operates the live 
 | --- | --- |
 | Source and document root | Repository at the release tag. Only `app/web/` is served, including its tracked `.htaccess`. |
 | Build | PHP 8.5 variant. The locked Composer install and platform check below run in `app/`. The repository root has no Composer manifest. Keep the local package and the tracked catalogue in the source. |
-| System packages | Python 3.12+ with SQLite, `python3-yaml` (PyYAML ≥ 6.0), `python3-pil` (Pillow ≥ 10.2), `util-linux`, `ffmpeg` and `poppler-utils` for the separate decoder. See [Python dependencies](requirements.txt) and the [PHP manifest](composer.json). |
+| System packages | Python 3.12+ with SQLite and `python3-pil` (Pillow ≥ 10.2) on both sides. Web and worker environment also needs `python3-yaml` (PyYAML ≥ 6.0). Only the decoder needs `util-linux`, `ffmpeg` and `poppler-utils`. See [Python dependencies](requirements.txt) and the [PHP manifest](composer.json). |
 | Persistent parent | A dedicated local directory outside `app/`, such as `/srv/data`. Retain the entire parent between replacements. Set `OS_PRIVATE_HOME=/srv/data/instance` or the matching canonical child path. Prepare before routing traffic as described below. |
 | Gateway and health | Apache on the site's internal listener, normally port 80. GET `/readyz` with the canonical Host, kept internal. See [runtime](#runtime) for TLS, headers and request limits. |
 | Environment | `OS_PUBLIC_ORIGIN`, `OS_READER_MODE` and `OS_PRIVATE_HOME` as below. Keep `OS_PAGE_MODE` unset or set to `pages`. |
@@ -26,7 +26,7 @@ The development gateway must protect every path before traffic reaches the appli
 
 The web and decoder processes require separate containers. The web service connects to `/run/omniscenda-media/decoder.sock` on a dedicated read-only volume. Mount only that IPC volume writable at `/run/decoder` in the decoder. Initialize the directory as the service UID, mode 0700. Use the same UID on each side. The [worker](bin/media_service.py) runs as `python3 -IB bin/media_service.py` from the application directory, with its source modules, a root-owned regular file at `/etc/omniscenda-decoder` and the media dependencies. Check service health with the same command plus `--check`. The marker identifies the image role. The runtime must enforce the isolation.
 
-Use a read-only root filesystem, a bounded private temporary directory, no capabilities, no new privileges, no network and no instance, login files or host control socket for the decoder. Limit the decoder to two CPUs, 1 GiB and 200 processes. Its private IPC volume is replaceable. The hosted profile requires no Bubblewrap or additional system call permissions. Keep the release pending until the platform supports this topology and real media conversion passes.
+Use a read-only root filesystem, a bounded private temporary directory, no capabilities, no new privileges, no network and no instance, login files or host control socket for the decoder. Limit the decoder to two CPUs, 1 GiB and 200 processes. Its private IPC volume is replaceable. The hosted profile requires no Bubblewrap or additional system call permissions. Use a decoder package set without a transitive Bubblewrap dependency. The reference build uses Ubuntu 24.04 for the decoder because the Ubuntu 26.04 FFmpeg dependency tree includes `glycin-loaders` and Bubblewrap. Keep FFmpeg out of the web image. Keep the release pending until the platform supports this topology and real media conversion passes.
 
 ## Runtime
 

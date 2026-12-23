@@ -21,6 +21,8 @@ services:
     build:
       <<: *source
       target: media
+      args:
+        - OS_MEDIA_BASE_IMAGE
     network_mode: none
     volumes:
       - ipc:/run/decoder

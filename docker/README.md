@@ -12,7 +12,7 @@ The IPC volume is disposable and must be private to the Compose project. Keep th
 
 ## Container build
 
-Use BuildKit with symbolic `COPY --chmod` support and a clean export of the reviewed revision. Export only the tracked application and this directory. The Dockerfile-specific ignore list further limits build inputs. The default build uses Ubuntu 26.04 packages for Apache, PHP 8.5, Python and the media utilities. Composer is installed only in the build stage. Pin the Ubuntu base by digest with `OS_BASE_IMAGE` for a release build. Record its digest and the resulting image ID. Never build from a live instance or pass secrets as build arguments.
+Use BuildKit with symbolic `COPY --chmod` support and a clean export of the reviewed revision. Export only the tracked application and this directory. The Dockerfile-specific ignore list further limits build inputs. The web build uses Ubuntu 26.04 packages for Apache, PHP 8.5 and Python. Composer is installed only in the build stage. The decoder uses Ubuntu 24.04 for a media package set without a transitive Bubblewrap dependency. Pin both bases by digest with `OS_BASE_IMAGE` and `OS_MEDIA_BASE_IMAGE` for a release build. Record both digests and resulting image IDs. Never build from a live instance or pass secrets as build arguments.
 
 Example for an isolated rehearsal, from the reviewed checkout in a fresh shell. The commands export only committed files and run Compose from that export. The Compose project, origin and image name below are examples. Use a unique project and volume for each instance.
 
