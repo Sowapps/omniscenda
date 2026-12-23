@@ -1,5 +1,16 @@
 # Acquisition policy and scale
 
+## Relevant coverage and enrichment
+
+Assess the important questions raised by a subject against the evidence available for that subject. A concise answer can be complete. Counts of words, sources, links or headings cannot certify this. Distinguish an essential omission, an optional extension, an explicit uncertainty and a justified exclusion. Require support for substantive explanations, context, meaningful comparisons and connections. Flag an unexplained measurement when it matters. Preserve the difference between a verified fact and a suggested research question.
+
+1. Reuse an explicit coverage record for significant aspects and the evidence or reason for each finding. Keep the revision and the subject identifiable. Surface unresolved work without duplicating requests.
+2. Require separate assessment of coverage and evidence during scheduled authorship, review and validation. Hold an essential gap or disagreement and retain optional work without silently treating it as resolved. Preserve current decisions. Test a short adequate article and an incomplete article padded with supported facts.
+3. Allow an authorized programme to enrich an existing identity from a pinned revision through normal decisions. Protect intervening edits, human decisions, withdrawals, history and unchanged content. Check replay, interruption, delivery and rollback. Never infer correction authority from a title match.
+4. Give authorized operators a clear view of unresolved aspects, reasons and progress. Respect scope, language and access. Keep the review independent of the public catalogue and separate qualitative findings from counts.
+
+Use the [decision register](../../decisions/README.md) and the existing [discovery direction](#discovering-related-knowledge). Qualify on disposable instances. Live provider commissioning and editorial changes to existing releases are separate.
+
 ## Production operation
 
 See [F40 in the founding requirements](../../project/requirements.md) for the active scheduling reference. The archived path below belongs to the original source.
