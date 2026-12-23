@@ -167,7 +167,12 @@ def simulate(ctx, plan):
     if plan.get("schedule") is None:
         return dict(view, state="unscheduled")
 
-    schedule = parsed_schedule(plan, plan["schedule"])
+    try:
+        schedule = parsed_schedule(plan, plan["schedule"])
+    except Problem as error:
+        if error.status != 400:
+            raise
+        return dict(view, state="blocked", reason="Stored schedule needs revision.")
     index = schedule.latest(ctx.now)
     next_window = schedule.next_window(index + 1)
     view.update(priority=schedule.priority, nextWindow=next_window)

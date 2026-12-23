@@ -183,11 +183,14 @@ def claim(ctx, data):
     lease = worker_access(ctx, job, ctx.actor, host)
     from v1_roles import claim_role_run, check_retirement
     run = job.get("roleRun")
+    evaluators = getattr(ctx, "campaign_evaluators", {})
+    if programmes.campaign_plan(ctx.get("plan", job["planId"])):
+        require(run and set(evaluators) == {"reviewer", "validator"}
+                and "G04" in ctx.actor.get("actions", ()), "Commissioned assessment team required.", 403)
     if run:
         for role, settings in run["roles"].items():
             check_retirement(ctx, role, settings)
         if ctx.admin or "G04" in ctx.actor.get("actions", ()):
-            evaluators = getattr(ctx, "campaign_evaluators", {})
             run = claim_role_run(ctx, job, attempt["id"], {"author": ctx.actor, **evaluators})
     from v1_allocation import claim_for_job
     allocation = claim_for_job(ctx, job, reservation_for(ctx, job, attempt))

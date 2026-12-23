@@ -260,6 +260,11 @@ class Runner:
             monitor.join()
         require(not failed.is_set(), "Provider heartbeat was not confirmed.", 409)
 
+    def authorized_until(self, result):
+        # A later claim can carry a later lease than its preview. Retain the
+        # shorter window and never borrow time from the later authorization.
+        return min(self.expires, integer(result, "validUntil"))
+
     def sources_for_use(self):
         projected = []
         uses = ["retrieve", "cite"] + (["model"] if self.mode == "codex" else [])
@@ -269,7 +274,7 @@ class Runner:
             require(result.get("authorized") is True and result.get("uses") == uses
                     and all(result.get(key) == value for key, value in self.binding().items())
                     and source_ref(result["source"]) == ref
-                    and self.now() < integer(result, "validUntil") <= self.expires,
+                    and self.now() < self.authorized_until(result),
                     "Restricted source authorization is unavailable.", 403)
             passage = field(result["source"], "text", MAX_SOURCE_BYTES)
             require(len(passage.encode("utf-8")) <= MAX_SOURCE_BYTES, "Source projection exceeds the limit.")
@@ -281,9 +286,9 @@ class Runner:
         require(result.get("authorized") is True and result.get("phase") == phase
                 and result.get("sources") == references
                 and all(result.get(key) == value for key, value in self.binding().items())
-                and self.now() < integer(result, "validUntil") <= self.expires,
+                and self.now() < self.authorized_until(result),
                 "Current attempt or use is unavailable.", 403)
-        return result["validUntil"]
+        return self.authorized_until(result)
 
     def answer(self, fixture, projected, valid_until, binding):
         if self.mode == "synthetic":

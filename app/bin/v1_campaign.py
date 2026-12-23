@@ -12,6 +12,7 @@ from uuid import uuid4
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from v1_occurrences import MAX_PLANS
+from v1_programmes import CAMPAIGN_ROLES, campaign_plan, minimum_amount
 from v1_core import Problem, canonical, digest, identifier, require
 from v1_runner import LocalAPI, Runner, SHUTDOWN_SECONDS, result_fields
 
@@ -98,9 +99,9 @@ class EditorialRun(Runner):
         grant = self.call("W06", {"id": self.job_id})
         job = grant["job"]
         require(job["planId"] == self.plan["id"] and job["planRevision"] == self.plan["revision"]
-                and grant["reservation"]["amount"] >= 3, "Reserve all three turns.", 409)
+                and grant["reservation"]["amount"] >= minimum_amount(self.plan), "Reserve all three turns.", 409)
         self.roles = job["roleRun"]["roles"]
-        for role in ("author", "reviewer", "validator"):
+        for role in CAMPAIGN_ROLES:
             frozen = self.roles[role]
             require(frozen["revision"] > 0 and frozen["revision"] == job["roleRevisions"].get(role)
                     and frozen["settings"]["provider"] == "codex"
@@ -115,7 +116,7 @@ class EditorialRun(Runner):
                          "review-" + uuid4().hex)
         require(check["authorized"] and check["sources"] == refs
                 and all(check[k] == v for k, v in self.binding().items()), "Source check failed.", 403)
-        seconds = min(120, settings["dispatch_seconds"], int(min(self.expires, check["validUntil"]) - self.now())
+        seconds = min(120, settings["dispatch_seconds"], int(self.authorized_until(check) - self.now())
                       - SHUTDOWN_SECONDS)
         require(seconds > 0, "Review window closed.", 409)
         payload = dict(role=role, instructions=frozen["guide"]["instructions"], title=self.topic,
@@ -280,7 +281,7 @@ def identities(team, domain):
 
 
 def check_actors(actors):
-    for role in ("author", "reviewer", "validator"):
+    for role in CAMPAIGN_ROLES:
         actor = actors[role]
         require(actor["kind"] == "agent" and actor.get("editorialRole") == role,
                 "A named editorial role is required.", 403)
@@ -288,6 +289,9 @@ def check_actors(actors):
             and actors["worker"]["controller"] == actors["author"]["id"]
             and len({actor["controller"] for actor in actors.values()}) == 3,
             "Independent controllers are required.", 403)
+    if os.getenv("OS_READER_MODE", "public") != "public":
+        require(all("R02" in actors[role]["actions"] for role in ("author", "validator")),
+                "Reader access is required for title and publication checks.", 403)
     for role, grants in REQUIRED.items():
         require(grants <= set(actors[role]["actions"]), "Missing campaign actions.", 403)
     return actors
@@ -298,9 +302,8 @@ def inspect_plan(team, domain, key, revision, actors=None):
     info = call(team["author"], domain, "A03", id=key)
     plan = info["plan"]
     require(plan["revision"] == revision and plan["status"] == "approved"
-            and plan["authorController"] == actors["author"]["id"] and plan["execution"] == "codex"
-            and plan["limits"]["perRun"] >= 3
-            and all(plan["roleRevisions"].get(role) for role in ("author", "reviewer", "validator")),
+            and plan["authorController"] == actors["author"]["id"] and campaign_plan(plan)
+            and plan["limits"]["perRun"] >= minimum_amount(plan),
             "An approved, commissioned programme revision is required.", 409)
     require((info.get("pause") or {}).get("status") != "paused", "Programme paused.", 409)
     return plan
@@ -401,7 +404,7 @@ def run_next(team, domain, selected, *, invoke=None, handoff=None):
                 waiting.append(dict(planId=key, state=row["state"], reason=row.get("reason")))
                 continue
             try:
-                require(row.get("canSubmit") and row["amount"] >= 3 and row["planRevision"] == selected[key],
+                require(row.get("canSubmit") and row["amount"] >= minimum_amount(plans[key]) and row["planRevision"] == selected[key],
                         "Uncommissioned window.", 409)
                 ready(plans[key])
                 job = call(author, domain, "W12", planId=key, revision=selected[key],

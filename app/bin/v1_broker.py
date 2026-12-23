@@ -10,6 +10,7 @@ from v1_core import digest, identifier, require
 from v1_drafts import evidence_right
 from v1_lineage import current_profile, now_utc, requests_evidence
 from v1_roles import check_retirement
+from v1_programmes import CAMPAIGN_ROLES, campaign_plan
 import v1_workers as workers
 
 
@@ -41,6 +42,9 @@ def commissioning(ctx, job):
     mode = plan.get("execution")
     require(mode in ("synthetic","fixture","codex"), "No runner commissioned.", 409)
     attempt = job["attempts"][-1]
+    if campaign_plan(plan) and job["status"] == "running":
+        assigned = job["roleRun"]["attempts"].get(attempt["id"], {}).get("actors", {})
+        require(all(role in assigned for role in CAMPAIGN_ROLES), "Incomplete role assignment.", 403)
     lease = workers.worker_access(ctx, job, ctx.actor, attempt.get("hostId", "local"))
     expiry = lease["leaseExpiresAt"]
     hold = workers.reservation_for(ctx, job, attempt)

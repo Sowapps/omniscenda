@@ -100,10 +100,17 @@ def reviewed(ctx, kind, key, payload, *, author_controller=None):
     return {kind: row, "review": open_review(ctx, kind, row)}
 
 
+CAMPAIGN_ROLES = ("author", "reviewer", "validator")
+
+
+def campaign_plan(plan):
+    return plan.get("execution") == "codex" and all(
+        plan.get("roleRevisions", {}).get(role) for role in CAMPAIGN_ROLES)
+
+
 def minimum_amount(plan):
     """Three commissioned roles share the reservation. Single-turn runners stay valid."""
-    return 3 if plan.get("execution") == "codex" and all(
-        plan.get("roleRevisions", {}).get(role) for role in ("author", "reviewer", "validator")) else 1
+    return len(CAMPAIGN_ROLES) if campaign_plan(plan) else 1
 
 
 def plan_fields(ctx, data, *, frozen_roles=None):
@@ -179,10 +186,10 @@ def revise_plan(ctx, data):
     shared = supervision.permits(ctx, {"A04"})
     creator = row.get("programmeCreator")
     operational = (shared or ((ctx.admin or ctx.actor.get("kind") == "human")
-                   and row["status"] == "approved" and changes.keys() <= supervision.PLAN_CHANGES))
+                   and row["status"] in ("pending", "approved") and changes.keys() <= supervision.PLAN_CHANGES))
     if operational:
-        original = current_approval(ctx, row)
-        creator = original["owner"]
+        original = current_approval(ctx, row) if shared or row["status"] == "approved" else row
+        creator = original.get("programmeCreator", original["owner"])
         require(changes.keys() <= supervision.PLAN_CHANGES,
                 "Supervisors may revise scheduling and budget fields.", 403)
     payload = plan_fields(ctx, dict(row, **changes), frozen_roles=row.get("roleRun") if operational else None)
@@ -552,6 +559,7 @@ def run_plan(ctx, data):
     existing = ctx.get("job", job_id, optional=True)
     if existing:
         return {"job": existing, "reservation": reservation}
+    require(reservation["amount"] >= minimum_amount(plan), "Reservation below the commissioned minimum.", 409)
     approved(ctx, plan, at=ctx.now)
     check_creating_author(ctx, plan)
     require(reservation["status"] == "reserved" and reservation["expiresAt"] > ctx.now

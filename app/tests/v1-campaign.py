@@ -310,6 +310,73 @@ runpy.run_path(sys.argv[0], run_name="__main__")
         self.assertEqual(self.tick()["status"], "reconcile")
         self.assertFalse(self.turns)
 
+    def test_campaign_claim_cannot_be_consumed_by_single_role_runner(self):
+        from v1_runner import Runner
+        key = next(iter(self.selected))
+        due = self.app.call(self.author, "W11", planIds=key)["items"][0]
+        job = self.app.call(self.author, "W12", planId=key, revision=self.selected[key],
+                            windowStart=due["windowStart"])["job"]
+        runner = Runner(self.team["worker"], job["id"], "general", invoke=self.provider)
+        runner.mandate()
+        with self.assertRaises(Problem):
+            runner.claim()
+        self.assertFalse(self.turns)
+        self.assertEqual(self.tick()["status"], "published")
+
+    def test_restricted_reader_early_grant_check(self):
+        from v1_accounts import _actor_operations
+        _actor_operations.cache_clear()
+        self.addCleanup(_actor_operations.cache_clear)
+        with patch.dict(os.environ, OS_READER_MODE="restricted"):
+            for role in ("author", "validator"):
+                if role == "validator":
+                    with self.assertRaises(Problem):
+                        self.tick()
+                    self.assertFalse(self.turns)
+                actor = self.team[role]("O01", {})
+                self.app.call(self.app.root, "O07", principal=actor["id"], actions=["R02"],
+                              ceiling=25, expires=int(time.time())+600)
+            self.assertEqual(self.tick()["status"], "published")
+
+    def test_pending_calendar_change_keeps_creator(self):
+        source = self.app.call(self.author, "A03", id=next(iter(self.selected)))["plan"]
+        fields = ("scope", "sources", "claims", "provider", "sourcePolicy", "roleRevisions",
+                  "execution", "recurrence", "timeZone", "deadline", "limits", "schedule")
+        pending = self.app.call(self.author, "A01", topic="Second test",
+                                **{k: source[k] for k in fields})["plan"]
+        successor = self.app.call(self.app.root, "A04", id=pending["id"], revision=pending["revision"],
+                                  reason="Extend", changes={"deadline": pending["deadline"]+120})["plan"]
+        self.assertEqual(successor["programmeCreator"], pending["owner"])
+        self.assertEqual(successor["authorController"], pending["authorController"])
+
+    def test_stored_small_reservation_before_minimum(self):
+        key = next(iter(self.selected))
+        now = int(time.time())
+        fields = dict(planId=key, revision=self.selected[key], windowStart=now,
+                      windowEnd=now+300, amount=2, expiresAt=now+280)
+        with patch("v1_programmes.minimum_amount", return_value=1):
+            self.app.call(self.app.root, "A17", **fields)
+        with self.assertRaises(Problem):
+            self.app.call(self.app.root, "A08", **fields)
+        self.assertFalse(self.app.call(self.author, "A09", status="queued")["items"])
+
+    def test_preflight_and_claim_on_different_seconds(self):
+        # The real claim may start later than the lease preview. Never extend the preview.
+        from v1_campaign import EditorialRun
+        original = EditorialRun.claim
+        offset = 0
+        wall = time.time
+        def later(run):
+            nonlocal offset
+            before = run.expires
+            offset = 2
+            original(run)
+            self.assertEqual(run.expires, before)
+        with patch("v1_api.time.time", side_effect=lambda: wall() + offset), \
+                patch.object(EditorialRun, "claim", later):
+            result = self.tick()
+        self.assertEqual(result["status"], "published", result)
+
     def test_schedule(self):
         outcome = self.tick()
         self.assertEqual(outcome["status"], "published", outcome)
