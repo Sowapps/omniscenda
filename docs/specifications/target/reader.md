@@ -4,7 +4,7 @@
 
 Give every rendered view a reproducible example using the actual rendering path and authorized real or synthetic inputs. Include protected screens, alternate states, menus, errors and recovery. Detect missing examples and capture interactive states for review in both languages and themes on narrow and wide screens. Identify unreviewed examples independently of automatic layout checks.
 
-Refine the member menu with clear hierarchy, quiet separators, distinct action, hover and keyboard states and comfortable targets. Preserve the single account icon, keyboard behavior, permissions and privacy. Exercise language and theme controls alongside the menu. Check the [decision register](../../decisions/README.md).
+Include the [member menu](../current/wiki.md#navigation) in every future heading and navigation regression review, alongside language and theme controls.
 
 ## Wiki Markdown views
 

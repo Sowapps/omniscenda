@@ -310,19 +310,27 @@ final class WikiHtml
     private static function memberMenu(string $lang, array $t): string
     {
         $suffix = '/?lang=' . $lang;
-        return '<details class="member" name="wiki-menu"><summary title="' . $t['member']
+        $html = '<details class="member" name="wiki-menu"><summary title="' . $t['member']
             . '" aria-label="' . $t['member'] . '">' . self::icon('person') . '</summary>'
-            . '<div class="preferences-panel"><strong>' . $t['member'] . '</strong>'
-            . self::link($t['requests'], '/requests' . $suffix)
-            . self::link($t['contributions'], '/contribute' . $suffix)
-            . self::link($t['notifications'], '/inbox' . $suffix)
-            . '</div></details>';
+            . '<div class="preferences-panel"><strong>' . $t['member'] . '</strong>';
+        foreach ([
+            ['/requests', 'requests', 'clipboard'],
+            ['/contribute', 'contributions', 'pencil'],
+            ['/inbox', 'notifications', 'bell'],
+        ] as [$path, $label, $icon]) {
+            $html .= '<a href="' . self::escape($path . $suffix) . '">' . self::icon($icon)
+                . '<span>' . self::escape($t[$label]) . '</span></a>';
+        }
+        return $html . '</div></details>';
     }
 
     private static function icon(string $name): string
     {
         $path = match ($name) {
             'person' => 'M16 8a4 4 0 1 1-8 0 4 4 0 1 1 8 0M4 21a8 7 0 0 1 16 0',
+            'clipboard' => 'M9 4H5v18h14V4h-4M9 2h6v4H9zM8 11h8m-8 5h8',
+            'pencil' => 'm14 5 5 5M3 21l5-1 13-13a2 2 0 0 0 0-3l-1-1a2 2 0 0 0-3 0L4 16z',
+            'bell' => 'M18 8a6 6 0 0 0-12 0c0 6-3 7-3 9h18c0-2-3-3-3-9m-8 12a2 2 0 0 0 4 0',
             'globe' => 'M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0M2 12h20M12 2C6 7 6 17 12 22C18 17 18 7 12 2',
             'down' => 'M6 9l6 6 6-6',
             'sun' => 'M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0M12 1v2m0 18v2M1 12h2m18 0h2M4 4l1.5 1.5m13 13L20 20M4 20l1.5-1.5m13-13L20 4',
