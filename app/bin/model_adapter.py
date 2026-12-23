@@ -459,7 +459,9 @@ def check() -> dict:
 
 
 def _capacity(server, *, observation=False):
-    limits = server.request("account/rateLimits/read", {})["rateLimits"]
+    limits = server.request("account/rateLimits/read", {}).get("rateLimits")
+    if type(limits) is not dict:
+        raise _Unavailable("invalid_quota_measurement")
     windows = {}
     try:
         ceiling = int(os.environ.get("OS_MODEL_STOP_PERCENT", "100"))
@@ -469,8 +471,10 @@ def _capacity(server, *, observation=False):
         raise _Unavailable("invalid_quota_reserve")
     for label in ("primary", "secondary"):
         window = limits.get(label)
-        if not window:
+        if window is None:
             continue
+        if type(window) is not dict:
+            raise _Unavailable("invalid_quota_measurement")
         minutes = window.get("windowDurationMins")
         used = window.get("usedPercent")
         reset = window.get("resetsAt")
@@ -481,6 +485,8 @@ def _capacity(server, *, observation=False):
             raise _Unavailable("quota_exhausted")
         if not observation and used >= ceiling:
             raise _Unavailable("quota_reserve")
+        if str(minutes) in windows:
+            raise _Unavailable("invalid_quota_measurement")
         windows[str(minutes)] = {"used":used, "renews":reset}
     if not windows:
         raise _Unavailable("quota_unknown")

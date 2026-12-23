@@ -181,6 +181,15 @@ class Integration(unittest.TestCase):
                 provider.capacity()
             server.assert_not_called()
 
+    def test_malformed_quota_fails_closed_with_fixed_reason(self):
+        window = dict(windowDurationMins=5, usedPercent=12, resetsAt=int(time.time()) + 600)
+        for limits in (None, [], "bad", {"primary": 1}, {"secondary": []},
+                       {"primary": window, "secondary": window}):
+            service = Mock()
+            service.request.return_value = {"rateLimits": limits}
+            with self.assertRaisesRegex(RuntimeError, "^invalid_quota_measurement$"):
+                provider._capacity(service)
+
     def test_native_thread_rejects_weakened_controls(self):
         service = Service()
         request = service.request
