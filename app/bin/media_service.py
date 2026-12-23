@@ -1,4 +1,5 @@
 """Serial media transformations inside the networkless, disposable media service."""
+import math
 import os
 from pathlib import Path
 import socket
@@ -43,7 +44,13 @@ def process(fields, data, deadline):
 def handle(stream):
     try:
         fields, data = wire.receive(stream, time.monotonic() + 5)
-        result, output = process(fields, data, time.monotonic() + 30)
+        # Both endpoints share the host monotonic clock. Queue time counts.
+        deadline = fields.pop("deadline", None)
+        require(type(deadline) in (int, float) and math.isfinite(deadline)
+                and deadline > time.monotonic(), "Invalid media deadline.", 409)
+        deadline = min(deadline, time.monotonic() + 30)
+        result, output = process(fields, data, deadline)
+        wire.remaining(deadline)
     except Problem as error:
         result, output = {"status": 503 if error.status == 503 else 409}, b""
     except (ArithmeticError, KeyError, TypeError, ValueError, OSError, RecursionError):

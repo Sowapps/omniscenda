@@ -42,6 +42,13 @@ def send(stream, fields, data, deadline):
     stream.sendall(data)
 
 
+def _unique(items):
+    result = dict(items)
+    if len(result) != len(items):
+        raise ValueError("Duplicate media field")
+    return result
+
+
 def receive(stream, deadline):
     def read(size):
         buf = bytearray(size)
@@ -57,10 +64,20 @@ def receive(stream, deadline):
     length, size = HEADER.unpack(read(HEADER.size))
     if not 0 < length <= MAX_HEADER or size > MAX_BYTES:
         raise ValueError("Invalid media frame bounds")
-    fields = json.loads(read(length))
+    fields = json.loads(read(length), object_pairs_hook=_unique)
     if type(fields) is not dict:
         raise ValueError("Invalid message")
     return fields, read(size)
+
+
+def validate_reply(operation, result, output):
+    status = result.get("status")
+    require(type(status) is int, "Invalid media status.", 503)
+    if status == 409 and set(result) == {"status"} and not output:
+        raise Problem(409, "Media processing refused.")
+    shapes = {"probe": {"status", "dimensions"}, "convert": {"status", "mime"}, "health": {"status"}}
+    require(status == 200 and shapes.get(operation) == set(result)
+            and bool(output) == (operation == "convert"), "Invalid media response.", 503)
 
 
 def request(path, operation, mime, data, deadline, fragment=None):
@@ -70,11 +87,9 @@ def request(path, operation, mime, data, deadline, fragment=None):
         with socket.socket(socket.AF_UNIX, socket.SOCK_STREAM) as stream:
             stream.settimeout(remaining(deadline))
             stream.connect(str(path))
-            send(stream, dict(operation=operation, mime=mime, fragment=fragment), data, deadline)
+            send(stream, dict(operation=operation, mime=mime, fragment=fragment, deadline=deadline), data, deadline)
             result, output = receive(stream, deadline)
-        if result.get("status") == 409:
-            raise Problem(409, "Media processing refused.")
-        require(result.get("status") == 200, "Media service unavailable.", 503)
+        validate_reply(operation, result, output)
         return result, output
     except (OSError, ValueError, RecursionError):
         raise Problem(503, "Media service unavailable.") from None

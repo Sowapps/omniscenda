@@ -64,6 +64,46 @@ class Protocol(unittest.TestCase):
             self.assertEqual(failure.exception.status, 503)
             launch.assert_not_called()
 
+    def test_only_exact_health_response_accepted(self):
+        wire.validate_reply("health", {"status": 200}, b"")
+        for fields, body in (({"status": 200.0}, b""), ({"status": 200, "extra": 0}, b""),
+                             ({"status": 200}, b"unexpected"), ({"status": True}, b"")):
+            with self.assertRaises(Problem):
+                wire.validate_reply("health", fields, body)
+        data = b'{"status":409,"status":200}'
+        self.client.sendall(wire.HEADER.pack(len(data), 0) + data)
+        with self.assertRaises(ValueError):
+            wire.receive(self.server, self.deadline)
+
+    def test_deadline_includes_queue_time(self):
+        for deadline in (0, True, "unknown"):
+            wire.send(self.client, {"deadline": deadline}, b"", self.deadline)
+            with patch.object(worker, "process") as process:
+                worker.handle(self.server)
+                process.assert_not_called()
+            self.assertEqual(wire.receive(self.client, self.deadline), ({"status": 409}, b""))
+        wire.send(self.client, {"deadline": self.deadline}, b"", self.deadline)
+        with patch.object(worker, "process", return_value=({"status": 200}, b"")) as process:
+            worker.handle(self.server)
+            process.assert_called_once_with({}, b"", self.deadline)
+        self.assertEqual(wire.receive(self.client, self.deadline), ({"status": 200}, b""))
+
+    def test_larger_or_smaller_region_never_served(self):
+        from unittest.mock import Mock
+        fragment = dict(kind="region", width=1, height=2, x=0, y=0, revision=1)
+        pin = dict(assetId="sample", revision=1, rendition="a", fragment=fragment, size=1,
+                   mime="image/png", sha256="test", dimensions={"width": 4, "height": 4},
+                   evidence=[], source="public", license="test")
+        for width in (2, 0):
+            with patch.object(assets, "check_rendition", return_value=pin), \
+                    patch.object(assets, "read_blob", return_value=b"x"), \
+                    patch.object(assets, "isolate", return_value=("image/png", b"y")), \
+                    patch.object(assets, "probe", return_value={"width": width, "height": 2}):
+                reviewed = {"media": {"figure": pin}}
+                with self.assertRaisesRegex(Problem, "region differs"):
+                    assets.projected_assets(Mock(), reviewed)
+                self.assertEqual(assets.projected_assets(Mock(), reviewed, optional_keys={"figure"}), {})
+
     def test_bad_reply_refused(self):
         with patch.object(wire, "endpoint", return_value=Path("/fixture")), \
                 patch.object(wire, "request") as ask:

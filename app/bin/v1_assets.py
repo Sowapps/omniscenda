@@ -537,14 +537,17 @@ def projected_assets(ctx, reviewed, *, for_export=False, optional_keys=()):
             try:
                 mime, data = isolate(raw, entry, pin["fragment"], deadline)
                 dimensions = entry["dimensions"] if data is raw else probe(mime, data, deadline)
+                fragment = pin["fragment"]
+                if fragment and fragment["kind"] == "region":
+                    require(all(dimensions.get(axis) == fragment[axis] for axis in ("width", "height")),
+                            "The encoded region differs from its selection.", 409)
+                if fragment and fragment["kind"] == "time":
+                    require(0 < dimensions.get("duration_ms", 0) <= fragment["end_ms"] - fragment["start_ms"],
+                            "The encoded time fragment exceeds its selection.", 409)
             except Problem:
                 if key not in optional_keys:
                     raise
                 continue
-            fragment = pin["fragment"]
-            if fragment and fragment["kind"] == "time":
-                require(dimensions["duration_ms"] <= fragment["end_ms"] - fragment["start_ms"],
-                        "The encoded time fragment exceeds its selection.", 409)
             outputs[request] = {
                 "mime": mime, "sha256": hashlib.sha256(data).hexdigest(),
                 "size": len(data), "dimensions": dimensions, "bytes": base64.b64encode(data).decode("ascii"),
