@@ -1,5 +1,13 @@
 # Acquisition and decisions
 
+## Coverage and targeted additions
+
+[Scheduled campaigns](../../../app/manual/campaign.md#coverage-and-additions) collect independent coverage findings from the author, reviewer and validator. Required questions need supported claim references from all three. A material omission from any role holds the result, even if both assessors vote to approve. The server groups equivalent whitespace and case, keeps individual assessments and distinguishes uncertainty, optional extensions and justified exclusions. A missing assessment is invalid for a new campaign approval. Manual programmes retain their existing contract. No automatic reclassification of previous decisions or automatic commissioning of suggested questions.
+
+A one-off programme can name an existing French article and its exact revision. Approval applies only to the scoped addition. Recheck title, incumbent, access and source eligibility before model work and before applying an editorial decision. A human protection or stale target stops the operation. Only additional cited prose is supported. Preserve the lead, existing sections, structured facts, relations, versions and existing media. Custom compositions and stacking an addition on an existing legacy overlay require reconciliation. A title alone never turns a creation into a correction.
+
+A03 gives the latest result's counts for the selected plan. Access to A11 permits inspection of reasons and per-role findings, including the individual result history. Shared inspection shows counts only. Unavailable evidence hides details. Coverage is a review of the commissioned scope. A count does not establish accuracy, authority to publish or completion of a whole subject.
+
 ## Programme operation
 
 The [campaign worker](../../../app/manual/campaign.md) processes one due or already queued occurrence at a time for pinned plans or explicitly followed programme families. It runs under the author and service identities and two independent editorial actors. The general-domain French article path requires registered passages, accepted role revisions, a Codex request reservation covering three turns and a complete supported proposal. It uses the application decision, attribution, evidence and publication paths. A queued job alone proves no execution. A provider refusal, unavailable service, unresolved use or lack of eligibility cannot count as publication. Local publication is separate from Git confirmation.

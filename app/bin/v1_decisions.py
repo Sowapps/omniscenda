@@ -444,6 +444,14 @@ def check_protection(ctx, actor, kind, row, predecessor):
 
 
 def check_support(ctx, kind, row, assessment):
+    if kind == "result":
+        if row.get("jobId"):
+            from v1_programmes import campaign_plan
+            job = ctx.get("job", row["jobId"])
+            if campaign_plan(ctx.get("plan", job["planId"], job["planRevision"])):
+                require(row.get("coverage", {}).get("blocked") is False,
+                        "Campaign coverage required for a new approval.", 409)
+        require(not row.get("coverage", {}).get("blocked"), "Resolve essential omissions before approval.", 409)
     from v1_lineage import check
     result = check(ctx, kind, row, assessment)
     if kind == "proposal":
@@ -648,6 +656,17 @@ def produced_article(ctx, decision, article):
     return earlier is None
 
 
+def enriched_display(head):
+    """Only the live producer of an additive edition can claim it, never a reversal."""
+    display = head.get("display") if head else None
+    if (display and display.get("enrichment") is True and head["status"] == "corrected"
+            and display["decision"] == head["decision"] and display["proposal"] == head["proposal"]
+            and display["id"] == head["id"]
+            and display["revision"] == head["origin"]["revision"] + head["revision"]):
+        return display
+    return None
+
+
 def decision_show(ctx, data):
     decision = ctx.get("decision", data.get("id"))
     row = subject(ctx, decision["kind"], decision["subjectId"])
@@ -657,6 +676,9 @@ def decision_show(ctx, data):
     earlier = ctx.get("review", prior["reviewId"], prior["reviewRevision"], optional=True) if prior else None
     binding = ctx.get("articleBinding", row["id"], optional=True) if decision["kind"] == "proposal" else None
     article = ctx.get("article", binding["article"], optional=True) if binding else None
+    if binding and binding.get("legacy") and row.get("enrichment"):
+        from v1_legacy import KIND
+        article = enriched_display(ctx.get(KIND, binding["article"], optional=True))
     return {"decision": decision, "controllingDecisionId": head, "effectiveDecisionId": row.get("decisionId"),
             "currentSubjectRevision": row["revision"],
             "producedCurrentArticle": produced_article(ctx, decision, article),

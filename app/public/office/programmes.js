@@ -269,6 +269,11 @@ export async function render(ui) {
     const fields = supervisor ? operational : [
       text("topic", t("Sujet", "Topic"), base.topic), area("scope", scope, base.scope),
       lines("sources", t("Identifiants des preuves sources", "Source evidence IDs"), base.sources),
+      lines("questions", t("Questions essentielles de la campagne", "Essential campaign questions"), base.questions),
+      ...(plan ? [] : [id("articleId", t("Article à enrichir (identifiant facultatif)", "Article to enrich (optional ID)"),
+        base.enrich?.id, false),
+      number("articleRevision", t("Version de l’article à enrichir", "Article revision to enrich"),
+        1, base.enrich?.revision, false)]),
       ...operational,
       select("execution", t("Exécution", "Execution"), {manual:t("Manuelle","Manual"),
         synthetic:t("Simulation","Synthetic"),fixture:t("Jeu de test","Fixture"),codex:"Codex"}, base.execution ?? "manual"),
@@ -282,9 +287,21 @@ export async function render(ui) {
       (row = {}) => [id("role", t("Identifiant du rôle", "Role ID"), row.role), number("revision", rev, 1, row.revision)]);
     return form(fields, plan ? t("Proposer la révision", "Propose revision") : t("Soumettre le programme", "Submit plan"),
       async data => {
-        const {budget, perRun, ...other} = data;
+        const {budget, perRun, questions, articleId, articleRevision, ...other} = data;
         const payload = {...other, limits:{budget, perRun}};
         if (!supervisor) {
+          if (questions?.length) payload.questions = questions;
+          else if (base.questions) payload.questions = null;
+          if ((articleId || articleRevision || base.enrich) && !questions?.length) {
+            throw Error(t("Indiquez les questions auxquelles cet ajout doit répondre.",
+              "Specify the questions this addition should answer."));
+          }
+          if (articleId || articleRevision) {
+            if (!articleId || !articleRevision) throw Error(t("Indiquez l’article et sa version.",
+              "Provide both the article ID and its revision."));
+            payload.enrich = {id: articleId, revision: articleRevision};
+
+          }
           const roleEntries = roles.read().map(row => [row.role, row.revision]);
           if (new Set(roleEntries.map(([role]) => role)).size !== roleEntries.length) {
             throw Error(t("Chaque rôle doit être unique.", "Each role must be unique."));
@@ -347,6 +364,30 @@ export async function render(ui) {
 
   function lookup(label, display, action) {
     return form([id("id", label)], display, ({id}) => action(id));
+  }
+
+  function coverageReport(report, latest = true) {
+    const title = latest ? t("Couverture du dernier résultat", "Latest result coverage") :
+      t("Couverture du sujet", "Subject coverage");
+    if (report.available === false) return section(title, paragraph(t("Preuves indisponibles.", "Evidence unavailable.")));
+    const labels = {
+      covered: t("Traité", "Covered"), essential: t("Lacune essentielle", "Essential gap"),
+      uncertain: t("À vérifier", "Uncertain"), optional: t("À approfondir", "Further work"),
+      excluded: t("Hors périmètre", "Out of scope")
+    };
+    const roles = {author:t("Auteur", "Author"), reviewer:t("Relecture", "Reviewer"),
+      validator:t("Validation", "Validator")};
+    const counts = Object.entries(labels).filter(([key]) => report.counts[key])
+      .map(([key, label]) => [label, report.counts[key]]);
+    return section(title, paragraph(report.blocked ?
+      t("Publication suspendue pour couverture insuffisante.", "Publication held for insufficient coverage.") :
+      t("Aucune lacune bloquante signalée.", "No blocking omissions reported.")),
+      el("dl", {class:"coverage-counts"}, counts.map(([label, count]) =>
+        el("div", {}, el("dt", {}, label), el("dd", {}, String(count))))),
+      report.questions && el("div", {class:"coverage-findings"}, report.questions.map(item =>
+        el("details", {}, el("summary", {}, labels[item.status] + " · " + item.question),
+          facts(item.findings.map(row => [roles[row.role] + " · " + labels[row.status], row.reason]))))),
+      latest && report.resultId && ref(results, report.resultId, "A11", t("Voir le résultat", "View result")));
   }
 
   async function windows(plans) {
@@ -535,7 +576,7 @@ export async function render(ui) {
     let generation = 0;
     async function load(version) {
       const request = ++generation;
-      const {plan, currentRevision, pause, costCeiling, progress, nextRun, nextRunState, controlling, canRevise} =
+      const {plan, currentRevision, pause, costCeiling, progress, coverage, nextRun, nextRunState, controlling, canRevise} =
         await api("A03", {id:path.id, ...(version == null ? {} : {revision:version})});
       if (request !== generation) return;
       const current = plan.revision === currentRevision;
@@ -561,6 +602,8 @@ export async function render(ui) {
         [t("Récurrence", "Recurrence"), cadence[plan.recurrence]], [t("Fuseau de récurrence", "Recurrence time zone"), plan.timeZone],
         [t("Échéance", "Deadline"), date(plan.deadline, plan.timeZone)], [t("Budget total", "Total budget"), costCeiling],
         [t("Plafond par exécution", "Per-run limit"), plan.limits.perRun],
+        [t("Article à enrichir", "Article to enrich"), plan.enrich && plan.enrich.id + " · " + revision(plan.enrich.revision)],
+        [t("Questions essentielles", "Essential questions"), plan.questions && list(plan.questions, q => q)],
         [t("Preuves sources", "Source evidence"), plan.sources && evidenceRefs(plan.sources)],
         [t("Constats", "Findings"), plan.claims && showClaims(plan.claims)]
       ]), !supervisor && detail({execution:plan.execution ?? "manual",sourcePolicy:plan.sourcePolicy, roleRevisions:plan.roleRevisions}),
@@ -574,6 +617,7 @@ export async function render(ui) {
           ? [jobRef(nextRun.id), " · ", date(nextRun.windowStart, plan.timeZone), " → ", date(nextRun.windowEnd, plan.timeZone)]
           : t("Aucune exécution en file.", "No queued run.")]
       ])));
+      if (coverage) content.append(coverageReport(coverage));
       if (plan.window) content.append(occurrence(plan, reload));
       if (current && (can("T01") || can("T02"))) content.append(targets(plan, reload));
       const canResume = paused && (actor?.founder || (!pause.founder &&
@@ -686,6 +730,7 @@ export async function render(ui) {
         [t("Propositions liées", "Linked proposals"), list(proposalIds, proposalLink)]] : [])
     ]), !detailsAvailable && empty("Détails indisponibles. Vérifiez les droits et versions des preuves.",
       "Details unavailable. Check evidence rights and revisions.")));
+    if (detailsAvailable && result.coverage) root.append(coverageReport(result.coverage, false));
     const impact = impactLookup({id:result.id, revision:result.revision});
     if (impact) root.append(impact);
 

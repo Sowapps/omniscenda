@@ -47,10 +47,18 @@ def exercise(captures):
                            plan=next(iter(instance.selected)), captures=str(captures))
             sp.run(["node", HERE / "production-office.cjs"], cwd=APP, input=json.dumps(payload),
                    text=True, timeout=100, check=True)
-            assert instance.tick()["status"] == "published"
+            def optional(*args, **kwargs):
+                reply = instance.provider(*args, **kwargs)
+                reply["coverage"].append(dict(question="Qui entretient la coupole ?", status="optional",
+                                              reason="Contexte complémentaire.", claimIds=[]))
+                return reply
+            assert instance.tick(optional)["status"] == "published"
             assert instance.tick()["status"] == "idle"
             assert instance.turns == ["author", "reviewer", "validator"]
-            print("PASS one browser launch, campaign publication and no replay")
+            payload.update(after=True, editor=app.account("editor", ["A02", "A03", "A09", "A11", "W11"]))
+            sp.run(["node", HERE / "production-office.cjs"], cwd=APP, input=json.dumps(payload),
+                   text=True, timeout=100, check=True)
+            print("PASS one browser launch, campaign publication, scoped coverage and no replay")
         finally:
             process.terminate()
             process.wait(10)

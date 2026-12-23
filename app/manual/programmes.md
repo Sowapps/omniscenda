@@ -1,5 +1,9 @@
 # Acquisition programmes
 
+A three-role campaign accepts `questions` in A01 or A04 changes, with 1 to 12 distinct strings of up to 320 characters. A01 alone accepts an [addition](campaign.md#coverage-and-additions) through `enrich`. This requires explicit questions and a single occurrence. These fields do not extend the scheduling supervisor's authority.
+
+For these jobs A10 includes `coverage` keyed by author, reviewer and validator. An incomplete extraction with missing sections or source gaps returns only the author assessment. Each role supplies 1 to 24 findings with `question`, `status`, `reason` and `claimIds`. Reasons are limited to 500 characters. Only `covered` uses nonempty references to the submitted claims. Other states are `essential`, `optional`, `uncertain` and `excluded`. Each required question appears once per role. The server computes blocking status. A03 shows the last result for the selected plan. A11 retains the original result, grouped findings and evidence checks.
+
 The private application routes A01–A18 to `v1_programmes.handle(ctx, data)`. The
 transport authenticates the operation and domain, supplies `Context`, and commits
 or rolls back the entire call under SQLite `BEGIN IMMEDIATE`. Times are Unix

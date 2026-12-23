@@ -156,6 +156,15 @@ def plan_fields(ctx, data, *, frozen_roles=None):
             "provider": identifier(data.get("provider")), "sourcePolicy": source_policy,
             "roleRevisions": revisions, "limits": {"budget": budget, "perRun": per_run},
             "claims": claims(ctx, {"claims": data.get("claims", [])})}
+    if "enrich" in data:
+        target = data["enrich"]
+        require(campaign_plan(payload) and recurrence == "once" and data.get("questions") and isinstance(target, dict)
+                and target.keys() == {"id", "revision"}, "Enrichment requires questions and an exact one-off target.")
+        payload["enrich"] = dict(id=identifier(target["id"]), revision=number(target, "revision", minimum=1))
+    if data.get("questions") is not None:
+        from v1_coverage import questions
+        require(campaign_plan(payload), "Coverage requires a commissioned campaign.")
+        payload["questions"] = questions(data["questions"])
     require(per_run >= minimum_amount(payload), "Reserve all commissioned turns.")
     if data.get("schedule") is not None:
         from v1_occurrences import schedule_fields
@@ -180,7 +189,7 @@ def revise_plan(ctx, data):
     require(not any(plan["status"] in {"pending", "approved", *PROTECTED_STATES}
                     for plan in successors(ctx, row)), "An active successor already exists.", 409)
     changes = data.get("changes")
-    editable = {"topic", "scope", "sources", "recurrence", "timeZone", "deadline",
+    editable = {"topic", "questions", "scope", "sources", "recurrence", "timeZone", "deadline",
                 "provider", "limits", "claims", "sourcePolicy", "roleRevisions", "roleOverrides", "execution", "schedule"}
     require(isinstance(changes, dict) and changes and changes.keys() <= editable, "Invalid changes.")
     shared = supervision.permits(ctx, {"A04"})
@@ -192,6 +201,9 @@ def revise_plan(ctx, data):
         creator = original.get("programmeCreator", original["owner"])
         require(changes.keys() <= supervision.PLAN_CHANGES,
                 "Supervisors may revise scheduling and budget fields.", 403)
+    # An approved correction cannot silently turn into a creation or edit another identity.
+    if row.get("enrich"):
+        require(changes.get("topic", row["topic"]) == row["topic"], "Use a new plan for another title.")
     payload = plan_fields(ctx, dict(row, **changes), frozen_roles=row.get("roleRun") if operational else None)
     if creator:
         payload["programmeCreator"] = creator
@@ -233,7 +245,11 @@ def show_plan(ctx, data):
     jobs = programme_jobs(ctx, row["programmeId"])
     counts = {}
     pending = []
+    latest = None
     for job in jobs:
+        if (job["planId"] == row["id"] and (job.get("result") or {}).get("resultId")
+                and (latest is None or (job["updated"], job["id"]) > (latest["updated"], latest["id"]))):
+            latest = job
         counts[job["status"]] = counts.get(job["status"], 0) + 1
         if job["status"] == "queued" and job["windowEnd"] > ctx.now:
             pending.append(job)
@@ -243,6 +259,11 @@ def show_plan(ctx, data):
     result = {"plan": row, "currentRevision": head["revision"], "pause": pause,
             "costCeiling": row["limits"]["budget"], "progress": counts, "nextRun": next_run,
             "nextRunState": "queued" if next_run else "explicit-window-required"}
+    if campaign_plan(row):
+        from v1_coverage import summary
+        coverage = summary(ctx, latest)
+        if coverage is not None:
+            result["coverage"] = coverage
     if supervision.permits(ctx, {"A03"}):
         result.update(plan=supervision.plan_view(row), pause=supervision.pause_view(pause),
                       controlling=False, canRevise=False)
@@ -720,6 +741,7 @@ def report_result(ctx, data):
 
     worker = programme_worker(ctx)
     if "jobId" not in data:
+        require("coverage" not in data, "Coverage requires a campaign.")
         require(worker is None, "A programme service must report an assigned attempt.", 403)
         origin = field(data, "origin")
         key = new_id("result")
@@ -740,6 +762,11 @@ def report_result(ctx, data):
     plan = current(ctx, "plan", {"id": job["planId"], "revision": job["planRevision"]})
     approved(ctx, plan, at=ctx.now)
     payload = dict(result_payload(ctx, data), jobId=job["id"], attemptId=attempt["id"])
+    if campaign_plan(plan):
+        from v1_coverage import assessment
+        payload["coverage"] = assessment(plan, payload["claims"], payload["gaps"], data.get("coverage"))
+    else:
+        require("coverage" not in data, "Coverage requires a campaign.")
     if plan.get("execution","manual") != "manual":
         from v1_broker import verify_submission
         payload["retrieval"] = verify_submission(ctx,job,data)
@@ -979,13 +1006,13 @@ HANDLERS = {
 
 
 INPUTS = {
-    "A01": "topic scope sources recurrence timeZone deadline provider limits claims sourcePolicy roleRevisions roleOverrides execution schedule",
+    "A01": "topic questions enrich scope sources recurrence timeZone deadline provider limits claims sourcePolicy roleRevisions roleOverrides execution schedule",
     "A02": "status owner topic dueBefore limit cursor", "A03": "id revision",
     "A04": "id revision changes reason", "A05": "id revision windowStart windowEnd amount expiresAt provider pretendAt",
     "A06": "id revision reason until", "A07": "id revision pauseRevision reason",
     "A08": "planId revision windowStart windowEnd amount expiresAt provider",
     "A09": "planId status worker since before limit cursor",
-    "A10": "jobId jobRevision attemptId origin edition accessBasis claims gaps locale",
+    "A10": "jobId jobRevision attemptId origin edition accessBasis claims gaps locale coverage",
     "A11": "id", "A12": "id revision", "A13": "id revision claimIds",
     "A14": "packageId packageRevision digest mapping rights source pageSize offset",
     "A15": "id limit cursor", "A16": "provider window",

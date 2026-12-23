@@ -4,9 +4,11 @@ The [independent inbox](../../../tools/dev/README.md#receive-a-campaign-publicat
 
 ## Publication signals
 
-The private instance owner runs `python3 -IB app/bin/publication-signals.py --home ABSOLUTE_DIRECTORY`. This read-only CLI lists eligible native decisions in the common catalogue. Its JSON `items` give the D09 decision ID, article ID and revision, and a withdrawal flag. Unavailable or unsafe stores fail. There is no HTTP exposure or Git access.
+The private instance owner runs `python3 -IB app/bin/publication-signals.py --home ABSOLUTE_DIRECTORY`. This read-only CLI lists eligible native decisions and current installed additions in the common catalogue. Its JSON `items` give the D09 decision ID, article ID and revision, and a withdrawal flag. Unavailable or unsafe stores fail. There is no HTTP exposure or Git access.
 
 The shared decision and article records form a durable signal regardless of programme, import, incidental result, request, discovery or contribution provenance. Multiple origins yield one signal. Require a controlling applied approval, matching proposal, article binding and completed subject and wiki effects. D09 also excludes a revision copied from a prior producer. The signal excludes unpublished data except explicit applied withdrawals. Recheck the live decision and projection before committing.
+
+The [scoped handoff](../../../app/bin/publication-handoff.py) and the local Git writer share the installed addition projection. Require a live additive producer and current readable citations. Replay the ordinary PHP merge with the verified installation, validate the reader in both languages and retain the original repository history before resolving reader URLs. Ordinary historical overlays are excluded. When the producing instance receives its own next edition, compare the reconstructed article and event with the installed pair. Mask a mismatch instead of stacking the text or silently reverting to an older version. A successful handoff is distinct from Git confirmation.
 
 ## Targeted generation
 

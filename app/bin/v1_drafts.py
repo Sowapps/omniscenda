@@ -168,6 +168,11 @@ def create_proposal(ctx, data):
     """Create a draft for the authorized contributor, including calls from A13."""
     require(isinstance(data, dict), "Expected an object.")
     assert_scope(ctx, data)
+    target = getattr(ctx, "enrichment_target", None)
+    if target is not None:
+        require(data.get("type") == "correction" and data.get("base") == target
+                and "target" not in data, "Invalid campaign correction.", 409)
+        return save_draft(ctx, data, enrichment=True)
     return save_draft(ctx, data)
 
 
@@ -367,6 +372,7 @@ def revise(ctx, data):
     assert_scope(ctx, replacement)
     require("type" not in replacement or replacement["type"] == row["type"],
             "Use a new proposal to change its type.")
+    require(not row.get("enrichment"), "Recommission the enrichment before revising it.", 409)
     require("measurement" not in row, "Create a new measurement receipt for a replacement.", 409)
     content = edit_fields(ctx, replacement, row["type"], row["time"], row)
     content.update(reason=reason, response=field(data, "response") if "response" in data else reason,

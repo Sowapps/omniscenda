@@ -16,7 +16,7 @@ final class BundledKnowledge
     // Allow a 16 MiB reviewed rendition in base64 plus its JSON metadata.
     private const MAX_ATTACHMENT_BYTES = 23 * 1024 * 1024;
 
-    public static function read(): array
+    public static function read(?array &$originals = null): array
     {
         $paths = glob(self::ROOT . '/*.json');
         if (!$paths) {
@@ -48,6 +48,10 @@ final class BundledKnowledge
                     || ($index && $versions[$index - 1]['revision'] >= $version['revision'])) {
                     throw new RuntimeException('Inconsistent bundled history.');
                 }
+            }
+            if ($originals !== null) {
+                // Transport must retain exact earlier revisions, before resolving reader URLs.
+                $originals[$id] = $entry;
             }
             $entry['article'] = self::withUrls($row);
             $entry['versions'] = array_map(self::withUrls(...), $entry['versions']);
@@ -186,7 +190,7 @@ final class BundledKnowledge
     public static function includeIn(array $state, array $applied): array
     {
         // This projection belongs to the installed bundle, never to the private store.
-        unset($state['_bundledIllustrations']);
+        unset($state['_bundledIllustrations'], $state['_installedAdditions']);
         if (!isset($state['catalog']['omniscenda'])) {
             return $state;
         }
@@ -197,6 +201,16 @@ final class BundledKnowledge
         foreach (array_diff_key($applied['bundle'] ?? self::read(), $claimed) as $id => $entry) {
             if ($state['bundleHolds'][$id] ?? false) {
                 continue;
+            }
+            // On the producing instance, replay an installed addition once against its
+            // pinned base. ArticleOverlay checks the result against the shipped edition.
+            $overlay = $applied['legacyOverlays'][$id] ?? null;
+            if (($overlay['current']['enrichment'] ?? false) === true && $overlay['versions'] === []
+                && $entry['article']['revision'] === $overlay['origin']['revision'] + 1
+                && $overlay['current']['revision'] === $entry['article']['revision']
+                && $entry['versions'] !== [] && end($entry['versions'])['revision'] === $overlay['origin']['revision']) {
+                $state['_installedAdditions'][$id] = [$entry['article'], array_pop($entry['history'])];
+                $entry['article'] = array_pop($entry['versions']);
             }
             $state['catalog'][$id] = $entry['article'];
             $state['catalogVersions'][$id] = $entry['versions'];

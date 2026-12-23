@@ -20,7 +20,6 @@ K = C["PROJECTION"]["KNOWLEDGE"]
 require, encode, decode, sha = (D[k] for k in ("require", "encode", "decode", "sha"))
 SIGNALS = runpy.run_path(str(ROOT / "app/bin/publication-signals.py"))
 from v1_decisions import decision_show
-from v1_public import snapshot
 HANDOFF = runpy.run_path(str(ROOT / 'app/bin/publication-handoff.py'))
 
 
@@ -62,7 +61,7 @@ class Instance:
         return HANDOFF['predecessor'](self.context(), article)
 
     def projection(self):
-        return snapshot(self.home)
+        return HANDOFF["delivery_snapshot"](self.home, {e["article"]["id"] for e in self.events()})
 
 
 def git(root, *args):

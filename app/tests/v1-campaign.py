@@ -77,15 +77,148 @@ class Campaign(unittest.TestCase):
         data = json.loads(prompt)
         self.turns.append(data.get("role", "author"))
         usage.update(requests=1, total_tokens=90)
+        from v1_coverage import required
+        coverage = [dict(question=q, status="covered", reason="The lead identifies the object.", claimIds=["dome"])
+                    for q in data.get("questions", required({}))]
         if "binding" in data:
-            return dict(binding=data["binding"], claims=[dict(id="dome", kind="attribution", heading="",
+            return dict(binding=data["binding"], coverage=coverage, claims=[dict(id="dome", kind="attribution", heading="",
                         text="Le registre mentionne une coupole.", evidence=[self.evidence]),
                         dict(id="scope", kind="attribution", heading="Inventaire",
                              text="La coupole abrite un télescope fictif.", evidence=[self.evidence])], gaps=[])
-        return dict(approve=True, reasons=["The supplied record supports the attribution."] * len(data["claims"]))
+        return dict(approve=True, coverage=coverage, reasons=["The supplied record supports the attribution."] * len(data["claims"]))
 
     def tick(self, invoke=None):
         return run_next(self.team, "general", self.selected, invoke=invoke or self.provider)
+
+    def coverage(self):
+        return self.app.call(self.author, "A03", id=next(iter(self.selected)))["coverage"]
+
+    def test_optional_extension_is_retained_and_questions_are_grouped(self):
+        def extend(*args, **kwargs):
+            reply = self.provider(*args, **kwargs)
+            reply["coverage"].append(dict(question="Qui entretient la coupole ?", status="optional",
+                                          reason="Contexte complémentaire.", claimIds=[]))
+            return reply
+        outcome = self.tick(extend)
+        self.assertEqual(outcome["status"], "published", outcome)
+        report = self.coverage()
+        self.assertFalse(report["blocked"])
+        self.assertEqual(report["counts"]["optional"], 1)
+        self.assertEqual(report["counts"]["covered"], 1)
+        self.assertEqual(len(report["questions"][1]["findings"]), 3)
+        operator = self.app.account("count-only", ["A03"])
+        counts = self.app.call(operator, "A03", id=next(iter(self.selected)))["coverage"]
+        self.assertEqual(counts["counts"], report["counts"])
+        self.assertNotIn("questions", counts)
+        self.assertNotIn("resultId", counts)
+        self.assertEqual(self.tick()["status"], "idle")
+        self.app.call(self.app.root, "S02", **self.profile, revision=1,
+                      restrictions=[{"use": "read"}], reason="Withdraw public reading")
+        self.assertEqual(self.coverage(), {"available": False})
+        view = self.app.call(self.author, "A11", id=report["resultId"])
+        self.assertFalse(view["detailsAvailable"])
+        self.assertNotIn("coverage", view["result"])
+
+    def test_one_material_omission_blocks_even_unanimous_approval(self):
+        def padded(*args, **kwargs):
+            reply = self.provider(*args, **kwargs)
+            if "claims" in reply:
+                reply["claims"][1]["text"] *= 20
+            if self.turns[-1] == "validator":
+                reply["coverage"].append(dict(question="Que permet cet instrument ?", status="essential",
+                                              reason="La fonction manque.", claimIds=[]))
+            return reply
+        outcome = self.tick(padded)
+        self.assertEqual(outcome["status"], "held", outcome)
+        self.assertEqual(outcome["actual"], 3)
+        self.assertEqual(outcome["refusals"], [])
+        self.assertTrue(self.coverage()["blocked"])
+        self.assertEqual(self.coverage()["counts"]["essential"], 1)
+        self.assertEqual(self.tick()["status"], "idle")
+
+    def test_coverage_contract(self):
+        from v1_coverage import assessment, questions
+        plan = {"questions": questions(["Où ?", "Quand ?"])}
+        roles = ("author", "reviewer", "validator")
+        def finding(q, state="covered", refs=("x",)):
+            return dict(question=q, status=state, claimIds=list(refs), reason="Motif")
+        def check(rows):
+            return assessment(plan, [{"id":"x"}, {"id":"y"}], [], dict.fromkeys(roles, rows))
+        self.assertFalse(check([finding("Où ?"), finding("Quand ?")])["blocked"])
+        for state in ("optional", "uncertain", "excluded", "essential"):
+            self.assertTrue(check([finding("Où ?"), finding("Quand ?", state, ())])["blocked"])
+        for bad in ([], [finding("Où ?")], [finding("Où ?"), finding("OÙ ?")],
+                    [finding("Où ?"), finding("Quand ?", refs=("other",))],
+                    [finding("Où ?"), finding("Quand ?", refs=())]):
+            with self.assertRaises(Problem):
+                check(bad)
+        for value in (["  "], ["Quand ?", "quand ?"], "not a list", list(range(13))):
+            with self.assertRaises(Problem):
+                questions(value)
+
+    def commission_revision(self, article, title="Observatoire fictif", revision=1):
+        prior = self.app.call(self.author, "A03", id=next(iter(self.selected)))["plan"]
+        fields = ("scope", "sources", "claims", "provider", "sourcePolicy", "roleRevisions",
+                  "execution", "recurrence", "timeZone", "deadline", "limits", "schedule")
+        data = {k:prior[k] for k in fields}
+        # Use the caller-facing local calendar, never generated occurrence properties.
+        data["schedule"] = {k:data["schedule"][k] for k in
+                            ("startLocal", "amount", "windowSeconds", "priority", "exceptions")}
+        row = self.app.call(self.author, "A01", topic=title, questions=["Quel instrument est décrit ?"],
+                            enrich=dict(id=article, revision=revision), **data)
+        approved = self.app.decide(self.team["reviewer"].key, dict(revision=1, reviewId=row["review"]["id"]),
+                                   "plan", row["plan"]["id"], data["claims"])["subject"]
+        self.selected = {approved["id"]: approved["revision"]}
+
+    def supplement(self, *args, **kwargs):
+        reply = self.provider(*args, **kwargs)
+        if "claims" in reply:
+            reply["claims"][0]["text"] = "La coupole abrite un instrument."
+            reply["claims"][1].update(heading="Instrumentation", text="Le registre mentionne un télescope.")
+        return reply
+
+    def test_campaign_enriches_native_without_replacing(self):
+        first = self.tick()
+        self.assertEqual(first["status"], "published", first)
+        self.commission_revision(first["article"])
+        second = self.tick(self.supplement)
+        self.assertEqual(second["status"], "published", second)
+        self.assertEqual(second["article"], first["article"])
+        self.assertEqual(second["articleRevision"], 2)
+        from v1_public import snapshot
+        data = snapshot(self.home)
+        current = data["catalog"][first["article"]]
+        old = data["catalogVersions"][first["article"]][0]
+        self.assertEqual(current["lead"], old["lead"])
+        self.assertEqual(current["sections"][:len(old["sections"])], old["sections"])
+        self.assertIn("Instrumentation", [s["heading"] for s in current["sections"]])
+        self.assertEqual(self.tick()["status"], "idle")
+        self.commission_revision(first["article"])
+        self.assertEqual(self.tick()["status"], "blocked")
+        self.assertEqual(len(self.turns), 6)
+
+    def test_campaign_enriches_installed_article(self):
+        article = "article-f1fa96925deee379f7343acd"
+        self.commission_revision(article, "Lac Michigan")
+        second = self.tick(self.supplement)
+        self.assertEqual(second["status"], "published", second)
+        self.assertEqual(second["article"], article)
+        self.assertEqual(second["articleRevision"], 2)
+
+        handoff = runpy.run_path(str(Path(__file__).parents[1] / "bin/publication-handoff.py"))
+        packet = self.root / "review.json"
+        handoff["export"](self.home, [article], "qualification", packet)
+        data = json.loads(packet.read_text())["projection"]
+        self.assertEqual(data["localArticleIds"], [article])
+        original = json.loads((Path(__file__).parents[1] / "catalogue/knowledges/lac-michigan.json").read_text())
+        self.assertEqual(data["catalogVersions"][article], [*original["versions"], original["article"]])
+        self.assertEqual(data["history"][:-1], original["history"])
+        self.assertEqual(data["catalog"][article]["sections"][:-1], original["article"]["sections"])
+
+    def test_missing_target_never_starts(self):
+        self.commission_revision("article-" + "0"*24)
+        self.assertEqual(self.tick()["status"], "blocked")
+        self.assertFalse(self.turns)
 
     def test_lead_without_a_supported_section_is_held(self):
         def incomplete(*args, **kwargs):
