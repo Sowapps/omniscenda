@@ -3,10 +3,10 @@ services:
   wiki:
     image: ${OS_IMAGE:?Set OS_IMAGE to the release image reference}
     build:
-      context: ../../..
-      dockerfile: tools/dev/containers/Dockerfile
+      context: ..
+      dockerfile: docker/Dockerfile
       args:
-        BASE_IMAGE: ${OS_BASE_IMAGE:-sowapps/web5-php:8.5}
+        - OS_BASE_IMAGE
     environment:
       OS_PUBLIC_ORIGIN: ${OS_PUBLIC_ORIGIN:?Set OS_PUBLIC_ORIGIN}
       OS_READER_MODE: ${OS_READER_MODE:?Set OS_READER_MODE to public or restricted}

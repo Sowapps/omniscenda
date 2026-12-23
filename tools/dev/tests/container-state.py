@@ -6,7 +6,7 @@ import subprocess
 import sys
 import tempfile
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "bin"))
+sys.path.insert(0, str(Path.cwd() / "bin"))
 from v1_maintenance import LEGACY, SCHEMAS, describe_file, legacy_state
 
 

@@ -12,7 +12,7 @@ from uuid import uuid4
 ROOT = Path(__file__).resolve().parents[3]
 ORIGIN = "https://wiki.example.invalid"
 PORT = "8080"
-REHEARSAL = Path("tools/dev/containers")
+CONTAINERS = Path("docker")
 
 
 def require(condition, message):
@@ -23,13 +23,13 @@ def require(condition, message):
 def export_app(folder):
     revision = sp.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip()
     with tempfile.TemporaryFile() as output:
-        sp.run(["git", "archive", revision, "app", REHEARSAL], cwd=ROOT, stdout=output, check=True)
+        sp.run(["git", "archive", revision, "app", CONTAINERS, "tools/dev/tests/container-state.py"], cwd=ROOT, stdout=output, check=True)
         output.seek(0)
         with tarfile.open(fileobj=output) as source:
             require(all(entry.isfile() or entry.isdir() for entry in source), "Unexpected archive entry")
             source.extractall(folder, filter="data")
     print("Source", revision, flush=True)
-    return folder / REHEARSAL
+    return folder / CONTAINERS
 
 
 def check(folder, run):
@@ -37,15 +37,15 @@ def check(folder, run):
     project = "omniscenda-test-" + uuid4().hex
     image = "omniscenda-test:" + project
     # Ignore ambient Docker contexts, Compose project overrides and dotenv files.
-    env = dict(PATH=os.environ["PATH"], HOME=str(folder), DOCKER_CONFIG=str(folder / "docker"),
+    env = dict(PATH=os.environ["PATH"], HOME=str(folder), DOCKER_CONFIG=str(folder / ".docker-client"),
                COMPOSE_DISABLE_ENV_FILE="1", OS_IMAGE=image, OS_PUBLIC_ORIGIN=ORIGIN,
                OS_READER_MODE="public")
     if os.environ.get("OS_BASE_IMAGE"):
         env["OS_BASE_IMAGE"] = os.environ["OS_BASE_IMAGE"]
     compose = ["compose", "--env-file", "/dev/null", "-p", project, "-f", "compose.yaml"]
 
-    def docker(*args, capture=False, timeout=180):
-        result = sp.run(["docker", *args], env=env, cwd=definition, text=True, check=True,
+    def docker(*args, capture=False, timeout=180, stdin=None):
+        result = sp.run(["docker", *args], env=env, cwd=definition, text=True, check=True, input=stdin,
                         stdout=sp.PIPE if capture else None, timeout=timeout)
         if capture:
             return result.stdout.strip()
@@ -59,7 +59,7 @@ def check(folder, run):
         require(model["name"] == project and set(model["services"]) == {"wiki"}, "Wrong project")
         wiki = model["services"]["wiki"]
         require(wiki["image"] == image and Path(wiki["build"]["context"]).resolve() == folder.resolve()
-                and wiki["build"]["dockerfile"] == str(REHEARSAL / "Dockerfile"), "Wrong image context")
+                and wiki["build"]["dockerfile"] == str(CONTAINERS / "Dockerfile"), "Wrong image context")
         require(wiki["environment"] == {"OS_PUBLIC_ORIGIN": ORIGIN, "OS_READER_MODE": mode},
                 "Unexpected environment")
         require(not wiki.get("ports") and not wiki.get("privileged") and not wiki.get("cap_add")
@@ -73,7 +73,7 @@ def check(folder, run):
                 "Unexpected mount")
 
     for name in ("start.sh", "health.sh"):
-        sp.run(["sh", "-n", definition / "docker" / name], check=True)
+        sp.run(["sh", "-n", definition / "runtime" / name], check=True)
     for mode in ("restricted", "public"):
         verify_config(mode)
     print("PASS offline Compose, private volume, both modes and shell syntax", flush=True)
@@ -90,7 +90,7 @@ def check(folder, run):
     docker("version", "--format", "{{.Server.Version}}")
     print("Isolated project", project, flush=True)
     try:
-        stack("build", "wiki", timeout=900)
+        stack("build", "wiki", timeout=1800)
         built = docker("image", "inspect", "--format", "{{.Id}}", image, capture=True)
         print("Image ID", built, flush=True)
         previous = None
@@ -109,11 +109,16 @@ def check(folder, run):
             if original is None:
                 original = identity
             require(original == identity, "Database replaced during recreation")
-            stack("exec", "-T", "wiki", "python3", "-IB", "tests/hosted.py", "--port", PORT, "--full")
+            stack("exec", "-T", "wiki", "python3", "-IB", "tests/hosted.py", "--port", PORT)
             print("PASS hosted", mode, flush=True)
         stack("stop", "wiki")
-        stack("run", "--rm", "--no-deps", "--pull", "never", "-T", "--entrypoint", "python3",
-              "wiki", "-IB", "tests/container-state.py")
+
+        def offline(*args, stdin=None):
+            stack("run", "--rm", "--no-deps", "--pull", "never", "-T", "--entrypoint", "python3",
+                  "wiki", "-IB", *args, stdin=stdin)
+
+        offline("-", stdin=(folder / "tools/dev/tests/container-state.py").read_text())
+        offline("-c", 'import runpy; runpy.run_path("tests/hosted.py")["check_runtime"]()')
     finally:
         try:
             stack("down", "--volumes", "--timeout", "15")

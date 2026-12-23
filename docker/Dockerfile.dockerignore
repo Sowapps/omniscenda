@@ -1,4 +1,4 @@
-# Only the application and the rehearsal harness enter the test image.
+# Only the application, its built-in hosting probe and runtime configuration enter the image.
 **
 !app/bootstrap.php
 !app/composer.json
@@ -14,8 +14,7 @@
 !app/src/
 !app/tests/hosted.py
 !app/web/
-!tools/dev/containers/docker/
-!tools/dev/containers/container-state.py
+!docker/runtime/
 **/.git
 **/.aws
 **/.ssh

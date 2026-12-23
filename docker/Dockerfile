@@ -1,25 +1,29 @@
-# Local rehearsal with the same PHP variant as the site builder.
-ARG BASE_IMAGE=sowapps/web5-php:8.5
-FROM ${BASE_IMAGE} AS platform
+# Shared application image. Supply the instance settings at runtime.
+ARG OS_BASE_IMAGE=ubuntu:26.04
+FROM ${OS_BASE_IMAGE} AS platform
 ENV TZ=Europe/Paris
 RUN apt-get update \
- && apt-get install -y --no-install-recommends python3 python3-yaml python3-pil \
+ && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \
+        apache2 libapache2-mod-php8.5 php8.5-cli php8.5-intl php8.5-mbstring \
+        php8.5-curl php8.5-zip php8.5-xml ca-certificates python3 python3-yaml python3-pil \
         bubblewrap util-linux ffmpeg poppler-utils media-types curl \
  && rm -rf /var/lib/apt/lists/* \
  && php -r 'exit(PHP_MAJOR_VERSION === 8 && PHP_MINOR_VERSION === 5 && PHP_INT_SIZE === 8 ? 0 : 1);' \
  && python3 -IB -c 'import sqlite3, sys, yaml, PIL; sys.exit(not (sys.version_info >= (3,12) and int(yaml.__version__.split(".")[0]) >= 6 and tuple(map(int,PIL.__version__.split(".")[:2])) >= (10,2)))'
 
 FROM platform AS build
+RUN apt-get update \
+ && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends composer unzip \
+ && rm -rf /var/lib/apt/lists/*
 WORKDIR /build
 COPY --chown=www-data:www-data app/ /build/
-COPY --chown=www-data:www-data tools/dev/containers/docker/ /build/docker/
-COPY --chown=www-data:www-data tools/dev/containers/container-state.py /build/tests/
+COPY --chown=www-data:www-data docker/runtime/ /build/docker/
 RUN chown www-data:www-data /build
 USER www-data
 ENV HOME=/tmp
 RUN composer install --no-dev --no-plugins --no-scripts --optimize-autoloader --no-interaction \
  && composer check-platform-reqs --no-dev \
- && test -r tests/hosted.py && test -r tests/container-state.py \
+ && test -r tests/hosted.py \
  && test -r web/.htaccess && test -r catalogue/knowledges.sha256
 
 FROM platform AS runtime

@@ -2,7 +2,7 @@
 
 ## Source delivery
 
-The hosting team builds the site from an approved Git tag and operates the live instance. Its inputs are the tagged source and this hosting contract. The isolated [development rehearsal](../tools/dev/containers/README.md) is separate from site delivery. Keep the two environments' origins, credentials, data and routing separate.
+The hosting team builds the site from an approved Git tag and operates the live instance. Its inputs are the tagged source and this hosting contract. The project also provides a reusable [container definition](../docker/README.md) for environments running their own image. The hosting platform builds independently. Keep the two environments' origins, credentials, data and routing separate.
 
 | Site setting | Required value |
 | --- | --- |
