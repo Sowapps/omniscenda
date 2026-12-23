@@ -1,0 +1,91 @@
+{
+  "article": {
+    "allowed": true,
+    "facts": [
+      {
+        "id": "measure",
+        "label": "Champ qui définit la polarisation",
+        "reason": "",
+        "refs": [
+          "source-9cfe77d427c03d99e90808b1"
+        ],
+        "status": "documented",
+        "value": "Le champ électrique de l’onde lumineuse"
+      }
+    ],
+    "id": "article-a45f13fbdbaf8c2cd46393dd",
+    "kind": "subject",
+    "lang": "fr",
+    "lead": "Dans une onde plane lumineuse monochromatique, la polarisation décrit la trajectoire que la pointe du vecteur champ électrique trace au cours du temps, en un point fixe, dans le plan perpendiculaire à la propagation.",
+    "leadRefs": [
+      "source-9cfe77d427c03d99e90808b1"
+    ],
+    "policy": {
+      "attribution": "Polarisation de la lumière",
+      "export": false,
+      "quote": false,
+      "read": true,
+      "reference": true,
+      "revoked": false
+    },
+    "published": true,
+    "relations": [],
+    "revision": 1,
+    "sections": [
+      {
+        "heading": "Une droite ou un cercle",
+        "id": "sec-1",
+        "refs": [
+          "source-9cfe77d427c03d99e90808b1"
+        ],
+        "text": "La polarisation est linéaire si le champ oscille suivant une droite. Elle est circulaire si deux composantes perpendiculaires de même amplitude oscillent avec un décalage d’un quart de période."
+      },
+      {
+        "heading": "Un tour en quatre quarts de période",
+        "id": "sec-2",
+        "refs": [
+          "source-9cfe77d427c03d99e90808b1"
+        ],
+        "text": "Prenons ces deux composantes de même amplitude et partons avec le champ dirigé vers le haut. Pour un sens de rotation donné, après un, deux puis trois quarts de période, la pointe est à gauche, en bas puis à droite. Après une période entière, elle revient en haut."
+      },
+      {
+        "heading": "L’amplitude seule ne suffit pas",
+        "id": "sec-3",
+        "refs": [
+          "source-9cfe77d427c03d99e90808b1"
+        ],
+        "text": "Si les deux composantes de même amplitude oscillent en phase, le champ suit une diagonale fixe et la polarisation est linéaire. Plus généralement, la pointe du vecteur peut tracer une ellipse."
+      }
+    ],
+    "slug": "article-a45f13fbdbaf8c2cd46393dd",
+    "sources": [
+      {
+        "edition": "Relevé documentaire du 23 décembre 2026",
+        "id": "source-9cfe77d427c03d99e90808b1",
+        "locator": "https://www.rp-photonics.com/polarization_of_light.html — Introduction, polarisation linéaire et polarisation circulaire",
+        "policy": {
+          "attribution": "Rüdiger Paschotta · RP Photonics Encyclopedia · Polarization of Light · Relevé documentaire du 23 décembre 2026",
+          "export": false,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "Rüdiger Paschotta · RP Photonics Encyclopedia · Polarization of Light · Relevé documentaire du 23 décembre 2026",
+        "url": ""
+      }
+    ],
+    "title": "Polarisation de la lumière",
+    "type": "Optique",
+    "variants": {}
+  },
+  "history": [
+    {
+      "at": "2026-12-23T17:20:08+00:00",
+      "id": "article-a45f13fbdbaf8c2cd46393dd",
+      "op": "correct",
+      "revision": 1
+    }
+  ],
+  "versions": []
+}

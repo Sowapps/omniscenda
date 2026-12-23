@@ -793,6 +793,16 @@
       ]
     ],
     [
+      "polarisation-de-la-lumiere",
+      "article-a45f13fbdbaf8c2cd46393dd",
+      "article-a45f13fbdbaf8c2cd46393dd.json",
+      [
+        "article",
+        "history",
+        "versions"
+      ]
+    ],
+    [
       "pont-du-forth",
       "article-fa49e41efd8c6e00405985c6",
       "pont-du-forth.json",
@@ -1521,6 +1531,7 @@
     "article-9d81e5d303a64048913fb6d1": "histoire/textes-fondateurs",
     "article-9da55053b44827350e540201": "histoire/textes-fondateurs",
     "article-a15967a9b9ec39072b916f1c": "mathematiques/statistiques",
+    "article-a45f13fbdbaf8c2cd46393dd": "physique/optique",
     "article-a4dc64f4e0783ae532c6d8d4": "histoire/textes-fondateurs",
     "article-a5298034c6ead926b6e934a8": "mathematiques/statistiques",
     "article-a5c96fcdc19cacdd53ef86d0": "physique/optique",
