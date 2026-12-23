@@ -2,6 +2,26 @@
 
 Build the same image for development and production. Keep origins, credentials and persistent data separate. The development gateway must protect every path before traffic reaches the application, including API, media and static assets.
 
+## Container build
+
+Use a clean export of the reviewed revision. The application directory is the entire build context. The default base `sowapps/web5-php:8.5` is supplied by the hosting platform. It must be available to the builder. A compatible immutable reference can be supplied as `OS_BASE_IMAGE`. Record its digest and the resulting image ID. Never build from a live instance or pass secrets as build arguments.
+
+Example for an isolated rehearsal, from the repository root in a fresh shell. The Compose project, origin and image name below are examples. Use a unique project and volume for each instance.
+
+```sh
+export OS_IMAGE=omniscenda:trial
+export OS_PUBLIC_ORIGIN=https://wiki.example.invalid
+export OS_READER_MODE=restricted
+docker compose --env-file /dev/null -p os-trial -f app/compose.yaml config --quiet
+docker compose --env-file /dev/null -p os-trial -f app/compose.yaml build wiki
+docker compose --env-file /dev/null -p os-trial -f app/compose.yaml up --no-build --pull never --wait -d
+docker compose --env-file /dev/null -p os-trial -f app/compose.yaml exec -T wiki python3 -IB tests/hosted.py --port 8080 --full
+```
+
+The [image](Dockerfile) installs Composer packages during build. Its working directory is `/srv/omniscenda/app`. The [entry point](docker/start.sh) runs preparation before Apache as `www-data`. The [Compose service](compose.yaml) uses an isolated network with no published port, a read-only root filesystem, a temporary /tmp and a persistent parent volume at `/srv/data`. Use a stable service UID and keep this volume across container replacement. Do not mount the checkout over the packaged application. The internal port is 8080. Only a trusted gateway may share this network with the service. Provision the gateway separately with the rules below. A direct untrusted client must not control the forwarded scheme.
+
+For a release, promote the tested image by digest. Keep storage, traffic and origins independent of development. Starting with `--no-build --pull never` assumes that exact image is present. Stop on failed health or media isolation and retain the prior data and image. A Compose syntax check does not qualify a build, runtime or live gateway.
+
 ## Image
 
 - Use the reviewed Git tree. Exclude private tooling, credentials and runtime data. Use Linux x86-64, Apache 2.4 prefork with mod_php and PHP CLI 8.5, Composer 2 and Python 3.12+ with SQLite. Use the same PHP extensions for Apache and CLI as declared in `app/composer.json`. Enable native ctype, mbstring, iconv, intl, POSIX and sodium. The PHP runtime needs `proc_open` and access to `python3` and `php` on PATH. The hosted entry does not use pcntl.

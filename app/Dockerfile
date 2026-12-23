@@ -1,0 +1,34 @@
+# Build from the reviewed app/ tree. The hosting platform supplies this PHP variant.
+ARG BASE_IMAGE=sowapps/web5-php:8.5
+FROM ${BASE_IMAGE} AS platform
+ENV TZ=Europe/Paris
+RUN apt-get update \
+ && apt-get install -y --no-install-recommends python3 python3-yaml python3-pil \
+        bubblewrap util-linux ffmpeg poppler-utils media-types curl \
+ && rm -rf /var/lib/apt/lists/* \
+ && php -r 'exit(PHP_MAJOR_VERSION === 8 && PHP_MINOR_VERSION === 5 && PHP_INT_SIZE === 8 ? 0 : 1);' \
+ && python3 -IB -c 'import sqlite3, sys, yaml, PIL; sys.exit(not (sys.version_info >= (3,12) and int(yaml.__version__.split(".")[0]) >= 6 and tuple(map(int,PIL.__version__.split(".")[:2])) >= (10,2)))'
+
+FROM platform AS build
+WORKDIR /build
+COPY --chown=www-data:www-data . /build/
+RUN chown www-data:www-data /build
+USER www-data
+ENV HOME=/tmp
+RUN composer install --no-dev --no-plugins --no-scripts --optimize-autoloader --no-interaction \
+ && composer check-platform-reqs --no-dev
+
+FROM platform AS runtime
+WORKDIR /srv/omniscenda/app
+COPY --from=build --chown=0:0 /build/ ./
+RUN chmod -R u=rwX,go=rX . \
+ && install -d -m 0700 -o www-data -g www-data /srv/data \
+ && touch /srv/data/.volume \
+ && install -m 0644 docker/php.ini /etc/php/8.5/apache2/conf.d/90-omniscenda.ini \
+ && install -m 0644 docker/php.ini /etc/php/8.5/cli/conf.d/90-omniscenda.ini
+ENV OS_PRIVATE_HOME=/srv/data/instance
+USER www-data
+EXPOSE 8080
+HEALTHCHECK --interval=30s --timeout=10s --start-period=120s --retries=3 \
+    CMD ["/bin/sh", "docker/health.sh"]
+ENTRYPOINT ["/bin/sh", "docker/start.sh"]

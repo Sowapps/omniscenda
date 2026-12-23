@@ -1,0 +1,25 @@
+# Set a unique Compose project name per instance. Attach only the trusted gateway.
+services:
+  wiki:
+    image: ${OS_IMAGE:?Set OS_IMAGE to the release image reference}
+    build:
+      context: .
+      args:
+        BASE_IMAGE: ${OS_BASE_IMAGE:-sowapps/web5-php:8.5}
+    environment:
+      OS_PUBLIC_ORIGIN: ${OS_PUBLIC_ORIGIN:?Set OS_PUBLIC_ORIGIN}
+      OS_READER_MODE: ${OS_READER_MODE:?Set OS_READER_MODE to public or restricted}
+    init: true
+    read_only: true
+    security_opt:
+      - no-new-privileges:true
+    cap_drop: [ALL]
+    tmpfs:
+      - /tmp:rw,nosuid,nodev,mode=1777
+    volumes:
+      - data:/srv/data
+    mem_limit: 1g
+    cpus: 2
+    pids_limit: 200
+volumes:
+  data:

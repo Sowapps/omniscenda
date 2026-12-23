@@ -8,6 +8,10 @@ The [supervisor](../../../tools/dev/agents/README.md) runs bounded native Codex 
 
 A supervisor runs `python3 -IB tools/dev/estimate.py PLAN.json` with private receipt paths and measured seconds. The [planning procedure](../../governance/README.md#sizing-a-plan) describes the input and assumptions. Standard output reports model seconds and rounded minutes. Floating-point noise within four units in the last place of a positive five-minute boundary leaves that boundary unchanged. Each sample names a nonempty parallel list and exactly two serial reviews. Invalid selections, missing samples and inconsistent times fail without editing records. A floating-point rounding error of up to four units in the last place of elapsed time counts as zero residual.
 
+## Container definition
+
+The [Dockerfile](../../../app/Dockerfile) and [Compose service](../../../app/compose.yaml) define a packaged alternative to the local workspace. The image installs the locked dependencies during build. The service runs preparation and Apache under one non-root identity with the packaged code read-only. The Compose service has no published host port, requires explicit origin and reader mode and stores the private instance on a project-specific volume. See [container operations](../../../app/hosting.md#container-build) for the build and access boundary. An offline Compose check establishes configuration shape only. [Container qualification](../target/qualification.md#docker-delivery) tracks separate runtime evidence.
+
 ## Installation and maintenance
 
 Use [operations](../../../app/manual/operations.md), [worker controls](../../../app/manual/workers.md), [runner](../../../app/manual/runner.md) and [maintenance](../../../app/manual/maintenance.md) for current inputs, authorities and results. O20 reports health. O22 handles index rebuilding. O23–O26 cover verification and backup operations. Keep private instance data and operator access outside the web root and deployment archive. Test a restoration into a new destination with known evidence, active restrictions and negative read checks before considering a switch.
