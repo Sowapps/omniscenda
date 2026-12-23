@@ -1,0 +1,91 @@
+{
+  "article": {
+    "allowed": true,
+    "facts": [
+      {
+        "id": "measure",
+        "label": "Condition sur le dénominateur",
+        "reason": "",
+        "refs": [
+          "source-33647b690ce75117b1596c97"
+        ],
+        "status": "documented",
+        "value": "Il doit être non nul"
+      }
+    ],
+    "id": "article-d24886de369e99cd4d187e69",
+    "kind": "subject",
+    "lang": "fr",
+    "lead": "Une fraction a/b exprime le quotient de deux entiers a et b, avec un dénominateur b non nul, car la division par zéro est indéfinie.",
+    "leadRefs": [
+      "source-33647b690ce75117b1596c97"
+    ],
+    "policy": {
+      "attribution": "Fraction",
+      "export": false,
+      "quote": false,
+      "read": true,
+      "reference": true,
+      "revoked": false
+    },
+    "published": true,
+    "relations": [],
+    "revision": 1,
+    "sections": [
+      {
+        "heading": "Numérateur et dénominateur",
+        "id": "sec-1",
+        "refs": [
+          "source-33647b690ce75117b1596c97"
+        ],
+        "text": "Le numérateur a est l’entier qu’on divise par le dénominateur b. Multiplier ou diviser les deux termes par un même facteur non nul conserve le quotient si les deux résultats restent entiers."
+      },
+      {
+        "heading": "Addition de volumes",
+        "id": "sec-2",
+        "refs": [
+          "source-33647b690ce75117b1596c97"
+        ],
+        "text": "Pour réunir un demi-litre et un quart de litre, on écrit le demi-litre sous la forme de deux quarts. On obtient (2 + 1)/4 L = 3/4 L."
+      },
+      {
+        "heading": "Règles de calcul et valeurs possibles",
+        "id": "sec-3",
+        "refs": [
+          "source-33647b690ce75117b1596c97"
+        ],
+        "text": "Pour additionner deux fractions, on les écrit avec un dénominateur commun, puis on additionne uniquement les numérateurs. Une fraction peut dépasser l’unité, comme 5/4."
+      }
+    ],
+    "slug": "article-d24886de369e99cd4d187e69",
+    "sources": [
+      {
+        "edition": "Relevé documentaire du 23 décembre 2026",
+        "id": "source-33647b690ce75117b1596c97",
+        "locator": "https://mathworld.wolfram.com/Fraction.html — Définition, fraction réduite et règles de calcul",
+        "policy": {
+          "attribution": "Eric W. Weisstein · Fraction · Wolfram MathWorld · Relevé documentaire du 23 décembre 2026",
+          "export": false,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "Eric W. Weisstein · Fraction · Wolfram MathWorld · Relevé documentaire du 23 décembre 2026",
+        "url": ""
+      }
+    ],
+    "title": "Fraction",
+    "type": "Mathématiques",
+    "variants": {}
+  },
+  "history": [
+    {
+      "at": "2026-12-23T17:14:22+00:00",
+      "id": "article-d24886de369e99cd4d187e69",
+      "op": "correct",
+      "revision": 1
+    }
+  ],
+  "versions": []
+}

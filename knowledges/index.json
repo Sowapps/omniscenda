@@ -333,6 +333,16 @@
       ]
     ],
     [
+      "fraction",
+      "article-d24886de369e99cd4d187e69",
+      "article-d24886de369e99cd4d187e69.json",
+      [
+        "article",
+        "history",
+        "versions"
+      ]
+    ],
+    [
       "gateway-arch",
       "article-f1d55dc9cf036841aabb9d35",
       "gateway-arch.json",
@@ -1517,6 +1527,7 @@
     "article-cc3659ab8a79db48c24e74a7": "informatique/rfc",
     "article-cda367cd88bd13ff89a6d50e": "architecture/monuments",
     "article-cf23ca5c975f29b778f09905": "philosophie/epistemologie",
+    "article-d24886de369e99cd4d187e69": "mathematiques/nombres",
     "article-d2ca3f49d7e88024bce20504": "histoire/actes-juridiques",
     "article-d4189714bdffa764b63caee9": "architecture/batiments-et-tours",
     "article-d7e33e2f913fde54eec1c8e9": "histoire/discours-et-programmes",
