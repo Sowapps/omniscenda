@@ -8,6 +8,8 @@ Each delivery advances the regression baseline with the [installed inventory](..
 
 The [installed edition](../current/acquisition.md) covers the first four number and first four optics questions. Preserve the subject, decision and cited passages on corrections. Preserve the measured interval and uniform illumination assumptions of the second revisions. Recheck the geometric model, grazing limit and wavelength domain if the examples change.
 
+The next intake covers the six outstanding questions in each of `math.numbers` and `physics.optics` (05–10) in the [request catalogue](../../../app/catalogue/subjects.tsv). Start with Fraction and Interférence lumineuse. Match the existing request and check aliases, active work and earlier decisions before choosing a new identity. Use the ordinary editorial process and independent verification. Preserve the cited evidence, the limits of each claim, usage rights and a complete reader article. Keep pending, declined and accepted work distinct. Count a question as covered only after its approved edition, generated Markdown, navigation and explicit coverage mapping agree with the installed reader. A repeated intake must reuse the existing dossier. Report the two groups against 20 requests and the full catalogue against 1,000.
+
 ## Next acquisition priorities
 
 The [eight-subject campaign](../current/acquisition.md#philosophy-of-knowledge) fulfills the [intake decision](../../decisions/README.md). Preserve distinctions between competing theories, ensure targeted updates and test changes to shared citations across related subjects. Any additional intake requires a separate scope.
