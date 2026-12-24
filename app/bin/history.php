@@ -200,10 +200,10 @@ function exportNotices(string $home, string $lang, array $input): array
 
 try {
     $request = json_decode(stream_get_contents(STDIN), true, 32, JSON_THROW_ON_ERROR);
-    $home = getenv('OS_PRIVATE_HOME');
+    $home = App\PrivateV1\StoragePath::instance(getenv('OS_PRIVATE_HOME'));
     $lang = $request['lang'];
     $operation = $request['op'];
-    if (!$home || !preg_match('/\A(?:fr|en)(?:-(?:[a-z]{2}|[0-9]{3}))?\z/', $lang)) {
+    if (!preg_match('/\A(?:fr|en)(?:-(?:[a-z]{2}|[0-9]{3}))?\z/', $lang)) {
         throw new DomainException('Invalid reading request.', 400);
     }
     new Service($home);

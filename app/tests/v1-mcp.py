@@ -16,6 +16,8 @@ SERVER = APP / "bin/v1_mcp.py"
 CONSOLE = APP / "bin/console"
 VERSION = "2025-06-18"
 FIXTURE = Path(__file__).with_name("v1-reader.py")
+sys.path.insert(0, str(APP / "bin"))
+from v1_core import connect
 
 
 def request(number, method, **params):
@@ -97,6 +99,7 @@ def main():
             initial = fixture["store"](home, {"catalog": {row["id"]: row for row in (visible, hidden)}})
         finally:
             os.umask(previous_umask)
+        connect(home).close()
 
         calls = [
             call(4, "knowledge_search", q="pendule", limit=1),

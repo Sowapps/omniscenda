@@ -10,6 +10,9 @@ import subprocess
 import sys
 import tempfile
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from storage_path import instance_path, storage_path
+
 
 PLATFORM = Path(__file__).resolve().parents[1]
 PRIVATE_CLI = PLATFORM / "bin/private.php"
@@ -78,16 +81,6 @@ def preflight(hosted=False) -> Path:
     return php
 
 
-def instance_path(home: Path) -> Path:
-    if not home.is_absolute() or home != home.resolve() or home == home.parent:
-        raise RuntimeError("Use a canonical absolute instance path without symbolic links.")
-    if any(home.is_relative_to((PLATFORM / name).resolve()) for name in ("public", "web")):
-        raise RuntimeError("Place the private instance outside the platform's web directories.")
-    if not home.parent.is_dir():
-        raise RuntimeError("The instance parent directory must already exist.")
-    return home
-
-
 def private_directory(path: Path) -> None:
     info = path.lstat()
     if (not stat.S_ISDIR(info.st_mode) or info.st_uid != os.geteuid()
@@ -113,7 +106,7 @@ def validate_instance(php: Path, home: Path) -> None:
     for directory in (home, home / "data", home / "keys"):
         private_directory(directory)
     # The existing PHP command authenticates via the file and reads through the store.
-    php_instance(php, home, "call", "list", str(home / "keys/founder.key"), body="{}")
+    php_instance(php, home, "call", "list", str(storage_path(home / "keys/founder.key")), body="{}")
 
 
 def initialize(php: Path, home: Path) -> bool:
@@ -181,13 +174,15 @@ def main() -> int:
     sys.dont_write_bytecode = True
     instance_status = "existing"
     try:
+        home = instance_path(args.home, new=True)
+        if not home.parent.is_dir():
+            raise RuntimeError("The instance parent directory must already exist.")
+        if args.prepare and home.is_relative_to(PLATFORM):
+            raise RuntimeError("Use a persistent directory outside app/.")
         php = preflight(args.prepare)
         if not args.prepare:
             from runtime import ensure_server, configured_port, authority
             port = configured_port()
-        home = instance_path(args.home)
-        if args.prepare and home.is_relative_to(PLATFORM):
-            raise RuntimeError("Use a persistent directory outside app/.")
         if not home.exists():
             if not os.access(home.parent, os.W_OK | os.X_OK):
                 raise RuntimeError("The instance parent is not writable by this user.")
@@ -198,7 +193,7 @@ def main() -> int:
                 instance_status = "initialized"
         if args.prepare:
             for name in ("application.sqlite", "requests/requests.sqlite3", "data/state.json"):
-                if not (home / name).is_file() or (home / name).resolve() != home / name:
+                if not storage_path(home / name).is_file():
                     raise RuntimeError(f"Incomplete instance. Inspect {name} before recovery.")
         validate_instance(php, home)
         if args.prepare:

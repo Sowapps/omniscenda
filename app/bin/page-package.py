@@ -461,6 +461,9 @@ def printable(text):
 
 
 def main():
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    from storage_path import storage_path
+
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("package", type=Path, help="UTF-8 package JSON")
     output = parser.add_mutually_exclusive_group()
@@ -470,16 +473,18 @@ def main():
     parser.add_argument("--extract-media", type=Path, metavar="NEW_DIR", help="write verified bytes into a new directory")
     args = parser.parse_args()
     try:
-        with args.package.open(encoding="utf-8") as handle:
+        package_file = storage_path(args.package, relative=True)
+        media = storage_path(args.extract_media, relative=True) if args.extract_media is not None else None
+        with package_file.open(encoding="utf-8") as handle:
             package = json.load(handle, object_pairs_hook=unique_object, parse_constant=invalid_number)
         if args.inventory:
             report = inventory(package, expected_digest=args.expected_digest)
         else:
             verify(package, expected_digest=args.expected_digest)
-        if args.extract_media is not None:
-            args.extract_media.mkdir()
+        if media is not None:
+            media.mkdir()
             for index, entry in enumerate(package["media"], 1):
-                with (args.extract_media / asset_filename(index)).open("xb") as handle:
+                with (media / asset_filename(index)).open("xb") as handle:
                     handle.write(base64.b64decode(entry["base64"]))
         if args.inventory:
             print(json.dumps(report, indent=2))

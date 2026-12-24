@@ -10,7 +10,7 @@ import unittest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "bin"))
 from v1_api import run
-from v1_core import Problem
+from v1_core import Problem, connect
 from v1_public import snapshot
 
 SOURCE = "Fictional observatory register"
@@ -28,6 +28,7 @@ class AuthorityTest(unittest.TestCase):
         founder_key = keys / "founder.key"
         founder_key.touch(mode=0o600, exist_ok=False)
         founder_key.write_text(self.root, encoding="ascii")
+        connect(self.home).close()
         self.author = self.account("author", ["A10", "A11", "A13", "P05", "P06",
                                              "P07", "P08", "P10"])
         self.reviewer = self.account("reviewer", ["D02", "D03", "D04", "P05", "P06"])

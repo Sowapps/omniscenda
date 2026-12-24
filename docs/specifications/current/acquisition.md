@@ -1,5 +1,49 @@
 # Acquisition and decisions
 
+## Original reports linked by publishers
+
+On a held dossier OS can check previously untried links in supporting documents without a provider request. Approved publishers may supply PDF reports through the existing isolated media decoder. Page and paragraph locators and digests bind the evidence. A consolidated repair reserves provider work only for a selection containing a fresh address and topical passage. A new address alone, a duplicate segment or a changed page wrapper is insufficient. Retained passages are checked again. The author must use new evidence before another review.
+
+## Reconcile an existing source verdict
+
+A local settlement matches the final validator response to its exact note set. Repeated settlement leaves charges and refusals intact. The assessor and author may use different labels for one publisher. Overlapping origin identifications are merged to prevent double counting. Further prospecting prioritizes institutions outside the original encyclopedias and avoids repeatedly unavailable publishers.
+
+## Rechecking a changed publisher edition
+
+Before requesting clearance the worker checks the latest document and the previously supplied paragraph set. When the enclosing bytes differ, it keeps both observed digests. The selection excludes an unavailable document or any changed supplied paragraph. Matching segments still require a new independent assessment of the current selection. Recheck can resume an interrupted evidence check without rerunning the author.
+
+## Publisher selection by region
+
+The collector allocates a separate bounded batch for regional catalogues and avoids contacting hosts already found unavailable through DNS, TLS, rate limits or unsupported robots timing in the same search. Larger repair selections have a bounded excerpt allowance for the subject checklist. Web access alone never promotes a document to evidence.
+
+## Grouped work and independent editorial judgments
+
+One dossier groups the thematic checklist. The shortest complete path uses eight turns on synthetic inputs. Profiles can supply regional starting points. OS can extract unambiguous table rows, rank further links, propose missing leads in one pass, and verify a fresh copy of the exact evidence and its paragraph digests before assessment. A finding of extensive literal overlap triggers a hold. Approval requires separate assessments of the entire lead and article. Warnings about rights, conflict, sources and coverage veto clearance. The journal includes historical worker settlements. An owner-authorized amendment preserves earlier charges and does not change the editorial decision. The [local metrics command](../../../app/manual/investigate.md#cost-and-continuation) reports observed per-turn cost and missing measurements.
+
+## Independent clearance before drafting
+
+The source assessor must explicitly recommend drafting and explain its decision. OS rechecks the assessed note set, the assessment receipt, essential questions, original evidence and origin diversity before commissioning. The writer and both editorial assessors see optional findings too. An unresolved rights, evidence, coverage or conflict signal prevents clearance.
+
+## Independent evidence checks and progress
+
+The research worker records the exact document and paragraph digests, independently reassesses the full factual note with its limitations and retains refused work. It checks for new material before repeating retrieval. The question contract accepts 1024 characters per question. A02 exposes aggregate counts before commissioning to the founder and authorized supervisor only. A local feedback command lists grouped outcomes and restricts resolution and cleanup to the founder. The ordinary supplied-passage addition preserves the introduction. Only explicitly authorized whole-article research can extend it.
+
+## Research worker and source assessment
+
+The [dedicated investigation command](../../../app/manual/investigate.md) starts a separate blind survey, collects candidate URLs and real web consultation receipts, develops a subject checklist, and reviews original factual notes before commissioning the existing three-role campaign. A request ledger reserves each attempt before generation. A03 exposes summary counts on commissioned plans. Later rights and human protections remain controlling. Limits, repeated or missing delivery receipts and prior application decisions must be reconciled before resuming. No hosted activation is implied.
+
+## Cited introduction extensions
+
+The projection accepts an internal campaign decision to append independently supported introductory text as well as named sections. Only the trusted enrichment context can set the stored flag. Both installed and native readers preserve existing sentences, merge citations, reject duplicate additions and invalidate stale lead translations. An authenticated evidence locator may become a public HTTPS link after strict syntax checks. Default additions still preserve the introduction verbatim.
+
+## Research provider boundary
+
+The [Codex adapter](../../../app/manual/provider.md) can retain the ordinary file-backed login with a separate disposable client configuration. Readiness opens an isolated thread without a model prompt. A web invocation requires its own live search receipts. Source approval and the local execution sandbox remain separate controls.
+
+## Revision provenance
+
+The offline revision-audit.py tool validates the reference tree and matches individual editions to approved application decisions by exact title, lead, headed prose and predecessor. It distinguishes imports, direct submissions and linked jobs. An absent or ambiguous match stays unresolved. Its whitespace counts exclude headings and structured fields. Its instruction scan identifies review candidates only. Run with repeated --ledger paths to private receipt directories. Keep its JSON private. Neither a programme name nor an approval proves online research.
+
 ## Coverage and targeted additions
 
 [Scheduled campaigns](../../../app/manual/campaign.md#coverage-and-additions) collect independent coverage findings from the author, reviewer and validator. Required questions need supported claim references from all three. A material omission from any role holds the result, even if both assessors vote to approve. The server groups equivalent whitespace and case, keeps individual assessments and distinguishes uncertainty, optional extensions and justified exclusions. A missing assessment is invalid for a new campaign approval. Manual programmes retain their existing contract. No automatic reclassification of previous decisions or automatic commissioning of suggested questions.

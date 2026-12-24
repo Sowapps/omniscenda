@@ -101,14 +101,16 @@ def _check_settings(settings, location):
 
 
 def _read_guide(directory, guide_id, role):
+    from storage_path import storage_path
+
     if not isinstance(guide_id, str) or not _GUIDE_ID.fullmatch(guide_id):
         raise ValueError(f"Invalid instruction guide ID for {role}.")
-    path = directory / f"{guide_id}.md"
     try:
-        if path.resolve() != path or not path.is_file():
+        path = storage_path(directory / f"{guide_id}.md", relative=True)
+        if not path.is_file():
             raise ValueError(f"Expected a regular instruction guide for {role} in config/guides.")
         instructions = path.read_bytes().decode("utf-8")
-    except (OSError, UnicodeError, RuntimeError):
+    except (OSError, UnicodeError, RuntimeError, ValueError):
         raise ValueError(f"Cannot read the UTF-8 instruction guide for {role}.") from None
     if not re.search(_NONBLANK, instructions):
         raise ValueError(f"Empty instruction guide for {role}.")
@@ -117,6 +119,9 @@ def _read_guide(directory, guide_id, role):
 
 def load(path: Path) -> dict:
     """Return the JSON-ready effective configuration, with its revision."""
+    from storage_path import storage_path
+
+    path = storage_path(path, relative=True)
     try:
         config = yaml.load(path.read_text(encoding="utf-8"), Loader=_StrictSafeLoader)
     except (OSError, UnicodeError, yaml.YAMLError, RecursionError):
@@ -137,7 +142,7 @@ def load(path: Path) -> dict:
             raise ValueError(f"run.{key} must be a positive integer.")
 
     _check_keys(config["roles"], _ROLE_STEPS, "roles")
-    guide_directory = path.parent.resolve() / "guides"
+    guide_directory = path.parent / "guides"
     guides = {}
     roles = {}
     for role, steps in _ROLE_STEPS.items():

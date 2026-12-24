@@ -29,45 +29,94 @@ final class PageEdition
             throw new InvalidArgumentException('Unsupported edition language.');
         }
 
-        clearstatcache(true);
-        $data = $home . '/data';
-        self::requirePrivate($home, true);
-        self::requirePrivate($data, true);
-        $directory = $home . '/.page-editions';
-        if (!is_dir($directory)) {
-            @mkdir($directory, 0700);
-        }
-        clearstatcache(true, $directory);
-        self::requirePrivate($directory, true);
-
-        // One regional slot per family and purpose. The fingerprint still binds the exact tag.
-        $slot = $directory . '/' . substr($lang, 0, 2) . (strlen($lang) > 2 ? '-regional' : '')
-            . ($export ? '-export' : '-read');
-        $path = $slot . '.json';
+        $home = StoragePath::instance($home);
+        $data = StoragePath::check($home . '/data');
+        self::requirePrivateDirectory($home);
+        self::requirePrivateDirectory($data);
+        $directory = StoragePath::editionCache($home);
         $inventories = BundledKnowledge::inventories();
         $applied = Application::catalogue($home);
         if (!isset($applied['bundle'])) {
             $applied['bundle'] = BundledKnowledge::read();
         }
-        $deliver = static function (array $result) use ($inventories, $applied): array {
+        $verifyBundle = static function () use ($inventories, $applied): void {
             BundledKnowledge::requireUnchanged($inventories, $applied['bundle']);
-            return $result;
         };
         $projection = hash('sha256', json_encode($applied, self::JSON));
         $fingerprint = static fn(): string => hash('sha256', self::fingerprint($data, $lang) . $projection);
         // Use the current verified bundle for bytes, never a cached rendition.
         $issued = PageComposition::issuedFiles($applied['bundle'], substr($lang, 0, 2));
-        $lookup = static function () use ($data, $path, $fingerprint, $export, $issued, $deliver): ?array {
+        $rebuild = static function (?callable $publish = null) use ($data, $fingerprint, $lang, $export, $build, $applied, $issued, $verifyBundle): array {
+            $store = new Store($data);
+            for ($attempt = 0; $attempt < 3; ++$attempt) {
+                [$result, $from, $until] = $store->transaction(static function (array $state) use ($fingerprint, $lang, $export, $build, $applied, $issued, $publish, $verifyBundle): array {
+                    $view = Application::merge($state, $applied);
+                    $input = $fingerprint();
+                    $now = microtime(true);
+                    $from = PHP_INT_MIN;
+                    $until = null;
+                    self::limitRights($view, $now, $from, $until);
+                    if (class_exists(PageMedia::class)) {
+                        $assets = PageMedia::assets(substr($lang, 0, 2));
+                        self::limitRights($assets, $now, $from, $until);
+                    }
+
+                    $edition = hash('sha256', json_encode([$input, $from, $until], self::JSON));
+                    $result = $build($view, $edition, $applied['bundle']);
+                    if (!is_array($result)) {
+                        throw new UnexpectedValueException('The edition builder must return an array.');
+                    }
+                    if ($input !== $fingerprint()) {
+                        throw new RuntimeException('Edition dependencies changed during projection.');
+                    }
+                    if ($publish !== null && self::inWindow(microtime(true), $from, $until)
+                        && !PageComposition::present($view['catalog'] ?? [])) {
+                        $record = self::cacheRecord($result, $issued, $input, $export, $from, $until);
+                        if ($record !== null) {
+                            $publish($record);
+                        }
+                    }
+                    $verifyBundle();
+                    return [$result, $from, $until];
+                });
+                if (self::inWindow(microtime(true), $from, $until)) {
+                    return $result;
+                }
+            }
+            throw new RuntimeException('Rights changed repeatedly during edition projection.');
+        };
+
+        if ($directory === null) {
+            return $rebuild();
+        }
+
+        // One regional slot per family and purpose. The fingerprint still binds the exact tag.
+        $slot = $directory . '/' . substr($lang, 0, 2) . (strlen($lang) > 2 ? '-regional' : '')
+            . ($export ? '-export' : '-read');
+        $path = $slot . '.json';
+        $lockPath = $slot . '.lock';
+        $lock = self::openPrivateFile($lockPath, create: true);
+        if ($lock === null) {
+            return $rebuild();
+        }
+        $usable = static fn(): bool => StoragePath::editionCache($home) === $directory
+            && self::matchesPrivateFile($lockPath, $lock);
+        $lookup = static function () use ($data, $path, $fingerprint, $export, $issued, $verifyBundle, $usable): ?array {
             // Store locks the data directory itself for publication and recovery.
-            $lock = @fopen($data, 'rb');
-            if ($lock === false) {
+            $storeLock = @fopen($data, 'rb');
+            if ($storeLock === false) {
                 throw new RuntimeException('Cannot open the store directory for edition lookup.');
             }
             try {
-                if (!flock($lock, LOCK_SH)) {
+                if (!flock($storeLock, LOCK_SH)) {
                     throw new RuntimeException('Cannot lock the store for edition lookup.');
                 }
-                $result = self::cached($path, $fingerprint(), $export);
+                $input = $fingerprint();
+                $record = $usable() ? self::cached($path, $input, $export) : null;
+                if ($record === null) {
+                    return null;
+                }
+                $result = $record['result'];
                 foreach ($result['assets'] ?? [] as $url => $file) {
                     if (str_starts_with((string) $url, '/media/composition/')) {
                         $current = $issued[$url] ?? null;
@@ -77,82 +126,28 @@ final class PageEdition
                         $result['assets'][$url] = $current;
                     }
                 }
-                return $result === null ? null : $deliver($result);
+                $verifyBundle();
+                return self::inWindow(microtime(true), $record['from'], $record['until']) ? $result : null;
             } finally {
-                fclose($lock);
+                fclose($storeLock);
             }
         };
 
-        $result = $lookup();
-        if ($result !== null) {
-            return $result;
-        }
-
         // Per-slot single flight. Readers can use a complete atomic publication
-        // while other slots are being rebuilt.
-        $lock = self::openSlot($slot . '.lock');
+        // without acquiring the slot lock.
         try {
-            if (!flock($lock, LOCK_EX)) {
-                throw new RuntimeException('Cannot lock the edition cache slot.');
-            }
             $result = $lookup();
             if ($result !== null) {
                 return $result;
             }
-
-            $built = (new Store($data))->transaction(static function (array $state) use ($fingerprint, $lang, $export, $build, $applied, $issued): array {
-                $state = Application::merge($state, $applied);
-                $input = $fingerprint();
-                for ($attempt = 0; $attempt < 3; ++$attempt) {
-                    $now = microtime(true);
-                    $from = PHP_INT_MIN;
-                    $until = null;
-                    $view = $state;
-                    self::limitRights($view, $now, $from, $until);
-                    if (class_exists(PageMedia::class)) {
-                        $assets = PageMedia::assets(substr($lang, 0, 2));
-                        self::limitRights($assets, $now, $from, $until);
-                    }
-
-                    $edition = hash('sha256', json_encode([$input, $from, $until], self::JSON));
-                    $result = $build($view, $edition, $applied['bundle'] ?? null);
-                    if (!is_array($result)) {
-                        throw new UnexpectedValueException('The edition builder must return an array.');
-                    }
-                    // Only public, bundle-bound placements may cache their metadata.
-                    $live = PageComposition::present($view['catalog'] ?? []);
-                    $uncached = $result;
-                    foreach ($result['assets'] ?? [] as $url => $file) {
-                        if (str_starts_with((string) $url, '/media/composition/')) {
-                            if (!isset($issued[$url]) || $issued[$url] !== $file) {
-                                $live = true;
-                                break;
-                            }
-                            unset($result['assets'][$url]['bytes']);
-                        }
-                    }
-                    if (!$live) {
-                        $record = json_encode(compact('input', 'export', 'from', 'until', 'result'), self::JSON);
-                        if (json_decode($record, true, 512, JSON_THROW_ON_ERROR)['result'] !== $result) {
-                            throw new UnexpectedValueException('The edition builder must return JSON-compatible arrays and scalars.');
-                        }
-                    }
-                    if ($input !== $fingerprint()) {
-                        throw new RuntimeException('Edition dependencies changed during projection.');
-                    }
-                    if (self::inWindow(microtime(true), $from, $until)) {
-                        return $live ? ['live' => $uncached] : ['record' => $record];
-                    }
-                }
-                throw new RuntimeException('Rights changed repeatedly during edition projection.');
-            });
-
-            if (isset($built['live'])) {
-                return $deliver($built['live']);
+            if (!$usable() || !@flock($lock, LOCK_EX)) {
+                return $rebuild();
             }
-            $record = $built['record'];
-            self::publish($path, hash('sha256', $record) . "\n" . $record);
-            return $lookup() ?? throw new RuntimeException('Edition changed before delivery. Retry the request.');
+            return $lookup() ?? $rebuild(static function (string $record) use ($path, $usable): void {
+                if ($usable()) {
+                    self::publish($path, hash('sha256', $record) . "\n" . $record);
+                }
+            });
         } finally {
             fclose($lock);
         }
@@ -207,7 +202,7 @@ final class PageEdition
 
     private static function limitRights(array &$row, float $now, int|float &$from, int|float|null &$until): void
     {
-        if (array_key_exists('expires_at', $row)) {
+        if (isset($row['expires_at'])) {
             $expires = self::expiry($row['expires_at']);
             if ($expires === null || $expires <= $now) {
                 if ($expires !== null) {
@@ -252,14 +247,36 @@ final class PageEdition
         return $from <= $now && ($until === null || $now < $until);
     }
 
+    private static function cacheRecord(
+        array $result, array $issued, string $input, bool $export, int|float $from, int|float|null $until,
+    ): ?string {
+        // Only public, bundle-bound placements may cache their metadata.
+        foreach ($result['assets'] ?? [] as $url => $file) {
+            if (str_starts_with((string) $url, '/media/composition/')) {
+                if (!isset($issued[$url]) || $issued[$url] !== $file) {
+                    return null;
+                }
+                unset($result['assets'][$url]['bytes']);
+            }
+        }
+        $record = json_encode(compact('input', 'export', 'from', 'until', 'result'), self::JSON);
+        if (json_decode($record, true, 512, JSON_THROW_ON_ERROR)['result'] !== $result) {
+            throw new UnexpectedValueException('The edition builder must return JSON-compatible arrays and scalars.');
+        }
+        return $record;
+    }
+
     private static function cached(string $path, string $input, bool $export): ?array
     {
-        clearstatcache(true, $path);
-        if (is_link($path) || !is_file($path)) {
+        $stream = self::openPrivateFile($path);
+        if ($stream === null) {
             return null;
         }
-        self::requirePrivate($path, false);
-        $bytes = @file_get_contents($path);
+        try {
+            $bytes = @stream_get_contents($stream);
+        } finally {
+            fclose($stream);
+        }
         if ($bytes === false || ($bytes[64] ?? '') !== "\n") {
             return null;
         }
@@ -269,52 +286,79 @@ final class PageEdition
         }
         try {
             $record = json_decode($sealed, true, 512, JSON_THROW_ON_ERROR);
+            if (!is_array($record)) {
+                return null;
+            }
             $from = $record['from'] ?? null;
             $until = $record['until'] ?? null;
             if (($record['input'] ?? null) !== $input || ($record['export'] ?? null) !== $export
                 || !(is_int($from) || is_float($from))
+                || !is_finite($from)
                 || !array_key_exists('until', $record) || !($until === null || is_int($until) || is_float($until))
-                || !is_array($record['result'] ?? null)) {
+                || ($until !== null && !is_finite($until))
+                || !is_array($record['result'] ?? null) || !is_array($record['result']['assets'] ?? [])) {
                 return null;
             }
-            return self::inWindow(microtime(true), $from, $until) ? $record['result'] : null;
+            return self::inWindow(microtime(true), $from, $until) ? $record : null;
         } catch (JsonException) {
             return null;
         }
     }
 
-    private static function requirePrivate(string $path, bool $directory): void
+    private static function requirePrivateDirectory(string $path): void
     {
-        if (is_link($path) || ($directory ? !is_dir($path) : !is_file($path))
-            || fileowner($path) !== posix_geteuid() || (fileperms($path) & 0077) !== 0) {
-            throw new RuntimeException('Private edition cache unavailable.');
+        clearstatcache(true, $path);
+        $info = @lstat($path);
+        if ($info === false || ($info['mode'] & 0170077) !== 0040000 || $info['uid'] !== posix_geteuid()) {
+            throw new RuntimeException('Edition data requires a private instance and store directory.');
         }
     }
 
-    private static function openSlot(string $path)
+    private static function privateFile(array $info): bool
+    {
+        return ($info['mode'] & 0170077) === 0100000
+            && $info['uid'] === posix_geteuid() && $info['nlink'] === 1;
+    }
+
+    private static function matchesPrivateFile(string $path, $stream): bool
     {
         clearstatcache(true, $path);
-        if (file_exists($path) || is_link($path)) {
-            self::requirePrivate($path, false);
+        $info = @lstat($path);
+        $opened = fstat($stream);
+        return $info !== false && $opened !== false && self::privateFile($info) && self::privateFile($opened)
+            && $opened['dev'] === $info['dev'] && $opened['ino'] === $info['ino'];
+    }
+
+    private static function openPrivateFile(string $path, bool $create = false)
+    {
+        clearstatcache(true, $path);
+        $info = @lstat($path);
+        if ($info === false ? !$create : !self::privateFile($info)) {
+            return null;
         }
         $mask = umask(0077);
         try {
-            $lock = @fopen($path, 'cb');
+            $stream = @fopen($path, $create ? 'cb' : 'rb');
         } finally {
             umask($mask);
         }
-        if ($lock === false) {
-            throw new RuntimeException('Cannot open the edition cache lock.');
+        if ($stream === false) {
+            return null;
         }
-        return $lock;
+        if (!self::matchesPrivateFile($path, $stream)) {
+            fclose($stream);
+            return null;
+        }
+        return $stream;
     }
 
     private static function publish(string $path, string $bytes): void
     {
         $pending = $path . '.pending';
         // The slot lock excludes any other owner of this staging name.
-        if ((file_exists($pending) || is_link($pending)) && !@unlink($pending)) {
-            throw new RuntimeException('Cannot clear interrupted edition cache staging.');
+        clearstatcache(true, $pending);
+        if (@lstat($pending) !== false && !@unlink($pending)) {
+            return;
         }
         $mask = umask(0077);
         try {
@@ -323,23 +367,19 @@ final class PageEdition
             umask($mask);
         }
         if ($stream === false) {
-            throw new RuntimeException('Cannot stage the edition cache.');
+            return;
         }
         try {
             try {
-                if (fwrite($stream, $bytes) !== strlen($bytes) || !fflush($stream)) {
-                    throw new RuntimeException('Cannot write the edition cache.');
-                }
+                $complete = @fwrite($stream, $bytes) === strlen($bytes) && @fflush($stream);
             } finally {
-                fclose($stream);
+                $closed = @fclose($stream);
             }
-            if (!@rename($pending, $path)) {
-                throw new RuntimeException('Cannot publish the edition cache.');
+            if ($complete && $closed) {
+                @rename($pending, $path);
             }
         } finally {
-            if (is_file($pending)) {
-                @unlink($pending);
-            }
+            @unlink($pending);
         }
     }
 }

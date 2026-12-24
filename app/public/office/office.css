@@ -53,6 +53,15 @@ dd {margin:.3em 0 1em}
 .coverage-findings summary {padding-block:.65rem}
 .coverage-findings dl {padding:.8rem 1rem; margin:.1rem 0 1rem; background:var(--tint)}
 .coverage-findings dd:last-child {margin:0}
+.research-counts {display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:.8rem 1.2rem; margin:0 0 1.2rem}
+.research-counts dd {font-weight:650; margin:.15rem 0 0}
+.research-phase {grid-column:1/-1; display:flex; flex-wrap:wrap; align-items:baseline; gap:.25rem .65rem}
+.research-report h3 {font-size:1.04rem; margin-block-end:.5rem}
+.research-signals {list-style:none; padding:0; margin:0}
+.research-signals li {display:flex; flex-wrap:wrap; gap:.2rem 1rem; padding:.45rem 0; border-top:1px solid var(--line)}
+.research-signals strong {flex:0 1 11rem; font-weight:650}
+.research-signals span:first-of-type {flex:0 1 8rem}
+.research-signals span {color:var(--dim)}
 .error {color:var(--error)}
 #status:empty {display:none}
 #inspection-indicator {padding:.6rem 1rem; background:var(--tint); border-inline-start:.2rem solid var(--accent); font-weight:650}
@@ -82,6 +91,9 @@ legend {max-width:100%; padding-inline:.35rem; font-weight:650}
   header {gap:1rem}
   #options {font-size:.92rem}
 }
+@media(max-width:44rem){
+  .research-counts {grid-template-columns:repeat(2,minmax(0,1fr))}
+}
 @media(max-width:36rem){
   header {gap:.6rem; padding:.8rem 0}
   #options {width:100%; justify-content:space-between; gap:.25rem; font-size:.875rem}
@@ -90,4 +102,8 @@ legend {max-width:100%; padding-inline:.35rem; font-weight:650}
   .properties > div {grid-template-columns:1fr; gap:.15rem}
   nav {margin-bottom:1.1rem}
   h2 {font-size:1.18rem}
+}
+@media(max-width:26rem){
+  .research-signals strong {flex-basis:100%}
+  .research-signals span:first-of-type {flex-basis:auto}
 }

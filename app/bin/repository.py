@@ -525,8 +525,18 @@ def run(verifier, args):
 
 
 def main():
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    from storage_path import storage_path
+
     args = parse_args()
     try:
+        args.repository = storage_path(args.repository, relative=True)
+        if args.command == "add":
+            args.files = [storage_path(path, relative=True) for path in args.files]
+        if args.command == "restore":
+            args.destination = storage_path(args.destination, relative=True)
+        if args.command == "compare" and args.file is not None:
+            args.file = storage_path(args.file, relative=True)
         verifier = SimpleNamespace(**runpy.run_path(str(Path(__file__).with_name("page-package.py"))))
         result = run(verifier, args)
         print(json.dumps(result, indent=2))

@@ -17,7 +17,7 @@ from v1_core import Problem, canonical, digest, field, identifier, require
 
 MAX_SOURCES = 16
 MAX_SOURCE_BYTES = 16384
-MAX_SECONDS = 120
+MAX_SECONDS = 285
 SHUTDOWN_SECONDS = 8
 HEARTBEAT_SECONDS = 5
 MAX_INT = 2**53 - 1
@@ -100,8 +100,12 @@ class LocalAPI:
     """Use the V1 local adapter, preserving its grant, transaction and receipt checks."""
 
     def __init__(self, home, key_file):
-        self.home = home
-        require(home.is_absolute() and home.resolve() == home, "Absolute private instance required.")
+        from storage_path import instance_path, storage_path
+        try:
+            self.home = instance_path(home)
+            storage_path(key_file)
+        except ValueError as exc:
+            raise Problem(400, "Absolute private paths required.") from exc
         require(key_file.is_absolute(), "Absolute key file required.")
         with os.fdopen(os.open(key_file, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK), "rb") as source:
             data = os.fstat(source.fileno())
@@ -424,6 +428,16 @@ class Runner:
                         "Operational report was not accepted.", 409)
             except (KeyboardInterrupt, Exception):
                 outcome = dict(outcome, status="reconcile", report="unconfirmed")
+        if mode == "codex" and self.claimed:
+            if self.article:
+                home = self.team["worker"].home
+            else:
+                home = getattr(self.api, "home", None)
+            if home:
+                from v1_feedback import conclude
+                conclude(home, identity=[self.attempt_id, self.generation],
+                         role="worker" if self.article else "author",
+                         outcome="success" if outcome["status"] == "completed" else "failed")
         if self.provider_telemetry:
             outcome["providerTelemetry"] = self.provider_telemetry
         return outcome
@@ -438,6 +452,14 @@ def main():
     parser.add_argument("--mode", choices=MODES, default="dry-run")
     parser.add_argument("--fixture", type=Path)
     args = parser.parse_args()
+    from storage_path import instance_path, storage_path
+    try:
+        instance_path(args.home)
+        storage_path(args.key_file)
+        if args.fixture is not None:
+            storage_path(args.fixture)
+    except (ValueError, OSError) as exc:
+        parser.error(str(exc))
     if args.mode == "codex":
         import model_adapter
         if not model_adapter.check()["available"]:

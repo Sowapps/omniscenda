@@ -3,6 +3,7 @@ import json
 
 from requests_priority import default_policy, effective_priority
 from requests_store import Conflict, NotFound
+from storage_path import sqlite_path
 from v1_core import Context, Problem, digest, field, identifier, require
 from v1_decisions import authorize, controlling, open_review, save_update
 from v1_programmes import (LIVE_JOBS, PROTECTED_STATES, approved, capacity, check_capacity_binding, current,
@@ -20,10 +21,10 @@ class TargetIntake(Intake):
     """Reuse the request store already attached to this transport transaction."""
 
     def __init__(self, ctx):
-        path = ctx.home / "requests" / "requests.sqlite3"
+        path = sqlite_path(ctx.home / "requests" / "requests.sqlite3")
         attached = {row[1]: row[2] for row in ctx.db.execute("PRAGMA database_list")}
         if "intake" in attached:
-            require(attached["intake"] == str(path.resolve()), "Wrong request store.", 503)
+            require(attached["intake"] == str(path), "Wrong request store.", 503)
             self.path, self.shared = path, ctx.db
         else:
             super().__init__(ctx)

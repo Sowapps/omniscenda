@@ -10,6 +10,7 @@ import sys
 import time
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+from storage_path import instance_path, sqlite_path, storage_path
 from v1_core import Context, Problem, canonical, connect, digest, identifier, require
 from v1_contracts import DecimalText, TransportValidation
 from v1_supervision import READ_ACTIONS, is_supervisor
@@ -34,7 +35,7 @@ def identity(db, message, now):
     home = Path(message["home"])
     key = message.get("key")
     cookie = message.get("session")
-    founder = home / "keys" / "founder.key"
+    founder = storage_path(home / "keys" / "founder.key")
     root = None
     if not founder.is_symlink() and founder.is_file():
         stat = founder.stat()
@@ -182,7 +183,16 @@ def run(message, *, precondition=None):
     domain = identifier(data.pop("domain", "general"))
     start = time.monotonic()
     now = int(time.time())
-    db = connect(message["home"], migrate=op == "O23" and data.get("action") == "migrate")
+    preparation = data.get("action") if op == "O23" else None
+    if preparation in ("install", "migrate"):
+        try:
+            home = instance_path(message["home"])
+            storage_path(home / "data")
+            sqlite_path(home / "requests/requests.sqlite3")
+        except (OSError, ValueError) as error:
+            raise Problem(503, "Private instance required. Check the configured storage paths.") from error
+    db = connect(message["home"], migrate=preparation == "migrate",
+                 initialize=preparation in ("install", "migrate"))
     actor = {"id": "anonymous", "kind": "visitor"}
     target = data.get("id", "")
     if not isinstance(target, str) or not re.fullmatch("[a-zA-Z0-9_.:-]{1,128}", target):

@@ -2,6 +2,7 @@
 from v1_core import Problem, field, require
 
 
+QUESTION_LIMIT = 1024
 STATES = ("covered", "essential", "optional", "uncertain", "excluded")
 GUIDE = (
     " Independently assess the adequacy of the article for the subject, including significant omissions. "
@@ -21,7 +22,7 @@ def key(text):
 
 def questions(value):
     require(isinstance(value, list) and 1 <= len(value) <= 12, "Expected 1 to 12 coverage questions.")
-    items = [field({"question": text}, "question", 320).strip() for text in value]
+    items = [field({"question": text}, "question", QUESTION_LIMIT).strip() for text in value]
     require(len({key(q) for q in items}) == len(items), "Duplicate coverage question.")
     return items
 
@@ -44,7 +45,7 @@ def findings(rows, plan, claims):
     for row in rows:
         require(isinstance(row, dict) and row.keys() == {"question", "status", "claimIds", "reason"},
                 "Invalid coverage fields.")
-        question = key(field(row, "question", 320))
+        question = key(field(row, "question", QUESTION_LIMIT))
         require(question not in seen and row["status"] in STATES, "Invalid or duplicate coverage finding.")
         seen.add(question)
         field(row, "reason", 500)

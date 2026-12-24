@@ -1,5 +1,63 @@
 # Acquisition policy and scale
 
+## Original reports linked by publishers
+
+Follow relevant references from reviewed material. Prioritize untried documents. On repair require new topical evidence before another paid turn, ignore cosmetic changes and preserve earlier supporting passages when still verifiable. Preserve publisher restrictions. Apply the existing media isolation, page and resource limits to optional PDF research. Retain locators and evidence digests, never serve the downloaded file as an asset or keep publisher text as a private note. Decline unsupported inputs without disabling HTML discovery. Require the same independent verification as for any other document.
+
+## Reconcile an existing source verdict
+
+Keep the original assessment and all its reservations. Do not equate document or origin counts with completeness. Confirm that duplicate settlement never generates another call and that a change in response or dossier prevents settlement.
+
+## Rechecking a changed publisher edition
+
+Keep edition identities and usage decisions distinct across rechecks. Preserve the refusal if evidence no longer supports a required explanation. Never retry a settled editorial judgment through the evidence recovery path.
+
+## Publisher selection by region
+
+Compare actual research and review costs with the grouped offline baseline. Monitor provider failures, document quality, declined publishers and repeat work. Preserve refusals even when the theoretical minimum budget is available.
+
+## Grouped work and independent editorial judgments
+
+Measure the grouping benefit on actual authorizations. A clean overlap check alone cannot certify original expression. Keep sparse, stale and contradictory evidence ineligible. Retain the prior decision when a dossier changes. Confirm successful transport on an independently approved real revision before counting a pilot as delivered.
+
+## Commission budgets and production efficiency
+
+Distinguish the experimental ceiling of a single pilot from production budgets. Minimize model calls per approved revision. Discover and screen public sources with application code first, group overlapping research, reuse attributable completed work, stop retries without substantive new evidence and reserve separate final judgments. Count failures. Measure token use and latency by stage, keep missing provider observations explicit, and qualify typical costs against actual accepted results before broad activation. An explicit budget amendment must preserve the initial authorization, exact subject and all earlier charges. A hold never clears through a budget change alone.
+
+## Independent clearance before drafting
+
+Keep primary attribution and sufficiency separate. The first-hand classification is still a review judgement. Test mismatched clearance, missing originals and unresolved contradictions even with affirmative votes. Require a live approved outcome before expanding to further subjects.
+
+## Independent evidence checks and progress
+
+Keep the hold until essential gaps are resolved. Validate all source editions and retained notes independently, including significant measurements in tables. A refusal proves the control ran. Live approval and delivery require separate evidence. Keep oversized assignments and insufficient budgets visible without dropping questions or bypassing verification.
+
+## Research worker and source assessment
+
+Exercise the whole pipeline against a live subject. Check source families, changed documents, contradictory measurements and important gaps across thematic batches. Preserve explicit pending work at budget boundaries. The [worker](../../../app/manual/investigate.md) is the implementation under qualification. Independent proof of final coverage, Git projection and hosted activation remain separate.
+
+## Cited introduction extensions
+
+Preserve every old edition, structured field and compatible variant when extending a lead. Require distinct review of the introduction and full proposed article before enabling this projection for research. Verify Git projection, refresh and evidence withdrawal for actual additions.
+
+## Research provider boundary
+
+Keep web activity confined to explicitly commissioned research. An available account cannot substitute for observed search, consultation and independent evaluation. Keep provider receipts separate from public references.
+
+## Revision provenance
+
+Preserve the distinction between an applied decision and an observed autonomous search. Compare the lead, prose, structured material and relationships separately. Preserve attribution when moving an edition to history. An old single-assertion submission format and bounded transport must never dictate the depth of a commissioned article.
+
+## Application-led research
+
+Start from an authorized subject and revision. The application owns discovery, research, writing and decisions. A supervisor can observe, schedule and transport approved results. A supplied packet, an external assignment or a successful import never proves autonomous research. Audit each revision against actual receipts, retain unknowns and identify artificial editorial limits separately for the lead and the whole article.
+
+Use the authorized ordinary Codex login where enabled, with isolated turns, no account changes, no local tools and scoped public web search. Preserve explicit isolated provisioning. Measure calls including failures, elapsed time, usage, context and compactions where observed. Reconcile interruptions before retries. Never place application state, inputs or fallback instances in the operator workspace. Keep disposable cache under var/ separate from durable records and preserve existing instances on migration.
+
+Maintain general, discipline, specialty and regional starting references and seek new sources including original bibliography entries. Link profiles to source subjects, editions and passages. Distinguish discoverability, reliability for a claim and permissible use. Replace unsuitable sources. Map shared origins. Expand subject, type and discipline questions in bounded batches. Preserve uncovered questions across limits. Budget exhaustion leaves work pending.
+
+Acceptance requires actual online discovery, [independent assessment](decisions.md#independent-assessment), approved application, verified repository handoff and a reader check of both revisions. Record outstanding scope at each stage.
+
 ## Relevant coverage and enrichment
 
 Assess the important questions raised by a subject against the evidence available for that subject. A concise answer can be complete. Counts of words, sources, links or headings cannot certify this. Distinguish an essential omission, an optional extension, an explicit uncertainty and a justified exclusion. Require support for substantive explanations, context, meaningful comparisons and connections. Flag an unexplained measurement when it matters. Preserve the difference between a verified fact and a suggested research question.

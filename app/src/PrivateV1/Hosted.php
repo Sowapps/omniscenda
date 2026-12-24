@@ -27,15 +27,17 @@ final class Hosted
             || (!$probe && !$request->isSecure())) {
             return new JsonResponse(['error'=>'Invalid request origin.'], 403);
         }
-        if ($home === '' || $home === '/' || realpath($home) !== $home
-            || str_starts_with($home . '/', dirname(__DIR__, 2) . '/')
+        if (str_starts_with($home . '/', dirname(__DIR__, 2) . '/')
             || fileowner($home) !== posix_geteuid() || (fileperms($home) & 0777) !== 0700
             || !is_writable($home)) {
             return $unavailable;
         }
+        if (!is_dir(StoragePath::check($home . '/keys'))) {
+            return $unavailable;
+        }
         foreach (['/application.sqlite','/requests/requests.sqlite3','/data/state.json'] as $name) {
-            $path = $home . $name;
-            if (realpath($path) !== $path || !is_file($path) || !is_readable($path)) {
+            $path = StoragePath::check($home . $name);
+            if (!is_file($path) || !is_readable($path)) {
                 return $unavailable;
             }
         }

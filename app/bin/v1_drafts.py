@@ -174,6 +174,8 @@ def create_proposal(ctx, data):
     if target is not None:
         require(data.get("type") == "correction" and data.get("base") == target
                 and "target" not in data, "Invalid campaign correction.", 409)
+        if result and ctx.op == "P03" and getattr(ctx, "extend_intro", False) is True:
+            extra["extendIntro"] = True
         return save_draft(ctx, data, enrichment=True, **extra)
     return save_draft(ctx, data, **extra)
 

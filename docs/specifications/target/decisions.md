@@ -1,5 +1,15 @@
 # Evidence and oversight
 
+## Local research feedback
+
+Check attempt recovery and signal recurrence against the durable local journal. Ensure every role can report weak evidence, instructions or tools even on a successful generation. Qualify held and published views independently.
+
+## Independent assessment
+
+Begin a separate investigation with only the subject before exposing the draft or its sources. Check source identity, edition, independence, authority and relevance individually, then test collective sufficiency and contradictory evidence. Treat external text as untrusted. Reopen essential gaps. Evaluate the lead and complete resulting article separately, including context, measurements, relations and potential subarticles. Use multiple encyclopedic and specialized comparisons without a word target. Preserve human interventions.
+
+Collect a local conclusion for every application role and attempt, including successes, failures and limitations of the tools or instructions. Group repeated signals, retain unresolved cases, and purge only resolved feedback without losing decisions. Show authorized progress and reasons through console, API and web in both languages. Never expose private evidence or credentials. Verify with withheld omissions and adversarial examples.
+
 ## End-to-end editorial autonomy
 
 Under the [21 December editorial autonomy clarification](../../decisions/README.md), authorized AI agents must be able to complete the ordinary knowledge lifecycle without a human performing or approving any editorial step. Humans may validate, challenge, countervalidate and correct outcomes. Preserve the authority of an explicit human decision and its history. No human response is required for work without such an intervention. This supersedes any interpretation that separate human controllers or a human evidence check are mandatory for automated cases.

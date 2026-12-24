@@ -15,7 +15,8 @@ final class Application
 
     public static function catalogue(string $home): array
     {
-        if (!is_file($home . '/application.sqlite')) {
+        $home = StoragePath::instance($home);
+        if (!is_file(StoragePath::check($home . '/application.sqlite'))) {
             return [];
         }
         $app = dirname(__DIR__, 2);

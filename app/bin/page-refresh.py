@@ -297,6 +297,9 @@ def refresh(verifier, destination, before, after, data):
 
 
 def run(report):
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    from storage_path import storage_path
+
     parser = CommandLine(description=__doc__.splitlines()[0])
     parser.add_argument("previous", type=Path, help="previous UTF-8 package")
     parser.add_argument("current", type=Path, help="current UTF-8 package")
@@ -305,7 +308,11 @@ def run(report):
     parser.add_argument("--expected-digest", metavar="HEX", help="expected manifest SHA-256 of current")
     try:
         args = parser.parse_args()
-    except ValueError:
+        args.previous = storage_path(args.previous, relative=True)
+        args.current = storage_path(args.current, relative=True)
+        if args.refresh is not None:
+            args.refresh = storage_path(args.refresh, relative=True)
+    except (OSError, ValueError):
         report["code"] = "invalid_arguments"
         return 2
     if args.expected_digest is not None and not HEX_DIGEST.fullmatch(args.expected_digest):

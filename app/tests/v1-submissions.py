@@ -111,6 +111,7 @@ class Submissions(unittest.TestCase):
         (self.home / "data").mkdir(mode=0o700)
         (self.home / "data/state.json").write_text("{}", encoding="ascii")
         RequestStore(self.home)
+        connect(self.home).close()
         self.serial = 0
 
         actions = ["A19", "A20", "A21", "A22", "P01", "P02", "P03", "P04", "P05", "P06", "P07",

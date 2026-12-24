@@ -47,7 +47,7 @@ final class Http
     public static function serve(Request $request, string $home, bool $hosted = false): void
     {
         try {
-            $result = self::route($request, $home, $hosted);
+            $result = self::route($request, StoragePath::instance($home), $hosted);
         } catch (JsonException) {
             $result = new JsonResponse(['error'=>'Invalid JSON request.'], 400);
         } catch (DomainException $error) {

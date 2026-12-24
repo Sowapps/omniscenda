@@ -24,6 +24,7 @@ PERSON = {"id": "person-1", "revision": 1, "title": "Emile Beaumont", "type": "p
 class WorkerReadingTest(unittest.TestCase):
     def setUp(self):
         self.home = self.enterContext(tempfile.TemporaryDirectory(dir=Path.cwd()))
+        connect(self.home).close()
         self.enterContext(patch.dict("os.environ", {"OS_READER_MODE": "restricted"}))
         self.enterContext(patch("v1_api.time.time", return_value=NOW))
         _actor_operations.cache_clear()

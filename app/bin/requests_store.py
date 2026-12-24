@@ -234,10 +234,13 @@ class RequestStore:
     """Store private receipts by trusted actor ID and keep shared work separately."""
 
     def __init__(self, home: Path):
-        directory = Path(home).absolute() / "requests"
+        from storage_path import instance_path, sqlite_path, storage_path
+
+        # This constructor explicitly provisions a request store.
+        directory = storage_path(instance_path(home, new=True) / "requests")
+        self.path = sqlite_path(directory / "requests.sqlite3")
         directory.mkdir(mode=0o700, parents=True, exist_ok=True)
         self._check_private(directory, stat.S_ISDIR)
-        self.path = directory / "requests.sqlite3"
         try:
             fd = os.open(self.path, os.O_CREAT | os.O_EXCL | os.O_WRONLY, 0o600)
         except FileExistsError:
@@ -265,6 +268,9 @@ class RequestStore:
 
     @contextmanager
     def _transaction(self, *, write=False) -> Iterator[sqlite3.Connection]:
+        from storage_path import sqlite_path
+
+        sqlite_path(self.path)
         db = sqlite3.connect(self.path.as_uri() + "?mode=rw", uri=True, timeout=10,
                              isolation_level=None)
         db.row_factory = sqlite3.Row

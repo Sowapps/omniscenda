@@ -5,8 +5,12 @@ import os
 from pathlib import Path
 import re
 import stat
+import sys
 import tempfile
 import time
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from storage_path import storage_path
 
 MAX_DOCUMENT = 262144
 ID = re.compile(r"[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}")
@@ -29,7 +33,7 @@ def encode(value):
 
 
 def directory(path, create=False):
-    require(path.is_absolute() and path.resolve() == path, "Expected an absolute path without links.")
+    path = storage_path(path)
     if create:
         path.mkdir(mode=0o700, exist_ok=True)
     s = path.lstat()
@@ -39,6 +43,7 @@ def directory(path, create=False):
 
 
 def read(path, limit=MAX_DOCUMENT):
+    path = storage_path(path, relative=True)
     fd = os.open(path, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK)
     try:
         s = os.fstat(fd)
@@ -107,7 +112,7 @@ def main():
     parser.add_argument("--wait", type=int, default=60)
     args = parser.parse_args()
     require(0 <= args.wait <= 600, "Wait must be between 0 and 600 seconds.")
-    root = Path.cwd()
+    root = storage_path(Path.cwd())
     if args.command == "receive":
         result = receive(root, args.wait)
     else:

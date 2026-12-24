@@ -12,6 +12,8 @@ import unittest
 APP = Path(__file__).resolve().parents[1]
 CONFIG = APP / "config"
 SCHEMA = CONFIG / "parameters.json"
+sys.path.insert(0, str(APP / "bin"))
+from v1_core import connect
 
 
 def no_duplicates(pairs):
@@ -256,6 +258,7 @@ class Contracts(unittest.TestCase):
             credential = home / "keys/founder.key"
             credential.touch(mode=0o600)
             credential.write_text(key, encoding="ascii")
+            connect(home).close()
 
             def invoke(op, fields, *, path=None, cli=False, credential=key, token=None, status=200):
                 result = subprocess.run(

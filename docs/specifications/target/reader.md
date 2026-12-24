@@ -1,5 +1,9 @@
 # Reader and page evolution
 
+## Reader cache recovery
+
+Keep private-store errors distinct from cache misses. Exercise warm, cold, corrupted, expired and concurrent reads on cache changes. Check hosted behavior separately before making deployment claims. [Current contract](../current/operations.md#reader-cache-recovery).
+
 ## Representative visual examples
 
 Maintain the [example inventory](../current/web.md) with every new view. Add new alternate states alongside the code, including protected access, menus, errors and recovery. Make full captures accessible from compact private review boards. Keep human review separate from automated layout checks. Verify hosted access separately.

@@ -6,6 +6,7 @@ from http.client import HTTPConnection
 from http.cookies import SimpleCookie
 import json
 import os
+import sys
 from pathlib import Path
 import secrets
 from selectors import DefaultSelector, EVENT_READ
@@ -17,6 +18,9 @@ import unittest
 
 
 APP = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(APP / "bin"))
+from v1_core import connect
+
 HOST = "127.0.0.1"
 REQUESTS = "/v1/knowledge-requests"
 
@@ -109,6 +113,7 @@ class HandoffTest(unittest.TestCase):
                 return json.loads(body), response.headers
 
     def test_browser_request_continues_in_console(self):
+        connect(self.home, initialize=True).close()
         founder = self.credential("founder")
         owner_id, owner = self.register(founder, "requester", ["A19", "A20", "A21", "A22"])
         other_id, other = self.register(founder, "other", ["A21", "A22"])
