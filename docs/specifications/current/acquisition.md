@@ -1,5 +1,9 @@
 # Acquisition and decisions
 
+## Correction measurement
+
+Separate earlier author and opinion costs from new calls on a resumed investigation. The cumulative limit includes every previous editorial attempt except a proven pre-dispatch failure. Repeated corrections use the [consolidated review](decisions.md#consolidated-editorial-follow-up) and require new approval of the complete revision. A supervisor allocating a shared budget must account for all simultaneous reservations. No unused allowance is an instruction to spend it.
+
 ## Title-only live creation
 
 OS reserves an explicit cumulative editorial allowance separately from the initial author call. Without it the manuscript stays private. One editorial request permits assessment only. Two requests allow review and validation. After an adverse opinion the application only starts another correction if the remaining authorized requests cover a writer, reviewer and validator. Earlier calls count on every resume. If material objections remain or validation cannot finish, the candidate stays pending. OS records per-role research and costs. On correction, previously unselected passages from a new read of the same URL, content digest and license are verified separately. A wider selection requires a new evidence registration. Automatic evidence checks do not decide editorial merit.

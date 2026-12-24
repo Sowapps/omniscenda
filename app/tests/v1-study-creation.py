@@ -50,6 +50,9 @@ class CreationStudy(StudyFixture):
                 usage.update(requests=1,total_tokens=200)
                 if research.study.state["role"]=="author":
                     self.assertTrue(data["findings"])
+                    self.assertEqual(data["checklist"],["Préciser la position."])
+                    if research.study.parent.state["editorial"].get("retired", [])[-1]["role"]=="author":
+                        self.assertIn("technicalRejection",data)
                     revised=data["article"]
                     extra=research.dispatch("os_read",dict(focus="land",document="https://new.example.org/"))
                     revised["lead"]["references"].append(next(iter(extra["passages"])))

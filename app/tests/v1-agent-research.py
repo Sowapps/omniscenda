@@ -322,6 +322,11 @@ class Agent(fixture["StudyFixture"]):
                 if role=="author":
                     data=json.loads(prompt)
                     self.assertTrue(data["findings"])
+                    expected=["Préciser le constat."]
+                    if len(steps)==4:
+                        expected.append("Détailler les limites.")
+                    self.assertEqual(data["checklist"],expected)
+                    self.assertNotIn("corrections", data["findings"]["editorial"])
                     kwargs["usage"].update(requests=1,total_tokens=200)
                     q=data["article"]
                     if len(steps)==4:
@@ -336,7 +341,13 @@ class Agent(fixture["StudyFixture"]):
                     return q
                 response=opinion(prompt,schema,model,effort,seconds,**kwargs)
                 if len(steps) in (1,3):
-                    response.update(decision="revise",corrections=["Préciser le constat."])
+                    issues = ["Préciser le constat."] if len(steps)==1 else [
+                        "Préciser  le constat.", "Détailler les limites."]
+                    response.update(decision="revise",corrections=issues)
+                if len(steps) >= 5:
+                    data=json.loads(prompt)
+                    self.assertEqual(data["checklist"],["Préciser le constat.", "Détailler les limites."])
+                    self.assertNotIn("findings",data)
                 return response
             with patch.object(research,"load_host",side_effect=fake_load):
                 prior=cycle(study,team,config,2,invoke=repair,existing=True)
@@ -367,6 +378,17 @@ class Agent(fixture["StudyFixture"]):
                 opinion_step = study.state["editorial"]["steps"][-1]
                 view = manuscript(study.state)
                 self.assertTrue(inspected(opinion_step,view))
+                event=opinion_step["agentActions"][0]
+                seen=opinion_step["agentReads"][event["document"]]
+                with patch.dict(seen,document="different"), patch.dict(event,sha256="different"):
+                    self.assertTrue(inspected(opinion_step,view))
+                    # Same numerical witnesses alone are never a text match.
+                    with patch.dict(event["segments"], {k:digest("different words") for k in event["segments"]}):
+                        self.assertFalse(inspected(opinion_step,view))
+                    with patch.dict(seen,title="Different source"):
+                        self.assertFalse(inspected(opinion_step,view))
+                    with patch.dict(event["segments"],clear=True):
+                        self.assertFalse(inspected(opinion_step,view))
                 with patch.dict(opinion_step["agentReads"],clear=True):
                     self.assertFalse(inspected(opinion_step,view))
                 with patch.dict(opinion_step["agentActions"][0],sha256="wrong"):
