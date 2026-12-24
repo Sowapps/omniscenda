@@ -1,5 +1,15 @@
 # Acquisition policy and scale
 
+## Application-led research
+
+Start from an authorized subject and revision. The application owns discovery, research, writing and decisions. A supervisor can observe, schedule and transport approved results. A supplied packet, an external assignment or a successful import never proves autonomous research. Audit each revision against actual receipts, retain unknowns and identify artificial editorial limits separately for the lead and the whole article.
+
+Use the authorized ordinary Codex login where enabled, with isolated turns, no account changes, no local tools and scoped public web search. Preserve explicit isolated provisioning. Measure calls including failures, elapsed time, usage, context and compactions where observed. Reconcile interruptions before retries. Never place application state, inputs or fallback instances in the operator workspace. Keep disposable cache under var/ separate from durable records and preserve existing instances on migration.
+
+Maintain general, discipline, specialty and regional starting references and seek new sources including original bibliography entries. Link profiles to source subjects, editions and passages. Distinguish discoverability, reliability for a claim and permissible use. Replace unsuitable sources. Map shared origins. Expand subject, type and discipline questions in bounded batches. Preserve uncovered questions across limits. Budget exhaustion leaves work pending.
+
+Acceptance requires actual online discovery, [independent assessment](decisions.md#independent-assessment), approved application, verified repository handoff and a reader check of both revisions. Record outstanding scope at each stage.
+
 ## Relevant coverage and enrichment
 
 Assess the important questions raised by a subject against the evidence available for that subject. A concise answer can be complete. Counts of words, sources, links or headings cannot certify this. Distinguish an essential omission, an optional extension, an explicit uncertainty and a justified exclusion. Require support for substantive explanations, context, meaningful comparisons and connections. Flag an unexplained measurement when it matters. Preserve the difference between a verified fact and a suggested research question.
