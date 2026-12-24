@@ -1,0 +1,248 @@
+"""Reproduce blocked acquisition boundaries without user files or live dispatch."""
+import json
+from pathlib import Path
+import runpy
+import sys
+import tempfile
+import unittest
+from unittest.mock import patch
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "bin"))
+import discovery
+from v1_core import Problem
+from v1_investigation import Investigation, public_status, live_status, private_json
+from v1_library import load_host, repair_selection
+from v1_research import prospect, correction_requests, REASSESS
+from v1_study_diagnostics import diagnose
+
+Response = runpy.run_path(str(Path(__file__).with_name("v1-report-pdf.py")))["Response"]
+ROOT = "https://agency.org/"
+
+
+class Diagnostic(unittest.TestCase):
+    def setUp(self):
+        self.home = Path(self.enterContext(tempfile.TemporaryDirectory()))
+        self.study = self.enterContext(Investigation(self.home, target=dict(id="example", revision=0),
+                                                    title="Sample", limit=8))
+        self.study.save(phase="held", pending=[dict(leads=[], questions=["Private question"])],
+                        questions=["A?"], essential=["A?"], completed=1, assessment={"questions": []})
+        private_json(self.home/"commission.json", dict(commission=self.study.identity))
+
+    def test_read_only_offline_and_no_false_completion(self):
+        study = self.study
+        url = ROOT+"private/path"
+        event = dict(status="completed", action="publisherRead", urls=[url])
+        coverage = [dict(question="A?", status="essential", reason="Private objection")]
+        def opinion(role, revision):
+            return dict(status="done", role=role, stage=f"editorial-{role}-{revision}",
+                        reply=dict(coverage=coverage))
+        study.save(consultations=[dict(host="agency.org", errors={"http-404": 1}, pages=[dict(url=url)])],
+                   turns=[dict(stage="study-blind", status="failed", events=[event]),
+                          dict(stage="study-map", status="done", events=[event], transport="collector"),
+                          opinion("author",1), opinion("reviewer",1), opinion("author",2)])
+        before = study.path.read_bytes()
+        result = live_status(self.home, study.identity, diagnose=True)
+        self.assertEqual(study.path.read_bytes(), before)
+        self.assertNotIn("private", json.dumps(result).lower())
+        self.assertEqual(result["observedSearches"], 0)
+        self.assertEqual(result["client"]["failed"], 1)
+        self.assertEqual(result["documents"], dict(opened=1, supplied=1, retained=0))
+        self.assertEqual(result["hosts"]["agency.org"]["legacyBatches"], 1)
+        self.assertEqual(result["revisions"], [dict(requested=1, writerResponse=dict(essential=1))])
+        self.assertEqual(result["coverage"], dict(required=1, author=0, reviewer=None,
+                                                   validator=None, published=False))
+        self.assertEqual(public_status(study.state)["questionsWithBasis"], 1)
+        with self.assertRaises(Problem):
+            live_status(self.home, dict(study.identity, title="Other"), diagnose=True)
+
+    def test_search_is_scoped_and_uses_only_observed_admissible_urls(self):
+        def answer(prompt, schema, model, effort, seconds, *, web, usage, searches, **options):
+            self.assertTrue(web)
+            self.assertNotIn("Private", prompt)
+            usage.update(requests=1)
+            searches.append(dict(action="search", status="completed", queries=["Sample"],
+                                 urls=[ROOT+"sample", ROOT, "https://other.org/unknown", ROOT+"q?data=1"]))
+            searches.append(dict(action="openPage", status="started", urls=[ROOT+"unfinished"]))
+            return dict(signal="none")
+        with patch("v1_research.seeds",return_value=dict(publishers=["agency.org"])), \
+                patch("model_adapter.invoke", side_effect=answer) as send, \
+                patch("v1_library.research_pages", return_value=[dict(url=ROOT+"sample")]) as collect:
+            result = prospect(self.study)
+            collect.assert_called_once_with(self.study, [ROOT+"sample"])
+            self.assertEqual(result["newDocuments"], 1)
+            self.assertEqual(prospect(self.study), result)
+            send.assert_called_once()
+            self.assertEqual(diagnose(self.study.state)["observedSearches"], 1)
+            self.assertNotIn("notes", self.study.state)
+
+    def test_no_search_receipt_no_leads(self):
+        def answer(*args, usage, **kwargs):
+            usage.update(requests=1)
+            return dict(signal="none")
+        with patch("model_adapter.invoke", side_effect=answer) as send:
+            for _ in range(2):
+                with self.assertRaisesRegex(Problem, "No observed search"):
+                    prospect(self.study)
+            send.assert_called_once()
+
+    def test_no_redispatch_on_transport_failure(self):
+        with patch("model_adapter.invoke", side_effect=RuntimeError("test")) as send:
+            with self.assertRaises(RuntimeError):
+                prospect(self.study)
+            with self.assertRaisesRegex(Problem, "previous search failure"):
+                prospect(self.study)
+            send.assert_called_once()
+
+    def test_known_failure_and_unknown_details(self):
+        from v1_study_diagnostics import failure
+        self.assertEqual(failure(RuntimeError("private")), "unclassified")
+        with patch("model_adapter.invoke", side_effect=RuntimeError(
+                "Provider unavailable (codex_live_search_missing).")), self.assertRaises(RuntimeError):
+            prospect(self.study)
+        self.assertEqual(diagnose(self.study.state)["failures"], {"codex_live_search_missing": 1})
+
+    def test_staged_verification_requires_a_closed_round(self):
+        from v1_research import consolidate
+        study = self.study
+        study.save(turns=[dict(stage="study-"+str(i),status="done") for i in range(6)])
+        with patch("v1_library.repair_pages") as collect:
+            with self.assertRaises(Problem):
+                consolidate(study, evidence_only=True)
+            study.save(blocked="further-research", rounds=[dict(notes=[])], editorialNeeds={"gaps":["A?"]})
+            with self.assertRaises(Problem):
+                consolidate(study)
+            collect.assert_not_called()
+            collect.return_value = ([], [])
+            self.assertFalse(consolidate(study, evidence_only=True))
+            self.assertEqual(study.remaining(), 2)
+
+    def test_staged_correction_can_resume_without_repeating_assessment(self):
+        self.verify_objection(staged=True)
+
+    def test_reassess_objection_with_new_basis_without_approval(self):
+        self.verify_objection(staged=False)
+
+    def verify_objection(self, staged):
+        from v1_research import assess
+        study = self.study
+        old = dict(passage="passage: Existing fact", url=ROOT)
+        notes = [dict(passage=text, url=url, title="Title", origin=url, lens="primary", edition="v1")
+                 for text, url in [("Existing fact", ROOT), ("New observation", "https://second.org/fact")]]
+        study.save(blind={}, discovery={}, outline={}, notes=[old], rounds=[dict(notes=[old])],
+                   editorialNeeds=dict(findings=[dict(role="validator", question="A?", reason="Uncertain",
+                                                      claimIds=["test-obsolete-id"])]),
+                   consolidated=dict(notes=notes, excluded=[], omissions=[], conflicts=[]))
+        sources = [dict(index=i, retain=True, sameSubject=True, currentForUse=True, reliableForUse=True,
+                        permitted=True, safe=True, primaryForUse=True, circular=False, independentOrigin=n["url"],
+                        assessment="Reviewed") for i, n in enumerate(notes)]
+        reply = dict(reviewScope="writing-evidence", sources=sources, signal="none", repairs=[],
+                     questions=[dict(question="A?", essential=True, basis=[1], reason="Uncertainty recorded",
+                                     resolution="documented-limit")],
+                     draftingDecision="approve", draftingReason="For writing only")
+        if staged:
+            study.state["consolidated"]["batch"] = "case-one"
+            study.save(evidenceStep="case-one")
+        def verify(worker, stage, role, data, schema, **options):
+            self.assertIs(schema, REASSESS)
+            self.assertEqual(role, "validator")
+            self.assertEqual(data["changedNoteIndices"], [1])
+            self.assertNotIn("test-obsolete-id", json.dumps(data))
+            prior = [dict(stage="study-old", status="done") for i in range(7)] if staged else []
+            worker.save(turns=prior+[dict(stage=stage, role=role, status="done", attempt="new", reply=reply)])
+            return reply, []
+        with patch("v1_library.recheck", return_value=None), patch("v1_research.consult", side_effect=verify):
+            self.assertEqual(assess(study), not staged)
+        if staged:
+            from v1_research import settle
+            self.assertFalse(settle(study))
+            self.assertIn("capacity", public_status(study.state)["blockers"])
+            study.authorize = lambda: None
+            study.amend("more", 11)
+            self.assertIn("resume-review", public_status(study.state)["blockers"])
+            self.assertTrue(settle(study))
+            self.assertTrue(settle(study))
+            self.assertEqual(study.remaining(), 3)
+        result = diagnose(study.state)
+        self.assertFalse(result["coverage"]["published"])
+        self.assertEqual(result["questions"][0]["resolution"], "documented-limit")
+        self.assertEqual(result["questions"][0]["changedBasis"], 1)
+        study.save(assessedNotes=notes[:1])
+        self.assertIsNone(diagnose(study.state)["questions"][0]["changedBasis"])
+        sources[1]["permitted"] = False
+        self.assertEqual(public_status(study.state)["questionsWithBasis"], 0)
+
+    def test_preserve_editorial_budget(self):
+        self.study.save(turns=[dict(stage="study-"+str(i),status="done") for i in range(3)])
+        with patch("model_adapter.invoke") as send, self.assertRaises(Problem):
+            prospect(self.study)
+        send.assert_not_called()
+
+    def test_check_consumes_only_one_stranded_slot_without_retry(self):
+        def answer(*args, usage, searches, **kwargs):
+            usage.update(requests=1)
+            searches.append(dict(action="search", status="completed", queries=["Sample"], urls=[]))
+            return dict(signal="none")
+        turns = [dict(stage="study-"+str(i), status="done") for i in range(3)]
+        self.study.save(turns=turns, blocked="further-research", rounds=[dict(notes=[])])
+        with patch("model_adapter.invoke", side_effect=answer) as send:
+            with self.assertRaises(Problem):
+                prospect(self.study, check=True)
+            send.assert_not_called()
+            self.study.save(turns=turns+[dict(stage="study-old", status="done")])
+            with self.assertRaises(Problem):
+                prospect(self.study)
+            saved = prospect(self.study, check=True)
+            self.assertEqual(prospect(self.study, check=True), saved)
+            self.assertEqual(prospect(self.study), saved)
+            self.assertEqual(self.study.remaining(), 3)
+            send.assert_called_once()
+
+    def test_separate_sitemap_and_page_failure(self):
+        with patch.object(discovery, "HTTPSConnection") as https:
+            https.return_value.getresponse.side_effect = [
+                Response(b"User-agent: *", "text/plain"),
+                Response(b'<html><body><a href="/reference">Guidelines</a></body></html>', "text/html"),
+                Response(b"", "text/xml", status=404),
+                Response(b'<a href="/sample">Sample data</a>', "text/html"),
+                Response(b'<p>Sample text for a sufficiently long public and visible paragraph.</p>', "text/html")]
+            pages, errors, checks = load_host(("agency.org", [ROOT], "Sample"))
+        self.assertEqual(errors, {"http-404":1})
+        self.assertEqual([p["url"] for p in pages], [ROOT+"sample"])
+        self.assertEqual([a["result"] for a in checks if a["step"]=="sitemap"], ["http-404"])
+        self.assertEqual(checks[-1]["step"], "document")
+        self.assertEqual(checks[-1]["result"], "received")
+
+    def test_normalized_root_is_fetched_once_across_repair_steps(self):
+        from v1_library import research_pages
+        with patch("v1_library.load_host", return_value=([], {"http-404": 1}, [])) as fetch, \
+                patch("v1_library.starters",return_value=[ROOT]), \
+                patch("v1_library.region", return_value={}), \
+                patch("v1_library.seeds",return_value={"publishers":["agency.org"]}):
+            research_pages(self.study, [ROOT.rstrip("/")])
+            research_pages(self.study, [ROOT.rstrip("/")])
+            fetch.assert_called_once()
+
+    def test_bad_policy_is_not_a_missing_publication(self):
+        with patch.object(discovery, "HTTPSConnection") as https:
+            https.return_value.getresponse.return_value = Response(b"<html></html>", "text/html")
+            pages, errors, checks = load_host(("agency.org", [ROOT], "Sample"))
+            self.assertFalse(pages)
+            self.assertEqual([(a["step"],a["result"]) for a in checks], [("policy","response-type")])
+            self.assertEqual(https.return_value.request.call_count, 1)
+
+    def test_no_prior_ids_in_research_questions(self):
+        needs = dict(findings=[dict(question="A?", reason="What changed?", role="reviewer", claimIds=["stale"])])
+        self.assertNotIn("stale", json.dumps(correction_requests(dict(editorialNeeds=needs))))
+        self.assertIn("resolution", REASSESS["properties"]["questions"]["items"]["required"])
+
+    def test_off_topic_documents_do_not_starve_evidence(self):
+        page = dict(url=ROOT, title="Sample", paragraphs=[("1","Sample "*690)], links={})
+        unrelated = [dict(url=ROOT+str(i), title="Other", paragraphs=[("1","Other item")], links={})
+                     for i in range(60)]
+        material, new = repair_selection(self.study, [page, *unrelated])
+        self.assertEqual(new, {ROOT})
+        self.assertEqual(len(material), 1)
+
+
+if __name__ == "__main__":
+    unittest.main()

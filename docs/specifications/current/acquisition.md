@@ -1,5 +1,15 @@
 # Acquisition and decisions
 
+## Finding the cause of an incomplete acquisition
+
+The private [investigation worker](../../../app/manual/investigate.md#diagnosing-stalled-work) separates publisher access, excerpts supplied to successful turns, retained notes and independent coverage by question. Historical counts of references remain compatible. The Office shows retained references and distinct writer, reviewer and validator counts on the current draft. Unobserved opinions remain pending. A reference does not certify coverage.
+
+When a publisher index is missing, the collector can follow two public directory links within its original host and time allowance. It deduplicates equivalent root addresses and prioritizes specific outstanding findings. A separate live prospect request accepts only observed links and sends eligible ones through the normal reader. Previous refusals remain recorded.
+
+The independent evidence review on a correction distinguishes supported explanations, documented limits, partial answers, omissions, conflicts, rights and optional extensions. It receives the objections and positions of changed notes. Writers and readers reassess each core question against the current references. Reporting a limit never supplies an automatic approval.
+
+A closed request for further research can stage a two-turn evidence correction independently of the three-role campaign. A cleared result with insufficient remaining capacity remains held. The same terminal assessment can resume after explicit allocation without another source review. No ceiling changes automatically.
+
 ## Registration after further research
 
 For identical title, edition, locator and exact passage, a prior round supplies its original registration identity. A receipt miss, a different evidence ID, insufficient registered origins or lost authentication prevents reuse. The new assessment and its own independence, rights and coverage checks govern the new plan. A changed passage still follows normal registration.
@@ -126,7 +136,7 @@ On a held dossier OS can check previously untried links in supporting documents 
 
 ## Reconcile an existing source verdict
 
-A local settlement matches the final validator response to its exact note set. Repeated settlement leaves charges and refusals intact. The assessor and author may use different labels for one publisher. Overlapping origin identifications are merged to prevent double counting. Further prospecting prioritizes institutions outside the original encyclopedias and avoids repeatedly unavailable publishers.
+A local settlement matches the final validator response to its exact note set. Repeated settlement leaves charges and refusals intact. The assessor and author may use different labels for one publisher. Overlapping origin identifications are merged to prevent double counting. Further prospecting asks for original publications. Publisher access and note eligibility are checked separately.
 
 ## Rechecking a changed publisher edition
 

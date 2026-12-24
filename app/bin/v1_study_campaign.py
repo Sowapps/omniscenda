@@ -261,6 +261,7 @@ def question_evidence(report, references):
     selected = [r["index"] for r in report["sources"] if retained(r)]
     mapping = dict(zip(selected, references, strict=True))
     return [dict(question=q["question"], essential=q["essential"], finding=q["reason"],
+                 resolution=q.get("resolution", "unrecorded"),
                  evidenceIds=[mapping[i] for i in q["basis"] if i in mapping])
             for q in report["questions"]]
 
@@ -335,7 +336,16 @@ class EditorialProvider:
             "Do not require every cited work in a bibliography as a condition of treating a topic. "
             "Never state that an original has been checked on the strength of a secondary reference.")
         if state.get("editorialNeeds"):
-            payload["priorFindings"] = state["editorialNeeds"]
+            from v1_research import correction_requests
+            payload["priorFindings"] = correction_requests(state)
+            payload["task"] += (
+                " Check each objection separately. Retain the exact question, distinguishing the essential "
+                "reader need from specialist extensions. Explain a documented limitation with evidence and "
+                "assess the resulting explanation. Do not turn missing access into a factual conclusion. "
+                "When a compound question remains open, name only the unanswered essential part and "
+                "what observation would settle it. Do not make optional research a prerequisite. "
+                "Independently verify every claimed resolution. Never waive a material gap, contrary "
+                "evidence, requested facet, permission or safety requirement.")
         payload["task"] += (
             " If the evidence is adequate but the writing needs repair, give exact revisions. "
             "Use the sources signal for missing documents and conflict for unresolved discrepancies. "

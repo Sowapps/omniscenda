@@ -196,7 +196,7 @@ def amend(batch, study, index, brief, reference, authorized_total, authorized_pi
 
 
 def execute(home, parent, index, amount, action, options):
-    read = action in ("status", "metrics")
+    read = action in ("status", "metrics", "diagnose")
     require(study_path(home, "general", parent["target"]).is_file(), "Unknown batch.", 404)
     with batch_lock(home, parent) as batch:
         require(batch.state["phase"] == "routed", "Route the batch first.", 409)
@@ -256,7 +256,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("action", choices=[
         "route", "prepare", "allocate", "amend", "renew", "inspect-failure", "reconcile", "study", "run",
-        "status", "metrics", "handoff", "repair", "references", "settle", "index", "prospect", "recheck",
+        "status", "metrics", "diagnose", "handoff", "repair", "prepare-evidence", "references", "settle", "index", "prospect", "recheck",
     ])
     parser.add_argument("--home", required=True, type=Path)
     parser.add_argument("--request", required=True)

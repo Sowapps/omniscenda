@@ -213,7 +213,7 @@ class Adverse(unittest.TestCase):
         def page(args):
             host, urls, topic = args
             return [dict(title=topic, url=url, accessed="now", document="hash", rows=2,
-                         paragraphs=[("1", "Observation")], links={}) for url in urls], {}
+                         paragraphs=[("1", "Observation")], links={}) for url in urls], {}, []
         first, second = [n["url"] for n in self.notes]
         with self.open(6) as run, patch("v1_library.load_host", side_effect=page), \
                 patch("v1_library.starters", return_value=[first]), \
@@ -229,7 +229,7 @@ class Adverse(unittest.TestCase):
     def test_offline_publisher_is_not_polled_again_in_same_search(self):
         from unittest.mock import patch
         import v1_library
-        with self.open(6) as run, patch("v1_library.load_host", return_value=([], {"transport-dns":1})) as fetch, \
+        with self.open(6) as run, patch("v1_library.load_host", return_value=([], {"transport-dns":1}, [])) as fetch, \
                 patch("v1_library.starters",return_value=[self.notes[0]["url"]]), \
                 patch("v1_library.region", return_value={}), \
                 patch("v1_library.seeds",return_value={"publishers":["agency.org"]}):
@@ -245,8 +245,8 @@ class Adverse(unittest.TestCase):
         source = self.notes[0]["url"]
         def fetch(item):
             if source in item[1]:
-                return [dict(url=source, title="Sample", accessed="now", document="abc", links=dict.fromkeys(prior + [new], "Sample"))], {}
-            return [], {}
+                return [dict(url=source, title="Sample", accessed="now", document="abc", links=dict.fromkeys(prior + [new], "Sample"))], {}, []
+            return [], {}, []
         with self.open(6) as run, patch("v1_library.load_host", side_effect=fetch), \
                 patch("v1_library.starters",return_value=[source]), \
                 patch("v1_library.region", return_value={}), \

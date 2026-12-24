@@ -415,8 +415,20 @@ export async function render(ui) {
       [t("Appels / limite", "Calls / limit"), count(research.calls) + " / " + count(research.limit)],
       [t("Sources", "Sources"), count(research.sources)],
       [t("Origines distinctes", "Distinct origins"), count(research.origins)],
-      [t("Questions traitées / total", "Questions completed / total"), count(research.completed) + " / " + count(research.questions)]
+      [t("Questions avec références / total", "Questions with references / total"),
+        count(research.questionsWithBasis ?? research.completed) + " / " + count(research.questions)]
     ];
+    const coverage = research.editorialCoverage;
+    if (coverage && Number.isSafeInteger(coverage.required) && coverage.required > 0) {
+      for (const [role, title] of [
+        ["author", t("Couverture selon la rédaction", "Writer coverage")],
+        ["reviewer", t("Couverture selon la relecture", "Reviewer coverage")],
+        ["validator", t("Couverture selon la validation", "Validator coverage")]
+      ]) {
+        metrics.push([title, coverage[role] == null ? t("En attente", "Pending")
+          : count(coverage[role]) + " / " + count(coverage.required)]);
+      }
+    }
     const blockers = {
       complete:t("Couverture insuffisante", "Insufficient coverage"),
       originalsChecked:t("Sources originales à vérifier", "Original sources need verification"),
@@ -426,7 +438,9 @@ export async function render(ui) {
       empty:t("Aucun passage exploitable", "No usable passages"),
       changed:t("Document modifié ou indisponible", "Document changed or unavailable"),
       wording:t("Formulation à vérifier", "Wording needs review"),
-      unchanged:t("Aucun nouveau document", "No new documents")
+      "resume-review":t("Relecture prête à reprendre", "Ready to resume review"),
+      "further-research":t("Sources complémentaires nécessaires", "Further evidence needed"),
+      unchanged:t("Aucun nouveau passage pertinent", "No new relevant passage")
     };
     const pending = Array.isArray(research.blockers) ? research.blockers.filter(k =>
       typeof k === "string" && Object.hasOwn(blockers, k)) : [];

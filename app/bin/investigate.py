@@ -94,7 +94,7 @@ def authorize(home, commission):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("action", choices=["prepare", "inspect-failure", "reconcile", "request-research", "index", "references", "amend", "renew", "prospect", "recheck", "settle", "repair", "blind", "study", "run", "status", "metrics", "handoff"])
+    parser.add_argument("action", choices=["prepare", "inspect-failure", "reconcile", "request-research", "index", "references", "check-search", "amend", "renew", "prospect", "recheck", "settle", "repair", "prepare-evidence", "blind", "study", "run", "status", "metrics", "diagnose", "handoff"])
     parser.add_argument("--home", required=True, type=Path)
     parser.add_argument("--id", required=True, help="Commission ID for revision 0, article ID otherwise.")
     parser.add_argument("--revision", required=True, type=int, help="0 for a new subject, positive for enrichment.")
@@ -123,9 +123,10 @@ def execute(args):
     if args.action == "renew":
         print(canonical(renew(home, commission, args.authorization)))
         return
-    if args.action in ("status", "metrics"):
+    if args.action in ("status", "metrics", "diagnose"):
         from v1_investigation import live_status
-        status = live_status(home, commission, metrics=args.action == "metrics")
+        status = live_status(home, commission, metrics=args.action == "metrics",
+                             diagnose=args.action == "diagnose")
         require(status is not None, "No research commission.", 404)
         print(canonical(status))
         return
@@ -149,8 +150,8 @@ def execute(args):
         elif args.action == "index":
             from v1_library import index
             print(canonical(index(study)))
-        elif args.action == "prospect":
-            print(canonical(research.prospect(study)))
+        elif args.action in ("prospect", "check-search"):
+            print(canonical(research.prospect(study, check=args.action == "check-search")))
         elif args.action == "recheck":
             previous = study.state.get("assessment", {})
             legacy = previous and not previous.get("reviewScope")
@@ -161,6 +162,9 @@ def execute(args):
             research.assess(study)
         elif args.action == "settle":
             research.settle(study)
+        elif args.action == "prepare-evidence":
+            if not study.state.get("awaitingEditorial"):
+                research.consolidate(study, evidence_only=True)
         elif args.action in ("request-research", "repair"):
             if args.action == "request-research" or study.state.get("plan"):
                 from v1_study_recovery import request_research

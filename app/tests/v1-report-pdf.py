@@ -84,7 +84,7 @@ class ReportResearch(unittest.TestCase):
             https.return_value.getresponse.side_effect = [
                 Response(b"User-agent: *\nDisallow: /private\n", "text/plain"), *responses,
             ]
-            pages, errors = library.load_host((HOST, urls, "Meridian"))
+            pages, errors, _ = library.load_host((HOST, urls, "Meridian"))
         for request in https.return_value.request.call_args_list:
             self.assertEqual(request.args[0], "GET")
             self.assertNotIn("Range", request.kwargs["headers"])

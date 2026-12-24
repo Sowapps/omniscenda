@@ -5,13 +5,13 @@ Before integrating acquisition changes, the supervisor reconciles the relevant t
 | Operator or failure scenario | Expected result | V1 regression |
 | --- | --- | --- |
 | The same intake is started twice | One routing turn, immutable child limits and a shared pilot ceiling | batch.test_scoped_pilots |
-| A subject already exists | Report the collision before model dispatch | study.test_creation_collision_prevents_dispatch |
-| A new subject is accepted | First edition, decision and export agree | study.test_creation_through_cli_and_handoff |
+| A subject already exists | Report the collision before model dispatch | study-creation.test_creation_collision_prevents_dispatch |
+| A new subject is accepted | First edition, decision and export agree | study-creation.test_creation_through_cli_and_handoff |
 | A reviewer asks for corrections and a validator raises another issue | The writer receives both findings in sequence. New independent votes apply only to the corrected edition | study.test_two_corrections_one_publication |
 | The writer lacks evidence | Retain every finding, close only a settled attempt and return to research | study.test_missing_evidence_goes_back_to_research |
 | The description is inadequate | Return its reason to the writer independently of the rest of the article | study.test_correct_incomplete_lead_before_review |
 | The same rejected article is returned | Stop duplicate spending and preserve unfinished work | study.test_no_retry_of_identical_draft |
-| Final approval is missing | No article or handoff | study.test_creation_refusal_prevents_article_and_handoff |
+| Final approval is missing | No article or handoff | study-creation.test_creation_refusal_prevents_article_and_handoff |
 | A source cannot be reused | Exclude it and record the reason | study.test_no_drafting_on_warning |
 | A publisher changes a cited document | Recheck the entire selection | investigation.test_rebind_requires_entire_supplied_selection |
 | A report exceeds a public media limit | Use bounded research decoding only | report-pdf.test_public_measurement_and_conversion_keep_the_sixteen_page_cap |
@@ -32,5 +32,10 @@ Before integrating acquisition changes, the supervisor reconciles the relevant t
 | Four tentative links compete with one opened citation | Prioritize the opened address during both preflight and repair | investigation.test_confirmed_links_before_speculation |
 | A scientific bibliography contains unsafe or ambiguous links | Keep only unambiguous accession leads | scholar.test_bibliography_uses_only_unambiguous_labels |
 | A second programme uses an active or renewed window | Deduct settled requests exactly once | study.test_settled_rounds_and_renewal |
+| A sitemap fails but the publisher directory works | Keep both observations and discover eligible pages | study-diagnostics.test_separate_sitemap_and_page_failure |
+| A configured client answers without searching | No fabricated web result or second charge | study-diagnostics.test_no_search_receipt_no_leads |
+| An old reference count survives a rewrite | Separate the latest role opinions without private payloads | study-diagnostics.test_read_only_offline_and_no_false_completion |
+| Only the evidence stage can be funded | Keep the verified result and resume without reassessment after an authorized amendment | study-diagnostics.test_staged_correction_can_resume_without_repeating_assessment |
+| A changed passage documents uncertainty | Recheck the relevant finding without an automatic editorial vote | study-diagnostics.test_reassess_objection_with_new_basis_without_approval |
 
 Live acceptance includes the app's own research and request breakdown, review of completeness and sources, independent validation, publication receipt, repository transfer, regenerated Markdown, search and rendered history. Compare the fixed result with independent general and specialized references. Record shortcomings separately for lead, article, structured data and related subjects. Record actual time, turns, tokens, compactions if observable, quota windows, and remaining work. A simulated result proves only the corresponding scenario.
