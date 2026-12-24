@@ -1,5 +1,9 @@
 # Acquisition policy and scale
 
+## Publisher selection by region
+
+Compare actual research and review costs with the grouped offline baseline. Monitor provider failures, document quality, declined publishers and repeat work. Preserve refusals even when the theoretical minimum budget is available.
+
 ## Grouped work and independent editorial judgments
 
 Measure the grouping benefit on actual authorizations. A clean overlap check alone cannot certify original expression. Keep sparse, stale and contradictory evidence ineligible. Retain the prior decision when a dossier changes. Confirm successful transport on an independently approved real revision before counting a pilot as delivered.

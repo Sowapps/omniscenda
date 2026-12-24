@@ -45,7 +45,7 @@ def starters(title):
                 slug=quote(en.replace(" ", "-"), safe=""), lower=quote(en.lower().replace(" ", "-"), safe=""))
     subs["suffix"] = quote(words[-1], safe="")
     extra = profile["types"].get(en.split()[0].casefold(), {}).get("catalogues", [])
-    return [pattern.format(**subs) for pattern in profile["starters"] + extra + region(title).get("catalogues", [])]
+    return [pattern.format(**subs) for pattern in profile["starters"] + extra]
 
 
 def requested(texts):
@@ -96,7 +96,7 @@ def load_host(item):
     return pages, {reason:n for (_, reason), n in reports.items()}
 
 
-def retrieve(study, urls):
+def retrieve(study, urls, *, unavailable=()):
     approved = seeds()["publishers"]
     pending = defaultdict(list)
     skipped = Counter()
@@ -106,6 +106,9 @@ def retrieve(study, urls):
             skipped["outside-policy"] += 1
             continue
         host = urlsplit(clean).hostname
+        if host in unavailable:
+            skipped["unavailable"] += 1
+            continue
         if (host not in pending and len(pending) >= 24) or len(pending[host]) >= 4:
             skipped["batch-limit"] += 1
             continue
@@ -143,19 +146,24 @@ def research_pages(study, extra=()):
         study.documents = {}
         study.requested = set()
         study.frontiers = set()
+        study.unavailable = set()
 
     def add(urls):
         batch = [u for u in urls if u not in study.requested]
         if not batch:
             return
         before = len(study.state.get("consultations", []))
-        for page in retrieve(study, batch):
+        for page in retrieve(study, batch, unavailable=study.unavailable):
             study.documents[page["url"]] = page
         for observation in study.state["consultations"][before:]:
             study.requested.update(observation["requests"])
+            if not observation["pages"] and set(observation["errors"]) & {
+                    "transport-dns", "transport-tls", "http-429", "robots-rate-directive"}:
+                study.unavailable.add(observation["host"])
 
     if not study.documents:
         add(starters(study.identity["title"]))
+        add(region(study.identity["title"]).get("catalogues", []))
     for survey in ("blind", "discovery"):
         if survey in study.state:
             add(requested([r["url"] for r in study.state[survey]["leads"]]))
@@ -249,7 +257,12 @@ def consult(study, stage, role, data, schema, *, urls=(), seconds=210):
     required = defaultdict(dict)
     for note in data.get("notes", []):
         required[note["url"]].update(zip(note["segments"], note["segmentDigests"], strict=True))
-    material = excerpts(pages, query, required=required)
+    limit = 100000
+    if stage.startswith("study-consolidate-") and len(pages) > 16:
+        # Preserve room for core references and their substantive explanations even in large searches.
+        query += " " + " ".join(data["checklist"])
+        limit = 180000
+    material = excerpts(pages, query, limit=limit, required=required)
     require(material, "No approved web results.", 409)
     selection = {row["url"]: row["passages"] for row in material}
     observed = [dict(action="publisherRead", status="completed", urls=[p["url"]], digest=p["document"],

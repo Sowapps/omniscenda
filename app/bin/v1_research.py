@@ -370,7 +370,11 @@ def consolidate(study):
             "a search form to a source. Separate essential omissions from optional extensions. Use original wording "
             "throughout. Each factual note must fit in 12000 UTF-8 bytes. No word target. Use actual titles, "
             "exact urls, edition dates or access date, explicit limitations, and explain right of use for original "
-            "paraphrased facts. Return material gaps honestly.")
+            "paraphrased facts. Return material gaps honestly. Keep at most 16 complementary editions. "
+            "For each material theme explain what is established and why, with self-contained original notes "
+            "in passage sufficient for a detailed account, not headings or a list of claims to investigate. "
+            "Retain the evidence for different estimates side by side, with dates, methods and honest limits. "
+            "Give URLs in omission notes for any further original evidence needed.")
     payload = dict(subject=state["title"], checklist=state["questions"], priorFindings=state["assessment"]["questions"],
                    researchNeeds=issues, task=task, accessDate=datetime.now(timezone.utc).date().isoformat())
     reply, events = consult(study, "study-consolidate-"+batch, "author", payload, NOTES, seconds=480)

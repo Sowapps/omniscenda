@@ -1,5 +1,9 @@
 # Acquisition and decisions
 
+## Publisher selection by region
+
+The collector allocates a separate bounded batch for regional catalogues and avoids contacting hosts already found unavailable through DNS, TLS, rate limits or unsupported robots timing in the same search. Larger repair selections have a bounded excerpt allowance for the subject checklist. Web access alone never promotes a document to evidence.
+
 ## Grouped work and independent editorial judgments
 
 One dossier groups the thematic checklist. The shortest complete path uses eight turns on synthetic inputs. Profiles can supply regional starting points. OS can extract unambiguous table rows, rank further links, propose missing leads in one pass, and verify a fresh copy of the exact evidence and its paragraph digests before assessment. A finding of extensive literal overlap triggers a hold. Approval requires separate assessments of the entire lead and article. Warnings about rights, conflict, sources and coverage veto clearance. The journal includes historical worker settlements. An owner-authorized amendment preserves earlier charges and does not change the editorial decision. The [local metrics command](../../../app/manual/investigate.md#cost-and-continuation) reports observed per-turn cost and missing measurements.

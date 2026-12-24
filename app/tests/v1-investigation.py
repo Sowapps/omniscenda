@@ -163,7 +163,7 @@ class Adverse(unittest.TestCase):
         first, second = [n["url"] for n in self.notes]
         with self.open(6) as run, patch("v1_library.load_host", side_effect=page), \
                 patch("v1_library.starters", return_value=[first]), \
-                patch("v1_library.seeds", return_value={"publishers":["agency.org", "university.org"]}):
+                patch("v1_library.seeds", return_value={"translations":{}, "types":{}, "publishers":["agency.org", "university.org"]}):
             self.assertEqual(v1_library.index(run)["rows"], 2)
             run.save(blind=dict(leads=[dict(url=second+" (reference)")]))
             report = v1_library.index(run)
@@ -171,6 +171,17 @@ class Adverse(unittest.TestCase):
             self.assertEqual(report["consultations"][0]["host"], "university.org")
             self.assertEqual(v1_library.index(run)["consultations"], [])
             self.assertEqual(run.remaining(), 6)
+
+    def test_offline_publisher_is_not_polled_again_in_same_search(self):
+        from unittest.mock import patch
+        import v1_library
+        with self.open(6) as run, patch("v1_library.load_host", return_value=([], {"transport-dns":1})) as fetch, \
+                patch("v1_library.starters",return_value=[self.notes[0]["url"]]), \
+                patch("v1_library.region", return_value={}), \
+                patch("v1_library.seeds",return_value={"publishers":["agency.org"]}):
+            v1_library.research_pages(run, ["https://agency.org/new"])
+            fetch.assert_called_once()
+            self.assertEqual(run.state["declined"]["unavailable"], 1)
 
     def test_no_new_work(self):
         from unittest.mock import patch

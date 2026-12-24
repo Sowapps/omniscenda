@@ -147,7 +147,7 @@ class FullStudy(unittest.TestCase):
         self.study.state = dict(self.study.identity, phase="research", turns=[], started=123456,
                                 authorizedOriginal=digest(incumbent(self.team, self.scope)))
         with patch("v1_library.load_host", side_effect=page), patch("v1_library.starters",return_value=addresses), \
-                patch("v1_library.seeds",return_value={"publishers":["agency.org","reference.org"]}), \
+                patch("v1_library.seeds",return_value={"translations":{}, "types":{}, "publishers":["agency.org","reference.org"]}), \
                 patch("model_adapter.invoke", side_effect=research_reply):
             self.assertTrue(research(self.study))
             result = publish(self.study, self.team, self.config, invoke=self.provider)
