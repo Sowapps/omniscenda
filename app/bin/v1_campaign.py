@@ -195,8 +195,9 @@ class EditorialRun(Runner):
                 and all(isinstance(s, str) and 0 < len(s.strip()) <= 500 for s in reply["reasons"]),
                 "Incomplete review.", 409)
         self.reports[role] = coverage.findings(reply.get("coverage"), self.plan, claims)
-        if concerns is not None or self.requires_correction(role):
-            # Neither advisory remarks nor an unresolved essential can count as approval.
+        if concerns is not None:
+            # A private draft is advisory. Preserve actual opinions on final revisions.
+            # Coverage independently blocks an unresolved essential regardless of votes.
             reply["approve"] = False
         self.verdicts[role] = reply
         self.record(role + "-assessed", verdicts=self.verdicts, coverage=self.reports, observations=self.observations)

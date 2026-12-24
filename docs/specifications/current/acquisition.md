@@ -4,7 +4,7 @@
 
 During health research, a held dossier can trigger distinct bounded searches for open syntheses and primary studies. Both searches derive from the routed public subject. The index supplies candidate identifiers only. Link selection for the same assessment survives preflight. Existing archive checks and independent evaluation still apply. The XML reader appends simple labelled table rows with their units after existing text positions. Ambiguous or restricted tables are excluded.
 
-The latest author gap list replaces superseded wording. A later covered finding by the same role retires the corresponding active objection. Earlier findings remain in the private ledger. Required omissions override affirmative votes, and a duplicate draft cannot qualify by changing claim identifiers, citation order or whitespace.
+The latest author gap list replaces superseded wording. A later covered finding by the same role retires the corresponding active objection. Earlier findings remain in the private ledger. A required omission blocks publication while preserving actual votes, and a duplicate draft cannot qualify by changing claim identifiers, citation order or whitespace.
 
 ## Continuing a dedicated instance
 
