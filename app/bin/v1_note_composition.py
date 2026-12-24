@@ -158,6 +158,7 @@ def review(state, claims, projected):
         return set(re.findall(r"\d+", re.sub(r"(?<=\d)[ \u00a0\u202f](?=\d{3}\b)", "", text)))
     live = bool(state.get("agentReceipt"))
     reasons = []
+    unsupported = []
     parts = [answer["lead"], *(section["body"] for section in answer["sections"])]
     for claim, part in zip(claims, parts, strict=True):
         anchors = [catalogue[k] for k in part["references"]]
@@ -176,13 +177,15 @@ def review(state, claims, projected):
             cited = " ".join(passages)
             # English source passages and French prose need not share vocabulary.
             source = re.sub(r"(?<=\d),(?=\d{3}\b)", "", cited)
-            require(numbers(checked_intervals(claim["text"], passages)) <= numbers(source) | numbers(cited),
-                    "Figure missing from the cited passages.", 409)
+            missing = numbers(checked_intervals(claim["text"], passages)) - numbers(source) - numbers(cited)
+            if missing:
+                unsupported.append(claim["id"] + " (" + ", ".join(sorted(missing)) + ")")
             reasons.append("Contrôle automatique des références et des chiffres dans les passages consultés.")
         else:
             require(len(_terms(cited) & _terms(claim["text"])) >= 2
                     and numbers(claim["text"]) <= numbers(receipts), "Unsupported text, figure or citation.", 409)
             reasons.append("Contrôle automatique des références, des termes communs et des chiffres dans les notes autorisées.")
+    require(not unsupported, "Figure missing from the cited passages. " + " / ".join(unsupported), 409)
     return reasons
 
 

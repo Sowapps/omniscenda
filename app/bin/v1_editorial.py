@@ -273,6 +273,11 @@ def perform(study, view, role, original, invoke, feedback=None):
     require(version in (1, 2, 3, 4), "Unknown editorial prompt.", 409)
     position = steps.index(step) if step else len(steps)
     previous = issues = repair = None
+    if role == "author":
+        # Reconstruct the legacy feedback exactly for interrupted turns.
+        old = "Figure missing from the cited passages."
+        if step and "mechanical" not in step and (feedback["mechanical"] or "").startswith(old):
+            feedback = dict(feedback, mechanical=old)
     if version >= 4:
         issues = checklist(steps[:position])
         if role == "author":
@@ -291,6 +296,8 @@ def perform(study, view, role, original, invoke, feedback=None):
     if step is None:
         require(spent(ledger) < ledger["limit"], "Editorial allowance exhausted.", 409)
         step = dict(role=role, candidate=sig, limit=1, turns=[], promptVersion=version, input=digest([prompt,schema]))
+        if role == "author":
+            step["mechanical"] = feedback["mechanical"]
         if repair:
             step["repair"] = repair
         steps.append(step)

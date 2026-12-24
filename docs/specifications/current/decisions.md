@@ -2,7 +2,7 @@
 
 ## Consolidated editorial follow-up
 
-Prompt version 4 carries a first-seen list of earlier required changes for the same commission. Whitespace-only duplicates are removed. A corrected draft, review and validation each cover the full list and all parts of the candidate. A validator sees no earlier verdict. The writer also receives any recorded technical rejection on an authorized replacement. Older dispatched prompts keep their original format on replay.
+Prompt version 4 carries a first-seen list of earlier required changes for the same commission. Whitespace-only duplicates are removed. A corrected draft, review and validation each cover the full list and all parts of the candidate. A validator sees no earlier verdict. The writer also receives any recorded technical rejection on an authorized replacement. When numerical support fails, OS groups missing numbers by part before returning the candidate to its author. Older dispatched prompts keep their original format on replay.
 
 For HTML sources only, two different response hashes can establish an identical cited passage. Both recorded reads must bind the same source identity, title, URL, licensing, locator, numerical witness and digest of the complete cited text. Missing or changed text never qualifies. An author choosing a newly read edition uses only passages from that response, without importing an earlier grant. Both readings stay in the private ledger. Archive publications retain exact edition checks.
 
