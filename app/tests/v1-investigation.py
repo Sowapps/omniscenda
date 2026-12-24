@@ -54,8 +54,22 @@ class Adverse(unittest.TestCase):
         self.assertTrue(self.check())
         self.notes[1]["origin"] = self.notes[0]["origin"]
         self.checks[1].update(independentOrigin="another")
-        with self.assertRaises(Problem):
-            self.check()
+        self.assertTrue(self.check())
+
+    def test_settle_refused(self):
+        from v1_core import digest
+        with self.open(8) as run:
+            report = dict(self.report, repairs=[], draftingDecision="hold")
+            turn = dict(status="done", role="validator", stage="study-assess-"+digest(self.notes),
+                        reply=report, attempt="example")
+            run.save(turns=[turn], assessedNotes=self.notes, rawAssessment=report, questions=["Condition?"])
+            self.assertFalse(study.settle(run))
+            self.assertFalse(study.settle(run))
+            self.assertEqual(run.state["phase"], "held")
+            self.assertEqual(run.remaining(), 7)
+            run.save(rawAssessment=dict(report, draftingDecision="approve"))
+            with self.assertRaises(Problem):
+                study.settle(run)
 
     def test_circular(self):
         self.checks[0].update(circular=True)

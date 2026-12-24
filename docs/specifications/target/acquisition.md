@@ -1,5 +1,9 @@
 # Acquisition policy and scale
 
+## Reconcile an existing source verdict
+
+Keep the original assessment and all its reservations. Do not equate document or origin counts with completeness. Confirm that duplicate settlement never generates another call and that a change in response or dossier prevents settlement.
+
 ## Rechecking a changed publisher edition
 
 Keep edition identities and usage decisions distinct across rechecks. Preserve the refusal if evidence no longer supports a required explanation. Never retry a settled editorial judgment through the evidence recovery path.

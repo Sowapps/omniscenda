@@ -64,7 +64,7 @@ def authorize(home, commission):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("action", choices=["prepare", "index", "amend", "prospect", "recheck", "repair", "blind", "study", "run", "status", "metrics", "handoff"])
+    parser.add_argument("action", choices=["prepare", "index", "amend", "prospect", "recheck", "settle", "repair", "blind", "study", "run", "status", "metrics", "handoff"])
     parser.add_argument("--home", required=True, type=Path)
     parser.add_argument("--id", required=True)
     parser.add_argument("--revision", required=True, type=int)
@@ -108,6 +108,8 @@ def main():
             require(study.state["phase"] == "held" and study.state.get("blocked") == "changed"
                     and not study.state.get("plan") and study.remaining() >= 4, "No interrupted assessment.", 409)
             research.assess(study)
+        elif args.action == "settle":
+            research.settle(study)
         elif args.action == "repair":
             research.consolidate(study)
         elif args.action == "blind":

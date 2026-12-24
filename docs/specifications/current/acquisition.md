@@ -1,5 +1,9 @@
 # Acquisition and decisions
 
+## Reconcile an existing source verdict
+
+A local settlement matches the final validator response to its exact note set. Repeated settlement leaves charges and refusals intact. The assessor and author may use different labels for one publisher. Overlapping origin identifications are merged to prevent double counting. Further prospecting prioritizes institutions outside the original encyclopedias and avoids repeatedly unavailable publishers.
+
 ## Rechecking a changed publisher edition
 
 Before requesting clearance the worker checks the latest document and the previously supplied paragraph set. When the enclosing bytes differ, it keeps both observed digests. The selection excludes an unavailable document or any changed supplied paragraph. Matching segments still require a new independent assessment of the current selection. Recheck can resume an interrupted evidence check without rerunning the author.
