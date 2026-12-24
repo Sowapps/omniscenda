@@ -1,5 +1,9 @@
 # Acquisition and decisions
 
+## Parent allocation
+
+A separate `allocate` action reserves an absolute child allowance from previously unassigned requests within the original parent budget. The pilot ceiling includes routing. The original child identity, subject and base limit are immutable. Both authorizations and locks are checked. The parent records its commitment first. An interruption can leave unused reserved capacity but cannot grant unreserved work. Replay the same absolute amount to finish a partial update. A lower reservation, active plan, missing evidence request, unsettled turn or overrun cannot be authorized by this action. The index includes new bibliography links and the relevance screen uses both routed titles.
+
 ## Empty subject searches
 
 A successful empty literature lookup for a multiword commission can trigger a second constrained query. All significant words must appear, in any order. Exact and unordered results have separate receipts, including empty selections. Transport and permission failures are never treated as evidence of an empty index. Both selections are excluded from a later complementary search. An actual routed subject with zero initial results reached six eligible documents in preflight, without a model call. No publication or completeness follows from that count.

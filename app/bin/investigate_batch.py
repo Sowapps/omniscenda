@@ -59,6 +59,15 @@ def route(batch, request, pilot):
     return batch.state["subjects"]
 
 
+def check_capacity(state, reservations, allocations):
+    require(all(key in reservations and type(value) is int and value >= reservations[key]
+                for key, value in allocations.items()), "Invalid batch allocation.", 409)
+    rows = {**reservations, **allocations}
+    used = len(state["turns"])
+    require(sum(v for k, v in rows.items() if int(k) <= 2)+used <= state["pilot"]
+            and sum(rows.values())+used <= state["limit"], "Batch budget exceeded.", 409)
+
+
 def reserve(batch, index, amount):
     state = batch.state
     require(1 <= index <= len(state["subjects"]) and amount > 0, "Invalid requested study.")
@@ -67,9 +76,7 @@ def reserve(batch, index, amount):
     rows = state["reservations"].copy()
     require(key not in rows or rows[key] == amount, "Different reservation.", 409)
     rows[key] = amount
-    used = len(state["turns"])
-    require(sum(v for k, v in rows.items() if int(k) <= 2)+used <= state["pilot"]
-            and sum(rows.values())+used <= state["limit"], "Batch budget exceeded.", 409)
+    check_capacity(state, rows, state.get("allocations", {}))
     if rows != state["reservations"]:
         batch.save(reservations=rows)
     child = dict(title=item["title"], target=dict(id="request-"+digest([state["target"], index])[:24],
@@ -92,6 +99,27 @@ def batch_lock(home, parent):
         yield current
 
 
+def allocate(batch, study, index, total, brief):
+    state, child, key = batch.state, study.state, str(index)
+    base = state["reservations"][key]
+    allocations = dict(state.get("allocations", {}))
+    prior = allocations.get(key, base)
+    local = child.get("batchAllocation", base)
+    require(child.get("brief") == brief and child["limit"] == base and not child.get("budgetAmendments")
+            and type(total) is int and base < total and local <= prior <= total,
+            "Inconsistent commission allocation.", 409)
+    allocations[key] = total
+    check_capacity(state, state["reservations"], allocations)
+    if local == total:
+        return
+    require(child["phase"] == "held" and not child.get("plan") and child.get("pending")
+            and all(t["status"] in ("done", "failed") for t in child["turns"]),
+            "Only closed evidence requests can receive capacity.", 409)
+    if prior != total:
+        batch.save(allocations=allocations)
+    study.save(batchAllocation=total)
+
+
 def execute(home, parent, index, amount, action, options):
     read = action in ("status", "metrics")
     require(study_path(home, "general", parent["target"]).is_file(), "Unknown batch.", 404)
@@ -102,7 +130,14 @@ def execute(home, parent, index, amount, action, options):
         if not read and action != "handoff":
             investigate.authorize(home, parent)
         child, brief = reserve(batch, index, amount)
-    folder = home.parent / (home.name+"-"+child["target"]["id"])
+        folder = home.parent / (home.name+"-"+child["target"]["id"])
+        if action == "allocate":
+            investigate.authorize(folder, child)
+            with Investigation(folder, **child) as study:
+                allocate(batch, study, index, options["allocation"], brief)
+                print(canonical(investigate.public_status(study.state, local=True)))
+                return
+        assigned = batch.state.get("allocations", {}).get(str(index), amount)
     if action == "prepare":
         investigate.prepare(instance_path(folder, new=True), child)
         investigate.authorize(folder, child)
@@ -111,7 +146,8 @@ def execute(home, parent, index, amount, action, options):
                 require(not study.state["turns"], "Cannot change a running commission.", 409)
                 study.save(brief=brief)
     live = read_private(study_path(folder, "general", child["target"]))
-    require(live.get("brief") == brief and not live.get("budgetAmendments"),
+    require(live.get("brief") == brief and not live.get("budgetAmendments")
+            and live.get("batchAllocation", amount) == assigned,
             "Commission mismatch.", 409)
     investigate.execute(argparse.Namespace(home=folder, title=child["title"], id=child["target"]["id"],
         revision=0, review_original=False, budget=amount, action="status" if action=="prepare" else action,
@@ -120,16 +156,18 @@ def execute(home, parent, index, amount, action, options):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("action", choices=["route", "prepare", "inspect-failure", "reconcile", "study", "run", "status", "metrics",
+    parser.add_argument("action", choices=["route", "prepare", "allocate", "inspect-failure", "reconcile", "study", "run", "status", "metrics",
                                             "handoff", "repair", "references", "settle", "index", "prospect", "recheck"])
     parser.add_argument("--home", required=True, type=Path)
     parser.add_argument("--request", required=True)
     for name in ("total", "pilot", "index", "budget"):
         parser.add_argument("--"+name, type=int, required=name in ("pilot", "total"))
+    parser.add_argument("--allocation", type=int, help="Absolute reserved total for allocate only.")
     parser.add_argument("--source")
     parser.add_argument("--outbox", type=Path)
     parser.add_argument("--receipts", type=Path)
     args = parser.parse_args()
+    require((args.action == "allocate") == (args.allocation is not None), "Allocation action required.")
     os.umask(0o077)
     home = instance_path(args.home, new=args.action=="route")
     parent = commission(args.request, args.total, args.pilot)
@@ -143,6 +181,8 @@ def main():
                                  reservations=batch.state["reservations"])))
         return
     require(args.index and args.budget, "Selection required.")
+    if args.action == "allocate":
+        return execute(home, parent, args.index, args.budget, args.action, dict(allocation=args.allocation))
     execute(home, parent, args.index, args.budget, args.action,
             {key: getattr(args, key) for key in ("source", "outbox", "receipts")})
 
