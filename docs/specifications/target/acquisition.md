@@ -8,6 +8,10 @@ Qualify both a new French subject and an existing revision from the normal appli
 
 For the requested clinical scope, OS discovers appropriate sources, original studies and applicable current recommendations, checks their identity, permission and scope and determines subject decomposition itself. Cover cardiology and the European Society of Cardiology, low back pain, severity, intervention criteria and management algorithms across all valve disease types. Keep sources, applicable populations, versions, dates, units and uncertainty attached to claims. Provide cited educational information, never patient-specific advice. Replace unavailable sources and avoid copying or transforming restricted guidelines. Review against independent comparisons outside the acquisition. Confirm actual creation, search, history, Markdown, installed delivery and restore. Count covered requests and accepted articles separately.
 
+## Correction acceptance
+
+[Current correction behaviour](../current/acquisition.md#source-eligibility-and-writer-corrections) covers revision-specific feedback and settlement. Qualification still requires a real result. Test an adverse source assessment under the old policy, verify fresh eligibility, repeat feedback from both editorial roles and inspect the article after transfer. Require continuation without replay of unsettled work. Check oversized batches, unavailable primary evidence and interruptions independently.
+
 ## Original reports linked by publishers
 
 Follow relevant references from reviewed material. Prioritize untried documents. On repair require new topical evidence before another paid turn, ignore cosmetic changes and preserve earlier supporting passages when still verifiable. Preserve publisher restrictions. Apply the existing media isolation, page and resource limits to optional PDF research. Retain locators and evidence digests, never serve the downloaded file as an asset or keep publisher text as a private note. Decline unsupported inputs without disabling HTML discovery. Require the same independent verification as for any other document.

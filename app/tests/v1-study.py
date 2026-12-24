@@ -127,7 +127,9 @@ class FullStudy(unittest.TestCase):
             data = json.loads(prompt)
             usage.update(requests=1, total_tokens=12)
             if "requiredReview" in data:
-                reply = report
+                reply = dict(report, reviewScope="writing-evidence", complete=False,
+                             originalsChecked=False, conflictsResolved=False, signal="coverage",
+                             repairs=[dict(theme="Context", questions=["Quel objectif ?"], leads=[])])
             elif "theme" in data:
                 reply = dict(sources=[dict(title=n["title"], url=n["url"], edition=n["edition"],
                     origin=n["origin"], passage=n["passage"], lens="primary", purpose="test", basis="factual",
@@ -153,6 +155,45 @@ class FullStudy(unittest.TestCase):
             result = publish(self.study, self.team, self.config, invoke=self.provider)
             self.assertEqual(result["status"], "published", result)
             self.assertEqual(len(self.study.state["turns"]), 8)
+
+    def test_two_corrections_one_publication(self):
+        roles = []
+        drafts = 0
+
+        def respond(prompt, *args, **kwargs):
+            nonlocal drafts
+            data = json.loads(prompt)
+            result = self.provider(prompt, *args, **kwargs)
+            role = data.get("role", "author")
+            roles.append(role)
+            if role == "author":
+                drafts += 1
+                if drafts > 1:
+                    self.assertIn("Préciser", str(data["revisionFeedback"]))
+                result["claims"][1]["text"] += " Version " + str(drafts) + "."
+            elif (role == "reviewer" and drafts == 1) or (role == "validator" and drafts == 2):
+                result.update(approve=False, reasons=["Vérifié.", "Préciser le sens."])
+            return result
+
+        outcome = publish(self.study, self.team, self.config, invoke=respond)
+        self.assertEqual(outcome["status"], "published", outcome)
+        self.assertEqual(roles, ["author", "reviewer", "author", "reviewer", "validator",
+                                 "author", "reviewer", "validator"])
+        self.assertEqual(outcome["actual"], len(roles))
+        self.assertEqual(len(self.study.state["turns"]), len(roles) + 1)
+        self.assertEqual(outcome, publish(self.study, self.team, self.config, invoke=self.fail))
+
+    def test_no_retry_of_identical_draft(self):
+        def respond(prompt, *args, **kwargs):
+            result = self.provider(prompt, *args, **kwargs)
+            if json.loads(prompt).get("role") == "reviewer":
+                result.update(approve=False, reasons=["À revoir.", "Préciser."])
+            return result
+
+        outcome = publish(self.study, self.team, self.config, invoke=respond)
+        self.assertEqual(outcome["status"], "held", outcome)
+        self.assertEqual([r["role"] for r in self.study.state["turns"][1:]], ["author", "reviewer", "author"])
+        self.assertEqual(outcome["actual"], 3)
 
     def test_delivery(self):
         outcome = publish(self.study, self.team, self.config, invoke=self.provider)

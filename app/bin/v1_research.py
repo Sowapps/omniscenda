@@ -2,6 +2,8 @@
 from datetime import datetime, timezone
 from urllib.parse import urlsplit
 
+from v1_coverage import MAX_QUESTIONS, QUESTION_LIMIT
+from v1_runner import MAX_SOURCES, MAX_SOURCE_BYTES
 from v1_core import canonical, digest, require
 
 
@@ -97,7 +99,7 @@ def checklist(study):
                      "issues under precise thematic questions. Include regional and specialist aspects, underlying "
                      "mechanisms, scales, uncertainty, changes over time, human context, conflicts and implications "
                      "where pertinent. Preserve all material issues, original bibliographic leads, relations and "
-                     "possible subarticles. Organize for four research themes where practical. Group questions into up to 12 thematic questions with subquestions to preserve scope. "
+                     f"possible subarticles. Organize for four research themes where practical. Keep at most {MAX_QUESTIONS} thematic questions in total, grouping related subquestions to preserve scope. "
                      "List leads as absolute HTTPS URLs, without commentary. Keep each question within 1024 characters. Distinguish what must be in the general article from topics for separate in-depth articles. Report any weakness in signal.")
     outline, _ = study.turn("study-outline", "validator", canonical(data), DOSSIER)
     questions = distinct(q for t in outline["themes"] for q in t["questions"])
@@ -116,7 +118,7 @@ def research_theme(study, index, topic):
             "Describe source title, edition or access date, common documentary origin (same origin for copies), "
             "reliability for that purpose, limitations and the basis for using factual notes. Do not include "
             "quoted text. 'original' is the primary URL when traced or an explicit explanation. "
-            "Keep each passage below 12000 UTF-8 bytes. Prefer complementary evidence to duplicates. "
+            f"Use up to {MAX_SOURCES} editions per batch. Keep each passage below 12000 UTF-8 bytes. Prefer complementary evidence to duplicates. "
             "Report unresolved omissions, conflicting measurements and any system limitations.")
     data = dict(task=task, subject=study.identity["title"], theme=topic,
                 date=datetime.fromtimestamp(study.state["started"], timezone.utc).date().isoformat())
@@ -170,7 +172,7 @@ def collect(study):
 ASSESSMENT = obj(index={"type": "integer"}, sameSubject=BOOL, currentForUse=BOOL,
                  independentOrigin=TEXT, reliableForUse=BOOL, permitted=BOOL, safe=BOOL,
                  assessment=TEXT, retain=BOOL, circular=BOOL, primaryForUse=BOOL)
-ASSESS = obj(sources=many(ASSESSMENT), complete=BOOL, originalsChecked=BOOL, conflictsResolved=BOOL,
+ASSESS = obj(reviewScope=choice("writing-evidence"), sources=many(ASSESSMENT), complete=BOOL, originalsChecked=BOOL, conflictsResolved=BOOL,
              questions=many(obj(question=TEXT, basis=many({"type": "integer"}), essential=BOOL, reason=TEXT)),
              repairs=many(obj(theme=TEXT, questions=many(), leads=many())), signal=SIGNAL,
              draftingDecision=choice("approve", "hold"), draftingReason=TEXT)
@@ -200,7 +202,7 @@ def adjudicate(notes, report, questions):
         origin = " ".join(row["independentOrigin"].casefold().split())
         require(origin and note["origin"].strip() and row["assessment"].strip(), "Missing origin or reason.", 409)
         require(note["edition"].strip() and note["title"].strip() and note["passage"].strip()
-                and len(evidence_passage(note).encode()) <= 16384, "Incomplete or excessive edition.", 409)
+                and len(evidence_passage(note).encode()) <= MAX_SOURCE_BYTES, "Incomplete or excessive edition.", 409)
         # A publisher can be labelled differently for different uses. Never count that as independence.
         keys = (" ".join(note["origin"].casefold().split()), address(note["url"]))
         require(all(keys), "Invalid source address.", 409)
@@ -228,6 +230,9 @@ def adjudicate(notes, report, questions):
             required.append(result["question"])
             if not result["basis"] or not set(result["basis"]) <= usable.keys():
                 missing.append(result["question"])
+    if report.get("reviewScope") == "writing-evidence":
+        # Missing coverage is work for the writer. Keep each unanswered question visible.
+        return list(usable.values()), required, missing
     primary = any(rows[i].get("primaryForUse") and notes[i].get("lens") == "primary" for i in usable)
     if not (primary and report.get("draftingDecision") == "approve" and report.get("draftingReason", "").strip()
             and report.get("signal") not in BLOCKING_SIGNALS
@@ -235,6 +240,22 @@ def adjudicate(notes, report, questions):
             and len({n["origin"] for n in usable.values()}) > 1 and required):
         missing.extend(q for q in questions if q not in missing)
     return list(usable.values()), required, missing
+
+
+def review_stage(notes, report):
+    prefix = "study-basis-" if report.get("reviewScope") == "writing-evidence" else "study-assess-"
+    return prefix + digest(notes)
+
+
+def writing_basis(report, selected, usable, required, missing):
+    """Authorize use of the retained evidence only. Never infer approval from a previous refusal."""
+    if report.get("reviewScope") != "writing-evidence":
+        return not missing and not report["repairs"]
+    return (report["draftingDecision"] == "approve" and report["draftingReason"].strip()
+            and report["signal"] != "rights" and bool(required)
+            and len({n["origin"] for n in usable}) >= 2
+            and any(retained(row) and row["primaryForUse"] and note["lens"] == "primary"
+                    for row, note in zip(report["sources"], selected, strict=True)))
 
 
 def assess(study):
@@ -266,13 +287,13 @@ def assess(study):
                 "data presented as current and mistaken identities. Permit only original factual notes fit for "
                 "retention, retrieval, model use, attribution and publication in original language without copied "
                 "expression. Explain the assessment in French. Reject uncertain permissions. Choose at most "
-                "16 complementary passages in total for this edition, retaining the best passage per URL. "
+                f"{MAX_SOURCES} complementary passages in this batch, retaining one note per URL. "
                 "Verify whether that selection covers the entire subject adequately. Do not equate reliable "
                 "with sufficient. Check primary bibliography and explain apparent disagreements by date, unit, "
                 "definition and scope. For each requiredReview question return its exact text in order and "
                 "the supporting retained zero-based source indices. Keep all essential items. Mark an optional "
                 "extension only with justification. Report unresolved critical gaps as repairs with new leads. "
-                "Do not approve if an essential point or original remains missing.")
+                "Flag missing essential evidence explicitly for the writer.")
     data["task"] += (" Review the research independently in this turn using actual supplied paragraphs "
                      "and exact locators. Treat earlier requests as questions, not established facts or mandatory "
                      "unbounded research. Distinguish significant gaps from additional details appropriate to a "
@@ -280,11 +301,18 @@ def assess(study):
                      "Check the WHOLE projectedEvidence including basis and caveats for factual integrity and permitted use. Ask for precise HTTPS links for missing originals. Source indices must match the notes array starting from zero. Copy questions verbatim.")
     data["task"] += (
         " For editionChanges review the new edition in full context for all retained facts even when previously shown paragraphs still match. No withdrawn notes can support a claim. Set primaryForUse only when the publisher is itself the original authority for a retained fact, "
-        "not when citing another work. Require at least one original. An unresolved rights, evidence, coverage "
-        "or conflict signal precludes approval for drafting. Give a deliberate draftingDecision and concise "
-        "draftingReason in French, up to 400 characters. It authorizes drafting only, never publication.")
-    report, events = consult(study, "study-assess-"+digest(notes), "validator", data, ASSESS,
+        "not when citing another work. Require an original and distinct reliable sources. "
+        "The decision concerns permission to use the retained factual notes in a private draft. "
+        "Return approve for this limited purpose when they support writing, even if the draft must "
+        "address gaps, distinguish differing definitions or omit an unsupported claim. Hold for no "
+        "usable basis or unresolved permissions on retained data. Record the full independent "
+        "assessment of completeness, originals, disagreements and repairs separately, without "
+        "overstating any result. Identify the essential subject questions for this readership. "
+        "ReviewScope is writing-evidence. Give draftingReason in French up to 400 characters. "
+        "This decision does not authorize publication.")
+    report, events = consult(study, "study-basis-"+digest(notes), "validator", data, ASSESS,
                              urls=[n["url"] for n in notes], seconds=300)
+    require(report.get("reviewScope") == "writing-evidence", "Unexpected assessment scope.", 409)
     study.save(rawAssessment=report)
     return settle(study)
 
@@ -295,7 +323,7 @@ def settle(study):
     notes, report = state.get("assessedNotes"), state.get("rawAssessment")
     last = state["turns"][-1] if state["turns"] else {}
     require(notes and report and not state.get("plan") and last.get("status") == "done"
-            and last["role"] == "validator" and last["stage"] == "study-assess-" + digest(notes)
+            and last["role"] == "validator" and last["stage"] == review_stage(notes, report)
             and last["reply"] == report, "No matching terminal assessment.", 409)
     if state.get("settledAssessment") == last["attempt"]:
         return state["phase"] == "review"
@@ -303,13 +331,12 @@ def settle(study):
     receipt = dict(assessment=report, notes=usable, essential=essential, missing=missing,
                    settledAssessment=last["attempt"],
                    completed=sum(1 for q in report["questions"] if q["basis"] and q["question"] not in missing))
-    from v1_coverage import QUESTION_LIMIT
-    overflow = len(usable) > 16 or len(essential) > 12 or any(len(q) > QUESTION_LIMIT for q in essential)
-    if missing or report["repairs"] or overflow:
+    overflow = len(usable) > MAX_SOURCES or len(essential) > MAX_QUESTIONS or any(len(q) > QUESTION_LIMIT for q in essential)
+    if not writing_basis(report, notes, usable, essential, missing) or overflow:
         gaps = report["repairs"] or [dict(theme="Unresolved questions", questions=missing, leads=[])]
         study.save(**receipt, pending=gaps, phase="held", overflow=overflow)
         return False
-    study.save(**receipt, phase="review", pending=[], clearance=digest([study.identity, notes, report, usable, essential]))
+    study.save(**receipt, phase="review", pending=[], overflow=False, clearance=digest([study.identity, notes, report, usable, essential]))
     return True
 
 
@@ -332,7 +359,7 @@ def bind_notes(notes, events):
         event = receipts.get(note["url"])
         if not event or not note["segments"] or not all(str(i) in event["segments"] for i in note["segments"]):
             continue
-        if not note["passage"].strip() or not 0 < len(evidence_passage(note).encode()) <= 16384:
+        if not note["passage"].strip() or not 0 < len(evidence_passage(note).encode()) <= MAX_SOURCE_BYTES:
             continue
         accepted.append(dict(note, document=event["digest"],
                              segmentDigests=[event["segments"][str(i)] for i in note["segments"]]))
@@ -422,7 +449,7 @@ def consolidate(study):
             "a search form to a source. Separate essential omissions from optional extensions. Use original wording "
             "throughout. Each factual note must fit in 12000 UTF-8 bytes. No word target. Use actual titles, "
             "exact urls, edition dates or access date, explicit limitations, and explain right of use for original "
-            "paraphrased facts. Return material gaps honestly. Keep at most 16 complementary editions. "
+            f"paraphrased facts. Return material gaps honestly. Use up to {MAX_SOURCES} complementary editions per batch. "
             "For each material theme explain what is established and why, with self-contained original notes "
             "in passage sufficient for a detailed account, not headings or a list of claims to investigate. "
             "Retain the evidence for different estimates side by side, with dates, methods and honest limits. "

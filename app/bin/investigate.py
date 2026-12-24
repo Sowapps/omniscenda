@@ -108,8 +108,12 @@ def main():
         elif args.action == "prospect":
             print(canonical(research.prospect(study)))
         elif args.action == "recheck":
-            require(study.state["phase"] == "held" and study.state.get("blocked") == "changed"
-                    and not study.state.get("plan") and study.remaining() >= 4, "No interrupted assessment.", 409)
+            previous = study.state.get("assessment", {})
+            legacy = previous and not previous.get("reviewScope")
+            require(study.state["phase"] == "held" and (study.state.get("blocked") == "changed" or legacy)
+                    and not study.state.get("plan") and study.remaining() >= 4, "No eligible reassessment.", 409)
+            if legacy and previous not in study.state.get("priorAssessments", []):
+                study.save(priorAssessments=study.state.get("priorAssessments", []) + [previous])
             research.assess(study)
         elif args.action == "settle":
             research.settle(study)

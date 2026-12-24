@@ -2,6 +2,7 @@
 from v1_core import Problem, field, require
 
 
+MAX_QUESTIONS = 24
 QUESTION_LIMIT = 1024
 STATES = ("covered", "essential", "optional", "uncertain", "excluded")
 GUIDE = (
@@ -21,7 +22,7 @@ def key(text):
 
 
 def questions(value):
-    require(isinstance(value, list) and 1 <= len(value) <= 12, "Expected 1 to 12 coverage questions.")
+    require(isinstance(value, list) and 1 <= len(value) <= MAX_QUESTIONS, "Invalid coverage question count.")
     items = [field({"question": text}, "question", QUESTION_LIMIT).strip() for text in value]
     require(len({key(q) for q in items}) == len(items), "Duplicate coverage question.")
     return items
@@ -39,7 +40,7 @@ def schema():
 
 
 def findings(rows, plan, claims):
-    require(isinstance(rows, list) and 1 <= len(rows) <= 24, "Missing or excessive coverage findings.")
+    require(isinstance(rows, list) and 1 <= len(rows) <= 2 * MAX_QUESTIONS, "Missing or excessive coverage findings.")
     known = {claim["id"] for claim in claims}
     seen = set()
     for row in rows:

@@ -152,7 +152,10 @@ class Adverse(unittest.TestCase):
         import v1_coverage
         question = "Which periods? " * 47
         self.assertEqual(v1_coverage.questions([question]), [question.strip()])
-        for bad in ([question*2], [str(i) for i in range(13)]):
+        limit = v1_coverage.MAX_QUESTIONS
+        cases = [str(i) for i in range(limit)]
+        self.assertEqual(v1_coverage.questions(cases), cases)
+        for bad in ([question*2], cases + ["extra"]):
             with self.assertRaises(Problem):
                 v1_coverage.questions(bad)
 

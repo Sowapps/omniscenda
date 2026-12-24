@@ -20,9 +20,11 @@ The collector allocates a separate bounded batch for regional catalogues and avo
 
 One dossier groups the thematic checklist. The shortest complete path uses eight turns on synthetic inputs. Profiles can supply regional starting points. OS can extract unambiguous table rows, rank further links, propose missing leads in one pass, and verify a fresh copy of the exact evidence and its paragraph digests before assessment. A finding of extensive literal overlap triggers a hold. Approval requires separate assessments of the entire lead and article. Warnings about rights, conflict, sources and coverage veto clearance. The journal includes historical worker settlements. An owner-authorized amendment preserves earlier charges and does not change the editorial decision. The [local metrics command](../../../app/manual/investigate.md#cost-and-continuation) reports observed per-turn cost and missing measurements.
 
-## Independent clearance before drafting
+## Source eligibility and writer corrections
 
-The source assessor must explicitly recommend drafting and explain its decision. OS rechecks the assessed note set, the assessment receipt, essential questions, original evidence and origin diversity before commissioning. The writer and both editorial assessors see optional findings too. An unresolved rights, evidence, coverage or conflict signal prevents clearance.
+An independent assessor checks the retained notes and distinguishes permission to use them from the completeness of a finished article. Gaps and conflicting findings go to the writer. An explicit legacy refusal remains in force until a fresh scoped assessment of the current paragraphs. A mandate can carry up to 24 questions and 32 sources in a bounded working batch. No permission is inferred from a missing response.
+
+The [normal campaign](../../../app/manual/investigate.md#corrections-during-acquisition) can send the actual findings of either reviewer back to the research writer. Revision-specific attempts consume the original ledger and reservation. New claims require fresh votes, including separate judgments of the lead and article. A repeated unchanged proposal, insufficient capacity or a rights exclusion may leave work pending. Simulations include two rounds of changes before a single publication. They do not prove live editorial success.
 
 ## Independent evidence checks and progress
 

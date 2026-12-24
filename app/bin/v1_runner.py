@@ -15,7 +15,8 @@ from exchange import MAX_DOCUMENT, read, unique
 from v1_core import Problem, canonical, digest, field, identifier, require
 
 
-MAX_SOURCES = 16
+# At most half the one MiB model envelope is reserved for retained passages.
+MAX_SOURCES = 32
 MAX_SOURCE_BYTES = 16384
 MAX_SECONDS = 285
 SHUTDOWN_SECONDS = 8
