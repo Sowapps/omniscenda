@@ -503,6 +503,16 @@
       ]
     ],
     [
+      "lac-ontario",
+      "article-44891fcc1fa8f84f6514fad9",
+      "article-44891fcc1fa8f84f6514fad9.json",
+      [
+        "article",
+        "history",
+        "versions"
+      ]
+    ],
+    [
       "lac-superieur",
       "article-57ef3a841a3aeaed00e8009f",
       "lac-superieur.json",
@@ -1445,6 +1455,7 @@
     "article-3de52726b17a932febc368c2": "mathematiques/geometrie",
     "article-3eb9c87cff8134fa43c43cb6": "arts/peinture",
     "article-43b2869ab2148ad7282cab45": "arts/sculpture",
+    "article-44891fcc1fa8f84f6514fad9": "geographie/lacs",
     "article-45b77ead280ba7098e838b37": "techniques/mecanismes",
     "article-46e93e58c4116f34d793b66e": "mathematiques/nombres",
     "article-4824cf5fa5b82d26b9a2436a": "techniques/instruments",

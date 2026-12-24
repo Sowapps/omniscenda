@@ -7,6 +7,7 @@
 - [Crater Lake](../../9a/84/82/d8/article-9a8482d82dafe99bf99ad4f9/README.md)
 - [Lac Huron](../../d9/91/46/fc/article-d99146fcd691b7c78f901bae/README.md)
 - [Lac Michigan](../../f1/fa/96/92/article-f1fa96925deee379f7343acd/README.md)
+- [Lac Ontario](../../44/89/1f/cc/article-44891fcc1fa8f84f6514fad9/README.md)
 - [Lac Supérieur](../../57/ef/3a/84/article-57ef3a841a3aeaed00e8009f/README.md)
 - [Lac Tahoe](../../00/e8/45/2b/article-00e8452b19f42e4a210ca7cb/README.md)
 - [Lac Yellowstone](../../0b/1b/df/a9/article-0b1bdfa93e4aee6ca8201758/README.md)
