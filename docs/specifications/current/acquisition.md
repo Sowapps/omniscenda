@@ -1,5 +1,9 @@
 # Acquisition and decisions
 
+## Continuing a dedicated instance
+
+An owner-approved renewal of an existing study verifies the original preparation receipts, history, subject, worker, unchanged permissions and settled reservations. A separate bounded decision sets an absolute expiry. A refusal or an unsettled turn is not remedied by granting time. The same receipt replays without another extension. A batch renewal uses the same decision reference on two separate installations, parent then child. Budget amendments preserve the initial routed request, reservations and recorded consumption. Only the selected, held child can receive an increase. The parent records it before the child. Recovery requires the same authorization.
+
 ## Private review and evidence continuity
 
 A held study with fresh material and six or more turns left can request a single independent scope review. The review distinguishes a necessary explanation from related investigations without clearing a question or changing any approval. The writer sees the earlier draft and assessment history on correction. Earlier evidence identifiers do not carry into a new dossier. Each claim must be grounded in its current evidence.
