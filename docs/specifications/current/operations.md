@@ -99,7 +99,7 @@ Run `python3 -B bin/research.py` from the platform root with an absolute private
 
 ## Operator commands
 
-The local sample permits references without quotation. Each article and URL policy requires explicit boolean read, reference, quote, export and revoked fields and a visible attribution. A false export permission keeps an otherwise readable subject out of downloads. Never infer permission to export from permission to read.
+The local sample permits references without quotation. Each article and URL policy requires explicit boolean read, reference, quote, export and revoked fields and a visible attribution. A false export permission keeps an otherwise readable subject out of downloads. Never infer permission to export from permission to read. The bilingual catalogue regression checks the exact exported set against the explicit article and source grants, including original OS articles and restricted records in the same edition.
 
 Use the [shell access table](access.md#shell-entry-points) for command forms, OS prerequisites and role credentials. Paths below start at the platform root.
 
