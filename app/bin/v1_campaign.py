@@ -236,9 +236,10 @@ class EditorialRun(Runner):
             result = result_fields(reply, {s["evidenceId"] for s in projected}, binding, article=True)
             self.reports["author"] = coverage.findings(raw, self.plan, result["claims"])
             self.extracted = result
-            if len(result["claims"]) < 2 or result["gaps"]:
-                return reply
+            incomplete = len(result["claims"]) < 2 or bool(result["gaps"])
             if self.study is None:
+                if incomplete:
+                    return reply
                 self.judge("reviewer", projected, result["claims"])
                 self.judge("validator", projected, result["claims"])
                 return reply
@@ -246,19 +247,22 @@ class EditorialRun(Runner):
             if signature in previous:
                 return self.defer(reply, "Identical draft returned after correction request.")
             previous.add(signature)
-            for role in ("reviewer", "validator"):
-                if not self.judge(role, projected, result["claims"]) or self.requires_correction(role):
-                    break
-            else:
-                if not self.requires_correction("author"):
+            if not incomplete and not self.requires_correction("author"):
+                for role in ("reviewer", "validator"):
+                    if not self.judge(role, projected, result["claims"]) or self.requires_correction(role):
+                        break
+                else:
                     return reply
+            if any(row["signal"] == "rights" for row in self.invoke.objections.values()):
+                return self.defer(reply, "Evidence rights require resolution.")
             if min(self.reserved - self.actual, self.study.remaining()) < 3:
                 # A partially reviewed draft cannot carry approval into another attempt.
                 if len(self.verdicts) == 2:
                     return reply
                 return self.defer(reply, "Correction and independent review remain pending.")
             self.invoke.feedback = dict(draft=result["claims"], opinions=self.verdicts.copy(),
-                                        findings=self.reports.copy())
+                                        findings=self.reports.copy(), gaps=result["gaps"],
+                                        assessments=self.invoke.objections.copy())
             self.invoke.revision += 1
             self.record("correction", revisionNumber=self.invoke.revision, superseded=signature)
             refs = [{k:v for k,v in row.items() if k != "text"} for row in projected]
@@ -498,10 +502,12 @@ def run_next(team, domain, selected, *, invoke=None, handoff=None):
     def ready(plan):
         study = getattr(invoke, "study", None)
         if study is not None or plan.get("scope", "").startswith("Whole-article research "):
+            target = study.identity["target"] if study is not None else None
             require(study and plan.get("scope") == "Whole-article research " + digest(
-                        [study.identity["target"], study.state["assessment"]])
+                        [target, study.state["assessment"]])
                     and study.state.get("plan") == dict(id=plan["id"], revision=plan["revision"])
-                    and study.identity["target"] == plan["enrich"] and study.remaining() >= 3,
+                    and study.identity["title"] == plan["topic"]
+                    and (target if target["revision"] else None) == plan.get("enrich") and study.remaining() >= 3,
                     "Use the original research mandate.", 409)
         call(author, domain, "A03", id=plan["id"],
              precondition=lambda ctx: check_subject(ctx, plan))

@@ -1,15 +1,24 @@
-# Research-led enrichment
+# Research-led investigation
 
-This local worker operates on a single authorized French title and pinned edition. It uses a dedicated instance with application identities for authorship, source verification, assessment, validation and execution. Every role uses the same configured [model client](provider.md) in independent sessions. No application role gets a client credential or a shell. Only a trusted local operator with custody of the dedicated instance can commission it. Ordinary site readers and supervisors cannot enable this path through public forms.
+This local worker creates an article for one authorized French title or enriches a pinned edition. It uses a dedicated instance with application identities for authorship, source verification, assessment, validation and execution. Every role uses the same configured [model client](provider.md) in independent sessions. No application role gets a client credential or a shell. Only a trusted local operator with custody of the dedicated instance can commission it. Ordinary site readers and supervisors cannot enable this path through public forms.
 
-From the application directory, use Python 3.12 or later and the normal installation dependencies. Supply the same absolute private directory, public article ID, positive revision, exact title and authorized request count for every action.
+From the application directory, use Python 3.12 or later and the normal installation dependencies. Supply the same absolute private directory, identifier, revision, exact title and authorized request count for every action.
+
+For creation, set `--revision 0` and give `--id` a commission identifier. The application assigns the public article ID when the ordinary campaign applies its first approved edition. The worker refuses a title that matches an existing reader title after normalization. The editorial roles assess a standalone lead and article drawn from the verified notes. The `--review-original` option is rejected for creation.
+
+```sh
+python3 -IB bin/investigate.py prepare --home "$INSTANCE" --id "$COMMISSION" --revision 0 --title "$TITLE" --budget "$LIMIT"
+python3 -IB bin/investigate.py run --home "$INSTANCE" --id "$COMMISSION" --revision 0 --title "$TITLE" --budget "$LIMIT"
+```
+
+For enrichment, supply the public article ID and its positive revision. Use the review switch only with permission to process the original article. Without this authority, stop at the study stage.
 
 ```sh
 python3 -IB bin/investigate.py prepare --home "$INSTANCE" --id "$ARTICLE" --revision "$REVISION" --title "$TITLE" --budget "$LIMIT"
 python3 -IB bin/investigate.py run --home "$INSTANCE" --id "$ARTICLE" --revision "$REVISION" --title "$TITLE" --budget "$LIMIT" --review-original
 ```
 
-Preparation provisions only a new instance and verifies the original title and revision. It refuses to adopt an unrelated installation. The parent must exist, be private and stay outside deployment directories. The six-hour role grants apply only there. Do not copy credentials from an existing instance. The worker keeps identity management, evidence attestation and publication under separate application controls. Use the review switch only with permission to process the original article. Without this authority, stop at the study stage.
+Preparation provisions only a new instance and checks the title against the reader. For enrichment it also verifies the pinned edition. It refuses to adopt an unrelated installation. The parent must exist, be private and stay outside deployment directories. The six-hour role grants apply only there. Do not copy credentials from an existing instance. The worker keeps identity management, evidence attestation and publication under separate application controls.
 
 The index action checks public publisher access without generation. The blind action starts with the title alone. The study action continues research and evaluates candidate evidence. The run action includes research and the normal [three-role campaign](campaign.md). Each provider request, including an unsuccessful one, reserves a slot in the private ledger first. Missing final status requires reconciliation. Never edit the ledger to retry a paid turn. The status action reports counts. A03 shows the summary after commissioning. A11 governs access to detailed result findings. The [feedback journal](feedback.md) groups operational observations independently of approval.
 
@@ -17,7 +26,7 @@ The reference profiles in config/research.json give starting points and approved
 
 Review held and uncertain cases in the private instance before resuming. Never supply hand-written passages to complete an autonomous run. After an approved decision use the handoff action with the same arguments and separate absolute --outbox and --receipts directories and an approved --source. Transfer within the normal five-minute window. Verify Git preservation separately. Deployed instances still require their own configuration and service activation.
 
-While a dispatch holds the lock, status reads the latest atomic checkpoint without changing it. The founder or authorized scheduling supervisor with A02 and A03 can see the same counts before a plan exists. Operational summaries exclude passages, replies and personal data.
+While a dispatch holds the lock, status reads the latest atomic checkpoint without changing it. The founder or authorized scheduling supervisor with A02 and A03 can see the same counts before a plan exists. Operational summaries exclude passages, replies and personal data. For creation they include `mode: creation`. The local command includes the article ID, revision and decision ID under `outcome` once publication is confirmed, and reports `handoff: exported` once the transfer file and its receipt are written. Continue to use the commission ID for both actions.
 
 Research checks the document digest and pins the supplied paragraphs again for the independent review. An assessment covers the factual note, rationale, caveats and attribution together. Only retained, authorized projections are eligible for registration. Keep essential unanswered questions in the private record. The current editorial exchange supports up to 24 thematic questions and 32 distinct evidence passages per commission. Oversized selections remain pending.
 

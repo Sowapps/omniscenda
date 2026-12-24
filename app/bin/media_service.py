@@ -21,6 +21,10 @@ def process(fields, data, deadline):
     if operation == "text":
         require(mime == "application/pdf" and fragment is None and data, "Expected a PDF.", 409)
         return {"status": 200}, assets.extract_text(data, deadline, assets.container_tool)
+    if operation == "report-text":
+        require(mime == "application/pdf" and fragment is None, "Expected a research PDF.", 409)
+        pages, output = assets.extract_report_text(data, deadline, assets.container_tool)
+        return {"status": 200, "pages": pages}, output
     require(operation in ("probe", "convert") and type(mime) is str
             and (mime in assets.DEMUXERS or mime == "application/pdf") and data,
             "Unsupported media request.", 409)
@@ -52,6 +56,8 @@ def handle(stream):
         wire.remaining(deadline)
         result, output = process(fields, data, deadline)
         wire.remaining(deadline)
+    except wire.ReportRefusal as error:
+        result, output = {"status": 409, "reason": error.reason}, b""
     except Problem as error:
         result, output = {"status": 503 if error.status == 503 else 409}, b""
     except (ArithmeticError, KeyError, TypeError, ValueError, OSError, RecursionError):

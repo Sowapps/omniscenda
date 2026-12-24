@@ -4,6 +4,7 @@ from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
 from hashlib import sha256
 import re
+from time import monotonic
 from urllib.parse import quote, urljoin, urlsplit, unquote
 
 from discovery import PUBLISHER_EXCLUSION, _hints, _Site, _Refusal, _Robots, _page, _publisher_url, _terms
@@ -53,15 +54,27 @@ def requested(texts):
     return [u.rstrip(".,;:") for text in texts for u in re.findall(r"https://[^\s<>]+", text)]
 
 
+def is_report(url):
+    return urlsplit(url).path.lower().endswith(".pdf")
+
+
 def report_page(response, deadline):
+    from media_transport import ReportRefusal
     from v1_assets import research_text
     url, data, _, directives = response
     if PUBLISHER_EXCLUSION.search(directives.lower()):
-        return None
+        raise _Refusal("pdf-publisher-exclusion")
     try:
         pages = research_text(data, deadline)
-    except (Problem, UnicodeError, TimeoutError):
-        return None
+    except ReportRefusal as error:
+        raise _Refusal(error.reason) from None
+    except TimeoutError:
+        raise _Refusal("pdf-time-budget") from None
+    except Problem as error:
+        if monotonic() >= deadline:
+            raise _Refusal("pdf-time-budget") from None
+        reason = "pdf-decoder-unavailable" if error.status == 503 else "pdf-decoder-refused"
+        raise _Refusal(reason) from None
     blocks = []
     for page, body in enumerate(pages, 1):
         for number, passage in enumerate(re.split(r"\n\s*\n", body), 1):
@@ -69,10 +82,13 @@ def report_page(response, deadline):
             if 40 <= len(text) <= 8192:
                 blocks.append((f"PDF page {page} / paragraph {number}", text))
     if not blocks:
-        return None
+        raise _Refusal("pdf-no-passages")
+    document = sha256(data).hexdigest()
+    if monotonic() >= deadline:
+        raise _Refusal("pdf-time-budget")
     return dict(title=unquote(urlsplit(url).path.split("/")[-1]), url=url, rows=0, formats={},
                 accessed=datetime.now(timezone.utc).isoformat(timespec="seconds"),
-                document=sha256(data).hexdigest(), paragraphs=blocks, links={})
+                document=document, paragraphs=blocks, links={})
 
 
 def load_host(item):
@@ -92,14 +108,16 @@ def load_host(item):
             terms = _terms(topic) | _terms(" ".join(region(topic).get("keywords", [])))
             urls = [u for u in urls if u != site.root] + _hints(site, terms)[:3]
         for url in dict.fromkeys(urls):
-            if urlsplit(url).path.lower().endswith(".pdf"):
+            if is_report(url):
                 response = site.try_get(url, {"application/pdf"})
-                if response:
-                    document = report_page(response, site.deadline)
-                    if document:
-                        pages.append(document)
-                    else:
-                        reports[(host, "unusable-pdf")] += 1
+                if response is not None:
+                    try:
+                        final_url = response[0]
+                        if normalized(final_url, profile["publishers"]) != final_url or not is_report(final_url):
+                            raise _Refusal("pdf-unrecheckable-url")
+                        pages.append(report_page(response, site.deadline))
+                    except _Refusal as error:
+                        reports[(host, str(error))] += 1
                 continue
             response = site.try_get(url, {"text/html", "application/xhtml+xml"})
             if response is None:
@@ -169,7 +187,8 @@ def retrieve(study, urls, *, unavailable=()):
 def follow_references(study):
     """Check links in the actual supporting documents before commissioning another search."""
     state = study.state
-    require(state.get("assessment") and state.get("pending") and state["phase"] == "held"
+    require(state.get("assessment") and (state.get("pending") or state.get("missing"))
+            and state["phase"] in ("held", "review")
             and not state.get("plan"), "No unresolved source dossier.", 409)
     profile = seeds()
     excluded = {urlsplit(u).hostname for u in profile["starters"]}

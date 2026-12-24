@@ -1,4 +1,4 @@
-"""Commission or resume one research-led application enrichment in a dedicated instance."""
+"""Commission or resume research for one new subject or pinned edition."""
 import argparse
 import hashlib
 import json
@@ -57,7 +57,8 @@ def authorize(home, commission):
     require(record["commission"] == commission and time.time() < record["expires"], "Commission expired.", 403)
     team = {role: LocalAPI(home, home / "keys" / (role+".key")) for role in REQUIRED}
     identities(team, "general")
-    plan = dict(topic=commission["title"], enrich=commission["target"])
+    target = commission["target"]
+    plan = dict(topic=commission["title"], enrich=target if target["revision"] else None)
     team["author"]("O01", {}, precondition=lambda ctx: check_subject(ctx, plan))
     return team, record
 
@@ -66,8 +67,8 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("action", choices=["prepare", "index", "references", "amend", "prospect", "recheck", "settle", "repair", "blind", "study", "run", "status", "metrics", "handoff"])
     parser.add_argument("--home", required=True, type=Path)
-    parser.add_argument("--id", required=True)
-    parser.add_argument("--revision", required=True, type=int)
+    parser.add_argument("--id", required=True, help="Commission ID for revision 0, article ID otherwise.")
+    parser.add_argument("--revision", required=True, type=int, help="0 for a new subject, positive for enrichment.")
     parser.add_argument("--title", required=True)
     parser.add_argument("--budget", required=True, type=int)
     parser.add_argument("--authorized-total", type=int)
@@ -82,7 +83,8 @@ def main():
     os.umask(0o077)
     home = instance_path(args.home, new=args.action == "prepare")
     commission = dict(target=dict(id=identifier(args.id), revision=args.revision), title=args.title, limit=args.budget)
-    require(1 <= args.budget <= 1000 and args.revision >= 1, "Invalid commission.")
+    require(1 <= args.budget <= 1000 and args.revision >= 0, "Invalid commission.")
+    require(args.revision or not args.review_original, "A creation commission has no original edition.")
     if args.action in ("status", "metrics"):
         from v1_investigation import live_status
         status = live_status(home, commission, metrics=args.action == "metrics")
@@ -124,7 +126,7 @@ def main():
         elif args.action in ("study", "run"):
             from v1_study_campaign import publish, incumbent
             require(study.state["phase"] in ("research", "review"), "Review prior outcome first.", 409)
-            if args.action == "run":
+            if args.action == "run" and args.revision:
                 require(args.review_original, "Confirm rights to review this original edition.", 403)
                 current = digest(incumbent(team, commission))
                 require(current == study.state.get("authorizedOriginal", current), "Edition changed.", 409)
@@ -140,7 +142,7 @@ def main():
                     and args.source and args.outbox and args.receipts, "Unconfirmed or repeated transfer.", 409)
             study.save(export=deliver(home, study.state["outcome"], args.source,
                                       storage_path(args.outbox), storage_path(args.receipts)))
-        print(canonical(public_status(study.state)))
+        print(canonical(public_status(study.state, local=True)))
 
 
 if __name__ == "__main__":

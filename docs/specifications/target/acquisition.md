@@ -1,5 +1,13 @@
 # Acquisition policy and scale
 
+## Scope, routing and proof
+
+OS receives the original request as untrusted data and proposes distinct, scoped article commissions. Preserve every requested facet, links to the original intent and queries in relevant languages. Check uniqueness and overlap, separate pilot and total limits, bind the scope to the study and avoid repeated charges. Keep all work private until normal article publication. Use an adaptable public research policy, independent source assessment and a documented editorial safety review. Never supply an editorial brief from a supervisor. Require application-level proof of missing questions, feedback, changes, fresh votes, stable commissions and restoration.
+
+## Additional evidence before drafting
+
+When a limited drafting approval carries a specific repair request, let OS look for new evidence before drafting if the budget covers research, review and writing. Preserve the approval if there are no new documents. A specialist source about one part of a subject must establish its actual link to the subject. Require a fresh independent assessment for changed notes. Do not equate missing specialist detail with absence of a publishable explanation.
+
 ## Acquisition through correction
 
 Operator priority, 24 December. Obtain the requested knowledge through the application. The source assessment identifies usable evidence and gaps. A request for changes must reach the writer, including when a prior assessment stopped before drafting. Do not require a complete article before drafting. Reuse attributed work and let the writer revise and the independent reviewer reassess until agreement. Distinguish incomplete evidence, actual rights or safety exclusions, specialist extensions, disputed measurements and supported findings. Avoid inventing facts or padding. Keep final independent review and validation, authority, original provenance and reuse checks. A pause is unfinished work.

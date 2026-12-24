@@ -233,15 +233,20 @@ class Adverse(unittest.TestCase):
             self.assertEqual([row["url"] for row in selection], ["old", "new"])
 
     def test_optional_report(self):
+        from time import monotonic
         from unittest.mock import patch
+        from discovery import _Refusal
         from v1_library import report_page
         response = ("https://agency.org/report.pdf", b"pdf", None)
+        deadline = monotonic() + 1
         with patch("v1_assets.research_text", return_value=["", "Report text. " * 8]) as read:
-            self.assertIsNone(report_page((*response, "noai"), 1))
+            with self.assertRaisesRegex(_Refusal, "^pdf-publisher-exclusion$"):
+                report_page((*response, "noai"), deadline)
             read.assert_not_called()
-            self.assertEqual(report_page((*response, ""), 1)["paragraphs"][0][0], "PDF page 2 / paragraph 1")
+            self.assertEqual(report_page((*response, ""), deadline)["paragraphs"][0][0], "PDF page 2 / paragraph 1")
             read.side_effect = TimeoutError
-            self.assertIsNone(report_page((*response, ""), 1))
+            with self.assertRaisesRegex(_Refusal, "^pdf-time-budget$"):
+                report_page((*response, ""), deadline)
 
     def test_follow_fresh_links(self):
         from unittest.mock import patch

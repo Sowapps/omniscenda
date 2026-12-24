@@ -29,6 +29,8 @@ import unicodedata
 from urllib.parse import quote, unquote, urljoin, urlsplit, urlunsplit
 from xml.etree import ElementTree
 
+from media_transport import MAX_REPORT_BYTES
+
 
 PUBLISHERS = {
     "tower": (("www.toureiffel.paris", "Tour Eiffel"),),
@@ -173,7 +175,7 @@ class _Site:
         self.root = "https://" + host + "/"
         self.reports = reports
         self.attempts = 0
-        self.remaining = MAX_BYTES_PER_HOST
+        self.remaining = {"discovery": MAX_BYTES_PER_HOST, "report": MAX_REPORT_BYTES}
         self.deadline = monotonic() + HOST_SECONDS
         self.robots = None
         self.halted = False
@@ -185,37 +187,42 @@ class _Site:
             raise _Refusal("time-budget")
         return remaining
 
-    def _body(self, response, ceiling):
+    def _body(self, response, ceiling, budget, byte_limit):
         size = response.getheader("Content-Length")
         if size is not None:
             if len(size) > 12 or not size.isascii() or not size.isdecimal():
                 raise _Refusal("response-length")
             size = int(size)
-            if size > min(ceiling, self.remaining):
-                raise _Refusal("byte-budget")
+            if size > min(ceiling, self.remaining[budget]):
+                raise _Refusal(byte_limit)
         chunks = bytearray()
         while True:
             self._time_left()
             if size is not None and len(chunks) == size:
                 return bytes(chunks)
-            if self.remaining == 0:
-                raise _Refusal("byte-budget")
-            chunk = response.read1(min(8192, ceiling - len(chunks) + 1, self.remaining))
+            if self.remaining[budget] == 0:
+                raise _Refusal(byte_limit)
+            unread = size - len(chunks) if size is not None else ceiling - len(chunks) + 1
+            chunk = response.read1(min(8192, unread, self.remaining[budget]))
             if not chunk:
+                self._time_left()
                 if size is not None:
                     raise _Refusal("response-length")
                 return bytes(chunks)
-            self.remaining -= len(chunk)
+            self.remaining[budget] -= len(chunk)
             chunks.extend(chunk)
             if len(chunks) > ceiling:
-                raise _Refusal("byte-budget")
+                raise _Refusal(byte_limit)
 
     def get(self, url, kinds, *, robots=False):
+        report = not robots and kinds == {"application/pdf"}
+        budget = "report" if report else "discovery"
+        byte_limit = "pdf-byte-budget" if report else "byte-budget"
         for hop in range(MAX_REDIRECTS + 1):
             if self.attempts >= MAX_REQUESTS_PER_HOST:
                 raise _Refusal("request-budget")
-            if self.remaining == 0:
-                raise _Refusal("byte-budget")
+            if self.remaining[budget] == 0:
+                raise _Refusal(byte_limit)
             path = urlsplit(url).path
             if not robots and (self.robots is None or not self.robots.allows(path)):
                 raise _Refusal("robots-disallow")
@@ -255,11 +262,16 @@ class _Site:
                     mime["Content-Type"] = response.getheader("Content-Type", "")
                     if mime.get_content_type() not in kinds or not mime["Content-Type"]:
                         raise _Refusal("response-type")
+                    directives = response.getheader("X-Robots-Tag", "")
                     ceiling = MAX_ROBOTS_BYTES if robots else MAX_PAGE_BYTES
-                    if not robots and mime.get_content_type() == "application/pdf":
-                        ceiling = MAX_BYTES_PER_HOST
-                    data = self._body(response, ceiling)
-                    return url, data, mime.get_content_charset(), response.getheader("X-Robots-Tag", "")
+                    if report:
+                        if PUBLISHER_EXCLUSION.search(directives.lower()):
+                            raise _Refusal("pdf-publisher-exclusion")
+                        if response.getheader("Content-Range") is not None:
+                            raise _Refusal("response-framing")
+                        ceiling = MAX_REPORT_BYTES
+                    data = self._body(response, ceiling, budget, byte_limit)
+                    return url, data, mime.get_content_charset(), directives
             except socket.gaierror as error:
                 raise _Refusal("transport-dns") from error
             except ssl.SSLError as error:

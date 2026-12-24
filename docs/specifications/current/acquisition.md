@@ -1,5 +1,11 @@
 # Acquisition and decisions
 
+## New articles, private revisions and research documents
+
+Revision zero in investigate creates a new subject via the normal campaign. The commission identifier is distinct from the final article identifier. A title collision prevents creation. Existing editions still require explicit clearance for model use. OS returns findings on the article and its lead to the writer before fresh review. It can follow references and request substantive additions to an eligible draft before opening its programme. When none are available the existing eligibility remains. Reuse exclusions stay binding.
+
+Only research requests can ask the isolated decoder for report text up to 8 MiB input, 128 pages and under 512 KiB output. Public media limits are unchanged. The provider can repeat a failed quota observation before dispatch and considers both measured windows. A measurement is distinct from a debit, account authorization or replenishment.
+
 ## Original reports linked by publishers
 
 On a held dossier OS can check previously untried links in supporting documents without a provider request. Approved publishers may supply PDF reports through the existing isolated media decoder. Page and paragraph locators and digests bind the evidence. A consolidated repair reserves provider work only for a selection containing a fresh address and topical passage. A new address alone, a duplicate segment or a changed page wrapper is insufficient. Retained passages are checked again. The author must use new evidence before another review.
