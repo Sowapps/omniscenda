@@ -117,6 +117,26 @@ def next_window(rounds, now, remaining):
             "remaining": remaining+paid}
 
 
+def registration_notes(state):
+    """Reuse the original registration identity, never an old editorial assessment."""
+    def identity(note):
+        return tuple(note[k] for k in ("title", "edition", "url", "passage"))
+
+    previous = {}
+    for record in state.get("rounds", []):
+        for note, evidence in zip(record["notes"], record["evidence"], strict=True):
+            original = previous.setdefault(identity(note), (note["origin"], evidence))
+            require(original[1] == evidence, "Conflicting passage registrations.", 409)
+    notes, expected = [], {}
+    for i, note in enumerate(state["notes"]):
+        origin = note["origin"]
+        if identity(note) in previous:
+            origin, expected[i] = previous[identity(note)]
+        notes.append(dict(note, origin="family-" + digest(origin)))
+    require(len({n["origin"] for n in notes}) >= 2, "Distinct registered origins required.", 409)
+    return notes, expected
+
+
 def commission(study, team, config):
     from v1_commission import register
     home, state = study.home, study.state
@@ -159,8 +179,8 @@ def commission(study, team, config):
             "Plan preparation evidence checkpoint is incomplete.", 409)
     if sources is None:
         verifier = LocalAPI(home, home / "keys" / "verifier.key")
-        notes = [dict(n, origin="family-" + digest(n["origin"])) for n in state["notes"]]
-        sources = register(home, team, verifier, notes)
+        notes, expected = registration_notes(state)
+        sources = register(home, team, verifier, notes, expected=expected)
         now = int(time.time())
     require(len(sources) == len(state["notes"]) == len(set(sources)), "Unbound edition.", 409)
     evidence_binding = digest([now, sources])

@@ -1,5 +1,9 @@
 # Acquisition and decisions
 
+## Registration after further research
+
+For identical title, edition, locator and exact passage, a prior round supplies its original registration identity. A receipt miss, a different evidence ID, insufficient registered origins or lost authentication prevents reuse. The new assessment and its own independence, rights and coverage checks govern the new plan. A changed passage still follows normal registration.
+
 ## First study installation
 
 A dedicated study stages the installation and role provisioning together. The original authority, keys, receipts and commission marker are ready before the existing no-replace installation primitive exposes the directory. An interrupted attempt before publication can reuse the same reservation. A pre-existing incomplete installation still requires reconciliation.

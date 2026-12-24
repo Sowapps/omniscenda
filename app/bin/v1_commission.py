@@ -135,13 +135,21 @@ def _check_prior(ctx, data, *, exclude=None):
                 "Existing evidence at this locator needs a separate review.", 409)
 
 
-def _register_note(home, author, admin, domain, data, assessment, raw):
-    _ensure_profile(admin, domain, data)
-    receipt = _call(author, domain, "P10", **data, precondition=lambda ctx: _check_prior(ctx, data))
+def _register_note(home, author, admin, domain, data, assessment, raw, expected=None):
+    def on_cache_miss(ctx):
+        require(expected is None, "Missing prior passage receipt.", 409)
+        _check_prior(ctx, data)
+
+    if expected is None:
+        _ensure_profile(admin, domain, data)
+    receipt = _call(author, domain, "P10", **data, precondition=on_cache_miss)
+    if expected is not None:
+        require(receipt["evidenceId"] == expected, "Prior passage receipt mismatch.", 409)
     evidence = receipt["evidenceId"]
     current = _call(admin, domain, "P11", id=evidence)
     if current["authenticated"]:
         return evidence
+    require(expected is None, "Prior evidence is no longer authenticated.", 409)
 
     def initial_verification(ctx):
         row = ctx.get("evidence", evidence)
@@ -162,7 +170,7 @@ def _register_note(home, author, admin, domain, data, assessment, raw):
     return evidence
 
 
-def register(home, team, admin, sources, *, domain="general"):
+def register(home, team, admin, sources, *, domain="general", expected=None):
     """Return evidence IDs in input order for attested original factual notes.
 
     The caller supplies already reviewed notes and their rights rationale. The
@@ -185,4 +193,5 @@ def register(home, team, admin, sources, *, domain="general"):
             and (verifier["kind"] == "human" or
                  (verifier.get("editorialRole") == "verifier" and verifier["controller"] == verifier["id"])),
             "An independent source verifier is required.", 403)
-    return [_register_note(home, author, admin, domain, *note) for note in notes]
+    return [_register_note(home, author, admin, domain, *note, expected=(expected or {}).get(i))
+            for i, note in enumerate(notes)]

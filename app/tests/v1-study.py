@@ -341,7 +341,10 @@ class FullStudy(StudyFixture):
         from v1_research import adjudicate, review_stage
         fresh = [dict(n, passage=n["passage"]+" Nouvelle observation.") for n in self.notes]
         fresh[0].update(url="https://agency.org/new")
-        report = dict(self.report, reviewScope="writing-evidence")
+        fresh[1] = self.notes[1]
+        sources = [self.report["sources"][0], dict(self.report["sources"][1],
+                   independentOrigin="New assessment of the same publisher", assessment="Rechecked.")]
+        report = dict(self.report, reviewScope="writing-evidence", sources=sources)
         usable, essential, missing = adjudicate(fresh, report, self.questions)
         turns = self.study.state["turns"] + [dict(stage=review_stage(fresh, report), status="done",
                                                reply=report, role="validator")]
@@ -360,6 +363,7 @@ class FullStudy(StudyFixture):
         self.assertEqual(revised["status"], "published", revised)
         self.assertEqual(revised["actual"], 3)
         self.assertNotEqual(revised["jobId"], outcome["jobId"])
+        self.assertEqual(self.study.state["evidence"][1], self.study.state["rounds"][0]["evidence"][1])
         self.assertEqual(publish(self.study, self.team, self.config, invoke=self.fail), revised)
 
     def test_delivery(self):
