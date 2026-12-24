@@ -23,11 +23,20 @@ KINDS = {"text/xml", "application/xml"}
 INDEX_SIZE = 96
 
 
-def query(title):
+def query(title, *, unordered=False):
     words = " ".join(re.findall(r"[^\W_]+", title)[:12])
     if not words or len(words) > 120:
         raise _Refusal("index-subject")
-    phrase = f'TITLE_ABS:"{words}" AND OPEN_ACCESS:y AND (LICENSE:"cc by" OR LICENSE:"cc0")'
+    if unordered:
+        from discovery import STOP_WORDS
+        terms = list(dict.fromkeys(w.casefold() for w in words.split()
+                                  if w.casefold() not in STOP_WORDS and len(w) > 1))
+        if len(terms) < 2:
+            return None
+        subject = " AND ".join(f'TITLE_ABS:"{term}"' for term in terms)
+    else:
+        subject = f'TITLE_ABS:"{words}"'
+    phrase = f'{subject} AND OPEN_ACCESS:y AND (LICENSE:"cc by" OR LICENSE:"cc0")'
     return SEARCH + "?query=" + quote(phrase, safe="") + f"&format=json&pageSize={INDEX_SIZE}"
 
 
@@ -75,22 +84,32 @@ def locate(study, scope, *, additional=False):
     if HOST not in seeds()["publishers"]:
         return []
     slot = "literatureSupplement" if additional else "literature"
+    prior = [u for k in ("literature", "literatureUnordered")
+             for u in study.state.get(k, {}).get("leads", [])] if additional else []
+    leads = lookup(study, scope["english"], slot, prior, unordered=False)
+    if leads or slot not in study.state:
+        return leads
+    return lookup(study, scope["english"], slot+"Unordered", prior, unordered=True)
+
+
+def lookup(study, title, slot, prior, *, unordered):
     if slot in study.state:
         return study.state[slot]["leads"]
-    prior = study.state.get("literature", {}).get("leads", []) if additional else []
     errors = Counter()
     site = _Site(HOST, errors, research=True)
     site.deadline = monotonic() + 85
     leads = []
     try:
+        url = query(title, unordered=unordered)
+        if url is None:
+            return []
         robots = site.get(site.root+"robots.txt", {"text/plain"}, robots=True)
         site.robots = _Robots(robots[1], research=True)
-        url = query(scope["english"])
         site.index_request = url
         final, data, _, restrictions = site.get(url, {"application/json"})
         if final != url or PUBLISHER_EXCLUSION.search(restrictions.lower()):
             raise _Refusal("index-excluded")
-        leads = candidates(data, scope["english"], exclude=prior)
+        leads = candidates(data, title, exclude=prior)
     except _Refusal as error:
         errors[(HOST, str(error))] += 1
     receipt = dict(leads=leads, errors={key: n for (_,key),n in errors.items()})

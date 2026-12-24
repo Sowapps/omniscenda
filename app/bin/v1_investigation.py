@@ -52,6 +52,8 @@ def measurements(state):
 
 def ceiling(state):
     changes = state.get("budgetAmendments", [])
+    if state.get("brief") and not changes:
+        return state.get("batchAllocation", state["limit"])
     return changes[-1]["authorizedTotal"] if changes else state["limit"]
 
 

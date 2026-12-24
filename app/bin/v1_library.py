@@ -229,7 +229,7 @@ def follow_references(study):
     tried = {u for r in state["consultations"] for u in r["requests"]}
     roots = retrieve(study, leads)
     formats, scores = Counter(), Counter()
-    direct = _terms(state["title"])
+    direct = _terms(subject_terms(study))
     relevant = _terms(" ".join(state["questions"] + region(state["title"]).get("keywords", [])))
     for page in roots:
         formats.update(page["formats"])
@@ -255,6 +255,7 @@ def index(study):
     """Search the subject independently under both catalogue languages, then follow primary links."""
     before = len(study.state.get("consultations", []))
     extra = [lead for gap in study.state.get("pending", []) for lead in gap["leads"]]
+    extra.extend(reversed(study.state.get("linked", {})))
     extra.extend(url for item in study.state.get("prospects", {}).values() for url in item["leads"])
     pages = research_pages(study, extra)
     previous = {url for t in study.state["turns"] for e in t.get("events", []) for url in e["urls"]}
