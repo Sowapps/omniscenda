@@ -1,5 +1,9 @@
 # Operating the service
 
+## Reader cache recovery
+
+A cache slot, lock or directory that cannot be trusted or used triggers a rebuild from the verified catalogue and private store. The PHP reader checks the rights window after final inventory validation and restores media bytes from the bundle. Cache persistence is optional. Private store authorization remains mandatory.
+
 ## Explicit application storage
 
 Application entry points require an explicit private instance for durable operations. The operator workspace, web roots and cache are reserved. Refuse symbolic path components. [Move a legacy instance offline](../../../app/install.md#relocate-an-existing-instance) before enabling the new path. PHP page editions use disposable per-instance storage under app/var/cache when available and render in memory on a read-only deployment. Preserve databases, original notes, private reports and keys outside that cache.

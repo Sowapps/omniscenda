@@ -70,22 +70,26 @@ final class StoragePath
         $app = dirname(__DIR__, 2);
         $root = $app . '/var/cache';
         $directory = $root . '/page-editions-' . hash('sha256', $home);
+        $uid = posix_geteuid();
+        // The installer may own a shared parent. The concrete instance cache belongs to the reader.
+        $owners = [0, $uid, @fileowner($app)];
         try {
             foreach ([dirname($root), $root, $directory] as $path) {
                 self::check($path);
-                if (!is_dir($path)) {
+                if (@lstat($path) === false) {
                     @mkdir($path, 0700);
                 }
                 self::check($path);
-                if (!is_dir($path) || (fileperms($path) & 0022) !== 0) {
+                $info = @lstat($path);
+                if ($info === false || ($info['mode'] & 0170022) !== 0040000
+                    || !in_array($info['uid'], $owners, true)) {
                     return null;
                 }
             }
         } catch (InvalidArgumentException) {
             return null;
         }
-        if (fileowner($directory) !== posix_geteuid() || (fileperms($directory) & 0077) !== 0
-            || !is_writable($directory)) {
+        if ($info['uid'] !== $uid || ($info['mode'] & 0077) !== 0 || !is_writable($directory)) {
             return null;
         }
         return $directory;
