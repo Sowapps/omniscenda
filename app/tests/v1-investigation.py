@@ -114,6 +114,25 @@ class Adverse(unittest.TestCase):
             self.assertFalse(study.bind_notes([bad], [event]))
         self.assertIsNone(study.address("https://127.0.0.1/"))
 
+    def test_retry_only_verification_timeouts(self):
+        from unittest.mock import patch
+        from v1_library import recheck
+        from v1_core import digest
+        text = "One isolated synthetic observation of a weather event."
+        note = dict(self.notes[0], document="v1", segments=[0], segmentDigests=[digest(["1", text])])
+        def retrieve(study, urls):
+            prior = study.state.get("consultations", [])
+            study.save(consultations=prior+[dict(requests=urls, errors={error:1})])
+            if len(prior) == 1:
+                return [dict(url=note["url"], document="v1", paragraphs=[("1", text)])]
+            return []
+        with self.open(6) as run, patch("v1_library.retrieve", side_effect=retrieve) as call:
+            for error in ("http-403", "http-429", "transport-tls", "transport-dns", "transport-timeout"):
+                run.save(consultations=[])
+                call.reset_mock()
+                self.assertEqual(recheck(run, [note]), None if error == "transport-timeout" else "changed")
+                self.assertEqual(call.call_count, 2 if error == "transport-timeout" else 1)
+
     def test_recheck_ignores_cache(self):
         from unittest.mock import patch
         from v1_library import recheck
@@ -152,7 +171,10 @@ class Adverse(unittest.TestCase):
         import v1_coverage
         question = "Which periods? " * 47
         self.assertEqual(v1_coverage.questions([question]), [question.strip()])
-        for bad in ([question*2], [str(i) for i in range(13)]):
+        limit = v1_coverage.MAX_QUESTIONS
+        cases = [str(i) for i in range(limit)]
+        self.assertEqual(v1_coverage.questions(cases), cases)
+        for bad in ([question*2], cases + ["extra"]):
             with self.assertRaises(Problem):
                 v1_coverage.questions(bad)
 
@@ -229,16 +251,30 @@ class Adverse(unittest.TestCase):
             self.assertEqual(added, {"new"})
             self.assertEqual([row["url"] for row in selection], ["old", "new"])
 
+            from unittest.mock import patch
+            from v1_library import index
+            for page in pages:
+                page["rows"] = 0
+            with patch("v1_library.research_pages", return_value=pages):
+                result = index(run)
+                self.assertEqual(result["newAddresses"], 3)
+                self.assertEqual(result["newTopicalDocuments"], 1)
+
     def test_optional_report(self):
+        from time import monotonic
         from unittest.mock import patch
+        from discovery import _Refusal
         from v1_library import report_page
         response = ("https://agency.org/report.pdf", b"pdf", None)
+        deadline = monotonic() + 1
         with patch("v1_assets.research_text", return_value=["", "Report text. " * 8]) as read:
-            self.assertIsNone(report_page((*response, "noai"), 1))
+            with self.assertRaisesRegex(_Refusal, "^pdf-publisher-exclusion$"):
+                report_page((*response, "noai"), deadline)
             read.assert_not_called()
-            self.assertEqual(report_page((*response, ""), 1)["paragraphs"][0][0], "PDF page 2 / paragraph 1")
+            self.assertEqual(report_page((*response, ""), deadline)["paragraphs"][0][0], "PDF page 2 / paragraph 1")
             read.side_effect = TimeoutError
-            self.assertIsNone(report_page((*response, ""), 1))
+            with self.assertRaisesRegex(_Refusal, "^pdf-time-budget$"):
+                report_page((*response, ""), deadline)
 
     def test_follow_fresh_links(self):
         from unittest.mock import patch

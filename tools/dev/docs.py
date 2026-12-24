@@ -1,5 +1,6 @@
 """Look up an operation or view and verify documentation against product registries."""
 import argparse
+import ast
 import json
 from pathlib import Path
 import re
@@ -21,12 +22,31 @@ def load(name):
     return json.loads((CONFIG / name).read_text(), object_pairs_hook=unique)
 
 
+def acquisition_scenarios():
+    page = DOCS / "governance/acquisition.md"
+    if not page.is_file():
+        return ["Missing acquisition acceptance scenarios"]
+    cases = re.findall(r"^\|.*\| ([a-z0-9-]+)\.(test_[a-z0-9_]+) \|$", page.read_text(), re.M)
+    errors = []
+    rows = [line for line in page.read_text().splitlines() if line.startswith("| ") and not line.startswith("| ---")]
+    if len(set(cases)) < 25 or len(set(cases)) != len(cases) or len(cases) != len(rows)-1:
+        errors.append("Incomplete or duplicate acquisition acceptance cases")
+    for suite in {name for name, _ in cases}:
+        path = ROOT / "app/tests" / f"v1-{suite}.py"
+        functions = {n.name for n in ast.walk(ast.parse(path.read_text()))
+                     if isinstance(n, ast.FunctionDef)} if path.is_file() else set()
+        for name, test in cases:
+            if name == suite and test not in functions:
+                errors.append(f"Missing acquisition regression {name}.{test}")
+    return errors
+
+
 def check(ops, schemas, views):
     subprocess.run([sys.executable, "-IB", str(ROOT / "tools/dev/spec-integrity.py")],
                    cwd=ROOT, check=True)
     spec = DOCS / "specifications"
     recovered = {spec / row[66:] for row in (spec / "baseline.sha256").read_text().splitlines()}
-    errors = []
+    errors = acquisition_scenarios()
     for path in ["README.md", "specifications/current/README.md",
                  "specifications/target/README.md", "project/README.md",
                  "governance/README.md", "design/README.md", "guides/README.md",

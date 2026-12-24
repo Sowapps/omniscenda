@@ -5,6 +5,7 @@ import re
 import stat
 from datetime import datetime
 
+from v1_runner import MAX_SOURCES
 from v1_accounts import _effective_grants
 from storage_path import storage_path
 from v1_core import digest, identifier, require
@@ -93,7 +94,7 @@ def commissioning(ctx, job):
                                                          now=at)["verdict"] == "allowed"]
                 expiry = min(expiry, max(ends))
         sources.append(ref)
-    require(1 <= len(sources) <= 16, "Select one to sixteen passages.")
+    require(1 <= len(sources) <= MAX_SOURCES, "Passage batch outside allowed size.")
     return {"job":job, "topic":plan["topic"], "scope":plan["scope"], "mode":mode, "worker":ctx.user,
             "reservation":dict(hold, unit=unit, expiresAt=expiry), "actions":sorted(actions & (required|{"A18","G04"})),
             "settings":{"roleRevisions":job.get("roleRevisions"), "model":settings["model"],

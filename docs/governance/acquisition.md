@@ -1,0 +1,33 @@
+# Acceptance scenarios for application acquisition
+
+Before integrating acquisition changes, the supervisor reconciles the relevant target, decision, test and observed outcome for every affected row. Run the V1 suites on the committed application. These named regression cases must remain discoverable. Changing a test to accept a contrary outcome requires an explicit change of intent recorded before implementation.
+
+| Operator or failure scenario | Expected result | V1 regression |
+| --- | --- | --- |
+| The same intake is started twice | One routing turn, immutable child limits and a shared pilot ceiling | batch.test_scoped_pilots |
+| A subject already exists | Report the collision before model dispatch | study.test_creation_collision_prevents_dispatch |
+| A new subject is accepted | First edition, decision and export agree | study.test_creation_through_cli_and_handoff |
+| A reviewer asks for corrections and a validator raises another issue | The writer receives both findings in sequence. New independent votes apply only to the corrected edition | study.test_two_corrections_one_publication |
+| The writer lacks evidence | Retain every finding, close only a settled attempt and return to research | study.test_missing_evidence_goes_back_to_research |
+| The description is inadequate | Return its reason to the writer independently of the rest of the article | study.test_correct_incomplete_lead_before_review |
+| The same rejected article is returned | Stop duplicate spending and preserve unfinished work | study.test_no_retry_of_identical_draft |
+| Final approval is missing | No article or handoff | study.test_creation_refusal_prevents_article_and_handoff |
+| A source cannot be reused | Exclude it and record the reason | study.test_no_drafting_on_warning |
+| A publisher changes a cited document | Recheck the entire selection | investigation.test_rebind_requires_entire_supplied_selection |
+| A report exceeds a public media limit | Use bounded research decoding only | report-pdf.test_public_measurement_and_conversion_keep_the_sixteen_page_cap |
+| An observation fails transiently | Retry the observation without a second model turn | provider.test_recovers_with_one_read_only_retry_and_one_authorized_turn |
+| Programme preparation loses a receipt | Confirm each original effect without duplicating any of them | study-recovery.test_lost_replies_at_every_step |
+| A provider fails before submission | Reconcile only an acknowledged attempt with no publication effect | study.test_failed_dispatch_receipt |
+| Dispatch loses its terminal receipt | Preserve the unresolved debit | investigation.test_interrupted |
+| An existing article is enriched | Keep the prior edition and verify the resulting introduction | study.test_delivery |
+| One dossier includes a sibling topic | Restrict the worker to its own route | batch.test_no_other_subject_in_scope |
+| A survey has no new links | Reuse the real observations without a duplicate dispatch | batch.test_survey_without_extra_leads |
+| An address is new but its passage is duplicated | Require a topical non-duplicate passage | investigation.test_no_repeated_evidence |
+| A correction notice competes with relevant reports | Seek complementary studies and exclude notice titles | scholar.test_focused_complement |
+| An archive object looks eligible but its metadata disagrees | Reject uncertain version, licence or identity | scholar.test_identity_rights_and_exclusions |
+| A reviewer paraphrases a required question | Treat the missing answer as unresolved | study.test_paraphrase_cannot_discharge_a_question |
+| The application rejects a completed source request before submission | Reconcile only the confirmed charge without a result | study.test_recover_rejected_source_turn |
+| A scientific bibliography contains unsafe or ambiguous links | Keep only unambiguous accession leads | scholar.test_bibliography_uses_only_unambiguous_labels |
+| A second programme uses an active or renewed window | Deduct settled requests exactly once | study.test_settled_rounds_and_renewal |
+
+Live acceptance includes the app's own research and request breakdown, review of completeness and sources, independent validation, publication receipt, repository transfer, regenerated Markdown, search and rendered history. Compare the fixed result with independent general and specialized references. Record shortcomings separately for lead, article, structured data and related subjects. Record actual time, turns, tokens, compactions if observable, quota windows, and remaining work. A simulated result proves only the corresponding scenario.

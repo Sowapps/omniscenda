@@ -32,6 +32,7 @@ _MAX_URL_BYTES = 2048
 _VERSION = "0.179.0"
 _PRLIMIT = Path("/usr/bin/prlimit")
 _SHUTDOWN_SECONDS = 8
+_RATE_LIMITS_METHOD = "account/rateLimits/read"
 _UNKNOWN_TELEMETRY = {
     "context_window_tokens": None,
     "last_input_tokens": None,
@@ -42,6 +43,10 @@ _UNKNOWN_TELEMETRY = {
 
 class _Unavailable(RuntimeError):
     """A fixed readiness reason safe for callers and reports."""
+
+
+class _QuotaReadUnavailable(_Unavailable):
+    """The quota read received a matching RPC internal error."""
 
 
 def _client_binary():
@@ -298,6 +303,13 @@ class _Stdio:
                     raise _Unavailable("codex_protocol_invalid")
                 result = message.get("result")
                 if "error" in message or type(result) is not dict:
+                    if method == _RATE_LIMITS_METHOD:
+                        error = message.get("error")
+                        if ("result" in message or type(error) is not dict
+                                or type(error.get("code")) is not int or type(error.get("message")) is not str):
+                            raise _Unavailable("codex_protocol_invalid")
+                        if error["code"] == -32603:
+                            raise _QuotaReadUnavailable("quota_measurement_unavailable")
                     raise _Unavailable("codex_request_rejected")
                 return result
             if on_notification is not None:
@@ -625,17 +637,33 @@ def check() -> dict:
     return status
 
 
+def _read_quota(server):
+    # Retry only a completed read, within the same session deadline.
+    for _ in range(2):
+        try:
+            limits = server.request(_RATE_LIMITS_METHOD, {}).get("rateLimits")
+        except _QuotaReadUnavailable:
+            continue
+        except _Unavailable as error:
+            if str(error) != "codex_timeout":
+                raise
+            break
+        if type(limits) is not dict:
+            raise _Unavailable("invalid_quota_measurement")
+        if limits.get("primary") is not None or limits.get("secondary") is not None:
+            return limits
+    raise _Unavailable("quota_measurement_unavailable")
+
+
 def _capacity(server, *, observation=False):
-    limits = server.request("account/rateLimits/read", {}).get("rateLimits")
-    if type(limits) is not dict:
-        raise _Unavailable("invalid_quota_measurement")
-    windows = {}
     try:
         ceiling = int(os.environ.get("OS_MODEL_STOP_PERCENT", "100"))
     except ValueError:
         raise _Unavailable("invalid_quota_reserve") from None
     if not 1 <= ceiling <= 100:
         raise _Unavailable("invalid_quota_reserve")
+    limits = _read_quota(server)
+    windows = {}
     for label in ("primary", "secondary"):
         window = limits.get(label)
         if window is None:
@@ -648,15 +676,15 @@ def _capacity(server, *, observation=False):
         if not (type(minutes) is int and minutes > 0 and type(used) is int and 0 <= used <= 100
                 and type(reset) is int and reset > time.time()):
             raise _Unavailable("invalid_quota_measurement")
-        if not observation and used >= 100:
-            raise _Unavailable("quota_exhausted")
-        if not observation and used >= ceiling:
-            raise _Unavailable("quota_reserve")
         if str(minutes) in windows:
             raise _Unavailable("invalid_quota_measurement")
         windows[str(minutes)] = {"used":used, "renews":reset}
-    if not windows:
-        raise _Unavailable("quota_unknown")
+    if not observation:
+        maximum = max(window["used"] for window in windows.values())
+        if maximum >= 100:
+            raise _Unavailable("quota_exhausted")
+        if maximum >= ceiling:
+            raise _Unavailable("quota_reserve")
     return windows
 
 
@@ -831,6 +859,8 @@ def invoke(prompt: str, schema: dict, model: str, effort: str, timeout: int, *,
             finally:
                 if telemetry is not None and turn.turn_id is not None:
                     telemetry.update(turn.telemetry)
+                    if not turn.completed:
+                        telemetry["dispatch_confirmed"] = True
                 if web and turn.completed and turn.turn_id is not None:
                     searches.extend(turn.searches.values())
                     if usage is not None:
