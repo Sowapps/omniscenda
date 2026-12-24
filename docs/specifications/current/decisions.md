@@ -1,5 +1,9 @@
 # Review, decision and implementation
 
+## Bounded automatic review
+
+The [one-call enrichment](acquisition.md#author-led-enrichment-in-one-additional-call) records automatic checks on the addition under the distinct reviewer and validator mandates. Both use the current independent evidence assessment. Their reasons identify the checks performed. The scope of these approvals excludes the wider outstanding research and subsequent editorial audit. New subjects and routed commissions retain ordinary independent turns.
+
 ## Editorial assessment of revisions
 
 Only evidence authorized for the exact purpose is projected into the private draft. Advisory findings on unresolved coverage remain visible even after a source-use decision. An adverse judgment on the text calls for another author revision under the same authorization when sufficient capacity remains. Earlier votes do not authorize a new revision. Both independent decisions must support the resulting article.

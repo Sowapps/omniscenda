@@ -262,6 +262,9 @@ class EditorialRun(Runner):
                 self.judge("reviewer", projected, result["claims"])
                 self.judge("validator", projected, result["claims"])
                 return reply
+            if self.study.state.get("compositionPolicy"):
+                from v1_note_composition import decide
+                return decide(self, projected, result, reply)
             signature = draft_identity(result["claims"])
             if signature in previous:
                 return self.defer(reply, "Identical draft returned after correction request.")
@@ -375,7 +378,9 @@ class EditorialRun(Runner):
                             evidenceInspected=sorted({key for c in claims for key in c["evidence"]}),
                             findings=[dict(claimId=c["id"], verdict="supported", evidence=c["evidence"],
                                            reason=reason) for c, reason in zip(claims, reasons, strict=True)],
-                            recommendation="approve", reason="Independent review of the cited passages.")
+                            recommendation="approve", reason=(
+                                "Automatic checks of the cited notes, terminology and figures."
+                                if self.state.get("composition") else "Independent review of the cited passages."))
         preview = self.act("validator", "D06", kind=kind, subjectId=row["id"], revision=row["revision"],
                            reviewId=review_id, reviewRevision=assessed["revision"], outcome="approve")
         require(preview["status"] == "ready", "Review requires reconciliation.", 409)
@@ -544,11 +549,12 @@ def run_next(team, domain, selected, *, invoke=None, handoff=None):
         study = getattr(invoke, "study", None)
         if study is not None or plan.get("scope", "").startswith("Whole-article research "):
             target = study.identity["target"] if study is not None else None
-            require(study and plan.get("scope") == "Whole-article research " + digest(
-                        [target, study.state["assessment"]])
+            from v1_note_composition import enabled, scope
+            require(study and plan.get("scope") == scope(study.state)
+                    and enabled(plan) == bool(study.state.get("compositionPolicy"))
                     and study.state.get("plan") == dict(id=plan["id"], revision=plan["revision"])
                     and study.identity["title"] == plan["topic"]
-                    and (target if target["revision"] else None) == plan.get("enrich") and study.remaining() >= 3,
+                    and (target if target["revision"] else None) == plan.get("enrich") and study.remaining() >= minimum_amount(plan),
                     "Use the original research mandate.", 409)
         call(author, domain, "A03", id=plan["id"],
              precondition=lambda ctx: check_subject(ctx, plan))

@@ -1,5 +1,9 @@
 # Evidence and oversight
 
+## Automatic decisions for a bounded composition
+
+The [single-call composition](acquisition.md#single-call-composition-of-assessed-material) is a distinct, explicitly selected revision policy. Check the references and factual anchors of the actual text against the independently retained passages, validate the eligible scope, exact binding, cited origins and structural constraints separately. Neither role uses the author's self-assessment as a vote. Refuse changed, unsafe, unsupported or unauthorized material. Trace both automated decisions through the ordinary publication operations and preserve pending research separately from the addition.
+
 ## Verification of the correction cycle
 
 Check [revision review](../current/decisions.md#editorial-assessment-of-revisions) through the independent decision and handoff records of a live revision. Verify that exhausted authority prevents further execution while leaving the evidence of previous revisions available.

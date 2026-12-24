@@ -94,7 +94,7 @@ def authorize(home, commission):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("action", choices=["prepare", "inspect-failure", "reconcile", "request-research", "index", "references", "check-search", "amend", "renew", "prospect", "recheck", "settle", "repair", "prepare-evidence", "blind", "study", "run", "status", "metrics", "diagnose", "handoff"])
+    parser.add_argument("action", choices=["prepare", "inspect-failure", "reconcile", "request-research", "index", "references", "check-search", "amend", "renew", "prospect", "recheck", "settle", "repair", "prepare-evidence", "blind", "study", "run", "preview-composition", "compose", "status", "metrics", "diagnose", "handoff"])
     parser.add_argument("--home", required=True, type=Path)
     parser.add_argument("--id", required=True, help="Commission ID for revision 0, article ID otherwise.")
     parser.add_argument("--revision", required=True, type=int, help="0 for a new subject, positive for enrichment.")
@@ -171,6 +171,12 @@ def execute(args):
                 request_research(study, team)
             if args.action == "repair":
                 research.consolidate(study)
+        elif args.action in ("preview-composition", "compose"):
+            from v1_note_composition import compose
+            require(args.review_original and args.revision, "Confirm the current original.", 403)
+            receipt = compose(study, team, config, preview=args.action == "preview-composition")
+            if args.action == "preview-composition":
+                print(canonical(receipt))
         elif args.action == "blind":
             research.blind(study)
         elif args.action in ("study", "run"):

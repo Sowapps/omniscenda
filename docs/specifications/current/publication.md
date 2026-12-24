@@ -2,6 +2,8 @@
 
 ## Installed citation continuity
 
+The local synchronizer verifies expanded installed articles and all their historical relation targets through the same scoped handoff check. It removes the temporary visibility sets before passing the inventory to the Git writer. All six inventory fields, including other local identities and path reservations, are preserved.
+
 Installed enrichment handoff checks relation destinations against the same visible installed snapshot used to project the article. The transport still includes only explicitly requested subjects. Target IDs observed in the private projection are not additional approvals. Prior editions and citations stay in order.
 
 The [independent inbox](../../../tools/dev/README.md#receive-a-campaign-publication) matches each one-article packet against a separately supplied origin, article and digest receipt. The sole Git writer retains its evidence, uses the reviewed base, reconciles the previous remote tip and confirms a dedicated branch before reporting preservation. A stale packet cannot authorize a new send. Transport, reconciliation of later changes and promotion to main remain separate.

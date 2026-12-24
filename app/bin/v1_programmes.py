@@ -109,7 +109,10 @@ def campaign_plan(plan):
 
 
 def minimum_amount(plan):
-    """Three commissioned roles share the reservation. Single-turn runners stay valid."""
+    """Only explicit assessed compositions use automatic decisions after one author."""
+    from v1_note_composition import enabled
+    if enabled(plan):
+        return 1
     return len(CAMPAIGN_ROLES) if campaign_plan(plan) else 1
 
 

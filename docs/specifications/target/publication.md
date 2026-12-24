@@ -2,6 +2,8 @@
 
 ## Installed citation continuity
 
+Exercise a local synchronization of an installed enrichment with the same destination visibility checks as the scoped handoff. Keep internal visibility sets out of the strict public inventory. Reject invisible links including those in historical editions.
+
 Test approved introduction and section changes together with an existing link and the original edition. Preserve the refusal of unavailable targets and repeated handoff. Require separate confirmation of remote preservation.
 
 Review the complete original criteria below alongside [current publication](../current/publication.md), [composition](../current/composition.md) and [reader targets](reader.md). Retain separate acceptance for selection, proposal, reviewed decision, application, visible edition, publication authority and reuse. No permission follows from inclusion in source control.

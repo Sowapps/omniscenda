@@ -105,3 +105,7 @@ For a single study after a confirmed pre-submission interruption, use `request-r
 ### Unassigned batch capacity
 
 After a held study identifies further evidence, use the batch command with action `allocate`, its unchanged parent parameters, original `--index` and `--budget`, and `--allocation` specifying the new absolute total for this subject. Inspect `status` with the original budget afterwards. Repeat the same allocation to recover a missing acknowledgement. This reserves unused requests under both existing caps without calling the model. There is no transfer of charged work or another subject’s reservation. A standalone study requires its own separate authority.
+
+## Single-call enrichment
+
+Use the original dedicated study arguments and `--review-original`. Run `preview-composition` to validate the input and response schema without dispatch. Only on the explicit original mandate use `compose` once. The existing public edition, independent assessment and retained notes must match. Only a dedicated, non-routed general revision awaiting editorial work with one remaining call is eligible. The agent performs the acquisition from OS research. Treat a pending audit and unresolved research separately from the result of the automated citation and structural checks. Inspect the receipt before any recovery. Do not retry the model. Use the normal handoff only after a confirmed publication.
