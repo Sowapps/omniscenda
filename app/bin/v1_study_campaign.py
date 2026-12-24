@@ -5,6 +5,7 @@ import time
 from v1_campaign import call, check_subject, run_next
 from v1_core import canonical, digest, require
 from v1_runner import LocalAPI
+from v1_research import adjudicate
 
 
 def incumbent(team, commission):
@@ -25,7 +26,7 @@ def incumbent(team, commission):
 
 def approve_plan(team, result, claim, assessment):
     """Bind the independent source review to the actual subject, evidence and new plan."""
-    require(assessment["complete"] and assessment["originalsChecked"] and assessment["conflictsResolved"],
+    require(assessment.get("draftingDecision") == "approve" and assessment["complete"] and assessment["originalsChecked"] and assessment["conflictsResolved"],
             "Plan assessment pending.", 409)
     plan = result["plan"]
     require(plan["claims"] == [claim] and set(plan["sources"]) == set(claim["evidence"]),
@@ -35,11 +36,11 @@ def approve_plan(team, result, claim, assessment):
                     assignmentId=case["assignment"]["id"], evidenceInspected=claim["evidence"],
                     findings=[dict(claimId=claim["id"], verdict="supported", evidence=claim["evidence"],
                                    reason="Independent assessment of original notes and coverage. Receipt " + digest(assessment))],
-                    reason="Clearance for drafting only.", recommendation="approve")
+                    reason=assessment["draftingReason"], recommendation=assessment["draftingDecision"])
     validator = team["validator"]
     preview = call(validator, "general", "D06", kind="plan", subjectId=plan["id"], revision=plan["revision"],
                    reviewId=case["id"], reviewRevision=reviewed["revision"], outcome="approve")
-    decision = call(validator, "general", "D07", previewId=preview["id"], reason="Research conditions verified.")
+    decision = call(validator, "general", "D07", previewId=preview["id"], reason=assessment["draftingReason"])
     applied = call(validator, "general", "D13", id=decision["id"], decisionId=decision["id"],
                    revision=plan["revision"])
     return applied["subject"]
@@ -50,6 +51,16 @@ def commission(study, team, config):
     home, state = study.home, study.state
     require(state["phase"] == "review" and not state["pending"] and not state["missing"]
             and study.remaining() >= 3 and state.get("authorizedOriginal"), "Research incomplete.", 409)
+    results = [state["consolidated"]] if state.get("consolidated") else state["results"]
+    selected = [note for result in results for note in result["notes"]]
+    report = state["assessment"]
+    usable, essential, missing = adjudicate(selected, report, state["questions"])
+    charge = next((t for t in reversed(state["turns"])
+                   if t["stage"] == "study-assess-" + digest(selected) and t["status"] == "done"), None)
+    require(charge and charge["role"] == "validator" and charge["reply"] == report and not missing
+            and not report["repairs"] and usable == state["notes"] and essential == state["essential"]
+            and state.get("clearance") == digest([study.identity, selected, report, usable, essential]),
+            "Unconfirmed independent clearance.", 409)
     if state.get("plan"):
         return
     verifier = LocalAPI(home, home / "keys" / "verifier.key")
@@ -108,6 +119,7 @@ class EditorialProvider:
                 and set(s["evidenceId"] for s in payload["sources"]) == set(state["evidence"]),
                 "Research source mismatch.", 409)
         payload.update(original=self.original, assessmentScope=GUIDE, instructions=GUIDE,
+                       coverageRationale=state["assessment"]["questions"],
                        relations=state["outline"]["relations"], subtopics=state["outline"]["subtopics"],
                        bibliography=[dict(evidenceId=k, title=n["title"], edition=n["edition"], origin=n["origin"])
                                      for k, n in zip(state["evidence"], state["notes"], strict=True)])

@@ -16,11 +16,11 @@ class Adverse(unittest.TestCase):
     def setUp(self):
         self.home = Path(self.enterContext(tempfile.TemporaryDirectory()))
         self.notes = [dict(title=name, origin=name, url=f"https://{name}.org/survey", edition="2024",
-                           passage="Observation") for name in ("agency", "university")]
+                           passage="Observation", lens="primary") for name in ("agency", "university")]
         self.checks = [dict(index=i, sameSubject=True, currentForUse=True, reliableForUse=True,
-                            permitted=True, safe=True, assessment="Confirmed", retain=True,
+                            permitted=True, safe=True, primaryForUse=True, assessment="Confirmed", retain=True,
                             independentOrigin=n["origin"], circular=False) for i, n in enumerate(self.notes)]
-        self.report = dict(sources=self.checks, complete=True, originalsChecked=True, conflictsResolved=True,
+        self.report = dict(draftingDecision="approve", draftingReason="Draft.", sources=self.checks, complete=True, originalsChecked=True, conflictsResolved=True,
                            questions=[dict(question="Condition?", basis=[0, 1], essential=True, reason="Relevant")])
 
     def check(self):
@@ -35,6 +35,18 @@ class Adverse(unittest.TestCase):
 
     def test_missing_original(self):
         self.report.update(originalsChecked=False)
+        self.assertTrue(self.check())
+
+    def test_primary_evidence(self):
+        for row in self.checks:
+            row.update(primaryForUse=False)
+        self.assertTrue(self.check())
+
+    def test_contradictory_approval(self):
+        for signal in ("conflict", "coverage", "rights", "sources"):
+            self.report.update(signal=signal)
+            self.assertTrue(self.check())
+        self.report.update(signal="none", draftingDecision="hold")
         self.assertTrue(self.check())
 
     def test_shared_origin(self):

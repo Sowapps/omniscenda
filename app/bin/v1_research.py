@@ -155,10 +155,11 @@ def collect(study):
 
 ASSESSMENT = obj(index={"type": "integer"}, sameSubject=BOOL, currentForUse=BOOL,
                  independentOrigin=TEXT, reliableForUse=BOOL, permitted=BOOL, safe=BOOL,
-                 assessment=TEXT, retain=BOOL, circular=BOOL)
+                 assessment=TEXT, retain=BOOL, circular=BOOL, primaryForUse=BOOL)
 ASSESS = obj(sources=many(ASSESSMENT), complete=BOOL, originalsChecked=BOOL, conflictsResolved=BOOL,
              questions=many(obj(question=TEXT, basis=many({"type": "integer"}), essential=BOOL, reason=TEXT)),
-             repairs=many(obj(theme=TEXT, questions=many(), leads=many())), signal=SIGNAL)
+             repairs=many(obj(theme=TEXT, questions=many(), leads=many())), signal=SIGNAL,
+             draftingDecision=choice("approve", "hold"), draftingReason=TEXT)
 
 
 def evidence_passage(note):
@@ -195,7 +196,10 @@ def adjudicate(notes, report, questions):
             required.append(result["question"])
             if not result["basis"] or not set(result["basis"]) <= usable.keys():
                 missing.append(result["question"])
-    if not (report["originalsChecked"] and report["conflictsResolved"] and report["complete"]
+    primary = any(rows[i].get("primaryForUse") and notes[i].get("lens") == "primary" for i in usable)
+    if not (primary and report.get("draftingDecision") == "approve" and report.get("draftingReason", "").strip()
+            and report.get("signal") not in {"coverage", "conflict", "rights", "sources"}
+            and report["originalsChecked"] and report["conflictsResolved"] and report["complete"]
             and len({n["origin"] for n in usable.values()}) > 1 and required):
         missing.extend(q for q in questions if q not in missing)
     return list(usable.values()), required, missing
@@ -234,6 +238,11 @@ def assess(study):
                      "unbounded research. Distinguish significant gaps from additional details appropriate to a "
                      "subarticle. Keep disagreements visible. Retain at most one consolidated note per URL. "
                      "Check the WHOLE projectedEvidence including basis and caveats for factual integrity and permitted use. Ask for precise HTTPS links for missing originals. Source indices must match the notes array starting from zero. Copy questions verbatim.")
+    data["task"] += (
+        " Set primaryForUse only when the publisher is itself the original authority for a retained fact, "
+        "not when citing another work. Require at least one original. An unresolved rights, evidence, coverage "
+        "or conflict signal precludes approval for drafting. Give a deliberate draftingDecision and concise "
+        "draftingReason in French, up to 400 characters. It authorizes drafting only, never publication.")
     report, events = consult(study, "study-assess-"+digest(notes), "validator", data, ASSESS,
                              urls=[n["url"] for n in notes], seconds=300)
     study.save(rawAssessment=report)
@@ -246,7 +255,7 @@ def assess(study):
         gaps = report["repairs"] or [dict(theme="Unresolved questions", questions=missing, leads=[])]
         study.save(pending=gaps, phase="held", overflow=overflow)
         return False
-    study.save(phase="review", pending=[])
+    study.save(phase="review", pending=[], clearance=digest([study.identity, notes, report, usable, essential]))
     return True
 
 

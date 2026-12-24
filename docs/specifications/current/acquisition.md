@@ -1,5 +1,9 @@
 # Acquisition and decisions
 
+## Independent clearance before drafting
+
+The source assessor must explicitly recommend drafting and explain its decision. OS rechecks the assessed note set, the assessment receipt, essential questions, original evidence and origin diversity before commissioning. The writer and both editorial assessors see optional findings too. An unresolved rights, evidence, coverage or conflict signal prevents clearance.
+
 ## Independent evidence checks and progress
 
 The research worker records the exact document and paragraph digests, independently reassesses the full factual note with its limitations and retains refused work. It checks for new material before repeating retrieval. The question contract accepts 1024 characters per question. A02 exposes aggregate counts before commissioning to the founder and authorized supervisor only. A local feedback command lists grouped outcomes and restricts resolution and cleanup to the founder. The ordinary supplied-passage addition preserves the introduction. Only explicitly authorized whole-article research can extend it.

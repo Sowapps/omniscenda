@@ -30,10 +30,30 @@ class FullStudy(unittest.TestCase):
         self.notes = [dict(title=name, origin=name, url=f"https://{name}.org/doc", edition="Edition 1",
                            passage="Observation de vérification "+name, permitted=True, assessment="Synthetic trial")
                       for name in ("agency", "reference")]
-        self.study.save(phase="review", pending=[], missing=[], notes=self.notes, essential=["Quel objectif ?"],
-                        questions=["Quel objectif ?"], completed=1, outline=dict(relations=[], subtopics=[]),
+        from v1_research import adjudicate
+        for note in self.notes:
+            note["lens"] = "primary"
+        questions = ["Quel objectif ?"]
+        report = dict(complete=True, originalsChecked=True, conflictsResolved=True, signal="none",
+                      draftingDecision="approve", draftingReason="Revue synthétique.", repairs=[],
+                      questions=[dict(question=questions[0], essential=True, basis=[0,1], reason="Scope")],
+                      sources=[dict(index=i, retain=True, sameSubject=True, currentForUse=True, safe=True,
+                                    reliableForUse=True, permitted=True, circular=False, primaryForUse=True,
+                                    independentOrigin=n["origin"], assessment=n["assessment"])
+                               for i,n in enumerate(self.notes)])
+        usable, essential, missing = adjudicate(self.notes, report, questions)
+        self.study.save(phase="review", pending=[], missing=missing, notes=usable, essential=essential,
+                        questions=questions, completed=1, outline=dict(relations=[], subtopics=[]),
                         blind=dict(comparisons=[]), authorizedOriginal=digest(incumbent(self.team, self.scope)),
-                        assessment=dict(complete=True, originalsChecked=True, conflictsResolved=True))
+                        assessment=report, results=[dict(notes=self.notes)],
+                        turns=[dict(stage="study-assess-"+digest(self.notes), status="done",
+                                    reply=report, role="validator")],
+                        clearance=digest([self.study.identity, self.notes, report, usable, essential]))
+
+    def test_changed_clearance(self):
+        self.study.state["notes"][0]["passage"] = "Different edition"
+        with self.assertRaises(Problem):
+            publish(self.study, self.team, self.config, invoke=self.fail)
 
     def provider(self, prompt, schema, model, effort, seconds, *, usage, telemetry):
         from model_adapter import _request
@@ -69,7 +89,7 @@ class FullStudy(unittest.TestCase):
     def test_delivery(self):
         outcome = publish(self.study, self.team, self.config, invoke=self.provider)
         self.assertEqual(outcome["status"], "published", outcome)
-        self.assertEqual(len(self.study.state["turns"]), 3)
+        self.assertEqual(len(self.study.state["turns"]), 4)
         info = self.team["author"]("A03", dict(id=self.study.state["plan"]["id"]))
         self.assertEqual(info["research"]["phase"], "published")
         self.assertNotIn("passage", json.dumps(info["research"]))

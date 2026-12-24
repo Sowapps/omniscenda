@@ -1,5 +1,9 @@
 # Acquisition policy and scale
 
+## Independent clearance before drafting
+
+Keep primary attribution and sufficiency separate. The first-hand classification is still a review judgement. Test mismatched clearance, missing originals and unresolved contradictions even with affirmative votes. Require a live approved outcome before expanding to further subjects.
+
 ## Independent evidence checks and progress
 
 Keep the hold until essential gaps are resolved. Validate all source editions and retained notes independently, including significant measurements in tables. A refusal proves the control ran. Live approval and delivery require separate evidence. Keep oversized assignments and insufficient budgets visible without dropping questions or bypassing verification.
