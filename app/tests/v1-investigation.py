@@ -324,6 +324,25 @@ class Adverse(unittest.TestCase):
             self.assertNotIn("clearance", run.state)
             self.assertNotIn("approve", run.state["scopeReview"])
 
+    def test_objections_are_retired_only_by_the_same_role(self):
+        from v1_study_recovery import editorial_feedback
+        def row(role, status):
+            return dict(status="done", stage="editorial-"+role+"-1", role=role,
+                        reply=dict(gaps=[] if status=="covered" else ["Missing"],
+                                   coverage=[dict(question="Question", status=status)]))
+        entries = [row("author", "essential"), row("reviewer", "essential"), row("author", "covered")]
+        _, current = editorial_feedback(dict(essential=["Question"], turns=entries))
+        self.assertEqual(current["gaps"], [])
+        self.assertEqual([x["role"] for x in current["findings"]], ["reviewer"])
+        self.assertEqual(entries[0]["reply"]["gaps"], ["Missing"])
+
+    def test_cosmetic_writer_retry(self):
+        from v1_campaign import draft_identity
+        c = dict(id="claim", text="First observation", evidence=["a", "b"], kind="fact")
+        same = dict(c, id="c", text="First  observation ", evidence=["b", "a"])
+        self.assertEqual(draft_identity([c]), draft_identity([same]))
+        self.assertNotEqual(draft_identity([c]), draft_identity([dict(c, evidence=["a"])]))
+
     def test_optional_report(self):
         from time import monotonic
         from unittest.mock import patch

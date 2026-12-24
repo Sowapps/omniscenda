@@ -322,6 +322,16 @@ def research_pages(study, extra=()):
                 add(distribution(study, scope))
             if study.state.get("pending"):
                 add(distribution(study, scope, additional=True))
+                if scope.get("domain") == "health" and study.state.get("assessedNotes"):
+                    from v1_scholar import focused
+                    support = study.state.get("focusedSelection", {})
+                    selection = digest(study.state["assessment"])
+                    if selection not in support:
+                        candidates = focused(study, scope)
+                        if candidates:
+                            support = {**support, selection:candidates}
+                            study.save(focusedSelection=support)
+                    add(support.get(selection, []))
     for survey in ("blind", "discovery"):
         if survey in study.state:
             add(requested([r["url"] for r in study.state[survey]["leads"]]))

@@ -126,9 +126,14 @@ def editorial_feedback(state):
         role = turn["role"]
         if role == "author":
             latest = reply
+            # Only the latest writer can describe what is absent from the current proposal.
+            # Earlier drafts and their reasons stay in the immutable turn history.
+            remarks.clear()
         for row in reply.get("coverage", []):
             q = key(row["question"])
-            if row["status"] == "essential" or (q in mandatory and row["status"] != "covered"):
+            if row["status"] == "covered":
+                issues.pop((role, q), None)
+            elif row["status"] == "essential" or q in mandatory:
                 issues[role, q] = dict(row, role=role)
         for gap in reply.get("gaps", []):
             remarks[key(gap)] = gap

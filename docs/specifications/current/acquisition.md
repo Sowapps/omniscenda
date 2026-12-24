@@ -1,5 +1,11 @@
 # Acquisition and decisions
 
+## Targeted follow-up and resolved findings
+
+During health research, a held dossier can trigger distinct bounded searches for open syntheses and primary studies. Both searches derive from the routed public subject. The index supplies candidate identifiers only. Link selection for the same assessment survives preflight. Existing archive checks and independent evaluation still apply. The XML reader appends simple labelled table rows with their units after existing text positions. Ambiguous or restricted tables are excluded.
+
+The latest author gap list replaces superseded wording. A later covered finding by the same role retires the corresponding active objection. Earlier findings remain in the private ledger. Required omissions override affirmative votes, and a duplicate draft cannot qualify by changing claim identifiers, citation order or whitespace.
+
 ## Continuing a dedicated instance
 
 An owner-approved renewal of an existing study verifies the original preparation receipts, history, subject, worker, unchanged permissions and settled reservations. A separate bounded decision sets an absolute expiry. A refusal or an unsettled turn is not remedied by granting time. The same receipt replays without another extension. A batch renewal uses the same decision reference on two separate installations, parent then child. Budget amendments preserve the initial routed request, reservations and recorded consumption. Only the selected, held child can receive an increase. The parent records it before the child. Recovery requires the same authorization.

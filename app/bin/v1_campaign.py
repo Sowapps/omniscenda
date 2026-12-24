@@ -55,6 +55,12 @@ def check_subject(ctx, plan):
     require(check_enrichment(ctx, target) == "fr", "French target required.", 409)
 
 
+def draft_identity(claims):
+    """IDs, citation order and cosmetic whitespace do not constitute a correction."""
+    return digest([[" ".join(c.get("heading", "").split()), " ".join(c["text"].split()),
+                    c["kind"], sorted(c["evidence"])] for c in claims])
+
+
 class EditorialRun(Runner):
     """Three isolated turns under one reservation, followed by ordinary V1 decisions."""
 
@@ -189,8 +195,8 @@ class EditorialRun(Runner):
                 and all(isinstance(s, str) and 0 < len(s.strip()) <= 500 for s in reply["reasons"]),
                 "Incomplete review.", 409)
         self.reports[role] = coverage.findings(reply.get("coverage"), self.plan, claims)
-        if concerns is not None:
-            # Even a malformed affirmative opinion on a draft cannot enter the approval ledger.
+        if concerns is not None or self.requires_correction(role):
+            # Neither advisory remarks nor an unresolved essential can count as approval.
             reply["approve"] = False
         self.verdicts[role] = reply
         self.record(role + "-assessed", verdicts=self.verdicts, coverage=self.reports, observations=self.observations)
@@ -255,7 +261,7 @@ class EditorialRun(Runner):
                 self.judge("reviewer", projected, result["claims"])
                 self.judge("validator", projected, result["claims"])
                 return reply
-            signature = digest(result["claims"])
+            signature = draft_identity(result["claims"])
             if signature in previous:
                 return self.defer(reply, "Identical draft returned after correction request.")
             previous.add(signature)
