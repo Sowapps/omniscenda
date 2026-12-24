@@ -1,5 +1,9 @@
 # Acquisition policy and scale
 
+## Application-owned editorial cycle
+
+Apply the [independent decision contract](decisions.md#independent-decisions-on-autonomous-articles) to the live author path. Budget acquisition separately from review, correction and validation. OS retains the exact answer, observed research actions, source assessments, open limits and decisions for each revision. Never delegate acquisition or editorial judgment to the development supervisor. Exercise direct reads, unavailable sources, rejection, revision, replay after interruption and the transition from pending audit to a verified edition. Synchronize only applied changes and preserve earlier history.
+
 ## Title-only creation in one author turn
 
 The acquisition agent owns discovery, chooses which sources to consult and submits them to OS. The title alone must suffice for dispatch. Existing reference suggestions are optional, before the turn or on demand. No provider, index or preselected documents are required for dispatch. The author can formulate different queries and supply a public source address outside all results. OS checks safe retrieval, evidence identity and attribution. An unavailable index must leave direct access available. Prove this with no supplied notes or suggestions, an unavailable index and an author-selected external document. Refuse fabricated evidence without turning discovery into a closed catalogue. The optional connectivity probe has no vote on dispatch.
