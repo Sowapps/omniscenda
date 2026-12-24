@@ -33,6 +33,7 @@ class ResearchDesk:
         self.documents = {}
         self.tried = set()
         self.sent = {}
+        self.reads = {}
         self.history = []
         self.network = 0
         self.site = None
@@ -120,7 +121,7 @@ class ResearchDesk:
         event.update(ok="error" not in result, elapsedMs=round((monotonic()-started)*1000),
                      responseDigest=digest(result))
         self.history.append(event)
-        self.study.save(agentActions=self.history)
+        self.study.save(agentActions=self.history, agentReads=self.reads)
         return result
 
     def search(self, focus, event):
@@ -211,8 +212,18 @@ class ResearchDesk:
             return dict(error="No usable passages.")
         event.update(address=page["url"], sha256=page["document"], accessed=page["accessed"],
                      segments={k:digest(v) for k,v in passages.items()})
-        if key.startswith("web-"):
-            event["witnesses"] = {ref:digest(figures(text)) for ref,text in passages.items()}
+        # Store only eligible evidence for the crash window before the reply
+        # can be reduced to the cited subset. Never stage unlicensed web prose.
+        if key not in self.reads:
+            self.reads[key] = {k:page[k] for k in ("title", "url", "document", "license", "accessed", "bibliography")}
+            self.reads[key]["passages"] = {}
+        saved = self.reads[key]["passages"]
+        web = key.startswith("web-")
+        for ref, text in passages.items():
+            locator = page["paragraphs"][self.sent[ref][1]][0]
+            saved[ref] = [locator, figures(text) if web else text]
+        if web:
+            event["witnesses"] = {ref:digest(saved[ref][1]) for ref in passages}
         return dict(source=key, title=page["title"], url=page["url"], passages=passages,
                     links=list(page.get("links", {}))[:12], license=page["license"])
 
@@ -272,31 +283,36 @@ def assignment(original, title):
     return canonical(dict(task=task, **subject)),schema
 
 
-def selected_documents(desk, answer):
+def selected_documents(reads, answer):
     """Retain the cited fragments only. Every locator came from a completed read."""
     parts = [answer["lead"], *(row["body"] for row in answer["sections"])]
     require(not answer["unsafe"].strip() and len(parts) > 1, "Incomplete acquisition.", 409)
+    sent = {ref:key for key, doc in reads.items() for ref in doc["passages"]}
     selected = {}
     for part in parts:
         require(part["references"] and part["text"].strip(), "Uncited acquisition part.", 409)
         for ref in part["references"]:
-            require(ref in desk.sent, "Reference was not read by this agent.", 409)
-            key, i = desk.sent[ref]
-            selected.setdefault(key, {})[ref] = i
+            require(ref in sent, "Reference was not read by this agent.", 409)
+            selected.setdefault(sent[ref], {})[ref] = reads[sent[ref]]["passages"][ref]
     require(len(selected) >= 2, "Two publications required.", 409)
     sources = {row["source"]:row for row in answer["sources"]}
     require(sources.keys() == selected.keys() and len(sources) == len(answer["sources"]),
             "Source assessments must match cited documents.", 409)
-    documents = []
-    for key, selection in selected.items():
-        page = desk.documents[key]
-        doc = {k:page[k] for k in ("title", "url", "document", "license", "accessed", "bibliography")}
-        doc["passages"] = {ref:list(page["paragraphs"][i]) for ref,i in selection.items()}
-        if key.startswith("web-"):
-            for pair in doc["passages"].values():
-                pair[1] = figures(pair[1])
-        documents.append(doc)
-    return documents
+    return [dict(reads[key], passages=chosen) for key, chosen in selected.items()]
+
+
+def capture(study):
+    """Retry selection from a settled turn, without invoking the provider or the network."""
+    state = study.state
+    if state.get("agentDocuments") or not state.get("agentReads"):
+        return
+    turn, = state["turns"]
+    require(turn["status"] == "done" and turn.get("answerDigest") == digest([
+                turn["reply"], state["agentActions"], state["agentReads"]]),
+            "Unsettled or changed acquisition.", 409)
+    docs = selected_documents(state["agentReads"], turn["reply"])
+    study.save(agentDocuments=docs, agentReads=None, selectedDigest=digest([
+        turn, state["agentActions"], docs, state["authorizedOriginal"]]))
 
 
 def attest(state):
@@ -305,6 +321,10 @@ def attest(state):
     from v1_research import evidence_passage
     history = state["agentActions"]
     turn, = state["turns"]
+    if "answerDigest" in turn:
+        require(state.get("selectedDigest") == digest([
+            turn, history, state["agentDocuments"], state["authorizedOriginal"]]),
+            "Changed research selection.", 409)
     require(turn["status"] == "done" and turn["role"] == "author" and turn["usage"]["requests"] == 1
             and turn["stage"] == "editorial-live-research" and turn["transport"] == "agent-tools"
             and state["limit"] == 1 and not state.get("brief")
@@ -357,7 +377,11 @@ def attest(state):
         for ref,(locator,text) in doc["passages"].items():
             require(reads.get(ref) == (key,doc["url"],doc["document"],digest(text)) and locator,
                     "Unverified research passage.", 409)
-        origin = "publication-" + digest(doc["url"].split("?")[0] if web else meta.get("doi","").strip().casefold() or key)
+        if web:
+            identity = doc["document"] if "answerDigest" in turn else doc["url"].split("?")[0]
+        else:
+            identity = meta.get("doi","").strip().casefold() or key
+        origin = "publication-" + digest(identity)
         require(origin not in origins, "Repeated work.", 409)
         origins.add(origin)
         primary = not literature.SYNTHESIS_TITLE.search(doc["title"])
@@ -452,9 +476,9 @@ def acquire(study, team, config, *, preview=False, check=False, invoke=None):
             from v1_study_diagnostics import readiness
             return readiness(desk.probe())
         study.save(authorizedOriginal=digest(original), citationReader=True)
-        reply, _ = study.turn("editorial-live-research","author",prompt,schema,seconds=600,
-                              research=desk,invoke=invoke)
-        study.save(agentDocuments=selected_documents(desk,reply))
+        study.turn("editorial-live-research","author",prompt,schema,seconds=600,
+                   research=desk,invoke=invoke)
+    capture(study)
     require(state.get("agentDocuments"), "Inspect the charged attempt before any further work.", 409)
     if not state.get("agentReceipt"):
         notes, report, usable, essential, missing = attest(state)

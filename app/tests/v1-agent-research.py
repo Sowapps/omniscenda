@@ -101,7 +101,7 @@ class Connector(unittest.TestCase):
                 self.assertIn("error",desk.dispatch("os_read",dict(document=bad,focus="test")))
         part = dict(text="Sample",references=["PMC3-0"])
         with self.assertRaises(Problem):
-            research.selected_documents(desk,dict(lead=part,sections=[dict(body=part)],unsafe=""))
+            research.selected_documents(desk.reads,dict(lead=part,sections=[dict(body=part)],unsafe=""))
 
 
 class Agent(fixture["StudyFixture"]):
@@ -128,6 +128,12 @@ class Agent(fixture["StudyFixture"]):
             self.assertEqual(lookup.call_count,1)
             with self.assertRaises(research._Refusal):
                 site.connection(5)
+            lookup.return_value = [(socket.AF_INET6, socket.SOCK_STREAM, 6, "", ("64:ff9b::7f00:1",443,0,0))]
+            with self.assertRaises(research._Refusal):
+                site.connection(5)
+        from discovery import _publisher_url
+        self.assertIsNone(_publisher_url(site.host,site.root,"https://other.example.org/"))
+        self.assertIsNone(_publisher_url(site.host,site.root,"//127.0.0.1/"))
 
     def test_inaccessible_full_text_costs_no_turn(self):
         scope = dict(title="Lac des essais", target=dict(id="new-lake", revision=0), limit=1)
@@ -184,7 +190,7 @@ class Agent(fixture["StudyFixture"]):
             result=research.dispatch("os_search",dict(focus="observation"))
             if direct:
                 self.assertEqual(result["error"],"transport-timeout")
-                addresses=["https://a.example.org/field", "https://b.example.org/data"]
+                addresses=["https://a.example.org/field?id=1", "https://a.example.org/field?id=2"]
             else:
                 addresses=[r["document"] for r in result["results"]]
             refs=[]
@@ -209,11 +215,26 @@ class Agent(fixture["StudyFixture"]):
                 self.assertFalse(research.acquire(study,team,config,check=True)["ready"])
                 from v1_investigation import public_status
                 self.assertNotIn("research-unavailable",public_status(study.state)["blockers"])
-            with patch("v1_study_campaign.publish",side_effect=InterruptedError):
+            with patch.object(research, "selected_documents", side_effect=InterruptedError):
                 with self.assertRaises(InterruptedError):
                     research.acquire(study,team,config,invoke=invoke)
-            with patch.dict(study.state["agentDocuments"][0]["passages"],{"PMC3-0":["Results","Changed"]}):
+            study.state = json.loads(study.path.read_bytes())
+            self.assertTrue(study.state["agentReads"])
+            self.assertNotIn("Private web words",str(study.state))
+            turn = study.state["turns"][0]
+            with patch.dict(turn["reply"]["lead"], text="Changed"):
                 with self.assertRaises(Problem):
+                    research.acquire(study,team,config,invoke=self.fail)
+            with patch("v1_study_campaign.publish",side_effect=InterruptedError), \
+                 patch.object(research,"load_host",side_effect=AssertionError):
+                with self.assertRaises(InterruptedError):
+                    research.acquire(study,team,config,invoke=self.fail)
+            self.assertIsNone(study.state["agentReads"])
+            passages = study.state["agentDocuments"][0]["passages"]
+            for target, change in [(passages, {next(iter(passages)):["Results","Changed"]}),
+                                   (turn["reply"]["lead"], {"text":"Changed"}),
+                                   (study.state["agentActions"][1], {"address":"https://other.example.org/"})]:
+                with patch.dict(target,change), self.assertRaises(Problem):
                     research.verified(study)
             study.state = json.loads(study.path.read_bytes())
             self.assertTrue(research.verified(study))
@@ -241,7 +262,7 @@ class Agent(fixture["StudyFixture"]):
             self.assertNotIn("Private web words",str(study.state))
             self.assertEqual(info["probe"]["errors"], {"index/transport-timeout":2})
             self.assertEqual({doc["url"] for doc in study.state["agentDocuments"]},
-                             {"https://a.example.org/field","https://b.example.org/data"})
+                             {"https://a.example.org/field?id=1","https://a.example.org/field?id=2"})
         self.assertEqual(summary["liveResearch"]["toolCalls"],3)
         self.assertEqual(info["documents"]["opened"],2)
         for k in ("out","receipts"):

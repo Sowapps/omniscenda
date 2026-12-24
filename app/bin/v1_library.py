@@ -138,6 +138,8 @@ class PublicSite(ResearchSite):
             ip = ipaddress.ip_address(addr[0])
             if (family not in (socket.AF_INET, socket.AF_INET6) or not ip.is_global
                     or ip.is_multicast or ip.is_reserved or getattr(ip, "is_site_local", False)
+                    or (ip.version == 6 and (ip in ipaddress.ip_network("64:ff9b::/96")
+                                             or ip in ipaddress.ip_network("64:ff9b:1::/48")))
                     or getattr(ip, "ipv4_mapped", None) or getattr(ip, "sixtofour", None)
                     or getattr(ip, "teredo", None)):
                 raise _Refusal("address-scope")
