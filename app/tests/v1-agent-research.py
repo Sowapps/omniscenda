@@ -216,6 +216,9 @@ class Agent(fixture["StudyFixture"]):
                         sections=[dict(heading="Résultat observé",
                                        body=dict(text="Observation vérifiable et précise.",references=refs[2:]))],
                         sources=sources,limits=[],unsafe="")
+            if direct:
+                # The author will choose one further passage on correction.
+                result["lead"]["references"] = refs[1:2]
             self.assertTrue(adapter._matches(result,schema))
             return result
         with patch.object(research.literature,"index_site",return_value=None), \
@@ -301,6 +304,14 @@ class Agent(fixture["StudyFixture"]):
                     self.assertTrue(data["findings"])
                     kwargs["usage"].update(requests=1,total_tokens=200)
                     q=data["article"]
+                    if len(steps)==4:
+                        desk=kwargs["research"]
+                        reread=desk.dispatch("os_read",dict(document="https://a.example.org/field?id=1",
+                                                         focus="findings"))
+                        addition=reread["source"] + "-1"
+                        self.assertIn(addition,reread["passages"])
+                        self.assertNotIn(addition,data["evidence"][reread["source"]]["passages"])
+                        q["lead"]["references"].append(addition)
                     q["sections"][0]["body"]["text"]=("Un premier constat." if len(steps)==2 else "Un constat de terrain plus précis.")
                     return q
                 response=opinion(prompt,schema,model,effort,seconds,**kwargs)

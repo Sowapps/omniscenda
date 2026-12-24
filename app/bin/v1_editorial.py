@@ -56,16 +56,25 @@ def revised(state, correction):
     require(correction["candidate"] == signature(state), "Changed correction basis.", 409)
     turn = settled(correction)
     doc_map = {key(doc):doc for doc in state["agentDocuments"]}
-    # A previous edition never silently acquires new excerpts or a different digest.
-    extra = {k:v for k,v in correction.get("agentReads", {}).items() if k not in doc_map}
-    docs = selected_documents({**doc_map, **extra}, turn["reply"])
+    reads = dict(doc_map)
+    extra = set()
+    for name, fresh in correction.get("agentReads", {}).items():
+        old = doc_map.get(name)
+        if old is None:
+            reads[name] = fresh
+        elif all(old[k] == fresh[k] for k in ("url", "document", "license")):
+            reads[name] = dict(old, passages={**fresh["passages"], **old["passages"]})
+        else:
+            continue
+        extra.add(name)
+    docs = selected_documents(reads, turn["reply"])
     actions = state["agentActions"] + [a for a in correction.get("agentActions", [])
-                                      if a.get("document") not in doc_map]
+                                      if a.get("document") in extra or a["tool"] == "os_search"]
     assessed, _, notes, _, _ = evidence_package(actions, turn, docs)
     # Retain exact earlier evidence grants even when fewer of their passages are cited.
     existing = {key(doc):i for i,doc in enumerate(state["agentDocuments"])}
     for i, doc in enumerate(docs):
-        if key(doc) in existing:
+        if key(doc) in existing and doc["passages"].keys() <= doc_map[key(doc)]["passages"].keys():
             j = existing[key(doc)]
             notes[i] = state["notes"][j]
             assessed[i]["origin"] = state["assessedNotes"][j]["origin"]
@@ -104,11 +113,13 @@ def request(view, role, original, feedback=None, *, follow_up=False, previous=No
         "Prefer 4 to 8 focused reads. Use at most 16 tool actions. ")
     payload = dict(title=view["title"], original=original, article=answer, evidence=docs)
     if role == "author":
+        reuse = ("You may cite additional passages you read yourself from the same exact edition."
+                 if follow_up else "For an existing document cite ONLY the supplied keys.")
         task = (common + "You are the correcting author. Return the complete revised candidate in "
                 "French, including the lead and all sections, preserving supported detail. Resolve ALL "
                 "substantive findings. Remove or qualify unsupported assertions. Preserve the subject and "
                 "the scope of the existing draft. For an addition revise the addition only. You may reuse "
-                "the supplied exact passage keys. For an existing document cite ONLY the supplied keys. "
+                f"the supplied exact passage keys. {reuse} "
                 "For new sources use exact passage keys returned by os_read. Each part must cite the "
                 "passages supporting all of its numbers, dates and facts. No calculations, rounding, "
                 "citations or URLs in prose. Keep each text under 3000 characters. Short unique headings "
@@ -136,7 +147,7 @@ def request(view, role, original, feedback=None, *, follow_up=False, previous=No
         parts = ["lead"] + [f"section{i+1}" for i in range(len(answer["sections"]))]
         schema = obj(decision=choice("approve","revise"), parts=obj(**dict.fromkeys(parts,TEXT)),
                      sources=obj(**dict.fromkeys(docs,TEXT)), coverage=TEXT, corrections=many(), limits=many())
-    if follow_up:
+    if follow_up and role != "author":
         task += (
             "Report all material defects together. Give actionable corrections with the supporting "
             "URLs. Do not turn optional examples, peripheral details, or the possibility of further "
@@ -165,7 +176,7 @@ def perform(study, view, role, original, invoke, feedback=None):
     sig = signature(view)
     # A resumed step must retain its original instructions.
     step = next((s for s in steps if s["role"] == role and s["candidate"] == sig), None)
-    follow_up = step.get("followUp") if step else role != "author"
+    follow_up = step.get("followUp") if step else True
     previous = None
     if follow_up and role == "reviewer" and view is not study.state:
         position = steps.index(step) if step else len(steps)
