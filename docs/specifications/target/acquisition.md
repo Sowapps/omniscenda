@@ -1,5 +1,9 @@
 # Acquisition policy and scale
 
+## Validate a second evidence round
+
+Preserve an active reservation window across corrections. The capacity balance must reflect settled editorial charges exactly once and also account for separate research work. Require a closed, incomplete first round, a different independently assessed dossier, then new editorial votes on a new plan. Check that the prior reservation and published effect cannot be charged or applied twice.
+
 ## Identify the underlying work
 
 Give the researcher and independent assessor the bibliographic context of an opened report when available. Preserve source grouping when multiple reports use the same underlying evidence. A public distributor or generic publication type is insufficient to identify an origin. Never infer independence from different accession numbers alone.

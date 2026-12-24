@@ -98,6 +98,25 @@ def approve_plan(study, team, result, claim, assessment):
     return approved
 
 
+def next_window(rounds, now, remaining):
+    """Report the gross allowance. The scheduler subtracts settled jobs in this same window."""
+    started = None
+    paid = 0
+    key = "study"
+    for index, record in enumerate([*rounds, {"commissionedAt": now}]):
+        at = record["commissionedAt"]
+        if started is None or at >= started + 3600:
+            started = at
+            key = "study" if index == 0 else f"study-{index}"
+            paid = 0
+        if index < len(rounds):
+            paid += (record["reconciled"]["requests"] if record.get("reconciled")
+                     else record["outcome"]["actual"])
+    return {"id": key, "class": "daily", "startsAt": started-60, "endsAt": started+3600,
+            "observedAt": now, "refreshAt": min(now+1800, started+3600), "protected": 0,
+            "remaining": remaining+paid}
+
+
 def commission(study, team, config):
     from v1_commission import register
     home, state = study.home, study.state
@@ -153,10 +172,18 @@ def commission(study, team, config):
     # This window reserves the approved final turns in the dedicated instance.
     # It does not estimate a provider balance from a percent.
     admin = LocalAPI(home, home / "keys" / "founder.key")
-    window = {"id": "study", "class": "daily", "startsAt": now-60, "endsAt": now+3600,
-              "observedAt": now, "refreshAt": now+1800, "protected": 0, "remaining": remaining}
+    rounds = state.get("rounds", [])
+    window = next_window(rounds, now, remaining)
+
+    def verify_prior(ctx):
+        from v1_study_recovery import verify_closed
+        for prior in rounds:
+            verify_closed(ctx, prior)
+            require(prior["notes"] != state["notes"], "Research did not supply new evidence.", 409)
+
     prepare_step(study, admin, "A25", provider="codex", domains=["general"], unit="requests",
-                 required=["daily"], windows=[window])
+                 required=["daily"], windows=[window], precondition=verify_prior,
+                 **({"revision": len(rounds)} if rounds else {}))
     claim = dict(id="research", text="Retained notes provide authorized factual evidence for a private draft.", evidence=sources)
     # Reserve room for a new writer and fresh opinions. A reservation is not a debit.
     amount = min(remaining, 100)
@@ -164,12 +191,8 @@ def commission(study, team, config):
     scope = "Whole-article research " + digest([target, report])
 
     def unused_plan(ctx):
-        from v1_study_recovery import verify_closed
-        settled = set()
-        for prior in state.get("rounds", []):
-            verify_closed(ctx, prior)
-            require(prior["notes"] != state["notes"], "Research did not supply new evidence.", 409)
-            settled.add(prior["plan"]["id"])
+        verify_prior(ctx)
+        settled = {prior["plan"]["id"] for prior in rounds}
         require(not any(row["id"] not in settled and row.get("scope", "").startswith("Whole-article research ")
                         and (row["scope"] == scope or row["topic"] == state["title"]
                              or (enrichment and row.get("enrich") == target))

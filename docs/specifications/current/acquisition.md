@@ -1,5 +1,9 @@
 # Acquisition and decisions
 
+## Second-round reservations
+
+After a verified, incomplete one-shot round OS refreshes the same active window with the next expected capacity revision. Its gross allowance is the study balance plus settled editorial debits inside that window. The scheduler deducts these once. A new window after expiry excludes old debits already reflected in the study balance. The first preparation retains its original receipt key. The second-round test exercises a source request, changed evidence, fresh approval, publication and repeat delivery without another call.
+
 ## Bibliographic context
 
 Where present in the XML, journal, publication years, DOI, PMID and PMCID accompany the excerpts as provenance context. They supply no factual passage. Authors and verifiers identify the underlying work, grouping common evidence regardless of distributor or accession. Duplicate document and origin controls remain in force.

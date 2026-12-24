@@ -18,6 +18,18 @@ from v1_investigation import Investigation
 from v1_study_campaign import incumbent, publish
 
 
+class Windows(unittest.TestCase):
+    def test_settled_rounds_and_renewal(self):
+        from v1_study_campaign import next_window
+        past = [dict(commissionedAt=1000, reconciled=dict(requests=3)),
+                dict(commissionedAt=1040, outcome=dict(actual=2))]
+        window = next_window(past, 4444, 7)
+        self.assertEqual((window["id"], window["startsAt"], window["endsAt"]), ("study", 940, 4600))
+        self.assertEqual((window["refreshAt"], window["remaining"]), (4600, 12))
+        renewed = next_window(past, 4600, 7)
+        self.assertEqual((renewed["id"], renewed["remaining"]), ("study-2", 7))
+
+
 class StudyFixture(unittest.TestCase):
     def setUp(self):
         self.addCleanup(os.umask, os.umask(0o077))
@@ -271,6 +283,22 @@ class FullStudy(StudyFixture):
         before = self.study.path.read_bytes()
         request_research(self.study, self.team)
         self.assertEqual(before, self.study.path.read_bytes())
+
+        from v1_research import adjudicate, review_stage
+        fresh = [dict(n, passage=n["passage"]+" Nouvelle observation.") for n in self.notes]
+        fresh[0].update(url="https://agency.org/new")
+        report = dict(self.report, reviewScope="writing-evidence")
+        usable, essential, missing = adjudicate(fresh, report, self.questions)
+        turns = self.study.state["turns"] + [dict(stage=review_stage(fresh, report), status="done",
+                                               reply=report, role="validator")]
+        self.study.save(phase="review", pending=[], blocked=None, missing=missing, notes=usable,
+                        essential=essential, assessment=report, assessedNotes=fresh, turns=turns,
+                        clearance=digest([self.study.identity, fresh, report, usable, essential]))
+        revised = publish(self.study, self.team, self.config, invoke=self.provider)
+        self.assertEqual(revised["status"], "published", revised)
+        self.assertEqual(revised["actual"], 3)
+        self.assertNotEqual(revised["jobId"], outcome["jobId"])
+        self.assertEqual(publish(self.study, self.team, self.config, invoke=self.fail), revised)
 
     def test_delivery(self):
         outcome = publish(self.study, self.team, self.config, invoke=self.provider)
