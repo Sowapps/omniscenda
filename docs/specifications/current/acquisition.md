@@ -1,5 +1,9 @@
 # Acquisition and decisions
 
+## Author-led enrichment in one additional call
+
+The owner can explicitly commission a dedicated general enrichment at the final independently assessed checkpoint with one remaining request. The application sends the assigned author the approved original, the collected notes with their limits, the research findings and local passage identifiers. The author compares the material and writes the addition in one structured request. No extra web search is commissioned in this step. OS resolves the citations to current evidence, checks the exact source projections, looks for shared vocabulary and numerical support and validates the bound revision and structure. These checks are mechanical, not independent factual judgments by other models. The application keeps distinct reviewer and validator decisions labelled as automatic and marks the edition for later audit. It does not assert resolution of the original broader checklist. Earlier costs remain charged. See the [operator procedure](../../../app/manual/investigate.md#single-call-enrichment).
+
 ## Actionable references
 
 The assessor sees up to 32 unvisited citation candidates from the same ranking as the bibliography worker. It is instructed to separate document needs from eligible addresses. The collector checks any supplied address again. Older prose entries are still parsed for embedded URLs. At least two terms from the same document request or legacy prose lead can prioritize a local link. URL terms are excluded from this bonus. No extra question or evidence match is inferred. Private diagnostics count entries without an address, distinct eligible links, untried links, attempts without a document at that address and opened addresses.

@@ -1,5 +1,11 @@
 # Acquisition policy and scale
 
+## Single-call composition of assessed material
+
+For an explicitly commissioned enrichment of an existing general article, support one further author call on independently assessed original OS notes. Preserve every earlier charge. Before dispatch rehearse the real author boundary offline and test the publication path. No retries, hidden model calls, fabricated peer answers or transfer of previous votes. Keep the original question list and all incomplete research findings under their original statuses. Limit the addition to the documented material. Use explicit attribution and keep disagreement visible. A new edition can add verified information without claiming completion of the wider investigation.
+
+The OS acquisition agent is responsible for evaluating the collected evidence and writing an original introduction and substantive named sections. Request precise supporting passage IDs for each part. Do not prescribe its outline or prewrite article text. Require independent automatic checks of exact evidence, edition, structure, scope and provenance under the normal reviewer and validator mandates. Record how each decision was made. Never advertise these checks as independent semantic model reviews. Retain the revision for later editorial audit. Keep the ordinary path for new articles, routed subjects and clinical work. Require the approved Git handoff, readable history and search verification.
+
 ## Scientific references for an existing public article
 
 When a commissioned public revision with independent objections needs original literature, the same discovery index used by routed studies should be available on its approved public title. Use only its catalogue translation and approved endpoints. Preserve dedicated and batch identities. Keep all private input out of the query. Repeat only failed or new work. Apply ordinary research, use and publication controls to every edition.
