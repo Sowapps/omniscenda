@@ -12,11 +12,15 @@ def key(doc):
     return doc["bibliography"].get("pmc") or doc["bibliography"]["key"]
 
 
+def spent(ledger):
+    return len(ledger["steps"]) + len(ledger.get("retired", []))
+
+
 def summary(state):
     ledger = state["editorial"]
     steps = ledger["steps"]
     return dict(status=ledger["status"], limit=ledger["limit"],
-                calls=sum(len(s["turns"]) for s in steps),
+                calls=sum(len(s["turns"]) for s in steps) + len(ledger.get("retired", [])),
                 roles=[s["role"] for s in steps if s["turns"]],
                 opinions=[dict(role=s["role"], candidate=s["candidate"], decision=r["decision"],
                                parts=len(r["parts"]), sources=len(r["sources"]),
@@ -170,6 +174,29 @@ def settled(step):
     return turn
 
 
+def recover_turn(study):
+    """The dispatch lock is held. Never infer a free retry from absent usage."""
+    ledger = study.state["editorial"]
+    if not ledger["steps"]:
+        return
+    step = ledger["steps"][-1]
+    if not step["turns"]:
+        return
+    turn, = step["turns"]
+    incomplete = ledger.get("reason") == "incomplete-inspection"
+    if turn["status"] == "done" and not incomplete:
+        return
+    if step.get("sent") is False and not turn.get("usage", {}).get("requests") and not incomplete:
+        bucket = "unsent"
+    else:
+        require(getattr(study, "replace_attempt", None) == turn.get("attempt") and turn.get("attempt")
+                and spent(ledger) < ledger["limit"], "Reconcile the editorial attempt before replacement.", 409)
+        bucket = "retired"
+    ledger.setdefault(bucket, []).append(ledger["steps"].pop())
+    ledger.update(status="pending", reason=None)
+    study.save()
+
+
 def perform(study, view, role, original, invoke, feedback=None):
     ledger = study.state["editorial"]
     steps = ledger["steps"]
@@ -183,7 +210,7 @@ def perform(study, view, role, original, invoke, feedback=None):
         previous = settled(steps[position - 2])["reply"]["corrections"]
     prompt, schema = request(view, role, original, feedback, follow_up=follow_up, previous=previous)
     if step is None:
-        require(len(steps) < ledger["limit"], "Editorial allowance exhausted.", 409)
+        require(spent(ledger) < ledger["limit"], "Editorial allowance exhausted.", 409)
         step = dict(role=role, candidate=sig, limit=1, turns=[], followUp=follow_up, input=digest([prompt,schema]))
         steps.append(step)
         ledger.update(status="in-progress", reason=None)
@@ -191,27 +218,53 @@ def perform(study, view, role, original, invoke, feedback=None):
     require(step["input"] == digest([prompt,schema]), "Editorial inputs changed.", 409)
     if not step["turns"]:
         worker = Opinion(study, step)
+        desk = ResearchDesk(worker)
+        desk.priority = {key(doc):set(doc["passages"]) for doc in view["agentDocuments"]}
+        if invoke is None:
+            step["sent"] = False
+            desk.before_dispatch = lambda: worker.save(sent=True)
         worker.turn("editorial-"+role, role, prompt, schema, seconds=600,
-                    research=ResearchDesk(worker), invoke=invoke)
+                    research=desk, invoke=invoke)
     result = settled(step)["reply"]
     if role != "author":
-        require(all(v.strip() for v in [*result["parts"].values(), *result["sources"].values(),
+        require(set(result["sources"]) == {key(d) for d in view["agentDocuments"]}
+                and set(result["parts"]) == set(schema["properties"]["parts"]["properties"])
+                and all(v.strip() for v in [*result["parts"].values(), *result["sources"].values(),
                                         result["coverage"]]), "Incomplete editorial findings.", 409)
     return result
+
+
+def inspected(step, view):
+    """Check all the actual passage witnesses, not just the presence of a tool result."""
+    reads = step.get("agentReads") or {}
+    for doc in view["agentDocuments"]:
+        name = key(doc)
+        seen = reads.get(name)
+        if not seen or any(doc[k] != seen[k] for k in ("document", "url", "license")):
+            return False
+        events = [e for e in step.get("agentActions", []) if e.get("ok")
+                  and e.get("document") == name and e.get("sha256") == doc["document"]
+                  and e.get("address") == doc["url"]]
+        for ref, passage in doc["passages"].items():
+            field = "witnesses" if name.startswith("web-") else "segments"
+            if seen["passages"].get(ref) != passage or not any(
+                    e.get(field, {}).get(ref) == digest(passage[1]) for e in events):
+                return False
+    return True
 
 
 def approvals(state, view):
     """The campaign independently rechecks both receipts before committing a decision."""
     ledger = state["editorial"]
     sig = signature(view)
-    require(ledger["candidate"] == sig and ledger["status"] in ("approved", "completed"),
+    require(ledger.get("candidate") == sig and ledger["status"] in ("approved", "completed"),
             "Independent decisions pending.", 409)
     verdicts = {}
     for role, step in zip(("reviewer","validator"),ledger["steps"][-2:], strict=True):
         reply = settled(step)["reply"]
         require(step["role"] == role and step["candidate"] == sig and reply["decision"] == "approve"
-                and not reply["corrections"] and any(e.get("ok") and e.get("segments")
-                for e in step.get("agentActions", [])), "Missing independent source checks.", 409)
+                and not reply["corrections"] and inspected(step, view),
+                "Missing independent source checks.", 409)
         parts = reply["parts"]
         reasons = [parts["lead"]] + [parts[f"section{i+1}"] for i in range(len(parts)-1)]
         verdicts[role] = dict(approve=True, reasons=reasons)
@@ -238,7 +291,8 @@ def cycle(study, team, config, budget, *, invoke=None, original=None, existing=F
                       initial=signature(state), base=state.get("outcome") if existing else None)
         study.save(editorial=ledger)
     require(ledger["actors"] == principals and ledger["initial"] == signature(state)
-            and ledger["existing"] == existing, "Editorial assignment changed.", 409)
+            and (ledger["existing"] == existing or ledger["status"] == "completed"),
+            "Editorial assignment changed.", 409)
     if ledger["status"] == "completed":
         approvals(state, manuscript(state))
         return state["outcome"]
@@ -252,6 +306,7 @@ def cycle(study, team, config, budget, *, invoke=None, original=None, existing=F
     ledger["limit"] = budget
     if existing:
         current_article(study, team)
+    recover_turn(study)
     view = state
     seen = set()
     while True:
@@ -266,15 +321,20 @@ def cycle(study, team, config, budget, *, invoke=None, original=None, existing=F
             mechanical = None
         verdict = perform(study, view, "reviewer", original, invoke)
         if verdict["decision"] == "approve" and not verdict["corrections"] and not mechanical:
-            if len(ledger["steps"]) >= budget and not any(
+            reviewer = next(s for s in ledger["steps"] if s["role"] == "reviewer" and s["candidate"] == sig)
+            if not inspected(reviewer, view):
+                return hold(study, "incomplete-inspection")
+            if spent(ledger) >= budget and not any(
                     s["candidate"] == sig and s["role"] == "validator" for s in ledger["steps"]):
                 return hold(study, "validation-pending")
             verdict = perform(study, view, "validator", original, invoke)
             if verdict["decision"] == "approve" and not verdict["corrections"]:
+                if not inspected(ledger["steps"][-1], view):
+                    return hold(study, "incomplete-inspection")
                 break
         correction = next((s for s in ledger["steps"] if s["role"] == "author"
                            and s["candidate"] == sig), None)
-        if not correction and budget - len(ledger["steps"]) < 3:
+        if not correction and budget - spent(ledger) < 3:
             return hold(study, "correction-required")
         perform(study, view, "author", original, invoke, dict(editorial=verdict, mechanical=mechanical))
         view = revised(view, correction or ledger["steps"][-1])
@@ -377,4 +437,4 @@ def reconcile(study, team):
             and all(effect["status"] == "completed" for effect in outcome["effects"]),
             "Correction requires reconciliation.", 409)
     return dict(status="published", article=base["article"], articleRevision=base["articleRevision"] + 1,
-                decisionId=params["decisionId"], actual=len(ledger["steps"]))
+                decisionId=params["decisionId"], actual=spent(ledger))

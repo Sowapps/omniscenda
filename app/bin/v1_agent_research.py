@@ -39,6 +39,7 @@ class ResearchDesk:
         self.site = None
         self.query = None
         self.native = set()
+        self.priority = {}
 
     def observe_search(self, identifier):
         if isinstance(identifier, str) and identifier:
@@ -198,7 +199,8 @@ class ResearchDesk:
         def score(item):
             i, (locator,text) = item
             words = _terms(text)
-            return (len(words & terms), len(words & subject), int("abstract" in locator), -i)
+            return (key + "-" + str(i) in self.priority.get(key, ()),
+                    len(words & terms), len(words & subject), int("abstract" in locator), -i)
         passages = {}
         size = 0
         for i,(locator,text) in sorted(enumerate(page["paragraphs"]), key=score, reverse=True):

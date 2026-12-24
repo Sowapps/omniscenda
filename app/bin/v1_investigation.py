@@ -32,7 +32,8 @@ def folder(home):
 def measurements(state):
     """Report only numeric observations and local role labels. Missing is not zero."""
     rows = []
-    editorial = state.get("editorial", {}).get("steps", [])
+    ledger = state.get("editorial", {})
+    editorial = ledger.get("retired", []) + ledger.get("steps", [])
     for index, turn in enumerate(state["turns"] + [t for step in editorial for t in step["turns"]], 1):
         usage = turn.get("usage", {})
         counters = turn.get("telemetry", {})
@@ -116,6 +117,11 @@ def public_status(state, *, local=False):
     if state.get("editorial"):
         from v1_editorial import summary as editorial_summary
         summary["editorial"] = editorial_summary(state)
+        if local and state["editorial"]["steps"]:
+            latest = state["editorial"]["steps"][-1]
+            if latest["turns"] and (latest["turns"][0]["status"] != "done"
+                    or state["editorial"].get("reason") == "incomplete-inspection"):
+                summary["editorial"]["attempt"] = latest["turns"][0]["attempt"]
         if "composition" in summary:
             summary["composition"]["audit"] = summary["editorial"]["status"]
     return summary

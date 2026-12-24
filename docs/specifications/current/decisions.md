@@ -2,7 +2,7 @@
 
 ## Title-only decisions
 
-A [dedicated general creation](acquisition.md#title-only-live-creation) with one author request uses a distinct campaign scope, no enrichment and a single verified receipt. This pilot uses the live research checks below. OS now requires two separate favorable opinions on the same candidate. Each opinion addresses the lead, each section, the sources and coverage, and requires a successful live read. The independent validator follows the reviewer. A request for changes invalidates approval for the earlier candidate. Pilot articles published before this change retain their previous status until reassessed. No clinical or routed brief is commissioned through this option.
+A [dedicated general creation](acquisition.md#title-only-live-creation) with one author request uses a distinct campaign scope, no enrichment and a single verified receipt. This pilot uses the live research checks below. OS now requires two separate favorable opinions on the same candidate. Each opinion addresses the lead, each section, the sources and coverage, and requires matching live reads of every cited passage and edition. Unrelated or partial reads cannot establish inspection. OS records dispatch intent before the provider call. A proven pre-dispatch failure can be retried on resume. A failed or interrupted dispatch with uncertain cost keeps its slot. Only an explicitly named replacement can use another authorized slot. The independent validator follows the reviewer. A request for changes invalidates approval for the earlier candidate. Pilot articles published before this change retain their previous status until reassessed. No clinical or routed brief is commissioned through this option.
 
 ## Live research checks
 

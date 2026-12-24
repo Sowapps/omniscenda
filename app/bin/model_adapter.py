@@ -651,6 +651,8 @@ class _Turn:
                       "Return only JSON without markdown matching this schema after the search. "
                       + json.dumps(schema, ensure_ascii=False) + "\nTask: " + prompt)
             options = {}
+        if hasattr(self.research, "before_dispatch"):
+            self.research.before_dispatch()
         result = server.request("turn/start", {
             "threadId": self.thread_id, "input": [{"type": "text", "text": prompt, "text_elements": []}],
             **options, "effort": effort, "environments": [], "serviceTierForTurn": "default",

@@ -20,6 +20,26 @@ fixture = runpy.run_path(str(Path(__file__).with_name("v1-study.py")))
 
 
 class Connector(unittest.TestCase):
+    def test_recover_editorial_attempts(self):
+        from v1_editorial import recover_turn, spent
+        for status, sent in (("failed",False), ("running",True), ("failed",True), ("running",None)):
+            turn=dict(status=status, attempt="attempt-one")
+            ledger=dict(steps=[dict(turns=[turn], sent=sent)], limit=1)
+            study=SimpleNamespace(state=dict(editorial=ledger),save=lambda:None)
+            if sent is not False:
+                with self.assertRaises(Problem):
+                    recover_turn(study)
+                study.replace_attempt="attempt-one"
+                with self.assertRaises(Problem):
+                    recover_turn(study)
+                ledger["limit"]=2
+            recover_turn(study)
+            self.assertEqual(ledger["steps"], [])
+            self.assertEqual(spent(ledger), int(sent is not False))
+            self.assertEqual(ledger["unsent" if sent is False else "retired"][0]["turns"],[turn])
+            recover_turn(study)
+            self.assertEqual(spent(ledger), int(sent is not False))
+
     def test_calibrated_intervals_require_exact_units_and_both_endpoints(self):
         from v1_note_composition import checked_intervals
         prose = "16 personnes il y a entre 7 200 et 4 000 ans, puis 5 900 habitants."
@@ -321,6 +341,11 @@ class Agent(fixture["StudyFixture"]):
             with patch.object(research,"load_host",side_effect=fake_load):
                 prior=cycle(study,team,config,2,invoke=repair,existing=True)
                 self.assertEqual(prior["reason"],"correction-required")
+                with self.assertRaises(Problem):
+                    approvals(study.state,study.state)
+                with patch.dict(study.state["editorial"],actors={}):
+                    with self.assertRaises(Problem):
+                        cycle(study,team,config,2,invoke=self.fail,existing=True)
                 self.assertEqual(study.state["outcome"],result)
                 study.state=json.loads(study.path.read_bytes())
                 again=cycle(study,team,config,4,invoke=repair,existing=True)
@@ -338,6 +363,14 @@ class Agent(fixture["StudyFixture"]):
                 self.assertEqual(updated["article"],result["article"])
                 self.assertEqual(updated["articleRevision"],2)
                 self.assertEqual(cycle(study,team,config,4,invoke=self.fail,existing=True),updated)
+                from v1_editorial import inspected
+                opinion_step = study.state["editorial"]["steps"][-1]
+                view = manuscript(study.state)
+                self.assertTrue(inspected(opinion_step,view))
+                with patch.dict(opinion_step["agentReads"],clear=True):
+                    self.assertFalse(inspected(opinion_step,view))
+                with patch.dict(opinion_step["agentActions"][0],sha256="wrong"):
+                    self.assertFalse(inspected(opinion_step,view))
                 with patch.dict(study.state["editorial"]["steps"][-1],candidate="stale"):
                     with self.assertRaises(Problem):
                         approvals(study.state,manuscript(study.state))
