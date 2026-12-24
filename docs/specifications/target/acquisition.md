@@ -1,5 +1,9 @@
 # Acquisition policy and scale
 
+## Revision provenance
+
+Preserve the distinction between an applied decision and an observed autonomous search. Compare the lead, prose, structured material and relationships separately. Preserve attribution when moving an edition to history. An old single-assertion submission format and bounded transport must never dictate the depth of a commissioned article.
+
 ## Application-led research
 
 Start from an authorized subject and revision. The application owns discovery, research, writing and decisions. A supervisor can observe, schedule and transport approved results. A supplied packet, an external assignment or a successful import never proves autonomous research. Audit each revision against actual receipts, retain unknowns and identify artificial editorial limits separately for the lead and the whole article.

@@ -1,5 +1,9 @@
 # Acquisition and decisions
 
+## Revision provenance
+
+The offline revision-audit.py tool validates the reference tree and matches individual editions to approved application decisions by exact title, lead, headed prose and predecessor. It distinguishes imports, direct submissions and linked jobs. An absent or ambiguous match stays unresolved. Its whitespace counts exclude headings and structured fields. Its instruction scan identifies review candidates only. Run with repeated --ledger paths to private receipt directories. Keep its JSON private. Neither a programme name nor an approval proves online research.
+
 ## Coverage and targeted additions
 
 [Scheduled campaigns](../../../app/manual/campaign.md#coverage-and-additions) collect independent coverage findings from the author, reviewer and validator. Required questions need supported claim references from all three. A material omission from any role holds the result, even if both assessors vote to approve. The server groups equivalent whitespace and case, keeps individual assessments and distinguishes uncertainty, optional extensions and justified exclusions. A missing assessment is invalid for a new campaign approval. Manual programmes retain their existing contract. No automatic reclassification of previous decisions or automatic commissioning of suggested questions.
