@@ -56,3 +56,5 @@ The offline provider test supplies synthetic protocol events. Subscription, depl
 ## Research worker transport
 
 The research worker searches public HTTPS publishers through the application collector. The isolated model receives a bounded selection plus paragraph identifiers. It can propose additional links to the collector. No native model web tool is required for this path. Native web events were absent in qualification and that optional route remains unqualified. A client readiness check alone cannot certify retrieval.
+
+From the application directory, `python3 -IB bin/model_adapter.py --web` checks the isolated live search configuration without a prompt. Only a completed search event with a query verifies a live request. The [optional prospect action](investigate.md#diagnosing-stalled-work) sends the public title, any public translation, approved hosts and discovery instructions. Drafts, editorial objections and private findings stay out of the web request. Only observed, eligible addresses can enter collection. A search result is never itself an approved source.

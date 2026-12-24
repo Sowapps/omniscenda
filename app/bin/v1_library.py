@@ -101,13 +101,33 @@ def report_page(response, deadline):
                 document=document, paragraphs=blocks, links={})
 
 
+class ResearchSite(_Site):
+    """Distinguish a missing sitemap from an inaccessible document in private receipts."""
+
+    def __init__(self, host, reports):
+        super().__init__(host, reports, research=True)
+        self.access = []
+        self.discovering = False
+
+    def try_get(self, url, kinds, *, robots=False):
+        stage = ("policy" if robots else "home" if url == self.root else
+                 "sitemap" if self.discovering and "text/html" not in kinds else
+                 "directory" if self.discovering else "document")
+        before = self.reports.copy()
+        result = super().try_get(url, kinds, robots=robots)
+        failure = next((why for (_, why) in self.reports - before), "stopped")
+        self.access.append(dict(step=stage, resource=digest(url),
+                                result="received" if result else failure))
+        return result
+
+
 def load_host(item):
     host, urls, topic = item
     profile = seeds()
     reports = Counter()
     pages = []
     import v1_scholar as scholar
-    site = _Site(host, reports, research=True)
+    site = ResearchSite(host, reports)
     if host == scholar.HOST:
         site.deadline = monotonic() + 180
     site.page_limit = MAX_BYTES_PER_HOST
@@ -120,7 +140,14 @@ def load_host(item):
     if site.robots is not None:
         if site.root in urls:
             terms = _terms(topic) | _terms(" ".join(region(topic).get("keywords", [])))
-            urls = [u for u in urls if u != site.root] + _hints(site, terms)[:3]
+            site.discovering = True
+            sections = _terms("guidance guideline recommendation publication topic dossier resource "
+                              "recommandation guide thème ressource étude donnée research data")
+            hints = _hints(site, terms, sections=sections)
+            site.discovering = False
+            site.access.append(dict(step="discovery", resource=digest(site.root),
+                                    result="links-found" if hints else "no-matching-link"))
+            urls = [u for u in urls if u != site.root] + hints[:3]
         for url in dict.fromkeys(urls):
             if host == scholar.ARCHIVE:
                 if site.halted:
@@ -179,7 +206,7 @@ def load_host(item):
             pages.append(dict(title=page.title or page.first_heading, url=response[0],
                               accessed=datetime.now(timezone.utc).isoformat(timespec="seconds"),
                               document=sha256(response[1]).hexdigest(), paragraphs=paragraphs, rows=len(page.table_rows), links=links, formats=dict(formats)))
-    return pages, {reason:n for (_, reason), n in reports.items()}
+    return pages, {reason:n for (_, reason), n in reports.items()}, site.access
 
 
 def retrieve(study, urls, *, unavailable=()):
@@ -206,8 +233,8 @@ def retrieve(study, urls, *, unavailable=()):
     pages = []
     with ThreadPoolExecutor(4) as pool:
         requests = [(host, urls, subject_terms(study).strip()) for host, urls in pending.items()]
-        for host, (group, errors) in zip(pending, pool.map(load_host, requests), strict=True):
-            receipts.append(dict(host=host, requests=pending[host], errors=errors,
+        for host, (group, errors, access) in zip(pending, pool.map(load_host, requests), strict=True):
+            receipts.append(dict(host=host, requests=pending[host], errors=errors, access=access,
                                  pages=[{k:p[k] for k in ("title", "url", "accessed", "document")} for p in group]))
             pages.extend(group)
     study.save(consultations=receipts)
@@ -257,7 +284,10 @@ def repair_pages(study):
     issues = state.get("pending") or state.get("assessment", {}).get("repairs") or state.get("repairs", [])
     leads = list(reversed(state.get("linked", {})))
     leads.extend(note["url"] for note in state.get("assessedNotes", []) if note.get("url"))
-    leads.extend(url for item in issues for url in item["leads"])
+    leads.extend(url for plan in reversed(list(state.get("prospects", {}).values()))
+                 if "observed" in plan.get("receipt", {}) for url in plan["leads"])
+    referrals = requested(url for item in issues for url in item["leads"])
+    leads.extend(referrals)
     leads.extend(url for plan in state.get("prospects", {}).values() for url in plan["leads"])
     leads.extend(url for item in state.get("outline", {}).get("themes", []) for url in item["leads"])
     pages = research_pages(study, list(dict.fromkeys(leads)))
@@ -265,6 +295,13 @@ def repair_pages(study):
         # A host may serve many previously assessed articles. Do not lose their supporting
         # passages merely because the first discovery request was bounded to four per host.
         backlog = [n["url"] for n in state["assessedNotes"] if n["url"] not in study.requested]
+        # A large archive can fill every host slot with older citations. Preserve
+        # those checks and give untried reviewer referrals one bounded batch.
+        tried = {u for r in state.get("consultations", []) for u in r.get("requests", [])}
+        hosts = seeds()["publishers"]
+        untried = dict.fromkeys(u for raw in referrals if (u := normalized(raw, hosts))
+                                and u not in tried and u not in study.requested and u not in backlog)
+        backlog.extend(diverse_links(list(untried))[:4])
         for offset in range(0, len(backlog), 4):
             pages = research_pages(study, backlog[offset:offset+4])
     return issues, pages
@@ -300,7 +337,10 @@ def research_pages(study, extra=()):
         study.unavailable = set()
 
     def add(urls):
-        batch = [u for u in urls if u not in study.requested]
+        # A bare authority and the same HTTPS root with a slash are one request.
+        # Keep rejected addresses for the policy counters in retrieve().
+        hosts = seeds()["publishers"]
+        batch = [u for u in urls if (normalized(u, hosts) or u) not in study.requested]
         if not batch:
             return
         before = len(study.state.get("consultations", []))
@@ -345,16 +385,19 @@ def research_pages(study, extra=()):
         terms = _terms(subject_terms(study)) | _terms(" ".join(study.state.get("questions", [])))
         terms.update(_terms(" ".join(scope.get("facets", []))))
         subject = _terms(subject_terms(study))
+        priorities = _terms(" ".join(requested_context(study.state))) - subject
         candidates = {}
         for page in study.documents.values():
             for href, label in page["links"].items():
                 if urlsplit(href).hostname.endswith("wikipedia.org") or href in study.requested:
                     continue
                 words = _terms(label + " " + unquote(urlsplit(href).path))
-                rank = 4 * len(subject & words) + len(terms & words)
+                rank = 4 * len(subject & words) + len(terms & words) + 2 * len(priorities & words)
                 if specialist and urlsplit(page["url"]).hostname.endswith("wikipedia.org"):
                     # Retrieve linked specialist bibliography even when a citation only names its authors.
                     rank += 2
+                if not subject & words and not terms & words and not specialist:
+                    continue
                 if not subject & words and rank < 2:
                     continue
                 if rank:
@@ -482,6 +525,15 @@ def excerpts(pages, query, *, limit=100000, required=None, previous=(), focus=fr
     return out
 
 
+def requested_context(state):
+    """Prioritize specific unanswered observations without requiring a language match."""
+    needs = state.get("editorialNeeds", {})
+    return [*needs.get("gaps", []),
+            *(finding["reason"] for finding in needs.get("findings", []) if finding.get("reason")),
+            *(item["evidenceNeeded"] for item in state.get("scopeReview", {}).get("questions", [])
+              if item.get("evidenceNeeded"))]
+
+
 def repair_selection(study, pages):
     """Reuse exact supporting passages and check for a substantive addition before generation."""
     state = study.state
@@ -501,10 +553,14 @@ def repair_selection(study, pages):
         if required[url] or any(digest(list(p)) not in known for p in page.get("paragraphs", [])):
             selected.append(page)
     open_questions = [q for request in state.get("pending", []) for q in request.get("questions", [])]
-    open_questions.extend(state.get("editorialNeeds", {}).get("gaps", []))
+    open_questions.extend(requested_context(state))
     keywords = region(state["title"]).get("keywords", [])
     focus = _terms(" ".join([*open_questions, *keywords])) - terms
     query = " ".join([subject_terms(study), *state["questions"], *keywords])
+    # Off-topic pages must not consume the paragraph allowance of relevant documents.
+    # A specific subject or a known, verified passage is always enough to keep a page.
+    selected = [page for page in selected if required[page["url"]] or terms & _terms(page["title"])
+                or any(terms & _terms(text) for _, text in page["paragraphs"])]
     material = excerpts(selected, query, limit=160000, required=required, previous=known, focus=focus)
     fresh = {}
     seen_text = {v for t in state["turns"] for e in t.get("events", [])

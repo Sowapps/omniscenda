@@ -613,16 +613,19 @@ class _Turn:
         return answer
 
 
-def check() -> dict:
+def check(*, web=False) -> dict:
     """Verify the actual isolated process and its account without starting a turn."""
     status = {
         "available": False, "version": None, "isolated_dynamic_tools": False,
         "chatgpt_account": False, "provider_access_verified": False, "blockers": [],
     }
     try:
-        with _launch(timeout=15) as server:
+        with _launch(timeout=15, web=web) as server:
             status["version"] = _initialize(server)
-            thread_id = _start_thread(server, _model("provider-default"))
+            thread_id = _start_thread(server, _model("provider-default"), web=web)
+            if web:
+                status["live_search_configured"] = True
+                status["search_observed"] = False
             server.request("thread/unsubscribe", {"threadId": thread_id})
             status["isolated_dynamic_tools"] = True
             status["chatgpt_account"] = _chatgpt_account(server)
@@ -890,6 +893,11 @@ def invoke(prompt: str, schema: dict, model: str, effort: str, timeout: int, *,
 
 
 if __name__ == "__main__":
-    result = check()
+    import argparse
+    import sys
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    parser = argparse.ArgumentParser(description="Check isolated provider readiness without dispatch.")
+    parser.add_argument("--web", action="store_true", help="Check live-search configuration without a query")
+    result = check(web=parser.parse_args().web)
     print(json.dumps(result))
     raise SystemExit(0 if result["available"] else 2)

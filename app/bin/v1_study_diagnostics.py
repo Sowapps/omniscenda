@@ -1,0 +1,154 @@
+"""Private study diagnostics. Derive observations, never infer an editorial decision."""
+from collections import Counter, defaultdict
+from urllib.parse import urlsplit
+
+from v1_coverage import key
+
+
+def failure(error):
+    """Report only known adapter categories, never exception contents."""
+    codes = ("codex_live_search_missing", "codex_turn_rejected", "codex_protocol_invalid",
+             "codex_response_missing", "codex_response_invalid", "chatgpt_account_unverified",
+             "quota_exhausted", "quota_reserve", "quota_measurement_unavailable",
+             "model_unconfigured", "codex_version_unsupported", "codex_unavailable", "codex_timeout",
+             "codex_live_search_unverified", "codex_search_event_invalid", "codex_search_url_invalid",
+             "native_codex_unavailable", "codex_closed_stdio", "codex_limits_unavailable")
+    if isinstance(error, RuntimeError):
+        for code in codes:
+            if str(error) == f"Provider unavailable ({code}).":
+                return code
+    return "unclassified"
+
+
+def references(state):
+    from v1_research import retained
+    report = state.get("assessment", {})
+    if not report.get("questions") or "sources" not in report:
+        return state.get("completed", 0)
+    accepted = {r["index"] for r in report["sources"] if retained(r)}
+    return sum(bool(accepted.intersection(q["basis"])) for q in report["questions"])
+
+
+def editorial(state):
+    """Align the latest writer and its own readers by exact question and revision."""
+    replies = {}
+    for turn in state.get("turns", []):
+        if turn.get("stage", "").startswith(("study-basis-", "study-assess-")):
+            replies.clear()
+        if turn.get("status") != "done" or not turn.get("stage", "").startswith("editorial-"):
+            continue
+        if turn["role"] == "author":
+            replies.clear()
+        if "author" in replies or turn["role"] == "author":
+            replies[turn["role"]] = turn["reply"]
+    return {role: {key(row["question"]): row["status"] for row in reply.get("coverage", [])}
+            for role, reply in replies.items()}
+
+
+def coverage_counts(state):
+    roles = editorial(state)
+    questions = [key(q) for q in state.get("essential", [])]
+    def covered(role):
+        if role not in roles:
+            return None
+        return sum(roles[role].get(q) == "covered" for q in questions)
+    return dict(required=len(questions), author=covered("author"), reviewer=covered("reviewer"),
+                validator=covered("validator"), published=state.get("phase") == "published")
+
+
+def revisions(state):
+    """Reconstruct advisory feedback and the next writer response, without exporting their text."""
+    open_questions = set()
+    rounds = []
+    for turn in state.get("turns", []):
+        if turn.get("status") != "done" or not turn.get("stage", "").startswith("editorial-"):
+            continue
+        answers = {key(r["question"]): r["status"] for r in turn["reply"].get("coverage", [])}
+        if turn["role"] == "author":
+            if open_questions:
+                changes = Counter(answers.get(q, "missing") for q in open_questions)
+                rounds.append(dict(requested=len(open_questions), writerResponse=dict(changes)))
+            open_questions.clear()
+        else:
+            open_questions.update(q for q, status in answers.items() if status == "essential")
+    return rounds
+
+
+def _fingerprint(state):
+    from v1_core import digest
+    return digest(state.get("assessedNotes", []))
+
+
+def diagnose(state):
+    """Count what passed each boundary. No prompts, text, paths or private questions."""
+    from v1_investigation import ceiling
+    from v1_research import change_indices, retained
+
+    hosts = defaultdict(lambda: dict(batches=0, legacyBatches=0, outcomes=Counter(),
+                                     errors=Counter(), opened=set(), supplied=set(), retained=set()))
+    def host(url):
+        return hosts[urlsplit(url).hostname or "unknown"]
+    for rec in state.get("consultations", []):
+        row = hosts[rec["host"]]
+        row["batches"] += 1
+        row["legacyBatches"] += int("access" not in rec)
+        row["errors"].update(rec.get("errors", {}))
+        for attempt in rec.get("access", []):
+            row["outcomes"][attempt["step"] + "/" + attempt["result"]] += 1
+        for page in rec.get("pages", []):
+            host(page["url"])["opened"].add(page["url"])
+    client, routes, searches = Counter(), Counter(), 0
+    failures = Counter()
+    for turn in state.get("turns", []):
+        if turn["status"] == "failed":
+            failures[turn.get("failure", "unrecorded")] += 1
+        client[turn["status"]] += 1
+        routes[turn.get("transport", "unrecorded")] += 1
+        for event in turn.get("events", []):
+            if event.get("status") != "completed":
+                continue
+            if event.get("action") == "publisherRead" and turn["status"] == "done":
+                for url in event["urls"]:
+                    host(url)["supplied"].add(url)
+            if event.get("action") == "search" and event.get("queries"):
+                searches += 1
+
+    report = state.get("assessment", {})
+    accepted = {r["index"] for r in report.get("sources", []) if retained(r)}
+    discarded = Counter()
+    for r in report.get("sources", []):
+        if r["index"] in accepted:
+            continue
+        causes = [k for k in ("permitted", "safe", "currentForUse", "sameSubject", "reliableForUse")
+                  if not r[k]]
+        if r["circular"]:
+            causes.append("circular")
+        discarded.update(causes or ["not-selected"])
+    for note in state.get("notes", []):
+        host(note["url"])["retained"].add(note["url"])
+    counts = {}
+    for name in ("opened", "supplied", "retained"):
+        counts[name] = sum(len(h[name]) for h in hosts.values())
+        for h in hosts.values():
+            h[name] = len(h[name])
+    roles = editorial(state)
+    questions = []
+    # A closed round is the current edition until a new source assessment replaces it.
+    history = state.get("rounds", [])
+    if history and history[-1].get("notes") == state.get("notes"):
+        history = history[:-1]
+    changed = None
+    if (history and report and state.get("rawAssessment") == report
+            and state.get("assessmentFingerprint") == _fingerprint(state)):
+        changed = set(change_indices(history[-1]["notes"], state.get("assessedNotes", [])))
+    for i, q in enumerate(report.get("questions", [])):
+        basis = accepted.intersection(q["basis"])
+        positions = {role: rows.get(key(q["question"]), "missing") for role, rows in roles.items()}
+        questions.append(dict(index=i, essential=q["essential"], retainedBasis=len(basis),
+                              changedBasis=len(basis & changed) if changed is not None else None,
+                              opinions=positions, resolution=q.get("resolution", "unrecorded")))
+    return dict(phase=state["phase"], calls=len(state["turns"]), remaining=ceiling(state)-len(state["turns"]),
+                client=dict(client), failures=dict(failures), transport=dict(routes), observedSearches=searches,
+                documents=counts, hosts=dict(hosts), excluded=dict(discarded),
+                declined=state.get("declined", {}), coverage=coverage_counts(state),
+                revisions=revisions(state), questions=questions)

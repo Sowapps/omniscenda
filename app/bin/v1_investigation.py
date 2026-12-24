@@ -73,12 +73,21 @@ def public_status(state, *, local=False):
             blockers.append("overflow")
         if state.get("blocked") in ("unchanged", "changed", "wording", "empty", "further-research"):
             blockers.append(state["blocked"])
-        if (state.get("blocked") == "capacity" or ceiling(state) - len(calls) < 5) and not state.get("plan"):
+        minimum = 3 if state.get("awaitingEditorial") else 5
+        if ceiling(state) - len(calls) < minimum and not state.get("plan"):
+            blockers.append("capacity")
+        elif state.get("awaitingEditorial"):
+            blockers.append("resume-review")
+        elif state.get("blocked") == "capacity" and not state.get("plan"):
             blockers.append("capacity")
     summary = dict(phase=phase, blockers=blockers, pending=len(state.get("pending", [])), limit=ceiling(state), calls=len(calls),
                 sources=len(state.get("notes", [])), origins=len({n["origin"] for n in state.get("notes", [])}),
                 questions=len(state.get("questions", [])), completed=state.get("completed", 0),
                 signals=[dict(category=k, severity=s, count=n) for (k, s), n in sorted(signals.items())])
+    from v1_study_diagnostics import coverage_counts, references
+    # Keep the legacy field for existing API clients. It has never meant approved.
+    summary["questionsWithBasis"] = references(state)
+    summary["editorialCoverage"] = coverage_counts(state)
     if state.get("target", {}).get("revision") == 0:
         summary["mode"] = "creation"
         if local and state["phase"] == "published":
@@ -97,7 +106,7 @@ def study_status(ctx, plan):
         return data["summary"]
 
 
-def live_status(home, commission=None, *, metrics=False):
+def live_status(home, commission=None, *, metrics=False, diagnose=False):
     """Observe the latest atomic checkpoint without taking the dispatch lock or provisioning files."""
     marker = storage_path(instance_path(home) / "commission.json")
     if not marker.is_file():
@@ -110,6 +119,9 @@ def live_status(home, commission=None, *, metrics=False):
     state = read_private(path)
     require(all(state.get(k) == v for k, v in assigned.items()) and state["domain"] == "general",
             "Inconsistent commission.", 409)
+    if diagnose:
+        from v1_study_diagnostics import diagnose as diagnostic
+        return diagnostic(state)
     return measurements(state) if metrics else public_status(state, local=True)
 
 
@@ -200,6 +212,7 @@ class Investigation:
         usage = {} if usage is None else usage
         telemetry = {} if telemetry is None else telemetry
         turn = dict(stage=stage, role=role, fingerprint=fingerprint, status="running", events=events,
+                    transport="live-search" if web else "collector" if events else "supplied",
                     started=int(time.time()), attempt="attempt-" + uuid4().hex[:24])
         turns.append(turn)
         self.save()
@@ -217,8 +230,9 @@ class Investigation:
                 turn.update(category=signal, severity="warning")
             turn.update(status="done", reply=reply)
             return reply, events
-        except BaseException:
-            turn.update(status="failed", category="provider", severity="error")
+        except BaseException as error:
+            from v1_study_diagnostics import failure
+            turn.update(status="failed", category="provider", severity="error", failure=failure(error))
             if telemetry.get("dispatch_confirmed") is True:
                 usage.setdefault("requests", 1)
             raise
