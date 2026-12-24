@@ -503,6 +503,16 @@
       ]
     ],
     [
+      "lac-ontario",
+      "article-44891fcc1fa8f84f6514fad9",
+      "article-44891fcc1fa8f84f6514fad9.json",
+      [
+        "article",
+        "history",
+        "versions"
+      ]
+    ],
+    [
       "lac-superieur",
       "article-57ef3a841a3aeaed00e8009f",
       "lac-superieur.json",
@@ -520,6 +530,36 @@
         "article",
         "versions",
         "history"
+      ]
+    ],
+    [
+      "lac-tanganyika",
+      "article-3aa11891a7315e9afe0e6c1a",
+      "article-3aa11891a7315e9afe0e6c1a.json",
+      [
+        "article",
+        "history",
+        "versions"
+      ]
+    ],
+    [
+      "lac-titicaca",
+      "article-9495bbc9c88e9985ebbe37c0",
+      "article-9495bbc9c88e9985ebbe37c0.json",
+      [
+        "article",
+        "history",
+        "versions"
+      ]
+    ],
+    [
+      "lac-victoria",
+      "article-17e49759285b63b3131ef1b6",
+      "article-17e49759285b63b3131ef1b6.json",
+      [
+        "article",
+        "history",
+        "versions"
       ]
     ],
     [
@@ -1418,6 +1458,7 @@
     "article-0e633c0763bd932242009373": "philosophie/epistemologie",
     "article-10754f7e53ff190f792e61bb": "geographie/montagnes",
     "article-122d34af10005ee3c924f384": "mathematiques/geometrie",
+    "article-17e49759285b63b3131ef1b6": "geographie/lacs",
     "article-18b4f5d933e6965817dedc18": "philosophie/epistemologie",
     "article-18b60b9b184f09cd42c40335": "mathematiques/geometrie",
     "article-192042714ccef614f72bd932": "techniques/instruments",
@@ -1439,12 +1480,14 @@
     "article-37bb9179d0fa202e6518efaa": "architecture/batiments-et-tours",
     "article-3a30e7b01697bff36a735c69": "informatique/encodages",
     "article-3a3240a3aacc1a28af361b86": "astronomie/systeme-solaire",
+    "article-3aa11891a7315e9afe0e6c1a": "geographie/lacs",
     "article-3aeb8a6a187da5e5a16020f8": "arts/peinture",
     "article-3b39e72a74dfd4079a728b56": "histoire/actes-juridiques",
     "article-3d989b659ee06d6d46f38b81": "astronomie/systeme-solaire",
     "article-3de52726b17a932febc368c2": "mathematiques/geometrie",
     "article-3eb9c87cff8134fa43c43cb6": "arts/peinture",
     "article-43b2869ab2148ad7282cab45": "arts/sculpture",
+    "article-44891fcc1fa8f84f6514fad9": "geographie/lacs",
     "article-45b77ead280ba7098e838b37": "techniques/mecanismes",
     "article-46e93e58c4116f34d793b66e": "mathematiques/nombres",
     "article-4824cf5fa5b82d26b9a2436a": "techniques/instruments",
@@ -1485,6 +1528,7 @@
     "article-914d763e7e371008c1d8bc66": "astronomie/systeme-solaire",
     "article-91f9e39064e22793cb226e1b": "philosophie/epistemologie",
     "article-924aef512777266211359d60": "arts/peinture",
+    "article-9495bbc9c88e9985ebbe37c0": "geographie/lacs",
     "article-9a8482d82dafe99bf99ad4f9": "geographie/lacs",
     "article-9acce36ffb6ccf14357a763e": "astronomie/systeme-solaire",
     "article-9d81e5d303a64048913fb6d1": "histoire/textes-fondateurs",

@@ -1,5 +1,9 @@
 # Operating the service
 
+## Mixed catalogue export
+
+The bilingual catalogue regression checks the exact exported set against the explicit article and source grants, including original OS articles and restricted records in the same edition.
+
 ## Reader cache recovery
 
 A cache slot, lock or directory that cannot be trusted or used triggers a rebuild from the verified catalogue and private store. The PHP reader checks the rights window after final inventory validation and restores media bytes from the bundle. Cache persistence is optional. Private store authorization remains mandatory.

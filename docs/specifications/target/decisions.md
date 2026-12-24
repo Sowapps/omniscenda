@@ -1,5 +1,13 @@
 # Evidence and oversight
 
+## Requirement ownership
+
+Keep the source of each requirement, the responsible actor, the observable outcome, exclusions, rationale for any restriction and a counterexample under review. Separate product decisions from proposed implementations. Compare the independent review to the original requirement on the exact candidate before integration. A successful projection or publication does not prove that the correct actor made the decisions. For [live research](acquisition.md#title-only-creation-in-one-author-turn), trace agent-supplied locators to documents it actually read, even outside the suggested set.
+
+## Creation from a title
+
+Tie the [single-turn creation](acquisition.md#title-only-creation-in-one-author-turn) to its own commissioning title and zero revision. Refuse an attached incumbent, an enrichment mandate, a pre-existing duplicate or a missing consultation. Apply the same automatic receipt and structure checks as live enrichment. Separate publication from the pending independent editorial assessment. Do not treat successful publication as proof of completeness.
+
 ## One-turn research evidence
 
 For [autonomous research](acquisition.md#autonomous-research-and-writing), require current open-access document and passage receipts selected by the agent itself. Separate its text, automatic evidence checks, application decisions and subsequent independent editorial audit. Do not invent a validator model response or substitute a search snippet for a document. Retain the previous edition on failure.

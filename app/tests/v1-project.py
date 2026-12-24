@@ -61,7 +61,20 @@ def main():
             assert article["sections"][0]["heading"] == heading
             assert article["facts"][0]["value"] == "OS"
             assert len(article["sources"]) == 5
-            assert not run("bin/catalogue.php", lang, "export")["articles"]
+            def allowed(row):
+                policy = row["policy"]
+                return not policy["revoked"] and all(policy[use] for use in ("read", "reference", "export"))
+
+            expected = {key for key, row in bundled.items()
+                        if allowed(row) and all(allowed(source) for source in row["sources"])}
+            exported = run("bin/catalogue.php", lang, "export")["articles"]
+            assert expected and expected < bundled.keys()
+            assert len(exported) == len(expected)
+            assert {row["id"] for row in exported} == expected
+            for row in exported:
+                original = articles[row["id"]]
+                for field in ("revision", "lead", "sections", "sources"):
+                    assert row[field] == original[field], (row["id"], field)
         assert state.read_bytes() == before
         # A local withdrawal must invalidate a warm cache even when no native
         # article can be returned by the public projection.

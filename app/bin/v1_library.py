@@ -125,13 +125,72 @@ class ResearchSite(_Site):
         return result
 
 
-def load_host(item):
+class PublicSite(ResearchSite):
+    """Connect only to a checked public address. TLS still authenticates the DNS name."""
+
+    def connection(self, timeout):
+        import ipaddress
+        import socket
+        rows = socket.getaddrinfo(self.host, 443, type=socket.SOCK_STREAM)
+        if not rows:
+            raise _Refusal("transport-dns")
+        for family, _, _, _, addr in rows:
+            ip = ipaddress.ip_address(addr[0])
+            if (family not in (socket.AF_INET, socket.AF_INET6) or not ip.is_global
+                    or ip.is_multicast or ip.is_reserved or getattr(ip, "is_site_local", False)
+                    or (ip.version == 6 and (ip in ipaddress.ip_network("64:ff9b::/96")
+                                             or ip in ipaddress.ip_network("64:ff9b:1::/48")))
+                    or getattr(ip, "ipv4_mapped", None) or getattr(ip, "sixtofour", None)
+                    or getattr(ip, "teredo", None)):
+                raise _Refusal("address-scope")
+        family, kind, proto, _, addr = min(rows, key=lambda row: row[0] != socket.AF_INET)
+
+        def connect(_destination, timeout, _source):
+            sock = socket.socket(family, kind, proto)
+            try:
+                sock.settimeout(timeout)
+                sock.connect(addr)
+                return sock
+            except BaseException:
+                sock.close()
+                raise
+
+        connection = super().connection(timeout)
+        connection._create_connection = connect
+        return connection
+
+
+def public_address(url):
+    from v1_commission import _public_url
+    try:
+        parts = urlsplit(_public_url(url))
+    except (Problem, ValueError):
+        raise _Refusal("address-scope") from None
+    host = parts.hostname
+    if (len(url) > 1024 or parts.netloc.lower() != host or not host[-1].isalpha()
+            or host == "sowapps.com" or host.endswith(".sowapps.com")):
+        raise _Refusal("address-scope")
+    path = _publisher_url(host, "https://" + host + "/", parts._replace(query="", fragment="").geturl())
+    if not path:
+        raise _Refusal("address-scope")
+    return host, path + ("?" + parts.query if parts.query else "")
+
+
+def load_host(item, *, public=False):
     host, urls, topic = item
     profile = seeds()
     reports = Counter()
     pages = []
     import v1_scholar as scholar
-    site = ResearchSite(host, reports)
+    if public:
+        url, = urls
+        if public_address(url) != (host, url):
+            raise _Refusal("address-scope")
+        site = PublicSite(host, reports)
+        site.index_request = url
+        site.socket_timeout = 10
+    else:
+        site = ResearchSite(host, reports)
     if host == scholar.HOST:
         site.deadline = monotonic() + 180
     site.page_limit = MAX_BYTES_PER_HOST
@@ -142,7 +201,7 @@ def load_host(item):
         except _Refusal as error:
             reports[(host, str(error))] += 1
     if site.robots is not None:
-        if site.root in urls:
+        if not public and site.root in urls:
             terms = _terms(topic) | _terms(" ".join(region(topic).get("keywords", [])))
             site.discovering = True
             sections = _terms("guidance guideline recommendation publication topic dossier resource "
@@ -153,7 +212,7 @@ def load_host(item):
                                     result="links-found" if hints else "no-matching-link"))
             urls = [u for u in urls if u != site.root] + hints[:3]
         for url in dict.fromkeys(urls):
-            if host == scholar.ARCHIVE:
+            if not public and host == scholar.ARCHIVE:
                 if site.halted:
                     break
                 try:
@@ -161,7 +220,7 @@ def load_host(item):
                 except _Refusal as error:
                     reports[(host, str(error))] += 1
                 continue
-            if scholar.FULL.fullmatch(url):
+            if not public and scholar.FULL.fullmatch(url):
                 response = site.try_get(url, scholar.KINDS)
                 if response:
                     try:
@@ -169,7 +228,7 @@ def load_host(item):
                     except _Refusal as error:
                         reports[(host, str(error))] += 1
                 continue
-            if is_report(url):
+            if not public and is_report(url):
                 response = site.try_get(url, {"application/pdf"})
                 if response is not None:
                     try:
@@ -197,8 +256,8 @@ def load_host(item):
                         kind = parts.path.rsplit(".", 1)[-1].lower()
                         if kind in {"pdf", "csv", "xlsx", "zip"}:
                             formats[kind] += 1
-                    link = normalized(joined, profile["publishers"])
-                except ValueError:
+                    link = public_address(joined)[1] if public else normalized(joined, profile["publishers"])
+                except (ValueError, _Refusal):
                     continue
                 if link and link != response[0] and label:
                     links[link] = label
