@@ -55,7 +55,8 @@ class CreationStudy(StudyFixture):
                     return revised
                 for doc in data["evidence"].values():
                     research.dispatch("os_read",dict(document=doc["address"],focus="land"))
-                revise=data["article"]["lead"]["text"]=="Un observatoire de vallée."
+                revise=(research.study.state["role"]=="validator" and
+                        data["article"]["lead"]["text"]=="Un observatoire de vallée.")
                 return dict(decision="revise" if revise else "approve",
                             parts=dict(lead="Position vérifiée.",section1="Vérifié."),
                             sources={k:"Données." for k in data["evidence"]},coverage="Contrôlé.",
@@ -77,17 +78,22 @@ class CreationStudy(StudyFixture):
             draft = self.cli("run")
             self.assertEqual(draft["phase"],"review")
             self.assertEqual(draft["editorial"]["calls"],0)
+            waiting = self.cli("run","--editorial-budget","1")
+            self.assertEqual(waiting["editorial"]["reason"],"validation-pending")
+            self.assertNotIn("outcome",waiting)
             held = self.cli("run","--editorial-budget","2")
             self.assertEqual(held["editorial"]["reason"],"correction-required")
             self.assertNotIn("outcome",held)
-            result = self.cli("run","--editorial-budget","4")
-            self.assertEqual(result["editorial"]["roles"],["reviewer","author","reviewer","validator"])
+            with self.assertRaises(Problem):
+                self.cli("run","--editorial-budget","1")
+            result = self.cli("run","--editorial-budget","5")
+            self.assertEqual(result["editorial"]["roles"],["reviewer","validator","author","reviewer","validator"])
             self.assertEqual((result["phase"],result["calls"]), ("published",1))
             self.assertEqual(self.cli("run"),result)
             self.assertEqual(self.cli("agent"),result)
             with self.assertRaises(Problem):
                 self.cli("run", title="Different commission")
-            self.assertEqual(invoke.call_count,5)
+            self.assertEqual(invoke.call_count,6)
         data = read_private(study_path(self.home, "general", self.scope["target"]))
         self.assertEqual(len(data["agentDocuments"]),2)
         self.assertEqual(self.cli("handoff", *self.handoff_options())["phase"],"published")

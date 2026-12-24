@@ -302,7 +302,7 @@ def cycle(study, team, config, budget, *, invoke=None, original=None, existing=F
             return finish(study, reconcile(study, team))
     if budget == 0:
         return summary(state)
-    require(2 <= budget <= 1000 and budget >= ledger["limit"], "Invalid editorial budget.", 409)
+    require(1 <= budget <= 1000 and budget >= ledger["limit"], "Invalid editorial budget.", 409)
     ledger["limit"] = budget
     if existing:
         current_article(study, team)

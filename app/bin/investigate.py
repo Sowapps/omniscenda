@@ -130,7 +130,7 @@ def execute(args):
     from v1_investigation import live_status
     single_creation = args.budget == 1 and not args.revision
     budget = getattr(args, "editorial_budget", 0)
-    require(budget == 0 or 2 <= budget <= 1000, "Invalid editorial budget.")
+    require(0 <= budget <= 1000, "Invalid editorial budget.")
     require(not budget or (args.budget == 1 and (args.action in ("agent", "audit")
             or (args.action == "run" and single_creation))), "Editorial allowance outside live research.")
     replacement = getattr(args, "replace_attempt", None)
