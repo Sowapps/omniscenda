@@ -260,7 +260,14 @@ def repair_pages(study):
     leads.extend(url for item in issues for url in item["leads"])
     leads.extend(url for plan in state.get("prospects", {}).values() for url in plan["leads"])
     leads.extend(url for item in state.get("outline", {}).get("themes", []) for url in item["leads"])
-    return issues, research_pages(study, list(dict.fromkeys(leads)))
+    pages = research_pages(study, list(dict.fromkeys(leads)))
+    if state.get("assessedNotes") and hasattr(study, "documents"):
+        # A host may serve many previously assessed articles. Do not lose their supporting
+        # passages merely because the first discovery request was bounded to four per host.
+        backlog = [n["url"] for n in state["assessedNotes"] if n["url"] not in study.requested]
+        for offset in range(0, len(backlog), 4):
+            pages = research_pages(study, backlog[offset:offset+4])
+    return issues, pages
 
 
 def index(study):
@@ -315,6 +322,16 @@ def research_pages(study, extra=()):
                 add(distribution(study, scope))
             if study.state.get("pending"):
                 add(distribution(study, scope, additional=True))
+                if scope.get("domain") == "health" and study.state.get("assessedNotes"):
+                    from v1_scholar import focused
+                    support = study.state.get("focusedSelection", {})
+                    selection = digest(study.state["assessment"])
+                    if selection not in support:
+                        candidates = focused(study, scope)
+                        if candidates:
+                            support = {**support, selection:candidates}
+                            study.save(focusedSelection=support)
+                    add(support.get(selection, []))
     for survey in ("blind", "discovery"):
         if survey in study.state:
             add(requested([r["url"] for r in study.state[survey]["leads"]]))
@@ -343,7 +360,13 @@ def research_pages(study, extra=()):
                 if rank:
                     candidates[href] = rank
         ordered = sorted(candidates, key=candidates.get, reverse=True)
-        if specialist:
+        if study.state.get("pending"):
+            # Never spend every slot on links that were already tried in earlier rounds.
+            # Known supporting pages are retrieved separately, even on a full frontier.
+            previous = {url for r in study.state.get("consultations", []) for url in r.get("requests", [])}
+            ordered = diverse_links([url for url in ordered if url not in previous]) + diverse_links(
+                [url for url in ordered if url in previous])
+        elif specialist:
             ordered = diverse_links(ordered)
         add(ordered[:24])
     return list(study.documents.values())
@@ -427,7 +450,7 @@ def overlaps(note, source):
     return any(fragment in patterns for fragment in fragments(source))
 
 
-def excerpts(pages, query, *, limit=100000, required=None):
+def excerpts(pages, query, *, limit=100000, required=None, previous=(), focus=frozenset()):
     """Rank public paragraphs for this task in memory. Persist no page bodies."""
     terms = _terms(query)
     out = []
@@ -437,6 +460,12 @@ def excerpts(pages, query, *, limit=100000, required=None):
         pinned = (required or {}).get(page["url"], {})
         room = limit // len(pages)
         snippets = []
+        if previous:
+            # Give unseen passages addressing open issues room before repeated context.
+            def order(row):
+                i, (locator, text) = row
+                return (digest([locator, text]) in previous, -len(_terms(text) & focus))
+            matches.sort(key=order)
         matches.sort(key=lambda row: row[0] not in pinned)
         for i, (locator, text) in matches:
             if i in pinned:
@@ -456,7 +485,6 @@ def excerpts(pages, query, *, limit=100000, required=None):
 def repair_selection(study, pages):
     """Reuse exact supporting passages and check for a substantive addition before generation."""
     state = study.state
-    previous = {url for t in state["turns"] for e in t.get("events", []) for url in e.get("urls", [])}
     known = {value for t in state["turns"] for e in t.get("events", [])
              for value in e.get("segments", {}).values()}
     required = defaultdict(dict)
@@ -470,14 +498,31 @@ def repair_selection(study, pages):
             for i, expected in zip(note["segments"], note["segmentDigests"], strict=True):
                 if 0 <= i < len(page["paragraphs"]) and digest(list(page["paragraphs"][i])) == expected:
                     required[url][i] = expected
-        if required[url] or url not in previous:
+        if required[url] or any(digest(list(p)) not in known for p in page.get("paragraphs", [])):
             selected.append(page)
-    query = " ".join([subject_terms(study), *state["questions"], *region(state["title"]).get("keywords", [])])
-    material = excerpts(selected, query, limit=160000, required=required)
-    fresh = {row["url"] for row in material if row["url"] not in previous
-             and any(digest([locator, text]) not in known and terms & _terms(text)
-                     for _, locator, text in row["passages"])}
-    return [row for row in material if row["url"] in fresh or required[row["url"]]], fresh
+    open_questions = [q for request in state.get("pending", []) for q in request.get("questions", [])]
+    open_questions.extend(state.get("editorialNeeds", {}).get("gaps", []))
+    keywords = region(state["title"]).get("keywords", [])
+    focus = _terms(" ".join([*open_questions, *keywords])) - terms
+    query = " ".join([subject_terms(study), *state["questions"], *keywords])
+    material = excerpts(selected, query, limit=160000, required=required, previous=known, focus=focus)
+    fresh = {}
+    seen_text = {v for t in state["turns"] for e in t.get("events", [])
+                 for v in e.get("textDigests", {}).values()}
+    for row in material:
+        direct = terms & _terms(row["title"])
+        ids = [i for i, locator, text in row["passages"]
+               if digest([locator, text]) not in known and passage_key(text) not in seen_text
+               and (terms & _terms(text) or (direct and len(focus & _terms(text)) >= 2))]
+        if ids:
+            row["newSegments"] = ids
+            fresh[row["url"]] = ids
+    return [row for row in material if row["url"] in fresh or required[row["url"]]], set(fresh)
+
+
+def passage_key(text):
+    """Deduplicate a passage across locator and whitespace changes without storing it."""
+    return digest(" ".join(text.casefold().split()))
 
 
 def consult(study, stage, role, data, schema, *, urls=(), seconds=210, selection=None):
@@ -492,7 +537,9 @@ def consult(study, stage, role, data, schema, *, urls=(), seconds=210, selection
     require(material, "No approved web results.", 409)
     selection = {row["url"]: row["passages"] for row in material}
     observed = [dict(action="publisherRead", status="completed", urls=[p["url"]], digest=p["document"],
-                     retrieved=p["accessed"], segments={str(i):digest([locator,text]) for i, locator, text
+                     retrieved=p["accessed"],
+                     textDigests={str(i):passage_key(text) for i, _, text in selection[p["url"]]},
+                     segments={str(i):digest([locator,text]) for i, locator, text
                                                         in selection[p["url"]]})
                 for p in pages if p["url"] in selection]
     from v1_research import apply_scope
