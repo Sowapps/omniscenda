@@ -1,5 +1,9 @@
 # Acquisition and decisions
 
+## Application routing and scope
+
+The batch CLI records a raw request and an application-generated scope for each requested subject. One ledger limits the first two studies and the aggregate allocation, including routing. Numbered subjects have independent application instances. Only the matching request, route and allocation can resume dispatch. The health profile uses bilingual discovery, a host policy and safety instructions throughout assessment, writing and review. Research HTML can use the remaining 2 MiB per host. Ordinary discovery retains its per-page cap. Live acceptance is tracked separately from synthetic scenarios.
+
 ## New articles, private revisions and research documents
 
 Revision zero in investigate creates a new subject via the normal campaign. The commission identifier is distinct from the final article identifier. A title collision prevents creation. Existing editions still require explicit clearance for model use. OS returns findings on the article and its lead to the writer before fresh review. It can follow references and request substantive additions to an eligible draft before opening its programme. When none are available the existing eligibility remains. Reuse exclusions stay binding.

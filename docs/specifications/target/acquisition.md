@@ -1,5 +1,9 @@
 # Acquisition policy and scale
 
+## Publisher reach and discovery
+
+Use the authorized research host allowance to read long individual HTML references. Keep ordinary single-page discovery, aggregate budgets, robots checks, restrictions and decoding boundaries intact. For broad subjects diversify research beyond one reachable encyclopedia. Follow relevant original links under a reviewed publisher policy. Separate reading a publisher from citing a specific supported note.
+
 ## Scope, routing and proof
 
 OS receives the original request as untrusted data and proposes distinct, scoped article commissions. Preserve every requested facet, links to the original intent and queries in relevant languages. Check uniqueness and overlap, separate pilot and total limits, bind the scope to the study and avoid repeated charges. Keep all work private until normal article publication. Use an adaptable public research policy, independent source assessment and a documented editorial safety review. Never supply an editorial brief from a supervisor. Require application-level proof of missing questions, feedback, changes, fresh votes, stable commissions and restoration.

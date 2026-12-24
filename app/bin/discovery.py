@@ -175,6 +175,7 @@ class _Site:
         self.root = "https://" + host + "/"
         self.reports = reports
         self.attempts = 0
+        self.page_limit = MAX_PAGE_BYTES
         self.remaining = {"discovery": MAX_BYTES_PER_HOST, "report": MAX_REPORT_BYTES}
         self.deadline = monotonic() + HOST_SECONDS
         self.robots = None
@@ -263,7 +264,7 @@ class _Site:
                     if mime.get_content_type() not in kinds or not mime["Content-Type"]:
                         raise _Refusal("response-type")
                     directives = response.getheader("X-Robots-Tag", "")
-                    ceiling = MAX_ROBOTS_BYTES if robots else MAX_PAGE_BYTES
+                    ceiling = MAX_ROBOTS_BYTES if robots else self.page_limit
                     if report:
                         if PUBLISHER_EXCLUSION.search(directives.lower()):
                             raise _Refusal("pdf-publisher-exclusion")

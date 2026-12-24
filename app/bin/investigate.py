@@ -78,6 +78,10 @@ def main():
     parser.add_argument("--receipts", type=Path)
     parser.add_argument("--source")
     args = parser.parse_args()
+    execute(args)
+
+
+def execute(args):
     require(args.action == "amend" or args.authorization is None and args.authorized_total is None,
             "Budget changes need a separate explicit amendment.")
     os.umask(0o077)

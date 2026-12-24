@@ -146,7 +146,7 @@ class ReportResearch(unittest.TestCase):
         self.assertEqual(locator, "PDF page 18 / paragraph 1")
         note = dict(url=final_url, document=page["document"], segments=[index],
                     segmentDigests=[digest([locator, passage])])
-        study = Mock(identity={"title": "Meridian"}, review_pages={final_url: page})
+        study = Mock(identity={"title": "Meridian"}, state={}, review_pages={final_url: page})
         library.consult(study, "review", "reviewer", {"task": "Review", "notes": [note]}, {},
                         urls=[final_url], selection=selection)
         receipt, = study.turn.call_args.kwargs["documents"]
@@ -157,6 +157,13 @@ class ReportResearch(unittest.TestCase):
         changed = dict(page, document="new-edition")
         self.assertEqual(library.check_selection({final_url: changed}, [note]), "changed")
 
+    def test_long_research_html_preserves_host_limit(self):
+        raw = b" " * discovery.MAX_PAGE_BYTES + f"<p>{PASSAGE}</p>".encode()
+        pages, errors = self.load([HTML], [Response(raw, "text/html")])
+        self.assertEqual(errors, {})
+        self.assertEqual([page["url"] for page in pages], [HTML])
+        self.assertLess(discovery.MAX_PAGE_BYTES, len(raw))
+
     def test_robots_publisher_and_http_limits(self):
         excluded = Response(self.small, "application/pdf", **{"X-Robots-Tag": "OmniscendaDiscovery: noai"})
         oversized = Response(b"", "application/pdf", **{"Content-Length": str(wire.MAX_REPORT_BYTES + 1)})
@@ -164,7 +171,7 @@ class ReportResearch(unittest.TestCase):
         mislabeled = Response(self.small, "application/octet-stream")
         redirect = Response(b"", "text/html", status=302, Location="/download")
         extensionless = Response(self.small, "application/pdf")
-        large_html = Response(b"", "text/html", **{"Content-Length": str(discovery.MAX_PAGE_BYTES + 1)})
+        large_html = Response(b"", "text/html", **{"Content-Length": str(discovery.MAX_BYTES_PER_HOST + 1)})
         html = Response(f"<p>{PASSAGE}</p>".encode(), "text/html")
         urls = [ROOT + suffix for suffix in ("/private/a.pdf", "/excluded.pdf", "/large.pdf",
                                               "/partial.pdf", "/mislabeled.pdf", "/redirect.pdf",

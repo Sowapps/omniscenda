@@ -1,5 +1,7 @@
 # Engineering and supervision
 
+Use the [application acquisition scenarios](acquisition.md) for all changes affecting research, editorial decisions and delivery.
+
 ## Before a change
 
 The operator sets the outcome, approves the plan and reserves changes of direction. The supervisor owns design, sequencing, resources and follow-through. A developer implements a bounded brief. A reviewer challenges the result independently. A recorded delivery, an approval and a merge are different events.

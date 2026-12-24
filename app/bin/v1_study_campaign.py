@@ -208,6 +208,8 @@ class EditorialProvider:
         schema = dict(schema, properties=dict(schema["properties"], signal=SIGNAL,
                                               leadReview=checks, articleReview=checks),
                       required=[*schema["required"], "signal", "leadReview", "articleReview"])
+        from v1_research import apply_scope
+        apply_scope(self.study, payload)
         stage = f"editorial-{role}-{self.revision}"
         result, _ = self.study.turn(stage, role, canonical(payload), schema, model=model,
                                     effort=effort, seconds=seconds, usage=usage, telemetry=telemetry,

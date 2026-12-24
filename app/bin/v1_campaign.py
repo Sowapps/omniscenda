@@ -324,6 +324,10 @@ class EditorialRun(Runner):
                 "Programme changed during review.", 409)
 
     def decide(self, kind, row, review_id):
+        require(set(self.verdicts) == {"reviewer", "validator"}
+                and all(v["approve"] for v in self.verdicts.values())
+                and not self.submission["result"]["coverage"]["blocked"],
+                "Publication requires both independent approvals.", 409)
         self.current()
         claims = row["claims"]
         require(claims == self.extracted["claims"], "Reviewed claims changed.", 409)

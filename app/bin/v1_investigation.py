@@ -165,6 +165,7 @@ class Investigation:
             if entry["reference"] == reference:
                 require(entry["authorizedTotal"] == total, "Authorization already used.", 409)
                 return
+        require(not self.state.get("brief"), "Use the parent batch reservation.", 409)
         require(type(total) is int and ceiling(self.state) < total <= 1000 and not self.state.get("plan")
                 and self.state["phase"] == "held" and all(t["status"] in ("done", "failed")
                 for t in self.state["turns"]), "Cannot amend this commission.", 409)

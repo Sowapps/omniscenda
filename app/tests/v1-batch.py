@@ -1,0 +1,56 @@
+"""Exercise intake through real private instances and a synthetic route."""
+from contextlib import redirect_stdout
+from io import StringIO
+import os
+from pathlib import Path
+import sys
+import tempfile
+import unittest
+from unittest.mock import patch
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "bin"))
+import investigate_batch as batch
+from v1_core import Problem
+from v1_investigation import Investigation
+
+
+class Intake(unittest.TestCase):
+    def setUp(self):
+        self.addCleanup(os.umask, os.umask(0o077))
+        self.home = Path(self.enterContext(tempfile.TemporaryDirectory())) / "batch"
+        self.request = "Trois sujets"
+        self.parent = batch.commission(self.request, 30, 20)
+        batch.investigate.prepare(self.home, self.parent)
+        self.items = [dict(title=name, english=name, scope="Expliquer", domain="general",
+                           facets=["Définition"]) for name in ("Test Alpha", "Test Beta", "Test Gamma")]
+
+    def test_scoped_pilots(self):
+        def answer(*args, usage, **kw):
+            usage.update(requests=1)
+            return dict(subjects=self.items, signal="none")
+        with Investigation(self.home, **self.parent) as study, patch("model_adapter.invoke", side_effect=answer) as fake:
+            for _ in range(2):
+                self.assertEqual(batch.route(study, self.request, 20), self.items)
+            fake.assert_called_once()
+            batch.reserve(study, 1, 10)
+            batch.reserve(study, 1, 10)
+            with self.assertRaises(Problem):
+                batch.reserve(study, 2, 10)
+            with self.assertRaises(Problem):
+                batch.reserve(study, 1, 8)
+            batch.reserve(study, 2, 9)
+            with self.assertRaises(Problem):
+                batch.reserve(study, 3, 11)
+            batch.reserve(study, 3, 10)
+        with redirect_stdout(StringIO()) as out:
+            for _ in range(2):
+                batch.execute(self.home, self.parent, 1, 10, "prepare", {})
+        self.assertIn('"calls":0', out.getvalue())
+
+    def test_duplicate(self):
+        with self.assertRaises(Problem):
+            batch.validate(dict(subjects=self.items*2))
+
+
+if __name__ == "__main__":
+    unittest.main()
