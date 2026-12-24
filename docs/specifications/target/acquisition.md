@@ -1,5 +1,9 @@
 # Acquisition policy and scale
 
+## Reading a batch during and after dispatch
+
+A read must neither allocate an unprepared subject nor require another execution grant. Preserve the same request, subject and reservation checks during concurrent status reads. A created subject remains readable and transferable after the title is present. Reject another creation attempt on that title.
+
 ## Timed study execution and safe settlement
 
 Bind a multi-role study to a bounded programme window sized for several turns. Enforce all earlier cutoffs including revocations and evidence-use grants. Keep the ordinary worker lease outside that case. Reconcile only the failed private study attempt with a matching terminal runner report, a proven provider dispatch count and no result or effect. Retain the unknowns where receipts do not support a measurement. Reconcile before resumption. Never infer zero token usage or authorize a new call by settling an old one.

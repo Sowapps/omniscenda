@@ -59,7 +59,10 @@ def public_status(state, *, local=False):
     calls = state["turns"]
     signals = Counter((turn["category"], turn["severity"]) for turn in calls if turn.get("category"))
     blockers = []
-    if state["phase"] == "held":
+    phase = state["phase"]
+    if calls and calls[-1].get("status") == "running":
+        phase = "review" if calls[-1]["stage"].startswith("editorial-") else "research"
+    if phase == "held":
         report = state.get("assessment", {})
         for key in ("complete", "originalsChecked", "conflictsResolved"):
             if report.get(key) is False:
@@ -70,7 +73,7 @@ def public_status(state, *, local=False):
             blockers.append(state["blocked"])
         if (state.get("blocked") == "capacity" or ceiling(state) - len(calls) < 5) and not state.get("plan"):
             blockers.append("capacity")
-    summary = dict(phase=state["phase"], blockers=blockers, pending=len(state.get("pending", [])), limit=ceiling(state), calls=len(calls),
+    summary = dict(phase=phase, blockers=blockers, pending=len(state.get("pending", [])), limit=ceiling(state), calls=len(calls),
                 sources=len(state.get("notes", [])), origins=len({n["origin"] for n in state.get("notes", [])}),
                 questions=len(state.get("questions", [])), completed=state.get("completed", 0),
                 signals=[dict(category=k, severity=s, count=n) for (k, s), n in sorted(signals.items())])

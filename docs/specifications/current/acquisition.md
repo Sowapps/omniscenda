@@ -1,5 +1,9 @@
 # Acquisition and decisions
 
+## Batch observation
+
+Status and metrics verify the recorded reservation and use the read-only study snapshot. They do not lock the child dispatcher. The handoff can reach the original publication receipt when the title already exists. Only prepare reserves a new subject.
+
 ## Correction after an evidence request
 
 Wording corrections stay with the writer. Explicit missing source or conflict findings and material coverage warnings move an incomplete, settled attempt back to research. Before a new round OS checks the old one-shot job, attempt, blocked result or confirmed lack of effect, and charge. The preserved round includes its original programme, evidence, assessment reference and outcome. The fresh source assessment must produce a changed dossier before another programme. A new review never inherits a vote from a previous edition. The remaining call budget applies across all rounds. Full-text XML reads have a bounded 12-second socket timeout under the original host deadline.

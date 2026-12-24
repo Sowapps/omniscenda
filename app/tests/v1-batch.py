@@ -46,6 +46,16 @@ class Intake(unittest.TestCase):
             for _ in range(2):
                 batch.execute(self.home, self.parent, 1, 10, "prepare", {})
         self.assertIn('"calls":0', out.getvalue())
+        with Investigation(self.home, **self.parent) as study:
+            child, _ = batch.reserve(study, 1, 10)
+        folder = self.home.parent / (self.home.name+"-"+child["target"]["id"])
+        with Investigation(folder, **child) as study, redirect_stdout(StringIO()) as out, \
+                patch("investigate.authorize", side_effect=AssertionError):
+            study.save(phase="held", turns=[dict(stage="study-repair", status="running")])
+            batch.execute(self.home, self.parent, 1, 10, "status", {})
+            self.assertIn('"phase":"research"', out.getvalue())
+        with self.assertRaises(Problem):
+            batch.execute(self.home, self.parent, 2, 1, "status", {})
 
     def test_stored_route_at_limit(self):
         def answer(*args, usage, **kw):

@@ -10,7 +10,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import investigate
 from storage_path import instance_path
 from v1_core import Problem, canonical, digest, field, require
-from v1_investigation import Investigation, read_private
+from v1_investigation import Investigation, read_private, study_path
 from v1_research import TEXT, obj, many, choice, SIGNAL
 
 ROUTE = obj(subjects=many(obj(title=TEXT, english=TEXT, scope=TEXT,
@@ -93,20 +93,26 @@ def batch_lock(home, parent):
 
 
 def execute(home, parent, index, amount, action, options):
+    read = action in ("status", "metrics")
+    require(study_path(home, "general", parent["target"]).is_file(), "Unknown batch.", 404)
     with batch_lock(home, parent) as batch:
-        batch.authorize = lambda: investigate.authorize(home, parent)
-        batch.authorize()
+        if action != "prepare":
+            require(batch.state.get("reservations", {}).get(str(index)) == amount,
+                    "Prepare the selected subject first.", 409)
+        if not read and action != "handoff":
+            investigate.authorize(home, parent)
         child, brief = reserve(batch, index, amount)
     folder = home.parent / (home.name+"-"+child["target"]["id"])
     if action == "prepare":
         investigate.prepare(instance_path(folder, new=True), child)
-    investigate.authorize(folder, child)
-    with Investigation(folder, **child) as study:
-        if action == "prepare" and "brief" not in study.state:
-            require(not study.state["turns"], "Cannot change a running commission.", 409)
-            study.save(brief=brief)
-        require(study.state.get("brief") == brief and not study.state.get("budgetAmendments"),
-                "Commission mismatch.", 409)
+        investigate.authorize(folder, child)
+        with Investigation(folder, **child) as study:
+            if "brief" not in study.state:
+                require(not study.state["turns"], "Cannot change a running commission.", 409)
+                study.save(brief=brief)
+    live = read_private(study_path(folder, "general", child["target"]))
+    require(live.get("brief") == brief and not live.get("budgetAmendments"),
+            "Commission mismatch.", 409)
     investigate.execute(argparse.Namespace(home=folder, title=child["title"], id=child["target"]["id"],
         revision=0, review_original=False, budget=amount, action="status" if action=="prepare" else action,
         authorization=None, authorized_total=None, **options))
