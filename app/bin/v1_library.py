@@ -299,9 +299,12 @@ def research_pages(study, extra=()):
         scope = study.state.get("brief", {}).get("commission")
         add(starters(study.identity["title"], scope) if scope else starters(study.identity["title"]))
         add(region(study.identity["title"]).get("catalogues", []))
-        if scope and scope.get("domain") == "health":
+        if scope:
             from v1_scholar import distribution
-            add(distribution(study, scope))
+            if scope.get("domain") == "health":
+                add(distribution(study, scope))
+            if study.state.get("pending"):
+                add(distribution(study, scope, additional=True))
     for survey in ("blind", "discovery"):
         if survey in study.state:
             add(requested([r["url"] for r in study.state[survey]["leads"]]))

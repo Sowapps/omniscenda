@@ -27,6 +27,17 @@ class Index(unittest.TestCase):
         self.assertEqual(scholar.candidates(json.dumps(data), "Alpha"),
                          [scholar.ROOT+"PMC42/fullTextXML"])
 
+    def test_focused_complement(self):
+        names = ["Correction to Alpha beta", "Alpha beta", "Retraction of Alpha beta",
+                 "Alpha beta review", "Question about alpha", "Alpha beta study",
+                 "Alpha beta consensus", "Alpha beta cohort", "Editorial: Alpha beta"]
+        raw = json.dumps(dict(resultList=dict(result=[
+            dict(title=name, pmcid=f"PMC{i}", isOpenAccess="Y") for i,name in enumerate(names, 1)])))
+        first = scholar.candidates(raw, "Alpha beta")
+        self.assertEqual([scholar.accession(u) for u in first], ["PMC2", "PMC4", "PMC6", "PMC7"])
+        second = scholar.candidates(raw, "Alpha beta", exclude=first)
+        self.assertEqual([scholar.accession(u) for u in second], ["PMC8", "PMC5"])
+
     def test_relevance_interleaved(self):
         links = ["https://a.org/1", "https://a.org/2", "https://b.org/1"]
         self.assertEqual(diverse_links(links), [links[0], links[2], links[1]])

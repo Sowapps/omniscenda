@@ -1,5 +1,9 @@
 # Acquisition policy and scale
 
+## Relevance of library results
+
+Do not fill a literature selection with corrections, retracted papers, commentary or incidental mentions. Seek both original studies and syntheses with relevant titles. When a commissioned subject has insufficient documentary support, use a bounded complementary literature search before repeating a model request. This includes general subjects that may have a specialist literature. Preserve original source bindings, crawler and host budgets. Distinguish evidence quality from retrieval rank.
+
 ## Open archive editions
 
 For identifiers discovered in public literature indexes, read the publisher's article through an authorized open repository distribution. Never infer eligibility or evidence from an index. Pin edition and verify open status, identity, rights, absence of retraction, metadata integrity and full text before use and again on review. Exclude manuscripts and ambiguous versions. Do not equate copies from different distributors with independent evidence. Request only bounded public machine-readable records with the same host and crawler protections. A missing edition leaves the question open.

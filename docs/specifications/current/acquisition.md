@@ -1,5 +1,9 @@
 # Acquisition and decisions
 
+## Relevance of library results
+
+OS ranks at most 96 index records, excludes explicit corrections and withdrawal notices, then selects up to four addresses with a preference for full title overlap and a mix of studies and syntheses. The classifier only ranks candidates. When a routed study still has evidence requests, one complementary selection excludes the first set of addresses and remains available to future reads. A general study uses this index only on unresolved work. The archive uses the ordinary 2 MiB aggregate discovery allowance per host read, not the dedicated legacy XML report allowance.
+
 ## Open archive editions
 
 For new full texts from Europe PMC identifiers OS requests the first version from the [NIH public distribution](https://pmc.ncbi.nlm.nih.gov/tools/cloud) and [file manifest](https://pmc-oa-opendata.s3.amazonaws.com/README.txt). This never asserts that the first version is the most recent. Exclude missing or ambiguous metadata, withdrawals, manuscripts, OCR and non-open editions. Check the distributor checksum, XML identity and explicit licence, with independent review of applicability and currency. Keep earlier document URLs for verification. Both distributions of a given PMCID share one source identity. The normal host budget applies to the archive. The inventory, media files and linked objects are never downloaded.

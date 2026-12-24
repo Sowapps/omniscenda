@@ -20,19 +20,22 @@ OBJECT = re.compile(re.escape(BASE) + r"(PMC[1-9][0-9]{0,10})[.]([1-9][0-9]{0,2}
 KINDS = {"text/xml", "application/xml"}
 
 
+INDEX_SIZE = 96
+
+
 def query(title):
     words = " ".join(re.findall(r"[^\W_]+", title)[:12])
     if not words or len(words) > 120:
         raise _Refusal("index-subject")
     phrase = f'TITLE_ABS:"{words}" AND OPEN_ACCESS:y AND (LICENSE:"cc by" OR LICENSE:"cc0")'
-    return SEARCH + "?query=" + quote(phrase, safe="") + "&format=json&pageSize=24"
+    return SEARCH + "?query=" + quote(phrase, safe="") + f"&format=json&pageSize={INDEX_SIZE}"
 
 
-def candidates(raw, title):
+def candidates(raw, title, *, exclude=()):
     from discovery import _terms
     try:
         records = json.loads(raw)["resultList"]["result"]
-        if not isinstance(records, list) or len(records) > 24:
+        if not isinstance(records, list) or len(records) > INDEX_SIZE:
             raise ValueError
         terms = _terms(title)
         ranked = {}
@@ -44,22 +47,37 @@ def candidates(raw, title):
                 continue
             name = record.get("title", "")
             score = len(terms & _terms(name))
-            if not score:
+            if not score or re.search(
+                    r"^\s*(?:author |publisher )?(?:correction|corrigendum|erratum|editorial|"
+                    r"comment on|reply to|retraction|retracted|expression of concern)\b", name, re.I):
                 continue
-            rank = (score, bool(re.search(r"review|guideline|meta-analysis|recommendations", name, re.I)),
+            url = ROOT + key + "/fullTextXML"
+            if url in exclude:
+                continue
+            synthesis = bool(re.search(r"review|guideline|meta-analysis|recommendations|consensus", name, re.I))
+            focused = " ".join(title.casefold().split()) in " ".join(name.casefold().split())
+            rank = (score, focused, not bool(re.search(r"case report|case series", name, re.I)),
                     str(record.get("pubYear", "")))
-            ranked[ROOT + key + "/fullTextXML"] = rank
-        return sorted(ranked, key=ranked.get, reverse=True)[:4]
+            ranked[url] = (rank, synthesis)
+        ordered = sorted(ranked, key=lambda u: ranked[u][0], reverse=True)
+        # Prefer diversity among equally relevant titles. Both kinds still require independent review.
+        chosen = []
+        for url in ordered:
+            if ranked[url][0][0] == len(terms) and sum(ranked[k][1] == ranked[url][1] for k in chosen) < 2:
+                chosen.append(url)
+        return (chosen + [u for u in ordered if u not in chosen])[:4]
     except (AttributeError, KeyError, TypeError, RecursionError, ValueError):
         raise _Refusal("index-format") from None
 
 
-def locate(study, scope):
+def locate(study, scope, *, additional=False):
     from v1_research import seeds
     if HOST not in seeds()["publishers"]:
         return []
-    if "literature" in study.state:
-        return study.state["literature"]["leads"]
+    slot = "literatureSupplement" if additional else "literature"
+    if slot in study.state:
+        return study.state[slot]["leads"]
+    prior = study.state.get("literature", {}).get("leads", []) if additional else []
     errors = Counter()
     site = _Site(HOST, errors, research=True)
     site.deadline = monotonic() + 85
@@ -72,14 +90,14 @@ def locate(study, scope):
         final, data, _, restrictions = site.get(url, {"application/json"})
         if final != url or PUBLISHER_EXCLUSION.search(restrictions.lower()):
             raise _Refusal("index-excluded")
-        leads = candidates(data, scope["english"])
+        leads = candidates(data, scope["english"], exclude=prior)
     except _Refusal as error:
         errors[(HOST, str(error))] += 1
     receipt = dict(leads=leads, errors={key: n for (_,key),n in errors.items()})
-    if leads:
-        study.save(literature=receipt)
+    if not errors:
+        study.save(**{slot: receipt})
     else:
-        study.save(literatureFailure=receipt)
+        study.save(**{slot+"Failure": receipt})
     return leads
 
 
@@ -88,10 +106,10 @@ def accession(url):
     return match[1] if match else None
 
 
-def distribution(study, scope):
+def distribution(study, scope, *, additional=False):
     """Select an exact candidate edition. Preserve the old address for previously read editions."""
     from v1_research import seeds
-    leads = locate(study, scope)
+    leads = locate(study, scope, additional=additional)
     if ARCHIVE not in seeds()["publishers"]:
         return leads
     seen = {p["url"] for r in study.state.get("consultations", []) for p in r["pages"]}
