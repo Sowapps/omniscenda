@@ -130,6 +130,13 @@ def run_codex(unit="tokens"):
 
 
 class Integration(unittest.TestCase):
+    def test_readiness_does_not_claim_a_search(self):
+        service = Service()
+        with offline_service(service):
+            result = provider.check(web=True)
+            self.assertTrue(result["live_search_configured"])
+            self.assertFalse(result["search_observed"])
+
     def test_consumers_and_quota(self):
         service = Service()
         with offline_service(service):

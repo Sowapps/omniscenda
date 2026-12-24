@@ -1,0 +1,147 @@
+"""Exercise the creation workflow independently of the enrichment suite."""
+from contextlib import redirect_stdout
+from hashlib import sha256
+from io import StringIO
+import json
+from pathlib import Path
+import runpy
+import sys
+import unittest
+from unittest.mock import patch
+
+StudyFixture = runpy.run_path(str(Path(__file__).with_name("v1-study.py")))["StudyFixture"]
+import investigate
+from v1_core import Problem
+
+
+class CreationStudy(StudyFixture):
+    def setUp(self):
+        super().setUp()
+        self.scope = dict(title="Observatoire fictif de la vallée", target=dict(id="creation-test", revision=0), limit=8)
+
+    def cli(self, action, *options, title=None, revision=0):
+        args = ["investigate.py", action, "--home", str(self.home), "--id", self.scope["target"]["id"],
+                "--revision", str(revision), "--title", title or self.scope["title"],
+                "--budget", str(self.scope["limit"]), *options]
+        with patch.object(sys, "argv", args), redirect_stdout(StringIO()) as output:
+            investigate.main()
+        return json.loads(output.getvalue())
+
+    def handoff_options(self):
+        for name in ("out", "receipts"):
+            (self.temp / name).mkdir()
+        return ("--source", "disposable", "--outbox", str(self.temp / "out"),
+                "--receipts", str(self.temp / "receipts"))
+
+    def test_creation_through_cli_and_handoff(self):
+        from v1_investigation import read_private, study_path
+        from v1_public import snapshot
+
+        self.assertEqual(self.cli("prepare")["calls"], 0)
+        team, _ = investigate.authorize(self.home, self.scope)
+        with self.offline_research(), patch("v1_study_campaign.incumbent", side_effect=AssertionError):
+            status = self.cli("run")
+        self.assertEqual((status["mode"], status["phase"], status["calls"]), ("creation", "published", 8), status)
+        self.assertEqual((status["pending"], status["questions"], status["sources"], status["origins"]), (0, 1, 2, 2))
+        self.assertEqual(self.cli("status"), status)
+        state = read_private(study_path(self.home, "general", self.scope["target"]))
+        self.assertNotIn("authorizedOriginal", state)
+        plan = team["author"]("A03", dict(id=state["plan"]["id"]))
+        self.assertNotIn("enrich", plan["plan"])
+        self.assertEqual(plan["research"], {key: value for key, value in status.items() if key != "outcome"})
+        self.assertEqual(self.cli("metrics")["totals"]["requests"], dict(observed=8, missing=0))
+
+        outcome = status["outcome"]
+        article = outcome["article"]
+        self.assertNotEqual(article, self.scope["target"]["id"])
+        self.assertEqual(outcome["articleRevision"], 1)
+        projection = snapshot(self.home)
+        current = projection["catalog"][article]
+        self.assertEqual(current["title"], self.scope["title"])
+        self.assertEqual(current["lead"], "Cet observatoire fictif sert de cas de vérification.")
+        self.assertIn("Objet du test", [section["heading"] for section in current["sections"]])
+        self.assertEqual(len(current["sources"]), 2)
+        self.assertEqual(projection["catalogVersions"][article], [])
+        decision = team["author"]("D09", dict(id=outcome["decisionId"]))
+        self.assertEqual(decision["article"], dict(id=article, revision=1))
+        self.assertTrue(decision["producedCurrentArticle"])
+        with self.assertRaisesRegex(Problem, "existing title"):
+            self.cli("run")
+        self.assertEqual(self.cli("status"), status)
+
+        options = self.handoff_options()
+        self.assertEqual(self.cli("handoff", *options), dict(status, handoff="exported"))
+        out = (self.temp / "out" / (article + ".json")).read_bytes()
+        receipt = json.loads((self.temp / "receipts" / (article + ".json")).read_text())
+        self.assertEqual(receipt["sha256"], sha256(out).hexdigest())
+        handoff = json.loads(out)
+        self.assertEqual(handoff["projection"]["catalog"], {article: current})
+        self.assertEqual(handoff["events"][0]["decisionId"], outcome["decisionId"])
+        self.assertEqual(handoff["decisions"][outcome["decisionId"]]["article"], dict(id=article, revision=1))
+        with self.assertRaisesRegex(Problem, "repeated transfer"):
+            self.cli("handoff", *options)
+
+    def test_creation_collision_prevents_dispatch(self):
+        title = "  " + self.article["title"].upper() + "  "
+        with patch("model_adapter.invoke", side_effect=AssertionError) as provider, \
+                self.assertRaisesRegex(Problem, "existing title") as refusal:
+            self.cli("prepare", title=title)
+        self.assertEqual(refusal.exception.status, 409)
+        provider.assert_not_called()
+        self.assertFalse((self.home / "research").exists())
+
+    def test_creation_rejects_invalid_revision_and_original_permission(self):
+        with self.assertRaisesRegex(Problem, "Invalid commission"):
+            self.cli("prepare", revision=-1)
+        with self.assertRaisesRegex(Problem, "has no original edition"):
+            self.cli("prepare", "--review-original")
+        self.assertFalse(self.home.exists())
+
+    def test_creation_refusal_prevents_article_and_handoff(self):
+        from v1_public import snapshot
+
+        def refuse(prompt, *args, **kwargs):
+            result = self.provider(prompt, *args, **kwargs)
+            if json.loads(prompt).get("role") == "validator":
+                result["articleReview"]["sufficient"] = False
+            return result
+
+        self.cli("prepare")
+        with self.offline_research(refuse):
+            status = self.cli("run")
+        self.assertEqual((status["phase"], status["calls"]), ("held", 8), status)
+        self.assertNotIn("outcome", status)
+        self.assertEqual(snapshot(self.home)["localArticleIds"], [])
+        options = self.handoff_options()
+        with self.assertRaisesRegex(Problem, "Unconfirmed"):
+            self.cli("handoff", *options)
+        self.assertEqual(list((self.temp / "out").iterdir()), [])
+
+    def test_creation_collision_after_review_prevents_publication(self):
+        from v1_public import snapshot
+        from v1_requests import articles
+
+        collision = False
+
+        def reader(ctx, locale):
+            rows = articles(ctx, locale)
+            return [*rows, dict(self.article, title=self.scope["title"].upper())] if collision else rows
+
+        def validate(prompt, *args, **kwargs):
+            nonlocal collision
+            result = self.provider(prompt, *args, **kwargs)
+            if json.loads(prompt).get("role") == "validator":
+                collision = True
+            return result
+
+        self.cli("prepare")
+        with self.offline_research(validate), patch("v1_requests.articles", side_effect=reader):
+            status = self.cli("run")
+        self.assertTrue(collision)
+        self.assertEqual((status["phase"], status["calls"]), ("reconcile", 8), status)
+        self.assertNotIn("outcome", status)
+        self.assertEqual(snapshot(self.home)["localArticleIds"], [])
+
+
+if __name__ == "__main__":
+    unittest.main()

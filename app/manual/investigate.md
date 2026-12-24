@@ -34,7 +34,7 @@ For a rejected source assessment, the repair action attempts a consolidated sear
 
 ## Cost and continuation
 
-For a fresh study, budget eight model requests for the shortest complete path. Two independent surveys feed a checklist. One grouped dossier covers the themes, followed by source assessment and three separate editorial opinions. This is a minimum path, not a production estimate. The worker refuses to start this path with fewer slots. A targeted follow-up requires new evidence and its own assessment. Indexing and the metrics action spend no model requests. The prospect action, when useful on a held assessment, asks once for additional links across all gaps. It requires six remaining slots including the repair and editorial reserve. Never count unvisited links as sources. Use the same arguments on every call.
+For a fresh study, budget eight model requests for the shortest complete path. Two independent surveys feed a checklist. One grouped dossier covers the themes, followed by source assessment and three separate editorial opinions. This is a minimum path, not a production estimate. The worker refuses to start this path with fewer slots. A targeted follow-up requires new evidence and its own assessment. Indexing and the metrics action spend no model requests. For a public subject the optional prospect action asks for a live search on a held assessment. It requires six remaining slots including the repair and editorial reserve. Never count unvisited links as sources. Use the same arguments on every call.
 
 Only the trusted instance owner with a separate recorded mandate may use amend with --authorization and --authorized-total on a held pre-plan commission. Supply the original --budget unchanged. The amendment is an absolute total including the initial attempts. Repeating the same authorization never increments it. Authorizations carry no right to alter editorial findings or the subject. Active and unsettled turns disallow amendments.
 
@@ -57,6 +57,16 @@ When authorized, use `investigate_batch.py amend` with the original routing and 
 ## Reading a held draft
 
 Use status, metrics and index first. On a held commission, repair can ask for advisory guidance once if new material is available. The response addresses the existing questions and cannot authorize publication. A study may spend one additional reviewer turn per supported but incomplete draft. Budget for this and an entire fresh sequence of author, reviewer and validator. Earlier approvals never follow a change. A hold after a new document is possible when the reviewer does not retain it or its content does not add support. Do not retry an identical selection to get a different answer.
+
+## Diagnosing stalled work
+
+Run `diagnose` in place of `status` with the original commission arguments. This read-only command also works for a selected batch study. Compare each host's access stages, distinct opened addresses, documents supplied to successful turns and the latest retained sources. Legacy batches lack per-request detail. A missing sitemap, a failed policy check and an unavailable article have different meanings. The counters cover different times and are not additive. An absent historical observation is unknown.
+
+Check the latest role coverage and unresolved questions against the original review. Changed basis counts compare passage text in settled rounds. A new passage is a candidate for review. A documented uncertainty must have evidence of its own. Preserve substantive omissions, unresolved rights, safety and conflicts. Keep subsidiary questions distinct from required explanations.
+
+Only on public commissions with web authority, `prospect` uses one slot to look for original publications and caches the result for this assessment. It requires six slots including the repair and editorial reserve. For a closed single-study research round with fewer than five slots remaining, the explicit `check-search` action can use one otherwise stranded slot for the same reusable search. A five-slot correction stays protected. Inspect the ledger after any interruption. Neither action resends the same attempted query. Newly discovered addresses remain leads until the ordinary collector, source assessment and editorial process check them.
+
+For an already settled request for further research, `prepare-evidence` stages only the corrected notes and independent source review, using at most two available requests. It does not start a programme. A cleared assessment without three slots left stays held. Once separately authorized capacity is recorded, `settle` restores this exact assessment without generation and `run` still requires all three roles. Repeating the preparation on the waiting clearance cannot dispatch again. Ordinary `repair` continues to require the complete five-request reserve.
 
 ## Corrections during acquisition
 

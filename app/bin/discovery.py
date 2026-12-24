@@ -665,8 +665,9 @@ def _sitemap(data):
     raise _Refusal("sitemap-format")
 
 
-def _hints(site, terms):
+def _hints(site, terms, *, sections=()):
     candidates = {}
+    directories = {}
     pending = {*site.robots.sitemaps, "/sitemap.xml"}
 
     def add(base, reference, label=""):
@@ -676,6 +677,10 @@ def _hints(site, terms):
         score = len(terms & _terms(label + " " + unquote(urlsplit(url).path)))
         if score:
             candidates[url] = max(score, candidates.get(url, 0))
+        elif sections and label and base == site.home:
+            hits = _terms(label) & sections
+            if hits:
+                directories[url] = len(hits)
 
     home = site.try_get(site.root, {"text/html"})
     if home:
@@ -713,6 +718,18 @@ def _hints(site, terms):
                     pending.add(child)
             else:
                 add(response[0], reference)
+    # A publisher may link to topic directories without listing individual subjects.
+    # Inspect at most two same-host sections under the existing transport budget.
+    if sections and not candidates and not site.halted:
+        for directory in sorted(directories, key=lambda u: (-directories[u], u))[:2]:
+            response = site.try_get(directory, {"text/html", "application/xhtml+xml"})
+            if response:
+                page = _page(site, response)
+                if page and not re.search(r"\b(?:nofollow|none)\b", page.directives):
+                    for reference, label in page.links:
+                        add(response[0], reference, label)
+            if candidates or site.halted:
+                break
     return sorted(candidates, key=lambda url: (-candidates[url], url))[:MAX_CANDIDATES]
 
 

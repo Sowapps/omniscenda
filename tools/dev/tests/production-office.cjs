@@ -18,7 +18,7 @@ async function exerciseResearch(browser) {
     const marker = 'private-fixture-marker';
     const fixtures = {
         research: {calls:0, sources:0, origins:0, completed:0, signals:[]},
-        review: {signals:[signal('coverage', 'warning', 2), signal('sources', 'info', 1), signal('conflict', 'warning', 1)]},
+        review: {questionsWithBasis:3, editorialCoverage:{required:5, author:3, reviewer:0, validator:null}, signals:[signal('coverage', 'warning', 2), signal('sources', 'info', 1), signal('conflict', 'warning', 1)]},
         held: {calls:8, blockers:["capacity", "originalsChecked", marker], signals:[signal('rights', 'error', 2), signal('provider', 'warning', 1)]},
         published: {completed:7, signals:[]},
         reconcile: {signals:[signal('interruption', 'error', 1), signal('instructions', 'warning', 2),
@@ -30,7 +30,7 @@ async function exerciseResearch(browser) {
     };
     const expected = {
         research: {phase:['Recherche en cours', 'Research in progress'], metrics:['0 / 8', '0', '0', '0 / 7']},
-        review: {phase:['En cours de relecture', 'Under review'], metrics:['3 / 8', '5', '2', '4 / 7'],
+        review: {phase:['En cours de relecture', 'Under review'], metrics:['3 / 8', '5', '2', '3 / 7'],
                  categories:[['Couverture', 'Sources', 'Contradiction'], ['Coverage', 'Sources', 'Conflict']]},
         held: {phase:['En suspens', 'On hold'], metrics:['8 / 8', '5', '2', '4 / 7'],
                categories:[['Droits d’utilisation', 'Fournisseur'], ['Usage rights', 'Provider']]},
@@ -108,7 +108,8 @@ async function exerciseResearch(browser) {
                 if (id === 'held') await report.getByText(language ? 'Original sources need verification' : 'Sources originales à vérifier').waitFor();
                 if (id === 'research') assert.equal(await page.locator('.coverage-counts').count(), 0);
                 await report.getByRole('heading', {name:language ? 'Signals and end reasons' : 'Signaux et motifs de fin'}).waitFor();
-                assert.deepEqual(await report.locator('dd').allTextContents(), [check.phase[language], ...check.metrics]);
+                assert.deepEqual(await report.locator('dd').allTextContents(), [check.phase[language], ...check.metrics,
+                    ...(id === 'review' ? ['3 / 5', '0 / 5', language ? 'Pending' : 'En attente'] : [])]);
                 assert.deepEqual(await report.locator('li strong').allTextContents(), check.categories?.[language] ?? []);
                 if (id === 'held') assert.deepEqual(await report.locator('li span').allTextContents(),
                     language ? ['Error', '2 signals', 'Warning', '1 signal'] : ['Erreur', '2 signaux', 'Avertissement', '1 signal']);
