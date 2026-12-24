@@ -93,30 +93,35 @@ class Enrichment(fixture["CampaignFixture"]):
         self.assertEqual(self.tick()["status"], "blocked")
         self.assertEqual(len(self.turns), 6)
 
+    def installed_michigan(self):
+        original = json.loads((Path(__file__).parents[1] / "catalogue/knowledges/lac-michigan.json").read_text())
+        current = original["article"]
+        self.commission_revision(current["id"], current["title"], current["revision"])
+        return original
+
     def test_campaign_enriches_installed_article(self):
-        article = "article-f1fa96925deee379f7343acd"
-        self.commission_revision(article, "Lac Michigan")
+        original = self.installed_michigan()
+        article = original["article"]["id"]
         second = self.tick(self.supplement)
         self.assertEqual(second["status"], "published", second)
         self.assertEqual(second["article"], article)
-        self.assertEqual(second["articleRevision"], 2)
+        self.assertEqual(second["articleRevision"], original["article"]["revision"] + 1)
 
         handoff = runpy.run_path(str(Path(__file__).parents[1] / "bin/publication-handoff.py"))
         packet = self.root / "review.json"
         handoff["export"](self.home, [article], "qualification", packet)
         data = json.loads(packet.read_text())["projection"]
         self.assertEqual(data["localArticleIds"], [article])
-        original = json.loads((Path(__file__).parents[1] / "catalogue/knowledges/lac-michigan.json").read_text())
         self.assertEqual(data["catalogVersions"][article], [*original["versions"], original["article"]])
         self.assertEqual(data["history"][:-1], original["history"])
         self.assertEqual(data["catalog"][article]["sections"][:-1], original["article"]["sections"])
 
     def test_installed_addition_loses_delivery_on_restriction(self):
-        article = "article-f1fa96925deee379f7343acd"
-        self.commission_revision(article, "Lac Michigan")
+        original = self.installed_michigan()
+        article = original["article"]["id"]
         def scoped(*args, **kwargs):
             prompt = json.loads(args[0])
-            self.assertEqual(prompt["enrich"], dict(id=article, revision=1))
+            self.assertEqual(prompt["enrich"], dict(id=article, revision=original["article"]["revision"]))
             self.assertEqual(prompt["questions"], ["Quel instrument est décrit ?"])
             self.assertNotIn("temps de rétention", args[0])
             return self.supplement(*args, **kwargs)
@@ -135,9 +140,8 @@ class Enrichment(fixture["CampaignFixture"]):
         self.assertEqual(self.coverage(), {"available": False})
 
     def test_conflicting_installed_section_is_never_confirmed(self):
-        article = "article-f1fa96925deee379f7343acd"
-        self.commission_revision(article, "Lac Michigan")
-        original = json.loads((Path(__file__).parents[1] / "catalogue/knowledges/lac-michigan.json").read_text())
+        original = self.installed_michigan()
+        article = original["article"]["id"]
         def conflict(*args, **kwargs):
             reply = self.provider(*args, **kwargs)
             if "claims" in reply:

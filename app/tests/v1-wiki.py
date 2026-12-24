@@ -653,6 +653,15 @@ def measurement_condition_routes():
         assert "conditions" not in entry["evidence"][0], entry
     # A passage with an independent, visible citation cannot supply the condition for this fact.
     michigan = articles["lac-michigan"]
+    saved = michigan.copy()
+    prior = json.loads((APP / "catalogue/knowledges/lac-michigan.json").read_text())["versions"]
+    for row in [*prior, dict(saved, revision=saved["revision"] + 1),
+                dict(saved, lead=saved["lead"] + " Rectification.")]:
+        michigan.update(row)
+        [lake_api] = routes([reader_search_url("fr", "lac profondeur > 1 m")])
+        hit = next(h["measurement"] for h in json.loads(lake_api)["hits"] if h["id"] == michigan["id"])
+        assert ("conditions" in hit) == (row in prior), hit
+    michigan.update(saved)
     michigan["leadRefs"] = [ref for ref in michigan["leadRefs"] if ref not in michigan["facts"][0]["refs"]]
     # Restoring the full paragraph preserves its qualifier but requires the survey citation for the alternate.
     washington_passage["text"] = washington_text

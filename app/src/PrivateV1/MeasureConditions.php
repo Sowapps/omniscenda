@@ -65,8 +65,16 @@ final class MeasureConditions
         // Lake Michigan
         'article-f1fa96925deee379f7343acd' => [
             '282 m',
-            'article-f1fa96925deee379f7343acd:1:source-2dff1f45c01c4c73175850b5',
-            'Le lac Michigan fait partie des Grands Lacs d’Amérique du Nord. Sa profondeur maximale est de 282 m à basses eaux.',
+            // Bind each complete introduction to its own EPA citation.
+            [
+                'article-f1fa96925deee379f7343acd:1:source-2dff1f45c01c4c73175850b5' =>
+                    '5824c062ab6011c4e8fd6ac319acbeaef13e13c451968836f604d4870f799d07',
+                'article-f1fa96925deee379f7343acd:2:source-2dff1f45c01c4c73175850b5' =>
+                    '66c2649c2e1b9da44ef8844dd0be259ced3cb63e376e75b45e346a8e19292ead',
+                'article-f1fa96925deee379f7343acd:3:source-2dff1f45c01c4c73175850b5' =>
+                    '6c117ec6d3aeaa03c38f462d33e9dc271704637a07fafd564e42109650082994',
+            ],
+            null,
         ],
         // Lake Huron
         'article-d99146fcd691b7c78f901bae' => [
@@ -124,7 +132,9 @@ final class MeasureConditions
             return null;
         }
         [$value, $citations, $text] = $review;
-        if ($item['value'] !== $value || array_intersect_key($cited, array_flip((array) $citations)) === []) {
+        $digests = $text === null ? array_intersect_key($citations, $cited) : [];
+        $reviewed = $text === null ? $digests : array_intersect_key($cited, array_flip((array) $citations));
+        if ($item['value'] !== $value || $reviewed === []) {
             return null;
         }
 
@@ -133,7 +143,10 @@ final class MeasureConditions
         $factRefs = array_keys($cited);
         foreach (self::paragraphs($page['body']) as $paragraph) {
             $refs = $paragraph['refs'] ?? [];
-            if ($paragraph['text'] !== $text || ($paragraph['key'] ?? '') === ''
+            $matches = $text === null
+                ? in_array(hash('sha256', $paragraph['text']), $digests, true)
+                : $paragraph['text'] === $text;
+            if (!$matches || ($paragraph['key'] ?? '') === ''
                 || array_diff($refs, $sourceIds) !== [] || array_diff($factRefs, $refs) !== []) {
                 continue;
             }
