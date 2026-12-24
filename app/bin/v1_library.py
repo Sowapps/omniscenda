@@ -250,7 +250,8 @@ def index(study):
     extra.extend(url for item in study.state.get("prospects", {}).values() for url in item["leads"])
     pages = research_pages(study, extra)
     previous = {url for t in study.state["turns"] for e in t.get("events", []) for url in e["urls"]}
-    return dict(documents=len(pages), newAddresses=sum(p["url"] not in previous for p in pages),
+    topical = len(repair_selection(study, pages)[1]) if study.state.get("assessedNotes") else None
+    return dict(documents=len(pages), newTopicalDocuments=topical, newAddresses=sum(p["url"] not in previous for p in pages),
                 rows=sum(p["rows"] for p in pages),
                 consultations=[dict(host=r["host"], errors=r["errors"], documents=len(r["pages"]))
                                for r in study.state.get("consultations", [])[before:]])

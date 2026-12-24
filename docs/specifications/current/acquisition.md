@@ -1,5 +1,9 @@
 # Acquisition and decisions
 
+## Evidence preflight
+
+For previously assessed notes, `investigate.py index` reports newTopicalDocuments using the same passage comparison as repair. This is a discovery count, not an assessment of adequacy. The command `request-research` archives only a verified closed round with an evidence request or reconciliation and existing replies. It reuses the normal recovery transition and consumes no provider work.
+
 ## Reading a selected edition
 
 On a second verification pass OS retries only missing addresses whose sole observed failure was a transport timeout. The extra read cannot use cached text or override a changed document, crawler restriction, DNS or TLS failure. The original source assessment still checks the resulting selection.

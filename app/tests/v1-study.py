@@ -267,6 +267,11 @@ class FullStudy(StudyFixture):
         self.assertNotIn("plan", self.study.state)
         self.assertEqual(len(self.study.state["turns"]), 2)
 
+        from v1_study_recovery import request_research
+        before = self.study.path.read_bytes()
+        request_research(self.study, self.team)
+        self.assertEqual(before, self.study.path.read_bytes())
+
     def test_delivery(self):
         outcome = publish(self.study, self.team, self.config, invoke=self.provider)
         self.assertEqual(outcome["status"], "published", outcome)

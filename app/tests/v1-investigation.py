@@ -251,6 +251,15 @@ class Adverse(unittest.TestCase):
             self.assertEqual(added, {"new"})
             self.assertEqual([row["url"] for row in selection], ["old", "new"])
 
+            from unittest.mock import patch
+            from v1_library import index
+            for page in pages:
+                page["rows"] = 0
+            with patch("v1_library.research_pages", return_value=pages):
+                result = index(run)
+                self.assertEqual(result["newAddresses"], 3)
+                self.assertEqual(result["newTopicalDocuments"], 1)
+
     def test_optional_report(self):
         from time import monotonic
         from unittest.mock import patch

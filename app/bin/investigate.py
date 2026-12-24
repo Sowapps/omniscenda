@@ -65,7 +65,7 @@ def authorize(home, commission):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("action", choices=["prepare", "inspect-failure", "reconcile", "index", "references", "amend", "prospect", "recheck", "settle", "repair", "blind", "study", "run", "status", "metrics", "handoff"])
+    parser.add_argument("action", choices=["prepare", "inspect-failure", "reconcile", "request-research", "index", "references", "amend", "prospect", "recheck", "settle", "repair", "blind", "study", "run", "status", "metrics", "handoff"])
     parser.add_argument("--home", required=True, type=Path)
     parser.add_argument("--id", required=True, help="Commission ID for revision 0, article ID otherwise.")
     parser.add_argument("--revision", required=True, type=int, help="0 for a new subject, positive for enrichment.")
@@ -127,11 +127,12 @@ def execute(args):
             research.assess(study)
         elif args.action == "settle":
             research.settle(study)
-        elif args.action == "repair":
-            if study.state.get("plan"):
+        elif args.action in ("request-research", "repair"):
+            if args.action == "request-research" or study.state.get("plan"):
                 from v1_study_recovery import request_research
                 request_research(study, team)
-            research.consolidate(study)
+            if args.action == "repair":
+                research.consolidate(study)
         elif args.action == "blind":
             research.blind(study)
         elif args.action in ("study", "run"):

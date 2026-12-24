@@ -1,5 +1,9 @@
 # Acquisition policy and scale
 
+## Preflight after an interrupted editorial round
+
+Distinguish a new address from a new topical passage before allocating additional work. Permit a separate, repeatable transition from a reconciled editorial attempt to an evidence request without dispatching a model or changing a budget. Keep all existing receipt, eligibility and rights checks.
+
 ## Transient publisher timeouts
 
 When verification of an already selected source times out, permit one additional bounded read of the missing address under the same publisher rules. Never retry a publisher denial, a rate limit, DNS, a TLS failure, a changed edition or an ineligible licence through this path. Do not spend a provider request for this check.
