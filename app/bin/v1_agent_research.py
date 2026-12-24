@@ -198,6 +198,12 @@ def attest(state):
             require(event["document"] in listed, "No prior discovery.", 409)
             for ref, proof in event["segments"].items():
                 reads[ref] = (event["document"],event["address"],event["sha256"],proof)
+    # Canonical JSON sorts object keys. Reconstruct the author's first-use order on reload.
+    answer = turn["reply"]
+    parts = [answer["lead"], *(section["body"] for section in answer["sections"])]
+    order = dict.fromkeys(ref for part in parts for ref in part["references"])
+    require(set(order) == {ref for doc in state["agentDocuments"] for ref in doc["passages"]},
+            "Unexpected or missing passage.", 409)
     notes, usable, origins = [], [], set()
     for i,doc in enumerate(state["agentDocuments"]):
         meta = doc["bibliography"]
@@ -213,10 +219,11 @@ def attest(state):
         origins.add(origin)
         primary = not literature.SYNTHESIS_TITLE.search(doc["title"])
         # Link source custody to its publisher edition and license. Never publish XML or excerpts.
-        basis = " ".join(v[0] for v in doc["passages"].values())
+        passages = [doc["passages"][ref] for ref in order if ref in doc["passages"]]
+        basis = " ".join(v[0] for v in passages)
         notes.append(dict(title=doc["title"], url=doc["url"], origin=origin,
                           edition=f'{key} · {doc["accessed"][:10]} · {doc["document"]}',
-                          passage="\n".join(v[1] for v in doc["passages"].values()),
+                          passage="\n".join(v[1] for v in passages),
                           basis=basis, limitations="Scope limited to the cited work.",
                           original=" ".join(doc["license"]), lens="primary" if primary else "synthesis"))
         usable.append(dict(title=doc["title"],url=doc["url"],origin=origin,
@@ -245,6 +252,30 @@ def verified(study):
             and state["essential"] == essential and state["missing"] == missing)
 
 
+def citation_layout(study):
+    """Recover JATS boundaries for a charged response from the earlier flat reader."""
+    state = study.state
+    if state.get("citationReader") or "citationLayout" in state:
+        return
+    changes = {}
+    for doc in state["agentDocuments"]:
+        url = doc["url"]
+        host = literature.ARCHIVE if literature.OBJECT.fullmatch(url) else literature.HOST
+        require(literature.OBJECT.fullmatch(url) or literature.FULL.fullmatch(url),
+                "Unknown article address.", 409)
+        pages, _, _ = load_host((host, [url], reference_title(study.identity["title"])))
+        require(len(pages) == 1 and pages[0]["document"] == doc["document"]
+                and pages[0]["url"] == url, "Research edition changed.", 409)
+        current = dict(pages[0]["paragraphs"])
+        for ref, (locator, old) in doc["passages"].items():
+            text = current.get(locator, "")
+            if text == old:
+                continue
+            require(re.sub(r"⟦(\d+)⟧", r"\1", text) == old, "Research passage changed.", 409)
+            changes[ref] = text
+    study.save(citationLayout=changes)
+
+
 def acquire(study, team, config, *, preview=False, invoke=None):
     """Dispatch only an empty one-turn commission. Resume after a returned answer without replay."""
     from v1_study_campaign import incumbent, publish
@@ -265,7 +296,7 @@ def acquire(study, team, config, *, preview=False, invoke=None):
         return dict(inputBytes=len(prompt.encode()), tools=[spec["name"] for spec in TOOLS],
                     remaining=study.remaining())
     if not state["turns"]:
-        study.save(authorizedOriginal=digest(original))
+        study.save(authorizedOriginal=digest(original), citationReader=True)
         desk = ResearchDesk(study)
         reply, _ = study.turn("editorial-live-research","author",prompt,schema,seconds=600,
                               research=desk,invoke=invoke)
@@ -284,6 +315,7 @@ def acquire(study, team, config, *, preview=False, invoke=None):
     from v1_commission import _prepare
     from v1_note_composition import project, review, validate
     require(verified(study), "Stale research receipt.", 409)
+    citation_layout(study)
     for note in state["notes"]:
         _prepare(note)
     trial = dict(state, evidence=[n["origin"] for n in state["notes"]])

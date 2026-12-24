@@ -137,6 +137,14 @@ def review(state, claims, projected):
         require(claim["text"] == part["text"].strip() and {ref for _,ref in anchors} == set(claim["evidence"]),
                 "Changed text or citation.", 409)
         if live:
+            # Exclude bibliography numbers, even on a replay from a flat XML reader.
+            passages = []
+            for key, (text, _) in zip(part["references"], anchors, strict=True):
+                value = state.get("citationLayout", {}).get(key, text)
+                require(value == text or re.sub(r"⟦(\d+)⟧", r"\1", value) == text,
+                        "Changed citation text.", 409)
+                passages.append(re.sub(r"⟦\d+⟧", " ", value))
+            cited = " ".join(passages)
             # English source passages and French prose need not share vocabulary.
             source = re.sub(r"(?<=\d),(?=\d{3}\b)", "", cited)
             require(numbers(claim["text"]) <= numbers(source) | numbers(cited),

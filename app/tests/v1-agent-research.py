@@ -20,6 +20,27 @@ fixture = runpy.run_path(str(Path(__file__).with_name("v1-study.py")))
 
 
 class Connector(unittest.TestCase):
+    def test_numeric_bibliography_boundaries(self):
+        xml = research.literature
+        node = xml.ElementTree.fromstring(
+            '<p>1995–2019<sup><xref ref-type="bibr">30</xref></sup>, 2 km<sup>2</sup>.</p>')
+        before = xml.xml_text(node)
+        corrected = xml.paragraph_text(node)
+        self.assertEqual(corrected, "1995–2019⟦30⟧, 2 km2.")
+        self.assertEqual(xml.xml_text(node), before)
+        url = xml.object_address("PMC33")
+        state = dict(agentDocuments=[dict(url=url,document="same",passages={"ref":["p",before]})])
+        study = SimpleNamespace(state=state, identity={"title":"Test"}, save=state.update)
+        page = dict(url=url, document="other", paragraphs=[("p",corrected)])
+        with patch.object(research, "load_host", return_value=([page],{},[])) as fetch:
+            with self.assertRaises(Problem):
+                research.citation_layout(study)
+            page["document"] = "same"
+            research.citation_layout(study)
+            research.citation_layout(study)
+            self.assertEqual(fetch.call_count, 2)
+            self.assertEqual(state["citationLayout"], {"ref":corrected})
+
     def test_isolated_rpc(self):
         desk = SimpleNamespace(dispatch=lambda tool,args: {"results":[]})
         turn = adapter._Turn("t", research=desk)
@@ -72,7 +93,8 @@ class Agent(fixture["StudyFixture"]):
             key=research.literature.accession(url)
             return [dict(url=url,document=digest(url),license=["https://creativecommons.org/licenses/by/4.0/"],
                          title=f"Survey {key}",accessed="2026-01-01",bibliography=dict(pmc=key,doi=f"10.1111/{key}"),
-                         paragraphs=[("Results",f"{title} study of 3,500 samples for {key}.")])],{},[]
+                         paragraphs=[("Methods",f"{title} study of 3,500 samples for {key}."),
+                                     ("Results",f"Results of the survey for {key}.")])],{},[]
         def invoke(prompt,schema,model,effort,seconds,*,research,usage,telemetry):
             self.assertNotIn("notes",json.loads(prompt))
             adapter._request(prompt,schema,model,effort,seconds)
@@ -80,11 +102,11 @@ class Agent(fixture["StudyFixture"]):
             refs=[]
             for row in rows:
                 reply=research.dispatch("os_read",dict(document=row["document"],focus="observation"))
-                refs.append(next(iter(reply["passages"])))
+                refs.extend(sorted(reply["passages"],reverse=True))
             usage.update(requests=1,total_tokens=200)
-            result=dict(lead=dict(text="Une étude portant sur 3 500 échantillons.",references=refs[:1]),
+            result=dict(lead=dict(text="Une étude portant sur 3 500 échantillons.",references=refs[:2]),
                         sections=[dict(heading="Résultat observé",
-                                       body=dict(text="Observation vérifiable et précise.",references=refs[1:]))],
+                                       body=dict(text="Observation vérifiable et précise.",references=refs[2:]))],
                         limits=[],unsafe="")
             self.assertTrue(adapter._matches(result,schema))
             return result
@@ -99,6 +121,8 @@ class Agent(fixture["StudyFixture"]):
             with patch.dict(study.state["agentDocuments"][0]["passages"],{"PMC3-0":["Results","Changed"]}):
                 with self.assertRaises(Problem):
                     research.verified(study)
+            study.state = json.loads(study.path.read_bytes())
+            self.assertTrue(research.verified(study))
             result=research.acquire(study,team,config,invoke=self.fail)
             self.assertEqual(result["status"],"published",result)
             self.assertEqual(research.acquire(study,team,config,invoke=self.fail),result)
