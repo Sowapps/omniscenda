@@ -1,5 +1,9 @@
 # Acquisition and decisions
 
+## Open references
+
+The specialist reader extracts up to 128 distinct titled references with an unambiguous PMC identifier per eligible article. Self-references and arbitrary XML links are ignored. These addresses enter the normal topical ranking and host limits, and must independently pass the same archive checks. Bibliographic metadata does not supply evidence for the cited report.
+
 ## Operating the reader
 
 The [study manual](../../../app/manual/investigate.md) distinguishes non-generating preflight from budgeted resumption and identifies the external index and archive host. Archive and index access do not grant rights to publish.

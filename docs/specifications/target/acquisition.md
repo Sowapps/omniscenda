@@ -1,5 +1,9 @@
 # Acquisition policy and scale
 
+## Trace open bibliographies to original reports
+
+Open full texts must contribute research leads through their own bibliographies as well as their substantive evidence. Only a strictly parsed repository identifier may generate a candidate in the approved archive. Exclude self-references and never treat a citation, identifier or title as inspected evidence. Reapply the same article eligibility, edition verification, budget and ranking controls.
+
 ## Explain resumption at the point of use
 
 The acquisition manual must distinguish a provider-free source check, a return from a settled incomplete round, and the authority to resume generation. Provide the public services used by the reader and disclose its limitations.

@@ -42,6 +42,16 @@ class Index(unittest.TestCase):
         links = ["https://a.org/1", "https://a.org/2", "https://b.org/1"]
         self.assertEqual(diverse_links(links), [links[0], links[2], links[1]])
 
+    def test_bibliography_uses_only_unambiguous_labels(self):
+        from xml.etree import ElementTree
+        def ref(ids):
+            return '<ref><mixed-citation><article-title>Title</article-title>' + ''.join(
+                f'<pub-id pub-id-type="pmcid">{key}</pub-id>' for key in ids) + '</mixed-citation></ref>'
+        rows = [("PMC42",), ("PMC77", "PMC70"), ("PMC8/../1",), ("12",), ("PMC12",)]
+        doc = ElementTree.fromstring("<article><back><ref-list>" +
+            "".join(ref(ids) for ids in rows) + "</ref-list></back></article>")
+        self.assertEqual(scholar.references(doc, "PMC42"), {scholar.object_address("PMC12"): "Title"})
+
     def test_identity_rights_and_exclusions(self):
         url = scholar.ROOT+"PMC42/fullTextXML"
         raw = b"""<article xmlns:xlink="http://www.w3.org/1999/xlink">

@@ -106,6 +106,33 @@ def accession(url):
     return match[1] if match else None
 
 
+def object_address(identifier):
+    if not re.fullmatch(r"PMC[1-9][0-9]{0,10}", identifier):
+        raise _Refusal("archive-identifier")
+    key = identifier + ".1"
+    return BASE + key + "/" + key + ".xml"
+
+
+def references(root, own):
+    """Only labelled accession numbers, never arbitrary XML link targets."""
+    links = {}
+    for ref in root.iterfind("./back/ref-list//ref"):
+        ids = {"PMC"+m[1] for n in ref.iter("pub-id")
+               if n.get("pub-id-type") in ("pmcid", "pmc")
+               and (m := re.fullmatch(r"(?:PMC)?([1-9][0-9]{0,10})", (n.text or "").strip()))}
+        if own in ids or len(ids) != 1:
+            continue
+        title = ref.find(".//article-title")
+        if title is None:
+            continue
+        label = " ".join("".join(title.itertext()).split())[:450]
+        if label:
+            links[object_address(ids.pop())] = label
+        if len(links) >= 128:
+            break
+    return links
+
+
 def distribution(study, scope, *, additional=False):
     """Select an exact candidate edition. Preserve the old address for previously read editions."""
     from v1_research import seeds
@@ -118,8 +145,7 @@ def distribution(study, scope, *, additional=False):
         match = FULL.fullmatch(lead)
         if not match:
             continue
-        key = match[1] + ".1"
-        addresses.append(lead if lead in seen else BASE + key + "/" + key + ".xml")
+        addresses.append(lead if lead in seen else object_address(match[1]))
     return addresses
 
 
@@ -207,7 +233,7 @@ def article(response):
     journal = text(root.find("./front/journal-meta/journal-title-group/journal-title"))
     years = sorted({text(node) for node in meta.findall("pub-date/year") if re.fullmatch(r"[0-9]{4}", text(node))})
     bibliography = dict(pmc=match[1], journal=journal[:180], publicationYears=years[:5], **identifiers)
-    return dict(title=title[:450], url=url, rows=0, formats={}, links={}, paragraphs=paragraphs,
+    return dict(title=title[:450], url=url, rows=0, formats={}, links=references(root, match[1]), paragraphs=paragraphs,
                 bibliography=bibliography,
                 license=sorted(license_links), document=sha256(data).hexdigest(),
                 accessed=datetime.now(timezone.utc).isoformat(timespec="seconds"))
