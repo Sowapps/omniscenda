@@ -8,6 +8,10 @@ Provide an explicit, idempotent, owner-authorized continuation of expired dedica
 
 Test unreachable evidence, refusal, interruption, reviewer and validator corrections, unchanged input, competing retries, recovery, cost accounting and a single verified transfer. Verify three real publications with external comparisons outside OS before any wider rollout. Track outstanding coverage independently of code delivery.
 
+## Retry interrupted first preparation
+
+A failure during preparation of a dedicated commission must not expose a partially initialized study at its intended location. Retry the same reservation without another routing request. A concurrent installation, existing unrelated directory or incomplete historical instance must never be replaced. Keep grant renewal and budget amendment separate.
+
 ## Match preflight to the repair selection
 
 Use a single ordered set of candidate addresses for preflight and correction. Within the per-host bound, check fresh bibliographic links before unverified suggestions and retain the evidence needed to compare with the previous edition.

@@ -58,6 +58,25 @@ class Renewal(unittest.TestCase):
         self.assertEqual(set(marker), {"commission", "roles", "expires"})
         return marker["expires"]
 
+    def test_interrupted_provision_can_reuse_the_same_reservation(self):
+        target = self.root / "other"
+        issued = []
+        def interrupt(admin, domain, operation, **args):
+            value = call(admin, domain, operation, **args)
+            if operation == "O03":
+                issued.append(value["id"])
+                if len(issued) == 2:
+                    raise RuntimeError("interrupted")
+            return value
+        with patch.object(investigate, "call", side_effect=interrupt):
+            with self.assertRaisesRegex(RuntimeError, "interrupted"):
+                self.prepare(target, self.commission)
+        self.assertFalse(target.exists())
+        self.prepare(target, self.commission)
+        investigate.prepare(target, self.commission)
+        self.assertEqual(len(self.records("grant", home=target)), 5)
+        investigate.authorize(target, self.commission)
+
     def decision(self, reference="owner-1", *, home=None, commission=None, prior=None, expiry=None, approved=None):
         home = self.home if home is None else home
         commission = self.commission if commission is None else commission

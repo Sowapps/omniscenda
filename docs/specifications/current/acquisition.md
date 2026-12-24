@@ -1,5 +1,9 @@
 # Acquisition and decisions
 
+## First study installation
+
+A dedicated study stages the installation and role provisioning together. The original authority, keys, receipts and commission marker are ready before the existing no-replace installation primitive exposes the directory. An interrupted attempt before publication can reuse the same reservation. A pre-existing incomplete installation still requires reconciliation.
+
 ## Targeted follow-up and resolved findings
 
 During health research, a held dossier can trigger distinct bounded searches for open syntheses and primary studies. Both searches derive from the routed public subject. The index supplies candidate identifiers only. Link selection for the same assessment survives preflight. Existing archive checks and independent evaluation still apply. The XML reader appends simple labelled table rows with their units after existing text positions. Ambiguous or restricted tables are excluded.

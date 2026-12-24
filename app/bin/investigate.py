@@ -25,7 +25,26 @@ def prepare(home, commission):
         require(marker.is_file() and read_private(marker)["commission"] == commission,
                 "Existing instance needs reconciliation.", 409)
         return
-    require(install.initialize(install.preflight(), home), "Concurrent installation.", 409)
+    from recovery import publish_instance
+    from repository import sync_directory
+    import tempfile
+    with tempfile.TemporaryDirectory(prefix=".os-study-", dir=home.parent) as work:
+        staged = Path(work) / "instance"
+        require(install.initialize(install.preflight(), staged), "Concurrent installation.", 409)
+        provision(staged, commission)
+        sync_directory(staged / "keys")
+        sync_directory(staged)
+        try:
+            publish_instance(staged, home)
+        except FileExistsError:
+            require(marker.is_file() and read_private(marker)["commission"] == commission,
+                    "Concurrent installation.", 409)
+        sync_directory(home.parent)
+
+
+def provision(home, commission):
+    """Prepare all roles before making the instance visible under its commission path."""
+    marker = home / "commission.json"
     admin = LocalAPI(home, home / "keys" / "founder.key")
     expiry = int(time.time()) + 6*3600
     controllers = {}
@@ -40,6 +59,8 @@ def prepare(home, commission):
              ceiling=100, expires=expiry)
         with (home / "keys" / (role+".key")).open("x") as stream:
             stream.write(key)
+            stream.flush()
+            os.fsync(stream.fileno())
     call(admin, "general", "O11", id="study", revision=0, reason="One approved research commission",
          rules=[dict(id="acquire", match={"kind": "acquisition"}, outcome="allow")])
     revisions = {}
@@ -58,15 +79,17 @@ def authorize(home, commission):
     target = commission["target"]
     plan = dict(topic=commission["title"], enrich=target if target["revision"] else None)
 
+    effective = dict(record)
+
     def check(ctx):
         expires = grant_expiry(ctx, record)
         require(time.time() < expires, "Commission expired.", 403)
         check_subject(ctx, plan)
-        record["expires"] = expires
+        effective["expires"] = expires
 
     team["author"]("O01", {}, precondition=check)
     identities(team, "general")
-    return team, record
+    return team, effective
 
 
 def main():
