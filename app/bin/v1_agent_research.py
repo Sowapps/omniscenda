@@ -317,8 +317,7 @@ def capture(study):
 
 def attest(state):
     """Rebuild the automatic evidence decision without consulting model opinions."""
-    from v1_note_composition import QUESTIONS
-    from v1_research import evidence_passage
+    # Both original and corrected articles use the same source checks.
     history = state["agentActions"]
     turn, = state["turns"]
     if "answerDigest" in turn:

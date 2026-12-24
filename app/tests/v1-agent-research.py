@@ -301,10 +301,10 @@ class Agent(fixture["StudyFixture"]):
                     self.assertTrue(data["findings"])
                     kwargs["usage"].update(requests=1,total_tokens=200)
                     q=data["article"]
-                    q["sections"][0]["body"]["text"]="Un constat de terrain plus précis."
+                    q["sections"][0]["body"]["text"]=("Un premier constat." if len(steps)==2 else "Un constat de terrain plus précis.")
                     return q
                 response=opinion(prompt,schema,model,effort,seconds,**kwargs)
-                if len(steps)==1:
+                if len(steps) in (1,3):
                     response.update(decision="revise",corrections=["Préciser le constat."])
                 return response
             with patch.object(research,"load_host",side_effect=fake_load):
@@ -312,15 +312,18 @@ class Agent(fixture["StudyFixture"]):
                 self.assertEqual(prior["reason"],"correction-required")
                 self.assertEqual(study.state["outcome"],result)
                 study.state=json.loads(study.path.read_bytes())
+                again=cycle(study,team,config,4,invoke=repair,existing=True)
+                self.assertEqual(again["reason"],"correction-required")
+                self.assertEqual(steps,["reviewer","author","reviewer"])
                 study.save(export=dict(status="exported"))
                 with patch("v1_editorial.finish", side_effect=InterruptedError):
                     with self.assertRaises(InterruptedError):
-                        cycle(study,team,config,4,invoke=repair,existing=True)
+                        cycle(study,team,config,6,invoke=repair,existing=True)
                 study.state=json.loads(study.path.read_bytes())
-                updated=cycle(study,team,config,4,invoke=self.fail,existing=True)
+                updated=cycle(study,team,config,6,invoke=self.fail,existing=True)
                 self.assertNotIn("export",study.state)
                 self.assertEqual(study.state["editorial"]["previousExport"]["status"],"exported")
-                self.assertEqual(steps,["reviewer","author","reviewer","validator"])
+                self.assertEqual(steps,["reviewer","author","reviewer","author","reviewer","validator"])
                 self.assertEqual(updated["article"],result["article"])
                 self.assertEqual(updated["articleRevision"],2)
                 self.assertEqual(cycle(study,team,config,4,invoke=self.fail,existing=True),updated)

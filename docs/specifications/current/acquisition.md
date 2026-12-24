@@ -2,7 +2,7 @@
 
 ## Title-only live creation
 
-OS reserves an explicit editorial allowance of two or four requests separately from the initial author call. Without it the manuscript stays private. An adverse review may trigger a single author revision, new review and separate validation within four requests. If material objections remain or validation cannot finish, the candidate stays pending. OS records per-role research and costs. Automatic evidence checks do not decide editorial merit.
+OS reserves an explicit cumulative editorial allowance separately from the initial author call. Without it the manuscript stays private. Two requests allow review and validation. After an adverse opinion the application only starts another correction if the remaining authorized requests cover a writer, reviewer and validator. Earlier calls count on every resume. If material objections remain or validation cannot finish, the candidate stays pending. OS records per-role research and costs. Automatic evidence checks do not decide editorial merit.
 
 The audit action reassesses a previously published autonomous creation in its original dedicated instance. OS matches the actual article, text, citations, revision and decision to the initial receipt. Unchanged approval updates the private audit only. An approved revision uses the ordinary correction decision and retains the article identity and history. No manual replacement or implicit retry is permitted.
 

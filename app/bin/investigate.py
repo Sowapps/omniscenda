@@ -101,7 +101,7 @@ def main():
     parser.add_argument("--revision", required=True, type=int, help="0 for a new subject, positive for enrichment.")
     parser.add_argument("--title", required=True)
     parser.add_argument("--budget", required=True, type=int)
-    parser.add_argument("--editorial-budget", type=int, choices=[0,2,4], default=0,
+    parser.add_argument("--editorial-budget", type=int, default=0,
                         help="Separate total allowance for independent opinions and corrections.")
     parser.add_argument("--authorized-total", type=int)
     parser.add_argument("--authorization", help="Owner decision reference. Renew reads HOME/renewals/REFERENCE.json.")
@@ -129,6 +129,7 @@ def execute(args):
     from v1_investigation import live_status
     single_creation = args.budget == 1 and not args.revision
     budget = getattr(args, "editorial_budget", 0)
+    require(budget == 0 or 2 <= budget <= 1000, "Invalid editorial budget.")
     require(not budget or (args.budget == 1 and (args.action in ("agent", "audit")
             or (args.action == "run" and single_creation))), "Editorial allowance outside live research.")
     if args.action == "audit":

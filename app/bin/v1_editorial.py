@@ -45,10 +45,15 @@ class Opinion(Investigation):
 
 def manuscript(state):
     """The first turn remains immutable. A revision carries its own actual author response."""
-    ledger = state.get("editorial", {})
-    correction = next((s for s in ledger.get("steps", []) if s["role"] == "author"), None)
-    if correction is None:
-        return state
+    view = state
+    for step in state["editorial"]["steps"]:
+        if step["role"] == "author":
+            view = revised(view, step)
+    return view
+
+
+def revised(state, correction):
+    require(correction["candidate"] == signature(state), "Changed correction basis.", 409)
     turn = settled(correction)
     doc_map = {key(doc):doc for doc in state["agentDocuments"]}
     # A previous edition never silently acquires new excerpts or a different digest.
@@ -64,7 +69,8 @@ def manuscript(state):
             j = existing[key(doc)]
             notes[i] = state["notes"][j]
             assessed[i]["origin"] = state["assessedNotes"][j]["origin"]
-    return dict(state, turns=[turn], agentDocuments=docs, assessedNotes=assessed, notes=notes)
+    return dict(state, turns=[turn], agentDocuments=docs, assessedNotes=assessed,
+                agentActions=actions, notes=notes)
 
 
 def signature(view):
@@ -84,7 +90,7 @@ def checked_claims(view, original):
     return claims
 
 
-def request(view, role, original, feedback=None):
+def request(view, role, original, feedback=None, *, follow_up=False, previous=None):
     answer = view["turns"][0]["reply"]
     docs = {key(d):dict(address=d["url"], title=d["title"], passages=d["passages"])
             for d in view["agentDocuments"]}
@@ -130,6 +136,15 @@ def request(view, role, original, feedback=None):
         parts = ["lead"] + [f"section{i+1}" for i in range(len(answer["sections"]))]
         schema = obj(decision=choice("approve","revise"), parts=obj(**dict.fromkeys(parts,TEXT)),
                      sources=obj(**dict.fromkeys(docs,TEXT)), coverage=TEXT, corrections=many(), limits=many())
+    if follow_up:
+        task += (
+            "Report all material defects together. Give actionable corrections with the supporting "
+            "URLs. Do not turn optional examples, peripheral details, or the possibility of further "
+            "research into publication requirements. Put suggestions in limits. Check precision "
+            "and quantifiers against sources. Require changes for genuine gaps or errors. ")
+        if previous is not None:
+            payload["previousRequests"] = previous
+            task += "Check each previous request against the revision, then assess it independently."
     return canonical(dict(task=task, **payload)), schema
 
 
@@ -148,11 +163,17 @@ def perform(study, view, role, original, invoke, feedback=None):
     ledger = study.state["editorial"]
     steps = ledger["steps"]
     sig = signature(view)
-    prompt, schema = request(view, role, original, feedback)
+    # A resumed step must retain its original instructions.
     step = next((s for s in steps if s["role"] == role and s["candidate"] == sig), None)
+    follow_up = step.get("followUp") if step else role != "author"
+    previous = None
+    if follow_up and role == "reviewer" and view is not study.state:
+        position = steps.index(step) if step else len(steps)
+        previous = settled(steps[position - 2])["reply"]["corrections"]
+    prompt, schema = request(view, role, original, feedback, follow_up=follow_up, previous=previous)
     if step is None:
         require(len(steps) < ledger["limit"], "Editorial allowance exhausted.", 409)
-        step = dict(role=role, candidate=sig, limit=1, turns=[], input=digest([prompt,schema]))
+        step = dict(role=role, candidate=sig, limit=1, turns=[], followUp=follow_up, input=digest([prompt,schema]))
         steps.append(step)
         ledger.update(status="in-progress", reason=None)
         study.save()
@@ -216,12 +237,16 @@ def cycle(study, team, config, budget, *, invoke=None, original=None, existing=F
             return finish(study, reconcile(study, team))
     if budget == 0:
         return summary(state)
-    require(budget in (2,4) and budget >= ledger["limit"], "Invalid editorial budget.", 409)
+    require(2 <= budget <= 1000 and budget >= ledger["limit"], "Invalid editorial budget.", 409)
     ledger["limit"] = budget
     if existing:
         current_article(study, team)
     view = state
-    for version in range(2):
+    seen = set()
+    while True:
+        sig = signature(view)
+        require(sig not in seen, "Repeated manuscript.", 409)
+        seen.add(sig)
         try:
             checked_claims(view, original)
         except Problem as exc:
@@ -230,16 +255,18 @@ def cycle(study, team, config, budget, *, invoke=None, original=None, existing=F
             mechanical = None
         verdict = perform(study, view, "reviewer", original, invoke)
         if verdict["decision"] == "approve" and not verdict["corrections"] and not mechanical:
-            if len(ledger["steps"]) >= budget and ledger["steps"][-1]["role"] != "validator":
+            if len(ledger["steps"]) >= budget and not any(
+                    s["candidate"] == sig and s["role"] == "validator" for s in ledger["steps"]):
                 return hold(study, "validation-pending")
             verdict = perform(study, view, "validator", original, invoke)
             if verdict["decision"] == "approve" and not verdict["corrections"]:
                 break
-        if version or budget < 4 or any(s["role"] == "validator" for s in ledger["steps"]):
+        correction = next((s for s in ledger["steps"] if s["role"] == "author"
+                           and s["candidate"] == sig), None)
+        if not correction and budget - len(ledger["steps"]) < 3:
             return hold(study, "correction-required")
         perform(study, view, "author", original, invoke, dict(editorial=verdict, mechanical=mechanical))
-        view = manuscript(state)
-        require(signature(view) != signature(state), "Unchanged revision.", 409)
+        view = revised(view, correction or ledger["steps"][-1])
     sig = signature(view)
     ledger.update(status="approved", candidate=sig, approval=digest([sig,principals,ledger["steps"]]))
     opinions = approvals(state, view)
