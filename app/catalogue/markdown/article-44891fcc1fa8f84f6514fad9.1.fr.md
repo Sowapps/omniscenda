@@ -1,6 +1,6 @@
 # Lac Ontario
 
-[Catalogue](../../../../../README.md) · [Géographie](../../../../../navigation/geographie/README.md) · [Lacs](../../../../../navigation/geographie/lacs.md)
+Archive du dépôt · Version 1 · [Version actuelle](../../README.md)
 
 Le lac Ontario est un lac d’eau douce à la frontière du Canada et des États-Unis, entre la province de l’Ontario et l’État de New York. C’est le plus oriental des cinq Grands Lacs d’Amérique du Nord et le plus petit par sa superficie, qui est d’environ 19 000 km². Sa profondeur maximale atteint 244 m dans le bassin de Rochester. Dernier lac de la chaîne, il reçoit principalement les eaux du lac Érié par la rivière Niagara et se déverse dans le fleuve Saint-Laurent, qui les conduit vers l’Atlantique. 〔1, 2〕
 
@@ -23,10 +23,5 @@ Des peuples autochtones, dont les ancêtres de la Confédération haudenosaunee,
 ## Sources
 
 1. Lake Ontario - Wikipedia · web-9ba06b64dafeeab5 · 2026-12-24 · efe06cc19422bb3a4cf6487027686581c8967c73ec69a4de76876f7b2d6a70b4 — https://en.wikipedia.org/wiki/Lake\_Ontario
-2. Lake Ontario St. Lawrence River Regulation \| International Joint Commission · web-9ef80d37e5df304d · 2026-12-24 · 113db63feac3fb4747c8d85e266d938673db7c5bc7abc302871107c85414efbe — https://ijc.org/en/loslrb/who/regulation
+2. Référence remplacée depuis cette version.
 3. Lake Ontario National Marine Sanctuary \| Office National Marine Sanctuaries · web-78e5a42ae92caf7b · 2026-12-24 · 914ecb37cf8f39e93bff7b9c44ac407746b18fe5b98bea4c3b390e6cbc1e24e6 — https://sanctuaries.noaa.gov/lake-ontario/
-
-## Versions et données
-
-- [Fiche structurée (JSON)](record.json)
-- [Historique (JSON)](history.json)

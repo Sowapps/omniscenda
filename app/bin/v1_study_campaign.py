@@ -151,6 +151,9 @@ def commission(study, team, config):
     if state.get("agentReceipt"):
         from v1_agent_research import verified
         require(verified(study), "Unverified live acquisition.", 409)
+        from v1_editorial import manuscript, approvals
+        view = manuscript(state)
+        approvals(state, view)
     else:
         results = [state["consolidated"]] if state.get("consolidated") else state["results"]
         selected = state.get("assessedNotes", [note for result in results for note in result["notes"]])
@@ -186,10 +189,11 @@ def commission(study, team, config):
             "Plan preparation evidence checkpoint is incomplete.", 409)
     if sources is None:
         verifier = LocalAPI(home, home / "keys" / "verifier.key")
-        notes, expected = registration_notes(state)
+        notes, expected = registration_notes(view if state.get("agentReceipt") else state)
         sources = register(home, team, verifier, notes, expected=expected)
         now = int(time.time())
-    require(len(sources) == len(state["notes"]) == len(set(sources)), "Unbound edition.", 409)
+    material = view if state.get("agentReceipt") else state
+    require(len(sources) == len(material["notes"]) == len(set(sources)), "Unbound edition.", 409)
     evidence_binding = digest([now, sources])
     if "evidence" not in checkpoint:
         study.save(commissionedAt=now, evidence=sources, preparation=dict(checkpoint, evidence=evidence_binding))
@@ -213,7 +217,7 @@ def commission(study, team, config):
     prepare_step(study, admin, "A25", provider="codex", domains=["general"], unit="requests",
                  required=["daily"], windows=[window], precondition=verify_prior,
                  **({"revision": len(rounds)} if rounds else {}))
-    label = ("Open document receipts support the submitted addition for automated checks."
+    label = ("Independent editorial opinions support the submitted revision."
              if state.get("agentReceipt") else "Retained notes provide authorized factual evidence for a private draft.")
     claim = dict(id="research", text=label, evidence=sources)
     # Reserve room for a new writer and fresh opinions. A reservation is not a debit.

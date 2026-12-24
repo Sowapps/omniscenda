@@ -236,6 +236,10 @@ def author(provider, payload, model, effort, seconds, usage, telemetry):
             and state["compositionPolicy"]["clearance"] == state["clearance"]
             and payload.get("binding") and payload.get("questions") == QUESTIONS,
             "Single composition mandate required.", 409)
+    if live:
+        from v1_editorial import manuscript, approvals
+        state = manuscript(study.state)
+        approvals(study.state, state)
     sources = {r["evidenceId"]:r["text"] for r in payload["sources"]}
     require(all(sources.get(ref) == n["passage"] for ref,n in zip(
         state["evidence"], state["notes"], strict=True)), "Unconfirmed composition sources.", 409)
@@ -267,18 +271,25 @@ def decide(run, projected, result, reply):
     if result["gaps"]:
         return reply
     claims = result["claims"]
+    independent = state.get("agentReceipt")
+    if independent:
+        from v1_editorial import manuscript, approvals
+        state = manuscript(run.study.state)
+        opinions = approvals(run.study.state, state)
     evidence = review(state, claims, projected)
     structure = validate(state, claims, run.invoke.original)
     receipt = dict(method=POLICY, revision=digest(claims), clearance=state["clearance"],
                    openResearch=[i for i,q in enumerate(state["assessment"]["questions"])
                                  if q["essential"] and q.get("resolution") != "supported"],
-                   audit="pending")
+                   audit="approved" if independent else "pending")
     for role, reasons in (("reviewer", evidence), ("validator", structure)):
-        run.verdicts[role] = dict(approve=True, reasons=reasons)
-        run.reports[role] = findings(claims, reasons[0])
-        run.observations[role] = dict(method=POLICY, requests=0, revision=receipt["revision"])
+        verdict = opinions[role] if independent else dict(approve=True, reasons=reasons)
+        run.verdicts[role] = verdict
+        run.reports[role] = findings(claims, verdict["reasons"][0])
+        run.observations[role] = dict(method="independent" if independent else POLICY,
+                                      requests=int(bool(independent)), revision=receipt["revision"])
     run.study.save(compositionChecks=receipt)
-    run.record("automatic-checks", composition=receipt, observations=run.observations, coverage=run.reports)
+    run.record("editorial-checks" if independent else "automatic-checks", composition=receipt, observations=run.observations, coverage=run.reports)
     return reply
 
 

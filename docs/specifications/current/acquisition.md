@@ -2,6 +2,10 @@
 
 ## Title-only live creation
 
+OS reserves an explicit cumulative editorial allowance separately from the initial author call. Without it the manuscript stays private. One editorial request permits assessment only. Two requests allow review and validation. After an adverse opinion the application only starts another correction if the remaining authorized requests cover a writer, reviewer and validator. Earlier calls count on every resume. If material objections remain or validation cannot finish, the candidate stays pending. OS records per-role research and costs. On correction, previously unselected passages from a new read of the same URL, content digest and license are verified separately. A wider selection requires a new evidence registration. Automatic evidence checks do not decide editorial merit.
+
+The audit action reassesses a previously published autonomous creation in its original dedicated instance. OS matches the actual article, text, citations, revision and decision to the initial receipt. Unchanged approval updates the private audit only. An approved revision uses the ordinary correction decision and retains the article identity and history. No manual replacement or implicit retry is permitted.
+
 Dispatch without preselection. The optional connectivity probe measures one literature service and never supplies results to the writer. An outage there has no bearing on the author's ability to open other public sources. Preview is offline.
 
 OS checkpoints the permitted portion of each read and binds the returned answer to the tool log and evidence before selection. Resume selection from that checkpoint without another model or network call. Selection atomically replaces transient material with cited passages and a bound digest. A malformed answer stays available for diagnosis without publication or automatic retry. New web receipts identify editions by content digest, including distinct results from the same query endpoint. The original origin calculation still verifies older receipts.
@@ -234,7 +238,7 @@ The [additions suite](../../../app/tests/v1-enrichment.py) shares the campaign f
 
 ## Catalogue baseline
 
-Last synchronized change · article-9495bbc9c88e9985ebbe37c0 revision 1 (upsert). 144 subjects, 162 public revisions, 329 current citations and 26 relations.
+Last synchronized change · article-44891fcc1fa8f84f6514fad9 revision 2 (upsert). 144 subjects, 163 public revisions, 333 current citations and 26 relations.
 
 Each file in [the catalogue](../../../app/catalogue/README.md) keeps the stable identity, current article, available versions and public history. Private requests and source files stay outside this inventory. The automatic catalogue revision loads this baseline in memory on new and existing standard installations that contain the project article. Changing the checked-out files invalidates cached reader editions. The same catalogue feeds publication path reservation, editorial origin lookup and the ordinary read paths. Local records take precedence by identity even when a withdrawal or a failed projection removes a subject from view. Existing reviewed overlays remain bound to their origin. No new approval, duplicate import or replacement of private state is needed. See app/tests/v1-project.py. Hosted acceptance remains separate.
 
