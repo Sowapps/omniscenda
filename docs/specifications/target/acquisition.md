@@ -6,7 +6,7 @@ When a commissioned public revision with independent objections needs original l
 
 ## Usable leads from an evidence review
 
-A verifier must be able to identify an original document for OS to look up without asking a person to find an address. Supply ranked, unvisited citations from the actual bibliography. Keep document requests without a URL in the outstanding questions. Do not invent links. Distinguish such requests from available links, past attempts and successfully opened documents. No link, successful request or inability to locate an original implies clearance.
+A verifier must be able to identify an original document for OS to look up without asking a person to find an address. Supply ranked, unvisited citations from the actual bibliography. Keep document requests without a URL in the outstanding questions. Use document names in those questions and prior prose leads to prioritize citations locally. Never send these private requests to a search service or treat them as answers. Do not invent links. Distinguish such requests from available links, past attempts and successfully opened documents. No link, successful request or inability to locate an original implies clearance.
 
 ## Explain changes to an existing question
 

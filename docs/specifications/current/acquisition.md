@@ -2,7 +2,7 @@
 
 ## Actionable references
 
-The assessor sees up to 32 unvisited citation candidates from the same ranking as the bibliography worker. It is instructed to separate document needs from eligible addresses. The collector checks any supplied address again. Older prose entries are still parsed for embedded URLs. Private diagnostics count entries without an address, distinct eligible links, untried links, attempts without a document at that address and opened addresses.
+The assessor sees up to 32 unvisited citation candidates from the same ranking as the bibliography worker. It is instructed to separate document needs from eligible addresses. The collector checks any supplied address again. Older prose entries are still parsed for embedded URLs. At least two terms from the same document request or legacy prose lead can prioritize a local link. URL terms are excluded from this bonus. No extra question or evidence match is inferred. Private diagnostics count entries without an address, distinct eligible links, untried links, attempts without a document at that address and opened addresses.
 
 ## Review scope over time
 

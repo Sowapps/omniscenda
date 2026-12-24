@@ -271,6 +271,16 @@ class Focus:
                      for i, words in rows.items()}
         self.specific = set().union(*self.rows.values())
 
+        # A document name can occur only in a repair, including legacy prose.
+        # Rank local citations only. Never assign new question indices from it.
+        repairs = state.get("assessment", {}).get("repairs", [])
+        self.requests = []
+        for repair in repairs:
+            for text in [*repair.get("questions", []), *repair.get("leads", [])]:
+                terms = _terms(re.sub(r"https://\S+", "", text)) - self.terms
+                if len(terms) >= 2:
+                    self.requests.append(terms)
+
     def subject(self, words):
         return any(len(name & words) >= min(2, len(name)) for name in self.names)
 
@@ -282,9 +292,11 @@ class Focus:
     def rank(self, words):
         subject = self.subject(words)
         precise = len(self.matches(words))
-        if not subject and not precise:
+        request = max((len(words & terms) for terms in self.requests), default=0)
+        if not subject and not precise and request < 2:
             return 0
-        return 10 * int(subject) + min(6, precise * 2) + min(3, len(self.specific & words))
+        bonus = min(4, request) if request >= 2 else 0
+        return 10 * int(subject) + min(6, precise * 2) + min(3, len(self.specific & words)) + bonus
 
 
 def starter_hosts():
@@ -506,14 +518,15 @@ def research_pages(study, extra=()):
                     continue
                 words = _terms(label + " " + unquote(urlsplit(href).path))
                 rank = 4 * len(subject & words) + len(terms & words) + 2 * len(priorities & words)
-                if issue_focus:
+                focus_rank = issue_focus.rank(words) if issue_focus else 0
+                if focus_rank:
                     # Prefer subject-specific and objection-specific links, but keep
                     # alternate-language bibliography leads for the remaining slots.
-                    rank += 4 * issue_focus.rank(words)
+                    rank += 4 * focus_rank
                 if specialist and urlsplit(page["url"]).hostname.endswith("wikipedia.org"):
                     # Retrieve linked specialist bibliography even when a citation only names its authors.
                     rank += 2
-                if not subject & words and not terms & words and not specialist:
+                if not subject & words and not terms & words and not specialist and not focus_rank:
                     continue
                 if not subject & words and rank < 2:
                     continue
