@@ -1,5 +1,9 @@
 # Acquisition and decisions
 
+## Cited introduction extensions
+
+The projection accepts an internal campaign decision to append independently supported introductory text as well as named sections. Only the trusted enrichment context can set the stored flag. Both installed and native readers preserve existing sentences, merge citations, reject duplicate additions and invalidate stale lead translations. An authenticated evidence locator may become a public HTTPS link after strict syntax checks. Default additions still preserve the introduction verbatim.
+
 ## Research provider boundary
 
 The [Codex adapter](../../../app/manual/provider.md) can retain the ordinary file-backed login with a separate disposable client configuration. Readiness opens an isolated thread without a model prompt. A web invocation requires its own live search receipts. Source approval and the local execution sandbox remain separate controls.

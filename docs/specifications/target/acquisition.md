@@ -1,5 +1,9 @@
 # Acquisition policy and scale
 
+## Cited introduction extensions
+
+Preserve every old edition, structured field and compatible variant when extending a lead. Require distinct review of the introduction and full proposed article before enabling this projection for research. Verify Git projection, refresh and evidence withdrawal for actual additions.
+
 ## Research provider boundary
 
 Keep web activity confined to explicitly commissioned research. An available account cannot substitute for observed search, consultation and independent evaluation. Keep provider receipts separate from public references.

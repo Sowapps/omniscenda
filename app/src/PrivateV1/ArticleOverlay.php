@@ -180,7 +180,7 @@ final class ArticleOverlay
                 return null;
             }
             if (($edition['enrichment'] ?? false) === true) {
-                if (!self::appendSections($article, $change, $sourceIds)) {
+                if (!self::appendEnrichment($article, $change, $sourceIds, ($edition['extendIntro'] ?? false) === true)) {
                     return null;
                 }
             } else {
@@ -224,13 +224,25 @@ final class ArticleOverlay
         return $article;
     }
 
-    private static function appendSections(array &$article, array $change, array $sourceIds): bool
+    private static function appendEnrichment(array &$article, array $change, array $sourceIds, bool $extendIntro): bool
     {
         if (array_key_exists('_composition', $article) || $change['sections'] === []) {
             return false;
         }
         // Check the delta with the same citation and section filters as the reader.
-        $delta = array_replace($change, ['lead'=>'', 'relations'=>[], 'facts'=>[]]);
+        $delta = array_replace($change, ['relations'=>[], 'facts'=>[]]);
+        if ($extendIntro) {
+            $lead = is_string($delta['lead'] ?? null) ? preg_replace('/\A\s+|\s+\z/u', '', $delta['lead']) : null;
+            $refs = $delta['leadRefs'] ?? null;
+            if ($lead === null || $lead === '' || !is_array($refs) || !array_is_list($refs)
+                || $refs === [] || count(array_filter($refs, 'is_string')) !== count($refs)
+                || count(array_unique($refs)) !== count($refs)) {
+                return false;
+            }
+            $delta['lead'] = $lead;
+        } else {
+            $delta['lead'] = '';
+        }
         $visible = Visitor::project([$delta['id']=>$delta], $delta['lang'], false)[0] ?? null;
         if ($visible === null || count($visible['sections']) !== count($delta['sections'])
             || count($visible['sources']) !== count($delta['sources'])) {
@@ -261,6 +273,16 @@ final class ArticleOverlay
                 return false;
             }
             $article['leadRefs'] = $sourceIds;
+        }
+        if ($extendIntro) {
+            $normalize = static fn(string $text): string => trim(mb_strtolower(preg_replace('/\s+/u', ' ', $text)));
+            if (str_contains(' ' . $normalize($article['lead']) . ' ', ' ' . $normalize($delta['lead']) . ' ')) {
+                return false;
+            }
+            $leadRefs = $article['lead'] === '' ? [] : $article['leadRefs'];
+            $article['lead'] = ltrim(preg_replace('/\s+\z/u', '', $article['lead']) . ' ' . $delta['lead'], ' ');
+            $article['leadRefs'] = array_values(array_unique([...$leadRefs, ...$delta['leadRefs']]));
+            unset($article['variants']['lead']);
         }
         array_push($article['sections'], ...$delta['sections']);
         return true;
