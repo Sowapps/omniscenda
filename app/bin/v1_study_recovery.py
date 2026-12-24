@@ -31,10 +31,15 @@ def reconcile(study, *, apply=False):
     if state.get("reconciled") and state["phase"] == "held":
         return state["reconciled"]
     outcome = state.get("outcome", {})
+    last = state["turns"][-1]
+    rejected = (last.get("status") == "done" and last.get("role") == "author"
+                and last.get("stage", "").startswith("editorial-author-")
+                and last.get("reply", {}).get("signal") in ("sources", "conflict")
+                and outcome.get("code") == "application-400")
     require(state["phase"] == outcome.get("status") == "reconcile"
             and outcome.get("phase") == "executing" and not outcome.get("resultId")
             and outcome.get("settlement") == "pending" and not outcome.get("report")
-            and state["turns"][-1]["status"] == "failed", "No conclusive execution failure.", 409)
+            and (last["status"] == "failed" or rejected), "No conclusive execution failure.", 409)
     count = dispatch_count(state["turns"][state.get("editorialOffset", 0):])
     admin = LocalAPI(study.home, study.home / "keys" / "founder.key")
     seen = {}
@@ -48,6 +53,8 @@ def reconcile(study, *, apply=False):
                 and attempt["id"] == outcome["attemptId"] and attempt["hostId"] == outcome["generation"]
                 and report["worker"] == attempt["worker"] and report["jobId"] == job["id"]
                 and report["status"] == "reconcile" and report["phase"] == "executing"
+                and (not rejected or (report.get("code") == "application-400" and report.get("actual") == count
+                                      and report.get("settlement") == "pending" and outcome.get("actual") == count))
                 and report.get("actual") in (None, count) and not report.get("resultId") and not job.get("effectReceipt") and not job.get("result")
                 and job["status"] in ("running", "stopped") and reservation["id"] == outcome["reservationId"]
                 and count <= reservation["amount"] and reservation["status"] in ("reserved", "uncertain", "settled")

@@ -243,11 +243,22 @@ def question_evidence(report, references):
             for q in report["questions"]]
 
 
-def editorial_verdict(role, reply):
+def editorial_verdict(role, reply, questions=()):
     """Preserve the original answer privately. A coverage or rights warning always vetoes approval."""
     answer = {k:v for k,v in reply.items() if k not in ("signal", "leadReview", "articleReview")}
     failed = reply["signal"] in BLOCKING_SIGNALS or any(
         not reply[key]["sufficient"] or not reply[key]["reason"].strip() for key in ("leadReview", "articleReview"))
+    if questions:
+        from v1_coverage import key, MAX_QUESTIONS
+        supplied = {key(r["question"]) for r in answer["coverage"]}
+        missing = [q for q in questions if key(q) not in supplied]
+        if missing:
+            # Never transfer an affirmative answer to a similar-looking question.
+            failed = True
+            unresolved = [dict(question=q, status="essential", claimIds=[],
+                               reason="Réponse manquante pour la question exacte.") for q in missing]
+            answer["coverage"] = answer["coverage"] + unresolved
+            require(len(answer["coverage"]) <= 2 * MAX_QUESTIONS, "Excessive coverage findings.")
     if failed:
         if role == "author":
             answer["gaps"] = [*answer["gaps"], "Réserve sur la description, la fiche ou ses sources."]
@@ -337,7 +348,7 @@ class EditorialProvider:
                                     effort=effort, seconds=seconds, usage=usage, telemetry=telemetry,
                                     invoke=self.invoke)
         self.objections[role] = {key: result[key] for key in ("signal", "leadReview", "articleReview")}
-        return editorial_verdict(role, result)
+        return editorial_verdict(role, result, state["essential"])
 
 
 def publish(study, team, config, *, invoke=None):

@@ -251,6 +251,34 @@ class FullStudy(StudyFixture):
         self.assertEqual([r["role"] for r in self.study.state["turns"][1:]], ["author", "reviewer", "author"])
         self.assertEqual(outcome["actual"], 3)
 
+    def test_paraphrase_cannot_discharge_a_question(self):
+        from v1_study_campaign import editorial_verdict
+        row = dict(question="But ?", status="covered", claimIds=["fact"], reason="Test")
+        reply = dict(signal="none", coverage=[row], leadReview=dict(sufficient=True, reason="OK"),
+                     articleReview=dict(sufficient=True, reason="OK"), approve=True)
+        answer = editorial_verdict("reviewer", reply, self.questions)
+        self.assertFalse(answer["approve"])
+        self.assertEqual(len(reply["coverage"]), 1)
+        self.assertEqual(answer["coverage"][-1]["status"], "essential")
+        self.assertEqual(answer["coverage"][-1]["claimIds"], [])
+
+    def test_recover_rejected_source_turn(self):
+        from unittest.mock import patch
+        from v1_study_campaign import editorial_verdict
+        from v1_study_recovery import reconcile
+        def respond(*args, **kwargs):
+            result = self.provider(*args, **kwargs)
+            result.update(signal="sources")
+            result["coverage"][0]["question"] = "But ?"
+            return result
+        with patch("v1_study_campaign.editorial_verdict",
+                   side_effect=lambda role, result, questions: editorial_verdict(role, result)):
+            outcome = publish(self.study, self.team, self.config, invoke=respond)
+        self.assertEqual(outcome.get("code"), "application-400", outcome)
+        before = reconcile(self.study)
+        self.assertEqual(before["requests"], 1)
+        self.assertEqual(before, reconcile(self.study, apply=True))
+
     def test_failed_dispatch_receipt(self):
         from v1_study_recovery import reconcile
         def fail(*args, usage, telemetry, **options):

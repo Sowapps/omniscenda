@@ -25,6 +25,8 @@ Before integrating acquisition changes, the supervisor reconciles the relevant t
 | An address is new but its passage is duplicated | Require a topical non-duplicate passage | investigation.test_no_repeated_evidence |
 | A correction notice competes with relevant reports | Seek complementary studies and exclude notice titles | scholar.test_focused_complement |
 | An archive object looks eligible but its metadata disagrees | Reject uncertain version, licence or identity | scholar.test_identity_rights_and_exclusions |
+| A reviewer paraphrases a required question | Treat the missing answer as unresolved | study.test_paraphrase_cannot_discharge_a_question |
+| The application rejects a completed source request before submission | Reconcile only the confirmed charge without a result | study.test_recover_rejected_source_turn |
 | A scientific bibliography contains unsafe or ambiguous links | Keep only unambiguous accession leads | scholar.test_bibliography_uses_only_unambiguous_labels |
 | A second programme uses an active or renewed window | Deduct settled requests exactly once | study.test_settled_rounds_and_renewal |
 

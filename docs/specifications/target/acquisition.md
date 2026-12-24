@@ -1,5 +1,9 @@
 # Acquisition policy and scale
 
+## Preserve the exact coverage questions
+
+A paraphrase must never count as a vote on the requested question. Return a missing response to the author as an explicit unresolved finding. Preserve the actual answer, limit and independent review. An earlier input rejection can be reconciled only after matching the failed pre-submission report to the exact confirmed dispatches and proving there is no effect. Keep source requests in the evidence loop.
+
 ## Trace open bibliographies to original reports
 
 Open full texts must contribute research leads through their own bibliographies as well as their substantive evidence. Only a strictly parsed repository identifier may generate a candidate in the approved archive. Exclude self-references and never treat a citation, identifier or title as inspected evidence. Reapply the same article eligibility, edition verification, budget and ranking controls.

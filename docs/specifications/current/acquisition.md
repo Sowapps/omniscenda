@@ -1,5 +1,9 @@
 # Acquisition and decisions
 
+## Missing exact responses
+
+The private study retains the original answer. Omitted questions, including a paraphrase without the original, receive an explicit missing-response finding, no claim IDs and no approval. The existing limit on total findings still applies. The writer receives the unresolved finding. A previously rejected author dispatch with an explicit request for sources or conflict resolution can be reconciled only on an executing-phase application-400 report with matching reservation, job, attempt, dispatch counts, pending settlement and no result or effect. Reconciliation never grants a publication decision.
+
 ## Open references
 
 The specialist reader extracts up to 128 distinct titled references with an unambiguous PMC identifier per eligible article. Self-references and arbitrary XML links are ignored. These addresses enter the normal topical ranking and host limits, and must independently pass the same archive checks. Bibliographic metadata does not supply evidence for the cited report.
