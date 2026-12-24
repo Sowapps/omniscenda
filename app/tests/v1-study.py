@@ -239,6 +239,22 @@ class FullStudy(StudyFixture):
         self.assertEqual([r["role"] for r in self.study.state["turns"][1:]], ["author", "reviewer", "author"])
         self.assertEqual(outcome["actual"], 3)
 
+    def test_failed_dispatch_receipt(self):
+        from v1_study_recovery import reconcile
+        def fail(*args, usage, telemetry, **options):
+            telemetry.update(dispatch_confirmed=True)
+            raise RuntimeError("Simulated interruption")
+        outcome = publish(self.study, self.team, self.config, invoke=fail)
+        self.assertEqual(outcome["status"], "reconcile", outcome)
+        before = self.study.path.read_bytes()
+        preview = reconcile(self.study)
+        self.assertEqual(preview["requests"], 1)
+        self.assertFalse(preview["tokenUsageComplete"])
+        self.assertEqual(self.study.path.read_bytes(), before)
+        for _ in range(2):
+            self.assertEqual(preview, reconcile(self.study, apply=True))
+        self.assertEqual(len(self.study.state["turns"]), 2)
+
     def test_delivery(self):
         outcome = publish(self.study, self.team, self.config, invoke=self.provider)
         self.assertEqual(outcome["status"], "published", outcome)

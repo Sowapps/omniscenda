@@ -65,7 +65,7 @@ def authorize(home, commission):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("action", choices=["prepare", "index", "references", "amend", "prospect", "recheck", "settle", "repair", "blind", "study", "run", "status", "metrics", "handoff"])
+    parser.add_argument("action", choices=["prepare", "inspect-failure", "reconcile", "index", "references", "amend", "prospect", "recheck", "settle", "repair", "blind", "study", "run", "status", "metrics", "handoff"])
     parser.add_argument("--home", required=True, type=Path)
     parser.add_argument("--id", required=True, help="Commission ID for revision 0, article ID otherwise.")
     parser.add_argument("--revision", required=True, type=int, help="0 for a new subject, positive for enrichment.")
@@ -101,6 +101,10 @@ def execute(args):
         team, config = authorize(home, commission)
     with Investigation(home, **commission) as study:
         study.authorize = lambda: authorize(home, commission)
+        if args.action in ("inspect-failure", "reconcile"):
+            from v1_study_recovery import reconcile
+            print(canonical(reconcile(study, apply=args.action == "reconcile")))
+            return
         if args.action == "amend":
             actor = LocalAPI(home, home / "keys" / "founder.key")("O01", {})
             require(actor.get("founder") is True and actor["id"] == "founder", "Founder required.", 403)

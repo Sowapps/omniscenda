@@ -1,5 +1,9 @@
 # Acquisition and decisions
 
+## Long studies and terminal receipts
+
+The service limits the dedicated study lease to five minutes per reserved request and 25 minutes for the whole run. Smaller authority, evidence, quota and execution windows always take precedence. Ordinary leases are unchanged. Usage counts confirmed dispatches even on an interrupted turn. If token telemetry is missing it remains unknown. The investigation adapter verifies the terminal worker report, absence of any result, exact reservation, actor and attempt before stopping and settling a pre-submission failure. It does not retry implicitly. The lake discovery profile points to the current district water management host without changing old citations or bypassing DNS, TLS or crawler restrictions.
+
 ## Preparing an approved campaign
 
 A private checkpoint binds actors, validated evidence, the initial reservation and roles. Each preparation write uses the original receipt on retry. OS refuses to create another plan or preview when the receipt no longer corresponds to a known action. The pre-dispatch check confirms application of the approved decision and detects replaced or expired inputs. This protects programme preparation separately from an interrupted provider turn.

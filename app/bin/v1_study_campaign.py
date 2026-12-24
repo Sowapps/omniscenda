@@ -2,6 +2,7 @@
 import json
 import time
 
+from v1_workers import STUDY_WINDOW
 from v1_campaign import call, check_subject, run_next
 from v1_core import Problem, canonical, digest, require
 from v1_runner import LocalAPI
@@ -175,7 +176,7 @@ def commission(study, team, config):
                         roleRevisions=config["roles"], execution="codex", recurrence="once", timeZone="UTC",
                         deadline=now+3600, limits={"budget": amount, "perRun": amount},
                         schedule=dict(startLocal=time.strftime("%Y-%m-%dT%H:%M", time.gmtime(now)),
-                                      amount=amount, windowSeconds=1500, priority=5, exceptions=[]), **enrichment)
+                                      amount=amount, windowSeconds=STUDY_WINDOW, priority=5, exceptions=[]), **enrichment)
     approved = approve_plan(study, team, plan, claim, report)
     study.save(plan=dict(id=approved["id"], revision=approved["revision"]))
 

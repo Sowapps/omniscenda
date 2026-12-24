@@ -859,6 +859,8 @@ def invoke(prompt: str, schema: dict, model: str, effort: str, timeout: int, *,
             finally:
                 if telemetry is not None and turn.turn_id is not None:
                     telemetry.update(turn.telemetry)
+                    if not turn.completed:
+                        telemetry["dispatch_confirmed"] = True
                 if web and turn.completed and turn.turn_id is not None:
                     searches.extend(turn.searches.values())
                     if usage is not None:

@@ -214,6 +214,8 @@ class Investigation:
             return reply, events
         except BaseException:
             turn.update(status="failed", category="provider", severity="error")
+            if telemetry.get("dispatch_confirmed") is True:
+                usage.setdefault("requests", 1)
             raise
         finally:
             turn.update(elapsedMs=round((time.monotonic()-start)*1000), usage=usage, telemetry=telemetry)

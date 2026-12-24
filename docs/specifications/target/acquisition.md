@@ -1,5 +1,9 @@
 # Acquisition policy and scale
 
+## Timed study execution and safe settlement
+
+Bind a multi-role study to a bounded programme window sized for several turns. Enforce all earlier cutoffs including revocations and evidence-use grants. Keep the ordinary worker lease outside that case. Reconcile only the failed private study attempt with a matching terminal runner report, a proven provider dispatch count and no result or effect. Retain the unknowns where receipts do not support a measurement. Reconcile before resumption. Never infer zero token usage or authorize a new call by settling an old one.
+
 ## Correction with new evidence
 
 Distinguish a wording problem from an evidence gap. When the draft or an independent opinion identifies missing evidence, return to collection with those findings and retain the prior decisions and charges. Never repeat a request against an unchanged dossier to fill missing evidence. Complete review again on the resulting edition. Preserve all uncompleted work at the actual budget boundary. Never reopen an applied decision, an unsettled attempt or a duplicate submission.
