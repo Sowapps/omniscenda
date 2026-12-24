@@ -1,6 +1,6 @@
 # Lac Michigan
 
-[Catalogue](../../../../../README.md) · [Géographie](../../../../../navigation/geographie/README.md) · [Lacs](../../../../../navigation/geographie/lacs.md)
+Archive du dépôt · Version 2 · [Version actuelle](../../README.md)
 
 Le lac Michigan fait partie des Grands Lacs d’Amérique du Nord. Sa profondeur maximale est de 282 m à basses eaux. Entièrement situé aux États-Unis, il borde le Wisconsin, l’Illinois, l’Indiana et l’État du Michigan. Le détroit de Mackinac le relie au lac Huron, avec lequel il partage un niveau de surface. Dans le classement de l’Agence américaine de protection de l’environnement, qui compte les deux lacs séparément, le Michigan occupe le troisième rang des Grands Lacs par sa superficie en eau, derrière le Supérieur et le Huron. 〔1, 2, 3, 4〕
 
@@ -88,9 +88,3 @@ Le district sanitaire de Chicago, dont l’Illinois a approuvé la création en 
 32. Resolution 2015-1: Illinois Declaration of Finding · 2015 ; données de l’année hydrologique 2013 dans l’annexe — https://www.glslcompactcouncil.org/media/rwpog0nq/resolution-2015-1-illinois-declaration-of-finding.pdf
 33. Illinois Water Conservation and Efficiency Annual Report 2020 · 2020 ; données de l’année hydrologique 2019 — https://www.glslcompactcouncil.org/media/tu5nhp1v/illinois\_wce\_annual\_report\_2020.pdf
 34. Resolution 2015-3: Michigan Declaration of Finding · Adoptée le 3 décembre 2015 ; examen du programme daté du 8 décembre 2014 — https://www.glslcompactcouncil.org/media/mx4nu11f/resolution-2015-3-michigan-declaration-of-finding.pdf
-
-## Versions et données
-
-- [Fiche structurée (JSON)](record.json)
-- [Historique (JSON)](history.json)
-- [Version 1](revisions/1/README.md)

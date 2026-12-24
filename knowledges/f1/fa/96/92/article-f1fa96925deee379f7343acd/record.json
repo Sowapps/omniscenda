@@ -15,12 +15,14 @@
   "id": "article-f1fa96925deee379f7343acd",
   "kind": "subject",
   "lang": "fr",
-  "lead": "Le lac Michigan fait partie des Grands Lacs d’Amérique du Nord. Sa profondeur maximale est de 282 m à basses eaux. Entièrement situé aux États-Unis, il borde le Wisconsin, l’Illinois, l’Indiana et l’État du Michigan. Le détroit de Mackinac le relie au lac Huron, avec lequel il partage un niveau de surface. Dans le classement de l’Agence américaine de protection de l’environnement, qui compte les deux lacs séparément, le Michigan occupe le troisième rang des Grands Lacs par sa superficie en eau, derrière le Supérieur et le Huron.",
+  "lead": "Le lac Michigan fait partie des Grands Lacs d’Amérique du Nord. Sa profondeur maximale est de 282 m à basses eaux. Entièrement situé aux États-Unis, il borde le Wisconsin, l’Illinois, l’Indiana et l’État du Michigan. Le détroit de Mackinac le relie au lac Huron, avec lequel il partage un niveau de surface. Dans le classement de l’Agence américaine de protection de l’environnement, qui compte les deux lacs séparément, le Michigan occupe le troisième rang des Grands Lacs par sa superficie en eau, derrière le Supérieur et le Huron. Les mesures satellitaires indiquent un réchauffement moyen des eaux de surface entre 1995 et 2019. Dans le bassin nord, les diatomées conservées dans les sédiments retracent environ 160 ans de changements du phytoplancton, dont l’enrichissement des eaux en phosphore au XXe siècle et son recul ultérieur.",
   "leadRefs": [
     "source-2dff1f45c01c4c73175850b5",
     "source-5644017bce8d6efbbe5ebfbc",
     "source-3cfbf25d4f08ab9ec07a4647",
-    "source-921b8fa27ba33b02eed2fc37"
+    "source-921b8fa27ba33b02eed2fc37",
+    "source-a55a125e47b23cf17dc5e5fe",
+    "source-691f039d75279fb0561c5c89"
   ],
   "policy": {
     "attribution": "Lac Michigan",
@@ -32,7 +34,7 @@
   },
   "published": true,
   "relations": [],
-  "revision": 2,
+  "revision": 3,
   "sections": [
     {
       "heading": "Superficie et profondeur moyenne",
@@ -154,6 +156,29 @@
         "source-7cb6c787536a2ab4025a69aa"
       ],
       "text": "Le district sanitaire de Chicago, dont l’Illinois a approuvé la création en 1889, devait protéger l’approvisionnement en eau potable. La perspective d’un canal navigable a contribué à rallier des intérêts en aval, où le rejet des eaux usées suscitait des objections. Le renversement de la rivière Chicago date de 1900 et s’est fait par le Chicago Sanitary and Ship Canal. Le trajet vers le Mississippi passe par la Des Plaines puis l’Illinois. Le North Shore Channel a suivi en 1910 et le Cal-Sag Channel est entré en service en 1922, modifiant l’écoulement des Calumet. À Lockport, les ouvrages associent régulation du débit, navigation et production hydroélectrique.\n\nEn fonctionnement ordinaire, le réseau se trouve plus bas que le lac. Il reçoit de l’eau du Michigan par gravité, ainsi que des apports des cours d’eau et des stations de traitement, puis évacue l’eau à Lockport. Avant une tempête, le district ferme les admissions du lac et peut abaisser le réseau tout en préservant le tirant d’eau nécessaire à la navigation. En crue extrême, si le niveau du réseau dépasse celui du lac aux ouvrages, des lâchers vers le Michigan sont possibles. Le district intercepte par ailleurs des surverses d’égouts dans des tunnels et des réservoirs et suit la qualité de l’eau sur son territoire. Ce suivi local ne mesure pas à lui seul les effets de la dérivation jusqu’au Mississippi.\n\nLa comptabilité de l’Illinois distingue environ 673 mi² de bassin détourné et environ 75 mi² de territoire qui se draine encore vers le lac. Le lac Michigan est la principale source d’eau des deux secteurs. L’Office of Water Resources de l’Illinois délivre les permis d’allocation ; le State Water Survey recueille les déclarations des grands préleveurs. Le décret Wisconsin v. Illinois de 1967, modifié en 1980, limite la dérivation moyenne de l’Illinois. Les volumes d’éclusage et de fuite des écluses de Chicago et du Calumet, gérées par le Corps des ingénieurs de l’armée américaine, entrent aussi dans cette comptabilité. L’allocation conjointe de la dérivation discrétionnaire et de l’appoint à la navigation est passée de 305 à 255 pi³/s en 2017 : elle ne représente pas le plafond judiciaire global.\n\nÀ l’échelle du bassin des Grands Lacs et du Saint-Laurent, un autre régime organise la conservation de l’eau. Le Compact, entré en vigueur le 8 décembre 2008, réunit huit États et prévoit des rapports et des objectifs communs. Un accord régional distinct associe aussi l’Ontario et le Québec. Ni l’un ni l’autre ne se confond avec le décret applicable à la dérivation de l’Illinois."
+    },
+    {
+      "heading": "Archives de diatomées",
+      "refs": [
+        "source-691f039d75279fb0561c5c89"
+      ],
+      "text": "Les diatomées laissent dans les sédiments des enveloppes de silice dont la composition permet de reconstituer les conditions anciennes du lac. Une carotte prélevée en avril 2013 à 240 m de profondeur dans le bassin nord a été datée au plomb 210. L’incertitude de datation est de 1 à 2 ans pour les deux décennies les plus récentes et de ±10 à 20 ans vers 1850. Les deux carottes prélevées dans le bassin sud n’ont pas été retenues pour cette analyse, les diatomées y étant mal conservées.\n\nLa composition des assemblages change nettement autour des années 1970. D’après le modèle fondé sur les diatomées, la concentration de phosphore total dans l’eau est passée d’environ 4 µg/L avant le XXe siècle à environ 9 µg/L dans les années 1970, avant de redescendre jusqu’à environ 6 µg/L vers 2010. Les mesures directes récentes indiquent elles aussi une baisse, mais se situent plutôt autour de 4 µg/L. La carotte renseigne donc sur le sens de l’évolution sans donner des concentrations équivalentes à des mesures directes."
+    },
+    {
+      "heading": "Silice du large au littoral",
+      "refs": [
+        "source-71a423b93d516d5b05225c96",
+        "source-691f039d75279fb0561c5c89"
+      ],
+      "text": "À la station de Fox Point, au large, les concentrations de silice dissoute dans les 60 premiers mètres étaient généralement de l’ordre de 10 µM en 1988–1991. Elles avoisinaient en moyenne 30 µM lors des campagnes de 2007–2009 et de 2018–2019. Cette hausse, mesurée dans l’eau, concorde avec le recul de l’accumulation des grandes diatomées dans les couches récentes de la carotte du bassin nord. Les deux études sont compatibles avec une moindre consommation de silice par le phytoplancton du large, mais ne permettent pas de départager les effets de la réduction des apports de phosphore et de l’expansion des moules dreissénidées.\n\nPrès de trois plages de Milwaukee, suivies entre 2005 et 2019, la silice dissoute a varié certaines années de plus de 30 µM à moins de 1 µM en quelques jours. À Atwater Beach, les assemblages formés par l’algue filamenteuse Cladophora et les diatomées qui poussent sur elle ont dépassé 300 mg de silicium par gramme de matière sèche en été. À partir de la biomasse et d’une estimation de sa croissance, un modèle a évalué que ces tapis pourraient prélever chaque jour 7 à 70 % de la silice dissoute dans l’eau qui les recouvre. Il s’agit d’un prélèvement potentiel à l’échelle des tapis, non d’un flux mesuré ni d’un bilan pour l’ensemble du lac."
+    },
+    {
+      "heading": "Brassage et stratification",
+      "refs": [
+        "source-a55a125e47b23cf17dc5e5fe",
+        "source-691f039d75279fb0561c5c89"
+      ],
+      "text": "Sur un site du bassin sud où le fond se trouve à 150 m, des capteurs ont enregistré la température toutes les heures ou toutes les trois heures sur la période 1990–2019. À 110 m, le brassage de fin d’automne ou de début d’hiver s’est produit entre la mi-novembre et le début de janvier selon les années. Entre ce brassage et le minimum thermique, le refroidissement a duré de 53 à 134 jours. La stratification estivale, durant laquelle les couches d’eau de températures différentes se mélangent peu, a duré de 162 à 263 jours. Un décalage apparaît en 1997–1998 : le brassage s’est produit plus tard en décembre, la période de refroidissement s’est raccourcie et la stratification estivale s’est prolongée, avec des variations marquées d’une année à l’autre.\n\nLes tendances annuelles diffèrent selon la profondeur. Les trois méthodes d’analyse indiquent un réchauffement à 60, 75 et 100 m, mais aucune ne distingue la tendance de zéro à 140 m au seuil de confiance de 95 %. Le prolongement de la stratification observé au sud concorde avec l’interprétation du changement de composition des diatomées dans les couches récentes de la carotte du nord, où les formes estivales prennent davantage de place. Ce rapprochement ne démontre ni que la stratification a évolué de la même façon dans les deux bassins, ni que le réchauffement explique à lui seul le changement des assemblages."
     }
   ],
   "slug": "article-f1fa96925deee379f7343acd",
@@ -667,6 +692,51 @@
       },
       "title": "Resolution 2015-3: Michigan Declaration of Finding · Adoptée le 3 décembre 2015 ; examen du programme daté du 8 décembre 2014",
       "url": "https://www.glslcompactcouncil.org/media/mx4nu11f/resolution-2015-3-michigan-declaration-of-finding.pdf"
+    },
+    {
+      "edition": "PMC7966760 · 2026-12-24 · 8ec38b06ba9584120294f44827af82d59a344fb87d289eaa7d556e60295c1099",
+      "id": "source-a55a125e47b23cf17dc5e5fe",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC7966760.1/PMC7966760.1.xml",
+      "policy": {
+        "attribution": "Seasonal overturn and stratification changes drive deep-water warming in one of Earth’s largest lakes · PMC7966760 · 2026-12-24 · 8ec38b06ba9584120294f44827af82d59a344fb87d289eaa7d556e60295c1099",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Seasonal overturn and stratification changes drive deep-water warming in one of Earth’s largest lakes · PMC7966760 · 2026-12-24 · 8ec38b06ba9584120294f44827af82d59a344fb87d289eaa7d556e60295c1099",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC7966760.1/PMC7966760.1.xml"
+    },
+    {
+      "edition": "PMC12241298 · 2026-12-24 · 06d15d46b21ba318854d35b848f90221c71f508c691ae9beec0a23d47dbae59c",
+      "id": "source-691f039d75279fb0561c5c89",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12241298.1/PMC12241298.1.xml",
+      "policy": {
+        "attribution": "The recent diatom-based paleolimnology of Lake Michigan · PMC12241298 · 2026-12-24 · 06d15d46b21ba318854d35b848f90221c71f508c691ae9beec0a23d47dbae59c",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "The recent diatom-based paleolimnology of Lake Michigan · PMC12241298 · 2026-12-24 · 06d15d46b21ba318854d35b848f90221c71f508c691ae9beec0a23d47dbae59c",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12241298.1/PMC12241298.1.xml"
+    },
+    {
+      "edition": "PMC8389419 · 2026-12-24 · 94425cf3380bb39520e2a32a98153482deaff967b8d4da7652b51f567e52a474",
+      "id": "source-71a423b93d516d5b05225c96",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC8389419.1/PMC8389419.1.xml",
+      "policy": {
+        "attribution": "Role of nearshore benthic algae in the Lake Michigan silica cycle · PMC8389419 · 2026-12-24 · 94425cf3380bb39520e2a32a98153482deaff967b8d4da7652b51f567e52a474",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Role of nearshore benthic algae in the Lake Michigan silica cycle · PMC8389419 · 2026-12-24 · 94425cf3380bb39520e2a32a98153482deaff967b8d4da7652b51f567e52a474",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC8389419.1/PMC8389419.1.xml"
     }
   ],
   "title": "Lac Michigan",
