@@ -14,6 +14,9 @@ HOST = "www.ebi.ac.uk"
 ROOT = f"https://{HOST}/europepmc/webservices/rest/"
 SEARCH = ROOT + "search"
 FULL = re.compile(re.escape(ROOT) + r"(PMC[1-9][0-9]{0,10})/fullTextXML")
+ARCHIVE = "pmc-oa-opendata.s3.amazonaws.com"
+BASE = f"https://{ARCHIVE}/"
+OBJECT = re.compile(re.escape(BASE) + r"(PMC[1-9][0-9]{0,10})[.]([1-9][0-9]{0,2})/\1[.]\2[.]xml")
 KINDS = {"text/xml", "application/xml"}
 
 
@@ -80,9 +83,60 @@ def locate(study, scope):
     return leads
 
 
+def accession(url):
+    match = FULL.fullmatch(url) or OBJECT.fullmatch(url)
+    return match[1] if match else None
+
+
+def distribution(study, scope):
+    """Select an exact candidate edition. Preserve the old address for previously read editions."""
+    from v1_research import seeds
+    leads = locate(study, scope)
+    if ARCHIVE not in seeds()["publishers"]:
+        return leads
+    seen = {p["url"] for r in study.state.get("consultations", []) for p in r["pages"]}
+    addresses = []
+    for lead in leads:
+        match = FULL.fullmatch(lead)
+        if not match:
+            continue
+        key = match[1] + ".1"
+        addresses.append(lead if lead in seen else BASE + key + "/" + key + ".xml")
+    return addresses
+
+
+def archive_article(site, url):
+    """Read only one exact metadata and article pair. Never follow an object URL from metadata."""
+    from hashlib import md5
+    match = OBJECT.fullmatch(url)
+    if not match or site.host != ARCHIVE:
+        raise _Refusal("archive-scope")
+    meta_url = url[:-3] + "json"
+    address, raw, _, directives = site.get(meta_url, {"application/json", "binary/octet-stream"})
+    if address != meta_url or len(raw) > 65536 or PUBLISHER_EXCLUSION.search(directives.lower()):
+        raise _Refusal("archive-metadata")
+    try:
+        record = json.loads(raw)
+    except (ValueError, RecursionError):
+        raise _Refusal("archive-metadata") from None
+    if (not isinstance(record, dict) or record.get("pmcid") != match[1]
+            or type(record.get("version")) is not int or str(record["version"]) != match[2]
+            or record.get("is_pmc_openaccess") is not True or record.get("is_manuscript") is not False
+            or record.get("is_retracted") is not False or record.get("is_historical_ocr") is not False
+            or record.get("license_code") not in ("CC BY", "CC0")):
+        raise _Refusal("archive-ineligible")
+    response = site.get(url, KINDS | {"binary/octet-stream"})
+    # The distributor supplies this checksum for transfer integrity. The edition uses SHA-256.
+    check = md5(response[1], usedforsecurity=False).hexdigest()
+    expected = "s3://pmc-oa-opendata/" + url[len(BASE):] + "?md5=" + check
+    if response[0] != url or record.get("xml_url") != expected:
+        raise _Refusal("archive-version")
+    return article(response)
+
+
 def article(response):
     url, data, _, restrictions = response
-    match = FULL.fullmatch(url)
+    match = FULL.fullmatch(url) or OBJECT.fullmatch(url)
     if not match or PUBLISHER_EXCLUSION.search(restrictions.lower()):
         raise _Refusal("article-excluded")
     if b"\x00" in data or re.search(br"<!\s*ENTITY", data, re.I):

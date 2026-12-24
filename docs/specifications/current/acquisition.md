@@ -1,5 +1,9 @@
 # Acquisition and decisions
 
+## Open archive editions
+
+For new full texts from Europe PMC identifiers OS requests the first version from the [NIH public distribution](https://pmc.ncbi.nlm.nih.gov/tools/cloud) and [file manifest](https://pmc-oa-opendata.s3.amazonaws.com/README.txt). This never asserts that the first version is the most recent. Exclude missing or ambiguous metadata, withdrawals, manuscripts, OCR and non-open editions. Check the distributor checksum, XML identity and explicit licence, with independent review of applicability and currency. Keep earlier document URLs for verification. Both distributions of a given PMCID share one source identity. The normal host budget applies to the archive. The inventory, media files and linked objects are never downloaded.
+
 ## Evidence preflight
 
 For previously assessed notes, `investigate.py index` reports newTopicalDocuments using the same passage comparison as repair. This is a discovery count, not an assessment of adequacy. The command `request-research` archives only a verified closed round with an evidence request or reconciliation and existing replies. It reuses the normal recovery transition and consumes no provider work.

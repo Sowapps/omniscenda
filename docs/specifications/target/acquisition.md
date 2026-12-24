@@ -1,5 +1,9 @@
 # Acquisition policy and scale
 
+## Open archive editions
+
+For identifiers discovered in public literature indexes, read the publisher's article through an authorized open repository distribution. Never infer eligibility or evidence from an index. Pin edition and verify open status, identity, rights, absence of retraction, metadata integrity and full text before use and again on review. Exclude manuscripts and ambiguous versions. Do not equate copies from different distributors with independent evidence. Request only bounded public machine-readable records with the same host and crawler protections. A missing edition leaves the question open.
+
 ## Preflight after an interrupted editorial round
 
 Distinguish a new address from a new topical passage before allocating additional work. Permit a separate, repeatable transition from a reconciled editorial attempt to an evidence request without dispatching a model or changing a budget. Keep all existing receipt, eligibility and rights checks.

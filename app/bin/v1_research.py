@@ -172,6 +172,10 @@ def address(url):
     from model_adapter import _public_url
     if not _public_url(url) or not url.startswith("https://"):
         return None
+    from v1_scholar import accession
+    pmc = accession(url)
+    if pmc:
+        return ("pmc", pmc, "")
     parts = urlsplit(url)
     return (parts.netloc.casefold(), parts.path.rstrip("/"), parts.query)
 

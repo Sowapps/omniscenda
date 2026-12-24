@@ -122,6 +122,14 @@ def load_host(item):
             terms = _terms(topic) | _terms(" ".join(region(topic).get("keywords", [])))
             urls = [u for u in urls if u != site.root] + _hints(site, terms)[:3]
         for url in dict.fromkeys(urls):
+            if host == scholar.ARCHIVE:
+                if site.halted:
+                    break
+                try:
+                    pages.append(scholar.archive_article(site, url))
+                except _Refusal as error:
+                    reports[(host, str(error))] += 1
+                continue
             if scholar.FULL.fullmatch(url):
                 response = site.try_get(url, scholar.KINDS)
                 if response:
@@ -292,8 +300,8 @@ def research_pages(study, extra=()):
         add(starters(study.identity["title"], scope) if scope else starters(study.identity["title"]))
         add(region(study.identity["title"]).get("catalogues", []))
         if scope and scope.get("domain") == "health":
-            from v1_scholar import locate
-            add(locate(study, scope))
+            from v1_scholar import distribution
+            add(distribution(study, scope))
     for survey in ("blind", "discovery"):
         if survey in study.state:
             add(requested([r["url"] for r in study.state[survey]["leads"]]))

@@ -38,6 +38,27 @@ class Index(unittest.TestCase):
         <title-group><article-title>Fictional example</article-title></title-group>
         <permissions><license xlink:href="https://creativecommons.org/licenses/by/4.0/"/></permissions>
         </article-meta></front><body><p>Only original factual statements can support the supplied example.</p></body></article>"""
+        from hashlib import md5
+        from unittest.mock import Mock
+        from v1_research import address
+        site = Mock(host=scholar.ARCHIVE)
+        archive = scholar.BASE + "PMC42.1/PMC42.1.xml"
+        self.assertEqual(address(url), address(archive))
+        self.assertIsNone(scholar.OBJECT.fullmatch(archive.replace("42.1/", "42.2/")))
+        record = dict(pmcid="PMC42", version=1, is_retracted=False, is_manuscript=False,
+                      is_pmc_openaccess=True, is_historical_ocr=False, license_code="CC BY",
+                      xml_url="s3://pmc-oa-opendata/PMC42.1/PMC42.1.xml?md5=" +
+                      md5(raw, usedforsecurity=False).hexdigest())
+        def read(**override):
+            site.get.side_effect = [(archive[:-3]+"json", json.dumps(dict(record, **override)).encode(), None, ""),
+                                    (archive, raw, None, "")]
+            return scholar.archive_article(site, archive)
+        self.assertEqual(read()["url"], archive)
+        for override in (dict(pmcid="PMC43"), dict(version=True), dict(is_retracted=True),
+                         dict(is_manuscript=True), dict(is_historical_ocr=True), dict(license_code="CC BY-NC"),
+                         dict(is_pmc_openaccess=False), dict(xml_url="wrong")):
+            with self.assertRaises(_Refusal):
+                read(**override)
         page = scholar.article((url, raw, None, ""))
         self.assertEqual(page["paragraphs"][0][0], "PMC42 body 1")
         for bad in (b'<!ENTITY a "test">'+raw, raw.replace(b'/by/', b'/by-nc/'),
