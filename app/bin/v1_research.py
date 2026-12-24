@@ -237,6 +237,15 @@ def reassessment_schema():
 REASSESS = reassessment_schema()
 
 
+def prior_scope(state):
+    """Match exact question text only. Never transfer citations or a prior decision."""
+    history = state.get("priorAssessments", [])
+    if not history:
+        return {}
+    return {q["question"]: q["essential"] for q in history[-1].get("questions", [])
+            if isinstance(q.get("question"), str) and type(q.get("essential")) is bool}
+
+
 def correction_requests(state):
     """Exact reader objections, without prior citation IDs or inherited decisions."""
     needs = state.get("editorialNeeds", {})
@@ -384,9 +393,17 @@ def assess(study):
     schema = ASSESS
     if state.get("editorialNeeds"):
         data["objections"] = correction_requests(state)
+        previous = prior_scope(state)
+        data["priorEssential"] = [previous.get(q) for q in state["questions"]]
         data["changedNoteIndices"] = change_indices(state.get("notes", []), notes)
         data["task"] += (
             " For each question compare the prior objections with the actual retained passages. "
+            "priorEssential follows requiredReview in order, null means unknown. Independently assess "
+            "each question against the commission. In reason explicitly justify any change of scope. "
+            "For a new requirement identify the requested facet or reader risk that makes it essential. "
+            "For an extension explain why its omission is safe and the core is covered. A missing "
+            "source for an optional comparison does not make the comparison mandatory. Never demote "
+            "an explicit commission, safety requirement or material unresolved contradiction. "
             "Compare each new basis to the exact prior finding. In reason identify the supported "
             "change to the article, the relevant source indices and the precise "
             "residual issue. Record resolution as supported, documented-limit, partial, missing, conflict, "
@@ -619,6 +636,8 @@ def consolidate(study, *, evidence_only=False):
             "Review raised an unresolved rights issue.", 409)
     batch = digest(material)
     task = (SAFETY + "Repair the identified gaps. newSegments marks genuinely unexamined passages. "
+            "candidateSegments groups possible new passages by zero-based checklist question. "
+            "These are local keyword matches only. Inspect the passage itself and reject accidental overlap. "
             "Cite the exact new indices used to support each addition. Preserve useful earlier facts "
             "in each note when revisiting a document. Reassess the retained evidence, now expanded "
             "with specialized institutional documents. Prepare a NEW consolidated dossier, entirely in French. "

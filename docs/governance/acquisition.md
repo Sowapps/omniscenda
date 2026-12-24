@@ -33,6 +33,12 @@ Before integrating acquisition changes, the supervisor reconciles the relevant t
 | A scientific bibliography contains unsafe or ambiguous links | Keep only unambiguous accession leads | scholar.test_bibliography_uses_only_unambiguous_labels |
 | A second programme uses an active or renewed window | Deduct settled requests exactly once | study.test_settled_rounds_and_renewal |
 | Prior citations fill an archive batch | Follow untried reviewer links without losing existing citations | study-diagnostics.test_fresh_referral_after_full_archive_batch |
+| A navigation page shares a generic term with a compound title | Keep specific references ahead of incidental words | study-diagnostics.test_single_generic_term_cannot_displace_a_specific_reference |
+| A prior passage and a new one match an objection | Count only the new one and keep both for independent review | study-diagnostics.test_forecast_matches_new_passages_only |
+| Reopening a ledger changes dictionary insertion order | Keep relevant unseen links ahead of older ones | study-diagnostics.test_no_url_order_bias_or_already_seen_priority |
+| Forecasting would exhaust the next link selection | Reuse the selection priority until the research round changes | study-diagnostics.test_forecast_does_not_demote_its_own_links |
+| An authorized public revision needs studies without a batch | Query the approved public title alone and preserve the original commission | study-diagnostics.test_only_approved_existing_title_reaches_unrouted_literature_search |
+| A reviewer changes a question from optional to essential or back | Trace each change by exact question and preserve unknowns for edited questions | study-diagnostics.test_scope_transition_requires_same_question |
 | A sitemap fails but the publisher directory works | Keep both observations and discover eligible pages | study-diagnostics.test_separate_sitemap_and_page_failure |
 | A configured client answers without searching | No fabricated web result or second charge | study-diagnostics.test_no_search_receipt_no_leads |
 | An old reference count survives a rewrite | Separate the latest role opinions without private payloads | study-diagnostics.test_read_only_offline_and_no_false_completion |
