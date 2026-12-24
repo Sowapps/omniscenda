@@ -39,6 +39,7 @@ class ResearchDesk:
         self.site = None
         self.query = None
         self.native = set()
+        self.priority = {}
 
     def observe_search(self, identifier):
         if isinstance(identifier, str) and identifier:
@@ -198,7 +199,8 @@ class ResearchDesk:
         def score(item):
             i, (locator,text) = item
             words = _terms(text)
-            return (len(words & terms), len(words & subject), int("abstract" in locator), -i)
+            return (key + "-" + str(i) in self.priority.get(key, ()),
+                    len(words & terms), len(words & subject), int("abstract" in locator), -i)
         passages = {}
         size = 0
         for i,(locator,text) in sorted(enumerate(page["paragraphs"]), key=score, reverse=True):
@@ -317,8 +319,7 @@ def capture(study):
 
 def attest(state):
     """Rebuild the automatic evidence decision without consulting model opinions."""
-    from v1_note_composition import QUESTIONS
-    from v1_research import evidence_passage
+    # Both original and corrected articles use the same source checks.
     history = state["agentActions"]
     turn, = state["turns"]
     if "answerDigest" in turn:
@@ -331,6 +332,12 @@ def attest(state):
             and (state["target"]["revision"] > 0 or state["authorizedOriginal"] == digest(None))
             and state["domain"] == "general" and not turn["reply"]["unsafe"].strip(),
             "Invalid agent research receipt.", 409)
+    return evidence_package(history, turn, state["agentDocuments"])
+
+
+def evidence_package(history, turn, documents):
+    from v1_note_composition import QUESTIONS
+    from v1_research import evidence_passage
     listed = set()
     reads = {}
     for event in history:
@@ -359,11 +366,11 @@ def attest(state):
     answer = turn["reply"]
     parts = [answer["lead"], *(section["body"] for section in answer["sections"])]
     order = dict.fromkeys(ref for part in parts for ref in part["references"])
-    require(set(order) == {ref for doc in state["agentDocuments"] for ref in doc["passages"]},
+    require(set(order) == {ref for doc in documents for ref in doc["passages"]},
             "Unexpected or missing passage.", 409)
     assessments = {row["source"]:row for row in answer.get("sources", [])}
     notes, usable, origins = [], [], set()
-    for i,doc in enumerate(state["agentDocuments"]):
+    for i,doc in enumerate(documents):
         meta = doc["bibliography"]
         web = "key" in meta
         key = meta["key"] if web else meta["pmc"]
@@ -451,9 +458,9 @@ def citation_layout(study):
     study.save(citationLayout=changes)
 
 
-def acquire(study, team, config, *, preview=False, check=False, invoke=None):
+def acquire(study, team, config, *, preview=False, check=False, invoke=None, editorial_budget=0):
     """Dispatch only an empty one-turn commission. Resume after a returned answer without replay."""
-    from v1_study_campaign import incumbent, publish
+    from v1_study_campaign import incumbent
     from v1_note_composition import POLICY, QUESTIONS
     from model_adapter import _request
     state = study.state
@@ -489,16 +496,7 @@ def acquire(study, team, config, *, preview=False, check=False, invoke=None):
                    compositionPolicy=dict(method=POLICY,after=0,clearance=clearance),
                    agentReceipt=digest([state["turns"][0],state["agentActions"],state["agentDocuments"],
                                         state["authorizedOriginal"]]))
-    # Rehearse the same checks before reserving the ordinary publication campaign.
-    from v1_commission import _prepare
-    from v1_note_composition import project, review, validate
     require(verified(study), "Stale research receipt.", 409)
     citation_layout(study)
-    for note in state["notes"]:
-        _prepare(note)
-    trial = dict(state, evidence=[n["origin"] for n in state["notes"]])
-    claims = project(trial, state["turns"][0]["reply"])
-    claims[0].pop("heading")
-    review(trial, claims, [dict(evidenceId=n["origin"], text=n["passage"]) for n in state["notes"]])
-    validate(trial, claims, original)
-    return publish(study, team, config)
+    from v1_editorial import cycle
+    return cycle(study, team, config, editorial_budget, invoke=invoke, original=original)

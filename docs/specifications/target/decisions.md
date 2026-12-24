@@ -1,16 +1,24 @@
 # Evidence and oversight
 
+## Independent decisions on autonomous articles
+
+The operator requires OS to orchestrate substantive editorial review. For general live research this supersedes the pilot's automatic approvals below. The one-call constraint covers initial acquisition and writing. Never let mechanical checks stand in for editorial opinions. A single authorized author request without a review allowance leaves a durable draft.
+
+Commission the reviewer separately with access to live public evidence, the exact text, citations and unresolved issues. Assess accuracy, source sufficiency, independent corroboration, material omissions and relevant scope across the entire article. Distinguish genuine limits from faults requiring correction. Return actionable findings to the author. Follow up on each issue without making every optional improvement a new condition. New material defects remain actionable even in a later round. A changed text or changed supporting material requires fresh review. Commission a separate validator on the same candidate. Require both favorable opinions before release. Never infer consent from silence, a budget limit, an earlier edition or a technical test. No compulsory human intervention.
+
+Reassess previously published pilot editions in OS without recreating the subject. Preserve the existing public revision while work is pending and retain previous decisions and citations. Do not republish unchanged prose solely to record an audit. Corrected editions keep their identity and history. Bind every settled turn to its role and candidate. Require each approver to have retrieved every cited source and passage. Resume a proven failure before dispatch without spending another slot. An uncertain or failed dispatch remains accounted for and requires an explicit replacement authorization before a new attempt. Replaying a completed operation must preserve charges and outcomes. Report pending, rejected and completed work separately. Expose pre-dispatch failures and replaced attempts separately from successful opinions. Match each turn to its actual prompt and role. A technically invalid correction or incomplete inspection must leave a specific, recoverable pending status. Keep its full evidence and cost and require a named replacement. Do not treat adverse editorial judgment as a technical failure. Keep the existing safety restrictions for clinical and routed investigations.
+
 ## Requirement ownership
 
 Keep the source of each requirement, the responsible actor, the observable outcome, exclusions, rationale for any restriction and a counterexample under review. Separate product decisions from proposed implementations. Compare the independent review to the original requirement on the exact candidate before integration. A successful projection or publication does not prove that the correct actor made the decisions. For [live research](acquisition.md#title-only-creation-in-one-author-turn), trace agent-supplied locators to documents it actually read, even outside the suggested set.
 
 ## Creation from a title
 
-Tie the [single-turn creation](acquisition.md#title-only-creation-in-one-author-turn) to its own commissioning title and zero revision. Refuse an attached incumbent, an enrichment mandate, a pre-existing duplicate or a missing consultation. Apply the same automatic receipt and structure checks as live enrichment. Separate publication from the pending independent editorial assessment. Do not treat successful publication as proof of completeness.
+Tie the [single-turn creation](acquisition.md#title-only-creation-in-one-author-turn) to its own commissioning title and zero revision. Refuse an attached incumbent, an enrichment mandate, a pre-existing duplicate or a missing consultation. Apply the same automatic receipt and structure checks as live enrichment. Require two independent opinions before publication. Preserve pending status for previously published pilot editions until the reassessment is complete. Do not treat successful publication as proof of completeness.
 
 ## One-turn research evidence
 
-For [autonomous research](acquisition.md#autonomous-research-and-writing), require current open-access document and passage receipts selected by the agent itself. Separate its text, automatic evidence checks, application decisions and subsequent independent editorial audit. Do not invent a validator model response or substitute a search snippet for a document. Retain the previous edition on failure.
+For [autonomous research](acquisition.md#autonomous-research-and-writing), require current open-access document and passage receipts selected by the agent itself. Separate its text, automatic evidence checks, independent editorial opinions and subsequent application decisions. Do not invent a validator model response or substitute a search snippet for a document. Retain the previous edition on failure.
 
 ## Automatic decisions for a bounded composition
 

@@ -1,5 +1,9 @@
 # Acquisition policy and scale
 
+## Application-owned editorial cycle
+
+Apply the [independent decision contract](decisions.md#independent-decisions-on-autonomous-articles) to the live author path. Budget acquisition separately from review, correction and validation. OS retains the exact answer, observed research actions, source assessments, open limits and decisions for each revision. A correcting author can select additional passages after reading the same document again. Match the exact edition and verify each new witness without extending the previous evidence grant. Never delegate acquisition or editorial judgment to the development supervisor. Exercise direct reads, unavailable sources, rejection, revision, replay after interruption and the transition from pending audit to a verified edition. Synchronize only applied changes and preserve earlier history. Count actual editorial turns against the authorized total. A single editorial slot can fund the first review without permitting publication. Preserve its findings for the next authorized stage. A correction requires enough allowance for the author, a fresh review and validation. Support further corrections on a revised text within that total. The supervisor may distribute an approved shared allowance across subjects without exceeding the aggregate ceiling. Keep unresolved issues explicit when an additional cycle would exceed the allowance.
+
 ## Title-only creation in one author turn
 
 The acquisition agent owns discovery, chooses which sources to consult and submits them to OS. The title alone must suffice for dispatch. Existing reference suggestions are optional, before the turn or on demand. No provider, index or preselected documents are required for dispatch. The author can formulate different queries and supply a public source address outside all results. OS checks safe retrieval, evidence identity and attribution. An unavailable index must leave direct access available. Prove this with no supplied notes or suggestions, an unavailable index and an author-selected external document. Refuse fabricated evidence without turning discovery into a closed catalogue. The optional connectivity probe has no vote on dispatch.
@@ -234,7 +238,7 @@ The [operating decision](../../decisions/README.md) is implemented in the [appli
 - Offer an instance switch for visitor submissions. Enforce it at the server and in the member interface without disabling search, reading or internal programme work. Test both settings, including direct submissions. The isolated media service must load and perform its existing conversions without the submission policy.
 - Verify bilingual results hierarchy, visible query and count, focus and narrow screens, including empty and invalid queries. Verify release and rollback on FORGE before requesting hosting activation.
 
-Regression baseline · article-9495bbc9c88e9985ebbe37c0 revision 1 (upsert).
+Regression baseline · article-44891fcc1fa8f84f6514fad9 revision 2 (upsert).
 
 Each delivery advances the regression baseline with the [installed inventory](../current/acquisition.md). Exercise correction, replay, withdrawal and restoration against this edition before release.
 
