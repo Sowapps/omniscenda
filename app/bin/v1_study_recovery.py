@@ -113,6 +113,40 @@ def verify_closed(ctx, record):
                 and not result.get("decisionId"), "Do not replace an applicable result.", 409)
 
 
+def editorial_feedback(state):
+    """Project the latest attributable draft and unresolved issues. No prior vote is portable."""
+    from v1_coverage import key
+    mandatory = {key(q) for q in state.get("essential", [])}
+    issues, remarks, concerns = {}, {}, {}
+    latest = None
+    for turn in state["turns"]:
+        if turn["status"] != "done" or not turn["stage"].startswith("editorial-"):
+            continue
+        reply = turn["reply"]
+        role = turn["role"]
+        if role == "author":
+            latest = reply
+        for row in reply.get("coverage", []):
+            q = key(row["question"])
+            if row["status"] == "essential" or (q in mandatory and row["status"] != "covered"):
+                issues[role, q] = dict(row, role=role)
+        for gap in reply.get("gaps", []):
+            remarks[key(gap)] = gap
+        concerns[role] = {k:reply[k] for k in ("signal", "leadReview", "articleReview", "reasons") if k in reply}
+    return latest, dict(findings=list(issues.values()), gaps=list(remarks.values()), assessments=concerns)
+
+
+def prior_draft(state):
+    """Strip obsolete evidence IDs. Carry only text to reverify against newly cleared passages."""
+    if not state.get("rounds"):
+        return None
+    latest, needs = editorial_feedback(state)
+    if not latest or not latest.get("claims"):
+        return None
+    return dict(draft=[{k:c[k] for k in ("heading", "text", "id")} for c in latest["claims"]],
+                history=needs, priorRevision=True)
+
+
 def request_research(study, team):
     """Keep the original receipts and objections. Only new evidence can start another round."""
     state = study.state
@@ -128,14 +162,13 @@ def request_research(study, team):
     replies = [turn["reply"] for turn in turns if turn["stage"].startswith("editorial-")
                and turn["status"] == "done"]
     require(replies and all(r.get("signal") != "rights" for r in replies), "Source rights unresolved.", 409)
-    objections = [row for reply in replies[-3:] for row in reply.get("coverage", [])
-                  if row["status"] == "essential"]
-    gaps = [gap for reply in replies[-3:] for gap in reply.get("gaps", [])]
+    _, needs = editorial_feedback(state)
+    objections = needs["findings"]
     issues = [dict(theme="Editorial findings", questions=[r["question"] for r in objections] or state["essential"],
                    leads=[])]
     record["notes"] = state["notes"]
     for key in keys:
         state.pop(key, None)
     study.save(rounds=state.get("rounds", []) + [record], pending=issues + state["assessment"]["repairs"],
-               editorialNeeds=dict(findings=objections, gaps=gaps), blocked="further-research",
+               editorialNeeds=needs, blocked="further-research",
                editorialOffset=len(state["turns"]))

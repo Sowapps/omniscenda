@@ -48,6 +48,10 @@ On a held dossier use references with the original commission arguments to check
 
 The optional PDF path uses pdftotext from Poppler inside the existing media boundary. Research HTML shares a 2 MiB host budget with robots and other pages. Ordinary discovery still limits each page to 512 KiB. Research PDF traffic has its own 8 MiB host budget. The decoder accepts at most 128 pages and less than 512 KiB of extracted text per report. Unavailable decoding, publisher exclusions and unreadable reports leave the remaining HTML path operational. Never install a converter in the web container or expose the decoder socket to providers.
 
+## Reading a held draft
+
+Use status, metrics and index first. On a held commission, repair can ask for advisory guidance once if new material is available. The response addresses the existing questions and cannot authorize publication. A study may spend one additional reviewer turn per supported but incomplete draft. Budget for this and an entire fresh sequence of author, reviewer and validator. Earlier approvals never follow a change. A hold after a new document is possible when the reviewer does not retain it or its content does not add support. Do not retry an identical selection to get a different answer.
+
 ## Corrections during acquisition
 
 The evidence verifier distinguishes permission to draft from article completeness. A legacy hold before drafting requires a new scoped assessment with recheck. This keeps the earlier verdict and requires a new observation of the exact evidence. Never convert an old refusal to approval. If any material is excluded, its passages cannot be used for writing. The new reviewer authorizes the retained material for drafting only. The writer receives unresolved findings. Both editorial roles independently review the resulting text.

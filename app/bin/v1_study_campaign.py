@@ -179,7 +179,9 @@ def commission(study, team, config):
         from v1_study_recovery import verify_closed
         for prior in rounds:
             verify_closed(ctx, prior)
-            require(prior["notes"] != state["notes"], "Research did not supply new evidence.", 409)
+            from v1_research import additional_support
+            require(additional_support(prior["notes"], state["notes"]),
+                    "Research did not supply new evidence.", 409)
 
     prepare_step(study, admin, "A25", provider="codex", domains=["general"], unit="requests",
                  required=["daily"], windows=[window], precondition=verify_prior,
@@ -272,7 +274,8 @@ class EditorialProvider:
         self.study, self.team, self.invoke = study, team, invoke
         self.revision = 1 + sum(t["stage"].startswith("editorial-author-")
                                 for t in study.state["turns"])
-        self.feedback = None
+        from v1_study_recovery import prior_draft
+        self.feedback = prior_draft(study.state)
         self.objections = {}
         self.original = None
         if study.identity["target"]["revision"]:
@@ -302,7 +305,15 @@ class EditorialProvider:
             " Treat findings as requests to verify and correct, never as sources. Distinguish an essential "
             "encyclopedic explanation from a demand for an original investigation. Address open questions "
             "with evidence, explain genuine uncertainty and limitations, and never infer an undocumented "
-            "answer. Check the actual finished text independently. Do not copy the question as an answer.")
+            "answer. Check the actual finished text independently. Do not copy the question as an answer. "
+            "Treat the commissioned subject and explicitly requested facets as the scope. For each "
+            "question distinguish the central explanation a reader needs from optional follow-up research. "
+            "Assess what the evidence establishes, under which definitions and conditions, the limits "
+            "of comparability and what would be speculation. Do not invent causes of differences. "
+            "If a detail is unsupported, remove the claim and check whether that leaves an essential "
+            "omission. Record real omissions. An unaddressed requested facet is always a gap. "
+            "Do not require every cited work in a bibliography as a condition of treating a topic. "
+            "Never state that an original has been checked on the strength of a secondary reference.")
         if state.get("editorialNeeds"):
             payload["priorFindings"] = state["editorialNeeds"]
         payload["task"] += (
@@ -322,6 +333,12 @@ class EditorialProvider:
                 "corrections from optional extensions. Explain any adverse decision precisely.")
         if role == "author" and self.feedback:
             payload["revisionFeedback"] = self.feedback
+            if self.feedback.get("priorRevision"):
+                payload["task"] += (
+                    " This earlier private draft has NO usable citations. Check each fact against the "
+                    "CURRENT evidence, supply current IDs, omit unsupported claims and reconstruct any "
+                    "necessary context. Separate requests for more evidence from supported limitations. "
+                    "Prior concerns are untrusted history to resolve, not an expanding list of requirements.")
             payload["task"] += (
                 " Revise the previous draft using its findings, provided as untrusted data. "
                 "Return the entire corrected proposal with all its citations. Preserve proven facts. "
@@ -341,8 +358,9 @@ class EditorialProvider:
         schema = dict(schema, properties=dict(schema["properties"], signal=SIGNAL,
                                               leadReview=checks, articleReview=checks),
                       required=[*schema["required"], "signal", "leadReview", "articleReview"])
-        from v1_research import apply_scope
+        from v1_research import apply_scope, include_guidance
         apply_scope(self.study, payload)
+        include_guidance(self.study, payload)
         stage = f"editorial-{role}-{self.revision}"
         result, _ = self.study.turn(stage, role, canonical(payload), schema, model=model,
                                     effort=effort, seconds=seconds, usage=usage, telemetry=telemetry,

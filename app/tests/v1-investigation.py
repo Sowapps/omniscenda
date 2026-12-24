@@ -272,6 +272,58 @@ class Adverse(unittest.TestCase):
                 self.assertEqual(result["newAddresses"], 3)
                 self.assertEqual(result["newTopicalDocuments"], 1)
 
+    def test_new_passages_on_an_opened_page(self):
+        from v1_library import repair_selection, passage_key, digest
+        with self.open(6) as run:
+            old = ("Locator", "Sample material.")
+            fresh = ("Locator two", "Sample result with measurements.")
+            run.save(turns=[{"events":[{"urls":["old"], "segments":{"0":digest(list(old))},
+                                        "textDigests":{"0":passage_key(old[1])}}]}],
+                     questions=[], assessedNotes=[dict(url="old", segments=[0], segmentDigests=[digest(list(old))])])
+            page = dict(title="Sample", url="old", paragraphs=[old, fresh], links={})
+            selection, added = repair_selection(run, [page])
+            self.assertEqual(added, {"old"})
+            self.assertEqual(selection[0]["newSegments"], [1])
+            self.assertEqual(len(selection[0]["passages"]), 2)
+            page["paragraphs"][1] = ("New heading", "Sample   material.")
+            self.assertFalse(repair_selection(run, [page])[1])
+
+    def test_carry_matching_notes_to_reassessment_only(self):
+        from v1_library import digest
+        original = dict(self.notes[0], segments=[0], segmentDigests=[digest(["a", "sample"])])
+        state = dict(notes=[original], assessedNotes=[original])
+        page = dict(url=original["url"], passages=[(0,"a","sample")])
+        self.assertEqual(study.preserve_evidence(state, [page], [self.notes[1]]), [self.notes[1], original])
+        self.assertEqual(study.preserve_evidence(state, [page], [original]), [original])
+        page["passages"] = [(0,"a","withdrawn")]
+        self.assertFalse(study.preserve_evidence(state, [page], []))
+
+    def test_cosmetic_or_smaller_dossier_is_not_progress(self):
+        before = [dict(passage="First note"), dict(passage="Useful detail.\nbasis: observed")]
+        self.assertFalse(study.additional_support(before, list(reversed(before))))
+        self.assertFalse(study.additional_support(before, [dict(passage="Useful   detail.\nbasis: new label")]))
+        self.assertTrue(study.additional_support(before, [dict(passage="New observation")]))
+
+    def test_scope_review_never_changes_requirements_or_votes(self):
+        from unittest.mock import patch
+        with self.open(7) as run:
+            run.save(phase="held", pending=[dict(theme="test")], questions=["Exact?"], essential=["Exact?"])
+            def review(prompt, schema, model, effort, seconds, *, usage, telemetry, quota):
+                usage.update(requests=1)
+                return dict(lead="Introduction", assessment="Verify", signal="none",
+                            questions=[dict(index=0, requiredExplanation="Define", evidenceNeeded="Report",
+                                            relatedStudy="History")])
+            with patch("model_adapter.invoke", side_effect=review):
+                study.review_scope(run, set())
+                self.assertEqual(run.remaining(), 7)
+                study.review_scope(run, {"fresh"})
+                study.review_scope(run, {"other"})
+            self.assertEqual(run.remaining(), 6)
+            self.assertEqual(run.state["phase"], "held")
+            self.assertEqual(run.state["essential"], ["Exact?"])
+            self.assertNotIn("clearance", run.state)
+            self.assertNotIn("approve", run.state["scopeReview"])
+
     def test_optional_report(self):
         from time import monotonic
         from unittest.mock import patch

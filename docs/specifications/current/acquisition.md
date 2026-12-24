@@ -1,5 +1,13 @@
 # Acquisition and decisions
 
+## Private review and evidence continuity
+
+A held study with fresh material and six or more turns left can request a single independent scope review. The review distinguishes a necessary explanation from related investigations without clearing a question or changing any approval. The writer sees the earlier draft and assessment history on correction. Earlier evidence identifiers do not carry into a new dossier. Each claim must be grounded in its current evidence.
+
+A supported draft with a source, coverage or conflict concern may receive a private advisory review if capacity remains for a correction and two new opinions. The advisory answer cannot approve that draft. Corrections can use the current evidence where the reviewer identifies a writing problem. Missing evidence returns to research. Rights vetoes remain in force. The application preserves critical questions, reasons and observations from the lead and article. Its next evidence review can see retained notes when their cited passages are still present. Neither an omitted source nor a reordered dossier is positive evidence of progress.
+
+Research can select new, relevant segments from a previously seen reference. New consultation events include normalized text digests to reject cosmetic changes across locators. Historical events have only their original locator-bound digests. A new segment must support a returned note before another evidence review. A new search or a successful simulated publication alone does not demonstrate live approval.
+
 ## Matching preflight
 
 The same library selection now constructs the preflight and correction input. Recently opened bibliographic links precede unverified leads in the bounded extra-document selection. Each address is requested once per selection. Preserved passages still require a matching digest and source review. Rechecking an affected dossier identified a new topical document missed by the previous preflight.

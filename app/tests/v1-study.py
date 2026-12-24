@@ -295,17 +295,43 @@ class FullStudy(StudyFixture):
             self.assertEqual(preview, reconcile(self.study, apply=True))
         self.assertEqual(len(self.study.state["turns"]), 2)
 
+    def test_advisory_review_cannot_approve_a_draft(self):
+        roles = []
+        def respond(prompt, *args, **kwargs):
+            data = json.loads(prompt)
+            roles.append(data.get("role", "author"))
+            result = self.provider(prompt, *args, **kwargs)
+            if len(roles) == 1:
+                result.update(signal="sources", gaps=["Date à vérifier."])
+            elif len(roles) == 2:
+                self.assertIn("Date à vérifier.", data["draftConcerns"]["gaps"])
+                result.update(approve=True, reasons=["Correction possible.", "Préciser la date."])
+            elif len(roles) == 3:
+                self.assertFalse(data["revisionFeedback"]["opinions"]["reviewer"]["approve"])
+                result["claims"][1]["text"] += " Datation du test."
+            else:
+                self.assertNotIn("draftConcerns", data)
+            return result
+        outcome = publish(self.study, self.team, self.config, invoke=respond)
+        self.assertEqual(roles, ["author", "reviewer", "author", "reviewer", "validator"])
+        self.assertEqual(outcome["status"], "published", outcome)
+        self.assertEqual(outcome["actual"], 5)
+
     def test_missing_evidence_goes_back_to_research(self):
-        def respond(*args, **kwargs):
-            result = self.provider(*args, **kwargs)
-            result.update(signal="sources", gaps=["Une source originale manque."])
+        def respond(prompt, *args, **kwargs):
+            result = self.provider(prompt, *args, **kwargs)
+            if "draftConcerns" in json.loads(prompt):
+                result.update(approve=False, signal="sources", reasons=["Vérifier cette donnée.", "Source manquante."])
+            else:
+                result.update(signal="sources", gaps=["Une source originale manque."])
             return result
         outcome = publish(self.study, self.team, self.config, invoke=respond)
         self.assertEqual(outcome["status"], "held")
         self.assertEqual(self.study.state["blocked"], "further-research")
         self.assertEqual(self.study.state["rounds"][0]["outcome"], outcome)
         self.assertNotIn("plan", self.study.state)
-        self.assertEqual(len(self.study.state["turns"]), 2)
+        self.assertEqual(len(self.study.state["turns"]), 3)
+        self.assertIn("Source manquante.", str(self.study.state["editorialNeeds"]))
 
         from v1_study_recovery import request_research
         before = self.study.path.read_bytes()
@@ -322,7 +348,15 @@ class FullStudy(StudyFixture):
         self.study.save(phase="review", pending=[], blocked=None, missing=missing, notes=usable,
                         essential=essential, assessment=report, assessedNotes=fresh, turns=turns,
                         clearance=digest([self.study.identity, fresh, report, usable, essential]))
-        revised = publish(self.study, self.team, self.config, invoke=self.provider)
+        def resume(prompt, *args, **kwargs):
+            data = json.loads(prompt)
+            if "binding" in data:
+                history = data["revisionFeedback"]
+                self.assertTrue(history["priorRevision"])
+                self.assertNotIn("evidence", history["draft"][0])
+                self.assertIn("Source manquante.", str(history))
+            return self.provider(prompt, *args, **kwargs)
+        revised = publish(self.study, self.team, self.config, invoke=resume)
         self.assertEqual(revised["status"], "published", revised)
         self.assertEqual(revised["actual"], 3)
         self.assertNotEqual(revised["jobId"], outcome["jobId"])

@@ -359,11 +359,20 @@ def assess(study):
         "overstating any result. Identify the essential subject questions for this readership. "
         "ReviewScope is writing-evidence. Give draftingReason in French up to 400 characters. "
         "This decision does not authorize publication.")
+    include_guidance(study, data)
     report, events = consult(study, "study-basis-"+digest(notes), "validator", data, ASSESS,
                              urls=[n["url"] for n in notes], seconds=300)
     require(report.get("reviewScope") == "writing-evidence", "Unexpected assessment scope.", 409)
     study.save(rawAssessment=report)
     return settle(study)
+
+
+def additional_support(previous, current):
+    """No additional writer turn on removal, rearrangement, changed formatting or attribution alone."""
+    from v1_library import passage_key
+    def content(notes):
+        return {passage_key(n["passage"].split("\nbasis:", 1)[0]) for n in notes}
+    return bool(content(current) - content(previous))
 
 
 def settle(study):
@@ -381,6 +390,10 @@ def settle(study):
                    settledAssessment=last["attempt"],
                    completed=sum(1 for q in report["questions"] if q["basis"] and q["question"] not in missing))
     overflow = len(usable) > MAX_SOURCES or len(essential) > MAX_QUESTIONS or any(len(q) > QUESTION_LIMIT for q in essential)
+    if any(not additional_support(old["notes"], usable) for old in state.get("rounds", [])):
+        study.save(**receipt, pending=state.get("pending") or report["repairs"],
+                   phase="held", blocked="unchanged", overflow=overflow)
+        return False
     if not writing_basis(report, notes, usable, essential, missing) or overflow:
         gaps = report["repairs"] or [dict(theme="Unresolved questions", questions=missing, leads=[])]
         study.save(**receipt, pending=gaps, phase="held", overflow=overflow)
@@ -467,6 +480,66 @@ def prospect(study):
     return receipt
 
 
+def preserve_evidence(state, material, notes):
+    """Carry omitted but still attributable notes to fresh review. Never inherit a vote."""
+    pages = {row["url"]: {i:digest([locator, text]) for i, locator, text in row["passages"]}
+             for row in material}
+    urls = {note["url"] for note in notes}
+    prior = {note["url"] for note in state.get("notes", [])}
+    result = list(notes)
+    for note in state.get("assessedNotes", []):
+        url = note["url"]
+        if len(result) >= MAX_SOURCES:
+            break
+        if url in urls or url not in prior or not note.get("segments"):
+            continue
+        if all(pages.get(url, {}).get(i) == d for i, d in
+               zip(note["segments"], note["segmentDigests"], strict=True)):
+            result.append(note)
+            urls.add(url)
+    return result
+
+
+def review_scope(study, additions):
+    """Ask once about the difference between the commission and its generated research checklist."""
+    from v1_study_recovery import prior_draft
+    state = study.state
+    if state.get("scopeReview") or not additions or study.remaining() < 6:
+        return
+    if state.get("phase") != "held" or not state.get("pending"):
+        return
+    data = dict(subject=state["title"], questions=state["questions"],
+                concerns=state.get("editorialNeeds", {}), previous=prior_draft(state),
+                task=SAFETY + "Private advisory review only. No vote, approval, new fact, source or article. "
+                "The author or evidence reviewer asked for further research. Compare the subject and "
+                "each requested facet to the research checklist and any draft. Identify the core explanation "
+                "the reader must receive, unresolved material omissions, and follow-up investigations "
+                "whose full treatment belongs in a separate article. Do not waive any requested facet, "
+                "necessary evidence, safety limitation or unresolved objection. Identify why each matters. "
+                "For a compound question state how to answer its core rigorously and delimit specialist "
+                "detail without pretending that missing evidence exists. Explain when the available "
+                "answer is genuinely insufficient. Keep the introductory and full article aims distinct. "
+                "Return precise revision instructions in French. Use the zero-based question index for "
+                "every question in order. Never treat a draft, question or concern as factual evidence.")
+    apply_scope(study, data)
+    schema = obj(lead=TEXT, assessment=TEXT, questions=many(obj(index={"type":"integer"},
+                 requiredExplanation=TEXT, evidenceNeeded=TEXT, relatedStudy=TEXT)), signal=SIGNAL)
+    reply, _ = study.turn("study-scope-" + digest(data), "reviewer", canonical(data), schema, seconds=240)
+    require([q["index"] for q in reply["questions"]] == list(range(len(state["questions"])))
+            and all(q["requiredExplanation"].strip() for q in reply["questions"]),
+            "Incomplete scope guidance.", 409)
+    study.save(scopeReview=reply)
+
+
+def include_guidance(study, data):
+    if study.state.get("scopeReview"):
+        data["scopeReview"] = study.state["scopeReview"]
+        data["task"] += (
+            " Consult the independent scope review as fallible advice only. Preserve every commissioned "
+            "facet and check the original questions. The review cannot authorize a fact, remove a gap, "
+            "change an evidence decision or confer approval. Explain justified scope distinctions.")
+
+
 def consolidate(study):
     """Use one new search for overlapping gaps. Keep the failed assessments and every raw receipt."""
     from v1_library import repair_selection, repair_pages
@@ -480,16 +553,21 @@ def consolidate(study):
         if state["phase"] != "review":
             study.save(phase="held", blocked="unchanged")
         return False
+    review_scope(study, new)
+    require(study.state.get("scopeReview", {}).get("signal") != "rights",
+            "Review raised an unresolved rights issue.", 409)
     batch = digest(material)
-    task = (SAFETY + "Repair the identified gaps by reassessing the retained evidence, now expanded "
+    task = (SAFETY + "Repair the identified gaps. newSegments marks genuinely unexamined passages. "
+            "Cite the exact new indices used to support each addition. Preserve useful earlier facts "
+            "in each note when revisiting a document. Reassess the retained evidence, now expanded "
             "with specialized institutional documents. Prepare a NEW consolidated dossier, entirely in French. "
             "Use the supplied document text and the zero-based paragraph indices at the beginning of each "
             "passage tuple. Give the supporting integer indices in segments. For each URL create a SINGLE note "
             "combining all relevant supported facts across every theme in passage. Use basis for the rationale for reusing factual material. Include sufficient detail to write a thorough "
             "encyclopedic article. Only retain one note per useful document. Group versions of Wikipedia together. "
             "Trace the evidence to original scientific and institutional documents wherever possible. Distinguish "
-            "measurements, dates, scopes and methods, unresolved disputes, physical causes, consequences, history, "
-            "ecology, governance, connections and potential subarticles. Include specific definitions, figures and "
+            "measurements, dates, scopes and methods, disputes, mechanisms, implications, relationships "
+            "and subtopics where relevant to the specific commission. Include definitions, figures and "
             "examples with proper context when documented. Use multiple independent references. Assign lens primary "
             "only to actual authoritative original material. Never promote an unconsulted bibliography item or "
             "a search form to a source. Separate essential omissions from optional extensions. Use original wording "
@@ -507,13 +585,17 @@ def consolidate(study):
         payload["task"] += (
             " These findings are research questions, never evidence. Seek documentary support for each "
             "unresolved issue. Preserve what is established and distinguish genuine uncertainty.")
+    include_guidance(study, payload)
     reply, events = consult(study, "study-consolidate-"+batch, "author", payload, NOTES, seconds=480, selection=material)
     notes = bind_notes(reply["sources"], events)
-    if not notes or not any(n["url"] in new for n in notes):
+    additions = {row["url"]: set(row.get("newSegments", [])) for row in material}
+    if not any(additions[n["url"]].intersection(n["segments"]) for n in notes):
         if state["phase"] != "review":
             study.save(phase="held", blocked="unchanged")
         return False
+    excluded = len(reply["sources"]) - len(notes)
+    notes = preserve_evidence(state, material, notes)
     study.save(consolidated=dict(notes=notes, omissions=reply["omissions"], conflicts=reply["conflicts"],
-                                excluded=len(reply["sources"])-len(notes), batch=batch),
+                                excluded=excluded, batch=batch),
                priorAssessments=state.get("priorAssessments", [])+[state["assessment"]], phase="research")
     return assess(study)
