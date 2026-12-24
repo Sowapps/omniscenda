@@ -123,8 +123,16 @@ def execute(args):
     if args.action == "renew":
         print(canonical(renew(home, commission, args.authorization)))
         return
+    from v1_investigation import live_status
+    single_creation = args.budget == 1 and not args.revision
+    if single_creation and args.action in ("run", "agent"):
+        # A published title is necessarily a duplicate. Return only the matching
+        # commission's read-only receipt before the new-title admission check.
+        previous = live_status(home, commission)
+        if previous and previous["phase"] == "published" and previous.get("liveResearch"):
+            print(canonical(previous))
+            return
     if args.action in ("status", "metrics", "diagnose"):
-        from v1_investigation import live_status
         status = live_status(home, commission, metrics=args.action == "metrics",
                              diagnose=args.action == "diagnose")
         require(status is not None, "No research commission.", 404)
@@ -171,7 +179,10 @@ def execute(args):
                 request_research(study, team)
             if args.action == "repair":
                 research.consolidate(study)
-        elif args.action in ("preview-agent", "check-agent", "agent"):
+        elif (args.action in ("preview-agent", "check-agent", "agent")
+              or (args.action == "run" and single_creation
+                  and study.state["domain"] == "general" and not study.state.get("brief")
+                  and not study.state.get("budgetAmendments"))):
             from v1_agent_research import acquire
             require(not args.revision or args.review_original, "Confirm the current original.", 403)
             receipt = acquire(study, team, config, preview=args.action == "preview-agent",

@@ -4,7 +4,7 @@
 
 Dispatch without preselection. The optional connectivity probe measures one literature service and never supplies results to the writer. An outage there has no bearing on the author's ability to open other public sources. Preview is offline.
 
-The [creation pilot](../target/acquisition.md#title-only-creation-in-one-author-turn) starts in a fresh dedicated general investigation at revision zero. The public title is the sole subject input to the live author. The agent discovers documents and chooses passages. OS checks the title for duplicates at commissioning and publication, binds the response to the empty starting state and generates the permanent article identity. The normal publication, reader, diagnostics and handoff interfaces remain in use. The private commission ID never serves as a public article ID.
+Normal `run` now dispatches the same author for a new dedicated general title with a budget of one and no routed brief or amendment. Published retries return the previous decision. Multiple-request, routed and clinical workflows remain separate. The [creation pilot](../target/acquisition.md#title-only-creation-in-one-author-turn) starts in a fresh dedicated general investigation at revision zero. The public title is the sole subject input to the live author. The agent discovers documents and chooses passages. OS checks the title for duplicates at commissioning and publication, binds the response to the empty starting state and generates the permanent article identity. The normal publication, reader, diagnostics and handoff interfaces remain in use. The private commission ID never serves as a public article ID.
 
 ## Live research by the author
 
