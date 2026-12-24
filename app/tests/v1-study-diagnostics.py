@@ -300,6 +300,25 @@ class Diagnostic(unittest.TestCase):
         study.save(pending=[dict(questions=["Other?"],leads=[])])
         self.assertEqual(next_links(study,ordered), [other, old, fresh])
 
+    def test_only_approved_existing_title_reaches_unrouted_literature_search(self):
+        from v1_library import research_pages
+        study = self.study
+        study.identity["title"] = "Lac Exemple"
+        study.save(editorialNeeds={"gaps":["private objection"]})
+        with patch("v1_scholar.distribution",return_value=[]) as search, \
+                patch("v1_library.starters",return_value=[]), patch("v1_library.region", return_value={}):
+            research_pages(study)
+            search.assert_not_called()
+            study.identity["target"]["revision"] = 1
+            research_pages(study)
+            search.assert_not_called()
+            study.save(authorizedOriginal="existing")
+            research_pages(study)
+            self.assertEqual(search.call_count,2)
+            for call in search.call_args_list:
+                self.assertEqual(call.args[1], {"english":"Lake Exemple"})
+            self.assertNotIn("brief", study.state)
+
     def test_bad_policy_is_not_a_missing_publication(self):
         with patch.object(discovery, "HTTPSConnection") as https:
             https.return_value.getresponse.return_value = Response(b"<html></html>", "text/html")

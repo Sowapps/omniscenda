@@ -1,5 +1,9 @@
 # Acquisition policy and scale
 
+## Scientific references for an existing public article
+
+When a commissioned public revision with independent objections needs original literature, the same discovery index used by routed studies should be available on its approved public title. Use only its catalogue translation and approved endpoints. Preserve dedicated and batch identities. Keep all private input out of the query. Repeat only failed or new work. Apply ordinary research, use and publication controls to every edition.
+
 ## Target the next correction
 
 A publisher navigation link or a single generic word from a longer subject must not displace a relevant citation. Prioritize unexamined references and passages related to a particular open finding, including public translations. Preserve the supporting passages for reassessment. Keep the matching local, bound retrieval, and distinguish textual overlap from new evidence, coverage and approval. Reproduce the same ranking in the no-generation forecast and the actual correction. Do not demote a lead merely because the same forecast just fetched it. Report what was matched without exposing the private question or text.

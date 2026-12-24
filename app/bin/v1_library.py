@@ -30,10 +30,16 @@ def normalized(url, hosts):
     return None
 
 
+def reference_title(title, scope=None):
+    if scope and scope.get("english"):
+        return scope["english"]
+    first, *rest = title.split()
+    return " ".join([seeds().get("translations", {}).get(first.lower(), first), *rest])
+
+
 def region(title):
     profile = seeds()
-    words = title.split()
-    kind = profile["translations"].get(words[0].lower(), words[0]).casefold()
+    kind = reference_title(title).split()[0].casefold()
     return next((area for area in profile["types"].get(kind, {}).get("regions", [])
                  if _terms(title) & _terms(" ".join(area["terms"]))), {})
 
@@ -46,9 +52,7 @@ def subject_terms(study):
 def starters(title, scope=None):
     profile = seeds()
     words = title.split()
-    en = " ".join([profile["translations"].get(words[0].lower(), words[0]), *words[1:]])
-    if scope:
-        en = scope["english"]
+    en = reference_title(title, scope)
     subs = dict(compact=quote(en.lower().replace(" ", ""), safe=""), fr=quote(title.replace(" ", "_"), safe=""), en=quote(en.replace(" ", "_"), safe=""),
                 slug=quote(en.replace(" ", "-"), safe=""), lower=quote(en.lower().replace(" ", "-"), safe=""))
     subs["suffix"] = quote(words[-1], safe="")
@@ -248,10 +252,7 @@ class Focus:
         from v1_coverage import key
         state = study.state
         title = study.identity["title"]
-        translated = state.get("brief", {}).get("commission", {}).get("english")
-        if not translated:
-            first, *rest = title.split()
-            translated = " ".join([seeds().get("translations", {}).get(first.lower(), first), *rest])
+        translated = reference_title(title, state.get("brief", {}).get("commission"))
         self.names = [tokens for label in (title, translated) if (tokens := _terms(label))]
         self.terms = set().union(*self.names)
         issues = defaultdict(set)
@@ -432,6 +433,15 @@ def research_pages(study, extra=()):
         scope = study.state.get("brief", {}).get("commission")
         add(starters(study.identity["title"], scope) if scope else starters(study.identity["title"]))
         add(region(study.identity["title"]).get("catalogues", []))
+        if (not scope and study.identity["target"]["revision"] > 0
+                and study.state.get("authorizedOriginal") and study.state.get("editorialNeeds")
+                and study.state.get("pending")):
+            # Only the public catalogue subject goes to the existing literature index.
+            # Do not synthesize a routed commission or transmit private review terms.
+            from v1_scholar import distribution
+            subject = dict(english=reference_title(study.identity["title"]))
+            add(distribution(study, subject))
+            add(distribution(study, subject, additional=True))
         if scope:
             from v1_scholar import distribution
             if scope.get("domain") == "health":
