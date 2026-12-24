@@ -64,6 +64,10 @@ def public_status(state, *, local=False):
     phase = state["phase"]
     if calls and calls[-1].get("status") == "running":
         phase = "review" if calls[-1]["stage"].startswith("editorial-") else "research"
+    # Historical readiness reports describe a single optional service.
+    if (calls and calls[0].get("transport") == "agent-tools"
+            and calls[0]["status"] != "running" and not state.get("agentDocuments")):
+        blockers.append("no-verified-documents")
     if phase == "held":
         report = state.get("assessment", {})
         for key in ("complete", "originalsChecked", "conflictsResolved"):
@@ -250,6 +254,8 @@ class Investigation:
             if signal != "none":
                 turn.update(category=signal, severity="warning")
             turn.update(status="done", reply=reply)
+            if research is not None:
+                turn["answerDigest"] = digest([reply, self.state.get("agentActions"), self.state.get("agentReads")])
             return reply, events
         except BaseException as error:
             from v1_study_diagnostics import failure

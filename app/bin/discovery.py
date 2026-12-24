@@ -194,6 +194,7 @@ class _Site:
         self.research = research
         self.attempts = 0
         self.page_limit = MAX_PAGE_BYTES
+        self.socket_timeout = TIMEOUT
         self.remaining = {"discovery": MAX_BYTES_PER_HOST, "report": MAX_REPORT_BYTES}
         self.deadline = monotonic() + HOST_SECONDS
         self.robots = None
@@ -253,6 +254,9 @@ class _Site:
             if len(chunks) > ceiling:
                 raise _Refusal(byte_limit)
 
+    def connection(self, timeout):
+        return HTTPSConnection(self.host, timeout=timeout)
+
     def get(self, url, kinds, *, robots=False):
         report = not robots and kinds == {"application/pdf"}
         xml_report = (self.research and not robots and kinds == {"text/xml", "application/xml"}
@@ -272,9 +276,9 @@ class _Site:
             if not robots and (self.robots is None or not self.robots.allows(path)):
                 raise _Refusal("robots-disallow")
             with self._request_window(robots) as pacing:
-                timeout = min(12 if xml_report else TIMEOUT, self._time_left())
+                timeout = min(12 if xml_report else getattr(self, "socket_timeout", TIMEOUT), self._time_left())
                 self.attempts += 1
-                connection = HTTPSConnection(self.host, timeout=timeout)
+                connection = self.connection(timeout)
                 try:
                     connection.request("GET", path, headers={
                         "User-Agent": AGENT, "Accept-Encoding": "identity",

@@ -94,7 +94,7 @@ def authorize(home, commission):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("action", choices=["prepare", "inspect-failure", "reconcile", "request-research", "index", "references", "check-search", "amend", "renew", "prospect", "recheck", "settle", "repair", "prepare-evidence", "blind", "study", "run", "preview-composition", "compose", "preview-agent", "agent", "status", "metrics", "diagnose", "handoff"])
+    parser.add_argument("action", choices=["prepare", "inspect-failure", "reconcile", "request-research", "index", "references", "check-search", "amend", "renew", "prospect", "recheck", "settle", "repair", "prepare-evidence", "blind", "study", "run", "preview-composition", "compose", "preview-agent", "check-agent", "agent", "status", "metrics", "diagnose", "handoff"])
     parser.add_argument("--home", required=True, type=Path)
     parser.add_argument("--id", required=True, help="Commission ID for revision 0, article ID otherwise.")
     parser.add_argument("--revision", required=True, type=int, help="0 for a new subject, positive for enrichment.")
@@ -123,8 +123,16 @@ def execute(args):
     if args.action == "renew":
         print(canonical(renew(home, commission, args.authorization)))
         return
+    from v1_investigation import live_status
+    single_creation = args.budget == 1 and not args.revision
+    if single_creation and args.action in ("run", "agent"):
+        # A published title is necessarily a duplicate. Return only the matching
+        # commission's read-only receipt before the new-title admission check.
+        previous = live_status(home, commission)
+        if previous and previous["phase"] == "published" and previous.get("liveResearch"):
+            print(canonical(previous))
+            return
     if args.action in ("status", "metrics", "diagnose"):
-        from v1_investigation import live_status
         status = live_status(home, commission, metrics=args.action == "metrics",
                              diagnose=args.action == "diagnose")
         require(status is not None, "No research commission.", 404)
@@ -171,11 +179,15 @@ def execute(args):
                 request_research(study, team)
             if args.action == "repair":
                 research.consolidate(study)
-        elif args.action in ("preview-agent", "agent"):
+        elif (args.action in ("preview-agent", "check-agent", "agent")
+              or (args.action == "run" and single_creation
+                  and study.state["domain"] == "general" and not study.state.get("brief")
+                  and not study.state.get("budgetAmendments"))):
             from v1_agent_research import acquire
-            require(args.review_original and args.revision, "Confirm the current original.", 403)
-            receipt = acquire(study, team, config, preview=args.action == "preview-agent")
-            if args.action == "preview-agent":
+            require(not args.revision or args.review_original, "Confirm the current original.", 403)
+            receipt = acquire(study, team, config, preview=args.action == "preview-agent",
+                              check=args.action == "check-agent")
+            if args.action in ("preview-agent", "check-agent"):
                 print(canonical(receipt))
         elif args.action in ("preview-composition", "compose"):
             from v1_note_composition import compose

@@ -5,6 +5,7 @@ from v1_core import canonical, digest, require
 from v1_research import TEXT, choice, many, obj, retained, evidence_passage
 
 PREFIX = "Whole-article research composition-v1 "
+CREATION = "Whole-article research creation-v1 "
 QUESTIONS = [
     "Chaque partie ajoutée est-elle rattachée à une note autorisée de cette édition ?",
     "Le complément distingue-t-il une introduction et des sections issues de plusieurs origines ?",
@@ -14,13 +15,18 @@ POLICY = "cited-acquisition-v1"
 
 def scope(state):
     if state.get("compositionPolicy"):
-        return PREFIX + digest([state["target"], state["clearance"], state["compositionPolicy"]])
+        prefix = PREFIX if state["target"]["revision"] else CREATION
+        return prefix + digest([state["target"], state["clearance"], state["compositionPolicy"]])
     return "Whole-article research " + digest([state["target"], state["assessment"]])
 
 
 def enabled(plan):
-    return (plan.get("scope", "").startswith(PREFIX) and plan.get("sourcePolicy") == "study"
-            and plan.get("recurrence") == "once" and plan.get("enrich", {}).get("revision", 0) > 0
+    target = plan.get("enrich")
+    prefix = CREATION if target is None else PREFIX
+    if target is not None and target.get("revision", 0) <= 0:
+        return False
+    return (plan.get("scope", "").startswith(prefix) and plan.get("sourcePolicy") == "study"
+            and plan.get("recurrence") == "once"
             and plan.get("limits") == {"budget": 1, "perRun": 1} and plan.get("questions") == QUESTIONS)
 
 
@@ -50,7 +56,7 @@ def check_start(study, original):
 def material(state):
     """Only original OS narrative is selectable, never a locator, instruction or assessment."""
     if state.get("agentReceipt"):
-        return {doc["bibliography"]["pmc"]:dict(sentences={ref:row[1] for ref,row in doc["passages"].items()})
+        return {(doc["bibliography"].get("pmc") or doc["bibliography"]["key"]):dict(sentences={ref:row[1] for ref,row in doc["passages"].items()})
                 for doc in state["agentDocuments"]}
     rows = state["assessment"]["sources"]
     approved = [(i, n) for i, (n, r) in enumerate(zip(state["assessedNotes"], rows, strict=True))
@@ -115,6 +121,29 @@ def project(state, answer):
     return claims
 
 
+def checked_intervals(prose, passages):
+    """Mask only the two verified endpoints in the comparison copy of the claim."""
+    from decimal import Decimal
+    interval = re.compile(r"(?<![\w.,+-])(\d+(?:\.\d+)?)\s*[–−—-]\s*(\d+(?:\.\d+)?)"
+                          r"\s+cal\.?\s+ka\b")
+    equivalent = set()
+    for passage in passages:
+        for pair in interval.findall(passage):
+            if any(len(part) > 18 for part in pair):
+                continue
+            endpoints = [Decimal(part) * 1000 for part in pair]
+            if all(value == int(value) for value in endpoints):
+                equivalent.add(tuple(str(int(value)) for value in endpoints))
+    years = r"(\d{1,3}(?:[ \u00a0\u202f]\d{3})+|\d+)"
+    claim = re.compile(r"\bil y a entre " + years + " et " + years + r" ans\b", re.I)
+
+    def verify(match):
+        pair = tuple("".join(part.split()) for part in match.groups())
+        return " " if pair in equivalent else match.group()
+
+    return claim.sub(verify, prose)
+
+
 def review(state, claims, projected):
     """Check exact grants, cited excerpts, subject overlap and numerical support."""
     from discovery import _terms
@@ -147,7 +176,7 @@ def review(state, claims, projected):
             cited = " ".join(passages)
             # English source passages and French prose need not share vocabulary.
             source = re.sub(r"(?<=\d),(?=\d{3}\b)", "", cited)
-            require(numbers(claim["text"]) <= numbers(source) | numbers(cited),
+            require(numbers(checked_intervals(claim["text"], passages)) <= numbers(source) | numbers(cited),
                     "Figure missing from the cited passages.", 409)
             reasons.append("Contrôle automatique des références et des chiffres dans les passages consultés.")
         else:
@@ -175,6 +204,10 @@ def validate(state, claims, original):
     used = [i for i, key in enumerate(state["evidence"]) if key in refs]
     require(len({state["notes"][i]["origin"] for i in used}) >= 2
             and any(notes[i]["lens"] == "primary" for i in used), "Insufficient independent sources.", 409)
+    if original is None:
+        require(state.get("agentReceipt") and state["target"]["revision"] == 0,
+                "Missing original edition.", 409)
+        original = dict(lead="", sections=[])
     headings = {section["heading"].casefold() for section in original["sections"]}
     seen = {section["text"] for section in original["sections"]}
     require(len(claims) > 1 and not claims[0].get("heading") and claims[0]["text"] not in original["lead"],

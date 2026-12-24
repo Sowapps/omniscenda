@@ -1,5 +1,9 @@
 # Reader and page evolution
 
+## Mixed catalogue export
+
+Verify both languages against the explicit article and source grants of the delivered catalogue. Include eligible originals and exclude the project sample and restricted editions. Check actual identities, prose and references on export. A readable edition alone never implies reusable material.
+
 ## Measurement evidence after enrichment
 
 Test enriched catalogue editions in both search languages and recheck the complete visible paragraph against the revision-qualified source. Only explicitly reviewed revisions may carry a prose-derived condition. Reject altered leads and uncited measurements. Exercise installed enrichment against the actual edition including its earlier history.

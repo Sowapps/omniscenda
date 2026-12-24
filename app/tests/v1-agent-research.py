@@ -20,6 +20,31 @@ fixture = runpy.run_path(str(Path(__file__).with_name("v1-study.py")))
 
 
 class Connector(unittest.TestCase):
+    def test_calibrated_intervals_require_exact_units_and_both_endpoints(self):
+        from v1_note_composition import checked_intervals
+        prose = "16 personnes il y a entre 7 200 et 4 000 ans, puis 5 900 habitants."
+        self.assertEqual(checked_intervals(prose, ["dated 7.2–4.0 cal. ka"]),
+                         "16 personnes  , puis 5 900 habitants.")
+        for invalid in (["7.2–4.0 km"], ["7.2–4.1 cal. ka"], ["7.2–", "4.0 cal. ka"],
+                        ["7.2001–4.0 cal. ka"], ["4.0–7.2 cal. ka"]):
+            self.assertEqual(checked_intervals(prose, invalid), prose)
+
+    def test_search_terms_and_failed_reads(self):
+        from urllib.parse import unquote
+        desk = research.ResearchDesk(SimpleNamespace(identity=dict(title="Sample"),save=lambda **kw:None))
+        with patch.object(research.literature, "index_site", return_value=SimpleNamespace(deadline=float("inf"))) as site, \
+             patch.object(research.literature, "index_data", return_value=b'{"resultList":{"result":[]}}') as get:
+            for phrase in ("Sample habitat water", "Other subject"):
+                self.assertEqual(desk.dispatch("os_search",dict(focus=phrase))["results"],[])
+            self.assertEqual(site.call_count,1)
+            self.assertIn('TITLE_ABS:"Sample" AND (TITLE_ABS:"habitat" OR TITLE_ABS:"water")',
+                          unquote(get.call_args_list[0].args[1]))
+            self.assertIn('TITLE_ABS:"Other subject"',unquote(get.call_args_list[1].args[1]))
+        desk.tried.update(str(i) for i in range(10))
+        with patch.object(research,"load_host",return_value=([],{},[])) as load:
+            desk.dispatch("os_read",dict(document="https://another.example.org/",focus="habitat"))
+            load.assert_called_once()
+
     def test_numeric_bibliography_boundaries(self):
         xml = research.literature
         node = xml.ElementTree.fromstring(
@@ -70,44 +95,115 @@ class Connector(unittest.TestCase):
     def test_no_arbitrary_fetch_or_fabricated_reference(self):
         desk = research.ResearchDesk(SimpleNamespace(identity=dict(title="Sample"),save=lambda **kw:None))
         with patch.object(research,"load_host",side_effect=AssertionError):
-            for bad in ("https://localhost/", "PMC3", "../", "file:///"):
+            for bad in ("https://localhost/", "https://127.0.0.1/", "https://169.254.169.254/",
+                        "https://user@sample.org/", "https://sample.org:8040/", "https://forge.sowapps.com/",
+                        "../", "file:///"):
                 self.assertIn("error",desk.dispatch("os_read",dict(document=bad,focus="test")))
         part = dict(text="Sample",references=["PMC3-0"])
         with self.assertRaises(Problem):
-            research.selected_documents(desk,dict(lead=part,sections=[dict(body=part)],unsafe=""))
+            research.selected_documents(desk.reads,dict(lead=part,sections=[dict(body=part)],unsafe=""))
 
 
 class Agent(fixture["StudyFixture"]):
     def test_agent_to_publication(self):
-        title=self.article["title"]
-        scope=dict(title=title,target=dict(id=self.article["id"],revision=self.article["revision"]),limit=1)
+        self.exercise(self.article["title"], self.article["id"], self.article["revision"])
+
+    def test_index_outage_with_agent_chosen_sources(self):
+        self.exercise("Lac des essais", "new-lake", 0, direct=True)
+
+    def test_connection_pins_checked_address_and_rejects_mixed_dns(self):
+        import socket
+        from collections import Counter
+        from v1_library import PublicSite
+        site = PublicSite("public.example.org", Counter())
+        def row(ip):
+            return socket.AF_INET, socket.SOCK_STREAM, 6, "", (ip,443)
+        with patch.object(socket, "getaddrinfo", return_value=[row("8.8.8.8")]) as lookup:
+            con = site.connection(5)
+            self.assertEqual(con.host, site.host)
+            lookup.return_value.append(row("10.0.0.1"))
+            with patch.object(socket, "socket") as sock:
+                con._create_connection((site.host,443),5,None)
+                sock.return_value.connect.assert_called_once_with(("8.8.8.8",443))
+            self.assertEqual(lookup.call_count,1)
+            with self.assertRaises(research._Refusal):
+                site.connection(5)
+            lookup.return_value = [(socket.AF_INET6, socket.SOCK_STREAM, 6, "", ("64:ff9b::7f00:1",443,0,0))]
+            with self.assertRaises(research._Refusal):
+                site.connection(5)
+        from discovery import _publisher_url
+        self.assertIsNone(_publisher_url(site.host,site.root,"https://other.example.org/"))
+        self.assertIsNone(_publisher_url(site.host,site.root,"//127.0.0.1/"))
+
+    def test_inaccessible_full_text_costs_no_turn(self):
+        scope = dict(title="Lac des essais", target=dict(id="new-lake", revision=0), limit=1)
+        investigate.prepare(self.home, scope)
+        team, config = investigate.authorize(self.home, scope)
+        study = self.enterContext(Investigation(self.home, **scope))
+        raw = json.dumps(dict(resultList=dict(result=[
+            dict(pmcid=f"PMC{i}",isOpenAccess="Y",title=f"Survey {i}") for i in [3,4]]))).encode()
+        with patch.object(research.literature, "index_site", return_value=None), \
+             patch.object(research.literature, "index_data", return_value=raw), \
+             patch.object(research, "load_host", return_value=([],{"article-license":1},[])):
+            self.assertFalse(research.acquire(study,team,config,check=True)["ready"])
+        self.assertEqual(study.remaining(), 1)
+        self.assertEqual(diagnose(study.state)["probe"]["errors"], {"document/article-license":4})
+        self.assertNotIn("agentActions", study.state)
+
+    def test_title_only_to_publication(self):
+        self.exercise("Lac des essais", "new-lake", 0)
+
+    def exercise(self, title, identifier, revision, direct=False):
+        scope=dict(title=title,target=dict(id=identifier,revision=revision),limit=1)
         investigate.prepare(self.home,scope)
         team, config = investigate.authorize(self.home,scope)
         study=self.enterContext(Investigation(self.home,**scope))
         def fake_index(*args):
+            if direct:
+                raise research._Refusal("transport-timeout")
+            self.assertIn("observation", args[-1])
             return json.dumps(dict(resultList=dict(result=[
                 dict(pmcid=f"PMC{i}",isOpenAccess="Y",title=f"{title} - Survey {i}")
                 for i in [3,4]]))).encode()
-        def fake_load(args):
+        def fake_load(args, *, public=False):
             url=args[1][0]
+            if direct:
+                self.assertTrue(public)
+                return [dict(url=url,document=digest(url),title=args[0],accessed="2026-01-01",
+                             paragraphs=[("Intro","Private web words with 3,500 samples."),
+                                         ("Findings","Private web words with results.")])],{},[]
             key=research.literature.accession(url)
             return [dict(url=url,document=digest(url),license=["https://creativecommons.org/licenses/by/4.0/"],
                          title=f"Survey {key}",accessed="2026-01-01",bibliography=dict(pmc=key,doi=f"10.1111/{key}"),
                          paragraphs=[("Methods",f"{title} study of 3,500 samples for {key}."),
                                      ("Results",f"Results of the survey for {key}.")])],{},[]
         def invoke(prompt,schema,model,effort,seconds,*,research,usage,telemetry):
-            self.assertNotIn("notes",json.loads(prompt))
+            data = json.loads(prompt)
+            self.assertNotIn("notes",data)
+            if revision == 0:
+                self.assertEqual(set(data), {"task","title"})
+                self.assertEqual(data["title"],title)
             adapter._request(prompt,schema,model,effort,seconds)
-            rows=research.dispatch("os_search",dict(focus="observation"))["results"]
+            self.assertFalse(research.sent)
+            self.assertFalse(research.documents)
+            self.assertEqual(research.history,[])
+            result=research.dispatch("os_search",dict(focus="observation"))
+            if direct:
+                self.assertEqual(result["error"],"transport-timeout")
+                addresses=["https://a.example.org/field?id=1", "https://a.example.org/field?id=2"]
+            else:
+                addresses=[r["document"] for r in result["results"]]
             refs=[]
-            for row in rows:
-                reply=research.dispatch("os_read",dict(document=row["document"],focus="observation"))
+            sources=[]
+            for address in addresses:
+                reply=research.dispatch("os_read",dict(document=address,focus="observation"))
+                sources.append(dict(source=reply["source"],role="primary",assessment="Étude de terrain."))
                 refs.extend(sorted(reply["passages"],reverse=True))
             usage.update(requests=1,total_tokens=200)
             result=dict(lead=dict(text="Une étude portant sur 3 500 échantillons.",references=refs[:2]),
                         sections=[dict(heading="Résultat observé",
                                        body=dict(text="Observation vérifiable et précise.",references=refs[2:]))],
-                        limits=[],unsafe="")
+                        sources=sources,limits=[],unsafe="")
             self.assertTrue(adapter._matches(result,schema))
             return result
         with patch.object(research.literature,"index_site",return_value=None), \
@@ -115,11 +211,30 @@ class Agent(fixture["StudyFixture"]):
              patch.object(research,"load_host",side_effect=fake_load), \
              patch.object(adapter,"invoke",side_effect=AssertionError):
             self.assertEqual(research.acquire(study,team,config,preview=True)["remaining"],1)
-            with patch("v1_study_campaign.publish",side_effect=InterruptedError):
+            if direct:
+                self.assertFalse(research.acquire(study,team,config,check=True)["ready"])
+                from v1_investigation import public_status
+                self.assertNotIn("research-unavailable",public_status(study.state)["blockers"])
+            with patch.object(research, "selected_documents", side_effect=InterruptedError):
                 with self.assertRaises(InterruptedError):
                     research.acquire(study,team,config,invoke=invoke)
-            with patch.dict(study.state["agentDocuments"][0]["passages"],{"PMC3-0":["Results","Changed"]}):
+            study.state = json.loads(study.path.read_bytes())
+            self.assertTrue(study.state["agentReads"])
+            self.assertNotIn("Private web words",str(study.state))
+            turn = study.state["turns"][0]
+            with patch.dict(turn["reply"]["lead"], text="Changed"):
                 with self.assertRaises(Problem):
+                    research.acquire(study,team,config,invoke=self.fail)
+            with patch("v1_study_campaign.publish",side_effect=InterruptedError), \
+                 patch.object(research,"load_host",side_effect=AssertionError):
+                with self.assertRaises(InterruptedError):
+                    research.acquire(study,team,config,invoke=self.fail)
+            self.assertIsNone(study.state["agentReads"])
+            passages = study.state["agentDocuments"][0]["passages"]
+            for target, change in [(passages, {next(iter(passages)):["Results","Changed"]}),
+                                   (turn["reply"]["lead"], {"text":"Changed"}),
+                                   (study.state["agentActions"][1], {"address":"https://other.example.org/"})]:
+                with patch.dict(target,change), self.assertRaises(Problem):
                     research.verified(study)
             study.state = json.loads(study.path.read_bytes())
             self.assertTrue(research.verified(study))
@@ -127,6 +242,10 @@ class Agent(fixture["StudyFixture"]):
             self.assertEqual(result["status"],"published",result)
             self.assertEqual(research.acquire(study,team,config,invoke=self.fail),result)
         self.assertEqual(result["actual"],1)
+        if revision == 0:
+            self.assertEqual(result["articleRevision"], 1)
+            self.assertNotEqual(result["article"], identifier)
+            self.assertNotIn("enrich", study.state["plan"])
         self.assertEqual(len(study.state["turns"]),1)
         info=diagnose(study.state)
         from v1_investigation import public_status
@@ -138,7 +257,13 @@ class Agent(fixture["StudyFixture"]):
         self.assertEqual(summary["composition"]["audit"],"pending")
         self.assertEqual(summary["liveResearch"]["opened"],2)
         self.assertEqual(summary["questionsWithBasis"],2)
-        self.assertEqual(info["observedSearches"],1)
+        self.assertEqual(info["observedSearches"],0 if direct else 1)
+        if direct:
+            self.assertNotIn("Private web words",str(study.state))
+            self.assertEqual(info["probe"]["errors"], {"index/transport-timeout":2})
+            self.assertEqual({doc["url"] for doc in study.state["agentDocuments"]},
+                             {"https://a.example.org/field?id=1","https://a.example.org/field?id=2"})
+        self.assertEqual(summary["liveResearch"]["toolCalls"],3)
         self.assertEqual(info["documents"]["opened"],2)
         for k in ("out","receipts"):
             (self.temp/k).mkdir()

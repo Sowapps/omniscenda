@@ -33,6 +33,43 @@ class CreationStudy(StudyFixture):
         return ("--source", "disposable", "--outbox", str(self.temp / "out"),
                 "--receipts", str(self.temp / "receipts"))
 
+    def test_single_request_run(self):
+        from v1_investigation import read_private, study_path
+        self.scope["limit"] = 1
+        self.assertEqual(self.cli("prepare")["calls"],0)
+
+        def fetch(item, *, public):
+            host, (url,), _ = item
+            self.assertTrue(public)
+            return [dict(url=url,document=sha256(url.encode()).hexdigest(),title=host,accessed="2026-01-01",
+                         paragraphs=[("Intro","Original field observations.")])],{},[]
+
+        def author(prompt,schema,model,effort,seconds,*,research,usage,telemetry,quota):
+            self.assertEqual(set(json.loads(prompt)), {"task","title"})
+            reads = [research.dispatch("os_read",dict(focus="land",document="https://"+h+".example.org/"))
+                     for h in ("first","second")]
+            refs = [next(iter(row["passages"])) for row in reads]
+            usage.update(requests=1,total_tokens=200)
+            return dict(lead=dict(text="Un observatoire de vallée.",references=refs),
+                        sections=[dict(heading="Milieu naturel",
+                                       body=dict(text="Observations locales.",references=refs))],
+                        sources=[dict(source=row["source"],role="primary",assessment="Observations de terrain.")
+                                 for row in reads],limits=[],unsafe="")
+
+        with patch("v1_agent_research.load_host",side_effect=fetch), \
+             patch("v1_scholar.index_site",side_effect=AssertionError), \
+             patch("model_adapter.invoke",side_effect=author) as invoke:
+            result = self.cli("run")
+            self.assertEqual((result["phase"],result["calls"]), ("published",1))
+            self.assertEqual(self.cli("run"),result)
+            self.assertEqual(self.cli("agent"),result)
+            with self.assertRaises(Problem):
+                self.cli("run", title="Different commission")
+            invoke.assert_called_once()
+        data = read_private(study_path(self.home, "general", self.scope["target"]))
+        self.assertEqual(len(data["agentDocuments"]),2)
+        self.assertEqual(self.cli("handoff", *self.handoff_options())["phase"],"published")
+
     def test_creation_through_cli_and_handoff(self):
         from v1_investigation import read_private, study_path
         from v1_public import snapshot
