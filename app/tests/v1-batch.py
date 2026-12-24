@@ -47,6 +47,28 @@ class Intake(unittest.TestCase):
                 batch.execute(self.home, self.parent, 1, 10, "prepare", {})
         self.assertIn('"calls":0', out.getvalue())
 
+    def test_stored_route_at_limit(self):
+        def answer(*args, usage, **kw):
+            usage.update(requests=1)
+            return dict(subjects=self.items, signal="none")
+        with Investigation(self.home, **self.parent) as study, patch("model_adapter.invoke", side_effect=answer) as fake:
+            batch.route(study, self.request, 1)
+            del study.state["subjects"]
+            self.assertEqual(batch.route(study, self.request, 1), self.items)
+            del study.state["subjects"]
+            study.state["turns"][0]["status"] = "failed"
+            with self.assertRaises(Problem):
+                batch.route(study, self.request, 1)
+            fake.assert_called_once()
+
+    def test_contradictory_dispatch(self):
+        from v1_study_recovery import dispatch_count
+        row = dict(status="failed", stage="editorial-author-1", telemetry=dict(dispatch_confirmed=True))
+        for value in (True, 0, 2, None, "1"):
+            with self.assertRaises(Problem):
+                dispatch_count([dict(row, usage={"requests": value})])
+        self.assertEqual(dispatch_count([row, dict(row, usage={"requests": 1})]), 2)
+
     def test_duplicate(self):
         with self.assertRaises(Problem):
             batch.validate(dict(subjects=self.items*2))

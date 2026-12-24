@@ -487,6 +487,11 @@ def consolidate(study):
             "Give URLs in omission notes for any further original evidence needed.")
     payload = dict(subject=state["title"], checklist=state["questions"], priorFindings=state["assessment"]["questions"],
                    researchNeeds=issues, additions=sorted(new), task=task, accessDate=datetime.now(timezone.utc).date().isoformat())
+    if state.get("editorialNeeds"):
+        payload["editorialFindings"] = state["editorialNeeds"]
+        payload["task"] += (
+            " These findings are research questions, never evidence. Seek documentary support for each "
+            "unresolved issue. Preserve what is established and distinguish genuine uncertainty.")
     reply, events = consult(study, "study-consolidate-"+batch, "author", payload, NOTES, seconds=480, selection=material)
     notes = bind_notes(reply["sources"], events)
     if not notes or not any(n["url"] in new for n in notes):

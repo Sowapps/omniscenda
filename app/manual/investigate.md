@@ -63,3 +63,11 @@ The health scope adds explicit educational, population, currency, reuse and safe
 ## Terminal failures
 
 Use inspect-failure with the original commission to preview a private study that ended in the executing phase. The reconcile action confirms the exact stopped job through O16 and W04 when the terminal W10 report, dispatch receipts and absence of effects agree. It never issues a replacement request. A missing terminal report, unknown charge or downstream effect requires separate reconciliation. Provider token counts can be missing even when dispatch was acknowledged. A dedicated study shares a bounded window of up to 25 minutes for writing, revisions, review and validation. Every request remains subject to current grants and source-use checks.
+
+## Specialist publications
+
+OS uses the [Europe PMC web service](https://europepmc.org/RestfulWebService) as a discovery index for educational health requests. It sends a constrained, routed subject query, never a case description or the full original request. A search hit supplies only a candidate identifier. Check the original article identity, permitted licence, factual evidence, currency, applicability, underlying study and editorial independence before using any finding. Explicitly restricted works are unavailable even where indexed.
+
+Access uses the usual HTTPS client identity and publisher rules. A shared wait under var/cache/research-pacing enforces supported integer crawl delays up to ten seconds on the same host. Unsupported rates, exhausted budgets, unconfirmed access policy, denied URLs and unavailable hosts remain unavailable. Discovery counts and refusals are distinct from reviewed notes. Use the index action to inspect the number of documents reached without dispatching a provider.
+
+When an actual coverage gap needs additional research, OS keeps the objections and completed round and returns to collection. With at least five remaining requests the run can consolidate, independently assess the new evidence and commission a new version. If no substantive addition is available, the dossier stays open. Use repair on a reconciled case only after confirming the budget. A research round cannot clear an editorial vote, a rights refusal, an applied decision or an unresolved effect.

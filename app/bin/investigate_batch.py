@@ -52,7 +52,8 @@ def commission(request, total, pilot):
 
 def route(batch, request, pilot):
     if "subjects" not in batch.state:
-        require(len(batch.state["turns"]) < pilot, "Pilot capacity exhausted.", 409)
+        recorded = any(t["stage"] == "study-route" and t["status"] == "done" for t in batch.state["turns"])
+        require(recorded or len(batch.state["turns"]) < pilot, "Pilot capacity exhausted.", 409)
         reply, _ = batch.turn("study-route", "author", canonical(dict(task=TASK, request=request)), ROUTE)
         batch.save(request=request, subjects=validate(reply), reservations={}, pilot=pilot, phase="routed")
     return batch.state["subjects"]

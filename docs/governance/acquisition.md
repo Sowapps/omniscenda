@@ -8,6 +8,7 @@ Before integrating acquisition changes, the supervisor reconciles the relevant t
 | A subject already exists | Report the collision before model dispatch | study.test_creation_collision_prevents_dispatch |
 | A new subject is accepted | First edition, decision and export agree | study.test_creation_through_cli_and_handoff |
 | A reviewer asks for corrections and a validator raises another issue | The writer receives both findings in sequence. New independent votes apply only to the corrected edition | study.test_two_corrections_one_publication |
+| The writer lacks evidence | Retain every finding, close only a settled attempt and return to research | study.test_missing_evidence_goes_back_to_research |
 | The description is inadequate | Return its reason to the writer independently of the rest of the article | study.test_correct_incomplete_lead_before_review |
 | The same rejected article is returned | Stop duplicate spending and preserve unfinished work | study.test_no_retry_of_identical_draft |
 | Final approval is missing | No article or handoff | study.test_creation_refusal_prevents_article_and_handoff |

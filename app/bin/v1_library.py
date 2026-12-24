@@ -106,12 +106,15 @@ def load_host(item):
     profile = seeds()
     reports = Counter()
     pages = []
-    site = _Site(host, reports)
+    import v1_scholar as scholar
+    site = _Site(host, reports, research=True)
+    if host == scholar.HOST:
+        site.deadline = monotonic() + 180
     site.page_limit = MAX_BYTES_PER_HOST
     rules = site.try_get(site.root + "robots.txt", {"text/plain"}, robots=True)
     if rules is not None:
         try:
-            site.robots = _Robots(rules[1])
+            site.robots = _Robots(rules[1], research=True)
         except _Refusal as error:
             reports[(host, str(error))] += 1
     if site.robots is not None:
@@ -119,6 +122,14 @@ def load_host(item):
             terms = _terms(topic) | _terms(" ".join(region(topic).get("keywords", [])))
             urls = [u for u in urls if u != site.root] + _hints(site, terms)[:3]
         for url in dict.fromkeys(urls):
+            if scholar.FULL.fullmatch(url):
+                response = site.try_get(url, scholar.KINDS)
+                if response:
+                    try:
+                        pages.append(scholar.article(response))
+                    except _Refusal as error:
+                        reports[(host, str(error))] += 1
+                continue
             if is_report(url):
                 response = site.try_get(url, {"application/pdf"})
                 if response is not None:
@@ -279,6 +290,9 @@ def research_pages(study, extra=()):
         scope = study.state.get("brief", {}).get("commission")
         add(starters(study.identity["title"], scope) if scope else starters(study.identity["title"]))
         add(region(study.identity["title"]).get("catalogues", []))
+        if scope and scope.get("domain") == "health":
+            from v1_scholar import locate
+            add(locate(study, scope))
     for survey in ("blind", "discovery"):
         if survey in study.state:
             add(requested([r["url"] for r in study.state[survey]["leads"]]))
@@ -402,7 +416,7 @@ def excerpts(pages, query, *, limit=100000, required=None):
         require(pinned.keys() <= {i for i, _, _ in snippets}, "Missing paragraph.", 409)
         if snippets:
             out.append(dict(url=page["url"], title=page["title"], passages=sorted(snippets),
-                            links=list(page["links"])[:12]))
+                            links=list(page["links"])[:12], **({"license": page["license"]} if page.get("license") else {})))
     return out
 
 

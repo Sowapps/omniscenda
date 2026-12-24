@@ -16,6 +16,7 @@ wall-clock budget. The byte budgets measure response bodies read by this tool.
 """
 
 from collections import Counter
+from contextlib import contextmanager
 from datetime import datetime, timezone
 from email.message import Message
 from hashlib import sha256
@@ -30,6 +31,7 @@ from urllib.parse import quote, unquote, urljoin, urlsplit, urlunsplit
 from xml.etree import ElementTree
 
 from media_transport import MAX_REPORT_BYTES
+from v1_pacing import MAX_DELAY, REFUSED, PacingRefusal, request_window
 
 
 PUBLISHERS = {
@@ -124,9 +126,13 @@ def _rule_matches(pattern, path):
 
 
 class _Robots:
-    def __init__(self, body=b""):
+    def __init__(self, body=b"", *, research=False):
         self.sitemaps = []
         self.rules = []
+        self.crawl_delay = 0
+        directives = {"allow", "disallow", "crawl-delay", "request-rate"}
+        if research:
+            directives.add("visit-time")
         agents, records, groups = [], [], []
         try:
             lines = body.decode("utf-8-sig").splitlines()
@@ -142,7 +148,7 @@ class _Robots:
                     groups.append((agents, records))
                     agents, records = [], []
                 agents.append(value.lower())
-            elif agents and key in {"allow", "disallow", "crawl-delay", "request-rate"}:
+            elif agents and key in directives:
                 records.append((key, value))
         groups.append((agents, records))
         agent = AGENT.lower()
@@ -152,10 +158,21 @@ class _Robots:
             if agent not in names:
                 continue
             for key, value in rules:
+                if research and key == "crawl-delay":
+                    if not value.isascii() or not value.isdecimal():
+                        raise _Refusal("robots-crawl-delay-format")
+                    seconds = value.lstrip("0")
+                    if not seconds or len(seconds) > len(str(MAX_DELAY)):
+                        raise _Refusal("robots-crawl-delay-range")
+                    delay = int(seconds)
+                    if delay > MAX_DELAY:
+                        raise _Refusal("robots-crawl-delay-range")
+                    self.crawl_delay = max(self.crawl_delay, delay)
+                    continue
+                if key in {"crawl-delay", "request-rate", "visit-time"} and (research or value):
+                    raise _Refusal("robots-rate-directive")
                 if not value:
                     continue
-                if key in {"crawl-delay", "request-rate"}:
-                    raise _Refusal("robots-rate-directive")
                 if not value.startswith("/"):
                     raise _Refusal("robots-rule")
                 pattern = _uri_octets(value)
@@ -170,10 +187,11 @@ class _Robots:
 
 
 class _Site:
-    def __init__(self, host, reports):
+    def __init__(self, host, reports, *, research=False):
         self.host = host
         self.root = "https://" + host + "/"
         self.reports = reports
+        self.research = research
         self.attempts = 0
         self.page_limit = MAX_PAGE_BYTES
         self.remaining = {"discovery": MAX_BYTES_PER_HOST, "report": MAX_REPORT_BYTES}
@@ -187,6 +205,26 @@ class _Site:
         if remaining <= 0:
             raise _Refusal("time-budget")
         return remaining
+
+    @contextmanager
+    def _request_window(self, robots):
+        if not self.research:
+            yield None
+            return
+        delay = None if robots else self.robots.crawl_delay
+        try:
+            with request_window(self.host, self.deadline, crawl_delay=delay) as policy:
+                yield policy
+            self._time_left()
+        except PacingRefusal as error:
+            raise _Refusal(str(error)) from error
+
+    @staticmethod
+    def _observe_robots(policy, body):
+        if policy is not None:
+            # Publish the policy before a concurrent reader can send any request.
+            policy.delay = REFUSED
+            policy.delay = _Robots(body, research=True).crawl_delay
 
     def _body(self, response, ceiling, budget, byte_limit):
         size = response.getheader("Content-Length")
@@ -217,72 +255,86 @@ class _Site:
 
     def get(self, url, kinds, *, robots=False):
         report = not robots and kinds == {"application/pdf"}
-        budget = "report" if report else "discovery"
-        byte_limit = "pdf-byte-budget" if report else "byte-budget"
+        xml_report = (self.research and not robots and kinds == {"text/xml", "application/xml"}
+                      and self.host == "www.ebi.ac.uk" and url.endswith("/fullTextXML"))
+        budget = "report" if report or xml_report else "discovery"
+        byte_limit = "pdf-byte-budget" if report else ("xml-byte-budget" if xml_report else "byte-budget")
         for hop in range(MAX_REDIRECTS + 1):
             if self.attempts >= MAX_REQUESTS_PER_HOST:
                 raise _Refusal("request-budget")
             if self.remaining[budget] == 0:
                 raise _Refusal(byte_limit)
             path = urlsplit(url).path
+            if urlsplit(url).query:
+                if not getattr(self, "research", False) or url != getattr(self, "index_request", None):
+                    raise _Refusal("search-scope")
+                path += "?" + urlsplit(url).query
             if not robots and (self.robots is None or not self.robots.allows(path)):
                 raise _Refusal("robots-disallow")
-            timeout = min(TIMEOUT, self._time_left())
-            self.attempts += 1
-            connection = HTTPSConnection(self.host, timeout=timeout)
-            try:
-                connection.request("GET", path, headers={
-                    "User-Agent": AGENT, "Accept-Encoding": "identity",
-                    "Accept": ", ".join(sorted(kinds)), "Connection": "close",
-                })
-                with connection.getresponse() as response:
-                    status = response.status
-                    if status in REDIRECTS:
-                        if hop == MAX_REDIRECTS:
-                            raise _Refusal("redirect-budget")
-                        target = _publisher_url(self.host, url, response.getheader("Location"))
-                        if target is None:
-                            raise _Refusal("redirect-scope")
-                        url = target
-                        continue
-                    if robots and status in {404, 410}:
-                        return url, b"", None, ""
-                    if status != 200:
-                        if status == 429 or response.getheader("Retry-After") is not None:
-                            self.halted = True
-                        raise _Refusal(f"http-{status}")
-                    if response.getheader("Content-Encoding", "identity").lower() != "identity":
-                        raise _Refusal("response-encoding")
-                    transfer = response.getheader("Transfer-Encoding")
-                    if transfer is not None and (
-                        transfer.lower() != "chunked"
-                        or response.getheader("Content-Length") is not None
-                    ):
-                        raise _Refusal("response-framing")
-                    mime = Message()
-                    mime["Content-Type"] = response.getheader("Content-Type", "")
-                    if mime.get_content_type() not in kinds or not mime["Content-Type"]:
-                        raise _Refusal("response-type")
-                    directives = response.getheader("X-Robots-Tag", "")
-                    ceiling = MAX_ROBOTS_BYTES if robots else self.page_limit
-                    if report:
-                        if PUBLISHER_EXCLUSION.search(directives.lower()):
-                            raise _Refusal("pdf-publisher-exclusion")
-                        if response.getheader("Content-Range") is not None:
+            with self._request_window(robots) as pacing:
+                timeout = min(12 if xml_report else TIMEOUT, self._time_left())
+                self.attempts += 1
+                connection = HTTPSConnection(self.host, timeout=timeout)
+                try:
+                    connection.request("GET", path, headers={
+                        "User-Agent": AGENT, "Accept-Encoding": "identity",
+                        "Accept": ", ".join(sorted(kinds)), "Connection": "close",
+                    })
+                    with connection.getresponse() as response:
+                        if pacing is not None:
+                            self._time_left()
+                        status = response.status
+                        if status in REDIRECTS:
+                            if hop == MAX_REDIRECTS:
+                                raise _Refusal("redirect-budget")
+                            target = _publisher_url(self.host, url, response.getheader("Location"))
+                            if target is None:
+                                raise _Refusal("redirect-scope")
+                            url = target
+                            continue
+                        if robots and status in {404, 410}:
+                            self._observe_robots(pacing, b"")
+                            return url, b"", None, ""
+                        if status != 200:
+                            if status == 429 or response.getheader("Retry-After") is not None:
+                                self.halted = True
+                            raise _Refusal(f"http-{status}")
+                        if response.getheader("Content-Encoding", "identity").lower() != "identity":
+                            raise _Refusal("response-encoding")
+                        transfer = response.getheader("Transfer-Encoding")
+                        if transfer is not None and (
+                            transfer.lower() != "chunked"
+                            or response.getheader("Content-Length") is not None
+                        ):
                             raise _Refusal("response-framing")
-                        ceiling = MAX_REPORT_BYTES
-                    data = self._body(response, ceiling, budget, byte_limit)
-                    return url, data, mime.get_content_charset(), directives
-            except socket.gaierror as error:
-                raise _Refusal("transport-dns") from error
-            except ssl.SSLError as error:
-                raise _Refusal("transport-tls") from error
-            except TimeoutError as error:
-                raise _Refusal("transport-timeout") from error
-            except (HTTPException, OSError) as error:
-                raise _Refusal("transport") from error
-            finally:
-                connection.close()
+                        mime = Message()
+                        mime["Content-Type"] = response.getheader("Content-Type", "")
+                        if mime.get_content_type() not in kinds or not mime["Content-Type"]:
+                            raise _Refusal("response-type")
+                        directives = response.getheader("X-Robots-Tag", "")
+                        ceiling = MAX_ROBOTS_BYTES if robots else self.page_limit
+                        if xml_report and response.getheader("Content-Range") is not None:
+                            raise _Refusal("response-framing")
+                        if report:
+                            if PUBLISHER_EXCLUSION.search(directives.lower()):
+                                raise _Refusal("pdf-publisher-exclusion")
+                            if response.getheader("Content-Range") is not None:
+                                raise _Refusal("response-framing")
+                            ceiling = MAX_REPORT_BYTES
+                        data = self._body(response, ceiling, budget, byte_limit)
+                        if robots:
+                            self._observe_robots(pacing, data)
+                        return url, data, mime.get_content_charset(), directives
+                except socket.gaierror as error:
+                    raise _Refusal("transport-dns") from error
+                except ssl.SSLError as error:
+                    raise _Refusal("transport-tls") from error
+                except TimeoutError as error:
+                    raise _Refusal("transport-timeout") from error
+                except (HTTPException, OSError) as error:
+                    raise _Refusal("transport") from error
+                finally:
+                    connection.close()
         raise _Refusal("redirect-budget")
 
     def try_get(self, url, kinds, *, robots=False):

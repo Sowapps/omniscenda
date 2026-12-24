@@ -1,0 +1,134 @@
+"""Public literature discovery for routed studies. The index is not evidence."""
+from collections import Counter
+from datetime import datetime, timezone
+from hashlib import sha256
+import json
+import re
+from time import monotonic
+from urllib.parse import quote
+from xml.etree import ElementTree
+
+from discovery import _Site, _Refusal, _Robots, PUBLISHER_EXCLUSION
+
+HOST = "www.ebi.ac.uk"
+ROOT = f"https://{HOST}/europepmc/webservices/rest/"
+SEARCH = ROOT + "search"
+FULL = re.compile(re.escape(ROOT) + r"(PMC[1-9][0-9]{0,10})/fullTextXML")
+KINDS = {"text/xml", "application/xml"}
+
+
+def query(title):
+    words = " ".join(re.findall(r"[^\W_]+", title)[:12])
+    if not words or len(words) > 120:
+        raise _Refusal("index-subject")
+    phrase = f'TITLE_ABS:"{words}" AND OPEN_ACCESS:y AND (LICENSE:"cc by" OR LICENSE:"cc0")'
+    return SEARCH + "?query=" + quote(phrase, safe="") + "&format=json&pageSize=24"
+
+
+def candidates(raw, title):
+    from discovery import _terms
+    try:
+        records = json.loads(raw)["resultList"]["result"]
+        if not isinstance(records, list) or len(records) > 24:
+            raise ValueError
+        terms = _terms(title)
+        ranked = {}
+        for record in records:
+            key = record.get("pmcid", "")
+            if not isinstance(key, str) or not re.fullmatch("PMC[1-9][0-9]{0,10}", key):
+                continue
+            if record.get("isOpenAccess") != "Y":
+                continue
+            name = record.get("title", "")
+            score = len(terms & _terms(name))
+            if not score:
+                continue
+            rank = (score, bool(re.search(r"review|guideline|meta-analysis|recommendations", name, re.I)),
+                    str(record.get("pubYear", "")))
+            ranked[ROOT + key + "/fullTextXML"] = rank
+        return sorted(ranked, key=ranked.get, reverse=True)[:4]
+    except (AttributeError, KeyError, TypeError, RecursionError, ValueError):
+        raise _Refusal("index-format") from None
+
+
+def locate(study, scope):
+    from v1_research import seeds
+    if HOST not in seeds()["publishers"]:
+        return []
+    if "literature" in study.state:
+        return study.state["literature"]["leads"]
+    errors = Counter()
+    site = _Site(HOST, errors, research=True)
+    site.deadline = monotonic() + 85
+    leads = []
+    try:
+        robots = site.get(site.root+"robots.txt", {"text/plain"}, robots=True)
+        site.robots = _Robots(robots[1], research=True)
+        url = query(scope["english"])
+        site.index_request = url
+        final, data, _, restrictions = site.get(url, {"application/json"})
+        if final != url or PUBLISHER_EXCLUSION.search(restrictions.lower()):
+            raise _Refusal("index-excluded")
+        leads = candidates(data, scope["english"])
+    except _Refusal as error:
+        errors[(HOST, str(error))] += 1
+    receipt = dict(leads=leads, errors={key: n for (_,key),n in errors.items()})
+    if leads:
+        study.save(literature=receipt)
+    else:
+        study.save(literatureFailure=receipt)
+    return leads
+
+
+def article(response):
+    url, data, _, restrictions = response
+    match = FULL.fullmatch(url)
+    if not match or PUBLISHER_EXCLUSION.search(restrictions.lower()):
+        raise _Refusal("article-excluded")
+    if b"\x00" in data or re.search(br"<!\s*ENTITY", data, re.I):
+        raise _Refusal("article-format")
+    try:
+        root = ElementTree.fromstring(data.decode("utf-8-sig"))
+    except (ElementTree.ParseError, UnicodeError, ValueError, LookupError):
+        raise _Refusal("article-format") from None
+    meta = root.find("./front/article-meta")
+    if root.tag != "article" or meta is None:
+        raise _Refusal("article-format")
+    ids = {x.text for x in meta.findall("article-id") if x.get("pub-id-type") in ("pmc", "pmcid")}
+    if not {match[1], match[1][3:]} & ids:
+        raise _Refusal("article-identity")
+    licenses = meta.findall("./permissions/license")
+    license_links = set()
+    for node in licenses:
+        values = [child.get("{http://www.w3.org/1999/xlink}href", "") for child in node.iter()]
+        values.extend(s for s in node.itertext() if s)
+        if any(re.search(r"non.?commercial|no.?derivatives|share.?alike|all rights reserved", v, re.I)
+               for v in values):
+            raise _Refusal("article-restricted")
+        links = {link for value in values for link in re.findall(
+            r"https?://creativecommons[.]org/[a-zA-Z0-9._/-]+", value)}
+        if not links:
+            raise _Refusal("article-license-missing")
+        if not all(re.fullmatch(
+                r"https?://creativecommons[.]org/(?:licenses/by/[1-4][.]0|publicdomain/zero/1[.]0)/?(?:legalcode)?", link)
+                for link in links):
+            raise _Refusal("article-license")
+        license_links.update(links)
+    if not license_links:
+        raise _Refusal("article-no-permissions")
+    def text(node):
+        return " ".join("".join(node.itertext()).split()) if node is not None else ""
+    paragraphs = []
+    for group, node in (("abstract", meta.find("abstract")), ("body", root.find("body"))):
+        if node is None:
+            continue
+        for n, paragraph in enumerate(node.iter("p"), 1):
+            value = text(paragraph)
+            if 40 <= len(value) <= 8192:
+                paragraphs.append((f"{match[1]} {group} {n}", value))
+    title = text(meta.find("./title-group/article-title"))
+    if not title or not paragraphs:
+        raise _Refusal("article-empty")
+    return dict(title=title[:450], url=url, rows=0, formats={}, links={}, paragraphs=paragraphs,
+                license=sorted(license_links), document=sha256(data).hexdigest(),
+                accessed=datetime.now(timezone.utc).isoformat(timespec="seconds"))

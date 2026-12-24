@@ -128,6 +128,9 @@ def execute(args):
         elif args.action == "settle":
             research.settle(study)
         elif args.action == "repair":
+            if study.state.get("plan"):
+                from v1_study_recovery import request_research
+                request_research(study, team)
             research.consolidate(study)
         elif args.action == "blind":
             research.blind(study)
@@ -141,8 +144,11 @@ def execute(args):
                 study.save(authorizedOriginal=current)
             if study.state["phase"] == "research":
                 research.research(study)
-            if study.state["phase"] == "review" and args.action == "run":
+            while study.state["phase"] == "review" and args.action == "run":
                 publish(study, team, config)
+                if (study.state.get("blocked") != "further-research" or study.remaining() < 5
+                        or not research.consolidate(study)):
+                    break
         elif args.action == "handoff":
             from v1_campaign import deliver
             from storage_path import storage_path

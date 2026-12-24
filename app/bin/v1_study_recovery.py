@@ -14,8 +14,10 @@ def dispatch_count(turns):
         old = (turn["status"] == "failed" and bool(turn.get("quotaBefore"))
                and {"context_window_tokens", "last_input_tokens", "last_total_tokens",
                     "compaction_events"} == set(metrics))
-        require(turn["status"] in ("done", "failed") and
-                (usage.get("requests") == 1 or metrics.get("dispatch_confirmed") is True or old),
+        requests = usage.get("requests")
+        confirmed = (type(requests) is int and requests == 1 if "requests" in usage
+                     else metrics.get("dispatch_confirmed") is True or old)
+        require(turn["status"] in ("done", "failed") and confirmed,
                 "Unknown provider dispatch. Preserve the pending receipt.", 409)
         count += 1
     require(count, "No confirmed dispatch.", 409)
@@ -46,7 +48,7 @@ def reconcile(study, *, apply=False):
                 and attempt["id"] == outcome["attemptId"] and attempt["hostId"] == outcome["generation"]
                 and report["worker"] == attempt["worker"] and report["jobId"] == job["id"]
                 and report["status"] == "reconcile" and report["phase"] == "executing"
-                and not report.get("resultId") and not job.get("effectReceipt") and not job.get("result")
+                and report.get("actual") in (None, count) and not report.get("resultId") and not job.get("effectReceipt") and not job.get("result")
                 and job["status"] in ("running", "stopped") and reservation["id"] == outcome["reservationId"]
                 and count <= reservation["amount"] and reservation["status"] in ("reserved", "uncertain", "settled")
                 and ctx.get("capacity", job["provider"], global_scope=True)["unit"] == "requests",
@@ -78,3 +80,55 @@ def reconcile(study, *, apply=False):
             "Incomplete recovery.", 409)
     study.save(reconciled=receipt, phase="held", blocked="further-research")
     return receipt
+
+
+def verify_closed(ctx, record):
+    """The one-shot programme ended without an applicable acquisition result."""
+    from v1_workers import reservation_for
+    plan, outcome = record["plan"], record["outcome"]
+    job = ctx.get("job", outcome["jobId"])
+    attempt = job["attempts"][-1]
+    require(job["planId"] == plan["id"] and job["planRevision"] == plan["revision"]
+            and attempt["id"] == outcome["attemptId"] and ctx.get("plan", plan["id"])["recurrence"] == "once",
+            "The original study job changed.", 409)
+    charge = reservation_for(ctx, job, attempt)
+    require(charge["status"] == "settled" and charge["id"] == outcome["reservationId"],
+            "Resolve the original reservation first.", 409)
+    if record.get("reconciled"):
+        require(job["status"] == "stopped" and not job.get("result") and not job.get("effectReceipt")
+                and attempt.get("effectState") == "none" and charge["actual"] == record["reconciled"]["requests"],
+                "Unsettled job effect.", 409)
+    else:
+        require(outcome.get("status") == "held" and job["status"] == "completed"
+                and charge["actual"] == outcome["actual"], "No confirmed incomplete assessment.", 409)
+        result = ctx.get("result", outcome["resultId"])
+        require(result.get("attemptId") == attempt["id"] and result["coverage"]["blocked"]
+                and not result.get("decisionId"), "Do not replace an applicable result.", 409)
+
+
+def request_research(study, team):
+    """Keep the original receipts and objections. Only new evidence can start another round."""
+    state = study.state
+    if state.get("blocked") == "further-research" and not state.get("plan"):
+        return
+    require(state["phase"] == "held" and state.get("plan")
+            and (state.get("reconciled") or state.get("further")), "No evidence request.", 409)
+    keys = ("plan", "outcome", "commissionedAt", "evidence", "preparation", "clearance",
+            "reconciled", "further", "editorialOffset")
+    record = {k:state[k] for k in keys if k in state}
+    team["author"]("O01", {}, precondition=lambda ctx: verify_closed(ctx, record))
+    turns = state["turns"][state.get("editorialOffset", 0):]
+    replies = [turn["reply"] for turn in turns if turn["stage"].startswith("editorial-")
+               and turn["status"] == "done"]
+    require(replies and all(r.get("signal") != "rights" for r in replies), "Source rights unresolved.", 409)
+    objections = [row for reply in replies[-3:] for row in reply.get("coverage", [])
+                  if row["status"] == "essential"]
+    gaps = [gap for reply in replies[-3:] for gap in reply.get("gaps", [])]
+    issues = [dict(theme="Editorial findings", questions=[r["question"] for r in objections] or state["essential"],
+                   leads=[])]
+    record["notes"] = state["notes"]
+    for key in keys:
+        state.pop(key, None)
+    study.save(rounds=state.get("rounds", []) + [record], pending=issues + state["assessment"]["repairs"],
+               editorialNeeds=dict(findings=objections, gaps=gaps), blocked="further-research",
+               editorialOffset=len(state["turns"]))

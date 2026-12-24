@@ -255,6 +255,18 @@ class FullStudy(StudyFixture):
             self.assertEqual(preview, reconcile(self.study, apply=True))
         self.assertEqual(len(self.study.state["turns"]), 2)
 
+    def test_missing_evidence_goes_back_to_research(self):
+        def respond(*args, **kwargs):
+            result = self.provider(*args, **kwargs)
+            result.update(signal="sources", gaps=["Une source originale manque."])
+            return result
+        outcome = publish(self.study, self.team, self.config, invoke=respond)
+        self.assertEqual(outcome["status"], "held")
+        self.assertEqual(self.study.state["blocked"], "further-research")
+        self.assertEqual(self.study.state["rounds"][0]["outcome"], outcome)
+        self.assertNotIn("plan", self.study.state)
+        self.assertEqual(len(self.study.state["turns"]), 2)
+
     def test_delivery(self):
         outcome = publish(self.study, self.team, self.config, invoke=self.provider)
         self.assertEqual(outcome["status"], "published", outcome)

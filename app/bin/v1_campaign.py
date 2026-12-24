@@ -255,6 +255,11 @@ class EditorialRun(Runner):
                     return reply
             if any(row["signal"] == "rights" for row in self.invoke.objections.values()):
                 return self.defer(reply, "Evidence rights require resolution.")
+            if any(row["signal"] in ("sources", "conflict") or
+                   row["signal"] == "coverage" and self.requires_correction(role)
+                   for role, row in self.invoke.objections.items()):
+                self.study.save(further=True)
+                return self.defer(reply, "Additional evidence requested. Preserve this private revision.")
             if min(self.reserved - self.actual, self.study.remaining()) < 3:
                 # A partially reviewed draft cannot carry approval into another attempt.
                 if len(self.verdicts) == 2:

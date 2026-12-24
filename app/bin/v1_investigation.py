@@ -66,7 +66,7 @@ def public_status(state, *, local=False):
                 blockers.append(key)
         if state.get("overflow"):
             blockers.append("overflow")
-        if state.get("blocked") in ("unchanged", "changed", "wording", "empty"):
+        if state.get("blocked") in ("unchanged", "changed", "wording", "empty", "further-research"):
             blockers.append(state["blocked"])
         if (state.get("blocked") == "capacity" or ceiling(state) - len(calls) < 5) and not state.get("plan"):
             blockers.append("capacity")

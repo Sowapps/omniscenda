@@ -1,5 +1,15 @@
 # Acquisition and decisions
 
+## Correction after an evidence request
+
+Wording corrections stay with the writer. Explicit missing source or conflict findings and material coverage warnings move an incomplete, settled attempt back to research. Before a new round OS checks the old one-shot job, attempt, blocked result or confirmed lack of effect, and charge. The preserved round includes its original programme, evidence, assessment reference and outcome. The fresh source assessment must produce a changed dossier before another programme. A new review never inherits a vote from a previous edition. The remaining call budget applies across all rounds. Full-text XML reads have a bounded 12-second socket timeout under the original host deadline.
+
+## Publisher pacing and open publication indexes
+
+Research fetches respect explicit crawl delays of up to ten seconds with a per-host interprocess lock and a monotonic timestamp under app/var/cache. Unsupported directives, unavailable pacing and exhausted windows fail conservatively. Generic public discovery is unchanged. For health studies, OS queries the Europe PMC index with the English subject from its own route. Only identified full-text reports with an explicit eligible licence can supply candidate passages. Metadata alone supplies no facts. XML shares the report host budget of 8 MiB with a 2 MiB page bound. Rechecking an edition still requires reopening the original. This flow does not grant model use or publication by itself.
+
+An existing completed routing reply is reusable even at the pilot boundary. An explicit inconsistent request count blocks recovery regardless of telemetry.
+
 ## Long studies and terminal receipts
 
 The service limits the dedicated study lease to five minutes per reserved request and 25 minutes for the whole run. Smaller authority, evidence, quota and execution windows always take precedence. Ordinary leases are unchanged. Usage counts confirmed dispatches even on an interrupted turn. If token telemetry is missing it remains unknown. The investigation adapter verifies the terminal worker report, absence of any result, exact reservation, actor and attempt before stopping and settling a pre-submission failure. It does not retry implicitly. The lake discovery profile points to the current district water management host without changing old citations or bypassing DNS, TLS or crawler restrictions.

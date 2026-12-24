@@ -10,7 +10,7 @@ Distinguish a wording problem from an evidence gap. When the draft or an indepen
 
 ## Controlled research catalogues
 
-Research clients may read specialized public indexes through fixed application queries constrained to the requested subject. Results are leads, not proof. Open only approved records, observe explicit publisher exclusions and enforce supported delays across concurrent workers. Retain the refusal for unsupported restrictions and never change crawler identity or transport verification. Keep DNS failures distinct from outdated paths. Use shared application cache under var for host pacing. No credentials or query content in that cache.
+Research clients may read specialized public indexes through fixed application queries constrained to the requested subject. Results are leads, not proof. Open only approved records, observe explicit publisher exclusions and enforce supported delays across concurrent workers. Retain the refusal for unsupported restrictions and never change crawler identity or transport verification. Allow bounded time for full-text scientific reports within the per-host deadline. Keep DNS failures distinct from outdated paths. Use shared application cache under var for host pacing. No credentials or query content in that cache.
 
 ## Publisher reach and discovery
 

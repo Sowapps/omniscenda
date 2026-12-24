@@ -164,7 +164,13 @@ def commission(study, team, config):
     scope = "Whole-article research " + digest([target, report])
 
     def unused_plan(ctx):
-        require(not any(row.get("scope", "").startswith("Whole-article research ")
+        from v1_study_recovery import verify_closed
+        settled = set()
+        for prior in state.get("rounds", []):
+            verify_closed(ctx, prior)
+            require(prior["notes"] != state["notes"], "Research did not supply new evidence.", 409)
+            settled.add(prior["plan"]["id"])
+        require(not any(row["id"] not in settled and row.get("scope", "").startswith("Whole-article research ")
                         and (row["scope"] == scope or row["topic"] == state["title"]
                              or (enrichment and row.get("enrich") == target))
                         for _, row in ctx.scan("plan")),
@@ -230,7 +236,8 @@ def editorial_verdict(role, reply):
 class EditorialProvider:
     def __init__(self, study, team, invoke=None):
         self.study, self.team, self.invoke = study, team, invoke
-        self.revision = 1
+        self.revision = 1 + sum(t["stage"].startswith("editorial-author-")
+                                for t in study.state["turns"])
         self.feedback = None
         self.objections = {}
         self.original = None
@@ -262,6 +269,13 @@ class EditorialProvider:
             "encyclopedic explanation from a demand for an original investigation. Address open questions "
             "with evidence, explain genuine uncertainty and limitations, and never infer an undocumented "
             "answer. Check the actual finished text independently. Do not copy the question as an answer.")
+        if state.get("editorialNeeds"):
+            payload["priorFindings"] = state["editorialNeeds"]
+        payload["task"] += (
+            " If the evidence is adequate but the writing needs repair, give exact revisions. "
+            "Use the sources signal for missing documents and conflict for unresolved discrepancies. "
+            "Distinguish scope limitations from inadequate evidence for an essential topic. "
+            "Do not transform a question about a subject into a requirement for new scientific work.")
         if role == "author":
             self.objections.clear()
             payload["task"] += (
@@ -312,4 +326,7 @@ def publish(study, team, config, *, invoke=None):
                       invoke=EditorialProvider(study, team, invoke))
     phase = result["status"] if result["status"] in ("held", "published") else "reconcile"
     study.save(phase=phase, outcome=result)
+    if phase == "held" and study.state.get("further"):
+        from v1_study_recovery import request_research
+        request_research(study, team)
     return result
