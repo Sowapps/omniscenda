@@ -30,7 +30,7 @@ While a dispatch holds the lock, status reads the latest atomic checkpoint witho
 
 Research checks the document digest and pins the supplied paragraphs again for the independent review. An assessment covers the factual note, rationale, caveats and attribution together. Only retained, authorized projections are eligible for registration. Keep essential unanswered questions in the private record. The current editorial exchange supports up to 24 thematic questions and 32 distinct evidence passages per commission. Oversized selections remain pending.
 
-For a rejected source assessment, the repair action attempts a consolidated search for the missing material. It requires different documents and reserves capacity for another assessment and three separate editorial turns. Identical results leave the hold intact. Closing a feedback group never clears this hold. If there is no capacity for a complete pass, stop. A held commission alone gives no authority to publish, transfer, raise its limit or start another one.
+For a rejected source assessment, the repair action attempts a consolidated search for the missing material. It requires new attributable topical passages and reserves capacity for another assessment and three separate editorial turns. Identical results leave the hold intact. Closing a feedback group never clears this hold. If there is no capacity for a complete pass, stop. A held commission alone gives no authority to publish, transfer, raise its limit or start another one.
 
 ## Cost and continuation
 
@@ -47,6 +47,16 @@ If the provider returned a terminal assessment and its local processing was inte
 On a held dossier use references with the original commission arguments to check links from the selected publishers before requesting further model work. This action never generates content. It follows a bounded batch of previously untried links and records discovery counts. A mention of the subject alone does not demonstrate relevance. Repair checks the passages again and requires fresh supporting material. A repeat can advance through further candidates.
 
 The optional PDF path uses pdftotext from Poppler inside the existing media boundary. Research HTML shares a 2 MiB host budget with robots and other pages. Ordinary discovery still limits each page to 512 KiB. Research PDF traffic has its own 8 MiB host budget. The decoder accepts at most 128 pages and less than 512 KiB of extracted text per report. Unavailable decoding, publisher exclusions and unreadable reports leave the remaining HTML path operational. Never install a converter in the web container or expose the decoder socket to providers.
+
+## Resuming a dedicated instance
+
+Use the original commission arguments, including the initial limits. The owner can separately renew the study grants with `renew --authorization REFERENCE`. For a batch, select the prepared index and its original budget. Provide the same reference for each private decision at `HOME/renewals/REFERENCE.json` in the parent and selected child. The renewal directory and file must be owner-only. Each decision contains exactly the absolute `home`, original `commission` object, `previousExpires`, `approvedAt` and `expires` as UTC epoch seconds for the three times. The approval must be within one hour before expiry or later and the new expiry must be in the future, at most six hours from approval. Keep the decision for replay. Replaying a successful renewal never moves its deadline. If the second installation fails, resolve that failure before repeating the same reference. A renewal does not allocate additional calls or change any other installation.
+
+When authorized, use `investigate_batch.py amend` with the original routing and selection arguments, a unique `--authorization` and absolute `--authorized-total`, `--authorized-pilot` and `--allocation`. All ceilings include earlier charges. Routing belongs to the pilot and batch budgets. Check the selected status before continuing. Replay the same values after an interrupted allocation. Never recreate the batch to reset its counters.
+
+## Reading a held draft
+
+Use status, metrics and index first. On a held commission, repair can ask for advisory guidance once if new material is available. The response addresses the existing questions and cannot authorize publication. A study may spend one additional reviewer turn per supported but incomplete draft. Budget for this and an entire fresh sequence of author, reviewer and validator. Earlier approvals never follow a change. A hold after a new document is possible when the reviewer does not retain it or its content does not add support. Do not retry an identical selection to get a different answer.
 
 ## Corrections during acquisition
 

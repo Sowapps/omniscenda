@@ -75,6 +75,21 @@ class Commission(unittest.TestCase):
     def blob(self, text):
         return self.home / "passages" / hashlib.sha256(text.encode("utf-8")).hexdigest()
 
+    def test_prior_receipts_must_exist_and_match(self):
+        def replay(evidence, note):
+            return register(self.home, self.team, self.admin, [note], expected={0: evidence})
+
+        with self.assertRaisesRegex(Problem, "Missing prior passage receipt"):
+            replay("absent", self.note)
+        self.assertEqual(self.rows("evidence"), [])
+        original, = self.register(self.note)
+        with self.assertRaisesRegex(Problem, "Prior passage receipt mismatch"):
+            replay("unrelated", self.note)
+        with self.assertRaisesRegex(Problem, "Missing prior passage receipt"):
+            replay(original, dict(self.note, passage="Other content"))
+        self.assertEqual(replay(original, dict(self.note, assessment="Reconfirmed")), [original])
+        self.assertEqual(len(self.rows("evidence")), 1)
+
     def test_order_replay_and_editions(self):
         second = dict(self.note, title="Catalogue miroir", url="https://mirror.example.org/catalogue")
         revised = dict(self.note, edition="Catalogue révisé 2", passage="La coupole est vide depuis 2020.")

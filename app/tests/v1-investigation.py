@@ -237,6 +237,26 @@ class Adverse(unittest.TestCase):
             fetch.assert_called_once()
             self.assertEqual(run.state["declined"]["unavailable"], 1)
 
+    def test_repair_reaches_fresh_links_before_repeated_bibliography(self):
+        from unittest.mock import patch
+        import v1_library
+        prior = ["https://agency.org/sample" + str(i) for i in range(26)]
+        new = "https://agency.org/sample-new"
+        source = self.notes[0]["url"]
+        def fetch(item):
+            if source in item[1]:
+                return [dict(url=source, title="Sample", accessed="now", document="abc", links=dict.fromkeys(prior + [new], "Sample"))], {}
+            return [], {}
+        with self.open(6) as run, patch("v1_library.load_host", side_effect=fetch), \
+                patch("v1_library.starters",return_value=[source]), \
+                patch("v1_library.region", return_value={}), \
+                patch("v1_library.seeds",return_value={"publishers":["agency.org"]}):
+            run.save(pending=[dict(leads=[])], consultations=[dict(requests=prior)])
+            v1_library.research_pages(run)
+            attempts = run.state["consultations"][-1]["requests"]
+            self.assertEqual(attempts[0], new)
+            self.assertEqual(len(attempts), 4)
+
     def test_confirmed_links_before_speculation(self):
         from unittest.mock import patch
         from v1_library import repair_pages
@@ -271,6 +291,77 @@ class Adverse(unittest.TestCase):
                 result = index(run)
                 self.assertEqual(result["newAddresses"], 3)
                 self.assertEqual(result["newTopicalDocuments"], 1)
+
+    def test_new_passages_on_an_opened_page(self):
+        from v1_library import repair_selection, passage_key, digest
+        with self.open(6) as run:
+            old = ("Locator", "Sample material.")
+            fresh = ("Locator two", "Sample result with measurements.")
+            run.save(turns=[{"events":[{"urls":["old"], "segments":{"0":digest(list(old))},
+                                        "textDigests":{"0":passage_key(old[1])}}]}],
+                     questions=[], assessedNotes=[dict(url="old", segments=[0], segmentDigests=[digest(list(old))])])
+            page = dict(title="Sample", url="old", paragraphs=[old, fresh], links={})
+            selection, added = repair_selection(run, [page])
+            self.assertEqual(added, {"old"})
+            self.assertEqual(selection[0]["newSegments"], [1])
+            self.assertEqual(len(selection[0]["passages"]), 2)
+            page["paragraphs"][1] = ("New heading", "Sample   material.")
+            self.assertFalse(repair_selection(run, [page])[1])
+
+    def test_carry_matching_notes_to_reassessment_only(self):
+        from v1_library import digest
+        original = dict(self.notes[0], segments=[0], segmentDigests=[digest(["a", "sample"])])
+        state = dict(notes=[original], assessedNotes=[original])
+        page = dict(url=original["url"], passages=[(0,"a","sample")])
+        self.assertEqual(study.preserve_evidence(state, [page], [self.notes[1]]), [self.notes[1], original])
+        self.assertEqual(study.preserve_evidence(state, [page], [original]), [original])
+        page["passages"] = [(0,"a","withdrawn")]
+        self.assertFalse(study.preserve_evidence(state, [page], []))
+
+    def test_cosmetic_or_smaller_dossier_is_not_progress(self):
+        before = [dict(passage="First note"), dict(passage="Useful detail.\nbasis: observed")]
+        self.assertFalse(study.additional_support(before, list(reversed(before))))
+        self.assertFalse(study.additional_support(before, [dict(passage="Useful   detail.\nbasis: new label")]))
+        self.assertTrue(study.additional_support(before, [dict(passage="New observation")]))
+
+    def test_scope_review_never_changes_requirements_or_votes(self):
+        from unittest.mock import patch
+        with self.open(7) as run:
+            run.save(phase="held", pending=[dict(theme="test")], questions=["Exact?"], essential=["Exact?"])
+            def review(prompt, schema, model, effort, seconds, *, usage, telemetry, quota):
+                usage.update(requests=1)
+                return dict(lead="Introduction", assessment="Verify", signal="none",
+                            questions=[dict(index=0, requiredExplanation="Define", evidenceNeeded="Report",
+                                            relatedStudy="History")])
+            with patch("model_adapter.invoke", side_effect=review):
+                study.review_scope(run, set())
+                self.assertEqual(run.remaining(), 7)
+                study.review_scope(run, {"fresh"})
+                study.review_scope(run, {"other"})
+            self.assertEqual(run.remaining(), 6)
+            self.assertEqual(run.state["phase"], "held")
+            self.assertEqual(run.state["essential"], ["Exact?"])
+            self.assertNotIn("clearance", run.state)
+            self.assertNotIn("approve", run.state["scopeReview"])
+
+    def test_objections_are_retired_only_by_the_same_role(self):
+        from v1_study_recovery import editorial_feedback
+        def row(role, status):
+            return dict(status="done", stage="editorial-"+role+"-1", role=role,
+                        reply=dict(gaps=[] if status=="covered" else ["Missing"],
+                                   coverage=[dict(question="Question", status=status)]))
+        entries = [row("author", "essential"), row("reviewer", "essential"), row("author", "covered")]
+        _, current = editorial_feedback(dict(essential=["Question"], turns=entries))
+        self.assertEqual(current["gaps"], [])
+        self.assertEqual([x["role"] for x in current["findings"]], ["reviewer"])
+        self.assertEqual(entries[0]["reply"]["gaps"], ["Missing"])
+
+    def test_cosmetic_writer_retry(self):
+        from v1_campaign import draft_identity
+        c = dict(id="claim", text="First observation", evidence=["a", "b"], kind="fact")
+        same = dict(c, id="c", text="First  observation ", evidence=["b", "a"])
+        self.assertEqual(draft_identity([c]), draft_identity([same]))
+        self.assertNotEqual(draft_identity([c]), draft_identity([dict(c, evidence=["a"])]))
 
     def test_optional_report(self):
         from time import monotonic

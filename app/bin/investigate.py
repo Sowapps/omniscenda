@@ -13,6 +13,7 @@ from storage_path import instance_path
 from v1_campaign import LocalAPI, REQUIRED, identities, call, check_subject
 from v1_core import Problem, canonical, digest, identifier, require
 from v1_investigation import Investigation, private_json, read_private, public_status
+from v1_study_renewal import GRANT_EXTRAS, grant_expiry, renew
 import v1_research as research
 
 
@@ -24,13 +25,30 @@ def prepare(home, commission):
         require(marker.is_file() and read_private(marker)["commission"] == commission,
                 "Existing instance needs reconciliation.", 409)
         return
-    require(install.initialize(install.preflight(), home), "Concurrent installation.", 409)
+    from recovery import publish_instance
+    from repository import sync_directory
+    import tempfile
+    with tempfile.TemporaryDirectory(prefix=".os-study-", dir=home.parent) as work:
+        staged = Path(work) / "instance"
+        require(install.initialize(install.preflight(), staged), "Concurrent installation.", 409)
+        provision(staged, commission)
+        sync_directory(staged / "keys")
+        sync_directory(staged)
+        try:
+            publish_instance(staged, home)
+        except FileExistsError:
+            require(marker.is_file() and read_private(marker)["commission"] == commission,
+                    "Concurrent installation.", 409)
+        sync_directory(home.parent)
+
+
+def provision(home, commission):
+    """Prepare all roles before making the instance visible under its commission path."""
+    marker = home / "commission.json"
     admin = LocalAPI(home, home / "keys" / "founder.key")
     expiry = int(time.time()) + 6*3600
     controllers = {}
-    grants = dict(author={"A01", "A02", "A11", "A13", "P10"}, reviewer={"D01", "D03", "P11"},
-                  validator=set(), verifier={"P14", "S02", "P11", "S01"}, worker=set())
-    for role, extra in grants.items():
+    for role, extra in GRANT_EXTRAS.items():
         key = secrets.token_hex(32)
         options = (dict(kind="agent", editorialRole=role) if role != "worker" else
                    dict(kind="service", controller=controllers["author"]))
@@ -41,6 +59,8 @@ def prepare(home, commission):
              ceiling=100, expires=expiry)
         with (home / "keys" / (role+".key")).open("x") as stream:
             stream.write(key)
+            stream.flush()
+            os.fsync(stream.fileno())
     call(admin, "general", "O11", id="study", revision=0, reason="One approved research commission",
          rules=[dict(id="acquire", match={"kind": "acquisition"}, outcome="allow")])
     revisions = {}
@@ -54,25 +74,34 @@ def prepare(home, commission):
 
 def authorize(home, commission):
     record = read_private(home / "commission.json")
-    require(record["commission"] == commission and time.time() < record["expires"], "Commission expired.", 403)
+    require(record["commission"] == commission, "Different research mandate.", 403)
     team = {role: LocalAPI(home, home / "keys" / (role+".key")) for role in REQUIRED}
-    identities(team, "general")
     target = commission["target"]
     plan = dict(topic=commission["title"], enrich=target if target["revision"] else None)
-    team["author"]("O01", {}, precondition=lambda ctx: check_subject(ctx, plan))
-    return team, record
+
+    effective = dict(record)
+
+    def check(ctx):
+        expires = grant_expiry(ctx, record)
+        require(time.time() < expires, "Commission expired.", 403)
+        check_subject(ctx, plan)
+        effective["expires"] = expires
+
+    team["author"]("O01", {}, precondition=check)
+    identities(team, "general")
+    return team, effective
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("action", choices=["prepare", "inspect-failure", "reconcile", "request-research", "index", "references", "amend", "prospect", "recheck", "settle", "repair", "blind", "study", "run", "status", "metrics", "handoff"])
+    parser.add_argument("action", choices=["prepare", "inspect-failure", "reconcile", "request-research", "index", "references", "amend", "renew", "prospect", "recheck", "settle", "repair", "blind", "study", "run", "status", "metrics", "handoff"])
     parser.add_argument("--home", required=True, type=Path)
     parser.add_argument("--id", required=True, help="Commission ID for revision 0, article ID otherwise.")
     parser.add_argument("--revision", required=True, type=int, help="0 for a new subject, positive for enrichment.")
     parser.add_argument("--title", required=True)
     parser.add_argument("--budget", required=True, type=int)
     parser.add_argument("--authorized-total", type=int)
-    parser.add_argument("--authorization", help="Unique operator decision reference for amend only.")
+    parser.add_argument("--authorization", help="Owner decision reference. Renew reads HOME/renewals/REFERENCE.json.")
     parser.add_argument("--review-original", action="store_true", help="Authorize review of the OS-authored article")
     parser.add_argument("--outbox", type=Path)
     parser.add_argument("--receipts", type=Path)
@@ -82,13 +111,18 @@ def main():
 
 
 def execute(args):
-    require(args.action == "amend" or args.authorization is None and args.authorized_total is None,
+    require(args.authorized_total is None or args.action == "amend",
             "Budget changes need a separate explicit amendment.")
+    require(args.authorization is None or args.action in ("amend", "renew"),
+            "Authorization is only accepted for amend or renew.")
     os.umask(0o077)
     home = instance_path(args.home, new=args.action == "prepare")
     commission = dict(target=dict(id=identifier(args.id), revision=args.revision), title=args.title, limit=args.budget)
     require(1 <= args.budget <= 1000 and args.revision >= 0, "Invalid commission.")
     require(args.revision or not args.review_original, "A creation commission has no original edition.")
+    if args.action == "renew":
+        print(canonical(renew(home, commission, args.authorization)))
+        return
     if args.action in ("status", "metrics"):
         from v1_investigation import live_status
         status = live_status(home, commission, metrics=args.action == "metrics")

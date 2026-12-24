@@ -9,7 +9,7 @@ import sys
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import investigate
 from storage_path import instance_path
-from v1_core import Problem, canonical, digest, field, require
+from v1_core import Problem, canonical, digest, field, identifier, require
 from v1_investigation import Investigation, read_private, study_path
 from v1_research import TEXT, obj, many, choice, SIGNAL
 
@@ -59,13 +59,21 @@ def route(batch, request, pilot):
     return batch.state["subjects"]
 
 
-def check_capacity(state, reservations, allocations):
+def effective_limits(state):
+    history = state.get("batchAmendments", [])
+    if history:
+        return history[-1]["authorizedTotal"], history[-1]["authorizedPilot"]
+    return state["limit"], state["pilot"]
+
+
+def check_capacity(state, reservations, allocations, *, limits=None):
     require(all(key in reservations and type(value) is int and value >= reservations[key]
                 for key, value in allocations.items()), "Invalid batch allocation.", 409)
     rows = {**reservations, **allocations}
     used = len(state["turns"])
-    require(sum(v for k, v in rows.items() if int(k) <= 2)+used <= state["pilot"]
-            and sum(rows.values())+used <= state["limit"], "Batch budget exceeded.", 409)
+    total, pilot = effective_limits(state) if limits is None else limits
+    require(sum(v for k, v in rows.items() if int(k) <= 2)+used <= pilot
+            and sum(rows.values())+used <= total, "Batch budget exceeded.", 409)
 
 
 def reserve(batch, index, amount):
@@ -99,45 +107,136 @@ def batch_lock(home, parent):
         yield current
 
 
+def linked_allocation(state, brief, base):
+    require(state.get("brief") == brief and state["limit"] == base
+            and not state.get("budgetAmendments"), "Commission mismatch.", 409)
+    local = state.get("batchAllocation", base)
+    require(type(local) is int and base <= local <= 1000, "Invalid study allocation.", 409)
+    return local
+
+
+def settled(state):
+    settlement = (state.get("outcome") or {}).get("settlement")
+    return (state["phase"] != "reconcile" and settlement in (None, "settled", "not-requested")
+            and (settlement == "settled" or not (state.get("plan") or state.get("preparation")))
+            and all(turn["status"] in ("done", "failed") for turn in state["turns"]))
+
+
+def held_without_plan(state):
+    return (state["phase"] == "held" and not state.get("plan") and not state.get("preparation")
+            and settled(state))
+
+
+def owner(home):
+    actor = investigate.LocalAPI(home, home / "keys" / "founder.key")("O01", {})
+    require(actor.get("founder") is True and actor.get("id") == "founder", "Founder required.", 403)
+
+
 def allocate(batch, study, index, total, brief):
     state, child, key = batch.state, study.state, str(index)
     base = state["reservations"][key]
     allocations = dict(state.get("allocations", {}))
     prior = allocations.get(key, base)
-    local = child.get("batchAllocation", base)
-    require(child.get("brief") == brief and child["limit"] == base and not child.get("budgetAmendments")
-            and type(total) is int and base < total and local <= prior <= total,
+    local = linked_allocation(child, brief, base)
+    amendment = next((entry for entry in reversed(state.get("batchAmendments", []))
+                      if entry["index"] == index), None)
+    require(amendment is None or local >= amendment["allocation"], "Replay the pending amendment.", 409)
+    require(type(total) is int and base < total and local <= prior <= total,
             "Inconsistent commission allocation.", 409)
     allocations[key] = total
     check_capacity(state, state["reservations"], allocations)
     if local == total:
         return
-    require(child["phase"] == "held" and not child.get("plan") and child.get("pending")
-            and all(t["status"] in ("done", "failed") for t in child["turns"]),
+    require(held_without_plan(child) and child.get("pending"),
             "Only closed evidence requests can receive capacity.", 409)
     if prior != total:
         batch.save(allocations=allocations)
     study.save(batchAllocation=total)
 
 
+def amend(batch, study, index, brief, reference, authorized_total, authorized_pilot, allocation):
+    """Reserve absolute caps and the selected allocation together before updating the child."""
+    state, child, key = batch.state, study.state, str(index)
+    base = state["reservations"][key]
+    local = linked_allocation(child, brief, base)
+    history = state.get("batchAmendments", [])
+    allocations = dict(state.get("allocations", {}))
+    prior = allocations.get(key, base)
+    mandate = dict(reference=identifier(reference), index=index, budget=base, allocation=allocation,
+                   authorizedTotal=authorized_total, authorizedPilot=authorized_pilot)
+    require(all(type(value) is int for value in (authorized_total, authorized_pilot, allocation))
+            and 1 < authorized_pilot <= authorized_total <= 1000 and base <= allocation <= 1000,
+            "Invalid amendment limits.")
+    require(local <= prior, "Inconsistent commission allocation.", 409)
+    entry = next((entry for entry in history if entry["reference"] == reference), None)
+    if entry:
+        require(all(entry[key] == value for key, value in mandate.items()), "Authorization already used.", 409)
+        if local >= allocation:
+            return
+        require(prior == allocation and local == entry["previous"]["allocation"],
+                "Inconsistent pending amendment.", 409)
+    else:
+        total, pilot = effective_limits(state)
+        require(local == prior, "Resolve the pending allocation first.", 409)
+        require(total <= authorized_total and pilot <= authorized_pilot and prior <= allocation
+                and (total, pilot, prior) != (authorized_total, authorized_pilot, allocation),
+                "An amendment must increase capacity without lowering any limit.", 409)
+        if allocation != prior:
+            allocations[key] = allocation
+        check_capacity(state, state["reservations"], allocations, limits=(authorized_total, authorized_pilot))
+    require(held_without_plan(child) and settled(state) and len(child["turns"]) <= local,
+            "Only settled held studies can receive an amendment.", 409)
+    if entry is None:
+        entry = dict(mandate, previous=dict(total=total, pilot=pilot, allocation=prior),
+                     authorizedBy="founder", routingCalls=len(state["turns"]),
+                     consumed=len(child["turns"]), recordedAt=int(time.time()))
+        batch.save(batchAmendments=history+[entry], allocations=allocations)
+    if local < allocation:
+        study.save(batchAllocation=allocation)
+
+
 def execute(home, parent, index, amount, action, options):
     read = action in ("status", "metrics")
     require(study_path(home, "general", parent["target"]).is_file(), "Unknown batch.", 404)
     with batch_lock(home, parent) as batch:
+        require(batch.state["phase"] == "routed", "Route the batch first.", 409)
         if action != "prepare":
             require(batch.state.get("reservations", {}).get(str(index)) == amount,
                     "Prepare the selected subject first.", 409)
-        if not read and action != "handoff":
+        if not read and action not in ("handoff", "renew"):
             investigate.authorize(home, parent)
         child, brief = reserve(batch, index, amount)
         folder = home.parent / (home.name+"-"+child["target"]["id"])
-        if action == "allocate":
-            investigate.authorize(folder, child)
-            with Investigation(folder, **child) as study:
-                allocate(batch, study, index, options["allocation"], brief)
-                print(canonical(investigate.public_status(study.state, local=True)))
-                return
+        if action != "prepare":
+            require(folder.is_dir(), "Prepare the selected subject first.", 409)
+            path = study_path(folder, "general", child["target"])
         assigned = batch.state.get("allocations", {}).get(str(index), amount)
+        if action in ("allocate", "amend", "renew"):
+            require(path.is_file(), "Prepare the selected subject first.", 409)
+            with Investigation(folder, **child) as study:
+                if action == "renew":
+                    require(read_private(folder / "commission.json")["commission"] == child
+                            and linked_allocation(study.state, brief, amount) <= assigned,
+                            "Commission mismatch.", 409)
+                    require(settled(batch.state) and settled(study.state),
+                            "Resolve active or unsettled work first.", 409)
+                else:
+                    investigate.authorize(folder, child)
+                    if action == "amend":
+                        owner(home)
+                        owner(folder)
+                        amend(batch, study, index, brief, **options)
+                    else:
+                        allocate(batch, study, index, options["allocation"], brief)
+                    print(canonical(investigate.public_status(study.state, local=True)))
+                    return
+    if action == "renew":
+        # Renewal takes its own instance locks and can replay the parent after an interrupted child.
+        reference = identifier(options["reference"])
+        investigate.renew(home, parent, reference)
+        investigate.renew(folder, child, reference)
+        print(canonical(investigate.public_status(read_private(path), local=True)))
+        return
     if action == "prepare":
         investigate.prepare(instance_path(folder, new=True), child)
         investigate.authorize(folder, child)
@@ -145,10 +244,9 @@ def execute(home, parent, index, amount, action, options):
             if "brief" not in study.state:
                 require(not study.state["turns"], "Cannot change a running commission.", 409)
                 study.save(brief=brief)
-    live = read_private(study_path(folder, "general", child["target"]))
-    require(live.get("brief") == brief and not live.get("budgetAmendments")
-            and live.get("batchAllocation", amount) == assigned,
-            "Commission mismatch.", 409)
+        path = study_path(folder, "general", child["target"])
+    live = read_private(path)
+    require(linked_allocation(live, brief, amount) == assigned, "Commission mismatch.", 409)
     investigate.execute(argparse.Namespace(home=folder, title=child["title"], id=child["target"]["id"],
         revision=0, review_original=False, budget=amount, action="status" if action=="prepare" else action,
         authorization=None, authorized_total=None, **options))
@@ -156,18 +254,31 @@ def execute(home, parent, index, amount, action, options):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("action", choices=["route", "prepare", "allocate", "inspect-failure", "reconcile", "study", "run", "status", "metrics",
-                                            "handoff", "repair", "references", "settle", "index", "prospect", "recheck"])
+    parser.add_argument("action", choices=[
+        "route", "prepare", "allocate", "amend", "renew", "inspect-failure", "reconcile", "study", "run",
+        "status", "metrics", "handoff", "repair", "references", "settle", "index", "prospect", "recheck",
+    ])
     parser.add_argument("--home", required=True, type=Path)
     parser.add_argument("--request", required=True)
     for name in ("total", "pilot", "index", "budget"):
         parser.add_argument("--"+name, type=int, required=name in ("pilot", "total"))
-    parser.add_argument("--allocation", type=int, help="Absolute reserved total for allocate only.")
+    parser.add_argument("--allocation", type=int, help="Absolute reserved total for allocate or amend.")
+    parser.add_argument("--authorization", help="Owner decision reference for amend or renew.")
+    parser.add_argument("--authorized-total", type=int, help="Absolute batch ceiling for amend.")
+    parser.add_argument("--authorized-pilot", type=int, help="Absolute pilot ceiling for amend.")
     parser.add_argument("--source")
     parser.add_argument("--outbox", type=Path)
     parser.add_argument("--receipts", type=Path)
     args = parser.parse_args()
-    require((args.action == "allocate") == (args.allocation is not None), "Allocation action required.")
+    require((args.action in ("allocate", "amend")) == (args.allocation is not None),
+            "Allocation is required for allocate and amend only.")
+    require((args.action in ("amend", "renew")) == (args.authorization is not None),
+            "Authorization is required for amend and renew only.")
+    require(all((args.action == "amend") == (value is not None)
+                for value in (args.authorized_total, args.authorized_pilot)),
+            "Both authorized ceilings are required for amend only.")
+    if args.authorization is not None:
+        identifier(args.authorization)
     os.umask(0o077)
     home = instance_path(args.home, new=args.action=="route")
     parent = commission(args.request, args.total, args.pilot)
@@ -181,10 +292,16 @@ def main():
                                  reservations=batch.state["reservations"])))
         return
     require(args.index and args.budget, "Selection required.")
-    if args.action == "allocate":
-        return execute(home, parent, args.index, args.budget, args.action, dict(allocation=args.allocation))
-    execute(home, parent, args.index, args.budget, args.action,
-            {key: getattr(args, key) for key in ("source", "outbox", "receipts")})
+    if args.action == "amend":
+        options = dict(reference=args.authorization, authorized_total=args.authorized_total,
+                       authorized_pilot=args.authorized_pilot, allocation=args.allocation)
+    elif args.action == "renew":
+        options = dict(reference=args.authorization)
+    elif args.action == "allocate":
+        options = dict(allocation=args.allocation)
+    else:
+        options = {key: getattr(args, key) for key in ("source", "outbox", "receipts")}
+    execute(home, parent, args.index, args.budget, args.action, options)
 
 
 if __name__ == "__main__":

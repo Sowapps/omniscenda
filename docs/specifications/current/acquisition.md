@@ -1,5 +1,31 @@
 # Acquisition and decisions
 
+## Registration after further research
+
+For identical title, edition, locator and exact passage, a prior round supplies its original registration identity. A receipt miss, a different evidence ID, insufficient registered origins or lost authentication prevents reuse. The new assessment and its own independence, rights and coverage checks govern the new plan. A changed passage still follows normal registration.
+
+## First study installation
+
+A dedicated study stages the installation and role provisioning together. The original authority, keys, receipts and commission marker are ready before the existing no-replace installation primitive exposes the directory. An interrupted attempt before publication can reuse the same reservation. A pre-existing incomplete installation still requires reconciliation.
+
+## Targeted follow-up and resolved findings
+
+During health research, a held dossier can trigger distinct bounded searches for open syntheses and primary studies. Following editorial feedback, one additional index query targets guidance by title. All three groups share the same four candidate slots. Searches derive from the routed public subject. A repair prioritizes unvisited bibliography links across publishers over repeated attempts within the existing ceiling. The index supplies candidate identifiers only. Link selection for the same assessment survives preflight. Existing archive checks and independent evaluation still apply. The XML reader appends simple labelled table rows with their units after existing text positions. Ambiguous or restricted tables are excluded.
+
+The latest author gap list replaces superseded wording. A later covered finding by the same role retires the corresponding active objection. Earlier findings remain in the private ledger. A required omission blocks publication while preserving actual votes, and a duplicate draft cannot qualify by changing claim identifiers, citation order or whitespace.
+
+## Continuing a dedicated instance
+
+An owner-approved renewal of an existing study verifies the original preparation receipts, history, subject, worker, unchanged permissions and settled reservations. A separate bounded decision sets an absolute expiry. A refusal or an unsettled turn is not remedied by granting time. The same receipt replays without another extension. A batch renewal uses the same decision reference on two separate installations, parent then child. Budget amendments preserve the initial routed request, reservations and recorded consumption. Only the selected, held child can receive an increase. The parent records it before the child. Recovery requires the same authorization.
+
+## Private review and evidence continuity
+
+A held study with fresh material and six or more turns left can request a single independent scope review. The review distinguishes a necessary explanation from related investigations without clearing a question or changing any approval. The writer sees the earlier draft and assessment history on correction. Earlier evidence identifiers do not carry into a new dossier. Each claim must be grounded in its current evidence.
+
+A supported draft with a source, coverage or conflict concern may receive a private advisory review if capacity remains for a correction and two new opinions. The advisory answer cannot approve that draft. Corrections can use the current evidence where the reviewer identifies a writing problem. Missing evidence returns to research. Rights vetoes remain in force. The application preserves critical questions, reasons and observations from the lead and article. Its next evidence review can see retained notes when their cited passages are still present. Neither an omitted source nor a reordered dossier is positive evidence of progress.
+
+Research can select new, relevant segments from a previously seen reference. New consultation events include normalized text digests to reject cosmetic changes across locators. Historical events have only their original locator-bound digests. A new segment must support a returned note before another evidence review. A new search or a successful simulated publication alone does not demonstrate live approval.
+
 ## Matching preflight
 
 The same library selection now constructs the preflight and correction input. Recently opened bibliographic links precede unverified leads in the bounded extra-document selection. Each address is requested once per selection. Preserved passages still require a matching digest and source review. Rechecking an affected dossier identified a new topical document missed by the previous preflight.
