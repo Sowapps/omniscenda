@@ -64,6 +64,8 @@ Run `diagnose` in place of `status` with the original commission arguments. This
 
 After a request for evidence, use `references` and then `index` before another correction. Both retrieve documents without model calls. Compare `candidateMatches` with the original checklist and private consultation log. Each entry counts new selected passages sharing at least two distinctive terms with a single question or its recorded objections. The address is a digest of the publisher URL. A single passage can match several questions. Counts are lexical hints, not independent evidence. Missing matches can result from translation, paraphrase or technical terminology. Keep checking leads from other languages. Never equate a match to closure.
 
+Use `repairLeads` to distinguish a request without an address from a failed retrieval. Counts for eligible links use distinct addresses. Redirects can change the final address. The assessor can see a bounded list of unvisited citations. These still require normal retrieval and permission checks.
+
 Check `previousEssential` and `scopeChanged` in the private diagnosis. A null value means there was no comparable earlier classification. Review the current reason against the requested subject and actual evidence. Never treat a scope change as an approval.
 
 Check the latest role coverage and unresolved questions against the original review. Changed basis counts compare passage text in settled rounds. A new passage is a candidate for review. A documented uncertainty must have evidence of its own. Preserve substantive omissions, unresolved rights, safety and conflicts. Keep subsidiary questions distinct from required explanations.

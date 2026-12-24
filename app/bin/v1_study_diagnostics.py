@@ -82,6 +82,7 @@ def _fingerprint(state):
 def diagnose(state):
     """Count what passed each boundary. No prompts, text, paths or private questions."""
     from v1_investigation import ceiling
+    from v1_library import lead_counts
     from v1_research import change_indices, prior_scope, retained
 
     hosts = defaultdict(lambda: dict(batches=0, legacyBatches=0, outcomes=Counter(),
@@ -152,6 +153,6 @@ def diagnose(state):
                               opinions=positions, resolution=q.get("resolution", "unrecorded")))
     return dict(phase=state["phase"], calls=len(state["turns"]), remaining=ceiling(state)-len(state["turns"]),
                 client=dict(client), failures=dict(failures), transport=dict(routes), observedSearches=searches,
-                documents=counts, hosts=dict(hosts), excluded=dict(discarded),
+                documents=counts, hosts=dict(hosts), excluded=dict(discarded), repairLeads=lead_counts(state),
                 declined=state.get("declined", {}), coverage=coverage_counts(state),
                 revisions=revisions(state), questions=questions)
