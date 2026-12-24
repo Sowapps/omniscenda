@@ -533,6 +533,16 @@
       ]
     ],
     [
+      "lac-victoria",
+      "article-17e49759285b63b3131ef1b6",
+      "article-17e49759285b63b3131ef1b6.json",
+      [
+        "article",
+        "history",
+        "versions"
+      ]
+    ],
+    [
       "lac-yellowstone",
       "article-0b1bdfa93e4aee6ca8201758",
       "lac-yellowstone.json",
@@ -1428,6 +1438,7 @@
     "article-0e633c0763bd932242009373": "philosophie/epistemologie",
     "article-10754f7e53ff190f792e61bb": "geographie/montagnes",
     "article-122d34af10005ee3c924f384": "mathematiques/geometrie",
+    "article-17e49759285b63b3131ef1b6": "geographie/lacs",
     "article-18b4f5d933e6965817dedc18": "philosophie/epistemologie",
     "article-18b60b9b184f09cd42c40335": "mathematiques/geometrie",
     "article-192042714ccef614f72bd932": "techniques/instruments",
