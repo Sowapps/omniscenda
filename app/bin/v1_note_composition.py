@@ -121,6 +121,29 @@ def project(state, answer):
     return claims
 
 
+def checked_intervals(prose, passages):
+    """Mask only the two verified endpoints in the comparison copy of the claim."""
+    from decimal import Decimal
+    interval = re.compile(r"(?<![\w.,+-])(\d+(?:\.\d+)?)\s*[–−—-]\s*(\d+(?:\.\d+)?)"
+                          r"\s+cal\.?\s+ka\b")
+    equivalent = set()
+    for passage in passages:
+        for pair in interval.findall(passage):
+            if any(len(part) > 18 for part in pair):
+                continue
+            endpoints = [Decimal(part) * 1000 for part in pair]
+            if all(value == int(value) for value in endpoints):
+                equivalent.add(tuple(str(int(value)) for value in endpoints))
+    years = r"(\d{1,3}(?:[ \u00a0\u202f]\d{3})+|\d+)"
+    claim = re.compile(r"\bil y a entre " + years + " et " + years + r" ans\b", re.I)
+
+    def verify(match):
+        pair = tuple("".join(part.split()) for part in match.groups())
+        return " " if pair in equivalent else match.group()
+
+    return claim.sub(verify, prose)
+
+
 def review(state, claims, projected):
     """Check exact grants, cited excerpts, subject overlap and numerical support."""
     from discovery import _terms
@@ -153,7 +176,7 @@ def review(state, claims, projected):
             cited = " ".join(passages)
             # English source passages and French prose need not share vocabulary.
             source = re.sub(r"(?<=\d),(?=\d{3}\b)", "", cited)
-            require(numbers(claim["text"]) <= numbers(source) | numbers(cited),
+            require(numbers(checked_intervals(claim["text"], passages)) <= numbers(source) | numbers(cited),
                     "Figure missing from the cited passages.", 409)
             reasons.append("Contrôle automatique des références et des chiffres dans les passages consultés.")
         else:

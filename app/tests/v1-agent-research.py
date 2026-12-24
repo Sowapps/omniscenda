@@ -20,6 +20,31 @@ fixture = runpy.run_path(str(Path(__file__).with_name("v1-study.py")))
 
 
 class Connector(unittest.TestCase):
+    def test_calibrated_intervals_require_exact_units_and_both_endpoints(self):
+        from v1_note_composition import checked_intervals
+        prose = "16 personnes il y a entre 7 200 et 4 000 ans, puis 5 900 habitants."
+        self.assertEqual(checked_intervals(prose, ["dated 7.2–4.0 cal. ka"]),
+                         "16 personnes  , puis 5 900 habitants.")
+        for invalid in (["7.2–4.0 km"], ["7.2–4.1 cal. ka"], ["7.2–", "4.0 cal. ka"],
+                        ["7.2001–4.0 cal. ka"], ["4.0–7.2 cal. ka"]):
+            self.assertEqual(checked_intervals(prose, invalid), prose)
+
+    def test_search_terms_and_failed_reads(self):
+        from urllib.parse import unquote
+        desk = research.ResearchDesk(SimpleNamespace(identity=dict(title="Sample"),save=lambda **kw:None))
+        with patch.object(research.literature, "index_site", return_value=SimpleNamespace(deadline=float("inf"))) as site, \
+             patch.object(research.literature, "index_data", return_value=b'{"resultList":{"result":[]}}') as get:
+            for phrase in ("Sample habitat water", "Other subject"):
+                self.assertEqual(desk.dispatch("os_search",dict(focus=phrase))["results"],[])
+            self.assertEqual(site.call_count,1)
+            self.assertIn('TITLE_ABS:"Sample" AND (TITLE_ABS:"habitat" OR TITLE_ABS:"water")',
+                          unquote(get.call_args_list[0].args[1]))
+            self.assertIn('TITLE_ABS:"Other subject"',unquote(get.call_args_list[1].args[1]))
+        desk.tried.update(str(i) for i in range(10))
+        with patch.object(research,"load_host",return_value=([],{},[])) as load:
+            desk.dispatch("os_read",dict(document="https://another.example.org/",focus="habitat"))
+            load.assert_called_once()
+
     def test_numeric_bibliography_boundaries(self):
         xml = research.literature
         node = xml.ElementTree.fromstring(

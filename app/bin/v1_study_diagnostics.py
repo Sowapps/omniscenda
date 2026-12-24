@@ -35,7 +35,8 @@ def live_summary(state):
     actions = state.get("agentActions", [])
     reply = state["turns"][0].get("reply", {})
     return dict(nativeDiscovery=state.get("nativeDiscovery", 0),
-                searches=sum(bool(e.get("indexDigest") and e.get("ok")) for e in actions),
+                searches=sum(bool(e.get("indexDigest")) for e in actions),
+                emptySearches=sum(bool(e.get("indexDigest")) and not e.get("results") for e in actions),
                 failedActions=sum(not e.get("ok") for e in actions),
                 opened=len({e["document"] for e in actions if e.get("ok") and e.get("segments")}),
                 retained=len(state.get("agentDocuments", [])), toolCalls=len(actions),
@@ -124,7 +125,7 @@ def diagnose(state):
             host(page["url"])["opened"].add(page["url"])
     client, routes, searches = Counter(), Counter(), 0
     for event in state.get("agentActions", []):
-        if event.get("indexDigest") and event.get("ok"):
+        if event.get("indexDigest"):
             searches += 1
         if event.get("address") and event.get("segments") and event.get("ok"):
             row = host(event["address"])

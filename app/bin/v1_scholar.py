@@ -56,10 +56,21 @@ def index_address(subject):
     return SEARCH + "?query=" + quote(phrase, safe="") + f"&format=json&pageSize={INDEX_SIZE}"
 
 
-def query(title, *, unordered=False):
+def query(title, *, unordered=False, topic=None):
     words = " ".join(re.findall(r"[^\W_]+", title)[:12])
     if not words or len(words) > 120:
         raise _Refusal("index-subject")
+    if topic:
+        # Keep a subject phrase only when the author supplied it. Other keywords
+        # are alternative facets, not one improbable multi-word quotation.
+        anchor = " ".join(re.findall(r"[^\W_]+", topic))
+        before, match, after = (" " + words.casefold() + " ").partition(" " + anchor.casefold() + " ")
+        if match and (before or after):
+            facets = list(dict.fromkeys((before + " " + after).split()))
+            alternatives = " OR ".join(f'TITLE_ABS:"{word}"' for word in facets)
+            return index_address(f'TITLE_ABS:"{anchor}" AND ({alternatives})')
+        if words.casefold() != anchor.casefold() and len(words.split()) > 2:
+            unordered = True
     if unordered:
         from discovery import STOP_WORDS
         terms = list(dict.fromkeys(w.casefold() for w in words.split()
