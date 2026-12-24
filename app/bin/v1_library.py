@@ -30,10 +30,16 @@ def normalized(url, hosts):
     return None
 
 
+def reference_title(title, scope=None):
+    if scope and scope.get("english"):
+        return scope["english"]
+    first, *rest = title.split()
+    return " ".join([seeds().get("translations", {}).get(first.lower(), first), *rest])
+
+
 def region(title):
     profile = seeds()
-    words = title.split()
-    kind = profile["translations"].get(words[0].lower(), words[0]).casefold()
+    kind = reference_title(title).split()[0].casefold()
     return next((area for area in profile["types"].get(kind, {}).get("regions", [])
                  if _terms(title) & _terms(" ".join(area["terms"]))), {})
 
@@ -46,9 +52,7 @@ def subject_terms(study):
 def starters(title, scope=None):
     profile = seeds()
     words = title.split()
-    en = " ".join([profile["translations"].get(words[0].lower(), words[0]), *words[1:]])
-    if scope:
-        en = scope["english"]
+    en = reference_title(title, scope)
     subs = dict(compact=quote(en.lower().replace(" ", ""), safe=""), fr=quote(title.replace(" ", "_"), safe=""), en=quote(en.replace(" ", "_"), safe=""),
                 slug=quote(en.replace(" ", "-"), safe=""), lower=quote(en.lower().replace(" ", "-"), safe=""))
     subs["suffix"] = quote(words[-1], safe="")
@@ -241,6 +245,48 @@ def retrieve(study, urls, *, unavailable=()):
     return pages
 
 
+class Focus:
+    """Rank public candidates locally. Overlap is a discovery hint, never a factual verdict."""
+
+    def __init__(self, study):
+        from v1_coverage import key
+        state = study.state
+        title = study.identity["title"]
+        translated = reference_title(title, state.get("brief", {}).get("commission"))
+        self.names = [tokens for label in (title, translated) if (tokens := _terms(label))]
+        self.terms = set().union(*self.names)
+        issues = defaultdict(set)
+        for finding in state.get("editorialNeeds", {}).get("findings", []):
+            if finding.get("question"):
+                issues[key(finding["question"])].update(_terms(finding.get("reason", "")))
+        rows = {}
+        for index, question in enumerate(state.get("questions", [])):
+            identity = key(question)
+            if issues and identity not in issues:
+                continue
+            words = (_terms(question) | issues.get(identity, set())) - self.terms
+            rows[index] = {w for w in words if len(w) >= 5 or (w.isdecimal() and len(w) == 4)}
+        counts = Counter(w for words in rows.values() for w in words)
+        self.rows = {i: {w for w in words if counts[w] <= max(1, len(rows)//3)}
+                     for i, words in rows.items()}
+        self.specific = set().union(*self.rows.values())
+
+    def subject(self, words):
+        return any(len(name & words) >= min(2, len(name)) for name in self.names)
+
+    def matches(self, words):
+        if len(words & self.specific) < 2:
+            return []
+        return [i for i, terms in self.rows.items() if len(terms & words) >= 2]
+
+    def rank(self, words):
+        subject = self.subject(words)
+        precise = len(self.matches(words))
+        if not subject and not precise:
+            return 0
+        return 10 * int(subject) + min(6, precise * 2) + min(3, len(self.specific & words))
+
+
 def follow_references(study):
     """Check links in the actual supporting documents before commissioning another search."""
     state = study.state
@@ -256,24 +302,25 @@ def follow_references(study):
     tried = {u for r in state["consultations"] for u in r["requests"]}
     roots = retrieve(study, leads)
     formats, scores = Counter(), Counter()
-    direct = _terms(subject_terms(study))
-    relevant = _terms(" ".join(state["questions"] + region(state["title"]).get("keywords", [])))
+    focus = Focus(study)
     for page in roots:
         formats.update(page["formats"])
         for url, label in page["links"].items():
             if url in seen or url in tried or urlsplit(url).hostname in excluded:
                 continue
             terms = _terms(label + " " + unquote(urlsplit(url).path))
-            score = 5 * len(terms & direct) + len(terms & relevant)
+            score = focus.rank(terms)
             if score:
                 scores[url] = max(score, scores[url])
-    pages = retrieve(study, [url for url, score in scores.most_common(48)])
+    pages = retrieve(study, diverse_links([url for url, score in scores.most_common()])[:48])
     fresh = [p for p in pages if p["url"] not in seen]
     linked = state.get("linked", {})
     for p in fresh:
-        linked[p["url"]] = p["document"]
+        if focus.subject(_terms(p.get("title", ""))) or any(
+                focus.rank(_terms(text)) for _, text in p["paragraphs"]):
+            linked[p["url"]] = p["document"]
     report = dict(checked=len(roots), candidates=len(scores), formats=dict(formats), newPages=len(fresh),
-                  relevantPages=sum(any(_terms(text) & direct for _, text in p["paragraphs"]) for p in fresh))
+                  relevantPages=sum(p["url"] in linked for p in fresh))
     study.save(linked=linked, bibliographyChecks=state.get("bibliographyChecks", [])+[report])
     return report
 
@@ -282,7 +329,16 @@ def repair_pages(study):
     """The same host-limited selection feeds both the forecast and actual correction."""
     state = study.state
     issues = state.get("pending") or state.get("assessment", {}).get("repairs") or state.get("repairs", [])
-    leads = list(reversed(state.get("linked", {})))
+    focus = Focus(study)
+    linked = state.get("linked", {})
+    seen = {url for turn in state.get("turns", []) for event in turn.get("events", [])
+            for url in event.get("urls", [])}
+    titles = {page["url"]: page.get("title", "") for item in state.get("consultations", [])
+              for page in item.get("pages", []) if page["url"] in linked}
+    def priority(url):
+        words = _terms(titles.get(url, "") + " " + unquote(urlsplit(url).path))
+        return (url in seen, -focus.rank(words), url)
+    leads = sorted(linked, key=priority)
     leads.extend(note["url"] for note in state.get("assessedNotes", []) if note.get("url"))
     leads.extend(url for plan in reversed(list(state.get("prospects", {}).values()))
                  if "observed" in plan.get("receipt", {}) for url in plan["leads"])
@@ -312,8 +368,14 @@ def index(study):
     before = len(study.state.get("consultations", []))
     _, pages = repair_pages(study)
     previous = {url for t in study.state["turns"] for e in t.get("events", []) for url in e["urls"]}
-    topical = len(repair_selection(study, pages)[1]) if study.state.get("assessedNotes") else None
-    return dict(documents=len(pages), newTopicalDocuments=topical, newAddresses=sum(p["url"] not in previous for p in pages),
+    topical, overlaps = None, []
+    if study.state.get("assessedNotes"):
+        material, fresh = repair_selection(study, pages)
+        topical = len(fresh)
+        for row in material:
+            for index, segments in row.get("candidateSegments", {}).items():
+                overlaps.append(dict(question=int(index), address=digest(row["url"]), count=len(segments)))
+    return dict(documents=len(pages), candidateMatches=overlaps, newTopicalDocuments=topical, newAddresses=sum(p["url"] not in previous for p in pages),
                 rows=sum(p["rows"] for p in pages),
                 consultations=[dict(host=r["host"], errors=r["errors"], documents=len(r["pages"]))
                                for r in study.state.get("consultations", [])[before:]])
@@ -327,6 +389,21 @@ def diverse_links(ordered):
         seen[host] += 1
         return seen[host]
     return sorted(ordered, key=ordinal)
+
+
+def next_links(study, ordered):
+    """Reuse the same discovery order across forecasts, never the retrieved content."""
+    state = study.state
+    history = state.get("consultations", [])
+    marker = digest([state.get("assessment"), state["pending"], len(state.get("turns", [])),
+                     state.get("linked", {})])
+    anchor = state.get("reviewDiscovery", {})
+    if anchor.get("key") != marker:
+        anchor = dict(key=marker, before=len(history))
+        study.save(reviewDiscovery=anchor)
+    previous = {url for r in history[:anchor["before"]] for url in r.get("requests", [])}
+    return diverse_links([url for url in ordered if url not in previous]) + diverse_links(
+        [url for url in ordered if url in previous])
 
 
 def research_pages(study, extra=()):
@@ -356,6 +433,15 @@ def research_pages(study, extra=()):
         scope = study.state.get("brief", {}).get("commission")
         add(starters(study.identity["title"], scope) if scope else starters(study.identity["title"]))
         add(region(study.identity["title"]).get("catalogues", []))
+        if (not scope and study.identity["target"]["revision"] > 0
+                and study.state.get("authorizedOriginal") and study.state.get("editorialNeeds")
+                and study.state.get("pending")):
+            # Only the public catalogue subject goes to the existing literature index.
+            # Do not synthesize a routed commission or transmit private review terms.
+            from v1_scholar import distribution
+            subject = dict(english=reference_title(study.identity["title"]))
+            add(distribution(study, subject))
+            add(distribution(study, subject, additional=True))
         if scope:
             from v1_scholar import distribution
             if scope.get("domain") == "health":
@@ -384,7 +470,8 @@ def research_pages(study, extra=()):
         specialist = scope.get("domain") == "health"
         terms = _terms(subject_terms(study)) | _terms(" ".join(study.state.get("questions", [])))
         terms.update(_terms(" ".join(scope.get("facets", []))))
-        subject = _terms(subject_terms(study))
+        issue_focus = Focus(study) if study.state.get("pending") else None
+        subject = issue_focus.terms if issue_focus else _terms(subject_terms(study))
         priorities = _terms(" ".join(requested_context(study.state))) - subject
         candidates = {}
         for page in study.documents.values():
@@ -393,6 +480,10 @@ def research_pages(study, extra=()):
                     continue
                 words = _terms(label + " " + unquote(urlsplit(href).path))
                 rank = 4 * len(subject & words) + len(terms & words) + 2 * len(priorities & words)
+                if issue_focus:
+                    # Prefer subject-specific and objection-specific links, but keep
+                    # alternate-language bibliography leads for the remaining slots.
+                    rank += 4 * issue_focus.rank(words)
                 if specialist and urlsplit(page["url"]).hostname.endswith("wikipedia.org"):
                     # Retrieve linked specialist bibliography even when a citation only names its authors.
                     rank += 2
@@ -401,14 +492,12 @@ def research_pages(study, extra=()):
                 if not subject & words and rank < 2:
                     continue
                 if rank:
-                    candidates[href] = rank
+                    candidates[href] = max(candidates.get(href, 0), rank)
         ordered = sorted(candidates, key=candidates.get, reverse=True)
         if study.state.get("pending"):
             # Never spend every slot on links that were already tried in earlier rounds.
             # Known supporting pages are retrieved separately, even on a full frontier.
-            previous = {url for r in study.state.get("consultations", []) for url in r.get("requests", [])}
-            ordered = diverse_links([url for url in ordered if url not in previous]) + diverse_links(
-                [url for url in ordered if url in previous])
+            ordered = next_links(study, ordered)
         elif specialist:
             ordered = diverse_links(ordered)
         add(ordered[:24])
@@ -493,7 +582,7 @@ def overlaps(note, source):
     return any(fragment in patterns for fragment in fragments(source))
 
 
-def excerpts(pages, query, *, limit=100000, required=None, previous=(), focus=frozenset()):
+def excerpts(pages, query, *, limit=100000, required=None, previous=(), focus=frozenset(), issues=None):
     """Rank public paragraphs for this task in memory. Persist no page bodies."""
     terms = _terms(query)
     out = []
@@ -507,7 +596,9 @@ def excerpts(pages, query, *, limit=100000, required=None, previous=(), focus=fr
             # Give unseen passages addressing open issues room before repeated context.
             def order(row):
                 i, (locator, text) = row
-                return (digest([locator, text]) in previous, -len(_terms(text) & focus))
+                words = _terms(text)
+                return (digest([locator, text]) in previous, not (issues and issues.matches(words)),
+                        -len(words & focus))
             matches.sort(key=order)
         matches.sort(key=lambda row: row[0] not in pinned)
         for i, (locator, text) in matches:
@@ -541,7 +632,8 @@ def repair_selection(study, pages):
              for value in e.get("segments", {}).values()}
     required = defaultdict(dict)
     selected = []
-    terms = _terms(subject_terms(study))
+    issues = Focus(study)
+    terms = issues.terms
     for page in pages:
         url = page["url"]
         for note in state.get("assessedNotes", []):
@@ -559,17 +651,27 @@ def repair_selection(study, pages):
     query = " ".join([subject_terms(study), *state["questions"], *keywords])
     # Off-topic pages must not consume the paragraph allowance of relevant documents.
     # A specific subject or a known, verified passage is always enough to keep a page.
-    selected = [page for page in selected if required[page["url"]] or terms & _terms(page["title"])
-                or any(terms & _terms(text) for _, text in page["paragraphs"])]
-    material = excerpts(selected, query, limit=160000, required=required, previous=known, focus=focus)
+    selected = [page for page in selected if required[page["url"]] or issues.subject(_terms(page["title"]))
+                or any(issues.subject(_terms(text)) for _, text in page["paragraphs"])]
+    material = excerpts(selected, query, limit=160000, required=required, previous=known,
+                        focus=focus, issues=issues)
     fresh = {}
     seen_text = {v for t in state["turns"] for e in t.get("events", [])
                  for v in e.get("textDigests", {}).values()}
     for row in material:
-        direct = terms & _terms(row["title"])
-        ids = [i for i, locator, text in row["passages"]
-               if digest([locator, text]) not in known and passage_key(text) not in seen_text
-               and (terms & _terms(text) or (direct and len(focus & _terms(text)) >= 2))]
+        direct = issues.subject(_terms(row["title"]))
+        ids = []
+        matched = defaultdict(list)
+        for i, locator, text in row["passages"]:
+            if digest([locator, text]) in known or passage_key(text) in seen_text:
+                continue
+            words = _terms(text)
+            if issues.subject(words) or (direct and len(focus & words) >= 2):
+                ids.append(i)
+                for index in issues.matches(words):
+                    matched[str(index)].append(i)
+        if matched:
+            row["candidateSegments"] = dict(matched)
         if ids:
             row["newSegments"] = ids
             fresh[row["url"]] = ids

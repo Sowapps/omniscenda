@@ -1,5 +1,19 @@
 # Acquisition and decisions
 
+## Review scope over time
+
+For a repeated question the independent evidence assessor receives its last classification without the old source indices and is asked to justify any change against the commission and safety obligations. The private diagnosis compares exact question strings. The comparison is unknown for an unmatched question. A scope change is a finding for review and cannot provide clearance.
+
+## Original studies during public revision
+
+A dedicated enrichment with a pinned original, editorial findings and pending research reuses the bounded literature search and complementary selection of routed studies. The public catalogue title supplies the search terms through the existing translation rules. Unrouted creation and unapproved originals cannot trigger this lookup. The private dossier keeps its original identity.
+
+## Targeting an open finding
+
+The bibliography reader ranks new links by subject terms and specific wording of unresolved findings. It interleaves publishers. During correction, previously discovered addresses not yet supplied to a role precede those already supplied. The ranking uses document titles and paths with a stable tie break. The worker remembers where the current discovery pass started in the consultation log, so a forecast does not demote its own new links. A new assessment, pending list, linked set or model attempt starts a new pass. All selected pages are fetched again. Matching considers both the title and public translation. A multiword subject needs two matching terms from one name. Previously cited material remains available for rechecking even without a match.
+
+The [private index](../../../app/manual/investigate.md#diagnosing-stalled-work) and the evidence correction use the same paragraph selection. The index reports candidate positions by document address digest, zero-based question number and count. The model receives the actual passages and possible positions. Matches cannot change evidence decisions, role opinions or publication state.
+
 ## Finding the cause of an incomplete acquisition
 
 The private [investigation worker](../../../app/manual/investigate.md#diagnosing-stalled-work) separates publisher access, excerpts supplied to successful turns, retained notes and independent coverage by question. Historical counts of references remain compatible. The Office shows retained references and distinct writer, reviewer and validator counts on the current draft. Unobserved opinions remain pending. A reference does not certify coverage.
