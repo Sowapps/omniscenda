@@ -391,23 +391,24 @@ def prospect(study):
 
 def consolidate(study):
     """Use one new search for overlapping gaps. Keep the failed assessments and every raw receipt."""
-    from v1_library import research_pages
+    from v1_library import repair_selection, research_pages
     state = study.state
     require(not state.get("plan") and state.get("assessment") and (state.get("missing") or state.get("pending"))
             and state["phase"] in ("held", "research") and study.remaining() >= 5,
             "No eligible research repair.", 409)
     issues = state.get("pending") or state.get("repairs", [])
-    leads = [url for issue in issues for url in issue["leads"]]
+    leads = [note["url"] for note in state.get("assessedNotes", [])]
+    leads.extend(reversed(state.get("linked", {})))
+    leads.extend(url for issue in issues for url in issue["leads"])
     leads.extend(url for plan in state.get("prospects", {}).values() for url in plan["leads"])
     leads.extend(url for item in state["outline"]["themes"] for url in item["leads"])
     pages = research_pages(study, leads)
-    previous = {e["digest"] for turn in state["turns"] for e in turn["events"] if "digest" in e}
-    new = [p for p in pages if p["document"] not in previous]
+    material, new = repair_selection(study, pages)
     if not new:
         study.save(phase="held", blocked="unchanged")
         return False
-    batch = digest(sorted(p["document"] for p in pages))
-    task = (SAFETY + "Repair the identified gaps by reassessing the entire original web selection, now expanded "
+    batch = digest(material)
+    task = (SAFETY + "Repair the identified gaps by reassessing the retained evidence, now expanded "
             "with specialized institutional documents. Prepare a NEW consolidated dossier, entirely in French. "
             "Use the supplied document text and the zero-based paragraph indices at the beginning of each "
             "passage tuple. Give the supporting integer indices in segments. For each URL create a SINGLE note "
@@ -427,10 +428,10 @@ def consolidate(study):
             "Retain the evidence for different estimates side by side, with dates, methods and honest limits. "
             "Give URLs in omission notes for any further original evidence needed.")
     payload = dict(subject=state["title"], checklist=state["questions"], priorFindings=state["assessment"]["questions"],
-                   researchNeeds=issues, task=task, accessDate=datetime.now(timezone.utc).date().isoformat())
-    reply, events = consult(study, "study-consolidate-"+batch, "author", payload, NOTES, seconds=480)
+                   researchNeeds=issues, additions=sorted(new), task=task, accessDate=datetime.now(timezone.utc).date().isoformat())
+    reply, events = consult(study, "study-consolidate-"+batch, "author", payload, NOTES, seconds=480, selection=material)
     notes = bind_notes(reply["sources"], events)
-    if not notes or not any(n["document"] not in previous for n in notes):
+    if not notes or not any(n["url"] in new for n in notes):
         study.save(phase="held", blocked="unchanged")
         return False
     study.save(consolidated=dict(notes=notes, omissions=reply["omissions"], conflicts=reply["conflicts"],

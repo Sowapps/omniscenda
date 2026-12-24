@@ -64,7 +64,7 @@ def authorize(home, commission):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("action", choices=["prepare", "index", "amend", "prospect", "recheck", "settle", "repair", "blind", "study", "run", "status", "metrics", "handoff"])
+    parser.add_argument("action", choices=["prepare", "index", "references", "amend", "prospect", "recheck", "settle", "repair", "blind", "study", "run", "status", "metrics", "handoff"])
     parser.add_argument("--home", required=True, type=Path)
     parser.add_argument("--id", required=True)
     parser.add_argument("--revision", required=True, type=int)
@@ -99,6 +99,9 @@ def main():
             actor = LocalAPI(home, home / "keys" / "founder.key")("O01", {})
             require(actor.get("founder") is True and actor["id"] == "founder", "Founder required.", 403)
             study.amend(args.authorization, args.authorized_total)
+        elif args.action == "references":
+            from v1_library import follow_references
+            print(canonical(follow_references(study)))
         elif args.action == "index":
             from v1_library import index
             print(canonical(index(study)))

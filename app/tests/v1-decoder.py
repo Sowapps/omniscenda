@@ -43,6 +43,19 @@ class Protocol(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "Trailing bytes"):
             wire.receive(self.server, self.deadline)
 
+    def test_report_text(self):
+        message = dict(operation="text", mime="application/pdf", fragment=None)
+        with patch.object(assets, "container_tool", side_effect=[b"Pages: 1\nEncrypted: no\n", b"Test"]) as decoder:
+            result, raw = worker.process(message, b"%PDF-1.4", self.deadline)
+            wire.validate_reply("text", result, raw)
+            self.assertEqual(raw, b"Test")
+            self.assertEqual(decoder.call_args.args[0], "pdftotext")
+            for bad in (dict(mime="image/png"), dict(fragment={"page":1}), dict(args=["file"])):
+                with self.assertRaises(Problem):
+                    worker.process(dict(message, **bad), b"%PDF-1.4", self.deadline)
+        with self.assertRaises(Problem):
+            wire.validate_reply("text", {"status":200}, b"")
+
     def test_expired_deadline(self):
         with self.assertRaises(TimeoutError):
             wire.receive(self.server, time.monotonic() - 1)

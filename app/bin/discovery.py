@@ -255,7 +255,10 @@ class _Site:
                     mime["Content-Type"] = response.getheader("Content-Type", "")
                     if mime.get_content_type() not in kinds or not mime["Content-Type"]:
                         raise _Refusal("response-type")
-                    data = self._body(response, MAX_ROBOTS_BYTES if robots else MAX_PAGE_BYTES)
+                    ceiling = MAX_ROBOTS_BYTES if robots else MAX_PAGE_BYTES
+                    if not robots and mime.get_content_type() == "application/pdf":
+                        ceiling = MAX_BYTES_PER_HOST
+                    data = self._body(response, ceiling)
                     return url, data, mime.get_content_charset(), response.getheader("X-Robots-Tag", "")
             except socket.gaierror as error:
                 raise _Refusal("transport-dns") from error

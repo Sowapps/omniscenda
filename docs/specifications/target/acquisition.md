@@ -1,5 +1,9 @@
 # Acquisition policy and scale
 
+## Original reports linked by publishers
+
+Follow relevant references from reviewed material. Prioritize untried documents. On repair require new topical evidence before another paid turn, ignore cosmetic changes and preserve earlier supporting passages when still verifiable. Preserve publisher restrictions. Apply the existing media isolation, page and resource limits to optional PDF research. Retain locators and evidence digests, never serve the downloaded file as an asset or keep publisher text as a private note. Decline unsupported inputs without disabling HTML discovery. Require the same independent verification as for any other document.
+
 ## Reconcile an existing source verdict
 
 Keep the original assessment and all its reservations. Do not equate document or origin counts with completeness. Confirm that duplicate settlement never generates another call and that a change in response or dossier prevents settlement.

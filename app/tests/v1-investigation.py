@@ -215,12 +215,51 @@ class Adverse(unittest.TestCase):
             fetch.assert_called_once()
             self.assertEqual(run.state["declined"]["unavailable"], 1)
 
+    def test_no_repeated_evidence(self):
+        from v1_library import repair_selection, digest
+        with self.open(6) as run:
+            old = ("Locator", "Sample material.")
+            fresh = ("Locator", "Sample material with new observations.")
+            run.save(turns=[{"events":[{"urls":["old"], "segments":{"0":digest(list(old))}}]}],
+                     questions=[], assessedNotes=[dict(url="old", segments=[0], segmentDigests=[digest(list(old))])])
+            pages = [dict(title="Sample", url=url, paragraphs=[para], links={})
+                     for url, para in [("old", old), ("mirror", old), ("other", ("Locator", "Navigation")),
+                                       ("new", fresh)]]
+            selection, added = repair_selection(run, pages)
+            self.assertEqual(added, {"new"})
+            self.assertEqual([row["url"] for row in selection], ["old", "new"])
+
+    def test_optional_report(self):
+        from unittest.mock import patch
+        from v1_library import report_page
+        response = ("https://agency.org/report.pdf", b"pdf", None)
+        with patch("v1_assets.research_text", return_value=["", "Report text. " * 8]) as read:
+            self.assertIsNone(report_page((*response, "noai"), 1))
+            read.assert_not_called()
+            self.assertEqual(report_page((*response, ""), 1)["paragraphs"][0][0], "PDF page 2 / paragraph 1")
+            read.side_effect = TimeoutError
+            self.assertIsNone(report_page((*response, ""), 1))
+
+    def test_follow_fresh_links(self):
+        from unittest.mock import patch
+        from v1_library import follow_references
+        new, old = "https://agency.org/sample.pdf", "https://agency.org/previous"
+        with self.open(6) as run, patch("v1_library.retrieve") as fetch:
+            run.save(assessment=self.report, pending=[{}], phase="held", questions=["Sample"],
+                     assessedNotes=self.notes, consultations=[dict(pages=[], requests=[old])])
+            fetch.side_effect = [[dict(formats={"pdf":1}, links={new:"Sample", old:"Sample"})],
+                                 [dict(url=new, document="doc", paragraphs=[("1", "Sample")])]]
+            self.assertEqual(follow_references(run)["relevantPages"], 1)
+            fetch.assert_called_with(run, [new])
+            self.assertEqual(run.state["linked"], {new:"doc"})
+            self.assertEqual(run.remaining(), 6)
+
     def test_no_new_work(self):
         from unittest.mock import patch
         with self.open(6) as run:
             run.save(assessment=self.report, missing=["Test"], pending=[], outline={"themes": []},
-                     phase="held", turns=[{"events":[{"digest":"original"}]}])
-            with patch("v1_library.research_pages", return_value=[dict(document="original")]):
+                     phase="held", turns=[{"events":[{"digest":"original", "urls":["old"]}]}], questions=[])
+            with patch("v1_library.research_pages", return_value=[dict(document="changed", url="old")]):
                 self.assertFalse(study.consolidate(run))
                 self.assertEqual(run.state["blocked"], "unchanged")
                 self.assertEqual(run.remaining(), 5)

@@ -90,9 +90,9 @@ def validate_reply(operation, result, output):
     require(type(status) is int, "Invalid media status.", 503)
     if status == 409 and set(result) == {"status"} and not output:
         raise Problem(409, "Media processing refused.")
-    shapes = {"probe": {"status", "dimensions"}, "convert": {"status", "mime"}, "health": {"status"}}
+    shapes = {"text":{"status"}, "probe": {"status", "dimensions"}, "convert": {"status", "mime"}, "health": {"status"}}
     require(status == 200 and shapes.get(operation) == set(result)
-            and bool(output) == (operation == "convert"), "Invalid media response.", 503)
+            and bool(output) == (operation in ("convert", "text")), "Invalid media response.", 503)
 
 
 def request(path, operation, mime, data, deadline, fragment=None):

@@ -114,7 +114,7 @@ def container_tool(tool, args, data, deadline, *, limit=MAX_BYTES):
 
 
 def _run(prefix, tool, args, data, deadline, limit):
-    require(tool in ("ffmpeg", "ffprobe", "pdfinfo", "pdftoppm"), "Unknown media utility.", 503)
+    require(tool in ("ffmpeg", "ffprobe", "pdfinfo", "pdftoppm", "pdftotext"), "Unknown media utility.", 503)
     executable = "/usr/bin/" + tool
     require(all(os.access(path, os.X_OK) for path in (executable, "/usr/bin/prlimit")),
             "An isolated media utility is unavailable.", 503)
@@ -202,6 +202,22 @@ def check_tools(deadline, run=None):
     for name in ("prlimit", "ffmpeg", "ffprobe", "pdfinfo", "pdftoppm"):
         require(os.access("/usr/bin/" + name, os.X_OK), "Media dependency unavailable.", 503)
     run("ffprobe", ["-version"], b"", deadline)
+
+
+def extract_text(data, deadline, run):
+    """Use only the existing decoder boundary and the verified document limits."""
+    measure("application/pdf", data, deadline, run)
+    return run("pdftotext", ["-enc", "UTF-8", INPUT, "-"], data, deadline, limit=524288)
+
+
+def research_text(data, deadline):
+    path = wire.endpoint()
+    if path is None:
+        raw = extract_text(data, deadline, media_tool)
+    else:
+        _, raw = wire.request(path, "text", "application/pdf", data, deadline)
+    require(0 < len(raw) < 524288, "PDF text exceeds the working limit.", 409)
+    return raw.decode("utf-8").split("\f")
 
 
 def probe(mime, data, deadline):

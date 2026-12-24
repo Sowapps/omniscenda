@@ -8,7 +8,7 @@ from urllib.parse import quote, urljoin, urlsplit, unquote
 
 from discovery import PUBLISHER_EXCLUSION, _hints, _Site, _Refusal, _Robots, _page, _publisher_url, _terms
 from v1_research import seeds
-from v1_core import canonical, digest, require
+from v1_core import Problem, canonical, digest, require
 
 
 
@@ -22,7 +22,7 @@ def normalized(url, hosts):
         if not (len(url) <= 1024 and url.isascii()) or re.search(r"[\\\s\x00-\x1f]", url):
             return None
         clean = _publisher_url(split.netloc, url, url)
-        if clean and not re.search(r"\.(pdf|jpg|mp3|zip|png|csv|mp4|svg)$", clean, re.I):
+        if clean and not re.search(r"\.(jpg|mp3|zip|png|csv|xlsx|mp4|svg)$", clean, re.I):
             return clean
     except ValueError:
         pass
@@ -53,6 +53,28 @@ def requested(texts):
     return [u.rstrip(".,;:") for text in texts for u in re.findall(r"https://[^\s<>]+", text)]
 
 
+def report_page(response, deadline):
+    from v1_assets import research_text
+    url, data, _, directives = response
+    if PUBLISHER_EXCLUSION.search(directives.lower()):
+        return None
+    try:
+        pages = research_text(data, deadline)
+    except (Problem, UnicodeError, TimeoutError):
+        return None
+    blocks = []
+    for page, body in enumerate(pages, 1):
+        for number, passage in enumerate(re.split(r"\n\s*\n", body), 1):
+            text = " ".join(passage.split())
+            if 40 <= len(text) <= 8192:
+                blocks.append((f"PDF page {page} / paragraph {number}", text))
+    if not blocks:
+        return None
+    return dict(title=unquote(urlsplit(url).path.split("/")[-1]), url=url, rows=0, formats={},
+                accessed=datetime.now(timezone.utc).isoformat(timespec="seconds"),
+                document=sha256(data).hexdigest(), paragraphs=blocks, links={})
+
+
 def load_host(item):
     host, urls, topic = item
     profile = seeds()
@@ -70,6 +92,15 @@ def load_host(item):
             terms = _terms(topic) | _terms(" ".join(region(topic).get("keywords", [])))
             urls = [u for u in urls if u != site.root] + _hints(site, terms)[:3]
         for url in dict.fromkeys(urls):
+            if urlsplit(url).path.lower().endswith(".pdf"):
+                response = site.try_get(url, {"application/pdf"})
+                if response:
+                    document = report_page(response, site.deadline)
+                    if document:
+                        pages.append(document)
+                    else:
+                        reports[(host, "unusable-pdf")] += 1
+                continue
             response = site.try_get(url, {"text/html", "application/xhtml+xml"})
             if response is None:
                 continue
@@ -78,9 +109,16 @@ def load_host(item):
                 reports[(host, "excluded")] += 1
                 continue
             links = {}
+            formats = Counter()
             for ref, label in ([] if "nofollow" in page.directives else page.links):
                 try:
-                    link = normalized(urljoin(response[0], ref), profile["publishers"])
+                    joined = urljoin(response[0], ref)
+                    parts = urlsplit(joined)
+                    if parts.scheme == "https" and parts.hostname in profile["publishers"]:
+                        kind = parts.path.rsplit(".", 1)[-1].lower()
+                        if kind in {"pdf", "csv", "xlsx", "zip"}:
+                            formats[kind] += 1
+                    link = normalized(joined, profile["publishers"])
                 except ValueError:
                     continue
                 if link and link != response[0] and label:
@@ -92,7 +130,7 @@ def load_host(item):
                 continue
             pages.append(dict(title=page.title or page.first_heading, url=response[0],
                               accessed=datetime.now(timezone.utc).isoformat(timespec="seconds"),
-                              document=sha256(response[1]).hexdigest(), paragraphs=paragraphs, rows=len(page.table_rows), links=links))
+                              document=sha256(response[1]).hexdigest(), paragraphs=paragraphs, rows=len(page.table_rows), links=links, formats=dict(formats)))
     return pages, {reason:n for (_, reason), n in reports.items()}
 
 
@@ -126,6 +164,42 @@ def retrieve(study, urls, *, unavailable=()):
             pages.extend(group)
     study.save(consultations=receipts)
     return pages
+
+
+def follow_references(study):
+    """Check links in the actual supporting documents before commissioning another search."""
+    state = study.state
+    require(state.get("assessment") and state.get("pending") and state["phase"] == "held"
+            and not state.get("plan"), "No unresolved source dossier.", 409)
+    profile = seeds()
+    excluded = {urlsplit(u).hostname for u in profile["starters"]}
+    leads = [n["url"] for n in state.get("assessedNotes", [])]
+    leads.extend(url for item in state.get("prospects", {}).values() for url in item["leads"])
+    leads = [u for u in dict.fromkeys(leads) if urlsplit(u).hostname not in excluded]
+    seen = {p["url"] for r in state["consultations"] for p in r["pages"]}
+    tried = {u for r in state["consultations"] for u in r["requests"]}
+    roots = retrieve(study, leads)
+    formats, scores = Counter(), Counter()
+    direct = _terms(state["title"])
+    relevant = _terms(" ".join(state["questions"] + region(state["title"]).get("keywords", [])))
+    for page in roots:
+        formats.update(page["formats"])
+        for url, label in page["links"].items():
+            if url in seen or url in tried or urlsplit(url).hostname in excluded:
+                continue
+            terms = _terms(label + " " + unquote(urlsplit(url).path))
+            score = 5 * len(terms & direct) + len(terms & relevant)
+            if score:
+                scores[url] = max(score, scores[url])
+    pages = retrieve(study, [url for url, score in scores.most_common(48)])
+    fresh = [p for p in pages if p["url"] not in seen]
+    linked = state.get("linked", {})
+    for p in fresh:
+        linked[p["url"]] = p["document"]
+    report = dict(checked=len(roots), candidates=len(scores), formats=dict(formats), newPages=len(fresh),
+                  relevantPages=sum(any(_terms(text) & direct for _, text in p["paragraphs"]) for p in fresh))
+    study.save(linked=linked, bibliographyChecks=state.get("bibliographyChecks", [])+[report])
+    return report
 
 
 def index(study):
@@ -282,7 +356,34 @@ def excerpts(pages, query, *, limit=100000, required=None):
     return out
 
 
-def consult(study, stage, role, data, schema, *, urls=(), seconds=210):
+def repair_selection(study, pages):
+    """Reuse exact supporting passages and check for a substantive addition before generation."""
+    state = study.state
+    previous = {url for t in state["turns"] for e in t.get("events", []) for url in e.get("urls", [])}
+    known = {value for t in state["turns"] for e in t.get("events", [])
+             for value in e.get("segments", {}).values()}
+    required = defaultdict(dict)
+    selected = []
+    terms = _terms(state["title"])
+    for page in pages:
+        url = page["url"]
+        for note in state.get("assessedNotes", []):
+            if note["url"] != url:
+                continue
+            for i, expected in zip(note["segments"], note["segmentDigests"], strict=True):
+                if 0 <= i < len(page["paragraphs"]) and digest(list(page["paragraphs"][i])) == expected:
+                    required[url][i] = expected
+        if required[url] or url not in previous:
+            selected.append(page)
+    query = " ".join([state["title"], *state["questions"], *region(state["title"]).get("keywords", [])])
+    material = excerpts(selected, query, limit=160000, required=required)
+    fresh = {row["url"] for row in material if row["url"] not in previous
+             and any(digest([locator, text]) not in known and terms & _terms(text)
+                     for _, locator, text in row["passages"])}
+    return [row for row in material if row["url"] in fresh or required[row["url"]]], fresh
+
+
+def consult(study, stage, role, data, schema, *, urls=(), seconds=210, selection=None):
     """A search runs inside OS. The isolated provider receives only the public working selection."""
     pages = ([study.review_pages[u] for u in dict.fromkeys(urls)]
              if data.get("notes") else research_pages(study, urls))
@@ -290,12 +391,7 @@ def consult(study, stage, role, data, schema, *, urls=(), seconds=210):
     required = defaultdict(dict)
     for note in data.get("notes", []):
         required[note["url"]].update(zip(note["segments"], note["segmentDigests"], strict=True))
-    limit = 100000
-    if stage.startswith("study-consolidate-") and len(pages) > 16:
-        # Preserve room for core references and their substantive explanations even in large searches.
-        query += " " + " ".join(data["checklist"])
-        limit = 180000
-    material = excerpts(pages, query, limit=limit, required=required)
+    material = selection if selection is not None else excerpts(pages, query, required=required)
     require(material, "No approved web results.", 409)
     selection = {row["url"]: row["passages"] for row in material}
     observed = [dict(action="publisherRead", status="completed", urls=[p["url"]], digest=p["document"],

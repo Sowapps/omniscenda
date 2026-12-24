@@ -1,5 +1,9 @@
 # Acquisition and decisions
 
+## Original reports linked by publishers
+
+On a held dossier OS can check previously untried links in supporting documents without a provider request. Approved publishers may supply PDF reports through the existing isolated media decoder. Page and paragraph locators and digests bind the evidence. A consolidated repair reserves provider work only for a selection containing a fresh address and topical passage. A new address alone, a duplicate segment or a changed page wrapper is insufficient. Retained passages are checked again. The author must use new evidence before another review.
+
 ## Reconcile an existing source verdict
 
 A local settlement matches the final validator response to its exact note set. Repeated settlement leaves charges and refusals intact. The assessor and author may use different labels for one publisher. Overlapping origin identifications are merged to prevent double counting. Further prospecting prioritizes institutions outside the original encyclopedias and avoids repeatedly unavailable publishers.
