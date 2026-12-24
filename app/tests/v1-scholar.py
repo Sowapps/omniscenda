@@ -12,6 +12,27 @@ from v1_library import diverse_links
 
 
 class Index(unittest.TestCase):
+    def test_unordered_retry_after_empty_search(self):
+        from unittest.mock import Mock, patch
+        study = Mock(state={"literature": dict(leads=[], errors={})})
+        study.save.side_effect = lambda **fields: study.state.update(fields)
+        title = "Alpha and Beta"
+        query = scholar.query(title, unordered=True)
+        self.assertIn('TITLE_ABS:"alpha" AND TITLE_ABS:"beta" AND OPEN_ACCESS:y',
+                      parse_qs(urlsplit(query).query)["query"][0])
+        self.assertIsNone(scholar.query("Alpha", unordered=True))
+        site = Mock(root=scholar.ROOT)
+        site.get.side_effect = [("robots", b"", None, ""),
+            (query, b'{"resultList":{"result":[]}}', None, "")]
+        with patch("v1_scholar._Site", return_value=site):
+            for _ in range(2):
+                self.assertEqual(scholar.locate(study, dict(english=title)), [])
+            self.assertEqual(site.get.call_count, 2)
+            study.state.clear()
+            site.get.side_effect = _Refusal("transport-timeout")
+            self.assertEqual(scholar.locate(study, dict(english=title)), [])
+            self.assertEqual(site.get.call_count, 3)
+
     def test_scoped_request(self):
         parts = urlsplit(scholar.query('Test")&format=xml/1'))
         self.assertEqual(parts.netloc, scholar.HOST)

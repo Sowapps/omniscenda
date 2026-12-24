@@ -29,7 +29,7 @@ def acquisition_scenarios():
     cases = re.findall(r"^\|.*\| ([a-z0-9-]+)\.(test_[a-z0-9_]+) \|$", page.read_text(), re.M)
     errors = []
     rows = [line for line in page.read_text().splitlines() if line.startswith("| ") and not line.startswith("| ---")]
-    if len(set(cases)) < 25 or len(set(cases)) != len(cases) or len(cases) != len(rows)-1:
+    if len(set(cases)) < 26 or len(set(cases)) != len(cases) or len(cases) != len(rows)-1:
         errors.append("Incomplete or duplicate acquisition acceptance cases")
     for suite in {name for name, _ in cases}:
         path = ROOT / "app/tests" / f"v1-{suite}.py"

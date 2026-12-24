@@ -1,5 +1,9 @@
 # Acquisition policy and scale
 
+## Recover an empty multiword search
+
+When an exact routed subject yields no candidate, allow one independent search for all its significant words in any order. Never broaden on a transport error or publisher rejection. Keep the requested subject and rights filters unchanged. Preserve both receipts and avoid model dispatch if no document can be read.
+
 ## Preserve the exact coverage questions
 
 A paraphrase must never count as a vote on the requested question. Return a missing response to the author as an explicit unresolved finding. Preserve the actual answer, limit and independent review. An earlier input rejection can be reconciled only after matching the failed pre-submission report to the exact confirmed dispatches and proving there is no effect. Keep source requests in the evidence loop.
