@@ -619,6 +619,8 @@ def consolidate(study, *, evidence_only=False):
             "Review raised an unresolved rights issue.", 409)
     batch = digest(material)
     task = (SAFETY + "Repair the identified gaps. newSegments marks genuinely unexamined passages. "
+            "candidateSegments groups possible new passages by zero-based checklist question. "
+            "These are local keyword matches only. Inspect the passage itself and reject accidental overlap. "
             "Cite the exact new indices used to support each addition. Preserve useful earlier facts "
             "in each note when revisiting a document. Reassess the retained evidence, now expanded "
             "with specialized institutional documents. Prepare a NEW consolidated dossier, entirely in French. "

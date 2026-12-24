@@ -1,5 +1,9 @@
 # Acquisition policy and scale
 
+## Target the next correction
+
+A publisher navigation link or a single generic word from a longer subject must not displace a relevant citation. Prioritize unexamined references and passages related to a particular open finding, including public translations. Preserve the supporting passages for reassessment. Keep the matching local, bound retrieval, and distinguish textual overlap from new evidence, coverage and approval. Reproduce the same ranking in the no-generation forecast and the actual correction. Do not demote a lead merely because the same forecast just fetched it. Report what was matched without exposing the private question or text.
+
 ## Explain and repair unresolved acquisition findings
 
 Treat a missing article as outstanding work even when a particular answer is legitimately unavailable. Before repeating a paid action, distinguish publisher discovery from client access, retrieval from selection, permitted evidence from an answer, and unresolved claims from optional extensions. Keep separate observations for publisher policy, document access, parsing failures, source rejection and what each role actually received. Distinguish an unavailable source, a documented limit of knowledge and an unverified hypothesis. Missing or inaccessible references cannot demonstrate that a fact is unknown everywhere.

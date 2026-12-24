@@ -240,6 +240,66 @@ class Diagnostic(unittest.TestCase):
             repair_pages(study)
         self.assertEqual(calls, [old[:4], [*old[4:], ROOT+"new"]])
 
+    def test_single_generic_term_cannot_displace_a_specific_reference(self):
+        from v1_library import Focus
+        study = self.study
+        study.identity["title"] = "Lac Exemple"
+        study.save(questions=["Analyse des niveaux de référence", "Comparaison des périodes"],
+                   editorialNeeds=dict(findings=[dict(question="Analyse des niveaux de référence",
+                                                        reason="Bulletins hydrologiques originaux")]))
+        focus = Focus(study)
+        self.assertEqual(focus.rank({"lake", "menu"}), 0)
+        self.assertEqual(focus.matches({"comparaison", "periode"}), [])
+        self.assertTrue(focus.subject({"lake", "exemple"}))
+        self.assertEqual(focus.matches({"bulletin", "hydrologique"}), [0])
+
+    def test_forecast_matches_new_passages_only(self):
+        from v1_library import index, digest
+        study = self.study
+        study.identity["title"] = "Lac Exemple"
+        question = "Dates des périodes glaciaires"
+        old = ("1", "Lake Exemple glaciaires périodes")
+        note = dict(url=ROOT, segments=[0], segmentDigests=[digest(list(old))])
+        event = dict(segments={"0":digest(list(old))}, urls=[ROOT])
+        study.save(turns=[dict(events=[event])], questions=[question], assessedNotes=[note],
+                   pending=[dict(questions=[question])], editorialNeeds=dict(findings=[
+                     dict(question=question, reason="Chronologie des périodes glaciaires")]))
+        page = dict(url=ROOT, title="Lake Exemple", rows=0, links={},
+                    paragraphs=[old, ("2", "Chronologie des périodes glaciaires du lac Exemple")])
+        other = dict(page,url=ROOT+"noise",title="Menu",paragraphs=[("1","Lake navigation menu")])
+        with patch("v1_library.repair_pages", return_value=([],[page, other])):
+            result = index(study)
+        self.assertEqual(result["newTopicalDocuments"], 1)
+        self.assertEqual(result["candidateMatches"], [dict(question=0, address=digest(ROOT),count=1)])
+        self.assertNotIn("glaciaires",json.dumps(result))
+        material,_ = repair_selection(study,[page,other])
+        self.assertEqual(material[0]["candidateSegments"], {"0":[1]})
+        self.assertIn((0,*old),material[0]["passages"])
+
+    def test_no_url_order_bias_or_already_seen_priority(self):
+        from v1_library import repair_pages
+        study = self.study
+        urls = [ROOT+k for k in ("z","a","b")]
+        titles = ["Sample", "Menu", "Sample"]
+        pages = [dict(url=u,title=t) for u,t in zip(urls,titles)]
+        study.save(consultations=[dict(pages=pages)], linked=dict.fromkeys(urls, "digest"),
+                   turns=[dict(events=[dict(urls=[urls[0]])])])
+        with patch("v1_library.research_pages") as search:
+            repair_pages(study)
+        self.assertEqual(search.call_args.args[1], [urls[2],urls[1],urls[0]])
+
+    def test_forecast_does_not_demote_its_own_links(self):
+        from v1_library import next_links
+        study = self.study
+        old, fresh, other = (ROOT + str(i) for i in range(3))
+        study.save(consultations=[dict(requests=[old])])
+        ordered = [old, fresh, other]
+        self.assertEqual(next_links(study,ordered), [fresh, other, old])
+        study.save(consultations=study.state["consultations"]+[dict(requests=[fresh])])
+        self.assertEqual(next_links(study,ordered), [fresh, other, old])
+        study.save(pending=[dict(questions=["Other?"],leads=[])])
+        self.assertEqual(next_links(study,ordered), [other, old, fresh])
+
     def test_bad_policy_is_not_a_missing_publication(self):
         with patch.object(discovery, "HTTPSConnection") as https:
             https.return_value.getresponse.return_value = Response(b"<html></html>", "text/html")
