@@ -58,7 +58,10 @@ def apply_scope(study, data):
             "Seek independent authoritative public evidence. Never reproduce or transform restricted "
             "material, tables or decision trees. Distinguish cited recommendations from originals actually "
             "checked. Require specific independent support for each safety-sensitive assertion. "
-            "Flag a dangerous or materially unsupported assertion for correction before publication.")
+            "Flag a dangerous or materially unsupported assertion for correction before publication. "
+            "For discovery, give multiple concrete absolute links from eligible institutional domains. "
+            "Use stable publisher document paths without queries or fragments. Search URLs cannot support "
+            "claims. Separate leads from consulted references and never invent identifiers.")
 
 
 def blind(study):
@@ -405,7 +408,8 @@ def prospect(study):
     seen = {p["url"] for p in pages}
     from urllib.parse import urlsplit
     from v1_library import normalized
-    unavailable = {r["host"] for r in state["consultations"] if r["errors"] and not r["pages"]}
+    unavailable = {r["host"] for r in state["consultations"] if not r["pages"]
+                   and set(r["errors"]) & {"transport-dns", "transport-tls", "http-429", "robots-rate-directive"}}
     responsive = {r["host"] for r in state["consultations"] if r["pages"]}
     excluded = unavailable - responsive
     excluded.update(urlsplit(u.format(fr="a", en="a", lower="a", slug="a")).hostname
@@ -431,6 +435,7 @@ def prospect(study):
     plan = dict(task=task, subject=state["title"], gaps=state["pending"], assessment=state["assessment"]["questions"],
                 approvedHosts=hosts, knownAddresses=sorted(seen), bibliography=links[:250],
                 reachable=sorted(responsive & set(hosts)))
+    apply_scope(study, plan)
     reply, _ = study.turn("study-prospect-"+key, "reviewer", canonical(plan),
                           obj(leads=many(), signal=SIGNAL))
     leads = distinct(u for text in requested(reply["leads"]) if (u := normalized(text, hosts))

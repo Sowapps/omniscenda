@@ -3,9 +3,12 @@ import json
 import time
 
 from v1_campaign import call, check_subject, run_next
-from v1_core import canonical, digest, require
+from v1_core import Problem, canonical, digest, require
 from v1_runner import LocalAPI
 from v1_research import BLOCKING_SIGNALS, adjudicate, retained, review_stage, writing_basis
+
+
+PREPARATION_STEPS = ("A25", "A01", "D02", "D04", "D06", "D07", "D13")
 
 
 def incumbent(team, commission):
@@ -24,7 +27,29 @@ def incumbent(team, commission):
     return content
 
 
-def approve_plan(team, result, claim, assessment):
+def prepare_step(study, api, operation, *, precondition=None, **data):
+    """Keep the furthest attempted step, including across a lost acknowledgement."""
+    checkpoint = study.state["preparation"]
+    previous = checkpoint["operation"]
+    confirmed = previous is not None and PREPARATION_STEPS.index(previous) > PREPARATION_STEPS.index(operation)
+    if not confirmed and previous != operation:
+        study.save(preparation=dict(checkpoint, operation=operation))
+
+    def before_write(ctx):
+        # The adapter runs this only on a cache miss, under the write transaction.
+        require(not confirmed, "The receipt for a completed step is missing.", 409)
+        if precondition is not None:
+            precondition(ctx)
+
+    try:
+        return call(api, "general", operation, precondition=before_write, **data)
+    except Problem as error:
+        raise Problem(error.status, f"Plan preparation {operation}: {error}") from error
+    except OSError as error:
+        raise Problem(503, f"Plan preparation {operation}: The outcome is unconfirmed.") from error
+
+
+def approve_plan(study, team, result, claim, assessment):
     """Bind the independent source review to the actual subject, evidence and new plan."""
     require(assessment.get("draftingDecision") == "approve"
             and (assessment.get("reviewScope") == "writing-evidence"
@@ -33,19 +58,43 @@ def approve_plan(team, result, claim, assessment):
     plan = result["plan"]
     require(plan["claims"] == [claim] and set(plan["sources"]) == set(claim["evidence"]),
             "Unexpected research scope.", 409)
-    case = call(team["reviewer"], "general", "D02", id=result["review"]["id"], revision=1, duration=300)
-    reviewed = call(team["reviewer"], "general", "D04", id=case["id"], revision=case["revision"],
-                    assignmentId=case["assignment"]["id"], evidenceInspected=claim["evidence"],
-                    findings=[dict(claimId=claim["id"], verdict="supported", evidence=claim["evidence"],
-                                   reason="Independent assessment of original notes and coverage. Receipt " + digest(assessment))],
-                    reason=assessment["draftingReason"], recommendation=assessment["draftingDecision"])
+    reviewer = team["reviewer"]
+    case = prepare_step(study, reviewer, "D02", id=result["review"]["id"],
+                        revision=result["review"]["revision"], duration=300)
+    reviewed = prepare_step(study, reviewer, "D04", id=case["id"], revision=case["revision"],
+                            assignmentId=case["assignment"]["id"], evidenceInspected=claim["evidence"],
+                            findings=[dict(claimId=claim["id"], verdict="supported", evidence=claim["evidence"],
+                                           reason="Independent assessment of original notes and coverage. Receipt " + digest(assessment))],
+                            reason=assessment["draftingReason"], recommendation=assessment["draftingDecision"])
+
+    def unused_preview(ctx):
+        require(not any(row["kind"] == "plan" and row["subjectId"] == plan["id"]
+                        for _, row in ctx.scan("decision_preview", owner=ctx.user)),
+                "A preview already exists for this plan without the matching receipt.", 409)
+
     validator = team["validator"]
-    preview = call(validator, "general", "D06", kind="plan", subjectId=plan["id"], revision=plan["revision"],
-                   reviewId=case["id"], reviewRevision=reviewed["revision"], outcome="approve")
-    decision = call(validator, "general", "D07", previewId=preview["id"], reason=assessment["draftingReason"])
-    applied = call(validator, "general", "D13", id=decision["id"], decisionId=decision["id"],
-                   revision=plan["revision"])
-    return applied["subject"]
+    preview = prepare_step(study, validator, "D06", precondition=unused_preview,
+                           kind="plan", subjectId=plan["id"], revision=plan["revision"],
+                           reviewId=case["id"], reviewRevision=reviewed["revision"], outcome="approve")
+    require(preview["status"] == "ready" and preview["action"] == "D07",
+            "Plan preparation D06: " + preview.get("reason", "An initial approval preview is required."), 409)
+    decision = prepare_step(study, validator, "D07", previewId=preview["id"], reason=assessment["draftingReason"])
+    applied = prepare_step(study, validator, "D13", id=decision["id"], decisionId=decision["id"],
+                           revision=plan["revision"])
+    approved = applied["subject"]
+
+    def check_application(ctx):
+        from v1_decisions import controlling
+        from v1_programmes import current_approval
+
+        current = ctx.get("plan", plan["id"])
+        require(current == approved and current.get("decisionId") == decision["id"]
+                and controlling(ctx, "plan", current) == decision["id"],
+                "Plan preparation D13: The application receipt is stale.", 409)
+        current_approval(ctx, current)
+
+    call(team["author"], "general", "A03", id=plan["id"], precondition=check_application)
+    return approved
 
 
 def commission(study, team, config):
@@ -68,31 +117,66 @@ def commission(study, team, config):
             "Unconfirmed independent clearance.", 409)
     if state.get("plan"):
         return
-    verifier = LocalAPI(home, home / "keys" / "verifier.key")
-    notes = [dict(n, origin="family-" + digest(n["origin"])) for n in state["notes"]]
-    sources = register(home, team, verifier, notes)
+
+    actors = [call(team[role], "general", "O01") for role in ("author", "reviewer", "validator")]
+    principals = [(actor["id"], actor["controller"]) for actor in actors]
+    remaining = study.remaining()
+    binding = digest([study.identity, state["clearance"], state.get("authorizedOriginal"),
+                      remaining, config["roles"], principals])
+    checkpoint = state.get("preparation")
+    if checkpoint is None:
+        study.save(preparation=dict(binding=binding, operation=None))
+    else:
+        require(checkpoint.get("binding") == binding,
+                "Plan preparation inputs changed. Reconcile the original preparation.", 409)
+        require("operation" in checkpoint and checkpoint["operation"] in (None, *PREPARATION_STEPS),
+                "Plan preparation step is unknown.", 409)
+
+    now, sources = state.get("commissionedAt"), state.get("evidence")
+    checkpoint = state["preparation"]
+    require((now is None) == (sources is None) and (checkpoint["operation"] is None
+            or (sources is not None and "evidence" in checkpoint)),
+            "Plan preparation evidence checkpoint is incomplete.", 409)
+    if sources is None:
+        verifier = LocalAPI(home, home / "keys" / "verifier.key")
+        notes = [dict(n, origin="family-" + digest(n["origin"])) for n in state["notes"]]
+        sources = register(home, team, verifier, notes)
+        now = int(time.time())
     require(len(sources) == len(state["notes"]) == len(set(sources)), "Unbound edition.", 409)
-    now = state.get("commissionedAt") or int(time.time())
-    study.save(commissionedAt=now, evidence=sources)
+    evidence_binding = digest([now, sources])
+    if "evidence" not in checkpoint:
+        study.save(commissionedAt=now, evidence=sources, preparation=dict(checkpoint, evidence=evidence_binding))
+    else:
+        require(checkpoint["evidence"] == evidence_binding, "Plan preparation evidence changed.", 409)
+
     # This window reserves the approved final turns in the dedicated instance.
     # It does not estimate a provider balance from a percent.
     admin = LocalAPI(home, home / "keys" / "founder.key")
     window = {"id": "study", "class": "daily", "startsAt": now-60, "endsAt": now+3600,
-              "observedAt": now, "refreshAt": now+1800, "protected": 0, "remaining": study.remaining()}
-    call(admin, "general", "A25", provider="codex", domains=["general"], unit="requests",
-         required=["daily"], windows=[window])
+              "observedAt": now, "refreshAt": now+1800, "protected": 0, "remaining": remaining}
+    prepare_step(study, admin, "A25", provider="codex", domains=["general"], unit="requests",
+                 required=["daily"], windows=[window])
     claim = dict(id="research", text="Retained notes provide authorized factual evidence for a private draft.", evidence=sources)
     # Reserve room for a new writer and fresh opinions. A reservation is not a debit.
-    amount = min(study.remaining(), 100)
+    amount = min(remaining, 100)
     enrichment = dict(enrich=target) if target["revision"] else {}
-    plan = call(team["author"], "general", "A01", topic=state["title"], questions=state["essential"],
-                scope="Whole-article research " + digest([target, state["assessment"]]),
-                sources=sources, claims=[claim], provider="codex", sourcePolicy="study",
-                roleRevisions=config["roles"], execution="codex", recurrence="once", timeZone="UTC",
-                deadline=now+3600, limits={"budget": amount, "perRun": amount},
-                schedule=dict(startLocal=time.strftime("%Y-%m-%dT%H:%M", time.gmtime(now)),
-                              amount=amount, windowSeconds=1500, priority=5, exceptions=[]), **enrichment)
-    approved = approve_plan(team, plan, claim, state["assessment"])
+    scope = "Whole-article research " + digest([target, report])
+
+    def unused_plan(ctx):
+        require(not any(row.get("scope", "").startswith("Whole-article research ")
+                        and (row["scope"] == scope or row["topic"] == state["title"]
+                             or (enrichment and row.get("enrich") == target))
+                        for _, row in ctx.scan("plan")),
+                "A plan already exists for this study without the matching receipt.", 409)
+
+    plan = prepare_step(study, team["author"], "A01", precondition=unused_plan,
+                        topic=state["title"], questions=state["essential"], scope=scope,
+                        sources=sources, claims=[claim], provider="codex", sourcePolicy="study",
+                        roleRevisions=config["roles"], execution="codex", recurrence="once", timeZone="UTC",
+                        deadline=now+3600, limits={"budget": amount, "perRun": amount},
+                        schedule=dict(startLocal=time.strftime("%Y-%m-%dT%H:%M", time.gmtime(now)),
+                                      amount=amount, windowSeconds=1500, priority=5, exceptions=[]), **enrichment)
+    approved = approve_plan(study, team, plan, claim, report)
     study.save(plan=dict(id=approved["id"], revision=approved["revision"]))
 
 

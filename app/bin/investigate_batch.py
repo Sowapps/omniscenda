@@ -114,7 +114,7 @@ def execute(home, parent, index, amount, action, options):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("action", choices=["route", "prepare", "study", "run", "status", "metrics",
-                                            "handoff", "repair", "references", "settle", "index", "recheck"])
+                                            "handoff", "repair", "references", "settle", "index", "prospect", "recheck"])
     parser.add_argument("--home", required=True, type=Path)
     parser.add_argument("--request", required=True)
     for name in ("total", "pilot", "index", "budget"):

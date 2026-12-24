@@ -186,7 +186,7 @@ def retrieve(study, urls, *, unavailable=()):
     receipts = study.state.get("consultations", [])
     pages = []
     with ThreadPoolExecutor(4) as pool:
-        requests = [(host, urls, study.identity["title"]) for host, urls in pending.items()]
+        requests = [(host, urls, subject_terms(study).strip()) for host, urls in pending.items()]
         for host, (group, errors) in zip(pending, pool.map(load_host, requests), strict=True):
             receipts.append(dict(host=host, requests=pending[host], errors=errors,
                                  pages=[{k:p[k] for k in ("title", "url", "accessed", "document")} for p in group]))
@@ -245,6 +245,16 @@ def index(study):
                                for r in study.state.get("consultations", [])[before:]])
 
 
+def diverse_links(ordered):
+    """Interleave publisher families while retaining each publisher's relevance order."""
+    seen = Counter()
+    def ordinal(url):
+        host = urlsplit(url).hostname
+        seen[host] += 1
+        return seen[host]
+    return sorted(ordered, key=ordinal)
+
+
 def research_pages(study, extra=()):
     if not hasattr(study, "documents"):
         study.documents = {}
@@ -277,7 +287,10 @@ def research_pages(study, extra=()):
     frontier = tuple(k for k in ("blind", "discovery", "outline", "assessment") if k in study.state)
     if frontier not in study.frontiers:
         study.frontiers.add(frontier)
+        scope = study.state.get("brief", {}).get("commission", {})
+        specialist = scope.get("domain") == "health"
         terms = _terms(subject_terms(study)) | _terms(" ".join(study.state.get("questions", [])))
+        terms.update(_terms(" ".join(scope.get("facets", []))))
         subject = _terms(subject_terms(study))
         candidates = {}
         for page in study.documents.values():
@@ -286,11 +299,17 @@ def research_pages(study, extra=()):
                     continue
                 words = _terms(label + " " + unquote(urlsplit(href).path))
                 rank = 4 * len(subject & words) + len(terms & words)
+                if specialist and urlsplit(page["url"]).hostname.endswith("wikipedia.org"):
+                    # Retrieve linked specialist bibliography even when a citation only names its authors.
+                    rank += 2
                 if not subject & words and rank < 2:
                     continue
                 if rank:
                     candidates[href] = rank
-        add(sorted(candidates, key=candidates.get, reverse=True)[:24])
+        ordered = sorted(candidates, key=candidates.get, reverse=True)
+        if specialist:
+            ordered = diverse_links(ordered)
+        add(ordered[:24])
     return list(study.documents.values())
 
 
@@ -406,7 +425,7 @@ def repair_selection(study, pages):
                     required[url][i] = expected
         if required[url] or url not in previous:
             selected.append(page)
-    query = " ".join([state["title"], *state["questions"], *region(state["title"]).get("keywords", [])])
+    query = " ".join([subject_terms(study), *state["questions"], *region(state["title"]).get("keywords", [])])
     material = excerpts(selected, query, limit=160000, required=required)
     fresh = {row["url"] for row in material if row["url"] not in previous
              and any(digest([locator, text]) not in known and terms & _terms(text)

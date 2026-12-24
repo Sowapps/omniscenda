@@ -1,5 +1,11 @@
 # Acquisition and decisions
 
+## Preparing an approved campaign
+
+A private checkpoint binds actors, validated evidence, the initial reservation and roles. Each preparation write uses the original receipt on retry. OS refuses to create another plan or preview when the receipt no longer corresponds to a known action. The pre-dispatch check confirms application of the approved decision and detects replaced or expired inputs. This protects programme preparation separately from an interrupted provider turn.
+
+Specialized intake interleaves links from independent publishers. A failure at one path does not disqualify an entire domain from prospecting. Transport and crawler restrictions still apply.
+
 ## Application routing and scope
 
 The batch CLI records a raw request and an application-generated scope for each requested subject. One ledger limits the first two studies and the aggregate allocation, including routing. Numbered subjects have independent application instances. Only the matching request, route and allocation can resume dispatch. The health profile uses bilingual discovery, a host policy and safety instructions throughout assessment, writing and review. Research HTML can use the remaining 2 MiB per host. Ordinary discovery retains its per-page cap. Live acceptance is tracked separately from synthetic scenarios.

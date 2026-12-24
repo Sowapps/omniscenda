@@ -1,5 +1,13 @@
 # Acquisition policy and scale
 
+## Correction with new evidence
+
+Distinguish a wording problem from an evidence gap. When the draft or an independent opinion identifies missing evidence, return to collection with those findings and retain the prior decisions and charges. Never repeat a request against an unchanged dossier to fill missing evidence. Complete review again on the resulting edition. Preserve all uncompleted work at the actual budget boundary. Never reopen an applied decision, an unsettled attempt or a duplicate submission.
+
+## Controlled research catalogues
+
+Research clients may read specialized public indexes through fixed application queries constrained to the requested subject. Results are leads, not proof. Open only approved records, observe explicit publisher exclusions and enforce supported delays across concurrent workers. Retain the refusal for unsupported restrictions and never change crawler identity or transport verification. Keep DNS failures distinct from outdated paths. Use shared application cache under var for host pacing. No credentials or query content in that cache.
+
 ## Publisher reach and discovery
 
 Use the authorized research host allowance to read long individual HTML references. Keep ordinary single-page discovery, aggregate budgets, robots checks, restrictions and decoding boundaries intact. For broad subjects diversify research beyond one reachable encyclopedia. Follow relevant original links under a reviewed publisher policy. Separate reading a publisher from citing a specific supported note.

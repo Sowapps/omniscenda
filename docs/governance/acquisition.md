@@ -15,6 +15,7 @@ Before integrating acquisition changes, the supervisor reconciles the relevant t
 | A publisher changes a cited document | Recheck the entire selection | investigation.test_rebind_requires_entire_supplied_selection |
 | A report exceeds a public media limit | Use bounded research decoding only | report-pdf.test_public_measurement_and_conversion_keep_the_sixteen_page_cap |
 | An observation fails transiently | Retry the observation without a second model turn | provider.test_recovers_with_one_read_only_retry_and_one_authorized_turn |
+| Programme preparation loses a receipt | Confirm each original effect without duplicating any of them | study-recovery.test_lost_replies_at_every_step |
 | Dispatch loses its terminal receipt | Preserve the unresolved debit | investigation.test_interrupted |
 | An existing article is enriched | Keep the prior edition and verify the resulting introduction | study.test_delivery |
 
