@@ -1,5 +1,9 @@
 # Acquisition policy and scale
 
+## Identify the underlying work
+
+Give the researcher and independent assessor the bibliographic context of an opened report when available. Preserve source grouping when multiple reports use the same underlying evidence. A public distributor or generic publication type is insufficient to identify an origin. Never infer independence from different accession numbers alone.
+
 ## Relevance of library results
 
 Do not fill a literature selection with corrections, retracted papers, commentary or incidental mentions. Seek both original studies and syntheses with relevant titles. When a commissioned subject has insufficient documentary support, use a bounded complementary literature search before repeating a model request. This includes general subjects that may have a specialist literature. Preserve original source bindings, crawler and host budgets. Distinguish evidence quality from retrieval rank.

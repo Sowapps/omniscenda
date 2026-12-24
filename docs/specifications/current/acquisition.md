@@ -1,5 +1,9 @@
 # Acquisition and decisions
 
+## Bibliographic context
+
+Where present in the XML, journal, publication years, DOI, PMID and PMCID accompany the excerpts as provenance context. They supply no factual passage. Authors and verifiers identify the underlying work, grouping common evidence regardless of distributor or accession. Duplicate document and origin controls remain in force.
+
 ## Relevance of library results
 
 OS ranks at most 96 index records, excludes explicit corrections and withdrawal notices, then selects up to four addresses with a preference for full title overlap and a mix of studies and syntheses. The classifier only ranks candidates. When a routed study still has evidence requests, one complementary selection excludes the first set of addresses and remains available to future reads. A general study uses this index only on unresolved work. The archive uses the ordinary 2 MiB aggregate discovery allowance per host read, not the dedicated legacy XML report allowance.

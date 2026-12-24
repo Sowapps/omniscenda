@@ -70,7 +70,10 @@ class Index(unittest.TestCase):
                          dict(is_pmc_openaccess=False), dict(xml_url="wrong")):
             with self.assertRaises(_Refusal):
                 read(**override)
-        page = scholar.article((url, raw, None, ""))
+        with_doi = raw.replace(b"<article-meta>", b'<article-meta><article-id pub-id-type="doi">10.1/test</article-id><pub-date><year>2025</year></pub-date>')
+        page = scholar.article((url, with_doi, None, ""))
+        self.assertEqual(page["bibliography"], dict(pmc="PMC42", doi="10.1/test", journal="", publicationYears=["2025"]))
+        self.assertEqual(page["paragraphs"], scholar.article((url, raw, None, ""))["paragraphs"])
         self.assertEqual(page["paragraphs"][0][0], "PMC42 body 1")
         for bad in (b'<!ENTITY a "test">'+raw, raw.replace(b'/by/', b'/by-nc/'),
                     raw.replace(b'42', b'43'), b'broken'):

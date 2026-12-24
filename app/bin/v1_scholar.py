@@ -201,6 +201,13 @@ def article(response):
     title = text(meta.find("./title-group/article-title"))
     if not title or not paragraphs:
         raise _Refusal("article-empty")
+    # Metadata describes provenance. It must not move any existing paragraph locator.
+    identifiers = {node.get("pub-id-type"): text(node)[:160] for node in meta.findall("article-id")
+                   if node.get("pub-id-type") in ("doi", "pmid")}
+    journal = text(root.find("./front/journal-meta/journal-title-group/journal-title"))
+    years = sorted({text(node) for node in meta.findall("pub-date/year") if re.fullmatch(r"[0-9]{4}", text(node))})
+    bibliography = dict(pmc=match[1], journal=journal[:180], publicationYears=years[:5], **identifiers)
     return dict(title=title[:450], url=url, rows=0, formats={}, links={}, paragraphs=paragraphs,
+                bibliography=bibliography,
                 license=sorted(license_links), document=sha256(data).hexdigest(),
                 accessed=datetime.now(timezone.utc).isoformat(timespec="seconds"))
