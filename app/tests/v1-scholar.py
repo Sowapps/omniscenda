@@ -198,6 +198,25 @@ class Focused(unittest.TestCase):
         self.assertEqual(scholar.focused(self.study, self.scope), [scholar.object_address(key) for key in ("PMC4", "PMC16")])
         self.assertEqual(self.site.get.call_count, 3)
 
+    def test_guidance_after_feedback_shares_slots_without_private_inputs(self):
+        self.study.state.update(editorialNeeds={"gaps":["Confidential"]},
+                                literatureFocused=dict(synthesis=[scholar.object_address("PMC10")],
+                                                       original=[scholar.object_address("PMC11")]))
+        def get(url, kinds, *, robots=False):
+            if robots:
+                return url, b"", None, ""
+            query = parse_qs(urlsplit(url).query)["query"][0]
+            self.assertIn('TITLE:"alpha" AND TITLE:"beta"', query)
+            self.assertIn('TITLE:"guidelines"', query)
+            self.assertNotIn("Confidential", query)
+            self.assertNotIn("Private", query)
+            return url, index_response([self.row(i, "Alpha Beta recommendations") for i in range(1, 6)]), None, ""
+        self.site.get.side_effect = get
+        leads = scholar.focused(self.study, self.scope)
+        self.assertEqual(leads, [scholar.object_address("PMC"+str(i)) for i in (1, 10, 11, 2)])
+        self.assertEqual(leads, scholar.focused(self.study, self.scope))
+        self.assertEqual(self.site.get.call_count, 2)
+
     def test_index_refusal_cannot_trigger_another_query(self):
         def get(url, kinds, *, robots=False):
             return url, b"" if robots else index_response([]), None, "" if robots else "noai"

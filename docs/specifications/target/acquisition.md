@@ -6,6 +6,8 @@ For the existing revision and two independent creation cases, trace discovery th
 
 Provide an explicit, idempotent, owner-authorized continuation of expired dedicated study grants and held batch allocations. Preserve the original identity, role scopes, revocations, pilot ceiling, reservations, amendment history, issuer decision and every earlier dispatch. No extra rights to other projects or installations. Deny uncertain effects, replay, stale mandates or conflicting limits. Verify resumed work under the recorded absolute approvals.
 
+A coverage repair should reach unvisited citations before retrying previously exhausted links. Preserve pinned passages and the per-host ceiling. In health dossiers, distinguish guidance from reviews and primary studies when looking for missing references, without exposing drafts or review findings to search services. Do not equate any category with an authoritative source.
+
 Keep the registration of an identical passage stable when a fresh assessor rephrases the origin. Require the exact prior receipt, current permissions and an independent reassessment. Reject conflicting identities and preserve the original opinion separately.
 
 Test unreachable evidence, refusal, interruption, reviewer and validator corrections, unchanged input, competing retries, recovery, cost accounting and a single verified transfer. Verify three real publications with external comparisons outside OS before any wider rollout. Track outstanding coverage independently of code delivery.

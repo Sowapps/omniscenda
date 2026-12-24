@@ -360,7 +360,13 @@ def research_pages(study, extra=()):
                 if rank:
                     candidates[href] = rank
         ordered = sorted(candidates, key=candidates.get, reverse=True)
-        if specialist:
+        if study.state.get("pending"):
+            # Never spend every slot on links that were already tried in earlier rounds.
+            # Known supporting pages are retrieved separately, even on a full frontier.
+            previous = {url for r in study.state.get("consultations", []) for url in r.get("requests", [])}
+            ordered = diverse_links([url for url in ordered if url not in previous]) + diverse_links(
+                [url for url in ordered if url in previous])
+        elif specialist:
             ordered = diverse_links(ordered)
         add(ordered[:24])
     return list(study.documents.values())

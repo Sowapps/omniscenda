@@ -237,6 +237,26 @@ class Adverse(unittest.TestCase):
             fetch.assert_called_once()
             self.assertEqual(run.state["declined"]["unavailable"], 1)
 
+    def test_repair_reaches_fresh_links_before_repeated_bibliography(self):
+        from unittest.mock import patch
+        import v1_library
+        prior = ["https://agency.org/sample" + str(i) for i in range(26)]
+        new = "https://agency.org/sample-new"
+        source = self.notes[0]["url"]
+        def fetch(item):
+            if source in item[1]:
+                return [dict(url=source, title="Sample", accessed="now", document="abc", links=dict.fromkeys(prior + [new], "Sample"))], {}
+            return [], {}
+        with self.open(6) as run, patch("v1_library.load_host", side_effect=fetch), \
+                patch("v1_library.starters",return_value=[source]), \
+                patch("v1_library.region", return_value={}), \
+                patch("v1_library.seeds",return_value={"publishers":["agency.org"]}):
+            run.save(pending=[dict(leads=[])], consultations=[dict(requests=prior)])
+            v1_library.research_pages(run)
+            attempts = run.state["consultations"][-1]["requests"]
+            self.assertEqual(attempts[0], new)
+            self.assertEqual(len(attempts), 4)
+
     def test_confirmed_links_before_speculation(self):
         from unittest.mock import patch
         from v1_library import repair_pages

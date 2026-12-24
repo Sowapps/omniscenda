@@ -10,7 +10,7 @@ A dedicated study stages the installation and role provisioning together. The or
 
 ## Targeted follow-up and resolved findings
 
-During health research, a held dossier can trigger distinct bounded searches for open syntheses and primary studies. Both searches derive from the routed public subject. The index supplies candidate identifiers only. Link selection for the same assessment survives preflight. Existing archive checks and independent evaluation still apply. The XML reader appends simple labelled table rows with their units after existing text positions. Ambiguous or restricted tables are excluded.
+During health research, a held dossier can trigger distinct bounded searches for open syntheses and primary studies. Following editorial feedback, one additional index query targets guidance by title. All three groups share the same four candidate slots. Searches derive from the routed public subject. A repair prioritizes unvisited bibliography links across publishers over repeated attempts within the existing ceiling. The index supplies candidate identifiers only. Link selection for the same assessment survives preflight. Existing archive checks and independent evaluation still apply. The XML reader appends simple labelled table rows with their units after existing text positions. Ambiguous or restricted tables are excluded.
 
 The latest author gap list replaces superseded wording. A later covered finding by the same role retires the corresponding active objection. Earlier findings remain in the private ledger. A required omission blocks publication while preserving actual votes, and a duplicate draft cannot qualify by changing claim identifiers, citation order or whitespace.
 

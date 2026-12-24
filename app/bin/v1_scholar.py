@@ -20,10 +20,13 @@ BASE = f"https://{ARCHIVE}/"
 OBJECT = re.compile(re.escape(BASE) + r"(PMC[1-9][0-9]{0,10})[.]([1-9][0-9]{0,2})/\1[.]\2[.]xml")
 KINDS = {"text/xml", "application/xml"}
 INDEX_SIZE = 96
-SYNTHESIS = (
-    'PUB_TYPE:"guideline"', 'PUB_TYPE:"practice guideline"', 'PUB_TYPE:"systematic review"',
-    'PUB_TYPE:"meta-analysis"', 'PUB_TYPE:"review"', 'TITLE:"guideline"', 'TITLE:"guidelines"',
-    'TITLE:"recommendations"', 'TITLE:"consensus"', 'TITLE:"systematic review"', 'TITLE:"meta-analysis"',
+GUIDANCE = (
+    'PUB_TYPE:"guideline"', 'PUB_TYPE:"practice guideline"', 'TITLE:"guideline"', 'TITLE:"guidelines"',
+    'TITLE:"recommendations"', 'TITLE:"consensus"',
+)
+SYNTHESIS = GUIDANCE + (
+    'PUB_TYPE:"systematic review"', 'PUB_TYPE:"meta-analysis"', 'PUB_TYPE:"review"',
+    'TITLE:"systematic review"', 'TITLE:"meta-analysis"',
 )
 ORIGINAL = (
     'PUB_TYPE:"clinical trial"', 'PUB_TYPE:"observational study"', 'PUB_TYPE:"comparative study"',
@@ -225,14 +228,18 @@ def focused(study, scope):
     receipts = study.state.get("literatureFocused", {})
     errors = Counter()
     site = None
-    for kind, qualifiers in (("synthesis", SYNTHESIS), ("original", ORIGINAL)):
+    searches = [("synthesis", SYNTHESIS), ("original", ORIGINAL)]
+    if study.state.get("editorialNeeds"):
+        searches.insert(0, ("guidance", GUIDANCE))
+    for kind, qualifiers in searches:
         if kind in receipts:
             continue
         try:
             if site is None:
                 site = index_site(errors)
-            url = index_address(f'{subject} AND ({" OR ".join(qualifiers)})')
-            leads = focused_candidates(index_data(site, url), title, synthesis=kind == "synthesis")
+            match = subject.replace("TITLE_ABS:", "TITLE:") if kind == "guidance" else subject
+            url = index_address(f'{match} AND ({" OR ".join(qualifiers)})')
+            leads = focused_candidates(index_data(site, url), title, synthesis=kind != "original")
         except _Refusal as error:
             errors[(HOST, str(error))] += 1
             study.save(literatureFocusedFailure=dict(kind=kind, errors={key: n for (_, key), n in errors.items()}))
@@ -248,9 +255,9 @@ def focused(study, scope):
         for event in turn.get("events", []):
             if event.get("action") == "publisherRead" and event.get("status") == "completed":
                 seen.update(accession(url) for url in event.get("urls", []))
-    synthesis, original = ([url for url in receipts.get(kind, []) if accession(url) not in seen]
-                           for kind in ("synthesis", "original"))
-    ordered = dict.fromkeys(url for pair in zip_longest(synthesis, original) for url in pair if url)
+    groups = [[url for url in receipts.get(kind, []) if accession(url) not in seen]
+              for kind, _ in searches]
+    ordered = dict.fromkeys(url for group in zip_longest(*groups) for url in group if url)
     return list(ordered)[:4]
 
 
