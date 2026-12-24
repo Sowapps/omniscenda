@@ -62,14 +62,16 @@ def staged():
 
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('action',choices=['staged','message','history','specifications'])
+    parser.add_argument('action',choices=['staged','message','history','specifications','acceptance'])
     parser.add_argument('value',nargs='?')
+    parser.add_argument("--contract")
+    parser.add_argument("--review", type=int)
     args=parser.parse_args()
     if args.action=='staged':
         return staged()
     if not args.value:
         parser.error('Supply a message file or commit reference')
-    if args.action=='specifications':
+    if args.action in ('specifications','acceptance'):
         base=git('rev-parse','--verify','--end-of-options',args.value+'^{commit}').decode().strip()
         start=git('merge-base',base,'HEAD').decode().strip()
         failed = False
@@ -80,6 +82,10 @@ def main():
         if failed:
             sys.exit(2)
         print('Specification paths checked per commit. Review content and acceptance evidence.')
+        if args.action == 'acceptance':
+            sys.path.insert(0, str(TOOLS))
+            from acceptance import gate
+            gate(base, args.contract, args.review, git)
         return
     ident=git('config','user.name').decode().strip()+' <'+git('config','user.email').decode().strip()+'>'
     with tempfile.TemporaryDirectory() as work:
