@@ -533,6 +533,16 @@
       ]
     ],
     [
+      "lac-tanganyika",
+      "article-3aa11891a7315e9afe0e6c1a",
+      "article-3aa11891a7315e9afe0e6c1a.json",
+      [
+        "article",
+        "history",
+        "versions"
+      ]
+    ],
+    [
       "lac-victoria",
       "article-17e49759285b63b3131ef1b6",
       "article-17e49759285b63b3131ef1b6.json",
@@ -1460,6 +1470,7 @@
     "article-37bb9179d0fa202e6518efaa": "architecture/batiments-et-tours",
     "article-3a30e7b01697bff36a735c69": "informatique/encodages",
     "article-3a3240a3aacc1a28af361b86": "astronomie/systeme-solaire",
+    "article-3aa11891a7315e9afe0e6c1a": "geographie/lacs",
     "article-3aeb8a6a187da5e5a16020f8": "arts/peinture",
     "article-3b39e72a74dfd4079a728b56": "histoire/actes-juridiques",
     "article-3d989b659ee06d6d46f38b81": "astronomie/systeme-solaire",
