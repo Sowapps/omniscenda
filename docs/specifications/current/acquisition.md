@@ -1,5 +1,13 @@
 # Acquisition and decisions
 
+## Live research by the author
+
+Report whether the edition was published and whether an independent editorial audit is pending separately. Count only observed index responses as online searches. Show distinct document reads, retained editions and open research limits without counting automated checks as human or model opinions.
+
+Keep numerical bibliography markers separate from measurements in JATS prose. For an earlier flat reading, restore only those boundaries from the same document digest and paragraph locator. Exclude the markers from numerical evidence. Preserve the author response and original receipts.
+
+The [one-turn research pilot](../target/acquisition.md#autonomous-research-and-writing) enriches a pinned general French article. OS supplies its public edition without prepared notes and makes two tools available to an isolated author. The author searches the live Europe PMC index, chooses a focus and full texts, reads selected passages and writes a cited addition. Only the public subject enters the index query. Focus words rank matches locally. Full texts come from the public PMC archive or Europe PMC. The application stores private action receipts and cited excerpts and uses its normal versioned delivery. See the [operator procedure](../../../app/manual/investigate.md#live-research-pilot).
+
 ## Author-led enrichment in one additional call
 
 The owner can explicitly commission a dedicated general enrichment at the final independently assessed checkpoint with one remaining request. The application sends the assigned author the approved original, the collected notes with their limits, the research findings and local passage identifiers. The author compares the material and writes the addition in one structured request. No extra web search is commissioned in this step. OS resolves the citations to current evidence, checks the exact source projections, looks for shared vocabulary and numerical support and validates the bound revision and structure. These checks are mechanical, not independent factual judgments by other models. The application keeps distinct reviewer and validator decisions labelled as automatic and marks the edition for later audit. It does not assert resolution of the original broader checklist. Earlier costs remain charged. See the [operator procedure](../../../app/manual/investigate.md#single-call-enrichment).
@@ -218,7 +226,7 @@ The [additions suite](../../../app/tests/v1-enrichment.py) shares the campaign f
 
 ## Catalogue baseline
 
-Last synchronized change · article-f1fa96925deee379f7343acd revision 2 (upsert). 140 subjects, 157 public revisions, 313 current citations and 26 relations.
+Last synchronized change · article-f1fa96925deee379f7343acd revision 3 (upsert). 140 subjects, 158 public revisions, 316 current citations and 26 relations.
 
 Each file in [the catalogue](../../../app/catalogue/README.md) keeps the stable identity, current article, available versions and public history. Private requests and source files stay outside this inventory. The automatic catalogue revision loads this baseline in memory on new and existing standard installations that contain the project article. Changing the checked-out files invalidates cached reader editions. The same catalogue feeds publication path reservation, editorial origin lookup and the ordinary read paths. Local records take precedence by identity even when a withdrawal or a failed projection removes a subject from view. Existing reviewed overlays remain bound to their origin. No new approval, duplicate import or replacement of private state is needed. See app/tests/v1-project.py. Hosted acceptance remains separate.
 

@@ -88,12 +88,20 @@ def public_status(state, *, local=False):
     # Keep the legacy field for existing API clients. It has never meant approved.
     summary["questionsWithBasis"] = references(state)
     summary["editorialCoverage"] = coverage_counts(state)
+    if state.get("agentActions"):
+        from v1_study_diagnostics import live_summary
+        summary["liveResearch"] = live_summary(state)
     if state.get("compositionPolicy"):
         checks = state.get("compositionChecks", {})
         summary["composition"] = dict(method=state["compositionPolicy"]["method"],
                                       openResearch=len(checks.get("openResearch", [])),
                                       audit=checks.get("audit", "unchecked"))
-        summary["editorialCoverage"]["published"] = False
+        if state.get("agentReceipt"):
+            summary["composition"]["openResearch"] = summary["liveResearch"]["limits"]
+            if local and phase == "published":
+                summary["articleRevision"] = state["outcome"]["articleRevision"]
+        else:
+            summary["editorialCoverage"]["published"] = False
     if state.get("target", {}).get("revision") == 0:
         summary["mode"] = "creation"
         if local and state["phase"] == "published":
@@ -198,7 +206,7 @@ class Investigation:
                     prior=ceiling(self.state), consumed=len(self.state["turns"]), recordedAt=int(time.time()))])
 
     def turn(self, stage, role, prompt, schema, *, web=False, seconds=180, model="provider-default",
-             effort="medium", usage=None, telemetry=None, invoke=None, documents=()):
+             effort="medium", usage=None, telemetry=None, invoke=None, documents=(), research=None):
         from v1_feedback import record
         native = invoke is None
         if native:
@@ -220,6 +228,11 @@ class Investigation:
         turn = dict(stage=stage, role=role, fingerprint=fingerprint, status="running", events=events,
                     transport="live-search" if web else "collector" if events else "supplied",
                     started=int(time.time()), attempt="attempt-" + uuid4().hex[:24])
+        if research is not None:
+            require(not web and not documents and not turns and self.remaining() == 1
+                    and stage == "editorial-live-research" and role == "author",
+                    "Dedicated autonomous author required.", 409)
+            turn["transport"] = "agent-tools"
         turns.append(turn)
         self.save()
         start = time.monotonic()
@@ -229,6 +242,8 @@ class Investigation:
                 options["quota"] = turn.setdefault("quotaBefore", {})
             if web:
                 options.update(web=True, searches=events)
+            if research is not None:
+                options.update(research=research)
             reply = invoke(prompt, schema, model, effort, seconds, **options)
             require(usage.get("requests") == 1, "Unknown turn charge.", 409)
             signal = reply.get("signal", "none")
