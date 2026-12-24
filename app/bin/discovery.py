@@ -254,6 +254,9 @@ class _Site:
             if len(chunks) > ceiling:
                 raise _Refusal(byte_limit)
 
+    def connection(self, timeout):
+        return HTTPSConnection(self.host, timeout=timeout)
+
     def get(self, url, kinds, *, robots=False):
         report = not robots and kinds == {"application/pdf"}
         xml_report = (self.research and not robots and kinds == {"text/xml", "application/xml"}
@@ -275,7 +278,7 @@ class _Site:
             with self._request_window(robots) as pacing:
                 timeout = min(12 if xml_report else getattr(self, "socket_timeout", TIMEOUT), self._time_left())
                 self.attempts += 1
-                connection = HTTPSConnection(self.host, timeout=timeout)
+                connection = self.connection(timeout)
                 try:
                     connection.request("GET", path, headers={
                         "User-Agent": AGENT, "Accept-Encoding": "identity",

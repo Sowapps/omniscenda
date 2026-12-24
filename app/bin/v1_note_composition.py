@@ -56,7 +56,7 @@ def check_start(study, original):
 def material(state):
     """Only original OS narrative is selectable, never a locator, instruction or assessment."""
     if state.get("agentReceipt"):
-        return {doc["bibliography"]["pmc"]:dict(sentences={ref:row[1] for ref,row in doc["passages"].items()})
+        return {(doc["bibliography"].get("pmc") or doc["bibliography"]["key"]):dict(sentences={ref:row[1] for ref,row in doc["passages"].items()})
                 for doc in state["agentDocuments"]}
     rows = state["assessment"]["sources"]
     approved = [(i, n) for i, (n, r) in enumerate(zip(state["assessedNotes"], rows, strict=True))

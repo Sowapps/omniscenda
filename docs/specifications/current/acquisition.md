@@ -2,7 +2,7 @@
 
 ## Title-only live creation
 
-Before charging the one author turn, test the public subject index and access to at least two distinct reusable full texts. Cache those responses in memory only for this run. Record failures by stage and keep preliminary checks separate from the author's search, reads and citations. A preview is offline. A readiness check spends no model request and never supplies a draft. Recheck on dispatch.
+Dispatch without preselection. The optional connectivity probe measures one literature service and never supplies results to the writer. An outage there has no bearing on the author's ability to open other public sources. Preview is offline.
 
 The [creation pilot](../target/acquisition.md#title-only-creation-in-one-author-turn) starts in a fresh dedicated general investigation at revision zero. The public title is the sole subject input to the live author. The agent discovers documents and chooses passages. OS checks the title for duplicates at commissioning and publication, binds the response to the empty starting state and generates the permanent article identity. The normal publication, reader, diagnostics and handoff interfaces remain in use. The private commission ID never serves as a public article ID.
 
@@ -12,7 +12,7 @@ Report whether the edition was published and whether an independent editorial au
 
 Keep numerical bibliography markers separate from measurements in JATS prose. For an earlier flat reading, restore only those boundaries from the same document digest and paragraph locator. Exclude the markers from numerical evidence. Preserve the author response and original receipts.
 
-The [one-turn research pilot](../target/acquisition.md#autonomous-research-and-writing) enriches a pinned general French article. OS supplies its public edition without prepared notes and makes two tools available to an isolated author. The author searches the live Europe PMC index, chooses a focus and full texts, reads selected passages and writes a cited addition. Only the public subject enters the index query. Focus words rank matches locally. Full texts come from the public PMC archive or Europe PMC. The application stores private action receipts and cited excerpts and uses its normal versioned delivery. See the [operator procedure](../../../app/manual/investigate.md#live-research-pilot).
+The [one-turn research pilot](../target/acquisition.md#autonomous-research-and-writing) also enriches a pinned general French article. OS supplies its public edition without prepared notes. The author independently submits public HTML addresses and PMC identifiers to `os_read`. The author may use native web discovery and can query Europe PMC with a public phrase via `os_search`. Neither is mandatory. OS pins DNS to a screened public address for direct reads, verifies TLS and publisher access rules, and restricts redirects to the same host. Private receipts bind the source choice, edition, passage IDs, assessment and response. For public HTML only the locators, digests and numerical observations accompany the original factual prose. Licensed archive excerpts remain private. Counts and checks do not prove editorial accuracy or independence. See the [operator procedure](../../../app/manual/investigate.md#live-research-pilot).
 
 ## Author-led enrichment in one additional call
 

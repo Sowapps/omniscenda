@@ -34,7 +34,8 @@ def references(state):
 def live_summary(state):
     actions = state.get("agentActions", [])
     reply = state["turns"][0].get("reply", {})
-    return dict(searches=sum(bool(e.get("indexDigest") and e.get("ok")) for e in actions),
+    return dict(nativeDiscovery=state.get("nativeDiscovery", 0),
+                searches=sum(bool(e.get("indexDigest") and e.get("ok")) for e in actions),
                 failedActions=sum(not e.get("ok") for e in actions),
                 opened=len({e["document"] for e in actions if e.get("ok") and e.get("segments")}),
                 retained=len(state.get("agentDocuments", [])), toolCalls=len(actions),
