@@ -79,8 +79,13 @@ class Connector(unittest.TestCase):
 
 class Agent(fixture["StudyFixture"]):
     def test_agent_to_publication(self):
-        title=self.article["title"]
-        scope=dict(title=title,target=dict(id=self.article["id"],revision=self.article["revision"]),limit=1)
+        self.exercise(self.article["title"], self.article["id"], self.article["revision"])
+
+    def test_title_only_to_publication(self):
+        self.exercise("Lac des essais", "new-lake", 0)
+
+    def exercise(self, title, identifier, revision):
+        scope=dict(title=title,target=dict(id=identifier,revision=revision),limit=1)
         investigate.prepare(self.home,scope)
         team, config = investigate.authorize(self.home,scope)
         study=self.enterContext(Investigation(self.home,**scope))
@@ -96,7 +101,11 @@ class Agent(fixture["StudyFixture"]):
                          paragraphs=[("Methods",f"{title} study of 3,500 samples for {key}."),
                                      ("Results",f"Results of the survey for {key}.")])],{},[]
         def invoke(prompt,schema,model,effort,seconds,*,research,usage,telemetry):
-            self.assertNotIn("notes",json.loads(prompt))
+            data = json.loads(prompt)
+            self.assertNotIn("notes",data)
+            if revision == 0:
+                self.assertEqual(set(data), {"task","title"})
+                self.assertEqual(data["title"],title)
             adapter._request(prompt,schema,model,effort,seconds)
             rows=research.dispatch("os_search",dict(focus="observation"))["results"]
             refs=[]
@@ -127,6 +136,10 @@ class Agent(fixture["StudyFixture"]):
             self.assertEqual(result["status"],"published",result)
             self.assertEqual(research.acquire(study,team,config,invoke=self.fail),result)
         self.assertEqual(result["actual"],1)
+        if revision == 0:
+            self.assertEqual(result["articleRevision"], 1)
+            self.assertNotEqual(result["article"], identifier)
+            self.assertNotIn("enrich", study.state["plan"])
         self.assertEqual(len(study.state["turns"]),1)
         info=diagnose(study.state)
         from v1_investigation import public_status

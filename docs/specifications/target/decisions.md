@@ -1,5 +1,9 @@
 # Evidence and oversight
 
+## Creation from a title
+
+Tie the [single-turn creation](acquisition.md#title-only-creation-in-one-author-turn) to its own commissioning title and zero revision. Refuse an attached incumbent, an enrichment mandate, a pre-existing duplicate or a missing consultation. Apply the same automatic receipt and structure checks as live enrichment. Separate publication from the pending independent editorial assessment. Do not treat successful publication as proof of completeness.
+
 ## One-turn research evidence
 
 For [autonomous research](acquisition.md#autonomous-research-and-writing), require current open-access document and passage receipts selected by the agent itself. Separate its text, automatic evidence checks, application decisions and subsequent independent editorial audit. Do not invent a validator model response or substitute a search snippet for a document. Retain the previous edition on failure.

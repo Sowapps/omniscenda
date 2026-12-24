@@ -1,5 +1,9 @@
 # Acquisition policy and scale
 
+## Title-only creation in one author turn
+
+Start with one new public general title. Require live discovery, full text reads selected by the agent, multiple attributable works, original French lead and sections, an application publication and a verified repository and reader projection. Then qualify three distinct titles with no shared article drafts or model transcripts. Only after both stages pass, route the normal dedicated one-request general creation through the same author and ordinary campaign. A public title is the only subject material. Preserve duplicate detection, the generated permanent identity, the charged answer and its limits across retries. Retain the multi-role route for larger budgets, routed briefs and clinical work. No unattended scheduler activation.
+
 ## Autonomous research and writing
 
 Report whether the edition was published and whether an independent editorial audit is pending separately. Count only observed index responses as online searches. Show distinct document reads, retained editions and open research limits without counting automated checks as human or model opinions.

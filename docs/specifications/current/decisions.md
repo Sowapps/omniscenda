@@ -1,12 +1,16 @@
 # Review, decision and implementation
 
+## Title-only decisions
+
+A [dedicated general creation](acquisition.md#title-only-live-creation) with one author request uses a distinct campaign scope, no enrichment and a single verified receipt. This pilot uses the live research checks below. A successful automatic decision leaves independent factual review pending. No clinical or routed brief is commissioned through this option.
+
 ## Live research checks
 
 For [live enrichment](acquisition.md#live-research-by-the-author), OS links the author response to the previously opened editions, their passage hashes and reusable licenses. It requires two distinct publication identifiers and at least one title outside its synthesis filter. This heuristic does not establish author independence. OS checks the digits of the addition against its cited excerpts and confirms structure and revision. It records both automatic decisions with one author charge. Independent factual and editorial review remains pending.
 
 ## Bounded automatic review
 
-The [one-call enrichment](acquisition.md#author-led-enrichment-in-one-additional-call) records automatic checks on the addition under the distinct reviewer and validator mandates. Both use the current independent evidence assessment. Their reasons identify the checks performed. The scope of these approvals excludes the wider outstanding research and subsequent editorial audit. New subjects and routed commissions retain ordinary independent turns.
+The [one-call enrichment](acquisition.md#author-led-enrichment-in-one-additional-call) records automatic checks on the addition under the distinct reviewer and validator mandates. Both use the current independent evidence assessment. Their reasons identify the checks performed. The scope of these approvals excludes the wider outstanding research and subsequent editorial audit. Other creation budgets and routed commissions retain ordinary independent turns.
 
 ## Editorial assessment of revisions
 

@@ -173,7 +173,7 @@ def execute(args):
                 research.consolidate(study)
         elif args.action in ("preview-agent", "agent"):
             from v1_agent_research import acquire
-            require(args.review_original and args.revision, "Confirm the current original.", 403)
+            require(not args.revision or args.review_original, "Confirm the current original.", 403)
             receipt = acquire(study, team, config, preview=args.action == "preview-agent")
             if args.action == "preview-agent":
                 print(canonical(receipt))

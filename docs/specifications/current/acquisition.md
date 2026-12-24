@@ -1,5 +1,9 @@
 # Acquisition and decisions
 
+## Title-only live creation
+
+The [creation pilot](../target/acquisition.md#title-only-creation-in-one-author-turn) starts in a fresh dedicated general investigation at revision zero. The public title is the sole subject input to the live author. The agent discovers documents and chooses passages. OS checks the title for duplicates at commissioning and publication, binds the response to the empty starting state and generates the permanent article identity. The normal publication, reader, diagnostics and handoff interfaces remain in use. The private commission ID never serves as a public article ID.
+
 ## Live research by the author
 
 Report whether the edition was published and whether an independent editorial audit is pending separately. Count only observed index responses as online searches. Show distinct document reads, retained editions and open research limits without counting automated checks as human or model opinions.

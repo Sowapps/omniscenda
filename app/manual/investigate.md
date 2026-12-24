@@ -2,6 +2,8 @@
 
 ## Live research pilot
 
+For a new public general title in the one-request pilot use a dedicated home, a new commission ID, the exact public title, revision zero and budget one. Use `prepare`, then `preview-agent`, then `agent` with the same arguments. Omit `--review-original`. No source notes or draft may be supplied. A published result has its own permanent article ID and revision one. Inspect `status` before any retry. The ordinary decision and delivery interfaces remain authoritative. Do not select this pilot for clinical or sensitive topics.
+
 For a commissioned public general article use a fresh dedicated home, a positive revision, the exact current title, article ID and a budget of one. Run `prepare`, then `preview-agent --review-original` with the same arguments. Check that the isolated client, scholarly index and full-text providers are available. Run `agent --review-original` once. The agent can search and read up to ten document IDs within twenty tool calls and one author turn. This count measures OS requests, regardless of provider token use.
 
 Only a live search and successful full-text reads can support this addition. Searches use the public subject and the author ranks results locally. The author supplies the new prose and passage references. The automatic checks cover document identity, licensing, citations, figures, structure and revision. They cannot establish semantic accuracy or completeness. Keep an independent editorial audit pending. Inspect `diagnose` and the delivery receipt. If interrupted after evidence capture and before commissioning, the same action can reuse the saved answer. Inspect any unresolved campaign before retrying. Never repeat a model request to recover delivery.
