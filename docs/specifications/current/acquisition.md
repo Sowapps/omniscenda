@@ -1,5 +1,9 @@
 # Acquisition and decisions
 
+## Scenario inventory
+
+The [scenario matrix](../../governance/acquisition.md) includes the observed intake failures. The documentation check requires a unique existing regression for each row and checks its minimum coverage. A successful offline test neither publishes an article nor establishes live completeness.
+
 ## Second-round reservations
 
 After a verified, incomplete one-shot round OS refreshes the same active window with the next expected capacity revision. Its gross allowance is the study balance plus settled editorial debits inside that window. The scheduler deducts these once. A new window after expiry excludes old debits already reflected in the study balance. The first preparation retains its original receipt key. The second-round test exercises a source request, changed evidence, fresh approval, publication and repeat delivery without another call.

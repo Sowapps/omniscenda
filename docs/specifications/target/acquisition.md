@@ -1,5 +1,9 @@
 # Acquisition policy and scale
 
+## Maintain reproducible acceptance cases
+
+Require named regressions for the failure cases observed during real intake, through the [scenario matrix](../../governance/acquisition.md). A missing or malformed test reference must be detected during the documentation check. Live qualification remains separate from deterministic verification.
+
 ## Validate a second evidence round
 
 Preserve an active reservation window across corrections. The capacity balance must reflect settled editorial charges exactly once and also account for separate research work. Require a closed, incomplete first round, a different independently assessed dossier, then new editorial votes on a new plan. Check that the prior reservation and published effect cannot be charged or applied twice.

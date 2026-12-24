@@ -20,5 +20,11 @@ Before integrating acquisition changes, the supervisor reconciles the relevant t
 | A provider fails before submission | Reconcile only an acknowledged attempt with no publication effect | study.test_failed_dispatch_receipt |
 | Dispatch loses its terminal receipt | Preserve the unresolved debit | investigation.test_interrupted |
 | An existing article is enriched | Keep the prior edition and verify the resulting introduction | study.test_delivery |
+| One dossier includes a sibling topic | Restrict the worker to its own route | batch.test_no_other_subject_in_scope |
+| A survey has no new links | Reuse the real observations without a duplicate dispatch | batch.test_survey_without_extra_leads |
+| An address is new but its passage is duplicated | Require a topical non-duplicate passage | investigation.test_no_repeated_evidence |
+| A correction notice competes with relevant reports | Seek complementary studies and exclude notice titles | scholar.test_focused_complement |
+| An archive object looks eligible but its metadata disagrees | Reject uncertain version, licence or identity | scholar.test_identity_rights_and_exclusions |
+| A second programme uses an active or renewed window | Deduct settled requests exactly once | study.test_settled_rounds_and_renewal |
 
 Live acceptance includes the app's own research and request breakdown, review of completeness and sources, independent validation, publication receipt, repository transfer, regenerated Markdown, search and rendered history. Compare the fixed result with independent general and specialized references. Record shortcomings separately for lead, article, structured data and related subjects. Record actual time, turns, tokens, compactions if observable, quota windows, and remaining work. A simulated result proves only the corresponding scenario.
