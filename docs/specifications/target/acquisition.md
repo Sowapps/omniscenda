@@ -1,5 +1,13 @@
 # Acquisition policy and scale
 
+## Continue a held commission from unassigned batch capacity
+
+The supervisor may assign previously unreserved requests inside the approved parent and pilot limits after evidence discovery, without changing the commission, lowering another reservation or increasing either limit. Use a separate absolute allocation, apply it idempotently and require verified authority, terminal receipts and a held dossier. A partial write must reserve the parent first and permit a safe retry. Source screening and publication criteria remain unchanged. Score linked evidence using both routed titles.
+
+## Recover an empty multiword search
+
+When an exact routed subject yields no candidate, allow one independent search for all its significant words in any order. Never broaden on a transport error or publisher rejection. Keep the requested subject and rights filters unchanged. Preserve both receipts and avoid model dispatch if no document can be read.
+
 ## Preserve the exact coverage questions
 
 A paraphrase must never count as a vote on the requested question. Return a missing response to the author as an explicit unresolved finding. Preserve the actual answer, limit and independent review. An earlier input rejection can be reconciled only after matching the failed pre-submission report to the exact confirmed dispatches and proving there is no effect. Keep source requests in the evidence loop.

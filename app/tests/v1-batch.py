@@ -57,6 +57,31 @@ class Intake(unittest.TestCase):
         with self.assertRaises(Problem):
             batch.execute(self.home, self.parent, 2, 1, "status", {})
 
+    def test_spare_capacity_after_a_hold(self):
+        from v1_investigation import ceiling
+        with Investigation(self.home, **self.parent) as batch_run:
+            batch_run.save(subjects=self.items, request=self.request, reservations={}, pilot=20,
+                           turns=[dict(status="done")])
+            batch.reserve(batch_run, 1, 10)
+            batch.reserve(batch_run, 2, 9)
+            child, brief = batch.reserve(batch_run, 3, 5)
+            home = self.home.parent / "other"
+            batch.investigate.prepare(home, child)
+            with Investigation(home, **child) as work:
+                work.save(brief=brief, phase="held", pending=[dict(theme="Test")])
+                with self.assertRaises(Problem):
+                    batch.allocate(batch_run, work, 3, 11, brief)
+                with self.assertRaises(Problem):
+                    batch.check_capacity(batch_run.state, batch_run.state["reservations"], {"1": 11})
+                with patch.object(work, "save", side_effect=OSError), self.assertRaises(OSError):
+                    batch.allocate(batch_run, work, 3, 10, brief)
+                self.assertEqual(ceiling(work.state), 5)
+                for _ in range(2):
+                    batch.allocate(batch_run, work, 3, 10, brief)
+                    self.assertEqual(ceiling(work.state), 10)
+                with self.assertRaises(Problem):
+                    batch.allocate(batch_run, work, 3, 9, brief)
+
     def test_stored_route_at_limit(self):
         def answer(*args, usage, **kw):
             usage.update(requests=1)

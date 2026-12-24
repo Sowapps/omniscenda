@@ -27,6 +27,8 @@ Before integrating acquisition changes, the supervisor reconciles the relevant t
 | An archive object looks eligible but its metadata disagrees | Reject uncertain version, licence or identity | scholar.test_identity_rights_and_exclusions |
 | A reviewer paraphrases a required question | Treat the missing answer as unresolved | study.test_paraphrase_cannot_discharge_a_question |
 | The application rejects a completed source request before submission | Reconcile only the confirmed charge without a result | study.test_recover_rejected_source_turn |
+| A long exact title yields no candidate | Search the same terms without requiring phrase order, retain both receipts | scholar.test_unordered_retry_after_empty_search |
+| Parent reservation succeeds but the child write fails | Preserve the caps and finish the same allocation once | batch.test_spare_capacity_after_a_hold |
 | A scientific bibliography contains unsafe or ambiguous links | Keep only unambiguous accession leads | scholar.test_bibliography_uses_only_unambiguous_labels |
 | A second programme uses an active or renewed window | Deduct settled requests exactly once | study.test_settled_rounds_and_renewal |
 
