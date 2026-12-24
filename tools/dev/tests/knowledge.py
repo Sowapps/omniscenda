@@ -270,7 +270,14 @@ class Reference(unittest.TestCase):
             self.assertIn("README.md", links(path))
             for previous in row["versions"]:
                 old = K["revision_path"](posixpath.dirname(path) + "/", previous["revision"]) + "README.md"
-                self.assertIn(old, links(path))
+                retained = {s["id"] for s in row["article"]["sources"]}
+                earlier = {s["id"] for s in previous["sources"]}
+                if earlier & retained and earlier - retained:
+                    self.assertNotIn(old, links(path))
+                    self.assertIn("Historique (JSON)", body)
+                    self.assertIn(old, self.reference)
+                else:
+                    self.assertIn(old, links(path))
                 self.assertIn(path, links(old))
         moon = self.entries[LUNE][1]["article"]
         article = self.reference[K["dossier"](LUNE, index["depth"]) + "/README.md"].decode()

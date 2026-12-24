@@ -50,7 +50,7 @@
     "documents": {
       "2": {
         "fr": {
-          "sha256": "328503cf40974cdd572976f1a1a641535276ddc58dd0398c07f1a8643d9ea8c4",
+          "sha256": "fa07f0f9491887895ebef8df7edf984aef10e3fa2b2d907c1891a866331ef6c2",
           "links": {
             "../../../../../README.md": [
               "catalogue"
@@ -62,11 +62,6 @@
             "history.json": [
               "history",
               "article-44891fcc1fa8f84f6514fad9"
-            ],
-            "revisions/1/README.md": [
-              "revision",
-              "article-44891fcc1fa8f84f6514fad9",
-              1
             ]
           }
         }

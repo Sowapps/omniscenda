@@ -34,4 +34,3 @@ Des peuples autochtones, dont les ancêtres de la Confédération haudenosaunee,
 
 - [Fiche structurée (JSON)](record.json)
 - [Historique (JSON)](history.json)
-- [Version 1](revisions/1/README.md)
