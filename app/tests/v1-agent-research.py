@@ -129,6 +129,15 @@ class Agent(fixture["StudyFixture"]):
         self.assertEqual(result["actual"],1)
         self.assertEqual(len(study.state["turns"]),1)
         info=diagnose(study.state)
+        from v1_investigation import public_status
+        summary = public_status(study.state, local=True)
+        self.assertTrue(summary["editorialCoverage"]["published"])
+        self.assertIsNone(summary["editorialCoverage"]["reviewer"])
+        self.assertEqual(summary["articleRevision"], result["articleRevision"])
+        self.assertEqual(summary["liveResearch"],info["liveResearch"])
+        self.assertEqual(summary["composition"]["audit"],"pending")
+        self.assertEqual(summary["liveResearch"]["opened"],2)
+        self.assertEqual(summary["questionsWithBasis"],2)
         self.assertEqual(info["observedSearches"],1)
         self.assertEqual(info["documents"]["opened"],2)
         for k in ("out","receipts"):

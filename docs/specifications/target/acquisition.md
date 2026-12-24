@@ -2,6 +2,8 @@
 
 ## Autonomous research and writing
 
+Report whether the edition was published and whether an independent editorial audit is pending separately. Count only observed index responses as online searches. Show distinct document reads, retained editions and open research limits without counting automated checks as human or model opinions.
+
 Keep numerical bibliography markers separate from measurements in JATS prose. For an earlier flat reading, restore only those boundaries from the same document digest and paragraph locator. Exclude the markers from numerical evidence. Preserve the author response and original receipts.
 
 Commission one agent inside OS for a general research enrichment of a pinned public edition. The agent chooses what to investigate, searches live public literature, selects documents, reads passages and writes the addition in one turn. Supply no prepared answer or study notes. Distinguish tool availability, requested actions, actual results and cited editions. Require live search and successful document reads, verifiable locators, compatible permissions, independent origins, checks against the consulted evidence and the ordinary publication and delivery receipts. Keep automated decisions distinct from semantic assessment. No shell, arbitrary destinations, private search terms or further model calls. Bound work and preserve the charged response across interruptions. No extension of this pilot to clinical subjects.

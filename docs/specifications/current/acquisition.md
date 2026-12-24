@@ -2,6 +2,8 @@
 
 ## Live research by the author
 
+Report whether the edition was published and whether an independent editorial audit is pending separately. Count only observed index responses as online searches. Show distinct document reads, retained editions and open research limits without counting automated checks as human or model opinions.
+
 Keep numerical bibliography markers separate from measurements in JATS prose. For an earlier flat reading, restore only those boundaries from the same document digest and paragraph locator. Exclude the markers from numerical evidence. Preserve the author response and original receipts.
 
 The [one-turn research pilot](../target/acquisition.md#autonomous-research-and-writing) enriches a pinned general French article. OS supplies its public edition without prepared notes and makes two tools available to an isolated author. The author searches the live Europe PMC index, chooses a focus and full texts, reads selected passages and writes a cited addition. Only the public subject enters the index query. Focus words rank matches locally. Full texts come from the public PMC archive or Europe PMC. The application stores private action receipts and cited excerpts and uses its normal versioned delivery. See the [operator procedure](../../../app/manual/investigate.md#live-research-pilot).
