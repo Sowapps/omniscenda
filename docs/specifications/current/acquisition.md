@@ -1,5 +1,9 @@
 # Acquisition and decisions
 
+## Research worker and source assessment
+
+The [dedicated investigation command](../../../app/manual/investigate.md) starts a separate blind survey, collects candidate URLs and real web consultation receipts, develops a subject checklist, and reviews original factual notes before commissioning the existing three-role campaign. A request ledger reserves each attempt before generation. A03 exposes summary counts on commissioned plans. Later rights and human protections remain controlling. Limits, repeated or missing delivery receipts and prior application decisions must be reconciled before resuming. No hosted activation is implied.
+
 ## Cited introduction extensions
 
 The projection accepts an internal campaign decision to append independently supported introductory text as well as named sections. Only the trusted enrichment context can set the stored flag. Both installed and native readers preserve existing sentences, merge citations, reject duplicate additions and invalidate stale lead translations. An authenticated evidence locator may become a public HTTPS link after strict syntax checks. Default additions still preserve the introduction verbatim.

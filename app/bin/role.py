@@ -1,7 +1,7 @@
 """Run receive and reply in a private Linux mailbox with Bubblewrap.
 
 The trusted caller selects the mailbox by setting the working directory and
-provides a trusted installation of this script, exchange.py, Bubblewrap and
+provides a trusted installation of this script, exchange.py, storage_path.py, Bubblewrap and
 system Python. Run the parent with a trusted Python startup environment
 (python3 -I -S -B also disables user startup customization).
 
@@ -125,12 +125,16 @@ def sandbox_command(mailbox_fd, operation):
         "--ro-bind", loader, loader,
         "--ro-bind", str(installation / "role.py"), str(CLIENT / "role.py"),
         "--ro-bind", str(installation / "exchange.py"), str(CLIENT / "exchange.py"),
+        "--ro-bind", str(installation / "storage_path.py"), str(CLIENT / "storage_path.py"),
         "--proc", "/proc", "--remount-ro", "/", "--chdir", str(MAILBOX),
         "--", interpreter, "-I", "-S", "-B", "-c", LOAD_CLIENT, *operation,
     ]
 
 
 def main():
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    from storage_path import storage_path
+
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     commands = parser.add_subparsers(dest="command", required=True)
     receive = commands.add_parser("receive")
@@ -148,7 +152,8 @@ def main():
         operation = ["reply", args.answer]
 
     try:
-        mailbox_fd = os.open(".", DIRECTORY)
+        mailbox = storage_path(Path.cwd())
+        mailbox_fd = os.open(mailbox, DIRECTORY)
         try:
             private_directory(mailbox_fd)
             result = subprocess.run(

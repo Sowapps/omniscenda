@@ -35,6 +35,8 @@ import sys
 import time
 import uuid
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from storage_path import instance_path, storage_path
 
 LEDGER = "schedule.json"
 PLATFORM = Path(__file__).resolve().parents[1]
@@ -83,11 +85,10 @@ def read_private(directory, name, size=-1):
 
 @contextmanager
 def locked_fixture(home, commit):
-    if home.resolve(strict=True) != home:
-        raise ValueError("Use a canonical absolute instance path without symlinks.")
+    home = instance_path(home)
     for path in (home, home / "data", home / "keys"):
         private_stat(path.lstat(), stat.S_ISDIR)
-    research = home / "research"
+    research = storage_path(home / "research")
     descriptor = os.open(research, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW)
     try:
         private_stat(os.fstat(descriptor), stat.S_ISDIR)
@@ -135,6 +136,7 @@ def data_identity(home):
 
 
 def plan_from(path):
+    path = storage_path(path, relative=True)
     plan = json.loads(path.read_text(encoding="utf-8"), object_pairs_hook=unique_object)
     required = {"id", "topic", "domain", "start", "expires", "interval_seconds", "priority", "status"}
     if not isinstance(plan, dict) or not required <= plan.keys() <= required | {"skip"}:
@@ -249,7 +251,7 @@ def selected(state, args, now):
 def native(args, directory, operation, body):
     if not args.grant or args.grant.parent != args.home / "keys":
         raise ValueError("An active local founder key file under the instance keys directory is required.")
-    private_stat(args.grant.lstat(), stat.S_ISREG)
+    private_stat(storage_path(args.grant).lstat(), stat.S_ISREG)
     action = "researchreceipt" if operation == "receipt" else operation
     command = ["php", "bin/private.php", "call", action, str(args.grant)]
     completed = subprocess.run(command, input=json.dumps(body).encode(), cwd=PLATFORM,

@@ -261,6 +261,10 @@ def show_plan(ctx, data):
             "nextRunState": "queued" if next_run else "explicit-window-required"}
     if campaign_plan(row):
         from v1_coverage import summary
+        if row.get("scope", "").startswith("Whole-article research "):
+            from v1_investigation import study_status
+            if research := study_status(ctx, row):
+                result["research"] = research
         coverage = summary(ctx, latest)
         if coverage is not None:
             result["coverage"] = coverage

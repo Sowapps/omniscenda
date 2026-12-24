@@ -11,10 +11,12 @@ from exchange import directory
 from research_impact import preview
 from research_sample import sample
 from research_simulation import simulate
+from storage_path import instance_path
 
 
 def snapshot(home):
-    keys = directory(directory(home) / "keys")
+    home = directory(instance_path(home))
+    keys = directory(home / "keys")
     key = keys / "founder.key"
     if key.is_symlink() or not key.is_file() or key.stat().st_mode & 0o077:
         raise ValueError("An owner-only founder key is required.")

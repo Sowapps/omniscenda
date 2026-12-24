@@ -208,6 +208,7 @@ class MailboxLauncherTest(unittest.TestCase):
                 *([path, path] for path in runtime_paths),
                 [str(BIN / "role.py"), "/client/role.py"],
                 [str(BIN / "exchange.py"), "/client/exchange.py"],
+                [str(BIN / "storage_path.py"), "/client/storage_path.py"],
             ])
             self.assertNotIn("--bind", command)
             self.assertEqual(command[-8:], [f"/usr/bin/python{version}", "-I", "-S", "-B",
@@ -243,24 +244,11 @@ class MailboxLauncherTest(unittest.TestCase):
 
 class DelegatedLauncherTest(unittest.TestCase):
     def setUp(self):
-        self.home = Path("/synthetic/role-boundaries")
-        self.credentials = {}
+        self.home = Path(self.enterContext(TemporaryDirectory()))
+        (self.home / "keys").mkdir(mode=0o700)
         for name in ("author", "reviewer", "validator"):
-            path = self.home / "keys" / (name + ".key")
-            metadata = MagicMock(spec=Path)
-            metadata.__str__.return_value = str(path)
-            metadata.is_file.return_value = True
-            metadata.is_symlink.return_value = False
-            metadata.stat.return_value.st_mode = stat.S_IFREG | 0o600
-            self.credentials[path.name] = metadata
-        private_home = MagicMock(spec=Path)
-        private_home.__truediv__.return_value.__truediv__.side_effect = self.credentials.__getitem__
-        paths = {
-            str(self.home): private_home,
-            isolated.__file__: BIN / "isolated.py",
-            "/usr/bin/php": Mock(resolve=Mock(return_value=Path("/usr/bin/php-fixture"))),
-        }
-        self.paths = self.enterContext(patch.object(isolated, "Path", side_effect=paths.__getitem__))
+            (self.home / "keys" / (name + ".key")).touch(mode=0o600)
+        self.paths = self.enterContext(patch.object(isolated, "Path", wraps=Path))
         self.enterContext(patch.object(isolated, "os", SimpleNamespace(
             environ={"OS_PRIVATE_HOME": str(self.home)},
         )))
@@ -289,6 +277,7 @@ class DelegatedLauncherTest(unittest.TestCase):
                     [command[index + 1:index + 3] for index, arg in enumerate(command) if arg == "--ro-bind"],
                     [["/usr", "/usr"], ["/etc/php", "/etc/php"],
                      [str(BIN / "acquire.php"), "/acquire.php"],
+                     [str(BIN.parent / "src/PrivateV1/StoragePath.php"), "/src/PrivateV1/StoragePath.php"],
                      [str(self.home / "keys" / (name + ".key")), "/role.key"]],
                 )
                 self.assertCountEqual(
@@ -306,17 +295,20 @@ class DelegatedLauncherTest(unittest.TestCase):
         self.launch.assert_not_called()
 
     def test_invalid_credential_metadata_stops_before_launch(self):
-        credential = self.credentials["author.key"]
+        credential = self.home / "keys/author.key"
         for regular, symlink, mode in ((False, False, 0o600), (True, True, 0o600),
                                        (True, False, 0o640), (True, False, 0o604)):
             with self.subTest(regular=regular, symlink=symlink, mode=oct(mode)):
-                credential.is_file.return_value = regular
-                credential.is_symlink.return_value = symlink
-                credential.stat.return_value.st_mode = stat.S_IFREG | mode
+                credential.unlink(missing_ok=True)
+                if symlink:
+                    credential.symlink_to(self.home / "keys/reviewer.key")
+                elif regular:
+                    credential.touch()
+                    credential.chmod(mode)
                 with redirect_stderr(StringIO()) as stderr, self.assertRaises(SystemExit) as error:
                     self.invoke("author", "php")
                 self.assertEqual(error.exception.code, 2)
-                self.assertIn("Expected a private role key.", stderr.getvalue())
+                self.assertIn("symbolic links" if symlink else "Expected a private role key.", stderr.getvalue())
         self.launch.assert_not_called()
 
     def test_missing_bubblewrap_propagates_delegated_start_error(self):

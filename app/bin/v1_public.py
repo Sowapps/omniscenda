@@ -449,7 +449,10 @@ def public_editions(ctx, article, visible):
 
 
 def snapshot(home):
-    path = home / "application.sqlite"
+    from storage_path import instance_path, sqlite_path
+
+    home = instance_path(home)
+    path = sqlite_path(home / "application.sqlite")
     require(path.is_file() and not path.is_symlink() and path.stat().st_nlink == 1, "Invalid instance.")
     db = sqlite3.connect(path.as_uri() + "?mode=ro", uri=True, isolation_level=None, timeout=3)
     try:

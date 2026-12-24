@@ -15,6 +15,9 @@ import tempfile
 import threading
 import time
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from storage_path import instance_path, storage_path
+
 
 _HOST = os.environ.get('OS_PRIVATE_LOOPBACK') or '127.0.0.1'
 _PAGES = os.environ.get('OS_PAGE_MODE') or 'pages'
@@ -221,17 +224,17 @@ def ensure_server(home: Path) -> dict:
     The instance must already be initialized. A manually started server without
     a matching runtime record is refused. The lock and log live in the instance.
     """
-    home = Path(home)
+    home = instance_path(home)
     if _HOST not in ('127.0.0.1', '::1') or _PAGES not in ('pages', 'legacy'):
         raise RuntimeError('Invalid private loopback or page mode.')
     if _MODE not in ('public', 'restricted'):
         raise RuntimeError('Use public or restricted for OS_READER_MODE.')
-    if home.is_symlink():
-        raise RuntimeError("The private instance must be a real directory.")
-    home = home.resolve(strict=True)
     info = home.stat()
     if not stat.S_ISDIR(info.st_mode) or info.st_uid != os.geteuid() or info.st_mode & 0o077:
         raise RuntimeError("The private instance must be owned by the caller and private.")
+    for name in ("data", "keys"):
+        if not storage_path(home / name).is_dir():
+            raise RuntimeError("The private instance must be initialized before startup.")
     script = Path(__file__).resolve().with_name("private.php")
     if not script.is_file():
         raise RuntimeError("The private PHP entry point is unavailable.")
@@ -261,7 +264,7 @@ def main() -> int:
     args = parser.parse_args()
     try:
         result = ensure_server(args.home)
-    except (OSError, RuntimeError) as error:
+    except (OSError, RuntimeError, ValueError) as error:
         parser.exit(1, f"{error}\n")
     print(json.dumps(result))
     return 0

@@ -63,7 +63,11 @@ class Service:
         assert method == "turn/start"
         assert params["environments"] == []
         self.turns += 1
-        props = params["outputSchema"]["properties"]
+        schema = params.get("outputSchema")
+        if schema is None:
+            assert self.thread_params.get("useSearchMcp") is False
+            schema = json.loads(params["input"][0]["text"].split("after the search. ",1)[1].split("\nTask: ",1)[0])
+        props = schema["properties"]
         answer = ({"binding": props["binding"]["const"], "claims": [], "gaps": ["Missing"]}
                   if "binding" in props else {field: "sample" for field in props})
         def emit(method, **fields):

@@ -26,8 +26,8 @@ final class Store
 
     public function __construct(string $directory)
     {
-        $path = $directory === '' ? false : realpath($directory);
-        if ($path === false || !is_dir($path)) {
+        $path = StoragePath::check($directory, relative: true);
+        if (!is_dir($path)) {
             throw new InvalidArgumentException('The store directory must already exist.');
         }
 
@@ -137,11 +137,11 @@ final class Store
     {
         $file = $this->directory . '/' . self::STATE_FILE;
         clearstatcache(true, $file);
-        if (!file_exists($file) && !is_link($file)) {
-            return null;
-        }
         if (is_link($file)) {
             throw new RuntimeException('The store state file must be a regular file.');
+        }
+        if (!file_exists($file)) {
+            return null;
         }
 
         return self::readFile($file);
@@ -159,13 +159,14 @@ final class Store
 
     private static function backupTarget(string $file): array
     {
-        $directory = realpath(dirname($file));
         $name = basename($file);
-        if ($directory === false || !is_dir($directory) || str_ends_with($file, '/') || in_array($name, ['', '.', '..'], true)) {
+        $target = StoragePath::check($file, relative: true);
+        $directory = dirname($target);
+        if (!is_dir($directory) || str_ends_with($file, '/') || in_array($name, ['', '.', '..'], true)) {
             throw new InvalidArgumentException('A backup must name a file in an existing directory.');
         }
 
-        return [$directory, $directory . '/' . $name];
+        return [$directory, $target];
     }
 
     private function writeCurrent(string $bytes, $directoryHandle, bool $createOnly): void

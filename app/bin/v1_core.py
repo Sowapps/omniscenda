@@ -44,19 +44,26 @@ def new_id(prefix):
     return prefix + "-" + secrets.token_hex(12)
 
 
-def connect(home, *, migrate=False, readonly=False):
-    home = Path(home)
-    require(home.is_absolute() and home.is_dir() and home.resolve() == home
-            and home.owner() and home.stat().st_uid == os.geteuid()
+def connect(home, *, migrate=False, readonly=False, initialize=True):
+    # The standalone decoder ships the pure helpers in this module only.
+    from storage_path import instance_path, sqlite_path
+
+    try:
+        home = instance_path(home)
+        path = sqlite_path(home / "application.sqlite")
+    except (OSError, ValueError) as error:
+        raise Problem(503, "Private instance required. Check the configured storage path.") from error
+    require(home.stat().st_uid == os.geteuid()
             and home.stat().st_mode & 0o077 == 0, "Private instance required.", 503)
-    path = home / "application.sqlite"
-    require(not path.is_symlink() and (not path.exists() or (
+    require(not path.exists() or (
         path.is_file() and path.stat().st_nlink == 1 and path.stat().st_uid == os.geteuid()
-        and path.stat().st_mode & 0o077 == 0)), "Unsafe application store.", 503)
+        and path.stat().st_mode & 0o077 == 0), "Unsafe application store.", 503)
+    if not initialize or readonly:
+        require(path.is_file(), "Application store unavailable. Prepare the instance explicitly.", 503)
     previous = os.umask(0o077)
     try:
-        database = path.as_uri() + "?mode=ro" if readonly else path
-        db = sqlite3.connect(database, uri=readonly, timeout=4, isolation_level=None)
+        mode = "ro" if readonly else "rwc" if initialize else "rw"
+        db = sqlite3.connect(path.as_uri() + "?mode=" + mode, uri=True, timeout=4, isolation_level=None)
     finally:
         os.umask(previous)
     db.row_factory = sqlite3.Row
@@ -64,7 +71,7 @@ def connect(home, *, migrate=False, readonly=False):
     version = db.execute("PRAGMA user_version").fetchone()[0]
     require(version <= 1, "Application upgrade required.", 503)
     if not version:
-        if readonly:
+        if readonly or not initialize:
             db.close()
             raise Problem(409, "A versioned application store is required.")
         if db.execute("SELECT 1 FROM sqlite_schema LIMIT 1").fetchone():

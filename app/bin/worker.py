@@ -15,6 +15,7 @@ import time
 import uuid
 
 from exchange import directory, encode, read, unique
+from storage_path import instance_path, storage_path
 
 ROOT = Path(__file__).resolve().parents[1]
 ROLES = ("worker", "author", "reviewer", "validator")
@@ -233,28 +234,30 @@ def configure(args):
     import role_settings
 
     config = role_settings.load(args.config)
+    marker = storage_path(args.home / "research" / "disposable")
     source = None
     if args.fixture:
-        marker = args.home / "research" / "disposable"
-        if not marker.is_file() or marker.is_symlink() or marker.read_bytes() != b"fixture\n":
+        if not marker.is_file() or marker.read_bytes() != b"fixture\n":
             raise ValueError("Simulation requires a marked disposable instance.")
-        source = read(args.fixture.resolve())
+        source = read(args.fixture)
         policies = source["policies"]
         if set(policies) != {"example.org"}:
             raise ValueError("Fixtures require the example.org policy.")
         config.update(mode="fixture", usage=None)
     else:
+        if marker.exists():
+            raise ValueError("Live work cannot run in a fixture instance.")
+        if not args.policy:
+            raise ValueError("Live work requires explicit publisher policies.")
+        policies = read(args.policy)
+        if not policies or "example.org" in policies:
+            raise ValueError("Live work requires permitted publishers.")
+        if auth_file := os.environ.get("OS_MODEL_AUTH_FILE"):
+            storage_path(auth_file)
         try:
             import model_adapter
         except ModuleNotFoundError as error:
             raise RuntimeError("Live research requires a separately installed provider adapter.") from error
-        if (args.home / "research" / "disposable").exists():
-            raise ValueError("Live work cannot run in a fixture instance.")
-        if not args.policy:
-            raise ValueError("Live work requires explicit publisher policies.")
-        policies = read(args.policy.resolve())
-        if not policies or "example.org" in policies:
-            raise ValueError("Live work requires permitted publishers.")
         readiness = model_adapter.check()
         if not readiness["available"]:
             raise RuntimeError("Model unavailable: " + ", ".join(readiness["blockers"]))
@@ -277,9 +280,10 @@ def configure(args):
 
 def schedule_identity(home, grant):
     """Bind the view and dispatch to the same private instance and grant."""
-    roots = (directory(home), directory(home / "data"), directory(home / "keys"))
-    if grant.parent != roots[-1] or grant.resolve(strict=True) != grant:
+    roots = (directory(instance_path(home)), directory(home / "data"), directory(home / "keys"))
+    if grant.parent != roots[-1]:
         raise ValueError("Expected a local key file directly under the instance keys directory.")
+    grant = storage_path(grant)
     key = grant.lstat()
     if (key.st_mode != (stat.S_IFREG | 0o600) or key.st_uid != os.geteuid()
             or key.st_nlink != 1):
@@ -396,23 +400,24 @@ def main():
     args = parser.parse_args()
     if not args.home:
         parser.error("Provide --home or OS_PRIVATE_HOME.")
-    home = directory(args.home)
+    home = args.home = directory(instance_path(args.home))
+    directory(home/"data")
+    directory(home/"keys")
     operator = directory(home/"research", True)
-    stop = operator/"drain"
+    stop = storage_path(operator/"drain")
     if args.command == "drain":
         stop.touch(exist_ok=True)
         print("Drain requested. Wait for the worker exit receipt.")
         return
-    directory(home/"keys")
     for role in ROLES:
         key = home/"keys"/(role+".key")
-        if not key.is_file() or key.is_symlink() or key.stat().st_mode & 0o077:
+        if key.is_symlink() or not key.is_file() or key.stat().st_mode & 0o077:
             raise ValueError("Missing or insecure role key: " + role)
     config, source = configure(args)
     if args.command == "check":
         print(json.dumps({key:config[key] for key in ("mode","revision","usage","run")}))
         return
-    with (operator/"lock").open("a") as lock, WorkerProgress(operator) as progress:
+    with storage_path(operator/"lock").open("a") as lock, WorkerProgress(operator) as progress:
         fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
         stop.unlink(missing_ok=True)
         progress.record("starting", CONSOLE_TIMEOUT + POLL_INTERVAL)

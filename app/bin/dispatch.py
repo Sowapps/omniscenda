@@ -13,6 +13,7 @@ import time
 import uuid
 
 from exchange import directory, encode, folders, publish, read, require
+from storage_path import instance_path, storage_path
 
 BIN = Path(__file__).resolve().parent
 STEPS = {"submit": "author", "allow": "validator", "assess": "reviewer", "approve": "validator"}
@@ -83,9 +84,10 @@ def digest(value):
 
 class Dispatch:
     def __init__(self, home, roster, sources, limit, collection=None):
-        self.home = directory(home)
-        self.root = directory(home/"dispatch", True)
+        self.home = directory(instance_path(home))
         directory(home/"keys")
+        directory(home/"data")
+        self.root = directory(home/"dispatch", True)
         self.sources = sources
         self.collection = collection
         self.limit = limit
@@ -287,10 +289,10 @@ def main():
     require(1 <= args.limit <= 20, "Mission limit must be between 1 and 20.")
     require(args.once or 1 <= args.seconds <= 3600, "Use a bounded time window.")
     os.umask(0o077)
-    home = Path(os.environ.get("OS_PRIVATE_HOME", BIN.parent.parent / "local/private-v1"))
+    home = instance_path(os.environ.get("OS_PRIVATE_HOME"))
     if args.collection:
         from sources import load_collection
-        sources = load_collection(args.collection)
+        sources = load_collection(storage_path(args.collection, relative=True))
         pinned = home / "team/catalogue.json"
         if pinned.exists():
             require(read(pinned) == sources, "Changed collection. Review the original sources.")

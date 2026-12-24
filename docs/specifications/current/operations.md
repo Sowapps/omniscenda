@@ -1,5 +1,9 @@
 # Operating the service
 
+## Explicit application storage
+
+Application entry points require an explicit private instance for durable operations. The operator workspace, web roots and cache are reserved. Refuse symbolic path components. [Move a legacy instance offline](../../../app/install.md#relocate-an-existing-instance) before enabling the new path. PHP page editions use disposable per-instance storage under app/var/cache when available and render in memory on a read-only deployment. Preserve databases, original notes, private reports and keys outside that cache.
+
 ## Engineering assignments
 
 [Host checks](../../../tools/dev/check-host.py) derive Claude flags from the same [native arguments](../../../tools/dev/agents/claude-options.py) as the quota probe and reviewer. Neither development client requires a project isolation wrapper. Claude usage probes share the same disabled tools, hooks, external configuration and command handling as reviews. Malformed quota objects in the acquisition adapter produce a fixed readiness error. The separate [role tests](../../../tools/dev/tests/role-boundaries.py) verify mailbox and delegated credential rules. These optional operator utilities use Linux namespaces on a compatible host and do not launch the model client.

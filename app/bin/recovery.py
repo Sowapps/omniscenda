@@ -15,6 +15,9 @@ import uuid
 from pathlib import Path
 from zipfile import ZIP_STORED, BadZipFile, ZipFile
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from storage_path import instance_path, storage_path
+
 
 PRIVATE_CLI = Path(__file__).resolve().with_name("private.php")
 FORMAT = "os-private-recovery/1"
@@ -40,6 +43,8 @@ def sync_directory(path):
 
 
 def publish_instance(stage, home):
+    stage = instance_path(stage)
+    home = instance_path(home, new=True)
     # A plain rename can overwrite an empty directory created by another restore.
     at_fdcwd = -100
     rename_noreplace = 1
@@ -99,8 +104,10 @@ def snapshot_manifest(size, digest):
 
 
 def backup(home, archive):
+    home = instance_path(home)
+    archive = storage_path(archive, relative=True)
     new_path(archive)
-    if home.is_symlink() or archive.is_relative_to(home.resolve()):
+    if archive.is_relative_to(home):
         raise RecoveryError("Use a private source directory and place the archive outside it.")
     sync_directory(archive.parent)
     with tempfile.TemporaryDirectory(prefix=".os-backup-", dir=archive.parent) as work:
@@ -148,6 +155,8 @@ def confirm_publication(parent):
 
 
 def restore(home, archive):
+    home = instance_path(home, new=True)
+    archive = storage_path(archive, relative=True)
     new_path(home)
     sync_directory(home.parent)
     with tempfile.TemporaryDirectory(prefix=".os-restore-", dir=home.parent) as work:
@@ -170,18 +179,13 @@ def main():
     parser.add_argument("command", choices=["backup", "restore"])
     parser.add_argument("archive", type=Path)
     args = parser.parse_args()
-    home = Path(os.environ.get("OS_PRIVATE_HOME", ""))
-    if not home.is_absolute() or not home.name or home.name == "..":
-        parser.error("Set OS_PRIVATE_HOME to an absolute instance path.")
     os.umask(0o077)
     try:
-        home = home.parent.resolve(strict=True) / home.name
-        archive = args.archive.parent.resolve(strict=True) / args.archive.name
         if args.command == "backup":
-            backup(home, archive)
+            backup(os.environ.get("OS_PRIVATE_HOME"), args.archive)
             print("Backup verified and written.")
         else:
-            paused = restore(home, archive)
+            paused = restore(os.environ.get("OS_PRIVATE_HOME"), args.archive)
             print(f"Private instance restored with fresh founder access. Acquisitions paused: {paused}.")
     except (RecoveryError, OSError, BadZipFile, ValueError) as exc:
         message = exc.strerror if isinstance(exc, OSError) else str(exc)

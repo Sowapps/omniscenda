@@ -1,0 +1,148 @@
+{
+  "general": [
+    "Encyclopaedia Britannica",
+    "Wikipedia and references",
+    "Larousse",
+    "national and regional encyclopedias"
+  ],
+  "discipline": [
+    "scientific society reviews",
+    "peer-reviewed literature",
+    "public statistical agencies",
+    "archival catalogues"
+  ],
+  "specialty": [
+    "primary datasets",
+    "institutional field surveys",
+    "specialized bibliographies"
+  ],
+  "regional": [
+    "local scholarship",
+    "indigenous and community institutions",
+    "regional monitoring agencies"
+  ],
+  "primary": [
+    "original studies with dates and methodology",
+    "source documents cited by secondary references"
+  ],
+  "types": {
+    "lake": {
+      "seeds": [
+        "limnological institutes",
+        "hydrographic services",
+        "fisheries and conservation authorities"
+      ],
+      "themes": [
+        "basin and hydrology",
+        "geology and physical processes",
+        "biodiversity and changes",
+        "human history, uses, governance and risks"
+      ],
+      "catalogues": [
+        "https://www.epa.gov/greatlakes/great-lakes-facts-and-figures",
+        "https://www.epa.gov/greatlakes/{lower}",
+        "https://www.epa.gov/greatlakes/{lower}-lamps",
+        "https://www.epa.gov/greatlakes/physical-features-great-lakes",
+        "https://www.glerl.noaa.gov/data/",
+        "https://www.glerl.noaa.gov/data/wlevels/",
+        "https://www.glerl.noaa.gov/data/ice/",
+        "https://www.glfc.org/{lower}-committee.php",
+        "https://www.glfc.org/sea-lamprey.php",
+        "https://www.lre.usace.army.mil/Missions/Great-Lakes-Information/Great-Lakes-Water-Levels/",
+        "https://www.usgs.gov/centers/great-lakes-science-center",
+        "https://dnr.wisconsin.gov/topic/Fishing/{suffix}",
+        "https://www.michiganseagrant.org/topics/great-lakes-fast-facts/",
+        "https://www.nps.gov/subjects/greatlakes/index.htm"
+      ]
+    },
+    "concept": {
+      "seeds": [
+        "historical dictionaries",
+        "specialized encyclopedias",
+        "critical editions"
+      ],
+      "themes": [
+        "definitions and scope",
+        "history",
+        "examples and applications",
+        "debates and limits"
+      ]
+    },
+    "organism": {
+      "seeds": [
+        "taxonomic registries",
+        "museums",
+        "field surveys"
+      ],
+      "themes": [
+        "taxonomy",
+        "morphology and life cycle",
+        "habitat and interactions",
+        "conservation"
+      ]
+    }
+  },
+  "publishers": [
+    "fr.wikipedia.org",
+    "en.wikipedia.org",
+    "www.britannica.com",
+    "www.thecanadianencyclopedia.ca",
+    "www.epa.gov",
+    "www.usgs.gov",
+    "www.noaa.gov",
+    "www.glerl.noaa.gov",
+    "oceanservice.noaa.gov",
+    "www.weather.gov",
+    "www.fws.gov",
+    "www.nps.gov",
+    "www.canada.ca",
+    "www.michigan.gov",
+    "www.in.gov",
+    "dnr.wisconsin.gov",
+    "www.illinois.gov",
+    "glfc.org",
+    "www.glfc.org",
+    "www.ijc.org",
+    "ijc.org",
+    "www.greatlakesnow.org",
+    "www.greatlakescommission.org",
+    "www.chicagohistory.org",
+    "www.loc.gov",
+    "www.census.gov",
+    "www.lre.usace.army.mil",
+    "www.lrc.usace.army.mil",
+    "www.usace.army.mil",
+    "www.ncei.noaa.gov",
+    "www.nature.com",
+    "www.usda.gov",
+    "www.nasa.gov",
+    "science.nasa.gov",
+    "earthobservatory.nasa.gov",
+    "www.michiganseagrant.org",
+    "www.seagrant.wisc.edu",
+    "www.greatlakes.org",
+    "www.newworldencyclopedia.org",
+    "www.worldatlas.com",
+    "www.larousse.fr",
+    "www.encyclopedia.chicagohistory.org",
+    "www.waterencyclopedia.com",
+    "www.lakescientist.com",
+    "www.nationalgeographic.com",
+    "greatlakes.org"
+  ],
+  "translations": {
+    "lac": "Lake",
+    "mont": "Mount",
+    "mer": "Sea",
+    "île": "Island"
+  },
+  "starters": [
+    "https://fr.wikipedia.org/wiki/{fr}",
+    "https://en.wikipedia.org/wiki/{en}",
+    "https://www.britannica.com/place/{slug}",
+    "https://www.thecanadianencyclopedia.ca/en/article/{lower}",
+    "https://www.newworldencyclopedia.org/entry/{en}",
+    "https://www.worldatlas.com/lakes/{lower}.html",
+    "https://www.larousse.fr/encyclopedie/rechercher/{fr}"
+  ]
+}

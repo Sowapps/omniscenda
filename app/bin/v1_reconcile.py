@@ -14,6 +14,7 @@ from zipfile import BadZipFile
 
 from recovery import RecoveryError, confirm_publication, new_path, pause_open_missions, php
 from recovery import publish_instance, sync_directory
+from storage_path import instance_path, storage_path
 from v1_accounts import bind_recovered_key
 from v1_core import Context, Problem, canonical, connect, field, identifier, require
 from v1_maintenance import APPLICATION, LEGACY, REQUESTS, SCHEMAS, describe_file, endpoint
@@ -46,7 +47,7 @@ def distinct(*paths):
 
 
 def read_approval(path, sha256):
-    require(path.is_absolute() and path.resolve() == path, "Use a canonical approval path.")
+    path = storage_path(path)
     private(path.parent, directory=True)
     private(path)
     with path.open("rb") as stream:
@@ -223,8 +224,7 @@ def prepare(stage, checkpoint, actors):
 
 def reconcile(approval, approval_sha):
     plan = read_approval(approval, expected_hash(approval_sha))
-    source = Path(field(plan, "source"))
-    require(source.is_absolute() and source.name and source.resolve() == source, "Use a canonical source path.")
+    source = instance_path(field(plan, "source"), new=True)
     home = os.environ.get("OS_PRIVATE_HOME")
     require(home is None or home == str(source), "OS_PRIVATE_HOME differs from the approved source.")
     preview = endpoint(plan, "preview", source)

@@ -7,6 +7,7 @@ from contextlib import contextmanager
 import hashlib
 import json
 import os
+from pathlib import Path
 import re
 import stat
 import sys
@@ -180,6 +181,9 @@ def audit(batch, seal, custody):
 
 
 def main():
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    from storage_path import storage_path
+
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("batch", help="retained import, append or correction batch directory")
     parser.add_argument("--plan-sha256", required=True, help="previously recorded plan SHA-256")
@@ -189,11 +193,11 @@ def main():
         seal = digest(args.plan_sha256)
         if seal is None:
             raise InputError("invalid_plan_digest")
-        with directory(args.batch) as batch:
+        with directory(storage_path(args.batch, relative=True)) as batch:
             if args.custody is None:
                 report = audit(batch, seal, None)
             else:
-                with directory(args.custody) as custody:
+                with directory(storage_path(args.custody, relative=True)) as custody:
                     report = audit(batch, seal, custody)
     except InputError as error:
         print(json.dumps({"error": str(error)}))

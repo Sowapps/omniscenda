@@ -392,6 +392,49 @@ export async function render(ui) {
       latest && report.resultId && ref(results, report.resultId, "A11", t("Voir le résultat", "View result")));
   }
 
+  function researchReport(research) {
+    const phases = {
+      research:t("Recherche en cours", "Research in progress"), review:t("En cours de relecture", "Under review"),
+      held:t("En suspens", "On hold"), published:t("Publié", "Published"),
+      reconcile:t("Rapprochement requis", "Reconciliation required")
+    };
+    const categories = {
+      coverage:t("Couverture", "Coverage"), sources:t("Sources", "Sources"), conflict:t("Contradiction", "Conflict"),
+      rights:t("Droits d’utilisation", "Usage rights"), provider:t("Fournisseur", "Provider"),
+      interruption:t("Interruption", "Interruption"), instructions:t("Instructions", "Instructions"),
+      tools:t("Outils", "Tools"), other:t("Autre", "Other")
+    };
+    const severities = {
+      info:t("Information", "Information"), warning:t("Avertissement", "Warning"), error:t("Erreur", "Error")
+    };
+    const label = (labels, key, fallback) => typeof key === "string" && Object.hasOwn(labels, key) ? labels[key] : fallback;
+    const format = new Intl.NumberFormat(lang);
+    const count = value => Number.isSafeInteger(value) && value >= 0 ? format.format(value) : dash;
+    const phase = label(phases, research.phase, t("Phase inconnue", "Unknown phase"));
+    const metrics = [
+      [t("Appels / limite", "Calls / limit"), count(research.calls) + " / " + count(research.limit)],
+      [t("Sources", "Sources"), count(research.sources)],
+      [t("Origines distinctes", "Distinct origins"), count(research.origins)],
+      [t("Questions traitées / total", "Questions completed / total"), count(research.completed) + " / " + count(research.questions)]
+    ];
+    const signals = Array.isArray(research.signals) ? research.signals : null;
+    const rows = signals?.filter(item => item && typeof item === "object" && !Array.isArray(item)) ?? [];
+    const signalList = rows.length ? el("ul", {class:"research-signals", role:"list"}, rows.map(item => {
+      const total = count(item.count);
+      return el("li", {}, el("strong", {}, label(categories, item.category, t("Catégorie inconnue", "Unknown category"))),
+        el("span", {}, label(severities, item.severity, t("Gravité inconnue", "Unknown severity"))),
+        el("span", {}, total === dash ? t("Nombre inconnu", "Unknown count") :
+          total + (item.count === 1 ? " signal" : t(" signaux", " signals"))));
+    })) : signals?.length === 0 ?
+      empty("Aucun signal rapporté.", "No signals reported.") : empty("Signaux indisponibles.", "Signals unavailable.");
+    return el("section", {class:"research-report", "aria-labelledby":"research-progress"},
+      el("h2", {id:"research-progress"}, t("Recherche", "Research")),
+      el("dl", {class:"research-counts"}, el("div", {class:"research-phase"}, el("dt", {}, "Phase"), el("dd", {}, phase)),
+        metrics.map(([term, value]) =>
+          el("div", {}, el("dt", {}, term), el("dd", {}, value)))),
+      el("h3", {}, t("Signaux et motifs de fin", "Signals and end reasons")), signalList);
+  }
+
   async function windows(plans) {
     if (!can("W11")) return;
     const scheduled = plans.filter(p => p.schedule && (supervisor || actor?.founder || (human && can("W01") && can("A03")) ||
@@ -578,7 +621,7 @@ export async function render(ui) {
     let generation = 0;
     async function load(version) {
       const request = ++generation;
-      const {plan, currentRevision, pause, costCeiling, progress, coverage, nextRun, nextRunState, controlling, canRevise} =
+      const {plan, currentRevision, pause, costCeiling, progress, coverage, research, nextRun, nextRunState, controlling, canRevise} =
         await api("A03", {id:path.id, ...(version == null ? {} : {revision:version})});
       if (request !== generation) return;
       const current = plan.revision === currentRevision;
@@ -620,6 +663,7 @@ export async function render(ui) {
           : t("Aucune exécution en file.", "No queued run.")]
       ])));
       if (coverage) content.append(coverageReport(coverage));
+      if (research && typeof research === "object" && !Array.isArray(research)) content.append(researchReport(research));
       if (plan.window) content.append(occurrence(plan, reload));
       if (current && (can("T01") || can("T02"))) content.append(targets(plan, reload));
       const canResume = paused && (actor?.founder || (!pause.founder &&

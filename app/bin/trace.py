@@ -43,6 +43,9 @@ import subprocess
 import sys
 from typing import NamedTuple
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from storage_path import instance_path, storage_path
+
 
 DIGEST = re.compile(r"(?:sha256:)?[0-9a-f]{64}", re.IGNORECASE | re.ASCII)
 ROLES = {"founder", "operator", "author", "reviewer", "validator", "worker"}
@@ -151,7 +154,7 @@ def private_fd(fd, regular=False):
 
 
 def private_directory(instance):
-    path = Path(os.path.abspath(instance))
+    path = storage_path(instance, relative=True)
     directory_flags = os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW
     home = os.open(path.anchor, directory_flags)
     try:
@@ -1016,8 +1019,10 @@ def main():
                         help="trusted matching platform source for native checks and reader projection")
     args = parser.parse_args()
     try:
-        state, payload = read_store(args.instance)
-        reviews = read_reviews(args.review_directory, seq(state.get("history")))
+        state, payload = read_store(str(instance_path(args.instance)))
+        reviews = read_reviews([storage_path(path, relative=True) for path in args.review_directory],
+                               seq(state.get("history")))
+        platform = storage_path(args.platform, relative=True)
     except BlockingIOError:
         print(json.dumps({"error": "store_busy"}))
         return 1
@@ -1028,7 +1033,7 @@ def main():
         print(json.dumps({"error": "store_unreadable_or_invalid_json"}))
         return 1
     try:
-        report = Audit(state, native_checks(payload, args.platform), reviews).report()
+        report = Audit(state, native_checks(payload, platform), reviews).report()
     except (TypeError, ValueError, AttributeError, KeyError, OverflowError):
         print(json.dumps({"store": "verified_v1", "error": "invalid_catalogue_structure"}))
         return 2

@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-use App\PrivateV1\{Access, Http, ReadingHttp, Reconsider, Service, Store, Visitor};
+use App\PrivateV1\{Access, Http, ReadingHttp, Reconsider, Service, StoragePath, Store, Visitor};
 use Symfony\Component\HttpFoundation\Request;
 
 ini_set('display_errors', '0');
@@ -15,9 +15,8 @@ if (PHP_SAPI === 'cli' && ($argv[1] ?? '') === 'runtime') {
 }
 require dirname(__DIR__) . '/vendor/autoload.php';
 
-$home = getenv('OS_PRIVATE_HOME') ?: dirname(__DIR__, 2) . '/local/private-v1';
 if (PHP_SAPI === 'cli-server') {
-    Http::serve(Request::createFromGlobals(), $home);
+    Http::serve(Request::createFromGlobals(), (string)getenv('OS_PRIVATE_HOME'));
     return;
 }
 if (PHP_SAPI !== 'cli') {
@@ -42,7 +41,7 @@ try {
         reader PATH             Read public history, citations or notices as JSON without a role key
         backup FILE             Create a new verified snapshot (no keys)
         restore FILE            Restore into an initialized instance with empty data
-        OS_PRIVATE_HOME overrides the instance directory. Use an absolute path.
+        Set OS_PRIVATE_HOME to the absolute path of the intended instance.
 
         HELP;
         exit;
@@ -59,9 +58,7 @@ try {
         manageGrants(array_slice($argv, 1));
         exit;
     }
-    if (!str_starts_with($home, '/')) {
-        throw new RuntimeException('An absolute directory is required.');
-    }
+    $home = StoragePath::instance(getenv('OS_PRIVATE_HOME'), new: $cmd === 'init');
     if ($cmd === 'init') {
         if (file_exists($home) || !mkdir($home, 0700, true)
             || !mkdir("$home/data", 0700) || !mkdir("$home/keys", 0700)) {
@@ -84,7 +81,7 @@ try {
             break;
         case 'project':
         case 'call':
-            $file = $cmd === 'project' ? $arg : ($argv[3] ?? '');
+            $file = StoragePath::check($cmd === 'project' ? $arg : ($argv[3] ?? ''), relative: true);
             if (!is_file($file) || is_link($file)) {
                 throw new RuntimeException('Key file required.');
             }
@@ -116,7 +113,7 @@ try {
             throw new DomainException('Unknown command. Run help for usage.');
     }
 } catch (Throwable $e) {
-    $error = $e instanceof DomainException || $e instanceof RuntimeException
+    $error = $e instanceof DomainException || $e instanceof RuntimeException || $e instanceof InvalidArgumentException
         ? $e->getMessage() : 'Invalid input or unavailable service.';
     fwrite(STDERR, json_encode(['error'=>$error]) . "\n");
     exit(1);
@@ -151,10 +148,7 @@ function manageGrants(array $argv): void
         default => throw new DomainException('Invalid command or arguments. Run help for usage.'),
     };
 
-    $home = getenv('OS_PRIVATE_HOME');
-    if ($home === false || !str_starts_with($home, '/') || realpath($home) !== rtrim($home, '/')) {
-        throw new DomainException('Set OS_PRIVATE_HOME to an absolute, canonical instance directory.');
-    }
+    $home = StoragePath::instance(getenv('OS_PRIVATE_HOME'));
     new Service($home);
     $input = stream_get_contents(STDIN, 67);
     if ($input === false || preg_match('/\A[0-9a-f]{64}(?:\r?\n)?\z/', $input) !== 1) {

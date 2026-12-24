@@ -11,6 +11,8 @@ import tempfile
 import time
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "bin"))
+from v1_core import connect
 
 
 def fixture(home, allowed=True, *, date_known=True, place_known=False, revision=7):
@@ -39,6 +41,7 @@ def exercise():
         env = dict(os.environ, OS_PRIVATE_HOME=str(home), OS_READER_MODE="public")
         subprocess.run(["php", "bin/private.php", "init"], cwd=ROOT, env=env, check=True, stdout=subprocess.DEVNULL)
         fixture(home)
+        connect(home).close()
 
         def call(command, data, token=None, success=True):
             args = ["php", "bin/console", command, "--key-file", str(home/"keys/founder.key")]

@@ -14,6 +14,7 @@ from types import SimpleNamespace
 from zipfile import BadZipFile, ZIP_STORED, ZipFile, ZipInfo
 
 from recovery import RecoveryError, confirm_publication, new_path, publish_instance, sync_directory
+from storage_path import instance_path
 from v1_assets import KIND, MAX_BYTES, opened, read_blob
 from v1_composition import walk
 from v1_core import Problem, canonical, field, require
@@ -197,8 +198,7 @@ def restore(package_path, package_sha, target, manifest, work):
 
 def run(args):
     # Use the preview as the common exclusion root. It must remain an inert copy.
-    preview = Path(args.preview)
-    require(preview.is_absolute() and preview.resolve() == preview, "Use a canonical preview path.")
+    preview = instance_path(args.preview)
     paths = {name: endpoint(vars(args), name, preview) for name in ("backup", "target")}
     extra = "source" if args.action == "create" else "media_backup"
     paths[extra] = endpoint(vars(args), extra, preview)

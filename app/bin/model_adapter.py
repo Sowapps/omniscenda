@@ -72,7 +72,9 @@ def _service_auth():
         return
     target = Path(path)
     try:
-        if not target.is_absolute() or target.resolve() != target or target.name != "auth.json":
+        from storage_path import storage_path
+        storage_path(target)
+        if target.name != "auth.json":
             raise _Unavailable("chatgpt_auth_file_invalid")
         fd = os.open(target, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK)
     except (OSError, RuntimeError, ValueError):
@@ -126,7 +128,7 @@ def _command(binary, *, web=False):
         "--config", 'approval_policy="never"',
     ]
     if web:
-        command.extend(("--config", 'tools.web_search.context_size="low"'))
+        command.extend(("--enable", "standalone_web_search", "--config", 'tools.web_search.context_size="low"'))
     return command
 
 
@@ -187,6 +189,11 @@ def _launch(*, timeout, web=False):
         home = Path(os.environ.get("HOME", ""))
         if not home.is_absolute() or ".." in home.parts:
             raise _Unavailable("chatgpt_native_home_invalid")
+        from storage_path import storage_path
+        try:
+            storage_path(home)
+        except ValueError:
+            raise _Unavailable("chatgpt_native_home_invalid") from None
         native_auth = home / ".codex" / "auth.json"
         with _server(_client_binary(), None, timeout=timeout, native_auth=native_auth, web=web) as server:
             yield server
@@ -565,9 +572,17 @@ class _Turn:
             self.completed = True
 
     def run(self, server, prompt, schema, effort):
+        options = {"outputSchema": schema}
+        if self.web:
+            # Search before rendering. Keep exact response validation in invoke().
+            prompt = ("MANDATORY first action: use web search. Then open the supporting public pages. "
+                      "Do not answer from memory, simulate browsing or invent URLs. "
+                      "Return only JSON without markdown matching this schema after the search. "
+                      + json.dumps(schema, ensure_ascii=False) + "\nTask: " + prompt)
+            options = {}
         result = server.request("turn/start", {
             "threadId": self.thread_id, "input": [{"type": "text", "text": prompt, "text_elements": []}],
-            "outputSchema": schema, "effort": effort, "environments": [], "serviceTierForTurn": "default",
+            **options, "effort": effort, "environments": [], "serviceTierForTurn": "default",
         }, self.notification)
         turn = result.get("turn")
         if type(turn) is not dict or type(turn.get("items")) is not list:

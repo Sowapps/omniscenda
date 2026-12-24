@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 use App\Controller\OsApiController;
 use App\Http\OsHttpBridge;
+use App\PrivateV1\StoragePath;
 use Symfony\Component\EventDispatcher\EventDispatcher;
 use Symfony\Component\HttpFoundation\RequestStack;
 use Symfony\Component\HttpKernel\Controller\ArgumentResolver;
@@ -27,12 +28,7 @@ $label = $label === false ? 'demo' : $label;
 if (preg_match('/\A[a-z0-9][a-z0-9-]{0,40}\z/', $label) !== 1) {
     throw new InvalidArgumentException('Invalid local state label.');
 }
-$state = __DIR__ . '/var/state/' . $label;
-foreach ([__DIR__ . '/var', dirname($state), $state] as $directory) {
-    if (is_link($directory) || (file_exists($directory) && realpath($directory) !== $directory)) {
-        throw new InvalidArgumentException('Invalid local state directory.');
-    }
-}
+$state = StoragePath::check(__DIR__ . '/var/state/' . $label);
 $service = new Application($state, getenv('OS_OPTICS_EXTENSIONS') === '1', getenv('OS_OPTICS_PROFILE') ?: 'optics');
 
 $bridge = new OsHttpBridge(new Http($service));

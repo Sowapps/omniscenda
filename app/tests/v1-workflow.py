@@ -12,7 +12,7 @@ import time
 APP = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(APP / "bin"))
 from v1_api import run
-from v1_core import Problem
+from v1_core import Problem, connect
 
 
 class Instance:
@@ -24,6 +24,7 @@ class Instance:
         else:
             subprocess.run(["php", "bin/private.php", "init"], cwd=APP,
                            env=dict(os.environ, OS_PRIVATE_HOME=self.home), check=True, stdout=subprocess.DEVNULL)
+            connect(home).close()
         self.root = (home / "keys" / "founder.key").read_text()
 
     def call(self, key, op, **data):

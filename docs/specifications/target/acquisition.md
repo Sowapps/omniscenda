@@ -1,5 +1,9 @@
 # Acquisition policy and scale
 
+## Research worker and source assessment
+
+Exercise the whole pipeline against a live subject. Check source families, changed documents, contradictory measurements and important gaps across thematic batches. Preserve explicit pending work at budget boundaries. The [worker](../../../app/manual/investigate.md) is the implementation under qualification. Independent proof of final coverage, Git projection and hosted activation remain separate.
+
 ## Cited introduction extensions
 
 Preserve every old edition, structured field and compatible variant when extending a lead. Require distinct review of the introduction and full proposed article before enabling this projection for research. Verify Git projection, refresh and evidence withdrawal for actual additions.

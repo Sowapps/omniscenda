@@ -37,6 +37,7 @@ class ChannelReplay(unittest.TestCase):
         key_file = keys / "founder.key"
         key_file.touch(mode=0o600, exist_ok=False)
         key_file.write_text(self.founder, encoding="ascii")
+        connect(self.home).close()
 
         imports = ["A26", "A29"] if self.automated else []
         self.curator, curator = self.account("curator", imports + [

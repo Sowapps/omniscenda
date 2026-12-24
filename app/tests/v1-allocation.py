@@ -31,9 +31,7 @@ DIMENSIONS = {"identity": "subject-1", "predicate": "fact", "qualifiers": {},
 
 class AllocationTests(unittest.TestCase):
     def setUp(self):
-        work = Path("local")
-        work.mkdir(exist_ok=True)
-        self.home = Path(self.enterContext(tempfile.TemporaryDirectory(dir=work))).resolve()
+        self.home = Path(self.enterContext(tempfile.TemporaryDirectory(prefix="v1-allocation-")))
         self.now = NOW
         self.store = RequestStore(self.home)
         self.write("capacity", "provider", {"unit": "tokens", "domains": ["general"],

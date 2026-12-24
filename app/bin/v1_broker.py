@@ -6,6 +6,7 @@ import stat
 from datetime import datetime
 
 from v1_accounts import _effective_grants
+from storage_path import storage_path
 from v1_core import digest, identifier, require
 from v1_drafts import evidence_right
 from v1_lineage import current_profile, now_utc, requests_evidence
@@ -15,8 +16,8 @@ import v1_workers as workers
 
 
 def passage(ctx, item):
-    folder = ctx.home / "passages"
-    require(folder.resolve() == folder and folder.is_dir() and folder.stat().st_uid == os.geteuid()
+    folder = storage_path(ctx.home / "passages")
+    require(folder.is_dir() and folder.stat().st_uid == os.geteuid()
             and not folder.stat().st_mode & 0o077, "Private passage store unavailable.", 409)
     key = item["digest"]
     require(re.fullmatch(r"[a-f0-9]{64}", key), "Invalid passage reference.")

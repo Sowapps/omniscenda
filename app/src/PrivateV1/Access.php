@@ -28,19 +28,7 @@ final readonly class Access
 
     public function __construct(string $directory)
     {
-        if ($directory === '' || str_contains($directory, "\0")) {
-            throw new DomainException('Invalid key directory.');
-        }
-
-        if (!str_starts_with($directory, '/')) {
-            $workingDirectory = getcwd();
-            if ($workingDirectory === false) {
-                throw new DomainException('Cannot locate the key directory.');
-            }
-            $directory = $workingDirectory . '/' . $directory;
-        }
-
-        $this->directory = $directory;
+        $this->directory = StoragePath::check($directory, relative: true);
         $this->privateDirectory();
     }
 

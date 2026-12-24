@@ -1,0 +1,119 @@
+"""Commission or resume one research-led application enrichment in a dedicated instance."""
+import argparse
+import hashlib
+import json
+import os
+from pathlib import Path
+import secrets
+import sys
+import time
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from storage_path import instance_path
+from v1_campaign import LocalAPI, REQUIRED, identities, call, check_subject
+from v1_core import Problem, canonical, digest, identifier, require
+from v1_investigation import Investigation, private_json, read_private, public_status
+import v1_research as research
+
+
+def prepare(home, commission):
+    """Provision only a fresh, separate instance. Do not repurpose an existing installation."""
+    import install
+    marker = home / "commission.json"
+    if home.exists():
+        require(marker.is_file() and read_private(marker)["commission"] == commission,
+                "Existing instance needs reconciliation.", 409)
+        return
+    require(install.initialize(install.preflight(), home), "Concurrent installation.", 409)
+    admin = LocalAPI(home, home / "keys" / "founder.key")
+    expiry = int(time.time()) + 6*3600
+    controllers = {}
+    grants = dict(author={"A01", "A02", "A11", "A13", "P10"}, reviewer={"D01", "D03", "P11"},
+                  validator=set(), verifier={"P14", "S02", "P11", "S01"}, worker=set())
+    for role, extra in grants.items():
+        key = secrets.token_hex(32)
+        options = (dict(kind="agent", editorialRole=role) if role != "worker" else
+                   dict(kind="service", controller=controllers["author"]))
+        row = call(admin, "general", "O03", identityRef="study-"+role,
+                   fingerprint=hashlib.sha256(key.encode()).hexdigest(), **options)
+        controllers[role] = row["id"]
+        call(admin, "general", "O07", principal=row["id"], actions=sorted(REQUIRED.get(role, set()) | extra),
+             ceiling=100, expires=expiry)
+        with (home / "keys" / (role+".key")).open("x") as stream:
+            stream.write(key)
+    call(admin, "general", "O11", id="study", revision=0, reason="One approved research commission",
+         rules=[dict(id="acquire", match={"kind": "acquisition"}, outcome="allow")])
+    revisions = {}
+    for role in ("author", "reviewer", "validator"):
+        review = call(admin, "general", "G02", id=role)
+        registered = call(admin, "general", "G03", id=role, revision=review["revision"],
+                          comparisonDigest=review["comparisonDigest"], reason="Pinned research role")
+        revisions[role] = registered["role"]["revision"]
+    private_json(marker, dict(commission=commission, roles=revisions, expires=expiry))
+
+
+def authorize(home, commission):
+    record = read_private(home / "commission.json")
+    require(record["commission"] == commission and time.time() < record["expires"], "Commission expired.", 403)
+    team = {role: LocalAPI(home, home / "keys" / (role+".key")) for role in REQUIRED}
+    identities(team, "general")
+    plan = dict(topic=commission["title"], enrich=commission["target"])
+    team["author"]("O01", {}, precondition=lambda ctx: check_subject(ctx, plan))
+    return team, record
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("action", choices=["prepare", "index", "blind", "study", "run", "status", "handoff"])
+    parser.add_argument("--home", required=True, type=Path)
+    parser.add_argument("--id", required=True)
+    parser.add_argument("--revision", required=True, type=int)
+    parser.add_argument("--title", required=True)
+    parser.add_argument("--budget", required=True, type=int)
+    parser.add_argument("--review-original", action="store_true", help="Authorize review of the OS-authored article")
+    parser.add_argument("--outbox", type=Path)
+    parser.add_argument("--receipts", type=Path)
+    parser.add_argument("--source")
+    args = parser.parse_args()
+    os.umask(0o077)
+    home = instance_path(args.home, new=args.action == "prepare")
+    commission = dict(target=dict(id=identifier(args.id), revision=args.revision), title=args.title, limit=args.budget)
+    require(1 <= args.budget <= 1000 and args.revision >= 1, "Invalid commission.")
+    if args.action == "prepare":
+        prepare(home, commission)
+    if args.action not in ("status", "handoff"):
+        team, config = authorize(home, commission)
+    with Investigation(home, **commission) as study:
+        study.authorize = lambda: authorize(home, commission)
+        if args.action == "index":
+            from v1_library import index
+            print(canonical(index(study)))
+        elif args.action == "blind":
+            research.blind(study)
+        elif args.action in ("study", "run"):
+            from v1_study_campaign import publish, incumbent
+            require(study.state["phase"] in ("research", "review"), "Review prior outcome first.", 409)
+            if args.action == "run":
+                require(args.review_original, "Confirm rights to review this original edition.", 403)
+                current = digest(incumbent(team, commission))
+                require(current == study.state.get("authorizedOriginal", current), "Edition changed.", 409)
+                study.save(authorizedOriginal=current)
+            if study.state["phase"] == "research":
+                research.research(study)
+            if study.state["phase"] == "review" and args.action == "run":
+                publish(study, team, config)
+        elif args.action == "handoff":
+            from v1_campaign import deliver
+            from storage_path import storage_path
+            require(study.state["phase"] == "published" and not study.state.get("export")
+                    and args.source and args.outbox and args.receipts, "Unconfirmed or repeated transfer.", 409)
+            study.save(export=deliver(home, study.state["outcome"], args.source,
+                                      storage_path(args.outbox), storage_path(args.receipts)))
+        print(canonical(public_status(study.state)))
+
+
+if __name__ == "__main__":
+    try:
+        main()
+    except (RuntimeError, Problem, ValueError, OSError) as exc:
+        sys.exit(str(exc) if isinstance(exc, (Problem, RuntimeError)) else type(exc).__name__)

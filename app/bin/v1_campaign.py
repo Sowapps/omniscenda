@@ -71,6 +71,7 @@ class EditorialRun(Runner):
         self.reports = {}
         self.observations = {}
         self.applied_result = None
+        self.study = getattr(invoke, "study", None)
 
     def record(self, phase, **fields):
         from repository import atomic_write, encode
@@ -203,7 +204,9 @@ class EditorialRun(Runner):
         super().submit(dict(extracted, coverage=dict(reports=self.reports, approvals=votes)))
 
     def answer(self, fixture, projected, valid_until, binding):
-        if self.plan.get("enrich"):
+        if self.study is not None:
+            self.instructions = "Follow the approved article schema and check the whole subject."
+        elif self.plan.get("enrich"):
             self.instructions += (" Write only additional supported material for the existing French article. "
                                   "The lead introduces the addition. Preserve the existing subject and scope.")
         self.instructions += coverage.GUIDE
@@ -248,6 +251,7 @@ class EditorialRun(Runner):
                 if ctx.op == "P03":
                     ctx.campaign_result = result["id"]
                     ctx.enrichment_target = plan.get("enrich")
+                    ctx.extend_intro = self.study is not None
             require(result == self.applied_result, "Result decision changed.", 409)
 
     def act(self, role, operation, **data):
@@ -329,7 +333,14 @@ class EditorialRun(Runner):
             self.record(result["phase"], outcome=result)
             return result
         refusals = [role for role, reply in self.verdicts.items() if not reply["approve"]]
-        if self.submission["result"]["coverage"]["blocked"] or len(self.verdicts) != 2 or refusals:
+        blocked = self.submission["result"]["coverage"]["blocked"] or len(self.verdicts) != 2 or refusals
+        from v1_feedback import conclude
+        for role in self.observations:
+            if self.study is not None and not blocked:
+                continue
+            conclude(self.team["worker"].home, identity=[self.attempt_id, role], role=role,
+                     outcome="insufficient" if blocked else "success")
+        if blocked:
             result.update(status="held", reason="incomplete" if not refusals else "refused", refusals=refusals)
             self.record("held", pending=False, outcome=result)
             return result
@@ -433,6 +444,11 @@ def run_next(team, domain, selected, *, invoke=None, handoff=None):
         return dict(result, programmes=waiting)
 
     def ready(plan):
+        if plan.get("scope", "").startswith("Whole-article research "):
+            study = getattr(invoke, "study", None)
+            require(study and study.state.get("plan") == dict(id=plan["id"], revision=plan["revision"])
+                    and study.identity["target"] == plan["enrich"] and study.remaining() >= 3,
+                    "Use the original research mandate.", 409)
         call(author, domain, "A03", id=plan["id"],
              precondition=lambda ctx: check_subject(ctx, plan))
         if invoke is None:
@@ -483,7 +499,9 @@ def run_next(team, domain, selected, *, invoke=None, handoff=None):
 
 def check_destinations(outbox, receipts, source):
     identifier(source)
+    from storage_path import storage_path
     for folder in (outbox, receipts):
+        storage_path(folder)
         require(folder.is_absolute() and folder.resolve() == folder and folder.is_dir()
                 and folder.stat().st_uid == os.geteuid() and not folder.stat().st_mode & 0o077,
                 "Private handoff directory required.")
@@ -521,6 +539,11 @@ def main():
     args = parser.parse_args()
     os.umask(0o077)
     try:
+        from storage_path import instance_path, storage_path
+        instance_path(args.home)
+        for target in (args.keys, args.outbox, args.receipts, args.home / "campaign.lock"):
+            if target:
+                storage_path(target)
         require(bool(args.outbox) == bool(args.source) == bool(args.receipts) and 0 <= args.watch <= 86400
                 and 1 <= len(args.programme or args.follow) <= MAX_PLANS, "Invalid campaign configuration.")
         families = {identifier(value) for value in args.follow or []}

@@ -44,6 +44,13 @@ Use a read-only root filesystem, a bounded private temporary directory, no capab
 4. Mount an instance-specific local persistent **parent** folder, e.g. `/srv/data`. Use `OS_PRIVATE_HOME=/srv/data/instance`. The service account needs write access to the parent. Leave the child absent on first install. The installer creates it privately with mode 0700. Keep it outside `app/`. Use the same service UID for CLI and Apache.
 5. The packaged entry point already runs preparation. For other image builders, the equivalent from the repository root is `python3 -B app/bin/install.py --prepare` as that account before switching traffic. It checks access and storage, initializes a new instance once, then exits without opening a socket. The initial founder key remains in `$OS_PRIVATE_HOME/keys/founder.key`. Keep it in private custody. Give participants individual grants. On failure inspect the instance, preserve its keys and use the [maintenance guide](manual/maintenance.md) for migration or recovery.
 
+Use a canonical persistent path for `OS_PRIVATE_HOME`. Keep the repository's
+`local/` out of service mounts. The Compose data volume can keep
+`/srv/data/instance`. Page-edition cache is disposable under `app/var/cache/`.
+For disk caching, mount a separate disposable writable directory there. The
+default read-only image rebuilds editions in memory and keeps serving from the
+persistent instance.
+
 ## Access and acceptance
 
 | Request | Access and result |
