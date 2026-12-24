@@ -118,6 +118,21 @@ class PublicationSync(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "Quarantine"):
                 self.sync()
 
+    def test_installed_visibility_is_checked_before_inventory(self):
+        f = G["F"]
+        key = f["SECOND"]
+        snapshot = f["snapshot"](f["entry"](key))
+        snapshot["catalog"][key]["relations"] = [dict(kind="part", target="related")]
+        with patch.object(self.instance, "events", return_value=[dict(article=dict(id=key))]), \
+                patch.dict(S["HANDOFF"], delivery_snapshot=lambda home, ids: snapshot):
+            snapshot["visibleTargets"] = {key: set()}
+            with self.assertRaisesRegex(ValueError, "not visible"):
+                self.instance.projection()
+            snapshot["visibleTargets"][key].add("related")
+            result = self.instance.projection()
+            self.assertNotIn("visibleTargets", result)
+            S["D"]["projection"](result)
+
     def test_installed_edition_must_survive_a_successor(self):
         f = G["F"]
         key = f["SECOND"]

@@ -63,7 +63,13 @@ class Instance:
     def projection(self):
         events = (self.events() if getattr(self, "reader", None) is not None
                   else SIGNALS["read_signals"](self.home)["items"])
-        return HANDOFF["delivery_snapshot"](self.home, {e["article"]["id"] for e in events})
+        data = HANDOFF["delivery_snapshot"](self.home, {e["article"]["id"] for e in events})
+        if "visibleTargets" in data:
+            # Check every expanded installed edition before returning the strict
+            # six-field inventory. Keep unrelated local records and reservations.
+            HANDOFF["public_scope"](data, set(data["visibleTargets"]))
+            del data["visibleTargets"]
+        return data
 
 
 def git(root, *args):
