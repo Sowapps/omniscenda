@@ -32,6 +32,7 @@ Before integrating acquisition changes, the supervisor reconciles the relevant t
 | Four tentative links compete with one opened citation | Prioritize the opened address during both preflight and repair | investigation.test_confirmed_links_before_speculation |
 | A scientific bibliography contains unsafe or ambiguous links | Keep only unambiguous accession leads | scholar.test_bibliography_uses_only_unambiguous_labels |
 | A second programme uses an active or renewed window | Deduct settled requests exactly once | study.test_settled_rounds_and_renewal |
+| Prior citations fill an archive batch | Follow untried reviewer links without losing existing citations | study-diagnostics.test_fresh_referral_after_full_archive_batch |
 | A sitemap fails but the publisher directory works | Keep both observations and discover eligible pages | study-diagnostics.test_separate_sitemap_and_page_failure |
 | A configured client answers without searching | No fabricated web result or second charge | study-diagnostics.test_no_search_receipt_no_leads |
 | An old reference count survives a rewrite | Separate the latest role opinions without private payloads | study-diagnostics.test_read_only_offline_and_no_false_completion |

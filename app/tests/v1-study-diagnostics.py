@@ -222,6 +222,24 @@ class Diagnostic(unittest.TestCase):
             research_pages(self.study, [ROOT.rstrip("/")])
             fetch.assert_called_once()
 
+    def test_fresh_referral_after_full_archive_batch(self):
+        from v1_library import repair_pages
+        study = self.study
+        old = [ROOT + str(i) for i in range(6)]
+        study.save(assessedNotes=[dict(url=u) for u in old],
+                   pending=[dict(leads=["See " + ROOT + "new", ROOT+"new", ROOT+"tried",
+                                        "https://other.org/private"])],
+                   consultations=[dict(host="agency.org", requests=[ROOT+"tried"], pages=[])])
+        calls = []
+        def read(item):
+            calls.append(item[1])
+            return [], {}, []
+        with patch("v1_library.load_host", side_effect=read), patch("v1_library.starters",return_value=[]), \
+                patch("v1_library.region", return_value={}), \
+                patch("v1_library.seeds",return_value={"publishers":["agency.org"]}):
+            repair_pages(study)
+        self.assertEqual(calls, [old[:4], [*old[4:], ROOT+"new"]])
+
     def test_bad_policy_is_not_a_missing_publication(self):
         with patch.object(discovery, "HTTPSConnection") as https:
             https.return_value.getresponse.return_value = Response(b"<html></html>", "text/html")

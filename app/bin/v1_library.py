@@ -286,7 +286,8 @@ def repair_pages(study):
     leads.extend(note["url"] for note in state.get("assessedNotes", []) if note.get("url"))
     leads.extend(url for plan in reversed(list(state.get("prospects", {}).values()))
                  if "observed" in plan.get("receipt", {}) for url in plan["leads"])
-    leads.extend(url for item in issues for url in item["leads"])
+    referrals = requested(url for item in issues for url in item["leads"])
+    leads.extend(referrals)
     leads.extend(url for plan in state.get("prospects", {}).values() for url in plan["leads"])
     leads.extend(url for item in state.get("outline", {}).get("themes", []) for url in item["leads"])
     pages = research_pages(study, list(dict.fromkeys(leads)))
@@ -294,6 +295,13 @@ def repair_pages(study):
         # A host may serve many previously assessed articles. Do not lose their supporting
         # passages merely because the first discovery request was bounded to four per host.
         backlog = [n["url"] for n in state["assessedNotes"] if n["url"] not in study.requested]
+        # A large archive can fill every host slot with older citations. Preserve
+        # those checks and give untried reviewer referrals one bounded batch.
+        tried = {u for r in state.get("consultations", []) for u in r.get("requests", [])}
+        hosts = seeds()["publishers"]
+        untried = dict.fromkeys(u for raw in referrals if (u := normalized(raw, hosts))
+                                and u not in tried and u not in study.requested and u not in backlog)
+        backlog.extend(diverse_links(list(untried))[:4])
         for offset in range(0, len(backlog), 4):
             pages = research_pages(study, backlog[offset:offset+4])
     return issues, pages

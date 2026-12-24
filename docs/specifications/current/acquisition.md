@@ -4,7 +4,7 @@
 
 The private [investigation worker](../../../app/manual/investigate.md#diagnosing-stalled-work) separates publisher access, excerpts supplied to successful turns, retained notes and independent coverage by question. Historical counts of references remain compatible. The Office shows retained references and distinct writer, reviewer and validator counts on the current draft. Unobserved opinions remain pending. A reference does not certify coverage.
 
-When a publisher index is missing, the collector can follow two public directory links within its original host and time allowance. It deduplicates equivalent root addresses and prioritizes specific outstanding findings. A separate live prospect request accepts only observed links and sends eligible ones through the normal reader. Previous refusals remain recorded.
+When a publisher index is missing, the collector can follow two public directory links within its original host and time allowance. It deduplicates equivalent root addresses and prioritizes specific outstanding findings. When older citations fill a publisher batch, up to four previously untried reviewer links enter the same bounded follow-up as rechecked citations. A separate live prospect request accepts only observed links and sends eligible ones through the normal reader. Previous refusals remain recorded.
 
 The independent evidence review on a correction distinguishes supported explanations, documented limits, partial answers, omissions, conflicts, rights and optional extensions. It receives the objections and positions of changed notes. Writers and readers reassess each core question against the current references. Reporting a limit never supplies an automatic approval.
 
