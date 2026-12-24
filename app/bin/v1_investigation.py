@@ -88,6 +88,12 @@ def public_status(state, *, local=False):
     # Keep the legacy field for existing API clients. It has never meant approved.
     summary["questionsWithBasis"] = references(state)
     summary["editorialCoverage"] = coverage_counts(state)
+    if state.get("compositionPolicy"):
+        checks = state.get("compositionChecks", {})
+        summary["composition"] = dict(method=state["compositionPolicy"]["method"],
+                                      openResearch=len(checks.get("openResearch", [])),
+                                      audit=checks.get("audit", "unchecked"))
+        summary["editorialCoverage"]["published"] = False
     if state.get("target", {}).get("revision") == 0:
         summary["mode"] = "creation"
         if local and state["phase"] == "published":

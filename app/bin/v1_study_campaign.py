@@ -139,10 +139,11 @@ def registration_notes(state):
 
 def commission(study, team, config):
     from v1_commission import register
+    from v1_note_composition import QUESTIONS, scope as study_scope
     home, state = study.home, study.state
     target = state["target"]
     require(state["phase"] == "review" and not state["pending"]
-            and study.remaining() >= 3 and (target["revision"] == 0 or state.get("authorizedOriginal")),
+            and study.remaining() >= (1 if state.get("compositionPolicy") else 3) and (target["revision"] == 0 or state.get("authorizedOriginal")),
             "Research incomplete.", 409)
     results = [state["consolidated"]] if state.get("consolidated") else state["results"]
     selected = state.get("assessedNotes", [note for result in results for note in result["notes"]])
@@ -210,7 +211,8 @@ def commission(study, team, config):
     # Reserve room for a new writer and fresh opinions. A reservation is not a debit.
     amount = min(remaining, 100)
     enrichment = dict(enrich=target) if target["revision"] else {}
-    scope = "Whole-article research " + digest([target, report])
+    scope = study_scope(state)
+    questions = QUESTIONS if state.get("compositionPolicy") else state["essential"]
 
     def unused_plan(ctx):
         verify_prior(ctx)
@@ -222,7 +224,7 @@ def commission(study, team, config):
                 "A plan already exists for this study without the matching receipt.", 409)
 
     plan = prepare_step(study, team["author"], "A01", precondition=unused_plan,
-                        topic=state["title"], questions=state["essential"], scope=scope,
+                        topic=state["title"], questions=questions, scope=scope,
                         sources=sources, claims=[claim], provider="codex", sourcePolicy="study",
                         roleRevisions=config["roles"], execution="codex", recurrence="once", timeZone="UTC",
                         deadline=now+3600, limits={"budget": amount, "perRun": amount},
@@ -311,6 +313,10 @@ class EditorialProvider:
         require(role in ("author", "reviewer", "validator") and state["phase"] == "review"
                 and set(s["evidenceId"] for s in payload["sources"]) == set(state["evidence"]),
                 "Research source mismatch.", 409)
+        if state.get("compositionPolicy"):
+            from v1_note_composition import author
+            require(role == "author", "No further composition calls.", 409)
+            return author(self, payload, model, effort, seconds, usage, telemetry)
         guide = CREATION_GUIDE if self.original is None else GUIDE
         if self.original is not None:
             payload["original"] = self.original

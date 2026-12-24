@@ -1,6 +1,6 @@
 # Lac Michigan
 
-[Catalogue](../../../../../README.md) · [Géographie](../../../../../navigation/geographie/README.md) · [Lacs](../../../../../navigation/geographie/lacs.md)
+Archive du dépôt · Version 1 · [Version actuelle](../../README.md)
 
 Le lac Michigan fait partie des Grands Lacs d’Amérique du Nord. Sa profondeur maximale est de 282 m à basses eaux. 〔1, 2〕
 
@@ -20,8 +20,3 @@ Le Michigan appartient à un ensemble de lacs façonnés par les glaciers de la 
 
 1. US EPA — Physical Features of the Great Lakes · Relevé documentaire du 21 décembre 2026 — https://www.epa.gov/greatlakes/physical-features-great-lakes — Lake Michigan · Maximum Depth, Average Depth, Water Area, Retention Time
 2. GLISA — Sustained Assessment of the Great Lakes · Relevé documentaire du 21 décembre 2026 — https://glisa.umich.edu/sustained-assessment/great-lakes/ — General Information about the Great Lakes, premier paragraphe et tableau
-
-## Versions et données
-
-- [Fiche structurée (JSON)](record.json)
-- [Historique (JSON)](history.json)
