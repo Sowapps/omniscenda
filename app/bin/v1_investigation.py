@@ -29,10 +29,48 @@ def folder(home):
     return storage_path(instance_path(home) / "research")
 
 
+def measurements(state):
+    """Report only numeric observations and local role labels. Missing is not zero."""
+    rows = []
+    for index, turn in enumerate(state["turns"], 1):
+        usage = turn.get("usage", {})
+        counters = turn.get("telemetry", {})
+        rows.append(dict(number=index, role=turn["role"], status=turn["status"],
+                         stage=turn["stage"].split("-")[1] if "-" in turn["stage"] else "probe",
+                         elapsedMs=turn.get("elapsedMs"), requests=usage.get("requests"),
+                         input=usage.get("input_tokens"), cached=usage.get("cached_input_tokens"),
+                         output=usage.get("output_tokens"), total=usage.get("total_tokens"),
+                         window=counters.get("context_window_tokens"), last=counters.get("last_total_tokens"),
+                         compactions=counters.get("compaction_events"), resets=None,
+                         quotaBefore=turn.get("quotaBefore") or None, documents=len(turn.get("events", []))))
+    totals = {}
+    for key in ("elapsedMs", "requests", "total", "compactions", "resets"):
+        values = [row[key] for row in rows if type(row[key]) is int]
+        totals[key] = dict(observed=sum(values) if values else None, missing=len(rows)-len(values))
+    return dict(observations=rows, totals=totals)
+
+
+def ceiling(state):
+    changes = state.get("budgetAmendments", [])
+    return changes[-1]["authorizedTotal"] if changes else state["limit"]
+
+
 def public_status(state):
     calls = state["turns"]
     signals = Counter((turn["category"], turn["severity"]) for turn in calls if turn.get("category"))
-    return dict(phase=state["phase"], limit=state["limit"], calls=len(calls),
+    blockers = []
+    if state["phase"] == "held":
+        report = state.get("assessment", {})
+        for key in ("complete", "originalsChecked", "conflictsResolved"):
+            if report.get(key) is False:
+                blockers.append(key)
+        if state.get("overflow"):
+            blockers.append("overflow")
+        if state.get("blocked") in ("unchanged", "changed", "wording", "empty"):
+            blockers.append(state["blocked"])
+        if (state.get("blocked") == "capacity" or ceiling(state) - len(calls) < 5) and not state.get("plan"):
+            blockers.append("capacity")
+    return dict(phase=state["phase"], blockers=blockers, pending=len(state.get("pending", [])), limit=ceiling(state), calls=len(calls),
                 sources=len(state.get("notes", [])), origins=len({n["origin"] for n in state.get("notes", [])}),
                 questions=len(state.get("questions", [])), completed=state.get("completed", 0),
                 signals=[dict(category=k, severity=s, count=n) for (k, s), n in sorted(signals.items())])
@@ -47,7 +85,7 @@ def study_status(ctx, plan):
         return data["summary"]
 
 
-def live_status(home, commission=None):
+def live_status(home, commission=None, *, metrics=False):
     """Observe the latest atomic checkpoint without taking the dispatch lock or provisioning files."""
     marker = storage_path(instance_path(home) / "commission.json")
     if not marker.is_file():
@@ -60,7 +98,7 @@ def live_status(home, commission=None):
     state = read_private(path)
     require(all(state.get(k) == v for k, v in assigned.items()) and state["domain"] == "general",
             "Inconsistent commission.", 409)
-    return public_status(state)
+    return measurements(state) if metrics else public_status(state)
 
 
 def study_path(home, domain, target):
@@ -110,12 +148,29 @@ class Investigation:
                               summary=public_status(self.state)))
 
     def remaining(self):
-        return self.state["limit"] - len(self.state["turns"])
+        return ceiling(self.state) - len(self.state["turns"])
+
+    def amend(self, reference, total):
+        """One explicit, absolute owner amendment. Preserve the subject, base and every charge."""
+        reference = identifier(reference)
+        prior = self.state.get("budgetAmendments", [])
+        for entry in prior:
+            if entry["reference"] == reference:
+                require(entry["authorizedTotal"] == total, "Authorization already used.", 409)
+                return
+        require(type(total) is int and ceiling(self.state) < total <= 1000 and not self.state.get("plan")
+                and self.state["phase"] == "held" and all(t["status"] in ("done", "failed")
+                for t in self.state["turns"]), "Cannot amend this commission.", 409)
+        self.authorize()
+        self.save(blocked=None if self.state.get("blocked") == "capacity" else self.state.get("blocked"),
+                  budgetAmendments=prior+[dict(reference=reference, authorizedTotal=total,
+                    prior=ceiling(self.state), consumed=len(self.state["turns"]), recordedAt=int(time.time()))])
 
     def turn(self, stage, role, prompt, schema, *, web=False, seconds=180, model="provider-default",
              effort="medium", usage=None, telemetry=None, invoke=None, documents=()):
         from v1_feedback import record
-        if invoke is None:
+        native = invoke is None
+        if native:
             from model_adapter import invoke
         turns = self.state["turns"]
         fingerprint = digest([stage, role, web, prompt, schema, model, effort])
@@ -138,6 +193,8 @@ class Investigation:
         start = time.monotonic()
         try:
             options = dict(usage=usage, telemetry=telemetry)
+            if native:
+                options["quota"] = turn.setdefault("quotaBefore", {})
             if web:
                 options.update(web=True, searches=events)
             reply = invoke(prompt, schema, model, effort, seconds, **options)

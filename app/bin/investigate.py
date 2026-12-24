@@ -64,24 +64,28 @@ def authorize(home, commission):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("action", choices=["prepare", "index", "repair", "blind", "study", "run", "status", "handoff"])
+    parser.add_argument("action", choices=["prepare", "index", "amend", "prospect", "repair", "blind", "study", "run", "status", "metrics", "handoff"])
     parser.add_argument("--home", required=True, type=Path)
     parser.add_argument("--id", required=True)
     parser.add_argument("--revision", required=True, type=int)
     parser.add_argument("--title", required=True)
     parser.add_argument("--budget", required=True, type=int)
+    parser.add_argument("--authorized-total", type=int)
+    parser.add_argument("--authorization", help="Unique operator decision reference for amend only.")
     parser.add_argument("--review-original", action="store_true", help="Authorize review of the OS-authored article")
     parser.add_argument("--outbox", type=Path)
     parser.add_argument("--receipts", type=Path)
     parser.add_argument("--source")
     args = parser.parse_args()
+    require(args.action == "amend" or args.authorization is None and args.authorized_total is None,
+            "Budget changes need a separate explicit amendment.")
     os.umask(0o077)
     home = instance_path(args.home, new=args.action == "prepare")
     commission = dict(target=dict(id=identifier(args.id), revision=args.revision), title=args.title, limit=args.budget)
     require(1 <= args.budget <= 1000 and args.revision >= 1, "Invalid commission.")
-    if args.action == "status":
+    if args.action in ("status", "metrics"):
         from v1_investigation import live_status
-        status = live_status(home, commission)
+        status = live_status(home, commission, metrics=args.action == "metrics")
         require(status is not None, "No research commission.", 404)
         print(canonical(status))
         return
@@ -91,9 +95,15 @@ def main():
         team, config = authorize(home, commission)
     with Investigation(home, **commission) as study:
         study.authorize = lambda: authorize(home, commission)
-        if args.action == "index":
+        if args.action == "amend":
+            actor = LocalAPI(home, home / "keys" / "founder.key")("O01", {})
+            require(actor.get("founder") is True and actor["id"] == "founder", "Founder required.", 403)
+            study.amend(args.authorization, args.authorized_total)
+        elif args.action == "index":
             from v1_library import index
             print(canonical(index(study)))
+        elif args.action == "prospect":
+            print(canonical(research.prospect(study)))
         elif args.action == "repair":
             research.consolidate(study)
         elif args.action == "blind":

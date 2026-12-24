@@ -26,6 +26,7 @@ def choice(*values):
 
 
 SIGNAL = choice("none", "instructions", "tools", "coverage", "sources", "rights", "conflict", "other")
+BLOCKING_SIGNALS = frozenset({"coverage", "conflict", "rights", "sources"})
 LENSES = ("general", "discipline", "specialty", "regional", "primary")
 DISCOVERY = obj(identity=TEXT, discipline=TEXT, subjectType=TEXT, questions=many(),
                 leads=many(obj(title=TEXT, url=TEXT, lens=choice(*LENSES), reason=TEXT)),
@@ -110,7 +111,7 @@ def research_theme(study, index, topic):
             "Return the zero-based supporting paragraph indices from each passage tuple as segments. Return only sources you actually opened, with the exact absolute HTTPS URL passed to open, "
             "without tracking parameters. Include the most informative original and specialist evidence. "
             "Trace secondary bibliography to originals. Seek a usable replacement for unsuitable material. "
-            "For each independent reference supply substantial precise original French factual notes (passage), "
+            "Cover the full set of questions. Give one combined note per useful URL, using primary for first-hand authorities. For each independent reference supply substantial precise original French factual notes (passage), "
             "including dated context, methodology, causes, implications and qualifications when relevant. "
             "Describe source title, edition or access date, common documentary origin (same origin for copies), "
             "reliability for that purpose, limitations and the basis for using factual notes. Do not include "
@@ -133,14 +134,27 @@ def address(url):
 
 def collect(study):
     state = study.state
+    missing_steps = sum(key not in state for key in ("blind", "discovery", "outline"))
+    if study.remaining() < missing_steps + 4 + int(not state.get("results")):
+        study.save(phase="held", blocked="capacity")
+        return False
     if "blind" not in state:
         blind(study)
     if "discovery" not in state:
         discover(study)
     if "outline" not in state:
         checklist(study)
-    topics = state["outline"]["themes"] + state.get("repairs", [])
+    topics = state["outline"]["themes"]
     results = state.get("results", [])
+    if not results and not state.get("repairs"):
+        # All themes use the same bounded publisher selection. Send the documents only once.
+        topics = [dict(theme=" · ".join(distinct(t["theme"] for t in topics)),
+                       questions=state["questions"], leads=distinct(u for t in topics for u in t["leads"]))]
+        study.save(grouped=True)
+    elif state.get("grouped"):
+        return True
+    else:
+        topics = topics + state.get("repairs", [])
     for no, topic in enumerate(topics[len(results):], len(results)):
         if study.remaining() < 5:
             study.save(phase="held", pending=topics[no:])
@@ -168,6 +182,11 @@ def evidence_passage(note):
     return "\n".join(f"{key}: {note[key].strip()}" for key in fields if note.get(key, "").strip())
 
 
+def retained(row):
+    return row["retain"] and all(row[k] for k in ("sameSubject", "currentForUse", "reliableForUse",
+                                                   "permitted", "safe")) and not row["circular"]
+
+
 def adjudicate(notes, report, questions):
     """Apply a complete independent assessment. Order, family and question identity are material."""
     rows = report["sources"]
@@ -175,8 +194,7 @@ def adjudicate(notes, report, questions):
     usable = {}
     families = {}
     for i, (note, row) in enumerate(zip(notes, rows, strict=True)):
-        if not (row["retain"] and all(row[k] for k in ("sameSubject", "currentForUse", "reliableForUse",
-                                                       "permitted", "safe")) and not row["circular"]):
+        if not retained(row):
             continue
         origin = " ".join(row["independentOrigin"].casefold().split())
         require(origin and note["origin"].strip() and row["assessment"].strip(), "Missing origin or reason.", 409)
@@ -198,7 +216,7 @@ def adjudicate(notes, report, questions):
                 missing.append(result["question"])
     primary = any(rows[i].get("primaryForUse") and notes[i].get("lens") == "primary" for i in usable)
     if not (primary and report.get("draftingDecision") == "approve" and report.get("draftingReason", "").strip()
-            and report.get("signal") not in {"coverage", "conflict", "rights", "sources"}
+            and report.get("signal") not in BLOCKING_SIGNALS
             and report["originalsChecked"] and report["conflictsResolved"] and report["complete"]
             and len({n["origin"] for n in usable.values()}) > 1 and required):
         missing.extend(q for q in questions if q not in missing)
@@ -209,11 +227,12 @@ def assess(study):
     state = study.state
     results = [state["consolidated"]] if state.get("consolidated") else state["results"]
     notes = [note for result in results for note in result["notes"]]
-    from v1_library import research_pages
-    pages = research_pages(study, [n["url"] for n in notes])
-    documents = {p["url"]:p["document"] for p in pages}
-    require(notes and all(n.get("document") and documents.get(n["url"]) == n["document"] for n in notes),
-            "Publisher document changed or unavailable. Reassess.", 409)
+    from v1_library import recheck
+    issue = recheck(study, notes) if notes else "empty"
+    if issue:
+        study.save(phase="held", blocked=issue, pending=state["outline"]["themes"], missing=state["questions"])
+        return False
+    study.save(blocked=None)
     data = dict(subject=study.identity["title"], survey=state["blind"], second=state["discovery"],
                 tasks=state["outline"], requiredReview=state["questions"],
                 projectedEvidence=[evidence_passage(n) for n in notes],
@@ -264,7 +283,8 @@ def research(study):
         return False
     if assess(study):
         return True
-    if study.remaining() < 5 or study.state.get("overflow") or study.state.get("priorAssessments"):
+    if (study.remaining() < 5 or study.state.get("blocked") or study.state.get("overflow")
+            or study.state.get("priorAssessments")):
         return False
     return consolidate(study)
 
@@ -284,15 +304,50 @@ def bind_notes(notes, events):
     return accepted
 
 
+def prospect(study):
+    """Ask once for specific institutional leads across all gaps. Unvisited URLs are never sources."""
+    from v1_library import research_pages, requested
+    state = study.state
+    require(not state.get("plan") and state.get("assessment") and state["phase"] == "held"
+            and state.get("pending") and study.remaining() >= 6, "No open prospecting mandate.", 409)
+    key = digest(state["assessment"])
+    prior = state.get("prospects", {})
+    if key in prior:
+        return prior[key]["receipt"]
+    pages = research_pages(study, [url for gap in state["pending"] for url in gap["leads"]])
+    seen = {p["url"] for p in pages}
+    links = list(dict.fromkeys(url for page in pages for url in page["links"] if url not in seen))
+    task = (SAFETY + "The independent reviewer has identified significant unresolved issues. Plan one "
+            "targeted search for the underlying documents of all missing themes, including indigenous and "
+            "regional collections, original scientific studies, data tables, public institutions, ecological "
+            "and historical records where relevant. Supply plausible additional HTTPS candidate links for OS "
+            "to check. Use URLs in the bibliography first and supplement them with your knowledge of relevant "
+            "original institutional pages. Never claim these pages have been checked. Use only listed hosts, "
+            "genuinely useful direct HTML pages without parameters or fragments, no PDFs, no searches or home "
+            "pages. Seek substitutes for hosts with failed connections. Use separate URLs with no explanation "
+            "in each value. Prefer several complementary leads per issue, at most four per host, 48 overall.")
+    plan = dict(task=task, subject=state["title"], gaps=state["pending"], assessment=state["assessment"]["questions"],
+                approvedHosts=seeds()["publishers"], knownAddresses=sorted(seen), bibliography=links[:400],
+                failedHosts=sorted({r["host"] for r in state["consultations"] if r["errors"]}))
+    reply, _ = study.turn("study-prospect-"+key, "reviewer", canonical(plan),
+                          obj(leads=many(), signal=SIGNAL))
+    leads = distinct(requested(reply["leads"]))[:48]
+    after = research_pages(study, leads)
+    receipt = dict(proposed=len(leads), newDocuments=sum(p["url"] not in seen for p in after))
+    study.save(prospects={**prior, key:dict(leads=leads, receipt=receipt)})
+    return receipt
+
+
 def consolidate(study):
     """Use one new search for overlapping gaps. Keep the failed assessments and every raw receipt."""
     from v1_library import research_pages
     state = study.state
-    require(not state.get("plan") and state.get("assessment") and state.get("missing")
+    require(not state.get("plan") and state.get("assessment") and (state.get("missing") or state.get("pending"))
             and state["phase"] in ("held", "research") and study.remaining() >= 5,
             "No eligible research repair.", 409)
-    issues = state.get("pending", []) + state.get("repairs", [])
+    issues = state.get("pending") or state.get("repairs", [])
     leads = [url for issue in issues for url in issue["leads"]]
+    leads.extend(url for plan in state.get("prospects", {}).values() for url in plan["leads"])
     leads.extend(url for item in state["outline"]["themes"] for url in item["leads"])
     pages = research_pages(study, leads)
     previous = {e["digest"] for turn in state["turns"] for e in turn["events"] if "digest" in e}
@@ -320,7 +375,9 @@ def consolidate(study):
                    researchNeeds=issues, task=task, accessDate=datetime.now(timezone.utc).date().isoformat())
     reply, events = consult(study, "study-consolidate-"+batch, "author", payload, NOTES, seconds=480)
     notes = bind_notes(reply["sources"], events)
-    require(notes and any(n["document"] not in previous for n in notes), "No new usable material.", 409)
+    if not notes or not any(n["document"] not in previous for n in notes):
+        study.save(phase="held", blocked="unchanged")
+        return False
     study.save(consolidated=dict(notes=notes, omissions=reply["omissions"], conflicts=reply["conflicts"],
                                 excluded=len(reply["sources"])-len(notes), batch=batch),
                priorAssessments=state.get("priorAssessments", [])+[state["assessment"]], phase="research")

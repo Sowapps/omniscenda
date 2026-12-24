@@ -1,5 +1,13 @@
 # Acquisition policy and scale
 
+## Grouped work and independent editorial judgments
+
+Measure the grouping benefit on actual authorizations. A clean overlap check alone cannot certify original expression. Keep sparse, stale and contradictory evidence ineligible. Retain the prior decision when a dossier changes. Confirm successful transport on an independently approved real revision before counting a pilot as delivered.
+
+## Commission budgets and production efficiency
+
+Distinguish the experimental ceiling of a single pilot from production budgets. Minimize model calls per approved revision. Discover and screen public sources with application code first, group overlapping research, reuse attributable completed work, stop retries without substantive new evidence and reserve separate final judgments. Count failures. Measure token use and latency by stage, keep missing provider observations explicit, and qualify typical costs against actual accepted results before broad activation. An explicit budget amendment must preserve the initial authorization, exact subject and all earlier charges. A hold never clears through a budget change alone.
+
 ## Independent clearance before drafting
 
 Keep primary attribution and sufficiency separate. The first-hand classification is still a review judgement. Test mismatched clearance, missing originals and unresolved contradictions even with affirmative votes. Require a live approved outcome before expanding to further subjects.

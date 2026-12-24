@@ -22,6 +22,8 @@ from hashlib import sha256
 from html.parser import HTMLParser
 from http.client import HTTPException, HTTPSConnection
 import re
+import socket
+import ssl
 from time import monotonic
 import unicodedata
 from urllib.parse import quote, unquote, urljoin, urlsplit, urlunsplit
@@ -255,6 +257,12 @@ class _Site:
                         raise _Refusal("response-type")
                     data = self._body(response, MAX_ROBOTS_BYTES if robots else MAX_PAGE_BYTES)
                     return url, data, mime.get_content_charset(), response.getheader("X-Robots-Tag", "")
+            except socket.gaierror as error:
+                raise _Refusal("transport-dns") from error
+            except ssl.SSLError as error:
+                raise _Refusal("transport-tls") from error
+            except TimeoutError as error:
+                raise _Refusal("transport-timeout") from error
             except (HTTPException, OSError) as error:
                 raise _Refusal("transport") from error
             finally:
@@ -280,6 +288,143 @@ _PARAGRAPH_BREAKS = _HEADINGS | {
     "article", "aside", "div", "footer", "header", "main", "nav", "ol",
     "p", "section", "table", "ul",
 }
+_TABLE_OMITTED = {
+    "canvas", "iframe", "menu", "noembed", "noframes", "plaintext", "select",
+    "textarea", "title", "xmp",
+}
+_TABLE_ROLES_OMITTED = {"banner", "complementary", "contentinfo", "menu", "menubar", "navigation"}
+_TABLE_SECTIONS = {"thead", "tbody", "tfoot"}
+_CELL_TAGS = {"th", "td"}
+_TABLE_TEXT_BREAKS = _PARAGRAPH_BREAKS | {"blockquote", "dd", "dl", "dt", "hr", "li", "pre"}
+PUBLISHER_EXCLUSION = re.compile(r"\b(?:noindex|nosnippet|noarchive|noai|none|max-snippet)\b")
+_CSS_COMMENTS = re.compile(r"/\*.*?(?:\*/|\Z)", re.S)
+_HIDDEN_STYLE = re.compile(
+    r"(?:^|;)\s*(?:display\s*:\s*none|visibility\s*:\s*(?:hidden|collapse)"
+    r"|content-visibility\s*:\s*hidden)\s*(?:!\s*important\s*)?(?:;|$)", re.I
+)
+_NUMERIC_SCRIPT = re.compile(r"[0-9+−-]+")
+_SCRIPTS = {
+    "sup": str.maketrans("0123456789+−-", "⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻⁻"),
+    "sub": str.maketrans("0123456789+−-", "₀₁₂₃₄₅₆₇₈₉₊₋₋"),
+}
+
+
+class _Table:
+    """Collect a flat table whose labels can be paired by cell position."""
+
+    def __init__(self, depth, ordinal):
+        self.depth = depth
+        self.ordinal = ordinal
+        self.valid = True
+        self.caption = None
+        self.rows = []
+        self.row_depth = None
+        self.field = None
+
+    def start(self, tag, attrs, parent, depth, blocked, main, duplicate_attrs):
+        if tag == "tr":
+            direct = parent == "table" and depth == self.depth + 1
+            section = parent in _TABLE_SECTIONS and depth == self.depth + 2
+            if self.row_depth is not None or not (direct or section):
+                self.valid = False
+            else:
+                self.row_depth = depth
+                self.rows.append((main, attrs.get("id"), parent, blocked, []))
+        elif tag in _CELL_TAGS:
+            if (self.row_depth != depth - 1 or self.field is not None or duplicate_attrs or "headers" in attrs
+                    or any(name in attrs and attrs[name] != "1" for name in ("colspan", "rowspan"))):
+                self.valid = False
+            else:
+                self.field = (depth, tag, (attrs.get("scope") or "").lower(), None if blocked else [])
+        elif tag == "caption":
+            if depth != self.depth + 1 or self.rows or self.caption is not None:
+                self.valid = False
+            else:
+                self.field = (depth, tag, "", None if blocked else [])
+        elif tag in {"col", "colgroup"} and blocked:
+            self.valid = False
+        elif tag in _TABLE_TEXT_BREAKS and not blocked:
+            self.data(" ", tag)
+
+    def end(self, tag, depth, blocked):
+        if self.field and depth <= self.field[0]:
+            field_depth, kind, scope, chunks = self.field
+            self.field = None
+            if depth != field_depth:
+                self.valid = False
+                return
+            value = None if chunks is None else " ".join("".join(chunks).split())
+            if kind == "caption":
+                self.caption = value or ""
+            else:
+                self.rows[-1][-1].append((kind, scope, value))
+        elif tag in _TABLE_TEXT_BREAKS and not blocked:
+            self.data(" ", tag)
+        if self.row_depth is not None and depth <= self.row_depth:
+            self.valid = self.valid and depth == self.row_depth
+            self.row_depth = None
+
+    def data(self, data, tag):
+        if self.field and (chunks := self.field[3]) is not None:
+            if tag in _SCRIPTS and _NUMERIC_SCRIPT.fullmatch(data):
+                data = data.translate(_SCRIPTS[tag])
+            chunks.append(data)
+
+    def passages(self):
+        if not self.valid or not self.rows:
+            return
+        _, _, section, blocked, headers = self.rows[0]
+        if blocked or section == "tfoot" or not headers:
+            return
+        columns = []
+        for i, (kind, scope, value) in enumerate(headers):
+            if value == "" and i == 0 and not scope:
+                columns.append("")  # A blank corner requires a row header below it.
+            elif kind == "th" and scope in {"", "col"} and value:
+                columns.append(value)
+            else:
+                return
+        labels = [label.casefold() for label in columns]
+        if not any(columns) or len(set(labels)) != len(labels):
+            return
+
+        # A later header band may change the meaning of subsequent columns.
+        body = self.rows[1:]
+        for _, _, section, _, cells in body:
+            if section == "tfoot":
+                continue
+            if (section == "thead" or (cells and all(kind == "th" for kind, _, _ in cells))
+                    or any(kind == "th" and (i != 0 or scope not in {"", "row"})
+                           for i, (kind, scope, _) in enumerate(cells))):
+                return
+        prefixes = [f"{label}: " if label else "" for label in columns]
+        for ordinal, (main, reference, section, blocked, cells) in enumerate(body, 2):
+            if blocked or section == "tfoot" or len(cells) != len(columns):
+                continue
+            fields = []
+            has_data = False
+            for i, (prefix, (kind, scope, value)) in enumerate(zip(prefixes, cells)):
+                if value is None:
+                    break
+                if i == 0 and kind == "th" and scope in {"", "row"} and value:
+                    fields.append((prefix, value))
+                elif kind == "td" and not scope and prefix:
+                    if value:
+                        fields.append((prefix, value))
+                        has_data = True
+                else:
+                    break
+            else:
+                if not has_data:
+                    continue
+                if self.caption:
+                    fields.insert(0, ("", self.caption))
+                if sum(len(prefix) + len(value) for prefix, value in fields) + 3 * (len(fields) - 1) > MAX_PASSAGE_CHARS:
+                    continue
+                locator = f"table {self.ordinal} / row {ordinal}"
+                if reference and len(reference) <= 120 and reference.isprintable():
+                    locator = "#" + quote(reference, safe="")
+                yield main, locator, " | ".join(prefix + value for prefix, value in fields)
 
 
 class _Page(HTMLParser):
@@ -292,12 +437,18 @@ class _Page(HTMLParser):
         self.first_heading = ""
         self.links = []
         self.paragraphs = []
+        self.table_rows = []
+        self.table = None
+        self.table_ordinal = 0
+        self.table_room = MAX_PAGE_BYTES
         self.heading = ""
         self.directives = directives.lower()
         self.feed(html)
         self.close()
         self._finish()
         self._finish_link()
+        if PUBLISHER_EXCLUSION.search(self.directives):
+            self.table_rows.clear()
 
     def handle_starttag(self, tag, attributes):
         attrs = dict(attributes)
@@ -305,7 +456,9 @@ class _Page(HTMLParser):
             self.directives += "," + (attrs.get("content") or "").lower()
         if tag in _PARAGRAPH_BREAKS and self.capture and self.capture[0] == "p":
             self.handle_endtag("p")
-        parent_hidden, chrome, main = self.stack[-1][1:] if self.stack else (False, False, False)
+        parent, parent_hidden, chrome, main, table_blocked = (
+            self.stack[-1] if self.stack else ("", False, False, False, False)
+        )
         hidden = parent_hidden or tag in _HIDDEN_TAGS or "hidden" in attrs or (
             "data-nosnippet" in attrs or (attrs.get("aria-hidden") or "").lower() == "true"
         )
@@ -320,12 +473,29 @@ class _Page(HTMLParser):
                 self.handle_endtag("a")
             if not hidden and attrs.get("href") and "nofollow" not in (attrs.get("rel") or "").lower().split():
                 self.link = (attrs["href"], [])
+        roles = (attrs.get("role") or "").lower().split() if "role" in attrs else ()
+        style = attrs.get("style") or ""
+        duplicate_attrs = len(attrs) != len(attributes)
+        table_blocked = table_blocked or hidden or chrome or tag in _TABLE_OMITTED or (
+            duplicate_attrs or "inert" in attrs or (tag in {"details", "dialog"} and "open" not in attrs)
+            or bool(roles and _TABLE_ROLES_OMITTED.intersection(roles))
+            or bool(style and _HIDDEN_STYLE.search(_CSS_COMMENTS.sub("", style)))
+        )
+        depth = len(self.stack)
+        if tag == "table":
+            self.table_ordinal += 1
+            if self.table:
+                self.table.valid = False
+            elif self.table_room and not table_blocked and not {"none", "presentation"}.intersection(roles):
+                self.table = _Table(depth, self.table_ordinal)
+        elif self.table and self.table.valid:
+            self.table.start(tag, attrs, parent, depth, table_blocked, main, duplicate_attrs)
         if tag not in _VOID_TAGS:
-            if len(self.stack) >= 128:
+            if depth >= 128:
                 raise _Refusal("html-depth")
-            self.stack.append((tag, hidden, chrome, main))
+            self.stack.append((tag, hidden, chrome, main, table_blocked))
         if tag == "br" and not hidden:
-            self.handle_data(" ")
+            self.handle_data(" ", table=not table_blocked)
 
     def handle_startendtag(self, tag, attributes):
         self.handle_starttag(tag, attributes)
@@ -339,15 +509,29 @@ class _Page(HTMLParser):
             self._finish_link()
         for position in range(len(self.stack) - 1, -1, -1):
             if self.stack[position][0] == tag:
+                if self.table and position <= self.table.depth:
+                    if position == self.table.depth:
+                        self.table.end(tag, position, self.stack[position][4])
+                        for row in self.table.passages():
+                            self.table_room -= len(row[2])
+                            if self.table_room < 0:
+                                self.table_room = 0
+                                break
+                            self.table_rows.append(row)
+                    self.table = None
+                elif self.table and self.table.valid:
+                    self.table.end(tag, position, self.stack[position][4])
                 del self.stack[position:]
                 break
 
-    def handle_data(self, data):
+    def handle_data(self, data, *, table=True):
         visible = not self.stack or not self.stack[-1][1]
         if self.capture and (self.capture[0] == "title" or visible):
             self.capture[3].append(data)
         if self.link and visible:
             self.link[1].append(data)
+        if table and self.table and self.table.valid and self.stack and not self.stack[-1][4]:
+            self.table.data(data, self.stack[-1][0])
 
     def _finish_link(self):
         if self.link:

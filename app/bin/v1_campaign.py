@@ -446,9 +446,11 @@ def run_next(team, domain, selected, *, invoke=None, handoff=None):
         return dict(result, programmes=waiting)
 
     def ready(plan):
-        if plan.get("scope", "").startswith("Whole-article research "):
-            study = getattr(invoke, "study", None)
-            require(study and study.state.get("plan") == dict(id=plan["id"], revision=plan["revision"])
+        study = getattr(invoke, "study", None)
+        if study is not None or plan.get("scope", "").startswith("Whole-article research "):
+            require(study and plan.get("scope") == "Whole-article research " + digest(
+                        [study.identity["target"], study.state["assessment"]])
+                    and study.state.get("plan") == dict(id=plan["id"], revision=plan["revision"])
                     and study.identity["target"] == plan["enrich"] and study.remaining() >= 3,
                     "Use the original research mandate.", 409)
         call(author, domain, "A03", id=plan["id"],

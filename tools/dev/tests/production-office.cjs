@@ -19,7 +19,7 @@ async function exerciseResearch(browser) {
     const fixtures = {
         research: {calls:0, sources:0, origins:0, completed:0, signals:[]},
         review: {signals:[signal('coverage', 'warning', 2), signal('sources', 'info', 1), signal('conflict', 'warning', 1)]},
-        held: {calls:8, signals:[signal('rights', 'error', 2), signal('provider', 'warning', 1)]},
+        held: {calls:8, blockers:["capacity", "originalsChecked", marker], signals:[signal('rights', 'error', 2), signal('provider', 'warning', 1)]},
         published: {completed:7, signals:[]},
         reconcile: {signals:[signal('interruption', 'error', 1), signal('instructions', 'warning', 2),
                               signal('tools', 'info', 3), signal('other', 'info', 1)]},
@@ -105,6 +105,7 @@ async function exerciseResearch(browser) {
             } else {
                 const check = expected[id];
                 await page.getByRole('region', {name:language ? 'Research' : 'Recherche', exact:true}).waitFor();
+                if (id === 'held') await report.getByText(language ? 'Original sources need verification' : 'Sources originales à vérifier').waitFor();
                 if (id === 'research') assert.equal(await page.locator('.coverage-counts').count(), 0);
                 await report.getByRole('heading', {name:language ? 'Signals and end reasons' : 'Signaux et motifs de fin'}).waitFor();
                 assert.deepEqual(await report.locator('dd').allTextContents(), [check.phase[language], ...check.metrics]);

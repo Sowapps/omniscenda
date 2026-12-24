@@ -5,7 +5,7 @@ import time
 from v1_campaign import call, check_subject, run_next
 from v1_core import canonical, digest, require
 from v1_runner import LocalAPI
-from v1_research import adjudicate
+from v1_research import BLOCKING_SIGNALS, adjudicate, retained
 
 
 def incumbent(team, commission):
@@ -104,6 +104,27 @@ GUIDE = ("This is an approved whole-article enrichment. Use only supplied, autho
          "Use lowercase ASCII letters at the start of claim IDs. Report system limitations in signal.")
 
 
+def question_evidence(report, references):
+    selected = [r["index"] for r in report["sources"] if retained(r)]
+    mapping = dict(zip(selected, references, strict=True))
+    return [dict(question=q["question"], essential=q["essential"],
+                 evidenceIds=[mapping[i] for i in q["basis"] if i in mapping])
+            for q in report["questions"]]
+
+
+def editorial_verdict(role, reply):
+    """Preserve the original answer privately. A coverage or rights warning always vetoes approval."""
+    answer = {k:v for k,v in reply.items() if k not in ("signal", "leadReview", "articleReview")}
+    failed = reply["signal"] in BLOCKING_SIGNALS or any(
+        not reply[key]["sufficient"] or not reply[key]["reason"].strip() for key in ("leadReview", "articleReview"))
+    if failed:
+        if role == "author":
+            answer["gaps"] = [*answer["gaps"], "Réserve sur la description, la fiche ou ses sources."]
+        else:
+            answer["approve"] = False
+    return answer
+
+
 class EditorialProvider:
     def __init__(self, study, team, invoke=None):
         self.study, self.team, self.invoke = study, team, invoke
@@ -119,7 +140,7 @@ class EditorialProvider:
                 and set(s["evidenceId"] for s in payload["sources"]) == set(state["evidence"]),
                 "Research source mismatch.", 409)
         payload.update(original=self.original, assessmentScope=GUIDE, instructions=GUIDE,
-                       coverageRationale=state["assessment"]["questions"],
+                       coverageRationale=question_evidence(state["assessment"], state["evidence"]),
                        relations=state["outline"]["relations"], subtopics=state["outline"]["subtopics"],
                        bibliography=[dict(evidenceId=k, title=n["title"], edition=n["edition"], origin=n["origin"])
                                      for k, n in zip(state["evidence"], state["notes"], strict=True)])
@@ -127,12 +148,20 @@ class EditorialProvider:
             payload["task"] += (" Independently judge the resulting article. Do not rewrite it. "
                                 "Consider the blind survey and the dossier but never assume them correct.")
             payload["benchmarks"] = state["blind"]["comparisons"]
-        schema = dict(schema, properties=dict(schema["properties"], signal=SIGNAL),
-                      required=[*schema["required"], "signal"])
+        from v1_research import BOOL, TEXT, obj
+        checks = obj(sufficient=BOOL, reason=TEXT)
+        payload["instructions"] += (
+            " Return two separate reasoned judgments in French. leadReview covers the complete resulting "
+            "introduction. articleReview covers the whole article, facts, sections, relevant relationships "
+            "and suggested splits. Mark sufficient false when important gaps remain. Coverage, sources, "
+            "conflict or rights warnings block publication. Explain concrete exclusions and avoid padding.")
+        schema = dict(schema, properties=dict(schema["properties"], signal=SIGNAL,
+                                              leadReview=checks, articleReview=checks),
+                      required=[*schema["required"], "signal", "leadReview", "articleReview"])
         result, _ = self.study.turn("editorial-"+role, role, canonical(payload), schema, model=model,
                                     effort=effort, seconds=seconds, usage=usage, telemetry=telemetry,
                                     invoke=self.invoke)
-        return {k: v for k, v in result.items() if k != "signal"}
+        return editorial_verdict(role, result)
 
 
 def publish(study, team, config, *, invoke=None):

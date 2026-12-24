@@ -806,7 +806,7 @@ def _model(name):
 
 
 def invoke(prompt: str, schema: dict, model: str, effort: str, timeout: int, *,
-           usage=None, telemetry=None, web=False, searches=None) -> dict:
+           usage=None, telemetry=None, web=False, searches=None, quota=None) -> dict:
     """Run one structured turn or raise a redacted RuntimeError."""
     if type(web) is not bool or (searches is not None and type(searches) is not list) or (web and searches is None):
         raise RuntimeError("Invalid model adapter web search request.")
@@ -821,7 +821,9 @@ def invoke(prompt: str, schema: dict, model: str, effort: str, timeout: int, *,
             _initialize(server)
             if not _chatgpt_account(server):
                 raise _Unavailable("chatgpt_account_unverified")
-            _capacity(server)
+            windows = _capacity(server)
+            if quota is not None:
+                quota.update(windows)
             thread_id = _start_thread(server, model, web=web)
             turn = _Turn(thread_id, web=web)
             try:

@@ -100,6 +100,22 @@ class Adverse(unittest.TestCase):
             self.assertFalse(study.bind_notes([bad], [event]))
         self.assertIsNone(study.address("https://127.0.0.1/"))
 
+    def test_recheck_ignores_cache(self):
+        from unittest.mock import patch
+        from v1_library import recheck
+        from v1_core import digest
+        text = "This is an original example of an institutional measurement in a single document."
+        note = dict(self.notes[0], document="v1", segments=[0], segmentDigests=[digest(["1", text])])
+        page = dict(url=note["url"], document="v1", paragraphs=[("1", text)])
+        with self.open(6) as run, patch("v1_library.retrieve") as fetch:
+            run.documents = {page["url"]:page}
+            fetch.return_value = [dict(page, document="v2")]
+            self.assertEqual(recheck(run, [note]), "changed")
+            fetch.return_value = [page]
+            self.assertEqual(recheck(run, [dict(note, passage=text)]), "wording")
+            self.assertIsNone(recheck(run, [note]))
+            self.assertEqual(run.remaining(), 6)
+
     def test_long_questions(self):
         import v1_coverage
         question = "Which periods? " * 47
@@ -137,6 +153,25 @@ class Adverse(unittest.TestCase):
         for bad in (url + "?a=2", "http://agency.org/", "https://other.org/", url + "/%5C"):
             self.assertIsNone(normalized(bad, ["agency.org"]))
 
+    def test_retrieval_and_new_lead_in_same_run(self):
+        from unittest.mock import patch
+        import v1_library
+        def page(args):
+            host, urls, topic = args
+            return [dict(title=topic, url=url, accessed="now", document="hash", rows=2,
+                         paragraphs=[("1", "Observation")], links={}) for url in urls], {}
+        first, second = [n["url"] for n in self.notes]
+        with self.open(6) as run, patch("v1_library.load_host", side_effect=page), \
+                patch("v1_library.starters", return_value=[first]), \
+                patch("v1_library.seeds", return_value={"publishers":["agency.org", "university.org"]}):
+            self.assertEqual(v1_library.index(run)["rows"], 2)
+            run.save(blind=dict(leads=[dict(url=second+" (reference)")]))
+            report = v1_library.index(run)
+            self.assertEqual(report["documents"], 2)
+            self.assertEqual(report["consultations"][0]["host"], "university.org")
+            self.assertEqual(v1_library.index(run)["consultations"], [])
+            self.assertEqual(run.remaining(), 6)
+
     def test_no_new_work(self):
         from unittest.mock import patch
         with self.open(6) as run:
@@ -146,6 +181,52 @@ class Adverse(unittest.TestCase):
                 self.assertFalse(study.consolidate(run))
                 self.assertEqual(run.state["blocked"], "unchanged")
                 self.assertEqual(run.remaining(), 5)
+
+    def test_metrics_and_holds(self):
+        from v1_investigation import measurements, public_status
+        run = dict(phase="held", limit=3, turns=[dict(stage="study-blind", status="done", role="reviewer",
+                   usage={"total_tokens": 10}, reply="Private", events=[], telemetry={"compaction_events": 0})],
+                   assessment=dict(originalsChecked=False))
+        result = measurements(run)
+        self.assertNotIn("Private", str(result))
+        self.assertEqual(result["totals"]["compactions"], dict(observed=0, missing=0))
+        self.assertEqual(result["totals"]["resets"], dict(observed=None, missing=1))
+        self.assertEqual(public_status(run)["blockers"], ["originalsChecked", "capacity"])
+
+    def test_supplement(self):
+        with self.open(5) as run:
+            run.authorize = lambda: None
+            with self.assertRaises(Problem):
+                run.amend("first", 6)
+            run.save(phase="held", turns=[dict(status="failed")])
+            run.amend("first", 6)
+            run.amend("first", 6)
+            self.assertEqual(len(run.state["budgetAmendments"]), 1)
+            self.assertEqual(run.state["phase"], "held")
+            with self.assertRaises(Problem):
+                run.amend("first", 7)
+        with self.open(5) as run:
+            self.assertEqual(run.remaining(), 5)
+            self.assertEqual(run.state["limit"], 5)
+
+    def test_budget_before_generation(self):
+        with self.open(7) as run:
+            self.assertFalse(study.collect(run))
+            self.assertEqual(run.state["blocked"], "capacity")
+            self.assertEqual(run.remaining(), 7)
+
+    def test_grouped_dossier(self):
+        from unittest.mock import patch
+        with self.open(8) as run:
+            topics = [dict(theme=str(i), questions=[str(i)], leads=["same", str(i)]) for i in range(4)]
+            run.save(blind={}, discovery={}, outline=dict(themes=topics), questions=list("0123"))
+            with patch.object(study, "research_theme", return_value=(
+                    dict(sources=[], omissions=[], conflicts=[]), [])) as fetch:
+                self.assertTrue(study.collect(run))
+                self.assertTrue(study.collect(run))
+                fetch.assert_called_once()
+                self.assertEqual(fetch.call_args.args[2]["questions"], list("0123"))
+                self.assertEqual(fetch.call_args.args[2]["leads"], ["same", *list("0123")])
 
     def test_interrupted(self):
         with self.open() as run:

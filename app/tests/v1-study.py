@@ -61,7 +61,9 @@ class FullStudy(unittest.TestCase):
         usage.update(requests=1, total_tokens=90)
         data = json.loads(prompt)
         self.assertIn("original", data)
-        result = dict(signal="none", coverage=[dict(question="Quel objectif ?", status="covered",
+        self.assertEqual(data["questions"], ["Quel objectif ?"])
+        result = dict(signal="none", leadReview=dict(sufficient=True, reason="Introduction précise."),
+                      articleReview=dict(sufficient=True, reason="Dossier complet."), coverage=[dict(question="Quel objectif ?", status="covered",
                                                       claimIds=["detail"], reason="Vérification")])
         if "binding" in data:
             evidence = [s["evidenceId"] for s in data["sources"]]
@@ -85,6 +87,72 @@ class FullStudy(unittest.TestCase):
         self.assertEqual(old, self.study.path.stat().st_mtime_ns)
         with self.assertRaises(Problem):
             live_status(self.home, dict(self.scope, limit=1))
+
+    def test_no_drafting_on_warning(self):
+        def warn(*args, **kwargs):
+            result = self.provider(*args, **kwargs)
+            result.update(signal="rights")
+            return result
+        outcome = publish(self.study, self.team, self.config, invoke=warn)
+        self.assertEqual(outcome["status"], "held", outcome)
+        self.assertEqual(len(self.study.state["turns"]), 2)
+
+    def test_blocking_lead(self):
+        from v1_study_campaign import editorial_verdict
+        result = editorial_verdict("validator", dict(approve=True, signal="none",
+            leadReview=dict(sufficient=False, reason="Unexplained"), articleReview=dict(sufficient=True, reason="OK")))
+        self.assertFalse(result["approve"])
+
+    def test_question_basis(self):
+        from v1_study_campaign import question_evidence
+        report = self.study.state["assessment"]
+        report["sources"].insert(1, dict(index=1, retain=False))
+        report["sources"][-1]["index"] = 2
+        report["questions"][0]["basis"] = [2]
+        self.assertEqual(question_evidence(report, ["first", "last"])[0]["evidenceIds"], ["last"])
+
+    def test_eight_turn_path(self):
+        """Use the actual collector, review, broker and decision machinery with offline endpoints."""
+        from unittest.mock import patch
+        from v1_research import research
+        from model_adapter import _matches
+        report = self.study.state["assessment"]
+        addresses = [n["url"] for n in self.notes]
+        def page(args):
+            host, urls, topic = args
+            return [dict(url=u, title="Survey", document=digest(u), accessed="now", rows=0,
+                         links={}, paragraphs=[("1", "An institutional observation for this synthetic case.")])
+                    for u in urls], {}
+        def research_reply(prompt, schema, model, effort, seconds, *, usage, telemetry, quota):
+            data = json.loads(prompt)
+            usage.update(requests=1, total_tokens=12)
+            if "requiredReview" in data:
+                reply = report
+            elif "theme" in data:
+                reply = dict(sources=[dict(title=n["title"], url=n["url"], edition=n["edition"],
+                    origin=n["origin"], passage=n["passage"], lens="primary", purpose="test", basis="factual",
+                    limitations="synthetic", original="synthetic", segments=[0]) for n in self.notes],
+                    conflicts=[], omissions=[], signal="none")
+            elif "surveys" in data:
+                reply = dict(themes=[dict(theme="Test", questions=["Quel objectif ?"], leads=addresses)],
+                             bibliography=[], relations=[], subtopics=[], signal="none")
+            else:
+                reply = dict(identity="sample", discipline="sample", subjectType="sample",
+                             questions=["Quel objectif ?"], leads=[dict(title="Survey", url=u,
+                             lens="primary", reason="survey") for u in addresses], comparisons=[
+                             dict(reference=u, scope="reference", missing="test") for u in addresses],
+                             bibliography=[], relations=[], subtopics=[], signal="none")
+            self.assertTrue(_matches(reply, schema))
+            return reply
+        self.study.state = dict(self.study.identity, phase="research", turns=[], started=123456,
+                                authorizedOriginal=digest(incumbent(self.team, self.scope)))
+        with patch("v1_library.load_host", side_effect=page), patch("v1_library.starters",return_value=addresses), \
+                patch("v1_library.seeds",return_value={"publishers":["agency.org","reference.org"]}), \
+                patch("model_adapter.invoke", side_effect=research_reply):
+            self.assertTrue(research(self.study))
+            result = publish(self.study, self.team, self.config, invoke=self.provider)
+            self.assertEqual(result["status"], "published", result)
+            self.assertEqual(len(self.study.state["turns"]), 8)
 
     def test_delivery(self):
         outcome = publish(self.study, self.team, self.config, invoke=self.provider)

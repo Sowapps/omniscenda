@@ -6,11 +6,10 @@ from hashlib import sha256
 import re
 from urllib.parse import quote, urljoin, urlsplit, unquote
 
-from discovery import _hints, _Site, _Refusal, _Robots, _page, _publisher_url, _terms
+from discovery import PUBLISHER_EXCLUSION, _hints, _Site, _Refusal, _Robots, _page, _publisher_url, _terms
 from v1_research import seeds
 from v1_core import canonical, digest, require
 
-DECLINED = re.compile(r"\b(?:noindex|nosnippet|noarchive|noai|none|max-snippet)\b")
 
 
 def normalized(url, hosts):
@@ -30,6 +29,14 @@ def normalized(url, hosts):
     return None
 
 
+def region(title):
+    profile = seeds()
+    words = title.split()
+    kind = profile["translations"].get(words[0].lower(), words[0]).casefold()
+    return next((area for area in profile["types"].get(kind, {}).get("regions", [])
+                 if _terms(title) & _terms(" ".join(area["terms"]))), {})
+
+
 def starters(title):
     profile = seeds()
     words = title.split()
@@ -38,7 +45,7 @@ def starters(title):
                 slug=quote(en.replace(" ", "-"), safe=""), lower=quote(en.lower().replace(" ", "-"), safe=""))
     subs["suffix"] = quote(words[-1], safe="")
     extra = profile["types"].get(en.split()[0].casefold(), {}).get("catalogues", [])
-    return [pattern.format(**subs) for pattern in profile["starters"] + extra]
+    return [pattern.format(**subs) for pattern in profile["starters"] + extra + region(title).get("catalogues", [])]
 
 
 def requested(texts):
@@ -59,18 +66,19 @@ def load_host(item):
         except _Refusal as error:
             reports[(host, str(error))] += 1
     if site.robots is not None:
-        if any(url == site.root for url in urls):
-            urls = [u for u in urls if u != site.root] + _hints(site, _terms(topic))[:3]
+        if site.root in urls:
+            terms = _terms(topic) | _terms(" ".join(region(topic).get("keywords", [])))
+            urls = [u for u in urls if u != site.root] + _hints(site, terms)[:3]
         for url in dict.fromkeys(urls):
             response = site.try_get(url, {"text/html", "application/xhtml+xml"})
             if response is None:
                 continue
             page = _page(site, response)
-            if not page or DECLINED.search(page.directives):
+            if not page or PUBLISHER_EXCLUSION.search(page.directives):
                 reports[(host, "excluded")] += 1
                 continue
             links = {}
-            for ref, label in page.links:
+            for ref, label in ([] if "nofollow" in page.directives else page.links):
                 try:
                     link = normalized(urljoin(response[0], ref), profile["publishers"])
                 except ValueError:
@@ -78,24 +86,33 @@ def load_host(item):
                 if link and link != response[0] and label:
                     links[link] = label
             paragraphs = [(locator, text) for _, locator, text in page.paragraphs if len(text) > 40]
-            paragraphs.extend((locator, text) for _, locator, text in getattr(page, "table_rows", []))
+            paragraphs.extend((locator, text) for _, locator, text in page.table_rows)
             if not paragraphs:
                 reports[(host, "empty")] += 1
                 continue
             pages.append(dict(title=page.title or page.first_heading, url=response[0],
                               accessed=datetime.now(timezone.utc).isoformat(timespec="seconds"),
-                              document=sha256(response[1]).hexdigest(), paragraphs=paragraphs, links=links))
+                              document=sha256(response[1]).hexdigest(), paragraphs=paragraphs, rows=len(page.table_rows), links=links))
     return pages, {reason:n for (_, reason), n in reports.items()}
 
 
 def retrieve(study, urls):
     approved = seeds()["publishers"]
     pending = defaultdict(list)
+    skipped = Counter()
     for url in dict.fromkeys(urls):
-        if clean := normalized(url, approved):
-            host = urlsplit(clean).hostname
-            if len(pending[host]) < 4 and len(pending) <= 24:
-                pending[host].append(clean)
+        clean = normalized(url, approved)
+        if not clean:
+            skipped["outside-policy"] += 1
+            continue
+        host = urlsplit(clean).hostname
+        if (host not in pending and len(pending) >= 24) or len(pending[host]) >= 4:
+            skipped["batch-limit"] += 1
+            continue
+        if clean not in pending[host]:
+            pending[host].append(clean)
+    if skipped:
+        study.save(declined=dict(Counter(study.state.get("declined", {})) + skipped))
     receipts = study.state.get("consultations", [])
     pages = []
     with ThreadPoolExecutor(4) as pool:
@@ -110,27 +127,43 @@ def retrieve(study, urls):
 
 def index(study):
     """Search the subject independently under both catalogue languages, then follow primary links."""
-    pages = retrieve(study, starters(study.identity["title"]))
-    summary = [{"host":r["host"], "errors":r["errors"], "documents":len(r["pages"])}
-               for r in study.state["consultations"]]
-    return summary
+    before = len(study.state.get("consultations", []))
+    extra = [lead for gap in study.state.get("pending", []) for lead in gap["leads"]]
+    extra.extend(url for item in study.state.get("prospects", {}).values() for url in item["leads"])
+    pages = research_pages(study, extra)
+    previous = {url for t in study.state["turns"] for e in t.get("events", []) for url in e["urls"]}
+    return dict(documents=len(pages), newAddresses=sum(p["url"] not in previous for p in pages),
+                rows=sum(p["rows"] for p in pages),
+                consultations=[dict(host=r["host"], errors=r["errors"], documents=len(r["pages"]))
+                               for r in study.state.get("consultations", [])[before:]])
 
 
 def research_pages(study, extra=()):
     if not hasattr(study, "documents"):
         study.documents = {}
         study.requested = set()
+        study.frontiers = set()
 
     def add(urls):
         batch = [u for u in urls if u not in study.requested]
-        study.requested.update(batch)
+        if not batch:
+            return
+        before = len(study.state.get("consultations", []))
         for page in retrieve(study, batch):
             study.documents[page["url"]] = page
+        for observation in study.state["consultations"][before:]:
+            study.requested.update(observation["requests"])
 
     if not study.documents:
         add(starters(study.identity["title"]))
-        for survey in ("blind", "discovery"):
-            add(requested([r["url"] for r in study.state.get(survey, {}).get("leads", [])]))
+    for survey in ("blind", "discovery"):
+        if survey in study.state:
+            add(requested([r["url"] for r in study.state[survey]["leads"]]))
+    if extra:
+        add(requested(extra))
+    frontier = tuple(k for k in ("blind", "discovery", "outline", "assessment") if k in study.state)
+    if frontier not in study.frontiers:
+        study.frontiers.add(frontier)
         terms = _terms(study.identity["title"]) | _terms(" ".join(study.state.get("questions", [])))
         subject = _terms(study.identity["title"])
         candidates = {}
@@ -145,9 +178,43 @@ def research_pages(study, extra=()):
                 if rank:
                     candidates[href] = rank
         add(sorted(candidates, key=candidates.get, reverse=True)[:24])
-    if extra:
-        add(requested(extra))
     return list(study.documents.values())
+
+
+def recheck(study, notes):
+    """Make a second bounded observation of each selected edition, regardless of memory cache."""
+    from itertools import islice
+    from v1_research import evidence_passage
+    urls = iter(dict.fromkeys(n["url"] for n in notes))
+    pages = {}
+    while batch := list(islice(urls, 4)):
+        for page in retrieve(study, batch):
+            pages[page["url"]] = page
+    for note in notes:
+        page = pages.get(note["url"])
+        if not page or not note.get("document") or page["document"] != note["document"]:
+            return "changed"
+        if not note["segments"] or len(note["segments"]) != len(note["segmentDigests"]):
+            return "changed"
+        for index, expected in zip(note["segments"], note["segmentDigests"], strict=True):
+            if type(index) is not int or not 0 <= index < len(page["paragraphs"]):
+                return "changed"
+            locator, text = page["paragraphs"][index]
+            if digest([locator, text]) != expected:
+                return "changed"
+            if overlaps(evidence_passage(note), text):
+                return "wording"
+    return None
+
+
+def overlaps(note, source):
+    """Flag sustained literal reuse for review. A non-match gives no reuse clearance."""
+    def fragments(value):
+        words = re.findall(r"\w+", value.casefold())
+        for i in range(len(words) - 11):
+            yield tuple(words[i:i + 12])
+    patterns = set(fragments(note))
+    return any(fragment in patterns for fragment in fragments(source))
 
 
 def excerpts(pages, query, *, limit=100000, required=None):

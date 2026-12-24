@@ -1,5 +1,9 @@
 # Acquisition and decisions
 
+## Grouped work and independent editorial judgments
+
+One dossier groups the thematic checklist. The shortest complete path uses eight turns on synthetic inputs. Profiles can supply regional starting points. OS can extract unambiguous table rows, rank further links, propose missing leads in one pass, and verify a fresh copy of the exact evidence and its paragraph digests before assessment. A finding of extensive literal overlap triggers a hold. Approval requires separate assessments of the entire lead and article. Warnings about rights, conflict, sources and coverage veto clearance. The journal includes historical worker settlements. An owner-authorized amendment preserves earlier charges and does not change the editorial decision. The [local metrics command](../../../app/manual/investigate.md#cost-and-continuation) reports observed per-turn cost and missing measurements.
+
 ## Independent clearance before drafting
 
 The source assessor must explicitly recommend drafting and explain its decision. OS rechecks the assessed note set, the assessment receipt, essential questions, original evidence and origin diversity before commissioning. The writer and both editorial assessors see optional findings too. An unresolved rights, evidence, coverage or conflict signal prevents clearance.

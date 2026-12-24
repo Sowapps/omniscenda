@@ -417,6 +417,19 @@ export async function render(ui) {
       [t("Origines distinctes", "Distinct origins"), count(research.origins)],
       [t("Questions traitées / total", "Questions completed / total"), count(research.completed) + " / " + count(research.questions)]
     ];
+    const blockers = {
+      complete:t("Couverture insuffisante", "Insufficient coverage"),
+      originalsChecked:t("Sources originales à vérifier", "Original sources need verification"),
+      conflictsResolved:t("Contradictions à résoudre", "Conflicting evidence"),
+      overflow:t("Dossier à répartir", "Dossier requires splitting"),
+      capacity:t("Budget insuffisant pour une nouvelle revue", "Insufficient budget for another review"),
+      empty:t("Aucun passage exploitable", "No usable passages"),
+      changed:t("Document modifié ou indisponible", "Document changed or unavailable"),
+      wording:t("Formulation à vérifier", "Wording needs review"),
+      unchanged:t("Aucun nouveau document", "No new documents")
+    };
+    const pending = Array.isArray(research.blockers) ? research.blockers.filter(k =>
+      typeof k === "string" && Object.hasOwn(blockers, k)) : [];
     const signals = Array.isArray(research.signals) ? research.signals : null;
     const rows = signals?.filter(item => item && typeof item === "object" && !Array.isArray(item)) ?? [];
     const signalList = rows.length ? el("ul", {class:"research-signals", role:"list"}, rows.map(item => {
@@ -432,7 +445,8 @@ export async function render(ui) {
       el("dl", {class:"research-counts"}, el("div", {class:"research-phase"}, el("dt", {}, "Phase"), el("dd", {}, phase)),
         metrics.map(([term, value]) =>
           el("div", {}, el("dt", {}, term), el("dd", {}, value)))),
-      el("h3", {}, t("Signaux et motifs de fin", "Signals and end reasons")), signalList);
+      el("h3", {}, t("Signaux et motifs de fin", "Signals and end reasons")),
+      ...pending.map(key => el("p", {}, blockers[key])), signalList);
   }
 
   async function windows(plans) {

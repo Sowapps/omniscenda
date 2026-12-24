@@ -169,10 +169,50 @@ def deliver(home, role, operation, **payload):
         return call(home, role, operation, **payload)
 
 
+def reply_conclusion(step, report, receipt):
+    status = receipt.get("status") if isinstance(receipt, dict) else None
+    if status not in ("queued", "paused", "compared", "duplicate", "applied", "deferred"):
+        return "failed", None
+    if step == "discover" and status == "deferred":
+        for item in report.get("diagnostics", []):
+            code = item.get("code")
+            if isinstance(code, str) and (
+                code in ("network_error", "http_error", "transport", "transport-timeout")
+                or code.startswith(("transport-", "transport (", "dns ("))
+                or re.fullmatch(r"http-5[0-9]{2}", code)
+            ):
+                return "failed", None
+        return "insufficient", "insufficient-research"
+    if step == "source_decision" and report["verdict"] == "hold":
+        return "insufficient", "access-limit"
+    if step == "assess" and report["verdict"] != "supported":
+        return "insufficient", "insufficient-research"
+    if status == "deferred":
+        return "insufficient", None
+    return "success", None
+
+
+def record_feedback(home, identity, role, step, report, receipt):
+    try:
+        from v1_feedback import conclude
+
+        outcome, category = reply_conclusion(step, report, receipt)
+        conclude(home, identity=identity, role=role, outcome=outcome, category=category)
+    except Exception:
+        # Feedback is advisory. Its failure must stay outside the settlement and provider paths.
+        try:
+            print("Local research feedback could not be recorded.", file=sys.stderr, flush=True)
+        except (OSError, ValueError):
+            pass
+
+
 def process(home, job, source, policies, progress):
     import role_settings
 
     key = dict(job=job["id"], lease=job["lease"])
+    # Claims omit the service attempt number. Use a fresh local reference without the lease.
+    identity = ["legacy-research", job["id"], uuid.uuid4().hex]
+    report = receipt = None
     usage = {}
     progress.record("authorizing", CONSOLE_TIMEOUT + POLL_INTERVAL)
     try:
@@ -219,7 +259,8 @@ def process(home, job, source, policies, progress):
                         report["uncertainty"] = result["reason"]
                 del report["description"], report["relation"]
         progress.record("settling", 2 * CONSOLE_TIMEOUT + POLL_INTERVAL)
-        return deliver(home, job["role"], "researchreply", **key, report=report, usage=usage)
+        receipt = deliver(home, job["role"], "researchreply", **key, report=report, usage=usage)
+        return receipt
     except (ValueError, KeyError, TypeError, OSError, RuntimeError, subprocess.SubprocessError) as error:
         # If the service already committed the reply this failure has no valid lease.
         message = str(error) if isinstance(error, RuntimeError) else type(error).__name__
@@ -228,6 +269,8 @@ def process(home, job, source, policies, progress):
         if source is None:
             raise RuntimeError("Live dispatch suspended. Reconcile " + job["id"] + " before restarting.") from None
         return outcome
+    finally:
+        record_feedback(home, identity, job.get("role"), job.get("step"), report, receipt)
 
 
 def configure(args):

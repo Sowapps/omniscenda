@@ -59,3 +59,5 @@ The database lives at `home/feedback/journal.sqlite3`. The feedback directory an
 Integrations own the HTTP, web and console routes and must authorize each operation and each view of attempt references. Recording and editorial operations use separate transactions, so callers need to arrange retries for missed emissions. The attempt link supports authorized investigation when the originating record is retained. Reconstructing the original run requires independently retained source material, provider state and role output. Summary size grows with the retained attempts. Include the feedback store explicitly in any instance backup or restore policy that must preserve this journal.
 
 Run the disposable checks with `python3 -B -S app/tests/v1-feedback.py -v`.
+
+The historical research worker also records outcomes at settlement. It assigns a local attempt identifier without recording the lease. A held source decision, insufficient research, terminal failure and successful settlement remain distinct. A journal failure emits a fixed warning and cannot cause another provider request.
