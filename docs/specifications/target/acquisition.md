@@ -1,5 +1,9 @@
 # Acquisition policy and scale
 
+## Autonomous research and writing
+
+Commission one agent inside OS for a general research enrichment of a pinned public edition. The agent chooses what to investigate, searches live public literature, selects documents, reads passages and writes the addition in one turn. Supply no prepared answer or study notes. Distinguish tool availability, requested actions, actual results and cited editions. Require live search and successful document reads, verifiable locators, compatible permissions, independent origins, checks against the consulted evidence and the ordinary publication and delivery receipts. Keep automated decisions distinct from semantic assessment. No shell, arbitrary destinations, private search terms or further model calls. Bound work and preserve the charged response across interruptions. No extension of this pilot to clinical subjects.
+
 ## Single-call composition of assessed material
 
 For an explicitly commissioned enrichment of an existing general article, support one further author call on independently assessed original OS notes. Preserve every earlier charge. Before dispatch rehearse the real author boundary offline and test the publication path. No retries, hidden model calls, fabricated peer answers or transfer of previous votes. Keep the original question list and all incomplete research findings under their original statuses. Limit the addition to the documented material. Use explicit attribution and keep disagreement visible. A new edition can add verified information without claiming completion of the wider investigation.

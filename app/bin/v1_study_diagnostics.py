@@ -99,6 +99,15 @@ def diagnose(state):
         for page in rec.get("pages", []):
             host(page["url"])["opened"].add(page["url"])
     client, routes, searches = Counter(), Counter(), 0
+    for event in state.get("agentActions", []):
+        if event.get("indexDigest") and event.get("ok"):
+            searches += 1
+        if event.get("address") and event.get("segments") and event.get("ok"):
+            row = host(event["address"])
+            row["opened"].add(event["address"])
+            row["supplied"].add(event["address"])
+        for attempt in event.get("attempts", []):
+            host(attempt["url"])["errors"].update(attempt["errors"])
     failures = Counter()
     for turn in state.get("turns", []):
         if turn["status"] == "failed":
@@ -116,6 +125,8 @@ def diagnose(state):
 
     report = state.get("assessment", {})
     accepted = {r["index"] for r in report.get("sources", []) if retained(r)}
+    if state.get("agentReceipt"):
+        accepted.update(range(len(state["agentDocuments"])))
     discarded = Counter()
     for r in report.get("sources", []):
         if r["index"] in accepted:

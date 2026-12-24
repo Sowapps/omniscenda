@@ -1,5 +1,9 @@
 # Acquisition and decisions
 
+## Live research by the author
+
+The [one-turn research pilot](../target/acquisition.md#autonomous-research-and-writing) enriches a pinned general French article. OS supplies its public edition without prepared notes and makes two tools available to an isolated author. The author searches the live Europe PMC index, chooses a focus and full texts, reads selected passages and writes a cited addition. Only the public subject enters the index query. Focus words rank matches locally. Full texts come from the public PMC archive or Europe PMC. The application stores private action receipts and cited excerpts and uses its normal versioned delivery. See the [operator procedure](../../../app/manual/investigate.md#live-research-pilot).
+
 ## Author-led enrichment in one additional call
 
 The owner can explicitly commission a dedicated general enrichment at the final independently assessed checkpoint with one remaining request. The application sends the assigned author the approved original, the collected notes with their limits, the research findings and local passage identifiers. The author compares the material and writes the addition in one structured request. No extra web search is commissioned in this step. OS resolves the citations to current evidence, checks the exact source projections, looks for shared vocabulary and numerical support and validates the bound revision and structure. These checks are mechanical, not independent factual judgments by other models. The application keeps distinct reviewer and validator decisions labelled as automatic and marks the edition for later audit. It does not assert resolution of the original broader checklist. Earlier costs remain charged. See the [operator procedure](../../../app/manual/investigate.md#single-call-enrichment).

@@ -1,6 +1,12 @@
 # Research-led investigation
 
-This local worker creates an article for one authorized French title or enriches a pinned edition. It uses a dedicated instance with application identities for authorship, source verification, assessment, validation and execution. Every role uses the same configured [model client](provider.md) in independent sessions. No application role gets a client credential or a shell. Only a trusted local operator with custody of the dedicated instance can commission it. Ordinary site readers and supervisors cannot enable this path through public forms.
+## Live research pilot
+
+For a commissioned public general article use a fresh dedicated home, a positive revision, the exact current title, article ID and a budget of one. Run `prepare`, then `preview-agent --review-original` with the same arguments. Check that the isolated client, scholarly index and full-text providers are available. Run `agent --review-original` once. The agent can search and read up to ten document IDs within twenty tool calls and one author turn. This count measures OS requests, regardless of provider token use.
+
+Only a live search and successful full-text reads can support this addition. Searches use the public subject and the author ranks results locally. The author supplies the new prose and passage references. The automatic checks cover document identity, licensing, citations, figures, structure and revision. They cannot establish semantic accuracy or completeness. Keep an independent editorial audit pending. Inspect `diagnose` and the delivery receipt. If interrupted after evidence capture and before commissioning, the same action can reuse the saved answer. Inspect any unresolved campaign before retrying. Never repeat a model request to recover delivery.
+
+This local worker creates an article for one authorized French title or enriches a pinned edition. It uses a dedicated instance with application identities for authorship, source verification, assessment, validation and execution. In the ordinary workflow each role uses the same configured [model client](provider.md) in independent sessions. No application role gets a client credential or a shell. Only a trusted local operator with custody of the dedicated instance can commission it. Ordinary site readers and supervisors cannot enable this path through public forms.
 
 From the application directory, use Python 3.12 or later and the normal installation dependencies. Supply the same absolute private directory, identifier, revision, exact title and authorized request count for every action.
 
