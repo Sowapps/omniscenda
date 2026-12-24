@@ -342,6 +342,22 @@ def xml_text(node):
     return " ".join("".join(node.itertext()).split()) if node is not None else ""
 
 
+def paragraph_text(node):
+    """Keep numeric JATS bibliography calls separate from dates and measured values."""
+    markers = [x for x in node.iter("xref")
+               if x.get("ref-type") == "bibr" and not len(x) and (x.text or "").isdigit()]
+    if not markers:
+        return xml_text(node)
+    # Restore the XML before processing tables or overlapping paragraph nodes.
+    try:
+        for x in markers:
+            x.text = "⟦" + x.text + "⟧"
+        return xml_text(node)
+    finally:
+        for x in markers:
+            x.text = x.text[1:-1]
+
+
 def table_text(node):
     """Keep textual units and numeric superscripts/subscripts in the displayed field."""
     parts = []
@@ -489,9 +505,9 @@ def article(response):
         if node is None:
             continue
         for n, paragraph in enumerate(node.iter("p"), 1):
-            value = xml_text(paragraph)
-            if 40 <= len(value) <= 8192:
-                paragraphs.append((f"{match[1]} {group} {n}", value))
+            # Keep the existing locator sequence and paragraph eligibility.
+            if 40 <= len(xml_text(paragraph)) <= 8192:
+                paragraphs.append((f"{match[1]} {group} {n}", paragraph_text(paragraph)))
     title = xml_text(meta.find("./title-group/article-title"))
     if not title or not paragraphs:
         raise _Refusal("article-empty")

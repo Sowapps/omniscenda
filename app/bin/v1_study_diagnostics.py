@@ -23,10 +23,21 @@ def failure(error):
 def references(state):
     from v1_research import retained
     report = state.get("assessment", {})
+    if state.get("agentReceipt"):
+        return sum(bool(q["basis"]) for q in report["questions"])
     if not report.get("questions") or "sources" not in report:
         return state.get("completed", 0)
     accepted = {r["index"] for r in report["sources"] if retained(r)}
     return sum(bool(accepted.intersection(q["basis"])) for q in report["questions"])
+
+
+def live_summary(state):
+    actions = state.get("agentActions", [])
+    reply = state["turns"][0].get("reply", {})
+    return dict(searches=sum(bool(e.get("indexDigest") and e.get("ok")) for e in actions),
+                opened=len({e["document"] for e in actions if e.get("ok") and e.get("segments")}),
+                retained=len(state.get("agentDocuments", [])), toolCalls=len(actions),
+                limits=len(reply["limits"]) if "limits" in reply else None)
 
 
 def editorial(state):
@@ -42,7 +53,7 @@ def editorial(state):
         if "author" in replies or turn["role"] == "author":
             replies[turn["role"]] = turn["reply"]
     return {role: {key(row["question"]): row["status"] for row in reply.get("coverage", [])}
-            for role, reply in replies.items()}
+            for role, reply in replies.items() if not state.get("agentReceipt") or reply.get("coverage")}
 
 
 def coverage_counts(state):
@@ -99,6 +110,15 @@ def diagnose(state):
         for page in rec.get("pages", []):
             host(page["url"])["opened"].add(page["url"])
     client, routes, searches = Counter(), Counter(), 0
+    for event in state.get("agentActions", []):
+        if event.get("indexDigest") and event.get("ok"):
+            searches += 1
+        if event.get("address") and event.get("segments") and event.get("ok"):
+            row = host(event["address"])
+            row["opened"].add(event["address"])
+            row["supplied"].add(event["address"])
+        for attempt in event.get("attempts", []):
+            host(attempt["url"])["errors"].update(attempt["errors"])
     failures = Counter()
     for turn in state.get("turns", []):
         if turn["status"] == "failed":
@@ -116,6 +136,8 @@ def diagnose(state):
 
     report = state.get("assessment", {})
     accepted = {r["index"] for r in report.get("sources", []) if retained(r)}
+    if state.get("agentReceipt"):
+        accepted.update(range(len(state["agentDocuments"])))
     discarded = Counter()
     for r in report.get("sources", []):
         if r["index"] in accepted:
@@ -153,6 +175,7 @@ def diagnose(state):
                               opinions=positions, resolution=q.get("resolution", "unrecorded")))
     return dict(phase=state["phase"], calls=len(state["turns"]), remaining=ceiling(state)-len(state["turns"]),
                 client=dict(client), failures=dict(failures), transport=dict(routes), observedSearches=searches,
+                **({"liveResearch": live_summary(state)} if state.get("agentActions") else {}),
                 documents=counts, hosts=dict(hosts), excluded=dict(discarded), repairLeads=lead_counts(state),
                 declined=state.get("declined", {}), coverage=coverage_counts(state),
                 revisions=revisions(state), questions=questions)

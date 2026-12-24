@@ -62,10 +62,12 @@ def approve_plan(study, team, result, claim, assessment):
     reviewer = team["reviewer"]
     case = prepare_step(study, reviewer, "D02", id=result["review"]["id"],
                         revision=result["review"]["revision"], duration=300)
+    rationale = ("Automatic edition and passage verification." if assessment.get("method") == "agent-tools"
+                 else "Independent assessment of original notes and coverage.")
     reviewed = prepare_step(study, reviewer, "D04", id=case["id"], revision=case["revision"],
                             assignmentId=case["assignment"]["id"], evidenceInspected=claim["evidence"],
                             findings=[dict(claimId=claim["id"], verdict="supported", evidence=claim["evidence"],
-                                           reason="Independent assessment of original notes and coverage. Receipt " + digest(assessment))],
+                                           reason=rationale + " Receipt " + digest(assessment))],
                             reason=assessment["draftingReason"], recommendation=assessment["draftingDecision"])
 
     def unused_preview(ctx):
@@ -139,29 +141,33 @@ def registration_notes(state):
 
 def commission(study, team, config):
     from v1_commission import register
-    from v1_note_composition import QUESTIONS, scope as study_scope
+    from v1_note_composition import QUESTIONS, requests_in_plan, scope as study_scope
     home, state = study.home, study.state
     target = state["target"]
     require(state["phase"] == "review" and not state["pending"]
-            and study.remaining() >= (1 if state.get("compositionPolicy") else 3) and (target["revision"] == 0 or state.get("authorizedOriginal")),
+            and requests_in_plan(study) >= (1 if state.get("compositionPolicy") else 3) and (target["revision"] == 0 or state.get("authorizedOriginal")),
             "Research incomplete.", 409)
-    results = [state["consolidated"]] if state.get("consolidated") else state["results"]
-    selected = state.get("assessedNotes", [note for result in results for note in result["notes"]])
     report = state["assessment"]
-    usable, essential, missing = adjudicate(selected, report, state["questions"])
-    charge = next((t for t in reversed(state["turns"])
-                   if t["stage"] == review_stage(selected, report) and t["status"] == "done"), None)
-    require(charge and charge["role"] == "validator" and charge["reply"] == report
-            and writing_basis(report, selected, usable, essential, missing)
-            and missing == state["missing"] and usable == state["notes"] and essential == state["essential"]
-            and state.get("clearance") == digest([study.identity, selected, report, usable, essential]),
-            "Unconfirmed independent clearance.", 409)
+    if state.get("agentReceipt"):
+        from v1_agent_research import verified
+        require(verified(study), "Unverified live acquisition.", 409)
+    else:
+        results = [state["consolidated"]] if state.get("consolidated") else state["results"]
+        selected = state.get("assessedNotes", [note for result in results for note in result["notes"]])
+        usable, essential, missing = adjudicate(selected, report, state["questions"])
+        charge = next((t for t in reversed(state["turns"])
+                       if t["stage"] == review_stage(selected, report) and t["status"] == "done"), None)
+        require(charge and charge["role"] == "validator" and charge["reply"] == report
+                and writing_basis(report, selected, usable, essential, missing)
+                and missing == state["missing"] and usable == state["notes"] and essential == state["essential"]
+                and state.get("clearance") == digest([study.identity, selected, report, usable, essential]),
+                "Unconfirmed independent clearance.", 409)
     if state.get("plan"):
         return
 
     actors = [call(team[role], "general", "O01") for role in ("author", "reviewer", "validator")]
     principals = [(actor["id"], actor["controller"]) for actor in actors]
-    remaining = study.remaining()
+    remaining = requests_in_plan(study)
     binding = digest([study.identity, state["clearance"], state.get("authorizedOriginal"),
                       remaining, config["roles"], principals])
     checkpoint = state.get("preparation")
@@ -207,7 +213,9 @@ def commission(study, team, config):
     prepare_step(study, admin, "A25", provider="codex", domains=["general"], unit="requests",
                  required=["daily"], windows=[window], precondition=verify_prior,
                  **({"revision": len(rounds)} if rounds else {}))
-    claim = dict(id="research", text="Retained notes provide authorized factual evidence for a private draft.", evidence=sources)
+    label = ("Open document receipts support the submitted addition for automated checks."
+             if state.get("agentReceipt") else "Retained notes provide authorized factual evidence for a private draft.")
+    claim = dict(id="research", text=label, evidence=sources)
     # Reserve room for a new writer and fresh opinions. A reservation is not a debit.
     amount = min(remaining, 100)
     enrichment = dict(enrich=target) if target["revision"] else {}

@@ -251,6 +251,9 @@ class EditorialRun(Runner):
                     self.actual += charged
                 self.observations["author"] = dict(self.provider_telemetry, model=self.model,
                     elapsed_ms=int((time.monotonic() - start) * 1000))
+            if self.study is not None and self.study.state.get("agentReceipt"):
+                charge = self.study.state["turns"][0]
+                self.observations["author"].update(elapsed_ms=charge["elapsedMs"], **charge["usage"])
             raw = reply.pop("coverage", None) if isinstance(reply, dict) else None
             result = result_fields(reply, {s["evidenceId"] for s in projected}, binding, article=True)
             self.reports["author"] = coverage.findings(raw, self.plan, result["claims"])
@@ -549,12 +552,12 @@ def run_next(team, domain, selected, *, invoke=None, handoff=None):
         study = getattr(invoke, "study", None)
         if study is not None or plan.get("scope", "").startswith("Whole-article research "):
             target = study.identity["target"] if study is not None else None
-            from v1_note_composition import enabled, scope
+            from v1_note_composition import enabled, requests_in_plan, scope
             require(study and plan.get("scope") == scope(study.state)
                     and enabled(plan) == bool(study.state.get("compositionPolicy"))
                     and study.state.get("plan") == dict(id=plan["id"], revision=plan["revision"])
                     and study.identity["title"] == plan["topic"]
-                    and (target if target["revision"] else None) == plan.get("enrich") and study.remaining() >= minimum_amount(plan),
+                    and (target if target["revision"] else None) == plan.get("enrich") and requests_in_plan(study) >= minimum_amount(plan),
                     "Use the original research mandate.", 409)
         call(author, domain, "A03", id=plan["id"],
              precondition=lambda ctx: check_subject(ctx, plan))

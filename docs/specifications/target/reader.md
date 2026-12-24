@@ -1,5 +1,9 @@
 # Reader and page evolution
 
+## Measurement evidence after enrichment
+
+Test enriched catalogue editions in both search languages and recheck the complete visible paragraph against the revision-qualified source. Only explicitly reviewed revisions may carry a prose-derived condition. Reject altered leads and uncited measurements. Exercise installed enrichment against the actual edition including its earlier history.
+
 ## Reader cache recovery
 
 Keep private-store errors distinct from cache misses. Exercise warm, cold, corrupted, expired and concurrent reads on cache changes. Check hosted behavior separately before making deployment claims. [Current contract](../current/operations.md#reader-cache-recovery).

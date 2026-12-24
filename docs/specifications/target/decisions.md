@@ -1,5 +1,9 @@
 # Evidence and oversight
 
+## One-turn research evidence
+
+For [autonomous research](acquisition.md#autonomous-research-and-writing), require current open-access document and passage receipts selected by the agent itself. Separate its text, automatic evidence checks, application decisions and subsequent independent editorial audit. Do not invent a validator model response or substitute a search snippet for a document. Retain the previous edition on failure.
+
 ## Automatic decisions for a bounded composition
 
 The [single-call composition](acquisition.md#single-call-composition-of-assessed-material) is a distinct, explicitly selected revision policy. Check the references and factual anchors of the actual text against the independently retained passages, validate the eligible scope, exact binding, cited origins and structural constraints separately. Neither role uses the author's self-assessment as a vote. Refuse changed, unsafe, unsupported or unauthorized material. Trace both automated decisions through the ordinary publication operations and preserve pending research separately from the addition.

@@ -1,5 +1,13 @@
 # Acquisition policy and scale
 
+## Autonomous research and writing
+
+Report whether the edition was published and whether an independent editorial audit is pending separately. Count only observed index responses as online searches. Show distinct document reads, retained editions and open research limits without counting automated checks as human or model opinions.
+
+Keep numerical bibliography markers separate from measurements in JATS prose. For an earlier flat reading, restore only those boundaries from the same document digest and paragraph locator. Exclude the markers from numerical evidence. Preserve the author response and original receipts.
+
+Commission one agent inside OS for a general research enrichment of a pinned public edition. The agent chooses what to investigate, searches live public literature, selects documents, reads passages and writes the addition in one turn. Supply no prepared answer or study notes. Distinguish tool availability, requested actions, actual results and cited editions. Require live search and successful document reads, verifiable locators, compatible permissions, independent origins, checks against the consulted evidence and the ordinary publication and delivery receipts. Keep automated decisions distinct from semantic assessment. No shell, arbitrary destinations, private search terms or further model calls. Bound work and preserve the charged response across interruptions. No extension of this pilot to clinical subjects.
+
 ## Single-call composition of assessed material
 
 For an explicitly commissioned enrichment of an existing general article, support one further author call on independently assessed original OS notes. Preserve every earlier charge. Before dispatch rehearse the real author boundary offline and test the publication path. No retries, hidden model calls, fabricated peer answers or transfer of previous votes. Keep the original question list and all incomplete research findings under their original statuses. Limit the addition to the documented material. Use explicit attribution and keep disagreement visible. A new edition can add verified information without claiming completion of the wider investigation.
@@ -218,7 +226,7 @@ The [operating decision](../../decisions/README.md) is implemented in the [appli
 - Offer an instance switch for visitor submissions. Enforce it at the server and in the member interface without disabling search, reading or internal programme work. Test both settings, including direct submissions. The isolated media service must load and perform its existing conversions without the submission policy.
 - Verify bilingual results hierarchy, visible query and count, focus and narrow screens, including empty and invalid queries. Verify release and rollback on FORGE before requesting hosting activation.
 
-Regression baseline · article-f1fa96925deee379f7343acd revision 2 (upsert).
+Regression baseline · article-f1fa96925deee379f7343acd revision 3 (upsert).
 
 Each delivery advances the regression baseline with the [installed inventory](../current/acquisition.md). Exercise correction, replay, withdrawal and restoration against this edition before release.
 

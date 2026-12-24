@@ -24,6 +24,11 @@ def enabled(plan):
             and plan.get("limits") == {"budget": 1, "perRun": 1} and plan.get("questions") == QUESTIONS)
 
 
+def requests_in_plan(study):
+    """The one live author receipt settles once against its own reservation."""
+    return study.remaining() + int(bool(study.state.get("agentReceipt")))
+
+
 def check_start(study, original):
     """Only resume a dedicated enrichment at an independently cleared checkpoint."""
     state = study.state
@@ -44,6 +49,9 @@ def check_start(study, original):
 
 def material(state):
     """Only original OS narrative is selectable, never a locator, instruction or assessment."""
+    if state.get("agentReceipt"):
+        return {doc["bibliography"]["pmc"]:dict(sentences={ref:row[1] for ref,row in doc["passages"].items()})
+                for doc in state["agentDocuments"]}
     rows = state["assessment"]["sources"]
     approved = [(i, n) for i, (n, r) in enumerate(zip(state["assessedNotes"], rows, strict=True))
                 if retained(r)]
@@ -119,17 +127,33 @@ def review(state, claims, projected):
     answer = state["turns"][-1]["reply"]
     def numbers(text):
         return set(re.findall(r"\d+", re.sub(r"(?<=\d)[ \u00a0\u202f](?=\d{3}\b)", "", text)))
+    live = bool(state.get("agentReceipt"))
     reasons = []
     parts = [answer["lead"], *(section["body"] for section in answer["sections"])]
     for claim, part in zip(claims, parts, strict=True):
         anchors = [catalogue[k] for k in part["references"]]
         cited = " ".join(text for text, _ in anchors)
         receipts = " ".join(texts[k].split("\nbasis:",1)[0] for k in claim["evidence"])
-        require(claim["text"] == part["text"].strip() and {ref for _,ref in anchors} == set(claim["evidence"])
-                and len(_terms(cited) & _terms(claim["text"])) >= 2
-                and numbers(claim["text"]) <= numbers(receipts),
-                "Unsupported text, figure or citation.", 409)
-        reasons.append("Contrôle automatique des références, des termes communs et des chiffres dans les notes autorisées.")
+        require(claim["text"] == part["text"].strip() and {ref for _,ref in anchors} == set(claim["evidence"]),
+                "Changed text or citation.", 409)
+        if live:
+            # Exclude bibliography numbers, even on a replay from a flat XML reader.
+            passages = []
+            for key, (text, _) in zip(part["references"], anchors, strict=True):
+                value = state.get("citationLayout", {}).get(key, text)
+                require(value == text or re.sub(r"⟦(\d+)⟧", r"\1", value) == text,
+                        "Changed citation text.", 409)
+                passages.append(re.sub(r"⟦\d+⟧", " ", value))
+            cited = " ".join(passages)
+            # English source passages and French prose need not share vocabulary.
+            source = re.sub(r"(?<=\d),(?=\d{3}\b)", "", cited)
+            require(numbers(claim["text"]) <= numbers(source) | numbers(cited),
+                    "Figure missing from the cited passages.", 409)
+            reasons.append("Contrôle automatique des références et des chiffres dans les passages consultés.")
+        else:
+            require(len(_terms(cited) & _terms(claim["text"])) >= 2
+                    and numbers(claim["text"]) <= numbers(receipts), "Unsupported text, figure or citation.", 409)
+            reasons.append("Contrôle automatique des références, des termes communs et des chiffres dans les notes autorisées.")
     return reasons
 
 
@@ -145,8 +169,9 @@ def validate(state, claims, original):
             and not turn["reply"]["unsafe"].strip() and digest(original) == state["authorizedOriginal"]
             and expected == claims, "Composition binding changed.", 409)
     refs = {e for claim in claims for e in claim["evidence"]}
-    notes = [n for n, row in zip(state["assessedNotes"], state["assessment"]["sources"], strict=True)
-             if retained(row)]
+    notes = state["assessedNotes"]
+    if not state.get("agentReceipt"):
+        notes = [n for n, row in zip(notes, state["assessment"]["sources"], strict=True) if retained(row)]
     used = [i for i, key in enumerate(state["evidence"]) if key in refs]
     require(len({state["notes"][i]["origin"] for i in used}) >= 2
             and any(notes[i]["lens"] == "primary" for i in used), "Insufficient independent sources.", 409)
@@ -173,17 +198,25 @@ def author(provider, payload, model, effort, seconds, usage, telemetry):
     """The author acquires and writes. OS resolves the citations to current grants."""
     study = provider.study
     state = study.state
-    require(study.remaining() == 1 and state["compositionPolicy"]["after"] == len(state["turns"])
+    live = bool(state.get("agentReceipt"))
+    require(requests_in_plan(study) == 1 and state["compositionPolicy"]["after"] == len(state["turns"])-int(live)
             and state["compositionPolicy"]["clearance"] == state["clearance"]
             and payload.get("binding") and payload.get("questions") == QUESTIONS,
             "Single composition mandate required.", 409)
     sources = {r["evidenceId"]:r["text"] for r in payload["sources"]}
     require(all(sources.get(ref) == n["passage"] for ref,n in zip(
         state["evidence"], state["notes"], strict=True)), "Unconfirmed composition sources.", 409)
-    prompt, schema = request(state, provider.original)
-    result, _ = study.turn("editorial-composition-" + digest(state["compositionPolicy"]), "author",
-                           prompt, schema, model=model, effort=effort, seconds=seconds,
-                           usage=usage, telemetry=telemetry, invoke=provider.invoke)
+    if live:
+        from v1_agent_research import verified
+        require(verified(study), "Stale acquisition.", 409)
+        receipt = state["turns"][0]
+        usage.update(receipt["usage"])
+        result = receipt["reply"]
+    else:
+        prompt, schema = request(state, provider.original)
+        result, _ = study.turn("editorial-composition-" + digest(state["compositionPolicy"]), "author",
+                               prompt, schema, model=model, effort=effort, seconds=seconds,
+                               usage=usage, telemetry=telemetry, invoke=provider.invoke)
     if result["unsafe"].strip():
         return dict(binding=payload["binding"], claims=[], gaps=["Unsafe composition."],
                     coverage=[dict(question=q, status="essential", claimIds=[],
