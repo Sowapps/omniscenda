@@ -88,6 +88,22 @@ class Intake(unittest.TestCase):
         self.assertEqual(data["commission"], item)
         self.assertNotIn("Beta", str(data))
 
+    def test_survey_without_extra_leads(self):
+        from v1_research import survey
+        from types import SimpleNamespace
+        reply = dict(identity="sample", discipline="sample", subjectType="sample",
+                     questions=["What is this?"], leads=[], signal="sources", bibliography=[],
+                     comparisons=[dict(reference="example", scope="use", missing="depth")],
+                     relations=[], subtopics=[])
+        turn = dict(role="reviewer", stage="study-blind", status="done", events=[{"urls":["https://example.org"]}],
+                    reply=reply)
+        study = SimpleNamespace(state={"turns":[turn]})
+        with patch("v1_research.consult", side_effect=AssertionError):
+            self.assertEqual(survey(study, "study-blind", "reviewer", {}), reply)
+            turn["events"] = []
+            with self.assertRaises(Problem):
+                survey(study, "study-blind", "reviewer", {})
+
     def test_duplicate(self):
         with self.assertRaises(Problem):
             batch.validate(dict(subjects=self.items*2))

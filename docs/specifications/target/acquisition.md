@@ -4,6 +4,10 @@
 
 When verification of an already selected source times out, permit one additional bounded read of the missing address under the same publisher rules. Never retry a publisher denial, a rate limit, DNS, a TLS failure, a changed edition or an ineligible licence through this path. Do not spend a provider request for this check.
 
+## Preserve a completed source survey
+
+An independent survey with real document receipts and useful questions may record a lack of new leads. That omission must not invalidate prior readings or force another provider dispatch. Preserve the first survey, continue independent discovery, require comparisons and verify actual evidence before publication. No search lead is itself evidence.
+
 ## Separate the scope of each subject
 
 Only the intake planner needs the entire batch request. Pass each subject's own scope and facets to research and editorial workers, never the other requested subjects or the global request. Verify the complete batch separately, keeping unresolved subjects visible. Prefer original publications for specific research claims and do not infer a licence or institutional endorsement from the search catalogue.

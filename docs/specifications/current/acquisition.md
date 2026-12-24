@@ -4,6 +4,10 @@
 
 On a second verification pass OS retries only missing addresses whose sole observed failure was a transport timeout. The extra read cannot use cached text or override a changed document, crawler restriction, DNS or TLS failure. The original source assessment still checks the resulting selection.
 
+## Survey receipts
+
+On resumption OS can project the last typed survey receipt of the assigned role in the current study. A survey needs actual readings, questions and at least one lead or comparison. The subsequent checklist still requires two distinct comparison references. Missing relationships or primary documentation remain work for research and independent review.
+
 ## Routed scope
 
 Only the intake turn receives the complete request. Each clinical study projects the OS-selected title, translation, facets and scope for that subject. The parent keeps the original request for reconciliation. Independent research roles receive guidance about primary evidence for a specific use. Record suitability separately from breadth.

@@ -67,6 +67,22 @@ def apply_scope(study, data):
             "claims. Separate leads from consulted references and never invent identifiers.")
 
 
+def survey(study, stage, role, data):
+    """Finish an interrupted projection from this commission's last typed research receipt."""
+    from model_adapter import _matches
+    turns = study.state.get("turns", [])
+    last = turns[-1] if turns else {}
+    if last.get("stage") == stage and last.get("status") == "done":
+        require(last["role"] == role and _matches(last.get("reply"), DISCOVERY),
+                "Inconsistent survey receipt.", 409)
+        reply, events = last["reply"], last["events"]
+    else:
+        reply, events = consult(study, stage, role, data, DISCOVERY)
+    require(events and reply["questions"] and (reply["leads"] or reply["comparisons"]),
+            "Missing survey observations.", 409)
+    return reply
+
+
 def blind(study):
     """The assessor sees only the subject. Freeze the result before consulting the draft."""
     task = (SAFETY + "Independent blind investigation. Identify this subject precisely, search the live web "
@@ -75,9 +91,8 @@ def blind(study):
             "word counts. Identify type, discipline, regional sources, essential questions, relations and "
             "potential subarticles. Include independent leads and propose additional URLs for specialist and public sources for OS to look up. Use actual HTTPS URLs and open the "
             "main references. Do not write an article.")
-    reply, events = consult(study, "study-blind", "reviewer", dict(task=task,
-        subject=study.identity["title"]), DISCOVERY)
-    require(events and reply["questions"] and reply["leads"], "No independent search evidence.", 409)
+    reply = survey(study, "study-blind", "reviewer", dict(task=task,
+        subject=study.identity["title"]))
     study.save(blind=reply)
     return reply
 
@@ -103,9 +118,8 @@ def discover(study):
             "Find further independent sources beyond these examples. Open the main references and give real "
             "HTTPS URLs. Compare coverage, weaknesses, relations and possible subtopics. Adapt by discipline, "
             "type and subject. Use a matching English type key if relevant. Do not write an article.")
-    reply, events = consult(study, "study-map", "author", dict(task=task,
-        subject=study.identity["title"], startingPoints=seeds()), DISCOVERY)
-    require(events and reply["leads"] and reply["questions"], "Missing discovery.", 409)
+    reply = survey(study, "study-map", "author", dict(task=task,
+        subject=study.identity["title"], startingPoints=seeds()))
     study.save(discovery=reply)
 
 
