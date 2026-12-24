@@ -251,13 +251,22 @@ def follow_references(study):
     return report
 
 
+def repair_pages(study):
+    """The same host-limited selection feeds both the forecast and actual correction."""
+    state = study.state
+    issues = state.get("pending") or state.get("assessment", {}).get("repairs") or state.get("repairs", [])
+    leads = list(reversed(state.get("linked", {})))
+    leads.extend(note["url"] for note in state.get("assessedNotes", []) if note.get("url"))
+    leads.extend(url for item in issues for url in item["leads"])
+    leads.extend(url for plan in state.get("prospects", {}).values() for url in plan["leads"])
+    leads.extend(url for item in state.get("outline", {}).get("themes", []) for url in item["leads"])
+    return issues, research_pages(study, list(dict.fromkeys(leads)))
+
+
 def index(study):
     """Search the subject independently under both catalogue languages, then follow primary links."""
     before = len(study.state.get("consultations", []))
-    extra = [lead for gap in study.state.get("pending", []) for lead in gap["leads"]]
-    extra.extend(reversed(study.state.get("linked", {})))
-    extra.extend(url for item in study.state.get("prospects", {}).values() for url in item["leads"])
-    pages = research_pages(study, extra)
+    _, pages = repair_pages(study)
     previous = {url for t in study.state["turns"] for e in t.get("events", []) for url in e["urls"]}
     topical = len(repair_selection(study, pages)[1]) if study.state.get("assessedNotes") else None
     return dict(documents=len(pages), newTopicalDocuments=topical, newAddresses=sum(p["url"] not in previous for p in pages),

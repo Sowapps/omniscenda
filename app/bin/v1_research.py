@@ -469,18 +469,12 @@ def prospect(study):
 
 def consolidate(study):
     """Use one new search for overlapping gaps. Keep the failed assessments and every raw receipt."""
-    from v1_library import repair_selection, research_pages
+    from v1_library import repair_selection, repair_pages
     state = study.state
     require(not state.get("plan") and state.get("assessment") and (state.get("missing") or state.get("pending"))
             and state["phase"] in ("held", "research", "review") and study.remaining() >= 5,
             "No eligible research repair.", 409)
-    issues = state.get("pending") or state["assessment"].get("repairs", []) or state.get("repairs", [])
-    leads = [note["url"] for note in state.get("assessedNotes", [])]
-    leads.extend(reversed(state.get("linked", {})))
-    leads.extend(url for issue in issues for url in issue["leads"])
-    leads.extend(url for plan in state.get("prospects", {}).values() for url in plan["leads"])
-    leads.extend(url for item in state["outline"]["themes"] for url in item["leads"])
-    pages = research_pages(study, leads)
+    issues, pages = repair_pages(study)
     material, new = repair_selection(study, pages)
     if not new:
         if state["phase"] != "review":

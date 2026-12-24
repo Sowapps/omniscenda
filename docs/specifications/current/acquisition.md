@@ -1,5 +1,9 @@
 # Acquisition and decisions
 
+## Matching preflight
+
+The same library selection now constructs the preflight and correction input. Recently opened bibliographic links precede unverified leads in the bounded extra-document selection. Each address is requested once per selection. Preserved passages still require a matching digest and source review. Rechecking an affected dossier identified a new topical document missed by the previous preflight.
+
 ## Parent allocation
 
 A separate `allocate` action reserves an absolute child allowance from previously unassigned requests within the original parent budget. The pilot ceiling includes routing. The original child identity, subject and base limit are immutable. Both authorizations and locks are checked. The parent records its commitment first. An interruption can leave unused reserved capacity but cannot grant unreserved work. Replay the same absolute amount to finish a partial update. A lower reservation, active plan, missing evidence request, unsettled turn or overrun cannot be authorized by this action. The index includes new bibliography links and the relevance screen uses both routed titles.
