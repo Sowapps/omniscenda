@@ -1,5 +1,9 @@
 # Acquisition and decisions
 
+## Independent evidence checks and progress
+
+The research worker records the exact document and paragraph digests, independently reassesses the full factual note with its limitations and retains refused work. It checks for new material before repeating retrieval. The question contract accepts 1024 characters per question. A02 exposes aggregate counts before commissioning to the founder and authorized supervisor only. A local feedback command lists grouped outcomes and restricts resolution and cleanup to the founder. The ordinary supplied-passage addition preserves the introduction. Only explicitly authorized whole-article research can extend it.
+
 ## Research worker and source assessment
 
 The [dedicated investigation command](../../../app/manual/investigate.md) starts a separate blind survey, collects candidate URLs and real web consultation receipts, develops a subject checklist, and reviews original factual notes before commissioning the existing three-role campaign. A request ledger reserves each attempt before generation. A03 exposes summary counts on commissioned plans. Later rights and human protections remain controlling. Limits, repeated or missing delivery receipts and prior application decisions must be reconciled before resuming. No hosted activation is implied.

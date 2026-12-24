@@ -47,6 +47,27 @@ def study_status(ctx, plan):
         return data["summary"]
 
 
+def live_status(home, commission=None):
+    """Observe the latest atomic checkpoint without taking the dispatch lock or provisioning files."""
+    marker = storage_path(instance_path(home) / "commission.json")
+    if not marker.is_file():
+        return None
+    assigned = read_private(marker)["commission"]
+    require(commission is None or commission == assigned, "Different research mandate.", 409)
+    path = study_path(home, "general", assigned["target"])
+    if not path.exists():
+        return None
+    state = read_private(path)
+    require(all(state.get(k) == v for k, v in assigned.items()) and state["domain"] == "general",
+            "Inconsistent commission.", 409)
+    return public_status(state)
+
+
+def study_path(home, domain, target):
+    key = digest([domain, identifier(target["id"]), target["revision"]])
+    return storage_path(folder(home) / ("study-" + key + ".json"))
+
+
 class Investigation:
     """Hold the lock across external calls. A missing terminal receipt consumes a slot."""
 
@@ -59,8 +80,7 @@ class Investigation:
         require(type(limit) is int and 1 <= limit <= 1000 and type(target["revision"]) is int
                 and target["revision"] > 0, "Invalid research budget or revision.")
         self.identity = dict(target=target, domain=identifier(domain), title=title, limit=limit)
-        key = digest([domain, identifier(target["id"]), target["revision"]])
-        self.path = storage_path(self.folder / ("study-" + key + ".json"))
+        self.path = study_path(home, domain, target)
 
     def __enter__(self):
         lock = storage_path(self.folder / "dispatch.lock")

@@ -479,6 +479,7 @@ export async function render(ui) {
     if (can("A02")) {
       const planStates = Object.fromEntries(["pending", "approved", "declined", "hold", "excluded", "superseded"]
         .map(key => [key, statuses[key]]));
+      const research = el("div", {});
       const agenda = paged(t("Agenda des programmes", "Plan schedule"), "A02", t("Filtrer les programmes", "Filter plans"),
         [optionalSelect("status", t("État", "Status"), planStates),
           id("owner", supervisor ? creatorLabel : t("Responsable", "Owner"), undefined, false),
@@ -491,8 +492,14 @@ export async function render(ui) {
             [t("Priorité", "Priority"), plan.window?.priority ?? plan.schedule?.priority ?? plan.effectivePriority]]), occurrence(plan, async title => {
               await agenda.refresh();
               notice(title);
-            })), page => windows(page.items), {}, true);
-      root.append(agenda.node);
+            })), page => {
+              research.replaceChildren();
+              if (page.research && typeof page.research === "object" && !Array.isArray(page.research)) {
+                research.append(researchReport(page.research));
+              }
+              return windows(page.items);
+            }, {}, true);
+      root.append(research, agenda.node);
       loads.push(agenda.start);
     }
     if (can("A03") && !can("A02")) root.append(section(t("Ouvrir un programme", "Open plan"),

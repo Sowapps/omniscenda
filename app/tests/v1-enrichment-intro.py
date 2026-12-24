@@ -140,10 +140,8 @@ class IntroductionTests(unittest.TestCase):
         self.assertEqual(editions["versions"], [original])
         self.assertEqual([event["revision"] for event in editions["history"]], [1, 2])
         self.assertNotIn("extendIntro", visible)
-        validate = runpy.run_path(str(APP.parent / "tools/dev/catalogue-delivery.py"))["entry_revisions"]
-        rows = validate(editions, ARTICLE)
-        self.assertEqual(rows[1][0], original)
-        self.assertEqual(rows[2][0], visible)
+        self.assertEqual(editions["article"], visible)
+        self.assertEqual([row["id"] for row in [*editions["versions"], editions["article"]]], [ARTICLE, ARTICLE])
 
         # Render the actual Python bibliography with the PHP wiki citation renderer.
         overlay = runpy.run_path(str(Path(__file__).with_name("v1-overlay-citations.py")))["OverlayCitationsTest"]()

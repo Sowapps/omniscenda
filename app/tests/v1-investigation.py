@@ -76,13 +76,64 @@ class Adverse(unittest.TestCase):
 
     def test_observed_only(self):
         event = dict(status="completed", action="search", urls=[self.notes[0]["url"]])
-        self.assertFalse(study.observed(self.notes, [event]))
-        event.update(action="openPage")
-        self.assertEqual(study.observed(self.notes, [event]), self.notes[:1])
+        note = dict(self.notes[0], segments=[3], basis="Measurement", limitations="Season")
+        self.assertFalse(study.bind_notes([note], [event]))
+        event.update(action="publisherRead", segments={"3": "segment-hash"}, digest="page-hash")
+        receipt, = study.bind_notes([note], [event])
+        self.assertEqual(receipt["segmentDigests"], ["segment-hash"])
+        self.assertEqual(receipt["document"], "page-hash")
+        self.assertIn("Measurement", study.evidence_passage(receipt))
+        self.assertIn("Season", study.evidence_passage(receipt))
+        for bad in (dict(note, segments=[]), dict(note, segments=[4]), dict(note, basis="x"*16384)):
+            self.assertFalse(study.bind_notes([bad], [event]))
         self.assertIsNone(study.address("https://127.0.0.1/"))
+
+    def test_long_questions(self):
+        import v1_coverage
+        question = "Which periods? " * 47
+        self.assertEqual(v1_coverage.questions([question]), [question.strip()])
+        for bad in ([question*2], [str(i) for i in range(13)]):
+            with self.assertRaises(Problem):
+                v1_coverage.questions(bad)
+
+    def test_missing_edition(self):
+        self.notes[0]["edition"] = ""
+        with self.assertRaises(Problem):
+            self.check()
 
     def open(self, limit=1):
         return Investigation(self.home, target=dict(id="article-1", revision=2), title="Sample", limit=limit)
+
+    def test_changed_segment(self):
+        from v1_library import excerpts
+        from v1_core import digest
+        page = dict(url=self.notes[0]["url"], title="Sample", links={},
+                    paragraphs=[("1", "Earlier evidence."), ("2", "Later information.")])
+        pins = {page["url"]: {1: digest(["2", "Later information."])}}
+        self.assertEqual(excerpts([page], "Earlier", required=pins, limit=1)[0]["passages"][0][0], 1)
+        page["paragraphs"][1] = ("2", "Changed text")
+        with self.assertRaises(Problem):
+            excerpts([page], "Later", required=pins)
+        page["paragraphs"].pop()
+        with self.assertRaises(Problem):
+            excerpts([page], "Later", required=pins)
+
+    def test_link_admission(self):
+        from v1_library import normalized, requested
+        url = self.notes[0]["url"]
+        self.assertEqual(requested(["Suggested " + url + ", other text"]), [url])
+        for bad in (url + "?a=2", "http://agency.org/", "https://other.org/", url + "/%5C"):
+            self.assertIsNone(normalized(bad, ["agency.org"]))
+
+    def test_no_new_work(self):
+        from unittest.mock import patch
+        with self.open(6) as run:
+            run.save(assessment=self.report, missing=["Test"], pending=[], outline={"themes": []},
+                     phase="held", turns=[{"events":[{"digest":"original"}]}])
+            with patch("v1_library.research_pages", return_value=[dict(document="original")]):
+                self.assertFalse(study.consolidate(run))
+                self.assertEqual(run.state["blocked"], "unchanged")
+                self.assertEqual(run.remaining(), 5)
 
     def test_interrupted(self):
         with self.open() as run:

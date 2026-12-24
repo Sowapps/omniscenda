@@ -53,6 +53,19 @@ class FullStudy(unittest.TestCase):
             result.update(approve=True, reasons=["Test validé.", "Précision validée."])
         return result
 
+    def test_authorized_progress_during_dispatch_lock(self):
+        from v1_investigation import live_status
+        from v1_runner import LocalAPI
+        admin = LocalAPI(self.home, self.home / "keys" / "founder.key")
+        old = self.study.path.stat().st_mtime_ns
+        expected = live_status(self.home, self.scope)
+        self.assertEqual(admin("A02", {})["research"], expected)
+        self.assertNotIn("research", self.team["author"]("A02", {}))
+        self.assertNotIn("passage", json.dumps(expected))
+        self.assertEqual(old, self.study.path.stat().st_mtime_ns)
+        with self.assertRaises(Problem):
+            live_status(self.home, dict(self.scope, limit=1))
+
     def test_delivery(self):
         outcome = publish(self.study, self.team, self.config, invoke=self.provider)
         self.assertEqual(outcome["status"], "published", outcome)

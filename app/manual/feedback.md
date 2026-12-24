@@ -2,6 +2,26 @@
 
 `app/bin/v1_feedback.py` stores categorized conclusions for application attempts. The caller supplies the authorized instance and records each role's actual conclusions, including success, limitations, insufficient research, failures and abandoned work. A success and a coverage gap can coexist for the same attempt. Each conclusion is independent of the corresponding editorial decision.
 
+## Local maintenance CLI
+
+Run the CLI as the OS account that owns the existing private instance. Use an absolute instance path with owner-only permissions. `summary` uses the journal's local Python API under that account and requires only `--home`. `resolve` and `purge` additionally require `--key-file` with an absolute path to the current founder credential. The CLI authenticates it through the V1 `LocalAPI` identity operation (`O01`) against the selected instance. The V1 authentication call uses the instance application store and its normal audit log. Named accounts and delegated supervisors are denied maintenance writes.
+
+Use the instance's `keys/founder.key` or an owner-only file containing its current value. The file must be regular, owned by the effective user and have a single hard link. The application storage guards reject the repository's `local/` workspace, symbolic links in any path component and parent traversal. Pass the file path on the command line and keep the credential value in the file.
+
+```sh
+python3 -B app/bin/v1_feedback_cli.py --home /example/instance summary
+python3 -B app/bin/v1_feedback_cli.py --home /example/instance resolve feedback-0123456789abcdef0123456789abcdef --key-file /example/instance/keys/founder.key
+python3 -B app/bin/v1_feedback_cli.py --home /example/instance purge --older-than 1780000000 --key-file /example/instance/keys/founder.key
+```
+
+Each successful invocation prints one JSON object. The group criterion is exact equality on all four fields in the [table below](#python-interface). Use `summary --help` to display the permitted values. The summary returns `groups` in role, outcome, category and severity order, with open and closed groups in the same list. Each group contains its opaque `key`, the four criterion values, a `count` of distinct retained attempts in that group, `first_seen` and `last_seen` for the retained occurrences and `resolved_at` for the current closure. Times are integer Unix seconds. An open group has `resolved_at: null`. The output contains aggregate metadata only. Treat it as private instance data.
+
+`resolve` acts on the group identified by its key at transaction time. It returns `{"changed": true}` when it closes an open group and `{"changed": false}` for a closed or absent group. Repeating a closure is a no-op while the group remains closed. A new distinct attempt reopens a retained closed group under the same key.
+
+`purge` accepts a cutoff from 0 to 2⁶³ − 1 in Unix seconds and returns `{"removed": N}`. A call removes at most 100 occurrences in groups whose closure time is strictly earlier than the cutoff. Repeat the cutoff explicitly to drain further eligible occurrences until a call returns zero. The [retention rules below](#recurrence-and-retention) describe ordering and recurrence.
+
+Exit status `0` indicates success, including no-op maintenance. Exit status `2` indicates invalid arguments. Exit status `1` indicates a refusal or a storage failure. Failures use fixed diagnostics on standard error. The CLI suite uses disposable data and credentials. Run it with `python3 -B -S app/tests/v1-feedback-cli.py -v`.
+
 ## Python interface
 
 `home` is an existing, absolute, canonical `pathlib.Path` to a private application instance owned by the current effective user. Use the same `home` across processes serving the instance.

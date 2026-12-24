@@ -97,7 +97,8 @@ def commissioning(ctx, job):
     return {"job":job, "topic":plan["topic"], "scope":plan["scope"], "mode":mode, "worker":ctx.user,
             "reservation":dict(hold, unit=unit, expiresAt=expiry), "actions":sorted(actions & (required|{"A18","G04"})),
             "settings":{"roleRevisions":job.get("roleRevisions"), "model":settings["model"],
-                        "effort":settings["effort"], "seconds":min(120,settings["dispatch_seconds"]),
+                        "effort":settings["effort"], "seconds":min(285 if plan.get("sourcePolicy") == "study" else 120,
+                                                               settings["dispatch_seconds"]),
                         "instructions":chosen["guide"]["instructions"]},
             "sources":sources,"accessBasis":sources[0]["evidenceId"],"edition":sources[0]["edition"]}
 

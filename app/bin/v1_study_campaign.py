@@ -1,11 +1,9 @@
 """Commission approved research in the existing campaign and bind its whole-article review."""
 import json
-from pathlib import Path
 import time
 
 from v1_campaign import call, check_subject, run_next
 from v1_core import canonical, digest, require
-from v1_investigation import read_private, folder
 from v1_runner import LocalAPI
 
 
@@ -36,7 +34,7 @@ def approve_plan(team, result, claim, assessment):
     reviewed = call(team["reviewer"], "general", "D04", id=case["id"], revision=case["revision"],
                     assignmentId=case["assignment"]["id"], evidenceInspected=claim["evidence"],
                     findings=[dict(claimId=claim["id"], verdict="supported", evidence=claim["evidence"],
-                                   reason="Independent assessment of original factual notes and topic coverage.")],
+                                   reason="Independent assessment of original notes and coverage. Receipt " + digest(assessment))],
                     reason="Clearance for drafting only.", recommendation="approve")
     validator = team["validator"]
     preview = call(validator, "general", "D06", kind="plan", subjectId=plan["id"], revision=plan["revision"],
@@ -91,7 +89,8 @@ GUIDE = ("This is an approved whole-article enrichment. Use only supplied, autho
          "and possible subarticles. Flag material omissions even if the addition alone is correct. "
          "Discard legacy single-fact report instructions. Give the required JSON fields. "
          "Each required question must be copied exactly with status covered and supporting NEW claim IDs "
-         "only if covered, otherwise mark essential with empty claimIds. Report system limitations in signal.")
+         "only if covered, otherwise mark essential with empty claimIds. Write all headings within 120 characters and findings and verdict reasons within 450 characters. "
+         "Use lowercase ASCII letters at the start of claim IDs. Report system limitations in signal.")
 
 
 class EditorialProvider:

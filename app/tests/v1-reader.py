@@ -279,6 +279,7 @@ def comparison_journey(home):
     receipts = home / "receipts"
     (receipts / "data").mkdir(parents=True, mode=0o700)
     (receipts / "keys").mkdir(mode=0o700)
+    connect(receipts, initialize=True).close()
     synthetic = receipts / "keys/founder.key"
     synthetic.write_text("b" * 64, encoding="ascii")
     synthetic.chmod(0o600)

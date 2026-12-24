@@ -1,5 +1,9 @@
 # Acquisition policy and scale
 
+## Independent evidence checks and progress
+
+Keep the hold until essential gaps are resolved. Validate all source editions and retained notes independently, including significant measurements in tables. A refusal proves the control ran. Live approval and delivery require separate evidence. Keep oversized assignments and insufficient budgets visible without dropping questions or bypassing verification.
+
 ## Research worker and source assessment
 
 Exercise the whole pipeline against a live subject. Check source families, changed documents, contradictory measurements and important gaps across thematic batches. Preserve explicit pending work at budget boundaries. The [worker](../../../app/manual/investigate.md) is the implementation under qualification. Independent proof of final coverage, Git projection and hosted activation remain separate.

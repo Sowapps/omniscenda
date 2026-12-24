@@ -52,3 +52,7 @@ A field is `null` when its measurement is unavailable. The context counters desc
 Quota windows continue to measure account capacity. The existing usage mapping continues to carry aggregate turn token counters and confirmed requests for accounting. W10, G05 and research receipts keep their existing formats. The optional development monitor can store a local copy of selected numeric observations by attempt. The application never relies on that copy for accounting.
 
 The offline provider test supplies synthetic protocol events. Subscription, deployment and research quality require live qualification.
+
+## Research worker transport
+
+The research worker searches public HTTPS publishers through the application collector. The isolated model receives a bounded selection plus paragraph identifiers. It can propose additional links to the collector. No native model web tool is required for this path. Native web events were absent in qualification and that optional route remains unqualified. A client readiness check alone cannot certify retrieval.

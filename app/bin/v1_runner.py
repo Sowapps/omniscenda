@@ -17,7 +17,7 @@ from v1_core import Problem, canonical, digest, field, identifier, require
 
 MAX_SOURCES = 16
 MAX_SOURCE_BYTES = 16384
-MAX_SECONDS = 120
+MAX_SECONDS = 285
 SHUTDOWN_SECONDS = 8
 HEARTBEAT_SECONDS = 5
 MAX_INT = 2**53 - 1

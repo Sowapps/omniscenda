@@ -64,7 +64,7 @@ def authorize(home, commission):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("action", choices=["prepare", "index", "blind", "study", "run", "status", "handoff"])
+    parser.add_argument("action", choices=["prepare", "index", "repair", "blind", "study", "run", "status", "handoff"])
     parser.add_argument("--home", required=True, type=Path)
     parser.add_argument("--id", required=True)
     parser.add_argument("--revision", required=True, type=int)
@@ -79,6 +79,12 @@ def main():
     home = instance_path(args.home, new=args.action == "prepare")
     commission = dict(target=dict(id=identifier(args.id), revision=args.revision), title=args.title, limit=args.budget)
     require(1 <= args.budget <= 1000 and args.revision >= 1, "Invalid commission.")
+    if args.action == "status":
+        from v1_investigation import live_status
+        status = live_status(home, commission)
+        require(status is not None, "No research commission.", 404)
+        print(canonical(status))
+        return
     if args.action == "prepare":
         prepare(home, commission)
     if args.action not in ("status", "handoff"):
@@ -88,6 +94,8 @@ def main():
         if args.action == "index":
             from v1_library import index
             print(canonical(index(study)))
+        elif args.action == "repair":
+            research.consolidate(study)
         elif args.action == "blind":
             research.blind(study)
         elif args.action in ("study", "run"):

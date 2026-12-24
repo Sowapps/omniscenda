@@ -235,6 +235,11 @@ def list_plans(ctx, data):
         status=identifier(data["status"]) if "status" in data else None)
     if shared:
         result["items"] = [supervision.plan_view(row) for row in result["items"]]
+    if ctx.domain == "general" and (ctx.admin or (shared and "A03" in ctx.actor["actions"])):
+        from v1_investigation import live_status
+        status = live_status(ctx.home)
+        if status is not None:
+            result["research"] = status
     return result
 
 
