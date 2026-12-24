@@ -72,7 +72,7 @@ def provision(home, commission):
     private_json(marker, dict(commission=commission, roles=revisions, expires=expiry))
 
 
-def authorize(home, commission):
+def authorize(home, commission, *, audit=False):
     record = read_private(home / "commission.json")
     require(record["commission"] == commission, "Different research mandate.", 403)
     team = {role: LocalAPI(home, home / "keys" / (role+".key")) for role in REQUIRED}
@@ -84,7 +84,8 @@ def authorize(home, commission):
     def check(ctx):
         expires = grant_expiry(ctx, record)
         require(time.time() < expires, "Commission expired.", 403)
-        check_subject(ctx, plan)
+        if not audit:
+            check_subject(ctx, plan)
         effective["expires"] = expires
 
     team["author"]("O01", {}, precondition=check)
@@ -94,12 +95,14 @@ def authorize(home, commission):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("action", choices=["prepare", "inspect-failure", "reconcile", "request-research", "index", "references", "check-search", "amend", "renew", "prospect", "recheck", "settle", "repair", "prepare-evidence", "blind", "study", "run", "preview-composition", "compose", "preview-agent", "check-agent", "agent", "status", "metrics", "diagnose", "handoff"])
+    parser.add_argument("action", choices=["prepare", "audit", "inspect-failure", "reconcile", "request-research", "index", "references", "check-search", "amend", "renew", "prospect", "recheck", "settle", "repair", "prepare-evidence", "blind", "study", "run", "preview-composition", "compose", "preview-agent", "check-agent", "agent", "status", "metrics", "diagnose", "handoff"])
     parser.add_argument("--home", required=True, type=Path)
     parser.add_argument("--id", required=True, help="Commission ID for revision 0, article ID otherwise.")
     parser.add_argument("--revision", required=True, type=int, help="0 for a new subject, positive for enrichment.")
     parser.add_argument("--title", required=True)
     parser.add_argument("--budget", required=True, type=int)
+    parser.add_argument("--editorial-budget", type=int, choices=[0,2,4], default=0,
+                        help="Separate total allowance for independent opinions and corrections.")
     parser.add_argument("--authorized-total", type=int)
     parser.add_argument("--authorization", help="Owner decision reference. Renew reads HOME/renewals/REFERENCE.json.")
     parser.add_argument("--review-original", action="store_true", help="Authorize review of the OS-authored article")
@@ -125,6 +128,20 @@ def execute(args):
         return
     from v1_investigation import live_status
     single_creation = args.budget == 1 and not args.revision
+    budget = getattr(args, "editorial_budget", 0)
+    require(not budget or (args.budget == 1 and (args.action in ("agent", "audit")
+            or (args.action == "run" and single_creation))), "Editorial allowance outside live research.")
+    if args.action == "audit":
+        require(single_creation and budget, "Audit needs a dedicated published creation and editorial allowance.")
+        team, config = authorize(home, commission, audit=True)
+        with Investigation(home, **commission) as study:
+            study.authorize = lambda: authorize(home, commission, audit=True)
+            require(study.state["phase"] == "published" and study.state.get("agentReceipt"),
+                    "Only a published autonomous creation is eligible.", 409)
+            from v1_editorial import cycle
+            cycle(study, team, config, budget, existing=True)
+            print(canonical(public_status(study.state, local=True)))
+        return
     if single_creation and args.action in ("run", "agent"):
         # A published title is necessarily a duplicate. Return only the matching
         # commission's read-only receipt before the new-title admission check.
@@ -186,7 +203,7 @@ def execute(args):
             from v1_agent_research import acquire
             require(not args.revision or args.review_original, "Confirm the current original.", 403)
             receipt = acquire(study, team, config, preview=args.action == "preview-agent",
-                              check=args.action == "check-agent")
+                              check=args.action == "check-agent", editorial_budget=budget)
             if args.action in ("preview-agent", "check-agent"):
                 print(canonical(receipt))
         elif args.action in ("preview-composition", "compose"):

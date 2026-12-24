@@ -61,6 +61,36 @@ def draft_identity(claims):
                     c["kind"], sorted(c["evidence"])] for c in claims])
 
 
+def apply_review(act, current, verdicts, kind, row, review_id, *, automatic=False):
+    """Apply a pair of judgments using the ordinary independent decision operations."""
+    claims = row["claims"]
+    require(set(verdicts) == {"reviewer", "validator"} and all(
+        v["approve"] and len(v["reasons"]) == len(claims) for v in verdicts.values()),
+        "Two favorable opinions required.", 409)
+    review = act("reviewer", "D02", id=review_id, revision=1, duration=300)
+    reasons = verdicts["reviewer"]["reasons"]
+    assessed = act("reviewer", "D04", id=review_id, revision=review["revision"],
+                        assignmentId=review["assignment"]["id"],
+                        evidenceInspected=sorted({key for c in claims for key in c["evidence"]}),
+                        findings=[dict(claimId=c["id"], verdict="supported", evidence=c["evidence"],
+                                       reason=reason) for c, reason in zip(claims, reasons, strict=True)],
+                        recommendation="approve", reason=(
+                            "Automatic checks of the cited notes, terminology and figures."
+                            if automatic else "Independent review of the cited passages."))
+    preview = act("validator", "D06", kind=kind, subjectId=row["id"], revision=row["revision"],
+                       reviewId=review_id, reviewRevision=assessed["revision"], outcome="approve")
+    require(preview["status"] == "ready", "Review requires reconciliation.", 409)
+    decision = act("validator", "D07", previewId=preview["id"],
+                        reason=" ".join(verdicts["validator"]["reasons"])[:2000])
+    current()
+    applied = act("validator", "D13", id=decision["id"], decisionId=decision["id"],
+                       revision=row["revision"])
+    require(applied["subject"]["status"] == "approved"
+            and all(effect["status"] == "completed" for effect in applied["effects"]),
+            "Publication effects need reconciliation.", 409)
+    return applied["subject"]
+
+
 class EditorialRun(Runner):
     """Three isolated turns under one reservation, followed by ordinary V1 decisions."""
 
@@ -374,28 +404,9 @@ class EditorialRun(Runner):
         self.current()
         claims = row["claims"]
         require(claims == self.extracted["claims"], "Reviewed claims changed.", 409)
-        review = self.act("reviewer", "D02", id=review_id, revision=1, duration=300)
-        reasons = self.verdicts["reviewer"]["reasons"]
-        assessed = self.act("reviewer", "D04", id=review_id, revision=review["revision"],
-                            assignmentId=review["assignment"]["id"],
-                            evidenceInspected=sorted({key for c in claims for key in c["evidence"]}),
-                            findings=[dict(claimId=c["id"], verdict="supported", evidence=c["evidence"],
-                                           reason=reason) for c, reason in zip(claims, reasons, strict=True)],
-                            recommendation="approve", reason=(
-                                "Automatic checks of the cited notes, terminology and figures."
-                                if self.state.get("composition") else "Independent review of the cited passages."))
-        preview = self.act("validator", "D06", kind=kind, subjectId=row["id"], revision=row["revision"],
-                           reviewId=review_id, reviewRevision=assessed["revision"], outcome="approve")
-        require(preview["status"] == "ready", "Review requires reconciliation.", 409)
-        decision = self.act("validator", "D07", previewId=preview["id"],
-                            reason=" ".join(self.verdicts["validator"]["reasons"])[:2000])
-        self.current()
-        applied = self.act("validator", "D13", id=decision["id"], decisionId=decision["id"],
-                           revision=row["revision"])
-        require(applied["subject"]["status"] == "approved"
-                and all(effect["status"] == "completed" for effect in applied["effects"]),
-                "Publication effects need reconciliation.", 409)
-        return applied["subject"]
+        return apply_review(self.act, self.current, self.verdicts, kind, row, review_id,
+                            automatic=bool(self.state.get("composition") and
+                                           not (self.study and self.study.state.get("editorial"))))
 
     def publish(self):
         """Both turns assessed exactly one result and its unchanged proposed article."""

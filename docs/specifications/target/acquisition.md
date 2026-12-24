@@ -2,7 +2,7 @@
 
 ## Application-owned editorial cycle
 
-Apply the [independent decision contract](decisions.md#independent-decisions-on-autonomous-articles) to the live author path. Budget acquisition separately from review, correction and validation. OS retains the exact answer, observed research actions, source assessments, open limits and decisions for each revision. Never delegate acquisition or editorial judgment to the development supervisor. Exercise direct reads, unavailable sources, rejection, revision, replay after interruption and the transition from pending audit to a verified edition. Synchronize only applied changes and preserve earlier history.
+Apply the [independent decision contract](decisions.md#independent-decisions-on-autonomous-articles) to the live author path. Budget acquisition separately from review, correction and validation. OS retains the exact answer, observed research actions, source assessments, open limits and decisions for each revision. Never delegate acquisition or editorial judgment to the development supervisor. Exercise direct reads, unavailable sources, rejection, revision, replay after interruption and the transition from pending audit to a verified edition. Synchronize only applied changes and preserve earlier history. In the bounded first implementation allow two editorial turns, or four with one correction and a fresh review. Keep unresolved issues explicit when an additional cycle would exceed the allowance.
 
 ## Title-only creation in one author turn
 

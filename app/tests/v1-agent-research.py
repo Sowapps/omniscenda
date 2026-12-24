@@ -177,6 +177,18 @@ class Agent(fixture["StudyFixture"]):
                          title=f"Survey {key}",accessed="2026-01-01",bibliography=dict(pmc=key,doi=f"10.1111/{key}"),
                          paragraphs=[("Methods",f"{title} study of 3,500 samples for {key}."),
                                      ("Results",f"Results of the survey for {key}.")])],{},[]
+        study.authorize=lambda:investigate.authorize(self.home,scope)
+        def opinion(prompt,schema,model,effort,seconds,*,research,usage,telemetry):
+            data=json.loads(prompt)
+            if revision:
+                self.assertIsNotNone(data["original"])
+            for source,doc in data["evidence"].items():
+                research.dispatch("os_read",dict(document=source if source.startswith("PMC") else doc["address"],
+                                                  focus="survey"))
+            usage.update(requests=1,total_tokens=200)
+            return dict(decision="approve",parts={"lead":"Verified.","section1":"Verified."},
+                        sources={name:"Verified." for name in data["evidence"]},
+                        coverage="Sufficient.",corrections=[],limits=[])
         def invoke(prompt,schema,model,effort,seconds,*,research,usage,telemetry):
             data = json.loads(prompt)
             self.assertNotIn("notes",data)
@@ -225,10 +237,13 @@ class Agent(fixture["StudyFixture"]):
             with patch.dict(turn["reply"]["lead"], text="Changed"):
                 with self.assertRaises(Problem):
                     research.acquire(study,team,config,invoke=self.fail)
-            with patch("v1_study_campaign.publish",side_effect=InterruptedError), \
-                 patch.object(research,"load_host",side_effect=AssertionError):
+            with patch.object(research,"load_host",side_effect=AssertionError):
+                pending=research.acquire(study,team,config,invoke=self.fail)
+                self.assertEqual(pending["status"],"pending")
+                self.assertNotIn("plan",study.state)
+            with patch("v1_study_campaign.publish",side_effect=InterruptedError):
                 with self.assertRaises(InterruptedError):
-                    research.acquire(study,team,config,invoke=self.fail)
+                    research.acquire(study,team,config,invoke=opinion,editorial_budget=2)
             self.assertIsNone(study.state["agentReads"])
             passages = study.state["agentDocuments"][0]["passages"]
             for target, change in [(passages, {next(iter(passages)):["Results","Changed"]}),
@@ -238,7 +253,7 @@ class Agent(fixture["StudyFixture"]):
                     research.verified(study)
             study.state = json.loads(study.path.read_bytes())
             self.assertTrue(research.verified(study))
-            result=research.acquire(study,team,config,invoke=self.fail)
+            result=research.acquire(study,team,config,invoke=self.fail,editorial_budget=2)
             self.assertEqual(result["status"],"published",result)
             self.assertEqual(research.acquire(study,team,config,invoke=self.fail),result)
         self.assertEqual(result["actual"],1)
@@ -254,7 +269,7 @@ class Agent(fixture["StudyFixture"]):
         self.assertIsNone(summary["editorialCoverage"]["reviewer"])
         self.assertEqual(summary["articleRevision"], result["articleRevision"])
         self.assertEqual(summary["liveResearch"],info["liveResearch"])
-        self.assertEqual(summary["composition"]["audit"],"pending")
+        self.assertEqual(summary["composition"]["audit"],"completed")
         self.assertEqual(summary["liveResearch"]["opened"],2)
         self.assertEqual(summary["questionsWithBasis"],2)
         self.assertEqual(info["observedSearches"],0 if direct else 1)
@@ -269,6 +284,49 @@ class Agent(fixture["StudyFixture"]):
             (self.temp/k).mkdir()
         self.assertEqual(deliver(self.home,result,"disposable",self.temp/"out",
                                  self.temp/"receipts")["status"],"exported")
+
+
+        if direct:
+            # Reproduce a pending pilot from an actual local decision on synthetic text.
+            from v1_editorial import cycle, approvals, manuscript
+            study.state.pop("editorial")
+            study.state["compositionChecks"]["audit"]="pending"
+            study.authorize=lambda:investigate.authorize(self.home,scope,audit=True)
+            steps=[]
+            def repair(prompt,schema,model,effort,seconds,**kwargs):
+                role=kwargs["research"].study.state["role"]
+                steps.append(role)
+                if role=="author":
+                    data=json.loads(prompt)
+                    self.assertTrue(data["findings"])
+                    kwargs["usage"].update(requests=1,total_tokens=200)
+                    q=data["article"]
+                    q["sections"][0]["body"]["text"]="Un constat de terrain plus précis."
+                    return q
+                response=opinion(prompt,schema,model,effort,seconds,**kwargs)
+                if len(steps)==1:
+                    response.update(decision="revise",corrections=["Préciser le constat."])
+                return response
+            with patch.object(research,"load_host",side_effect=fake_load):
+                prior=cycle(study,team,config,2,invoke=repair,existing=True)
+                self.assertEqual(prior["reason"],"correction-required")
+                self.assertEqual(study.state["outcome"],result)
+                study.state=json.loads(study.path.read_bytes())
+                study.save(export=dict(status="exported"))
+                with patch("v1_editorial.finish", side_effect=InterruptedError):
+                    with self.assertRaises(InterruptedError):
+                        cycle(study,team,config,4,invoke=repair,existing=True)
+                study.state=json.loads(study.path.read_bytes())
+                updated=cycle(study,team,config,4,invoke=self.fail,existing=True)
+                self.assertNotIn("export",study.state)
+                self.assertEqual(study.state["editorial"]["previousExport"]["status"],"exported")
+                self.assertEqual(steps,["reviewer","author","reviewer","validator"])
+                self.assertEqual(updated["article"],result["article"])
+                self.assertEqual(updated["articleRevision"],2)
+                self.assertEqual(cycle(study,team,config,4,invoke=self.fail,existing=True),updated)
+                with patch.dict(study.state["editorial"]["steps"][-1],candidate="stale"):
+                    with self.assertRaises(Problem):
+                        approvals(study.state,manuscript(study.state))
 
 
 if __name__=="__main__":

@@ -2,6 +2,10 @@
 
 ## Title-only live creation
 
+OS reserves an explicit editorial allowance of two or four requests separately from the initial author call. Without it the manuscript stays private. An adverse review may trigger a single author revision, new review and separate validation within four requests. If material objections remain or validation cannot finish, the candidate stays pending. OS records per-role research and costs. Automatic evidence checks do not decide editorial merit.
+
+The audit action reassesses a previously published autonomous creation in its original dedicated instance. OS matches the actual article, text, citations, revision and decision to the initial receipt. Unchanged approval updates the private audit only. An approved revision uses the ordinary correction decision and retains the article identity and history. No manual replacement or implicit retry is permitted.
+
 Dispatch without preselection. The optional connectivity probe measures one literature service and never supplies results to the writer. An outage there has no bearing on the author's ability to open other public sources. Preview is offline.
 
 OS checkpoints the permitted portion of each read and binds the returned answer to the tool log and evidence before selection. Resume selection from that checkpoint without another model or network call. Selection atomically replaces transient material with cited passages and a bound digest. A malformed answer stays available for diagnosis without publication or automatic retry. New web receipts identify editions by content digest, including distinct results from the same query endpoint. The original origin calculation still verifies older receipts.

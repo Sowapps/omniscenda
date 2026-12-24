@@ -2,11 +2,11 @@
 
 ## Title-only decisions
 
-A [dedicated general creation](acquisition.md#title-only-live-creation) with one author request uses a distinct campaign scope, no enrichment and a single verified receipt. This pilot uses the live research checks below. A successful automatic decision leaves independent factual review pending. No clinical or routed brief is commissioned through this option.
+A [dedicated general creation](acquisition.md#title-only-live-creation) with one author request uses a distinct campaign scope, no enrichment and a single verified receipt. This pilot uses the live research checks below. OS now requires two separate favorable opinions on the same candidate. Each opinion addresses the lead, each section, the sources and coverage, and requires a successful live read. The independent validator follows the reviewer. A request for changes invalidates approval for the earlier candidate. Pilot articles published before this change retain their previous status until reassessed. No clinical or routed brief is commissioned through this option.
 
 ## Live research checks
 
-For [live enrichment](acquisition.md#live-research-by-the-author), OS links the author response to the previously opened editions, their passage hashes and reusable licenses. It requires two distinct publication identifiers and at least one title outside its synthesis filter. This heuristic does not establish author independence. OS checks the digits of the addition against its cited excerpts and confirms structure and revision. It records both automatic decisions with one author charge. Independent factual and editorial review remains pending.
+For [live enrichment](acquisition.md#live-research-by-the-author), OS links the author response to the previously opened editions, their passage hashes and reusable licenses. It requires two distinct publication identifiers and at least one title outside its synthesis filter. This heuristic does not establish author independence. OS checks the digits of the addition against its cited excerpts and confirms structure and revision. One author charge covers the acquisition. Live publication requires the same editorial cycle as title-only creations. The separate composition of previously assessed notes below retains its own rules.
 
 ## Bounded automatic review
 

@@ -32,7 +32,8 @@ def folder(home):
 def measurements(state):
     """Report only numeric observations and local role labels. Missing is not zero."""
     rows = []
-    for index, turn in enumerate(state["turns"], 1):
+    editorial = state.get("editorial", {}).get("steps", [])
+    for index, turn in enumerate(state["turns"] + [t for step in editorial for t in step["turns"]], 1):
         usage = turn.get("usage", {})
         counters = turn.get("telemetry", {})
         rows.append(dict(number=index, role=turn["role"], status=turn["status"],
@@ -112,6 +113,11 @@ def public_status(state, *, local=False):
             summary["outcome"] = {key: state["outcome"][key] for key in ("article", "articleRevision", "decisionId")}
             if state.get("export"):
                 summary["handoff"] = state["export"]["status"]
+    if state.get("editorial"):
+        from v1_editorial import summary as editorial_summary
+        summary["editorial"] = editorial_summary(state)
+        if "composition" in summary:
+            summary["composition"]["audit"] = summary["editorial"]["status"]
     return summary
 
 
@@ -140,7 +146,7 @@ def live_status(home, commission=None, *, metrics=False, diagnose=False):
     if diagnose:
         from v1_study_diagnostics import diagnose as diagnostic
         return diagnostic(state)
-    return measurements(state) if metrics else public_status(state, local=True)
+    return measurements(state) if metrics else public_status(state, local=True)  # includes the separate review ledger
 
 
 def study_path(home, domain, target):
@@ -209,6 +215,10 @@ class Investigation:
                   budgetAmendments=prior+[dict(reference=reference, authorizedTotal=total,
                     prior=ceiling(self.state), consumed=len(self.state["turns"]), recordedAt=int(time.time()))])
 
+    def permits_research(self, stage, role):
+        return (not self.state["turns"] and self.remaining() == 1
+                and stage == "editorial-live-research" and role == "author")
+
     def turn(self, stage, role, prompt, schema, *, web=False, seconds=180, model="provider-default",
              effort="medium", usage=None, telemetry=None, invoke=None, documents=(), research=None):
         from v1_feedback import record
@@ -233,9 +243,8 @@ class Investigation:
                     transport="live-search" if web else "collector" if events else "supplied",
                     started=int(time.time()), attempt="attempt-" + uuid4().hex[:24])
         if research is not None:
-            require(not web and not documents and not turns and self.remaining() == 1
-                    and stage == "editorial-live-research" and role == "author",
-                    "Dedicated autonomous author required.", 409)
+            require(not web and not documents and self.permits_research(stage, role),
+                    "Dedicated research assignment required.", 409)
             turn["transport"] = "agent-tools"
         turns.append(turn)
         self.save()
