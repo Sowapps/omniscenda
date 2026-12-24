@@ -14,10 +14,13 @@ final readonly class Service
 {
     public const MAX_BYTES = 262144;
 
-    public function __construct(private string $home)
+    private string $home;
+
+    public function __construct(string $home)
     {
+        $this->home = $home = StoragePath::instance($home);
         foreach ([$home, "$home/keys", "$home/data"] as $path) {
-            if (!is_dir($path) || is_link($path) || fileowner($path) !== posix_geteuid()
+            if (is_link($path) || !is_dir($path) || fileowner($path) !== posix_geteuid()
                 || (fileperms($path) & 0077) !== 0) {
                 throw new RuntimeException('Private directory unavailable.');
             }
@@ -136,7 +139,11 @@ final readonly class Service
     /** Bounded local counters. Never persist request contents, credentials or guessed identifiers. */
     public static function recordDenial(string $home, string $op, int $code): void
     {
-        $path = $home . '/data/access-denials.json';
+        try {
+            $path = StoragePath::check(StoragePath::instance($home) . '/data/access-denials.json');
+        } catch (\InvalidArgumentException) {
+            return;
+        }
         if (is_link($path) || (file_exists($path) && !is_file($path))) {
             return;
         }
@@ -229,11 +236,11 @@ final readonly class Service
             (new ExactJson(new LosslessJsonCodec()))->decode($body);
             $input = json_decode($body, true, 12, JSON_THROW_ON_ERROR);
             if ($op === 'researchsetup' && PHP_SAPI === 'cli' && $actor['role'] === 'worker') {
-                $marker = $this->home . '/research/disposable';
+                $marker = StoragePath::check($this->home . '/research/disposable');
                 $fixture = ($input['config']['mode'] ?? null) === 'fixture';
-                if (is_link($marker) || ($fixture
+                if ($fixture
                     ? !is_file($marker) || file_get_contents($marker) !== "fixture\n"
-                    : file_exists($marker))) {
+                    : file_exists($marker)) {
                     throw new DomainException('The worker mode does not match the instance.');
                 }
             }
@@ -334,7 +341,7 @@ final readonly class Service
                 }
                 $result['readiness'] = $this->readiness();
                 $file = $this->home . '/dispatch/status.json';
-                if (!is_link(dirname($file)) && is_file($file) && !is_link($file)) {
+                if (!is_link(dirname($file)) && !is_link($file) && is_file($file)) {
                     $progress = json_decode((string)@file_get_contents($file, false, null, 0, self::MAX_BYTES), true, 6);
                     if (is_array($progress)) {
                         // A supervised reassessment can finish a suspended job while

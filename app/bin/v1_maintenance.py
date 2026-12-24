@@ -14,6 +14,7 @@ from zipfile import BadZipFile, ZIP_STORED, ZipFile
 
 from recovery import RecoveryError, new_path, publish_instance, sync_directory, confirm_publication
 from requests_store import RequestStore, _SCHEMA as REQUEST_SCHEMA
+from storage_path import instance_path, storage_path
 from v1_core import Problem, canonical, connect, digest, field, require
 
 
@@ -56,6 +57,7 @@ INPUTS = {
 
 
 def private(path, directory=False):
+    storage_path(path)
     info = path.lstat()
     correct_type = stat.S_ISDIR(info.st_mode) if directory else stat.S_ISREG(info.st_mode)
     require(correct_type and info.st_uid == os.geteuid() and not info.st_mode & 0o077
@@ -63,9 +65,8 @@ def private(path, directory=False):
 
 
 def endpoint(data, key, home):
-    path = Path(field(data, key))
-    require(path.is_absolute() and path.name and path.resolve() == path,
-            "Use an absolute, canonical maintenance path.")
+    path = storage_path(field(data, key))
+    require(path.name, "Use an absolute, canonical maintenance path.")
     require(not path.is_relative_to(home) and not home.is_relative_to(path),
             "Use a separate maintenance directory.")
     private(path.parent, directory=True)
@@ -80,8 +81,8 @@ def write_private(path):
 def sqlite_path(path):
     private(path)
     for suffix in ("-wal", "-shm", "-journal"):
-        sidecar = path.with_name(path.name + suffix)
-        if sidecar.exists() or sidecar.is_symlink():
+        sidecar = storage_path(path.with_name(path.name + suffix))
+        if sidecar.exists():
             private(sidecar)
 
 
@@ -196,15 +197,15 @@ def open_stores(ctx, *, initialize=False):
             and not db.in_transaction and db.isolation_level is None,
             "Maintenance requires the instance connection in autocommit.", 503)
     sqlite_path(app)
-    request_dir = ctx.home / "requests"
-    legacy_dir = ctx.home / "data"
+    request_dir = storage_path(ctx.home / "requests")
+    legacy_dir = storage_path(ctx.home / "data")
     if initialize:
         for directory in (request_dir, legacy_dir):
             directory.mkdir(mode=0o700, exist_ok=True)
             private(directory, directory=True)
     private(request_dir, directory=True)
-    requests = request_dir / REQUESTS
-    if initialize and not requests.exists() and not requests.is_symlink():
+    requests = storage_path(request_dir / REQUESTS)
+    if initialize and not requests.exists():
         try:
             with write_private(requests):
                 pass
@@ -331,9 +332,9 @@ def compare(data, key, actual):
 def check_evidence(home, entries):
     require(isinstance(entries, dict), "Evidence must map relative paths to digests.")
     for name, expected in entries.items():
-        path = home / name
-        require(not Path(name).is_absolute() and path != home and path.resolve() == path
-                and path.is_relative_to(home), "Unsafe evidence reference.")
+        require(not Path(name).is_absolute(), "Unsafe evidence reference.")
+        path = storage_path(home / name)
+        require(path != home and path.is_relative_to(home), "Unsafe evidence reference.")
         require(path.exists(), "Referenced evidence is missing.", 409)
         private(path)
         with path.open("rb") as stream:
@@ -573,8 +574,7 @@ def handle(ctx, data):
     require(ctx.op in INPUTS, "Unknown maintenance operation.", 404)
     require(isinstance(data, dict) and data.keys() <= INPUTS[ctx.op], "Unexpected maintenance input.")
     try:
-        require(ctx.home.is_absolute() and ctx.home.resolve() == ctx.home,
-                "A canonical instance directory is required.", 403)
+        instance_path(ctx.home)
         private(ctx.home, directory=True)
         if ctx.op == "O22":
             return rebuild(ctx, data)

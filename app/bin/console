@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-use App\PrivateV1\{Application, Http, Service};
+use App\PrivateV1\{Application, Http, StoragePath};
 
 if (PHP_SAPI !== 'cli') {
     exit(1);
@@ -11,7 +11,6 @@ umask(0077);
 require dirname(__DIR__) . '/vendor/autoload.php';
 
 try {
-    $home = getenv('OS_PRIVATE_HOME') ?: dirname(__DIR__, 2) . '/local/private-v1';
     $entries = Application::operations();
     if (in_array($argv[1] ?? 'help', ['help','list','--help'], true)) {
         echo "php bin/console COMMAND [--key-file FILE] [--input FILE] [--request-id ID]\n";
@@ -38,9 +37,15 @@ try {
         echo json_encode(Http::description(), JSON_THROW_ON_ERROR), "\n";
         exit;
     }
+    // R12 verifies a portable package supplied on the input stream.
+    $home = $op === 'R12' ? '' : StoragePath::instance(getenv('OS_PRIVATE_HOME'));
     $key = null;
     if (isset($options['--key-file'])) {
-        $file = $options['--key-file'];
+        try {
+            $file = StoragePath::check($options['--key-file'], relative: true);
+        } catch (InvalidArgumentException $error) {
+            throw new InvalidArgumentException('Private key file required.', previous: $error);
+        }
         $stat = @lstat($file);
         if (!$stat || ($stat['mode'] & 0177077) !== 0100000 || $stat['uid'] !== posix_geteuid()
             || $stat['nlink'] !== 1 || $stat['size'] > 257) {
@@ -50,7 +55,8 @@ try {
     }
     $stream = STDIN;
     if (isset($options['--input'])) {
-        if (!is_file($options['--input']) || !($stream = @fopen($options['--input'], 'rb'))) {
+        $file = StoragePath::check($options['--input'], relative: true);
+        if (!is_file($file) || !($stream = @fopen($file, 'rb'))) {
             throw new InvalidArgumentException('Input file required.');
         }
     }

@@ -41,7 +41,7 @@ import struct
 import sys
 
 
-# Package validation from page-package.py at 2a5dc638, inlined for single-file use.
+# Package validation from page-package.py at 2a5dc638, inlined for offline inspection.
 KINDS = {"paragraph", "section", "layout", "separator", "figure", "list", "include_page", "facts", "timeline"}
 MEDIA_FIELDS = ("asset_id", "revision", "url", "mime")
 PHP_TRIM = " \t\n\r\0\x0b"
@@ -411,18 +411,21 @@ def load_expectations(path):
 
 
 def main():
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    from storage_path import storage_path
+
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("package", type=Path, help="local UTF-8 page package JSON")
     parser.add_argument("--expected-digest", metavar="HEX", help="require an independently retained package SHA-256")
     parser.add_argument("--expect", type=Path, metavar="FILE", help="compare against an independent JSON inventory")
     args = parser.parse_args()
     try:
-        package = load_json(args.package, "package")
+        package = load_json(storage_path(args.package, relative=True), "package")
         verify(package, expected_digest=args.expected_digest)
         report = inventory(package)
         mismatches = []
         if args.expect is not None:
-            expected = load_expectations(args.expect)
+            expected = load_expectations(storage_path(args.expect, relative=True))
             mismatches = list(differences(expected, report))
             report["comparison"] = {"matched": not mismatches, "differences": mismatches}
         print(json.dumps(report, indent=2, allow_nan=False))

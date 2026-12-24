@@ -27,24 +27,33 @@ class Service:
     compactions = False
     turn_id = "turn"
     invalid_answer = False
+    account_type = "chatgpt"
+    version = "0.179.0"
+    web_mode = "live"
+    search_events = ()
+    search_snapshot = ()
 
     def send(self, message):
         assert message == {"method": "initialized"}
 
     def request(self, method, params, notify=None):
         if method == "initialize":
-            return {"userAgent": "os_model_adapter/0.179.0", "platformOs": "linux",
+            return {"userAgent": f"os_model_adapter/{self.version}", "platformOs": "linux",
                     "codexHome": self.client_home}
         if method == "account/read":
             assert params["refreshToken"] is False
-            return {"requiresOpenaiAuth": True, "account": {"type": "chatgpt"}}
+            return {"requiresOpenaiAuth": True, "account": {"type": self.account_type}}
         if method == "account/rateLimits/read":
             return {"rateLimits": {"primary": {"usedPercent": self.used,
                 "resetsAt": int(time.time()) + 600, "windowDurationMins": 300}}}
+        if method == "config/read":
+            assert params == {"includeLayers": False, "cwd": self.cwd}
+            return {"config": {"web_search": self.web_mode}}
         if method == "thread/start":
             assert params["dynamicTools"] == [] and params["isolatedDynamicTools"]
             assert params["environments"] == [] and params["ephemeral"]
             assert params["sandbox"] == "read-only" and params["approvalPolicy"] == "never"
+            self.thread_params = params
             thread = dict(id="sample", turns=[], ephemeral=True, environments=[],
                           **{k: params[k] for k in ("cwd", "modelProvider", "model")})
             return dict(params, thread=thread, sandbox={"type": "readOnly", "networkAccess": False},
@@ -54,7 +63,11 @@ class Service:
         assert method == "turn/start"
         assert params["environments"] == []
         self.turns += 1
-        props = params["outputSchema"]["properties"]
+        schema = params.get("outputSchema")
+        if schema is None:
+            assert self.thread_params.get("useSearchMcp") is False
+            schema = json.loads(params["input"][0]["text"].split("after the search. ",1)[1].split("\nTask: ",1)[0])
+        props = schema["properties"]
         answer = ({"binding": props["binding"]["const"], "claims": [], "gaps": ["Missing"]}
                   if "binding" in props else {field: "sample" for field in props})
         def emit(method, **fields):
@@ -64,6 +77,8 @@ class Service:
         emit("thread/tokenUsage/updated", threadId="other", turnId="other",
              tokenUsage={"modelContextWindow": 999, "total": {"totalTokens": 999}})
         emit("thread/compacted")
+        for method, fields in self.search_events:
+            emit(method, **fields)
         first = {"type": "contextCompaction", "id": "private-item-id", "text": "Private marker payload"}
         second = {"type": "contextCompaction", "id": "snapshot-item"}
         if self.compactions:
@@ -77,6 +92,7 @@ class Service:
         emit("item/completed", item=turn["items"][0])
         if self.compactions:
             turn["items"].extend((first, second))
+        turn["items"].extend(self.search_snapshot)
         emit("turn/completed", turn=turn)
         return {"turn": dict(turn, id=self.turn_id)}
 
@@ -219,6 +235,160 @@ class Integration(unittest.TestCase):
             provider._Turn("sample").run(service, "fixture", {}, "low")
 
 
+class LiveSearch(unittest.TestCase):
+    schema = {"type": "object", "properties": {"claim": {"type": "string"}},
+              "required": ["claim"], "additionalProperties": False}
+    search = {"type": "webSearch", "id": "private-search-id", "query": "IANA registry",
+              "action": {"type": "search", "query": "IANA registry", "queries": ["IANA registry", "IANA history"]},
+              "results": [{"url": "https://www.iana.org/", "text": "Private marker"},
+                          {"url": "http://127.0.0.1/"}]}
+
+    def invoke(self, **options):
+        return provider.invoke("Research the public IANA registry.", self.schema,
+                               "provider-default", "low", 1, **options)
+
+    def test_explicit_live_search_projects_bound_events(self):
+        service = Service()
+        service.usage = {"total": {"inputTokens": 10, "cachedInputTokens": 2,
+                                   "outputTokens": 4, "totalTokens": 14}}
+        opened = {"type": "webSearch", "id": "private-open-id",
+                  "action": {"type": "openPage", "url": "https://www.iana.org/about"}}
+        found = {"type": "webSearch", "id": "private-find-id",
+                 "action": {"type": "findInPage", "url": "https://www.iana.org/about", "pattern": "Private marker"}}
+        service.search_events = [
+            ("item/started", {"item": self.search}),
+            ("item/completed", {"item": self.search}),
+            ("item/completed", {"item": opened}),
+            ("item/started", {"item": {"type": "webSearch", "id": "pending", "query": ""}}),
+        ]
+        service.search_snapshot = [self.search, found]
+        searches, usage = ["stale"], {}
+        with offline_service(service):
+            self.assertEqual(self.invoke(web=True, searches=searches, usage=usage), {"claim": "sample"})
+        self.assertIs(service.thread_params["useSearchMcp"], False)
+        self.assertIn("native live web search", service.thread_params["developerInstructions"])
+        self.assertEqual(usage, {"requests": 1, "input_tokens": 10, "cached_input_tokens": 2,
+                                 "output_tokens": 4, "total_tokens": 14})
+        self.assertEqual(searches, [
+            {"type": "webSearch", "action": "search", "status": "completed",
+             "queries": ["IANA registry", "IANA history"], "urls": ["https://www.iana.org/"]},
+            {"type": "webSearch", "action": "openPage", "status": "completed",
+             "queries": [], "urls": ["https://www.iana.org/about"]},
+            {"type": "webSearch", "action": None, "status": "started", "queries": [], "urls": []},
+            {"type": "webSearch", "action": "findInPage", "status": "completed",
+             "queries": [], "urls": ["https://www.iana.org/about"]},
+        ])
+
+    def test_required_search_and_schema_failure_keep_completed_usage(self):
+        service = Service()
+        searches, usage = ["stale"], {}
+        with offline_service(service):
+            with self.assertRaisesRegex(RuntimeError, "codex_live_search_missing"):
+                self.invoke(web=True, searches=searches, usage=usage)
+            self.assertEqual(searches, [])
+            self.assertEqual(usage, {"requests": 1, "total_tokens": 12})
+            service.search_events = [("item/started", {"item": self.search})]
+            with self.assertRaisesRegex(RuntimeError, "codex_live_search_missing"):
+                self.invoke(web=True, searches=searches)
+            self.assertEqual([event["status"] for event in searches], ["started"])
+            service.search_events = [("item/completed", {"item": self.search})]
+            service.invalid_answer = True
+            with self.assertRaisesRegex(RuntimeError, "failed schema validation"):
+                self.invoke(web=True, searches=searches, usage=usage)
+            self.assertEqual(searches[0]["action"], "search")
+            self.assertEqual(usage, {"requests": 1, "total_tokens": 12})
+
+    def test_requires_explicit_mode_and_live_config(self):
+        service = Service()
+        service.search_events = [("item/completed", {"item": self.search})]
+        searches = ["stale"]
+        with offline_service(service):
+            for options in ({"web": True}, {"web": 1, "searches": []}, {"web": True, "searches": {}}):
+                with self.subTest(options=options), self.assertRaisesRegex(RuntimeError, "Invalid.*web"):
+                    self.invoke(**options)
+            self.assertEqual(service.turns, 0)
+            service.web_mode = "cached"
+            with self.assertRaisesRegex(RuntimeError, "codex_live_search_unverified"):
+                self.invoke(web=True, searches=searches)
+            self.assertEqual(searches, [])
+            self.assertEqual(service.turns, 0)
+            with self.assertRaisesRegex(RuntimeError, "codex_unexpected_turn_item"):
+                self.invoke()
+
+    def test_requires_the_pinned_version_and_chatgpt_before_dispatch(self):
+        service = Service()
+        with offline_service(service):
+            service.version = "0.179.1"
+            with self.assertRaisesRegex(RuntimeError, "codex_protocol_version_unverified"):
+                self.invoke(web=True, searches=[])
+            service.version = "0.179.0"
+            service.account_type = "apiKey"
+            with self.assertRaisesRegex(RuntimeError, "chatgpt_account_unverified"):
+                self.invoke(web=True, searches=[])
+        self.assertEqual(service.turns, 0)
+
+    def test_requires_strict_schema_and_isolation_with_web_enabled(self):
+        searches = ["stale"]
+        with patch.object(provider, "_launch") as launch:
+            with self.assertRaisesRegex(RuntimeError, "Unsupported.*schema"):
+                provider.invoke("Fixture", {"type": "object"}, "sample", "low", 1,
+                                web=True, searches=searches)
+            launch.assert_not_called()
+        self.assertEqual(searches, [])
+        service = Service()
+        request = service.request
+
+        def unexpected_environment(method, params, notify=None):
+            result = request(method, params, notify)
+            if method == "thread/start":
+                result["thread"]["environments"] = ["unexpected"]
+            return result
+
+        with offline_service(service), patch.object(service, "request", side_effect=unexpected_environment):
+            with self.assertRaisesRegex(RuntimeError, "codex_isolated_thread_unverified"):
+                self.invoke(web=True, searches=searches)
+        self.assertEqual(service.turns, 0)
+
+    def test_rejects_unbound_events_unexpected_tools_and_forged_action_types(self):
+        service = Service()
+        for fields, reason in (
+            ({"item": self.search, "threadId": "foreign"}, "codex_turn_mismatch"),
+            ({"item": self.search, "turnId": "foreign"}, "codex_turn_mismatch"),
+            ({"item": {"type": "commandExecution"}}, "codex_unexpected_turn_item"),
+            ({"item": {"type": "mcpToolCall"}}, "codex_unexpected_turn_item"),
+            ({"item": dict(self.search, action={"type": "download"})}, "codex_search_event_invalid"),
+        ):
+            with self.subTest(reason=reason), offline_service(service):
+                service.search_events = [("item/completed", fields)]
+                searches = []
+                with self.assertRaisesRegex(RuntimeError, reason):
+                    self.invoke(web=True, searches=searches)
+                self.assertEqual(searches, [])
+
+    def test_rejects_nonpublic_open_targets_and_limits_observed_actions(self):
+        service = Service()
+        with offline_service(service):
+            for url in ("file:///tmp/private", "http://169.254.169.254", "http://[::1]",
+                        "http://100.64.0.1", "http://192.168.1.1", "https://foo.local",
+                        "https://foo", "https://user@www.iana.org", "https://www.iana.org:8000",
+                        "https://www.iana.org\\@private.local", "https://www.iana.org/\n"):
+                with self.subTest(url=url):
+                    item = dict(self.search, action={"type": "openPage", "url": url})
+                    service.search_events = [("item/completed", {"item": item})]
+                    with self.assertRaisesRegex(RuntimeError, "codex_search_url_invalid"):
+                        self.invoke(web=True, searches=[])
+            service.search_events = [
+                ("item/started", {"item": dict(self.search, id=str(index))})
+                for index in range(provider._MAX_SEARCH_ITEMS + 1)
+            ]
+            with self.assertRaisesRegex(RuntimeError, "codex_search_limit"):
+                self.invoke(web=True, searches=[])
+            service.search_events = [("item/completed", {"item": dict(self.search, action={
+                "type": "search", "queries": ["q" * (provider._MAX_QUERY_BYTES + 1)]})})]
+            with self.assertRaisesRegex(RuntimeError, "codex_search_event_invalid"):
+                self.invoke(web=True, searches=[])
+
+
 class NativeLaunch(unittest.TestCase):
     def setUp(self):
         source_dir = self.enterContext(tempfile.TemporaryDirectory())
@@ -285,6 +455,67 @@ class NativeLaunch(unittest.TestCase):
         self.assertTrue(process.stdin.closed and process.stdout.closed)
         process.wait.assert_called_once()
         self.kill.assert_not_called()
+
+    def test_native_uses_only_an_unresolved_login_reference_in_the_disposable_home(self):
+        self.attach_process()
+        with patch.dict(os.environ, {"OS_MODEL_LOGIN": "native", "HOME": "/synthetic/native-home",
+                                     "CODEX_HOME": "/ignored", "OPENAI_API_KEY": "ignored"}, clear=True), \
+                patch.object(provider, "_service_auth") as service_auth, \
+                patch.object(provider, "_stage_auth") as stage_auth:
+            with provider._launch(timeout=1, web=True) as server:
+                options = self.spawn.call_args.kwargs
+                home = Path(server.client_home)
+                self.assertEqual(os.readlink(home / "auth.json"), "/synthetic/native-home/.codex/auth.json")
+                self.assertEqual(list(home.iterdir()), [home / "auth.json"])
+                self.assertEqual(options["pass_fds"], ())
+                self.assertEqual(set(options["env"]), {"HOME", "CODEX_HOME", "TMPDIR", "PATH", "LANG"})
+                self.assertEqual(options["env"]["HOME"], str(home.parent))
+                command = self.spawn.call_args.args[0]
+                self.assertIn('web_search="live"', command)
+                self.assertIn('tools.web_search.context_size="low"', command)
+                self.assertNotIn('web_search="disabled"', command)
+                service_auth.assert_not_called()
+                stage_auth.assert_not_called()
+            self.assertFalse(home.exists())
+
+    def test_native_check_and_capacity_require_chatgpt_and_quota(self):
+        service = Service()
+        with patch.dict(os.environ, {"OS_MODEL_LOGIN": "native", "HOME": "/synthetic/native-home",
+                                     "OS_MODEL_NAME": "sample", "OS_MODEL_STOP_PERCENT": "80"}, clear=True), \
+                patch.object(provider, "_server", return_value=nullcontext(service)) as server:
+            self.assertTrue(provider.check()["available"])
+            self.assertEqual(provider.capacity()["300"]["used"], 5)
+            service.used = 80
+            self.assertEqual(provider.check()["blockers"], ["quota_reserve"])
+            self.assertEqual(provider.capacity(observation=True)["300"]["used"], 80)
+            self.assertFalse(any(call.kwargs["web"] for call in server.call_args_list))
+            self.assertEqual(service.turns, 0)
+            service.used = 5
+            service.search_events = [("item/completed", {"item": LiveSearch.search})]
+            searches = []
+            self.assertEqual(provider.invoke("Fixture", LiveSearch.schema, "sample", "low", 1,
+                                             web=True, searches=searches), {"claim": "sample"})
+            self.assertEqual(searches[0]["action"], "search")
+            self.assertTrue(server.call_args.kwargs["web"])
+            service.account_type = "apiKey"
+            self.assertEqual(provider.check()["blockers"], ["chatgpt_account_unverified"])
+            with self.assertRaisesRegex(RuntimeError, "chatgpt_account_unverified"):
+                provider.capacity()
+
+    def test_native_conflicts_and_invalid_login_do_not_start_the_client(self):
+        for settings, reason in (
+            ({"OS_MODEL_LOGIN": "native", "OS_MODEL_AUTH_FILE": ""}, "chatgpt_auth_mode_conflict"),
+            ({"OS_MODEL_LOGIN": "native", "OS_MODEL_AUTH_FILE": "/synthetic/auth.json"}, "chatgpt_auth_mode_conflict"),
+            ({"OS_MODEL_LOGIN": "native", "HOME": "relative"}, "chatgpt_native_home_invalid"),
+            ({"OS_MODEL_LOGIN": "other"}, "chatgpt_auth_mode_invalid"),
+        ):
+            with self.subTest(reason=reason), patch.dict(os.environ, settings, clear=True):
+                self.assertEqual(provider.check()["blockers"], [reason])
+                with self.assertRaisesRegex(RuntimeError, reason):
+                    provider.capacity()
+                with self.assertRaisesRegex(RuntimeError, reason):
+                    provider.invoke("Fixture", LiveSearch.schema, "sample", "low", 1)
+        self.spawn.assert_not_called()
 
     def test_selected_identity_is_sealed_and_never_stored_in_the_temporary_tree(self):
         with tempfile.TemporaryDirectory() as home, provider._service_auth() as fd:

@@ -2,6 +2,10 @@
 
 Use the private V1 console on Linux with Python 3.12 and the usual PHP runtime. The console uses an owner-only instance with both SQLite files in DELETE journal mode. All commands here are local and instance-wide. Run from `app/` with `OS_PRIVATE_HOME` set to an absolute, canonical private instance path. The examples use pre-existing owner-only working directories. Supply archive digests from separately recorded custody. Keep archives and staged previews in protected storage because they contain private requests and editorial history.
 
+For an instance previously kept in the operator workspace, follow the
+[offline relocation procedure](../install.md#relocate-an-existing-instance)
+before running application checks or maintenance against the relocated copy.
+
 ## Rebuild indexes
 
 ```sh

@@ -237,7 +237,8 @@ def presentation(ctx, entry):
     return {"revision": revision, "mode": mode, "article": article,
             "founder": authority["kind"] == "human" and authority["founder"],
             "at": datetime.fromtimestamp(entry["updated"], timezone.utc).isoformat(),
-            **({"enrichment": True} if enrichment else {})}
+            **({"enrichment": True} if enrichment else {}),
+            **({"extendIntro": True} if enrichment and article and article["lead"] else {})}
 
 
 def snapshot(ctx):

@@ -3,6 +3,7 @@
 declare(strict_types=1);
 
 use App\PrivateV1\ArticleOverlay;
+use App\PrivateV1\StoragePath;
 
 if (PHP_SAPI !== 'cli') {
     exit(1);
@@ -16,19 +17,16 @@ try {
         echo '{"status":404}';
         return;
     }
-    $home = getenv('OS_PRIVATE_HOME');
-    if (!is_string($home) || realpath($home) !== $home) {
-        throw new RuntimeException('Private instance unavailable.');
-    }
+    $home = StoragePath::instance(getenv('OS_PRIVATE_HOME'));
     $data = $home . '/data';
     foreach ([$home, $data] as $directory) {
-        if (!is_dir($directory) || is_link($directory) || fileowner($directory) !== posix_geteuid()
+        if (is_link($directory) || !is_dir($directory) || fileowner($directory) !== posix_geteuid()
             || (fileperms($directory) & 0077) !== 0) {
             throw new RuntimeException('Private directory unavailable.');
         }
     }
-    $path = $data . '/state.json';
-    if (!file_exists($path) && !is_link($path)) {
+    $path = StoragePath::check($data . '/state.json');
+    if (!file_exists($path)) {
         echo '{"status":404}';
         return;
     }

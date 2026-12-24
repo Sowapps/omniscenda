@@ -24,9 +24,7 @@ RIGHTS = dict.fromkeys(drafts.RIGHTS, True)
 
 class DiscoveryTests(unittest.TestCase):
     def setUp(self):
-        work = Path("local").resolve()
-        work.mkdir(exist_ok=True)
-        temporary = tempfile.TemporaryDirectory(prefix="v1-discovery-", dir=work)
+        temporary = tempfile.TemporaryDirectory(prefix="v1-discovery-")
         self.addCleanup(temporary.cleanup)
         self.home = Path(temporary.name)
         self.pages = [{"id": "subject-1", "revision": "r3", "title": "Cedar Society"}]

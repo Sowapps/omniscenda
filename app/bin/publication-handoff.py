@@ -12,6 +12,7 @@ import time
 BIN = Path(__file__).resolve().parent
 sys.path.insert(0, str(BIN))
 from repository import atomic_write, encode, require, sha256
+from storage_path import instance_path, storage_path
 from v1_core import Context, Problem, connect, digest, identifier
 from v1_decisions import decision_show
 from v1_public import catalogue_projection, project, public_editions, snapshot
@@ -67,6 +68,7 @@ def delivery_snapshot(home, scope):
             data["catalog"][key] = entry["article"]
             data["catalogVersions"][key] = entry["versions"]
             data["history"].extend(entry["history"])
+            data.setdefault("visibleTargets", {})[key] = set(entry["visibleTargets"])
         data["localArticleIds"].sort()
     return data
 
@@ -77,7 +79,8 @@ def public_scope(data, subjects):
     catalog = {key: data["catalog"][key] for key in sorted(subjects & data["catalog"].keys())}
     versions = {key: data["catalogVersions"][key] for key in catalog}
     for key, row in catalog.items():
-        require(targets(data, key) <= data["catalog"].keys(), "A relation target is not visible.")
+        visible = data.get("visibleTargets", {}).get(key, data["catalog"].keys())
+        require(targets(data, key) <= visible, "A relation target is not visible.")
         revisions = [row, *versions[key]]
         require(all("_composition" not in revision for revision in revisions),
                 "Composed revisions need a separate delivery contract.")
@@ -91,14 +94,14 @@ def public_scope(data, subjects):
 def export(home, subjects, source, destination, *, expected=None):
     """Create a fresh private file and return the SHA-256 to record independently."""
     identifier(source)
-    home = Path(home)
-    destination = Path(destination).absolute()
+    home = instance_path(home)
+    destination = storage_path(destination, relative=True)
     subjects = tuple(subjects)
     require(subjects and all(isinstance(key, str) and ARTICLE_ID.fullmatch(key) for key in subjects)
             and len(set(subjects)) == len(subjects), "Supply distinct explicit article IDs.")
     scope = set(subjects)
     parent = destination.parent
-    require(parent.resolve() == parent and parent.is_dir(), "Use a real handoff directory.")
+    require(parent.is_dir(), "Use a real handoff directory.")
     info = parent.stat()
     require(info.st_uid == os.geteuid() and not info.st_mode & 0o022,
             "The handoff directory must be owner-controlled.")

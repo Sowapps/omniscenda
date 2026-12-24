@@ -18,6 +18,9 @@ def process(fields, data, deadline):
         require(not data and mime is None and fragment is None, "Invalid health request.", 409)
         assets.check_tools(deadline, assets.container_tool)
         return {"status": 200}, b""
+    if operation == "text":
+        require(mime == "application/pdf" and fragment is None and data, "Expected a PDF.", 409)
+        return {"status": 200}, assets.extract_text(data, deadline, assets.container_tool)
     require(operation in ("probe", "convert") and type(mime) is str
             and (mime in assets.DEMUXERS or mime == "application/pdf") and data,
             "Unsupported media request.", 409)

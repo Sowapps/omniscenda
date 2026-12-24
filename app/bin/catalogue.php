@@ -8,15 +8,21 @@ use App\PrivateV1\PageLibrary;
 use App\PrivateV1\Store;
 use App\PrivateV1\BundledKnowledge;
 use App\PrivateV1\PageAdmission;
+use App\PrivateV1\StoragePath;
 
 if (PHP_SAPI !== 'cli') {
     exit(1);
 }
 umask(0077);
 require dirname(__DIR__) . '/vendor/autoload.php';
-$home = getenv('OS_PRIVATE_HOME');
+try {
+    $home = StoragePath::instance(getenv('OS_PRIVATE_HOME'));
+} catch (InvalidArgumentException $error) {
+    fwrite(STDERR, $error->getMessage() . PHP_EOL);
+    exit(1);
+}
 $lang = $argv[1] ?? '';
-if ($home && in_array($lang, ['reserve', 'delivery'], true)) {
+if (in_array($lang, ['reserve', 'delivery'], true)) {
     $changes = json_decode(stream_get_contents(STDIN), true, 96, JSON_THROW_ON_ERROR);
     $snapshot = (new Store($home . '/data'))->transaction(static fn(array $state) => $state);
     if ($lang === 'delivery') {
@@ -63,7 +69,17 @@ if ($home && in_array($lang, ['reserve', 'delivery'], true)) {
             if (isset($row['variants'])) {
                 $row['variants'] = (object) $row['variants'];
             }
-            $records[$id] = ['article'=>$row, 'versions'=>$versions,
+            // Report only references visible in this very same installed snapshot.
+            $references = [];
+            foreach ([$row, ...$versions] as $edition) {
+                foreach (((array) $edition)['relations'] as $edge) {
+                    $target = ((array) $edge)['target'];
+                    if (isset($public[$target])) {
+                        $references[$target] = true;
+                    }
+                }
+            }
+            $records[$id] = ['article'=>$row, 'versions'=>$versions, 'visibleTargets'=>array_keys($references),
                 'history'=>$events];
         }
         echo json_encode($records, JSON_THROW_ON_ERROR | JSON_PRESERVE_ZERO_FRACTION);
@@ -72,7 +88,7 @@ if ($home && in_array($lang, ['reserve', 'delivery'], true)) {
     echo json_encode($state['pageRegistry'], JSON_THROW_ON_ERROR);
     exit;
 }
-if (!$home || !in_array($lang, ['fr','en'], true) || !in_array($argv[2] ?? '', ['read','export'], true)) {
+if (!in_array($lang, ['fr','en'], true) || !in_array($argv[2] ?? '', ['read','export'], true)) {
     exit(1);
 }
 $view = PageHttp::library($home, $lang, $argv[2] === 'export');

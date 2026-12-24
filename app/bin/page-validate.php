@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace App\PrivateV1\PageValidation;
 
-use App\PrivateV1\PageSchema;
+use App\PrivateV1\{PageSchema, StoragePath};
 use DomainException;
 use JsonException;
 use stdClass;
@@ -13,6 +13,7 @@ if (PHP_SAPI !== 'cli') {
     exit(1);
 }
 require_once dirname(__DIR__) . '/src/PrivateV1/PageSchema.php';
+require_once dirname(__DIR__) . '/src/PrivateV1/StoragePath.php';
 
 const MAX_FIXTURE_BYTES = 2097152;
 const MAX_REFERENCE_DEPTH = 24;
@@ -26,8 +27,12 @@ function memberPath(string $base, string $key): string
 
 function readJson(string $name, int $limit, string $base): mixed
 {
-    $path = str_contains($name, '://') || str_contains($name, "\0") ? false : realpath($name);
-    if ($path === false || !is_file($path) || is_link($name)) {
+    try {
+        $path = StoragePath::check($name, relative: true);
+    } catch (\InvalidArgumentException) {
+        throw new DomainException("$base: Supply a safe local regular file.");
+    }
+    if (!is_file($path)) {
         throw new DomainException("$base: Supply a readable local regular file.");
     }
     $bytes = @file_get_contents($path, false, null, 0, $limit + 1);

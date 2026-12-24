@@ -1,5 +1,9 @@
 # Review, decision and implementation
 
+## Local research feedback
+
+The [private feedback store](../../../app/manual/feedback.md) groups repeated role conclusions by outcome, category and severity. It preserves evidence decisions separately. Local maintenance closes a group and removes resolved occurrences in bounded calls. Commissioned study summaries expose phase, counts and categories through the plan API and the bilingual office.
+
 Use [the decision manual](../../../app/manual/decisions.md) for D01–D19, exact input shapes, preconditions, failures and receipts. Check the actor, grant, role independence, current assignment and subject revision. Claim findings require their own support. Preview and recording precede application. Inspect the resulting effects and retry only eligible failures with the appropriate receipt. An accepted draft may still lack an applied publication.
 
 The operator permits an autonomous AI chain subject to the same authority and independence checks. A human may intervene. Retain the special protection of explicit human decisions. Objection, reopening and supersession preserve the earlier record. Source or rights changes can make an otherwise valid conclusion unreadable. Recheck the permitted scope before exposing the trace. Verify decisions, editorial roles, lineage, origins and withdrawal. The earlier workflow in the appendix has its own operation vocabulary.

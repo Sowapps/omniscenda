@@ -14,7 +14,7 @@ import unittest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "bin"))
 from v1_api import run
-from v1_core import Problem
+from v1_core import Problem, connect
 
 
 TITLE = "Zelvar paper lantern"
@@ -39,6 +39,7 @@ class EditorialAutonomy(unittest.TestCase):
         key_file = keys / "founder.key"
         key_file.touch(mode=0o600, exist_ok=False)
         key_file.write_text(founder, encoding="ascii")
+        connect(self.home).close()
 
         roles = {
             "author": ["P03", "P07", "P08", "P09", "P10", "P12"],

@@ -421,7 +421,7 @@ def system_health(ctx, data):
                                   for db in (ctx.db, intake))
                      and intake.execute("PRAGMA user_version").fetchone()[0] == 1 and
                      {"requests","revisions","events","targets","bindings","imports","import_pages","import_items"} <= names)
-    except (OSError, sqlite3.Error, Problem):
+    except (OSError, sqlite3.Error, Problem, ValueError):
         ready = False
     return {"domain": ctx.domain, "ready": ready, "dependencies": {
         "repository": "ready" if ready else "unavailable", "workers": "unknown", "providers": "unknown"}}

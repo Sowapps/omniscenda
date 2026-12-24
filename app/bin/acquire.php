@@ -108,7 +108,12 @@ if (!extension_loaded('curl')) {
     fail('The PHP cURL extension is required.', 3);
 }
 
-$keyFile = $argv[1];
+require_once dirname(__DIR__) . '/src/PrivateV1/StoragePath.php';
+try {
+    $keyFile = App\PrivateV1\StoragePath::check($argv[1], relative: true);
+} catch (InvalidArgumentException $error) {
+    fail($error->getMessage(), 2);
+}
 $keyContents = is_file($keyFile) ? @file_get_contents($keyFile) : false;
 $key = $keyContents === false ? '' : rtrim($keyContents, "\r\n");
 if (preg_match('#\A[A-Za-z0-9._~+/-]+=*\z#', $key) !== 1) {

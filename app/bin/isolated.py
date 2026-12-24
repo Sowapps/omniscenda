@@ -9,6 +9,9 @@ from pathlib import Path
 import subprocess
 import sys
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from storage_path import instance_path, storage_path
+
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
@@ -19,9 +22,12 @@ def main():
     if not args.command:
         parser.error("Supply the client command.")
     platform = Path(__file__).resolve().parents[1]
-    home = Path(os.environ.get("OS_PRIVATE_HOME", platform.parent / "local/private-v1"))
-    credential = home / "keys" / (args.role + ".key")
-    if not credential.is_file() or credential.is_symlink() or credential.stat().st_mode & 0o077:
+    try:
+        home = instance_path(os.environ.get("OS_PRIVATE_HOME"))
+        credential = storage_path(home / "keys" / (args.role + ".key"))
+    except (OSError, ValueError) as error:
+        parser.error(str(error))
+    if not credential.is_file() or credential.stat().st_mode & 0o077:
         parser.error("Expected a private role key.")
     # No host home, environment, inherited descriptors, PID namespace or filesystem.
     cmd = ["bwrap", "--unshare-all", "--share-net", "--die-with-parent", "--new-session",
@@ -32,6 +38,7 @@ def main():
            "--ro-bind", "/etc/php", "/etc/php",
            "--symlink", str(Path("/usr/bin/php").resolve()), "/etc/alternatives/php",
            "--ro-bind", str(platform / "bin/acquire.php"), "/acquire.php",
+           "--ro-bind", str(platform / "src/PrivateV1/StoragePath.php"), "/src/PrivateV1/StoragePath.php",
            "--ro-bind", str(credential), "/role.key", "--chdir", "/tmp", "--", *args.command]
     return subprocess.run(cmd, close_fds=True).returncode
 

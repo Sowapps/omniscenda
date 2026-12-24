@@ -47,11 +47,15 @@ def audio():
     return raw.getvalue()
 
 
-def pdf():
+def pdf(*, text=False):
     first = b"0 1 0 rg 0 0 32 32 re f"
     second = b"1 0 0 rg 0 0 32 32 re f"
     page = b"<< /Type /Page /Parent 2 0 R /MediaBox [0 0 32 32] /Resources <<>> /Contents %d 0 R >>"
     stream = b"<< /Length %d >>\nstream\n%s\nendstream"
+    if text:
+        page = page.replace(b"/Resources <<>>", b"/Resources << /Font << /F1 "
+                            b"<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >> >> >>")
+        first = b"BT /F1 6 Tf 1 16 Td (Test PDF) Tj ET"
     objects = [b"<< /Type /Catalog /Pages 2 0 R >>",
                b"<< /Type /Pages /Count 2 /Kids [3 0 R 5 0 R] >>",
                page % 4, stream % (len(first), first), page % 6, stream % (len(second), second)]
@@ -368,6 +372,9 @@ class CustodyTests(unittest.TestCase):
                          all(Path("/usr/bin", tool).is_file() for tool in ("pdfinfo", "pdftoppm")),
                          "No local Poppler or media service")
     def test_pdf_page_and_passive_whole(self):
+        if assets.wire.endpoint() is not None or Path("/usr/bin/pdftotext").is_file():
+            extracted = assets.research_text(pdf(text=True), time.monotonic() + 10)
+            self.assertEqual(extracted[0].strip(), "Test PDF")
         raw = pdf()
         row = self.call(self.request(raw, "application/pdf"))
         self.assertEqual(row["dimensions"], {"pages": 2})

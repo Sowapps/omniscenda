@@ -29,6 +29,7 @@ class Inspection(unittest.TestCase):
         key_file.touch(mode=0o600)
         self.founder = secrets.token_hex(32)
         key_file.write_text(self.founder, encoding="ascii")
+        connect(self.home).close()
         self.now = int(time.time())
         self.enterContext(patch("v1_api.time.time", return_value=self.now))
         flags = self.flags = {}

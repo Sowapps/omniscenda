@@ -86,6 +86,7 @@ from pathlib import Path
 import re
 import runpy
 import stat
+import sys
 from types import SimpleNamespace
 
 
@@ -285,6 +286,9 @@ def evaluate(args, now):
 
 
 def main():
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    from storage_path import storage_path
+
     parser = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     parser.add_argument("package", type=Path, help="page-package JSON")
     parser.add_argument("inventory", type=Path, help="rights inventory JSON")
@@ -298,6 +302,13 @@ def main():
         parser.error("--repository and --expected-index must be supplied together")
     if not is_digest(args.inventory_sha256):
         parser.error("--inventory-sha256 must be 64 lowercase hexadecimal digits")
+    try:
+        args.package = storage_path(args.package, relative=True)
+        args.inventory = storage_path(args.inventory, relative=True)
+        if args.repository is not None:
+            args.repository = storage_path(args.repository, relative=True)
+    except (OSError, ValueError) as error:
+        parser.error(str(error))
     args.use = list(dict.fromkeys(args.use))
     now = datetime.now(timezone.utc).replace(microsecond=0)
     reasons = evaluate(args, now)

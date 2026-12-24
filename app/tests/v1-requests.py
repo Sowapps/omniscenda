@@ -62,12 +62,11 @@ def measure_page(key, title, kind, *facts, **changes):
 
 class RequestStoreTests(unittest.TestCase):
     def setUp(self):
-        work = Path("local")
-        work.mkdir(exist_ok=True)
-        temporary = tempfile.TemporaryDirectory(prefix="v1-requests-", dir=work)
+        temporary = tempfile.TemporaryDirectory(prefix="v1-requests-")
         self.addCleanup(temporary.cleanup)
         self.home = Path(temporary.name)
         self.store = RequestStore(self.home)
+        connect(self.home).close()
 
     def call(self, operation, data, *, pages=(), token="test-command", replay=False, actions=("R02", "A23")):
         actor = {"id": "reader", "actions": list(actions)}

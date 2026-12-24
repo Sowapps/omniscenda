@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-use App\PrivateV1\{ReusePolicy, Service, Store, Subject, Visitor};
+use App\PrivateV1\{ReusePolicy, Service, StoragePath, Store, Subject, Visitor};
 use Omniscenda\Knowledge\ExactJson;
 use Omniscenda\Json\LosslessJsonCodec;
 
@@ -22,6 +22,7 @@ function requireSample(bool $ok, string $message): void
 
 function readSampleFile(string $path, ?string &$digest = null): array
 {
+    $path = StoragePath::check($path, relative: true);
     requireSample(is_file($path) && !is_link($path), 'Missing or unsafe input file.');
     $bytes = file_get_contents($path, false, null, 0, 2097153);
     requireSample($bytes !== false && strlen($bytes) <= 2097152, 'Invalid input size.');
@@ -35,8 +36,7 @@ try {
     $append = $argc === 7 && $argv[6] === '--append';
     requireSample(PHP_SAPI === 'cli' && ($argc === 6 || $correction || $append),
         'Usage: php bin/reader-import.php ARTICLES ASSESSMENT DECISIONS SOURCES OPERATOR_PLAN [--append | --correct KEY_FILE]');
-    $home = getenv('OS_PRIVATE_HOME');
-    requireSample(is_string($home) && str_starts_with($home, '/'), 'Set OS_PRIVATE_HOME explicitly.');
+    $home = StoragePath::instance(getenv('OS_PRIVATE_HOME'));
     $service = new Service($home);
     [$script,$directory,$assessmentFile,$validationFile,$sourceFile,$planFile] = $argv;
     $assessment = readSampleFile($assessmentFile, $assessmentHash);
@@ -103,6 +103,7 @@ try {
 
     requireSample($catalog !== [], 'Empty sample.');
     if ($correction) {
+        $argv[7] = StoragePath::check($argv[7], relative: true);
         requireSample(count($catalog) === 1 && is_file($argv[7]) && !is_link($argv[7]), 'Supply one correction and a key file.');
         $change = reset($catalog);
         requireSample($replacement || (count($change['sections']) >= 2 && count($change['facts']) >= 3),

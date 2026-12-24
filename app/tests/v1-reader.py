@@ -15,6 +15,9 @@ import tempfile
 from urllib.parse import urlencode, urlsplit
 
 APP = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(APP / "bin"))
+from v1_core import connect
+
 RULE = {"read": True, "reference": True, "quote": False, "export": True, "revoked": False,
         "attribution": "Synthetic test data"}
 SOURCE = {"id": "s1", "title": "Synthetic specification", "locator": "Section 1",
@@ -276,6 +279,7 @@ def comparison_journey(home):
     receipts = home / "receipts"
     (receipts / "data").mkdir(parents=True, mode=0o700)
     (receipts / "keys").mkdir(mode=0o700)
+    connect(receipts, initialize=True).close()
     synthetic = receipts / "keys/founder.key"
     synthetic.write_text("b" * 64, encoding="ascii")
     synthetic.chmod(0o600)
@@ -596,6 +600,7 @@ def extract_guard_notices():
         home = Path(directory)
         (home / "data").mkdir(mode=0o700)
         (home / "keys").mkdir(mode=0o700)
+        connect(home).close()
         selection = {"targets": ["composed"], "node": "introduction", "lang": "en"}
         # Permit reuse of the original source for the initial reviewed export.
         sources[0]["policy"]["export"] = True
@@ -645,6 +650,7 @@ def main():
         home = Path(directory)
         (home / "data").mkdir(mode=0o700)
         (home / "keys").mkdir(mode=0o700)
+        connect(home).close()
         key = "a" * 64
         key_path = home / "keys/founder.key"
         key_path.write_text(key, encoding="ascii")

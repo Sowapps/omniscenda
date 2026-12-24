@@ -348,6 +348,9 @@ def verify(path, expected):
 
 
 def main():
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    from storage_path import storage_path
+
     parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
     commands = parser.add_subparsers(dest="command", required=True)
     creation = commands.add_parser("create", allow_abbrev=False, help="export from the isolated reader")
@@ -363,11 +366,12 @@ def main():
     args = parser.parse_args()
     try:
         if args.command == "create":
+            args.output = storage_path(args.output, relative=True)
             create(args)
         else:
             if args.expect_sha256 is not None and not SHA256.fullmatch(args.expect_sha256):
                 raise PackageError("Expected SHA-256 must contain 64 lowercase hex digits.")
-            package = verify(args.package, args.expect_sha256)
+            package = verify(storage_path(args.package, relative=True), args.expect_sha256)
             if args.command == "restore":
                 projection = {"lang": package["lang"], "articles": package["articles"]}
                 sys.stdout.buffer.write(json_bytes(projection) + b"\n")

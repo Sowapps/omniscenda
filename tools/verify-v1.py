@@ -99,11 +99,7 @@ def main():
         parser.error("The application differs from HEAD. Run individual working-tree tests directly.")
     tree = git("rev-parse", revision + ":app")
     print(f"Revision {revision} · app {tree}", flush=True)
-    work_root = ROOT / "local"
-    if work_root.is_symlink():
-        parser.error("Use a local working directory.")
-    work_root.mkdir(exist_ok=True)
-    with tempfile.TemporaryDirectory(prefix="verify-v1-", dir=work_root) as tmp:
+    with tempfile.TemporaryDirectory(prefix="verify-v1-", dir="/tmp") as tmp:
         base = Path(tmp)
         archive = base / "application.tar"
         git("archive", "--output", str(archive), revision, "app")

@@ -10,6 +10,9 @@ import subprocess
 import sys
 import time
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from storage_path import instance_path, storage_path
+
 
 VERSION = "2025-06-18"
 CONSOLE = Path(__file__).resolve().with_name("console")
@@ -241,12 +244,14 @@ def main():
     parser.add_argument("--home", required=True, help="Local V1 instance directory.")
     parser.add_argument("--key-file", help="Path to a private V1 console key file.")
     settings = parser.parse_args()
-    home = Path(settings.home).absolute()
-    if not (home / "data").is_dir():
-        parser.error("--home must name an existing V1 instance with a data directory.")
-    key_file = os.path.abspath(settings.key_file) if settings.key_file else None
     try:
-        serve(Session(str(home), key_file))
+        home = instance_path(settings.home)
+        if not storage_path(home / "data").is_dir():
+            parser.error("--home must name an existing V1 instance with a data directory.")
+    except (OSError, ValueError) as error:
+        parser.error(str(error))
+    try:
+        serve(Session(str(home), settings.key_file))
     except (BrokenPipeError, KeyboardInterrupt):
         # Avoid a second flush when the client has already closed its output pipe.
         sys.stdout = None

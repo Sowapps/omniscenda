@@ -1,5 +1,9 @@
 # Publication, pages and editorial boundaries
 
+## Installed citation continuity
+
+Test approved introduction and section changes together with an existing link and the original edition. Preserve the refusal of unavailable targets and repeated handoff. Require separate confirmation of remote preservation.
+
 Review the complete original criteria below alongside [current publication](../current/publication.md), [composition](../current/composition.md) and [reader targets](reader.md). Retain separate acceptance for selection, proposal, reviewed decision, application, visible edition, publication authority and reuse. No permission follows from inclusion in source control.
 
 Verify primary subjects and independently addressable children, multilingual and historical addresses, homonyms, time-scoped statements and source disagreements. Require explicit evidence for dates, selection and historical importance. Preserve prior addresses or record unavailability. Test replacement, merge, split, restriction and reversal through search, composed pages, caches, revision views and exports. A named edition needs its own manifest of included, withheld, unavailable and superseded material.

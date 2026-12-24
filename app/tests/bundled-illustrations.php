@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-use App\PrivateV1\{Application, PageHttp, PageLibrary, PageMedia, PagePackage, ProjectArticle, ReadingHistory, Reconsider, Service, Store, WikiHtml};
+use App\PrivateV1\{Application, PageHttp, PageLibrary, PageMedia, PagePackage, ProjectArticle, ReadingHistory, Reconsider, Service, StoragePath, Store, WikiHtml};
 use Symfony\Component\HttpFoundation\Request;
 
 $app = dirname(__DIR__);
@@ -62,13 +62,16 @@ function fixtureCommands(string $home): Closure
 }
 
 try {
-    foreach (["$fixture/src/PrivateV1", "$catalogue/knowledges", "$catalogue/illustrations", "$home/data", "$home/keys"] as $dir) {
+    foreach (["$fixture/src/PrivateV1", "$fixture/app/src/PrivateV1", "$catalogue/knowledges",
+        "$catalogue/illustrations", "$home/data", "$home/keys"] as $dir) {
         check(mkdir($dir, 0700, true), 'Cannot create disposable fixture directories.');
     }
-    // Relocate only the bundle reader so its fixed installation paths resolve to fixtures.
+    // Keep the installed bundle and the disposable cache entirely inside the fixture.
     require_once "$app/packages/php-service/src/Knowledge/LosslessJsonCodec.php";
     copy("$app/src/PrivateV1/BundledKnowledge.php", "$fixture/src/PrivateV1/BundledKnowledge.php");
     require "$fixture/src/PrivateV1/BundledKnowledge.php";
+    copy("$app/src/PrivateV1/StoragePath.php", "$fixture/app/src/PrivateV1/StoragePath.php");
+    require "$fixture/app/src/PrivateV1/StoragePath.php";
     if (is_file("$app/vendor/autoload.php")) {
         require "$app/vendor/autoload.php";
     } else {
@@ -144,8 +147,10 @@ try {
     $snapshot = file_get_contents("$home/data/state.json");
     $read = static fn(string $lang = 'en'): array => PageHttp::library($home, $lang, false);
     $export = static fn(): array => PageHttp::library($home, 'en', true);
-    $cache = "$home/.page-editions/en-read.json";
     $plain = $read();
+    $directory = StoragePath::editionCache($home);
+    check($directory !== null, 'Expected a writable fixture edition cache.');
+    $cache = "$directory/en-read.json";
     check(is_file($cache) && figure($plain, $id) === null, 'Absent inventory must allow an ordinary cached edition.');
     $stableCache = file_get_contents($cache);
     $issue($attachment, $second);
@@ -164,13 +169,26 @@ try {
     }
     $html = WikiHtml::render($en['pages'][$id], $en['urls'], 'en', '', []);
     check(str_contains($html, $url) && str_contains($html, 'One red pixel'), 'Render the reviewed figure and its alternative.');
-    check(file_get_contents($cache) !== $stableCache && is_file("$home/.page-editions/en-export.json"),
+    check(file_get_contents($cache) !== $stableCache && is_file("$directory/en-export.json"),
         'Public editions may cache text and validated placement metadata.');
-    foreach (glob("$home/.page-editions/*.json") as $path) {
+    foreach (glob("$directory/*.json") as $path) {
         check(!str_contains(file_get_contents($path), base64_encode($bytes)), 'Never cache a public illustration payload.');
     }
     check($read() === $en && $export() === $portable, 'Reopen the verified bytes on warm read and export.');
     check(file_get_contents("$home/data/state.json") === $snapshot, 'Reading must preserve persisted state.');
+    $cacheRoot = dirname($directory);
+    check(rename($cacheRoot, "$cacheRoot.offline"), 'Save the fixture cache for the fallback check.');
+    try {
+        check(mkdir("$fixture/local", 0700) && symlink("$fixture/local", $cacheRoot),
+            'Simulate an unavailable cache with a redirect to the reserved workspace.');
+        check($read() === $en && $export() === $portable, 'The same editions are available without disk cache.');
+        check(scandir("$fixture/local") === ['.', '..'], 'Reading must leave the reserved workspace empty.');
+    } finally {
+        if (is_link($cacheRoot)) {
+            unlink($cacheRoot);
+        }
+        rename("$cacheRoot.offline", $cacheRoot);
+    }
 
     // Exercise the common retrieval authorization both with and without the HTTP dependency.
     $direct = static function (string $url, ?string $instance = null) use ($home): ?string {
@@ -373,7 +391,7 @@ try {
         check(str_contains(json_encode($reloaded['pages'][$id], JSON_THROW_ON_ERROR), 'Replacement after removal.'),
             'A warm cache must not restore the previous text after removing the last diagram.');
     }
-    foreach (glob("$home/.page-editions/*.json") as $path) {
+    foreach (glob("$directory/*.json") as $path) {
         check(!str_contains(file_get_contents($path), base64_encode($bytes)), 'No cache slot may contain a figure payload.');
     }
 

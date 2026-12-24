@@ -188,20 +188,23 @@ def render(record, verified):
 
 
 def main():
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    from storage_path import storage_path
+
     parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
     parser.add_argument("record", type=Path, metavar="RECORD.json")
     parser.add_argument("--collection", type=Path, metavar="DIR", help="authorized local .txt collection")
     args = parser.parse_args()
     try:
-        record = read_record(args.record)
+        record = read_record(storage_path(args.record, relative=True))
         if args.collection is not None or record["edition"].casefold().startswith("sha256:"):
             citation = collection_citation(record)
             if args.collection is not None:
-                verify_quote(args.collection, citation, record["quote"])
+                verify_quote(storage_path(args.collection, relative=True), citation, record["quote"])
     except InvalidInput as exc:
         print(f"reuse: {exc}", file=sys.stderr)
         return 1
-    except OSError:
+    except (OSError, ValueError):
         print("reuse: Could not read the record or collection within the selected paths.", file=sys.stderr)
         return 1
     sys.stdout.buffer.write(render(record, args.collection is not None).encode("utf-8"))

@@ -105,6 +105,7 @@ def namesake_group(language):
 def exercise(home):
     (home / "data").mkdir(mode=0o700)
     (home / "keys").mkdir(mode=0o700)
+    reader["connect"](home, initialize=True).close()
     key = home / "keys/founder.key"
     key.write_text("a" * 64, encoding="ascii")
     key.chmod(0o600)

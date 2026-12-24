@@ -182,7 +182,13 @@ def project(ctx, article):
                 return None
             result["relations"].extend(delta["relations"])
         if row.get("enrichment") is not True:
-            result["sources"] = list({s["id"]:s for s in result["sources"]+delta["sources"]}.values())
+            sources = {source["id"]: source for source in result["sources"]}
+            for source in delta["sources"]:
+                prior = sources.get(source["id"])
+                if prior and not source["url"] and prior["locator"] == unlinked_locator(source["locator"]):
+                    source = dict(source, url=prior["url"], locator=prior["locator"])
+                sources[source["id"]] = source
+            result["sources"] = list(sources.values())
         result["policy"]["export"] &= delta["policy"]["export"]
         result["revision"] = edit["revision"]
         for variants in result.get("variants",{}).values():
@@ -201,20 +207,37 @@ def append_enrichment(base, delta):
         if prior is None:
             additions.append(source)
         elif prior != source:
-            return False
+            # History matches the original source location exactly. Keep the
+            # incumbent citation when the same evidence is reused.
+            if prior["url"] and source["url"] and prior["url"] != source["url"]:
+                return False
+            locator = unlinked_locator(prior["locator"])
+            if dict(prior, url="", locator=locator) != dict(
+                    source, url="", locator=unlinked_locator(source["locator"])):
+                return False
     sections = {(part.get("heading"), part.get("text")) for part in base["sections"]}
     if any((part["heading"], part["text"]) in sections for part in delta["sections"]):
         return False
     # Older articles use their whole bibliography for the introduction.
+    lead_refs = base.get("leadRefs", list(sources)) if base["lead"] else []
+    if delta["lead"]:
+        old = " ".join(base["lead"].lower().split())
+        addition = " ".join(delta["lead"].lower().split())
+        if (f" {addition} " in f" {old} " or
+                (base["lead"] and (not lead_refs or not set(lead_refs) <= sources.keys()))):
+            return False
+        base["lead"] = " ".join(filter(None, (base["lead"].rstrip(), delta["lead"])))
+        lead_refs = list(dict.fromkeys(lead_refs + delta["leadRefs"]))
+        base.get("variants", {}).pop("lead", None)
     if base["lead"]:
-        base.setdefault("leadRefs", list(sources))
+        base["leadRefs"] = lead_refs
     base["sections"].extend(delta["sections"])
     base["sources"].extend(additions)
     return True
 
 
-def enrichment_sections(row, sections):
-    """Keep the repeated statement as prose, with the references of its claim."""
+def enrichment_content(row, sections, *, extend_intro):
+    """Keep each approved claim in the selected introduction or section."""
     claims = row["claims"]
     if (row["type"] != "correction" or row.get("target") is not None
             or "articleFields" in row or row.get("measurement") or row.get("composition")
@@ -222,17 +245,55 @@ def enrichment_sections(row, sections):
             or claims[0]["text"] != row["statement"]
             or any(not claim.get("heading") or claim["text"] == row["statement"] for claim in claims[1:])):
         return None
-    if not claims[0].get("heading"):
+    lead, lead_refs = "", []
+    if extend_intro:
+        first, *sections = sections
+        if not valid_addition(first):
+            return None
+        lead, lead_refs = first["text"].strip(), first["refs"]
+    elif not claims[0].get("heading"):
         first, following, *rest = sections
         sections = [dict(following, text=first["text"] + "\n\n" + following["text"],
                          refs=list(dict.fromkeys(first["refs"] + following["refs"]))), *rest]
     keys = {(part["heading"], part["text"]) for part in sections}
-    if len(keys) != len(sections) or any(
-            not part["refs"] or not part["heading"].strip() or not part["text"].strip()
-            or re.search(r"[\x00-\x08\x0b\x0c\x0e-\x1f\x7f]", part["heading"] + part["text"])
-            or re.search(r"\[[^\]\r\n]+\]\([^)\r\n]+\)", part["text"]) for part in sections):
+    if len(keys) != len(sections) or not all(valid_addition(part) for part in sections):
         return None
-    return sections
+    return {"lead": lead, "leadRefs": lead_refs, "sections": sections}
+
+
+def valid_addition(part):
+    return (part["refs"] and part["heading"].strip() and part["text"].strip()
+            and not re.search(r"[\x00-\x08\x0b\x0c\x0e-\x1f\x7f]", part["heading"] + part["text"])
+            and not re.search(r"\[[^\]\r\n]+\]\([^)\r\n]+\)", part["text"]))
+
+
+def research_url(locator):
+    """Accept an unambiguous HTTPS DNS URL without resolving or fetching it."""
+    match = re.fullmatch(
+        r"https://([a-zA-Z0-9.-]+)(?::443)?"
+        r"((?:/|[?#])[a-zA-Z0-9._~:/?#@!$&()*+,;=%-]*)?", locator)
+    if not match:
+        return ""
+    host, suffix = match.groups()
+    labels = host.lower().split(".")
+    if (len(host) > 253 or len(labels) < 2 or not re.fullmatch(r"[a-z][a-z0-9-]*", labels[-1])
+            or any(not re.fullmatch(r"[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?", label)
+                   for label in labels)
+            or labels[-1] in {"alt", "arpa", "corp", "example", "home", "internal", "invalid",
+                              "lan", "local", "localdomain", "localhost", "onion", "test"}
+            or labels[0] == "localhost"):
+        return ""
+    if suffix and (suffix.count("#") > 1 or re.search(
+            r"%(?![0-9a-f]{2})|%(?:[01][0-9a-f]|22|25|27|3c|3e|5c|60|7f)", suffix, re.I)):
+        return ""
+    return locator
+
+
+def unlinked_locator(locator):
+    # The wiki otherwise treats this legacy compound locator as an external link.
+    if locator.lower().startswith("https://") and "—" in locator:
+        return f"({locator})"
+    return locator
 
 
 def measurement_field(article,change):
@@ -257,7 +318,9 @@ def project_content(ctx, article):
         return None
     if row["status"] != "approved" or row["type"] in ("objection", "withdrawal"):
         return None
-    evidence, allowed = {}, {}
+    extend_intro = (row.get("enrichment") is True and row.get("extendIntro") is True
+                    and bool(row.get("campaignResult")))
+    evidence, allowed, verified_research = {}, {}, set()
     decision = ctx.get("decision",row["decisionId"])
     findings = ctx.get("review",decision["reviewId"],decision["reviewRevision"])["assessment"]["findings"]
     from v1_lineage import current_profile, now_utc, requests_evidence
@@ -292,13 +355,19 @@ def project_content(ctx, article):
             else:
                 evidence.update(chain)
                 allowed[claim["id"]].add(root)
+                if extend_intro and root in decisive and chain[root].get("authenticatedByController"):
+                    verified_research.add(root)
     if not evidence:
         return None
     public_ids = {key: "source-" + digest([ctx.domain, key])[:24] for key in evidence}
     sources = []
     for key, item in evidence.items():
         name = item["source"] + " · " + item["edition"]
-        sources.append({"id": public_ids[key], "title": name, "url": "", "locator": item["locator"],
+        locator = item["locator"]
+        url = research_url(locator) if key in verified_research else ""
+        if extend_intro and not url:
+            locator = unlinked_locator(locator)
+        sources.append({"id": public_ids[key], "title": name, "url": url, "locator": locator,
                         "edition": item["edition"],
                         "policy": policy(True, evidence_right(item, "redistribute", ctx.now), name)})
     export = all(item["policy"]["export"] for item in sources)
@@ -343,8 +412,8 @@ def project_content(ctx, article):
     if visible is not None:
         visible["relations"] = relations
         if row.get("enrichment") is True:
-            sections = enrichment_sections(row, visible["sections"])
-            return dict(visible, lead="", leadRefs=[], sections=sections) if sections else None
+            addition = enrichment_content(row, visible["sections"], extend_intro=extend_intro)
+            return dict(visible, **addition) if addition else None
         # A default claim supports the lead. Do not generate a heading and a second copy of it.
         if "sections" not in row.get("articleFields", {}):
             unique = []
@@ -380,7 +449,10 @@ def public_editions(ctx, article, visible):
 
 
 def snapshot(home):
-    path = home / "application.sqlite"
+    from storage_path import instance_path, sqlite_path
+
+    home = instance_path(home)
+    path = sqlite_path(home / "application.sqlite")
     require(path.is_file() and not path.is_symlink() and path.stat().st_nlink == 1, "Invalid instance.")
     db = sqlite3.connect(path.as_uri() + "?mode=ro", uri=True, isolation_level=None, timeout=3)
     try:

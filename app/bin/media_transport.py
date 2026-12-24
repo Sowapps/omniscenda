@@ -16,13 +16,17 @@ MAX_HEADER = 2048
 
 
 def endpoint():
-    # The packaged web image always has this mount point, even when the worker is down.
-    if DIRECTORY.is_dir():
-        return DIRECTORY / "decoder.sock"
-    if "OS_MEDIA_SOCKET" in os.environ:
-        path = Path(os.environ["OS_MEDIA_SOCKET"])
-        require(path.is_absolute(), "Invalid media socket.", 503)
-        return path
+    # The decoder image calls the wire functions with its own fixed socket.
+    from storage_path import storage_path
+
+    try:
+        # The packaged web image has this mount point even when the decoder is down.
+        if storage_path(DIRECTORY).is_dir():
+            return storage_path(DIRECTORY / "decoder.sock")
+        if "OS_MEDIA_SOCKET" in os.environ:
+            return storage_path(os.environ["OS_MEDIA_SOCKET"])
+    except (OSError, ValueError) as error:
+        raise Problem(503, "Invalid media socket.") from error
     return None
 
 
@@ -86,9 +90,9 @@ def validate_reply(operation, result, output):
     require(type(status) is int, "Invalid media status.", 503)
     if status == 409 and set(result) == {"status"} and not output:
         raise Problem(409, "Media processing refused.")
-    shapes = {"probe": {"status", "dimensions"}, "convert": {"status", "mime"}, "health": {"status"}}
+    shapes = {"text":{"status"}, "probe": {"status", "dimensions"}, "convert": {"status", "mime"}, "health": {"status"}}
     require(status == 200 and shapes.get(operation) == set(result)
-            and bool(output) == (operation == "convert"), "Invalid media response.", 503)
+            and bool(output) == (operation in ("convert", "text")), "Invalid media response.", 503)
 
 
 def request(path, operation, mime, data, deadline, fragment=None):

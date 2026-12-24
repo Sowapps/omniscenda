@@ -15,6 +15,8 @@ import sys
 import time
 from zipfile import BadZipFile, ZIP_STORED, ZipFile
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from storage_path import instance_path, storage_path
 
 MIB = 1024 ** 2
 DOCUMENT_LIMIT = 16 * MIB
@@ -46,6 +48,7 @@ def bounded_file(stream, limit):
 
 def regular_file(path, private=False):
     """Refuse symlinks, special files and, for private inputs, shared files."""
+    path = storage_path(path)
     stream = os.fdopen(os.open(path, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK), "rb")
     info = os.fstat(stream.fileno())
     if not stat.S_ISREG(info.st_mode) or (
@@ -110,6 +113,7 @@ def runtime_checks(platform):
 
 
 def private_directory(path):
+    path = storage_path(path)
     info = path.lstat()
     if not stat.S_ISDIR(info.st_mode) or info.st_uid != os.geteuid() or stat.S_IMODE(info.st_mode) != 0o700:
         raise ValueError("unsafe private directory")
@@ -131,8 +135,8 @@ def capacity(home, args):
         yield check("host_capacity", "warning", "Linux resource counters are unavailable.")
 
     try:
-        data = home / "data"
-        target = next(path for path in (data, home, home.parent) if path.is_dir() and not path.is_symlink())
+        data = storage_path(home / "data")
+        target = next(path for path in (data, home, home.parent) if path.is_dir())
         fs = os.statvfs(target)
         free = fs.f_bavail * fs.f_frsize // MIB
         inodes = fs.f_favail if fs.f_files else None
@@ -323,7 +327,10 @@ def worker(home, max_age):
                      receipt_age_seconds=round(age, 1), receipt_age_ceiling_seconds=max_age,
                      dispatch_recent=active, recent_roles=sum(active and record[role] for role in ROLES))
     except FileNotFoundError:
-        standalone = (home / "research/lock").is_file()
+        try:
+            standalone = storage_path(home / "research/lock").is_file()
+        except (OSError, ValueError):
+            standalone = False
         return check("worker", "warning" if standalone else "info",
                      "No dispatch receipt. A standalone worker lock file alone cannot establish activity.",
                      standalone_lock_file_present=standalone)
@@ -407,16 +414,15 @@ def main():
         parser.error("use IPv4 or IPv6 loopback and a port from 1024 to 65535")
     if args.worker_pid == 0:
         parser.error("use a positive worker PID")
-    home = args.home
     try:
-        platform = args.platform.resolve()
-    except (OSError, RuntimeError, ValueError):
-        parser.error("platform root cannot be resolved")
-    try:
-        if not home.is_absolute() or home != home.resolve() or home == home.parent or home.is_relative_to(platform / "public"):
-            raise ValueError
-    except (OSError, RuntimeError, ValueError):
-        parser.error("use a canonical absolute instance path outside the platform public tree")
+        platform = storage_path(args.platform, relative=True)
+        home = instance_path(args.home, new=True)
+        if home.is_relative_to(platform / "public"):
+            parser.error("use an instance path outside the platform public tree")
+        if args.backup:
+            args.backup = storage_path(args.backup, relative=True)
+    except (OSError, ValueError) as error:
+        parser.error(str(error))
 
     checks = list(inventory(home, platform, args))
     statuses = {row["status"] for row in checks}

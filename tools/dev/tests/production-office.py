@@ -1,4 +1,4 @@
-"""Launch a private loopback instance and check actual browser and API permissions."""
+"""Check production Office permissions or render the standalone research fixtures."""
 import argparse
 import hashlib
 import json
@@ -13,11 +13,11 @@ import time
 
 HERE = Path(__file__).resolve().parent
 APP = HERE.parents[2] / "app"
-fixture = runpy.run_path(str(APP / "tests/v1-campaign.py"))["Campaign"]
 
 
 def exercise(captures):
-    instance = fixture()
+    campaign = runpy.run_path(str(APP / "tests/v1-campaign.py"))["Campaign"]
+    instance = campaign()
     try:
         instance.setUp()
         app = instance.app
@@ -66,16 +66,24 @@ def exercise(captures):
         instance.doCleanups()
 
 
+def research_visuals(captures):
+    sp.run(["node", HERE / "production-office.cjs"], cwd=APP,
+           input=json.dumps(dict(research=True, captures=str(captures))),
+           text=True, timeout=100, check=True, env={"PATH": os.environ["PATH"]})
+
+
 if __name__ == "__main__":
     os.umask(0o077)
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--visual", type=Path)
+    parser.add_argument("--research", action="store_true", help="Render synthetic A03 research responses without an application instance.")
     options = parser.parse_args()
+    run = research_visuals if options.research else exercise
     if options.visual:
         options.visual.mkdir(mode=0o700, parents=True, exist_ok=True)
         directory = Path(tempfile.mkdtemp(prefix="office-", dir=options.visual.resolve()))
         print("Captures", directory, flush=True)
-        exercise(directory)
+        run(directory)
     else:
         with tempfile.TemporaryDirectory() as tmp:
-            exercise(tmp)
+            run(tmp)
