@@ -4,6 +4,10 @@
 
 When a commissioned public revision with independent objections needs original literature, the same discovery index used by routed studies should be available on its approved public title. Use only its catalogue translation and approved endpoints. Preserve dedicated and batch identities. Keep all private input out of the query. Repeat only failed or new work. Apply ordinary research, use and publication controls to every edition.
 
+## Usable leads from an evidence review
+
+A verifier must be able to identify an original document for OS to look up without asking a person to find an address. Supply ranked, unvisited citations from the actual bibliography. Keep document requests without a URL in the outstanding questions. Do not invent links. Distinguish such requests from available links, past attempts and successfully opened documents. No link, successful request or inability to locate an original implies clearance.
+
 ## Explain changes to an existing question
 
 Keep the original commission separate from the research checklist. Reassess the same question against new evidence. Show the previous essential or optional classification to the assessor and flag changes on exact questions. Ask for the specific reason in the finding, including the risk of omitting a newly essential item. Never convert optional further investigation into a requirement solely because information is missing. Preserve material contrary evidence and safety issues. No classification supplies an editorial vote.

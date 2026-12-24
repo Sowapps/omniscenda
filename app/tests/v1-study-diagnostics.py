@@ -332,6 +332,22 @@ class Diagnostic(unittest.TestCase):
                 self.assertEqual(call.args[1], {"english":"Lake Exemple"})
             self.assertNotIn("brief", study.state)
 
+    def test_useful_citation_after_navigation_and_prose(self):
+        from v1_library import reference_candidates
+        study = self.study
+        old, attempted, fresh = (ROOT+x for x in ("old", "unavailable", "new"))
+        entries = ["Find the original", "See "+old, attempted, fresh, fresh]
+        study.save(assessment=dict(repairs=[dict(leads=entries)]),
+                   consultations=[dict(host="agency.org", requests=[attempted], pages=[dict(url=old)])])
+        links = {ROOT+str(i):"Navigation" for i in range(20)}
+        links.update({old:"Sample",attempted:"Sample",fresh:"Sample original"})
+        self.assertEqual(reference_candidates(study,[dict(links=links)],set()),{fresh:"Sample original"})
+        with patch("v1_library.seeds",return_value={"publishers":["agency.org"]}):
+            report = diagnose(study.state)["repairLeads"]
+        self.assertEqual(report,dict(entries=5,withoutAddress=1,eligible=3,untried=1,opened=1,
+                                     attemptedWithoutDocument=1))
+        self.assertNotIn("original",json.dumps(report))
+
     def test_bad_policy_is_not_a_missing_publication(self):
         with patch.object(discovery, "HTTPSConnection") as https:
             https.return_value.getresponse.return_value = Response(b"<html></html>", "text/html")
