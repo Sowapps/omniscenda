@@ -1,5 +1,9 @@
 # Acquisition policy and scale
 
+## Match preflight to the repair selection
+
+Use a single ordered set of candidate addresses for preflight and correction. Within the per-host bound, check fresh bibliographic links before unverified suggestions and retain the evidence needed to compare with the previous edition.
+
 ## Continue a held commission from unassigned batch capacity
 
 The supervisor may assign previously unreserved requests inside the approved parent and pilot limits after evidence discovery, without changing the commission, lowering another reservation or increasing either limit. Use a separate absolute allocation, apply it idempotently and require verified authority, terminal receipts and a held dossier. A partial write must reserve the parent first and permit a safe retry. Source screening and publication criteria remain unchanged. Score linked evidence using both routed titles.

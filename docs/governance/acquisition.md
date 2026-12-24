@@ -29,6 +29,7 @@ Before integrating acquisition changes, the supervisor reconciles the relevant t
 | The application rejects a completed source request before submission | Reconcile only the confirmed charge without a result | study.test_recover_rejected_source_turn |
 | A long exact title yields no candidate | Search the same terms without requiring phrase order, retain both receipts | scholar.test_unordered_retry_after_empty_search |
 | Parent reservation succeeds but the child write fails | Preserve the caps and finish the same allocation once | batch.test_spare_capacity_after_a_hold |
+| Four tentative links compete with one opened citation | Prioritize the opened address during both preflight and repair | investigation.test_confirmed_links_before_speculation |
 | A scientific bibliography contains unsafe or ambiguous links | Keep only unambiguous accession leads | scholar.test_bibliography_uses_only_unambiguous_labels |
 | A second programme uses an active or renewed window | Deduct settled requests exactly once | study.test_settled_rounds_and_renewal |
 

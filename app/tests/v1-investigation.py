@@ -237,6 +237,18 @@ class Adverse(unittest.TestCase):
             fetch.assert_called_once()
             self.assertEqual(run.state["declined"]["unavailable"], 1)
 
+    def test_confirmed_links_before_speculation(self):
+        from unittest.mock import patch
+        from v1_library import repair_pages
+        direct = "https://agency.org/open"
+        with self.open(6) as run, patch("v1_library.research_pages") as load:
+            run.save(linked={direct: "digest"}, pending=[dict(leads=[
+                f"https://agency.org/guess{n}" for n in range(4)] + [direct])])
+            repair_pages(run)
+            addresses = load.call_args.args[1]
+            self.assertEqual(addresses[0], direct)
+            self.assertEqual(addresses.count(direct), 1)
+
     def test_no_repeated_evidence(self):
         from v1_library import repair_selection, digest
         with self.open(6) as run:
