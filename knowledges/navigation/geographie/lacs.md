@@ -11,6 +11,7 @@
 - [Lac Supérieur](../../57/ef/3a/84/article-57ef3a841a3aeaed00e8009f/README.md)
 - [Lac Tahoe](../../00/e8/45/2b/article-00e8452b19f42e4a210ca7cb/README.md)
 - [Lac Tanganyika](../../3a/a1/18/91/article-3aa11891a7315e9afe0e6c1a/README.md)
+- [Lac Titicaca](../../94/95/bb/c9/article-9495bbc9c88e9985ebbe37c0/README.md)
 - [Lac Victoria](../../17/e4/97/59/article-17e49759285b63b3131ef1b6/README.md)
 - [Lac Yellowstone](../../0b/1b/df/a9/article-0b1bdfa93e4aee6ca8201758/README.md)
 - [Lac Érié](../../b6/f7/2a/f8/article-b6f72af825c7832a1e3e4e38/README.md)

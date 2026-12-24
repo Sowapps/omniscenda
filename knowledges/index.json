@@ -543,6 +543,16 @@
       ]
     ],
     [
+      "lac-titicaca",
+      "article-9495bbc9c88e9985ebbe37c0",
+      "article-9495bbc9c88e9985ebbe37c0.json",
+      [
+        "article",
+        "history",
+        "versions"
+      ]
+    ],
+    [
       "lac-victoria",
       "article-17e49759285b63b3131ef1b6",
       "article-17e49759285b63b3131ef1b6.json",
@@ -1518,6 +1528,7 @@
     "article-914d763e7e371008c1d8bc66": "astronomie/systeme-solaire",
     "article-91f9e39064e22793cb226e1b": "philosophie/epistemologie",
     "article-924aef512777266211359d60": "arts/peinture",
+    "article-9495bbc9c88e9985ebbe37c0": "geographie/lacs",
     "article-9a8482d82dafe99bf99ad4f9": "geographie/lacs",
     "article-9acce36ffb6ccf14357a763e": "astronomie/systeme-solaire",
     "article-9d81e5d303a64048913fb6d1": "histoire/textes-fondateurs",
