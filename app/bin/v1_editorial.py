@@ -19,8 +19,17 @@ def spent(ledger):
 def summary(state):
     ledger = state["editorial"]
     steps = ledger["steps"]
-    return dict(status=ledger["status"], limit=ledger["limit"],
-                calls=sum(len(s["turns"]) for s in steps) + len(ledger.get("retired", [])),
+    attempts = []
+    for bucket in ("unsent", "retired", "steps"):
+        for step in ledger.get(bucket, []):
+            for turn in step["turns"]:
+                known_unsent = step.get("sent") is False and not turn.get("usage", {}).get("requests")
+                attempts.append(dict(role=step["role"], status=turn["status"],
+                                     disposition="unsent" if known_unsent else
+                                     "replaced" if bucket == "retired" else "current",
+                                     charged=turn.get("usage", {}).get("requests")))
+    return dict(status=ledger["status"], limit=ledger["limit"], attempts=attempts,
+                calls=sum(a["disposition"] != "unsent" for a in attempts),
                 roles=[s["role"] for s in steps if s["turns"]],
                 opinions=[dict(role=s["role"], candidate=s["candidate"], decision=r["decision"],
                                parts=len(r["parts"]), sources=len(r["sources"]),
@@ -203,15 +212,18 @@ def perform(study, view, role, original, invoke, feedback=None):
     sig = signature(view)
     # A resumed step must retain its original instructions.
     step = next((s for s in steps if s["role"] == role and s["candidate"] == sig), None)
-    follow_up = step.get("followUp") if step else True
+    # Pilot receipts predate the current prompt. Version 1 restricted existing
+    # documents to previously supplied keys. Version 2 also accepts fresh reads.
+    version = 2 if step is None else step.get("promptVersion", 2 if step.get("followUp") else 1)
+    require(version in (1, 2), "Unknown editorial prompt.", 409)
     previous = None
-    if follow_up and role == "reviewer" and view is not study.state:
+    if version == 2 and role == "reviewer" and view is not study.state:
         position = steps.index(step) if step else len(steps)
         previous = settled(steps[position - 2])["reply"]["corrections"]
-    prompt, schema = request(view, role, original, feedback, follow_up=follow_up, previous=previous)
+    prompt, schema = request(view, role, original, feedback, follow_up=version == 2, previous=previous)
     if step is None:
         require(spent(ledger) < ledger["limit"], "Editorial allowance exhausted.", 409)
-        step = dict(role=role, candidate=sig, limit=1, turns=[], followUp=follow_up, input=digest([prompt,schema]))
+        step = dict(role=role, candidate=sig, limit=1, turns=[], promptVersion=version, input=digest([prompt,schema]))
         steps.append(step)
         ledger.update(status="in-progress", reason=None)
         study.save()
@@ -225,9 +237,14 @@ def perform(study, view, role, original, invoke, feedback=None):
             desk.before_dispatch = lambda: worker.save(sent=True)
         worker.turn("editorial-"+role, role, prompt, schema, seconds=600,
                     research=desk, invoke=invoke)
-    result = settled(step)["reply"]
+    turn = settled(step)
+    require(turn.get("fingerprint") == digest(["editorial-" + role, role, False, prompt, schema,
+                                              "provider-default", "medium"]),
+            "Editorial request fingerprint changed.", 409)
+    result = turn["reply"]
     if role != "author":
-        require(set(result["sources"]) == {key(d) for d in view["agentDocuments"]}
+        require((result["decision"] != "revise" or any(c.strip() for c in result["corrections"]))
+                and set(result["sources"]) == {key(d) for d in view["agentDocuments"]}
                 and set(result["parts"]) == set(schema["properties"]["parts"]["properties"])
                 and all(v.strip() for v in [*result["parts"].values(), *result["sources"].values(),
                                         result["coverage"]]), "Incomplete editorial findings.", 409)

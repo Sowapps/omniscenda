@@ -51,6 +51,10 @@ class CreationStudy(StudyFixture):
                 if research.study.state["role"]=="author":
                     self.assertTrue(data["findings"])
                     revised=data["article"]
+                    extra=research.dispatch("os_read",dict(focus="land",document="https://new.example.org/"))
+                    revised["lead"]["references"].append(next(iter(extra["passages"])))
+                    revised["sources"].append(dict(source=extra["source"],role="primary",
+                                                   assessment="Additional observations."))
                     revised["lead"]["text"]="Un observatoire au fond de la vallée."
                     return revised
                 for doc in data["evidence"].values():
@@ -78,15 +82,39 @@ class CreationStudy(StudyFixture):
             draft = self.cli("run")
             self.assertEqual(draft["phase"],"review")
             self.assertEqual(draft["editorial"]["calls"],0)
-            waiting = self.cli("run","--editorial-budget","1")
+            # Exercise the actual dispatch hook against a disposable server boundary.
+            import model_adapter
+            from types import SimpleNamespace
+            path = study_path(self.home, "general", self.scope["target"])
+            def broken(prompt, schema, model, effort, seconds, *, research, **kwargs):
+                def refused(method, params, notify):
+                    self.assertEqual(method,"turn/start")
+                    self.assertTrue(read_private(path)["editorial"]["steps"][-1]["sent"])
+                    raise InterruptedError
+                model_adapter._Turn("fixture",research=research).run(
+                    SimpleNamespace(request=refused),prompt,schema,effort)
+            with patch("model_adapter.invoke",side_effect=InterruptedError):
+                with self.assertRaises(InterruptedError):
+                    self.cli("run","--editorial-budget","1")
+            self.assertEqual(self.cli("status")["editorial"]["calls"],0)
+            with patch("model_adapter.invoke",side_effect=broken):
+                with self.assertRaises(InterruptedError):
+                    self.cli("run","--editorial-budget","1")
+            failed = self.cli("status")["editorial"]
+            self.assertEqual(failed["calls"],1)
+            with self.assertRaises(Problem):
+                self.cli("run","--editorial-budget","2")
+            waiting = self.cli("run","--editorial-budget","2","--replace-attempt",failed["attempt"])
+            self.assertEqual([a["disposition"] for a in waiting["editorial"]["attempts"]],
+                             ["unsent","replaced","current"])
             self.assertEqual(waiting["editorial"]["reason"],"validation-pending")
             self.assertNotIn("outcome",waiting)
-            held = self.cli("run","--editorial-budget","2")
+            held = self.cli("run","--editorial-budget","3")
             self.assertEqual(held["editorial"]["reason"],"correction-required")
             self.assertNotIn("outcome",held)
             with self.assertRaises(Problem):
                 self.cli("run","--editorial-budget","1")
-            result = self.cli("run","--editorial-budget","5")
+            result = self.cli("run","--editorial-budget","6")
             self.assertEqual(result["editorial"]["roles"],["reviewer","validator","author","reviewer","validator"])
             self.assertEqual((result["phase"],result["calls"]), ("published",1))
             self.assertEqual(self.cli("run"),result)
@@ -96,6 +124,7 @@ class CreationStudy(StudyFixture):
             self.assertEqual(invoke.call_count,6)
         data = read_private(study_path(self.home, "general", self.scope["target"]))
         self.assertEqual(len(data["agentDocuments"]),2)
+        self.assertEqual(len(data["evidence"]),3)
         self.assertEqual(self.cli("handoff", *self.handoff_options())["phase"],"published")
 
     def test_creation_through_cli_and_handoff(self):
