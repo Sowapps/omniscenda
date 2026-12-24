@@ -1,5 +1,9 @@
 # Acquisition policy and scale
 
+## Explain resumption at the point of use
+
+The acquisition manual must distinguish a provider-free source check, a return from a settled incomplete round, and the authority to resume generation. Provide the public services used by the reader and disclose its limitations.
+
 ## Maintain reproducible acceptance cases
 
 Require named regressions for the failure cases observed during real intake, through the [scenario matrix](../../governance/acquisition.md). A missing or malformed test reference must be detected during the documentation check. Live qualification remains separate from deterministic verification.

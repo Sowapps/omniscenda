@@ -1,5 +1,9 @@
 # Acquisition and decisions
 
+## Operating the reader
+
+The [study manual](../../../app/manual/investigate.md) distinguishes non-generating preflight from budgeted resumption and identifies the external index and archive host. Archive and index access do not grant rights to publish.
+
 ## Scenario inventory
 
 The [scenario matrix](../../governance/acquisition.md) includes the observed intake failures. The documentation check requires a unique existing regression for each row and checks its minimum coverage. A successful offline test neither publishes an article nor establishes live completeness.
