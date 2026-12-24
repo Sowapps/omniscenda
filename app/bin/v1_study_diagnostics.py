@@ -82,7 +82,7 @@ def _fingerprint(state):
 def diagnose(state):
     """Count what passed each boundary. No prompts, text, paths or private questions."""
     from v1_investigation import ceiling
-    from v1_research import change_indices, retained
+    from v1_research import change_indices, prior_scope, retained
 
     hosts = defaultdict(lambda: dict(batches=0, legacyBatches=0, outcomes=Counter(),
                                      errors=Counter(), opened=set(), supplied=set(), retained=set()))
@@ -141,10 +141,13 @@ def diagnose(state):
     if (history and report and state.get("rawAssessment") == report
             and state.get("assessmentFingerprint") == _fingerprint(state)):
         changed = set(change_indices(history[-1]["notes"], state.get("assessedNotes", [])))
+    prior = prior_scope(state)
     for i, q in enumerate(report.get("questions", [])):
+        was = prior.get(q["question"])
         basis = accepted.intersection(q["basis"])
         positions = {role: rows.get(key(q["question"]), "missing") for role, rows in roles.items()}
-        questions.append(dict(index=i, essential=q["essential"], retainedBasis=len(basis),
+        questions.append(dict(index=i, essential=q["essential"], previousEssential=was,
+                              scopeChanged=None if was is None else was != q["essential"], retainedBasis=len(basis),
                               changedBasis=len(basis & changed) if changed is not None else None,
                               opinions=positions, resolution=q.get("resolution", "unrecorded")))
     return dict(phase=state["phase"], calls=len(state["turns"]), remaining=ceiling(state)-len(state["turns"]),

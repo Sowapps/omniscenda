@@ -4,6 +4,10 @@
 
 When a commissioned public revision with independent objections needs original literature, the same discovery index used by routed studies should be available on its approved public title. Use only its catalogue translation and approved endpoints. Preserve dedicated and batch identities. Keep all private input out of the query. Repeat only failed or new work. Apply ordinary research, use and publication controls to every edition.
 
+## Explain changes to an existing question
+
+Keep the original commission separate from the research checklist. Reassess the same question against new evidence. Show the previous essential or optional classification to the assessor and flag changes on exact questions. Ask for the specific reason in the finding, including the risk of omitting a newly essential item. Never convert optional further investigation into a requirement solely because information is missing. Preserve material contrary evidence and safety issues. No classification supplies an editorial vote.
+
 ## Target the next correction
 
 A publisher navigation link or a single generic word from a longer subject must not displace a relevant citation. Prioritize unexamined references and passages related to a particular open finding, including public translations. Preserve the supporting passages for reassessment. Keep the matching local, bound retrieval, and distinguish textual overlap from new evidence, coverage and approval. Reproduce the same ranking in the no-generation forecast and the actual correction. Do not demote a lead merely because the same forecast just fetched it. Report what was matched without exposing the private question or text.

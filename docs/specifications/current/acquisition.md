@@ -1,5 +1,9 @@
 # Acquisition and decisions
 
+## Review scope over time
+
+For a repeated question the independent evidence assessor receives its last classification without the old source indices and is asked to justify any change against the commission and safety obligations. The private diagnosis compares exact question strings. The comparison is unknown for an unmatched question. A scope change is a finding for review and cannot provide clearance.
+
 ## Original studies during public revision
 
 A dedicated enrichment with a pinned original, editorial findings and pending research reuses the bounded literature search and complementary selection of routed studies. The public catalogue title supplies the search terms through the existing translation rules. Unrouted creation and unapproved originals cannot trigger this lookup. The private dossier keeps its original identity.

@@ -129,6 +129,8 @@ class Diagnostic(unittest.TestCase):
         notes = [dict(passage=text, url=url, title="Title", origin=url, lens="primary", edition="v1")
                  for text, url in [("Existing fact", ROOT), ("New observation", "https://second.org/fact")]]
         study.save(blind={}, discovery={}, outline={}, notes=[old], rounds=[dict(notes=[old])],
+                   priorAssessments=[dict(questions=[dict(question="A?", essential=False,
+                                                          basis=["test-obsolete-id"])])],
                    editorialNeeds=dict(findings=[dict(role="validator", question="A?", reason="Uncertain",
                                                       claimIds=["test-obsolete-id"])]),
                    consolidated=dict(notes=notes, excluded=[], omissions=[], conflicts=[]))
@@ -146,6 +148,7 @@ class Diagnostic(unittest.TestCase):
             self.assertIs(schema, REASSESS)
             self.assertEqual(role, "validator")
             self.assertEqual(data["changedNoteIndices"], [1])
+            self.assertEqual(data["priorEssential"], [False])
             self.assertNotIn("test-obsolete-id", json.dumps(data))
             prior = [dict(stage="study-old", status="done") for i in range(7)] if staged else []
             worker.save(turns=prior+[dict(stage=stage, role=role, status="done", attempt="new", reply=reply)])
@@ -170,6 +173,16 @@ class Diagnostic(unittest.TestCase):
         self.assertIsNone(diagnose(study.state)["questions"][0]["changedBasis"])
         sources[1]["permitted"] = False
         self.assertEqual(public_status(study.state)["questionsWithBasis"], 0)
+
+    def test_scope_transition_requires_same_question(self):
+        old = [dict(question=q, essential=v) for q,v in [("A?",False),("B?",True),("C?",True)]]
+        current = [dict(question=q, essential=v, basis=[]) for q,v in [
+            ("B?",False), ("A?",True), ("C revised?",True), ("C?",True)]]
+        self.study.save(priorAssessments=[dict(questions=old)], assessment=dict(questions=current))
+        rows = diagnose(self.study.state)["questions"]
+        self.assertEqual([r["previousEssential"] for r in rows], [True, False, None, True])
+        self.assertEqual([r["scopeChanged"] for r in rows], [True, True, None, False])
+        self.assertFalse(diagnose(self.study.state)["coverage"]["published"])
 
     def test_preserve_editorial_budget(self):
         self.study.save(turns=[dict(stage="study-"+str(i),status="done") for i in range(3)])
