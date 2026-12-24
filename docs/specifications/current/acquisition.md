@@ -1,5 +1,9 @@
 # Acquisition and decisions
 
+## Research provider boundary
+
+The [Codex adapter](../../../app/manual/provider.md) can retain the ordinary file-backed login with a separate disposable client configuration. Readiness opens an isolated thread without a model prompt. A web invocation requires its own live search receipts. Source approval and the local execution sandbox remain separate controls.
+
 ## Revision provenance
 
 The offline revision-audit.py tool validates the reference tree and matches individual editions to approved application decisions by exact title, lead, headed prose and predecessor. It distinguishes imports, direct submissions and linked jobs. An absent or ambiguous match stays unresolved. Its whitespace counts exclude headings and structured fields. Its instruction scan identifies review candidates only. Run with repeated --ledger paths to private receipt directories. Keep its JSON private. Neither a programme name nor an approval proves online research.

@@ -8,19 +8,32 @@ Use Linux with procfs, util-linux (prlimit), DNS and a trusted CA store. Install
 
 | Worker environment | Value |
 |---|---|
-| OS_MODEL_AUTH_FILE | Absolute canonical path to a private auth.json owned by the worker with no group or other access. Use an account authorized for the workload. |
+| OS_MODEL_LOGIN | Set to `native` to use the authorized worker's existing file-backed Codex ChatGPT login. Leave unset for an explicitly provisioned service identity. |
+| OS_MODEL_AUTH_FILE | For service mode, absolute canonical path to a private auth.json owned by the worker with no group or other access. Unset this variable entirely in native mode. |
 | OS_MODEL_NAME | Approved model to probe and to use whenever a role selects provider-default. Explicit role choices stay fixed. |
 | OS_MODEL_STOP_PERCENT | Optional integer from 1 to 100. Stop when any reported window reaches it. Default 100. |
 
 The operator must verify that paid overage and extra credits are disabled. The adapter neither buys credits nor requests a quota reset. A service key and a job authorization are separate from provider sign-in. Never mount a developer home or grant the web service privileged container access.
 
-The trusted client runs under a dedicated worker account. The adapter uses a private temporary home and exposes the selected identity through a sealed in-memory descriptor. No developer profile is copied. Changes to this disposable identity do not update the source. Renew service credentials separately when needed. Use a disposable worker account with a memory-backed private temporary filesystem. Abrupt termination may leave client-generated state there. The execution deadline excludes bounded shutdown and reaping (up to eight seconds each). The native thread must be ephemeral, read-only and tool-free, with no tool network, workspace environment or approval requests. The client itself needs network access to the provider. The worker account and its filesystem permissions remain a separate administrative boundary.
+The trusted client runs under the authorized worker account in a private temporary home and working directory. In service mode the adapter exposes the selected identity through a sealed in-memory descriptor. Renew service credentials separately when needed.
+
+In native mode the adapter gives Codex a symbolic link from its temporary home to `$HOME/.codex/auth.json`. Codex owns credential access and any ordinary refresh of that login. The adapter uses the path from the worker environment without opening, inspecting or copying the target. Native mode supports the standard file store at that location. Custom Codex homes and keyring-only logins require separate provisioning. Codex loads its settings and writes its local run state in the disposable tree.
+
+Use a memory-backed private temporary filesystem. Abrupt termination may leave client-generated state there. The execution deadline excludes bounded shutdown and reaping (up to eight seconds each). The thread is ephemeral and read-only with no local shell, plugins, MCP, workspace environment, tool network or approval requests. The client itself needs network access to the provider. The worker account and its filesystem permissions remain a separate administrative boundary.
 
 ## Check and run
 
 From app/ use `python3 -B bin/model_adapter.py` for availability. It checks the configured client, isolated thread, account and reported quota without sending a model prompt. Exit 0 means the checks passed. Exit 2 reports a blocker. An unconfigured worker performs no client call.
 
-The [runner](runner.md) and research worker share this adapter. Only approved passages may enter the prompt. The application validates the mandate and evidence rights. Each invocation checks quota again, uses an ephemeral read-only thread without tools and validates JSON against the requested schema. An answer is a proposal subject to review. Inspect job receipts before repeating interrupted work. An unknown charge or missing result needs reconciliation.
+The [runner](runner.md) and research worker share this adapter. Only approved passages may enter the prompt. The application validates the mandate and evidence rights. Each invocation checks quota again and validates JSON against the requested schema. Existing callers use the supplied evidence with search disabled. An answer is a proposal subject to review. Inspect job receipts before repeating interrupted work. An unknown charge or missing result needs reconciliation.
+
+## Explicit live public search
+
+An application caller with public research authority can pass `web=True, searches=events` to `invoke`, where `events` is a list. Only send inputs eligible for public research. The adapter clears the list at the start of the call and returns the structured answer through its ordinary return value. The search uses the Codex native route with live mode requested and checked, within the same isolated thread settings. The adapter accepts at most eight distinct observed Web actions and limits query and URL sizes. The existing deadline and wire limits still apply.
+
+Each event carries `type` (`webSearch`), `action` (`search`, `openPage`, `findInPage`, `other` or null), `status` (`started` or `completed`), `queries` and `urls`. The latter two fields come from bound Codex item observations. URLs are taken from open and find actions and from structured result entries with an eligible top-level `url`, where present. Search actions can provide queries with no URLs. Item IDs, excerpts, page content and find patterns stay out of the list. A completed item reports the Codex lifecycle and does not establish source availability, authority or reuse rights.
+
+The adapter rejects a completed turn without a completed search query, including when the answer contains apparent citations. It preserves observed evidence and usage from a confirmed completed search turn when later answer validation fails. Early protocol failures may leave consumption unknown. URL checks reject obviously private or invalid destinations from event data without resolving hostnames. The provider performs the live requests. The adapter can stop consuming an over-limit stream after observing it. Host qualification must establish actual live search under isolation before use.
 
 ## Optional turn telemetry
 
@@ -38,4 +51,4 @@ A field is `null` when its measurement is unavailable. The context counters desc
 
 Quota windows continue to measure account capacity. The existing usage mapping continues to carry aggregate turn token counters and confirmed requests for accounting. W10, G05 and research receipts keep their existing formats. The optional development monitor can store a local copy of selected numeric observations by attempt. The application never relies on that copy for accounting.
 
-The offline provider test supplies synthetic protocol events. It does not qualify a subscription, a deployment or the quality of research.
+The offline provider test supplies synthetic protocol events. Subscription, deployment and research quality require live qualification.

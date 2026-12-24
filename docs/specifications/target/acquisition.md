@@ -1,5 +1,9 @@
 # Acquisition policy and scale
 
+## Research provider boundary
+
+Keep web activity confined to explicitly commissioned research. An available account cannot substitute for observed search, consultation and independent evaluation. Keep provider receipts separate from public references.
+
 ## Revision provenance
 
 Preserve the distinction between an applied decision and an observed autonomous search. Compare the lead, prose, structured material and relationships separately. Preserve attribution when moving an edition to history. An old single-assertion submission format and bounded transport must never dictate the depth of a commissioned article.

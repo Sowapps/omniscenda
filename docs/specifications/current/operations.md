@@ -8,7 +8,7 @@ The [supervisor](../../../tools/dev/agents/README.md) runs bounded native Codex 
 
 ## Acquisition client
 
-Use the platform root and the same absolute private `OS_PRIVATE_HOME` as the service. In addition to the application dependencies, use Python 3.12+ with PyYAML. The [native acquisition provider](../../../app/manual/provider.md) requires Linux, prlimit and Codex 0.179.0. Select a dedicated owner-only credential with `OS_MODEL_AUTH_FILE`. Only the client receives an immutable descriptor for the selected identity. The native read-only thread must confirm that its tools have no network access and its environment list is empty. A private temporary client home is discarded after each call. There is no API billing fallback.
+Use the platform root and the same absolute private `OS_PRIVATE_HOME` as the service. In addition to the application dependencies, use Python 3.12+ with PyYAML. The [native acquisition provider](../../../app/manual/provider.md) requires Linux, prlimit and Codex 0.179.0. Use the authorized file-backed Codex login with `OS_MODEL_LOGIN=native` or select a dedicated owner-only credential with `OS_MODEL_AUTH_FILE` for sealed descriptor staging. Combining them is invalid. The adapter only enables native live search for explicit research turns and requires a completed search event. The native read-only thread must confirm that its tools have no network access and its environment list is empty. A private temporary client home is discarded after each call. There is no API billing fallback.
 
 ## Engineering forecasts
 
