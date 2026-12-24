@@ -1,5 +1,13 @@
 # Acquisition policy and scale
 
+## Acquisition through correction
+
+Operator priority, 24 December. Obtain the requested knowledge through the application. The source assessment identifies usable evidence and gaps. A request for changes must reach the writer, including when a prior assessment stopped before drafting. Do not require a complete article before drafting. Reuse attributed work and let the writer revise and the independent reviewer reassess until agreement. Distinguish incomplete evidence, actual rights or safety exclusions, specialist extensions, disputed measurements and supported findings. Avoid inventing facts or padding. Keep final independent review and validation, authority, original provenance and reuse checks. A pause is unfinished work.
+
+Qualify both a new French subject and an existing revision from the normal application request without externally supplied research. Require duplicate prevention, revision-specific turns, bounded costs, durable feedback and safe continuation on interruption, temporary provider unavailability and expiry. Resource limits apply to attempts and batches, never as targets for factual depth. Do not repeat a settled charge, drop findings, clear a veto by relabelling it or silently extend authority. Tests must distinguish multiple revisions from duplicate dispatch.
+
+For the requested clinical scope, OS discovers appropriate sources, original studies and applicable current recommendations, checks their identity, permission and scope and determines subject decomposition itself. Cover cardiology and the European Society of Cardiology, low back pain, severity, intervention criteria and management algorithms across all valve disease types. Keep sources, applicable populations, versions, dates, units and uncertainty attached to claims. Provide cited educational information, never patient-specific advice. Replace unavailable sources and avoid copying or transforming restricted guidelines. Review against independent comparisons outside the acquisition. Confirm actual creation, search, history, Markdown, installed delivery and restore. Count covered requests and accepted articles separately.
+
 ## Original reports linked by publishers
 
 Follow relevant references from reviewed material. Prioritize untried documents. On repair require new topical evidence before another paid turn, ignore cosmetic changes and preserve earlier supporting passages when still verifiable. Preserve publisher restrictions. Apply the existing media isolation, page and resource limits to optional PDF research. Retain locators and evidence digests, never serve the downloaded file as an asset or keep publisher text as a private note. Decline unsupported inputs without disabling HTML discovery. Require the same independent verification as for any other document.
@@ -23,14 +31,6 @@ Measure the grouping benefit on actual authorizations. A clean overlap check alo
 ## Commission budgets and production efficiency
 
 Distinguish the experimental ceiling of a single pilot from production budgets. Minimize model calls per approved revision. Discover and screen public sources with application code first, group overlapping research, reuse attributable completed work, stop retries without substantive new evidence and reserve separate final judgments. Count failures. Measure token use and latency by stage, keep missing provider observations explicit, and qualify typical costs against actual accepted results before broad activation. An explicit budget amendment must preserve the initial authorization, exact subject and all earlier charges. A hold never clears through a budget change alone.
-
-## Independent clearance before drafting
-
-Keep primary attribution and sufficiency separate. The first-hand classification is still a review judgement. Test mismatched clearance, missing originals and unresolved contradictions even with affirmative votes. Require a live approved outcome before expanding to further subjects.
-
-## Independent evidence checks and progress
-
-Keep the hold until essential gaps are resolved. Validate all source editions and retained notes independently, including significant measurements in tables. A refusal proves the control ran. Live approval and delivery require separate evidence. Keep oversized assignments and insufficient budgets visible without dropping questions or bypassing verification.
 
 ## Research worker and source assessment
 

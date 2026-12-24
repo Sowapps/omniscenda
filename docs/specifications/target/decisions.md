@@ -1,5 +1,9 @@
 # Evidence and oversight
 
+## Revision feedback
+
+Return specific findings to the author. Evaluate the latest draft on its merits, with independent checks of the lead and complete record. An incomplete draft is private. Preserve the review of each superseded version. Do not reuse stale votes for a revised draft. A final adverse verdict prevents publication of that version. Distinguish changes requested, authority withdrawal, irrecoverable execution faults and published decisions. Exercise multiple corrections, interrupted work and duplicate submission.
+
 ## Local research feedback
 
 Check attempt recovery and signal recurrence against the durable local journal. Ensure every role can report weak evidence, instructions or tools even on a successful generation. Qualify held and published views independently.
