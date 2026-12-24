@@ -8,6 +8,9 @@ from v1_agent_research import (ResearchDesk, assignment, selected_documents, evi
 from v1_note_composition import project, review, validate
 
 
+REPLACEABLE = {"author-rejected", "incomplete-inspection", "incomplete-findings"}
+
+
 def key(doc):
     return doc["bibliography"].get("pmc") or doc["bibliography"]["key"]
 
@@ -58,6 +61,7 @@ class Opinion(Investigation):
 
 def manuscript(state):
     """The first turn remains immutable. A revision carries its own actual author response."""
+    require(state.get("editorial"), "Missing editorial ledger.", 409)
     view = state
     for step in state["editorial"]["steps"]:
         if step["role"] == "author":
@@ -112,7 +116,7 @@ def checked_claims(view, original):
     return claims
 
 
-def request(view, role, original, feedback=None, *, follow_up=False, previous=None):
+def request(view, role, original, feedback=None, *, follow_up=False, previous=None, exhaustive=False):
     answer = view["turns"][0]["reply"]
     docs = {key(d):dict(address=d["url"], title=d["title"], passages=d["passages"])
             for d in view["agentDocuments"]}
@@ -169,6 +173,9 @@ def request(view, role, original, feedback=None, *, follow_up=False, previous=No
         if previous is not None:
             payload["previousRequests"] = previous
             task += "Check each previous request against the revision, then assess it independently."
+    if exhaustive and role != "author":
+        task += (" Open every cited source and check every cited passage using os_read before "
+                 "approving. If a cited passage is missing, retrieve it before giving an opinion.")
     return canonical(dict(task=task, **payload)), schema
 
 
@@ -192,7 +199,7 @@ def recover_turn(study):
     if not step["turns"]:
         return
     turn, = step["turns"]
-    incomplete = ledger.get("reason") == "incomplete-inspection"
+    incomplete = ledger.get("reason") in REPLACEABLE
     if turn["status"] == "done" and not incomplete:
         return
     if step.get("sent") is False and not turn.get("usage", {}).get("requests") and not incomplete:
@@ -201,6 +208,8 @@ def recover_turn(study):
         require(getattr(study, "replace_attempt", None) == turn.get("attempt") and turn.get("attempt")
                 and spent(ledger) < ledger["limit"], "Reconcile the editorial attempt before replacement.", 409)
         bucket = "retired"
+    if incomplete:
+        step["rejection"] = ledger["reason"]
     ledger.setdefault(bucket, []).append(ledger["steps"].pop())
     ledger.update(status="pending", reason=None)
     study.save()
@@ -214,13 +223,14 @@ def perform(study, view, role, original, invoke, feedback=None):
     step = next((s for s in steps if s["role"] == role and s["candidate"] == sig), None)
     # Pilot receipts predate the current prompt. Version 1 restricted existing
     # documents to previously supplied keys. Version 2 also accepts fresh reads.
-    version = 2 if step is None else step.get("promptVersion", 2 if step.get("followUp") else 1)
-    require(version in (1, 2), "Unknown editorial prompt.", 409)
+    version = 3 if step is None else step.get("promptVersion", 2 if step.get("followUp") else 1)
+    require(version in (1, 2, 3), "Unknown editorial prompt.", 409)
     previous = None
-    if version == 2 and role == "reviewer" and view is not study.state:
+    if version >= 2 and role == "reviewer" and view is not study.state:
         position = steps.index(step) if step else len(steps)
         previous = settled(steps[position - 2])["reply"]["corrections"]
-    prompt, schema = request(view, role, original, feedback, follow_up=version == 2, previous=previous)
+    prompt, schema = request(view, role, original, feedback, follow_up=version >= 2,
+                             previous=previous, exhaustive=version >= 3)
     if step is None:
         require(spent(ledger) < ledger["limit"], "Editorial allowance exhausted.", 409)
         step = dict(role=role, candidate=sig, limit=1, turns=[], promptVersion=version, input=digest([prompt,schema]))
@@ -243,11 +253,13 @@ def perform(study, view, role, original, invoke, feedback=None):
             "Editorial request fingerprint changed.", 409)
     result = turn["reply"]
     if role != "author":
-        require((result["decision"] != "revise" or any(c.strip() for c in result["corrections"]))
+        complete = ((result["decision"] != "revise" or any(c.strip() for c in result["corrections"]))
                 and set(result["sources"]) == {key(d) for d in view["agentDocuments"]}
                 and set(result["parts"]) == set(schema["properties"]["parts"]["properties"])
                 and all(v.strip() for v in [*result["parts"].values(), *result["sources"].values(),
-                                        result["coverage"]]), "Incomplete editorial findings.", 409)
+                                        result["coverage"]]))
+        if not complete:
+            return None
     return result
 
 
@@ -337,6 +349,8 @@ def cycle(study, team, config, budget, *, invoke=None, original=None, existing=F
         else:
             mechanical = None
         verdict = perform(study, view, "reviewer", original, invoke)
+        if verdict is None:
+            return hold(study, "incomplete-findings")
         if verdict["decision"] == "approve" and not verdict["corrections"] and not mechanical:
             reviewer = next(s for s in ledger["steps"] if s["role"] == "reviewer" and s["candidate"] == sig)
             if not inspected(reviewer, view):
@@ -345,6 +359,8 @@ def cycle(study, team, config, budget, *, invoke=None, original=None, existing=F
                     s["candidate"] == sig and s["role"] == "validator" for s in ledger["steps"]):
                 return hold(study, "validation-pending")
             verdict = perform(study, view, "validator", original, invoke)
+            if verdict is None:
+                return hold(study, "incomplete-findings")
             if verdict["decision"] == "approve" and not verdict["corrections"]:
                 if not inspected(ledger["steps"][-1], view):
                     return hold(study, "incomplete-inspection")
@@ -354,7 +370,15 @@ def cycle(study, team, config, budget, *, invoke=None, original=None, existing=F
         if not correction and budget - spent(ledger) < 3:
             return hold(study, "correction-required")
         perform(study, view, "author", original, invoke, dict(editorial=verdict, mechanical=mechanical))
-        view = revised(view, correction or ledger["steps"][-1])
+        step = correction or ledger["steps"][-1]
+        try:
+            view = revised(view, step)
+            require(signature(view) not in seen, "Repeated manuscript.", 409)
+        except Problem as exc:
+            # A settled but unusable correction is not an editorial veto or a free retry.
+            require(step is ledger["steps"][-1], "Changed earlier correction.", 409)
+            step["rejectedBecause"] = str(exc)
+            return hold(study, "author-rejected")
     sig = signature(view)
     ledger.update(status="approved", candidate=sig, approval=digest([sig,principals,ledger["steps"]]))
     opinions = approvals(state, view)

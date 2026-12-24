@@ -115,12 +115,12 @@ def public_status(state, *, local=False):
             if state.get("export"):
                 summary["handoff"] = state["export"]["status"]
     if state.get("editorial"):
-        from v1_editorial import summary as editorial_summary
+        from v1_editorial import REPLACEABLE, summary as editorial_summary
         summary["editorial"] = editorial_summary(state)
         if local and state["editorial"]["steps"]:
             latest = state["editorial"]["steps"][-1]
             if latest["turns"] and (latest["turns"][0]["status"] != "done"
-                    or state["editorial"].get("reason") == "incomplete-inspection"):
+                    or state["editorial"].get("reason") in REPLACEABLE):
                 summary["editorial"]["attempt"] = latest["turns"][0]["attempt"]
         if "composition" in summary:
             summary["composition"]["audit"] = summary["editorial"]["status"]

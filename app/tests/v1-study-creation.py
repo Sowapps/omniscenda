@@ -114,14 +114,36 @@ class CreationStudy(StudyFixture):
             self.assertNotIn("outcome",held)
             with self.assertRaises(Problem):
                 self.cli("run","--editorial-budget","1")
-            result = self.cli("run","--editorial-budget","6")
+            def invalid(*args, **kwargs):
+                response=author(*args,**kwargs)
+                response["sources"].pop()
+                return response
+            with patch("model_adapter.invoke",side_effect=invalid):
+                invalidated = self.cli("run","--editorial-budget","6")
+            self.assertEqual(invalidated["editorial"]["reason"],"author-rejected")
+            self.assertNotIn("outcome",invalidated)
+            with self.assertRaises(Problem):
+                self.cli("run","--editorial-budget","7")
+            def skip_one(*args,**kwargs):
+                if kwargs["research"].study.state["role"]=="author":
+                    return author(*args,**kwargs)
+                with patch.object(kwargs["research"],"dispatch",return_value={}):
+                    return author(*args,**kwargs)
+            with patch("model_adapter.invoke",side_effect=skip_one):
+                incomplete = self.cli("run","--editorial-budget","7","--replace-attempt",
+                                      invalidated["editorial"]["attempt"])
+            self.assertEqual(incomplete["editorial"]["reason"],"incomplete-inspection")
+            self.assertNotIn("outcome",incomplete)
+            result = self.cli("run","--editorial-budget","8","--replace-attempt",
+                              incomplete["editorial"]["attempt"])
+            self.assertEqual(result["editorial"]["calls"],8)
             self.assertEqual(result["editorial"]["roles"],["reviewer","validator","author","reviewer","validator"])
             self.assertEqual((result["phase"],result["calls"]), ("published",1))
             self.assertEqual(self.cli("run"),result)
             self.assertEqual(self.cli("agent"),result)
             with self.assertRaises(Problem):
                 self.cli("run", title="Different commission")
-            self.assertEqual(invoke.call_count,6)
+            self.assertEqual(invoke.call_count,5)
         data = read_private(study_path(self.home, "general", self.scope["target"]))
         self.assertEqual(len(data["agentDocuments"]),2)
         self.assertEqual(len(data["evidence"]),3)
