@@ -1,5 +1,9 @@
 # Acquisition policy and scale
 
+## Transient publisher timeouts
+
+When verification of an already selected source times out, permit one additional bounded read of the missing address under the same publisher rules. Never retry a publisher denial, a rate limit, DNS, a TLS failure, a changed edition or an ineligible licence through this path. Do not spend a provider request for this check.
+
 ## Reading a batch during and after dispatch
 
 A read must neither allocate an unprepared subject nor require another execution grant. Preserve the same request, subject and reservation checks during concurrent status reads. A created subject remains readable and transferable after the title is present. Reject another creation attempt on that title.

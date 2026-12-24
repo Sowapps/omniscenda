@@ -114,6 +114,25 @@ class Adverse(unittest.TestCase):
             self.assertFalse(study.bind_notes([bad], [event]))
         self.assertIsNone(study.address("https://127.0.0.1/"))
 
+    def test_retry_only_verification_timeouts(self):
+        from unittest.mock import patch
+        from v1_library import recheck
+        from v1_core import digest
+        text = "One isolated synthetic observation of a weather event."
+        note = dict(self.notes[0], document="v1", segments=[0], segmentDigests=[digest(["1", text])])
+        def retrieve(study, urls):
+            prior = study.state.get("consultations", [])
+            study.save(consultations=prior+[dict(requests=urls, errors={error:1})])
+            if len(prior) == 1:
+                return [dict(url=note["url"], document="v1", paragraphs=[("1", text)])]
+            return []
+        with self.open(6) as run, patch("v1_library.retrieve", side_effect=retrieve) as call:
+            for error in ("http-403", "http-429", "transport-tls", "transport-dns", "transport-timeout"):
+                run.save(consultations=[])
+                call.reset_mock()
+                self.assertEqual(recheck(run, [note]), None if error == "transport-timeout" else "changed")
+                self.assertEqual(call.call_count, 2 if error == "transport-timeout" else 1)
+
     def test_recheck_ignores_cache(self):
         from unittest.mock import patch
         from v1_library import recheck

@@ -333,8 +333,18 @@ def recheck(study, notes):
     urls = iter(dict.fromkeys(n["url"] for n in notes))
     pages = {}
     while batch := list(islice(urls, 4)):
+        before = len(study.state.get("consultations", []))
         for page in retrieve(study, batch):
             pages[page["url"]] = page
+        retry = []
+        for record in study.state.get("consultations", [])[before:]:
+            absent = [u for u in record["requests"] if u not in pages]
+            if (set(record["errors"]) == {"transport-timeout"}
+                    and record["errors"]["transport-timeout"] == len(absent)):
+                retry.extend(absent)
+        if retry:
+            for page in retrieve(study, retry):
+                pages[page["url"]] = page
     study.review_pages = pages
     return check_selection(pages, notes)
 

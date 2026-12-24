@@ -1,5 +1,9 @@
 # Acquisition and decisions
 
+## Reading a selected edition
+
+On a second verification pass OS retries only missing addresses whose sole observed failure was a transport timeout. The extra read cannot use cached text or override a changed document, crawler restriction, DNS or TLS failure. The original source assessment still checks the resulting selection.
+
 ## Batch observation
 
 Status and metrics verify the recorded reservation and use the read-only study snapshot. They do not lock the child dispatcher. The handoff can reach the original publication receipt when the title already exists. Only prepare reserves a new subject.
