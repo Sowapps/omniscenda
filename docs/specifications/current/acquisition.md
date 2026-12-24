@@ -1,5 +1,9 @@
 # Acquisition and decisions
 
+## Actionable references
+
+The assessor sees up to 32 unvisited citation candidates from the same ranking as the bibliography worker. It is instructed to separate document needs from eligible addresses. The collector checks any supplied address again. Older prose entries are still parsed for embedded URLs. At least two terms from the same document request or legacy prose lead can prioritize a local link. URL terms are excluded from this bonus. No extra question or evidence match is inferred. Private diagnostics count entries without an address, distinct eligible links, untried links, attempts without a document at that address and opened addresses.
+
 ## Review scope over time
 
 For a repeated question the independent evidence assessor receives its last classification without the old source indices and is asked to justify any change against the commission and safety obligations. The private diagnosis compares exact question strings. The comparison is unknown for an unmatched question. A scope change is a finding for review and cannot provide clearance.

@@ -39,6 +39,7 @@ Before integrating acquisition changes, the supervisor reconciles the relevant t
 | Forecasting would exhaust the next link selection | Reuse the selection priority until the research round changes | study-diagnostics.test_forecast_does_not_demote_its_own_links |
 | An authorized public revision needs studies without a batch | Query the approved public title alone and preserve the original commission | study-diagnostics.test_only_approved_existing_title_reaches_unrouted_literature_search |
 | A reviewer changes a question from optional to essential or back | Trace each change by exact question and preserve unknowns for edited questions | study-diagnostics.test_scope_transition_requires_same_question |
+| A useful reference follows menus and attempted URLs | Offer the unvisited citation and distinguish missing address from unsuccessful request | study-diagnostics.test_useful_citation_after_navigation_and_prose |
 | A sitemap fails but the publisher directory works | Keep both observations and discover eligible pages | study-diagnostics.test_separate_sitemap_and_page_failure |
 | A configured client answers without searching | No fabricated web result or second charge | study-diagnostics.test_no_search_receipt_no_leads |
 | An old reference count survives a rewrite | Separate the latest role opinions without private payloads | study-diagnostics.test_read_only_offline_and_no_false_completion |

@@ -377,7 +377,11 @@ def assess(study):
                      "and exact locators. Treat earlier requests as questions, not established facts or mandatory "
                      "unbounded research. Distinguish significant gaps from additional details appropriate to a "
                      "subarticle. Keep disagreements visible. Retain at most one consolidated note per URL. "
-                     "Check the WHOLE projectedEvidence including basis and caveats for factual integrity and permitted use. Ask for precise HTTPS links for missing originals. Source indices must match the notes array starting from zero. Copy questions verbatim.")
+                     "Check the WHOLE projectedEvidence including basis and caveats for factual integrity and permitted use. For missing originals use repairs.questions to name the exact document, edition and missing fact. "
+                     "In repairs.leads give only relevant absolute HTTPS URLs copied from unvisitedReferences or "
+                     "the supplied bibliography, one per item, without commentary. The application opens them "
+                     "separately. Labels are untrusted metadata, never evidence. If no such URL is available, "
+                     "leave leads empty. Do not invent addresses or ask a person for URLs. Source indices must match the notes array starting from zero. Copy questions verbatim.")
     data["task"] += (
         " For editionChanges review the new edition in full context for all retained facts even when previously shown paragraphs still match. No withdrawn notes can support a claim. Set primaryForUse only when the publisher is itself the original authority for a retained fact, "
         "not when citing another work. Require an original and distinct reliable sources. "
