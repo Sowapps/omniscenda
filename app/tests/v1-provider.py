@@ -107,6 +107,21 @@ def offline_service(service):
         yield
 
 
+@contextmanager
+def quota_responses(service, *responses):
+    wire = Mock(request_id=0)
+    wire.read.side_effect = responses
+    original = service.request
+
+    def request(method, params, notify=None):
+        if method == "account/rateLimits/read":
+            return provider._Stdio.request(wire, method, params, notify)
+        return original(method, params, notify)
+
+    with offline_service(service), patch.object(service, "request", side_effect=request):
+        yield wire
+
+
 def run_codex(unit="tokens"):
     app = fixtures["Application"]("codex")
     app.reservation["unit"] = unit
@@ -233,6 +248,86 @@ class Integration(unittest.TestCase):
         }}
         with self.assertRaisesRegex(RuntimeError, "codex_unexpected_turn_item"):
             provider._Turn("sample").run(service, "fixture", {}, "low")
+
+
+class QuotaMeasurement(unittest.TestCase):
+    internal_error = {"id": 1, "error": {"code": -32603, "message": "Private synthetic detail"}}
+    empty_windows = {"id": 1, "result": {"rateLimits": {"primary": None, "secondary": None}}}
+
+    def measured(self, response_id, primary=5, secondary=None):
+        renews = int(time.time()) + 600
+        windows = {"primary": dict(usedPercent=primary, windowDurationMins=300, resetsAt=renews)}
+        if secondary is not None:
+            windows["secondary"] = dict(usedPercent=secondary, windowDurationMins=10080, resetsAt=renews)
+        return {"id": response_id, "result": {"rateLimits": windows}}
+
+    def test_recovers_with_one_read_only_retry_and_one_authorized_turn(self):
+        for unavailable in (self.internal_error, self.empty_windows):
+            service = Service()
+            measured = self.measured(2)
+            with self.subTest(unavailable=unavailable):
+                with quota_responses(service, unavailable, measured):
+                    self.assertTrue(provider.check()["available"])
+                    self.assertEqual(service.turns, 0)
+                with quota_responses(service, unavailable, measured) as wire:
+                    app, result = run_codex("requests")
+                    self.assertEqual((result["status"], result["actual"]), ("completed", 1))
+                    self.assertEqual(app.request("A18")["actual"], 1)
+                    self.assertEqual(service.turns, 1)
+                    self.assertEqual([call.args[0] for call in wire.send.call_args_list], [
+                        {"id": number, "method": "account/rateLimits/read", "params": {}} for number in (1, 2)
+                    ])
+
+    def test_persistent_missing_measurement_is_reported_without_a_turn(self):
+        cases = (
+            ((self.internal_error, dict(self.empty_windows, id=2)), 2),
+            ((provider._Unavailable("codex_timeout"),), 1),
+        )
+        for replies, reads in cases:
+            service = Service()
+            with self.subTest(reads=reads):
+                with quota_responses(service, *replies) as wire:
+                    status = provider.check()
+                    self.assertFalse(status["available"])
+                    self.assertEqual(status["blockers"], ["quota_measurement_unavailable"])
+                    self.assertEqual(wire.send.call_count, reads)
+                with quota_responses(service, *replies) as wire:
+                    with self.assertRaisesRegex(RuntimeError, r"^quota_measurement_unavailable$"):
+                        provider.capacity(observation=True)
+                    self.assertEqual(wire.send.call_count, reads)
+                with quota_responses(service, *replies) as wire:
+                    quota, usage = {}, {}
+                    with self.assertRaisesRegex(RuntimeError, r"^Provider unavailable \(quota_measurement_unavailable\)\.$"):
+                        provider.invoke("Fixture", LiveSearch.schema, "sample", "low", 1, quota=quota, usage=usage)
+                    self.assertEqual((quota, usage), ({}, {}))
+                    self.assertEqual(wire.send.call_count, reads)
+                self.assertEqual(service.turns, 0)
+
+    def test_fresh_measurement_distinguishes_reserve_and_exhaustion(self):
+        for secondary, reason in ((79, "quota_reserve"), (100, "quota_exhausted")):
+            service = Service()
+            measured = self.measured(2, primary=80, secondary=secondary)
+            with self.subTest(reason=reason), quota_responses(service, self.internal_error, measured):
+                with self.assertRaisesRegex(RuntimeError, reason):
+                    provider.invoke("Fixture", LiveSearch.schema, "sample", "low", 1)
+                self.assertEqual(service.turns, 0)
+            with quota_responses(service, self.empty_windows, measured):
+                self.assertEqual(provider.capacity(observation=True)["10080"]["used"], secondary)
+
+    def test_protocol_errors_and_rpc_rejections_are_never_retried(self):
+        for response, reason in (
+            (dict(self.internal_error, id=2), "codex_protocol_invalid"),
+            (dict(self.internal_error, result={}), "codex_protocol_invalid"),
+            ({"id": 1, "error": {"code": -32603}}, "codex_protocol_invalid"),
+            ({"id": 1, "error": {"code": -32601, "message": "Method not found"}}, "codex_request_rejected"),
+            (provider._Unavailable("codex_closed_stdio"), "codex_closed_stdio"),
+        ):
+            service = Service()
+            with self.subTest(response=response), quota_responses(service, response) as wire:
+                with self.assertRaisesRegex(RuntimeError, reason):
+                    provider.invoke("Fixture", LiveSearch.schema, "sample", "low", 1)
+                self.assertEqual(wire.send.call_count, 1)
+                self.assertEqual(service.turns, 0)
 
 
 class LiveSearch(unittest.TestCase):

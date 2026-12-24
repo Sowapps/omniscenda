@@ -1,15 +1,24 @@
-# Research-led enrichment
+# Research-led investigation
 
-This local worker operates on a single authorized French title and pinned edition. It uses a dedicated instance with application identities for authorship, source verification, assessment, validation and execution. Every role uses the same configured [model client](provider.md) in independent sessions. No application role gets a client credential or a shell. Only a trusted local operator with custody of the dedicated instance can commission it. Ordinary site readers and supervisors cannot enable this path through public forms.
+This local worker creates an article for one authorized French title or enriches a pinned edition. It uses a dedicated instance with application identities for authorship, source verification, assessment, validation and execution. Every role uses the same configured [model client](provider.md) in independent sessions. No application role gets a client credential or a shell. Only a trusted local operator with custody of the dedicated instance can commission it. Ordinary site readers and supervisors cannot enable this path through public forms.
 
-From the application directory, use Python 3.12 or later and the normal installation dependencies. Supply the same absolute private directory, public article ID, positive revision, exact title and authorized request count for every action.
+From the application directory, use Python 3.12 or later and the normal installation dependencies. Supply the same absolute private directory, identifier, revision, exact title and authorized request count for every action.
+
+For creation, set `--revision 0` and give `--id` a commission identifier. The application assigns the public article ID when the ordinary campaign applies its first approved edition. The worker refuses a title that matches an existing reader title after normalization. The editorial roles assess a standalone lead and article drawn from the verified notes. The `--review-original` option is rejected for creation.
+
+```sh
+python3 -IB bin/investigate.py prepare --home "$INSTANCE" --id "$COMMISSION" --revision 0 --title "$TITLE" --budget "$LIMIT"
+python3 -IB bin/investigate.py run --home "$INSTANCE" --id "$COMMISSION" --revision 0 --title "$TITLE" --budget "$LIMIT"
+```
+
+For enrichment, supply the public article ID and its positive revision. Use the review switch only with permission to process the original article. Without this authority, stop at the study stage.
 
 ```sh
 python3 -IB bin/investigate.py prepare --home "$INSTANCE" --id "$ARTICLE" --revision "$REVISION" --title "$TITLE" --budget "$LIMIT"
 python3 -IB bin/investigate.py run --home "$INSTANCE" --id "$ARTICLE" --revision "$REVISION" --title "$TITLE" --budget "$LIMIT" --review-original
 ```
 
-Preparation provisions only a new instance and verifies the original title and revision. It refuses to adopt an unrelated installation. The parent must exist, be private and stay outside deployment directories. The six-hour role grants apply only there. Do not copy credentials from an existing instance. The worker keeps identity management, evidence attestation and publication under separate application controls. Use the review switch only with permission to process the original article. Without this authority, stop at the study stage.
+Preparation provisions only a new instance and checks the title against the reader. For enrichment it also verifies the pinned edition. It refuses to adopt an unrelated installation. The parent must exist, be private and stay outside deployment directories. The six-hour role grants apply only there. Do not copy credentials from an existing instance. The worker keeps identity management, evidence attestation and publication under separate application controls.
 
 The index action checks public publisher access without generation. The blind action starts with the title alone. The study action continues research and evaluates candidate evidence. The run action includes research and the normal [three-role campaign](campaign.md). Each provider request, including an unsuccessful one, reserves a slot in the private ledger first. Missing final status requires reconciliation. Never edit the ledger to retry a paid turn. The status action reports counts. A03 shows the summary after commissioning. A11 governs access to detailed result findings. The [feedback journal](feedback.md) groups operational observations independently of approval.
 
@@ -17,9 +26,9 @@ The reference profiles in config/research.json give starting points and approved
 
 Review held and uncertain cases in the private instance before resuming. Never supply hand-written passages to complete an autonomous run. After an approved decision use the handoff action with the same arguments and separate absolute --outbox and --receipts directories and an approved --source. Transfer within the normal five-minute window. Verify Git preservation separately. Deployed instances still require their own configuration and service activation.
 
-While a dispatch holds the lock, status reads the latest atomic checkpoint without changing it. The founder or authorized scheduling supervisor with A02 and A03 can see the same counts before a plan exists. Operational summaries exclude passages, replies and personal data.
+While a dispatch holds the lock, status reads the latest atomic checkpoint without changing it. The founder or authorized scheduling supervisor with A02 and A03 can see the same counts before a plan exists. Operational summaries exclude passages, replies and personal data. For creation they include `mode: creation`. The local command includes the article ID, revision and decision ID under `outcome` once publication is confirmed, and reports `handoff: exported` once the transfer file and its receipt are written. Continue to use the commission ID for both actions.
 
-Research checks the document digest and pins the supplied paragraphs again for the independent review. An assessment covers the factual note, rationale, caveats and attribution together. Only retained, authorized projections are eligible for registration. Keep essential unanswered questions in the private record. The current editorial exchange supports up to 12 thematic questions and 16 distinct evidence passages per commission. Oversized selections remain pending.
+Research checks the document digest and pins the supplied paragraphs again for the independent review. An assessment covers the factual note, rationale, caveats and attribution together. Only retained, authorized projections are eligible for registration. Keep essential unanswered questions in the private record. The current editorial exchange supports up to 24 thematic questions and 32 distinct evidence passages per commission. Oversized selections remain pending.
 
 For a rejected source assessment, the repair action attempts a consolidated search for the missing material. It requires different documents and reserves capacity for another assessment and three separate editorial turns. Identical results leave the hold intact. Closing a feedback group never clears this hold. If there is no capacity for a complete pass, stop. A held commission alone gives no authority to publish, transfer, raise its limit or start another one.
 
@@ -37,4 +46,32 @@ If the provider returned a terminal assessment and its local processing was inte
 
 On a held dossier use references with the original commission arguments to check links from the selected publishers before requesting further model work. This action never generates content. It follows a bounded batch of previously untried links and records discovery counts. A mention of the subject alone does not demonstrate relevance. Repair checks the passages again and requires fresh supporting material. A repeat can advance through further candidates.
 
-The optional PDF path uses pdftotext from Poppler inside the existing media boundary. The reader keeps the 2 MiB aggregate host limit including robots and other pages. It limits HTML to 512 KiB per page and extracted PDF text to less than 512 KiB per report. Unavailable decoding, publisher exclusions and unreadable reports leave the remaining HTML path operational. Never install a converter in the web container or expose the decoder socket to providers.
+The optional PDF path uses pdftotext from Poppler inside the existing media boundary. Research HTML shares a 2 MiB host budget with robots and other pages. Ordinary discovery still limits each page to 512 KiB. Research PDF traffic has its own 8 MiB host budget. The decoder accepts at most 128 pages and less than 512 KiB of extracted text per report. Unavailable decoding, publisher exclusions and unreadable reports leave the remaining HTML path operational. Never install a converter in the web container or expose the decoder socket to providers.
+
+## Corrections during acquisition
+
+The evidence verifier distinguishes permission to draft from article completeness. A legacy hold before drafting requires a new scoped assessment with recheck. This keeps the earlier verdict and requires a new observation of the exact evidence. Never convert an old refusal to approval. If any material is excluded, its passages cannot be used for writing. The new reviewer authorizes the retained material for drafting only. The writer receives unresolved findings. Both editorial roles independently review the resulting text.
+
+A research programme reserves the remaining authorized requests up to the actor ceiling. Unused capacity is released on settlement. A request for changes from either editorial role goes to the writer while capacity remains for a fresh draft and both opinions. Only the final revision can be submitted. Its actual expense includes all superseded revisions. An unchanged draft, withdrawal, unresolved execution, rights failure or depleted budget cannot be counted as success. The private ledger preserves each individual call.
+
+## Multiple requested subjects
+
+Use `python3 -IB app/bin/investigate_batch.py route --home PATH --request TEXT --total N --pilot P`. Use a private, fresh instance path under app/var. The application preserves the input, proposes its own scopes and records the routing charge against both limits. Repeat the same arguments with a numbered subject using `prepare --index I --budget B` and then `study`, `run`, `status`, `metrics` or `handoff`. All commands use the same parent path. Only an authorized operator can allocate a study. The parent records conservative reservations. Two pilots share the pilot limit including the routing turn. Changing an active reservation is refused. Each child has its own private application instance and authorization window. Never supply a list of claims or chosen sources.
+
+The health scope adds explicit educational, population, currency, reuse and safety checks to the research and editorial instructions. These instructions are not proof of clinical correctness. Inspect provenance, missing facets, review findings and accepted text before transferring results. Keep externally observed discrepancies separate from commissioned research.
+
+## Terminal failures
+
+Use inspect-failure with the original commission to preview a private study that ended in the executing phase. The reconcile action confirms the exact stopped job through O16 and W04 when the terminal W10 report, dispatch receipts and absence of effects agree. It never issues a replacement request. A missing terminal report, unknown charge or downstream effect requires separate reconciliation. Provider token counts can be missing even when dispatch was acknowledged. A dedicated study shares a bounded window of up to 25 minutes for writing, revisions, review and validation. Every request remains subject to current grants and source-use checks.
+
+## Specialist publications
+
+OS uses the [Europe PMC web service](https://europepmc.org/RestfulWebService) as a discovery index for educational health requests and unresolved routed studies. It sends a constrained, routed subject query, never a case description or the full original request. A search hit supplies only a candidate identifier. Check the original article identity, permitted licence, factual evidence, currency, applicability, underlying study and editorial independence before using any finding. Explicitly restricted works are unavailable even where indexed.
+
+For a new PubMed Central identifier the reader tests version 1 in the [public archive](https://pmc.ncbi.nlm.nih.gov/tools/cloud) at pmc-oa-opendata.s3.amazonaws.com. Version 1 is a candidate only. Unavailable or ineligible versions are excluded. Metadata and article bytes must match. Bibliographic metadata helps identify the original work. It does not establish a claim. Previously read editions keep their address for rechecking. A complementary search for outstanding questions excludes the initial identifier list.
+
+Access uses the usual HTTPS client identity and publisher rules. A shared wait under var/cache/research-pacing enforces supported integer crawl delays up to ten seconds on the same host. Unsupported rates, exhausted budgets, unconfirmed access policy, denied URLs and unavailable hosts remain unavailable. Discovery counts and refusals are distinct from reviewed notes. Use the index action to inspect the number of documents reached without dispatching a provider.
+
+When an actual coverage gap needs additional research, OS keeps the objections and completed round and returns to collection. With at least five remaining requests the run can consolidate, independently assess the new evidence and commission a new version. If no substantive addition is available, the dossier stays open. Use repair on a reconciled case only after confirming the budget. A research round cannot clear an editorial vote, a rights refusal, an applied decision or an unresolved effect.
+
+For a single study after a confirmed pre-submission interruption, use `request-research` only after reconciliation and when previous editorial responses are available. It preserves those responses and the old programme, takes no provider turn and does not change the authorized budget. Repeating the transition cannot create a second round. The `index` field `newTopicalDocuments` counts candidates with new topical passages relative to a previously assessed dossier. A positive count cannot authorize a new call or establish adequacy. Use `status` to check the phase and the remaining budget before `repair` or `run`. A new programme in the same capacity window keeps previous charges. Once a result is published, use the existing handoff receipt.

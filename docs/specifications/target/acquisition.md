@@ -1,5 +1,93 @@
 # Acquisition policy and scale
 
+## Preserve the exact coverage questions
+
+A paraphrase must never count as a vote on the requested question. Return a missing response to the author as an explicit unresolved finding. Preserve the actual answer, limit and independent review. An earlier input rejection can be reconciled only after matching the failed pre-submission report to the exact confirmed dispatches and proving there is no effect. Keep source requests in the evidence loop.
+
+## Trace open bibliographies to original reports
+
+Open full texts must contribute research leads through their own bibliographies as well as their substantive evidence. Only a strictly parsed repository identifier may generate a candidate in the approved archive. Exclude self-references and never treat a citation, identifier or title as inspected evidence. Reapply the same article eligibility, edition verification, budget and ranking controls.
+
+## Explain resumption at the point of use
+
+The acquisition manual must distinguish a provider-free source check, a return from a settled incomplete round, and the authority to resume generation. Provide the public services used by the reader and disclose its limitations.
+
+## Maintain reproducible acceptance cases
+
+Require named regressions for the failure cases observed during real intake, through the [scenario matrix](../../governance/acquisition.md). A missing or malformed test reference must be detected during the documentation check. Live qualification remains separate from deterministic verification.
+
+## Validate a second evidence round
+
+Preserve an active reservation window across corrections. The capacity balance must reflect settled editorial charges exactly once and also account for separate research work. Require a closed, incomplete first round, a different independently assessed dossier, then new editorial votes on a new plan. Check that the prior reservation and published effect cannot be charged or applied twice.
+
+## Identify the underlying work
+
+Give the researcher and independent assessor the bibliographic context of an opened report when available. Preserve source grouping when multiple reports use the same underlying evidence. A public distributor or generic publication type is insufficient to identify an origin. Never infer independence from different accession numbers alone.
+
+## Relevance of library results
+
+Do not fill a literature selection with corrections, retracted papers, commentary or incidental mentions. Seek both original studies and syntheses with relevant titles. When a commissioned subject has insufficient documentary support, use a bounded complementary literature search before repeating a model request. This includes general subjects that may have a specialist literature. Preserve original source bindings, crawler and host budgets. Distinguish evidence quality from retrieval rank.
+
+## Open archive editions
+
+For identifiers discovered in public literature indexes, read the publisher's article through an authorized open repository distribution. Never infer eligibility or evidence from an index. Pin edition and verify open status, identity, rights, absence of retraction, metadata integrity and full text before use and again on review. Exclude manuscripts and ambiguous versions. Do not equate copies from different distributors with independent evidence. Request only bounded public machine-readable records with the same host and crawler protections. A missing edition leaves the question open.
+
+## Preflight after an interrupted editorial round
+
+Distinguish a new address from a new topical passage before allocating additional work. Permit a separate, repeatable transition from a reconciled editorial attempt to an evidence request without dispatching a model or changing a budget. Keep all existing receipt, eligibility and rights checks.
+
+## Transient publisher timeouts
+
+When verification of an already selected source times out, permit one additional bounded read of the missing address under the same publisher rules. Never retry a publisher denial, a rate limit, DNS, a TLS failure, a changed edition or an ineligible licence through this path. Do not spend a provider request for this check.
+
+## Preserve a completed source survey
+
+An independent survey with real document receipts and useful questions may record a lack of new leads. That omission must not invalidate prior readings or force another provider dispatch. Preserve the first survey, continue independent discovery, require comparisons and verify actual evidence before publication. No search lead is itself evidence.
+
+## Separate the scope of each subject
+
+Only the intake planner needs the entire batch request. Pass each subject's own scope and facets to research and editorial workers, never the other requested subjects or the global request. Verify the complete batch separately, keeping unresolved subjects visible. Prefer original publications for specific research claims and do not infer a licence or institutional endorsement from the search catalogue.
+
+## Reading a batch during and after dispatch
+
+A read must neither allocate an unprepared subject nor require another execution grant. Preserve the same request, subject and reservation checks during concurrent status reads. A created subject remains readable and transferable after the title is present. Reject another creation attempt on that title.
+
+## Timed study execution and safe settlement
+
+Bind a multi-role study to a bounded programme window sized for several turns. Enforce all earlier cutoffs including revocations and evidence-use grants. Keep the ordinary worker lease outside that case. Reconcile only the failed private study attempt with a matching terminal runner report, a proven provider dispatch count and no result or effect. Retain the unknowns where receipts do not support a measurement. Reconcile before resumption. Never infer zero token usage or authorize a new call by settling an old one.
+
+## Correction with new evidence
+
+Distinguish a wording problem from an evidence gap. When the draft or an independent opinion identifies missing evidence, return to collection with those findings and retain the prior decisions and charges. Never repeat a request against an unchanged dossier to fill missing evidence. Complete review again on the resulting edition. Preserve all uncompleted work at the actual budget boundary. Never reopen an applied decision, an unsettled attempt or a duplicate submission.
+
+## Controlled research catalogues
+
+Research clients may read specialized public indexes through fixed application queries constrained to the requested subject. Results are leads, not proof. Open only approved records, observe explicit publisher exclusions and enforce supported delays across concurrent workers. Retain the refusal for unsupported restrictions and never change crawler identity or transport verification. Allow bounded time for full-text scientific reports within the per-host deadline. Keep DNS failures distinct from outdated paths. Use shared application cache under var for host pacing. No credentials or query content in that cache.
+
+## Publisher reach and discovery
+
+Use the authorized research host allowance to read long individual HTML references. Keep ordinary single-page discovery, aggregate budgets, robots checks, restrictions and decoding boundaries intact. For broad subjects diversify research beyond one reachable encyclopedia. Follow relevant original links under a reviewed publisher policy. Separate reading a publisher from citing a specific supported note.
+
+## Scope, routing and proof
+
+OS receives the original request as untrusted data and proposes distinct, scoped article commissions. Preserve every requested facet, links to the original intent and queries in relevant languages. Check uniqueness and overlap, separate pilot and total limits, bind the scope to the study and avoid repeated charges. Keep all work private until normal article publication. Use an adaptable public research policy, independent source assessment and a documented editorial safety review. Never supply an editorial brief from a supervisor. Require application-level proof of missing questions, feedback, changes, fresh votes, stable commissions and restoration.
+
+## Additional evidence before drafting
+
+When a limited drafting approval carries a specific repair request, let OS look for new evidence before drafting if the budget covers research, review and writing. Preserve the approval if there are no new documents. A specialist source about one part of a subject must establish its actual link to the subject. Require a fresh independent assessment for changed notes. Do not equate missing specialist detail with absence of a publishable explanation.
+
+## Acquisition through correction
+
+Operator priority, 24 December. Obtain the requested knowledge through the application. The source assessment identifies usable evidence and gaps. A request for changes must reach the writer, including when a prior assessment stopped before drafting. Do not require a complete article before drafting. Reuse attributed work and let the writer revise and the independent reviewer reassess until agreement. Distinguish incomplete evidence, actual rights or safety exclusions, specialist extensions, disputed measurements and supported findings. Avoid inventing facts or padding. Keep final independent review and validation, authority, original provenance and reuse checks. A pause is unfinished work.
+
+Qualify both a new French subject and an existing revision from the normal application request without externally supplied research. Require duplicate prevention, revision-specific turns, bounded costs, durable feedback and safe continuation on interruption, temporary provider unavailability and expiry. Resource limits apply to attempts and batches, never as targets for factual depth. Do not repeat a settled charge, drop findings, clear a veto by relabelling it or silently extend authority. Tests must distinguish multiple revisions from duplicate dispatch.
+
+For the requested clinical scope, OS discovers appropriate sources, original studies and applicable current recommendations, checks their identity, permission and scope and determines subject decomposition itself. Cover cardiology and the European Society of Cardiology, low back pain, severity, intervention criteria and management algorithms across all valve disease types. Keep sources, applicable populations, versions, dates, units and uncertainty attached to claims. Provide cited educational information, never patient-specific advice. Replace unavailable sources and avoid copying or transforming restricted guidelines. Review against independent comparisons outside the acquisition. Confirm actual creation, search, history, Markdown, installed delivery and restore. Count covered requests and accepted articles separately.
+
+## Correction acceptance
+
+[Current correction behaviour](../current/acquisition.md#source-eligibility-and-writer-corrections) covers revision-specific feedback and settlement. Qualification still requires a real result. Test an adverse source assessment under the old policy, verify fresh eligibility, repeat feedback from both editorial roles and inspect the article after transfer. Require continuation without replay of unsettled work. Check oversized batches, unavailable primary evidence and interruptions independently.
+
 ## Original reports linked by publishers
 
 Follow relevant references from reviewed material. Prioritize untried documents. On repair require new topical evidence before another paid turn, ignore cosmetic changes and preserve earlier supporting passages when still verifiable. Preserve publisher restrictions. Apply the existing media isolation, page and resource limits to optional PDF research. Retain locators and evidence digests, never serve the downloaded file as an asset or keep publisher text as a private note. Decline unsupported inputs without disabling HTML discovery. Require the same independent verification as for any other document.
@@ -23,14 +111,6 @@ Measure the grouping benefit on actual authorizations. A clean overlap check alo
 ## Commission budgets and production efficiency
 
 Distinguish the experimental ceiling of a single pilot from production budgets. Minimize model calls per approved revision. Discover and screen public sources with application code first, group overlapping research, reuse attributable completed work, stop retries without substantive new evidence and reserve separate final judgments. Count failures. Measure token use and latency by stage, keep missing provider observations explicit, and qualify typical costs against actual accepted results before broad activation. An explicit budget amendment must preserve the initial authorization, exact subject and all earlier charges. A hold never clears through a budget change alone.
-
-## Independent clearance before drafting
-
-Keep primary attribution and sufficiency separate. The first-hand classification is still a review judgement. Test mismatched clearance, missing originals and unresolved contradictions even with affirmative votes. Require a live approved outcome before expanding to further subjects.
-
-## Independent evidence checks and progress
-
-Keep the hold until essential gaps are resolved. Validate all source editions and retained notes independently, including significant measurements in tables. A refusal proves the control ran. Live approval and delivery require separate evidence. Keep oversized assignments and insufficient budgets visible without dropping questions or bypassing verification.
 
 ## Research worker and source assessment
 

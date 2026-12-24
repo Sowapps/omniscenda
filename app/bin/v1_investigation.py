@@ -55,25 +55,35 @@ def ceiling(state):
     return changes[-1]["authorizedTotal"] if changes else state["limit"]
 
 
-def public_status(state):
+def public_status(state, *, local=False):
     calls = state["turns"]
     signals = Counter((turn["category"], turn["severity"]) for turn in calls if turn.get("category"))
     blockers = []
-    if state["phase"] == "held":
+    phase = state["phase"]
+    if calls and calls[-1].get("status") == "running":
+        phase = "review" if calls[-1]["stage"].startswith("editorial-") else "research"
+    if phase == "held":
         report = state.get("assessment", {})
         for key in ("complete", "originalsChecked", "conflictsResolved"):
             if report.get(key) is False:
                 blockers.append(key)
         if state.get("overflow"):
             blockers.append("overflow")
-        if state.get("blocked") in ("unchanged", "changed", "wording", "empty"):
+        if state.get("blocked") in ("unchanged", "changed", "wording", "empty", "further-research"):
             blockers.append(state["blocked"])
         if (state.get("blocked") == "capacity" or ceiling(state) - len(calls) < 5) and not state.get("plan"):
             blockers.append("capacity")
-    return dict(phase=state["phase"], blockers=blockers, pending=len(state.get("pending", [])), limit=ceiling(state), calls=len(calls),
+    summary = dict(phase=phase, blockers=blockers, pending=len(state.get("pending", [])), limit=ceiling(state), calls=len(calls),
                 sources=len(state.get("notes", [])), origins=len({n["origin"] for n in state.get("notes", [])}),
                 questions=len(state.get("questions", [])), completed=state.get("completed", 0),
                 signals=[dict(category=k, severity=s, count=n) for (k, s), n in sorted(signals.items())])
+    if state.get("target", {}).get("revision") == 0:
+        summary["mode"] = "creation"
+        if local and state["phase"] == "published":
+            summary["outcome"] = {key: state["outcome"][key] for key in ("article", "articleRevision", "decisionId")}
+            if state.get("export"):
+                summary["handoff"] = state["export"]["status"]
+    return summary
 
 
 def study_status(ctx, plan):
@@ -98,7 +108,7 @@ def live_status(home, commission=None, *, metrics=False):
     state = read_private(path)
     require(all(state.get(k) == v for k, v in assigned.items()) and state["domain"] == "general",
             "Inconsistent commission.", 409)
-    return measurements(state) if metrics else public_status(state)
+    return measurements(state) if metrics else public_status(state, local=True)
 
 
 def study_path(home, domain, target):
@@ -116,7 +126,7 @@ class Investigation:
         st = self.folder.stat()
         require(st.st_uid == os.geteuid() and not st.st_mode & 0o077, "Owner-only research directory required.")
         require(type(limit) is int and 1 <= limit <= 1000 and type(target["revision"]) is int
-                and target["revision"] > 0, "Invalid research budget or revision.")
+                and target["revision"] >= 0, "Invalid research budget or revision.")
         self.identity = dict(target=target, domain=identifier(domain), title=title, limit=limit)
         self.path = study_path(home, domain, target)
 
@@ -158,6 +168,7 @@ class Investigation:
             if entry["reference"] == reference:
                 require(entry["authorizedTotal"] == total, "Authorization already used.", 409)
                 return
+        require(not self.state.get("brief"), "Use the parent batch reservation.", 409)
         require(type(total) is int and ceiling(self.state) < total <= 1000 and not self.state.get("plan")
                 and self.state["phase"] == "held" and all(t["status"] in ("done", "failed")
                 for t in self.state["turns"]), "Cannot amend this commission.", 409)
@@ -206,6 +217,8 @@ class Investigation:
             return reply, events
         except BaseException:
             turn.update(status="failed", category="provider", severity="error")
+            if telemetry.get("dispatch_confirmed") is True:
+                usage.setdefault("requests", 1)
             raise
         finally:
             turn.update(elapsedMs=round((time.monotonic()-start)*1000), usage=usage, telemetry=telemetry)

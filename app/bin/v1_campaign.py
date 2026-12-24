@@ -124,6 +124,7 @@ class EditorialRun(Runner):
         job = grant["job"]
         require(job["planId"] == self.plan["id"] and job["planRevision"] == self.plan["revision"]
                 and grant["reservation"]["amount"] >= minimum_amount(self.plan), "Reserve all three turns.", 409)
+        self.reserved = grant["reservation"]["amount"]
         self.roles = job["roleRun"]["roles"]
         for role in CAMPAIGN_ROLES:
             frozen = self.roles[role]
@@ -217,19 +218,77 @@ class EditorialRun(Runner):
                               "article title. Use original phrasing. Supply a lead and at least one supported section. "
                               "First claim is the lead with an empty heading. "
                               "Give each subsequent claim a concise heading. Report gaps for insufficient evidence.")
-        started = time.monotonic()
-        try:
-            reply = super().answer(fixture, projected, valid_until, binding)
-        finally:
-            self.observations["author"] = dict(self.provider_telemetry, model=self.model,
-                elapsed_ms=int((time.monotonic() - started) * 1000))
-        raw = reply.pop("coverage", None) if isinstance(reply, dict) else None
-        result = result_fields(reply, {s["evidenceId"] for s in projected}, binding, article=True)
-        self.reports["author"] = coverage.findings(raw, self.plan, result["claims"])
-        if len(result["claims"]) >= 2 and not result["gaps"]:
-            self.judge("reviewer", projected, result["claims"])
-            self.judge("validator", projected, result["claims"])
-        self.extracted = result
+        previous = set()
+        while True:
+            # Verdicts apply to one exact revision. Earlier turns stay in the private ledger.
+            self.reports.clear()
+            self.verdicts.clear()
+            start = time.monotonic()
+            charged = self.actual
+            try:
+                reply = super().answer(fixture, projected, valid_until, binding)
+            finally:
+                if self.actual is not None:
+                    self.actual += charged
+                self.observations["author"] = dict(self.provider_telemetry, model=self.model,
+                    elapsed_ms=int((time.monotonic() - start) * 1000))
+            raw = reply.pop("coverage", None) if isinstance(reply, dict) else None
+            result = result_fields(reply, {s["evidenceId"] for s in projected}, binding, article=True)
+            self.reports["author"] = coverage.findings(raw, self.plan, result["claims"])
+            self.extracted = result
+            incomplete = len(result["claims"]) < 2 or bool(result["gaps"])
+            if self.study is None:
+                if incomplete:
+                    return reply
+                self.judge("reviewer", projected, result["claims"])
+                self.judge("validator", projected, result["claims"])
+                return reply
+            signature = digest(result["claims"])
+            if signature in previous:
+                return self.defer(reply, "Identical draft returned after correction request.")
+            previous.add(signature)
+            if not incomplete and not self.requires_correction("author"):
+                for role in ("reviewer", "validator"):
+                    if not self.judge(role, projected, result["claims"]) or self.requires_correction(role):
+                        break
+                else:
+                    return reply
+            if any(row["signal"] == "rights" for row in self.invoke.objections.values()):
+                return self.defer(reply, "Evidence rights require resolution.")
+            if any(row["signal"] in ("sources", "conflict") or
+                   row["signal"] == "coverage" and self.requires_correction(role)
+                   for role, row in self.invoke.objections.items()):
+                self.study.save(further=True)
+                return self.defer(reply, "Additional evidence requested. Preserve this private revision.")
+            if min(self.reserved - self.actual, self.study.remaining()) < 3:
+                # A partially reviewed draft cannot carry approval into another attempt.
+                if len(self.verdicts) == 2:
+                    return reply
+                return self.defer(reply, "Correction and independent review remain pending.")
+            self.invoke.feedback = dict(draft=result["claims"], opinions=self.verdicts.copy(),
+                                        findings=self.reports.copy(), gaps=result["gaps"],
+                                        assessments=self.invoke.objections.copy())
+            self.invoke.revision += 1
+            self.record("correction", revisionNumber=self.invoke.revision, superseded=signature)
+            refs = [{k:v for k,v in row.items() if k != "text"} for row in projected]
+            check = self.api("W08", dict(self.binding(), domain=self.domain, phase="execute", sources=refs),
+                             "revision-" + uuid4().hex)
+            require(check["authorized"] and check["sources"] == refs
+                    and all(check[k] == v for k,v in self.binding().items()), "Source check failed.", 403)
+            valid_until = self.authorized_until(check)
+
+    def requires_correction(self, role):
+        mandatory = {coverage.key(q) for q in coverage.required(self.plan)}
+        return any(r["status"] == "essential" or (
+            coverage.key(r["question"]) in mandatory and r["status"] != "covered")
+            for r in self.reports[role])
+
+    def defer(self, reply, reason):
+        self.record("changes-requested", reason=reason)
+        self.verdicts.clear()
+        self.reports = {"author": self.reports["author"]}
+        self.extracted["gaps"].append(reason)
+        reply["gaps"].append(reason)
         return reply
 
     def guard(self, ctx):
@@ -270,6 +329,10 @@ class EditorialRun(Runner):
                 "Programme changed during review.", 409)
 
     def decide(self, kind, row, review_id):
+        require(set(self.verdicts) == {"reviewer", "validator"}
+                and all(v["approve"] for v in self.verdicts.values())
+                and not self.submission["result"]["coverage"]["blocked"],
+                "Publication requires both independent approvals.", 409)
         self.current()
         claims = row["claims"]
         require(claims == self.extracted["claims"], "Reviewed claims changed.", 409)
@@ -448,10 +511,12 @@ def run_next(team, domain, selected, *, invoke=None, handoff=None):
     def ready(plan):
         study = getattr(invoke, "study", None)
         if study is not None or plan.get("scope", "").startswith("Whole-article research "):
+            target = study.identity["target"] if study is not None else None
             require(study and plan.get("scope") == "Whole-article research " + digest(
-                        [study.identity["target"], study.state["assessment"]])
+                        [target, study.state["assessment"]])
                     and study.state.get("plan") == dict(id=plan["id"], revision=plan["revision"])
-                    and study.identity["target"] == plan["enrich"] and study.remaining() >= 3,
+                    and study.identity["title"] == plan["topic"]
+                    and (target if target["revision"] else None) == plan.get("enrich") and study.remaining() >= 3,
                     "Use the original research mandate.", 409)
         call(author, domain, "A03", id=plan["id"],
              precondition=lambda ctx: check_subject(ctx, plan))

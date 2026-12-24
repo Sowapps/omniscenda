@@ -1,5 +1,9 @@
 # Review, decision and implementation
 
+## Editorial assessment of revisions
+
+Only evidence authorized for the exact purpose is projected into the private draft. Advisory findings on unresolved coverage remain visible even after a source-use decision. An adverse judgment on the text calls for another author revision under the same authorization when sufficient capacity remains. Earlier votes do not authorize a new revision. Both independent decisions must support the resulting article.
+
 ## Local research feedback
 
 The [private feedback store](../../../app/manual/feedback.md) groups repeated role conclusions by outcome, category and severity. It preserves evidence decisions separately. Local maintenance closes a group and removes resolved occurrences in bounded calls. Commissioned study summaries expose phase, counts and categories through the plan API and the bilingual office.

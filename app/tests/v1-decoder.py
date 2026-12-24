@@ -1,4 +1,5 @@
 """Exercise the private media protocol without starting external utilities."""
+import json
 from pathlib import Path
 import socket
 import sys
@@ -55,6 +56,27 @@ class Protocol(unittest.TestCase):
                     worker.process(dict(message, **bad), b"%PDF-1.4", self.deadline)
         with self.assertRaises(Problem):
             wire.validate_reply("text", {"status":200}, b"")
+
+    def test_research_report_protocol_bounds_and_shape(self):
+        fields = dict(operation="report-text", mime="application/pdf", fragment=None)
+        raw = json.dumps(dict(fields, deadline=self.deadline)).encode()
+        self.client.sendall(wire.HEADER.pack(len(raw), wire.MAX_REPORT_BYTES + 1) + raw)
+        with self.assertRaisesRegex(ValueError, "Report input too large"):
+            wire.receive(self.server, self.deadline, from_client=True)
+        with patch.object(assets, "container_tool") as decode, self.assertRaises(Problem):
+            worker.process(dict(fields, fragment={"first": 17, "last": 21}), b"%PDF-1.4", self.deadline)
+        decode.assert_not_called()
+        wire.validate_reply("report-text", {"status": 200, "pages": 2}, b"One\fTwo\f")
+        for reply, body in (
+            ({"status": 200, "pages": True}, b"One\f"),
+            ({"status": 200, "pages": 3}, b"\f\f"),
+            ({"status": 200, "pages": wire.MAX_REPORT_PAGES + 1}, b"\f" * (wire.MAX_REPORT_PAGES + 1)),
+            ({"status": 200, "pages": 1}, b"x" * wire.MAX_REPORT_TEXT),
+            ({"status": 409, "reason": "unrecognized"}, b""),
+        ):
+            with self.assertRaises(Problem) as failure:
+                wire.validate_reply("report-text", reply, body)
+            self.assertEqual(failure.exception.status, 503)
 
     def test_expired_deadline(self):
         with self.assertRaises(TimeoutError):

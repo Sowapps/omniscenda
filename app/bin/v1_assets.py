@@ -40,6 +40,11 @@ PROFILE_USES = {
 PROOF_USES = {"display": "display", "download": "display", "redistribute": "redistribute"}
 
 
+class TextOutputLimit(Problem):
+    def __init__(self):
+        super().__init__(409, "PDF text exceeds the working limit.")
+
+
 @contextmanager
 def opened(path, flags, *, parent=None):
     fd = os.open(path, flags | os.O_CLOEXEC, dir_fd=parent)
@@ -137,6 +142,8 @@ def _run(prefix, tool, args, data, deadline, limit):
             require(remaining > 0, "Media processing limit exceeded.", 409)
             result = subprocess.run(command, stdin=source, stdout=output, stderr=errors,
                                     timeout=min(remaining, 12), check=False, cwd="/", env=DECODER_ENV)
+            if tool == "pdftotext" and os.fstat(output.fileno()).st_size >= limit:
+                raise TextOutputLimit()
             require(result.returncode == 0 and not os.fstat(errors.fileno()).st_size,
                     "Media utility refused the file or isolation failed.", 409)
             output.seek(0)
@@ -207,17 +214,70 @@ def check_tools(deadline, run=None):
 def extract_text(data, deadline, run):
     """Use only the existing decoder boundary and the verified document limits."""
     measure("application/pdf", data, deadline, run)
-    return run("pdftotext", ["-enc", "UTF-8", INPUT, "-"], data, deadline, limit=524288)
+    return run("pdftotext", ["-enc", "UTF-8", INPUT, "-"], data, deadline, limit=wire.MAX_REPORT_TEXT)
+
+
+def pdf_metadata(data, deadline, run):
+    info = run("pdfinfo", [INPUT], data, deadline, limit=65536)
+    flags = re.findall(rb"^Encrypted:[ \t]*(.*)$", info, re.M)
+    counts = re.findall(rb"^Pages:[ \t]*(.*)$", info, re.M)
+    # Refuse ambiguous fields when a metadata value contains a line break.
+    encrypted = re.match(rb"(yes|no)\b", flags[0]) if len(flags) == 1 else None
+    pages = re.fullmatch(rb"([0-9]{1,10})[ \t]*", counts[0]) if len(counts) == 1 else None
+    return encrypted[1] if encrypted else None, int(pages[1]) if pages else 0
+
+
+def extract_report_text(data, deadline, run):
+    """Read consecutive page ranges from the same PDF under one deadline and text budget."""
+    if len(data) > wire.MAX_REPORT_BYTES:
+        raise wire.ReportRefusal("pdf-byte-budget")
+    if not data.startswith(b"%PDF-"):
+        raise wire.ReportRefusal("pdf-invalid")
+    wire.remaining(deadline)
+    encrypted, pages = pdf_metadata(data, deadline, run)
+    if encrypted == b"yes":
+        raise wire.ReportRefusal("pdf-encrypted")
+    if encrypted != b"no" or pages < 1:
+        raise wire.ReportRefusal("pdf-invalid")
+    if pages > wire.MAX_REPORT_PAGES:
+        raise wire.ReportRefusal("pdf-page-limit")
+    output = bytearray()
+    for first in range(1, pages + 1, MAX_PAGES):
+        wire.remaining(deadline)
+        last = min(first + MAX_PAGES - 1, pages)
+        count = last - first + 1
+        room = wire.MAX_REPORT_TEXT - len(output)
+        if room <= count:
+            raise wire.ReportRefusal("pdf-text-limit")
+        try:
+            batch = run("pdftotext", ["-f", str(first), "-l", str(last), "-enc", "UTF-8", INPUT, "-"],
+                        data, deadline, limit=room)
+        except TextOutputLimit:
+            raise wire.ReportRefusal("pdf-text-limit") from None
+        if len(batch) >= room:
+            raise wire.ReportRefusal("pdf-text-limit")
+        if batch.count(b"\f") != count or not batch.endswith(b"\f"):
+            raise wire.ReportRefusal("pdf-text-format")
+        output.extend(batch)
+    wire.remaining(deadline)
+    return pages, bytes(output)
 
 
 def research_text(data, deadline):
+    wire.remaining(deadline)
     path = wire.endpoint()
     if path is None:
-        raw = extract_text(data, deadline, media_tool)
+        pages, raw = extract_report_text(data, deadline, media_tool)
     else:
-        _, raw = wire.request(path, "text", "application/pdf", data, deadline)
-    require(0 < len(raw) < 524288, "PDF text exceeds the working limit.", 409)
-    return raw.decode("utf-8").split("\f")
+        result, raw = wire.request(path, "report-text", "application/pdf", data, deadline)
+        pages = result["pages"]
+    wire.remaining(deadline)
+    if raw.count(b"\f") != pages or not raw.endswith(b"\f"):
+        raise wire.ReportRefusal("pdf-text-format")
+    try:
+        return raw[:-1].decode("utf-8").split("\f")
+    except UnicodeError:
+        raise wire.ReportRefusal("pdf-text-format") from None
 
 
 def probe(mime, data, deadline):
@@ -239,11 +299,10 @@ def measure(mime, data, deadline, run):
     check_container(mime, data)
     if mime == "application/pdf":
         require(os.access("/usr/bin/pdftoppm", os.X_OK), "An isolated PDF renderer is unavailable.", 503)
-        info = run("pdfinfo", [INPUT], data, deadline, limit=65536)
-        require(re.search(rb"^Encrypted:[ \t]+no\b", info, re.M), "Encrypted PDFs are not supported.", 409)
-        pages = re.search(rb"^Pages:[ \t]+([0-9]+)[ \t]*$", info, re.M)
-        require(pages and 1 <= int(pages[1]) <= MAX_PAGES, "Invalid or oversized PDF page count.", 409)
-        return {"pages": int(pages[1])}
+        encrypted, pages = pdf_metadata(data, deadline, run)
+        require(encrypted == b"no", "Encrypted PDFs are not supported.", 409)
+        require(1 <= pages <= MAX_PAGES, "Invalid or oversized PDF page count.", 409)
+        return {"pages": pages}
     try:
         document = json.loads(run("ffprobe", [
             "-v", "error", "-err_detect", "explode", *input_args(mime),

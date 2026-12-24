@@ -7,6 +7,7 @@ import v1_supervision as supervision
 
 
 LEASE_SECONDS = 300
+STUDY_WINDOW = 1500
 STOP_FLAGS = ("stopRequested", "withdrawn", "hold", "retired", "recoveryOnly")
 RUN_FIELDS = set(programmes.INPUTS["A08"].split())
 
@@ -136,7 +137,13 @@ def worker_access(ctx, job, worker, host):
     a08 = worker_grants(ctx, job, worker, reservation)
     plan = check_run(a08, job, reservation)
     view = programmes.capacity(a08, reservation["provider"], ctx.now)
-    expires = min(ctx.now + LEASE_SECONDS, job["windowEnd"], reservation["expiresAt"],
+    # Dedicated multi-role studies share one attempt across several independently timed turns.
+    duration = LEASE_SECONDS
+    if (plan.get("sourcePolicy") == "study" and plan.get("execution") == "codex"
+            and plan.get("scope", "").startswith("Whole-article research ")
+            and set(job.get("roleRun", {}).get("roles", {})) == {"author", "reviewer", "validator"}):
+        duration = min(STUDY_WINDOW, reservation["amount"] * LEASE_SECONDS)
+    expires = min(ctx.now + duration, job["windowEnd"], reservation["expiresAt"],
                   *(window["refreshAt"] for window in view["windows"]))
     account_expiry = execution_account_expiry(a08)
     if account_expiry is not None:

@@ -1,5 +1,87 @@
 # Acquisition and decisions
 
+## Missing exact responses
+
+The private study retains the original answer. Omitted questions, including a paraphrase without the original, receive an explicit missing-response finding, no claim IDs and no approval. The existing limit on total findings still applies. The writer receives the unresolved finding. A previously rejected author dispatch with an explicit request for sources or conflict resolution can be reconciled only on an executing-phase application-400 report with matching reservation, job, attempt, dispatch counts, pending settlement and no result or effect. Reconciliation never grants a publication decision.
+
+## Open references
+
+The specialist reader extracts up to 128 distinct titled references with an unambiguous PMC identifier per eligible article. Self-references and arbitrary XML links are ignored. These addresses enter the normal topical ranking and host limits, and must independently pass the same archive checks. Bibliographic metadata does not supply evidence for the cited report.
+
+## Operating the reader
+
+The [study manual](../../../app/manual/investigate.md) distinguishes non-generating preflight from budgeted resumption and identifies the external index and archive host. Archive and index access do not grant rights to publish.
+
+## Scenario inventory
+
+The [scenario matrix](../../governance/acquisition.md) includes the observed intake failures. The documentation check requires a unique existing regression for each row and checks its minimum coverage. A successful offline test neither publishes an article nor establishes live completeness.
+
+## Second-round reservations
+
+After a verified, incomplete one-shot round OS refreshes the same active window with the next expected capacity revision. Its gross allowance is the study balance plus settled editorial debits inside that window. The scheduler deducts these once. A new window after expiry excludes old debits already reflected in the study balance. The first preparation retains its original receipt key. The second-round test exercises a source request, changed evidence, fresh approval, publication and repeat delivery without another call.
+
+## Bibliographic context
+
+Where present in the XML, journal, publication years, DOI, PMID and PMCID accompany the excerpts as provenance context. They supply no factual passage. Authors and verifiers identify the underlying work, grouping common evidence regardless of distributor or accession. Duplicate document and origin controls remain in force.
+
+## Relevance of library results
+
+OS ranks at most 96 index records, excludes explicit corrections and withdrawal notices, then selects up to four addresses with a preference for full title overlap and a mix of studies and syntheses. The classifier only ranks candidates. When a routed study still has evidence requests, one complementary selection excludes the first set of addresses and remains available to future reads. A general study uses this index only on unresolved work. The archive uses the ordinary 2 MiB aggregate discovery allowance per host read, not the dedicated legacy XML report allowance.
+
+## Open archive editions
+
+For new full texts from Europe PMC identifiers OS requests the first version from the [NIH public distribution](https://pmc.ncbi.nlm.nih.gov/tools/cloud) and [file manifest](https://pmc-oa-opendata.s3.amazonaws.com/README.txt). This never asserts that the first version is the most recent. Exclude missing or ambiguous metadata, withdrawals, manuscripts, OCR and non-open editions. Check the distributor checksum, XML identity and explicit licence, with independent review of applicability and currency. Keep earlier document URLs for verification. Both distributions of a given PMCID share one source identity. The normal host budget applies to the archive. The inventory, media files and linked objects are never downloaded.
+
+## Evidence preflight
+
+For previously assessed notes, `investigate.py index` reports newTopicalDocuments using the same passage comparison as repair. This is a discovery count, not an assessment of adequacy. The command `request-research` archives only a verified closed round with an evidence request or reconciliation and existing replies. It reuses the normal recovery transition and consumes no provider work.
+
+## Reading a selected edition
+
+On a second verification pass OS retries only missing addresses whose sole observed failure was a transport timeout. The extra read cannot use cached text or override a changed document, crawler restriction, DNS or TLS failure. The original source assessment still checks the resulting selection.
+
+## Survey receipts
+
+On resumption OS can project the last typed survey receipt of the assigned role in the current study. A survey needs actual readings, questions and at least one lead or comparison. The subsequent checklist still requires two distinct comparison references. Missing relationships or primary documentation remain work for research and independent review.
+
+## Routed scope
+
+Only the intake turn receives the complete request. Each clinical study projects the OS-selected title, translation, facets and scope for that subject. The parent keeps the original request for reconciliation. Independent research roles receive guidance about primary evidence for a specific use. Record suitability separately from breadth.
+
+## Batch observation
+
+Status and metrics verify the recorded reservation and use the read-only study snapshot. They do not lock the child dispatcher. The handoff can reach the original publication receipt when the title already exists. Only prepare reserves a new subject.
+
+## Correction after an evidence request
+
+Wording corrections stay with the writer. Explicit missing source or conflict findings and material coverage warnings move an incomplete, settled attempt back to research. Before a new round OS checks the old one-shot job, attempt, blocked result or confirmed lack of effect, and charge. The preserved round includes its original programme, evidence, assessment reference and outcome. The fresh source assessment must produce a changed dossier before another programme. A new review never inherits a vote from a previous edition. The remaining call budget applies across all rounds. Full-text XML reads have a bounded 12-second socket timeout under the original host deadline.
+
+## Publisher pacing and open publication indexes
+
+Research fetches respect explicit crawl delays of up to ten seconds with a per-host interprocess lock and a monotonic timestamp under app/var/cache. Unsupported directives, unavailable pacing and exhausted windows fail conservatively. Generic public discovery is unchanged. For health studies, OS queries the Europe PMC index with the English subject from its own route. Only identified full-text reports with an explicit eligible licence can supply candidate passages. Metadata alone supplies no facts. XML shares the report host budget of 8 MiB with a 2 MiB page bound. Rechecking an edition still requires reopening the original. This flow does not grant model use or publication by itself.
+
+An existing completed routing reply is reusable even at the pilot boundary. An explicit inconsistent request count blocks recovery regardless of telemetry.
+
+## Long studies and terminal receipts
+
+The service limits the dedicated study lease to five minutes per reserved request and 25 minutes for the whole run. Smaller authority, evidence, quota and execution windows always take precedence. Ordinary leases are unchanged. Usage counts confirmed dispatches even on an interrupted turn. If token telemetry is missing it remains unknown. The investigation adapter verifies the terminal worker report, absence of any result, exact reservation, actor and attempt before stopping and settling a pre-submission failure. It does not retry implicitly. The lake discovery profile points to the current district water management host without changing old citations or bypassing DNS, TLS or crawler restrictions.
+
+## Preparing an approved campaign
+
+A private checkpoint binds actors, validated evidence, the initial reservation and roles. Each preparation write uses the original receipt on retry. OS refuses to create another plan or preview when the receipt no longer corresponds to a known action. The pre-dispatch check confirms application of the approved decision and detects replaced or expired inputs. This protects programme preparation separately from an interrupted provider turn.
+
+Specialized intake interleaves links from independent publishers. A failure at one path does not disqualify an entire domain from prospecting. Transport and crawler restrictions still apply.
+
+## Application routing and scope
+
+The batch CLI records a raw request and an application-generated scope for each requested subject. One ledger limits the first two studies and the aggregate allocation, including routing. Numbered subjects have independent application instances. Only the matching request, route and allocation can resume dispatch. The health profile uses bilingual discovery, a host policy and safety instructions throughout assessment, writing and review. Research HTML can use the remaining 2 MiB per host. Ordinary discovery retains its per-page cap. Live acceptance is tracked separately from synthetic scenarios.
+
+## New articles, private revisions and research documents
+
+Revision zero in investigate creates a new subject via the normal campaign. The commission identifier is distinct from the final article identifier. A title collision prevents creation. Existing editions still require explicit clearance for model use. OS returns findings on the article and its lead to the writer before fresh review. It can follow references and request substantive additions to an eligible draft before opening its programme. When none are available the existing eligibility remains. Reuse exclusions stay binding.
+
+Only research requests can ask the isolated decoder for report text up to 8 MiB input, 128 pages and under 512 KiB output. Public media limits are unchanged. The provider can repeat a failed quota observation before dispatch and considers both measured windows. A measurement is distinct from a debit, account authorization or replenishment.
+
 ## Original reports linked by publishers
 
 On a held dossier OS can check previously untried links in supporting documents without a provider request. Approved publishers may supply PDF reports through the existing isolated media decoder. Page and paragraph locators and digests bind the evidence. A consolidated repair reserves provider work only for a selection containing a fresh address and topical passage. A new address alone, a duplicate segment or a changed page wrapper is insufficient. Retained passages are checked again. The author must use new evidence before another review.
@@ -20,9 +102,11 @@ The collector allocates a separate bounded batch for regional catalogues and avo
 
 One dossier groups the thematic checklist. The shortest complete path uses eight turns on synthetic inputs. Profiles can supply regional starting points. OS can extract unambiguous table rows, rank further links, propose missing leads in one pass, and verify a fresh copy of the exact evidence and its paragraph digests before assessment. A finding of extensive literal overlap triggers a hold. Approval requires separate assessments of the entire lead and article. Warnings about rights, conflict, sources and coverage veto clearance. The journal includes historical worker settlements. An owner-authorized amendment preserves earlier charges and does not change the editorial decision. The [local metrics command](../../../app/manual/investigate.md#cost-and-continuation) reports observed per-turn cost and missing measurements.
 
-## Independent clearance before drafting
+## Source eligibility and writer corrections
 
-The source assessor must explicitly recommend drafting and explain its decision. OS rechecks the assessed note set, the assessment receipt, essential questions, original evidence and origin diversity before commissioning. The writer and both editorial assessors see optional findings too. An unresolved rights, evidence, coverage or conflict signal prevents clearance.
+An independent assessor checks the retained notes and distinguishes permission to use them from the completeness of a finished article. Gaps and conflicting findings go to the writer. An explicit legacy refusal remains in force until a fresh scoped assessment of the current paragraphs. A mandate can carry up to 24 questions and 32 sources in a bounded working batch. No permission is inferred from a missing response.
+
+The [normal campaign](../../../app/manual/investigate.md#corrections-during-acquisition) can send the actual findings of either reviewer back to the research writer. Revision-specific attempts consume the original ledger and reservation. New claims require fresh votes, including separate judgments of the lead and article. A repeated unchanged proposal, insufficient capacity or a rights exclusion may leave work pending. Simulations include two rounds of changes before a single publication. They do not prove live editorial success.
 
 ## Independent evidence checks and progress
 
