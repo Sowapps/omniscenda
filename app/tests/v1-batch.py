@@ -79,6 +79,15 @@ class Intake(unittest.TestCase):
                 dispatch_count([dict(row, usage={"requests": value})])
         self.assertEqual(dispatch_count([row, dict(row, usage={"requests": 1})]), 2)
 
+    def test_no_other_subject_in_scope(self):
+        from v1_research import apply_scope
+        from types import SimpleNamespace
+        item = self.items[0]
+        data = {"task": "Check the article."}
+        apply_scope(SimpleNamespace(state={"brief": dict(request="Alpha and Beta", commission=item)}), data)
+        self.assertEqual(data["commission"], item)
+        self.assertNotIn("Beta", str(data))
+
     def test_duplicate(self):
         with self.assertRaises(Problem):
             batch.validate(dict(subjects=self.items*2))

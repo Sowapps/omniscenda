@@ -4,6 +4,10 @@
 
 On a second verification pass OS retries only missing addresses whose sole observed failure was a transport timeout. The extra read cannot use cached text or override a changed document, crawler restriction, DNS or TLS failure. The original source assessment still checks the resulting selection.
 
+## Routed scope
+
+Only the intake turn receives the complete request. Each clinical study projects the OS-selected title, translation, facets and scope for that subject. The parent keeps the original request for reconciliation. Independent research roles receive guidance about primary evidence for a specific use. Record suitability separately from breadth.
+
 ## Batch observation
 
 Status and metrics verify the recorded reservation and use the read-only study snapshot. They do not lock the child dispatcher. The handoff can reach the original publication receipt when the title already exists. Only prepare reserves a new subject.
