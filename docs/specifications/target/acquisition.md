@@ -1,5 +1,13 @@
 # Acquisition policy and scale
 
+## Qualify corrections against real stalled work
+
+For the existing revision and two independent creation cases, trace discovery through delivery and show where evidence first goes missing. Preserve the genuine checks, edition-specific opinions and every prior charge. Allow a reviewer to examine a supported incomplete draft and give precise feedback without approving it. Feed omissions back to the writer. Differentiate core missing evidence, documented limits and optional specialist detail. Verify the lead and full article separately. Keep every unresolved material omission, rights restriction, unsupported claim or conflict ineligible for approval. Surface the change requested by each role and measure actual progress before repeating work. Prefer linked original documents and traceable relevant new passages, including additions from previously opened documents. Never count layout changes as new evidence.
+
+Provide an explicit, idempotent, owner-authorized continuation of expired dedicated study grants and held batch allocations. Preserve the original identity, role scopes, revocations, pilot ceiling, reservations, amendment history, issuer decision and every earlier dispatch. No extra rights to other projects or installations. Deny uncertain effects, replay, stale mandates or conflicting limits. Verify resumed work under the recorded absolute approvals.
+
+Test unreachable evidence, refusal, interruption, reviewer and validator corrections, unchanged input, competing retries, recovery, cost accounting and a single verified transfer. Verify three real publications with external comparisons outside OS before any wider rollout. Track outstanding coverage independently of code delivery.
+
 ## Match preflight to the repair selection
 
 Use a single ordered set of candidate addresses for preflight and correction. Within the per-host bound, check fresh bibliographic links before unverified suggestions and retain the evidence needed to compare with the previous edition.
