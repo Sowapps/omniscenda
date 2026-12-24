@@ -2,6 +2,8 @@
 
 ## Title-only live creation
 
+Before charging the one author turn, test the public subject index and access to at least two distinct reusable full texts. Cache those responses in memory only for this run. Record failures by stage and keep preliminary checks separate from the author's search, reads and citations. A preview is offline. A readiness check spends no model request and never supplies a draft. Recheck on dispatch.
+
 The [creation pilot](../target/acquisition.md#title-only-creation-in-one-author-turn) starts in a fresh dedicated general investigation at revision zero. The public title is the sole subject input to the live author. The agent discovers documents and chooses passages. OS checks the title for duplicates at commissioning and publication, binds the response to the empty starting state and generates the permanent article identity. The normal publication, reader, diagnostics and handoff interfaces remain in use. The private commission ID never serves as a public article ID.
 
 ## Live research by the author

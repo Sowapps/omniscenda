@@ -2,6 +2,8 @@
 
 ## Title-only creation in one author turn
 
+Before charging the one author turn, test the public subject index and access to at least two distinct reusable full texts. Cache those responses in memory only for this run. Record failures by stage and keep preliminary checks separate from the author's search, reads and citations. A preview is offline. A readiness check spends no model request and never supplies a draft. Recheck on dispatch.
+
 Start with one new public general title. Require live discovery, full text reads selected by the agent, multiple attributable works, original French lead and sections, an application publication and a verified repository and reader projection. Then qualify three distinct titles with no shared article drafts or model transcripts. Only after both stages pass, route the normal dedicated one-request general creation through the same author and ordinary campaign. A public title is the only subject material. Preserve duplicate detection, the generated permanent identity, the charged answer and its limits across retries. Retain the multi-role route for larger budgets, routed briefs and clinical work. No unattended scheduler activation.
 
 ## Autonomous research and writing

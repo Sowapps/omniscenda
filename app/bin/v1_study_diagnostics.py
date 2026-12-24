@@ -35,6 +35,7 @@ def live_summary(state):
     actions = state.get("agentActions", [])
     reply = state["turns"][0].get("reply", {})
     return dict(searches=sum(bool(e.get("indexDigest") and e.get("ok")) for e in actions),
+                failedActions=sum(not e.get("ok") for e in actions),
                 opened=len({e["document"] for e in actions if e.get("ok") and e.get("segments")}),
                 retained=len(state.get("agentDocuments", [])), toolCalls=len(actions),
                 limits=len(reply["limits"]) if "limits" in reply else None)
@@ -88,6 +89,17 @@ def revisions(state):
 def _fingerprint(state):
     from v1_core import digest
     return digest(state.get("assessedNotes", []))
+
+
+def readiness(report):
+    errors = Counter()
+    for row in report["checks"]:
+        if row.get("error"):
+            errors[row["step"] + "/" + row["error"]] += 1
+        for attempt in row.get("attempts", []):
+            errors.update({"document/" + code: n for code, n in attempt["errors"].items()})
+    return dict(ready=report["ready"], eligible=report["eligible"], accessible=report["accessible"],
+                elapsedMs=report["elapsedMs"], errors=dict(errors))
 
 
 def diagnose(state):
@@ -176,6 +188,8 @@ def diagnose(state):
     return dict(phase=state["phase"], calls=len(state["turns"]), remaining=ceiling(state)-len(state["turns"]),
                 client=dict(client), failures=dict(failures), transport=dict(routes), observedSearches=searches,
                 **({"liveResearch": live_summary(state)} if state.get("agentActions") else {}),
+                **({"readiness": readiness(state["researchReadiness"])} if state.get("researchReadiness") else {}),
+                **({"probe": readiness(state["retrievalProbe"])} if state.get("retrievalProbe") else {}),
                 documents=counts, hosts=dict(hosts), excluded=dict(discarded), repairLeads=lead_counts(state),
                 declined=state.get("declined", {}), coverage=coverage_counts(state),
                 revisions=revisions(state), questions=questions)

@@ -155,6 +155,7 @@ def lookup(study, title, slot, prior, *, unordered):
 def index_site(errors):
     site = _Site(HOST, errors, research=True)
     site.deadline = monotonic() + 85
+    site.socket_timeout = 20
     robots = site.get(site.root+"robots.txt", {"text/plain"}, robots=True)
     site.robots = _Robots(robots[1], research=True)
     return site

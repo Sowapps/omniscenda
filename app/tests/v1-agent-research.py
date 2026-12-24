@@ -81,6 +81,44 @@ class Agent(fixture["StudyFixture"]):
     def test_agent_to_publication(self):
         self.exercise(self.article["title"], self.article["id"], self.article["revision"])
 
+    def test_failed_index_does_not_consume_author(self):
+        scope = dict(title="Lac des essais", target=dict(id="new-lake", revision=0), limit=1)
+        investigate.prepare(self.home, scope)
+        team, config = investigate.authorize(self.home, scope)
+        study = self.enterContext(Investigation(self.home, **scope))
+        with patch.object(research.literature, "index_site", side_effect=research._Refusal("transport-timeout")) as get:
+            with self.assertRaisesRegex(Problem, "before dispatch"):
+                research.acquire(study,team,config,invoke=self.fail)
+            self.assertEqual(get.call_count, 2)
+        self.assertEqual(diagnose(study.state)["readiness"]["errors"], {"index/transport-timeout":2})
+        self.assertEqual(study.remaining(), 1)
+        self.assertNotIn("agentActions", study.state)
+        with patch.object(research.literature, "index_site", side_effect=research._Refusal("robots-disallow")) as get:
+            self.assertFalse(research.acquire(study,team,config,check=True)["ready"])
+            self.assertEqual(get.call_count, 1)
+        self.assertEqual(study.state["turns"], [])
+        info = diagnose(study.state)
+        self.assertEqual(info["probe"]["errors"], {"index/robots-disallow":1})
+        self.assertEqual(info["readiness"]["errors"], {"index/transport-timeout":2})
+        from v1_investigation import public_status
+        self.assertIn("research-unavailable", public_status(study.state)["blockers"])
+
+    def test_inaccessible_full_text_costs_no_turn(self):
+        scope = dict(title="Lac des essais", target=dict(id="new-lake", revision=0), limit=1)
+        investigate.prepare(self.home, scope)
+        team, config = investigate.authorize(self.home, scope)
+        study = self.enterContext(Investigation(self.home, **scope))
+        raw = json.dumps(dict(resultList=dict(result=[
+            dict(pmcid=f"PMC{i}",isOpenAccess="Y",title=f"Survey {i}") for i in [3,4]]))).encode()
+        with patch.object(research.literature, "index_site", return_value=None), \
+             patch.object(research.literature, "index_data", return_value=raw), \
+             patch.object(research, "load_host", return_value=([],{"article-license":1},[])):
+            with self.assertRaisesRegex(Problem, "before dispatch"):
+                research.acquire(study,team,config,invoke=self.fail)
+        self.assertEqual(study.remaining(), 1)
+        self.assertEqual(diagnose(study.state)["readiness"]["errors"], {"document/article-license":4})
+        self.assertNotIn("agentActions", study.state)
+
     def test_title_only_to_publication(self):
         self.exercise("Lac des essais", "new-lake", 0)
 
@@ -107,6 +145,10 @@ class Agent(fixture["StudyFixture"]):
                 self.assertEqual(set(data), {"task","title"})
                 self.assertEqual(data["title"],title)
             adapter._request(prompt,schema,model,effort,seconds)
+            self.assertFalse(research.listed)
+            self.assertFalse(research.sent)
+            self.assertEqual(len(research.documents),2)
+            self.assertEqual(research.history,[])
             rows=research.dispatch("os_search",dict(focus="observation"))["results"]
             refs=[]
             for row in rows:
@@ -152,6 +194,8 @@ class Agent(fixture["StudyFixture"]):
         self.assertEqual(summary["liveResearch"]["opened"],2)
         self.assertEqual(summary["questionsWithBasis"],2)
         self.assertEqual(info["observedSearches"],1)
+        self.assertEqual(info["readiness"]["accessible"],2)
+        self.assertEqual(summary["liveResearch"]["toolCalls"],3)
         self.assertEqual(info["documents"]["opened"],2)
         for k in ("out","receipts"):
             (self.temp/k).mkdir()

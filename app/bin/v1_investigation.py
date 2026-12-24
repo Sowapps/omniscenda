@@ -64,6 +64,11 @@ def public_status(state, *, local=False):
     phase = state["phase"]
     if calls and calls[-1].get("status") == "running":
         phase = "review" if calls[-1]["stage"].startswith("editorial-") else "research"
+    if not calls and state.get("researchReadiness", {}).get("ready") is False:
+        blockers.append("research-unavailable")
+    if (calls and calls[0].get("transport") == "agent-tools"
+            and calls[0]["status"] != "running" and not state.get("agentDocuments")):
+        blockers.append("no-verified-documents")
     if phase == "held":
         report = state.get("assessment", {})
         for key in ("complete", "originalsChecked", "conflictsResolved"):

@@ -34,6 +34,58 @@ class ResearchDesk:
         self.sent = {}
         self.history = []
         self.network = 0
+        self.ready_index = None
+        self.listed = set()
+
+    def prime(self, *, probe=False):
+        """Check retrieval before reserving a turn. Never count probes as author actions."""
+        started = monotonic()
+        checks = []
+        available = set()
+        for _ in range(2):
+            event = dict(step="index")
+            checks.append(event)
+            try:
+                result = self.search("", event)
+            except (_Refusal, OSError) as exc:
+                event["error"] = self.failure(exc)
+                if event["error"] not in ("transport-timeout", "transport", "transport-dns", "http-502", "http-503", "http-504"):
+                    break
+                self.network = 0  # Retry the same subject, never widen a failed transport.
+                continue
+            if len(self.index) >= 2:
+                self.ready_index = dict(request=event["request"], indexDigest=event["indexDigest"])
+                break
+            event["error"] = "insufficient-results"
+            self.index.clear()
+        if self.ready_index:
+            for row in result["results"][:6]:
+                key = row["document"]
+                event = dict(step="document", document=key)
+                checks.append(event)
+                try:
+                    page = self.obtain(key, event)
+                    if page and page["paragraphs"]:
+                        work = page["bibliography"].get("doi", "").strip().casefold() or key
+                        available.add(work)
+                        event["sha256"] = page["document"]
+                except (_Refusal, OSError) as exc:
+                    event["error"] = self.failure(exc)
+                if len(available) >= 2:
+                    break
+        report = dict(ready=len(available) >= 2, eligible=len(self.index), accessible=len(available),
+                      elapsedMs=round((monotonic()-started)*1000), checks=checks)
+        if probe:
+            self.study.save(retrievalProbe=report)
+        else:
+            self.study.save(researchReadiness=report)
+        return report
+
+    @staticmethod
+    def failure(exc):
+        if isinstance(exc, _Refusal) and re.fullmatch(r"[a-z0-9-]{1,70}", str(exc)):
+            return str(exc)
+        return "transport-timeout" if isinstance(exc, TimeoutError) else "transport"
 
     def dispatch(self, name, args):
         if (type(args) is not dict or type(args.get("focus")) is not str
@@ -46,12 +98,18 @@ class ResearchDesk:
             if name == "os_search" and set(args) == {"focus"}:
                 result = self.search(focus, event)
             elif (name == "os_read" and set(args) == {"document","focus"}
-                  and type(args["document"]) is str and args["document"] in self.index):
+                  and type(args["document"]) is str and args["document"] in self.listed):
                 result = self.read(args["document"], focus, event)
             else:
                 result = dict(error="Use a document ID returned by os_search.")
-        except (_Refusal, OSError, TimeoutError):
+        except (_Refusal, OSError) as exc:
+            event["error"] = self.failure(exc)
             result = dict(error="Document service unavailable. Try another result.")
+        if name == "os_search" and "results" in result:
+            self.listed.update(event["results"])
+            if self.ready_index:
+                event.update(self.ready_index, fromReadiness=True)
+                self.ready_index = None
         event.update(ok="error" not in result, elapsedMs=round((monotonic()-started)*1000),
                      responseDigest=digest(result))
         self.history.append(event)
@@ -88,12 +146,8 @@ class ResearchDesk:
         event.update(results=found)
         return dict(subject=self.title, results=[self.index[k] for k in found])
 
-    def read(self, key, focus, event):
-        event.update(document=key)
+    def obtain(self, key, event):
         if key not in self.documents:
-            if key in self.tried or len(self.tried) >= 10:
-                return dict(error="Unavailable ID or document limit reached. Use successful reads.")
-            self.tried.add(key)
             event["attempts"] = []
             for host, url in [(literature.ARCHIVE, literature.object_address(key)),
                               (literature.HOST, literature.ROOT+key+"/fullTextXML")]:
@@ -102,9 +156,19 @@ class ResearchDesk:
                 if pages and pages[0].get("license") and pages[0]["bibliography"]["pmc"] == key:
                     self.documents[key] = pages[0]
                     break
-            if key not in self.documents:
-                return dict(error="No usable full text. Select another document.")
-        page = self.documents[key]
+        return self.documents.get(key)
+
+    def read(self, key, focus, event):
+        event.update(document=key)
+        if key not in self.tried and len(self.tried) >= 10:
+            return dict(error="Document limit reached. Use successful reads.")
+        if key in self.tried and key not in self.documents:
+            return dict(error="Document unavailable. Select another result.")
+        self.tried.add(key)
+        event["cached"] = key in self.documents
+        page = self.obtain(key, event)
+        if not page:
+            return dict(error="No usable full text. Select another document.")
         terms, subject = _terms(focus), _terms(self.title)
         def score(item):
             i, (locator,text) = item
@@ -295,7 +359,7 @@ def citation_layout(study):
     study.save(citationLayout=changes)
 
 
-def acquire(study, team, config, *, preview=False, invoke=None):
+def acquire(study, team, config, *, preview=False, check=False, invoke=None):
     """Dispatch only an empty one-turn commission. Resume after a returned answer without replay."""
     from v1_study_campaign import incumbent, publish
     from v1_note_composition import POLICY, QUESTIONS
@@ -314,9 +378,14 @@ def acquire(study, team, config, *, preview=False, invoke=None):
     if preview:
         return dict(inputBytes=len(prompt.encode()), tools=[spec["name"] for spec in TOOLS],
                     remaining=study.remaining())
-    if not state["turns"]:
-        study.save(authorizedOriginal=digest(original), citationReader=True)
+    if check or not state["turns"]:
         desk = ResearchDesk(study)
+        report = desk.prime(probe=check)
+        if check:
+            from v1_study_diagnostics import readiness
+            return readiness(report)
+        require(report["ready"], "Research unavailable before dispatch. Inspect readiness.", 409)
+        study.save(authorizedOriginal=digest(original), citationReader=True)
         reply, _ = study.turn("editorial-live-research","author",prompt,schema,seconds=600,
                               research=desk,invoke=invoke)
         study.save(agentDocuments=selected_documents(desk,reply))
