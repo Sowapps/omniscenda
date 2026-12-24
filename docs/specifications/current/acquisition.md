@@ -1,5 +1,9 @@
 # Acquisition and decisions
 
+## Rechecking a changed publisher edition
+
+Before requesting clearance the worker checks the latest document and the previously supplied paragraph set. When the enclosing bytes differ, it keeps both observed digests. The selection excludes an unavailable document or any changed supplied paragraph. Matching segments still require a new independent assessment of the current selection. Recheck can resume an interrupted evidence check without rerunning the author.
+
 ## Publisher selection by region
 
 The collector allocates a separate bounded batch for regional catalogues and avoids contacting hosts already found unavailable through DNS, TLS, rate limits or unsupported robots timing in the same search. Larger repair selections have a bounded excerpt allowance for the subject checklist. Web access alone never promotes a document to evidence.

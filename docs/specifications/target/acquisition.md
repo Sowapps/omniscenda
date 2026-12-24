@@ -1,5 +1,9 @@
 # Acquisition policy and scale
 
+## Rechecking a changed publisher edition
+
+Keep edition identities and usage decisions distinct across rechecks. Preserve the refusal if evidence no longer supports a required explanation. Never retry a settled editorial judgment through the evidence recovery path.
+
 ## Publisher selection by region
 
 Compare actual research and review costs with the grouped offline baseline. Monitor provider failures, document quality, declined publishers and repeat work. Preserve refusals even when the theoretical minimum budget is available.

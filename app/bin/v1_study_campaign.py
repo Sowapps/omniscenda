@@ -52,7 +52,7 @@ def commission(study, team, config):
     require(state["phase"] == "review" and not state["pending"] and not state["missing"]
             and study.remaining() >= 3 and state.get("authorizedOriginal"), "Research incomplete.", 409)
     results = [state["consolidated"]] if state.get("consolidated") else state["results"]
-    selected = [note for result in results for note in result["notes"]]
+    selected = state.get("assessedNotes", [note for result in results for note in result["notes"]])
     report = state["assessment"]
     usable, essential, missing = adjudicate(selected, report, state["questions"])
     charge = next((t for t in reversed(state["turns"])

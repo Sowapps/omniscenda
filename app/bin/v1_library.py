@@ -192,12 +192,17 @@ def research_pages(study, extra=()):
 def recheck(study, notes):
     """Make a second bounded observation of each selected edition, regardless of memory cache."""
     from itertools import islice
-    from v1_research import evidence_passage
     urls = iter(dict.fromkeys(n["url"] for n in notes))
     pages = {}
     while batch := list(islice(urls, 4)):
         for page in retrieve(study, batch):
             pages[page["url"]] = page
+    study.review_pages = pages
+    return check_selection(pages, notes)
+
+
+def check_selection(pages, notes):
+    from v1_research import evidence_passage
     for note in notes:
         page = pages.get(note["url"])
         if not page or not note.get("document") or page["document"] != note["document"]:
@@ -213,6 +218,33 @@ def recheck(study, notes):
             if overlaps(evidence_passage(note), text):
                 return "wording"
     return None
+
+
+def rebind(study, notes):
+    """Preserve prior receipts. Compare every supplied paragraph before requesting fresh clearance."""
+    previous = {}
+    for turn in study.state["turns"]:
+        if turn.get("role") != "author" or turn["status"] != "done":
+            continue
+        for e in turn.get("events", []):
+            if e.get("action") == "publisherRead":
+                previous[(e["urls"][0], e["digest"])] = e["segments"]
+    current = study.review_pages
+    revised, changes = [], []
+    for note in notes:
+        url = note["url"]
+        seen = previous.get((url, note["document"]))
+        page = current.get(url)
+        if page and note["document"] == page["document"]:
+            revised.append(note)
+            continue
+        same = bool(page and seen) and all(int(i) < len(page["paragraphs"]) and
+                digest(list(page["paragraphs"][int(i)])) == fingerprint for i, fingerprint in seen.items())
+        changes.append(dict(url=url, before=note["document"], after=page and page["document"],
+                            allPresentedSegmentsMatch=same))
+        if same:
+            revised.append(dict(note, priorDocument=note["document"], document=page["document"]))
+    return revised, changes
 
 
 def overlaps(note, source):
@@ -252,7 +284,8 @@ def excerpts(pages, query, *, limit=100000, required=None):
 
 def consult(study, stage, role, data, schema, *, urls=(), seconds=210):
     """A search runs inside OS. The isolated provider receives only the public working selection."""
-    pages = research_pages(study, urls)
+    pages = ([study.review_pages[u] for u in dict.fromkeys(urls)]
+             if data.get("notes") else research_pages(study, urls))
     query = study.identity["title"] + " " + str(data.get("theme", ""))
     required = defaultdict(dict)
     for note in data.get("notes", []):

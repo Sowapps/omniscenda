@@ -227,13 +227,20 @@ def assess(study):
     state = study.state
     results = [state["consolidated"]] if state.get("consolidated") else state["results"]
     notes = [note for result in results for note in result["notes"]]
-    from v1_library import recheck
+    from v1_library import recheck, rebind, check_selection
     issue = recheck(study, notes) if notes else "empty"
+    changes = []
+    if issue == "changed":
+        revised, changes = rebind(study, notes)
+        if changes and len(revised) >= 2:
+            notes = revised
+            issue = check_selection(study.review_pages, notes)
+    study.save(assessedNotes=notes, editionChecks=state.get("editionChecks", []) + [changes])
     if issue:
         study.save(phase="held", blocked=issue, pending=state["outline"]["themes"], missing=state["questions"])
         return False
     study.save(blocked=None)
-    data = dict(subject=study.identity["title"], survey=state["blind"], second=state["discovery"],
+    data = dict(editionChanges=changes, subject=study.identity["title"], survey=state["blind"], second=state["discovery"],
                 tasks=state["outline"], requiredReview=state["questions"],
                 projectedEvidence=[evidence_passage(n) for n in notes],
                 issues=[{k: r[k] for k in ("excluded", "omissions", "conflicts")} for r in results],
@@ -258,7 +265,7 @@ def assess(study):
                      "subarticle. Keep disagreements visible. Retain at most one consolidated note per URL. "
                      "Check the WHOLE projectedEvidence including basis and caveats for factual integrity and permitted use. Ask for precise HTTPS links for missing originals. Source indices must match the notes array starting from zero. Copy questions verbatim.")
     data["task"] += (
-        " Set primaryForUse only when the publisher is itself the original authority for a retained fact, "
+        " For editionChanges review the new edition in full context for all retained facts even when previously shown paragraphs still match. No withdrawn notes can support a claim. Set primaryForUse only when the publisher is itself the original authority for a retained fact, "
         "not when citing another work. Require at least one original. An unresolved rights, evidence, coverage "
         "or conflict signal precludes approval for drafting. Give a deliberate draftingDecision and concise "
         "draftingReason in French, up to 400 characters. It authorizes drafting only, never publication.")

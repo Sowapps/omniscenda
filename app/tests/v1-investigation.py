@@ -116,6 +116,24 @@ class Adverse(unittest.TestCase):
             self.assertIsNone(recheck(run, [note]))
             self.assertEqual(run.remaining(), 6)
 
+    def test_rebind_requires_entire_supplied_selection(self):
+        from v1_library import rebind
+        from v1_core import digest
+        with self.open(6) as run:
+            url = self.notes[0]["url"]
+            row = dict(self.notes[0], document="v1")
+            segments = {"0": digest(["1","first"]), "1": digest(["2","second"])}
+            run.save(turns=[dict(role="author", status="done", events=[
+                dict(action="publisherRead", urls=[url], digest="v1", segments=segments)])])
+            run.review_pages = {url: dict(document="v2", paragraphs=[("1","first"), ("2","changed")])}
+            self.assertEqual(rebind(run,[row])[0], [])
+            run.review_pages[url]["paragraphs"][1] = ("2","second")
+            revised, changes = rebind(run,[row])
+            self.assertEqual(revised[0]["priorDocument"],"v1")
+            self.assertEqual(revised[0]["document"],"v2")
+            self.assertTrue(changes[0]["allPresentedSegmentsMatch"])
+            self.assertEqual(row["document"],"v1")
+
     def test_long_questions(self):
         import v1_coverage
         question = "Which periods? " * 47
