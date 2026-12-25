@@ -4,6 +4,9 @@ Before integrating acquisition changes, the supervisor reconciles the relevant t
 
 | Operator or failure scenario | Expected result | V1 regression |
 | --- | --- | --- |
+| The initial author omits a source assessment | Keep the failed receipt, return the problem to its author and require fresh evidence before both opinions | agent-research.test_return_incorrect_initial_reference_to_author |
+| A technical interruption outlasts one alert channel | Preserve each delivery independently through repair and replay | study-creation.test_incident_replay_and_independent_delivery |
+| The writer repeats an identical rejected answer | Keep both charges and suspend repeated automatic work for diagnosis | agent-research.test_repeated_rejected_response_retains_both_attempts |
 | The same intake is started twice | One routing turn, immutable child limits and a shared pilot ceiling | batch.test_scoped_pilots |
 | A subject already exists | Report the collision before model dispatch | study-creation.test_creation_collision_prevents_dispatch |
 | A new subject is accepted | First edition, decision and export agree | study-creation.test_creation_through_cli_and_handoff |

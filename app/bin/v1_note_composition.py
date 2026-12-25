@@ -1,7 +1,7 @@
 """One acquisition author and two automatic decisions on independently screened OS notes."""
 import re
 
-from v1_core import canonical, digest, require
+from v1_core import Problem, canonical, digest, require
 from v1_research import TEXT, choice, many, obj, retained, evidence_passage
 
 PREFIX = "Whole-article research composition-v1 "
@@ -11,6 +11,15 @@ QUESTIONS = [
     "Le complément distingue-t-il une introduction et des sections issues de plusieurs origines ?",
 ]
 POLICY = "cited-acquisition-v1"
+
+
+class WritingDefect(Problem):
+    """A settled response can be corrected without repairing the transport."""
+
+
+def writing(condition, message, status=409):
+    if not condition:
+        raise WritingDefect(status, message)
 
 
 def scope(state):
@@ -114,7 +123,7 @@ def project(state, answer):
     for part in [dict(heading="", body=answer["lead"]), *answer["sections"]]:
         body = part["body"]
         keys = body["references"]
-        require(keys and set(keys) <= catalogue.keys(), "Missing or unknown reference.", 409)
+        writing(keys and set(keys) <= catalogue.keys(), "Missing or unknown reference.", 409)
         claims.append(dict(id=f"part-{len(claims)+1}", kind="attribution",
                            heading=part["heading"].strip(), text=body["text"].strip(),
                            evidence=list(dict.fromkeys(catalogue[k] for k in keys))))
@@ -185,7 +194,7 @@ def review(state, claims, projected):
             require(len(_terms(cited) & _terms(claim["text"])) >= 2
                     and numbers(claim["text"]) <= numbers(receipts), "Unsupported text, figure or citation.", 409)
             reasons.append("Contrôle automatique des références, des termes communs et des chiffres dans les notes autorisées.")
-    require(not unsupported, "Figure missing from the cited passages. " + " / ".join(unsupported), 409)
+    writing(not unsupported, "Figure missing from the cited passages. " + " / ".join(unsupported), 409)
     return reasons
 
 
@@ -205,7 +214,7 @@ def validate(state, claims, original):
     if not state.get("agentReceipt"):
         notes = [n for n, row in zip(notes, state["assessment"]["sources"], strict=True) if retained(row)]
     used = [i for i, key in enumerate(state["evidence"]) if key in refs]
-    require(len({state["notes"][i]["origin"] for i in used}) >= 2
+    writing(len({state["notes"][i]["origin"] for i in used}) >= 2
             and any(notes[i]["lens"] == "primary" for i in used), "Insufficient independent sources.", 409)
     if original is None:
         require(state.get("agentReceipt") and state["target"]["revision"] == 0,
@@ -213,11 +222,11 @@ def validate(state, claims, original):
         original = dict(lead="", sections=[])
     headings = {section["heading"].casefold() for section in original["sections"]}
     seen = {section["text"] for section in original["sections"]}
-    require(len(claims) > 1 and not claims[0].get("heading") and claims[0]["text"] not in original["lead"],
+    writing(len(claims) > 1 and not claims[0].get("heading") and claims[0]["text"] not in original["lead"],
             "Missing or redundant introduction.", 409)
     for claim in claims[1:]:
         title = claim["heading"]
-        require(title and len(title) <= 120 and title.casefold() not in headings
+        writing(title and len(title) <= 120 and title.casefold() not in headings
                 and not re.search(r"[\d<>#\[\]{}\r\n]|https?:", title, re.I) and claim["text"] not in seen,
                 "Invalid or repeated section.", 409)
         headings.add(title.casefold())

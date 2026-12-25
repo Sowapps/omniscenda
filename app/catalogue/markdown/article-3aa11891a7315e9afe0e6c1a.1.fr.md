@@ -1,6 +1,6 @@
 # Lac Tanganyika
 
-[Catalogue](../../../../../README.md) · [Géographie](../../../../../navigation/geographie/README.md) · [Lacs](../../../../../navigation/geographie/lacs.md)
+Archive du dépôt · Version 1 · [Version actuelle](../../README.md)
 
 Le lac Tanganyika est un grand lac d’eau douce d’Afrique orientale, encaissé dans le rift Albertin, la branche occidentale du rift est-africain. Il est partagé entre la Tanzanie, la République démocratique du Congo, le Burundi et la Zambie. Allongé sur 676 km du nord au sud, il couvre environ 32 000 km² et atteint 1 471 m de profondeur dans son bassin nord. Parmi les lacs d’eau douce, seul le Baïkal le dépasse à la fois en profondeur et en volume. Ses eaux profondes sont pauvres en oxygène, tandis que ses rives abritent une faune exceptionnellement riche en espèces que l’on ne trouve pas ailleurs. 〔1, 2〕
 
@@ -27,11 +27,6 @@ Dans le secteur zambien, la pêche commerciale des poissons de pleine eau remont
 ## Sources
 
 1. Lake Tanganyika - Wikipedia · web-a1bc08f880cf1f2e · 2026-12-24 · 1b372c478d9889162a542684834b5e80dfbab2d55374a096d6d91491c3d31cfd — https://en.wikipedia.org/wiki/Lake\_Tanganyika
-2. Hydrodynamic regimes modulate nitrogen fixation and the mode of diazotrophy in Lake Tanganyika · PMC10584864 · 2026-12-24 · b80ffb1c98eb697e8bf5f1b1016627ecc9c08a65a6b2ed6d2e1c6c1c70e82ead — https://pmc-oa-opendata.s3.amazonaws.com/PMC10584864.1/PMC10584864.1.xml
-3. PAPERS PRESENTED AT THE SYMPOSIUM ON BIOLOGY, STOCK ASSESSMENT AND EXPLOITATION OF SMALL PELAGIC FISH SPECIES IN THE AFRICAN GREAT LAKES REGION · web-41e61b976ea51e5b · 2026-12-24 · 1114f7ce346bdff9612e54123abe0913c52ab2b2619e140e88e3cc5c6f3e2487 — https://www.fao.org/4/v2648e/V2648E03.htm
+2. Référence remplacée depuis cette version.
+3. Référence remplacée depuis cette version.
 4. An Abolitionist Vicious Circle: Slaving, Antislavery, and Violence on the Shores of Lake Tanganyika at the Onset of Colonial Occupation · PMC11601041 · 2026-12-24 · 032f6d6956c23ac54d8368e4d5b50e93ed0e9b8d989f239c430ab53031cda4b0 — https://pmc-oa-opendata.s3.amazonaws.com/PMC11601041.1/PMC11601041.1.xml
-
-## Versions et données
-
-- [Fiche structurée (JSON)](record.json)
-- [Historique (JSON)](history.json)

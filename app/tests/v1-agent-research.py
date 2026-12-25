@@ -40,6 +40,20 @@ class Connector(unittest.TestCase):
             recover_turn(study)
             self.assertEqual(spent(ledger), int(sent is not False))
 
+    def test_repeated_rejected_response_retains_both_attempts(self):
+        from v1_editorial import retire_draft, spent
+        ledger = dict(steps=[], limit=2)
+        study = SimpleNamespace(state=dict(editorial=ledger), save=lambda:None)
+        for repeated in (False,True):
+            reply = {"unsafe":"unsupported"}
+            turn = dict(role="author", status="done", usage={"requests":1}, reply=reply,
+                        transport="agent-tools", answerDigest=digest([reply,None,None]))
+            ledger["steps"].append(dict(role="author",candidate="same",turns=[turn]))
+            self.assertEqual(retire_draft(study,"Repeated manuscript."), repeated)
+        self.assertEqual(spent(ledger),2)
+        self.assertEqual(ledger["reason"],"no-progress")
+        self.assertFalse(ledger["steps"])
+
     def test_all_unsupported_figures_return_together(self):
         from v1_note_composition import project, review
         doc = dict(bibliography=dict(key="sample"),passages={"p":["intro","10"]})
@@ -96,6 +110,18 @@ class Connector(unittest.TestCase):
             research.citation_layout(study)
             self.assertEqual(fetch.call_count, 2)
             self.assertEqual(state["citationLayout"], {"ref":corrected})
+
+    def test_assigned_citations_beyond_discovery_allowance(self):
+        desk=research.ResearchDesk(SimpleNamespace(identity={"title":"Test"}))
+        desk.documents={str(i):{} for i in range(10)}
+        desk.priority={"PMC11":{"PMC11-0"},"PMC12":{"PMC12-0"}}
+        with patch.object(desk,"obtain",return_value=None) as obtain:
+            for name in desk.priority:
+                event={"attempts":[]}
+                desk.read(name,"study",event)
+                obtain.assert_called_with(name,event)
+            self.assertIn("limit",desk.read("PMC13","study",{})["error"])
+            self.assertEqual(obtain.call_count,2)
 
     def test_isolated_rpc(self):
         desk = SimpleNamespace(dispatch=lambda tool,args: {"results":[]})
@@ -184,7 +210,10 @@ class Agent(fixture["StudyFixture"]):
     def test_title_only_to_publication(self):
         self.exercise("Lac des essais", "new-lake", 0)
 
-    def exercise(self, title, identifier, revision, direct=False):
+    def test_return_incorrect_initial_reference_to_author(self):
+        self.exercise("Lac des essais","new-lake",0,malformed=True)
+
+    def exercise(self, title, identifier, revision, direct=False, malformed=False):
         scope=dict(title=title,target=dict(id=identifier,revision=revision),limit=1)
         investigate.prepare(self.home,scope)
         team, config = investigate.authorize(self.home,scope)
@@ -223,6 +252,11 @@ class Agent(fixture["StudyFixture"]):
         def invoke(prompt,schema,model,effort,seconds,*,research,usage,telemetry):
             data = json.loads(prompt)
             self.assertNotIn("notes",data)
+            correcting = "assignment" in data
+            if correcting:
+                self.assertIn("assessments must match",data["issue"])
+                self.assertEqual(len(data["previous"]["sources"]),1)
+                data=json.loads(data["assignment"])
             if revision == 0:
                 self.assertEqual(set(data), {"task","title"})
                 self.assertEqual(data["title"],title)
@@ -250,6 +284,8 @@ class Agent(fixture["StudyFixture"]):
             if direct:
                 # The author will choose one further passage on correction.
                 result["lead"]["references"] = refs[1:2]
+            if malformed and not correcting:
+                result["sources"].pop()
             self.assertTrue(adapter._matches(result,schema))
             return result
         with patch.object(research.literature,"index_site",return_value=None), \
@@ -261,6 +297,20 @@ class Agent(fixture["StudyFixture"]):
                 self.assertFalse(research.acquire(study,team,config,check=True)["ready"])
                 from v1_investigation import public_status
                 self.assertNotIn("research-unavailable",public_status(study.state)["blockers"])
+            if malformed:
+                paused=research.acquire(study,team,config,invoke=invoke)
+                self.assertEqual(paused["reason"],"correction-required")
+                original=study.state["turns"][0]
+                self.assertEqual(research.acquire(study,team,config,invoke=self.fail),paused)
+                pending=research.acquire(study,team,config,invoke=invoke,editorial_budget=1)
+                self.assertEqual(pending["reason"],"review-pending")
+                self.assertEqual(pending["calls"],1)
+                self.assertEqual(study.state["editorial"]["retired"][0]["turns"],[original])
+                study.state=json.loads(study.path.read_bytes())
+                result=research.acquire(study,team,config,invoke=opinion,editorial_budget=3)
+                self.assertEqual(result["status"],"published")
+                self.assertEqual(research.acquire(study,team,config,invoke=self.fail),result)
+                return
             with patch.object(research, "selected_documents", side_effect=InterruptedError):
                 with self.assertRaises(InterruptedError):
                     research.acquire(study,team,config,invoke=invoke)
@@ -326,6 +376,26 @@ class Agent(fixture["StudyFixture"]):
             study.state.pop("editorial")
             study.state["compositionChecks"]["audit"]="pending"
             study.authorize=lambda:investigate.authorize(self.home,scope,audit=True)
+            # A settled draft with a mechanical defect goes straight to its author.
+            from copy import deepcopy
+            original_state = deepcopy(study.state)
+            def mechanical(prompt,schema,model,effort,seconds,**kwargs):
+                self.assertEqual(kwargs["research"].study.state["role"],"author")
+                data=json.loads(prompt)
+                self.assertIn("part-1",data["findings"]["mechanical"])
+                kwargs["usage"].update(requests=1)
+                candidate=data["article"]
+                candidate["lead"]["text"]="Un constat vérifié."
+                return candidate
+            with patch("v1_editorial.checked_claims",side_effect=Problem(409,"Changed evidence")):
+                with self.assertRaisesRegex(Problem,"Changed evidence"):
+                    cycle(study,team,config,1,invoke=self.fail,existing=True)
+            with patch("v1_editorial.checked_claims",side_effect=[research.WritingDefect(409,"part-1"), []]):
+                paused=cycle(study,team,config,1,invoke=mechanical,existing=True)
+                self.assertEqual(paused["roles"],["author"])
+                self.assertEqual(paused["reason"],"review-pending")
+            study.state=original_state
+            study.save()
             steps=[]
             def repair(prompt,schema,model,effort,seconds,**kwargs):
                 role=kwargs["research"].study.state["role"]
@@ -362,7 +432,7 @@ class Agent(fixture["StudyFixture"]):
                     self.assertIn("essential unanswered question", data["task"])
                 return response
             with patch.object(research,"load_host",side_effect=fake_load):
-                prior=cycle(study,team,config,2,invoke=repair,existing=True)
+                prior=cycle(study,team,config,1,invoke=repair,existing=True)
                 self.assertEqual(prior["reason"],"correction-required")
                 with self.assertRaises(Problem):
                     approvals(study.state,study.state)
@@ -371,7 +441,26 @@ class Agent(fixture["StudyFixture"]):
                         cycle(study,team,config,2,invoke=self.fail,existing=True)
                 self.assertEqual(study.state["outcome"],result)
                 study.state=json.loads(study.path.read_bytes())
-                again=cycle(study,team,config,4,invoke=repair,existing=True)
+                from v1_study_renewal import check_settled
+                from v1_editorial import verify_article
+                with patch.object(study,"authorize",side_effect=Problem(403,"Commission expired.")):
+                    with self.assertRaisesRegex(Problem,"Commission expired"):
+                        cycle(study,team,config,2,invoke=self.fail,existing=True)
+                study.state=json.loads(study.path.read_bytes())
+                ledger=study.state["editorial"]
+                self.assertEqual(ledger["steps"][-1]["turns"],[])
+                def check_renewal(ctx):
+                    check_settled(ctx,study)
+                    verify_article(ctx,study.state,renewing=True)
+                team["author"]("O01",{},precondition=check_renewal)
+                with patch.dict(ledger["steps"][-1],turns=[{"status":"running"}],sent=True):
+                    with self.assertRaises(Problem):
+                        team["author"]("O01",{},precondition=check_renewal)
+                waiting=cycle(study,team,config,2,invoke=repair,existing=True)
+                self.assertEqual(waiting["reason"],"review-pending")
+                self.assertEqual(steps,["reviewer","author"])
+                self.assertEqual(cycle(study,team,config,2,invoke=self.fail,existing=True),waiting)
+                again=cycle(study,team,config,3,invoke=repair,existing=True)
                 self.assertEqual(again["reason"],"correction-required")
                 self.assertEqual(steps,["reviewer","author","reviewer"])
                 study.save(export=dict(status="exported"))
@@ -379,6 +468,11 @@ class Agent(fixture["StudyFixture"]):
                     with self.assertRaises(InterruptedError):
                         cycle(study,team,config,6,invoke=repair,existing=True)
                 study.state=json.loads(study.path.read_bytes())
+                team["author"]("O01",{},precondition=check_renewal)
+                application=study.state["editorial"]["application"]
+                with patch.dict(application["params"],decisionId="different"):
+                    with self.assertRaises(Problem):
+                        team["author"]("O01",{},precondition=check_renewal)
                 updated=cycle(study,team,config,6,invoke=self.fail,existing=True)
                 self.assertNotIn("export",study.state)
                 self.assertEqual(study.state["editorial"]["previousExport"]["status"],"exported")
