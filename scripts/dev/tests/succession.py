@@ -388,6 +388,8 @@ with tempfile.TemporaryDirectory() as work:
                         record.chmod(0o644)
                     code,out=terminal(*call)[1]()
                     assert (code==1 and message in out) if message else code==0,(args,serves,out)
+                    # A session that cannot be moved must be named, never left for the operator to find.
+                    assert message!='outside tmux' or '(process '+str(outside.pid)+', opened ' in out,out
                     assert (Path(work)/'opened').exists()==(message is None)
                     assert named().split()[0]==('codex' if client=='codex' and not message else 'claude')
                 finally:

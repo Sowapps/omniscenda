@@ -247,7 +247,18 @@ def rejoin(directory, client, thread):
             return ['tmux','-S',str(socket),*wake,'select-window','-t',target[1],';','select-pane','-t',target[1]]
         os.environ.pop('TMUX', None)
         return ['tmux','-S',str(socket),*wake,'attach-session','-t',target[1]]
-    raise ValueError('Session already open outside tmux. Return to its terminal.')
+    raise ValueError('Session already open outside tmux'+place(pid)+'. Return to that terminal, or close it there and run this command again.')
+
+
+def place(pid):
+    """Name the terminal of a process, so the operator never has to search for it."""
+    try:
+        name = os.readlink('/proc/'+str(pid)+'/fd/0')
+    except OSError:
+        name = ''
+    since = sp.run(['ps','-o','lstart=','-p',str(pid)], capture_output=True, text=True, env=dict(os.environ, LC_ALL='C')).stdout.strip()
+    return ((' in terminal '+name.removeprefix('/dev/') if name.startswith(('/dev/pts/','/dev/tty')) else '')
+            + ' (process '+str(pid)+(', opened '+since if since else '')+')')
 
 
 def claude_command(directory, thread):
