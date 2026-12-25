@@ -943,6 +943,16 @@
       ]
     ],
     [
+      "retrecissement-tricuspide",
+      "article-ad8f03e88232e6f1afcc3acc",
+      "article-ad8f03e88232e6f1afcc3acc.json",
+      [
+        "article",
+        "history",
+        "versions"
+      ]
+    ],
+    [
       "rfc-1034-concepts-et-organisation-du-systeme-de-noms-de-domaine",
       "article-50b77b3927f8fbb03e027a6a",
       "rfc-1034-concepts-et-organisation-du-systeme-de-noms-de-domaine.json",
@@ -1563,6 +1573,7 @@
     "article-aad1df63553dd4e88f5670ad": "histoire/discours-et-programmes",
     "article-aada7fcc5be7f87a2d8d9347": "arts/peinture",
     "article-ab8ebc7fd053152ff46f334e": "physique/optique",
+    "article-ad8f03e88232e6f1afcc3acc": "medecine/valvulopathies",
     "article-b0844c5ec26683bf39109760": "astronomie/systeme-solaire",
     "article-b13664b51f14622a08212faf": "informatique/formats",
     "article-b218f1d0a36ed9758fbee264": "informatique/rfc",
