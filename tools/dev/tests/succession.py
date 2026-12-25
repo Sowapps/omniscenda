@@ -234,7 +234,11 @@ with tempfile.TemporaryDirectory() as work:
     assert opened('codex')[:2]==['codex','resume'] and named()=='codex '+old
     resumed=opened()
     assert resumed[:2]==['codex','resume'] and old in resumed and named()=='codex '+old
+    broken=root/'local/state/waves/broken.mission'
+    broken.mkdir()
     assert opened('claude')[1]=='--resume' and named()=='claude '+new
+    broken.rmdir()
+    assert json.loads((state/'holders.jsonl').read_text().splitlines()[-1])['running'] is None
     changes=[json.loads(line)['new'] for line in (state/'holders.jsonl').read_text().splitlines()]
     assert changes==['claude','codex','claude'] and (state/'holders.jsonl').stat().st_mode & 0o077 == 0
 

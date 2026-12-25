@@ -253,7 +253,12 @@ def designate(directory, old, new):
     operator_shell()
     if holder(directory) != old:
         raise ValueError('State changed')
-    record = dict(time=datetime.now(timezone.utc).isoformat(timespec='seconds'), old=old, new=new,
+    try:
+        import capacity
+        running = len(capacity.report()['active'])
+    except (ImportError, OSError, ValueError, KeyError, IndexError, StopIteration):
+        running = None  # Information only. It must never stop the operator's decision halfway.
+    record = dict(running=running, time=datetime.now(timezone.utc).isoformat(timespec='seconds'), old=old, new=new,
                   thread=binding(directory,new), revision=git('rev-parse','HEAD'),
                   branch=git('branch','--show-current'), changes=len(git('status','--porcelain').splitlines()))
     fd = os.open(directory/'holders.jsonl', os.O_WRONLY | os.O_APPEND | os.O_CREAT | os.O_NOFOLLOW, 0o600)
@@ -262,10 +267,9 @@ def designate(directory, old, new):
         log.flush()
         os.fsync(log.fileno())
     replace_holder(directory, new, record['thread'])
-    import capacity
-    running = capacity.report()['active']
-    if record['changes'] or running:
-        print('Left for the new holder:', record['changes'], 'uncommitted files,', len(running), 'running assignments')
+    if record['changes'] or record['running'] != 0:
+        print('Left for the new holder:', record['changes'], 'uncommitted files,',
+              'unknown' if record['running'] is None else record['running'], 'running assignments')
 
 
 def replace_holder(directory, client, thread):
