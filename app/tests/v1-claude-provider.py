@@ -215,5 +215,19 @@ class ClaudeProvider(unittest.TestCase):
             self.assertEqual(v1_roles.configuration_files()[2]["provider"], name)
 
 
+class ExistingJourneys(unittest.TestCase):
+    """The ordinary campaign, runner and role records with Claude selected."""
+    def test_application_records(self):
+        import subprocess
+        folder = Path(__file__).resolve().parent
+        jobs = [subprocess.Popen([sys.executable, "-IB", folder / f"v1-{name}.py"],
+                                 env=dict(os.environ, OS_MODEL_PROVIDER="claude"),
+                                 stdout=subprocess.DEVNULL, stderr=subprocess.PIPE, text=True)
+                for name in ("campaign", "runner", "roles")]
+        for job in jobs:
+            errors = job.communicate(timeout=300)[1]
+            self.assertEqual(job.returncode, 0, errors[-2000:])
+
+
 if __name__ == "__main__":
     unittest.main()

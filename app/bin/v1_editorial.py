@@ -4,7 +4,8 @@ from v1_investigation import Investigation
 from v1_campaign import call, identities, apply_review
 from v1_research import obj, many, choice, TEXT
 import v1_agent_research as research
-from v1_agent_research import ResearchDesk, assignment, evidence_package, verified
+from v1_agent_research import ResearchDesk, answer_schema, evidence_package, verified
+import v1_deferred as gaps
 from v1_note_composition import WritingDefect, writing, project, review, validate
 
 
@@ -96,6 +97,8 @@ def revised(state, correction):
     docs = research.selected_documents(reads, turn["reply"])
     actions = state["agentActions"] + [a for a in correction.get("agentActions", [])
                                       if a.get("document") in extra or a["tool"] == "os_search"]
+    gaps.check(turn["reply"], correction.get("agentActions", []) + state["agentActions"],
+               state["turns"][0]["reply"].get("deferred", []))
     assessed, _, notes, _, _ = evidence_package(actions, turn, docs)
     # Retain exact earlier evidence grants even when fewer of their passages are cited.
     existing = {key(doc):i for i,doc in enumerate(state["agentDocuments"])}
@@ -127,7 +130,7 @@ def checked_claims(view, original):
     return claims
 
 
-def request(view, role, original, feedback=None, *, follow_up=False, previous=None, exhaustive=False, issues=None, repair=None, classify=False):
+def request(view, role, original, feedback=None, *, follow_up=False, previous=None, exhaustive=False, issues=None, repair=None, classify=False, deferral=False):
     answer = view["turns"][0]["reply"]
     docs = {key(d):dict(address=d["url"], title=d["title"], passages=d["passages"])
             for d in view["agentDocuments"]}
@@ -155,7 +158,7 @@ def request(view, role, original, feedback=None, *, follow_up=False, previous=No
                 "every cited source ID exactly once in sources with original assessment and role primary "
                 "or synthesis. Include only cited sources. Keep real gaps in limits. Do not copy "
                 "publisher wording. Leave unsafe empty unless unable to support the candidate.")
-        schema = assignment(original, view["title"])[1]
+        schema = answer_schema(deferred=deferral)
         payload["findings"] = feedback
     else:
         task = (common + ("You are the independent reviewer. " if role == "reviewer" else
@@ -174,7 +177,8 @@ def request(view, role, original, feedback=None, *, follow_up=False, previous=No
                 "Report any access or process limitations honestly in limits.")
         parts = ["lead"] + [f"section{i+1}" for i in range(len(answer["sections"]))]
         schema = obj(decision=choice("approve","revise"), parts=obj(**dict.fromkeys(parts,TEXT)),
-                     sources=obj(**dict.fromkeys(docs,TEXT)), coverage=TEXT, corrections=many(), limits=many())
+                     sources=obj(**dict.fromkeys(docs,TEXT)), coverage=TEXT, corrections=many(), limits=many(),
+                     **(dict(followup=many()) if deferral else {}))
     if follow_up and role != "author":
         task += (
             "Report all material defects together. Give actionable corrections with the supporting "
@@ -227,6 +231,8 @@ def request(view, role, original, feedback=None, *, follow_up=False, previous=No
                 "essential unanswered question that would remain without a change. Do not treat "
                 "a suggestion as an obligation just because a reliable source is available. "
                 "Keep useful optional suggestions in limits. Never overlook real defects.")
+    if deferral:
+        task += gaps.AUTHOR if role == "author" else gaps.REVIEW
     return canonical(dict(task=task, **payload)), schema
 
 
@@ -292,8 +298,8 @@ def perform(study, view, role, original, invoke, feedback=None):
     step = next((s for s in steps if s["role"] == role and s["candidate"] == sig), None)
     # Pilot receipts predate the current prompt. Version 1 restricted existing
     # documents to previously supplied keys. Version 2 also accepts fresh reads.
-    version = 5 if step is None else step.get("promptVersion", 2 if step.get("followUp") else 1)
-    require(version in (1, 2, 3, 4, 5), "Unknown editorial prompt.", 409)
+    version = 6 if step is None else step.get("promptVersion", 2 if step.get("followUp") else 1)
+    require(version in (1, 2, 3, 4, 5, 6), "Unknown editorial prompt.", 409)
     position = steps.index(step) if step else len(steps)
     previous = issues = repair = None
     if role == "author":
@@ -317,7 +323,7 @@ def perform(study, view, role, original, invoke, feedback=None):
         previous = settled(steps[position - 2])["reply"]["corrections"]
     prompt, schema = request(view, role, original, feedback, follow_up=version >= 2,
                              previous=previous, exhaustive=version >= 3, issues=issues, repair=repair,
-                             classify=version >= 5)
+                             classify=version >= 5, deferral=version >= 6)
     if step is None:
         require(spent(ledger) < ledger["limit"], "Editorial allowance exhausted.", 409)
         step = dict(role=role, candidate=sig, limit=1, turns=[], promptVersion=version, input=digest([prompt,schema]))
@@ -531,7 +537,9 @@ def finish(study, result):
     if ledger["existing"] and result != ledger["base"] and state.get("export"):
         ledger["previousExport"] = state.pop("export")
     ledger.update(status="completed", article=result["article"], approvedRevision=result["articleRevision"])
-    study.save(outcome=result, compositionChecks=dict(state.get("compositionChecks",{}),audit="completed"))
+    view = manuscript(state)
+    study.save(openFacts=gaps.open_facts(view["turns"][0]["reply"], [settled(s)["reply"] for s in ledger["steps"][-2:]]),
+               outcome=result, compositionChecks=dict(state.get("compositionChecks",{}),audit="completed"))
     return result
 
 
