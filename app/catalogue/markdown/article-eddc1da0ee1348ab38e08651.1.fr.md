@@ -1,6 +1,6 @@
 # Poulie
 
-[Catalogue](../../../../../README.md) · [Techniques](../../../../../navigation/techniques/README.md) · [Mécanismes](../../../../../navigation/techniques/mecanismes.md)
+Archive du dépôt · Version 1 · [Version actuelle](../../README.md)
 
 Une poulie est une roue qui guide une corde ou un câble. Lorsque le brin quitte la roue, il exerce sa traction suivant la tangente à la roue. Une poulie fixe utilisée seule permet de changer la direction de l’effort. 〔1〕
 
@@ -19,8 +19,3 @@ Pour lever la charge d’un mètre, il faut tirer deux mètres de corde. Le trav
 ## Sources
 
 1. OpenStax · Physics, Simple Machines · Relevé documentaire du 21 décembre 2026 — https://openstax.org/books/physics/pages/9-3-simple-machines — Section 9.3, pulley systems
-
-## Versions et données
-
-- [Fiche structurée (JSON)](record.json)
-- [Historique (JSON)](history.json)
