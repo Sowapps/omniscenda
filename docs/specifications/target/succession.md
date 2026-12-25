@@ -4,7 +4,7 @@ Qualify the [SoHub handover protocol adapted to this host](../../../tools/dev/ag
 
 Verify the [public handover](../../../notes/README.md) with a fresh checkout. Its decisions, campaigns, assignment rules and article versions must be sufficient to identify the next safe action without private evidence. Never replay a transcript.
 
-One launcher command, with or without a client name, must open the bound conversation in every state: already open, saved or never saved. It must not duplicate a live conversation, replace a lost history with an empty conversation, impose a title on resume or transfer authority. When a running client's conversation cannot be established, it must stop and name the process. Offline tests cover these states. Confirm the rejoin from an operator terminal.
+One launcher command, with or without a client name, must open the bound conversation in every state: already open, saved or never saved. It must not duplicate a live conversation, replace a lost history with an empty conversation or keep an outdated session name on resume. Sessions are named ADP OS with the client as suffix. Naming a client is the operator's decision to make it the holder. Without a name the holder stays. An agent cannot name a holder, and a client that cannot be opened changes nothing. A failed count of running work never blocks the change. When a running client's conversation cannot be established, it must stop and name the process. Offline tests cover these states. Confirm the rejoin from an operator terminal.
 
 The client status line must name the project from its declared configuration when the supervisor works at the project root.
 
