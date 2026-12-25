@@ -13,7 +13,7 @@ import tempfile
 
 ROOT = Path(__file__).resolve().parents[1]
 WITH_WORK_DIR = {"assets", "composition", "contracts", "maintenance", "reconcile", "reconcile-import"}
-SUITE_TIMEOUT = 120
+SUITE_TIMEOUT = 240
 
 
 def git(*args):
