@@ -4,7 +4,7 @@ See the [supervisor launcher](../tools/dev/agents/README.md) for client controls
 
 ## Authority and transfer
 
-The operator approves scope and authorizes every transfer. One supervisor owns
+The operator approves scope and authorizes every transfer. Naming a client in the [launcher](../tools/dev/agents/README.md) is that authorization. One supervisor owns
 the project at a time. Quota loss, a missing session or access to a checkout
 never promotes a successor.
 

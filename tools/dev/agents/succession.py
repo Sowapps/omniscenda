@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
 # Adapted from SoHub scripts/dev/adp.py by Florent HAZARD, revision c9a193c.
-"""Select a bound conversation. Selection never transfers the project."""
+"""Bind, open and designate the project supervisor."""
 import fcntl
 import hashlib
 import re
 from contextlib import contextmanager
+from datetime import datetime, timezone
 import json
 import os
 from pathlib import Path
@@ -199,11 +200,11 @@ def live(client, thread, project):
     return found
 
 
-def attach(directory, client, thread):
-    """Rejoin the open client instead of resuming the same conversation twice."""
+def rejoin(directory, client, thread):
+    """Return the command joining the open client, instead of resuming the same conversation twice."""
     clients = live(client, thread, directory.parents[1])
     if not clients:
-        return
+        return None
     servers = [*Path(os.getenv('TMUX_TMPDIR') or '/tmp', 'tmux-'+str(os.getuid())).glob('*'), *directory.glob('*.sock')]
     for socket in servers:
         try:
@@ -222,7 +223,7 @@ def attach(directory, client, thread):
             raise ValueError('Session already open in this terminal. If it is suspended, type fg.' if here == target
                              else 'Session already open in pane '+target[1]+' of this tmux session.')
         os.environ.pop('TMUX', None)
-        os.execvp('tmux', ['tmux','-S',str(socket),'attach-session','-t',target[1]])
+        return ['tmux','-S',str(socket),'attach-session','-t',target[1]]
     raise ValueError('Session already open outside tmux. Return to its terminal.')
 
 
@@ -231,8 +232,8 @@ def claude_command(directory, thread):
     if any((claude_home()/'projects').glob('*/'+thread+'.jsonl')):
         start = ['--resume',thread]
     else:
-        # A conversation that held the project or received a prompt was saved. Never replace a lost one with an empty copy.
-        used = [private(directory/'holder'), *map(private, directory.glob('*.closed.json'))]
+        # A conversation that took a planned transfer or received a prompt was saved. Never replace a lost one with an empty copy.
+        used = [*map(private, directory.glob('*.closed.json'))]
         prompts = claude_home()/'history.jsonl'
         if prompts.exists():
             used += re.findall(r'"sessionId": ?"([^"]+)"', prompts.read_text(errors='replace'))
@@ -240,6 +241,39 @@ def claude_command(directory, thread):
             raise ValueError('Saved conversation missing. Restore it before opening this client.')
         start = ['--session-id',thread,'--name',title('claude')]
     return ['claude', *start, *claude_options(directory,thread)]
+
+
+def operator_shell():
+    if os.getenv('CLAUDECODE') or os.getenv('CODEX_THREAD_ID'):
+        raise ValueError('Only the operator can name another holder, from a shell outside Claude and Codex.')
+
+
+def designate(directory, old, new):
+    """Naming a client is the operator's decision to make it the holder. Call under the handover lock."""
+    operator_shell()
+    if holder(directory) != old:
+        raise ValueError('State changed')
+    record = dict(time=datetime.now(timezone.utc).isoformat(timespec='seconds'), old=old, new=new,
+                  thread=binding(directory,new), revision=git('rev-parse','HEAD'),
+                  branch=git('branch','--show-current'), changes=len(git('status','--porcelain').splitlines()))
+    fd = os.open(directory/'holders.jsonl', os.O_WRONLY | os.O_APPEND | os.O_CREAT | os.O_NOFOLLOW, 0o600)
+    with os.fdopen(fd, 'a') as log:
+        print(json.dumps(record), file=log)
+        log.flush()
+        os.fsync(log.fileno())
+    replace_holder(directory, new, record['thread'])
+
+
+def replace_holder(directory, client, thread):
+    with tempfile.NamedTemporaryFile(dir=directory, mode='w', delete=False) as out:
+        pending = Path(out.name)
+        try:
+            out.write(client+' '+thread+'\n')
+            out.flush()
+            os.fsync(out.fileno())
+            os.replace(pending, directory/'holder')
+        finally:
+            pending.unlink(missing_ok=True)
 
 
 def available(directory, plan):

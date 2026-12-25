@@ -168,8 +168,8 @@ with tempfile.TemporaryDirectory() as work:
         (stub/name).write_text('#!/bin/sh\ncase "$*" in *--help) echo "--disable --sandbox SESSION_ID"; exit;; esac\n{ echo "'+name+'"; for a in "$@"; do echo "$a"; done; '
                                'echo "color=${NO_COLOR-unset} codex=${CODEX_THREAD_ID-unset} claude=${CLAUDECODE-unset}"; } > "$HOME/opened"\n')
         (stub/name).chmod(0o755)
+    base.pop('CODEX_THREAD_ID')
     env = {**base,'PATH':str(stub)+os.pathsep+os.environ['PATH'],'NO_COLOR':'1','TMUX_TMPDIR':work,'TERM':'xterm'}
-    env['CLAUDECODE']='1'
 
     def terminal(*args):
         """Run the launcher on a real terminal. Return the process and a reader for its output."""
@@ -202,12 +202,27 @@ with tempfile.TemporaryDirectory() as work:
     fresh=str(uuid.uuid4())
     save('claude-lead.json',dict(thread=fresh,model='opus',effort='high'))
     save('holder','codex '+old)
+    # Naming a client makes it the holder, never from inside another client and only if it can open.
+    named=lambda:(state/'holder').read_text().strip()
+    for inherited in ('CLAUDECODE','CODEX_THREAD_ID'):
+        env[inherited]=old
+        code,out=terminal('claude')[1]()
+        assert code==1 and 'Only the operator' in out and named()=='codex '+old
+        del env[inherited]
+    assert not (state/'holders.jsonl').exists()
     assert opened('claude')==['claude','--session-id',fresh,'--name','SUP-004 Claude',*window,clean]
+    assert named()=='claude '+fresh
+    # An unused reserved conversation can be opened again, by name or as the holder, without another record.
+    for args in (('claude',),()):
+        assert opened(*args)[:3]==['claude','--session-id',fresh]
+    record,=[json.loads(line) for line in (state/'holders.jsonl').read_text().splitlines()]
+    assert (record['old'],record['new'],record['thread'],record['revision'])==('codex','claude',fresh,head)
+    save('holder','codex '+old)
     prompts=Path(work)/'.claude/history.jsonl'
     prompts.parent.mkdir()
     prompts.write_text(json.dumps(dict(sessionId=fresh)))
     code,out=terminal('claude')[1]()
-    assert code==1 and 'Saved conversation missing' in out
+    assert code==1 and 'Saved conversation missing' in out and named()=='codex '+old
     prompts.unlink()
     save('claude-lead.json',dict(thread=new,model='opus',effort='high'))
     save('holder','claude '+new)
@@ -216,8 +231,12 @@ with tempfile.TemporaryDirectory() as work:
     (saved/(new+'.jsonl')).write_text('{}')
     for args in ((),('claude',)):
         assert opened(*args)==['claude','--resume',new,*window,clean]
-    standby=opened('codex')
-    assert standby[:2]==['codex','resume'] and old in standby and standby[-1].endswith('claude=unset')
+    assert opened('codex')[:2]==['codex','resume'] and named()=='codex '+old
+    resumed=opened()
+    assert resumed[:2]==['codex','resume'] and old in resumed and named()=='codex '+old
+    assert opened('claude')[1]=='--resume' and named()=='claude '+new
+    changes=[json.loads(line)['new'] for line in (state/'holders.jsonl').read_text().splitlines()]
+    assert changes==['claude','codex','claude'] and (state/'holders.jsonl').stat().st_mode & 0o077 == 0
 
     # A descriptor that closes during the listing must not hide the open history.
     module=runpy.run_path(str(dev/'agents/succession.py'))
@@ -285,6 +304,7 @@ with tempfile.TemporaryDirectory() as work:
             history=Path(work)/('rollout-test-'+str(serves)+'.jsonl')
             history.write_text('')
             script='f=open('+repr(str(history))+');'+idle if client=='codex' and serves else idle
+            save('holder','claude '+new)
             with sp.Popen([str(Path(work)/client),'-c',script,*args],cwd=root) as outside:
                 record=sessions/(str(outside.pid)+'.json')
                 try:
@@ -296,13 +316,15 @@ with tempfile.TemporaryDirectory() as work:
                     code,out=terminal(*call)[1]()
                     assert (code==1 and message in out) if message else code==0,(args,serves,out)
                     assert (Path(work)/'opened').exists()==(message is None)
+                    assert named().split()[0]==('codex' if client=='codex' and not message else 'claude')
                 finally:
                     outside.kill()
                     record.unlink(missing_ok=True)
     finally:
         quiet('kill-server')
+    save('holder','claude '+new)
     save('claude-lead.json',dict(thread=new,model='opus',effort='low'))
     launch('--status',expected=False)
     save('claude-lead.json',dict(thread=str(uuid.uuid4()),model='opus',effort='high'))
     launch('--status',expected=False)
-    print('PASS SoHub handover, two native fixtures, reverse transfer, snapshot, stale evidence, concurrent calls, crash, operator quota recovery both ways and rejoining an open client')
+    print('PASS SoHub handover, two native fixtures, reverse transfer, snapshot, stale evidence, concurrent calls, crash, operator quota recovery both ways rejoining an open client and naming the holder')
