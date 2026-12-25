@@ -276,7 +276,7 @@ The [operating decision](../../decisions/README.md) is implemented in the [appli
 - Offer an instance switch for visitor submissions. Enforce it at the server and in the member interface without disabling search, reading or internal programme work. Test both settings, including direct submissions. The isolated media service must load and perform its existing conversions without the submission policy.
 - Verify bilingual results hierarchy, visible query and count, focus and narrow screens, including empty and invalid queries. Verify release and rollback on FORGE before requesting hosting activation.
 
-Regression baseline · article-fa49e41efd8c6e00405985c6 revision 2 (upsert).
+Regression baseline · article-5f4c74042f231e057f86c54c revision 1 (upsert).
 
 Each delivery advances the regression baseline with the [installed inventory](../current/acquisition.md). Exercise correction, replay, withdrawal and restoration against this edition before release.
 
