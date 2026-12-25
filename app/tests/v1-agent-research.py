@@ -111,6 +111,18 @@ class Connector(unittest.TestCase):
             self.assertEqual(fetch.call_count, 2)
             self.assertEqual(state["citationLayout"], {"ref":corrected})
 
+    def test_assigned_citations_beyond_discovery_allowance(self):
+        desk=research.ResearchDesk(SimpleNamespace(identity={"title":"Test"}))
+        desk.documents={str(i):{} for i in range(10)}
+        desk.priority={"PMC11":{"PMC11-0"},"PMC12":{"PMC12-0"}}
+        with patch.object(desk,"obtain",return_value=None) as obtain:
+            for name in desk.priority:
+                event={"attempts":[]}
+                desk.read(name,"study",event)
+                obtain.assert_called_with(name,event)
+            self.assertIn("limit",desk.read("PMC13","study",{})["error"])
+            self.assertEqual(obtain.call_count,2)
+
     def test_isolated_rpc(self):
         desk = SimpleNamespace(dispatch=lambda tool,args: {"results":[]})
         turn = adapter._Turn("t", research=desk)

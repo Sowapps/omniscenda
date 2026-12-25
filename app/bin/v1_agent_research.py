@@ -186,7 +186,9 @@ class ResearchDesk:
 
     def read(self, key, focus, event):
         event.update(document=key)
-        if key not in self.documents and len(self.documents) >= 10:
+        # Revisions can retain more works than one discovery run. Never block
+        # an assigned citation just because the discovery allowance was spent.
+        if key not in self.documents and key not in self.priority and len(self.documents) >= 10:
             return dict(error="Document limit reached. Use successful reads.")
         if key in self.tried and key not in self.documents:
             return dict(error="Document unavailable. Select another result.")
