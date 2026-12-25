@@ -383,6 +383,16 @@
       ]
     ],
     [
+      "insuffisance-valvulaire-pulmonaire",
+      "article-edcd8515e178d7c5bd1fe8a9",
+      "article-edcd8515e178d7c5bd1fe8a9.json",
+      [
+        "article",
+        "history",
+        "versions"
+      ]
+    ],
+    [
       "intervalle-de-confiance",
       "article-a5298034c6ead926b6e934a8",
       "article-a5298034c6ead926b6e934a8.json",
@@ -1672,6 +1682,7 @@
     "article-e5afaffd0551d0afc7bc01d5": "philosophie/epistemologie",
     "article-e7092d6d4de1b2de3890813f": "arts/peinture",
     "article-ec0d5b732215b1d9e87162e4": "architecture/tunnels",
+    "article-edcd8515e178d7c5bd1fe8a9": "medecine/valvulopathies",
     "article-eddc1da0ee1348ab38e08651": "techniques/mecanismes",
     "article-eee0d6f05eb14b3dc4c7743d": "techniques/mecanismes",
     "article-f010d700caec54c92867dcfe": "informatique/rfc",
