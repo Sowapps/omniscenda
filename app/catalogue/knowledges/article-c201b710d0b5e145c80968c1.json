@@ -1,0 +1,306 @@
+{
+  "article": {
+    "allowed": true,
+    "facts": [],
+    "id": "article-c201b710d0b5e145c80968c1",
+    "kind": "subject",
+    "lang": "fr",
+    "lead": "L’insuffisance aortique, aussi appelée régurgitation aortique, est une maladie de la valve située entre le ventricule gauche et l’aorte. Cette valve se ferme mal : pendant la diastole, phase où le cœur se remplit, une partie du sang déjà éjecté reflue de l’aorte vers le ventricule gauche. La cause se trouve dans les feuillets de la valve, appelés cuspides, dans la racine de l’aorte qui les soutient, ou dans les deux. La forme chronique peut rester silencieuse pendant des années, car le ventricule se dilate et s’adapte. La forme aiguë, rare, ne laisse pas le temps à cette adaptation et constitue généralement une urgence médicale. L’échocardiographie est l’examen de première ligne. L’évaluation porte à la fois sur l’importance de la fuite, sur le ventricule gauche et sur l’aorte. Le traitement des formes sévères repose surtout sur la chirurgie, qui remplace la valve ou, chez certains patients, la répare. Le moment d’opérer une personne sans symptôme reste discuté.",
+    "leadRefs": [
+      "source-9fbbd4be794cd9f09e219927",
+      "source-27d47af9b5d3722e6809d3a8",
+      "source-4869e088caf803d9838301ea",
+      "source-0da7136502eb4bc98db40b0e"
+    ],
+    "policy": {
+      "attribution": "Insuffisance aortique",
+      "export": true,
+      "quote": false,
+      "read": true,
+      "reference": true,
+      "revoked": false
+    },
+    "published": true,
+    "relations": [],
+    "revision": 1,
+    "sections": [
+      {
+        "heading": "Fréquence et repères historiques",
+        "refs": [
+          "source-27d47af9b5d3722e6809d3a8",
+          "source-00a32bb2db71b0da901284ec",
+          "source-9fbbd4be794cd9f09e219927"
+        ],
+        "text": "La première description de la maladie est attribuée au chirurgien et anatomiste anglais William Cowper, en 1705. La forme chronique est aujourd’hui présentée comme la troisième maladie valvulaire la plus courante dans les pays occidentaux, avec une prévalence de 0,1 % à 2,0 %.\n\nLes causes varient selon les régions. Dans les pays occidentaux dominent l’usure dégénérative d’une valve à trois ou à deux cuspides et la dilatation de l’anneau et de la racine de l’aorte. Dans les pays en développement, le rhumatisme articulaire aigu, complication d’une infection à streptocoque, demeure une cause fréquente.\n\nLa bicuspidie, c’est-à-dire une valve formée de deux cuspides au lieu de trois, est la malformation cardiaque congénitale la plus commune chez l’adulte. Elle touche 1 à 2 % de la population générale, avec environ trois hommes pour une femme. Toutes les personnes concernées n’ont pas de fuite importante : celles qui n’ont ni symptôme ni anomalie notable de la circulation ont une excellente survie à long terme."
+      },
+      {
+        "heading": "Atteintes des cuspides et de la racine aortique",
+        "refs": [
+          "source-9fbbd4be794cd9f09e219927",
+          "source-27d47af9b5d3722e6809d3a8"
+        ],
+        "text": "On distingue deux grands mécanismes. L’atteinte primaire, ou organique, touche les cuspides elles-mêmes. L’atteinte secondaire, ou fonctionnelle, vient d’une dilatation ou d’une déformation de la racine de l’aorte ou de l’aorte ascendante : les cuspides ne se rejoignent plus entièrement.\n\nUne classification adaptée de celle de Carpentier décrit le mouvement des cuspides, quelle que soit la cause. Dans le type I, ce mouvement est normal, mais la racine est dilatée ou une cuspide est perforée. Dans le type II, une cuspide est trop mobile, par exemple lorsqu’elle bascule vers le ventricule, ce que l’on nomme prolapsus. Dans le type III, le mouvement est limité, notamment par la maladie rhumatismale. Ce classement renseigne directement sur les possibilités de réparation.\n\nCertaines maladies combinent les mécanismes. Le syndrome de Marfan et la bicuspidie peuvent modifier la valve et dilater l’aorte. L’endocardite, infection qui atteint ici la valve, peut ronger le bord des cuspides, les perforer ou former un abcès autour de l’anneau. La maladie rhumatismale épaissit et rétracte les cuspides.\n\nLa dissection aortique est une déchirure de la couche interne de l’aorte. Le sang pénètre dans la paroi, et la lésion s’étend souvent à la racine ou aux points d’attache des cuspides, ce qui provoque une fuite aiguë. Enfin, une dilatation du ventricule gauche liée à une maladie du muscle cardiaque peut élargir l’anneau aortique et entraîner une fuite sans maladie première de la valve."
+      },
+      {
+        "heading": "Retentissement sur le ventricule gauche",
+        "refs": [
+          "source-00a32bb2db71b0da901284ec",
+          "source-27d47af9b5d3722e6809d3a8",
+          "source-4869e088caf803d9838301ea",
+          "source-9fbbd4be794cd9f09e219927"
+        ],
+        "text": "Pendant la diastole, le ventricule gauche reçoit le sang venu de l’oreillette et celui qui reflue de l’aorte. Dans la forme chronique, il se dilate peu à peu et sa paroi se développe, phénomène appelé hypertrophie excentrique. Cette adaptation préserve le débit cardiaque malgré une fuite importante et explique la longue période sans symptôme.\n\nElle a cependant une limite. La fraction d’éjection, part du sang du ventricule expulsée à chaque contraction, est d’abord normale, voire légèrement supérieure à la normale. Elle finit souvent par baisser quand les capacités d’adaptation sont dépassées. Une altération notable peut précéder les symptômes, et elle peut déjà être irréversible lorsque ceux-ci apparaissent. Un diagnostic tardif augmente le risque d’insuffisance cardiaque, de troubles du rythme et de mort subite.\n\nLe muscle peut aussi se modifier dans sa structure. Une étude par imagerie par résonance magnétique (IRM), rapportée par une revue d’imagerie, a suivi 177 patients atteints d’une forme chronique isolée pendant une durée médiane de 2,5 ans. Un indice de fibrose diffuse y augmentait avec la sévérité de la fuite et restait associé au risque de décès ou de remplacement valvulaire. Il s’agit d’une association statistique, qui ne démontre pas à elle seule qu’une opération guidée par cet indice améliore le pronostic."
+      },
+      {
+        "heading": "Manifestations selon la rapidité d’installation",
+        "refs": [
+          "source-4869e088caf803d9838301ea",
+          "source-27d47af9b5d3722e6809d3a8"
+        ],
+        "text": "La maladie chronique peut être découverte avant toute gêne. Lorsqu’elle s’exprime, elle peut provoquer un essoufflement, une douleur thoracique de type angineux, des palpitations, un malaise ou une syncope. Dans les formes liées à une dilatation du ventricule, les signes se confondent souvent avec ceux de l’insuffisance cardiaque : essoufflement à l’effort, fatigue, gêne respiratoire en position allongée.\n\nLa forme aiguë suit un autre cours. La pression monte brutalement dans un ventricule qui n’a pas eu le temps de s’adapter. Elle se transmet vers les poumons et peut entraîner un œdème pulmonaire, c’est-à-dire un afflux de liquide dans les poumons. Le muscle cardiaque réclame davantage d’oxygène alors que sa propre irrigation diminue, d’où un risque d’ischémie. La valve mitrale peut se fermer trop tôt, ce qui assourdit le premier bruit du cœur.\n\nQuand la cause est une dissection aortique, le tableau comporte souvent une douleur thoracique intense, décrite comme un déchirement et irradiant vers le dos."
+      },
+      {
+        "heading": "Mesure de la fuite par Doppler",
+        "refs": [
+          "source-4869e088caf803d9838301ea",
+          "source-27d47af9b5d3722e6809d3a8",
+          "source-9fbbd4be794cd9f09e219927"
+        ],
+        "text": "L’échocardiographie transthoracique, réalisée à travers la paroi du thorax, montre la valve, la taille et la fonction du ventricule et les dimensions de l’aorte. Le Doppler analyse le mouvement du sang. La voie transœsophagienne précise souvent le mécanisme, en particulier avant une réparation.\n\nUne revue d’imagerie consacrée à la forme chronique, qui s’appuie notamment sur les recommandations européennes de 2025, rapporte plusieurs repères. Le premier est la vena contracta, partie la plus étroite du jet. Une largeur inférieure à 3 mm évoque une fuite légère, une largeur supérieure à 6 mm une fuite sévère. Les valeurs intermédiaires doivent être confirmées par des mesures plus quantitatives.\n\nD’après la même revue, une surface de l’orifice régurgitant d’au moins 30 mm² ou un volume régurgité d’au moins 60 mL par battement indique une fuite sévère. Une fraction régurgitée d’au moins 50 % va dans le même sens ; elle désigne la part du volume éjecté qui revient dans le ventricule. Un reflux présent pendant toute la diastole dans l’aorte descendante, avec une vitesse en fin de diastole supérieure à 20 cm/s, est un argument complémentaire, moins fiable chez les personnes âgées.\n\nAucun paramètre ne suffit isolément. L’étendue du jet en couleur peut tromper, surtout s’il est excentré, et la surface de l’orifice est difficile à calculer lorsque la valve est calcifiée ou bicuspide. L’évaluation confronte donc plusieurs mesures.\n\nDans la forme aiguë, le volume régurgité et la surface de l’orifice peuvent être peu fiables. Le temps de demi-pression y est particulièrement utile : plus il est court, plus les pressions de l’aorte et du ventricule s’égalisent vite, signe d’une fuite plus sévère. Le ventricule peut alors garder une taille et une contraction normales malgré la gravité."
+      },
+      {
+        "heading": "Apport de l’IRM et du scanner",
+        "refs": [
+          "source-4869e088caf803d9838301ea",
+          "source-00a32bb2db71b0da901284ec",
+          "source-9fbbd4be794cd9f09e219927"
+        ],
+        "text": "L’IRM cardiaque mesure le volume et la fraction régurgités, les volumes du ventricule et la fibrose du muscle. Elle est surtout utile lorsque l’échocardiographie ne permet pas de conclure ou que ses résultats se contredisent. Le scanner décrit finement l’aorte et aide à préparer une opération ou une intervention par cathéter.\n\nUne étude prospective multicentrique a inclus, entre 2015 et 2018, 104 patients sans symptôme, d’âge moyen 44,4 ans et en grande majorité des hommes. La fuite était modérée à sévère ou sévère, et la fraction d’éjection conservée. Pendant un suivi médian de 587 jours, 20 patients ont été opérés de la valve et aucun n’est décédé. À l’IRM, un volume régurgité d’au moins 45 mL et une fraction régurgitée d’au moins 34 % étaient associés à une opération ultérieure. Les auteurs les rapprochent de valeurs publiées auparavant dans une maladie plus avancée : plus de 42 mL et plus de 33 %.\n\nCes valeurs sont inférieures aux repères échocardiographiques de 60 mL et 50 %, mais elles ne jouent pas le même rôle. Elles servent à prévoir une opération dans une population étudiée, non à définir partout une fuite sévère.\n\nLes deux techniques ne sont pas interchangeables. L’échocardiographie sous-estime les volumes ventriculaires par rapport à l’IRM. Un article de synthèse publié par la Société européenne de cardiologie souligne aussi l’absence de seuils uniformes pour classer la sévérité en IRM."
+      },
+      {
+        "heading": "Critères d’urgence des formes aiguës",
+        "refs": [
+          "source-27d47af9b5d3722e6809d3a8",
+          "source-0da7136502eb4bc98db40b0e"
+        ],
+        "text": "L’endocardite infectieuse, la dissection aortique et les traumatismes de la valve sont les causes les plus courantes d’insuffisance aortique aiguë. La gravité tient moins à la taille du ventricule qu’à la vitesse d’installation et à ses effets sur la circulation.\n\nUne revue clinique postérieure aux recommandations américaines de 2020 indique que la chirurgie d’une forme aiguë sévère ne doit pas être retardée. Elle insiste sur les patients dont la circulation est instable, avec une tension artérielle basse, un œdème pulmonaire ou un débit cardiaque insuffisant. Une revue japonaise, elle aussi postérieure à ces recommandations, précise que la forme aiguë est rare et que la plupart des patients atteints ont besoin d’une chirurgie en urgence. Ces formulations marquent l’urgence, mais elles ne fixent pas de délai chiffré.\n\nLe bilan recherche en même temps la cause. D’après la revue clinique, le diagnostic de dissection repose généralement sur un scanner de l’aorte avec produit de contraste. L’échographie transœsophagienne est précieuse chez un patient instable, car elle montre en temps réel la valve et la paroi déchirée. La localisation de la dissection oriente la prise en charge.\n\nLe traitement médicamenteux diffère aussi de celui des formes chroniques. La même revue signale que les bêtabloquants sont évités dans les formes aiguës qui ne sont pas dues à une dissection. Ils peuvent en effet atténuer l’accélération du cœur, qui aide à compenser la fuite."
+      },
+      {
+        "heading": "Surveillance des formes chroniques",
+        "refs": [
+          "source-9fbbd4be794cd9f09e219927",
+          "source-00a32bb2db71b0da901284ec",
+          "source-27d47af9b5d3722e6809d3a8"
+        ],
+        "text": "La surveillance vise à repérer une dégradation du ventricule, qui peut survenir avant les symptômes. Elle associe suivi clinique et échocardiographies répétées, avec des mesures comparables d’une fois à l’autre. L’IRM, dont les mesures varient moins, peut aussi servir au suivi.\n\nUn article de synthèse publié par la Société européenne de cardiologie, qui ne reprend pas les seuils européens de 2025, propose un rythme pour les patients asymptomatiques atteints d’une fuite sévère. L’échocardiographie y est prévue tous les 12 mois si le diamètre du ventricule en fin de remplissage est de 60 à 65 mm et si la contraction est normale. L’intervalle passe à six mois lorsque ce diamètre approche 70 mm, ou lorsque le diamètre en fin de contraction approche 50 mm, soit 25 mm/m² de surface corporelle. Des examens supplémentaires sont prévus si des symptômes surviennent, si la fuite ou le ventricule semblent évoluer, ou si la racine de l’aorte est dilatée.\n\nCes intervalles ne valent pas pour les fuites légères ou modérées, dont le rythme de contrôle relève des recommandations professionnelles.\n\nL’absence de symptômes peut elle-même être vérifiée. Dans l’étude prospective menée entre 2015 et 2018 chez 104 patients, elle avait été contrôlée par une épreuve d’effort à vélo avant l’inclusion.\n\nCôté médicaments, une revue clinique cite les inhibiteurs de l’enzyme de conversion et les antagonistes des récepteurs de l’angiotensine II, dont les bénéfices ont été étudiés chez des patients ayant aussi une hypertension artérielle."
+      },
+      {
+        "heading": "Seuils d’intervention dans les formes chroniques",
+        "refs": [
+          "source-9fbbd4be794cd9f09e219927",
+          "source-27d47af9b5d3722e6809d3a8",
+          "source-4869e088caf803d9838301ea",
+          "source-85bd42ef678433b57069bd18",
+          "source-cefbe5f809219909add401fa",
+          "source-0da7136502eb4bc98db40b0e"
+        ],
+        "text": "La décision prend en compte la sévérité de la fuite, les symptômes, la fonction et les dimensions du ventricule, ainsi que le risque opératoire. Les recommandations sont graduées : la classe I est la plus forte, la classe IIa intermédiaire, la classe IIb plus faible.\n\nLes symptômes pèsent lourd. L’article de synthèse publié par la Société européenne de cardiologie, antérieur aux seuils de 2025, les range parmi les indications opératoires de classe I, selon les recommandations européennes et américaines alors en vigueur. Les recommandations américaines de 2020, rapportées par une revue clinique, retiennent aussi le remplacement valvulaire en cas de fuite sévère symptomatique.\n\nPour les patients sans symptôme atteints d’une fuite sévère et à faible risque opératoire, une revue d’imagerie attribue au texte européen de 2025 plusieurs seuils de classe I : une fraction d’éjection inférieure ou égale à 50 %, ou un diamètre du ventricule en fin de contraction supérieur à 50 mm, ou à 25 mm/m² de surface corporelle. Un commentaire espagnol cite les mêmes valeurs et la même classe, mais sans y associer la condition de faible risque. Une troisième publication range les seuils de 50 % et de 25 mm/m² en classe IIa.\n\nToutes trois rapportent aussi une option plus précoce, de classe IIb. Ses repères sont un diamètre supérieur à 22 mm/m², un volume en fin de contraction supérieur à 45 mL/m² et une fraction d’éjection inférieure ou égale à 55 %. La revue d’imagerie et le commentaire espagnol réservent cette option, elle aussi, aux patients à faible risque opératoire ; la troisième publication ne mentionne pas ce critère. Pour l’IRM, un seuil de volume distinct, d’au moins 43 mL/m², a été proposé.\n\nLes recommandations américaines de 2020, d’après la revue d’imagerie, conseillent la chirurgie dès que la fraction d’éjection atteint 55 % ou moins (classe I). Elles gardent les seuils de 50 mm et 25 mm/m², mais en classe IIa. Une baisse progressive de la fraction d’éjection entre 55 et 60 % peut aussi faire envisager l’intervention (classe IIb).\n\nLa taille corporelle complique l’application de ces seuils. Une revue japonaise estime qu’ils pourraient devoir être réexaminés pour des patients en moyenne plus petits que les Occidentaux. Ce point reste discuté.\n\nEnfin, une opération cardiaque prévue pour une autre raison peut conduire à traiter la valve dans le même temps. Les recommandations américaines de 2020 le prévoient même pour une fuite modérée, selon la revue clinique."
+      },
+      {
+        "heading": "Choix entre réparation et remplacement",
+        "refs": [
+          "source-9fbbd4be794cd9f09e219927",
+          "source-4869e088caf803d9838301ea",
+          "source-cefbe5f809219909add401fa",
+          "source-47a0c622009e4db183b032e1",
+          "source-27d47af9b5d3722e6809d3a8"
+        ],
+        "text": "Le remplacement chirurgical a longtemps été l’opération de référence. Il utilise une prothèse mécanique ou biologique. La réparation conserve la valve du patient et peut associer un geste sur l’anneau ou sur la racine de l’aorte. Selon l’article de synthèse publié par la Société européenne de cardiologie, une meilleure compréhension des mécanismes de la fuite en fait une solution de plus en plus intéressante. Dans la bicuspidie, cet article la juge efficace et durable, mais l’expérience à long terme se limite à assez peu de centres. Des calcifications ou un manque de tissu peuvent aussi compliquer le geste.\n\nL’intervention de Ross transfère la valve pulmonaire du patient en position aortique et la remplace le plus souvent par une valve de donneur. Selon une revue d’imagerie, les recommandations européennes de 2025 y voient une solution possible à la place d’une prothèse chez des personnes jeunes. Les recommandations américaines de 2020 l’envisagent avant 50 ans, dans un centre spécialisé, si l’anatomie s’y prête et si le patient préfère une valve biologique (classe IIb).\n\nL’implantation d’une prothèse par cathéter, ou TAVI, occupe une place plus restreinte. D’après une revue des recommandations européennes de 2025, elle y entre comme option de classe IIb pour certains patients symptomatiques inopérables, dans des centres expérimentés et avec des dispositifs conçus pour cette maladie.\n\nUne étude menée dans un seul centre, en 2020 et 2021, a porté sur 45 patients d’âge moyen 73,5 ans, à risque chirurgical élevé ou prohibitif. L’implantation a réussi chez 44 d’entre eux. Un patient a dû être opéré après migration de la prothèse dans la crosse de l’aorte. Un autre, qui gardait une fuite modérée autour de la prothèse, est mort au cinquième jour d’un débit cardiaque insuffisant, après avoir refusé la poursuite du traitement. Les auteurs indiquent une mortalité hospitalière de 2,3 %.\n\nLeur tableau à un an mentionne par ailleurs 2 décès, soit 4,7 %, dont aucun d’origine cardiovasculaire. Ces pourcentages sont ceux des auteurs et ne sont pas calculés sur les 45 patients inclus. Le tableau ne précise pas si le décès survenu à l’hôpital y est compté. Sans groupe comparé et avec une sélection anatomique stricte, ces résultats ne permettent pas de classer cette technique par rapport à la chirurgie.\n\nUne revue clinique rappelle que l’âge, le risque opératoire et la discussion avec le patient entrent dans la décision."
+      },
+      {
+        "heading": "Chirurgie associée de l’aorte",
+        "refs": [
+          "source-9fbbd4be794cd9f09e219927",
+          "source-ea9bbc3f005902d1de52a09a"
+        ],
+        "text": "Une aorte dilatée peut modifier l’opération, car un risque de complication aortique peut persister après le traitement de la valve. Chez les personnes ayant une bicuspidie, l’élargissement de l’aorte peut exister même sans fuite ni rétrécissement notable. Les parts respectives de la fragilité de la paroi et des contraintes exercées par le flux sanguin restent débattues.\n\nPlusieurs opérations sont possibles. Un tube prothétique portant une valve peut remplacer à la fois la valve et la racine ; c’est l’intervention de Bentall modifiée. D’autres techniques remplacent ou remodèlent la racine en conservant la valve du patient.\n\nLe diamètre de l’aorte guide la décision, mais le seuil dépend de la situation. Lorsqu’un patient porteur d’une bicuspidie est opéré de la valve, l’article de synthèse publié par la Société européenne de cardiologie juge favorable de remplacer dans le même temps l’aorte ascendante ou la racine si le diamètre maximal atteint 4,5 cm ou plus (classe IIa, faible niveau de preuve). Le consensus de l’Association américaine de chirurgie thoracique, rapporté par une revue chirurgicale, retient le même seuil de 45 mm pour un geste associé à une opération cardiaque.\n\nLorsque l’aorte est la raison principale de l’opération, toujours en cas de bicuspidie, ce consensus recommande la chirurgie à partir de 55 mm en l’absence de facteur de risque (classe I). La revue juge un seuil de 50 mm approprié en présence de facteurs de risque, tels qu’une croissance rapide, une maladie de la valve associée ou une maladie génétique du tissu conjonctif. Elle rapporte aussi que les recommandations européennes de 2017 retenaient plus de 50 mm chez les patients porteurs d’une bicuspidie. Ses auteurs soulignent que les preuves à l’appui de ces seuils sont limitées et que la décision reste individuelle.\n\nCes valeurs concernent la bicuspidie ; pour les autres maladies de l’aorte, les seuils sont fixés par les recommandations professionnelles et ne peuvent pas en être déduits."
+      },
+      {
+        "heading": "Évolution et questions ouvertes",
+        "refs": [
+          "source-27d47af9b5d3722e6809d3a8",
+          "source-4869e088caf803d9838301ea",
+          "source-b7d5a75060c407546ee199d5",
+          "source-9fbbd4be794cd9f09e219927",
+          "source-00a32bb2db71b0da901284ec",
+          "source-cefbe5f809219909add401fa"
+        ],
+        "text": "L’évolution dépend notamment de la rapidité d’installation et de l’état du ventricule. Avant l’opération, la fraction d’éjection et le diamètre indexé du ventricule en fin de contraction aident à prévoir la régression de la dilatation 12 mois plus tard.\n\nLa progression n’est pas toujours régulière. Une étude rétrospective d’un grand centre hospitalier a analysé 140 patients atteints d’une fuite modérée à sévère ou sévère, dont les examens s’échelonnaient de 1994 à 2024. Le suivi médian était de 93 mois. Quarante-six patients, soit 33 %, sont décédés, ont été hospitalisés pour insuffisance cardiaque aiguë ou ont été opérés en raison de symptômes. Chaque millimètre supplémentaire du diamètre en fin de contraction était associé à un risque accru de 6 %. Pourtant, ce diamètre ne changeait que modestement avec le temps. Les auteurs en concluent qu’il ne faut pas attendre une progression linéaire vers un seuil, mais juger l’ensemble du tableau. Ces résultats viennent d’un seul centre et restent des associations.\n\nLes repères européens plus précoces visent un meilleur pronostic à long terme. Une cohorte rétrospective a ainsi associé un volume en fin de contraction d’au moins 45 mL/m² à une mortalité plus élevée chez des patients asymptomatiques. Une telle association n’établit pas avec certitude le bénéfice d’une opération plus précoce pour chacun.\n\nD’autres points restent à préciser. L’expérience à long terme de la réparation des valves bicuspides se concentre dans un nombre assez réduit de centres. La mesure tridimensionnelle de la vena contracta et l’IRM semblent mieux repérer les futurs opérés, mais les données reliant les seuils d’IRM au devenir des patients sont encore rares. Enfin, la durabilité des prothèses posées par cathéter demeure peu documentée dans cette maladie."
+      }
+    ],
+    "slug": "article-c201b710d0b5e145c80968c1",
+    "sources": [
+      {
+        "edition": "web-33f9999607defb73 · 2026-12-25 · 8edfea0e09b4d74e822dd29c25e790bb70a3e3308eefde6656907c6f978674db",
+        "id": "source-9fbbd4be794cd9f09e219927",
+        "locator": "https://www.escardio.org/communities/councils/cardiology-practice/scientific-documents-and-publications/ejournal/volume-18/chronic-aortic-regurgitation-diagnosis-and-therapy-in-the-modern-era/",
+        "policy": {
+          "attribution": "Chronic aortic regurgitation: diagnosis and therapy in the modern era · web-33f9999607defb73 · 2026-12-25 · 8edfea0e09b4d74e822dd29c25e790bb70a3e3308eefde6656907c6f978674db",
+          "export": true,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "Chronic aortic regurgitation: diagnosis and therapy in the modern era · web-33f9999607defb73 · 2026-12-25 · 8edfea0e09b4d74e822dd29c25e790bb70a3e3308eefde6656907c6f978674db",
+        "url": ""
+      },
+      {
+        "edition": "PMC12230845 · 2026-12-25 · 439e04237abb1b43c59a885b5e795e91dec8b312afa09f708ad3bf82421d08ec",
+        "id": "source-27d47af9b5d3722e6809d3a8",
+        "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12230845.1/PMC12230845.1.xml",
+        "policy": {
+          "attribution": "Aortic Regurgitation: An Updated Review of Etiologies, Diagnostic Strategies, and Clinical Management · PMC12230845 · 2026-12-25 · 439e04237abb1b43c59a885b5e795e91dec8b312afa09f708ad3bf82421d08ec",
+          "export": true,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "Aortic Regurgitation: An Updated Review of Etiologies, Diagnostic Strategies, and Clinical Management · PMC12230845 · 2026-12-25 · 439e04237abb1b43c59a885b5e795e91dec8b312afa09f708ad3bf82421d08ec",
+        "url": ""
+      },
+      {
+        "edition": "PMC13763712 · 2026-12-25 · 9585e8982e88eb64f881201093992fa8d372507b847a5bdbe9b150ebbcb3d8e8",
+        "id": "source-4869e088caf803d9838301ea",
+        "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13763712.1/PMC13763712.1.xml",
+        "policy": {
+          "attribution": "Multimodal Cardiac Imaging in Aortic Regurgitation: From Pathophysiology to Diagnosis and Treatment Planning · PMC13763712 · 2026-12-25 · 9585e8982e88eb64f881201093992fa8d372507b847a5bdbe9b150ebbcb3d8e8",
+          "export": true,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "Multimodal Cardiac Imaging in Aortic Regurgitation: From Pathophysiology to Diagnosis and Treatment Planning · PMC13763712 · 2026-12-25 · 9585e8982e88eb64f881201093992fa8d372507b847a5bdbe9b150ebbcb3d8e8",
+        "url": ""
+      },
+      {
+        "edition": "web-9394f85fa756ab57 · 2026-12-25 · 99c62a3b2d344163b570376cb0ff309d39d1ccec145ce0324e5dc2260d4b3cc3",
+        "id": "source-0da7136502eb4bc98db40b0e",
+        "locator": "https://www.jstage.jst.go.jp/article/circj/advpub/0/advpub_CJ-21-0652/_html/-char/en",
+        "policy": {
+          "attribution": "Optimal Management of Chronic Severe Aortic Regurgitation ― How to Determine Cutoff Values for Surgical Intervention? ― · web-9394f85fa756ab57 · 2026-12-25 · 99c62a3b2d344163b570376cb0ff309d39d1ccec145ce0324e5dc2260d4b3cc3",
+          "export": true,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "Optimal Management of Chronic Severe Aortic Regurgitation ― How to Determine Cutoff Values for Surgical Intervention? ― · web-9394f85fa756ab57 · 2026-12-25 · 99c62a3b2d344163b570376cb0ff309d39d1ccec145ce0324e5dc2260d4b3cc3",
+        "url": ""
+      },
+      {
+        "edition": "PMC6832544 · 2026-12-25 · af455a5991b9b7b02a000df079ca147d7dee1f7971eb5b6dde3c7567428e6413",
+        "id": "source-00a32bb2db71b0da901284ec",
+        "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC6832544.1/PMC6832544.1.xml",
+        "policy": {
+          "attribution": "New Imaging Markers of Clinical Outcome in Asymptomatic Patients with Severe Aortic Regurgitation · PMC6832544 · 2026-12-25 · af455a5991b9b7b02a000df079ca147d7dee1f7971eb5b6dde3c7567428e6413",
+          "export": true,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "New Imaging Markers of Clinical Outcome in Asymptomatic Patients with Severe Aortic Regurgitation · PMC6832544 · 2026-12-25 · af455a5991b9b7b02a000df079ca147d7dee1f7971eb5b6dde3c7567428e6413",
+        "url": ""
+      },
+      {
+        "edition": "web-2d76004a0f38012c · 2026-12-25 · 56ba5e397706be8470400bc60297fca1252a58e037e592764ea85ed6f2d399dc",
+        "id": "source-85bd42ef678433b57069bd18",
+        "locator": "https://www.revespcardiol.org/index.php/en-insights-into-the-2025-esceacts-guidelin-articulo-S1885585725003548",
+        "policy": {
+          "attribution": "Insights into the 2025 ESC/EACTS guidelines on the management of patients with valvular heart disease - Revista Española de Cardiología (English Edition) · web-2d76004a0f38012c · 2026-12-25 · 56ba5e397706be8470400bc60297fca1252a58e037e592764ea85ed6f2d399dc",
+          "export": true,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "Insights into the 2025 ESC/EACTS guidelines on the management of patients with valvular heart disease - Revista Española de Cardiología (English Edition) · web-2d76004a0f38012c · 2026-12-25 · 56ba5e397706be8470400bc60297fca1252a58e037e592764ea85ed6f2d399dc",
+        "url": ""
+      },
+      {
+        "edition": "PMC13732879 · 2026-12-25 · 424a9b9a0b5e7bca567002677bf40bae2ac82ac0fb8534eec9919fe49f8c21e2",
+        "id": "source-cefbe5f809219909add401fa",
+        "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13732879.1/PMC13732879.1.xml",
+        "policy": {
+          "attribution": "New ESC/EACTS guidelines for the management of aortic valve disease: key takeaways and implications of long-term TAVR results based on recent explant and redo-TAVR registry outcomes · PMC13732879 · 2026-12-25 · 424a9b9a0b5e7bca567002677bf40bae2ac82ac0fb8534eec9919fe49f8c21e2",
+          "export": true,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "New ESC/EACTS guidelines for the management of aortic valve disease: key takeaways and implications of long-term TAVR results based on recent explant and redo-TAVR registry outcomes · PMC13732879 · 2026-12-25 · 424a9b9a0b5e7bca567002677bf40bae2ac82ac0fb8534eec9919fe49f8c21e2",
+        "url": ""
+      },
+      {
+        "edition": "PMC10311875 · 2026-12-25 · 88cf598c8c69da85e5b4014e6ac63f3cafb72eb9700a7fee221431558889a0ea",
+        "id": "source-47a0c622009e4db183b032e1",
+        "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC10311875.1/PMC10311875.1.xml",
+        "policy": {
+          "attribution": "Transfemoral transcatheter aortic valve replacement for pure native aortic regurgitation: one-year outcomes of a single-center study · PMC10311875 · 2026-12-25 · 88cf598c8c69da85e5b4014e6ac63f3cafb72eb9700a7fee221431558889a0ea",
+          "export": true,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "Transfemoral transcatheter aortic valve replacement for pure native aortic regurgitation: one-year outcomes of a single-center study · PMC10311875 · 2026-12-25 · 88cf598c8c69da85e5b4014e6ac63f3cafb72eb9700a7fee221431558889a0ea",
+        "url": ""
+      },
+      {
+        "edition": "PMC6409296 · 2026-12-25 · c5b166f078a7f526c24505a37f5e9a20051789fad7228cea85ff6fef5e1010bf",
+        "id": "source-ea9bbc3f005902d1de52a09a",
+        "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC6409296.1/PMC6409296.1.xml",
+        "policy": {
+          "attribution": "Evolving Surgical Approaches to Bicuspid Aortic Valve Associated Aortopathy · PMC6409296 · 2026-12-25 · c5b166f078a7f526c24505a37f5e9a20051789fad7228cea85ff6fef5e1010bf",
+          "export": true,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "Evolving Surgical Approaches to Bicuspid Aortic Valve Associated Aortopathy · PMC6409296 · 2026-12-25 · c5b166f078a7f526c24505a37f5e9a20051789fad7228cea85ff6fef5e1010bf",
+        "url": ""
+      },
+      {
+        "edition": "PMC13736636 · 2026-12-25 · 9ac77dfb17bbc32420d32d6c4b89d99bf58ab6c0b1794531f8d83b3c95671572",
+        "id": "source-b7d5a75060c407546ee199d5",
+        "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13736636.1/PMC13736636.1.xml",
+        "policy": {
+          "attribution": "Challenging the guidelines: longitudinal trends in left ventricular diameter and function in severe aortic regurgitation · PMC13736636 · 2026-12-25 · 9ac77dfb17bbc32420d32d6c4b89d99bf58ab6c0b1794531f8d83b3c95671572",
+          "export": true,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "Challenging the guidelines: longitudinal trends in left ventricular diameter and function in severe aortic regurgitation · PMC13736636 · 2026-12-25 · 9ac77dfb17bbc32420d32d6c4b89d99bf58ab6c0b1794531f8d83b3c95671572",
+        "url": ""
+      }
+    ],
+    "title": "Insuffisance aortique",
+    "type": "Article"
+  },
+  "history": [
+    {
+      "at": "2026-12-25T23:39:06+00:00",
+      "id": "article-c201b710d0b5e145c80968c1",
+      "op": "correct",
+      "revision": 1
+    }
+  ],
+  "versions": []
+}
