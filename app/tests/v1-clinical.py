@@ -39,6 +39,30 @@ class Clinical(unittest.TestCase):
             with self.assertRaisesRegex(WritingDefect, "Replace these sources"):
                 clinical.check([dict(url=address)])
 
+    def test_an_unrecognized_publisher_is_refused_before_it_is_opened(self):
+        from types import SimpleNamespace
+        from unittest.mock import patch
+        def page(host_urls, public=False):
+            address = host_urls[1][0]
+            return [dict(url=address.replace("moved.who.int", "clinic.example.com"), document="d", accessed="2026", title="T", license=[],
+                         bibliography={}, paragraphs=[("p", "text")])], {}, []
+        def desk(state):
+            study = SimpleNamespace(identity=dict(title="Lombalgie"), save=lambda **kw: None)
+            return research.ResearchDesk(study).restrict(state)
+        strict, open_desk = desk(dict(clinical=clinical.standing())), desk({})
+        with patch.object(research, "load_host", side_effect=page) as load, \
+                patch.object(research, "public_address", side_effect=lambda url: (url.split("/")[2], url)):
+            read = lambda target, url: target.dispatch("os_read", dict(document=url, focus="dos"))
+            self.assertIn("not admitted", read(strict, "https://fr.wikipedia.org/wiki/Dos")["error"])
+            load.assert_not_called()
+            self.assertIn("passages", read(strict, "https://www.who.int/a"))
+            self.assertIn("not admitted", read(strict, "https://moved.who.int/a")["error"])
+            self.assertEqual(len(strict.reads), 1)
+            self.assertEqual([row["ok"] for row in strict.history], [False, True, False])
+            self.assertIn("passages", read(open_desk, "https://fr.wikipedia.org/wiki/Dos"))
+        clinical.check([dict(url="https://www.ebi.ac.uk/europepmc/webservices/rest/PMC1/fullTextXML")])
+        self.assertFalse(clinical.recognized("https://www.ebi.ac.uk/other"))
+
     def test_every_role_receives_the_clinical_rules_only_for_such_a_subject(self):
         answer = dict(lead=dict(text="x", references=["a"]), sections=[], limits=[], sources=[], deferred=[])
         view = dict(title="Lombalgie", turns=[dict(reply=answer)], agentDocuments=[])

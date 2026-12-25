@@ -132,7 +132,7 @@ class Command(unittest.TestCase):
         self.assertEqual(self.git("rev-parse", "origin/main^{tree}"), self.git("rev-parse", "origin/develop^{tree}"))
         self.assertEqual(self.git("worktree", "list").count("\n"), 0)
         options = dict(zip(self.calls[1][2][1::2], self.calls[1][2][2::2]))
-        self.assertLessEqual(int(options["--deadline"]), time.time() + 12 * 60)
+        self.assertLessEqual(int(options["--deadline"]), time.time() + revise.MINUTES * 60 - revise.DELIVERY)
         self.assertEqual(options["--tokens"], str(revise.TOKENS))
 
     def test_a_refusal_or_a_limit_keeps_the_published_edition(self):

@@ -64,7 +64,7 @@ def continuation(prior, title):
 
 def recognized(address):
     host = urlsplit(address).hostname or ""
-    return any(host == name or host.endswith("." + name) for name in RECOGNIZED)
+    return address.startswith("https://www.ebi.ac.uk/europepmc/") or any(host == name or host.endswith("." + name) for name in RECOGNIZED)
 
 
 def check(documents):
