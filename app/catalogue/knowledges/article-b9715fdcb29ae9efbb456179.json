@@ -1,0 +1,245 @@
+{
+  "article": {
+    "allowed": true,
+    "facts": [],
+    "id": "article-b9715fdcb29ae9efbb456179",
+    "kind": "subject",
+    "lang": "fr",
+    "lead": "La lombalgie, ou mal au bas du dos, est une douleur ressentie entre le bord inférieur des côtes et les fesses. C'est un symptôme plus qu'une maladie unique : elle peut durer quelques jours ou s'installer pendant des mois, rester limitée au dos ou s'accompagner d'une douleur dans la jambe. Selon l'Organisation mondiale de la santé (OMS), dans environ 90 % des cas, il n'est pas possible d'identifier une maladie ou une anomalie précise de la colonne qui explique la douleur. On parle alors de lombalgie non spécifique, ou commune dans le vocabulaire français.\n\nL'étude internationale sur la charge mondiale de morbidité estime que 619 millions de personnes en souffraient dans le monde en 2020, avec un intervalle d'incertitude à 95 % de 554 à 694 millions. Elle en fait la première cause d'années vécues avec une incapacité. La plupart des épisodes aigus s'atténuent, mais une partie des personnes gardent une douleur durable, qui pèse sur le travail, la vie sociale et le bien-être. L'évaluation vise surtout à repérer les situations, moins fréquentes, liées à une cause particulière et à estimer le risque de persistance. La prise en charge de la forme commune repose d'abord sur l'activité physique, les médicaments ayant une place d'appoint.",
+    "leadRefs": [
+      "source-b66e77777710906f479caaf1",
+      "source-4d47ff46c9f7810f46305ae2",
+      "source-a083b689b235e5a0de6aff22"
+    ],
+    "policy": {
+      "attribution": "Lombalgie",
+      "export": true,
+      "quote": false,
+      "read": true,
+      "reference": true,
+      "revoked": false
+    },
+    "published": true,
+    "relations": [],
+    "revision": 1,
+    "sections": [
+      {
+        "heading": "Durée et formes évolutives",
+        "refs": [
+          "source-b66e77777710906f479caaf1",
+          "source-a083b689b235e5a0de6aff22",
+          "source-dd864b09d8f4ed9f2641d23e",
+          "source-a3ecc0e5d1bafba0e71174ce",
+          "source-483b33a58a6eaaafa58d6257"
+        ],
+        "text": "La durée des symptômes sert de premier repère. L'OMS, dans sa fiche d'information générale, qualifie d'aiguë une lombalgie de moins de 6 semaines, de subaiguë celle qui dure de 6 à 12 semaines et de chronique celle qui dépasse 12 semaines. En France, la Haute Autorité de santé (HAS) situe de même la forme chronique au-delà de 3 mois, dans une fiche destinée aux professionnels qui actualise des recommandations de 2000. L'année de publication de cette fiche n'est pas précisée ici.\n\nCes seuils décrivent le temps écoulé, non la gravité. Une douleur aiguë peut être très intense et disparaître, tandis qu'une douleur chronique peut être modérée mais gênante au quotidien. Les formes ne sont pas non plus étanches : la HAS parle de « poussée aiguë » pour désigner aussi une aggravation passagère chez une personne qui a déjà une douleur chronique.\n\nDans ses premières recommandations sur la lombalgie chronique, annoncées en décembre 2023, l'OMS utilise en outre l'expression « lombalgie chronique primaire » pour une douleur de plus de 3 mois qui n'est pas due à une maladie sous-jacente ou à une autre affection. Cette catégorie représenterait au moins 90 % des lombalgies chroniques vues en soins primaires, c'est-à-dire en médecine de premier recours. Elle croise donc deux critères, la durée et l'absence de cause identifiée."
+      },
+      {
+        "heading": "Douleur commune, radiculaire ou spécifique",
+        "refs": [
+          "source-a083b689b235e5a0de6aff22",
+          "source-b66e77777710906f479caaf1",
+          "source-ca76b1e01f5ae5a6097c2df5"
+        ],
+        "text": "La HAS définit la lombalgie par une douleur située entre la charnière thoraco-lombaire, où le haut du dos rejoint la région lombaire, et le pli sous la fesse. Elle appelle « commune » la lombalgie qui ne comporte pas de signes d'alerte et préfère ce mot à « non spécifique ». Le terme ne signifie pas que la douleur est imaginaire ou négligeable : il indique qu'aucun élément n'oriente vers une maladie particulière.\n\nLa lombalgie peut être associée à une radiculalgie. Il s'agit d'une douleur d'un ou des deux membres inférieurs qui suit un ou plusieurs dermatomes, c'est-à-dire les territoires de peau rattachés chacun à une racine nerveuse. La distinction compte, car certaines options, comme les infiltrations épidurales, ne se discutent pas de la même façon avec ou sans cette douleur. L'existence d'une radiculalgie ne suffit pas, à elle seule, à préciser l'origine de l'atteinte ni sa gravité.\n\nLa lombalgie est dite spécifique lorsqu'une maladie ou un problème structurel de la colonne l'explique, ou lorsque la douleur provient d'une autre partie du corps. Les fractures, les cancers et les infections font partie des affections que l'examen cherche à reconnaître. Le traitement vise alors la cause elle-même."
+      },
+      {
+        "heading": "Facteurs de risque et mécanismes",
+        "refs": [
+          "source-ca76b1e01f5ae5a6097c2df5",
+          "source-a3ecc0e5d1bafba0e71174ce",
+          "source-b66e77777710906f479caaf1",
+          "source-4d47ff46c9f7810f46305ae2"
+        ],
+        "text": "La façon de comprendre la lombalgie a changé. Longtemps abordée comme un trouble purement anatomique, elle est désormais décrite comme un phénomène où se mêlent des dimensions physiques, neurochimiques, biomécaniques, psychologiques et sociales. L'OMS retient la même idée pour la forme chronique primaire, dont le vécu dépend d'une combinaison de facteurs physiques, psychologiques et sociaux. Pour la forme commune, on ne peut généralement pas rattacher la douleur d'une personne à une lésion ou à un mécanisme unique.\n\nÀ l'échelle des populations, l'étude sur la charge mondiale de morbidité a retenu trois facteurs modifiables. En 2020, ils expliquaient ensemble 38,8 % des années vécues avec une incapacité dues à la lombalgie, avec un intervalle de 28,7 à 47,0 %. Pris séparément, les contraintes physiques au travail en représentaient 22,0 %, le tabagisme 12,5 % et un indice de masse corporelle élevé 11,5 %. Ces trois parts ne s'additionnent pas pour donner la part commune. Les deux dernières estimations sont très incertaines : leurs intervalles vont respectivement de 3,1 à 21,5 % et de 1,4 à 20,9 %.\n\nLes contraintes professionnelles recouvrent notamment le port de charges, les mouvements en force, les postures contraignantes et les vibrations. Leur part était la plus élevée chez les hommes de 15 à 49 ans. Ces résultats issus d'un modèle décrivent des groupes et ne permettent pas de dire pourquoi une personne donnée a mal.\n\nLa lombalgie coexiste aussi souvent avec d'autres problèmes de santé. Des travaux l'associent à des maladies musculosquelettiques et cardiovasculaires, à la migraine, à l'anxiété et à la dépression. Une association n'établit pas laquelle des affections précède ou provoque l'autre."
+      },
+      {
+        "heading": "Évaluation et signes d'alerte",
+        "refs": [
+          "source-b66e77777710906f479caaf1",
+          "source-dd864b09d8f4ed9f2641d23e",
+          "source-a083b689b235e5a0de6aff22"
+        ],
+        "text": "Selon l'OMS, la douleur peut être sourde ou vive et s'étendre à d'autres parties du corps, surtout les jambes. Elle rend les mouvements difficiles et peut limiter le travail et les relations avec les proches. L'évaluation médicale poursuit deux buts : reconnaître une éventuelle cause particulière et apprécier le risque que la douleur ou l'incapacité persiste.\n\nLe premier but passe par la recherche de « drapeaux rouges », nom donné aux signes d'alerte. Ils peuvent orienter vers une maladie grave, telle qu'une infection ou un cancer. La HAS recommande de les rechercher pour toute douleur lombaire récente, en cas d'aggravation ou de symptômes nouveaux, et demande au praticien d'y rester attentif à tous les stades. Certaines causes ainsi évoquées peuvent demander une prise en charge urgente. Un signe isolé est toutefois peu spécifique : c'est surtout l'association de plusieurs d'entre eux qui fait suspecter une maladie sous-jacente. La liste précise de ces signes est fixée par les recommandations professionnelles et leur interprétation relève de l'examen médical.\n\nLe second but fait intervenir les « drapeaux jaunes », des indicateurs psychosociaux d'un risque accru de passage à la chronicité. La HAS recommande de les rechercher tôt. Des questionnaires peuvent compléter l'entretien : le STarT Back propose une prise en charge selon le niveau de risque, la version courte de l'Örebro est prédictive de l'absentéisme et le FABQ mesure les peurs et les évitements liés à la douleur.\n\nLes « drapeaux bleus et noirs » concernent les obstacles au maintien ou au retour au travail. Selon la HAS, ils doivent être recherchés lorsque les arrêts de travail se répètent ou dépassent 4 semaines, avec l'expertise du médecin du travail. Elle recommande aussi une réévaluation du patient 2 à 4 semaines après une poussée aiguë."
+      },
+      {
+        "heading": "Place de l'imagerie",
+        "refs": [
+          "source-a083b689b235e5a0de6aff22"
+        ],
+        "text": "L'imagerie n'est pas un passage obligé. Dans ses recommandations françaises sur la lombalgie commune, la HAS indique qu'en l'absence de drapeau rouge, une poussée aiguë ne justifie pas d'imagerie de la colonne.\n\nLa position diffère lorsque la douleur dure. Toujours sans drapeau rouge, la HAS recommande une imagerie de la colonne dans la lombalgie chronique, au-delà de 3 mois. L'examen retenu est l'imagerie par résonance magnétique (IRM), ou le scanner si l'IRM est contre-indiquée. Cette recommandation repose sur un accord d'experts, et non sur une démonstration par des études de fort niveau de preuve.\n\nUne imagerie est également conseillée avant un geste invasif, comme une infiltration épidurale ou une opération de la colonne. La HAS prévoit une exception pour les patients dont la douleur est extrême, afin de ne pas retarder leur prise en charge.\n\nCes repères concernent la lombalgie commune. La présence de signes d'alerte change le raisonnement, puisque l'enjeu devient de rechercher une maladie précise. Ces repères ne portent que sur l'imagerie et ne permettent pas de préciser la place d'autres examens, comme les analyses de sang."
+      },
+      {
+        "heading": "Approches non médicamenteuses",
+        "refs": [
+          "source-a083b689b235e5a0de6aff22",
+          "source-a3ecc0e5d1bafba0e71174ce",
+          "source-7f0ee272deb82c5fd0f7e1c0",
+          "source-483b33a58a6eaaafa58d6257"
+        ],
+        "text": "Pour la lombalgie commune, la HAS considère l'exercice physique comme le traitement principal permettant une évolution favorable. La kinésithérapie s'inscrit dans cette logique : elle s'appuie sur la participation active du patient et comporte une part d'éducation, destinée à rassurer, à corriger les craintes et à faire connaître les bienfaits de l'activité. Ces approches supposent que le diagnostic médical de lombalgie commune ait été posé.\n\nLorsque la douleur est chronique ou risque de le devenir, plusieurs professionnels peuvent intervenir ensemble, par exemple un kinésithérapeute, un rhumatologue, un spécialiste de médecine physique et de réadaptation et un médecin du travail. Le choix dépend de la situation individuelle, des préférences du patient et des ressources locales.\n\nLes premières recommandations de l'OMS sur le sujet, annoncées en décembre 2023, portent sur la lombalgie chronique primaire de l'adulte, en soins primaires et communautaires. Elles examinent des interventions éducatives, physiques, psychologiques, médicamenteuses ou combinées. Elles ne traitent ni de la chirurgie et des autres gestes invasifs, ni des interventions en milieu de travail. L'OMS y privilégie une combinaison d'interventions adaptées à la personne plutôt qu'une mesure isolée. Elle énumère aussi 14 interventions à ne pas proposer systématiquement, car leurs inconvénients potentiels dépassent probablement leurs bénéfices pour la plupart des personnes. Le détail des interventions retenues ou écartées figure dans les recommandations professionnelles de l'OMS.\n\nLa HAS se prononce séparément sur les ceintures lombaires et les corsets : ils n'ont pas démontré d'efficacité sur l'évolution de la lombalgie, même si un port de courte durée peut être envisagé pour aider à la reprise des activités."
+      },
+      {
+        "heading": "Médicaments et gestes invasifs",
+        "refs": [
+          "source-b66e77777710906f479caaf1",
+          "source-a083b689b235e5a0de6aff22"
+        ],
+        "text": "Les médicaments cherchent à soulager, non à corriger l'origine de la douleur. L'OMS estime que les antalgiques ne devraient pas constituer le traitement de première intention et que les médicaments gagnent à être associés à d'autres approches. La HAS relève qu'aucun antalgique n'a prouvé son efficacité à moyen terme sur l'évolution d'une poussée aiguë. Elle admet un traitement gradué pour les accès douloureux, en commençant par les antalgiques de palier I, le premier niveau de l'échelle.\n\nDans les recommandations de la HAS sur la lombalgie commune, les opioïdes faibles n'interviennent qu'en cas d'échec ou de contre-indication des anti-inflammatoires non stéroïdiens (AINS). Les opioïdes forts sont réservés aux lombalgies qui résistent à une prise en charge bien conduite, y compris un programme de réadaptation pluridisciplinaire. Dans les deux cas, la durée doit être la plus courte possible, avec une information sur les effets secondaires et une réévaluation très régulière. Certains antidépresseurs figurent parmi les traitements examinés, mais ne sont pas indiqués dans une poussée aiguë. Pour les myorelaxants, la HAS juge la balance entre bénéfices et risques défavorable.\n\nLes infiltrations épidurales, injections pratiquées autour des enveloppes de la moelle et des racines nerveuses, ne sont généralement pas indiquées sans radiculalgie. Elles peuvent être envisagées pour une douleur radiculaire sévère qui persiste malgré un traitement médical bien conduit. La HAS insiste alors sur une décision partagée, en raison des risques et d'une efficacité limitée. Avec les produits disponibles en France au moment de ses recommandations, elle contre-indique la voie foraminale, qui passe par l'orifice de sortie de la racine nerveuse. Elle ne formule pas de recommandation claire sur les infiltrations dans les articulations facettaires, situées à l'arrière des vertèbres.\n\nLorsque la lombalgie est chronique ou risque de le devenir, la HAS cite le chirurgien de la colonne parmi les professionnels qui peuvent, si cela est indiqué, rejoindre l'équipe pluridisciplinaire. Les situations qui conduisent à une opération ne sont pas détaillées ici."
+      },
+      {
+        "heading": "Évolution, récidives et retentissement",
+        "refs": [
+          "source-a083b689b235e5a0de6aff22",
+          "source-b66e77777710906f479caaf1",
+          "source-a3ecc0e5d1bafba0e71174ce",
+          "source-ca76b1e01f5ae5a6097c2df5"
+        ],
+        "text": "Le pronostic d'ensemble est souvent favorable. La HAS décrit une amélioration de la lombalgie commune généralement en quelques semaines, et l'OMS indique que la plupart des personnes ayant une forme aiguë se rétablissent bien. Cette tendance générale ne prédit pas l'évolution d'un cas particulier : chez certaines personnes, les symptômes continuent et deviennent chroniques.\n\nLa guérison d'un épisode n'exclut pas un nouvel accès. Les récidives sont plus courantes avec l'avancée en âge. La HAS recommande une activité physique régulière ou des exercices d'autorééducation pour en diminuer le risque, en tenant compte des préférences de chacun.\n\nLe retentissement dépasse la douleur. La forme chronique est une cause majeure d'arrêt de travail, de restriction de la vie sociale et de baisse de la qualité de vie. L'OMS signale aussi un risque accru de pauvreté, de sortie précoce de l'emploi et de moindre épargne pour la retraite, en particulier chez les personnes âgées. En France, la HAS fait de la prévention de la désinsertion professionnelle un objectif explicite de la prise en charge.\n\nLa présence d'autres maladies peut compliquer les soins. Une étude australienne a examiné les dossiers médicaux de cent soixante-quatre adultes ayant une lombalgie. Plus de 60 % avaient une autre affection documentée parmi 17. Ces patients recevaient moins souvent des soins jugés appropriés pour neuf des dix critères étudiés. L'effectif est modeste et l'étude ne permet pas d'expliquer cet écart ni de l'étendre à d'autres pays."
+      },
+      {
+        "heading": "Un poids mondial en hausse",
+        "refs": [
+          "source-b66e77777710906f479caaf1",
+          "source-a3ecc0e5d1bafba0e71174ce",
+          "source-4d47ff46c9f7810f46305ae2"
+        ],
+        "text": "La lombalgie touche tous les âges, y compris les enfants et les adolescents, et plus souvent les femmes que les hommes. Selon l'OMS, le nombre de cas culmine entre 50 et 55 ans, alors que la fréquence et l'incapacité sont les plus élevées entre 80 et 85 ans. Les deux constats sont compatibles : le premier compte des personnes, le second rapporte les cas à la taille de chaque groupe d'âge.\n\nLa même précaution éclaire l'évolution depuis 1990. L'OMS signale une hausse de 60 % du nombre de personnes atteintes entre 1990 et 2020. Dans le même temps, l'étude sur la charge mondiale de morbidité observe une baisse de 10,4 % du taux de prévalence standardisé sur l'âge, c'est-à-dire calculé en neutralisant les différences de structure d'âge. Le nombre de malades peut donc augmenter sans que le risque à âge égal progresse.\n\nL'étude projette 843 millions de personnes atteintes en 2050, avec un intervalle de 759 à 933 millions. L'OMS attend la plus forte croissance en Afrique et en Asie, où les populations augmentent et vivent plus longtemps.\n\nCes chiffres restent des estimations. Les enquêtes d'origine n'emploient ni la même définition de la lombalgie ni la même période de rappel, et des modèles comblent l'absence de données dans certains pays. Les projections ne tiennent pas compte des effets de la pandémie de Covid-19. Les recommandations de prise en charge ont par ailleurs été élaborées surtout dans des pays à revenu élevé, ce qui laisse ouverte la question de leur adaptation aux autres systèmes de santé."
+      }
+    ],
+    "slug": "article-b9715fdcb29ae9efbb456179",
+    "sources": [
+      {
+        "edition": "web-7b3b3b1732cf29df · 2026-12-25 · e88206c7318859c90d51c8dd1af2e78b699bae478b08e91b6e0347ce17e6c129",
+        "id": "source-b66e77777710906f479caaf1",
+        "locator": "https://www.who.int/news-room/fact-sheets/detail/low-back-pain",
+        "policy": {
+          "attribution": "Low back pain · web-7b3b3b1732cf29df · 2026-12-25 · e88206c7318859c90d51c8dd1af2e78b699bae478b08e91b6e0347ce17e6c129",
+          "export": true,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "Low back pain · web-7b3b3b1732cf29df · 2026-12-25 · e88206c7318859c90d51c8dd1af2e78b699bae478b08e91b6e0347ce17e6c129",
+        "url": ""
+      },
+      {
+        "edition": "PMC10234592 · 2026-12-25 · 32cfb090258691b5f32b5b3c7ff727f34293dc690f60f359a9ee12c8c7f6db71",
+        "id": "source-4d47ff46c9f7810f46305ae2",
+        "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC10234592.1/PMC10234592.1.xml",
+        "policy": {
+          "attribution": "Global, regional, and national burden of low back pain, 1990–2020, its attributable risk factors, and projections to 2050: a systematic analysis of the Global Burden of Disease Study 2021 · PMC10234592 · 2026-12-25 · 32cfb090258691b5f32b5b3c7ff727f34293dc690f60f359a9ee12c8c7f6db71",
+          "export": true,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "Global, regional, and national burden of low back pain, 1990–2020, its attributable risk factors, and projections to 2050: a systematic analysis of the Global Burden of Disease Study 2021 · PMC10234592 · 2026-12-25 · 32cfb090258691b5f32b5b3c7ff727f34293dc690f60f359a9ee12c8c7f6db71",
+        "url": ""
+      },
+      {
+        "edition": "web-98efbb05d3f7ccd9 · 2026-12-25 · d16a019d3a79e102e75c674d708ccd2b4cba2471b519bf5825ab85ea4c79f91d",
+        "id": "source-a083b689b235e5a0de6aff22",
+        "locator": "https://www.has-sante.fr/jcms/c_2961499/fr/prise-en-charge-du-patient-presentant-une-lombalgie-commune",
+        "policy": {
+          "attribution": "Haute Autorité de Santé - Prise en charge du patient présentant une lombalgie commune · web-98efbb05d3f7ccd9 · 2026-12-25 · d16a019d3a79e102e75c674d708ccd2b4cba2471b519bf5825ab85ea4c79f91d",
+          "export": true,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "Haute Autorité de Santé - Prise en charge du patient présentant une lombalgie commune · web-98efbb05d3f7ccd9 · 2026-12-25 · d16a019d3a79e102e75c674d708ccd2b4cba2471b519bf5825ab85ea4c79f91d",
+        "url": ""
+      },
+      {
+        "edition": "web-60437e06f3edfbad · 2026-12-25 · 4ee18c632c48bb1d58ab311c4ba7ab47a3c5f6f17b9f8aa5b7eb001d317ae34e",
+        "id": "source-dd864b09d8f4ed9f2641d23e",
+        "locator": "https://www.has-sante.fr/jcms/pprd_2974152/fr/lombalgie-commune-eviter-le-passage-a-la-chronicite",
+        "policy": {
+          "attribution": "Haute Autorité de Santé - Lombalgie commune – Éviter le passage à la chronicité · web-60437e06f3edfbad · 2026-12-25 · 4ee18c632c48bb1d58ab311c4ba7ab47a3c5f6f17b9f8aa5b7eb001d317ae34e",
+          "export": true,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "Haute Autorité de Santé - Lombalgie commune – Éviter le passage à la chronicité · web-60437e06f3edfbad · 2026-12-25 · 4ee18c632c48bb1d58ab311c4ba7ab47a3c5f6f17b9f8aa5b7eb001d317ae34e",
+        "url": ""
+      },
+      {
+        "edition": "web-a849fcd5ac4c5b3f · 2026-12-25 · 2b38740ddbc8f623d02b1d89d482aea9fb1df49f8484043fcacbe4b1f22635e0",
+        "id": "source-a3ecc0e5d1bafba0e71174ce",
+        "locator": "https://www.who.int/news/item/07-12-2023-who-releases-guidelines-on-chronic-low-back-pain",
+        "policy": {
+          "attribution": "WHO releases guidelines on chronic low back pain · web-a849fcd5ac4c5b3f · 2026-12-25 · 2b38740ddbc8f623d02b1d89d482aea9fb1df49f8484043fcacbe4b1f22635e0",
+          "export": true,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "WHO releases guidelines on chronic low back pain · web-a849fcd5ac4c5b3f · 2026-12-25 · 2b38740ddbc8f623d02b1d89d482aea9fb1df49f8484043fcacbe4b1f22635e0",
+        "url": ""
+      },
+      {
+        "edition": "PMC12232859 · 2026-12-25 · f22aae60582eec1685507557650478bae414193a64a58bf2c9ccd4fbc5989f62",
+        "id": "source-483b33a58a6eaaafa58d6257",
+        "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12232859.1/PMC12232859.1.xml",
+        "policy": {
+          "attribution": "The World Health Organization guideline for non-surgical management of chronic primary low back pain in adults: implications for equitable care and strengthening health systems globally · PMC12232859 · 2026-12-25 · f22aae60582eec1685507557650478bae414193a64a58bf2c9ccd4fbc5989f62",
+          "export": true,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "The World Health Organization guideline for non-surgical management of chronic primary low back pain in adults: implications for equitable care and strengthening health systems globally · PMC12232859 · 2026-12-25 · f22aae60582eec1685507557650478bae414193a64a58bf2c9ccd4fbc5989f62",
+        "url": ""
+      },
+      {
+        "edition": "PMC6220516 · 2026-12-25 · 49bdb8d16c599c8898253ead12e111bd393465abcea10fe4e86d276e27dd9ab3",
+        "id": "source-ca76b1e01f5ae5a6097c2df5",
+        "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC6220516.1/PMC6220516.1.xml",
+        "policy": {
+          "attribution": "What is the association between the presence of comorbidities and the appropriateness of care for low back pain? A population-based medical record review study · PMC6220516 · 2026-12-25 · 49bdb8d16c599c8898253ead12e111bd393465abcea10fe4e86d276e27dd9ab3",
+          "export": true,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "What is the association between the presence of comorbidities and the appropriateness of care for low back pain? A population-based medical record review study · PMC6220516 · 2026-12-25 · 49bdb8d16c599c8898253ead12e111bd393465abcea10fe4e86d276e27dd9ab3",
+        "url": ""
+      },
+      {
+        "edition": "web-3d4900a74c35fba1 · 2026-12-25 · 585d9dc16e0b9ed0bb876c0a8a556953633b834138d94a628d3ce9437e64caba",
+        "id": "source-7f0ee272deb82c5fd0f7e1c0",
+        "locator": "https://www.who.int/publications/i/item/9789240081789",
+        "policy": {
+          "attribution": "WHO guideline for non-surgical management of chronic primary low back pain in adults in primary and community care settings · web-3d4900a74c35fba1 · 2026-12-25 · 585d9dc16e0b9ed0bb876c0a8a556953633b834138d94a628d3ce9437e64caba",
+          "export": true,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "WHO guideline for non-surgical management of chronic primary low back pain in adults in primary and community care settings · web-3d4900a74c35fba1 · 2026-12-25 · 585d9dc16e0b9ed0bb876c0a8a556953633b834138d94a628d3ce9437e64caba",
+        "url": ""
+      }
+    ],
+    "title": "Lombalgie",
+    "type": "Article"
+  },
+  "history": [
+    {
+      "at": "2026-12-25T22:11:44+00:00",
+      "id": "article-b9715fdcb29ae9efbb456179",
+      "op": "correct",
+      "revision": 1
+    }
+  ],
+  "versions": []
+}

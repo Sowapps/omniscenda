@@ -653,6 +653,16 @@
       ]
     ],
     [
+      "lombalgie",
+      "article-b9715fdcb29ae9efbb456179",
+      "article-b9715fdcb29ae9efbb456179.json",
+      [
+        "article",
+        "history",
+        "versions"
+      ]
+    ],
+    [
       "lune",
       "article-914d763e7e371008c1d8bc66",
       "lune.json",
@@ -1604,6 +1614,7 @@
     "article-b6a9acbfc0d39832060ad50e": "mathematiques/statistiques",
     "article-b6f72af825c7832a1e3e4e38": "geographie/lacs",
     "article-b918127281b2d0cee9811b8e": "histoire/actes-juridiques",
+    "article-b9715fdcb29ae9efbb456179": "medecine/rhumatologie",
     "article-bea07f637f12b29b4d436254": "architecture/tunnels",
     "article-c3945c56e5be4461f4e4f913": "techniques/ascenseurs",
     "article-c432c6591a24f5add2fa663d": "mathematiques/geometrie",
