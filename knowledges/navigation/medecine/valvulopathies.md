@@ -8,3 +8,4 @@
 - [Rétrécissement aortique](../../5f/4c/74/04/article-5f4c74042f231e057f86c54c/README.md)
 - [Rétrécissement tricuspide](../../ad/8f/03/e8/article-ad8f03e88232e6f1afcc3acc/README.md)
 - [Rétrécissement valvulaire pulmonaire](../../68/84/cf/52/article-6884cf527d2902fdd3c31f03/README.md)
+- [Valvulopathies mixtes et multivalvulaires](../../62/ec/8d/d9/article-62ec8dd98e521cad940593eb/README.md)
