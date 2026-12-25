@@ -60,6 +60,18 @@ class Connector(unittest.TestCase):
         self.assertIsNone(exhausted(study,1))
         study.tokens=100
         self.assertEqual(exhausted(study,1),"token-limit")
+        # A costly first text counts as spent and never predicts the price of an opinion.
+        done=lambda n: dict(status="done",usage=dict(requests=1,total_tokens=n))
+        study=SimpleNamespace(state=dict(turns=[done(290_000)],editorial=dict(steps=[dict(turns=[done(97_000)])],
+                              retired=[dict(rejection="selection",turns=[done(383_000)])])),tokens=1_100_000)
+        self.assertIsNone(exhausted(study,2))
+        # Its own repair keeps the prudent price: 770,000 spent and 383,000 to come.
+        self.assertEqual(exhausted(study,1,first=True),"token-limit")
+        study.tokens=1_000_000
+        self.assertEqual(exhausted(study,2),"token-limit")
+        study.tokens=1_100_000
+        study.state["editorial"]["retired"][0]["rejection"]="author-rejected"
+        self.assertEqual(exhausted(study,2),"token-limit")
         # A refusal with a blank heading stands. An approval with one does not.
         prompt,schema="p",dict(properties=dict(parts=dict(properties=dict(lead={}))))
         for decision, requests, expected in (("revise",["Corriger la date."],True),("approve",[],False),("revise",[" "],False)):
@@ -150,6 +162,20 @@ class Connector(unittest.TestCase):
         with patch.object(research,"load_host",return_value=([],{},[])) as load:
             desk.dispatch("os_read",dict(document="https://another.example.org/",focus="habitat"))
             load.assert_called_once()
+
+    def test_ten_works_cited_at_length_fit_the_publication_job(self):
+        import v1_runner
+        def job(count, size):
+            refs = [dict(id=f"evidence-{n}", revision=1, digest="a" * 64) for n in range(count)]
+            fake = SimpleNamespace(sources=refs, mode="fixture", expires=2, now=lambda: 1, binding=dict, authorized_until=lambda row: 2,
+                                   call=lambda op, data: dict(authorized=True, uses=data["uses"], grantId="grant-1",
+                                                              source=dict(data["source"], text="a" * size)))
+            with patch.object(v1_runner, "source_ref", side_effect=lambda row: {k: v for k, v in row.items() if k != "text"}):
+                return v1_runner.Runner.sources_for_use(fake)
+        self.assertEqual(len(job(10, 60_000)), 10)
+        self.assertEqual(len(job(32, 16_384)), 32)
+        with self.assertRaisesRegex(Problem, "total limit"):
+            job(11, 65_536)
 
     def test_the_second_address_serves_only_an_unreachable_archive(self):
         for error, calls in (("http-404", 1), ("archive-ineligible", 1), ("article-license", 1),
@@ -324,10 +350,13 @@ class Agent(fixture["StudyFixture"]):
     def test_title_only_to_publication(self):
         self.exercise("Lac des essais", "new-lake", 0)
 
+    def test_a_work_cited_at_length_reaches_publication(self):
+        self.exercise("Lac des essais", "new-lake", 0, filler=9000)
+
     def test_return_incorrect_initial_reference_to_author(self):
         self.exercise("Lac des essais","new-lake",0,malformed=True)
 
-    def exercise(self, title, identifier, revision, direct=False, malformed=False):
+    def exercise(self, title, identifier, revision, direct=False, malformed=False, filler=0):
         scope=dict(title=title,target=dict(id=identifier,revision=revision),limit=1)
         investigate.prepare(self.home,scope)
         team, config = investigate.authorize(self.home,scope)
@@ -349,8 +378,8 @@ class Agent(fixture["StudyFixture"]):
             key=research.literature.accession(url)
             return [dict(url=url,document=digest(url),license=["https://creativecommons.org/licenses/by/4.0/"],
                          title=f"Survey {key}",accessed="2026-01-01",bibliography=dict(pmc=key,doi=f"10.1111/{key}"),
-                         paragraphs=[("Methods",f"{title} study of 3,500 samples for {key}."),
-                                     ("Results",f"Results of the survey for {key}.")])],{},[]
+                         paragraphs=[("Methods",f"{title} study of 3,500 samples for {key}." + " Field notes."*(filler//13)),
+                                     ("Results",f"Results of the survey for {key}." + " Measured values."*(filler//17))])],{},[]
         study.authorize=lambda:investigate.authorize(self.home,scope)
         def opinion(prompt,schema,model,effort,seconds,*,research,usage,telemetry):
             data,opened=split(prompt)
@@ -389,7 +418,11 @@ class Agent(fixture["StudyFixture"]):
             refs=[]
             sources=[]
             for address in addresses:
-                reply=research.dispatch("os_read",dict(document=address,focus="observation"))
+                reply=research.dispatch("os_read",dict(document=address,focus="samples" if filler else "observation"))
+                if filler:
+                    # Two reads of one work add up to more than either of them returns.
+                    reply["passages"].update(research.dispatch("os_read",dict(document=address,focus="survey"))["passages"])
+                    self.assertGreater(sum(map(len,reply["passages"].values())),16384)
                 sources.append(dict(source=reply["source"],role="primary",assessment="Étude de terrain."))
                 refs.extend(sorted(reply["passages"],reverse=True))
             usage.update(requests=1,total_tokens=200)
@@ -502,7 +535,7 @@ class Agent(fixture["StudyFixture"]):
             self.assertEqual(info["probe"]["errors"], {"index/transport-timeout":2})
             self.assertEqual({doc["url"] for doc in study.state["agentDocuments"]},
                              {"https://a.example.org/field?id=1","https://a.example.org/field?id=2"})
-        self.assertEqual(summary["liveResearch"]["toolCalls"],3)
+        self.assertEqual(summary["liveResearch"]["toolCalls"],5 if filler else 3)
         self.assertEqual(info["documents"]["opened"],2)
         for k in ("out","receipts"):
             (self.temp/k).mkdir()

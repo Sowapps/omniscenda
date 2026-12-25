@@ -602,7 +602,7 @@ def volume(turn):
     return 0 if turn.get("status") == "failed" and not usage.get("requests") else UNMEASURED
 
 
-def exhausted(study, dispatches):
+def exhausted(study, dispatches, *, first=False):
     """Stop before a turn that would exceed the owner's time or token allowance."""
     state = study.state
     if getattr(study, "deadline", None) is not None and time() + 60 > study.deadline:
@@ -611,7 +611,10 @@ def exhausted(study, dispatches):
         ledger = state.get("editorial", dict(steps=[]))
         later = [volume(t) for s in ledger["steps"] + ledger.get("retired", []) for t in s["turns"]]
         used = sum(map(volume, state["turns"])) + sum(later)
-        following = max([EXPECTED, *later]) if state["turns"] else UNMEASURED
+        # A first text explores and costs far more than an opinion or a correction. It only predicts its own repair.
+        similar = [volume(t) for s in ledger["steps"] + ledger.get("retired", []) if first or s.get("rejection") not in research.FIRST
+                   for t in s["turns"]]
+        following = max([EXPECTED, *similar, *(map(volume, state["turns"]) if first else [])]) if state["turns"] else UNMEASURED
         if used + dispatches * following > study.tokens:
             return "token-limit"
     return None
