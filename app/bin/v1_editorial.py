@@ -151,11 +151,38 @@ def corrections(reply):
     return [row if isinstance(row, str) else f'{row["problem"]} : {row["request"]}' for row in reply["corrections"]]
 
 
+def changes_schema():
+    """A correction returns what changes. OS keeps every other part of the text byte for byte."""
+    whole = answer_schema()["properties"]
+    part = whole["lead"]
+    return obj(lead=many(part), sections=many(obj(replaces=TEXT, heading=TEXT, body=part)), removed=many(TEXT),
+               sources=whole["sources"], limits=whole["limits"], deferred=whole["deferred"], unsafe=TEXT)
+
+
+def applied(article, changes):
+    """Build the complete candidate from the author's own changes. Nothing is reworded here."""
+    before = {row["heading"]:row for row in article["sections"]}
+    new = [row for row in changes["sections"] if not row["replaces"]]
+    changed = {row["replaces"]:row for row in changes["sections"] if row["replaces"]}
+    known = set(before)
+    writing(len(changes["lead"]) <= 1 and set(changed) <= known and set(changes["removed"]) <= known - set(changed)
+            and len(changed) + len(new) == len(changes["sections"]),
+            "A changed or removed section must name one exact existing heading, once.", 409)
+    sections = [dict(heading=(changed.get(name) or row)["heading"], body=(changed.get(name) or row)["body"])
+                for name, row in before.items() if name not in changes["removed"]]
+    sections += [dict(heading=row["heading"], body=row["body"]) for row in new]
+    lead = changes["lead"][0] if changes["lead"] else article["lead"]
+    cited = {ref.rpartition("-")[0] for part in [lead, *(row["body"] for row in sections)] for ref in part["references"]}
+    assessed = {row["source"]:row for row in [*article["sources"], *changes["sources"]]}
+    return dict(lead=lead, sections=sections, sources=[row for name, row in assessed.items() if name in cited],
+                limits=changes["limits"], deferred=changes["deferred"], unsafe=changes["unsafe"])
+
+
 SECOND = ("error", "unsupported", "unresolved", "introduced")
 
 
-def brief(view, role, original, *, feedback=None, issues=(), repair=None, second=False):
-    """Version 7. OS supplies the opened sources and both opinions answer the same complete question once."""
+def brief(view, role, original, *, feedback=None, issues=(), repair=None, second=False, partial=False):
+    """Versions 7 and 8. OS supplies the opened sources and both opinions answer the same complete question once."""
     answer = view["turns"][0]["reply"]
     documents = {key(d):dict(address=d["url"], title=d["title"], cited=sorted(d["passages"])) for d in view["agentDocuments"]}
     payload = dict(title=view["title"], original=original, article=answer, sources=documents, checklist=list(issues))
@@ -175,18 +202,28 @@ def brief(view, role, original, *, feedback=None, issues=(), repair=None, second
         if repair:
             payload["technicalRejection"] = repair
         task = common + (
-            "You are the correcting author. Return the complete revised candidate in precise natural French, with its "
-            "lead and all sections. Preserve every supported detail. Resolve EVERY item of findings and checklist in "
+            "You are the correcting author. " + (
+            "Write precise natural French and return ONLY what changes: lead holds the new lead or stays empty, sections "
+            "holds each rewritten section with replaces set to its exact current heading, or empty replaces for a new "
+            "one, removed names deleted headings. OS keeps every other part exactly as it is, so never return an "
+            "unchanged part. In sources assess only works cited for the first time or whose assessment changes. Return "
+            "the full current lists in limits and deferred. " if partial else
+            "Return the complete revised candidate in precise natural French, with its lead and all sections. ") +
+            ("Findings only holds a mechanical defect. Correct the named parts and nothing else, without opening any "
+             "work: cite an attached passage that states the figure, or remove the figure. " if partial and feedback
+             and feedback["mechanical"] and not feedback["opinions"] else "") +
+            "Preserve every supported detail. Resolve EVERY item of findings and checklist in "
             "this single pass, and check the new wording as strictly as a reviewer would. Remove or qualify what the "
             "sources do not support. If a cited work is reported as unavailable, replace it or remove what depends on "
             "it. Every number, date and fact must occur in the exact passages cited by its own part. Cite the attached "
             "passage keys or keys returned by your own os_read calls. No calculation, rounding, citation or URL in "
             "prose. Keep each text under 3000 characters. Short unique headings without digits. At least two "
-            "independent works including primary evidence. List every cited source ID exactly once in sources, role "
-            "primary or synthesis, with your assessment, and no other. Keep real gaps in limits. Do not copy publisher "
+            "independent works including primary evidence. " + ("" if partial else
+            "List every cited source ID exactly once in sources, and no other. ") + "Each source has role "
+            "primary or synthesis and your assessment. Keep real gaps in limits. Do not copy publisher "
             "wording. Leave unsafe empty unless the text cannot be supported. ") + gaps.AUTHOR + (
                 clinical.AUTHOR if view.get("clinical") else "")
-        return canonical(dict(task=task, **payload)), answer_schema()
+        return canonical(dict(task=task, **payload)), changes_schema() if partial else answer_schema()
     task = common + (
         "You are the independent reviewer. " if role == "reviewer" else
         "You are the independent final validator. Another opinion is being written at the same time. You cannot see it. ") + (
@@ -399,8 +436,8 @@ def assignment(study, view, role, original, feedback=None):
     step = next((s for s in steps if s["role"] == role and s["candidate"] == sig), None)
     # Pilot receipts predate the current prompt. Version 1 restricted existing
     # documents to previously supplied keys. Version 2 also accepts fresh reads.
-    version = 7 if step is None else step.get("promptVersion", 2 if step.get("followUp") else 1)
-    require(version in (1, 2, 3, 4, 5, 6, 7), "Unknown editorial prompt.", 409)
+    version = 8 if step is None else step.get("promptVersion", 2 if step.get("followUp") else 1)
+    require(version in (1, 2, 3, 4, 5, 6, 7, 8), "Unknown editorial prompt.", 409)
     position = steps.index(step) if step else len(steps)
     if role != "author" and version >= 7:
         # Both opinions see the same history, never each other.
@@ -426,7 +463,7 @@ def assignment(study, view, role, original, feedback=None):
         if role == "author":
             feedback = dict(mechanical=feedback["mechanical"],
                             opinions={name:without_requests(v) for name, v in feedback["editorial"].items()})
-        prompt, schema = brief(view, role, original, feedback=feedback, issues=issues, repair=repair,
+        prompt, schema = brief(view, role, original, feedback=feedback, issues=issues, repair=repair, partial=version >= 8,
                                second=any(s["role"] != "author" for s in steps[:position]))
     else:
         previous = None
@@ -471,6 +508,17 @@ def answer(study, view, step, prompt, schema, invoke):
     if invoke is None:
         worker.save(sent=False)
         desk.before_dispatch = lambda: worker.save(sent=True)
+    if role == "author" and step["promptVersion"] >= 8:
+        article = view["turns"][0]["reply"]
+
+        def complete(changes):
+            worker.save(changes=changes)
+            try:
+                return applied(article, changes)
+            except WritingDefect as exc:
+                # The charged answer is kept and goes back to its author with the reason.
+                return dict(article, deferred=article.get("deferred", []), unsafe=str(exc))
+        desk.complete = complete
     worker.turn("editorial-"+role, role, prompt, schema, seconds=research.budgeted(study, 600),
                 research=desk, invoke=invoke)
 
@@ -675,17 +723,19 @@ def cycle(study, team, config, budget, *, invoke=None, original=None, existing=F
         else:
             mechanical = None
         present = [r for r in OPINIONS if any(s["role"] == r and s["candidate"] == sig for s in ledger["steps"])]
-        corrected = any(s["role"] == "author" and s["candidate"] == sig for s in ledger["steps"])
-        if not mechanical and not corrected:
+        corrected = next((s for s in ledger["steps"] if s["role"] == "author" and s["candidate"] == sig), None)
+        if corrected and corrected.get("promptVersion", 1) >= 7:
+            mechanical = corrected["mechanical"]  # Replay the defect its author actually received.
+        elif not mechanical and not corrected:
             mechanical = unavailable(study, view)
         # A recorded correction already answered the opinions of its time. An invalid draft goes back to its author.
         roles = present if corrected or mechanical else OPINIONS
         missing = [r for r in roles if r not in present]
-        if missing:
-            if spent(ledger) + len(missing) > budget:
-                return hold(study, "review-pending" if "reviewer" in missing else "validation-pending")
-            if limit := exhausted(study, len(missing)):
-                return hold(study, limit)
+        if missing and spent(ledger) + len(missing) > budget:
+            return hold(study, "review-pending" if "reviewer" in missing else "validation-pending")
+        unanswered = missing + [s["role"] for s in ledger["steps"] if s["candidate"] == sig and s["role"] in roles and not s["turns"]]
+        if unanswered and (limit := exhausted(study, len(unanswered))):
+            return hold(study, limit)
         verdicts = opinions(study, view, roles, original, invoke)
         if None in verdicts.values():
             return hold(study, "incomplete-findings")
@@ -702,7 +752,7 @@ def cycle(study, team, config, budget, *, invoke=None, original=None, existing=F
                                and s["candidate"] == sig), None)
             if not correction and spent(ledger) >= budget:
                 return hold(study, "correction-required")
-            if not correction and (limit := exhausted(study, 1)):
+            if not (correction and correction["turns"]) and (limit := exhausted(study, 1)):
                 return hold(study, limit)
             perform(study, view, "author", original, invoke, dict(editorial=verdicts, mechanical=mechanical))
             step = correction or ledger["steps"][-1]

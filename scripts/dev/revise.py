@@ -23,6 +23,7 @@ sys.path.insert(0, str(ROOT / "app/bin"))
 
 MINUTES, TOKENS, CLINICAL = 15, 1_500_000, 1_000_000
 DELIVERY = 180  # Seconds kept for the checks and the two merges.
+CHECKS = 150    # Seconds for every reader check together.
 ROUNDS = 40     # Technical ceiling of the ledger. Time and tokens are the real limits.
 RETRY = {"correction-required", "review-pending", "validation-pending", "incomplete-inspection", "incomplete-findings"}
 SUITES = ("wiki", "overlay-citations", "enrichment-intro", "project")
@@ -236,11 +237,14 @@ class Revision:
                 return self.finish(checkout, number)
             merged = self.published("origin/develop", number)
             waiting = git("diff", "--name-only", "origin/main", "origin/develop").splitlines()
-            need(self.belongs(waiting) if merged else not waiting, "develop holds another change that is not on main yet")
+            # A resumed delivery promotes only the exact tree that passed the checks.
+            exact = merged and self.state.get("checked") == git("rev-parse", "origin/develop^{tree}")
+            need(exact or not waiting, "develop holds another change that is not on main yet")
             if not merged:
                 self.clean(checkout, branch)
                 commit = self.synchronize(home, checkout, branch, identifier)
                 self.check(checkout)
+                self.save(checked=git("rev-parse", commit + "^{tree}"))
                 git("push", "-q", "--force-with-lease", "-u", "origin", branch, cwd=checkout)
                 self.merge(branch, "develop", commit, title, body)
             head = git("rev-parse", "origin/develop")
@@ -267,6 +271,8 @@ class Revision:
         """Start again from the current develop. The publication tool itself refuses any unapproved content."""
         base = git("rev-parse", "origin/develop")
         git("worktree", "add", "-q", "-f", "-B", branch, checkout, base)
+        # The publication tool and the reader checks both need the installed PHP packages.
+        run("cp", "-r", ROOT / "app/vendor", checkout / "app/vendor")
         run(sys.executable, "-IB", "tools/dev/publication-sync.py", "--home", home, "--branch", branch, "--base", base,
             "--subject", identifier, "--group", self.article.get("group") or group(identifier), cwd=checkout)
         commit = git("rev-parse", "HEAD", cwd=checkout)
@@ -278,21 +284,20 @@ class Revision:
 
     def check(self, checkout):
         """Run the reader checks side by side on the exact commit."""
-        vendor = checkout / "app/vendor"
-        if not vendor.exists():
-            run("cp", "-r", ROOT / "app/vendor", vendor)
         commands = {"documents": [sys.executable, "-IB", "tools/dev/docs.py", "check"],
                     "catalogue": [sys.executable, "-IB", "tools/dev/knowledge.py", "check"],
                     **{name: [sys.executable, "-IB", f"app/tests/v1-{name}.py"] for name in SUITES}}
         running = {name: sp.Popen(command, cwd=checkout, stdout=sp.PIPE, stderr=sp.STDOUT, text=True)
                    for name, command in commands.items()}
-        failed = []
+        failed, limit = [], time.monotonic() + CHECKS
         for name, process in running.items():
             try:
-                output, _ = process.communicate(timeout=150)
+                output, _ = process.communicate(timeout=max(1, limit - time.monotonic()))
             except sp.TimeoutExpired:
                 process.kill()
-                output = "timed out"
+                process.communicate()
+                failed.append(name + ": timed out")
+                continue
             if process.returncode:
                 failed.append(name + ": " + (output.strip().splitlines() or ["failed"])[-1][:200])
         need(not failed, "reader checks failed, " + "; ".join(failed))
@@ -340,8 +345,7 @@ def summary(revision, study):
         lines.append(f'Texts written {1 + sum(s["role"] == "author" for s in steps)}, opinions {sum(s["role"] != "author" for s in steps)}')
         facts = study.get("openFacts", [])
         if facts:
-            lines.append(f"To complete later: {len(facts)}")
-            lines += ["  - " + fact["missing"] for fact in facts]
+            lines.append(f"Facts to complete later {len(facts)}, kept in the private study")
     return "\n".join(lines)
 
 

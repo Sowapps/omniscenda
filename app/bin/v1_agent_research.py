@@ -244,8 +244,9 @@ class ResearchDesk:
         size = 0
         for i,(locator,text) in sorted(enumerate(page["paragraphs"]), key=score, reverse=True):
             ref = key + "-" + str(i)
-            limit = 10500 if ref in self.priority.get(key, ()) else room
-            if size + len(text.encode()) > limit or len(passages) >= 14:
+            # Every cited passage must reach its reader. Only the surrounding context is trimmed.
+            cited = ref in self.priority.get(key, ())
+            if size + len(text.encode()) > (60_000 if cited else room) or (len(passages) >= 14 and not cited):
                 continue
             passages[ref] = text
             self.sent[ref] = (key, i)
@@ -367,7 +368,8 @@ def assignment(original, title, clinical=None):
 def selected_documents(reads, answer):
     """Retain the cited fragments only. Every locator came from a completed read."""
     parts = [answer["lead"], *(row["body"] for row in answer["sections"])]
-    writing(not answer["unsafe"].strip() and len(parts) > 1, "Incomplete acquisition.", 409)
+    writing(not answer["unsafe"].strip() and len(parts) > 1,
+            ("Incomplete acquisition. " + answer["unsafe"].strip()[:300]).strip(), 409)
     sent = {ref:key for key, doc in reads.items() for ref in doc["passages"]}
     selected = {}
     for part in parts:

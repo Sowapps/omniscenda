@@ -77,7 +77,9 @@ class Command(unittest.TestCase):
         self.studies, self.calls = {}, []
         self.enterContext(patch.object(revise.Revision, "study", lambda s, home: self.studies.get(str(home))))
         self.enterContext(patch.object(revise.Revision, "investigate", self.investigate))
+        self.real_synchronize = revise.Revision.synchronize
         self.enterContext(patch.object(revise.Revision, "synchronize", self.synchronize))
+        self.check = revise.Revision.check
         self.enterContext(patch.object(revise.Revision, "check", lambda s, checkout: None))
         self.answers = []
 
@@ -125,7 +127,7 @@ class Command(unittest.TestCase):
         self.assertEqual(code, 0, out)
         self.assertIn("DELIVERED Lac Fictif, revision 2 on main", out)
         self.assertIn("Tokens 300, new 150", out)
-        self.assertIn("Niveau de 2009", out)
+        self.assertIn("Facts to complete later 1", out)
         self.assertEqual((self.shown("origin/main"), self.shown("HEAD")), (2, 2))
         self.assertEqual(self.git("rev-parse", "origin/main^{tree}"), self.git("rev-parse", "origin/develop^{tree}"))
         self.assertEqual(self.git("worktree", "list").count("\n"), 0)
@@ -192,6 +194,13 @@ class Command(unittest.TestCase):
         self.git("checkout", "-q", "main")
         self.assertIn("develop holds another change", self.launch()[1])
         self.assertEqual(self.shown("origin/main"), 1)
+        # The same refusal applies to a file this article could have changed.
+        self.git("checkout", "-q", "-b", "same", "other~1")
+        self.file.write_text(json.dumps(dict(record(2), lead="Changed")))
+        self.git("commit", "-qam", "Other text"); self.git("push", "-q", "-f", "origin", "same:develop")
+        self.git("checkout", "-q", "main")
+        self.assertIn("develop holds another change", self.launch()[1])
+        self.assertEqual(self.shown("origin/main"), 1)
         self.git("push", "-q", "-f", "origin", "other~1:develop")
         self.assertEqual(self.launch()[0], 0)
         self.assertEqual(self.shown("origin/main"), 2)
@@ -230,6 +239,39 @@ class Command(unittest.TestCase):
         self.assertNotIn("--review-original", options)
         self.assertEqual((options[options.index("--dossier") + 1], options[options.index("--tokens") + 1]), (str(prior), "1000000"))
         self.assertEqual(json.loads(self.git("show", f"origin/main:knowledges/aa/{new}/record.json"))["revision"], 1)
+
+    def test_the_publication_tool_finds_the_installed_packages(self):
+        """The real step on a real checkout. Only the publication tool itself is a stand-in."""
+        (self.root / "app/vendor").mkdir(parents=True)
+        (self.root / "app/vendor/autoload.php").write_text("installed")
+        tool = self.root / "tools/dev/publication-sync.py"
+        tool.parent.mkdir(parents=True)
+        tool.write_text("""import json, pathlib, subprocess, sys
+assert pathlib.Path("app/vendor/autoload.php").read_text() == "installed"
+path = next(pathlib.Path("knowledges").glob("**/record.json"))
+path.write_text(json.dumps(dict(json.loads(path.read_text()), revision=2)))
+subprocess.run(["git", "commit", "-qam", "Synchronize"], check=True)
+""")
+        (self.root / "app/composer.json").write_text("{}")
+        self.git("add", "tools"); self.git("add", "-f", "app/composer.json"); self.git("commit", "-qm", "Tool"); self.git("push", "-q", "origin", "main", "main:develop"); self.git("fetch", "-q")
+        revision = revise.Revision(record(1), time.time(), say=lambda *a, **k: None)
+        commit = self.real_synchronize(revision, self.root, revision.folder / "checkout", "feat/revise-x-r2", KEY)
+        self.assertIn('"revision": 2', self.git("show", f"{commit}:{self.file.relative_to(self.root)}"))
+
+    def test_a_blocked_check_is_a_failure(self):
+        revision = revise.Revision(record(1), time.time(), say=lambda *a, **k: None)
+        (self.root / "tools/dev").mkdir(parents=True); (self.root / "app/tests").mkdir(parents=True)
+        scripts = ["tools/dev/docs.py", "tools/dev/knowledge.py", *(f"app/tests/v1-{name}.py" for name in revise.SUITES)]
+        for name in scripts:
+            (self.root / name).write_text("pass")
+        with patch.object(revise, "git", return_value=""), patch.object(revise, "CHECKS", 2):
+            self.check(revision, self.root)
+            (self.root / scripts[-1]).write_text("import time; time.sleep(60)")
+            with self.assertRaisesRegex(revise.Stop, "timed out"):
+                self.check(revision, self.root)
+            (self.root / scripts[-1]).write_text("raise SystemExit('broken')")
+            with self.assertRaisesRegex(revise.Stop, "broken"):
+                self.check(revision, self.root)
 
     def test_one_run_per_article(self):
         folder = self.root / "local/state/revisions" / (KEY + "-r1")

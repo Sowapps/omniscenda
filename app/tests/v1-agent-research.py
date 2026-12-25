@@ -69,6 +69,35 @@ class Connector(unittest.TestCase):
             self.assertEqual(verdict_of(step,dict(agentDocuments=[]),prompt,schema) is not None,expected)
             self.assertEqual("incomplete" in step,not expected)
 
+    def test_a_correction_changes_only_the_named_parts(self):
+        from v1_editorial import applied
+        part=lambda text,*refs: dict(text=text,references=list(refs))
+        article=dict(lead=part("Tête","a-1"),limits=["x"],deferred=[],unsafe="",
+                     sections=[dict(heading=h,body=part(h,ref)) for h,ref in (("Un","a-2"),("Deux","b-1"),("Trois","c-1"))],
+                     sources=[dict(source=s,role="primary",assessment=s) for s in "abc"])
+        none=dict(lead=[],sections=[],removed=[],sources=[],limits=["y"],deferred=[],unsafe="")
+        self.assertEqual(applied(article,none),dict(article,limits=["y"]))
+        result=applied(article,dict(none,removed=["Trois"],sources=[dict(source="d",role="synthesis",assessment="d")],sections=[
+            dict(replaces="Deux",heading="Deux bis",body=part("Neuf","d-1")),dict(replaces="",heading="Quatre",body=part("Q","a-1"))]))
+        self.assertEqual([s["heading"] for s in result["sections"]],["Un","Deux bis","Quatre"])
+        self.assertEqual((result["sections"][0],result["lead"]),(article["sections"][0],article["lead"]))
+        self.assertEqual([s["source"] for s in result["sources"]],["a","d"])
+        section=lambda name: dict(replaces=name,heading="H",body=part("t","a-1"))
+        for bad in (dict(sections=[section("Absent")]),dict(removed=["Absent"]),dict(lead=[part("a"),part("b")]),
+                    dict(sections=[section("Un"),section("Un")]),dict(sections=[section("Un")],removed=["Un"])):
+            with self.assertRaises(research.WritingDefect):
+                applied(article,dict(none,**bad))
+
+    def test_the_year_and_title_of_a_cited_work_are_not_missing_figures(self):
+        from v1_note_composition import project, review
+        doc=dict(title="Bulletin 1954",bibliography=dict(key="sample",publicationYears=[2019]),passages={"p":["intro","10"]})
+        answer=dict(lead=dict(text="En 2019, 10 relevés du bulletin 1954.",references=["p"]),sections=[])
+        state=dict(agentReceipt=True,agentDocuments=[doc],turns=[dict(reply=answer)],evidence=["e"],notes=[dict(passage="10")])
+        review(state,project(state,answer),[dict(evidenceId="e",text="10")])
+        answer["lead"]["text"]="En 2018, 10 relevés."
+        with self.assertRaisesRegex(Problem,"2018"):
+            review(state,project(state,answer),[dict(evidenceId="e",text="10")])
+
     def test_repeated_rejected_response_retains_both_attempts(self):
         from v1_editorial import retire_draft, spent
         ledger = dict(steps=[], limit=2)
@@ -152,6 +181,18 @@ class Connector(unittest.TestCase):
             self.assertIn("limit",desk.read("PMC13","study",{})["error"])
             self.assertEqual(obtain.call_count,2)
 
+    def test_every_cited_passage_is_supplied(self):
+        study=SimpleNamespace(identity=dict(title="Test"),save=lambda **kw:None,library=research.Library())
+        study.library.pages["PMC1"]=dict(url="u",document="d",accessed="2026",title="T",license=["l"],bibliography=dict(pmc="PMC1"),
+                                         paragraphs=[(f"p{i}","word "*300) for i in range(30)])
+        desk=research.ResearchDesk(study)
+        cited={f"PMC1-{i}":["p","t"] for i in range(20)}
+        desk.assign({"PMC1":dict(url="u",passages=cited)})
+        row,=json.loads(desk.supplement.partition("\n[")[2].join(("[","")))
+        self.assertLessEqual(set(cited),set(row["passages"]))
+        self.assertLess(len(row["passages"]),24)
+        self.assertTrue(desk.history[0]["ok"])
+
     def test_isolated_rpc(self):
         desk = SimpleNamespace(dispatch=lambda tool,args: {"results":[]})
         turn = adapter._Turn("t", research=desk)
@@ -188,6 +229,14 @@ class Connector(unittest.TestCase):
         part = dict(text="Sample",references=["PMC3-0"])
         with self.assertRaises(Problem):
             research.selected_documents(desk.reads,dict(lead=part,sections=[dict(body=part)],unsafe=""))
+
+
+def changed(before, after):
+    """Answer as a correcting author does, with the changed parts only."""
+    kept={row["heading"]:row for row in before["sections"]}
+    return dict(lead=[after["lead"]] if after["lead"]!=before["lead"] else [],
+                sections=[dict(row,replaces=row["heading"]) for row in after["sections"] if kept.get(row["heading"])!=row],
+                removed=[],sources=[],limits=after["limits"],deferred=after.get("deferred",[]),unsafe=after["unsafe"])
 
 
 def split(prompt):
@@ -421,10 +470,11 @@ class Agent(fixture["StudyFixture"]):
                 self.assertEqual(kwargs["research"].study.state["role"],"author")
                 data,_=split(prompt)
                 self.assertIn("part-1",data["findings"]["mechanical"])
+                self.assertIn("nothing else, without opening any work",data["task"])
                 kwargs["usage"].update(requests=1)
-                candidate=data["article"]
+                candidate=deepcopy(data["article"])
                 candidate["lead"]["text"]="Un constat vérifié."
-                return candidate
+                return changed(data["article"],candidate)
             with patch("v1_editorial.checked_claims",side_effect=Problem(409,"Changed evidence")):
                 with self.assertRaisesRegex(Problem,"Changed evidence"):
                     cycle(study,team,config,1,invoke=self.fail,existing=True)
@@ -447,7 +497,7 @@ class Agent(fixture["StudyFixture"]):
                     self.assertEqual(set(data["findings"]["opinions"]),{"reviewer","validator"})
                     self.assertNotIn("corrections",str(data["findings"]))
                     kwargs["usage"].update(requests=1,total_tokens=200)
-                    q=data["article"]
+                    q=deepcopy(data["article"])
                     if second:
                         # One further passage of the attached work can be cited without another read.
                         reread=next(row for row in opened if row["url"]=="https://a.example.org/field?id=1")
@@ -456,7 +506,7 @@ class Agent(fixture["StudyFixture"]):
                         self.assertNotIn(addition,data["sources"][reread["source"]]["cited"])
                         q["lead"]["references"].append(addition)
                     q["sections"][0]["body"]["text"]=("Un constat de terrain plus précis." if second else "Un premier constat.")
-                    return q
+                    return changed(data["article"],q)
                 response=opinion(prompt,schema,model,effort,seconds,**kwargs)
                 requests=schema["properties"]["corrections"]["items"]
                 if not data["checklist"]:
