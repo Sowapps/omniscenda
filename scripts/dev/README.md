@@ -7,7 +7,7 @@ Run from the repository root. Everything the operator or the supervisor launches
 | `scripts/dev/adp.sh` | Open the current holder. Return to the session if it is already open, continue it if it is suspended, otherwise resume its saved conversation |
 | `scripts/dev/adp.sh claude` or `codex` | Open that client and make it the holder. Operator only |
 | `scripts/dev/adp.sh --status` | Name the holder without opening a client |
-| `python3 -IB scripts/dev/revise.py "Title"` | Have OS revise one published article and deliver the accepted edition on main. Supervisor only, under an approved plan. The same command resumes. Add `--group medecine/topic` for a clinical subject never published whose earlier study stopped. Exit 1 means not delivered, with the reason |
+| `python3 -IB scripts/dev/revise.py "Title"` | Have OS revise one published article and deliver the accepted edition on main. Supervisor only, under an approved plan. The same command resumes. `--tokens` applies a larger total granted by the operator. Add `--group medecine/topic` for a clinical subject never published whose earlier study stopped. Exit 1 means not delivered, with the reason |
 | `python3 -IB scripts/dev/agents/capacity.py` | Check the host resources before an assignment |
 | `python3 -IB scripts/dev/agents/quota.py codex checkpoint` | Record the account windows. Use `claude` for the other client |
 | `python3 -IB scripts/dev/agents/launch-wave.py status` | List assignments and their results |
