@@ -237,7 +237,7 @@ class Command(unittest.TestCase):
         self.assertIn("DELIVERED Lombalgie fictive, revision 1 on main", out.getvalue())
         options = self.calls[-1][2]
         self.assertNotIn("--review-original", options)
-        self.assertEqual((options[options.index("--dossier") + 1], options[options.index("--tokens") + 1]), (str(prior), "1000000"))
+        self.assertEqual((options[options.index("--dossier") + 1], options[options.index("--tokens") + 1]), (str(prior), str(revise.TOKENS)))
         self.assertEqual(json.loads(self.git("show", f"origin/main:knowledges/aa/{new}/record.json"))["revision"], 1)
         # Its stopped study still exists. The published title can no longer be created again.
         def refused(*args):
@@ -256,7 +256,7 @@ class Command(unittest.TestCase):
         self.launch()
         options = self.calls[-1][2]
         self.assertIn("--clinical", options)
-        self.assertEqual(options[options.index("--tokens") + 1], "1000000")
+        self.assertEqual(options[options.index("--tokens") + 1], str(revise.TOKENS))
 
     def test_the_publication_tool_finds_the_installed_packages(self):
         """The real step on a real checkout. Only the publication tool itself is a stand-in."""

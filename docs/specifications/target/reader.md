@@ -48,7 +48,7 @@ Under the [repository catalogue clarification](../../decisions/README.md), verif
 
 ## Comparison increment
 
-Under the [native acquisition decision](../../decisions/README.md), repeat [threshold and ambiguity checks](../current/wiki.md#comparing-measurements) on new subject groups and editions. When a reviewed subject changes, verify the revision, complete paragraph and source again before carrying a condition forward. Test both languages and keep the condition absent on a mismatched citation.
+Under the [native acquisition decision](../../decisions/README.md), repeat [threshold and ambiguity checks](../current/wiki.md#comparing-measurements) on new subject groups and editions. When a reviewed subject changes, verify the revision, complete paragraph and source again before carrying a condition forward. Test both languages and keep the condition absent on a mismatched citation. The delivery of a new edition never waits for that verification. The edition is published without the condition.
 
 ## Typed search
 
