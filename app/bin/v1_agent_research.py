@@ -34,6 +34,7 @@ class Library:
 
 # The archive answered. Another address of the same work never gave more and is slow to say so.
 DEFINITE = {"http-404", "archive-ineligible", "article-license"}
+RESOLVER = "https://doi.org/"  # Leads to the publisher, which is checked at its final address.
 
 
 class ResearchDesk:
@@ -153,7 +154,7 @@ class ResearchDesk:
                 event.update(requested=requested)
                 # Refused before the network. The author never builds on a work it would have to replace.
                 result = (dict(self.foreign) if key.startswith("web-") and key not in self.priority
-                          and self.admitted and not self.admitted(requested)
+                          and self.admitted and not self.admitted(requested) and not requested.startswith(RESOLVER)
                           else self.read(key, focus, event, room=room))
             else:
                 result = dict(error="Supply a public HTTPS address or PMC identifier.")

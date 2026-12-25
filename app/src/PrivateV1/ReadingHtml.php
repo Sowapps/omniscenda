@@ -52,7 +52,7 @@ final class ReadingHtml
                     : '<span' . $attributes . '>' . $label . '</span>';
                 $sources = implode(' · ', array_map(self::escape(...), array_column($evidence['sources'], 'title')));
                 $html .= '<li>' . $text . ' <span class="context" lang="und">(' . $sources . ')</span>'
-                    . self::measurementConditions($evidence['conditions'] ?? [], $lang, $url) . '</li>';
+                    . self::measurementConditions($evidence['conditions'] ?? [], $lang) . '</li>';
             }
             $html .= '</ul></li>';
         }
@@ -64,26 +64,9 @@ final class ReadingHtml
         return $html . '</section>';
     }
 
-    public static function measurementConditions(array $conditions, string $lang, string $articleUrl): string
+    public static function measurementConditions(array $conditions, string $lang): string
     {
         $fr = $lang === 'fr';
-        $conventions = $fr ? [
-            'including_antenna'=>'Antenne comprise',
-            'base_to_antenna_tip'=>'De la base au sommet de l’antenne',
-            'ground_to_antenna_tip'=>'Du sol à la pointe de l’antenne',
-            'ground_to_torch_tip'=>'Du sol à la pointe de la torche',
-            'pedestal_to_torch_tip'=>'Du haut du piédestal à la pointe de la torche',
-            'architectural_ctbuh'=>'Hauteur architecturale selon le CTBUH',
-            'maximum_height'=>'Hauteur maximale',
-        ] : [
-            'including_antenna'=>'Including antenna',
-            'base_to_antenna_tip'=>'From the base to the antenna tip',
-            'ground_to_antenna_tip'=>'From ground level to the antenna tip',
-            'ground_to_torch_tip'=>'From ground level to the torch tip',
-            'pedestal_to_torch_tip'=>'From the top of the pedestal to the torch tip',
-            'architectural_ctbuh'=>'Architectural height under CTBUH criteria',
-            'maximum_height'=>'Maximum height',
-        ];
         $qualifiers = $fr ? [
             'approximate'=>'Valeur approximative', 'rounded'=>'Valeur arrondie',
             'attributed'=>'Valeur attribuée à une source', 'disputed'=>'Valeur contestée',
@@ -92,37 +75,18 @@ final class ReadingHtml
             'attributed'=>'Value attributed to one source', 'disputed'=>'Disputed value',
         ];
         $labels = [];
-        if (($conditions['waterLevelReference'] ?? null) === 'low_water') {
-            $labels[] = $fr ? 'À basses eaux' : 'At low water';
-        }
-        if (isset($conventions[$conditions['heightConvention'] ?? ''])) {
-            $labels[] = $conventions[$conditions['heightConvention']];
-        }
-        if (isset($conditions['documentedFrom'])) {
-            $labels[] = ($fr ? 'Attestée à partir de ' : 'Documented from ') . $conditions['documentedFrom'];
+        if (($conditions['heightConvention'] ?? null) === 'including_antenna') {
+            $labels[] = $fr ? 'Antenne comprise' : 'Including antenna';
         }
         foreach ($conditions['qualifiers'] ?? [] as $code) {
             if (isset($qualifiers[$code])) {
                 $labels[] = $qualifiers[$code];
             }
         }
-        if (isset($conditions['alternateHeight'])) {
-            $alternate = $conditions['alternateHeight'];
-            $label = $conventions[$alternate['heightConvention']] . ' · ' . MeasureGuide::distance($alternate['metres'], $fr);
-            if (isset($alternate['surveyYears'])) {
-                $label .= ' (' . ($fr ? 'relevé ' : 'survey ') . implode('–', $alternate['surveyYears']) . ')';
-            }
-            $labels[] = $label;
-        }
         if ($labels === []) {
             return '';
         }
         $text = self::escape(implode(' · ', $labels));
-        $anchor = $conditions['contextEvidence']['anchor'] ?? null;
-        if ($anchor !== null && preg_match('~\A/(?:fr|en)/wiki/[^\x00-\x20\x7f\\\\]+\z~D', $articleUrl) === 1) {
-            $url = explode('#', $articleUrl, 2)[0] . '#' . rawurlencode($anchor);
-            $text .= ' · ' . self::link($url, $fr ? 'Passage cité' : 'Cited passage');
-        }
         return '<p class="context" lang="' . $lang . '">' . $text . '</p>';
     }
 
