@@ -3,8 +3,8 @@ from v1_core import canonical, digest, require
 from v1_investigation import Investigation
 from v1_campaign import call, identities, apply_review
 from v1_research import obj, many, choice, TEXT
-from v1_agent_research import (ResearchDesk, assignment, selected_documents, evidence_package,
-                               verified)
+import v1_agent_research as research
+from v1_agent_research import ResearchDesk, assignment, evidence_package, verified
 from v1_note_composition import WritingDefect, writing, project, review, validate
 
 
@@ -93,7 +93,7 @@ def revised(state, correction):
         else:
             continue
         extra.add(name)
-    docs = selected_documents(reads, turn["reply"])
+    docs = research.selected_documents(reads, turn["reply"])
     actions = state["agentActions"] + [a for a in correction.get("agentActions", [])
                                       if a.get("document") in extra or a["tool"] == "os_search"]
     assessed, _, notes, _, _ = evidence_package(actions, turn, docs)
@@ -540,11 +540,20 @@ def current_article(study, team):
     team["author"]("O01", {}, precondition=lambda ctx: verify_article(ctx, study.state))
 
 
-def verify_article(ctx, state):
+def verify_article(ctx, state, *, renewing=False):
     from v1_public import project as visible
     base = state["editorial"]["base"]
     row = ctx.get("article", base["article"])
     article = visible(ctx, row)
+    ledger = state["editorial"]
+    application = ledger.get("application")
+    if renewing and application and row["revision"] == base["articleRevision"] + 1:
+        # D13 succeeded but the local completion checkpoint was interrupted.
+        require(ledger["status"] == "approved" and application["approval"] == ledger["approval"]
+                and article and article["title"] == state["title"]
+                and row["decision"] == application["params"]["decisionId"],
+                "Different applied decision.", 409)
+        return
     require(article and row["revision"] == base["articleRevision"]
             and row["decision"] == base["decisionId"] and article["title"] == state["title"]
             and not article["facts"] and not article["relations"], "Stale or complex article.", 409)

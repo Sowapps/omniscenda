@@ -2,7 +2,7 @@
 
 ## Live incident delivery
 
-The dedicated investigation CLI records technical exceptions, incomplete reports, incomplete inspections and repeated invalid responses in an owner-only outbox. The two recipients have separate acknowledgments. Unacknowledged items persist through recovery. Delivery requires a supervisor transport and a configured operator channel. A local event alone is not delivery. The FORGE supervisor checks available resources between authorized calls. This does not install a background service on another host.
+The dedicated investigation CLI records technical exceptions, incomplete reports, incomplete inspections and repeated invalid responses in an owner-only outbox. The two recipients have separate acknowledgments. Unacknowledged items persist through recovery. Delivery requires a supervisor transport and a configured operator channel. A local event alone is not delivery. A write failure during error handling retains the original error with a supervisor fallback notice. The FORGE supervisor checks available resources between authorized calls. This does not install a background service on another host.
 
 ## Correction measurement
 
@@ -76,7 +76,7 @@ The latest author gap list replaces superseded wording. A later covered finding 
 
 ## Continuing a dedicated instance
 
-For a pending audit of a published single-turn title the renewal rechecks the original receipt, assignment and unchanged visible article instead of screening for a new title. Completed audits remain ineligible. An owner-approved renewal of an existing study verifies the original preparation receipts, history, subject, worker, unchanged permissions and settled reservations. A separate bounded decision sets an absolute expiry. A refusal or an unsettled turn is not remedied by granting time. The same receipt replays without another extension. A batch renewal uses the same decision reference on two separate installations, parent then child. Budget amendments preserve the initial routed request, reservations and recorded consumption. Only the selected, held child can receive an increase. The parent records it before the child. Recovery requires the same authorization.
+For a pending audit of a published single-turn title the renewal rechecks the original receipt, assignment and unchanged visible article instead of screening for a new title. A recorded but unsent step may resume. An already applied approval must match the exact decision and next revision, then reconcile its existing outcome. A sent but unsettled attempt still requires reconciliation. Completed audits remain ineligible. An owner-approved renewal of an existing study verifies the original preparation receipts, history, subject, worker, unchanged permissions and settled reservations. A separate bounded decision sets an absolute expiry. A refusal or an unsettled turn is not remedied by granting time. The same receipt replays without another extension. A batch renewal uses the same decision reference on two separate installations, parent then child. Budget amendments preserve the initial routed request, reservations and recorded consumption. Only the selected, held child can receive an increase. The parent records it before the child. Recovery requires the same authorization.
 
 ## Private review and evidence continuity
 

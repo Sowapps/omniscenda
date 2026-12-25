@@ -83,7 +83,10 @@ def monitor(home, action):
             reason = "interrupted"
         elif failure(error) in ("quota_exhausted", "quota_reserve"):
             reason = "resource"
-        report(home, action, reason)
+        try:
+            report(home, action, reason)
+        except Exception:
+            error.add_note("Incident storage unavailable. Notify both recipients from supervision.")
         raise
     else:
         reason = outcome.get("reason")

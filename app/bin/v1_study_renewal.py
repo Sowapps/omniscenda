@@ -135,13 +135,17 @@ def check_settled(ctx, study):
     audit = state["phase"] == "published"
     if audit:
         from v1_agent_research import verified
-        from v1_editorial import signature
+        from v1_editorial import approvals, manuscript, signature
         require(total == 1 and not study.identity["target"]["revision"]
-                and ledger.get("existing") and ledger.get("status") == "pending"
+                and ledger.get("existing") and ledger.get("status") in ("pending", "in-progress", "approved")
                 and ledger.get("base") == state.get("outcome") and state.get("agentReceipt")
                 and verified(study) and ledger["initial"] == signature(state),
                 "Only a pending audit of the original creation can resume.", 409)
-    require(all(t["status"] == "done" for step in ledger.get("steps", []) for t in step["turns"]),
+        if ledger["status"] == "approved":
+            approvals(state, manuscript(state))
+    require(all(t["status"] == "done" or (step.get("sent") is False
+                and not t.get("usage", {}).get("requests"))
+                for step in ledger.get("steps", []) for t in step["turns"]),
             "Reconcile interrupted editorial work first.", 409)
     require((audit or state["phase"] in ("research", "review", "held", "routed"))
             and all(turn["status"] in ("done", "failed") for turn in study.state["turns"]),
@@ -170,7 +174,7 @@ def check_subject_authority(ctx, actors, commission, study):
     author.public = os.getenv("OS_READER_MODE", "public") == "public"
     if study.state["phase"] == "published":
         from v1_editorial import verify_article
-        return verify_article(author, study.state)
+        return verify_article(author, study.state, renewing=True)
     target = commission["target"]
     check_subject(author, dict(topic=commission["title"], enrich=target if target["revision"] else None))
 

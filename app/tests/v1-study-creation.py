@@ -39,6 +39,10 @@ class CreationStudy(StudyFixture):
         for _ in range(2):
             with self.assertRaises(RuntimeError), monitor(self.home, "run"):
                 raise RuntimeError("untrusted exception text")
+        with patch("v1_study_incidents.report",side_effect=OSError):
+            with self.assertRaisesRegex(RuntimeError, "original") as caught, monitor(self.home, "run"):
+                raise RuntimeError("original")
+            self.assertIn("storage unavailable",caught.exception.__notes__[0])
         first, = pending(self.home, "supervisor")
         self.assertNotIn("untrusted", str(first))
         acknowledge(self.home, "supervisor", first["id"])

@@ -429,6 +429,21 @@ class Agent(fixture["StudyFixture"]):
                         cycle(study,team,config,2,invoke=self.fail,existing=True)
                 self.assertEqual(study.state["outcome"],result)
                 study.state=json.loads(study.path.read_bytes())
+                from v1_study_renewal import check_settled
+                from v1_editorial import verify_article
+                with patch.object(study,"authorize",side_effect=Problem(403,"Commission expired.")):
+                    with self.assertRaisesRegex(Problem,"Commission expired"):
+                        cycle(study,team,config,2,invoke=self.fail,existing=True)
+                study.state=json.loads(study.path.read_bytes())
+                ledger=study.state["editorial"]
+                self.assertEqual(ledger["steps"][-1]["turns"],[])
+                def check_renewal(ctx):
+                    check_settled(ctx,study)
+                    verify_article(ctx,study.state,renewing=True)
+                team["author"]("O01",{},precondition=check_renewal)
+                with patch.dict(ledger["steps"][-1],turns=[{"status":"running"}],sent=True):
+                    with self.assertRaises(Problem):
+                        team["author"]("O01",{},precondition=check_renewal)
                 waiting=cycle(study,team,config,2,invoke=repair,existing=True)
                 self.assertEqual(waiting["reason"],"review-pending")
                 self.assertEqual(steps,["reviewer","author"])
@@ -441,6 +456,11 @@ class Agent(fixture["StudyFixture"]):
                     with self.assertRaises(InterruptedError):
                         cycle(study,team,config,6,invoke=repair,existing=True)
                 study.state=json.loads(study.path.read_bytes())
+                team["author"]("O01",{},precondition=check_renewal)
+                application=study.state["editorial"]["application"]
+                with patch.dict(application["params"],decisionId="different"):
+                    with self.assertRaises(Problem):
+                        team["author"]("O01",{},precondition=check_renewal)
                 updated=cycle(study,team,config,6,invoke=self.fail,existing=True)
                 self.assertNotIn("export",study.state)
                 self.assertEqual(study.state["editorial"]["previousExport"]["status"],"exported")
