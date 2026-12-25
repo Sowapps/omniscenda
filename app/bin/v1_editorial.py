@@ -340,6 +340,7 @@ def perform(study, view, role, original, invoke, feedback=None):
         worker = Opinion(study, step)
         desk = ResearchDesk(worker)
         desk.priority = {key(doc):set(doc["passages"]) for doc in view["agentDocuments"]}
+        desk.aliases = {doc["url"]:key(doc) for doc in view["agentDocuments"] if key(doc).startswith("web-")}
         if invoke is None:
             step["sent"] = False
             desk.before_dispatch = lambda: worker.save(sent=True)

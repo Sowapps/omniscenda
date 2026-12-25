@@ -8,7 +8,7 @@ An infrastructure failure can interrupt work until repaired. Report it to both t
 
 ## Facts that remain to be found
 
-A missing fact must not hold back a supported article. The author first looks for other reliable sources, because an inaccessible site proves nothing about the fact. If several real attempts fail, the article states in natural prose, at the relevant place, what can and cannot be concluded. Everything depending on the fact is removed or narrowed. Reviewers judge the attempts, the sentence and the remaining text. They ask for the fact itself only when they opened a source that gives it. Writers and reviewers receive examples at open, focused and precise levels of guidance, never as a template or a source of facts. Never use this rule for a central definition, a contradiction or a technical failure of OS.
+A missing fact must not hold back a supported article. A technical trait of a source, such as a redirection, must not hold it back either. Every confirmed address of one page designates one work, whatever the order of the reads. The author first looks for other reliable sources, because an inaccessible site proves nothing about the fact. If several real attempts fail, the article states in natural prose, at the relevant place, what can and cannot be concluded. Everything depending on the fact is removed or narrowed. Reviewers judge the attempts, the sentence and the remaining text. They ask for the fact itself only when they opened a source that gives it. Writers and reviewers receive examples at open, focused and precise levels of guidance, never as a template or a source of facts. Never use this rule for a central definition, a contradiction or a technical failure of OS.
 
 The rule and the private list of open facts are delivered. Outstanding: reopen one open fact of a completed audit when a new source appears, replace the explanatory sentence with the verified fact, obtain both opinions again and keep the history.
 
@@ -258,7 +258,7 @@ The [operating decision](../../decisions/README.md) is implemented in the [appli
 - Offer an instance switch for visitor submissions. Enforce it at the server and in the member interface without disabling search, reading or internal programme work. Test both settings, including direct submissions. The isolated media service must load and perform its existing conversions without the submission policy.
 - Verify bilingual results hierarchy, visible query and count, focus and narrow screens, including empty and invalid queries. Verify release and rollback on FORGE before requesting hosting activation.
 
-Regression baseline · article-3aa11891a7315e9afe0e6c1a revision 2 (upsert).
+Regression baseline · article-9495bbc9c88e9985ebbe37c0 revision 2 (upsert).
 
 Each delivery advances the regression baseline with the [installed inventory](../current/acquisition.md). Exercise correction, replay, withdrawal and restoration against this edition before release.
 

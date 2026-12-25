@@ -218,6 +218,10 @@ The [dedicated investigation command](../../../app/manual/investigate.md) starts
 
 The projection accepts an internal campaign decision to append independently supported introductory text as well as named sections. Only the trusted enrichment context can set the stored flag. Both installed and native readers preserve existing sentences, merge citations, reject duplicate additions and invalidate stale lead translations. An authenticated evidence locator may become a public HTTPS link after strict syntax checks. Default additions still preserve the introduction verbatim.
 
+## Redirected sources
+
+A web source keeps the identity of the address first submitted by the author. Reviewers and correcting authors receive its final address. Opening that address designates the same source, so an inspection counts after a redirection. Two cited addresses that reach one page are one work and return to the author. The page, passages and publisher are checked as before. An address that no confirmed read of the dossier reached stays a different source.
+
 ## Deferred facts
 
 The author answer has a `deferred` list. Each entry names the section, the missing fact, at least two different addresses or PMC identifiers and the exact sentence that informs the reader. OS checks that the section exists, that the sentence is in it and that the author really submitted those sources to `os_read`, in this turn or an earlier one of the same dossier. A defect goes back to the author without a new opinion. Reviewer and validator judge the relevance of the attempts and the wording. A justified omission is not a reason to revise. They list facts still to be found in `followup`, which never blocks approval. Two spellings of one document count once. Failed reads of every earlier author turn count as attempts. The completed dossier keeps both lists privately as `openFacts`. The article contains only the sentence. Turns recorded before this rule keep their original request and remain valid. [Tests](../../../app/tests/v1-deferred.py) cover a substitute, no substitute, a single failed site, an invented attempt, a misplaced sentence and a later correction. They use no model.
@@ -252,7 +256,7 @@ The [additions suite](../../../app/tests/v1-enrichment.py) shares the campaign f
 
 ## Catalogue baseline
 
-Last synchronized change · article-3aa11891a7315e9afe0e6c1a revision 2 (upsert). 144 subjects, 165 public revisions, 347 current citations and 26 relations.
+Last synchronized change · article-9495bbc9c88e9985ebbe37c0 revision 2 (upsert). 144 subjects, 166 public revisions, 357 current citations and 26 relations.
 
 Each file in [the catalogue](../../../app/catalogue/README.md) keeps the stable identity, current article, available versions and public history. Private requests and source files stay outside this inventory. The automatic catalogue revision loads this baseline in memory on new and existing standard installations that contain the project article. Changing the checked-out files invalidates cached reader editions. The same catalogue feeds publication path reservation, editorial origin lookup and the ordinary read paths. Local records take precedence by identity even when a withdrawal or a failed projection removes a subject from view. Existing reviewed overlays remain bound to their origin. No new approval, duplicate import or replacement of private state is needed. See app/tests/v1-project.py. Hosted acceptance remains separate.
 
