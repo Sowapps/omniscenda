@@ -1,0 +1,254 @@
+{
+  "article": {
+    "allowed": true,
+    "facts": [],
+    "id": "article-77a51bc7f54eba58a87164b2",
+    "kind": "subject",
+    "lang": "fr",
+    "lead": "L'insuffisance tricuspide, aussi appelée régurgitation tricuspide, est un défaut d'étanchéité de la valve tricuspide, située entre l'oreillette droite et le ventricule droit du cœur. Quand le ventricule se contracte, les feuillets de la valve ne se rejoignent pas complètement et une partie du sang reflue vers l'oreillette. Une fuite minime ou légère est fréquente à l'échographie et le plus souvent bénigne. À partir du degré modéré, la fuite est associée à l'insuffisance cardiaque et à une surmortalité. Une étude de cohorte rapporte une prévalence de 4 % des formes cliniquement significatives chez les patients de plus de 75 ans. La plupart des cas sont dits secondaires : les feuillets sont normaux, mais les cavités droites ou l'anneau qui porte la valve se sont dilatés. L'évaluation repose d'abord sur l'échocardiographie. La prise en charge associe, selon les cas, traitement médical, chirurgie ou intervention par cathéter. Les recommandations européennes de 2025 ont élargi la place de cette dernière chez des patients sélectionnés à haut risque.",
+    "leadRefs": [
+      "source-453b367ee34646b6bf7eeb2d",
+      "source-ce8c437b5dc227ee6952f385"
+    ],
+    "policy": {
+      "attribution": "Insuffisance tricuspide",
+      "export": true,
+      "quote": false,
+      "read": true,
+      "reference": true,
+      "revoked": false
+    },
+    "published": true,
+    "relations": [],
+    "revision": 1,
+    "sections": [
+      {
+        "heading": "Mécanismes et causes",
+        "refs": [
+          "source-453b367ee34646b6bf7eeb2d",
+          "source-ce8c437b5dc227ee6952f385",
+          "source-4aa24a02260864a477930ee6",
+          "source-40bf32c63035186f2cc25e07"
+        ],
+        "text": "On distingue d'abord les formes primaires, ou organiques, dans lesquelles la valve elle-même est anormale. Elles ne représentent que 8 à 10 % des patients chez qui une insuffisance tricuspide est diagnostiquée, selon les données reprises par une étude de cohorte. Certaines sont congénitales, comme l'anomalie d'Ebstein, où l'attache de la valve est décalée vers la pointe du cœur. D'autres sont acquises : endocardite infectieuse, atteinte rhumatismale, maladie carcinoïde, traumatisme du thorax ou dégénérescence des feuillets.\n\nDans les formes secondaires, ou fonctionnelles, la structure des feuillets est normale. La fuite vient de la dilatation de l'anneau et de la traction exercée sur les feuillets, qui les empêche de se fermer. Ces formes se partagent en deux profils. Dans le profil ventriculaire, le ventricule droit est dilaté, défaillant ou les deux, et il tire les feuillets vers le bas. Une maladie du cœur gauche, une hypertension pulmonaire ou une atteinte propre du ventricule droit peuvent en être l'origine. Dans le profil atrial, c'est surtout l'oreillette droite qui s'agrandit, sans remodelage marqué du ventricule. Ce profil est lié à la fibrillation atriale, un trouble du rythme, ou à une insuffisance cardiaque à fraction d'éjection préservée. On parlait autrefois de fuite idiopathique ou isolée.\n\nUne comparaison échographique de patients atteints de fuite fonctionnelle sévère illustre cette différence. Dans le groupe ventriculaire, le ventricule droit était plus grand et les feuillets plus étirés, alors que l'anneau était plus étroit que dans le groupe atrial. La sévérité de la fuite ne différait pas significativement. Cette séparation reste en partie schématique, car les deux mécanismes coexistent souvent.\n\nLes fuites causées par une sonde cardiaque sont désormais considérées comme une catégorie à part. Selon une synthèse des recommandations européennes de 2025, la conduite thérapeutique continue toutefois de s'appuyer sur une division plus simple : forme primaire ou secondaire, associée ou non à une maladie valvulaire du cœur gauche."
+      },
+      {
+        "heading": "Fuites associées aux sondes cardiaques",
+        "refs": [
+          "source-042df4b55c646297c703bd06",
+          "source-ce8c437b5dc227ee6952f385",
+          "source-4aa24a02260864a477930ee6",
+          "source-b7884a1f2bbf629f3fdd62c5"
+        ],
+        "text": "La sonde d'un stimulateur cardiaque peut traverser la valve tricuspide pour atteindre le ventricule droit. Elle peut alors gêner le mouvement d'un feuillet, y adhérer ou le perforer. Elle peut aussi être présente sans toucher la valve et sans être responsable de la fuite. Le bilan échographique cherche donc à préciser cette interaction.\n\nUne étude rétrospective a suivi 990 porteurs de stimulateur, inclus à partir de l'année 2000. La fuite a progressé chez 303 d'entre eux, soit 30,6 %. Cette progression concernait 46,1 % des patients dont le ventricule droit était déjà dilaté, contre 25,6 % des autres. Une fuite modérée préexistante, le sexe féminin et une fuite mitrale modérée ou sévère étaient aussi associés à l'aggravation, indépendamment des autres facteurs étudiés. Après ajustement, la progression de la fuite était liée à une mortalité plus élevée, avec un rapport de risque de 1,38 et un intervalle de confiance à 95 % allant de 1,04 à 1,84. Un rapport supérieur à 1 traduit un risque plus élevé ; l'intervalle indique la marge d'incertitude.\n\nCes résultats décrivent une association et ne prouvent pas que la sonde soit responsable dans chaque cas. L'étude ne comportait pas de groupe témoin sans stimulateur, et le mécanisme exact de l'aggravation n'a pas pu être établi faute d'échographie tridimensionnelle. Elle excluait en outre les porteurs de défibrillateur ou de système de resynchronisation, auxquels ses chiffres ne peuvent pas être étendus.\n\nUne revue rédigée par des spécialistes de plusieurs disciplines estime que ces fuites demandent un bilan et une prise en charge propres. Retirer la sonde n'est pas anodin, car l'extraction peut elle-même léser la valve. Les données sur la chirurgie de ces fuites sont rares. Les travaux cités ici ne permettent pas de dire dans quels cas la sonde doit être retirée, déplacée ou laissée en place ; cette décision relève d'équipes spécialisées."
+      },
+      {
+        "heading": "Retentissement et manifestations",
+        "refs": [
+          "source-40bf32c63035186f2cc25e07",
+          "source-10c87db4707bf0aaad27f773",
+          "source-ce8c437b5dc227ee6952f385",
+          "source-9a9b583624af04794761de29"
+        ],
+        "text": "L'insuffisance tricuspide est souvent découverte par hasard, lors d'un examen d'imagerie chez une personne atteinte d'une maladie cardiaque. Ses manifestations sont peu spécifiques, surtout au début : fatigue légère, gonflement des membres dû à une rétention de liquide (œdèmes périphériques) ou troubles digestifs. Ces signes ont de nombreuses autres causes possibles et ne suffisent pas à identifier la maladie. Le poids des symptômes augmente avec la sévérité de la fuite.\n\nLe reflux surcharge les cavités droites, réduit le débit du cœur et élève la pression dans les veines qui y ramènent le sang. On parle de congestion veineuse. Elle peut se traduire par une pression accrue dans les veines du cou, des œdèmes, une accumulation de liquide dans l'abdomen, appelée ascite, et une augmentation du volume du foie. À un stade avancé, une défaillance des reins et du foie peut survenir, avec une dénutrition. L'atteinte du ventricule droit et celle des organes sont d'ailleurs réunies dans un score de risque, le TRI-SCORE.\n\nLa maladie pèse aussi sur la vie quotidienne. Les essais cliniques mesurent ce poids au moyen de questionnaires de qualité de vie, de la classe fonctionnelle NYHA, qui gradue la gêne liée à l'insuffisance cardiaque, et de la distance parcourue en six minutes de marche. Les études citées ici ne permettent pas de préciser la fréquence de chaque symptôme ni l'ordre exact dans lequel les organes sont touchés."
+      },
+      {
+        "heading": "Évaluation de la sévérité",
+        "refs": [
+          "source-ce8c437b5dc227ee6952f385",
+          "source-453b367ee34646b6bf7eeb2d"
+        ],
+        "text": "L'échocardiographie transthoracique, réalisée à travers la paroi du thorax, est l'examen de première ligne. Elle renseigne sur la cause de la fuite, son importance et ses effets sur les cavités droites. L'échocardiographie transœsophagienne, dont la sonde est placée dans l'œsophage, sert à détailler l'anatomie ou à préparer une intervention.\n\nAucune mesure ne suffit à elle seule. L'approche est multiparamétrique : elle combine des critères qualitatifs, semi-quantitatifs et quantitatifs tirés du Doppler, qui analyse les flux sanguins. L'un des paramètres quantitatifs est la surface effective de l'orifice régurgitant, c'est-à-dire la taille de l'ouverture par laquelle le sang reflue. L'évaluation doit être faite lorsque le volume de liquide dans l'organisme est équilibré.\n\nLa synthèse des recommandations européennes de 2025 décrit une échelle à cinq grades : légère, modérée, sévère, massive et torrentielle. Les deux derniers degrés subdivisent les fuites qui dépassent le niveau sévère. Ils affinent le pronostic et permettent de mieux juger l'effet d'une intervention, puisqu'une fuite torrentielle peut diminuer nettement tout en restant importante. Les valeurs chiffrées qui séparent ces grades sont fixées par les recommandations professionnelles et s'interprètent ensemble, non isolément.\n\nL'échographie bidimensionnelle peut sous-estimer la taille réelle du ventricule droit ou la sévérité de la fuite. L'échographie tridimensionnelle concorde mieux avec l'imagerie par résonance magnétique, mais elle n'était pas disponible pour la majorité des patients de la cohorte qui signale cette limite."
+      },
+      {
+        "heading": "Ventricule droit et pressions pulmonaires",
+        "refs": [
+          "source-ce8c437b5dc227ee6952f385",
+          "source-453b367ee34646b6bf7eeb2d"
+        ],
+        "text": "La gravité de la maladie ne dépend pas seulement de la quantité de sang qui reflue. L'état du ventricule droit et la pression dans les artères pulmonaires comptent également. La synthèse des recommandations européennes de 2025 attribue une classe I, celle des mesures recommandées, à leur évaluation structurée.\n\nÀ l'échographie, la fonction du ventricule droit s'apprécie notamment par le déplacement de l'anneau tricuspide pendant la contraction et par la variation de surface de la cavité. La pression pulmonaire est estimée à partir de la vitesse du jet de fuite, à laquelle s'ajoute une estimation de la pression dans l'oreillette droite, fondée sur le diamètre de la veine cave inférieure et sa variation avec la respiration.\n\nCette estimation est souvent inférieure à la pression réelle. La même synthèse juge donc indispensable un cathétérisme cardiaque droit avant une intervention. Cet examen mesure directement les pressions au moyen d'une sonde introduite dans les cavités droites. Il documente la congestion veineuse et recherche une hypertension pulmonaire précapillaire, c'est-à-dire liée aux vaisseaux pulmonaires en amont des capillaires et non au cœur gauche. Le scanner cardiaque peut compléter le bilan en mesurant l'anneau et en décrivant les artères coronaires et les veines caves."
+      },
+      {
+        "heading": "Chirurgie associée à une opération du cœur gauche",
+        "refs": [
+          "source-ce8c437b5dc227ee6952f385",
+          "source-4aa24a02260864a477930ee6"
+        ],
+        "text": "L'insuffisance tricuspide accompagne souvent une maladie des valves du cœur gauche, mitrale ou aortique. Corriger seulement la valve gauche fait rarement régresser une fuite tricuspide sévère, qu'elle soit primaire ou secondaire. Réopérer plus tard la valve tricuspide expose à une mortalité élevée. Pour ces raisons, les recommandations européennes ESC/EACTS de 2025, telles que les résument deux revues, préconisent un geste tricuspide dans le même temps opératoire lorsque la fuite est sévère (classe I).\n\nLa décision est plus nuancée pour les fuites moins importantes. D'après l'une de ces revues, les mêmes recommandations classent la réparation en IIa pour une fuite modérée. Pour une fuite légère avec un anneau dilaté, elle relève de la classe IIb, celle des options qui peuvent être envisagées. Cette revue n'indique pas le diamètre à partir duquel les recommandations européennes de 2025 considèrent l'anneau comme dilaté. Elle rapporte en revanche que les recommandations américaines ACC/AHA de 2020 retiennent, lors d'une chirurgie valvulaire gauche, une dilatation de l'anneau de plus de 4,0 cm ou des signes d'insuffisance cardiaque droite (classe IIa).\n\nL'aggravation d'une fuite modérée, ou légère avec anneau dilaté, est fréquente après chirurgie du cœur gauche et liée à une évolution moins favorable. De grandes séries rétrospectives et deux essais randomisés indiquent qu'une annuloplastie, qui resserre et stabilise l'anneau, prévient cette progression et favorise le remodelage du ventricule droit. Aucun gain de survie n'a toutefois été démontré, et le risque de devoir implanter un stimulateur cardiaque augmente.\n\nLe choix met donc en balance les facteurs qui annoncent une dilatation de l'anneau, tels que la fibrillation atriale, la taille de l'oreillette droite et les pressions pulmonaires, et le risque de trouble de la conduction électrique du cœur."
+      },
+      {
+        "heading": "Intervention isolée et sélection des patients",
+        "refs": [
+          "source-ce8c437b5dc227ee6952f385",
+          "source-4aa24a02260864a477930ee6",
+          "source-b7884a1f2bbf629f3fdd62c5"
+        ],
+        "text": "Quand la valve tricuspide est traitée seule, la question centrale est celle du moment et du risque. Selon une synthèse des recommandations européennes ESC/EACTS de 2025, toute décision d'intervention pour une fuite sévère doit être précédée d'une évaluation par une équipe cardiaque pluridisciplinaire (classe I). Celle-ci examine le stade de la maladie, la fonction des deux ventricules, les pressions pulmonaires, le risque opératoire et les chances de récupération.\n\nUne seconde revue résume les critères de ces recommandations pour la chirurgie isolée d'une fuite sévère :\n– forme primaire avec symptômes : chirurgie chez les patients opérables, sans dysfonction avancée du ventricule droit ni hypertension pulmonaire (classe I) ;\n– forme primaire sans symptôme : chirurgie à envisager si le ventricule droit se dilate ou se détériore, sans dysfonction sévère d'un ventricule ni hypertension pulmonaire (classe IIa) ;\n– forme secondaire : chirurgie en présence de symptômes, ou d'une dilatation ou dysfonction du ventricule droit, avec les mêmes exclusions (classe IIa).\n\nLe TRI-SCORE aide à distinguer les patients susceptibles de tirer profit d'une chirurgie de ceux chez qui elle risque d'être vaine. D'après la première synthèse, les patients dont le score est au plus de 5 bénéficient le plus d'une intervention précoce. La mortalité précoce de la chirurgie isolée était historiquement de 8 à 10 % dans la plupart des séries. Une étude internationale plus récente, portant sur 426 patients, rapporte 5,8 % à trente jours.\n\nLes traitements par cathéter sont passés en classe IIa en 2025. Ils concernent des patients à haut risque, atteints d'une fuite sévère et symptomatiques malgré un traitement médical optimal, sans hypertension pulmonaire précapillaire. Pour le ventricule droit, le résumé de la première synthèse exclut une dysfonction sévère, tandis que son texte mentionne une dysfonction sans en préciser le degré. La seconde revue retient elle aussi l'absence de dysfonction sévère. Elle ajoute que les seuils proposés pour la définir restent insuffisamment validés et servent surtout à repérer les interventions probablement vaines.\n\nLa chirurgie garde la priorité chez les personnes à moindre risque et dans certaines anatomies complexes."
+      },
+      {
+        "heading": "Techniques par cathéter et résultats",
+        "refs": [
+          "source-ce8c437b5dc227ee6952f385",
+          "source-9a9b583624af04794761de29"
+        ],
+        "text": "Plusieurs techniques évitent l'ouverture du thorax. La réparation bord à bord rapproche les feuillets, l'annuloplastie directe resserre l'anneau et le remplacement valvulaire met en place une prothèse, à l'emplacement de la valve ou ailleurs. Chez des patients bien sélectionnés, la synthèse des recommandations européennes de 2025 rapporte une fuite ramenée à un degré modéré ou moindre dans plus de 80 % des cas.\n\nPour la réparation bord à bord, l'essai TRILUMINATE a surtout montré une amélioration de la qualité de vie. L'essai Tri.Fr a également conclu à la supériorité de l'association réparation et traitement médical sur le traitement médical seul, en particulier pour les résultats déclarés par les patients.\n\nPour le remplacement, l'essai TRISCEND II, présenté en 2024, a réparti au hasard des patients atteints d'une fuite sévère symptomatique : 267 ont reçu une prothèse Evoque en plus du traitement médical et 133 ont formé le groupe témoin. Le critère principal combinait notamment décès, hospitalisations, symptômes et capacité de marche. Il favorisait la prothèse, avec un rapport de victoires de 2,02 (intervalle de confiance à 95 % : 1,56 à 2,62). Ce rapport compare le nombre de confrontations entre patients remportées par chaque groupe ; il ne signifie pas que la survie a doublé. Le bénéfice portait surtout sur les symptômes et la qualité de vie, sans différence de mortalité ni d'hospitalisation pour insuffisance cardiaque. À un an, moins de 5 % des patients traités gardaient une fuite au moins modérée. En revanche, le risque de saignement et le besoin d'un stimulateur permanent étaient plus élevés avec la prothèse.\n\nL'essai était mené en ouvert : chacun connaissait le traitement reçu, ce qui peut influencer des critères ressentis comme la qualité de vie."
+      },
+      {
+        "heading": "Parcours de prise en charge",
+        "refs": [
+          "source-ce8c437b5dc227ee6952f385",
+          "source-40bf32c63035186f2cc25e07",
+          "source-10c87db4707bf0aaad27f773",
+          "source-4aa24a02260864a477930ee6",
+          "source-9a9b583624af04794761de29"
+        ],
+        "text": "Les éléments de la synthèse des recommandations européennes de 2025 dessinent un parcours en plusieurs étapes. Le bilan établit d'abord la cause de la fuite, son grade, l'état des cavités droites et la présence éventuelle d'une sonde. Il recherche aussi une maladie des valves gauches, car une opération programmée de ce côté modifie la décision.\n\nLe traitement médical fait surtout appel aux diurétiques, qui favorisent l'élimination de l'eau et du sel. Il s'agit le plus souvent de diurétiques dits de l'anse. Des antagonistes des récepteurs minéralocorticoïdes, une autre famille de médicaments, peuvent s'y ajouter dans les cas plus sévères. Dans les formes secondaires, la prise en charge vise également les maladies en cause, comme l'hypertension pulmonaire ou la fibrillation atriale. Les preuves propres à l'insuffisance tricuspide restent limitées, et aucun effet de ce traitement sur la survie n'a été démontré. Les doses et le rythme de surveillance dépendent de la cause et de l'état de chaque patient et relèvent des recommandations professionnelles.\n\nLes techniques par cathéter s'adressent à des patients à haut risque dont les symptômes persistent malgré un traitement médical optimal. Dans les essais Tri.Fr et TRISCEND II, elles s'ajoutaient au traitement médical.\n\nLa synthèse insiste sur une orientation précoce des patients. Elle souligne aussi qu'une intervention ne devrait pas être différée une fois la fuite devenue sévère, car la progression s'accompagne de davantage de symptômes et d'événements. L'équipe cardiaque compare alors les options, en tenant compte de l'anatomie, du risque et du bénéfice attendu. Une atteinte très avancée du ventricule droit ou des autres organes peut rendre ce bénéfice incertain."
+      },
+      {
+        "heading": "Évolution et questions ouvertes",
+        "refs": [
+          "source-453b367ee34646b6bf7eeb2d",
+          "source-10c87db4707bf0aaad27f773",
+          "source-40bf32c63035186f2cc25e07",
+          "source-ce8c437b5dc227ee6952f385",
+          "source-9a9b583624af04794761de29"
+        ],
+        "text": "Sans traitement, l'insuffisance tricuspide sévère est associée à une survie réduite, y compris lorsque l'on tient compte de la fonction des ventricules et de l'hypertension pulmonaire. Ce lien ne suffit pas à établir que corriger la fuite prolonge la vie, car les patients concernés ont souvent d'autres maladies cardiaques.\n\nL'origine de la fuite compte aussi. Deux revues rapportent une survie moins bonne dans les formes ventriculaires que dans les formes atriales. L'une d'elles précise que l'écart est surtout marqué en cas d'hypertension pulmonaire. Ce constat demande à être confirmé par des cohortes prospectives plus larges, car une même personne peut présenter plusieurs causes à la fois.\n\nLes résultats sur les hospitalisations demandent la même prudence. Le Collège américain de cardiologie, dans son analyse de 2024, ne relevait de différence ni de mortalité ni d'hospitalisation pour insuffisance cardiaque dans TRILUMINATE et TRISCEND II. La synthèse des recommandations européennes de 2025 signale, à deux ans dans TRILUMINATE, moins d'hospitalisations pour insuffisance cardiaque dans le groupe traité, malgré de nombreux passages d'un groupe à l'autre. L'analyse de 2024 ne précise pas la durée de suivi retenue pour TRILUMINATE, si bien que ces deux constats ne peuvent pas être directement opposés.\n\nIl reste à comparer directement réparation et remplacement par cathéter. Le remplacement réduit davantage la fuite, mais cet avantage ne dit pas à lui seul quelle technique convient le mieux à un patient donné."
+      }
+    ],
+    "slug": "article-77a51bc7f54eba58a87164b2",
+    "sources": [
+      {
+        "edition": "PMC10437306 · 2026-12-25 · 11e833044a7476ccd7844084c8ce188dabfe90d7f29eb87adf033ef5a640203f",
+        "id": "source-453b367ee34646b6bf7eeb2d",
+        "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC10437306.1/PMC10437306.1.xml",
+        "policy": {
+          "attribution": "Prognostic implications of atrial vs. ventricular functional tricuspid regurgitation · PMC10437306 · 2026-12-25 · 11e833044a7476ccd7844084c8ce188dabfe90d7f29eb87adf033ef5a640203f",
+          "export": true,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "Prognostic implications of atrial vs. ventricular functional tricuspid regurgitation · PMC10437306 · 2026-12-25 · 11e833044a7476ccd7844084c8ce188dabfe90d7f29eb87adf033ef5a640203f",
+        "url": ""
+      },
+      {
+        "edition": "PMC13128274 · 2026-12-25 · a20c4ab8cbc63a034ffcf14b05aeca8e46156c4a6b4d1ad63726fbebd701e317",
+        "id": "source-ce8c437b5dc227ee6952f385",
+        "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13128274.1/PMC13128274.1.xml",
+        "policy": {
+          "attribution": "2025 ESC/EACTS valvular heart disease guidelines: practical updates on mitral and tricuspid regurgitation · PMC13128274 · 2026-12-25 · a20c4ab8cbc63a034ffcf14b05aeca8e46156c4a6b4d1ad63726fbebd701e317",
+          "export": true,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "2025 ESC/EACTS valvular heart disease guidelines: practical updates on mitral and tricuspid regurgitation · PMC13128274 · 2026-12-25 · a20c4ab8cbc63a034ffcf14b05aeca8e46156c4a6b4d1ad63726fbebd701e317",
+        "url": ""
+      },
+      {
+        "edition": "PMC12818359 · 2026-12-25 · 341d4a3f85a6c7a0dfd5c5243324b1e4af3a6facaebf25f7061c164d4d2df45a",
+        "id": "source-4aa24a02260864a477930ee6",
+        "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12818359.1/PMC12818359.1.xml",
+        "policy": {
+          "attribution": "Patient Selection for Transcatheter Tricuspid Valve Intervention: Not Too Early, Not Too Late · PMC12818359 · 2026-12-25 · 341d4a3f85a6c7a0dfd5c5243324b1e4af3a6facaebf25f7061c164d4d2df45a",
+          "export": true,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "Patient Selection for Transcatheter Tricuspid Valve Intervention: Not Too Early, Not Too Late · PMC12818359 · 2026-12-25 · 341d4a3f85a6c7a0dfd5c5243324b1e4af3a6facaebf25f7061c164d4d2df45a",
+        "url": ""
+      },
+      {
+        "edition": "PMC12415768 · 2026-12-25 · 5581e31cbe3b2835e1eaf52a0bb6aaa30809919f614ffc539e9fac69b21a0186",
+        "id": "source-40bf32c63035186f2cc25e07",
+        "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12415768.1/PMC12415768.1.xml",
+        "policy": {
+          "attribution": "Transcatheter Tricuspid Valve Interventions to Manage Tricuspid Regurgitation: A Narrative Review · PMC12415768 · 2026-12-25 · 5581e31cbe3b2835e1eaf52a0bb6aaa30809919f614ffc539e9fac69b21a0186",
+          "export": true,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "Transcatheter Tricuspid Valve Interventions to Manage Tricuspid Regurgitation: A Narrative Review · PMC12415768 · 2026-12-25 · 5581e31cbe3b2835e1eaf52a0bb6aaa30809919f614ffc539e9fac69b21a0186",
+        "url": ""
+      },
+      {
+        "edition": "PMC8166708 · 2026-12-25 · 8bc1160de081c3283ceda3064aa23b15d0d6debde32a5e978671a3f15832cc49",
+        "id": "source-042df4b55c646297c703bd06",
+        "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC8166708.1/PMC8166708.1.xml",
+        "policy": {
+          "attribution": "Pacemaker lead-associated tricuspid regurgitation in patients with or without pre-existing right ventricular dilatation · PMC8166708 · 2026-12-25 · 8bc1160de081c3283ceda3064aa23b15d0d6debde32a5e978671a3f15832cc49",
+          "export": true,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "Pacemaker lead-associated tricuspid regurgitation in patients with or without pre-existing right ventricular dilatation · PMC8166708 · 2026-12-25 · 8bc1160de081c3283ceda3064aa23b15d0d6debde32a5e978671a3f15832cc49",
+        "url": ""
+      },
+      {
+        "edition": "PMC10834167 · 2026-12-25 · 3536022262fa3a7298a071d63087cbc7184a7e4647ca09ac8fd90292a4d6af12",
+        "id": "source-b7884a1f2bbf629f3fdd62c5",
+        "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC10834167.1/PMC10834167.1.xml",
+        "policy": {
+          "attribution": "Tricuspid valve disease and cardiac implantable electronic devices · PMC10834167 · 2026-12-25 · 3536022262fa3a7298a071d63087cbc7184a7e4647ca09ac8fd90292a4d6af12",
+          "export": true,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "Tricuspid valve disease and cardiac implantable electronic devices · PMC10834167 · 2026-12-25 · 3536022262fa3a7298a071d63087cbc7184a7e4647ca09ac8fd90292a4d6af12",
+        "url": ""
+      },
+      {
+        "edition": "PMC10583553 · 2026-12-25 · 44727cd1c79b644603e298abf7c03afd5bcb9dfd9fddb0057cb35055b161ac66",
+        "id": "source-10c87db4707bf0aaad27f773",
+        "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC10583553.1/PMC10583553.1.xml",
+        "policy": {
+          "attribution": "Tricuspid regurgitation, right ventricular function, and renal congestion: a cardiorenal triangle · PMC10583553 · 2026-12-25 · 44727cd1c79b644603e298abf7c03afd5bcb9dfd9fddb0057cb35055b161ac66",
+          "export": true,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "Tricuspid regurgitation, right ventricular function, and renal congestion: a cardiorenal triangle · PMC10583553 · 2026-12-25 · 44727cd1c79b644603e298abf7c03afd5bcb9dfd9fddb0057cb35055b161ac66",
+        "url": ""
+      },
+      {
+        "edition": "web-6b4b08e56aac4885 · 2026-12-25 · 8e4da75eec81e6a21299e1516d1962ec1b81ae3e49e7dc4ad4816412592f4697",
+        "id": "source-9a9b583624af04794761de29",
+        "locator": "https://www.acc.org/Latest-in-Cardiology/Clinical-Trials/2024/10/29/03/32/triscend-ii",
+        "policy": {
+          "attribution": "EVOQUE Transcatheter Tricuspid Valve Replacement: Pivotal Clinical Investigation of Safety and Clinical Efficacy Using a Novel Device - American College of Cardiology · web-6b4b08e56aac4885 · 2026-12-25 · 8e4da75eec81e6a21299e1516d1962ec1b81ae3e49e7dc4ad4816412592f4697",
+          "export": true,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "EVOQUE Transcatheter Tricuspid Valve Replacement: Pivotal Clinical Investigation of Safety and Clinical Efficacy Using a Novel Device - American College of Cardiology · web-6b4b08e56aac4885 · 2026-12-25 · 8e4da75eec81e6a21299e1516d1962ec1b81ae3e49e7dc4ad4816412592f4697",
+        "url": ""
+      }
+    ],
+    "title": "Insuffisance tricuspide",
+    "type": "Article"
+  },
+  "history": [
+    {
+      "at": "2026-12-25T22:27:24+00:00",
+      "id": "article-77a51bc7f54eba58a87164b2",
+      "op": "correct",
+      "revision": 1
+    }
+  ],
+  "versions": []
+}
