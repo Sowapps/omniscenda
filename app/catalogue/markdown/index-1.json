@@ -180,6 +180,29 @@
       }
     }
   },
+  "article-c201b710d0b5e145c80968c1": {
+    "digest": "d7d56f9d5fb127cb06e673c9b42bfe71717334e747ddd8b006b637ab0c70cb12",
+    "documents": {
+      "1": {
+        "fr": {
+          "sha256": "3b2d1aad7523df23c26e8b6efafe03de44a9d2a7f3f528f42259a99f30662ef7",
+          "links": {
+            "../../../../../README.md": [
+              "catalogue"
+            ],
+            "record.json": [
+              "technical",
+              "article-c201b710d0b5e145c80968c1"
+            ],
+            "history.json": [
+              "history",
+              "article-c201b710d0b5e145c80968c1"
+            ]
+          }
+        }
+      }
+    }
+  },
   "article-da03b0a3277509601a084191": {
     "digest": "2b59538a067020fa8e2f093475a86f5abd31c3f91f102cf2ebb0f915dee8c060",
     "documents": {
