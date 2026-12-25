@@ -230,7 +230,7 @@ class Commission(unittest.TestCase):
         invalid = [dict(self.note, url=url) for url in invalid_urls]
         invalid += [dict(self.note, permitted=1), dict(self.note, permitted=False), dict(self.note, extra=True),
                     dict(self.note, origin="not a stable id"), dict(self.note, assessment=" "),
-                    dict(self.note, passage="é" * 8193), dict(self.note, edition="\ud800")]
+                    dict(self.note, passage="é" * 32769), dict(self.note, edition="\ud800")]
         for case, note in enumerate(invalid):
             with self.subTest(case=case):
                 with self.assertRaises(Problem) as failure:

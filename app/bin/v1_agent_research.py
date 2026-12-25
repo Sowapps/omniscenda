@@ -677,7 +677,7 @@ def selection(study, team, budget, prompt, schema, invoke):
         if spent(ledger) >= budget:
             hold(study, "correction-required")
             return None
-        if limit := exhausted(study, 1):
+        if limit := exhausted(study, 1, first=True):
             hold(study, limit)
             return None
         # The next turn checkpoints its intent and the rejected receipt together.
