@@ -363,6 +363,16 @@
       ]
     ],
     [
+      "insuffisance-mitrale",
+      "article-8118330c9ed2576b8c991f21",
+      "article-8118330c9ed2576b8c991f21.json",
+      [
+        "article",
+        "history",
+        "versions"
+      ]
+    ],
+    [
       "intervalle-de-confiance",
       "article-a5298034c6ead926b6e934a8",
       "article-a5298034c6ead926b6e934a8.json",
@@ -1530,6 +1540,7 @@
     "article-7cd861bf3ebdd043230fdf0c": "geographie/montagnes",
     "article-7d735e475515938d5e43750b": "architecture/ponts",
     "article-7e9f23fba04a52ca1100dfca": "architecture/batiments-et-tours",
+    "article-8118330c9ed2576b8c991f21": "medecine/valvulopathies",
     "article-845574402774fe14f82c4733": "mathematiques/geometrie",
     "article-8a9e098fd885fb4e2234c875": "mathematiques/nombres",
     "article-8cd74f7b97e25df9cfc91f9a": "astronomie/telescopes",

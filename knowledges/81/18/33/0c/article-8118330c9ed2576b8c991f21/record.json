@@ -1,0 +1,214 @@
+{
+  "allowed": true,
+  "facts": [],
+  "id": "article-8118330c9ed2576b8c991f21",
+  "kind": "subject",
+  "lang": "fr",
+  "lead": "L'insuffisance mitrale est un défaut d'étanchéité de la valve mitrale, qui sépare l'oreillette et le ventricule gauches du cœur. Quand le ventricule se contracte, une partie du sang reflue vers l'oreillette au lieu d'être éjectée dans la circulation. Le terme réunit des situations très différentes. La forme aiguë s'installe brutalement et peut provoquer un œdème pulmonaire ou un choc cardiogénique, c'est-à-dire une défaillance du cœur comme pompe. La forme primaire chronique vient d'une lésion de la valve elle-même. La forme secondaire chronique résulte d'une maladie du ventricule ou de l'oreillette gauches qui empêche une valve peu ou pas lésée de se fermer. Cette distinction commande l'évaluation et les soins : la réparation chirurgicale est la référence dans la forme primaire, tandis que le traitement de la maladie cardiaque vient en premier dans la forme secondaire. Les recommandations européennes de cardiologie et de chirurgie cardiaque (ESC/EACTS) de 2025 séparent en outre nettement les formes secondaires ventriculaire et atriale.",
+  "leadRefs": [
+    "source-0a9945e62e39f441287465fa",
+    "source-634df02cc6d27b422e756f50",
+    "source-88b34edee79e05250ebcf4d2"
+  ],
+  "policy": {
+    "attribution": "Insuffisance mitrale",
+    "export": true,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "relations": [],
+  "revision": 1,
+  "sections": [
+    {
+      "heading": "Une valve lésée ou un cœur déformé",
+      "refs": [
+        "source-0a9945e62e39f441287465fa",
+        "source-88b34edee79e05250ebcf4d2",
+        "source-b6da8089f6bf773a6ecbada0"
+      ],
+      "text": "La valve mitrale fonctionne comme un ensemble : deux feuillets mobiles, un anneau qui les porte, des cordages et des muscles papillaires qui les retiennent. L'insuffisance est dite primaire lorsque l'un de ces éléments est malade. Les études cliniques rangent parmi ces atteintes le prolapsus, dans lequel un feuillet bascule vers l'oreillette, la rupture de cordages, la rupture d'un muscle papillaire, les maladies myxomateuses ou rhumatismales et l'endocardite, une infection.\n\nDans la forme secondaire ventriculaire, le ventricule gauche se dilate et se contracte mal. Il tire sur les feuillets, dont le mouvement devient restreint. Selon une synthèse des recommandations européennes de 2025, c'est la forme secondaire la plus fréquente et celle dont le pronostic est le plus défavorable. Une maladie des artères coronaires peut en être la cause ; on parle alors d'insuffisance mitrale ischémique.\n\nDans la forme secondaire atriale, la fonction du ventricule est conservée, mais l'anneau s'élargit. Elle est associée à une fibrillation atriale chronique, à une insuffisance cardiaque à fraction d'éjection préservée, ou aux deux. La fraction d'éjection est la part du sang contenu dans le ventricule qui est expulsée à chaque battement. À un stade avancé, les deux formes secondaires peuvent se chevaucher, et une forme secondaire peut être prise à tort pour une forme primaire."
+    },
+    {
+      "heading": "Comment la fuite se manifeste",
+      "refs": [
+        "source-ff093ef9674af44f1624982f",
+        "source-0a9945e62e39f441287465fa",
+        "source-634df02cc6d27b422e756f50"
+      ],
+      "text": "Une insuffisance mitrale chronique, même sévère, peut exister sans symptôme. Dans la forme primaire, selon une revue publiée en 2025, beaucoup de patients restent longtemps sans gêne, car l'oreillette se dilate pour absorber le sang qui reflue. Lorsque des symptômes apparaissent, il s'agit souvent d'une fatigue, d'un essoufflement à l'effort et de palpitations. Cette description porte sur la forme primaire et ne peut pas être étendue telle quelle aux formes secondaires.\n\nL'absence de gêne ne renseigne donc pas à elle seule sur l'importance de la fuite ni sur son retentissement. C'est pourquoi l'évaluation porte aussi sur le ventricule, l'oreillette, le rythme cardiaque et la pression dans les artères pulmonaires.\n\nLa forme aiguë est au contraire mal tolérée. Une revue de 2022 consacrée à la forme ischémique décrit des signes de détresse respiratoire et une distension des veines du cou. À l'auscultation, on entend souvent un souffle pendant toute la contraction du cœur, qui se propage vers l'aisselle gauche. Son intensité ne reflète pas la gravité : chez les patients dont le débit cardiaque est faible, il est fréquemment discret ou absent."
+    },
+    {
+      "heading": "Mesurer la sévérité selon le mécanisme",
+      "refs": [
+        "source-ff093ef9674af44f1624982f",
+        "source-b6da8089f6bf773a6ecbada0",
+        "source-0a9945e62e39f441287465fa",
+        "source-c87c42ede000f1453be783a9"
+      ],
+      "text": "L'échocardiographie transthoracique, réalisée à travers la paroi du thorax, montre le mécanisme, mesure les cavités et quantifie la fuite. Une synthèse des recommandations européennes (ESC/EACTS) de 2025 en fait l'examen de première ligne dans la forme secondaire. L'orifice régurgitant effectif estime la surface par laquelle le sang reflue ; le volume régurgitant, la quantité qui repart à chaque battement ; la vena contracta, la partie la plus étroite du jet.\n\nLes seuils dépendent du mécanisme. Pour la forme primaire, une revue publiée en 2025 retient comme sévère une fuite dont l'orifice atteint au moins 40 mm² et le volume au moins 60 ml. Pour les formes secondaires, la synthèse des recommandations européennes de 2025 indique que des seuils plus bas peuvent être utilisés : un orifice d'au moins 30 mm², un volume d'au moins 45 ml, ou les deux. Elle l'explique par la forme elliptique de l'orifice et par le faible débit.\n\nLes études ont aussi leurs propres définitions. Une cohorte de Shanghai, constituée entre 2012 et 2017 chez des patients coronariens dont la fraction d'éjection était abaissée, qualifiait de sévère une fuite avec un orifice d'au moins 0,4 cm², soit 40 mm², un volume supérieur à 60 ml par battement ou une vena contracta d'au moins 0,7 cm. Elle excluait les patients atteints d'une fuite sévère, et sa définition n'est pas une recommandation pour la forme primaire.\n\nAucune mesure isolée ne suffit. Un éditorial rappelle que la méthode dite PISA, fondée sur la vitesse du sang près de l'orifice, peut surestimer une fuite primaire qui ne dure pas toute la contraction et sous-estimer une fuite secondaire au jet large. L'American Society of Echocardiography, citée par cet éditorial, recommande donc de croiser plusieurs critères.\n\nPour la forme atriale, la synthèse des recommandations européennes de 2025 retient notamment une fraction d'éjection d'au moins 50 %, un anneau de plus de 35 mm de diamètre antéropostérieur et un volume de l'oreillette gauche supérieur à 34 mL/m². Le ventricule est peu ou pas dilaté, avec un diamètre en fin de remplissage inférieur à 56 mm chez la femme et à 63 mm chez l'homme.\n\nToujours pour les formes secondaires, la synthèse des recommandations européennes de 2025 indique l'échographie transœsophagienne pour préparer une intervention. Elle ajoute que l'imagerie par résonance magnétique (IRM) peut confirmer la sévérité, mesurer les volumes et repérer une fibrose du muscle cardiaque, marqueur pronostique important dans la forme ventriculaire. Les seuils de sévérité propres à l'IRM relèvent des recommandations professionnelles et ne sont pas chiffrés ici."
+    },
+    {
+      "heading": "La forme aiguë, une urgence circulatoire",
+      "refs": [
+        "source-634df02cc6d27b422e756f50",
+        "source-87475b166abc8ba8b9095f05"
+      ],
+      "text": "Lorsque la fuite apparaît soudainement, le ventricule gauche, peu extensible, n'a pas le temps de s'adapter. La pression monte dans le ventricule, l'oreillette et les veines pulmonaires, ce qui conduit typiquement à un œdème pulmonaire. Une légère compensation est possible au début, mais elle reste limitée.\n\nL'infarctus du myocarde est une cause majeure, mais pas la seule. Une endocardite aiguë peut être en cause, et la rupture soudaine de cordages peut aggraver brutalement une fuite primaire. Les résultats détaillés ci-dessous concernent surtout l'infarctus. La fuite qui l'accompagne va de légère à sévère et peut disparaître si l'ischémie, le manque d'irrigation du muscle, est levée. La rupture d'un muscle papillaire est rare, mais c'est l'une des formes les plus graves.\n\nSelon une revue de l'insuffisance mitrale ischémique aiguë publiée en 2022, l'échographie transthoracique détecte cette rupture avec une sensibilité de 65 à 85 %, et le rendement diagnostique atteint 95 à 100 % par voie transœsophagienne. La revue préconise une échocardiographie immédiate lorsque les médecins suspectent cette forme. L'examen recherche aussi d'autres complications, comme une rupture de la cloison entre les ventricules.\n\nCette même revue de 2022 juge la chirurgie nécessaire dans la forme ischémique aiguë, mal tolérée, pour prévenir la défaillance des deux ventricules puis de plusieurs organes. Le risque reste élevé : dans une étude rétrospective de chirurgie en urgence qu'elle rapporte, la mortalité à 30 jours était de 22,5 % au total, de 26,9 % en cas d'infarctus et de 22,7 % en cas d'endocardite aiguë. Le choix entre réparation et remplacement n'y modifiait pas les résultats.\n\nLa revue présente aussi deux registres sur la réparation par cathéter. Dans un registre européen de 44 patients à haut risque, traités après un délai médian de 18 jours suivant l'infarctus, la survie était de 90,9 % à 30 jours et de 81,8 % à 6 mois. Un registre international de 471 patients a trouvé une mortalité plus faible après intervention qu'avec un traitement conservateur, et plus faible par cathéter que par chirurgie. Ces comparaisons ne reposent pas sur un tirage au sort : les différences entre patients peuvent expliquer une partie des écarts. Les critères formels et les délais d'une intervention urgente sont fixés par les recommandations professionnelles et ne peuvent pas être déduits de ces études."
+    },
+    {
+      "heading": "La forme primaire chronique et le moment d'intervenir",
+      "refs": [
+        "source-0a9945e62e39f441287465fa",
+        "source-87475b166abc8ba8b9095f05",
+        "source-c87c42ede000f1453be783a9"
+      ],
+      "text": "Dans la forme primaire chronique sévère, la réparation chirurgicale reste le traitement de référence lorsqu'un résultat durable est attendu, selon une synthèse des recommandations européennes (ESC/EACTS) de 2025. Elle conserve la valve et évite les complications liées à une prothèse. La synthèse rapporte une mortalité opératoire inférieure à 1 % dans les centres à fort volume, chiffre qui ne vaut pas pour tous les hôpitaux ni pour tous les patients.\n\nL'indication ne repose pas seulement sur les mesures du ventricule. Une revue publiée en 2023 rapporte que les recommandations européennes (ESC) et américaines (AHA/ACC) alors en vigueur plaçaient la chirurgie en classe I, le niveau le plus fort, chez les patients symptomatiques ou présentant des marqueurs de sévérité, comme une dysfonction du ventricule gauche. Les conditions détaillées chez les patients symptomatiques relèvent de ces recommandations et ne sont pas reproduites ici.\n\nEn l'absence de symptôme, la question centrale est d'intervenir avant que le ventricule ne soit durablement abîmé. Des seuils aident notamment à choisir ce moment. Les recommandations européennes de 2025, telles que les rapporte la synthèse, retiennent un diamètre du ventricule gauche en fin de contraction d'au moins 40 mm, ce même diamètre rapporté à la surface corporelle d'au moins 20 mm/m², ou une fraction d'éjection inférieure ou égale à 60 %. La valeur indexée évite de sous-estimer l'atteinte chez les femmes et les personnes de petite taille.\n\nLa chirurgie peut aussi être recommandée sans symptôme et avec un ventricule encore performant. Les recommandations européennes de 2025 lui accordent alors la classe I lorsque le risque opératoire est faible, qu'une réparation durable est réalisable et que des critères supplémentaires sont présents. La synthèse cite la fibrillation atriale, une pression systolique dans l'artère pulmonaire supérieure à 50 mmHg, la dilatation de l'oreillette gauche et une fuite tricuspide secondaire associée.\n\nLa réparation bord à bord par cathéter rapproche les feuillets sans ouvrir le thorax. Dans les recommandations européennes de 2025, elle est passée en classe IIa, signifiant qu'elle devrait être envisagée, pour les patients symptomatiques à haut risque chirurgical. L'anatomie compte : plusieurs segments malades peuvent rendre le résultat incomplet, et la correction peut trop rétrécir la valve. La chirurgie ou le remplacement par cathéter sont alors discutés par une équipe réunissant plusieurs spécialités."
+    },
+    {
+      "heading": "La forme secondaire ventriculaire",
+      "refs": [
+        "source-0a9945e62e39f441287465fa",
+        "source-b6da8089f6bf773a6ecbada0"
+      ],
+      "text": "Ici, la valve subit la maladie du ventricule. Selon une synthèse des recommandations européennes (ESC/EACTS) de 2025, la prise en charge commence par le traitement médical de l'insuffisance cardiaque et, quand elle est indiquée, par une resynchronisation, qui coordonne la contraction au moyen d'un stimulateur. La fuite est évaluée sous ce traitement optimisé. Sa composition et ses modalités d'ajustement relèvent des recommandations professionnelles sur l'insuffisance cardiaque et ne sont pas détaillées ici.\n\nSi une fuite sévère reste symptomatique, les recommandations européennes de 2025 placent la réparation bord à bord par cathéter en classe I, à condition que des critères cliniques et échographiques issus des essais soient réunis. Elles ne lui accordent qu'une classe IIb, plus faible, lorsque les critères optimaux ne sont pas remplis. Le détail de ces critères de sélection figure dans les recommandations professionnelles et n'est pas reproduit ici.\n\nLes essais expliquent cette prudence. Dans COAPT, l'intervention a réduit les hospitalisations pour insuffisance cardiaque et la mortalité, avec un bénéfice maintenu à 5 ans. MITRA-FR a donné un résultat neutre, ce qui a mis en évidence le poids de la sélection des patients. RESHAPE-HF2, mené chez des patients dont la fuite était moins sévère que dans les essais précédents, a montré moins d'hospitalisations et une meilleure qualité de vie, sans bénéfice définitif sur la mortalité.\n\nSelon la même synthèse, la chirurgie est surtout réservée aux patients qui doivent recevoir un pontage coronaire, ou dont la valve ne se prête pas au cathéter et dont le risque opératoire est acceptable. Pour une fuite ischémique modérée, un essai randomisé cité par la cohorte de Shanghai n'a pas trouvé, à 2 ans, de différence significative de survie ou de remodelage du ventricule lorsqu'une réparation mitrale était ajoutée au pontage.\n\nLe choix de la revascularisation coronaire reste lui aussi débattu. Dans cette cohorte de 1 190 patients dont trois artères coronaires étaient rétrécies, sans fuite sévère, le risque de décès cardiovasculaire ou d'hospitalisation pour insuffisance cardiaque était plus élevé après angioplastie qu'après pontage, surtout en présence d'une fuite modérée. L'écart n'était pas significatif en cas de fuite absente ou légère. L'étude, menée dans un seul centre et sans tirage au sort, ne prouve pas un lien de cause à effet."
+    },
+    {
+      "heading": "La forme secondaire atriale",
+      "refs": [
+        "source-0a9945e62e39f441287465fa"
+      ],
+      "text": "La forme atriale suit une autre logique, car l'anneau et l'oreillette sont en cause plus que le ventricule. Selon une synthèse des recommandations européennes (ESC/EACTS) de 2025, la première étape consiste à traiter les maladies associées, en particulier la fibrillation atriale et l'insuffisance cardiaque à fraction d'éjection préservée.\n\nPour les patients qui gardent des symptômes et une fuite sévère malgré un traitement médical optimal, ces recommandations de 2025 indiquent que la chirurgie mitrale devrait être envisagée, en classe IIa. Elle est associée à la fermeture de l'auricule gauche, petite poche de l'oreillette, et, si elle est indiquée, à une ablation chirurgicale de la fibrillation atriale. Le geste sur la valve est souvent une annuloplastie, qui resserre l'anneau. La réparation bord à bord par cathéter est réservée aux patients à haut risque ou qui ne sont pas candidats à la chirurgie.\n\nLes données de registre associent l'annuloplastie à une réduction durable de la fuite, à moins d'hospitalisations et à une meilleure survie que le traitement médical seul. Il s'agit d'observations, moins solides que les essais randomisés disponibles pour la forme ventriculaire. Le niveau de preuve attribué à la recommandation chirurgicale est d'ailleurs intermédiaire, noté B."
+    },
+    {
+      "heading": "Surveiller et réévaluer",
+      "refs": [
+        "source-634df02cc6d27b422e756f50",
+        "source-87475b166abc8ba8b9095f05",
+        "source-0a9945e62e39f441287465fa"
+      ],
+      "text": "Le suivi ne cherche pas la même chose dans chaque forme. Après un infarctus, selon une revue publiée en 2022, l'évaluation du risque vise à reconnaître les patients exposés à une fuite chronique et à une insuffisance cardiaque. Une fuite liée à une ischémie passagère peut régresser quand celle-ci est résolue.\n\nDans la forme primaire, une revue publiée en 2023 indique que les échocardiographies successives cherchent à repérer une augmentation de taille du ventricule ou de l'oreillette, une baisse de la fraction d'éjection ou l'apparition de signes d'hypertension pulmonaire. Chez les patients sans symptôme, la synthèse des recommandations européennes (ESC/EACTS) de 2025 retient aussi la fibrillation atriale et la fuite tricuspide parmi les éléments qui peuvent faire avancer l'heure de l'intervention.\n\nDans les formes secondaires, la sévérité varie avec l'état circulatoire. La synthèse des recommandations européennes de 2025 prévoit donc une évaluation sous traitement optimisé, sans surcharge en liquide et avec une pression artérielle normale. Elle ajoute qu'une échocardiographie d'effort peut révéler une aggravation dynamique lorsque l'examen de repos n'est pas concluant. Dans la forme ventriculaire, la persistance des symptômes malgré le traitement ouvre la discussion d'un geste sur la valve. La synthèse signale aussi que les formes atriale et ventriculaire peuvent se chevaucher aux stades avancés ; une caractérisation échographique soigneuse évite alors de les confondre avec une forme primaire.\n\nLa fréquence des contrôles échographiques est définie par les recommandations professionnelles selon la forme et la sévérité, et aucun intervalle chiffré n'est donné ici."
+    },
+    {
+      "heading": "Des questions encore ouvertes",
+      "refs": [
+        "source-c87c42ede000f1453be783a9",
+        "source-88b34edee79e05250ebcf4d2",
+        "source-634df02cc6d27b422e756f50"
+      ],
+      "text": "La notion même de fuite sévère est discutée. Une étude rétrospective a reclassé 142 patients traités par réparation bord à bord : 59 % restaient dans la catégorie sévère, 23 % passaient en « massive » et 18 % en « torrentielle ». L'état de santé s'améliorait dans l'ensemble, sans différence significative entre ces groupes. L'éditorial qui commente ce travail souligne son faible effectif, le mélange de formes primaires et secondaires et l'usage d'une méthode de mesure limitée. Il conseille de réserver cette échelle à la recherche.\n\nUne autre question est de savoir si les symptômes viennent surtout de la fuite ou du ventricule malade. Une fuite dite disproportionnée, plus importante que ne le laisserait attendre l'état du ventricule, pourrait mieux répondre à une correction. Cette hypothèse a été avancée pour comprendre l'écart entre COAPT et MITRA-FR, mais elle n'est pas démontrée.\n\nEnfin, la meilleure stratégie lorsque maladie coronaire et insuffisance mitrale ischémique coexistent reste incertaine. Une revue systématique arrêtée à mars 2025 n'a retenu que 8 études comparant pontage et angioplastie, avec ou sans geste mitral. Leurs populations, leurs époques et leurs définitions de la fuite différaient nettement. Dans la forme ischémique aiguë, les deux techniques par cathéter, réparation et remplacement, n'avaient pas été comparées directement au moment de la revue consacrée à ce sujet."
+    }
+  ],
+  "slug": "article-8118330c9ed2576b8c991f21",
+  "sources": [
+    {
+      "edition": "PMC13128274 · 2026-12-25 · a20c4ab8cbc63a034ffcf14b05aeca8e46156c4a6b4d1ad63726fbebd701e317",
+      "id": "source-0a9945e62e39f441287465fa",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13128274.1/PMC13128274.1.xml",
+      "policy": {
+        "attribution": "2025 ESC/EACTS valvular heart disease guidelines: practical updates on mitral and tricuspid regurgitation · PMC13128274 · 2026-12-25 · a20c4ab8cbc63a034ffcf14b05aeca8e46156c4a6b4d1ad63726fbebd701e317",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "2025 ESC/EACTS valvular heart disease guidelines: practical updates on mitral and tricuspid regurgitation · PMC13128274 · 2026-12-25 · a20c4ab8cbc63a034ffcf14b05aeca8e46156c4a6b4d1ad63726fbebd701e317",
+      "url": ""
+    },
+    {
+      "edition": "PMC9571705 · 2026-12-25 · fa3c5944f64ad6d0dba184b733f1afec947d3c89a04adbf9bfb54265d46ea37c",
+      "id": "source-634df02cc6d27b422e756f50",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC9571705.1/PMC9571705.1.xml",
+      "policy": {
+        "attribution": "Acute Ischaemic Mitral Valve Regurgitation · PMC9571705 · 2026-12-25 · fa3c5944f64ad6d0dba184b733f1afec947d3c89a04adbf9bfb54265d46ea37c",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Acute Ischaemic Mitral Valve Regurgitation · PMC9571705 · 2026-12-25 · fa3c5944f64ad6d0dba184b733f1afec947d3c89a04adbf9bfb54265d46ea37c",
+      "url": ""
+    },
+    {
+      "edition": "PMC13290160 · 2026-12-25 · f55f2cffcfe8e02f6ecd5f235b17b9991389042174254997663d7085a6e2735c",
+      "id": "source-88b34edee79e05250ebcf4d2",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13290160.1/PMC13290160.1.xml",
+      "policy": {
+        "attribution": "Revascularization for Coronary Artery Disease and Mitral Regurgitation: A Systematic Review and Meta-analysis · PMC13290160 · 2026-12-25 · f55f2cffcfe8e02f6ecd5f235b17b9991389042174254997663d7085a6e2735c",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Revascularization for Coronary Artery Disease and Mitral Regurgitation: A Systematic Review and Meta-analysis · PMC13290160 · 2026-12-25 · f55f2cffcfe8e02f6ecd5f235b17b9991389042174254997663d7085a6e2735c",
+      "url": ""
+    },
+    {
+      "edition": "PMC8265779 · 2026-12-25 · ecc3692c1d0569e93140402dc28441fe7e40b1d601a6bca0cd021550582f4273",
+      "id": "source-b6da8089f6bf773a6ecbada0",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC8265779.1/PMC8265779.1.xml",
+      "policy": {
+        "attribution": "Real-World Outcomes of Revascularization Strategies in Patients With Left Ventricular Dysfunction and Three-Vessel Coronary Disease Stratified by Mitral Regurgitation · PMC8265779 · 2026-12-25 · ecc3692c1d0569e93140402dc28441fe7e40b1d601a6bca0cd021550582f4273",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Real-World Outcomes of Revascularization Strategies in Patients With Left Ventricular Dysfunction and Three-Vessel Coronary Disease Stratified by Mitral Regurgitation · PMC8265779 · 2026-12-25 · ecc3692c1d0569e93140402dc28441fe7e40b1d601a6bca0cd021550582f4273",
+      "url": ""
+    },
+    {
+      "edition": "PMC12060135 · 2026-12-25 · a89145e8dbc4cc4a009f427c5f1ae14ba30ae8971802b988a01b0431641221f8",
+      "id": "source-ff093ef9674af44f1624982f",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12060135.1/PMC12060135.1.xml",
+      "policy": {
+        "attribution": "Primary mitral regurgitation, surgery in the transcatheter era: when the neighbourhood becomes noisy: a state-of-art review · PMC12060135 · 2026-12-25 · a89145e8dbc4cc4a009f427c5f1ae14ba30ae8971802b988a01b0431641221f8",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Primary mitral regurgitation, surgery in the transcatheter era: when the neighbourhood becomes noisy: a state-of-art review · PMC12060135 · 2026-12-25 · a89145e8dbc4cc4a009f427c5f1ae14ba30ae8971802b988a01b0431641221f8",
+      "url": ""
+    },
+    {
+      "edition": "PMC12168356 · 2026-12-25 · 5adc2628e912e511c747a18ab263b0638d80d80d4723633d67769aaab66e1efb",
+      "id": "source-c87c42ede000f1453be783a9",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12168356.1/PMC12168356.1.xml",
+      "policy": {
+        "attribution": "Grading Mitral Regurgitation: To Severe and Beyond! · PMC12168356 · 2026-12-25 · 5adc2628e912e511c747a18ab263b0638d80d80d4723633d67769aaab66e1efb",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Grading Mitral Regurgitation: To Severe and Beyond! · PMC12168356 · 2026-12-25 · 5adc2628e912e511c747a18ab263b0638d80d80d4723633d67769aaab66e1efb",
+      "url": ""
+    },
+    {
+      "edition": "PMC10036770 · 2026-12-25 · 8bac5d4b3aa5be6dc19b1d1dc148fec6c0e7dd9de5286e9248c54459bab0981b",
+      "id": "source-87475b166abc8ba8b9095f05",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC10036770.1/PMC10036770.1.xml",
+      "policy": {
+        "attribution": "Quantification of primary mitral regurgitation by echocardiography: A practical appraisal · PMC10036770 · 2026-12-25 · 8bac5d4b3aa5be6dc19b1d1dc148fec6c0e7dd9de5286e9248c54459bab0981b",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Quantification of primary mitral regurgitation by echocardiography: A practical appraisal · PMC10036770 · 2026-12-25 · 8bac5d4b3aa5be6dc19b1d1dc148fec6c0e7dd9de5286e9248c54459bab0981b",
+      "url": ""
+    }
+  ],
+  "title": "Insuffisance mitrale",
+  "type": "Article"
+}
