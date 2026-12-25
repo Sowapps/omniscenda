@@ -4,6 +4,7 @@ This directory contains outstanding design work. Its examples are candidate cont
 
 | Outcome | Proposed change | Evidence required |
 |---|---|---|
+| Transfer project supervision | [Continuity and recovery](succession.md) | Reconstruct the project from a clean clone, rehearse a reversible handover and reject competing, stale or unapproved transitions. |
 | Find precise facts in context | [Reader and page evolution](reader.md) | Compare multilingual search, detail, parent and export against the same edition. |
 | Select useful, lasting subjects at scale | [Acquisition](acquisition.md) | Reconcile repeated and partially satisfied requests without duplicate work. |
 | Explain decisions over time | [Evidence and oversight](decisions.md) | Reproduce an assessment and distinguish its changed inputs. |

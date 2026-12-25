@@ -4,10 +4,13 @@ This directory covers implemented interfaces. Start with the [access matrix](acc
 
 | Domain | Implemented reference |
 |---|---|
+| Project supervision and recovery | [Handover index](../../../notes/README.md), [operating procedure](../../../notes/operations.md) and [client bindings, transfer and rollback](../../../tools/dev/agents/README.md#transfer-the-supervisor) |
 | Reader, pages, editions, dates, export | [Wiki and reuse](wiki.md) |
 | Requests, sources, reviews, authorized workers | [Acquisition and decisions](acquisition.md) |
 | Operation types, errors, retries and field bindings | [Transport](../../../app/manual/transport.md) |
 | Maintenance and continuity | [Recovery guide](../../guides/recovery.md) |
+
+The supervisor uses the SoHub holder, native caller, checkpoint inventory and transfer receipt protocol. An interrupted first binding resumes the sole recorded Codex thread. When the outgoing client cannot respond, [operator recovery](../../../tools/dev/agents/README.md#when-the-outgoing-client-cannot-respond) requires a terminal and preserves the same publication and readiness checks.
 
 The [1.0.0 release notes](../../project/v1.0.0.md) identify the source baseline, reader changes and boundaries of the qualification. Continue to verify deployment, scale and optional providers separately.
 
