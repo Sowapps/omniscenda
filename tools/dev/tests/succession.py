@@ -210,7 +210,7 @@ with tempfile.TemporaryDirectory() as work:
         assert code==1 and 'Only the operator' in out and named()=='codex '+old
         del env[inherited]
     assert not (state/'holders.jsonl').exists()
-    assert opened('claude')==['claude','--session-id',fresh,'--name','SUP-004 Claude',*window,clean]
+    assert opened('claude')==['claude','--session-id',fresh,'--name','ADP OS Claude',*window,clean]
     assert named()=='claude '+fresh
     # An unused reserved conversation can be opened again, by name or as the holder, without another record.
     for args in (('claude',),()):
@@ -230,7 +230,7 @@ with tempfile.TemporaryDirectory() as work:
     saved.mkdir(parents=True)
     (saved/(new+'.jsonl')).write_text('{}')
     for args in ((),('claude',)):
-        assert opened(*args)==['claude','--resume',new,*window,clean]
+        assert opened(*args)==['claude','--resume',new,'--name','ADP OS Claude',*window,clean]
     assert opened('codex')[:2]==['codex','resume'] and named()=='codex '+old
     resumed=opened()
     assert resumed[:2]==['codex','resume'] and old in resumed and named()=='codex '+old
@@ -327,4 +327,4 @@ with tempfile.TemporaryDirectory() as work:
     launch('--status',expected=False)
     save('claude-lead.json',dict(thread=str(uuid.uuid4()),model='opus',effort='high'))
     launch('--status',expected=False)
-    print('PASS SoHub handover, two native fixtures, reverse transfer, snapshot, stale evidence, concurrent calls, crash, operator quota recovery both ways rejoining an open client and naming the holder')
+    print('PASS SoHub handover, two native fixtures, reverse transfer, snapshot, stale evidence, concurrent calls, crash, operator quota recovery both ways, rejoining an open client and naming the holder')

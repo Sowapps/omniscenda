@@ -8,6 +8,7 @@ Record the date, question, initiator, decision owner, reason, alternatives, scop
 
 | Date | Authority and decision | Reason and consequence |
 |---|---|---|
+| 2026-12-25 | The operator names supervisor sessions ADP OS, with the client as suffix. | Same form as ADP SoHub. Supersedes the names built on Astra and SUP-004 for sessions, including the rule that resuming imposes no title. |
 | 2026-12-25 | The operator decides that [naming a client in the launcher](../specifications/target/succession.md) makes it the holder. | Replaces a separate transfer command for the operator. Supersedes the rule that opening a client never transfers authority. Inactivity and quota loss still transfer nothing. |
 | 2026-12-25 | The operator requires [one launcher command](../specifications/target/succession.md) to open a supervisor client, as in SoHub, and a Claude title without Astra. | Rejoin an open client instead of resuming its conversation twice. Astra is also the name of a Codex model. The Codex title is unchanged. |
 | 2026-12-25 | The operator approved [automatic correction and incident reporting](../specifications/target/acquisition.md#resuming-live-editorial-work). | Replace the three-slot correction prerequisite and manual routing of settled writing errors. Technical failures may wait for repair with explicit notice to both operator and supervisor. Supervisor transport and retry strategies are engineering choices. |

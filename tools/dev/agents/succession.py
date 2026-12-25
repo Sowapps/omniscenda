@@ -33,8 +33,7 @@ def home():
 
 
 def title(client):
-    # Astra is also the name of a Codex model, so a Claude session never carries it.
-    return ('Astra ' if client == 'codex' else '') + 'SUP-004 ' + client.capitalize()
+    return 'ADP OS ' + client.capitalize()
 
 
 def private(path):
@@ -239,8 +238,9 @@ def claude_command(directory, thread):
             used += re.findall(r'"sessionId": ?"([^"]+)"', prompts.read_text(errors='replace'))
         if any(thread in text for text in used):
             raise ValueError('Saved conversation missing. Restore it before opening this client.')
-        start = ['--session-id',thread,'--name',title('claude')]
-    return ['claude', *start, *claude_options(directory,thread)]
+        start = ['--session-id',thread]
+    # A resumed conversation can still carry an earlier name.
+    return ['claude', *start, '--name', title('claude'), *claude_options(directory,thread)]
 
 
 def operator_shell():
@@ -262,6 +262,10 @@ def designate(directory, old, new):
         log.flush()
         os.fsync(log.fileno())
     replace_holder(directory, new, record['thread'])
+    import capacity
+    running = capacity.report()['active']
+    if record['changes'] or running:
+        print('Left for the new holder:', record['changes'], 'uncommitted files,', len(running), 'running assignments')
 
 
 def replace_holder(directory, client, thread):
