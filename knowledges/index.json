@@ -263,6 +263,16 @@
       ]
     ],
     [
+      "dysfonction-des-protheses-valvulaires-cardiaques",
+      "article-03d66f1ff7b2973e320e7272",
+      "article-03d66f1ff7b2973e320e7272.json",
+      [
+        "article",
+        "history",
+        "versions"
+      ]
+    ],
+    [
       "ecart-interquartile",
       "article-b6a9acbfc0d39832060ad50e",
       "article-b6a9acbfc0d39832060ad50e.json",
@@ -1550,6 +1560,7 @@
     "article-022c2cbd4d9b4db568199cad": "astronomie/telescopes",
     "article-023c9b697325d866caa11c7e": "astronomie/systeme-solaire",
     "article-03c60666cae628eef97dee01": "physique/optique",
+    "article-03d66f1ff7b2973e320e7272": "medecine/valvulopathies",
     "article-098fdf58d6ba713a5ec929d2": "geographie/montagnes",
     "article-0b1bdfa93e4aee6ca8201758": "geographie/lacs",
     "article-0c96a56a18c664ec12cc9a0e": "informatique/rfc",
