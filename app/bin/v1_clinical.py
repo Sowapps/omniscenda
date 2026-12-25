@@ -18,10 +18,18 @@ RECOGNIZED = (
 # A learned society is commissioned as a general subject. It keeps every clinical rule below.
 COMMISSIONS = ("health", "general")
 
+# Wording of the recorded turns up to version 8.
+STRICT = "Only health authorities, learned societies and peer-reviewed works count as sources. "
+OPEN = (
+    "Rely first on health authorities, learned societies and peer-reviewed works. os_read marks them recognized. When "
+    "none of them can be opened for a useful explanation, take another serious source, such as a university, a hospital "
+    "or a reference encyclopedia, marked other, and say in its French assessment that it is less reliable. Such a mark "
+    "alone is never a reason to refuse the text. But a threshold, grade, delay, dose, indication, test choice or conduct "
+    "never rests on a source marked other alone. ")
+
 COMMON = (
     " This is a clinical subject for general readers. It informs and never advises: no instruction to start, change or stop "
-    "a treatment, no personal conduct, no reassurance about a symptom. Only health authorities, learned societies and "
-    "peer-reviewed works count as sources. A threshold, grade, delay, dose, indication, test choice or conduct may appear "
+    "a treatment, no personal conduct, no reassurance about a symptom. " + STRICT + "A threshold, grade, delay, dose, indication, test choice or conduct may appear "
     "only if the exact cited passage states it, with its source, year and population attached in the sentence. When a "
     "review reports a guideline, name both. When recognized sources differ, attribute each value. Never merge them. ")
 
@@ -67,8 +75,18 @@ def recognized(address):
     return address.startswith("https://www.ebi.ac.uk/europepmc/") or any(host == name or host.endswith("." + name) for name in RECOGNIZED)
 
 
+def rules(text, version):
+    """Recorded turns keep their exact request. New ones prefer the best source and accept another."""
+    return text.replace(STRICT, OPEN) if version >= 9 else text
+
+
+def reliability(documents):
+    """Note the publisher's standing for both opinions. OS never asks for a new text because of it."""
+    return {doc["bibliography"].get("pmc") or doc["bibliography"]["key"]:
+            "recognized" if recognized(doc["url"]) else "other" for doc in documents}
+
+
 def check(documents):
-    """The publisher is verified here. The two opinions judge the use of each source."""
-    foreign = [doc["url"] for doc in documents if not recognized(doc["url"])]
-    writing(not foreign, "Replace these sources, a clinical article only cites health authorities, learned societies and "
-            "peer-reviewed works: " + ", ".join(foreign), 409)
+    """An acquisition stays possible when the best source is closed. One recognized work is the least."""
+    writing(any(recognized(doc["url"]) for doc in documents), "Cite at least one health authority, learned society or "
+            "peer-reviewed work. The other sources can stay.", 409)

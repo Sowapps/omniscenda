@@ -176,6 +176,9 @@ def public_address(url):
     return host, path + ("?" + parts.query if parts.query else "")
 
 
+PATIENCE = 5  # Seconds. Of 487 successful reads, 6 needed more. Another source costs less than waiting.
+
+
 def load_host(item, *, public=False):
     host, urls, topic = item
     profile = seeds()
@@ -188,11 +191,13 @@ def load_host(item, *, public=False):
             raise _Refusal("address-scope")
         site = PublicSite(host, reports)
         site.index_request = url
-        site.socket_timeout = 10
+        site.socket_timeout = PATIENCE
+        site.deadline = monotonic() + 2 * PATIENCE  # Its robots file and the page.
     else:
         site = ResearchSite(host, reports)
     if host == scholar.HOST:
-        site.deadline = monotonic() + 180
+        # One work is a reader's request and waits briefly. A collection keeps its own budget.
+        site.deadline = monotonic() + (2 * PATIENCE if len(urls) == 1 else 180)
     site.page_limit = MAX_BYTES_PER_HOST
     rules = site.try_get(site.root + "robots.txt", {"text/plain"}, robots=True)
     if rules is not None:

@@ -1,4 +1,5 @@
 """Isolated acquisition from live tool requests to application delivery. No network or provider."""
+from copy import deepcopy
 import json
 from pathlib import Path
 import runpy
@@ -157,6 +158,24 @@ class Connector(unittest.TestCase):
             with patch.object(research, "load_host", return_value=([], {error: 1}, [])) as load:
                 self.assertIn("error", desk.dispatch("os_read", dict(document="PMC12", focus="habitat")))
                 self.assertEqual(load.call_count, calls, error)
+
+    def test_everything_an_author_may_cite_of_one_work_can_be_stored(self):
+        import os, tempfile
+        from hashlib import sha256
+        from v1_broker import passage
+        with tempfile.TemporaryDirectory() as home:
+            folder = Path(home) / "passages"
+            folder.mkdir(mode=0o700)
+            for size, accepted in ((60_000, True), (70_000, False)):
+                raw = b"a" * size
+                path = folder / sha256(raw).hexdigest()
+                with open(os.open(path, os.O_CREAT | os.O_WRONLY, 0o600), "wb") as out:
+                    out.write(raw)
+                ctx, item = SimpleNamespace(home=Path(home)), dict(digest=path.name)
+                if accepted:
+                    self.assertEqual(len(passage(ctx, item)), size)
+                else:
+                    self.assertRaises(Problem, passage, ctx, item)
 
     def test_numeric_bibliography_boundaries(self):
         xml = research.literature
@@ -383,6 +402,9 @@ class Agent(fixture["StudyFixture"]):
                 result["lead"]["references"] = refs[1:2]
             if malformed and not correcting:
                 result["sources"].pop()
+            if correcting:
+                # Only what changes comes back. OS keeps the lead and the section as written.
+                result=dict(lead=[],sections=[],removed=[],sources=sources,limits=[],deferred=[],unsafe="")
             self.assertTrue(adapter._matches(result,schema))
             return result
         with patch.object(research.literature,"index_site",return_value=None), \
@@ -399,12 +421,33 @@ class Agent(fixture["StudyFixture"]):
                 self.assertEqual(paused["reason"],"correction-required")
                 original=study.state["turns"][0]
                 self.assertEqual(research.acquire(study,team,config,invoke=self.fail),paused)
-                pending=research.acquire(study,team,config,invoke=invoke,editorial_budget=1)
-                self.assertEqual(pending["reason"],"review-pending")
-                self.assertEqual(pending["calls"],1)
-                self.assertEqual(study.state["editorial"]["retired"][0]["turns"],[original])
+                # A repair cut short keeps the text and its evidence. Its replacement needs an explicit choice.
+                def cut(*args,**kwargs):
+                    raise TimeoutError
+                before=deepcopy({k:study.state.get(k) for k in ("agentReads","agentDocuments","turns")})
+                with self.assertRaises(TimeoutError):
+                    research.acquire(study,team,config,invoke=cut,editorial_budget=2)
+                self.assertEqual(study.state["turns"][0]["status"],"failed")
                 study.state=json.loads(study.path.read_bytes())
-                result=research.acquire(study,team,config,invoke=opinion,editorial_budget=3)
+                with self.assertRaisesRegex(Problem,"Reconcile the writing attempt"):
+                    research.acquire(study,team,config,invoke=self.fail,editorial_budget=2)
+                research.restore(SimpleNamespace(state=(copy:=deepcopy(study.state)),replace_attempt="any",save=lambda:None))
+                self.assertEqual({k:copy.get(k) for k in before},before)
+                # Stopped while the works were being opened: no charge, no choice to make, same text.
+                opening=deepcopy(study.state)
+                opening.update(turns=[],agentActions=[],agentReads={})
+                research.restore(SimpleNamespace(state=opening,save=lambda:None))
+                self.assertEqual({k:opening.get(k) for k in before},before)
+                study.replace_attempt="any"
+                pending=research.acquire(study,team,config,invoke=invoke,editorial_budget=2)
+                study.replace_attempt=None
+                self.assertEqual(pending["reason"],"review-pending")
+                self.assertEqual(pending["calls"],2)
+                self.assertEqual([r["rejection"] for r in study.state["editorial"]["retired"]],["interrupted","selection"])
+                self.assertEqual(study.state["editorial"]["retired"][1]["turns"],[original])
+                self.assertEqual(study.state["turns"][0]["reply"]["sections"],original["reply"]["sections"])
+                study.state=json.loads(study.path.read_bytes())
+                result=research.acquire(study,team,config,invoke=opinion,editorial_budget=4)
                 self.assertEqual(result["status"],"published")
                 self.assertEqual(research.acquire(study,team,config,invoke=self.fail),result)
                 return
@@ -474,7 +517,6 @@ class Agent(fixture["StudyFixture"]):
             study.state["compositionChecks"]["audit"]="pending"
             study.authorize=lambda:investigate.authorize(self.home,scope,audit=True)
             # A settled draft with a mechanical defect goes straight to its author.
-            from copy import deepcopy
             original_state = deepcopy(study.state)
             def mechanical(prompt,schema,model,effort,seconds,**kwargs):
                 self.assertEqual(kwargs["research"].study.state["role"],"author")

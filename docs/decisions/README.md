@@ -1,5 +1,13 @@
 # Decision register
 
+## Sources, general processes and records · 25 December 2026
+
+- An acquisition must be possible in every case. OS waits briefly for a site, never overloads it, takes another source, notes its reliability, aims for the most reliable and accepts a slightly less reliable one. The [target](../specifications/target/acquisition.md#sources-never-block-an-acquisition) details the rule.
+- No code names one knowledge. The supervisor corrects processes and never writes, reviews or acts on one knowledge. Every process change is challenged for side effects before delivery.
+- No number of records is fixed. A comparison with main proves that nothing was lost.
+- Record each operator rule at once and tell the operator where. Call a published subject a knowledge, never an article, in messages to the operator.
+- Every plan is sent whole to the operator and starts only after an explicit GO on its current version.
+
 ## Supervisor continuity · 25 December 2026
 
 The operator requires reversible supervision independent of the model provider. A client conversation alone cannot carry the project. Store decisions, current evidence boundaries, unresolved work and recovery procedures in a [shared Git index](../../notes/README.md). Preserve distinct private bindings and one accountable supervisor. Use a serialized transfer with evidence and a published checkpoint. No transfer by inactivity or quota exhaustion. The engineering supervisor and the application's editorial roles remain separate. This does not change hosting, access or acquisition authority.
