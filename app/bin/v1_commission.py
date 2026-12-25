@@ -64,7 +64,7 @@ def _prepare(source):
         require(not re.search(r"[\x00-\x08\x0b\x0c\x0e-\x1f\x7f-\x9f\ud800-\udfff]", value),
                 "Invalid control character or Unicode text.")
     raw = passage.encode("utf-8")
-    require(len(raw) <= MAX_SOURCE_BYTES, "Passage exceeds the W07 byte limit.")
+    require(len(raw) <= MAX_SOURCE_BYTES, "Passage exceeds the byte limit of one work.")
     return dict(source=title, edition=edition, locator=locator, origin=origin, custody="retained",
                 digest=hashlib.sha256(raw).hexdigest(), rights=RIGHTS), assessment, raw
 

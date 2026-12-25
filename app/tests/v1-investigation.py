@@ -110,7 +110,7 @@ class Adverse(unittest.TestCase):
         self.assertEqual(receipt["document"], "page-hash")
         self.assertIn("Measurement", study.evidence_passage(receipt))
         self.assertIn("Season", study.evidence_passage(receipt))
-        for bad in (dict(note, segments=[]), dict(note, segments=[4]), dict(note, basis="x"*16384)):
+        for bad in (dict(note, segments=[]), dict(note, segments=[4]), dict(note, basis="x"*65536)):
             self.assertFalse(study.bind_notes([bad], [event]))
         self.assertIsNone(study.address("https://127.0.0.1/"))
 

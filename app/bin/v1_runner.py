@@ -16,9 +16,11 @@ from live_provider import live_provider
 from v1_core import Problem, canonical, digest, field, identifier, require
 
 
-# At most half the one MiB model envelope is reserved for retained passages.
 MAX_SOURCES = 32
-MAX_SOURCE_BYTES = 16384
+# The one limit for the cited fragments of a work, from the author to publication. An author can cite 60,000 bytes.
+MAX_SOURCE_BYTES = 65536
+# An author opens at most ten new works. The adapter still refuses any request above its one MiB envelope.
+MAX_PASSAGES_BYTES = 10 * MAX_SOURCE_BYTES
 MAX_SECONDS = 285
 SHUTDOWN_SECONDS = 8
 HEARTBEAT_SECONDS = 5
@@ -272,7 +274,7 @@ class Runner:
         return min(self.expires, integer(result, "validUntil"))
 
     def sources_for_use(self):
-        projected = []
+        projected, total = [], 0
         uses = ["retrieve", "cite"] + (["model"] if self.mode == "codex" else [])
         for ref in self.sources:
             require(self.now() < self.expires, "Attempt expired.", 409)
@@ -284,6 +286,8 @@ class Runner:
                     "Restricted source authorization is unavailable.", 403)
             passage = field(result["source"], "text", MAX_SOURCE_BYTES)
             require(len(passage.encode("utf-8")) <= MAX_SOURCE_BYTES, "Source projection exceeds the limit.")
+            total += len(passage.encode("utf-8"))
+            require(total <= MAX_PASSAGES_BYTES, "Source projections exceed the total limit.")
             projected.append(dict(ref, grantId=identifier(result.get("grantId")), text=passage))
         return projected
 
