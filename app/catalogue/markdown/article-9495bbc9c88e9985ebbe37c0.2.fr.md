@@ -48,4 +48,3 @@ Du côté bolivien, le Katari transporte des eaux usées de l’agglomération d
 
 - [Fiche structurée (JSON)](record.json)
 - [Historique (JSON)](history.json)
-- [Version 1](revisions/1/README.md)

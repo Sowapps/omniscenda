@@ -107,7 +107,7 @@
     "documents": {
       "2": {
         "fr": {
-          "sha256": "cbe43f5c21be5682b2643ab2f11cbf90ced8df3c8766e8cd6027679a0a17a52b",
+          "sha256": "6eb588fa55ad4477a81280a74ca956c535ce6578713184f9dfad59301a08dcf3",
           "links": {
             "../../../../../README.md": [
               "catalogue"
@@ -123,11 +123,6 @@
             "history.json": [
               "history",
               "article-8fc26da5f7ac02028fd4fc69"
-            ],
-            "revisions/1/README.md": [
-              "revision",
-              "article-8fc26da5f7ac02028fd4fc69",
-              1
             ]
           }
         }

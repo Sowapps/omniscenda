@@ -170,9 +170,8 @@ class Navigation:
                 history = [_link(page, base + "record.json", "Fiche structurée (JSON)"),
                            _link(page, base + "history.json", "Historique (JSON)")]
                 for old in reversed(row["versions"]):
-                    # Only the filtered history can show a partially supported revision.
-                    prior = {source["id"] for source in old["sources"]}
-                    if prior & current_sources and prior - current_sources:
+                    # Only the filtered history can show a revision whose evidence was replaced, even entirely.
+                    if {source["id"] for source in old["sources"]} - current_sources:
                         continue
                     revision = old["revision"]
                     archive = self.revision_path(base, revision) + "README.md"
