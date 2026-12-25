@@ -197,8 +197,11 @@ def live(client, thread, project):
             (doubtful if answer is None else found).append(int(process.name))
     if doubtful and not found:
         raise ValueError('Cannot identify the conversation of '+client+' process '+str(doubtful[0])+'. Check it first.')
-    # Prefer the client opened last when an older one was left suspended.
-    return sorted(found, key=lambda pid: int((fields(pid) or ['0']*20)[19]), reverse=True)
+    # Prefer a client in use, then the one opened last. A suspended one must not come back beside it.
+    def rank(pid):
+        status = fields(pid) or ['T']+['0']*19
+        return status[0] != 'T', int(status[19])
+    return sorted(found, key=rank, reverse=True)
 
 
 def fields(pid):
@@ -216,10 +219,10 @@ def rejoin(directory, client, thread):
         return None
     if set(clients) & set(lineage(os.getpid())):
         raise ValueError('This command runs inside the session it would open.')
-    for pid in clients:
-        # Same terminal: the client is suspended or in the background. Bring it back.
-        if fields(pid)[3:5] == fields(os.getpid())[3:5]:
-            return [sys.executable,'-IB',str(ROOT/'scripts/dev/agents/foreground.py'),str(pid)]
+    pid = clients[0]
+    # Same terminal: the client is suspended or in the background. Bring it back.
+    if fields(pid)[3:5] == fields(os.getpid())[3:5]:
+        return [sys.executable,'-IB',str(ROOT/'scripts/dev/agents/foreground.py'),str(pid)]
     servers = [*Path(os.getenv('TMUX_TMPDIR') or '/tmp', 'tmux-'+str(os.getuid())).glob('*'), *directory.glob('*.sock')]
     for socket in servers:
         try:
@@ -230,13 +233,14 @@ def rejoin(directory, client, thread):
         except (OSError, sp.TimeoutExpired):
             continue
         panes = {int(line.split()[0]): line.split()[1:] for line in listed.stdout.splitlines()}
-        pid, shell = next(((pid, p) for pid in clients for p in lineage(pid) if p in panes), (None, None))
-        if pid is None:
+        shell = next((p for p in lineage(pid) if p in panes), None)
+        if shell is None:
             continue
         target = panes[shell]
         # Suspended in another terminal, whose shell is waiting for a command: continue it from there.
+        # Leave any scrolling mode first, or tmux would take the command as its own shortcuts.
         status = fields(pid)
-        wake = (['send-keys','-t',target[1],'C-u',shlex.join(['bash',str(ROOT/'scripts/dev/adp.sh')]),'Enter',';']
+        wake = (['copy-mode','-q','-t',target[1],';','send-keys','-t',target[1],'C-u',shlex.join(['bash',str(ROOT/'scripts/dev/adp.sh')]),'Enter',';']
                 if status and status[0] == 'T' and status[5] == str(shell) else [])
         here = next((panes[p] for p in lineage(os.getpid()) if p in panes), None)
         if here and here[0] == target[0]:

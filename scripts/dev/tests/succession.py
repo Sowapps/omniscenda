@@ -307,9 +307,38 @@ with tempfile.TemporaryDirectory() as work:
         until(lambda:front(first) and quiet('list-clients','-F','#{client_session}')=='same')
         quiet('detach-client','-s','same')
         assert finish()[0]==0
-        # The client opened last wins over an older one left suspended.
+        # The same when that terminal was left scrolled back: the command must reach its shell.
         keys('C-z')
         until(lambda:status(first)[0]=='T')
+        quiet('copy-mode','-t','=same:')
+        until(lambda:quiet('display-message','-p','-t','=same:','#{pane_in_mode}')=='1')
+        child,finish=terminal()
+        until(lambda:front(first) and quiet('list-clients','-F','#{client_session}')=='same')
+        quiet('detach-client','-s','same')
+        assert finish()[0]==0
+        # A client in use elsewhere is shown. The one suspended here must stay suspended.
+        keys('C-z')
+        until(lambda:status(first)[0]=='T')
+        sp.run([*tmux,'new-session','-d','-s','lead',*running],env=env,check=True)
+        used=until(lambda:next((p for p in clients() if p!=first),None))
+        def elsewhere(*suspended):
+            keys('bash scripts/dev/adp.sh','Enter')
+            until(lambda:quiet('list-clients','-F','#{client_session}')=='lead')
+            assert status(used)[0]!='T' and all(status(p)[0]=='T' for p in suspended)
+            quiet('detach-client','-s','lead')
+            until(lambda:not quiet('list-clients'))
+        elsewhere(first)
+        # Even when the suspended one was opened last.
+        keys(shlex.join(running),'Enter')
+        late=until(lambda:next((p for p in clients() if p not in (first,used)),None))
+        until(lambda:front(late))
+        keys('C-z')
+        until(lambda:status(late)[0]=='T')
+        elsewhere(first,late)
+        for pid in (used,late):
+            os.kill(pid,9)
+        until(lambda:clients()==[first])
+        # The client opened last wins over an older one left suspended.
         time.sleep(.3)
         keys(shlex.join(running),'Enter')
         second=until(lambda:next((p for p in clients() if p!=first),None))
