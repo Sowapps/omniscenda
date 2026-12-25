@@ -21,7 +21,7 @@ import unicodedata
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "app/bin"))
 
-MINUTES, TOKENS, CLINICAL = 15, 1_500_000, 1_000_000
+MINUTES, TOKENS = 15, 1_500_000
 DELIVERY = 180  # Seconds kept for the checks and the two merges.
 CHECKS = 150    # Seconds for every reader check together.
 ROUNDS = 40     # Technical ceiling of the ledger. Time and tokens are the real limits.
@@ -372,7 +372,7 @@ def main():
         revision = Revision(article, started)
         with lock(revision.folder / "run.lock", "this article is already being revised"):
             revision.progress(f'{article["title"]}, revision {article["revision"]}')
-            home, study = revision.edit(args.minutes, CLINICAL if revision.clinical() else TOKENS)
+            home, study = revision.edit(args.minutes, TOKENS)
             number = revision.deliver(home, study)
             late = time.time() - started > args.minutes * 60
             print(f'DELIVERED {article["title"]}, revision {number} on main' + (f", AFTER the limit of {args.minutes} minutes" if late else ""))

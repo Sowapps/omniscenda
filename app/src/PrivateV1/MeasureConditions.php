@@ -79,8 +79,13 @@ final class MeasureConditions
         // Lake Huron
         'article-d99146fcd691b7c78f901bae' => [
             '229 m',
-            'article-d99146fcd691b7c78f901bae:1:source-874c2dba0f0f18453cb90a90',
-            'Le lac Huron est l’un des Grands Lacs d’Amérique du Nord. Sa profondeur maximale à basses eaux est de 229 m.',
+            [
+                'article-d99146fcd691b7c78f901bae:1:source-874c2dba0f0f18453cb90a90' =>
+                    'e1c8ccb665d5e96c789e87fbeee6a659309129de4e62109a79414c1adafdd96d',
+                'article-d99146fcd691b7c78f901bae:2:source-874c2dba0f0f18453cb90a90' =>
+                    '5274d5aa705fb944ed4621360e5ee1123d765de4f6003357eacacb585d854bf9',
+            ],
+            null,
         ],
         // Lake Erie
         'article-b6f72af825c7832a1e3e4e38' => [
