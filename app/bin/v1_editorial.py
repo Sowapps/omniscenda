@@ -670,17 +670,19 @@ def cycle(study, team, config, budget, *, invoke=None, original=None, existing=F
         else:
             mechanical = None
         present = [r for r in OPINIONS if any(s["role"] == r and s["candidate"] == sig for s in ledger["steps"])]
-        corrected = any(s["role"] == "author" and s["candidate"] == sig for s in ledger["steps"])
-        if not mechanical and not corrected:
+        corrected = next((s for s in ledger["steps"] if s["role"] == "author" and s["candidate"] == sig), None)
+        if corrected and corrected.get("promptVersion", 1) >= 7:
+            mechanical = corrected["mechanical"]  # Replay the defect its author actually received.
+        elif not mechanical and not corrected:
             mechanical = unavailable(study, view)
         # A recorded correction already answered the opinions of its time. An invalid draft goes back to its author.
         roles = present if corrected or mechanical else OPINIONS
         missing = [r for r in roles if r not in present]
-        if missing:
-            if spent(ledger) + len(missing) > budget:
-                return hold(study, "review-pending" if "reviewer" in missing else "validation-pending")
-            if limit := exhausted(study, len(missing)):
-                return hold(study, limit)
+        if missing and spent(ledger) + len(missing) > budget:
+            return hold(study, "review-pending" if "reviewer" in missing else "validation-pending")
+        unanswered = missing + [s["role"] for s in ledger["steps"] if s["candidate"] == sig and s["role"] in roles and not s["turns"]]
+        if unanswered and (limit := exhausted(study, len(unanswered))):
+            return hold(study, limit)
         verdicts = opinions(study, view, roles, original, invoke)
         if None in verdicts.values():
             return hold(study, "incomplete-findings")
@@ -697,7 +699,7 @@ def cycle(study, team, config, budget, *, invoke=None, original=None, existing=F
                                and s["candidate"] == sig), None)
             if not correction and spent(ledger) >= budget:
                 return hold(study, "correction-required")
-            if not correction and (limit := exhausted(study, 1)):
+            if not (correction and correction["turns"]) and (limit := exhausted(study, 1)):
                 return hold(study, limit)
             perform(study, view, "author", original, invoke, dict(editorial=verdicts, mechanical=mechanical))
             step = correction or ledger["steps"][-1]

@@ -244,8 +244,9 @@ class ResearchDesk:
         size = 0
         for i,(locator,text) in sorted(enumerate(page["paragraphs"]), key=score, reverse=True):
             ref = key + "-" + str(i)
-            limit = 10500 if ref in self.priority.get(key, ()) else room
-            if size + len(text.encode()) > limit or len(passages) >= 14:
+            # Every cited passage must reach its reader. Only the surrounding context is trimmed.
+            cited = ref in self.priority.get(key, ())
+            if size + len(text.encode()) > (60_000 if cited else room) or (len(passages) >= 14 and not cited):
                 continue
             passages[ref] = text
             self.sent[ref] = (key, i)

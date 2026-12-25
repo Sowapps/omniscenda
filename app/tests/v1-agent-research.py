@@ -152,6 +152,18 @@ class Connector(unittest.TestCase):
             self.assertIn("limit",desk.read("PMC13","study",{})["error"])
             self.assertEqual(obtain.call_count,2)
 
+    def test_every_cited_passage_is_supplied(self):
+        study=SimpleNamespace(identity=dict(title="Test"),save=lambda **kw:None,library=research.Library())
+        study.library.pages["PMC1"]=dict(url="u",document="d",accessed="2026",title="T",license=["l"],bibliography=dict(pmc="PMC1"),
+                                         paragraphs=[(f"p{i}","word "*300) for i in range(30)])
+        desk=research.ResearchDesk(study)
+        cited={f"PMC1-{i}":["p","t"] for i in range(20)}
+        desk.assign({"PMC1":dict(url="u",passages=cited)})
+        row,=json.loads(desk.supplement.partition("\n[")[2].join(("[","")))
+        self.assertLessEqual(set(cited),set(row["passages"]))
+        self.assertLess(len(row["passages"]),24)
+        self.assertTrue(desk.history[0]["ok"])
+
     def test_isolated_rpc(self):
         desk = SimpleNamespace(dispatch=lambda tool,args: {"results":[]})
         turn = adapter._Turn("t", research=desk)

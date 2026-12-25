@@ -78,6 +78,7 @@ class Command(unittest.TestCase):
         self.enterContext(patch.object(revise.Revision, "study", lambda s, home: self.studies.get(str(home))))
         self.enterContext(patch.object(revise.Revision, "investigate", self.investigate))
         self.enterContext(patch.object(revise.Revision, "synchronize", self.synchronize))
+        self.check = revise.Revision.check
         self.enterContext(patch.object(revise.Revision, "check", lambda s, checkout: None))
         self.answers = []
 
@@ -192,6 +193,13 @@ class Command(unittest.TestCase):
         self.git("checkout", "-q", "main")
         self.assertIn("develop holds another change", self.launch()[1])
         self.assertEqual(self.shown("origin/main"), 1)
+        # The same refusal applies to a file this article could have changed.
+        self.git("checkout", "-q", "-b", "same", "other~1")
+        self.file.write_text(json.dumps(dict(record(2), lead="Changed")))
+        self.git("commit", "-qam", "Other text"); self.git("push", "-q", "-f", "origin", "same:develop")
+        self.git("checkout", "-q", "main")
+        self.assertIn("develop holds another change", self.launch()[1])
+        self.assertEqual(self.shown("origin/main"), 1)
         self.git("push", "-q", "-f", "origin", "other~1:develop")
         self.assertEqual(self.launch()[0], 0)
         self.assertEqual(self.shown("origin/main"), 2)
@@ -203,6 +211,22 @@ class Command(unittest.TestCase):
         self.assertIn("6 turn(s) not measured", out)
         self.answers = []
         self.assertIn("token limit reached", self.launch()[1])
+
+    def test_a_blocked_check_is_a_failure(self):
+        revision = revise.Revision(record(1), time.time(), say=lambda *a, **k: None)
+        (self.root / "app/vendor").mkdir(parents=True)
+        (self.root / "tools/dev").mkdir(parents=True); (self.root / "app/tests").mkdir()
+        scripts = ["tools/dev/docs.py", "tools/dev/knowledge.py", *(f"app/tests/v1-{name}.py" for name in revise.SUITES)]
+        for name in scripts:
+            (self.root / name).write_text("pass")
+        with patch.object(revise, "git", return_value=""), patch.object(revise, "CHECKS", 2):
+            self.check(revision, self.root)
+            (self.root / scripts[-1]).write_text("import time; time.sleep(60)")
+            with self.assertRaisesRegex(revise.Stop, "timed out"):
+                self.check(revision, self.root)
+            (self.root / scripts[-1]).write_text("raise SystemExit('broken')")
+            with self.assertRaisesRegex(revise.Stop, "broken"):
+                self.check(revision, self.root)
 
     def test_one_run_per_article(self):
         folder = self.root / "local/state/revisions" / (KEY + "-r1")

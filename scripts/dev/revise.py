@@ -21,6 +21,7 @@ sys.path.insert(0, str(ROOT / "app/bin"))
 
 MINUTES, TOKENS = 15, 1_500_000
 DELIVERY = 180  # Seconds kept for the checks and the two merges.
+CHECKS = 150    # Seconds for every reader check together.
 ROUNDS = 40     # Technical ceiling of the ledger. Time and tokens are the real limits.
 RETRY = {"correction-required", "review-pending", "validation-pending", "incomplete-inspection", "incomplete-findings"}
 SUITES = ("wiki", "overlay-citations", "enrichment-intro", "project")
@@ -219,11 +220,14 @@ class Revision:
                 return self.finish(checkout, number)
             merged = self.published("origin/develop", number)
             waiting = git("diff", "--name-only", "origin/main", "origin/develop").splitlines()
-            need(self.belongs(waiting) if merged else not waiting, "develop holds another change that is not on main yet")
+            # A resumed delivery promotes only the exact tree that passed the checks.
+            exact = merged and self.state.get("checked") == git("rev-parse", "origin/develop^{tree}")
+            need(exact or not waiting, "develop holds another change that is not on main yet")
             if not merged:
                 self.clean(checkout, branch)
                 commit = self.synchronize(home, checkout, branch, identifier)
                 self.check(checkout)
+                self.save(checked=git("rev-parse", commit + "^{tree}"))
                 git("push", "-q", "--force-with-lease", "-u", "origin", branch, cwd=checkout)
                 self.merge(branch, "develop", commit, title, body)
             head = git("rev-parse", "origin/develop")
@@ -270,13 +274,15 @@ class Revision:
                     **{name: [sys.executable, "-IB", f"app/tests/v1-{name}.py"] for name in SUITES}}
         running = {name: sp.Popen(command, cwd=checkout, stdout=sp.PIPE, stderr=sp.STDOUT, text=True)
                    for name, command in commands.items()}
-        failed = []
+        failed, limit = [], time.monotonic() + CHECKS
         for name, process in running.items():
             try:
-                output, _ = process.communicate(timeout=150)
+                output, _ = process.communicate(timeout=max(1, limit - time.monotonic()))
             except sp.TimeoutExpired:
                 process.kill()
-                output = "timed out"
+                process.communicate()
+                failed.append(name + ": timed out")
+                continue
             if process.returncode:
                 failed.append(name + ": " + (output.strip().splitlines() or ["failed"])[-1][:200])
         need(not failed, "reader checks failed, " + "; ".join(failed))
