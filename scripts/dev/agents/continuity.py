@@ -2,6 +2,7 @@
 import json
 from pathlib import Path
 import re
+import subprocess as sp
 import sys
 from urllib.parse import unquote
 
@@ -11,6 +12,37 @@ ROOT = Path(__file__).resolve().parents[3]
 def require(test, message):
     if not test:
         raise ValueError(message)
+
+
+def inventory(text, folder, records):
+    """The checkpoint is a floor. Later deliveries add articles and revisions without editing it."""
+    count, = re.findall(r'^(\d+) current records at this baseline\.', text, re.M)
+    require(len(records) >= int(count), 'Records missing since the checkpoint')
+    entries = re.findall(r'\]\(([^)]+/record.json)\) \| (\d+) \|', text)
+    require(entries and len(entries) == text.count('/record.json)'), 'Missing revision evidence')
+    for link, rev in entries:
+        path = (folder/link).resolve()
+        require(path in records and json.loads(path.read_bytes())['revision'] >= int(rev),
+                'Article older than in the checkpoint')
+    return len(entries)
+
+
+def preserved(root):
+    """Compare with the delivered catalogue this branch starts from. Nothing published may vanish or go back."""
+    git = lambda *args: sp.run(['git', '-C', str(root), *args], capture_output=True, text=True)
+    base = git('merge-base', 'HEAD', 'origin/main')
+    if base.returncode:
+        return False  # A copy without the delivery history keeps the checkpoint floor alone.
+    base = base.stdout.strip()
+    changes = git('diff', '--no-renames', '--name-status', '--diff-filter=DMT', base, '--', 'knowledges')
+    require(not changes.returncode, 'Catalogue comparison unavailable')
+    for row in changes.stdout.splitlines():
+        status, path = row.split('\t', 1)
+        if re.fullmatch(r'knowledges/(?:[0-9a-f]{2}/){4}article-[0-9a-f]{24}/record\.json', path):
+            require(status != 'D' and (root/path).is_file(), 'Published record removed')
+            before = json.loads(git('show', f'{base}:{path}').stdout)['revision']
+            require(json.loads((root/path).read_bytes())['revision'] >= before, 'Published record moved back')
+    return True
 
 
 def check(root):
@@ -40,16 +72,11 @@ def check(root):
     text = snapshot.read_text()
     for heading in ['Delivered', 'Paused', 'Environments and unknowns', 'Next action']:
         require('\n## '+heading+'\n' in text, 'Missing checkpoint section '+heading)
-    count, = re.findall(r'^(\d+) current records at this baseline\.', text, re.M)
     records = list((root/'knowledges').glob('*/*/*/*/*/record.json'))
-    require(len(records) == int(count), 'Inventory changed. Reconcile the checkpoint')
-    entries = re.findall(r'\]\(([^)]+/record.json)\) \| (\d+) \|', text)
-    require(entries and len(entries) == text.count('/record.json)'), 'Missing revision evidence')
-    for link, rev in entries:
-        path = (snapshot.parent/link).resolve()
-        require(path in records and json.loads(path.read_bytes())['revision'] == int(rev),
-                'Stale article revision in checkpoint')
-    print(f'PASS public recovery · {len(paths)} notes · {count} records · {len(entries)} pinned editions')
+    pinned = inventory(text, snapshot.parent, records)
+    compared = preserved(root)
+    print(f'PASS public recovery · {len(paths)} notes · {len(records)} records · {pinned} pinned editions · '
+          + ('delivered catalogue preserved' if compared else 'no delivery history to compare'))
 
 
 if __name__ == '__main__':
