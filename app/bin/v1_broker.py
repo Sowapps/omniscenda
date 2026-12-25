@@ -15,6 +15,9 @@ from v1_roles import check_retirement
 from v1_programmes import CAMPAIGN_ROLES, campaign_plan
 import v1_workers as workers
 
+# Every cited fragment of one work together. An author can cite up to 60,000 bytes of it.
+PASSAGE_BYTES = 65536
+
 
 def passage(ctx, item):
     folder = storage_path(ctx.home / "passages")
@@ -27,8 +30,8 @@ def passage(ctx, item):
         with os.fdopen(fd, "rb") as stream:
             info = os.fstat(fd)
             require(stat.S_ISREG(info.st_mode) and info.st_nlink == 1 and info.st_uid == os.geteuid()
-                    and not info.st_mode & 0o077 and 0 < info.st_size <= 16384, "Invalid passage.", 409)
-            raw = stream.read(16385)
+                    and not info.st_mode & 0o077 and 0 < info.st_size <= PASSAGE_BYTES, "Invalid passage.", 409)
+            raw = stream.read(PASSAGE_BYTES + 1)
             require(hashlib.sha256(raw).hexdigest() == key, "Passage digest changed.", 409)
             return raw.decode("utf-8")
     except (OSError, UnicodeError):

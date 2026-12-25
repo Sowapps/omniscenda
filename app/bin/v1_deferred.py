@@ -45,9 +45,11 @@ def key(value):
 
 
 def attempted(actions):
-    """Map each address or identifier really submitted to its document, whether or not the publisher answered."""
+    """Map each address or identifier really submitted to its document, whether or not the publisher answered.
+    An address that OS never asked, because its site was silent, proves nothing."""
     return {event[field]: event["document"] for event in actions
             if event.get("tool") == "os_read" and isinstance(event.get("document"), str)
+            and not (event.get("attempts") and all("site-not-answering" in (row.get("errors") or {}) for row in event["attempts"]))
             for field in ("requested", "document") if isinstance(event.get(field), str)}
 
 

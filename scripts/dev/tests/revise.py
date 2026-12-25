@@ -161,6 +161,15 @@ class Command(unittest.TestCase):
         self.assertIn(str(revise.TOKENS - 1000), self.calls[-1][2])
         self.assertIn("Tokens 1,300", out)
 
+    def test_an_interrupted_repair_resumes_the_same_text(self):
+        self.answers = [dict(phase="research", turns=[turn("failed", 1000, failure="timeout")],
+                             editorial=dict(steps=[], retired=[dict(role="author", rejection="selection", turns=[turn()])]))]
+        self.assertIn("NOT DELIVERED", self.launch()[1])
+        self.answers = [self.accepted()]
+        code, out = self.launch()
+        self.assertEqual(code, 0, out)
+        self.assertEqual(self.calls[0][0], self.calls[-1][0])
+
     def test_an_interrupted_delivery_resumes_without_writing_again(self):
         self.answers = [self.accepted()]
         with patch.object(revise.Revision, "check", side_effect=revise.Stop("reader checks failed, wiki")):

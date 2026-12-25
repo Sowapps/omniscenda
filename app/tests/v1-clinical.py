@@ -32,40 +32,74 @@ class Clinical(unittest.TestCase):
         society = dict(PRIOR, brief=dict(commission=dict(PRIOR["brief"]["commission"], domain="general")))
         self.assertEqual(clinical.continuation(society, "Lombalgie"), clinical.continuation(PRIOR, "Lombalgie"))
 
-    def test_a_lookalike_or_general_site_is_returned_to_the_author(self):
-        clinical.check([dict(url=u) for u in ("https://www.has-sante.fr/x", "https://pmc-oa-opendata.s3.amazonaws.com/PMC1.1/PMC1.1.xml",
-                                             "https://www.ncbi.nlm.nih.gov/books/NBK1/")])
-        for address in ("https://fr.wikipedia.org/wiki/Lombalgie", "https://who.int.example.org/", "https://notnih.gov/", "https://clinic.example.com/"):
-            with self.assertRaisesRegex(WritingDefect, "Replace these sources"):
-                clinical.check([dict(url=address)])
+    def test_the_best_source_is_preferred_and_another_is_noted_never_refused(self):
+        for address, expected in (("https://www.has-sante.fr/x", True), ("https://pmc-oa-opendata.s3.amazonaws.com/PMC1.1/PMC1.1.xml", True),
+                                  ("https://www.ebi.ac.uk/europepmc/webservices/rest/PMC1/fullTextXML", True), ("https://www.ebi.ac.uk/other", False),
+                                  ("https://who.int.example.org/", False), ("https://notnih.gov/", False)):
+            self.assertEqual(clinical.recognized(address), expected, address)
+        who = dict(url="https://www.who.int/a", bibliography=dict(key="web-1"))
+        university = dict(url="https://archives.uness.fr/a", bibliography=dict(key="web-2"))
+        clinical.check([who, university])
+        self.assertEqual(clinical.reliability([who, university]), {"web-1": "recognized", "web-2": "other"})
+        with self.assertRaisesRegex(WritingDefect, "at least one"):
+            clinical.check([university])
 
-    def test_an_unrecognized_publisher_is_refused_before_it_is_opened(self):
+    def test_reliability_is_noted_and_a_silent_site_is_left_alone(self):
         from types import SimpleNamespace
         from unittest.mock import patch
-        def page(host_urls, public=False):
-            address = host_urls[1][0]
-            return [dict(url=address.replace("moved.who.int", "clinic.example.com").replace("doi.org/10.1/x", "www.thelancet.com/x"), document="d", accessed="2026", title="T", license=[],
-                         bibliography={}, paragraphs=[("p", "text")])], {}, []
-        def desk(state):
-            study = SimpleNamespace(identity=dict(title="Lombalgie"), save=lambda **kw: None)
-            return research.ResearchDesk(study).restrict(state)
-        strict, open_desk = desk(dict(clinical=clinical.standing())), desk({})
-        with patch.object(research, "load_host", side_effect=page) as load, \
+        def load(item, public=False):
+            host, (address,), _ = item
+            if host == "slow.example.org":
+                return [], {"transport-timeout": 1}, []
+            if address.endswith("missing"):
+                return [], {"http-404": 1}, []
+            return [dict(url=address, document="d", accessed="2026", title="T", license=[], bibliography={}, paragraphs=[("p", "text")])], {}, []
+        study = SimpleNamespace(identity=dict(title="Lombalgie"), save=lambda **kw: None)
+        strict, plain = research.ResearchDesk(study).grade(dict(clinical=clinical.standing())), research.ResearchDesk(study).grade({})
+        with patch.object(research, "load_host", side_effect=load) as calls, \
                 patch.object(research, "public_address", side_effect=lambda url: (url.split("/")[2], url)):
-            read = lambda target, url: target.dispatch("os_read", dict(document=url, focus="dos"))
-            self.assertIn("not admitted", read(strict, "https://fr.wikipedia.org/wiki/Dos")["error"])
-            load.assert_not_called()
-            self.assertIn("passages", read(strict, "https://www.who.int/a"))
-            self.assertIn("not admitted", read(strict, "https://moved.who.int/a")["error"])
-            self.assertIn("passages", read(strict, "https://doi.org/10.1/x"))
-            self.assertEqual(len(strict.reads), 2)
-            self.assertEqual([row["ok"] for row in strict.history], [False, True, False, True])
-            # A refusal before opening is not an attempt to find a missing fact.
+            read = lambda desk, url: desk.dispatch("os_read", dict(document=url, focus="dos"))
+            self.assertEqual(read(strict, "https://www.who.int/a")["reliability"], "recognized")
+            self.assertEqual(read(strict, "https://archives.uness.fr/a")["reliability"], "other")
+            self.assertEqual([row["reliability"] for row in strict.history], ["recognized", "other"])
+            self.assertNotIn("reliability", read(plain, "https://www.who.int/a"))
+            # One short wait for the site, then no request at all. An answer, even negative, is not silence.
+            calls.reset_mock()
+            self.assertIn("error", read(strict, "https://slow.example.org/a"))
+            self.assertIn("site-not-answering", str(read(strict, "https://slow.example.org/b")))
+            self.assertEqual(calls.call_count, 1)
             from v1_deferred import attempted
-            self.assertNotIn("https://fr.wikipedia.org/wiki/Dos", attempted(strict.history))
-            self.assertIn("passages", read(open_desk, "https://fr.wikipedia.org/wiki/Dos"))
-        clinical.check([dict(url="https://www.ebi.ac.uk/europepmc/webservices/rest/PMC1/fullTextXML")])
-        self.assertFalse(clinical.recognized("https://www.ebi.ac.uk/other"))
+            self.assertIn("https://slow.example.org/a", attempted(strict.history))
+            self.assertNotIn("https://slow.example.org/b", attempted(strict.history))
+            # Works already cited: the silent site is asked once more for all of them, and never after a 429.
+            cited = {f"web-{n}": dict(url=f"https://slow.example.org/{n}") for n in range(4)}
+            for reason, asked in (("transport-timeout", 1), ("http-429", 0)):
+                library = research.Library()
+                library.silent["slow.example.org"] = reason
+                calls.reset_mock()
+                for _ in range(3):
+                    research.stock(library, cited, "Lombalgie")
+                self.assertEqual(calls.call_count, asked, reason)
+            # The archive of studies follows the same rule after two lost exchanges, at once after a 429.
+            for reason, asked in (("transport-timeout", 2), ("http-429", 1)):
+                library, seen = research.Library(), []
+                def refuse(item, public=False):
+                    seen.append(item[0])
+                    return [], {reason: 1}, []
+                with patch.object(research, "load_host", side_effect=refuse):
+                    desk = research.ResearchDesk(SimpleNamespace(identity=dict(title="Lombalgie"), save=lambda **kw: None, library=library))
+                    for n in range(1, 7):
+                        read(desk, f"PMC{n}")
+                self.assertEqual([seen.count(research.literature.ARCHIVE), seen.count(research.literature.HOST)], [asked, asked], reason)
+            self.assertIn("error", read(strict, "https://www.who.int/missing"))
+            self.assertIn("passages", read(strict, "https://www.who.int/b"))
+
+    def test_recorded_requests_keep_their_wording(self):
+        for text in (clinical.AUTHOR, clinical.REVIEW):
+            self.assertEqual(clinical.rules(text, 8), text)
+            self.assertIn(clinical.STRICT, text)
+            self.assertNotIn(clinical.STRICT, clinical.rules(text, 9))
+            self.assertIn("never rests on a source marked other alone", clinical.rules(text, 9))
 
     def test_every_role_receives_the_clinical_rules_only_for_such_a_subject(self):
         answer = dict(lead=dict(text="x", references=["a"]), sections=[], limits=[], sources=[], deferred=[])
@@ -80,13 +114,13 @@ class Clinical(unittest.TestCase):
         self.assertEqual(json.loads(first)["leads"]["addresses"], ["https://www.who.int/a"])
         self.assertNotIn("leads", json.loads(research.assignment(None, "Lac")[0]))
 
-    def test_a_correction_cannot_bring_in_a_general_site(self):
+    def test_a_correction_cannot_leave_only_other_sources(self):
         from unittest.mock import patch
         view = dict(clinical=clinical.standing(), agentDocuments=[], agentActions=[], turns=[])
         with patch.object(editorial, "signature", return_value="same"), \
                 patch.object(editorial, "settled", return_value=dict(reply={})), \
                 patch.object(editorial.research, "selected_documents", return_value=[dict(url="https://fr.wikipedia.org/wiki/Dos")]):
-            with self.assertRaisesRegex(WritingDefect, "Replace these sources"):
+            with self.assertRaisesRegex(WritingDefect, "at least one"):
                 editorial.revised(deepcopy(view), dict(role="author", candidate="same"))
 
 
