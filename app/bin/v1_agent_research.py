@@ -41,6 +41,7 @@ class ResearchDesk:
         self.query = None
         self.native = set()
         self.priority = {}
+        self.aliases = {}
 
     def observe_search(self, identifier):
         if isinstance(identifier, str) and identifier:
@@ -112,7 +113,8 @@ class ResearchDesk:
                     key = requested
                 else:
                     _, requested = public_address(requested)
-                    key = "web-" + digest(requested)[:16]
+                    # A cited page is known by its first address and offered at its final one.
+                    key = self.aliases.get(requested) or "web-" + digest(requested)[:16]
                 event.update(requested=requested)
                 result = self.read(key, focus, event)
             else:
@@ -351,6 +353,7 @@ def evidence_package(history, turn, documents):
     from v1_research import evidence_passage
     listed = set()
     reads = {}
+    finals = {}
     for event in history:
         if not event.get("ok"):
             continue
@@ -364,9 +367,11 @@ def evidence_package(history, turn, documents):
             if requested is None:
                 require(key in listed, "No prior discovery.", 409)
             elif key.startswith("web-"):
-                require(key == "web-" + digest(requested)[:16]
+                # The final address of an earlier confirmed read designates the same source.
+                require((key == "web-" + digest(requested)[:16] or finals.get(requested) == key)
                         and public_address(requested)[0] == public_address(event["address"])[0],
                         "Unconfirmed public source.", 409)
+                finals.setdefault(event["address"], key)
             else:
                 require(requested == key, "Unconfirmed source.", 409)
             for ref, proof in event["segments"].items():
