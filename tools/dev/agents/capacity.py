@@ -80,6 +80,10 @@ def reserve(issue):
     with (STATE/f'{issue}.mission').open('a') as mission:
         with (STATE/'dispatch.lock').open('a') as registry:
             fcntl.flock(registry,fcntl.LOCK_EX)
+            folder = STATE.parents[1]/'supervisor'
+            if any(os.path.lexists(folder/name) for name in ('thread','transfers.json','transferred','claude-lead.json')):
+                import succession
+                succession.require_caller(*succession.holder(folder))
             check(report())
             if locked(STATE/f'{issue}.worker'):
                 raise ValueError('Mission worker is still running.')

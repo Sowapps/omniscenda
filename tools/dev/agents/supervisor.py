@@ -1,4 +1,4 @@
-"""Start a new Omniscenda supervisor once and pin the resulting local conversation."""
+"""Resume the designated Omniscenda supervisor without copying conversations."""
 import argparse
 import fcntl
 import json
@@ -12,6 +12,8 @@ import threading
 import uuid
 
 OPS = Path(__file__).resolve().parent
+sys.path.insert(0, str(OPS))
+import succession
 options = runpy.run_path(str(OPS/'codex-options.py'))['options']
 SUPERVISOR_EFFORT = ('-c', 'model_reasoning_effort="high"')
 
@@ -84,7 +86,11 @@ def interactive(command):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--status', action='store_true', help='Check binding without invoking a client')
+    action = parser.add_mutually_exclusive_group()
+    action.add_argument('--status', action='store_true', help='Identify the holder without invoking a client')
+    action.add_argument('--check-holder', action='store_true', help='Check the current client binding')
+    action.add_argument('--transfer', metavar='PLAN', help='Commit one reviewed handover')
+    action.add_argument('--standby', choices=succession.CLIENTS, help='Open the other client without transferring')
     args = parser.parse_args()
     root = Path.cwd()
     if not (root/'app/composer.json').is_file() or json.loads(
@@ -96,36 +102,60 @@ def main():
     path = folder/'thread'
     if path.is_symlink():
         raise ValueError('Unsafe conversation reference.')
-    if args.status:
-        if path.exists():
-            uuid.UUID(path.read_text().strip())
-            print('Configured')
-        else:
-            print('First launch pending')
-        return
     os.umask(0o077)
+    if args.transfer:
+        print('Holder:', succession.title(succession.transfer(folder, args.transfer)))
+        return
+    configured = path.exists() or any(os.path.lexists(folder / n)
+                                     for n in ('transfers.json', 'transferred', 'claude-lead.json'))
+    if args.status or args.check_holder:
+        if not configured and args.status:
+            print('First launch pending')
+            return
+        client, thread = succession.holder(folder)
+        if args.check_holder:
+            succession.require_caller(client, thread)
+        print('Holder:', succession.title(client))
+        return
     folder.mkdir(mode=0o700, parents=True, exist_ok=True)
     if folder.stat().st_uid != os.getuid() or folder.stat().st_mode & 0o077 or path.is_symlink():
         raise ValueError('Expected a private supervisor folder.')
     if not (sys.stdin.isatty() and sys.stdout.isatty()):
         raise ValueError('Run the supervisor in an interactive terminal.')
-    resume = ['codex','resume',*options('resume'),*SUPERVISOR_EFFORT,*display(),'--sandbox','workspace-write']
-    # Serialize only the initial binding. The interactive client receives no lock.
-    if not path.exists():
-        fd = os.open(folder/'initialize.lock', os.O_CREAT | os.O_RDWR | os.O_NOFOLLOW, 0o600)
-        with os.fdopen(fd, 'r+b') as guard:
-            fcntl.flock(guard, fcntl.LOCK_EX)
-            if not path.exists():
-                if sp.run(['codex','login','status'],capture_output=True,timeout=10).returncode:
-                    raise ValueError('Sign in to Codex on this host first.')
-                first(folder)
-    thread = str(uuid.UUID(path.read_text().strip()))
-    print('Ouverture de la conversation interactive…', flush=True)
-    return interactive([*resume,thread])
+    with succession.locked(folder):
+        if args.standby and not configured:
+            raise ValueError('Recover the original binding before preparing a standby.')
+        if not configured and not path.exists():
+            if sp.run(['codex','login','status'],capture_output=True,timeout=10).returncode:
+                raise ValueError('Sign in to Codex on this host first.')
+            first(folder)
+        client, thread = succession.holder(folder)
+        new = False
+        if args.standby:
+            if client == args.standby:
+                raise ValueError('Already the designated supervisor.')
+            client = args.standby
+            new = client == 'claude' and not os.path.lexists(folder/'claude-lead.json')
+            thread = succession.new_claude(folder) if new else succession.binding(folder, client)
+            print('Standby only. Check the handover before acting.', flush=True)
+        fd = os.open(folder/(client+'.interactive.lock'), os.O_CREAT|os.O_RDWR|os.O_NOFOLLOW, 0o600)
+        try:
+            fcntl.flock(fd, fcntl.LOCK_EX|fcntl.LOCK_NB)
+        except BlockingIOError:
+            raise ValueError('Session already open. Rejoin the existing terminal.') from None
+        os.set_inheritable(fd, True)
+        name = succession.title(client)
+        print(name, flush=True)
+        if client == 'claude':
+            os.environ.pop('CODEX_THREAD_ID', None)
+        command = (succession.claude_command(thread, new=new) if client == 'claude' else
+                   ['codex','resume',*options('resume'),*SUPERVISOR_EFFORT,*display(),
+                    '--sandbox','workspace-write', thread])
+    return interactive(command)
 
 
 if __name__ == '__main__':
     try:
         sys.exit(main())
-    except (ValueError, KeyError, OSError, sp.SubprocessError) as error:
+    except (ValueError, KeyError, TypeError, AttributeError, OSError, sp.SubprocessError) as error:
         sys.exit(str(error))

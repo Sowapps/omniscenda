@@ -1,5 +1,9 @@
 # Decision register
 
+## Supervisor continuity · 25 December 2026
+
+The operator requires reversible supervision independent of the model provider. A client conversation alone cannot carry the project. Store decisions, current evidence boundaries, unresolved work and recovery procedures in a [shared Git index](../../notes/README.md). Preserve distinct private bindings and one accountable supervisor. Use a serialized transfer with evidence and a published checkpoint. No transfer by inactivity or quota exhaustion. The engineering supervisor and the application's editorial roles remain separate. This does not change hosting, access or acquisition authority.
+
 Record the date, question, initiator, decision owner, reason, alternatives, scope and superseded behavior. Distinguish operator approval from engineering judgment and unresolved proposals. Cite the applicable revision or public review. Retain verbatim private instructions, individual review details and supporting receipts separately. Mark uncertainty rather than inventing an approval.
 
 | Date | Authority and decision | Reason and consequence |

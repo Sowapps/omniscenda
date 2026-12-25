@@ -133,6 +133,7 @@ if __name__ == "__main__":
     data = base | extensions, load("parameters.json")["operations"], load("views.json")
     if args.action == "check":
         check(*data)
+        subprocess.run([sys.executable, "-IB", ROOT/"tools/dev/agents/continuity.py"], check=True)
     elif args.query:
         find(args.query, *data)
     else:

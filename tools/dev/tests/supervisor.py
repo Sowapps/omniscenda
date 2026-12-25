@@ -1,4 +1,4 @@
-"""Rehearse direct startup and concurrent resume without a client account or server."""
+"""Rehearse direct startup, concurrent rejection and later resume without a client."""
 import fcntl, hashlib, json, os, pty, shutil, subprocess as sp, tempfile, time, uuid
 from pathlib import Path
 
@@ -77,18 +77,28 @@ input()
         run(True)
         run(False)
         for i in range(100):
-            if (project/'calls').exists() and len((project/'calls').read_text().splitlines())==2:break
+            if (project/'calls').exists() and sum(p.poll() is not None for p,_,_ in clients)==1:break
             time.sleep(.03)
         thread=str(uuid.UUID((kit/'supervisor/thread').read_text().strip()))
         assert (project/'init-count').read_text().splitlines()==['start']
-        assert set((project/'calls').read_text().splitlines())=={f'{p.pid} {tty} {thread}' for p,_,tty in clients}
-        assert sp.check_output(['bash',dev/'adp.sh','--status'],text=True).strip()=='Configured'
+        assert sorted(p.poll() or 0 for p,_,_ in clients)==[0,1]
+        assert (project/'calls').read_text().splitlines()==[f'{p.pid} {tty} {thread}' for p,_,tty in clients if p.poll() is None]
+        assert sp.check_output(['bash',dev/'adp.sh','--status'],text=True).strip()=='Holder: Astra SUP-004 Codex'
+        for p,master,_ in clients:
+            if p.poll() is None:
+                os.write(master,b'\r')
+                assert p.wait(timeout=4)==0
+        run(False)
+        for i in range(100):
+            if len((project/'calls').read_text().splitlines())==2:break
+            time.sleep(.03)
+        assert (project/'calls').read_text().splitlines()[1].endswith(' '+thread)
         sp.run(install, check=True, capture_output=True)
         assert (kit/'supervisor/thread').read_text().strip() == thread
-        print('PASS one conversation, two original terminal and process IDs, both old locks held')
+        print('PASS one active terminal, concurrent rejection and later resume on the same thread')
     finally:
         for p,master,_ in clients:
-            os.write(master,b'\r')
+            if p.poll() is None: os.write(master,b'\r')
             p.wait(timeout=4)
             os.close(master)
         for f in locks:f.close()

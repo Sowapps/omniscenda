@@ -2,9 +2,33 @@
 
 ## Resume without copying a session
 
-From the checkout run `./tools/dev/adp.sh --status`. It validates the saved binding without printing its value. `./tools/dev/adp.sh` uses the caller's terminal. The first call creates one read-only diagnostic thread. Later calls resume local/supervisor/thread. Keep that file and local/state/ private and preserve them when updating. Avoid simultaneous turns on a single thread. The supervisor uses high reasoning effort and scrollback on resume. It leaves approvals to the configured client. It never launches tmux.
+From the project root run `bash tools/dev/adp.sh --status`. This prints the designated supervisor without its private ID. Use `--check-holder` from the supervising conversation before acting. Rejoin a running terminal first. When the client has exited, the launcher without arguments resumes the designated conversation with high effort. Claude uses the installed Opus alias. Confirm the model and effort after updates and after every resume. Never substitute a different model. Codex retains its scrollback preferences. Select the native session title specified in [AGENTS.md](../../../AGENTS.md).
+
+On an intentionally new installation without a binding, a normal first launch creates a read-only Codex diagnostic conversation. If a previously working binding is missing, use [recovery](../../../notes/operations.md#loss-of-private-state) instead. The launcher leaves permissions to the native client. Terminal management stays outside it. A per-client lock rejects concurrent opens by this launcher. Existing sessions started by another method must be checked separately.
 
 Run `python3 -IB tools/dev/inspect-local.py` in the checkout containing local/. Compare again with `python3 -IB tools/dev/inspect-local.py --baseline FILE` using the saved original inventory. The maintained manifest alone only detects subsequent edits. Exit 2 lists discrepancies. Preserve the private state and reconcile differences before installation. After authorization and with no concurrent edits, `python3 -IB tools/dev/inspect-local.py --install-shortcut` creates local/adp.sh or preserves the matching original as local/adp.sh.previous and installs a forwarding script. Repeating the command leaves it intact. Verify `./local/adp.sh --status` before use. If a previously bound session is missing, stop and locate its original state. To use the prior launcher during rollback, invoke `bash local/adp.sh.previous` while the old private tools are still present.
+
+## Transfer the supervisor
+
+1. Confirm the operator's mandate and follow the [continuity index](../../../notes/README.md). Reconcile active plans, sessions, remote effects, roles, incident delivery and budget. Session names end in the client name. Production, application providers and editorial authority stay unchanged. Use separate, owner-only client bindings in the private `local/supervisor` directory. Preserve the existing Codex `thread`. A project assignment is never a supervisor.
+2. Open the other client in a separate terminal with `bash tools/dev/adp.sh --standby claude` or `--standby codex`. The first Claude launch reserves a fresh UUID in `claude-lead.json` before starting. Later calls resume that exact UUID. If the first launch was interrupted before a session existed, reconcile the reserved ID and client state with the operator. Do not create another ID or discard the old one. Only the operator decides workspace trust. Keep standby read-only.
+3. Check current client version, effective Claude Opus 5.6 and high effort, title, genuine response and ability to read the project. Have the standby identify delivered versions, holds, professional boundaries, remaining work and unknowns from Git without client history. Separately check the actual host's communication pairing for each client. No inherited mobile identity. Document verified endpoints and limitations privately.
+4. Commit, independently review, integrate and verify the tracked checkpoint on remote main. Use the clean primary checkout. Close or explicitly suspend other work and wait for active assignments to drain. Run `python3 -IB tools/dev/agents/continuity.py`. Do not infer completion of external effects from the absence of a process.
+5. The holder records the reviewed authorization in a regular owner-only file `local/supervisor/PLAN.ready.json`. Replace PLAN with a unique reference such as SUCCESSION-01. Use the fields below. Run `bash tools/dev/adp.sh --transfer PLAN` from the outgoing conversation. Check `--status` and have the incoming client run `--check-holder`. Only the incoming holder may now initiate work. Keep both conversations available. Record confirmation and discrepancies privately.
+6. Repeating the latest transfer reports its result. An older reference cannot undo it. To switch back use another approved reference with the roles reversed, a new checkpoint and fresh evidence. If interrupted, compare the ledger, bindings, mandate, checkout and effects. If the result is ambiguous do not issue another transfer. Recover the private state from a protected backup and reconcile authority first.
+
+| Private field | Required value |
+|---|---|
+| plan, sequence | Exact plan ID and next positive ledger position, starting at 1 |
+| from, to | Current and other client, lowercase |
+| outgoing, incoming | Bound conversation UUIDs in that order |
+| revision | Exact published main commit |
+| approval, model, effort | GO, Claude Opus 5.6, high. The model describes the Claude participant in either direction. |
+| authority, readiness, routing, reconciliation | Nonempty private references to the operator decision, client verification, notification check and work inventory |
+
+The ledger in `transfers.json` is replaced atomically. Binding checks use the calling Codex thread or visible Claude ancestor on the trusted operator account. They coordinate cooperative clients, not independent operating-system users. They do not authenticate the content of private evidence. A hidden Claude ancestor needs a host-side diagnosis before transfer. Do not loosen permissions. If the caller is unclear, stop supervised actions and report the discrepancy. Never edit a receipt to force readiness.
+
+Run `python3 -IB tools/dev/tests/supervisor.py` and `python3 -IB tools/dev/tests/succession.py` for offline regression tests. Exercise real client and notification readiness separately.
 
 ## Assign one task
 
