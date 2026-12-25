@@ -235,6 +235,7 @@ class Command(unittest.TestCase):
                 patch.object(sys, "argv", ["revise.py", "Lombalgie fictive", "--group", "medecine/rhumatologie"]):
             revise.main()
         self.assertIn("DELIVERED Lombalgie fictive, revision 1 on main", out.getvalue())
+        self.assertIn("Tokens 300, new 150", out.getvalue())
         options = self.calls[-1][2]
         self.assertNotIn("--review-original", options)
         self.assertEqual((options[options.index("--dossier") + 1], options[options.index("--tokens") + 1]), (str(prior), str(revise.TOKENS)))
@@ -257,6 +258,34 @@ class Command(unittest.TestCase):
         options = self.calls[-1][2]
         self.assertIn("--clinical", options)
         self.assertEqual(options[options.index("--tokens") + 1], str(revise.TOKENS))
+
+    def test_the_checkpoint_accepts_a_growing_catalogue(self):
+        spec = importlib.util.spec_from_file_location("continuity", SOURCE.parent / "agents/continuity.py")
+        continuity = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(continuity)
+        paths = [self.base / f"{name}/record.json" for name in "ab"]
+        for path in paths:
+            path.parent.mkdir()
+            path.write_text(json.dumps(dict(revision=2)))
+        text = "{} current records at this baseline.\n| [A](a/record.json) | {} |\n"
+        for count, revision, passes in ((2, 2, True), (1, 1, True), (3, 2, False), (2, 3, False)):
+            with contextlib.nullcontext() if passes else self.assertRaises(ValueError):
+                self.assertEqual(continuity.inventory(text.format(count, revision), self.base.resolve(), [p.resolve() for p in paths]), 1)
+
+        # A record added after the checkpoint is protected by the delivered catalogue.
+        folder = self.root / "knowledges/aa/bb/cc/dd/article-aabbccdd0000000000000000"
+        folder.mkdir(parents=True)
+        path = folder / "record.json"
+        path.write_text(json.dumps(record(5)))
+        self.git("add", "."); self.git("commit", "-qm", "Deliver a later record")
+        self.git("update-ref", "refs/remotes/origin/main", "HEAD")
+        for revision, passes in ((5, True), (6, True), (3, False), (None, False)):
+            path.write_text(json.dumps(record(revision))) if revision else path.unlink()
+            with contextlib.nullcontext() if passes else self.assertRaises(ValueError):
+                self.assertTrue(continuity.preserved(self.root))
+        self.git("commit", "-qam", "Remove it")
+        with self.assertRaises(ValueError):
+            continuity.preserved(self.root)
 
     def test_the_publication_tool_finds_the_installed_packages(self):
         """The real step on a real checkout. Only the publication tool itself is a stand-in."""

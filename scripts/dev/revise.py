@@ -118,6 +118,7 @@ def lock(path, busy=None):
 class Revision:
     def __init__(self, article, started, say=print):
         self.article, self.started, self.say = article, started, say
+        self.subject = article["id"]  # Private study identity. A first article receives another one at delivery.
         self.folder = ROOT / "local/state/revisions" / f'{article["id"]}-r{article["revision"]}'
         self.folder.mkdir(mode=0o700, parents=True, exist_ok=True)
         self.path = self.folder / "state.json"
@@ -132,7 +133,7 @@ class Revision:
 
     def study(self, home):
         from v1_investigation import read_private, study_path
-        path = study_path(home, "general", dict(id=self.article["id"], revision=self.article["revision"]))
+        path = study_path(home, "general", dict(id=self.subject, revision=self.article["revision"]))
         return read_private(path) if path.exists() else None
 
     def turns(self):
@@ -171,7 +172,7 @@ class Revision:
         return home
 
     def investigate(self, home, action, *extra):
-        return sp.run([sys.executable, "-IB", "app/bin/investigate.py", action, "--home", str(home), "--id", self.article["id"],
+        return sp.run([sys.executable, "-IB", "app/bin/investigate.py", action, "--home", str(home), "--id", self.subject,
                        "--revision", str(self.article["revision"]), "--title", self.article["title"], "--budget", "1", *extra],
                       cwd=ROOT, text=True, capture_output=True)
 
