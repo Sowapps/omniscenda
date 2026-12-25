@@ -28,6 +28,10 @@ class Clinical(unittest.TestCase):
             with self.assertRaises(Problem):
                 clinical.continuation(dict(PRIOR, **change), "Lombalgie")
 
+    def test_a_learned_society_is_admitted_with_the_same_leads(self):
+        society = dict(PRIOR, brief=dict(commission=dict(PRIOR["brief"]["commission"], domain="general")))
+        self.assertEqual(clinical.continuation(society, "Lombalgie"), clinical.continuation(PRIOR, "Lombalgie"))
+
     def test_a_lookalike_or_general_site_is_returned_to_the_author(self):
         clinical.check([dict(url=u) for u in ("https://www.has-sante.fr/x", "https://pmc-oa-opendata.s3.amazonaws.com/PMC1.1/PMC1.1.xml",
                                              "https://www.ncbi.nlm.nih.gov/books/NBK1/")])
