@@ -245,6 +245,11 @@ def recover_turn(study):
     if not step["turns"]:
         return
     turn, = step["turns"]
+    if (ledger.get("reason") == "author-rejected" and step["role"] == "author"
+            and step.get("rejectedBecause") and turn["status"] == "done"):
+        settled(step)
+        retire_draft(study, step["rejectedBecause"])
+        return
     incomplete = ledger.get("reason") in REPLACEABLE
     if turn["status"] == "done" and not incomplete:
         return
@@ -406,6 +411,22 @@ def hold(study, reason):
     return summary(study.state)
 
 
+def retire_draft(study, reason):
+    """Keep the charge and the repair brief. Never replace an uncertain attempt here."""
+    ledger = study.state["editorial"]
+    step = ledger["steps"][-1]
+    require(step["role"] == "author", "Not a writing attempt.", 409)
+    turn = settled(step)
+    identical = any(old["role"] == "author" and old["candidate"] == step["candidate"]
+                    and old.get("rejectedBecause") == reason
+                    and old["turns"][0].get("reply") == turn["reply"]
+                    for old in ledger.get("retired", []))
+    step.update(rejectedBecause=reason, rejection="author-rejected")
+    ledger.setdefault("retired", []).append(ledger["steps"].pop())
+    hold(study, "no-progress" if identical else "correction-required")
+    return identical
+
+
 def cycle(study, team, config, budget, *, invoke=None, original=None, existing=False):
     from v1_study_campaign import publish
     state = study.state
@@ -430,6 +451,8 @@ def cycle(study, team, config, budget, *, invoke=None, original=None, existing=F
     if budget == 0:
         return summary(state)
     require(1 <= budget <= 1000 and budget >= ledger["limit"], "Invalid editorial budget.", 409)
+    if ledger.get("reason") == "no-progress" and budget == ledger["limit"]:
+        return summary(state)
     ledger["limit"] = budget
     if existing:
         current_article(study, team)
@@ -446,10 +469,16 @@ def cycle(study, team, config, budget, *, invoke=None, original=None, existing=F
             mechanical = str(exc)
         else:
             mechanical = None
-        verdict = perform(study, view, "reviewer", original, invoke)
-        if verdict is None:
-            return hold(study, "incomplete-findings")
-        if verdict["decision"] == "approve" and not verdict["corrections"] and not mechanical:
+        # A legacy opinion on an invalid draft is still part of the author's input.
+        reviewed = any(s["role"] == "reviewer" and s["candidate"] == sig for s in ledger["steps"])
+        verdict = {}
+        if not mechanical or reviewed:
+            if not reviewed and spent(ledger) >= budget:
+                return hold(study, "review-pending")
+            verdict = perform(study, view, "reviewer", original, invoke)
+            if verdict is None:
+                return hold(study, "incomplete-findings")
+        if not mechanical and verdict["decision"] == "approve" and not verdict["corrections"]:
             reviewer = next(s for s in ledger["steps"] if s["role"] == "reviewer" and s["candidate"] == sig)
             if not inspected(reviewer, view):
                 return hold(study, "incomplete-inspection")
@@ -463,20 +492,23 @@ def cycle(study, team, config, budget, *, invoke=None, original=None, existing=F
                 if not inspected(ledger["steps"][-1], view):
                     return hold(study, "incomplete-inspection")
                 break
-        correction = next((s for s in ledger["steps"] if s["role"] == "author"
-                           and s["candidate"] == sig), None)
-        if not correction and budget - spent(ledger) < 3:
-            return hold(study, "correction-required")
-        perform(study, view, "author", original, invoke, dict(editorial=verdict, mechanical=mechanical))
-        step = correction or ledger["steps"][-1]
-        try:
-            view = revised(view, step)
-            require(signature(view) not in seen, "Repeated manuscript.", 409)
-        except Problem as exc:
-            # A settled but unusable correction is not an editorial veto or a free retry.
-            require(step is ledger["steps"][-1], "Changed earlier correction.", 409)
-            step["rejectedBecause"] = str(exc)
-            return hold(study, "author-rejected")
+        while True:
+            correction = next((s for s in ledger["steps"] if s["role"] == "author"
+                               and s["candidate"] == sig), None)
+            if not correction and spent(ledger) >= budget:
+                return hold(study, "correction-required")
+            perform(study, view, "author", original, invoke, dict(editorial=verdict, mechanical=mechanical))
+            step = correction or ledger["steps"][-1]
+            try:
+                candidate = revised(view, step)
+                require(signature(candidate) not in seen, "Repeated manuscript.", 409)
+            except Problem as exc:
+                require(step is ledger["steps"][-1], "Changed earlier correction.", 409)
+                if retire_draft(study, str(exc)):
+                    return summary(state)
+                continue
+            view = candidate
+            break
     sig = signature(view)
     ledger.update(status="approved", candidate=sig, approval=digest([sig,principals,ledger["steps"]]))
     opinions = approvals(state, view)
@@ -501,22 +533,23 @@ def finish(study, result):
 
 def current_article(study, team):
     """Match the actual visible local article, including every citation, before auditing it."""
+    team["author"]("O01", {}, precondition=lambda ctx: verify_article(ctx, study.state))
+
+
+def verify_article(ctx, state):
     from v1_public import project as visible
-    state = study.state
     base = state["editorial"]["base"]
-    def check(ctx):
-        row = ctx.get("article", base["article"])
-        article = visible(ctx, row)
-        require(article and row["revision"] == base["articleRevision"]
-                and row["decision"] == base["decisionId"] and article["title"] == state["title"]
-                and not article["facts"] and not article["relations"], "Stale or complex article.", 409)
-        claims = project(state, state["turns"][0]["reply"])
-        actual = [dict(text=article["lead"], heading="", refs=article["leadRefs"]), *article["sections"]]
-        expected = [dict(text=c["text"],heading=c["heading"],
-                         refs=["source-"+digest([ctx.domain,k])[:24] for k in c["evidence"]])
-                    for c in claims]
-        require(actual == expected, "Visible edition differs from the original author receipt.", 409)
-    team["author"]("O01", {}, precondition=check)
+    row = ctx.get("article", base["article"])
+    article = visible(ctx, row)
+    require(article and row["revision"] == base["articleRevision"]
+            and row["decision"] == base["decisionId"] and article["title"] == state["title"]
+            and not article["facts"] and not article["relations"], "Stale or complex article.", 409)
+    claims = project(state, state["turns"][0]["reply"])
+    actual = [dict(text=article["lead"], heading="", refs=article["leadRefs"]), *article["sections"]]
+    expected = [dict(text=c["text"],heading=c["heading"],
+                     refs=["source-"+digest([ctx.domain,k])[:24] for k in c["evidence"]])
+                for c in claims]
+    require(actual == expected, "Visible edition differs from the original author receipt.", 409)
 
 
 def correct(study, team, view, opinions):

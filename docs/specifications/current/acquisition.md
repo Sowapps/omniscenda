@@ -1,12 +1,16 @@
 # Acquisition and decisions
 
+## Live incident delivery
+
+The dedicated investigation CLI records technical exceptions, incomplete reports, incomplete inspections and repeated invalid responses in an owner-only outbox. The two recipients have separate acknowledgments. Unacknowledged items persist through recovery. Delivery requires a supervisor transport and a configured operator channel. A local event alone is not delivery. The FORGE supervisor checks available resources between authorized calls. This does not install a background service on another host.
+
 ## Correction measurement
 
 Separate earlier author and opinion costs from new calls on a resumed investigation. The cumulative limit includes every previous editorial attempt except a proven pre-dispatch failure. Repeated corrections use the [consolidated review](decisions.md#consolidated-editorial-follow-up) and require new approval of the complete revision. A supervisor allocating a shared budget must account for all simultaneous reservations. No unused allowance is an instruction to spend it.
 
 ## Title-only live creation
 
-OS reserves an explicit cumulative editorial allowance separately from the initial author call. Without it the manuscript stays private. One editorial request permits assessment only. Two requests allow review and validation. After an adverse opinion the application only starts another correction if the remaining authorized requests cover a writer, reviewer and validator. Earlier calls count on every resume. If material objections remain or validation cannot finish, the candidate stays pending. OS records per-role research and costs. On correction, previously unselected passages from a new read of the same URL, content digest and license are verified separately. A wider selection requires a new evidence registration. Automatic evidence checks do not decide editorial merit.
+OS reserves an explicit cumulative editorial allowance separately from the initial author call. Without it the manuscript stays private. One editorial request permits the next required step. On an invalid draft the writer can correct it immediately. With no remaining slot for a new review, the revised draft waits under review-pending. An objection returns to the author. Two favorable decisions must apply to the same candidate. Earlier calls count on every resume. If material objections remain or validation cannot finish, the candidate stays pending. OS records per-role research and costs. On correction, previously unselected passages from a new read of the same URL, content digest and license are verified separately. A wider selection requires a new evidence registration. Automatic evidence checks do not decide editorial merit.
 
 The audit action reassesses a previously published autonomous creation in its original dedicated instance. OS matches the actual article, text, citations, revision and decision to the initial receipt. Unchanged approval updates the private audit only. An approved revision uses the ordinary correction decision and retains the article identity and history. No manual replacement or implicit retry is permitted.
 
@@ -72,7 +76,7 @@ The latest author gap list replaces superseded wording. A later covered finding 
 
 ## Continuing a dedicated instance
 
-An owner-approved renewal of an existing study verifies the original preparation receipts, history, subject, worker, unchanged permissions and settled reservations. A separate bounded decision sets an absolute expiry. A refusal or an unsettled turn is not remedied by granting time. The same receipt replays without another extension. A batch renewal uses the same decision reference on two separate installations, parent then child. Budget amendments preserve the initial routed request, reservations and recorded consumption. Only the selected, held child can receive an increase. The parent records it before the child. Recovery requires the same authorization.
+For a pending audit of a published single-turn title the renewal rechecks the original receipt, assignment and unchanged visible article instead of screening for a new title. Completed audits remain ineligible. An owner-approved renewal of an existing study verifies the original preparation receipts, history, subject, worker, unchanged permissions and settled reservations. A separate bounded decision sets an absolute expiry. A refusal or an unsettled turn is not remedied by granting time. The same receipt replays without another extension. A batch renewal uses the same decision reference on two separate installations, parent then child. Budget amendments preserve the initial routed request, reservations and recorded consumption. Only the selected, held child can receive an increase. The parent records it before the child. Recovery requires the same authorization.
 
 ## Private review and evidence continuity
 

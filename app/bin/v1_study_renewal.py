@@ -130,7 +130,20 @@ def check_settled(ctx, study):
     total = ceiling(study.state)
     require(type(total) is int and study.identity["limit"] <= total <= 1000
             and len(study.state["turns"]) <= total, "Study limits disagree with its recorded work.", 409)
-    require(study.state["phase"] in ("research", "review", "held", "routed")
+    state = study.state
+    ledger = state.get("editorial", {})
+    audit = state["phase"] == "published"
+    if audit:
+        from v1_agent_research import verified
+        from v1_editorial import signature
+        require(total == 1 and not study.identity["target"]["revision"]
+                and ledger.get("existing") and ledger.get("status") == "pending"
+                and ledger.get("base") == state.get("outcome") and state.get("agentReceipt")
+                and verified(study) and ledger["initial"] == signature(state),
+                "Only a pending audit of the original creation can resume.", 409)
+    require(all(t["status"] == "done" for step in ledger.get("steps", []) for t in step["turns"]),
+            "Reconcile interrupted editorial work first.", 409)
+    require((audit or state["phase"] in ("research", "review", "held", "routed"))
             and all(turn["status"] in ("done", "failed") for turn in study.state["turns"]),
             "Finish or reconcile the original study work first.", 409)
     seen = set()
@@ -147,7 +160,7 @@ def check_settled(ctx, study):
             "Unbound study reservation.", 409)
 
 
-def check_subject_authority(ctx, actors, commission):
+def check_subject_authority(ctx, actors, commission, study):
     def role_context(role):
         return Context(ctx.db, ctx.home, accounts._identity(actors[role]), "O01", now=ctx.now)
 
@@ -155,6 +168,9 @@ def check_subject_authority(ctx, actors, commission):
     author = role_context("author")
     author.actor = team["author"]
     author.public = os.getenv("OS_READER_MODE", "public") == "public"
+    if study.state["phase"] == "published":
+        from v1_editorial import verify_article
+        return verify_article(author, study.state)
     target = commission["target"]
     check_subject(author, dict(topic=commission["title"], enrich=target if target["revision"] else None))
 
@@ -204,7 +220,7 @@ def apply_renewal(ctx, study, commission, marker, reference, decision):
         issued = ctx.now if prior < ctx.now else row["issuedAt"]
         updated = ctx.save("grant", key, dict(row, issuedAt=issued, expires=expires), row["revision"])
         grants[key] = digest(updated)
-    check_subject_authority(ctx, actors, commission)
+    check_subject_authority(ctx, actors, commission, study)
     require(int(time.time()) < expires, "Renewal decision expired during verification.", 409)
     result = dict(reference=reference, authority=ctx.user, approvedAt=approved, previousExpires=prior,
                   expires=expires, recordedAt=ctx.now, grants=grants)

@@ -40,6 +40,20 @@ class Connector(unittest.TestCase):
             recover_turn(study)
             self.assertEqual(spent(ledger), int(sent is not False))
 
+    def test_repeated_rejected_response_retains_both_attempts(self):
+        from v1_editorial import retire_draft, spent
+        ledger = dict(steps=[], limit=2)
+        study = SimpleNamespace(state=dict(editorial=ledger), save=lambda:None)
+        for repeated in (False,True):
+            reply = {"unsafe":"unsupported"}
+            turn = dict(role="author", status="done", usage={"requests":1}, reply=reply,
+                        transport="agent-tools", answerDigest=digest([reply,None,None]))
+            ledger["steps"].append(dict(role="author",candidate="same",turns=[turn]))
+            self.assertEqual(retire_draft(study,"Repeated manuscript."), repeated)
+        self.assertEqual(spent(ledger),2)
+        self.assertEqual(ledger["reason"],"no-progress")
+        self.assertFalse(ledger["steps"])
+
     def test_all_unsupported_figures_return_together(self):
         from v1_note_composition import project, review
         doc = dict(bibliography=dict(key="sample"),passages={"p":["intro","10"]})
@@ -326,6 +340,23 @@ class Agent(fixture["StudyFixture"]):
             study.state.pop("editorial")
             study.state["compositionChecks"]["audit"]="pending"
             study.authorize=lambda:investigate.authorize(self.home,scope,audit=True)
+            # A settled draft with a mechanical defect goes straight to its author.
+            from copy import deepcopy
+            original_state = deepcopy(study.state)
+            def mechanical(prompt,schema,model,effort,seconds,**kwargs):
+                self.assertEqual(kwargs["research"].study.state["role"],"author")
+                data=json.loads(prompt)
+                self.assertIn("part-1",data["findings"]["mechanical"])
+                kwargs["usage"].update(requests=1)
+                candidate=data["article"]
+                candidate["lead"]["text"]="Un constat vérifié."
+                return candidate
+            with patch("v1_editorial.checked_claims",side_effect=[Problem(409,"part-1"), []]):
+                paused=cycle(study,team,config,1,invoke=mechanical,existing=True)
+                self.assertEqual(paused["roles"],["author"])
+                self.assertEqual(paused["reason"],"review-pending")
+            study.state=original_state
+            study.save()
             steps=[]
             def repair(prompt,schema,model,effort,seconds,**kwargs):
                 role=kwargs["research"].study.state["role"]
@@ -362,7 +393,7 @@ class Agent(fixture["StudyFixture"]):
                     self.assertIn("essential unanswered question", data["task"])
                 return response
             with patch.object(research,"load_host",side_effect=fake_load):
-                prior=cycle(study,team,config,2,invoke=repair,existing=True)
+                prior=cycle(study,team,config,1,invoke=repair,existing=True)
                 self.assertEqual(prior["reason"],"correction-required")
                 with self.assertRaises(Problem):
                     approvals(study.state,study.state)
@@ -371,7 +402,11 @@ class Agent(fixture["StudyFixture"]):
                         cycle(study,team,config,2,invoke=self.fail,existing=True)
                 self.assertEqual(study.state["outcome"],result)
                 study.state=json.loads(study.path.read_bytes())
-                again=cycle(study,team,config,4,invoke=repair,existing=True)
+                waiting=cycle(study,team,config,2,invoke=repair,existing=True)
+                self.assertEqual(waiting["reason"],"review-pending")
+                self.assertEqual(steps,["reviewer","author"])
+                self.assertEqual(cycle(study,team,config,2,invoke=self.fail,existing=True),waiting)
+                again=cycle(study,team,config,3,invoke=repair,existing=True)
                 self.assertEqual(again["reason"],"correction-required")
                 self.assertEqual(steps,["reviewer","author","reviewer"])
                 study.save(export=dict(status="exported"))
