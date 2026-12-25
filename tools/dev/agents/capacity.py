@@ -72,18 +72,29 @@ def check(values):
         raise ValueError('Mission slots in use.')
 
 
-@contextmanager
-def reserve(issue):
+def private_state():
     STATE.mkdir(mode=0o700,parents=True,exist_ok=True)
     if STATE.resolve()!=STATE or STATE.stat().st_uid!=os.getuid() or STATE.stat().st_mode & 0o077:
         raise ValueError('Private mission state required.')
+
+
+@contextmanager
+def dispatch_lock():
+    private_state()
+    with (STATE/'dispatch.lock').open('a') as registry:
+        fcntl.flock(registry,fcntl.LOCK_EX)
+        yield
+
+
+@contextmanager
+def reserve(issue):
+    private_state()
     with (STATE/f'{issue}.mission').open('a') as mission:
-        with (STATE/'dispatch.lock').open('a') as registry:
-            fcntl.flock(registry,fcntl.LOCK_EX)
+        with dispatch_lock():
             folder = STATE.parents[1]/'supervisor'
-            if any(os.path.lexists(folder/name) for name in ('thread','transfers.json','transferred','claude-lead.json')):
+            if any(os.path.lexists(folder/name) for name in ('thread','holder','claude-lead.json')):
                 import succession
-                succession.require_caller(*succession.holder(folder))
+                succession.caller(folder, succession.holder(folder), native=False)
             check(report())
             if locked(STATE/f'{issue}.worker'):
                 raise ValueError('Mission worker is still running.')

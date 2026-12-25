@@ -1,6 +1,6 @@
 # Remaining work
 
-These are questions and responsibilities for a future plan. No entry authorizes action. See [delivered work](handover/2026-12-25.md).
+These are questions and responsibilities for a future plan. No entry authorizes action. See [delivered work](handover/SUCCESSION-01.md).
 
 | State | Outcome | Next evidence or decision |
 |---|---|---|

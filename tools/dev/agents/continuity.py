@@ -16,9 +16,9 @@ def require(test, message):
 def check(root):
     root = root.resolve()
     index = root / 'notes/README.md'
-    checkpoint, = re.findall(r'\[current checkpoint\]\((handover/[0-9-]+\.md)\)', index.read_text())
+    checkpoint, = re.findall(r'\[current checkpoint\]\((handover/[A-Z0-9-]+\.md)\)', index.read_text())
     snapshot = index.parent / checkpoint
-    require(snapshot == max((root/'notes/handover').glob('????-??-??.md')), 'Stale checkpoint index')
+    require(snapshot.is_file(), 'Stale checkpoint index')
     for entry in ['AGENTS.md', 'CLAUDE.md', 'tools/dev/agents/initial.md', 'docs/governance/README.md']:
         require('notes/README.md' in (root/entry).read_text(), 'Missing continuity entry in '+entry)
     paths = {index, snapshot, *(root/'notes'/name for name in ('decisions.md','operations.md','backlog.md'))}

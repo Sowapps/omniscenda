@@ -89,8 +89,11 @@ def main():
     action = parser.add_mutually_exclusive_group()
     action.add_argument('--status', action='store_true', help='Identify the holder without invoking a client')
     action.add_argument('--check-holder', action='store_true', help='Check the current client binding')
-    action.add_argument('--transfer', metavar='PLAN', help='Commit one reviewed handover')
-    action.add_argument('--standby', choices=succession.CLIENTS, help='Open the other client without transferring')
+    action.add_argument('--open', metavar='PLAN')
+    action.add_argument('--snapshot', metavar='PLAN')
+    action.add_argument('--transfer', nargs=3, metavar=('OLD','NEW','PLAN'))
+    action.add_argument('--recover', nargs=3, metavar=('OLD','NEW','PLAN'))
+    action.add_argument('client', nargs='?', choices=succession.CLIENTS)
     args = parser.parse_args()
     root = Path.cwd()
     if not (root/'app/composer.json').is_file() or json.loads(
@@ -103,18 +106,21 @@ def main():
     if path.is_symlink():
         raise ValueError('Unsafe conversation reference.')
     os.umask(0o077)
-    if args.transfer:
-        print('Holder:', succession.title(succession.transfer(folder, args.transfer)))
-        return
-    configured = path.exists() or any(os.path.lexists(folder / n)
-                                     for n in ('transfers.json', 'transferred', 'claude-lead.json'))
+    if args.open:
+        return succession.activate(succession.home(), args.open)
+    if args.snapshot:
+        return succession.snapshot(succession.home(), args.snapshot)
+    if args.transfer or args.recover:
+        return succession.transfer(succession.home(), *(args.transfer or args.recover),
+                                   recover=bool(args.recover))
+    configured = any(os.path.lexists(folder/n) for n in ('thread','holder','claude-lead.json'))
     if args.status or args.check_holder:
         if not configured and args.status:
             print('First launch pending')
             return
-        client, thread = succession.holder(folder)
+        client = succession.holder(succession.home())
         if args.check_holder:
-            succession.require_caller(client, thread)
+            succession.caller(folder, client, native=False)
         print('Holder:', succession.title(client))
         return
     folder.mkdir(mode=0o700, parents=True, exist_ok=True)
@@ -122,22 +128,20 @@ def main():
         raise ValueError('Expected a private supervisor folder.')
     if not (sys.stdin.isatty() and sys.stdout.isatty()):
         raise ValueError('Run the supervisor in an interactive terminal.')
-    with succession.locked(folder):
-        if args.standby and not configured:
-            raise ValueError('Recover the original binding before preparing a standby.')
+    with succession.locked(succession.home()):
         if not configured and not path.exists():
+            if args.client == 'claude':
+                raise ValueError('Recover the existing binding first')
             if sp.run(['codex','login','status'],capture_output=True,timeout=10).returncode:
                 raise ValueError('Sign in to Codex on this host first.')
             first(folder)
-        client, thread = succession.holder(folder)
-        new = False
-        if args.standby:
-            if client == args.standby:
-                raise ValueError('Already the designated supervisor.')
-            client = args.standby
-            new = client == 'claude' and not os.path.lexists(folder/'claude-lead.json')
-            thread = succession.new_claude(folder) if new else succession.binding(folder, client)
-            print('Standby only. Check the handover before acting.', flush=True)
+            with (folder/'holder').open('x') as out:
+                print('codex', succession.binding(folder, 'codex'), file=out)
+        current = succession.holder(folder)
+        client = args.client or current
+        thread = succession.binding(folder, client)
+        if client != current:
+            print('Standby only. Opening a conversation does not transfer authority.', flush=True)
         fd = os.open(folder/(client+'.interactive.lock'), os.O_CREAT|os.O_RDWR|os.O_NOFOLLOW, 0o600)
         try:
             fcntl.flock(fd, fcntl.LOCK_EX|fcntl.LOCK_NB)
@@ -148,7 +152,7 @@ def main():
         print(name, flush=True)
         if client == 'claude':
             os.environ.pop('CODEX_THREAD_ID', None)
-        command = (succession.claude_command(thread, new=new) if client == 'claude' else
+        command = (['claude','--resume',thread,'--name',name,*succession.claude_options(folder,thread)] if client == 'claude' else
                    ['codex','resume',*options('resume'),*SUPERVISOR_EFFORT,*display(),
                     '--sandbox','workspace-write', thread])
     return interactive(command)
@@ -157,5 +161,5 @@ def main():
 if __name__ == '__main__':
     try:
         sys.exit(main())
-    except (ValueError, KeyError, TypeError, AttributeError, OSError, sp.SubprocessError) as error:
+    except (ValueError, KeyError, TypeError, AttributeError, OSError, EOFError, sp.SubprocessError) as error:
         sys.exit(str(error))

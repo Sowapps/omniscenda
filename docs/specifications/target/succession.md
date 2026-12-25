@@ -1,5 +1,7 @@
 # Supervisor succession
 
+Qualify the [SoHub handover protocol adapted to this host](../../../tools/dev/agents/README.md#transfer-the-supervisor) in the actual operator environment. Preserve the existing first launch and private shortcut.
+
 Verify the [public handover](../../../notes/README.md) with a fresh checkout. Its decisions, campaigns, assignment rules and article versions must be sufficient to identify the next safe action without private evidence. Never replay a transcript.
 
 The [client controls](../../../tools/dev/agents/README.md#transfer-the-supervisor) and offline tests cover selection, concurrency, failure and reversal. They do not prove an actual takeover. Require an effective authorized model and effort, an independent explanation of the checkpoint from the live incoming supervisor, notification routing verification and acknowledgement from the new holder. Confirm the original binding remains available for reversal. Verify these on each host and record the results privately.
