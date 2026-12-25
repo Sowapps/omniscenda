@@ -238,35 +238,20 @@ def rejoin(directory, client, thread):
         if shell is None:
             continue
         target = panes[shell]
-        # Suspended in another terminal, whose shell is waiting for a command: continue it from there.
-        # Leave any scrolling mode first, or tmux would take the command as its own shortcuts.
+        # Suspended in another terminal: show it and say what to do. Never type anything there.
         status = fields(pid)
-        wake = (['copy-mode','-q','-t',target[1],';','send-keys','-t',target[1],'C-u',shlex.join(['bash',str(ROOT/'scripts/dev/adp.sh')]),'Enter',';']
-                if status and status[0] == 'T' and status[5] == str(shell) != status[2] and prompting(shell) else [])
-        # Stopped in the foreground of its own terminal: no shell reads there, so no key may be sent.
+        waiting = status and status[0] == 'T' and status[2] != status[5]
+        notice = [';','display-message','-d','20000','-t',target[1],
+                  'Session suspended in this terminal. Run scripts/dev/adp.sh here to continue it.'] if waiting else []
+        # Stopped in the foreground of its own terminal, without any shell to continue it.
         if status and status[0] == 'T' and status[2] == status[5]:
             os.killpg(int(status[2]), signal.SIGCONT)
         here = next((panes[p] for p in lineage(os.getpid()) if p in panes), None)
         if here and here[0] == target[0]:
-            return ['tmux','-S',str(socket),*wake,'select-window','-t',target[1],';','select-pane','-t',target[1]]
+            return ['tmux','-S',str(socket),'select-window','-t',target[1],';','select-pane','-t',target[1],*notice]
         os.environ.pop('TMUX', None)
-        return ['tmux','-S',str(socket),*wake,'attach-session','-t',target[1]]
+        return ['tmux','-S',str(socket),'attach-session','-t',target[1],*notice]
     raise ValueError('Session already open outside tmux'+place(pid)+'. Return to that terminal, or close it there and run this command again.')
-
-
-def prompting(pid):
-    """Tell whether a shell is editing a command line. A question asked by a script keeps the terminal canonical."""
-    import termios
-    try:
-        if Path('/proc',str(pid),'comm').read_text().strip() not in ('bash','zsh','fish'):
-            return False
-        fd = os.open('/proc/'+str(pid)+'/fd/0', os.O_RDONLY | os.O_NOCTTY | os.O_NONBLOCK)
-        try:
-            return not termios.tcgetattr(fd)[3] & termios.ICANON
-        finally:
-            os.close(fd)
-    except (OSError, termios.error):
-        return False
 
 
 def place(pid):

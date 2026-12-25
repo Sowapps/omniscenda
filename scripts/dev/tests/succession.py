@@ -302,20 +302,20 @@ with tempfile.TemporaryDirectory() as work:
             until(lambda:front(first))
             keys('C-z')
             until(lambda:status(first)[0]=='T' and status(first)[5]==quiet('display-message','-p','-t','=same:','#{pane_pid}'))
-        # From another terminal, the suspended client is continued and shown.
+        # From another terminal, the suspended one is shown with its explanation, and nothing is typed there.
+        def shown(name):
+            until(lambda:quiet('list-clients','-F','#{client_session}')==name)
+            time.sleep(.3)
+            assert status(first)[0]=='T' and quiet('capture-pane','-p','-t','='+name+':')==before
+            quiet('detach-client','-s',name)
+        before=quiet('capture-pane','-p','-t','=same:')
         child,finish=terminal()
-        until(lambda:front(first) and quiet('list-clients','-F','#{client_session}')=='same')
-        quiet('detach-client','-s','same')
-        assert finish()[0]==0
-        # The same when that terminal was left scrolled back: the command must reach its shell.
-        keys('C-z')
-        until(lambda:status(first)[0]=='T')
-        quiet('copy-mode','-t','=same:')
-        until(lambda:quiet('display-message','-p','-t','=same:','#{pane_in_mode}')=='1')
-        child,finish=terminal()
-        until(lambda:front(first) and quiet('list-clients','-F','#{client_session}')=='same')
-        quiet('detach-client','-s','same')
-        assert finish()[0]==0
+        shown('same')
+        code,out=finish()
+        assert code==0 and 'Session suspended in this terminal' in out,out
+        # The same command there continues it.
+        keys('bash scripts/dev/adp.sh','Enter')
+        until(lambda:front(first))
         # A client in use elsewhere is shown. The one suspended here must stay suspended.
         keys('C-z')
         until(lambda:status(first)[0]=='T')
@@ -362,18 +362,6 @@ with tempfile.TemporaryDirectory() as work:
         until(lambda:front(first))
         keys('C-z')
         until(lambda:status(first)[0]=='T')
-        # A question asked by a script in that shell must not be answered.
-        (root/'ask.sh').write_text('read -r -p "Confirm? " reply; echo "got=<$reply>"')
-        keys('source ./ask.sh','Enter')
-        until(lambda:'Confirm?' in quiet('capture-pane','-p','-t','=same:'))
-        child,finish=terminal()
-        until(lambda:quiet('list-clients','-F','#{client_session}')=='same')
-        time.sleep(.5)
-        assert status(first)[0]=='T' and 'got=' not in quiet('capture-pane','-p','-t','=same:')
-        quiet('detach-client','-s','same')
-        assert finish()[0]==0
-        keys('Enter')
-        (root/'ask.sh').unlink()
         # The client opened last wins over an older one left suspended.
         time.sleep(.3)
         keys(shlex.join(running),'Enter')
