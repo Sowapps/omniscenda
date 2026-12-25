@@ -16,6 +16,10 @@ OS stops before a turn that would exceed the deadline or the token allowance, an
 
 The run keeps the pages it opened in memory. Every role receives the same edition, recorded as its own inspection with the same passage receipts. Web prose is never stored. One thread per publisher preserves request pacing. A cited work that can no longer be opened as it was read goes back to the author before any opinion.
 
+### Clinical continuation
+
+`--group domain/topic` publishes a clinical subject that has no article yet, from its stopped private study. The instance records the leads once, before the first draft, and refuses another dossier afterwards. The application verifies the publisher of every cited work against the list in `app/bin/v1_clinical.py` and returns the text to its author otherwise. A lookalike domain is refused. Every figure must already occur in the cited passages. The roles receive the additional rules on conduct, attribution and personal advice. The former multi-turn campaign and its records stay readable and unchanged.
+
 ## Title-only live creation
 
 OS reserves an explicit cumulative editorial allowance separately from the initial author call. Without it the manuscript stays private. One editorial request permits the next required step. On an invalid draft the writer can correct it immediately. With no remaining slot for a new review, the revised draft waits under review-pending. An objection returns to the author. Two favorable decisions must apply to the same candidate. Earlier calls count on every resume. If material objections remain or validation cannot finish, the candidate stays pending. OS records per-role research and costs. On correction, previously unselected passages from a new read of the same URL, content digest and license are verified separately. A wider selection requires a new evidence registration. The ten-document discovery limit cannot suppress a later read of a citation assigned from the manuscript. The per-turn tool budget and evidence verification still apply. Automatic evidence checks do not decide editorial merit.

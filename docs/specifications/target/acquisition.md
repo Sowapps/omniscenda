@@ -22,7 +22,7 @@ Resume the three existing general commissions from their independent reviews. Me
 
 ## One command revises and delivers an article
 
-The supervisor names a published article and nothing else. OS writes the addition, reviews it, validates it, and the accepted edition reaches main within 15 minutes and 1.5 million tokens, with a goal of 10 minutes and one million. Any supervisor intervention during the run counts as a failure of the command. The same command resumes after an interruption. A refusal keeps the published edition and names the reason. Report duration, total and new tokens, and the facts left to complete. Qualify the command on three first editions before using it on a series. Clinical subjects keep their own path.
+The supervisor names a published article and nothing else. OS writes the addition, reviews it, validates it, and the accepted edition reaches main within 15 minutes and 1.5 million tokens, with a goal of 10 minutes and one million. Any supervisor intervention during the run counts as a failure of the command. The same command resumes after an interruption. A refusal keeps the published edition and names the reason. Report duration, total and new tokens, and the facts left to complete. Qualify the command on three first editions before using it on a series.
 
 The measurements of 24 and 25 December 2026 set these rules. Reopening each work one at a time and sending the whole context again made up most of the volume. Of 606 successful reads, 531 concerned a work already opened for the same article. Objections arrived one round after the other.
 
@@ -30,6 +30,12 @@ The measurements of 24 and 25 December 2026 set these rules. Reopening each work
 - Figures and the availability of cited works are checked before any opinion is requested.
 - The reviewer and the validator work at the same time on the same text, without seeing each other, and report every necessary correction in that round.
 - After that complete round, only a false statement, an unsupported statement, an unresolved request or a defect introduced by the correction can block. A new omission is recorded for later. The model still gives its own decision. OS never turns a refusal into an approval, and never asks again for a reasoned refusal.
+
+### Clinical subjects
+
+The thirteen clinical subjects commissioned on 24 December 2026 stopped after 201 role turns and 6.7 million tokens without one article. Every round asked for complete grading grids and comparisons between guideline editions whose originals cannot be opened. The operator approved a plan that lets another provider continue a stopped dossier, and in which an inaccessible source never stops the subject.
+
+Use the live author cycle for these subjects, with one million more tokens each. Start from the addresses and questions of the stopped study, never from its notes, drafts or verdicts. Accept only health authorities, learned societies and peer-reviewed works. A threshold, grade, delay, dose, indication or conduct appears only when the exact cited passage states it, with its source, year and population. A value that cannot be read is left out and the reader is told that professional guidelines set it. Keep severity, intervention criteria and management in scope wherever an accessible recognized source states them. Give no personal advice. Both independent opinions remain mandatory. Report each subject as published or refused with its reason.
 
 ## Application-owned editorial cycle
 

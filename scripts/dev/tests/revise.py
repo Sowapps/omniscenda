@@ -69,7 +69,7 @@ class Command(unittest.TestCase):
         self.file = self.root / "knowledges/01" / KEY / "record.json"
         self.file.parent.mkdir(parents=True)
         self.file.write_text(json.dumps(record(1)))
-        (self.root / "knowledges/index.json").write_text(json.dumps(dict(groups={KEY: "geographie/lacs"})))
+        (self.root / "knowledges/index.json").write_text(json.dumps(dict(depth=1, groups={KEY: "geographie/lacs"})))
         (self.root / ".gitignore").write_text("/local/\n/app/\n")
         self.git("add", "."); self.git("commit", "-qm", "Start"); self.git("remote", "add", "origin", self.remote)
         self.git("push", "-q", "origin", "main", "main:develop"); self.git("fetch", "-q")
@@ -203,6 +203,33 @@ class Command(unittest.TestCase):
         self.assertIn("6 turn(s) not measured", out)
         self.answers = []
         self.assertIn("token limit reached", self.launch()[1])
+
+    def test_a_stopped_clinical_study_is_published_as_a_new_article(self):
+        new = "article-aaaaaaaaaaaaaaaaaaaaaaaa"
+        prior = self.root / "app/var/forge-old/research/study-1.json"
+        prior.parent.mkdir(parents=True)
+        prior.write_text(json.dumps(dict(title="Lombalgie fictive", phase="held", brief="x", target=dict(id="request-0011", revision=0), turns=[turn()])))
+        prior.chmod(0o600)
+        done = self.accepted()
+        done["outcome"] = dict(article=new, articleRevision=1)
+        self.answers = [done]
+        def add(revision, home, checkout, branch, identifier):
+            self.assertEqual((identifier, revision.article["group"]), (new, "medecine/rhumatologie"))
+            self.git("worktree", "add", "-q", "-B", branch, checkout, "origin/develop")
+            path = checkout / revision.record_path()
+            path.parent.mkdir(parents=True)
+            path.write_text(json.dumps(record(1, "Lombalgie fictive", new)))
+            self.git("add", ".", cwd=checkout); self.git("commit", "-qm", "Synchronize", cwd=checkout)
+            return self.git("rev-parse", "HEAD", cwd=checkout)
+        out = io.StringIO()
+        with patch.object(revise.Revision, "synchronize", add), contextlib.redirect_stdout(out), \
+                patch.object(sys, "argv", ["revise.py", "Lombalgie fictive", "--group", "medecine/rhumatologie"]):
+            revise.main()
+        self.assertIn("DELIVERED Lombalgie fictive, revision 1 on main", out.getvalue())
+        options = self.calls[-1][2]
+        self.assertNotIn("--review-original", options)
+        self.assertEqual((options[options.index("--dossier") + 1], options[options.index("--tokens") + 1]), (str(prior), "1000000"))
+        self.assertEqual(json.loads(self.git("show", f"origin/main:knowledges/aa/{new}/record.json"))["revision"], 1)
 
     def test_one_run_per_article(self):
         folder = self.root / "local/state/revisions" / (KEY + "-r1")

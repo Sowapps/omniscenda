@@ -308,8 +308,9 @@ def answer_schema(*, deferred=True):
                sources=many(obj(source=TEXT, assessment=TEXT, role=TEXT)), limits=many(TEXT), unsafe=TEXT, **gaps)
 
 
-def assignment(original, title):
+def assignment(original, title, clinical=None):
     from v1_deferred import AUTHOR
+    import v1_clinical
     schema = answer_schema()
     if original is None:
         objective = (
@@ -356,7 +357,10 @@ def assignment(original, title):
         "Before returning verify every figure, including dates, occurs in the exact referenced passages. "
         "Never use bibliography call numbers as data. Store open research issues in limits. "
         "Use an empty unsafe string unless the text itself "
-        "cannot be supported safely." + AUTHOR + "Respond only with the required JSON.")
+        "cannot be supported safely." + AUTHOR + (v1_clinical.AUTHOR + v1_clinical.LEADS if clinical else "")
+        + "Respond only with the required JSON.")
+    if clinical:
+        subject["leads"] = clinical["leads"]
     return canonical(dict(task=task, **subject)),schema
 
 
@@ -409,6 +413,9 @@ def attest(state):
             "Invalid agent research receipt.", 409)
     from v1_deferred import check
     check(turn["reply"], history)
+    if state.get("clinical"):
+        import v1_clinical
+        v1_clinical.check(state["agentDocuments"])
     return evidence_package(history, turn, state["agentDocuments"])
 
 
@@ -620,7 +627,7 @@ def acquire(study, team, config, *, preview=False, check=False, invoke=None, edi
             "Dedicated one-turn general commission required.", 409)
     original = incumbent(team, study.identity) if study.identity["target"]["revision"] else None
     require(digest(original) == state.get("authorizedOriginal",digest(original)), "Edition changed.", 409)
-    prompt, schema = assignment(original, study.identity["title"])
+    prompt, schema = assignment(original, study.identity["title"], state.get("clinical"))
     _request(prompt, schema, "provider-default", "medium", 600)
     if preview:
         return dict(inputBytes=len(prompt.encode()), tools=[spec["name"] for spec in TOOLS],

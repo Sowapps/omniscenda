@@ -3,6 +3,8 @@
 python3 -IB scripts/dev/revise.py "Lac Huron"
 Only the title is needed. The same command resumes after an interruption. OS alone
 writes, reviews and validates. A refusal keeps the published edition and names the reason.
+For a clinical subject never published, whose earlier study stopped, add its catalogue group:
+python3 -IB scripts/dev/revise.py "Lombalgie" --group medecine/rhumatologie
 """
 import argparse
 from contextlib import contextmanager
@@ -19,7 +21,7 @@ import unicodedata
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "app/bin"))
 
-MINUTES, TOKENS = 15, 1_500_000
+MINUTES, TOKENS, CLINICAL = 15, 1_500_000, 1_000_000
 DELIVERY = 180  # Seconds kept for the checks and the two merges.
 ROUNDS = 40     # Technical ceiling of the ledger. Time and tokens are the real limits.
 RETRY = {"correction-required", "review-pending", "validation-pending", "incomplete-inspection", "incomplete-findings"}
@@ -73,6 +75,19 @@ def catalogue():
 
 def group(identifier):
     return json.loads((ROOT / "knowledges/index.json").read_bytes()).get("groups", {}).get(identifier, "catalogue/non-classe")
+
+
+def stopped(title):
+    """Find the earlier private study of a clinical subject that never reached publication."""
+    from v1_investigation import read_private
+    found = []
+    for path in (ROOT / "app/var").glob("*/research/study-*.json"):
+        study = read_private(path)
+        if plain(study["title"]) == plain(title) and study["target"]["revision"] == 0 and study["phase"] == "held" and study.get("brief"):
+            found.append((len(study["turns"]), str(path), study))
+    need(found, "no published article and no stopped clinical study has this exact title")
+    _, path, study = max(found, key=lambda row: row[:2])
+    return dict(id=study["target"]["id"], revision=0, title=study["title"], dossier=path)
 
 
 def private(path, value):
@@ -146,7 +161,7 @@ class Revision:
             expired = marker.exists() and read_private(marker)["expires"] < time.time() + 900
             if not lost and (not expired or study and study["phase"] == "published"):
                 return last
-        name = f'revise-{self.article["id"].removeprefix("article-")[:12]}-r{self.article["revision"]}-{len(self.state["homes"]) + 1}'
+        name = f'revise-{self.article["id"].rpartition("-")[2][:12]}-r{self.article["revision"]}-{len(self.state["homes"]) + 1}'
         home = ROOT / "app/var" / name
         self.save(homes=[*self.state["homes"], str(home)])
         return home
@@ -173,7 +188,8 @@ class Revision:
                 allowance = tokens - (spent["counted"] - sum(map(volume, self.current(home))))
                 need(allowance > 0, "token limit reached")
                 self.progress(f'OS at work, {spent["tokens"]:,} tokens so far')
-                done = self.investigate(home, "agent", "--review-original", "--editorial-budget", str(ROUNDS),
+                done = self.investigate(home, "agent", *(["--review-original"] if self.article["revision"] else []), "--editorial-budget", str(ROUNDS),
+                                        *(["--dossier", self.article["dossier"]] if "dossier" in self.article else []),
                                         "--deadline", str(deadline), "--tokens", str(allowance), "--replace-attempt", "any")
                 study = self.study(home)
                 need(study, "OS refused to start: " + done.stderr.strip()[-300:])
@@ -207,7 +223,8 @@ class Revision:
         """Promote exactly the accepted edition. Nothing else may travel with it."""
         number = study["outcome"]["articleRevision"]
         identifier = study["outcome"]["article"]
-        need(identifier == self.article["id"] and number == self.article["revision"] + 1, "unexpected edition")
+        need((identifier == self.article["id"] or not self.article["revision"]) and number == self.article["revision"] + 1, "unexpected edition")
+        self.article["id"] = identifier  # A new subject receives its public identity from OS.
         branch = f"feat/revise-{identifier.removeprefix('article-')[:12]}-r{number}"
         title = f'Publish revision {number} of {self.article["title"]}'
         body = ("Edition approved inside OS by its independent reviewer and validator. The earlier revision stays in the "
@@ -243,16 +260,15 @@ class Revision:
 
     def record_path(self):
         key = self.article["id"].removeprefix("article-")
-        found = [p for p in (ROOT / "knowledges").glob(f"**/{self.article['id']}/record.json") if "revisions" not in p.parts]
-        need(len(found) == 1 and key, "article folder not found")
-        return found[0].relative_to(ROOT).as_posix()
+        depth = json.loads((ROOT / "knowledges/index.json").read_bytes()).get("depth", 0)
+        return "/".join(["knowledges", *(key[2 * i:2 * i + 2] for i in range(depth)), self.article["id"], "record.json"])
 
     def synchronize(self, home, checkout, branch, identifier):
         """Start again from the current develop. The publication tool itself refuses any unapproved content."""
         base = git("rev-parse", "origin/develop")
         git("worktree", "add", "-q", "-f", "-B", branch, checkout, base)
         run(sys.executable, "-IB", "tools/dev/publication-sync.py", "--home", home, "--branch", branch, "--base", base,
-            "--subject", identifier, "--group", group(identifier), cwd=checkout)
+            "--subject", identifier, "--group", self.article.get("group") or group(identifier), cwd=checkout)
         commit = git("rev-parse", "HEAD", cwd=checkout)
         need(commit != base and not git("status", "--porcelain", cwd=checkout), "no edition was synchronized")
         changed = git("diff", "--name-only", base, commit, cwd=checkout).splitlines()
@@ -332,6 +348,7 @@ def summary(revision, study):
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("title")
+    parser.add_argument("--group", help="Catalogue domain/topic of a clinical subject never published")
     parser.add_argument("--minutes", type=int, default=MINUTES, choices=range(5, MINUTES + 1), metavar=f"5-{MINUTES}")
     args = parser.parse_args()
     os.umask(0o077)
@@ -340,17 +357,18 @@ def main():
         os.environ.setdefault(name, value)
     revision = study = None
     try:
-        article = find(args.title, catalogue())
+        need(not args.group or re.fullmatch(r"[a-z0-9-]+/[a-z0-9-]+", args.group), "write the group as domain/topic")
+        article = dict(stopped(args.title), group=args.group) if args.group else find(args.title, catalogue())
         revision = Revision(article, started)
         with lock(revision.folder / "run.lock", "this article is already being revised"):
             revision.progress(f'{article["title"]}, revision {article["revision"]}')
-            home, study = revision.edit(args.minutes, TOKENS)
+            home, study = revision.edit(args.minutes, CLINICAL if args.group else TOKENS)
             number = revision.deliver(home, study)
             late = time.time() - started > args.minutes * 60
             print(f'DELIVERED {article["title"]}, revision {number} on main' + (f", AFTER the limit of {args.minutes} minutes" if late else ""))
             print(summary(revision, study))
     except Stop as reason:
-        print(f"NOT DELIVERED {args.title}: {reason}. The published edition is unchanged.")
+        print(f"NOT DELIVERED {args.title}: {reason}. {'Nothing was published' if args.group else 'The published edition is unchanged'}.")
         if revision:
             print(summary(revision, study))
         sys.exit(1)

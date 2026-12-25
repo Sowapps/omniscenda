@@ -30,7 +30,8 @@ def _group_label(slug):
     labels = {"epistemologie": "Épistémologie", "geographie": "Géographie", "systeme-solaire": "Système solaire",
               "batiments-et-tours": "Bâtiments et tours", "telescopes": "Télescopes",
               "mathematiques": "Mathématiques", "geometrie": "Géométrie", "rfc": "RFC",
-              "mecanismes": "Mécanismes", "cours-d-eau": "Cours d’eau", "non-classe": "Non classé"}
+              "mecanismes": "Mécanismes", "cours-d-eau": "Cours d’eau", "non-classe": "Non classé",
+              "medecine": "Médecine"}
     return labels.get(slug, slug.replace("-", " ").capitalize())
 
 

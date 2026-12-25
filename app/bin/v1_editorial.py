@@ -11,6 +11,7 @@ from v1_research import obj, many, choice, TEXT
 import v1_agent_research as research
 from v1_agent_research import ResearchDesk, answer_schema, evidence_package, verified
 import v1_deferred as gaps
+import v1_clinical as clinical
 from v1_note_composition import WritingDefect, writing, project, review, validate
 
 
@@ -107,6 +108,8 @@ def revised(state, correction):
             continue
         extra.add(name)
     docs = research.selected_documents(reads, turn["reply"])
+    if state.get("clinical"):
+        clinical.check(docs)
     actions = state["agentActions"] + [a for a in correction.get("agentActions", [])
                                       if a.get("document") in extra or a["tool"] == "os_search"]
     # Failed reads of every earlier turn count as attempts, even when no document was retained.
@@ -181,7 +184,8 @@ def brief(view, role, original, *, feedback=None, issues=(), repair=None, second
             "prose. Keep each text under 3000 characters. Short unique headings without digits. At least two "
             "independent works including primary evidence. List every cited source ID exactly once in sources, role "
             "primary or synthesis, with your assessment, and no other. Keep real gaps in limits. Do not copy publisher "
-            "wording. Leave unsafe empty unless the text cannot be supported. ") + gaps.AUTHOR
+            "wording. Leave unsafe empty unless the text cannot be supported. ") + gaps.AUTHOR + (
+                clinical.AUTHOR if view.get("clinical") else "")
         return canonical(dict(task=task, **payload)), answer_schema()
     task = common + (
         "You are the independent reviewer. " if role == "reviewer" else
@@ -206,7 +210,8 @@ def brief(view, role, original, *, feedback=None, issues=(), repair=None, second
             "and the passage key or public source to use. Put optional examples and suggestions in limits. ")
         requests = many()
     parts = ["lead"] + [f"section{i+1}" for i in range(len(answer["sections"]))]
-    return canonical(dict(task=task + gaps.REVIEW, **payload)), obj(
+    task += gaps.REVIEW + (clinical.REVIEW if view.get("clinical") else "")
+    return canonical(dict(task=task, **payload)), obj(
         decision=choice("approve", "revise"), parts=obj(**dict.fromkeys(parts, TEXT)),
         sources=obj(**dict.fromkeys(documents, TEXT)), coverage=TEXT, corrections=requests, limits=many(), followup=many())
 
