@@ -1,5 +1,7 @@
 # Engineering and supervision
 
+Before handing over, reconcile the [continuity index](../../notes/README.md), original mandate, decisions, open work, client readiness and outstanding effects. At each delivery check whether these changed. Update affected records in the same branch. Publish a dated checkpoint before a transfer. Never turn a snapshot into authority. On interruption the existing holder remains responsible until a durable transfer or explicit operator recovery.
+
 Use the [application acquisition scenarios](acquisition.md) for all changes affecting research, editorial decisions and delivery.
 
 ## Before a change

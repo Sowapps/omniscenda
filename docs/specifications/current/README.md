@@ -4,6 +4,7 @@ This directory covers implemented interfaces. Start with the [access matrix](acc
 
 | Domain | Implemented reference |
 |---|---|
+| Project supervision and recovery | [Handover index](../../../notes/README.md) and [operating procedure](../../../notes/operations.md) |
 | Reader, pages, editions, dates, export | [Wiki and reuse](wiki.md) |
 | Requests, sources, reviews, authorized workers | [Acquisition and decisions](acquisition.md) |
 | Operation types, errors, retries and field bindings | [Transport](../../../app/manual/transport.md) |
