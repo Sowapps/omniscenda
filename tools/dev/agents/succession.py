@@ -32,7 +32,8 @@ def home():
 
 
 def title(client):
-    return 'Astra SUP-004 ' + client.capitalize()
+    # Astra is also the name of a Codex model, so a Claude session never carries it.
+    return ('Astra ' if client == 'codex' else '') + 'SUP-004 ' + client.capitalize()
 
 
 def private(path):
@@ -101,7 +102,8 @@ def caller(directory, expected, *, native=True):
         raise ValueError('Not the holder')
     thread = binding(directory, expected)
     if expected == 'codex':
-        if os.getenv('CODEX_THREAD_ID') != thread:
+        # A Claude session started from Codex inherits its thread identity.
+        if os.getenv('CLAUDECODE') or os.getenv('CODEX_THREAD_ID') != thread:
             raise ValueError('Wrong supervisor thread')
         if not native:
             return
@@ -122,6 +124,68 @@ def caller(directory, expected, *, native=True):
             break
         pid = int((process/'stat').read_text().rpartition(')')[2].split()[1])
     raise ValueError('Wrong native process')
+
+
+def lineage(pid):
+    found = []
+    while pid > 1 and len(found) < 64:
+        found.append(pid)
+        try:
+            pid = int(Path('/proc',str(pid),'stat').read_text().rpartition(')')[2].split()[1])
+        except OSError:
+            break
+    return found
+
+
+def live(client, thread):
+    """Find the native client already serving this conversation, however it was started."""
+    for process in Path('/proc').glob('[0-9]*'):
+        try:
+            if process.stat().st_uid != os.getuid():
+                continue
+            args = (process/'cmdline').read_bytes().split(b'\0')
+        except OSError:
+            continue
+        if Path(os.fsdecode(args[0])).name != client:
+            continue
+        pairs = list(zip(args,args[1:]))
+        if (client == 'claude' and any(k in (b'--session-id', b'--resume', b'-r') and v == thread.encode() for k,v in pairs)
+                or client == 'codex' and b'resume' in args and thread.encode() in args):
+            return int(process.name)
+    return None
+
+
+def attach(directory, client, thread):
+    """Rejoin the open client instead of resuming the same conversation twice."""
+    pid = live(client, thread)
+    if pid is None:
+        return
+    servers = [*Path(os.getenv('TMUX_TMPDIR') or '/tmp', 'tmux-'+str(os.getuid())).glob('*'), *directory.glob('*.sock')]
+    for socket in servers:
+        try:
+            if not stat.S_ISSOCK(socket.lstat().st_mode) or socket.lstat().st_uid != os.getuid():
+                continue
+            listed = sp.run(['tmux','-S',str(socket),'list-panes','-a','-F','#{pane_pid} #{session_id} #{pane_id}'],
+                            capture_output=True, text=True, timeout=5)
+        except (OSError, sp.TimeoutExpired):
+            continue
+        panes = {int(line.split()[0]): line.split()[1:] for line in listed.stdout.splitlines()}
+        target = next((panes[p] for p in lineage(pid) if p in panes), None)
+        if target is None:
+            continue
+        here = next((panes[p] for p in lineage(os.getpid()) if p in panes), None)
+        if here and here[0] == target[0]:
+            raise ValueError('Session already open in this terminal. If it is suspended, type fg.')
+        os.environ.pop('TMUX', None)
+        os.execvp('tmux', ['tmux','-S',str(socket),'attach-session','-t',target[1]])
+    raise ValueError('Session already open outside tmux. Return to its terminal.')
+
+
+def claude_command(directory, thread):
+    """Resume a saved conversation or start the reserved one under the same ID."""
+    saved = any(Path(os.getenv('CLAUDE_CONFIG_DIR') or Path.home()/'.claude','projects').glob('*/'+thread+'.jsonl'))
+    return ['claude', *(['--resume',thread] if saved else ['--session-id',thread,'--name',title('claude')]),
+            *claude_options(directory,thread)]
 
 
 def available(directory, plan):

@@ -10,7 +10,7 @@ This directory covers implemented interfaces. Start with the [access matrix](acc
 | Operation types, errors, retries and field bindings | [Transport](../../../app/manual/transport.md) |
 | Maintenance and continuity | [Recovery guide](../../guides/recovery.md) |
 
-The supervisor uses the SoHub holder, native caller, checkpoint inventory and transfer receipt protocol. The Claude supervisor requests a 1,000,000-token auto-compaction window on initial launch and resume. Already running clients retain their original settings. An interrupted first binding resumes the sole recorded Codex thread. When the outgoing client cannot respond, [operator recovery](../../../tools/dev/agents/README.md#when-the-outgoing-client-cannot-respond) requires a terminal and preserves the same publication and readiness checks.
+The supervisor uses the SoHub holder, native caller, checkpoint inventory and transfer receipt protocol. The Claude supervisor requests a 1,000,000-token auto-compaction window on initial launch and resume. Already running clients retain their original settings. The launcher rejoins an open client in its tmux session, resumes a saved conversation without changing its title, or starts the reserved Claude conversation. It never opens a second copy that it can detect. An interrupted first binding resumes the sole recorded Codex thread. When the outgoing client cannot respond, [operator recovery](../../../tools/dev/agents/README.md#when-the-outgoing-client-cannot-respond) requires a terminal and preserves the same publication and readiness checks.
 
 The [1.0.0 release notes](../../project/v1.0.0.md) identify the source baseline, reader changes and boundaries of the qualification. Continue to verify deployment, scale and optional providers separately.
 

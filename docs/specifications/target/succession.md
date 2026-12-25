@@ -4,4 +4,6 @@ Qualify the [SoHub handover protocol adapted to this host](../../../tools/dev/ag
 
 Verify the [public handover](../../../notes/README.md) with a fresh checkout. Its decisions, campaigns, assignment rules and article versions must be sufficient to identify the next safe action without private evidence. Never replay a transcript.
 
+One launcher command, with or without a client name, must open the bound conversation in every state: already open, saved or never saved. It must not duplicate a live conversation, impose a title on resume or transfer authority. Offline tests cover these states. Confirm the rejoin from an operator terminal.
+
 The [client controls](../../../tools/dev/agents/README.md#transfer-the-supervisor) and offline tests cover selection, concurrency, failure and reversal. They do not prove an actual takeover. Require an effective authorized model, high effort and verification of the one-million-token auto-compaction window on the new process, an independent explanation of the checkpoint from the live incoming supervisor, notification routing verification and acknowledgement from the new holder. Confirm the original binding remains available for reversal. Verify these on each host and record the results privately.
