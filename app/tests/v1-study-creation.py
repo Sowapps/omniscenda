@@ -127,19 +127,27 @@ class CreationStudy(StudyFixture):
             self.assertNotIn("outcome",invalidated)
             with self.assertRaises(Problem):
                 self.cli("run","--editorial-budget","7")
+            # A replacement interrupted after dispatch must not hide the author's rejection.
+            with patch("model_adapter.invoke",side_effect=broken):
+                with self.assertRaises(InterruptedError):
+                    self.cli("run","--editorial-budget","7","--replace-attempt",
+                             invalidated["editorial"]["attempt"])
+            interrupted = self.cli("status")["editorial"]
+            self.assertEqual(interrupted["calls"],5)
+            self.assertNotEqual(interrupted["attempt"],invalidated["editorial"]["attempt"])
             def skip_one(*args,**kwargs):
                 if kwargs["research"].study.state["role"]=="author":
                     return author(*args,**kwargs)
                 with patch.object(kwargs["research"],"dispatch",return_value={}):
                     return author(*args,**kwargs)
             with patch("model_adapter.invoke",side_effect=skip_one):
-                incomplete = self.cli("run","--editorial-budget","7","--replace-attempt",
-                                      invalidated["editorial"]["attempt"])
+                incomplete = self.cli("run","--editorial-budget","8","--replace-attempt",
+                                      interrupted["attempt"])
             self.assertEqual(incomplete["editorial"]["reason"],"incomplete-inspection")
             self.assertNotIn("outcome",incomplete)
-            result = self.cli("run","--editorial-budget","8","--replace-attempt",
+            result = self.cli("run","--editorial-budget","9","--replace-attempt",
                               incomplete["editorial"]["attempt"])
-            self.assertEqual(result["editorial"]["calls"],8)
+            self.assertEqual(result["editorial"]["calls"],9)
             self.assertEqual(result["editorial"]["roles"],["reviewer","validator","author","reviewer","validator"])
             self.assertEqual((result["phase"],result["calls"]), ("published",1))
             self.assertEqual(self.cli("run"),result)

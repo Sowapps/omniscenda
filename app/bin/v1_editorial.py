@@ -297,8 +297,9 @@ def perform(study, view, role, original, invoke, feedback=None):
             if step:
                 repair = step.get("repair")
             else:
-                repair = next((s.get("rejectedBecause") for s in reversed(ledger.get("retired", []))
-                               if s["role"] == role and s["candidate"] == sig), None)
+                repair = next((s["rejectedBecause"] for s in reversed(ledger.get("retired", []))
+                               if s["role"] == role and s["candidate"] == sig
+                               and s.get("rejectedBecause")), None)
             # Do not duplicate every correction in the most recent report.
             feedback = dict(feedback, editorial={k:v for k,v in feedback["editorial"].items()
                                                  if k not in ("corrections", "decision")})
