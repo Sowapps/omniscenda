@@ -40,6 +40,17 @@ class Connector(unittest.TestCase):
             recover_turn(study)
             self.assertEqual(spent(ledger), int(sent is not False))
 
+    def test_all_unsupported_figures_return_together(self):
+        from v1_note_composition import project, review
+        doc = dict(bibliography=dict(key="sample"),passages={"p":["intro","10"]})
+        answer = dict(lead=dict(text="10 et 12",references=["p"]),
+                      sections=[dict(heading="Repère",body=dict(text="20 et 23",references=["p"]))])
+        state = dict(agentReceipt=True,agentDocuments=[doc],turns=[dict(reply=answer)],
+                     evidence=["e"],notes=[dict(passage="10")])
+        claims = project(state, answer)
+        with self.assertRaisesRegex(Problem, r"part-1 \(12\) / part-2 \(20, 23\)"):
+            review(state, claims, [dict(evidenceId="e",text="10")])
+
     def test_calibrated_intervals_require_exact_units_and_both_endpoints(self):
         from v1_note_composition import checked_intervals
         prose = "16 personnes il y a entre 7 200 et 4 000 ans, puis 5 900 habitants."
@@ -322,6 +333,11 @@ class Agent(fixture["StudyFixture"]):
                 if role=="author":
                     data=json.loads(prompt)
                     self.assertTrue(data["findings"])
+                    expected=["Préciser le constat."]
+                    if len(steps)==4:
+                        expected.append("Détailler les limites.")
+                    self.assertEqual(data["checklist"],expected)
+                    self.assertNotIn("corrections", data["findings"]["editorial"])
                     kwargs["usage"].update(requests=1,total_tokens=200)
                     q=data["article"]
                     if len(steps)==4:
@@ -336,7 +352,14 @@ class Agent(fixture["StudyFixture"]):
                     return q
                 response=opinion(prompt,schema,model,effort,seconds,**kwargs)
                 if len(steps) in (1,3):
-                    response.update(decision="revise",corrections=["Préciser le constat."])
+                    issues = ["Préciser le constat."] if len(steps)==1 else [
+                        "Préciser  le constat.", "Détailler les limites."]
+                    response.update(decision="revise",corrections=issues)
+                if len(steps) >= 5:
+                    data=json.loads(prompt)
+                    self.assertEqual(data["checklist"],["Préciser le constat.", "Détailler les limites."])
+                    self.assertNotIn("findings",data)
+                    self.assertIn("essential unanswered question", data["task"])
                 return response
             with patch.object(research,"load_host",side_effect=fake_load):
                 prior=cycle(study,team,config,2,invoke=repair,existing=True)
@@ -367,6 +390,17 @@ class Agent(fixture["StudyFixture"]):
                 opinion_step = study.state["editorial"]["steps"][-1]
                 view = manuscript(study.state)
                 self.assertTrue(inspected(opinion_step,view))
+                event=opinion_step["agentActions"][0]
+                seen=opinion_step["agentReads"][event["document"]]
+                with patch.dict(seen,document="different"), patch.dict(event,sha256="different"):
+                    self.assertTrue(inspected(opinion_step,view))
+                    # Same numerical witnesses alone are never a text match.
+                    with patch.dict(event["segments"], {k:digest("different words") for k in event["segments"]}):
+                        self.assertFalse(inspected(opinion_step,view))
+                    with patch.dict(seen,title="Different source"):
+                        self.assertFalse(inspected(opinion_step,view))
+                    with patch.dict(event["segments"],clear=True):
+                        self.assertFalse(inspected(opinion_step,view))
                 with patch.dict(opinion_step["agentReads"],clear=True):
                     self.assertFalse(inspected(opinion_step,view))
                 with patch.dict(opinion_step["agentActions"][0],sha256="wrong"):

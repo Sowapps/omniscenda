@@ -1,5 +1,9 @@
 # Acquisition policy and scale
 
+## Correction cost and continuity
+
+Resume the three existing general commissions from their independent reviews. Measure actual calls, elapsed time, token use and available context telemetry per role and article. Preserve a cumulative budget across restarts. Synchronize only approved revisions. Verify older dossiers and both unchanged and changed citation text before spending a new call. Keep release, review, and remaining objections distinct.
+
 ## Application-owned editorial cycle
 
 Apply the [independent decision contract](decisions.md#independent-decisions-on-autonomous-articles) to the live author path. Budget acquisition separately from review, correction and validation. OS retains the exact answer, observed research actions, source assessments, open limits and decisions for each revision. A correcting author can select additional passages after reading the same document again. Match the exact edition and verify each new witness without extending the previous evidence grant. Never delegate acquisition or editorial judgment to the development supervisor. Exercise direct reads, unavailable sources, rejection, revision, replay after interruption and the transition from pending audit to a verified edition. Synchronize only applied changes and preserve earlier history. Count actual editorial turns against the authorized total. A single editorial slot can fund the first review without permitting publication. Preserve its findings for the next authorized stage. A correction requires enough allowance for the author, a fresh review and validation. Support further corrections on a revised text within that total. The supervisor may distribute an approved shared allowance across subjects without exceeding the aggregate ceiling. Keep unresolved issues explicit when an additional cycle would exceed the allowance.

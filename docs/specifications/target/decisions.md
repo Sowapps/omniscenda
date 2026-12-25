@@ -1,5 +1,11 @@
 # Evidence and oversight
 
+## Consolidated correction and review
+
+The operator approved combining objections within OS, correcting three previously reviewed articles and measuring the cost of approved delivery. Carry all earlier required changes for a subject across rounds in order, without repeating identical items. Give the author one consolidated assignment, including any technical rejection to repair. Group unsupported numerical tokens by affected part in a single actionable finding. Require a deliberate pass over every section, lead, source and recorded limitation before returning a revision. Ask the next reviewer to check the entire issue list against the revised evidence. Keep the validator independent from earlier votes. Always allow new material errors to be raised, and keep optional elaborations separate. For a new objection explain which error or material gap the reader would otherwise encounter. A further example is required only when it addresses such a gap. Preserve every prior response and charge. Maintain the original inputs of previously issued prompts across upgrades, and give technical rejection details to the replacement author. Preserve the latest reason for that exact candidate through intervening interrupted replacements.
+
+Require real reads by both approvers. For a changing HTML envelope, distinguish the full response digest from the exact published text supporting the claims. Only recognize an unchanged citation if the source, title, access conditions, location, and full text digest of each cited passage match the author's actual read. Never infer equivalence from numerical witnesses alone. Retain both response digests and the original evidence grant. A changed passage requires fresh author evidence and fresh decisions.
+
 ## Independent decisions on autonomous articles
 
 The operator requires OS to orchestrate substantive editorial review. For general live research this supersedes the pilot's automatic approvals below. The one-call constraint covers initial acquisition and writing. Never let mechanical checks stand in for editorial opinions. A single authorized author request without a review allowance leaves a durable draft.
