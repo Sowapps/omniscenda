@@ -11,6 +11,7 @@ import json
 import os
 from pathlib import Path
 import shutil
+import signal
 import stat
 import subprocess as sp
 import sys
@@ -241,7 +242,10 @@ def rejoin(directory, client, thread):
         # Leave any scrolling mode first, or tmux would take the command as its own shortcuts.
         status = fields(pid)
         wake = (['copy-mode','-q','-t',target[1],';','send-keys','-t',target[1],'C-u',shlex.join(['bash',str(ROOT/'scripts/dev/adp.sh')]),'Enter',';']
-                if status and status[0] == 'T' and status[5] == str(shell) else [])
+                if status and status[0] == 'T' and status[5] == str(shell) != status[2] else [])
+        # Stopped in the foreground of its own terminal: no shell reads there, so no key may be sent.
+        if status and status[0] == 'T' and status[2] == status[5]:
+            os.killpg(int(status[2]), signal.SIGCONT)
         here = next((panes[p] for p in lineage(os.getpid()) if p in panes), None)
         if here and here[0] == target[0]:
             return ['tmux','-S',str(socket),*wake,'select-window','-t',target[1],';','select-pane','-t',target[1]]

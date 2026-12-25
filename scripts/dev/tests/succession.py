@@ -338,6 +338,30 @@ with tempfile.TemporaryDirectory() as work:
         for pid in (used,late):
             os.kill(pid,9)
         until(lambda:clients()==[first])
+        # Stopped without a waiting shell: it must continue and receive no key.
+        for pid in clients():
+            os.kill(pid,9)
+        quiet('kill-session','-t','=same')
+        until(lambda:not clients())
+        sp.run([*tmux,'new-session','-d','-s','bare','-c',str(root),shlex.join(running)+'; sleep 60'],env=env,check=True)
+        alone,=until(clients)
+        until(lambda:front(alone))
+        os.kill(alone,19)
+        until(lambda:status(alone)[0]=='T')
+        child,finish=terminal()
+        until(lambda:front(alone) and quiet('list-clients','-F','#{client_session}')=='bare')
+        assert 'adp.sh' not in quiet('capture-pane','-p','-t','=bare:')
+        quiet('detach-client','-s','bare')
+        assert finish()[0]==0
+        os.kill(alone,9)
+        quiet('kill-session','-t','=bare')
+        until(lambda:not clients())
+        sp.run([*tmux,'new-session','-d','-s','same','-c',str(root),'bash --norc --noprofile -i'],env=env,check=True)
+        keys(shlex.join(running),'Enter')
+        first,=until(clients)
+        until(lambda:front(first))
+        keys('C-z')
+        until(lambda:status(first)[0]=='T')
         # The client opened last wins over an older one left suspended.
         time.sleep(.3)
         keys(shlex.join(running),'Enter')
