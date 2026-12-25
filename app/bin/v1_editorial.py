@@ -122,7 +122,7 @@ def checked_claims(view, original):
     return claims
 
 
-def request(view, role, original, feedback=None, *, follow_up=False, previous=None, exhaustive=False, issues=None, repair=None):
+def request(view, role, original, feedback=None, *, follow_up=False, previous=None, exhaustive=False, issues=None, repair=None, classify=False):
     answer = view["turns"][0]["reply"]
     docs = {key(d):dict(address=d["url"], title=d["title"], passages=d["passages"])
             for d in view["agentDocuments"]}
@@ -209,6 +209,19 @@ def request(view, role, original, feedback=None, *, follow_up=False, previous=No
                 "supporting source or evidence needed. Include new factual errors even on a later pass. "
                 "Separate genuine completeness defects from complementary examples or more detail "
                 "on points already adequately explained. Record the latter in limits. ")
+    if classify:
+        task += (
+            " Assess adjacent explanations for the same problem, not just the sentence flagged. "
+            "For every proposed change distinguish a factual error, an unsupported assertion or "
+            "an essential omission from an optional extension. A missing central dimension is "
+            "material even if all existing sentences are true. A further example of an explained "
+            "point is optional unless its absence materially distorts the explanation. ")
+        if role != "author":
+            task += (
+                "For each objection state precisely the false impression, unsupported claim or "
+                "essential unanswered question that would remain without a change. Do not treat "
+                "a suggestion as an obligation just because a reliable source is available. "
+                "Keep useful optional suggestions in limits. Never overlook real defects.")
     return canonical(dict(task=task, **payload)), schema
 
 
@@ -269,8 +282,8 @@ def perform(study, view, role, original, invoke, feedback=None):
     step = next((s for s in steps if s["role"] == role and s["candidate"] == sig), None)
     # Pilot receipts predate the current prompt. Version 1 restricted existing
     # documents to previously supplied keys. Version 2 also accepts fresh reads.
-    version = 4 if step is None else step.get("promptVersion", 2 if step.get("followUp") else 1)
-    require(version in (1, 2, 3, 4), "Unknown editorial prompt.", 409)
+    version = 5 if step is None else step.get("promptVersion", 2 if step.get("followUp") else 1)
+    require(version in (1, 2, 3, 4, 5), "Unknown editorial prompt.", 409)
     position = steps.index(step) if step else len(steps)
     previous = issues = repair = None
     if role == "author":
@@ -292,7 +305,8 @@ def perform(study, view, role, original, invoke, feedback=None):
     elif version >= 2 and role == "reviewer" and view is not study.state:
         previous = settled(steps[position - 2])["reply"]["corrections"]
     prompt, schema = request(view, role, original, feedback, follow_up=version >= 2,
-                             previous=previous, exhaustive=version >= 3, issues=issues, repair=repair)
+                             previous=previous, exhaustive=version >= 3, issues=issues, repair=repair,
+                             classify=version >= 5)
     if step is None:
         require(spent(ledger) < ledger["limit"], "Editorial allowance exhausted.", 409)
         step = dict(role=role, candidate=sig, limit=1, turns=[], promptVersion=version, input=digest([prompt,schema]))

@@ -359,6 +359,7 @@ class Agent(fixture["StudyFixture"]):
                     data=json.loads(prompt)
                     self.assertEqual(data["checklist"],["Préciser le constat.", "Détailler les limites."])
                     self.assertNotIn("findings",data)
+                    self.assertIn("essential unanswered question", data["task"])
                 return response
             with patch.object(research,"load_host",side_effect=fake_load):
                 prior=cycle(study,team,config,2,invoke=repair,existing=True)
