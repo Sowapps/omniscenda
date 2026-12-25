@@ -1,5 +1,7 @@
 # Optional acquisition provider
 
+A worker uses either Codex or [Claude](#use-claude). The Codex requirements come first.
+
 The application can serve the wiki, process requests and run offline tests with no model client. Only the worker handling a live job needs the settings below. Keep its credentials outside the web server, Git and development workspaces.
 
 ## Prepare a worker
@@ -8,6 +10,7 @@ Use Linux with procfs, util-linux (prlimit), DNS and a trusted CA store. Install
 
 | Worker environment | Value |
 |---|---|
+| OS_MODEL_PROVIDER | `codex` (default) or `claude`. Applies to every live role of this worker. |
 | OS_MODEL_LOGIN | Set to `native` to use the authorized worker's existing file-backed Codex ChatGPT login. Leave unset for an explicitly provisioned service identity. |
 | OS_MODEL_AUTH_FILE | For service mode, absolute canonical path to a private auth.json owned by the worker with no group or other access. Unset this variable entirely in native mode. |
 | OS_MODEL_NAME | Approved model to probe and to use whenever a role selects provider-default. Explicit role choices stay fixed. |
@@ -20,6 +23,18 @@ The trusted client runs under the authorized worker account in a private tempora
 In native mode the adapter gives Codex a symbolic link from its temporary home to `$HOME/.codex/auth.json`. Codex owns credential access and any ordinary refresh of that login. The adapter uses the path from the worker environment without opening, inspecting or copying the target. Native mode supports the standard file store at that location. Custom Codex homes and keyring-only logins require separate provisioning. Codex loads its settings and writes its local run state in the disposable tree.
 
 Use a memory-backed private temporary filesystem. Abrupt termination may leave client-generated state there. The execution deadline excludes bounded shutdown and reaping (up to eight seconds each). The thread is ephemeral and read-only with no local shell, plugins, MCP, workspace environment, tool network or approval requests. The client itself needs network access to the provider. The worker account and its filesystem permissions remain a separate administrative boundary.
+
+## Use Claude
+
+Set `OS_MODEL_PROVIDER=claude`, `OS_MODEL_LOGIN=native` and `OS_MODEL_NAME` to a Claude Code alias such as `opus` or a full `claude-` model name. The worker account must already be signed in to Claude Code with a subscription. Service mode with a separate credential file is not available for Claude.
+
+The adapter starts one `claude --print` process per turn in a temporary working directory, with restricted mode, no settings, hooks, skills, plugins of the user or saved session. The author and each opinion therefore run in separate conversations. The client keeps its own login in the worker home and refreshes it there. API keys and other environment variables do not reach it.
+
+A supplied-input turn has no tool. A research turn has `os_search` and `os_read`, served by the application over the client's control channel, and the native `WebSearch` as an optional lead. Only documents read through `os_read` count as evidence. After twenty application calls the desk answers that the budget is reached, so the charged turn can still finish. The first event of each turn must show the requested model family, the subscription login and exactly these tools. Otherwise the turn stops.
+
+Before each turn the adapter reads the five-hour and weekly windows. It stops when paid extra usage is enabled or cannot be verified, when a window is exhausted or when it reaches `OS_MODEL_STOP_PERCENT`. It also stops if the client reports paid usage during the turn. Turn telemetry adds `client` and the exact `served_model`. Plans, role settings and decisions record the selected provider. Changing it changes the model revision of new plans. Existing records keep theirs.
+
+The adapter does not require one exact client version. It checks the session properties on every turn instead. Recheck a real turn after a client update.
 
 ## Check and run
 

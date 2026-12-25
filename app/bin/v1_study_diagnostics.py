@@ -12,7 +12,13 @@ def failure(error):
              "quota_exhausted", "quota_reserve", "quota_measurement_unavailable",
              "model_unconfigured", "codex_version_unsupported", "codex_unavailable", "codex_timeout",
              "codex_live_search_unverified", "codex_search_event_invalid", "codex_search_url_invalid",
-             "native_codex_unavailable", "codex_closed_stdio", "codex_limits_unavailable")
+             "native_codex_unavailable", "codex_closed_stdio", "codex_limits_unavailable",
+             "model_provider_invalid", "claude_unavailable", "claude_timeout", "claude_closed_stdio",
+             "claude_protocol_invalid", "claude_turn_rejected", "claude_response_missing",
+             "claude_response_invalid", "claude_search_limit", "claude_search_event_invalid",
+             "claude_live_search_missing", "claude_native_login_required", "claude_limits_unavailable",
+             "claude_subscription_unverified", "claude_paid_usage_not_disabled",
+             "claude_isolated_session_unverified")
     if isinstance(error, RuntimeError):
         for code in codes:
             if str(error) == f"Provider unavailable ({code}).":

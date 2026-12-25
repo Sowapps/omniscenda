@@ -16,6 +16,8 @@ import re
 import yaml
 from yaml.events import AliasEvent
 
+from live_provider import LIVE
+
 
 _ROLE_STEPS = {
     "author": ("submit",),
@@ -23,7 +25,7 @@ _ROLE_STEPS = {
     "validator": ("source_decision", "content_decision"),
 }
 _SETTING_VALUES = {
-    "provider": ("codex",),
+    "provider": LIVE,
     "model": ("provider-default",),
     "effort": ("low", "medium", "high"),
     "report_language": ("fr",),

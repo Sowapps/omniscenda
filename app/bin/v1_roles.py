@@ -6,6 +6,7 @@ import json
 from pathlib import Path
 import re
 
+from live_provider import LIVE, live_provider
 from v1_core import Problem, canonical, digest, field, identifier, require
 from v1_drafts import evidence_right
 
@@ -111,7 +112,7 @@ def configuration_files():
         require(set(overrides) <= {"effort", "dispatch_seconds", "token_budget", "max_attempts",
                                    "priority", "source_profiles", "eligible_controllers"},
                 "Invalid override policy.")
-        defaults = {**base["defaults"], **base["run"], **shape(
+        defaults = {**base["defaults"], "provider": live_provider(), **base["run"], **shape(
             extension["defaults"], ("schema_version", "policy_id", "source_profiles",
                                     "eligible_controllers", "token_budget", "max_attempts", "priority"),
             "role extension defaults")}
@@ -124,7 +125,7 @@ def configuration_files():
 def settings(data, *, complete=False):
     numeric = {"dispatch_seconds": (1, 86400), "max_topics": (1, 1000), "schema_version": (1, 1),
                "max_attempts": (1, 100), "priority": (0, 100), "token_budget": (1, 2**31 - 1)}
-    fixed = {"provider": ("codex",), "model": ("provider-default",), "effort": EFFORT,
+    fixed = {"provider": LIVE, "model": ("provider-default",), "effort": EFFORT,
              "report_language": ("fr",)}
     keys = (*numeric, *fixed, "policy_id", "source_profiles", "eligible_controllers")
     shape(data, keys, "role settings")

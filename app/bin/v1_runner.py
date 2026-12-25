@@ -12,6 +12,7 @@ import time
 from uuid import uuid4
 
 from exchange import MAX_DOCUMENT, read, unique
+from live_provider import live_provider
 from v1_core import Problem, canonical, digest, field, identifier, require
 
 
@@ -190,7 +191,7 @@ class Runner:
         self.unit = unit
         integer(reservation, "amount")
         if self.mode == "codex":
-            require(self.provider == "codex" and "A18" in self.actions,
+            require(self.provider == live_provider() and "A18" in self.actions,
                     "Live provider or settlement authority is unavailable.", 403)
             settings = row["settings"]
             require(settings.get("roleRevisions") == job.get("roleRevisions")

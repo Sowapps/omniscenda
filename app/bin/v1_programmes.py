@@ -2,6 +2,7 @@
 from datetime import datetime
 from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
+from live_provider import LIVE
 from v1_core import Problem, digest, field, identifier, new_id, require
 import v1_supervision as supervision
 
@@ -147,7 +148,7 @@ def plan_fields(ctx, data, *, frozen_roles=None):
     mode = data.get("execution","manual")
     require(mode in ("synthetic","fixture","codex","manual"), "Invalid execution mode.")
     if mode == "codex":
-        require(revisions.get("author") and source_policy and data["provider"] == "codex",
+        require(revisions.get("author") and source_policy and data["provider"] in LIVE,
                 "A live plan needs an explicit role revision, provider and policy.")
     elif mode != "manual":
         require(data.get("provider") == "synthetic", "A test plan needs the synthetic provider.")

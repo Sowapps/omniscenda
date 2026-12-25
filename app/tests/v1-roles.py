@@ -9,6 +9,7 @@ from unittest.mock import patch
 
 APP = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(APP / "bin"))
+from live_provider import live_provider
 import v1_roles
 from v1_core import Context, Problem, connect
 from v1_decisions import configuration
@@ -193,7 +194,7 @@ class RolesTest(unittest.TestCase):
         self.assertIn("Obtain independent edition.", summary["groups"]["unresolved"])
         self.assertEqual(summary["reports"][0]["waitingSeconds"], 20)
         self.assertEqual(summary["reports"][0]["elapsedSeconds"], 4)
-        self.assertEqual(summary["callUsage"]["byProviderAndUnit"]["codex"]["tokens"], 7)
+        self.assertEqual(summary["callUsage"]["byProviderAndUnit"][live_provider()]["tokens"], 7)
         self.assertIn("supported", summary["groups"]["verdict"])
         self.assertEqual(summary["accountQuotaObservations"][0]["after"], 850)
         self.transact(lambda ctx: ctx.save("evidence", "passage-1", {"status": "withdrawn"}, 1))
@@ -209,7 +210,7 @@ class RolesTest(unittest.TestCase):
                   usage={"receiptId": "late-1", "unit": "tokens", "amount": 0}), AUTHOR)
         summary = self.call("G05", {"id": job["id"]})
         self.assertTrue(summary["reports"][0]["late"])
-        self.assertEqual(summary["callUsage"]["byProviderAndUnit"]["codex"]["tokens"], 0)
+        self.assertEqual(summary["callUsage"]["byProviderAndUnit"][live_provider()]["tokens"], 0)
         legacy = self.transact(lambda ctx: ctx.save("job", "legacy", {"status": "queued"}))
         self.assertTrue(self.call("G05", {"id": legacy["id"]})["legacySettingsUnknown"])
         self.rejected(409, lambda: self.start(legacy))

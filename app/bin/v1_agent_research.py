@@ -238,10 +238,16 @@ def figures(text):
     return " | ".join(re.findall(r"\d+(?:[., \u202f\u00a0]\d+)*", text)) or "No figures"
 
 
-def assignment(original, title):
+def answer_schema(*, deferred=True):
     part = obj(text=TEXT, references=many(TEXT))
-    schema = obj(lead=part, sections=many(obj(heading=TEXT,body=part)),
-                 sources=many(obj(source=TEXT, assessment=TEXT, role=TEXT)), limits=many(TEXT), unsafe=TEXT)
+    gaps = dict(deferred=many(obj(section=TEXT, missing=TEXT, sources=many(TEXT), notice=TEXT))) if deferred else {}
+    return obj(lead=part, sections=many(obj(heading=TEXT,body=part)),
+               sources=many(obj(source=TEXT, assessment=TEXT, role=TEXT)), limits=many(TEXT), unsafe=TEXT, **gaps)
+
+
+def assignment(original, title):
+    from v1_deferred import AUTHOR
+    schema = answer_schema()
     if original is None:
         objective = (
             "Create a standalone encyclopedia article about the supplied public title. Establish "
@@ -284,7 +290,7 @@ def assignment(original, title):
         "Before returning verify every figure, including dates, occurs in the exact referenced passages. "
         "Never use bibliography call numbers as data. Store open research issues in limits. "
         "Use an empty unsafe string unless the text itself "
-        "cannot be supported safely. Respond only with the required JSON.")
+        "cannot be supported safely." + AUTHOR + "Respond only with the required JSON.")
     return canonical(dict(task=task, **subject)),schema
 
 
@@ -335,6 +341,8 @@ def attest(state):
             and (state["target"]["revision"] > 0 or state["authorizedOriginal"] == digest(None))
             and state["domain"] == "general" and not turn["reply"]["unsafe"].strip(),
             "Invalid agent research receipt.", 409)
+    from v1_deferred import check
+    check(turn["reply"], history)
     return evidence_package(history, turn, state["agentDocuments"])
 
 

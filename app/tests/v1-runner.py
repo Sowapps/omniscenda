@@ -7,6 +7,7 @@ import unittest
 from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "bin"))
+from live_provider import live_provider
 from v1_core import Problem
 from v1_runner import Runner
 
@@ -27,10 +28,10 @@ class Application:
             {"evidenceId": "evidence-2", "revision": 2, "edition": "edition-2", "upstreamId": "upstream-2"},
         ]
         self.reservation = {"id": RESERVATION, "revision": 2, "attemptId": ATTEMPT, "status": "reserved",
-                            "expiresAt": NOW + 60, "provider": "codex", "unit": "tokens", "amount": 25}
+                            "expiresAt": NOW + 60, "provider": live_provider(), "unit": "tokens", "amount": 25}
         self.job = {
             "id": JOB, "domain": "general", "revision": 1, "kind": "acquisition", "status": "queued",
-            "windowStart": NOW - 10, "windowEnd": NOW + 70, "provider": "codex",
+            "windowStart": NOW - 10, "windowEnd": NOW + 70, "provider": live_provider(),
             "roleRevisions": {"worker": 3},
             "attempts": [{"id": ATTEMPT, "reservationId": RESERVATION, "status": "queued"}],
         }
