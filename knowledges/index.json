@@ -923,6 +923,16 @@
       ]
     ],
     [
+      "retrecissement-aortique",
+      "article-5f4c74042f231e057f86c54c",
+      "article-5f4c74042f231e057f86c54c.json",
+      [
+        "article",
+        "history",
+        "versions"
+      ]
+    ],
+    [
       "rfc-1034-concepts-et-organisation-du-systeme-de-noms-de-domaine",
       "article-50b77b3927f8fbb03e027a6a",
       "rfc-1034-concepts-et-organisation-du-systeme-de-noms-de-domaine.json",
@@ -1501,6 +1511,7 @@
     "article-57ef3a841a3aeaed00e8009f": "geographie/lacs",
     "article-594ad6cf947e5dbb2f5dccdb": "geographie/cours-d-eau",
     "article-5b49a198ff723c47150faca0": "architecture/monuments",
+    "article-5f4c74042f231e057f86c54c": "medecine/valvulopathies",
     "article-5f75ba1c43b26958d99a08c4": "mathematiques/geometrie",
     "article-686a51945a8995728ecfebe3": "geographie/cours-d-eau",
     "article-695c4cee526074bc97eb1711": "mathematiques/statistiques",
