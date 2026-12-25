@@ -643,6 +643,7 @@ def restore(study):
 
 def selection(study, team, budget, prompt, schema, invoke):
     """Keep each rejected first answer intact. A replacement must re-establish its evidence."""
+    from v1_rules import opening
     from v1_editorial import PARTIAL, applied, changes_schema, exhausted, hold, principals, spent
     state = study.state
     while True:
@@ -658,7 +659,7 @@ def selection(study, team, budget, prompt, schema, invoke):
                 and turn["usage"].get("requests") == 1, "Unsettled author response.", 409)
         actors = principals(team)
         ledger = state.setdefault("editorial", dict(actors=actors, limit=budget, steps=[],
-                                  existing=False, initial=None, base=None))
+                                  existing=False, initial=None, base=None, method=opening()))
         require(ledger["initial"] is None and not ledger["steps"] and ledger["actors"] == actors,
                 "Selection assignment changed.", 409)
         prior = ledger.setdefault("retired", [])

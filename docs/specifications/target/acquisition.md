@@ -38,6 +38,17 @@ The thirteen clinical subjects commissioned on 24 December 2026 stopped after 20
 
 Use the live author cycle for these subjects, with the same limit of 1.5 million tokens each as any other revision, every attempt of the new cycle included. The operator alone can grant more to one run, with the same option for any knowledge. One million stopped Rétrécissement aortique before its second opinions. Start from the addresses of the stopped study and the commissioned facets, never from its notes, drafts or verdicts. Admit health commissions, and the general commission of a learned society filed under medicine, with the same rules for both. Refuse a title already published and keep the same rules on every later revision. Rely first on health authorities, learned societies and peer-reviewed works, under the [source rules](#sources-never-block-an-acquisition). A threshold, grade, delay, dose, indication or conduct appears only when the exact cited passage states it, with its source, year and population. A value that cannot be read is left out and the reader is told that professional guidelines set it. Keep severity, intervention criteria and management in scope wherever an accessible recognized source states them. Give no personal advice. Both independent opinions remain mandatory. Report each subject as published or refused with its reason. A first article needs no manual edit of any inventory: no number of records is fixed anywhere. Compare with the catalogue delivered on main: no published record may vanish or return to an earlier revision.  Never spend time on a second address for a work that its archive has already refused. In 47 recorded cases it never succeeded and cost 23 minutes.
 
+## Defined rules and a program validator
+
+On 26 December 2026 the operator asked that the review rules be defined and that their respect be defined too.
+
+- Write every rule once, with a number. A reader answers rule by rule and a refusal names its rule. Set aside a refusal that names none.
+- The validator is a program. The same text and the same answers always give the same decision. It uses no model, network or clock.
+- Keep one independent reader for the meaning, which a program cannot judge. Keep a second one for clinical subjects.
+- A defect goes back to the author, who corrects only what is named. The approval is recomputed at publication.
+- Ledgers opened before these rules finish with their two recorded opinions.
+- Compare time and tokens before and after on two first editions, one command each and without intervention.
+
 ## Sources never block an acquisition
 
 The operator set these rules on 25 December 2026 for every knowledge.
