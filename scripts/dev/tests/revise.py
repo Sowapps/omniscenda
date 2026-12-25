@@ -135,6 +135,19 @@ class Command(unittest.TestCase):
         self.assertLessEqual(int(options["--deadline"]), time.time() + revise.MINUTES * 60 - revise.DELIVERY)
         self.assertEqual(options["--tokens"], str(revise.TOKENS))
 
+    def test_a_granted_allowance_replaces_the_usual_one_within_a_bound(self):
+        self.answers = [self.accepted()]
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out), patch.object(sys, "argv", ["revise.py", "Lac fictif", "--tokens", "2000000"]):
+            revise.main()
+        self.assertEqual(self.calls[-1][2][self.calls[-1][2].index("--tokens") + 1], "2000000")
+        for value in ("100", "4000000"):
+            out = io.StringIO()
+            with contextlib.redirect_stdout(out), patch.object(sys, "argv", ["revise.py", "Lac fictif", "--tokens", value]), \
+                    self.assertRaises(SystemExit):
+                revise.main()
+            self.assertIn("grant between", out.getvalue())
+
     def test_a_refusal_or_a_limit_keeps_the_published_edition(self):
         for reason, message in (("token-limit", "token limit reached"), ("time-limit", "time limit reached"), ("no-progress", "same text again")):
             self.answers = [self.pending(reason, turn())]
