@@ -53,7 +53,7 @@ class Connector(unittest.TestCase):
             recover_turn(study)
             self.assertEqual([s["role"] for s in ledger["steps"]],kept)
             self.assertEqual(len(ledger["retired"]),2-len(kept))
-        study=SimpleNamespace(state=dict(turns=[dict(status="running")]),tokens=400_000)
+        study=SimpleNamespace(state=dict(turns=[dict(status="running")]),tokens=360_000)
         self.assertEqual(exhausted(study,1),"token-limit")
         study.state["turns"]=[]
         self.assertIsNone(exhausted(study,1))
@@ -480,7 +480,7 @@ class Agent(fixture["StudyFixture"]):
             with patch("v1_editorial.checked_claims",side_effect=Problem(409,"Changed evidence")):
                 with self.assertRaisesRegex(Problem,"Changed evidence"):
                     cycle(study,team,config,1,invoke=self.fail,existing=True)
-            with patch("v1_editorial.checked_claims",side_effect=[research.WritingDefect(409,"part-1"), []]):
+            with patch("v1_editorial.checked_claims",side_effect=[research.WritingDefect(409,"Figure missing from the cited passages. part-1 (10)"), []]):
                 paused=cycle(study,team,config,1,invoke=mechanical,existing=True)
                 self.assertEqual(paused["roles"],["author"])
                 self.assertEqual(paused["reason"],"review-pending")

@@ -18,6 +18,7 @@ from v1_note_composition import WritingDefect, writing, project, review, validat
 REPLACEABLE = {"author-rejected", "incomplete-inspection", "incomplete-findings"}
 OPINIONS = ("reviewer", "validator")
 UNMEASURED = 250_000
+EXPECTED = 120_000  # A correction or an opinion with its sources supplied. The first draft explores and costs more.
 LEDGER = RLock()  # Two opinions run side by side and share one private checkpoint.
 
 
@@ -602,8 +603,10 @@ def exhausted(study, dispatches):
         return "time-limit"
     if getattr(study, "tokens", None) is not None:
         ledger = state.get("editorial", dict(steps=[]))
-        used = [volume(t) for t in state["turns"] + [t for s in ledger["steps"] + ledger.get("retired", []) for t in s["turns"]]]
-        if sum(used) + dispatches * max(used, default=UNMEASURED) > study.tokens:
+        later = [volume(t) for s in ledger["steps"] + ledger.get("retired", []) for t in s["turns"]]
+        used = sum(map(volume, state["turns"])) + sum(later)
+        following = max([EXPECTED, *later]) if state["turns"] else UNMEASURED
+        if used + dispatches * following > study.tokens:
             return "token-limit"
     return None
 
