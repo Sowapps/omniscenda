@@ -638,7 +638,7 @@ class NativeLaunch(unittest.TestCase):
         self.spawn.side_effect = failed_spawn
         self.assertEqual(provider.check()["blockers"], ["isolated_probe_failed"])
         self.assertFalse(self.root.exists())
-        with self.assertRaisesRegex(RuntimeError, r"^The isolated Codex process failed\.$"):
+        with self.assertRaisesRegex(RuntimeError, r"^The isolated provider process failed\.$"):
             provider.capacity()
         self.assertFalse(self.root.exists())
 

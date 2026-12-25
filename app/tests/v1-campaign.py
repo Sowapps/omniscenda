@@ -11,6 +11,7 @@ import unittest
 from unittest.mock import patch
 
 Instance = runpy.run_path(str(Path(__file__).with_name("v1-workflow.py")))["Instance"]
+from live_provider import live_provider
 from v1_campaign import LocalAPI, run_next
 from v1_core import Problem
 
@@ -57,11 +58,11 @@ class CampaignFixture(unittest.TestCase):
             revisions[role] = row["role"]["revision"]
         window = dict(id="test-day", **{"class": "daily"}, startsAt=now-60, endsAt=now+7200,
                       observedAt=now, refreshAt=now+600, protected=10, remaining=40)
-        app.call(app.root, "A25", provider="codex", domains=["general"], unit="requests",
+        app.call(app.root, "A25", provider=live_provider(), domains=["general"], unit="requests",
                  required=["daily"], windows=[window])
         claims = [dict(id="need", text="Inspect the edition", evidence=[evidence])]
         plan = app.call(self.author, "A01", topic="Observatoire fictif", scope="One book",
-                        sources=[evidence], claims=claims, provider="codex", sourcePolicy="approved",
+                        sources=[evidence], claims=claims, provider=live_provider(), sourcePolicy="approved",
                         roleRevisions=revisions, execution="codex", recurrence="once", timeZone="UTC",
                         deadline=now+3600, limits={"budget": 3, "perRun": 3},
                         schedule=dict(startLocal=time.strftime("%Y-%m-%dT%H:%M", time.gmtime(now)),
@@ -236,7 +237,7 @@ class Campaign(CampaignFixture):
         self.assertEqual(len(pause["stopped"]), 1)
         self.app.call(self.app.root, "A07", **ref, pauseRevision=pause["pause"]["revision"], reason="Ready")
         self.assertEqual(self.turns, [])
-        self.assertEqual(self.app.call(self.app.root, "A16", provider="codex")["available"], 30)
+        self.assertEqual(self.app.call(self.app.root, "A16", provider=live_provider())["available"], 30)
 
     def test_too_small_for_campaign(self):
         key = next(iter(self.selected))
@@ -353,7 +354,7 @@ model_adapter.check = lambda: {"available": True}
 model_adapter.invoke = turn
 runpy.run_path(sys.argv[0], run_name="__main__")
 """, script, "--home", self.home, "--keys", self.root, "--follow", key, "--run"],
-            env={"PATH": os.environ["PATH"]}, capture_output=True, timeout=30, text=True)
+            env={"PATH": os.environ["PATH"], "OS_MODEL_PROVIDER": live_provider()}, capture_output=True, timeout=30, text=True)
         self.assertEqual(process.returncode, 2)
         marker, outcome = process.stdout.splitlines()
         self.assertEqual(marker, "unwound")

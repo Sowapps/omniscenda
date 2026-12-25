@@ -6,6 +6,16 @@ For dedicated live investigations return writing defects to the author with reas
 
 An infrastructure failure can interrupt work until repaired. Report it to both the supervisor and the operator. Retain the incident through a notification outage, reconcile uncertain dispatches and resume without repeating accepted work. If the local queue itself fails, preserve the original error for process supervision. Distinguish resource waits from faults. When resources return, continue supervised work within its mandate. A grant expiry during a published pilot audit must be recoverable through the existing bounded owner decision for that precise commission and unchanged published revision. Preserve normal restrictions on completed, changed or revoked work. Exercise expiry after journaling an empty role and after applying the exact approved decision but before recording completion. Never treat a dispatched attempt of uncertain outcome as unused. Exercise the full path with disposable failures before live use.
 
+## Facts that remain to be found
+
+A missing fact must not hold back a supported article. The author first looks for other reliable sources, because an inaccessible site proves nothing about the fact. If several real attempts fail, the article states in natural prose, at the relevant place, what can and cannot be concluded. Everything depending on the fact is removed or narrowed. Reviewers judge the attempts, the sentence and the remaining text. They ask for the fact itself only when they opened a source that gives it. Writers and reviewers receive examples at open, focused and precise levels of guidance, never as a template or a source of facts. Never use this rule for a central definition, a contradiction or a technical failure of OS.
+
+The rule and the private list of open facts are delivered. Outstanding: reopen one open fact of a completed audit when a new source appears, replace the explanatory sentence with the verified fact, obtain both opinions again and keep the history.
+
+## Editorial work under either provider
+
+Any live role must be able to run on Codex or Claude without changing the editorial rules, the evidence contract or the independence of author, reviewer and validator. Name the provider that actually did the work. Exhaustion of one subscription must leave a clean stop and a possible resumption with the other, without replaying a charged turn. The audit of a published creation can already change provider. An unpublished commission keeps the provider approved with its roles and refuses another one. Never use paid extra usage. Recheck the client records after each client update. Qualify one correction of an existing commission and one new subject from research to publication under Claude, then compare time, usage and outcome with Codex.
+
 ## Correction cost and continuity
 
 Resume the three existing general commissions from their independent reviews. Measure actual calls, elapsed time, token use and available context telemetry per role and article. Preserve a cumulative budget across restarts. Synchronize only approved revisions. Verify older dossiers and both unchanged and changed citation text before spending a new call. Keep release, review, and remaining objections distinct.

@@ -11,6 +11,7 @@ import time
 from uuid import uuid4
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+from live_provider import live_provider
 import v1_coverage as coverage
 from v1_occurrences import MAX_PLANS
 from v1_programmes import CAMPAIGN_ROLES, campaign_plan, minimum_amount
@@ -165,7 +166,7 @@ class EditorialRun(Runner):
         for role in CAMPAIGN_ROLES:
             frozen = self.roles[role]
             require(frozen["revision"] > 0 and frozen["revision"] == job["roleRevisions"].get(role)
-                    and frozen["settings"]["provider"] == "codex"
+                    and frozen["settings"]["provider"] == self.plan["provider"] == live_provider()
                     and frozen["settings"]["token_budget"] is None, "Unapproved role revision.", 403)
 
     def judge(self, role, sources, claims, *, concerns=None):

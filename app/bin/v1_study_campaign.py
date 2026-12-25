@@ -2,6 +2,7 @@
 import json
 import time
 
+from live_provider import live_provider
 from v1_workers import STUDY_WINDOW
 from v1_campaign import call, check_subject, run_next
 from v1_core import Problem, canonical, digest, require
@@ -214,7 +215,7 @@ def commission(study, team, config):
             require(additional_support(prior["notes"], state["notes"]),
                     "Research did not supply new evidence.", 409)
 
-    prepare_step(study, admin, "A25", provider="codex", domains=["general"], unit="requests",
+    prepare_step(study, admin, "A25", provider=live_provider(), domains=["general"], unit="requests",
                  required=["daily"], windows=[window], precondition=verify_prior,
                  **({"revision": len(rounds)} if rounds else {}))
     label = ("Independent editorial opinions support the submitted revision."
@@ -237,7 +238,7 @@ def commission(study, team, config):
 
     plan = prepare_step(study, team["author"], "A01", precondition=unused_plan,
                         topic=state["title"], questions=questions, scope=scope,
-                        sources=sources, claims=[claim], provider="codex", sourcePolicy="study",
+                        sources=sources, claims=[claim], provider=live_provider(), sourcePolicy="study",
                         roleRevisions=config["roles"], execution="codex", recurrence="once", timeZone="UTC",
                         deadline=now+3600, limits={"budget": amount, "perRun": amount},
                         schedule=dict(startLocal=time.strftime("%Y-%m-%dT%H:%M", time.gmtime(now)),

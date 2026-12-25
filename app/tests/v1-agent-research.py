@@ -280,7 +280,7 @@ class Agent(fixture["StudyFixture"]):
             result=dict(lead=dict(text="Une étude portant sur 3 500 échantillons.",references=refs[:2]),
                         sections=[dict(heading="Résultat observé",
                                        body=dict(text="Observation vérifiable et précise.",references=refs[2:]))],
-                        sources=sources,limits=[],unsafe="")
+                        sources=sources,limits=[],unsafe="",deferred=[])
             if direct:
                 # The author will choose one further passage on correction.
                 result["lead"]["references"] = refs[1:2]
