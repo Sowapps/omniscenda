@@ -32,7 +32,8 @@ def home():
 
 
 def title(client):
-    return 'Astra SUP-004 ' + client.capitalize()
+    # Astra is also the name of a Codex model, so a Claude session never carries it.
+    return ('Astra ' if client == 'codex' else '') + 'SUP-004 ' + client.capitalize()
 
 
 def private(path):
@@ -79,6 +80,19 @@ def holder(directory):
     return client
 
 
+def claude_home():
+    return Path(os.getenv('CLAUDE_CONFIG_DIR') or Path.home()/'.claude')
+
+
+def claude_state(process):
+    """Read the client's own record. Its mode follows the umask, so only foreign writes disqualify it."""
+    path = claude_home()/'sessions'/(process.name+'.json')
+    info = path.lstat()
+    if not stat.S_ISREG(info.st_mode) or info.st_uid != os.getuid() or info.st_mode & 0o022:
+        raise ValueError('Untrusted session record')
+    return json.loads(path.read_text())
+
+
 def running_claude(process, thread, project, installed):
     """An upgrade can move the command symlink while the original client runs."""
     binary = (process/'exe').resolve()
@@ -89,7 +103,7 @@ def running_claude(process, thread, project, installed):
             or not binary.is_file() or binary.stat().st_uid != os.getuid()
             or binary.stat().st_mode & 0o022):
         return False
-    state = json.loads(private(Path.home()/'.claude/sessions'/(process.name+'.json')))
+    state = claude_state(process)
     born = (process/'stat').read_text().rpartition(')')[2].split()[19]
     return (state.get('version') == binary.name and state.get('sessionId') == thread
             and state.get('pid') == int(process.name) and state.get('procStart') == born
@@ -101,7 +115,8 @@ def caller(directory, expected, *, native=True):
         raise ValueError('Not the holder')
     thread = binding(directory, expected)
     if expected == 'codex':
-        if os.getenv('CODEX_THREAD_ID') != thread:
+        # A Claude session started from Codex inherits its thread identity.
+        if os.getenv('CLAUDECODE') or os.getenv('CODEX_THREAD_ID') != thread:
             raise ValueError('Wrong supervisor thread')
         if not native:
             return
@@ -122,6 +137,109 @@ def caller(directory, expected, *, native=True):
             break
         pid = int((process/'stat').read_text().rpartition(')')[2].split()[1])
     raise ValueError('Wrong native process')
+
+
+def lineage(pid):
+    found = []
+    while pid > 1 and len(found) < 64:
+        found.append(pid)
+        try:
+            pid = int(Path('/proc',str(pid),'stat').read_text().rpartition(')')[2].split()[1])
+        except OSError:
+            break
+    return found
+
+
+def histories(process):
+    """Name the histories a Codex process keeps open. Other descriptors can close while they are listed."""
+    names = []
+    for link in (process/'fd').iterdir():
+        try:
+            names.append(os.path.basename(os.readlink(link)))
+        except FileNotFoundError:
+            continue
+    return [name for name in names if name.startswith('rollout-')]
+
+
+def serves(process, client, thread, project):
+    """Tell whether a native client serves this conversation now. None means it cannot be established."""
+    args = (process/'cmdline').read_bytes().split(b'\0')
+    batch = {b'exec'} if client == 'codex' else {b'-p', b'--print'}
+    if Path(os.fsdecode(args[0])).name != client or batch & set(args):
+        return False
+    launched = thread.encode() in args
+    if client == 'codex':
+        try:
+            names = histories(process)
+        except PermissionError:
+            return launched or None
+        return any(thread in name for name in names) if names else launched
+    try:
+        state = claude_state(process)
+        if state['procStart'] == (process/'stat').read_text().rpartition(')')[2].split()[19]:
+            return state['sessionId'] == thread
+    except (OSError, ValueError, KeyError):
+        pass
+    # Launch arguments alone cannot rule out a conversation changed inside the client.
+    return launched or (None if (process/'cwd').resolve() == project else False)
+
+
+def live(client, thread, project):
+    """List the native clients already serving this conversation, however they were started."""
+    found, doubtful = [], []
+    for process in Path('/proc').glob('[0-9]*'):
+        try:
+            answer = process.stat().st_uid == os.getuid() and serves(process, client, thread, project)
+        except OSError:
+            continue
+        if answer is not False:
+            (doubtful if answer is None else found).append(int(process.name))
+    if doubtful and not found:
+        raise ValueError('Cannot identify the conversation of '+client+' process '+str(doubtful[0])+'. Check it first.')
+    return found
+
+
+def attach(directory, client, thread):
+    """Rejoin the open client instead of resuming the same conversation twice."""
+    clients = live(client, thread, directory.parents[1])
+    if not clients:
+        return
+    servers = [*Path(os.getenv('TMUX_TMPDIR') or '/tmp', 'tmux-'+str(os.getuid())).glob('*'), *directory.glob('*.sock')]
+    for socket in servers:
+        try:
+            if not stat.S_ISSOCK(socket.lstat().st_mode) or socket.lstat().st_uid != os.getuid():
+                continue
+            listed = sp.run(['tmux','-S',str(socket),'list-panes','-a','-F','#{pane_pid} #{session_id} #{pane_id}'],
+                            capture_output=True, text=True, timeout=5)
+        except (OSError, sp.TimeoutExpired):
+            continue
+        panes = {int(line.split()[0]): line.split()[1:] for line in listed.stdout.splitlines()}
+        target = next((panes[p] for pid in clients for p in lineage(pid) if p in panes), None)
+        if target is None:
+            continue
+        here = next((panes[p] for p in lineage(os.getpid()) if p in panes), None)
+        if here and here[0] == target[0]:
+            raise ValueError('Session already open in this terminal. If it is suspended, type fg.' if here == target
+                             else 'Session already open in pane '+target[1]+' of this tmux session.')
+        os.environ.pop('TMUX', None)
+        os.execvp('tmux', ['tmux','-S',str(socket),'attach-session','-t',target[1]])
+    raise ValueError('Session already open outside tmux. Return to its terminal.')
+
+
+def claude_command(directory, thread):
+    """Resume a saved conversation or start the reserved one under the same ID."""
+    if any((claude_home()/'projects').glob('*/'+thread+'.jsonl')):
+        start = ['--resume',thread]
+    else:
+        # A conversation that held the project or received a prompt was saved. Never replace a lost one with an empty copy.
+        used = [private(directory/'holder'), *map(private, directory.glob('*.closed.json'))]
+        prompts = claude_home()/'history.jsonl'
+        if prompts.exists():
+            used += re.findall(r'"sessionId": ?"([^"]+)"', prompts.read_text(errors='replace'))
+        if any(thread in text for text in used):
+            raise ValueError('Saved conversation missing. Restore it before opening this client.')
+        start = ['--session-id',thread,'--name',title('claude')]
+    return ['claude', *start, *claude_options(directory,thread)]
 
 
 def available(directory, plan):

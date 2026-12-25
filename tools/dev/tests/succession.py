@@ -6,9 +6,11 @@ import runpy
 import os
 from pathlib import Path
 import sys
+import shlex
 import shutil
 import subprocess as sp
 import tempfile
+import time
 import uuid
 
 
@@ -69,6 +71,8 @@ with tempfile.TemporaryDirectory() as work:
     assert 'claude --session-id UUID '+' '.join(options) in (dev/'agents/README.md').read_text()
     assert 'Codex' in launch('--check-holder')
     launch('--check-holder',native='claude',env={**base,'CODEX_THREAD_ID':''},expected=False)
+    # A Claude session started from Codex inherits its thread and must not pass as Codex.
+    launch('--check-holder',native='claude',env={**base,'CLAUDECODE':'1'},expected=False)
     # The real public recovery check runs separately against the real catalogue.
     (dev/'agents/continuity.py').write_text('print("Test checkpoint")')
     notes=root/'notes/handover'
@@ -156,8 +160,149 @@ with tempfile.TemporaryDirectory() as work:
     untouched.unlink()
     assert recover('codex','claude','TEST-05','RECOVER TEST-05 claude\nmandate\nready\nroute\nreview\nGO') == 0
     assert 'Claude' in launch('--check-holder',native='claude')
+
+    # Opening a client: start, resume or rejoin the one bound conversation. Claude is the holder here.
+    stub = Path(work)/'stub'
+    stub.mkdir()
+    for name in ('claude','codex'):
+        (stub/name).write_text('#!/bin/sh\ncase "$*" in *--help) echo "--disable --sandbox SESSION_ID"; exit;; esac\n{ echo "'+name+'"; for a in "$@"; do echo "$a"; done; '
+                               'echo "color=${NO_COLOR-unset} codex=${CODEX_THREAD_ID-unset} claude=${CLAUDECODE-unset}"; } > "$HOME/opened"\n')
+        (stub/name).chmod(0o755)
+    env = {**base,'PATH':str(stub)+os.pathsep+os.environ['PATH'],'NO_COLOR':'1','TMUX_TMPDIR':work,'TERM':'xterm'}
+    env['CLAUDECODE']='1'
+
+    def terminal(*args):
+        """Run the launcher on a real terminal. Return the process and a reader for its output."""
+        master,slave=pty.openpty()
+        child=sp.Popen(['bash','tools/dev/adp.sh',*args],cwd=root,env=env,stdin=slave,stdout=slave,stderr=slave,
+                       start_new_session=True)
+        os.close(slave)
+        def finish():
+            out=b''
+            try:
+                while data:=os.read(master,4096):
+                    out+=data
+            except OSError:
+                pass
+            os.close(master)
+            return child.wait(timeout=12),out.decode(errors='replace')
+        return child,finish
+
+    def opened(*args):
+        (Path(work)/'opened').unlink(missing_ok=True)
+        code,out=terminal(*args)[1]()
+        assert code==0,out
+        return (Path(work)/'opened').read_text().splitlines()
+    window=['--model','opus','--effort','high','--autocompact','1000000']
+    clean='color=unset codex=unset claude=unset'
+    # The holder's history is lost: refuse, never continue with an empty conversation.
+    code,out=terminal()[1]()
+    assert code==1 and 'Saved conversation missing' in out and not (Path(work)/'opened').exists()
+    # A reserved conversation that never held the project starts under its own ID.
+    fresh=str(uuid.uuid4())
+    save('claude-lead.json',dict(thread=fresh,model='opus',effort='high'))
+    save('holder','codex '+old)
+    assert opened('claude')==['claude','--session-id',fresh,'--name','SUP-004 Claude',*window,clean]
+    prompts=Path(work)/'.claude/history.jsonl'
+    prompts.parent.mkdir()
+    prompts.write_text(json.dumps(dict(sessionId=fresh)))
+    code,out=terminal('claude')[1]()
+    assert code==1 and 'Saved conversation missing' in out
+    prompts.unlink()
+    save('claude-lead.json',dict(thread=new,model='opus',effort='high'))
+    save('holder','claude '+new)
+    saved=Path(work)/'.claude/projects/fixture'
+    saved.mkdir(parents=True)
+    (saved/(new+'.jsonl')).write_text('{}')
+    for args in ((),('claude',)):
+        assert opened(*args)==['claude','--resume',new,*window,clean]
+    standby=opened('codex')
+    assert standby[:2]==['codex','resume'] and old in standby and standby[-1].endswith('claude=unset')
+
+    # A descriptor that closes during the listing must not hide the open history.
+    module=runpy.run_path(str(dev/'agents/succession.py'))
+    process=Path(work)/'process'
+    (process/'fd').mkdir(parents=True)
+    for number in range(6):
+        (process/'fd'/str(number)).symlink_to('rollout-'+old+'.jsonl' if number==3 else 'socket')
+    real=os.readlink
+    def vanishing(link):
+        if Path(link).name!='3':
+            raise FileNotFoundError(link)
+        return real(link)
+    os.readlink=vanishing
+    try:
+        assert module['histories'](process)==['rollout-'+old+'.jsonl']
+    finally:
+        os.readlink=real
+
+    tmux=['tmux','-L','test','-f','/dev/null']
+    running=[str(Path(work)/'claude'),'-c','import time;time.sleep(60)','--session-id',new]
+    def until(check):
+        for _ in range(100):
+            if value:=check():
+                return value
+            time.sleep(.05)
+        raise AssertionError('Timed out')
+    def quiet(*args):
+        return sp.run([*tmux,*args],env=env,capture_output=True,text=True,timeout=10).stdout.strip()
+    try:
+        sp.run([*tmux,'new-session','-d','-s','other','sleep 60'],env=env,check=True)
+        sp.run([*tmux,'new-session','-d','-s','lead',*running],env=env,check=True)
+        until(lambda:quiet('display-message','-p','-t','=lead:','#{pane_current_command}')=='claude')
+        (Path(work)/'opened').unlink()
+        for args in ((),('claude',)):
+            child,finish=terminal(*args)
+            until(lambda:quiet('list-clients','-F','#{client_session}')=='lead')
+            quiet('detach-client','-s','lead')
+            assert finish()[0]==0 and not (Path(work)/'opened').exists()
+        assert quiet('list-panes','-a','-F','#{session_name}').splitlines()==['lead','other']
+        quiet('kill-session','-t','=lead')
+        # From the shell that holds the client, attaching would nest the session in itself.
+        inner=shlex.join(running)+' & sleep 1; bash tools/dev/adp.sh; echo "code=$?"; sleep 60'
+        sp.run([*tmux,'new-session','-d','-s','same','-c',str(root),inner],env=env,check=True)
+        shown=until(lambda:(text:=quiet('capture-pane','-p','-t','=same:')) and 'code=' in text and text)
+        assert 'type fg' in shown and 'code=1' in shown and not (Path(work)/'opened').exists()
+        quiet('kill-session','-t','=same')
+        until(lambda:sp.run(['pgrep','-f',new],capture_output=True).returncode)
+        sessions=Path(work)/'.claude/sessions'
+        sessions.mkdir()
+        idle='import time;time.sleep(60)'
+        # Launch arguments, conversation recorded by the client, launcher arguments, result.
+        for client,args,serves,call,message in [
+                ('claude',['--session-id',new],None,(),'outside tmux'),
+                ('claude',['--continue'],new,(),'outside tmux'),
+                ('claude',['--session-id',new],str(uuid.uuid4()),(),None),
+                ('claude',['--continue'],None,(),'Cannot identify'),
+                ('claude',['--resume','--model','opus'],None,(),'Cannot identify'),
+                ('claude',['--session-id',str(uuid.uuid4())],None,(),'Cannot identify'),
+                ('claude',['-p','--resume',new],None,(),None),
+                ('codex',['-p','profile','resume',old],None,('codex',),'outside tmux'),
+                ('codex',['resume',old],str(uuid.uuid4()),('codex',),None),
+                ('codex',[],old,('codex',),'outside tmux'),
+                ('codex',['exec','resume',old],None,('codex',),None)]:
+            (Path(work)/'opened').unlink(missing_ok=True)
+            history=Path(work)/('rollout-test-'+str(serves)+'.jsonl')
+            history.write_text('')
+            script='f=open('+repr(str(history))+');'+idle if client=='codex' and serves else idle
+            with sp.Popen([str(Path(work)/client),'-c',script,*args],cwd=root) as outside:
+                record=sessions/(str(outside.pid)+'.json')
+                try:
+                    time.sleep(.3)
+                    if client=='claude' and serves:
+                        born=Path('/proc',str(outside.pid),'stat').read_text().rpartition(')')[2].split()[19]
+                        record.write_text(json.dumps(dict(sessionId=serves,procStart=born)))
+                        record.chmod(0o644)
+                    code,out=terminal(*call)[1]()
+                    assert (code==1 and message in out) if message else code==0,(args,serves,out)
+                    assert (Path(work)/'opened').exists()==(message is None)
+                finally:
+                    outside.kill()
+                    record.unlink(missing_ok=True)
+    finally:
+        quiet('kill-server')
     save('claude-lead.json',dict(thread=new,model='opus',effort='low'))
     launch('--status',expected=False)
     save('claude-lead.json',dict(thread=str(uuid.uuid4()),model='opus',effort='high'))
     launch('--status',expected=False)
-    print('PASS SoHub handover, two native fixtures, reverse transfer, snapshot, stale evidence, concurrent calls, crash and operator quota recovery both ways')
+    print('PASS SoHub handover, two native fixtures, reverse transfer, snapshot, stale evidence, concurrent calls, crash, operator quota recovery both ways and rejoining an open client')

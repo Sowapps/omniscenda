@@ -165,17 +165,17 @@ def main():
         thread = succession.binding(folder, client)
         if client != current:
             print('Standby only. Opening a conversation does not transfer authority.', flush=True)
+        succession.attach(folder, client, thread)
         fd = os.open(folder/(client+'.interactive.lock'), os.O_CREAT|os.O_RDWR|os.O_NOFOLLOW, 0o600)
         try:
             fcntl.flock(fd, fcntl.LOCK_EX|fcntl.LOCK_NB)
         except BlockingIOError:
             raise ValueError('Session already open. Rejoin the existing terminal.') from None
         os.set_inheritable(fd, True)
-        name = succession.title(client)
-        print(name, flush=True)
-        if client == 'claude':
-            os.environ.pop('CODEX_THREAD_ID', None)
-        command = (['claude','--resume',thread,'--name',name,*succession.claude_options(folder,thread)] if client == 'claude' else
+        print(succession.title(client), flush=True)
+        for inherited in ('CLAUDECODE', *(('CODEX_THREAD_ID', 'NO_COLOR') if client == 'claude' else ())):
+            os.environ.pop(inherited, None)
+        command = (succession.claude_command(folder, thread) if client == 'claude' else
                    ['codex','resume',*options('resume'),*SUPERVISOR_EFFORT,*display(),
                     '--sandbox','workspace-write', thread])
     return interactive(command)
