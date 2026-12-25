@@ -26,4 +26,3 @@ La FAQ du National Park Service indique une hauteur de 555 pieds et 5⅛ pouces,
 
 - [Fiche structurée (JSON)](record.json)
 - [Historique (JSON)](history.json)
-- [Version 1](revisions/1/README.md)

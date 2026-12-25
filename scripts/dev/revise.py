@@ -1,0 +1,366 @@
+"""Have OS revise one published article and deliver the accepted edition on main.
+
+python3 -IB scripts/dev/revise.py "Lac Huron"
+Only the title is needed. The same command resumes after an interruption. OS alone
+writes, reviews and validates. A refusal keeps the published edition and names the reason.
+"""
+import argparse
+from contextlib import contextmanager
+import fcntl
+import json
+import os
+from pathlib import Path
+import re
+import subprocess as sp
+import sys
+import time
+import unicodedata
+
+ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / "app/bin"))
+
+MINUTES, TOKENS = 15, 1_500_000
+DELIVERY = 180  # Seconds kept for the checks and the two merges.
+CHECKS = 150    # Seconds for every reader check together.
+ROUNDS = 40     # Technical ceiling of the ledger. Time and tokens are the real limits.
+RETRY = {"correction-required", "review-pending", "validation-pending", "incomplete-inspection", "incomplete-findings"}
+SUITES = ("wiki", "overlay-citations", "enrichment-intro", "project")
+REASONS = {"time-limit": "time limit reached", "token-limit": "token limit reached",
+           "no-progress": "the author returned the same text again"}
+
+
+class Stop(Exception):
+    """A clear reason not to deliver. The published edition stays in place."""
+
+
+def need(condition, reason):
+    if not condition:
+        raise Stop(reason)
+
+
+def run(*args, cwd=None, **options):
+    done = sp.run(list(map(str, args)), cwd=cwd or ROOT, text=True, capture_output=True, **options)
+    if done.returncode:
+        lines = (done.stderr.strip() or done.stdout.strip()).splitlines()
+        raise Stop(Path(str(args[0])).name + " " + " ".join(map(str, args[1:3])) + ": " + (lines[-1] if lines else "failed")[:300])
+    return done.stdout.strip()
+
+
+def git(*args, cwd=None):
+    return run("git", *args, cwd=cwd)
+
+
+def plain(title):
+    return " ".join(unicodedata.normalize("NFC", title).casefold().split())
+
+
+def find(title, records):
+    """Match one exact published title and its current revision."""
+    current = {}
+    for record in records:
+        if record["revision"] > current.get(record["id"], {"revision": 0})["revision"]:
+            current[record["id"]] = record
+    found = [r for r in current.values() if plain(r["title"]) == plain(title)]
+    if not found:
+        near = sorted(r["title"] for r in current.values() if plain(title) in plain(r["title"]))[:5]
+        raise Stop("no published article has this exact title" + (". Close titles: " + ", ".join(near) if near else ""))
+    need(len(found) == 1, "several articles share this title")
+    return found[0]
+
+
+def catalogue():
+    return [json.loads(path.read_bytes()) for path in (ROOT / "knowledges").glob("**/record.json")]
+
+
+def group(identifier):
+    return json.loads((ROOT / "knowledges/index.json").read_bytes()).get("groups", {}).get(identifier, "catalogue/non-classe")
+
+
+def private(path, value):
+    """Replace one owner-only record after flushing it."""
+    pending = path.with_suffix(".pending")
+    with open(os.open(pending, os.O_CREAT | os.O_WRONLY | os.O_TRUNC | os.O_NOFOLLOW, 0o600), "w") as out:
+        json.dump(value, out)
+        out.flush()
+        os.fsync(out.fileno())
+    os.replace(pending, path)
+
+
+@contextmanager
+def lock(path, busy=None):
+    fd = os.open(path, os.O_CREAT | os.O_RDWR | os.O_NOFOLLOW, 0o600)
+    with os.fdopen(fd, "a") as stream:
+        try:
+            fcntl.flock(stream, fcntl.LOCK_EX | (fcntl.LOCK_NB if busy else 0))
+        except BlockingIOError:
+            raise Stop(busy) from None
+        yield
+
+
+class Revision:
+    def __init__(self, article, started, say=print):
+        self.article, self.started, self.say = article, started, say
+        self.folder = ROOT / "local/state/revisions" / f'{article["id"]}-r{article["revision"]}'
+        self.folder.mkdir(mode=0o700, parents=True, exist_ok=True)
+        self.path = self.folder / "state.json"
+        self.state = json.loads(self.path.read_bytes()) if self.path.exists() else dict(homes=[], delivered=None)
+
+    def save(self, **fields):
+        self.state.update(fields)
+        private(self.path, self.state)
+
+    def progress(self, text):
+        self.say(f"{int(time.time() - self.started) // 60:02}:{int(time.time() - self.started) % 60:02} {text}", flush=True)
+
+    def study(self, home):
+        from v1_investigation import read_private, study_path
+        path = study_path(home, "general", dict(id=self.article["id"], revision=self.article["revision"]))
+        return read_private(path) if path.exists() else None
+
+    def turns(self):
+        """Every recorded turn, including replaced ones and earlier interrupted instances."""
+        for home in self.state["homes"]:
+            study = self.study(Path(home)) if Path(home).exists() else None
+            if study:
+                ledger = study.get("editorial", {})
+                yield from study["turns"]
+                for bucket in ("steps", "retired"):
+                    for step in ledger.get(bucket, []):
+                        yield from step["turns"]
+
+    def usage(self):
+        from v1_editorial import volume
+        turns = list(self.turns())
+        rows = [t.get("usage", {}) for t in turns]
+        total = sum(r.get("total_tokens") or 0 for r in rows)
+        return dict(tokens=total, fresh=total - sum(r.get("cached_input_tokens") or 0 for r in rows),
+                    unmeasured=sum(not r.get("total_tokens") for r in rows), counted=sum(map(volume, turns)))
+
+    def home(self):
+        """Resume the last instance, unless its first draft was interrupted or its mandate expired."""
+        from v1_investigation import read_private
+        if self.state["homes"]:
+            last = Path(self.state["homes"][-1])
+            study = self.study(last) if last.exists() else None
+            lost = study and study["turns"] and study["turns"][0]["status"] != "done"
+            marker = last / "commission.json"
+            expired = marker.exists() and read_private(marker)["expires"] < time.time() + 900
+            if not lost and (not expired or study and study["phase"] == "published"):
+                return last
+        name = f'revise-{self.article["id"].removeprefix("article-")[:12]}-r{self.article["revision"]}-{len(self.state["homes"]) + 1}'
+        home = ROOT / "app/var" / name
+        self.save(homes=[*self.state["homes"], str(home)])
+        return home
+
+    def investigate(self, home, action, *extra):
+        return sp.run([sys.executable, "-IB", "app/bin/investigate.py", action, "--home", str(home), "--id", self.article["id"],
+                       "--revision", str(self.article["revision"]), "--title", self.article["title"], "--budget", "1", *extra],
+                      cwd=ROOT, text=True, capture_output=True)
+
+    def edit(self, minutes, tokens):
+        """OS writes, reviews and validates until both opinions agree or a limit stops it."""
+        home = self.home()
+        study = self.study(home) if home.exists() else None
+        if not study or study["phase"] != "published":
+            self.progress("preparing")
+            prepared = self.investigate(home, "prepare")
+            need(not prepared.returncode, "preparation refused: " + prepared.stderr.strip()[-300:])
+            deadline = int(self.started + minutes * 60 - DELIVERY)
+            before, stalled = None, 0
+            while True:
+                from v1_editorial import volume
+                spent = self.usage()
+                # Interrupted instances of the same revision use the same allowance.
+                allowance = tokens - (spent["counted"] - sum(map(volume, self.current(home))))
+                need(allowance > 0, "token limit reached")
+                self.progress(f'OS at work, {spent["tokens"]:,} tokens so far')
+                done = self.investigate(home, "agent", "--review-original", "--editorial-budget", str(ROUNDS),
+                                        "--deadline", str(deadline), "--tokens", str(allowance), "--replace-attempt", "any")
+                study = self.study(home)
+                need(study, "OS refused to start: " + done.stderr.strip()[-300:])
+                if study["phase"] == "published":
+                    break
+                if "within the allowance: " in done.stderr:
+                    raise Stop(REASONS.get(done.stderr.strip().rpartition(" ")[2].strip("."), "allowance reached"))
+                reason = study.get("editorial", {}).get("reason")
+                failure = next((t.get("failure") for t in reversed(list(self.current(home))) if t["status"] == "failed"), None)
+                seen = (reason, len(list(self.current(home))))
+                stalled = stalled + 1 if seen == before else 0
+                before = seen
+                need(time.time() + 60 < deadline, "time limit reached")
+                need(reason not in REASONS, REASONS.get(reason))
+                need(study["turns"] and study["turns"][0]["status"] == "done",
+                     "the first draft was interrupted" + (f" ({failure})" if failure else "") + ". Run the same command again")
+                need(stalled < 2 and (reason in RETRY or done.returncode),
+                     f"OS stopped: {reason or done.stderr.strip()[-300:] or failure}")
+        need(study["editorial"]["status"] == "completed", "both opinions are not recorded")
+        self.progress("accepted by the reviewer and the validator")
+        return home, study
+
+    def current(self, home):
+        study = self.study(home)
+        if not study:
+            return []
+        ledger = study.get("editorial", {})
+        return study["turns"] + [t for b in ("steps", "retired") for s in ledger.get(b, []) for t in s["turns"]]
+
+    def deliver(self, home, study):
+        """Promote exactly the accepted edition. Nothing else may travel with it."""
+        number = study["outcome"]["articleRevision"]
+        identifier = study["outcome"]["article"]
+        need(identifier == self.article["id"] and number == self.article["revision"] + 1, "unexpected edition")
+        branch = f"feat/revise-{identifier.removeprefix('article-')[:12]}-r{number}"
+        title = f'Publish revision {number} of {self.article["title"]}'
+        body = ("Edition approved inside OS by its independent reviewer and validator. The earlier revision stays in the "
+                "history. Catalogue files only.")
+        checkout = self.folder / "checkout"
+        with lock(self.folder.parent / "delivery.lock"):
+            git("fetch", "-q", "origin")
+            if self.published("origin/main", number):
+                return self.finish(checkout, number)
+            merged = self.published("origin/develop", number)
+            waiting = git("diff", "--name-only", "origin/main", "origin/develop").splitlines()
+            # A resumed delivery promotes only the exact tree that passed the checks.
+            exact = merged and self.state.get("checked") == git("rev-parse", "origin/develop^{tree}")
+            need(exact or not waiting, "develop holds another change that is not on main yet")
+            if not merged:
+                self.clean(checkout, branch)
+                commit = self.synchronize(home, checkout, branch, identifier)
+                self.check(checkout)
+                self.save(checked=git("rev-parse", commit + "^{tree}"))
+                git("push", "-q", "--force-with-lease", "-u", "origin", branch, cwd=checkout)
+                self.merge(branch, "develop", commit, title, body)
+            head = git("rev-parse", "origin/develop")
+            self.merge("develop", "main", head, title, "Promote the previous pull request after verification of the identical tree.")
+            need(self.published("origin/main", number), "the edition is not visible on main after the merge")
+            return self.finish(checkout, number)
+
+    def belongs(self, paths):
+        """Catalogue files of this article, the shared indexes and the two markers. Nothing else."""
+        return all((re.match(r"(knowledges|app/catalogue)/", path) and set(re.findall(r"article-[0-9a-f]{24}", path)) <= {self.article["id"]})
+                   or re.fullmatch(r"docs/specifications/(current|target)/acquisition\.md", path) for path in paths)
+
+    def published(self, reference, number):
+        path = self.record_path()
+        shown = sp.run(["git", "show", f"{reference}:{path}"], cwd=ROOT, capture_output=True)
+        return not shown.returncode and json.loads(shown.stdout)["revision"] >= number
+
+    def record_path(self):
+        key = self.article["id"].removeprefix("article-")
+        found = [p for p in (ROOT / "knowledges").glob(f"**/{self.article['id']}/record.json") if "revisions" not in p.parts]
+        need(len(found) == 1 and key, "article folder not found")
+        return found[0].relative_to(ROOT).as_posix()
+
+    def synchronize(self, home, checkout, branch, identifier):
+        """Start again from the current develop. The publication tool itself refuses any unapproved content."""
+        base = git("rev-parse", "origin/develop")
+        git("worktree", "add", "-q", "-f", "-B", branch, checkout, base)
+        run(sys.executable, "-IB", "tools/dev/publication-sync.py", "--home", home, "--branch", branch, "--base", base,
+            "--subject", identifier, "--group", group(identifier), cwd=checkout)
+        commit = git("rev-parse", "HEAD", cwd=checkout)
+        need(commit != base and not git("status", "--porcelain", cwd=checkout), "no edition was synchronized")
+        changed = git("diff", "--name-only", base, commit, cwd=checkout).splitlines()
+        need(self.belongs(changed), "unexpected files in the edition")
+        self.progress(f"synchronized, {len(changed)} files")
+        return commit
+
+    def check(self, checkout):
+        """Run the reader checks side by side on the exact commit."""
+        vendor = checkout / "app/vendor"
+        if not vendor.exists():
+            run("cp", "-r", ROOT / "app/vendor", vendor)
+        commands = {"documents": [sys.executable, "-IB", "tools/dev/docs.py", "check"],
+                    "catalogue": [sys.executable, "-IB", "tools/dev/knowledge.py", "check"],
+                    **{name: [sys.executable, "-IB", f"app/tests/v1-{name}.py"] for name in SUITES}}
+        running = {name: sp.Popen(command, cwd=checkout, stdout=sp.PIPE, stderr=sp.STDOUT, text=True)
+                   for name, command in commands.items()}
+        failed, limit = [], time.monotonic() + CHECKS
+        for name, process in running.items():
+            try:
+                output, _ = process.communicate(timeout=max(1, limit - time.monotonic()))
+            except sp.TimeoutExpired:
+                process.kill()
+                process.communicate()
+                failed.append(name + ": timed out")
+                continue
+            if process.returncode:
+                failed.append(name + ": " + (output.strip().splitlines() or ["failed"])[-1][:200])
+        need(not failed, "reader checks failed, " + "; ".join(failed))
+        need(not git("status", "--porcelain", cwd=checkout), "a check changed the edition")
+        self.progress("reader checks passed")
+
+    def merge(self, head, base, commit, title, body):
+        opened = json.loads(run("gh", "pr", "list", "--head", head, "--base", base, "--state", "open", "--json", "url"))
+        url = opened[0]["url"] if opened else run("gh", "pr", "create", "--base", base, "--head", head, "--title", title, "--body", body)
+        for _ in range(20):
+            state = json.loads(run("gh", "pr", "view", url, "--json", "mergeable,headRefOid"))
+            if state["mergeable"] == "MERGEABLE" and state["headRefOid"] == commit:
+                break
+            time.sleep(1.5)
+        else:
+            raise Stop("the pull request cannot be merged: " + url)
+        tree = git("rev-parse", commit + "^{tree}")
+        run("gh", "pr", "merge", url, "--merge", "--match-head-commit", commit)
+        git("fetch", "-q", "origin")
+        need(git("rev-parse", f"origin/{base}^{{tree}}") == tree, f"{base} differs from the checked edition")
+        self.progress(f"merged into {base}")
+
+    def clean(self, checkout, branch=None):
+        if checkout.exists():
+            git("worktree", "remove", "--force", checkout)
+        if branch:
+            # The journal of an earlier attempt belongs to its removed checkout.
+            sp.run(["git", "branch", "-q", "-D", branch], cwd=ROOT, capture_output=True)
+
+    def finish(self, checkout, number):
+        self.clean(checkout)
+        if git("branch", "--show-current") == "main" and not git("status", "--porcelain"):
+            git("merge", "-q", "--ff-only", "origin/main")
+        self.save(delivered=dict(revision=number, commit=git("rev-parse", "origin/main")))
+        return number
+
+
+def summary(revision, study):
+    """Volumes are measured by the provider client. Never guess a missing one."""
+    used = revision.usage()
+    lines = [f'Duration {int(time.time() - revision.started) // 60} min {int(time.time() - revision.started) % 60:02} s',
+             f'Tokens {used["tokens"]:,}, new {used["fresh"]:,}' + (f', {used["unmeasured"]} turn(s) not measured' if used["unmeasured"] else "")]
+    if study and study.get("editorial"):
+        steps = study["editorial"]["steps"]
+        lines.append(f'Texts written {1 + sum(s["role"] == "author" for s in steps)}, opinions {sum(s["role"] != "author" for s in steps)}')
+        facts = study.get("openFacts", [])
+        if facts:
+            lines.append(f"To complete later: {len(facts)}")
+            lines += ["  - " + fact["missing"] for fact in facts]
+    return "\n".join(lines)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("title")
+    parser.add_argument("--minutes", type=int, default=MINUTES, choices=range(5, MINUTES + 1), metavar=f"5-{MINUTES}")
+    args = parser.parse_args()
+    os.umask(0o077)
+    started = time.time()
+    for name, value in dict(OS_MODEL_PROVIDER="claude", OS_MODEL_LOGIN="native", OS_MODEL_NAME="opus", OS_MODEL_STOP_PERCENT="80").items():
+        os.environ.setdefault(name, value)
+    revision = study = None
+    try:
+        article = find(args.title, catalogue())
+        revision = Revision(article, started)
+        with lock(revision.folder / "run.lock", "this article is already being revised"):
+            revision.progress(f'{article["title"]}, revision {article["revision"]}')
+            home, study = revision.edit(args.minutes, TOKENS)
+            number = revision.deliver(home, study)
+            late = time.time() - started > args.minutes * 60
+            print(f'DELIVERED {article["title"]}, revision {number} on main' + (f", AFTER the limit of {args.minutes} minutes" if late else ""))
+            print(summary(revision, study))
+    except Stop as reason:
+        print(f"NOT DELIVERED {args.title}: {reason}. The published edition is unchanged.")
+        if revision:
+            print(summary(revision, study))
+        sys.exit(1)
+
+
+if __name__ == "__main__":
+    main()

@@ -29,14 +29,9 @@ foreach (['fr-ca', 'en-gb'] as $locale) {
     $library = PageLibrary::build($state, $locale, false);
     $library['markdown'] = WikiMarkdown::grants($state, $library['pages'], $locale);
     $total = 0;
-    $blocked = array_intersect_key($library['registry']['bySlug'], array_flip(['mercure','washington-monument']));
     foreach ($library['markdown'] as $id=>$item) {
         foreach ($item['revisions'] as $rev=>$_) {
             $reading = WikiMarkdown::view($library, $id, $locale, 'formatted', ['revision'=>$rev]);
-            if (in_array($id, $blocked, true) && $rev === 2) {
-                checkReading($reading === null, 'Current Markdown link to withheld history');
-                continue;
-            }
             checkReading($reading !== null, "$id $rev $locale");
             $doc = $reading['source'];
             $html = MarkdownView::render($doc, $reading['links'], false);

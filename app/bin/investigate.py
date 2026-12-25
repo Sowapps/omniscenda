@@ -103,7 +103,9 @@ def main():
     parser.add_argument("--budget", required=True, type=int)
     parser.add_argument("--editorial-budget", type=int, default=0,
                         help="Separate total allowance for independent opinions and corrections.")
-    parser.add_argument("--replace-attempt", help="Explicitly replace one unresolved editorial attempt.")
+    parser.add_argument("--replace-attempt", help="Explicitly replace one unresolved editorial attempt, or any of them.")
+    parser.add_argument("--deadline", type=int, help="Stop live editorial work at this epoch second.")
+    parser.add_argument("--tokens", type=int, help="Stop live editorial work before this total volume.")
     parser.add_argument("--authorized-total", type=int)
     parser.add_argument("--authorization", help="Owner decision reference. Renew reads HOME/renewals/REFERENCE.json.")
     parser.add_argument("--review-original", action="store_true", help="Authorize review of the OS-authored article")
@@ -141,6 +143,15 @@ def execute(args):
     return dispatch(args, home, commission, single_creation, budget, replacement, {})
 
 
+def allow(study, args, replacement):
+    """The owner's allowance for this run. The library lets every role use the pages opened once by OS."""
+    from v1_agent_research import Library
+    study.replace_attempt = replacement
+    study.deadline, study.tokens = getattr(args, "deadline", None), getattr(args, "tokens", None)
+    require(study.tokens is None or study.tokens > 0, "Invalid token allowance.")
+    study.library = Library()
+
+
 def dispatch(args, home, commission, single_creation, budget, replacement, incident):
     from v1_investigation import live_status
     if args.action == "audit":
@@ -151,7 +162,7 @@ def dispatch(args, home, commission, single_creation, budget, replacement, incid
             require(study.state["phase"] == "published" and study.state.get("agentReceipt"),
                     "Only a published autonomous creation is eligible.", 409)
             from v1_editorial import cycle
-            study.replace_attempt = replacement
+            allow(study, args, replacement)
             cycle(study, team, config, budget, existing=True)
             incident["reason"] = study.state["editorial"].get("reason")
             print(canonical(public_status(study.state, local=True)))
@@ -215,7 +226,7 @@ def dispatch(args, home, commission, single_creation, budget, replacement, incid
                   and study.state["domain"] == "general" and not study.state.get("brief")
                   and not study.state.get("budgetAmendments"))):
             from v1_agent_research import acquire
-            study.replace_attempt = replacement
+            allow(study, args, replacement)
             require(not args.revision or args.review_original, "Confirm the current original.", 403)
             receipt = acquire(study, team, config, preview=args.action == "preview-agent",
                               check=args.action == "check-agent", editorial_budget=budget)

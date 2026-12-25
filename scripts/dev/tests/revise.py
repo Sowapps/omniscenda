@@ -1,0 +1,239 @@
+"""One command per article: selection, limits, resumption, refusal and exact delivery. No model, no network."""
+import contextlib
+import importlib.util
+import io
+import json
+import os
+from pathlib import Path
+import subprocess as sp
+import sys
+import tempfile
+import time
+import unittest
+from unittest.mock import patch
+
+SOURCE = Path(__file__).resolve().parents[1] / "revise.py"
+spec = importlib.util.spec_from_file_location("revise", SOURCE)
+revise = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(revise)
+KEY = "article-0123456789abcdef01234567"
+
+# Merge through the real repository, as the hosting service does.
+GH = r'''#!/usr/bin/env python3
+import json, os, subprocess as sp, sys
+remote, args = os.environ["REMOTE"], sys.argv[1:]
+option = lambda name: args[args.index(name) + 1]
+git = lambda *a: sp.check_output(["git", "-C", remote, *a], text=True).strip()
+log = open(os.environ["GH_LOG"], "a"); print(" ".join(args[:2]), file=log)
+if args[1] == "list": print("[]")
+elif args[1] == "create": print(option("--head") + ">" + option("--base"))
+elif args[1] == "view": print(json.dumps(dict(mergeable=os.environ.get("MERGEABLE", "MERGEABLE"), headRefOid=git("rev-parse", args[2].split(">")[0]))))
+elif args[1] == "merge":
+    head, base = args[2].split(">")
+    assert git("rev-parse", head) == option("--match-head-commit")
+    commit = git("commit-tree", head + "^{tree}", "-p", base, "-p", head, "-m", "Merge")
+    git("update-ref", "refs/heads/" + base, commit)
+'''
+
+
+def record(revision, title="Lac Fictif", identifier=KEY):
+    return dict(id=identifier, revision=revision, title=title)
+
+
+def turn(status="done", tokens=100, **extra):
+    return dict(status=status, usage=dict(total_tokens=tokens, cached_input_tokens=tokens // 2), **extra)
+
+
+class Selection(unittest.TestCase):
+    def test_exact_title_and_current_revision(self):
+        rows = [record(1), record(2), record(1, "Lac Autre", "article-b")]
+        self.assertEqual(revise.find("  lac   FICTIF ", rows)["revision"], 2)
+        with self.assertRaisesRegex(revise.Stop, "Close titles: Lac Autre, Lac Fictif"):
+            revise.find("Lac", rows)
+        with self.assertRaisesRegex(revise.Stop, "several"):
+            revise.find("Lac Fictif", [record(1), record(1, identifier="article-b")])
+
+
+class Command(unittest.TestCase):
+    def setUp(self):
+        self.base = Path(self.enterContext(tempfile.TemporaryDirectory(dir="/tmp"))).resolve()
+        self.root, self.remote = self.base / "project", self.base / "remote.git"
+        env = dict(GIT_AUTHOR_NAME="T", GIT_AUTHOR_EMAIL="t@example.org", GIT_COMMITTER_NAME="T", GIT_COMMITTER_EMAIL="t@example.org",
+                   REMOTE=str(self.remote), GH_LOG=str(self.base / "gh.log"), GIT_CONFIG_GLOBAL="/dev/null",
+                   PATH=str(self.base) + ":" + os.environ["PATH"])
+        self.enterContext(patch.dict(os.environ, env))
+        (self.base / "gh").write_text(GH)
+        (self.base / "gh").chmod(0o755)
+        sp.run(["git", "init", "-q", "--bare", "-b", "main", self.remote], check=True)
+        self.git("init", "-q", "-b", "main", self.root, cwd=self.base)
+        self.file = self.root / "knowledges/01" / KEY / "record.json"
+        self.file.parent.mkdir(parents=True)
+        self.file.write_text(json.dumps(record(1)))
+        (self.root / "knowledges/index.json").write_text(json.dumps(dict(groups={KEY: "geographie/lacs"})))
+        (self.root / ".gitignore").write_text("/local/\n/app/\n")
+        self.git("add", "."); self.git("commit", "-qm", "Start"); self.git("remote", "add", "origin", self.remote)
+        self.git("push", "-q", "origin", "main", "main:develop"); self.git("fetch", "-q")
+        self.enterContext(patch.object(revise, "ROOT", self.root))
+        self.studies, self.calls = {}, []
+        self.enterContext(patch.object(revise.Revision, "study", lambda s, home: self.studies.get(str(home))))
+        self.enterContext(patch.object(revise.Revision, "investigate", self.investigate))
+        self.enterContext(patch.object(revise.Revision, "synchronize", self.synchronize))
+        self.check = revise.Revision.check
+        self.enterContext(patch.object(revise.Revision, "check", lambda s, checkout: None))
+        self.answers = []
+
+    def git(self, *args, cwd=None):
+        return sp.check_output(["git", *map(str, args)], cwd=cwd or self.root, text=True).strip()
+
+    def investigate(self, home, action, *extra):
+        self.calls.append((home.name, action, extra))
+        if action == "prepare":
+            home.mkdir(parents=True, exist_ok=True)
+        else:
+            self.studies[str(home)] = self.answers.pop(0)
+        return sp.CompletedProcess([], 0, "", "")
+
+    def synchronize(self, home, checkout, branch, identifier):
+        self.git("worktree", "add", "-q", "-B", branch, checkout, "origin/develop")
+        (checkout / self.file.relative_to(self.root)).write_text(json.dumps(record(2)))
+        self.git("commit", "-qam", "Synchronize", cwd=checkout)
+        return self.git("rev-parse", "HEAD", cwd=checkout)
+
+    def accepted(self):
+        steps = [dict(role=r, turns=[turn()]) for r in ("reviewer", "validator")]
+        return dict(phase="published", turns=[turn()], openFacts=[dict(missing="Niveau de 2009")],
+                    outcome=dict(article=KEY, articleRevision=2), editorial=dict(status="completed", steps=steps))
+
+    def pending(self, reason, *turns):
+        return dict(phase="review", turns=[turn()], editorial=dict(status="pending", reason=reason, steps=[dict(role="reviewer", turns=list(turns))]))
+
+    def launch(self, *args):
+        out = io.StringIO()
+        with patch.object(sys, "argv", ["revise.py", "Lac fictif", *args]), contextlib.redirect_stdout(out):
+            try:
+                revise.main()
+                code = 0
+            except SystemExit as stop:
+                code = stop.code
+        return code, out.getvalue()
+
+    def shown(self, reference):
+        return json.loads(self.git("show", f"{reference}:{self.file.relative_to(self.root)}"))["revision"]
+
+    def test_one_command_delivers_and_reports_measured_volumes(self):
+        self.answers = [self.pending("correction-required", turn()), self.accepted()]
+        code, out = self.launch()
+        self.assertEqual(code, 0, out)
+        self.assertIn("DELIVERED Lac Fictif, revision 2 on main", out)
+        self.assertIn("Tokens 300, new 150", out)
+        self.assertIn("Niveau de 2009", out)
+        self.assertEqual((self.shown("origin/main"), self.shown("HEAD")), (2, 2))
+        self.assertEqual(self.git("rev-parse", "origin/main^{tree}"), self.git("rev-parse", "origin/develop^{tree}"))
+        self.assertEqual(self.git("worktree", "list").count("\n"), 0)
+        options = dict(zip(self.calls[1][2][1::2], self.calls[1][2][2::2]))
+        self.assertLessEqual(int(options["--deadline"]), time.time() + 12 * 60)
+        self.assertEqual(options["--tokens"], str(revise.TOKENS))
+
+    def test_a_refusal_or_a_limit_keeps_the_published_edition(self):
+        for reason, message in (("token-limit", "token limit reached"), ("time-limit", "time limit reached"), ("no-progress", "same text again")):
+            self.answers = [self.pending(reason, turn())]
+            code, out = self.launch()
+            self.assertEqual(code, 1)
+            self.assertRegex(out, "NOT DELIVERED Lac fictif: .*" + message + ".*unchanged")
+        self.assertEqual(self.shown("origin/main"), 1)
+        self.assertFalse((self.base / "gh.log").exists())
+
+    def test_a_review_that_never_advances_stops(self):
+        self.answers = [self.pending("incomplete-findings", turn()) for _ in range(9)]
+        code, out = self.launch()
+        self.assertEqual((code, len(self.answers)), (1, 6))
+        self.assertIn("OS stopped: incomplete-findings", out)
+
+    def test_an_interrupted_first_draft_restarts_and_still_counts(self):
+        self.answers = [dict(phase="research", turns=[turn("failed", 1000, failure="timeout")])]
+        code, out = self.launch()
+        self.assertRegex(out, "first draft was interrupted.*Run the same command again")
+        self.answers = [self.accepted()]
+        code, out = self.launch()
+        self.assertEqual(code, 0, out)
+        self.assertNotEqual(self.calls[0][0], self.calls[-1][0])
+        self.assertIn(str(revise.TOKENS - 1000), self.calls[-1][2])
+        self.assertIn("Tokens 1,300", out)
+
+    def test_an_interrupted_delivery_resumes_without_writing_again(self):
+        self.answers = [self.accepted()]
+        with patch.object(revise.Revision, "check", side_effect=revise.Stop("reader checks failed, wiki")):
+            code, out = self.launch()
+        self.assertEqual((code, self.shown("origin/main")), (1, 1))
+        with patch.dict(os.environ, MERGEABLE="CONFLICTING"), patch.object(revise.time, "sleep"):
+            self.assertEqual(self.launch()[0], 1)
+        count = len(self.calls)
+        code, out = self.launch()
+        self.assertEqual((code, len(self.calls), self.shown("origin/main")), (0, count, 2), out)
+
+    def test_nothing_else_travels_to_main(self):
+        self.git("checkout", "-q", "-b", "other", "origin/develop")
+        (self.root / "unrelated").write_text("x")
+        self.git("add", "."); self.git("commit", "-qm", "Other work"); self.git("push", "-q", "origin", "other:develop")
+        self.git("checkout", "-q", "main")
+        self.answers = [self.accepted()]
+        code, out = self.launch()
+        self.assertEqual((code, self.shown("origin/main")), (1, 1))
+        self.assertIn("develop holds another change", out)
+
+    def test_a_change_merged_during_an_interruption_does_not_travel(self):
+        self.answers = [self.accepted()]
+        real = revise.Revision.merge
+        with patch.object(revise.Revision, "merge", lambda s, head, base, *rest: real(s, head, base, *rest) if base == "develop" else revise.need(False, "stopped")):
+            self.assertIn("stopped", self.launch()[1])
+        self.git("fetch", "-q")
+        self.git("checkout", "-q", "-b", "other", "origin/develop")
+        (self.root / "unrelated").write_text("x")
+        self.git("add", "."); self.git("commit", "-qm", "Other work"); self.git("push", "-q", "origin", "other:develop")
+        self.git("checkout", "-q", "main")
+        self.assertIn("develop holds another change", self.launch()[1])
+        self.assertEqual(self.shown("origin/main"), 1)
+        # The same refusal applies to a file this article could have changed.
+        self.git("checkout", "-q", "-b", "same", "other~1")
+        self.file.write_text(json.dumps(dict(record(2), lead="Changed")))
+        self.git("commit", "-qam", "Other text"); self.git("push", "-q", "-f", "origin", "same:develop")
+        self.git("checkout", "-q", "main")
+        self.assertIn("develop holds another change", self.launch()[1])
+        self.assertEqual(self.shown("origin/main"), 1)
+        self.git("push", "-q", "-f", "origin", "other~1:develop")
+        self.assertEqual(self.launch()[0], 0)
+        self.assertEqual(self.shown("origin/main"), 2)
+
+    def test_lost_and_unmeasured_drafts_use_the_same_allowance(self):
+        for _ in range(6):
+            self.answers = [dict(phase="research", turns=[dict(status="running", usage={})])]
+            code, out = self.launch()
+        self.assertIn("6 turn(s) not measured", out)
+        self.answers = []
+        self.assertIn("token limit reached", self.launch()[1])
+
+    def test_a_blocked_check_is_a_failure(self):
+        revision = revise.Revision(record(1), time.time(), say=lambda *a, **k: None)
+        (self.root / "app/vendor").mkdir(parents=True)
+        (self.root / "tools/dev").mkdir(parents=True); (self.root / "app/tests").mkdir()
+        scripts = ["tools/dev/docs.py", "tools/dev/knowledge.py", *(f"app/tests/v1-{name}.py" for name in revise.SUITES)]
+        for name in scripts:
+            (self.root / name).write_text("pass")
+        with patch.object(revise, "git", return_value=""), patch.object(revise, "CHECKS", 2):
+            self.check(revision, self.root)
+            (self.root / scripts[-1]).write_text("import time; time.sleep(60)")
+            with self.assertRaisesRegex(revise.Stop, "timed out"):
+                self.check(revision, self.root)
+            (self.root / scripts[-1]).write_text("raise SystemExit('broken')")
+            with self.assertRaisesRegex(revise.Stop, "broken"):
+                self.check(revision, self.root)
+
+    def test_one_run_per_article(self):
+        folder = self.root / "local/state/revisions" / (KEY + "-r1")
+        folder.mkdir(parents=True)
+        with revise.lock(folder / "run.lock", "busy"):
+            self.assertIn("already being revised", self.launch()[1])
+
+
+if __name__ == "__main__":
+    unittest.main()
