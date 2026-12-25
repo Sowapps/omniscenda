@@ -1,0 +1,7 @@
+# Supervisor succession
+
+Maintain one public, provider-independent reference for decisions, completed work, open questions, paused campaigns, knowledge versions, editorial reviews, incidents, assignments and next actions. Both client entry points must load it. Record approvals, session bindings, routing details and operational evidence separately and privately. Never replay a transcript. A checkout without private evidence can explain state but confers no authority.
+
+One supervisor owns the project at a time. Preserve independent client conversations across resumptions, explicitly select the requested model and high effort, end display names with the provider and keep the interactive launcher separate from terminal management. A switch may not change permissions, editorial responsibilities, application providers or mission budgets. No automatic promotion on quota loss. Require explicit authority, a clean published checkpoint, incoming readiness and a single durable transition. Preserve the previous holder on failure. Document operator recovery after interruption, including incomplete transitions.
+
+Exercise clean recovery, actual incoming comprehension without conversation history, independent client selection, reverse transfer, crash, stale evidence and contention. Check notification routing before relying on remote messages. Include continuity checks in normal delivery. Separate rehearsal results from evidence of actual transfer.
