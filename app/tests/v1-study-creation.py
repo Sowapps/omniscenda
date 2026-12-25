@@ -82,12 +82,12 @@ class CreationStudy(StudyFixture):
                     self.assertEqual(data["checklist"],["Préciser la position."])
                     if research.study.parent.state["editorial"].get("retired", [])[-1]["role"]=="author":
                         self.assertIn("technicalRejection",data)
-                    revised=data["article"]
+                    revised=dict(lead=[data["article"]["lead"]],sections=[],removed=[],sources=[],limits=[],deferred=[],unsafe="")
                     extra=research.dispatch("os_read",dict(focus="land",document="https://new.example.org/"))
-                    revised["lead"]["references"].append(next(iter(extra["passages"])))
+                    revised["lead"][0]["references"].append(next(iter(extra["passages"])))
                     revised["sources"].append(dict(source=extra["source"],role="primary",
                                                    assessment="Additional observations."))
-                    revised["lead"]["text"]="Un observatoire au fond de la vallée."
+                    revised["lead"][0]["text"]="Un observatoire au fond de la vallée."
                     return revised
                 self.assertIn("Original field observations.",prompt[end:])
                 revise=(research.study.state["role"]=="validator" and
@@ -149,7 +149,7 @@ class CreationStudy(StudyFixture):
                 self.cli("run","--editorial-budget","1")
             def invalid(*args, **kwargs):
                 response=author(*args,**kwargs)
-                response["sources"].pop()
+                response["removed"]=["Section absente"]
                 return response
             with patch("model_adapter.invoke",side_effect=invalid):
                 invalidated = self.cli("run","--editorial-budget","5")

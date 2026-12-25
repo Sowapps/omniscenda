@@ -69,7 +69,7 @@ class Command(unittest.TestCase):
         self.file = self.root / "knowledges/01" / KEY / "record.json"
         self.file.parent.mkdir(parents=True)
         self.file.write_text(json.dumps(record(1)))
-        (self.root / "knowledges/index.json").write_text(json.dumps(dict(groups={KEY: "geographie/lacs"})))
+        (self.root / "knowledges/index.json").write_text(json.dumps(dict(depth=1, groups={KEY: "geographie/lacs"})))
         (self.root / ".gitignore").write_text("/local/\n/app/\n")
         self.git("add", "."); self.git("commit", "-qm", "Start"); self.git("remote", "add", "origin", self.remote)
         self.git("push", "-q", "origin", "main", "main:develop"); self.git("fetch", "-q")
@@ -77,6 +77,7 @@ class Command(unittest.TestCase):
         self.studies, self.calls = {}, []
         self.enterContext(patch.object(revise.Revision, "study", lambda s, home: self.studies.get(str(home))))
         self.enterContext(patch.object(revise.Revision, "investigate", self.investigate))
+        self.real_synchronize = revise.Revision.synchronize
         self.enterContext(patch.object(revise.Revision, "synchronize", self.synchronize))
         self.check = revise.Revision.check
         self.enterContext(patch.object(revise.Revision, "check", lambda s, checkout: None))
@@ -126,7 +127,7 @@ class Command(unittest.TestCase):
         self.assertEqual(code, 0, out)
         self.assertIn("DELIVERED Lac Fictif, revision 2 on main", out)
         self.assertIn("Tokens 300, new 150", out)
-        self.assertIn("Niveau de 2009", out)
+        self.assertIn("Facts to complete later 1", out)
         self.assertEqual((self.shown("origin/main"), self.shown("HEAD")), (2, 2))
         self.assertEqual(self.git("rev-parse", "origin/main^{tree}"), self.git("rev-parse", "origin/develop^{tree}"))
         self.assertEqual(self.git("worktree", "list").count("\n"), 0)
@@ -212,10 +213,72 @@ class Command(unittest.TestCase):
         self.answers = []
         self.assertIn("token limit reached", self.launch()[1])
 
+    def test_a_stopped_clinical_study_is_published_as_a_new_article(self):
+        new = "article-aaaaaaaaaaaaaaaaaaaaaaaa"
+        prior = self.root / "app/var/forge-old/research/study-1.json"
+        prior.parent.mkdir(parents=True)
+        prior.write_text(json.dumps(dict(title="Lombalgie fictive", phase="held", brief=dict(commission=dict(domain="health")), target=dict(id="request-0011", revision=0), turns=[turn()])))
+        prior.chmod(0o600)
+        done = self.accepted()
+        done["outcome"] = dict(article=new, articleRevision=1)
+        self.answers = [done]
+        def add(revision, home, checkout, branch, identifier):
+            self.assertEqual((identifier, revision.article["group"]), (new, "medecine/rhumatologie"))
+            self.git("worktree", "add", "-q", "-B", branch, checkout, "origin/develop")
+            path = checkout / revision.record_path()
+            path.parent.mkdir(parents=True)
+            path.write_text(json.dumps(record(1, "Lombalgie fictive", new)))
+            self.git("add", ".", cwd=checkout); self.git("commit", "-qm", "Synchronize", cwd=checkout)
+            return self.git("rev-parse", "HEAD", cwd=checkout)
+        out = io.StringIO()
+        with patch.object(revise.Revision, "synchronize", add), contextlib.redirect_stdout(out), \
+                patch.object(sys, "argv", ["revise.py", "Lombalgie fictive", "--group", "medecine/rhumatologie"]):
+            revise.main()
+        self.assertIn("DELIVERED Lombalgie fictive, revision 1 on main", out.getvalue())
+        options = self.calls[-1][2]
+        self.assertNotIn("--review-original", options)
+        self.assertEqual((options[options.index("--dossier") + 1], options[options.index("--tokens") + 1]), (str(prior), "1000000"))
+        self.assertEqual(json.loads(self.git("show", f"origin/main:knowledges/aa/{new}/record.json"))["revision"], 1)
+        # Its stopped study still exists. The published title can no longer be created again.
+        def refused(*args):
+            out = io.StringIO()
+            with contextlib.redirect_stdout(out), patch.object(sys, "argv", ["revise.py", *args]), self.assertRaises(SystemExit):
+                revise.main()
+            return out.getvalue()
+        self.assertIn("already published", refused("Lombalgie fictive", "--group", "medecine/rhumatologie"))
+        self.assertIn("medecine/topic", refused("Lac Neuf", "--group", "geographie/lacs"))
+        prior.write_text(prior.read_text().replace("Lombalgie fictive", "Lac Neuf").replace("health", "geography"))
+        self.assertIn("no stopped clinical study", refused("Lac Neuf", "--group", "medecine/lacs"))
+
+    def test_a_published_medical_article_keeps_the_clinical_rules(self):
+        (self.root / "knowledges/index.json").write_text(json.dumps(dict(depth=1, groups={KEY: "medecine/cardiologie"})))
+        self.answers = [self.accepted()]
+        self.launch()
+        options = self.calls[-1][2]
+        self.assertIn("--clinical", options)
+        self.assertEqual(options[options.index("--tokens") + 1], "1000000")
+
+    def test_the_publication_tool_finds_the_installed_packages(self):
+        """The real step on a real checkout. Only the publication tool itself is a stand-in."""
+        (self.root / "app/vendor").mkdir(parents=True)
+        (self.root / "app/vendor/autoload.php").write_text("installed")
+        tool = self.root / "tools/dev/publication-sync.py"
+        tool.parent.mkdir(parents=True)
+        tool.write_text("""import json, pathlib, subprocess, sys
+assert pathlib.Path("app/vendor/autoload.php").read_text() == "installed"
+path = next(pathlib.Path("knowledges").glob("**/record.json"))
+path.write_text(json.dumps(dict(json.loads(path.read_text()), revision=2)))
+subprocess.run(["git", "commit", "-qam", "Synchronize"], check=True)
+""")
+        (self.root / "app/composer.json").write_text("{}")
+        self.git("add", "tools"); self.git("add", "-f", "app/composer.json"); self.git("commit", "-qm", "Tool"); self.git("push", "-q", "origin", "main", "main:develop"); self.git("fetch", "-q")
+        revision = revise.Revision(record(1), time.time(), say=lambda *a, **k: None)
+        commit = self.real_synchronize(revision, self.root, revision.folder / "checkout", "feat/revise-x-r2", KEY)
+        self.assertIn('"revision": 2', self.git("show", f"{commit}:{self.file.relative_to(self.root)}"))
+
     def test_a_blocked_check_is_a_failure(self):
         revision = revise.Revision(record(1), time.time(), say=lambda *a, **k: None)
-        (self.root / "app/vendor").mkdir(parents=True)
-        (self.root / "tools/dev").mkdir(parents=True); (self.root / "app/tests").mkdir()
+        (self.root / "tools/dev").mkdir(parents=True); (self.root / "app/tests").mkdir(parents=True)
         scripts = ["tools/dev/docs.py", "tools/dev/knowledge.py", *(f"app/tests/v1-{name}.py" for name in revise.SUITES)]
         for name in scripts:
             (self.root / name).write_text("pass")

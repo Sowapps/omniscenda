@@ -166,6 +166,9 @@ def review(state, claims, projected):
     def numbers(text):
         return set(re.findall(r"\d+", re.sub(r"(?<=\d)[ \u00a0\u202f](?=\d{3}\b)", "", text)))
     live = bool(state.get("agentReceipt"))
+    # The publication year of a cited work, or a year in its title, identifies it. It is not a finding of its passages.
+    identity = {ref:" ".join(re.findall(r"\b(?:1[5-9]|20)\d\d\b", doc["title"])) + " " + " ".join(map(str, doc["bibliography"].get("publicationYears", [])))
+                for doc in state.get("agentDocuments", []) if "title" in doc for ref in doc["passages"]} if live else {}
     reasons = []
     unsupported = []
     parts = [answer["lead"], *(section["body"] for section in answer["sections"])]
@@ -186,7 +189,8 @@ def review(state, claims, projected):
             cited = " ".join(passages)
             # English source passages and French prose need not share vocabulary.
             source = re.sub(r"(?<=\d),(?=\d{3}\b)", "", cited)
-            missing = numbers(checked_intervals(claim["text"], passages)) - numbers(source) - numbers(cited)
+            known = numbers(" ".join(identity.get(key, "") for key in part["references"]))
+            missing = numbers(checked_intervals(claim["text"], passages)) - numbers(source) - numbers(cited) - known
             if missing:
                 unsupported.append(claim["id"] + " (" + ", ".join(sorted(missing)) + ")")
             reasons.append("Contrôle automatique des références et des chiffres dans les passages consultés.")
