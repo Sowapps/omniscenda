@@ -2,6 +2,7 @@
 # Adapted from SoHub tests/handover.py by Florent HAZARD, revision c9a193c.
 """Disposable two-holder exercise. No real service, client or remote is used."""
 import json
+import runpy
 import os
 from pathlib import Path
 import sys
@@ -63,6 +64,9 @@ with tempfile.TemporaryDirectory() as work:
     save('holder','codex '+old)
     save('thread',old)
     save('claude-lead.json',dict(thread=new,model='opus',effort='high'))
+    options = runpy.run_path(str(dev/'agents/succession.py'))['claude_options'](state,new)
+    assert options == ['--model','opus','--effort','high','--autocompact','1000000']
+    assert 'claude --session-id UUID '+' '.join(options) in (dev/'agents/README.md').read_text()
     assert 'Codex' in launch('--check-holder')
     launch('--check-holder',native='claude',env={**base,'CODEX_THREAD_ID':''},expected=False)
     # The real public recovery check runs separately against the real catalogue.

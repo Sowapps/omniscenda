@@ -57,7 +57,7 @@ def claude_options(directory, thread):
     profile = claude_settings(directory)
     if profile['thread'] != thread:
         raise ValueError('Unrelated lead profile')
-    return ['--model',profile['model'],'--effort',profile['effort']]
+    return ['--model',profile['model'],'--effort',profile['effort'],'--autocompact','1000000']
 
 
 def binding(directory, client):
