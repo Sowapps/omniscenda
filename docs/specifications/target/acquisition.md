@@ -6,6 +6,10 @@ For dedicated live investigations return writing defects to the author with reas
 
 An infrastructure failure can interrupt work until repaired. Report it to both the supervisor and the operator. Retain the incident through a notification outage, reconcile uncertain dispatches and resume without repeating accepted work. If the local queue itself fails, preserve the original error for process supervision. Distinguish resource waits from faults. When resources return, continue supervised work within its mandate. A grant expiry during a published pilot audit must be recoverable through the existing bounded owner decision for that precise commission and unchanged published revision. Preserve normal restrictions on completed, changed or revoked work. Exercise expiry after journaling an empty role and after applying the exact approved decision but before recording completion. Never treat a dispatched attempt of uncertain outcome as unused. Exercise the full path with disposable failures before live use.
 
+## Editorial work under either provider
+
+Any live role must be able to run on Codex or Claude without changing the editorial rules, the evidence contract or the independence of author, reviewer and validator. Name the provider that actually did the work. Exhaustion of one subscription must leave a clean stop and a possible resumption with the other, without replaying a charged turn. Never use paid extra usage. Qualify one correction of an existing commission and one new subject from research to publication under Claude, then compare time, usage and outcome with Codex.
+
 ## Correction cost and continuity
 
 Resume the three existing general commissions from their independent reviews. Measure actual calls, elapsed time, token use and available context telemetry per role and article. Preserve a cumulative budget across restarts. Synchronize only approved revisions. Verify older dossiers and both unchanged and changed citation text before spending a new call. Keep release, review, and remaining objections distinct.

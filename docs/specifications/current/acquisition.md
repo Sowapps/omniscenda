@@ -220,6 +220,8 @@ The projection accepts an internal campaign decision to append independently sup
 
 ## Research provider boundary
 
+A worker selects Codex or [Claude](../../../app/manual/provider.md#use-claude) for all its live roles with `OS_MODEL_PROVIDER`. Codex stays the default. Both follow the same prompts, answer schemas, desk, validation, usage accounting and editorial roles. Plans, role settings and decisions name the selected provider, and turn telemetry names the Claude model actually served. Claude turns require a subscription login and verified absence of paid extra usage. The synthetic suite covers isolation, limits, search evidence, interruption and attribution. Two small real turns on the development host confirmed structured output, the desk and native search. A complete article under Claude remains to be qualified.
+
 The [Codex adapter](../../../app/manual/provider.md) can retain the ordinary file-backed login with a separate disposable client configuration. Readiness opens an isolated thread without a model prompt. A web invocation requires its own live search receipts. Source approval and the local execution sandbox remain separate controls.
 
 ## Revision provenance
