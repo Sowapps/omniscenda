@@ -953,6 +953,16 @@
       ]
     ],
     [
+      "retrecissement-mitral",
+      "article-5486b385e1dc8f625e7bd54e",
+      "article-5486b385e1dc8f625e7bd54e.json",
+      [
+        "article",
+        "history",
+        "versions"
+      ]
+    ],
+    [
       "retrecissement-tricuspide",
       "article-ad8f03e88232e6f1afcc3acc",
       "article-ad8f03e88232e6f1afcc3acc.json",
@@ -1568,6 +1578,7 @@
     "article-50b77b3927f8fbb03e027a6a": "informatique/rfc",
     "article-50ff6f923c6c6d89ec460c52": "informatique/encodages",
     "article-523bc2edfa84a347970d1d4a": "histoire/textes-fondateurs",
+    "article-5486b385e1dc8f625e7bd54e": "medecine/valvulopathies",
     "article-57ef3a841a3aeaed00e8009f": "geographie/lacs",
     "article-594ad6cf947e5dbb2f5dccdb": "geographie/cours-d-eau",
     "article-5b49a198ff723c47150faca0": "architecture/monuments",
