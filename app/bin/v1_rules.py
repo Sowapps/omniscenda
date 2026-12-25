@@ -1,0 +1,93 @@
+"""The editorial rules, written once. Readers judge the meaning. A program validates that every rule was answered and respected."""
+from v1_core import digest, require
+from v1_note_composition import WritingDefect
+
+METHOD = 10  # First prompt version under these rules. Earlier ledgers keep their two recorded opinions.
+
+# Meaning. Only a reader can judge it.
+READING = {
+    "R1": "Every statement says what its cited passages say, for the same people, period, place and conditions.",
+    "R2": "A disputed statement, a recommendation or a finding of a single source names that source, with its year when it matters.",
+    "R3": "No sentence gives a general reader a false impression, by its wording, its order or what it leaves out nearby.",
+    "R4": "The essential aspects of the subject are explained. A commissioned aspect that cannot be supported is stated as a gap.",
+    "R5": "Uncertainty, limits and the scope of each study are stated without exaggeration.",
+    "R6": "The sources suit what they support and are independent. Each assessment is fair and names a less reliable source as such.",
+    "R7": "The French is natural, precise and understandable. Each heading announces its section.",
+}
+REVISION = {"R8": "The addition agrees with the original edition and does not repeat it."}
+CLINICAL = {
+    "R9": "The text informs and never gives personal advice or reassurance about a symptom.",
+    "R10": "Every threshold, grade, delay, dose, indication, test choice or conduct is stated by a recognized source, with its source, year and population.",
+}
+# Form and evidence. The same text always receives the same answer.
+PROGRAM = {
+    "P1": "Every part cites passages that OS opened, and only those.",
+    "P2": "Every figure of a part occurs in the passages that part cites.",
+    "P3": "At least two independent works are cited, one of them primary.",
+    "P4": "The introduction and the sections have the expected structure, without repetition.",
+    "P5": "Every missing fact kept for later was sought in two different sources and its sentence is in the text.",
+    "P6": "A clinical text cites at least one recognized work.",
+    "P7": "Each reader received every cited passage unchanged.",
+    "P8": "Each reader answered every rule, every part, every source and every earlier request.",
+    "P9": "Every refused rule has a request that names it, and no request remains.",
+}
+
+
+def reading(view, original):
+    """The rules a reader must answer for this text."""
+    return {**READING, **(REVISION if original is not None else {}), **(CLINICAL if view.get("clinical") else {})}
+
+
+def opening():
+    """The method of a new ledger. A ledger keeps the one it was opened with."""
+    return METHOD
+
+
+def readers(state):
+    """One reader. A second independent one for a clinical subject, recorded under the validator role."""
+    return ("reviewer", "validator") if state.get("clinical") else ("reviewer",)
+
+
+def decided(reply):
+    """The reader answers and requests. The program draws the decision."""
+    return dict(reply, decision="revise" if reply["corrections"] else "approve")
+
+
+def gap(reply, rules):
+    """Name what is missing or contradictory in an opinion. None when it can be used."""
+    refused = {name for name, row in reply["rules"].items() if row["respected"] == "no"}
+    named = {row["rule"] for row in reply["corrections"]}
+    unresolved = [name for name, answer in reply.get("earlier", {}).items() if answer == "unresolved"]
+    if set(reply["rules"]) != set(rules) or not all(row["reason"].strip() for row in reply["rules"].values()):
+        return "Answer every rule with its reason."
+    if refused - named:
+        return "A refused rule needs a request."
+    if not all(row["request"].strip() for row in reply["corrections"]):
+        return "Write each request."
+    if unresolved and not reply["corrections"]:
+        return "An earlier request left unresolved needs a request."
+    if not reply["corrections"] and not all(
+            v.strip() for v in [*reply["parts"].values(), *reply["sources"].values(), reply["coverage"]]):
+        return "Judge every part and every source."
+    return None
+
+
+def validate(checks, opinions, rules):
+    """The validator. It reads recorded data only, so it always returns the same decision for the same text and answers.
+
+    checks maps P1 to P7 to a callable that raises a WritingDefect. opinions maps each reader to its reply.
+    """
+    results = {}
+    for name in ("P1", "P2", "P3", "P4", "P5", "P6", "P7"):
+        try:
+            checks[name]()
+            results[name] = ""
+        except WritingDefect as exc:
+            results[name] = str(exc)
+    results["P8"] = " / ".join(f"{role}: {reason}" for role, reply in opinions.items() if (reason := gap(reply, rules)))
+    left = [f'{role}: {row["rule"]}' for role, reply in opinions.items() for row in reply["corrections"]]
+    results["P9"] = "Requests remain. " + " / ".join(left) if left else ""
+    require(set(results) == set(PROGRAM), "Incomplete validation.", 409)
+    report = dict(method=METHOD, results=results, readers={role: digest(reply) for role, reply in opinions.items()},
+                  decision="refuse" if any(results.values()) else "approve")
+    return dict(report, digest=digest(report))

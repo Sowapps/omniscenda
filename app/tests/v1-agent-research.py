@@ -356,11 +356,45 @@ class Agent(fixture["StudyFixture"]):
     def test_return_incorrect_initial_reference_to_author(self):
         self.exercise("Lac des essais","new-lake",0,malformed=True)
 
-    def exercise(self, title, identifier, revision, direct=False, malformed=False, filler=0):
+    def test_numbered_rules_from_a_refusal_to_publication(self):
+        self.exercise("Lac des essais", "new-lake", 0, refuse=True)
+
+    def test_a_clinical_text_keeps_a_second_reader(self):
+        self.exercise("Lac des essais", "new-lake", 0, refuse=True, clinical=True)
+
+    def judged(self, study, asked, refuse, clinical):
+        """One reader, a second for a clinical text, then a program that always gives the same answer."""
+        from v1_editorial import approvals, manuscript, validation
+        rounds = [0, 1] if refuse else [0]
+        self.assertEqual(sorted(asked), sorted((role, n) for role in (("reviewer", "validator") if clinical else ("reviewer",)) for n in rounds))
+        state = study.state
+        ledger, view = state["editorial"], manuscript(state)
+        again = json.loads(json.dumps(state))
+        first = validation(state, view)
+        self.assertEqual(first, validation(state, view))
+        self.assertEqual(first, validation(again, manuscript(again)))
+        self.assertEqual((first, first["decision"]), (ledger["validation"], "approve"))
+        self.assertEqual(set(first["results"]), {f"P{n}" for n in range(1, 10)})
+        self.assertIn("P1 à P9", approvals(state, view)["validator"]["reasons"][0])
+        # The text cannot change after its validation, nor the validation without its text.
+        with patch.dict(ledger["validation"], decision="refuse"), self.assertRaises(Problem):
+            approvals(state, view)
+        with patch.dict(view["turns"][0]["reply"]["lead"], text="Une étude portant sur 9 999 échantillons."), self.assertRaises(Problem):
+            approvals(state, view)
+
+    def exercise(self, title, identifier, revision, direct=False, malformed=False, filler=0, refuse=False, clinical=False):
+        import v1_rules
+        # A ledger opened before the numbered rules goes on with its two opinions.
+        legacy = direct or malformed
+        if legacy:
+            self.enterContext(patch.object(v1_rules, "opening", return_value=None))
         scope=dict(title=title,target=dict(id=identifier,revision=revision),limit=1)
         investigate.prepare(self.home,scope)
         team, config = investigate.authorize(self.home,scope)
         study=self.enterContext(Investigation(self.home,**scope))
+        if clinical:
+            import v1_clinical
+            study.save(clinical=v1_clinical.standing())
         def fake_index(*args):
             if direct:
                 raise research._Refusal("transport-timeout")
@@ -390,9 +424,37 @@ class Agent(fixture["StudyFixture"]):
             for row in opened:
                 self.assertLessEqual(set(data["sources"][row["source"]]["cited"]),set(row["passages"]))
             usage.update(requests=1,total_tokens=200)
+            if not legacy:
+                role=research.study.state["role"]
+                answers=schema["properties"]
+                self.assertNotIn("decision",answers)
+                rules=answers["rules"]["properties"]
+                self.assertEqual("R10" in rules,clinical)
+                self.assertEqual("R8" in rules,bool(revision))
+                self.assertEqual(set(data["rules"]),set(rules))
+                broken=refuse and not data["checklist"] and role=="reviewer"
+                asked.append((role,len(data["checklist"])))
+                reply=dict(rules={k:dict(respected="no" if broken and k=="R3" else "yes",reason="Vérifié.") for k in rules},
+                           **(dict(earlier={k:"resolved" for k in data["checklist"]}) if data["checklist"] else {}),
+                           parts={"lead":"Verified.","section1":"Verified."},sources={name:"Verified." for name in data["sources"]},
+                           coverage="Sufficient.",limits=[],followup=[],
+                           corrections=[dict(rule="R3",place="lead",request="Préciser le lieu.")] if broken else [])
+                self.assertTrue(adapter._matches(reply,schema))
+                return reply
             return dict(decision="approve",parts={"lead":"Verified.","section1":"Verified."},
                         sources={name:"Verified." for name in data["sources"]},
                         coverage="Sufficient.",corrections=[],limits=[],followup=[])
+        asked=[]
+        def cycle_turn(prompt,schema,*args,**kwargs):
+            if "removed" not in schema["properties"]:
+                return opinion(prompt,schema,*args,**kwargs)
+            data,_=split(prompt)
+            self.assertEqual(data["checklist"],["R3 · lead : Préciser le lieu."])
+            self.assertNotIn("rules",str(data["findings"]))
+            kwargs["usage"].update(requests=1,total_tokens=200)
+            candidate=deepcopy(data["article"])
+            candidate["lead"]["text"]="Une étude de terrain portant sur 3 500 échantillons."
+            return changed(data["article"],candidate)
         def invoke(prompt,schema,model,effort,seconds,*,research,usage,telemetry):
             data, opened = split(prompt)
             self.assertNotIn("notes",data)
@@ -402,7 +464,7 @@ class Agent(fixture["StudyFixture"]):
                 self.assertEqual(len(data["previous"]["sources"]),1)
                 data=json.loads(data["assignment"])
             if revision == 0:
-                self.assertEqual(set(data), {"task","title"})
+                self.assertEqual(set(data), {"task","title"} | ({"leads"} if clinical else set()))
                 self.assertEqual(data["title"],title)
             adapter._request(prompt,schema,model,effort,seconds)
             if correcting:
@@ -500,7 +562,9 @@ class Agent(fixture["StudyFixture"]):
                 self.assertNotIn("plan",study.state)
             with patch("v1_study_campaign.publish",side_effect=InterruptedError):
                 with self.assertRaises(InterruptedError):
-                    research.acquire(study,team,config,invoke=opinion,editorial_budget=2)
+                    research.acquire(study,team,config,invoke=opinion if legacy else cycle_turn,editorial_budget=9)
+            if not legacy:
+                self.judged(study,asked,refuse,clinical)
             self.assertIsNone(study.state["agentReads"])
             passages = study.state["agentDocuments"][0]["passages"]
             for target, change in [(passages, {next(iter(passages)):["Results","Changed"]}),
@@ -510,7 +574,7 @@ class Agent(fixture["StudyFixture"]):
                     research.verified(study)
             study.state = json.loads(study.path.read_bytes())
             self.assertTrue(research.verified(study))
-            result=research.acquire(study,team,config,invoke=self.fail,editorial_budget=2)
+            result=research.acquire(study,team,config,invoke=self.fail,editorial_budget=9)
             self.assertEqual(result["status"],"published",result)
             self.assertEqual(research.acquire(study,team,config,invoke=self.fail),result)
         self.assertEqual(result["actual"],1)

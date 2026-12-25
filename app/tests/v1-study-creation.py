@@ -63,6 +63,9 @@ class CreationStudy(StudyFixture):
             self.assertNotEqual(event["id"], first["id"])
 
     def test_single_request_run(self):
+        import v1_rules
+        # A ledger opened before the numbered rules goes on with its two opinions.
+        self.enterContext(patch.object(v1_rules, "opening", return_value=None))
         from v1_investigation import read_private, study_path
         self.scope["limit"] = 1
         self.assertEqual(self.cli("prepare")["calls"],0)

@@ -1,5 +1,9 @@
 # Decision register
 
+## A program validates, a reader judges · 26 December 2026
+
+The operator found it wrong that the reviewer and the validator were both models following rules that no refusal named. The rules are now numbered and published in the [editorial rules](../../app/manual/editorial-rules.md). One reader judges the meaning. A program replaces the second model as validator. The operator approved a second reader for clinical subjects only, because a program cannot tell that a true sentence misleads. This supersedes the requirement of two model opinions for other subjects. Every plan is sent to the operator as a card.
+
 ## Sources, general processes and records · 25 December 2026
 
 - An acquisition must be possible in every case. OS waits briefly for a site, never overloads it, takes another source, notes its reliability, aims for the most reliable and accepts a slightly less reliable one. The [target](../specifications/target/acquisition.md#sources-never-block-an-acquisition) details the rule.
