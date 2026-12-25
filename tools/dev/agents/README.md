@@ -10,6 +10,8 @@ Run `python3 -IB tools/dev/inspect-local.py` in the checkout containing local/. 
 
 ## Transfer the supervisor
 
+After an interrupted first launch the interactive launcher finishes a sole Codex binding from the existing thread. This also migrates a single legacy thread. Status remains read-only. A missing holder with another client, active transfer or receipt requires reconciliation. Never infer ownership from a lost record.
+
 This is the SoHub launcher protocol (scripts/dev/adp.py at c9a193c), adapted for this checkout, first launch, agent dispatch and emergency recovery. Use the same holder, snapshot, caller verification, plan and transfer receipt. Client selection alone never grants authority. The operator owns trust, permissions and remote pairing. A handover never changes the application or its editorial votes.
 
 1. Reconcile the [continuity index](../../../notes/README.md), private decisions, budgets, unfinished actions and running processes. Review `bash tools/dev/adp.sh --status`. Use the primary checkout. Keep private files under owner-only `local/supervisor` with file mode 0600. The `holder` file contains the lowercase client name, a space and its UUID. Preserve the existing Codex `thread`. On migration from the old binding, confirm the live thread before recording it in holder.

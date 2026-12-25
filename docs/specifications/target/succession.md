@@ -1,6 +1,6 @@
 # Supervisor succession
 
-Qualify the [SoHub handover protocol adapted to this host](../../../tools/dev/agents/README.md#transfer-the-supervisor) in the actual operator environment. Preserve the existing first launch and private shortcut.
+Qualify the [SoHub handover protocol adapted to this host](../../../tools/dev/agents/README.md#transfer-the-supervisor) in the actual operator environment. The isolated first-launch recovery test does not qualify a live client.
 
 Verify the [public handover](../../../notes/README.md) with a fresh checkout. Its decisions, campaigns, assignment rules and article versions must be sufficient to identify the next safe action without private evidence. Never replay a transcript.
 

@@ -88,11 +88,23 @@ input()
             if p.poll() is None:
                 os.write(master,b'\r')
                 assert p.wait(timeout=4)==0
+        # Simulate quota exhaustion after thread.started and before writing holder.
+        holder = kit/'supervisor/holder'
+        holder.unlink()
+        assert 'Reconcile holder' in sp.check_output([shortcut,'--status'],text=True)
+        assert not holder.exists()
+        receipt = kit/'supervisor/TEST-01.transferred'
+        receipt.write_text('fixture')
+        run(False)
+        assert clients[-1][0].wait(timeout=4) != 0 and not holder.exists()
+        receipt.unlink()
         run(False)
         for i in range(100):
             if len((project/'calls').read_text().splitlines())==2:break
             time.sleep(.03)
         assert (project/'calls').read_text().splitlines()[1].endswith(' '+thread)
+        assert holder.read_text().strip() == 'codex '+thread
+        assert (project/'init-count').read_text().splitlines()==['start']
         sp.run(install, check=True, capture_output=True)
         assert (kit/'supervisor/thread').read_text().strip() == thread
         print('PASS one active terminal, concurrent rejection and later resume on the same thread')

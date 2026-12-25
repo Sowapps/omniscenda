@@ -84,6 +84,27 @@ def interactive(command):
     os.execvp(command[0], command)
 
 
+def transfer_evidence(folder):
+    return (any(os.path.lexists(folder/name) for name in ('claude-thread','claude-lead.json','active.json'))
+            or any(folder.glob('*.transferred')) or any(folder.glob('*.closed.json')))
+
+
+def initial_holder(folder):
+    """Finish an interrupted first launch or migrate a sole legacy Codex binding."""
+    if os.path.lexists(folder/'holder'):
+        return
+    if transfer_evidence(folder):
+        raise ValueError('Reconcile the missing holder with transfer evidence first.')
+    thread = succession.binding(folder, 'codex')
+    with tempfile.TemporaryDirectory(dir=folder) as temp:
+        staged = Path(temp)/'holder'
+        with staged.open('x') as out:
+            print('codex', thread, file=out)
+            out.flush()
+            os.fsync(out.fileno())
+        os.link(staged, folder/'holder')
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     action = parser.add_mutually_exclusive_group()
@@ -113,10 +134,13 @@ def main():
     if args.transfer or args.recover:
         return succession.transfer(succession.home(), *(args.transfer or args.recover),
                                    recover=bool(args.recover))
-    configured = any(os.path.lexists(folder/n) for n in ('thread','holder','claude-lead.json'))
+    configured = path.exists() or os.path.lexists(folder/'holder') or transfer_evidence(folder)
     if args.status or args.check_holder:
         if not configured and args.status:
             print('First launch pending')
+            return
+        if args.status and not os.path.lexists(folder/'holder'):
+            print('Binding present. Reconcile holder before acting.')
             return
         client = succession.holder(succession.home())
         if args.check_holder:
@@ -135,8 +159,7 @@ def main():
             if sp.run(['codex','login','status'],capture_output=True,timeout=10).returncode:
                 raise ValueError('Sign in to Codex on this host first.')
             first(folder)
-            with (folder/'holder').open('x') as out:
-                print('codex', succession.binding(folder, 'codex'), file=out)
+        initial_holder(folder)
         current = succession.holder(folder)
         client = args.client or current
         thread = succession.binding(folder, client)
