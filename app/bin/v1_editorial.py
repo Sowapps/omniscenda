@@ -97,8 +97,9 @@ def revised(state, correction):
     docs = research.selected_documents(reads, turn["reply"])
     actions = state["agentActions"] + [a for a in correction.get("agentActions", [])
                                       if a.get("document") in extra or a["tool"] == "os_search"]
-    gaps.check(turn["reply"], correction.get("agentActions", []) + state["agentActions"],
-               state["turns"][0]["reply"].get("deferred", []))
+    # Failed reads of every earlier turn count as attempts, even when no document was retained.
+    attempts = state.get("attempts", state["agentActions"]) + correction.get("agentActions", [])
+    gaps.check(turn["reply"], attempts)
     assessed, _, notes, _, _ = evidence_package(actions, turn, docs)
     # Retain exact earlier evidence grants even when fewer of their passages are cited.
     existing = {key(doc):i for i,doc in enumerate(state["agentDocuments"])}
@@ -110,7 +111,7 @@ def revised(state, correction):
             notes[i] = state["notes"][j]
             assessed[i]["origin"] = state["assessedNotes"][j]["origin"]
     return dict(state, turns=[turn], agentDocuments=docs, assessedNotes=assessed,
-                agentActions=actions, notes=notes)
+                agentActions=actions, notes=notes, attempts=attempts)
 
 
 def signature(view):
@@ -538,7 +539,7 @@ def finish(study, result):
         ledger["previousExport"] = state.pop("export")
     ledger.update(status="completed", article=result["article"], approvedRevision=result["articleRevision"])
     view = manuscript(state)
-    study.save(openFacts=gaps.open_facts(view["turns"][0]["reply"], [settled(s)["reply"] for s in ledger["steps"][-2:]]),
+    study.save(openFacts=gaps.open_facts(view["turns"][0]["reply"], [settled(s)["reply"] for s in ledger["steps"] if s["role"] != "author"]),
                outcome=result, compositionChecks=dict(state.get("compositionChecks",{}),audit="completed"))
     return result
 

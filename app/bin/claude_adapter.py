@@ -208,6 +208,7 @@ class _Turn:
     def __init__(self, model, *, web=False, research=None):
         self.requested, self.web, self.research = model, web, research
         self.served = None
+        self.sent = False
         self.completed = False
         self.usage = {}
         self.telemetry = dict(shared._UNKNOWN_TELEMETRY)
@@ -324,6 +325,7 @@ class _Turn:
         if hasattr(self.research, "before_dispatch"):
             self.research.before_dispatch()
         server.active = True
+        self.sent = True
         try:
             server.send({"type": "user", "message": {"role": "user", "content": prompt},
                          "parent_tool_use_id": None, "session_id": ""})
@@ -367,7 +369,8 @@ def turn(prompt, schema, model, effort, timeout, *, usage, telemetry, web, searc
         try:
             answer = current.run(server, prompt)
         finally:
-            if telemetry is not None and current.served is not None:
+            # A prompt already sent may be charged even if the client never answers.
+            if telemetry is not None and current.sent:
                 telemetry.update(current.telemetry, client="claude", served_model=current.served)
                 if not current.completed:
                     telemetry["dispatch_confirmed"] = True

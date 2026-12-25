@@ -196,13 +196,16 @@ class ClaudeProvider(unittest.TestCase):
         with self.assertRaisesRegex(RuntimeError, "failed schema validation"):
             self.ask()
         self.plan(hang=True)
-        self.refused("claude_timeout", seconds=1)
+        details = {}
+        self.refused("claude_timeout", seconds=1, telemetry=details)
+        self.assertIs(details["dispatch_confirmed"], True)
 
     def test_provider_selection_is_explicit(self):
         os.environ["OS_MODEL_PROVIDER"] = "other"
         self.assertEqual(provider.check()["blockers"], ["model_provider_invalid"])
         with self.assertRaises(ValueError):
             live_provider()
+        self.refused("model_provider_invalid")
         del os.environ["OS_MODEL_PROVIDER"]
         self.assertEqual(live_provider(), "codex")
         os.environ.update(OS_MODEL_PROVIDER="claude", OS_MODEL_LOGIN="")

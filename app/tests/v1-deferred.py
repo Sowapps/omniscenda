@@ -52,6 +52,7 @@ class Deferred(unittest.TestCase):
         self.refused("two different sources", sources=[OFFICIAL])
         self.refused("two different sources", sources=[OFFICIAL, OFFICIAL])
         self.refused("two different sources", sources=[OFFICIAL, "https://never.example.org/opened"])
+        self.refused("two different sources", sources=[OFFICIAL, "web-" + OFFICIAL[-4:]])
 
     def test_the_reader_must_find_the_explanation_in_the_named_section(self):
         self.refused("must appear", notice="Une phrase absente de l’article.")
@@ -62,10 +63,21 @@ class Deferred(unittest.TestCase):
         with self.assertRaisesRegex(WritingDefect, "once"):
             gaps.check(self.answer, self.actions)
 
-    def test_a_correction_keeps_earlier_attempts(self):
-        with self.assertRaises(WritingDefect):
-            gaps.check(self.answer, [])
-        gaps.check(self.answer, [], self.answer["deferred"])
+    def test_a_correction_keeps_attempts_of_earlier_turns(self):
+        """The failed reads belong to two different turns. Neither document was retained."""
+        from unittest.mock import patch
+        view = dict(turns=[dict(reply=self.answer)], agentDocuments=[], agentActions=[], notes=[], assessedNotes=[])
+        def turn(actions):
+            return dict(role="author", candidate="same", agentActions=actions)
+        with patch.object(editorial, "signature", return_value="same"), \
+                patch.object(editorial, "settled", side_effect=lambda step: dict(reply=step["reply"])), \
+                patch.object(editorial.research, "selected_documents", return_value=[]), \
+                patch.object(editorial, "evidence_package", return_value=([], None, [], None, None)):
+            first = editorial.revised(view, dict(turn(self.actions[:1]), reply=dict(self.answer, deferred=[])))
+            second = editorial.revised(first, dict(turn(self.actions[1:]), reply=self.answer))
+            self.assertEqual(second["attempts"], self.actions)
+            with self.assertRaises(WritingDefect):
+                editorial.revised(view, dict(turn(self.actions[1:]), reply=self.answer))
 
     def test_followup_is_kept_without_blocking(self):
         opinions = [dict(followup=["Relevé de 2009 à la source"]), dict(followup=["relevé de 2009  à la source", " "])]

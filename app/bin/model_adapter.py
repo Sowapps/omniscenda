@@ -689,7 +689,11 @@ class _Turn:
 
 def _alternate():
     """Return the Claude adapter when the worker selects it."""
-    if live_provider() == "codex":
+    try:
+        selected = live_provider()
+    except ValueError as error:
+        raise _Unavailable(str(error)) from None
+    if selected == "codex":
         return None
     import claude_adapter
     return claude_adapter
@@ -699,7 +703,7 @@ def check(*, web=False, research=None) -> dict:
     """Verify the actual isolated process and its account without starting a turn."""
     try:
         alternate = _alternate()
-    except ValueError as error:
+    except _Unavailable as error:
         return {"available": False, "version": None, "blockers": [str(error)]}
     if alternate is not None:
         return alternate.check(web=web, research=research)
@@ -800,7 +804,8 @@ def capacity(*, observation=False):
             return _capacity(server, observation=observation)
     except _Unavailable:
         raise
-    except (OSError, RuntimeError, subprocess.SubprocessError, OverflowError, ValueError, KeyError, TypeError):
+    except (OSError, RuntimeError, subprocess.SubprocessError, OverflowError, ValueError, KeyError,
+            TypeError, AttributeError):
         raise RuntimeError("The isolated provider process failed.") from None
 
 

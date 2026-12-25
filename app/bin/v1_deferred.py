@@ -45,14 +45,15 @@ def key(value):
 
 
 def attempted(actions):
-    """Addresses really submitted by the author, whether or not the publisher answered."""
-    return {event[field] for event in actions if event.get("tool") == "os_read"
+    """Map each address or identifier really submitted to its document, whether or not the publisher answered."""
+    return {event[field]: event["document"] for event in actions
+            if event.get("tool") == "os_read" and isinstance(event.get("document"), str)
             for field in ("requested", "document") if isinstance(event.get(field), str)}
 
 
-def check(answer, actions, earlier=()):
+def check(answer, actions):
     """Verify what can be verified. The reviewers judge relevance and wording."""
-    known = attempted(actions) | {source for row in earlier for source in row["sources"]}
+    known = attempted(actions)
     texts = {"": answer["lead"]["text"], **{row["heading"]: row["body"]["text"] for row in answer["sections"]}}
     seen = set()
     for row in answer.get("deferred", []):
@@ -61,7 +62,7 @@ def check(answer, actions, earlier=()):
         writing(row["section"] in texts, "A deferred fact must name an exact section heading.", 409)
         writing(row["notice"].strip() and key(row["notice"]) in key(texts[row["section"]]),
                 "The sentence explaining a deferred fact must appear in its section.", 409)
-        writing(len(set(row["sources"])) >= 2 and set(row["sources"]) <= known,
+        writing(set(row["sources"]) <= known.keys() and len({known[source] for source in row["sources"]}) >= 2,
                 "A deferred fact needs two different sources really submitted to os_read.", 409)
 
 

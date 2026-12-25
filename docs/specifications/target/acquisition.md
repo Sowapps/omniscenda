@@ -14,7 +14,7 @@ The rule and the private list of open facts are delivered. Outstanding: reopen o
 
 ## Editorial work under either provider
 
-Any live role must be able to run on Codex or Claude without changing the editorial rules, the evidence contract or the independence of author, reviewer and validator. Name the provider that actually did the work. Exhaustion of one subscription must leave a clean stop and a possible resumption with the other, without replaying a charged turn. The audit of a published creation can already change provider. An unpublished commission keeps the provider approved with its roles and refuses another one. Never use paid extra usage. Qualify one correction of an existing commission and one new subject from research to publication under Claude, then compare time, usage and outcome with Codex.
+Any live role must be able to run on Codex or Claude without changing the editorial rules, the evidence contract or the independence of author, reviewer and validator. Name the provider that actually did the work. Exhaustion of one subscription must leave a clean stop and a possible resumption with the other, without replaying a charged turn. The audit of a published creation can already change provider. An unpublished commission keeps the provider approved with its roles and refuses another one. Never use paid extra usage. Recheck the client records after each client update. Qualify one correction of an existing commission and one new subject from research to publication under Claude, then compare time, usage and outcome with Codex.
 
 ## Correction cost and continuity
 
