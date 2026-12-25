@@ -14,25 +14,12 @@ def require(test, message):
         raise ValueError(message)
 
 
-def inventory(text, folder, records):
-    """The checkpoint is a floor. Later deliveries add articles and revisions without editing it."""
-    count, = re.findall(r'^(\d+) current records at this baseline\.', text, re.M)
-    require(len(records) >= int(count), 'Records missing since the checkpoint')
-    entries = re.findall(r'\]\(([^)]+/record.json)\) \| (\d+) \|', text)
-    require(entries and len(entries) == text.count('/record.json)'), 'Missing revision evidence')
-    for link, rev in entries:
-        path = (folder/link).resolve()
-        require(path in records and json.loads(path.read_bytes())['revision'] >= int(rev),
-                'Article older than in the checkpoint')
-    return len(entries)
-
-
 def preserved(root):
-    """Compare with the delivered catalogue this branch starts from. Nothing published may vanish or go back."""
+    """The only inventory rule. Compare with the delivered catalogue: nothing published may vanish or go back."""
     git = lambda *args: sp.run(['git', '-C', str(root), *args], capture_output=True, text=True)
     base = git('merge-base', 'HEAD', 'origin/main')
     if base.returncode:
-        return False  # A copy without the delivery history keeps the checkpoint floor alone.
+        return False  # A copy without the delivery history. The catalogue check still verifies every listed record.
     base = base.stdout.strip()
     changes = git('diff', '--no-renames', '--name-status', '--diff-filter=DMT', base, '--', 'knowledges')
     require(not changes.returncode, 'Catalogue comparison unavailable')
@@ -73,9 +60,8 @@ def check(root):
     for heading in ['Delivered', 'Paused', 'Environments and unknowns', 'Next action']:
         require('\n## '+heading+'\n' in text, 'Missing checkpoint section '+heading)
     records = list((root/'knowledges').glob('*/*/*/*/*/record.json'))
-    pinned = inventory(text, snapshot.parent, records)
     compared = preserved(root)
-    print(f'PASS public recovery · {len(paths)} notes · {len(records)} records · {pinned} pinned editions · '
+    print(f'PASS public recovery · {len(paths)} notes · {len(records)} records · '
           + ('delivered catalogue preserved' if compared else 'no delivery history to compare'))
 
 

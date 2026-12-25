@@ -111,8 +111,7 @@ final class MeasureFacts
                             $seen[$key] = true;
                             self::explain($explanations, $page, (string) $id, $reason, [
                                 self::evidence($page, $node, $item, $date, $cited)
-                                + MeasureConditions::forFact($page, $item, $date, $cited, $filter,
-                                    $fact[1] ?? false, $qualifiers),
+                                + MeasureConditions::forFact($date, $fact[1] ?? false, $qualifiers),
                             ], $lang);
                         }
                     }
@@ -128,7 +127,7 @@ final class MeasureFacts
                     $pair = [];
                     foreach ($facts as [, $start, $includesAntenna, $anchor, $statement, $citations]) {
                         $pair[] = self::evidence($page, $anchor, $statement, $start, $citations)
-                            + MeasureConditions::forFact($page, $statement, $start, $citations, $filter, $includesAntenna);
+                            + MeasureConditions::forFact($start, $includesAntenna);
                     }
                     self::explain($explanations, $page, (string) $id, 'conflicting', $pair, $lang);
                 }
@@ -163,7 +162,7 @@ final class MeasureFacts
                     'validFrom' => $date,
                     'sources' => self::sourceTitles($cited),
                     'language' => $item['lang'] ?? 'und',
-                ] + MeasureConditions::forFact($page, $item, $date, $cited, $filter, $antenna),
+                ] + MeasureConditions::forFact($date, $antenna),
             ];
         }
         return array_values($hits);

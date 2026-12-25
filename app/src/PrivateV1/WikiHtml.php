@@ -825,7 +825,7 @@ final class WikiHtml
             }
             $links[] = $url === null ? self::escape($label) : self::link($label, $url, ' lang="und"');
         }
-        return $html . '</p>' . ReadingHtml::measurementConditions($measure['conditions'] ?? [], $lang, $articleUrl)
+        return $html . '</p>' . ReadingHtml::measurementConditions($measure['conditions'] ?? [], $lang)
             . '<p class="context">Source'
             . (count($links) === 1 ? '' : 's') . ' · ' . implode(' · ', $links) . '</p>';
     }
