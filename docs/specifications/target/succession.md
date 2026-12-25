@@ -6,4 +6,6 @@ Verify the [public handover](../../../notes/README.md) with a fresh checkout. It
 
 One launcher command, with or without a client name, must open the bound conversation in every state: already open, saved or never saved. It must not duplicate a live conversation, replace a lost history with an empty conversation, impose a title on resume or transfer authority. When a running client's conversation cannot be established, it must stop and name the process. Offline tests cover these states. Confirm the rejoin from an operator terminal.
 
+The client status line must name the project from its declared configuration when the supervisor works at the project root.
+
 The [client controls](../../../tools/dev/agents/README.md#transfer-the-supervisor) and offline tests cover selection, concurrency, failure and reversal. They do not prove an actual takeover. Require an effective authorized model, high effort and verification of the one-million-token auto-compaction window on the new process, an independent explanation of the checkpoint from the live incoming supervisor, notification routing verification and acknowledgement from the new holder. Confirm the original binding remains available for reversal. Verify these on each host and record the results privately.

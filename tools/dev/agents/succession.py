@@ -80,6 +80,19 @@ def holder(directory):
     return client
 
 
+def claude_home():
+    return Path(os.getenv('CLAUDE_CONFIG_DIR') or Path.home()/'.claude')
+
+
+def claude_state(process):
+    """Read the client's own record. Its mode follows the umask, so only foreign writes disqualify it."""
+    path = claude_home()/'sessions'/(process.name+'.json')
+    info = path.lstat()
+    if not stat.S_ISREG(info.st_mode) or info.st_uid != os.getuid() or info.st_mode & 0o022:
+        raise ValueError('Untrusted session record')
+    return json.loads(path.read_text())
+
+
 def running_claude(process, thread, project, installed):
     """An upgrade can move the command symlink while the original client runs."""
     binary = (process/'exe').resolve()
@@ -90,7 +103,7 @@ def running_claude(process, thread, project, installed):
             or not binary.is_file() or binary.stat().st_uid != os.getuid()
             or binary.stat().st_mode & 0o022):
         return False
-    state = json.loads(private(Path.home()/'.claude/sessions'/(process.name+'.json')))
+    state = claude_state(process)
     born = (process/'stat').read_text().rpartition(')')[2].split()[19]
     return (state.get('version') == binary.name and state.get('sessionId') == thread
             and state.get('pid') == int(process.name) and state.get('procStart') == born
@@ -137,8 +150,15 @@ def lineage(pid):
     return found
 
 
-def claude_home():
-    return Path(os.getenv('CLAUDE_CONFIG_DIR') or Path.home()/'.claude')
+def histories(process):
+    """Name the histories a Codex process keeps open. Other descriptors can close while they are listed."""
+    names = []
+    for link in (process/'fd').iterdir():
+        try:
+            names.append(os.path.basename(os.readlink(link)))
+        except FileNotFoundError:
+            continue
+    return [name for name in names if name.startswith('rollout-')]
 
 
 def serves(process, client, thread, project):
@@ -149,17 +169,13 @@ def serves(process, client, thread, project):
         return False
     launched = thread.encode() in args
     if client == 'codex':
-        # Codex keeps the history of its open conversation on a descriptor.
         try:
-            names = [os.path.basename(os.readlink(link)) for link in (process/'fd').iterdir()]
-        except FileNotFoundError:
-            names = []
+            names = histories(process)
         except PermissionError:
             return launched or None
-        histories = [name for name in names if name.startswith('rollout-')]
-        return any(thread in name for name in histories) if histories else launched
+        return any(thread in name for name in names) if names else launched
     try:
-        state = json.loads(private(claude_home()/'sessions'/(process.name+'.json')))
+        state = claude_state(process)
         if state['procStart'] == (process/'stat').read_text().rpartition(')')[2].split()[19]:
             return state['sessionId'] == thread
     except (OSError, ValueError, KeyError):
@@ -219,7 +235,7 @@ def claude_command(directory, thread):
         used = [private(directory/'holder'), *map(private, directory.glob('*.closed.json'))]
         prompts = claude_home()/'history.jsonl'
         if prompts.exists():
-            used.append(prompts.read_text(errors='replace'))
+            used += re.findall(r'"sessionId": ?"([^"]+)"', prompts.read_text(errors='replace'))
         if any(thread in text for text in used):
             raise ValueError('Saved conversation missing. Restore it before opening this client.')
         start = ['--session-id',thread,'--name',title('claude')]

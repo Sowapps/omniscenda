@@ -219,6 +219,23 @@ with tempfile.TemporaryDirectory() as work:
     standby=opened('codex')
     assert standby[:2]==['codex','resume'] and old in standby and standby[-1].endswith('claude=unset')
 
+    # A descriptor that closes during the listing must not hide the open history.
+    module=runpy.run_path(str(dev/'agents/succession.py'))
+    process=Path(work)/'process'
+    (process/'fd').mkdir(parents=True)
+    for number in range(6):
+        (process/'fd'/str(number)).symlink_to('rollout-'+old+'.jsonl' if number==3 else 'socket')
+    real=os.readlink
+    def vanishing(link):
+        if Path(link).name!='3':
+            raise FileNotFoundError(link)
+        return real(link)
+    os.readlink=vanishing
+    try:
+        assert module['histories'](process)==['rollout-'+old+'.jsonl']
+    finally:
+        os.readlink=real
+
     tmux=['tmux','-L','test','-f','/dev/null']
     running=[str(Path(work)/'claude'),'-c','import time;time.sleep(60)','--session-id',new]
     def until(check):
@@ -275,7 +292,7 @@ with tempfile.TemporaryDirectory() as work:
                     if client=='claude' and serves:
                         born=Path('/proc',str(outside.pid),'stat').read_text().rpartition(')')[2].split()[19]
                         record.write_text(json.dumps(dict(sessionId=serves,procStart=born)))
-                        record.chmod(0o600)
+                        record.chmod(0o644)
                     code,out=terminal(*call)[1]()
                     assert (code==1 and message in out) if message else code==0,(args,serves,out)
                     assert (Path(work)/'opened').exists()==(message is None)
