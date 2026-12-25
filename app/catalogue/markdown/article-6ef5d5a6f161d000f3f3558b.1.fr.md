@@ -1,6 +1,6 @@
 # Vénus de Milo
 
-[Catalogue](../../../../../README.md) · [Arts](../../../../../navigation/arts/README.md) · [Sculpture](../../../../../navigation/arts/sculpture.md)
+Archive du dépôt · Version 1 · [Version actuelle](../../README.md)
 
 La Vénus de Milo est une statue grecque d’époque hellénistique qui représente Aphrodite, le buste nu et les jambes drapées. Le Louvre la date du troisième quart du IIe siècle avant notre ère. 〔1〕
 
@@ -19,8 +19,3 @@ La statue a été découverte sur l’île de Milo en 1820. Offerte à Louis XVI
 ## Sources
 
 1. Musée du Louvre, Vénus de Milo · Relevé documentaire du 21 décembre 2026 — https://collections.louvre.fr/ark:/53355/cl010277627 — Numéro d’inventaire (numéro d’entrée) / Description / Caractéristiques matérielles / Lieux et dates / Données historiques / Localisation de l’œuvre
-
-## Versions et données
-
-- [Fiche structurée (JSON)](record.json)
-- [Historique (JSON)](history.json)
