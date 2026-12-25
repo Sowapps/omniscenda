@@ -161,7 +161,9 @@ class Revision:
         if self.state["homes"]:
             last = Path(self.state["homes"][-1])
             study = self.study(last) if last.exists() else None
-            lost = study and study["turns"] and study["turns"][0]["status"] != "done"
+            # OS itself goes back to the last complete text when only its repair was interrupted.
+            kept = study and any(s.get("rejection") == "selection" for s in study.get("editorial", {}).get("retired", []))
+            lost = study and study["turns"] and study["turns"][0]["status"] != "done" and not kept
             marker = last / "commission.json"
             expired = marker.exists() and read_private(marker)["expires"] < time.time() + 900
             if not lost and (not expired or study and study["phase"] == "published"):
