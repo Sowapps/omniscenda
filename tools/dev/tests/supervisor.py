@@ -83,7 +83,7 @@ input()
         assert (project/'init-count').read_text().splitlines()==['start']
         assert sorted(p.poll() or 0 for p,_,_ in clients)==[0,1]
         assert (project/'calls').read_text().splitlines()==[f'{p.pid} {tty} {thread}' for p,_,tty in clients if p.poll() is None]
-        assert sp.check_output(['bash',dev/'adp.sh','--status'],text=True).strip()=='Holder: Astra SUP-004 Codex'
+        assert sp.check_output(['bash',dev/'adp.sh','--status'],text=True).strip()=='Holder: ADP OS Codex'
         for p,master,_ in clients:
             if p.poll() is None:
                 os.write(master,b'\r')

@@ -114,7 +114,8 @@ def main():
     action.add_argument('--snapshot', metavar='PLAN')
     action.add_argument('--transfer', nargs=3, metavar=('OLD','NEW','PLAN'))
     action.add_argument('--recover', nargs=3, metavar=('OLD','NEW','PLAN'))
-    action.add_argument('client', nargs='?', choices=succession.CLIENTS)
+    action.add_argument('client', nargs='?', choices=succession.CLIENTS,
+                        help='Open this client and make it the holder. Without a name, open the current holder')
     args = parser.parse_args()
     root = Path.cwd()
     if not (root/'app/composer.json').is_file() or json.loads(
@@ -164,20 +165,26 @@ def main():
         client = args.client or current
         thread = succession.binding(folder, client)
         if client != current:
-            print('Standby only. Opening a conversation does not transfer authority.', flush=True)
-        succession.attach(folder, client, thread)
-        fd = os.open(folder/(client+'.interactive.lock'), os.O_CREAT|os.O_RDWR|os.O_NOFOLLOW, 0o600)
-        try:
-            fcntl.flock(fd, fcntl.LOCK_EX|fcntl.LOCK_NB)
-        except BlockingIOError:
-            raise ValueError('Session already open. Rejoin the existing terminal.') from None
-        os.set_inheritable(fd, True)
-        print(succession.title(client), flush=True)
+            succession.operator_shell()
+        command = succession.rejoin(folder, client, thread)
+        if command is None:
+            fd = os.open(folder/(client+'.interactive.lock'), os.O_CREAT|os.O_RDWR|os.O_NOFOLLOW, 0o600)
+            try:
+                fcntl.flock(fd, fcntl.LOCK_EX|fcntl.LOCK_NB)
+            except BlockingIOError:
+                raise ValueError('Session already open. Rejoin the existing terminal.') from None
+            os.set_inheritable(fd, True)
+            command = (succession.claude_command(folder, thread) if client == 'claude' else
+                       ['codex','resume',*options('resume'),*SUPERVISOR_EFFORT,*display(),
+                        '--sandbox','workspace-write', thread])
+        # The client can be opened. Only now does naming it change the holder.
+        if client != current:
+            succession.designate(folder, current, client)
+            print('New holder:', succession.title(client), flush=True)
+        else:
+            print(succession.title(client), flush=True)
         for inherited in ('CLAUDECODE', *(('CODEX_THREAD_ID', 'NO_COLOR') if client == 'claude' else ())):
             os.environ.pop(inherited, None)
-        command = (succession.claude_command(folder, thread) if client == 'claude' else
-                   ['codex','resume',*options('resume'),*SUPERVISOR_EFFORT,*display(),
-                    '--sandbox','workspace-write', thread])
     return interactive(command)
 
 
