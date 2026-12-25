@@ -242,7 +242,7 @@ def rejoin(directory, client, thread):
         # Leave any scrolling mode first, or tmux would take the command as its own shortcuts.
         status = fields(pid)
         wake = (['copy-mode','-q','-t',target[1],';','send-keys','-t',target[1],'C-u',shlex.join(['bash',str(ROOT/'scripts/dev/adp.sh')]),'Enter',';']
-                if status and status[0] == 'T' and status[5] == str(shell) != status[2] else [])
+                if status and status[0] == 'T' and status[5] == str(shell) != status[2] and prompting(shell) else [])
         # Stopped in the foreground of its own terminal: no shell reads there, so no key may be sent.
         if status and status[0] == 'T' and status[2] == status[5]:
             os.killpg(int(status[2]), signal.SIGCONT)
@@ -252,6 +252,21 @@ def rejoin(directory, client, thread):
         os.environ.pop('TMUX', None)
         return ['tmux','-S',str(socket),*wake,'attach-session','-t',target[1]]
     raise ValueError('Session already open outside tmux'+place(pid)+'. Return to that terminal, or close it there and run this command again.')
+
+
+def prompting(pid):
+    """Tell whether a shell is editing a command line. A question asked by a script keeps the terminal canonical."""
+    import termios
+    try:
+        if Path('/proc',str(pid),'comm').read_text().strip() not in ('bash','zsh','fish'):
+            return False
+        fd = os.open('/proc/'+str(pid)+'/fd/0', os.O_RDONLY | os.O_NOCTTY | os.O_NONBLOCK)
+        try:
+            return not termios.tcgetattr(fd)[3] & termios.ICANON
+        finally:
+            os.close(fd)
+    except (OSError, termios.error):
+        return False
 
 
 def place(pid):

@@ -15,7 +15,10 @@ def state(pid):
 
 
 def main(pid):
-    own, group = os.getpgrp(), os.getpgid(pid)
+    try:
+        own, group = os.getpgrp(), os.getpgid(pid)
+    except ProcessLookupError:
+        sys.exit('The session has just closed. Run the same command again.')
     settings = termios.tcgetattr(0)
     # Handing the terminal over and taking it back must not stop this process.
     signal.signal(signal.SIGTTOU, signal.SIG_IGN)

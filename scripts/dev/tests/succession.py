@@ -362,6 +362,18 @@ with tempfile.TemporaryDirectory() as work:
         until(lambda:front(first))
         keys('C-z')
         until(lambda:status(first)[0]=='T')
+        # A question asked by a script in that shell must not be answered.
+        (root/'ask.sh').write_text('read -r -p "Confirm? " reply; echo "got=<$reply>"')
+        keys('source ./ask.sh','Enter')
+        until(lambda:'Confirm?' in quiet('capture-pane','-p','-t','=same:'))
+        child,finish=terminal()
+        until(lambda:quiet('list-clients','-F','#{client_session}')=='same')
+        time.sleep(.5)
+        assert status(first)[0]=='T' and 'got=' not in quiet('capture-pane','-p','-t','=same:')
+        quiet('detach-client','-s','same')
+        assert finish()[0]==0
+        keys('Enter')
+        (root/'ask.sh').unlink()
         # The client opened last wins over an older one left suspended.
         time.sleep(.3)
         keys(shlex.join(running),'Enter')
