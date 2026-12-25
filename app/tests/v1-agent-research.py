@@ -198,7 +198,10 @@ class Agent(fixture["StudyFixture"]):
     def test_title_only_to_publication(self):
         self.exercise("Lac des essais", "new-lake", 0)
 
-    def exercise(self, title, identifier, revision, direct=False):
+    def test_return_incorrect_initial_reference_to_author(self):
+        self.exercise("Lac des essais","new-lake",0,malformed=True)
+
+    def exercise(self, title, identifier, revision, direct=False, malformed=False):
         scope=dict(title=title,target=dict(id=identifier,revision=revision),limit=1)
         investigate.prepare(self.home,scope)
         team, config = investigate.authorize(self.home,scope)
@@ -237,6 +240,11 @@ class Agent(fixture["StudyFixture"]):
         def invoke(prompt,schema,model,effort,seconds,*,research,usage,telemetry):
             data = json.loads(prompt)
             self.assertNotIn("notes",data)
+            correcting = "assignment" in data
+            if correcting:
+                self.assertIn("assessments must match",data["issue"])
+                self.assertEqual(len(data["previous"]["sources"]),1)
+                data=json.loads(data["assignment"])
             if revision == 0:
                 self.assertEqual(set(data), {"task","title"})
                 self.assertEqual(data["title"],title)
@@ -264,6 +272,8 @@ class Agent(fixture["StudyFixture"]):
             if direct:
                 # The author will choose one further passage on correction.
                 result["lead"]["references"] = refs[1:2]
+            if malformed and not correcting:
+                result["sources"].pop()
             self.assertTrue(adapter._matches(result,schema))
             return result
         with patch.object(research.literature,"index_site",return_value=None), \
@@ -275,6 +285,20 @@ class Agent(fixture["StudyFixture"]):
                 self.assertFalse(research.acquire(study,team,config,check=True)["ready"])
                 from v1_investigation import public_status
                 self.assertNotIn("research-unavailable",public_status(study.state)["blockers"])
+            if malformed:
+                paused=research.acquire(study,team,config,invoke=invoke)
+                self.assertEqual(paused["reason"],"correction-required")
+                original=study.state["turns"][0]
+                self.assertEqual(research.acquire(study,team,config,invoke=self.fail),paused)
+                pending=research.acquire(study,team,config,invoke=invoke,editorial_budget=1)
+                self.assertEqual(pending["reason"],"review-pending")
+                self.assertEqual(pending["calls"],1)
+                self.assertEqual(study.state["editorial"]["retired"][0]["turns"],[original])
+                study.state=json.loads(study.path.read_bytes())
+                result=research.acquire(study,team,config,invoke=opinion,editorial_budget=3)
+                self.assertEqual(result["status"],"published")
+                self.assertEqual(research.acquire(study,team,config,invoke=self.fail),result)
+                return
             with patch.object(research, "selected_documents", side_effect=InterruptedError):
                 with self.assertRaises(InterruptedError):
                     research.acquire(study,team,config,invoke=invoke)
@@ -351,7 +375,10 @@ class Agent(fixture["StudyFixture"]):
                 candidate=data["article"]
                 candidate["lead"]["text"]="Un constat vérifié."
                 return candidate
-            with patch("v1_editorial.checked_claims",side_effect=[Problem(409,"part-1"), []]):
+            with patch("v1_editorial.checked_claims",side_effect=Problem(409,"Changed evidence")):
+                with self.assertRaisesRegex(Problem,"Changed evidence"):
+                    cycle(study,team,config,1,invoke=self.fail,existing=True)
+            with patch("v1_editorial.checked_claims",side_effect=[research.WritingDefect(409,"part-1"), []]):
                 paused=cycle(study,team,config,1,invoke=mechanical,existing=True)
                 self.assertEqual(paused["roles"],["author"])
                 self.assertEqual(paused["reason"],"review-pending")

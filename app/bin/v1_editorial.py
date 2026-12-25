@@ -1,11 +1,11 @@
 """OS-owned independent decisions for a live author, including pending first editions."""
-from v1_core import canonical, digest, require, Problem
+from v1_core import canonical, digest, require
 from v1_investigation import Investigation
 from v1_campaign import call, identities, apply_review
 from v1_research import obj, many, choice, TEXT
 from v1_agent_research import (ResearchDesk, assignment, selected_documents, evidence_package,
                                verified)
-from v1_note_composition import project, review, validate
+from v1_note_composition import WritingDefect, writing, project, review, validate
 
 
 REPLACEABLE = {"author-rejected", "incomplete-inspection", "incomplete-findings"}
@@ -13,6 +13,11 @@ REPLACEABLE = {"author-rejected", "incomplete-inspection", "incomplete-findings"
 
 def key(doc):
     return doc["bibliography"].get("pmc") or doc["bibliography"]["key"]
+
+
+def principals(team):
+    actors = identities(team, "general")
+    return {k:actors[k]["controller"] for k in ("author","reviewer","validator")}
 
 
 def spent(ledger):
@@ -431,14 +436,13 @@ def cycle(study, team, config, budget, *, invoke=None, original=None, existing=F
     from v1_study_campaign import publish
     state = study.state
     require(verified(study), "Stale author evidence.", 409)
-    actors = identities(team, "general")
-    principals = {k:actors[k]["controller"] for k in ("author","reviewer","validator")}
+    assigned = principals(team)
     ledger = state.get("editorial")
     if ledger is None:
-        ledger = dict(actors=principals, limit=budget, steps=[], status="pending", existing=existing,
+        ledger = dict(actors=assigned, limit=budget, steps=[], status="pending", existing=existing,
                       initial=signature(state), base=state.get("outcome") if existing else None)
         study.save(editorial=ledger)
-    require(ledger["actors"] == principals and ledger["initial"] == signature(state)
+    require(ledger["actors"] == assigned and ledger["initial"] == signature(state)
             and (ledger["existing"] == existing or ledger["status"] == "completed"),
             "Editorial assignment changed.", 409)
     if ledger["status"] == "completed":
@@ -465,7 +469,7 @@ def cycle(study, team, config, budget, *, invoke=None, original=None, existing=F
         seen.add(sig)
         try:
             checked_claims(view, original)
-        except Problem as exc:
+        except WritingDefect as exc:
             mechanical = str(exc)
         else:
             mechanical = None
@@ -501,8 +505,8 @@ def cycle(study, team, config, budget, *, invoke=None, original=None, existing=F
             step = correction or ledger["steps"][-1]
             try:
                 candidate = revised(view, step)
-                require(signature(candidate) not in seen, "Repeated manuscript.", 409)
-            except Problem as exc:
+                writing(signature(candidate) not in seen, "Repeated manuscript.", 409)
+            except WritingDefect as exc:
                 require(step is ledger["steps"][-1], "Changed earlier correction.", 409)
                 if retire_draft(study, str(exc)):
                     return summary(state)
@@ -510,7 +514,7 @@ def cycle(study, team, config, budget, *, invoke=None, original=None, existing=F
             view = candidate
             break
     sig = signature(view)
-    ledger.update(status="approved", candidate=sig, approval=digest([sig,principals,ledger["steps"]]))
+    ledger.update(status="approved", candidate=sig, approval=digest([sig,assigned,ledger["steps"]]))
     opinions = approvals(state, view)
     study.save()
     if existing:
