@@ -1,0 +1,56 @@
+# Pont du Forth
+
+[Catalogue](../../../../../README.md) · [Architecture](../../../../../navigation/architecture/README.md) · [Ponts](../../../../../navigation/architecture/ponts.md)
+
+Le pont du Forth franchit le Firth of Forth, en Écosse. Il porte la ligne ferroviaire qui relie Édimbourg à Aberdeen. Conçu par les ingénieurs John Fowler et Benjamin Baker, il fut l’un des premiers très grands ouvrages à employer massivement l’acier doux, matériau encore récent dans les années 1880. Toujours en service pour les voyageurs et le fret, il est inscrit depuis 2015 sur la Liste du patrimoine mondial de l’Unesco. 〔1, 2, 3, 4〕
+
+## Ouverture
+
+Le pont a été inauguré le 4 mars 1890 par le prince de Galles, futur Édouard VII. Le chantier avait duré environ sept ans. 〔1, 2〕
+
+## Structure et longueur
+
+L’ouvrage ferroviaire est un pont à cantilever, aussi appelé pont en porte-à-faux. Les 2 467 m publiés par Transport Scotland correspondent à la longueur totale de l’ouvrage. Le pont routier du Forth est un ouvrage distinct à structure suspendue. 〔1, 2〕
+
+## Du projet de Bouch au pont actuel
+
+Avant le pont, la traversée du Firth se faisait en ferry. En 1863 et 1864, l’ingénieur Thomas Bouch étudiait déjà un franchissement ferroviaire, abandonné par la suite alors que la compagnie North British Railway se trouvait en grande difficulté financière. Il proposa ensuite un pont suspendu en acier, à peu près sur le tracé actuel. Le Parlement en autorisa la construction en août 1873 et les travaux commencèrent en septembre 1878 sur l’îlot d’Inchgarvie, au milieu de l’estuaire. Le 28 décembre 1879, le pont sur le Tay, autre ouvrage de Bouch, s’effondra pendant une violente tempête, au passage d’un train de voyageurs. Tous les occupants du train périrent. La catastrophe mit fin au projet de pont suspendu sur le Forth. L’enquête publique montra que, pour le pont sur le Tay, la pression du vent avait été insuffisamment prise en compte et que la construction comme l’entretien avaient été mal contrôlés. Il ne subsiste du pont suspendu qu’une partie de pile, près de l’ouvrage actuel. Une nouvelle loi, adoptée le 19 mai 1882, autorisa le projet redessiné par Fowler et Baker. Le marché fut attribué le 21 décembre de la même année à un groupement d’entrepreneurs dont faisait partie la société de William Arrol. Cet ancien apprenti forgeron avait déjà installé sur place des bureaux et des magasins pour le projet précédent, et le nouveau chantier les réutilisa. 〔3, 5, 6〕
+
+## Un équilibre entre traction et compression
+
+La partie principale réunit trois tours, d’où partent de chaque côté de grands bras en porte-à-faux, les cantilevers. Chacun s’avance de 207 m. Entre deux tours voisines, les extrémités des bras portent une poutre centrale de 107 m, ce qui donne deux travées de 521 m. Selon l’Unesco, elles sont restées les plus longues du monde pendant 28 ans. Le pont de Québec, au Canada, les a ensuite dépassées avec une travée de 549 m. La forme des pièces traduit les efforts qu’elles subissent. Les membrures inférieures, comprimées, sont de gros tubes dont le diamètre atteint 3,66 m. Les membrures supérieures, tendues, sont des treillis plus légers. En 1887, une démonstration rendit ce principe visible : Fowler et Baker, assis, les bras tendus et appuyés sur des bâtons, soutenaient entre eux l’ingénieur japonais Kaichi Watanabe. Le passage des trains modifie sans cesse l’équilibre. Aux extrémités côté terre, de grandes caisses lestées compensent la charge. La tour centrale, sur Inchgarvie, ne dispose pas de cet appui. Sa base est donc presque deux fois plus longue que celle des deux autres, 260 pieds contre 145, afin qu’elle ne puisse pas basculer si deux trains se croisent sur une poutre centrale. La plupart des appuis des tours peuvent en outre glisser légèrement, car le vent et la chaleur déforment le métal. Pour la longueur totale, l’Unesco indique 2 529 m. La description technique de 1890 concorde avec cette valeur : ses 8 295 pieds 9 pouces et demi, viaducs d’accès compris, représentent la même longueur exprimée en mesures britanniques. Seul le chiffre de 2 467 m, publié par Transport Scotland, est plus court. Ces documents n’expliquent pas l’écart. 〔4, 3, 5, 7〕
+
+## Fondations sous la mer et montage de l’acier
+
+Chaque tour repose sur quatre piles de maçonnerie. Pour les bâtir, on employa des caissons d’environ 21 m de diamètre. Six d’entre eux, les quatre de South Queensferry et deux à Inchgarvie, furent enfoncés à l’air comprimé : la pression chassait l’eau d’une chambre située à la base, où des ouvriers creusaient le fond. Les autres servirent de batardeaux, c’est-à-dire d’enceintes protégeant le chantier de l’eau. Wilhelm Westhofen, auteur du récit technique de 1890, décrit un travail délicat. Dans la vase molle, le caisson pouvait descendre brusquement, surtout à marée basse, et l’on retirait alors généralement les hommes. À Queensferry, un caisson s’enfonça ainsi d’un coup d’environ 7 pieds (2,1 m), sans faire de victime. Plus bas, l’argile à blocs résistait aux outils et même aux explosifs. Arrol mit au point une bêche hydraulique, calée contre le plafond de la chambre, pour la découper en tranches. Cette argile avait aussi un avantage : elle rendait le bord du caisson presque étanche. Le caisson nord-est de Queensferry fut fondé à 89 pieds (27 m) sous le niveau des hautes eaux. Une fois l’argile dure atteinte, une pression d’air de 15 à 18 livres par pouce carré y suffit, soit moins de la moitié des 42 livres correspondant à la hauteur d’eau extérieure. La superstructure emploie environ 54 000 tonnes anglaises d’acier, soit 55 000 tonnes métriques. Livré par train, le métal était préparé à South Queensferry, puis acheminé par barge. Les bras furent construits progressivement vers l’extérieur, au même rythme de part et d’autre des tours pour conserver l’équilibre. Les moitiés des poutres centrales avancèrent de la même façon jusqu’à se rejoindre. Des essais de charge eurent lieu le 21 janvier 1890 avec deux trains lourdement chargés, et le fléchissement mesuré fut conforme aux prévisions. 〔3, 7, 4, 8, 5〕
+
+## Le bilan humain du chantier
+
+Au plus fort des travaux, environ 4 600 personnes étaient employées. En 1890, Westhofen faisait état de 57 morts. Ce chiffre semble avoir laissé de côté les ouvriers des viaducs d’accès, qui dépendaient d’un sous-traitant, ainsi que les décès survenus après la fin de la caisse de secours pour les malades et les accidentés. À partir de 2005, des historiens locaux ont cherché à identifier chaque victime en vue d’un monument. En 2009, ils avaient relié 73 décès à la construction et à ses suites immédiates. Les chutes en expliquent 38, loin devant les écrasements et les noyades, 9 dans chaque cas, et les chutes d’objets, 8. Trois personnes périrent dans l’incendie d’un baraquement et une seule mourut de la maladie des caissons, liée au travail sous air comprimé. La cause de cinq décès reste inconnue. Le danger principal fut donc, d’après ce relevé, le travail en hauteur plutôt que le travail sous l’eau. Un total de 78 morts a ensuite été avancé en 2019. Ces relevés successifs montrent que le chiffre de 1890 était trop bas, mais ils ne permettent pas de fixer un total définitif. 〔3〕
+
+## Entretien, usage et patrimoine
+
+En anglais, « peindre le pont du Forth » désigne une tâche sans fin. L’expression repose sur l’idée fausse que l’on recommençait à le peindre dès le travail achevé. En réalité, une équipe permanente traitait en priorité les zones les plus exposées aux intempéries. Une rénovation intégrale, menée pendant une dizaine d’années et terminée en décembre 2011, a changé cette pratique : les anciennes couches ont été décapées, l’acier réparé si nécessaire, puis protégé par un système de trois couches issu de celui des installations pétrolières de la mer du Nord. Ce revêtement a été conçu pour durer 25 ans. À la fin des travaux, Network Rail, propriétaire du pont, ne prévoyait pas de nouvelle remise en peinture complète avant au moins 20 ans. Le pont conserve sa fonction d’origine. En 2006, il voyait passer jusqu’à environ 200 trains par jour, à des vitesses limitées selon le type de convoi. Le même ordre de grandeur était donné à l’issue de la rénovation. L’ouvrage bénéficie, au titre des bâtiments classés, de la catégorie A, le plus haut niveau de protection légale. L’Unesco l’a inscrit le 5 juillet 2015 pour deux raisons. Elle y voit un chef-d’œuvre du génie créateur, dont l’esthétique vient d’une structure montrée sans ornement. Elle le considère aussi comme une étape marquante de l’histoire des ponts à l’époque où le chemin de fer dominait les longs trajets terrestres. Elle juge sa forme presque inchangée et ses matériaux très peu modifiés. 〔3, 4, 9, 10〕
+
+## Fiche technique
+
+- Longueur totale — 2 467 m 〔1〕
+
+## Sources
+
+1. Transport Scotland (The Forth Bridges) — The Forth Bridge 135th Anniversary · Relevé documentaire du 21 décembre 2026 — https://www.theforthbridges.org/news-and-blogs-from-the-forth-bridges/forth-bridge-135th-anniversary/ — 26 février 2025, paragraphes d’ouverture sous « Find out more about the Forth Bridge 135th anniversary »
+2. Transport Scotland (The Forth Bridges) — Forth Road Bridge · Relevé documentaire du 21 décembre 2026 — https://www.theforthbridges.org/about-the-forth-bridges/forth-road-bridge/ — Bandeau des trois franchissements et rubrique « Long Span Suspension Bridge »
+3. Forth Bridge - Wikipedia · web-d9d26f6f3848f744 · 2026-12-25 · 6cde176f437522392270758e64279bb585f0ebc91433ade0660aa303f9ed1010 — https://en.wikipedia.org/wiki/Forth\_Bridge
+4. The Forth Bridge, United Kingdom \| InforMEA · web-b9d387c32d5cea6f · 2026-12-25 · dddc68f29c301a51f953f09396652edf40666e52b9c3143510764e806ef1b90d — https://www.informea.org/en/decision/forth-bridge-united-kingdom
+5. Forth Bridge - Graces Guide · web-ac9ee506e3eb9395 · 2026-12-25 · bae922a22aff80bd9a5e29fc7d1f4f2f4b46909868b981205351760a7316ae96 — https://www.gracesguide.co.uk/Forth\_Bridge
+6. Tay Bridge disaster - Wikipedia · web-21cb40b483dc2846 · 2026-12-25 · a6fcaa5461a3e9baecc71ec7300d21dbfbc76edac624ad570ae700e95427a4ec — https://en.wikipedia.org/wiki/Tay\_Bridge\_disaster
+7. The Forth Bridge/General Description of the Structure - Wikisource, the free online library · web-b5d287e54129d227 · 2026-12-25 · f55a5b9caf23551de4244f057305a2a444c23498372f592c269c65c12e42efaf — https://en.wikisource.org/wiki/The\_Forth\_Bridge/General\_Description\_of\_the\_Structure
+8. The Forth Bridge/Sinking of the Caissons - Wikisource, the free online library · web-bdd6c209c669e3fe · 2026-12-25 · 81c573a4205011db2362bd0f7c4391ccd58967ac5588895e92914839f2d18072 — https://en.wikisource.org/wiki/The\_Forth\_Bridge/Sinking\_of\_the\_Caissons
+9. FINISHED ON THE FORTH – BRIDGE REPAINTING NOW COMPLETE · web-0e57e64ebe3313ac · 2026-12-25 · 7a53f95b251e178739ec304c8f906d43d8d5a3ba24f5983f95b4143e24d29697 — https://www.networkrailmediacentre.co.uk/news/finished-on-the-forth-bridge-repainting-now-complete
+10. Restoration of the Forth Bridge \| Ingenia · web-ddc18560abcabb69 · 2026-12-25 · 6e099be528f735530b8f92c2b99a28cebd524ddbbf29756e014056011fadd021 — https://ingenia.org.uk/articles/restoration-of-the-forth-bridge/
+
+## Versions et données
+
+- [Fiche structurée (JSON)](record.json)
+- [Historique (JSON)](history.json)
+- [Version 1](revisions/1/README.md)
