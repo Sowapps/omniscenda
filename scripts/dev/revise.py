@@ -21,7 +21,7 @@ import unicodedata
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "app/bin"))
 
-MINUTES, TOKENS = 15, 1_500_000
+MINUTES, TOKENS, GRANTED = 15, 1_500_000, 3_000_000  # The last one needs the operator's agreement each time.
 DELIVERY = 90   # Seconds kept for the checks and the two merges, measured between 40 and 60.
 CHECKS = 150    # Seconds for every reader check together.
 ROUNDS = 40     # Technical ceiling of the ledger. Time and tokens are the real limits.
@@ -364,6 +364,7 @@ def main():
     parser.add_argument("title")
     parser.add_argument("--group", help="Catalogue domain/topic of a clinical subject never published")
     parser.add_argument("--minutes", type=int, default=MINUTES, choices=range(5, MINUTES + 1), metavar=f"5-{MINUTES}")
+    parser.add_argument("--tokens", type=int, default=TOKENS, help="Total the operator granted to this knowledge, earlier attempts included")
     args = parser.parse_args()
     os.umask(0o077)
     started = time.time()
@@ -371,12 +372,13 @@ def main():
         os.environ.setdefault(name, value)
     revision = study = None
     try:
+        need(TOKENS <= args.tokens <= GRANTED, f"grant between {TOKENS:,} and {GRANTED:,} tokens")
         need(not args.group or re.fullmatch(r"medecine/[a-z0-9-]+", args.group), "write the clinical group as medecine/topic")
         article = dict(stopped(args.title), group=args.group) if args.group else find(args.title, catalogue())
         revision = Revision(article, started)
         with lock(revision.folder / "run.lock", "this article is already being revised"):
             revision.progress(f'{article["title"]}, revision {article["revision"]}')
-            home, study = revision.edit(args.minutes, TOKENS)
+            home, study = revision.edit(args.minutes, args.tokens)
             number = revision.deliver(home, study)
             late = time.time() - started > args.minutes * 60
             print(f'DELIVERED {article["title"]}, revision {number} on main' + (f", AFTER the limit of {args.minutes} minutes" if late else ""))
