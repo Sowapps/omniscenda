@@ -5,10 +5,10 @@
     "id": "article-17e49759285b63b3131ef1b6",
     "kind": "subject",
     "lang": "fr",
-    "lead": "Le lac Victoria est un grand lac d’eau douce d’Afrique de l’Est, partagé entre la Tanzanie, l’Ouganda et le Kenya. C’est le plus vaste lac d’Afrique par sa superficie : une étude hydrologique retient environ 68 000 km², tandis qu’une autre estimation publiée est d’environ 59 947 km². Malgré cette étendue, il occupe une dépression peu profonde, avec une profondeur moyenne de 40 m. Alimenté surtout par les pluies qui tombent directement sur sa surface, il se déverse près de Jinja, en Ouganda, dans le Nil Victoria. Il est à la fois un élément majeur du bassin du Nil, un espace de pêche et le berceau d’une diversification exceptionnelle de poissons cichlidés.",
+    "lead": "Partagé entre la Tanzanie, l’Ouganda et le Kenya, le lac Victoria est le plus vaste lac d’Afrique, avec une superficie estimée à environ 68 000 km². Malgré son étendue, ce lac d’eau douce n’a que 40 m de profondeur moyenne. Alimenté principalement par les pluies qui tombent directement à sa surface, il se déverse près de Jinja, en Ouganda, dans le Nil Victoria. Il joue un rôle majeur dans le bassin du Nil et dans la pêche régionale. Des centaines d’espèces de poissons cichlidés s’y sont formées en un temps très court à l’échelle de l’évolution.",
     "leadRefs": [
-      "source-04644b5940ea7aac122f187e",
-      "source-92c0c56abde4cd047a0d0418",
+      "source-5aa1c1a32fa1fc643f5cc7a1",
+      "source-2d3d0f78e246c51869c6368e",
       "source-1e28de416f06bcf2b20b4c28"
     ],
     "policy": {
@@ -21,77 +21,87 @@
     },
     "published": true,
     "relations": [],
-    "revision": 1,
+    "revision": 2,
     "sections": [
       {
         "heading": "Bassin et connexions",
         "refs": [
-          "source-04644b5940ea7aac122f187e",
-          "source-92c0c56abde4cd047a0d0418"
+          "source-5aa1c1a32fa1fc643f5cc7a1",
+          "source-8ec9045f8976175e87035d44",
+          "source-2d3d0f78e246c51869c6368e"
         ],
-        "text": "Les eaux du lac relèvent de trois pays, mais son bassin versant, c’est-à-dire le territoire dont les eaux s’écoulent vers lui, s’étend aussi au Rwanda et au Burundi. La Kagera, son plus grand affluent, débouche sur la rive occidentale. À l’inverse, le lac n’a qu’un seul émissaire : le Nil Victoria, qui traverse le lac Kyoga en direction du lac Albert. Le lac Victoria est donc une source majeure du système nilotique, sans en être le point d’origine le plus éloigné : celui-ci est généralement recherché parmi les tributaires de la Kagera."
+        "text": "Le bassin versant du lac, c’est-à-dire le territoire dont les eaux s’écoulent vers lui, s’étend aussi au Rwanda et au Burundi. La Kagera, son plus grand affluent, débouche sur la rive occidentale. Le Nil Victoria, seul cours d’eau par lequel le lac se vide, traverse le lac Kyoga avant de rejoindre le lac Albert. Le lac Victoria alimente ainsi le système du Nil Blanc. La source la plus éloignée du Nil est généralement recherchée parmi les affluents de la Kagera, sans consensus sur le cours d’eau à retenir."
       },
       {
         "heading": "Histoire du lac et de ses noms",
         "refs": [
-          "source-92c0c56abde4cd047a0d0418"
+          "source-722043412071700003ffdb4d",
+          "source-8ec9045f8976175e87035d44"
         ],
-        "text": "Le lac n’a pas toujours occupé sa cuvette actuelle. Selon une reconstruction de son histoire, il s’est asséché pour la dernière fois il y a environ 17 300 ans et s’est rempli de nouveau il y a 14 700 ans, au début d’une période plus humide en Afrique. Les noms locaux du lac comprennent Nam Lolwe en dholuo et Nalubaale en luganda. En 1858, l’explorateur britannique John Hanning Speke atteignit sa rive méridionale et lui donna le nom de la reine Victoria. Il pensait avoir trouvé la source du Nil, une conclusion alors contestée par son compagnon d’expédition Richard Francis Burton."
+        "text": "Le lac s’est asséché durant la dernière glaciation. Vers la fin de celle-ci, son bassin s’est progressivement rempli : les zones humides et les eaux peu profondes ont précédé la formation du lac profond.\n\nParmi ses noms locaux figurent Nam Lolwe en dholuo et Nalubaale en luganda. En 1858, l’explorateur britannique John Hanning Speke atteignit la rive méridionale et donna au lac le nom de la reine Victoria. Il pensait avoir trouvé la source du Nil, ce que contestait son compagnon d’expédition Richard Francis Burton."
       },
       {
         "heading": "Variations du niveau",
         "refs": [
-          "source-04644b5940ea7aac122f187e"
+          "source-5aa1c1a32fa1fc643f5cc7a1",
+          "source-6e206c060a40046e46dc6991"
         ],
-        "text": "Le niveau monte ou baisse selon l’équilibre entre les pluies et les apports des rivières, d’une part, et l’évaporation et l’écoulement vers le Nil, d’autre part. Un modèle portant sur la période 1993–2014, confronté aux niveaux mesurés par satellite, estime que les pluies directes représentaient 76 % des apports et l’évaporation 77 % des pertes. En moyenne, le niveau montait de mai à juillet et baissait d’août à décembre. À Jinja, les barrages hydroélectriques règlent le débit sortant : la gestion des ouvrages peut donc accentuer les effets d’une sécheresse. Pour la baisse de 2004–2005, le modèle attribue 52 % de la baisse à la sécheresse et 48 % à un débit sortant supérieur à celui que prévoyait la règle de gestion. Cette répartition est une estimation, non une mesure directe de chaque effet."
+        "text": "Le niveau du lac dépend de l’équilibre entre les apports, par les pluies et les rivières, et les pertes, par l’évaporation et l’écoulement vers le Nil. Pour la période 1993–2014, un modèle confronté aux niveaux mesurés par satellite estime que les pluies directes représentaient 76 % des apports et l’évaporation 77 % des pertes. Le niveau montait en moyenne de mai à juillet et baissait d’août à décembre. Faute de mesures du débit sortant pour la fin de la période, le modèle l’a supposé constant de 2006 à 2014.\n\nÀ Jinja, les barrages hydroélectriques règlent le débit sortant : des lâchers d’eau accrus peuvent donc accentuer les effets d’une sécheresse. Pour 2004–2005, le modèle attribue 52 % de la baisse du niveau à la sécheresse et 48 % à des lâchers supérieurs à ceux prévus par la règle de gestion. Ces proportions résultent d’une comparaison de scénarios, et non de mesures séparées des deux effets.\n\nÀ l’inverse, une forte hausse du niveau peut inonder les rives. En 2019–2020, des pluies supérieures à la moyenne ont été le principal moteur d’une montée des eaux qui a provoqué des inondations et perturbé l’approvisionnement en eau potable et l’assainissement."
       },
       {
         "heading": "Diversité et bouleversements",
         "refs": [
           "source-1e28de416f06bcf2b20b4c28",
-          "source-92c0c56abde4cd047a0d0418"
+          "source-722043412071700003ffdb4d",
+          "source-8ec9045f8976175e87035d44",
+          "source-638fe6ed01a44d69afe9bdbc",
+          "source-3355ab5cb2d871cc6bf7afd3"
         ],
-        "text": "Le lac a vu apparaître quelque 500 espèces de cichlidés haplochromines qui lui sont propres au cours des 16 000 dernières années. Ces poissons exploitent des ressources variées, des débris organiques aux mollusques et aux autres poissons. Dans le golfe de Mwanza, en Tanzanie, des prélèvements sur fonds vaseux en 2014 ont montré que la plupart des formes étudiées se distinguaient génétiquement, même lorsqu’elles vivaient au même endroit. À l’inverse, certaines différences de couleur entre mâles ne correspondaient pas à des différences génétiques détectables. Ce résultat local montre pourquoi l’apparence seule ne suffit pas toujours à délimiter les espèces. À l’échelle du lac, la prédation par la perche du Nil introduite et l’eutrophisation, c’est-à-dire l’enrichissement de l’eau en nutriments, figurent parmi les facteurs associés au recul des cichlidés. Dans le secteur suivi du golfe de Mwanza, une partie des espèces a néanmoins recommencé à se rétablir dans les années 1990."
+        "text": "Quelque 500 espèces de cichlidés haplochromines propres au lac seraient apparues au cours des 16 000 dernières années. En se remplissant, le lac a créé de nouveaux habitats profonds et de pleine eau que les haplochromines ont occupés, comme l’indiquent les fossiles. Cet accès à de nouveaux milieux a pu favoriser leur diversification, sans suffire à l’expliquer à lui seul. Selon les espèces, ces poissons se nourrissent notamment de débris organiques, de mollusques ou d’autres poissons.\n\nL’analyse génétique de poissons prélevés en 2014 sur les fonds vaseux du golfe de Mwanza, en Tanzanie, a distingué la plupart des formes étudiées, même lorsqu’elles cohabitaient. Certaines différences de couleur entre mâles ne correspondaient toutefois à aucune distinction génétique détectable : la couleur ne suffit donc pas toujours à délimiter les espèces.\n\nLes populations de cichlidés se sont effondrées dans les années 1980. Une estimation souvent citée évoque environ 200 espèces disparues, mais le bilan reste incertain : certaines espèces que l’on croyait éteintes ont été retrouvées. La prédation par la perche du Nil introduite, la pression de pêche et l’eutrophisation figurent parmi les facteurs étudiés, sans que leurs contributions respectives soient établies.\n\nL’eutrophisation survient lorsqu’un excès de nutriments favorise les proliférations d’algues et modifie les habitats aquatiques. Dans le bassin du lac, l’expansion agricole, le déboisement et l’urbanisation ont contribué à accroître les apports de nutriments. Les proliférations peuvent rendre l’eau moins transparente et réduire son oxygénation en profondeur. Les sédiments du golfe de Mwanza témoignent d’un enrichissement durable et de changements dans le plancton, sans pour autant renseigner sur l’état actuel de l’ensemble du lac.\n\nDans ce même golfe, les dents conservées dans les sédiments indiquent une baisse locale de l’abondance de groupes de cichlidés, non la disparition d’espèces identifiées. Une partie du recul était déjà amorcée avant les premiers signalements locaux de la perche du Nil. Cela n’exclut pas que sa prolifération ait aggravé l’effondrement ultérieur. Dans le secteur suivi du golfe, certaines espèces ont commencé à se rétablir dans les années 1990."
       },
       {
         "heading": "Pêche et échanges",
         "refs": [
-          "source-92c0c56abde4cd047a0d0418",
-          "source-04644b5940ea7aac122f187e"
+          "source-8ec9045f8976175e87035d44",
+          "source-e247953254908bb27f50bb0e",
+          "source-3355ab5cb2d871cc6bf7afd3",
+          "source-5aa1c1a32fa1fc643f5cc7a1",
+          "source-6e206c060a40046e46dc6991",
+          "source-638fe6ed01a44d69afe9bdbc"
         ],
-        "text": "La pêche ciblait à l’origine des poissons indigènes, notamment les tilapias et les cichlidés haplochromines. Pour accroître les prises, plusieurs tilapias non indigènes et la perche du Nil ont été introduits dans les années 1950. Les captures se sont ensuite réorientées vers la perche du Nil, le tilapia du Nil et un petit poisson indigène de pleine eau, la sardine du lac Victoria. Au début des années 1990, au sommet de la pêche à la perche du Nil, les débarquements de cette espèce atteignaient 500 000 tonnes par an, avant de diminuer. Le lac sert aussi de voie de transport entre les pays riverains. Les ferries relient notamment des ports comme Kisumu au Kenya, Mwanza en Tanzanie et Port Bell en Ouganda. Les variations du niveau touchent ainsi plusieurs usages à la fois : l’accès à l’eau, la pêche, le transport de marchandises et la production hydroélectrique."
+        "text": "La pêche ciblait à l’origine des poissons indigènes, notamment les tilapias et les cichlidés haplochromines. Plusieurs tilapias non indigènes ont été introduits dans les années 1950 pour accroître les prises. La chronologie des premiers lâchers de perche du Nil dans le lac est discutée. Une étude de modélisation reprend le récit d’un lâcher non officiel dans la partie ougandaise du lac en 1954, puis d’introductions officielles en Ouganda et au Kenya en 1963. Un autre récit situe le lâcher de 1954 en aval du lac Victoria et rapporte des transferts vers le lac en 1962–1963.\n\nLes captures de perche ont fortement augmenté dans les années 1980, au moment où les populations de cichlidés s’effondraient. La pêche s’est réorientée vers la perche du Nil, le tilapia du Nil et la sardine du lac Victoria, un petit poisson indigène de pleine eau. La commercialisation de la perche a donné naissance à une filière de transformation et d’exportation, alors que la pêche des espèces indigènes alimentait surtout les marchés locaux et régionaux.\n\nLe lac fournit de l’eau aux populations riveraines, et la pêche contribue à leur alimentation et à leurs moyens de subsistance. Les ferries ont historiquement joué un rôle important dans les échanges entre les pays riverains. Kisumu au Kenya, Mwanza en Tanzanie et Port Bell en Ouganda comptent parmi les ports du lac. Les variations du niveau peuvent affecter l’accès à l’eau, la pêche, le transport de marchandises et la production hydroélectrique."
       }
     ],
     "slug": "article-17e49759285b63b3131ef1b6",
     "sources": [
       {
-        "edition": "web-2dffea38674ae5a5 · 2026-12-24 · 0220612c18862b4720db3da341865f614d2d7d0403af8ec07bef144a1e90b302",
-        "id": "source-04644b5940ea7aac122f187e",
+        "edition": "web-2dffea38674ae5a5 · 2026-12-25 · 66b40819ab6202d2ad96012ca7a070e1b0a5f7e69e0669cdd7fd1971874e7acc",
+        "id": "source-5aa1c1a32fa1fc643f5cc7a1",
         "locator": "https://hess.copernicus.org/articles/22/5509/2018/",
         "policy": {
-          "attribution": "HESS - Modelling the water balance of Lake Victoria (East Africa) – Part 1: Observational analysis · web-2dffea38674ae5a5 · 2026-12-24 · 0220612c18862b4720db3da341865f614d2d7d0403af8ec07bef144a1e90b302",
+          "attribution": "HESS - Modelling the water balance of Lake Victoria (East Africa) – Part 1: Observational analysis · web-2dffea38674ae5a5 · 2026-12-25 · 66b40819ab6202d2ad96012ca7a070e1b0a5f7e69e0669cdd7fd1971874e7acc",
           "export": true,
           "quote": false,
           "read": true,
           "reference": true,
           "revoked": false
         },
-        "title": "HESS - Modelling the water balance of Lake Victoria (East Africa) – Part 1: Observational analysis · web-2dffea38674ae5a5 · 2026-12-24 · 0220612c18862b4720db3da341865f614d2d7d0403af8ec07bef144a1e90b302",
+        "title": "HESS - Modelling the water balance of Lake Victoria (East Africa) – Part 1: Observational analysis · web-2dffea38674ae5a5 · 2026-12-25 · 66b40819ab6202d2ad96012ca7a070e1b0a5f7e69e0669cdd7fd1971874e7acc",
         "url": ""
       },
       {
-        "edition": "web-ff6870e6fd182b21 · 2026-12-24 · 3a5e37264f7a0c019c5b2703d3124535534b691ac1631bdcb1d93e1fe9db9c85",
-        "id": "source-92c0c56abde4cd047a0d0418",
-        "locator": "https://en.wikipedia.org/wiki/Lake_Victoria",
+        "edition": "web-8da50aa1edb5cd94 · 2026-12-25 · b2b640da8639dec1666d5c5f5c896caf6b1e036fe70566d695081629b16d6a28",
+        "id": "source-2d3d0f78e246c51869c6368e",
+        "locator": "https://en.wikipedia.org/wiki/Victoria_Nile",
         "policy": {
-          "attribution": "Lake Victoria - Wikipedia · web-ff6870e6fd182b21 · 2026-12-24 · 3a5e37264f7a0c019c5b2703d3124535534b691ac1631bdcb1d93e1fe9db9c85",
+          "attribution": "White Nile - Wikipedia · web-8da50aa1edb5cd94 · 2026-12-25 · b2b640da8639dec1666d5c5f5c896caf6b1e036fe70566d695081629b16d6a28",
           "export": true,
           "quote": false,
           "read": true,
           "reference": true,
           "revoked": false
         },
-        "title": "Lake Victoria - Wikipedia · web-ff6870e6fd182b21 · 2026-12-24 · 3a5e37264f7a0c019c5b2703d3124535534b691ac1631bdcb1d93e1fe9db9c85",
+        "title": "White Nile - Wikipedia · web-8da50aa1edb5cd94 · 2026-12-25 · b2b640da8639dec1666d5c5f5c896caf6b1e036fe70566d695081629b16d6a28",
         "url": ""
       },
       {
@@ -108,6 +118,96 @@
         },
         "title": "Strong species structure but weak geographical structure in demersal Lake Victoria cichlids · PMC9790821 · 2026-12-24 · d6bc9771d0bbc1b2792799e151c486609e076f7883a67fd0b9bdb1e3d3d58515",
         "url": ""
+      },
+      {
+        "edition": "web-ff6870e6fd182b21 · 2026-12-24 · 3a5e37264f7a0c019c5b2703d3124535534b691ac1631bdcb1d93e1fe9db9c85",
+        "id": "source-8ec9045f8976175e87035d44",
+        "locator": "https://en.wikipedia.org/wiki/Lake_Victoria",
+        "policy": {
+          "attribution": "Lake Victoria - Wikipedia · web-ff6870e6fd182b21 · 2026-12-24 · 3a5e37264f7a0c019c5b2703d3124535534b691ac1631bdcb1d93e1fe9db9c85",
+          "export": true,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "Lake Victoria - Wikipedia · web-ff6870e6fd182b21 · 2026-12-24 · 3a5e37264f7a0c019c5b2703d3124535534b691ac1631bdcb1d93e1fe9db9c85",
+        "url": ""
+      },
+      {
+        "edition": "PMC10567567 · 2026-12-25 · 1568ac8e98b04dcfafe6f1e674a36a2b3e38696891e4576293c17d6ac145e010",
+        "id": "source-722043412071700003ffdb4d",
+        "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC10567567.1/PMC10567567.1.xml",
+        "policy": {
+          "attribution": "A continuous fish fossil record reveals key insights into adaptive radiation · PMC10567567 · 2026-12-25 · 1568ac8e98b04dcfafe6f1e674a36a2b3e38696891e4576293c17d6ac145e010",
+          "export": true,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "A continuous fish fossil record reveals key insights into adaptive radiation · PMC10567567 · 2026-12-25 · 1568ac8e98b04dcfafe6f1e674a36a2b3e38696891e4576293c17d6ac145e010",
+        "url": ""
+      },
+      {
+        "edition": "PMC8271690 · 2026-12-25 · 2698d34e85710ca9a3be2ab33ba49719609a5e9b495bf7919cc5b144e841e7e6",
+        "id": "source-6e206c060a40046e46dc6991",
+        "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC8271690.1/PMC8271690.1.xml",
+        "policy": {
+          "attribution": "The 2019–2020 Rise in Lake Victoria Monitored from Space: Exploiting the State-of-the-Art GRACE-FO and the Newly Released ERA-5 Reanalysis Products · PMC8271690 · 2026-12-25 · 2698d34e85710ca9a3be2ab33ba49719609a5e9b495bf7919cc5b144e841e7e6",
+          "export": true,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "The 2019–2020 Rise in Lake Victoria Monitored from Space: Exploiting the State-of-the-Art GRACE-FO and the Newly Released ERA-5 Reanalysis Products · PMC8271690 · 2026-12-25 · 2698d34e85710ca9a3be2ab33ba49719609a5e9b495bf7919cc5b144e841e7e6",
+        "url": ""
+      },
+      {
+        "edition": "PMC10950456 · 2026-12-24 · b6a86c2b08fc2f5aaa27ff09677da7b2367e351bca73ff5589c153e238738f57",
+        "id": "source-638fe6ed01a44d69afe9bdbc",
+        "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC10950456.1/PMC10950456.1.xml",
+        "policy": {
+          "attribution": "Testing alternative hypotheses for the decline of cichlid fish in Lake Victoria using fish tooth time series from sediment cores · PMC10950456 · 2026-12-24 · b6a86c2b08fc2f5aaa27ff09677da7b2367e351bca73ff5589c153e238738f57",
+          "export": true,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "Testing alternative hypotheses for the decline of cichlid fish in Lake Victoria using fish tooth time series from sediment cores · PMC10950456 · 2026-12-24 · b6a86c2b08fc2f5aaa27ff09677da7b2367e351bca73ff5589c153e238738f57",
+        "url": ""
+      },
+      {
+        "edition": "PMC11182866 · 2026-12-24 · ac00d56e4963c316bdc02f01742256deea1bd0952f7c58e2f0e2a47672d1f88c",
+        "id": "source-3355ab5cb2d871cc6bf7afd3",
+        "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11182866.1/PMC11182866.1.xml",
+        "policy": {
+          "attribution": "Anthropogenic Eutrophication Drives Major Food Web Changes in Mwanza Gulf, Lake Victoria · PMC11182866 · 2026-12-24 · ac00d56e4963c316bdc02f01742256deea1bd0952f7c58e2f0e2a47672d1f88c",
+          "export": true,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "Anthropogenic Eutrophication Drives Major Food Web Changes in Mwanza Gulf, Lake Victoria · PMC11182866 · 2026-12-24 · ac00d56e4963c316bdc02f01742256deea1bd0952f7c58e2f0e2a47672d1f88c",
+        "url": ""
+      },
+      {
+        "edition": "PMC3800122 · 2026-12-24 · 22f3936f8dd6069e4a549ba52e0795100602c35373443a9ee18b8cccb2f4c2e5",
+        "id": "source-e247953254908bb27f50bb0e",
+        "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC3800122.1/PMC3800122.1.xml",
+        "policy": {
+          "attribution": "Was Lates Late? A Null Model for the Nile Perch Boom in Lake Victoria · PMC3800122 · 2026-12-24 · 22f3936f8dd6069e4a549ba52e0795100602c35373443a9ee18b8cccb2f4c2e5",
+          "export": true,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "Was Lates Late? A Null Model for the Nile Perch Boom in Lake Victoria · PMC3800122 · 2026-12-24 · 22f3936f8dd6069e4a549ba52e0795100602c35373443a9ee18b8cccb2f4c2e5",
+        "url": ""
       }
     ],
     "title": "Lac Victoria",
@@ -119,7 +219,128 @@
       "id": "article-17e49759285b63b3131ef1b6",
       "op": "correct",
       "revision": 1
+    },
+    {
+      "at": "2026-12-25T07:02:28+00:00",
+      "id": "article-17e49759285b63b3131ef1b6",
+      "op": "correct",
+      "revision": 2
     }
   ],
-  "versions": []
+  "versions": [
+    {
+      "allowed": true,
+      "facts": [],
+      "id": "article-17e49759285b63b3131ef1b6",
+      "kind": "subject",
+      "lang": "fr",
+      "lead": "Le lac Victoria est un grand lac d’eau douce d’Afrique de l’Est, partagé entre la Tanzanie, l’Ouganda et le Kenya. C’est le plus vaste lac d’Afrique par sa superficie : une étude hydrologique retient environ 68 000 km², tandis qu’une autre estimation publiée est d’environ 59 947 km². Malgré cette étendue, il occupe une dépression peu profonde, avec une profondeur moyenne de 40 m. Alimenté surtout par les pluies qui tombent directement sur sa surface, il se déverse près de Jinja, en Ouganda, dans le Nil Victoria. Il est à la fois un élément majeur du bassin du Nil, un espace de pêche et le berceau d’une diversification exceptionnelle de poissons cichlidés.",
+      "leadRefs": [
+        "source-04644b5940ea7aac122f187e",
+        "source-92c0c56abde4cd047a0d0418",
+        "source-1e28de416f06bcf2b20b4c28"
+      ],
+      "policy": {
+        "attribution": "Lac Victoria",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "published": true,
+      "relations": [],
+      "revision": 1,
+      "sections": [
+        {
+          "heading": "Bassin et connexions",
+          "refs": [
+            "source-04644b5940ea7aac122f187e",
+            "source-92c0c56abde4cd047a0d0418"
+          ],
+          "text": "Les eaux du lac relèvent de trois pays, mais son bassin versant, c’est-à-dire le territoire dont les eaux s’écoulent vers lui, s’étend aussi au Rwanda et au Burundi. La Kagera, son plus grand affluent, débouche sur la rive occidentale. À l’inverse, le lac n’a qu’un seul émissaire : le Nil Victoria, qui traverse le lac Kyoga en direction du lac Albert. Le lac Victoria est donc une source majeure du système nilotique, sans en être le point d’origine le plus éloigné : celui-ci est généralement recherché parmi les tributaires de la Kagera."
+        },
+        {
+          "heading": "Histoire du lac et de ses noms",
+          "refs": [
+            "source-92c0c56abde4cd047a0d0418"
+          ],
+          "text": "Le lac n’a pas toujours occupé sa cuvette actuelle. Selon une reconstruction de son histoire, il s’est asséché pour la dernière fois il y a environ 17 300 ans et s’est rempli de nouveau il y a 14 700 ans, au début d’une période plus humide en Afrique. Les noms locaux du lac comprennent Nam Lolwe en dholuo et Nalubaale en luganda. En 1858, l’explorateur britannique John Hanning Speke atteignit sa rive méridionale et lui donna le nom de la reine Victoria. Il pensait avoir trouvé la source du Nil, une conclusion alors contestée par son compagnon d’expédition Richard Francis Burton."
+        },
+        {
+          "heading": "Variations du niveau",
+          "refs": [
+            "source-04644b5940ea7aac122f187e"
+          ],
+          "text": "Le niveau monte ou baisse selon l’équilibre entre les pluies et les apports des rivières, d’une part, et l’évaporation et l’écoulement vers le Nil, d’autre part. Un modèle portant sur la période 1993–2014, confronté aux niveaux mesurés par satellite, estime que les pluies directes représentaient 76 % des apports et l’évaporation 77 % des pertes. En moyenne, le niveau montait de mai à juillet et baissait d’août à décembre. À Jinja, les barrages hydroélectriques règlent le débit sortant : la gestion des ouvrages peut donc accentuer les effets d’une sécheresse. Pour la baisse de 2004–2005, le modèle attribue 52 % de la baisse à la sécheresse et 48 % à un débit sortant supérieur à celui que prévoyait la règle de gestion. Cette répartition est une estimation, non une mesure directe de chaque effet."
+        },
+        {
+          "heading": "Diversité et bouleversements",
+          "refs": [
+            "source-1e28de416f06bcf2b20b4c28",
+            "source-92c0c56abde4cd047a0d0418"
+          ],
+          "text": "Le lac a vu apparaître quelque 500 espèces de cichlidés haplochromines qui lui sont propres au cours des 16 000 dernières années. Ces poissons exploitent des ressources variées, des débris organiques aux mollusques et aux autres poissons. Dans le golfe de Mwanza, en Tanzanie, des prélèvements sur fonds vaseux en 2014 ont montré que la plupart des formes étudiées se distinguaient génétiquement, même lorsqu’elles vivaient au même endroit. À l’inverse, certaines différences de couleur entre mâles ne correspondaient pas à des différences génétiques détectables. Ce résultat local montre pourquoi l’apparence seule ne suffit pas toujours à délimiter les espèces. À l’échelle du lac, la prédation par la perche du Nil introduite et l’eutrophisation, c’est-à-dire l’enrichissement de l’eau en nutriments, figurent parmi les facteurs associés au recul des cichlidés. Dans le secteur suivi du golfe de Mwanza, une partie des espèces a néanmoins recommencé à se rétablir dans les années 1990."
+        },
+        {
+          "heading": "Pêche et échanges",
+          "refs": [
+            "source-92c0c56abde4cd047a0d0418",
+            "source-04644b5940ea7aac122f187e"
+          ],
+          "text": "La pêche ciblait à l’origine des poissons indigènes, notamment les tilapias et les cichlidés haplochromines. Pour accroître les prises, plusieurs tilapias non indigènes et la perche du Nil ont été introduits dans les années 1950. Les captures se sont ensuite réorientées vers la perche du Nil, le tilapia du Nil et un petit poisson indigène de pleine eau, la sardine du lac Victoria. Au début des années 1990, au sommet de la pêche à la perche du Nil, les débarquements de cette espèce atteignaient 500 000 tonnes par an, avant de diminuer. Le lac sert aussi de voie de transport entre les pays riverains. Les ferries relient notamment des ports comme Kisumu au Kenya, Mwanza en Tanzanie et Port Bell en Ouganda. Les variations du niveau touchent ainsi plusieurs usages à la fois : l’accès à l’eau, la pêche, le transport de marchandises et la production hydroélectrique."
+        }
+      ],
+      "slug": "article-17e49759285b63b3131ef1b6",
+      "sources": [
+        {
+          "edition": "web-2dffea38674ae5a5 · 2026-12-24 · 0220612c18862b4720db3da341865f614d2d7d0403af8ec07bef144a1e90b302",
+          "id": "source-04644b5940ea7aac122f187e",
+          "locator": "https://hess.copernicus.org/articles/22/5509/2018/",
+          "policy": {
+            "attribution": "HESS - Modelling the water balance of Lake Victoria (East Africa) – Part 1: Observational analysis · web-2dffea38674ae5a5 · 2026-12-24 · 0220612c18862b4720db3da341865f614d2d7d0403af8ec07bef144a1e90b302",
+            "export": true,
+            "quote": false,
+            "read": true,
+            "reference": true,
+            "revoked": false
+          },
+          "title": "HESS - Modelling the water balance of Lake Victoria (East Africa) – Part 1: Observational analysis · web-2dffea38674ae5a5 · 2026-12-24 · 0220612c18862b4720db3da341865f614d2d7d0403af8ec07bef144a1e90b302",
+          "url": ""
+        },
+        {
+          "edition": "web-ff6870e6fd182b21 · 2026-12-24 · 3a5e37264f7a0c019c5b2703d3124535534b691ac1631bdcb1d93e1fe9db9c85",
+          "id": "source-92c0c56abde4cd047a0d0418",
+          "locator": "https://en.wikipedia.org/wiki/Lake_Victoria",
+          "policy": {
+            "attribution": "Lake Victoria - Wikipedia · web-ff6870e6fd182b21 · 2026-12-24 · 3a5e37264f7a0c019c5b2703d3124535534b691ac1631bdcb1d93e1fe9db9c85",
+            "export": true,
+            "quote": false,
+            "read": true,
+            "reference": true,
+            "revoked": false
+          },
+          "title": "Lake Victoria - Wikipedia · web-ff6870e6fd182b21 · 2026-12-24 · 3a5e37264f7a0c019c5b2703d3124535534b691ac1631bdcb1d93e1fe9db9c85",
+          "url": ""
+        },
+        {
+          "edition": "PMC9790821 · 2026-12-24 · d6bc9771d0bbc1b2792799e151c486609e076f7883a67fd0b9bdb1e3d3d58515",
+          "id": "source-1e28de416f06bcf2b20b4c28",
+          "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC9790821.1/PMC9790821.1.xml",
+          "policy": {
+            "attribution": "Strong species structure but weak geographical structure in demersal Lake Victoria cichlids · PMC9790821 · 2026-12-24 · d6bc9771d0bbc1b2792799e151c486609e076f7883a67fd0b9bdb1e3d3d58515",
+            "export": true,
+            "quote": false,
+            "read": true,
+            "reference": true,
+            "revoked": false
+          },
+          "title": "Strong species structure but weak geographical structure in demersal Lake Victoria cichlids · PMC9790821 · 2026-12-24 · d6bc9771d0bbc1b2792799e151c486609e076f7883a67fd0b9bdb1e3d3d58515",
+          "url": ""
+        }
+      ],
+      "title": "Lac Victoria",
+      "type": "Article"
+    }
+  ]
 }

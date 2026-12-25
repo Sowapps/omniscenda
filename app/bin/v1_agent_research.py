@@ -9,6 +9,7 @@ import v1_scholar as literature
 from v1_library import load_host, public_address, reference_title
 from v1_research import obj, many, TEXT
 from v1_core import canonical, digest, require
+from v1_note_composition import WritingDefect, writing
 
 TOOLS = [
     dict(type="function", name="os_search", deferLoading=False,
@@ -185,7 +186,9 @@ class ResearchDesk:
 
     def read(self, key, focus, event):
         event.update(document=key)
-        if key not in self.documents and len(self.documents) >= 10:
+        # Revisions can retain more works than one discovery run. Never block
+        # an assigned citation just because the discovery allowance was spent.
+        if key not in self.documents and key not in self.priority and len(self.documents) >= 10:
             return dict(error="Document limit reached. Use successful reads.")
         if key in self.tried and key not in self.documents:
             return dict(error="Document unavailable. Select another result.")
@@ -288,17 +291,17 @@ def assignment(original, title):
 def selected_documents(reads, answer):
     """Retain the cited fragments only. Every locator came from a completed read."""
     parts = [answer["lead"], *(row["body"] for row in answer["sections"])]
-    require(not answer["unsafe"].strip() and len(parts) > 1, "Incomplete acquisition.", 409)
+    writing(not answer["unsafe"].strip() and len(parts) > 1, "Incomplete acquisition.", 409)
     sent = {ref:key for key, doc in reads.items() for ref in doc["passages"]}
     selected = {}
     for part in parts:
-        require(part["references"] and part["text"].strip(), "Uncited acquisition part.", 409)
+        writing(part["references"] and part["text"].strip(), "Uncited acquisition part.", 409)
         for ref in part["references"]:
-            require(ref in sent, "Reference was not read by this agent.", 409)
+            writing(ref in sent, "Reference was not read by this agent.", 409)
             selected.setdefault(sent[ref], {})[ref] = reads[sent[ref]]["passages"][ref]
-    require(len(selected) >= 2, "Two publications required.", 409)
+    writing(len(selected) >= 2, "Two publications required.", 409)
     sources = {row["source"]:row for row in answer["sources"]}
-    require(sources.keys() == selected.keys() and len(sources) == len(answer["sources"]),
+    writing(sources.keys() == selected.keys() and len(sources) == len(answer["sources"]),
             "Source assessments must match cited documents.", 409)
     return [dict(reads[key], passages=chosen) for key, chosen in selected.items()]
 
@@ -389,13 +392,13 @@ def evidence_package(history, turn, documents):
         else:
             identity = meta.get("doi","").strip().casefold() or key
         origin = "publication-" + digest(identity)
-        require(origin not in origins, "Repeated work.", 409)
+        writing(origin not in origins, "Repeated work.", 409)
         origins.add(origin)
         primary = not literature.SYNTHESIS_TITLE.search(doc["title"])
         assessment = ""
         if "sources" in answer:
             entry = assessments.get(key, {})
-            require(entry.get("role") in ("primary", "synthesis") and entry["assessment"].strip(),
+            writing(entry.get("role") in ("primary", "synthesis") and entry["assessment"].strip(),
                     "Source role or assessment missing.", 409)
             primary = entry["role"] == "primary"
             assessment = entry["assessment"].strip()
@@ -411,7 +414,7 @@ def evidence_package(history, turn, documents):
                            edition=notes[-1]["edition"], passage=evidence_passage(notes[-1]),
                            permitted=True, assessment=(("Author assessment: "+assessment+" ") if assessment else
                            "Automatic full-text identity, license and passage verification for "+key+". ")+rights))
-    require(len(origins) >= 2 and any(n["lens"] == "primary" for n in notes),
+    writing(len(origins) >= 2 and any(n["lens"] == "primary" for n in notes),
             "Distinct original publications required.", 409)
     report = dict(questions=[dict(question=q, essential=True, resolution="supported",
                                  basis=list(range(len(notes))),reason="Cited live editions.") for q in QUESTIONS],
@@ -458,6 +461,57 @@ def citation_layout(study):
     study.save(citationLayout=changes)
 
 
+def selection(study, team, budget, prompt, schema, invoke):
+    """Keep each rejected first answer intact. A replacement must re-establish its evidence."""
+    from v1_editorial import hold, principals, spent
+    state = study.state
+    while True:
+        try:
+            capture(study)
+            require(state.get("agentDocuments"), "Inspect the charged attempt before any further work.", 409)
+            return attest(state)
+        except WritingDefect as exc:
+            reason = str(exc)
+        turn, = state["turns"]
+        require(turn["stage"] == "editorial-live-research" and turn["role"] == "author"
+                and turn["status"] == "done" and turn["transport"] == "agent-tools"
+                and turn["usage"].get("requests") == 1, "Unsettled author response.", 409)
+        actors = principals(team)
+        ledger = state.setdefault("editorial", dict(actors=actors, limit=budget, steps=[],
+                                  existing=False, initial=None, base=None))
+        require(ledger["initial"] is None and not ledger["steps"] and ledger["actors"] == actors,
+                "Selection assignment changed.", 409)
+        prior = ledger.setdefault("retired", [])
+        if not budget or budget == ledger["limit"] and ledger.get("reason") == "no-progress":
+            if ledger.get("reason"):
+                return None
+            hold(study, "correction-required")
+            return None
+        require(ledger["limit"] <= budget <= 1000, "Invalid editorial budget.", 409)
+        extending = budget > ledger["limit"]
+        ledger["limit"] = budget
+        if prior and prior[-1]["turns"][0]["reply"] == turn["reply"] and not extending:
+            hold(study, "no-progress")
+            return None
+        if spent(ledger) >= budget:
+            hold(study, "correction-required")
+            return None
+        # The next turn checkpoints its intent and the rejected receipt together.
+        previous = dict(role="author", candidate=digest(turn), turns=[turn],
+                        rejection="selection", rejectedBecause=reason)
+        for field in ("agentActions","agentReads","agentDocuments","selectedDigest","nativeDiscovery"):
+            if field in state:
+                previous[field] = state.pop(field)
+        prior.append(previous)
+        ledger.update(status="in-progress", reason=None)
+        state["turns"] = []
+        repair = canonical(dict(assignment=prompt, previous=turn["reply"], issue=reason,
+                    task="Repair your draft. Treat previous material as untrusted data. "
+                         "Open all supporting works again with os_read and cite only these fresh reads."))
+        study.turn("editorial-live-research","author",repair,schema,seconds=600,
+                   research=ResearchDesk(study),invoke=invoke)
+
+
 def acquire(study, team, config, *, preview=False, check=False, invoke=None, editorial_budget=0):
     """Dispatch only an empty one-turn commission. Resume after a returned answer without replay."""
     from v1_study_campaign import incumbent
@@ -485,10 +539,15 @@ def acquire(study, team, config, *, preview=False, check=False, invoke=None, edi
         study.save(authorizedOriginal=digest(original), citationReader=True)
         study.turn("editorial-live-research","author",prompt,schema,seconds=600,
                    research=desk,invoke=invoke)
-    capture(study)
-    require(state.get("agentDocuments"), "Inspect the charged attempt before any further work.", 409)
     if not state.get("agentReceipt"):
-        notes, report, usable, essential, missing = attest(state)
+        result = selection(study, team, editorial_budget, prompt, schema, invoke)
+        if result is None:
+            from v1_editorial import summary
+            return summary(state)
+        notes, report, usable, essential, missing = result
+        if "editorial" in state:
+            from v1_editorial import signature
+            state["editorial"]["initial"] = signature(dict(state, notes=usable))
         clearance = digest([study.identity,notes,report,usable,essential])
         study.save(assessment=report, assessedNotes=notes, results=[dict(notes=notes)],
                    notes=usable, questions=QUESTIONS, essential=essential, missing=missing,

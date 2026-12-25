@@ -127,7 +127,6 @@ def execute(args):
     if args.action == "renew":
         print(canonical(renew(home, commission, args.authorization)))
         return
-    from v1_investigation import live_status
     single_creation = args.budget == 1 and not args.revision
     budget = getattr(args, "editorial_budget", 0)
     require(0 <= budget <= 1000, "Invalid editorial budget.")
@@ -135,6 +134,15 @@ def execute(args):
             or (args.action == "run" and single_creation))), "Editorial allowance outside live research.")
     replacement = getattr(args, "replace_attempt", None)
     require(not replacement or budget, "Replacement requires an editorial allowance.")
+    if args.action in ("audit", "agent", "run") and args.budget == 1:
+        from v1_study_incidents import monitor
+        with monitor(home, args.action) as incident:
+            return dispatch(args, home, commission, single_creation, budget, replacement, incident)
+    return dispatch(args, home, commission, single_creation, budget, replacement, {})
+
+
+def dispatch(args, home, commission, single_creation, budget, replacement, incident):
+    from v1_investigation import live_status
     if args.action == "audit":
         require(single_creation and budget, "Audit needs a dedicated published creation and editorial allowance.")
         team, config = authorize(home, commission, audit=True)
@@ -145,6 +153,7 @@ def execute(args):
             from v1_editorial import cycle
             study.replace_attempt = replacement
             cycle(study, team, config, budget, existing=True)
+            incident["reason"] = study.state["editorial"].get("reason")
             print(canonical(public_status(study.state, local=True)))
         return
     if single_creation and args.action in ("run", "agent"):
@@ -210,6 +219,7 @@ def execute(args):
             require(not args.revision or args.review_original, "Confirm the current original.", 403)
             receipt = acquire(study, team, config, preview=args.action == "preview-agent",
                               check=args.action == "check-agent", editorial_budget=budget)
+            incident["reason"] = study.state.get("editorial", {}).get("reason")
             if args.action in ("preview-agent", "check-agent"):
                 print(canonical(receipt))
         elif args.action in ("preview-composition", "compose"):

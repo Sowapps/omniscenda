@@ -33,6 +33,35 @@ class CreationStudy(StudyFixture):
         return ("--source", "disposable", "--outbox", str(self.temp / "out"),
                 "--receipts", str(self.temp / "receipts"))
 
+    def test_incident_replay_and_independent_delivery(self):
+        from v1_study_incidents import monitor, pending, acknowledge
+        self.cli("prepare")
+        for _ in range(2):
+            with self.assertRaises(RuntimeError), monitor(self.home, "run"):
+                raise RuntimeError("untrusted exception text")
+        with patch("v1_study_incidents.report",side_effect=OSError):
+            with self.assertRaisesRegex(RuntimeError, "original") as caught, monitor(self.home, "run"):
+                raise RuntimeError("original")
+            self.assertIn("storage unavailable",caught.exception.__notes__[0])
+        first, = pending(self.home, "supervisor")
+        self.assertNotIn("untrusted", str(first))
+        acknowledge(self.home, "supervisor", first["id"])
+        acknowledge(self.home, "supervisor", first["id"])
+        self.assertEqual(pending(self.home, "supervisor"), [])
+        self.assertEqual(pending(self.home, "operator"), [first])
+        with monitor(self.home, "run"):
+            pass
+        delayed, = pending(self.home, "operator")
+        self.assertTrue(delayed["resolved"])
+        self.assertEqual(delayed["id"], first["id"])
+        acknowledge(self.home, "operator", first["id"])
+        self.assertFalse(pending(self.home, "operator"))
+        with monitor(self.home, "run") as result:
+            result["reason"] = "incomplete-inspection"
+        for recipient in ("supervisor", "operator"):
+            event, = pending(self.home, recipient)
+            self.assertNotEqual(event["id"], first["id"])
+
     def test_single_request_run(self):
         from v1_investigation import read_private, study_path
         self.scope["limit"] = 1
@@ -122,19 +151,19 @@ class CreationStudy(StudyFixture):
                 response["sources"].pop()
                 return response
             with patch("model_adapter.invoke",side_effect=invalid):
-                invalidated = self.cli("run","--editorial-budget","6")
-            self.assertEqual(invalidated["editorial"]["reason"],"author-rejected")
+                invalidated = self.cli("run","--editorial-budget","4")
+            self.assertEqual(invalidated["editorial"]["reason"],"correction-required")
             self.assertNotIn("outcome",invalidated)
-            with self.assertRaises(Problem):
-                self.cli("run","--editorial-budget","7")
-            # A replacement interrupted after dispatch must not hide the author's rejection.
+            self.assertEqual(invalidated["editorial"]["calls"],4)
+            self.assertEqual(self.cli("run","--editorial-budget","4"),invalidated)
+            # A settled invalid answer returns automatically. An interrupted send never does.
             with patch("model_adapter.invoke",side_effect=broken):
                 with self.assertRaises(InterruptedError):
-                    self.cli("run","--editorial-budget","7","--replace-attempt",
-                             invalidated["editorial"]["attempt"])
+                    self.cli("run","--editorial-budget","7")
             interrupted = self.cli("status")["editorial"]
             self.assertEqual(interrupted["calls"],5)
-            self.assertNotEqual(interrupted["attempt"],invalidated["editorial"]["attempt"])
+            with self.assertRaises(Problem):
+                self.cli("run","--editorial-budget","7")
             def skip_one(*args,**kwargs):
                 if kwargs["research"].study.state["role"]=="author":
                     return author(*args,**kwargs)
