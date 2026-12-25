@@ -504,7 +504,7 @@ def answer(study, view, step, prompt, schema, invoke):
         return
     role = step["role"]
     worker = Opinion(study, step)
-    desk = ResearchDesk(worker)
+    desk = ResearchDesk(worker).restrict(view)
     documents = {key(doc):doc for doc in view["agentDocuments"]}
     if step["promptVersion"] >= 7:
         desk.assign(documents)
