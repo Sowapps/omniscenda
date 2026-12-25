@@ -9,6 +9,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "bin"))
 import v1_agent_research as research
 import v1_editorial as editorial
 from v1_core import Problem, digest
+from v1_note_composition import WritingDefect
 
 FIRST = "https://journal.example.org/articles/12"
 FINAL = "https://journal.example.org/articles/12/full"
@@ -70,9 +71,21 @@ class Redirected(unittest.TestCase):
             package(self.view["agentActions"] + again)  # Identity accepted. Only the empty fixture is refused.
         with self.assertRaisesRegex(Problem, "Unconfirmed public source"):
             package(again)
+        # Both addresses were read first, in either order. Any of the two identities stays usable.
+        direct = self.review(FINAL, {})["agentActions"]
+        for earlier in (direct + self.view["agentActions"], self.view["agentActions"] + direct):
+            for later in (again, direct):
+                with self.assertRaisesRegex(Problem, "Distinct original publications"):
+                    package(earlier + later)
         forged = [dict(again[0], requested=OTHER, address=OTHER)]
         with self.assertRaisesRegex(Problem, "Unconfirmed public source"):
             package(self.view["agentActions"] + forged)
+
+    def test_one_page_is_not_two_works(self):
+        documents = [dict(self.view["agentDocuments"][0], passages={}), dict(self.view["agentDocuments"][0], passages={}, document="x")]
+        turn = dict(answerDigest="x", reply=dict(lead=dict(references=[]), sections=[], sources=[]))
+        with self.assertRaisesRegex(WritingDefect, "Repeated work"):
+            research.evidence_package([], turn, documents)
 
 
 if __name__ == "__main__":

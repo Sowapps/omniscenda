@@ -220,7 +220,7 @@ The projection accepts an internal campaign decision to append independently sup
 
 ## Redirected sources
 
-A web source keeps the identity of the address first submitted by the author. Reviewers and correcting authors receive its final address. Opening that address designates the same source, so an inspection counts after a redirection. The page, passages and publisher are checked as before. An address that no confirmed read of the dossier reached stays a different source.
+A web source keeps the identity of the address first submitted by the author. Reviewers and correcting authors receive its final address. Opening that address designates the same source, so an inspection counts after a redirection. Two cited addresses that reach one page are one work and return to the author. The page, passages and publisher are checked as before. An address that no confirmed read of the dossier reached stays a different source.
 
 ## Deferred facts
 

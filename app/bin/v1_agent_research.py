@@ -1,5 +1,5 @@
 """One OS agent, optional search and reads of its chosen public documents."""
-from collections import Counter
+from collections import Counter, defaultdict
 import re
 from hashlib import sha256
 from time import monotonic
@@ -353,7 +353,7 @@ def evidence_package(history, turn, documents):
     from v1_research import evidence_passage
     listed = set()
     reads = {}
-    finals = {}
+    finals = defaultdict(set)
     for event in history:
         if not event.get("ok"):
             continue
@@ -368,10 +368,10 @@ def evidence_package(history, turn, documents):
                 require(key in listed, "No prior discovery.", 409)
             elif key.startswith("web-"):
                 # The final address of an earlier confirmed read designates the same source.
-                require((key == "web-" + digest(requested)[:16] or finals.get(requested) == key)
+                require((key == "web-" + digest(requested)[:16] or key in finals[requested])
                         and public_address(requested)[0] == public_address(event["address"])[0],
                         "Unconfirmed public source.", 409)
-                finals.setdefault(event["address"], key)
+                finals[event["address"]].add(key)
             else:
                 require(requested == key, "Unconfirmed source.", 409)
             for ref, proof in event["segments"].items():
@@ -386,6 +386,8 @@ def evidence_package(history, turn, documents):
             "Unexpected or missing passage.", 409)
     assessments = {row["source"]:row for row in answer.get("sources", [])}
     notes, usable, origins = [], [], set()
+    # One page reached through two addresses is one work, even if its bytes vary.
+    writing(len({doc["url"] for doc in documents}) == len(documents), "Repeated work.", 409)
     for i,doc in enumerate(documents):
         meta = doc["bibliography"]
         web = "key" in meta
