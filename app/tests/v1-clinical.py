@@ -44,7 +44,7 @@ class Clinical(unittest.TestCase):
         from unittest.mock import patch
         def page(host_urls, public=False):
             address = host_urls[1][0]
-            return [dict(url=address.replace("moved.who.int", "clinic.example.com"), document="d", accessed="2026", title="T", license=[],
+            return [dict(url=address.replace("moved.who.int", "clinic.example.com").replace("doi.org/10.1/x", "www.thelancet.com/x"), document="d", accessed="2026", title="T", license=[],
                          bibliography={}, paragraphs=[("p", "text")])], {}, []
         def desk(state):
             study = SimpleNamespace(identity=dict(title="Lombalgie"), save=lambda **kw: None)
@@ -57,8 +57,12 @@ class Clinical(unittest.TestCase):
             load.assert_not_called()
             self.assertIn("passages", read(strict, "https://www.who.int/a"))
             self.assertIn("not admitted", read(strict, "https://moved.who.int/a")["error"])
-            self.assertEqual(len(strict.reads), 1)
-            self.assertEqual([row["ok"] for row in strict.history], [False, True, False])
+            self.assertIn("passages", read(strict, "https://doi.org/10.1/x"))
+            self.assertEqual(len(strict.reads), 2)
+            self.assertEqual([row["ok"] for row in strict.history], [False, True, False, True])
+            # A refusal before opening is not an attempt to find a missing fact.
+            from v1_deferred import attempted
+            self.assertNotIn("https://fr.wikipedia.org/wiki/Dos", attempted(strict.history))
             self.assertIn("passages", read(open_desk, "https://fr.wikipedia.org/wiki/Dos"))
         clinical.check([dict(url="https://www.ebi.ac.uk/europepmc/webservices/rest/PMC1/fullTextXML")])
         self.assertFalse(clinical.recognized("https://www.ebi.ac.uk/other"))

@@ -259,20 +259,11 @@ class Command(unittest.TestCase):
         self.assertIn("--clinical", options)
         self.assertEqual(options[options.index("--tokens") + 1], str(revise.TOKENS))
 
-    def test_the_checkpoint_accepts_a_growing_catalogue(self):
+    def test_no_delivered_record_vanishes_or_goes_back(self):
         spec = importlib.util.spec_from_file_location("continuity", SOURCE.parent / "agents/continuity.py")
         continuity = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(continuity)
-        paths = [self.base / f"{name}/record.json" for name in "ab"]
-        for path in paths:
-            path.parent.mkdir()
-            path.write_text(json.dumps(dict(revision=2)))
-        text = "{} current records at this baseline.\n| [A](a/record.json) | {} |\n"
-        for count, revision, passes in ((2, 2, True), (1, 1, True), (3, 2, False), (2, 3, False)):
-            with contextlib.nullcontext() if passes else self.assertRaises(ValueError):
-                self.assertEqual(continuity.inventory(text.format(count, revision), self.base.resolve(), [p.resolve() for p in paths]), 1)
-
-        # A record added after the checkpoint is protected by the delivered catalogue.
+        # The delivered catalogue is the reference. Its size is never written down.
         folder = self.root / "knowledges/aa/bb/cc/dd/article-aabbccdd0000000000000000"
         folder.mkdir(parents=True)
         path = folder / "record.json"

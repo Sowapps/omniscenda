@@ -48,11 +48,11 @@ Under the [repository catalogue clarification](../../decisions/README.md), verif
 
 ## Comparison increment
 
-Under the [native acquisition decision](../../decisions/README.md), repeat [threshold and ambiguity checks](../current/wiki.md#comparing-measurements) on new subject groups and editions. When a reviewed subject changes, verify the revision, complete paragraph and source again before carrying a condition forward. Test both languages and keep the condition absent on a mismatched citation. The delivery of a new edition never waits for that verification. The edition is published without the condition.
+Under the [native acquisition decision](../../decisions/README.md), repeat [threshold and ambiguity checks](../current/wiki.md#comparing-measurements) on new subject groups and editions. No code may name one knowledge, one paragraph or one edition. A condition shown in a comparison comes from the structured fact, by one rule for every knowledge.
 
 ## Typed search
 
-The [current measurement contract](../current/wiki.md#comparing-measurements) covers lot 2 under the [catalogue intake decision](../../decisions/README.md), including the binding of prose-derived conditions to complete reviewed paragraphs and their citations. Extend condition coverage beyond the reviewed catalogue passages. Keep the [reviewed exclusions](../../../app/manual/measurements.md) unless better evidence establishes a comparable value. Keep the two corrected approximations outside strict comparisons. Repeat the [reader timing sample](../current/wiki.md#comparing-measurements) on larger editions.
+The [current measurement contract](../current/wiki.md#comparing-measurements) covers lot 2 under the [catalogue intake decision](../../decisions/README.md), with conditions read from the structured fact only. To show a condition such as a water level or a height convention, record it in the fact when the knowledge is written. Keep the [reviewed exclusions](../../../app/manual/measurements.md) unless better evidence establishes a comparable value. Keep the two corrected approximations outside strict comparisons. Repeat the [reader timing sample](../current/wiki.md#comparing-measurements) on larger editions.
 
 Extend the [current measurement comparisons](../current/wiki.md) beyond the nine supported subject groups. Model explicit property identifiers, additional units beyond metric thresholds from millimetres to kilometres, translations, uncertainty, negative measurements, validity intervals and source precedence. Evaluate the intended audience, evidence quality and genuinely comparable subjects before adding an example group. A supported query does not guarantee catalogue coverage.
 

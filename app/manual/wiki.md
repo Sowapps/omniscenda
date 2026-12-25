@@ -97,7 +97,7 @@ Add a cutoff such as `@ 2000-01-01` to require recorded dates no later than that
 
 Check the measurement and follow its source where available. If no eligible measurement meets the threshold, try a different value. If none are available, try a broader subject or remove the cutoff. Conflicting evidence, including a disputed range, can prevent a measurement from qualifying. A new source edition may require a fresh search.
 
-When a result shows “At low water,” the depth uses the water level described in the article. The four Great Lakes results do not give a named datum or an observation date. Height details can identify the points measured, such as ground level to the torch tip. Follow “Cited passage” for the article context. An alternative convention and a date mentioned only in the passage are shown for context. The search uses the direct measurement and its recorded effective date.
+A result can show the precision of its date, an approximate or attributed value, or that the antenna is included. Open the knowledge itself for the other details, such as the water level of a depth or the points between which a height is measured. The search uses the direct measurement and its recorded effective date.
 
 ## Height and languages
 

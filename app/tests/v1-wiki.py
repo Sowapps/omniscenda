@@ -515,14 +515,8 @@ def reader_search_url(locale, query, **params):
 
 def measurement_condition_routes():
     articles = {}
-    # A later edition loses the condition until its paragraph is reviewed. Test the last reviewed one.
-    reviewed = {"lac-superieur": 1, "lac-michigan": 3, "lac-huron": 2, "lac-erie": 1, "statue-de-la-liberte": 1,
-                "gateway-arch": 1, "washington-monument": 2, "tour-eiffel": 2, "tour-cn": 1, "empire-state-building": 1}
     for path in (APP / "catalogue/knowledges").glob("*.json"):
-        installed = json.loads(path.read_text(encoding="utf-8"))
-        articles[path.stem] = max((row for row in [installed["article"], *installed["versions"]]
-                                   if row["revision"] <= reviewed.get(path.stem, row["revision"])),
-                                  key=lambda row: row["revision"])
+        articles[path.stem] = json.loads(path.read_text(encoding="utf-8"))["article"]
     state = {"catalog": {row["id"]: row for row in articles.values()}}
 
     def routes(targets):
@@ -532,78 +526,20 @@ def measurement_condition_routes():
         assert all(status == 200 for status, _, _ in responses), [r[0] for r in responses]
         return [content for _, content, _ in responses]
 
-    def targets(lang, query):
-        return [reader_search_url(lang, query), f"/{lang}/wiki/?" + urlencode({"q": query})]
-
-    lake_values = {"lac-superieur": "406", "lac-michigan": "282", "lac-huron": "229", "lac-erie": "64"}
-    for lang, lake, tower, low_water, torch, architectural, antenna in (
-        ("fr", "lac profondeur > 1 m", "tour hauteur > 1 m", "À basses eaux",
-         "Du sol à la pointe de la torche", "Hauteur architecturale selon le CTBUH", "Antenne comprise"),
-        ("en", "lake depth > 1 m", "tower height > 1 m", "At low water",
-         "From ground level to the torch tip", "Architectural height under CTBUH criteria", "Including antenna"),
-    ):
-        lake_api, lake_html, monument_api, monument_html, tower_api, tower_html = routes([
-            *targets(lang, lake), *targets(lang, "monument > 1 m"), *targets(lang, tower),
-        ])
-        hits = {hit["id"]: hit["measurement"] for hit in json.loads(lake_api)["hits"]}
-        for slug, metres in lake_values.items():
-            hit = hits[articles[slug]["id"]]
-            assert hit["metres"] == metres and hit["validFrom"] is None and hit["language"] == "fr"
-            conditions = hit["conditions"]
-            assert conditions["waterLevelReference"] == "low_water" and "datePrecision" not in conditions
-            assert conditions["contextEvidence"]["anchor"] == "introduction"
-            assert conditions["contextEvidence"]["sources"] == [hit["sources"][0]["id"]]
-        assert lake_html.count(low_water) == 4 and lake_html.count("#introduction") == 4
-
-        monuments = json.loads(monument_api)
-        assert not monuments["hits"]
-        assert {entry["id"] for entry in monuments["comparisonExplanations"]["items"]} == {
-            articles[slug]["id"] for slug in ("statue-de-la-liberte", "washington-monument", "gateway-arch")
-        }
-        exclusions = {entry["id"]: entry for entry in monuments["comparisonExplanations"]["items"]}
-        statue, washington, gateway = (
-            exclusions[articles[slug]["id"]] for slug in ("statue-de-la-liberte", "washington-monument", "gateway-arch")
-        )
-        for entry in (statue, washington, gateway):
-            assert entry["code"] == "missing_date" and entry["evidence"][0]["validFrom"] is None
-        statue_conditions = statue["evidence"][0]["conditions"]
-        assert statue_conditions["heightConvention"] == "ground_to_torch_tip"
-        assert statue_conditions["alternateHeight"]["heightConvention"] == "pedestal_to_torch_tip"
-        assert statue_conditions["alternateHeight"]["metres"] == "46.05"
-        washington_conditions = washington["evidence"][0]["conditions"]
-        assert washington_conditions["qualifiers"] == ["approximate"]
-        alternative = washington_conditions["alternateHeight"]
-        assert alternative["heightConvention"] == "architectural_ctbuh" and alternative["metres"] == "169.046"
-        assert alternative["surveyYears"] == ["2013", "2014"]
-        assert alternative["sources"] != washington_conditions["contextEvidence"]["sources"]
-        assert gateway["evidence"][0]["conditions"]["qualifiers"] == ["rounded"]
-        assert torch in monument_html and architectural in monument_html
-
-        towers = {hit["id"]: hit["measurement"] for hit in json.loads(tower_api)["hits"]}
-        eiffel = towers[articles["tour-eiffel"]["id"]]
-        assert eiffel["validFrom"] is None and eiffel["conditions"]["documentedFrom"] == "2022-03"
-        assert eiffel["conditions"]["heightConvention"] == "including_antenna"
-        assert eiffel["conditions"]["contextEvidence"]["sources"] == [
-            articles["tour-eiffel"]["id"] + ":2:source-74a1b502c8873e4898607bf0"
-        ]
-        assert antenna in tower_html and "2022-03" in tower_html
-        assert towers[articles["tour-cn"]["id"]]["conditions"]["heightConvention"] == "base_to_antenna_tip"
+    # A condition comes from the measured fact alone, whatever the knowledge and its edition.
+    for lang, lake, monument, tower in (("fr", "lac profondeur > 1 m", "monument > 1 m", "tour hauteur > 1 m"),
+                                        ("en", "lake depth > 1 m", "monument > 1 m", "tower height > 1 m")):
+        for query in (lake, monument, tower):
+            [response] = routes([reader_search_url(lang, query)])
+            result = json.loads(response)
+            shown = [hit["measurement"] for hit in result["hits"]]
+            shown += [proof for entry in result["comparisonExplanations"]["items"] for proof in entry["evidence"]]
+            assert shown, query
+            for record in shown:
+                conditions = record.get("conditions", {})
+                assert set(conditions) <= {"datePrecision", "heightConvention", "qualifiers"}, record
+                assert conditions.get("heightConvention") in (None, "including_antenna"), record
         building = "bâtiment hauteur > 1 m" if lang == "fr" else "building height > 1 m"
-        [building_api] = routes([reader_search_url(lang, building)])
-        empire = next(hit["measurement"] for hit in json.loads(building_api)["hits"]
-                      if hit["id"] == articles["empire-state-building"]["id"])
-        assert empire["conditions"]["heightConvention"] == "ground_to_antenna_tip"
-
-        [dated_api] = routes([reader_search_url(lang, lake + " @ 2026-12-21")])
-        dated = json.loads(dated_api)
-        assert not dated["hits"]
-        dated_lakes = {entry["id"]: entry for entry in dated["comparisonExplanations"]["items"]}
-        for slug in lake_values:
-            entry = dated_lakes[articles[slug]["id"]]
-            assert entry["code"] == "missing_date"
-            assert entry["evidence"][0]["conditions"]["waterLevelReference"] == "low_water"
-        assert dated_lakes[articles["lac-yellowstone"]["id"]]["code"] == "attributed"
-
         river = "cours d’eau longueur > 1 m" if lang == "fr" else "river length > 1 m"
         tunnel = "tunnel longueur > 1 m" if lang == "fr" else "tunnel length > 1 m"
         for query, slugs, reason in [
@@ -619,68 +555,7 @@ def measurement_condition_routes():
                 assert all(hit["id"] != identifier for hit in result["hits"])
                 assert any(entry["id"] == identifier and entry["code"] == reason
                            for entry in result["comparisonExplanations"]["items"]), (slug, result)
-
-    # A local prose correction must invalidate the condition independently of the direct fact.
-    # An unchanged paragraph is insufficient without a reviewed revision and source.
-    tower = articles["tour-eiffel"]
-    for revision in (1, 3):
-        tower["revision"] = revision
-        [response] = routes([reader_search_url("fr", "tour hauteur > 1 m")])
-        hit = next(h for h in json.loads(response)["hits"] if h["id"] == tower["id"])
-        conditions = hit["measurement"].get("conditions", {})
-        assert ("heightConvention" in conditions) == (revision == 1)
-    tower["revision"] = 2
-    superior = articles["lac-superieur"]
-    superior["lead"] = superior["lead"].replace("À basses eaux, sa", "Sa")
-    huron = articles["lac-huron"]
-    huron["lead"] = "La phrase « " + huron["lead"] + " » est réfutée."
-    erie = articles["lac-erie"]
-    erie["lead"] += " Cette mesure reste à confirmer."
-    washington = articles["washington-monument"]
-    washington_passage = washington["sections"][1]
-    washington_text = washington_passage["text"]
-    washington_passage["text"] = washington_text.split(" Pour son relevé")[0]
-    statue = articles["statue-de-la-liberte"]
-    passage = statue["sections"][1]
-    passage["text"] = "Le texte réfute l’affirmation suivante : « " + passage["text"] + " »"
-    gateway = articles["gateway-arch"]
-    gateway["facts"][0]["refs"] = gateway["sections"][1]["refs"][1:]
-    lake_api, monument_api = routes([
-        reader_search_url("fr", "lac profondeur > 1 m"), reader_search_url("fr", "monument > 1 m"),
-    ])
-    hits = {hit["id"]: hit["measurement"] for hit in json.loads(lake_api)["hits"]}
-    for row, metres in [(superior, "406"), (huron, "229"), (erie, "64")]:
-        record = hits[row["id"]]
-        assert "conditions" not in record and record["metres"] == metres, record
-    exclusions = {entry["id"]: entry for entry in json.loads(monument_api)["comparisonExplanations"]["items"]}
-    for row in (washington, statue, gateway):
-        entry = exclusions[row["id"]]
-        assert entry["code"] == "missing_date"
-        assert "conditions" not in entry["evidence"][0], entry
-    # A passage with an independent, visible citation cannot supply the condition for this fact.
-    michigan = articles["lac-michigan"]
-    saved = michigan.copy()
-    prior = json.loads((APP / "catalogue/knowledges/lac-michigan.json").read_text())["versions"]
-    for row in [*prior, dict(saved, revision=saved["revision"] + 1),
-                dict(saved, lead=saved["lead"] + " Rectification.")]:
-        michigan.update(row)
-        [lake_api] = routes([reader_search_url("fr", "lac profondeur > 1 m")])
-        hit = next(h["measurement"] for h in json.loads(lake_api)["hits"] if h["id"] == michigan["id"])
-        assert ("conditions" in hit) == (row in prior), hit
-    michigan.update(saved)
-    michigan["leadRefs"] = [ref for ref in michigan["leadRefs"] if ref not in michigan["facts"][0]["refs"]]
-    # Restoring the full paragraph preserves its qualifier but requires the survey citation for the alternate.
-    washington_passage["text"] = washington_text
-    washington_passage["refs"].remove(alternative["sources"][0].rsplit(":", 1)[1])
-    lake_api, monument_api = routes([
-        reader_search_url("en", "lake depth > 1 m"), reader_search_url("en", "monument > 1 m"),
-    ])
-    record = next(hit["measurement"] for hit in json.loads(lake_api)["hits"] if hit["id"] == michigan["id"])
-    assert "conditions" not in record and record["metres"] == "282"
-    record = next(entry["evidence"][0] for entry in json.loads(monument_api)["comparisonExplanations"]["items"]
-                  if entry["id"] == washington["id"])
-    assert record["conditions"]["qualifiers"] == ["approximate"] and "alternateHeight" not in record["conditions"]
-    print("Catalogue measurement conditions and reviewed exclusions passed in French and English.")
+    print("Catalogue measurement conditions and exclusions passed in French and English.")
 
 
 def suggestion_checks():
