@@ -272,7 +272,7 @@ class Reference(unittest.TestCase):
                 old = K["revision_path"](posixpath.dirname(path) + "/", previous["revision"]) + "README.md"
                 retained = {s["id"] for s in row["article"]["sources"]}
                 earlier = {s["id"] for s in previous["sources"]}
-                if earlier & retained and earlier - retained:
+                if earlier - retained:
                     self.assertNotIn(old, links(path))
                     self.assertIn("Historique (JSON)", body)
                     self.assertIn(old, self.reference)

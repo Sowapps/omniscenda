@@ -30,4 +30,3 @@ La NASA estime le rayon du noyau métallique à environ 2 074 km, soit près de 
 
 - [Fiche structurée (JSON)](record.json)
 - [Historique (JSON)](history.json)
-- [Version 1](revisions/1/README.md)

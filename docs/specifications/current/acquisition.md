@@ -8,6 +8,14 @@ The dedicated investigation CLI records technical exceptions, incomplete reports
 
 Separate earlier author and opinion costs from new calls on a resumed investigation. The cumulative limit includes every previous editorial attempt except a proven pre-dispatch failure. Repeated corrections use the [consolidated review](decisions.md#consolidated-editorial-follow-up) and require new approval of the complete revision. A supervisor allocating a shared budget must account for all simultaneous reservations. No unused allowance is an instruction to spend it.
 
+## Single-command revision
+
+`python3 -IB scripts/dev/revise.py "Title"` finds the current published edition, prepares a dedicated instance, runs the live author and both opinions, then synchronizes the approved edition, checks the reader and merges through develop into main. The instance, its ledger and the progress stay private under app/var and local/state/revisions. The edition is an addition: the earlier text and its evidence remain unchanged. An error noticed in the earlier text is listed among the facts to complete, not corrected by this path.
+
+OS stops before a turn that would exceed the deadline or the token allowance, and keeps every settled answer. The token allowance counts the earlier interrupted instances of the same revision. A first draft interrupted before its answer cannot be resumed, so the same command starts a new instance and counts the lost one. Delivery runs one article at a time, refuses any unrelated change waiting on develop, and accepts only catalogue files and the two acquisition markers.
+
+The run keeps the pages it opened in memory. Every role receives the same edition, recorded as its own inspection with the same passage receipts. Web prose is never stored. One thread per publisher preserves request pacing. A cited work that can no longer be opened as it was read goes back to the author before any opinion.
+
 ## Title-only live creation
 
 OS reserves an explicit cumulative editorial allowance separately from the initial author call. Without it the manuscript stays private. One editorial request permits the next required step. On an invalid draft the writer can correct it immediately. With no remaining slot for a new review, the revised draft waits under review-pending. An objection returns to the author. Two favorable decisions must apply to the same candidate. Earlier calls count on every resume. If material objections remain or validation cannot finish, the candidate stays pending. OS records per-role research and costs. On correction, previously unselected passages from a new read of the same URL, content digest and license are verified separately. A wider selection requires a new evidence registration. The ten-document discovery limit cannot suppress a later read of a citation assigned from the manuscript. The per-turn tool budget and evidence verification still apply. Automatic evidence checks do not decide editorial merit.

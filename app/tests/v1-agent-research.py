@@ -161,6 +161,13 @@ class Connector(unittest.TestCase):
             research.selected_documents(desk.reads,dict(lead=part,sections=[dict(body=part)],unsafe=""))
 
 
+def split(prompt):
+    """Separate the recorded request from the works OS opened for this turn."""
+    data, end = json.JSONDecoder().raw_decode(prompt)
+    attached = prompt[end:].partition("\n[")[2]
+    return data, json.loads("[" + attached) if attached else []
+
+
 class Agent(fixture["StudyFixture"]):
     def test_agent_to_publication(self):
         self.exercise(self.article["title"], self.article["id"], self.article["revision"])
@@ -239,18 +246,19 @@ class Agent(fixture["StudyFixture"]):
                                      ("Results",f"Results of the survey for {key}.")])],{},[]
         study.authorize=lambda:investigate.authorize(self.home,scope)
         def opinion(prompt,schema,model,effort,seconds,*,research,usage,telemetry):
-            data=json.loads(prompt)
+            data,opened=split(prompt)
             if revision:
                 self.assertIsNotNone(data["original"])
-            for source,doc in data["evidence"].items():
-                research.dispatch("os_read",dict(document=source if source.startswith("PMC") else doc["address"],
-                                                  focus="survey"))
+            # The reviewer opens nothing itself and still receives every full cited passage.
+            self.assertEqual({row["source"] for row in opened},set(data["sources"]))
+            for row in opened:
+                self.assertLessEqual(set(data["sources"][row["source"]]["cited"]),set(row["passages"]))
             usage.update(requests=1,total_tokens=200)
             return dict(decision="approve",parts={"lead":"Verified.","section1":"Verified."},
-                        sources={name:"Verified." for name in data["evidence"]},
-                        coverage="Sufficient.",corrections=[],limits=[])
+                        sources={name:"Verified." for name in data["sources"]},
+                        coverage="Sufficient.",corrections=[],limits=[],followup=[])
         def invoke(prompt,schema,model,effort,seconds,*,research,usage,telemetry):
-            data = json.loads(prompt)
+            data, opened = split(prompt)
             self.assertNotIn("notes",data)
             correcting = "assignment" in data
             if correcting:
@@ -261,9 +269,10 @@ class Agent(fixture["StudyFixture"]):
                 self.assertEqual(set(data), {"task","title"})
                 self.assertEqual(data["title"],title)
             adapter._request(prompt,schema,model,effort,seconds)
-            self.assertFalse(research.sent)
-            self.assertFalse(research.documents)
-            self.assertEqual(research.history,[])
+            if correcting:
+                self.assertEqual(len(opened),2)
+            else:
+                self.assertEqual((opened,research.sent,research.documents,research.history),([],{},{},[]))
             result=research.dispatch("os_search",dict(focus="observation"))
             if direct:
                 self.assertEqual(result["error"],"transport-timeout")
@@ -381,7 +390,7 @@ class Agent(fixture["StudyFixture"]):
             original_state = deepcopy(study.state)
             def mechanical(prompt,schema,model,effort,seconds,**kwargs):
                 self.assertEqual(kwargs["research"].study.state["role"],"author")
-                data=json.loads(prompt)
+                data,_=split(prompt)
                 self.assertIn("part-1",data["findings"]["mechanical"])
                 kwargs["usage"].update(requests=1)
                 candidate=data["article"]
@@ -398,54 +407,65 @@ class Agent(fixture["StudyFixture"]):
             study.save()
             steps=[]
             def repair(prompt,schema,model,effort,seconds,**kwargs):
-                role=kwargs["research"].study.state["role"]
-                steps.append(role)
+                step=kwargs["research"].study.state
+                role=step["role"]
+                data,opened=split(prompt)
                 if role=="author":
-                    data=json.loads(prompt)
-                    self.assertTrue(data["findings"])
-                    expected=["Préciser le constat."]
-                    if len(steps)==4:
-                        expected.append("Détailler les limites.")
-                    self.assertEqual(data["checklist"],expected)
-                    self.assertNotIn("corrections", data["findings"]["editorial"])
+                    steps.append(role)
+                    second="Détailler les limites." in str(data["checklist"])
+                    self.assertEqual(data["checklist"],["Préciser le constat.","Dater le relevé."]
+                                     +["unresolved : Détailler les limites."]*second)
+                    self.assertEqual(set(data["findings"]["opinions"]),{"reviewer","validator"})
+                    self.assertNotIn("corrections",str(data["findings"]))
                     kwargs["usage"].update(requests=1,total_tokens=200)
                     q=data["article"]
-                    if len(steps)==4:
-                        desk=kwargs["research"]
-                        reread=desk.dispatch("os_read",dict(document="https://a.example.org/field?id=1",
-                                                         focus="findings"))
+                    if second:
+                        # One further passage of the attached work can be cited without another read.
+                        reread=next(row for row in opened if row["url"]=="https://a.example.org/field?id=1")
                         addition=reread["source"] + "-1"
                         self.assertIn(addition,reread["passages"])
-                        self.assertNotIn(addition,data["evidence"][reread["source"]]["passages"])
+                        self.assertNotIn(addition,data["sources"][reread["source"]]["cited"])
                         q["lead"]["references"].append(addition)
-                    q["sections"][0]["body"]["text"]=("Un premier constat." if len(steps)==2 else "Un constat de terrain plus précis.")
+                    q["sections"][0]["body"]["text"]=("Un constat de terrain plus précis." if second else "Un premier constat.")
                     return q
                 response=opinion(prompt,schema,model,effort,seconds,**kwargs)
-                if len(steps) in (1,3):
-                    issues = ["Préciser le constat."] if len(steps)==1 else [
-                        "Préciser  le constat.", "Détailler les limites."]
-                    response.update(decision="revise",corrections=issues)
-                if len(steps) >= 5:
-                    data=json.loads(prompt)
-                    self.assertEqual(data["checklist"],["Préciser le constat.", "Détailler les limites."])
-                    self.assertNotIn("findings",data)
-                    self.assertIn("essential unanswered question", data["task"])
+                requests=schema["properties"]["corrections"]["items"]
+                if not data["checklist"]:
+                    self.assertEqual(requests["type"],"string")
+                    response.update(decision="revise",corrections=["Préciser le constat." if role=="reviewer" else "Dater le relevé."])
+                else:
+                    # After the complete round a new omission has no place among the blocking problems.
+                    self.assertEqual(requests["properties"]["problem"]["enum"],["error","unsupported","unresolved","introduced"])
+                    if len(data["checklist"])==2 and role=="reviewer":
+                        response.update(decision="revise",corrections=[dict(problem="unresolved",request="Détailler les limites.")])
+                    response["followup"]=["Relevé plus récent"]
+                with lock:
+                    steps.append(role)
                 return response
-            with patch.object(research,"load_host",side_effect=fake_load):
-                prior=cycle(study,team,config,1,invoke=repair,existing=True)
+            from threading import Lock
+            lock=Lock()
+            study.library=research.Library()
+            loads=[]
+            def counted(args,*,public=False):
+                loads.append(args[1][0])
+                return fake_load(args,public=public)
+            with patch.object(research,"load_host",side_effect=counted):
+                self.assertEqual(cycle(study,team,config,1,invoke=self.fail,existing=True)["reason"],"review-pending")
+                prior=cycle(study,team,config,2,invoke=repair,existing=True)
                 self.assertEqual(prior["reason"],"correction-required")
+                self.assertEqual(sorted(steps),["reviewer","validator"])
                 with self.assertRaises(Problem):
                     approvals(study.state,study.state)
                 with patch.dict(study.state["editorial"],actors={}):
                     with self.assertRaises(Problem):
-                        cycle(study,team,config,2,invoke=self.fail,existing=True)
+                        cycle(study,team,config,3,invoke=self.fail,existing=True)
                 self.assertEqual(study.state["outcome"],result)
                 study.state=json.loads(study.path.read_bytes())
                 from v1_study_renewal import check_settled
                 from v1_editorial import verify_article
                 with patch.object(study,"authorize",side_effect=Problem(403,"Commission expired.")):
                     with self.assertRaisesRegex(Problem,"Commission expired"):
-                        cycle(study,team,config,2,invoke=self.fail,existing=True)
+                        cycle(study,team,config,3,invoke=self.fail,existing=True)
                 study.state=json.loads(study.path.read_bytes())
                 ledger=study.state["editorial"]
                 self.assertEqual(ledger["steps"][-1]["turns"],[])
@@ -456,27 +476,34 @@ class Agent(fixture["StudyFixture"]):
                 with patch.dict(ledger["steps"][-1],turns=[{"status":"running"}],sent=True):
                     with self.assertRaises(Problem):
                         team["author"]("O01",{},precondition=check_renewal)
-                waiting=cycle(study,team,config,2,invoke=repair,existing=True)
+                waiting=cycle(study,team,config,3,invoke=repair,existing=True)
                 self.assertEqual(waiting["reason"],"review-pending")
-                self.assertEqual(steps,["reviewer","author"])
-                self.assertEqual(cycle(study,team,config,2,invoke=self.fail,existing=True),waiting)
-                again=cycle(study,team,config,3,invoke=repair,existing=True)
+                self.assertEqual(steps[2:],["author"])
+                self.assertEqual(cycle(study,team,config,3,invoke=self.fail,existing=True),waiting)
+                # The owner's time and token allowances stop before the next turn and keep every answer.
+                for limits,reason in ((dict(deadline=0,tokens=None),"time-limit"),(dict(deadline=None,tokens=900),"token-limit")):
+                    with patch.multiple(study,create=True,**limits):
+                        self.assertEqual(cycle(study,team,config,5,invoke=self.fail,existing=True)["reason"],reason)
+                again=cycle(study,team,config,5,invoke=repair,existing=True)
                 self.assertEqual(again["reason"],"correction-required")
-                self.assertEqual(steps,["reviewer","author","reviewer"])
+                self.assertEqual(sorted(steps[3:]),["reviewer","validator"])
                 study.save(export=dict(status="exported"))
                 with patch("v1_editorial.finish", side_effect=InterruptedError):
                     with self.assertRaises(InterruptedError):
-                        cycle(study,team,config,6,invoke=repair,existing=True)
+                        cycle(study,team,config,8,invoke=repair,existing=True)
                 study.state=json.loads(study.path.read_bytes())
                 team["author"]("O01",{},precondition=check_renewal)
                 application=study.state["editorial"]["application"]
                 with patch.dict(application["params"],decisionId="different"):
                     with self.assertRaises(Problem):
                         team["author"]("O01",{},precondition=check_renewal)
-                updated=cycle(study,team,config,6,invoke=self.fail,existing=True)
+                updated=cycle(study,team,config,8,invoke=self.fail,existing=True)
                 self.assertNotIn("export",study.state)
                 self.assertEqual(study.state["editorial"]["previousExport"]["status"],"exported")
-                self.assertEqual(steps,["reviewer","author","reviewer","author","reviewer","validator"])
+                self.assertEqual((len(steps),steps[5],sorted(steps[6:])),(8,"author",["reviewer","validator"]))
+                # Five readers, two works, one network read each.
+                self.assertEqual(sorted(loads),["https://a.example.org/field?id=1","https://a.example.org/field?id=2"])
+                self.assertIn("Relevé plus récent",str(study.state["openFacts"]))
                 self.assertEqual(updated["article"],result["article"])
                 self.assertEqual(updated["articleRevision"],2)
                 self.assertEqual(cycle(study,team,config,4,invoke=self.fail,existing=True),updated)
