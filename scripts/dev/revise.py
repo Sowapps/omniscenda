@@ -81,10 +81,12 @@ def group(identifier):
 def stopped(title):
     """Find the earlier private study of a clinical subject that never reached publication."""
     from v1_investigation import read_private
+    need(all(plain(row["title"]) != plain(title) for row in catalogue()), "this article is already published, name its title alone")
     found = []
     for path in (ROOT / "app/var").glob("*/research/study-*.json"):
         study = read_private(path)
-        if plain(study["title"]) == plain(title) and study["target"]["revision"] == 0 and study["phase"] == "held" and study.get("brief"):
+        if plain(study["title"]) == plain(title) and study["target"]["revision"] == 0 and study["phase"] == "held" \
+                and ((study.get("brief") or {}).get("commission") or {}).get("domain") == "health":
             found.append((len(study["turns"]), str(path), study))
     need(found, "no published article and no stopped clinical study has this exact title")
     _, path, study = max(found, key=lambda row: row[:2])
@@ -190,7 +192,8 @@ class Revision:
                 need(allowance > 0, "token limit reached")
                 self.progress(f'OS at work, {spent["tokens"]:,} tokens so far')
                 done = self.investigate(home, "agent", *(["--review-original"] if self.article["revision"] else []), "--editorial-budget", str(ROUNDS),
-                                        *(["--dossier", self.article["dossier"]] if "dossier" in self.article else []),
+                                        *(["--dossier", self.article["dossier"]] if "dossier" in self.article else
+                                          ["--clinical"] if self.clinical() else []),
                                         "--deadline", str(deadline), "--tokens", str(allowance), "--replace-attempt", "any")
                 study = self.study(home)
                 need(study, "OS refused to start: " + done.stderr.strip()[-300:])
@@ -219,6 +222,9 @@ class Revision:
             return []
         ledger = study.get("editorial", {})
         return study["turns"] + [t for b in ("steps", "retired") for s in ledger.get(b, []) for t in s["turns"]]
+
+    def clinical(self):
+        return (self.article.get("group") or group(self.article["id"])).startswith("medecine/")
 
     def deliver(self, home, study):
         """Promote exactly the accepted edition. Nothing else may travel with it."""
@@ -361,12 +367,12 @@ def main():
         os.environ.setdefault(name, value)
     revision = study = None
     try:
-        need(not args.group or re.fullmatch(r"[a-z0-9-]+/[a-z0-9-]+", args.group), "write the group as domain/topic")
+        need(not args.group or re.fullmatch(r"medecine/[a-z0-9-]+", args.group), "write the clinical group as medecine/topic")
         article = dict(stopped(args.title), group=args.group) if args.group else find(args.title, catalogue())
         revision = Revision(article, started)
         with lock(revision.folder / "run.lock", "this article is already being revised"):
             revision.progress(f'{article["title"]}, revision {article["revision"]}')
-            home, study = revision.edit(args.minutes, CLINICAL if args.group else TOKENS)
+            home, study = revision.edit(args.minutes, CLINICAL if revision.clinical() else TOKENS)
             number = revision.deliver(home, study)
             late = time.time() - started > args.minutes * 60
             print(f'DELIVERED {article["title"]}, revision {number} on main' + (f", AFTER the limit of {args.minutes} minutes" if late else ""))

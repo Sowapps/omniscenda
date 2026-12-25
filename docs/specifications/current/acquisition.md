@@ -18,7 +18,7 @@ The run keeps the pages it opened in memory. Every role receives the same editio
 
 ### Clinical continuation
 
-`--group domain/topic` publishes a clinical subject that has no article yet, from its stopped private study. The instance records the leads once, before the first draft, and refuses another dossier afterwards. The application verifies the publisher of every cited work against the list in `app/bin/v1_clinical.py` and returns the text to its author otherwise. A lookalike domain is refused. Every figure must already occur in the cited passages. The roles receive the additional rules on conduct, attribution and personal advice. The former multi-turn campaign and its records stay readable and unchanged.
+`--group medecine/topic` publishes a clinical subject that has no article yet, from its stopped private study. A title already in the catalogue or a study that was not a health commission is refused. The operator's scope and facets are given to the three roles. A later revision of an article filed under medicine keeps the same rules. The instance records the leads once, before the first draft, and refuses another dossier afterwards. The application verifies the publisher of every cited work against the list in `app/bin/v1_clinical.py` and returns the text to its author otherwise. A lookalike domain is refused. Every figure must already occur in the cited passages. The roles receive the additional rules on conduct, attribution and personal advice. The former multi-turn campaign and its records stay readable and unchanged.
 
 ## Title-only live creation
 

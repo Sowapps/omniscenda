@@ -12,7 +12,8 @@ import v1_editorial as editorial
 from v1_core import Problem
 from v1_note_composition import WritingDefect
 
-PRIOR = dict(title="Lombalgie", target=dict(id="request-1", revision=0), phase="held", clearance="c", questions=["Définition ?"],
+PRIOR = dict(title="Lombalgie", target=dict(id="request-1", revision=0), phase="held", clearance="c", questions=["PRIVATE QUESTION"],
+             brief=dict(commission=dict(domain="health", scope="Adultes", facets=["Définition"]), request="PRIVATE REQUEST"),
              notes=[dict(url="https://www.who.int/a", passage="PRIVATE NOTE"), dict(url="https://www.who.int/a", passage="x")],
              assessment=dict(draftingDecision="approve"), turns=[dict(status="done", reply=dict(approve=True, text="PRIVATE DRAFT"))])
 
@@ -20,10 +21,10 @@ PRIOR = dict(title="Lombalgie", target=dict(id="request-1", revision=0), phase="
 class Clinical(unittest.TestCase):
     def test_only_leads_are_carried_over(self):
         found = clinical.continuation(PRIOR, "Lombalgie")
-        self.assertEqual(found["leads"], dict(addresses=["https://www.who.int/a"], questions=["Définition ?"]))
+        self.assertEqual(found["leads"], dict(addresses=["https://www.who.int/a"], facets=["Adultes", "Définition"]))
         self.assertNotIn("PRIVATE", json.dumps(found))
         for change in (dict(title="Autre"), dict(phase="published"), dict(turns=[dict(status="running")]),
-                       dict(target=dict(id="article-1", revision=1))):
+                       dict(brief=dict(commission=dict(domain="geography"))), dict(brief=None), dict(target=dict(id="article-1", revision=1))):
             with self.assertRaises(Problem):
                 clinical.continuation(dict(PRIOR, **change), "Lombalgie")
 
@@ -39,7 +40,7 @@ class Clinical(unittest.TestCase):
         view = dict(title="Lombalgie", turns=[dict(reply=answer)], agentDocuments=[])
         for role in ("author", "reviewer", "validator"):
             plain, _ = editorial.brief(view, role, None, feedback={})
-            strict, _ = editorial.brief(dict(view, clinical=dict(leads={})), role, None, feedback={})
+            strict, _ = editorial.brief(dict(view, clinical=clinical.standing()), role, None, feedback={})
             self.assertNotIn("clinical subject", plain)
             self.assertIn("never advises", json.loads(strict)["task"])
             self.assertIn("only if the exact cited passage states it", json.loads(strict)["task"])
@@ -49,7 +50,7 @@ class Clinical(unittest.TestCase):
 
     def test_a_correction_cannot_bring_in_a_general_site(self):
         from unittest.mock import patch
-        view = dict(clinical=dict(leads={}), agentDocuments=[], agentActions=[], turns=[])
+        view = dict(clinical=clinical.standing(), agentDocuments=[], agentActions=[], turns=[])
         with patch.object(editorial, "signature", return_value="same"), \
                 patch.object(editorial, "settled", return_value=dict(reply={})), \
                 patch.object(editorial.research, "selected_documents", return_value=[dict(url="https://fr.wikipedia.org/wiki/Dos")]):

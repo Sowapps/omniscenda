@@ -166,8 +166,8 @@ def review(state, claims, projected):
     def numbers(text):
         return set(re.findall(r"\d+", re.sub(r"(?<=\d)[ \u00a0\u202f](?=\d{3}\b)", "", text)))
     live = bool(state.get("agentReceipt"))
-    # The title and publication year of a cited work identify it. They are not findings of its passages.
-    identity = {ref:doc["title"] + " " + " ".join(map(str, doc["bibliography"].get("publicationYears", [])))
+    # The publication year of a cited work, or a year in its title, identifies it. It is not a finding of its passages.
+    identity = {ref:" ".join(re.findall(r"\b(?:1[5-9]|20)\d\d\b", doc["title"])) + " " + " ".join(map(str, doc["bibliography"].get("publicationYears", [])))
                 for doc in state.get("agentDocuments", []) if "title" in doc for ref in doc["passages"]} if live else {}
     reasons = []
     unsupported = []

@@ -84,19 +84,21 @@ class Connector(unittest.TestCase):
         self.assertEqual([s["source"] for s in result["sources"]],["a","d"])
         section=lambda name: dict(replaces=name,heading="H",body=part("t","a-1"))
         for bad in (dict(sections=[section("Absent")]),dict(removed=["Absent"]),dict(lead=[part("a"),part("b")]),
-                    dict(sections=[section("Un"),section("Un")]),dict(sections=[section("Un")],removed=["Un"])):
+                    dict(sections=[section("Un"),section("Un")]),dict(sections=[section("Un")],removed=["Un"]),
+                    dict(sections=[dict(section(""),heading="deux")]),dict(sections=[dict(section("Un"),heading="Trois")])):
             with self.assertRaises(research.WritingDefect):
                 applied(article,dict(none,**bad))
 
     def test_the_year_and_title_of_a_cited_work_are_not_missing_figures(self):
         from v1_note_composition import project, review
-        doc=dict(title="Bulletin 1954",bibliography=dict(key="sample",publicationYears=[2019]),passages={"p":["intro","10"]})
+        doc=dict(title="Bulletin 1954, type 7",bibliography=dict(key="sample",publicationYears=[2019]),passages={"p":["intro","10"]})
         answer=dict(lead=dict(text="En 2019, 10 relevés du bulletin 1954.",references=["p"]),sections=[])
         state=dict(agentReceipt=True,agentDocuments=[doc],turns=[dict(reply=answer)],evidence=["e"],notes=[dict(passage="10")])
         review(state,project(state,answer),[dict(evidenceId="e",text="10")])
-        answer["lead"]["text"]="En 2018, 10 relevés."
-        with self.assertRaisesRegex(Problem,"2018"):
-            review(state,project(state,answer),[dict(evidenceId="e",text="10")])
+        for text, figure in (("En 2018, 10 relevés.","2018"),("Une dose de 7 mg.","7")):
+            answer["lead"]["text"]=text
+            with self.assertRaisesRegex(Problem,figure):
+                review(state,project(state,answer),[dict(evidenceId="e",text="10")])
 
     def test_repeated_rejected_response_retains_both_attempts(self):
         from v1_editorial import retire_draft, spent

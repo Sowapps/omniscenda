@@ -217,7 +217,7 @@ class Command(unittest.TestCase):
         new = "article-aaaaaaaaaaaaaaaaaaaaaaaa"
         prior = self.root / "app/var/forge-old/research/study-1.json"
         prior.parent.mkdir(parents=True)
-        prior.write_text(json.dumps(dict(title="Lombalgie fictive", phase="held", brief="x", target=dict(id="request-0011", revision=0), turns=[turn()])))
+        prior.write_text(json.dumps(dict(title="Lombalgie fictive", phase="held", brief=dict(commission=dict(domain="health")), target=dict(id="request-0011", revision=0), turns=[turn()])))
         prior.chmod(0o600)
         done = self.accepted()
         done["outcome"] = dict(article=new, articleRevision=1)
@@ -239,6 +239,24 @@ class Command(unittest.TestCase):
         self.assertNotIn("--review-original", options)
         self.assertEqual((options[options.index("--dossier") + 1], options[options.index("--tokens") + 1]), (str(prior), "1000000"))
         self.assertEqual(json.loads(self.git("show", f"origin/main:knowledges/aa/{new}/record.json"))["revision"], 1)
+        # Its stopped study still exists. The published title can no longer be created again.
+        def refused(*args):
+            out = io.StringIO()
+            with contextlib.redirect_stdout(out), patch.object(sys, "argv", ["revise.py", *args]), self.assertRaises(SystemExit):
+                revise.main()
+            return out.getvalue()
+        self.assertIn("already published", refused("Lombalgie fictive", "--group", "medecine/rhumatologie"))
+        self.assertIn("medecine/topic", refused("Lac Neuf", "--group", "geographie/lacs"))
+        prior.write_text(prior.read_text().replace("Lombalgie fictive", "Lac Neuf").replace("health", "geography"))
+        self.assertIn("no stopped clinical study", refused("Lac Neuf", "--group", "medecine/lacs"))
+
+    def test_a_published_medical_article_keeps_the_clinical_rules(self):
+        (self.root / "knowledges/index.json").write_text(json.dumps(dict(depth=1, groups={KEY: "medecine/cardiologie"})))
+        self.answers = [self.accepted()]
+        self.launch()
+        options = self.calls[-1][2]
+        self.assertIn("--clinical", options)
+        self.assertEqual(options[options.index("--tokens") + 1], "1000000")
 
     def test_the_publication_tool_finds_the_installed_packages(self):
         """The real step on a real checkout. Only the publication tool itself is a stand-in."""
