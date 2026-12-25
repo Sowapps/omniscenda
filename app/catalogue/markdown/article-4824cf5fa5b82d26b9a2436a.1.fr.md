@@ -1,6 +1,6 @@
 # Boussole
 
-[Catalogue](../../../../../README.md) · [Techniques](../../../../../navigation/techniques/README.md) · [Instruments](../../../../../navigation/techniques/instruments.md)
+Archive du dépôt · Version 1 · [Version actuelle](../../README.md)
 
 Une boussole magnétique s’aligne sur la composante horizontale du champ magnétique local. Elle indique une direction par rapport au nord magnétique. Le cap devient moins fiable lorsque cette composante est très faible. 〔1, 2, 3〕
 
@@ -21,8 +21,3 @@ Pour la boussole A-10 NH, Suunto annonce une précision de 2,5 degrés. Cette va
 1. NOAA NCEI · Magnetic Declination Calculator Help · Relevé documentaire du 21 décembre 2026 — https://www.ngdc.noaa.gov/geomag/calculators/help/declinationHelp.html — Accuracy and low horizontal field warnings
 2. NOAA NCEI · Magnetic Declination · Relevé documentaire du 21 décembre 2026 — https://www.ncei.noaa.gov/products/magnetic-declination — Definition and compass orientation
 3. Suunto · A-10 NH · Relevé documentaire du 21 décembre 2026 — https://www.suunto.com/Products/Compasses/Suunto-A-10/Suunto-A-10-NH-Compass/ — Specifications, compass accuracy
-
-## Versions et données
-
-- [Fiche structurée (JSON)](record.json)
-- [Historique (JSON)](history.json)
