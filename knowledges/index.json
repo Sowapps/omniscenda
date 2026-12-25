@@ -1123,6 +1123,16 @@
       ]
     ],
     [
+      "societe-europeenne-de-cardiologie-esc",
+      "article-d81b012d130fb42ae7b3890a",
+      "article-d81b012d130fb42ae7b3890a.json",
+      [
+        "article",
+        "history",
+        "versions"
+      ]
+    ],
+    [
       "soleil",
       "article-b0844c5ec26683bf39109760",
       "soleil.json",
@@ -1597,6 +1607,7 @@
     "article-d2ca3f49d7e88024bce20504": "histoire/actes-juridiques",
     "article-d4189714bdffa764b63caee9": "architecture/batiments-et-tours",
     "article-d7e33e2f913fde54eec1c8e9": "histoire/discours-et-programmes",
+    "article-d81b012d130fb42ae7b3890a": "medecine/cardiologie",
     "article-d99146fcd691b7c78f901bae": "geographie/lacs",
     "article-da03b0a3277509601a084191": "architecture/tunnels",
     "article-dc0488ddac2383facbe89801": "techniques/mecanismes",
