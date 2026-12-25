@@ -8,7 +8,7 @@ Use the [transport guide](transport.md) for authentication and error handling. P
 | Request a subject or a missing fact | [Requests and coverage](requests.md) · [First catalogue](../catalogue/README.md) | Request and track an answer |
 | Write or correct | [Proposals](drafts.md) · [Fields](fields.md) · [Imported articles](legacy.md) | [Contribution and tracking](contribute-web.md) |
 | Link and compose | [Relations](discovery.md) · [Page tree](composition.md) · [Media](assets.md) · [Rendering](render.md) | [Editor](editor.md) |
-| Assess and reconsider | [Source uses](lineage.md) · [Decisions](decisions.md) | [Review](decisions-web.md) |
+| Assess and reconsider | [Editorial rules](editorial-rules.md) · [Source uses](lineage.md) · [Decisions](decisions.md) | [Review](decisions-web.md) |
 | Plan research | [Programmes](programmes.md) · [Allocations](allocation.md) · [Calendar](occurrences.md) · [Scheduled publication](campaign.md) | [Schedules and results](programmes-web.md) |
 | Run a bounded task | [Roles](roles.md) · [Workers](workers.md) · [Runner](runner.md) | Roles and queue under Administration |
 | Operate the service | [Accounts](accounts.md) · [Health and audit](operations.md) · [Maintenance](maintenance.md) | [Administration](system-web.md) |

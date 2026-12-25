@@ -28,7 +28,7 @@ ROUNDS = 40     # Technical ceiling of the ledger. Time and tokens are the real 
 RETRY = {"correction-required", "review-pending", "validation-pending", "incomplete-inspection", "incomplete-findings"}
 SUITES = ("wiki", "overlay-citations", "enrichment-intro", "project")
 REASONS = {"time-limit": "time limit reached", "token-limit": "token limit reached",
-           "no-progress": "the author returned the same text again"}
+           "no-progress": "the author returned the same text again", "validation-refused": "the validator refused the text"}
 
 
 class Stop(Exception):
@@ -217,7 +217,7 @@ class Revision:
                 need(stalled < 2 and (reason in RETRY or done.returncode),
                      f"OS stopped: {reason or done.stderr.strip()[-300:] or failure}")
         need(study["editorial"]["status"] == "completed", "both opinions are not recorded")
-        self.progress("accepted by the reviewer and the validator")
+        self.progress("accepted")
         return home, study
 
     def current(self, home):

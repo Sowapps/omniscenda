@@ -11,6 +11,7 @@ from v1_research import obj, many, choice, TEXT
 import v1_agent_research as research
 from v1_agent_research import ResearchDesk, answer_schema, evidence_package, verified
 import v1_deferred as gaps
+import v1_rules as standard
 import v1_clinical as clinical
 from v1_note_composition import WritingDefect, writing, project, review, validate
 
@@ -147,9 +148,15 @@ def checked_claims(view, original):
     return claims
 
 
+def panel(ledger, state):
+    """Ledgers opened before the numbered rules keep their two opinions."""
+    return standard.readers(state) if ledger.get("method") == standard.METHOD else OPINIONS
+
+
 def corrections(reply):
-    """One line per request. A second opinion also classifies each of them."""
-    return [row if isinstance(row, str) else f'{row["problem"]} : {row["request"]}' for row in reply["corrections"]]
+    """One line per request, with its rule and place. A second opinion also classifies each of them."""
+    return [row if isinstance(row, str) else
+            " · ".join(row[k] for k in ("rule", "place", "problem") if k in row) + f' : {row["request"]}' for row in reply["corrections"]]
 
 
 PARTIAL = (
@@ -236,6 +243,8 @@ def brief(view, role, original, *, feedback=None, issues=(), repair=None, second
             "wording. Leave unsafe empty unless the text cannot be supported. ") + gaps.AUTHOR + (
                 clinical.rules(clinical.AUTHOR, version) if view.get("clinical") else "")
         return canonical(dict(task=task, **payload)), changes_schema() if partial else answer_schema()
+    if version >= standard.METHOD:
+        return numbered(view, role, original, payload, common, issues, documents, second, version)
     task = common + (
         "You are the independent reviewer. " if role == "reviewer" else
         "You are the independent final validator. Another opinion is being written at the same time. You cannot see it. ") + (
@@ -263,6 +272,40 @@ def brief(view, role, original, *, feedback=None, issues=(), repair=None, second
     return canonical(dict(task=task, **payload)), obj(
         decision=choice("approve", "revise"), parts=obj(**dict.fromkeys(parts, TEXT)),
         sources=obj(**dict.fromkeys(documents, TEXT)), coverage=TEXT, corrections=requests, limits=many(), followup=many())
+
+
+def numbered(view, role, original, payload, common, issues, documents, second, version):
+    """Version 10. A reader answers the numbered rules. OS draws the decision and validates by program."""
+    rules = standard.reading(view, original)
+    parts = ["lead"] + [f"section{i+1}" for i in range(len(payload["article"]["sections"]))]
+    payload.update(rules=rules, checklist={f"request{i+1}":line for i, line in enumerate(issues)})
+    row = dict(rule=choice(*rules), place=choice(*parts, "sources", "limits"), request=TEXT)
+    task = common + (
+        "You are the independent reader. " if role == "reviewer" else
+        "You are the second independent reader of a clinical text. You cannot see the first opinion. ") + (
+        "OS has already checked by program that every figure, passage and structure is in order. You judge the meaning. "
+        "rules is the complete standard: refuse only what breaks one of these rules. For each rule answer yes or no, with "
+        "the reason in one or two precise French sentences. A no needs a request in corrections that names the rule, the "
+        "place, the faulty words, the false impression or missing point, the remedy and the passage key to use. In parts "
+        "and sources give your judgment of each part and each work in one or two French sentences. A useful idea that "
+        "breaks no rule goes to followup and never blocks. You give no overall decision, OS draws it from your answers. ")
+    if second:
+        row["problem"] = choice(*SECOND)
+        task += (
+            "This text was already corrected. In earlier say for each request of checklist whether it is resolved, "
+            "unresolved or no longer applies. Only four problems may still break a rule: error, a false or misleading "
+            "statement; unsupported, a statement its sources do not support; unresolved, an earlier request not "
+            "satisfied; introduced, a defect created by the correction. A new omission goes to followup and its rule "
+            "stays respected. ")
+    else:
+        task += "This is the only complete reading, so report ALL broken rules now. A later one will not accept a new omission. "
+    task += gaps.REVIEW + (clinical.rules(clinical.REVIEW, version) if view.get("clinical") else "")
+    answered = obj(respected=choice("yes", "no"), reason=TEXT)
+    return canonical(dict(task=task, **payload)), obj(
+        rules=obj(**dict.fromkeys(rules, answered)),
+        **(dict(earlier=obj(**dict.fromkeys(payload["checklist"], choice("resolved", "unresolved", "obsolete")))) if issues else {}),
+        parts=obj(**dict.fromkeys(parts, TEXT)), sources=obj(**dict.fromkeys(documents, TEXT)), coverage=TEXT,
+        corrections=many(obj(**row)), limits=many(), followup=many())
 
 
 def request(view, role, original, feedback=None, *, follow_up=False, previous=None, exhaustive=False, issues=None, repair=None, classify=False, deferral=False):
@@ -448,8 +491,9 @@ def assignment(study, view, role, original, feedback=None):
     step = next((s for s in steps if s["role"] == role and s["candidate"] == sig), None)
     # Pilot receipts predate the current prompt. Version 1 restricted existing
     # documents to previously supplied keys. Version 2 also accepts fresh reads.
-    version = 9 if step is None else step.get("promptVersion", 2 if step.get("followUp") else 1)
-    require(version in (1, 2, 3, 4, 5, 6, 7, 8, 9), "Unknown editorial prompt.", 409)
+    current = standard.METHOD if ledger.get("method") == standard.METHOD else 9
+    version = current if step is None else step.get("promptVersion", 2 if step.get("followUp") else 1)
+    require(version in tuple(range(1, standard.METHOD + 1)), "Unknown editorial prompt.", 409)
     position = steps.index(step) if step else len(steps)
     if role != "author" and version >= 7:
         # Both opinions see the same history, never each other.
@@ -470,7 +514,7 @@ def assignment(study, view, role, original, feedback=None):
     issues = checklist(steps[:position]) if version >= 4 else None
     def without_requests(verdict):
         # Do not duplicate every correction in the most recent report.
-        return {k:v for k,v in verdict.items() if k not in ("corrections", "decision")}
+        return {k:v for k,v in verdict.items() if k not in ("corrections", "decision", "rules", "earlier")}
     if version >= 7:
         if role == "author":
             feedback = dict(mechanical=feedback["mechanical"],
@@ -531,6 +575,8 @@ def answer(study, view, step, prompt, schema, invoke):
                 # The charged answer is kept and goes back to its author with the reason.
                 return dict(article, deferred=article.get("deferred", []), unsafe=str(exc))
         desk.complete = complete
+    elif role != "author" and step["promptVersion"] >= standard.METHOD:
+        desk.complete = standard.decided
     worker.turn("editorial-"+role, role, prompt, schema, seconds=research.budgeted(study, 600),
                 research=desk, invoke=invoke)
 
@@ -542,6 +588,11 @@ def verdict_of(step, view, prompt, schema):
                                               "provider-default", "medium"]),
             "Editorial request fingerprint changed.", 409)
     result = turn["reply"]
+    if role != "author" and step.get("promptVersion", 1) >= standard.METHOD:
+        if standard.gap(result, schema["properties"]["rules"]["properties"]):
+            step["incomplete"] = True
+            return None
+        return result
     # A reasoned refusal stands even if a heading was left blank. Only an approval must be complete.
     refused = role != "author" and result["decision"] == "revise" and any(c.strip() for c in corrections(result))
     if role != "author" and not refused:
@@ -656,12 +707,58 @@ def inspected(step, view):
     return True
 
 
+def validation(state, view):
+    """Run the validator on the exact text and the recorded answers. No model, no network, no clock."""
+    ledger = state["editorial"]
+    roles = panel(ledger, state)
+    steps = ledger["steps"][-len(roles):]
+    require(tuple(s["role"] for s in steps) == roles and all(s["candidate"] == signature(view) for s in steps),
+            "Independent readings pending.", 409)
+    trial = dict(view, evidence=[n["origin"] for n in view["notes"]])
+    original = None if state["target"]["revision"] == 0 else ledger["original"]
+    def claims():
+        found = project(trial, trial["turns"][0]["reply"])
+        found[0].pop("heading")
+        return found
+    def structure(sources):
+        try:
+            validate(trial, claims(), original)
+        except WritingDefect as exc:
+            if str(exc).startswith("Insufficient independent sources") == sources:
+                raise
+    def received():
+        writing(all(inspected(step, view) for step in steps), "A reader did not receive every cited passage.", 409)
+    checks = dict(
+        P1=claims, P2=lambda: review(trial, claims(), [dict(evidenceId=n["origin"], text=n["passage"]) for n in trial["notes"]]),
+        P3=lambda: structure(True), P4=lambda: structure(False),
+        P5=lambda: gaps.check(view["turns"][0]["reply"], view.get("attempts", research.earlier(state) + state["agentActions"])),
+        P6=lambda: clinical.check(view["agentDocuments"]) if view.get("clinical") else None, P7=received)
+    return standard.validate(checks, {s["role"]:settled(s)["reply"] for s in steps}, standard.reading(view, original))
+
+
+def validated(state, view):
+    """Recompute the validation. Its account decides, its reasons come from the program."""
+    ledger = state["editorial"]
+    report = validation(state, view)
+    require(report["decision"] == "approve" and report == ledger.get("validation"), "Changed or missing validation.", 409)
+    require(ledger["approval"] == digest([signature(view), ledger["actors"], ledger["steps"], report]),
+            "Changed editorial ledger.", 409)
+    replies = [settled(s)["reply"]["parts"] for s in ledger["steps"][-len(panel(ledger, state)):]]
+    reasons = [[p["lead"]] + [p[f"section{i+1}"] for i in range(len(p)-1)] for p in replies]
+    program = "Validation par programme : règles P1 à P9 respectées."
+    return dict(reviewer=dict(approve=True, reasons=reasons[0]),
+                validator=dict(approve=True, reasons=[" ".join([program, *more]) for more in (
+                    zip(*reasons[1:], strict=True) if reasons[1:] else [()] * len(reasons[0]))]))
+
+
 def approvals(state, view):
     """The campaign independently rechecks both receipts before committing a decision."""
     ledger = state["editorial"]
     sig = signature(view)
     require(ledger.get("candidate") == sig and ledger["status"] in ("approved", "completed"),
             "Independent decisions pending.", 409)
+    if ledger.get("method") == standard.METHOD:
+        return validated(state, view)
     verdicts = {}
     for role, step in zip(OPINIONS,ledger["steps"][-2:], strict=True):
         reply = settled(step)["reply"]
@@ -706,7 +803,7 @@ def cycle(study, team, config, budget, *, invoke=None, original=None, existing=F
     ledger = state.get("editorial")
     if ledger is None:
         ledger = dict(actors=assigned, limit=budget, steps=[], status="pending", existing=existing,
-                      initial=signature(state), base=state.get("outcome") if existing else None)
+                      initial=signature(state), base=state.get("outcome") if existing else None, method=standard.opening())
         study.save(editorial=ledger)
     require(ledger["actors"] == assigned and ledger["initial"] == signature(state)
             and (ledger["existing"] == existing or ledger["status"] == "completed"),
@@ -727,6 +824,9 @@ def cycle(study, team, config, budget, *, invoke=None, original=None, existing=F
     if existing:
         current_article(study, team)
     recover_turn(study)
+    if ledger.get("method") == standard.METHOD and "original" not in ledger:
+        ledger["original"] = original
+    readers = panel(ledger, state)
     view = state
     seen = set()
     while True:
@@ -739,14 +839,14 @@ def cycle(study, team, config, budget, *, invoke=None, original=None, existing=F
             mechanical = str(exc)
         else:
             mechanical = None
-        present = [r for r in OPINIONS if any(s["role"] == r and s["candidate"] == sig for s in ledger["steps"])]
+        present = [r for r in readers if any(s["role"] == r and s["candidate"] == sig for s in ledger["steps"])]
         corrected = next((s for s in ledger["steps"] if s["role"] == "author" and s["candidate"] == sig), None)
         if corrected and corrected.get("promptVersion", 1) >= 7:
             mechanical = corrected["mechanical"]  # Replay the defect its author actually received.
         elif not mechanical and not corrected:
             mechanical = unavailable(study, view)
         # A recorded correction already answered the opinions of its time. An invalid draft goes back to its author.
-        roles = present if corrected or mechanical else OPINIONS
+        roles = present if corrected or mechanical else readers
         missing = [r for r in roles if r not in present]
         if missing and spent(ledger) + len(missing) > budget:
             return hold(study, "review-pending" if "reviewer" in missing else "validation-pending")
@@ -758,10 +858,10 @@ def cycle(study, team, config, budget, *, invoke=None, original=None, existing=F
             return hold(study, "incomplete-findings")
         if not mechanical and not corrected and all(
                 v["decision"] == "approve" and not v["corrections"] for v in verdicts.values()):
-            for step in ledger["steps"][-2:]:
+            for step in ledger["steps"][-len(readers):]:
                 if not inspected(step, view):
                     step["incomplete"] = True
-            if any(step.get("incomplete") for step in ledger["steps"][-2:]):
+            if any(step.get("incomplete") for step in ledger["steps"][-len(readers):]):
                 return hold(study, "incomplete-inspection")
             break
         while True:
@@ -784,7 +884,14 @@ def cycle(study, team, config, budget, *, invoke=None, original=None, existing=F
             view = candidate
             break
     sig = signature(view)
-    ledger.update(status="approved", candidate=sig, approval=digest([sig,assigned,ledger["steps"]]))
+    if ledger.get("method") == standard.METHOD:
+        report = validation(state, view)
+        ledger["validation"] = report
+        if report["decision"] != "approve":
+            return hold(study, "validation-refused")
+        ledger.update(status="approved", candidate=sig, approval=digest([sig,assigned,ledger["steps"],report]))
+    else:
+        ledger.update(status="approved", candidate=sig, approval=digest([sig,assigned,ledger["steps"]]))
     decisions = approvals(state, view)
     study.save()
     if existing:
