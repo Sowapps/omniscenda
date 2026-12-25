@@ -373,6 +373,16 @@
       ]
     ],
     [
+      "insuffisance-tricuspide",
+      "article-77a51bc7f54eba58a87164b2",
+      "article-77a51bc7f54eba58a87164b2.json",
+      [
+        "article",
+        "history",
+        "versions"
+      ]
+    ],
+    [
       "intervalle-de-confiance",
       "article-a5298034c6ead926b6e934a8",
       "article-a5298034c6ead926b6e934a8.json",
@@ -1599,6 +1609,7 @@
     "article-73f6587bf3db0c986127be53": "astronomie/systeme-solaire",
     "article-760fb3938308e95e5fd19d3d": "astronomie/systeme-solaire",
     "article-7664a956d632114b9f38a2fd": "informatique/rfc",
+    "article-77a51bc7f54eba58a87164b2": "medecine/valvulopathies",
     "article-7c175b1ce6e85eab5e1c2349": "informatique/formats",
     "article-7cd861bf3ebdd043230fdf0c": "geographie/montagnes",
     "article-7d735e475515938d5e43750b": "architecture/ponts",
