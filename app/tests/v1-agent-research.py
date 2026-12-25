@@ -40,6 +40,35 @@ class Connector(unittest.TestCase):
             recover_turn(study)
             self.assertEqual(spent(ledger), int(sent is not False))
 
+    def test_two_interrupted_opinions_and_a_reasoned_refusal(self):
+        from v1_editorial import exhausted, recover_turn, verdict_of
+        def opinion(role, **turn):
+            return dict(role=role, candidate="same", sent=True, turns=[dict(attempt="attempt-"+role, **turn)])
+        done = dict(status="done", usage=dict(requests=1))
+        for steps, kept in (([opinion("reviewer",status="failed"),opinion("validator",**done)],["validator"]),
+                            ([opinion("reviewer",status="running"),opinion("validator",status="failed")],[]),
+                            ([opinion("reviewer",status="failed"),dict(role="validator",candidate="same",turns=[])],["validator"])):
+            ledger=dict(steps=steps,limit=9)
+            study=SimpleNamespace(state=dict(editorial=ledger,turns=[]),save=lambda:None,replace_attempt="any")
+            recover_turn(study)
+            self.assertEqual([s["role"] for s in ledger["steps"]],kept)
+            self.assertEqual(len(ledger["retired"]),2-len(kept))
+        study=SimpleNamespace(state=dict(turns=[dict(status="running")]),tokens=400_000)
+        self.assertEqual(exhausted(study,1),"token-limit")
+        study.state["turns"]=[]
+        self.assertIsNone(exhausted(study,1))
+        study.tokens=100
+        self.assertEqual(exhausted(study,1),"token-limit")
+        # A refusal with a blank heading stands. An approval with one does not.
+        prompt,schema="p",dict(properties=dict(parts=dict(properties=dict(lead={}))))
+        for decision, requests, expected in (("revise",["Corriger la date."],True),("approve",[],False),("revise",[" "],False)):
+            reply=dict(decision=decision,corrections=requests,sources={},parts=dict(lead=" "),coverage="x")
+            turn=dict(role="reviewer",status="done",usage=dict(requests=1),transport="agent-tools",reply=reply,answerDigest=digest([reply,None,None]),
+                      fingerprint=digest(["editorial-reviewer","reviewer",False,prompt,schema,"provider-default","medium"]))
+            step=dict(role="reviewer",turns=[turn])
+            self.assertEqual(verdict_of(step,dict(agentDocuments=[]),prompt,schema) is not None,expected)
+            self.assertEqual("incomplete" in step,not expected)
+
     def test_repeated_rejected_response_retains_both_attempts(self):
         from v1_editorial import retire_draft, spent
         ledger = dict(steps=[], limit=2)

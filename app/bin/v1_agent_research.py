@@ -552,7 +552,7 @@ def budgeted(study, seconds):
 
 def selection(study, team, budget, prompt, schema, invoke):
     """Keep each rejected first answer intact. A replacement must re-establish its evidence."""
-    from v1_editorial import hold, principals, spent
+    from v1_editorial import exhausted, hold, principals, spent
     state = study.state
     while True:
         try:
@@ -584,6 +584,9 @@ def selection(study, team, budget, prompt, schema, invoke):
             return None
         if spent(ledger) >= budget:
             hold(study, "correction-required")
+            return None
+        if limit := exhausted(study, 1):
+            hold(study, limit)
             return None
         # The next turn checkpoints its intent and the rejected receipt together.
         previous = dict(role="author", candidate=digest(turn), turns=[turn],
@@ -627,6 +630,9 @@ def acquire(study, team, config, *, preview=False, check=False, invoke=None, edi
         if check:
             from v1_study_diagnostics import readiness
             return readiness(desk.probe())
+        from v1_editorial import exhausted
+        limit = exhausted(study, 1)
+        require(not limit, f"No first draft within the allowance: {limit}.", 409)
         study.save(authorizedOriginal=digest(original), citationReader=True)
         study.turn("editorial-live-research","author",prompt,schema,seconds=budgeted(study, 600),
                    research=desk,invoke=invoke)

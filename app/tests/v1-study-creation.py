@@ -74,7 +74,7 @@ class CreationStudy(StudyFixture):
                          paragraphs=[("Intro","Original field observations.")])],{},[]
 
         def author(prompt,schema,model,effort,seconds,*,research,usage,telemetry,quota):
-            data=json.loads(prompt)
+            data,end=json.JSONDecoder().raw_decode(prompt)
             if "article" in data:
                 usage.update(requests=1,total_tokens=200)
                 if research.study.state["role"]=="author":
@@ -89,13 +89,12 @@ class CreationStudy(StudyFixture):
                                                    assessment="Additional observations."))
                     revised["lead"]["text"]="Un observatoire au fond de la vallée."
                     return revised
-                for doc in data["evidence"].values():
-                    research.dispatch("os_read",dict(document=doc["address"],focus="land"))
+                self.assertIn("Original field observations.",prompt[end:])
                 revise=(research.study.state["role"]=="validator" and
                         data["article"]["lead"]["text"]=="Un observatoire de vallée.")
                 return dict(decision="revise" if revise else "approve",
                             parts=dict(lead="Position vérifiée.",section1="Vérifié."),
-                            sources={k:"Données." for k in data["evidence"]},coverage="Contrôlé.",
+                            sources={k:"Données." for k in data["sources"]},coverage="Contrôlé.",followup=[],
                             corrections=["Préciser la position."] if revise else [],limits=[])
             self.assertEqual(set(data), {"task","title"})
             reads = [research.dispatch("os_read",dict(focus="land",document="https://"+h+".example.org/"))
@@ -121,27 +120,29 @@ class CreationStudy(StudyFixture):
             def broken(prompt, schema, model, effort, seconds, *, research, **kwargs):
                 def refused(method, params, notify):
                     self.assertEqual(method,"turn/start")
-                    self.assertTrue(read_private(path)["editorial"]["steps"][-1]["sent"])
+                    role=research.study.state["role"]
+                    self.assertTrue([s for s in read_private(path)["editorial"]["steps"] if s["role"]==role][-1]["sent"])
                     raise InterruptedError
                 model_adapter._Turn("fixture",research=research).run(
                     SimpleNamespace(request=refused),prompt,schema,effort)
+            waiting = self.cli("run","--editorial-budget","1")
+            self.assertEqual((waiting["editorial"]["reason"],waiting["editorial"]["calls"]),("review-pending",0))
             with patch("model_adapter.invoke",side_effect=InterruptedError):
                 with self.assertRaises(InterruptedError):
-                    self.cli("run","--editorial-budget","1")
+                    self.cli("run","--editorial-budget","2")
             self.assertEqual(self.cli("status")["editorial"]["calls"],0)
+            # Both opinions are sent together. Both losses are kept, and replaced only on demand.
             with patch("model_adapter.invoke",side_effect=broken):
                 with self.assertRaises(InterruptedError):
-                    self.cli("run","--editorial-budget","1")
+                    self.cli("run","--editorial-budget","2")
             failed = self.cli("status")["editorial"]
-            self.assertEqual(failed["calls"],1)
+            self.assertEqual(failed["calls"],2)
             with self.assertRaises(Problem):
-                self.cli("run","--editorial-budget","2")
-            waiting = self.cli("run","--editorial-budget","2","--replace-attempt",failed["attempt"])
-            self.assertEqual([a["disposition"] for a in waiting["editorial"]["attempts"]],
-                             ["unsent","replaced","current"])
-            self.assertEqual(waiting["editorial"]["reason"],"validation-pending")
-            self.assertNotIn("outcome",waiting)
-            held = self.cli("run","--editorial-budget","3")
+                self.cli("run","--editorial-budget","4")
+            held = self.cli("run","--editorial-budget","4","--replace-attempt","any")
+            self.assertEqual([a["disposition"] for a in held["editorial"]["attempts"]],
+                             ["unsent"]*2+["replaced"]*2+["current"]*2)
+            self.assertEqual([o["role"] for o in held["editorial"]["opinions"]],["reviewer","validator"])
             self.assertEqual(held["editorial"]["reason"],"correction-required")
             self.assertNotIn("outcome",held)
             with self.assertRaises(Problem):
@@ -151,39 +152,40 @@ class CreationStudy(StudyFixture):
                 response["sources"].pop()
                 return response
             with patch("model_adapter.invoke",side_effect=invalid):
-                invalidated = self.cli("run","--editorial-budget","4")
+                invalidated = self.cli("run","--editorial-budget","5")
             self.assertEqual(invalidated["editorial"]["reason"],"correction-required")
             self.assertNotIn("outcome",invalidated)
-            self.assertEqual(invalidated["editorial"]["calls"],4)
-            self.assertEqual(self.cli("run","--editorial-budget","4"),invalidated)
+            self.assertEqual(invalidated["editorial"]["calls"],5)
+            self.assertEqual(self.cli("run","--editorial-budget","5"),invalidated)
             # A settled invalid answer returns automatically. An interrupted send never does.
             with patch("model_adapter.invoke",side_effect=broken):
                 with self.assertRaises(InterruptedError):
-                    self.cli("run","--editorial-budget","7")
+                    self.cli("run","--editorial-budget","8")
             interrupted = self.cli("status")["editorial"]
-            self.assertEqual(interrupted["calls"],5)
+            self.assertEqual(interrupted["calls"],6)
             with self.assertRaises(Problem):
-                self.cli("run","--editorial-budget","7")
-            def skip_one(*args,**kwargs):
-                if kwargs["research"].study.state["role"]=="author":
-                    return author(*args,**kwargs)
-                with patch.object(kwargs["research"],"dispatch",return_value={}):
-                    return author(*args,**kwargs)
-            with patch("model_adapter.invoke",side_effect=skip_one):
-                incomplete = self.cli("run","--editorial-budget","8","--replace-attempt",
+                self.cli("run","--editorial-budget","8")
+            def blank(desk, documents, **_):
+                """OS supplies the text without any recorded reading."""
+                desk.supplement = "\n[Original field observations.]"
+            from v1_agent_research import ResearchDesk
+            real = ResearchDesk.assign
+            def skip(desk, documents, **options):
+                return (real if desk.study.state["role"]=="author" else blank)(desk, documents, **options)
+            with patch.object(ResearchDesk,"assign",skip):
+                incomplete = self.cli("run","--editorial-budget","9","--replace-attempt",
                                       interrupted["attempt"])
             self.assertEqual(incomplete["editorial"]["reason"],"incomplete-inspection")
             self.assertNotIn("outcome",incomplete)
-            result = self.cli("run","--editorial-budget","9","--replace-attempt",
-                              incomplete["editorial"]["attempt"])
-            self.assertEqual(result["editorial"]["calls"],9)
+            result = self.cli("run","--editorial-budget","11","--replace-attempt","any")
+            self.assertEqual(result["editorial"]["calls"],11)
             self.assertEqual(result["editorial"]["roles"],["reviewer","validator","author","reviewer","validator"])
             self.assertEqual((result["phase"],result["calls"]), ("published",1))
             self.assertEqual(self.cli("run"),result)
             self.assertEqual(self.cli("agent"),result)
             with self.assertRaises(Problem):
                 self.cli("run", title="Different commission")
-            self.assertEqual(invoke.call_count,5)
+            self.assertEqual(invoke.call_count,8)
         data = read_private(study_path(self.home, "general", self.scope["target"]))
         self.assertEqual(len(data["agentDocuments"]),2)
         self.assertEqual(len(data["evidence"]),3)

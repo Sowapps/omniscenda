@@ -29,7 +29,7 @@ The measurements of 24 and 25 December 2026 set these rules. Reopening each work
 - OS opens each cited work once per run and gives the full cited passages to every role. An address that failed is not tried again in that run.
 - Figures and the availability of cited works are checked before any opinion is requested.
 - The reviewer and the validator work at the same time on the same text, without seeing each other, and report every necessary correction in that round.
-- After that complete round, only a false statement, an unsupported statement, an unresolved request or a defect introduced by the correction can block. A new omission is recorded for later. The model still gives its own decision. OS never turns a refusal into an approval.
+- After that complete round, only a false statement, an unsupported statement, an unresolved request or a defect introduced by the correction can block. A new omission is recorded for later. The model still gives its own decision. OS never turns a refusal into an approval, and never asks again for a reasoned refusal.
 
 ## Application-owned editorial cycle
 

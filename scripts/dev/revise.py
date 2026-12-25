@@ -76,8 +76,13 @@ def group(identifier):
 
 
 def private(path, value):
-    from v1_investigation import private_json
-    private_json(path, value)
+    """Replace one owner-only record after flushing it."""
+    pending = path.with_suffix(".pending")
+    with open(os.open(pending, os.O_CREAT | os.O_WRONLY | os.O_TRUNC | os.O_NOFOLLOW, 0o600), "w") as out:
+        json.dump(value, out)
+        out.flush()
+        os.fsync(out.fileno())
+    os.replace(pending, path)
 
 
 @contextmanager
@@ -123,10 +128,12 @@ class Revision:
                         yield from step["turns"]
 
     def usage(self):
-        rows = [t.get("usage", {}) for t in self.turns()]
+        from v1_editorial import volume
+        turns = list(self.turns())
+        rows = [t.get("usage", {}) for t in turns]
         total = sum(r.get("total_tokens") or 0 for r in rows)
         return dict(tokens=total, fresh=total - sum(r.get("cached_input_tokens") or 0 for r in rows),
-                    unmeasured=sum(not r.get("total_tokens") for r in rows))
+                    unmeasured=sum(not r.get("total_tokens") for r in rows), counted=sum(map(volume, turns)))
 
     def home(self):
         """Resume the last instance, unless its first draft was interrupted or its mandate expired."""
@@ -160,14 +167,20 @@ class Revision:
             deadline = int(self.started + minutes * 60 - DELIVERY)
             before, stalled = None, 0
             while True:
+                from v1_editorial import volume
                 spent = self.usage()
-                earlier = spent["tokens"] - sum((t.get("usage", {}).get("total_tokens") or 0) for t in self.current(home))
+                # Interrupted instances of the same revision use the same allowance.
+                allowance = tokens - (spent["counted"] - sum(map(volume, self.current(home))))
+                need(allowance > 0, "token limit reached")
                 self.progress(f'OS at work, {spent["tokens"]:,} tokens so far')
                 done = self.investigate(home, "agent", "--review-original", "--editorial-budget", str(ROUNDS),
-                                        "--deadline", str(deadline), "--tokens", str(max(1, tokens - earlier)), "--replace-attempt", "any")
+                                        "--deadline", str(deadline), "--tokens", str(allowance), "--replace-attempt", "any")
                 study = self.study(home)
+                need(study, "OS refused to start: " + done.stderr.strip()[-300:])
                 if study["phase"] == "published":
                     break
+                if "within the allowance: " in done.stderr:
+                    raise Stop(REASONS.get(done.stderr.strip().rpartition(" ")[2].strip("."), "allowance reached"))
                 reason = study.get("editorial", {}).get("reason")
                 failure = next((t.get("failure") for t in reversed(list(self.current(home))) if t["status"] == "failed"), None)
                 seen = (reason, len(list(self.current(home))))
@@ -204,9 +217,10 @@ class Revision:
             git("fetch", "-q", "origin")
             if self.published("origin/main", number):
                 return self.finish(checkout, number)
-            need(git("rev-parse", "origin/develop^{tree}") == git("rev-parse", "origin/main^{tree}") or self.published("origin/develop", number),
-                 "develop holds another change that is not on main yet")
-            if not self.published("origin/develop", number):
+            merged = self.published("origin/develop", number)
+            waiting = git("diff", "--name-only", "origin/main", "origin/develop").splitlines()
+            need(self.belongs(waiting) if merged else not waiting, "develop holds another change that is not on main yet")
+            if not merged:
                 self.clean(checkout, branch)
                 commit = self.synchronize(home, checkout, branch, identifier)
                 self.check(checkout)
@@ -216,6 +230,11 @@ class Revision:
             self.merge("develop", "main", head, title, "Promote the previous pull request after verification of the identical tree.")
             need(self.published("origin/main", number), "the edition is not visible on main after the merge")
             return self.finish(checkout, number)
+
+    def belongs(self, paths):
+        """Catalogue files of this article, the shared indexes and the two markers. Nothing else."""
+        return all((re.match(r"(knowledges|app/catalogue)/", path) and set(re.findall(r"article-[0-9a-f]{24}", path)) <= {self.article["id"]})
+                   or re.fullmatch(r"docs/specifications/(current|target)/acquisition\.md", path) for path in paths)
 
     def published(self, reference, number):
         path = self.record_path()
@@ -237,8 +256,7 @@ class Revision:
         commit = git("rev-parse", "HEAD", cwd=checkout)
         need(commit != base and not git("status", "--porcelain", cwd=checkout), "no edition was synchronized")
         changed = git("diff", "--name-only", base, commit, cwd=checkout).splitlines()
-        need(all(re.match(r"(knowledges|app/catalogue)/|docs/specifications/(current|target)/acquisition\.md$", p) for p in changed),
-             "unexpected files in the edition")
+        need(self.belongs(changed), "unexpected files in the edition")
         self.progress(f"synchronized, {len(changed)} files")
         return commit
 
@@ -328,7 +346,8 @@ def main():
             revision.progress(f'{article["title"]}, revision {article["revision"]}')
             home, study = revision.edit(args.minutes, TOKENS)
             number = revision.deliver(home, study)
-            print(f'DELIVERED {article["title"]}, revision {number} on main')
+            late = time.time() - started > args.minutes * 60
+            print(f'DELIVERED {article["title"]}, revision {number} on main' + (f", AFTER the limit of {args.minutes} minutes" if late else ""))
             print(summary(revision, study))
     except Stop as reason:
         print(f"NOT DELIVERED {args.title}: {reason}. The published edition is unchanged.")

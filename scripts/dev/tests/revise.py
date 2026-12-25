@@ -180,6 +180,30 @@ class Command(unittest.TestCase):
         self.assertEqual((code, self.shown("origin/main")), (1, 1))
         self.assertIn("develop holds another change", out)
 
+    def test_a_change_merged_during_an_interruption_does_not_travel(self):
+        self.answers = [self.accepted()]
+        real = revise.Revision.merge
+        with patch.object(revise.Revision, "merge", lambda s, head, base, *rest: real(s, head, base, *rest) if base == "develop" else revise.need(False, "stopped")):
+            self.assertIn("stopped", self.launch()[1])
+        self.git("fetch", "-q")
+        self.git("checkout", "-q", "-b", "other", "origin/develop")
+        (self.root / "unrelated").write_text("x")
+        self.git("add", "."); self.git("commit", "-qm", "Other work"); self.git("push", "-q", "origin", "other:develop")
+        self.git("checkout", "-q", "main")
+        self.assertIn("develop holds another change", self.launch()[1])
+        self.assertEqual(self.shown("origin/main"), 1)
+        self.git("push", "-q", "-f", "origin", "other~1:develop")
+        self.assertEqual(self.launch()[0], 0)
+        self.assertEqual(self.shown("origin/main"), 2)
+
+    def test_lost_and_unmeasured_drafts_use_the_same_allowance(self):
+        for _ in range(6):
+            self.answers = [dict(phase="research", turns=[dict(status="running", usage={})])]
+            code, out = self.launch()
+        self.assertIn("6 turn(s) not measured", out)
+        self.answers = []
+        self.assertIn("token limit reached", self.launch()[1])
+
     def test_one_run_per_article(self):
         folder = self.root / "local/state/revisions" / (KEY + "-r1")
         folder.mkdir(parents=True)

@@ -16,6 +16,7 @@ from v1_note_composition import WritingDefect, writing, project, review, validat
 
 REPLACEABLE = {"author-rejected", "incomplete-inspection", "incomplete-findings"}
 OPINIONS = ("reviewer", "validator")
+UNMEASURED = 250_000
 LEDGER = RLock()  # Two opinions run side by side and share one private checkpoint.
 
 
@@ -331,10 +332,10 @@ def recover_turn(study):
     """The dispatch lock is held. Never infer a free retry from absent usage."""
     ledger = study.state["editorial"]
     steps = ledger["steps"]
-    if not steps or not steps[-1]["turns"]:
+    if not steps:
         return
     last = steps[-1]
-    if (ledger.get("reason") == "author-rejected" and last["role"] == "author"
+    if (last["turns"] and ledger.get("reason") == "author-rejected" and last["role"] == "author"
             and last.get("rejectedBecause") and last["turns"][0]["status"] == "done"):
         settled(last)
         retire_draft(study, last["rejectedBecause"])
@@ -440,7 +441,9 @@ def assignment(study, view, role, original, feedback=None):
             step["mechanical"] = feedback["mechanical"]
         if repair:
             step["repair"] = repair
-        steps.append(step)
+        # The recorded pair is always reviewer then validator, even when only the first one is replaced.
+        other = next((i for i, s in enumerate(steps) if role == "reviewer" and s["role"] == "validator" and s["candidate"] == sig), len(steps))
+        steps.insert(other, step)
         ledger.update(status="in-progress", reason=None)
         study.save()
     require(step["input"] == digest([prompt,schema]), "Editorial inputs changed.", 409)
@@ -474,9 +477,10 @@ def verdict_of(step, view, prompt, schema):
                                               "provider-default", "medium"]),
             "Editorial request fingerprint changed.", 409)
     result = turn["reply"]
-    if role != "author":
-        complete = ((result["decision"] != "revise" or any(c.strip() for c in corrections(result)))
-                and set(result["sources"]) == {key(d) for d in view["agentDocuments"]}
+    # A reasoned refusal stands even if a heading was left blank. Only an approval must be complete.
+    refused = role != "author" and result["decision"] == "revise" and any(c.strip() for c in corrections(result))
+    if role != "author" and not refused:
+        complete = (result["decision"] != "revise" and set(result["sources"]) == {key(d) for d in view["agentDocuments"]}
                 and set(result["parts"]) == set(schema["properties"]["parts"]["properties"])
                 and all(v.strip() for v in [*result["parts"].values(), *result["sources"].values(),
                                         result["coverage"]]))
@@ -525,16 +529,23 @@ def unavailable(study, view):
     return "Cited work unavailable or changed since it was read: " + ", ".join(lost) if lost else None
 
 
+def volume(turn):
+    """A sent turn without a measure still counts. Use a prudent size instead of zero."""
+    usage = turn.get("usage", {})
+    if usage.get("total_tokens"):
+        return usage["total_tokens"]
+    return 0 if turn.get("status") == "failed" and not usage.get("requests") else UNMEASURED
+
+
 def exhausted(study, dispatches):
     """Stop before a turn that would exceed the owner's time or token allowance."""
     state = study.state
     if getattr(study, "deadline", None) is not None and time() + 60 > study.deadline:
         return "time-limit"
     if getattr(study, "tokens", None) is not None:
-        ledger = state["editorial"]
-        used = [t.get("usage", {}).get("total_tokens") or 0 for t in state["turns"]
-                + [t for s in ledger["steps"] + ledger.get("retired", []) for t in s["turns"]]]
-        if sum(used) + dispatches * max(used, default=0) > study.tokens:
+        ledger = state.get("editorial", dict(steps=[]))
+        used = [volume(t) for t in state["turns"] + [t for s in ledger["steps"] + ledger.get("retired", []) for t in s["turns"]]]
+        if sum(used) + dispatches * max(used, default=UNMEASURED) > study.tokens:
             return "token-limit"
     return None
 
