@@ -1,6 +1,6 @@
 # Lac Titicaca
 
-[Catalogue](../../../../../README.md) · [Géographie](../../../../../navigation/geographie/README.md) · [Lacs](../../../../../navigation/geographie/lacs.md)
+Archive du dépôt · Version 1 · [Version actuelle](../../README.md)
 
 Le lac Titicaca est un grand lac de l’Altiplano andin, à cheval sur le Pérou et la Bolivie. Il couvre environ 8 372 km² à quelque 3 812 m d’altitude. Le détroit de Tiquina relie ses deux bassins, très différents par leur profondeur : le Lago Mayor, au nord, et le Lago Menor, au sud. Souvent présenté comme le plus haut lac navigable du monde, le Titicaca doit cette appellation à la navigation commerciale : il existe des lacs plus élevés. 〔1, 2〕
 
@@ -26,11 +26,6 @@ Du côté bolivien, le Katari transporte des eaux usées de l’agglomération d
 
 ## Sources
 
-1. Lake Titicaca - Wikipedia · web-09370df693512cb7 · 2026-12-24 · 8318548984d766d4911068c6edbe46e6be24a6709f3cd8daf617b1499d3ea7f3 — https://en.wikipedia.org/wiki/Lake\_Titicaca
-2. Evidence of microplastics in water and commercial fish from a high-altitude mountain lake (Lake Titicaca) · PMC9653051 · 2026-12-24 · 925b13aad785da484cd8bd5a570e75bd547f7d23068b6c7f60745b6c45769dd9 — https://pmc-oa-opendata.s3.amazonaws.com/PMC9653051.1/PMC9653051.1.xml
-3. Altiplano agricultural origins was a process of economic resilience, not hardship: Isotope chemistry, zooarchaeology, and archaeobotany in the Titicaca Basin, 5.5-3.0 ka · PMC12192108 · 2026-12-24 · 0f12b4d3108f76a9b59253299cb55809d4c603bb7e6249fd61a8ea4b3f58d3e3 — https://pmc-oa-opendata.s3.amazonaws.com/PMC12192108.1/PMC12192108.1.xml
-
-## Versions et données
-
-- [Fiche structurée (JSON)](record.json)
-- [Historique (JSON)](history.json)
+1. Référence remplacée depuis cette version.
+2. Référence remplacée depuis cette version.
+3. Référence remplacée depuis cette version.
