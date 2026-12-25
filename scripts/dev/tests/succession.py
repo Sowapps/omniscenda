@@ -40,7 +40,7 @@ def save(name, value):
 
 
 def launch(*args, **kw):
-    return command('bash', 'tools/dev/adp.sh', *args, **kw)
+    return command('bash', 'scripts/dev/adp.sh', *args, **kw)
 
 
 with tempfile.TemporaryDirectory() as work:
@@ -56,8 +56,8 @@ with tempfile.TemporaryDirectory() as work:
     import pty
     import fcntl
     from concurrent.futures import ThreadPoolExecutor
-    dev = root/'tools/dev'
-    shutil.copytree(SOURCE/'tools/dev',dev,ignore=shutil.ignore_patterns('__pycache__'))
+    dev = root/'scripts/dev'
+    shutil.copytree(SOURCE/'scripts/dev',dev,ignore=shutil.ignore_patterns('__pycache__'))
     (root/'app').mkdir()
     shutil.copy(SOURCE/'app/composer.json',root/'app')
     (root/'.gitignore').write_text('/local/\n')
@@ -126,7 +126,7 @@ with tempfile.TemporaryDirectory() as work:
     assert 'Codex' in launch('--status')
     (state/(plan+'.transferred')).unlink()  # isolated test fixture only
     def race(_):
-        return sp.run(fixture(['bash','tools/dev/adp.sh',*transfer]),cwd=root,
+        return sp.run(fixture(['bash','scripts/dev/adp.sh',*transfer]),cwd=root,
                       env=base,capture_output=True,timeout=15).returncode
     with ThreadPoolExecutor(2) as pool:
         assert sorted(pool.map(race,range(2))) == [0,1]
@@ -139,7 +139,7 @@ with tempfile.TemporaryDirectory() as work:
     assert 'Codex' in launch('--status')
 
     def recover(source,target,plan,confirm):
-        args=['bash','tools/dev/adp.sh','--recover',source,target,plan]
+        args=['bash','scripts/dev/adp.sh','--recover',source,target,plan]
         master,slave=pty.openpty()
         try:
             with sp.Popen(args,cwd=root,env={**base,'CODEX_THREAD_ID':''},
@@ -174,7 +174,7 @@ with tempfile.TemporaryDirectory() as work:
     def terminal(*args):
         """Run the launcher on a real terminal. Return the process and a reader for its output."""
         master,slave=pty.openpty()
-        child=sp.Popen(['bash','tools/dev/adp.sh',*args],cwd=root,env=env,stdin=slave,stdout=slave,stderr=slave,
+        child=sp.Popen(['bash','scripts/dev/adp.sh',*args],cwd=root,env=env,stdin=slave,stdout=slave,stderr=slave,
                        start_new_session=True)
         os.close(slave)
         def finish():
@@ -193,7 +193,7 @@ with tempfile.TemporaryDirectory() as work:
         code,out=terminal(*args)[1]()
         assert code==0,out
         return (Path(work)/'opened').read_text().splitlines()
-    window=['--model','opus','--effort','high','--autocompact','1000000']
+    window=['--settings','{"tui":"default"}','--model','opus','--effort','high','--autocompact','1000000']
     clean='color=unset codex=unset claude=unset'
     # The holder's history is lost: refuse, never continue with an empty conversation.
     code,out=terminal()[1]()
@@ -281,11 +281,51 @@ with tempfile.TemporaryDirectory() as work:
             assert finish()[0]==0 and not (Path(work)/'opened').exists()
         assert quiet('list-panes','-a','-F','#{session_name}').splitlines()==['lead','other']
         quiet('kill-session','-t','=lead')
-        # From the shell that holds the client, attaching would nest the session in itself.
-        inner=shlex.join(running)+' & sleep 1; bash tools/dev/adp.sh; echo "code=$?"; sleep 60'
-        sp.run([*tmux,'new-session','-d','-s','same','-c',str(root),inner],env=env,check=True)
-        shown=until(lambda:(text:=quiet('capture-pane','-p','-t','=same:')) and 'code=' in text and text)
-        assert 'type fg' in shown and 'code=1' in shown and not (Path(work)/'opened').exists()
+        # A client suspended in this terminal comes back with the same command, as often as needed.
+        sp.run([*tmux,'new-session','-d','-s','same','-c',str(root),'bash --norc --noprofile -i'],env=env,check=True)
+        def clients():
+            return [int(p) for p in sp.run(['pgrep','-f','^'+str(Path(work)/'claude')+' .*'+new],
+                                           capture_output=True,text=True).stdout.split()]
+        def status(pid):
+            return Path('/proc',str(pid),'stat').read_text().rpartition(')')[2].split()
+        def front(pid):
+            return status(pid)[0]!='T' and status(pid)[2]==status(pid)[5]
+        def keys(*args):
+            quiet('send-keys','-t','=same:',*args)
+        keys(shlex.join(running),'Enter')
+        first,=until(clients)
+        until(lambda:front(first))
+        keys('C-z')
+        until(lambda:status(first)[0]=='T')
+        for _ in range(2):
+            keys('bash scripts/dev/adp.sh','Enter')
+            until(lambda:front(first))
+            keys('C-z')
+            until(lambda:status(first)[0]=='T' and status(first)[5]==quiet('display-message','-p','-t','=same:','#{pane_pid}'))
+        # From another terminal, the suspended client is continued and shown.
+        child,finish=terminal()
+        until(lambda:front(first) and quiet('list-clients','-F','#{client_session}')=='same')
+        quiet('detach-client','-s','same')
+        assert finish()[0]==0
+        # The client opened last wins over an older one left suspended.
+        keys('C-z')
+        until(lambda:status(first)[0]=='T')
+        time.sleep(.3)
+        keys(shlex.join(running),'Enter')
+        second=until(lambda:next((p for p in clients() if p!=first),None))
+        until(lambda:front(second))
+        keys('C-z')
+        until(lambda:status(second)[0]=='T')
+        keys('bash scripts/dev/adp.sh','Enter')
+        until(lambda:front(second))
+        assert status(first)[0]=='T' and len(clients())==2 and not (Path(work)/'opened').exists()
+        # From another window of the same session, select the client instead of nesting it.
+        until(lambda:front(second))
+        quiet('new-window','-t','=same:','-c',str(root),'bash --norc --noprofile -i')
+        keys('bash scripts/dev/adp.sh','Enter')
+        until(lambda:quiet('display-message','-p','-t','=same:','#{pane_current_command}')=='claude')
+        for pid in (first,second):
+            os.kill(pid,9)
         quiet('kill-session','-t','=same')
         until(lambda:sp.run(['pgrep','-f',new],capture_output=True).returncode)
         sessions=Path(work)/'.claude/sessions'

@@ -4,6 +4,7 @@
 import fcntl
 import hashlib
 import re
+import shlex
 from contextlib import contextmanager
 from datetime import datetime, timezone
 import json
@@ -196,7 +197,16 @@ def live(client, thread, project):
             (doubtful if answer is None else found).append(int(process.name))
     if doubtful and not found:
         raise ValueError('Cannot identify the conversation of '+client+' process '+str(doubtful[0])+'. Check it first.')
-    return found
+    # Prefer the client opened last when an older one was left suspended.
+    return sorted(found, key=lambda pid: int((fields(pid) or ['0']*20)[19]), reverse=True)
+
+
+def fields(pid):
+    """Read the kernel status of a process, starting with its state. Empty when it is gone."""
+    try:
+        return Path('/proc',str(pid),'stat').read_text().rpartition(')')[2].split()
+    except OSError:
+        return []
 
 
 def rejoin(directory, client, thread):
@@ -204,6 +214,12 @@ def rejoin(directory, client, thread):
     clients = live(client, thread, directory.parents[1])
     if not clients:
         return None
+    if set(clients) & set(lineage(os.getpid())):
+        raise ValueError('This command runs inside the session it would open.')
+    for pid in clients:
+        # Same terminal: the client is suspended or in the background. Bring it back.
+        if fields(pid)[3:5] == fields(os.getpid())[3:5]:
+            return [sys.executable,'-IB',str(ROOT/'scripts/dev/agents/foreground.py'),str(pid)]
     servers = [*Path(os.getenv('TMUX_TMPDIR') or '/tmp', 'tmux-'+str(os.getuid())).glob('*'), *directory.glob('*.sock')]
     for socket in servers:
         try:
@@ -214,15 +230,19 @@ def rejoin(directory, client, thread):
         except (OSError, sp.TimeoutExpired):
             continue
         panes = {int(line.split()[0]): line.split()[1:] for line in listed.stdout.splitlines()}
-        target = next((panes[p] for pid in clients for p in lineage(pid) if p in panes), None)
-        if target is None:
+        pid, shell = next(((pid, p) for pid in clients for p in lineage(pid) if p in panes), (None, None))
+        if pid is None:
             continue
+        target = panes[shell]
+        # Suspended in another terminal, whose shell is waiting for a command: continue it from there.
+        status = fields(pid)
+        wake = (['send-keys','-t',target[1],'C-u',shlex.join(['bash',str(ROOT/'scripts/dev/adp.sh')]),'Enter',';']
+                if status and status[0] == 'T' and status[5] == str(shell) else [])
         here = next((panes[p] for p in lineage(os.getpid()) if p in panes), None)
         if here and here[0] == target[0]:
-            raise ValueError('Session already open in this terminal. If it is suspended, type fg.' if here == target
-                             else 'Session already open in pane '+target[1]+' of this tmux session.')
+            return ['tmux','-S',str(socket),*wake,'select-window','-t',target[1],';','select-pane','-t',target[1]]
         os.environ.pop('TMUX', None)
-        return ['tmux','-S',str(socket),'attach-session','-t',target[1]]
+        return ['tmux','-S',str(socket),*wake,'attach-session','-t',target[1]]
     raise ValueError('Session already open outside tmux. Return to its terminal.')
 
 
@@ -240,7 +260,8 @@ def claude_command(directory, thread):
             raise ValueError('Saved conversation missing. Restore it before opening this client.')
         start = ['--session-id',thread]
     # A resumed conversation can still carry an earlier name.
-    return ['claude', *start, '--name', title('claude'), *claude_options(directory,thread)]
+    # Keep the terminal's own scrollback, whatever the account prefers elsewhere.
+    return ['claude', *start, '--name', title('claude'), '--settings', '{"tui":"default"}', *claude_options(directory,thread)]
 
 
 def operator_shell():
@@ -430,7 +451,7 @@ def transfer(directory, old, new, plan, *, recover=False):
                 or record['model'] != 'Claude Opus 5.6' or record['effort'] != 'high'):
             raise ValueError('Verify client readiness and routing')
         git('cat-file', '-e', 'HEAD:notes/handover/'+plan+'.md')
-        sp.run([sys.executable,'-IB',ROOT/'tools/dev/agents/continuity.py'],check=True,cwd=ROOT)
+        sp.run([sys.executable,'-IB',ROOT/'scripts/dev/agents/continuity.py'],check=True,cwd=ROOT)
         if capacity.report()['active']:
             raise ValueError('Remaining engineering assignments')
         inventory(directory/(plan+'.files'))

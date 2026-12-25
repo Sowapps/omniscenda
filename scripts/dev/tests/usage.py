@@ -19,7 +19,7 @@ class UsageTest(unittest.TestCase):
         self.addCleanup(scratch.cleanup)
         self.root = Path(scratch.name)
         self.state = self.root / 'local/state/waves'
-        self.script = self.root / 'tools/dev/agents/usage.py'
+        self.script = self.root / 'scripts/dev/agents/usage.py'
         self.script.parent.mkdir(parents=True)
         shutil.copyfile(SCRIPT, self.script)
 

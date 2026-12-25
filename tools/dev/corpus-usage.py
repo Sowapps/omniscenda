@@ -78,7 +78,7 @@ def ingest(db, scope, channel, item, data):
 def snapshot(source):
     try:
         if source == "supervisor":
-            sys.path.insert(0, str(ROOT / "tools/dev/agents"))
+            sys.path.insert(0, str(ROOT / "scripts/dev/agents"))
             from quota import observe
             return observe("codex", "checkpoint", 0)["windows"] or None
         sys.path.insert(0, str(ROOT / "app/bin"))

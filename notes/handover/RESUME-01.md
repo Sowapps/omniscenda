@@ -6,7 +6,7 @@ Follows [the succession checkpoint](SUCCESSION-01.md), kept as a dated snapshot.
 
 Main **eb1efbc**, [PR 92 to PR 100](https://github.com/Sowapps/omniscenda/pull/100).
 
-- Claude supervises the project as ADP OS. The [launcher](../../tools/dev/agents/README.md) opens the holder, or the client the operator names, which then becomes the holder.
+- Claude supervises the project as ADP OS. The [launcher](../../scripts/dev/agents/README.md) opens the holder, or the client the operator names, which then becomes the holder.
 - OS can research, write, review and validate with [Claude or Codex](../../app/manual/provider.md). Codex stays the default.
 - [A fact that remains to be found](../../docs/specifications/current/acquisition.md#deferred-facts) is explained in the article and no longer blocks it. A cited page that redirects is recognized at its final address.
 

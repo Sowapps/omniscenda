@@ -36,7 +36,7 @@ Use the original identifier within its own register. F here means the founder ca
 
 | ID | Nature and intent | Evidence or open scope |
 |---|---|---|
-| F26 | Distribute work and explain when | [Agent tools](../../tools/dev/agents/README.md) and scoped review. Record complementary ownership and independent review. |
+| F26 | Distribute work and explain when | [Agent tools](../../scripts/dev/agents/README.md) and scoped review. Record complementary ownership and independent review. |
 | F27 | Resume after context loss including supervision | Require a handoff, sources, revision and unresolved decisions. Test a fresh restart. |
 | F28 | Declared local and remote AI resources | Verify each environment. Availability and authority can change. |
 | F29 | Delegate tool selection | Prefer existing tools. Document needs, permissions and costs for additions. |

@@ -76,7 +76,7 @@ def probe(port, origin):
     get("/", 403, tls=False)
     get("/", 403, host="other.invalid")
     get("/", 403, headers={"Origin": "https://other.invalid"})
-    for private_path in ("/local/adp.sh", "/tools/dev/adp.sh", "/docs/specifications/current/README.md",
+    for private_path in ("/local/AGENTS.md", "/scripts/dev/adp.sh", "/docs/specifications/current/README.md",
                          "/bin/console", "/composer.json"):
         get(private_path, 404)
     if not restricted:
