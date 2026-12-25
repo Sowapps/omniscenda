@@ -111,6 +111,29 @@
       }
     }
   },
+  "article-8118330c9ed2576b8c991f21": {
+    "digest": "2bf2f3b7f9787cfcf59e0cf8a2b85f46057453406e5046ef991f6e93b7f99720",
+    "documents": {
+      "1": {
+        "fr": {
+          "sha256": "9e6aeb0876e3d4a715712d41f5b1f5ebe5efe656abd8a30a10e17a668c4629f4",
+          "links": {
+            "../../../../../README.md": [
+              "catalogue"
+            ],
+            "record.json": [
+              "technical",
+              "article-8118330c9ed2576b8c991f21"
+            ],
+            "history.json": [
+              "history",
+              "article-8118330c9ed2576b8c991f21"
+            ]
+          }
+        }
+      }
+    }
+  },
   "article-9d81e5d303a64048913fb6d1": {
     "digest": "560f5382a6e9e12c2650b7e1fe049e2b685d41c4d12d2caf4015b4e13e9191e7",
     "documents": {
