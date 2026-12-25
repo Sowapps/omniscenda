@@ -104,6 +104,8 @@ def main():
     parser.add_argument("--editorial-budget", type=int, default=0,
                         help="Separate total allowance for independent opinions and corrections.")
     parser.add_argument("--replace-attempt", help="Explicitly replace one unresolved editorial attempt, or any of them.")
+    parser.add_argument("--dossier", type=Path, help="Stopped private study of the same clinical subject, used as leads.")
+    parser.add_argument("--clinical", action="store_true", help="Apply the clinical rules to a published medical article.")
     parser.add_argument("--deadline", type=int, help="Stop live editorial work at this epoch second.")
     parser.add_argument("--tokens", type=int, help="Stop live editorial work before this total volume.")
     parser.add_argument("--authorized-total", type=int)
@@ -150,6 +152,21 @@ def allow(study, args, replacement):
     study.deadline, study.tokens = getattr(args, "deadline", None), getattr(args, "tokens", None)
     require(study.tokens is None or study.tokens > 0, "Invalid token allowance.")
     study.library = Library()
+
+
+def continue_clinical(study, args):
+    """Bind the clinical rules and the leads before the first draft. They never change afterwards."""
+    path = getattr(args, "dossier", None)
+    if path is None and not getattr(args, "clinical", False):
+        require("clinical" not in study.state, "Resume with the clinical rules of this study.", 409)
+        return
+    from storage_path import storage_path
+    from v1_clinical import continuation, standing
+    require((path is None) == bool(args.revision), "A stopped study creates a new article. Another article has no dossier.", 409)
+    binding = standing() if path is None else continuation(read_private(storage_path(path)), args.title)
+    if not study.state["turns"] and "clinical" not in study.state:
+        study.save(clinical=binding)
+    require(study.state.get("clinical") == binding, "Different clinical dossier.", 409)
 
 
 def dispatch(args, home, commission, single_creation, budget, replacement, incident):
@@ -227,6 +244,7 @@ def dispatch(args, home, commission, single_creation, budget, replacement, incid
                   and not study.state.get("budgetAmendments"))):
             from v1_agent_research import acquire
             allow(study, args, replacement)
+            continue_clinical(study, args)
             require(not args.revision or args.review_original, "Confirm the current original.", 403)
             receipt = acquire(study, team, config, preview=args.action == "preview-agent",
                               check=args.action == "check-agent", editorial_budget=budget)

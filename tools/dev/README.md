@@ -150,7 +150,7 @@ The suites use disposable data and do not measure production storage performance
 
 Results are emitted in order even when suites finish out of order. To save
 both passing and failing results in a single ordered log, redirect stdout
-and stderr together with `> verify.log 2>&1`. A failed suite or a 120-second
+and stderr together with `> verify.log 2>&1`. A failed suite or a 240-second
 suite timeout makes the verifier exit nonzero. The verifier still reports
 the other selected results and removes its temporary files.
 
