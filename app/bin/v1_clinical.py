@@ -15,6 +15,9 @@ RECOGNIZED = (
     "frontiersin.org", "mdpi.com", "wiley.com", "sciencedirect.com", "elsevier.com", "annals.org", "acpjournals.org",
     "msdmanuals.com", "merckmanuals.com", "orpha.net")
 
+# A learned society is commissioned as a general subject. It keeps every clinical rule below.
+COMMISSIONS = ("health", "general")
+
 COMMON = (
     " This is a clinical subject for general readers. It informs and never advises: no instruction to start, change or stop "
     "a treatment, no personal conduct, no reassurance about a symptom. Only health authorities, learned societies and "
@@ -50,7 +53,7 @@ def standing():
 def continuation(prior, title):
     """Turn a stopped study into leads. Its notes, verdicts and drafts are not carried over."""
     commission = (prior.get("brief") or {}).get("commission") or {}
-    require(commission.get("domain") == "health", "Not a clinical commission.", 409)
+    require(commission.get("domain") in COMMISSIONS, "Not a clinical commission.", 409)
     require(prior.get("title") == title and prior.get("target", {}).get("revision") == 0 and prior.get("phase") == "held"
             and all(t["status"] in ("done", "failed") for t in prior["turns"]), "Not a stopped study of this subject.", 409)
     addresses = [n["url"] for n in prior.get("notes", [])]

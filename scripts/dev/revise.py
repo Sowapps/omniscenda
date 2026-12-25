@@ -80,13 +80,14 @@ def group(identifier):
 
 def stopped(title):
     """Find the earlier private study of a clinical subject that never reached publication."""
+    from v1_clinical import COMMISSIONS
     from v1_investigation import read_private
     need(all(plain(row["title"]) != plain(title) for row in catalogue()), "this article is already published, name its title alone")
     found = []
     for path in (ROOT / "app/var").glob("*/research/study-*.json"):
         study = read_private(path)
         if plain(study["title"]) == plain(title) and study["target"]["revision"] == 0 and study["phase"] == "held" \
-                and ((study.get("brief") or {}).get("commission") or {}).get("domain") == "health":
+                and ((study.get("brief") or {}).get("commission") or {}).get("domain") in COMMISSIONS:
             found.append((len(study["turns"]), str(path), study))
     need(found, "no published article and no stopped clinical study has this exact title")
     _, path, study = max(found, key=lambda row: row[:2])
