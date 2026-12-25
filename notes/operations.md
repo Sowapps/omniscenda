@@ -1,10 +1,10 @@
 # Supervisor succession and recovery
 
-See the [supervisor launcher](../tools/dev/agents/README.md) for client controls.
+See the [supervisor launcher](../scripts/dev/agents/README.md) for client controls.
 
 ## Authority and transfer
 
-The operator approves scope and authorizes every transfer. Naming a client in the [launcher](../tools/dev/agents/README.md) is that authorization. One supervisor owns
+The operator approves scope and authorizes every transfer. Naming a client in the [launcher](../scripts/dev/agents/README.md) is that authorization. One supervisor owns
 the project at a time. Quota loss, a missing session or access to a checkout
 never promotes a successor.
 
@@ -40,7 +40,7 @@ Reconcile existing work before dispatching anything.
 | --- | --- |
 | Paused campaign | Confirm its commission, knowledge version, remaining budget and pending reviews. Preserve the allocation. A pause is not permission to resume. |
 | Finished mission | Compare the receipt, lock, report and exact diff. A successful exit is not approval. |
-| Codex mission without final supervisor status | Run `python3 -B tools/dev/agents/launch-wave.py reconcile NUMBER`. |
+| Codex mission without final supervisor status | Run `python3 -B scripts/dev/agents/launch-wave.py reconcile NUMBER`. |
 | Interrupted Claude mission | No reconciliation command is documented. Inspect the available evidence including provider usage, lock and terminal report. Escalate unresolved effects. |
 | Missing terminal receipt | Treat completion as unproven. Keep the debit and do not retry automatically. |
 | Known failed mission | Verify the digest, evidence, work directory and absence of external effects before using `--retry-failed`. |
@@ -75,4 +75,4 @@ reviewed. Only the operator's mandate confers authority.
 
 See [governance](../docs/governance/README.md),
 [acquisition scenarios](../docs/governance/acquisition.md) and
-[mission recovery](../tools/dev/agents/README.md).
+[mission recovery](../scripts/dev/agents/README.md).

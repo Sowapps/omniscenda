@@ -1,0 +1,37 @@
+# Supervision scripts
+
+Run from the repository root. Everything the operator or the supervisor launches to open, check or hand over the project is tracked here. Adapted from the SoHub development guide at b76a18a.
+
+| Command | Purpose and limits |
+| --- | --- |
+| `scripts/dev/adp.sh` | Open the current holder. Return to the session if it is already open, continue it if it is suspended, otherwise resume its saved conversation |
+| `scripts/dev/adp.sh claude` or `codex` | Open that client and make it the holder. Operator only |
+| `scripts/dev/adp.sh --status` | Name the holder without opening a client |
+| `python3 -IB scripts/dev/agents/capacity.py` | Check the host resources before an assignment |
+| `python3 -IB scripts/dev/agents/quota.py codex checkpoint` | Record the account windows. Use `claude` for the other client |
+| `python3 -IB scripts/dev/agents/launch-wave.py status` | List assignments and their results |
+| `python3 -IB scripts/dev/agents/usage.py` | Report the measured use of assignments |
+
+The launcher works from any directory and through a link. It is the only command the operator needs. Read [supervision and assignments](agents/README.md) for its states, the planned transfer and delegated work. Read [mission usage](agents/usage.md) for the measurements. Catalogue, Git and documentation tools stay in [tools/dev](../../tools/dev/README.md).
+
+## Maintaining the scripts
+
+- Track every script the operator uses, with its test and this table, in the same change. Never hand over a file from `local/` or an unpublished branch.
+- Keep one launcher. Extend `adp.sh` when a state is missing instead of adding another script.
+- When a script refuses, it must name the cause. If it can resolve the situation itself, it does so instead of giving instructions.
+- Put a one-off step in a short readable script under `local/`. Remove it when the work ends.
+- Compare with the SoHub scripts and guide when either project changes its launcher, and record the compared revision above.
+
+## Checks
+
+| Command | Coverage |
+| --- | --- |
+| `python3 -IB scripts/dev/tests/succession.py` | Holder change, every open, suspended, saved or lost session state, transfer and recovery |
+| `python3 -IB scripts/dev/tests/supervisor.py` | First launch, concurrent rejection, resume and absence of a private launcher |
+| `python3 -IB scripts/dev/tests/mission.py` | Assignment isolation, locks and receipts |
+| `python3 -IB scripts/dev/tests/coordinator.py` | Terminal sessions, deadline and quota stop |
+| `python3 -IB scripts/dev/tests/recovery.py` | Reconciliation after a lost coordinator |
+| `python3 -IB scripts/dev/tests/claude-review.py` | Bounded Claude review |
+| `python3 -IB scripts/dev/tests/telemetry.py` and `usage.py` | Usage records and reports |
+
+They use disposable clients and contact no provider. Run them together. Each finishes within a minute.

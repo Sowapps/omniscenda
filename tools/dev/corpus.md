@@ -132,7 +132,7 @@ For a proposal spanning several routes, inspect A30 before resuming the [ordinar
 
 ## Observe quota and usage
 
-For independently supervised engineering sessions, use the [mission receipt report](agents/usage.md). Keep those observations separate from application attempts.
+For independently supervised engineering sessions, use the [mission receipt report](../../scripts/dev/agents/usage.md). Keep those observations separate from application attempts.
 
 Use a distinct stable instance label and the actual job identifier. The
 monitor is optional. It cannot commission or settle a job. Protect its

@@ -41,12 +41,12 @@ for tool in ("git", "bash", "php", "composer"):
 check("PHP CLI 8.4.1+", output("php", "-r", "echo (int)(PHP_VERSION_ID >= 80401);") == "1")
 check("Git checkout", output("git", "rev-parse", "--show-toplevel") == str(ROOT))
 check("Git author", all(output("git", "config", k) for k in ("user.name", "user.email")))
-check("Local state excluded", output("git", "check-ignore", "local/adp.sh") == "local/adp.sh"
+check("Local state excluded", output("git", "check-ignore", "local/AGENTS.md") == "local/AGENTS.md"
       and not output("git", "ls-files", "local/"))
 check("Writable checkout", os.access(ROOT, os.W_OK))
 if args.agents or args.access:
     check("tmux for Codex assignments", shutil.which("tmux"))
-    options = runpy.run_path(str(DEV / "agents/codex-options.py"))["options"]
+    options = runpy.run_path(str(ROOT / "scripts/dev/agents/codex-options.py"))["options"]
     check("Codex", output("codex", "--version"))
     for mode in ("exec", "resume", ""):
         try:
@@ -68,7 +68,7 @@ if args.access:
 if args.claude:
     version = output("claude", "--version")
     check("Claude", version)
-    native = runpy.run_path(str(DEV / "agents/claude-options.py"))["options"]
+    native = runpy.run_path(str(ROOT / "scripts/dev/agents/claude-options.py"))["options"]
     required = {flag for flag in native() + native(dict(model="", effort="")) if flag.startswith("--")}
     help_text = output("claude", "--help") if version else ""
     declared = set(re.findall(r"^[ \t]*(?:-\w,[ \t]+)?(--[a-z][a-z0-9-]*)(?=[\s,=]|$)",

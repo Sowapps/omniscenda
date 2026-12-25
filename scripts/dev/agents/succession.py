@@ -4,12 +4,14 @@
 import fcntl
 import hashlib
 import re
+import shlex
 from contextlib import contextmanager
 from datetime import datetime, timezone
 import json
 import os
 from pathlib import Path
 import shutil
+import signal
 import stat
 import subprocess as sp
 import sys
@@ -196,7 +198,19 @@ def live(client, thread, project):
             (doubtful if answer is None else found).append(int(process.name))
     if doubtful and not found:
         raise ValueError('Cannot identify the conversation of '+client+' process '+str(doubtful[0])+'. Check it first.')
-    return found
+    # Prefer a client in use, then the one opened last. A suspended one must not come back beside it.
+    def rank(pid):
+        status = fields(pid) or ['T']+['0']*19
+        return status[0] != 'T', int(status[19])
+    return sorted(found, key=rank, reverse=True)
+
+
+def fields(pid):
+    """Read the kernel status of a process, starting with its state. Empty when it is gone."""
+    try:
+        return Path('/proc',str(pid),'stat').read_text().rpartition(')')[2].split()
+    except OSError:
+        return []
 
 
 def rejoin(directory, client, thread):
@@ -204,6 +218,12 @@ def rejoin(directory, client, thread):
     clients = live(client, thread, directory.parents[1])
     if not clients:
         return None
+    if set(clients) & set(lineage(os.getpid())):
+        raise ValueError('This command runs inside the session it would open.')
+    pid = clients[0]
+    # Same terminal: the client is suspended or in the background. Bring it back.
+    if fields(pid)[3:5] == fields(os.getpid())[3:5]:
+        return [sys.executable,'-IB',str(ROOT/'scripts/dev/agents/foreground.py'),str(pid)]
     servers = [*Path(os.getenv('TMUX_TMPDIR') or '/tmp', 'tmux-'+str(os.getuid())).glob('*'), *directory.glob('*.sock')]
     for socket in servers:
         try:
@@ -214,16 +234,35 @@ def rejoin(directory, client, thread):
         except (OSError, sp.TimeoutExpired):
             continue
         panes = {int(line.split()[0]): line.split()[1:] for line in listed.stdout.splitlines()}
-        target = next((panes[p] for pid in clients for p in lineage(pid) if p in panes), None)
-        if target is None:
+        shell = next((p for p in lineage(pid) if p in panes), None)
+        if shell is None:
             continue
+        target = panes[shell]
+        # Suspended in another terminal: show it and say what to do. Never type anything there.
+        status = fields(pid)
+        waiting = status and status[0] == 'T' and status[2] != status[5]
+        notice = [';','display-message','-d','20000','-t',target[1],
+                  'Session suspended in this terminal. Run scripts/dev/adp.sh here to continue it.'] if waiting else []
+        # Stopped in the foreground of its own terminal, without any shell to continue it.
+        if status and status[0] == 'T' and status[2] == status[5]:
+            os.killpg(int(status[2]), signal.SIGCONT)
         here = next((panes[p] for p in lineage(os.getpid()) if p in panes), None)
         if here and here[0] == target[0]:
-            raise ValueError('Session already open in this terminal. If it is suspended, type fg.' if here == target
-                             else 'Session already open in pane '+target[1]+' of this tmux session.')
+            return ['tmux','-S',str(socket),'select-window','-t',target[1],';','select-pane','-t',target[1],*notice]
         os.environ.pop('TMUX', None)
-        return ['tmux','-S',str(socket),'attach-session','-t',target[1]]
-    raise ValueError('Session already open outside tmux. Return to its terminal.')
+        return ['tmux','-S',str(socket),'attach-session','-t',target[1],*notice]
+    raise ValueError('Session already open outside tmux'+place(pid)+'. Return to that terminal, or close it there and run this command again.')
+
+
+def place(pid):
+    """Name the terminal of a process, so the operator never has to search for it."""
+    try:
+        name = os.readlink('/proc/'+str(pid)+'/fd/0')
+    except OSError:
+        name = ''
+    since = sp.run(['ps','-o','lstart=','-p',str(pid)], capture_output=True, text=True, env=dict(os.environ, LC_ALL='C')).stdout.strip()
+    return ((' in terminal '+name.removeprefix('/dev/') if name.startswith(('/dev/pts/','/dev/tty')) else '')
+            + ' (process '+str(pid)+(', opened '+since if since else '')+')')
 
 
 def claude_command(directory, thread):
@@ -240,7 +279,8 @@ def claude_command(directory, thread):
             raise ValueError('Saved conversation missing. Restore it before opening this client.')
         start = ['--session-id',thread]
     # A resumed conversation can still carry an earlier name.
-    return ['claude', *start, '--name', title('claude'), *claude_options(directory,thread)]
+    # Keep the terminal's own scrollback, whatever the account prefers elsewhere.
+    return ['claude', *start, '--name', title('claude'), '--settings', '{"tui":"default"}', *claude_options(directory,thread)]
 
 
 def operator_shell():
@@ -430,7 +470,7 @@ def transfer(directory, old, new, plan, *, recover=False):
                 or record['model'] != 'Claude Opus 5.6' or record['effort'] != 'high'):
             raise ValueError('Verify client readiness and routing')
         git('cat-file', '-e', 'HEAD:notes/handover/'+plan+'.md')
-        sp.run([sys.executable,'-IB',ROOT/'tools/dev/agents/continuity.py'],check=True,cwd=ROOT)
+        sp.run([sys.executable,'-IB',ROOT/'scripts/dev/agents/continuity.py'],check=True,cwd=ROOT)
         if capacity.report()['active']:
             raise ValueError('Remaining engineering assignments')
         inventory(directory/(plan+'.files'))

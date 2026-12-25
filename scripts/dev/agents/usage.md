@@ -4,9 +4,9 @@ The read-only CLI summarizes engineering mission receipts on the development
 host. Use it from the checkout that owns the wave state.
 
 ```sh
-python3 -IB tools/dev/agents/usage.py
-python3 -IB tools/dev/agents/usage.py --issue 123
-python3 -IB tools/dev/agents/usage.py --issue 123 --item item_7
+python3 -IB scripts/dev/agents/usage.py
+python3 -IB scripts/dev/agents/usage.py --issue 123
+python3 -IB scripts/dev/agents/usage.py --issue 123 --item item_7
 ```
 
 The CLI reads `local/state/waves/NUM/history.jsonl` relative to its checkout.
@@ -102,15 +102,15 @@ explicit zero. Do not infer occupancy from accumulated input or from the
 context window size. Neither the supervising conversation nor other provider
 clients are measured by this stream.
 
-Run the offline checks with `python3 -IB tools/dev/tests/usage.py`. They copy
+Run the offline checks with `python3 -IB scripts/dev/tests/usage.py`. They copy
 the CLI into a temporary checkout with synthetic histories. Also run
-`python3 -IB tools/dev/tests/telemetry.py` for stream and coordinator checks.
+`python3 -IB scripts/dev/tests/telemetry.py` for stream and coordinator checks.
 See the [acquisition target](../../../docs/specifications/target/acquisition.md)
 for remaining qualification work.
 
 ## Terminal recovery
 
-Use `python3 -B tools/dev/agents/launch-wave.py reconcile NUMBER` for a stopped
+Use `python3 -B scripts/dev/agents/launch-wave.py reconcile NUMBER` for a stopped
 Codex supervisor with sealed worker evidence. A complete terminal `pending`
 file is eligible when it is an owned regular file and agrees with the current
 mandate and verified client result. The history append may still be missing.
@@ -118,8 +118,8 @@ The command records `reconciled.json` privately alongside `terminal.json` and
 retains the original pending file, status, history and report. Partial, unsafe
 or mismatched pending evidence leaves the attempt unresolved.
 
-`python3 -B tools/dev/agents/launch-wave.py status` can show
+`python3 -B scripts/dev/agents/launch-wave.py status` can show
 `reconciled_client_state` (`exited`, `failed` or `interrupted`) on an interrupted
 supervisor row once it verifies the saved reconciliation for the current
 attempt. Usage totals continue to follow `history.jsonl`. See the
-[current qualification contract](../../../docs/specifications/current/qualification.md).
+[qualification target](../../../docs/specifications/target/qualification.md).

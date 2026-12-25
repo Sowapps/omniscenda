@@ -9,7 +9,19 @@ Start with [the project brief](docs/project/README.md). Use the [documentation i
 - No subagents. An independent development or review session needs a separate authorized assignment, a provider, a pinned revision, a resource budget and an owner. Check actual availability and quota. Never spend extra credits or reset tokens.
 - Invoke scripts through an interpreter. Use native Git events and commands normally. Prefer a deterministic tool over repeated shell procedures. Make retries safe. Check existing work and reconcile uncertain side effects first.
 - Work on a dedicated branch from develop. Record Git status before changes and preserve others' work. Review affected callers, access, data, tests and documentation. No publication or merge beyond the mandate.
-- Keep the application self-contained in app/. Development tools belong under tools/dev/. Credentials, local overrides, generated task state and private evidence stay out of Git. Do not copy client profiles or modify host permissions to resolve a failing test.
+- Keep the application self-contained in app/. The ADP launcher, supervision modules and their tests belong only under scripts/dev/ at the project root, always tracked. Never keep a launcher in local/. Other development tools belong under tools/dev/. Credentials, local overrides, generated task state and private evidence stay out of Git. Do not copy client profiles or modify host permissions to resolve a failing test.
 - Size tasks using [measured operations](docs/governance/README.md#sizing-a-plan). Preserve evidence and rules immediately. A question or remark never authorizes intervention. Analyze first and obtain explicit plan approval before implementation.
 - Preserve actor, outcome and disqualifying counterexample from the original requirement. Run the [acceptance check](docs/governance/README.md#acceptance-before-integration) with an independent review on the candidate before integration.
 - Read [the review procedure](docs/governance/README.md) before delivery. Report the exact checks, omissions, remaining risks and next step. A passing test does not constitute a product or editorial decision.
+
+## Operator presentation
+
+These rules come from the SoHub guide and apply to every message to the operator.
+
+- Write short French reports. Put the important information first and make it stand out. Say what the operator can use, what remains blocked and any decision only they can make. Leave out internal identifiers, role bookkeeping and mechanics.
+- Present a plan in the conversation itself. Open with the objective in one bold sentence. Then give one table row per lot with its name, its observable result including the main refusal or failure case, and its estimated time. Follow with guarantees and exclusions, then current progress and target. End with the total estimated time in bold and the exact approval requested. When revising a plan, say what changed.
+- Give no finish time while a plan is only proposed. During execution give the active assignment count and the estimated finish in each update.
+- Answer each remark received during work in one sentence, record it privately and continue.
+- At closure report the result, actual against estimated time and the reason for any gap, verified results, before and after progress, observed quotas, what remains and the next proposed plan. Mark missing observations.
+- Use Paris time without a timezone label.
+- The operator launches only [scripts/dev/adp.sh](scripts/dev/adp.sh). Never ask them to run another command. Track every script they use, as the [script guide](scripts/dev/README.md) requires.

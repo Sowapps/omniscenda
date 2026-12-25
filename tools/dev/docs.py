@@ -85,7 +85,7 @@ def check(ops, schemas, views):
             errors.append(f"Inconsistent view {view['path']}")
         paths.add(view["path"])
     for directory in [ROOT, DOCS, ROOT / "app", ROOT / "app/manual", ROOT / "app/catalogue",
-                      ROOT / "tools/dev", ROOT / "knowledges"]:
+                      ROOT / "tools/dev", ROOT / "scripts/dev", ROOT / "scripts/dev/agents", ROOT / "knowledges"]:
         for page in directory.glob("**/*.md" if directory == DOCS else "*.md"):
             content = page.read_text()
             if page in recovered:
@@ -133,7 +133,7 @@ if __name__ == "__main__":
     data = base | extensions, load("parameters.json")["operations"], load("views.json")
     if args.action == "check":
         check(*data)
-        subprocess.run([sys.executable, "-IB", ROOT/"tools/dev/agents/continuity.py"], check=True)
+        subprocess.run([sys.executable, "-IB", ROOT/"scripts/dev/agents/continuity.py"], check=True)
     elif args.query:
         find(args.query, *data)
     else:
