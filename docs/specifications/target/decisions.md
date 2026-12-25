@@ -1,5 +1,9 @@
 # Evidence and oversight
 
+## Returning rejected drafts
+
+The operator requires automatic return of rejected writing to its author, including correctable format, citation and numerical errors. An interrupted or uncertain provider call is a technical event. Preserve its identity, cost and draft until reconciled. The two recipients must learn of failures independently. Separate launches are for supervision. Never require operator intervention to route an ordinary correction.
+
 ## Consolidated correction and review
 
 The operator approved combining objections within OS, correcting three previously reviewed articles and measuring the cost of approved delivery. Carry all earlier required changes for a subject across rounds in order, without repeating identical items. Give the author one consolidated assignment, including any technical rejection to repair. Group unsupported numerical tokens by affected part in a single actionable finding. Require a deliberate pass over every section, lead, source and recorded limitation before returning a revision. Ask the next reviewer to check the entire issue list against the revised evidence. Keep the validator independent from earlier votes. Always allow new material errors to be raised, and keep optional elaborations separate. For a new objection explain which error or material gap the reader would otherwise encounter. A further example is required only when it addresses such a gap. Preserve every prior response and charge. Maintain the original inputs of previously issued prompts across upgrades, and give technical rejection details to the replacement author. Preserve the latest reason for that exact candidate through intervening interrupted replacements.

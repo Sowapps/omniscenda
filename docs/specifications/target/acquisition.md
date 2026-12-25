@@ -1,5 +1,11 @@
 # Acquisition policy and scale
 
+## Resuming live editorial work
+
+For dedicated live investigations return writing defects to the author with reasons. A mechanical writing defect takes precedence over a new model review. A correction can use the next authorized call even if no capacity remains for a subsequent opinion. Resume from that exact draft. Require fresh independent judgments on every changed candidate. Preserve all earlier costs and decisions. Detect non-progress without turning a repeated defect into editorial approval or an irreversible refusal.
+
+An infrastructure failure can interrupt work until repaired. Report it to both the supervisor and the operator. Retain the incident through a notification outage, reconcile uncertain dispatches and resume without repeating accepted work. Distinguish resource waits from faults. When resources return, continue supervised work within its mandate. A grant expiry during a published pilot audit must be recoverable through the existing bounded owner decision for that precise commission and unchanged published revision. Preserve normal restrictions on completed, changed or revoked work. Exercise the full path with disposable failures before live use.
+
 ## Correction cost and continuity
 
 Resume the three existing general commissions from their independent reviews. Measure actual calls, elapsed time, token use and available context telemetry per role and article. Preserve a cumulative budget across restarts. Synchronize only approved revisions. Verify older dossiers and both unchanged and changed citation text before spending a new call. Keep release, review, and remaining objections distinct.
