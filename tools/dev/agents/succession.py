@@ -137,27 +137,51 @@ def lineage(pid):
     return found
 
 
-def live(client, thread):
+def claude_home():
+    return Path(os.getenv('CLAUDE_CONFIG_DIR') or Path.home()/'.claude')
+
+
+def conversation(process, client, project):
+    """Return the conversation a native client serves now, which can differ from its launch arguments."""
+    args = (process/'cmdline').read_bytes().split(b'\0')
+    if Path(os.fsdecode(args[0])).name != client or {b'-p', b'--print', b'exec'} & set(args):
+        return None
+    if client == 'codex':
+        # Codex keeps the history of its open conversation on a descriptor.
+        names = []
+        for link in (process/'fd').iterdir():
+            try:
+                names.append(os.path.basename(os.readlink(link)))
+            except OSError:
+                continue
+        return ' '.join(n for n in names if n.startswith('rollout-')) or ' '.join(os.fsdecode(a) for a in args)
+    record = claude_home()/'sessions'/(process.name+'.json')
+    try:
+        state = json.loads(private(record))
+        if state['procStart'] == (process/'stat').read_text().rpartition(')')[2].split()[19]:
+            return state['sessionId']
+    except (OSError, ValueError, KeyError):
+        pass
+    named = [os.fsdecode(v) for k,v in zip(args,args[1:]) if k in (b'--session-id', b'--resume', b'-r')]
+    if not named and (process/'cwd').resolve() == project:
+        raise ValueError('Cannot identify the conversation of Claude process '+process.name+'. Close it or check it first.')
+    return ' '.join(named)
+
+
+def live(client, thread, project):
     """Find the native client already serving this conversation, however it was started."""
     for process in Path('/proc').glob('[0-9]*'):
         try:
-            if process.stat().st_uid != os.getuid():
-                continue
-            args = (process/'cmdline').read_bytes().split(b'\0')
+            if process.stat().st_uid == os.getuid() and thread in (conversation(process, client, project) or ''):
+                return int(process.name)
         except OSError:
             continue
-        if Path(os.fsdecode(args[0])).name != client:
-            continue
-        pairs = list(zip(args,args[1:]))
-        if (client == 'claude' and any(k in (b'--session-id', b'--resume', b'-r') and v == thread.encode() for k,v in pairs)
-                or client == 'codex' and b'resume' in args and thread.encode() in args):
-            return int(process.name)
     return None
 
 
 def attach(directory, client, thread):
     """Rejoin the open client instead of resuming the same conversation twice."""
-    pid = live(client, thread)
+    pid = live(client, thread, directory.parents[1])
     if pid is None:
         return
     servers = [*Path(os.getenv('TMUX_TMPDIR') or '/tmp', 'tmux-'+str(os.getuid())).glob('*'), *directory.glob('*.sock')]
@@ -175,7 +199,8 @@ def attach(directory, client, thread):
             continue
         here = next((panes[p] for p in lineage(os.getpid()) if p in panes), None)
         if here and here[0] == target[0]:
-            raise ValueError('Session already open in this terminal. If it is suspended, type fg.')
+            raise ValueError('Session already open in this terminal. If it is suspended, type fg.' if here == target
+                             else 'Session already open in pane '+target[1]+' of this tmux session.')
         os.environ.pop('TMUX', None)
         os.execvp('tmux', ['tmux','-S',str(socket),'attach-session','-t',target[1]])
     raise ValueError('Session already open outside tmux. Return to its terminal.')
@@ -183,9 +208,15 @@ def attach(directory, client, thread):
 
 def claude_command(directory, thread):
     """Resume a saved conversation or start the reserved one under the same ID."""
-    saved = any(Path(os.getenv('CLAUDE_CONFIG_DIR') or Path.home()/'.claude','projects').glob('*/'+thread+'.jsonl'))
-    return ['claude', *(['--resume',thread] if saved else ['--session-id',thread,'--name',title('claude')]),
-            *claude_options(directory,thread)]
+    if any((claude_home()/'projects').glob('*/'+thread+'.jsonl')):
+        start = ['--resume',thread]
+    else:
+        # A conversation that has held the project was saved. Never replace a lost one with an empty copy.
+        used = [private(directory/'holder'), *map(private, directory.glob('*.closed.json'))]
+        if any(thread in text for text in used):
+            raise ValueError('Saved conversation missing. Restore it before opening this client.')
+        start = ['--session-id',thread,'--name',title('claude')]
+    return ['claude', *start, *claude_options(directory,thread)]
 
 
 def available(directory, plan):

@@ -166,10 +166,10 @@ with tempfile.TemporaryDirectory() as work:
     stub.mkdir()
     for name in ('claude','codex'):
         (stub/name).write_text('#!/bin/sh\ncase "$*" in *--help) echo "--disable --sandbox SESSION_ID"; exit;; esac\n{ echo "'+name+'"; for a in "$@"; do echo "$a"; done; '
-                               'echo "color=${NO_COLOR-unset} codex=${CODEX_THREAD_ID-unset}"; } > "$HOME/opened"\n')
+                               'echo "color=${NO_COLOR-unset} codex=${CODEX_THREAD_ID-unset} claude=${CLAUDECODE-unset}"; } > "$HOME/opened"\n')
         (stub/name).chmod(0o755)
     env = {**base,'PATH':str(stub)+os.pathsep+os.environ['PATH'],'NO_COLOR':'1','TMUX_TMPDIR':work,'TERM':'xterm'}
-    env.pop('CLAUDECODE',None)
+    env['CLAUDECODE']='1'
 
     def terminal(*args):
         """Run the launcher on a real terminal. Return the process and a reader for its output."""
@@ -194,15 +194,24 @@ with tempfile.TemporaryDirectory() as work:
         assert code==0,out
         return (Path(work)/'opened').read_text().splitlines()
     window=['--model','opus','--effort','high','--autocompact','1000000']
-    clean='color=unset codex=unset'
-    assert opened()==['claude','--session-id',new,'--name','SUP-004 Claude',*window,clean]
+    clean='color=unset codex=unset claude=1'
+    # The holder's history is lost: refuse, never continue with an empty conversation.
+    code,out=terminal()[1]()
+    assert code==1 and 'Saved conversation missing' in out and not (Path(work)/'opened').exists()
+    # A reserved conversation that never held the project starts under its own ID.
+    fresh=str(uuid.uuid4())
+    save('claude-lead.json',dict(thread=fresh,model='opus',effort='high'))
+    save('holder','codex '+old)
+    assert opened('claude')==['claude','--session-id',fresh,'--name','SUP-004 Claude',*window,clean]
+    save('claude-lead.json',dict(thread=new,model='opus',effort='high'))
+    save('holder','claude '+new)
     saved=Path(work)/'.claude/projects/fixture'
     saved.mkdir(parents=True)
     (saved/(new+'.jsonl')).write_text('{}')
     for args in ((),('claude',)):
         assert opened(*args)==['claude','--resume',new,*window,clean]
     standby=opened('codex')
-    assert standby[:2]==['codex','resume'] and old in standby
+    assert standby[:2]==['codex','resume'] and old in standby and standby[-1].endswith('claude=unset')
 
     tmux=['tmux','-L','test','-f','/dev/null']
     running=[str(Path(work)/'claude'),'-c','import time;time.sleep(60)','--session-id',new]
@@ -233,13 +242,36 @@ with tempfile.TemporaryDirectory() as work:
         assert 'type fg' in shown and 'code=1' in shown and not (Path(work)/'opened').exists()
         quiet('kill-session','-t','=same')
         until(lambda:sp.run(['pgrep','-f',new],capture_output=True).returncode)
-        with sp.Popen(running) as outside:
-            try:
-                until(lambda:Path('/proc',str(outside.pid),'cmdline').read_bytes().count(new.encode()))
-                code,out=terminal()[1]()
-                assert code==1 and 'outside tmux' in out and not (Path(work)/'opened').exists()
-            finally:
-                outside.kill()
+        sessions=Path(work)/'.claude/sessions'
+        sessions.mkdir()
+        idle='import time;time.sleep(60)'
+        history=Path(work)/('rollout-test-'+old+'.jsonl')
+        history.write_text('')
+        # Launch arguments, conversation recorded by the client, launcher arguments, result.
+        for client,args,serves,call,message in [
+                ('claude',['--session-id',new],None,(),'outside tmux'),
+                ('claude',['--continue'],new,(),'outside tmux'),
+                ('claude',['--session-id',new],str(uuid.uuid4()),(),None),
+                ('claude',['--continue'],None,(),'Cannot identify'),
+                ('claude',['-p','--resume',new],None,(),None),
+                ('codex',[],old,('codex',),'outside tmux'),
+                ('codex',['exec','resume',old],None,('codex',),None)]:
+            (Path(work)/'opened').unlink(missing_ok=True)
+            script='f=open('+repr(str(history))+');'+idle if client=='codex' and serves else idle
+            with sp.Popen([str(Path(work)/client),'-c',script,*args],cwd=root) as outside:
+                record=sessions/(str(outside.pid)+'.json')
+                try:
+                    time.sleep(.3)
+                    if client=='claude' and serves:
+                        born=Path('/proc',str(outside.pid),'stat').read_text().rpartition(')')[2].split()[19]
+                        record.write_text(json.dumps(dict(sessionId=serves,procStart=born)))
+                        record.chmod(0o600)
+                    code,out=terminal(*call)[1]()
+                    assert (code==1 and message in out) if message else code==0,(args,serves,out)
+                    assert (Path(work)/'opened').exists()==(message is None)
+                finally:
+                    outside.kill()
+                    record.unlink(missing_ok=True)
     finally:
         quiet('kill-server')
     save('claude-lead.json',dict(thread=new,model='opus',effort='low'))
