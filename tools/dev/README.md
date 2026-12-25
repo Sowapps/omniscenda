@@ -65,7 +65,8 @@ Offline checks use synthetic data and a disposable bare remote. Run `python3 -IB
 | `python3 -IB tools/dev/check-host.py --agents` | Local binaries, client options and checkout. Add --access for GitHub write grant and client login. Use --claude to check its native review and quota options. |
 | `python3 -IB tools/dev/tests/host-clients.py` | Exercise client prerequisite checks without a live call. |
 | `python3 -IB tools/dev/tests/role-boundaries.py` | Test the mailbox and delegated role contracts with synthetic files and intercepted processes. |
-| `python3 -IB tools/dev/tests/supervisor.py` | Simulated initial binding and concurrent terminal resume. No provider traffic. |
+| `python3 -IB tools/dev/tests/succession.py` | Offline succession, interruption and recovery checks. |
+| `python3 -IB tools/dev/tests/supervisor.py` | Simulated initial binding, concurrent rejection and later terminal resume. No provider traffic. |
 | `python3 -IB tools/dev/tests/coordinator.py` | Dedicated tmux sockets, concurrent session isolation, deadline, quota stop and model selection. No provider traffic. |
 | `python3 -IB tools/dev/tests/mission.py` | Git archive, mock client, launch locks, quota ordering and final receipts. No provider traffic. |
 | `node --test tools/dev/tests/requests.cjs` | Synthetic personal and review views in French and English, including unavailable references. |
