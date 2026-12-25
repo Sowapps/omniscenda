@@ -1,0 +1,5 @@
+# Project identity for the Forge tools, including the Claude Code status line.
+app:
+  name: omniscenda
+  label: 'OmniScenda'
+  code: OS
