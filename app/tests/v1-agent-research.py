@@ -150,6 +150,14 @@ class Connector(unittest.TestCase):
             desk.dispatch("os_read",dict(document="https://another.example.org/",focus="habitat"))
             load.assert_called_once()
 
+    def test_the_second_address_serves_only_an_unreachable_archive(self):
+        for error, calls in (("http-404", 1), ("archive-ineligible", 1), ("article-license", 1),
+                             ("transport-timeout", 2), ("http-503", 2)):
+            desk = research.ResearchDesk(SimpleNamespace(identity=dict(title="Sample"), save=lambda **kw: None))
+            with patch.object(research, "load_host", return_value=([], {error: 1}, [])) as load:
+                self.assertIn("error", desk.dispatch("os_read", dict(document="PMC12", focus="habitat")))
+                self.assertEqual(load.call_count, calls, error)
+
     def test_numeric_bibliography_boundaries(self):
         xml = research.literature
         node = xml.ElementTree.fromstring(
@@ -291,7 +299,7 @@ class Agent(fixture["StudyFixture"]):
              patch.object(research, "load_host", return_value=([],{"article-license":1},[])):
             self.assertFalse(research.acquire(study,team,config,check=True)["ready"])
         self.assertEqual(study.remaining(), 1)
-        self.assertEqual(diagnose(study.state)["probe"]["errors"], {"document/article-license":4})
+        self.assertEqual(diagnose(study.state)["probe"]["errors"], {"document/article-license":2})
         self.assertNotIn("agentActions", study.state)
 
     def test_title_only_to_publication(self):

@@ -22,7 +22,7 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "app/bin"))
 
 MINUTES, TOKENS = 15, 1_500_000
-DELIVERY = 180  # Seconds kept for the checks and the two merges.
+DELIVERY = 90   # Seconds kept for the checks and the two merges, measured between 40 and 60.
 CHECKS = 150    # Seconds for every reader check together.
 ROUNDS = 40     # Technical ceiling of the ledger. Time and tokens are the real limits.
 RETRY = {"correction-required", "review-pending", "validation-pending", "incomplete-inspection", "incomplete-findings"}
