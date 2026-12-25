@@ -15,7 +15,7 @@ class RegisterTests(unittest.TestCase):
         temp = tempfile.TemporaryDirectory()
         self.addCleanup(temp.cleanup)
         self.root = Path(temp.name)
-        for directory in ("docs", "app", "tools", "knowledges"):
+        for directory in ("docs", "app", "tools", "scripts", "notes", "docker", "toolkit", "knowledges"):
             shutil.copytree(ROOT / directory, self.root / directory, symlinks=True,
                             ignore=shutil.ignore_patterns("vendor", "var", ".env*", "__pycache__", "node_modules"))
         for name in ("README.md", "AGENTS.md", "CLAUDE.md"):

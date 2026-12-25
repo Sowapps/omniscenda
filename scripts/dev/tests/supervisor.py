@@ -2,43 +2,36 @@
 import fcntl, hashlib, json, os, pty, shutil, subprocess as sp, tempfile, time, uuid
 from pathlib import Path
 
-base = Path(__file__).resolve().parents[2]
+base = Path(__file__).resolve().parents[3]
 with tempfile.TemporaryDirectory() as name:
     project = Path(name)/'project'
     kit = project/'local'
     kit.mkdir(parents=True)
-    dev = project/'tools/dev'
-    shutil.copytree(base/'dev',dev,ignore=shutil.ignore_patterns('__pycache__'))
+    dev = project/'scripts/dev'
+    shutil.copytree(base/'scripts/dev',dev,ignore=shutil.ignore_patterns('__pycache__'))
     (project/'app').mkdir()
     (project/'app/composer.json').write_text('{"name":"sowapps/omniscenda"}')
     (kit/'supervisor').mkdir(mode=0o700)
-    shortcut = kit/'adp.sh'
-    original = b'# Original launcher\n'
-    shortcut.write_bytes(original)
-    receipt = {'adp.sh': {'sha256': hashlib.sha256(original).hexdigest()}}
-    (kit/'MANIFEST.json').write_text(json.dumps(receipt))
-    delivery = project/'delivery.json'
-    delivery.write_text(json.dumps(receipt))
+    launcher = dev/'adp.sh'
+    link = Path(name)/'adp'
+    link.symlink_to(launcher)
+    assert os.access(launcher, os.X_OK)
+    assert sp.check_output([link,'--status'], text=True).strip() == 'First launch pending'
+    # The private folder never holds a launcher.
+    tools = project/'tools/dev'
+    tools.mkdir(parents=True)
+    inspect = ['python3', '-IB', shutil.copy(base/'tools/dev/inspect-local.py', tools)]
     (kit/'probe.py').write_text('# additional local tool')
-    result = sp.run(['python3', '-IB', dev/'inspect-local.py', '--baseline', delivery],
-                    capture_output=True, text=True)
+    baseline = {'probe.py': {'sha256': hashlib.sha256((kit/'probe.py').read_bytes()).hexdigest()}}
+    (kit/'MANIFEST.json').write_text(json.dumps(baseline))
+    assert sp.run(inspect, capture_output=True).returncode == 0
+    (kit/'adp.sh').write_text('# Copy')
+    result = sp.run(inspect, capture_output=True, text=True)
+    assert result.returncode == 2 and 'scripts/dev/adp.sh' in result.stdout
+    (kit/'adp.sh').unlink()
+    (kit/'probe.py').write_text('# changed')
+    result = sp.run(inspect, capture_output=True, text=True)
     assert result.returncode == 2 and 'probe.py' in result.stdout
-    receipt['probe.py'] = {'sha256': hashlib.sha256((kit/'probe.py').read_bytes()).hexdigest()}
-    (kit/'MANIFEST.json').write_text(json.dumps(receipt))
-    install = ['python3', '-IB', dev/'inspect-local.py', '--install-shortcut']
-    shortcut.write_bytes(b'# Local edit\n')
-    assert sp.run(install, capture_output=True).returncode == 2
-    assert shortcut.read_bytes() == b'# Local edit\n'
-    shortcut.write_bytes(original)
-    for _ in range(2):
-        sp.run(install, check=True, capture_output=True)
-    assert (kit/'adp.sh.previous').read_bytes() == original
-    assert os.access(shortcut, os.X_OK)
-    assert sp.check_output([shortcut,'--status'], text=True).strip() == 'First launch pending'
-    assert os.access(dev/'adp.sh', os.X_OK)
-    shortcut.chmod(0o600)
-    sp.run(install, check=True, capture_output=True)
-    assert os.access(shortcut, os.X_OK) and (kit/'adp.sh.previous').read_bytes()==original
     script=dev/'agents/supervisor.py'
     assert all('tmux' not in p.read_text().lower() for p in (script,dev/'adp.sh'))
     stub="""
@@ -68,7 +61,7 @@ input()
         env=dict(PATH=os.defpath,HOME=name)
         if in_terminal:
             env['TMUX']='existing-terminal'
-        p=sp.Popen([shortcut if in_terminal else dev/'adp.sh'],env=env,cwd=name,stdin=slave,stdout=slave,stderr=slave)
+        p=sp.Popen([link if in_terminal else launcher],env=env,cwd=name,stdin=slave,stdout=slave,stderr=slave)
         clients.append((p,master,os.ttyname(slave)))
         os.close(slave)
     locks=[(kit/'supervisor'/n).open('w') for n in ('active.lock','launcher.lock')]
@@ -91,7 +84,7 @@ input()
         # Simulate quota exhaustion after thread.started and before writing holder.
         holder = kit/'supervisor/holder'
         holder.unlink()
-        assert 'Reconcile holder' in sp.check_output([shortcut,'--status'],text=True)
+        assert 'Reconcile holder' in sp.check_output([launcher,'--status'],text=True)
         assert not holder.exists()
         receipt = kit/'supervisor/TEST-01.transferred'
         receipt.write_text('fixture')
@@ -105,7 +98,6 @@ input()
         assert (project/'calls').read_text().splitlines()[1].endswith(' '+thread)
         assert holder.read_text().strip() == 'codex '+thread
         assert (project/'init-count').read_text().splitlines()==['start']
-        sp.run(install, check=True, capture_output=True)
         assert (kit/'supervisor/thread').read_text().strip() == thread
         print('PASS one active terminal, concurrent rejection and later resume on the same thread')
     finally:

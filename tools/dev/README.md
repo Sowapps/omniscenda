@@ -65,10 +65,10 @@ Offline checks use synthetic data and a disposable bare remote. Run `python3 -IB
 | `python3 -IB tools/dev/check-host.py --agents` | Local binaries, client options and checkout. Add --access for GitHub write grant and client login. Use --claude to check its native review and quota options. |
 | `python3 -IB tools/dev/tests/host-clients.py` | Exercise client prerequisite checks without a live call. |
 | `python3 -IB tools/dev/tests/role-boundaries.py` | Test the mailbox and delegated role contracts with synthetic files and intercepted processes. |
-| `python3 -IB tools/dev/tests/succession.py` | Offline succession, interruption and recovery checks. |
-| `python3 -IB tools/dev/tests/supervisor.py` | Simulated initial binding, concurrent rejection and later terminal resume. No provider traffic. |
-| `python3 -IB tools/dev/tests/coordinator.py` | Dedicated tmux sockets, concurrent session isolation, deadline, quota stop and model selection. No provider traffic. |
-| `python3 -IB tools/dev/tests/mission.py` | Git archive, mock client, launch locks, quota ordering and final receipts. No provider traffic. |
+| `python3 -IB scripts/dev/tests/succession.py` | Offline succession, interruption and recovery checks. |
+| `python3 -IB scripts/dev/tests/supervisor.py` | Simulated initial binding, concurrent rejection and later terminal resume. No provider traffic. |
+| `python3 -IB scripts/dev/tests/coordinator.py` | Dedicated tmux sockets, concurrent session isolation, deadline, quota stop and model selection. No provider traffic. |
+| `python3 -IB scripts/dev/tests/mission.py` | Git archive, mock client, launch locks, quota ordering and final receipts. No provider traffic. |
 | `node --test tools/dev/tests/requests.cjs` | Synthetic personal and review views in French and English, including unavailable references. |
 | `python3 -IB tools/dev/tests/container.py` | Validate the committed container definition with Compose offline. Add `--run` only on a designated local rootless engine with access to Ubuntu packages and locked dependencies. See the [container guide](../../docker/README.md). Builds a disposable image, recreates the service, exercises both reader policies, isolated media and offline recovery, then drops its own test project and volume. No gateway or production traffic. |
 | `python3 -IB tools/dev/tests/checkout.py --browser` | Disposable app-only Composer install from HEAD, anonymous and protected HTTP probes, optional Node.js and Playwright check. The test owns its listener. |
@@ -156,7 +156,7 @@ the other selected results and removes its temporary files.
 
 ## Supervision and local installation
 
-Read [the agent procedure](agents/README.md) before commissioning work. Run `python3 -IB tools/dev/inspect-local.py` to check the maintained private inventory. Supply --baseline FILE separately to compare with the original delivery. The default check is read-only and reports paths only. Reconcile changes with their owner before switching.
+Read [the agent procedure](../../scripts/dev/agents/README.md) before commissioning work. Run `python3 -IB tools/dev/inspect-local.py` to check the maintained private inventory. Supply --baseline FILE separately to compare with the original delivery. The default check is read-only and reports paths only. Reconcile changes with their owner before switching.
 
 Preview Git events with `python3 -IB tools/dev/git/install.py`. Preview the interpreter hook with `python3 -IB tools/dev/hooks/install.py`. Each accepts --install for an explicitly authorized local installation. Review existing hooks and linked worktrees first. Git hooks are shared between worktrees. Never install while another active branch lacks the handlers. The client must separately trust its own hook. Neither installer grants permissions.
 

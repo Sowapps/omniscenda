@@ -19,7 +19,7 @@ def check(root):
     checkpoint, = re.findall(r'\[current checkpoint\]\((handover/[A-Z0-9-]+\.md)\)', index.read_text())
     snapshot = index.parent / checkpoint
     require(snapshot.is_file(), 'Stale checkpoint index')
-    for entry in ['AGENTS.md', 'CLAUDE.md', 'tools/dev/agents/initial.md', 'docs/governance/README.md']:
+    for entry in ['AGENTS.md', 'CLAUDE.md', 'scripts/dev/agents/initial.md', 'docs/governance/README.md']:
         require('notes/README.md' in (root/entry).read_text(), 'Missing continuity entry in '+entry)
     paths = {index, snapshot, *(root/'notes'/name for name in ('decisions.md','operations.md','backlog.md'))}
     reachable = {index}

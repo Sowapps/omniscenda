@@ -120,7 +120,7 @@ def main():
     root = Path.cwd()
     if not (root/'app/composer.json').is_file() or json.loads(
             (root/'app/composer.json').read_text())['name'] != 'sowapps/omniscenda':
-        raise ValueError('Run the installed tools/dev/adp.sh from an Omniscenda checkout.')
+        raise ValueError('Run the installed scripts/dev/adp.sh from an Omniscenda checkout.')
     folder = root/'local'/'supervisor'
     if folder.resolve() != folder:
         raise ValueError('Unexpected supervisor directory.')

@@ -10,7 +10,7 @@ from unittest.mock import patch
 
 DEV = Path(__file__).resolve().parents[1]
 ROOT = DEV.parents[1]
-AGENTS = DEV / "agents"
+AGENTS = ROOT / "scripts/dev/agents"
 
 
 class HostClientTests(unittest.TestCase):
@@ -58,7 +58,7 @@ class HostClientTests(unittest.TestCase):
             ("git", "rev-parse", "--show-toplevel"): str(ROOT),
             ("git", "config", "user.name"): "Fixture",
             ("git", "config", "user.email"): "fixture@example.invalid",
-            ("git", "check-ignore", "local/adp.sh"): "local/adp.sh",
+            ("git", "check-ignore", "local/AGENTS.md"): "local/AGENTS.md",
             ("git", "ls-files", "local/"): "",
         }[argv]
 
