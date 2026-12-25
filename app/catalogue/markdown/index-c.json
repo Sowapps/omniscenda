@@ -156,5 +156,28 @@
         }
       }
     }
+  },
+  "article-ad8f03e88232e6f1afcc3acc": {
+    "digest": "05690ca7a2f1619f605b66088d8c371bce248f9f90dd1c45e7ee2fd88e0026e2",
+    "documents": {
+      "1": {
+        "fr": {
+          "sha256": "b53b9101dbf982063a3d13320c6eb530892a6d31eb69561d294058d14dcb9dc0",
+          "links": {
+            "../../../../../README.md": [
+              "catalogue"
+            ],
+            "record.json": [
+              "technical",
+              "article-ad8f03e88232e6f1afcc3acc"
+            ],
+            "history.json": [
+              "history",
+              "article-ad8f03e88232e6f1afcc3acc"
+            ]
+          }
+        }
+      }
+    }
   }
 }

@@ -1,0 +1,151 @@
+{
+  "allowed": true,
+  "facts": [],
+  "id": "article-ad8f03e88232e6f1afcc3acc",
+  "kind": "subject",
+  "lang": "fr",
+  "lead": "Le rétrécissement tricuspide, ou sténose tricuspide, est une réduction de l'ouverture de la valve tricuspide, située entre l'oreillette droite et le ventricule droit du cœur. Il gêne le remplissage du ventricule pendant la diastole, phase où le cœur se relâche, et crée une différence de pression, appelée gradient, entre les deux cavités. Sa forme rhumatismale est décrite comme rare et facilement méconnue jusqu'à un stade tardif. D'autres formes sont liées à une atteinte carcinoïde, aux suites de la réparation d'une malformation cardiaque ou à une valve artificielle trop étroite. L'échocardiographie examine la forme de la valve, son gradient et sa surface d'ouverture. Aucun de ces éléments ne suffit toujours à lui seul : le gradient varie avec le débit et la fréquence cardiaque, et une fuite de la même valve accompagne le rétrécissement dans les cas décrits ici.",
+  "leadRefs": [
+    "source-bfb65e5381c2fc6d1ad0c428",
+    "source-ab6dbad1ee907773dab7eed3",
+    "source-d0fe51a43bc86f163df727d6"
+  ],
+  "policy": {
+    "attribution": "Rétrécissement tricuspide",
+    "export": true,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "relations": [],
+  "revision": 1,
+  "sections": [
+    {
+      "heading": "Une valve à l'anatomie variable",
+      "refs": [
+        "source-bfb65e5381c2fc6d1ad0c428",
+        "source-d0fe51a43bc86f163df727d6"
+      ],
+      "text": "La valve tricuspide comporte classiquement trois feuillets, dits septal, antérieur et postérieur. Leur taille est inégale et leur nombre varie d'une personne à l'autre. Les feuillets se rejoignent aux commissures et sont retenus par des cordages, de fins filaments reliés aux muscles du ventricule. L'ensemble s'attache à un anneau.\n\nLe passage du sang peut être réduit à plusieurs niveaux. Les feuillets peuvent s'épaissir et perdre leur mobilité, les commissures se souder, les cordages se raccourcir et fusionner. L'anneau lui-même peut être trop petit. Ces mécanismes se combinent parfois : chez un enfant opéré, les chirurgiens ont trouvé à la fois un excès de tissu fibreux autour de l'anneau et des feuillets rétractés.\n\nUne valve déformée peut aussi mal se fermer. Le rétrécissement s'accompagne alors d'une fuite, ou régurgitation, qui complique l'interprétation des mesures."
+    },
+    {
+      "heading": "Causes rhumatismales, carcinoïdes et postopératoires",
+      "refs": [
+        "source-bfb65e5381c2fc6d1ad0c428",
+        "source-d71f234d7297d727ce2df4ac",
+        "source-d0fe51a43bc86f163df727d6",
+        "source-ab6dbad1ee907773dab7eed3"
+      ],
+      "text": "L'atteinte rhumatismale se reconnaît surtout à la fusion des commissures, associée à un épaississement des feuillets et des cordages. Elle peut toucher plusieurs valves : dans une série de cas, une femme de 43 ans présentait aussi un rétrécissement mitral et un rétrécissement aortique modérés.\n\nLa maladie carcinoïde du cœur a une autre origine. Certaines tumeurs, dites neuroendocrines, libèrent durablement de la sérotonine et d'autres substances actives. Elles peuvent provoquer un syndrome carcinoïde, avec des bouffées de rougeur, des diarrhées et un resserrement des bronches. Ces substances favoriseraient aussi le dépôt de plaques fibreuses sur les valves, par un mécanisme encore mal élucidé. Les feuillets perdent leur mobilité et se rétractent, ce qui entraîne un rétrécissement, une fuite ou les deux. Le côté gauche du cœur est relativement protégé, car les poumons inactivent ces substances.\n\nChez une femme de 48 ans sans antécédent de rhumatisme articulaire aigu, les feuillets étaient épaissis et presque immobiles, mais les commissures restaient libres. Ce détail a orienté le diagnostic, et le bilan a confirmé un syndrome carcinoïde.\n\nLe rétrécissement peut également apparaître après la correction d'une malformation congénitale. Un garçon de 7,5 ans en a développé une forme sévère, découverte 7 ans après la réparation d'un canal atrioventriculaire complet, malformation qui associe des communications entre les cavités du cœur et une valve commune. Les auteurs jugent cette complication tardive rare. Ils citent la dégénérescence de la valve, la thrombose et l'endocardite parmi les causes courantes de sténose à distance d'une réparation valvulaire.\n\nEnfin, une prothèse peut elle-même faire obstacle au sang si elle est petite par rapport aux besoins du patient. Ces situations ne forment pas une liste complète des causes, et des cas isolés ne permettent pas d'en établir la fréquence."
+    },
+    {
+      "heading": "Retentissement sur l'oreillette et les veines",
+      "refs": [
+        "source-d0fe51a43bc86f163df727d6",
+        "source-ab6dbad1ee907773dab7eed3",
+        "source-bfb65e5381c2fc6d1ad0c428",
+        "source-d71f234d7297d727ce2df4ac"
+      ],
+      "text": "L'obstacle se trouve à la sortie de l'oreillette droite, qui reçoit le sang veineux. Quand l'orifice est trop étroit, le sang passe mal vers le ventricule. La pression peut alors monter dans l'oreillette et gêner le retour du sang par les veines : c'est la congestion veineuse. C'est pourquoi les médecins examinent notamment les veines du cou, le foie et les jambes.\n\nChez le garçon opéré d'un canal atrioventriculaire, l'oreillette droite était nettement agrandie et le ventricule droit petit. L'échographie montrait aussi un gros foie. Pourtant, les veines du cou n'étaient pas dilatées et les jambes n'étaient pas gonflées. Dans ce cas, l'absence de ces signes n'excluait donc pas une atteinte sévère.\n\nChez un homme de 34 ans porteur d'une prothèse tricuspide, le cathétérisme a mesuré une pression moyenne de 17 mmHg dans l'oreillette droite. Le tracé montrait une onde « a » marquée, produite par la contraction de l'oreillette contre un orifice étroit. Cet homme avait aussi une fuite de la valve pulmonaire et un ventricule droit affaibli : la pression relevée ne peut donc pas être attribuée avec certitude au seul rétrécissement.\n\nLes symptômes rapportés sont peu spécifiques. L'essoufflement à l'effort dominait chez l'enfant et chez cet homme. Un gonflement des jambes a été observé chez deux autres patients, mais l'un d'eux n'avait pas de sténose significative et souffrait de fuites valvulaires importantes. Ce signe ne peut donc pas être attribué au seul rétrécissement.\n\nL'atteinte peut aussi rester silencieuse. Une synthèse consacrée aux complications du syndrome carcinoïde indique que beaucoup de patients dont le cœur est touché n'ont pas de symptômes, et que l'examen clinique seul ne suffit pas au diagnostic."
+    },
+    {
+      "heading": "Gradient, débit et fréquence cardiaque",
+      "refs": [
+        "source-d0fe51a43bc86f163df727d6",
+        "source-ab6dbad1ee907773dab7eed3"
+      ],
+      "text": "Le gradient moyen résume la différence de pression entre l'oreillette et le ventricule pendant le remplissage. Il ne doit pas être confondu avec le gradient maximal, relevé au pic de vitesse du sang. Chez l'enfant décrit plus haut, c'est ce gradient maximal qui atteignait 27 mmHg.\n\nLe gradient dépend du débit. Une fuite tricuspide augmente la quantité de sang qui traverse la valve à chaque diastole et peut ainsi l'élever. La fréquence cardiaque compte aussi : quand le cœur accélère, à l'effort ou lors d'une fibrillation atriale, le temps de remplissage raccourcit et le gradient monte.\n\nLe cas de l'homme de 34 ans l'illustre. Au repos, son gradient moyen était de 5,8 mmHg pour 54 battements par minute. Il est passé à 10,5 mmHg à 69 battements, puis à 12,7 mmHg à 88 battements, moment où son essoufflement habituel est apparu. Les échographies de repos, stables à 6 mmHg depuis 4 ans, n'avaient pas paru expliquer sa gêne. Cette observation concerne une prothèse chez un seul patient. Elle montre un mécanisme, sans fournir de valeurs applicables à toutes les valves."
+    },
+    {
+      "heading": "Évaluer la sévérité",
+      "refs": [
+        "source-ab6dbad1ee907773dab7eed3",
+        "source-bfb65e5381c2fc6d1ad0c428"
+      ],
+      "text": "Dans une publication de 2025 consacrée à l'homme de 34 ans porteur d'une prothèse, les auteurs rappellent, sans préciser à quels patients ni à quels types de valve la valeur s'applique, qu'un gradient moyen tricuspide d'au moins 5 mmHg correspond à une sténose sévère. Ils reprennent ce seuil d'une autre référence et notent que, sur la valve mitrale, la même valeur ne traduit qu'une sténose modérée. Les critères complets de sévérité sont fixés par des recommandations professionnelles, et ce seuil isolé ne les résume pas.\n\nUne série de trois adultes montre pourquoi il faut confronter gradient et anatomie. Chez un homme de 45 ans, le gradient moyen était de 4 mmHg et la surface de 2,5 cm² ; les auteurs n'ont pas retenu de sténose significative. Chez la femme de 43 ans, un gradient de 12 mmHg et une surface de 1,2 cm² ont conduit à parler de sténose significative. Chez la femme atteinte de maladie carcinoïde, le gradient atteignait 16 mmHg, mais la surface était de 1,8 cm² et la fuite massive : les auteurs ont conclu à une sténose légère. Pour cette patiente, le seuil de gradient appliqué seul aurait donné une autre lecture.\n\nL'échographie en deux dimensions montre difficilement les trois feuillets dans un même plan. L'échographie en trois dimensions permet de voir la valve de face, d'examiner les commissures et de tracer directement l'orifice. Les auteurs de la série considèrent cette surface tracée comme indépendante des conditions de charge du cœur, même en présence d'une fuite importante, et tiennent la méthode pour un complément essentiel. Leur série est toutefois trop petite pour en mesurer la précision."
+    },
+    {
+      "heading": "Choisir un geste selon l'anatomie",
+      "refs": [
+        "source-d0fe51a43bc86f163df727d6",
+        "source-ab6dbad1ee907773dab7eed3"
+      ],
+      "text": "Le choix entre dilatation au ballon, réparation et remplacement, isolément ou lors d'une autre chirurgie valvulaire, relève de recommandations professionnelles dont les cas présentés ici ne permettent pas de déduire les critères. Ils montrent en revanche comment l'anatomie a pesé dans deux décisions : état des feuillets, taille de l'anneau et du ventricule droit, dimensions d'une prothèse déjà en place.\n\nChez le garçon de 7,5 ans, les lésions étaient trop importantes pour une réparation. Les chirurgiens ont retiré la valve et implanté une prothèse mécanique de 16 mm, un modèle mitral. Comme cette ouverture restait étroite, ils ont dirigé le sang de la veine cave supérieure vers l'artère pulmonaire droite, une intervention dite de Glenn. Ils ont aussi resserré l'origine de cette artère : en y réduisant le flux venu du cœur, ils voulaient faciliter l'arrivée du sang de la veine cave. Une petite ouverture créée entre les oreillettes devait enfin décharger le cœur droit.\n\nChez l'homme de 34 ans, la difficulté venait d'une prothèse trop petite. Selon ses médecins, placer une nouvelle valve par cathéter à l'intérieur de l'ancienne aurait probablement laissé persister cette disproportion. Il a donc eu un nouveau remplacement chirurgical.\n\nCes deux décisions répondent à des situations particulières. Elles ne démontrent pas la supériorité d'une technique sur une autre."
+    },
+    {
+      "heading": "Évolution et surveillance",
+      "refs": [
+        "source-d0fe51a43bc86f163df727d6",
+        "source-ab6dbad1ee907773dab7eed3"
+      ],
+      "text": "Le rétrécissement peut se manifester longtemps après une première opération. L'enfant n'avait pas été suivi régulièrement après sa sortie de l'hôpital, et la sténose a été reconnue après l'apparition d'un essoufflement. Chez l'homme de 34 ans, la gêne avait débuté environ 4 ans après la pose de la prothèse, puis lentement progressé. Ses gradients de repos étaient pourtant restés stables pendant les 4 années précédant l'exploration.\n\nLes auteurs de ce second cas, publié en 2025, proposent d'envisager une mesure invasive des pressions à l'effort lorsqu'un patient a des symptômes à l'effort que le gradient mesuré au repos n'explique pas. Il s'agit de leur conclusion à partir d'un seul patient. Le rythme du suivi est défini par les recommandations professionnelles et ne peut pas être déduit de ces observations.\n\nLe remplacement ne met pas fin à l'histoire de la maladie. Une prothèse mécanique ne grandit pas avec l'enfant, si bien que les auteurs du cas pédiatrique prévoient la nécessité d'une nouvelle opération. Ils rappellent aussi que le remplacement de la valve tricuspide par une valve mécanique impose un traitement par warfarine à vie, un anticoagulant, et signalent des risques de saignement et de thrombose. Ils décrivent une évolution favorable à court terme, mais les résultats à long terme restaient inconnus."
+    }
+  ],
+  "slug": "article-ad8f03e88232e6f1afcc3acc",
+  "sources": [
+    {
+      "edition": "PMC12311065 · 2026-12-25 · e2676bbfef75a824002bbc7cce26bce3ac8890816eb116a20b0ca2efbe16f0d5",
+      "id": "source-bfb65e5381c2fc6d1ad0c428",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12311065.1/PMC12311065.1.xml",
+      "policy": {
+        "attribution": "Value of three-dimensional imaging in tricuspid valve stenosis: a case series · PMC12311065 · 2026-12-25 · e2676bbfef75a824002bbc7cce26bce3ac8890816eb116a20b0ca2efbe16f0d5",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Value of three-dimensional imaging in tricuspid valve stenosis: a case series · PMC12311065 · 2026-12-25 · e2676bbfef75a824002bbc7cce26bce3ac8890816eb116a20b0ca2efbe16f0d5",
+      "url": ""
+    },
+    {
+      "edition": "PMC12230468 · 2026-12-25 · 72e7c24feba42a3030ba7e354c5d24dad419cb7563ad577f18481fff2df0aa93",
+      "id": "source-ab6dbad1ee907773dab7eed3",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12230468.1/PMC12230468.1.xml",
+      "policy": {
+        "attribution": "Tricuspid Valve Dysfunction: Role of Exercise Invasive Hemodynamic Assessment · PMC12230468 · 2026-12-25 · 72e7c24feba42a3030ba7e354c5d24dad419cb7563ad577f18481fff2df0aa93",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Tricuspid Valve Dysfunction: Role of Exercise Invasive Hemodynamic Assessment · PMC12230468 · 2026-12-25 · 72e7c24feba42a3030ba7e354c5d24dad419cb7563ad577f18481fff2df0aa93",
+      "url": ""
+    },
+    {
+      "edition": "PMC10858579 · 2026-12-25 · 44967657e8fd4ac2c183cb62d9c3cf272510d53593433a818682d55806522f23",
+      "id": "source-d0fe51a43bc86f163df727d6",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC10858579.1/PMC10858579.1.xml",
+      "policy": {
+        "attribution": "Tricuspid mechanical valve replacement for severe tricuspid stenosis in a child who underwent surgical correction of complete atrioventricular septal defect, a rare long-term complications · PMC10858579 · 2026-12-25 · 44967657e8fd4ac2c183cb62d9c3cf272510d53593433a818682d55806522f23",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Tricuspid mechanical valve replacement for severe tricuspid stenosis in a child who underwent surgical correction of complete atrioventricular septal defect, a rare long-term complications · PMC10858579 · 2026-12-25 · 44967657e8fd4ac2c183cb62d9c3cf272510d53593433a818682d55806522f23",
+      "url": ""
+    },
+    {
+      "edition": "PMC4990058 · 2026-12-25 · adce69b9626a5226e7dff1a28ca83671ac85d12d801b3182156475a1086ca290",
+      "id": "source-d71f234d7297d727ce2df4ac",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC4990058.1/PMC4990058.1.xml",
+      "policy": {
+        "attribution": "Complications from carcinoid syndrome: review of the current evidence · PMC4990058 · 2026-12-25 · adce69b9626a5226e7dff1a28ca83671ac85d12d801b3182156475a1086ca290",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Complications from carcinoid syndrome: review of the current evidence · PMC4990058 · 2026-12-25 · adce69b9626a5226e7dff1a28ca83671ac85d12d801b3182156475a1086ca290",
+      "url": ""
+    }
+  ],
+  "title": "Rétrécissement tricuspide",
+  "type": "Article"
+}
