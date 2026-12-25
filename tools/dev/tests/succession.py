@@ -194,7 +194,7 @@ with tempfile.TemporaryDirectory() as work:
         assert code==0,out
         return (Path(work)/'opened').read_text().splitlines()
     window=['--model','opus','--effort','high','--autocompact','1000000']
-    clean='color=unset codex=unset claude=1'
+    clean='color=unset codex=unset claude=unset'
     # The holder's history is lost: refuse, never continue with an empty conversation.
     code,out=terminal()[1]()
     assert code==1 and 'Saved conversation missing' in out and not (Path(work)/'opened').exists()
@@ -203,6 +203,12 @@ with tempfile.TemporaryDirectory() as work:
     save('claude-lead.json',dict(thread=fresh,model='opus',effort='high'))
     save('holder','codex '+old)
     assert opened('claude')==['claude','--session-id',fresh,'--name','SUP-004 Claude',*window,clean]
+    prompts=Path(work)/'.claude/history.jsonl'
+    prompts.parent.mkdir()
+    prompts.write_text(json.dumps(dict(sessionId=fresh)))
+    code,out=terminal('claude')[1]()
+    assert code==1 and 'Saved conversation missing' in out
+    prompts.unlink()
     save('claude-lead.json',dict(thread=new,model='opus',effort='high'))
     save('holder','claude '+new)
     saved=Path(work)/'.claude/projects/fixture'
@@ -245,18 +251,22 @@ with tempfile.TemporaryDirectory() as work:
         sessions=Path(work)/'.claude/sessions'
         sessions.mkdir()
         idle='import time;time.sleep(60)'
-        history=Path(work)/('rollout-test-'+old+'.jsonl')
-        history.write_text('')
         # Launch arguments, conversation recorded by the client, launcher arguments, result.
         for client,args,serves,call,message in [
                 ('claude',['--session-id',new],None,(),'outside tmux'),
                 ('claude',['--continue'],new,(),'outside tmux'),
                 ('claude',['--session-id',new],str(uuid.uuid4()),(),None),
                 ('claude',['--continue'],None,(),'Cannot identify'),
+                ('claude',['--resume','--model','opus'],None,(),'Cannot identify'),
+                ('claude',['--session-id',str(uuid.uuid4())],None,(),'Cannot identify'),
                 ('claude',['-p','--resume',new],None,(),None),
+                ('codex',['-p','profile','resume',old],None,('codex',),'outside tmux'),
+                ('codex',['resume',old],str(uuid.uuid4()),('codex',),None),
                 ('codex',[],old,('codex',),'outside tmux'),
                 ('codex',['exec','resume',old],None,('codex',),None)]:
             (Path(work)/'opened').unlink(missing_ok=True)
+            history=Path(work)/('rollout-test-'+str(serves)+'.jsonl')
+            history.write_text('')
             script='f=open('+repr(str(history))+');'+idle if client=='codex' and serves else idle
             with sp.Popen([str(Path(work)/client),'-c',script,*args],cwd=root) as outside:
                 record=sessions/(str(outside.pid)+'.json')

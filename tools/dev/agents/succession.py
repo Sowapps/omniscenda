@@ -141,48 +141,52 @@ def claude_home():
     return Path(os.getenv('CLAUDE_CONFIG_DIR') or Path.home()/'.claude')
 
 
-def conversation(process, client, project):
-    """Return the conversation a native client serves now, which can differ from its launch arguments."""
+def serves(process, client, thread, project):
+    """Tell whether a native client serves this conversation now. None means it cannot be established."""
     args = (process/'cmdline').read_bytes().split(b'\0')
-    if Path(os.fsdecode(args[0])).name != client or {b'-p', b'--print', b'exec'} & set(args):
-        return None
+    batch = {b'exec'} if client == 'codex' else {b'-p', b'--print'}
+    if Path(os.fsdecode(args[0])).name != client or batch & set(args):
+        return False
+    launched = thread.encode() in args
     if client == 'codex':
         # Codex keeps the history of its open conversation on a descriptor.
-        names = []
-        for link in (process/'fd').iterdir():
-            try:
-                names.append(os.path.basename(os.readlink(link)))
-            except OSError:
-                continue
-        return ' '.join(n for n in names if n.startswith('rollout-')) or ' '.join(os.fsdecode(a) for a in args)
-    record = claude_home()/'sessions'/(process.name+'.json')
+        try:
+            names = [os.path.basename(os.readlink(link)) for link in (process/'fd').iterdir()]
+        except FileNotFoundError:
+            names = []
+        except PermissionError:
+            return launched or None
+        histories = [name for name in names if name.startswith('rollout-')]
+        return any(thread in name for name in histories) if histories else launched
     try:
-        state = json.loads(private(record))
+        state = json.loads(private(claude_home()/'sessions'/(process.name+'.json')))
         if state['procStart'] == (process/'stat').read_text().rpartition(')')[2].split()[19]:
-            return state['sessionId']
+            return state['sessionId'] == thread
     except (OSError, ValueError, KeyError):
         pass
-    named = [os.fsdecode(v) for k,v in zip(args,args[1:]) if k in (b'--session-id', b'--resume', b'-r')]
-    if not named and (process/'cwd').resolve() == project:
-        raise ValueError('Cannot identify the conversation of Claude process '+process.name+'. Close it or check it first.')
-    return ' '.join(named)
+    # Launch arguments alone cannot rule out a conversation changed inside the client.
+    return launched or (None if (process/'cwd').resolve() == project else False)
 
 
 def live(client, thread, project):
-    """Find the native client already serving this conversation, however it was started."""
+    """List the native clients already serving this conversation, however they were started."""
+    found, doubtful = [], []
     for process in Path('/proc').glob('[0-9]*'):
         try:
-            if process.stat().st_uid == os.getuid() and thread in (conversation(process, client, project) or ''):
-                return int(process.name)
+            answer = process.stat().st_uid == os.getuid() and serves(process, client, thread, project)
         except OSError:
             continue
-    return None
+        if answer is not False:
+            (doubtful if answer is None else found).append(int(process.name))
+    if doubtful and not found:
+        raise ValueError('Cannot identify the conversation of '+client+' process '+str(doubtful[0])+'. Check it first.')
+    return found
 
 
 def attach(directory, client, thread):
     """Rejoin the open client instead of resuming the same conversation twice."""
-    pid = live(client, thread, directory.parents[1])
-    if pid is None:
+    clients = live(client, thread, directory.parents[1])
+    if not clients:
         return
     servers = [*Path(os.getenv('TMUX_TMPDIR') or '/tmp', 'tmux-'+str(os.getuid())).glob('*'), *directory.glob('*.sock')]
     for socket in servers:
@@ -194,7 +198,7 @@ def attach(directory, client, thread):
         except (OSError, sp.TimeoutExpired):
             continue
         panes = {int(line.split()[0]): line.split()[1:] for line in listed.stdout.splitlines()}
-        target = next((panes[p] for p in lineage(pid) if p in panes), None)
+        target = next((panes[p] for pid in clients for p in lineage(pid) if p in panes), None)
         if target is None:
             continue
         here = next((panes[p] for p in lineage(os.getpid()) if p in panes), None)
@@ -211,8 +215,11 @@ def claude_command(directory, thread):
     if any((claude_home()/'projects').glob('*/'+thread+'.jsonl')):
         start = ['--resume',thread]
     else:
-        # A conversation that has held the project was saved. Never replace a lost one with an empty copy.
+        # A conversation that held the project or received a prompt was saved. Never replace a lost one with an empty copy.
         used = [private(directory/'holder'), *map(private, directory.glob('*.closed.json'))]
+        prompts = claude_home()/'history.jsonl'
+        if prompts.exists():
+            used.append(prompts.read_text(errors='replace'))
         if any(thread in text for text in used):
             raise ValueError('Saved conversation missing. Restore it before opening this client.')
         start = ['--session-id',thread,'--name',title('claude')]

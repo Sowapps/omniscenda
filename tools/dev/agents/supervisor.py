@@ -173,7 +173,7 @@ def main():
             raise ValueError('Session already open. Rejoin the existing terminal.') from None
         os.set_inheritable(fd, True)
         print(succession.title(client), flush=True)
-        for inherited in ('CODEX_THREAD_ID', 'NO_COLOR') if client == 'claude' else ('CLAUDECODE',):
+        for inherited in ('CLAUDECODE', *(('CODEX_THREAD_ID', 'NO_COLOR') if client == 'claude' else ())):
             os.environ.pop(inherited, None)
         command = (succession.claude_command(folder, thread) if client == 'claude' else
                    ['codex','resume',*options('resume'),*SUPERVISOR_EFFORT,*display(),
