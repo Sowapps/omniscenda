@@ -16,9 +16,11 @@
     "id": "article-f43e4ef838370e27481956fd",
     "kind": "subject",
     "lang": "fr",
-    "lead": "L’écart type est la racine carrée de la variance. Il résume les écarts à la moyenne et s’exprime dans la même unité que les observations.",
+    "lead": "L’écart type est la racine carrée de la variance. Il résume les écarts à la moyenne et s’exprime dans la même unité que les observations. L’écart type peut décrire la dispersion des mesures entre personnes ou, par exemple, celle des scores obtenus par une même personne à plusieurs tests.",
     "leadRefs": [
-      "source-bf8d8b321d0e2e7f44635592"
+      "source-bf8d8b321d0e2e7f44635592",
+      "source-f269ed4f8cffef0474c085b9",
+      "source-a9aa15e14dd5c990d291a468"
     ],
     "policy": {
       "attribution": "Écart type",
@@ -30,7 +32,7 @@
     },
     "published": true,
     "relations": [],
-    "revision": 1,
+    "revision": 2,
     "sections": [
       {
         "heading": "Mesurer la dispersion",
@@ -47,6 +49,36 @@
           "source-bf8d8b321d0e2e7f44635592"
         ],
         "text": "Le passage au carré donne beaucoup de poids aux grands écarts. Avec une distribution à queues lourdes, l’écart type peut alors donner une impression trompeuse de l’étalement central. Un indicateur plus résistant, comme l’écart interquartile, peut être nécessaire."
+      },
+      {
+        "heading": "Variabilité et répétition des mesures",
+        "refs": [
+          "source-f269ed4f8cffef0474c085b9"
+        ],
+        "text": "La dispersion des valeurs observées à un moment donné ne renseigne pas à elle seule sur la stabilité des mesures d’une occasion à l’autre. Dans l’étude « Reproducibility of domain-specific physical activity over two seasons in children », menée dans l’ouest de la Norvège, les chercheurs ont présenté séparément la moyenne et l’écart type des niveaux d’activité en hiver et au printemps. Pour examiner la concordance des mesures, ils ont étudié les différences entre les mesures appariées pour chaque enfant. Les résultats peuvent dépendre du contraste entre les saisons et ne se transposent pas nécessairement aux régions où ce contraste est moins marqué."
+      },
+      {
+        "heading": "Dispersion relative à la moyenne",
+        "refs": [
+          "source-a9aa15e14dd5c990d291a468"
+        ],
+        "text": "Le coefficient de variation est le rapport de l’écart type à la moyenne. Il est indéfini si la moyenne est nulle. Un simple déplacement du zéro de l’échelle change la moyenne sans modifier l’écart type. Il peut donc modifier le coefficient, voire le rendre indéfini si la nouvelle moyenne est nulle. Si l’écart type est nul, le coefficient reste nul tant que la moyenne ne l’est pas.\n\nDans l’étude comparative « Intraindividual standard deviation vs. Coefficient of variation », les chercheurs ont calculé les deux indicateurs pour chaque participant après avoir ramené les résultats de plusieurs tests cognitifs à une échelle commune, celle des scores T. La comparaison vaut donc pour l’échelle utilisée. Dans ce groupe, les critères de comparaison des modèles ont favorisé le modèle qui tenait compte de l’écart type, du score moyen et de leur interaction plutôt que celui qui utilisait le coefficient de variation seul. Ce résultat concernait à la fois la distinction entre participants sans trouble cognitif et participants ayant un trouble cognitif léger de type amnésique, et l’épaisseur du cortex entorhinal."
+      },
+      {
+        "heading": "Position par rapport à une référence",
+        "refs": [
+          "source-2e067dbda15b6b0d39282a16"
+        ],
+        "text": "Un score standardisé, ou score z, peut situer une mesure individuelle par rapport à une distribution de référence. Le calculateur pédiatrique fondé sur les courbes italiennes d’indice de masse corporelle (IMC) situe l’IMC sur une échelle transformée qui tient compte de l’asymétrie de la distribution de référence pour l’âge et le sexe. Il n’indique pas de combien d’écarts types la mesure s’écarte de la moyenne de l’IMC brut. Une même valeur d’IMC peut ainsi correspondre à des scores différents selon l’âge et le sexe de référence. Les données de ces courbes ont été recueillies de 1994 à 2004 ; leur représentativité pour la population pédiatrique italienne actuelle reste incertaine."
+      },
+      {
+        "heading": "Calcul en population et repères d’interprétation",
+        "refs": [
+          "source-69c9bcdaaa0589219d8e01cc",
+          "source-9a4e6344a0acab5285bc1f06",
+          "source-ea4058fb61a02e1b1f48f520"
+        ],
+        "text": "Pour calculer l’écart type d’une population entière, on prend les écarts à la moyenne de cette population. On additionne leurs carrés, on divise la somme par le nombre total d’observations, puis on prend la racine carrée.\n\nL’erreur type de la moyenne décrit la dispersion des moyennes d’un échantillon à l’autre, et non celle des observations individuelles.\n\nPour une loi normale, environ 68 %, 95 % et 99,7 % des valeurs se trouvent respectivement à moins d’un, de deux et de trois écarts types de la moyenne."
       }
     ],
     "slug": "article-f43e4ef838370e27481956fd",
@@ -65,6 +97,96 @@
         },
         "title": "NIST · Measures of Scale · Relevé documentaire du 22 décembre 2026",
         "url": ""
+      },
+      {
+        "edition": "PMC6029381 · 2026-12-26 · ac9838d08c82cb47833aea9f89b09213ee84acbf515170d7a1a3876ebabe2034",
+        "id": "source-f269ed4f8cffef0474c085b9",
+        "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC6029381.1/PMC6029381.1.xml",
+        "policy": {
+          "attribution": "Reproducibility of domain-specific physical activity over two seasons in children · PMC6029381 · 2026-12-26 · ac9838d08c82cb47833aea9f89b09213ee84acbf515170d7a1a3876ebabe2034",
+          "export": true,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "Reproducibility of domain-specific physical activity over two seasons in children · PMC6029381 · 2026-12-26 · ac9838d08c82cb47833aea9f89b09213ee84acbf515170d7a1a3876ebabe2034",
+        "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC6029381.1/PMC6029381.1.xml"
+      },
+      {
+        "edition": "PMC12738009 · 2026-12-26 · 73f201697cd6e03aa86de431c72d9fc2f4cc92691c102e5f30b3ac7d4f1f896b",
+        "id": "source-a9aa15e14dd5c990d291a468",
+        "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12738009.1/PMC12738009.1.xml",
+        "policy": {
+          "attribution": "Intraindividual standard deviation vs. Coefficient of variation: a comparative analysis of late‐life cognitive dispersion · PMC12738009 · 2026-12-26 · 73f201697cd6e03aa86de431c72d9fc2f4cc92691c102e5f30b3ac7d4f1f896b",
+          "export": true,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "Intraindividual standard deviation vs. Coefficient of variation: a comparative analysis of late‐life cognitive dispersion · PMC12738009 · 2026-12-26 · 73f201697cd6e03aa86de431c72d9fc2f4cc92691c102e5f30b3ac7d4f1f896b",
+        "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12738009.1/PMC12738009.1.xml"
+      },
+      {
+        "edition": "PMC13658362 · 2026-12-26 · 130044274e64bbfc2f4f07f177599378a64857cfb5250da117ff7cc20970e84d",
+        "id": "source-2e067dbda15b6b0d39282a16",
+        "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13658362.1/PMC13658362.1.xml",
+        "policy": {
+          "attribution": "An interactive web-based tool for computing BMI standard deviation scores in Italian children and adolescents using national growth references · PMC13658362 · 2026-12-26 · 130044274e64bbfc2f4f07f177599378a64857cfb5250da117ff7cc20970e84d",
+          "export": true,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "An interactive web-based tool for computing BMI standard deviation scores in Italian children and adolescents using national growth references · PMC13658362 · 2026-12-26 · 130044274e64bbfc2f4f07f177599378a64857cfb5250da117ff7cc20970e84d",
+        "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13658362.1/PMC13658362.1.xml"
+      },
+      {
+        "edition": "web-ef1086b81b62529a · 2026-12-26 · 3a57364a539d608b3798b9dd63d41f81b8200d536c2af5591ccef94296b531a9",
+        "id": "source-69c9bcdaaa0589219d8e01cc",
+        "locator": "https://openstax.org/books/introductory-statistics-2e/pages/2-7-measures-of-the-spread-of-the-data",
+        "policy": {
+          "attribution": "2.7 Measures of the Spread of the Data - Introductory Statistics 2e | OpenStax · web-ef1086b81b62529a · 2026-12-26 · 3a57364a539d608b3798b9dd63d41f81b8200d536c2af5591ccef94296b531a9",
+          "export": true,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "2.7 Measures of the Spread of the Data - Introductory Statistics 2e | OpenStax · web-ef1086b81b62529a · 2026-12-26 · 3a57364a539d608b3798b9dd63d41f81b8200d536c2af5591ccef94296b531a9",
+        "url": "https://openstax.org/books/introductory-statistics-2e/pages/2-7-measures-of-the-spread-of-the-data"
+      },
+      {
+        "edition": "web-d823285a20140604 · 2026-12-26 · bef2256e505b86c4e4319b5f06ff77714ef16ba059788377889c85025a9015a9",
+        "id": "source-9a4e6344a0acab5285bc1f06",
+        "locator": "https://openstax.org/books/introductory-statistics-2e/pages/6-1-the-standard-normal-distribution",
+        "policy": {
+          "attribution": "6.1 The Standard Normal Distribution - Introductory Statistics 2e | OpenStax · web-d823285a20140604 · 2026-12-26 · bef2256e505b86c4e4319b5f06ff77714ef16ba059788377889c85025a9015a9",
+          "export": true,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "6.1 The Standard Normal Distribution - Introductory Statistics 2e | OpenStax · web-d823285a20140604 · 2026-12-26 · bef2256e505b86c4e4319b5f06ff77714ef16ba059788377889c85025a9015a9",
+        "url": "https://openstax.org/books/introductory-statistics-2e/pages/6-1-the-standard-normal-distribution"
+      },
+      {
+        "edition": "web-9f7db4542ad75879 · 2026-12-26 · 249e8962df1a6e3a61496a0a2eeec09cbb6ab12698058203204af4d2c8300c71",
+        "id": "source-ea4058fb61a02e1b1f48f520",
+        "locator": "https://en.wikipedia.org/wiki/68%E2%80%9395%E2%80%9399.7_rule",
+        "policy": {
+          "attribution": "68–95–99.7 rule - Wikipedia · web-9f7db4542ad75879 · 2026-12-26 · 249e8962df1a6e3a61496a0a2eeec09cbb6ab12698058203204af4d2c8300c71",
+          "export": true,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "68–95–99.7 rule - Wikipedia · web-9f7db4542ad75879 · 2026-12-26 · 249e8962df1a6e3a61496a0a2eeec09cbb6ab12698058203204af4d2c8300c71",
+        "url": "https://en.wikipedia.org/wiki/68%E2%80%9395%E2%80%9399.7_rule"
       }
     ],
     "title": "Écart type",
@@ -77,7 +199,86 @@
       "id": "article-f43e4ef838370e27481956fd",
       "op": "correct",
       "revision": 1
+    },
+    {
+      "at": "2026-12-26T12:43:48+00:00",
+      "id": "article-f43e4ef838370e27481956fd",
+      "op": "correct",
+      "revision": 2
     }
   ],
-  "versions": []
+  "versions": [
+    {
+      "allowed": true,
+      "facts": [
+        {
+          "id": "measure",
+          "label": "Unité de l’écart type",
+          "reason": "",
+          "refs": [
+            "source-bf8d8b321d0e2e7f44635592"
+          ],
+          "status": "documented",
+          "value": "Celle des observations"
+        }
+      ],
+      "id": "article-f43e4ef838370e27481956fd",
+      "kind": "subject",
+      "lang": "fr",
+      "lead": "L’écart type est la racine carrée de la variance. Il résume les écarts à la moyenne et s’exprime dans la même unité que les observations.",
+      "leadRefs": [
+        "source-bf8d8b321d0e2e7f44635592"
+      ],
+      "policy": {
+        "attribution": "Écart type",
+        "export": false,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "published": true,
+      "relations": [],
+      "revision": 1,
+      "sections": [
+        {
+          "heading": "Mesurer la dispersion",
+          "id": "sec-1",
+          "refs": [
+            "source-bf8d8b321d0e2e7f44635592"
+          ],
+          "text": "Dans le calcul usuel sur un échantillon de n observations, où n est supérieur à un, on additionne les carrés des écarts à la moyenne de l’échantillon, puis on divise par n moins un avant de prendre la racine carrée."
+        },
+        {
+          "heading": "Peser les grands écarts",
+          "id": "sec-2",
+          "refs": [
+            "source-bf8d8b321d0e2e7f44635592"
+          ],
+          "text": "Le passage au carré donne beaucoup de poids aux grands écarts. Avec une distribution à queues lourdes, l’écart type peut alors donner une impression trompeuse de l’étalement central. Un indicateur plus résistant, comme l’écart interquartile, peut être nécessaire."
+        }
+      ],
+      "slug": "article-f43e4ef838370e27481956fd",
+      "sources": [
+        {
+          "edition": "Relevé documentaire du 22 décembre 2026",
+          "id": "source-bf8d8b321d0e2e7f44635592",
+          "locator": "https://www.itl.nist.gov/div898/handbook/eda/section3/eda356.htm — Variance, standard deviation et distributions à queues lourdes",
+          "policy": {
+            "attribution": "NIST · Measures of Scale · Relevé documentaire du 22 décembre 2026",
+            "export": false,
+            "quote": false,
+            "read": true,
+            "reference": true,
+            "revoked": false
+          },
+          "title": "NIST · Measures of Scale · Relevé documentaire du 22 décembre 2026",
+          "url": ""
+        }
+      ],
+      "title": "Écart type",
+      "type": "Notion statistique",
+      "variants": {}
+    }
+  ]
 }
