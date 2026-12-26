@@ -12,6 +12,10 @@ In composed mode, `/{locale}/history/{id}` renders history in HTML and `/api/rea
 
 The HTML preview displays the selected revision's projected facts with their wording and effective label language. The separate comparison can show changes between visible revisions. It formats fact differences from the projected fields before the 240-character limit, omits generated citation identifiers and preserves substantive qualifiers, reasons and bracketed text. JSON retains the source identifiers and the original comparison fields.
 
+## One library for a page
+
+A page reads one library, except a title shared by several subjects, which also reads the other language. Its address in the other language and the parts that can be exported are computed with that library, from the same state and rights, so they change and expire with it. Before, a page read three libraries and started the reader of editorial decisions three times. A title shared by several subjects still reads the other language on its own.
+
 ## Browse by domain
 
 The home page links every domain of the catalogue with its number of readable subjects. `/{fr|en}/wiki/?domain=SLUG` lists the subjects of one domain by title, each with the start of its introduction. The domains come from the catalogue path at the head of each installed Markdown copy, so a new subject appears without another file to maintain. A withheld subject is neither listed nor counted. An unknown domain answers 404. Without domains, the home page keeps its examples.
