@@ -669,6 +669,8 @@ def technical_source_checks():
             "child%3Arecord:7:s2": "stale-source",
             "included:8:s%3A1": "included-source",
         },
+        "near": {"edition": "read-edition", "translations": {"child": ["/fr/wiki/echo-mixage", False]},
+                 "exports": {"child": {"whole": True, "nodes": ["part"]}}},
     }
 
     def show(path):
@@ -683,6 +685,17 @@ def technical_source_checks():
     assert technical_links.count(included) == 1
     assert "/en/sources/stale-source?lang=en-gb" not in technical_links
     assert "#os-technical-sources-1" in technical_links and "#os-technical-sources-2" in technical_links
+
+    # The neighbours alone decide the other language and the export. A missing one is never guessed.
+    def linked(path, start):
+        return any(link.startswith(start) for link in show(path))
+    export = "/api/reader/pages/child/export?"
+    assert linked(route, "/fr/wiki/echo-mixage") and not linked(route + "/technical", "/fr/wiki/echo-mixage")
+    assert linked(route, export)
+    library["near"]["edition"] = "another-edition"
+    assert not linked(route, export)
+    library["near"] = {"edition": "read-edition", "translations": {}, "exports": {}}
+    assert not linked(route, export) and not linked(route, "/fr/wiki/")
 
     del library["sourceKeys"]["child%3Arecord:8:s%3A1"]
     assert detail not in show(route + "/technical")

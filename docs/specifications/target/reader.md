@@ -8,6 +8,10 @@ Verify both languages against the explicit article and source grants of the deli
 
 Test enriched catalogue editions in both search languages and recheck the complete visible paragraph against the revision-qualified source. Only explicitly reviewed revisions may carry a prose-derived condition. Reject altered leads and uncited measurements. Exercise installed enrichment against the actual edition including its earlier history.
 
+## One library for a page
+
+- The time of a page does not multiply with the languages or the uses it links to.
+
 ## Browse by domain
 
 - A reader reaches every subject from the home page without knowing its name. No subject is listed, counted or hinted at when it cannot be read.
