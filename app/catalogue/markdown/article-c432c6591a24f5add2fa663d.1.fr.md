@@ -1,6 +1,6 @@
 # Ellipse
 
-[Catalogue](../../../../../README.md) · [Mathématiques](../../../../../navigation/mathematiques/README.md) · [Géométrie](../../../../../navigation/mathematiques/geometrie.md)
+Archive du dépôt · Version 1 · [Version actuelle](../../README.md)
 
 Une ellipse est l’ensemble des points du plan dont la somme des distances à deux foyers fixes vaut 2a, avec a le demi-grand axe. Cette somme dépasse strictement la distance 2c entre les foyers, où c en est la moitié. 〔1〕
 
@@ -19,8 +19,3 @@ Les longueurs vérifient b² = a² − c². Si les foyers coïncident, leur dist
 ## Sources
 
 1. Wolfram MathWorld · Ellipse · Relevé documentaire du 22 décembre 2026 — https://mathworld.wolfram.com/Ellipse.html — Définition focale et équations (1) et (2)
-
-## Versions et données
-
-- [Fiche structurée (JSON)](record.json)
-- [Historique (JSON)](history.json)
