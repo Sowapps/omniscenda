@@ -1,0 +1,90 @@
+{
+  "allowed": true,
+  "facts": [
+    {
+      "id": "measure",
+      "label": "Étendue du coefficient de Pearson défini",
+      "reason": "",
+      "refs": [
+        "source-99a85220d0433887cbe36b53"
+      ],
+      "status": "documented",
+      "value": "De −1 à +1"
+    }
+  ],
+  "id": "article-695c4cee526074bc97eb1711",
+  "kind": "subject",
+  "lang": "fr",
+  "lead": "Le coefficient de corrélation de Pearson résume le sens et l’intensité d’une relation linéaire entre deux variables quantitatives appariées dont les dispersions sont non nulles.",
+  "leadRefs": [
+    "source-99a85220d0433887cbe36b53",
+    "source-c7cae98fb61c61b7bcd84119"
+  ],
+  "policy": {
+    "attribution": "Coefficient de corrélation",
+    "export": false,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "relations": [],
+  "revision": 1,
+  "sections": [
+    {
+      "heading": "Mesurer la relation",
+      "id": "sec-1",
+      "refs": [
+        "source-99a85220d0433887cbe36b53",
+        "source-c7cae98fb61c61b7bcd84119"
+      ],
+      "text": "Pour chaque paire, on multiplie les écarts des deux valeurs à leurs moyennes respectives. On divise la somme de ces produits par la racine carrée du produit des deux sommes de carrés des écarts, une par variable. Le résultat varie de moins un à plus un."
+    },
+    {
+      "heading": "Examiner le nuage",
+      "id": "sec-2",
+      "refs": [
+        "source-99a85220d0433887cbe36b53",
+        "source-c7cae98fb61c61b7bcd84119"
+      ],
+      "text": "Un coefficient nul peut coexister avec une relation non linéaire. Le nuage de points aide à repérer une courbure ou des valeurs atypiques. Une association observée ne suffit pas à établir une causalité."
+    }
+  ],
+  "slug": "article-695c4cee526074bc97eb1711",
+  "sources": [
+    {
+      "edition": "Relevé documentaire du 22 décembre 2026",
+      "id": "source-99a85220d0433887cbe36b53",
+      "locator": "https://www.itl.nist.gov/div898/software/dataplot/refman2/auxillar/correlat.htm — Pearson, définition et interprétation",
+      "policy": {
+        "attribution": "NIST Dataplot · Correlation · Relevé documentaire du 22 décembre 2026",
+        "export": false,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "NIST Dataplot · Correlation · Relevé documentaire du 22 décembre 2026",
+      "url": ""
+    },
+    {
+      "edition": "Relevé documentaire du 22 décembre 2026",
+      "id": "source-c7cae98fb61c61b7bcd84119",
+      "locator": "https://www.itl.nist.gov/div898/handbook/eda/section3/eda33q.htm — Types de nuages de points et causalité",
+      "policy": {
+        "attribution": "NIST · Scatter Plot · Relevé documentaire du 22 décembre 2026",
+        "export": false,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "NIST · Scatter Plot · Relevé documentaire du 22 décembre 2026",
+      "url": ""
+    }
+  ],
+  "title": "Coefficient de corrélation",
+  "type": "Notion statistique",
+  "variants": {}
+}

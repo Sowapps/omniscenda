@@ -15,10 +15,11 @@
   "id": "article-695c4cee526074bc97eb1711",
   "kind": "subject",
   "lang": "fr",
-  "lead": "Le coefficient de corrélation de Pearson résume le sens et l’intensité d’une relation linéaire entre deux variables quantitatives appariées dont les dispersions sont non nulles.",
+  "lead": "Le coefficient de corrélation de Pearson résume le sens et l’intensité d’une relation linéaire entre deux variables quantitatives appariées dont les dispersions sont non nulles. Dans un échantillon, on note généralement ce coefficient r. Il atteint +1 lorsque tous les points sont sur une droite montante et −1 lorsqu’ils sont sur une droite descendante.",
   "leadRefs": [
     "source-99a85220d0433887cbe36b53",
-    "source-c7cae98fb61c61b7bcd84119"
+    "source-c7cae98fb61c61b7bcd84119",
+    "source-1526bc3663642f8222007a47"
   ],
   "policy": {
     "attribution": "Coefficient de corrélation",
@@ -30,7 +31,7 @@
   },
   "published": true,
   "relations": [],
-  "revision": 1,
+  "revision": 2,
   "sections": [
     {
       "heading": "Mesurer la relation",
@@ -49,6 +50,29 @@
         "source-c7cae98fb61c61b7bcd84119"
       ],
       "text": "Un coefficient nul peut coexister avec une relation non linéaire. Le nuage de points aide à repérer une courbure ou des valeurs atypiques. Une association observée ne suffit pas à établir une causalité."
+    },
+    {
+      "heading": "Corrélation et pente",
+      "refs": [
+        "source-1526bc3663642f8222007a47",
+        "source-66d850e4d44191ca6894992c"
+      ],
+      "text": "Un coefficient positif indique que les grandes valeurs d’une variable tendent à aller de pair avec les grandes valeurs de l’autre. S’il est négatif, elles tendent à aller de pair avec les petites valeurs de l’autre. Le coefficient est sans unité et ne donne pas la pente : il ne dit pas de combien varie une mesure quand l’autre augmente d’une unité. En régression linéaire simple, quand on ajuste une droite par les moindres carrés avec une constante, r² est la proportion de la variabilité observée de la variable qu’on cherche à expliquer qui est expliquée par la droite. Ce carré ne conserve pas le sens de l’association."
+    },
+    {
+      "heading": "De l’échantillon à la population",
+      "refs": [
+        "source-1526bc3663642f8222007a47",
+        "source-66d850e4d44191ca6894992c"
+      ],
+      "text": "Le coefficient calculé dans l’échantillon sert à estimer la corrélation dans la population étudiée. Le test classique de Student évalue, sous ses hypothèses, dans quelle mesure les données sont compatibles avec une corrélation nulle dans la population. À coefficient observé égal, le résultat de ce test peut changer selon le nombre de paires mesurées. La significativité statistique ne mesure donc pas l’intensité du lien. Le tutoriel sur BFpack dans JASP précise que le calcul du test bayésien dans ce module utilise une approximation qui peut être moins précise avec de très petits échantillons."
+    },
+    {
+      "heading": "Accord entre mesures",
+      "refs": [
+        "source-b981d98ee03774765955077c"
+      ],
+      "text": "Deux méthodes peuvent donner des valeurs qui augmentent ensemble sans donner des résultats assez proches pour être utilisées l’une à la place de l’autre. L’étude prospective « Correlation and Agreement Between Common Carotid Artery and Aortic Velocity–Time Integrals in Unsedated Dogs: A Prospective Pilot Study » l’illustre. Elle compare les intégrales vitesse-temps, mesurées par Doppler dans l’artère carotide commune et dans l’aorte. Chaque intégrale cumule la vitesse du sang sur la durée de l’éjection cardiaque. Chez les 48 chiens non sédatés dont les deux mesures étaient exploitables, les chercheurs ont observé une corrélation positive. La différence moyenne entre les deux mesures était faible, mais les écarts variaient considérablement d’un chien à l’autre. L’étude n’a donc pas établi que ces mesures étaient interchangeables."
     }
   ],
   "slug": "article-695c4cee526074bc97eb1711",
@@ -82,6 +106,51 @@
       },
       "title": "NIST · Scatter Plot · Relevé documentaire du 22 décembre 2026",
       "url": ""
+    },
+    {
+      "edition": "PMC3505519 · 2026-12-26 · a018c7d41b6e6383a3a7a16fadead5f2f431070db6d6dad388cfcee35bc280b4",
+      "id": "source-1526bc3663642f8222007a47",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC3505519.1/PMC3505519.1.xml",
+      "policy": {
+        "attribution": "A default Bayesian hypothesis test for correlations and partial correlations · PMC3505519 · 2026-12-26 · a018c7d41b6e6383a3a7a16fadead5f2f431070db6d6dad388cfcee35bc280b4",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "A default Bayesian hypothesis test for correlations and partial correlations · PMC3505519 · 2026-12-26 · a018c7d41b6e6383a3a7a16fadead5f2f431070db6d6dad388cfcee35bc280b4",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC3505519.1/PMC3505519.1.xml"
+    },
+    {
+      "edition": "PMC12518421 · 2026-12-26 · 38a4537976c6b6bfc66180f9df110875592bd8245a0537f03f7a8ef81d1aa7a4",
+      "id": "source-66d850e4d44191ca6894992c",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12518421.1/PMC12518421.1.xml",
+      "policy": {
+        "attribution": "A tutorial on Bayesian hypothesis testing of correlation coefficients using the BFpack-module in JASP · PMC12518421 · 2026-12-26 · 38a4537976c6b6bfc66180f9df110875592bd8245a0537f03f7a8ef81d1aa7a4",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "A tutorial on Bayesian hypothesis testing of correlation coefficients using the BFpack-module in JASP · PMC12518421 · 2026-12-26 · 38a4537976c6b6bfc66180f9df110875592bd8245a0537f03f7a8ef81d1aa7a4",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12518421.1/PMC12518421.1.xml"
+    },
+    {
+      "edition": "PMC13808288 · 2026-12-26 · b74549d5b5d212167f7b61997aa8bc6786e50166a4eaf6040933be1df2c20622",
+      "id": "source-b981d98ee03774765955077c",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13808288.1/PMC13808288.1.xml",
+      "policy": {
+        "attribution": "Correlation and Agreement Between Common Carotid Artery and Aortic Velocity–Time Integrals in Unsedated Dogs: A Prospective Pilot Study · PMC13808288 · 2026-12-26 · b74549d5b5d212167f7b61997aa8bc6786e50166a4eaf6040933be1df2c20622",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Correlation and Agreement Between Common Carotid Artery and Aortic Velocity–Time Integrals in Unsedated Dogs: A Prospective Pilot Study · PMC13808288 · 2026-12-26 · b74549d5b5d212167f7b61997aa8bc6786e50166a4eaf6040933be1df2c20622",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13808288.1/PMC13808288.1.xml"
     }
   ],
   "title": "Coefficient de corrélation",
