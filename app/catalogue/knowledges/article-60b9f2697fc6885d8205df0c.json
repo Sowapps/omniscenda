@@ -1,0 +1,248 @@
+{
+  "article": {
+    "allowed": true,
+    "facts": [],
+    "id": "article-60b9f2697fc6885d8205df0c",
+    "kind": "subject",
+    "lang": "fr",
+    "lead": "La cardiologie est la discipline médicale consacrée au cœur : elle étudie son fonctionnement et, surtout, les maladies qui le touchent ou qui touchent les vaisseaux sanguins. Son domaine réunit donc un organe, le réseau de vaisseaux qui en part et y revient, et des affections très diverses, de l'atteinte des artères coronaires aux maladies des valves, en passant par l'insuffisance cardiaque et les troubles du rythme. Elle s'appuie sur l'entretien avec le patient, sur l'enregistrement de l'activité électrique du cœur et sur plusieurs techniques d'imagerie. Elle comporte aussi une forte dimension préventive, car une partie du risque cardiovasculaire dépend de facteurs que l'on peut mesurer et modifier. En Europe, les recommandations de la Société européenne de cardiologie, désignée par son sigle anglais ESC, servent de repère aux soignants, notamment pour évaluer ce risque.",
+    "leadRefs": [
+      "source-bee655c5a19fbce811bc2795",
+      "source-4dfe2cca26d6c2c85c8b0866",
+      "source-519199beb74c1942ddae4161",
+      "source-2fecca224ae2f732d458529c"
+    ],
+    "policy": {
+      "attribution": "Cardiologie",
+      "export": true,
+      "quote": false,
+      "read": true,
+      "reference": true,
+      "revoked": false
+    },
+    "published": true,
+    "relations": [],
+    "revision": 1,
+    "sections": [
+      {
+        "heading": "Le cœur et la circulation",
+        "refs": [
+          "source-9cbb205eb0fcf0ce4b8e2923",
+          "source-375d5d834f76089858a09b4a"
+        ],
+        "text": "Le cœur compte quatre cavités : deux oreillettes, qui reçoivent le sang, et deux ventricules, qui le propulsent. Les veines amènent le sang au cœur, les artères l'en éloignent.\n\nLe sang pauvre en oxygène revient du corps par deux grosses veines, les veines caves supérieure et inférieure. Il entre dans l'oreillette droite, passe dans le ventricule droit, puis gagne les poumons par l'artère pulmonaire. Une fois chargé en oxygène, il revient par les veines pulmonaires dans l'oreillette gauche, puis dans le ventricule gauche. Ce dernier produit la pression élevée nécessaire pour alimenter tout l'organisme par l'aorte, la grande artère qui sort du cœur.\n\nLes valves imposent au sang son sens de circulation. Elles sont formées de feuillets mobiles qui s'ouvrent pour laisser le sang quitter une cavité, puis se ferment pour que celle-ci se remplisse de nouveau. Leur mouvement suit le rythme de pompage du cœur. Une valve malade peut laisser refluer le sang ou en ralentir le passage.\n\nLe battement est la contraction des oreillettes et des ventricules. Il est commandé par un système électrique propre au cœur, appelé système de conduction, qui en règle la fréquence et le rythme. À chaque battement, un signal électrique parcourt le cœur de haut en bas et provoque sa contraction. Le système nerveux et les hormones modulent la vitesse et la force des battements, ce qui permet au corps de s'adapter quand ses besoins en oxygène et en nutriments changent.\n\nLe muscle cardiaque a lui-même besoin d'oxygène et de nutriments. Il les reçoit des artères coronaires, qui naissent de l'aorte ; les veines coronaires ramènent ensuite le sang appauvri vers l'oreillette droite. Cette organisation aide à comprendre les grandes maladies du cœur : une anomalie peut concerner la pompe, les valves, les artères nourricières ou la commande électrique."
+      },
+      {
+        "heading": "Les grandes familles de maladies",
+        "refs": [
+          "source-4dfe2cca26d6c2c85c8b0866",
+          "source-2e5c3bbb8bff8d9b86e222a4",
+          "source-375d5d834f76089858a09b4a",
+          "source-9cbb205eb0fcf0ce4b8e2923",
+          "source-519199beb74c1942ddae4161",
+          "source-da01356198ab1c7e89d47969"
+        ],
+        "text": "Les maladies cardiovasculaires forment un ensemble d'affections du cœur et des vaisseaux. Leurs mécanismes diffèrent, mais l'une peut en entraîner une autre.\n\nLa maladie coronarienne touche les artères qui nourrissent le cœur. Des dépôts appelés plaques peuvent les obstruer plus ou moins fortement et gêner l'irrigation du muscle. L'infarctus et l'accident vasculaire cérébral (AVC) sont des accidents généralement aigus, dus surtout à un blocage qui empêche le sang d'atteindre le cœur ou le cerveau. Un AVC peut aussi résulter du saignement d'un vaisseau cérébral. L'Organisation mondiale de la santé (OMS) souligne que l'atteinte des vaisseaux reste souvent silencieuse : un tel accident peut en être la première manifestation.\n\nDans l'insuffisance cardiaque, le cœur ne pompe pas assez de sang pour les besoins du corps, parce qu'il se remplit mal ou qu'il est trop faible. Le terme ne signifie pas que le cœur s'est arrêté, mais il désigne une affection grave. Elle peut apparaître soudainement ou s'installer avec le temps. Elle résulte le plus souvent d'une autre maladie, comme la maladie coronarienne, l'hypertension ou un trouble du rythme.\n\nLes maladies des valves perturbent le passage du sang dans le cœur. L'une d'elles, la cardiopathie rhumatismale, illustre le lien entre infection et maladie cardiaque. Une réaction anormale de l'organisme à une infection par des streptocoques, qui débute souvent par un mal de gorge chez l'enfant, provoque un rhumatisme articulaire aigu. L'inflammation et les cicatrices qui en résultent abîment les valves et le muscle cardiaque. Selon l'OMS, cette maladie est liée à environ 2 % des décès cardiovasculaires dans le monde. Le rhumatisme articulaire aigu touche surtout des enfants de pays en développement, là où la pauvreté est répandue.\n\nLes troubles du rythme concernent la régularité ou la vitesse des battements. L'aorte peut enfin présenter une dilatation localisée, l'anévrisme. Ce tableau ne couvre pas toute la discipline, qui s'intéresse aussi, par exemple, aux cardiopathies congénitales, présentes dès la naissance."
+      },
+      {
+        "heading": "Signes et examen clinique",
+        "refs": [
+          "source-01fb6cfbb3e10678310a44cd",
+          "source-4dfe2cca26d6c2c85c8b0866",
+          "source-519199beb74c1942ddae4161",
+          "source-2e5c3bbb8bff8d9b86e222a4",
+          "source-375d5d834f76089858a09b4a"
+        ],
+        "text": "La sémiologie est l'étude des signes d'une maladie : ceux que la personne ressent et ceux que le soignant constate. En cardiologie, un même signe peut se rencontrer dans plusieurs affections.\n\nL'infarctus en donne un exemple. D'après l'institut public américain consacré au cœur, aux poumons et au sang, il peut débuter par une douleur soudaine et écrasante dans la poitrine, mais ce n'est pas toujours le cas. Les symptômes peuvent aussi s'installer lentement, être légers, aller et venir pendant plusieurs heures ou manquer totalement ; ils diffèrent d'une personne à l'autre. L'Organisation mondiale de la santé (OMS) décrit d'autres signes possibles : une difficulté à respirer, des nausées ou des vomissements, une sensation de malaise, des sueurs froides et une pâleur. Elle précise que l'essoufflement, les nausées, les vomissements et les douleurs du dos ou de la mâchoire sont plus fréquents chez les femmes que chez les hommes. La douleur dans la poitrine n'est pas propre à l'infarctus : elle fait partie des motifs qui conduisent les médecins à rechercher une maladie du cœur.\n\nL'essoufflement se retrouve dans l'insuffisance cardiaque, avec une fatigue et une accumulation de liquide dans le bas du corps, autour du ventre ou au cou. Il figure aussi parmi les symptômes de la cardiopathie rhumatismale, à côté de la fatigue, de battements irréguliers, d'une douleur dans la poitrine et d'évanouissements. De telles listes décrivent les maladies, mais ne suffisent pas à les identifier.\n\nL'absence de signe n'exclut pas non plus une maladie : l'atteinte des vaisseaux évolue souvent sans symptôme avant un accident aigu, et l'insuffisance cardiaque peut d'abord passer inaperçue. L'évaluation associe donc les symptômes éventuels, les antécédents et les facteurs de risque. Cet ensemble oriente le choix des examens.\n\nL'examen physique comprend notamment l'écoute du cœur au stéthoscope, ou auscultation. Chaque battement y produit un double bruit caractéristique. L'interprétation précise des bruits du cœur, des souffles, du pouls et des veines du cou relève d'un apprentissage clinique que cette présentation générale ne détaille pas."
+      },
+      {
+        "heading": "Électrocardiogramme, imagerie et épreuves d'effort",
+        "refs": [
+          "source-519199beb74c1942ddae4161"
+        ],
+        "text": "Les examens cardiologiques répondent à des questions différentes : l'un explore l'électricité du cœur, un autre sa forme, un autre encore ses artères ou son comportement à l'effort. La description qui suit s'appuie sur MedlinePlus, le service d'information médicale des autorités sanitaires américaines.\n\nL'électrocardiogramme, ou ECG, enregistre l'activité électrique grâce à des électrodes posées sur la poitrine, les bras et les jambes. Il montre la vitesse des battements et la régularité du rythme.\n\nL'échocardiographie produit des images animées au moyen d'ultrasons. Elle renseigne sur la taille et la forme du cœur, ainsi que sur le travail des cavités et des valves. Dans sa forme la plus courante, dite transthoracique, la sonde est déplacée sur la poitrine.\n\nL'épreuve d'effort observe le cœur lorsqu'il doit battre vite et fort, pendant un exercice ou, si celui-ci est impossible, sous l'effet d'un médicament. L'ECG et la pression artérielle sont surveillés. Des images peuvent s'y ajouter, par échographie ou à l'aide d'un traceur radioactif. Cette épreuve aide à diagnostiquer la maladie coronarienne et à en apprécier la gravité ; elle peut aussi explorer une maladie valvulaire ou une insuffisance cardiaque.\n\nLe scanner cardiaque utilise des rayons X, après injection d'un produit de contraste qui fait ressortir le cœur et les vaisseaux. Il peut fournir un modèle du cœur en trois dimensions. L'imagerie par résonance magnétique, ou IRM, repose sur des aimants et des ondes radio. Elle aide à reconnaître une maladie, à en évaluer la gravité et à réfléchir au traitement.\n\nLe cathétérisme est plus invasif : un tube fin et souple est introduit dans un vaisseau du bras, de l'aine ou du cou, puis guidé jusqu'au cœur. Il sert au diagnostic et au traitement de certaines maladies. La coronarographie se pratique le plus souvent au cours d'un cathétérisme : un produit de contraste rend visibles aux rayons X les artères coronaires et leurs éventuels rétrécissements."
+      },
+      {
+        "heading": "Facteurs de risque et inégalités",
+        "refs": [
+          "source-4dfe2cca26d6c2c85c8b0866"
+        ],
+        "text": "Un facteur de risque augmente la probabilité d'une maladie sans permettre de prédire à coup sûr ce qui arrivera à une personne donnée. L'OMS distingue plusieurs niveaux, qui s'enchaînent.\n\nLes principaux facteurs liés aux comportements sont une alimentation défavorable à la santé, l'inactivité physique, le tabac et l'usage nocif de l'alcool. Ils peuvent se traduire par une hausse de la pression artérielle, de la glycémie ou des lipides sanguins, ainsi que par un surpoids ou une obésité. Ces facteurs dits intermédiaires peuvent être mesurés en soins primaires, c'est-à-dire au premier niveau du système de santé.\n\nLe risque ne se réduit pourtant pas aux choix individuels. La pollution de l'air y contribue. La pauvreté, le stress, l'hérédité, le vieillissement de la population, l'urbanisation et la mondialisation font partie des déterminants plus profonds.\n\nLes conséquences sont inégalement réparties. Selon l'OMS, environ 80 % des décès cardiovasculaires dans le monde surviennent dans les pays à revenu faible ou intermédiaire. L'accès au dépistage et aux soins y est souvent plus limité, la maladie est fréquemment repérée tard et les décès surviennent à un âge plus jeune. Cette proportion porte sur le nombre de décès : elle ne mesure pas, à elle seule, le risque couru par chaque habitant. Les dépenses de santé peuvent en outre appauvrir les ménages."
+      },
+      {
+        "heading": "Prévention et choix des soins",
+        "refs": [
+          "source-4dfe2cca26d6c2c85c8b0866",
+          "source-519199beb74c1942ddae4161",
+          "source-2e5c3bbb8bff8d9b86e222a4",
+          "source-2fecca224ae2f732d458529c"
+        ],
+        "text": "La prévention agit à la fois sur les personnes et sur leur milieu de vie. L'OMS rapporte que l'arrêt du tabac, la réduction du sel, une plus grande place donnée aux fruits et légumes, une activité physique régulière et l'absence d'usage nocif de l'alcool réduisent le risque cardiovasculaire. Elle insiste aussi sur les politiques publiques qui rendent ces choix accessibles et améliorent la qualité de l'air.\n\nLes médicaments forment un autre volet. L'OMS juge nécessaire le traitement médicamenteux de l'hypertension, du diabète et de l'excès de lipides sanguins pour réduire le risque d'infarctus et d'accident vasculaire cérébral chez les personnes concernées. Selon l'OMS également, des données provenant de 18 pays indiquent que des programmes de lutte contre l'hypertension peuvent être menés efficacement, et à un coût justifié, en soins primaires.\n\nQuand une maladie est installée, les examens servent autant à éclairer la décision qu'à nommer la maladie. Certains gestes, comme le cathétérisme, peuvent être à la fois diagnostiques et thérapeutiques. L'insuffisance cardiaque montre la diversité des moyens employés. D'après l'institut public américain consacré au cœur, aux poumons et au sang, elle ne se guérit pas à ce jour, mais des changements de mode de vie, des médicaments, certains dispositifs et des interventions peuvent améliorer la qualité de vie de nombreux patients.\n\nLes préférences du patient comptent également. Selon la synthèse de l'American College of Cardiology, société savante américaine, les recommandations de prévention publiées par l'ESC en 2021 préconisent d'en tenir compte dans une décision partagée."
+      },
+      {
+        "heading": "Les recommandations européennes dans la pratique",
+        "refs": [
+          "source-2fecca224ae2f732d458529c"
+        ],
+        "text": "Une recommandation professionnelle rassemble des propositions destinées à guider les soignants. Celle que l'ESC a consacrée en 2021 à la prévention cardiovasculaire montre comment un tel texte s'insère dans la pratique. Elle succède à une version de 2016 et réunit en un seul document les soins primaires et les soins hospitaliers.\n\nSelon la synthèse qu'en donne l'American College of Cardiology, les personnes y sont réparties en groupes de risque d'après leurs caractéristiques cliniques et leur région. Pour les adultes apparemment en bonne santé, le texte recommande deux scores de risque cardiovasculaire, SCORE2 et SCORE2-OP. Ceux-ci sont ajustés à la région géographique et tiennent compte de l'âge, avec une attention accrue portée à la prévention chez les personnes âgées. Les seuils qui séparent les groupes de risque sont fixés par les recommandations professionnelles et ne se déduisent pas de cette description générale.\n\nLe classement sert à organiser une intensification du traitement par étapes. Les objectifs de cholestérol LDL, de pression artérielle et de contrôle de la glycémie restent, d'après la même synthèse, cohérents avec les textes antérieurs. La version de 2021 accorde en revanche une attention nouvelle à l'environnement : pollution de l'air et des sols, bruit excessif et changement climatique. Elle aborde aussi le rapport entre coûts et bénéfices de la prévention.\n\nCes éléments décrivent un texte particulier, à une date donnée. Ils ne résument pas toutes les recommandations de l'ESC, qui peuvent évoluer d'une édition à l'autre."
+      },
+      {
+        "heading": "Lire une classe et un niveau de preuve",
+        "refs": [
+          "source-da01356198ab1c7e89d47969",
+          "source-2fecca224ae2f732d458529c"
+        ],
+        "text": "Chaque recommandation de l'ESC porte deux indications qu'il ne faut pas confondre : une classe, qui se rapporte à la proposition elle-même, et un niveau de preuve, qui renseigne sur les données qui la soutiennent.\n\nUne revue systématique des textes européens et américains parus de 2013 à 2024 résume ces échelles. Les classes sont au nombre de quatre : I, IIa, IIb et III. La classe I correspond aux recommandations fortes. Le sens des trois autres n'est pas détaillé ici, et leur numéro ne suffit pas à savoir ce qu'elles recommandent ou déconseillent : on ne peut donc pas en déduire que la classe III désigne une proposition favorable, mais plus faible.\n\nLes niveaux de preuve sont au nombre de trois. Le niveau A désigne une recommandation fondée sur plusieurs essais cliniques randomisés, où les participants sont répartis au hasard, ou sur un seul grand essai de ce type. Le niveau B s'appuie sur des études d'observation ou un seul essai randomisé, le niveau C sur l'avis d'experts. Il s'agit du résumé des auteurs de la revue. La définition exacte de chaque classe et de chaque niveau est fixée par l'ESC et doit se lire dans l'édition concernée.\n\nLes deux échelles se lisent ensemble. Dans les 76 textes étudiés, européens et américains réunis, 48,9 % des recommandations relevaient de la classe I, mais seulement 14,1 % du niveau A ; 46,0 % relevaient du niveau C. Une proposition forte ne repose donc pas toujours sur le niveau de preuve le plus élevé.\n\nLes auteurs jugent aussi l'élaboration des textes de l'ESC moins rigoureuse que celle des textes américains, notamment faute de recherche systématique des données. Ils précisent qu'une note basse sur ce point ne rend pas un texte inutile en pratique.\n\nIl faut enfin regarder à qui la proposition s'adresse. D'après la synthèse de l'American College of Cardiology, le texte de prévention de 2021 recommande SCORE2 et SCORE2-OP pour des adultes apparemment en bonne santé ; cette formulation ne permet pas de les étendre à des personnes déjà malades. La même synthèse rappelle la place des préférences du patient dans la décision."
+      }
+    ],
+    "slug": "article-60b9f2697fc6885d8205df0c",
+    "sources": [
+      {
+        "edition": "web-8b512e26e86cb2ec · 2026-12-26 · 3c12b26a23f74a37c10276eba95594b7f3116614602dab6d354077d26a29c8be",
+        "id": "source-bee655c5a19fbce811bc2795",
+        "locator": "https://www.larousse.fr/encyclopedie/medical/cardiologie/11778",
+        "policy": {
+          "attribution": "cardiologie - LAROUSSE · web-8b512e26e86cb2ec · 2026-12-26 · 3c12b26a23f74a37c10276eba95594b7f3116614602dab6d354077d26a29c8be",
+          "export": true,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "cardiologie - LAROUSSE · web-8b512e26e86cb2ec · 2026-12-26 · 3c12b26a23f74a37c10276eba95594b7f3116614602dab6d354077d26a29c8be",
+        "url": ""
+      },
+      {
+        "edition": "web-a1a9ccdd0966159b · 2026-12-26 · 452410b78e4e12c0f631f13948193d52a708c41b32810ee891f011946c2d7e7f",
+        "id": "source-4dfe2cca26d6c2c85c8b0866",
+        "locator": "https://www.who.int/news-room/fact-sheets/detail/cardiovascular-diseases-(cvds)",
+        "policy": {
+          "attribution": "Cardiovascular diseases (CVDs) · web-a1a9ccdd0966159b · 2026-12-26 · 452410b78e4e12c0f631f13948193d52a708c41b32810ee891f011946c2d7e7f",
+          "export": true,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "Cardiovascular diseases (CVDs) · web-a1a9ccdd0966159b · 2026-12-26 · 452410b78e4e12c0f631f13948193d52a708c41b32810ee891f011946c2d7e7f",
+        "url": ""
+      },
+      {
+        "edition": "web-771a3ed3d7ff5168 · 2026-12-26 · 52d1209a2d06e52d723bfa1788583f363bc147977a4b30014cd49de8569c7e9a",
+        "id": "source-519199beb74c1942ddae4161",
+        "locator": "https://medlineplus.gov/hearthealthtests.html",
+        "policy": {
+          "attribution": "Lock · web-771a3ed3d7ff5168 · 2026-12-26 · 52d1209a2d06e52d723bfa1788583f363bc147977a4b30014cd49de8569c7e9a",
+          "export": true,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "Lock · web-771a3ed3d7ff5168 · 2026-12-26 · 52d1209a2d06e52d723bfa1788583f363bc147977a4b30014cd49de8569c7e9a",
+        "url": ""
+      },
+      {
+        "edition": "web-5b7dd8776752dbd7 · 2026-12-26 · 57bd23477ae07387bb241acddd0c3b4f0c0d51a6c319275c5ebabb927018d1f3",
+        "id": "source-2fecca224ae2f732d458529c",
+        "locator": "https://www.acc.org/Latest-in-Cardiology/Articles/2022/01/31/18/12/Whats-New-in-the-2021-ESC-Guidelines-on-CVD-Prevention",
+        "policy": {
+          "attribution": "What's New in the 2021 ESC Guidelines on CVD Prevention: Global Spotlights, The Ten Commandments for the 2021 ESC Guidelines on CVD Prevention - American College of Cardiology · web-5b7dd8776752dbd7 · 2026-12-26 · 57bd23477ae07387bb241acddd0c3b4f0c0d51a6c319275c5ebabb927018d1f3",
+          "export": true,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "What's New in the 2021 ESC Guidelines on CVD Prevention: Global Spotlights, The Ten Commandments for the 2021 ESC Guidelines on CVD Prevention - American College of Cardiology · web-5b7dd8776752dbd7 · 2026-12-26 · 57bd23477ae07387bb241acddd0c3b4f0c0d51a6c319275c5ebabb927018d1f3",
+        "url": ""
+      },
+      {
+        "edition": "web-a71655562ed8836b · 2026-12-26 · 7a5c78262be542bbc37006e955726a0b0ef0f9fb0e0e85e1cdcae6769dbfe06d",
+        "id": "source-9cbb205eb0fcf0ce4b8e2923",
+        "locator": "https://www.nhlbi.nih.gov/health/heart/blood-flow",
+        "policy": {
+          "attribution": "How the Heart Works How Blood Flows through the Heart · web-a71655562ed8836b · 2026-12-26 · 7a5c78262be542bbc37006e955726a0b0ef0f9fb0e0e85e1cdcae6769dbfe06d",
+          "export": true,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "How the Heart Works How Blood Flows through the Heart · web-a71655562ed8836b · 2026-12-26 · 7a5c78262be542bbc37006e955726a0b0ef0f9fb0e0e85e1cdcae6769dbfe06d",
+        "url": ""
+      },
+      {
+        "edition": "web-a0bb8630c4f3c60a · 2026-12-26 · bea40b7a4e5e8287ee2ea03dd51a304762dfaf0a599fc5c6b07432f4c3aa1d82",
+        "id": "source-375d5d834f76089858a09b4a",
+        "locator": "https://www.nhlbi.nih.gov/health/heart/heart-beats",
+        "policy": {
+          "attribution": "How the Heart Works How the Heart Beats · web-a0bb8630c4f3c60a · 2026-12-26 · bea40b7a4e5e8287ee2ea03dd51a304762dfaf0a599fc5c6b07432f4c3aa1d82",
+          "export": true,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "How the Heart Works How the Heart Beats · web-a0bb8630c4f3c60a · 2026-12-26 · bea40b7a4e5e8287ee2ea03dd51a304762dfaf0a599fc5c6b07432f4c3aa1d82",
+        "url": ""
+      },
+      {
+        "edition": "web-8e4d1caf8f33fb09 · 2026-12-26 · 51eaa174c942dc4876618863eaeb5cf4cc55780d0178e8a9d835fd5b66fdef51",
+        "id": "source-2e5c3bbb8bff8d9b86e222a4",
+        "locator": "https://www.nhlbi.nih.gov/health/heart-failure",
+        "policy": {
+          "attribution": "Heart Failure What Is Heart Failure? · web-8e4d1caf8f33fb09 · 2026-12-26 · 51eaa174c942dc4876618863eaeb5cf4cc55780d0178e8a9d835fd5b66fdef51",
+          "export": true,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "Heart Failure What Is Heart Failure? · web-8e4d1caf8f33fb09 · 2026-12-26 · 51eaa174c942dc4876618863eaeb5cf4cc55780d0178e8a9d835fd5b66fdef51",
+        "url": ""
+      },
+      {
+        "edition": "PMC12445687 · 2026-12-26 · 58474599dee38198a9eefbf452f4d8edbe276f196e2cf72cda2287d288ecb457",
+        "id": "source-da01356198ab1c7e89d47969",
+        "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12445687.1/PMC12445687.1.xml",
+        "policy": {
+          "attribution": "Rigour of development of European Society of Cardiology, American College of Cardiology and American Heart Association guidelines over a 12-year period (2013–2024): a systematic review of guidelines · PMC12445687 · 2026-12-26 · 58474599dee38198a9eefbf452f4d8edbe276f196e2cf72cda2287d288ecb457",
+          "export": true,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "Rigour of development of European Society of Cardiology, American College of Cardiology and American Heart Association guidelines over a 12-year period (2013–2024): a systematic review of guidelines · PMC12445687 · 2026-12-26 · 58474599dee38198a9eefbf452f4d8edbe276f196e2cf72cda2287d288ecb457",
+        "url": ""
+      },
+      {
+        "edition": "web-e4a53a814ea1fe63 · 2026-12-26 · 50872984cd661323126a82245dfcf484f3d771073cc8785e7b97d36927087729",
+        "id": "source-01fb6cfbb3e10678310a44cd",
+        "locator": "https://www.nhlbi.nih.gov/health/heart-attack/symptoms",
+        "policy": {
+          "attribution": "Heart Attack Symptoms · web-e4a53a814ea1fe63 · 2026-12-26 · 50872984cd661323126a82245dfcf484f3d771073cc8785e7b97d36927087729",
+          "export": true,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "Heart Attack Symptoms · web-e4a53a814ea1fe63 · 2026-12-26 · 50872984cd661323126a82245dfcf484f3d771073cc8785e7b97d36927087729",
+        "url": ""
+      }
+    ],
+    "title": "Cardiologie",
+    "type": "Article"
+  },
+  "history": [
+    {
+      "at": "2026-12-26T07:15:24+00:00",
+      "id": "article-60b9f2697fc6885d8205df0c",
+      "op": "correct",
+      "revision": 1
+    }
+  ],
+  "versions": []
+}
