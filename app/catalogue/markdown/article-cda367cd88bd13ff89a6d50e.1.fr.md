@@ -1,6 +1,6 @@
 # Statue de la Liberté
 
-[Catalogue](../../../../../README.md) · [Architecture](../../../../../navigation/architecture/README.md) · [Monuments](../../../../../navigation/architecture/monuments.md)
+Archive du dépôt · Version 1 · [Version actuelle](../../README.md)
 
 La Statue de la Liberté se dresse sur Liberty Island, dans le port de New York. Le sculpteur Frédéric-Auguste Bartholdi lui a donné le nom de La Liberté éclairant le monde. 〔1, 2〕
 
@@ -20,8 +20,3 @@ Le monument mesure 92,99 m du sol à la pointe de la torche, dont 46,05 m au-des
 
 1. National Park Service, Statue Statistics · Relevé documentaire du 21 décembre 2026 — https://www.nps.gov/stli/learn/historyculture/statue-statistics.htm — Tableau Location / Imperial / Metric, lignes Top of base to torch et Ground to tip of torch; paragraphe The Torch
 2. National Park Service, Statue of Liberty Facts · Relevé documentaire du 21 décembre 2026 — https://www.nps.gov/stli/learn/statue-of-liberty-facts.htm — Name; Location; Built; Designers; Height
-
-## Versions et données
-
-- [Fiche structurée (JSON)](record.json)
-- [Historique (JSON)](history.json)
