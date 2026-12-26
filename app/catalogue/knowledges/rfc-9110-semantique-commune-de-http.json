@@ -16,10 +16,14 @@
     "id": "article-4edb8873ee9bffdd431e287d",
     "kind": "subject",
     "lang": "fr",
-    "lead": "La RFC 9110 définit le sens des échanges HTTP indépendamment de la version utilisée. Elle précise notamment le rôle des méthodes, des codes d’état et des champs, ainsi que la signification des URI de schéma http et https.",
+    "lead": "La RFC 9110 définit le sens des échanges HTTP indépendamment de la version utilisée. Elle précise notamment le rôle des méthodes, des codes d’état et des champs, ainsi que la signification des URI de schéma http et https. HTTP est le protocole de base du World Wide Web : un client, par exemple un navigateur, adresse une requête à un serveur, qui lui répond. Les RFC sont des documents techniques, publiés notamment par l’IETF, l’organisme qui élabore des normes d’Internet ; celle-ci sert de socle commun à HTTP/1.1, HTTP/2 et HTTP/3.",
     "leadRefs": [
       "source-1398c1487ada2ac323e1c9c2",
-      "source-a9459aa4a33e355b42444a2f"
+      "source-a9459aa4a33e355b42444a2f",
+      "source-e9009ab90ca680a28f048ac4",
+      "source-02e12726096cfe49e3b099d1",
+      "source-78b4339df0274f3292284e22",
+      "source-7103cf7b9d963ad5ae7efcc6"
     ],
     "policy": {
       "attribution": "RFC 9110 — Sémantique commune de HTTP",
@@ -31,7 +35,7 @@
     },
     "published": true,
     "relations": [],
-    "revision": 1,
+    "revision": 2,
     "sections": [
       {
         "heading": "Répartition des spécifications",
@@ -50,6 +54,44 @@
           "source-a9459aa4a33e355b42444a2f"
         ],
         "text": "Lors d’une requête GET conditionnelle, le champ If-None-Match peut porter l’étiquette ETag d’une représentation déjà conservée par le client. Si la comparaison faible établit une correspondance avec l’étiquette de la représentation sélectionnée, le serveur d’origine renvoie une réponse 304 sans contenu."
+      },
+      {
+        "heading": "Des premiers essais à la norme",
+        "refs": [
+          "source-e9009ab90ca680a28f048ac4",
+          "source-78b4339df0274f3292284e22"
+        ],
+        "text": "La première forme du protocole, appelée plus tard HTTP/0.9, tenait en une ligne de requête et ne connaissait que la méthode GET. Elle n’avait ni champs d’en-tête ni codes d’état. Navigateurs et serveurs l’ont ensuite enrichie par essais successifs, au prix de fréquents problèmes de compatibilité. En 1996, la RFC 1945 a décrit les usages courants sous le nom de HTTP/1.0, à titre informatif. HTTP/1.1, première version normalisée, a suivi en janvier 1997 avec la RFC 2068, puis a été révisé en juin 1999 et en juin 2014.\n\nLes versions suivantes ont surtout changé le transport des messages. HTTP/2, introduit en mai 2015, a supprimé certains blocages entre échanges au niveau de HTTP, mais ceux du protocole de transport TCP subsistaient. HTTP/3, défini par la RFC 9114, remplace TCP par QUIC pour y remédier, tout en conservant la même sémantique. Ce sens partagé explique l’intérêt d’un document commun, distinct des règles propres à chaque version.\n\nLa refonte de 2022 a aussi été un travail de correction. Selon Mark Nottingham, coprésident du groupe de travail chargé de HTTP à l’IETF, plus de 475 problèmes ont été réglés dans l’ensemble des spécifications révisées. Il s’agissait souvent de clarifications du texte, parfois de défauts de sécurité ou d’interopérabilité, c’est-à-dire de la capacité de logiciels différents à fonctionner ensemble. La RFC 9110 a alors obtenu le statut de norme Internet, alors que la spécification de HTTP était restée jusque-là à des stades antérieurs de la normalisation."
+      },
+      {
+        "heading": "Ressources et représentations",
+        "refs": [
+          "source-02e12726096cfe49e3b099d1"
+        ],
+        "text": "La RFC nomme « ressource » la cible d’une requête. Elle n’en limite pas la nature : ce peut être un document, mais aussi une notion changeante comme la météo actuelle d’une ville. La plupart des ressources sont désignées par une URI, un identifiant dont les adresses web sont l’exemple courant. L’existence d’une telle adresse ne garantit toutefois pas qu’un serveur y réponde.\n\nLe serveur ne transmet pas la ressource elle-même, mais une représentation, c’est-à-dire des données et des informations descriptives qui reflètent un état passé, actuel ou souhaité de cette ressource. Le client n’a donc pas besoin de savoir si la réponse provient d’un fichier, d’une base de données ou d’un programme.\n\nUne même ressource peut avoir plusieurs représentations, par exemple en différentes langues ou dans différents formats. La négociation de contenu sert à choisir entre elles, selon trois modèles. Dans la négociation proactive, le serveur choisit d’après les préférences du client, telles que la langue indiquée dans le champ Accept-Language. Dans la négociation réactive, il propose une liste et le client choisit. Dans la négociation du contenu de requête, le client adapte une requête future aux préférences que le serveur a exprimées dans ses réponses précédentes."
+      },
+      {
+        "heading": "Méthodes et répétition des requêtes",
+        "refs": [
+          "source-02e12726096cfe49e3b099d1"
+        ],
+        "text": "La méthode exprime ce que le client demande. GET obtient une représentation actuelle de la ressource ; HEAD fait de même sans transférer les données de cette représentation. POST confie un contenu à la ressource, qui le traite selon ses propres règles. PUT demande de créer ou de remplacer l’état de la ressource par le contenu envoyé, et DELETE d’en retirer les représentations actuelles, sans garantir que les données stockées soient détruites. OPTIONS renseigne sur les possibilités de communication, TRACE teste le chemin suivi par le message et CONNECT demande l’ouverture d’un tunnel, simple relais entre deux connexions.\n\nGET, HEAD, OPTIONS et TRACE sont dites « sûres » : le client ne demande aucune modification sur le serveur. Ce mot ne signifie ni que l’échange est chiffré, ni qu’il reste sans effet. Un serveur peut par exemple l’inscrire dans son journal. La RFC impose en revanche au responsable d’une ressource d’empêcher qu’une action telle qu’une suppression soit déclenchée par une simple requête GET, car des robots peuvent suivre automatiquement tous les liens.\n\nUne méthode est « idempotente » lorsque plusieurs requêtes identiques visent le même effet sur le serveur qu’une seule. C’est le cas des méthodes sûres, de PUT et de DELETE, mais pas de POST ni de CONNECT. La distinction compte lors d’une panne : si la connexion se ferme avant la réponse, le client peut renvoyer automatiquement une requête PUT, même si la première a abouti. La réponse, elle, peut différer."
+      },
+      {
+        "heading": "Codes d’état et extensibilité",
+        "refs": [
+          "source-02e12726096cfe49e3b099d1"
+        ],
+        "text": "Chaque code d’état comporte trois chiffres, dont le premier indique la classe de la réponse. La classe 1xx annonce une réponse provisoire, avant la réponse finale. La classe 2xx signale que la requête a été reçue, comprise et acceptée ; le code 200 en est l’exemple courant. La classe 3xx indique que le client doit encore agir pour que la requête aboutisse, comme lors d’une redirection. La classe 4xx signale une erreur qui semble venir du client, et la classe 5xx une erreur que le serveur reconnaît comme sienne ou son incapacité à exécuter la demande.\n\nCe classement permet d’ajouter des codes sans rendre les anciens logiciels inutilisables. Un client n’est pas tenu de connaître tous les codes, mais il doit en comprendre la classe et traiter un code inconnu comme le code de cette classe terminé par deux zéros. Il traite ainsi un code 471 inconnu comme le code 400, qui désigne une requête incorrecte.\n\nLes champs, qui accompagnent requêtes et réponses pour les préciser, suivent une logique voisine. Un serveur mandataire, ou proxy, qui relaie un message doit en principe transmettre les champs d’en-tête qu’il ne reconnaît pas, sauf s’ils sont signalés comme propres à la connexion ou s’il est configuré pour les bloquer ou les transformer. Il est recommandé aux autres destinataires de les ignorer. De nouvelles fonctions peuvent ainsi apparaître sans remplacer les équipements déjà installés."
+      },
+      {
+        "heading": "Sécurité, intermédiaires et respect des règles",
+        "refs": [
+          "source-02e12726096cfe49e3b099d1",
+          "source-c7a40375b43d0a18023a0aeb",
+          "source-7103cf7b9d963ad5ae7efcc6"
+        ],
+        "text": "Avec le schéma https, le client doit vérifier, au moyen d’un certificat, que le serveur agit bien au nom de l’adresse demandée. La connexion, protégée par le protocole TLS, assure la confidentialité et l’intégrité des échanges. Le schéma http n’offre qu’une garantie d’identité très faible, car la communication peut être exposée à un attaquant placé sur son trajet.\n\nUn échange peut traverser plusieurs intermédiaires. Le proxy est choisi par le client. La passerelle, ou proxy inverse, se présente comme le serveur d’origine et transmet les requêtes à d’autres serveurs, notamment pour répartir la charge. Le tunnel relaie les données sans les modifier.\n\nLa norme fixe des exigences, mais ne garantit pas leur application. Le résumé d’une étude présentée à la conférence AsiaCCS, réalisée après l’adoption de la norme en 2022, fait état d’essais sur neuf logiciels de serveur web répandus et 9 990 hôtes en service. Sur les 106 règles tirées des spécifications HTTP, plus de la moitié ont été enfreintes au moins une fois, et la plupart des systèmes en violaient au moins une. Les auteurs y voient un risque élevé pour la sécurité, ce qui ne veut pas dire que chaque infraction soit exploitable.\n\nDes chercheurs de l’université KAUST ont examiné douze proxys répandus, dont quatre réseaux de diffusion de contenu, au regard des règles de HTTP/1.1. D’après leur compte rendu, tous se comportaient de façon semblable dans 7 des 47 cas testés ; dans les 40 autres, les comportements divergeaient fortement. Les auteurs attribuent une part du problème à des textes parfois ambigus sur le rôle des proxys. Les deux travaux n’examinent ni les mêmes systèmes ni les mêmes règles : leurs résultats ne se comparent pas directement et ne mesurent pas l’application de cette seule RFC."
       }
     ],
     "slug": "article-4edb8873ee9bffdd431e287d",
@@ -83,19 +125,191 @@
         },
         "title": "RFC Editor, RFC 9110 — HTTP Semantics · Relevé documentaire du 21 décembre 2026",
         "url": ""
+      },
+      {
+        "edition": "web-3e5a965fe96b7e2b · 2026-12-26 · 4eac885e208b7ae7ce9b965192a638793f509e98b75d5d71ef842879f52e0544",
+        "id": "source-e9009ab90ca680a28f048ac4",
+        "locator": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Evolution_of_HTTP",
+        "policy": {
+          "attribution": "Evolution of HTTP - HTTP | MDN · web-3e5a965fe96b7e2b · 2026-12-26 · 4eac885e208b7ae7ce9b965192a638793f509e98b75d5d71ef842879f52e0544",
+          "export": true,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "Evolution of HTTP - HTTP | MDN · web-3e5a965fe96b7e2b · 2026-12-26 · 4eac885e208b7ae7ce9b965192a638793f509e98b75d5d71ef842879f52e0544",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Evolution_of_HTTP"
+      },
+      {
+        "edition": "web-ca453e0dee6fc035 · 2026-12-26 · d431760660ea44e130f6e919dab216df2d0b3a490567a98089267523368fe1e5",
+        "id": "source-02e12726096cfe49e3b099d1",
+        "locator": "https://www.rfc-editor.org/rfc/rfc9110.html",
+        "policy": {
+          "attribution": "RFC 9110: HTTP Semantics · web-ca453e0dee6fc035 · 2026-12-26 · d431760660ea44e130f6e919dab216df2d0b3a490567a98089267523368fe1e5",
+          "export": true,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "RFC 9110: HTTP Semantics · web-ca453e0dee6fc035 · 2026-12-26 · d431760660ea44e130f6e919dab216df2d0b3a490567a98089267523368fe1e5",
+        "url": "https://www.rfc-editor.org/rfc/rfc9110.html"
+      },
+      {
+        "edition": "web-817f8a74501c53ae · 2026-12-26 · 96a3c705f4bf2ae32a42ee24a057e28626f174c4f5f938737c22d9fce08b6da1",
+        "id": "source-78b4339df0274f3292284e22",
+        "locator": "https://www.ietf.org/blog/http-updates/",
+        "policy": {
+          "attribution": "IETF | IETF updates HTTP specifications, publishes HTTP/3 · web-817f8a74501c53ae · 2026-12-26 · 96a3c705f4bf2ae32a42ee24a057e28626f174c4f5f938737c22d9fce08b6da1",
+          "export": true,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "IETF | IETF updates HTTP specifications, publishes HTTP/3 · web-817f8a74501c53ae · 2026-12-26 · 96a3c705f4bf2ae32a42ee24a057e28626f174c4f5f938737c22d9fce08b6da1",
+        "url": "https://www.ietf.org/blog/http-updates/"
+      },
+      {
+        "edition": "web-4ce1632f4bc03314 · 2026-12-26 · 558c600098918209fee641a2aadbe7f7f85b7012e8e4664587c781f689484180",
+        "id": "source-7103cf7b9d963ad5ae7efcc6",
+        "locator": "https://pulse.internetsociety.org/en/blog/2025/03/http-conformance-vs-middleboxes-identifying-where-the-rules-break-down/",
+        "policy": {
+          "attribution": "HTTP Conformance vs. Middleboxes: Identifying Where the Rules Break Down | ISOC Pulse · web-4ce1632f4bc03314 · 2026-12-26 · 558c600098918209fee641a2aadbe7f7f85b7012e8e4664587c781f689484180",
+          "export": true,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "HTTP Conformance vs. Middleboxes: Identifying Where the Rules Break Down | ISOC Pulse · web-4ce1632f4bc03314 · 2026-12-26 · 558c600098918209fee641a2aadbe7f7f85b7012e8e4664587c781f689484180",
+        "url": "https://pulse.internetsociety.org/en/blog/2025/03/http-conformance-vs-middleboxes-identifying-where-the-rules-break-down/"
+      },
+      {
+        "edition": "web-f1ee280626eacc3b · 2026-12-26 · 501fed85cd8cdd6afae9bc95e0fb24ebd6688bf07fd74bd38face130713e50a0",
+        "id": "source-c7a40375b43d0a18023a0aeb",
+        "locator": "https://cispa.de/en/research/publications/79236-who-s-breaking-the-rules-studying-conformance-to-the-http-specifications-and-its-security-impact",
+        "policy": {
+          "attribution": "Publications · web-f1ee280626eacc3b · 2026-12-26 · 501fed85cd8cdd6afae9bc95e0fb24ebd6688bf07fd74bd38face130713e50a0",
+          "export": true,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "Publications · web-f1ee280626eacc3b · 2026-12-26 · 501fed85cd8cdd6afae9bc95e0fb24ebd6688bf07fd74bd38face130713e50a0",
+        "url": "https://cispa.de/en/research/publications/79236-who-s-breaking-the-rules-studying-conformance-to-the-http-specifications-and-its-security-impact"
       }
     ],
     "title": "RFC 9110 — Sémantique commune de HTTP",
     "type": "Norme Internet",
     "variants": {}
   },
-  "versions": [],
+  "versions": [
+    {
+      "allowed": true,
+      "facts": [
+        {
+          "id": "measure",
+          "label": "Date de publication",
+          "reason": "",
+          "refs": [
+            "source-1398c1487ada2ac323e1c9c2"
+          ],
+          "status": "documented",
+          "value": "juin 2022"
+        }
+      ],
+      "id": "article-4edb8873ee9bffdd431e287d",
+      "kind": "subject",
+      "lang": "fr",
+      "lead": "La RFC 9110 définit le sens des échanges HTTP indépendamment de la version utilisée. Elle précise notamment le rôle des méthodes, des codes d’état et des champs, ainsi que la signification des URI de schéma http et https.",
+      "leadRefs": [
+        "source-1398c1487ada2ac323e1c9c2",
+        "source-a9459aa4a33e355b42444a2f"
+      ],
+      "policy": {
+        "attribution": "RFC 9110 — Sémantique commune de HTTP",
+        "export": false,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "published": true,
+      "relations": [],
+      "revision": 1,
+      "sections": [
+        {
+          "heading": "Répartition des spécifications",
+          "id": "sec-1",
+          "refs": [
+            "source-1398c1487ada2ac323e1c9c2",
+            "source-a9459aa4a33e355b42444a2f"
+          ],
+          "text": "La norme STD 97 remplace les RFC 2818, 7231, 7232, 7233, 7235, 7538, 7615 et 7694, reprend les dispositions de la RFC 7230 indépendantes de la syntaxe des messages et de la gestion des connexions HTTP/1.1, et met à jour la RFC 3864. La RFC 9112 reprend les dispositions restantes de la RFC 7230, tandis que la RFC 9111 définit la mise en cache."
+        },
+        {
+          "heading": "Vérification d’une représentation",
+          "id": "sec-2",
+          "refs": [
+            "source-1398c1487ada2ac323e1c9c2",
+            "source-a9459aa4a33e355b42444a2f"
+          ],
+          "text": "Lors d’une requête GET conditionnelle, le champ If-None-Match peut porter l’étiquette ETag d’une représentation déjà conservée par le client. Si la comparaison faible établit une correspondance avec l’étiquette de la représentation sélectionnée, le serveur d’origine renvoie une réponse 304 sans contenu."
+        }
+      ],
+      "slug": "article-4edb8873ee9bffdd431e287d",
+      "sources": [
+        {
+          "edition": "Relevé documentaire du 21 décembre 2026",
+          "id": "source-1398c1487ada2ac323e1c9c2",
+          "locator": "https://www.rfc-editor.org/rfc/rfc9110.txt — En-tête, résumé, § 1.2–1.4 et § 19.1–19.2",
+          "policy": {
+            "attribution": "RFC Editor, RFC 9110 — HTTP Semantics · Relevé documentaire du 21 décembre 2026",
+            "export": false,
+            "quote": false,
+            "read": true,
+            "reference": true,
+            "revoked": false
+          },
+          "title": "RFC Editor, RFC 9110 — HTTP Semantics · Relevé documentaire du 21 décembre 2026",
+          "url": ""
+        },
+        {
+          "edition": "Relevé documentaire du 21 décembre 2026",
+          "id": "source-a9459aa4a33e355b42444a2f",
+          "locator": "https://www.rfc-editor.org/rfc/rfc9110.txt — § 8.8.3, § 13.1.2 et § 15.4.5",
+          "policy": {
+            "attribution": "RFC Editor, RFC 9110 — HTTP Semantics · Relevé documentaire du 21 décembre 2026",
+            "export": false,
+            "quote": false,
+            "read": true,
+            "reference": true,
+            "revoked": false
+          },
+          "title": "RFC Editor, RFC 9110 — HTTP Semantics · Relevé documentaire du 21 décembre 2026",
+          "url": ""
+        }
+      ],
+      "title": "RFC 9110 — Sémantique commune de HTTP",
+      "type": "Norme Internet",
+      "variants": {}
+    }
+  ],
   "history": [
     {
       "at": "2026-12-21T14:06:22+00:00",
       "id": "article-4edb8873ee9bffdd431e287d",
       "op": "correct",
       "revision": 1
+    },
+    {
+      "at": "2026-12-26T11:49:21+00:00",
+      "id": "article-4edb8873ee9bffdd431e287d",
+      "op": "correct",
+      "revision": 2
     }
   ]
 }
