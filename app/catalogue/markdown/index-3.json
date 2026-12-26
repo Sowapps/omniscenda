@@ -92,6 +92,29 @@
       }
     }
   },
+  "article-5de570dd7ee9a22e97a244f3": {
+    "digest": "ea993515bf9217c4e521808ab14de7abebc8e860db3fc14f5baea0d2b6382d67",
+    "documents": {
+      "1": {
+        "fr": {
+          "sha256": "39d5661505887bc20f3daef403572b78a11090a8368de2b431d6757acda03ba8",
+          "links": {
+            "../../../../../README.md": [
+              "catalogue"
+            ],
+            "record.json": [
+              "technical",
+              "article-5de570dd7ee9a22e97a244f3"
+            ],
+            "history.json": [
+              "history",
+              "article-5de570dd7ee9a22e97a244f3"
+            ]
+          }
+        }
+      }
+    }
+  },
   "article-686a51945a8995728ecfebe3": {
     "digest": "5f75de0860598470958cce34b5d68d331abb108c4f56c9c216e4bca867b8f074",
     "documents": {

@@ -553,6 +553,16 @@
       ]
     ],
     [
+      "internet",
+      "article-5de570dd7ee9a22e97a244f3",
+      "article-5de570dd7ee9a22e97a244f3.json",
+      [
+        "article",
+        "history",
+        "versions"
+      ]
+    ],
+    [
       "intervalle-de-confiance",
       "article-a5298034c6ead926b6e934a8",
       "article-a5298034c6ead926b6e934a8.json",
@@ -1901,6 +1911,7 @@
     "article-57ef3a841a3aeaed00e8009f": "geographie/lacs",
     "article-594ad6cf947e5dbb2f5dccdb": "geographie/cours-d-eau",
     "article-5b49a198ff723c47150faca0": "architecture/monuments",
+    "article-5de570dd7ee9a22e97a244f3": "informatique/reseaux-informatiques",
     "article-5f4c74042f231e057f86c54c": "medecine/valvulopathies",
     "article-5f75ba1c43b26958d99a08c4": "mathematiques/geometrie",
     "article-60b9f2697fc6885d8205df0c": "medecine/cardiologie",
