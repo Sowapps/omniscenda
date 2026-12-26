@@ -262,6 +262,25 @@ class Command(unittest.TestCase):
         self.assertNotEqual(self.calls[-1][0], first)
         self.assertTrue((self.root / "app/var" / first).exists())
 
+    def test_a_text_goes_on_with_the_client_that_began_it(self):
+        seen, real = [], self.investigate
+        def watch(s, home, action, *extra):
+            seen.append((home.name, os.environ.get("OS_MODEL_PROVIDER"), os.environ.get("OS_MODEL_NAME")))
+            return real(home, action, *extra)
+        with patch.object(revise.Revision, "investigate", watch):
+            for provider, model, answer in (("codex", "m", self.pending("token-limit", turn())), ("claude", None, dict(self.pending("", turn()), phase="reconcile")), ("claude", None, self.accepted())):
+                self.answers = [answer] * 3
+                with patch.dict(os.environ, OS_MODEL_PROVIDER=provider, **(dict(OS_MODEL_NAME=model) if model else {})):
+                    if not model:
+                        os.environ.pop("OS_MODEL_NAME", None)
+                    out = self.launch()[1]
+                self.assertEqual("goes on with codex, which began this text" in out, answer["phase"] == "reconcile", out)
+        first, last = seen[0][0], seen[-1][0]
+        self.assertEqual({row[1:] for row in seen if row[0] == first}, {("codex", "m")})
+        # A new text takes the client asked for.
+        self.assertNotEqual(first, last)
+        self.assertEqual({row[1:] for row in seen if row[0] == last}, {("claude", "opus")})  # The default of the command.
+
     def test_an_interrupted_repair_resumes_the_same_text(self):
         self.answers = [dict(phase="research", turns=[turn("failed", 1000, failure="timeout")],
                              editorial=dict(steps=[], retired=[dict(role="author", rejection="selection", turns=[turn()])]))]

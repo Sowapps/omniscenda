@@ -39,6 +39,8 @@ REASONS = {"time-limit": "time limit reached", "token-limit": "token limit reach
 class Stop(Exception):
     """A clear reason not to deliver. The published edition stays in place."""
 
+CLIENT = ("OS_MODEL_PROVIDER", "OS_MODEL_NAME")
+
 
 def need(condition, reason):
     if not condition:
@@ -186,11 +188,23 @@ class Revision:
             if stuck:
                 self.progress("the earlier publication was cut, a new text starts")
             if not lost and not stuck and (study and study["phase"] == "published" or self.current_mandate(last, bool(study and study["turns"]))):
+                self.same_client(last)
                 return last
         name = f'revise-{self.article["id"].rpartition("-")[2][:12]}-r{self.article["revision"]}-{len(self.state["homes"]) + 1}'
         home = ROOT / "app/var" / name
-        self.save(homes=[*self.state["homes"], str(home)])
+        self.save(homes=[*self.state["homes"], str(home)], clients=self.state.get("clients", {}) | {str(home): {name: os.environ.get(name) for name in CLIENT}})
         return home
+
+    def same_client(self, home):
+        """OS freezes the client of a study and refuses to publish it with another one. Go on with the client that began it."""
+        began = self.state.get("clients", {}).get(str(home))
+        if began is None or began == {name: os.environ.get(name) for name in CLIENT}:
+            return
+        for name, value in began.items():
+            os.environ.pop(name, None)
+            if value is not None:
+                os.environ[name] = value
+        self.progress(f'goes on with {began[CLIENT[0]] or "codex"}, which began this text')
 
     def current_mandate(self, home, written):
         """An expired mandate does not cost a text already written. The same command extends it for the same subject and limits."""
