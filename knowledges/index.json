@@ -1533,6 +1533,16 @@
       ]
     ],
     [
+      "wi-fi",
+      "article-dfd0ad11778d71ce624f9c42",
+      "article-dfd0ad11778d71ce624f9c42.json",
+      [
+        "article",
+        "history",
+        "versions"
+      ]
+    ],
+    [
       "willis-tower",
       "article-f4adc17e547b8edb75143952",
       "willis-tower.json",
@@ -1709,6 +1719,7 @@
     "article-d99146fcd691b7c78f901bae": "geographie/lacs",
     "article-da03b0a3277509601a084191": "architecture/tunnels",
     "article-dc0488ddac2383facbe89801": "techniques/mecanismes",
+    "article-dfd0ad11778d71ce624f9c42": "informatique/reseaux-informatiques",
     "article-e09e438f6065c1da0bfde11d": "informatique/formats",
     "article-e2ca50bf8111e515c35ddd99": "histoire/actes-juridiques",
     "article-e4dc80e549e53d0fa14e148b": "techniques/instruments",

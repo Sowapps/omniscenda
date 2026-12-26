@@ -1,0 +1,241 @@
+{
+  "allowed": true,
+  "facts": [],
+  "id": "article-dfd0ad11778d71ce624f9c42",
+  "kind": "subject",
+  "lang": "fr",
+  "lead": "Le Wi-Fi est une technologie de réseau local sans fil : il relie par ondes radio des ordinateurs, des téléphones ou des objets connectés, le plus souvent pour leur donner accès à Internet dans un logement, un bureau ou un lieu public. Son fonctionnement est défini par la norme IEEE 802.11, apparue en 1997 et révisée depuis. Le nom Wi-Fi est une marque, lancée en 1999 pour signaler au public que des appareils de fabricants différents pouvaient fonctionner ensemble. Le Wi-Fi emploie surtout des fréquences proches de 2,4 et de 5 gigahertz (GHz, milliards d'oscillations par seconde), et ses versions récentes peuvent aussi utiliser la bande des 6 GHz. Il ne se confond pas avec Internet : il n'assure que la liaison radio locale, tandis que les données circulent ensuite, en général, sur un réseau fixe.",
+  "leadRefs": [
+    "source-ea1d6a4242f177a54d6c7bad",
+    "source-0ac969c3b8b0a94ec7fc9576",
+    "source-cfe00558d7d77c7940c5717b",
+    "source-b0c3889905df9b0ccb047a8f"
+  ],
+  "policy": {
+    "attribution": "Wi-Fi",
+    "export": true,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "relations": [],
+  "revision": 1,
+  "sections": [
+    {
+      "heading": "Naissance d'une marque",
+      "refs": [
+        "source-ea1d6a4242f177a54d6c7bad",
+        "source-0ac969c3b8b0a94ec7fc9576"
+      ],
+      "text": "La norme et la marque n'ont pas la même origine. La norme IEEE 802.11 date de 1997 et porte le nom de l'organisation professionnelle d'ingénieurs qui l'élabore, l'IEEE. La marque vient d'un groupement d'entreprises, la Wireless Ethernet Compatibility Alliance (WECA), devenue ensuite la Wi-Fi Alliance.\n\nJeff Abramowitz, l'un des fondateurs de ce groupement, en a raconté les débuts. Selon lui, des réseaux locaux sans fil existaient déjà depuis une dizaine d'années en 1999, mais les produits de marques différentes communiquaient mal entre eux. Le secteur avait livré moins d'un million d'appareils, presque tous destinés aux entreprises. Cette année-là, l'IEEE approuva la version 802.11b, qui offrait une vitesse comparable à celle d'Ethernet, le réseau local par câble. Six entreprises parrainèrent la création de WECA, et onze autres la rejoignirent lors de son lancement public, où le nom Wi-Fi fut annoncé. Les premiers produits certifiés furent livrés sept mois plus tard.\n\nToujours selon ce récit, plus de 13 milliards de produits Wi-Fi étaient présents dans le monde en 2019, et l'alliance comptait plus de 800 entreprises membres. Ces chiffres viennent de l'organisation qui promeut la marque ; ils donnent un ordre de grandeur, non une mesure indépendante."
+    },
+    {
+      "heading": "Point d'accès et partage des ondes",
+      "refs": [
+        "source-ea1d6a4242f177a54d6c7bad",
+        "source-cfe00558d7d77c7940c5717b",
+        "source-1ace2557258aa802d5b9a0b8"
+      ],
+      "text": "Dans un réseau Wi-Fi courant, les appareils se connectent à un point d'accès, fonction souvent intégrée à la box d'un logement. Celui-ci diffuse en continu de brefs messages, les balises, qui annoncent notamment le nom du réseau, son canal et son mode d'authentification. Les appareils découvrent les réseaux voisins en écoutant ces balises. Les données voyagent ensuite dans des blocs appelés trames, munis d'adresses et d'un code qui permet de repérer les erreurs.\n\nLes ondes sont un milieu partagé. Pour limiter les collisions, chaque appareil cherche à obtenir le canal, et attend un délai aléatoire, allongé en cas d'échecs, avant d'émettre. Ce mécanisme, nommé CSMA/CA, est simple, mais il produit des délais imprévisibles quand beaucoup d'appareils veulent émettre.\n\nQuand un message vise un seul destinataire, celui-ci en accuse réception, ce qui permet de renvoyer une trame perdue. Un message adressé à plusieurs appareils à la fois ne reçoit pas cet accusé. Un document technique de l'IETF, l'organisme qui publie des normes d'Internet, signale que des pertes de 5 % des paquets ou davantage ne sont alors pas rares. De tels envois se font aussi à bas débit, afin que l'appareil le plus éloigné puisse les recevoir ; ils occupent donc les ondes plus longtemps.\n\nLe point d'accès aide enfin à économiser les batteries : il garde en mémoire les données destinées à un appareil en veille et les lui transmet au moment prévu pour son réveil."
+    },
+    {
+      "heading": "Fréquences, débit et portée",
+      "refs": [
+        "source-cfe00558d7d77c7940c5717b",
+        "source-1ace2557258aa802d5b9a0b8",
+        "source-57013bb870dc96a3e1ce98bd",
+        "source-210fca76c4a010fb7f7d785d",
+        "source-31560891ddf4a6817884abb1"
+      ],
+      "text": "Chaque bande de fréquences est divisée en canaux. Dans celle des 2,4 GHz, les canaux voisins se chevauchent en partie. Trois d'entre eux, les canaux 1, 6 et 11, sont couramment choisis parce qu'ils ne se recouvrent pas. Deux réseaux proches réglés sur le même canal, ou sur des canaux qui se recouvrent, peuvent donc se gêner. Les bandes des 5 et 6 GHz sont décrites comme moins encombrées. Cet article ne peut pas préciser dans quels pays ni à quelles conditions la bande des 6 GHz est ouverte au Wi-Fi.\n\nLes murs, les piliers ou les appareils ménagers peuvent réduire fortement la portée. L'effet dépend de la fréquence : les matériaux de construction courants absorbent davantage les ondes de la bande des 5 GHz que celles de la bande des 2,4 GHz, qui portent donc en général plus loin. En contrepartie, selon le fabricant Netgear, les bandes des 5 et 6 GHz permettent des transferts plus rapides. La portée varie aussi avec la puissance de l'émetteur, les antennes et les interférences ; une distance unique ne vaudrait donc pas pour tous les réseaux.\n\nLe débit n'est pas fixe non plus. Les façons de coder le signal qui résistent le mieux aux perturbations portent plus loin, mais transmettent moins de données par seconde. La puissance nécessaire à une bonne réception varie d'un appareil à l'autre. En 2021, un document de l'IETF situait les débits maximaux vers un seul destinataire à quelques gigabits, soit quelques milliards de bits, par seconde. Ce plafond a été relevé : selon l'encyclopédie en ligne Wikipédia, certaines versions du Wi-Fi pouvaient atteindre 23 gigabits par seconde en 2025, à courte distance et avec un matériel adapté. Il s'agit de maximums techniques, et non de la vitesse qu'un utilisateur doit attendre chez lui."
+    },
+    {
+      "heading": "Des générations qui cohabitent",
+      "refs": [
+        "source-cfe00558d7d77c7940c5717b",
+        "source-1ace2557258aa802d5b9a0b8"
+      ],
+      "text": "Les versions de la norme se succèdent, mais les anciens appareils restent en service. La version 802.11n visait surtout à augmenter le débit d'une liaison, en particulier grâce au MIMO, c'est-à-dire l'emploi de plusieurs antennes à l'émission et à la réception. La version 802.11ax, appelée Wi-Fi 6, cherche avant tout à mieux fonctionner là où les utilisateurs et les réseaux sont nombreux. Le point d'accès peut y répartir les ressources du canal entre plusieurs appareils et organiser leurs émissions, selon une technique nommée OFDMA. La version 802.11be, ou Wi-Fi 7, vise un débit très élevé, des délais plus courts et une meilleure fiabilité, notamment par des canaux plus larges et par l'usage coordonné de plusieurs liaisons radio. L'année de publication et le débit maximal de chacune de ces générations ne peuvent pas être établis ici, ce qui empêche de chiffrer les progrès de l'une à l'autre.\n\nLa compatibilité entre générations n'efface pas les différences. Une expérience l'illustre ; elle est décrite dans un article scientifique dont le titre commence par « Practical Analysis of IEEE 802.11n 2.4 GHz Communication Quality » et dont l'année ne peut pas être précisée ici. Son auteur a placé un petit objet connecté 802.11n dans une salle d'environ 70 m2, à côté de réseaux Wi-Fi 6 et Wi-Fi 7 chargés au maximum dans la bande des 2,4 GHz. Les messages de l'objet arrivaient avec plus de retard et de façon moins régulière, surtout lorsque les deux réseaux étaient actifs ensemble. L'auteur l'explique par un accès aux ondes plus favorable aux appareils récents, mais précise qu'il n'a pas mesuré directement cette cause. Ce résultat décrit une situation de forte charge avec un matériel donné ; il ne prouve pas que tout objet ancien soit ralenti dans un logement ordinaire."
+    },
+    {
+      "heading": "Protection des échanges",
+      "refs": [
+        "source-ea1d6a4242f177a54d6c7bad",
+        "source-8369981f0c8aca403e46b04c"
+      ],
+      "text": "Un appareil placé à portée peut capter les trames qui circulent autour de lui. La confidentialité dépend donc du chiffrement, qui rend les données illisibles sans la clé. Le protocole WPA2 chiffre les échanges à partir d'un mot de passe partagé. Son point faible apparaît quand ce mot de passe est facile à deviner : un attaquant peut enregistrer l'échange de connexion, puis essayer des mots de passe à volonté, sans rester près du réseau.\n\nLe protocole suivant, WPA3, change cette étape de connexion pour empêcher de tels essais. Il impose aussi la protection des trames de gestion, que des attaquants peuvent imiter pour déconnecter un appareil. L'efficacité de cette protection dépend toutefois de la qualité de sa réalisation.\n\nEn avril 2019, les auteurs des travaux intitulés Dragonblood ont montré que WPA3 n'était pas infaillible. Un réseau en mode de transition accepte à la fois WPA2 et WPA3 avec le même mot de passe ; un faux réseau pouvait alors ramener un appareil vers WPA2 et permettre d'attaquer ce mot de passe. D'autres failles tenaient au temps de calcul ou aux accès à la mémoire, qui laissaient échapper des indices. Ces attaques visaient les réseaux domestiques à mot de passe commun et supposaient un attaquant à portée. Les auteurs présentaient néanmoins WPA3 comme plus sûr que WPA2.\n\nCes chercheurs ont participé à l'alerte des fabricants concernés et à la mise au point de correctifs compatibles avec les équipements existants. Ils annonçaient aussi une mise à jour de la norme Wi-Fi, avec un protocole plus sûr qui empêche la plupart de leurs attaques, mais qui n'est pas compatible avec les installations WPA3 déjà en place à ce moment-là. Leurs travaux ne disent pas combien d'appareils restent vulnérables aujourd'hui.\n\nUne autre menace ne vise pas le chiffrement : un faux point d'accès peut copier un réseau connu pour tromper l'utilisateur. Le chiffrement supplémentaire des sites, signalé par HTTPS, aide à protéger les données échangées avec un site même si la liaison Wi-Fi est compromise. Il n'empêche pas un utilisateur trompé de livrer lui-même son mot de passe à une fausse page, une fraude appelée hameçonnage, à laquelle les faux points d'accès peuvent servir."
+    },
+    {
+      "heading": "Place dans le trafic Internet",
+      "refs": [
+        "source-ea1d6a4242f177a54d6c7bad",
+        "source-b0c3889905df9b0ccb047a8f"
+      ],
+      "text": "Le Wi-Fi sert de dernier maillon à une grande variété d'équipements : ordinateurs, tablettes, téléphones, mais aussi thermostats, ampoules ou réfrigérateurs connectés. Un téléphone peut ainsi envoyer ses données par le réseau fixe d'un logement plutôt que par le réseau mobile.\n\nLes statistiques de l'Union internationale des télécommunications (UIT) donnent une idée du contexte. Pour 2026, elle estime le trafic des réseaux fixes à haut débit à 7,5 zettaoctets, contre 1,7 zettaoctet pour les réseaux mobiles. Un zettaoctet vaut mille milliards de gigaoctets. Le total du fixe comprend les données des téléphones et des objets reliés en Wi-Fi, mais aussi celles des appareils branchés par câble. Il ne mesure donc pas la part propre au Wi-Fi. Depuis 2021, le trafic mobile augmente plus vite que le trafic fixe, de 18,2 % par an en moyenne contre 13,6 %."
+    },
+    {
+      "heading": "Exposition aux ondes",
+      "refs": [
+        "source-e3a27245df29c952b5efdab3"
+      ],
+      "text": "Le Wi-Fi contribue à l'exposition quotidienne aux champs électromagnétiques de radiofréquence. Une étude pilote, dont le titre commence par « Wi-fi related radiofrequency electromagnetic fields », a porté sur l'exposition personnelle à ces ondes et sur la perception du risque. Elle a équipé 63 volontaires adultes d'un appareil de mesure portatif, pendant 27,4 heures en moyenne, au cours de leurs activités habituelles et la nuit. Dans la bande des 2,4 GHz, les niveaux relevés étaient tous inférieurs à 1 % des valeurs de référence fixées pour le public par la Commission internationale de protection contre les rayonnements non ionisants (ICNIRP), un organisme qui publie des recommandations sur ces expositions.\n\nLe niveau d'exposition que les participants pensaient subir correspondait mal à celui qui était mesuré. L'étude n'a pas évalué d'effets sur la santé. Ses participants avaient répondu à des annonces et ne représentent pas toute la population ; les mesures citées ne concernent pas les bandes des 5 et 6 GHz.\n\nCes résultats montrent une exposition faible par rapport aux limites, sans établir à eux seuls l'absence de tout effet. Au moment où ils écrivaient, les auteurs signalaient qu'il n'existait pas d'études épidémiologiques, c'est-à-dire menées sur la santé de populations, consacrées au Wi-Fi : la plupart concernaient les téléphones et les antennes de téléphonie mobile. L'année de leur étude ne peut pas être précisée ici, et ce constat ne doit pas être lu comme un état actuel des recherches."
+    }
+  ],
+  "slug": "article-dfd0ad11778d71ce624f9c42",
+  "sources": [
+    {
+      "edition": "PMC13259374 · 2026-12-26 · c6167e0d1ec98ad2a91e322e102053649c06b28e9be342875142d0db2b447d97",
+      "id": "source-ea1d6a4242f177a54d6c7bad",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13259374.1/PMC13259374.1.xml",
+      "policy": {
+        "attribution": "Evaluating the ESP32-S3 for Wi-Fi Penetration Testing Through the Development of Deauther32 and HackHeld32 · PMC13259374 · 2026-12-26 · c6167e0d1ec98ad2a91e322e102053649c06b28e9be342875142d0db2b447d97",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Evaluating the ESP32-S3 for Wi-Fi Penetration Testing Through the Development of Deauther32 and HackHeld32 · PMC13259374 · 2026-12-26 · c6167e0d1ec98ad2a91e322e102053649c06b28e9be342875142d0db2b447d97",
+      "url": ""
+    },
+    {
+      "edition": "web-1294adf5a5647f0c · 2026-12-26 · bb41b6b38b34e4e83d19b8d7af11d07bae056a47f3bff43b7a711158ac483984",
+      "id": "source-0ac969c3b8b0a94ec7fc9576",
+      "locator": "https://www.wi-fi.org/beacon/jeff-abramowitz/wi-fi-alliance-then-and-now",
+      "policy": {
+        "attribution": "Wi-Fi Alliance®, then and now | Wi-Fi Alliance · web-1294adf5a5647f0c · 2026-12-26 · bb41b6b38b34e4e83d19b8d7af11d07bae056a47f3bff43b7a711158ac483984",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Wi-Fi Alliance®, then and now | Wi-Fi Alliance · web-1294adf5a5647f0c · 2026-12-26 · bb41b6b38b34e4e83d19b8d7af11d07bae056a47f3bff43b7a711158ac483984",
+      "url": ""
+    },
+    {
+      "edition": "PMC13567903 · 2026-12-26 · 42d987fb0b4b08324a7c1bd9333640275164b28a4cf3da6d8d7620d61bb80ce1",
+      "id": "source-cfe00558d7d77c7940c5717b",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13567903.1/PMC13567903.1.xml",
+      "policy": {
+        "attribution": "Practical Analysis of IEEE 802.11n 2.4 GHz Communication Quality in the Context of IoT Devices Operating in an Area Shared with Modern Wi-Fi 6 and Wi-Fi 7 Networks · PMC13567903 · 2026-12-26 · 42d987fb0b4b08324a7c1bd9333640275164b28a4cf3da6d8d7620d61bb80ce1",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Practical Analysis of IEEE 802.11n 2.4 GHz Communication Quality in the Context of IoT Devices Operating in an Area Shared with Modern Wi-Fi 6 and Wi-Fi 7 Networks · PMC13567903 · 2026-12-26 · 42d987fb0b4b08324a7c1bd9333640275164b28a4cf3da6d8d7620d61bb80ce1",
+      "url": ""
+    },
+    {
+      "edition": "web-e8f65f2c46d60efb · 2026-12-26 · b04e3bd5bd2061900dec1659c815e08c4d2c1fa0add1c49ed7dfaf635a90ac65",
+      "id": "source-b0c3889905df9b0ccb047a8f",
+      "locator": "https://www.itu.int/itu-d/reports/statistics/2026/10/13/ff26-internet-traffic/",
+      "policy": {
+        "attribution": "Statistics · web-e8f65f2c46d60efb · 2026-12-26 · b04e3bd5bd2061900dec1659c815e08c4d2c1fa0add1c49ed7dfaf635a90ac65",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Statistics · web-e8f65f2c46d60efb · 2026-12-26 · b04e3bd5bd2061900dec1659c815e08c4d2c1fa0add1c49ed7dfaf635a90ac65",
+      "url": ""
+    },
+    {
+      "edition": "web-8d3f9033c2d3b24d · 2026-12-26 · 22b6959d326e9b88f13ebb5bd0b7f5b848d82ab1ca112b8981d6ea0866859abc",
+      "id": "source-1ace2557258aa802d5b9a0b8",
+      "locator": "https://www.rfc-editor.org/rfc/rfc9119.html",
+      "policy": {
+        "attribution": "RFC 9119: Multicast Considerations over IEEE 802 Wireless Media · web-8d3f9033c2d3b24d · 2026-12-26 · 22b6959d326e9b88f13ebb5bd0b7f5b848d82ab1ca112b8981d6ea0866859abc",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "RFC 9119: Multicast Considerations over IEEE 802 Wireless Media · web-8d3f9033c2d3b24d · 2026-12-26 · 22b6959d326e9b88f13ebb5bd0b7f5b848d82ab1ca112b8981d6ea0866859abc",
+      "url": ""
+    },
+    {
+      "edition": "web-e16851faf3ec57b1 · 2026-12-26 · 873485e22a6463096a6204f95c32021b43ea08689b26d16d45da6ad58291a1eb",
+      "id": "source-57013bb870dc96a3e1ce98bd",
+      "locator": "https://www.rfc-editor.org/info/rfc9119/",
+      "policy": {
+        "attribution": "RFC 9119: Multicast Considerations over IEEE 802 Wireless Media | RFC Editor · web-e16851faf3ec57b1 · 2026-12-26 · 873485e22a6463096a6204f95c32021b43ea08689b26d16d45da6ad58291a1eb",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "RFC 9119: Multicast Considerations over IEEE 802 Wireless Media | RFC Editor · web-e16851faf3ec57b1 · 2026-12-26 · 873485e22a6463096a6204f95c32021b43ea08689b26d16d45da6ad58291a1eb",
+      "url": ""
+    },
+    {
+      "edition": "web-1b3a3571dc6f0747 · 2026-12-26 · f47c6f718897f4c50b54f8580c6fec552e967dafc2fa0641823fe35b47c0d08d",
+      "id": "source-210fca76c4a010fb7f7d785d",
+      "locator": "https://en.wikipedia.org/wiki/Wi-Fi",
+      "policy": {
+        "attribution": "Wi-Fi - Wikipedia · web-1b3a3571dc6f0747 · 2026-12-26 · f47c6f718897f4c50b54f8580c6fec552e967dafc2fa0641823fe35b47c0d08d",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Wi-Fi - Wikipedia · web-1b3a3571dc6f0747 · 2026-12-26 · f47c6f718897f4c50b54f8580c6fec552e967dafc2fa0641823fe35b47c0d08d",
+      "url": ""
+    },
+    {
+      "edition": "web-4162a108eb433615 · 2026-12-26 · d22aca454bbd22e130766dcaad512e422fb3287a85bfd6e280747cafeca634c4",
+      "id": "source-31560891ddf4a6817884abb1",
+      "locator": "https://kb.netgear.com/29396/What-is-the-difference-between-2-4-GHz-and-5-GHz-wireless-frequencies",
+      "policy": {
+        "attribution": "What is the difference between 2.4 GHz, 5 GHz, and 6 GHz wireless frequencies? - NETGEAR Support · web-4162a108eb433615 · 2026-12-26 · d22aca454bbd22e130766dcaad512e422fb3287a85bfd6e280747cafeca634c4",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "What is the difference between 2.4 GHz, 5 GHz, and 6 GHz wireless frequencies? - NETGEAR Support · web-4162a108eb433615 · 2026-12-26 · d22aca454bbd22e130766dcaad512e422fb3287a85bfd6e280747cafeca634c4",
+      "url": ""
+    },
+    {
+      "edition": "web-2f3651752346a6c1 · 2026-12-26 · 0788359816a84f7d86e5ae1adeac7c1d0de01a24abdb828d1e8fa45bc5e22b7e",
+      "id": "source-8369981f0c8aca403e46b04c",
+      "locator": "https://wpa3.mathyvanhoef.com/",
+      "policy": {
+        "attribution": "Dragonblood: Analysing WPA3's Dragonfly Handshake · web-2f3651752346a6c1 · 2026-12-26 · 0788359816a84f7d86e5ae1adeac7c1d0de01a24abdb828d1e8fa45bc5e22b7e",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Dragonblood: Analysing WPA3's Dragonfly Handshake · web-2f3651752346a6c1 · 2026-12-26 · 0788359816a84f7d86e5ae1adeac7c1d0de01a24abdb828d1e8fa45bc5e22b7e",
+      "url": ""
+    },
+    {
+      "edition": "PMC8172712 · 2026-12-26 · 118bad67b2448cc59db5aaba51fb5865e3ca6647031d71832d72afd7e82cf303",
+      "id": "source-e3a27245df29c952b5efdab3",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC8172712.1/PMC8172712.1.xml",
+      "policy": {
+        "attribution": "Wi-fi related radiofrequency electromagnetic fields (RF-EMF): a pilot experimental study of personal exposure and risk perception · PMC8172712 · 2026-12-26 · 118bad67b2448cc59db5aaba51fb5865e3ca6647031d71832d72afd7e82cf303",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Wi-fi related radiofrequency electromagnetic fields (RF-EMF): a pilot experimental study of personal exposure and risk perception · PMC8172712 · 2026-12-26 · 118bad67b2448cc59db5aaba51fb5865e3ca6647031d71832d72afd7e82cf303",
+      "url": ""
+    }
+  ],
+  "title": "Wi-Fi",
+  "type": "Article"
+}
