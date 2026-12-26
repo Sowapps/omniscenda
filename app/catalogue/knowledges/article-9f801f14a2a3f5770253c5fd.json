@@ -1,0 +1,216 @@
+{
+  "article": {
+    "allowed": true,
+    "facts": [],
+    "id": "article-9f801f14a2a3f5770253c5fd",
+    "kind": "subject",
+    "lang": "fr",
+    "lead": "La génération augmentée par récupération, souvent désignée par le sigle anglais RAG (« retrieval-augmented generation »), est une technique d'intelligence artificielle qui associe un moteur de recherche documentaire à un modèle de langage, c'est-à-dire un programme entraîné à produire du texte. Face à une question, le système cherche d'abord des passages pertinents dans une base extérieure, puis les remet au modèle, qui rédige sa réponse en s'appuyant à la fois sur eux et sur ce qu'il a appris pendant son entraînement.\n\nLa méthode vise trois faiblesses des grands modèles de langage : des connaissances qui vieillissent, des affirmations inventées, appelées « hallucinations », et des réponses dont l'origine est difficile à retracer. Elle permet aussi d'exploiter des documents propres à une entreprise ou à un métier. Elle réduit certaines erreurs sans les supprimer : la réponse dépend de la qualité de la base, de la recherche et de la rédaction, et chacune de ces étapes peut échouer.",
+    "leadRefs": [
+      "source-625fb19d41082a7e241cf3d5",
+      "source-1e4ab4fd48064fb2d1d3c13e"
+    ],
+    "policy": {
+      "attribution": "Génération augmentée par récupération",
+      "export": true,
+      "quote": false,
+      "read": true,
+      "reference": true,
+      "revoked": false
+    },
+    "published": true,
+    "relations": [],
+    "revision": 1,
+    "sections": [
+      {
+        "heading": "Du document à la réponse",
+        "refs": [
+          "source-1e4ab4fd48064fb2d1d3c13e",
+          "source-5b56d9ee4ac3cf95f34c3d96",
+          "source-625fb19d41082a7e241cf3d5"
+        ],
+        "text": "Dans sa forme la plus simple, le procédé comporte trois temps : l'indexation, la recherche et la génération.\n\nL'indexation prépare la base. Les fichiers, par exemple des pages web ou des PDF, sont nettoyés et convertis en texte brut, puis découpés en courts fragments, car un modèle ne peut lire qu'une quantité limitée de texte à la fois. Un modèle dit d'« embedding » transforme chaque fragment en vecteur, une suite de nombres qui représente son contenu. Les vecteurs sont rangés dans une base conçue pour repérer rapidement ceux qui se ressemblent.\n\nQuand une question arrive, elle est convertie en vecteur par le même modèle. Le système compare ce vecteur à ceux des fragments et retient les plus proches. Cette recherche par le sens n'est pas la seule possible : un système peut aussi chercher des mots-clés, parcourir un graphe de connaissances ou combiner plusieurs méthodes. Une étape facultative de reclassement réordonne ensuite les résultats.\n\nLes fragments retenus sont enfin joints à la question dans le texte soumis au modèle de langage, qui compose la réponse. La proximité calculée entre une question et un passage n'est qu'un indice de pertinence : un texte peut ressembler à la question sans contenir la bonne information."
+      },
+      {
+        "heading": "Origines de la méthode",
+        "refs": [
+          "source-5c165bfd7d25e4e3187c86cb",
+          "source-625fb19d41082a7e241cf3d5",
+          "source-1e4ab4fd48064fb2d1d3c13e",
+          "source-55a9d729ec983572e997ce74"
+        ],
+        "text": "L'idée de faire appel à des documents extérieurs est antérieure au nom de la méthode. La recherche documentaire servait déjà à répondre à des questions, à vérifier des faits ou à alimenter des dialogues. Deux modèles, ORQA et REALM, avaient aussi associé un modèle de langage à un module de recherche entraînable, mais seulement pour extraire des réponses de textes existants.\n\nEn 2020, Patrick Lewis et ses coauteurs ont proposé sous le nom de RAG une recette générale pour des tâches où le modèle rédige du texte. Leur système réunit deux mémoires. La première, dite paramétrique, correspond aux connaissances inscrites dans les réglages internes du modèle BART pendant son entraînement. La seconde, non paramétrique, est un index de Wikipédia : l'encyclopédie, dans son état de décembre 2018, y est découpée en blocs de 100 mots, soit 21 millions de fragments.\n\nLe module qui encode les questions et celui qui rédige étaient ajustés ensemble, tandis que l'encodage des documents restait fixe. Beaucoup de systèmes ultérieurs se contentent d'insérer les passages trouvés dans la consigne donnée à un modèle déjà entraîné. Selon une synthèse dirigée par Yunfan Gao, cette forme simple, dite « naïve », a pris de l'importance peu après l'adoption massive de ChatGPT.\n\nLes auteurs de 2020 annonçaient les meilleurs résultats alors connus sur trois jeux de questions en domaine ouvert, c'est-à-dire sans document fourni avec la question. Ils ont aussi fait comparer 452 paires de textes imitant les énoncés du jeu télévisé Jeopardy. Le texte de RAG a été jugé plus exact que celui de BART seul dans 42,7 % des cas, et l'inverse dans 7,1 %. Dans 17 % des cas, les deux étaient exacts. Ces résultats portent sur des modèles de cette époque et ne se transposent pas tels quels aux systèmes actuels."
+      },
+      {
+        "heading": "Mettre à jour les connaissances",
+        "refs": [
+          "source-5c165bfd7d25e4e3187c86cb",
+          "source-625fb19d41082a7e241cf3d5",
+          "source-162f5aaff829d13161a7bb23"
+        ],
+        "text": "Un modèle de langage seul doit être entraîné de nouveau pour intégrer des faits récents. Avec une base séparée, il suffit en principe de modifier les documents. L'équipe de Patrick Lewis l'a vérifié avec 82 fonctions de dirigeants dont le titulaire avait changé entre décembre 2016 et décembre 2018. Interrogé avec l'index de l'année correspondante, le système trouvait le bon nom dans 70 % des cas pour 2016 et 68 % pour 2018. Avec un index de l'autre année, il n'y parvenait plus que dans 12 % ou 4 % des cas. Changer d'index suffisait donc à actualiser une grande partie des réponses, mais environ trois sur dix restaient fausses même avec la bonne version.\n\nComme la base est faite de textes lisibles, une personne peut aussi consulter les passages utilisés et contrôler la réponse. Cette vérification n'est possible que si le service montre ses sources, et une référence réelle ne prouve pas que la phrase qui l'accompagne lui soit fidèle.\n\nLa mémoire interne du modèle ne disparaît pas pour autant. Dans l'étude de 2020, elle suffisait parfois à compléter un titre de livre dont le premier mot avait été produit. Dans des essais préliminaires d'écriture de récits, le module de recherche finissait même par renvoyer toujours les mêmes documents, que le modèle apprenait à ignorer. Une réponse peut donc mêler le contenu des documents et des souvenirs d'entraînement, sans que la frontière soit visible."
+      },
+      {
+        "heading": "Variantes et solutions voisines",
+        "refs": [
+          "source-1e4ab4fd48064fb2d1d3c13e",
+          "source-55a9d729ec983572e997ce74",
+          "source-625fb19d41082a7e241cf3d5"
+        ],
+        "text": "La synthèse de Yunfan Gao et de ses collègues, déjà citée dans une étude de mai 2024, distingue trois familles. La forme naïve enchaîne indexation, recherche et génération. La forme avancée garde cet enchaînement mais soigne ce qui précède et ce qui suit la recherche : découpage plus fin, ajout d'informations descriptives aux fragments, tri des passages trouvés. La forme modulaire ajoute ou réorganise des composants. Le système peut interroger plusieurs sources, reformuler la question de diverses façons, alterner plusieurs recherches et rédactions, ou décider si une recherche est nécessaire. Ces catégories sont une grille de lecture proposée par les auteurs, et la troisième prolonge les deux premières.\n\nUne autre voie, le réglage fin, consiste à poursuivre l'entraînement du modèle sur des données spécialisées. Il modifie le modèle lui-même, alors que la récupération lui fournit des textes au moment de la question. Les deux approches peuvent être combinées.\n\nLa capacité croissante des modèles à lire de longs textes a fait naître une question : pourquoi chercher des extraits si l'on peut fournir le document entier ? La même synthèse mentionnait des modèles acceptant plus de 200 000 « tokens », les petites unités de texte qu'ils traitent. Ses auteurs jugeaient pourtant la récupération irremplaçable, parce qu'un très long contexte ralentit le calcul et que des extraits identifiés facilitent la vérification. C'est leur appréciation à cette époque, dans un domaine qui évolue vite. Ils voyaient aussi dans ces longs contextes un moyen de traiter des questions exigeant la lecture de nombreux documents.\n\nLe principe s'étend par ailleurs au-delà du texte, vers les images, les vidéos et le code informatique."
+      },
+      {
+        "heading": "Résultats en médecine",
+        "refs": [
+          "source-55a9d729ec983572e997ce74",
+          "source-1e4ab4fd48064fb2d1d3c13e",
+          "source-162f5aaff829d13161a7bb23"
+        ],
+        "text": "La médecine illustre l'intérêt de la méthode et sa sensibilité aux réglages. Le banc d'essai MIRAGE, présenté en 2024, rassemble 7 663 questions tirées de cinq jeux de données médicales. Ses auteurs y ont testé 41 combinaisons de bases documentaires, d'outils de recherche et de modèles. Pour six modèles de langage de l'époque, dont GPT-3.5 et Mixtral, la récupération a amélioré l'exactitude de 1 % à 18 % en valeur relative, par rapport à une consigne demandant seulement au modèle de raisonner par étapes.\n\nLe choix de la base comptait beaucoup. Les manuels aidaient surtout pour les questions d'examen. PubMed, qui recense des résumés d'articles biomédicaux, était d'après le bilan des auteurs la seule base utile pour toutes les tâches. Leur analyse détaillée nuance ce constat : sur MedMCQA, un des jeux de questions d'examen, aucune base isolée n'apportait de gain, alors que la réunion des quatre bases étudiées en apportait un avec presque tous les outils de recherche. Réunir plusieurs bases et plusieurs outils de recherche donnait d'ailleurs les meilleurs résultats d'ensemble.\n\nFournir davantage de texte n'était pas toujours préférable. Sur un des jeux de questions, PubMedQA, un seul extrait suffisait, et les suivants dégradaient le résultat en apportant des passages hors sujet. Sur un autre, BioASQ, l'exactitude continuait de monter avec le nombre d'extraits. La place de l'information jouait aussi : les modèles exploitent souvent moins bien ce qui se trouve au milieu d'un long contexte.\n\nCes épreuves sont des questions à choix multiples. Elles ne mesurent ni la qualité des explications rédigées ni l'effet sur la santé de patients. Une revue systématique de 70 études sur la récupération en santé invite à la même prudence. Elle relève que des réponses fausses subsistent, que les données employées sont surtout en anglais et que la majorité des études n'abordent pas les questions éthiques. Elle signale aussi que 53 études recouraient à des modèles commerciaux comme ceux de la famille GPT, ce qui pose un problème de confidentialité lorsque des données de patients sont en jeu."
+      },
+      {
+        "heading": "Erreurs persistantes en droit",
+        "refs": [
+          "source-625fb19d41082a7e241cf3d5"
+        ],
+        "text": "Des éditeurs juridiques ont présenté la récupération comme un moyen d'éviter, voire d'éliminer les hallucinations. Une étude intitulée « Hallucination-Free? », dont le manuscrit est daté du 30 mai 2024, a soumis plus de 200 questions de droit américain à trois outils commerciaux fondés sur cette technique, ainsi qu'à GPT-4, un modèle généraliste. Ses auteurs concluent que les promesses étaient exagérées. Les trois outils se trompaient moins que GPT-4, mais produisaient des informations fausses ou trompeuses dans 17 % à 33 % des cas. Le plus performant, Lexis+ AI, répondait de façon exacte et appuyée sur ses sources à 65 % des questions, contre 41 % pour l'outil de Westlaw et 19 % pour Ask Practical Law AI. Les autres réponses n'étaient pas toutes fausses : il arrivait aussi que les outils ne répondent pas à la demande.\n\nCes erreurs ont plusieurs origines. La recherche peut rapporter des textes sur le mauvais sujet : à propos d'un accident d'avion, un outil a réuni des documents sur un type de requête judiciaire, alors que la question portait au fond sur la négligence. Le système peut aussi citer une décision réelle mais inapplicable, parce qu'elle vient d'une autre juridiction ou a été écartée depuis. Enfin, la rédaction peut contredire le document trouvé. Les auteurs séparent donc deux qualités : l'exactitude de la réponse et son ancrage, c'est-à-dire son lien réel avec les sources citées.\n\nLeur mesure est une photographie d'un moment. Les outils changeaient déjà pendant l'étude, et leur fonctionnement interne n'était pas public. Les taux obtenus ne décrivent donc ni les versions actuelles, ni les systèmes utilisés dans d'autres domaines."
+      },
+      {
+        "heading": "Une base exposée aux manipulations",
+        "refs": [
+          "source-7cf85ccfaf7f9a260787742c",
+          "source-5b56d9ee4ac3cf95f34c3d96"
+        ],
+        "text": "La base documentaire, atout de la méthode, est aussi un point d'entrée pour un attaquant. S'il parvient à y glisser des textes trompeurs, le modèle peut les prendre pour des sources et répéter leur contenu.\n\nLes auteurs de l'attaque expérimentale PoisonedRAG en ont mesuré la portée sur huit modèles de langage de l'époque, dont GPT-4 et LLaMA-2. Ils choisissaient une question et une réponse fausse, puis fabriquaient des textes remplissant deux conditions : être retrouvés pour cette question et pousser le modèle vers la réponse voulue. Avec cinq textes malveillants par question visée, dans une base qui en comptait des millions, ils rapportent un taux de réussite de 90 %. Sur un jeu de questions, Natural Questions, ce taux a atteint 97 % avec le modèle PaLM 2, alors que la base contenait 2 681 468 textes sains et que l'attaquant avait une connaissance réduite du système.\n\nCes pourcentages concernent les questions visées par l'attaquant, et non l'ensemble des réponses du système. Ils supposent aussi qu'il puisse ajouter des textes à la base, ce qui dépend de la manière dont elle est alimentée. L'équipe a essayé plusieurs parades, dont la reformulation de la question avant la recherche, et les a jugées insuffisantes contre son attaque. Ces essais valent pour les modèles et les parades testés alors, et ne permettent pas de dire si les systèmes actuels résisteraient mieux.\n\nUne synthèse consacrée à l'évaluation de ces systèmes aboutit à un constat proche : les défenses étudiées résistent mal aux attaques élaborées. Elle résume toutefois des travaux déjà menés et ne constitue pas une nouvelle vérification expérimentale."
+      },
+      {
+        "heading": "Évaluer un système composite",
+        "refs": [
+          "source-5b56d9ee4ac3cf95f34c3d96",
+          "source-625fb19d41082a7e241cf3d5",
+          "source-162f5aaff829d13161a7bb23"
+        ],
+        "text": "Juger un tel système demande d'examiner séparément ses deux moitiés, puis leur ensemble. Pour la recherche, on regarde si les passages utiles ont été retrouvés. Pour la rédaction, on vérifie si la réponse est juste, si elle reste fidèle aux passages fournis et si ses citations renvoient aux bonnes sources. Une réponse fidèle peut être fausse lorsque le document l'est aussi, et une réponse juste peut provenir de la mémoire du modèle plutôt que des textes trouvés.\n\nD'autres critères touchent à l'usage : la résistance aux documents trompeurs ou contradictoires, la sécurité et le temps d'attente. Ce dernier additionne la durée de la recherche et celle de la rédaction.\n\nEn complément du contrôle humain, on demande souvent à un autre modèle de langage de noter les réponses, par exemple de dire si elles sont appuyées par les passages. Une synthèse sur l'évaluation constate que les travaux se concentrent sur la recherche et la génération, et moins sur la sécurité. Dans le domaine de la santé, la revue des 70 études déplore l'absence de cadre commun, ce qui rend les résultats difficiles à comparer. Un pourcentage isolé renseigne donc peu si l'on ignore la base, les questions, le modèle et la définition de l'erreur retenus."
+      }
+    ],
+    "slug": "article-9f801f14a2a3f5770253c5fd",
+    "sources": [
+      {
+        "edition": "web-dc520a198fc2aab7 · 2026-12-26 · df0d6da2502343ff0b430e614982ddcf70196d12ca9188087642ca0839f79df9",
+        "id": "source-625fb19d41082a7e241cf3d5",
+        "locator": "https://ar5iv.labs.arxiv.org/html/2405.20362",
+        "policy": {
+          "attribution": "[2405.20362] Hallucination-Free? Assessing the Reliability of Leading AI Legal Research Tools · web-dc520a198fc2aab7 · 2026-12-26 · df0d6da2502343ff0b430e614982ddcf70196d12ca9188087642ca0839f79df9",
+          "export": true,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "[2405.20362] Hallucination-Free? Assessing the Reliability of Leading AI Legal Research Tools · web-dc520a198fc2aab7 · 2026-12-26 · df0d6da2502343ff0b430e614982ddcf70196d12ca9188087642ca0839f79df9",
+        "url": ""
+      },
+      {
+        "edition": "web-b528c5878c165026 · 2026-12-26 · d28fefb7f8bcd7c24a36b86b2470aa81e3dbe619eb5401d37b781be92cbb8842",
+        "id": "source-1e4ab4fd48064fb2d1d3c13e",
+        "locator": "https://ar5iv.labs.arxiv.org/html/2312.10997",
+        "policy": {
+          "attribution": "[2312.10997] Retrieval-Augmented Generation for Large Language Models: A Survey · web-b528c5878c165026 · 2026-12-26 · d28fefb7f8bcd7c24a36b86b2470aa81e3dbe619eb5401d37b781be92cbb8842",
+          "export": true,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "[2312.10997] Retrieval-Augmented Generation for Large Language Models: A Survey · web-b528c5878c165026 · 2026-12-26 · d28fefb7f8bcd7c24a36b86b2470aa81e3dbe619eb5401d37b781be92cbb8842",
+        "url": ""
+      },
+      {
+        "edition": "web-def9f6faba1a6d72 · 2026-12-26 · a6fbdd62691ad4881031d366377389b29db9f865d786a1364c5bd5a9f79f14e0",
+        "id": "source-5b56d9ee4ac3cf95f34c3d96",
+        "locator": "https://ar5iv.labs.arxiv.org/html/2504.14891",
+        "policy": {
+          "attribution": "[2504.14891] Retrieval Augmented Generation Evaluation in the Era of Large Language Models: A Comprehensive Survey · web-def9f6faba1a6d72 · 2026-12-26 · a6fbdd62691ad4881031d366377389b29db9f865d786a1364c5bd5a9f79f14e0",
+          "export": true,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "[2504.14891] Retrieval Augmented Generation Evaluation in the Era of Large Language Models: A Comprehensive Survey · web-def9f6faba1a6d72 · 2026-12-26 · a6fbdd62691ad4881031d366377389b29db9f865d786a1364c5bd5a9f79f14e0",
+        "url": ""
+      },
+      {
+        "edition": "web-c5c69440044963fc · 2026-12-26 · 92cc49d420aa9fa7bba5ca18d0f4ef637f8d78ab1678feb95bef21ec97a58b17",
+        "id": "source-5c165bfd7d25e4e3187c86cb",
+        "locator": "https://ar5iv.labs.arxiv.org/html/2005.11401",
+        "policy": {
+          "attribution": "[2005.11401] Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks · web-c5c69440044963fc · 2026-12-26 · 92cc49d420aa9fa7bba5ca18d0f4ef637f8d78ab1678feb95bef21ec97a58b17",
+          "export": true,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "[2005.11401] Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks · web-c5c69440044963fc · 2026-12-26 · 92cc49d420aa9fa7bba5ca18d0f4ef637f8d78ab1678feb95bef21ec97a58b17",
+        "url": ""
+      },
+      {
+        "edition": "web-27c6a46755ccab09 · 2026-12-26 · e08edd113039cd56c6b2f8d5dfd99dcc900f34bfcf179f9932fb1364bc2358e3",
+        "id": "source-55a9d729ec983572e997ce74",
+        "locator": "https://ar5iv.labs.arxiv.org/html/2402.13178",
+        "policy": {
+          "attribution": "[2402.13178] Benchmarking Retrieval-Augmented Generation for Medicine · web-27c6a46755ccab09 · 2026-12-26 · e08edd113039cd56c6b2f8d5dfd99dcc900f34bfcf179f9932fb1364bc2358e3",
+          "export": true,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "[2402.13178] Benchmarking Retrieval-Augmented Generation for Medicine · web-27c6a46755ccab09 · 2026-12-26 · e08edd113039cd56c6b2f8d5dfd99dcc900f34bfcf179f9932fb1364bc2358e3",
+        "url": ""
+      },
+      {
+        "edition": "PMC12157099 · 2026-12-26 · 19daffcf0ffb5deeb87dbe7c0a412741ad274b0d4bd0c3fbea71b3e7d997531b",
+        "id": "source-162f5aaff829d13161a7bb23",
+        "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12157099.1/PMC12157099.1.xml",
+        "policy": {
+          "attribution": "Retrieval augmented generation for large language models in healthcare: A systematic review · PMC12157099 · 2026-12-26 · 19daffcf0ffb5deeb87dbe7c0a412741ad274b0d4bd0c3fbea71b3e7d997531b",
+          "export": true,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "Retrieval augmented generation for large language models in healthcare: A systematic review · PMC12157099 · 2026-12-26 · 19daffcf0ffb5deeb87dbe7c0a412741ad274b0d4bd0c3fbea71b3e7d997531b",
+        "url": ""
+      },
+      {
+        "edition": "web-16fbdf3a304449f5 · 2026-12-26 · 865d97d8e9daa19d81585534aa3e2a6977c364541d880dd9b9a7d68889d23a69",
+        "id": "source-7cf85ccfaf7f9a260787742c",
+        "locator": "https://ar5iv.labs.arxiv.org/html/2402.07867",
+        "policy": {
+          "attribution": "[2402.07867] PoisonedRAG: Knowledge Corruption Attacks to Retrieval-Augmented Generation of Large Language Models · web-16fbdf3a304449f5 · 2026-12-26 · 865d97d8e9daa19d81585534aa3e2a6977c364541d880dd9b9a7d68889d23a69",
+          "export": true,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "[2402.07867] PoisonedRAG: Knowledge Corruption Attacks to Retrieval-Augmented Generation of Large Language Models · web-16fbdf3a304449f5 · 2026-12-26 · 865d97d8e9daa19d81585534aa3e2a6977c364541d880dd9b9a7d68889d23a69",
+        "url": ""
+      }
+    ],
+    "title": "Génération augmentée par récupération",
+    "type": "Article"
+  },
+  "history": [
+    {
+      "at": "2026-12-26T13:46:13+00:00",
+      "id": "article-9f801f14a2a3f5770253c5fd",
+      "op": "correct",
+      "revision": 1
+    }
+  ],
+  "versions": []
+}
