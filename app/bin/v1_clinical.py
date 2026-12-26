@@ -54,7 +54,7 @@ REVIEW = COMMON + (
 
 
 def standing():
-    """Rules without leads, for an article already in the medical catalogue."""
+    """Rules without leads, for a medical article that no earlier study prepared."""
     return dict(leads=dict(addresses=[], facets=[]), origin=None)
 
 

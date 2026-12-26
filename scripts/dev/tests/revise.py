@@ -358,6 +358,46 @@ class Command(unittest.TestCase):
         prior.write_text(prior.read_text().replace("Lombalgie fictive", "Lac Neuf").replace("health", "geography"))
         self.assertIn("no stopped clinical study", refused("Lac Neuf", "--group", "medecine/lacs"))
 
+    def test_a_planned_subject_is_created_in_its_domain(self):
+        new = "article-aaaaaaaaaaaaaaaaaaaaaaaa"
+        catalogue = self.root / "app/catalogue"
+        catalogue.mkdir(parents=True)
+        (catalogue / "subjects.tsv").write_text("key\tgroup\tbatch\tsubject_fr\nwater.a.01\twater.a\t1\tEau fictive\nhealth.a.01\thealth.a\t1\tRein fictif\nplaces.a.01\tplaces.a\t1\tLac Fictif (lac)\n")
+        (catalogue / "placements.tsv").write_text("group\tplacement\tdomain_fr\ttopic_fr\nwater.a\teau/essai\tEau\tEssai\nhealth.a\tmedecine/essai\tM\tE\nplaces.a\tgeographie/lacs\tG\tL\n")
+        self.git("add", "."); self.git("commit", "-qm", "Programme"); self.git("push", "-q", "origin", "main", "main:develop"); self.git("fetch", "-q")
+
+        def add(revision, home, checkout, branch, identifier):
+            self.assertEqual((identifier, revision.article["group"]), (new, "eau/essai"))
+            self.git("worktree", "add", "-q", "-B", branch, checkout, "origin/develop")
+            path = checkout / revision.record_path()
+            path.parent.mkdir(parents=True)
+            path.write_text(json.dumps(record(1, "Eau fictive", new)))
+            self.git("add", ".", cwd=checkout); self.git("commit", "-qm", "Synchronize", cwd=checkout)
+            return self.git("rev-parse", "HEAD", cwd=checkout)
+
+        def create(title, *options):
+            out = io.StringIO()
+            with patch.object(revise.Revision, "synchronize", add), contextlib.redirect_stdout(out), patch.object(sys, "argv", ["revise.py", title, "--new", *options]):
+                try:
+                    revise.main()
+                except SystemExit:
+                    pass
+            return out.getvalue()
+        done = self.accepted()
+        done["outcome"] = dict(article=new, articleRevision=1)
+        self.answers = [done]
+        self.assertIn("DELIVERED Eau fictive, revision 1 on main", create("Eau fictive"))
+        options = self.calls[-1][2]
+        self.assertFalse({"--review-original", "--clinical", "--dossier"} & set(options))
+        self.assertEqual(json.loads(self.git("show", f"origin/main:knowledges/aa/{new}/record.json"))["revision"], 1)
+        self.assertRegex(create("Eau fictive"), "NOT DELIVERED Eau fictive: this subject is already published as « Eau fictive ». Nothing was published")
+        self.assertIn("already published as « Lac Fictif »", create("Lac Fictif (lac)"))
+        self.assertIn("not in app/catalogue/subjects.tsv", create("Lac Neuf"))
+        self.assertIn("finds the group", create("Eau fictive", "--group", "medecine/essai"))
+        self.answers = [self.pending("token-limit", turn())]
+        self.assertIn("Nothing was published", create("Rein fictif"))
+        self.assertIn("--clinical", self.calls[-1][2])
+
     def test_a_published_medical_article_keeps_the_clinical_rules(self):
         (self.root / "knowledges/index.json").write_text(json.dumps(dict(depth=1, groups={KEY: "medecine/cardiologie"})))
         self.answers = [self.accepted()]

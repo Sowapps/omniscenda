@@ -7,7 +7,8 @@ Run from the repository root. Everything the operator or the supervisor launches
 | `scripts/dev/adp.sh` | Open the current holder. Return to the session if it is already open, continue it if it is suspended, otherwise resume its saved conversation |
 | `scripts/dev/adp.sh claude` or `codex` | Open that client and make it the holder. Operator only |
 | `scripts/dev/adp.sh --status` | Name the holder without opening a client |
-| `python3 -IB scripts/dev/revise.py "Title"` | Have OS revise one published article and deliver the accepted edition on main. Supervisor only, under an approved plan. The same command resumes. `--tokens` applies a larger total granted by the operator. Add `--group medecine/topic` for a clinical subject never published whose earlier study stopped. Exit 1 means not delivered, with the reason |
+| `python3 -IB scripts/dev/revise.py "Title"` | Have OS revise one published article and deliver the accepted edition on main. Supervisor only, under an approved plan. The same command resumes. `--tokens` applies a larger total granted by the operator. Add `--new` to create a planned subject, listed in [the programme](../../app/catalogue/subjects.tsv), that has no published edition. Add `--group medecine/topic` for a clinical subject never published whose earlier study stopped. Exit 1 means not delivered, with the reason |
+| `python3 -IB scripts/dev/acquire.py --next 20` | Have OS take the next planned subjects by itself, several at a time. Supervisor only, under an approved plan that grants the number and the tokens. `--group water` keeps one domain of the programme, `--titles` names the subjects, `--tokens` bounds the volume. `--status` reports, `--stop` ends after the subjects at work, `--resume` goes on after a stop or a cut, with another volume when `--tokens` gives one. `--forget` gives up what is left. Exit 1 means that a subject was refused or is left |
 | `python3 -IB scripts/dev/format.py "Title" --write` | Have OS lay out one published knowledge for reading, without changing a word. A program proves it. `revise.py` already does it for each edition it delivers. Commit the file it writes in `app/catalogue/layouts/`. Exit 1 means nothing was written |
 | `python3 -IB scripts/dev/agents/capacity.py` | Check the host resources before an assignment |
 | `python3 -IB scripts/dev/agents/quota.py codex checkpoint` | Record the account windows. Use `claude` for the other client |
@@ -30,6 +31,7 @@ The launcher works from any directory and through a link. It is the only command
 | --- | --- |
 | `python3 -IB scripts/dev/tests/succession.py` | Holder change, every open, suspended, saved or lost session state, transfer and recovery |
 | `python3 -IB scripts/dev/tests/supervisor.py` | First launch, concurrent rejection, resume and absence of a private launcher |
+| `python3 -IB scripts/dev/tests/acquire.py` | Planned subjects and their chain: place, twins, order, refusals, cuts, stop, quota and volume |
 | `python3 -IB scripts/dev/tests/revise.py` | One command per article: selection, limits, resumption, refusal and exact delivery |
 | `python3 -IB scripts/dev/tests/mission.py` | Assignment isolation, locks and receipts |
 | `python3 -IB scripts/dev/tests/coordinator.py` | Terminal sessions, deadline and quota stop |
