@@ -4,10 +4,14 @@
   "id": "article-c263166b8152062440fec7f7",
   "kind": "subject",
   "lang": "fr",
-  "lead": "Un grand modèle de langage, ou LLM, est un modèle d’intelligence artificielle qui utilise un réseau de neurones profond pour apprendre les relations entre les éléments du langage à partir de vastes ensembles de textes. Sa taille peut se mesurer par le nombre de paramètres, les valeurs internes que l’entraînement ajuste : GPT-3 en compte 175 milliards. Un modèle de ce type peut servir à produire du texte, à traduire ou à répondre à des questions ; il ne se confond pas avec le service qui donne accès à ces fonctions.",
+  "lead": "Un grand modèle de langage, ou LLM, est un modèle d’intelligence artificielle qui utilise un réseau de neurones profond pour apprendre les relations entre les éléments du langage à partir de vastes ensembles de textes. Sa taille peut se mesurer par le nombre de paramètres, les valeurs internes que l’entraînement ajuste : GPT-3 en compte 175 milliards. Un modèle de ce type peut servir à produire du texte, à traduire ou à répondre à des questions ; il ne se confond pas avec le service qui donne accès à ces fonctions. Les modèles dits autorégressifs, comme GPT-3, apprennent à prédire l’unité de texte suivante, appelée token, à partir de celles qui la précèdent. Cet apprentissage ne garantit ni l’exactitude ni l’impartialité des réponses : les résultats varient selon les tâches, et des préjugés sociaux ont été mesurés dans plusieurs modèles.",
   "leadRefs": [
     "source-d2102f58f8f605e83b96da42",
-    "source-b496eba727c48c62c0d6c111"
+    "source-b496eba727c48c62c0d6c111",
+    "source-2dc66aa12432da2c0f7e2627",
+    "source-ee178ac0459c28864d72aed0",
+    "source-4447ff53d6d20c6c47f72e5b",
+    "source-8dedf24195c7af50cae5e05a"
   ],
   "policy": {
     "attribution": "Grand modèle de langage",
@@ -19,7 +23,7 @@
   },
   "published": true,
   "relations": [],
-  "revision": 1,
+  "revision": 2,
   "sections": [
     {
       "heading": "Du Transformer aux assistants conversationnels",
@@ -54,6 +58,48 @@
         "source-0c5dae02e4032682d08c5bd9"
       ],
       "text": "Dans l’étude Quantized large language models in biomedical natural language processing, les modèles testés de la famille Qwen2.5 qui avaient davantage de paramètres mobilisaient plus de mémoire graphique à précision numérique égale. La quantification consistait, dans cette étude, à représenter les poids du modèle avec moins de bits. Sur les tâches de traitement de textes biomédicaux, cette technique a nettement réduit la quantité maximale de mémoire graphique utilisée dans la configuration principale de l’étude. Les performances étaient souvent préservées, mais l’effet variait selon le modèle et la tâche. Dans cette même configuration, les temps de réponse étaient généralement plus longs : économiser de la mémoire ne rend donc pas nécessairement les réponses plus rapides."
+    },
+    {
+      "heading": "Tokens et fenêtre de contexte",
+      "refs": [
+        "source-2dc66aa12432da2c0f7e2627",
+        "source-ee178ac0459c28864d72aed0"
+      ],
+      "text": "Avant d’être traité par un LLM, un texte est découpé en tokens. Une solution courante consiste à employer des fragments de mots. Un vocabulaire composé de mots entiers serait en effet très vaste, tandis qu’un découpage en caractères ou en octets, les unités du codage informatique, produirait des suites très longues. Le découpage dépend du modèle et des textes qui ont servi à le mettre au point : un token ne correspond donc pas toujours à un mot.\n\nLa fenêtre de contexte désigne la quantité de tokens que le modèle peut prendre en compte à la fois. La consigne et les exemples fournis par l’utilisateur doivent y tenir. Elle était de 2 048 tokens pour GPT-3. L’étude Do All Languages Cost the Same?, parue en 2023, indique un maximum de 4 096 tokens pour la version de ChatGPT qu’elle décrit. Ces valeurs concernent ces seules versions ; la limite change d’un modèle à l’autre.\n\nCette même étude montre que le découpage ne traitait pas toutes les langues de la même façon. Parmi les langues prises en charge par des modèles alors répandus, certaines demandaient environ cinq fois plus de tokens que d’autres pour transmettre la même information. Or l’accès payant à ces modèles par des programmes informatiques était souvent facturé au nombre de tokens. Pour un contenu identique, les locuteurs de certaines langues pouvaient donc payer davantage et faire tenir moins d’informations dans la fenêtre. L’analyse des coûts et des résultats portait sur le service d’OpenAI et sur 22 langues ; elle ne permet pas de chiffrer l’écart pour d’autres modèles ou pour des versions plus récentes."
+    },
+    {
+      "heading": "Données, biais et mémorisation",
+      "refs": [
+        "source-ee178ac0459c28864d72aed0",
+        "source-8dedf24195c7af50cae5e05a",
+        "source-017d2b5069068e7a44d35b64"
+      ],
+      "text": "La composition du corpus influe sur ce que le modèle apprend. Pour GPT-3, une version filtrée de Common Crawl, une vaste collecte de pages web, comptait pour 60 % du mélange d’entraînement. S’y ajoutaient une autre sélection de pages web, deux ensembles de livres et la version anglaise de Wikipédia, dont le poids était de 3 %. L’anglais représentait 93 % des mots. Ces proportions ne valent que pour ce modèle.\n\nL’étude AI generates covertly racist decisions about people based on their dialect a comparé les réactions de plusieurs modèles à des textes rédigés en anglais afro-américain et en anglais américain standard, sans indiquer l’origine des auteurs. Les modèles associaient aux locuteurs du premier des métiers moins prestigieux. Dans des procès fictifs pour meurtre, ils choisissaient aussi plus souvent la peine de mort à leur égard. La comparaison entre GPT-3 et GPT-3.5 suggère que l’entraînement fondé sur des retours humains rend plus favorables les stéréotypes exprimés ouvertement sur les Afro-Américains, sans effet net sur les stéréotypes implicites. Ces expériences portent sur des situations hypothétiques et sur le contexte des États-Unis ; elles ne mesurent pas les effets de décisions réelles.\n\nUn modèle peut aussi mémoriser des passages de son corpus. Dans l’étude Extracting Training Data from Large Language Models, les chercheurs ont obtenu de GPT-2 des centaines de séquences reproduites mot pour mot, dont certaines contenaient des noms, des numéros de téléphone ou des adresses électroniques. Ces données étaient déjà publiques sur Internet. Dans leurs essais, les plus grands modèles mémorisaient davantage que les plus petits. Il s’agissait d’une attaque conçue pour faire ressortir ces passages : elle prouve que la fuite est possible, mais n’indique pas sa fréquence dans un usage ordinaire."
+    },
+    {
+      "heading": "Portée des tests de performance",
+      "refs": [
+        "source-ee178ac0459c28864d72aed0",
+        "source-4447ff53d6d20c6c47f72e5b"
+      ],
+      "text": "Pour comparer des modèles, on leur soumet des jeux d’épreuves communs, souvent appelés benchmarks. Un bon score peut toutefois être trompeur si des questions du test figuraient déjà dans les textes d’entraînement. Les auteurs de GPT-3 ont recherché cette contamination dans leurs propres évaluations. Ils ont jugé son effet minime dans la plupart des cas, mais ont repéré quelques jeux d’épreuves dont les résultats pouvaient être gonflés.\n\nUn score dépend également de ce que l’épreuve mesure. La médecine en donne un exemple. La revue systématique Knowledge-Practice Performance Gap in Clinical Large Language Models a examiné 39 benchmarks médicaux publiés de 2017 à 2025. Elle rapporte que les meilleurs modèles obtenaient de 84 à 90 % de bonnes réponses à des questions du type de l’examen américain d’autorisation d’exercer la médecine. Les épreuves plus proches de la pratique, comme l’établissement d’un diagnostic dans des cas complexes, donnaient des résultats de 45 à 69 %.\n\nCes fourchettes réunissent des épreuves, des mesures et des modèles différents ; ce ne sont pas des moyennes. La revue cite d’ailleurs aussi des moyennes de 70 à 79 % pour des questionnaires à choix multiples, si bien que l’ampleur de l’écart dépend des tests retenus. Ses auteurs jugent en outre que 10 des 39 benchmarks sont insuffisamment documentés. Ils concluent que la réussite à un examen ne prouve pas une compétence clinique et recommandent de maintenir une supervision humaine. Cette conclusion porte sur la médecine ; elle ne chiffre pas l’écart qui pourrait exister dans d’autres domaines."
+    },
+    {
+      "heading": "Électricité et empreinte carbone",
+      "refs": [
+        "source-b14a87c64da3c976e2cfe115"
+      ],
+      "text": "L’entraînement d’un LLM mobilise un grand nombre de processeurs graphiques, des puces capables d’effectuer beaucoup de calculs en parallèle. Une étude consacrée à BLOOM, un modèle de 176 milliards de paramètres, estime que son entraînement final a consommé 433 195 kWh pour les seuls calculs. Les émissions correspondantes sont évaluées à 24,7 tonnes d’équivalent CO2, une unité qui permet d’additionner différents gaz à effet de serre. Le total atteint 50,5 tonnes lorsque les auteurs ajoutent la fabrication du matériel et le fonctionnement du reste de l’infrastructure. Un bilan dépend donc fortement de ce qu’il inclut.\n\nL’origine de l’électricité compte aussi. Selon la même étude, BLOOM a demandé davantage d’énergie qu’OPT, un modèle de taille voisine : 433 MWh contre 324 MWh. Les émissions liées aux calculs étaient pourtant d’environ 25 tonnes pour BLOOM et de 70 tonnes pour OPT, surtout parce que l’électricité utilisée pour BLOOM était moins carbonée. Les auteurs soulignent que les méthodes de calcul ne sont pas normalisées et que ces comparaisons restent approximatives.\n\nLa consommation se poursuit après l’entraînement. Dans le déploiement de BLOOM qu’ils ont suivi, les auteurs estiment qu’environ 75 % de l’énergie du serveur servait à garder le modèle en mémoire, prêt à répondre. Ils précisent toutefois qu’il est difficile de séparer cette part de celle des réponses et que d’autres expériences seraient nécessaires. Il s’agit d’une seule installation. Ces mesures ne permettent pas d’en déduire l’énergie dépensée par une question posée à un autre assistant."
+    },
+    {
+      "heading": "Accès aux modèles et cadre européen",
+      "refs": [
+        "source-0d2584c3d3b2f6472c8733d4",
+        "source-a37e488e562ef127e17e2c0c",
+        "source-5a459d7bd73c7c01e18125bb",
+        "source-d572ec76a9f60f89dbb6c014"
+      ],
+      "text": "Tous les modèles ne sont pas diffusés de la même manière. L’institut de recherche Epoch AI appelle « ouverts » ceux dont les poids, c’est-à-dire les paramètres appris, peuvent être téléchargés, même sous une licence restrictive. Les modèles « fermés » ne sont pas publiés ou ne sont accessibles qu’au travers d’un service. Des poids ouverts ne suffisent pas à faire un modèle open source au sens de l’Open Source Initiative : cette organisation demande aussi la publication du code et une description détaillée des données d’entraînement. La publication facilite l’innovation et l’examen par des tiers, mais elle est irréversible et peut permettre des usages malveillants.\n\nDans l’Union européenne, le règlement sur l’intelligence artificielle encadre les modèles à usage général, dont les grands modèles génératifs sont un exemple typique. Depuis le 2 août 2025, leurs fournisseurs doivent notamment tenir une documentation technique, adopter une politique de respect du droit d’auteur et publier un résumé des contenus d’entraînement. Les modèles diffusés sous licence libre peuvent être dispensés, sous conditions, des exigences de documentation. Des obligations supplémentaires, comme l’évaluation du modèle et le signalement des incidents, visent les modèles à risque systémique, c’est-à-dire ceux qui peuvent causer des dommages à grande échelle. La dispense de documentation prévue pour les licences libres ne s’applique pas à ces modèles. Le calendrier présenté par la Commission européenne prévoit un contrôle assorti d’amendes à partir du 2 août 2026. Il laisse jusqu’au 2 août 2027 pour mettre en conformité les modèles commercialisés avant le 2 août 2025. Ce calendrier ne permet pas, à lui seul, de dire si le contrôle a commencé comme prévu ni si les échéances ont été modifiées depuis.\n\nLe règlement général sur la protection des données, ou RGPD, peut s’appliquer en plus. Selon la CNIL, l’autorité française de protection des données, c’est le cas lorsque des données personnelles mémorisées peuvent être extraites du modèle par des moyens raisonnablement susceptibles d’être employés. Un modèle entraîné sur de telles données doit donc être analysé pour déterminer s’il relève du RGPD."
     }
   ],
   "slug": "article-c263166b8152062440fec7f7",
@@ -162,6 +208,156 @@
       },
       "title": "Quantized large language models in biomedical natural language processing: evaluation and recommendation · PMC13737062 · 2026-12-26 · bb568a144b9611129192a073b6772ea55e8494121c7bfcf55ff76e3734cd1e59",
       "url": ""
+    },
+    {
+      "edition": "web-2a0a2812dfd6dae9 · 2026-12-26 · f7511d0b2cc7568ea4f6eaccb34c3ad975ef49547593905c498a30f5eafd7734",
+      "id": "source-2dc66aa12432da2c0f7e2627",
+      "locator": "https://ar5iv.labs.arxiv.org/html/2305.13707",
+      "policy": {
+        "attribution": "[2305.13707] Do All Languages Cost the Same? Tokenization in the Era of Commercial Language Models · web-2a0a2812dfd6dae9 · 2026-12-26 · f7511d0b2cc7568ea4f6eaccb34c3ad975ef49547593905c498a30f5eafd7734",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "[2305.13707] Do All Languages Cost the Same? Tokenization in the Era of Commercial Language Models · web-2a0a2812dfd6dae9 · 2026-12-26 · f7511d0b2cc7568ea4f6eaccb34c3ad975ef49547593905c498a30f5eafd7734",
+      "url": "https://ar5iv.labs.arxiv.org/html/2305.13707"
+    },
+    {
+      "edition": "web-8f16229899849035 · 2026-12-26 · 4638935516be1e7b37cece8cb32196eb43387d5fdc3696ff4a413e4aa7927ce3",
+      "id": "source-ee178ac0459c28864d72aed0",
+      "locator": "https://ar5iv.labs.arxiv.org/html/2005.14165",
+      "policy": {
+        "attribution": "[2005.14165] Language Models are Few-Shot Learners · web-8f16229899849035 · 2026-12-26 · 4638935516be1e7b37cece8cb32196eb43387d5fdc3696ff4a413e4aa7927ce3",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "[2005.14165] Language Models are Few-Shot Learners · web-8f16229899849035 · 2026-12-26 · 4638935516be1e7b37cece8cb32196eb43387d5fdc3696ff4a413e4aa7927ce3",
+      "url": "https://ar5iv.labs.arxiv.org/html/2005.14165"
+    },
+    {
+      "edition": "PMC12706444 · 2026-12-26 · 7a6c26dfa4696591b9ac79fde86914c4342459ec99f23a6a6dbc4a79e269f63f",
+      "id": "source-4447ff53d6d20c6c47f72e5b",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12706444.1/PMC12706444.1.xml",
+      "policy": {
+        "attribution": "Knowledge-Practice Performance Gap in Clinical Large Language Models: Systematic Review of 39 Benchmarks · PMC12706444 · 2026-12-26 · 7a6c26dfa4696591b9ac79fde86914c4342459ec99f23a6a6dbc4a79e269f63f",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Knowledge-Practice Performance Gap in Clinical Large Language Models: Systematic Review of 39 Benchmarks · PMC12706444 · 2026-12-26 · 7a6c26dfa4696591b9ac79fde86914c4342459ec99f23a6a6dbc4a79e269f63f",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12706444.1/PMC12706444.1.xml"
+    },
+    {
+      "edition": "PMC11374696 · 2026-12-26 · 042a68db4b52d15725865327000d26dacc529e4533c0856fdadd301fd2cd3462",
+      "id": "source-8dedf24195c7af50cae5e05a",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11374696.1/PMC11374696.1.xml",
+      "policy": {
+        "attribution": "AI generates covertly racist decisions about people based on their dialect · PMC11374696 · 2026-12-26 · 042a68db4b52d15725865327000d26dacc529e4533c0856fdadd301fd2cd3462",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "AI generates covertly racist decisions about people based on their dialect · PMC11374696 · 2026-12-26 · 042a68db4b52d15725865327000d26dacc529e4533c0856fdadd301fd2cd3462",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11374696.1/PMC11374696.1.xml"
+    },
+    {
+      "edition": "web-3210f23029d96645 · 2026-12-26 · aadde23cfb3f90f6cb16b976bacde9f0d77e72f178c360098920615f28e4e530",
+      "id": "source-017d2b5069068e7a44d35b64",
+      "locator": "https://ar5iv.labs.arxiv.org/html/2012.07805",
+      "policy": {
+        "attribution": "[2012.07805] Extracting Training Data from Large Language Models · web-3210f23029d96645 · 2026-12-26 · aadde23cfb3f90f6cb16b976bacde9f0d77e72f178c360098920615f28e4e530",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "[2012.07805] Extracting Training Data from Large Language Models · web-3210f23029d96645 · 2026-12-26 · aadde23cfb3f90f6cb16b976bacde9f0d77e72f178c360098920615f28e4e530",
+      "url": "https://ar5iv.labs.arxiv.org/html/2012.07805"
+    },
+    {
+      "edition": "web-fe45f999826f132b · 2026-12-26 · a02a74e3f14ae2a618a2ab39625304aa87815831cec80b9d6cf8b2f9f6490b17",
+      "id": "source-b14a87c64da3c976e2cfe115",
+      "locator": "https://ar5iv.labs.arxiv.org/html/2211.02001",
+      "policy": {
+        "attribution": "[2211.02001] Estimating the Carbon Footprint of BLOOM, a 176B Parameter Language Model · web-fe45f999826f132b · 2026-12-26 · a02a74e3f14ae2a618a2ab39625304aa87815831cec80b9d6cf8b2f9f6490b17",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "[2211.02001] Estimating the Carbon Footprint of BLOOM, a 176B Parameter Language Model · web-fe45f999826f132b · 2026-12-26 · a02a74e3f14ae2a618a2ab39625304aa87815831cec80b9d6cf8b2f9f6490b17",
+      "url": "https://ar5iv.labs.arxiv.org/html/2211.02001"
+    },
+    {
+      "edition": "web-11425461f089ee32 · 2026-12-26 · 044ad686aed12c72f0b97d1916f9dfa60156cba5017fdbc6ac5fc7610443041e",
+      "id": "source-0d2584c3d3b2f6472c8733d4",
+      "locator": "https://epoch.ai/publications/open-models-report",
+      "policy": {
+        "attribution": "Open vs. closed AI: How behind are open models? | Epoch AI · web-11425461f089ee32 · 2026-12-26 · 044ad686aed12c72f0b97d1916f9dfa60156cba5017fdbc6ac5fc7610443041e",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Open vs. closed AI: How behind are open models? | Epoch AI · web-11425461f089ee32 · 2026-12-26 · 044ad686aed12c72f0b97d1916f9dfa60156cba5017fdbc6ac5fc7610443041e",
+      "url": "https://epoch.ai/publications/open-models-report"
+    },
+    {
+      "edition": "web-9397840a358186a0 · 2026-12-26 · 1878df86a0d1b7693e0ec39b0d77a79cc298b307fdd657d8d30683d10d5ce94f",
+      "id": "source-a37e488e562ef127e17e2c0c",
+      "locator": "https://digital-strategy.ec.europa.eu/pt/faqs/general-purpose-ai-models-ai-act-questions-answers",
+      "policy": {
+        "attribution": "Modelos de IA de finalidade geral no Regulamento Inteligência Artificial – Perguntas & Respostas | Shaping Europe’s digital future · web-9397840a358186a0 · 2026-12-26 · 1878df86a0d1b7693e0ec39b0d77a79cc298b307fdd657d8d30683d10d5ce94f",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Modelos de IA de finalidade geral no Regulamento Inteligência Artificial – Perguntas & Respostas | Shaping Europe’s digital future · web-9397840a358186a0 · 2026-12-26 · 1878df86a0d1b7693e0ec39b0d77a79cc298b307fdd657d8d30683d10d5ce94f",
+      "url": "https://digital-strategy.ec.europa.eu/pt/faqs/general-purpose-ai-models-ai-act-questions-answers"
+    },
+    {
+      "edition": "web-eac3c805baa68307 · 2026-12-26 · aa864377ae6e3a1a6ba28095cc3189a4df1d5a6365af88e45584712cbc0adbe2",
+      "id": "source-5a459d7bd73c7c01e18125bb",
+      "locator": "https://digital-strategy.ec.europa.eu/en/faqs/guidelines-obligations-general-purpose-ai-providers",
+      "policy": {
+        "attribution": "Guidelines on obligations for General-Purpose AI providers | Shaping Europe’s digital future · web-eac3c805baa68307 · 2026-12-26 · aa864377ae6e3a1a6ba28095cc3189a4df1d5a6365af88e45584712cbc0adbe2",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Guidelines on obligations for General-Purpose AI providers | Shaping Europe’s digital future · web-eac3c805baa68307 · 2026-12-26 · aa864377ae6e3a1a6ba28095cc3189a4df1d5a6365af88e45584712cbc0adbe2",
+      "url": "https://digital-strategy.ec.europa.eu/en/faqs/guidelines-obligations-general-purpose-ai-providers"
+    },
+    {
+      "edition": "web-da4d47fa062a23b3 · 2026-12-26 · 49771d0cd5c7a354b45d259655c582a11a8f2a6b74729d549610ec6e25ae8ea1",
+      "id": "source-d572ec76a9f60f89dbb6c014",
+      "locator": "https://cnil.fr/fr/ia-analyser-le-statut-dun-modele-dia-au-regard-du-rgpd",
+      "policy": {
+        "attribution": "IA : Analyser le statut d’un modèle d’IA au regard du RGPD | CNIL · web-da4d47fa062a23b3 · 2026-12-26 · 49771d0cd5c7a354b45d259655c582a11a8f2a6b74729d549610ec6e25ae8ea1",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "IA : Analyser le statut d’un modèle d’IA au regard du RGPD | CNIL · web-da4d47fa062a23b3 · 2026-12-26 · 49771d0cd5c7a354b45d259655c582a11a8f2a6b74729d549610ec6e25ae8ea1",
+      "url": "https://cnil.fr/fr/ia-analyser-le-statut-dun-modele-dia-au-regard-du-rgpd"
     }
   ],
   "title": "Grand modèle de langage",
