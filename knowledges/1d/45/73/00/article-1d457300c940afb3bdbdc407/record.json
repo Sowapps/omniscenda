@@ -15,9 +15,10 @@
   "id": "article-1d457300c940afb3bdbdc407",
   "kind": "subject",
   "lang": "fr",
-  "lead": "XML représente le contenu d’un document au moyen d’éléments délimités par des balises. Un document XML bien formé possède exactement un élément racine.",
+  "lead": "XML représente le contenu d’un document au moyen d’éléments délimités par des balises. Un document XML bien formé possède exactement un élément racine. Le sigle XML signifie « Extensible Markup Language », ou « langage de balisage extensible ». Dérivé de SGML, un langage de balisage plus général, XML a été conçu pour faciliter le traitement et l’échange de documents sur le Web.",
   "leadRefs": [
-    "source-97a075713c9e8656be8d62fc"
+    "source-97a075713c9e8656be8d62fc",
+    "source-d884fd88d71ae2cad2841633"
   ],
   "policy": {
     "attribution": "XML",
@@ -29,7 +30,7 @@
   },
   "published": true,
   "relations": [],
-  "revision": 1,
+  "revision": 2,
   "sections": [
     {
       "heading": "Contenu et balises",
@@ -46,6 +47,32 @@
         "source-97a075713c9e8656be8d62fc"
       ],
       "text": "Un élément enfant doit se fermer avant l’élément qui le contient. La bonne formation ne suffit pas à garantir la conformité à une définition de type de document."
+    },
+    {
+      "heading": "Attributs et encodage",
+      "refs": [
+        "source-d884fd88d71ae2cad2841633"
+      ],
+      "text": "Un élément peut porter des attributs : chacun associe un nom à une valeur. Dans la balise, cette valeur est délimitée par des guillemets simples ou doubles. L’ordre des attributs dans la balise n’a pas de signification. L’encodage, qui détermine comment les caractères sont représentés dans le fichier, peut être indiqué dans une déclaration. Sauf indication fournie par le protocole de transport, si le document ne comporte ni déclaration d’encodage ni marque d’ordre des octets en tête, l’encodage attendu est UTF-8."
+    },
+    {
+      "heading": "Vocabulaires et schémas",
+      "refs": [
+        "source-2e866793c5e01ae2273f6106",
+        "source-03cb47a2f772168bf7262c7e",
+        "source-05e71970c8ab63a353dd555d",
+        "source-e9d70f81936a372251bda57f"
+      ],
+      "text": "XML ne fixe pas de liste universelle de noms d’éléments : chaque format fondé sur XML peut définir un vocabulaire adapté à son usage. Lorsqu’un document combine plusieurs vocabulaires, les espaces de noms XML permettent de distinguer des éléments ou des attributs de même nom en les rattachant à des espaces distincts. Pour vérifier qu’un document respecte les règles d’un format, on peut employer un schéma XSD, qui décrit sa structure et peut aussi imposer des types de valeurs, par exemple une date ou un nombre entier. Un analyseur XML peut reconnaître la structure du document sans pour autant savoir ce que les éléments représentent pour l’application."
+    },
+    {
+      "heading": "Publication et échange",
+      "refs": [
+        "source-10a434772f1804f3d169a00f",
+        "source-9c8d4c2419e97ce8b6de2f13",
+        "source-05e71970c8ab63a353dd555d"
+      ],
+      "text": "Dans les fichiers de PubMed Central au format JATS, un format de balisage d’articles scientifiques, JATSdecoder peut extraire séparément les métadonnées (par exemple le titre), le résumé et le corps du texte, à condition que ces informations soient présentes et balisées de façon exploitable. Le modèle JATS pour la publication autorise notamment un article sans corps de texte. Dans le corpus de PubMed Central analysé dans l’étude sur JATSdecoder, l’outil extrait le texte par section, sans distinguer les sections des sous-sections, car leur balisage n’est pas uniforme. Dans un autre domaine, le format phyloXML sert à stocker et à transmettre des arbres évolutifs avec des données associées, comme la longueur des branches ou les noms des taxons, c’est-à-dire des groupes d’organismes."
     }
   ],
   "slug": "article-1d457300c940afb3bdbdc407",
@@ -64,6 +91,111 @@
       },
       "title": "W3C · Extensible Markup Language 1.0 · Relevé documentaire du 21 décembre 2026",
       "url": ""
+    },
+    {
+      "edition": "web-87eecebcfdad7bea · 2026-12-26 · f58a4b9e1e5b8bac13fb55c4e5c7c8c5e2c176aa45ee68e2f1ab2498511927ec",
+      "id": "source-d884fd88d71ae2cad2841633",
+      "locator": "https://www.w3.org/TR/2008/REC-xml-20081126/",
+      "policy": {
+        "attribution": "Extensible Markup Language (XML) 1.0 (Fifth Edition) · web-87eecebcfdad7bea · 2026-12-26 · f58a4b9e1e5b8bac13fb55c4e5c7c8c5e2c176aa45ee68e2f1ab2498511927ec",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Extensible Markup Language (XML) 1.0 (Fifth Edition) · web-87eecebcfdad7bea · 2026-12-26 · f58a4b9e1e5b8bac13fb55c4e5c7c8c5e2c176aa45ee68e2f1ab2498511927ec",
+      "url": "https://www.w3.org/TR/2008/REC-xml-20081126/"
+    },
+    {
+      "edition": "PMC8384044 · 2026-12-26 · 0591c2a67dab4748f139afb2e284294d69d916e3044cfd0c8d761dda44b67fa8",
+      "id": "source-2e866793c5e01ae2273f6106",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC8384044.1/PMC8384044.1.xml",
+      "policy": {
+        "attribution": "Efficient processing of complex XSD using Hive and Spark · PMC8384044 · 2026-12-26 · 0591c2a67dab4748f139afb2e284294d69d916e3044cfd0c8d761dda44b67fa8",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Efficient processing of complex XSD using Hive and Spark · PMC8384044 · 2026-12-26 · 0591c2a67dab4748f139afb2e284294d69d916e3044cfd0c8d761dda44b67fa8",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC8384044.1/PMC8384044.1.xml"
+    },
+    {
+      "edition": "web-f7275f55fde751c7 · 2026-12-26 · b4a649e5fdab9852d68eca21442481599164949bcdee5549f2ec7e38fb3cd3a8",
+      "id": "source-03cb47a2f772168bf7262c7e",
+      "locator": "https://www.w3.org/TR/REC-xml-names/",
+      "policy": {
+        "attribution": "Namespaces in XML 1.0 (Third Edition) · web-f7275f55fde751c7 · 2026-12-26 · b4a649e5fdab9852d68eca21442481599164949bcdee5549f2ec7e38fb3cd3a8",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Namespaces in XML 1.0 (Third Edition) · web-f7275f55fde751c7 · 2026-12-26 · b4a649e5fdab9852d68eca21442481599164949bcdee5549f2ec7e38fb3cd3a8",
+      "url": "https://www.w3.org/TR/REC-xml-names/"
+    },
+    {
+      "edition": "PMC2774328 · 2026-12-26 · 7c07dff6450633fed936a77dc5a903de381e8257495d90ae319caa89df17f6e2",
+      "id": "source-05e71970c8ab63a353dd555d",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC2774328.1/PMC2774328.1.xml",
+      "policy": {
+        "attribution": "phyloXML: XML for evolutionary biology and comparative genomics · PMC2774328 · 2026-12-26 · 7c07dff6450633fed936a77dc5a903de381e8257495d90ae319caa89df17f6e2",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "phyloXML: XML for evolutionary biology and comparative genomics · PMC2774328 · 2026-12-26 · 7c07dff6450633fed936a77dc5a903de381e8257495d90ae319caa89df17f6e2",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC2774328.1/PMC2774328.1.xml"
+    },
+    {
+      "edition": "web-31315a28d02c4c69 · 2026-12-26 · 980de872aa2c50013d5202176eb85eef3f183a7df635fdcb6b4aa34c1c12eb72",
+      "id": "source-e9d70f81936a372251bda57f",
+      "locator": "https://www.w3.org/TR/xmlschema-2/",
+      "policy": {
+        "attribution": "XML Schema Part 2: Datatypes Second Edition · web-31315a28d02c4c69 · 2026-12-26 · 980de872aa2c50013d5202176eb85eef3f183a7df635fdcb6b4aa34c1c12eb72",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "XML Schema Part 2: Datatypes Second Edition · web-31315a28d02c4c69 · 2026-12-26 · 980de872aa2c50013d5202176eb85eef3f183a7df635fdcb6b4aa34c1c12eb72",
+      "url": "https://www.w3.org/TR/xmlschema-2/"
+    },
+    {
+      "edition": "PMC8542361 · 2026-12-26 · bc43c0e0f32d1b13b131461b3e0ba170acb92db958fcf7e921f3008165c4a957",
+      "id": "source-10a434772f1804f3d169a00f",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC8542361.1/PMC8542361.1.xml",
+      "policy": {
+        "attribution": "Software review: The JATSdecoder package—extract metadata, abstract and sectioned text from NISO-JATS coded XML documents; Insights to PubMed central’s open access database · PMC8542361 · 2026-12-26 · bc43c0e0f32d1b13b131461b3e0ba170acb92db958fcf7e921f3008165c4a957",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Software review: The JATSdecoder package—extract metadata, abstract and sectioned text from NISO-JATS coded XML documents; Insights to PubMed central’s open access database · PMC8542361 · 2026-12-26 · bc43c0e0f32d1b13b131461b3e0ba170acb92db958fcf7e921f3008165c4a957",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC8542361.1/PMC8542361.1.xml"
+    },
+    {
+      "edition": "web-d5d061bd0b2f6afa · 2026-12-26 · 18db9670068298622394396821f2f1f56ecb2bd6581a8b57b4307140aa0d2225",
+      "id": "source-9c8d4c2419e97ce8b6de2f13",
+      "locator": "https://jats.nlm.nih.gov/publishing/tag-library/1.3/element/article.html",
+      "policy": {
+        "attribution": "Element: Article · web-d5d061bd0b2f6afa · 2026-12-26 · 18db9670068298622394396821f2f1f56ecb2bd6581a8b57b4307140aa0d2225",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Element: Article · web-d5d061bd0b2f6afa · 2026-12-26 · 18db9670068298622394396821f2f1f56ecb2bd6581a8b57b4307140aa0d2225",
+      "url": "https://jats.nlm.nih.gov/publishing/tag-library/1.3/element/article.html"
     }
   ],
   "title": "XML",

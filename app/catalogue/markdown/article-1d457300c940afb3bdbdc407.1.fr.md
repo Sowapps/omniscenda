@@ -1,6 +1,6 @@
 # XML
 
-[Catalogue](../../../../../README.md) · [Informatique](../../../../../navigation/informatique/README.md) · [Formats](../../../../../navigation/informatique/formats.md)
+Archive du dépôt · Version 1 · [Version actuelle](../../README.md)
 
 XML représente le contenu d’un document au moyen d’éléments délimités par des balises. Un document XML bien formé possède exactement un élément racine. 〔1〕
 
@@ -19,8 +19,3 @@ Un élément enfant doit se fermer avant l’élément qui le contient. La bonne
 ## Sources
 
 1. W3C · Extensible Markup Language 1.0 · Relevé documentaire du 21 décembre 2026 — https://www.w3.org/TR/xml/ — Fifth Edition, sections 2.1, 2.8 and 3
-
-## Versions et données
-
-- [Fiche structurée (JSON)](record.json)
-- [Historique (JSON)](history.json)
