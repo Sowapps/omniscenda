@@ -1,0 +1,100 @@
+{
+  "allowed": true,
+  "facts": [
+    {
+      "id": "measure",
+      "label": "Objet de la croyance propositionnelle",
+      "reason": "",
+      "refs": [
+        "source-74a413c66c2e083e577ada77"
+      ],
+      "status": "documented",
+      "value": "Une proposition tenue pour vraie"
+    }
+  ],
+  "id": "article-91f9e39064e22793cb226e1b",
+  "kind": "subject",
+  "lang": "fr",
+  "lead": "En philosophie de la connaissance, une croyance est généralement comprise comme une attitude propositionnelle. Croire que la bibliothèque est ouverte, c’est tenir pour vraie la proposition selon laquelle elle est ouverte. Cette analyse distingue le contenu envisagé de la position que la personne adopte à son égard.",
+  "leadRefs": [
+    "source-74a413c66c2e083e577ada77",
+    "source-bfb6d1b8bfd43ca0756930c6"
+  ],
+  "policy": {
+    "attribution": "Croyance",
+    "export": false,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "relations": [
+    {
+      "kind": "related_to",
+      "label": "Connaissance",
+      "refs": [
+        "source-74a413c66c2e083e577ada77",
+        "source-bfb6d1b8bfd43ca0756930c6"
+      ],
+      "target": "article-18b4f5d933e6965817dedc18"
+    }
+  ],
+  "revision": 1,
+  "sections": [
+    {
+      "heading": "Un même contenu",
+      "id": "sec-1",
+      "refs": [
+        "source-74a413c66c2e083e577ada77",
+        "source-bfb6d1b8bfd43ca0756930c6"
+      ],
+      "text": "On peut souhaiter que la bibliothèque soit ouverte, craindre qu’elle le soit ou croire qu’elle l’est. Le contenu reste le même, tandis que l’attitude change. On peut ainsi souhaiter que la bibliothèque soit ouverte tout en doutant qu’elle le soit."
+    },
+    {
+      "heading": "Croire et savoir",
+      "id": "sec-2",
+      "refs": [
+        "source-74a413c66c2e083e577ada77",
+        "source-bfb6d1b8bfd43ca0756930c6"
+      ],
+      "text": "Distinguer la croyance présente à l’esprit de la croyance disponible permet de dire qu’une personne croit encore la bibliothèque ouverte lorsqu’elle pense à autre chose. Réserver le terme à ce qui occupe l’esprit rendrait cet usage plus étroit. Selon l’analyse traditionnelle, croire est une condition du savoir propositionnel. Une croyance peut toutefois être fausse, alors que savoir exige que la proposition soit vraie."
+    }
+  ],
+  "slug": "article-91f9e39064e22793cb226e1b",
+  "sources": [
+    {
+      "edition": "Relevé documentaire du 22 décembre 2026",
+      "id": "source-74a413c66c2e083e577ada77",
+      "locator": "https://plato.stanford.edu/entries/belief/ — Introduction et § 2.1, Occurrent Versus Dispositional Belief",
+      "policy": {
+        "attribution": "Stanford Encyclopedia of Philosophy · Belief · Relevé documentaire du 22 décembre 2026",
+        "export": false,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Stanford Encyclopedia of Philosophy · Belief · Relevé documentaire du 22 décembre 2026",
+      "url": ""
+    },
+    {
+      "edition": "Relevé documentaire du 22 décembre 2026",
+      "id": "source-bfb6d1b8bfd43ca0756930c6",
+      "locator": "https://iep.utm.edu/epistemo/ — § 2 a, Belief, et b, Truth",
+      "policy": {
+        "attribution": "Internet Encyclopedia of Philosophy · Epistemology · Relevé documentaire du 22 décembre 2026",
+        "export": false,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Internet Encyclopedia of Philosophy · Epistemology · Relevé documentaire du 22 décembre 2026",
+      "url": ""
+    }
+  ],
+  "title": "Croyance",
+  "type": "Attitude propositionnelle",
+  "variants": {}
+}
