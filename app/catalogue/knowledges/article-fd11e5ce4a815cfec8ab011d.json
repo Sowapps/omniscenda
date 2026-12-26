@@ -1,0 +1,175 @@
+{
+  "article": {
+    "allowed": true,
+    "facts": [],
+    "id": "article-fd11e5ce4a815cfec8ab011d",
+    "kind": "subject",
+    "lang": "fr",
+    "lead": "Le protocole de Kyoto est un traité international de lutte contre le changement climatique, adopté à Kyoto en décembre 1997 et entré en vigueur en 2005. Il complète la Convention-cadre des Nations unies sur les changements climatiques en fixant des plafonds chiffrés d'émissions de gaz à effet de serre à des pays industrialisés et à des pays alors en transition vers une économie de marché. Son objectif d'ensemble était de ramener les émissions de ces pays à au moins 5 % sous le niveau de 1990 au cours d'une première période d'engagement, de 2008 à 2012. En 2016, il comptait 192 parties, soit 191 États et l'Union européenne, mais toutes n'avaient pas d'objectif chiffré. Une seconde période d'engagement a couvert les années 2013 à 2020.",
+    "leadRefs": [
+      "source-8dc2351f51b5b5796abad591",
+      "source-adc42b73ede0bd98b145014d"
+    ],
+    "policy": {
+      "attribution": "Protocole de Kyoto",
+      "export": true,
+      "quote": false,
+      "read": true,
+      "reference": true,
+      "revoked": false
+    },
+    "published": true,
+    "relations": [],
+    "revision": 1,
+    "sections": [
+      {
+        "heading": "De la Convention au traité",
+        "refs": [
+          "source-8dc2351f51b5b5796abad591",
+          "source-adc42b73ede0bd98b145014d"
+        ],
+        "text": "Le protocole prolonge la Convention-cadre, adoptée à New York le 9 mai 1992. Les États membres de cette Convention se réunissent chaque année depuis 1995 en Conférence des parties, souvent désignée par le sigle anglais COP, pour suivre son application. Le traité se réfère au « mandat de Berlin », une décision prise par cette Conférence à sa première session et sur le fondement de laquelle il a été négocié.\n\nLa conclusion du texte ne suffisait pas à le rendre applicable. Deux seuils devaient être atteints ensemble. Il fallait d'abord qu'au moins 55 parties à la Convention aient déposé leur ratification ou un acte équivalent. Il fallait ensuite que, parmi elles, les pays de l'annexe I de la Convention, c'est-à-dire le groupe des pays industrialisés et en transition, représentent au moins 55 % du dioxyde de carbone émis par l'ensemble de ce groupe en 1990. Le protocole entrait en vigueur le quatre-vingt-dixième jour après la réunion de ces conditions. Le second seuil donnait un poids particulier aux grands émetteurs industrialisés : un grand nombre de ratifications ne pouvait pas, à lui seul, faire démarrer le traité."
+      },
+      {
+        "heading": "Des plafonds différents selon les pays",
+        "refs": [
+          "source-8dc2351f51b5b5796abad591",
+          "source-adc42b73ede0bd98b145014d"
+        ],
+        "text": "L'annexe B du protocole attribue à chaque pays concerné un pourcentage de ses émissions d'une année de référence, en principe 1990. Une valeur inférieure à 100 impose une baisse, une valeur supérieure autorise une hausse. Le texte de 1997 inscrit 92 pour la Communauté européenne, la France ou l'Allemagne, 93 pour les États-Unis, 94 pour le Japon et le Canada, 100 pour la Russie et l'Ukraine, 108 pour l'Australie et 110 pour l'Islande. L'objectif collectif n'exigeait donc pas le même effort de tous. L'inscription d'un pays dans cette liste ne prouve pas non plus qu'il ait ensuite participé pleinement au traité.\n\nLa Chine et l'Inde, par exemple, ne figurent pas dans l'annexe B : elles pouvaient être parties au protocole sans plafond chiffré.\n\nPour chaque pays, le pourcentage appliqué aux émissions de référence était multiplié par cinq, soit le nombre d'années de la période. Le résultat, appelé « quantité attribuée », formait un budget à respecter sur l'ensemble des cinq ans, et non une limite à ne jamais franchir chaque année. Des pays pouvaient aussi s'entendre pour remplir leurs engagements en commun. Dans ce cas, leur total comptait d'abord, mais chacun redevenait responsable de son propre niveau si le groupe échouait."
+      },
+      {
+        "heading": "Gaz et activités pris en compte",
+        "refs": [
+          "source-8dc2351f51b5b5796abad591",
+          "source-adc42b73ede0bd98b145014d"
+        ],
+        "text": "Dans sa version de 1997, le protocole vise trois gaz, le dioxyde de carbone, le méthane et le protoxyde d'azote, ainsi que les hydrofluorocarbures, les perfluorocarbures et l'hexafluorure de soufre, tous fluorés. Leurs émissions sont additionnées en « équivalent dioxyde de carbone », une unité commune qui permet de comparer des gaz dont l'effet sur le climat diffère. Pour les produits fluorés, un pays pouvait choisir 1995 comme année de référence. Les gaz déjà réglementés par le protocole de Montréal, qui protège la couche d'ozone, relèvent de cet autre traité.\n\nLes sources recensées vont de l'énergie, transports compris, aux procédés industriels, aux solvants, à l'agriculture et aux déchets. L'élevage et la riziculture y figurent donc au même titre que les centrales ou les usines. Les carburants de l'aviation et de la navigation maritime internationales suivent une autre voie : les pays de l'annexe I devaient chercher à limiter ces émissions par l'intermédiaire des organisations internationales de l'aviation civile et de la marine.\n\nLes forêts entrent aussi dans le calcul. Le carbone absorbé ou libéré à la suite de boisements, de reboisements et de déboisements réalisés depuis 1990 était pris en compte pour vérifier le respect des engagements."
+      },
+      {
+        "heading": "Politiques nationales et échanges d'unités",
+        "refs": [
+          "source-8dc2351f51b5b5796abad591",
+          "source-30bbfcd8ccc8c3c4b8c57c0e"
+        ],
+        "text": "Le traité laisse chaque pays choisir ses mesures. Il cite notamment l'efficacité énergétique, les énergies renouvelables, la gestion durable des forêts, la réduction des subventions contraires à l'objectif climatique et la récupération du méthane des déchets.\n\nÀ ces actions nationales s'ajoutent trois mécanismes dits de flexibilité. L'échange de droits d'émission permet aux pays de l'annexe B de se transférer une part de leur quantité attribuée. L'article 6 du protocole, connu sous le nom de mise en œuvre conjointe, permet de transférer des unités de réduction des émissions. Enfin, l'article 12 encadre des réductions certifiées, issues du mécanisme pour un développement propre. Dans les trois cas, l'unité acquise augmente le budget de l'acheteur. Pour les deux premiers, elle est aussi retranchée de celui du vendeur. Les éléments réunis ici montrent comment ces unités étaient comptées, mais ne permettent pas de décrire les projets du mécanisme pour un développement propre ni d'en juger la qualité.\n\nLe protocole précise que l'échange de droits doit compléter l'action nationale. Il ne fixe pas, dans cet article, de proportion chiffrée. Un pays resté sous son plafond pouvait en outre demander le report de la différence sur une période suivante.\n\nChaque pays de l'annexe I devait enfin disposer d'un système national d'estimation de ses émissions. Les procédures applicables en cas de non-respect devaient être approuvées après l'entrée en vigueur, et toute conséquence juridiquement contraignante supposait un amendement au traité."
+      },
+      {
+        "heading": "Des engagements tenus, un bilan discuté",
+        "refs": [
+          "source-30bbfcd8ccc8c3c4b8c57c0e",
+          "source-0bc03a228b43dbc1a417f1b3",
+          "source-b55c226d9b366400cb78b6e9",
+          "source-8dc2351f51b5b5796abad591"
+        ],
+        "text": "Igor Shishlov, Romain Morel et Valentin Bellassen ont évalué la première période à partir des données définitives disponibles à la fin de 2015. Selon le résumé de leur étude, 36 pays ont pleinement participé. Neuf d'entre eux ont émis plus que prévu et ont dû recourir aux mécanismes de flexibilité. Après ces échanges, toutes les parties relevant de l'annexe B étaient en règle, selon les auteurs.\n\nDans l'ensemble, les pays ont fait mieux que leur engagement collectif, avec une marge moyenne de 2,4 milliards de tonnes d'équivalent dioxyde de carbone par an. Mais les auteurs estiment à 2,2 milliards de tonnes par an la part de l'« air chaud ». Ce terme désigne des droits d'émission excédentaires qui ne résultent pas d'un effort climatique. L'essentiel de la marge ne peut donc pas être lu comme un succès des politiques climatiques. Les auteurs citent une autre explication possible de cette marge : les règles comptables relatives aux terres et aux forêts, qui ont abaissé de 0,4 milliard de tonnes par an le bilan d'émissions calculé sans ce secteur.\n\nLe résumé ne dit pas d'où venait l'« air chaud ». D'après l'article de Wikipédia sur le protocole, des pays en transition vers une économie de marché, dont la Russie et l'Ukraine, disposaient de tels excédents. Les émissions de ce groupe avaient chuté de 40 % entre 1990 et 1999, après l'effondrement de l'économie planifiée et la contraction de l'industrie lourde. Or la Russie et l'Ukraine, par exemple, avaient un plafond égal à 100 % de leurs émissions de référence, donc bien supérieur à ce qu'elles émettaient après cette chute.\n\nLes auteurs de l'étude traitent la participation des États-Unis et du Canada comme une hypothèse : elle aurait réduit la marge de 1 milliard de tonnes par an, en valeur nette. Ces deux pays ne comptent donc pas parmi les participants à part entière de ce bilan. Les États-Unis ont signé le protocole en 1998, mais ne l'ont pas ratifié : leur plafond ne les a donc jamais liés. Le Sénat refusait un traité sans obligations pour les pays en développement, et le président George W. Bush a rejeté le texte en mars 2001. Le Canada, lui, l'avait ratifié. Selon Wikipédia, il a annoncé son retrait le 12 décembre 2011, avec effet le 15 décembre 2012. Ses émissions de 2009 dépassaient de 17 % celles de 1990, et son ministre de l'Environnement invoquait le risque de lourdes pénalités financières.\n\nL'étude conclut qu'aucun de ces facteurs, pris isolément, n'aurait suffi à faire manquer l'objectif collectif, même sans les 0,3 milliard de tonnes de réductions annuelles du mécanisme pour un développement propre. Cette conclusion ne porte pas sur leur effet cumulé."
+      },
+      {
+        "heading": "Quel effet propre au protocole ?",
+        "refs": [
+          "source-adc42b73ede0bd98b145014d",
+          "source-30bbfcd8ccc8c3c4b8c57c0e"
+        ],
+        "text": "Respecter un plafond ne prouve pas que le traité a causé la baisse : la conjoncture économique ou d'autres politiques peuvent aussi jouer. Une étude économétrique intitulée « Environmental and economic effectiveness of the Kyoto Protocol » a cherché à isoler cet effet. À partir de données portant sur 209 pays de 1997 à 2008, elle compare des pays de l'annexe I à d'autres pays aux caractéristiques proches, avant et après l'engagement.\n\nElle conclut que l'appartenance à l'annexe I a contribué de façon statistiquement significative à réduire les émissions de dioxyde de carbone, mais qu'elle a pesé à long terme sur le produit intérieur brut des participants. D'après ses simulations, le bénéfice climatique, exprimé en argent, ne compense qu'une partie limitée de cette perte. Il s'agit du résultat d'un modèle, et non d'une mesure directe.\n\nSes auteurs signalent deux limites importantes. Leurs données s'arrêtent au début de la première période d'engagement et ne disent donc rien de son déroulement. Ils n'ont pas non plus évalué les effets du protocole sur les pays hors annexe I. Or une baisse dans un pays peut s'accompagner d'une hausse ailleurs, par exemple si une production polluante s'y déplace : c'est la « fuite de carbone ». L'étude de Shishlov et de ses coauteurs ne la chiffre pas davantage, tout en jugeant qu'il ne faut pas la négliger. Ces deux évaluations ne permettent donc pas de dire si le protocole a fait baisser les émissions mondiales."
+      },
+      {
+        "heading": "Après la première période",
+        "refs": [
+          "source-8dc2351f51b5b5796abad591",
+          "source-0bc03a228b43dbc1a417f1b3",
+          "source-adc42b73ede0bd98b145014d"
+        ],
+        "text": "Le traité prévoyait que les engagements ultérieurs seraient fixés en modifiant l'annexe B. La seconde période s'est étendue de 2013 à 2020. D'après l'article de Wikipédia sur le protocole, elle a été convenue en 2012 par un texte appelé amendement de Doha, qui prévoyait des objectifs contraignants pour 37 parties : l'Union européenne et ses États membres, l'Australie, le Bélarus, l'Islande, le Kazakhstan, le Liechtenstein, la Norvège, la Suisse et l'Ukraine. Le Japon, la Nouvelle-Zélande et la Russie, qui avaient participé à la première période, n'ont pas pris de nouvel objectif. Les États-Unis et le Canada n'en avaient pas non plus.\n\nIl fallait qu'au moins 144 États acceptent l'amendement. Il n'est entré en vigueur que le 31 décembre 2020, le jour même où la période s'achevait. Les données réunies ici ne permettent pas de préciser le niveau des objectifs de cette seconde période ni ses résultats.\n\nEntre-temps, l'Accord de Paris, adopté en décembre 2015 sous l'égide de la même Convention, a changé de méthode. Au lieu de réserver des plafonds négociés à une liste de pays, il demande à chaque partie de définir elle-même son objectif, sous le nom de « contribution déterminée au niveau national ». La participation est plus large, mais, comme le souligne l'étude économétrique, ces objectifs de réduction ne sont pas juridiquement contraignants. Ses auteurs y voient un risque d'inefficacité, car leurs résultats leur paraissent montrer l'utilité d'une obligation. C'est leur interprétation, tirée de données antérieures à l'Accord, et non un bilan de celui-ci."
+      }
+    ],
+    "slug": "article-fd11e5ce4a815cfec8ab011d",
+    "sources": [
+      {
+        "edition": "web-58c72c27c6d64c35 · 2026-12-26 · 45ecc621dd08ad426ff34d8972f825aef5ed4228a46f002647dfd64a14facd10",
+        "id": "source-8dc2351f51b5b5796abad591",
+        "locator": "https://hrlibrary.umn.edu/kyotoprotocol.html",
+        "policy": {
+          "attribution": "University of Minnesota Human Rights Library · web-58c72c27c6d64c35 · 2026-12-26 · 45ecc621dd08ad426ff34d8972f825aef5ed4228a46f002647dfd64a14facd10",
+          "export": true,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "University of Minnesota Human Rights Library · web-58c72c27c6d64c35 · 2026-12-26 · 45ecc621dd08ad426ff34d8972f825aef5ed4228a46f002647dfd64a14facd10",
+        "url": ""
+      },
+      {
+        "edition": "PMC7373286 · 2026-12-26 · 7ffaeffae8add0ed98862b8c91ad06f4a6cd6d9a358dfa5acd86560a406b323d",
+        "id": "source-adc42b73ede0bd98b145014d",
+        "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC7373286.1/PMC7373286.1.xml",
+        "policy": {
+          "attribution": "Environmental and economic effectiveness of the Kyoto Protocol · PMC7373286 · 2026-12-26 · 7ffaeffae8add0ed98862b8c91ad06f4a6cd6d9a358dfa5acd86560a406b323d",
+          "export": true,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "Environmental and economic effectiveness of the Kyoto Protocol · PMC7373286 · 2026-12-26 · 7ffaeffae8add0ed98862b8c91ad06f4a6cd6d9a358dfa5acd86560a406b323d",
+        "url": ""
+      },
+      {
+        "edition": "web-d9a54807a4c533ed · 2026-12-26 · 1834fade67adb53ca4dcae479b2ceb981509a2fefa119e3adf8caffe12832c93",
+        "id": "source-30bbfcd8ccc8c3c4b8c57c0e",
+        "locator": "https://agris.fao.org/search/en/records/65de441563b8185d9ca7e5e0",
+        "policy": {
+          "attribution": "Compliance of the Parties to the Kyoto Protocol in the first commitment period · web-d9a54807a4c533ed · 2026-12-26 · 1834fade67adb53ca4dcae479b2ceb981509a2fefa119e3adf8caffe12832c93",
+          "export": true,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "Compliance of the Parties to the Kyoto Protocol in the first commitment period · web-d9a54807a4c533ed · 2026-12-26 · 1834fade67adb53ca4dcae479b2ceb981509a2fefa119e3adf8caffe12832c93",
+        "url": ""
+      },
+      {
+        "edition": "web-218a9a3993d6ab0b · 2026-12-26 · adafe09075ffca957c8f61ee7776262964dd19d878c2630b838678f850c62dd4",
+        "id": "source-0bc03a228b43dbc1a417f1b3",
+        "locator": "https://en.wikipedia.org/wiki/Kyoto_Protocol",
+        "policy": {
+          "attribution": "Kyoto Protocol - Wikipedia · web-218a9a3993d6ab0b · 2026-12-26 · adafe09075ffca957c8f61ee7776262964dd19d878c2630b838678f850c62dd4",
+          "export": true,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "Kyoto Protocol - Wikipedia · web-218a9a3993d6ab0b · 2026-12-26 · adafe09075ffca957c8f61ee7776262964dd19d878c2630b838678f850c62dd4",
+        "url": ""
+      },
+      {
+        "edition": "web-1cd551584c3d0997 · 2026-12-26 · adb5b7f77f46f6c22ea1f1cde10f6bac3d14d47de0787088f70b5ad27dfda47c",
+        "id": "source-b55c226d9b366400cb78b6e9",
+        "locator": "https://www.everycrsreport.com/reports/RL33826.html",
+        "policy": {
+          "attribution": "Climate Change: The Kyoto Protocol, Bali “Action Plan,” and International Actions - EveryCRSReport.com · web-1cd551584c3d0997 · 2026-12-26 · adb5b7f77f46f6c22ea1f1cde10f6bac3d14d47de0787088f70b5ad27dfda47c",
+          "export": true,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "Climate Change: The Kyoto Protocol, Bali “Action Plan,” and International Actions - EveryCRSReport.com · web-1cd551584c3d0997 · 2026-12-26 · adb5b7f77f46f6c22ea1f1cde10f6bac3d14d47de0787088f70b5ad27dfda47c",
+        "url": ""
+      }
+    ],
+    "title": "Protocole de Kyoto",
+    "type": "Article"
+  },
+  "history": [
+    {
+      "at": "2026-12-26T15:54:15+00:00",
+      "id": "article-fd11e5ce4a815cfec8ab011d",
+      "op": "correct",
+      "revision": 1
+    }
+  ],
+  "versions": []
+}
