@@ -5,9 +5,12 @@
     "id": "article-19713b9265f4454ae4b8fb78",
     "kind": "subject",
     "lang": "fr",
-    "lead": "Le traitement automatique des langues (TAL) est le domaine de l’informatique qui conçoit des méthodes pour analyser ou produire des énoncés dans les langues humaines. Il porte sur l’écrit comme sur la parole. Son champ va de la reconnaissance vocale et de l’analyse grammaticale à la traduction automatique et à la génération de texte.",
+    "lead": "Le traitement automatique des langues (TAL) est le domaine de l’informatique qui conçoit des méthodes pour analyser ou produire des énoncés dans les langues humaines. Il porte sur l’écrit comme sur la parole. Son champ va de la reconnaissance vocale et de l’analyse grammaticale à la traduction automatique et à la génération de texte. Dans les langues humaines, une même forme peut avoir plusieurs sens et une même idée peut s’exprimer de plusieurs façons, ce qui complique le travail des machines. La qualité des résultats dépend aussi des données disponibles, très inégales d’une langue à l’autre.",
     "leadRefs": [
-      "source-1d3b80216d9025b20f1b8862"
+      "source-1d3b80216d9025b20f1b8862",
+      "source-21899c6065b988f81376c5b8",
+      "source-2e98abf6172386eb1050545b",
+      "source-debe034fbd9f355a0d6a7e58"
     ],
     "policy": {
       "attribution": "Traitement automatique des langues",
@@ -19,7 +22,7 @@
     },
     "published": true,
     "relations": [],
-    "revision": 1,
+    "revision": 2,
     "sections": [
       {
         "heading": "Des règles aux réseaux neuronaux",
@@ -54,6 +57,43 @@
           "source-eef6cf1185f69a9034163edb"
         ],
         "text": "Une évaluation peut comparer les sorties d’un système à des annotations de référence sur des documents réservés au test. Lors du défi n2c2/OHNLP de 2019 sur les antécédents familiaux, la première tâche consistait à repérer les mentions de proches et de maladies. Dans la seconde, le système s’appuyait sur son propre repérage pour rattacher à chaque proche sa branche familiale, le fait qu’il soit ou non en vie et les observations cliniques le concernant. Le meilleur score F1, qui combine la proportion de réponses correctes parmi celles proposées et la proportion d’éléments attendus retrouvés, était de 0,8745 pour le repérage et de 0,6810 pour le rattachement. Les notes provenaient de la Mayo Clinic. Pour protéger la confidentialité, les organisateurs les ont désidentifiées et ont notamment redistribué les mentions de proches et les observations cliniques dans le corpus. Les scores mesurent donc la capacité à extraire des informations de ces notes remaniées, et non l’utilité clinique des systèmes.\n\nLa représentativité du test compte aussi d’une langue à l’autre. En examinant les jeux de questions-réponses contenant du grec dans le répertoire Hugging Face, les auteurs de la revue systématique sur le TAL pour le grec ont constaté que les jeux recensés étaient pour la plupart multilingues et principalement traduits de l’anglais. Ils soulignent que les jeux multilingues traduits ne constituent pas un échantillon représentatif des questions formulées en grec. En santé numérique, la synthèse « Natural Language Processing for Digital Health in the Era of Large Language Models » recommande d’évaluer, au-delà des scores de performance, l’équité, les biais et l’interprétabilité des grands modèles de langue avant et après leur déploiement."
+      },
+      {
+        "heading": "Les débuts de la traduction automatique",
+        "refs": [
+          "source-21899c6065b988f81376c5b8",
+          "source-4ec09ddc6280584cf3b0acdf"
+        ],
+        "text": "La traduction automatique a compté parmi les premières vitrines du domaine. Le 7 janvier 1954, l’université de Georgetown et l’entreprise IBM firent traduire du russe vers l’anglais, sans intervention humaine pendant l’opération, plusieurs dizaines de phrases. D’après l’article que Wikipédia consacre à cette démonstration, le système ne disposait que de six règles de grammaire et d’un vocabulaire de 250 éléments, des radicaux et des terminaisons. Les phrases avaient été soigneusement choisies et de nombreuses opérations ajustées à des mots précis. L’expérience visait surtout à attirer l’intérêt du public et des financeurs publics. Elle montrait donc qu’une traduction entièrement automatique était possible dans un cadre très étroit, et non qu’une machine pouvait traduire n’importe quel texte.\n\nEn 1964, le gouvernement des États-Unis créa un comité de sept scientifiques, l’ALPAC, dirigé par John R. Pierce, pour évaluer les progrès de la linguistique informatique, et en particulier ceux de la traduction automatique. Son rapport, publié en 1966, se montrait très sceptique envers les travaux menés jusque-là en traduction automatique et insistait sur le besoin de recherche fondamentale en linguistique informatique. Selon l’article de Wikipédia sur ce comité, le rapport conduisit le gouvernement américain à réduire fortement ses financements dans ce domaine. Cet épisode concerne les États-Unis ; il ne suffit pas à décrire l’évolution de la recherche dans les autres pays."
+      },
+      {
+        "heading": "Sens multiples et formulations équivalentes",
+        "refs": [
+          "source-21899c6065b988f81376c5b8",
+          "source-2e98abf6172386eb1050545b"
+        ],
+        "text": "Une forme est ambiguë lorsqu’elle admet plusieurs interprétations. Le dictionnaire de la démonstration de Georgetown en offre un exemple : le radical russe transcrit « ugl- » y avait deux équivalents anglais, l’un signifiant « charbon », l’autre « angle ». Un dictionnaire ne suffit pas à trancher ; il faut un indice supplémentaire, que le système de l’époque cherchait dans des règles attachées à des mots particuliers, sans analyser la structure de la phrase. Cet exemple ne montre qu’une forme d’ambiguïté, celle qui touche un élément de vocabulaire.\n\nLa difficulté inverse existe aussi : des énoncés différents peuvent dire la même chose. À une question sur la capitale de la France, « Paris » et « C’est Paris » sont deux réponses équivalentes. Une comparaison mot à mot les juge pourtant différentes. Pour évaluer ou regrouper des réponses, un programme doit donc parfois comparer les significations et pas seulement les mots employés."
+      },
+      {
+        "heading": "De la parole au texte",
+        "refs": [
+          "source-1c8fc1049470b9745042eea6"
+        ],
+        "text": "La reconnaissance vocale transforme un signal sonore en texte. D’après le manuel en ligne « Introduction to Speech Processing », les systèmes qui ont longtemps dominé la reconnaissance de la parole continue à grand vocabulaire réunissaient trois composants. Le modèle acoustique relie le signal aux sons de la langue. Le modèle de prononciation fait correspondre ces sons à des formes écrites. Le modèle de langue oriente le résultat vers une transcription cohérente. Les systèmes dits « de bout en bout » remplacent ces modules par un réseau neuronal profond, qui passe directement du signal à la suite de caractères ou de mots.\n\nLa parole pose des problèmes que l’écrit n’a pas. Dans un discours continu, les limites entre les mots sont peu nettes et les sons voisins s’influencent. Les voix diffèrent d’une personne à l’autre. La parole spontanée ajoute des pauses, des faux départs et des phrases inachevées, ce qui la rend plus difficile à reconnaître qu’un texte lu. Le bruit peut également provoquer des erreurs, tout comme un écart entre les enregistrements d’apprentissage et les conditions d’utilisation. Enfin, un système qui accorde trop de poids au modèle de langue peut écarter les mots réellement prononcés au profit d’une suite plus probable, mais fausse.\n\nComme les variations acoustiques entre locuteurs sont difficiles à modéliser, un bon résultat moyen ne garantit pas la même qualité pour tous. Ces explications générales ne permettent toutefois pas de chiffrer les écarts d’erreur entre groupes de locuteurs, par exemple selon l’accent."
+      },
+      {
+        "heading": "Des langues inégalement dotées",
+        "refs": [
+          "source-debe034fbd9f355a0d6a7e58"
+        ],
+        "text": "Plus de 7 000 langues sont utilisées dans le monde, mais toutes ne disposent pas des textes nécessaires à l’apprentissage des systèmes. La traduction neuronale demande en général de grands volumes de phrases alignées, c’est-à-dire associées à leur traduction. Les auteurs du projet No Language Left Behind qualifient de « bien dotée » une langue pour laquelle ils disposent d’au moins 1 million de phrases alignées avec une autre langue. Ce seuil est propre à leur recherche. Pour beaucoup de langues peu dotées, le peu de textes traduits disponibles provient surtout de la Bible, ce qui limite la variété des sujets.\n\nLe projet a produit un modèle unique couvrant 200 langues, dont trois fois plus de langues peu dotées que de langues bien dotées. Il cherche à faire profiter des langues apparentées de ce qui est appris pour les autres. Ses concepteurs annoncent une amélioration moyenne de 44 % par rapport aux meilleurs systèmes qui existaient avant lui, mesurée par le score BLEU. Cette comparaison ne permet pas de le situer face aux systèmes apparus depuis. Le score BLEU évalue le recoupement entre les suites de mots d’une traduction automatique et celles d’une traduction humaine. Il s’agit donc d’un progrès relatif, et non de la part de phrases bien traduites. Une traduction juste, mais formulée autrement que la référence, peut en outre être sous-évaluée.\n\nL’équipe a aussi fait noter des traductions par des personnes, en privilégiant la conservation du sens sur l’aisance du style, et recherché les propos toxiques ajoutés par la traduction. Elle reconnaît que les traductions restent habituellement moins bonnes pour les langues peu dotées. Une langue prise en charge n’est donc pas nécessairement une langue bien traduite."
+      },
+      {
+        "heading": "Des réponses plausibles mais fausses",
+        "refs": [
+          "source-2e98abf6172386eb1050545b"
+        ],
+        "text": "Un grand modèle de langue peut produire une affirmation fausse ou sans fondement : on parle couramment d’« hallucination ». L’étude « Detecting hallucinations in large language models using semantic entropy » cite des précédents juridiques inventés et des faits inexacts dans des articles de presse. Ses auteurs s’intéressent à une partie de ces erreurs, les confabulations, c’est-à-dire des réponses à la fois incorrectes et arbitraires.\n\nLeur méthode fait produire au modèle plusieurs réponses à la même question, puis regroupe celles qui ont le même sens. Si les significations se dispersent, l’incertitude est élevée et le risque de confabulation augmente. Si elles concordent, le modèle paraît sûr du sens de sa réponse. Les essais ont porté notamment sur des questions de culture générale et de sciences de la vie, des problèmes de mathématiques et des biographies. Pour les réponses de la longueur d’une phrase, la méthode a en moyenne mieux repéré les erreurs que les autres méthodes comparées par les auteurs. Ce résultat vaut pour les modèles et les méthodes testés dans l’étude ; il ne permet pas de conclure pour les outils apparus depuis.\n\nLa méthode signale un risque, sans vérifier les faits. Un modèle peut répéter la même erreur avec constance, et une réponse stable n’est donc pas une preuve d’exactitude. Les auteurs présentent d’ailleurs leur outil comme un moyen de savoir quand redoubler de prudence, et non comme une solution à toutes les hallucinations. Des réponses concordantes ne dispensent donc pas de consulter une source indépendante pour une information importante."
       }
     ],
     "slug": "article-19713b9265f4454ae4b8fb78",
@@ -132,6 +172,81 @@
         },
         "title": "Family History Extraction From Synthetic Clinical Narratives Using Natural Language Processing: Overview and Evaluation of a Challenge Data Set and Solutions for the 2019 National NLP Clinical Challenges (n2c2)/Open Health Natural Language Processing (OHNLP) Competition · PMC7875692 · 2026-12-26 · 211eaa5ad3122ce0bb54dfe4fcb8140678f11ca1ecdfdd203b433849a7a95c24",
         "url": ""
+      },
+      {
+        "edition": "web-94e0876e6be51d63 · 2026-12-26 · f757e46b810f9be31eca1223c0a8ff48cf327955e098eb33d6bdd50c7b23429a",
+        "id": "source-21899c6065b988f81376c5b8",
+        "locator": "https://en.wikipedia.org/wiki/Georgetown%E2%80%93IBM_experiment",
+        "policy": {
+          "attribution": "Georgetown–IBM experiment - Wikipedia · web-94e0876e6be51d63 · 2026-12-26 · f757e46b810f9be31eca1223c0a8ff48cf327955e098eb33d6bdd50c7b23429a",
+          "export": true,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "Georgetown–IBM experiment - Wikipedia · web-94e0876e6be51d63 · 2026-12-26 · f757e46b810f9be31eca1223c0a8ff48cf327955e098eb33d6bdd50c7b23429a",
+        "url": "https://en.wikipedia.org/wiki/Georgetown%E2%80%93IBM_experiment"
+      },
+      {
+        "edition": "PMC11186750 · 2026-12-26 · 284622393d0f3e59b3b39d6289f3bbb5e7b81e24c47b1ad1d0400dcca2889ac8",
+        "id": "source-2e98abf6172386eb1050545b",
+        "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11186750.1/PMC11186750.1.xml",
+        "policy": {
+          "attribution": "Detecting hallucinations in large language models using semantic entropy · PMC11186750 · 2026-12-26 · 284622393d0f3e59b3b39d6289f3bbb5e7b81e24c47b1ad1d0400dcca2889ac8",
+          "export": true,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "Detecting hallucinations in large language models using semantic entropy · PMC11186750 · 2026-12-26 · 284622393d0f3e59b3b39d6289f3bbb5e7b81e24c47b1ad1d0400dcca2889ac8",
+        "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11186750.1/PMC11186750.1.xml"
+      },
+      {
+        "edition": "PMC11208141 · 2026-12-26 · 62fd760533894cbb514e7504164839c82b105d5d05a55f8b40821a58aaa6c6ad",
+        "id": "source-debe034fbd9f355a0d6a7e58",
+        "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11208141.1/PMC11208141.1.xml",
+        "policy": {
+          "attribution": "Scaling neural machine translation to 200 languages · PMC11208141 · 2026-12-26 · 62fd760533894cbb514e7504164839c82b105d5d05a55f8b40821a58aaa6c6ad",
+          "export": true,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "Scaling neural machine translation to 200 languages · PMC11208141 · 2026-12-26 · 62fd760533894cbb514e7504164839c82b105d5d05a55f8b40821a58aaa6c6ad",
+        "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11208141.1/PMC11208141.1.xml"
+      },
+      {
+        "edition": "web-6c43a93f6063efff · 2026-12-26 · 261e4c717013dc9a191e51cfc25d21cd00fc43aa040739916d8e0156071aca13",
+        "id": "source-4ec09ddc6280584cf3b0acdf",
+        "locator": "https://en.wikipedia.org/wiki/ALPAC",
+        "policy": {
+          "attribution": "ALPAC - Wikipedia · web-6c43a93f6063efff · 2026-12-26 · 261e4c717013dc9a191e51cfc25d21cd00fc43aa040739916d8e0156071aca13",
+          "export": true,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "ALPAC - Wikipedia · web-6c43a93f6063efff · 2026-12-26 · 261e4c717013dc9a191e51cfc25d21cd00fc43aa040739916d8e0156071aca13",
+        "url": "https://en.wikipedia.org/wiki/ALPAC"
+      },
+      {
+        "edition": "web-e66016f3c0320aee · 2026-12-26 · 68bbea1063d55e66913b871835cda35085b0c6bd9dce1e56c58c87a092c2c4be",
+        "id": "source-1c8fc1049470b9745042eea6",
+        "locator": "https://speechprocessingbook.aalto.fi/recognition/speech-recognition/",
+        "policy": {
+          "attribution": "Speech Recognition - Introduction to Speech Processing · web-e66016f3c0320aee · 2026-12-26 · 68bbea1063d55e66913b871835cda35085b0c6bd9dce1e56c58c87a092c2c4be",
+          "export": true,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "Speech Recognition - Introduction to Speech Processing · web-e66016f3c0320aee · 2026-12-26 · 68bbea1063d55e66913b871835cda35085b0c6bd9dce1e56c58c87a092c2c4be",
+        "url": "https://speechprocessingbook.aalto.fi/recognition/speech-recognition/"
       }
     ],
     "title": "Traitement automatique des langues",
@@ -143,7 +258,152 @@
       "id": "article-19713b9265f4454ae4b8fb78",
       "op": "correct",
       "revision": 1
+    },
+    {
+      "at": "2026-12-26T16:27:23+00:00",
+      "id": "article-19713b9265f4454ae4b8fb78",
+      "op": "correct",
+      "revision": 2
     }
   ],
-  "versions": []
+  "versions": [
+    {
+      "allowed": true,
+      "facts": [],
+      "id": "article-19713b9265f4454ae4b8fb78",
+      "kind": "subject",
+      "lang": "fr",
+      "lead": "Le traitement automatique des langues (TAL) est le domaine de l’informatique qui conçoit des méthodes pour analyser ou produire des énoncés dans les langues humaines. Il porte sur l’écrit comme sur la parole. Son champ va de la reconnaissance vocale et de l’analyse grammaticale à la traduction automatique et à la génération de texte.",
+      "leadRefs": [
+        "source-1d3b80216d9025b20f1b8862"
+      ],
+      "policy": {
+        "attribution": "Traitement automatique des langues",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "published": true,
+      "relations": [],
+      "revision": 1,
+      "sections": [
+        {
+          "heading": "Des règles aux réseaux neuronaux",
+          "refs": [
+            "source-1d3b80216d9025b20f1b8862",
+            "source-e9af6b3f8316585d479d7920"
+          ],
+          "text": "Un système à règles applique des descriptions explicites de la langue. Le correcteur grammatical pour le grec de Gakis et ses collègues, décrit dans la revue systématique consacrée au grec, utilise ainsi des règles pour signaler des erreurs et suggérer des corrections. Les méthodes d’apprentissage statistique, elles, s’appuient sur des régularités observées dans les données ; certaines apprennent à partir d’exemples annotés pour la tâche. Avec l’apprentissage profond, les réseaux neuronaux apprennent aussi des représentations numériques des mots ou des phrases.\n\nLa revue des travaux sur le grec publiés de 2012 à 2023 illustre ce changement sans en faire une chronologie universelle : les méthodes d’apprentissage classiques dominaient jusqu’en 2019, sauf en 2013, et les premiers travaux recensés qui employaient l’apprentissage profond datent de 2017. Les méthodes classiques demeuraient présentes, parfois dans des études qui les comparaient aux réseaux neuronaux."
+        },
+        {
+          "heading": "Contexte et modèles de langue",
+          "refs": [
+            "source-1d3b80216d9025b20f1b8862",
+            "source-eef6cf1185f69a9034163edb"
+          ],
+          "text": "Présenté en 2017, le transformeur est une architecture de réseau neuronal dont un mécanisme central est l’auto-attention. Pour calculer la représentation d’un élément du texte, ce mécanisme combine des informations provenant des éléments auxquels il a accès, en leur attribuant des poids différents. La représentation d’un mot peut ainsi varier selon le contexte. Dans le transformeur d’origine, des informations de position sont ajoutées aux représentations pour tenir compte de l’ordre des éléments.\n\nUn modèle de langue apprend des régularités dans les suites de mots. Le préentraînement peut consister à retrouver des mots masqués à partir de leur contexte ou à prédire le mot suivant. Dans les deux cas, le texte fournit lui-même la réponse attendue, sans annotation manuelle pour cet exercice. Un modèle préentraîné peut ensuite être adapté à un domaine, par exemple aux textes médicaux. Les grands modèles génératifs ne représentent donc qu’une partie des méthodes du TAL."
+        },
+        {
+          "heading": "Analyse des textes et usages",
+          "refs": [
+            "source-e9af6b3f8316585d479d7920",
+            "source-eef6cf1185f69a9034163edb",
+            "source-64712d3dc98098ddcb9fd641"
+          ],
+          "text": "L’analyse d’un texte peut servir à le découper en unités, à attribuer aux mots une catégorie grammaticale, ou à repérer des noms de personnes, d’organisations et de lieux. Repérer une mention ne suffit pas à déterminer le lien que le texte établit avec une autre. Dans la littérature biomédicale, par exemple, l’extraction de relations cherche à relier la mention d’un médicament à celle de l’affection qu’il traite. D’autres tâches produisent un nouveau texte, comme un résumé ou une réponse à une question.\n\nDans le commerce en ligne, l’analyse d’opinion peut distinguer les avis positifs, négatifs ou neutres. Elle peut aussi porter sur un aspect précis d’un produit ou d’un service plutôt que sur l’avis pris dans son ensemble. La revue « Natural language processing for analyzing online customer reviews: a survey, taxonomy, and open research challenges » relève que, parmi les travaux parus de 2013 à 2023 qu’elle recense, la majorité s’appuie sur des avis d’Amazon. Ce corpus ne représente pas à lui seul tous les usages ni toutes les plateformes."
+        },
+        {
+          "heading": "Évaluation et portée des résultats",
+          "refs": [
+            "source-eb527c78253ba07c93f43618",
+            "source-e9af6b3f8316585d479d7920",
+            "source-eef6cf1185f69a9034163edb"
+          ],
+          "text": "Une évaluation peut comparer les sorties d’un système à des annotations de référence sur des documents réservés au test. Lors du défi n2c2/OHNLP de 2019 sur les antécédents familiaux, la première tâche consistait à repérer les mentions de proches et de maladies. Dans la seconde, le système s’appuyait sur son propre repérage pour rattacher à chaque proche sa branche familiale, le fait qu’il soit ou non en vie et les observations cliniques le concernant. Le meilleur score F1, qui combine la proportion de réponses correctes parmi celles proposées et la proportion d’éléments attendus retrouvés, était de 0,8745 pour le repérage et de 0,6810 pour le rattachement. Les notes provenaient de la Mayo Clinic. Pour protéger la confidentialité, les organisateurs les ont désidentifiées et ont notamment redistribué les mentions de proches et les observations cliniques dans le corpus. Les scores mesurent donc la capacité à extraire des informations de ces notes remaniées, et non l’utilité clinique des systèmes.\n\nLa représentativité du test compte aussi d’une langue à l’autre. En examinant les jeux de questions-réponses contenant du grec dans le répertoire Hugging Face, les auteurs de la revue systématique sur le TAL pour le grec ont constaté que les jeux recensés étaient pour la plupart multilingues et principalement traduits de l’anglais. Ils soulignent que les jeux multilingues traduits ne constituent pas un échantillon représentatif des questions formulées en grec. En santé numérique, la synthèse « Natural Language Processing for Digital Health in the Era of Large Language Models » recommande d’évaluer, au-delà des scores de performance, l’équité, les biais et l’interprétabilité des grands modèles de langue avant et après leur déploiement."
+        }
+      ],
+      "slug": "article-19713b9265f4454ae4b8fb78",
+      "sources": [
+        {
+          "edition": "PMC10838835 · 2026-12-26 · 4c39627536b4e9d1f3ee8327c96c13795569741a4b695da8422765ad2a336964",
+          "id": "source-1d3b80216d9025b20f1b8862",
+          "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC10838835.1/PMC10838835.1.xml",
+          "policy": {
+            "attribution": "Survey of transformers and towards ensemble learning using transformers for natural language processing · PMC10838835 · 2026-12-26 · 4c39627536b4e9d1f3ee8327c96c13795569741a4b695da8422765ad2a336964",
+            "export": true,
+            "quote": false,
+            "read": true,
+            "reference": true,
+            "revoked": false
+          },
+          "title": "Survey of transformers and towards ensemble learning using transformers for natural language processing · PMC10838835 · 2026-12-26 · 4c39627536b4e9d1f3ee8327c96c13795569741a4b695da8422765ad2a336964",
+          "url": ""
+        },
+        {
+          "edition": "PMC12715428 · 2026-12-26 · 7dc5a62cbcea51727763276bd828036e3b71d7feef15abf7a4669ae99ee06370",
+          "id": "source-e9af6b3f8316585d479d7920",
+          "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12715428.1/PMC12715428.1.xml",
+          "policy": {
+            "attribution": "A systematic survey of natural language processing for the Greek language · PMC12715428 · 2026-12-26 · 7dc5a62cbcea51727763276bd828036e3b71d7feef15abf7a4669ae99ee06370",
+            "export": true,
+            "quote": false,
+            "read": true,
+            "reference": true,
+            "revoked": false
+          },
+          "title": "A systematic survey of natural language processing for the Greek language · PMC12715428 · 2026-12-26 · 7dc5a62cbcea51727763276bd828036e3b71d7feef15abf7a4669ae99ee06370",
+          "url": ""
+        },
+        {
+          "edition": "PMC12020548 · 2026-12-26 · f95154a3fbe9b61c34094a8d439727d87d178d58757fd239324ebbd734945012",
+          "id": "source-eef6cf1185f69a9034163edb",
+          "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12020548.1/PMC12020548.1.xml",
+          "policy": {
+            "attribution": "Natural Language Processing for Digital Health in the Era of Large Language Models · PMC12020548 · 2026-12-26 · f95154a3fbe9b61c34094a8d439727d87d178d58757fd239324ebbd734945012",
+            "export": true,
+            "quote": false,
+            "read": true,
+            "reference": true,
+            "revoked": false
+          },
+          "title": "Natural Language Processing for Digital Health in the Era of Large Language Models · PMC12020548 · 2026-12-26 · f95154a3fbe9b61c34094a8d439727d87d178d58757fd239324ebbd734945012",
+          "url": ""
+        },
+        {
+          "edition": "PMC11323031 · 2026-12-26 · fdd33a3c36231da5675237f6ef984d276c5ebaaf089677b9b581e2e3a6f8ca55",
+          "id": "source-64712d3dc98098ddcb9fd641",
+          "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11323031.1/PMC11323031.1.xml",
+          "policy": {
+            "attribution": "Natural language processing for analyzing online customer reviews: a survey, taxonomy, and open research challenges · PMC11323031 · 2026-12-26 · fdd33a3c36231da5675237f6ef984d276c5ebaaf089677b9b581e2e3a6f8ca55",
+            "export": true,
+            "quote": false,
+            "read": true,
+            "reference": true,
+            "revoked": false
+          },
+          "title": "Natural language processing for analyzing online customer reviews: a survey, taxonomy, and open research challenges · PMC11323031 · 2026-12-26 · fdd33a3c36231da5675237f6ef984d276c5ebaaf089677b9b581e2e3a6f8ca55",
+          "url": ""
+        },
+        {
+          "edition": "PMC7875692 · 2026-12-26 · 211eaa5ad3122ce0bb54dfe4fcb8140678f11ca1ecdfdd203b433849a7a95c24",
+          "id": "source-eb527c78253ba07c93f43618",
+          "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC7875692.1/PMC7875692.1.xml",
+          "policy": {
+            "attribution": "Family History Extraction From Synthetic Clinical Narratives Using Natural Language Processing: Overview and Evaluation of a Challenge Data Set and Solutions for the 2019 National NLP Clinical Challenges (n2c2)/Open Health Natural Language Processing (OHNLP) Competition · PMC7875692 · 2026-12-26 · 211eaa5ad3122ce0bb54dfe4fcb8140678f11ca1ecdfdd203b433849a7a95c24",
+            "export": true,
+            "quote": false,
+            "read": true,
+            "reference": true,
+            "revoked": false
+          },
+          "title": "Family History Extraction From Synthetic Clinical Narratives Using Natural Language Processing: Overview and Evaluation of a Challenge Data Set and Solutions for the 2019 National NLP Clinical Challenges (n2c2)/Open Health Natural Language Processing (OHNLP) Competition · PMC7875692 · 2026-12-26 · 211eaa5ad3122ce0bb54dfe4fcb8140678f11ca1ecdfdd203b433849a7a95c24",
+          "url": ""
+        }
+      ],
+      "title": "Traitement automatique des langues",
+      "type": "Article"
+    }
+  ]
 }
