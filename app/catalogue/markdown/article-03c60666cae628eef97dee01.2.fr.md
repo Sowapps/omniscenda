@@ -1,6 +1,6 @@
 # Diffraction
 
-[Catalogue](../../../../../README.md) · [Physique](../../../../../navigation/physique/README.md) · [Optique](../../../../../navigation/physique/optique.md)
+Archive du dépôt · Version 2 · [Version actuelle](../../README.md)
 
 La diffraction se manifeste notamment par l’étalement de la lumière au passage d’une fente. Prenons une fente simple idéale, éclairée uniformément par une onde plane monochromatique et cohérente arrivant perpendiculairement à son plan. Les contributions issues des différentes parties de l’ouverture partent en phase. Loin de la fente, elles se renforcent dans la direction initiale. Dans d’autres directions, les différences de trajet peuvent les faire s’annuler. Ces interférences produisent une tache centrale lumineuse et, si la largeur de la fente le permet, des bandes latérales. 〔1〕
 
@@ -19,9 +19,3 @@ Pour a = λ, la formule donne une direction limite à ±90°. Cette solution ras
 ## Sources
 
 1. OpenStax · College Physics, 27.5 Single Slit Diffraction · Physics LibreTexts · Relevé documentaire du 22 décembre 2026 — https://phys.libretexts.org/Bookshelves/College\_Physics/College\_Physics\_1e\_%28OpenStax%29/27%3A\_Wave\_Optics/27.05%3A\_Single\_Slit\_Diffraction — Figure 1, interférences destructives et résumé
-
-## Versions et données
-
-- [Fiche structurée (JSON)](record.json)
-- [Historique (JSON)](history.json)
-- [Version 1](revisions/1/README.md)
