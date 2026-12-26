@@ -49,6 +49,7 @@ final class WikiMarkdown
             return [];
         }
         $allowed = [];
+        $neighbours = new Neighbours($state['catalog']);
         foreach (self::baseline($bundle) as $id=>$item) {
             $head = $item['article'];
             $visible = $pages[$id]['technical'] ?? null;
@@ -58,10 +59,12 @@ final class WikiMarkdown
                 continue;
             }
             $versions = [$head['revision']=>true];
+            // Only the text of the revision is compared. Its neighbours decide it as the whole catalogue does.
+            $local = array_replace($state, ['catalog'=>$neighbours->of($id, ...[...$item['versions'], $head])]);
             foreach ($item['versions'] as $old) {
                 $number = $old['revision'];
                 try {
-                    $history = ReadingHistory::read($state, $locale, $id, $number, $number);
+                    $history = ReadingHistory::read($local, $locale, $id, $number, $number);
                     if (self::complete($old, $history['article'])) {
                         $versions[$number] = true;
                     }
