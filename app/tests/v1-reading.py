@@ -87,6 +87,19 @@ class Reading(unittest.TestCase):
         self.assertTrue(load.called)
         self.assertIn(name + "-0", desk.supplement)
 
+    def test_a_writer_learns_the_year_and_the_journal_of_a_study(self):
+        study = lambda **b: dict(url="https://pmc-oa-opendata.s3.amazonaws.com/PMC7.1/PMC7.1.xml", title="Lakes", paragraphs=[("PMC7 body 1", "The lake covers 12 km.")], links={},
+                                 document="d", accessed="2026-12-26", license=["l"], bibliography=dict(pmc="PMC7", **b))
+        for bibliography, told in ((dict(publicationYears=["2020", "2021"], journal="PLoS Biology"), ("2020", "PLoS Biology")), (dict(publicationYears=[], journal=""), (None, None)),
+                                   (dict(), (None, None))):
+            with patch.object(research, "load_host", return_value=([study(**bibliography)], {}, [])):
+                answer = self.desk().dispatch("os_read", dict(document="PMC7", focus="lake"))
+            self.assertEqual((answer.get("published"), answer.get("journal"), list(answer["passages"])), (*told, ["PMC7-0"]))
+        # A web page has no certain date. OS never supplies one.
+        page = dict(url="https://a.example.org/p", title="Lac 2019", paragraphs=[("p", "Un lac de 12 km.")], links={}, document="d", accessed="2026-12-26")
+        with patch.object(research, "load_host", return_value=([page], {}, [])):
+            self.assertNotIn("published", self.desk().dispatch("os_read", dict(document="https://a.example.org/p", focus="lac")))
+
     def test_the_same_work_is_read_where_it_answers(self):
         for address, same in (("https://pmc.ncbi.nlm.nih.gov/articles/PMC123456/", "PMC123456"), ("https://www.ncbi.nlm.nih.gov/pmc/articles/PMC123456/", "PMC123456"),
                               ("https://pmc-oa-opendata.s3.amazonaws.com/PMC123456.1/PMC123456.1.xml", "PMC123456"), ("https://europepmc.org/article/PMC/PMC123456", "PMC123456"),
