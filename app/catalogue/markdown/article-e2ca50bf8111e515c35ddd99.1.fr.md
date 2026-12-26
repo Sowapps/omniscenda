@@ -1,6 +1,6 @@
 # La loi américaine du prêt-bail de 1941
 
-[Catalogue](../../../../../README.md) · [Histoire](../../../../../navigation/histoire/README.md) · [Actes juridiques](../../../../../navigation/histoire/actes-juridiques.md)
+Archive du dépôt · Version 1 · [Version actuelle](../../README.md)
 
 La loi américaine du prêt-bail a été approuvée le 11 mars 1941, pendant la Seconde Guerre mondiale. Le texte permettait de fournir du matériel de défense à des gouvernements étrangers dont le président jugeait la défense vitale pour celle des États-Unis. 〔1, 2〕
 
@@ -20,8 +20,3 @@ La loi prévoyait aussi la vente ou l’échange de matériel. Le président pou
 
 1. National Archives — Lend-Lease Act (1941) · Relevé documentaire du 21 décembre 2026 — https://www.archives.gov/milestone-documents/lend-lease-act — Transcription, mention finale d’approbation, et notice historique sur le projet et son adoption
 2. National Archives — Lend-Lease Act (1941) · Relevé documentaire du 21 décembre 2026 — https://www.archives.gov/milestone-documents/lend-lease-act — Transcription, article 3(a)(1)–(2) et 3(b)
-
-## Versions et données
-
-- [Fiche structurée (JSON)](record.json)
-- [Historique (JSON)](history.json)
