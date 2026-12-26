@@ -1,0 +1,72 @@
+{
+  "allowed": true,
+  "facts": [
+    {
+      "id": "measure",
+      "label": "Numéro d’inventaire",
+      "reason": "",
+      "refs": [
+        "source-2044b6027e3d375c08ae3b51"
+      ],
+      "status": "documented",
+      "value": "RF 2229"
+    }
+  ],
+  "id": "article-6f2b10edc7af4aeb2273f36e",
+  "kind": "subject",
+  "lang": "fr",
+  "lead": "Cette huile sur toile de Théodore Géricault, datée de 1818, est une étude préparatoire du Radeau de la Méduse. Le Louvre la présente comme la première esquisse pour le tableau qui porte le numéro INV 4884.",
+  "leadRefs": [
+    "source-2044b6027e3d375c08ae3b51"
+  ],
+  "policy": {
+    "attribution": "Le Radeau de la Méduse (première esquisse)",
+    "export": false,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "relations": [],
+  "revision": 1,
+  "sections": [
+    {
+      "heading": "Le naufrage à petite échelle",
+      "id": "sec-1",
+      "refs": [
+        "source-2044b6027e3d375c08ae3b51"
+      ],
+      "text": "Sur une toile de 38 cm de haut et de 46 cm de large, Géricault rassemble des corps nus sur le radeau. La voile et le ciel orageux inscrivent le groupe dans la scène de naufrage."
+    },
+    {
+      "heading": "Une étude conservée au Louvre",
+      "id": "sec-2",
+      "refs": [
+        "source-2044b6027e3d375c08ae3b51"
+      ],
+      "text": "Le musée situe cette version avant une autre esquisse, répertoriée sous le numéro RF 1667. Achetée en 1919, elle appartient à l’État et relève du département des Peintures du Louvre."
+    }
+  ],
+  "slug": "article-6f2b10edc7af4aeb2273f36e",
+  "sources": [
+    {
+      "edition": "Relevé documentaire du 21 décembre 2026",
+      "id": "source-2044b6027e3d375c08ae3b51",
+      "locator": "https://collections.louvre.fr/ark:/53355/cl010064841 — Numéro d’inventaire, Artiste / Auteur, Description / Décor, Caractéristiques matérielles, Date de création et Données historiques",
+      "policy": {
+        "attribution": "Musée du Louvre, « Le radeau de la Méduse » (RF 2229) · Relevé documentaire du 21 décembre 2026",
+        "export": false,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Musée du Louvre, « Le radeau de la Méduse » (RF 2229) · Relevé documentaire du 21 décembre 2026",
+      "url": ""
+    }
+  ],
+  "title": "Le Radeau de la Méduse (première esquisse)",
+  "type": "Culture et arts",
+  "variants": {}
+}
