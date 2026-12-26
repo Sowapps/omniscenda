@@ -13,7 +13,7 @@ final class ReadingHistoryFields
         $newer = self::index($after, $collection);
         $matches = [];
         $used = [];
-        foreach (['id', 'label', 'refs'] as $basis) {
+        foreach (['id', 'exact', 'label', 'refs'] as $basis) {
             foreach ($older[$basis] as $key => $previous) {
                 $next = $newer[$basis][$key] ?? null;
                 if ($previous === null || $next === null || isset($matches[$previous]) || isset($used[$next])) {
@@ -48,7 +48,7 @@ final class ReadingHistoryFields
 
     private static function index(array $items, string $collection): array
     {
-        $index = ['id' => [], 'refs' => [], 'label' => []];
+        $index = ['id' => [], 'exact' => [], 'refs' => [], 'label' => []];
         foreach ($items as $offset => $item) {
             if (!is_array($item)) {
                 continue;
@@ -65,6 +65,10 @@ final class ReadingHistoryFields
             sort($refs, SORT_STRING);
             if ($refs !== []) {
                 self::add($index['refs'], serialize($refs), $offset);
+                // Two sections can cite the same works. One that kept its heading, its whole text and its evidence is still itself.
+                if ($collection === 'sections' && is_string($item['heading'] ?? null) && is_string($item['text'] ?? null) && $item['text'] !== '') {
+                    self::add($index['exact'], serialize([$item['heading'], $item['text'], $refs]), $offset);
+                }
             }
             // Legacy facts can share a citation. In that case the same unique
             // label and evidence still identify the fact, including an unknown.
@@ -75,7 +79,7 @@ final class ReadingHistoryFields
         }
         // A duplicate explicit section ID stays ambiguous, even if a citation
         // would otherwise pick one of those sections.
-        foreach (['refs', 'label'] as $basis) {
+        foreach (['refs', 'label', 'exact'] as $basis) {
             foreach ($index[$basis] as $key => $offset) {
                 if ($offset !== null && ($id = self::id($items[$offset], $collection)) !== null
                     && $index['id'][$id] === null) {
