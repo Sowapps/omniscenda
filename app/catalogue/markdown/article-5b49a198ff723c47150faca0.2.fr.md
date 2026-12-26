@@ -1,6 +1,6 @@
 # Washington Monument
 
-[Catalogue](../../../../../README.md) · [Architecture](../../../../../navigation/architecture/README.md) · [Monuments](../../../../../navigation/architecture/monuments.md)
+Archive du dépôt · Version 2 · [Version actuelle](../../README.md)
 
 Le Washington Monument est un obélisque de pierre érigé à Washington, dans la capitale des États-Unis. Il commémore George Washington, premier président du pays. 〔1, 2, 3〕
 
@@ -21,8 +21,3 @@ La FAQ du National Park Service indique une hauteur de 555 pieds et 5⅛ pouces,
 1. National Park Service, Frequently Asked Questions — Washington Monument · Relevé documentaire du 21 décembre 2026 — https://www.nps.gov/wamo/faqs.htm — How tall is the Monument?; What is inside the Washington Monument?; Why does the color change on the outside of the monument?; Is there any steel or rebar in the Washington Monument?
 2. National Park Service, History &amp; Culture — Washington Monument · Relevé documentaire du 21 décembre 2026 — https://www.nps.gov/wamo/learn/historyculture/index.htm — Texte d’ouverture sous History &amp; Culture, paragraphes sur George Washington et les deux phases de construction
 3. NOAA, National Geodetic Survey — Technical Report NOS NGS 51 · Relevé documentaire du 21 décembre 2026 — https://www.ngs.noaa.gov/PUBS\_LIB/NOAA\_TR\_NOS\_NGS\_51\_2015\_02\_16.pdf\#page=32 — Section 14, Note on the Architectural Height
-
-## Versions et données
-
-- [Fiche structurée (JSON)](record.json)
-- [Historique (JSON)](history.json)
