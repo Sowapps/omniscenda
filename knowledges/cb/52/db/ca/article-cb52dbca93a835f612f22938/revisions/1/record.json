@@ -1,0 +1,100 @@
+{
+  "allowed": true,
+  "facts": [
+    {
+      "id": "measure",
+      "label": "Attitude préconisée dans une formulation du scepticisme",
+      "reason": "",
+      "refs": [
+        "source-0e207bbed4db33060548b784"
+      ],
+      "status": "documented",
+      "value": "Suspension du jugement dans le domaine visé"
+    }
+  ],
+  "id": "article-cb52dbca93a835f612f22938",
+  "kind": "subject",
+  "lang": "fr",
+  "lead": "En philosophie de la connaissance, une forme de scepticisme soutient que, dans un domaine donné, la seule attitude justifiée consiste à suspendre son jugement. Suspendre son jugement sur une proposition, c’est laisser ouverte la question de sa vérité en s’abstenant de l’affirmer comme de la nier.",
+  "leadRefs": [
+    "source-0e207bbed4db33060548b784",
+    "source-26f20219253c6e947b9318ae"
+  ],
+  "policy": {
+    "attribution": "Scepticisme",
+    "export": false,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "relations": [
+    {
+      "kind": "related_to",
+      "label": "Épistémologie",
+      "refs": [
+        "source-0e207bbed4db33060548b784",
+        "source-26f20219253c6e947b9318ae"
+      ],
+      "target": "article-e5afaffd0551d0afc7bc01d5"
+    }
+  ],
+  "revision": 1,
+  "sections": [
+    {
+      "heading": "Portée du doute",
+      "id": "sec-1",
+      "refs": [
+        "source-0e207bbed4db33060548b784",
+        "source-26f20219253c6e947b9318ae"
+      ],
+      "text": "Le doute peut viser les croyances sur le monde extérieur. Une personne peut ainsi se demander si elle sait qu’il pleut en voyant des gouttes derrière une vitre. La suspension laisse ouvertes les deux possibilités, qu’il pleuve ou qu’il ne pleuve pas. Une position limitée au monde extérieur laisse ouverte la possibilité de connaître dans d’autres domaines."
+    },
+    {
+      "heading": "Force de l’argument",
+      "id": "sec-2",
+      "refs": [
+        "source-0e207bbed4db33060548b784",
+        "source-26f20219253c6e947b9318ae"
+      ],
+      "text": "Un argument cartésien imagine qu’une machine pourrait produire les mêmes expériences que la vie ordinaire alors que la situation réelle est différente. Cette hypothèse met à l’épreuve ce que les apparences suffisent à établir. Le désaccord porte sur la possibilité que les expériences soient indiscernables et sur l’exigence d’écarter ce scénario pour pouvoir dire que l’on sait."
+    }
+  ],
+  "slug": "article-cb52dbca93a835f612f22938",
+  "sources": [
+    {
+      "edition": "Relevé documentaire du 22 décembre 2026",
+      "id": "source-0e207bbed4db33060548b784",
+      "locator": "https://plato.stanford.edu/entries/skepticism/ — Introduction et discussion de la suspension du jugement, début de l’article",
+      "policy": {
+        "attribution": "Stanford Encyclopedia of Philosophy · Skepticism · Relevé documentaire du 22 décembre 2026",
+        "export": false,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Stanford Encyclopedia of Philosophy · Skepticism · Relevé documentaire du 22 décembre 2026",
+      "url": ""
+    },
+    {
+      "edition": "Relevé documentaire du 22 décembre 2026",
+      "id": "source-26f20219253c6e947b9318ae",
+      "locator": "https://iep.utm.edu/epistemo/ — § 4, The Extent of Human Knowledge, discussion du doute cartésien et du scénario du cerveau dans une cuve",
+      "policy": {
+        "attribution": "Internet Encyclopedia of Philosophy · Epistemology · Relevé documentaire du 22 décembre 2026",
+        "export": false,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Internet Encyclopedia of Philosophy · Epistemology · Relevé documentaire du 22 décembre 2026",
+      "url": ""
+    }
+  ],
+  "title": "Scepticisme",
+  "type": "Position épistémologique",
+  "variants": {}
+}

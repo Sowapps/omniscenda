@@ -1,6 +1,6 @@
 # Scepticisme
 
-[Catalogue](../../../../../README.md) · [Philosophie](../../../../../navigation/philosophie/README.md) · [Épistémologie](../../../../../navigation/philosophie/epistemologie.md)
+Archive du dépôt · Version 1 · [Version actuelle](../../README.md)
 
 En philosophie de la connaissance, une forme de scepticisme soutient que, dans un domaine donné, la seule attitude justifiée consiste à suspendre son jugement. Suspendre son jugement sur une proposition, c’est laisser ouverte la question de sa vérité en s’abstenant de l’affirmer comme de la nier. 〔1, 2〕
 
@@ -23,9 +23,4 @@ Un argument cartésien imagine qu’une machine pourrait produire les mêmes exp
 
 ## Articles liés
 
-- [Épistémologie](../../../../../e5/af/af/fd/article-e5afaffd0551d0afc7bc01d5/README.md)
-
-## Versions et données
-
-- [Fiche structurée (JSON)](record.json)
-- [Historique (JSON)](history.json)
+- [Épistémologie](../../../../../../../e5/af/af/fd/article-e5afaffd0551d0afc7bc01d5/README.md)
