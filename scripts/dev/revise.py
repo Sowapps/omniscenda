@@ -452,7 +452,7 @@ def main():
     args = parser.parse_args()
     os.umask(0o077)
     started = time.time()
-    for name, value in dict(OS_MODEL_PROVIDER="claude", OS_MODEL_LOGIN="native", OS_MODEL_NAME="opus", OS_MODEL_STOP_PERCENT="80").items():
+    for name, value in dict(OS_MODEL_PROVIDER="claude", OS_MODEL_LOGIN="native", OS_MODEL_NAME="opus").items():
         os.environ.setdefault(name, value)
     revision = study = None
     try:
