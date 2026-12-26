@@ -1099,7 +1099,7 @@ def main():
     pages = scenarios()
     for lang, other, nav, subarticle_link in [
         ("en", "fr", "Back to the parent article", "Open the full subarticle"),
-        ("fr", "en", "Retour à l’article parent", "Ouvrir le sous-article complet"),
+        ("fr", "en", "Retour à la fiche parente", "Ouvrir la fiche complète"),
     ]:
         urls = urls_for(lang)
         other_urls = urls_for(other)
@@ -1192,7 +1192,7 @@ def main():
     history_preview_routes()
     source_fact_language_checks()
     reader_route_checks()
-    for test in ("markdown-view.php", "wiki-markdown.php", "section-anchors.php"):
+    for test in ("markdown-view.php", "wiki-markdown.php", "section-anchors.php", "search-excerpt.php"):
         subprocess.run(["php", str(APP / "tests" / test)], check=True)
     technical_source_checks()
     result_page_routes()
