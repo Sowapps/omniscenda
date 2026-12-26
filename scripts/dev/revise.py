@@ -234,6 +234,10 @@ class Revision:
             self.progress("preparing")
             prepared = self.investigate(home, "prepare")
             need(not prepared.returncode, "preparation refused: " + prepared.stderr.strip()[-300:])
+            if lost:
+                # The application never reads the operator workspace. The study receives its own copy.
+                private(home / "recover.json", json.loads(lost.read_bytes()))
+                lost = home / "recover.json"
             deadline = int(self.started + minutes * 60 - DELIVERY)
             before, stalled = None, 0
             while True:
@@ -260,6 +264,7 @@ class Revision:
                 before = seen
                 need(time.time() + 60 < deadline, "time limit reached")
                 need(reason not in REASONS, REASONS.get(reason))
+                need(study["turns"] or not done.returncode, "OS refused to start: " + done.stderr.strip()[-300:])
                 need(study["turns"] and study["turns"][0]["status"] == "done",
                      "the first draft was interrupted" + (f" ({failure})" if failure else "") + ". Run the same command again")
                 need(stalled < 2 and (reason in RETRY or done.returncode),

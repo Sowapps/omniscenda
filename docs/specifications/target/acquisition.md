@@ -76,6 +76,7 @@ On 26 December 2026 the operator found whole passages shown as one block and ask
 - OS creates any subject of the programme from its title alone, places it in the catalogue and refuses a subject already published.
 - OS takes the next missing subjects by itself within the number and the volume the operator grants, and one refusal never stops the others.
 - A knowledge that OS completes keeps its illustration whenever it still suits the text. Nothing a reader had disappears: a program compares before and after, and a loss is restored or stops the delivery. What an earlier method lost comes back, checked again.
+- A command that stops gives the real reason, never a general one that hides it.
 - An accepted text is never lost to a busy host while it is published.
 - No check may expect one published knowledge to stay at a given revision.
 - Lay out each new knowledge in the command that publishes it. A layout never refuses an accepted knowledge and adds one minute at most.
