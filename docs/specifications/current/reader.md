@@ -20,6 +20,10 @@ A page reads one library, except a title shared by several subjects, which also 
 
 The home page links every domain of the catalogue with its number of readable subjects. `/{fr|en}/wiki/?domain=SLUG` lists the subjects of one domain by title, each with the start of its introduction. The domains come from the catalogue path at the head of each installed Markdown copy, so a new subject appears without another file to maintain. A withheld subject is neither listed nor counted. An unknown domain answers 404. Without domains, the home page keeps its examples.
 
+## Subjects to complete
+
+`app/catalogue/to-complete.json` names the published subjects whose text remains to be completed, each with the exact revision and a reason. The only reason today is `short`. The technical record shows the status and links to `/{fr|en}/wiki/?status=to-complete`, which lists the readable ones by title. The article itself does not show it. A new edition clears the mark, since it names another revision. A withheld subject is neither listed nor counted. A damaged file is ignored, and another status answers 404. The mark is a decision, never a count of words, and it starts no writing. `scripts/dev/incomplete.py` lists, sets and removes marks. [Test](../../../app/tests/reader-status.php).
+
 ## Short excerpts and laid out texts
 
 A search result shows the sentences that hold most words of the query, with the next ones while they fit in 240 characters, and marks those words, except words of one or two letters. A cut shows an ellipsis and never falls inside a number or between a number and the word after it. The page says where a match comes from only when it is another page or a parent. The interface names a general record « Connaissance » in French. The stored type stays `Article`.

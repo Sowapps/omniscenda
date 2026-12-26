@@ -43,6 +43,7 @@ final class WikiHtml
             'documented' => 'Documented', 'estimated' => 'Estimated', 'disputed' => 'Disputed',
             'unknown' => 'Unknown', 'missingValue' => 'No value recorded',
             'identifiers' => 'Technical identifiers', 'consulted' => 'Read on',
+            'status' => 'Status', 'toComplete' => 'To complete', 'toCompleteReasons' => ['short'=>'the text is still short'],
         ],
         'fr' => [
             'chooser'=>'Plusieurs sujets portent ce titre. Choisissez celui que vous voulez lire.',
@@ -81,17 +82,18 @@ final class WikiHtml
             'documented' => 'Documenté', 'estimated' => 'Estimé', 'disputed' => 'Contesté',
             'unknown' => 'Inconnu', 'missingValue' => 'Information non établie',
             'identifiers' => 'Identifiants techniques', 'consulted' => 'Consultée le',
+            'status' => 'État', 'toComplete' => 'À compléter', 'toCompleteReasons' => ['short'=>'le texte est encore court'],
         ],
     ];
 
-    /** The catalogue names its domains in French. */
+    /** The catalogue names its domains in French. The list of subjects to complete is shown like a domain. */
     private const DOMAINS = [
         'architecture'=>'Architecture', 'arts'=>'Arts', 'astronomie'=>'Astronomy', 'geographie'=>'Geography', 'histoire'=>'History',
         'informatique'=>'Computing', 'mathematiques'=>'Mathematics', 'medecine'=>'Medicine', 'philosophie'=>'Philosophy',
         'physique'=>'Physics', 'techniques'=>'Engineering', 'eau'=>'Water', 'alimentation'=>'Food', 'climat'=>'Climate',
         'biologie'=>'Biology', 'bio-informatique'=>'Bioinformatics', 'societe'=>'Society', 'personnalites'=>'People', 'langues'=>'Languages',
         'sources-et-preuves'=>'Sources and evidence', 'web'=>'Web', 'intelligence-artificielle'=>'Artificial intelligence',
-        'gestion-des-connaissances'=>'Knowledge management',
+        'gestion-des-connaissances'=>'Knowledge management', KnowledgeStatus::TO_COMPLETE=>'Articles to complete',
     ];
 
     /** Where the texts of the page being rendered are cut. */
@@ -609,7 +611,10 @@ final class WikiHtml
             $html .= '<p class="prose chooser-introduction">' . $t['chooser'] . '</p>';
         }
         if ($technical) {
-            $html .= self::technical($article, $page, $urls, $t, $prefix, $related, $lang);
+            $reason = $t['toCompleteReasons'][$options['toComplete'] ?? ''] ?? null;
+            $status = $reason === null ? '' : '<div><dt>' . $t['status'] . '</dt><dd>' . self::link($t['toComplete'],
+                PagePaths::withLanguage("/$lang/wiki/", $options['contentLanguage'] ?? $lang, ['status'=>KnowledgeStatus::TO_COMPLETE])) . ($lang === 'fr' ? "\u{00A0}: " : ': ') . $reason . '</dd></div>';
+            $html .= self::technical($article, $page, $urls, $t, $prefix, $related, $lang, $status);
         }
         self::$layouts = TextLayout::read([$article['id'] ?? null, ...self::included($body)]);
         $html .= self::nodes($body, $urls, $sources['refs'], $t, $lang, 2, chooser: $chooser);
@@ -999,7 +1004,7 @@ final class WikiHtml
     }
 
     private static function technical(array $article, array $page, array $urls, array $t, string $prefix,
-        string $related, string $locale): string
+        string $related, string $locale, string $status = ''): string
     {
         $sources = self::sources($article['sources'], $t['evidence'], $prefix . 'technical-sources', $t, 3);
         $html = '<section class="technical">' . self::heading($t['technical'], 2, ' id="' . $prefix
@@ -1007,7 +1012,7 @@ final class WikiHtml
         $row = static fn(string $key, mixed $value, string $lang = ''): string => !is_scalar($value) || $value === '' ? ''
             : '<div><dt>' . $t[$key] . '</dt><dd' . $lang . '>' . self::escape((string)$value) . '</dd></div>';
         $html .= $row('type', self::typeName((string)($article['type'] ?? ''), $locale), self::language($article['languages']['type']['lang'] ?? $article['lang']))
-            . $row('lang', $t['languageNames'][$article['lang']] ?? $article['lang']) . $row('revision', $article['revision'] ?? null)
+            . $row('lang', $t['languageNames'][$article['lang']] ?? $article['lang']) . $row('revision', $article['revision'] ?? null) . $status
             . '</dl><details class="identifiers"><summary>' . $t['identifiers'] . '</summary><dl class="metadata">'
             . $row('id', $article['id'] ?? null) . $row('slug', $article['slug'] ?? null) . $row('edition', $page['edition'] ?? null)
             . '</dl></details>';

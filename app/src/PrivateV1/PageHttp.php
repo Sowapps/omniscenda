@@ -101,6 +101,7 @@ final class PageHttp
                 $detail === 1 => ['from','to','lang','edition','revision','node','schema'],
                 str_starts_with($path, '/reader') => ['id','slug','lang','q','view'],
                 $path === "/$lang/wiki/" && isset($params['domain']) => ['domain','lang'],
+                $path === "/$lang/wiki/" && isset($params['status']) => ['status','lang'],
                 $webPage => ['q','cursor','lang'],
                 $path === '/api/reader/search' => ['lang','q','limit','cursor'],
                 str_starts_with($path,'/media/') => [],
@@ -263,10 +264,16 @@ final class PageHttp
             'contentLanguage'=>$requested];
         $hits = [];
         $page = null;
-        if ($path === $root && isset($params['domain'])) {
-            $domain = $library['domains'][$params['domain']] ?? throw new DomainException('Missing.', 404);
-            $options['domain'] = ['slug'=>$params['domain'], 'name'=>$domain['name']];
-            $options['alternate'] = PagePaths::withLanguage("/$other/wiki/", $other, ['domain'=>$params['domain']]);
+        if ($path === $root && (isset($params['domain']) || isset($params['status']))) {
+            if (isset($params['status'])) {
+                $domain = $params['status'] === KnowledgeStatus::TO_COMPLETE
+                    ? ['name'=>'Fiches à compléter', 'ids'=>array_keys(KnowledgeStatus::toComplete($pages))]
+                    : throw new DomainException('Missing.', 404);
+            } else {
+                $domain = $library['domains'][$params['domain']] ?? throw new DomainException('Missing.', 404);
+            }
+            $options['domain'] = ['slug'=>$params['status'] ?? $params['domain'], 'name'=>$domain['name']];
+            $options['alternate'] = PagePaths::withLanguage("/$other/wiki/", $other, array_diff_key($params, ['lang'=>true]));
             foreach ($domain['ids'] as $id) {
                 [$context, $contextLang] = PageSearch::introContext($pages[$id]);
                 $article = $pages[$id]['technical'];
@@ -382,6 +389,7 @@ final class PageHttp
             $sourceRoute = "/$lang/sources/";
             $page['sources'] = self::linkSources($page['sources'], $library['sourceKeys'], $sourceRoute, $requested);
             if ($technical) {
+                $options['toComplete'] = KnowledgeStatus::toComplete([$id=>$page])[$id] ?? null;
                 $article = $page['technical'];
                 // Technical citations have local IDs independent of the composed body.
                 $qualifier = rawurlencode($article['id']) . ':' . $article['revision'] . ':';

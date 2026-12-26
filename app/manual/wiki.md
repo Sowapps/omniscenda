@@ -26,6 +26,7 @@ session and asks you to sign in if necessary. The icon is always visible.
 - Open **Technical record** to see available structured facts and source
   details for the same article. The location links lead back to the article
   and to the wiki home. **Back to search** retains the submitted query.
+- A technical record can show the status **To complete**, in French **À compléter**, with its reason. The link lists every subject in this state. The text stays readable and sourced as it is.
 - **Related subjects** links to available articles in the same edition. A subject can be related without being part of the current article. Open the source details from an available citation. A separate external link identifies the publisher's site when a usable address is available.
 - **Open the full subarticle** opens an included article on its own.
   **Back to the parent article** returns to the inclusion in the named
