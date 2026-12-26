@@ -15,10 +15,12 @@
   "id": "article-cf23ca5c975f29b778f09905",
   "kind": "subject",
   "lang": "fr",
-  "lead": "Le problème de Gettier demande si le fait de croire une proposition vraie et d’avoir de bonnes raisons de la croire suffit pour la connaître. En 1963, Edmund Gettier publie des contre-exemples où ces trois conditions semblent réunies alors que la vérité de la croyance tient au hasard.",
+  "lead": "Le problème de Gettier demande si le fait de croire une proposition vraie et d’avoir de bonnes raisons de la croire suffit pour la connaître. En 1963, Edmund Gettier publie des contre-exemples où ces trois conditions semblent réunies alors que la vérité de la croyance tient au hasard. Le débat porte sur la connaissance dite propositionnelle, celle qui consiste à savoir que quelque chose est vrai. Pour répondre aux contre-exemples, des philosophes ont cherché soit à remplacer la justification par une exigence plus forte, soit à ajouter une quatrième condition.",
   "leadRefs": [
     "source-175f298925fb4612d64ab7e5",
-    "source-947d14a5c98472309cf38202"
+    "source-947d14a5c98472309cf38202",
+    "source-f3024ba7757fb987eb492439",
+    "source-93be95c6dbe3165afb395e49"
   ],
   "policy": {
     "attribution": "Problème de Gettier",
@@ -40,7 +42,7 @@
       "target": "article-18b4f5d933e6965817dedc18"
     }
   ],
-  "revision": 1,
+  "revision": 2,
   "sections": [
     {
       "heading": "L’exemple de la Ford",
@@ -59,6 +61,47 @@
         "source-947d14a5c98472309cf38202"
       ],
       "text": "Gettier présente la conclusion de Smith comme justifiée par son raisonnement. La difficulté est de savoir si une justification qui laisse ainsi au hasard le soin de rendre la conclusion vraie suffit pour parler de connaissance. Le contre-exemple met en cause la suffisance des trois conditions prises ensemble. Leur nécessité respective reste ouverte."
+    },
+    {
+      "heading": "L’exemple des dix pièces",
+      "refs": [
+        "source-3dd6ac03009279b424f87d60",
+        "source-f3024ba7757fb987eb492439"
+      ],
+      "text": "L’article de Gettier contient un autre cas. Smith et Jones sont candidats au même emploi. Le président de l’entreprise a assuré à Smith que Jones serait choisi, et Smith a compté dix pièces dans la poche de Jones. Il en déduit que l’homme qui obtiendra l’emploi a dix pièces dans sa poche. Or c’est Smith lui-même qui sera engagé et, sans le savoir, il a lui aussi dix pièces sur lui. Sa conclusion est donc vraie, alors que l’idée dont il l’a tirée, le succès de Jones, est fausse.\n\nLe raisonnement de Gettier s’appuie sur deux principes qu’il énonce d’emblée. D’abord, on peut être justifié à croire une chose fausse : de bonnes raisons ne garantissent pas la vérité. Ensuite, la justification se transmet par déduction : si l’on est justifié à croire une proposition et que l’on en déduit correctement une autre, on est aussi justifié à croire la seconde. Gettier en conclut que Smith remplit les trois conditions sans savoir."
+    },
+    {
+      "heading": "Des précédents plus anciens",
+      "refs": [
+        "source-3dd6ac03009279b424f87d60",
+        "source-fc8cee8bfe321fe86aee7e54",
+        "source-93be95c6dbe3165afb395e49"
+      ],
+      "text": "La définition visée est souvent attribuée à Platon. Gettier est plus prudent : selon lui, Platon semble envisager une définition de ce genre dans le Théétète et peut-être en accepter une dans le Ménon. Le Théétète finit d’ailleurs par la critiquer. Le philosophe Alvin Plantinga, cité par Wikipédia, juge même qu’avant Gettier les formulations vraiment explicites de cette définition sont difficiles à trouver.\n\nDes cas semblables existaient aussi avant 1963. Le philosophe britannique Bertrand Russell a imaginé une personne qui lit l’heure sur une horloge arrêtée. L’heure affichée est exacte, mais par coïncidence.\n\nLa philosophie bouddhique indienne offre des exemples bien plus anciens. Le manuel OpenStax attribue à Dharmakīrti celui d’un voyageur qui prend un mirage pour une oasis, alors qu’il y a réellement de l’eau sous le sol à cet endroit. Selon Wikipédia, Dharmottara, qui commentait Dharmakīrti vers 770, décrit un observateur qui prend une nuée d’insectes pour de la fumée et en conclut qu’un feu brûle. Le feu existe bien, mais il ne fume pas encore. L’originalité de Gettier tient donc moins à l’invention de ce type de cas qu’à l’influence de son article."
+    },
+    {
+      "heading": "Les conditions supplémentaires proposées",
+      "refs": [
+        "source-93be95c6dbe3165afb395e49",
+        "source-f3024ba7757fb987eb492439"
+      ],
+      "text": "Une première réponse part du constat que Smith raisonne à partir d’une idée fausse. Le philosophe américain Gilbert Harman propose en 1973 d’exiger que la croyance ne soit déduite d’aucune fausseté. Cette condition écarte le voyageur trompé par un mirage. Elle paraît insuffisante face au cas des fausses granges, publié par Alvin Goldman en 1976. Henry regarde une vraie grange, sans savoir que les environs sont remplis de simples façades qui, de la route, semblent identiques. Il ne part d’aucune prémisse fausse, mais il aurait facilement pu se tromper. La plupart des spécialistes lui refusent la connaissance. Certains contestent toutefois qu’il s’agisse d’un véritable cas de Gettier.\n\nKeith Lehrer et Thomas Paxson proposent en 1969 une autre condition : il ne doit exister aucun fait qui, s’il était connu de la personne, ruinerait sa justification. La présence des façades est un fait de ce type. Reste à dire lesquels comptent, car on peut presque toujours trouver une information ignorée qui affaiblirait un peu une croyance.\n\nDès 1967, Goldman avait défendu une approche causale : ce qui rend la croyance vraie doit contribuer, de façon appropriée, à la produire. Ce modèle convient à la perception. Il s’applique mal aux vérités mathématiques, puisque les nombres ne semblent pas avoir d’effets causaux."
+    },
+    {
+      "heading": "Le rôle du hasard",
+      "refs": [
+        "source-f3024ba7757fb987eb492439",
+        "source-fc8cee8bfe321fe86aee7e54"
+      ],
+      "text": "Beaucoup de philosophes tirent de ces cas une leçon commune : une croyance justifiée qui n’est vraie que par chance n’est pas une connaissance. Mais ils ne s’accordent pas sur la dose de chance qui suffit à l’exclure.\n\nOn pourrait supprimer le problème en n’admettant que des justifications infaillibles, qui rendent l’erreur impossible. La plupart des spécialistes jugent ce remède excessif, car nos connaissances ordinaires reposent presque toutes sur des raisons faillibles. La philosophe Linda Zagzebski soutient, d’après le résumé de Wikipédia, que la difficulté renaît dans toute analyse qui ajoute à la croyance vraie une justification indépendante de la vérité. Tant que l’on peut être bien justifié et se tromper, on peut en effet imaginer une malchance qui fausse le raisonnement, puis une chance qui rend malgré tout la conclusion vraie.\n\nStephen Hetherington défend une position minoritaire. Selon lui, Smith peut posséder une connaissance, mais fragile et de moindre qualité, parce qu’elle dépend de la chance. Les trois conditions resteraient alors suffisantes. On lui objecte surtout qu’il est étrange de parler ainsi du savoir."
+    },
+    {
+      "heading": "Les jugements des non-spécialistes",
+      "refs": [
+        "source-f3024ba7757fb987eb492439",
+        "source-450c0362a57d540845d93acd"
+      ],
+      "text": "L’argument de Gettier suppose que le lecteur juge, comme lui, que Smith ne sait pas. Cette réaction est-elle partagée ? En 2001, Jonathan Weinberg, Shaun Nichols et Stephen Stich ont soumis des cas de ce genre à des participants d’origines diverses. Ceux d’origine est-asiatique ou du sous-continent indien étaient plus enclins que les Américains d’origine européenne à y voir une connaissance. Les auteurs y voyaient une raison de se méfier des intuitions sur lesquelles s’appuient les philosophes.\n\nCe résultat ne doit pas être tenu pour acquis. Selon Wikipédia, les études ultérieures n’ont pas retrouvé ces écarts pour d’autres cas de Gettier, et des travaux plus récents indiquent au contraire des jugements proches d’une culture à l’autre. Les synthèses utilisées ici ne précisent ni le nombre de participants ni la proportion de chaque réponse, ce qui empêche d’évaluer l’ampleur des écarts.\n\nDe telles enquêtes décrivent la manière dont des personnes emploient le mot « savoir ». Elles ne suffisent pas à établir ce qu’est la connaissance, et la valeur à accorder aux intuitions reste elle-même discutée."
     }
   ],
   "slug": "article-cf23ca5c975f29b778f09905",
@@ -92,6 +135,81 @@
       },
       "title": "Internet Encyclopedia of Philosophy · Gettier Problems · Relevé documentaire du 22 décembre 2026",
       "url": ""
+    },
+    {
+      "edition": "web-94024f9a895332d4 · 2026-12-26 · d5d0d9c1f36828896ba66af9eaa85d9d7ce726ee6ae0b0565f8395e701f85189",
+      "id": "source-f3024ba7757fb987eb492439",
+      "locator": "https://iep.utm.edu/gettier/",
+      "policy": {
+        "attribution": "Gettier Problems | Internet Encyclopedia of Philosophy · web-94024f9a895332d4 · 2026-12-26 · d5d0d9c1f36828896ba66af9eaa85d9d7ce726ee6ae0b0565f8395e701f85189",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Gettier Problems | Internet Encyclopedia of Philosophy · web-94024f9a895332d4 · 2026-12-26 · d5d0d9c1f36828896ba66af9eaa85d9d7ce726ee6ae0b0565f8395e701f85189",
+      "url": "https://iep.utm.edu/gettier/"
+    },
+    {
+      "edition": "web-5104706034b5df5a · 2026-12-26 · 09c00bdb39af63752ad976339929095e2b097ec04c6cc232d16aba1bf737ccf7",
+      "id": "source-93be95c6dbe3165afb395e49",
+      "locator": "https://openstax.org/books/introduction-philosophy/pages/7-2-knowledge",
+      "policy": {
+        "attribution": "7.2 Knowledge - Introduction to Philosophy | OpenStax · web-5104706034b5df5a · 2026-12-26 · 09c00bdb39af63752ad976339929095e2b097ec04c6cc232d16aba1bf737ccf7",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "7.2 Knowledge - Introduction to Philosophy | OpenStax · web-5104706034b5df5a · 2026-12-26 · 09c00bdb39af63752ad976339929095e2b097ec04c6cc232d16aba1bf737ccf7",
+      "url": "https://openstax.org/books/introduction-philosophy/pages/7-2-knowledge"
+    },
+    {
+      "edition": "web-2a6bc69d603e2fd2 · 2026-12-26 · 3fdecd0c3bde5685b8c765f58c98cdf6e3751a314635e83377444b1fc0510eac",
+      "id": "source-3dd6ac03009279b424f87d60",
+      "locator": "https://www.ditext.com/gettier/gettier.html",
+      "policy": {
+        "attribution": "Is Justified True Belief Knowledge? · web-2a6bc69d603e2fd2 · 2026-12-26 · 3fdecd0c3bde5685b8c765f58c98cdf6e3751a314635e83377444b1fc0510eac",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Is Justified True Belief Knowledge? · web-2a6bc69d603e2fd2 · 2026-12-26 · 3fdecd0c3bde5685b8c765f58c98cdf6e3751a314635e83377444b1fc0510eac",
+      "url": "https://www.ditext.com/gettier/gettier.html"
+    },
+    {
+      "edition": "web-12d986f7565f6cf9 · 2026-12-26 · c23187b5958b680f6f714c7d6598ca0920041e03098a44390d7ee94facea5a12",
+      "id": "source-fc8cee8bfe321fe86aee7e54",
+      "locator": "https://en.wikipedia.org/wiki/Gettier_problem",
+      "policy": {
+        "attribution": "Gettier problem - Wikipedia · web-12d986f7565f6cf9 · 2026-12-26 · c23187b5958b680f6f714c7d6598ca0920041e03098a44390d7ee94facea5a12",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Gettier problem - Wikipedia · web-12d986f7565f6cf9 · 2026-12-26 · c23187b5958b680f6f714c7d6598ca0920041e03098a44390d7ee94facea5a12",
+      "url": "https://en.wikipedia.org/wiki/Gettier_problem"
+    },
+    {
+      "edition": "web-c0bdc67bce95d151 · 2026-12-26 · b80d418ae44b961b2f8d0f8ee92ddfa167a20220db493efab265686507414acc",
+      "id": "source-450c0362a57d540845d93acd",
+      "locator": "https://en.wikipedia.org/wiki/Experimental_philosophy",
+      "policy": {
+        "attribution": "Experimental philosophy - Wikipedia · web-c0bdc67bce95d151 · 2026-12-26 · b80d418ae44b961b2f8d0f8ee92ddfa167a20220db493efab265686507414acc",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Experimental philosophy - Wikipedia · web-c0bdc67bce95d151 · 2026-12-26 · b80d418ae44b961b2f8d0f8ee92ddfa167a20220db493efab265686507414acc",
+      "url": "https://en.wikipedia.org/wiki/Experimental_philosophy"
     }
   ],
   "title": "Problème de Gettier",
