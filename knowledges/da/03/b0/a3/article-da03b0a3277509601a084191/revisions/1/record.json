@@ -1,0 +1,90 @@
+{
+  "allowed": true,
+  "facts": [
+    {
+      "id": "measure",
+      "label": "Longueur totale",
+      "reason": "",
+      "refs": [
+        "source-47874f31857d1c1cd9318339"
+      ],
+      "status": "documented",
+      "value": "1 711 m"
+    }
+  ],
+  "id": "article-da03b0a3277509601a084191",
+  "kind": "subject",
+  "lang": "fr",
+  "lead": "Le tunnel de Zion–Mount Carmel est un ouvrage routier du parc national de Zion, dans le sud-ouest des États-Unis. Sa galerie traverse les falaises de grès Navajo sur la route du plateau oriental.",
+  "leadRefs": [
+    "source-47874f31857d1c1cd9318339",
+    "source-113c238c58377d7ec9b8923e"
+  ],
+  "policy": {
+    "attribution": "Tunnel de Zion–Mount Carmel",
+    "export": false,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "relations": [],
+  "revision": 1,
+  "sections": [
+    {
+      "heading": "Un passage vers le plateau",
+      "id": "sec-1",
+      "refs": [
+        "source-47874f31857d1c1cd9318339",
+        "source-113c238c58377d7ec9b8923e"
+      ],
+      "text": "Le tracé remonte le canyon de Pine Creek puis traverse la falaise. La construction de la route et du tunnel s’est déroulée de 1927 à 1930."
+    },
+    {
+      "heading": "Longueur de la galerie",
+      "id": "sec-2",
+      "refs": [
+        "source-47874f31857d1c1cd9318339",
+        "source-113c238c58377d7ec9b8923e"
+      ],
+      "text": "Le relevé des équipements indique 5 613 pieds pour le tunnel. La conversion donne environ 1 711 mètres. La mention de 1,1 mile dans le guide du parc est un arrondi plus large."
+    }
+  ],
+  "slug": "article-da03b0a3277509601a084191",
+  "sources": [
+    {
+      "edition": "Relevé documentaire du 21 décembre 2026",
+      "id": "source-47874f31857d1c1cd9318339",
+      "locator": "https://www.nps.gov/zion/getinvolved/upload/2024-Park-Profile-12092025-reduced.pdf#page=14 — p. 14, Front-country Facilities, Zion-Mt Carmel Tunnel",
+      "policy": {
+        "attribution": "National Park Service · Zion National Park Profile 2024 · Relevé documentaire du 21 décembre 2026",
+        "export": false,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "National Park Service · Zion National Park Profile 2024 · Relevé documentaire du 21 décembre 2026",
+      "url": ""
+    },
+    {
+      "edition": "Relevé documentaire du 21 décembre 2026",
+      "id": "source-113c238c58377d7ec9b8923e",
+      "locator": "https://www.nps.gov/zion/learn/historyculture/zmchighway.htm — FAQ, construction et longueur du tunnel",
+      "policy": {
+        "attribution": "National Park Service · Zion-Mt. Carmel Highway and Tunnel History · Relevé documentaire du 21 décembre 2026",
+        "export": false,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "National Park Service · Zion-Mt. Carmel Highway and Tunnel History · Relevé documentaire du 21 décembre 2026",
+      "url": ""
+    }
+  ],
+  "title": "Tunnel de Zion–Mount Carmel",
+  "type": "Tunnel",
+  "variants": {}
+}
