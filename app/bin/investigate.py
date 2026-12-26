@@ -105,7 +105,7 @@ def main():
                         help="Separate total allowance for independent opinions and corrections.")
     parser.add_argument("--replace-attempt", help="Explicitly replace one unresolved editorial attempt, or any of them.")
     parser.add_argument("--dossier", type=Path, help="Stopped private study of the same clinical subject, used as leads.")
-    parser.add_argument("--clinical", action="store_true", help="Apply the clinical rules to a published medical article.")
+    parser.add_argument("--clinical", action="store_true", help="Apply the clinical rules to a medical article, new or published.")
     parser.add_argument("--deadline", type=int, help="Stop live editorial work at this epoch second.")
     parser.add_argument("--tokens", type=int, help="Stop live editorial work before this total volume.")
     parser.add_argument("--authorized-total", type=int)
@@ -162,7 +162,7 @@ def continue_clinical(study, args):
         return
     from storage_path import storage_path
     from v1_clinical import continuation, standing
-    require((path is None) == bool(args.revision), "A stopped study creates a new article. Another article has no dossier.", 409)
+    require(path is None or not args.revision, "A stopped study creates a new article. A published one has no dossier.", 409)
     binding = standing() if path is None else continuation(read_private(storage_path(path)), args.title)
     if not study.state["turns"] and "clinical" not in study.state:
         study.save(clinical=binding)

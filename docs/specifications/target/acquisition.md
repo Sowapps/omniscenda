@@ -73,6 +73,8 @@ On 26 December 2026 the operator found whole passages shown as one block and ask
 - No command sets its own limit on the five hour window of a client. Only the operator sets one. Paid credits stay refused.
 - The title of a source is the title of its page, never the name of an icon, and an icon never ends the passage that holds it.
 - Every reading view, history and Markdown included, shows short blocks and names a source in words.
+- OS creates any subject of the programme from its title alone, places it in the catalogue and refuses a subject already published.
+- OS takes the next missing subjects by itself within the number and the volume the operator grants, and one refusal never stops the others.
 - No check may expect one published knowledge to stay at a given revision.
 - Lay out each new knowledge in the command that publishes it. A layout never refuses an accepted knowledge and adds one minute at most.
 - The supervisor looks at the rendered pages as a human reader after each delivery that changes them.

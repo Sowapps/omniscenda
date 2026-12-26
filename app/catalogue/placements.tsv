@@ -1,0 +1,101 @@
+group	placement	domain_fr	topic_fr
+water.potable	eau/eau-potable	Eau	Eau potable
+water.treatment	eau/traitement	Eau	Traitement
+water.resources	eau/ressources	Eau	Ressources
+water.networks	eau/reseaux	Eau	Réseaux
+water.cycle	eau/cycle	Eau	Cycle de l’eau
+health.prevention	medecine/prevention	Médecine	Prévention
+health.anatomy	medecine/anatomie	Médecine	Anatomie
+health.terms	medecine/indicateurs	Médecine	Indicateurs
+health.care	medecine/disciplines	Médecine	Disciplines
+health.history	medecine/histoire-de-la-medecine	Médecine	Histoire de la médecine
+food.nutrition	alimentation/nutrition	Alimentation	Nutrition
+food.crops	alimentation/plantes-cultivees	Alimentation	Plantes cultivées
+food.agronomy	alimentation/agronomie	Alimentation	Agronomie
+food.soil	alimentation/sols	Alimentation	Sols
+food.storage	alimentation/conservation	Alimentation	Conservation
+climate.systems	climat/systeme-climatique	Climat	Système climatique
+climate.observations	climat/observations	Climat	Observations
+climate.risks	climat/risques	Climat	Risques
+climate.energy	climat/energie	Climat	Énergie
+climate.policy	climat/accords	Climat	Accords
+life.basics	vivant/mecanismes-du-vivant	Vivant	Mécanismes du vivant
+life.ecology	vivant/ecosystemes	Vivant	Écosystèmes
+life.animals	vivant/animaux	Vivant	Animaux
+life.extinction	vivant/especes-disparues	Vivant	Espèces disparues
+life.plants	vivant/plantes	Vivant	Plantes
+math.numbers	mathematiques/nombres	Mathématiques	Nombres
+math.geometry	mathematiques/geometrie	Mathématiques	Géométrie
+math.statistics	mathematiques/statistiques	Mathématiques	Statistiques
+math.logic	mathematiques/logique	Mathématiques	Logique
+math.calculus	mathematiques/analyse	Mathématiques	Analyse
+physics.principles	physique/principes	Physique	Principes
+physics.units	physique/unites	Physique	Unités
+physics.optics	physique/optique	Physique	Optique
+physics.materials	physique/materiaux	Physique	Matériaux
+physics.motion	physique/mouvement	Physique	Mouvement
+space.solar	astronomie/systeme-solaire	Astronomie	Système solaire
+space.objects	astronomie/objets-celestes	Astronomie	Objets célestes
+space.earth	geographie/structures-terrestres	Géographie	Structures terrestres
+space.observation	astronomie/instruments-d-observation	Astronomie	Instruments d’observation
+space.time	astronomie/calendriers	Astronomie	Calendriers
+history.turning	histoire/evenements	Histoire	Événements
+history.dates	histoire/dates	Histoire	Dates
+history.years	histoire/annees	Histoire	Années
+history.civilizations	histoire/civilisations	Histoire	Civilisations
+history.primary	histoire/textes-fondateurs	Histoire	Textes fondateurs
+places.cities	geographie/villes	Géographie	Villes
+places.rivers	geographie/cours-d-eau	Géographie	Cours d’eau
+places.regions	geographie/regions	Géographie	Régions
+places.mapping	geographie/reperage	Géographie	Repérage
+places.countries	geographie/pays	Géographie	Pays
+heritage.types	architecture/patrimoine	Architecture	Patrimoine
+heritage.structures	architecture/monuments	Architecture	Monuments
+heritage.eiffel	architecture/tour-eiffel	Architecture	Tour Eiffel
+heritage.engineering	techniques/mecanismes	Techniques	Mécanismes
+heritage.mobility	techniques/transports	Techniques	Transports
+society.rights	societe/droits	Société	Droits
+society.civic	societe/institutions	Société	Institutions
+society.economy	societe/economie	Société	Économie
+society.access	societe/accessibilite	Société	Accessibilité
+society.education	societe/education	Société	Éducation
+people.research	personnalites/sciences	Personnalités	Sciences
+people.society	personnalites/engagement	Personnalités	Engagement
+people.writing	personnalites/litterature	Personnalités	Littérature
+people.arts	personnalites/arts-visuels	Personnalités	Arts visuels
+people.technology	personnalites/technologie	Personnalités	Technologie
+culture.music	arts/musique	Arts	Musique
+culture.works	arts/oeuvres-musicales	Arts	Œuvres musicales
+culture.books	arts/oeuvres-litteraires	Arts	Œuvres littéraires
+culture.language	langues/langues-du-monde	Langues	Langues du monde
+culture.writing	langues/ecritures	Langues	Écritures
+evidence.method	sources-et-preuves/methodes	Sources et preuves	Méthodes
+evidence.institutions	sources-et-preuves/organisations	Sources et preuves	Organisations
+evidence.archives	sources-et-preuves/catalogues-et-archives	Sources et preuves	Catalogues et archives
+evidence.media	sources-et-preuves/medias	Sources et preuves	Médias
+evidence.quality	sources-et-preuves/biais	Sources et preuves	Biais
+computing.hardware	informatique/materiel	Informatique	Matériel
+computing.systems	informatique/systemes	Informatique	Systèmes
+computing.os	informatique/systeme-d-exploitation	Informatique	Système d’exploitation
+computing.formats	informatique/formats	Informatique	Formats
+computing.networks	informatique/reseaux-informatiques	Informatique	Réseaux informatiques
+software.languages	informatique/langages	Informatique	Langages
+software.practice	informatique/pratiques	Informatique	Pratiques
+software.algorithms	informatique/algorithmes	Informatique	Algorithmes
+software.data	informatique/structures-de-donnees	Informatique	Structures de données
+software.tools	informatique/outils	Informatique	Outils
+web.protocols	web/technologies	Web	Technologies
+web.interfaces	web/interfaces	Web	Interfaces
+web.browser	web/navigateurs	Web	Navigateurs
+web.standards	web/organismes	Web	Organismes
+web.discovery	web/recherche	Web	Recherche
+ai.foundations	intelligence-artificielle/fondements	Intelligence artificielle	Fondements
+ai.models	intelligence-artificielle/modeles	Intelligence artificielle	Modèles
+ai.inference	intelligence-artificielle/inference	Intelligence artificielle	Inférence
+ai.evaluation	intelligence-artificielle/evaluation	Intelligence artificielle	Évaluation
+ai.uses	intelligence-artificielle/usages	Intelligence artificielle	Usages
+knowledge.representation	gestion-des-connaissances/representation	Gestion des connaissances	Représentation
+knowledge.curation	gestion-des-connaissances/organisation	Gestion des connaissances	Organisation
+knowledge.exchange	gestion-des-connaissances/partage	Gestion des connaissances	Partage
+knowledge.rights	gestion-des-connaissances/droits-de-reutilisation	Gestion des connaissances	Droits de réutilisation
+knowledge.preservation	gestion-des-connaissances/preservation	Gestion des connaissances	Préservation

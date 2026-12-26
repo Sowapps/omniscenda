@@ -3,6 +3,8 @@
 python3 -IB scripts/dev/revise.py "Lac Huron"
 Only the title is needed. The same command resumes after an interruption. OS alone
 writes, reviews and validates. A refusal keeps the published edition and names the reason.
+For a planned subject never published, listed in app/catalogue/subjects.tsv, ask for a new one:
+python3 -IB scripts/dev/revise.py "Eau potable" --new
 For a clinical subject never published, whose earlier study stopped, add its catalogue group:
 python3 -IB scripts/dev/revise.py "Lombalgie" --group medecine/rhumatologie
 """
@@ -94,6 +96,18 @@ def stopped(title):
     need(found, "no published article and no stopped clinical study has this exact title")
     _, path, study = max(found, key=lambda row: row[:2])
     return dict(id=study["target"]["id"], revision=0, title=study["title"], dossier=path)
+
+
+def planned(title):
+    """Open a subject of the programme that has no published edition. OS knows its place in the catalogue."""
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    from planned import Programme
+    programme = Programme(ROOT)
+    row = programme.find(title)
+    need(row, "this subject is not in app/catalogue/subjects.tsv")
+    twin = programme.twin(row)
+    need(twin is None, f"this subject is already published as « {twin} »")
+    return programme.article(row)
 
 
 def private(path, value):
@@ -447,6 +461,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("title")
     parser.add_argument("--group", help="Catalogue domain/topic of a clinical subject never published")
+    parser.add_argument("--new", action="store_true", help="Create a planned subject that has no published edition")
     parser.add_argument("--minutes", type=int, default=MINUTES, choices=range(5, MINUTES + 1), metavar=f"5-{MINUTES}")
     parser.add_argument("--tokens", type=int, default=TOKENS, help="Total the operator granted to this knowledge, earlier attempts included")
     args = parser.parse_args()
@@ -458,7 +473,8 @@ def main():
     try:
         need(TOKENS <= args.tokens <= GRANTED, f"grant between {TOKENS:,} and {GRANTED:,} tokens")
         need(not args.group or re.fullmatch(r"medecine/[a-z0-9-]+", args.group), "write the clinical group as medecine/topic")
-        article = dict(stopped(args.title), group=args.group) if args.group else find(args.title, catalogue())
+        need(not (args.new and args.group), "--new finds the group of a planned subject itself")
+        article = planned(args.title) if args.new else dict(stopped(args.title), group=args.group) if args.group else find(args.title, catalogue())
         revision = Revision(article, started)
         with lock(revision.folder / "run.lock", "this article is already being revised"):
             revision.progress(f'{article["title"]}, revision {article["revision"]}')
@@ -468,7 +484,7 @@ def main():
             print(f'DELIVERED {article["title"]}, revision {number} on main' + (f", AFTER the limit of {args.minutes} minutes" if late else ""))
             print(summary(revision, study))
     except Stop as reason:
-        print(f"NOT DELIVERED {args.title}: {reason}. {'Nothing was published' if args.group else 'The published edition is unchanged'}.")
+        print(f"NOT DELIVERED {args.title}: {reason}. {'Nothing was published' if args.group or args.new else 'The published edition is unchanged'}.")
         if revision:
             print(summary(revision, study))
         sys.exit(1)
