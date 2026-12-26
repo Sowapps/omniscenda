@@ -1,6 +1,6 @@
 # La Dentellière
 
-[Catalogue](../../../../../README.md) · [Arts](../../../../../navigation/arts/README.md) · [Peinture](../../../../../navigation/arts/peinture.md)
+Archive du dépôt · Version 1 · [Version actuelle](../../README.md)
 
 La Dentellière représente une femme occupée à faire de la dentelle. Johannes Vermeer a peint cette scène vers 1669-1670, à l’huile sur une petite toile collée sur bois. 〔1〕
 
@@ -19,8 +19,3 @@ La ville de Rotterdam refuse en 1869 le legs de la collection de D. Vis Blokhuyz
 ## Sources
 
 1. Musée du Louvre, « La Dentellière » · Relevé documentaire du 21 décembre 2026 — https://collections.louvre.fr/ark:/53355/cl010064918 — Numéro d’inventaire, Artiste / Auteur, Description / Décor, Caractéristiques matérielles, Date de création et Historique de l’œuvre
-
-## Versions et données
-
-- [Fiche structurée (JSON)](record.json)
-- [Historique (JSON)](history.json)
