@@ -523,6 +523,16 @@
       ]
     ],
     [
+      "genbank",
+      "article-4bffb4216ad46df4f594d8eb",
+      "article-4bffb4216ad46df4f594d8eb.json",
+      [
+        "article",
+        "history",
+        "versions"
+      ]
+    ],
+    [
       "generation-augmentee-par-recuperation",
       "article-9f801f14a2a3f5770253c5fd",
       "article-9f801f14a2a3f5770253c5fd.json",
@@ -2085,6 +2095,7 @@
     "article-4824cf5fa5b82d26b9a2436a": "techniques/instruments",
     "article-4965a7d8cf9ffb7b0f184431": "techniques/mecanismes",
     "article-4bc421c1e20be36fda00e2d5": "architecture/batiments-et-tours",
+    "article-4bffb4216ad46df4f594d8eb": "bio-informatique/methodes-et-ressources",
     "article-4dbedb71d0aec0beeb826206": "histoire/actes-juridiques",
     "article-4edb8873ee9bffdd431e287d": "informatique/rfc",
     "article-50b77b3927f8fbb03e027a6a": "informatique/rfc",
