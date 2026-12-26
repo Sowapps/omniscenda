@@ -1123,6 +1123,16 @@
       ]
     ],
     [
+      "processus-informatique",
+      "article-c2fc9bd4a5978d88583c3fd6",
+      "article-c2fc9bd4a5978d88583c3fd6.json",
+      [
+        "article",
+        "history",
+        "versions"
+      ]
+    ],
+    [
       "proclamation-d-emancipation-de-lincoln-aux-etats-unis-en-1863",
       "article-3b39e72a74dfd4079a728b56",
       "proclamation-d-emancipation-de-lincoln-aux-etats-unis-en-1863.json",
@@ -1978,6 +1988,7 @@
     "article-bea07f637f12b29b4d436254": "architecture/tunnels",
     "article-c201b710d0b5e145c80968c1": "medecine/valvulopathies",
     "article-c263166b8152062440fec7f7": "intelligence-artificielle/modeles",
+    "article-c2fc9bd4a5978d88583c3fd6": "informatique/systeme-d-exploitation",
     "article-c3945c56e5be4461f4e4f913": "techniques/ascenseurs",
     "article-c432c6591a24f5add2fa663d": "mathematiques/geometrie",
     "article-c63010250223dc7c49943aa6": "histoire/actes-juridiques",
