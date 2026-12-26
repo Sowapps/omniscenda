@@ -177,13 +177,29 @@ final class BundledKnowledge
         foreach ($row['sources'] as &$source) {
             if (($source['url'] ?? '') === '') {
                 [$url] = explode(' — ', $source['locator'] ?? '', 2);
-                if (str_starts_with($url, 'https://') && filter_var($url, FILTER_VALIDATE_URL)
-                    && parse_url($url, PHP_URL_USER) === null) {
+                if (self::linkable($url)) {
                     $source['url'] = $url;
                 }
             }
         }
         return $row;
+    }
+
+    /** The rule of research_url in v1_public.py, so that a written edition reads as it was approved. */
+    private static function linkable(string $url): bool
+    {
+        if (preg_match('~\Ahttps://([a-zA-Z0-9.-]+)(?::443)?((?:/|[?#])[a-zA-Z0-9._\~:/?#@!$&()*+,;=%-]*)?\z~', $url, $part) !== 1) {
+            return false;
+        }
+        $labels = explode('.', strtolower($part[1]));
+        $last = $labels[array_key_last($labels)];
+        $suffix = $part[2] ?? '';
+        return strlen($part[1]) <= 253 && count($labels) >= 2 && preg_match('/\A[a-z][a-z0-9-]*\z/', $last) === 1
+            && preg_grep('/\A[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\z/', $labels, PREG_GREP_INVERT) === []
+            && !in_array($last, ['alt', 'arpa', 'corp', 'example', 'home', 'internal', 'invalid', 'lan', 'local', 'localdomain',
+                'localhost', 'onion', 'test'], true)
+            && $labels[0] !== 'localhost' && substr_count($suffix, '#') <= 1
+            && preg_match('/%(?![0-9a-f]{2})|%(?:[01][0-9a-f]|22|25|3c|3e|5c|60|7f)/i', $suffix) !== 1;
     }
 
     /** Respect all local identities, including unpublished, withheld and withdrawn rows. */

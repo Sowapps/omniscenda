@@ -220,6 +220,16 @@ class Command(unittest.TestCase):
         self.assertNotEqual(self.calls[-1][0], home.name)
         self.assertEqual(list((home / "renewals").iterdir()), [])
 
+    def test_a_cut_publication_does_not_block_the_command(self):
+        self.answers = [dict(self.pending("", turn()), phase="reconcile", outcome=dict(status="reconcile", code=503))] * 3
+        self.assertIn("NOT DELIVERED", self.launch()[1])
+        first, self.answers = self.calls[0][0], [self.accepted()]
+        code, out = self.launch()
+        self.assertEqual(code, 0, out)
+        self.assertIn("the earlier publication was cut, a new text starts", out)
+        self.assertNotEqual(self.calls[-1][0], first)
+        self.assertTrue((self.root / "app/var" / first).exists())
+
     def test_an_interrupted_repair_resumes_the_same_text(self):
         self.answers = [dict(phase="research", turns=[turn("failed", 1000, failure="timeout")],
                              editorial=dict(steps=[], retired=[dict(role="author", rejection="selection", turns=[turn()])]))]
