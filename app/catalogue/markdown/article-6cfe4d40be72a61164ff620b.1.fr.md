@@ -1,6 +1,6 @@
 # Titan
 
-[Catalogue](../../../../../README.md) · [Astronomie](../../../../../navigation/astronomie/README.md) · [Système solaire](../../../../../navigation/astronomie/systeme-solaire.md)
+Archive du dépôt · Version 1 · [Version actuelle](../../README.md)
 
 Titan est un satellite naturel de Saturne doté d’une atmosphère dense, principalement composée d’azote. Des lacs et des mers d’hydrocarbures liquides occupent une partie de sa surface. 〔1, 2〕
 
@@ -23,9 +23,4 @@ Le méthane présent dans l’atmosphère se condense en nuages qui donnent parf
 
 ## Articles liés
 
-- [Saturne](../../../../../3d/98/9b/65/article-3d989b659ee06d6d46f38b81/README.md)
-
-## Versions et données
-
-- [Fiche structurée (JSON)](record.json)
-- [Historique (JSON)](history.json)
+- [Saturne](../../../../../../../3d/98/9b/65/article-3d989b659ee06d6d46f38b81/README.md)
