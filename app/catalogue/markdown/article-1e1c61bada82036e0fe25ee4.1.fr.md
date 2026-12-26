@@ -1,6 +1,6 @@
 # Nombre irrationnel
 
-[Catalogue](../../../../../README.md) · [Mathématiques](../../../../../navigation/mathematiques/README.md) · [Nombres](../../../../../navigation/mathematiques/nombres.md)
+Archive du dépôt · Version 1 · [Version actuelle](../../README.md)
 
 Un nombre irrationnel est un nombre réel qui ne peut pas s’écrire comme quotient de deux entiers avec un dénominateur non nul. La racine carrée de deux, notée √2, en est un exemple. C’est le nombre positif dont le carré vaut exactement 2. 〔1, 2〕
 
@@ -23,9 +23,4 @@ En base dix, les décimales d’un irrationnel se poursuivent sans qu’un bloc 
 
 ## Articles liés
 
-- [Nombre réel](../../../../../c8/2c/1b/fc/article-c82c1bfcfc57899acf0aa886/README.md)
-
-## Versions et données
-
-- [Fiche structurée (JSON)](record.json)
-- [Historique (JSON)](history.json)
+- [Nombre réel](../../../../../../../c8/2c/1b/fc/article-c82c1bfcfc57899acf0aa886/README.md)
