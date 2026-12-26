@@ -15,9 +15,11 @@
   "id": "article-8fecfecc01e5fb4f61c413cc",
   "kind": "subject",
   "lang": "fr",
-  "lead": "Le Code de Hammurabi est une stèle de basalte portant un texte de lois en langue paléo-babylonienne, gravé en signes cunéiformes. Le Louvre situe sa fabrication en Mésopotamie sous le règne de Hammurabi, entre 1792 et 1750 avant notre ère.",
+  "lead": "Le Code de Hammurabi est une stèle de basalte portant un texte de lois en langue paléo-babylonienne, gravé en signes cunéiformes. Le Louvre situe sa fabrication en Mésopotamie sous le règne de Hammurabi, entre 1792 et 1750 avant notre ère. Haute de plus de 2,25 mètres, la stèle encadre ses lois d’un prologue et d’un épilogue, et l’usage moderne compte 282 paragraphes de lois. Malgré son nom courant, ce texte n’est pas un code juridique au sens actuel : le Louvre y voit un recueil de jurisprudence, tandis que son rôle réel dans la justice mésopotamienne reste débattu.",
   "leadRefs": [
-    "source-fbb81fca2c5b5e6d55dd8315"
+    "source-fbb81fca2c5b5e6d55dd8315",
+    "source-2de36d919d84dfa506217db0",
+    "source-f6e96839ff08d395e5717f57"
   ],
   "policy": {
     "attribution": "Code de Hammurabi",
@@ -29,7 +31,7 @@
   },
   "published": true,
   "relations": [],
-  "revision": 2,
+  "revision": 3,
   "sections": [
     {
       "heading": "Le roi devant Shamash",
@@ -62,6 +64,49 @@
         "source-6a21af02215423fa8bc7a0ee"
       ],
       "text": "Dans l’épilogue, un plaignant qui a subi un tort se présente devant l’image du roi et consulte l’inscription pour comprendre son affaire. La scène donne un exemple du public auquel le texte s’adresse et du rôle de garant de la justice que le roi y revendique. L’inscription et sa présentation éclairent cet usage prévu. Elles laissent ouvertes la question de sa lecture effective par chaque justiciable et celle de l’application systématique des décisions par les tribunaux."
+    },
+    {
+      "heading": "Un texte en trois parties",
+      "refs": [
+        "source-914fa5e1e5b576953baf0f68",
+        "source-2de36d919d84dfa506217db0",
+        "source-f6e96839ff08d395e5717f57"
+      ],
+      "text": "Le prologue présente Hammurabi comme un souverain choisi par les dieux. Dans la traduction anglaise de Harper, les dieux Anu et Bel l’appellent à faire régner la justice dans le pays et à empêcher les forts d’opprimer les faibles. Le roi énumère ensuite ses bienfaits envers des villes et leurs temples. C’est donc le portrait qu’il veut donner de lui-même, et non un bilan neutre de son règne.\n\nViennent ensuite les lois, qui occupent la plus grande partie de l’inscription. Elles partent en général d’une situation précise, introduite par « si », puis indiquent la solution ou la peine. Ainsi, si un homme coupe un arbre dans le verger d’un autre sans l’accord du propriétaire, il doit payer une demi-mine d’argent, la mine étant une unité de poids. Le Louvre rapproche cette construction de celle des traités de divination et de médecine.\n\nL’épilogue loue de nouveau la droiture du roi. Il demande aussi aux souverains futurs de respecter les lois inscrites et de ne pas les modifier, et de nombreuses malédictions appuient cette demande."
+    },
+    {
+      "heading": "Des peines inégales selon la victime",
+      "refs": [
+        "source-c2c3f1a5fc9a35900a5968de",
+        "source-914fa5e1e5b576953baf0f68"
+      ],
+      "text": "La réciprocité ne vaut plus lorsque la victime est d’un autre rang. Pour un œil crevé ou un os cassé, l’auteur paie 60 sicles d’argent, le sicle étant une unité de poids, si la victime est un muškēnum. Si elle est l’esclave d’un awīlum, il paie la moitié de la valeur de cet esclave. Le mot awīlum signifie « homme » et désigne dans ces lois la personne la mieux protégée. Une étude de la revue Droit et cultures traduit muškēnum par « homme ordinaire », alors que Harper écrit « homme libre » en anglais.\n\nLa peine peut aussi frapper quelqu’un d’autre que le fautif. Si une personne saisie pour dette meurt de mauvais traitements ou de négligence chez le créancier et qu’il s’agit du fils d’un homme, c’est le fils du créancier qui est mis à mort. S’il s’agit d’un serviteur, le créancier paie un tiers de mine d’argent et perd la somme prêtée.\n\nCes écarts ont longtemps fait croire à une société divisée en trois classes, avec des « semi-libres » entre les libres et les esclaves. Selon la même étude, des textes publiés plus récemment ont conduit à abandonner cette idée. Elle propose, à titre d’hypothèse, que l’awīlum soit ici le Babylonien et le muškēnum l’homme libre d’une autre ville. Elle note aussi que les actes juridiques postérieurs au Code ne reprennent pas cette distinction."
+    },
+    {
+      "heading": "Pourquoi le mot « code » est discuté",
+      "refs": [
+        "source-2de36d919d84dfa506217db0",
+        "source-f6e96839ff08d395e5717f57",
+        "source-8aca124d4f51318bae5d5ec5"
+      ],
+      "text": "Le Louvre décrit les lois comme des jugements rendus par Hammurabi. L’université de Münster signale toutefois que les chercheurs ne s’accordent pas sur l’importance de l’inscription pour la pratique judiciaire.\n\nL’article anglophone de Wikipédia, qui résume ce débat, expose les principaux arguments. Aucun document juridique mésopotamien connu ne renverrait explicitement au Code. Deux textes mentionnent seulement des prescriptions figurant sur « une stèle », sans que le lien soit établi. De nombreux jugements de l’époque paléo-babylonienne contrediraient même ses dispositions. Enfin, des domaines importants manquent : le travail des bergers, vital pour l’économie babylonienne, est presque absent.\n\nUne autre lecture rapproche donc le texte des ouvrages savants mésopotamiens, comme les listes de présages. On y fait varier un cas pour en produire un autre. L’inscription serait alors un traité sur la justice plutôt qu’une loi à appliquer telle quelle. Cette lecture n’est pas une certitude. Le silence des documents affaiblit l’idée d’une loi appliquée par les juges, mais il ne suffit pas à prouver que le texte n’a eu aucune influence sur eux."
+    },
+    {
+      "heading": "Un butin de guerre emporté en Élam",
+      "refs": [
+        "source-2de36d919d84dfa506217db0",
+        "source-f6e96839ff08d395e5717f57",
+        "source-8aca124d4f51318bae5d5ec5"
+      ],
+      "text": "Suse, où la stèle a été retrouvée, n’appartenait pas au cœur du royaume de Hammurabi : c’était la capitale de l’Élam, dans l’Iran actuel. Le roi élamite Shutruk-Nahhunte y a rapporté le monument comme butin, plusieurs siècles après sa fabrication. Le Louvre situe son règne vers 1185–1160 avant notre ère, l’université de Münster vers 1185–1155.\n\nL’emplacement d’origine n’est pas connu avec certitude. L’université de Münster juge probable que la stèle se dressait à Sippar, dans le sanctuaire de Shamash, dieu du Soleil et de la justice.\n\nLe monument a été retrouvé en trois morceaux et une partie des lois y a été effacée. Selon une hypothèse de l’assyriologue Scheil, rapportée par Wikipédia, Shutruk-Nahhunte aurait fait supprimer plusieurs colonnes pour y inscrire son propre texte. D’autres copies antiques permettent de rétablir une grande partie du passage perdu. Les 282 paragraphes de la numérotation moderne ne se lisent donc pas tous sur la stèle du Louvre."
+    },
+    {
+      "heading": "Recueils antérieurs, copies et postérité",
+      "refs": [
+        "source-8aca124d4f51318bae5d5ec5",
+        "source-c2c3f1a5fc9a35900a5968de"
+      ],
+      "text": "Le Code n’est pas le plus ancien recueil de lois mésopotamien, même s’il a été le premier retrouvé. Les recueils attribués au roi Ur-Nammu et au roi Lipit-Ishtar, ainsi que les lois de la ville d’Eshnunna, lui sont antérieurs. Celles d’Eshnunna ne le précèdent que de quelques dizaines d’années. Selon la synthèse de Wikipédia, les cas traités et la langue de ces recueils ressemblent beaucoup aux siens. Une influence est donc plausible, sans être démontrée.\n\nLe texte a aussi circulé loin de la stèle. La même synthèse compte plus de 50 manuscrits, trouvés notamment à Babylone, Ninive, Nippur et Sippar. Les apprentis scribes l’ont copié et étudié pendant plus d’un millénaire. Cette longue vie scolaire montre son prestige, mais ne prouve pas que des juges s’en servaient encore.\n\nLa formule « œil pour œil » évoque enfin la Bible. Le livre de l’Exode contient des dispositions proches, par exemple sur le bœuf qui tue un homme. Certains auteurs défendent un emprunt direct au Code. Selon Wikipédia, l’opinion dominante explique plutôt ces ressemblances par un héritage de traditions communes."
     }
   ],
   "slug": "article-8fecfecc01e5fb4f61c413cc",
@@ -110,6 +155,81 @@
       },
       "title": "Yale Law School · Avalon Project, Code of Hammurabi · Relevé documentaire du 22 décembre 2026",
       "url": ""
+    },
+    {
+      "edition": "web-e47c0f1158beaba9 · 2026-12-26 · c76ea37bdb7c3ebef2d80ca253777e9d032aacac8dc5ac37f1622740ac2f892b",
+      "id": "source-2de36d919d84dfa506217db0",
+      "locator": "https://www.louvre.fr/en/the-code-of-hammurabi",
+      "policy": {
+        "attribution": "The Code of Hammurabi · web-e47c0f1158beaba9 · 2026-12-26 · c76ea37bdb7c3ebef2d80ca253777e9d032aacac8dc5ac37f1622740ac2f892b",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "The Code of Hammurabi · web-e47c0f1158beaba9 · 2026-12-26 · c76ea37bdb7c3ebef2d80ca253777e9d032aacac8dc5ac37f1622740ac2f892b",
+      "url": "https://www.louvre.fr/en/the-code-of-hammurabi"
+    },
+    {
+      "edition": "web-c11d2e15874bcac8 · 2026-12-26 · 77265a205b4acd3aa7f07cd1250b1dc74fef9de94bde17e442c8e0f1fa342b0b",
+      "id": "source-f6e96839ff08d395e5717f57",
+      "locator": "https://www.uni-muenster.de/Altoriental/institut/sammlung/foyer/Kodex_Hammurapi.html",
+      "policy": {
+        "attribution": "Kodex Hammurapi · web-c11d2e15874bcac8 · 2026-12-26 · 77265a205b4acd3aa7f07cd1250b1dc74fef9de94bde17e442c8e0f1fa342b0b",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Kodex Hammurapi · web-c11d2e15874bcac8 · 2026-12-26 · 77265a205b4acd3aa7f07cd1250b1dc74fef9de94bde17e442c8e0f1fa342b0b",
+      "url": "https://www.uni-muenster.de/Altoriental/institut/sammlung/foyer/Kodex_Hammurapi.html"
+    },
+    {
+      "edition": "web-c71eb2d7b849ee30 · 2026-12-26 · 05f45dedd27a30e520487b5d51c04b86eb8403abd3c03403875660d064a724e6",
+      "id": "source-914fa5e1e5b576953baf0f68",
+      "locator": "https://en.wikisource.org/wiki/The_Code_of_Hammurabi_(Harper_translation)",
+      "policy": {
+        "attribution": "The Code of Hammurabi (Harper translation) - Wikisource, the free online library · web-c71eb2d7b849ee30 · 2026-12-26 · 05f45dedd27a30e520487b5d51c04b86eb8403abd3c03403875660d064a724e6",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "The Code of Hammurabi (Harper translation) - Wikisource, the free online library · web-c71eb2d7b849ee30 · 2026-12-26 · 05f45dedd27a30e520487b5d51c04b86eb8403abd3c03403875660d064a724e6",
+      "url": "https://en.wikisource.org/wiki/The_Code_of_Hammurabi_(Harper_translation)"
+    },
+    {
+      "edition": "web-2ce41dacff266740 · 2026-12-26 · 1d010bf449225ddc3dae551cba4df489a33fab79708d253471af8a5b89b2473e",
+      "id": "source-c2c3f1a5fc9a35900a5968de",
+      "locator": "https://journals.openedition.org/droitcultures/3525",
+      "policy": {
+        "attribution": "OpenEdition Search · web-2ce41dacff266740 · 2026-12-26 · 1d010bf449225ddc3dae551cba4df489a33fab79708d253471af8a5b89b2473e",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "OpenEdition Search · web-2ce41dacff266740 · 2026-12-26 · 1d010bf449225ddc3dae551cba4df489a33fab79708d253471af8a5b89b2473e",
+      "url": "https://journals.openedition.org/droitcultures/3525"
+    },
+    {
+      "edition": "web-50db8dff27d7c1dd · 2026-12-26 · 1e74345d6f4626b812b581e959f62813d50c3ccc1247af0e90ff1097c4b72497",
+      "id": "source-8aca124d4f51318bae5d5ec5",
+      "locator": "https://en.wikipedia.org/wiki/Code_of_Hammurabi",
+      "policy": {
+        "attribution": "Code of Hammurabi - Wikipedia · web-50db8dff27d7c1dd · 2026-12-26 · 1e74345d6f4626b812b581e959f62813d50c3ccc1247af0e90ff1097c4b72497",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Code of Hammurabi - Wikipedia · web-50db8dff27d7c1dd · 2026-12-26 · 1e74345d6f4626b812b581e959f62813d50c3ccc1247af0e90ff1097c4b72497",
+      "url": "https://en.wikipedia.org/wiki/Code_of_Hammurabi"
     }
   ],
   "title": "Code de Hammurabi",
