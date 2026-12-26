@@ -4,10 +4,12 @@
   "id": "article-cb9b5a37da449cd6e6eb40b0",
   "kind": "subject",
   "lang": "fr",
-  "lead": "L’Accord de Paris sur le climat est un traité international qui organise la réponse collective au changement climatique. Le 12 décembre 2015, lors de la conférence des Nations unies sur le climat réunie dans l’agglomération parisienne, les 195 États participants et l’Union européenne ont adopté le texte par consensus. L’accord est entré en vigueur le 4 novembre 2016. Il vise à maintenir la hausse de la température moyenne mondiale nettement en dessous de 2 °C par rapport aux niveaux préindustriels et à poursuivre les efforts pour la limiter à 1,5 °C. Il couvre la réduction des émissions, l’adaptation aux effets du changement climatique et le financement de ces actions.",
+  "lead": "L’Accord de Paris sur le climat est un traité international qui organise la réponse collective au changement climatique. Le 12 décembre 2015, lors de la conférence des Nations unies sur le climat réunie dans l’agglomération parisienne, les 195 États participants et l’Union européenne ont adopté le texte par consensus. L’accord est entré en vigueur le 4 novembre 2016. Il vise à maintenir la hausse de la température moyenne mondiale nettement en dessous de 2 °C par rapport aux niveaux préindustriels et à poursuivre les efforts pour la limiter à 1,5 °C. Il couvre la réduction des émissions, l’adaptation aux effets du changement climatique et le financement de ces actions. Les États-Unis en sont sortis le 27 janvier 2026, pour la deuxième fois, tandis que presque tous les autres pays y restent engagés. Selon le rapport 2026 du Programme des Nations unies pour l’environnement (PNUE), même si toutes les contributions nationales étaient pleinement appliquées, le réchauffement atteindrait 2,6 °C au cours du siècle, au-delà de l’objectif commun.",
   "leadRefs": [
     "source-d32f6adefcdc571e235833b6",
-    "source-bc07032ede94e9789bb9b03d"
+    "source-bc07032ede94e9789bb9b03d",
+    "source-1ed48cb19dc6cd83ae2164df",
+    "source-9377351625be92efad98f368"
   ],
   "policy": {
     "attribution": "Accord de Paris sur le climat",
@@ -19,7 +21,7 @@
   },
   "published": true,
   "relations": [],
-  "revision": 1,
+  "revision": 2,
   "sections": [
     {
       "heading": "Du protocole de Kyoto à Paris",
@@ -61,6 +63,49 @@
         "source-95a6a824220df691e78a3f54"
       ],
       "text": "Pour apprécier l’écart entre les engagements nationaux et les réductions nécessaires, il faut pouvoir comparer les inventaires nationaux d’émissions et les trajectoires calculées par les modèles climatiques. L’étude « Aligning climate scenarios to emissions inventories shifts global benchmarks » montre que ces deux ensembles ne comptabilisent pas de la même façon les absorptions de carbone par les terres. Harmoniser les conventions peut modifier les niveaux d’émissions auxquels comparer les engagements, sans changer le réchauffement associé aux trajectoires modélisées. Selon l’article « Global up-to date emissions using the EDGAR Fast-Track methodology », l’inventaire EDGAR de la Commission européenne fournit des estimations d’émissions indépendantes des déclarations nationales et disponibles plus rapidement, qui complètent ces déclarations. L’article décrit la méthode d’EDGAR et ne constitue pas une validation externe de ses estimations. L’inventaire ne couvre pas l’utilisation des terres, les changements d’affectation des terres ni la foresterie."
+    },
+    {
+      "heading": "Force juridique et contrôle",
+      "refs": [
+        "source-1ed48cb19dc6cd83ae2164df",
+        "source-64f97154426c05603817f36e"
+      ],
+      "text": "L’accord est un traité juridiquement contraignant, mais toutes ses dispositions n’ont pas la même force. Certaines sont formulées comme des obligations : chaque partie doit préparer, communiquer et tenir à jour ses contributions successives, puis prendre des mesures dans son propre pays en vue d’en réaliser les objectifs. D’autres sont rédigées comme des recommandations. Ainsi, les pays développés devraient continuer à montrer la voie en se fixant des objectifs de réduction en valeur absolue pour l’ensemble de leur économie, et les pays en développement sont encouragés à s’en rapprocher avec le temps, selon leur situation. Le contrôle suit la même logique. Un comité d’experts est chargé de faciliter l’application du traité ; il doit agir de façon transparente, sans confrontation ni sanction, en tenant compte des capacités de chaque pays. Le cadre de transparence doit lui aussi respecter la souveraineté nationale et ne pas punir. Une partie qui manque l’objectif qu’elle s’est donné ne s’expose donc pas à une pénalité prononcée par ce comité. On peut en déduire que l’accord repose davantage sur la publicité des engagements et sur la coopération que sur la contrainte."
+    },
+    {
+      "heading": "Participation et retrait américain",
+      "refs": [
+        "source-64f97154426c05603817f36e",
+        "source-1ed48cb19dc6cd83ae2164df",
+        "source-8730dddb131927f0b7712751",
+        "source-627dee55c559fd17673b2e67"
+      ],
+      "text": "L’adoption du texte ne suffisait pas à le rendre applicable. Il fallait qu’au moins 55 parties à la convention des Nations unies sur les changements climatiques, représentant ensemble au moins 55 % des émissions mondiales de gaz à effet de serre, selon les estimations, s’y engagent officiellement, par exemple en le ratifiant. Le seuil portait ainsi à la fois sur le nombre de pays et sur leur poids dans les émissions. Une partie peut aussi quitter l’accord. Après la réélection de Donald Trump, les États-Unis ont notifié leur retrait aux Nations unies en janvier 2025. Comme ce départ prend effet un an après la notification, le pays est sorti le 27 janvier 2026. C’était son second retrait : selon Wikipédia, le premier avait pris effet le 4 novembre 2020 et le pays était revenu dans l’accord le 19 février 2021. Selon The Brussels Times, qui rapporte le départ de 2026, Washington a aussi décidé de quitter la convention des Nations unies sur les changements climatiques, socle des traités mondiaux sur le climat. Presque tous les autres pays restent engagés dans l’accord. L’effet du retrait sur le climat ne peut être qu’estimé. Le PNUE, en 2025, et le Climate Action Tracker, une collaboration entre deux instituts de recherche citée par le journal, l’évaluent tous deux à 0,1 °C de réchauffement supplémentaire. Il s’agit d’une projection, non d’un effet déjà observé."
+    },
+    {
+      "heading": "Qui finance l’action climatique",
+      "refs": [
+        "source-64f97154426c05603817f36e",
+        "source-3de53811ee2d738247a0abcc",
+        "source-7c027d0cb80a44b44d299cc5",
+        "source-64fe287135877689667e956b"
+      ],
+      "text": "L’accord oblige les pays développés à fournir des ressources financières aux pays en développement, pour réduire les émissions comme pour s’adapter. Ils doivent aussi communiquer tous les deux ans des informations sur ces financements, y compris, quand elles existent, les sommes publiques prévues. Les autres pays qui apportent une aide sont seulement encouragés à faire de même. La disposition qui crée cette obligation n’indique aucun montant : les objectifs chiffrés viennent d’engagements distincts. Le premier, pris à Copenhague en 2009, avant l’accord de Paris, portait sur 100 milliards de dollars par an d’ici à 2020. À la COP29, la conférence annuelle des Nations unies sur le climat, tenue à Bakou en 2024, les pays ont convenu de porter ce soutien à au moins 300 milliards de dollars par an d’ici à 2035. Selon l’organisation World Resources Institute (WRI), cette somme comprend des fonds publics et les financements privés que ces fonds publics permettent de mobiliser. D’après la présentation qu’en fait l’Imperial College London, mille milliards de dollars par an supplémentaires devraient venir d’autres sources, dont l’investissement privé. Des représentants de l’Inde et du Nigeria ont aussitôt jugé dérisoire le montant de 300 milliards. Les pays en développement invoquent la responsabilité historique des pays riches, à l’origine, selon eux, de la plus grande part des émissions passées de carbone. Michael Wilkins, spécialiste de la finance climatique à l’Imperial College London, y voit un petit pas décevant, mais dans la bonne direction. La cible de 100 milliards n’avait elle-même été atteinte pour la première fois qu’en 2022, deux ans après l’échéance, selon l’Organisation de coopération et de développement économiques (OCDE), citée par le WRI. Les nouveaux montants sont des objectifs, non des sommes déjà versées, et ils n’indiquent pas à eux seuls la part des dons et celle des prêts à rembourser."
+    },
+    {
+      "heading": "Échanges de réductions entre pays",
+      "refs": [
+        "source-64f97154426c05603817f36e"
+      ],
+      "text": "L’accord permet à des pays de coopérer pour réaliser leurs contributions. Une réduction d’émissions obtenue dans un pays peut être transférée à un autre, qui l’utilise pour atteindre son propre objectif. Le procédé comporte un risque : si le pays d’origine et le pays acquéreur comptaient tous deux la même réduction, le progrès affiché dépasserait le progrès réel. Le traité encadre donc ces transferts. Ils sont volontaires et doivent être autorisés par les parties concernées. Celles-ci doivent favoriser le développement durable, veiller à l’intégrité environnementale, c’est-à-dire à ce que l’échange ne se fasse pas au détriment du climat, et tenir une comptabilité rigoureuse qui évite notamment le double comptage. Le texte renvoie à des directives que les parties adoptent ensemble. Ces échanges ne dispensent pas un pays d’agir chez lui, puisque chaque partie doit aussi prendre des mesures nationales. Le traité énonce ici des principes : il ne permet pas, à lui seul, de savoir si les transferts réalisés correspondent à des réductions réelles."
+    },
+    {
+      "heading": "Résultats et dépassement attendu",
+      "refs": [
+        "source-8730dddb131927f0b7712751",
+        "source-9377351625be92efad98f368"
+      ],
+      "text": "Les perspectives se sont améliorées depuis l’adoption de l’accord, mais elles restent éloignées de son objectif. Selon le PNUE, les projections de réchauffement se situaient alors entre 3 et 3,5 °C. Dans son rapport de 2025, il les estimait pour ce siècle entre 2,3 et 2,5 °C si toutes les contributions nationales étaient pleinement appliquées, et jusqu’à 2,8 °C avec les seules politiques en place. Son rapport de 2026 retient 2,6 °C en cas d’application complète des contributions. Ces chiffres varient avec les engagements, mais aussi avec les méthodes de calcul ; ils ne mesurent pas l’effet propre de l’accord. Le PNUE signale aussi l’essor des énergies renouvelables et des politiques climatiques qui ont réduit les émissions en de nombreux endroits. À l’échelle mondiale, les émissions ont pourtant encore augmenté de 2,3 % en 2024, pour atteindre 57,7 milliards de tonnes d’équivalent CO2, une unité qui additionne les différents gaz à effet de serre. Le PNUE constatait en 2025 que les pays n’étaient pas en voie d’atteindre leurs contributions pour 2030. Il prévoit que le réchauffement dépassera 1,5 °C, un niveau apprécié sur une moyenne de plusieurs décennies et non sur une seule année chaude. L’enjeu devient alors de limiter l’ampleur et la durée de ce dépassement. Le scénario de plus faible dépassement étudié dans le rapport de 2026 prévoit un pic de 1,7 à 1,8 °C vers le milieu du siècle, puis un retour à 1,5 °C ou moins d’ici à 2100, avec environ 50 % de chances d’y parvenir. Il faudrait pour cela réduire les émissions mondiales de 45 % d’ici à 2035 par rapport à 2025, alors que les contributions nationales, même pleinement appliquées, n’apporteraient qu’une baisse de 11 à 15 %. Il faudrait aussi retirer de plus en plus de CO2 de l’atmosphère, par des méthodes que le PNUE juge incertaines, risquées et coûteuses."
     }
   ],
   "slug": "article-cb9b5a37da449cd6e6eb40b0",
@@ -124,6 +169,126 @@
       },
       "title": "Global up-to date emissions using the EDGAR Fast-Track methodology · PMC12267624 · 2026-12-26 · 2b7c60a83b3eab0296866d2e4a9f72336a5fb5eab67e5c66b1024484daf93d88",
       "url": ""
+    },
+    {
+      "edition": "web-db686c4367d77681 · 2026-12-26 · b7773395cd4d44fac38210e64572b4ef4d079ea51d935a912296fb96b0f9a839",
+      "id": "source-1ed48cb19dc6cd83ae2164df",
+      "locator": "https://www.brusselstimes.com/1934812/us-leaves-paris-climate-agreement-again-despite-being-worlds-2nd-largest-emitter",
+      "policy": {
+        "attribution": "US leaves Paris climate agreement again, despite being world's 2nd largest emitter · web-db686c4367d77681 · 2026-12-26 · b7773395cd4d44fac38210e64572b4ef4d079ea51d935a912296fb96b0f9a839",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "US leaves Paris climate agreement again, despite being world's 2nd largest emitter · web-db686c4367d77681 · 2026-12-26 · b7773395cd4d44fac38210e64572b4ef4d079ea51d935a912296fb96b0f9a839",
+      "url": "https://www.brusselstimes.com/1934812/us-leaves-paris-climate-agreement-again-despite-being-worlds-2nd-largest-emitter"
+    },
+    {
+      "edition": "web-0c237dbe6593a1db · 2026-12-26 · fe37793d4dd2cd12e9eb2c1aaf6d86ca3cd42d22e418f04723051fb0f05999a9",
+      "id": "source-9377351625be92efad98f368",
+      "locator": "https://www.unep.org/en/publications/report/emissions-gap-report-2026",
+      "policy": {
+        "attribution": "Emissions Gap Report 2026 | UNEP - UN Environment Programme · web-0c237dbe6593a1db · 2026-12-26 · fe37793d4dd2cd12e9eb2c1aaf6d86ca3cd42d22e418f04723051fb0f05999a9",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Emissions Gap Report 2026 | UNEP - UN Environment Programme · web-0c237dbe6593a1db · 2026-12-26 · fe37793d4dd2cd12e9eb2c1aaf6d86ca3cd42d22e418f04723051fb0f05999a9",
+      "url": "https://www.unep.org/en/publications/report/emissions-gap-report-2026"
+    },
+    {
+      "edition": "web-f8423447ac16c188 · 2026-12-26 · 98c70bca44a2a046ccaf3d2e4801df4530f98a3a3a2d2416f43976c6224b600b",
+      "id": "source-64f97154426c05603817f36e",
+      "locator": "https://en.wikisource.org/wiki/Paris_Agreement",
+      "policy": {
+        "attribution": "Paris Agreement - Wikisource, the free online library · web-f8423447ac16c188 · 2026-12-26 · 98c70bca44a2a046ccaf3d2e4801df4530f98a3a3a2d2416f43976c6224b600b",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Paris Agreement - Wikisource, the free online library · web-f8423447ac16c188 · 2026-12-26 · 98c70bca44a2a046ccaf3d2e4801df4530f98a3a3a2d2416f43976c6224b600b",
+      "url": "https://en.wikisource.org/wiki/Paris_Agreement"
+    },
+    {
+      "edition": "web-ab88ed594803c686 · 2026-12-26 · 9ec08be1dbd0b039b80595264db5eb83c6837b096f1ff272cfe760429f6fb846",
+      "id": "source-8730dddb131927f0b7712751",
+      "locator": "https://www.unep.org/en/news-and-stories/press-release/new-climate-pledges-only-slightly-lower-dangerous-global-warming",
+      "policy": {
+        "attribution": "New climate pledges only slightly lower dangerous global warming projections | UNEP - UN Environment Programme · web-ab88ed594803c686 · 2026-12-26 · 9ec08be1dbd0b039b80595264db5eb83c6837b096f1ff272cfe760429f6fb846",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "New climate pledges only slightly lower dangerous global warming projections | UNEP - UN Environment Programme · web-ab88ed594803c686 · 2026-12-26 · 9ec08be1dbd0b039b80595264db5eb83c6837b096f1ff272cfe760429f6fb846",
+      "url": "https://www.unep.org/en/news-and-stories/press-release/new-climate-pledges-only-slightly-lower-dangerous-global-warming"
+    },
+    {
+      "edition": "web-89504899631b86d3 · 2026-12-26 · a46eda8996b881f47709a773eeda1340b35ecce4117c1ae5b4efc17c818a48b9",
+      "id": "source-627dee55c559fd17673b2e67",
+      "locator": "https://en.wikipedia.org/wiki/United_States_and_the_Paris_Agreement",
+      "policy": {
+        "attribution": "United States and the Paris Agreement - Wikipedia · web-89504899631b86d3 · 2026-12-26 · a46eda8996b881f47709a773eeda1340b35ecce4117c1ae5b4efc17c818a48b9",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "United States and the Paris Agreement - Wikipedia · web-89504899631b86d3 · 2026-12-26 · a46eda8996b881f47709a773eeda1340b35ecce4117c1ae5b4efc17c818a48b9",
+      "url": "https://en.wikipedia.org/wiki/United_States_and_the_Paris_Agreement"
+    },
+    {
+      "edition": "web-b7cb8117eb981214 · 2026-12-26 · 64ffd5e2ec39b4fd2c48e2996194494fbcf800f7aa8b4dcc1e6fcf5654bc4031",
+      "id": "source-3de53811ee2d738247a0abcc",
+      "locator": "https://www.imperial.ac.uk/news/258633/cop29s-300bn-climate-pledge-disappointingly-small/",
+      "policy": {
+        "attribution": "COP29's $300bn climate pledge a 'disappointingly small step in right direction' | Imperial News | Imperial College London · web-b7cb8117eb981214 · 2026-12-26 · 64ffd5e2ec39b4fd2c48e2996194494fbcf800f7aa8b4dcc1e6fcf5654bc4031",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "COP29's $300bn climate pledge a 'disappointingly small step in right direction' | Imperial News | Imperial College London · web-b7cb8117eb981214 · 2026-12-26 · 64ffd5e2ec39b4fd2c48e2996194494fbcf800f7aa8b4dcc1e6fcf5654bc4031",
+      "url": "https://www.imperial.ac.uk/news/258633/cop29s-300bn-climate-pledge-disappointingly-small/"
+    },
+    {
+      "edition": "web-f460f8cda9ae60d8 · 2026-12-26 · a9ac1a4c094f9e56824a6524d15449e767969bdda7436f1bb2009fd6784795f2",
+      "id": "source-7c027d0cb80a44b44d299cc5",
+      "locator": "https://www.wri.org/insights/cop29-outcomes-next-steps",
+      "policy": {
+        "attribution": "COP29 Outcomes: Unpacking the NCQG and More | World Resources Institute · web-f460f8cda9ae60d8 · 2026-12-26 · a9ac1a4c094f9e56824a6524d15449e767969bdda7436f1bb2009fd6784795f2",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "COP29 Outcomes: Unpacking the NCQG and More | World Resources Institute · web-f460f8cda9ae60d8 · 2026-12-26 · a9ac1a4c094f9e56824a6524d15449e767969bdda7436f1bb2009fd6784795f2",
+      "url": "https://www.wri.org/insights/cop29-outcomes-next-steps"
+    },
+    {
+      "edition": "web-f61bcb3630f6b2db · 2026-12-26 · a7be9fa4ed8c91971638034d857147e102e2848342b6878e1c61dab883bd7b21",
+      "id": "source-64fe287135877689667e956b",
+      "locator": "https://www.wri.org/insights/ncqg-key-elements",
+      "policy": {
+        "attribution": "What Could the New Climate Finance Goal (NCQG) Look Like? | World Resources Institute · web-f61bcb3630f6b2db · 2026-12-26 · a7be9fa4ed8c91971638034d857147e102e2848342b6878e1c61dab883bd7b21",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "What Could the New Climate Finance Goal (NCQG) Look Like? | World Resources Institute · web-f61bcb3630f6b2db · 2026-12-26 · a7be9fa4ed8c91971638034d857147e102e2848342b6878e1c61dab883bd7b21",
+      "url": "https://www.wri.org/insights/ncqg-key-elements"
     }
   ],
   "title": "Accord de Paris sur le climat",
