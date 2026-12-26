@@ -16,9 +16,13 @@
     "id": "article-6a90db1ad56111a67a3a5807",
     "kind": "subject",
     "lang": "fr",
-    "lead": "Dans le plan euclidien, le rectangle se définit comme un quadrilatère dont les quatre angles sont droits. Ses côtés opposés ont la même longueur deux à deux.",
+    "lead": "Dans le plan euclidien, le rectangle se définit comme un quadrilatère dont les quatre angles sont droits. Ses côtés opposés ont la même longueur deux à deux. C’est un parallélogramme particulier, dont les côtés voisins sont perpendiculaires. Déjà présent dans les Éléments d’Euclide, traité de géométrie de la Grèce antique, il n’existe plus sous cette définition dans la géométrie hyperbolique, l’une des géométries non euclidiennes.",
     "leadRefs": [
-      "source-3e0d94b31fd7cf7d2c1267dd"
+      "source-3e0d94b31fd7cf7d2c1267dd",
+      "source-1cfb22cd2493a58d07d92582",
+      "source-d18bc136a4547e04218348b7",
+      "source-f230835b519f24f9e902a80e",
+      "source-52dc9b20bf05a2d2cad4ead3"
     ],
     "policy": {
       "attribution": "Rectangle",
@@ -30,7 +34,7 @@
     },
     "published": true,
     "relations": [],
-    "revision": 1,
+    "revision": 2,
     "sections": [
       {
         "heading": "Longueurs et aire",
@@ -47,6 +51,50 @@
           "source-3e0d94b31fd7cf7d2c1267dd"
         ],
         "text": "Les deux diagonales ont la même longueur, √(a² + b²), la racine carrée de la somme des carrés de a et b. Les quatre sommets se trouvent sur un même cercle, dont le rayon vaut la moitié de cette longueur."
+      },
+      {
+        "heading": "Critères et symétries",
+        "refs": [
+          "source-1225529ffcd9ee75c2ae78d0",
+          "source-1cfb22cd2493a58d07d92582"
+        ],
+        "text": "Il n’est pas nécessaire de vérifier les quatre angles pour reconnaître un rectangle : un quadrilatère qui a trois angles droits en est un. Si l’on sait déjà que la figure est un parallélogramme, un seul angle droit suffit.\n\nLes diagonales fournissent un autre critère. Un quadrilatère est un rectangle si ses diagonales ont à la fois le même milieu et la même longueur. Les deux conditions comptent. Des diagonales égales qui ne se coupent pas en leur milieu ne donnent pas un rectangle. À l’inverse, dans un parallélogramme qui n’est pas un rectangle, les diagonales ont le même milieu, mais des longueurs différentes.\n\nLe point où les diagonales se croisent est le centre de symétrie du rectangle : un demi-tour autour de ce point replace la figure sur elle-même. Le rectangle a aussi deux axes de symétrie, les droites qui coupent perpendiculairement deux côtés opposés en leur milieu. Quand il n’est pas carré, ses diagonales ne sont pas des axes de symétrie : si on le plie le long de l’une d’elles, les deux moitiés ne se recouvrent pas. Dans un carré, qui est aussi un losange, les diagonales sont des axes supplémentaires."
+      },
+      {
+        "heading": "Périmètre et aire maximale",
+        "refs": [
+          "source-0f43b84c94a1fa9c390d7dcf",
+          "source-1cfb22cd2493a58d07d92582",
+          "source-2043855d09767296c8348998"
+        ],
+        "text": "Le périmètre, c’est-à-dire la longueur totale du contour, vaut 2a + 2b. Il ne détermine pas l’aire à lui seul : des rectangles de même périmètre peuvent avoir des aires différentes. Parmi eux, c’est le carré qui a la plus grande aire. Plus les deux dimensions s’écartent l’une de l’autre, plus l’aire diminue, et elle devient aussi petite que l’on veut lorsqu’un côté se rapproche de zéro.\n\nUne proposition du livre II des Éléments d’Euclide permet de le comprendre par les figures. On coupe un segment en deux parties inégales, qui servent de côtés à un rectangle. L’aire de ce rectangle, augmentée de celle du carré construit sur le segment qui sépare le point de coupe du milieu, est égale à l’aire du carré construit sur la moitié du segment. Le rectangle est donc plus petit que ce dernier carré, et l’écart grandit à mesure que la coupe s’éloigne du milieu. Euclide énonce une égalité entre des aires ; la lecture en termes de maximum en est une conséquence."
+      },
+      {
+        "heading": "Proportions et format du papier",
+        "refs": [
+          "source-1cfb22cd2493a58d07d92582",
+          "source-6eda0f0507b3e7a123f82f9b"
+        ],
+        "text": "La forme d’un rectangle dépend du rapport entre son grand et son petit côté, et non de sa taille. Deux rectangles qui ont le même rapport sont semblables : l’un est un agrandissement, une réduction ou une copie de l’autre.\n\nLes feuilles de papier de la série A en donnent un exemple courant. Leur format repose sur une exigence : une feuille coupée en deux au milieu de son grand côté doit donner deux feuilles de même forme que la première. Un seul rapport convient, √2, la racine carrée de deux. La série part d’un format idéal, A0, dont l’aire est d’un mètre carré, et chaque format suivant s’obtient en divisant l’aire par deux.\n\nLes dimensions réelles sont arrondies au millimètre. Une feuille A4 mesure ainsi 210 mm sur 297 mm, ce qui approche le rapport √2 sans lui être exactement égal. Cette propriété tient à ce rapport précis : un rectangle d’une autre forme, coupé de la même manière, ne donne pas deux rectangles semblables à lui."
+      },
+      {
+        "heading": "Le rectangle chez Euclide",
+        "refs": [
+          "source-1cfb22cd2493a58d07d92582",
+          "source-d18bc136a4547e04218348b7",
+          "source-f230835b519f24f9e902a80e",
+          "source-2043855d09767296c8348998"
+        ],
+        "text": "Le mot « rectangle » vient du latin rectangulus, formé de rectus, « droit », et d’angulus, « angle ». Dans les Éléments, le classement des quadrilatères ne correspond pas tout à fait à l’usage actuel. Une définition du livre I appelle « carré » la figure à angles droits dont tous les côtés sont égaux, et « oblongue » celle qui a des angles droits sans avoir tous ses côtés égaux. Ces deux catégories s’excluent, alors que le carré est aujourd’hui considéré comme un rectangle particulier.\n\nSelon le mathématicien David Joyce, éditeur d’une version commentée du traité, cette séparation s’accorde mal avec la pratique d’Euclide, qui traite ailleurs carrés et rectangles comme des sortes de parallélogrammes. Il rapporte deux hypothèses, sans trancher : les définitions auraient été ajoutées après la rédaction, ou viendraient d’un autre ouvrage, peut-être plus ancien.\n\nLe livre II désigne un rectangle par deux côtés voisins, qui sont dits le « contenir ». Là où l’on écrit aujourd’hui un produit de deux longueurs, Euclide raisonne sur la figure elle-même et compare des aires."
+      },
+      {
+        "heading": "Hors du plan euclidien",
+        "refs": [
+          "source-d18bc136a4547e04218348b7",
+          "source-52dc9b20bf05a2d2cad4ead3",
+          "source-1cfb22cd2493a58d07d92582"
+        ],
+        "text": "L’existence des rectangles dépend de la géométrie choisie. Dans le plan euclidien, les angles d’un triangle ont pour somme deux angles droits. Une diagonale partage un quadrilatère comme le rectangle en deux triangles, ce qui donne quatre angles droits au total, soit 360°.\n\nEn géométrie hyperbolique, la somme des angles d’un quadrilatère est inférieure à 360°. Une figure à quatre angles droits y est donc impossible. On peut s’en approcher avec le quadrilatère de Saccheri : on élève, aux deux extrémités d’une base, deux côtés perpendiculaires de même longueur, puis on relie leurs extrémités. Dans le plan euclidien, on obtient un rectangle. En géométrie hyperbolique, les deux angles du haut restent égaux entre eux, mais ils ne sont pas droits.\n\nLe mot est parfois employé dans un sens plus large. En géométrie sphérique ou hyperbolique, on appelle aussi « rectangles » des figures dont les côtés opposés sont de même longueur et dont les quatre angles sont égaux sans être droits. Elles ne répondent pas à la définition euclidienne."
       }
     ],
     "slug": "article-6a90db1ad56111a67a3a5807",
@@ -65,6 +113,126 @@
         },
         "title": "Wolfram MathWorld · Rectangle · Relevé documentaire du 22 décembre 2026",
         "url": ""
+      },
+      {
+        "edition": "web-193eca0f8ff75da4 · 2026-12-26 · 94f58f4b73e87033103d7ce8ddaaab6f2c4c3d6bdb2b785bff190fd9f17d74c7",
+        "id": "source-1cfb22cd2493a58d07d92582",
+        "locator": "https://en.wikipedia.org/wiki/Rectangle",
+        "policy": {
+          "attribution": "Rectangle - Wikipedia · web-193eca0f8ff75da4 · 2026-12-26 · 94f58f4b73e87033103d7ce8ddaaab6f2c4c3d6bdb2b785bff190fd9f17d74c7",
+          "export": true,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "Rectangle - Wikipedia · web-193eca0f8ff75da4 · 2026-12-26 · 94f58f4b73e87033103d7ce8ddaaab6f2c4c3d6bdb2b785bff190fd9f17d74c7",
+        "url": "https://en.wikipedia.org/wiki/Rectangle"
+      },
+      {
+        "edition": "web-ef253eb5dff1bdee · 2026-12-26 · 344849b6b053dd09002aa64093de8cc13871ef9be4d0762b1be1b782f8a5f2aa",
+        "id": "source-d18bc136a4547e04218348b7",
+        "locator": "https://mathcs.clarku.edu/~djoyce/elements/bookI/bookI.html",
+        "policy": {
+          "attribution": "Euclid's Elements, Book I · web-ef253eb5dff1bdee · 2026-12-26 · 344849b6b053dd09002aa64093de8cc13871ef9be4d0762b1be1b782f8a5f2aa",
+          "export": true,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "Euclid's Elements, Book I · web-ef253eb5dff1bdee · 2026-12-26 · 344849b6b053dd09002aa64093de8cc13871ef9be4d0762b1be1b782f8a5f2aa",
+        "url": "https://mathcs.clarku.edu/~djoyce/elements/bookI/bookI.html"
+      },
+      {
+        "edition": "web-1b7028b6d0c5054c · 2026-12-26 · 9157eea7e10364cc55def1a3fdb69eeeb714c6eaf5b2e11133be2baf23816ac1",
+        "id": "source-f230835b519f24f9e902a80e",
+        "locator": "https://mathcs.clarku.edu/~djoyce/elements/bookII/defII.html",
+        "policy": {
+          "attribution": "Euclid's Elements, Book II, Definitions · web-1b7028b6d0c5054c · 2026-12-26 · 9157eea7e10364cc55def1a3fdb69eeeb714c6eaf5b2e11133be2baf23816ac1",
+          "export": true,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "Euclid's Elements, Book II, Definitions · web-1b7028b6d0c5054c · 2026-12-26 · 9157eea7e10364cc55def1a3fdb69eeeb714c6eaf5b2e11133be2baf23816ac1",
+        "url": "https://mathcs.clarku.edu/~djoyce/elements/bookII/defII.html"
+      },
+      {
+        "edition": "web-6b1535efe859d507 · 2026-12-26 · 96bd8ddae6f2036ab405d769d4c26a9372de993b2da29e3a23a368194fdeef38",
+        "id": "source-52dc9b20bf05a2d2cad4ead3",
+        "locator": "https://books.physics.oregonstate.edu/MNEG/saccheriq.html",
+        "policy": {
+          "attribution": "Saccheri quadrilaterals · web-6b1535efe859d507 · 2026-12-26 · 96bd8ddae6f2036ab405d769d4c26a9372de993b2da29e3a23a368194fdeef38",
+          "export": true,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "Saccheri quadrilaterals · web-6b1535efe859d507 · 2026-12-26 · 96bd8ddae6f2036ab405d769d4c26a9372de993b2da29e3a23a368194fdeef38",
+        "url": "https://books.physics.oregonstate.edu/MNEG/saccheriq.html"
+      },
+      {
+        "edition": "web-9bfad420234210ef · 2026-12-26 · d01cdf45ca880d9087f305a3e29ab074dea0a66c1b68dfbfd5bc541fada8cb08",
+        "id": "source-1225529ffcd9ee75c2ae78d0",
+        "locator": "https://www.schoolmouv.fr/cours/caracteristiques-des-quadrilateres/fiche-de-cours",
+        "policy": {
+          "attribution": "Caractéristiques des quadrilatères : cours 4e - Mathématiques · web-9bfad420234210ef · 2026-12-26 · d01cdf45ca880d9087f305a3e29ab074dea0a66c1b68dfbfd5bc541fada8cb08",
+          "export": true,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "Caractéristiques des quadrilatères : cours 4e - Mathématiques · web-9bfad420234210ef · 2026-12-26 · d01cdf45ca880d9087f305a3e29ab074dea0a66c1b68dfbfd5bc541fada8cb08",
+        "url": "https://www.schoolmouv.fr/cours/caracteristiques-des-quadrilateres/fiche-de-cours"
+      },
+      {
+        "edition": "web-4b5bed194ea2b82f · 2026-12-26 · 68ab75d1545906a1dc1c1917583c2f83b6b622372bbd28bd4f149833ac4a14c3",
+        "id": "source-0f43b84c94a1fa9c390d7dcf",
+        "locator": "https://brilliant.org/wiki/properties-of-rectangles/",
+        "policy": {
+          "attribution": "Properties of Rectangles | Brilliant Math & Science Wiki · web-4b5bed194ea2b82f · 2026-12-26 · 68ab75d1545906a1dc1c1917583c2f83b6b622372bbd28bd4f149833ac4a14c3",
+          "export": true,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "Properties of Rectangles | Brilliant Math & Science Wiki · web-4b5bed194ea2b82f · 2026-12-26 · 68ab75d1545906a1dc1c1917583c2f83b6b622372bbd28bd4f149833ac4a14c3",
+        "url": "https://brilliant.org/wiki/properties-of-rectangles/"
+      },
+      {
+        "edition": "web-e90b43824ed0db06 · 2026-12-26 · 5edbdc5d6c6b8fc0a0c8f2ac9e41552a9191e4ab111b163cae5a1f8b6096b1fa",
+        "id": "source-2043855d09767296c8348998",
+        "locator": "https://mathcs.clarku.edu/~djoyce/elements/bookII/propII5.html",
+        "policy": {
+          "attribution": "Euclid's Elements, Book II, Proposition 5 · web-e90b43824ed0db06 · 2026-12-26 · 5edbdc5d6c6b8fc0a0c8f2ac9e41552a9191e4ab111b163cae5a1f8b6096b1fa",
+          "export": true,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "Euclid's Elements, Book II, Proposition 5 · web-e90b43824ed0db06 · 2026-12-26 · 5edbdc5d6c6b8fc0a0c8f2ac9e41552a9191e4ab111b163cae5a1f8b6096b1fa",
+        "url": "https://mathcs.clarku.edu/~djoyce/elements/bookII/propII5.html"
+      },
+      {
+        "edition": "web-210d0fa93f5ae0e9 · 2026-12-26 · 7278f4880c9a15616ad8b0548992a1f0f747b378d1b8d3f390ada79bddaf41d7",
+        "id": "source-6eda0f0507b3e7a123f82f9b",
+        "locator": "https://raw.org/math/geometry/a-series-paper-aspect-ratio/",
+        "policy": {
+          "attribution": "The Fascinating Geometry Behind A-Series Paper • RAW · web-210d0fa93f5ae0e9 · 2026-12-26 · 7278f4880c9a15616ad8b0548992a1f0f747b378d1b8d3f390ada79bddaf41d7",
+          "export": true,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "The Fascinating Geometry Behind A-Series Paper • RAW · web-210d0fa93f5ae0e9 · 2026-12-26 · 7278f4880c9a15616ad8b0548992a1f0f747b378d1b8d3f390ada79bddaf41d7",
+        "url": "https://raw.org/math/geometry/a-series-paper-aspect-ratio/"
       }
     ],
     "title": "Rectangle",
@@ -77,7 +245,86 @@
       "id": "article-6a90db1ad56111a67a3a5807",
       "op": "correct",
       "revision": 1
+    },
+    {
+      "at": "2026-12-26T11:55:18+00:00",
+      "id": "article-6a90db1ad56111a67a3a5807",
+      "op": "correct",
+      "revision": 2
     }
   ],
-  "versions": []
+  "versions": [
+    {
+      "allowed": true,
+      "facts": [
+        {
+          "id": "measure",
+          "label": "Nombre d’angles droits",
+          "reason": "",
+          "refs": [
+            "source-3e0d94b31fd7cf7d2c1267dd"
+          ],
+          "status": "documented",
+          "value": "4"
+        }
+      ],
+      "id": "article-6a90db1ad56111a67a3a5807",
+      "kind": "subject",
+      "lang": "fr",
+      "lead": "Dans le plan euclidien, le rectangle se définit comme un quadrilatère dont les quatre angles sont droits. Ses côtés opposés ont la même longueur deux à deux.",
+      "leadRefs": [
+        "source-3e0d94b31fd7cf7d2c1267dd"
+      ],
+      "policy": {
+        "attribution": "Rectangle",
+        "export": false,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "published": true,
+      "relations": [],
+      "revision": 1,
+      "sections": [
+        {
+          "heading": "Longueurs et aire",
+          "id": "sec-1",
+          "refs": [
+            "source-3e0d94b31fd7cf7d2c1267dd"
+          ],
+          "text": "On note a et b les longueurs de deux côtés voisins. Elles suffisent à exprimer l’aire du rectangle, qui vaut ab, le produit de ces deux longueurs. Quand a et b sont égales, le rectangle est un carré."
+        },
+        {
+          "heading": "Diagonales et cercle",
+          "id": "sec-2",
+          "refs": [
+            "source-3e0d94b31fd7cf7d2c1267dd"
+          ],
+          "text": "Les deux diagonales ont la même longueur, √(a² + b²), la racine carrée de la somme des carrés de a et b. Les quatre sommets se trouvent sur un même cercle, dont le rayon vaut la moitié de cette longueur."
+        }
+      ],
+      "slug": "article-6a90db1ad56111a67a3a5807",
+      "sources": [
+        {
+          "edition": "Relevé documentaire du 22 décembre 2026",
+          "id": "source-3e0d94b31fd7cf7d2c1267dd",
+          "locator": "https://mathworld.wolfram.com/Rectangle.html — Définition et équations (1) à (3)",
+          "policy": {
+            "attribution": "Wolfram MathWorld · Rectangle · Relevé documentaire du 22 décembre 2026",
+            "export": false,
+            "quote": false,
+            "read": true,
+            "reference": true,
+            "revoked": false
+          },
+          "title": "Wolfram MathWorld · Rectangle · Relevé documentaire du 22 décembre 2026",
+          "url": ""
+        }
+      ],
+      "title": "Rectangle",
+      "type": "Objet géométrique",
+      "variants": {}
+    }
+  ]
 }
