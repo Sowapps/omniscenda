@@ -1,0 +1,108 @@
+{
+  "allowed": true,
+  "facts": [
+    {
+      "id": "measure",
+      "label": "Profondeur maximale",
+      "reason": "",
+      "refs": [
+        "source-cac59f54d78ec94d0dce2331"
+      ],
+      "status": "documented",
+      "value": "592 m"
+    }
+  ],
+  "id": "article-9a8482d82dafe99bf99ad4f9",
+  "kind": "subject",
+  "lang": "fr",
+  "lead": "Crater Lake occupe une caldeira de la chaîne des Cascades, dans le sud de l’Oregon. Sa profondeur maximale atteint 592 m.",
+  "leadRefs": [
+    "source-cac59f54d78ec94d0dce2331",
+    "source-f85c9fc09e0ebebf0d29ac53",
+    "source-9924e79299e0e3ce46745de9"
+  ],
+  "policy": {
+    "attribution": "Crater Lake",
+    "export": false,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "relations": [],
+  "revision": 1,
+  "sections": [
+    {
+      "heading": "Du mont Mazama au lac",
+      "id": "sec-1",
+      "refs": [
+        "source-cac59f54d78ec94d0dce2331",
+        "source-f85c9fc09e0ebebf0d29ac53",
+        "source-9924e79299e0e3ce46745de9"
+      ],
+      "text": "Il y a environ 7 700 ans, le mont Mazama s’est effondré à la suite d’une importante éruption. L’activité volcanique s’est poursuivie pendant le remplissage de la cuvette et a formé Wizard Island, un cône de scories qui émerge à l’ouest du lac."
+    },
+    {
+      "heading": "Un bassin alimenté par les précipitations",
+      "id": "sec-2",
+      "refs": [
+        "source-cac59f54d78ec94d0dce2331",
+        "source-f85c9fc09e0ebebf0d29ac53",
+        "source-9924e79299e0e3ce46745de9"
+      ],
+      "text": "La pluie et la fonte des neiges alimentent le lac, qui ne reçoit aucun cours d’eau. L’eau quitte le bassin par évaporation et par infiltration à travers la roche. La profondeur moyenne est de 350 m."
+    }
+  ],
+  "slug": "article-9a8482d82dafe99bf99ad4f9",
+  "sources": [
+    {
+      "edition": "Relevé documentaire du 21 décembre 2026",
+      "id": "source-cac59f54d78ec94d0dce2331",
+      "locator": "https://www.nps.gov/crla/planyourvisit/upload/Introduction-to-Crater-Lake-508.pdf#page=2 — Page 2 du PDF, tableau « Statistics », lignes « Greatest depth » et « Average depth »",
+      "policy": {
+        "attribution": "National Park Service, An Introduction to Crater Lake · Relevé documentaire du 21 décembre 2026",
+        "export": false,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "National Park Service, An Introduction to Crater Lake · Relevé documentaire du 21 décembre 2026",
+      "url": ""
+    },
+    {
+      "edition": "Relevé documentaire du 21 décembre 2026",
+      "id": "source-f85c9fc09e0ebebf0d29ac53",
+      "locator": "https://www.nps.gov/places/crater-lake.htm — Sections « From a Mountain to a Lake » et « Wizard Island Plus Three »",
+      "policy": {
+        "attribution": "National Park Service, Crater Lake · Relevé documentaire du 21 décembre 2026",
+        "export": false,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "National Park Service, Crater Lake · Relevé documentaire du 21 décembre 2026",
+      "url": ""
+    },
+    {
+      "edition": "Relevé documentaire du 21 décembre 2026",
+      "id": "source-9924e79299e0e3ce46745de9",
+      "locator": "https://www.nps.gov/crla/faqs.htm — Rubrique « about the Lake », questions sur la profondeur, l’origine de l’eau et le niveau du lac",
+      "policy": {
+        "attribution": "National Park Service, Frequently Asked Questions · Relevé documentaire du 21 décembre 2026",
+        "export": false,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "National Park Service, Frequently Asked Questions · Relevé documentaire du 21 décembre 2026",
+      "url": ""
+    }
+  ],
+  "title": "Crater Lake",
+  "type": "Lac",
+  "variants": {}
+}
