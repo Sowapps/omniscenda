@@ -1,0 +1,261 @@
+{
+  "article": {
+    "allowed": true,
+    "facts": [],
+    "id": "article-e940e0da0bd7e58087319f3e",
+    "kind": "subject",
+    "lang": "fr",
+    "lead": "Un plongement lexical, en anglais « word embedding », est une représentation d'un mot par une liste de nombres de longueur fixe, appelée vecteur. Ces nombres sont calculés à partir de grandes collections de textes, les corpus, de façon que des mots employés dans des contextes semblables reçoivent en général des vecteurs voisins. Le terme désigne aussi la technique qui produit ces vecteurs. Elle appartient au traitement automatique des langues, la branche de l'informatique qui fait analyser ou produire des textes par des machines. Un plongement permet de comparer des mots par le calcul et sert de donnée d'entrée à d'autres programmes. Il résume des usages observés dans des textes et ne constitue pas une définition du mot. Il peut donc aussi reproduire les stéréotypes présents dans ces textes. Les plongements classiques attribuent un seul vecteur à chaque mot, tandis que les plongements contextuels en calculent un pour chaque emploi dans une phrase.",
+    "leadRefs": [
+      "source-bfdd8a316d07814e9067283c",
+      "source-6e7d5b4150f8b010ef770556",
+      "source-f7108627105bc55000585cb1",
+      "source-290193553f44c7999b526527",
+      "source-2fa21ce734ad1b296da9d942"
+    ],
+    "policy": {
+      "attribution": "Plongement lexical",
+      "export": true,
+      "quote": false,
+      "read": true,
+      "reference": true,
+      "revoked": false
+    },
+    "published": true,
+    "relations": [],
+    "revision": 1,
+    "sections": [
+      {
+        "heading": "Principe et ordres de grandeur",
+        "refs": [
+          "source-bfdd8a316d07814e9067283c",
+          "source-6e7d5b4150f8b010ef770556",
+          "source-a07d816676c62cef63e2281c",
+          "source-290193553f44c7999b526527"
+        ],
+        "text": "La synthèse « Word Embeddings: A Survey » retient une définition en plusieurs traits. Le vecteur a une longueur fixe, la même pour tous les mots. Il est dense, c'est-à-dire que ses valeurs sont pour la plupart différentes de zéro. Il est distribué : l'information sur le mot est répartie sur l'ensemble des nombres, si bien qu'une valeur isolée n'a généralement pas de sens évident. Enfin, il est construit à partir des cooccurrences, autrement dit de la présence de mots à proximité les uns des autres dans les textes.\n\nCette construction s'appuie sur l'hypothèse distributionnelle, selon laquelle les mots qui apparaissent dans des contextes semblables tendent à avoir des sens proches. Il s'agit d'une hypothèse de travail : le voisinage de deux vecteurs signale une parenté d'emploi, sans dire laquelle.\n\nOn peut se représenter chaque mot comme un point dans un espace. Le nombre de valeurs du vecteur est la dimension de cet espace. Pour mesurer la proximité de deux mots, on peut employer la similarité cosinus, qui compare la direction de leurs vecteurs.\n\nLes tailles varient beaucoup. Les expériences qui ont accompagné word2vec, une méthode très connue, portent sur des vecteurs de 20 à 1000 dimensions. Un plongement public issu de cette méthode, entraîné sur des textes de Google News, associe 300 dimensions à 3 millions de mots et d'expressions en anglais."
+      },
+      {
+        "heading": "Des comptages aux réseaux de neurones",
+        "refs": [
+          "source-bfdd8a316d07814e9067283c",
+          "source-6e7d5b4150f8b010ef770556"
+        ],
+        "text": "On distingue couramment deux familles de méthodes. Les modèles fondés sur le comptage exploitent des statistiques globales : un tableau indique combien de fois chaque mot apparaît dans chaque contexte, puis un calcul en tire des vecteurs plus courts. Les modèles fondés sur la prédiction s'exercent à deviner un mot à partir d'autres mots proches. Cette séparation n'est pas étanche, car un lien entre les deux familles a été proposé en 2014.\n\nLa synthèse « Word Embeddings: A Survey » considère l'analyse sémantique latente, publiée en 1990, comme le premier exemple marquant de la famille du comptage. Cette méthode part d'un tableau croisant des termes et des documents et le réduit par une opération mathématique, la décomposition en valeurs singulières. Elle visait d'abord la recherche d'information, c'est-à-dire le repérage de documents pertinents.\n\nLa famille de la prédiction est issue des modèles de langue neuronaux. Un tel modèle est un réseau de neurones artificiels, un programme dont les paramètres s'ajustent au fil des exemples, chargé de prédire le mot suivant d'un texte. Dans des travaux de 2003, les mots passent d'abord par une couche dite de plongement avant d'atteindre le reste du réseau. Les paramètres appris dans cette couche fournissent les vecteurs.\n\nLes plongements ont ainsi d'abord été des sous-produits des modèles de langue. Selon la même synthèse, leur construction ne devient un objectif distinct qu'assez tard, sans doute à la suite d'un travail de 2008. Les auteurs avancent ce repère avec prudence."
+      },
+      {
+        "heading": "Le tournant des modèles simplifiés",
+        "refs": [
+          "source-a07d816676c62cef63e2281c",
+          "source-f7108627105bc55000585cb1",
+          "source-c98fd923d2dde5a4f7ff98ac",
+          "source-e304d5bd8c403ca2cc55f1ff"
+        ],
+        "text": "En 2013, Tomas Mikolov et ses collègues proposent deux modèles volontairement simples, diffusés ensuite dans le programme word2vec. Le premier, CBOW, prédit un mot à partir de ceux qui l'entourent. Le second, Skip-gram, fait l'inverse : il part d'un mot et prédit ses voisins, en accordant moins de poids aux plus éloignés.\n\nLeur intérêt tient surtout à leur faible coût de calcul, qui permet de traiter davantage de textes. Pour des vecteurs de 300 dimensions et une seule lecture de 1,6 milliard de mots, les auteurs indiquent 0,6 jour d'entraînement avec CBOW et 2 jours avec Skip-gram. Ces durées dépendent du matériel et des réglages de l'époque.\n\nPour juger les vecteurs, l'équipe a conçu un test fondé sur des analogies. Certaines questions portent sur le sens, d'autres sur la grammaire. À données identiques et avec 640 dimensions, Skip-gram répond correctement à 55 % des questions de sens et à 59 % des questions de grammaire. CBOW obtient respectivement 24 % et 64 %. Aucun des deux modèles ne l'emporte donc partout, et les erreurs restent nombreuses.\n\nUn exemple célèbre, repris d'une étude antérieure, part du vecteur de « King » (roi), retranche celui de « Man » (homme) et ajoute celui de « Woman » (femme). On arrive alors près de « Queen » (reine), sans coïncider avec son vecteur. « Queen » n'est toutefois retenu comme le mot le plus proche qu'une fois écartés les trois mots de la question, que le calcul usuel interdit d'avance de donner en réponse.\n\nCette règle compte beaucoup. Dans une étude de 2016, « Issues in evaluating semantic spaces using word analogies », la réponse obtenue sans elle était presque toujours l'un des mots de la question. L'exemple suggère donc que certaines relations entre mots correspondent à des écarts réguliers entre vecteurs, mais il ne suffit pas à l'établir : une bonne réponse peut aussi venir de ce que les mots étaient déjà voisins. Il ne prouve pas non plus que la machine comprend ces mots."
+      },
+      {
+        "heading": "Mots rares et diversité des langues",
+        "refs": [
+          "source-6e7d5b4150f8b010ef770556",
+          "source-bfdd8a316d07814e9067283c",
+          "source-ded8402d8dfaf70c142e3538"
+        ],
+        "text": "Un modèle qui traite chaque mot comme un bloc dispose de peu d'exemples pour les mots rares. La difficulté est plus forte dans les langues où les mots changent beaucoup de forme, comme le finnois ou le turc. La méthode fastText y répond en découpant les mots en courtes suites de lettres. Le mot anglais « where » contient par exemple « whe », « her » et « ere ». Le vecteur du mot est obtenu en additionnant ceux de ses fragments, que d'autres mots partagent.\n\nDans l'étude « Learning Word Vectors for 157 Languages », une équipe a utilisé une extension de fastText pour produire des vecteurs dans 157 langues. Ses textes provenaient de Wikipédia et de Common Crawl, une organisation à but non lucratif qui collecte des pages du Web et les met à disposition. La collecte utilisée datait de mai 2017, et l'étude a été diffusée l'année suivante. L'équipe a aussi créé des tests d'analogies pour le français, le hindi et le polonais, en grande partie traduits de l'anglais. L'évaluation n'a toutefois porté que sur 10 langues, pour lesquelles un test existait. La qualité des vecteurs des autres langues n'est donc pas établie par cette étude.\n\nL'effet des données du Web dépend de la langue. En français, en allemand et en espagnol, leur ajout n'améliore pas les résultats au test, ou les dégrade légèrement. Les auteurs l'expliquent en partie par des questions proches du contenu de Wikipédia. Le gain est en revanche net pour des langues dont la Wikipédia était alors relativement petite : il atteint 23,5 points en finnois et 16,0 points en hindi. En hindi, langue pourtant très parlée, la qualité reste bien inférieure à celle d'autres langues. Le nombre de locuteurs ne garantit donc pas de bons vecteurs : la quantité de textes disponibles compte aussi."
+      },
+      {
+        "heading": "Du vecteur unique au vecteur en contexte",
+        "refs": [
+          "source-6e7d5b4150f8b010ef770556",
+          "source-f7108627105bc55000585cb1",
+          "source-bfdd8a316d07814e9067283c",
+          "source-c98fd923d2dde5a4f7ff98ac",
+          "source-26ba3006ff9fc7467ee35b73"
+        ],
+        "text": "Un plongement classique mélange tous les sens d'un mot dans un même vecteur. Le mot anglais « play », qui peut notamment signifier jouer ou désigner une pièce de théâtre, illustre cette limite. Avec GloVe, un modèle classique publié en 2014, ses plus proches voisins se concentrent autour du sport et laissent ses autres sens dans l'ombre.\n\nUne première réponse consiste à apprendre plusieurs vecteurs par mot, un pour chaque sens. Une étude de Li et Jurafsky, citée par la synthèse « A Survey On Neural Word Embeddings », observe des gains sur certaines tâches, comme l'étiquetage grammatical, mais pas sur d'autres, comme l'analyse de sentiments.\n\nLes plongements contextuels vont plus loin : le vecteur est recalculé pour chaque occurrence, en fonction de la phrase entière. ELMo, présenté en 2018, en est un exemple. Il utilise un modèle de langue qui parcourt le texte dans les deux sens, entraîné au préalable sur environ 30 millions de phrases, et combine ses différentes couches internes. Dans les exemples présentés par ses auteurs, il distingue les emplois de « play » selon le sens et la nature grammaticale.\n\nCes auteurs rapportent aussi des progrès sur six tâches, dont la réponse à des questions et l'analyse de sentiments. Ces résultats concernent les tests et les systèmes comparés en 2018 et ne renseignent pas sur les modèles contextuels plus récents. Le plongement classique n'est pas devenu inutile pour autant : dans cette même étude, les systèmes associent ELMo à des vecteurs de mots ordinaires.\n\nDiffusé la même année, BERT calcule lui aussi des vecteurs qui dépendent du contexte, mais avec un autre type de réseau de neurones, le Transformer. Celui-ci relie les mots d'un texte entre eux par un mécanisme appelé attention. BERT s'entraîne notamment à retrouver des mots masqués. Alors qu'ELMo réunit deux lectures apprises séparément, une dans chaque sens, BERT tient compte dans toutes ses couches à la fois de ce qui précède et de ce qui suit. Ces deux modèles sont des exemples et ne résument pas tous les plongements contextuels."
+      },
+      {
+        "heading": "Usages dans les logiciels",
+        "refs": [
+          "source-bfdd8a316d07814e9067283c",
+          "source-ded8402d8dfaf70c142e3538",
+          "source-f7108627105bc55000585cb1",
+          "source-290193553f44c7999b526527"
+        ],
+        "text": "Un plongement est rarement une fin en soi. Il sert souvent de première étape : le programme convertit les mots en vecteurs, puis un autre modèle les utilise pour accomplir une tâche. Des vecteurs déjà entraînés sur de grands corpus peuvent ainsi être réutilisés, ce qui évite de tout apprendre à partir des seules données de la tâche.\n\nLes applications étudiées comprennent la reconnaissance des noms de personnes, de lieux et d'organisations, l'analyse de sentiments, qui cherche à repérer l'opinion exprimée dans un texte, et la réponse automatique à des questions. En recherche d'information, un plongement peut rapprocher des expressions différentes, comme « doctorant » et « assistant de recherche », et aider à trouver des pages pertinentes qui n'emploient pas les mots de la requête.\n\nUn test d'analogies peut ne pas refléter tous ces usages. Les auteurs de l'étude sur 157 langues avancent, sans l'avoir mesuré, que des vecteurs appris sur le Web, qui couvrent davantage de mots, pourraient mieux convenir à d'autres domaines que celui du test, même quand leur score n'augmente pas."
+      },
+      {
+        "heading": "Stéréotypes et tentatives de correction",
+        "refs": [
+          "source-290193553f44c7999b526527",
+          "source-c98fd923d2dde5a4f7ff98ac",
+          "source-2fa21ce734ad1b296da9d942"
+        ],
+        "text": "Un plongement apprend les associations présentes dans ses textes, y compris les stéréotypes. En 2016, Tolga Bolukbasi et ses collègues l'ont montré pour le genre avec le plongement anglais tiré de Google News. Ils disent avoir trouvé des biais semblables dans d'autres plongements publics.\n\nÀ la question « l'homme est au programmeur ce que la femme est à… », le système répondait « homemaker », c'est-à-dire femme au foyer. Cet exemple est à lire avec prudence : le calcul employé interdisait de répondre par un mot de la question, donc par « programmeur ». Une étude de 2019, « Fair is Better than Sensational », le signale. Sur quelques exemples connus, lever cette interdiction ramenait au terme déjà donné pour l'homme. Ses auteurs reconnaissent néanmoins que les plongements contiennent des préjugés humains.\n\nL'équipe de 2016 craint que des logiciels utilisant ces vecteurs n'amplifient de tels biais, par exemple en classant des pages Web. Ce dernier cas est une hypothèse, et non un effet mesuré. Elle a fait évaluer 150 analogies produites par le plongement par des personnes recrutées en ligne aux États-Unis, à raison de dix par analogie. Dans 19 % des cas, au moins la moitié d'entre elles y ont vu un stéréotype de genre. Après une correction qui neutralise la direction de l'espace associée au genre, cette part tombait à 6 %. Ces jugements reflètent la perception de ce groupe et ne valent pas pour toutes les sociétés.\n\nUne autre étude de 2019, « Lipstick on a Pig », conteste la portée de cette correction. Elle prend les 500 mots les plus associés au masculin et les 500 plus associés au féminin avant correction, puis demande à un algorithme de les répartir en deux groupes à partir des vecteurs corrigés. Les groupes correspondaient encore au genre d'origine à 92,5 %, contre 99,9 % avant correction. Avec une autre méthode, appliquée à GloVe, l'accord était de 85,6 %, contre 100 % sans correction.\n\nLes deux évaluations de la correction ne mesurent pas la même chose. Celle de 2016 constate que les analogies stéréotypées deviennent plus rares, « Lipstick on a Pig » que les mots marqués restent voisins entre eux. Les auteurs de cette dernière étude en concluent que le biais est surtout masqué. Leur démonstration porte sur deux méthodes et sur le genre. Elle ne permet pas de juger toutes les corrections possibles ni les autres formes de préjugés."
+      }
+    ],
+    "slug": "article-e940e0da0bd7e58087319f3e",
+    "sources": [
+      {
+        "edition": "web-fc4cb911bc58256c · 2026-12-26 · 3ec7e9cde86de0d731906cc2fdbb18c7972a5be1ef36036a7ead63093634dc9a",
+        "id": "source-bfdd8a316d07814e9067283c",
+        "locator": "https://ar5iv.labs.arxiv.org/html/1901.09069",
+        "policy": {
+          "attribution": "[1901.09069] Word Embeddings: A Survey · web-fc4cb911bc58256c · 2026-12-26 · 3ec7e9cde86de0d731906cc2fdbb18c7972a5be1ef36036a7ead63093634dc9a",
+          "export": true,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "[1901.09069] Word Embeddings: A Survey · web-fc4cb911bc58256c · 2026-12-26 · 3ec7e9cde86de0d731906cc2fdbb18c7972a5be1ef36036a7ead63093634dc9a",
+        "url": ""
+      },
+      {
+        "edition": "web-c8d6afc006ba28be · 2026-12-26 · 0c7ec85a6ca20ffa559f415cf3c4c6dfacb5c5f5aba6e31eb4895eb0772ca962",
+        "id": "source-6e7d5b4150f8b010ef770556",
+        "locator": "https://ar5iv.labs.arxiv.org/html/2110.01804",
+        "policy": {
+          "attribution": "[2110.01804] A Survey On Neural Word Embeddings · web-c8d6afc006ba28be · 2026-12-26 · 0c7ec85a6ca20ffa559f415cf3c4c6dfacb5c5f5aba6e31eb4895eb0772ca962",
+          "export": true,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "[2110.01804] A Survey On Neural Word Embeddings · web-c8d6afc006ba28be · 2026-12-26 · 0c7ec85a6ca20ffa559f415cf3c4c6dfacb5c5f5aba6e31eb4895eb0772ca962",
+        "url": ""
+      },
+      {
+        "edition": "web-ded5d4a57310dc34 · 2026-12-26 · 934ee6b7b084c388378b48deeac5940fb6246558e51dabe3131e246d851f1a3c",
+        "id": "source-f7108627105bc55000585cb1",
+        "locator": "https://ar5iv.labs.arxiv.org/html/1802.05365",
+        "policy": {
+          "attribution": "[1802.05365] Deep contextualized word representations · web-ded5d4a57310dc34 · 2026-12-26 · 934ee6b7b084c388378b48deeac5940fb6246558e51dabe3131e246d851f1a3c",
+          "export": true,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "[1802.05365] Deep contextualized word representations · web-ded5d4a57310dc34 · 2026-12-26 · 934ee6b7b084c388378b48deeac5940fb6246558e51dabe3131e246d851f1a3c",
+        "url": ""
+      },
+      {
+        "edition": "web-a5510dd51670aae0 · 2026-12-26 · 9e003784fa59be73d14bb93a66338688fe53fd1a83670746cb2be23485276637",
+        "id": "source-290193553f44c7999b526527",
+        "locator": "https://ar5iv.labs.arxiv.org/html/1607.06520",
+        "policy": {
+          "attribution": "[1607.06520] Man is to Computer Programmer as Woman is to Homemaker? Debiasing Word Embeddings · web-a5510dd51670aae0 · 2026-12-26 · 9e003784fa59be73d14bb93a66338688fe53fd1a83670746cb2be23485276637",
+          "export": true,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "[1607.06520] Man is to Computer Programmer as Woman is to Homemaker? Debiasing Word Embeddings · web-a5510dd51670aae0 · 2026-12-26 · 9e003784fa59be73d14bb93a66338688fe53fd1a83670746cb2be23485276637",
+        "url": ""
+      },
+      {
+        "edition": "web-e222d9ab74094c58 · 2026-12-26 · 2af6cb1a63b2743a6575161dcac9baaa336a0792b4512263615c8d7e8dbd2412",
+        "id": "source-2fa21ce734ad1b296da9d942",
+        "locator": "https://ar5iv.arxiv.org/html/1903.03862",
+        "policy": {
+          "attribution": "[1903.03862] Lipstick on a Pig: Debiasing Methods Cover up Systematic Gender Biases in Word Embeddings But do not Remove Them · web-e222d9ab74094c58 · 2026-12-26 · 2af6cb1a63b2743a6575161dcac9baaa336a0792b4512263615c8d7e8dbd2412",
+          "export": true,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "[1903.03862] Lipstick on a Pig: Debiasing Methods Cover up Systematic Gender Biases in Word Embeddings But do not Remove Them · web-e222d9ab74094c58 · 2026-12-26 · 2af6cb1a63b2743a6575161dcac9baaa336a0792b4512263615c8d7e8dbd2412",
+        "url": ""
+      },
+      {
+        "edition": "web-51a429c2528f6d66 · 2026-12-26 · 5e5f867da709289a8d56347a8edb4cbf425cd843dfaca9ffde7cb04cb93e4f6e",
+        "id": "source-a07d816676c62cef63e2281c",
+        "locator": "https://ar5iv.labs.arxiv.org/html/1301.3781",
+        "policy": {
+          "attribution": "[1301.3781] Efficient Estimation of Word Representations in Vector Space · web-51a429c2528f6d66 · 2026-12-26 · 5e5f867da709289a8d56347a8edb4cbf425cd843dfaca9ffde7cb04cb93e4f6e",
+          "export": true,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "[1301.3781] Efficient Estimation of Word Representations in Vector Space · web-51a429c2528f6d66 · 2026-12-26 · 5e5f867da709289a8d56347a8edb4cbf425cd843dfaca9ffde7cb04cb93e4f6e",
+        "url": ""
+      },
+      {
+        "edition": "web-8f9ed97866042d3d · 2026-12-26 · 37fa81db8a05e525fee384a5d136e88523d67073b6dbed190598cb3e9684b003",
+        "id": "source-c98fd923d2dde5a4f7ff98ac",
+        "locator": "https://ar5iv.labs.arxiv.org/html/1905.09866",
+        "policy": {
+          "attribution": "[1905.09866] Fair is Better than Sensational: Man is to Doctor as Woman is to Doctor · web-8f9ed97866042d3d · 2026-12-26 · 37fa81db8a05e525fee384a5d136e88523d67073b6dbed190598cb3e9684b003",
+          "export": true,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "[1905.09866] Fair is Better than Sensational: Man is to Doctor as Woman is to Doctor · web-8f9ed97866042d3d · 2026-12-26 · 37fa81db8a05e525fee384a5d136e88523d67073b6dbed190598cb3e9684b003",
+        "url": ""
+      },
+      {
+        "edition": "web-d8669a8308fe1c0a · 2026-12-26 · 4bc94946f79a4b41005da595db0ffc891f2c398280bd276abbf59deccb3c3bea",
+        "id": "source-e304d5bd8c403ca2cc55f1ff",
+        "locator": "https://ar5iv.labs.arxiv.org/html/1606.07736",
+        "policy": {
+          "attribution": "[1606.07736] Issues in evaluating semantic spaces using word analogies · web-d8669a8308fe1c0a · 2026-12-26 · 4bc94946f79a4b41005da595db0ffc891f2c398280bd276abbf59deccb3c3bea",
+          "export": true,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "[1606.07736] Issues in evaluating semantic spaces using word analogies · web-d8669a8308fe1c0a · 2026-12-26 · 4bc94946f79a4b41005da595db0ffc891f2c398280bd276abbf59deccb3c3bea",
+        "url": ""
+      },
+      {
+        "edition": "web-0df04c0a76ba30f0 · 2026-12-26 · df75cd9c5b68fc23d17a59efb326eb302a26242eb392f9c68b6976b04bdbcccb",
+        "id": "source-ded8402d8dfaf70c142e3538",
+        "locator": "https://ar5iv.arxiv.org/html/1802.06893",
+        "policy": {
+          "attribution": "[1802.06893] Learning Word Vectors for 157 Languages · web-0df04c0a76ba30f0 · 2026-12-26 · df75cd9c5b68fc23d17a59efb326eb302a26242eb392f9c68b6976b04bdbcccb",
+          "export": true,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "[1802.06893] Learning Word Vectors for 157 Languages · web-0df04c0a76ba30f0 · 2026-12-26 · df75cd9c5b68fc23d17a59efb326eb302a26242eb392f9c68b6976b04bdbcccb",
+        "url": ""
+      },
+      {
+        "edition": "web-0038a3442c4520d3 · 2026-12-26 · 18467be21498a1b30c0ad70cdb0ac3d309368fca643b01b467611adf2e7ae81a",
+        "id": "source-26ba3006ff9fc7467ee35b73",
+        "locator": "https://ar5iv.labs.arxiv.org/html/1810.04805",
+        "policy": {
+          "attribution": "[1810.04805] BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding · web-0038a3442c4520d3 · 2026-12-26 · 18467be21498a1b30c0ad70cdb0ac3d309368fca643b01b467611adf2e7ae81a",
+          "export": true,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "[1810.04805] BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding · web-0038a3442c4520d3 · 2026-12-26 · 18467be21498a1b30c0ad70cdb0ac3d309368fca643b01b467611adf2e7ae81a",
+        "url": ""
+      }
+    ],
+    "title": "Plongement lexical",
+    "type": "Article"
+  },
+  "history": [
+    {
+      "at": "2026-12-26T15:38:14+00:00",
+      "id": "article-e940e0da0bd7e58087319f3e",
+      "op": "correct",
+      "revision": 1
+    }
+  ],
+  "versions": []
+}
