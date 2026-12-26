@@ -186,11 +186,11 @@ def review(state, claims, projected):
                 require(value == text or re.sub(r"⟦(\d+)⟧", r"\1", value) == text,
                         "Changed citation text.", 409)
                 passages.append(re.sub(r"⟦\d+⟧", " ", value))
-            cited = " ".join(passages)
             # English source passages and French prose need not share vocabulary.
-            source = re.sub(r"(?<=\d),(?=\d{3}\b)", "", cited)
+            # Read each passage apart. Joined, the last figure of one and the first of the next became a single number.
+            found = set().union(*(numbers(value) | numbers(re.sub(r"(?<=\d),(?=\d{3}\b)", "", value)) for value in passages))
             known = numbers(" ".join(identity.get(key, "") for key in part["references"]))
-            missing = numbers(checked_intervals(claim["text"], passages)) - numbers(source) - numbers(cited) - known
+            missing = numbers(checked_intervals(claim["text"], passages)) - found - known
             if missing:
                 unsupported.append(claim["id"] + " (" + ", ".join(sorted(missing)) + ")")
             reasons.append("Contrôle automatique des références et des chiffres dans les passages consultés.")
@@ -213,6 +213,11 @@ def validate(state, claims, original):
             and turn["role"] == "author" and turn["status"] == "done" and turn["usage"]["requests"] == 1
             and not turn["reply"]["unsafe"].strip() and digest(original) == state["authorizedOriginal"]
             and expected == claims, "Composition binding changed.", 409)
+    return structure(state, claims, original)
+
+
+def structure(state, claims, original):
+    """What the text itself must respect, on a draft as on a settled answer."""
     refs = {e for claim in claims for e in claim["evidence"]}
     notes = state["assessedNotes"]
     if not state.get("agentReceipt"):

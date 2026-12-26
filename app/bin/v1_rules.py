@@ -1,9 +1,12 @@
 """The editorial rules, written once. Readers judge the meaning. A program validates that every rule was answered and respected."""
+from pathlib import Path
+
 from v1_core import digest, require
 from v1_note_composition import WritingDefect
 
 METHOD = 10  # First prompt version under these rules. Earlier ledgers keep their two recorded opinions.
-PROMPT = 11  # Current prompt version. From 11 on the correcting author receives the rules themselves.
+PROMPT = 12  # Current prompt version. 11 gives the correcting author the rules, 12 its own critical review and an answer to each request.
+SKILL = Path(__file__).resolve().parents[1] / "skills/self-review/SKILL.md"
 
 # Meaning. Only a reader can judge it.
 READING = {
@@ -43,6 +46,11 @@ def reading(view, original):
 def writing_rules(view, original):
     """What a correcting author must respect, word for word. P7 to P9 concern the readers."""
     return {**reading(view, original), **{name: PROGRAM[name] for name in TEXT}}
+
+
+def self_review():
+    """Plain text that any client can follow. OS supplies it, whatever skills the client itself has."""
+    return SKILL.read_text(encoding="utf-8").partition("\n---\n")[2].strip()
 
 
 def opening():

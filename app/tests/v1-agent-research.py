@@ -150,6 +150,49 @@ class Connector(unittest.TestCase):
         with self.assertRaisesRegex(Problem, r"part-1 \(12\) / part-2 \(20, 23\)"):
             review(state, claims, [dict(evidenceId="e",text="10")])
 
+    def test_neighbouring_passages_never_join_their_figures(self):
+        from v1_note_composition import project, review
+        passages = {"p":["t","17 | 500"],"q":["t","342 | 1,122 | 1994"]}
+        answer = dict(lead=dict(text="500 personnes, 342 m et 1 122 pieds en 1994.",references=["p","q"]),
+                      sections=[dict(heading="Repère",body=dict(text="Joint : 500 342.",references=["p","q"]))])
+        text = "17 | 500\n342 | 1,122 | 1994"
+        state = dict(agentReceipt=True,agentDocuments=[dict(bibliography=dict(key="sample"),passages=passages)],
+                     turns=[dict(reply=answer)],evidence=["e"],notes=[dict(passage=text)])
+        with self.assertRaises(Problem) as refused:
+            review(state, project(state, answer), [dict(evidenceId="e",text=text)])
+        self.assertIn("part-2 (500342)", str(refused.exception))
+        self.assertNotIn("part-1", str(refused.exception))
+
+    def test_a_draft_check_never_costs_the_turn(self):
+        from v1_editorial import changes_schema, unchanged
+        saved = {}
+        desk = research.ResearchDesk(SimpleNamespace(identity=dict(title="Sample"),save=saved.update))
+        self.assertIn("error", desk.dispatch("os_check",dict(draft={},weaknesses=[])))  # A reader has no draft.
+        def examine(draft):
+            raise KeyError("lead")
+        draft = dict(lead=[],sections=[],removed=[],sources=[],limits=[],deferred=[],unsafe="",
+                     answers=dict(request2=dict(outcome="done",explanation="Section 1.")))
+        desk.offer(changes_schema(["request2"]), examine)
+        self.assertEqual([spec["name"] for spec in desk.specs],["os_search","os_read","os_check"])
+        self.assertEqual(len(research.TOOLS),2)
+        self.assertIn("exact form", desk.dispatch("os_check",dict(draft=dict(draft,lead=3),weaknesses=[]))["error"])
+        for _ in range(research.DRAFTS):
+            self.assertIn("cannot be checked", desk.dispatch("os_check",dict(draft=draft,weaknesses=[]))["defects"][0])
+        self.assertIn("Return your final answer", desk.dispatch("os_check",dict(draft=draft,weaknesses=[]))["error"])
+        self.assertEqual((len(saved["selfChecks"]),desk.history),(research.DRAFTS,[]))
+        def full(**kw):
+            raise OSError("disk")
+        desk = research.ResearchDesk(SimpleNamespace(identity=dict(title="Sample"),save=full))
+        desk.offer(changes_schema(["request2"]), lambda draft: ([],["request2 did not change"]))
+        reply = desk.dispatch("os_check",dict(draft=draft,weaknesses=[]))
+        self.assertEqual((reply["defects"],reply["notices"]),([],["request2 did not change"]))
+        self.assertIn("settle every notice",reply["next"])
+        article = dict(lead={},limits=[],sections=[dict(heading="A",body={}),dict(heading="B",body={})])
+        places = dict(request2="section2")
+        self.assertIn("section2 did not change", unchanged(article,draft,places)[0])
+        self.assertEqual(unchanged(article,dict(draft,sections=[dict(replaces="B")]),places),[])
+        self.assertEqual(unchanged(article,dict(draft,answers=dict(request2=dict(outcome="impossible",explanation="x"))),places),[])
+
     def test_calibrated_intervals_require_exact_units_and_both_endpoints(self):
         from v1_note_composition import checked_intervals
         prose = "16 personnes il y a entre 7 200 et 4 000 ans, puis 5 900 habitants."
@@ -261,7 +304,7 @@ class Connector(unittest.TestCase):
         self.assertTrue(desk.history[0]["ok"])
 
     def test_isolated_rpc(self):
-        desk = SimpleNamespace(dispatch=lambda tool,args: {"results":[]})
+        desk = SimpleNamespace(dispatch=lambda tool,args: {"results":[]}, specs=research.TOOLS)
         turn = adapter._Turn("t", research=desk)
         call = dict(threadId="t", turnId="r", tool="os_search", arguments=dict(focus="land"),
                     callId="c")
@@ -278,7 +321,7 @@ class Connector(unittest.TestCase):
         self.assertEqual(server.read(),dict(method="item/completed"))
         self.assertEqual(seen,[dict(id=4,result=dict(success=True,contentItems=[
             dict(type="inputText",text='{"results": []}')]))]*2)
-        for override in [dict(threadId="x"),dict(turnId="y"),dict(tool="shell"),
+        for override in [dict(threadId="x"),dict(turnId="y"),dict(tool="shell"),dict(tool="os_check"),
                          dict(namespace="other"),dict(arguments=dict(focus="changed"))]:
             with self.assertRaises(adapter._Unavailable):
                 turn.research_call(call|override)
@@ -452,6 +495,8 @@ class Agent(fixture["StudyFixture"]):
                 self.assertEqual(set(data["rules"]),set(rules))
                 broken=refuse and not data["checklist"] and role=="reviewer"
                 asked.append((role,len(data["checklist"])))
+                self.assertEqual(data.get("answers"),dict(request1=dict(outcome="done",explanation="Introduction.")) if data["checklist"] else None)
+                self.assertNotIn("os_check",[spec["name"] for spec in research.specs])
                 reply=dict(rules={k:dict(respected="no" if broken and k=="R3" else "yes",reason="Vérifié.") for k in rules},
                            **(dict(earlier={k:"resolved" for k in data["checklist"]}) if data["checklist"] else {}),
                            parts={"lead":"Verified.","section1":"Verified."},sources={name:"Verified." for name in data["sources"]},
@@ -477,7 +522,23 @@ class Agent(fixture["StudyFixture"]):
             kwargs["usage"].update(requests=1,total_tokens=200)
             candidate=deepcopy(data["article"])
             candidate["lead"]["text"]="Une étude de terrain portant sur 3 500 échantillons."
-            return changed(data["article"],candidate)
+            result=changed(data["article"],candidate)
+            desk=kwargs["research"]
+            self.assertEqual("Challenge your own text" in data["task"],refuse)
+            self.assertEqual("answers" in schema["properties"],refuse)
+            if refuse:
+                self.assertEqual(data["requests"],dict(request1="R3 · lead : Préciser le lieu."))
+                result["answers"]=dict(request1=dict(outcome="done",explanation="Introduction."))
+                # A program answers inside the turn: a wrong figure, then a request said to be done and left as it was.
+                wrong=deepcopy(result)
+                wrong["lead"][0]["text"]="Une étude portant sur 77 échantillons."
+                self.assertIn("77",desk.dispatch("os_check",dict(draft=wrong,weaknesses=[]))["defects"][0])
+                idle=desk.dispatch("os_check",dict(draft=dict(result,lead=[]),weaknesses=[]))
+                self.assertEqual((idle["defects"],"lead did not change" in idle["notices"][0]),([],True))
+            checked=desk.dispatch("os_check",dict(draft=result,weaknesses=[dict(place="lead",words="étude",risk="Lieu inconnu.",repair="Terrain.")]))
+            self.assertEqual((checked["defects"],checked["notices"]),([],[]))
+            self.assertTrue(adapter._matches(result,schema))
+            return result
         def invoke(prompt,schema,model,effort,seconds,*,research,usage,telemetry):
             data, opened = split(prompt)
             self.assertNotIn("notes",data)
@@ -487,7 +548,9 @@ class Agent(fixture["StudyFixture"]):
                 self.assertEqual(len(data["previous"]["sources"]),1)
                 data=json.loads(data["assignment"])
             if revision == 0:
-                self.assertEqual(set(data), {"task","title"} | ({"leads"} if clinical else set()))
+                self.assertEqual(set(data), {"task","title","rules"} | ({"leads"} if clinical else set()))
+                self.assertEqual("R10" in data["rules"],clinical)
+                self.assertIn("Challenge your own text",data["task"])
                 self.assertEqual(data["title"],title)
             adapter._request(prompt,schema,model,effort,seconds)
             if correcting:
@@ -524,6 +587,14 @@ class Agent(fixture["StudyFixture"]):
                 # Only what changes comes back. OS keeps the lead and the section as written.
                 result=dict(lead=[],sections=[],removed=[],sources=sources,limits=[],deferred=[],unsafe="")
             self.assertTrue(adapter._matches(result,schema))
+            final=research.dispatch("os_check",dict(draft=result,weaknesses=[]))
+            self.assertEqual("defects" in final and not final["defects"],not malformed or correcting,final)
+            if not malformed:
+                wrong=deepcopy(result)
+                wrong["lead"]["text"]="Une étude portant sur 77 échantillons."
+                wrong["sections"][0]["heading"]="Résultat 2"
+                found=research.dispatch("os_check",dict(draft=wrong,weaknesses=[]))["defects"]
+                self.assertEqual(("77" in found[0],found[1:]),(True,["Invalid or repeated section."]))
             return result
         with patch.object(research.literature,"index_site",return_value=None), \
              patch.object(research.literature,"index_data",side_effect=fake_index), \
@@ -569,7 +640,7 @@ class Agent(fixture["StudyFixture"]):
                 self.assertEqual(result["status"],"published")
                 self.assertEqual(research.acquire(study,team,config,invoke=self.fail),result)
                 return
-            with patch.object(research, "selected_documents", side_effect=InterruptedError):
+            with patch.object(research, "capture", side_effect=InterruptedError):
                 with self.assertRaises(InterruptedError):
                     research.acquire(study,team,config,invoke=invoke)
             study.state = json.loads(study.path.read_bytes())

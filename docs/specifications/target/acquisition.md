@@ -52,6 +52,17 @@ On 26 December 2026 the operator asked that the review rules be defined and that
 - Ledgers opened before these rules finish with their two recorded opinions.
 - Compare time and tokens before and after on two first editions, one command each and without intervention.
 
+## The writer challenges its own text
+
+On 26 December 2026 the operator asked OS to insist that the writer challenges itself with relevance before any review, with every available means, for any client.
+
+- The critical review is one plain text owned by OS. It names no client and works without tools. A client that offers its own skills gains no advantage and needs none.
+- The writer receives the rules of its reader with the first assignment, then looks for its real weaknesses and repairs them in the same turn, with its sources open.
+- A program checks a draft during the turn when the client can call tools. The same checks apply to the answer in every case.
+- The writer answers each request: done and where, or impossible and why. The reader sees that answer.
+- A reader challenges its own remedies, so that a correction does not create the next request.
+- No quality rule is weakened. Compare corrections, tokens and time over six first editions with the earlier ones, with two clients when their quota allows. Remove what does not help.
+
 ## Sources never block an acquisition
 
 The operator set these rules on 25 December 2026 for every knowledge.
