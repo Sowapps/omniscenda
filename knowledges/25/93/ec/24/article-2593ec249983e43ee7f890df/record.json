@@ -1,0 +1,143 @@
+{
+  "allowed": true,
+  "facts": [],
+  "id": "article-2593ec249983e43ee7f890df",
+  "kind": "subject",
+  "lang": "fr",
+  "lead": "La biologie des systèmes est un domaine de recherche qui s'intéresse aux ensembles formés par les constituants du vivant, comme les voies métaboliques, les cellules ou les organes, et à leurs interactions, plutôt qu'à chaque gène ou molécule pris isolément. Elle s'appuie largement sur des modèles mathématiques et des simulations informatiques, que l'on compare aux observations. Son échelle va des réactions chimiques d'une bactérie au fonctionnement d'un organe comme le cœur. Le domaine s'est développé rapidement dans la première décennie du XXIe siècle, mais il a des racines plus anciennes en physiologie. Ses contours restent discutés : les chercheurs qui le disent « holiste », c'est-à-dire attaché au tout plus qu'aux parties, ne donnent pas tous le même sens à ce mot.",
+  "leadRefs": [
+    "source-6a23f5bffb62dbf19ea3f901",
+    "source-d5db98a057cd38dc5f7bfbe7",
+    "source-b5df6944100cfed12f2eb8f4"
+  ],
+  "policy": {
+    "attribution": "Biologie des systèmes",
+    "export": true,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "relations": [],
+  "revision": 1,
+  "sections": [
+    {
+      "heading": "Des racines en physiologie",
+      "refs": [
+        "source-6a23f5bffb62dbf19ea3f901",
+        "source-d5db98a057cd38dc5f7bfbe7"
+      ],
+      "text": "Le physiologiste Denis Noble, lui-même acteur du domaine, propose de voir en Claude Bernard le premier biologiste des systèmes. Au milieu du XIXe siècle, Bernard avait formulé le principe de la régulation du milieu intérieur, c'est-à-dire du maintien de conditions contrôlées à l'intérieur de l'organisme. Il souhaitait aussi que les lois des phénomènes naturels reçoivent une expression mathématique. Ce choix d'un fondateur est une lecture rétrospective de Noble, non un titre que Bernard se serait donné.\n\nL'exemple le plus célèbre d'une biophysique menée à l'échelle du système est, selon le même auteur, le travail d'Alan Hodgkin et Andrew Huxley. En 1952, ils ont reconstitué par des équations l'influx nerveux, le signal électrique qui parcourt les nerfs. Noble a ensuite appliqué leurs idées à l'activité électrique du cœur, dans sa thèse de doctorat.\n\nToujours selon Noble, cette voie n'a pas prospéré dans la seconde moitié du XXe siècle, car la biologie moléculaire a pris le devant de la scène. L'essor du calcul informatique appliqué à la biologie l'a relancée au début du XXIe siècle. Ce récit, écrit par un physiologiste, met en avant sa propre discipline.\n\nDerek Gatherer, auteur d'un article sur la philosophie du domaine qui recense des publications parues jusqu'au début de 2009, insiste sur un autre héritage, celui de la théorie générale des systèmes. Ce courant théorique débattait alors, écrit-il, depuis près de 75 ans d'une question : faut-il expliquer un ensemble par ses parties ou le considérer comme un tout ? Selon lui, une fois ce courant au contact de la biologie moléculaire, la controverse avait toutes les chances de gagner la biologie des systèmes. Les travaux cités ici ne permettent pas de dire qui a employé le premier l'expression « biologie des systèmes », ni à quelle date."
+    },
+    {
+      "heading": "Du gène à l'organisme",
+      "refs": [
+        "source-6a23f5bffb62dbf19ea3f901"
+      ],
+      "text": "Pourquoi ne pas se contenter de lire les gènes ? Dans son article de réflexion, Denis Noble répond que la séquence d'ADN ne suffit pas à prédire le vivant. Elle fournit à la cellule des modèles pour fabriquer des protéines, ainsi que des gènes régulateurs qui agissent comme des interrupteurs. Mais ces interrupteurs dépendent de signaux venus du reste de l'organisme et de l'environnement.\n\nLa comparaison des tissus l'illustre. Une cellule du cœur et une cellule de l'os utilisent le même ADN, mais n'en tirent pas les mêmes protéines dans les mêmes quantités. L'expression des gènes, c'est-à-dire leur utilisation par la cellule, varie de façon continue et comporte une part de hasard : elle peut différer fortement entre des cellules d'un même tissu.\n\nLes influences circulent donc dans plusieurs sens. Des boucles de rétroaction, par lesquelles un effet agit en retour sur sa cause, peuvent relier différents niveaux de l'organisme. Celui-ci est en outre un système ouvert, qui échange de l'énergie et de la matière avec son milieu. Noble en conclut que la puissance de calcul est nécessaire, mais qu'elle ne suffira pas sans un cadre théorique adapté à ces interactions entre niveaux. Il va jusqu'à juger que la théorie de l'évolution devra être réexaminée ; c'est une position personnelle, non un résultat établi par les modèles."
+    },
+    {
+      "heading": "Traduire le vivant en modèles",
+      "refs": [
+        "source-9174927f3287cde568bb652f"
+      ],
+      "text": "Un modèle mathématique traduit des hypothèses sur un processus biologique sous une forme que l'on peut calculer. Parmi les approches les plus courantes figurent les modèles cinétiques, les modèles fondés sur des contraintes, les modèles logiques et les modèles à base d'agents. Seules sont détaillées ici une forme de modèle cinétique et, plus loin, la modélisation du métabolisme.\n\nCette forme de modèle cinétique repose sur des équations différentielles ordinaires. Ces équations décrivent l'évolution de grandeurs, par exemple la concentration de molécules, au cours du temps. Pour lancer le calcul, il faut connaître la structure du modèle, la valeur de ses paramètres et son état de départ. Le même modèle peut alors être simulé avec et sans perturbation, afin de comparer les comportements obtenus. Ces modèles relativement simples sont déterministes : les mêmes données de départ conduisent au même résultat. D'autres, dits stochastiques, font une place au hasard.\n\nPour échanger ces modèles, les chercheurs disposent d'un format informatique standard, le SBML, et de bases publiques comme BioModels, où des spécialistes vérifient les modèles et les annotent."
+    },
+    {
+      "heading": "Cartographier le métabolisme",
+      "refs": [
+        "source-b5df6944100cfed12f2eb8f4"
+      ],
+      "text": "Le métabolisme, ensemble des réactions chimiques d'un organisme, offre un cas concret de modélisation à grande échelle. Un modèle métabolique à l'échelle du génome relie les gènes d'un organisme aux protéines qu'ils codent et aux réactions auxquelles elles participent. Il est construit à partir de l'annotation du génome, qui attribue des fonctions aux gènes, et de données expérimentales.\n\nLe premier modèle de ce type, publié en 1999, portait sur la bactérie Haemophilus influenzae. D'autres ont suivi pour la bactérie Escherichia coli, la levure Saccharomyces cerevisiae, des plantes et l'être humain. Une méthode courante, l'analyse de l'équilibre des flux, recherche par optimisation la répartition des flux, c'est-à-dire l'intensité avec laquelle la matière passe par chaque réaction. Le résultat est une prédiction, à confronter à l'expérience.\n\nCes modèles servent aussi de support pour réunir et analyser d'autres données, notamment les données dites « omiques », c'est-à-dire des mesures à grande échelle des molécules d'un organisme. Les progrès du séquençage des génomes et de ces analyses sont allés de pair avec une amélioration des modèles et un élargissement de leurs usages.\n\nLes écarts entre calcul et expérience peuvent eux-mêmes instruire. Chez Escherichia coli, un modèle prédisait que le gène aspC était indispensable, alors que les essais montraient le contraire. L'enzyme issue d'un autre gène, tyrB, peut en effet compenser sa perte. L'erreur du modèle a ainsi révélé une fonction de secours, que l'étude du seul gène aspC n'aurait pas suffi à expliquer."
+    },
+    {
+      "heading": "Usages en industrie et en santé",
+      "refs": [
+        "source-b5df6944100cfed12f2eb8f4",
+        "source-6a23f5bffb62dbf19ea3f901"
+      ],
+      "text": "Les modèles du métabolisme servent d'abord à choisir les gènes à modifier pour qu'un microbe fabrique davantage d'une substance utile. Une revue de synthèse rapporte un cas qu'elle présentait comme récent à sa parution : celui d'une souche d'Escherichia coli déjà modifiée, qui produisait 0,55 g/L d'acide D-phényllactique, un constituant de certains polymères. La suppression de deux gènes supplémentaires, dans une démarche guidée par un modèle, a porté cette production à 1,62 g/L. Ce résultat concerne une souche précise. Il ne donne ni la mesure du gain à attendre ailleurs, ni celle des performances obtenues depuis.\n\nEn santé, les mêmes outils aident à repérer des cibles possibles pour des médicaments. Des modèles ont été établis pour différents stades de vie de Plasmodium falciparum, un parasite responsable du paludisme, et pour la bactérie Acinetobacter baumannii, dont certaines souches résistent aux antibiotiques. Une cible prédite par le calcul n'est toutefois pas un traitement : elle reste à éprouver en laboratoire, puis chez les malades. La revue cite aussi l'étude des maladies humaines et des interactions entre plusieurs cellules ou organismes.\n\nUne ambition plus lointaine est d'estimer la contribution de chaque produit de gène à une fonction, même lorsque l'organisme compense une mutation et n'en laisse rien paraître. Denis Noble a défendu cette idée dans un volume célébrant le 350e anniversaire de la Royal Society, la société savante britannique dont il avait vu fêter le 300e en 1960. Il y reconnaissait que la discipline, dans son état d'alors, était encore loin de pouvoir le faire de manière générale."
+    },
+    {
+      "heading": "Des modèles difficiles à reproduire",
+      "refs": [
+        "source-9174927f3287cde568bb652f"
+      ],
+      "text": "Un modèle publié devrait pouvoir être recalculé par d'autres. Or un travail paru en 2018 avait montré que des modèles ne redonnaient pas les résultats décrits dans leur article. Une étude ultérieure, menée avec la base BioModels, a soumis 455 modèles à cette épreuve, tous fondés sur des équations différentielles ordinaires et issus d'articles parus dans 152 revues. Un modèle était jugé reproductible si au moins une des principales figures de simulation de l'article était retrouvée avec un logiciel différent de celui d'origine.\n\nLe test a réussi directement pour 233 modèles, soit 51 %. Environ 12 % ont pu être reproduits après des corrections ou avec l'aide des auteurs. Environ 37 %, soit 169 modèles, sont restés non reproductibles. Pour 99 d'entre eux, une cause a été trouvée : valeurs de paramètres absentes, conditions de départ manquantes ou structure incohérente, parfois combinées. Pour les 70 autres, l'origine de l'échec est restée incertaine.\n\nCes proportions proviennent de cette seule étude. Elles ne valent pas pour toute la discipline et ne disent pas si la situation a changé depuis. Les modèles n'ont pas été tirés au hasard, mais retenus selon les priorités de la base. Les auteurs pensent que leur résultat sous-estime plutôt le problème, notamment parce que les modèles d'emblée jugés non reproductibles avaient moins de chances d'être sélectionnés. Par ailleurs, l'échec ne signifie pas que l'idée biologique soit fausse : il indique que la publication ne permet pas de refaire le calcul. Les auteurs proposent une grille de contrôle en 8 points destinée aux modélisateurs, aux relecteurs et aux revues."
+    },
+    {
+      "heading": "Le tout contre les parties",
+      "refs": [
+        "source-d5db98a057cd38dc5f7bfbe7",
+        "source-b5df6944100cfed12f2eb8f4"
+      ],
+      "text": "La biologie des systèmes est souvent opposée au réductionnisme, qui cherche à expliquer un phénomène par ses éléments plus simples, par exemple la biologie par la chimie. Dans un article consacré à cette querelle, Derek Gatherer recense au moins 35 publications du domaine qui l'ont abordée entre 2003 et le début de 2009. Il rappelle que le débat n'est pas né avec la discipline : il est apparu en biologie dans les années 1920.\n\nSelon lui, le mot « holisme » recouvre des idées différentes. Pour certains, il suffit d'étudier des voies entières au lieu de gènes isolés. Pour d'autres, le comportement de la cellule ne peut pas s'expliquer par l'action des gènes, puisque cette action fait elle-même partie du système. Gatherer estime que beaucoup de partisans du holisme combattent une version dépassée du réductionnisme, conçue pour la physique et jamais vraiment appliquée en biologie moléculaire. Il juge aussi que l'on a exagéré le caractère réductionniste de la biologie moléculaire traditionnelle.\n\nGatherer décrit en outre un réductionnisme assoupli, qui accepte d'étudier le vivant à plusieurs niveaux, par exemple l'anatomie et la génétique, chaque discipline gardant ses propres termes. Cette attitude se prolonge, selon lui, dans un réductionnisme dit pragmatique, mais aussi chez les partisans d'une biologie des systèmes à plusieurs échelles.\n\nLes modèles du métabolisme, eux, décrivent un ensemble, mais se construisent à partir de connaissances sur ses gènes et ses réactions."
+    }
+  ],
+  "slug": "article-2593ec249983e43ee7f890df",
+  "sources": [
+    {
+      "edition": "PMC3263808 · 2026-12-26 · 396148626588005f441408ccab949a6e73e8e71a90dc5343a09d0963f908252b",
+      "id": "source-6a23f5bffb62dbf19ea3f901",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC3263808.1/PMC3263808.1.xml",
+      "policy": {
+        "attribution": "Biophysics and systems biology · PMC3263808 · 2026-12-26 · 396148626588005f441408ccab949a6e73e8e71a90dc5343a09d0963f908252b",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Biophysics and systems biology · PMC3263808 · 2026-12-26 · 396148626588005f441408ccab949a6e73e8e71a90dc5343a09d0963f908252b",
+      "url": ""
+    },
+    {
+      "edition": "PMC2850881 · 2026-12-26 · b69b526b44114a752d7ac96e337870459ebbb996f9d9ee06ac035c8b4c253dd7",
+      "id": "source-d5db98a057cd38dc5f7bfbe7",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC2850881.1/PMC2850881.1.xml",
+      "policy": {
+        "attribution": "So what do we really mean when we say that systems biology is holistic? · PMC2850881 · 2026-12-26 · b69b526b44114a752d7ac96e337870459ebbb996f9d9ee06ac035c8b4c253dd7",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "So what do we really mean when we say that systems biology is holistic? · PMC2850881 · 2026-12-26 · b69b526b44114a752d7ac96e337870459ebbb996f9d9ee06ac035c8b4c253dd7",
+      "url": ""
+    },
+    {
+      "edition": "PMC6567666 · 2026-12-26 · 33a3b2045b697cd21b840079bf92516ceb9d945749ff8c658d0f237549cfe0a7",
+      "id": "source-b5df6944100cfed12f2eb8f4",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC6567666.1/PMC6567666.1.xml",
+      "policy": {
+        "attribution": "Current status and applications of genome-scale metabolic models · PMC6567666 · 2026-12-26 · 33a3b2045b697cd21b840079bf92516ceb9d945749ff8c658d0f237549cfe0a7",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Current status and applications of genome-scale metabolic models · PMC6567666 · 2026-12-26 · 33a3b2045b697cd21b840079bf92516ceb9d945749ff8c658d0f237549cfe0a7",
+      "url": ""
+    },
+    {
+      "edition": "PMC7901289 · 2026-12-26 · c3261af1731e0b870097edc2285c525a081f687ef7f3428434b4e6fb6e929db8",
+      "id": "source-9174927f3287cde568bb652f",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC7901289.1/PMC7901289.1.xml",
+      "policy": {
+        "attribution": "Reproducibility in systems biology modelling · PMC7901289 · 2026-12-26 · c3261af1731e0b870097edc2285c525a081f687ef7f3428434b4e6fb6e929db8",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Reproducibility in systems biology modelling · PMC7901289 · 2026-12-26 · c3261af1731e0b870097edc2285c525a081f687ef7f3428434b4e6fb6e929db8",
+      "url": ""
+    }
+  ],
+  "title": "Biologie des systèmes",
+  "type": "Article"
+}

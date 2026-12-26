@@ -133,6 +133,16 @@
       ]
     ],
     [
+      "biologie-des-systemes",
+      "article-2593ec249983e43ee7f890df",
+      "article-2593ec249983e43ee7f890df.json",
+      [
+        "article",
+        "history",
+        "versions"
+      ]
+    ],
+    [
       "boussole",
       "article-4824cf5fa5b82d26b9a2436a",
       "article-4824cf5fa5b82d26b9a2436a.json",
@@ -2075,6 +2085,7 @@
     "article-1e1c61bada82036e0fe25ee4": "mathematiques/nombres",
     "article-21379158fd4b927223a49c24": "langues/langues-du-monde",
     "article-239504fd7bbcac9724411a8d": "geographie/montagnes",
+    "article-2593ec249983e43ee7f890df": "bio-informatique/methodes-et-ressources",
     "article-26287f0af78a6c7a4d24049d": "mathematiques/statistiques",
     "article-2779ba04709ff2f58da3665d": "techniques/ascenseurs",
     "article-291dce50e1397f7a8ce378eb": "techniques/instruments",

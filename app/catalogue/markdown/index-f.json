@@ -22,6 +22,29 @@
       }
     }
   },
+  "article-2593ec249983e43ee7f890df": {
+    "digest": "a452fc6a7f3224d107a01bca24e155afba8f7f5cf30a42107b589387960f3172",
+    "documents": {
+      "1": {
+        "fr": {
+          "sha256": "a2408f23bddd2c2efbea55b51c07a5f46e0e9a8e899ed5d0d2a3475395490be9",
+          "links": {
+            "../../../../../README.md": [
+              "catalogue"
+            ],
+            "record.json": [
+              "technical",
+              "article-2593ec249983e43ee7f890df"
+            ],
+            "history.json": [
+              "history",
+              "article-2593ec249983e43ee7f890df"
+            ]
+          }
+        }
+      }
+    }
+  },
   "article-30b0271d384b11bb6a9335bf": {
     "digest": "5c022eb196df75f5cfe7444d0cc0a7216b4ec2bad1ad3cc7430df3a1990e902c",
     "documents": {
