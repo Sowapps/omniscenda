@@ -453,6 +453,9 @@ class ResearchDesk:
         if self.graded:
             noted = dict(reliability="recognized" if self.graded(page["url"]) else "other")
             event.update(noted)
+        # The archive dates a study. Without its year, a writer cannot name it and a reader has to ask for it.
+        years, journal = page["bibliography"].get("publicationYears"), page["bibliography"].get("journal")
+        noted.update(dict(published=min(years)) if years else {}, **(dict(journal=journal) if journal else {}))
         return dict(source=key, title=page["title"], url=page["url"], **noted, passages=passages,
                     links=list(page.get("links", {}))[:12], license=page["license"])
 
@@ -550,6 +553,9 @@ def assignment(original, title, clinical=None, recover=None):
         "Use the relevant IDs for that part only. In each part cite all the data it uses. Preserve dates, "
         "numbers, study population, geographical extent and uncertainty. Use original numbers. "
         + UNITS + "Avoid unsupported generalization. Distinguish observation and interpretation. "
+        "When a finding, a judgment or a recommendation comes from one work, say in the sentence which one and when, for example « Une étude "
+        "publiée en 2021 dans PLoS Biology ». os_read gives published, its year, and its journal: that year needs no passage, only a reference "
+        "to the work in the same part. When a page has no year, name its publisher. "
         + structure + "Write coherent, substantial sections that explain "
         "the new evidence, its context and limits, avoiding duplication and padding. Use unique short "
         "French topical headings without digits. No markup, internal IDs, process notes, citations or URLs "
