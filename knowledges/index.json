@@ -93,6 +93,16 @@
       ]
     ],
     [
+      "canicule",
+      "article-62db12317162db3bf0cbb398",
+      "article-62db12317162db3bf0cbb398.json",
+      [
+        "article",
+        "history",
+        "versions"
+      ]
+    ],
+    [
       "capitole-des-etats-unis",
       "article-b4d4d10b0782f31fcb5ca232",
       "capitole-des-etats-unis.json",
@@ -1729,6 +1739,7 @@
     "article-5f4c74042f231e057f86c54c": "medecine/valvulopathies",
     "article-5f75ba1c43b26958d99a08c4": "mathematiques/geometrie",
     "article-60b9f2697fc6885d8205df0c": "medecine/cardiologie",
+    "article-62db12317162db3bf0cbb398": "climat/risques",
     "article-62ec8dd98e521cad940593eb": "medecine/valvulopathies",
     "article-686a51945a8995728ecfebe3": "geographie/cours-d-eau",
     "article-6884cf527d2902fdd3c31f03": "medecine/valvulopathies",
