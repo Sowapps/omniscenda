@@ -12,6 +12,7 @@ Run from the repository root. Everything the operator or the supervisor launches
 | `python3 -IB scripts/dev/losses.py --since v1.2.0` | Name everything a reader would lose compared with an earlier state: measures, links, sources, addresses, figures, illustrations, whole subjects. Run it against the public version before each release. `revise.py` runs it for each edition and stops on a loss. Exit 1 names each loss |
 | `python3 -IB scripts/dev/illustrate.py --write` | Ask an independent reader whether each illustration left on an earlier edition still suits the new text, and place it again when it does. Its caption can only lose sentences. `revise.py` does it for each edition it delivers. Exit 1 means that an illustration still waits, with the reason |
 | `python3 -IB scripts/dev/format.py "Title" --write` | Have OS lay out one published knowledge for reading, without changing a word. A program proves it. `revise.py` already does it for each edition it delivers. Commit the file it writes in `app/catalogue/layouts/`. Exit 1 means nothing was written |
+| `python3 -IB scripts/dev/incomplete.py` | List the published knowledges that remain to be completed. `--mark "Title"` marks the current edition and `--clear "Title"` removes the mark. The next edition clears it. A mark starts no writing. Commit `app/catalogue/to-complete.json`. Exit 1 names an unknown title |
 | `python3 -IB scripts/dev/agents/capacity.py` | Check the host resources before an assignment |
 | `python3 -IB scripts/dev/agents/quota.py codex checkpoint` | Record the account windows. Use `claude` for the other client |
 | `python3 -IB scripts/dev/agents/launch-wave.py status` | List assignments and their results |
@@ -35,6 +36,7 @@ The launcher works from any directory and through a link. It is the only command
 | `python3 -IB scripts/dev/tests/supervisor.py` | First launch, concurrent rejection, resume and absence of a private launcher |
 | `python3 -IB scripts/dev/tests/acquire.py` | Planned subjects and their chain: place, twins, order, refusals, cuts, stop, quota and volume |
 | `python3 -IB scripts/dev/tests/illustrate.py` | An illustration comes back only after a favorable opinion, with its own words, on the exact edition |
+| `python3 -IB scripts/dev/tests/incomplete.py` | A mark names one published edition, and the next one clears it |
 | `python3 -IB scripts/dev/tests/losses.py` | Every kind of loss is named, an addition is not one, and a delivery stops on a loss |
 | `python3 -IB scripts/dev/tests/revise.py` | One command per article: selection, limits, resumption, refusal and exact delivery |
 | `python3 -IB scripts/dev/tests/mission.py` | Assignment isolation, locks and receipts |
