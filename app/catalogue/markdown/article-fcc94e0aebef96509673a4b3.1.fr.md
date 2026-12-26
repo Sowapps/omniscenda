@@ -1,6 +1,6 @@
 # RFC 9114 HTTP/3 sur le transport QUIC
 
-[Catalogue](../../../../../README.md) · [Informatique](../../../../../navigation/informatique/README.md) · [RFC](../../../../../navigation/informatique/rfc.md)
+Archive du dépôt · Version 1 · [Version actuelle](../../README.md)
 
 La RFC 9114 définit HTTP/3, la manière d’exprimer sur QUIC la sémantique HTTP décrite par la RFC 9110. Elle conserve le modèle de requête et de réponse et confie la gestion des flux au transport QUIC défini par la RFC 9000. 〔1, 2〕
 
@@ -23,9 +23,4 @@ Une origine peut signaler un point d’accès équivalent au moyen du champ de r
 
 ## Articles liés
 
-- [RFC 9000 QUIC version 1 sur UDP](../../../../../0c/96/a5/6a/article-0c96a56a18c664ec12cc9a0e/README.md)
-
-## Versions et données
-
-- [Fiche structurée (JSON)](record.json)
-- [Historique (JSON)](history.json)
+- [RFC 9000 QUIC version 1 sur UDP](../../../../../../../0c/96/a5/6a/article-0c96a56a18c664ec12cc9a0e/README.md)
