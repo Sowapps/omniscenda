@@ -222,7 +222,8 @@ def applied(article, changes):
     new = [row for row in changes["sections"] if not row["replaces"]]
     changed = {row["replaces"]:row for row in changes["sections"] if row["replaces"]}
     known = set(before)
-    writing(len(changes["lead"]) <= 1 and set(changed) <= known and set(changes["removed"]) <= known - set(changed)
+    writing(len(changes["lead"]) <= 1, "Return the new lead as one single part, with all its paragraphs in one text.", 409)
+    writing(set(changed) <= known and set(changes["removed"]) <= known - set(changed)
             and len(changed) + len(new) == len(changes["sections"]),
             "A changed or removed section must name one exact existing heading, once.", 409)
     sections = [dict(heading=(changed.get(name) or row)["heading"], body=(changed.get(name) or row)["body"])
@@ -888,18 +889,30 @@ def hold(study, reason):
     return summary(study.state)
 
 
+def same_answer(old, step):
+    """A refused correction keeps the earlier text as its reply. Compare what its author really sent."""
+    if any(old.get(field) != step.get(field) for field in ("role", "candidate", "rejectedBecause")):
+        return False
+    if "changes" in old or "changes" in step:
+        return old.get("changes") == step.get("changes")
+    return old["turns"][0].get("reply") == step["turns"][0].get("reply")
+
+
+def repeated(ledger):
+    """Whether the last rejected answer had already been sent."""
+    retired = ledger.get("retired", [])
+    return bool(retired) and any(same_answer(old, retired[-1]) for old in retired[:-1])
+
+
 def retire_draft(study, reason):
     """Keep the charge and the repair brief. Never replace an uncertain attempt here."""
     ledger = study.state["editorial"]
     step = ledger["steps"][-1]
     require(step["role"] == "author", "Not a writing attempt.", 409)
-    turn = settled(step)
-    identical = any(old["role"] == "author" and old["candidate"] == step["candidate"]
-                    and old.get("rejectedBecause") == reason
-                    and old["turns"][0].get("reply") == turn["reply"]
-                    for old in ledger.get("retired", []))
+    settled(step)
     step.update(rejectedBecause=reason, rejection="author-rejected")
     ledger.setdefault("retired", []).append(ledger["steps"].pop())
+    identical = repeated(ledger)
     hold(study, "no-progress" if identical else "correction-required")
     return identical
 
@@ -927,7 +940,7 @@ def cycle(study, team, config, budget, *, invoke=None, original=None, existing=F
     if budget == 0:
         return summary(state)
     require(1 <= budget <= 1000 and budget >= ledger["limit"], "Invalid editorial budget.", 409)
-    if ledger.get("reason") == "no-progress" and budget == ledger["limit"]:
+    if ledger.get("reason") == "no-progress" and budget == ledger["limit"] and repeated(ledger):
         return summary(state)
     ledger["limit"] = budget
     if existing:
