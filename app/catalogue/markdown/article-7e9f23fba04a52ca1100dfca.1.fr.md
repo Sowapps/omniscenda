@@ -1,6 +1,6 @@
 # Tour CN
 
-[Catalogue](../../../../../README.md) · [Architecture](../../../../../navigation/architecture/README.md) · [Bâtiments et tours](../../../../../navigation/architecture/batiments-et-tours.md)
+Archive du dépôt · Version 1 · [Version actuelle](../../README.md)
 
 La tour CN est une tour de télécommunications et d’observation située à Toronto, au Canada. Le Canadien National l’a fait construire pour améliorer la diffusion de la radio et de la télévision dans une ville où se multipliaient les immeubles de grande hauteur. 〔1, 2〕
 
@@ -20,8 +20,3 @@ L’antenne sommitale a été assemblée en 39 éléments mis en place par héli
 
 1. CN Tower, Common questions · Relevé documentaire du 21 décembre 2026 — https://www.cntower.ca/plan-your-visit/at-the-tower/common-questions — General, How tall is the CN Tower?
 2. CN Tower, History · Relevé documentaire du 21 décembre 2026 — https://www.cntower.ca/history — Building a Canadian icon; The CN tower story; Construction begins; Topping it off
-
-## Versions et données
-
-- [Fiche structurée (JSON)](record.json)
-- [Historique (JSON)](history.json)
