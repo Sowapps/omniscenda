@@ -15,10 +15,12 @@
   "id": "article-a5c96fcdc19cacdd53ef86d0",
   "kind": "subject",
   "lang": "fr",
-  "lead": "La dispersion de la lumière vient de la variation de l’indice de réfraction d’un milieu avec la longueur d’onde. Comme un faisceau blanc réunit de nombreuses longueurs d’onde, ses composantes peuvent suivre des directions différentes lorsqu’il traverse un prisme.",
+  "lead": "La dispersion de la lumière vient de la variation de l’indice de réfraction d’un milieu avec la longueur d’onde. Comme un faisceau blanc réunit de nombreuses longueurs d’onde, ses composantes peuvent suivre des directions différentes lorsqu’il traverse un prisme. Dans une fibre optique, la géométrie du guide contribue à la dispersion. Celle-ci peut modifier la durée d’une impulsion lumineuse sans séparer ses couleurs en faisceaux distincts.",
   "leadRefs": [
     "source-3767efd747dc06fc9713f258",
-    "source-3614925998e0460e42ec4238"
+    "source-3614925998e0460e42ec4238",
+    "source-ff8896e6694e9c1ad495c725",
+    "source-f0bc9f33491c88cbe71269c7"
   ],
   "policy": {
     "attribution": "Dispersion de la lumière",
@@ -40,7 +42,7 @@
       "target": "article-ab8ebc7fd053152ff46f334e"
     }
   ],
-  "revision": 1,
+  "revision": 2,
   "sections": [
     {
       "heading": "Deux réfractions",
@@ -59,6 +61,37 @@
         "source-3614925998e0460e42ec4238"
       ],
       "text": "Dans un verre en dispersion normale dans le visible, l’indice est plus élevé pour le violet que pour le rouge. Le violet ressort alors plus dévié que le rouge. L’ordre des déviations dépend du milieu et du domaine de longueurs d’onde. Le prisme rend visibles les composantes déjà présentes dans la lumière incidente."
+    },
+    {
+      "heading": "Recomposer la lumière blanche",
+      "refs": [
+        "source-68bcb4e06c02436d25a376d0"
+      ],
+      "text": "Dans son traité Opticks, Isaac Newton décrit comment une lentille fait converger les rayons colorés issus d’un prisme. Là où ils se superposent, la lumière redevient blanche. Newton propose aussi de remplacer la lentille par deux prismes qui dévient les rayons en sens inverse de la première réfraction pour les réunir à nouveau."
+    },
+    {
+      "heading": "L’arc-en-ciel",
+      "refs": [
+        "source-f0bc9f33491c88cbe71269c7",
+        "source-2ada04bda83d6efb7aa424a9"
+      ],
+      "text": "Un arc-en-ciel produit par la lumière solaire apparaît du côté opposé au Soleil. Dans les gouttes d’eau qui donnent naissance à l’arc principal, la lumière est réfractée à l’entrée, réfléchie sur la face arrière de la goutte, puis réfractée à la sortie. La dispersion fait que les différentes couleurs nous parviennent sous des angles différents : le rouge borde l’extérieur de l’arc et le violet, l’intérieur. Lorsqu’un arc secondaire est visible, il se trouve à l’extérieur du premier et présente l’ordre inverse des couleurs, après une réflexion supplémentaire dans les gouttes."
+    },
+    {
+      "heading": "Spectromètres et objectifs",
+      "refs": [
+        "source-ff8896e6694e9c1ad495c725"
+      ],
+      "text": "Dans un spectromètre à prisme, la séparation des longueurs d’onde selon leur direction permet d’analyser la lumière reçue. Dans un objectif photographique ou de microscope, la dispersion peut au contraire nuire à la netteté : les images formées par les différentes couleurs ne se superposent pas exactement. Ce défaut, appelé aberration chromatique, peut être réduit en combinant des lentilles dont les verres ont des dispersions différentes, de sorte que leurs effets se compensent en partie."
+    },
+    {
+      "heading": "Impulsions dans les fibres optiques",
+      "refs": [
+        "source-ff8896e6694e9c1ad495c725",
+        "source-3ae7a097863a366ac031ab5f",
+        "source-ca26de9c6c55ea4e74a1eb6b"
+      ],
+      "text": "Une brève impulsion lumineuse contient plusieurs longueurs d’onde. Dans une fibre optique, elle peut s’étaler lorsque ses composantes de longueurs d’onde voisines se propagent à des vitesses de groupe différentes. La vitesse de groupe est la vitesse de déplacement de l’enveloppe du signal. Lorsqu’il se produit, l’étalement peut limiter le débit des transmissions sur de longues distances.\n\nLe tutoriel de Fiber Optics For Sale étudie une impulsion gaussienne dont la fréquence varie linéairement au cours du temps à l’entrée de la fibre. Dans ce modèle de propagation linéaire, la règle des signes s’applique lorsque les effets de dispersion d’ordre supérieur sont négligeables, ce qui suppose ici de travailler suffisamment loin de la longueur d’onde de dispersion nulle. Si le paramètre C, qui décrit la variation initiale de fréquence, et le coefficient β₂ de dispersion de vitesse de groupe sont de signes opposés, l’impulsion se raccourcit d’abord. S’ils ont le même signe, elle s’étale plus vite qu’une impulsion sans variation initiale de fréquence.\n\nDans une fibre monomode, où un seul mode de propagation transporte l’impulsion, les effets du matériau et du guidage peuvent se compenser à une longueur d’onde donnée. Même centrée sur cette longueur d’onde, l’impulsion peut encore s’étaler : elle contient aussi des longueurs d’onde voisines pour lesquelles la compensation n’est pas exacte."
     }
   ],
   "slug": "article-a5c96fcdc19cacdd53ef86d0",
@@ -92,6 +125,96 @@
       },
       "title": "OpenStax · College Physics, 25.3 The Law of Refraction · Physics LibreTexts · Relevé documentaire du 22 décembre 2026",
       "url": ""
+    },
+    {
+      "edition": "web-966e2710263c2429 · 2026-12-26 · 7ee2c39d4dea1e9921cb567a1cb9328c28c55ac81dbdddcb83034424f7922aaa",
+      "id": "source-ff8896e6694e9c1ad495c725",
+      "locator": "https://en.wikipedia.org/wiki/Dispersion_(optics)",
+      "policy": {
+        "attribution": "Dispersion (optics) - Wikipedia · web-966e2710263c2429 · 2026-12-26 · 7ee2c39d4dea1e9921cb567a1cb9328c28c55ac81dbdddcb83034424f7922aaa",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Dispersion (optics) - Wikipedia · web-966e2710263c2429 · 2026-12-26 · 7ee2c39d4dea1e9921cb567a1cb9328c28c55ac81dbdddcb83034424f7922aaa",
+      "url": "https://en.wikipedia.org/wiki/Dispersion_(optics)"
+    },
+    {
+      "edition": "web-3eecaa1a74717a89 · 2026-12-26 · 9fb9368b2d0b8f6292c56c2e462e755adde0435929db0b3f9057164119064eba",
+      "id": "source-f0bc9f33491c88cbe71269c7",
+      "locator": "https://openstax.org/books/college-physics-2e/pages/25-5-dispersion-the-rainbow-and-prisms",
+      "policy": {
+        "attribution": "Search · web-3eecaa1a74717a89 · 2026-12-26 · 9fb9368b2d0b8f6292c56c2e462e755adde0435929db0b3f9057164119064eba",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Search · web-3eecaa1a74717a89 · 2026-12-26 · 9fb9368b2d0b8f6292c56c2e462e755adde0435929db0b3f9057164119064eba",
+      "url": "https://openstax.org/books/college-physics-2e/pages/25-5-dispersion-the-rainbow-and-prisms"
+    },
+    {
+      "edition": "web-8faec818e6d6746b · 2026-12-26 · dec7c70f22b7e7181fdd20c90f5eccaeec9967e82f1f3b9656006030a83e64d5",
+      "id": "source-68bcb4e06c02436d25a376d0",
+      "locator": "https://www.gutenberg.org/cache/epub/33504/pg33504-images.html",
+      "policy": {
+        "attribution": "Opticks: | Project Gutenberg · web-8faec818e6d6746b · 2026-12-26 · dec7c70f22b7e7181fdd20c90f5eccaeec9967e82f1f3b9656006030a83e64d5",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Opticks: | Project Gutenberg · web-8faec818e6d6746b · 2026-12-26 · dec7c70f22b7e7181fdd20c90f5eccaeec9967e82f1f3b9656006030a83e64d5",
+      "url": "https://www.gutenberg.org/cache/epub/33504/pg33504-images.html"
+    },
+    {
+      "edition": "web-89f5632b617064b4 · 2026-12-26 · b5d281e66580dac4ed64c01dea83fd7c68f7b1a5223d64fe5491c8287fd1f8ad",
+      "id": "source-2ada04bda83d6efb7aa424a9",
+      "locator": "https://en.wikipedia.org/wiki/Rainbow",
+      "policy": {
+        "attribution": "Rainbow - Wikipedia · web-89f5632b617064b4 · 2026-12-26 · b5d281e66580dac4ed64c01dea83fd7c68f7b1a5223d64fe5491c8287fd1f8ad",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Rainbow - Wikipedia · web-89f5632b617064b4 · 2026-12-26 · b5d281e66580dac4ed64c01dea83fd7c68f7b1a5223d64fe5491c8287fd1f8ad",
+      "url": "https://en.wikipedia.org/wiki/Rainbow"
+    },
+    {
+      "edition": "web-e5bae8d104d357df · 2026-12-26 · e5cdcb247083b951e1f93ba16b2909de46c9e3e041850e8a3021576b3a34bfa0",
+      "id": "source-3ae7a097863a366ac031ab5f",
+      "locator": "https://www.fiberoptics4sale.com/blogs/wave-optics/dispersion-induced-pulse-broadening",
+      "policy": {
+        "attribution": "Visa · web-e5bae8d104d357df · 2026-12-26 · e5cdcb247083b951e1f93ba16b2909de46c9e3e041850e8a3021576b3a34bfa0",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Visa · web-e5bae8d104d357df · 2026-12-26 · e5cdcb247083b951e1f93ba16b2909de46c9e3e041850e8a3021576b3a34bfa0",
+      "url": "https://www.fiberoptics4sale.com/blogs/wave-optics/dispersion-induced-pulse-broadening"
+    },
+    {
+      "edition": "web-d63dbd8cb5f4bc50 · 2026-12-26 · ac6c2b6a9693262c6ad7b7b161fb2060e15e8fc064a91326d83e497d02593958",
+      "id": "source-ca26de9c6c55ea4e74a1eb6b",
+      "locator": "https://www.fiberoptics4sale.com/blogs/wave-optics/dispersion-in-single-mode-fibers",
+      "policy": {
+        "attribution": "Visa · web-d63dbd8cb5f4bc50 · 2026-12-26 · ac6c2b6a9693262c6ad7b7b161fb2060e15e8fc064a91326d83e497d02593958",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Visa · web-d63dbd8cb5f4bc50 · 2026-12-26 · ac6c2b6a9693262c6ad7b7b161fb2060e15e8fc064a91326d83e497d02593958",
+      "url": "https://www.fiberoptics4sale.com/blogs/wave-optics/dispersion-in-single-mode-fibers"
     }
   ],
   "title": "Dispersion de la lumière",
