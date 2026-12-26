@@ -395,5 +395,28 @@
         }
       }
     }
+  },
+  "article-ceb36e37055d67397e958628": {
+    "digest": "32dffb0fc63e0e7ef20c530f60d723504961609fa16b9ff8d5217b2e12fd9a58",
+    "documents": {
+      "1": {
+        "fr": {
+          "sha256": "dba88cf9d74788e475629ef5d83fd24f154b610114d4cee956370b9eacd14921",
+          "links": {
+            "../../../../../README.md": [
+              "catalogue"
+            ],
+            "record.json": [
+              "technical",
+              "article-ceb36e37055d67397e958628"
+            ],
+            "history.json": [
+              "history",
+              "article-ceb36e37055d67397e958628"
+            ]
+          }
+        }
+      }
+    }
   }
 }

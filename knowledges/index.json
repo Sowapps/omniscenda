@@ -1043,6 +1043,16 @@
       ]
     ],
     [
+      "paul-mccartney",
+      "article-ceb36e37055d67397e958628",
+      "article-ceb36e37055d67397e958628.json",
+      [
+        "article",
+        "history",
+        "versions"
+      ]
+    ],
+    [
       "pdf",
       "article-f22584050fe935c87bd05147",
       "article-f22584050fe935c87bd05147.json",
@@ -2031,6 +2041,7 @@
     "article-cb9b5a37da449cd6e6eb40b0": "climat/accords",
     "article-cc3659ab8a79db48c24e74a7": "informatique/rfc",
     "article-cda367cd88bd13ff89a6d50e": "architecture/monuments",
+    "article-ceb36e37055d67397e958628": "arts/musique",
     "article-cf23ca5c975f29b778f09905": "philosophie/epistemologie",
     "article-d2ca3f49d7e88024bce20504": "histoire/actes-juridiques",
     "article-d4189714bdffa764b63caee9": "architecture/batiments-et-tours",
