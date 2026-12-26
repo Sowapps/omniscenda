@@ -1,6 +1,6 @@
 # Le Scribe accroupi
 
-[Catalogue](../../../../../README.md) · [Arts](../../../../../navigation/arts/README.md) · [Sculpture](../../../../../navigation/arts/sculpture.md)
+Archive du dépôt · Version 1 · [Version actuelle](../../README.md)
 
 Le Scribe accroupi est une statue égyptienne qui représente un homme assis en tailleur avec un rouleau de papyrus. Le Louvre la rattache à la IVe dynastie sur des critères de style. 〔1〕
 
@@ -19,8 +19,3 @@ La statue a été découverte le 19 novembre 1850 dans un puits au nord du Séra
 ## Sources
 
 1. Musée du Louvre, Le scribe accroupi · Relevé documentaire du 21 décembre 2026 — https://collections.louvre.fr/ark:/53355/cl010006582 — Numéro d’inventaire (numéro principal) / Description / Caractéristiques matérielles / Lieux et dates / Données historiques / Localisation de l’œuvre
-
-## Versions et données
-
-- [Fiche structurée (JSON)](record.json)
-- [Historique (JSON)](history.json)
