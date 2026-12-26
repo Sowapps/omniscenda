@@ -268,7 +268,11 @@ def valid_addition(part):
 
 
 def research_url(locator):
-    """Accept an unambiguous HTTPS DNS URL without resolving or fetching it."""
+    """Accept an unambiguous HTTPS DNS URL without resolving or fetching it.
+
+    BundledKnowledge::linkable applies the same rule, so that a written edition reads as it was approved.
+    An encoded apostrophe is ordinary in encyclopedia addresses and every page escapes it.
+    """
     match = re.fullmatch(
         r"https://([a-zA-Z0-9.-]+)(?::443)?"
         r"((?:/|[?#])[a-zA-Z0-9._~:/?#@!$&()*+,;=%-]*)?", locator)
@@ -284,7 +288,7 @@ def research_url(locator):
             or labels[0] == "localhost"):
         return ""
     if suffix and (suffix.count("#") > 1 or re.search(
-            r"%(?![0-9a-f]{2})|%(?:[01][0-9a-f]|22|25|27|3c|3e|5c|60|7f)", suffix, re.I)):
+            r"%(?![0-9a-f]{2})|%(?:[01][0-9a-f]|22|25|3c|3e|5c|60|7f)", suffix, re.I)):
         return ""
     return locator
 

@@ -218,7 +218,7 @@ class IntroductionTests(unittest.TestCase):
         self.assertFalse(append_enrichment(original, delta))
 
     def test_url_syntax_rejects_local_hosts_credentials_and_injection(self):
-        for valid in (URL, "https://example.org", "https://www.example.org:443/a%20b"):
+        for valid in (URL, "https://example.org", "https://www.example.org:443/a%20b", "https://en.wikipedia.org/wiki/Hubble%27s_law"):
             self.assertEqual(research_url(valid), valid)
         for invalid in (
             "", "p. 7", OFFLINE, "http://example.org/a", "//example.org",
@@ -234,6 +234,22 @@ class IntroductionTests(unittest.TestCase):
         ):
             with self.subTest(invalid=invalid):
                 self.assertEqual(research_url(invalid), "")
+
+    def test_a_written_edition_links_the_same_sources_as_the_approved_one(self):
+        import json
+        import subprocess
+        urls = [f"https://example.org/a%{code:02x}b" for code in range(256)] + [
+            "https://example.org/a%ZZ", "https://example.org/a%2", "https://example.org/a b", "http://example.org/a", "https://localhost/a", "https://127.0.0.1/a",
+            "https://0x7f.0x1/", "https://[::1]/", "https://name@example.org/", "https://example.org:443/a", "https://example.org:8443/a", "https://example.org./",
+            "https://example..org", "https://-a.org/", "https://a-.org/", "https://app.localhost", "https://box.internal/a", "https://example.org/a#b", "https://example.org/a#b#c",
+            "https://example.org", "https://example.org?q=1", "https://example.org/é", "https://example.org/a'b", "https://EXAMPLE.org/A_(b)", "https://" + "a" * 64 + ".org/",
+            "https://" + "a." * 130 + "org/", "https://example.org/a\n", "p. 7", ""]
+        script = r"""require $argv[1] . '/vendor/autoload.php'; $rows = array_map(static fn($u) => ['url'=>'', 'locator'=>$u], json_decode(stream_get_contents(STDIN), true));
+            $row = (new ReflectionMethod(App\PrivateV1\BundledKnowledge::class, 'withUrls'))->invoke(null, ['sources'=>$rows]); echo json_encode(array_column($row['sources'], 'url'));"""
+        shown = json.loads(subprocess.run(["php", "-r", script, str(Path(__file__).resolve().parents[1])], input=json.dumps(urls),
+                                          capture_output=True, text=True, check=True, timeout=30).stdout)
+        for url, linked in zip(urls, shown, strict=True):
+            self.assertEqual(linked, research_url(url), url)
 
 
 if __name__ == "__main__":

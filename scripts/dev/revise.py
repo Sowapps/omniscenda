@@ -165,7 +165,11 @@ class Revision:
             # OS itself goes back to the last complete text when only its repair was interrupted.
             kept = study and any(s.get("rejection") == "selection" for s in study.get("editorial", {}).get("retired", []))
             lost = study and study["turns"] and study["turns"][0]["status"] != "done" and not kept
-            if not lost and (study and study["phase"] == "published" or self.current_mandate(last, bool(study and study["turns"]))):
+            # A publication cut before its receipt is never replayed. Keep it for inspection and start again.
+            stuck = study and study["phase"] == "reconcile"
+            if stuck:
+                self.progress("the earlier publication was cut, a new text starts")
+            if not lost and not stuck and (study and study["phase"] == "published" or self.current_mandate(last, bool(study and study["turns"]))):
                 return last
         name = f'revise-{self.article["id"].rpartition("-")[2][:12]}-r{self.article["revision"]}-{len(self.state["homes"]) + 1}'
         home = ROOT / "app/var" / name

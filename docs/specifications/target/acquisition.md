@@ -83,6 +83,7 @@ The operator set these rules on 25 December 2026 for every knowledge.
 - For a clinical subject, a threshold, grade, delay, dose, indication, test choice or conduct never rests on a less reliable source alone. Leave the value out instead. The rest of the text stands.
 - Correct a defect of a text where it is. Never have a whole text written again for one part, and never lose a complete text because its repair was interrupted, at whatever moment.
 - Give every step up to publication the same limits as the author. A text accepted by both opinions is never refused later for its size, even when it cites every work an author may open at full length.
+- An accepted text is never refused at its delivery because of the form of a source address.
 - No code names one knowledge. The supervisor corrects the process and never acts on one knowledge.
 
 ## Application-owned editorial cycle
