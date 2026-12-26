@@ -284,7 +284,7 @@ The [additions suite](../../../app/tests/v1-enrichment.py) shares the campaign f
 
 ## Catalogue baseline
 
-Last synchronized change · article-0fd8c78cb3275b0949081d5e revision 1 (upsert). 180 subjects, 344 public revisions, 1529 current citations and 26 relations.
+Last synchronized change · article-f22584050fe935c87bd05147 revision 1 (upsert). 181 subjects, 345 public revisions, 1534 current citations and 26 relations.
 
 Each file in [the catalogue](../../../app/catalogue/README.md) keeps the stable identity, current article, available versions and public history. Private requests and source files stay outside this inventory. The automatic catalogue revision loads this baseline in memory on new and existing standard installations that contain the project article. Changing the checked-out files invalidates cached reader editions. The same catalogue feeds publication path reservation, editorial origin lookup and the ordinary read paths. Local records take precedence by identity even when a withdrawal or a failed projection removes a subject from view. Existing reviewed overlays remain bound to their origin. No new approval, duplicate import or replacement of private state is needed. See app/tests/v1-project.py. Hosted acceptance remains separate.
 

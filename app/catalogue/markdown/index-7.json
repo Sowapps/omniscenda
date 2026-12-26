@@ -216,5 +216,28 @@
         }
       }
     }
+  },
+  "article-f22584050fe935c87bd05147": {
+    "digest": "c000439a246ab666ff1b8eac1af39d089f8ced012e7caae84c52f237c4ba2182",
+    "documents": {
+      "1": {
+        "fr": {
+          "sha256": "851477cb8be6d5dc26440581cac82efa156c9d1f51778a3a16f320e14f13fdb5",
+          "links": {
+            "../../../../../README.md": [
+              "catalogue"
+            ],
+            "record.json": [
+              "technical",
+              "article-f22584050fe935c87bd05147"
+            ],
+            "history.json": [
+              "history",
+              "article-f22584050fe935c87bd05147"
+            ]
+          }
+        }
+      }
+    }
   }
 }
