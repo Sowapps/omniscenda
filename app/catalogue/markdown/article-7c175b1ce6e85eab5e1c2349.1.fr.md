@@ -1,6 +1,6 @@
 # YAML
 
-[Catalogue](../../../../../README.md) · [Informatique](../../../../../navigation/informatique/README.md) · [Formats](../../../../../navigation/informatique/formats.md)
+Archive du dépôt · Version 1 · [Version actuelle](../../README.md)
 
 YAML représente des données sous forme de valeurs simples, de séquences ordonnées et d’associations entre clés et valeurs. Dans le style par blocs de YAML 1.2.2, l’indentation se fait avec des espaces. 〔1〕
 
@@ -19,8 +19,3 @@ Les tabulations sont interdites dans l’indentation pour éviter des lectures d
 ## Sources
 
 1. YAML Language Development Team · YAML 1.2.2 · Relevé documentaire du 21 décembre 2026 — https://yaml.org/spec/1.2.2/ — Chapters 2, 3 and 6.1
-
-## Versions et données
-
-- [Fiche structurée (JSON)](record.json)
-- [Historique (JSON)](history.json)
