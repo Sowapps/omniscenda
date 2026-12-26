@@ -22,8 +22,9 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "app/bin"))
 
 MINUTES, TOKENS, GRANTED = 15, 1_500_000, 3_000_000  # The last one needs the operator's agreement each time.
-DELIVERY = 90   # Seconds kept for the checks and the two merges, measured between 40 and 60.
+DELIVERY = 120  # Seconds kept for the checks, the layout and the two merges, measured between 40 and 60.
 CHECKS = 150    # Seconds for every reader check together.
+LAYOUT = 60     # Seconds left to the layout and its proof once the reader checks have passed. It is never a reason to refuse.
 MANDATE, EXTENSION = 900, 6 * 3600  # Renew a mandate that ends within a run, for as long as a new one lasts.
 ROUNDS = 40     # Technical ceiling of the ledger. Time and tokens are the real limits.
 RETRY = {"correction-required", "review-pending", "validation-pending", "incomplete-inspection", "incomplete-findings"}
@@ -283,7 +284,12 @@ class Revision:
             if not merged:
                 self.clean(checkout, branch)
                 commit = self.synchronize(home, checkout, branch, identifier)
-                self.check(checkout)
+                laying = self.start_layout(checkout)
+                try:
+                    self.check(checkout)
+                    commit = self.lay_out(checkout, commit, laying)
+                finally:
+                    self.stop_layout(laying)
                 self.save(checked=git("rev-parse", commit + "^{tree}"))
                 git("push", "-q", "--force-with-lease", "-u", "origin", branch, cwd=checkout)
                 self.merge(branch, "develop", commit, title, body)
@@ -343,6 +349,54 @@ class Revision:
         need(not failed, "reader checks failed, " + "; ".join(failed))
         need(not git("status", "--porcelain", cwd=checkout), "a check changed the edition")
         self.progress("reader checks passed")
+
+    def start_layout(self, checkout):
+        """Choose where paragraphs and lists start while the reader checks run. The text itself is final."""
+        self.layout_file().unlink(missing_ok=True)
+        return sp.Popen([sys.executable, "-IB", "scripts/dev/format.py", self.article["title"], "--output", self.layout_file()], cwd=checkout,
+                        stdout=sp.PIPE, stderr=sp.STDOUT, text=True)
+
+    def stop_layout(self, laying):
+        """Let a late layout close its model client, then leave. Nothing here may hold the delivery."""
+        for stop in (laying.terminate, laying.kill):
+            if laying.poll() is None:
+                stop()
+                try:
+                    laying.wait(timeout=5)
+                except sp.TimeoutExpired:
+                    pass
+        laying.stdout.close()
+
+    def layout_file(self):
+        return self.folder / "layout.json"
+
+    def lay_out(self, checkout, commit, laying):
+        """Add the layout to the checked edition. Whatever fails, the accepted edition is delivered as it was checked."""
+        path = f'app/catalogue/layouts/{self.article["id"]}.json'
+        limit = time.monotonic() + LAYOUT
+        try:
+            output, _ = laying.communicate(timeout=LAYOUT)
+            lines = output.strip().splitlines() or ["no answer"]
+            need(not laying.returncode, lines[-1][:200])
+            (checkout / path).parent.mkdir(parents=True, exist_ok=True)
+            (checkout / path).write_bytes(self.layout_file().read_bytes())
+            run(sys.executable, "-IB", "app/tests/v1-layout.py", cwd=checkout, timeout=max(1, limit - time.monotonic()))
+            git("add", "--", path, cwd=checkout)
+            need(git("diff", "--cached", "--name-only", cwd=checkout) == path and self.belongs([path]), "unexpected files in the layout")
+            # One commit holds the edition and its layout, with the message of the publication tool.
+            message = git("log", "-1", "--format=%B", commit, cwd=checkout)
+            git("reset", "-q", "--soft", commit + "~1", cwd=checkout)
+            git("commit", "-q", "-m", message, cwd=checkout)
+            laid = git("rev-parse", "HEAD", cwd=checkout)
+            need(git("diff", "--name-only", commit, laid, cwd=checkout) == path and not git("status", "--porcelain", cwd=checkout), "the layout changed the edition")
+            self.progress("laid out, " + lines[0].split(": ", 1)[-1])
+            return laid
+        except (Stop, OSError, sp.SubprocessError) as reason:
+            git("reset", "-q", "--hard", commit, cwd=checkout)
+            git("clean", "-q", "-f", "--", "app/catalogue/layouts", cwd=checkout)
+            reason = "timed out" if isinstance(reason, sp.TimeoutExpired) else str(reason)[:200]
+            self.progress(f"delivered with its own paragraphs, no layout: {reason}")
+            return commit
 
     def merge(self, head, base, commit, title, body):
         opened = json.loads(run("gh", "pr", "list", "--head", head, "--base", base, "--state", "open", "--json", "url"))
