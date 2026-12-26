@@ -1,11 +1,13 @@
-"""Have OS take the next planned subjects by itself, several at a time.
+"""Have OS write the planned subjects that are named, several at a time.
 
-python3 -IB scripts/dev/acquire.py --next 20 [--group water] [--tokens 10000000]
+python3 -IB scripts/dev/acquire.py --titles "Biologie" "Eau" [--tokens 10000000]
 python3 -IB scripts/dev/acquire.py --status | --stop | --resume [--tokens N] | --forget
 OS writes, reviews and publishes each one through revise.py. A refused subject is noted with its reason, tried once
 more at the end and never holds the others. A cut leaves everything in place: --resume goes on, with another volume
 when --tokens gives one. --forget gives up the subjects that are left. A full window of a
 client is waited for. The only quota limit is OS_MODEL_STOP_PERCENT, read by the model adapter when the operator sets it.
+Two settings belong to the operator. OS_ACQUIRE_NEXT=1 lets --next N [--group water] choose the next missing subjects: without
+it OS never chooses a subject. OS_ACQUIRE_CODEX=N gives N places to Codex at most: without it Claude works alone.
 """
 import argparse
 import fcntl
@@ -174,7 +176,7 @@ def status(chain):
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     action = parser.add_mutually_exclusive_group(required=True)
-    action.add_argument("--next", type=int, help="Take this many planned subjects that have no published edition")
+    action.add_argument("--next", type=int, help="Choose this many missing subjects. Refused unless OS_ACQUIRE_NEXT is 1")
     action.add_argument("--titles", nargs="+", help="Take these planned subjects")
     action.add_argument("--resume", action="store_true", help="Go on with the subjects already chosen")
     action.add_argument("--forget", action="store_true", help="Give up the subjects that are left. Their private studies stay")
@@ -183,10 +185,17 @@ def main():
     parser.add_argument("--group", help="Only the groups of subjects.tsv that start so, such as water or health.anatomy")
     parser.add_argument("--tokens", type=int, help="Start no other subject once this volume is reached, 0 for none")
     parser.add_argument("--claude", type=int, default=3)
-    parser.add_argument("--codex", type=int, default=1)
+    parser.add_argument("--codex", type=int, help="Places of Codex, never more than OS_ACQUIRE_CODEX, which is their default number")
     args = parser.parse_args()
+    granted = os.environ.get("OS_ACQUIRE_CODEX", "")
+    granted = int(granted) if re.fullmatch(r"[0-9]{1,2}", granted) else 0
+    args.codex = granted if args.codex is None else args.codex
+    if args.codex > granted:
+        parser.error(f"The operator grants {granted} places to Codex. OS_ACQUIRE_CODEX sets them")
     if min(1 if args.next is None else args.next, args.claude + 1, args.codex + 1, args.claude + args.codex, (args.tokens or 0) + 1) < 1:
         parser.error("Give positive numbers")
+    if args.next is not None and os.environ.get("OS_ACQUIRE_NEXT") != "1":
+        parser.error("OS writes only the subjects that are named. Use --titles, or let the operator set OS_ACQUIRE_NEXT=1")
     os.umask(0o077)
     chain = Chain()
     if args.status or args.stop:
