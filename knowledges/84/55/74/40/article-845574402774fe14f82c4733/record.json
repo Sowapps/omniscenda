@@ -15,10 +15,13 @@
   "id": "article-845574402774fe14f82c4733",
   "kind": "subject",
   "lang": "fr",
-  "lead": "Dans le plan euclidien, un cercle est l’ensemble des points situés à une même distance positive r d’un centre. Cette distance est le rayon, et le diamètre vaut 2r.",
+  "lead": "Dans le plan euclidien, un cercle est l’ensemble des points situés à une même distance positive r d’un centre. Cette distance est le rayon, et le diamètre vaut 2r. Parmi les courbes planes fermées de même longueur, le cercle est celle qui entoure la plus grande aire. Ses propriétés étaient déjà étudiées dans l’Antiquité grecque : Euclide les traite dans le livre III de ses Éléments, et Archimède a encadré le rapport de son contour à son diamètre.",
   "leadRefs": [
     "source-8247d95836f539f7f028181e",
-    "source-51c7688825a11092162e488d"
+    "source-51c7688825a11092162e488d",
+    "source-f0d41d15e6979e8f73eb26d3",
+    "source-517d8ad759cd226524ce01ad",
+    "source-0df6d23b99400bc758b1863c"
   ],
   "policy": {
     "attribution": "Cercle",
@@ -30,7 +33,7 @@
   },
   "published": true,
   "relations": [],
-  "revision": 1,
+  "revision": 2,
   "sections": [
     {
       "heading": "Longueur du contour",
@@ -49,6 +52,46 @@
         "source-51c7688825a11092162e488d"
       ],
       "text": "Le cercle délimite un disque. Pour obtenir son aire, on élève le rayon au carré, puis on multiplie le résultat par π. L’aire vaut ainsi πr²."
+    },
+    {
+      "heading": "Cordes, arcs et tangentes",
+      "refs": [
+        "source-68a81c3cce34ffeb47ae50bb",
+        "source-517d8ad759cd226524ce01ad",
+        "source-f0d41d15e6979e8f73eb26d3"
+      ],
+      "text": "Une corde est un segment qui relie deux points du cercle. Les plus longues cordes sont les diamètres, qui passent par le centre. Lorsqu’une droite issue du centre coupe à angle droit une corde qui n’est pas un diamètre, elle la partage en deux parties égales. Inversement, la droite perpendiculaire à une corde en son milieu passe par le centre. On peut ainsi retrouver le centre d’un cercle déjà tracé : il se trouve au croisement des perpendiculaires menées au milieu de deux cordes non parallèles.\n\nUn arc est une portion du cercle comprise entre deux de ses points. Deux points délimitent donc deux arcs, et il faut préciser duquel on parle. L’angle au centre a son sommet au centre du cercle, et ses côtés passent par les extrémités de l’arc. Avec les deux rayons qui le bordent, l’arc délimite un secteur, c’est-à-dire une part du disque. La longueur de l’arc et l’aire du secteur sont proportionnelles à l’angle au centre.\n\nCette proportion s’écrit simplement en radians. Un radian est l’angle au centre dont l’arc a la même longueur que le rayon, et un tour complet vaut 2π radians. Pour un angle θ exprimé dans cette unité, l’arc mesure θr.\n\nUne tangente est une droite qui touche le cercle en un point, appelé point de contact. Euclide démontre qu’elle est perpendiculaire au rayon qui aboutit à ce point."
+    },
+    {
+      "heading": "Angles inscrits",
+      "refs": [
+        "source-68a81c3cce34ffeb47ae50bb",
+        "source-517d8ad759cd226524ce01ad",
+        "source-c636e757ffe829580ecd2c32"
+      ],
+      "text": "Un angle inscrit a son sommet sur le cercle, et ses deux côtés sont portés par des cordes. Le livre III des Éléments d’Euclide le compare à l’angle au centre : lorsque les deux angles interceptent le même arc, l’angle au centre est le double de l’angle inscrit. Il en résulte que tous les angles inscrits qui interceptent un même arc sont égaux, où que soit leur sommet sur le reste du cercle.\n\nUn cas est particulièrement utile. Si l’on relie aux deux extrémités d’un diamètre un autre point du cercle, l’angle formé en ce point est toujours droit. La démonstration d’Euclide repose sur l’égalité des rayons. Le rayon mené au sommet de cet angle partage le triangle en deux triangles isocèles. L’angle étudié est alors égal à la somme des deux autres angles du grand triangle, ce qui n’est possible que s’il est droit.\n\nQuand la corde n’est pas un diamètre, elle sépare le cercle en deux arcs inégaux. L’angle inscrit qui s’appuie sur ses extrémités est plus petit qu’un angle droit si son sommet se trouve sur le grand arc, et plus grand qu’un angle droit s’il se trouve sur le petit."
+    },
+    {
+      "heading": "Équation dans un repère",
+      "refs": [
+        "source-f0d41d15e6979e8f73eb26d3"
+      ],
+      "text": "On peut aussi décrire un cercle par une relation entre des nombres. Dans un repère dont les deux axes sont perpendiculaires et gradués avec la même unité, chaque point du plan est désigné par deux coordonnées, x et y. Si le centre a pour coordonnées a et b, le cercle de rayon r est l’ensemble des points qui vérifient (x − a)² + (y − b)² = r².\n\nCette égalité traduit le théorème de Pythagore. Les écarts entre un point du cercle et le centre, mesurés le long de chaque axe, sont les côtés de l’angle droit d’un triangle rectangle dont le rayon est l’hypoténuse, c’est-à-dire le plus grand côté. Quand le point est à la même hauteur que le centre, ou à sa verticale, le triangle s’aplatit, mais l’égalité reste vraie.\n\nSi le centre est placé à l’origine du repère, l’équation se réduit à x² + y² = r². Elle permet de vérifier par le calcul si un point appartient au cercle : ses coordonnées doivent satisfaire l’égalité."
+    },
+    {
+      "heading": "Archimède, l’aire et la valeur de π",
+      "refs": [
+        "source-0df6d23b99400bc758b1863c",
+        "source-f0d41d15e6979e8f73eb26d3"
+      ],
+      "text": "Dans son traité De la mesure du cercle, Archimède relie l’aire au contour. Il démontre que l’aire du disque est égale à celle d’un triangle rectangle dont les côtés de l’angle droit mesurent l’un le rayon, l’autre la circonférence. La formule usuelle de l’aire se retrouve ainsi : la moitié du produit de r par 2πr donne bien π multiplié par le carré du rayon.\n\nArchimède cherche ensuite entre quelles limites se situe le rapport de la circonférence au diamètre. T. L. Heath a résumé sa méthode dans un exposé sur les mathématiques grecques paru en 1921. Elle consiste à enfermer le cercle entre deux polygones réguliers de 96 côtés. L’un est inscrit, avec ses sommets sur le cercle, et son périmètre est trop court. L’autre est circonscrit, avec ses côtés tangents au cercle, et son périmètre est trop long. Le calcul approché des deux périmètres établit que π est supérieur à 3 + 10/71 et inférieur à 3 + 1/7.\n\nCe résultat est un encadrement et non une valeur exacte. La borne supérieure, 3 + 1/7, est donc une approximation légèrement trop grande de π."
+    },
+    {
+      "heading": "La quadrature du cercle",
+      "refs": [
+        "source-80e16b8d7bc2f3eb2cc06d9a"
+      ],
+      "text": "Des géomètres grecs ont posé un problème resté célèbre : construire un carré de même aire qu’un disque donné, à la règle non graduée et au compas, en un nombre fini d’étapes. Ils savaient le faire pour tout polygone, mais le cas du disque leur a résisté.\n\nLa difficulté tient à la nature de π. En 1761, Johann Heinrich Lambert prouve que ce nombre est irrationnel : il n’est pas égal au quotient de deux nombres entiers. Cela ne suffit pas pour conclure : l’impossibilité de la construction découlera d’une propriété plus forte.\n\nEn 1837, Pierre Wantzel montre que les longueurs constructibles avec ces instruments sont nécessairement solutions de certaines équations polynomiales à coefficients rationnels, c’est-à-dire d’équations formées de puissances de l’inconnue multipliées par des nombres entiers ou des fractions. Or, si le rayon du cercle est pris pour unité, le carré cherché a pour aire π, et construire son côté reviendrait à rendre π lui-même constructible. En 1882, Ferdinand von Lindemann établit que π est transcendant : il n’est solution d’aucune équation de ce type. La construction demandée est donc impossible.\n\nCette impossibilité ne vaut que pour une construction exacte avec ces seuls instruments. Un carré de même aire existe bien, et l’on sait construire à la règle et au compas des carrés dont l’aire s’en approche autant qu’on le souhaite. D’autres procédés, qui utilisent par exemple une courbe particulière tracée à l’avance, permettent aussi d’obtenir l’égalité exacte."
     }
   ],
   "slug": "article-845574402774fe14f82c4733",
@@ -82,6 +125,96 @@
       },
       "title": "Math Is Fun · Circle · Relevé documentaire du 22 décembre 2026",
       "url": ""
+    },
+    {
+      "edition": "web-0b20902002880677 · 2026-12-26 · 6e671f4f70f27e615f3cc621ebc5e2cbe6eb061d631ed869e9944440af3b637e",
+      "id": "source-f0d41d15e6979e8f73eb26d3",
+      "locator": "https://en.wikipedia.org/wiki/Area_circle",
+      "policy": {
+        "attribution": "Circle - Wikipedia · web-0b20902002880677 · 2026-12-26 · 6e671f4f70f27e615f3cc621ebc5e2cbe6eb061d631ed869e9944440af3b637e",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Circle - Wikipedia · web-0b20902002880677 · 2026-12-26 · 6e671f4f70f27e615f3cc621ebc5e2cbe6eb061d631ed869e9944440af3b637e",
+      "url": "https://en.wikipedia.org/wiki/Area_circle"
+    },
+    {
+      "edition": "web-86be53a978fceeeb · 2026-12-26 · 48625d08c3356766919c3868973c8f65a42a4d60029c9713bd46ec3b16645dcc",
+      "id": "source-517d8ad759cd226524ce01ad",
+      "locator": "https://mathcs.clarku.edu/~djoyce/elements/bookIII/bookIII.html",
+      "policy": {
+        "attribution": "Euclid's Elements, Book III · web-86be53a978fceeeb · 2026-12-26 · 48625d08c3356766919c3868973c8f65a42a4d60029c9713bd46ec3b16645dcc",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Euclid's Elements, Book III · web-86be53a978fceeeb · 2026-12-26 · 48625d08c3356766919c3868973c8f65a42a4d60029c9713bd46ec3b16645dcc",
+      "url": "https://mathcs.clarku.edu/~djoyce/elements/bookIII/bookIII.html"
+    },
+    {
+      "edition": "web-a364574d0b7b3541 · 2026-12-26 · 837881270f2f87c5280c187a19305a168d0e0bf76c53dc1a1468d1ddd9e6588d",
+      "id": "source-0df6d23b99400bc758b1863c",
+      "locator": "https://www.ellopos.net/elpenor/greek-texts/ancient-greece/greek-mathematics-astronomy.asp?pg=21",
+      "policy": {
+        "attribution": "A History of Greek Mathematics and Astronomy - 21 · web-a364574d0b7b3541 · 2026-12-26 · 837881270f2f87c5280c187a19305a168d0e0bf76c53dc1a1468d1ddd9e6588d",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "A History of Greek Mathematics and Astronomy - 21 · web-a364574d0b7b3541 · 2026-12-26 · 837881270f2f87c5280c187a19305a168d0e0bf76c53dc1a1468d1ddd9e6588d",
+      "url": "https://www.ellopos.net/elpenor/greek-texts/ancient-greece/greek-mathematics-astronomy.asp?pg=21"
+    },
+    {
+      "edition": "web-44fccaeb44aeab46 · 2026-12-26 · a14e1801762c2ad92937b4b0b1811282823322fdcfb0f62f68f4ff2c69106109",
+      "id": "source-68a81c3cce34ffeb47ae50bb",
+      "locator": "https://www.alloprof.qc.ca/en/students/vl/mathematics/circles-secondary-1-2-m1202",
+      "policy": {
+        "attribution": "Circles | Secondaire | Alloprof · web-44fccaeb44aeab46 · 2026-12-26 · a14e1801762c2ad92937b4b0b1811282823322fdcfb0f62f68f4ff2c69106109",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Circles | Secondaire | Alloprof · web-44fccaeb44aeab46 · 2026-12-26 · a14e1801762c2ad92937b4b0b1811282823322fdcfb0f62f68f4ff2c69106109",
+      "url": "https://www.alloprof.qc.ca/en/students/vl/mathematics/circles-secondary-1-2-m1202"
+    },
+    {
+      "edition": "web-9a0b1fb0ee96492b · 2026-12-26 · b572d33c5dbf6bd9bc98a65f329ea3a3e19750669387f26f4abfb09bf634300c",
+      "id": "source-c636e757ffe829580ecd2c32",
+      "locator": "https://mathcs.clarku.edu/~djoyce/elements/bookIII/propIII31.html",
+      "policy": {
+        "attribution": "Euclid's Elements, Book III, Proposition 31 · web-9a0b1fb0ee96492b · 2026-12-26 · b572d33c5dbf6bd9bc98a65f329ea3a3e19750669387f26f4abfb09bf634300c",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Euclid's Elements, Book III, Proposition 31 · web-9a0b1fb0ee96492b · 2026-12-26 · b572d33c5dbf6bd9bc98a65f329ea3a3e19750669387f26f4abfb09bf634300c",
+      "url": "https://mathcs.clarku.edu/~djoyce/elements/bookIII/propIII31.html"
+    },
+    {
+      "edition": "web-012b77f694555ac2 · 2026-12-26 · 06f41318fb01a177ce6a153bdbf003cd8db21983d149c1c2d331a7235654199b",
+      "id": "source-80e16b8d7bc2f3eb2cc06d9a",
+      "locator": "https://en.wikipedia.org/wiki/Squaring_the_circle",
+      "policy": {
+        "attribution": "Squaring the circle - Wikipedia · web-012b77f694555ac2 · 2026-12-26 · 06f41318fb01a177ce6a153bdbf003cd8db21983d149c1c2d331a7235654199b",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Squaring the circle - Wikipedia · web-012b77f694555ac2 · 2026-12-26 · 06f41318fb01a177ce6a153bdbf003cd8db21983d149c1c2d331a7235654199b",
+      "url": "https://en.wikipedia.org/wiki/Squaring_the_circle"
     }
   ],
   "title": "Cercle",
