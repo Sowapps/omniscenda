@@ -15,10 +15,11 @@
   "id": "article-594ad6cf947e5dbb2f5dccdb",
   "kind": "subject",
   "lang": "fr",
-  "lead": "Le Missouri est un affluent du Mississippi qu’il rejoint près de Saint-Louis, dans l’État du Missouri. Son cours nommé commence à Three Forks, dans les montagnes Rocheuses du Montana, à la confluence des rivières Jefferson, Madison et Gallatin.",
+  "lead": "Le Missouri est un affluent du Mississippi qu’il rejoint près de Saint-Louis, dans l’État du Missouri. Son cours nommé commence à Three Forks, dans les montagnes Rocheuses du Montana, à la confluence des rivières Jefferson, Madison et Gallatin. Son bassin versant s’étend sur des parties de dix États américains et de deux provinces canadiennes, mais son cours principal reste entièrement aux États-Unis. Six grands barrages, construits entre les années 1930 et les années 1960, ont fortement réduit ses crues annuelles et sa charge en sédiments, et noyé de vastes portions de réserves amérindiennes.",
   "leadRefs": [
     "source-b98f26d4794c663367088cba",
-    "source-288dae0904dfc1a1c7e9d381"
+    "source-288dae0904dfc1a1c7e9d381",
+    "source-ed3652da1c0348105ec17215"
   ],
   "policy": {
     "attribution": "Missouri (rivière)",
@@ -30,7 +31,7 @@
   },
   "published": true,
   "relations": [],
-  "revision": 1,
+  "revision": 2,
   "sections": [
     {
       "heading": "Cours et bassin versant",
@@ -49,6 +50,51 @@
         "source-288dae0904dfc1a1c7e9d381"
       ],
       "text": "Le Missouri National Recreational River se situe à la jonction des parties glaciaire et non glaciaire du plateau du Missouri. Sur l’un des tronçons décrits par le National Park Service, des escarpements abrupts dominent la plaine inondable au sud. Sur un autre tronçon, la plaine est large et formée de sédiments sableux déposés par le Missouri depuis le Pléistocène."
+    },
+    {
+      "heading": "Affluents et régime des eaux",
+      "refs": [
+        "source-ed3652da1c0348105ec17215",
+        "source-f61b7b919d74c7cef239adaf"
+      ],
+      "text": "La longueur attribuée à la rivière dépend du point de départ choisi. Si l’on remonte au-delà de Three Forks jusqu’à la source la plus éloignée, Brower’s Spring, dans le Montana, elle atteint 2 616 milles (4 210 km) selon la Wikipédia en anglais.\n\nLe Yellowstone rejoint le Missouri près de la limite entre le Montana et le Dakota du Nord. C’est son plus gros affluent par le volume, et il apporte à leur confluence plus d’eau que le Missouri lui-même n’en transporte. La Platte, qui arrive de l’ouest au sud d’Omaha, est l’affluent le plus long si l’on compte aussi la North Platte. Plus en aval viennent la Kansas, à Kansas City, puis l’Osage, principal affluent du cours inférieur par le volume.\n\nLe bassin est vaste, mais inégalement arrosé. Sa partie supérieure a surtout un climat semi-aride, tandis que le cours inférieur traverse des régions plus chaudes et plus humides. Dans l’ensemble des Grandes Plaines, le ruissellement vers les rivières est d’ailleurs bien plus faible à l’ouest qu’à l’est. Malgré sa longueur, le Missouri n’occupe que le sixième rang des cours d’eau des États-Unis par le débit. Toujours selon la Wikipédia en anglais, il fournit en moyenne 47 % du débit du Mississippi à Saint-Louis, alors qu’il draine au-dessus de leur confluence une superficie trois fois plus grande que celle du Mississippi.\n\nAvant les barrages, la rivière connaissait deux crues par an : l’une au printemps, à la fonte des neiges des Grandes Plaines, l’autre en juin, bien plus forte, nourrie par la fonte des neiges et les pluies d’orage des Rocheuses. Entre la saison sèche et la saison humide, le débit pouvait varier d’un facteur dix."
+    },
+    {
+      "heading": "Barrages et usages de l’eau",
+      "refs": [
+        "source-ed3652da1c0348105ec17215",
+        "source-f61b7b919d74c7cef239adaf",
+        "source-3f6c1b5010416e992658b1b4"
+      ],
+      "text": "Après des inondations sur le Missouri et le Mississippi, le Congrès des États-Unis adopta en 1944 une loi de lutte contre les crues qui autorisait de nombreux nouveaux barrages. Le programme Pick-Sloan, qui en est issu, combina deux projets. Celui du Corps des ingénieurs de l’armée prévoyait de grands barrages sur le cours principal, surtout contre les crues et pour la navigation. Celui du Bureau of Reclamation, une agence fédérale, misait sur de petits ouvrages placés sur les affluents, surtout pour l’irrigation et l’hydroélectricité.\n\nLes six réservoirs du cours principal se trouvent en amont de Sioux City, dans l’Iowa. Leurs barrages ont été construits entre les années 1930 et les années 1960 : le chantier avait donc commencé avant la loi de 1944. Ces réservoirs fournissent de l’eau d’irrigation et de l’électricité. Ils ont aussi noyé la rivière sur de longues distances : dans les deux Dakotas, moins d’un quart de son cours a échappé à la submersion. Dans le Dakota du Nord, elle coule encore librement entre le barrage de Garrison et le lac Oahe.\n\nEn aval du barrage de Gavins Point, près de Yankton, dans le Dakota du Sud, commence le Missouri inférieur, long de 806 milles (1 297 km). Aucun barrage ne le coupe, car il sert de voie navigable au-dessous de Sioux City. Il n’est pas resté naturel pour autant : son lit, sinueux à l’origine, a été redressé et bordé de digues sur une grande partie de sa longueur. La rivière alimente également en eau des villes comme Great Falls, Omaha et Kansas City, dans l’État du Missouri."
+    },
+    {
+      "heading": "Peuples autochtones et terres inondées",
+      "refs": [
+        "source-9e0958deaae6a3a7726d1335",
+        "source-ed3652da1c0348105ec17215"
+      ],
+      "text": "Les Mandans, les Hidatsas et les Arikaras formaient des groupes distincts, répartis en villages autonomes, avant l’épidémie de variole de 1782. Après une deuxième grande épidémie, les Mandans et les Hidatsas s’unirent et partirent vers le nord, à Fort Berthold, dans l’actuel Dakota du Nord. Les Arikaras les y rejoignirent en 1862. Ces peuples sont aujourd’hui réunis sous le nom de Trois Tribus affiliées. Ce rappel ne concerne qu’une partie des peuples riverains.\n\nLe barrage de Garrison bouleversa la réserve de Fort Berthold. Un article de Cultural Survival, organisation de défense des peuples autochtones, y compte 356 familles en 1951. Trois cents familles durent quitter plus de 153 000 acres (environ 61 917 hectares) de terres inondées. Des maisons et des services collectifs furent déplacés, et de nombreux lieux sacrés disparurent sous les eaux.\n\nL’accord des tribus fut obtenu sous la contrainte, selon le même article. Le contrat fut établi en 1948, et elles craignaient d’être moins bien indemnisées en cas de refus. Le président de leur conseil, George Gillette, y consentit en larmes, en déclarant que ce texte mettait en pièces leur traité et leur constitution. Une loi fixant les indemnités fut adoptée en 1949. L’année suivante, en 1950, 525 des 991 adultes votèrent pour ses dispositions. Ces chiffres ne valent que pour Fort Berthold. D’autres réserves riveraines ont été inondées par les barrages du Missouri, et ce cas ne donne pas la mesure de l’ensemble des pertes."
+    },
+    {
+      "heading": "Sédiments et milieux naturels",
+      "refs": [
+        "source-f61b7b919d74c7cef239adaf",
+        "source-ed3652da1c0348105ec17215",
+        "source-0f20aebe3f3da4a741d7c70e",
+        "source-40edc54849cd945f37d6fe3a",
+        "source-8ea6ab7f0d436ae0a43ff835"
+      ],
+      "text": "Les premiers auteurs décrivaient une rivière boueuse qui rongeait sans cesse ses berges. Elle est aujourd’hui plus calme et plus claire. Une étude de Meade et Moody, publiée en 2010, a réexaminé plus de 60 ans de mesures sur l’ensemble formé par le Missouri et le Mississippi. D’après son résumé, ce système apportait à la côte de la Louisiane environ 400 millions de tonnes de sédiments par an avant 1900, valeur estimée, contre 145 millions en moyenne de 1987 à 2006. Les barrages construits sur la partie boueuse du Missouri en retiennent environ 100 à 150 millions par an, soit à peu près la moitié de la baisse constatée près de l’embouchure du Mississippi.\n\nLes barrages n’expliquent donc pas tout. Les auteurs mettent aussi en cause les méandres recoupés, les ouvrages qui guident le courant, la protection des berges et la lutte contre l’érosion des sols. Supprimer les grands barrages ne rétablirait probablement pas la situation d’avant 1900.\n\nEntre les grands réservoirs, puis de Gavins Point à Omaha, le manque de sédiments a dégradé le lit. Une partie de l’ancienne plaine inondable s’est asséchée, et les jeunes forêts de peupliers et de saules s’y renouvellent beaucoup moins. Le long du cours inférieur, plus de 522 000 acres (211 000 ha) d’habitats de plaine inondable ont disparu depuis le XIXe siècle, selon la Wikipédia en anglais. Les rives les moins modifiées se trouvent en amont du lac de Fort Peck.\n\nL’esturgeon pâle, poisson menacé d’extinction, fait l’objet de recherches sur les effets de ces aménagements. En 2016, un rapport de l’USGS, le service géologique des États-Unis, a examiné 21 hypothèses sur la gestion de la rivière. D’après son résumé, des lacunes fondamentales empêchent de bien chiffrer le lien entre les changements physiques du milieu et l’évolution de la population. Certaines hypothèses ne reposent que sur la théorie, des données rares ou des avis d’experts."
+    },
+    {
+      "heading": "Exploration et navigation",
+      "refs": [
+        "source-8ffd63566eb7479ae6cd42d3",
+        "source-b3b856cb358000f4d081e59e",
+        "source-44f7380955dcd1c2601e99a9"
+      ],
+      "text": "Selon l’Encyclopedia of the Great Plains, les peuples autochtones furent les premiers à naviguer sur les rivières des Grandes Plaines. Ils utilisaient des embarcations presque rondes, en branches de saule et en peaux de bison, commodes surtout pour traverser des rivières comme le Missouri ou pour en descendre le courant. Les marchands de fourrures et les explorateurs y employèrent ensuite des canoës et de petits bateaux de bois.\n\nEn mai 1804, une expédition américaine dirigée par Meriwether Lewis et William Clark commença à remonter le Missouri. Elle devait explorer les vastes territoires que les États-Unis venaient d’acquérir à l’ouest. Selon la Wikipédia en anglais, le président Thomas Jefferson voulait notamment qu’elle trouve une voie d’eau à travers le continent pour le commerce et qu’elle affirme la souveraineté des États-Unis sur les terres des peuples autochtones riverains. D’autres voyageurs avaient déjà parcouru la rivière, mais ces explorations antérieures ne sont pas retracées ici.\n\nL’expédition passa l’hiver 1804-1805 à Fort Mandan, qu’elle construisit dans l’actuel Dakota du Nord. Elle suivit ensuite le Missouri jusqu’à la région de ses sources, franchit les Rocheuses et atteignit le Pacifique en novembre 1805, sans avoir trouvé de voie d’eau continue. Selon le National Park Service, l’aide des peuples autochtones fut essentielle à sa survie, mais ce voyage ouvrit aussi une période de pertes immenses pour des peuples qui l’avaient aidée.\n\nLes bateaux à vapeur des Plaines eurent surtout de l’importance sur le Missouri. En 1832, l’un d’eux atteignit Fort Union, au confluent du Yellowstone et du Missouri. En 1859, des vapeurs à faible tirant d’eau parvinrent plus en amont, jusqu’à Fort Benton. Ils avantagèrent une compagnie américaine de fourrures, l’American Fur Trading Company, face à ses rivales, surtout la Compagnie de la Baie d’Hudson, présente plus au nord. À partir des années 1860, le chemin de fer prit des cargaisons aux vapeurs des Plaines, dont l’essentiel du trafic commercial avait cessé en 1890."
     }
   ],
   "slug": "article-594ad6cf947e5dbb2f5dccdb",
@@ -82,6 +128,156 @@
       },
       "title": "U.S. Geological Survey, Water Science School — Rivers of the World: World's Longest Rivers · Relevé documentaire du 21 décembre 2026",
       "url": ""
+    },
+    {
+      "edition": "web-bd9bd01b4c165004 · 2026-12-26 · ad782ddd8cf4303ac567bf3ac1a4c8fadfa5fbceb4798171cc67aeb07a029738",
+      "id": "source-ed3652da1c0348105ec17215",
+      "locator": "https://en.wikipedia.org/wiki/Missouri_River",
+      "policy": {
+        "attribution": "Missouri River - Wikipedia · web-bd9bd01b4c165004 · 2026-12-26 · ad782ddd8cf4303ac567bf3ac1a4c8fadfa5fbceb4798171cc67aeb07a029738",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Missouri River - Wikipedia · web-bd9bd01b4c165004 · 2026-12-26 · ad782ddd8cf4303ac567bf3ac1a4c8fadfa5fbceb4798171cc67aeb07a029738",
+      "url": "https://en.wikipedia.org/wiki/Missouri_River"
+    },
+    {
+      "edition": "web-209e3fa2c95c5696 · 2026-12-26 · 7a000183157e520a4e9e210000e5364b1004779267cf0f6cf7dcfd227de66162",
+      "id": "source-f61b7b919d74c7cef239adaf",
+      "locator": "https://plainshumanities.unl.edu/encyclopedia/doc/egp.wat.027.html",
+      "policy": {
+        "attribution": "RIVERS | Encyclopedia of the Great Plains · web-209e3fa2c95c5696 · 2026-12-26 · 7a000183157e520a4e9e210000e5364b1004779267cf0f6cf7dcfd227de66162",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "RIVERS | Encyclopedia of the Great Plains · web-209e3fa2c95c5696 · 2026-12-26 · 7a000183157e520a4e9e210000e5364b1004779267cf0f6cf7dcfd227de66162",
+      "url": "https://plainshumanities.unl.edu/encyclopedia/doc/egp.wat.027.html"
+    },
+    {
+      "edition": "web-35a0493c2e2f5c73 · 2026-12-26 · e328d9820a84dfadbe78699bfa7fa9a84d84cfc86d6a0f2d9e61eb8979137a4c",
+      "id": "source-3f6c1b5010416e992658b1b4",
+      "locator": "https://www.usgs.gov/centers/dakota-water-science-center/science/missouri-river-basin-overveiw",
+      "policy": {
+        "attribution": "Missouri River Basin Overveiw | U.S. Geological Survey · web-35a0493c2e2f5c73 · 2026-12-26 · e328d9820a84dfadbe78699bfa7fa9a84d84cfc86d6a0f2d9e61eb8979137a4c",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Missouri River Basin Overveiw | U.S. Geological Survey · web-35a0493c2e2f5c73 · 2026-12-26 · e328d9820a84dfadbe78699bfa7fa9a84d84cfc86d6a0f2d9e61eb8979137a4c",
+      "url": "https://www.usgs.gov/centers/dakota-water-science-center/science/missouri-river-basin-overveiw"
+    },
+    {
+      "edition": "web-6d73760345b200b1 · 2026-12-26 · 54a7aac51bf2ce8518058bcadd829dbfdb5e1f89bd19c1d16e94601c51751ad1",
+      "id": "source-9e0958deaae6a3a7726d1335",
+      "locator": "https://www.culturalsurvival.org/publications/cultural-survival-quarterly/taking-garrison-dam-and-tribal-taking-area",
+      "policy": {
+        "attribution": "For the Taking: The Garrison Dam and the Tribal Taking Area | Cultural Survival · web-6d73760345b200b1 · 2026-12-26 · 54a7aac51bf2ce8518058bcadd829dbfdb5e1f89bd19c1d16e94601c51751ad1",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "For the Taking: The Garrison Dam and the Tribal Taking Area | Cultural Survival · web-6d73760345b200b1 · 2026-12-26 · 54a7aac51bf2ce8518058bcadd829dbfdb5e1f89bd19c1d16e94601c51751ad1",
+      "url": "https://www.culturalsurvival.org/publications/cultural-survival-quarterly/taking-garrison-dam-and-tribal-taking-area"
+    },
+    {
+      "edition": "web-aee86db41bd551c7 · 2026-12-26 · 84bc7661c1e8edf6098f70d29da117cce8d2559e0a7d609ca4d1bc9598fcb1db",
+      "id": "source-0f20aebe3f3da4a741d7c70e",
+      "locator": "https://www.usgs.gov/publications/causes-decline-suspended-sediment-discharge-mississippi-river-system-1940-2007",
+      "policy": {
+        "attribution": "Causes for the decline of suspended-sediment discharge in the Mississippi River system, 1940-2007 | U.S. Geological Survey · web-aee86db41bd551c7 · 2026-12-26 · 84bc7661c1e8edf6098f70d29da117cce8d2559e0a7d609ca4d1bc9598fcb1db",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Causes for the decline of suspended-sediment discharge in the Mississippi River system, 1940-2007 | U.S. Geological Survey · web-aee86db41bd551c7 · 2026-12-26 · 84bc7661c1e8edf6098f70d29da117cce8d2559e0a7d609ca4d1bc9598fcb1db",
+      "url": "https://www.usgs.gov/publications/causes-decline-suspended-sediment-discharge-mississippi-river-system-1940-2007"
+    },
+    {
+      "edition": "web-e29edc10072c382c · 2026-12-26 · 926801fcdcfdbd44864821f468f78658d28d0b6cfef3f41413712ad06c754e03",
+      "id": "source-40edc54849cd945f37d6fe3a",
+      "locator": "https://pubs.usgs.gov/publication/70035583",
+      "policy": {
+        "attribution": "Lock · web-e29edc10072c382c · 2026-12-26 · 926801fcdcfdbd44864821f468f78658d28d0b6cfef3f41413712ad06c754e03",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Lock · web-e29edc10072c382c · 2026-12-26 · 926801fcdcfdbd44864821f468f78658d28d0b6cfef3f41413712ad06c754e03",
+      "url": "https://pubs.usgs.gov/publication/70035583"
+    },
+    {
+      "edition": "web-3fe5d5665d91ddb0 · 2026-12-26 · ad755fa977446939b0f765b8afe90988e33567c8695368e46056a82a60f71cb5",
+      "id": "source-8ea6ab7f0d436ae0a43ff835",
+      "locator": "https://pubs.usgs.gov/publication/sir20165064",
+      "policy": {
+        "attribution": "Lock · web-3fe5d5665d91ddb0 · 2026-12-26 · ad755fa977446939b0f765b8afe90988e33567c8695368e46056a82a60f71cb5",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Lock · web-3fe5d5665d91ddb0 · 2026-12-26 · ad755fa977446939b0f765b8afe90988e33567c8695368e46056a82a60f71cb5",
+      "url": "https://pubs.usgs.gov/publication/sir20165064"
+    },
+    {
+      "edition": "web-edaf025cf769e54f · 2026-12-26 · a51fd61dccdb5911399cf572f6cf47f0d03c68c7ec246a0ff567d1f663ef3eb3",
+      "id": "source-8ffd63566eb7479ae6cd42d3",
+      "locator": "https://plainshumanities.unl.edu/encyclopedia/doc/egp.tra.039.html",
+      "policy": {
+        "attribution": "WATER TRANSPORTATION | Encyclopedia of the Great Plains · web-edaf025cf769e54f · 2026-12-26 · a51fd61dccdb5911399cf572f6cf47f0d03c68c7ec246a0ff567d1f663ef3eb3",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "WATER TRANSPORTATION | Encyclopedia of the Great Plains · web-edaf025cf769e54f · 2026-12-26 · a51fd61dccdb5911399cf572f6cf47f0d03c68c7ec246a0ff567d1f663ef3eb3",
+      "url": "https://plainshumanities.unl.edu/encyclopedia/doc/egp.tra.039.html"
+    },
+    {
+      "edition": "web-073b5d8093496f9a · 2026-12-26 · aa96798c8677141ea7556a6d53d2b5ef3e3563d22c71a3f05925f0f6bcb6a3a7",
+      "id": "source-b3b856cb358000f4d081e59e",
+      "locator": "https://en.wikipedia.org/wiki/Lewis_and_Clark_Expedition",
+      "policy": {
+        "attribution": "Lewis and Clark Expedition - Wikipedia · web-073b5d8093496f9a · 2026-12-26 · aa96798c8677141ea7556a6d53d2b5ef3e3563d22c71a3f05925f0f6bcb6a3a7",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Lewis and Clark Expedition - Wikipedia · web-073b5d8093496f9a · 2026-12-26 · aa96798c8677141ea7556a6d53d2b5ef3e3563d22c71a3f05925f0f6bcb6a3a7",
+      "url": "https://en.wikipedia.org/wiki/Lewis_and_Clark_Expedition"
+    },
+    {
+      "edition": "web-6c48728c60c974bf · 2026-12-26 · 5bbb5a888a037380eb9ac8fe4aa050945ec1de6bea568742db5bb27a9891a10f",
+      "id": "source-44f7380955dcd1c2601e99a9",
+      "locator": "https://www.nps.gov/lecl/learn/historyculture/index.htm",
+      "policy": {
+        "attribution": "Lock · web-6c48728c60c974bf · 2026-12-26 · 5bbb5a888a037380eb9ac8fe4aa050945ec1de6bea568742db5bb27a9891a10f",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Lock · web-6c48728c60c974bf · 2026-12-26 · 5bbb5a888a037380eb9ac8fe4aa050945ec1de6bea568742db5bb27a9891a10f",
+      "url": "https://www.nps.gov/lecl/learn/historyculture/index.htm"
     }
   ],
   "title": "Missouri (rivière)",

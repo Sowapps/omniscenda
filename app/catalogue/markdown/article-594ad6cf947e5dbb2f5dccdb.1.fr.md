@@ -1,6 +1,6 @@
 # Missouri (rivière)
 
-[Catalogue](../../../../../README.md) · [Géographie](../../../../../navigation/geographie/README.md) · [Cours d’eau](../../../../../navigation/geographie/cours-d-eau.md)
+Archive du dépôt · Version 1 · [Version actuelle](../../README.md)
 
 Le Missouri est un affluent du Mississippi qu’il rejoint près de Saint-Louis, dans l’État du Missouri. Son cours nommé commence à Three Forks, dans les montagnes Rocheuses du Montana, à la confluence des rivières Jefferson, Madison et Gallatin. 〔1, 2〕
 
@@ -20,8 +20,3 @@ Le Missouri National Recreational River se situe à la jonction des parties glac
 
 1. National Park Service, Missouri National Recreational River — Natural Features &amp; Ecosystems · Relevé documentaire du 21 décembre 2026 — https://www.nps.gov/mnrr/learn/nature/naturalfeaturesandecosystems.htm — Premier paragraphe ; « Regional Differences », premier paragraphe ; « Geology Of The Missouri National Recreational River », deux paragraphes. Page mise à jour le 24 septembre 2020
 2. U.S. Geological Survey, Water Science School — Rivers of the World: World's Longest Rivers · Relevé documentaire du 21 décembre 2026 — https://www.usgs.gov/water-science-school/science/rivers-world-worlds-longest-rivers — Liste « United States and Canada », entrée « Missouri », et paragraphes précédant les listes. Page datée du 17 septembre 2026
-
-## Versions et données
-
-- [Fiche structurée (JSON)](record.json)
-- [Historique (JSON)](history.json)
