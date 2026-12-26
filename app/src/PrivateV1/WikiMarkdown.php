@@ -177,6 +177,30 @@ final class WikiMarkdown
             ? [$bytes, $doc['links']] : null;
     }
 
+    /**
+     * The domains of the readable subjects, from the catalogue path at the head of each installed copy.
+     *
+     * @return array<string, array{name: string, ids: list<string>}>
+     */
+    public static function domains(array $grants): array
+    {
+        $domains = [];
+        foreach (self::index() ?? [] as $id => $item) {
+            $number = array_key_last($grants[$id]['revisions'] ?? []) === null ? null : max(array_keys($grants[$id]['revisions']));
+            $lang = $number === null ? null : array_key_first($item['documents'][$number] ?? []);
+            $document = $lang === null ? null : self::document($item, $id, $number, $lang);
+            if ($document !== null && preg_match('~^\[Catalogue\]\([^()\s]+\) · \[([^\[\]\n]+)\]\((?:\.\./)+navigation/([a-z0-9-]+)/README\.md\)~mu',
+                $document[0], $found) === 1) {
+                $domains[$found[2]]['name'] ??= $found[1];
+                $domains[$found[2]]['ids'][] = $id;
+            }
+        }
+        $names = array_column($domains, 'name', null);
+        $keys = array_keys($domains);
+        (new \Collator('fr'))->asort($names);
+        return array_replace(array_flip(array_map(static fn(int $at): string => (string)$keys[$at], array_keys($names))), $domains);
+    }
+
     /** The caller resolves the supplied ID through the authorized page registry first. */
     public static function view(array $library, string $id, string $locale, ?string $mode, array $query): ?array
     {
