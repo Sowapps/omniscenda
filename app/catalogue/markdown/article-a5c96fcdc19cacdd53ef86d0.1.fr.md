@@ -1,6 +1,6 @@
 # Dispersion de la lumière
 
-[Catalogue](../../../../../README.md) · [Physique](../../../../../navigation/physique/README.md) · [Optique](../../../../../navigation/physique/optique.md)
+Archive du dépôt · Version 1 · [Version actuelle](../../README.md)
 
 La dispersion de la lumière vient de la variation de l’indice de réfraction d’un milieu avec la longueur d’onde. Comme un faisceau blanc réunit de nombreuses longueurs d’onde, ses composantes peuvent suivre des directions différentes lorsqu’il traverse un prisme. 〔1, 2〕
 
@@ -23,9 +23,4 @@ Dans un verre en dispersion normale dans le visible, l’indice est plus élevé
 
 ## Articles liés
 
-- [Réfraction](../../../../../ab/8e/bc/7f/article-ab8ebc7fd053152ff46f334e/README.md)
-
-## Versions et données
-
-- [Fiche structurée (JSON)](record.json)
-- [Historique (JSON)](history.json)
+- [Réfraction](../../../../../../../ab/8e/bc/7f/article-ab8ebc7fd053152ff46f334e/README.md)
