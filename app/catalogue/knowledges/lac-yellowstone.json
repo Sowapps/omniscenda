@@ -16,11 +16,13 @@
     "id": "article-0b1bdfa93e4aee6ca8201758",
     "kind": "subject",
     "lang": "fr",
-    "lead": "Le lac Yellowstone est un lac naturel situé dans le sud-est du parc national de Yellowstone. La rivière Yellowstone le traverse après avoir pris naissance au-delà de la limite sud-est du parc.",
+    "lead": "Le lac Yellowstone est un lac naturel situé dans le sud-est du parc national de Yellowstone. La rivière Yellowstone le traverse après avoir pris naissance au-delà de la limite sud-est du parc. Selon l’université du Wyoming, le lac Yellowstone se trouve à 7 733 pieds (un peu plus de deux mille trois cent cinquante mètres) au-dessus du niveau de la mer. Elle le présente comme le plus grand lac de haute altitude d’Amérique du Nord, sans préciser à partir de quelle altitude un lac entre dans cette catégorie. Des humains campaient sur ses rives il y a environ 10 000 ans : selon un article du quotidien américain Deseret News, le site d’Osprey Beach, fouillé en partie en 2000 et 2002, indique qu’ils y chassaient, y préparaient des peaux et y réparaient des outils.",
     "leadRefs": [
       "source-6953641959ce7b7b1f11566f",
       "source-51bcaeead89fad796499ad1e",
-      "source-1f8500061592b153156ffcdb"
+      "source-1f8500061592b153156ffcdb",
+      "source-a1c6325d32ae8e5edc61f53d",
+      "source-3b81162418a3bc52b1acb1b3"
     ],
     "policy": {
       "attribution": "Lac Yellowstone",
@@ -32,7 +34,7 @@
     },
     "published": true,
     "relations": [],
-    "revision": 1,
+    "revision": 2,
     "sections": [
       {
         "heading": "Dimensions du bassin",
@@ -53,6 +55,43 @@
           "source-1f8500061592b153156ffcdb"
         ],
         "text": "À la fin de l’été, les eaux se répartissent en couches, les plus profondes étant plus froides que la couche de surface. Dans le secteur de West Thumb, des sources chaudes et des geysers se déversent dans les eaux froides du lac."
+      },
+      {
+        "heading": "Un bassin entre volcan et glaciers",
+        "refs": [
+          "source-0fad13e60b61b0c01f546462",
+          "source-80a082e45a8b799869d4e28d"
+        ],
+        "text": "Les deux moitiés du bassin n’ont pas la même histoire géologique. De 1999 à 2007, le Service géologique des États-Unis (USGS) et une société privée, Eastern Oceanics, ont étudié le fond du lac au sonar, par des profils sismiques et avec un robot sous-marin télécommandé. Selon le Service des parcs nationaux, ces relevés ont confirmé que la moitié nord se trouve à l’intérieur de la caldeira de Yellowstone, une grande dépression volcanique vieille de 640 000 ans. Des coulées de lave ont rempli cette dépression et donnent au fond du lac un relief ondulé.\n\nLa moitié sud est située hors de la caldeira. Elle a été façonnée par les glaciers et par d’autres processus. Le fond du bras sud-est conserve de nombreuses formes glaciaires, comparables à celles que l’on voit à terre à Jackson Hole, au sud du parc.\n\nL’âge de la caldeira n’est pas celui du lac actuel. Une étude publiée en 2023 rappelle qu’une calotte de glace de plus d’un kilomètre d’épaisseur, dite de Pinedale, s’est retirée de la région il y a environ 15 à 14,5 milliers d’années. Les relevés ont aussi révélé des failles récentes, des dépôts de glissements de terrain et d’anciens rivages aujourd’hui submergés. Le niveau de l’eau par rapport aux rives a donc changé au fil du temps."
+      },
+      {
+        "heading": "Des flèches minérales au fond du lac",
+        "refs": [
+          "source-0fad13e60b61b0c01f546462"
+        ],
+        "text": "En 1996, des chercheurs qui sondaient Bridge Bay ont repéré des anomalies sur le fond. Un robot sous-marin y a montré de très grandes structures en forme de flèches. Elles ressemblent à des édifices hydrothermaux, c’est-à-dire liés à la circulation d’eau chaude, connus dans les grands fonds océaniques. Des éponges d’eau douce et des algues y trouvent un habitat.\n\nUne petite flèche complète a été prélevée puis analysée. Elle contient des conduits, par lesquels des fluides chauds ont peut-être circulé, et une structure en couches. L’USGS lui attribue un âge d’environ 11 000 ans : elle s’est donc formée après le retrait des derniers glaciers. Cette datation concerne cet échantillon et ne suffit pas à dater toutes les flèches du lac.\n\nLa flèche contient de la silice, un composé minéral, issue en partie de l’activité hydrothermale. S’y ajoutent des coques de diatomées, des algues microscopiques. L’intérieur porte aussi des traces de bactéries adaptées à la chaleur. Selon les scientifiques, cela suggère que la silice s’est déposée sur des filaments bactériens, qui auraient ainsi joué un rôle important dans la construction de l’édifice."
+      },
+      {
+        "heading": "De grandes explosions hydrothermales",
+        "refs": [
+          "source-80a082e45a8b799869d4e28d"
+        ],
+        "text": "Une explosion hydrothermale se produit quand la pression chute brutalement autour de fluides très chauds. Ceux-ci se dilatent d’un coup, brisent la roche, projettent des débris et creusent un cratère. Un séisme, le jeu d’une faille, une déformation du sol ou une variation rapide du niveau du lac peuvent la déclencher.\n\nUne étude publiée en 2023 dans le bulletin de la Société géologique d’Amérique a examiné dix-huit carottes, des cylindres de sédiments prélevés sous le lac. D’après son résumé, le secteur nord du lac abrite les trois plus grands cratères d’explosion hydrothermale connus sur Terre. Les dépôts étudiés s’échelonnent d’il y a environ 13 milliers d’années jusque vers 1860.\n\nLes auteurs attribuent des causes différentes à deux événements énormes. À Mary Bay, il y a environ 13 milliers d’années, une baisse soudaine du niveau du lac aurait déclenché l’explosion. Cette baisse aurait elle-même été provoquée par un séisme, un tsunami et l’érosion du chenal de sortie. Au cratère d’Elliott, il y a environ 8 milliers d’années, un fort séisme aurait causé l’explosion en rompant un dôme hydrothermal imperméable.\n\nL’étude considère ces explosions comme un danger potentiel important dans le parc. Son résumé n’indique toutefois ni la probabilité ni la date d’un prochain événement. L’existence de dépôts anciens ne permet pas d’en annoncer un."
+      },
+      {
+        "heading": "Une couverture de glace restée stable",
+        "refs": [
+          "source-a1c6325d32ae8e5edc61f53d"
+        ],
+        "text": "Le lac gèle entièrement à la fin de décembre ou au début de janvier. Il dégèle habituellement à la fin de mai ou au début de juin. Le personnel du poste de gardes de Lake Village note la date du dégel depuis 1927. Celle du gel est relevée depuis 1931.\n\nDans une étude parue dans la revue Environmental Research Letters, une équipe dirigée par l’université du Wyoming a comparé ces relevés aux températures et aux précipitations de la période 1927-2022. Elle n’a pas trouvé de changement à long terme dans la durée de la glace. Ce résultat l’a surprise, car, dans le monde, la plupart des lacs qui gèlent restent pris par la glace moins longtemps qu’autrefois. De plus, l’air s’est réchauffé d’environ 2,5 degrés Fahrenheit, soit un peu moins d’un degré et demi Celsius, à l’altitude du lac entre 1980 et 2018.\n\nL’explication jugée la plus probable par les auteurs est l’augmentation des chutes de neige. La neige, surtout au printemps, peut retarder la rupture de la glace. Son cumul printanier a presque doublé en un siècle au lac, et les printemps les plus neigeux sont fortement associés à des dégels tardifs. Cette association appuie l’hypothèse sans la démontrer à elle seule.\n\nLa stabilité observée ne garantit pas l’avenir. Si la pluie remplace peu à peu la neige en automne et au printemps, les auteurs estiment que le calendrier de la glace pourrait changer brusquement. Ils ne savent pas combien de temps l’effet protecteur de la neige durera."
+      },
+      {
+        "heading": "Le touladi, prédateur introduit",
+        "refs": [
+          "source-938d078fc59515707f317b6d",
+          "source-521015c802b368b74ed85397"
+        ],
+        "text": "La truite fardée est un poisson indigène du lac, qui se reproduit dans ses affluents. Ses effectifs ont fortement chuté, en grande partie à cause du touladi, ou truite grise, introduit illégalement dans les années 1980. La sécheresse et le tournis, une maladie des poissons, y ont aussi contribué. Le touladi mange les truites fardées. Il ne les remplace pas comme nourriture pour les ours et les oiseaux, car il fraie à des profondeurs qui leur sont inaccessibles.\n\nUne étude parue dans la revue Science Advances, portant sur des données de 1972 à 2017, a suivi les effets de ce déclin. Selon le compte rendu diffusé par ScienceDaily, ils touchent le lac, ses affluents et les terres voisines, du zooplancton, ces petits animaux en suspension dans l’eau, jusqu’aux loutres, aux balbuzards pêcheurs et aux pygargues à tête blanche. Vers 2007-2009, la truite fardée avait disparu du régime des grizzlis du secteur. Le wapiti représentait alors 84 % des ongulés, ou mammifères à sabots, que les ours consommaient près du lac. Le nombre de grizzlis est pourtant resté stable dans l’ensemble du parc. Les auteurs écartent les grands incendies de 1988 comme cause importante du déclin des truites.\n\nLe parc cherche à réduire la population de touladis par un programme de pêche au filet maillant, lancé en 1995. À la parution de l’étude, 24 années de pêche intensive commençaient à aider la truite fardée. Des adultes revenaient frayer dans certains petits affluents, et les ours fréquentaient davantage ces cours d’eau. Les balbuzards, eux, n’avaient pas encore réagi à cette hausse.\n\nUne autre étude, publiée en 2024 dans Fisheries Magazine, a simulé l’évolution de l’écosystème de 2020 à 2050. D’après son résumé, l’effort de pêche actuel permet à la truite fardée de se relever des niveaux très bas du début des années 2000. Elle n’atteint pourtant pas les objectifs de conservation lorsque le modèle tient compte de la maladie et du climat. Il s’agit d’une projection et non d’un comptage : ce résumé ne chiffre pas la population actuelle."
       }
     ],
     "slug": "article-0b1bdfa93e4aee6ca8201758",
@@ -101,19 +140,224 @@
         },
         "title": "National Park Service, Park Brochure - Text Only · Relevé documentaire du 21 décembre 2026",
         "url": ""
+      },
+      {
+        "edition": "web-74a91e4d80a0748c · 2026-12-26 · 543e2f056775e6ebe3bdf5c18dd870678a5a7baa3f8c34026e0ee6b48148f39e",
+        "id": "source-a1c6325d32ae8e5edc61f53d",
+        "locator": "https://www.uwyo.edu/news/2024/04/uw-led-research-yellowstone-lake-ice-cover-unchanged-despite-warming-climate.html",
+        "policy": {
+          "attribution": "UW-Led Research: Yellowstone Lake Ice Cover Unchanged Despite Warming Climate · web-74a91e4d80a0748c · 2026-12-26 · 543e2f056775e6ebe3bdf5c18dd870678a5a7baa3f8c34026e0ee6b48148f39e",
+          "export": true,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "UW-Led Research: Yellowstone Lake Ice Cover Unchanged Despite Warming Climate · web-74a91e4d80a0748c · 2026-12-26 · 543e2f056775e6ebe3bdf5c18dd870678a5a7baa3f8c34026e0ee6b48148f39e",
+        "url": "https://www.uwyo.edu/news/2024/04/uw-led-research-yellowstone-lake-ice-cover-unchanged-despite-warming-climate.html"
+      },
+      {
+        "edition": "web-52bc99038ab7845b · 2026-12-26 · 2c01a92d96edbec7270d31884c6eb57416bf46976bc6f0046b90689509ed7c92",
+        "id": "source-3b81162418a3bc52b1acb1b3",
+        "locator": "https://www.deseret.com/2004/11/2/19859221/dig-tells-story-of-ancient-yellowstone/",
+        "policy": {
+          "attribution": "Skip forward 15 seconds · web-52bc99038ab7845b · 2026-12-26 · 2c01a92d96edbec7270d31884c6eb57416bf46976bc6f0046b90689509ed7c92",
+          "export": true,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "Skip forward 15 seconds · web-52bc99038ab7845b · 2026-12-26 · 2c01a92d96edbec7270d31884c6eb57416bf46976bc6f0046b90689509ed7c92",
+        "url": "https://www.deseret.com/2004/11/2/19859221/dig-tells-story-of-ancient-yellowstone/"
+      },
+      {
+        "edition": "web-956ce722fa27cd6a · 2026-12-26 · 007502da6e6cccfc927c179dcc028ff106b9b9ab2007654f27e1d563dcd5350a",
+        "id": "source-0fad13e60b61b0c01f546462",
+        "locator": "https://www.nps.gov/yell/learn/nature/yellowstone-lake-geology.htm",
+        "policy": {
+          "attribution": "Lock · web-956ce722fa27cd6a · 2026-12-26 · 007502da6e6cccfc927c179dcc028ff106b9b9ab2007654f27e1d563dcd5350a",
+          "export": true,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "Lock · web-956ce722fa27cd6a · 2026-12-26 · 007502da6e6cccfc927c179dcc028ff106b9b9ab2007654f27e1d563dcd5350a",
+        "url": "https://www.nps.gov/yell/learn/nature/yellowstone-lake-geology.htm"
+      },
+      {
+        "edition": "web-ee291f23518e8ac4 · 2026-12-26 · d07a16b3408374cfde0919de31f339d0412acaa1d4262250841d6f14554a8f4d",
+        "id": "source-80a082e45a8b799869d4e28d",
+        "locator": "https://pubs.usgs.gov/publication/70241097",
+        "policy": {
+          "attribution": "Lock · web-ee291f23518e8ac4 · 2026-12-26 · d07a16b3408374cfde0919de31f339d0412acaa1d4262250841d6f14554a8f4d",
+          "export": true,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "Lock · web-ee291f23518e8ac4 · 2026-12-26 · d07a16b3408374cfde0919de31f339d0412acaa1d4262250841d6f14554a8f4d",
+        "url": "https://pubs.usgs.gov/publication/70241097"
+      },
+      {
+        "edition": "web-9e8a5833b3a6a2d4 · 2026-12-26 · 2e5e265606bb94c517a0c760351adef86c33bdced66651d426f7d8c815c6e5d7",
+        "id": "source-938d078fc59515707f317b6d",
+        "locator": "https://www.sciencedaily.com/releases/2019/03/190320141033.htm",
+        "policy": {
+          "attribution": "Broad impacts from lake trout invasion in Yellowstone | ScienceDaily · web-9e8a5833b3a6a2d4 · 2026-12-26 · 2e5e265606bb94c517a0c760351adef86c33bdced66651d426f7d8c815c6e5d7",
+          "export": true,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "Broad impacts from lake trout invasion in Yellowstone | ScienceDaily · web-9e8a5833b3a6a2d4 · 2026-12-26 · 2e5e265606bb94c517a0c760351adef86c33bdced66651d426f7d8c815c6e5d7",
+        "url": "https://www.sciencedaily.com/releases/2019/03/190320141033.htm"
+      },
+      {
+        "edition": "web-bd6f5e4bd7c9d790 · 2026-12-26 · b28aa6e87dfa27b198268981e73df8b32aeaf0b1d4a7b609b4a871bcdc505f5a",
+        "id": "source-521015c802b368b74ed85397",
+        "locator": "https://pubs.usgs.gov/publication/70249666",
+        "policy": {
+          "attribution": "Lock · web-bd6f5e4bd7c9d790 · 2026-12-26 · b28aa6e87dfa27b198268981e73df8b32aeaf0b1d4a7b609b4a871bcdc505f5a",
+          "export": true,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "Lock · web-bd6f5e4bd7c9d790 · 2026-12-26 · b28aa6e87dfa27b198268981e73df8b32aeaf0b1d4a7b609b4a871bcdc505f5a",
+        "url": "https://pubs.usgs.gov/publication/70249666"
       }
     ],
     "title": "Lac Yellowstone",
     "type": "Lac",
     "variants": {}
   },
-  "versions": [],
+  "versions": [
+    {
+      "allowed": true,
+      "facts": [
+        {
+          "id": "measure",
+          "label": "Profondeur maximale selon Park Facts",
+          "reason": "",
+          "refs": [
+            "source-6953641959ce7b7b1f11566f"
+          ],
+          "status": "documented",
+          "value": "131 m"
+        }
+      ],
+      "id": "article-0b1bdfa93e4aee6ca8201758",
+      "kind": "subject",
+      "lang": "fr",
+      "lead": "Le lac Yellowstone est un lac naturel situé dans le sud-est du parc national de Yellowstone. La rivière Yellowstone le traverse après avoir pris naissance au-delà de la limite sud-est du parc.",
+      "leadRefs": [
+        "source-6953641959ce7b7b1f11566f",
+        "source-51bcaeead89fad796499ad1e",
+        "source-1f8500061592b153156ffcdb"
+      ],
+      "policy": {
+        "attribution": "Lac Yellowstone",
+        "export": false,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "published": true,
+      "relations": [],
+      "revision": 1,
+      "sections": [
+        {
+          "heading": "Dimensions du bassin",
+          "id": "sec-1",
+          "refs": [
+            "source-6953641959ce7b7b1f11566f",
+            "source-51bcaeead89fad796499ad1e",
+            "source-1f8500061592b153156ffcdb"
+          ],
+          "text": "Le lac couvre environ 341 km² et s’étend sur 32 km du nord au sud. La fiche statistique Park Facts donne 131 m de profondeur maximale et 42 m de profondeur moyenne. La notice de Sedge Bay donne environ 125 m et 43 m respectivement. Ces deux publications ne précisent pas la cause de ces écarts."
+        },
+        {
+          "heading": "Eaux froides et activité hydrothermale",
+          "id": "sec-2",
+          "refs": [
+            "source-6953641959ce7b7b1f11566f",
+            "source-51bcaeead89fad796499ad1e",
+            "source-1f8500061592b153156ffcdb"
+          ],
+          "text": "À la fin de l’été, les eaux se répartissent en couches, les plus profondes étant plus froides que la couche de surface. Dans le secteur de West Thumb, des sources chaudes et des geysers se déversent dans les eaux froides du lac."
+        }
+      ],
+      "slug": "article-0b1bdfa93e4aee6ca8201758",
+      "sources": [
+        {
+          "edition": "Relevé documentaire du 21 décembre 2026",
+          "id": "source-6953641959ce7b7b1f11566f",
+          "locator": "https://www.nps.gov/yell/planyourvisit/parkfacts.htm — Rubrique « Yellowstone Lake » de la fiche mise à jour le 18 avril 2025",
+          "policy": {
+            "attribution": "National Park Service, Park Facts · Relevé documentaire du 21 décembre 2026",
+            "export": false,
+            "quote": false,
+            "read": true,
+            "reference": true,
+            "revoked": false
+          },
+          "title": "National Park Service, Park Facts · Relevé documentaire du 21 décembre 2026",
+          "url": ""
+        },
+        {
+          "edition": "Relevé documentaire du 21 décembre 2026",
+          "id": "source-51bcaeead89fad796499ad1e",
+          "locator": "https://www.nps.gov/places/000/yellowstone-lake-sedge-bay.htm — Paragraphe descriptif avant « Swimming and Soaking », puis début de cette rubrique, fiche mise à jour le 3 décembre 2024",
+          "policy": {
+            "attribution": "National Park Service, Yellowstone Lake - Sedge Bay · Relevé documentaire du 21 décembre 2026",
+            "export": false,
+            "quote": false,
+            "read": true,
+            "reference": true,
+            "revoked": false
+          },
+          "title": "National Park Service, Yellowstone Lake - Sedge Bay · Relevé documentaire du 21 décembre 2026",
+          "url": ""
+        },
+        {
+          "edition": "Relevé documentaire du 21 décembre 2026",
+          "id": "source-1f8500061592b153156ffcdb",
+          "locator": "https://www.nps.gov/yell/planyourvisit/brochure-text.htm — Sections « West Thumb » et « Map of Yellowstone », description de la carte",
+          "policy": {
+            "attribution": "National Park Service, Park Brochure - Text Only · Relevé documentaire du 21 décembre 2026",
+            "export": false,
+            "quote": false,
+            "read": true,
+            "reference": true,
+            "revoked": false
+          },
+          "title": "National Park Service, Park Brochure - Text Only · Relevé documentaire du 21 décembre 2026",
+          "url": ""
+        }
+      ],
+      "title": "Lac Yellowstone",
+      "type": "Lac",
+      "variants": {}
+    }
+  ],
   "history": [
     {
       "at": "2026-12-21T13:20:39+00:00",
       "id": "article-0b1bdfa93e4aee6ca8201758",
       "op": "correct",
       "revision": 1
+    },
+    {
+      "at": "2026-12-26T11:13:20+00:00",
+      "id": "article-0b1bdfa93e4aee6ca8201758",
+      "op": "correct",
+      "revision": 2
     }
   ]
 }
