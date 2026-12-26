@@ -1,6 +1,6 @@
 # Effet de serre
 
-[Catalogue](../../../../../README.md) · [Climat](../../../../../navigation/climat/README.md) · [Système climatique](../../../../../navigation/climat/systeme-climatique.md)
+Archive du dépôt · Version 1 · [Version actuelle](../../README.md)
 
 L’effet de serre est un phénomène naturel : certains gaz de l’atmosphère absorbent et réémettent le rayonnement infrarouge, ce qui maintient la surface de la Terre plus chaude qu’elle ne le serait sans eux. Les activités humaines renforcent cet effet en augmentant la concentration de gaz comme le dioxyde de carbone et le méthane. Ce renforcement perturbe les échanges d’énergie entre la Terre et l’espace et provoque un réchauffement mondial. 〔1, 2, 3〕
 
@@ -27,8 +27,3 @@ Le potentiel de réchauffement global compare, sur une durée donnée, l’effet
 3. From scientific arguments to scepticism: Humans’ place in the Greenhouse · PMC8814937 · 2026-12-26 · 3a8f61c3307e9edce3386573a4a2680b1d38efae08c8be80d11f998fdd18c198 — https://pmc-oa-opendata.s3.amazonaws.com/PMC8814937.1/PMC8814937.1.xml
 4. Updated Global Warming Potentials and Radiative Efficiencies of Halocarbons and Other Weak Atmospheric Absorbers · PMC7518032 · 2026-12-26 · e376d41ab62253b10a9cb3bae289889990bc0db2487434eeec536fcb7b5e0c0f — https://pmc-oa-opendata.s3.amazonaws.com/PMC7518032.1/PMC7518032.1.xml
 5. Understanding Rapid Adjustments to Diverse Forcing Agents · PMC6334512 · 2026-12-26 · e0a876b5d5b1d4fe63d283295742e1af4c0d5b84a4393bc1ec0cc4b0f6aa3285 — https://pmc-oa-opendata.s3.amazonaws.com/PMC6334512.1/PMC6334512.1.xml
-
-## Versions et données
-
-- [Fiche structurée (JSON)](record.json)
-- [Historique (JSON)](history.json)
