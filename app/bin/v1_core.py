@@ -27,6 +27,21 @@ def catalogue_seconds():
     return min(120, max(8, int(value))) if value.isdecimal() else 8
 
 
+def installed_reading(read):
+    """Read the installed catalogue again when a delivery replaced it meanwhile. Only the editorial command does."""
+    import subprocess
+    import time
+    seconds = catalogue_seconds()
+    end = time.monotonic() + seconds
+    for wait in (1, 2, 4, None):
+        try:
+            return read(max(1, end - time.monotonic()))
+        except (OSError, ValueError, subprocess.SubprocessError):
+            if wait is None or seconds == 8 or time.monotonic() + wait >= end:
+                raise
+        time.sleep(wait)
+
+
 def identifier(value):
     require(isinstance(value, str) and re.fullmatch(r"[a-zA-Z0-9][a-zA-Z0-9_.:-]{0,127}", value),
             "Invalid identifier.")
