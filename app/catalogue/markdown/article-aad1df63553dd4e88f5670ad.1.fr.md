@@ -1,6 +1,6 @@
 # Le plan Marshall et le relèvement économique de l’Europe (1947–1948)
 
-[Catalogue](../../../../../README.md) · [Histoire](../../../../../navigation/histoire/README.md) · [Discours et programmes](../../../../../navigation/histoire/discours-et-programmes.md)
+Archive du dépôt · Version 1 · [Version actuelle](../../README.md)
 
 Le plan Marshall est le programme d’aide des États-Unis au relèvement de l’Europe après la Seconde Guerre mondiale. Après le vote du Congrès, le président Harry Truman a signé le 3 avril 1948 la loi d’aide extérieure dont le titre Ier encadrait ce programme. 〔1, 2〕
 
@@ -20,8 +20,3 @@ Le titre Ier visait à accroître la production et les échanges tout en stabili
 
 1. National Archives — Marshall Plan (1948) · Relevé documentaire du 21 décembre 2026 — https://www.archives.gov/milestone-documents/marshall-plan — Notice historique, paragraphes sur le discours, la signature et les crédits, et transcription de la loi, titre Ier, art. 101–102
 2. National Archives — Marshall Plan (1948) · Relevé documentaire du 21 décembre 2026 — https://www.archives.gov/milestone-documents/marshall-plan — Transcription du discours de Harvard, passages sur les échanges entre producteurs ruraux et urbains et sur l’initiative européenne
-
-## Versions et données
-
-- [Fiche structurée (JSON)](record.json)
-- [Historique (JSON)](history.json)
