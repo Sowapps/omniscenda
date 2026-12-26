@@ -1,6 +1,6 @@
 # Capitole des États-Unis
 
-[Catalogue](../../../../../README.md) · [Architecture](../../../../../navigation/architecture/README.md) · [Bâtiments et tours](../../../../../navigation/architecture/batiments-et-tours.md)
+Archive du dépôt · Version 1 · [Version actuelle](../../README.md)
 
 Le Capitole des États-Unis se trouve à l’extrémité orientale du National Mall, à Washington. Il abrite les salles de séance des deux chambres du Congrès, le Sénat dans l’aile nord et la Chambre des représentants dans l’aile sud. 〔1, 2〕
 
@@ -20,8 +20,3 @@ L’agrandissement des ailes au XIXe siècle a conduit au remplacement du premie
 
 1. Architect of the Capitol, « U.S. Capitol Building » · Relevé documentaire du 21 décembre 2026 — https://www.aoc.gov/explore-capitol-campus/buildings-grounds/capitol-building — Présentation et dimensions du bâtiment, rubrique « Five Levels » et question sur la première réunion du Congrès
 2. Architect of the Capitol, « History of the U.S. Capitol Building » · Relevé documentaire du 21 décembre 2026 — https://www.aoc.gov/explore-capitol-campus/buildings-grounds/capitol-building/history — Rubriques « 1790–1793 », « 1793–1829 » et « 1830–1868 »
-
-## Versions et données
-
-- [Fiche structurée (JSON)](record.json)
-- [Historique (JSON)](history.json)
