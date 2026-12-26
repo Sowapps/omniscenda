@@ -18,6 +18,7 @@ _Unavailable = shared._Unavailable
 _ANSWER = "StructuredOutput"
 _SEARCH = "WebSearch"
 _MAX_CALLS = 20
+_SETTLE = 1.0  # The tool call starts before the client has noted the charge of the message that holds it.
 _WINDOWS = {"five_hour": 300, "seven_day": 10080}
 
 
@@ -43,6 +44,7 @@ class _Stdio(shared._Stdio):
         self.research = research
         self.handled = {}
         self.active = False
+        self.stopped = False
 
     def control(self, key, request):
         self.send({"type": "control_request", "request_id": key, "request": request})
@@ -69,11 +71,27 @@ class _Stdio(shared._Stdio):
                     or request.get("server_name") != "os" or type(request.get("message")) is not dict):
                 raise _Unavailable("claude_requested_client_action")
             message = request["message"]
+            if self.stopped:
+                continue
             reply = {"jsonrpc": "2.0", "result": self.serve(message)}
+            if message.get("method") == "tools/call" and getattr(self.research, "accepted", None):
+                # OS holds a draft in order. Another exchange would send the whole context again only to name it.
+                self.stopped = True
+                time.sleep(max(0, min(_SETTLE, self._remaining() - 1)))
+                self.send({"type": "control_request", "request_id": "os-closed", "request": {"subtype": "interrupt"}})
+                continue
             if "id" in message:
                 reply["id"] = message["id"]
             self.send({"type": "control_response", "response": {
                 "subtype": "success", "request_id": event.get("request_id"), "response": {"mcp_response": reply}}})
+
+    def finish(self, process):
+        try:
+            super().finish(process)
+        except _Unavailable:
+            # A client stopped on purpose leaves with status 1, after its measured result.
+            if not self.stopped or process.returncode != 1:
+                raise
 
     def serve(self, message):
         method, params = message.get("method"), message.get("params")
@@ -205,8 +223,10 @@ def _capacity(server, *, observation=False):
 
 
 class _Turn:
-    def __init__(self, model, *, web=False, research=None):
-        self.requested, self.web, self.research = model, web, research
+    def __init__(self, model, *, web=False, research=None, schema=None):
+        self.requested, self.web, self.research, self.schema = model, web, research, schema
+        self.stopped = False
+        self.messages = {}
         self.served = None
         self.sent = False
         self.completed = False
@@ -245,6 +265,8 @@ class _Turn:
             output = _count(usage.get("output_tokens"))
             if None not in sent and output is not None:
                 self.telemetry.update(last_input_tokens=sum(sent), last_total_tokens=sum(sent) + output)
+                # The events of one message repeat its charge.
+                self.messages[message.get("id") or len(self.messages)] = (sum(sent), sent[2])
         for block in message["content"]:
             kind = block.get("type") if type(block) is dict else None
             if kind in ("text", "thinking", "redacted_thinking"):
@@ -277,7 +299,8 @@ class _Turn:
                 self.research.observe_search(block["tool_use_id"])
 
     def _finished(self, event):
-        if event.get("subtype") != "success" or event.get("is_error") is not False:
+        stopped = self.stopped and event.get("subtype") == "error_during_execution"
+        if not stopped and (event.get("subtype") != "success" or event.get("is_error") is not False):
             raise _Unavailable("claude_response_invalid"
                                if event.get("subtype") == "error_max_structured_output_retries"
                                else "claude_turn_rejected")
@@ -286,14 +309,22 @@ class _Turn:
             "input_tokens", "cache_creation_input_tokens", "cache_read_input_tokens", "output_tokens"))
         if None not in (fresh, written, cached, output):
             total = fresh + written + cached
+            seen = [sum(row[i] for row in self.messages.values()) for i in (0, 1)]
+            if stopped and total < seen[0]:
+                # The client left out its last message. Count what OS saw, and the draft it holds at a prudent size.
+                total, cached = seen
+                output += len(json.dumps(self.research.drafts[self.research.accepted], ensure_ascii=False)) // 2
             self.usage.update(input_tokens=total, cached_input_tokens=cached, output_tokens=output,
                               total_tokens=total + output)
         models = event.get("modelUsage") or {}
         window = _count((models.get(self.served) or {}).get("contextWindow"))
         self.telemetry["context_window_tokens"] = window or None
-        if type(event.get("structured_output")) is not dict:
+        if stopped and "total_tokens" not in self.usage:
             raise _Unavailable("claude_response_missing")
-        self.answer = json.dumps(event["structured_output"], ensure_ascii=False, allow_nan=False)
+        answer = self.research.closed(json.loads(self.schema)) if stopped else event.get("structured_output")
+        if type(answer) is not dict:
+            raise _Unavailable("claude_response_missing")
+        self.answer = json.dumps(answer, ensure_ascii=False, allow_nan=False)
         self.completed = True
 
     def observe(self, event):
@@ -330,7 +361,9 @@ class _Turn:
             server.send({"type": "user", "message": {"role": "user", "content": prompt},
                          "parent_tool_use_id": None, "session_id": ""})
             while not self.completed:
-                self.observe(server.event())
+                event = server.event()
+                self.stopped = server.stopped
+                self.observe(event)
         finally:
             server.active = False
         return self.answer
@@ -365,7 +398,7 @@ def turn(prompt, schema, model, effort, timeout, *, usage, telemetry, web, searc
         windows = _capacity(server)
         if quota is not None:
             quota.update(windows)
-        current = _Turn(model, web=web, research=research)
+        current = _Turn(model, web=web, research=research, schema=schema)
         try:
             answer = current.run(server, prompt)
         finally:

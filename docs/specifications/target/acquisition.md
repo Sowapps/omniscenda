@@ -77,6 +77,7 @@ On 26 December 2026 the operator found whole passages shown as one block and ask
 - OS takes the next missing subjects by itself within the number and the volume the operator grants, and one refusal never stops the others.
 - A knowledge that OS completes keeps its illustration whenever it still suits the text. Nothing a reader had disappears: a program compares before and after, and a loss is restored or stops the delivery. What an earlier method lost comes back, checked again.
 - A command that stops gives the real reason, never a general one that hides it. An author refused for the form of an answer is told the exact defect.
+- A new subject costs about 550,000 tokens. No saving may lower what the independent reader checks.
 - A text begun by one client is finished by the same one, whatever the client of the next run.
 - An accepted text is never lost to a busy host, nor to the delivery of another one, while it is published. It is published later, never written again.
 - No check may expect one published knowledge to stay at a given revision.
