@@ -336,6 +336,7 @@ namespace {
             try {
                 // A regional tag uses a separate slot from the test builder.
                 $library = PageHttp::library($home, 'en-gb', false);
+                check(!isset($library['near']) && isset(PageHttp::library($home, 'en-gb', false, true)['near']), 'Only a page carries its neighbours.');
                 check(isset($library['pages']['stable']) && !isset($library['pages']['timed-source'])
                     && !isset($library['pages']['timed-article']), 'Normal reading must apply the new restrictions.');
                 foreach ([false, true] as $export) {
