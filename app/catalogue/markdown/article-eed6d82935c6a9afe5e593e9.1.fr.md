@@ -1,6 +1,6 @@
 # JSON
 
-[Catalogue](../../../../../README.md) · [Informatique](../../../../../navigation/informatique/README.md) · [Formats](../../../../../navigation/informatique/formats.md)
+Archive du dépôt · Version 1 · [Version actuelle](../../README.md)
 
 JSON, sigle de JavaScript Object Notation, est un format textuel d’échange de données lisible par les humains et par les logiciels. Il permet de représenter aussi bien une valeur simple, comme un nombre, qu’un ensemble structuré, comme une liste ou un objet dont les champs portent un nom. 〔1, 2, 3〕
 
@@ -23,8 +23,3 @@ Dans la recherche, JSON peut servir à conserver les métadonnées, c’est-à-d
 3. JSON · web-e2fc312ee710e731 · 2026-12-26 · 6cd6be9ab71894d6b35153517f8ac9339664c1d6ecd4736aa3eb0535abf09213 — https://www.json.org/json-en.html
 4. Schema validation and evaluation framework for extracted schemas in JSON databases · PMC13039129 · 2026-12-26 · f39a3a8953adbfdf0e6390ff20a6e0e543a7fcddbe03fc33fbaca046e8ca677d — https://pmc-oa-opendata.s3.amazonaws.com/PMC13039129.1/PMC13039129.1.xml
 5. JSON Schema - Type-specific Keywords · web-848497b332116e88 · 2026-12-26 · 731fb4fa85edc2c990870e9e1a4f6b5d8e782f3bedb584c32fbbc8cc387971e2 — https://json-schema.org/understanding-json-schema/reference/type
-
-## Versions et données
-
-- [Fiche structurée (JSON)](record.json)
-- [Historique (JSON)](history.json)
