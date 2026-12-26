@@ -9,6 +9,7 @@
 - [Arts](navigation/arts/README.md)
 - [Astronomie](navigation/astronomie/README.md)
 - [Bio-informatique](navigation/bio-informatique/README.md)
+- [Biologie](navigation/biologie/README.md)
 - [Climat](navigation/climat/README.md)
 - [Eau](navigation/eau/README.md)
 - [Géographie](navigation/geographie/README.md)
