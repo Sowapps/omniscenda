@@ -96,6 +96,8 @@ class Command(unittest.TestCase):
             return sp.CompletedProcess([], self.refused, "", "Unsettled study job." if self.refused else "")
         else:
             self.studies[str(home)] = self.answers.pop(0)
+            if not self.studies[str(home)]["turns"]:
+                return sp.CompletedProcess([], 1, "", "The operator workspace is reserved.")
         return sp.CompletedProcess([], 0, "", "")
 
     def mandate(self, home, expires):
@@ -413,6 +415,12 @@ class Command(unittest.TestCase):
         options = self.calls[-1][2]
         path = Path(options[options.index("--recover") + 1])
         self.assertEqual((json.loads(path.read_text())[0]["statement"], path.stat().st_mode & 0o777), ("Asséché il y a 17 300 ans.", 0o600))
+        # The real rule of the application accepts it, and refuses the operator workspace.
+        import storage_path
+        with patch.object(storage_path, "OPERATOR_LOCAL", self.root / "local"):
+            self.assertEqual(storage_path.storage_path(path), path)
+            with self.assertRaises(ValueError):
+                storage_path.storage_path(revise.Revision(record(2), time.time(), say=lambda *a, **k: None).lost())
         self.file.write_text(json.dumps(edition(2, "Asséché il y a 17 300 ans, il est neuf.")))
         self.answers = [self.pending("token-limit", turn())]
         self.launch()
@@ -433,6 +441,13 @@ class Command(unittest.TestCase):
         done = revision.folder.with_name(KEY + "-r2")
         (done / "state.json").write_text(json.dumps(dict(homes=[], delivered=dict(revision=3))))
         self.assertIsNone(revision.lost())
+
+    def test_a_refusal_before_the_first_draft_says_why(self):
+        self.answers = [dict(phase="research", turns=[])]
+        code, out = self.launch()
+        self.assertNotEqual(code, 0)
+        self.assertIn("OS refused to start: The operator workspace is reserved.", str(code) + out)
+        self.assertNotIn("interrupted", str(code) + out)
 
     def test_a_published_medical_article_keeps_the_clinical_rules(self):
         (self.root / "knowledges/index.json").write_text(json.dumps(dict(depth=1, groups={KEY: "medecine/cardiologie"})))
