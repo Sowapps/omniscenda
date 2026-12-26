@@ -1,0 +1,181 @@
+{
+  "article": {
+    "allowed": true,
+    "facts": [],
+    "id": "article-10ed0a4544e5ac9cb08ce223",
+    "kind": "subject",
+    "lang": "fr",
+    "lead": "La transcriptomique est l'étude du transcriptome, c'est-à-dire de l'ensemble des copies d'ARN tirées des gènes et présentes dans une cellule. Par extension, on parle aussi du transcriptome d'un tissu ou d'un état pathologique. Alors que l'ADN porte les instructions de la cellule, ces copies, appelées transcrits, renseignent sur les gènes qui sont actifs, sur le lieu et le moment de leur activité et, selon la technique, sur son intensité. Les premières tentatives d'étude d'ensemble datent du début des années 1990. Deux grandes familles de techniques ont ensuite dominé : les puces à ADN, qui mesurent des séquences choisies d'avance, et le séquençage de l'ARN, ou RNA-Seq, qui vise à lire toutes les séquences présentes. Des méthodes plus récentes examinent des cellules une à une ou replacent les transcrits dans le tissu. La discipline sert à comprendre la régulation des gènes, à chercher la fonction de gènes mal connus et à étudier les maladies. Elle ne mesure toutefois pas directement les protéines.",
+    "leadRefs": [
+      "source-54df177de97d19c275b1e257",
+      "source-f0e513691152a7855a38ebe4",
+      "source-96147cfa2bfbe168e8bbd2e2"
+    ],
+    "policy": {
+      "attribution": "Transcriptomique",
+      "export": true,
+      "quote": false,
+      "read": true,
+      "reference": true,
+      "revoked": false
+    },
+    "published": true,
+    "relations": [],
+    "revision": 1,
+    "sections": [
+      {
+        "heading": "Ce que contient un transcriptome",
+        "refs": [
+          "source-54df177de97d19c275b1e257",
+          "source-f0e513691152a7855a38ebe4",
+          "source-5b04284a6cc2a935b913a90f"
+        ],
+        "text": "Pour que l'information d'un gène soit utilisée, l'ADN doit d'abord être copié en ARN : c'est la transcription. L'Institut national américain de recherche sur le génome humain (NHGRI) évalue le nombre de gènes humains entre 20 000 et 25 000. Leurs transcrits ne sont pas tous de même nature. L'ARN messager est lu par les ribosomes, les machines de la cellule qui assemblent les protéines. D'autres ARN ne codent pas de protéine, mais peuvent influer sur la structure de la cellule ou réguler des gènes.\n\nChez les eucaryotes, organismes dont les cellules ont un noyau, le transcrit subit en outre un épissage : certains segments, les introns, sont absents de l'ARN messager mûr. Un même gène peut donner plusieurs versions de transcrit, appelées isoformes. Étudier un transcriptome peut donc consister à repérer les gènes exprimés, à estimer l'abondance de leurs transcrits ou à distinguer ces versions.\n\nLe transcriptome varie selon les tissus, les conditions et le moment. La quantité d'un ARN messager dépend à la fois de sa production et de sa dégradation. Un ARN abondant n'est donc pas, à lui seul, la preuve d'une transcription particulièrement rapide."
+      },
+      {
+        "heading": "Des premiers inventaires au séquençage massif",
+        "refs": [
+          "source-f0e513691152a7855a38ebe4"
+        ],
+        "text": "L'étude de transcrits isolés a précédé la transcriptomique. À la fin des années 1970, des ARN messagers de ver à soie étaient déjà convertis en ADN complémentaire, une copie en ADN qui permet de les conserver. Dans les années 1980, on commença à séquencer au hasard des transcrits de telles collections. Ces lectures, appelées étiquettes de séquences exprimées, devinrent dans les années 1990 un moyen efficace de recenser les gènes d'un organisme sans séquencer tout son génome.\n\nLa première tentative de saisir une partie du transcriptome humain, publiée en 1991, rapportait 609 séquences d'ARN messager du cerveau. Le mot « transcriptome » apparut au cours de la même décennie. En 1995 fut mise au point la méthode SAGE, l'une des premières fondées sur le séquençage : elle comptait de courts fragments de transcrits, puis les rattachait à des gènes connus. Les premières puces mesurant l'abondance d'un ensemble défini de transcrits furent publiées la même année. Elles restèrent la méthode de choix jusqu'à la fin des années 2000.\n\nLes premiers travaux de RNA-Seq parurent en 2006. La technique se répandit surtout après 2008, grâce à des séquenceurs au rendement bien plus élevé. En 2008 également, deux transcriptomes humains couvrant 16 000 gènes furent publiés ; en 2015, il en existait pour des centaines de personnes. Selon une synthèse consacrée à ces techniques, le RNA-Seq a supplanté les puces comme méthode dominante en 2015."
+      },
+      {
+        "heading": "Puces à ADN et RNA-Seq",
+        "refs": [
+          "source-f0e513691152a7855a38ebe4"
+        ],
+        "text": "Une puce à ADN est une surface portant de nombreuses sondes, de courtes séquences placées à des endroits connus. Les transcrits s'y fixent lorsque leur séquence est complémentaire de celle d'une sonde. L'intensité de la fluorescence indique alors l'abondance de la séquence visée. Cette approche a permis de mesurer des milliers de transcrits à la fois, à un coût par gène fortement réduit. Son principe fixe aussi sa limite : elle ne quantifie que les séquences prévues lors de sa conception.\n\nDans la forme courante du RNA-Seq, l'ARN est extrait, fragmenté, copié en ADN complémentaire, puis séquencé. Les fragments lus, ou lectures, comptent souvent autour de 100 paires de bases, l'unité de longueur de l'ADN ; selon la méthode, leur taille va de 30 à plus de 10 000. Un ordinateur les aligne sur un génome de référence ou, à défaut, les assemble entre eux. Le nombre de lectures attribuées à un gène sert à estimer son niveau d'expression relatif.\n\nLe RNA-Seq demande des quantités d'ARN de l'ordre du nanogramme, contre le microgramme pour les puces. Il couvre aussi un éventail d'abondances plus large, typiquement cinq ordres de grandeur, soit cinq multiplications successives par dix. La copie et l'amplification de l'ARN peuvent cependant introduire des biais. Le séquençage direct de l'ARN par nanopores évite l'amplification et peut détecter des bases modifiées ; il était encore en phase de test en 2016."
+      },
+      {
+        "heading": "Du comptage à un résultat fiable",
+        "refs": [
+          "source-f0e513691152a7855a38ebe4"
+        ],
+        "text": "Les données brutes ne disent rien sans traitement informatique. Avec le RNA-Seq, il faut retrouver l'origine de chaque lecture, y compris lorsqu'elle chevauche la jonction créée par l'épissage. Une synthèse des techniques estime que 30 millions de séquences de 100 paires de bases par échantillon peuvent suffire à décrire correctement un transcriptome humain, soit environ 1,8 gigaoctet de données compressées. Ce repère ne vaut pas pour toutes les espèces, dont le nombre de gènes diffère, ni pour la recherche de transcrits rares, qui exige davantage de lectures.\n\nLire davantage ne remplace pas un bon plan d'expérience. Pour déceler une différence d'expression entre deux situations dans le cas de gènes peu actifs, la même synthèse juge plus efficace d'ajouter des réplicats biologiques, c'est-à-dire des échantillons biologiques distincts, que des lectures.\n\nPlusieurs contrôles existent. Des ARN témoins ajoutés à l'échantillon aident à évaluer la préparation et le séquençage. De courtes séquences aléatoires, les identifiants moléculaires uniques, marquent chaque fragment et permettent de corriger les effets de l'amplification. Un résultat peut enfin être vérifié par une autre technique, comme la PCR quantitative, qui mesure quelques cibles choisies. On ne peut pas déduire de ces seuls principes avec quelle précision différents laboratoires obtiendraient le même résultat."
+      },
+      {
+        "heading": "Observer les cellules une à une",
+        "refs": [
+          "source-96147cfa2bfbe168e8bbd2e2",
+          "source-f0e513691152a7855a38ebe4",
+          "source-2dbd56557a75dd54b7bb5142"
+        ],
+        "text": "Le RNA-Seq classique analyse ensemble les cellules d'un échantillon. Il fournit une moyenne, parfois dominée par les cellules les plus nombreuses, et peut masquer les cellules rares. Une variation mesurée dans un tissu peut ainsi être difficile à attribuer à un type cellulaire précis.\n\nLe séquençage de l'ARN de cellules uniques répond à cette difficulté en établissant un profil par cellule. Une synthèse sur ces méthodes en attribue le travail pionnier à l'équipe de Tang, en 2009. Les perfectionnements ultérieurs ont notamment accru la sensibilité et le nombre de cellules traitées. On peut ainsi décrire la diversité d'un tissu, dresser des atlas de cellules ou étudier la différenciation, processus par lequel une cellule se spécialise.\n\nCes profils ont leurs propres limites. L'ARN disponible dans une cellule est peu abondant et doit être fortement amplifié. La méthode ne conserve pas la position des cellules dans le tissu. Enfin, lorsqu'un logiciel ordonne des cellules le long d'une trajectoire de développement, il propose une reconstitution calculée : il n'a pas observé la même cellule changer au cours du temps."
+      },
+      {
+        "heading": "Replacer les transcrits dans le tissu",
+        "refs": [
+          "source-2dbd56557a75dd54b7bb5142",
+          "source-96147cfa2bfbe168e8bbd2e2"
+        ],
+        "text": "La transcriptomique spatiale associe l'expression des gènes à une position dans le tissu. Elle prolonge l'hybridation in situ, décrite pour la première fois en 1969, qui repère une séquence au moyen d'une sonde marquée. Une synthèse sur le domaine distingue, de façon approximative, trois groupes de méthodes.\n\nLe premier utilise des sondes fluorescentes et le microscope pour voir les ARN sur place. Il peut atteindre une résolution inférieure à la taille d'une cellule, mais l'imagerie limite le débit et complique l'analyse. Le deuxième isole des zones choisies, par microdissection ou à l'aide de la lumière, avant d'en analyser l'ARN ; ces opérations peuvent être longues et coûteuses. Le troisième pose une coupe de tissu sur une surface munie de codes-barres moléculaires, de courtes séquences qui gardent la trace de l'emplacement de chaque transcrit capté.\n\nAvec ce dernier groupe, une même zone de mesure peut mêler plusieurs cellules. La finesse varie selon les procédés : Slide-seq emploie des billes de 10 µm, tandis qu'une autre méthode, HDST, capte l'ARN avec une résolution de 2 µm. Aucune technique ne convient à toutes les situations : il faut arbitrer entre résolution, sensibilité, débit, accessibilité et coût."
+      },
+      {
+        "heading": "De l'ARN aux protéines",
+        "refs": [
+          "source-5b04284a6cc2a935b913a90f",
+          "source-96147cfa2bfbe168e8bbd2e2"
+        ],
+        "text": "Connaître la quantité d'un ARN messager ne suffit pas à connaître celle de la protéine correspondante. Celle-ci dépend aussi de la traduction, c'est-à-dire de la fabrication de la protéine à partir de l'ARN, et de la dégradation de la protéine. Les modifications que subissent les protéines après leur fabrication échappent également à la transcriptomique.\n\nL'importance de cet écart est discutée. En 2011, l'équipe de Schwanhäusser, qui étudiait des fibroblastes de souris en culture, a conclu que les niveaux d'ARN messager expliquaient environ 40 % des différences d'abondance entre protéines. Une étude ultérieure conteste ce résultat dès son titre, « System wide analyses have underestimated protein abundances and the importance of transcription in mammals » : selon elle, les analyses d'ensemble ont sous-estimé l'abondance des protéines et l'importance de la transcription chez les mammifères. Sa réanalyse des données de 2011 a tenu compte d'erreurs de mesure et abouti à une part d'au moins 56 % pour les 4 212 gènes dont l'ARN et la protéine avaient été détectés. Une seconde méthode de calcul des mêmes auteurs donne environ 81 %.\n\nCes valeurs dépendent des hypothèses retenues, et les auteurs de la réanalyse qualifient eux-mêmes leur répartition entre les étapes de provisoire. Elles comparent des gènes entre eux dans des cellules en culture. Elles n'indiquent donc pas avec quelle fiabilité la variation d'un ARN donné, chez un patient par exemple, prédit celle de sa protéine."
+      },
+      {
+        "heading": "Recherche biologique et médecine",
+        "refs": [
+          "source-54df177de97d19c275b1e257",
+          "source-f0e513691152a7855a38ebe4",
+          "source-96147cfa2bfbe168e8bbd2e2"
+        ],
+        "text": "Comparer des transcriptomes aide à définir les types cellulaires, à comprendre leur fonctionnement et à repérer des changements liés à une maladie. La comparaison fournit aussi des pistes sur des gènes inconnus. Le NHGRI donne l'exemple d'un gène exprimé dans la graisse, mais ni dans l'os ni dans le muscle : il pourrait intervenir dans le stockage des graisses. Il s'agit d'une hypothèse à vérifier, car une association ne démontre pas une fonction.\n\nEn recherche médicale, le RNA-Seq peut révéler des anomalies d'épissage, des fusions de gènes ou une expression inégale des deux copies d'un gène. Ces observations aident à interpréter les variations génétiques associées aux maladies. Chez les agents pathogènes humains, il sert à suivre l'activité des gènes, à identifier des facteurs de virulence, à prédire la résistance aux antibiotiques et à étudier les interactions avec l'hôte. Ces exemples décrivent des possibilités de recherche et de diagnostic ; ils ne permettent pas, à eux seuls, de conclure à un bénéfice mesuré pour les patients.\n\nLes séquences peuvent être déposées dans des bases publiques, comme la Sequence Read Archive. La transcriptomique est aussi de plus en plus combinée à d'autres mesures sur les mêmes cellules, portant par exemple sur les protéines de surface ou sur l'accessibilité de l'ADN. Ces approches visent à compléter ce que l'ARN seul ne montre pas."
+      }
+    ],
+    "slug": "article-10ed0a4544e5ac9cb08ce223",
+    "sources": [
+      {
+        "edition": "web-88c1495f5aad028d · 2026-12-26 · ba96db04537d60fb5bb27f5bf114dab36d79f3d38189c10e5ff989060de3d4bf",
+        "id": "source-54df177de97d19c275b1e257",
+        "locator": "https://www.genome.gov/about-genomics/fact-sheets/Transcriptome-Fact-Sheet",
+        "policy": {
+          "attribution": "Transcriptome Fact Sheet · web-88c1495f5aad028d · 2026-12-26 · ba96db04537d60fb5bb27f5bf114dab36d79f3d38189c10e5ff989060de3d4bf",
+          "export": true,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "Transcriptome Fact Sheet · web-88c1495f5aad028d · 2026-12-26 · ba96db04537d60fb5bb27f5bf114dab36d79f3d38189c10e5ff989060de3d4bf",
+        "url": ""
+      },
+      {
+        "edition": "PMC5436640 · 2026-12-26 · 84deaa785028be02521d74d1863321e54cc4cdcbfefc582fa249aab7e22db275",
+        "id": "source-f0e513691152a7855a38ebe4",
+        "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC5436640.1/PMC5436640.1.xml",
+        "policy": {
+          "attribution": "Transcriptomics technologies · PMC5436640 · 2026-12-26 · 84deaa785028be02521d74d1863321e54cc4cdcbfefc582fa249aab7e22db275",
+          "export": true,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "Transcriptomics technologies · PMC5436640 · 2026-12-26 · 84deaa785028be02521d74d1863321e54cc4cdcbfefc582fa249aab7e22db275",
+        "url": ""
+      },
+      {
+        "edition": "PMC11438019 · 2026-12-26 · 6a0bb37da65780bafa29b298c1ac20b6a5661dabed02587fb4c9edcacb54f3e0",
+        "id": "source-96147cfa2bfbe168e8bbd2e2",
+        "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11438019.1/PMC11438019.1.xml",
+        "policy": {
+          "attribution": "Single-cell sequencing to multi-omics: technologies and applications · PMC11438019 · 2026-12-26 · 6a0bb37da65780bafa29b298c1ac20b6a5661dabed02587fb4c9edcacb54f3e0",
+          "export": true,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "Single-cell sequencing to multi-omics: technologies and applications · PMC11438019 · 2026-12-26 · 6a0bb37da65780bafa29b298c1ac20b6a5661dabed02587fb4c9edcacb54f3e0",
+        "url": ""
+      },
+      {
+        "edition": "PMC3940484 · 2026-12-26 · 0132a578e7b6e521d81f08942822f9d19d4a8d261ebcb9648f98367f59c9c5f7",
+        "id": "source-5b04284a6cc2a935b913a90f",
+        "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC3940484.1/PMC3940484.1.xml",
+        "policy": {
+          "attribution": "System wide analyses have underestimated protein abundances and the importance of transcription in mammals · PMC3940484 · 2026-12-26 · 0132a578e7b6e521d81f08942822f9d19d4a8d261ebcb9648f98367f59c9c5f7",
+          "export": true,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "System wide analyses have underestimated protein abundances and the importance of transcription in mammals · PMC3940484 · 2026-12-26 · 0132a578e7b6e521d81f08942822f9d19d4a8d261ebcb9648f98367f59c9c5f7",
+        "url": ""
+      },
+      {
+        "edition": "PMC10189652 · 2026-12-26 · df77ffc24db3351973d3d41243d1c59ca9a085d279b920d11e12de1af5845902",
+        "id": "source-2dbd56557a75dd54b7bb5142",
+        "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC10189652.1/PMC10189652.1.xml",
+        "policy": {
+          "attribution": "Spatial transcriptomics: new dimension of understanding biological complexity · PMC10189652 · 2026-12-26 · df77ffc24db3351973d3d41243d1c59ca9a085d279b920d11e12de1af5845902",
+          "export": true,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "Spatial transcriptomics: new dimension of understanding biological complexity · PMC10189652 · 2026-12-26 · df77ffc24db3351973d3d41243d1c59ca9a085d279b920d11e12de1af5845902",
+        "url": ""
+      }
+    ],
+    "title": "Transcriptomique",
+    "type": "Article"
+  },
+  "history": [
+    {
+      "at": "2026-12-26T17:46:37+00:00",
+      "id": "article-10ed0a4544e5ac9cb08ce223",
+      "op": "correct",
+      "revision": 1
+    }
+  ],
+  "versions": []
+}

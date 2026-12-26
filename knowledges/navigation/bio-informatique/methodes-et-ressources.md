@@ -8,3 +8,4 @@
 - [GenBank](../../4b/ff/b4/21/article-4bffb4216ad46df4f594d8eb/README.md)
 - [Prédiction de la structure des protéines](../../ab/06/34/61/article-ab06346106df52baa0abe998/README.md)
 - [Séquençage de l’ADN](../../e6/02/c0/63/article-e602c06336a8602fdc62c3b0/README.md)
+- [Transcriptomique](../../10/ed/0a/45/article-10ed0a4544e5ac9cb08ce223/README.md)

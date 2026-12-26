@@ -1803,6 +1803,16 @@
       ]
     ],
     [
+      "transcriptomique",
+      "article-10ed0a4544e5ac9cb08ce223",
+      "article-10ed0a4544e5ac9cb08ce223.json",
+      [
+        "article",
+        "history",
+        "versions"
+      ]
+    ],
+    [
       "treizieme-amendement-a-la-constitution-des-etats-unis-ratifie-en-1865",
       "article-d2ca3f49d7e88024bce20504",
       "treizieme-amendement-a-la-constitution-des-etats-unis-ratifie-en-1865.json",
@@ -2049,6 +2059,7 @@
     "article-0e633c0763bd932242009373": "philosophie/epistemologie",
     "article-0fd8c78cb3275b0949081d5e": "climat/risques",
     "article-10754f7e53ff190f792e61bb": "geographie/montagnes",
+    "article-10ed0a4544e5ac9cb08ce223": "bio-informatique/methodes-et-ressources",
     "article-122d34af10005ee3c924f384": "mathematiques/geometrie",
     "article-15a885479a7fa3ed552e7d6b": "climat/systeme-climatique",
     "article-17e49759285b63b3131ef1b6": "geographie/lacs",
