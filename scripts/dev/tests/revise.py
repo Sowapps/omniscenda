@@ -70,7 +70,7 @@ class Command(unittest.TestCase):
         self.file.parent.mkdir(parents=True)
         self.file.write_text(json.dumps(record(1)))
         (self.root / "knowledges/index.json").write_text(json.dumps(dict(depth=1, groups={KEY: "geographie/lacs"})))
-        (self.root / ".gitignore").write_text("/local/\n/app/\n")
+        (self.root / ".gitignore").write_text("/local/\n/app/*\n!/app/catalogue/\n")
         self.git("add", "."); self.git("commit", "-qm", "Start"); self.git("remote", "add", "origin", self.remote)
         self.git("push", "-q", "origin", "main", "main:develop"); self.git("fetch", "-q")
         self.enterContext(patch.object(revise, "ROOT", self.root))
@@ -219,6 +219,35 @@ class Command(unittest.TestCase):
         self.assertIn("mandate not renewed, a new text starts: Unsettled study job.", out)
         self.assertNotEqual(self.calls[-1][0], home.name)
         self.assertEqual(list((home / "renewals").iterdir()), [])
+
+    def test_the_layout_travels_with_the_edition_or_is_left_out(self):
+        tool, proof = self.root / "scripts/dev/format.py", self.root / "app/tests/v1-layout.py"
+        tool.parent.mkdir(parents=True, exist_ok=True); proof.parent.mkdir(parents=True)
+        path = f"app/catalogue/layouts/{KEY}.json"
+        closed = self.root / "local-model-closed"
+        write = "import pathlib,sys\nassert sys.argv[1:3] == ['Lac Fictif', '--output']\npathlib.Path(sys.argv[3]).write_text('{}')\nprint('Lac Fictif: 3 new paragraphs. Tokens 9')"
+        late = f"import pathlib,signal,sys,time\nsignal.signal(signal.SIGTERM, lambda *_: sys.exit(1))\ntry:\n    time.sleep(60)\nfinally:\n    pathlib.Path({str(closed)!r}).touch()"
+        # A failed or late proof, a refusal, a missing or silent answer and a model that never ends leave the checked edition as it was.
+        cases = [(write, "import sys; sys.exit('changes the text')", "changes the text"), (write, "import time; time.sleep(60)", "timed out"), ("raise SystemExit('quota')", "", "quota"),
+                 ("print('x')", "", "layout.json"), ("", "", "layout.json"), (late, "", "timed out"), (write, "", None)]
+        for number, (layout, check, reason) in enumerate(cases):
+            with self.subTest(reason=reason, number=number), patch.object(revise, "LAYOUT", 1):
+                tool.write_text(layout); proof.write_text(check)
+                self.file.write_text(json.dumps(record(1)))
+                self.git("add", "-A"); self.git("add", "-f", "app/tests"); self.git("commit", "-q", "--allow-empty", "-m", f"Case {number}")
+                self.git("push", "-q", "-f", "origin", "main", "main:develop"); self.git("fetch", "-q")
+                sp.run(["rm", "-rf", self.root / "local"], check=True); self.git("worktree", "prune"); self.studies.clear()
+                base, self.answers = self.git("rev-parse", "origin/develop"), [self.accepted()]
+                start = time.monotonic()
+                code, out = self.launch()
+                self.assertEqual((code, self.shown("origin/main")), (0, 2), out)
+                self.assertLess(time.monotonic() - start, 8)
+                # The edition stays one commit on the revision it was checked against, with or without its layout.
+                self.assertEqual(self.git("rev-parse", "origin/develop^2^"), base)
+                files = self.git("show", "--name-only", "--format=", "origin/develop^2").splitlines()
+                self.assertEqual(path in files, not reason, out)
+                self.assertRegex(out, "delivered with its own paragraphs, no layout: .*" + reason if reason else "laid out, 3 new paragraphs. Tokens 9")
+        self.assertTrue(closed.exists())
 
     def test_a_cut_publication_does_not_block_the_command(self):
         self.answers = [dict(self.pending("", turn()), phase="reconcile", outcome=dict(status="reconcile", code=503))] * 3
