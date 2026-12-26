@@ -1,6 +1,6 @@
 # Pont du Golden Gate
 
-[Catalogue](../../../../../README.md) · [Architecture](../../../../../navigation/architecture/README.md) · [Ponts](../../../../../navigation/architecture/ponts.md)
+Archive du dépôt · Version 2 · [Version actuelle](../../README.md)
 
 Le pont du Golden Gate est un pont suspendu de San Francisco, en Californie. Il est ouvert à la circulation depuis mai 1937. 〔1, 2〕
 
@@ -31,9 +31,3 @@ Selon Loomis, qui cite le rapport du District de 1938–1939, le trafic mensuel 
 3. Golden Gate Bridge District · Key Dates · Relevé documentaire du 22 décembre 2026 — https://www.goldengate.org/bridge/history-research/moments-events/key-dates/ — Chronologie de 1868, de l’ouverture routière le 28 mai 1937 et du 25 juillet 1938
 4. Loomis · Historique du Golden Gate Bridge, 1958 · Relevé documentaire du 22 décembre 2026 — https://www.goldengate.org/assets/1/6/loomis\_dissertation\_1958.pdf\#page=205 — P. 193 (PDF p. 205), Loomis citant le rapport du District de 1938–1939
 5. Golden Gate Bridge District · Adopted budget FY 2018–2019 · Relevé documentaire du 22 décembre 2026 — https://www.goldengate.org/assets/1/24/budget-fy2018-2019.pdf\#page=216 — Appendix I, p. 215, Traffic by Fiscal Year Since Bridge Opening
-
-## Versions et données
-
-- [Fiche structurée (JSON)](record.json)
-- [Historique (JSON)](history.json)
-- [Version 1](revisions/1/README.md)
