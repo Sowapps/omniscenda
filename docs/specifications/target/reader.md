@@ -16,6 +16,10 @@ Test enriched catalogue editions in both search languages and recheck the comple
 
 - A reader reaches every subject from the home page without knowing its name. No subject is listed, counted or hinted at when it cannot be read.
 
+## Subjects to complete
+
+- A knowledge that remains to be completed carries a status with its reason, visible to the operator. The status never starts a writing and disappears with the completed edition.
+
 ## Reader cache recovery
 
 Keep private-store errors distinct from cache misses. Exercise warm, cold, corrupted, expired and concurrent reads on cache changes. Check hosted behavior separately before making deployment claims. Before each release, measure a page and twelve visitors together on a read-only image against the public version. [Current contract](../current/operations.md#reader-cache-recovery).
