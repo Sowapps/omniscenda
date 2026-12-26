@@ -536,9 +536,13 @@ class _Page(HTMLParser):
         )
         chrome = chrome or tag in _CHROME_TAGS
         main = main or tag in {"main", "article"} or attrs.get("role") == "main"
-        if tag in _TEXT_TAGS:
+        # The title of a drawing names an icon. It is not the title of the page and does not end a paragraph.
+        if tag in _TEXT_TAGS and not (tag == "title" and any(entry[0] == "svg" for entry in self.stack)):
             self._finish()
-            if tag == "title" or not (hidden or chrome):
+            if tag == "title":
+                if not self.title:
+                    self.capture = (tag, None, main, [])
+            elif not (hidden or chrome):
                 self.capture = (tag, attrs.get("id"), main, [])
         if tag == "a":
             if self.link:
