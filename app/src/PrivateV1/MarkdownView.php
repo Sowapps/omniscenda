@@ -106,7 +106,12 @@ final class MarkdownView
 
     private static function text(string $text): string
     {
-        return self::escape(strtr($text, self::TEXT_ESCAPES));
+        return self::escape(self::plain($text));
+    }
+
+    public static function plain(string $text): string
+    {
+        return strtr($text, self::TEXT_ESCAPES);
     }
 
     private static function escape(string $text): string

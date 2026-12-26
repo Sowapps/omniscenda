@@ -42,6 +42,7 @@ final class WikiHtml
             'lang' => 'Language', 'revision' => 'Revision', 'edition' => 'Edition',
             'documented' => 'Documented', 'estimated' => 'Estimated', 'disputed' => 'Disputed',
             'unknown' => 'Unknown', 'missingValue' => 'No value recorded',
+            'identifiers' => 'Technical identifiers', 'consulted' => 'Read on',
         ],
         'fr' => [
             'chooser'=>'Plusieurs sujets portent ce titre. Choisissez celui que vous voulez lire.',
@@ -79,6 +80,7 @@ final class WikiHtml
             'lang' => 'Langue', 'revision' => 'Révision', 'edition' => 'Édition',
             'documented' => 'Documenté', 'estimated' => 'Estimé', 'disputed' => 'Contesté',
             'unknown' => 'Inconnu', 'missingValue' => 'Information non établie',
+            'identifiers' => 'Identifiants techniques', 'consulted' => 'Consultée le',
         ],
     ];
 
@@ -127,6 +129,9 @@ final class WikiHtml
         }
         $prefix = self::idPrefix($page['body'] ?? []);
         $title = $options['detail']['title'] ?? $title;
+        if (isset($options['detail']) && $options['kind'] !== 'history') {
+            $title = SourceName::split($title, $options['detail']['url'] ?? '')['name'];
+        }
         $mainId = $prefix . 'content';
         $alternate = self::path($options['alternate'] ?? null);
         if ($page !== null && $alternate !== null && preg_match('~^/(?:fr|en)/wiki/?(?:\?|$)~', $alternate)) {
@@ -525,12 +530,17 @@ final class WikiHtml
         if ($markdownMode !== null) {
             $sourceLang = $markdown['lang'];
             $raw = $markdownMode === 'raw';
+            $source = $markdown['source'];
+            if (!$raw && $article !== null && $article['revision'] === $markdown['revision']) {
+                $source = TextLayout::markdown($source, [$article['lead'], ...array_column($article['sections'], 'text')],
+                    TextLayout::read([$article['id']]));
+            }
             return $html . '<p class="markdown-meta">Markdown · ' . $t['revision'] . ' ' . $markdown['revision']
                 . ' · ' . $t['languageNames'][$sourceLang] . '</p>'
                 . '<div class="markdown-view"' . self::language($sourceLang)
                 . ' data-markdown-mode="' . ($raw ? 'raw' : 'formatted') . '">'
                 . ($raw ? '<h1' . self::language($titleLang) . '>' . self::escape($page['title']) . '</h1>' : '')
-                . MarkdownView::render($markdown['source'], $markdown['links'], $raw) . '</div></article>';
+                . MarkdownView::render($source, $markdown['links'], $raw) . '</div></article>';
         }
 
         $body = $page['body'];
@@ -561,7 +571,7 @@ final class WikiHtml
             $html .= '<p class="prose chooser-introduction">' . $t['chooser'] . '</p>';
         }
         if ($technical) {
-            $html .= self::technical($article, $page, $urls, $t, $prefix, $related);
+            $html .= self::technical($article, $page, $urls, $t, $prefix, $related, $lang);
         }
         self::$layouts = TextLayout::read([$article['id'] ?? null, ...self::included($body)]);
         $html .= self::nodes($body, $urls, $sources['refs'], $t, $lang, 2, chooser: $chooser);
@@ -714,7 +724,7 @@ final class WikiHtml
         $blocks = TextLayout::blocks($text, self::$layouts);
         $html = '';
         foreach ($blocks as $index => [$kind, $pieces]) {
-            $pieces = array_map(static fn (string $piece): string => self::inline($piece, $urls), $pieces);
+            $pieces = array_map(static fn (string $piece): string => self::inline($kind === 'ul' ? TextLayout::item($piece) : $piece, $urls), $pieces);
             if ($index === array_key_last($blocks)) {
                 $pieces[array_key_last($pieces)] .= $citations;
             }
@@ -861,9 +871,10 @@ final class WikiHtml
         $links = [];
         foreach ($measure['sources'] as $source) {
             $url = self::path($source['url'] ?? null);
-            $label = $source['title'];
+            $name = SourceName::split($source['title'], $source['url'] ?? '');
+            $label = $name['name'];
             $edition = $source['editionLabel'] ?? '';
-            if ($edition !== '' && !str_ends_with($label, ' · ' . $edition)) {
+            if ($edition !== '' && $name['key'] === '' && !str_ends_with($label, ' · ' . $edition)) {
                 $label .= ' · ' . $edition;
             }
             $links[] = $url === null ? self::escape($label) : self::link($label, $url, ' lang="und"');
@@ -950,19 +961,18 @@ final class WikiHtml
     }
 
     private static function technical(array $article, array $page, array $urls, array $t, string $prefix,
-        string $related): string
+        string $related, string $locale): string
     {
         $sources = self::sources($article['sources'], $t['evidence'], $prefix . 'technical-sources', $t, 3);
         $html = '<section class="technical">' . self::heading($t['technical'], 2, ' id="' . $prefix
             . 'technical" tabindex="-1"') . '<dl class="metadata">';
-        foreach (['id', 'slug', 'type', 'lang', 'revision', 'edition'] as $key) {
-            $value = $key === 'edition' ? ($page['edition'] ?? null) : ($article[$key] ?? null);
-            if (is_scalar($value) && $value !== '') {
-                $lang = $key === 'type' ? self::language($article['languages']['type']['lang'] ?? $article['lang']) : '';
-                $html .= '<div><dt>' . $t[$key] . '</dt><dd' . $lang . '>' . self::escape((string)$value) . '</dd></div>';
-            }
-        }
-        $html .= '</dl>';
+        $row = static fn(string $key, mixed $value, string $lang = ''): string => !is_scalar($value) || $value === '' ? ''
+            : '<div><dt>' . $t[$key] . '</dt><dd' . $lang . '>' . self::escape((string)$value) . '</dd></div>';
+        $html .= $row('type', self::typeName((string)($article['type'] ?? ''), $locale), self::language($article['languages']['type']['lang'] ?? $article['lang']))
+            . $row('lang', $t['languageNames'][$article['lang']] ?? $article['lang']) . $row('revision', $article['revision'] ?? null)
+            . '</dl><details class="identifiers"><summary>' . $t['identifiers'] . '</summary><dl class="metadata">'
+            . $row('id', $article['id'] ?? null) . $row('slug', $article['slug'] ?? null) . $row('edition', $page['edition'] ?? null)
+            . '</dl></details>';
         if ($article['facts'] !== []) {
             $html .= '<h3>' . $t['facts'] . '</h3>' . self::items(
                 array_map(static fn(array $fact): array => ['title' => $fact['label']] + $fact, $article['facts']),
@@ -993,9 +1003,10 @@ final class WikiHtml
             $number = count($refs) + 1;
             $target = $id . '-' . $number;
             $refs[$source['id']] = ['number' => $number, 'target' => $target];
-            $title = $source['title'];
-            $html .= '<li id="' . $target . '" tabindex="-1">' . self::escape($title);
             $locator = $source['locator'];
+            $known = SourceName::split($source['title'], $source['url'] ?: $locator);
+            $title = $known['name'];
+            $html .= '<li id="' . $target . '" tabindex="-1"><span class="source-name">' . self::escape($title) . '</span>';
             // A programme citation can store a URL followed by a precise locator in one field.
             preg_match('~\A(https?://\S+)\h+—\h+(?=\S)~iu', $locator, $match);
             $locatorUrl = $match[1] ?? '';
@@ -1010,7 +1021,10 @@ final class WikiHtml
                 }
                 $html .= '<span class="context">' . self::escape($locator) . '</span>';
             }
-            if (($source['attribution'] ?? '') !== '' && $source['attribution'] !== $title) {
+            if ($known['date'] !== '') {
+                $html .= '<span class="context">' . $t['consulted'] . ' ' . self::date($known['date']) . '</span>';
+            }
+            if (($source['attribution'] ?? '') !== '' && !in_array($source['attribution'], [$title, $source['title']], true)) {
                 $html .= '<small class="context">' . self::escape($source['attribution']) . '</small>';
             }
             $actions = [];
@@ -1024,6 +1038,10 @@ final class WikiHtml
             }
             if ($actions !== []) {
                 $html .= '<div class="source-actions">' . implode('', $actions) . '</div>';
+            }
+            if ($depth > 2 && $known['digest'] !== '') {
+                $html .= '<details class="identifiers"><summary>' . $t['identifiers'] . '</summary><code>' . self::escape($known['key'])
+                    . '</code> <code>' . self::escape($known['digest']) . '</code></details>';
             }
             $html .= '</li>';
         }
