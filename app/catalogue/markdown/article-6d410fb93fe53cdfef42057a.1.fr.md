@@ -1,6 +1,6 @@
 # Quartile
 
-[Catalogue](../../../../../README.md) · [Mathématiques](../../../../../navigation/mathematiques/README.md) · [Statistiques](../../../../../navigation/mathematiques/statistiques.md)
+Archive du dépôt · Version 1 · [Version actuelle](../../README.md)
 
 Les trois seuils appelés quartiles correspondent aux 25e, 50e et 75e centiles. Le deuxième quartile, au 50e centile, est la médiane. 〔1, 2〕
 
@@ -20,8 +20,3 @@ Sur un échantillon fini, le rang recherché peut tomber entre deux observations
 
 1. Wolfram MathWorld · Quartile · Relevé documentaire du 22 décembre 2026 — https://mathworld.wolfram.com/Quartile.html — Définition et conventions
 2. NIST · Percentiles · Relevé documentaire du 22 décembre 2026 — https://www.itl.nist.gov/div898/handbook/prc/section2/prc262.htm — Estimation et comparaison des conventions
-
-## Versions et données
-
-- [Fiche structurée (JSON)](record.json)
-- [Historique (JSON)](history.json)

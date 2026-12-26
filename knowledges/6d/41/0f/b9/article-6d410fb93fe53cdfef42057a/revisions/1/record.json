@@ -1,0 +1,90 @@
+{
+  "allowed": true,
+  "facts": [
+    {
+      "id": "measure",
+      "label": "Centiles de référence",
+      "reason": "",
+      "refs": [
+        "source-92cc814ebe48d93816983d34"
+      ],
+      "status": "documented",
+      "value": "25e, 50e et 75e"
+    }
+  ],
+  "id": "article-6d410fb93fe53cdfef42057a",
+  "kind": "subject",
+  "lang": "fr",
+  "lead": "Les trois seuils appelés quartiles correspondent aux 25e, 50e et 75e centiles. Le deuxième quartile, au 50e centile, est la médiane.",
+  "leadRefs": [
+    "source-92cc814ebe48d93816983d34",
+    "source-c34c66e73e53f7addc481e89"
+  ],
+  "policy": {
+    "attribution": "Quartile",
+    "export": false,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "relations": [],
+  "revision": 1,
+  "sections": [
+    {
+      "heading": "Situer les observations",
+      "id": "sec-1",
+      "refs": [
+        "source-92cc814ebe48d93816983d34",
+        "source-c34c66e73e53f7addc481e89"
+      ],
+      "text": "Les quartiles répartissent approximativement les observations ordonnées en quatre groupes. Ils sont pertinents pour repérer les valeurs qui marquent le premier quart, le milieu et les trois premiers quarts de la série au sens des rangs."
+    },
+    {
+      "heading": "Comparer les seuils",
+      "id": "sec-2",
+      "refs": [
+        "source-92cc814ebe48d93816983d34",
+        "source-c34c66e73e53f7addc481e89"
+      ],
+      "text": "Sur un échantillon fini, le rang recherché peut tomber entre deux observations ordonnées. Plusieurs méthodes permettent alors d’interpoler, avec des résultats qui peuvent différer, surtout sur les petits échantillons. Pour comparer des quartiles, il faut préciser la convention de calcul employée."
+    }
+  ],
+  "slug": "article-6d410fb93fe53cdfef42057a",
+  "sources": [
+    {
+      "edition": "Relevé documentaire du 22 décembre 2026",
+      "id": "source-92cc814ebe48d93816983d34",
+      "locator": "https://mathworld.wolfram.com/Quartile.html — Définition et conventions",
+      "policy": {
+        "attribution": "Wolfram MathWorld · Quartile · Relevé documentaire du 22 décembre 2026",
+        "export": false,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Wolfram MathWorld · Quartile · Relevé documentaire du 22 décembre 2026",
+      "url": ""
+    },
+    {
+      "edition": "Relevé documentaire du 22 décembre 2026",
+      "id": "source-c34c66e73e53f7addc481e89",
+      "locator": "https://www.itl.nist.gov/div898/handbook/prc/section2/prc262.htm — Estimation et comparaison des conventions",
+      "policy": {
+        "attribution": "NIST · Percentiles · Relevé documentaire du 22 décembre 2026",
+        "export": false,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "NIST · Percentiles · Relevé documentaire du 22 décembre 2026",
+      "url": ""
+    }
+  ],
+  "title": "Quartile",
+  "type": "Notion statistique",
+  "variants": {}
+}
