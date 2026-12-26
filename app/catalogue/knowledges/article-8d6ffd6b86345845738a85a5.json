@@ -1,0 +1,215 @@
+{
+  "article": {
+    "allowed": true,
+    "facts": [],
+    "id": "article-8d6ffd6b86345845738a85a5",
+    "kind": "subject",
+    "lang": "fr",
+    "lead": "Une carte graphique est une carte électronique qui se branche dans un ordinateur et produit les images envoyées à un ou plusieurs écrans. Elle réunit sur un même circuit imprimé un processeur graphique, ou GPU (de l'anglais graphics processing unit), de la mémoire et des prises vidéo, avec un dispositif qui évacue la chaleur. Il ne faut pas confondre les deux termes : le GPU est la puce qui calcule, la carte est l'ensemble qui l'alimente, le refroidit et le relie au reste de la machine. Les modèles vont de cartes modestes à refroidissement simple jusqu'à des cartes qui comptent des milliards de transistors et consomment des centaines de watts. Le jeu vidéo reste un usage majeur, mais les GPU servent aussi au calcul scientifique et à l'intelligence artificielle. L'article porte sur la carte séparée des ordinateurs de bureau, et non sur les circuits graphiques intégrés à un autre composant.",
+    "leadRefs": [
+      "source-7755ec950e7cf5f13560b9d1",
+      "source-576929d316e3b463fa1d84ac"
+    ],
+    "policy": {
+      "attribution": "Carte graphique",
+      "export": true,
+      "quote": false,
+      "read": true,
+      "reference": true,
+      "revoked": false
+    },
+    "published": true,
+    "relations": [],
+    "revision": 1,
+    "sections": [
+      {
+        "heading": "Le processeur et sa mémoire",
+        "refs": [
+          "source-576929d316e3b463fa1d84ac",
+          "source-7755ec950e7cf5f13560b9d1",
+          "source-77bb665ffee0ff4e85c2ea25"
+        ],
+        "text": "Le GPU est un circuit massivement parallèle : il mène un grand nombre d'opérations en même temps. Il rassemble pour cela beaucoup d'unités de calcul, plus simples que les cœurs d'un processeur central, le CPU, qui exécute les programmes généraux de l'ordinateur. Les deux travaillent ensemble. Le GPU n'est pas un remplaçant du CPU, mais un auxiliaire adapté aux tâches qui répètent les mêmes opérations sur beaucoup de données.\n\nAutour de la puce sont soudés des composants de mémoire. Ils conservent les données graphiques nécessaires aux images d'un jeu. Il s'agit presque toujours d'une mémoire vive conçue pour cet usage, dont le nom commence souvent par GDDR. Des modèles d'entrée de gamme se contentent toutefois d'une mémoire ordinaire, car leur puce est trop peu puissante pour en souffrir.\n\nLa quantité de mémoire ne dit pas tout. Son débit, c'est-à-dire le volume de données échangé chaque seconde avec le GPU, compte aussi. Pour une Radeon HD 6870 équipée de 8 puces de mémoire, le site TechSpot calcule un débit théorique de 134,4 Go/s. C'est un maximum calculé, non une vitesse mesurée dans un jeu.\n\nLes capacités ont fortement augmenté. Une ancienne carte ATI, la Rage 3D Charger, n'avait que 4 Mo. Dans le même article, écrit après 2018, TechSpot jugeait courantes des capacités de 4 à 6 Go. Nvidia annonce 32 Go de mémoire GDDR7 pour sa GeForce RTX 5090, un modèle de très haut de gamme qui ne représente pas la carte ordinaire."
+      },
+      {
+        "heading": "De la scène à l'écran",
+        "refs": [
+          "source-7755ec950e7cf5f13560b9d1",
+          "source-f36949dda1905964806f1883"
+        ],
+        "text": "Dans un jeu en trois dimensions, les objets sont décrits par des maillages de polygones, le plus souvent des triangles. La carte calcule leur position et leur éclairage, écarte ce qui sort du cadre, puis détermine la couleur des pixels, les points qui composent l'image. Elle doit recommencer assez vite pour que le mouvement paraisse continu : c'est ce qu'on appelle le rendu en temps réel.\n\nDeux grandeurs donnent une idée de l'effort : le nombre de triangles traités et le nombre de pixels colorés chaque seconde. Selon TechSpot, la puce de l'ancienne ATI 3D Charger atteignait au plus 1 million de triangles et 25 millions de pixels par seconde. Le site estime que ces valeurs avaient été multipliées par plus de 2 000 pour une carte de prix comparable au moment de son article. Cette comparaison porte sur des capacités maximales et ne prédit pas la fluidité d'un jeu donné.\n\nL'image quitte ensuite la carte par une prise vidéo. Plusieurs sorties permettent d'accepter différents types d'écrans et d'en brancher plus d'un. Pour profiter d'une définition élevée, d'une fréquence de rafraîchissement élevée ou variable, ou du HDR, qui élargit l'écart entre zones sombres et claires, trois éléments doivent être compatibles : l'écran, le GPU et la prise utilisée."
+      },
+      {
+        "heading": "Branchement et consommation électrique",
+        "refs": [
+          "source-7755ec950e7cf5f13560b9d1",
+          "source-77bb665ffee0ff4e85c2ea25"
+        ],
+        "text": "Sur un ordinateur de bureau, la carte s'enfiche dans un connecteur d'extension, presque toujours de type PCI Express. Cette liaison transporte à la fois les instructions, les données et une partie du courant. Elle se compose de voies parallèles, et presque toutes les cartes graphiques en utilisent 16, ce que l'on note x16.\n\nLe connecteur ne fournit qu'une puissance limitée. D'après les limites de courant relevées par TechSpot, le total est de 75,9 watts. Les cartes plus gourmandes reçoivent donc des câbles venant directement du bloc d'alimentation. La carte étudiée par le site possède deux prises à 6 broches et peut ainsi disposer de 225 watts au total. C'est un plafond, non sa consommation habituelle. Certaines cartes conçues pour être poussées au-delà de leurs réglages d'origine dépassent nettement 300 watts lorsqu'elles le sont.\n\nLa demande dépend surtout du GPU, chaque puce de mémoire ne réclamant que quelques watts. Pour la GeForce RTX 5090, Nvidia prévoit 3 ou 4 câbles à 8 broches et avertit que les besoins varient selon la configuration de l'ordinateur.\n\nCes puissances ne concernent que le fonctionnement : elles ne permettent pas d'évaluer l'empreinte environnementale de la fabrication ni de la fin de vie des cartes."
+      },
+      {
+        "heading": "Évacuer la chaleur",
+        "refs": [
+          "source-7755ec950e7cf5f13560b9d1",
+          "source-77bb665ffee0ff4e85c2ea25"
+        ],
+        "text": "Les circuits d'une carte chauffent dès qu'ils travaillent, et ils sont serrés dans un petit volume. Un radiateur, pièce de métal garnie d'ailettes, reçoit cette chaleur et la cède à l'air. Les cartes les plus modestes peuvent s'en tenir là, sans ventilateur. D'autres ajoutent des caloducs, des tubes qui transportent la chaleur vers les ailettes, et un ou plusieurs ventilateurs.\n\nDeux solutions illustrent les compromis possibles. Dans la première, une turbine pousse l'air à travers les ailettes puis hors du boîtier. Comme elle n'est généralement pas plus large que la carte, elle doit tourner vite et fait du bruit. Dans la seconde, dite ouverte, des ventilateurs plus grands tournent plus lentement. La carte est en général plus silencieuse, mais plus encombrante, et l'air chaud reste dans le boîtier, dont la température monte.\n\nLe refroidissement influence donc la place occupée et le bruit de l'ordinateur. Nvidia indique que sa propre version de la RTX 5090 occupe la largeur de deux emplacements et emploie une chambre à vapeur, une enceinte plate qui répartit la chaleur. Le fabricant présente l'ensemble du refroidisseur comme le plus performant jamais conçu pour une carte occupant deux emplacements, une affirmation commerciale qui n'est pas confirmée ici par une mesure indépendante."
+      },
+      {
+        "heading": "Des adaptateurs d'affichage à la troisième dimension",
+        "refs": [
+          "source-e65969fa780e0007435c2afc"
+        ],
+        "text": "Les premiers contrôleurs d'affichage servaient surtout d'intermédiaires entre le processeur et l'écran. Ils transformaient un flux de données en signal vidéo et veillaient à la synchronisation des lignes de l'image. L'histoire publiée par TechSpot fait remonter à une puce de Motorola, le MC6845, présenté en 1978, la base des cartes d'affichage monochrome et couleur employées dans l'IBM PC en 1981.\n\nLes normes d'affichage se sont ensuite succédé et les fabricants ont cherché à les rendre compatibles. En 1987, une série de cartes d'ATI acceptait ainsi trois modes, MDA, CGA et EGA, avec une capacité de 64 Ko de mémoire. Les deux premiers sont ceux des cartes monochrome et couleur d'IBM, le troisième est une norme couleur plus évoluée.\n\nL'étape suivante a consisté à confier au matériel graphique une part du dessin en deux dimensions, comme les fenêtres et le texte. La société S3, fondée début 1989, a sorti 18 mois plus tard sa première puce d'accélération 2D et une carte dotée de 1 Mo de mémoire. Le succès de Windows 3.0 a augmenté ce type de travail et profité aux cartes d'ATI.\n\nTechSpot situe en 1995 les premières cartes d'extension 3D, au moment où les ordinateurs personnels devenaient plus abordables. ATI a annoncé en novembre de cette année-là sa 3D Rage, qui associait des fonctions 2D et 3D ; la carte a été disponible l'année suivante. L'image en trois dimensions existait déjà auparavant, notamment dans les bornes d'arcade, les simulateurs, l'armée et l'imagerie médicale."
+      },
+      {
+        "heading": "Des fonctions figées aux puces programmables",
+        "refs": [
+          "source-f36949dda1905964806f1883",
+          "source-7755ec950e7cf5f13560b9d1"
+        ],
+        "text": "Au tournant des années 2000, la puce graphique prend en charge une part croissante du calcul de la scène. TechSpot décrit la GeForce 2 GTS de Nvidia et la Radeon DDR d'ATI, vendue au détail à partir d'août 2000, comme capables d'assurer elles-mêmes la transformation des objets, leur découpage au bord de l'image et leur éclairage.\n\nCes traitements suivaient surtout des recettes inscrites dans le matériel. La génération suivante de GeForce a introduit chez Nvidia un shader de sommets programmable. Un shader est un petit programme exécuté par le GPU ; celui-ci agit sur les sommets, les points qui définissent les polygones. Les créateurs de jeux pouvaient ainsi régler plus finement le mouvement des maillages et obtenir des animations plus fluides. La puce R300 d'ATI a ensuite étendu ces possibilités, pour les sommets comme pour les pixels.\n\nUne autre évolution a été l'architecture unifiée, dans laquelle les mêmes unités de calcul peuvent exécuter différents types de shaders, au lieu d'être réservées à un seul. Nvidia l'a introduite dans les cartes pour PC, après son apparition dans une puce d'ATI destinée à la console Xbox 360.\n\nCette période a aussi vu des fabricants associer plusieurs GPU, sur une seule carte ou sur des cartes reliées entre elles. TechSpot juge que la formule n'a pas vraiment conquis le grand public et conseille plutôt une seule puce plus puissante."
+      },
+      {
+        "heading": "Du jeu au calcul intensif",
+        "refs": [
+          "source-77bb665ffee0ff4e85c2ea25",
+          "source-576929d316e3b463fa1d84ac",
+          "source-7755ec950e7cf5f13560b9d1"
+        ],
+        "text": "Outre le jeu, Nvidia destine ses cartes grand public au montage vidéo, au rendu 3D, au graphisme, à la réalité virtuelle et à l'exécution locale de modèles d'intelligence artificielle. La puce contient aussi un circuit spécialisé dans l'encodage vidéo, utile pour exporter un film.\n\nLe parallélisme qui sert à colorer des pixels convient à d'autres calculs répétitifs. Un article de synthèse consacré à l'accélération matérielle du traitement d'images, « Image Processing Hardware Acceleration », souligne l'efficacité des GPU pour les multiplications de matrices, de grands tableaux de nombres, très présentes dans les réseaux de neurones artificiels. Des logiciels rendent cette puissance accessible aux développeurs. L'un d'eux, CUDA, est conçu par Nvidia pour ses propres puces.\n\nL'avantage n'est pas systématique. Selon ce même article, un CPU seul est préféré pour des applications simples, quand le temps de calcul ne dépasse pas celui du transfert des données. Dans les systèmes mixtes, le CPU organise généralement les tâches et les déplacements de données, et il peut aussi partager les calculs les plus lourds. Ces conclusions concernent le traitement d'images et ne valent pas pour tous les logiciels.\n\nLes GPU équipent également des supercalculateurs. Des cartes graphiques ont enfin servi au minage de cryptomonnaies, une activité qui rémunère des calculs validant des transactions. TechSpot situe en 2018 un moment de très forte popularité de cette pratique."
+      },
+      {
+        "heading": "Concepteurs, fabricants et marché",
+        "refs": [
+          "source-e65969fa780e0007435c2afc",
+          "source-77bb665ffee0ff4e85c2ea25",
+          "source-f36949dda1905964806f1883",
+          "source-7755ec950e7cf5f13560b9d1",
+          "source-e2c713607d79936805356c64",
+          "source-73819e295e5163dfc0b38a4b"
+        ],
+        "text": "La marque de la puce et celle de la carte peuvent être différentes. Vers 1995, les puces Trio de S3 se retrouvaient ainsi sur des cartes de Diamond, ELSA ou Hercules. Le principe demeure : Nvidia publie les caractéristiques de son modèle de référence et prévient qu'elles peuvent varier chez les autres fabricants de cartes. Deux cartes qui portent le même nom de GPU peuvent donc différer, par exemple par leur refroidissement.\n\nLa gravure de la puce peut relever d'une autre entreprise encore. Les GPU des Radeon 8500 et GeForce 3 utilisaient ainsi un même procédé du fabricant TSMC, alors que leurs concepteurs, ATI et Nvidia, étaient concurrents.\n\nLe secteur a connu de nombreux acteurs. Dans son histoire rédigée après coup, TechSpot attribue à Nvidia 31 % du marché graphique au début des années 2000, à l'époque de la GeForce 3, contre 26 % à Intel et 17 % à ATI, sans préciser dans ce passage si le calcul se limitait aux cartes séparées. Ces chiffres anciens ne permettent de connaître ni les ventes actuelles de cartes graphiques ni la part de chaque marque aujourd'hui.\n\nATI n'est plus un concurrent indépendant de Nvidia : AMD l'a racheté en 2006. En 2010, AMD a cessé d'employer la marque ATI et a vendu les puces Radeon sous son propre nom. Dans son article sur l'anatomie d'une carte, TechSpot cite AMD et Nvidia, chacun avec sa propre technique pour relier plusieurs cartes graphiques. Cet exemple ne dresse pas la liste complète des concepteurs actuels."
+      }
+    ],
+    "slug": "article-8d6ffd6b86345845738a85a5",
+    "sources": [
+      {
+        "edition": "web-a1e2662d09a09b8e · 2026-12-26 · dcca54c06625e44870d34601fa99d905fbea096651a7c09c8addb07db25c63d2",
+        "id": "source-7755ec950e7cf5f13560b9d1",
+        "locator": "https://www.techspot.com/article/1988-anatomy-graphics-card/",
+        "policy": {
+          "attribution": "Anatomy of a Graphics Card - TechSpot · web-a1e2662d09a09b8e · 2026-12-26 · dcca54c06625e44870d34601fa99d905fbea096651a7c09c8addb07db25c63d2",
+          "export": true,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "Anatomy of a Graphics Card - TechSpot · web-a1e2662d09a09b8e · 2026-12-26 · dcca54c06625e44870d34601fa99d905fbea096651a7c09c8addb07db25c63d2",
+        "url": ""
+      },
+      {
+        "edition": "PMC11679602 · 2026-12-26 · cda7f2702a79005f31133eb2c72254de68a9e761d292d172f4b451eeafb087aa",
+        "id": "source-576929d316e3b463fa1d84ac",
+        "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11679602.1/PMC11679602.1.xml",
+        "policy": {
+          "attribution": "Image Processing Hardware Acceleration—A Review of Operations Involved and Current Hardware Approaches · PMC11679602 · 2026-12-26 · cda7f2702a79005f31133eb2c72254de68a9e761d292d172f4b451eeafb087aa",
+          "export": true,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "Image Processing Hardware Acceleration—A Review of Operations Involved and Current Hardware Approaches · PMC11679602 · 2026-12-26 · cda7f2702a79005f31133eb2c72254de68a9e761d292d172f4b451eeafb087aa",
+        "url": ""
+      },
+      {
+        "edition": "web-f4d4031edaf8e3cc · 2026-12-26 · 287817b2a6998618a904334f5fd86d6a0b28daab7d8e540d465d428cd4e22347",
+        "id": "source-77bb665ffee0ff4e85c2ea25",
+        "locator": "https://www.nvidia.com/en-us/geforce/graphics-cards/50-series/rtx-5090/",
+        "policy": {
+          "attribution": "GeForce RTX 5090 Graphics Cards | NVIDIA · web-f4d4031edaf8e3cc · 2026-12-26 · 287817b2a6998618a904334f5fd86d6a0b28daab7d8e540d465d428cd4e22347",
+          "export": true,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "GeForce RTX 5090 Graphics Cards | NVIDIA · web-f4d4031edaf8e3cc · 2026-12-26 · 287817b2a6998618a904334f5fd86d6a0b28daab7d8e540d465d428cd4e22347",
+        "url": ""
+      },
+      {
+        "edition": "web-7b580ac0bc72ddf5 · 2026-12-26 · bd8a9bbd6e1c603e0e7f09d53017d4c26418f1b8942cb338021cea7cb909e80d",
+        "id": "source-f36949dda1905964806f1883",
+        "locator": "https://www.techspot.com/article/657-history-of-the-gpu-part-3/",
+        "policy": {
+          "attribution": "History of the Modern Graphics Processor, Part 3 - TechSpot · web-7b580ac0bc72ddf5 · 2026-12-26 · bd8a9bbd6e1c603e0e7f09d53017d4c26418f1b8942cb338021cea7cb909e80d",
+          "export": true,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "History of the Modern Graphics Processor, Part 3 - TechSpot · web-7b580ac0bc72ddf5 · 2026-12-26 · bd8a9bbd6e1c603e0e7f09d53017d4c26418f1b8942cb338021cea7cb909e80d",
+        "url": ""
+      },
+      {
+        "edition": "web-f9c2f163b75f4258 · 2026-12-26 · 4146b75904643a8e65fda3168831d31996389b1ce84e4511361570c20aec5828",
+        "id": "source-e65969fa780e0007435c2afc",
+        "locator": "https://www.techspot.com/article/650-history-of-the-gpu/",
+        "policy": {
+          "attribution": "The History of the Modern Graphics Processor - TechSpot · web-f9c2f163b75f4258 · 2026-12-26 · 4146b75904643a8e65fda3168831d31996389b1ce84e4511361570c20aec5828",
+          "export": true,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "The History of the Modern Graphics Processor - TechSpot · web-f9c2f163b75f4258 · 2026-12-26 · 4146b75904643a8e65fda3168831d31996389b1ce84e4511361570c20aec5828",
+        "url": ""
+      },
+      {
+        "edition": "web-cac8c3ed6793abf7 · 2026-12-26 · 667cc32fd2f063d32730f65e7092b5611ba4aa384ac24b217490ed8157733923",
+        "id": "source-e2c713607d79936805356c64",
+        "locator": "https://www.techspot.com/article/659-history-of-the-gpu-part-4/",
+        "policy": {
+          "attribution": "History of the Modern Graphics Processor, Part 4 - TechSpot · web-cac8c3ed6793abf7 · 2026-12-26 · 667cc32fd2f063d32730f65e7092b5611ba4aa384ac24b217490ed8157733923",
+          "export": true,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "History of the Modern Graphics Processor, Part 4 - TechSpot · web-cac8c3ed6793abf7 · 2026-12-26 · 667cc32fd2f063d32730f65e7092b5611ba4aa384ac24b217490ed8157733923",
+        "url": ""
+      },
+      {
+        "edition": "web-ecd0179a0809bf43 · 2026-12-26 · 5659d1e08e88f1b8b093814f6b5dd2e24874c375f63f3a65b5a27b0037c64883",
+        "id": "source-73819e295e5163dfc0b38a4b",
+        "locator": "https://en.wikipedia.org/wiki/ATI_Technologies",
+        "policy": {
+          "attribution": "ATI Technologies - Wikipedia · web-ecd0179a0809bf43 · 2026-12-26 · 5659d1e08e88f1b8b093814f6b5dd2e24874c375f63f3a65b5a27b0037c64883",
+          "export": true,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "ATI Technologies - Wikipedia · web-ecd0179a0809bf43 · 2026-12-26 · 5659d1e08e88f1b8b093814f6b5dd2e24874c375f63f3a65b5a27b0037c64883",
+        "url": ""
+      }
+    ],
+    "title": "Carte graphique",
+    "type": "Article"
+  },
+  "history": [
+    {
+      "at": "2026-12-26T16:05:51+00:00",
+      "id": "article-8d6ffd6b86345845738a85a5",
+      "op": "correct",
+      "revision": 1
+    }
+  ],
+  "versions": []
+}
