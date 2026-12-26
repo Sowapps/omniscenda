@@ -16,10 +16,14 @@
     "id": "article-6eb6b04052a3257c41c5e7c4",
     "kind": "subject",
     "lang": "fr",
-    "lead": "En philosophie de la connaissance, s’interroger sur la vérité revient à poser deux questions. Qu’est-ce qui peut être vrai ou faux, et en quoi consiste le fait d’être vrai ? La première question concerne ce à quoi on attribue la vérité. La seconde donne lieu à des théories concurrentes.",
+    "lead": "En philosophie de la connaissance, s’interroger sur la vérité revient à poser deux questions. Qu’est-ce qui peut être vrai ou faux, et en quoi consiste le fait d’être vrai ? La première question concerne ce à quoi on attribue la vérité. La seconde donne lieu à des théories concurrentes. D’autres approches relient la vérité à la vérification par l’expérience, la définissent pour des langages précis ou voient surtout dans le mot « vrai » un outil d’expression. Dire ce qu’est la vérité ne suffit pas, en outre, pour savoir quelles croyances sont vraies.",
     "leadRefs": [
       "source-d1a799fc5b8f64c5d2b5736a",
-      "source-8afde8b6f7557be7d303c175"
+      "source-8afde8b6f7557be7d303c175",
+      "source-837b11bc04d8ba4110acb924",
+      "source-cbe444411b338b6911e44437",
+      "source-e7f96adaefb6c9cc111dd8ba",
+      "source-8cc6ea6adc792fc873f426fe"
     ],
     "policy": {
       "attribution": "Vérité",
@@ -41,7 +45,7 @@
         "target": "article-18b4f5d933e6965817dedc18"
       }
     ],
-    "revision": 1,
+    "revision": 2,
     "sections": [
       {
         "heading": "Ce qui peut être vrai",
@@ -60,6 +64,48 @@
           "source-8afde8b6f7557be7d303c175"
         ],
         "text": "Selon la théorie de la correspondance, un énoncé est vrai si ce qu’il dit s’accorde avec la réalité. Dans une version de cette théorie, l’énoncé sur la porte est vrai si le fait correspondant existe. Cette condition de vérité porte sur l’énoncé lui-même, indépendamment du jugement qu’on porte sur sa vérité. Les théories de la cohérence expliquent la vérité par les rapports entre croyances dans un système donné. Elles doivent préciser quel système retenir et ce qu’exige la cohérence, généralement davantage que l’absence de contradiction."
+      },
+      {
+        "heading": "Les objections à la correspondance et à la cohérence",
+        "refs": [
+          "source-e481d15555e63e51f142164e",
+          "source-8cc6ea6adc792fc873f426fe"
+        ],
+        "text": "L’idée d’un accord avec la réalité paraît simple, mais ses critiques demandent en quoi consiste cet accord et ce qu’est un fait. L’Internet Encyclopedia of Philosophy donne l’exemple d’une table de billard sur laquelle il n’y a aucun éléphant rose. À quel fait correspond la phrase qui le dit ? Est-ce le même que pour l’absence d’éléphants verts ? Certains critiques craignent un cercle : on expliquerait la vérité par les faits, puis les faits par ce à quoi doivent correspondre les propositions vraies.\n\nLe philosophe Bertrand Russell défend pourtant la correspondance dans Problèmes de philosophie, tout en reconnaissant qu’il est difficile d’en trouver une forme à l’abri des objections. Il adresse deux reproches à la définition de la vérité par la cohérence. D’abord, rien ne prouve qu’il n’existe qu’un seul système cohérent. L’hypothèse que la vie soit un long rêve ne lui semble pas contredire les faits connus, mais cela ne donne aucune raison de la préférer au sens commun. Ensuite, juger que deux propositions sont cohérentes suppose déjà des lois logiques, comme celle qui interdit d’affirmer à la fois une chose et sa négation. La cohérence ne peut donc pas, selon lui, établir ces lois. Il lui garde cependant un rôle important : elle aide souvent à tester une croyance, une fois que certaines vérités sont connues."
+      },
+      {
+        "heading": "La conception pragmatiste",
+        "refs": [
+          "source-e481d15555e63e51f142164e",
+          "source-837b11bc04d8ba4110acb924"
+        ],
+        "text": "William James, l’un des principaux défenseurs de la théorie pragmatiste avec Peirce, accepte que la vérité soit un accord avec la réalité. Il demande toutefois ce que cet accord change concrètement dans l’expérience. Dans sa conférence sur la vérité, il répond que les idées vraies sont celles que nous pouvons assimiler, valider, corroborer et vérifier. La vérité n’est pas pour lui une propriété immobile : une idée devient vraie au cours de ce processus.\n\nCela n’oblige pas à tout contrôler soi-même. Nous tenons un objet accroché au mur pour une horloge sans avoir vu son mécanisme. Nous nous en servons pour mesurer le temps et rien ne vient démentir cette idée. Pour James, une vérification indirecte ou simplement possible peut donc suffire.\n\nIl dit aussi que le vrai est ce qui est avantageux dans notre manière de penser, mais il précise : à long terme et dans l’ensemble. On résume souvent la théorie plus brièvement, en disant qu’une proposition est vraie s’il est utile d’y croire. L’Internet Encyclopedia of Philosophy rapporte deux objections à cette version. Une même croyance peut être utile à une personne et nuisible à une autre, ce qui conduirait à la dire à la fois vraie et fausse. Une croyance peut aussi être utile tout en étant fausse selon d’autres critères, par exemple celle d’être entouré de gens qui nous aiment. Un autre désaccord porte sur l’ordre des choses. Pour les adversaires auxquels James répond, la vérification révèle une vérité déjà présente, elle ne la produit pas."
+      },
+      {
+        "heading": "Tarski et le paradoxe du menteur",
+        "refs": [
+          "source-cbe444411b338b6911e44437",
+          "source-e481d15555e63e51f142164e"
+        ],
+        "text": "Le logicien Alfred Tarski cherche une définition rigoureuse de la vérité, fidèle à l’idée d’Aristote selon laquelle il est vrai de dire que ce qui est est, et que ce qui n’est pas n’est pas. Il part d’un exemple : la phrase « la neige est blanche » est vraie si, et seulement si, la neige est blanche. Les guillemets sont essentiels. La première partie parle d’une phrase, la seconde parle de la neige. Une telle équivalence n’est pas encore une définition générale, car elle n’explique que la vérité d’une seule phrase. Une définition satisfaisante doit entraîner toutes les équivalences de ce type pour le langage étudié.\n\nLe paradoxe du menteur montre la difficulté. Prenons une phrase qui affirme d’elle-même qu’elle n’est pas vraie. Si elle est vraie, ce qu’elle dit est exact, et elle n’est donc pas vraie. Si elle n’est pas vraie, ce qu’elle dit est exact, et elle est donc vraie. Tarski conclut qu’un langage à la structure exactement définie, qui contient son propre prédicat de vérité et suit les lois ordinaires de la logique, mène à une contradiction.\n\nPlutôt que de changer la logique, il sépare deux langages. Le langage-objet est celui dont on parle. Le métalangage sert à en parler, et c’est là que l’on définit « vrai » pour les phrases du premier. Cette solution a une portée limitée. Pour les langues naturelles, dont la structure n’est pas exactement fixée, Tarski n’admet qu’une solution approximative. D’autres philosophes, comme Donald Davidson, ont tenté d’étendre sa méthode à ces langues. Tarski juge enfin sa conception neutre : on peut l’accepter en restant réaliste ou idéaliste, c’est-à-dire sans trancher le débat sur les rapports entre la réalité et l’esprit."
+      },
+      {
+        "heading": "Le déflationnisme et l’utilité du mot « vrai »",
+        "refs": [
+          "source-e481d15555e63e51f142164e",
+          "source-e7f96adaefb6c9cc111dd8ba"
+        ],
+        "text": "Les théories dites déflationnistes contestent que la vérité ait une nature profonde à découvrir. L’une d’elles, la théorie de la redondance, s’appuie sur une remarque de Frege, publiée en 1918 et citée par l’Internet Encyclopedia of Philosophy. Dire « il est vrai que je sens un parfum de violette » a le même contenu que dire « je sens un parfum de violette ». Ajouter « il est vrai que » semble donc ne rien apporter à la pensée exprimée.\n\nLe mot n’est pourtant pas toujours facile à supprimer. Dans « ce qu’il dira demain est vrai », on ignore encore quelles phrases seront prononcées. Sans le mot « vrai », il faudrait énumérer tous les cas possibles : s’il dit qu’il neigera, alors il neigera, et ainsi de suite sans fin. Des critiques y voient une limite de la théorie de la redondance. D’autres déflationnistes en font au contraire la raison d’être du mot : il permet d’approuver des propos sans les répéter et de parler d’une infinité d’énoncés à la fois.\n\nCe rôle suffit-il à tout expliquer ? Un débat de logique porte sur ce qui se passe quand on ajoute une théorie de la vérité à une théorie mathématique. Si « vrai » n’est qu’un outil d’expression, disent certains auteurs, cet ajout ne devrait permettre de démontrer aucun nouvel énoncé mathématique. Or des critiques soutiennent qu’une théorie adéquate de la vérité en démontre de nouveaux, et ils en tirent un argument contre le déflationnisme. Une étude consacrée à ce débat, intitulée « Conservative deflationism? », conclut que les déflationnistes ont tort de s’imposer cette exigence. Ses auteurs précisent que leurs arguments ne réfutent pas le déflationnisme en général."
+      },
+      {
+        "heading": "Être vrai, être cru, être prouvé",
+        "refs": [
+          "source-8cc6ea6adc792fc873f426fe",
+          "source-e481d15555e63e51f142164e",
+          "source-cbe444411b338b6911e44437",
+          "source-837b11bc04d8ba4110acb924"
+        ],
+        "text": "Russell sépare deux questions souvent confondues : ce que signifie « être vrai » et comment reconnaître une croyance vraie. Il juge la seconde très difficile et pense qu’aucune réponse n’y est entièrement satisfaisante. Des croyances fausses sont en effet souvent tenues avec autant de force que des croyances vraies. Son exemple est historique. Croire que le roi Charles Ier est mort dans son lit est faux, quels que soient la vivacité de cette croyance et le soin mis à la former, parce qu’il est mort sur l’échafaud. Dans cette perspective, une croyance a besoin d’un esprit pour exister, mais ce n’est pas l’esprit qui la rend vraie.\n\nLa vérité ne se confond pas non plus avec la connaissance. Pour qu’une proposition vraie soit connue, il faut au moins qu’elle soit crue et que cette croyance soit justifiée. Une réponse devinée au hasard peut ainsi être vraie sans constituer un savoir. Même en mathématiques, vérité et preuve peuvent se séparer. Tarski indique que, dans une vaste classe de théories mathématiques formalisées, tout énoncé démontrable est vrai, alors que certains énoncés vrais ne sont pas démontrables dans la théorie. Il exclut de ce résultat certaines disciplines élémentaires.\n\nQue dire alors d’une théorie longtemps admise, puis abandonnée ? Une première position est que la vérité n’a pas changé : seules nos croyances à son sujet ont été corrigées. James décrit la situation autrement. L’astronomie de Ptolémée a été utile pendant des siècles et peut être dite vraie dans les limites de l’expérience d’alors, bien qu’elle soit fausse absolument. La vérité absolue, que plus aucune expérience ne modifierait, reste pour lui un idéal vers lequel nos vérités provisoires sont supposées converger."
       }
     ],
     "slug": "article-6eb6b04052a3257c41c5e7c4",
@@ -93,6 +139,81 @@
         },
         "title": "Internet Encyclopedia of Philosophy · Truth · Relevé documentaire du 22 décembre 2026",
         "url": ""
+      },
+      {
+        "edition": "web-525ce9ddcce13509 · 2026-12-26 · e13cd383ea2a4a93ddf2752bec0541a65612290e4b22955a6a332ec10882613c",
+        "id": "source-837b11bc04d8ba4110acb924",
+        "locator": "https://standardebooks.org/ebooks/william-james/pragmatism/text/chapter-6",
+        "policy": {
+          "attribution": "Pragmatism - Lecture VI: Pragmatism’s Conception of Truth · web-525ce9ddcce13509 · 2026-12-26 · e13cd383ea2a4a93ddf2752bec0541a65612290e4b22955a6a332ec10882613c",
+          "export": true,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "Pragmatism - Lecture VI: Pragmatism’s Conception of Truth · web-525ce9ddcce13509 · 2026-12-26 · e13cd383ea2a4a93ddf2752bec0541a65612290e4b22955a6a332ec10882613c",
+        "url": "https://standardebooks.org/ebooks/william-james/pragmatism/text/chapter-6"
+      },
+      {
+        "edition": "web-290d8338ad027de1 · 2026-12-26 · 52161d395b92fa0d5ded3be187431a5f5e4cbc3f01b0e1aed6f3ceff3ea26b14",
+        "id": "source-cbe444411b338b6911e44437",
+        "locator": "https://jfsowa.com/logic/tarski.htm",
+        "policy": {
+          "attribution": "The Semantic Conception of Truth · web-290d8338ad027de1 · 2026-12-26 · 52161d395b92fa0d5ded3be187431a5f5e4cbc3f01b0e1aed6f3ceff3ea26b14",
+          "export": true,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "The Semantic Conception of Truth · web-290d8338ad027de1 · 2026-12-26 · 52161d395b92fa0d5ded3be187431a5f5e4cbc3f01b0e1aed6f3ceff3ea26b14",
+        "url": "https://jfsowa.com/logic/tarski.htm"
+      },
+      {
+        "edition": "PMC6951471 · 2026-12-26 · eda620663681cad11e44f52c9e7830982c705ba0c5614813365e5d9d8f518888",
+        "id": "source-e7f96adaefb6c9cc111dd8ba",
+        "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC6951471.1/PMC6951471.1.xml",
+        "policy": {
+          "attribution": "Conservative deflationism? · PMC6951471 · 2026-12-26 · eda620663681cad11e44f52c9e7830982c705ba0c5614813365e5d9d8f518888",
+          "export": true,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "Conservative deflationism? · PMC6951471 · 2026-12-26 · eda620663681cad11e44f52c9e7830982c705ba0c5614813365e5d9d8f518888",
+        "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC6951471.1/PMC6951471.1.xml"
+      },
+      {
+        "edition": "web-c18b1dc4e685db12 · 2026-12-26 · cb9a45499f92309d2ffea5e3473162b6077b770df4864d3a11810797db6c5f4d",
+        "id": "source-8cc6ea6adc792fc873f426fe",
+        "locator": "https://standardebooks.org/ebooks/bertrand-russell/the-problems-of-philosophy/text/chapter-12",
+        "policy": {
+          "attribution": "The Problems of Philosophy - XII: Truth and Falsehood · web-c18b1dc4e685db12 · 2026-12-26 · cb9a45499f92309d2ffea5e3473162b6077b770df4864d3a11810797db6c5f4d",
+          "export": true,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "The Problems of Philosophy - XII: Truth and Falsehood · web-c18b1dc4e685db12 · 2026-12-26 · cb9a45499f92309d2ffea5e3473162b6077b770df4864d3a11810797db6c5f4d",
+        "url": "https://standardebooks.org/ebooks/bertrand-russell/the-problems-of-philosophy/text/chapter-12"
+      },
+      {
+        "edition": "web-f74d5d5409d9e529 · 2026-12-26 · 8c6c5577664621535a8681cdd438b2010f437be27e09e9e82c9924e7ed173893",
+        "id": "source-e481d15555e63e51f142164e",
+        "locator": "https://iep.utm.edu/truth/",
+        "policy": {
+          "attribution": "Truth | Internet Encyclopedia of Philosophy · web-f74d5d5409d9e529 · 2026-12-26 · 8c6c5577664621535a8681cdd438b2010f437be27e09e9e82c9924e7ed173893",
+          "export": true,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "Truth | Internet Encyclopedia of Philosophy · web-f74d5d5409d9e529 · 2026-12-26 · 8c6c5577664621535a8681cdd438b2010f437be27e09e9e82c9924e7ed173893",
+        "url": "https://iep.utm.edu/truth/"
       }
     ],
     "title": "Vérité",
@@ -105,7 +226,114 @@
       "id": "article-6eb6b04052a3257c41c5e7c4",
       "op": "correct",
       "revision": 1
+    },
+    {
+      "at": "2026-12-26T12:27:50+00:00",
+      "id": "article-6eb6b04052a3257c41c5e7c4",
+      "op": "correct",
+      "revision": 2
     }
   ],
-  "versions": []
+  "versions": [
+    {
+      "allowed": true,
+      "facts": [
+        {
+          "id": "measure",
+          "label": "Condition de vérité selon la théorie de la correspondance",
+          "reason": "",
+          "refs": [
+            "source-d1a799fc5b8f64c5d2b5736a"
+          ],
+          "status": "documented",
+          "value": "Accord avec la réalité"
+        }
+      ],
+      "id": "article-6eb6b04052a3257c41c5e7c4",
+      "kind": "subject",
+      "lang": "fr",
+      "lead": "En philosophie de la connaissance, s’interroger sur la vérité revient à poser deux questions. Qu’est-ce qui peut être vrai ou faux, et en quoi consiste le fait d’être vrai ? La première question concerne ce à quoi on attribue la vérité. La seconde donne lieu à des théories concurrentes.",
+      "leadRefs": [
+        "source-d1a799fc5b8f64c5d2b5736a",
+        "source-8afde8b6f7557be7d303c175"
+      ],
+      "policy": {
+        "attribution": "Vérité",
+        "export": false,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "published": true,
+      "relations": [
+        {
+          "kind": "related_to",
+          "label": "Connaissance",
+          "refs": [
+            "source-d1a799fc5b8f64c5d2b5736a",
+            "source-8afde8b6f7557be7d303c175"
+          ],
+          "target": "article-18b4f5d933e6965817dedc18"
+        }
+      ],
+      "revision": 1,
+      "sections": [
+        {
+          "heading": "Ce qui peut être vrai",
+          "id": "sec-1",
+          "refs": [
+            "source-d1a799fc5b8f64c5d2b5736a",
+            "source-8afde8b6f7557be7d303c175"
+          ],
+          "text": "Parmi les candidats figurent les phrases, les propositions qu’elles expriment et les croyances. « La porte est fermée » et « Cette porte est fermée » peuvent exprimer la même proposition si elles désignent la même porte au même moment."
+        },
+        {
+          "heading": "Deux théories",
+          "id": "sec-2",
+          "refs": [
+            "source-d1a799fc5b8f64c5d2b5736a",
+            "source-8afde8b6f7557be7d303c175"
+          ],
+          "text": "Selon la théorie de la correspondance, un énoncé est vrai si ce qu’il dit s’accorde avec la réalité. Dans une version de cette théorie, l’énoncé sur la porte est vrai si le fait correspondant existe. Cette condition de vérité porte sur l’énoncé lui-même, indépendamment du jugement qu’on porte sur sa vérité. Les théories de la cohérence expliquent la vérité par les rapports entre croyances dans un système donné. Elles doivent préciser quel système retenir et ce qu’exige la cohérence, généralement davantage que l’absence de contradiction."
+        }
+      ],
+      "slug": "article-6eb6b04052a3257c41c5e7c4",
+      "sources": [
+        {
+          "edition": "Relevé documentaire du 22 décembre 2026",
+          "id": "source-d1a799fc5b8f64c5d2b5736a",
+          "locator": "https://plato.stanford.edu/entries/truth/ — § 1.1 The correspondence theory et § 1.2 The coherence theory",
+          "policy": {
+            "attribution": "Stanford Encyclopedia of Philosophy · Truth · Relevé documentaire du 22 décembre 2026",
+            "export": false,
+            "quote": false,
+            "read": true,
+            "reference": true,
+            "revoked": false
+          },
+          "title": "Stanford Encyclopedia of Philosophy · Truth · Relevé documentaire du 22 décembre 2026",
+          "url": ""
+        },
+        {
+          "edition": "Relevé documentaire du 22 décembre 2026",
+          "id": "source-8afde8b6f7557be7d303c175",
+          "locator": "https://iep.utm.edu/truth/ — Introduction et discussion des porteurs de vérité, propositions et énoncés (§ 1 et § 2, What Sorts of Things are True (or False)?)",
+          "policy": {
+            "attribution": "Internet Encyclopedia of Philosophy · Truth · Relevé documentaire du 22 décembre 2026",
+            "export": false,
+            "quote": false,
+            "read": true,
+            "reference": true,
+            "revoked": false
+          },
+          "title": "Internet Encyclopedia of Philosophy · Truth · Relevé documentaire du 22 décembre 2026",
+          "url": ""
+        }
+      ],
+      "title": "Vérité",
+      "type": "Concept philosophique",
+      "variants": {}
+    }
+  ]
 }
