@@ -16,9 +16,10 @@
     "id": "article-924aef512777266211359d60",
     "kind": "subject",
     "lang": "fr",
-    "lead": "La Liberté guidant le peuple est une huile sur toile qu’Eugène Delacroix peint à Paris de septembre à décembre 1830. Son titre complet associe la figure allégorique de la Liberté à une journée précise, le 28 juillet 1830.",
+    "lead": "La Liberté guidant le peuple est une huile sur toile qu’Eugène Delacroix peint à Paris de septembre à décembre 1830. Son titre complet associe la figure allégorique de la Liberté à une journée précise, le 28 juillet 1830. Delacroix traite la révolution de Juillet comme un sujet de peinture d’histoire : il donne à une insurrection contemporaine la dimension d’une scène monumentale.",
     "leadRefs": [
-      "source-341a03daecd33177b5527f7f"
+      "source-341a03daecd33177b5527f7f",
+      "source-01af747346534abbfd53d7fc"
     ],
     "policy": {
       "attribution": "La Liberté guidant le peuple",
@@ -30,7 +31,7 @@
     },
     "published": true,
     "relations": [],
-    "revision": 1,
+    "revision": 2,
     "sections": [
       {
         "heading": "Une scène de barricade",
@@ -47,6 +48,37 @@
           "source-341a03daecd33177b5527f7f"
         ],
         "text": "Présenté au Salon de 1831, le tableau est acheté à l’artiste par l’État en août de la même année. Le tableau est transféré du musée du Luxembourg au Louvre en novembre 1874 et y est inscrit à l’inventaire en 1875."
+      },
+      {
+        "heading": "Les Trois Glorieuses",
+        "refs": [
+          "source-01af747346534abbfd53d7fc",
+          "source-4130973c67b632e8edf07bd1",
+          "source-fc4ed873383b33cdb26bc2c3"
+        ],
+        "text": "À Paris, le soulèvement des 27, 28 et 29 juillet 1830 répond aux ordonnances de Charles X, qui visent à supprimer la liberté de la presse et à modifier les règles électorales. Ces journées, dites les Trois Glorieuses, renversent le roi sans mettre fin à la monarchie : Louis-Philippe lui succède. La nouvelle Charte réserve le pouvoir exécutif au roi. Elle garantit aux Français le droit de publier et de faire imprimer leurs opinions dans le respect des lois et interdit de rétablir la censure."
+      },
+      {
+        "heading": "Une foule en mouvement",
+        "refs": [
+          "source-01af747346534abbfd53d7fc"
+        ],
+        "text": "La composition forme une pyramide : les corps étendus en occupent la base et les insurgés avancent vers le spectateur. À droite, devant la Liberté qui brandit le drapeau, un garçon s’avance, des pistolets à la main. Au loin, les tours de Notre-Dame situent l’action à Paris. Malika Dorbani-Bouabdellah relève cependant que Delacroix a peint les tours dans une orientation inexacte et que les maisons figurées entre la cathédrale et la Seine sont imaginaires."
+      },
+      {
+        "heading": "Les signes de la Liberté",
+        "refs": [
+          "source-01af747346534abbfd53d7fc",
+          "source-4130973c67b632e8edf07bd1"
+        ],
+        "text": "Le bonnet phrygien rappelle la Révolution française et ses sans-culottes, les militants populaires. Malika Dorbani-Bouabdellah rapproche le vêtement de la Liberté des drapés antiques et associe sa nudité aux figures ailées de la Victoire. Le fusil, en revanche, inscrit la figure dans le présent de l’insurrection. Le drapeau qu’elle lève ne relève pas seulement de l’allégorie : écarté sous la Restauration au profit du blanc royal, le tricolore réapparaît sur les barricades de Juillet et Louis-Philippe accepte son retour."
+      },
+      {
+        "heading": "Une figure qui dérange",
+        "refs": [
+          "source-01af747346534abbfd53d7fc"
+        ],
+        "text": "Malika Dorbani-Bouabdellah relève que la pilosité visible sous le bras levé de la Liberté a été jugée vulgaire. Sa notice oppose ce détail à l’idéal pictural d’une peau lisse. Elle décrit par ailleurs la Liberté comme une femme du peuple. Plus largement, l’historienne rapporte que la critique a rejeté le tableau et relie cet accueil à l’écart entre le réalisme de Delacroix et les conventions picturales de l’époque."
       }
     ],
     "slug": "article-924aef512777266211359d60",
@@ -65,19 +97,143 @@
         },
         "title": "Musée du Louvre, « Le 28 juillet 1830. La Liberté guidant le peuple » · Relevé documentaire du 21 décembre 2026",
         "url": ""
+      },
+      {
+        "edition": "web-e41403544027279d · 2026-12-26 · 8571ad8a5a8503854f271a9c06242d3b02680e7dc6de0c55150cae4512061219",
+        "id": "source-01af747346534abbfd53d7fc",
+        "locator": "https://histoire-image.org/etudes/liberte-guidant-peuple-eugene-delacroix",
+        "policy": {
+          "attribution": "La Liberté guidant le peuple d’Eugène Delacroix - Histoire analysée en images et œuvres d’art | http://histoire-image.org/ · web-e41403544027279d · 2026-12-26 · 8571ad8a5a8503854f271a9c06242d3b02680e7dc6de0c55150cae4512061219",
+          "export": true,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "La Liberté guidant le peuple d’Eugène Delacroix - Histoire analysée en images et œuvres d’art | http://histoire-image.org/ · web-e41403544027279d · 2026-12-26 · 8571ad8a5a8503854f271a9c06242d3b02680e7dc6de0c55150cae4512061219",
+        "url": "https://histoire-image.org/etudes/liberte-guidant-peuple-eugene-delacroix"
+      },
+      {
+        "edition": "web-681cd6468a7000a9 · 2026-12-26 · 97c8db23ebda0dafd00afafde5b1ae8103609e69cc1d3747fcb35614f9fa9a56",
+        "id": "source-4130973c67b632e8edf07bd1",
+        "locator": "https://www.elysee.fr/la-presidence/le-drapeau-francais",
+        "policy": {
+          "attribution": "Le drapeau français | Élysée · web-681cd6468a7000a9 · 2026-12-26 · 97c8db23ebda0dafd00afafde5b1ae8103609e69cc1d3747fcb35614f9fa9a56",
+          "export": true,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "Le drapeau français | Élysée · web-681cd6468a7000a9 · 2026-12-26 · 97c8db23ebda0dafd00afafde5b1ae8103609e69cc1d3747fcb35614f9fa9a56",
+        "url": "https://www.elysee.fr/la-presidence/le-drapeau-francais"
+      },
+      {
+        "edition": "web-d7f7009d3b3f4841 · 2026-12-26 · d221031558d90b2e6d8b567adb4f6e13d9e0c59fe7d376cd899c58d85f8fcf19",
+        "id": "source-fc4ed873383b33cdb26bc2c3",
+        "locator": "https://fr.wikisource.org/wiki/Charte_constitutionnelle_du_14_ao%C3%BBt_1830",
+        "policy": {
+          "attribution": "Charte constitutionnelle du 14 août 1830 - Wikisource · web-d7f7009d3b3f4841 · 2026-12-26 · d221031558d90b2e6d8b567adb4f6e13d9e0c59fe7d376cd899c58d85f8fcf19",
+          "export": true,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "Charte constitutionnelle du 14 août 1830 - Wikisource · web-d7f7009d3b3f4841 · 2026-12-26 · d221031558d90b2e6d8b567adb4f6e13d9e0c59fe7d376cd899c58d85f8fcf19",
+        "url": "https://fr.wikisource.org/wiki/Charte_constitutionnelle_du_14_ao%C3%BBt_1830"
       }
     ],
     "title": "La Liberté guidant le peuple",
     "type": "Culture et arts",
     "variants": {}
   },
-  "versions": [],
+  "versions": [
+    {
+      "allowed": true,
+      "facts": [
+        {
+          "id": "measure",
+          "label": "Numéro d’inventaire",
+          "reason": "",
+          "refs": [
+            "source-341a03daecd33177b5527f7f"
+          ],
+          "status": "documented",
+          "value": "RF 129"
+        }
+      ],
+      "id": "article-924aef512777266211359d60",
+      "kind": "subject",
+      "lang": "fr",
+      "lead": "La Liberté guidant le peuple est une huile sur toile qu’Eugène Delacroix peint à Paris de septembre à décembre 1830. Son titre complet associe la figure allégorique de la Liberté à une journée précise, le 28 juillet 1830.",
+      "leadRefs": [
+        "source-341a03daecd33177b5527f7f"
+      ],
+      "policy": {
+        "attribution": "La Liberté guidant le peuple",
+        "export": false,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "published": true,
+      "relations": [],
+      "revision": 1,
+      "sections": [
+        {
+          "heading": "Une scène de barricade",
+          "id": "sec-1",
+          "refs": [
+            "source-341a03daecd33177b5527f7f"
+          ],
+          "text": "Le Louvre répertorie aussi le tableau sous le titre Une Barricade, qui désigne le cadre de la scène où la Liberté mène le peuple. La toile mesure 2,60 m de haut sur 3,25 m de large, et Delacroix l’a signée et datée en rouge à droite, à mi-hauteur."
+        },
+        {
+          "heading": "Du Salon au Louvre",
+          "id": "sec-2",
+          "refs": [
+            "source-341a03daecd33177b5527f7f"
+          ],
+          "text": "Présenté au Salon de 1831, le tableau est acheté à l’artiste par l’État en août de la même année. Le tableau est transféré du musée du Luxembourg au Louvre en novembre 1874 et y est inscrit à l’inventaire en 1875."
+        }
+      ],
+      "slug": "article-924aef512777266211359d60",
+      "sources": [
+        {
+          "edition": "Relevé documentaire du 21 décembre 2026",
+          "id": "source-341a03daecd33177b5527f7f",
+          "locator": "https://collections.louvre.fr/ark:/53355/cl010065872 — Numéro d’inventaire, Dénomination / Titre, Inscriptions, Caractéristiques matérielles et Données historiques",
+          "policy": {
+            "attribution": "Musée du Louvre, « Le 28 juillet 1830. La Liberté guidant le peuple » · Relevé documentaire du 21 décembre 2026",
+            "export": false,
+            "quote": false,
+            "read": true,
+            "reference": true,
+            "revoked": false
+          },
+          "title": "Musée du Louvre, « Le 28 juillet 1830. La Liberté guidant le peuple » · Relevé documentaire du 21 décembre 2026",
+          "url": ""
+        }
+      ],
+      "title": "La Liberté guidant le peuple",
+      "type": "Culture et arts",
+      "variants": {}
+    }
+  ],
   "history": [
     {
       "at": "2026-12-21T14:12:06+00:00",
       "id": "article-924aef512777266211359d60",
       "op": "correct",
       "revision": 1
+    },
+    {
+      "at": "2026-12-26T06:53:01+00:00",
+      "id": "article-924aef512777266211359d60",
+      "op": "correct",
+      "revision": 2
     }
   ]
 }
