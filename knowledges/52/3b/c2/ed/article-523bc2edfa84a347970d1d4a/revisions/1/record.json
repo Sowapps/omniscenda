@@ -1,0 +1,90 @@
+{
+  "allowed": true,
+  "facts": [
+    {
+      "id": "measure",
+      "label": "Date d’entrée en vigueur des Articles de la Confédération",
+      "reason": "",
+      "refs": [
+        "source-192e12df547da819f3d221df"
+      ],
+      "status": "documented",
+      "value": "1781-03-01"
+    }
+  ],
+  "id": "article-523bc2edfa84a347970d1d4a",
+  "kind": "subject",
+  "lang": "fr",
+  "lead": "Les Articles de la Confédération constituent la première constitution des États-Unis et organisent l’union des treize États. Le Congrès continental les adopte le 15 novembre 1777, mais leur entrée en vigueur dépend de la ratification de tous les États.",
+  "leadRefs": [
+    "source-192e12df547da819f3d221df",
+    "source-479d757e49a4fd4a0b644122"
+  ],
+  "policy": {
+    "attribution": "Articles de la Confédération des États-Unis (1777–1789)",
+    "export": false,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "relations": [],
+  "revision": 1,
+  "sections": [
+    {
+      "heading": "Une voix par État",
+      "id": "sec-1",
+      "refs": [
+        "source-192e12df547da819f3d221df",
+        "source-479d757e49a4fd4a0b644122"
+      ],
+      "text": "Le Maryland achève la ratification le 1er mars 1781, ce qui met le texte en vigueur. Chaque État conserve sa souveraineté et les pouvoirs qu’il n’a pas expressément délégués. Au Congrès, chaque État dispose d’une voix, quelle que soit sa population."
+    },
+    {
+      "heading": "Les limites du pouvoir commun",
+      "id": "sec-2",
+      "refs": [
+        "source-192e12df547da819f3d221df",
+        "source-479d757e49a4fd4a0b644122"
+      ],
+      "text": "Le gouvernement commun ne peut pas lever d’impôts et dispose de moyens limités pour régler les différends commerciaux entre États. En 1787, une convention se réunit à Philadelphie pour réviser les Articles, puis élabore un nouveau cadre de gouvernement. La nouvelle Constitution remplace les Articles en 1789."
+    }
+  ],
+  "slug": "article-523bc2edfa84a347970d1d4a",
+  "sources": [
+    {
+      "edition": "Relevé documentaire du 21 décembre 2026",
+      "id": "source-192e12df547da819f3d221df",
+      "locator": "https://www.archives.gov/milestone-documents/articles-of-confederation — Notice, paragraphes sur l’adoption, la ratification, les limites du Congrès et la convention de 1787",
+      "policy": {
+        "attribution": "National Archives and Records Administration — Articles of Confederation (1777) · Relevé documentaire du 21 décembre 2026",
+        "export": false,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "National Archives and Records Administration — Articles of Confederation (1777) · Relevé documentaire du 21 décembre 2026",
+      "url": ""
+    },
+    {
+      "edition": "Relevé documentaire du 21 décembre 2026",
+      "id": "source-479d757e49a4fd4a0b644122",
+      "locator": "https://www.archives.gov/milestone-documents/articles-of-confederation — Transcript, articles II et V",
+      "policy": {
+        "attribution": "National Archives and Records Administration — Articles of Confederation (1777) · Relevé documentaire du 21 décembre 2026",
+        "export": false,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "National Archives and Records Administration — Articles of Confederation (1777) · Relevé documentaire du 21 décembre 2026",
+      "url": ""
+    }
+  ],
+  "title": "Articles de la Confédération des États-Unis (1777–1789)",
+  "type": "Document historique",
+  "variants": {}
+}

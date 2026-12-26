@@ -1,6 +1,6 @@
 # Articles de la Confédération des États-Unis (1777–1789)
 
-[Catalogue](../../../../../README.md) · [Histoire](../../../../../navigation/histoire/README.md) · [Textes fondateurs](../../../../../navigation/histoire/textes-fondateurs.md)
+Archive du dépôt · Version 1 · [Version actuelle](../../README.md)
 
 Les Articles de la Confédération constituent la première constitution des États-Unis et organisent l’union des treize États. Le Congrès continental les adopte le 15 novembre 1777, mais leur entrée en vigueur dépend de la ratification de tous les États. 〔1, 2〕
 
@@ -20,8 +20,3 @@ Le gouvernement commun ne peut pas lever d’impôts et dispose de moyens limit�
 
 1. National Archives and Records Administration — Articles of Confederation (1777) · Relevé documentaire du 21 décembre 2026 — https://www.archives.gov/milestone-documents/articles-of-confederation — Notice, paragraphes sur l’adoption, la ratification, les limites du Congrès et la convention de 1787
 2. National Archives and Records Administration — Articles of Confederation (1777) · Relevé documentaire du 21 décembre 2026 — https://www.archives.gov/milestone-documents/articles-of-confederation — Transcript, articles II et V
-
-## Versions et données
-
-- [Fiche structurée (JSON)](record.json)
-- [Historique (JSON)](history.json)
