@@ -1,0 +1,108 @@
+{
+  "allowed": true,
+  "facts": [
+    {
+      "id": "measure",
+      "label": "Profondeur maximale selon Park Facts",
+      "reason": "",
+      "refs": [
+        "source-6953641959ce7b7b1f11566f"
+      ],
+      "status": "documented",
+      "value": "131 m"
+    }
+  ],
+  "id": "article-0b1bdfa93e4aee6ca8201758",
+  "kind": "subject",
+  "lang": "fr",
+  "lead": "Le lac Yellowstone est un lac naturel situé dans le sud-est du parc national de Yellowstone. La rivière Yellowstone le traverse après avoir pris naissance au-delà de la limite sud-est du parc.",
+  "leadRefs": [
+    "source-6953641959ce7b7b1f11566f",
+    "source-51bcaeead89fad796499ad1e",
+    "source-1f8500061592b153156ffcdb"
+  ],
+  "policy": {
+    "attribution": "Lac Yellowstone",
+    "export": false,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "relations": [],
+  "revision": 1,
+  "sections": [
+    {
+      "heading": "Dimensions du bassin",
+      "id": "sec-1",
+      "refs": [
+        "source-6953641959ce7b7b1f11566f",
+        "source-51bcaeead89fad796499ad1e",
+        "source-1f8500061592b153156ffcdb"
+      ],
+      "text": "Le lac couvre environ 341 km² et s’étend sur 32 km du nord au sud. La fiche statistique Park Facts donne 131 m de profondeur maximale et 42 m de profondeur moyenne. La notice de Sedge Bay donne environ 125 m et 43 m respectivement. Ces deux publications ne précisent pas la cause de ces écarts."
+    },
+    {
+      "heading": "Eaux froides et activité hydrothermale",
+      "id": "sec-2",
+      "refs": [
+        "source-6953641959ce7b7b1f11566f",
+        "source-51bcaeead89fad796499ad1e",
+        "source-1f8500061592b153156ffcdb"
+      ],
+      "text": "À la fin de l’été, les eaux se répartissent en couches, les plus profondes étant plus froides que la couche de surface. Dans le secteur de West Thumb, des sources chaudes et des geysers se déversent dans les eaux froides du lac."
+    }
+  ],
+  "slug": "article-0b1bdfa93e4aee6ca8201758",
+  "sources": [
+    {
+      "edition": "Relevé documentaire du 21 décembre 2026",
+      "id": "source-6953641959ce7b7b1f11566f",
+      "locator": "https://www.nps.gov/yell/planyourvisit/parkfacts.htm — Rubrique « Yellowstone Lake » de la fiche mise à jour le 18 avril 2025",
+      "policy": {
+        "attribution": "National Park Service, Park Facts · Relevé documentaire du 21 décembre 2026",
+        "export": false,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "National Park Service, Park Facts · Relevé documentaire du 21 décembre 2026",
+      "url": ""
+    },
+    {
+      "edition": "Relevé documentaire du 21 décembre 2026",
+      "id": "source-51bcaeead89fad796499ad1e",
+      "locator": "https://www.nps.gov/places/000/yellowstone-lake-sedge-bay.htm — Paragraphe descriptif avant « Swimming and Soaking », puis début de cette rubrique, fiche mise à jour le 3 décembre 2024",
+      "policy": {
+        "attribution": "National Park Service, Yellowstone Lake - Sedge Bay · Relevé documentaire du 21 décembre 2026",
+        "export": false,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "National Park Service, Yellowstone Lake - Sedge Bay · Relevé documentaire du 21 décembre 2026",
+      "url": ""
+    },
+    {
+      "edition": "Relevé documentaire du 21 décembre 2026",
+      "id": "source-1f8500061592b153156ffcdb",
+      "locator": "https://www.nps.gov/yell/planyourvisit/brochure-text.htm — Sections « West Thumb » et « Map of Yellowstone », description de la carte",
+      "policy": {
+        "attribution": "National Park Service, Park Brochure - Text Only · Relevé documentaire du 21 décembre 2026",
+        "export": false,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "National Park Service, Park Brochure - Text Only · Relevé documentaire du 21 décembre 2026",
+      "url": ""
+    }
+  ],
+  "title": "Lac Yellowstone",
+  "type": "Lac",
+  "variants": {}
+}
