@@ -1,6 +1,6 @@
 # Témoignage en épistémologie
 
-[Catalogue](../../../../../README.md) · [Philosophie](../../../../../navigation/philosophie/README.md) · [Épistémologie](../../../../../navigation/philosophie/epistemologie.md)
+Archive du dépôt · Version 1 · [Version actuelle](../../README.md)
 
 En philosophie de la connaissance, le témoignage est une source de connaissance qui consiste à apprendre quelque chose en s’appuyant sur ce qu’une autre personne affirme. L’affirmation peut être transmise par la parole ou par l’écrit, dans les échanges ordinaires comme dans un cadre judiciaire. 〔1, 2〕
 
@@ -23,9 +23,4 @@ Selon l’approche réductionniste, il faut des raisons positives de juger le t�
 
 ## Articles liés
 
-- [Épistémologie](../../../../../e5/af/af/fd/article-e5afaffd0551d0afc7bc01d5/README.md)
-
-## Versions et données
-
-- [Fiche structurée (JSON)](record.json)
-- [Historique (JSON)](history.json)
+- [Épistémologie](../../../../../../../e5/af/af/fd/article-e5afaffd0551d0afc7bc01d5/README.md)

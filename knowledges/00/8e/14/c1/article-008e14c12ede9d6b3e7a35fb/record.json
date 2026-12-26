@@ -15,10 +15,12 @@
   "id": "article-008e14c12ede9d6b3e7a35fb",
   "kind": "subject",
   "lang": "fr",
-  "lead": "En philosophie de la connaissance, le témoignage est une source de connaissance qui consiste à apprendre quelque chose en s’appuyant sur ce qu’une autre personne affirme. L’affirmation peut être transmise par la parole ou par l’écrit, dans les échanges ordinaires comme dans un cadre judiciaire.",
+  "lead": "En philosophie de la connaissance, le témoignage est une source de connaissance qui consiste à apprendre quelque chose en s’appuyant sur ce qu’une autre personne affirme. L’affirmation peut être transmise par la parole ou par l’écrit, dans les échanges ordinaires comme dans un cadre judiciaire. Les philosophes se demandent notamment si l’auditeur doit avoir vérifié la fiabilité de celui qui parle, et si ce dernier doit lui-même savoir ce qu’il affirme. Ils étudient aussi les préjugés qui peuvent priver une personne du crédit qu’elle mérite.",
   "leadRefs": [
     "source-7d3ef191428e1b7ee25d844a",
-    "source-206cd48258574f7257890c1d"
+    "source-206cd48258574f7257890c1d",
+    "source-e709a5e515952cd24633c2e6",
+    "source-ae7439c49f7f7cf0c2079dbd"
   ],
   "policy": {
     "attribution": "Témoignage en épistémologie",
@@ -40,7 +42,7 @@
       "target": "article-e5afaffd0551d0afc7bc01d5"
     }
   ],
-  "revision": 1,
+  "revision": 2,
   "sections": [
     {
       "heading": "Apprendre par autrui",
@@ -59,6 +61,44 @@
         "source-206cd48258574f7257890c1d"
       ],
       "text": "Selon l’approche réductionniste, il faut des raisons positives de juger le témoignage fiable, qui ne reposent pas en dernier ressort sur le seul témoignage. Selon l’approche non réductionniste, on peut accepter une affirmation par défaut tant qu’aucune raison de douter ne reste sans réponse. Un indice que le passager a confondu deux trains compte donc dans les deux approches. Des positions intermédiaires existent."
+    },
+    {
+      "heading": "Hume et Reid, aux origines du débat",
+      "refs": [
+        "source-e709a5e515952cd24633c2e6",
+        "source-b6c4e780381269f5993d2e25"
+      ],
+      "text": "L’Internet Encyclopedia of Philosophy situe les premières formulations claires des deux approches chez David Hume, en 1748, et chez Thomas Reid, en 1764.\n\nPour Hume, aucun raisonnement n’est plus courant ni plus utile à la vie humaine que celui qui s’appuie sur le témoignage. Mais notre assurance vient uniquement de l’expérience : nous avons observé que les gens disent souvent vrai et que les faits s’accordent d’ordinaire avec leurs récits. Cette confiance varie donc selon les cas. Hume cite des motifs de soupçon : des témoins qui se contredisent, qui sont peu nombreux ou de réputation douteuse, qui ont intérêt à ce qu’ils affirment, qui hésitent ou qui, au contraire, affirment avec trop de véhémence.\n\nReid, dont l’encyclopédie cite le texte, répond que si la confiance naissait du raisonnement et de l’expérience, elle devrait grandir avec eux. Or il la juge plus forte dans l’enfance, puis limitée par l’expérience. Il y voit une disposition naturelle, qui nous fait croire autrui à bon droit avant même que nous ayons pu vérifier sa fiabilité. Hume est ainsi le précurseur de l’approche réductionniste, et Reid celui de l’approche non réductionniste."
+    },
+    {
+      "heading": "Les objections adressées à chaque approche",
+      "refs": [
+        "source-e709a5e515952cd24633c2e6",
+        "source-0a5b37b3f67e4646cfd82f5f"
+      ],
+      "text": "La principale difficulté du réductionnisme tient à l’étendue des vérifications qu’il semble exiger. Selon une objection développée notamment par le philosophe Coady, ce qui passe pour une confirmation des témoignages repose en grande partie sur d’autres témoignages. Nos observations personnelles seraient alors trop peu nombreuses pour fonder la confiance générale que nous accordons à autrui. Un défenseur du réductionnisme, Shogenji, répond en 2006 que l’expérience qui permet à un enfant de comprendre ce qu’on lui dit lui donne en même temps des raisons personnelles de juger les témoignages généralement crédibles.\n\nL’approche non réductionniste est, elle, accusée d’encourager la crédulité, c’est-à-dire une confiance accordée sans surveiller les signes qui devraient alerter. Cette critique est notamment celle d’Elizabeth Fricker, à ne pas confondre avec Miranda Fricker, dont il sera question plus loin. Dans un texte de 1994, « Against Gullibility » (« Contre la crédulité »), elle soutient que l’auditeur a le devoir de surveiller ces signes. Selon elle, ceux qui défendent un droit de croire autrui par défaut doivent renoncer à exiger cette vigilance.\n\nGoldberg et Henderson répliquent en 2005 que l’approche non réductionniste peut, elle aussi, demander à l’auditeur de rester attentif à ces signes. Elizabeth Fricker leur a répondu à son tour. À première vue, note l’Internet Encyclopedia of Philosophy, leur différend porte surtout sur le nom à donner à une théorie qui impose une telle vigilance.\n\nUne question de fond continue d’opposer les deux approches : que faut-il penser lorsque rien ne permet de juger la personne fiable ou non ? Les réponses présentées ici n’ont pas mis fin au débat."
+    },
+    {
+      "heading": "Faut-il savoir pour transmettre un savoir ?",
+      "refs": [
+        "source-e709a5e515952cd24633c2e6"
+      ],
+      "text": "Une seconde question porte sur la personne qui témoigne. Selon plusieurs auteurs, l’auditeur ne peut acquérir une connaissance que si celui qui parle la possède déjà. Le témoignage ferait alors passer un savoir d’une personne à une autre, sans en créer.\n\nLa philosophe Jennifer Lackey a contesté cette idée par un exemple imaginé. Une enseignante de biologie ne croit pas à la leçon sur l’évolution qu’elle donne, mais elle l’expose fidèlement parce que les autorités scolaires l’exigent. Pour Lackey, les élèves savent ce que dit la leçon, alors que leur enseignante, faute d’y croire, ne le sait pas.\n\nL’exemple reste discuté. Robert Audi doute que les élèves acquièrent ainsi une connaissance, car ils se fient à une personne prête à les tromper pour garder son emploi. Une autre réponse consiste à dire que le véritable témoin est l’autorité scolaire, qui connaît la leçon, et que l’enseignante n’en est que le relais. L’enjeu est de savoir ce qui compte le plus : ce que sait la personne qui parle, ou la fiabilité de ce qu’elle transmet."
+    },
+    {
+      "heading": "Ce que montrent des expériences",
+      "refs": [
+        "source-22adeade93ce878ff7301c82",
+        "source-2b19a2336dde91068a633144"
+      ],
+      "text": "Des psychologues étudient comment la confiance s’exerce en pratique. Une étude intitulée « Retrospective inferences in selective trust » examine si de jeunes enfants savent réévaluer après coup ce qu’on leur a dit. Des enfants de 5 ans entendaient deux personnes donner le même nom inconnu à deux objets différents. Ils découvraient ensuite laquelle nommait correctement les choses. Ils ont alors retenu la réponse de la personne fiable plus souvent que ne le voudrait le hasard. L’expérience porte sur des noms d’objets et ne dit pas comment ces enfants jugeraient d’autres affirmations.\n\nUne autre étude, « Eyewitness accuracy and retrieval effort », porte sur l’exactitude des témoins oculaires et sur l’effort qu’ils font pour se souvenir. Ses participants ont été interrogés après une vidéo montrant un délit mis en scène, puis deux semaines plus tard. Dans l’ensemble, ils se disaient plus sûrs de leurs souvenirs exacts que de leurs souvenirs erronés. Mais chez ceux qui s’étaient remémoré la scène à plusieurs reprises entre-temps, l’assurance avait augmenté pour les souvenirs erronés. L’assurance d’un témoin est donc un indice, pas une preuve.\n\nLes auteurs invitent à la prudence. Ils n’ont pas observé l’oubli qui se produit habituellement avec le temps, si bien que leurs résultats pourraient ne pas valoir pour les situations courantes. Ils jugent aussi plausible qu’un délai plus long et des répétitions plus nombreuses finissent par supprimer le lien entre assurance et exactitude.\n\nCes résultats décrivent des comportements et des souvenirs. Ils ne tranchent pas, à eux seuls, la question philosophique de savoir quand il est légitime de croire autrui."
+    },
+    {
+      "heading": "Quand un préjugé prive de crédit",
+      "refs": [
+        "source-ae7439c49f7f7cf0c2079dbd"
+      ],
+      "text": "On peut se tromper en croyant trop facilement, mais aussi en refusant à tort de croire. En 2007, la philosophe Miranda Fricker a donné un nom à une forme de ce second tort : l’injustice testimoniale. Elle se produit lorsqu’un préjugé conduit l’auditeur à accorder à une personne moins de crédit qu’elle n’en mérite. Dans les cas que Miranda Fricker juge centraux, ce préjugé vise l’identité sociale de la personne, par exemple son genre.\n\nElle l’illustre par une fiction, The Talented Mr. Ripley. Marge Sherwood soupçonne avec raison Ripley d’être impliqué dans la mort de Dickie. Herbert Greenleaf écarte ses propos, car il la perçoit, sous l’effet de préjugés de genre, comme une femme trop émotive pour voir les faits.\n\nLa personne qui parle peut subir deux torts. Le principal est d’être lésée en tant que sujet de connaissance, c’est-à-dire comme quelqu’un qui sait et peut informer autrui. Le second en découle : elle peut perdre confiance en son propre jugement. L’auditeur y perd aussi : dans cet exemple, il passe à côté d’une information exacte.\n\nUne simple erreur d’appréciation, sans préjugé, ne constitue pas une telle injustice selon Miranda Fricker. Son analyse a été prolongée et critiquée, notamment parce qu’elle place au centre le manque de crédit plutôt que l’excès de crédit."
     }
   ],
   "slug": "article-008e14c12ede9d6b3e7a35fb",
@@ -92,6 +132,96 @@
       },
       "title": "Stanford Encyclopedia of Philosophy · Epistemological Problems of Testimony · Relevé documentaire du 22 décembre 2026",
       "url": ""
+    },
+    {
+      "edition": "web-b1f02681c99a7a2e · 2026-12-26 · 045cf2ec874357dc6054eb2b46f98741e363bf88e3cf4b77cdcbfbbc4ad94f73",
+      "id": "source-e709a5e515952cd24633c2e6",
+      "locator": "https://iep.utm.edu/ep-testi/",
+      "policy": {
+        "attribution": "Epistemology of Testimony | Internet Encyclopedia of Philosophy · web-b1f02681c99a7a2e · 2026-12-26 · 045cf2ec874357dc6054eb2b46f98741e363bf88e3cf4b77cdcbfbbc4ad94f73",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Epistemology of Testimony | Internet Encyclopedia of Philosophy · web-b1f02681c99a7a2e · 2026-12-26 · 045cf2ec874357dc6054eb2b46f98741e363bf88e3cf4b77cdcbfbbc4ad94f73",
+      "url": "https://iep.utm.edu/ep-testi/"
+    },
+    {
+      "edition": "web-ec2e9848ccf0596f · 2026-12-26 · 0ae0a33616a109f80a4f324f4a6a09de6dfe9347b6818ad398908ac27dfe4f34",
+      "id": "source-ae7439c49f7f7cf0c2079dbd",
+      "locator": "https://iep.utm.edu/epistemic-injustice/",
+      "policy": {
+        "attribution": "Epistemic Injustice | Internet Encyclopedia of Philosophy · web-ec2e9848ccf0596f · 2026-12-26 · 0ae0a33616a109f80a4f324f4a6a09de6dfe9347b6818ad398908ac27dfe4f34",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Epistemic Injustice | Internet Encyclopedia of Philosophy · web-ec2e9848ccf0596f · 2026-12-26 · 0ae0a33616a109f80a4f324f4a6a09de6dfe9347b6818ad398908ac27dfe4f34",
+      "url": "https://iep.utm.edu/epistemic-injustice/"
+    },
+    {
+      "edition": "web-79bb4821f98ce898 · 2026-12-26 · cadad7920c7a3bd6dc8148a7972f03490aac422eb0c8454a0cdb499e9c3255c0",
+      "id": "source-b6c4e780381269f5993d2e25",
+      "locator": "https://www.gutenberg.org/files/9662/9662-h/9662-h.htm",
+      "policy": {
+        "attribution": "The Project Gutenberg eBook of An Enquiry Concerning Human Understanding, by David Hume. · web-79bb4821f98ce898 · 2026-12-26 · cadad7920c7a3bd6dc8148a7972f03490aac422eb0c8454a0cdb499e9c3255c0",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "The Project Gutenberg eBook of An Enquiry Concerning Human Understanding, by David Hume. · web-79bb4821f98ce898 · 2026-12-26 · cadad7920c7a3bd6dc8148a7972f03490aac422eb0c8454a0cdb499e9c3255c0",
+      "url": "https://www.gutenberg.org/files/9662/9662-h/9662-h.htm"
+    },
+    {
+      "edition": "web-0d5c771fec41751b · 2026-12-26 · d9185f9d01b790124d8970da4cd54d7d95b37b825aaef9246b951578b7c2e2cb",
+      "id": "source-0a5b37b3f67e4646cfd82f5f",
+      "locator": "https://en.wikipedia.org/wiki/Elizabeth_Fricker",
+      "policy": {
+        "attribution": "Elizabeth Fricker - Wikipedia · web-0d5c771fec41751b · 2026-12-26 · d9185f9d01b790124d8970da4cd54d7d95b37b825aaef9246b951578b7c2e2cb",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Elizabeth Fricker - Wikipedia · web-0d5c771fec41751b · 2026-12-26 · d9185f9d01b790124d8970da4cd54d7d95b37b825aaef9246b951578b7c2e2cb",
+      "url": "https://en.wikipedia.org/wiki/Elizabeth_Fricker"
+    },
+    {
+      "edition": "PMC7062051 · 2026-12-26 · 2da73946cc33bf5f4d2ae18ef7dcb4aaee6267dc1af5a9b8c6ea12ee06541ec3",
+      "id": "source-22adeade93ce878ff7301c82",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC7062051.1/PMC7062051.1.xml",
+      "policy": {
+        "attribution": "Retrospective inferences in selective trust · PMC7062051 · 2026-12-26 · 2da73946cc33bf5f4d2ae18ef7dcb4aaee6267dc1af5a9b8c6ea12ee06541ec3",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Retrospective inferences in selective trust · PMC7062051 · 2026-12-26 · 2da73946cc33bf5f4d2ae18ef7dcb4aaee6267dc1af5a9b8c6ea12ee06541ec3",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC7062051.1/PMC7062051.1.xml"
+    },
+    {
+      "edition": "PMC9451081 · 2026-12-26 · 5aa10f30d5e11546622872f9604131a901c538c89fdd6f800c05fc49fceb6c5b",
+      "id": "source-2b19a2336dde91068a633144",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC9451081.1/PMC9451081.1.xml",
+      "policy": {
+        "attribution": "Eyewitness accuracy and retrieval effort: Effects of time and repetition · PMC9451081 · 2026-12-26 · 5aa10f30d5e11546622872f9604131a901c538c89fdd6f800c05fc49fceb6c5b",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Eyewitness accuracy and retrieval effort: Effects of time and repetition · PMC9451081 · 2026-12-26 · 5aa10f30d5e11546622872f9604131a901c538c89fdd6f800c05fc49fceb6c5b",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC9451081.1/PMC9451081.1.xml"
     }
   ],
   "title": "Témoignage en épistémologie",
