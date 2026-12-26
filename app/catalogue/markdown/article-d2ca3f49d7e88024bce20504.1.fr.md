@@ -1,6 +1,6 @@
 # Treizième amendement à la Constitution des États-Unis, ratifié en 1865
 
-[Catalogue](../../../../../README.md) · [Histoire](../../../../../navigation/histoire/README.md) · [Actes juridiques](../../../../../navigation/histoire/actes-juridiques.md)
+Archive du dépôt · Version 1 · [Version actuelle](../../README.md)
 
 Ratifié en 1865, le treizième amendement abolit l’esclavage aux États-Unis. Il donne à l’abolition une portée nationale après la proclamation d’émancipation de 1863, qui visait les territoires désignés comme étant en rébellion. 〔1〕
 
@@ -19,8 +19,3 @@ La première section interdit l’esclavage et la servitude involontaire partout
 ## Sources
 
 1. National Archives and Records Administration — 13th Amendment to the U.S. Constitution: Abolition of Slavery (1865) · Relevé documentaire du 21 décembre 2026 — https://www.archives.gov/milestone-documents/13th-amendment — Notice, chronologie précédant Teach with this document, et Transcript, sections 1 et 2 et mention finale
-
-## Versions et données
-
-- [Fiche structurée (JSON)](record.json)
-- [Historique (JSON)](history.json)
