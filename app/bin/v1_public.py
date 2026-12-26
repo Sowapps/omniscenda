@@ -8,6 +8,7 @@ import sqlite3
 import subprocess
 import sys
 import time
+from urllib.parse import quote
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from v1_core import Context, Problem, canonical, digest, identifier, installed_reading, require
@@ -460,7 +461,8 @@ def snapshot(home):
     home = instance_path(home)
     path = sqlite_path(home / "application.sqlite")
     require(path.is_file() and not path.is_symlink() and path.stat().st_nlink == 1, "Invalid instance.")
-    db = sqlite3.connect(path.as_uri() + "?mode=ro", uri=True, isolation_level=None, timeout=3)
+    # Path.as_uri() loads the whole network library, a quarter of this step.
+    db = sqlite3.connect("file://" + quote(str(path)) + "?mode=ro", uri=True, isolation_level=None, timeout=3)
     try:
         db.execute("BEGIN")
         ctx = Context(db, home, {"id": "reader"}, "R02", now=int(time.time()))
