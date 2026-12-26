@@ -28,6 +28,16 @@ class Rules(unittest.TestCase):
         for name, text in {**standard.READING, **standard.REVISION, **standard.CLINICAL, **standard.PROGRAM}.items():
             self.assertIn(f"| {name} | {text} |", manual)
 
+    def test_the_review_is_plain_text_for_any_client(self):
+        text = standard.self_review()
+        self.assertTrue(text.startswith("# Challenge your own text"))
+        self.assertIn("Without this tool", text)
+        ignored = ROOT.parent / "docker/Dockerfile.dockerignore"
+        if ignored.exists():  # The delivered image must carry it.
+            self.assertIn("!app/skills/", ignored.read_text(encoding="utf-8").splitlines())
+        for name in ("claude", "codex", "anthropic", "openai", "gpt"):
+            self.assertNotIn(name, standard.SKILL.read_text(encoding="utf-8").casefold())
+
     def test_the_readers_and_rules_depend_on_the_kind_of_text_only(self):
         self.assertEqual((standard.readers({}), standard.readers(dict(clinical={"x": 1}))), (("reviewer",), ("reviewer", "validator")))
         self.assertEqual(list(standard.reading({}, None)), [f"R{n}" for n in range(1, 8)])

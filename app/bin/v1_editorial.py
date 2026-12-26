@@ -1,5 +1,6 @@
 """OS-owned independent decisions for a live author, including pending first editions."""
 from concurrent.futures import ThreadPoolExecutor
+import json
 from copy import deepcopy
 from threading import RLock
 from time import time
@@ -13,7 +14,7 @@ from v1_agent_research import ResearchDesk, answer_schema, evidence_package, ver
 import v1_deferred as gaps
 import v1_rules as standard
 import v1_clinical as clinical
-from v1_note_composition import WritingDefect, writing, project, review, validate
+from v1_note_composition import WritingDefect, writing, project, review, structure, validate
 
 
 REPLACEABLE = {"author-rejected", "incomplete-inspection", "incomplete-findings"}
@@ -92,17 +93,28 @@ def manuscript(state):
 
 def revised(state, correction):
     require(correction["candidate"] == signature(state), "Changed correction basis.", 409)
-    turn = settled(correction)
+    return rebuilt(state, settled(correction), correction.get("agentReads", {}), correction.get("agentActions", []),
+                   correction.get("promptVersion", 1))
+
+
+def evidence_checks(view):
+    """The checks of a corrected text on its own sources, each one apart."""
+    return [lambda: clinical.check(view["agentDocuments"]) if view.get("clinical") else None,
+            lambda: gaps.check(view["turns"][0]["reply"], view["attempts"])]
+
+
+def rebuilt(state, turn, fresh_reads, fresh_actions, version, *, draft=False):
+    """Join the works already granted with those the author opened. A draft has its checks run apart, to name every defect."""
     doc_map = {key(doc):doc for doc in state["agentDocuments"]}
     reads = dict(doc_map)
     extra = set()
-    for name, fresh in correction.get("agentReads", {}).items():
+    for name, fresh in fresh_reads.items():
         old = doc_map.get(name)
         if old is None:
             reads[name] = fresh
         elif all(old[k] == fresh[k] for k in ("url", "document", "license")):
             reads[name] = dict(old, passages={**fresh["passages"], **old["passages"]})
-        elif (correction.get("promptVersion", 1) >= 4 and name.startswith("web-")
+        elif (version >= 4 and name.startswith("web-")
               and old["url"] == fresh["url"] and old["license"] == fresh["license"]):
             # A changed response cannot inherit unseen passages from a prior edition.
             reads[name] = fresh
@@ -110,13 +122,13 @@ def revised(state, correction):
             continue
         extra.add(name)
     docs = research.selected_documents(reads, turn["reply"])
-    if state.get("clinical"):
-        clinical.check(docs)
-    actions = state["agentActions"] + [a for a in correction.get("agentActions", [])
+    actions = state["agentActions"] + [a for a in fresh_actions
                                       if a.get("document") in extra or a["tool"] == "os_search"]
     # Failed reads of every earlier turn count as attempts, even when no document was retained.
-    attempts = state.get("attempts", research.earlier(state) + state["agentActions"]) + correction.get("agentActions", [])
-    gaps.check(turn["reply"], attempts)
+    attempts = state.get("attempts", research.earlier(state) + state["agentActions"]) + fresh_actions
+    if not draft:
+        for check in evidence_checks(dict(state, turns=[turn], agentDocuments=docs, attempts=attempts)):
+            check()
     assessed, _, notes, _, _ = evidence_package(actions, turn, docs)
     # Retain exact earlier evidence grants even when fewer of their passages are cited.
     existing = {key(doc):i for i,doc in enumerate(state["agentDocuments"])}
@@ -134,6 +146,20 @@ def revised(state, correction):
 def signature(view):
     return digest([view["title"], view["target"], view["authorizedOriginal"],
                    view["turns"][0]["reply"], view["agentDocuments"], view["notes"]])
+
+
+def claim_checks(view, original):
+    """The checks of a draft text, each one apart. A draft has no settled turn to bind."""
+    from v1_commission import _prepare
+    for note in view["notes"]:
+        _prepare(note)
+    trial = dict(view, evidence=[n["origin"] for n in view["notes"]])
+    def claims():
+        found = project(trial, trial["turns"][0]["reply"])
+        found[0].pop("heading")
+        return found
+    return [lambda: review(trial, claims(), [dict(evidenceId=n["origin"], text=n["passage"]) for n in trial["notes"]]),
+            lambda: structure(trial, claims(), original)]
 
 
 def checked_claims(view, original):
@@ -167,16 +193,29 @@ PARTIAL = (
     "the full current lists in limits and deferred. ")
 
 
-def changes_schema():
-    """A correction returns what changes. OS keeps every other part of the text byte for byte."""
+def changes_schema(requests=()):
+    """A correction returns what changes, and its answer to each request. OS keeps every other part byte for byte."""
     whole = answer_schema()["properties"]
     part = whole["lead"]
     return obj(lead=many(part), sections=many(obj(replaces=TEXT, heading=TEXT, body=part)), removed=many(TEXT),
-               sources=whole["sources"], limits=whole["limits"], deferred=whole["deferred"], unsafe=TEXT)
+               sources=whole["sources"], limits=whole["limits"], deferred=whole["deferred"], unsafe=TEXT,
+               **(dict(answers=obj(**dict.fromkeys(requests, obj(outcome=choice("done", "impossible"), explanation=TEXT)))) if requests else {}))
+
+
+def unchanged(article, changes, places):
+    """Requests said to be done at a place that the correction leaves as it was."""
+    names = [row["heading"] for row in article["sections"]]
+    touched = {f"section{names.index(name)+1}" for name in [*(r["replaces"] for r in changes["sections"]), *changes["removed"]] if name in names}
+    touched |= {kind for kind, moved in (("lead", changes["lead"]), ("sources", changes["sources"]),
+                                         ("limits", changes["limits"] != article["limits"])) if moved}
+    return [f"{name} is answered done, but {places[name]} did not change. Change it or explain in the answer where the repair is."
+            for name, row in changes.get("answers", {}).items() if row["outcome"] == "done" and places.get(name, "") not in ("", *touched)]
 
 
 def applied(article, changes):
     """Build the complete candidate from the author's own changes. Nothing is reworded here."""
+    writing(all(row["explanation"].strip() for row in changes.get("answers", {}).values()),
+            "Answer each request: done, or impossible and why.", 409)
     before = {row["heading"]:row for row in article["sections"]}
     writing(len(before) == len(article["sections"]), "Two sections share one heading.", 409)
     new = [row for row in changes["sections"] if not row["replaces"]]
@@ -200,7 +239,7 @@ def applied(article, changes):
 SECOND = ("error", "unsupported", "unresolved", "introduced")
 
 
-def brief(view, role, original, *, feedback=None, issues=(), repair=None, second=False, partial=False, version=9):
+def brief(view, role, original, *, feedback=None, issues=(), repair=None, second=False, partial=False, version=9, answers=None, skill=""):
     """Versions 7 to 9. OS supplies the opened sources and both opinions answer the same complete question once."""
     answer = view["turns"][0]["reply"]
     documents = {key(d):dict(address=d["url"], title=d["title"], cited=sorted(d["passages"])) for d in view["agentDocuments"]}
@@ -224,8 +263,10 @@ def brief(view, role, original, *, feedback=None, issues=(), repair=None, second
         payload["findings"] = feedback
         if repair:
             payload["technicalRejection"] = repair
-        if version >= standard.PROMPT:
+        if version >= 11:
             payload["rules"] = standard.writing_rules(view, original)
+        if answers:
+            payload["requests"] = answers
         task = common + (
             "You are the correcting author. " + (
             PARTIAL if partial else
@@ -235,7 +276,9 @@ def brief(view, role, original, *, feedback=None, issues=(), repair=None, second
              and (feedback["mechanical"] or "").startswith("Figure missing") and not feedback["opinions"] else "") +
             ("rules is the complete standard the text will be judged by. Each request names the rule it breaks. Respect "
              "all of them in your new wording and change nothing that no request or defect concerns. "
-             if version >= standard.PROMPT else "") +
+             if version >= 11 else "") +
+            ("In answers say for each item of requests whether it is done and where, or impossible and why. The independent "
+             "reader sees your answer. " if answers else "") +
             "Preserve every supported detail. Resolve EVERY item of findings and checklist in "
             "this single pass, and check the new wording as strictly as a reviewer would. Remove or qualify what the "
             "sources do not support. If a cited work is reported as unavailable, replace it or remove what depends on "
@@ -246,10 +289,11 @@ def brief(view, role, original, *, feedback=None, issues=(), repair=None, second
             "List every cited source ID exactly once in sources, and no other. ") + "Each source has role "
             "primary or synthesis and your assessment. Keep real gaps in limits. Do not copy publisher "
             "wording. Leave unsafe empty unless the text cannot be supported. ") + gaps.AUTHOR + (
-                clinical.rules(clinical.AUTHOR, version) if view.get("clinical") else "")
-        return canonical(dict(task=task, **payload)), changes_schema() if partial else answer_schema()
+                clinical.rules(clinical.AUTHOR, version) if view.get("clinical") else "") + (
+            "Follow the review below on what you change before you answer.\n\n" + skill if skill else "")
+        return canonical(dict(task=task, **payload)), changes_schema(answers or ()) if partial else answer_schema()
     if version >= standard.METHOD:
-        return numbered(view, role, original, payload, common, issues, documents, second, version)
+        return numbered(view, role, original, payload, common, issues, documents, second, version, answers)
     task = common + (
         "You are the independent reviewer. " if role == "reviewer" else
         "You are the independent final validator. Another opinion is being written at the same time. You cannot see it. ") + (
@@ -279,7 +323,7 @@ def brief(view, role, original, *, feedback=None, issues=(), repair=None, second
         sources=obj(**dict.fromkeys(documents, TEXT)), coverage=TEXT, corrections=requests, limits=many(), followup=many())
 
 
-def numbered(view, role, original, payload, common, issues, documents, second, version):
+def numbered(view, role, original, payload, common, issues, documents, second, version, answers=None):
     """Version 10. A reader answers the numbered rules. OS draws the decision and validates by program."""
     rules = standard.reading(view, original)
     parts = ["lead"] + [f"section{i+1}" for i in range(len(payload["article"]["sections"]))]
@@ -299,12 +343,23 @@ def numbered(view, role, original, payload, common, issues, documents, second, v
         task += (
             "This text was already corrected. " + (
             "In earlier say for each request of checklist whether it is resolved, "
-            "unresolved or no longer applies. " if issues or version < standard.PROMPT else "") + "Only four problems may still break a rule: error, a false or misleading "
+            "unresolved or no longer applies. " if issues or version < 11 else "") + "Only four problems may still break a rule: error, a false or misleading "
             "statement; unsupported, a statement its sources do not support; unresolved, an earlier request not "
             "satisfied; introduced, a defect created by the correction. A new omission goes to followup and its rule "
             "stays respected. ")
+        if answers:
+            payload["answers"] = answers
+            task += (
+                "In answers the author says what was done for a request, or why it is impossible. Verify it yourself. An "
+                "impossible request whose sentence no longer misleads no longer applies, unless you opened a source that "
+                "allows it. Then give that passage. ")
     else:
         task += "This is the only complete reading, so report ALL broken rules now. A later one will not accept a new omission. "
+    if version >= 12:
+        task += (
+            "Before you answer, challenge your own requests. Would the text still mislead without each one? Does the wording "
+            "you propose respect every rule itself: is the main element named, is each item of a list explained, is each term "
+            "clear, does the cited passage say it? Complete a remedy that would create a new defect. ")
     task += gaps.REVIEW + (clinical.rules(clinical.REVIEW, version) if view.get("clinical") else "")
     answered = obj(respected=choice("yes", "no"), reason=TEXT)
     return canonical(dict(task=task, **payload)), obj(
@@ -518,6 +573,18 @@ def assignment(study, view, role, original, feedback=None):
                                if s["role"] == role and s["candidate"] == sig
                                and s.get("rejectedBecause")), None)
     issues = checklist(steps[:position]) if version >= 4 else None
+    asked, skill = None, ""
+    if version >= 12:
+        # Number the requests as the checklist does. Only those of the last readings call for an answer.
+        numbers = {" ".join(line.split()):f"request{i+1}" for i, line in enumerate(issues)}
+        if role == "author":
+            asked = {numbers[" ".join(line.split())]:line for name in feedback["editorial"] if feedback["editorial"][name]
+                     for line in corrections(feedback["editorial"][name]) if line.strip()}
+            # A step keeps the review it was given, even when OS improves it later.
+            skill = step.get("skill", "") if step else standard.self_review() if asked else ""
+        else:
+            asked = next((s["changes"]["answers"] for s in reversed(steps[:position])
+                          if s["role"] == "author" and (s.get("changes") or {}).get("answers")), None)
     def without_requests(verdict):
         # Do not duplicate every correction in the most recent report.
         return {k:v for k,v in verdict.items() if k not in ("corrections", "decision", "rules", "earlier")}
@@ -525,7 +592,7 @@ def assignment(study, view, role, original, feedback=None):
         if role == "author":
             feedback = dict(mechanical=feedback["mechanical"],
                             opinions={name:without_requests(v) for name, v in feedback["editorial"].items()})
-        prompt, schema = brief(view, role, original, feedback=feedback, issues=issues, repair=repair, partial=version >= 8, version=version,
+        prompt, schema = brief(view, role, original, feedback=feedback, issues=issues, repair=repair, partial=version >= 8, version=version, answers=asked, skill=skill,
                                second=any(s["role"] != "author" for s in steps[:position]))
     else:
         previous = None
@@ -545,6 +612,8 @@ def assignment(study, view, role, original, feedback=None):
             step["mechanical"] = feedback["mechanical"]
         if repair:
             step["repair"] = repair
+        if skill:
+            step["skill"] = skill
         # The recorded pair is always reviewer then validator, even when only the first one is replaced.
         other = next((i for i, s in enumerate(steps) if role == "reviewer" and s["role"] == "validator" and s["candidate"] == sig), len(steps))
         steps.insert(other, step)
@@ -554,7 +623,7 @@ def assignment(study, view, role, original, feedback=None):
     return step, prompt, schema
 
 
-def answer(study, view, step, prompt, schema, invoke):
+def answer(study, view, step, prompt, schema, invoke, original=None):
     """Dispatch one unanswered step. Two of them may run at the same time."""
     if step["turns"]:
         return
@@ -581,6 +650,23 @@ def answer(study, view, step, prompt, schema, invoke):
                 # The charged answer is kept and goes back to its author with the reason.
                 return dict(article, deferred=article.get("deferred", []), unsafe=str(exc))
         desk.complete = complete
+        if step["promptVersion"] >= 12:
+            places = {}
+            for name in schema["properties"].get("answers", {}).get("properties", {}):
+                line = " ".join(json.loads(prompt)["requests"][name].split())
+                places[name] = next((row["place"] for s in study.state["editorial"]["steps"]
+                                     if s["role"] != "author" and s["candidate"] == step["candidate"]
+                                     for text, row in zip(corrections(settled(s)["reply"]), settled(s)["reply"]["corrections"])
+                                     if " ".join(text.split()) == line), "")
+
+            def examine(changes):
+                try:
+                    candidate = rebuilt(view, dict(reply=applied(article, changes), answerDigest=""), desk.reads, desk.history, step["promptVersion"], draft=True)
+                except WritingDefect as exc:
+                    return [str(exc)], []
+                return (research.collected(*evidence_checks(candidate), *claim_checks(candidate, original)),
+                        unchanged(article, changes, places))
+            desk.offer(schema, examine)
     elif role != "author" and step["promptVersion"] >= standard.METHOD:
         desk.complete = standard.decided
     worker.turn("editorial-"+role, role, prompt, schema, seconds=research.budgeted(study, 600),
@@ -615,7 +701,7 @@ def verdict_of(step, view, prompt, schema):
 
 def perform(study, view, role, original, invoke, feedback=None):
     step, prompt, schema = assignment(study, view, role, original, feedback)
-    answer(study, view, step, prompt, schema, invoke)
+    answer(study, view, step, prompt, schema, invoke, original)
     return verdict_of(step, view, prompt, schema)
 
 

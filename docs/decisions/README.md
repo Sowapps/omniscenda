@@ -1,5 +1,9 @@
 # Decision register
 
+## The writer challenges its own text, with any client · 26 December 2026
+
+Two late requests on one knowledge had been created by the correction itself, and 8 knowledges of 23 had needed two corrections or more. The operator asked OS to insist that the writer challenges itself with relevance, with every available means including skills, and recalled that the client is not necessarily Claude or Codex. OS therefore owns the [review text](../../app/skills/self-review/SKILL.md) and the draft check. Skills of a client stay disabled, so that every client works under the same instructions.
+
 ## A program validates, a reader judges · 26 December 2026
 
 The operator found it wrong that the reviewer and the validator were both models following rules that no refusal named. The rules are now numbered and published in the [editorial rules](../../app/manual/editorial-rules.md). One reader judges the meaning. A program replaces the second model as validator. The operator approved a second reader for clinical subjects only, because a program cannot tell that a true sentence misleads. This supersedes the requirement of two model opinions for other subjects. Every plan is sent to the operator as a card.
