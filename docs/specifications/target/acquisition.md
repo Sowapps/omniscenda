@@ -74,7 +74,7 @@ On 26 December 2026 the operator found whole passages shown as one block and ask
 - The title of a source is the title of its page, never the name of an icon, and an icon never ends the passage that holds it.
 - Every reading view, history and Markdown included, shows short blocks and names a source in words.
 - OS creates any subject of the programme from its title alone, places it in the catalogue and refuses a subject already published.
-- OS takes the next missing subjects by itself within the number and the volume the operator grants, and one refusal never stops the others.
+- OS writes only the subjects the operator names, with Claude alone. Choosing the next missing subjects and using Codex stay possible, each behind a setting that is off by default. One refusal never stops the other subjects.
 - A knowledge that OS completes keeps its illustration whenever it still suits the text. Nothing a reader had disappears: a program compares before and after, and a loss is restored or stops the delivery. What an earlier method lost comes back, checked again.
 - A command that stops gives the real reason, never a general one that hides it. An author refused for the form of an answer is told the exact defect.
 - The programme covers biology and bioinformatics, asked by the operator on 26 December 2026. New subjects come only from an explicit request.
@@ -83,6 +83,7 @@ On 26 December 2026 the operator found whole passages shown as one block and ask
 - A text begun by one client is finished by the same one, whatever the client of the next run.
 - An accepted text is never lost to a busy host, nor to the delivery of another one, while it is published. It is published later, never written again.
 - No check may expect one published knowledge to stay at a given revision.
+- A list shows one item a line, its last two included.
 - Lay out each new knowledge in the command that publishes it. A layout never refuses an accepted knowledge and adds one minute at most.
 - The supervisor looks at the rendered pages as a human reader after each delivery that changes them.
 
