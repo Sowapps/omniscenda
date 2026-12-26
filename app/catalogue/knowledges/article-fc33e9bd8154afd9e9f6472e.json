@@ -5,10 +5,12 @@
     "id": "article-fc33e9bd8154afd9e9f6472e",
     "kind": "subject",
     "lang": "fr",
-    "lead": "En informatique, le processeur central, ou CPU, est le composant électronique qui exécute les instructions des programmes. Il effectue notamment des calculs et des opérations logiques, et commande des échanges avec les périphériques. Il se distingue de la mémoire principale, qui sert à stocker des instructions et des données. Dans la plupart des ordinateurs modernes, le processeur central prend la forme d’un microprocesseur, généralement réalisé sur une seule puce. Celle-ci peut réunir plusieurs unités de traitement, appelées cœurs.",
+    "lead": "En informatique, le processeur central, ou CPU, est le composant électronique qui exécute les instructions des programmes. Il effectue notamment des calculs et des opérations logiques, et commande des échanges avec les périphériques. Il se distingue de la mémoire principale, qui sert à stocker des instructions et des données. Dans la plupart des ordinateurs modernes, le processeur central prend la forme d’un microprocesseur, généralement réalisé sur une seule puce. Celle-ci peut réunir plusieurs unités de traitement, appelées cœurs. Ses principaux organes sont une unité arithmétique et logique, qui calcule, des registres, qui conservent les valeurs en cours d’utilisation, et des circuits de commande, qui coordonnent l’ensemble. Dans les processeurs actuels, ces circuits sont faits de transistors, de minuscules interrupteurs électroniques gravés dans la puce.",
     "leadRefs": [
       "source-9f45cf1a48172035bb518603",
-      "source-63f114f5b2b135ba262a4f88"
+      "source-63f114f5b2b135ba262a4f88",
+      "source-1f1c50083cc2ba8c10e69479",
+      "source-a313a28a9ee65eb2c66e04f7"
     ],
     "policy": {
       "attribution": "Processeur",
@@ -20,7 +22,7 @@
     },
     "published": true,
     "relations": [],
-    "revision": 1,
+    "revision": 2,
     "sections": [
       {
         "heading": "Des circuits séparés à la puce",
@@ -50,6 +52,48 @@
           "source-9f0876cd909bd88324f781aa"
         ],
         "text": "Un processeur peut partager le traitement avec un circuit spécialisé. Dans l’étude « FPGA-Microprocessor Based Sensor for Faults Detection in Induction Motors Using Time-Frequency and Machine Learning Methods », les auteurs ont associé un microprocesseur ARM et un FPGA, un circuit dont la logique est reconfigurable, sur une même carte pour diagnostiquer des défauts de moteurs asynchrones. Leur dispositif analyse des images infrarouges et des mesures de courant pour distinguer le fonctionnement normal de plusieurs types de défauts. Les essais de diagnostic ont utilisé les données de deux bancs d’essai. Les auteurs rapportent séparément que certains algorithmes se sont exécutés plus vite sur les modules spécialisés du FPGA que sur le microprocesseur ARM du même système. La comparaison porte sur ces traitements et ce montage, non sur la vitesse des FPGA et des processeurs en général."
+      },
+      {
+        "heading": "Organes internes et circulation des données",
+        "refs": [
+          "source-1f1c50083cc2ba8c10e69479"
+        ],
+        "text": "Le manuel universitaire en ligne « Dive Into Systems » distingue deux ensembles dans le processeur. Le chemin de données réunit l’unité arithmétique et logique, les registres et les liaisons, appelées bus, qui les raccordent. Le chemin de contrôle déclenche les opérations voulues par chaque instruction, coordonne les accès à la mémoire et envoie des commandes aux périphériques.\n\nLes registres généraux contiennent les valeurs temporaires du programme. Ils sont très peu nombreux : d’après le manuel, on en compte couramment de 8 à 32, selon l’architecture. D’autres registres ont un rôle réservé. Le registre d’instruction, par exemple, garde les bits de l’instruction en cours pendant que les différents circuits s’en servent.\n\nUne addition montre comment ces éléments coopèrent. Pour ajouter 8 à 6, les deux nombres sont présentés à l’entrée de l’unité arithmétique et logique, avec les bits qui codent l’opération « additionner ». Dans une unité simple, tous les circuits de calcul reçoivent ces nombres en même temps. Un sélecteur, le multiplexeur, ne laisse sortir que le résultat de l’opération demandée. Ce résultat est souvent renvoyé vers un registre.\n\nL’unité signale aussi certaines propriétés du résultat, par exemple s’il est nul ou négatif. Ces indicateurs d’un bit, les codes de condition, servent aux décisions du programme. Une instruction de saut conditionnel les consulte, puis laisse le programme continuer en séquence ou remplace l’adresse de la prochaine instruction. C’est ainsi qu’un test du type « si… alors » peut être réalisé par des circuits.\n\nCe schéma est volontairement simplifié. Il décrit les fonctions de base, non le plan exact d’un modèle commercial."
+      },
+      {
+        "heading": "Du recâblage au programme enregistré",
+        "refs": [
+          "source-a313a28a9ee65eb2c66e04f7"
+        ],
+        "text": "L’article « Central processing unit » de Wikipédia en anglais rappelle que certains des premiers ordinateurs, comme l’ENIAC, devaient être recâblés pour changer de tâche. Le programme enregistré a levé cette contrainte : les instructions sont placées dans la mémoire, et il suffit d’en modifier le contenu pour confier un autre travail à la machine.\n\nLe 30 juin 1945, le mathématicien John von Neumann diffusa un rapport décrivant un ordinateur de ce type, l’EDVAC. Son nom est resté attaché à l’architecture dans laquelle instructions et données partagent la même mémoire. L’attribution mérite toutefois d’être nuancée. Selon le même article, John Presper Eckert et John William Mauchly avaient déjà envisagé le programme enregistré en concevant l’ENIAC, mais l’idée fut d’abord laissée de côté pour terminer la machine plus vite. Avant von Neumann, Konrad Zuse avait lui aussi proposé et mis en œuvre des principes voisins. L’EDVAC ne fut pas non plus la première machine à programme enregistré : achevé en août 1949, il avait été devancé par la Manchester Baby, une petite machine expérimentale qui exécuta son premier programme le 21 juin 1948.\n\nUne autre organisation, dite architecture Harvard, sépare les instructions des données. Elle existe encore, notamment dans des applications embarquées, mais la plupart des processeurs modernes relèvent surtout du modèle de von Neumann.\n\nLes composants ont changé eux aussi. Les premiers processeurs utilisaient comme interrupteurs des relais, pièces électromécaniques lentes, ou des tubes à vide, plus rapides mais sujets aux pannes. Dans les années 1950 et 1960, le transistor a permis de construire des processeurs plus fiables, plus rapides et moins gourmands en énergie, d’abord avec des composants séparés, montés sur des cartes."
+      },
+      {
+        "heading": "Familles de jeux d’instructions",
+        "refs": [
+          "source-f70f6014dea00a004b2fa847",
+          "source-67f0e7729809065ad3d77a6b",
+          "source-e19f6679ec37e082f4cba723"
+        ],
+        "text": "Tous les processeurs ne reconnaissent pas les mêmes instructions. Un cours de l’université du Vermont, adapté d’un manuel de David Patterson et John Hennessy, distingue deux grandes familles. L’approche RISC, illustrée par ARM, privilégie des instructions simples, généralement de longueur fixe et donc plus faciles à décoder. L’approche CISC, illustrée par l’architecture x86 d’Intel, propose un répertoire plus vaste, dont certaines instructions accomplissent plusieurs étapes. Les programmes peuvent y gagner en concision, au prix d’un décodage plus compliqué.\n\nCette opposition est surtout historique. Selon ce cours, les processeurs x86 traduisent souvent les instructions complexes en opérations internes plus simples, tandis que les jeux RISC se sont enrichis. L’appartenance à une famille ne suffit donc pas à désigner le meilleur processeur.\n\nLa compatibilité pèse aussi sur la conception : x86 doit continuer à accepter des instructions des années 1980. À l’inverse, un programme préparé pour un jeu d’instructions peut fonctionner sur une machine qui en utilise un autre si un logiciel d’émulation reproduit l’environnement attendu.\n\nRISC-V, autre architecture de type RISC, illustre une construction modulaire. Sa spécification impose un socle d’instructions sur les nombres entiers. Le concepteur de la puce peut y ajouter des extensions, par exemple pour la multiplication et la division ou pour les nombres à virgule flottante, qui représentent notamment des valeurs décimales.\n\nLes mentions « 32 bits » et « 64 bits » y désignent la largeur des registres entiers et la taille correspondante de l’espace d’adressage, c’est-à-dire l’ensemble des adresses utilisables. Un espace de 64 bits est nécessaire aux systèmes de grande taille. Les auteurs de la spécification jugent cependant que 32 bits resteront suffisants pour de nombreux appareils embarqués. Ce nombre n’est donc pas, à lui seul, une mesure de vitesse."
+      },
+      {
+        "heading": "Interruptions, protection et failles",
+        "refs": [
+          "source-67f0e7729809065ad3d77a6b",
+          "source-7794707ffb3b18e4afa1b571",
+          "source-954b1a7514c450cf92ed8b6b"
+        ],
+        "text": "Un processeur doit pouvoir suspendre un programme, par exemple lorsqu’une minuterie se déclenche ou que ce programme demande un service au système d’exploitation. Dans l’architecture RISC-V, un tel événement provoque un déroutement : le processeur passe à un programme de traitement, puis reprend en principe le travail interrompu.\n\nCe programme de traitement dispose généralement de droits plus étendus. La spécification RISC-V définit trois niveaux de privilège : utilisateur pour les applications, superviseur pour le système d’exploitation et machine pour le contrôle le plus direct du matériel. Une opération interdite au niveau courant déclenche une exception. Seul le niveau machine est obligatoire. Une puce très simple peut s’en contenter, mais elle n’offre alors aucune protection contre une application défectueuse ou malveillante. D’autres architectures peuvent organiser ces droits autrement.\n\nCes barrières peuvent être contournées par des effets indirects du fonctionnement interne. Pour gagner du temps, des processeurs modernes prédisent la suite d’un programme et l’exécutent avant d’être certains qu’elle est nécessaire. En cas d’erreur, ils annulent les résultats, mais des traces peuvent subsister dans la mémoire cache. L’article « Spectre Attacks: Exploiting Speculative Execution », diffusé en 2018 par Paul Kocher et ses coauteurs, montre qu’un attaquant peut provoquer de mauvaises prédictions, puis déduire de ces traces des informations confidentielles. La faille a été rendue publique le 3 janvier de cette année-là.\n\nLes auteurs ont vérifié l’attaque sur plusieurs processeurs d’Intel, sur des modèles Ryzen d’AMD et sur des puces ARM de Samsung et de Qualcomm. Ils jugeaient à cette date les parades logicielles provisoires et signalaient que désactiver l’exécution anticipée réduirait fortement les performances.\n\nLa situation a ensuite évolué. Selon l’article de Wikipédia en anglais consacré à Spectre, Intel aurait ajouté des protections à ses nouveaux processeurs en octobre 2018, après avoir annoncé une refonte qui ne couvrait pas toutes les variantes de l’attaque. Ces éléments ne permettent pas de dire quels processeurs actuels sont protégés."
+      },
+      {
+        "heading": "Fabrication, miniaturisation et chaleur",
+        "refs": [
+          "source-7b9a4af672b5ce50afba8232",
+          "source-a313a28a9ee65eb2c66e04f7",
+          "source-9307fb55d017094cddc53d4f",
+          "source-439ee8e2c21419065aa56349"
+        ],
+        "text": "Les puces sont fabriquées en série sur des tranches très lisses, souvent en silicium. Le cours de l’université du Vermont en résume les étapes. On dépose des couches extrêmement minces, puis une résine sensible à la lumière. Une exposition aux ultraviolets y dessine un motif qui protège certaines zones et en découvre d’autres. L’ajout d’impuretés choisies, le dopage, donne aux zones découvertes les propriétés nécessaires aux transistors. Le cycle est répété de nombreuses fois. La tranche est ensuite découpée en puces, mises en boîtier et testées. Un défaut minuscule peut rendre une puce inutilisable, d’où le travail en milieu ultrapropre.\n\nRéduire la taille des transistors permet d’en placer davantage sur une même surface. La loi de Moore, qui n’est pas une loi physique, prévoit un doublement de leur nombre par puce environ tous les deux ans. Sa validité récente est discutée. L’article « Central processing unit » de Wikipédia la juge assez fidèle jusqu’en 2016, puis dépassée. L’étude « Summarizing CPU and GPU Design Trends with Product Data », fondée sur plus de 4000 processeurs centraux et graphiques sortis depuis 2000, observait au contraire une croissance encore exponentielle. Ce constat ne vaut que pour son époque : elle ne recensait que huit processeurs graphiques de la génération de gravure « 7 nm », que les fabricants TSMC et Samsung produisaient en série en 2019. Des données essentielles lui manquaient aussi pour les processeurs centraux de 2014 à 2017. D’après l’article « Moore’s law » de Wikipédia, les dirigeants de Nvidia et d’Intel se contredisaient encore sur le sujet en 2022. Fin 2023, Pat Gelsinger, d’Intel, évoquait un doublement tous les trois ans environ.\n\nLa chaleur impose une autre limite. À chaque changement d’état, un composant consomme de l’énergie. Augmenter la fréquence d’horloge accroît donc la consommation et la chaleur à évacuer. La miniaturisation a longtemps permis d’ajouter des transistors sans augmenter sensiblement la puissance consommée par unité de surface. L’étude jugeait cette tendance sous pression ; l’article « Moore’s law » la dit terminée depuis le milieu des années 2000. L’analyse de l’étude porte ici sur des processeurs graphiques fabriqués par TSMC, et non sur les processeurs centraux.\n\nPour limiter la consommation, les concepteurs peuvent adapter la tension et la fréquence ou couper le signal d’horloge des parties inutilisées."
       }
     ],
     "slug": "article-fc33e9bd8154afd9e9f6472e",
@@ -98,6 +142,156 @@
         },
         "title": "FPGA-Microprocessor Based Sensor for Faults Detection in Induction Motors Using Time-Frequency and Machine Learning Methods · PMC11054184 · 2026-12-26 · a2bf1f21d5db74411356c8a129f755e43574ee238f79eeb4434797f95a85500e",
         "url": ""
+      },
+      {
+        "edition": "web-2569503a15fcd3d3 · 2026-12-26 · a78fee107064952bd245e0e5bcc96665edc89f5dcb537b6b8f306f767f8f6bd2",
+        "id": "source-1f1c50083cc2ba8c10e69479",
+        "locator": "https://diveintosystems.org/book/C5-Arch/cpu.html",
+        "policy": {
+          "attribution": "Dive Into Systems · web-2569503a15fcd3d3 · 2026-12-26 · a78fee107064952bd245e0e5bcc96665edc89f5dcb537b6b8f306f767f8f6bd2",
+          "export": true,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "Dive Into Systems · web-2569503a15fcd3d3 · 2026-12-26 · a78fee107064952bd245e0e5bcc96665edc89f5dcb537b6b8f306f767f8f6bd2",
+        "url": "https://diveintosystems.org/book/C5-Arch/cpu.html"
+      },
+      {
+        "edition": "web-da895a704499d9d7 · 2026-12-26 · 5b5ff247ac84673aeb98c687a755dfa9fdbacdd5bcb570c307f0f736edb9c26d",
+        "id": "source-a313a28a9ee65eb2c66e04f7",
+        "locator": "https://en.wikipedia.org/wiki/Central_processing_unit",
+        "policy": {
+          "attribution": "Central processing unit - Wikipedia · web-da895a704499d9d7 · 2026-12-26 · 5b5ff247ac84673aeb98c687a755dfa9fdbacdd5bcb570c307f0f736edb9c26d",
+          "export": true,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "Central processing unit - Wikipedia · web-da895a704499d9d7 · 2026-12-26 · 5b5ff247ac84673aeb98c687a755dfa9fdbacdd5bcb570c307f0f736edb9c26d",
+        "url": "https://en.wikipedia.org/wiki/Central_processing_unit"
+      },
+      {
+        "edition": "web-e82b0efede7ea07c · 2026-12-26 · 26b8f9d87766a2044006aa959ab3c0afc10a57118b0af26a85942607b31e263d",
+        "id": "source-f70f6014dea00a004b2fa847",
+        "locator": "https://www.uvm.edu/~cbcafier/cs2210/content/02_basics_of_architecture/risc_vs_cisc.html",
+        "policy": {
+          "attribution": "RISC vs CISC – Clayton Cafiero · web-e82b0efede7ea07c · 2026-12-26 · 26b8f9d87766a2044006aa959ab3c0afc10a57118b0af26a85942607b31e263d",
+          "export": true,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "RISC vs CISC – Clayton Cafiero · web-e82b0efede7ea07c · 2026-12-26 · 26b8f9d87766a2044006aa959ab3c0afc10a57118b0af26a85942607b31e263d",
+        "url": "https://www.uvm.edu/~cbcafier/cs2210/content/02_basics_of_architecture/risc_vs_cisc.html"
+      },
+      {
+        "edition": "web-f0be21b173855ce3 · 2026-12-26 · f3875871c676aa58498a46830bcde285a33b273a06995ff336b893a2ce2fd66a",
+        "id": "source-67f0e7729809065ad3d77a6b",
+        "locator": "https://docs.riscv.org/reference/isa/v20260120/priv/priv-intro.html",
+        "policy": {
+          "attribution": "Introduction :: RISC-V Ratified Specifications Library · web-f0be21b173855ce3 · 2026-12-26 · f3875871c676aa58498a46830bcde285a33b273a06995ff336b893a2ce2fd66a",
+          "export": true,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "Introduction :: RISC-V Ratified Specifications Library · web-f0be21b173855ce3 · 2026-12-26 · f3875871c676aa58498a46830bcde285a33b273a06995ff336b893a2ce2fd66a",
+        "url": "https://docs.riscv.org/reference/isa/v20260120/priv/priv-intro.html"
+      },
+      {
+        "edition": "web-e5414a2636d221b0 · 2026-12-26 · 02dcdfebf2f77ad66c4728a4fb4d8fb26220c3f1f540ec6be8278677aab6940f",
+        "id": "source-e19f6679ec37e082f4cba723",
+        "locator": "https://docs.riscv.org/reference/isa/v20260120/unpriv/intro.html",
+        "policy": {
+          "attribution": "Introduction :: RISC-V Ratified Specifications Library · web-e5414a2636d221b0 · 2026-12-26 · 02dcdfebf2f77ad66c4728a4fb4d8fb26220c3f1f540ec6be8278677aab6940f",
+          "export": true,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "Introduction :: RISC-V Ratified Specifications Library · web-e5414a2636d221b0 · 2026-12-26 · 02dcdfebf2f77ad66c4728a4fb4d8fb26220c3f1f540ec6be8278677aab6940f",
+        "url": "https://docs.riscv.org/reference/isa/v20260120/unpriv/intro.html"
+      },
+      {
+        "edition": "web-b7a7d9041d08b547 · 2026-12-26 · 1cd473ca4b2d73bba6466500817c4c160e68d81704b6d7794488d2af85253574",
+        "id": "source-7794707ffb3b18e4afa1b571",
+        "locator": "https://ar5iv.labs.arxiv.org/html/1801.01203",
+        "policy": {
+          "attribution": "[1801.01203] Spectre Attacks: Exploiting Speculative Execution · web-b7a7d9041d08b547 · 2026-12-26 · 1cd473ca4b2d73bba6466500817c4c160e68d81704b6d7794488d2af85253574",
+          "export": true,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "[1801.01203] Spectre Attacks: Exploiting Speculative Execution · web-b7a7d9041d08b547 · 2026-12-26 · 1cd473ca4b2d73bba6466500817c4c160e68d81704b6d7794488d2af85253574",
+        "url": "https://ar5iv.labs.arxiv.org/html/1801.01203"
+      },
+      {
+        "edition": "web-0d612b6f76f87f47 · 2026-12-26 · bf1c8f4ff244a71c23a38f00dcb2ed385ee2fe126cb63a2799cc89d6f50aa4cc",
+        "id": "source-954b1a7514c450cf92ed8b6b",
+        "locator": "https://en.wikipedia.org/wiki/Spectre_(security_vulnerability)",
+        "policy": {
+          "attribution": "Spectre (security vulnerability) - Wikipedia · web-0d612b6f76f87f47 · 2026-12-26 · bf1c8f4ff244a71c23a38f00dcb2ed385ee2fe126cb63a2799cc89d6f50aa4cc",
+          "export": true,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "Spectre (security vulnerability) - Wikipedia · web-0d612b6f76f87f47 · 2026-12-26 · bf1c8f4ff244a71c23a38f00dcb2ed385ee2fe126cb63a2799cc89d6f50aa4cc",
+        "url": "https://en.wikipedia.org/wiki/Spectre_(security_vulnerability)"
+      },
+      {
+        "edition": "web-5a42a9c4b8f7a878 · 2026-12-26 · 6d68ca9da71068531872a9cfdecbc2a5a031dcc993e57473ebd39ab4482cd0f1",
+        "id": "source-7b9a4af672b5ce50afba8232",
+        "locator": "https://www.uvm.edu/~cbcafier/cs2210/content/01_semiconductors/fabrication.html",
+        "policy": {
+          "attribution": "Chip fabrication – Clayton Cafiero · web-5a42a9c4b8f7a878 · 2026-12-26 · 6d68ca9da71068531872a9cfdecbc2a5a031dcc993e57473ebd39ab4482cd0f1",
+          "export": true,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "Chip fabrication – Clayton Cafiero · web-5a42a9c4b8f7a878 · 2026-12-26 · 6d68ca9da71068531872a9cfdecbc2a5a031dcc993e57473ebd39ab4482cd0f1",
+        "url": "https://www.uvm.edu/~cbcafier/cs2210/content/01_semiconductors/fabrication.html"
+      },
+      {
+        "edition": "web-f7fceeec61d436c6 · 2026-12-26 · dbbb6aab9fe1c4d2bd7453a935cb4e2864b155c9b896be91ec59e5d7ebc5620f",
+        "id": "source-9307fb55d017094cddc53d4f",
+        "locator": "https://ar5iv.labs.arxiv.org/html/1911.11313",
+        "policy": {
+          "attribution": "[1911.11313] Summarizing CPU and GPU Design Trends with Product Data · web-f7fceeec61d436c6 · 2026-12-26 · dbbb6aab9fe1c4d2bd7453a935cb4e2864b155c9b896be91ec59e5d7ebc5620f",
+          "export": true,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "[1911.11313] Summarizing CPU and GPU Design Trends with Product Data · web-f7fceeec61d436c6 · 2026-12-26 · dbbb6aab9fe1c4d2bd7453a935cb4e2864b155c9b896be91ec59e5d7ebc5620f",
+        "url": "https://ar5iv.labs.arxiv.org/html/1911.11313"
+      },
+      {
+        "edition": "web-94218961006cdbeb · 2026-12-26 · 873aa66d199747e582907d73f04c712111c6479c7ce17e3ac2b4bf758a0b7292",
+        "id": "source-439ee8e2c21419065aa56349",
+        "locator": "https://en.wikipedia.org/wiki/Moore's_law",
+        "policy": {
+          "attribution": "Moore's law - Wikipedia · web-94218961006cdbeb · 2026-12-26 · 873aa66d199747e582907d73f04c712111c6479c7ce17e3ac2b4bf758a0b7292",
+          "export": true,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "Moore's law - Wikipedia · web-94218961006cdbeb · 2026-12-26 · 873aa66d199747e582907d73f04c712111c6479c7ce17e3ac2b4bf758a0b7292",
+        "url": ""
       }
     ],
     "title": "Processeur",
@@ -109,7 +303,118 @@
       "id": "article-fc33e9bd8154afd9e9f6472e",
       "op": "correct",
       "revision": 1
+    },
+    {
+      "at": "2026-12-26T15:48:33+00:00",
+      "id": "article-fc33e9bd8154afd9e9f6472e",
+      "op": "correct",
+      "revision": 2
     }
   ],
-  "versions": []
+  "versions": [
+    {
+      "allowed": true,
+      "facts": [],
+      "id": "article-fc33e9bd8154afd9e9f6472e",
+      "kind": "subject",
+      "lang": "fr",
+      "lead": "En informatique, le processeur central, ou CPU, est le composant électronique qui exécute les instructions des programmes. Il effectue notamment des calculs et des opérations logiques, et commande des échanges avec les périphériques. Il se distingue de la mémoire principale, qui sert à stocker des instructions et des données. Dans la plupart des ordinateurs modernes, le processeur central prend la forme d’un microprocesseur, généralement réalisé sur une seule puce. Celle-ci peut réunir plusieurs unités de traitement, appelées cœurs.",
+      "leadRefs": [
+        "source-9f45cf1a48172035bb518603",
+        "source-63f114f5b2b135ba262a4f88"
+      ],
+      "policy": {
+        "attribution": "Processeur",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "published": true,
+      "relations": [],
+      "revision": 1,
+      "sections": [
+        {
+          "heading": "Des circuits séparés à la puce",
+          "refs": [
+            "source-9f45cf1a48172035bb518603",
+            "source-63f114f5b2b135ba262a4f88"
+          ],
+          "text": "Avant le microprocesseur, même de petits ordinateurs pouvaient nécessiter plusieurs cartes portant de nombreux circuits intégrés. L’intégration du processeur sur une ou quelques puces a contribué à réduire le coût du calcul. Les modèles à une seule puce ont aussi réduit le nombre de connexions électriques susceptibles de tomber en panne. L’article « Microprocessor » de Wikipédia indique que l’Intel 4004, conçu pour Busicom, a été commercialisé en 1971. Il distingue ce lancement commercial du débat sur l’attribution de l’invention du microprocesseur. La miniaturisation et la standardisation ont étendu l’usage des processeurs bien au-delà des ordinateurs, jusque dans les automobiles et les téléphones."
+        },
+        {
+          "heading": "Exécution des instructions",
+          "refs": [
+            "source-9f45cf1a48172035bb518603"
+          ],
+          "text": "Dans le cycle d’instruction, le processeur lit une instruction en mémoire, la décode pour déterminer l’opération demandée, puis l’exécute. Le compteur ordinal est le registre qui indique l’adresse de la prochaine instruction à lire. Lors du décodage, une partie de l’instruction désigne souvent l’opération, tandis que d’autres bits peuvent préciser les valeurs à traiter ou l’endroit où les trouver. Le jeu d’instructions définit les opérations que le logiciel peut demander au processeur, par exemple additionner des nombres, les comparer ou poursuivre le programme à un autre endroit. Le résultat peut être placé dans un registre, petite mémoire interne rapidement accessible, ou écrit en mémoire principale."
+        },
+        {
+          "heading": "Cadence, mémoire et parallélisme",
+          "refs": [
+            "source-9f45cf1a48172035bb518603"
+          ],
+          "text": "Dans la plupart des processeurs, un signal d’horloge cadence les opérations. Sa fréquence ne suffit pas à comparer les performances : selon la conception du processeur, le débit d’instructions par cycle peut varier. Le pipeline, ou exécution en chaîne, fait se chevaucher les étapes de traitement d’instructions successives. Certains cœurs disposent de plusieurs unités d’exécution et peuvent traiter en parallèle des instructions qui ne dépendent pas les unes des autres. Une autre forme de parallélisme consiste à répartir les tâches entre plusieurs cœurs. Enfin, lorsque le processeur doit attendre des données ou des instructions, ses unités de calcul peuvent rester inoccupées. Les mémoires caches réduisent cette attente en conservant près des cœurs des copies d’informations de la mémoire principale dans des mémoires plus petites et plus rapides."
+        },
+        {
+          "heading": "Calcul embarqué et circuits spécialisés",
+          "refs": [
+            "source-9f0876cd909bd88324f781aa"
+          ],
+          "text": "Un processeur peut partager le traitement avec un circuit spécialisé. Dans l’étude « FPGA-Microprocessor Based Sensor for Faults Detection in Induction Motors Using Time-Frequency and Machine Learning Methods », les auteurs ont associé un microprocesseur ARM et un FPGA, un circuit dont la logique est reconfigurable, sur une même carte pour diagnostiquer des défauts de moteurs asynchrones. Leur dispositif analyse des images infrarouges et des mesures de courant pour distinguer le fonctionnement normal de plusieurs types de défauts. Les essais de diagnostic ont utilisé les données de deux bancs d’essai. Les auteurs rapportent séparément que certains algorithmes se sont exécutés plus vite sur les modules spécialisés du FPGA que sur le microprocesseur ARM du même système. La comparaison porte sur ces traitements et ce montage, non sur la vitesse des FPGA et des processeurs en général."
+        }
+      ],
+      "slug": "article-fc33e9bd8154afd9e9f6472e",
+      "sources": [
+        {
+          "edition": "web-da895a704499d9d7 · 2026-12-26 · 5b5ff247ac84673aeb98c687a755dfa9fdbacdd5bcb570c307f0f736edb9c26d",
+          "id": "source-9f45cf1a48172035bb518603",
+          "locator": "https://en.wikipedia.org/wiki/Central_processing_unit",
+          "policy": {
+            "attribution": "Central processing unit - Wikipedia · web-da895a704499d9d7 · 2026-12-26 · 5b5ff247ac84673aeb98c687a755dfa9fdbacdd5bcb570c307f0f736edb9c26d",
+            "export": true,
+            "quote": false,
+            "read": true,
+            "reference": true,
+            "revoked": false
+          },
+          "title": "Central processing unit - Wikipedia · web-da895a704499d9d7 · 2026-12-26 · 5b5ff247ac84673aeb98c687a755dfa9fdbacdd5bcb570c307f0f736edb9c26d",
+          "url": ""
+        },
+        {
+          "edition": "web-cc7645904cee06a3 · 2026-12-26 · bb4998a2a67f8fe0fb99ca2464a5861c8410e34ceecd5c5e61f2d6190f5a6d1a",
+          "id": "source-63f114f5b2b135ba262a4f88",
+          "locator": "https://en.wikipedia.org/wiki/Microprocessor",
+          "policy": {
+            "attribution": "Microprocessor - Wikipedia · web-cc7645904cee06a3 · 2026-12-26 · bb4998a2a67f8fe0fb99ca2464a5861c8410e34ceecd5c5e61f2d6190f5a6d1a",
+            "export": true,
+            "quote": false,
+            "read": true,
+            "reference": true,
+            "revoked": false
+          },
+          "title": "Microprocessor - Wikipedia · web-cc7645904cee06a3 · 2026-12-26 · bb4998a2a67f8fe0fb99ca2464a5861c8410e34ceecd5c5e61f2d6190f5a6d1a",
+          "url": ""
+        },
+        {
+          "edition": "PMC11054184 · 2026-12-26 · a2bf1f21d5db74411356c8a129f755e43574ee238f79eeb4434797f95a85500e",
+          "id": "source-9f0876cd909bd88324f781aa",
+          "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11054184.1/PMC11054184.1.xml",
+          "policy": {
+            "attribution": "FPGA-Microprocessor Based Sensor for Faults Detection in Induction Motors Using Time-Frequency and Machine Learning Methods · PMC11054184 · 2026-12-26 · a2bf1f21d5db74411356c8a129f755e43574ee238f79eeb4434797f95a85500e",
+            "export": true,
+            "quote": false,
+            "read": true,
+            "reference": true,
+            "revoked": false
+          },
+          "title": "FPGA-Microprocessor Based Sensor for Faults Detection in Induction Motors Using Time-Frequency and Machine Learning Methods · PMC11054184 · 2026-12-26 · a2bf1f21d5db74411356c8a129f755e43574ee238f79eeb4434797f95a85500e",
+          "url": ""
+        }
+      ],
+      "title": "Processeur",
+      "type": "Article"
+    }
+  ]
 }
