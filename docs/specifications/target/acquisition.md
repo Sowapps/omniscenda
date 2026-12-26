@@ -61,7 +61,8 @@ On 26 December 2026 the operator asked OS to insist that the writer challenges i
 - A program checks a draft during the turn when the client can call tools. The same checks apply to the answer in every case.
 - The writer answers each request: done and where, or impossible and why. The reader sees that answer.
 - A reader challenges its own remedies, so that a correction does not create the next request.
-- No quality rule is weakened. Compare corrections, tokens and time over six first editions with the earlier ones, with two clients when their quota allows. Remove what does not help.
+- No quality rule is weakened. In the [first trial](../../../notes/handover/REVISION-01.md#trial-of-the-critical-review) returns by program fell from 13 to 0 and average new tokens were lower, total tokens were not. Another correction and different subjects prevent attributing this to the review alone. Keep measuring on the next series, reduce the cost of the first text, and qualify more subjects with a second client.
+- A reader sometimes asks for a unit conversion that the writer may not calculate. Let a program supply it.
 
 ## Sources never block an acquisition
 

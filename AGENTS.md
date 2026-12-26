@@ -19,8 +19,10 @@ Start with [the project brief](docs/project/README.md). Use the [documentation i
 These rules come from the SoHub guide and apply to every message to the operator.
 
 - Write short French reports. Put the important information first and make it stand out. Say what the operator can use, what remains blocked and any decision only they can make. Leave out internal identifiers, role bookkeeping and mechanics.
-- Present a plan in the conversation itself. Open with the objective in one bold sentence. Then give one table row per lot with its name, its observable result including the main refusal or failure case, and its estimated time. Follow with guarantees and exclusions, then current progress and target. End with the total estimated time in bold and the exact approval requested. When revising a plan, say what changed.
+- Send every plan as a SoHub card, a new one each time a plan is requested, shown again or changed, and write it in the reply too. Nothing starts before an explicit GO on the current version. Open with the objective in one bold sentence. Then give one heading per lot with its number, name and estimated time, followed by short points for its observable result including the main refusal or failure case. No table. Follow with guarantees and exclusions, then current progress and target. End with the total estimated time in bold and the exact approval requested. When revising a plan, say what changed.
 - Give no finish time while a plan is only proposed. During execution give the active assignment count and the estimated finish in each update.
+- Say « connaissance », « fiche de connaissance » or « fiche wiki », never « article ». Report delivered records, time and tokens, never calls.
+- When the operator gives a rule, record it at once and say where it is recorded.
 - Answer each remark received during work in one sentence, record it privately and continue.
 - At closure report the result, actual against estimated time and the reason for any gap, verified results, before and after progress, observed quotas, what remains and the next proposed plan. Mark missing observations.
 - Use Paris time without a timezone label.
