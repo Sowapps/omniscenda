@@ -453,6 +453,16 @@
       ]
     ],
     [
+      "francais-langue",
+      "article-21379158fd4b927223a49c24",
+      "article-21379158fd4b927223a49c24.json",
+      [
+        "article",
+        "history",
+        "versions"
+      ]
+    ],
+    [
       "gateway-arch",
       "article-f1d55dc9cf036841aabb9d35",
       "gateway-arch.json",
@@ -1901,6 +1911,7 @@
     "article-1ce653b2e992eee063cd50bd": "climat/energie",
     "article-1d457300c940afb3bdbdc407": "informatique/formats",
     "article-1e1c61bada82036e0fe25ee4": "mathematiques/nombres",
+    "article-21379158fd4b927223a49c24": "langues/langues-du-monde",
     "article-239504fd7bbcac9724411a8d": "geographie/montagnes",
     "article-26287f0af78a6c7a4d24049d": "mathematiques/statistiques",
     "article-2779ba04709ff2f58da3665d": "techniques/ascenseurs",
