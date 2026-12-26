@@ -26,6 +26,7 @@ sys.path.insert(0, str(ROOT / "app/bin"))
 MINUTES, TOKENS, GRANTED = 15, 1_500_000, 3_000_000  # The last one needs the operator's agreement each time.
 DELIVERY = 120  # Seconds kept for the checks, the layout and the two merges, measured between 40 and 60.
 CHECKS = 150    # Seconds for every reader check together.
+IMAGE = 180     # Seconds for the independent reader of an illustration. A knowledge without one needs none.
 LAYOUT = 60     # Seconds left to the layout and its proof once the reader checks have passed. It is never a reason to refuse.
 MANDATE, EXTENSION = 900, 6 * 3600  # Renew a mandate that ends within a run, for as long as a new one lasts.
 ROUNDS = 40     # Technical ceiling of the ledger. Time and tokens are the real limits.
@@ -298,6 +299,7 @@ class Revision:
             if not merged:
                 self.clean(checkout, branch)
                 commit = self.synchronize(home, checkout, branch, identifier)
+                commit = self.keep(checkout, commit)
                 laying = self.start_layout(checkout)
                 try:
                     self.check(checkout)
@@ -340,6 +342,30 @@ class Revision:
         changed = git("diff", "--name-only", base, commit, cwd=checkout).splitlines()
         need(self.belongs(changed), "unexpected files in the edition")
         self.progress(f"synchronized, {len(changed)} files")
+        return commit
+
+    def keep(self, checkout, commit):
+        """The edition gets its illustration back, then a program compares it with the one a reader has now. A loss stops the delivery."""
+        key = self.article["id"]
+        try:
+            done = sp.run([sys.executable, "-IB", "scripts/dev/illustrate.py", "--write", "--only", key], cwd=checkout, capture_output=True, text=True, timeout=IMAGE)
+            image = next((line for line in done.stdout.splitlines() if line.startswith("WAITS")), "") or (done.stderr.strip().splitlines() or ["no answer"])[-1][:200] if done.returncode else ""
+        except sp.TimeoutExpired:
+            image = "the reader of the illustration did not answer in time"
+        if git("status", "--porcelain", cwd=checkout):
+            git("add", "--", "knowledges", "app/catalogue", cwd=checkout)
+            need(self.belongs(git("diff", "--cached", "--name-only", cwd=checkout).splitlines()), "unexpected files with the illustration")
+            message = git("log", "-1", "--format=%B", commit, cwd=checkout)
+            git("reset", "-q", "--soft", commit + "~1", cwd=checkout)
+            git("commit", "-q", "-m", message, cwd=checkout)
+            need(not git("status", "--porcelain", cwd=checkout), "the illustration left other files")
+            commit = git("rev-parse", "HEAD", cwd=checkout)
+            self.progress("illustration kept")
+        done = sp.run([sys.executable, "-IB", "scripts/dev/losses.py", "--since", commit + "~1", "--only", key], cwd=checkout, capture_output=True, text=True, timeout=60)
+        lost = next((line for line in done.stdout.splitlines() if line.startswith("LOST")), None)
+        # An illustration that already waited is not lost by this edition. One that a reader sees now is.
+        need(not done.returncode, f"a reader would lose something, {lost}" + (f" ({image})" if image else "") if lost else "the comparison with the earlier edition failed: " + done.stderr.strip()[-200:])
+        self.progress("nothing lost")
         return commit
 
     def check(self, checkout):
