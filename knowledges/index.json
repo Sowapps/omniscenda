@@ -1523,6 +1523,16 @@
       ]
     ],
     [
+      "source-primaire",
+      "article-7ffa338c08b38104baebc059",
+      "article-7ffa338c08b38104baebc059.json",
+      [
+        "article",
+        "history",
+        "versions"
+      ]
+    ],
+    [
       "spectroscope",
       "article-291dce50e1397f7a8ce378eb",
       "article-291dce50e1397f7a8ce378eb.json",
@@ -2030,6 +2040,7 @@
     "article-7cd861bf3ebdd043230fdf0c": "geographie/montagnes",
     "article-7d735e475515938d5e43750b": "architecture/ponts",
     "article-7e9f23fba04a52ca1100dfca": "architecture/batiments-et-tours",
+    "article-7ffa338c08b38104baebc059": "sources-et-preuves/methodes",
     "article-8118330c9ed2576b8c991f21": "medecine/valvulopathies",
     "article-8285a85c391e622b94cdb8dc": "intelligence-artificielle/evaluation",
     "article-845574402774fe14f82c4733": "mathematiques/geometrie",
