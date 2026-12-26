@@ -1,0 +1,229 @@
+{
+  "allowed": true,
+  "facts": [],
+  "id": "article-98524b11168155b73314bd8e",
+  "kind": "subject",
+  "lang": "fr",
+  "lead": "L’évaluation des modèles de langage regroupe les méthodes qui servent à mesurer ce que savent faire ces programmes, avec quelle fiabilité et avec quels défauts. Un modèle de langage apprend, à partir de textes, à estimer la probabilité des mots ou des caractères. Les plus grands répondent à des questions, résument des documents ou conversent. Pour les évaluer, on peut mesurer leur capacité à prédire un texte, leur faire passer des tests dont les réponses sont connues, demander à des personnes de comparer leurs réponses ou confier ce jugement à un autre modèle. Ces approches ne mesurent pas la même chose. Un score dépend aussi des questions choisies, de la façon de les poser et de la présence éventuelle du test dans les données d’entraînement. Il renseigne donc sur une performance dans des conditions précises, et non sur une intelligence générale.",
+  "leadRefs": [
+    "source-aaaa42e6e1cf61f4093e6195",
+    "source-1c967e47ba7068b4a8c3d7cb",
+    "source-744fb1b38d5809088f4a6604",
+    "source-abe603ac25a0b652487ddb7f",
+    "source-b1df0a33bb3b169542b02e91",
+    "source-e35a0bd76070483bd9bd5a3f"
+  ],
+  "policy": {
+    "attribution": "Évaluation des modèles de langage",
+    "export": true,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "relations": [],
+  "revision": 1,
+  "sections": [
+    {
+      "heading": "Mesurer la prédiction du texte",
+      "refs": [
+        "source-aaaa42e6e1cf61f4093e6195"
+      ],
+      "text": "Les mesures traditionnelles portent sur la tâche même qu’apprend le modèle : attribuer des probabilités à un texte. Elles s’appuient sur l’entropie, notion proposée par Claude Shannon pour quantifier l’information moyenne contenue dans un message. Shannon l’a appliquée à l’anglais imprimé. Plus on connaît de lettres précédentes, moins la suivante est incertaine.\n\nL’entropie croisée compare la distribution de probabilités apprise par le modèle à celle qu’on observe dans les textes. L’entraînement cherche à la réduire. La perplexité exprime la même information sous une autre forme, et l’on peut passer de l’une à l’autre par un calcul. Une valeur basse signale un modèle qui prédit mieux la suite du texte.\n\nCes mesures sont dites intrinsèques, car elles ne passent par aucune application. Elles restent très utiles pendant l’entraînement. En revanche, elles annoncent souvent mal la réussite dans une tâche particulière. Quand les modèles ont commencé à servir de base à d’autres applications, on les a donc aussi jugés sur ces usages, par exemple reconnaître le sentiment exprimé par une phrase ou repérer deux formulations équivalentes. Des ensembles de tests comme GLUE réunissent plusieurs tâches de ce genre."
+    },
+    {
+      "heading": "Les examens à réponses connues",
+      "refs": [
+        "source-47768a2f7d8cf80d2cb4605b",
+        "source-b1df0a33bb3b169542b02e91"
+      ],
+      "text": "Un banc d’essai, ou « benchmark », est une collection de questions ou de tâches soumise à plusieurs modèles pour les comparer. Lorsque chaque question a une réponse connue, la correction peut être automatique. MMLU en est un exemple très utilisé. Ce questionnaire à choix multiples couvre 57 tâches, des mathématiques élémentaires au droit. Le modèle doit choisir entre quatre réponses, si bien que le hasard donne environ 25 % de réussite.\n\nLa manière d’interroger le modèle compte. On peut lui présenter la question seule ou la faire précéder de quelques exemples résolus. Dans l’article qui a présenté MMLU, en 2020, la plus grande version de GPT-3 obtenait environ 37,7 % sans exemple et 43,9 % avec exemples. Des personnes non spécialisées, recrutées en ligne, atteignaient 34,5 %. Les auteurs estimaient le niveau des experts à environ 89,8 %. Cette valeur s’appuie sur le 95e centile des candidats à des examens réels, un niveau que peu d’entre eux dépassent, et sur des suppositions lorsque ces résultats manquaient. La moyenne masquait en outre de forts écarts : GPT-3 allait de 26 % en chimie universitaire à 69 % en politique étrangère des États-Unis.\n\nUn test peut devenir trop facile pour départager les meilleurs modèles. On parle alors de saturation. C’est ce qui est arrivé à MMLU : quelques années plus tard, les auteurs d’un autre test, Humanity’s Last Exam, ont constaté que les modèles les plus avancés du moment y dépassaient 90 %. Ils ont donc réuni des questions plus difficiles, rédigées par des spécialistes et dotées de réponses courtes et vérifiables. Les modèles testés dans leur article y obtiennent de faibles scores. C’est en partie voulu, car la sélection visait à écarter les questions que des modèles existants résolvaient déjà. Selon les auteurs, une réussite élevée indiquerait un niveau d’expert sur des questions universitaires fermées. Elle ne dirait rien des tâches ouvertes, exclues du test."
+    },
+    {
+      "heading": "Au-delà des bonnes réponses",
+      "refs": [
+        "source-1c967e47ba7068b4a8c3d7cb",
+        "source-b1df0a33bb3b169542b02e91",
+        "source-47768a2f7d8cf80d2cb4605b"
+      ],
+      "text": "La proportion de bonnes réponses ne suffit pas à décrire un modèle. Le projet HELM, présenté en 2022, croise donc des scénarios, c’est-à-dire des usages définis par une tâche, un domaine et une langue, avec 7 catégories de mesures. L’exactitude porte sur la justesse des réponses. La calibration vérifie que la confiance affichée correspond à la probabilité d’avoir raison. La robustesse examine si les résultats résistent à des modifications du texte soumis. L’équité compare les performances entre groupes de personnes. Le biais désigne ici les biais sociaux dans les textes produits, et la toxicité leur caractère offensant. L’efficacité concerne notamment les coûts de calcul et les temps d’exécution.\n\nDans sa première version, HELM a évalué 30 modèles. Sur les 112 combinaisons possibles entre scénarios principaux et mesures, 98 ont été réalisées. Avant ce travail, selon ses auteurs, un modèle n’était évalué en moyenne que sur 17,9 % de ces scénarios principaux, ce qui rendait les comparaisons difficiles. Les classements par exactitude, robustesse et équité s’y ressemblaient. Ceux établis selon le biais et la toxicité différaient nettement : un bon rang sur un critère n’en garantit pas un sur un autre.\n\nCes mesures ont elles-mêmes des faiblesses. Les auteurs soulignent que l’équité est une notion débattue, qui peut être traduite en chiffres de plusieurs façons. Ils précisent que la validité de leurs mesures de biais social n’a, pour l’essentiel, pas été vérifiée et que l’outil employé pour la toxicité a des défauts connus. Les scénarios principaux ne couvraient que l’anglais, avec certaines de ses variétés.\n\nLa calibration illustre l’intérêt de regarder plus loin que l’exactitude. Sur MMLU, l’écart entre la confiance moyenne de GPT-3 et sa réussite réelle atteignait 24 points dans certaines matières. Les auteurs de Humanity’s Last Exam observent eux aussi que, sur leur test, conçu pour être très difficile, les modèles donnent souvent des réponses fausses avec une grande assurance. Ces résultats ne disent pas à quelle fréquence cela se produit dans l’usage courant. Ils invitent toutefois à ne pas prendre l’assurance d’un modèle pour une preuve."
+    },
+    {
+      "heading": "La préférence humaine et les classements",
+      "refs": [
+        "source-abe603ac25a0b652487ddb7f",
+        "source-cf6f7ed2a1a162eec16ac936"
+      ],
+      "text": "Beaucoup de demandes, comme rédiger une lettre ou donner un conseil, n’ont pas de réponse unique. On peut alors demander à des personnes laquelle de deux réponses elles préfèrent. Chatbot Arena applique ce principe en ligne. L’utilisateur pose une question, lit les réponses de deux modèles anonymes, puis vote. Leurs noms n’apparaissent qu’ensuite. Un modèle statistique, dit de Bradley-Terry, tire de ces duels un classement général.\n\nLes données publiées par ses créateurs, arrêtées en janvier 2024, portaient sur plus de 50 modèles. Les conversations étaient en anglais dans 77 % des cas. Sur des duels réexaminés par des étudiants avancés de Berkeley, considérés comme experts, le public et ces experts s’accordaient dans 72 % à 83 % des cas. Deux experts ne s’accordaient eux-mêmes que dans 79,4 % à 89,8 % des cas, selon les modèles opposés. Les créateurs reconnaissent toutefois que le public est sans doute surtout composé d’amateurs et de chercheurs du domaine. Des votants laissent aussi passer des erreurs de fait. Enfin, cette étude porte sur l’utilité perçue des réponses, et non sur leur sécurité.\n\nUn classement influent peut aussi être faussé par ses règles. Une étude critique de 2025, « The Leaderboard Illusion », a examiné la plateforme de janvier 2024 à avril 2025. Selon ses auteurs, quelques entreprises pouvaient essayer plusieurs variantes d’un modèle en privé et ne publier que le meilleur résultat. Ils ont relevé 27 variantes privées chez Meta avant la sortie de Llama 4. Or retenir le meilleur de plusieurs essais fait monter le score sans que le modèle soit forcément supérieur.\n\nIls estiment aussi que Google et OpenAI ont reçu respectivement 19,2 % et 20,4 % des données de la plateforme, contre 29,7 % pour 83 modèles à paramètres ouverts réunis, c’est-à-dire des modèles dont les valeurs apprises pendant l’entraînement sont rendues accessibles. Selon eux, cet écart compte, car disposer de ces données aide à mieux réussir sur des questions semblables à celles de la plateforme. Une partie des auteurs avait elle-même soumis des modèles concurrents, ce qu’ils signalent. Ces constats sont les leurs, et la position des organisateurs sur ces critiques n’est pas rapportée ici."
+    },
+    {
+      "heading": "Des modèles comme juges",
+      "refs": [
+        "source-744fb1b38d5809088f4a6604"
+      ],
+      "text": "Recueillir des avis humains coûte cher et prend du temps. Une solution consiste à demander à un modèle performant de noter une réponse ou d’en départager deux. L’équipe à l’origine de Chatbot Arena a étudié cette méthode avec MT-bench, une série de 80 questions ouvertes posées en plusieurs tours de conversation. Elle a comparé les verdicts de modèles à ceux de 58 évaluateurs humains, pour la plupart étudiants avancés. Hors égalités, GPT-4 s’accordait avec eux dans 85 % des cas, contre 81 % entre humains.\n\nCe résultat concerne un juge, un jeu de questions et un public particuliers. Il montre une proximité avec des préférences humaines, pas l’exactitude des verdicts. L’étude relève en effet plusieurs biais. Le biais de position pousse un juge à favoriser une réponse selon sa place, le plus souvent la première. Trois modèles juges ont été testés sur ce point, avec deux réponses proches dont on inversait l’ordre. Seul GPT-4 restait cohérent dans plus de 60 % des cas. Le biais de longueur récompense une réponse allongée sans information nouvelle. Le biais d’autopromotion désigne la tendance possible d’un modèle à préférer ses propres productions. S’y ajoutent des limites de raisonnement.\n\nCertaines précautions aident. Montrer au juge quelques exemples de bons jugements a fait passer la cohérence de GPT-4 de 65,0 % à 77,5 %, mais les auteurs rappellent qu’un juge cohérent n’est pas forcément un juge exact. Ils recommandent de combiner les tests de capacités et les évaluations fondées sur les préférences."
+    },
+    {
+      "heading": "La contamination des tests",
+      "refs": [
+        "source-e35a0bd76070483bd9bd5a3f",
+        "source-defd631bfdc9e3819f873056",
+        "source-47768a2f7d8cf80d2cb4605b",
+        "source-abe603ac25a0b652487ddb7f",
+        "source-cf6f7ed2a1a162eec16ac936"
+      ],
+      "text": "Les modèles apprennent sur de vastes ensembles de textes tirés d’Internet, où circulent aussi des tests publics. Des questions d’examen, ou des textes très proches, peuvent ainsi se glisser dans les données d’entraînement. C’est la contamination. Le modèle risque alors de restituer une réponse déjà rencontrée, et son score surestime ses capacités.\n\nPour en mesurer l’effet, des chercheurs ont présenté en 2024 GSM1k, un ensemble de 1 205 problèmes de mathématiques de niveau scolaire. Il imite GSM8k, un test public très employé, avec une difficulté comparable, mais il a été rédigé par des humains et gardé hors du domaine public au moment de l’étude. Les modèles les plus touchés perdaient jusqu’à 8 points de réussite sur les problèmes inédits. Les modèles les plus performants, eux, obtenaient des résultats semblables sur les deux ensembles. Les auteurs avancent deux explications possibles : ces modèles savent mieux traiter des problèmes nouveaux, ou leurs concepteurs surveillent mieux leurs données.\n\nLes modèles qui avaient tendance à reproduire plus facilement les questions de GSM8k étaient aussi, en général, ceux dont l’écart était le plus grand. Cela suggère une mémorisation partielle, sans prouver qu’elle explique toute la baisse. Les auteurs insistent aussi sur le fait qu’un score gonflé ne signifie pas une absence de raisonnement, puisque tous les modèles résolvaient une partie des problèmes nouveaux. L’étude ne porte que sur l’arithmétique scolaire, et son résultat ne peut pas être étendu tel quel à d’autres tests.\n\nUne parade consiste à garder des questions secrètes, au moins un temps. Les auteurs de GSM1k s’engageaient à publier leur ensemble au plus tard en juin 2025, et des problèmes en sont désormais consultables en ligne. Humanity’s Last Exam publie une grande partie de ses questions, mais conserve un ensemble privé pour repérer les modèles trop ajustés au test.\n\nUne autre parade consiste à recueillir sans cesse de nouvelles questions auprès des utilisateurs, comme le fait Chatbot Arena. Elle n’est pas complète. Selon les auteurs de « The Leaderboard Illusion » (2025), les entreprises qui reçoivent beaucoup de données de la plateforme peuvent ajuster leurs modèles à ce classement particulier, sans que leur qualité générale progresse autant."
+    },
+    {
+      "heading": "Interpréter un résultat",
+      "refs": [
+        "source-1c967e47ba7068b4a8c3d7cb",
+        "source-b1df0a33bb3b169542b02e91",
+        "source-abe603ac25a0b652487ddb7f",
+        "source-47768a2f7d8cf80d2cb4605b"
+      ],
+      "text": "Pour comprendre un score, il faut savoir quel test a été utilisé, dans quelle langue, avec quelles consignes et selon quel mode de correction. Deux pourcentages issus de tests différents ne se comparent pas directement. Deux modèles évalués sur le même test ne se comparent bien que si les conditions sont identiques, ce que HELM a cherché à garantir en les normalisant.\n\nLe choix de l’outil dépend de la question posée. Un examen à réponses connues renseigne sur des connaissances ou des raisonnements vérifiables. Un vote renseigne sur ce que préfèrent les participants. Aucun des deux n’établit à lui seul qu’un modèle convient à un usage professionnel. Les créateurs de Chatbot Arena avertissent d’ailleurs que leurs données peuvent mal refléter les domaines spécialisés.\n\nLa sécurité forme un domaine à part. HELM comporte des évaluations ciblées, notamment sur la désinformation et la reproduction de textes protégés par le droit d’auteur. Les études présentées ici ne permettent pas pour autant de dire quels modèles sont sûrs, ni de juger ceux qui accomplissent des actions en autonomie."
+    }
+  ],
+  "slug": "article-98524b11168155b73314bd8e",
+  "sources": [
+    {
+      "edition": "web-1039da7b3e9ed91c · 2026-12-26 · 04c842b99ee13294b1b8828801c2e22e65bebff15e37a8f39d1c15730432e77d",
+      "id": "source-aaaa42e6e1cf61f4093e6195",
+      "locator": "https://thegradient.pub/understanding-evaluation-metrics-for-language-models/",
+      "policy": {
+        "attribution": "Evaluation Metrics for Language Modeling · web-1039da7b3e9ed91c · 2026-12-26 · 04c842b99ee13294b1b8828801c2e22e65bebff15e37a8f39d1c15730432e77d",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Evaluation Metrics for Language Modeling · web-1039da7b3e9ed91c · 2026-12-26 · 04c842b99ee13294b1b8828801c2e22e65bebff15e37a8f39d1c15730432e77d",
+      "url": ""
+    },
+    {
+      "edition": "web-3ff59be05109e573 · 2026-12-26 · 97bc1ac3a6eb52270acccd632c866c86fdc7f79098deda7bf3ebf1be6e494109",
+      "id": "source-1c967e47ba7068b4a8c3d7cb",
+      "locator": "https://ar5iv.labs.arxiv.org/html/2211.09110",
+      "policy": {
+        "attribution": "[2211.09110] Holistic Evaluation of Language Models · web-3ff59be05109e573 · 2026-12-26 · 97bc1ac3a6eb52270acccd632c866c86fdc7f79098deda7bf3ebf1be6e494109",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "[2211.09110] Holistic Evaluation of Language Models · web-3ff59be05109e573 · 2026-12-26 · 97bc1ac3a6eb52270acccd632c866c86fdc7f79098deda7bf3ebf1be6e494109",
+      "url": ""
+    },
+    {
+      "edition": "web-0ee80553bc75cef2 · 2026-12-26 · d62f82e46c950c2a20780669ba6b04d80c1f05f90f2026cdc43189676ef03c5f",
+      "id": "source-744fb1b38d5809088f4a6604",
+      "locator": "https://ar5iv.labs.arxiv.org/html/2306.05685",
+      "policy": {
+        "attribution": "[2306.05685] Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena · web-0ee80553bc75cef2 · 2026-12-26 · d62f82e46c950c2a20780669ba6b04d80c1f05f90f2026cdc43189676ef03c5f",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "[2306.05685] Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena · web-0ee80553bc75cef2 · 2026-12-26 · d62f82e46c950c2a20780669ba6b04d80c1f05f90f2026cdc43189676ef03c5f",
+      "url": ""
+    },
+    {
+      "edition": "web-bbb0f36f8782d5c0 · 2026-12-26 · 094e03da95992d7fd024eca69c019929159d98c8a53d73c4da19914a84a89ca3",
+      "id": "source-abe603ac25a0b652487ddb7f",
+      "locator": "https://ar5iv.labs.arxiv.org/html/2403.04132",
+      "policy": {
+        "attribution": "[2403.04132] Chatbot Arena: An Open Platform for Evaluating LLMs by Human Preference · web-bbb0f36f8782d5c0 · 2026-12-26 · 094e03da95992d7fd024eca69c019929159d98c8a53d73c4da19914a84a89ca3",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "[2403.04132] Chatbot Arena: An Open Platform for Evaluating LLMs by Human Preference · web-bbb0f36f8782d5c0 · 2026-12-26 · 094e03da95992d7fd024eca69c019929159d98c8a53d73c4da19914a84a89ca3",
+      "url": ""
+    },
+    {
+      "edition": "web-960f2e286b951b95 · 2026-12-26 · f96d6d4eb8e463143a02f7533bdfea251534758f54aef6422d05482fdfc9af51",
+      "id": "source-b1df0a33bb3b169542b02e91",
+      "locator": "https://ar5iv.labs.arxiv.org/html/2009.03300",
+      "policy": {
+        "attribution": "[2009.03300] Measuring Massive Multitask Language Understanding · web-960f2e286b951b95 · 2026-12-26 · f96d6d4eb8e463143a02f7533bdfea251534758f54aef6422d05482fdfc9af51",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "[2009.03300] Measuring Massive Multitask Language Understanding · web-960f2e286b951b95 · 2026-12-26 · f96d6d4eb8e463143a02f7533bdfea251534758f54aef6422d05482fdfc9af51",
+      "url": ""
+    },
+    {
+      "edition": "web-371b71d32a42d892 · 2026-12-26 · 7f25a40c3e16d0e0b961c4805eb0fc67c7c19a6b946e25c281c31ad12ffa9989",
+      "id": "source-e35a0bd76070483bd9bd5a3f",
+      "locator": "https://ar5iv.labs.arxiv.org/html/2405.00332",
+      "policy": {
+        "attribution": "[2405.00332] A Careful Examination of Large Language Model Performance on Grade School Arithmetic · web-371b71d32a42d892 · 2026-12-26 · 7f25a40c3e16d0e0b961c4805eb0fc67c7c19a6b946e25c281c31ad12ffa9989",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "[2405.00332] A Careful Examination of Large Language Model Performance on Grade School Arithmetic · web-371b71d32a42d892 · 2026-12-26 · 7f25a40c3e16d0e0b961c4805eb0fc67c7c19a6b946e25c281c31ad12ffa9989",
+      "url": ""
+    },
+    {
+      "edition": "web-5367f6405727c5b9 · 2026-12-26 · 3be8506ca843e8a72bea72c543c2b047231f1658dbe440c39d3fa85fe289d879",
+      "id": "source-47768a2f7d8cf80d2cb4605b",
+      "locator": "https://ar5iv.labs.arxiv.org/html/2501.14249",
+      "policy": {
+        "attribution": "[2501.14249] Humanity’s Last Exam · web-5367f6405727c5b9 · 2026-12-26 · 3be8506ca843e8a72bea72c543c2b047231f1658dbe440c39d3fa85fe289d879",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "[2501.14249] Humanity’s Last Exam · web-5367f6405727c5b9 · 2026-12-26 · 3be8506ca843e8a72bea72c543c2b047231f1658dbe440c39d3fa85fe289d879",
+      "url": ""
+    },
+    {
+      "edition": "web-8be8ed93e6447029 · 2026-12-26 · 688c4d2758e14d6ae5859c37707ec84a90e5cccecdfa399b29c5491e5b932adc",
+      "id": "source-cf6f7ed2a1a162eec16ac936",
+      "locator": "https://ar5iv.labs.arxiv.org/html/2504.20879",
+      "policy": {
+        "attribution": "[2504.20879] The Leaderboard Illusion · web-8be8ed93e6447029 · 2026-12-26 · 688c4d2758e14d6ae5859c37707ec84a90e5cccecdfa399b29c5491e5b932adc",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "[2504.20879] The Leaderboard Illusion · web-8be8ed93e6447029 · 2026-12-26 · 688c4d2758e14d6ae5859c37707ec84a90e5cccecdfa399b29c5491e5b932adc",
+      "url": ""
+    },
+    {
+      "edition": "web-19f7e861b63dbe13 · 2026-12-26 · 75c10a78bde826a54ab7c843c1650269016857217a55500c64158899669128e3",
+      "id": "source-defd631bfdc9e3819f873056",
+      "locator": "https://huggingface.co/datasets/ScaleAI/gsm1k",
+      "policy": {
+        "attribution": "ScaleAI/gsm1k · Datasets at Hugging Face · web-19f7e861b63dbe13 · 2026-12-26 · 75c10a78bde826a54ab7c843c1650269016857217a55500c64158899669128e3",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "ScaleAI/gsm1k · Datasets at Hugging Face · web-19f7e861b63dbe13 · 2026-12-26 · 75c10a78bde826a54ab7c843c1650269016857217a55500c64158899669128e3",
+      "url": ""
+    }
+  ],
+  "title": "Évaluation des modèles de langage",
+  "type": "Article"
+}
