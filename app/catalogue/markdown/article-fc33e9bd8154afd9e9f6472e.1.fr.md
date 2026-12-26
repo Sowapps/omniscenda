@@ -1,6 +1,6 @@
 # Processeur
 
-[Catalogue](../../../../../README.md) · [Informatique](../../../../../navigation/informatique/README.md) · [Matériel](../../../../../navigation/informatique/materiel.md)
+Archive du dépôt · Version 1 · [Version actuelle](../../README.md)
 
 En informatique, le processeur central, ou CPU, est le composant électronique qui exécute les instructions des programmes. Il effectue notamment des calculs et des opérations logiques, et commande des échanges avec les périphériques. Il se distingue de la mémoire principale, qui sert à stocker des instructions et des données. Dans la plupart des ordinateurs modernes, le processeur central prend la forme d’un microprocesseur, généralement réalisé sur une seule puce. Celle-ci peut réunir plusieurs unités de traitement, appelées cœurs. 〔1, 2〕
 
@@ -25,8 +25,3 @@ Un processeur peut partager le traitement avec un circuit spécialisé. Dans l�
 1. Central processing unit - Wikipedia · web-da895a704499d9d7 · 2026-12-26 · 5b5ff247ac84673aeb98c687a755dfa9fdbacdd5bcb570c307f0f736edb9c26d — https://en.wikipedia.org/wiki/Central\_processing\_unit
 2. Microprocessor - Wikipedia · web-cc7645904cee06a3 · 2026-12-26 · bb4998a2a67f8fe0fb99ca2464a5861c8410e34ceecd5c5e61f2d6190f5a6d1a — https://en.wikipedia.org/wiki/Microprocessor
 3. FPGA-Microprocessor Based Sensor for Faults Detection in Induction Motors Using Time-Frequency and Machine Learning Methods · PMC11054184 · 2026-12-26 · a2bf1f21d5db74411356c8a129f755e43574ee238f79eeb4434797f95a85500e — https://pmc-oa-opendata.s3.amazonaws.com/PMC11054184.1/PMC11054184.1.xml
-
-## Versions et données
-
-- [Fiche structurée (JSON)](record.json)
-- [Historique (JSON)](history.json)
