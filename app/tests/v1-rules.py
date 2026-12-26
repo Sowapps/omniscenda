@@ -68,6 +68,8 @@ class Rules(unittest.TestCase):
             self.assertEqual((report["decision"], [k for k, v in report["results"].items() if v]), ("refuse", [name]))
             # The author receives the wording of the rule. What readers did or received is not theirs to correct.
             self.assertEqual(standard.defect(report), None if name == "P7" else f"{name}: {standard.PROGRAM[name]} Figure missing.")
+        both = standard.defect(standard.validate({**CHECKS, "P2": broken, "P5": broken}, dict(reviewer=reply(rules)), names))
+        self.assertEqual([part[:3] for part in both.split(" / ")], ["P2:", "P5:"])
         for opinion, name in ((reply(rules, coverage=" "), "P8"), (reply(rules, corrections=[dict(rule="R1", place="lead", request="x")]), "P9")):
             report = standard.validate(CHECKS, dict(reviewer=opinion), names)
             self.assertEqual((report["decision"], [k for k, v in report["results"].items() if v]), ("refuse", [name]))

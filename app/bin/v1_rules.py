@@ -85,8 +85,8 @@ def gap(reply, asked):
 
 
 def defect(report):
-    """The first broken rule its author can correct, with its wording. None when the text itself is in order."""
-    return next((f'{name}: {PROGRAM[name]} {report["results"][name]}' for name in TEXT if report["results"][name]), None)
+    """Every broken rule its author can correct, with its wording. None when the text itself is in order."""
+    return " / ".join(f'{name}: {PROGRAM[name]} {report["results"][name]}' for name in TEXT if report["results"][name]) or None
 
 
 def validate(checks, opinions, asked):

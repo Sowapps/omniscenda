@@ -591,10 +591,22 @@ class Agent(fixture["StudyFixture"]):
                 self.assertEqual((paused["status"],paused["reason"]),("pending","correction-required"))
                 study.state=json.loads(study.path.read_bytes())
                 self.assertNotIn("plan",study.state)
+                # Cut while the author corrects: nothing is validated or read again, the same request is sent again.
+                readings=len(asked)
+                with self.assertRaises(InterruptedError):
+                    research.acquire(study,team,config,invoke=stopped,editorial_budget=9)
+                study.state=json.loads(study.path.read_bytes())
+                self.assertEqual(study.state["editorial"]["steps"][-1]["role"],"author")
+                before=study.state["editorial"]["steps"][-1]["input"]
+                study.replace_attempt="any"
                 turn=study.state["turns"][0]
+                self.assertEqual(len(asked),readings)
             with patch("v1_study_campaign.publish",side_effect=InterruptedError):
                 with self.assertRaises(InterruptedError):
                     research.acquire(study,team,config,invoke=opinion if legacy else cycle_turn,editorial_budget=9)
+            if program:
+                study.replace_attempt=None
+                self.assertEqual([s["input"] for s in study.state["editorial"]["steps"] if s["role"]=="author"],[before])
             if not legacy:
                 self.judged(study,asked,refuse,clinical,program)
             self.assertIsNone(study.state["agentReads"])

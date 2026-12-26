@@ -299,7 +299,7 @@ def numbered(view, role, original, payload, common, issues, documents, second, v
         task += (
             "This text was already corrected. " + (
             "In earlier say for each request of checklist whether it is resolved, "
-            "unresolved or no longer applies. " if issues else "") + "Only four problems may still break a rule: error, a false or misleading "
+            "unresolved or no longer applies. " if issues or version < standard.PROMPT else "") + "Only four problems may still break a rule: error, a false or misleading "
             "statement; unsupported, a statement its sources do not support; unresolved, an earlier request not "
             "satisfied; introduced, a defect created by the correction. A new omission goes to followup and its rule "
             "stays respected. ")
