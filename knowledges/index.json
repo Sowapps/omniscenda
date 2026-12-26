@@ -223,6 +223,16 @@
       ]
     ],
     [
+      "conflit-d-interets",
+      "article-c5df66649cd129e08f99d0e9",
+      "article-c5df66649cd129e08f99d0e9.json",
+      [
+        "article",
+        "history",
+        "versions"
+      ]
+    ],
+    [
       "connaissance",
       "article-18b4f5d933e6965817dedc18",
       "article-18b4f5d933e6965817dedc18.json",
@@ -2099,6 +2109,7 @@
     "article-c2fc9bd4a5978d88583c3fd6": "informatique/systeme-d-exploitation",
     "article-c3945c56e5be4461f4e4f913": "techniques/ascenseurs",
     "article-c432c6591a24f5add2fa663d": "mathematiques/geometrie",
+    "article-c5df66649cd129e08f99d0e9": "sources-et-preuves/biais",
     "article-c63010250223dc7c49943aa6": "histoire/actes-juridiques",
     "article-c82c1bfcfc57899acf0aa886": "mathematiques/nombres",
     "article-c9c63cea27bb9475a7509c25": "geographie/montagnes",
