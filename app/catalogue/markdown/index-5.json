@@ -1,10 +1,10 @@
 {
   "article-0cf85dffe244a90a5fd609c5": {
-    "digest": "239a0229cf635032a1c625c597fc38794040f8fd7dab0896662310075657c335",
+    "digest": "215b81b356c291acaa8ef45968795f0680bab375219a1440d734f2e2da09cbaa",
     "documents": {
-      "1": {
+      "2": {
         "fr": {
-          "sha256": "2e664c4a85d2974f29cc90b07fff5d302846d844bfa45e06ddf8f21a09d21cbb",
+          "sha256": "cc9ea575f319146bdadf16f726c67bf343f0dd77aa62d800fd121d8a6635d053",
           "links": {
             "../../../../../README.md": [
               "catalogue"
@@ -15,6 +15,22 @@
             ],
             "history.json": [
               "history",
+              "article-0cf85dffe244a90a5fd609c5"
+            ],
+            "revisions/1/README.md": [
+              "revision",
+              "article-0cf85dffe244a90a5fd609c5",
+              1
+            ]
+          }
+        }
+      },
+      "1": {
+        "fr": {
+          "sha256": "f1d91b65ba82c3eb7790d9ae0ea0197bd0435928d8d6d0f7ebf1d9ee5df21de7",
+          "links": {
+            "../../README.md": [
+              "article",
               "article-0cf85dffe244a90a5fd609c5"
             ]
           }
