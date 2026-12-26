@@ -973,6 +973,16 @@
       ]
     ],
     [
+      "plongement-lexical",
+      "article-e940e0da0bd7e58087319f3e",
+      "article-e940e0da0bd7e58087319f3e.json",
+      [
+        "article",
+        "history",
+        "versions"
+      ]
+    ],
+    [
       "pluton",
       "article-b5ae1a2fc46a5e0566bd90b9",
       "pluton.json",
@@ -1886,6 +1896,7 @@
     "article-e4dc80e549e53d0fa14e148b": "techniques/instruments",
     "article-e5afaffd0551d0afc7bc01d5": "philosophie/epistemologie",
     "article-e7092d6d4de1b2de3890813f": "arts/peinture",
+    "article-e940e0da0bd7e58087319f3e": "intelligence-artificielle/inference",
     "article-ec0d5b732215b1d9e87162e4": "architecture/tunnels",
     "article-edcd8515e178d7c5bd1fe8a9": "medecine/valvulopathies",
     "article-eddc1da0ee1348ab38e08651": "techniques/mecanismes",
