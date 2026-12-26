@@ -249,6 +249,26 @@ life.plants.07	life.plants	7	Welwitschia mirabilis
 life.plants.08	life.plants	8	Dionée attrape-mouche
 life.plants.09	life.plants	9	Nénuphar blanc
 life.plants.10	life.plants	10	Cocotier
+life.foundations.01	life.foundations	1	Biologie
+life.foundations.02	life.foundations	2	Cellule
+life.foundations.03	life.foundations	3	ADN
+life.foundations.04	life.foundations	4	ARN
+life.foundations.05	life.foundations	5	Gène
+life.foundations.06	life.foundations	6	Protéine
+life.foundations.07	life.foundations	7	Enzyme
+life.foundations.08	life.foundations	8	Évolution biologique
+life.foundations.09	life.foundations	9	Virus
+life.foundations.10	life.foundations	10	Bactérie
+life.informatics.01	life.informatics	1	Bio-informatique
+life.informatics.02	life.informatics	2	Génome
+life.informatics.03	life.informatics	3	Séquençage de l’ADN
+life.informatics.04	life.informatics	4	Alignement de séquences
+life.informatics.05	life.informatics	5	Phylogénétique
+life.informatics.06	life.informatics	6	Assemblage de génome
+life.informatics.07	life.informatics	7	Prédiction de la structure des protéines
+life.informatics.08	life.informatics	8	GenBank
+life.informatics.09	life.informatics	9	Transcriptomique
+life.informatics.10	life.informatics	10	Biologie des systèmes
 math.numbers.01	math.numbers	1	Nombre réel
 math.numbers.02	math.numbers	2	Entier naturel
 math.numbers.03	math.numbers	3	Nombre rationnel
