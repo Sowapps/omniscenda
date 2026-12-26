@@ -15,9 +15,11 @@
   "id": "article-c432c6591a24f5add2fa663d",
   "kind": "subject",
   "lang": "fr",
-  "lead": "Une ellipse est l’ensemble des points du plan dont la somme des distances à deux foyers fixes vaut 2a, avec a le demi-grand axe. Cette somme dépasse strictement la distance 2c entre les foyers, où c en est la moitié.",
+  "lead": "Une ellipse est l’ensemble des points du plan dont la somme des distances à deux foyers fixes vaut 2a, avec a le demi-grand axe. Cette somme dépasse strictement la distance 2c entre les foyers, où c en est la moitié. L’ellipse est aussi une section conique, c’est-à-dire une courbe obtenue en coupant un cône par un plan, ici avec une inclinaison qui donne une courbe fermée. Elle sert notamment à décrire les orbites des planètes et la réflexion des sons sous certaines voûtes.",
   "leadRefs": [
-    "source-9e4624c700802d3af048b213"
+    "source-9e4624c700802d3af048b213",
+    "source-0e2c3fdf9e403c561980d5e9",
+    "source-a77b8a3538785d3389ca1e68"
   ],
   "policy": {
     "attribution": "Ellipse",
@@ -29,7 +31,7 @@
   },
   "published": true,
   "relations": [],
-  "revision": 1,
+  "revision": 2,
   "sections": [
     {
       "heading": "Équation",
@@ -46,6 +48,49 @@
         "source-9e4624c700802d3af048b213"
       ],
       "text": "Les longueurs vérifient b² = a² − c². Si les foyers coïncident, leur distance est nulle. Le demi-petit axe a alors la même longueur que le demi-grand axe et la courbe est un cercle."
+    },
+    {
+      "heading": "Du cône au nom de l’ellipse",
+      "refs": [
+        "source-0e2c3fdf9e403c561980d5e9",
+        "source-a77b8a3538785d3389ca1e68",
+        "source-94d2de3880a1150d94faa121"
+      ],
+      "text": "L’inclinaison du plan qui coupe un cône détermine la forme de la section. Une ellipse apparaît quand le plan, oblique par rapport à la base, traverse entièrement le cône. S’il ne le traverse pas entièrement, la courbe reste ouverte : c’est une parabole ou une hyperbole. Un cylindre coupé de biais, de part en part, donne également une ellipse.\n\nLa découverte des sections coniques est attribuée au Grec Ménechme, vers 360-350 av. J.-C. Son œuvre est surtout connue par des commentateurs plus tardifs, et l’on ignore combien de propriétés de ces courbes il connaissait. Avant Apollonios, l’ellipse était appelée « section du cône acutangle », c’est-à-dire d’un cône dont l’angle au sommet est aigu.\n\nLe nom actuel est attribué à Apollonios, auteur d’un traité des coniques en huit livres. Les quatre premiers subsistent en grec, les trois suivants ne sont connus que par une traduction arabe et le dernier est perdu. Selon l’explication reprise des historiens Heath et Eves, le mot grec vient de la géométrie des aires et exprime l’idée de rester en deçà. Dans la définition d’Apollonios, un rectangle associé à chaque point de l’ellipse n’atteint pas une longueur fixe prise comme référence. Le nom renvoie donc à cette comparaison, et non à l’aspect aplati de la courbe."
+    },
+    {
+      "heading": "Tracé et excentricité",
+      "refs": [
+        "source-0e2c3fdf9e403c561980d5e9",
+        "source-94d2de3880a1150d94faa121"
+      ],
+      "text": "On peut tracer une ellipse avec deux punaises, une ficelle et un crayon. Les punaises marquent les foyers et retiennent les deux bouts de la ficelle, qui doit être plus longue que l’écart entre elles. Le crayon se déplace en gardant la ficelle tendue. Comme la longueur de celle-ci ne change pas, la somme des distances du crayon aux deux punaises reste constante.\n\nL’excentricité, notée e, indique la position des foyers par rapport au centre. C’est le quotient c/a, autrement dit la fraction du demi-grand axe qui sépare le centre d’un foyer. Elle est nulle pour un cercle et reste inférieure à un pour toute ellipse. À longueur de ficelle égale, rapprocher les punaises diminue l’excentricité et arrondit la courbe. Les écarter l’augmente et aplatit la courbe.\n\nL’excentricité permet une autre définition de l’ellipse, valable si elle n’est pas un cercle. À chaque foyer correspond une droite appelée directrice, perpendiculaire à la droite qui joint les foyers. Pour tout point de la courbe, la distance à un foyer divisée par la distance à la directrice correspondante est égale à l’excentricité."
+    },
+    {
+      "heading": "Aire et périmètre",
+      "refs": [
+        "source-0e2c3fdf9e403c561980d5e9",
+        "source-94d2de3880a1150d94faa121"
+      ],
+      "text": "L’aire de la surface entourée par l’ellipse est égale à πab, le produit du nombre π par les deux demi-axes. Lorsque ceux-ci sont égaux au rayon d’un cercle, on retrouve la formule de l’aire du disque. Il faut bien employer les demi-axes, et non les axes entiers. Une ellipse qui n’est pas un cercle a deux axes de symétrie, perpendiculaires au centre. Pris d’un bord à l’autre de la courbe, le plus long est le grand axe et le plus court le petit axe. Le centre est le milieu de chacun : un demi-axe va donc du centre à la courbe.\n\nLe périmètre, c’est-à-dire la longueur du contour, demande un autre outil. Il dépend du demi-grand axe et de l’excentricité, et s’exprime au moyen d’une fonction appelée intégrale elliptique complète de deuxième espèce. Pour en obtenir une valeur numérique, on peut additionner les termes d’une série, c’est-à-dire d’une somme prolongée indéfiniment. Celle de Gauss et Kummer converge rapidement : un petit nombre de termes en donne déjà une bonne approximation."
+    },
+    {
+      "heading": "Réflexion d’un foyer à l’autre",
+      "refs": [
+        "source-94d2de3880a1150d94faa121",
+        "source-4bd39af90b431cffab4210ed",
+        "source-0e2c3fdf9e403c561980d5e9"
+      ],
+      "text": "Un rayon lumineux qui part d’un foyer et se réfléchit sur l’ellipse passe ensuite par l’autre foyer. Cette propriété tient à la tangente, la droite qui touche la courbe au point de réflexion. Elle forme des angles égaux avec les deux segments qui relient ce point aux foyers, égalité que Newton utilise dans ses Principes mathématiques de la philosophie naturelle. Un rayon qui ne passe par aucun des foyers ne suit pas ce trajet.\n\nLe même principe vaut pour le son dans certaines salles à voûte elliptique. Un chuchotement émis à un foyer est renvoyé par la voûte vers l’autre, où une personne peut l’entendre distinctement. Le manuel College Algebra d’OpenStax cite une salle du musée des sciences et de l’industrie de Chicago, où les deux foyers sont distants d’environ 43 pieds (13 m)."
+    },
+    {
+      "heading": "Orbites des planètes et des comètes",
+      "refs": [
+        "source-94d2de3880a1150d94faa121",
+        "source-f65e0516356939090e6f8286",
+        "source-4bd39af90b431cffab4210ed"
+      ],
+      "text": "D’après l’encyclopédie MathWorld, Kepler pensait en 1602 que l’orbite de Mars était ovale. Il reconnut ensuite une ellipse dont le Soleil occupe un foyer, et publia ce résultat en 1609. Le Soleil n’est donc pas au centre de l’orbite. La planète en est tantôt plus proche, tantôt plus éloignée. Le point le plus proche est le périhélie, où elle se déplace le plus vite. Le plus éloigné est l’aphélie, où elle est la plus lente.\n\nLes schémas très aplatis peuvent tromper, car les orbites des planètes du Système solaire ont une faible excentricité. Le manuel Astronomy d’OpenStax donne 0,21 pour Mercure, la plus forte, 0,09 pour Mars et 0,02 pour la Terre. Pour les comètes, l’excentricité atteint typiquement 0,8 ou davantage. Elles passent ainsi la plus grande partie de leur temps loin du Soleil.\n\nNewton a relié cette forme à une force. Dans ses Principes, dont une traduction anglaise date de 1729, il montre que si un corps parcourt une ellipse sous l’effet d’une force dirigée vers un foyer, cette force varie comme l’inverse du carré de la distance à ce foyer. La réciproque est plus large : une telle force peut produire une ellipse, mais aussi une parabole ou une hyperbole, selon la position et la vitesse de départ. Pour une position et une direction de départ données, l’ellipse correspond aux vitesses les plus faibles. Ce raisonnement porte sur un corps soumis à une seule force dirigée vers un centre."
     }
   ],
   "slug": "article-c432c6591a24f5add2fa663d",
@@ -64,6 +109,81 @@
       },
       "title": "Wolfram MathWorld · Ellipse · Relevé documentaire du 22 décembre 2026",
       "url": ""
+    },
+    {
+      "edition": "web-53089308bef3333c · 2026-12-26 · 32a689b0b9d2ddaf0cd0fc2e6814377bbc2faf40cb7ac681606c29118bd81dd6",
+      "id": "source-0e2c3fdf9e403c561980d5e9",
+      "locator": "https://openstax.org/books/college-algebra-2e/pages/8-1-the-ellipse",
+      "policy": {
+        "attribution": "Search · web-53089308bef3333c · 2026-12-26 · 32a689b0b9d2ddaf0cd0fc2e6814377bbc2faf40cb7ac681606c29118bd81dd6",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Search · web-53089308bef3333c · 2026-12-26 · 32a689b0b9d2ddaf0cd0fc2e6814377bbc2faf40cb7ac681606c29118bd81dd6",
+      "url": "https://openstax.org/books/college-algebra-2e/pages/8-1-the-ellipse"
+    },
+    {
+      "edition": "web-11b37eb7813df92b · 2026-12-26 · 5ceb8e3dfcc5f589799c3b65cec3d5481e603cd3405d053ebf897e115c4ef21c",
+      "id": "source-a77b8a3538785d3389ca1e68",
+      "locator": "https://sites.math.rutgers.edu/~cherlin/History/Papers1999/schmarge.html",
+      "policy": {
+        "attribution": "Conic Sections in Ancient Greece · web-11b37eb7813df92b · 2026-12-26 · 5ceb8e3dfcc5f589799c3b65cec3d5481e603cd3405d053ebf897e115c4ef21c",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Conic Sections in Ancient Greece · web-11b37eb7813df92b · 2026-12-26 · 5ceb8e3dfcc5f589799c3b65cec3d5481e603cd3405d053ebf897e115c4ef21c",
+      "url": "https://sites.math.rutgers.edu/~cherlin/History/Papers1999/schmarge.html"
+    },
+    {
+      "edition": "web-d04fa0849932db9c · 2026-12-26 · af78db98a69f23b8fab9cdb37c946021b233ca323666c457a3e3f17ccfeed96c",
+      "id": "source-94d2de3880a1150d94faa121",
+      "locator": "https://mathworld.wolfram.com/Ellipse.html",
+      "policy": {
+        "attribution": "Ellipse -- from Wolfram MathWorld · web-d04fa0849932db9c · 2026-12-26 · af78db98a69f23b8fab9cdb37c946021b233ca323666c457a3e3f17ccfeed96c",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Ellipse -- from Wolfram MathWorld · web-d04fa0849932db9c · 2026-12-26 · af78db98a69f23b8fab9cdb37c946021b233ca323666c457a3e3f17ccfeed96c",
+      "url": "https://mathworld.wolfram.com/Ellipse.html"
+    },
+    {
+      "edition": "web-5cd66a075321741c · 2026-12-26 · 903a3b9e291019641c70da337fc9a1d034c113240d627f1e6235c5dd59e5a1f5",
+      "id": "source-4bd39af90b431cffab4210ed",
+      "locator": "https://en.wikisource.org/wiki/The_Mathematical_Principles_of_Natural_Philosophy_(1729)/Book_1/Section_3",
+      "policy": {
+        "attribution": "The Mathematical Principles of Natural Philosophy (1729)/Book 1/Section 3 - Wikisource, the free online library · web-5cd66a075321741c · 2026-12-26 · 903a3b9e291019641c70da337fc9a1d034c113240d627f1e6235c5dd59e5a1f5",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "The Mathematical Principles of Natural Philosophy (1729)/Book 1/Section 3 - Wikisource, the free online library · web-5cd66a075321741c · 2026-12-26 · 903a3b9e291019641c70da337fc9a1d034c113240d627f1e6235c5dd59e5a1f5",
+      "url": "https://en.wikisource.org/wiki/The_Mathematical_Principles_of_Natural_Philosophy_(1729)/Book_1/Section_3"
+    },
+    {
+      "edition": "web-804f17459811898c · 2026-12-26 · 03e048e9938063b033a905f2a3643267774e3c4b79ac5549d3d09430782b5a9e",
+      "id": "source-f65e0516356939090e6f8286",
+      "locator": "https://openstax.org/books/astronomy-2e/pages/3-4-orbits-in-the-solar-system",
+      "policy": {
+        "attribution": "Search · web-804f17459811898c · 2026-12-26 · 03e048e9938063b033a905f2a3643267774e3c4b79ac5549d3d09430782b5a9e",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Search · web-804f17459811898c · 2026-12-26 · 03e048e9938063b033a905f2a3643267774e3c4b79ac5549d3d09430782b5a9e",
+      "url": "https://openstax.org/books/astronomy-2e/pages/3-4-orbits-in-the-solar-system"
     }
   ],
   "title": "Ellipse",
