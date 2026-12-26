@@ -24,7 +24,7 @@ def main(invoke=None):
     parser.add_argument("--write", action="store_true", help="Store the layout in app/catalogue/layouts of this checkout")
     parser.add_argument("--output", type=Path, help="Store it in this file instead, outside the checkout")
     args = parser.parse_args()
-    for name, value in dict(OS_MODEL_PROVIDER="claude", OS_MODEL_LOGIN="native", OS_MODEL_NAME="opus", OS_MODEL_STOP_PERCENT="80").items():
+    for name, value in dict(OS_MODEL_PROVIDER="claude", OS_MODEL_LOGIN="native", OS_MODEL_NAME="opus").items():
         os.environ.setdefault(name, value)
     if invoke is None:
         from model_adapter import invoke
