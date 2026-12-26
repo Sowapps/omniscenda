@@ -1,6 +1,6 @@
 # Uranus
 
-[Catalogue](../../../../../README.md) · [Astronomie](../../../../../navigation/astronomie/README.md) · [Système solaire](../../../../../navigation/astronomie/systeme-solaire.md)
+Archive du dépôt · Version 2 · [Version actuelle](../../README.md)
 
 Uranus est une géante de glace, septième planète à partir du Soleil. En l’observant en 1781, William Herschel a découvert la première planète repérée à l’aide d’un télescope. 〔1, 2〕
 
@@ -33,10 +33,4 @@ Le champ gravitationnel mesuré lors du survol de Voyager 2, associé à la mass
 
 ## Articles liés
 
-- [Terre](../../../../../73/f6/58/7b/article-73f6587bf3db0c986127be53/README.md)
-
-## Versions et données
-
-- [Fiche structurée (JSON)](record.json)
-- [Historique (JSON)](history.json)
-- [Version 1](revisions/1/README.md)
+- [Terre](../../../../../../../73/f6/58/7b/article-73f6587bf3db0c986127be53/README.md)
