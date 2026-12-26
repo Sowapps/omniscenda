@@ -81,6 +81,35 @@ class Redirected(unittest.TestCase):
         with self.assertRaisesRegex(Problem, "Unconfirmed public source"):
             package(self.view["agentActions"] + forged)
 
+    def test_a_page_moved_to_the_site_that_was_named_is_confirmed(self):
+        first, final = "https://journal.example.org/articles/20", "https://www.journal.example.com/20"
+
+        def moving(args, *, public=False):
+            if args[1][0] == first:
+                return [], {"redirect-scope": 1}, [dict(step="moved", target=final)]
+            pages, *rest = load(args, public=public)
+            return pages, *rest
+
+        study, desk = self.desk()
+        with patch.object(research, "load_host", side_effect=moving):
+            reply = desk.dispatch("os_read", dict(document=first, focus="level"))
+        event, = study.state["agentActions"]
+        self.assertEqual((reply["url"], event["requested"], event["address"], reply["source"]), (final, first, final, "web-" + digest(first)[:16]))
+        turn = dict(answerDigest="x", reply=dict(lead=dict(references=[]), sections=[], sources=[]))
+        with self.assertRaisesRegex(Problem, "Distinct original publications"):
+            research.evidence_package([event], turn, [])  # Identity accepted. Only the empty fixture is refused.
+        # Its reviewers open the final address and meet the same source.
+        study, desk = self.desk({final: reply["source"]})
+        self.read(desk, final)
+        with self.assertRaisesRegex(Problem, "Distinct original publications"):
+            research.evidence_package([event, *study.state["agentActions"]], turn, [])
+        # Without the word of the first site, or toward another one, the source is not confirmed.
+        noted = event["attempts"]
+        for attempts in ([], noted[1:], [dict(noted[0], errors={}), noted[1]], [noted[0], dict(noted[1], url="https://other.example.net/20")],
+                         [noted[0], dict(noted[1], errors={"http-404": 1})], [dict(noted[0], url="https://other.example.net/20"), noted[1]], [*noted, noted[1]]):
+            with self.subTest(attempts=attempts), self.assertRaisesRegex(Problem, "Unconfirmed public source"):
+                research.evidence_package([dict(event, attempts=attempts)], turn, [])
+
     def test_one_page_is_not_two_works(self):
         documents = [dict(self.view["agentDocuments"][0], passages={}), dict(self.view["agentDocuments"][0], passages={}, document="x")]
         turn = dict(answerDigest="x", reply=dict(lead=dict(references=[]), sections=[], sources=[]))
