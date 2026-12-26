@@ -82,11 +82,11 @@
     }
   },
   "article-010a100c0c8c9272d1e8419b": {
-    "digest": "1a7721782deb67edf246d07ced51cce3e61b68e83679b8706a4e9f0c708b0d97",
+    "digest": "2941fd0dc37402be62a07503464bd6df217f3611419fc9f0d3710cb266c2d75a",
     "documents": {
-      "1": {
+      "2": {
         "fr": {
-          "sha256": "93ace215a12b606c09f5db5e08d3146cae7f3f7a7c8b3c12d30f62e4b289ea10",
+          "sha256": "3831265148ca29ce6872ff3ad8ede6234ecd3ab68caa6613f3c6509803fe71ec",
           "links": {
             "../../../../../README.md": [
               "catalogue"
@@ -97,6 +97,22 @@
             ],
             "history.json": [
               "history",
+              "article-010a100c0c8c9272d1e8419b"
+            ],
+            "revisions/1/README.md": [
+              "revision",
+              "article-010a100c0c8c9272d1e8419b",
+              1
+            ]
+          }
+        }
+      },
+      "1": {
+        "fr": {
+          "sha256": "2aa5e6f4d1119c7a75f8d4a1629877796ac631b4b1c19cc558cfdc96fd7a4d61",
+          "links": {
+            "../../README.md": [
+              "article",
               "article-010a100c0c8c9272d1e8419b"
             ]
           }
