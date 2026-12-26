@@ -3,6 +3,16 @@
   "depth": 4,
   "entries": [
     [
+      "accord-de-paris-sur-le-climat",
+      "article-cb9b5a37da449cd6e6eb40b0",
+      "article-cb9b5a37da449cd6e6eb40b0.json",
+      [
+        "article",
+        "history",
+        "versions"
+      ]
+    ],
+    [
       "articles-de-la-confederation-des-etats-unis-1777-1789",
       "article-523bc2edfa84a347970d1d4a",
       "articles-de-la-confederation-des-etats-unis-1777-1789.json",
@@ -1785,6 +1795,7 @@
     "article-c9c63cea27bb9475a7509c25": "geographie/montagnes",
     "article-c9e76101e04b54cf816f49e6": "geographie/montagnes",
     "article-cb52dbca93a835f612f22938": "philosophie/epistemologie",
+    "article-cb9b5a37da449cd6e6eb40b0": "climat/accords",
     "article-cc3659ab8a79db48c24e74a7": "informatique/rfc",
     "article-cda367cd88bd13ff89a6d50e": "architecture/monuments",
     "article-cf23ca5c975f29b778f09905": "philosophie/epistemologie",
