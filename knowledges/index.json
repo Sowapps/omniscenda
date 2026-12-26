@@ -1473,6 +1473,16 @@
       ]
     ],
     [
+      "riz-cultive",
+      "article-b2d898b9fe6c1e31b30f1eff",
+      "article-b2d898b9fe6c1e31b30f1eff.json",
+      [
+        "article",
+        "history",
+        "versions"
+      ]
+    ],
+    [
       "rotation-des-cultures",
       "article-e243d7032b8896bb547845cf",
       "article-e243d7032b8896bb547845cf.json",
@@ -2106,6 +2116,7 @@
     "article-b0844c5ec26683bf39109760": "astronomie/systeme-solaire",
     "article-b13664b51f14622a08212faf": "informatique/formats",
     "article-b218f1d0a36ed9758fbee264": "informatique/rfc",
+    "article-b2d898b9fe6c1e31b30f1eff": "alimentation/plantes-cultivees",
     "article-b4279060331004cb90663574": "mathematiques/statistiques",
     "article-b4d4d10b0782f31fcb5ca232": "architecture/batiments-et-tours",
     "article-b5ae1a2fc46a5e0566bd90b9": "astronomie/systeme-solaire",
