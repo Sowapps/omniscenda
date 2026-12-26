@@ -71,6 +71,7 @@ On 26 December 2026 the operator found whole passages shown as one block and ask
 - Reformatting is separate from writing. It changes no word, figure, source or revision, and a program proves it.
 - The operator judged one laid out medical knowledge readable on 26 December 2026. The thirteen are laid out, followed by the 42 other published knowledges that held a block over 90 words and by the four editions written before the automatic layout was delivered.
 - No command sets its own limit on the five hour window of a client. Only the operator sets one. Paid credits stay refused.
+- No check may expect one published knowledge to stay at a given revision.
 - Lay out each new knowledge in the command that publishes it. A layout never refuses an accepted knowledge and adds one minute at most.
 - The supervisor looks at the rendered pages as a human reader after each delivery that changes them.
 
