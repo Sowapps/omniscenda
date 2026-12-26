@@ -1083,6 +1083,16 @@
       ]
     ],
     [
+      "protocole-de-kyoto",
+      "article-fd11e5ce4a815cfec8ab011d",
+      "article-fd11e5ce4a815cfec8ab011d.json",
+      [
+        "article",
+        "history",
+        "versions"
+      ]
+    ],
+    [
       "quartile",
       "article-6d410fb93fe53cdfef42057a",
       "article-6d410fb93fe53cdfef42057a.json",
@@ -1950,6 +1960,7 @@
     "article-fc33e9bd8154afd9e9f6472e": "informatique/materiel",
     "article-fcb835a64cf11e03a1edd279": "informatique/formats",
     "article-fcc94e0aebef96509673a4b3": "informatique/rfc",
+    "article-fd11e5ce4a815cfec8ab011d": "climat/accords",
     "article-fe4f14083d878cda66d26950": "geographie/cours-d-eau"
   }
 }
