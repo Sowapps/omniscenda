@@ -16,10 +16,13 @@
     "id": "article-9acce36ffb6ccf14357a763e",
     "kind": "subject",
     "lang": "fr",
-    "lead": "Uranus est une géante de glace, septième planète à partir du Soleil. En l’observant en 1781, William Herschel a découvert la première planète repérée à l’aide d’un télescope.",
+    "lead": "Uranus est une géante de glace, septième planète à partir du Soleil. En l’observant en 1781, William Herschel a découvert la première planète repérée à l’aide d’un télescope. Uranus a une masse de près de quinze fois celle de la Terre. Elle est entourée d’anneaux et de nombreuses lunes. Une seule sonde l’a visitée, Voyager 2, qui l’a survolée en janvier 1986 ; depuis, elle est étudiée à distance, à l’aide de télescopes.",
     "leadRefs": [
       "source-58315d9324656b1889a3fc14",
-      "source-1c4bb8634dfa879ffd650033"
+      "source-1c4bb8634dfa879ffd650033",
+      "source-1e9c6330b595aedcfe2c6c42",
+      "source-cc1f681839c21545f0ce9f54",
+      "source-c3894100d93f187a13475d8e"
     ],
     "policy": {
       "attribution": "Uranus",
@@ -41,7 +44,7 @@
         "target": "article-73f6587bf3db0c986127be53"
       }
     ],
-    "revision": 2,
+    "revision": 3,
     "sections": [
       {
         "heading": "Taille du globe",
@@ -76,6 +79,62 @@
           "source-6b7d79d7b60bfcd1f92ccd28"
         ],
         "text": "Le champ gravitationnel mesuré lors du survol de Voyager 2, associé à la masse, au rayon et à la rotation d’Uranus, contraint la répartition de la densité en profondeur. Plusieurs compositions restent compatibles avec ces mesures. Dans les modèles étudiés par Morf, Müller et Helled, limiter chaque couche à trois constituants conduit à davantage d’eau. En autoriser quatre permet de mélanger de l’hydrogène et de l’hélium en profondeur et d’obtenir des modèles plus riches en roches. Les auteurs jugent toutefois les solutions à quatre constituants par couche moins fiables."
+      },
+      {
+        "heading": "Saisons et origine du basculement",
+        "refs": [
+          "source-396ce1939d6994fab2070eb9",
+          "source-cc1f681839c21545f0ce9f54",
+          "source-1e9c6330b595aedcfe2c6c42",
+          "source-65e1d866a09bebb838a2a5d2"
+        ],
+        "text": "Uranus tourne presque couchée sur le côté, et ses grandes lunes circulent dans le même plan basculé. La longueur de ses saisons est liée à sa révolution autour du Soleil, qui est très lente : chacune dure environ 20 années terrestres. L’énergie de la planète varie au fil de ces saisons. Les auteurs d’une étude sur sa chaleur interne attribuent ces variations, comme cause probable, à l’inclinaison de l’axe de rotation et à l’orbite décentrée d’Uranus.\n\nLa cause du basculement n’est pas connue avec certitude. L’explication la plus courante est la collision d’un corps massif avec la jeune Uranus. Une autre hypothèse, citée par la Planetary Society, fait intervenir un ancien système d’anneaux plus important, qui aurait fait osciller puis basculer la planète.\n\nUne étude consacrée aux conséquences d’impacts géants sur la jeune Uranus a testé la première idée par des simulations numériques. Un corps d’au moins 2 fois la masse de la Terre pouvait y donner à la planète une rotation assez rapide, pour plusieurs configurations du choc. Au moins 90 % de l’atmosphère restait liée à Uranus après la collision. Ces calculs montrent qu’un tel scénario est possible, sans prouver qu’il a eu lieu. Ils supposent en outre, par simplification, que la planète ne tournait pas avant l’impact."
+      },
+      {
+        "heading": "Température et chaleur interne",
+        "refs": [
+          "source-cc1f681839c21545f0ce9f54",
+          "source-65e1d866a09bebb838a2a5d2"
+        ],
+        "text": "Uranus se trouve en moyenne à 2 873 millions de kilomètres du Soleil, soit 19 fois plus loin que la Terre. Au niveau de l’atmosphère où la pression est la même qu’au niveau de la mer sur Terre, la température moyenne est de -195 °C. Ce froid ne concerne que les couches externes : en profondeur, la matière comprimée peut atteindre des milliers de degrés.\n\nLes planètes géantes perdent lentement la chaleur héritée de leur formation. Or les analyses des observations faites par Voyager 2 en 1986 n’avaient pas mis en évidence de chaleur interne notable sur Uranus. Une étude plus récente, dirigée par l’université de Houston, conclut au contraire que la planète émet environ 12,5 % d’énergie de plus qu’elle n’en absorbe du Soleil. Le communiqué qui présente ce travail le dit cohérent avec une étude indépendante menée à l’université d’Oxford.\n\nCet excédent reste bien plus faible que ceux de Jupiter, de Saturne et de Neptune. La raison de cet écart est incertaine. Les chercheurs évoquent une structure interne ou une histoire différentes de celles des autres géantes."
+      },
+      {
+        "heading": "Champ magnétique, aurores et durée du jour",
+        "refs": [
+          "source-396ce1939d6994fab2070eb9",
+          "source-25399a595bb79e45e914b575",
+          "source-1bfdbef4ddf06f9cec96515f"
+        ],
+        "text": "Le champ magnétique d’Uranus a une forme complexe. Sa composante dipolaire, semblable au champ d’un aimant à deux pôles, est inclinée de 60° par rapport à l’axe de rotation. Elle est aussi décalée du centre de la planète d’environ 0,3 fois le rayon d’Uranus. Les mesures de Voyager 2 montrent que cette composante ne domine pas le champ : d’autres, plus irrégulières, y contribuent nettement. Ce champ forme autour de la planète une magnétosphère, c’est-à-dire une région de l’espace qu’il domine et qui est soumise à la pression du vent solaire, le flux de particules émis par le Soleil.\n\nVoyager 2 est la seule sonde à l’avoir mesurée sur place. Elle y a trouvé très peu de plasma, un gaz de particules chargées, mais des ceintures d’électrons très intenses. Une réanalyse de ses données estime que le vent solaire comprimait alors la magnétosphère dans un état présent moins de 5 % du temps. Quelques jours plus tôt, la pression de ce vent était environ 20 fois plus faible. Les particularités relevées en 1986 pourraient donc être passagères ; seules de nouvelles mesures sur place permettraient de le vérifier.\n\nPrès des pôles magnétiques, l’arrivée de particules énergétiques produit des aurores. Une équipe menée par Laurent Lamy a suivi leur déplacement sur plus d’une décennie d’observations du télescope spatial Hubble. Elle en a déduit que l’intérieur de la planète fait un tour complet en 17 heures, 14 minutes et 52 secondes, soit 28 secondes de plus que l’estimation tirée du survol de Voyager 2."
+      },
+      {
+        "heading": "Anneaux et lunes",
+        "refs": [
+          "source-a35e9abde043a2de7f72d4e4",
+          "source-1e9c6330b595aedcfe2c6c42",
+          "source-cc1f681839c21545f0ce9f54",
+          "source-c3894100d93f187a13475d8e"
+        ],
+        "text": "Les anneaux ont été découverts par hasard le 10 mars 1977. Des astronomes observaient le passage d’Uranus devant une étoile pour étudier son atmosphère. L’étoile a brièvement disparu plusieurs fois avant et après son occultation par la planète, ce qui a trahi la présence d’anneaux étroits. Neuf ont d’abord été identifiés, puis deux grâce à Voyager 2 en 1986 et deux autres, plus externes, sur des images de Hubble en 2003–2005, soit 13 anneaux connus.\n\nCes anneaux sont très sombres. L’article de Wikipédia qui leur est consacré les dit probablement faits de glace d’eau mêlée à des composés organiques altérés par le rayonnement, tandis que les Royal Museums Greenwich évoquent plutôt de la poussière. Leur âge et leur origine restent eux aussi incertains. Les Royal Museums Greenwich leur donnent moins de 100 millions d’années et jugent probable la destruction d’une petite lune, heurtée par une météorite ou une comète. L’article de Wikipédia indique au plus 600 millions d’années et la fragmentation probable de plusieurs lunes à la suite de collisions.\n\nLes cinq plus grandes lunes sont, de la plus petite à la plus grande, Miranda, Ariel, Umbriel, Obéron et Titania. William Herschel a trouvé Titania et Obéron en 1787 ; Ariel et Umbriel ont été découvertes en 1851, et Miranda en 1948. Obéron et Titania pourraient abriter de l’eau liquide sous leur surface, mais cela reste à vérifier. Miranda, la seule que Voyager 2 ait vue de près, présente un relief très accidenté.\n\nEn février 2024, 28 lunes étaient connues. Le télescope spatial James Webb a depuis permis d’en repérer une supplémentaire, désignée S/2025 U1. Ce total peut encore changer avec de nouvelles observations."
+      },
+      {
+        "heading": "Observation et exploration",
+        "refs": [
+          "source-1e9c6330b595aedcfe2c6c42",
+          "source-cc1f681839c21545f0ce9f54",
+          "source-25399a595bb79e45e914b575",
+          "source-1bfdbef4ddf06f9cec96515f",
+          "source-c3894100d93f187a13475d8e",
+          "source-f60cce06aeaefa56450b7c1e"
+        ],
+        "text": "Uranus est à peine visible à l’œil nu. Elle avait donc été aperçue avant d’être reconnue comme une planète : l’astronome Flamsteed l’avait notée dès 1690, en la prenant pour une étoile. Herschel lui-même a d’abord cru avoir trouvé une comète.\n\nLancée en 1977, Voyager 2 a profité d’un alignement rare pour rendre visite aux quatre planètes externes. Son passage près d’Uranus a été bref et n’offre qu’un aperçu d’un moment particulier. Le suivi des saisons et de la météorologie de la planète repose depuis surtout sur Hubble et sur les télescopes au sol. Le télescope spatial James Webb l’observe aussi, en infrarouge : ses images montrent des détails de l’atmosphère, des anneaux et des lunes.\n\nAux États-Unis, le rapport de la communauté scientifique qui guide les missions de la NASA pour la période 2023-2032 place en tête de ses priorités l’envoi d’un engin vers Uranus. Le projet associe un orbiteur, qui tournerait autour de la planète, et une sonde que celui-ci larguerait dans l’atmosphère. Cette sonde étudierait, selon la profondeur, la température, la vitesse du vent et la répartition des molécules qui forment les nuages. Il s’agit d’une recommandation, et non de l’annonce d’un lancement. Une telle mission aiderait à comprendre où et comment Uranus s’est formée. La planète est peut-être née plus près du Soleil avant de s’en éloigner, car la matière était probablement trop clairsemée à sa distance actuelle."
+      },
+      {
+        "heading": "Nuages et vents",
+        "refs": [
+          "source-bf6f73d02034d6a9107d84e7"
+        ],
+        "text": "Lors du passage de Voyager 2, Uranus paraissait presque uniforme. Après des mois de prises de vue, seuls huit nuages étaient assez nets pour servir à mesurer les vents. L’imagerie dans le proche infrarouge en a ensuite révélé beaucoup d’autres.\n\nUne étude fondée sur des images prises en 2003 et 2004 par le télescope Keck 2, installé au sol, a suivi 70 de ces formations. Certaines évoluent en une heure environ, beaucoup durent au moins un mois, et l’une d’elles semble avoir persisté près de deux décennies.\n\nLeur déplacement renseigne sur les vents, mesurés par rapport à la rotation de l’intérieur de la planète. Près de l’équateur, l’atmosphère tourne plus lentement que l’intérieur. Aux latitudes moyennes, les vents soufflent au contraire dans le sens de la rotation ; ils y étaient en moyenne plus rapides d’environ 20 m/s dans l’hémisphère sud que dans l’hémisphère nord. La plus grande vitesse relevée par cette étude est de 240 m/s, à 50 m/s près, vers 60° de latitude nord. Aucun nuage n’a pu y être suivi plus au nord : ces mesures ne décrivent donc pas les vents proches du pôle."
       }
     ],
     "slug": "article-9acce36ffb6ccf14357a763e",
@@ -139,6 +198,156 @@
         },
         "title": "Morf, Müller et Helled · Astronomy & Astrophysics 690, A105 (2024) · Relevé documentaire du 22 décembre 2026",
         "url": ""
+      },
+      {
+        "edition": "web-0b985ce81cba26e5 · 2026-12-26 · ba2e54f0af9e5d56523501db02e474288fedc52fdf25f286137967b2091cf1a5",
+        "id": "source-1e9c6330b595aedcfe2c6c42",
+        "locator": "https://www.rmg.co.uk/stories/space-astronomy/planet-uranus",
+        "policy": {
+          "attribution": "Royal Museums Greenwich · web-0b985ce81cba26e5 · 2026-12-26 · ba2e54f0af9e5d56523501db02e474288fedc52fdf25f286137967b2091cf1a5",
+          "export": true,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "Royal Museums Greenwich · web-0b985ce81cba26e5 · 2026-12-26 · ba2e54f0af9e5d56523501db02e474288fedc52fdf25f286137967b2091cf1a5",
+        "url": "https://www.rmg.co.uk/stories/space-astronomy/planet-uranus"
+      },
+      {
+        "edition": "web-7b4c2d98357c75b1 · 2026-12-26 · e09cedde43c1c22c7ccbccaf8ac95417161160e340685fba2f12fd10f5241df0",
+        "id": "source-cc1f681839c21545f0ce9f54",
+        "locator": "https://www.planetary.org/worlds/uranus",
+        "policy": {
+          "attribution": "Uranus, the sideways planet | The Planetary Society · web-7b4c2d98357c75b1 · 2026-12-26 · e09cedde43c1c22c7ccbccaf8ac95417161160e340685fba2f12fd10f5241df0",
+          "export": true,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "Uranus, the sideways planet | The Planetary Society · web-7b4c2d98357c75b1 · 2026-12-26 · e09cedde43c1c22c7ccbccaf8ac95417161160e340685fba2f12fd10f5241df0",
+        "url": "https://www.planetary.org/worlds/uranus"
+      },
+      {
+        "edition": "web-be42883abd4d1a9b · 2026-12-26 · 8e6d333b8e7f32761657d16b63016ab0c3d310a6a79d975536893d73c7961abd",
+        "id": "source-c3894100d93f187a13475d8e",
+        "locator": "https://www.esa.int/media/new-moon-of-uranus",
+        "policy": {
+          "attribution": "New moon of Uranus · web-be42883abd4d1a9b · 2026-12-26 · 8e6d333b8e7f32761657d16b63016ab0c3d310a6a79d975536893d73c7961abd",
+          "export": true,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "New moon of Uranus · web-be42883abd4d1a9b · 2026-12-26 · 8e6d333b8e7f32761657d16b63016ab0c3d310a6a79d975536893d73c7961abd",
+        "url": "https://www.esa.int/media/new-moon-of-uranus"
+      },
+      {
+        "edition": "web-b43aef6532d7214f · 2026-12-26 · c7825e86dc068e31f7346dc2f8200ec6d88dc012c56a45dbf999981dc9622818",
+        "id": "source-396ce1939d6994fab2070eb9",
+        "locator": "https://ar5iv.labs.arxiv.org/html/1803.07083",
+        "policy": {
+          "attribution": "[1803.07083] Consequences of Giant Impacts on Early Uranus for Rotation, Internal Structure, Debris, and Atmospheric Erosion · web-b43aef6532d7214f · 2026-12-26 · c7825e86dc068e31f7346dc2f8200ec6d88dc012c56a45dbf999981dc9622818",
+          "export": true,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "[1803.07083] Consequences of Giant Impacts on Early Uranus for Rotation, Internal Structure, Debris, and Atmospheric Erosion · web-b43aef6532d7214f · 2026-12-26 · c7825e86dc068e31f7346dc2f8200ec6d88dc012c56a45dbf999981dc9622818",
+        "url": "https://ar5iv.labs.arxiv.org/html/1803.07083"
+      },
+      {
+        "edition": "web-0ac6c5af2cea28cb · 2026-12-26 · f449413ac8f5437f2fd24334154954ae18afbf054956aac00c8eb1fcd7bbccd9",
+        "id": "source-65e1d866a09bebb838a2a5d2",
+        "locator": "https://www.sciencedaily.com/releases/2025/08/250812234557.htm",
+        "policy": {
+          "attribution": "Voyager missed it, but now we know Uranus has a fiery secret | ScienceDaily · web-0ac6c5af2cea28cb · 2026-12-26 · f449413ac8f5437f2fd24334154954ae18afbf054956aac00c8eb1fcd7bbccd9",
+          "export": true,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "Voyager missed it, but now we know Uranus has a fiery secret | ScienceDaily · web-0ac6c5af2cea28cb · 2026-12-26 · f449413ac8f5437f2fd24334154954ae18afbf054956aac00c8eb1fcd7bbccd9",
+        "url": "https://www.sciencedaily.com/releases/2025/08/250812234557.htm"
+      },
+      {
+        "edition": "PMC11757144 · 2026-12-26 · d9217e122877d3935bf761ba0a8a04d9d60fa29849f5a2d2612914afd9b23664",
+        "id": "source-25399a595bb79e45e914b575",
+        "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11757144.1/PMC11757144.1.xml",
+        "policy": {
+          "attribution": "The anomalous state of Uranus’s magnetosphere during the Voyager 2 flyby · PMC11757144 · 2026-12-26 · d9217e122877d3935bf761ba0a8a04d9d60fa29849f5a2d2612914afd9b23664",
+          "export": true,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "The anomalous state of Uranus’s magnetosphere during the Voyager 2 flyby · PMC11757144 · 2026-12-26 · d9217e122877d3935bf761ba0a8a04d9d60fa29849f5a2d2612914afd9b23664",
+        "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11757144.1/PMC11757144.1.xml"
+      },
+      {
+        "edition": "web-ff77a5bd4f1c525d · 2026-12-26 · 2f767ce0f6e15ebbc30a333560a9a8e7cccfdd639a444e04c713d1ac4c530300",
+        "id": "source-1bfdbef4ddf06f9cec96515f",
+        "locator": "https://esahubble.org/news/heic2503/",
+        "policy": {
+          "attribution": "Hubble helps determine Uranus' rotation rate with unprecedented precision | ESA/Hubble · web-ff77a5bd4f1c525d · 2026-12-26 · 2f767ce0f6e15ebbc30a333560a9a8e7cccfdd639a444e04c713d1ac4c530300",
+          "export": true,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "Hubble helps determine Uranus' rotation rate with unprecedented precision | ESA/Hubble · web-ff77a5bd4f1c525d · 2026-12-26 · 2f767ce0f6e15ebbc30a333560a9a8e7cccfdd639a444e04c713d1ac4c530300",
+        "url": "https://esahubble.org/news/heic2503/"
+      },
+      {
+        "edition": "web-7f644c4a52058286 · 2026-12-26 · 132e622a9e82728f5f5d98826dfe1a90e62e59ffc38f45e25d88cccafd49d76e",
+        "id": "source-a35e9abde043a2de7f72d4e4",
+        "locator": "https://en.wikipedia.org/wiki/Rings_of_Uranus",
+        "policy": {
+          "attribution": "Rings of Uranus - Wikipedia · web-7f644c4a52058286 · 2026-12-26 · 132e622a9e82728f5f5d98826dfe1a90e62e59ffc38f45e25d88cccafd49d76e",
+          "export": true,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "Rings of Uranus - Wikipedia · web-7f644c4a52058286 · 2026-12-26 · 132e622a9e82728f5f5d98826dfe1a90e62e59ffc38f45e25d88cccafd49d76e",
+        "url": "https://en.wikipedia.org/wiki/Rings_of_Uranus"
+      },
+      {
+        "edition": "web-3c3c277bd046f097 · 2026-12-26 · 84ff77aa5754ed105f0f72d93be13621067a4f370773d9beecdcfb5b391988f8",
+        "id": "source-f60cce06aeaefa56450b7c1e",
+        "locator": "https://en.wikipedia.org/wiki/Uranus_Orbiter_and_Probe",
+        "policy": {
+          "attribution": "Uranus Orbiter and Probe - Wikipedia · web-3c3c277bd046f097 · 2026-12-26 · 84ff77aa5754ed105f0f72d93be13621067a4f370773d9beecdcfb5b391988f8",
+          "export": true,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "Uranus Orbiter and Probe - Wikipedia · web-3c3c277bd046f097 · 2026-12-26 · 84ff77aa5754ed105f0f72d93be13621067a4f370773d9beecdcfb5b391988f8",
+        "url": "https://en.wikipedia.org/wiki/Uranus_Orbiter_and_Probe"
+      },
+      {
+        "edition": "web-f8b8bf3b94cfea06 · 2026-12-26 · 51b49ff486071638392e2c2a917e00641f3809efa162ec7dc3fb552611af0b61",
+        "id": "source-bf6f73d02034d6a9107d84e7",
+        "locator": "https://ar5iv.labs.arxiv.org/html/1503.03714",
+        "policy": {
+          "attribution": "[1503.03714] Dynamics of Cloud Features on Uranus † footnote † † footnote † · web-f8b8bf3b94cfea06 · 2026-12-26 · 51b49ff486071638392e2c2a917e00641f3809efa162ec7dc3fb552611af0b61",
+          "export": true,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "[1503.03714] Dynamics of Cloud Features on Uranus † footnote † † footnote † · web-f8b8bf3b94cfea06 · 2026-12-26 · 51b49ff486071638392e2c2a917e00641f3809efa162ec7dc3fb552611af0b61",
+        "url": "https://ar5iv.labs.arxiv.org/html/1503.03714"
       }
     ],
     "title": "Uranus",
@@ -157,6 +366,12 @@
       "id": "article-9acce36ffb6ccf14357a763e",
       "op": "correct",
       "revision": 2
+    },
+    {
+      "at": "2026-12-26T09:57:18+00:00",
+      "id": "article-9acce36ffb6ccf14357a763e",
+      "op": "correct",
+      "revision": 3
     }
   ],
   "versions": [
@@ -253,6 +468,152 @@
             "revoked": false
           },
           "title": "NASA Science — Uranus: Facts · Relevé documentaire du 21 décembre 2026",
+          "url": ""
+        }
+      ],
+      "title": "Uranus",
+      "type": "Planète",
+      "variants": {}
+    },
+    {
+      "allowed": true,
+      "facts": [
+        {
+          "id": "measure",
+          "label": "Rayon moyen volumétrique",
+          "reason": "",
+          "refs": [
+            "source-58315d9324656b1889a3fc14"
+          ],
+          "status": "documented",
+          "value": "25 362 km"
+        }
+      ],
+      "id": "article-9acce36ffb6ccf14357a763e",
+      "kind": "subject",
+      "lang": "fr",
+      "lead": "Uranus est une géante de glace, septième planète à partir du Soleil. En l’observant en 1781, William Herschel a découvert la première planète repérée à l’aide d’un télescope.",
+      "leadRefs": [
+        "source-58315d9324656b1889a3fc14",
+        "source-1c4bb8634dfa879ffd650033"
+      ],
+      "policy": {
+        "attribution": "Uranus",
+        "export": false,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "published": true,
+      "relations": [
+        {
+          "kind": "related_to",
+          "label": "Terre",
+          "refs": [
+            "source-58315d9324656b1889a3fc14",
+            "source-1c4bb8634dfa879ffd650033"
+          ],
+          "target": "article-73f6587bf3db0c986127be53"
+        }
+      ],
+      "revision": 2,
+      "sections": [
+        {
+          "heading": "Taille du globe",
+          "id": "sec-1",
+          "refs": [
+            "source-58315d9324656b1889a3fc14",
+            "source-1c4bb8634dfa879ffd650033"
+          ],
+          "text": "Le rayon moyen volumétrique d’Uranus est celui d’une sphère de même volume que la planète et vaut près de quatre fois celui de la Terre. À l’équateur, la distance du centre au niveau de pression de 1 bar atteint 25 559 km."
+        },
+        {
+          "heading": "Inclinaison et révolution",
+          "id": "sec-2",
+          "refs": [
+            "source-58315d9324656b1889a3fc14",
+            "source-1c4bb8634dfa879ffd650033"
+          ],
+          "text": "L’axe de rotation d’Uranus est incliné de 97,77° par rapport à la perpendiculaire à son plan orbital. Une révolution dure environ 84 années terrestres."
+        },
+        {
+          "heading": "Atmosphère et enveloppe",
+          "id": "sec-3",
+          "refs": [
+            "source-906aea2620b7cbeba1a96fb7"
+          ],
+          "text": "Le méthane absorbe une partie du rouge de la lumière réfléchie par Uranus. Cette signature visible signale seulement la présence de méthane. La NASA indique par ailleurs que l’atmosphère est composée surtout d’hydrogène et d’hélium. Dans une représentation simplifiée de la planète, sous cette enveloppe se trouve un fluide chaud et dense, riche en eau, en méthane et en ammoniac, qui entoure un noyau rocheux."
+        },
+        {
+          "heading": "Gravité et composition",
+          "id": "sec-4",
+          "refs": [
+            "source-6b7d79d7b60bfcd1f92ccd28"
+          ],
+          "text": "Le champ gravitationnel mesuré lors du survol de Voyager 2, associé à la masse, au rayon et à la rotation d’Uranus, contraint la répartition de la densité en profondeur. Plusieurs compositions restent compatibles avec ces mesures. Dans les modèles étudiés par Morf, Müller et Helled, limiter chaque couche à trois constituants conduit à davantage d’eau. En autoriser quatre permet de mélanger de l’hydrogène et de l’hélium en profondeur et d’obtenir des modèles plus riches en roches. Les auteurs jugent toutefois les solutions à quatre constituants par couche moins fiables."
+        }
+      ],
+      "slug": "article-9acce36ffb6ccf14357a763e",
+      "sources": [
+        {
+          "edition": "Relevé documentaire du 21 décembre 2026",
+          "id": "source-58315d9324656b1889a3fc14",
+          "locator": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/uranusfact.html — Bulk parameters, lignes Volumetric mean radius et Equatorial radius",
+          "policy": {
+            "attribution": "NASA NSSDC — Uranus Fact Sheet · Relevé documentaire du 21 décembre 2026",
+            "export": false,
+            "quote": false,
+            "read": true,
+            "reference": true,
+            "revoked": false
+          },
+          "title": "NASA NSSDC — Uranus Fact Sheet · Relevé documentaire du 21 décembre 2026",
+          "url": ""
+        },
+        {
+          "edition": "Relevé documentaire du 21 décembre 2026",
+          "id": "source-1c4bb8634dfa879ffd650033",
+          "locator": "https://science.nasa.gov/uranus/facts/ — Introduction, Formation, Structure et Orbit and Rotation",
+          "policy": {
+            "attribution": "NASA Science — Uranus: Facts · Relevé documentaire du 21 décembre 2026",
+            "export": false,
+            "quote": false,
+            "read": true,
+            "reference": true,
+            "revoked": false
+          },
+          "title": "NASA Science — Uranus: Facts · Relevé documentaire du 21 décembre 2026",
+          "url": ""
+        },
+        {
+          "edition": "Relevé documentaire du 22 décembre 2026",
+          "id": "source-906aea2620b7cbeba1a96fb7",
+          "locator": "https://science.nasa.gov/uranus/facts/ — Structure et Atmosphere",
+          "policy": {
+            "attribution": "NASA Science · Uranus Facts · Relevé documentaire du 22 décembre 2026",
+            "export": false,
+            "quote": false,
+            "read": true,
+            "reference": true,
+            "revoked": false
+          },
+          "title": "NASA Science · Uranus Facts · Relevé documentaire du 22 décembre 2026",
+          "url": ""
+        },
+        {
+          "edition": "Relevé documentaire du 22 décembre 2026",
+          "id": "source-6b7d79d7b60bfcd1f92ccd28",
+          "locator": "https://www.aanda.org/articles/aa/pdf/2024/10/aa50698-24.pdf#page=1 — Résumé et introduction, p. 1",
+          "policy": {
+            "attribution": "Morf, Müller et Helled · Astronomy & Astrophysics 690, A105 (2024) · Relevé documentaire du 22 décembre 2026",
+            "export": false,
+            "quote": false,
+            "read": true,
+            "reference": true,
+            "revoked": false
+          },
+          "title": "Morf, Müller et Helled · Astronomy & Astrophysics 690, A105 (2024) · Relevé documentaire du 22 décembre 2026",
           "url": ""
         }
       ],
