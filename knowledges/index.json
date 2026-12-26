@@ -373,6 +373,16 @@
       ]
     ],
     [
+      "grand-modele-de-langage",
+      "article-c263166b8152062440fec7f7",
+      "article-c263166b8152062440fec7f7.json",
+      [
+        "article",
+        "history",
+        "versions"
+      ]
+    ],
+    [
       "haleakala",
       "article-10754f7e53ff190f792e61bb",
       "haleakala.json",
@@ -1712,6 +1722,7 @@
     "article-b9715fdcb29ae9efbb456179": "medecine/rhumatologie",
     "article-bea07f637f12b29b4d436254": "architecture/tunnels",
     "article-c201b710d0b5e145c80968c1": "medecine/valvulopathies",
+    "article-c263166b8152062440fec7f7": "intelligence-artificielle/modeles",
     "article-c3945c56e5be4461f4e4f913": "techniques/ascenseurs",
     "article-c432c6591a24f5add2fa663d": "mathematiques/geometrie",
     "article-c63010250223dc7c49943aa6": "histoire/actes-juridiques",
