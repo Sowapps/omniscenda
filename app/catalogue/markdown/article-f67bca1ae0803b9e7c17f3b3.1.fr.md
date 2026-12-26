@@ -1,6 +1,6 @@
 # Télescope spatial James-Webb
 
-[Catalogue](../../../../../README.md) · [Astronomie](../../../../../navigation/astronomie/README.md) · [Télescopes](../../../../../navigation/astronomie/telescopes.md)
+Archive du dépôt · Version 1 · [Version actuelle](../../README.md)
 
 Le télescope spatial James-Webb observe des sources lointaines dans l’infrarouge proche et moyen. Ses caméras en produisent des images et ses spectrographes, dont NIRSpec, décomposent leur lumière. 〔1〕
 
@@ -19,8 +19,3 @@ L’expansion de l’Univers décale la lumière émise dans le visible ou l’u
 ## Sources
 
 1. NASA · Webb FAQs · Relevé documentaire du 21 décembre 2026 — https://science.nasa.gov/mission/webb/faqs-full/ — Angular resolution, redshift and scientific instruments
-
-## Versions et données
-
-- [Fiche structurée (JSON)](record.json)
-- [Historique (JSON)](history.json)
