@@ -1,0 +1,141 @@
+{
+  "article": {
+    "allowed": true,
+    "facts": [],
+    "id": "article-eed6d82935c6a9afe5e593e9",
+    "kind": "subject",
+    "lang": "fr",
+    "lead": "JSON, sigle de JavaScript Object Notation, est un format textuel d’échange de données lisible par les humains et par les logiciels. Il permet de représenter aussi bien une valeur simple, comme un nombre, qu’un ensemble structuré, comme une liste ou un objet dont les champs portent un nom.",
+    "leadRefs": [
+      "source-3be38999c22bf6e960a2a4ec",
+      "source-11c21611025dec4f83a53bad",
+      "source-f31091975004d1dad3c0a56d"
+    ],
+    "policy": {
+      "attribution": "JSON",
+      "export": true,
+      "quote": false,
+      "read": true,
+      "reference": true,
+      "revoked": false
+    },
+    "published": true,
+    "relations": [],
+    "revision": 1,
+    "sections": [
+      {
+        "heading": "Valeurs et structures",
+        "refs": [
+          "source-11c21611025dec4f83a53bad",
+          "source-84d86494b0d45997d5442cd2",
+          "source-896ca7c4270d477a48c94a79"
+        ],
+        "text": "Une valeur JSON peut être un objet, un tableau, un nombre, une chaîne de caractères, un booléen (vrai ou faux) ou la valeur spéciale null. Un objet associe des noms de champs à des valeurs ; un tableau rassemble des éléments en liste. Les structures peuvent s’imbriquer : un document de commande peut, par exemple, contenir un tableau dont chaque élément est un objet décrivant un produit. JSON ne distingue pas un type entier d’un type à virgule flottante. Il ne possède pas non plus de type propre aux dates : une application peut les représenter par des chaînes de caractères."
+      },
+      {
+        "heading": "Normalisation et validation",
+        "refs": [
+          "source-11c21611025dec4f83a53bad",
+          "source-3be38999c22bf6e960a2a4ec"
+        ],
+        "text": "La spécification de JSON Schema renvoie à la RFC 8259 pour la définition des valeurs et des structures de JSON. Cette référence normative ne date pas les premiers usages du format. JSON Schema remplit une autre fonction : il permet d’exprimer, dans un document lui-même écrit en JSON, les contraintes auxquelles des données doivent satisfaire. Un schéma peut ainsi préciser quels champs sont obligatoires. Respecter la syntaxe de JSON ne suffit donc pas pour satisfaire aux exigences d’un schéma particulier."
+      },
+      {
+        "heading": "Documentation des expériences",
+        "refs": [
+          "source-3be38999c22bf6e960a2a4ec"
+        ],
+        "text": "Dans la recherche, JSON peut servir à conserver les métadonnées, c’est-à-dire les informations qui décrivent une expérience ou un jeu de données. Les auteurs de l’outil Adamant décrivent une chaîne de travail où un schéma est présenté sous forme de formulaire interactif : le chercheur renseigne les champs et le logiciel produit un document JSON à partir des réponses. Dans leur exemple d’intégration au cahier de laboratoire électronique eLabFTW, la description est affichée sous une forme destinée à la lecture, tandis que les données JSON et leur schéma sont joints à l’expérience pour rester réutilisables."
+      }
+    ],
+    "slug": "article-eed6d82935c6a9afe5e593e9",
+    "sources": [
+      {
+        "edition": "PMC9178528 · 2026-12-26 · b2361c0098e0d5ab36406cf1c360a8b4aeca552273490955b215edf733d46014",
+        "id": "source-3be38999c22bf6e960a2a4ec",
+        "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC9178528.1/PMC9178528.1.xml",
+        "policy": {
+          "attribution": "Adamant: a JSON schema-based metadata editor for research data management workflows · PMC9178528 · 2026-12-26 · b2361c0098e0d5ab36406cf1c360a8b4aeca552273490955b215edf733d46014",
+          "export": true,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "Adamant: a JSON schema-based metadata editor for research data management workflows · PMC9178528 · 2026-12-26 · b2361c0098e0d5ab36406cf1c360a8b4aeca552273490955b215edf733d46014",
+        "url": ""
+      },
+      {
+        "edition": "web-7a85b732756814dd · 2026-12-26 · 30cdce4ad7ec0f127ddc6387a19c83c8e5fdf00d3827952b47edb18969576c02",
+        "id": "source-11c21611025dec4f83a53bad",
+        "locator": "https://json-schema.org/draft/2020-12/json-schema-core",
+        "policy": {
+          "attribution": "JSON Schema: A Media Type for Describing JSON Documents · web-7a85b732756814dd · 2026-12-26 · 30cdce4ad7ec0f127ddc6387a19c83c8e5fdf00d3827952b47edb18969576c02",
+          "export": true,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "JSON Schema: A Media Type for Describing JSON Documents · web-7a85b732756814dd · 2026-12-26 · 30cdce4ad7ec0f127ddc6387a19c83c8e5fdf00d3827952b47edb18969576c02",
+        "url": ""
+      },
+      {
+        "edition": "web-e2fc312ee710e731 · 2026-12-26 · 6cd6be9ab71894d6b35153517f8ac9339664c1d6ecd4736aa3eb0535abf09213",
+        "id": "source-f31091975004d1dad3c0a56d",
+        "locator": "https://www.json.org/json-en.html",
+        "policy": {
+          "attribution": "JSON · web-e2fc312ee710e731 · 2026-12-26 · 6cd6be9ab71894d6b35153517f8ac9339664c1d6ecd4736aa3eb0535abf09213",
+          "export": true,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "JSON · web-e2fc312ee710e731 · 2026-12-26 · 6cd6be9ab71894d6b35153517f8ac9339664c1d6ecd4736aa3eb0535abf09213",
+        "url": ""
+      },
+      {
+        "edition": "PMC13039129 · 2026-12-26 · f39a3a8953adbfdf0e6390ff20a6e0e543a7fcddbe03fc33fbaca046e8ca677d",
+        "id": "source-84d86494b0d45997d5442cd2",
+        "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13039129.1/PMC13039129.1.xml",
+        "policy": {
+          "attribution": "Schema validation and evaluation framework for extracted schemas in JSON databases · PMC13039129 · 2026-12-26 · f39a3a8953adbfdf0e6390ff20a6e0e543a7fcddbe03fc33fbaca046e8ca677d",
+          "export": true,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "Schema validation and evaluation framework for extracted schemas in JSON databases · PMC13039129 · 2026-12-26 · f39a3a8953adbfdf0e6390ff20a6e0e543a7fcddbe03fc33fbaca046e8ca677d",
+        "url": ""
+      },
+      {
+        "edition": "web-848497b332116e88 · 2026-12-26 · 731fb4fa85edc2c990870e9e1a4f6b5d8e782f3bedb584c32fbbc8cc387971e2",
+        "id": "source-896ca7c4270d477a48c94a79",
+        "locator": "https://json-schema.org/understanding-json-schema/reference/type",
+        "policy": {
+          "attribution": "JSON Schema - Type-specific Keywords · web-848497b332116e88 · 2026-12-26 · 731fb4fa85edc2c990870e9e1a4f6b5d8e782f3bedb584c32fbbc8cc387971e2",
+          "export": true,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "JSON Schema - Type-specific Keywords · web-848497b332116e88 · 2026-12-26 · 731fb4fa85edc2c990870e9e1a4f6b5d8e782f3bedb584c32fbbc8cc387971e2",
+        "url": ""
+      }
+    ],
+    "title": "JSON",
+    "type": "Article"
+  },
+  "history": [
+    {
+      "at": "2026-12-26T14:21:21+00:00",
+      "id": "article-eed6d82935c6a9afe5e593e9",
+      "op": "correct",
+      "revision": 1
+    }
+  ],
+  "versions": []
+}
