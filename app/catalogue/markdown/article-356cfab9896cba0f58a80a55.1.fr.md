@@ -1,6 +1,6 @@
 # Moyenne arithmétique
 
-[Catalogue](../../../../../README.md) · [Mathématiques](../../../../../navigation/mathematiques/README.md) · [Statistiques](../../../../../navigation/mathematiques/statistiques.md)
+Archive du dépôt · Version 1 · [Version actuelle](../../README.md)
 
 La moyenne arithmétique s’obtient en divisant la somme des valeurs par n, où n désigne le nombre d’observations et doit être strictement positif. 〔1〕
 
@@ -19,8 +19,3 @@ Une valeur extrême peut éloigner la moyenne du centre usuel. Dans cette série
 ## Sources
 
 1. NIST · Measures of Location · Relevé documentaire du 22 décembre 2026 — https://www.itl.nist.gov/div898/handbook/eda/section3/eda351.htm — Mean, normal and skewed distributions
-
-## Versions et données
-
-- [Fiche structurée (JSON)](record.json)
-- [Historique (JSON)](history.json)
