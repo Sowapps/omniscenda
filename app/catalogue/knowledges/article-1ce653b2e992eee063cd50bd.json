@@ -1,0 +1,219 @@
+{
+  "article": {
+    "allowed": true,
+    "facts": [],
+    "id": "article-1ce653b2e992eee063cd50bd",
+    "kind": "subject",
+    "lang": "fr",
+    "lead": "L’énergie solaire photovoltaïque est l’électricité obtenue en convertissant directement la lumière du Soleil au moyen de cellules, assemblées en panneaux aussi appelés modules. Elle repose sur l’effet photovoltaïque, c’est-à-dire la production d’électricité par certains matériaux exposés à la lumière. Elle se distingue du solaire à concentration, une autre filière, qui produit de l’électricité en passant par la chaleur. Le silicium cristallin équipe la grande majorité des modules installés.\n\nD’abord réservée à des usages où son prix importait peu, comme les satellites, cette technique s’est diffusée à mesure que son coût baissait. La capacité mondiale cumulée est passée de 41 gigawatts en 2010 à 2 974 gigawatts en 2025, selon des statistiques de l’Agence internationale de l’énergie reprises par une revue scientifique. Son essor pose désormais d’autres questions : équilibre des réseaux électriques, effets locaux des grandes centrales et devenir des panneaux usagés.",
+    "leadRefs": [
+      "source-4f2d1ab71a37b901a2452b1d",
+      "source-e962d494b4158aaaca65052d",
+      "source-d0e1f2e32dc6b7de8ec4b43e",
+      "source-69ce56abb0f2efa6acd2b297"
+    ],
+    "policy": {
+      "attribution": "Énergie solaire photovoltaïque",
+      "export": true,
+      "quote": false,
+      "read": true,
+      "reference": true,
+      "revoked": false
+    },
+    "published": true,
+    "relations": [],
+    "revision": 1,
+    "sections": [
+      {
+        "heading": "De la lumière au courant",
+        "refs": [
+          "source-69ce56abb0f2efa6acd2b297",
+          "source-486233f3dc571d41d69b62ad",
+          "source-d0e1f2e32dc6b7de8ec4b43e"
+        ],
+        "text": "Un panneau ne transforme qu’une partie de l’énergie qu’il reçoit. Une étude menée en Arizona et publiée en 2016 retient un ordre de grandeur d’environ 20 % d’énergie convertie en électricité utilisable. La plus grande part de l’énergie absorbée repart sous forme de chaleur. En journée, les modules sont ainsi souvent plus chauds de 20 °C que l’air ambiant. La proportion de lumière convertie en électricité s’appelle le rendement. Il varie selon le matériau et dépend aussi des conditions locales.\n\nDans la cellule, la conversion met en jeu des charges électriques. Il faut les séparer, les transporter, puis les extraire vers des électrodes pour obtenir un courant. Une revue consacrée aux matériaux le montre pour les cellules à pérovskite : certaines couches y transportent les électrons, d’autres les « trous », nom donné aux places laissées vides par des électrons. Améliorer ces étapes augmente le rendement.\n\nLa surface occupée compte également. Dans un article de 2018, l’universitaire Vaclav Smil estime que les cellules atteignent déjà, dans les endroits ensoleillés, 10 watts par mètre carré en moyenne annuelle. Il juge cette densité supérieure à celle de toute autre énergie renouvelable, et plus de dix fois supérieure à celle des biocarburants."
+      },
+      {
+        "heading": "Des matériaux en concurrence",
+        "refs": [
+          "source-486233f3dc571d41d69b62ad"
+        ],
+        "text": "Le silicium domine l’industrie solaire grâce à son rendement, à sa stabilité et à des décennies de mise au point. Il existe sous deux grandes formes cristallines. Le silicium monocristallin, à la structure uniforme, offre le meilleur rendement. Le silicium polycristallin, composé de nombreux cristaux, a longtemps eu l’avantage du coût, avec un rendement un peu plus faible. Des travaux cités par une revue sur les matériaux décrivent toutefois un passage du second au premier, devenu plus économique grâce aux progrès de fabrication.\n\nLes cellules simples en silicium approchent de leur limite théorique de rendement. L’une des réponses étudiées est la cellule « tandem », qui superpose deux matériaux, par exemple du silicium et une pérovskite. Les pérovskites sont une famille de matériaux cristallins dont le rendement a progressé rapidement en laboratoire et dont la fabrication est relativement simple. Elles résistent en revanche mal à l’humidité et aux variations de température, et certaines contiennent du plomb. Leur production à grande échelle reste également à maîtriser.\n\nLes cellules organiques, légères et souples, peuvent convenir là où un panneau rigide est peu pratique. Leur rendement plus bas et leur dégradation plus rapide limitent leur emploi. Un bon résultat de laboratoire ne garantit donc pas une longue durée de service en plein air."
+      },
+      {
+        "heading": "Du laboratoire aux satellites, puis aux toits",
+        "refs": [
+          "source-d0e1f2e32dc6b7de8ec4b43e"
+        ],
+        "text": "Edmond Becquerel décrit l’effet photovoltaïque en 1839, dans une solution. William Adams et Richard Day l’observent en 1876 dans un solide, le sélénium. Les perspectives commerciales ne s’ouvrent qu’avec la cellule au silicium, mise au point en 1954 aux laboratoires de la compagnie américaine Bell Telephone. Son prix la cantonne d’abord à quelques jouets.\n\nL’espace lui offre un premier usage sérieux, car le coût y est secondaire. Lancé en mars 1958, le petit satellite américain Vanguard 1 est le premier à utiliser des cellules photovoltaïques en orbite. Ses six cellules ne fournissent en tout que 1 watt, mais elles continuent d’alimenter un émetteur après la panne des piles, survenue au bout de trois mois. Dans les années 1960, le photovoltaïque alimente des satellites bien plus grands, destinés notamment aux télécommunications et à la météorologie. Il gagne ensuite des phares, des plateformes de forage en mer et des passages à niveau, puis les fermes solaires et les toits.\n\nCette diffusion accompagne la chute des prix. Selon Vaclav Smil, la cellule coûtait environ 300 dollars par watt au milieu des années 1950, 80 dollars au milieu des années 1970, 10 dollars à la fin des années 1980, 1 dollar en 2011 et environ 40 cents en 2017. Ces montants concernent les cellules seules, et l’auteur ne précise pas s’ils tiennent compte de l’inflation. L’installation complète revenait à près de 1 dollar par watt dans le cas de panneaux pivotant sur un axe pour suivre le Soleil."
+      },
+      {
+        "heading": "Une croissance mondiale très concentrée",
+        "refs": [
+          "source-4f2d1ab71a37b901a2452b1d",
+          "source-d0e1f2e32dc6b7de8ec4b43e",
+          "source-2443fbe99b04abc7ec878953",
+          "source-e962d494b4158aaaca65052d"
+        ],
+        "text": "Le parc photovoltaïque se mesure de deux façons. La capacité, en gigawatts, exprime la puissance des installations. La production, en térawattheures, exprime l’électricité réellement fournie, qui dépend notamment de l’ensoleillement.\n\nLa capacité est inégalement répartie. Fin 2025, la Chine en détenait environ 1 463,5 gigawatts, soit près de 50 % du total mondial. L’Union européenne, les États-Unis, l’Inde et le Japon figurent parmi les autres grands marchés.\n\nLa production a suivi une progression rapide. Vaclav Smil l’évalue à 1,2 térawattheure en 2000, à 33,8 dix ans plus tard et à 333,1 en 2016. À cette dernière date, elle ne représentait encore que 1,3 % de l’électricité mondiale. Cette part a beaucoup augmenté depuis. Selon l’encyclopédie collaborative Wikipédia, l’énergie solaire a fourni 7 % de l’électricité mondiale en 2024 et 9 % en 2025. Ces deux valeurs portent sur l’ensemble du solaire, y compris la filière à concentration. Celle-ci pèse toutefois peu : selon la même encyclopédie, elle fournissait moins de 1 % de l’électricité solaire en 2022. L’essentiel vient donc du photovoltaïque.\n\nCroissance et baisse des coûts s’entretiennent. Selon une étude de modélisation de la transition solaire, le coût du photovoltaïque a reculé de 15 % par an entre 2010 et 2020, pendant que la capacité installée augmentait de 25 % par an. Chaque doublement de cette capacité s’est accompagné d’une baisse de coût d’environ 20 %. Les auteurs l’expliquent notamment par la simplicité des panneaux, leur caractère modulaire et leur fabrication en grande série."
+      },
+      {
+        "heading": "L’équilibre des réseaux",
+        "refs": [
+          "source-e962d494b4158aaaca65052d"
+        ],
+        "text": "La production solaire est intermittente : elle varie avec la lumière, et non avec la demande. À mesure que les panneaux deviennent moins chers, la difficulté se déplace donc vers l’équilibre du réseau électrique. Les batteries y contribuent, mais elles sont mal adaptées aux écarts entre saisons. Dans de nombreux scénarios publiés qui donnent une large place au solaire et à l’éolien, les périodes à la fois peu ensoleillées et peu venteuses constituent la principale vulnérabilité.\n\nLes deux sources peuvent se compléter. Avec 12 heures de stockage par batteries, la part du solaire qui accorde le mieux l’offre à la demande, dans un ensemble solaire et éolien, se situe généralement entre 10 et 70 % selon la géographie. Avec moins de stockage, l’équilibre penche davantage vers l’éolien.\n\nL’étude de modélisation déjà mentionnée simule l’avenir sans nouvelle politique de soutien. Le solaire y fournit 56 % de l’électricité mondiale en 2050, et plus de 50 % dans 72 % des simulations de contrôle. Il s’agit d’un résultat de modèle, et non d’une prévision assurée. Si des retards dans l’extension des réseaux doublaient la durée d’installation des centrales, la part médiane du solaire en 2050 perdrait 16 points de pourcentage. Le modèle ne tient pas compte des conditions météorologiques extrêmes. Ses auteurs signalent aussi l’accès inégal au financement selon les pays, la fragilité des chaînes d’approvisionnement et l’opposition politique possible dans les régions qui vivent des énergies fossiles."
+      },
+      {
+        "heading": "Chaleur et végétation autour des centrales",
+        "refs": [
+          "source-69ce56abb0f2efa6acd2b297"
+        ],
+        "text": "Une centrale au sol modifie la surface qu’elle occupe. Les panneaux sont plus sombres que beaucoup de sols clairs : dans les déserts naturels, environ 20 % du rayonnement solaire est réfléchi, contre environ 5 % au-dessus des panneaux. La végétation est en outre généralement retirée. Or les plantes ombragent le sol et rafraîchissent l’air en évaporant de l’eau. À l’inverse, les panneaux font de l’ombre et une partie de l’énergie quitte le site sous forme d’électricité. Le bilan ne se devine donc pas facilement.\n\nL’étude publiée en 2016 l’a mesuré pendant un an en Arizona. Elle compare l’air d’une centrale de 1 mégawatt, d’un désert semi-aride et d’un parc de stationnement, tous situés dans un périmètre de 1 kilomètre. La nuit, l’air de la centrale était régulièrement plus chaud de 3 à 4 °C que celui du désert. Au printemps et en été, la moyenne à minuit atteignait 25,5 °C dans la centrale, 23,2 °C sur le parc de stationnement et 21,4 °C dans le désert. Les auteurs parlent d’« îlot de chaleur photovoltaïque », par analogie avec celui des villes. Ils avancent que la chaleur rayonnée par le sol pourrait être retenue sous les panneaux.\n\nCe résultat contredit des modèles qui prévoyaient un refroidissement. Il porte toutefois sur un seul lieu et sur une seule centrale. Il décrit un effet local, et non un réchauffement du climat mondial, et ne se transpose pas directement aux régions humides ni aux panneaux posés sur des toits. L’étude évoque une influence possible sur les habitats de la faune, mais elle a mesuré des températures, et non la réponse des animaux ou des plantes."
+      },
+      {
+        "heading": "Le devenir des panneaux usagés",
+        "refs": [
+          "source-4f2d1ab71a37b901a2452b1d",
+          "source-3cc1f6b644240dcf1c0dcff4",
+          "source-4c092f9e3e3a77e3408c4f02"
+        ],
+        "text": "Un module sert généralement de 25 à 30 ans. Il peut être retiré plus tôt à cause d’un défaut, d’un mauvais entretien, d’intempéries ou d’un renouvellement technique. Les déchets augmentent donc avec retard sur les installations. Des projections de l’Agence internationale pour les énergies renouvelables, reprises par une revue sur le recyclage, font passer le total cumulé de ces déchets de 0,2 million de tonnes en 2021 à 4 millions en 2030, puis à plus de 200 millions en 2050. Il s’agit de quantités accumulées au fil des ans, et non de tonnages annuels. Selon un article de presse spécialisée sur un rapport de l’agence de juillet 2026, le flux annuel dépasserait 25 millions de tonnes en 2050. Ce rapport se place dans un scénario dit « 1,5 °C », qui suppose un très fort essor du solaire.\n\nDans un module au silicium cristallin, le verre représente de 69 à 76 % de la masse. S’y ajoutent de l’aluminium, du cuivre, du silicium, un peu de plomb et une très faible quantité d’argent, dont la valeur est pourtant notable. L’enfouissement et l’incinération restent les solutions les moins coûteuses. Ils font cependant perdre ces matières et peuvent libérer des substances toxiques.\n\nLe recyclage consiste à séparer les couches du module par des procédés mécaniques, thermiques ou chimiques, puis à purifier le silicium et à récupérer les métaux. Selon des travaux cités par la même revue, fabriquer des cellules avec des plaquettes de silicium recyclées peut réduire les coûts de production d’environ 20 %. Les règles diffèrent selon les pays. L’Italie, en application d’une directive européenne, impose aux producteurs un taux de recyclage d’au moins 85 %. Au Japon, un projet de recyclage obligatoire a été ébauché en mars 2025.\n\nRemplacer les matériaux perdus oblige à relancer des productions gourmandes en énergie. La fabrication pèse aussi sur le bilan climatique de l’électricité solaire. Le site Our World in Data rapporte des estimations allant d’environ 23 à 82 grammes de CO2 par kilowattheure, notamment selon le pays où les panneaux sont fabriqués et son électricité. Elles tiennent compte de l’extraction des matières, du transport et de la maintenance, mais n’isolent pas la part de l’élimination. Par unité d’énergie, les combustibles fossiles restent les plus émetteurs."
+      }
+    ],
+    "slug": "article-1ce653b2e992eee063cd50bd",
+    "sources": [
+      {
+        "edition": "PMC13515860 · 2026-12-26 · a89120589a2e3e29f675ab1c9291aad8c78d04fb0d8b77d233f6089c803df838",
+        "id": "source-4f2d1ab71a37b901a2452b1d",
+        "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13515860.1/PMC13515860.1.xml",
+        "policy": {
+          "attribution": "Recycling of End-of-Life Crystalline Silicon Photovoltaic Modules: A Comprehensive Review of Technologies, Challenges, and Prospects · PMC13515860 · 2026-12-26 · a89120589a2e3e29f675ab1c9291aad8c78d04fb0d8b77d233f6089c803df838",
+          "export": true,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "Recycling of End-of-Life Crystalline Silicon Photovoltaic Modules: A Comprehensive Review of Technologies, Challenges, and Prospects · PMC13515860 · 2026-12-26 · a89120589a2e3e29f675ab1c9291aad8c78d04fb0d8b77d233f6089c803df838",
+        "url": ""
+      },
+      {
+        "edition": "PMC10582067 · 2026-12-26 · 617f55a305ca892c2858f845ded9dff8035b5fe41d605900d2f4dea824851e23",
+        "id": "source-e962d494b4158aaaca65052d",
+        "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC10582067.1/PMC10582067.1.xml",
+        "policy": {
+          "attribution": "The momentum of the solar energy transition · PMC10582067 · 2026-12-26 · 617f55a305ca892c2858f845ded9dff8035b5fe41d605900d2f4dea824851e23",
+          "export": true,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "The momentum of the solar energy transition · PMC10582067 · 2026-12-26 · 617f55a305ca892c2858f845ded9dff8035b5fe41d605900d2f4dea824851e23",
+        "url": ""
+      },
+      {
+        "edition": "web-30b9a2b8206c7681 · 2026-12-26 · e601a812c2d2b15dbb86b4d01c28a392a926e27e5bb4c88dea5f3a7d4f360300",
+        "id": "source-d0e1f2e32dc6b7de8ec4b43e",
+        "locator": "https://spectrum.ieee.org/photovoltaics-in-satellites",
+        "policy": {
+          "attribution": "Photovoltaics in Satellites - IEEE Spectrum · web-30b9a2b8206c7681 · 2026-12-26 · e601a812c2d2b15dbb86b4d01c28a392a926e27e5bb4c88dea5f3a7d4f360300",
+          "export": true,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "Photovoltaics in Satellites - IEEE Spectrum · web-30b9a2b8206c7681 · 2026-12-26 · e601a812c2d2b15dbb86b4d01c28a392a926e27e5bb4c88dea5f3a7d4f360300",
+        "url": ""
+      },
+      {
+        "edition": "PMC5062079 · 2026-12-26 · fbc729609f1de653a080010cac4e216c9d630a3ded3fbe7a1528a9dce3112ca6",
+        "id": "source-69ce56abb0f2efa6acd2b297",
+        "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC5062079.1/PMC5062079.1.xml",
+        "policy": {
+          "attribution": "The Photovoltaic Heat Island Effect: Larger solar power plants increase local temperatures · PMC5062079 · 2026-12-26 · fbc729609f1de653a080010cac4e216c9d630a3ded3fbe7a1528a9dce3112ca6",
+          "export": true,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "The Photovoltaic Heat Island Effect: Larger solar power plants increase local temperatures · PMC5062079 · 2026-12-26 · fbc729609f1de653a080010cac4e216c9d630a3ded3fbe7a1528a9dce3112ca6",
+        "url": ""
+      },
+      {
+        "edition": "PMC10934213 · 2026-12-26 · a12e1854f7b9228cdfe2b18469bdb5be833250ba20c791989e769ca8e19fbf97",
+        "id": "source-486233f3dc571d41d69b62ad",
+        "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC10934213.1/PMC10934213.1.xml",
+        "policy": {
+          "attribution": "Advancements in Photovoltaic Cell Materials: Silicon, Organic, and Perovskite Solar Cells · PMC10934213 · 2026-12-26 · a12e1854f7b9228cdfe2b18469bdb5be833250ba20c791989e769ca8e19fbf97",
+          "export": true,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "Advancements in Photovoltaic Cell Materials: Silicon, Organic, and Perovskite Solar Cells · PMC10934213 · 2026-12-26 · a12e1854f7b9228cdfe2b18469bdb5be833250ba20c791989e769ca8e19fbf97",
+        "url": ""
+      },
+      {
+        "edition": "web-c5a0502a2cfb1e0d · 2026-12-26 · 3cae2811167229c41039a10ab0b7e0e9fa1100a21be8c0f28e3e5830886a3d84",
+        "id": "source-2443fbe99b04abc7ec878953",
+        "locator": "https://en.wikipedia.org/wiki/Solar_power",
+        "policy": {
+          "attribution": "Solar power - Wikipedia · web-c5a0502a2cfb1e0d · 2026-12-26 · 3cae2811167229c41039a10ab0b7e0e9fa1100a21be8c0f28e3e5830886a3d84",
+          "export": true,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "Solar power - Wikipedia · web-c5a0502a2cfb1e0d · 2026-12-26 · 3cae2811167229c41039a10ab0b7e0e9fa1100a21be8c0f28e3e5830886a3d84",
+        "url": ""
+      },
+      {
+        "edition": "web-20aaf86b92f0497b · 2026-12-26 · a05940e436e3533fc66704373072d6f48ee7bad8280761a6bdd348328c851226",
+        "id": "source-3cc1f6b644240dcf1c0dcff4",
+        "locator": "https://taiyangnews.info/business/irena-solar-panel-waste-could-unlock-20-billion-by-2050",
+        "policy": {
+          "attribution": "IRENA: Solar Panel Waste Could Unlock $20 Billion By 2050 · web-20aaf86b92f0497b · 2026-12-26 · a05940e436e3533fc66704373072d6f48ee7bad8280761a6bdd348328c851226",
+          "export": true,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "IRENA: Solar Panel Waste Could Unlock $20 Billion By 2050 · web-20aaf86b92f0497b · 2026-12-26 · a05940e436e3533fc66704373072d6f48ee7bad8280761a6bdd348328c851226",
+        "url": ""
+      },
+      {
+        "edition": "web-05f646650fc05a0b · 2026-12-26 · 8f618569c77633e333728473b0979228695c953efc4940a0c454fb38e5a7a1e6",
+        "id": "source-4c092f9e3e3a77e3408c4f02",
+        "locator": "https://ourworldindata.org/safest-sources-of-energy",
+        "policy": {
+          "attribution": "What are the safest and cleanest sources of energy? | Our World in Data · web-05f646650fc05a0b · 2026-12-26 · 8f618569c77633e333728473b0979228695c953efc4940a0c454fb38e5a7a1e6",
+          "export": true,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "What are the safest and cleanest sources of energy? | Our World in Data · web-05f646650fc05a0b · 2026-12-26 · 8f618569c77633e333728473b0979228695c953efc4940a0c454fb38e5a7a1e6",
+        "url": ""
+      }
+    ],
+    "title": "Énergie solaire photovoltaïque",
+    "type": "Article"
+  },
+  "history": [
+    {
+      "at": "2026-12-26T15:28:17+00:00",
+      "id": "article-1ce653b2e992eee063cd50bd",
+      "op": "correct",
+      "revision": 1
+    }
+  ],
+  "versions": []
+}
