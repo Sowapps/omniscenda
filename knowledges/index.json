@@ -1233,6 +1233,16 @@
       ]
     ],
     [
+      "proteine-alimentaire",
+      "article-3f76e4dcfbfcb0da73a30030",
+      "article-3f76e4dcfbfcb0da73a30030.json",
+      [
+        "article",
+        "history",
+        "versions"
+      ]
+    ],
+    [
       "protocole-de-kyoto",
       "article-fd11e5ce4a815cfec8ab011d",
       "article-fd11e5ce4a815cfec8ab011d.json",
@@ -2036,6 +2046,7 @@
     "article-3de52726b17a932febc368c2": "mathematiques/geometrie",
     "article-3e09bb79163d1e81ca7093b5": "arts/oeuvres-musicales",
     "article-3eb9c87cff8134fa43c43cb6": "arts/peinture",
+    "article-3f76e4dcfbfcb0da73a30030": "alimentation/nutrition",
     "article-43b2869ab2148ad7282cab45": "arts/sculpture",
     "article-44891fcc1fa8f84f6514fad9": "geographie/lacs",
     "article-45b77ead280ba7098e838b37": "techniques/mecanismes",
