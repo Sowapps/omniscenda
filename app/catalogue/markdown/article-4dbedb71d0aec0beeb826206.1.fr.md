@@ -1,6 +1,6 @@
 # Traité de cession de la Louisiane signé à Paris en 1803
 
-[Catalogue](../../../../../README.md) · [Histoire](../../../../../navigation/histoire/README.md) · [Actes juridiques](../../../../../navigation/histoire/actes-juridiques.md)
+Archive du dépôt · Version 1 · [Version actuelle](../../README.md)
 
 En 1803, la France cède aux États-Unis le territoire de la Louisiane par un traité signé à Paris. L’acquisition double la superficie du pays et étend son territoire vers l’ouest. 〔1, 2〕
 
@@ -20,8 +20,3 @@ Le traité prévoit que les ratifications seront échangées dans les six mois s
 
 1. National Archives and Records Administration — Louisiana Purchase Treaty (1803) · Relevé documentaire du 21 décembre 2026 — https://www.archives.gov/milestone-documents/louisiana-purchase-treaty — Transcript, Treaty of Cession, articles I, V et X et formule finale
 2. National Archives and Records Administration — Louisiana Purchase Treaty (1803) · Relevé documentaire du 21 décembre 2026 — https://www.archives.gov/milestone-documents/louisiana-purchase-treaty — Notice, deux premiers paragraphes, et Transcript, note introductive
-
-## Versions et données
-
-- [Fiche structurée (JSON)](record.json)
-- [Historique (JSON)](history.json)
