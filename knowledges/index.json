@@ -943,6 +943,16 @@
       ]
     ],
     [
+      "niveau-moyen-des-mers",
+      "article-52a6db50fb0d41a84c610531",
+      "article-52a6db50fb0d41a84c610531.json",
+      [
+        "article",
+        "history",
+        "versions"
+      ]
+    ],
+    [
       "nombre-irrationnel",
       "article-1e1c61bada82036e0fe25ee4",
       "article-1e1c61bada82036e0fe25ee4.json",
@@ -1845,6 +1855,7 @@
     "article-50b77b3927f8fbb03e027a6a": "informatique/rfc",
     "article-50ff6f923c6c6d89ec460c52": "informatique/encodages",
     "article-523bc2edfa84a347970d1d4a": "histoire/textes-fondateurs",
+    "article-52a6db50fb0d41a84c610531": "climat/observations",
     "article-5486b385e1dc8f625e7bd54e": "medecine/valvulopathies",
     "article-57ef3a841a3aeaed00e8009f": "geographie/lacs",
     "article-594ad6cf947e5dbb2f5dccdb": "geographie/cours-d-eau",
