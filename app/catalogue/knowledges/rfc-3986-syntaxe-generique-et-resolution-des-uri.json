@@ -16,10 +16,14 @@
     "id": "article-cc3659ab8a79db48c24e74a7",
     "kind": "subject",
     "lang": "fr",
-    "lead": "La RFC 3986 définit une grammaire commune aux identifiants de ressources uniformes, appelés URI. Elle décrit aussi comment déterminer l’URI cible d’une référence relative à partir d’un URI de base.",
+    "lead": "La RFC 3986 définit une grammaire commune aux identifiants de ressources uniformes, appelés URI. Elle décrit aussi comment déterminer l’URI cible d’une référence relative à partir d’un URI de base. Un URI sert à désigner une ressource, par exemple une page web. L’adresse web courante, ou URL, en est un type, mais une autre spécification, appelée WHATWG URL, indique comment les navigateurs doivent la traiter et s’écarte de la RFC 3986 sur plusieurs points.",
     "leadRefs": [
       "source-6260f41c8d688cb6c895e567",
-      "source-e642afab73faa6bd3f623a2c"
+      "source-e642afab73faa6bd3f623a2c",
+      "source-882f501c818cf1e41795cc21",
+      "source-48e6a8f31ade39f838a3a17a",
+      "source-8ee535de6a39494ff3dc559e",
+      "source-9257e1fc3a6c199cd3c8e749"
     ],
     "policy": {
       "attribution": "RFC 3986 Syntaxe générique et résolution des URI",
@@ -31,7 +35,7 @@
     },
     "published": true,
     "relations": [],
-    "revision": 1,
+    "revision": 2,
     "sections": [
       {
         "heading": "Portée de la grammaire",
@@ -50,6 +54,54 @@
           "source-e642afab73faa6bd3f623a2c"
         ],
         "text": "Dans l’exemple de la RFC, la référence ../g appliquée à la base http://a/b/c/d;p?q donne http://a/b/g. Le segment .. fait remonter d’un niveau dans le chemin de base après retrait de son dernier segment."
+      },
+      {
+        "heading": "Différence entre URI, URL et URN",
+        "refs": [
+          "source-8ee535de6a39494ff3dc559e",
+          "source-882f501c818cf1e41795cc21",
+          "source-1648675ef3ab0e62323dd2c7"
+        ],
+        "text": "URI est le terme général. Une note publiée par le W3C, organisme qui élabore des standards du Web, distingue deux façons de classer ces identifiants. Elle est antérieure à la RFC 3986, puisqu’elle discute encore la RFC 2396.\n\nDans la vue dite classique, celle des premières discussions sur les identifiants du Web, un URI relevait de l’une de deux classes. L’URL indiquait l’emplacement d’une ressource. L’URN la nommait indépendamment de cet emplacement.\n\nLa vue dite contemporaine, que la note recommande d’adopter, renonce à ce partage strict : http: et urn: y sont tous deux des schémas d’URI. Le mot URL reste utile, mais informel. Il désigne un URI qui identifie une ressource par son principal moyen d’accès, par exemple son emplacement sur le réseau. Un identifiant qui commence par http: est donc à la fois un URI et une URL. Le schéma urn:, lui, se subdivise en espaces de noms, comme celui des identifiants de la forme urn:isbn:.\n\nLa note relève que les spécialistes ont tendance à employer URL et URI l’un pour l’autre, ce qui déroute le reste du public. Elle éclaire ce vocabulaire, mais ne permet pas de savoir quelle définition la RFC 3986, plus récente, en a retenue.\n\nIdentifier une ressource ne revient pas à y donner accès. Selon le document du W3C sur l’architecture du Web, certains schémas laissent attendre des méthodes d’accès déterminées, tandis que d’autres, comme urn:, n’en laissent attendre aucune."
+      },
+      {
+        "heading": "Rôle de chaque composant",
+        "refs": [
+          "source-882f501c818cf1e41795cc21",
+          "source-204c80ba5b0501279b985677",
+          "source-5f3c1eae8800466d29bf5ad7",
+          "source-ae5b8f4d5e4e0b28dec2d119",
+          "source-8569ddf9aef7b0f1fccc0a8c",
+          "source-1648675ef3ab0e62323dd2c7"
+        ],
+        "text": "Le document du W3C sur l’architecture du Web prend pour exemple l’adresse fictive http://weather.example.com/oaxaca#weekend, consacrée à la météo d’Oaxaca. On y repère quatre des cinq composants.\n\nLe schéma, http, renvoie à une spécification qui explique comment ses identifiants sont attribués et associés à des ressources. L’autorité, weather.example.com, indique ici l’hôte qui détient la ressource. Sa présence et son format dépendent du schéma. Le chemin, /oaxaca, précise la ressource visée. Le fragment, weekend, suit le signe # et renvoie ici aux prévisions du week-end dans la page.\n\nLa requête, absente de cette adresse, est la partie introduite par un point d’interrogation après le chemin : dans la base utilisée par l’exemple de la RFC 3986, c’est la lettre q. Elle complète le chemin pour identifier la ressource. La spécification de HTTP, le protocole d’échange du Web, l’indique pour les adresses http et https. Selon la documentation technique MDN, la requête contient des données non hiérarchiques, c’est-à-dire qui ne sont pas organisées en niveaux. Elle peut par exemple fournir au serveur des paramètres, qu’il utilise pour filtrer, rechercher ou trier des résultats. Son format dépend de la ressource, et l’effet des paramètres dépend du serveur.\n\nLe fragment a un statut particulier. Il est interprété uniquement par le logiciel qui consulte l’adresse et n’est pas transmis aux autres systèmes pendant la récupération. Son sens dépend du type de contenu obtenu, et non du schéma.\n\nL’apparence d’une adresse ne prouve rien sur son contenu. Une adresse terminée par .html peut renvoyer une image si son propriétaire configure ainsi le serveur.\n\nLa RFC 8820, qui met à jour la RFC 3986, s’adresse aux auteurs de spécifications. Elle part du principe que la structure d’un URI doit rester sous le contrôle de son propriétaire. Une spécification ne doit donc pas imposer à tous les sites un début de chemin fixe, tel que /myapp, sauf si la définition du schéma le permet. Cette règle n’empêche pas un site d’organiser ses propres adresses."
+      },
+      {
+        "heading": "Encodage des caractères",
+        "refs": [
+          "source-5f3c1eae8800466d29bf5ad7",
+          "source-48e6a8f31ade39f838a3a17a",
+          "source-9257e1fc3a6c199cd3c8e749"
+        ],
+        "text": "Un URI ne s’écrit qu’avec certains caractères de l’ASCII, un jeu de base dépourvu de lettres accentuées. Les caractères réservés, comme la barre oblique, peuvent servir de séparateurs. Les caractères non réservés, parmi lesquels les lettres et les chiffres de l’ASCII ainsi que le tilde, n’ont pas cette fonction.\n\nL’encodage-pourcent permet d’inclure le reste. Il remplace un octet, c’est-à-dire une unité de données informatiques, par le signe % suivi de deux chiffres hexadécimaux, une notation qui emploie aussi des lettres, comme dans %7E. L’espace devient ainsi %20. Le signe % lui-même, lorsqu’il fait partie des données, s’écrit %25. Un caractère réservé doit être encodé lorsqu’il a une fonction à cet endroit de l’adresse et qu’on veut l’employer autrement. Les formulaires HTML suivent par défaut une variante, où l’espace est remplacé par le signe +.\n\nPour les autres écritures, le résultat dépend du codage qui convertit le texte en octets. Un article du W3C prend le cas d’un nom de fichier japonais. En UTF-8, chacun de ses caractères japonais occupe 3 octets et donne donc trois séquences encodées. En Shift-JIS, un autre codage, il n’en occupe que deux, et ces octets sont différents. Le même nom produit alors deux adresses distinctes. En pratique, un caractère extérieur à l’ASCII est généralement converti en octets selon UTF-8, puis chacun de ces octets est encodé. La syntaxe générique recommande cette conversion aux nouveaux schémas qui représentent du texte. Les schémas antérieurs à cette recommandation ne sont pas concernés par elle.\n\nLa RFC 3987 traite des identifiants de ressources internationalisés, ou IRI, qui peuvent contenir directement des caractères extérieurs à l’ASCII. Selon l’article du W3C, ses règles s’appliquent en général au chemin. Le nom de domaine suit une autre méthode, le punycode : chaque partie concernée est convertie en caractères déjà admis dans les noms de domaine et précédée de la marque xn--."
+      },
+      {
+        "heading": "Comparaison de deux identifiants",
+        "refs": [
+          "source-882f501c818cf1e41795cc21",
+          "source-5f3c1eae8800466d29bf5ad7",
+          "source-9257e1fc3a6c199cd3c8e749"
+        ],
+        "text": "Selon le document du W3C sur l’architecture du Web, deux URI identiques caractère par caractère désignent la même ressource. L’inverse n’est pas vrai : deux URI différents peuvent aussi désigner une seule ressource. On parle alors d’alias.\n\nUne comparaison peut donc se tromper dans deux sens. Elle produit un faux négatif si elle conclut à tort que les ressources sont différentes, et un faux positif si elle les confond à tort. Certaines spécifications prévoient des tests d’équivalence plus poussés afin de réduire ces erreurs.\n\nL’encodage illustre la difficulté. Écrire %41 au lieu de A, ou %7E au lieu du tilde, ne change pas l’identifiant, car ces caractères ne sont pas réservés. Certains logiciels font pourtant la différence. Pour un caractère réservé, les deux écritures ne sont normalement pas équivalentes, sauf s’il est établi que ce caractère n’a pas de fonction particulière à cet endroit.\n\nD’autres écarts disparaissent lorsqu’on ramène les adresses à une forme commune, opération appelée normalisation. On peut par exemple mettre en minuscules le schéma et le nom d’hôte, ou supprimer les segments superflus du chemin. Ces opérations ne révèlent pas tous les alias.\n\nObtenir le même contenu ne suffit pas non plus à prouver l’équivalence. Le bulletin météo du moment et celui d’une date précise peuvent coïncider ce jour-là tout en restant deux ressources distinctes. Le W3C conseille aux propriétaires d’adresses de ne pas associer à une même ressource des URI arbitrairement différents, et aux logiciels qui reçoivent un URI de le reprendre à l’identique."
+      },
+      {
+        "heading": "Navigateurs et risques d’interprétation",
+        "refs": [
+          "source-9257e1fc3a6c199cd3c8e749",
+          "source-fe662811a2b2e81d2d23bcbf",
+          "source-204c80ba5b0501279b985677"
+        ],
+        "text": "La spécification WHATWG URL évolue en permanence. Un document de conception du langage PHP, qui prévoit de prendre en charge les deux normes, la compare à la RFC 3986. Face à un caractère interdit, l’analyse selon la RFC 3986 échoue, alors que WHATWG URL tente de l’encoder et émet un avertissement. L’auteur de ce document juge les différences trop nombreuses pour réunir les deux normes dans une interface commune.\n\nDaniel Stenberg, auteur du logiciel de transfert cURL, a dressé son propre relevé des écarts, centré sur les schémas qui utilisent le réseau, comme http, et sur le schéma file. D’après lui, la RFC 3986 n’admet pas d’espace dans le chemin, tandis que WHATWG URL l’accepte et le convertit en %20. Celle-ci tolère aussi un nombre quelconque de barres obliques après le schéma, même si les adresses produites devraient en compter deux, et convertit les barres inverses en barres obliques.\n\nCes écarts peuvent toucher à la sécurité. Les entreprises Claroty et Snyk ont examiné 16 bibliothèques et outils d’analyse d’URL. La présentation de leur étude par Claroty décrit cinq types de confusion : un schéma absent ou mal formé, un nombre irrégulier de barres obliques, la présence de barres inverses, des données encodées, et l’analyse d’une adresse sans tenir compte des règles propres à son schéma. Selon les cas, un attaquant pourrait provoquer un déni de service, c’est-à-dire rendre un service indisponible, ou une fuite d’informations, et dans certaines circonstances exécuter du code à distance. Dans un exemple, un premier composant lit dans l’adresse un hôte autorisé et l’accepte. Sur certains systèmes et dans certaines configurations, l’étape suivante contacte pourtant un autre hôte.\n\nLes auteurs signalent aussi huit vulnérabilités dans des applications web et des bibliothèques tierces, corrigées depuis.\n\nCes résultats portent sur les logiciels étudiés. Ils n’indiquent pas la fréquence de telles attaques et ne signifient pas que toute adresse inhabituelle est dangereuse. Pour les applications sensibles, le document de PHP recommande de préciser explicitement quelle norme est utilisée."
       }
     ],
     "slug": "article-cc3659ab8a79db48c24e74a7",
@@ -83,19 +135,266 @@
         },
         "title": "RFC Editor (IETF) — Uniform Resource Identifier (URI): Generic Syntax · Relevé documentaire du 21 décembre 2026",
         "url": ""
+      },
+      {
+        "edition": "web-b988244a05210d24 · 2026-12-26 · 4a0c3ddc4f71c348dc8b4d8796ffe62a1763e19f49442bd14fa5f9e44a5a492d",
+        "id": "source-882f501c818cf1e41795cc21",
+        "locator": "https://www.w3.org/TR/2004/REC-webarch-20041215/",
+        "policy": {
+          "attribution": "Architecture of the World Wide Web, Volume One · web-b988244a05210d24 · 2026-12-26 · 4a0c3ddc4f71c348dc8b4d8796ffe62a1763e19f49442bd14fa5f9e44a5a492d",
+          "export": true,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "Architecture of the World Wide Web, Volume One · web-b988244a05210d24 · 2026-12-26 · 4a0c3ddc4f71c348dc8b4d8796ffe62a1763e19f49442bd14fa5f9e44a5a492d",
+        "url": "https://www.w3.org/TR/2004/REC-webarch-20041215/"
+      },
+      {
+        "edition": "web-06641b0f286a91a2 · 2026-12-26 · 3fa021945f04c6ddf2dc67fe7399a85bb8aeb6eaae7e60ce0c14998f5cb7a3f3",
+        "id": "source-48e6a8f31ade39f838a3a17a",
+        "locator": "https://www.w3.org/International/articles/idn-and-iri/Overview.en.php",
+        "policy": {
+          "attribution": "An Introduction to Multilingual Web Addresses · web-06641b0f286a91a2 · 2026-12-26 · 3fa021945f04c6ddf2dc67fe7399a85bb8aeb6eaae7e60ce0c14998f5cb7a3f3",
+          "export": true,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "An Introduction to Multilingual Web Addresses · web-06641b0f286a91a2 · 2026-12-26 · 3fa021945f04c6ddf2dc67fe7399a85bb8aeb6eaae7e60ce0c14998f5cb7a3f3",
+        "url": "https://www.w3.org/International/articles/idn-and-iri/Overview.en.php"
+      },
+      {
+        "edition": "web-b4f7e76dfc7095a7 · 2026-12-26 · 9d297fc28b22e5e966a6743f3597e2fe98831acb3a1a51de0ba85eb82edf965c",
+        "id": "source-8ee535de6a39494ff3dc559e",
+        "locator": "https://www.w3.org/TR/uri-clarification/",
+        "policy": {
+          "attribution": "URIs, URLs, and URNs: Clarifications and Recommendations 1.0 · web-b4f7e76dfc7095a7 · 2026-12-26 · 9d297fc28b22e5e966a6743f3597e2fe98831acb3a1a51de0ba85eb82edf965c",
+          "export": true,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "URIs, URLs, and URNs: Clarifications and Recommendations 1.0 · web-b4f7e76dfc7095a7 · 2026-12-26 · 9d297fc28b22e5e966a6743f3597e2fe98831acb3a1a51de0ba85eb82edf965c",
+        "url": "https://www.w3.org/TR/uri-clarification/"
+      },
+      {
+        "edition": "web-1512549409b14658 · 2026-12-26 · 3b6d06ace0ee15eaa595993889b503bbefcc2584de0df9e6e80a23583c92520c",
+        "id": "source-9257e1fc3a6c199cd3c8e749",
+        "locator": "https://wiki.php.net/rfc/url_parsing_api",
+        "policy": {
+          "attribution": "PHP: rfc:url_parsing_api · web-1512549409b14658 · 2026-12-26 · 3b6d06ace0ee15eaa595993889b503bbefcc2584de0df9e6e80a23583c92520c",
+          "export": true,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "PHP: rfc:url_parsing_api · web-1512549409b14658 · 2026-12-26 · 3b6d06ace0ee15eaa595993889b503bbefcc2584de0df9e6e80a23583c92520c",
+        "url": "https://wiki.php.net/rfc/url_parsing_api"
+      },
+      {
+        "edition": "web-2aaedbb1e3977d35 · 2026-12-26 · 3f00a2a526a47a3f81540e0f48749f866f0d3bcf07057454ba594c0cc6f0f6d1",
+        "id": "source-1648675ef3ab0e62323dd2c7",
+        "locator": "https://www.rfc-editor.org/rfc/rfc8820.html",
+        "policy": {
+          "attribution": "RFC 8820: URI Design and Ownership · web-2aaedbb1e3977d35 · 2026-12-26 · 3f00a2a526a47a3f81540e0f48749f866f0d3bcf07057454ba594c0cc6f0f6d1",
+          "export": true,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "RFC 8820: URI Design and Ownership · web-2aaedbb1e3977d35 · 2026-12-26 · 3f00a2a526a47a3f81540e0f48749f866f0d3bcf07057454ba594c0cc6f0f6d1",
+        "url": "https://www.rfc-editor.org/rfc/rfc8820.html"
+      },
+      {
+        "edition": "web-944d10a16a9959e6 · 2026-12-26 · 9b4fcd922691d88681a4cb019ae42efa3e2090107e8cbd35f1ac9868f7a3fa7e",
+        "id": "source-204c80ba5b0501279b985677",
+        "locator": "https://claroty.com/team82/research/exploiting-url-parsing-confusion",
+        "policy": {
+          "attribution": "Exploiting URL Parsing Confusion | Claroty · web-944d10a16a9959e6 · 2026-12-26 · 9b4fcd922691d88681a4cb019ae42efa3e2090107e8cbd35f1ac9868f7a3fa7e",
+          "export": true,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "Exploiting URL Parsing Confusion | Claroty · web-944d10a16a9959e6 · 2026-12-26 · 9b4fcd922691d88681a4cb019ae42efa3e2090107e8cbd35f1ac9868f7a3fa7e",
+        "url": "https://claroty.com/team82/research/exploiting-url-parsing-confusion"
+      },
+      {
+        "edition": "web-2e2625b11529b090 · 2026-12-26 · d0eec176f2d20730b64d1ec2801cf9c0863806643b3a301d31a19e646e7247c3",
+        "id": "source-5f3c1eae8800466d29bf5ad7",
+        "locator": "https://en.wikipedia.org/wiki/Percent-encoding",
+        "policy": {
+          "attribution": "Percent-encoding - Wikipedia · web-2e2625b11529b090 · 2026-12-26 · d0eec176f2d20730b64d1ec2801cf9c0863806643b3a301d31a19e646e7247c3",
+          "export": true,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "Percent-encoding - Wikipedia · web-2e2625b11529b090 · 2026-12-26 · d0eec176f2d20730b64d1ec2801cf9c0863806643b3a301d31a19e646e7247c3",
+        "url": "https://en.wikipedia.org/wiki/Percent-encoding"
+      },
+      {
+        "edition": "web-c7087b3559b77e09 · 2026-12-26 · 6dda9b80a3d0b7efe0c13e80b56a3ef1200e9cac128a091f282c78303cb3b83c",
+        "id": "source-ae5b8f4d5e4e0b28dec2d119",
+        "locator": "https://developer.mozilla.org/en-US/docs/Web/URI/Reference/Query",
+        "policy": {
+          "attribution": "URI query - URIs | MDN · web-c7087b3559b77e09 · 2026-12-26 · 6dda9b80a3d0b7efe0c13e80b56a3ef1200e9cac128a091f282c78303cb3b83c",
+          "export": true,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "URI query - URIs | MDN · web-c7087b3559b77e09 · 2026-12-26 · 6dda9b80a3d0b7efe0c13e80b56a3ef1200e9cac128a091f282c78303cb3b83c",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/URI/Reference/Query"
+      },
+      {
+        "edition": "web-ca453e0dee6fc035 · 2026-12-26 · d431760660ea44e130f6e919dab216df2d0b3a490567a98089267523368fe1e5",
+        "id": "source-8569ddf9aef7b0f1fccc0a8c",
+        "locator": "https://www.rfc-editor.org/rfc/rfc9110.html",
+        "policy": {
+          "attribution": "RFC 9110: HTTP Semantics · web-ca453e0dee6fc035 · 2026-12-26 · d431760660ea44e130f6e919dab216df2d0b3a490567a98089267523368fe1e5",
+          "export": true,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "RFC 9110: HTTP Semantics · web-ca453e0dee6fc035 · 2026-12-26 · d431760660ea44e130f6e919dab216df2d0b3a490567a98089267523368fe1e5",
+        "url": "https://www.rfc-editor.org/rfc/rfc9110.html"
+      },
+      {
+        "edition": "web-72b6edf08a810515 · 2026-12-26 · f7bf8f7c84ce61b24497a757817643c7d18f8f33810089221be407f6900b7333",
+        "id": "source-fe662811a2b2e81d2d23bcbf",
+        "locator": "https://daniel.haxx.se/docs/URL-interop.html",
+        "policy": {
+          "attribution": "The URL Interop Situation · web-72b6edf08a810515 · 2026-12-26 · f7bf8f7c84ce61b24497a757817643c7d18f8f33810089221be407f6900b7333",
+          "export": true,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "The URL Interop Situation · web-72b6edf08a810515 · 2026-12-26 · f7bf8f7c84ce61b24497a757817643c7d18f8f33810089221be407f6900b7333",
+        "url": "https://daniel.haxx.se/docs/URL-interop.html"
       }
     ],
     "title": "RFC 3986 Syntaxe générique et résolution des URI",
     "type": "Spécification Internet",
     "variants": {}
   },
-  "versions": [],
+  "versions": [
+    {
+      "allowed": true,
+      "facts": [
+        {
+          "id": "measure",
+          "label": "Date de publication",
+          "reason": "",
+          "refs": [
+            "source-6260f41c8d688cb6c895e567"
+          ],
+          "status": "documented",
+          "value": "janvier 2005"
+        }
+      ],
+      "id": "article-cc3659ab8a79db48c24e74a7",
+      "kind": "subject",
+      "lang": "fr",
+      "lead": "La RFC 3986 définit une grammaire commune aux identifiants de ressources uniformes, appelés URI. Elle décrit aussi comment déterminer l’URI cible d’une référence relative à partir d’un URI de base.",
+      "leadRefs": [
+        "source-6260f41c8d688cb6c895e567",
+        "source-e642afab73faa6bd3f623a2c"
+      ],
+      "policy": {
+        "attribution": "RFC 3986 Syntaxe générique et résolution des URI",
+        "export": false,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "published": true,
+      "relations": [],
+      "revision": 1,
+      "sections": [
+        {
+          "heading": "Portée de la grammaire",
+          "id": "sec-1",
+          "refs": [
+            "source-6260f41c8d688cb6c895e567",
+            "source-e642afab73faa6bd3f623a2c"
+          ],
+          "text": "La syntaxe commune distingue le schéma, l’autorité, le chemin, la requête et le fragment. Cette édition remplace les RFC 1808, 2396 et 2732 et met à jour la RFC 1738 pour la syntaxe générique. Les règles propres à chaque schéma relèvent de sa spécification."
+        },
+        {
+          "heading": "Résolution d’un lien relatif",
+          "id": "sec-2",
+          "refs": [
+            "source-6260f41c8d688cb6c895e567",
+            "source-e642afab73faa6bd3f623a2c"
+          ],
+          "text": "Dans l’exemple de la RFC, la référence ../g appliquée à la base http://a/b/c/d;p?q donne http://a/b/g. Le segment .. fait remonter d’un niveau dans le chemin de base après retrait de son dernier segment."
+        }
+      ],
+      "slug": "article-cc3659ab8a79db48c24e74a7",
+      "sources": [
+        {
+          "edition": "Relevé documentaire du 21 décembre 2026",
+          "id": "source-6260f41c8d688cb6c895e567",
+          "locator": "https://www.rfc-editor.org/rfc/rfc3986.txt — En-tête, résumé et §§ 1, 3 et 5",
+          "policy": {
+            "attribution": "RFC Editor (IETF) — Uniform Resource Identifier (URI): Generic Syntax · Relevé documentaire du 21 décembre 2026",
+            "export": false,
+            "quote": false,
+            "read": true,
+            "reference": true,
+            "revoked": false
+          },
+          "title": "RFC Editor (IETF) — Uniform Resource Identifier (URI): Generic Syntax · Relevé documentaire du 21 décembre 2026",
+          "url": ""
+        },
+        {
+          "edition": "Relevé documentaire du 21 décembre 2026",
+          "id": "source-e642afab73faa6bd3f623a2c",
+          "locator": "https://www.rfc-editor.org/rfc/rfc3986.txt — §§ 5.2.3–5.2.4 et 5.4.1, exemple ../g",
+          "policy": {
+            "attribution": "RFC Editor (IETF) — Uniform Resource Identifier (URI): Generic Syntax · Relevé documentaire du 21 décembre 2026",
+            "export": false,
+            "quote": false,
+            "read": true,
+            "reference": true,
+            "revoked": false
+          },
+          "title": "RFC Editor (IETF) — Uniform Resource Identifier (URI): Generic Syntax · Relevé documentaire du 21 décembre 2026",
+          "url": ""
+        }
+      ],
+      "title": "RFC 3986 Syntaxe générique et résolution des URI",
+      "type": "Spécification Internet",
+      "variants": {}
+    }
+  ],
   "history": [
     {
       "at": "2026-12-21T14:33:03+00:00",
       "id": "article-cc3659ab8a79db48c24e74a7",
       "op": "correct",
       "revision": 1
+    },
+    {
+      "at": "2026-12-26T11:42:09+00:00",
+      "id": "article-cc3659ab8a79db48c24e74a7",
+      "op": "correct",
+      "revision": 2
     }
   ]
 }
