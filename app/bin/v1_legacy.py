@@ -6,7 +6,7 @@ from pathlib import Path
 import re
 import subprocess
 
-from v1_core import Problem, canonical, catalogue_seconds, digest, identifier, require
+from v1_core import Problem, canonical, digest, identifier, installed_reading, require
 
 
 KIND = "legacyArticle"
@@ -17,14 +17,19 @@ ENRICHMENT_OVERLAY = "Enrichment requires an article without an existing legacy 
 
 def read_origin(ctx, key):
     """Use the legacy-only reader projection. The subprocess never enters SQLite."""
-    try:
+    def read(seconds):
         output = subprocess.run(
             ["php", str(Path(__file__).with_name("legacy.php"))],
             input=canonical({"id": key}), text=True, capture_output=True,
             env={"OS_PRIVATE_HOME": str(ctx.home), "PATH": os.environ.get("PATH", "/usr/bin:/bin")},
-            timeout=catalogue_seconds(), check=True,
+            timeout=seconds, check=True,
         )
         envelope = json.loads(output.stdout)
+        if envelope.get("status") == 503:
+            raise ValueError("Unavailable reading.")
+        return envelope
+    try:
+        envelope = installed_reading(read)
         origin = envelope.get("origin")
         if (envelope.get("status") == 200 and isinstance(origin, dict) and origin.get("id") == key
                 and "protectedReason" in origin
