@@ -128,7 +128,7 @@ ab7031c36be6f6f980cbf40316daf72d04eb5a1dd09b5e8aad5c62f7f5207971  rfc-1035-forma
 60b5ff1caaa434a9ee0b23c698823e4d8349f1d38f7b43b3c6166a99735be4de  rfc-5322-format-des-messages-de-courrier-electronique-sur-internet.json
 361182b3983591bc50443c12ceeba89b7650a30e0cc70becd4bf16f475c17398  rfc-8259-format-d-echange-de-donnees-json.json
 d185318d96843470f595da4927e17ebc1b3404c992ce4da9b9b6c5176d516943  rfc-9000-quic-version-1-sur-udp.json
-30e76286e07d7c99f9011d85cea6d65cb1909317c6b7b7b1f6935d821662aadc  rfc-9110-semantique-commune-de-http.json
+9eaf6a70644839dc65e8a5b6b9125356d50daf70b3362deaf5a4b097ba0680e3  rfc-9110-semantique-commune-de-http.json
 4a3a7cbc7588f316fa665949d0c4ef164f8382e3d4d15819dc70d76330d5a536  rfc-9111-mise-en-cache-des-reponses-http.json
 b78016e487314ea6154a8bdc34836bd959b5af4b3b1c6be0f671380d29cfc8ea  rfc-9112-structure-des-messages-et-connexions-en-http-1-1.json
 b6b96c696c4db67a353ded75d5aa2fe393753b1d1acb307d57063c53e8c791d6  rfc-9113-trames-et-multiplexage-de-http-2.json
