@@ -1,6 +1,6 @@
 # La Ronde de nuit
 
-[Catalogue](../../../../../README.md) · [Arts](../../../../../navigation/arts/README.md) · [Peinture](../../../../../navigation/arts/peinture.md)
+Archive du dépôt · Version 1 · [Version actuelle](../../README.md)
 
 La Ronde de nuit est un portrait collectif de la milice civique d’Amsterdam peint à l’huile sur toile par Rembrandt en 1642. Le tableau était destiné à la grande salle du Kloveniersdoelen, siège des arquebusiers de la ville. 〔1〕
 
@@ -19,8 +19,3 @@ Transportée à l’hôtel de ville d’Amsterdam en 1715, l’œuvre est prêt�
 ## Sources
 
 1. Rijksmuseum, The Night Watch Militia Company of District II under the Command of Captain Frans Banninck Cocq · Relevé documentaire du 21 décembre 2026 — https://www.rijksmuseum.nl/en/collection/SK-C-5 — En-tête et texte de présentation, Object number, Physical characteristics, Acquisition and rights (Credit line et Provenance)
-
-## Versions et données
-
-- [Fiche structurée (JSON)](record.json)
-- [Historique (JSON)](history.json)
