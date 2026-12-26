@@ -99,7 +99,7 @@ class CreationStudy(StudyFixture):
                             parts=dict(lead="Position vérifiée.",section1="Vérifié."),
                             sources={k:"Données." for k in data["sources"]},coverage="Contrôlé.",followup=[],
                             corrections=["Préciser la position."] if revise else [],limits=[])
-            self.assertEqual(set(data), {"task","title"})
+            self.assertEqual(set(data), {"task","title","rules"})
             reads = [research.dispatch("os_read",dict(focus="land",document="https://"+h+".example.org/"))
                      for h in ("first","second")]
             refs = [next(iter(row["passages"])) for row in reads]

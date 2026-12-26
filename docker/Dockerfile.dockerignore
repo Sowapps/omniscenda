@@ -6,6 +6,7 @@
 !app/requirements.txt
 !app/manual/
 !app/requirements/
+!app/skills/
 !app/bin/
 !app/catalogue/
 !app/config/

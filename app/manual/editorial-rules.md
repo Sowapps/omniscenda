@@ -49,10 +49,10 @@ Rules P1 to P6 are also checked before any reading. A defect goes straight back 
 
 ## The path of a text
 
-1. The author writes, with the works that OS opened.
+1. The author writes, with these rules, then [challenges its own text](../skills/self-review/SKILL.md) and submits its draft to the program during the same turn.
 2. The program checks P1 to P6.
 3. The reader answers the rules. A second one does so for a clinical subject. They never see each other's answers.
-4. OS draws the decision from the answers. A request sends the text back to its author, who receives these rules and corrects only what is named.
+4. OS draws the decision from the answers. A request sends the text back to its author, who receives rules R1 to R10 that apply and P1 to P6, corrects only what is named and answers each request.
 5. A corrected text is read once more. Only an error, an unsupported statement, an unsatisfied request or a new defect can still block.
 6. The validator checks P1 to P9 on the exact text. Its approval is recomputed at publication. If the text breaks one of the rules P1 to P6, it goes back to the author at step 4 with that rule.
 
