@@ -1,11 +1,13 @@
-# Engineering checkpoint · 26 December 2026, morning
+# Engineering checkpoint · 26 December 2026
 
 Follows [the midday checkpoint of 25 December](RESUME-01.md), kept as a dated snapshot.
 
 ## Delivered
 
 - One command has OS take up a published first edition, or a stopped clinical study, and deliver the accepted edition on main. See the [script guide](../../scripts/dev/README.md).
-- Twelve of the thirteen medical subjects are published. Cardiology is written and corrected once. Two precise requests of a reader remain, and it waits for a larger token allowance that only the operator can grant.
+- The thirteen medical subjects are published.
+- A series of twenty other first editions gave nineteen new editions. Jupiter reached its token limit and keeps its published edition.
+- [Layouts](../../docs/specifications/current/reader.md#short-excerpts-and-laid-out-texts) cut long texts into short paragraphs without changing a word. The command that publishes an edition now adds its layout. That automatic step has passed its tests and has not served a real delivery yet.
 - [Numbered rules](../../app/manual/editorial-rules.md), one reader for the meaning, a second one for clinical subjects, and a program as validator. A refusal of the validator goes back to the author with its rule.
 - The writer [challenges its own text](../../app/skills/self-review/SKILL.md) and checks its draft during the same turn, with any client.
 - A source that does not answer never blocks an acquisition. An expired mandate no longer costs a written text.
@@ -30,12 +32,12 @@ Different subjects and small numbers. The returns for a wrong figure also stoppe
 
 ## Paused
 
-Cardiology waits for the operator. The scheduled intake stays stopped. About one hundred first editions remain to be taken up.
+Jupiter waits for a larger token allowance from the operator. The scheduled intake stays stopped. 83 first editions remain to be taken up, Jupiter included.
 
 ## Environments and unknowns
 
-- Reading the whole catalogue takes three seconds on a quiet host and is stopped after eight. A loaded host makes it fail, with no loss of content.
-- The last reported production deployment remains v1.1.0. Nothing was deployed.
+- Reading the whole catalogue takes less than one second on a quiet host and is stopped after eight.
+- The public site still runs v1.1.0, without the thirteen medical subjects. A search for Cardiologie there gives no result. Nothing was deployed.
 
 ## Next action
 
