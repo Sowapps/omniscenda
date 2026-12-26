@@ -1,0 +1,215 @@
+{
+  "article": {
+    "allowed": true,
+    "facts": [],
+    "id": "article-e602c06336a8602fdc62c3b0",
+    "kind": "subject",
+    "lang": "fr",
+    "lead": "Le séquençage de l’ADN consiste à déterminer l’ordre des quatre constituants chimiques, appelés bases, qui se succèdent le long d’une molécule d’ADN : l’adénine (A), la thymine (T), la cytosine (C) et la guanine (G). Cet ordre, la séquence, renseigne sur l’information génétique que porte un fragment d’ADN. L’opération peut porter sur un court fragment, sur un gène ou sur un génome entier, c’est-à-dire l’ensemble du patrimoine génétique d’un organisme. Le génome humain compte environ 3 milliards de paires de bases. Depuis les années 1970, les méthodes sont passées de la lecture de fragments séparés sur un gel à la lecture simultanée de très nombreux fragments, puis à celle de molécules individuelles. Le séquençage sert notamment à la recherche en biologie, à la médecine, à l’étude des populations humaines et à la criminalistique.",
+    "leadRefs": [
+      "source-e183ec6679b61aeaf3d2b02b",
+      "source-88dbc6079b992f1fa7186387",
+      "source-740d43e3ae99e73feab085ca",
+      "source-fca76c1eca195f5123630322"
+    ],
+    "policy": {
+      "attribution": "Séquençage de l’ADN",
+      "export": true,
+      "quote": false,
+      "read": true,
+      "reference": true,
+      "revoked": false
+    },
+    "published": true,
+    "relations": [],
+    "revision": 1,
+    "sections": [
+      {
+        "heading": "Ce que l’on lit dans l’ADN",
+        "refs": [
+          "source-e183ec6679b61aeaf3d2b02b",
+          "source-ad75beb3f94fe3eee95a5174"
+        ],
+        "text": "Dans la double hélice d’ADN, les bases des deux brins se font face selon une règle constante : A s’associe à T, et C à G. Cet appariement permet à la cellule de copier son ADN avant de se diviser. La plupart des méthodes de séquençage en tirent aussi parti.\n\nLa séquence aide à repérer les gènes, les zones qui règlent leur activité et des modifications susceptibles de provoquer une maladie.\n\nLa taille des génomes varie beaucoup. Celui de la bactérie Escherichia coli compte environ 5 millions de bases, celui de la mouche du vinaigre environ 123 millions et celui du pin à encens, un conifère, environ 23 milliards. Pour l’être humain, le chiffre de 3 milliards correspond à un exemplaire représentatif du génome. Le génome complet d’une personne, qui réunit deux exemplaires, en compte environ 6 milliards.\n\nOn peut aussi ne lire qu’une partie du génome. Le séquençage de l’exome se limite aux exons, segments qui contiennent les régions codant les protéines. Ils représentent environ 1,5 % du génome humain. Ce choix réduit la quantité d’ADN à lire, mais laisse de côté la quasi-totalité du génome."
+      },
+      {
+        "heading": "Les premières méthodes",
+        "refs": [
+          "source-740d43e3ae99e73feab085ca",
+          "source-fca76c1eca195f5123630322"
+        ],
+        "text": "La structure de l’ADN a été élucidée en 1953, mais on n’a pas su en lire la séquence aussitôt. Les molécules étaient très longues et leurs constituants, peu nombreux, se ressemblaient trop pour être facilement distingués.\n\nAu milieu des années 1970, deux procédés marquent un tournant. Le premier, dit « plus et moins », est présenté en 1975 par Alan Coulson et Frederick Sanger. Il a servi à séquencer le premier génome à ADN, celui du bactériophage ϕX174, un virus qui infecte des bactéries. Le second, d’Allan Maxam et Walter Gilbert, coupe l’ADN à des bases précises au moyen de réactifs chimiques. Il a été le premier à être largement adopté.\n\nEn 1977, Sanger met au point la méthode par terminaison de chaîne. Une enzyme, l’ADN polymérase, copie le brin à lire à partir de nucléotides, les unités qui portent les bases. On y mêle une faible proportion de nucléotides modifiés, les didésoxynucléotides, auxquels il manque le groupe chimique nécessaire pour accrocher l’unité suivante. Dès que l’un d’eux est incorporé, la copie s’arrête. On obtient ainsi des fragments de toutes les longueurs possibles. À l’origine, quatre réactions étaient menées en parallèle, une par base. Les fragments étaient ensuite triés par longueur dans un gel, par électrophorèse, c’est-à-dire sous l’effet d’un champ électrique. La position des bandes radioactives donnait l’ordre des bases.\n\nPrécise, robuste et plus simple d’emploi, la méthode de Sanger est restée la plus courante pendant de longues années. Des marqueurs fluorescents ont ensuite été utilisés pour signaler les terminaisons."
+      },
+      {
+        "heading": "Des fragments au génome",
+        "refs": [
+          "source-740d43e3ae99e73feab085ca",
+          "source-fca76c1eca195f5123630322",
+          "source-ad75beb3f94fe3eee95a5174",
+          "source-38ca0d3a9c9ee6b325006777",
+          "source-c8e1127f7cf144ba925b809d"
+        ],
+        "text": "Un séquenceur ne lit pas un chromosome d’un bout à l’autre. Il produit des « lectures », c’est-à-dire des séquences de fragments. Les machines de première génération donnaient des lectures d’un peu moins d’une kilobase, soit un millier de bases. Pour étudier des régions plus longues, on a recouru au séquençage dit « shotgun » : des fragments qui se chevauchent sont lus séparément, puis un ordinateur les assemble grâce à leurs parties communes.\n\nIl faut distinguer deux démarches. Le séquençage de novo établit le génome d’un organisme pour la première fois. Le reséquençage compare de nouvelles lectures à une séquence de référence déjà disponible pour l’espèce, afin de relever les différences.\n\nLa qualité du résultat dépend beaucoup de la profondeur, c’est-à-dire du nombre moyen de fois où chaque base est lue. Multiplier les lectures permet de compenser une partie des erreurs, mais augmente le coût.\n\nLe premier génome bactérien complet, celui de Haemophilus influenzae, a été obtenu en 1995 par la méthode de Sanger. Celle-ci a aussi servi au Projet génome humain, un programme international. Son ébauche, produite d’avril 1999 à juin 2000, représentait 90 % du génome. Une version dite « finie » a suivi en 2003. Le mot ne signifiait pas que chaque base était connue : selon l’Institut national de recherche sur le génome humain des États-Unis (NHGRI), la séquence annoncée en avril 2003 représentait 92 % du génome. Il y restait des lacunes, au nombre de moins de 400, c’est-à-dire des zones dont la séquence n’avait pas pu être établie.\n\nToujours selon le NHGRI, le consortium de recherche Telomere-to-Telomere (T2T), codirigé par certains de ses chercheurs, a annoncé le 31 mars 2022 avoir comblé les lacunes restantes. L’institut présente le résultat comme la première séquence complète d’un génome humain. Les derniers 8 % comprennent de nombreux gènes et de l’ADN répétitif. Les ajouts se trouvaient surtout près des centromères, zones denses au milieu des chromosomes, et des télomères, leurs extrémités. Pour y parvenir, le consortium a utilisé deux techniques qui donnent des lectures beaucoup plus longues. La séquence vient d’une lignée de cellules humaines ne portant qu’un exemplaire de chaque chromosome, alors que la plupart de nos cellules en portent deux."
+      },
+      {
+        "heading": "La lecture massivement parallèle",
+        "refs": [
+          "source-fca76c1eca195f5123630322",
+          "source-740d43e3ae99e73feab085ca"
+        ],
+        "text": "Les appareils dits de deuxième génération lisent un très grand nombre de fragments en même temps. Trois systèmes ont ouvert cette période : celui de 454 Life Sciences en 2005, le Genome Analyzer conçu par Solexa puis développé par Illumina en 2006, et SOLiD en 2007. Leur grand avantage sur la méthode de Sanger est un débit bien plus élevé, donc un coût par base plus faible.\n\nLeurs étapes principales sont les mêmes. L’ADN est préparé et copié en nombreux exemplaires, puis réparti sur un support. L’appareil enregistre des signaux, que des logiciels traduisent en bases avant le contrôle de la qualité et l’analyse.\n\nLes signaux diffèrent selon les systèmes. Celui de 454 repose sur le pyroséquençage : la lumière émise révèle l’ajout d’un nucléotide. Il peine toutefois à compter les bases identiques qui se suivent, au-delà de quatre ou cinq. Dans le procédé d’Illumina, chaque fragment fixé sur une surface est d’abord multiplié pour former un groupe de copies. Des nucléotides fluorescents munis d’un blocage temporaire sont ensuite ajoutés. À chaque cycle, une seule base est incorporée puis identifiée par sa fluorescence, et le blocage est retiré. SOLiD emploie une autre enzyme, une ligase, qui relie de courts fragments d’ADN.\n\nLes premiers Genome Analyzer ne lisaient que 35 bases au plus par lecture. Ils pouvaient cependant lire les deux extrémités d’un même fragment, ce qui aide à le situer sur une séquence de référence. Une synthèse historique de James Heather et Benjamin Chain jugeait la plateforme d’Illumina proche du monopole au moment de sa rédaction, au milieu des années 2010."
+      },
+      {
+        "heading": "La lecture de molécules individuelles",
+        "refs": [
+          "source-740d43e3ae99e73feab085ca",
+          "source-e183ec6679b61aeaf3d2b02b",
+          "source-88dbc6079b992f1fa7186387"
+        ],
+        "text": "D’autres techniques lisent directement une molécule d’ADN, sans devoir la multiplier au préalable. Elles évitent ainsi les biais et les erreurs liés à cette copie. Les deux principales donnent aussi des lectures longues, qui dépassent couramment 10 kilobases.\n\nLa première, développée par Pacific Biosciences (PacBio), observe une ADN polymérase au travail au fond d’un puits minuscule. Chaque nucléotide fluorescent incorporé émet un signal en temps réel. La seconde, commercialisée par Oxford Nanopore Technologies, fait passer un brin d’ADN dans un pore extrêmement fin percé dans une membrane. Les bases modifient le courant électrique qui traverse ce pore, et cette variation permet de les identifier.\n\nLes lectures longues ont d’abord été nettement moins exactes que les courtes : une synthèse consacrée à la technologie de PacBio leur attribue en général de 75 % à 90 % d’exactitude. En 2019, PacBio a introduit la méthode HiFi, qui relit plusieurs fois la même molécule rendue circulaire et combine les résultats. La même synthèse indique une exactitude de 99,9 % pour des lectures allant jusqu’à 25 kilobases. Elle juge les nanopores moins exacts en général, mais capables de lectures bien plus longues, parfois supérieures à un million de bases. Ces performances évoluent avec les appareils et les logiciels.\n\nLes deux techniques sont donc complémentaires pour reconstituer un génome d’une extrémité à l’autre des chromosomes. Elles peuvent aussi détecter certaines modifications chimiques des bases, qui ne changent pas l’ordre des lettres."
+      },
+      {
+        "heading": "Un coût en forte baisse",
+        "refs": [
+          "source-ad75beb3f94fe3eee95a5174"
+        ],
+        "text": "L’Institut national de recherche sur le génome humain des États-Unis (NHGRI) a suivi les dépenses des centres de séquençage qu’il finance. Il estime que la première séquence humaine a coûté entre 500 millions et 1 milliard de dollars dans le monde, dont environ 300 millions pour l’ébauche. Ce montant ne doit pas être confondu avec les quelque 2,7 milliards de dollars dépensés par les États-Unis pour l’ensemble du Projet génome humain, qui comprenait bien d’autres travaux.\n\nToujours selon le NHGRI, produire une ébauche de bonne qualité revenait à environ 14 millions de dollars en 2006. À la fin de 2015, ce coût était passé sous 1 500 dollars.\n\nCes chiffres demandent de la prudence. Le premier génome a dû être cartographié et reconstitué, alors qu’en 2015 on comparait le plus souvent une ébauche à une référence existante. Les coûts relevés par l’institut n’incluent généralement ni l’assemblage de la séquence ni la recherche et l’interprétation des variations. Ils ne correspondent pas non plus au prix demandé à un client. Enfin, ils s’arrêtent ici à 2015 et ne donnent pas le coût actuel."
+      },
+      {
+        "heading": "Les usages",
+        "refs": [
+          "source-e183ec6679b61aeaf3d2b02b",
+          "source-fca76c1eca195f5123630322"
+        ],
+        "text": "En médecine, le séquençage aide à rechercher l’origine génétique de maladies rares. En cancérologie, il peut préciser le type de tumeur d’un patient et éclairer le choix du traitement. Son emploi pour dépister des maladies chez les nouveau-nés a également été étudié. Repérer une modification dans un gène ne suffit pas à annoncer une maladie : la fiche du NHGRI parle de changements qui peuvent en causer une. Ces exemples n’indiquent pas dans quelle proportion des cas l’examen aboutit à un diagnostic.\n\nLes génomes servent aussi à reconstituer l’histoire humaine. Une étude citée dans une synthèse de 2011 situait la séparation entre populations eurasiennes et africaines il y a 38 000 à 64 000 ans. Il s’agit d’une estimation tirée d’un modèle statistique, et non d’une date observée. Le séquençage à haut débit a en outre permis de lire des génomes anciens, humains ou d’autres espèces, dans des échantillons très contaminés.\n\nEn criminalistique, la même synthèse rappelle que l’identification courante reposait alors sur un autre examen : l’analyse de courtes séquences répétées en des points choisis du génome. Le séquençage servait surtout pour l’ADN mitochondrial, un petit ADN distinct de celui des chromosomes, lorsque les échantillons étaient peu abondants. Il a ainsi contribué à identifier les restes de la famille impériale russe, exécutée en 1918. Des microbes peuvent également être comparés : après l’attaque à l’anthrax de 2001 aux États-Unis, le séquençage de bactéries a aidé à rechercher leur provenance."
+      },
+      {
+        "heading": "Les limites de la lecture",
+        "refs": [
+          "source-88dbc6079b992f1fa7186387",
+          "source-fca76c1eca195f5123630322"
+        ],
+        "text": "Aucune technique ne convient à toutes les questions. Les lectures courtes repèrent bien le remplacement d’une base ou les petits ajouts et pertes. Elles sont moins adaptées à la reconstitution d’un génome inconnu et aux grands remaniements. Les régions répétitives posent une difficulté particulière, notamment les centromères, zones de chaque chromosome qui interviennent dans la répartition de l’ADN lors de la division cellulaire. Des lectures plus longues peuvent franchir davantage de ces répétitions.\n\nLes erreurs dépendent aussi de l’appareil et des logiciels. La synthèse de 2011 signalait un taux d’erreur par base plus élevé avec les appareils de deuxième génération qu’avec la méthode de Sanger. Elle précisait qu’une plus grande profondeur pouvait le compenser. Elle rapportait aussi une controverse sur une étude de l’ADN mitochondrial, dont des critiques jugeaient les erreurs trop nombreuses pour un usage judiciaire. Dans une autre étude, portant sur 109 personnes, les cinq désaccords entre les deux approches venaient au contraire du logiciel associé à la méthode de Sanger. Le nom de la technique ne suffit donc pas à garantir un résultat : la profondeur, le contrôle de la qualité et l’analyse comptent également."
+      }
+    ],
+    "slug": "article-e602c06336a8602fdc62c3b0",
+    "sources": [
+      {
+        "edition": "web-2eabfdbc91064c80 · 2026-12-26 · 92678b47a4b448ce875e83a1cd33d7f2f94304b4fd2fdf96d9b2b6eae570acbd",
+        "id": "source-e183ec6679b61aeaf3d2b02b",
+        "locator": "https://www.genome.gov/about-genomics/fact-sheets/DNA-Sequencing-Fact-Sheet",
+        "policy": {
+          "attribution": "DNA Sequencing Fact Sheet · web-2eabfdbc91064c80 · 2026-12-26 · 92678b47a4b448ce875e83a1cd33d7f2f94304b4fd2fdf96d9b2b6eae570acbd",
+          "export": true,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "DNA Sequencing Fact Sheet · web-2eabfdbc91064c80 · 2026-12-26 · 92678b47a4b448ce875e83a1cd33d7f2f94304b4fd2fdf96d9b2b6eae570acbd",
+        "url": ""
+      },
+      {
+        "edition": "PMC12257948 · 2026-12-26 · 738a14928e3e1226a4d013bdc56609a60921e6f174ae86f9c42ac605afe63dfd",
+        "id": "source-88dbc6079b992f1fa7186387",
+        "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12257948.1/PMC12257948.1.xml",
+        "policy": {
+          "attribution": "Long and Accurate: How HiFi Sequencing is Transforming Genomics · PMC12257948 · 2026-12-26 · 738a14928e3e1226a4d013bdc56609a60921e6f174ae86f9c42ac605afe63dfd",
+          "export": true,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "Long and Accurate: How HiFi Sequencing is Transforming Genomics · PMC12257948 · 2026-12-26 · 738a14928e3e1226a4d013bdc56609a60921e6f174ae86f9c42ac605afe63dfd",
+        "url": ""
+      },
+      {
+        "edition": "PMC4727787 · 2026-12-26 · fc9a65277342b60ae999e9d1f554ae51aff39888acd614b88fc43dc259cbacc9",
+        "id": "source-740d43e3ae99e73feab085ca",
+        "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC4727787.1/PMC4727787.1.xml",
+        "policy": {
+          "attribution": "The sequence of sequencers: The history of sequencing DNA · PMC4727787 · 2026-12-26 · fc9a65277342b60ae999e9d1f554ae51aff39888acd614b88fc43dc259cbacc9",
+          "export": true,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "The sequence of sequencers: The history of sequencing DNA · PMC4727787 · 2026-12-26 · fc9a65277342b60ae999e9d1f554ae51aff39888acd614b88fc43dc259cbacc9",
+        "url": ""
+      },
+      {
+        "edition": "PMC3267688 · 2026-12-26 · cd303ade7f602e7cc8cc1a6ea89de7436d8865c0d033ec42db7edbebc4a92d3d",
+        "id": "source-fca76c1eca195f5123630322",
+        "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC3267688.1/PMC3267688.1.xml",
+        "policy": {
+          "attribution": "Next-generation sequencing technologies and applications for human genetic history and forensics · PMC3267688 · 2026-12-26 · cd303ade7f602e7cc8cc1a6ea89de7436d8865c0d033ec42db7edbebc4a92d3d",
+          "export": true,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "Next-generation sequencing technologies and applications for human genetic history and forensics · PMC3267688 · 2026-12-26 · cd303ade7f602e7cc8cc1a6ea89de7436d8865c0d033ec42db7edbebc4a92d3d",
+        "url": ""
+      },
+      {
+        "edition": "web-f0f7abb6ab74ce2d · 2026-12-26 · 3df6c209525972ca08fc4c384a2eec54e3ab828113b85bd694fd597fdb908f7f",
+        "id": "source-ad75beb3f94fe3eee95a5174",
+        "locator": "https://www.genome.gov/about-genomics/fact-sheets/Sequencing-Human-Genome-cost",
+        "policy": {
+          "attribution": "The Cost of Sequencing a Human Genome · web-f0f7abb6ab74ce2d · 2026-12-26 · 3df6c209525972ca08fc4c384a2eec54e3ab828113b85bd694fd597fdb908f7f",
+          "export": true,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "The Cost of Sequencing a Human Genome · web-f0f7abb6ab74ce2d · 2026-12-26 · 3df6c209525972ca08fc4c384a2eec54e3ab828113b85bd694fd597fdb908f7f",
+        "url": ""
+      },
+      {
+        "edition": "web-71aee945789682a5 · 2026-12-26 · 4c9a864b6315752f40a7bfa0f48df0efe10a6e38b5a5da89e3ebec9021567de2",
+        "id": "source-38ca0d3a9c9ee6b325006777",
+        "locator": "https://www.genome.gov/about-genomics/educational-resources/fact-sheets/human-genome-project",
+        "policy": {
+          "attribution": "Human Genome Project Fact Sheet · web-71aee945789682a5 · 2026-12-26 · 4c9a864b6315752f40a7bfa0f48df0efe10a6e38b5a5da89e3ebec9021567de2",
+          "export": true,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "Human Genome Project Fact Sheet · web-71aee945789682a5 · 2026-12-26 · 4c9a864b6315752f40a7bfa0f48df0efe10a6e38b5a5da89e3ebec9021567de2",
+        "url": ""
+      },
+      {
+        "edition": "web-4917e17efbece1b0 · 2026-12-26 · 564781a6a67e4067eeac81d924c602a278a891b50b406079469e388b378795ae",
+        "id": "source-c8e1127f7cf144ba925b809d",
+        "locator": "https://www.genome.gov/news/news-release/researchers-generate-the-first-complete-gapless-sequence-of-a-human-genome",
+        "policy": {
+          "attribution": "Researchers generate the first complete, gapless sequence of a human genome · web-4917e17efbece1b0 · 2026-12-26 · 564781a6a67e4067eeac81d924c602a278a891b50b406079469e388b378795ae",
+          "export": true,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "Researchers generate the first complete, gapless sequence of a human genome · web-4917e17efbece1b0 · 2026-12-26 · 564781a6a67e4067eeac81d924c602a278a891b50b406079469e388b378795ae",
+        "url": ""
+      }
+    ],
+    "title": "Séquençage de l’ADN",
+    "type": "Article"
+  },
+  "history": [
+    {
+      "at": "2026-12-26T17:34:33+00:00",
+      "id": "article-e602c06336a8602fdc62c3b0",
+      "op": "correct",
+      "revision": 1
+    }
+  ],
+  "versions": []
+}
