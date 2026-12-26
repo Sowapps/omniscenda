@@ -1,6 +1,6 @@
 # Réflexion optique
 
-[Catalogue](../../../../../README.md) · [Physique](../../../../../navigation/physique/README.md) · [Optique](../../../../../navigation/physique/optique.md)
+Archive du dépôt · Version 1 · [Version actuelle](../../README.md)
 
 À incidence normale sur une interface nue et plane entre l’air d’indice 1 et le verre d’indice 1,5, tous deux transparents et non magnétiques, une onde réfléchie apparaît pour assurer la continuité simultanée des champs électrique et magnétique parallèles à la surface. En l’absence de courant de surface, l’onde transmise seule ne suffit pas à satisfaire ces deux conditions avec l’onde incidente. La fraction de puissance réfléchie vaut ((1 − 1,5)/(1 + 1,5))² = 4 %. 〔1, 2, 3〕
 
@@ -24,9 +24,4 @@ Dans l’approximation de l’optique géométrique, chaque facette d’une surf
 
 ## Articles liés
 
-- [Réfraction](../../../../../ab/8e/bc/7f/article-ab8ebc7fd053152ff46f334e/README.md)
-
-## Versions et données
-
-- [Fiche structurée (JSON)](record.json)
-- [Historique (JSON)](history.json)
+- [Réfraction](../../../../../../../ab/8e/bc/7f/article-ab8ebc7fd053152ff46f334e/README.md)
