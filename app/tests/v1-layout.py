@@ -37,6 +37,21 @@ class Layout(unittest.TestCase):
         self.assertEqual(blocks[2:5], ["un caillot,", "une fuite,", "des calcifications ou une autre maladie."])
         self.assertEqual(" ".join(blocks).split(), TEXT.split())
 
+    def test_the_last_two_items_can_be_separated_without_a_comma(self):
+        text = "Huit signes : une organisation ordonnée, la croissance et le développement, la transformation de l'énergie et l'évolution. Rien et tout."
+        rows = [r.split("| ", 1) for r in layout.shown(text)]
+        self.assertEqual([r[1] for r in rows], ["Huit signes :", "une organisation ordonnée,", "la croissance et le développement,",
+                                                "la transformation de l'énergie", "et l'évolution.", "Rien et tout."])
+        self.assertEqual([r[0].endswith("*") for r in rows], [True, False, False, False, False, True])
+        cut = layout.faithful(text, layout.chosen(text, dict(paragraphs=[], lists=[dict(items=[2, 3, 4, 5], after=6)])))
+        self.assertEqual(layout.rebuilt(text, cut)[3:], ["la transformation de l'énergie", "et l'évolution.", "Rien et tout."])
+        # One item stays whole when the model leaves the word where it is, and no paragraph can begin there.
+        whole = layout.chosen(text, dict(paragraphs=[5], lists=[dict(items=[2, 3, 4], after=6)]))
+        self.assertEqual(layout.rebuilt(text, whole)[3], "la transformation de l'énergie et l'évolution.")
+        # Without an announced enumeration nothing more is offered.
+        for plain in ("Le chat, le chien et la souris dorment.", "Il dit : le chat et la souris dorment."):
+            self.assertFalse([r for r in layout.shown(plain) if r.split("| ", 1)[1].startswith("et ")], plain)
+
     def test_numbers_that_would_break_a_sentence_are_ignored(self):
         clause, items = self.numbers("une fuite")[0], self.numbers("un caillot", "une fuite", "des calc")
         for answer in (dict(paragraphs=[clause, 0, 1, 99, -3], lists=[]), dict(paragraphs=[], lists=[dict(items=items[:2], after=0)]),

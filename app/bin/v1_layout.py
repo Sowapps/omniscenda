@@ -24,7 +24,10 @@ TASK = (
     "paragraph when the text moves to another cause, form, method, study or group of people. In lists return a real enumeration "
     "of three items or more, announced by a piece that ends with a colon: items gives the number of the piece that begins each "
     "item, after gives the number of the piece that follows the last item, or 0 if the text ends there. An item can hold several "
-    "pieces. Never make a list of ordinary commas inside a sentence. Many texts need no list. Return every part you are given.")
+    "pieces. Never make a list of ordinary commas inside a sentence. Many texts need no list. The last two items are often joined by "
+    "« et » or « ou » without a comma, and that word then begins a piece: when each side is an item of its own, the last item begins "
+    "there. Leave together words that make one item, such as « la croissance et le développement ». When the text announces how many "
+    "items follow, the list has that many. Return every part you are given.")
 
 
 def digest(text):
@@ -39,6 +42,17 @@ def own_breaks(text):
     """The paragraphs the writer already made. They always stay."""
     text, found = text.strip(), words(text)
     return {i + 1 for i in range(len(found) - 1) if re.search(r"\n[ \t]*\r?\n", text[found[i][2]:found[i + 1][1]])}
+
+
+def joined(found, starts):
+    """« une fuite, un caillot et une infection »: the last two items share no comma. Offer « et » and « ou » after the last one."""
+    offered, sentences = [], [*(first for first, begins in starts if begins), len(found)]
+    for start, end in zip(sentences, sentences[1:]):
+        clauses = [first for first, _ in starts if start < first < end]
+        announced = next((first for first in clauses if found[first - 1][0].endswith(":")), None)
+        if announced is not None and clauses[-1] > announced:
+            offered += [(i, False) for i in range(clauses[-1] + 1, end) if found[i][0] in ("et", "ou")]
+    return offered
 
 
 def pieces(text):
@@ -56,7 +70,7 @@ def pieces(text):
             starts.append((i + 1, True))
         elif re.search(r"[;:,]$", word):
             starts.append((i + 1, False))
-    return starts
+    return sorted([*starts, *joined(found, starts)])
 
 
 def shown(text):

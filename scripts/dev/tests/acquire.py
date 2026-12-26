@@ -102,6 +102,7 @@ class Chain(unittest.TestCase):
         self.windows([10])
         for name, value in (("ROOT", self.root), ("HOME", self.root / "local/state/acquire"), ("PAUSE", 0.05), ("GRACE", 2)):
             self.enterContext(patch.object(acquire, name, value))
+        self.enterContext(patch.dict(acquire.os.environ, OS_ACQUIRE_NEXT="1", OS_ACQUIRE_CODEX="1"))
 
     def plan(self, outcomes):
         (self.root / "plan.json").write_text(json.dumps(outcomes))
@@ -143,6 +144,35 @@ print("no answer" if share is None else json.dumps(dict(windows=[dict(minutes=30
         code, out = self.launch("--next", "3", "--claude", "2", "--codex", "1")
         self.assertEqual((code, sorted(self.calls())), (0, ["Mercure (logiciel)", "Rein", "Soleil"]), out)
         self.assertIn("Delivered 3, refused 0, left 0, tokens 3,000", out)
+
+    def test_os_chooses_no_subject_and_no_other_client_by_itself(self):
+        for value in ("", "0", "yes", None):
+            with self.subTest(value=value), patch.dict(acquire.os.environ), contextlib.redirect_stderr(io.StringIO()) as told:
+                acquire.os.environ.pop("OS_ACQUIRE_NEXT")
+                if value is not None:
+                    acquire.os.environ["OS_ACQUIRE_NEXT"] = value
+                self.assertEqual(self.launch("--next", "2")[0], 2)
+                self.assertIn("only the subjects that are named", told.getvalue())
+        with contextlib.redirect_stderr(io.StringIO()):
+            self.assertEqual(self.launch()[0], 2, "A request without a title is refused")
+        self.assertEqual(self.calls(), [])
+        def clients():
+            return {row["client"] for row in json.loads((acquire.HOME / "state.json").read_text())["done"].values()}
+        for value in ("", "0", "many", "-1", None):
+            with self.subTest(codex=value), patch.dict(acquire.os.environ), contextlib.redirect_stderr(io.StringIO()):
+                acquire.os.environ.pop("OS_ACQUIRE_CODEX")
+                if value is not None:
+                    acquire.os.environ["OS_ACQUIRE_CODEX"] = value
+                # Without a place for Codex nobody is left to work, and the command line cannot give one.
+                self.assertEqual(self.launch("--titles", "Eau", "--claude", "0")[0], 2)
+                self.assertEqual(self.launch("--titles", "Eau", "--codex", "1")[0], 2)
+                self.assertEqual(self.launch("--status")[0], 0)
+        self.assertEqual(self.calls(), [])
+        with patch.dict(acquire.os.environ, OS_ACQUIRE_CODEX=""):
+            self.assertEqual((self.launch("--titles", "Eau", "Pluie", "Rein")[0], clients()), (0, {"claude"}))
+        self.assertEqual((self.launch("--titles", "Soleil", "--claude", "0")[0], clients()), (0, {"codex"}))
+        with contextlib.redirect_stderr(io.StringIO()):
+            self.assertEqual(self.launch("--titles", "Mercure (logiciel)", "--codex", "2")[0], 2)
 
     def test_a_refusal_is_noted_tried_once_more_and_holds_nothing(self):
         self.plan({"Eau": ["no source answers"], "Pluie": ["token limit reached", "ok"]})
