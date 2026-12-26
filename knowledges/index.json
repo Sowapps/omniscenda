@@ -1023,6 +1023,16 @@
       ]
     ],
     [
+      "processeur",
+      "article-fc33e9bd8154afd9e9f6472e",
+      "article-fc33e9bd8154afd9e9f6472e.json",
+      [
+        "article",
+        "history",
+        "versions"
+      ]
+    ],
+    [
       "proclamation-d-emancipation-de-lincoln-aux-etats-unis-en-1863",
       "article-3b39e72a74dfd4079a728b56",
       "proclamation-d-emancipation-de-lincoln-aux-etats-unis-en-1863.json",
@@ -1860,6 +1870,7 @@
     "article-f67bca1ae0803b9e7c17f3b3": "astronomie/telescopes",
     "article-f761b394d9a40297b513a8cc": "eau/eau-potable",
     "article-fa49e41efd8c6e00405985c6": "architecture/ponts",
+    "article-fc33e9bd8154afd9e9f6472e": "informatique/materiel",
     "article-fcb835a64cf11e03a1edd279": "informatique/formats",
     "article-fcc94e0aebef96509673a4b3": "informatique/rfc",
     "article-fe4f14083d878cda66d26950": "geographie/cours-d-eau"
