@@ -10,7 +10,7 @@ A cache slot, lock or directory that cannot be trusted or used triggers a rebuil
 
 ## Explicit application storage
 
-Application entry points require an explicit private instance for durable operations. The operator workspace, web roots and cache are reserved. Refuse symbolic path components. [Move a legacy instance offline](../../../app/install.md#relocate-an-existing-instance) before enabling the new path. PHP page editions use disposable per-instance storage under app/var/cache when available and render in memory on a read-only deployment. Preserve databases, original notes, private reports and keys outside that cache.
+Application entry points require an explicit private instance for durable operations. The operator workspace, web roots and cache are reserved. Refuse symbolic path components. [Move a legacy instance offline](../../../app/install.md#relocate-an-existing-instance) before enabling the new path. PHP page editions use disposable per-instance storage under app/var/cache when available. On a read-only deployment they use a private directory of the system temporary folder, owned by the reader with mode 0700. They render in memory when neither is safe: a symbolic link, another owner, open permissions or a shared parent without the sticky bit. Preserve databases, original notes, private reports and keys outside that cache.
 
 ## Engineering assignments
 

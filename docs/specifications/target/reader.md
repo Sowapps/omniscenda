@@ -10,7 +10,7 @@ Test enriched catalogue editions in both search languages and recheck the comple
 
 ## Reader cache recovery
 
-Keep private-store errors distinct from cache misses. Exercise warm, cold, corrupted, expired and concurrent reads on cache changes. Check hosted behavior separately before making deployment claims. [Current contract](../current/operations.md#reader-cache-recovery).
+Keep private-store errors distinct from cache misses. Exercise warm, cold, corrupted, expired and concurrent reads on cache changes. Check hosted behavior separately before making deployment claims. Before each release, measure a page and twelve visitors together on a read-only image against the public version. [Current contract](../current/operations.md#reader-cache-recovery).
 
 ## Representative visual examples
 
