@@ -1,6 +1,6 @@
 # Mercure
 
-[Catalogue](../../../../../README.md) · [Astronomie](../../../../../navigation/astronomie/README.md) · [Système solaire](../../../../../navigation/astronomie/systeme-solaire.md)
+Archive du dépôt · Version 2 · [Version actuelle](../../README.md)
 
 Mercure est la plus petite planète du Système solaire et celle dont l’orbite est la plus proche du Soleil. Elle boucle cette orbite en environ 88 jours terrestres. 〔1, 2, 3〕
 
@@ -24,9 +24,4 @@ La NASA estime le rayon du noyau métallique à environ 2 074 km, soit près de 
 
 ## Articles liés
 
-- [Terre](../../../../../73/f6/58/7b/article-73f6587bf3db0c986127be53/README.md)
-
-## Versions et données
-
-- [Fiche structurée (JSON)](record.json)
-- [Historique (JSON)](history.json)
+- [Terre](../../../../../../../73/f6/58/7b/article-73f6587bf3db0c986127be53/README.md)
