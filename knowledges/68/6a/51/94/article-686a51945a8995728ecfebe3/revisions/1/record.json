@@ -1,0 +1,108 @@
+{
+  "allowed": true,
+  "facts": [
+    {
+      "id": "measure",
+      "label": "Longueur totale",
+      "reason": "",
+      "refs": [
+        "source-12dc887c56add185f145631b"
+      ],
+      "status": "documented",
+      "value": "environ 3 030 km"
+    }
+  ],
+  "id": "article-686a51945a8995728ecfebe3",
+  "kind": "subject",
+  "lang": "fr",
+  "lead": "Le Rio Grande, aussi appelé Río Bravo del Norte, prend naissance dans le sud du Colorado et se jette dans le golfe du Mexique. Après avoir traversé le Nouveau-Mexique, il forme la frontière entre le Texas et le Mexique sur une partie de son parcours.",
+  "leadRefs": [
+    "source-12dc887c56add185f145631b",
+    "source-89d57f68e95853efec404f69",
+    "source-710357e1a6aa27859d0c4026"
+  ],
+  "policy": {
+    "attribution": "Rio Grande (fleuve)",
+    "export": false,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "relations": [],
+  "revision": 1,
+  "sections": [
+    {
+      "heading": "Cours et affluents",
+      "id": "sec-1",
+      "refs": [
+        "source-12dc887c56add185f145631b",
+        "source-89d57f68e95853efec404f69",
+        "source-710357e1a6aa27859d0c4026"
+      ],
+      "text": "Le National Park Service situe la longueur totale du fleuve à environ 3 030 km. Le Pecos et le Chama comptent parmi ses affluents du côté des États-Unis, tandis que le Río Conchos l’alimente depuis le Mexique."
+    },
+    {
+      "heading": "Tronçon protégé de Big Bend",
+      "id": "sec-2",
+      "refs": [
+        "source-12dc887c56add185f145631b",
+        "source-89d57f68e95853efec404f69",
+        "source-710357e1a6aa27859d0c4026"
+      ],
+      "text": "En 1978, le Congrès des États-Unis a désigné environ 315 km du cours dans le sud-ouest du Texas au titre du programme national Wild and Scenic Rivers. Le tronçon commence dans le parc national de Big Bend et traverse les canyons de Mariscal et de Boquillas avant de se prolonger en aval du parc. Sur cette portion, la désignation ne couvre que la moitié du fleuve située du côté américain."
+    }
+  ],
+  "slug": "article-686a51945a8995728ecfebe3",
+  "sources": [
+    {
+      "edition": "Relevé documentaire du 21 décembre 2026",
+      "id": "source-12dc887c56add185f145631b",
+      "locator": "https://www.nps.gov/articles/southwest-river-environments.htm — « The Rio Grande », paragraphe d’ouverture et lignes « Length » et « Tributaries ». Page mise à jour le 8 octobre 2015",
+      "policy": {
+        "attribution": "National Park Service — Southwest River Environments · Relevé documentaire du 21 décembre 2026",
+        "export": false,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "National Park Service — Southwest River Environments · Relevé documentaire du 21 décembre 2026",
+      "url": ""
+    },
+    {
+      "edition": "Relevé documentaire du 21 décembre 2026",
+      "id": "source-89d57f68e95853efec404f69",
+      "locator": "https://www.nps.gov/bibe/learn/management/upload/RIGR_OV_2016_508_2025-03-14-2.pdf#page=4 — Page 4 du PDF, « Description », premier paragraphe",
+      "policy": {
+        "attribution": "National Park Service — Foundation Document Overview: Rio Grande Wild and Scenic River · Relevé documentaire du 21 décembre 2026",
+        "export": false,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "National Park Service — Foundation Document Overview: Rio Grande Wild and Scenic River · Relevé documentaire du 21 décembre 2026",
+      "url": ""
+    },
+    {
+      "edition": "Relevé documentaire du 21 décembre 2026",
+      "id": "source-710357e1a6aa27859d0c4026",
+      "locator": "https://www.usgs.gov/water-science-school/science/rivers-world-worlds-longest-rivers — Liste « United States and Canada », entrée « Rio Grande ». Page datée du 17 septembre 2026",
+      "policy": {
+        "attribution": "U.S. Geological Survey, Water Science School — Rivers of the World: World's Longest Rivers · Relevé documentaire du 21 décembre 2026",
+        "export": false,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "U.S. Geological Survey, Water Science School — Rivers of the World: World's Longest Rivers · Relevé documentaire du 21 décembre 2026",
+      "url": ""
+    }
+  ],
+  "title": "Rio Grande (fleuve)",
+  "type": "Fleuve",
+  "variants": {}
+}
