@@ -4,6 +4,7 @@
 
 ## Domaines
 
+- [Alimentation](navigation/alimentation/README.md)
 - [Architecture](navigation/architecture/README.md)
 - [Arts](navigation/arts/README.md)
 - [Astronomie](navigation/astronomie/README.md)
