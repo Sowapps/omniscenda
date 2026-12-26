@@ -19,11 +19,13 @@ climate.observations	climat/observations	Climat	Observations
 climate.risks	climat/risques	Climat	Risques
 climate.energy	climat/energie	Climat	Énergie
 climate.policy	climat/accords	Climat	Accords
-life.basics	vivant/mecanismes-du-vivant	Vivant	Mécanismes du vivant
-life.ecology	vivant/ecosystemes	Vivant	Écosystèmes
-life.animals	vivant/animaux	Vivant	Animaux
-life.extinction	vivant/especes-disparues	Vivant	Espèces disparues
-life.plants	vivant/plantes	Vivant	Plantes
+life.basics	biologie/mecanismes-du-vivant	Biologie	Mécanismes du vivant
+life.ecology	biologie/ecosystemes	Biologie	Écosystèmes
+life.animals	biologie/animaux	Biologie	Animaux
+life.extinction	biologie/especes-disparues	Biologie	Espèces disparues
+life.plants	biologie/plantes	Biologie	Plantes
+life.foundations	biologie/bases-de-la-biologie	Biologie	Bases de la biologie
+life.informatics	bio-informatique/methodes-et-ressources	Bio-informatique	Méthodes et ressources
 math.numbers	mathematiques/nombres	Mathématiques	Nombres
 math.geometry	mathematiques/geometrie	Mathématiques	Géométrie
 math.statistics	mathematiques/statistiques	Mathématiques	Statistiques
