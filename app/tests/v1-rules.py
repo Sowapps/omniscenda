@@ -17,6 +17,11 @@ def reply(names, **changes):
                      sources=dict(a="Sûre."), coverage="Suffisante.", corrections=[], limits=[], followup=[]), **changes)
 
 
+def asked(names, earlier=()):
+    """The exact names one reader has to answer."""
+    return dict(rules=names, parts=["lead"], sources=["a"], earlier=earlier)
+
+
 class Rules(unittest.TestCase):
     def test_the_manual_states_every_rule_word_for_word(self):
         manual = (ROOT / "manual/editorial-rules.md").read_text(encoding="utf-8")
@@ -32,33 +37,43 @@ class Rules(unittest.TestCase):
         rules = standard.reading({}, None)
         request = dict(rule="R3", place="lead", request="Préciser.")
         no = {**reply(rules)["rules"], "R3": dict(respected="no", reason="Trompeur.")}
-        self.assertIsNone(standard.gap(reply(rules), rules))
-        self.assertIsNone(standard.gap(reply(rules, rules=no, corrections=[request]), rules))
+        self.assertIsNone(standard.gap(reply(rules), asked(rules)))
+        self.assertIsNone(standard.gap(reply(rules, rules=no, corrections=[request]), asked(rules)))
+        self.assertIsNone(standard.gap(reply(rules, earlier=dict(request1="resolved")), asked(rules, ["request1"])))
         for changes in (dict(rules=no), dict(rules={}), dict(corrections=[dict(request, request=" ")]), dict(coverage=" "),
                         dict(parts=dict(lead="")), dict(sources=dict(a=" ")), dict(earlier=dict(request1="unresolved")),
                         dict(rules={**no, "R3": dict(respected="yes", reason=" ")})):
-            self.assertTrue(standard.gap(reply(rules, **changes), rules), changes)
+            self.assertTrue(standard.gap(reply(rules, **changes), asked(rules, changes.get("earlier", ()))), changes)
+        # A part, a source or a request left out, or one nobody asked about, is not an opinion either.
+        for changes in (dict(parts={}), dict(sources={}), dict(parts=dict(lead="Clair.", section1="Clair.")),
+                        dict(sources=dict(b="Sûre.")), dict(earlier=dict(request1="resolved"))):
+            self.assertIn("nothing else", standard.gap(reply(rules, **changes), asked(rules)), changes)
+        self.assertIn("nothing else", standard.gap(reply(rules), asked(rules, ["request1"])))
 
     def test_the_same_text_and_answers_always_give_the_same_decision(self):
         rules = standard.reading({}, None)
         opinions = dict(reviewer=reply(rules))
-        first = standard.validate(CHECKS, opinions, rules)
+        names = dict(reviewer=asked(rules))
+        first = standard.validate(CHECKS, opinions, names)
         self.assertEqual((first["decision"], set(first["results"])), ("approve", set(standard.PROGRAM)))
-        self.assertTrue(all(standard.validate(CHECKS, deepcopy(opinions), rules) == first for _ in range(20)))
+        self.assertTrue(all(standard.validate(CHECKS, deepcopy(opinions), names) == first for _ in range(20)))
 
     def test_one_broken_rule_is_enough_to_refuse_and_is_named(self):
         rules = standard.reading({}, None)
+        names = dict(reviewer=asked(rules))
         def broken():
             raise WritingDefect(409, "Figure missing.")
         for name in CHECKS:
-            report = standard.validate({**CHECKS, name: broken}, dict(reviewer=reply(rules)), rules)
+            report = standard.validate({**CHECKS, name: broken}, dict(reviewer=reply(rules)), names)
             self.assertEqual((report["decision"], [k for k, v in report["results"].items() if v]), ("refuse", [name]))
+            # The author receives the wording of the rule. What readers did or received is not theirs to correct.
+            self.assertEqual(standard.defect(report), None if name == "P7" else f"{name}: {standard.PROGRAM[name]} Figure missing.")
         for opinion, name in ((reply(rules, coverage=" "), "P8"), (reply(rules, corrections=[dict(rule="R1", place="lead", request="x")]), "P9")):
-            report = standard.validate(CHECKS, dict(reviewer=opinion), rules)
+            report = standard.validate(CHECKS, dict(reviewer=opinion), names)
             self.assertEqual((report["decision"], [k for k, v in report["results"].items() if v]), ("refuse", [name]))
         # The program never approves around an unexpected failure.
         with self.assertRaises(RuntimeError):
-            standard.validate({**CHECKS, "P1": lambda: (_ for _ in ()).throw(RuntimeError())}, dict(reviewer=reply(rules)), rules)
+            standard.validate({**CHECKS, "P1": lambda: (_ for _ in ()).throw(RuntimeError())}, dict(reviewer=reply(rules)), names)
 
     def test_the_reader_answers_and_the_program_decides(self):
         rules = standard.reading({}, None)

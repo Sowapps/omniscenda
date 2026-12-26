@@ -46,6 +46,8 @@ On 26 December 2026 the operator asked that the review rules be defined and that
 - The validator is a program. The same text and the same answers always give the same decision. It uses no model, network or clock.
 - Keep one independent reader for the meaning, which a program cannot judge. Keep a second one for clinical subjects.
 - A defect goes back to the author, who corrects only what is named. The approval is recomputed at publication.
+- A refusal of the validator on the text is such a defect. It never ends an acquisition while time and tokens remain. The author receives the wording of the rules, and the corrected text is read again.
+- An opinion counts only if it answers exactly the rules, parts, sources and earlier requests that its reader was given.
 - Ledgers opened before these rules finish with their two recorded opinions.
 - Compare time and tokens before and after on two first editions, one command each and without intervention.
 

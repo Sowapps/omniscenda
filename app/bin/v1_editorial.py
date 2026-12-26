@@ -224,6 +224,8 @@ def brief(view, role, original, *, feedback=None, issues=(), repair=None, second
         payload["findings"] = feedback
         if repair:
             payload["technicalRejection"] = repair
+        if version >= standard.PROMPT:
+            payload["rules"] = standard.writing_rules(view, original)
         task = common + (
             "You are the correcting author. " + (
             PARTIAL if partial else
@@ -231,6 +233,9 @@ def brief(view, role, original, *, feedback=None, issues=(), repair=None, second
             ("Findings only holds a mechanical defect. Correct the named parts and nothing else, without opening any "
              "work: cite an attached passage that states the figure, or remove the figure. " if partial and feedback
              and (feedback["mechanical"] or "").startswith("Figure missing") and not feedback["opinions"] else "") +
+            ("rules is the complete standard the text will be judged by. Each request names the rule it breaks. Respect "
+             "all of them in your new wording and change nothing that no request or defect concerns. "
+             if version >= standard.PROMPT else "") +
             "Preserve every supported detail. Resolve EVERY item of findings and checklist in "
             "this single pass, and check the new wording as strictly as a reviewer would. Remove or qualify what the "
             "sources do not support. If a cited work is reported as unavailable, replace it or remove what depends on "
@@ -292,8 +297,9 @@ def numbered(view, role, original, payload, common, issues, documents, second, v
     if second:
         row["problem"] = choice(*SECOND)
         task += (
-            "This text was already corrected. In earlier say for each request of checklist whether it is resolved, "
-            "unresolved or no longer applies. Only four problems may still break a rule: error, a false or misleading "
+            "This text was already corrected. " + (
+            "In earlier say for each request of checklist whether it is resolved, "
+            "unresolved or no longer applies. " if issues else "") + "Only four problems may still break a rule: error, a false or misleading "
             "statement; unsupported, a statement its sources do not support; unresolved, an earlier request not "
             "satisfied; introduced, a defect created by the correction. A new omission goes to followup and its rule "
             "stays respected. ")
@@ -491,9 +497,9 @@ def assignment(study, view, role, original, feedback=None):
     step = next((s for s in steps if s["role"] == role and s["candidate"] == sig), None)
     # Pilot receipts predate the current prompt. Version 1 restricted existing
     # documents to previously supplied keys. Version 2 also accepts fresh reads.
-    current = standard.METHOD if ledger.get("method") == standard.METHOD else 9
+    current = standard.PROMPT if ledger.get("method") == standard.METHOD else 9
     version = current if step is None else step.get("promptVersion", 2 if step.get("followUp") else 1)
-    require(version in tuple(range(1, standard.METHOD + 1)), "Unknown editorial prompt.", 409)
+    require(version in tuple(range(1, standard.PROMPT + 1)), "Unknown editorial prompt.", 409)
     position = steps.index(step) if step else len(steps)
     if role != "author" and version >= 7:
         # Both opinions see the same history, never each other.
@@ -589,7 +595,8 @@ def verdict_of(step, view, prompt, schema):
             "Editorial request fingerprint changed.", 409)
     result = turn["reply"]
     if role != "author" and step.get("promptVersion", 1) >= standard.METHOD:
-        if standard.gap(result, schema["properties"]["rules"]["properties"]):
+        names = schema["properties"]
+        if standard.gap(result, {kind:names.get(kind, {}).get("properties", {}) for kind in ("rules", "parts", "sources", "earlier")}):
             step["incomplete"] = True
             return None
         return result
@@ -733,7 +740,10 @@ def validation(state, view):
         P3=lambda: structure(True), P4=lambda: structure(False),
         P5=lambda: gaps.check(view["turns"][0]["reply"], view.get("attempts", research.earlier(state) + state["agentActions"])),
         P6=lambda: clinical.check(view["agentDocuments"]) if view.get("clinical") else None, P7=received)
-    return standard.validate(checks, {s["role"]:settled(s)["reply"] for s in steps}, standard.reading(view, original))
+    asked = dict(rules=standard.reading(view, original), sources=[key(doc) for doc in view["agentDocuments"]],
+                 parts=["lead"] + [f"section{i+1}" for i in range(len(view["turns"][0]["reply"]["sections"]))],
+                 earlier=[f"request{i+1}" for i in range(len(checklist(ledger["steps"][:-len(steps)])))])
+    return standard.validate(checks, {s["role"]:settled(s)["reply"] for s in steps}, dict.fromkeys(roles, asked))
 
 
 def validated(state, view):
@@ -863,7 +873,10 @@ def cycle(study, team, config, budget, *, invoke=None, original=None, existing=F
                     step["incomplete"] = True
             if any(step.get("incomplete") for step in ledger["steps"][-len(readers):]):
                 return hold(study, "incomplete-inspection")
-            break
+            # The validator has the last word on the text. Its refusal is a defect for the author, like any other.
+            mechanical = standard.defect(validation(state, view)) if ledger.get("method") == standard.METHOD else None
+            if not mechanical:
+                break
         while True:
             correction = next((s for s in ledger["steps"] if s["role"] == "author"
                                and s["candidate"] == sig), None)

@@ -3,6 +3,7 @@ from v1_core import digest, require
 from v1_note_composition import WritingDefect
 
 METHOD = 10  # First prompt version under these rules. Earlier ledgers keep their two recorded opinions.
+PROMPT = 11  # Current prompt version. From 11 on the correcting author receives the rules themselves.
 
 # Meaning. Only a reader can judge it.
 READING = {
@@ -31,11 +32,17 @@ PROGRAM = {
     "P8": "Each reader answered every rule, every part, every source and every earlier request.",
     "P9": "Every refused rule has a request that names it, and no request remains.",
 }
+TEXT = ("P1", "P2", "P3", "P4", "P5", "P6")  # What an author can correct.
 
 
 def reading(view, original):
     """The rules a reader must answer for this text."""
     return {**READING, **(REVISION if original is not None else {}), **(CLINICAL if view.get("clinical") else {})}
+
+
+def writing_rules(view, original):
+    """What a correcting author must respect, word for word. P7 to P9 concern the readers."""
+    return {**reading(view, original), **{name: PROGRAM[name] for name in TEXT}}
 
 
 def opening():
@@ -53,12 +60,17 @@ def decided(reply):
     return dict(reply, decision="revise" if reply["corrections"] else "approve")
 
 
-def gap(reply, rules):
-    """Name what is missing or contradictory in an opinion. None when it can be used."""
+def gap(reply, asked):
+    """Name what is missing or contradictory in an opinion. None when it can be used.
+
+    asked gives the exact names a reader had to answer: rules, parts, sources and earlier requests.
+    """
     refused = {name for name, row in reply["rules"].items() if row["respected"] == "no"}
     named = {row["rule"] for row in reply["corrections"]}
     unresolved = [name for name, answer in reply.get("earlier", {}).items() if answer == "unresolved"]
-    if set(reply["rules"]) != set(rules) or not all(row["reason"].strip() for row in reply["rules"].values()):
+    if any(set(reply.get(kind, {})) != set(asked[kind]) for kind in ("parts", "sources", "earlier")):
+        return "Answer every part, every source and every earlier request, and nothing else."
+    if set(reply["rules"]) != set(asked["rules"]) or not all(row["reason"].strip() for row in reply["rules"].values()):
         return "Answer every rule with its reason."
     if refused - named:
         return "A refused rule needs a request."
@@ -72,10 +84,16 @@ def gap(reply, rules):
     return None
 
 
-def validate(checks, opinions, rules):
+def defect(report):
+    """The first broken rule its author can correct, with its wording. None when the text itself is in order."""
+    return next((f'{name}: {PROGRAM[name]} {report["results"][name]}' for name in TEXT if report["results"][name]), None)
+
+
+def validate(checks, opinions, asked):
     """The validator. It reads recorded data only, so it always returns the same decision for the same text and answers.
 
-    checks maps P1 to P7 to a callable that raises a WritingDefect. opinions maps each reader to its reply.
+    checks maps P1 to P7 to a callable that raises a WritingDefect. opinions maps each reader to its reply,
+    asked maps each reader to the names it had to answer.
     """
     results = {}
     for name in ("P1", "P2", "P3", "P4", "P5", "P6", "P7"):
@@ -84,7 +102,7 @@ def validate(checks, opinions, rules):
             results[name] = ""
         except WritingDefect as exc:
             results[name] = str(exc)
-    results["P8"] = " / ".join(f"{role}: {reason}" for role, reply in opinions.items() if (reason := gap(reply, rules)))
+    results["P8"] = " / ".join(f"{role}: {reason}" for role, reply in opinions.items() if (reason := gap(reply, asked[role])))
     left = [f'{role}: {row["rule"]}' for role, reply in opinions.items() for row in reply["corrections"]]
     results["P9"] = "Requests remain. " + " / ".join(left) if left else ""
     require(set(results) == set(PROGRAM), "Incomplete validation.", 409)
