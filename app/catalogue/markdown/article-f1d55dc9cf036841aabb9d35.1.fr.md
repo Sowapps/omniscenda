@@ -1,6 +1,6 @@
 # Gateway Arch
 
-[Catalogue](../../../../../README.md) · [Architecture](../../../../../navigation/architecture/README.md) · [Monuments](../../../../../navigation/architecture/monuments.md)
+Archive du dépôt · Version 1 · [Version actuelle](../../README.md)
 
 Le Gateway Arch est une arche monumentale située à Saint-Louis, dans le Missouri. Elle constitue la pièce centrale d’un site commémoratif consacré au rôle de la ville dans l’expansion des États-Unis vers l’ouest. 〔1, 2〕
 
@@ -20,8 +20,3 @@ La hauteur maximale et la largeur mesurée entre les faces extérieures des deux
 
 1. National Park Service, Gateway Arch Fact Sheet · Relevé documentaire du 21 décembre 2026 — https://www.nps.gov/jeff/planyourvisit/gateway-arch-fact-sheet.htm — General Facts, lignes Maximum Height, Outer Width et Size of Observation Room
 2. National Park Service, Frequently Asked Questions — Gateway Arch National Park · Relevé documentaire du 21 décembre 2026 — https://www.nps.gov/jeff/faqs.htm — Who designed it?; When was it built?; About the Ride to the Top; Which side is Missouri and which is Illinois?; Why does the memorial consist of more than just the Arch?
-
-## Versions et données
-
-- [Fiche structurée (JSON)](record.json)
-- [Historique (JSON)](history.json)
