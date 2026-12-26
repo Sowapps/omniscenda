@@ -81,7 +81,7 @@ class Command(unittest.TestCase):
         self.enterContext(patch.object(revise.Revision, "synchronize", self.synchronize))
         self.check = revise.Revision.check
         self.enterContext(patch.object(revise.Revision, "check", lambda s, checkout: None))
-        self.answers = []
+        self.answers, self.refused = [], 0
 
     def git(self, *args, cwd=None):
         return sp.check_output(["git", *map(str, args)], cwd=cwd or self.root, text=True).strip()
@@ -90,9 +90,17 @@ class Command(unittest.TestCase):
         self.calls.append((home.name, action, extra))
         if action == "prepare":
             home.mkdir(parents=True, exist_ok=True)
+            self.mandate(home, time.time() + 6 * 3600)
+        elif action == "renew":
+            return sp.CompletedProcess([], self.refused, "", "Unsettled study job." if self.refused else "")
         else:
             self.studies[str(home)] = self.answers.pop(0)
         return sp.CompletedProcess([], 0, "", "")
+
+    def mandate(self, home, expires):
+        path = home / "commission.json"
+        path.write_text(json.dumps(dict(commission=dict(title="Lac Fictif"), expires=int(expires))))
+        path.chmod(0o600)
 
     def synchronize(self, home, checkout, branch, identifier):
         self.git("worktree", "add", "-q", "-B", branch, checkout, "origin/develop")
@@ -173,6 +181,44 @@ class Command(unittest.TestCase):
         self.assertNotEqual(self.calls[0][0], self.calls[-1][0])
         self.assertIn(str(revise.TOKENS - 1000), self.calls[-1][2])
         self.assertIn("Tokens 1,300", out)
+
+    def test_an_expired_mandate_is_renewed_and_keeps_the_text(self):
+        def names(action):
+            return [name for name, done, _ in self.calls if done == action]
+        self.answers = [self.pending("token-limit", turn())]
+        self.launch()
+        home = self.root / "app/var" / self.calls[0][0]
+        self.assertEqual(names("renew"), [])  # A current mandate needs nothing.
+        self.mandate(home, time.time() - 3600)
+        self.answers = [self.pending("token-limit", turn())]
+        self.launch()
+        first = json.loads((home / "renewals/resume-1.json").read_text())
+        self.assertEqual((first["commission"], first["home"]), (dict(title="Lac Fictif"), str(home)))
+        self.assertLessEqual(first["previousExpires"], first["approvedAt"])
+        self.assertEqual(first["expires"] - first["approvedAt"], 6 * 3600)
+        # The next run finds the renewed mandate still current. Once it has expired too, a second one follows it.
+        self.answers = [self.pending("token-limit", turn())]
+        self.launch()
+        self.assertEqual([p.name for p in (home / "renewals").iterdir()], ["resume-1.json"])
+        (home / "renewals/resume-1.json").write_text(json.dumps(dict(first, expires=int(time.time()) - 60)))
+        self.answers = [self.accepted()]
+        code, out = self.launch()
+        self.assertEqual(code, 0, out)
+        second = json.loads((home / "renewals/resume-2.json").read_text())
+        self.assertLess(second["previousExpires"], second["approvedAt"])
+        self.assertEqual((set(names("prepare")), set(names("agent")), len(names("renew"))), ({home.name}, {home.name}, 3))
+
+    def test_a_refused_renewal_starts_again_and_says_so(self):
+        self.answers = [self.pending("token-limit", turn())]
+        self.launch()
+        home = self.root / "app/var" / self.calls[0][0]
+        self.mandate(home, time.time() - 3600)
+        self.refused, self.answers = 1, [self.accepted()]
+        code, out = self.launch()
+        self.assertEqual(code, 0, out)
+        self.assertIn("mandate not renewed, a new text starts: Unsettled study job.", out)
+        self.assertNotEqual(self.calls[-1][0], home.name)
+        self.assertEqual(list((home / "renewals").iterdir()), [])
 
     def test_an_interrupted_repair_resumes_the_same_text(self):
         self.answers = [dict(phase="research", turns=[turn("failed", 1000, failure="timeout")],
