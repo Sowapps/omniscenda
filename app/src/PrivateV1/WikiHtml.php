@@ -84,6 +84,13 @@ final class WikiHtml
         ],
     ];
 
+    /** The catalogue names its domains in French. */
+    private const DOMAINS = [
+        'architecture'=>'Architecture', 'arts'=>'Arts', 'astronomie'=>'Astronomy', 'geographie'=>'Geography', 'histoire'=>'History',
+        'informatique'=>'Computing', 'mathematiques'=>'Mathematics', 'medecine'=>'Medicine', 'philosophie'=>'Philosophy',
+        'physique'=>'Physics', 'techniques'=>'Engineering',
+    ];
+
     /** Where the texts of the page being rendered are cut. */
     private static array $layouts = [];
 
@@ -115,7 +122,8 @@ final class WikiHtml
         }
         $error = $options['error'] ?? '';
         $examples = $options['examples'] ?? [];
-        $isHome = $page === null && !$hasQuery && $error === '' && !isset($options['detail']);
+        $domain = $page === null && !$hasQuery && $error === '' ? ($options['domain'] ?? null) : null;
+        $isHome = $page === null && !$hasQuery && $error === '' && !isset($options['detail']) && $domain === null;
         $isSearch = $page === null && $hasQuery && !isset($options['detail']);
         $term = $isSearch ? self::escape($query) : '';
         $querySummary = $isSearch ? '<p class="search-summary">'
@@ -128,6 +136,7 @@ final class WikiHtml
             $title .= ' — ' . $t['group'];
         }
         $prefix = self::idPrefix($page['body'] ?? []);
+        $title = $domain === null ? $title : self::domainName($domain, $lang);
         $title = $options['detail']['title'] ?? $title;
         if (isset($options['detail']) && $options['kind'] !== 'history') {
             $title = SourceName::split($title, $options['detail']['url'] ?? '')['name'];
@@ -157,7 +166,7 @@ final class WikiHtml
             . '<span class="theme-note" role="status" data-wiki-theme-status="'
             . self::escape($t['themeUnsaved']) . '"></span>'
             . '</header><main id="' . $mainId . '" tabindex="-1" class="frame'
-            . ($isHome ? ' atlas' : ($isSearch ? ' search-page' : '')) . '">';
+            . ($isHome ? ' atlas' : ($isSearch || $domain !== null ? ' search-page' : '')) . '">';
 
         if ($error !== '') {
             $html .= '<h1>' . self::escape($errorTitle) . '</h1>';
@@ -177,6 +186,11 @@ final class WikiHtml
             $html .= ReadingHtml::render($options['kind'], $options['detail'], $urls, $requested);
         } elseif ($page !== null) {
             $html .= self::page($page, $urls, $t, $lang, $prefix, $hasQuery ? $searchUrl : null, $options);
+        } elseif ($domain !== null) {
+            [$results, $shown] = self::destinations($hits, $urls, $t, [], $lang);
+            $html .= '<nav class="page-location" aria-label="' . $t['location'] . '"><ol><li>'
+                . self::link($t['wiki'], PagePaths::withLanguage($wikiHome, $requested)) . '</li><li aria-current="page">' . $t['home'] . '</li></ol></nav>'
+                . '<h1' . self::domainLanguage($domain, $lang) . '>' . self::escape($title) . '</h1><p class="search-summary">' . self::subjects($shown, $lang) . '</p>' . $results;
         } elseif ($hasQuery) {
             $exact = 0;
             foreach ($hits as &$hit) {
@@ -221,7 +235,7 @@ final class WikiHtml
         } else {
             $html .= '<div class="atlas-search"><h1>OmniScenda</h1>'
                 . '<p>' . $t['intro'] . '</p>' . $search . self::examples($examples, $wikiHome, $lang, $requested) . '</div>'
-                . self::home($options['home'] ?? [], $urls, $lang, $requested, $t);
+                . self::home($options['home'] ?? [], $urls, $lang, $requested, $t, $options['domains'] ?? []);
         }
 
         return $html . '</main></body></html>';
@@ -353,12 +367,33 @@ final class WikiHtml
             . '<path d="' . $path . '"/></svg>';
     }
 
-    private static function home(array $rows, array $urls, string $lang, string $requested, array $t): string
+    private static function domainName(array $domain, string $lang): string
+    {
+        return $lang === 'fr' ? $domain['name'] : (self::DOMAINS[$domain['slug']] ?? $domain['name']);
+    }
+
+    private static function domainLanguage(array $domain, string $lang): string
+    {
+        return $lang === 'fr' || isset(self::DOMAINS[$domain['slug']]) ? '' : self::language('fr');
+    }
+
+    private static function subjects(int $count, string $lang): string
+    {
+        return $count . ($lang === 'fr' ? ($count === 1 ? ' fiche' : ' fiches') : ($count === 1 ? ' article' : ' articles'));
+    }
+
+    private static function home(array $rows, array $urls, string $lang, string $requested, array $t, array $domains = []): string
     {
         $examples = self::homeExamples($rows, $urls, $lang, $requested);
         $hasProject = isset($examples['omniscenda']);
         unset($examples['omniscenda']);
         [$highlights] = self::destinations(array_values($examples), $urls, $t, [], $lang);
+        if ($domains !== []) {
+            // Every domain, with its number of subjects, says more than a few examples.
+            $highlights = '<ul class="domains">' . implode('', array_map(static fn(array $domain): string =>
+                '<li><a href="' . self::escape($domain['url']) . '"><strong' . self::domainLanguage($domain, $lang) . '>' . self::escape(self::domainName($domain, $lang))
+                . '</strong><span>' . self::subjects($domain['count'], $lang) . '</span></a></li>', $domains)) . '</ul>';
+        }
         $html = '';
         if ($highlights !== '') {
             $html = '<section class="atlas-examples" aria-labelledby="atlas-explore"><h2 id="atlas-explore">'
