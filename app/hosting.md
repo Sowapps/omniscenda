@@ -47,9 +47,11 @@ Use a read-only root filesystem, a bounded private temporary directory, no capab
 Use a canonical persistent path for `OS_PRIVATE_HOME`. Keep the repository's
 `local/` out of service mounts. The Compose data volume can keep
 `/srv/data/instance`. Page-edition cache is disposable under `app/var/cache/`.
-For disk caching, mount a separate disposable writable directory there. The
-default read-only image rebuilds editions in memory and keeps serving from the
-persistent instance.
+A read-only image needs no mount for it. The reader then keeps editions in a
+private directory of the temporary folder, about 10 MiB on 26 December 2026.
+Provide a writable `/tmp` of 64 MiB. Without it each page is computed again,
+which takes three times longer, and the site keeps serving from the persistent
+instance.
 
 ## Access and acceptance
 

@@ -332,6 +332,44 @@ with patch.object(sys, 'argv', ['role.py', 'receive', '--wait', '0']):
         finally:
             cache_root.unlink()
 
+    def test_read_only_release_uses_a_private_temporary_cache(self):
+        probe = r"""
+        require 'src/PrivateV1/StoragePath.php';
+        echo App\PrivateV1\StoragePath::editionCache(App\PrivateV1\StoragePath::instance($argv[1], new: true)) ?? 'disabled';
+        """
+        shared = self.durable / "shared-temporary"
+        shared.mkdir()
+        shared.chmod(0o1777)
+        var = self.app / "var"
+        shutil.rmtree(var, ignore_errors=True)
+        var.mkdir(mode=0o500)
+
+        def cache():
+            done = self.php("-d", f"sys_temp_dir={shared}", "-r", probe, str(self.home))
+            self.assertEqual(done.returncode, 0, done.stderr)
+            return done.stdout
+        try:
+            path = Path(cache())
+            self.assertEqual((path.parent, path.stat().st_mode & 0o777), (shared, 0o700))
+            self.assertIn("omniscenda-page-editions-", path.name)
+            self.assertEqual(cache(), str(path))
+            path.chmod(0o750)
+            self.assertEqual(cache(), "disabled")
+            path.rmdir()
+            path.symlink_to(self.alias, target_is_directory=True)
+            self.assertEqual(cache(), "disabled")
+            path.unlink()
+            path.write_text("")
+            self.assertEqual(cache(), "disabled")
+            path.unlink()
+            # Another account could rename our directory in a shared parent without the sticky bit.
+            shared.chmod(0o777)
+            self.assertEqual(cache(), "disabled")
+            self.assertEqual(list(shared.iterdir()), [])
+        finally:
+            var.chmod(0o700)
+            shutil.rmtree(var)
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)
