@@ -1583,6 +1583,16 @@
       ]
     ],
     [
+      "validation-croisee",
+      "article-8285a85c391e622b94cdb8dc",
+      "article-8285a85c391e622b94cdb8dc.json",
+      [
+        "article",
+        "history",
+        "versions"
+      ]
+    ],
+    [
       "valvulopathies-mixtes-et-multivalvulaires",
       "article-62ec8dd98e521cad940593eb",
       "article-62ec8dd98e521cad940593eb.json",
@@ -1803,6 +1813,7 @@
     "article-7d735e475515938d5e43750b": "architecture/ponts",
     "article-7e9f23fba04a52ca1100dfca": "architecture/batiments-et-tours",
     "article-8118330c9ed2576b8c991f21": "medecine/valvulopathies",
+    "article-8285a85c391e622b94cdb8dc": "intelligence-artificielle/evaluation",
     "article-845574402774fe14f82c4733": "mathematiques/geometrie",
     "article-8a9e098fd885fb4e2234c875": "mathematiques/nombres",
     "article-8cd74f7b97e25df9cfc91f9a": "astronomie/telescopes",

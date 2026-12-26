@@ -1,0 +1,219 @@
+{
+  "allowed": true,
+  "facts": [],
+  "id": "article-8285a85c391e622b94cdb8dc",
+  "kind": "subject",
+  "lang": "fr",
+  "lead": "La validation croisée est une méthode de statistique et d'apprentissage automatique qui estime la qualité des prédictions d'un modèle sur des données qu'il n'a pas vues. Elle consiste à découper les données disponibles, à construire le modèle sur une partie, à le tester sur la partie mise de côté, puis à recommencer en changeant de partie. La moyenne des résultats obtenus sert d'estimation de l'erreur, ou de la performance, à attendre sur de nouvelles données comparables.\n\nLa méthode sert à deux choses : évaluer une façon de construire un modèle, et choisir entre plusieurs modèles ou réglages. Elle est surtout utile quand les données sont trop peu nombreuses pour en réserver une grande part au seul test. Son résultat reste une estimation. Il peut être trop flatteur si les données de test ont influencé la construction du modèle, ou si elles ressemblent davantage aux données d'apprentissage que les cas auxquels le modèle est destiné.",
+  "leadRefs": [
+    "source-92e63e73bfa21cdac792d59d",
+    "source-c75d4100de7f94a7ab0d28cb",
+    "source-b3d15255139f3d1249701e8f",
+    "source-c2a5bd62629e208859a68614"
+  ],
+  "policy": {
+    "attribution": "Validation croisée",
+    "export": true,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "relations": [],
+  "revision": 1,
+  "sections": [
+    {
+      "heading": "Principe et déroulement",
+      "refs": [
+        "source-b3d15255139f3d1249701e8f",
+        "source-92e63e73bfa21cdac792d59d"
+      ],
+      "text": "Un modèle prédictif apprend une relation à partir d'exemples, par exemple entre des mesures biologiques et une catégorie de patients. Le juger sur les exemples qui ont servi à le construire est trompeur : un modèle qui se contenterait de répéter les réponses déjà vues obtiendrait un score parfait, sans rien prédire d'utile ailleurs. Ce défaut s'appelle le surapprentissage.\n\nLa parade la plus simple est de réserver une partie des données pour le test. Mais ces données ne servent alors plus à l'apprentissage, ce qui coûte cher quand l'échantillon est petit. La validation croisée fait jouer les deux rôles aux mêmes données, à tour de rôle.\n\nDans la forme de base, dite « à k blocs », on partage les données en k groupes de taille voisine. On construit le modèle sur tous les groupes sauf un, on mesure ses erreurs sur le groupe écarté, puis on répète l'opération jusqu'à ce que chaque groupe ait servi une fois de test. On fait enfin la moyenne des mesures. Avec 5 blocs, on construit donc 5 modèles, chacun jugé sur le bloc qu'il n'a pas vu.\n\nLa procédure évalue moins un modèle figé qu'une recette de fabrication. Sa moyenne s'interprète comme une estimation de l'erreur du modèle que la même recette donnerait avec l'ensemble des données. Pour que cette lecture soit valable, toutes les étapes de la recette, y compris le choix des variables, doivent être refaites à chaque tour sans regarder le bloc de test."
+    },
+    {
+      "heading": "Origines de la méthode",
+      "refs": [
+        "source-c75d4100de7f94a7ab0d28cb"
+      ],
+      "text": "La synthèse des statisticiens Sylvain Arlot et Alain Celisse, suivie ici, fait remonter l'idée à la psychologie. En 1931, Larson remarque qu'évaluer une méthode sur les données qui ont servi à l'ajuster donne un résultat trop optimiste. Il recourt à une séparation unique entre données d'apprentissage et données de test, que les deux auteurs considèrent comme la première procédure de ce type.\n\nDes formes encore rudimentaires apparaissent ensuite, où l'on écarte une seule observation à la fois. Hills en utilise une en 1966, Lachenbruch et Mickey en 1968, et Mosteller et Tukey en donnent une première formulation la même année. Selon la synthèse, le procédé proprement dit est introduit indépendamment par Stone et par Allen en 1974, et par Geisser en 1975. Geisser propose aussi en 1975 le découpage en blocs, moins coûteux en calcul.\n\nLa validation croisée ne servait d'abord qu'à estimer une erreur. Son emploi pour choisir un modèle émerge en 1973 et 1974, dans la discussion d'un article d'Efron et Morris et dans un article de Geisser. Stone est le premier, en 1974, à étudier dans ce but le retrait d'une seule observation. Il propose alors d'appliquer une nouvelle fois la procédure pour estimer l'erreur du modèle retenu."
+    },
+    {
+      "heading": "Principales variantes",
+      "refs": [
+        "source-c75d4100de7f94a7ab0d28cb",
+        "source-b3d15255139f3d1249701e8f"
+      ],
+      "text": "Les variantes diffèrent surtout par la manière de découper les données. La validation simple, ou hold-out en anglais, ne fait qu'une séparation. Elle demande peu de calcul, mais une partie des données ne sert jamais à l'apprentissage.\n\nLa validation à k blocs fait passer chaque bloc une fois dans le rôle de test. Son cas extrême est connu sous le nom anglais de leave-one-out, « en laisser un de côté » : chaque bloc ne contient qu'une observation, et l'on construit autant de modèles qu'il y a d'observations. Une forme plus générale écarte tour à tour tous les groupes possibles d'un nombre fixé d'observations. Le nombre de combinaisons la rend le plus souvent impraticable sans formule de calcul directe. D'autres procédures tirent au hasard une série de découpages, dont on choisit librement le nombre et la taille.\n\nLe découpage peut aussi tenir compte des catégories à prédire. Lorsqu'une catégorie est rare, comme dans un dépistage médical ou une détection de fraude, un bloc formé au hasard peut n'en contenir aucun exemple. La version stratifiée conserve dans chaque bloc à peu près les mêmes proportions que dans l'ensemble des données.\n\nCes procédures s'appliquent à des tâches variées, notamment la classification, qui prédit une catégorie, et la régression, qui prédit une valeur numérique. Cette souplesse vient du peu d'hypothèses requises : dans le cadre classique, les données suivent toutes la même loi, et les parties d'apprentissage et de test sont indépendantes."
+    },
+    {
+      "heading": "Choisir le nombre de blocs",
+      "refs": [
+        "source-c75d4100de7f94a7ab0d28cb",
+        "source-b3d15255139f3d1249701e8f"
+      ],
+      "text": "Le nombre de blocs résulte d'un compromis entre trois éléments. Le premier est le biais, c'est-à-dire l'écart systématique de l'estimation. Avec peu de blocs, chaque modèle apprend sur nettement moins de données que le modèle final. Si l'ajout d'exemples améliore encore beaucoup l'apprentissage à cette taille d'échantillon, l'erreur peut alors être surestimée. Ce biais diminue quand le nombre de blocs augmente.\n\nLe deuxième est la variance, c'est-à-dire l'instabilité de l'estimation d'un échantillon à l'autre. Elle ne suit pas de règle universelle. Le retrait d'une seule observation est connu pour sa forte variance dans plusieurs cadres, dont la classification, alors que dans d'autres, comme la régression linéaire, c'est lui qui donne la variance la plus faible.\n\nLe troisième est le temps de calcul, à peu près proportionnel au nombre de découpages. Des formules directes l'allègent toutefois dans certains cas.\n\nL'usage courant est de prendre 5 ou 10 blocs. La documentation du logiciel libre scikit-learn présente ce choix comme généralement préférable au retrait d'une seule observation. Arlot et Celisse jugent l'argument fondé pour beaucoup de problèmes, mais soulignent que d'autres valeurs donnent parfois de meilleurs résultats. Pour eux, aucune procédure n'est optimale indépendamment du problème et des priorités de l'utilisateur. Ils rappellent aussi que la meilleure méthode pour estimer une erreur n'est pas forcément la meilleure pour choisir un modèle."
+    },
+    {
+      "heading": "Le piège du choix de modèle",
+      "refs": [
+        "source-92e63e73bfa21cdac792d59d",
+        "source-a8ac767ca0b5fefbd8e152fc",
+        "source-b3d15255139f3d1249701e8f"
+      ],
+      "text": "On compare souvent de nombreux réglages par validation croisée pour garder celui qui affiche l'erreur la plus basse. Cette erreur minimale est alors un mauvais indicateur de la performance future, car le réglage gagnant peut devoir une partie de son avance au hasard de l'échantillon.\n\nVarma et Simon l'ont montré avec des données artificielles de 40 échantillons, où les deux catégories ne différaient en rien. Aucun modèle ne pouvait donc faire mieux que le hasard, soit 50 % d'erreur en moyenne. Or l'erreur affichée après sélection du meilleur réglage valait en moyenne 37,8 % pour un premier type de classifieur, c'est-à-dire de programme de classement, et 41,7 % pour un second.\n\nLeur remède est la validation croisée imbriquée. Une boucle intérieure choisit les réglages, une boucle extérieure mesure l'erreur sur des données tenues à l'écart de ce choix. Dans un autre essai, mené avec le second classifieur sur des catégories réellement différentes, l'erreur ainsi estimée était en moyenne de 35,3 %, pour une erreur vraie de 32,0 % : l'estimation était proche et légèrement pessimiste.\n\nVabalas et ses collègues, dans une étude ultérieure elle aussi fondée sur des simulations, ont fait varier la taille de l'échantillon. Lorsque le choix des variables et les réglages se faisaient sur les données servant aussi au test, la validation à k blocs était trop optimiste, surtout pour les petits échantillons, et le restait avec 1000 observations. La sélection des variables y contribuait davantage que les réglages. La validation imbriquée et la séparation stricte entre apprentissage et test ne présentaient pas ce défaut. Le problème ne vient donc pas du découpage en blocs lui-même, mais du double emploi des données de test.\n\nUne autre précaution courante consiste à garder un jeu de test final, consulté seulement une fois tous les choix arrêtés."
+    },
+    {
+      "heading": "Quand les données sont liées",
+      "refs": [
+        "source-b3d15255139f3d1249701e8f",
+        "source-c2a5bd62629e208859a68614",
+        "source-7c69d4439c787668de9de1b4",
+        "source-3075dc6e7ddf5c3273e2c787"
+      ],
+      "text": "Un découpage au hasard suppose que les observations sont indépendantes les unes des autres. C'est souvent faux. Plusieurs mesures peuvent provenir d'une même personne ou d'un même appareil. Si elles se répartissent entre apprentissage et test, le modèle est jugé sur un sujet qu'il connaît déjà. Pour savoir s'il fonctionnera sur de nouveaux sujets, il faut placer toutes les mesures d'un même sujet du même côté : c'est la validation par groupes.\n\nLes séries chronologiques posent un problème voisin, car des observations proches dans le temps se ressemblent. On teste alors le modèle sur des observations postérieures à celles de l'apprentissage, afin de reproduire une vraie situation de prévision.\n\nLes données géographiques présentent une difficulté comparable, puisque deux lieux voisins ont souvent des caractéristiques proches. C'est ce qu'on nomme l'autocorrélation spatiale. La validation spatiale écarte ensemble les points d'une même zone, ou retire de l'apprentissage ceux qui entourent le point testé.\n\nDans ces trois cas, le découpage cherche à placer le modèle devant des données aussi nouvelles que celles qu'il devra prédire. Pour les cartes, cette démarche est toutefois discutée."
+    },
+    {
+      "heading": "Un débat autour des cartes",
+      "refs": [
+        "source-7c69d4439c787668de9de1b4",
+        "source-3075dc6e7ddf5c3273e2c787",
+        "source-c2a5bd62629e208859a68614"
+      ],
+      "text": "La cartographie écologique montre combien le découpage peut changer les conclusions. Ploton et ses collègues ont modélisé la biomasse forestière d'Afrique centrale, c'est-à-dire la masse de végétation au-dessus du sol. Leur modèle la prédit à partir de variables environnementales et de données multispectrales, c'est-à-dire de mesures prises dans plusieurs bandes de longueurs d'onde. Un inventaire de 11,8 millions d'arbres a servi à l'entraîner et à le valider. Les auteurs mesuraient l'accord entre valeurs prédites et observées par un coefficient, le R², qui vaut 0 en l'absence de lien linéaire et 1 pour un lien linéaire parfait.\n\nAvec un découpage aléatoire en 10 blocs, le modèle semblait expliquer plus de la moitié des variations. En testant chaque point après avoir exclu de l'apprentissage ses voisins, le R² passait d'environ 0,50 sans exclusion à environ 0,15 pour une distance proche de 50 km, et devenait presque nul au-delà de 100 km. Les auteurs en concluent que la validation aléatoire donnait une confiance trompeuse dans les prédictions.\n\nLe recours à la validation spatiale est contesté. En 2021, Wadoux et ses collègues ont soutenu qu'elle n'a pas de fondement théorique pour évaluer l'exactitude d'une carte. Dans leur expérience numérique, elle produisait un biais plus fort que la validation ordinaire, elle-même défaillante lorsque les points de mesure étaient très regroupés. Ils recommandent plutôt de tirer au sort les lieux de contrôle selon un plan d'échantillonnage probabiliste.\n\nUne étude par simulation de Mahoney et ses collègues aboutit au contraire à des estimations plus justes avec les méthodes spatiales. Ses auteurs supposent des observations régulièrement réparties et avertissent que cette condition est souvent absente sur le terrain. Ces travaux ne reposent pas sur les mêmes données ni sur les mêmes répartitions de points. Ils ne permettent pas de désigner une méthode valable pour toutes les cartes."
+    },
+    {
+      "heading": "Ce que mesure vraiment le résultat",
+      "refs": [
+        "source-e3829e08143131873d9ccb1a",
+        "source-92e63e73bfa21cdac792d59d"
+      ],
+      "text": "On lit volontiers le résultat d'une validation croisée comme l'erreur du modèle que l'on s'apprête à utiliser. Bates, Hastie et Tibshirani ont démontré que ce n'est pas exactement le cas pour la régression linéaire ajustée par moindres carrés, la méthode classique qui minimise la somme des carrés des écarts. La validation croisée y estime plutôt l'erreur moyenne des modèles que l'on obtiendrait avec d'autres échantillons tirés de la même population. Les auteurs montrent que d'autres estimations courantes de l'erreur, dont la simple séparation des données, partagent cette propriété.\n\nL'incertitude de ce résultat est elle aussi délicate à chiffrer. Chaque observation sert à la fois à l'apprentissage et au test, si bien que les erreurs des différents blocs sont liées entre elles. Le calcul habituel les traite comme indépendantes et sous-estime la variance. Les intervalles de confiance, censés contenir la vraie valeur avec une fréquence annoncée, sont alors trop étroits et peuvent la manquer bien plus souvent que prévu.\n\nLes mêmes auteurs proposent une correction, qu'ils nomment aussi validation croisée imbriquée. Son but diffère de celui de la procédure de Varma et Simon : elle sert à mieux estimer l'incertitude, et non à séparer le choix des réglages de l'évaluation. Dans beaucoup de leurs exemples, elle rend les intervalles à peu près fiables, au prix de calculs beaucoup plus lourds. Un bon score de validation croisée ne garantit donc pas, à lui seul, la performance du modèle finalement utilisé."
+    }
+  ],
+  "slug": "article-8285a85c391e622b94cdb8dc",
+  "sources": [
+    {
+      "edition": "PMC1397873 · 2026-12-26 · 3cb9991c1738ec8a71c10e9aca002a745c0195a2d3c4c0cfd59171f6b4e6f9ea",
+      "id": "source-92e63e73bfa21cdac792d59d",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC1397873.1/PMC1397873.1.xml",
+      "policy": {
+        "attribution": "Bias in error estimation when using cross-validation for model selection · PMC1397873 · 2026-12-26 · 3cb9991c1738ec8a71c10e9aca002a745c0195a2d3c4c0cfd59171f6b4e6f9ea",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Bias in error estimation when using cross-validation for model selection · PMC1397873 · 2026-12-26 · 3cb9991c1738ec8a71c10e9aca002a745c0195a2d3c4c0cfd59171f6b4e6f9ea",
+      "url": ""
+    },
+    {
+      "edition": "web-0451f582162121c1 · 2026-12-26 · 79a22b435433114a6ced483de9deb713d9ad2ed53aea8994658596b9e01b8063",
+      "id": "source-c75d4100de7f94a7ab0d28cb",
+      "locator": "https://ar5iv.labs.arxiv.org/html/0907.4728",
+      "policy": {
+        "attribution": "[0907.4728] A survey of cross-validation procedures for model selection · web-0451f582162121c1 · 2026-12-26 · 79a22b435433114a6ced483de9deb713d9ad2ed53aea8994658596b9e01b8063",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "[0907.4728] A survey of cross-validation procedures for model selection · web-0451f582162121c1 · 2026-12-26 · 79a22b435433114a6ced483de9deb713d9ad2ed53aea8994658596b9e01b8063",
+      "url": ""
+    },
+    {
+      "edition": "web-029635f42316e9c8 · 2026-12-26 · bc75efd814de5de92ac300c08eed2d9c3a8b5f1ef836d87350c20d51f769c78d",
+      "id": "source-b3d15255139f3d1249701e8f",
+      "locator": "https://scikit-learn.org/stable//modules/cross_validation.html",
+      "policy": {
+        "attribution": "3.1. Cross-validation: evaluating estimator performance — scikit-learn 1.10.0 documentation · web-029635f42316e9c8 · 2026-12-26 · bc75efd814de5de92ac300c08eed2d9c3a8b5f1ef836d87350c20d51f769c78d",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "3.1. Cross-validation: evaluating estimator performance — scikit-learn 1.10.0 documentation · web-029635f42316e9c8 · 2026-12-26 · bc75efd814de5de92ac300c08eed2d9c3a8b5f1ef836d87350c20d51f769c78d",
+      "url": ""
+    },
+    {
+      "edition": "web-d23072d703446b39 · 2026-12-26 · fde89f66b87e7086aec04f8eca0506f7f853bded4505cc52c1f97bdd7daaa719",
+      "id": "source-c2a5bd62629e208859a68614",
+      "locator": "https://ar5iv.labs.arxiv.org/html/2303.07334",
+      "policy": {
+        "attribution": "[2303.07334] Assessing the performance of spatial cross-validation approaches for models of spatially structured data · web-d23072d703446b39 · 2026-12-26 · fde89f66b87e7086aec04f8eca0506f7f853bded4505cc52c1f97bdd7daaa719",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "[2303.07334] Assessing the performance of spatial cross-validation approaches for models of spatially structured data · web-d23072d703446b39 · 2026-12-26 · fde89f66b87e7086aec04f8eca0506f7f853bded4505cc52c1f97bdd7daaa719",
+      "url": ""
+    },
+    {
+      "edition": "PMC6837442 · 2026-12-26 · 6ba1979fd9106168dd729dac9cb1d5d14376e5173b66c3be30faff931ab65cd7",
+      "id": "source-a8ac767ca0b5fefbd8e152fc",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC6837442.1/PMC6837442.1.xml",
+      "policy": {
+        "attribution": "Machine learning algorithm validation with a limited sample size · PMC6837442 · 2026-12-26 · 6ba1979fd9106168dd729dac9cb1d5d14376e5173b66c3be30faff931ab65cd7",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Machine learning algorithm validation with a limited sample size · PMC6837442 · 2026-12-26 · 6ba1979fd9106168dd729dac9cb1d5d14376e5173b66c3be30faff931ab65cd7",
+      "url": ""
+    },
+    {
+      "edition": "PMC7486894 · 2026-12-26 · cf975cd4a782e53fad95f24aeb78d39d244c98d5fab457e6a078b810fe1cfa1f",
+      "id": "source-7c69d4439c787668de9de1b4",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC7486894.1/PMC7486894.1.xml",
+      "policy": {
+        "attribution": "Spatial validation reveals poor predictive performance of large-scale ecological mapping models · PMC7486894 · 2026-12-26 · cf975cd4a782e53fad95f24aeb78d39d244c98d5fab457e6a078b810fe1cfa1f",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Spatial validation reveals poor predictive performance of large-scale ecological mapping models · PMC7486894 · 2026-12-26 · cf975cd4a782e53fad95f24aeb78d39d244c98d5fab457e6a078b810fe1cfa1f",
+      "url": ""
+    },
+    {
+      "edition": "web-3d9d1a7b08fa28aa · 2026-12-26 · 7ee7da9280f32cf1eef3aa4aa4e9dbf060a1ca22961a05a366d035dcbe23aa5e",
+      "id": "source-3075dc6e7ddf5c3273e2c787",
+      "locator": "https://researchonline.jcu.edu.au/94210/",
+      "policy": {
+        "attribution": "Spatial cross-validation is not the right way to evaluate map accuracy · web-3d9d1a7b08fa28aa · 2026-12-26 · 7ee7da9280f32cf1eef3aa4aa4e9dbf060a1ca22961a05a366d035dcbe23aa5e",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Spatial cross-validation is not the right way to evaluate map accuracy · web-3d9d1a7b08fa28aa · 2026-12-26 · 7ee7da9280f32cf1eef3aa4aa4e9dbf060a1ca22961a05a366d035dcbe23aa5e",
+      "url": ""
+    },
+    {
+      "edition": "web-1074e3ea39606dce · 2026-12-26 · 9504aa3e79e92eb4107dd8a82a9cfd99f16d4c410cd705822946848255d6230c",
+      "id": "source-e3829e08143131873d9ccb1a",
+      "locator": "https://ar5iv.labs.arxiv.org/html/2104.00673",
+      "policy": {
+        "attribution": "[2104.00673] Cross-validation: what does it estimate and how well does it do it? · web-1074e3ea39606dce · 2026-12-26 · 9504aa3e79e92eb4107dd8a82a9cfd99f16d4c410cd705822946848255d6230c",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "[2104.00673] Cross-validation: what does it estimate and how well does it do it? · web-1074e3ea39606dce · 2026-12-26 · 9504aa3e79e92eb4107dd8a82a9cfd99f16d4c410cd705822946848255d6230c",
+      "url": ""
+    }
+  ],
+  "title": "Validation croisée",
+  "type": "Article"
+}
