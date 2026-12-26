@@ -15,9 +15,10 @@
   "id": "article-0cf85dffe244a90a5fd609c5",
   "kind": "subject",
   "lang": "fr",
-  "lead": "La variance corrigée mesure la dispersion d’un échantillon autour de sa moyenne. Elle s’exprime dans le carré de l’unité des observations.",
+  "lead": "La variance corrigée mesure la dispersion d’un échantillon autour de sa moyenne. Elle s’exprime dans le carré de l’unité des observations. Calculée sur un échantillon, elle sert aussi à estimer la variance de la population dont celui-ci est issu. Cette dernière décrit la dispersion de toutes les valeurs de la population, et non d’une partie d’entre elles.",
   "leadRefs": [
-    "source-4eeecf0833be1a8405cb58d2"
+    "source-4eeecf0833be1a8405cb58d2",
+    "source-d468aaad85564e8212483c2d"
   ],
   "policy": {
     "attribution": "Variance",
@@ -29,7 +30,7 @@
   },
   "published": true,
   "relations": [],
-  "revision": 1,
+  "revision": 2,
   "sections": [
     {
       "heading": "Calculer la variance",
@@ -46,6 +47,37 @@
         "source-4eeecf0833be1a8405cb58d2"
       ],
       "text": "Elle résume la dispersion si aucun écart ne domine. Une valeur extrême peut toutefois dominer le résultat et donner une impression trompeuse de la dispersion des autres observations. Sa racine, l’écart type, rétablit l’unité initiale."
+    },
+    {
+      "heading": "Population entière ou échantillon",
+      "refs": [
+        "source-d468aaad85564e8212483c2d"
+      ],
+      "text": "Le diviseur dépend de ce que les données représentent. Lorsqu’un recensement fournit toutes les valeurs d’une population, on mesure les écarts par rapport à la moyenne de cette population et on divise la somme de leurs carrés par le nombre total de valeurs. Le résultat, noté σ², est alors la variance de la population : il n’y a rien à estimer. Lorsque les données ne forment qu’un échantillon, on emploie la variance corrigée, notée s², comme estimation de σ².\n\nUn même tableau de nombres peut donc donner deux résultats différents selon la question posée. Les notes d’une classe entière, par exemple, forment une population si l’on ne s’intéresse qu’à cette classe. Elles deviennent un échantillon si l’on s’en sert pour estimer la dispersion dans un ensemble plus vaste. Dans ce second cas, l’estimation n’est utile que si la classe ressemble suffisamment à cet ensemble : la correction du diviseur ne répare pas un échantillon mal choisi.\n\nDans les deux cas, la variance ne peut pas être négative. Elle est nulle lorsque toutes les valeurs sont identiques et augmente à mesure que les valeurs s’éloignent de leur moyenne."
+    },
+    {
+      "heading": "Pourquoi corriger le diviseur",
+      "refs": [
+        "source-5fe69d32732553f2397fde05",
+        "source-d468aaad85564e8212483c2d"
+      ],
+      "text": "La correction, dite de Bessel, tient à ce que la vraie moyenne de la population est en général inconnue. On la remplace par la moyenne de l’échantillon, calculée avec les observations mêmes dont on mesure ensuite les écarts. Si l’on divisait simplement par le nombre n d’observations, on obtiendrait en moyenne une valeur trop faible, égale à la variance de la population multipliée par (n − 1)/n. Diviser par n − 1 compense exactement ce facteur. Celui-ci se rapproche de un quand n augmente : le choix du diviseur compte donc surtout pour les petits échantillons.\n\nOn dit que la variance corrigée est un estimateur « sans biais ». Cela signifie que, si l’on pouvait répéter indéfiniment le tirage d’échantillons de même taille, la moyenne des résultats serait égale à la variance de la population. Un échantillon particulier peut néanmoins donner une valeur trop haute ou trop basse. La démonstration suppose en outre des observations indépendantes et de même loi, c’est-à-dire sans influence les unes sur les autres et soumises aux mêmes probabilités. Elle ne garantit pas ce résultat pour des données qui s’écartent de ces conditions. Elle ne porte par ailleurs que sur la variance : on ne peut pas en conclure que l’écart type, sa racine carrée, est lui aussi estimé sans biais."
+    },
+    {
+      "heading": "Additionner des variations",
+      "refs": [
+        "source-d468aaad85564e8212483c2d",
+        "source-e4c8f436b53a84861f40d408",
+        "source-0942cdc488a06e767644db7d"
+      ],
+      "text": "En calcul des probabilités, la variance décrit aussi la dispersion d’une grandeur aléatoire, comme le résultat d’un dé. Elle est alors la moyenne théorique du carré de l’écart entre cette grandeur et son espérance, c’est-à-dire sa propre moyenne théorique. Elle possède une propriété précieuse : la variance de la somme de grandeurs indépendantes est la somme de leurs variances. Cette règle n’est pas valable dans tous les cas, car la dispersion d’une somme dépend du lien entre les grandeurs additionnées.\n\nDeux jeux de dés le montrent. Dans le premier, on additionne deux lancers indépendants. Dans le second, on double le résultat d’un seul lancer. Un premier résultat élevé peut être tempéré par un second plus faible dans le premier jeu, jamais dans le second. Le double d’un lancer est donc plus dispersé que la somme de deux lancers.\n\nQuand les grandeurs sont liées, il faut tenir compte de leur covariance, une quantité qui traduit leur tendance à varier ensemble, dans le même sens ou en sens opposés. Pour deux grandeurs, on ajoute à la somme des variances le double de la covariance, qui peut être positive ou négative. L’indépendance entraîne une covariance nulle, mais une covariance nulle ne prouve pas l’indépendance.\n\nL’addition simple concerne les variances de grandeurs indépendantes, et non leurs écarts types. Quand on additionne de plus en plus d’observations indépendantes et de même loi, l’écart type de la somme augmente donc moins vite que leur nombre."
+    },
+    {
+      "heading": "Comparer les variances de plusieurs groupes",
+      "refs": [
+        "source-4c82cd6ce617961da57233f1"
+      ],
+      "text": "Deux échantillons ont rarement exactement la même variance, même s’ils proviennent de populations également dispersées. Des tests statistiques aident à juger si la différence observée dépasse ce que le hasard rend plausible. Les plus classiques, le test F et le test de Bartlett, reposent sur l’hypothèse que les données suivent une loi normale, dont la courbe a la forme d’une cloche.\n\nUne étude de Xuan Li et de ses collègues, publiée en 2015 dans la revue PLOS ONE et consacrée à la méthylation de l’ADN, une modification chimique de cette molécule, a comparé 7 tests sur des données simulées, avec 20, 50 ou 200 sujets par groupe. Le test F et celui de Bartlett étaient les plus performants avec des données normales. Avec des données non normales, ils annonçaient trop souvent une différence inexistante : leur taux d’erreur dépassait le seuil prévu de 0,05. Les valeurs extrêmes les perturbaient aussi davantage que les autres tests. Celui de Brown-Forsythe, conçu pour mieux résister à ces écarts, respectait ce seuil dans la quasi-totalité des 48 scénarios tout en gardant une assez bonne capacité à détecter les vraies différences.\n\nCes résultats dépendent des situations simulées et ne désignent pas un test idéal pour toutes les données. Les auteurs rappellent aussi qu’une valeur extrême peut venir d’un problème technique ou porter une information biologique importante. Quand aucun jeu de données indépendant ne permet de trancher, ils proposent de refaire l’analyse avec plusieurs tests sur de nouveaux échantillons tirés au hasard parmi les données disponibles. Un résultat qui se maintient d’un échantillon et d’un test à l’autre leur paraît plus rassurant."
     }
   ],
   "slug": "article-0cf85dffe244a90a5fd609c5",
@@ -64,6 +96,81 @@
       },
       "title": "NIST · Measures of Scale · Relevé documentaire du 22 décembre 2026",
       "url": ""
+    },
+    {
+      "edition": "web-673ebb729a84bab1 · 2026-12-26 · 41ff39652c788d2298565bf7b1dea70f1cd85ca70528a5b9fc23b56a2e850bf3",
+      "id": "source-d468aaad85564e8212483c2d",
+      "locator": "https://openstax.org/books/introductory-business-statistics-2e/pages/2-7-measures-of-the-spread-of-the-data",
+      "policy": {
+        "attribution": "2.7 Measures of the Spread of the Data - Introductory Business Statistics 2e | OpenStax · web-673ebb729a84bab1 · 2026-12-26 · 41ff39652c788d2298565bf7b1dea70f1cd85ca70528a5b9fc23b56a2e850bf3",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "2.7 Measures of the Spread of the Data - Introductory Business Statistics 2e | OpenStax · web-673ebb729a84bab1 · 2026-12-26 · 41ff39652c788d2298565bf7b1dea70f1cd85ca70528a5b9fc23b56a2e850bf3",
+      "url": "https://openstax.org/books/introductory-business-statistics-2e/pages/2-7-measures-of-the-spread-of-the-data"
+    },
+    {
+      "edition": "web-c67119a5e1ae0206 · 2026-12-26 · 4a24d12f3bdd1d9d3939a522f7d8b2004539966818d5298a13bc35c5ee1dfa01",
+      "id": "source-5fe69d32732553f2397fde05",
+      "locator": "https://gregorygundersen.com/blog/2019/01/11/bessel/",
+      "policy": {
+        "attribution": "Proof of Bessel's Correction · web-c67119a5e1ae0206 · 2026-12-26 · 4a24d12f3bdd1d9d3939a522f7d8b2004539966818d5298a13bc35c5ee1dfa01",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Proof of Bessel's Correction · web-c67119a5e1ae0206 · 2026-12-26 · 4a24d12f3bdd1d9d3939a522f7d8b2004539966818d5298a13bc35c5ee1dfa01",
+      "url": "https://gregorygundersen.com/blog/2019/01/11/bessel/"
+    },
+    {
+      "edition": "web-f8d988e1219dd176 · 2026-12-26 · dddbde0e2a77c253612814b9f369894bc88b13876ab329aa1af310cd95a79624",
+      "id": "source-e4c8f436b53a84861f40d408",
+      "locator": "https://data88s.org/textbook/content/Chapter_07/01_Sums_of_Independent_Random_Variables.html",
+      "policy": {
+        "attribution": "7.1. Sums of Independent Random Variables — Data 88S Textbook · web-f8d988e1219dd176 · 2026-12-26 · dddbde0e2a77c253612814b9f369894bc88b13876ab329aa1af310cd95a79624",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "7.1. Sums of Independent Random Variables — Data 88S Textbook · web-f8d988e1219dd176 · 2026-12-26 · dddbde0e2a77c253612814b9f369894bc88b13876ab329aa1af310cd95a79624",
+      "url": "https://data88s.org/textbook/content/Chapter_07/01_Sums_of_Independent_Random_Variables.html"
+    },
+    {
+      "edition": "web-82109e6b5c3bd801 · 2026-12-26 · c08364ba06009b908393b704d6eb00f76a599c2cb80e8a6d4059f449042540e8",
+      "id": "source-0942cdc488a06e767644db7d",
+      "locator": "https://staff.fnwi.uva.nl/r.vandenboomgaard/MachineLearning/LectureNotes/ProbabilityStatistics/rvCalculations.html",
+      "policy": {
+        "attribution": "2.8. Calculations with Random Variables — Machine Learning 0 documentation · web-82109e6b5c3bd801 · 2026-12-26 · c08364ba06009b908393b704d6eb00f76a599c2cb80e8a6d4059f449042540e8",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "2.8. Calculations with Random Variables — Machine Learning 0 documentation · web-82109e6b5c3bd801 · 2026-12-26 · c08364ba06009b908393b704d6eb00f76a599c2cb80e8a6d4059f449042540e8",
+      "url": "https://staff.fnwi.uva.nl/r.vandenboomgaard/MachineLearning/LectureNotes/ProbabilityStatistics/rvCalculations.html"
+    },
+    {
+      "edition": "PMC4684215 · 2026-12-26 · 1546e924677a20c1899467a7f02aec8b7ed6537c7244416a76aa98417d8fe4a1",
+      "id": "source-4c82cd6ce617961da57233f1",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC4684215.1/PMC4684215.1.xml",
+      "policy": {
+        "attribution": "A Comparative Study of Tests for Homogeneity of Variances with Application to DNA Methylation Data · PMC4684215 · 2026-12-26 · 1546e924677a20c1899467a7f02aec8b7ed6537c7244416a76aa98417d8fe4a1",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "A Comparative Study of Tests for Homogeneity of Variances with Application to DNA Methylation Data · PMC4684215 · 2026-12-26 · 1546e924677a20c1899467a7f02aec8b7ed6537c7244416a76aa98417d8fe4a1",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC4684215.1/PMC4684215.1.xml"
     }
   ],
   "title": "Variance",
