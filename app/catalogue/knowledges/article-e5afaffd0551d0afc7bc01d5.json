@@ -16,10 +16,11 @@
     "id": "article-e5afaffd0551d0afc7bc01d5",
     "kind": "subject",
     "lang": "fr",
-    "lead": "L’épistémologie est la branche de la philosophie qui étudie la nature, les sources et les limites de la connaissance. Elle demande à quelles conditions une personne peut dire qu’elle sait quelque chose et jusqu’où ses raisons lui permettent de l’affirmer.",
+    "lead": "L’épistémologie est la branche de la philosophie qui étudie la nature, les sources et les limites de la connaissance. Elle demande à quelles conditions une personne peut dire qu’elle sait quelque chose et jusqu’où ses raisons lui permettent de l’affirmer. Elle s’intéresse surtout au savoir qui porte sur une proposition, c’est-à-dire sur ce qu’affirme une phrase comme « les chiens sont des mammifères ». L’une de ses grandes questions est de comprendre ce qui manque à une opinion vraie par simple chance pour être une connaissance.",
     "leadRefs": [
       "source-7a8455a86cfa6f7d9a9137a5",
-      "source-4a4b79eb0762af6e00f4b7c7"
+      "source-4a4b79eb0762af6e00f4b7c7",
+      "source-36f9bb117a9bef2879c79d8b"
     ],
     "policy": {
       "attribution": "Épistémologie",
@@ -31,7 +32,7 @@
     },
     "published": true,
     "relations": [],
-    "revision": 1,
+    "revision": 2,
     "sections": [
       {
         "heading": "Sources et confiance",
@@ -50,6 +51,45 @@
           "source-4a4b79eb0762af6e00f4b7c7"
         ],
         "text": "Définir ce qui compte comme savoir et déterminer ce que nous pouvons effectivement savoir sont deux questions distinctes. Une démarche sceptique met à l’épreuve les raisons que nous jugeons suffisantes et demande quelle place elles laissent au doute. Des approches contemporaines examinent aussi, plus largement, ce qui fait réussir ou échouer nos démarches pour nous informer et former un jugement."
+      },
+      {
+        "heading": "Les formes du savoir",
+        "refs": [
+          "source-36f9bb117a9bef2879c79d8b"
+        ],
+        "text": "Le verbe « savoir » et le verbe « connaître » recouvrent plusieurs réalités. Savoir faire du vélo est une compétence pratique. Connaître une ville ou une personne relève de la familiarité. Savoir que Houston se trouve au Texas, c’est tenir pour vraie une proposition qui l’est effectivement. Les épistémologues étudient principalement cette troisième forme, dite propositionnelle.\n\nUne proposition peut être vraie ou fausse, et l’on peut croire sincèrement une chose fausse. On ne dira pourtant pas qu’on la savait : pour qu’il y ait connaissance, la croyance doit être vraie. Cela ne suffit pas non plus. Celui qui devine juste par chance a une croyance vraie, mais il ne sait pas. On appelle « justifiée » une croyance obtenue de la bonne manière, par exemple à partir d’indices solides et d’un raisonnement correct. Les philosophes s’accordent mal sur ce que recouvre exactement cette « bonne manière »."
+      },
+      {
+        "heading": "Opinion vraie et connaissance",
+        "refs": [
+          "source-3c4e041fd271273f45ef5d51",
+          "source-8438d7fc653e8d10448fefdf"
+        ],
+        "text": "Dans le Théétète, un dialogue de Platon, Socrate cherche avec Théétète ce qu’est la science, mot qui désigne ici le savoir en général. Il prend l’exemple de juges qui n’ont pas vu les faits. Convaincus à juste titre par ce qu’on leur rapporte, ils rendent un arrêt correct, mais sans posséder le savoir du témoin oculaire. L’opinion vraie et la science sont donc deux choses différentes. Théétète avance alors une autre définition, entendue de quelqu’un : l’opinion vraie accompagnée de raison, c’est-à-dire d’une explication. Le dialogue l’examine et finit par l’écarter elle aussi.\n\nUne idée voisine, selon laquelle connaître une proposition consiste à y croire de façon vraie et justifiée, a été mise en cause par le philosophe américain Edmund Gettier en 1963. L’Internet Encyclopedia of Philosophy résume l’un de ses cas. Smith et Jones sont candidats au même emploi. Le président de l’entreprise annonce à Smith que Jones sera choisi, et Smith a compté dix pièces dans la poche de Jones. Il en conclut que la personne engagée a dix pièces en poche. Or c’est lui qui obtiendra le poste, et il a lui-même, sans le savoir, dix pièces sur lui. Sa croyance est vraie et appuyée sur de bonnes raisons, mais elle n’est vraie que par un heureux hasard.\n\nSelon cette encyclopédie, presque tous les épistémologues jugent qu’il n’y a pas là de connaissance. Certains ont proposé d’exiger que la justification ne contienne rien de faux, d’autres que les faits qui rendent la croyance vraie contribuent à la produire. Des objections ont été opposées à ces deux solutions, et aucune définition de remplacement ne fait consensus."
+      },
+      {
+        "heading": "Ce qui justifie une croyance",
+        "refs": [
+          "source-36f9bb117a9bef2879c79d8b",
+          "source-ae26b477ec0a873ac9c350d8"
+        ],
+        "text": "Une croyance s’appuie souvent sur une autre, qui doit elle-même être justifiée. Faut-il alors remonter sans fin de raison en raison ? Plusieurs théories répondent à cette difficulté, appelée problème de la régression.\n\nLe fondationnalisme admet des croyances de base, qui soutiennent les autres sans tirer leur propre justification d’autres croyances. Voir que le ciel est bleu suffirait ainsi à justifier qu’on le croie. Ses critiques demandent quelle raison nous avons de nous fier à ces points de départ. Le cohérentisme renonce à cette image d’une chaîne : une croyance est justifiée parce qu’elle s’intègre à un ensemble dont les éléments s’accordent. On lui objecte qu’un roman peut être parfaitement cohérent sans rien dire de vrai sur le monde. L’infinitisme, enfin, accepte une suite infinie de raisons, au risque de supposer plus de raisons qu’un esprit fini ne peut en saisir.\n\nLe fiabilisme déplace la question vers l’origine de la croyance. Dans sa version la plus simple, une croyance est justifiée si le procédé qui l’a produite conduit la plupart du temps à des croyances vraies. Regarder de près un objet bien éclairé est un bon moyen d’en connaître la couleur pour une personne dont la vue est normale, mais pas pour une personne daltonienne. Un procédé fiable n’est pas pour autant infaillible. D’autres approches, dites « épistémologie des vertus », tiennent compte des qualités de la personne qui juge. Le débat entre ces théories reste ouvert."
+      },
+      {
+        "heading": "Le doute et la certitude",
+        "refs": [
+          "source-a131268c223f2b1f9a905779",
+          "source-36f9bb117a9bef2879c79d8b",
+          "source-8438d7fc653e8d10448fefdf"
+        ],
+        "text": "Dans la deuxième de ses Méditations métaphysiques, le philosophe René Descartes fait du doute une méthode. Il décide de traiter comme fausse toute chose où il peut imaginer la moindre incertitude, afin de voir s’il reste un point ferme. Il va jusqu’à supposer qu’un trompeur très puissant s’emploie à l’abuser et que ni le monde ni son propre corps n’existent. C’est une hypothèse de travail, non une description du réel.\n\nUne affirmation résiste : « je suis, j’existe ». Pour être trompé, il faut déjà être quelque chose. Descartes la tient pour nécessairement vraie chaque fois qu’il la prononce ou la conçoit. À ce stade, cette certitude a une portée étroite. Elle établit qu’il existe comme chose qui pense, sans encore garantir l’existence des corps.\n\nTout savoir doit-il être aussi assuré ? Une autre position, le faillibilisme, admet qu’une croyance puisse être justifiée et se révéler pourtant fausse. De bonnes raisons peuvent alors suffire à justifier un jugement sans exclure toute possibilité d’erreur."
+      },
+      {
+        "heading": "Raisonnement pur et expérience",
+        "refs": [
+          "source-2191dafdfdd72438b8e6781f"
+        ],
+        "text": "Dans son Enquête sur l’entendement humain, le philosophe David Hume répartit les objets de la raison en deux genres. Les relations d’idées, comme les vérités de la géométrie ou de l’arithmétique, sont certaines par intuition ou par démonstration. Les faits ne se prouvent pas ainsi, car leur contraire reste toujours concevable. Dire que le soleil ne se lèvera pas demain n’a rien de contradictoire, même si nous nous attendons à le voir se lever.\n\nSelon Hume, seule l’expérience nous apprend quelles causes produisent quels effets. Le raisonnement mené sans elle, dit a priori, ne permettrait pas de deviner, devant de l’eau limpide, qu’elle peut noyer. Mais l’expérience passée ne renseigne directement que sur les cas observés. Le pain d’hier m’a nourri ; pour en conclure que celui de demain me nourrira, je dois supposer que l’avenir ressemblera au passé. Or invoquer l’expérience pour prouver cette supposition reviendrait à tourner en rond, puisque tout argument de ce type la présuppose déjà.\n\nHume ne conseille pas pour autant de cesser de se fier à l’expérience : il se dit satisfait sur ce point lorsqu’il agit, mais cherche, en philosophe, ce qui fonde cette confiance. Il n’affirme pas que le lever du soleil soit improbable. Il soutient que notre attente ne repose pas sur une démonstration."
       }
     ],
     "slug": "article-e5afaffd0551d0afc7bc01d5",
@@ -83,6 +123,96 @@
         },
         "title": "Internet Encyclopedia of Philosophy · Epistemology · Relevé documentaire du 22 décembre 2026",
         "url": ""
+      },
+      {
+        "edition": "web-b66e6a44b3345a1b · 2026-12-26 · 821b2b9db163f9a68e9c0c03dc24227fd02172165d64666ce1ab39450acb6cb2",
+        "id": "source-36f9bb117a9bef2879c79d8b",
+        "locator": "https://iep.utm.edu/epistemo/",
+        "policy": {
+          "attribution": "Epistemology | Internet Encyclopedia of Philosophy · web-b66e6a44b3345a1b · 2026-12-26 · 821b2b9db163f9a68e9c0c03dc24227fd02172165d64666ce1ab39450acb6cb2",
+          "export": true,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "Epistemology | Internet Encyclopedia of Philosophy · web-b66e6a44b3345a1b · 2026-12-26 · 821b2b9db163f9a68e9c0c03dc24227fd02172165d64666ce1ab39450acb6cb2",
+        "url": "https://iep.utm.edu/epistemo/"
+      },
+      {
+        "edition": "web-5e5244281ea1fa18 · 2026-12-26 · d7e8051e66287528294e140c21dbada1a1d78c4a9c820ecee91bc244a430d9ce",
+        "id": "source-3c4e041fd271273f45ef5d51",
+        "locator": "https://fr.wikisource.org/wiki/Th%C3%A9%C3%A9t%C3%A8te_(trad._Chambry)",
+        "policy": {
+          "attribution": "Théétète (trad. Chambry) - Wikisource · web-5e5244281ea1fa18 · 2026-12-26 · d7e8051e66287528294e140c21dbada1a1d78c4a9c820ecee91bc244a430d9ce",
+          "export": true,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "Théétète (trad. Chambry) - Wikisource · web-5e5244281ea1fa18 · 2026-12-26 · d7e8051e66287528294e140c21dbada1a1d78c4a9c820ecee91bc244a430d9ce",
+        "url": "https://fr.wikisource.org/wiki/Th%C3%A9%C3%A9t%C3%A8te_(trad._Chambry)"
+      },
+      {
+        "edition": "web-94024f9a895332d4 · 2026-12-26 · d5d0d9c1f36828896ba66af9eaa85d9d7ce726ee6ae0b0565f8395e701f85189",
+        "id": "source-8438d7fc653e8d10448fefdf",
+        "locator": "https://iep.utm.edu/gettier/",
+        "policy": {
+          "attribution": "Gettier Problems | Internet Encyclopedia of Philosophy · web-94024f9a895332d4 · 2026-12-26 · d5d0d9c1f36828896ba66af9eaa85d9d7ce726ee6ae0b0565f8395e701f85189",
+          "export": true,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "Gettier Problems | Internet Encyclopedia of Philosophy · web-94024f9a895332d4 · 2026-12-26 · d5d0d9c1f36828896ba66af9eaa85d9d7ce726ee6ae0b0565f8395e701f85189",
+        "url": "https://iep.utm.edu/gettier/"
+      },
+      {
+        "edition": "web-7718cba18d163c98 · 2026-12-26 · 4da4ade66f58133b24cda1752102c2e8eb6ec91fe38767aa17e9112996ed1f82",
+        "id": "source-ae26b477ec0a873ac9c350d8",
+        "locator": "https://iep.utm.edu/epi-just/",
+        "policy": {
+          "attribution": "Justification, Epistemic | Internet Encyclopedia of Philosophy · web-7718cba18d163c98 · 2026-12-26 · 4da4ade66f58133b24cda1752102c2e8eb6ec91fe38767aa17e9112996ed1f82",
+          "export": true,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "Justification, Epistemic | Internet Encyclopedia of Philosophy · web-7718cba18d163c98 · 2026-12-26 · 4da4ade66f58133b24cda1752102c2e8eb6ec91fe38767aa17e9112996ed1f82",
+        "url": "https://iep.utm.edu/epi-just/"
+      },
+      {
+        "edition": "web-9de4acf545d193f5 · 2026-12-26 · 6b4747250df9208a79b7c25a941805c2e48800d8e21d83bfbe514389c45179b3",
+        "id": "source-a131268c223f2b1f9a905779",
+        "locator": "https://fr.wikisource.org/wiki/M%C3%A9ditations_m%C3%A9taphysiques/M%C3%A9ditation_seconde",
+        "policy": {
+          "attribution": "Méditations métaphysiques/Méditation seconde - Wikisource · web-9de4acf545d193f5 · 2026-12-26 · 6b4747250df9208a79b7c25a941805c2e48800d8e21d83bfbe514389c45179b3",
+          "export": true,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "Méditations métaphysiques/Méditation seconde - Wikisource · web-9de4acf545d193f5 · 2026-12-26 · 6b4747250df9208a79b7c25a941805c2e48800d8e21d83bfbe514389c45179b3",
+        "url": "https://fr.wikisource.org/wiki/M%C3%A9ditations_m%C3%A9taphysiques/M%C3%A9ditation_seconde"
+      },
+      {
+        "edition": "web-088c351279d92fae · 2026-12-26 · 0d0657089ef8eb501cab10d966723954efc51a0a2b418d7fdb18e70ed71d6c7b",
+        "id": "source-2191dafdfdd72438b8e6781f",
+        "locator": "https://www.marxists.org/reference/subject/philosophy/works/en/hume.htm",
+        "policy": {
+          "attribution": "Hume: An Enquiry Concerning Human Understanding · web-088c351279d92fae · 2026-12-26 · 0d0657089ef8eb501cab10d966723954efc51a0a2b418d7fdb18e70ed71d6c7b",
+          "export": true,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "Hume: An Enquiry Concerning Human Understanding · web-088c351279d92fae · 2026-12-26 · 0d0657089ef8eb501cab10d966723954efc51a0a2b418d7fdb18e70ed71d6c7b",
+        "url": "https://www.marxists.org/reference/subject/philosophy/works/en/hume.htm"
       }
     ],
     "title": "Épistémologie",
@@ -95,7 +225,104 @@
       "id": "article-e5afaffd0551d0afc7bc01d5",
       "op": "correct",
       "revision": 1
+    },
+    {
+      "at": "2026-12-26T12:50:53+00:00",
+      "id": "article-e5afaffd0551d0afc7bc01d5",
+      "op": "correct",
+      "revision": 2
     }
   ],
-  "versions": []
+  "versions": [
+    {
+      "allowed": true,
+      "facts": [
+        {
+          "id": "measure",
+          "label": "Objet de la théorie de la connaissance",
+          "reason": "",
+          "refs": [
+            "source-7a8455a86cfa6f7d9a9137a5"
+          ],
+          "status": "documented",
+          "value": "Nature, sources et limites de la connaissance"
+        }
+      ],
+      "id": "article-e5afaffd0551d0afc7bc01d5",
+      "kind": "subject",
+      "lang": "fr",
+      "lead": "L’épistémologie est la branche de la philosophie qui étudie la nature, les sources et les limites de la connaissance. Elle demande à quelles conditions une personne peut dire qu’elle sait quelque chose et jusqu’où ses raisons lui permettent de l’affirmer.",
+      "leadRefs": [
+        "source-7a8455a86cfa6f7d9a9137a5",
+        "source-4a4b79eb0762af6e00f4b7c7"
+      ],
+      "policy": {
+        "attribution": "Épistémologie",
+        "export": false,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "published": true,
+      "relations": [],
+      "revision": 1,
+      "sections": [
+        {
+          "heading": "Sources et confiance",
+          "id": "sec-1",
+          "refs": [
+            "source-7a8455a86cfa6f7d9a9137a5",
+            "source-4a4b79eb0762af6e00f4b7c7"
+          ],
+          "text": "La perception, la mémoire, le raisonnement et le témoignage peuvent fournir des raisons de croire. Si une voisine m’annonce que la bibliothèque est ouverte, je peux me fier à sa parole. Si je vois ensuite la porte fermée, ma confiance peut diminuer. L’épistémologie examine ce que valent ces indices, comment ils se combinent et quel degré de confiance ils autorisent."
+        },
+        {
+          "heading": "Portée du savoir",
+          "id": "sec-2",
+          "refs": [
+            "source-7a8455a86cfa6f7d9a9137a5",
+            "source-4a4b79eb0762af6e00f4b7c7"
+          ],
+          "text": "Définir ce qui compte comme savoir et déterminer ce que nous pouvons effectivement savoir sont deux questions distinctes. Une démarche sceptique met à l’épreuve les raisons que nous jugeons suffisantes et demande quelle place elles laissent au doute. Des approches contemporaines examinent aussi, plus largement, ce qui fait réussir ou échouer nos démarches pour nous informer et former un jugement."
+        }
+      ],
+      "slug": "article-e5afaffd0551d0afc7bc01d5",
+      "sources": [
+        {
+          "edition": "Relevé documentaire du 22 décembre 2026",
+          "id": "source-7a8455a86cfa6f7d9a9137a5",
+          "locator": "https://plato.stanford.edu/entries/epistemology/ — Introduction et plan, § 2 à 6, en particulier § 5.1 à 5.5",
+          "policy": {
+            "attribution": "Stanford Encyclopedia of Philosophy · Epistemology · Relevé documentaire du 22 décembre 2026",
+            "export": false,
+            "quote": false,
+            "read": true,
+            "reference": true,
+            "revoked": false
+          },
+          "title": "Stanford Encyclopedia of Philosophy · Epistemology · Relevé documentaire du 22 décembre 2026",
+          "url": ""
+        },
+        {
+          "edition": "Relevé documentaire du 22 décembre 2026",
+          "id": "source-4a4b79eb0762af6e00f4b7c7",
+          "locator": "https://iep.utm.edu/epistemo/ — Introduction et § 1, Kinds of Knowledge, § 4, The Extent of Human Knowledge et § 3, The Nature of Justification",
+          "policy": {
+            "attribution": "Internet Encyclopedia of Philosophy · Epistemology · Relevé documentaire du 22 décembre 2026",
+            "export": false,
+            "quote": false,
+            "read": true,
+            "reference": true,
+            "revoked": false
+          },
+          "title": "Internet Encyclopedia of Philosophy · Epistemology · Relevé documentaire du 22 décembre 2026",
+          "url": ""
+        }
+      ],
+      "title": "Épistémologie",
+      "type": "Discipline philosophique",
+      "variants": {}
+    }
+  ]
 }
