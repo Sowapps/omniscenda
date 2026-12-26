@@ -84,7 +84,8 @@ Keep the old path out of application arguments, environment and mounts.
 
 Page editions are generated in `app/var/cache/` when it is writable. That
 directory is disposable and may be cleared with services stopped. The
-application regenerates editions in memory on a read-only deployment. Old
+application keeps editions in a private directory of the system temporary folder on a
+read-only deployment, or in memory when that folder is not safe. Old
 `.page-editions/` directories are expendable after the copy is verified.
 
 ## Project article

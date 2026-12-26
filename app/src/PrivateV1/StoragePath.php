@@ -69,7 +69,8 @@ final class StoragePath
     {
         $app = dirname(__DIR__, 2);
         $root = $app . '/var/cache';
-        $directory = $root . '/page-editions-' . hash('sha256', $home);
+        $name = 'page-editions-' . hash('sha256', $home);
+        $directory = $root . '/' . $name;
         $uid = posix_geteuid();
         // The installer may own a shared parent. The concrete instance cache belongs to the reader.
         $owners = [0, $uid, @fileowner($app)];
@@ -81,8 +82,11 @@ final class StoragePath
                 }
                 self::check($path);
                 $info = @lstat($path);
-                if ($info === false || ($info['mode'] & 0170022) !== 0040000
-                    || !in_array($info['uid'], $owners, true)) {
+                if ($info === false) {
+                    // A read-only release cannot hold a cache. An existing unsafe path is refused below instead.
+                    return self::temporaryCache($name, $uid);
+                }
+                if (($info['mode'] & 0170022) !== 0040000 || !in_array($info['uid'], $owners, true)) {
                     return null;
                 }
             }
@@ -93,5 +97,25 @@ final class StoragePath
             return null;
         }
         return $directory;
+    }
+
+    /** Another account may share the temporary parent. Only a private directory of this account is used. */
+    private static function temporaryCache(string $name, int $uid): ?string
+    {
+        $parent = self::check(sys_get_temp_dir());
+        $info = @lstat($parent);
+        // Without the sticky bit, anyone allowed to write there could replace the directory.
+        if ($info === false || ($info['mode'] & 0170000) !== 0040000 || !in_array($info['uid'], [0, $uid], true)
+            || (($info['mode'] & 0022) !== 0 && ($info['mode'] & 01000) === 0)) {
+            return null;
+        }
+        $directory = self::check($parent . '/omniscenda-' . $name);
+        if (@lstat($directory) === false) {
+            @mkdir($directory, 0700);
+        }
+        self::check($directory);
+        $info = @lstat($directory);
+        return $info !== false && ($info['mode'] & 0170077) === 0040000 && $info['uid'] === $uid
+            && is_writable($directory) ? $directory : null;
     }
 }
