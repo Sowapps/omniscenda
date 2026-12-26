@@ -14,7 +14,7 @@ The HTML preview displays the selected revision's projected facts with their wor
 
 ## Cost of rebuilding the catalogue
 
-A reading is served from the edition cache until the store or the application changes. A rebuild restores the anchors of earlier revisions from each revision and the records that can change how it reads: its links, those that point to it and any sharing their address. The cost follows the number of revisions, no longer that number times the whole catalogue. On 26 December 2026 one language went from 1.25 to 0.14 seconds for the same result. [The test](../../../app/tests/section-anchors.php) compares every revision with a projection of the whole catalogue.
+A reading is served from the edition cache until the store or the application changes. A rebuild restores the anchors of earlier revisions and decides which of them the reader may open. Each revision is projected with its neighbours only: its links, the records that link to it, any sharing an address with one of them, and the records their admission requires. The cost follows the number of revisions, no longer that number times the whole catalogue. On 26 December 2026 a complete rebuild for one language went from 3 to about 0.7 seconds with the same result. [The test](../../../app/tests/section-anchors.php) compares every revision with a projection of the whole catalogue.
 
 ## Historical source · e914c31
 

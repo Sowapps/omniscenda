@@ -5,7 +5,7 @@ declare(strict_types=1);
 // One revision must read the same whether its surroundings or the whole catalogue are projected.
 require dirname(__DIR__) . '/vendor/autoload.php';
 
-use App\PrivateV1\{SectionAnchors, Visitor};
+use App\PrivateV1\{Neighbours, Visitor};
 
 $terms = ['read'=>true,'reference'=>true,'quote'=>true,'export'=>true,'revoked'=>false,'attribution'=>'Fixture'];
 $row = static fn(int $n, int $revision, array $relations, string $link): array => [
@@ -33,12 +33,11 @@ foreach ([7=>8, 15=>31] as $n=>$other) {
 }
 $archive['subject-20'][0]['slug'] = 'subject-21';
 
-[$slugs, $incoming] = (new ReflectionMethod(SectionAnchors::class, 'links'))->invoke(null, $catalog);
-$near = new ReflectionMethod(SectionAnchors::class, 'surroundings');
+$neighbours = new Neighbours($catalog);
 $sections = static fn(array $records, string $id): ?array => array_column(Visitor::project($records, 'fr', false, true), 'sections', 'id')[$id] ?? null;
 $largest = $visible = $linked = 0;
 foreach ($archive as $id=>[$old]) {
-    $around = $near->invoke(null, $catalog, $id, $old, $slugs, $incoming);
+    $around = $neighbours->of($id, $old);
     $whole = $sections(array_replace($catalog, [$id=>$old]), $id);
     if ($sections($around, $id) !== $whole) {
         throw new RuntimeException("The surroundings of $id do not read as the catalogue does.");
