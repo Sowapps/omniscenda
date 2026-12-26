@@ -42,6 +42,7 @@ final class PageHttp
             $library = PageLibrary::build($state, $lang, $export);
             if (!$export) {
                 $library['markdown'] = WikiMarkdown::grants($state, $library['pages'], $lang, $bundle);
+                $library['domains'] = WikiMarkdown::domains($library['markdown']);
             }
             return $library;
         });
@@ -71,6 +72,7 @@ final class PageHttp
                 $markdown => ['q','lang','revision'],
                 $detail === 1 => ['from','to','lang','edition','revision','node','schema'],
                 str_starts_with($path, '/reader') => ['id','slug','lang','q','view'],
+                $path === "/$lang/wiki/" && isset($params['domain']) => ['domain','lang'],
                 $webPage => ['q','cursor','lang'],
                 $path === '/api/reader/search' => ['lang','q','limit','cursor'],
                 str_starts_with($path,'/media/') => [],
@@ -233,7 +235,19 @@ final class PageHttp
             'contentLanguage'=>$requested];
         $hits = [];
         $page = null;
-        if ($path === $root || $path === '/api/reader/search') {
+        if ($path === $root && isset($params['domain'])) {
+            $domain = $library['domains'][$params['domain']] ?? throw new DomainException('Missing.', 404);
+            $options['domain'] = ['slug'=>$params['domain'], 'name'=>$domain['name']];
+            $options['alternate'] = PagePaths::withLanguage("/$other/wiki/", $other, ['domain'=>$params['domain']]);
+            foreach ($domain['ids'] as $id) {
+                [$context, $contextLang] = PageSearch::introContext($pages[$id]);
+                $article = $pages[$id]['technical'];
+                $hits[] = ['id'=>$id, 'title'=>$pages[$id]['title'], 'lang'=>$pages[$id]['lang'], 'type'=>$article['type'],
+                    'type_lang'=>$article['languages']['type']['lang'] ?? $article['lang'], 'context'=>$context, 'context_lang'=>$contextLang];
+            }
+            $order = new \Collator($lang);
+            usort($hits, static fn(array $a, array $b): int => $order->compare($a['title'], $b['title']) ?: strcmp($a['id'], $b['id']));
+        } elseif ($path === $root || $path === '/api/reader/search') {
             if (!$api) {
                 $options['examples'] = PageSearch::suggestions($pages, $lang);
             }
@@ -270,6 +284,10 @@ final class PageHttp
                 $options['searchParents'][$hit['id']] = array_values(array_filter(
                     $pages[$hit['id']]['parents'] ?? [],
                     static fn(array $parent): bool => isset($urls[$parent['id']])));
+            }
+            foreach ($query === '' ? $library['domains'] ?? [] : [] as $slug => $domain) {
+                $options['domains'][] = ['slug'=>$slug, 'name'=>$domain['name'], 'count'=>count($domain['ids']),
+                    'url'=>PagePaths::withLanguage($root, $requested, ['domain'=>$slug])];
             }
             // Let the home view choose diverse subjects from the entire authorized edition.
             foreach ($query === '' ? $pages : [] as $key => $entry) {

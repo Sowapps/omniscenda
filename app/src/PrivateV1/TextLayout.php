@@ -37,7 +37,7 @@ final class TextLayout
     /** The list already marks its items. A dash typed by the writer would show twice. */
     public static function item(string $piece): string
     {
-        return preg_replace('/\A[-–•]\h+/u', '', $piece) ?? $piece;
+        return preg_replace('/\A[-–•]\h+(?!\d)/u', '', $piece) ?? $piece;
     }
 
     /** Use a layout entirely or not at all: whole positions, in order, inside the text. */

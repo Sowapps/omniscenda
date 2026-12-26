@@ -9,7 +9,7 @@ final class SourceName
 {
     // Names of icons and buttons that earlier readings stored instead of the title of the page.
     private const NOISE = '/\A(?:(?:lock(?:ed)?(?: padlock)?(?: icon)?|search|menu|close|more|home|crest|ticket|download pdf|expand sidebar'
-        . '|today logo|follow-youtube[0-9]*|chevron (?:down|up|left|right))|[^\p{L}]*)\z/iu';
+        . '|today logo|follow-youtube[0-9]*|chevron (?:down|up|left|right))|[^\p{L}]{0,3})\z/iu';
 
     /** @return array{name: string, key: string, date: string, digest: string} */
     public static function split(string $title, string $address = ''): array

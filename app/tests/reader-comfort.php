@@ -21,6 +21,8 @@ foreach ([
     ["Lock · web-0123456789abcdef · 2026-12-26 · $digest", '', 'web-0123456789abcdef', 'web-0123456789abcdef'],
     ["Statue · Liberté · PMC12 · 2026-12-26 · $digest", '', 'Statue · Liberté', 'PMC12'],
     ['Lock and key model', 'https://example.org/', 'Lock and key model', ''],
+    ['1984', 'https://example.org/', '1984', ''],
+    ['200', 'https://example.org/', 'example.org', ''],
     ['NASA · Optics · Relevé documentaire', 'https://example.org/', 'NASA · Optics · Relevé documentaire', ''],
     ['', '', '', ''],
 ] as [$title, $address, $name, $key]) {
@@ -45,6 +47,8 @@ expect(TextLayout::markdown(str_replace('utile', 'futile', $copy), [$text], $lay
 
 $dashes = 'Trois degrés : - léger ; - sévère.';
 expect(TextLayout::markdown($dashes, [$dashes], [hash('sha256', $dashes) => [[3, 'li'], [6, 'li']]]) === "Trois degrés :\n\n- léger ;\n- sévère.", 'A typed dash is not shown twice');
+
+expect([TextLayout::item('- léger'), TextLayout::item('– 40 °C')] === ['léger', '– 40 °C'], 'A minus sign stays');
 
 $state = BundledKnowledge::includeIn(['catalog' => ['omniscenda' => ProjectArticle::record()]], []);
 $library = PageLibrary::build($state, 'fr', false);
