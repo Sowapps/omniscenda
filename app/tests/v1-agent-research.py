@@ -139,6 +139,26 @@ class Connector(unittest.TestCase):
         self.assertEqual(ledger["reason"],"no-progress")
         self.assertFalse(ledger["steps"])
 
+    def test_two_different_corrections_refused_for_one_reason_are_not_the_same_text(self):
+        from v1_editorial import repeated, retire_draft
+        ledger = dict(steps=[], limit=9)
+        study = SimpleNamespace(state=dict(editorial=ledger), save=lambda:None)
+        kept = dict(lead="The earlier text", unsafe="One lead.")  # What OS records in place of a refused correction.
+        for changes, same in (("first",False),("second",False),("second",True)):
+            turn = dict(role="author", status="done", usage={"requests":1}, reply=kept,
+                        transport="agent-tools", answerDigest=digest([kept,None,None]))
+            ledger["steps"].append(dict(role="author",candidate="same",changes=dict(lead=[changes]),turns=[turn]))
+            self.assertEqual((retire_draft(study,"One lead."),repeated(ledger)), (same,same))
+            self.assertEqual(ledger["reason"],"no-progress" if same else "correction-required")
+
+    def test_a_lead_in_pieces_is_named_as_such(self):
+        from v1_editorial import applied
+        part = dict(text="t",references=["a-1"])
+        article = dict(lead=part,sections=[],sources=[],limits=[])
+        changes = dict(lead=[part,part],sections=[],removed=[],sources=[],limits=[],deferred=[],unsafe="")
+        with self.assertRaisesRegex(research.WritingDefect,"one single part"):
+            applied(article,changes)
+
     def test_all_unsupported_figures_return_together(self):
         from v1_note_composition import project, review
         doc = dict(bibliography=dict(key="sample"),passages={"p":["intro","10"]})
