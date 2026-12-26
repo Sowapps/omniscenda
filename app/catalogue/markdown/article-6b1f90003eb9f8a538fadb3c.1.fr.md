@@ -1,6 +1,6 @@
 # RFC 9112 — Structure des messages et connexions en HTTP/1.1
 
-[Catalogue](../../../../../README.md) · [Informatique](../../../../../navigation/informatique/README.md) · [RFC](../../../../../navigation/informatique/rfc.md)
+Archive du dépôt · Version 1 · [Version actuelle](../../README.md)
 
 La RFC 9112 définit la forme des requêtes et des réponses HTTP/1.1, leur lecture et la délimitation de leur corps. Elle décrit aussi la gestion des connexions sur lesquelles ces messages circulent. 〔1, 2〕
 
@@ -23,9 +23,4 @@ Le codage de transfert chunked permet d’envoyer un corps dont la taille totale
 
 ## Articles liés
 
-- [RFC 9110 — Sémantique commune de HTTP](../../../../../4e/db/88/73/article-4edb8873ee9bffdd431e287d/README.md)
-
-## Versions et données
-
-- [Fiche structurée (JSON)](record.json)
-- [Historique (JSON)](history.json)
+- [RFC 9110 — Sémantique commune de HTTP](../../../../../../../4e/db/88/73/article-4edb8873ee9bffdd431e287d/README.md)
