@@ -61,6 +61,20 @@ def compare(old, new):
     return lost + [f"{field} {old[field]}" for field in ("slug", "title") if old.get(field) and old[field] != new.get(field)]
 
 
+def forgotten(folder):
+    """Statements of the earlier editions of one subject whose figures no longer appear anywhere in the current one."""
+    earlier = sorted(folder.glob("revisions/*/record.json"), key=lambda p: int(p.parent.name))
+    known, rows = set(numbers(json.loads((folder / "record.json").read_text(encoding="utf-8")))) if earlier else set(), {}
+    for path in earlier:
+        record = json.loads(path.read_text(encoding="utf-8"))
+        address = {s["id"]: s["url"] or s["locator"].split(" — ")[0] for s in record["sources"]}
+        for part in [dict(text=record["lead"], refs=record.get("leadRefs", [])), *record["sections"]]:
+            for sentence in re.split(r"(?<=[.!?…])\s+", LINK.sub("]", part["text"]).replace("[", "").replace("]", "")):
+                if {re.sub(r"\s", " ", n) for n in NUMBER.findall(sentence)} - known and sentence not in rows:
+                    rows[sentence] = dict(statement=sentence[:1500], revision=record["revision"], addresses=[a for a in dict.fromkeys(address.get(r, "") for r in part["refs"]) if a.startswith("https://")][:10])
+    return list(rows.values())
+
+
 def illustrated(files):
     """Subjects whose illustration a reader sees. An installed one always matches its exact edition."""
     return {Path(name).stem for name in files if name.endswith(".json")}

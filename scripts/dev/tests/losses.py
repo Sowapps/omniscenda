@@ -80,6 +80,17 @@ class Losses(unittest.TestCase):
         self.file.unlink()
         self.assertEqual(losses.losses(self.root, "HEAD")[0]["Lac"], ["the whole subject", "illustration"])
 
+    def test_a_forgotten_statement_comes_with_its_addresses(self):
+        folder = self.file.parent
+        sources = [dict(id="a", url="https://a.example/x", locator=""), dict(id="b", url="", locator="https://b.example/y — Table 2")]
+        first = record(leadRefs=["a"], sources=sources, sections=[dict(heading="Histoire", text="Asséché il y a 17 300 ans. Il compte 3,5 millions de riverains.", refs=["b"])])
+        (folder / "revisions/1").mkdir(parents=True)
+        (folder / "revisions/1/record.json").write_text(json.dumps(first))
+        self.file.write_text(json.dumps(dict(first, revision=2, sections=[dict(heading="Vie", text="On y compte 3,5 millions de riverains.", refs=["a"])])))
+        self.assertEqual(losses.forgotten(folder), [dict(statement="Asséché il y a 17 300 ans.", revision=1, addresses=["https://b.example/y"])])
+        self.file.write_text(json.dumps(dict(first, revision=2)))
+        self.assertEqual(losses.forgotten(folder), [])
+
     def test_a_delivery_stops_on_a_loss_and_keeps_an_illustration_in_the_same_commit(self):
         """The real step on a real checkout. Only the reader of the image is a stand-in."""
         tools = self.root / "scripts/dev"
