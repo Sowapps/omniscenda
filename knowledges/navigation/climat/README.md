@@ -6,3 +6,4 @@
 
 - [Accords](accords.md)
 - [Observations](observations.md)
+- [Risques](risques.md)
