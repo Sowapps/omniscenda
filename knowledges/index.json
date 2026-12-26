@@ -1343,6 +1343,16 @@
       ]
     ],
     [
+      "temperature-moyenne-mondiale",
+      "article-2d1bb4484356b25106230ee3",
+      "article-2d1bb4484356b25106230ee3.json",
+      [
+        "article",
+        "history",
+        "versions"
+      ]
+    ],
+    [
       "terre",
       "article-73f6587bf3db0c986127be53",
       "terre.json",
@@ -1675,6 +1685,7 @@
     "article-292941d9f6883d00a23e7184": "mathematiques/geometrie",
     "article-2c7ccce4aad2355108bc1d4e": "arts/peinture",
     "article-2c8507ed364ba7ebcffc9834": "physique/optique",
+    "article-2d1bb4484356b25106230ee3": "climat/observations",
     "article-30b0271d384b11bb6a9335bf": "informatique/formats",
     "article-324b4e44568defb64f8abce2": "architecture/ponts",
     "article-356cfab9896cba0f58a80a55": "mathematiques/statistiques",
