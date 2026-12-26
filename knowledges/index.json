@@ -153,6 +153,16 @@
       ]
     ],
     [
+      "carte-graphique",
+      "article-8d6ffd6b86345845738a85a5",
+      "article-8d6ffd6b86345845738a85a5.json",
+      [
+        "article",
+        "history",
+        "versions"
+      ]
+    ],
+    [
       "cercle",
       "article-845574402774fe14f82c4733",
       "article-845574402774fe14f82c4733.json",
@@ -1920,6 +1930,7 @@
     "article-845574402774fe14f82c4733": "mathematiques/geometrie",
     "article-8a9e098fd885fb4e2234c875": "mathematiques/nombres",
     "article-8cd74f7b97e25df9cfc91f9a": "astronomie/telescopes",
+    "article-8d6ffd6b86345845738a85a5": "informatique/materiel",
     "article-8fc26da5f7ac02028fd4fc69": "astronomie/systeme-solaire",
     "article-8fecfecc01e5fb4f61c413cc": "histoire/textes-fondateurs",
     "article-9060673fb28f8f0db5e9431d": "techniques/instruments",
