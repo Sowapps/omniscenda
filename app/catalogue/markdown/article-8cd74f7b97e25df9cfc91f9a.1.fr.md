@@ -1,6 +1,6 @@
 # Radiotélescope
 
-[Catalogue](../../../../../README.md) · [Astronomie](../../../../../navigation/astronomie/README.md) · [Télescopes](../../../../../navigation/astronomie/telescopes.md)
+Archive du dépôt · Version 1 · [Version actuelle](../../README.md)
 
 Un radiotélescope reçoit les ondes radio. Le Very Large Array (VLA) combine les observations de plusieurs antennes pour distinguer les détails d’une source. Sa résolution angulaire dépend de la fréquence observée et de la séparation des antennes. 〔1〕
 
@@ -19,8 +19,3 @@ Les plus courtes séparations entre antennes limitent l’étendue angulaire max
 ## Sources
 
 1. NRAO · Very Large Array, Resolution · Relevé documentaire du 21 décembre 2026 — https://science.nrao.edu/facilities/vla/docs/manuals/oss/performance/resolution — Table of beam widths and largest scales, L band, notes
-
-## Versions et données
-
-- [Fiche structurée (JSON)](record.json)
-- [Historique (JSON)](history.json)
