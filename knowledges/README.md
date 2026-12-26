@@ -7,6 +7,7 @@
 - [Architecture](navigation/architecture/README.md)
 - [Arts](navigation/arts/README.md)
 - [Astronomie](navigation/astronomie/README.md)
+- [Eau](navigation/eau/README.md)
 - [Géographie](navigation/geographie/README.md)
 - [Histoire](navigation/histoire/README.md)
 - [Informatique](navigation/informatique/README.md)
