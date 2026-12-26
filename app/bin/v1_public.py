@@ -10,7 +10,7 @@ import sys
 import time
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from v1_core import Context, Problem, canonical, catalogue_seconds, digest, identifier, require
+from v1_core import Context, Problem, canonical, digest, identifier, installed_reading, require
 from v1_drafts import evidence_right
 
 
@@ -26,11 +26,13 @@ def local_ids(ctx):
 
 
 def catalogue_projection(home, operation, changes):
-    try:
+    def read(seconds):
         reply = subprocess.run(["php",str(Path(__file__).with_name("catalogue.php")),operation],
-                               input=canonical(changes),text=True,timeout=catalogue_seconds(),capture_output=True,check=True,
+                               input=canonical(changes),text=True,timeout=seconds,capture_output=True,check=True,
                                env={"PATH":os.environ["PATH"],"OS_PRIVATE_HOME":str(home)})
         return json.loads(reply.stdout)
+    try:
+        return installed_reading(read)
     except (ValueError,OSError,subprocess.SubprocessError):
         raise Problem(409,"Cannot resolve the proposed page and its dependencies.") from None
 

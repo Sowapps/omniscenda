@@ -825,7 +825,10 @@ def acquire(study, team, config, *, preview=False, check=False, invoke=None, edi
         return state["outcome"]
     require(state["domain"] == "general" and not state.get("brief")
             and state["limit"] == 1 and not state.get("budgetAmendments")
-            and state["phase"] in ("research","review") and not state.get("plan"),
+            and state["phase"] in ("research","review")
+            # An approved text whose publication stopped before its outcome goes on. The runner never replays a started job.
+            and (not state.get("plan") or state.get("agentReceipt") and not state.get("outcome")
+                 and state.get("editorial",{}).get("status") == "approved"),
             "Dedicated one-turn general commission required.", 409)
     original = incumbent(team, study.identity) if study.identity["target"]["revision"] else None
     require(digest(original) == state.get("authorizedOriginal",digest(original)), "Edition changed.", 409)

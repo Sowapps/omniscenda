@@ -753,7 +753,17 @@ class Agent(fixture["StudyFixture"]):
                     research.verified(study)
             study.state = json.loads(study.path.read_bytes())
             self.assertTrue(research.verified(study))
+            # The publication stops before any job. The same approved text is published next time, without a new request.
+            with patch("v1_study_campaign.run_next",side_effect=Problem(503,"Reading projection unavailable.")), self.assertRaises(Problem):
+                research.acquire(study,team,config,invoke=self.fail,editorial_budget=9)
+            study.state=json.loads(study.path.read_bytes())
+            self.assertEqual((study.state["phase"],study.state["editorial"]["status"],study.state.get("outcome")),("review","approved",None))
+            approved=(study.state["plan"],deepcopy(study.state["turns"]))
+            for change in (dict(outcome=dict(status="reconcile")),dict(editorial=dict(study.state["editorial"],status="pending")),dict(phase="reconcile")):
+                with patch.dict(study.state,change), self.assertRaisesRegex(Problem,"Dedicated one-turn"):
+                    research.acquire(study,team,config,invoke=self.fail,editorial_budget=9)
             result=research.acquire(study,team,config,invoke=self.fail,editorial_budget=9)
+            self.assertEqual((study.state["plan"],study.state["turns"]),approved)
             self.assertEqual(result["status"],"published",result)
             self.assertEqual(research.acquire(study,team,config,invoke=self.fail),result)
         self.assertEqual(result["actual"],1)
