@@ -1,0 +1,42 @@
+# Sites that never answered an automated reader: robots rules, refusal, or a pace too slow for one run.
+# Asked at least three times by the writers up to 26 December 2026, without one page obtained. One host per line.
+# A page that OS excluded by mistake or that had only moved does not count here.
+academic.oup.com
+climate.copernicus.eu
+elevatorworld.com
+history.state.gov
+law.justia.com
+link.springer.com
+nap.nationalacademies.org
+nmaahc.si.edu
+smarthistory.org
+teachingamericanhistory.org
+wmo.int
+www.aanda.org
+www.ahajournals.org
+www.archives.gov
+www.bing.com
+www.britannica.com
+www.cambridge.org
+www.cut-the-knot.org
+www.fs.usda.gov
+www.google.com
+www.iea.org
+www.insee.fr
+www.ipcc.ch
+www.jpl.nasa.gov
+www.law.cornell.edu
+www.mackinacbridge.org
+www.mdpi.com
+www.msdmanuals.com
+www.nature.com
+www.nist.gov
+www.oecd.org
+www.pbs.org
+www.senate.gov
+www.smithsonianmag.com
+www.tkelevator.com
+www.universalis.fr
+www.vie-publique.fr
+www.worldhistory.org
+www150.statcan.gc.ca

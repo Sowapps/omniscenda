@@ -227,6 +227,7 @@ class _Turn:
         self.requested, self.web, self.research, self.schema = model, web, research, schema
         self.stopped = False
         self.messages = {}
+        self.steps = set()
         self.served = None
         self.sent = False
         self.completed = False
@@ -258,6 +259,9 @@ class _Turn:
     def _assistant(self, message):
         if type(message) is not dict or message.get("model") != self.served or type(message.get("content")) is not list:
             raise _Unavailable("claude_turn_rejected")
+        if self.research is not None and message.get("id") not in self.steps:
+            self.steps.add(message.get("id"))
+            self.research.step = len(self.steps)
         usage = message.get("usage")
         if type(usage) is dict:
             sent = [_count(usage.get(k, 0)) for k in

@@ -200,6 +200,7 @@ class _Site:
         self.robots = None
         self.halted = False
         self.home = self.root
+        self.moved = None  # Where another site was named. Only the caller may decide to go there.
 
     def _time_left(self):
         remaining = self.deadline - monotonic()
@@ -293,6 +294,7 @@ class _Site:
                                 raise _Refusal("redirect-budget")
                             target = _publisher_url(self.host, url, response.getheader("Location"))
                             if target is None:
+                                self.moved = response.getheader("Location")
                                 raise _Refusal("redirect-scope")
                             url = target
                             continue
@@ -368,7 +370,8 @@ _TABLE_ROLES_OMITTED = {"banner", "complementary", "contentinfo", "menu", "menub
 _TABLE_SECTIONS = {"thead", "tbody", "tfoot"}
 _CELL_TAGS = {"th", "td"}
 _TABLE_TEXT_BREAKS = _PARAGRAPH_BREAKS | {"blockquote", "dd", "dl", "dt", "hr", "li", "pre"}
-PUBLISHER_EXCLUSION = re.compile(r"\b(?:noindex|nosnippet|noarchive|noai|none|max-snippet)\b")
+# max-snippet:-1 means no limit. Many sites write it on every page. Any other value restricts the use of the text.
+PUBLISHER_EXCLUSION = re.compile(r"\b(?:noindex|nosnippet|noarchive|noai|none|max-snippet(?!\s*:\s*-1(?![0-9])))\b")
 _CSS_COMMENTS = re.compile(r"/\*.*?(?:\*/|\Z)", re.S)
 _HIDDEN_STYLE = re.compile(
     r"(?:^|;)\s*(?:display\s*:\s*none|visibility\s*:\s*(?:hidden|collapse)"
