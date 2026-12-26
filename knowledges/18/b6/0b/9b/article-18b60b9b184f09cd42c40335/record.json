@@ -15,9 +15,11 @@
   "id": "article-18b60b9b184f09cd42c40335",
   "kind": "subject",
   "lang": "fr",
-  "lead": "Dans le plan euclidien, un parallélogramme est un quadrilatère dont les deux paires de côtés opposés sont parallèles. Ses angles opposés sont égaux et le point de rencontre de ses diagonales est le milieu de chacune.",
+  "lead": "Dans le plan euclidien, un parallélogramme est un quadrilatère dont les deux paires de côtés opposés sont parallèles. Ses angles opposés sont égaux et le point de rencontre de ses diagonales est le milieu de chacune. Les Éléments, le traité de géométrie d’Euclide, utilisent le parallélogramme pour comparer les aires de figures à côtés droits. Cette figure sert aussi à représenter l’addition de deux vecteurs, par exemple celle de deux forces appliquées à un même objet.",
   "leadRefs": [
-    "source-569621c7cec6f25e1a3c6537"
+    "source-569621c7cec6f25e1a3c6537",
+    "source-964a840a78f78845b1e42cfc",
+    "source-3b298814e9227bd21903bd03"
   ],
   "policy": {
     "attribution": "Parallélogramme",
@@ -29,7 +31,7 @@
   },
   "published": true,
   "relations": [],
-  "revision": 1,
+  "revision": 2,
   "sections": [
     {
       "heading": "Cas particuliers",
@@ -46,6 +48,47 @@
         "source-569621c7cec6f25e1a3c6537"
       ],
       "text": "On prend un côté comme base et on utilise la hauteur qui lui correspond. Cette hauteur se mesure perpendiculairement à la base. L’aire est le produit de la longueur de la base par cette hauteur."
+    },
+    {
+      "heading": "Démontrer et reconnaître la figure",
+      "refs": [
+        "source-964a840a78f78845b1e42cfc",
+        "source-9c9d12e8c11f0ac3fb2917d8",
+        "source-f3bea676288d74f4282a5de8"
+      ],
+      "text": "Dans les Éléments, Euclide trace une diagonale, qui partage la figure en deux triangles. Comme les côtés opposés sont parallèles, cette droite forme avec eux des angles alternes égaux, c’est-à-dire des angles situés de part et d’autre d’elle, entre les deux parallèles. Les deux triangles ont donc deux angles égaux et un côté commun, la diagonale. Leurs autres côtés et leur dernier angle sont alors égaux eux aussi. On en déduit que les côtés opposés du parallélogramme ont la même longueur, que ses angles opposés sont égaux et que chaque diagonale le coupe en deux triangles de même aire.\n\nL’égalité des côtés opposés et celle des angles opposés tiennent au cadre euclidien. On ne peut les démontrer sans le postulat des parallèles, principe de base de cette géométrie, ou un énoncé équivalent.\n\nPour reconnaître un parallélogramme, une seule paire de côtés parallèles ne suffit pas : cette condition définit seulement un trapèze, au sens large du terme. Il suffit en revanche que deux côtés opposés soient à la fois parallèles et de même longueur. Euclide démontre que les segments qui joignent leurs extrémités sont alors eux aussi égaux et parallèles. Il faut toutefois relier les extrémités dans le même sens, sinon les deux segments ajoutés se croisent."
+    },
+    {
+      "heading": "Pourquoi l’inclinaison ne change pas l’aire",
+      "refs": [
+        "source-4e4e6923276b9e0e4b3120ce",
+        "source-9c9d12e8c11f0ac3fb2917d8"
+      ],
+      "text": "Deux parallélogrammes peuvent être inclinés différemment et avoir pourtant la même aire. Euclide le démontre lorsqu’ils ont la même base et que leurs côtés opposés à cette base sont sur une même parallèle à celle-ci. Leur hauteur est alors la même.\n\nSa preuve procède par découpage. Dans la configuration qu’il traite, les deux figures se recouvrent en partie. Deux triangles égaux apparaissent sur les côtés. On leur retire le petit triangle qu’ils ont en commun, puis on ajoute à chacun des morceaux restants un même triangle construit sur la base. On obtient ainsi les deux parallélogrammes, qui ont donc la même aire sans avoir nécessairement la même forme.\n\nCe résultat éclaire la formule de l’aire. Un parallélogramme peut être découpé en un trapèze et un triangle rectangle, puis recomposé en un rectangle de même base et de même hauteur. C’est pourquoi il faut multiplier la base par la hauteur, et non par la longueur du côté voisin lorsque celui-ci est oblique."
+    },
+    {
+      "heading": "Relier les côtés aux diagonales",
+      "refs": [
+        "source-fda9a724727cfcb7275caf26"
+      ],
+      "text": "Les longueurs des côtés et des diagonales sont liées par une égalité appelée identité du parallélogramme. La somme des carrés des longueurs des quatre côtés est égale à la somme des carrés des longueurs des deux diagonales. Si l’on connaît deux côtés voisins et une diagonale, on peut donc calculer l’autre diagonale.\n\nDans un rectangle, les deux diagonales ont la même longueur. L’identité se ramène alors au théorème de Pythagore : le carré d’une diagonale est la somme des carrés de deux côtés voisins.\n\nL’égalité ne s’étend pas telle quelle à tous les quadrilatères. Un théorème d’Euler montre qu’il faut en général ajouter, du côté des diagonales, quatre fois le carré de la distance entre leurs milieux. Dans un parallélogramme, ces milieux sont confondus et le terme supplémentaire est nul."
+    },
+    {
+      "heading": "Le parallélogramme de Varignon",
+      "refs": [
+        "source-44f94d7c6180df3a3b18e2f6",
+        "source-669b54448ab0fa901e25c3ee",
+        "source-9fca402507d7afc888c80396"
+      ],
+      "text": "Un parallélogramme peut naître d’un quadrilatère quelconque. Il suffit de marquer le milieu de chaque côté, puis de joindre les milieux voisins. Ce résultat, appelé théorème de Varignon, reste vrai lorsque les quatre sommets de départ ne sont pas dans un même plan : les quatre milieux, eux, le sont toujours.\n\nL’explication tient aux diagonales du quadrilatère de départ, c’est-à-dire aux segments qui joignent ses sommets opposés. Chacune forme un triangle avec deux côtés voisins du quadrilatère. Or le segment qui joint les milieux de deux côtés d’un triangle est parallèle au troisième. Chaque côté de la figure obtenue est donc parallèle à l’une des diagonales. Deux côtés opposés sont parallèles à la même diagonale : ils sont donc parallèles entre eux.\n\nLorsque le quadrilatère est plan et que ses côtés ne se croisent pas, l’aire du parallélogramme obtenu est la moitié de la sienne. Si les côtés se croisent, les quatre milieux peuvent se trouver alignés dans certains cas. La figure se réduit alors à un segment.\n\nLa forme obtenue dépend elle aussi des diagonales du quadrilatère de départ. C’est un losange exactement quand ces diagonales ont la même longueur, et un rectangle exactement quand elles sont perpendiculaires.\n\nLe théorème porte le nom de Pierre Varignon. L’Encyclopedia of Mathematics le lui attribue avec la mention « vers 1700 », sans préciser à quoi se rapporte cette date. Wikipédia en anglais indique que sa démonstration a été publiée en 1731, après sa mort. Les deux dates ne se contredisent donc pas forcément."
+    },
+    {
+      "heading": "Additionner des vecteurs et des forces",
+      "refs": [
+        "source-3b298814e9227bd21903bd03",
+        "source-9c9d12e8c11f0ac3fb2917d8"
+      ],
+      "text": "Un vecteur se représente par une flèche, qui indique une direction, un sens et une longueur. Pour additionner deux vecteurs de directions différentes, on les trace à partir du même point et on construit le parallélogramme dont ils forment deux côtés voisins. La diagonale issue de ce point représente leur somme.\n\nUn mouvement permet de le comprendre. Un point avance régulièrement le long d’un segment pendant que ce segment se déplace lui-même régulièrement, en restant parallèle à sa position initiale. Le point parcourt alors la diagonale, comme s’il n’avait qu’une seule vitesse.\n\nEn physique, la même construction donne la résultante de deux forces, c’est-à-dire la force unique qui équivaut aux deux autres. Au-delà de deux forces, la figure devient un polygone, mais le principe reste le même. L’article de Wikipédia en anglais consacré à cette règle précise qu’elle est aujourd’hui admise comme un fait d’expérience et que les démonstrations purement mathématiques proposées ont été contestées.\n\nDeux vecteurs permettent aussi de calculer l’aire du parallélogramme qu’ils forment, lorsqu’on connaît les deux coordonnées de chacun dans un repère dont les axes sont perpendiculaires et de même unité. On multiplie la première coordonnée de l’un par la seconde de l’autre, on fait de même en échangeant les rôles, puis on soustrait les deux produits. L’aire est la valeur absolue du résultat, c’est-à-dire ce nombre sans son signe."
     }
   ],
   "slug": "article-18b60b9b184f09cd42c40335",
@@ -64,6 +107,141 @@
       },
       "title": "Wolfram MathWorld · Parallelogram · Relevé documentaire du 22 décembre 2026",
       "url": ""
+    },
+    {
+      "edition": "web-909f8c5a2066919b · 2026-12-26 · dec316a7de298a423017d9a0f93bbddfa04a4363c05951f3ad71bc7672c6ea9c",
+      "id": "source-964a840a78f78845b1e42cfc",
+      "locator": "https://mathcs.clarku.edu/~djoyce/elements/bookI/propI34.html",
+      "policy": {
+        "attribution": "Euclid's Elements, Book I, Proposition 34 · web-909f8c5a2066919b · 2026-12-26 · dec316a7de298a423017d9a0f93bbddfa04a4363c05951f3ad71bc7672c6ea9c",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Euclid's Elements, Book I, Proposition 34 · web-909f8c5a2066919b · 2026-12-26 · dec316a7de298a423017d9a0f93bbddfa04a4363c05951f3ad71bc7672c6ea9c",
+      "url": "https://mathcs.clarku.edu/~djoyce/elements/bookI/propI34.html"
+    },
+    {
+      "edition": "web-8ed163643ff1db2f · 2026-12-26 · c79baa38f76299a0ef99b2f4feb27f7d4cb0c62cd6f2c20c2f233312f6a4db60",
+      "id": "source-3b298814e9227bd21903bd03",
+      "locator": "https://en.wikipedia.org/wiki/Parallelogram_of_force",
+      "policy": {
+        "attribution": "Parallelogram of force - Wikipedia · web-8ed163643ff1db2f · 2026-12-26 · c79baa38f76299a0ef99b2f4feb27f7d4cb0c62cd6f2c20c2f233312f6a4db60",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Parallelogram of force - Wikipedia · web-8ed163643ff1db2f · 2026-12-26 · c79baa38f76299a0ef99b2f4feb27f7d4cb0c62cd6f2c20c2f233312f6a4db60",
+      "url": "https://en.wikipedia.org/wiki/Parallelogram_of_force"
+    },
+    {
+      "edition": "web-19e8f154e412d193 · 2026-12-26 · 74050533e9e69260222396fd269fb157fe6e8a5ecf0a641093cc27e11d96ffcc",
+      "id": "source-9c9d12e8c11f0ac3fb2917d8",
+      "locator": "https://en.wikipedia.org/wiki/Parallelogram",
+      "policy": {
+        "attribution": "Parallelogram - Wikipedia · web-19e8f154e412d193 · 2026-12-26 · 74050533e9e69260222396fd269fb157fe6e8a5ecf0a641093cc27e11d96ffcc",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Parallelogram - Wikipedia · web-19e8f154e412d193 · 2026-12-26 · 74050533e9e69260222396fd269fb157fe6e8a5ecf0a641093cc27e11d96ffcc",
+      "url": "https://en.wikipedia.org/wiki/Parallelogram"
+    },
+    {
+      "edition": "web-650d35858f41a0ce · 2026-12-26 · 07ea22bf5fb9234498307f6a2d45137d33fb7b7c8a87b4a297c3aa114cd122fc",
+      "id": "source-f3bea676288d74f4282a5de8",
+      "locator": "https://mathcs.clarku.edu/~djoyce/elements/bookI/propI33.html",
+      "policy": {
+        "attribution": "Euclid's Elements, Book I, Proposition 33 · web-650d35858f41a0ce · 2026-12-26 · 07ea22bf5fb9234498307f6a2d45137d33fb7b7c8a87b4a297c3aa114cd122fc",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Euclid's Elements, Book I, Proposition 33 · web-650d35858f41a0ce · 2026-12-26 · 07ea22bf5fb9234498307f6a2d45137d33fb7b7c8a87b4a297c3aa114cd122fc",
+      "url": "https://mathcs.clarku.edu/~djoyce/elements/bookI/propI33.html"
+    },
+    {
+      "edition": "web-9f9311ed24c4380d · 2026-12-26 · 0d8613931214aeb8e10499de35196fcb07345c08026a84c394ec5d51e3f476f6",
+      "id": "source-4e4e6923276b9e0e4b3120ce",
+      "locator": "https://mathcs.clarku.edu/~djoyce/elements/bookI/propI35.html",
+      "policy": {
+        "attribution": "Euclid's Elements, Book I, Proposition 35 · web-9f9311ed24c4380d · 2026-12-26 · 0d8613931214aeb8e10499de35196fcb07345c08026a84c394ec5d51e3f476f6",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Euclid's Elements, Book I, Proposition 35 · web-9f9311ed24c4380d · 2026-12-26 · 0d8613931214aeb8e10499de35196fcb07345c08026a84c394ec5d51e3f476f6",
+      "url": "https://mathcs.clarku.edu/~djoyce/elements/bookI/propI35.html"
+    },
+    {
+      "edition": "web-7a380887fa9fa392 · 2026-12-26 · e260d4904093b51396d2b803b3deadd733c2ed602ce0e9a6296d4b9761e252db",
+      "id": "source-fda9a724727cfcb7275caf26",
+      "locator": "https://en.wikipedia.org/wiki/Parallelogram_law",
+      "policy": {
+        "attribution": "Parallelogram law - Wikipedia · web-7a380887fa9fa392 · 2026-12-26 · e260d4904093b51396d2b803b3deadd733c2ed602ce0e9a6296d4b9761e252db",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Parallelogram law - Wikipedia · web-7a380887fa9fa392 · 2026-12-26 · e260d4904093b51396d2b803b3deadd733c2ed602ce0e9a6296d4b9761e252db",
+      "url": "https://en.wikipedia.org/wiki/Parallelogram_law"
+    },
+    {
+      "edition": "web-4b49f6b44ff351c7 · 2026-12-26 · 1d407f15ad8b13105ec3cb83e554ac825fc44753ac9c15724c8ededb23d190c2",
+      "id": "source-44f94d7c6180df3a3b18e2f6",
+      "locator": "https://encyclopediaofmath.org/wiki/Varignon_parallelogram",
+      "policy": {
+        "attribution": "Varignon parallelogram - Encyclopedia of Mathematics · web-4b49f6b44ff351c7 · 2026-12-26 · 1d407f15ad8b13105ec3cb83e554ac825fc44753ac9c15724c8ededb23d190c2",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Varignon parallelogram - Encyclopedia of Mathematics · web-4b49f6b44ff351c7 · 2026-12-26 · 1d407f15ad8b13105ec3cb83e554ac825fc44753ac9c15724c8ededb23d190c2",
+      "url": "https://encyclopediaofmath.org/wiki/Varignon_parallelogram"
+    },
+    {
+      "edition": "web-e60b64dfc3646296 · 2026-12-26 · 179c124f378cf344e2f2c15b9a836b70f14d0476d2e469bcaceebfbaa9f4c157",
+      "id": "source-669b54448ab0fa901e25c3ee",
+      "locator": "https://en.wikipedia.org/wiki/Varignon%27s_theorem",
+      "policy": {
+        "attribution": "Varignon's theorem - Wikipedia · web-e60b64dfc3646296 · 2026-12-26 · 179c124f378cf344e2f2c15b9a836b70f14d0476d2e469bcaceebfbaa9f4c157",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Varignon's theorem - Wikipedia · web-e60b64dfc3646296 · 2026-12-26 · 179c124f378cf344e2f2c15b9a836b70f14d0476d2e469bcaceebfbaa9f4c157",
+      "url": "https://en.wikipedia.org/wiki/Varignon%27s_theorem"
+    },
+    {
+      "edition": "web-9cad0f860570d00d · 2026-12-26 · 959d9be72938a5a69690a05ca95590f546617a6cf0cafa16aca900280f019374",
+      "id": "source-9fca402507d7afc888c80396",
+      "locator": "https://mathworld.wolfram.com/VarignonsTheorem.html",
+      "policy": {
+        "attribution": "Varignon's Theorem -- from Wolfram MathWorld · web-9cad0f860570d00d · 2026-12-26 · 959d9be72938a5a69690a05ca95590f546617a6cf0cafa16aca900280f019374",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Varignon's Theorem -- from Wolfram MathWorld · web-9cad0f860570d00d · 2026-12-26 · 959d9be72938a5a69690a05ca95590f546617a6cf0cafa16aca900280f019374",
+      "url": "https://mathworld.wolfram.com/VarignonsTheorem.html"
     }
   ],
   "title": "Parallélogramme",
