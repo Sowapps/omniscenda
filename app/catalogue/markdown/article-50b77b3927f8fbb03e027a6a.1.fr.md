@@ -1,6 +1,6 @@
 # RFC 1034 — Concepts et organisation du système de noms de domaine
 
-[Catalogue](../../../../../README.md) · [Informatique](../../../../../navigation/informatique/README.md) · [RFC](../../../../../navigation/informatique/rfc.md)
+Archive du dépôt · Version 1 · [Version actuelle](../../README.md)
 
 La RFC 1034 présente le DNS comme un espace de noms hiérarchique auquel sont associés des enregistrements de ressources. Elle décrit le rôle des serveurs de noms et des résolveurs, qui interrogent ces serveurs pour obtenir les données demandées par les applications. 〔1, 2〕
 
@@ -20,8 +20,3 @@ Dans un exemple de la RFC, une requête d’adresse pour BRL.MIL adressée à C.
 
 1. RFC Editor, Domain Names — Concepts and Facilities · Relevé documentaire du 21 décembre 2026 — https://www.rfc-editor.org/rfc/rfc1034.txt — En-tête et § 1, § 2.4, § 4.2.1 et § 6.2.6
 2. RFC Editor, Domain Names — Implementation and Specification · Relevé documentaire du 21 décembre 2026 — https://www.rfc-editor.org/rfc/rfc1035.txt — En-tête et § 1, § 3.3.12, § 3.5 et § 4.1
-
-## Versions et données
-
-- [Fiche structurée (JSON)](record.json)
-- [Historique (JSON)](history.json)
