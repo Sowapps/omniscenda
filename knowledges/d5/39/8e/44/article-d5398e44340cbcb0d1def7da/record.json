@@ -1,0 +1,215 @@
+{
+  "allowed": true,
+  "facts": [],
+  "id": "article-d5398e44340cbcb0d1def7da",
+  "kind": "subject",
+  "lang": "fr",
+  "lead": "L'albédo est la part du rayonnement solaire reçu qu'une surface ou un astre renvoie. Il s'exprime par un nombre compris entre 0 et 1, ou par un pourcentage : plus il est élevé, plus la surface est réfléchissante. La neige fraîche a un albédo très élevé, l'eau, les forêts et l'asphalte un albédo bien plus faible. Vue de l'espace, la Terre renvoie en moyenne environ 30 % du rayonnement solaire, en grande partie à cause de ses nuages. Comme l'énergie qui n'est pas réfléchie est absorbée, l'albédo influence la température des surfaces, la météo et le climat. Il intervient dans l'étude des glaces, des forêts, des villes et des autres planètes.",
+  "leadRefs": [
+    "source-bd8d3809b286c721b926be25",
+    "source-930465ae1d107f5b5310fb36",
+    "source-2a1337b33c5ebe442e17e6d0",
+    "source-50dc86531b80ea8caa512ecb",
+    "source-d9d356c21d6f1b46a3a9dd9c"
+  ],
+  "policy": {
+    "attribution": "Albédo",
+    "export": true,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "relations": [],
+  "revision": 1,
+  "sections": [
+    {
+      "heading": "Une grandeur, plusieurs définitions",
+      "refs": [
+        "source-bd8d3809b286c721b926be25",
+        "source-d9d356c21d6f1b46a3a9dd9c",
+        "source-506956212db8dd41266c68bb"
+      ],
+      "text": "Le mot vient du latin albus, « blanc ». Il recouvre plusieurs grandeurs, qu'il faut distinguer avant de comparer des valeurs. L'albédo de surface décrit la réflexion par le sol, l'eau, la glace ou la végétation. L'albédo planétaire décrit la réflexion de la Terre entière vue de l'espace : il comprend aussi l'effet de l'atmosphère, des nuages et des aérosols, ces fines particules en suspension telles que les poussières, les fumées ou les pollens.\n\nPour les planètes, on utilise notamment deux notions. L'albédo géométrique correspond à la lumière renvoyée quand l'astre est observé avec un angle de phase nul, c'est-à-dire depuis la direction d'où vient la lumière du Soleil. L'albédo de Bond tient compte de la lumière renvoyée dans toutes les directions. Calculé sur l'ensemble des longueurs d'onde qui comptent dans le rayonnement solaire, il permet d'établir quelle puissance l'astre réfléchit et quelle puissance il absorbe.\n\nL'albédo n'est donc pas toujours une propriété fixe d'un matériau. Il peut changer avec la longueur d'onde. L'albédo dit apparent, celui que mesureraient des capteurs tournés l'un vers le ciel et l'autre vers le sol, varie aussi avec l'état de l'atmosphère et la hauteur du Soleil."
+    },
+    {
+      "heading": "Des surfaces claires et sombres",
+      "refs": [
+        "source-506956212db8dd41266c68bb",
+        "source-bd8d3809b286c721b926be25",
+        "source-50dc86531b80ea8caa512ecb"
+      ],
+      "text": "La neige sèche figure parmi les surfaces naturelles très réfléchissantes. Une étude de la banquise arctique, mise en ligne en 2011, cite une valeur d'environ 0,85 pour la neige sèche observée sur le terrain, sur de la glace de mer ayant survécu à au moins un été. Vue par satellite, la neige sèche de la banquise donne environ 0,75, car chaque point de l'image mélange des glaces d'âges différents, plus ou moins enneigées, et parfois de l'eau libre. L'écart ne signifie donc pas que l'une des deux valeurs soit fausse.\n\nL'océan est le plus souvent sombre, mais il devient très réfléchissant quand le Soleil est bas sur l'horizon. Parmi les matériaux de construction, une compilation de travaux sur les chaussées rapporte un albédo inférieur à 0,2 pour des revêtements de béton sombre et d'asphalte noir, et de 0,65 à 0,75 pour des bétons couverts de peintures qui réfléchissent l'infrarouge. Ces nombres sont des exemples. La couleur, l'humidité ou l'état d'une surface peuvent les modifier, et ils ne valent pas pour tous les bétons ni pour toutes les neiges."
+    },
+    {
+      "heading": "Le rôle des nuages terrestres",
+      "refs": [
+        "source-930465ae1d107f5b5310fb36",
+        "source-e9c5964cba243e86d9bff26f"
+      ],
+      "text": "Les satellites mesurent le rayonnement solaire au sommet de l'atmosphère. Selon l'Institut Max-Planck de météorologie, qui présente une étude de George Datseris et Bjorn Stevens parue en 2021, les nuages sont responsables d'environ la moitié de l'albédo de la Terre. La présentation ne détaille pas la part de la surface et celle du reste de l'atmosphère.\n\nChaque hémisphère renvoie en moyenne la même proportion du rayonnement, environ 30 %. Ce résultat surprend, car les terres réfléchissent plus que l'océan et sont plus étendues dans l'hémisphère Nord. Les nuages compensent la différence : au-dessus de l'océan, ceux des zones de tempêtes situées hors des tropiques ont un albédo nettement plus élevé dans l'hémisphère Sud. On ignore si cet équilibre tient au hasard ou à un mécanisme de compensation. Si un tel mécanisme existe, les auteurs estiment qu'il agirait sur une durée comprise entre un an et une décennie.\n\nL'étude de 2021 trouvait une même tendance à long terme du rayonnement réfléchi dans les deux hémisphères. Une étude plus récente, « Emerging hemispheric asymmetry of Earth's radiation », nuance ce constat à partir de mesures satellitaires de 2001 à 2024. Les deux hémisphères réfléchissent de moins en moins le rayonnement solaire, mais la baisse est plus rapide au Nord. Cet écart tient notamment à des changements touchant les aérosols, la vapeur d'eau et l'albédo de la surface, que l'évolution des nuages n'a pas compensés. Les auteurs de cette seconde étude ne savent pas si les nuages rétabliront un jour l'équilibre. Les éléments réunis ici ne permettent cependant pas de dire de combien l'albédo de la planète a changé au cours des dernières décennies."
+    },
+    {
+      "heading": "La fonte et la banquise arctique",
+      "refs": [
+        "source-bd8d3809b286c721b926be25",
+        "source-506956212db8dd41266c68bb"
+      ],
+      "text": "Quand une neige claire fond et découvre une surface plus sombre, davantage d'énergie est absorbée. La surface se réchauffe, ce qui favorise une nouvelle fonte. Ce cercle est une rétroaction : l'effet du réchauffement renforce sa cause. À grande échelle, il a des conséquences pour le climat.\n\nLa banquise, la glace de mer formée à la surface de l'océan, montre comment l'albédo évolue au fil des saisons. L'étude mise en ligne en 2011 et déjà citée pour la neige sèche, « Decadal to seasonal variability of Arctic sea ice albedo », analyse des mesures quotidiennes par satellite de 1982 à 2004. Elle décrit un albédo élevé à la fin de l'hiver et au printemps, quand la neige sèche couvre la glace. Viennent ensuite la fonte de la neige, puis la formation de mares d'eau de fonte sur la glace en été, enfin le regel d'automne. À la fin de l'été, glace nue, mares et eau libre coexistent.\n\nD'une année à l'autre, les variations viennent surtout des zones de faible albédo. Les auteurs de cette étude y voient l'influence de l'épaisseur de la glace et des déplacements de son bord. Les mesures sont moins sûres pendant la fonte, car un satellite distingue mal une glace mouillée de l'eau libre. Cette série s'arrête en 2004 : elle ne décrit pas l'état actuel de l'Arctique."
+    },
+    {
+      "heading": "L'assombrissement du Groenland",
+      "refs": [
+        "source-113f008a3bef2f2a4bc1e31b"
+      ],
+      "text": "La calotte du Groenland, vaste glacier posé sur la terre ferme, offre un exemple de changement mesuré. Une étude parue dans la revue The Cryosphere, « The darkening of the Greenland ice sheet », a examiné des données satellitaires de 1981 à 2012. Elle ne renseigne donc pas sur les mesures des années suivantes. L'albédo de surface en été y a baissé de 0,02 par décennie entre 1996 et 2012. Aucune tendance statistiquement significative n'apparaît pour l'ensemble de la calotte entre 1981 et 1996. La baisse se limite aux régions qui fondent en été : la zone de neige sèche n'en montre pas.\n\nLes auteurs l'attribuent à plusieurs effets combinés. L'air plus chaud près de la surface accroît la fonte, fait grossir les grains de neige et agrandit les zones de glace nue. Des impuretés qui absorbent la lumière jouent aussi un rôle. Les observations n'indiquent pourtant pas d'augmentation de ces particules dans l'air au-dessus du Groenland. Leur présence accrue en surface pourrait donc venir de la fonte, qui les concentre et découvre de la glace déjà sale.\n\nLe modèle climatique employé reproduit une baisse plus lente que celle des satellites, d'environ 0,01 par décennie. Ses projections donnent, pour l'ensemble de la calotte, un albédo inférieur de 0,08 en 2100 à celui de 2000. Les auteurs jugent cet assombrissement futur probablement sous-estimé, car le modèle sous-évalue la fonte et ne tient pas compte des impuretés."
+    },
+    {
+      "heading": "Le bilan climatique des forêts",
+      "refs": [
+        "source-2a1337b33c5ebe442e17e6d0"
+      ],
+      "text": "Un arbre retire du dioxyde de carbone de l'air, ce qui tend à refroidir le climat. Mais une forêt sombre qui remplace un sol clair ou enneigé absorbe davantage de rayonnement solaire. Ce second effet peut réduire le bénéfice du premier, voire l'annuler.\n\nUne étude cartographique mondiale, « Accounting for albedo change to identify climate-positive tree cover restoration », a comparé ces deux effets pour le rétablissement du couvert arboré. Tous les chiffres qui suivent en proviennent. Elle conclut que les estimations fondées sur le seul carbone peuvent être trop élevées, jusqu'à 81 %. Le bilan dépend beaucoup du lieu. Le passage d'un milieu ouvert à la forêt aurait un effet net réchauffant sur 72 % de la surface des prairies, savanes et zones arbustives tempérées, contre 34 % dans la forêt boréale, celle des hautes latitudes froides, et 3 % dans les forêts tropicales et subtropicales humides de feuillus. Dans la zone boréale, l'albédo annulerait tout de même plus de la moitié du bénéfice du carbone sur 72 % de la surface.\n\nCes pourcentages décrivent un calcul théorique, appliqué à chaque point de la carte sans tenir compte du couvert actuel ni de la possibilité réelle de planter. Ils ne mesurent pas l'effet des forêts existantes. L'étude trouve des lieux favorables dans tous les grands milieux, et les projets de terrain s'y concentrent. La majorité de ces projets perdent néanmoins au moins 20 % de leur bénéfice à cause de l'albédo."
+    },
+    {
+      "heading": "Des villes plus réfléchissantes",
+      "refs": [
+        "source-50dc86531b80ea8caa512ecb"
+      ],
+      "text": "Toits blancs et chaussées claires visent à limiter l'échauffement des villes en renvoyant davantage de lumière. Un article sur l'albédo urbain en été, « The impact of increasing urban surface albedo on outdoor air and surface temperatures during summer in newly developed areas », rassemble les résultats de travaux antérieurs, dont sont tirés les chiffres qui suivent. Il faut y distinguer la température du revêtement de celle de l'air.\n\nEn Californie, des chaussées réfléchissantes ont abaissé de 4 à 6 °C le maximum de température de surface lors de journées d'été. D'autres travaux cités rapportent des baisses plus fortes, par exemple jusqu'à 17 °C en journée pour de l'asphalte couvert d'un revêtement qui réfléchit l'infrarouge. Pour l'air, des projets menés en Grèce et en Albanie font état d'une baisse des maximums de 1,2 à 2,1 °C. Les autres résultats cités pour l'air sont très dispersés : l'un attribue aux chaussées environ 0,1 °C seulement, tandis qu'un autre rapporte une baisse de 3,0 °C de la température moyenne de l'air, et non de son maximum. Les lieux, les matériaux et les surfaces traitées diffèrent, si bien que ces nombres ne forment pas une règle générale.\n\nLa méthode a aussi un inconvénient. La lumière renvoyée par le sol ou les murs peut atteindre les passants et accroître la chaleur qu'ils reçoivent, surtout dans les rues étroites. Une surface plus fraîche ne garantit donc pas un meilleur confort. Les auteurs de cet article recommandent d'associer ces matériaux à de l'ombre ou à des aménagements adaptés au lieu."
+    },
+    {
+      "heading": "Jupiter, un albédo réévalué",
+      "refs": [
+        "source-d9d356c21d6f1b46a3a9dd9c"
+      ],
+      "text": "L'albédo de Bond sert à établir le bilan d'énergie d'une planète. Le cas de Jupiter montre combien le résultat dépend des observations. À partir surtout des mesures de la sonde Cassini, prises en 2000 et 2001, l'étude « Less absorbed solar energy and more internal heat for Jupiter » a obtenu un albédo de Bond de 0,503 ± 0,012. La meilleure estimation précédente, tirée principalement des sondes Pioneer et Voyager, était de 0,343 ± 0,032. Le signe ± indique la marge d'incertitude.\n\nLes auteurs de l'étude n'en concluent pas que la planète s'est éclaircie. Ils disposaient de mesures couvrant beaucoup mieux les longueurs d'onde et les angles d'observation. Selon eux, Jupiter absorbe donc moins d'énergie solaire qu'on ne le pensait, et la chaleur venue de son intérieur est plus forte que dans l'estimation précédente.\n\nSon albédo change aussi beaucoup avec la longueur d'onde. À une seule longueur d'onde, il atteint au maximum 0,797 ± 0,069, vers 678 nanomètres, dans la lumière rouge. Une mesure limitée à quelques couleurs peut donc donner une image incomplète. Les auteurs proposent de réexaminer pour cette raison le bilan d'énergie des autres planètes géantes du Système solaire."
+    }
+  ],
+  "slug": "article-d5398e44340cbcb0d1def7da",
+  "sources": [
+    {
+      "edition": "web-654e725427d27254 · 2026-12-26 · 5d739bba35ac8f2ba49cc095392a688d902f3603b7dd42b9f35600ccb9b6d219",
+      "id": "source-bd8d3809b286c721b926be25",
+      "locator": "https://weather.metoffice.gov.uk/learn-about/weather/atmosphere/albedo",
+      "policy": {
+        "attribution": "Albedo - Met Office · web-654e725427d27254 · 2026-12-26 · 5d739bba35ac8f2ba49cc095392a688d902f3603b7dd42b9f35600ccb9b6d219",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Albedo - Met Office · web-654e725427d27254 · 2026-12-26 · 5d739bba35ac8f2ba49cc095392a688d902f3603b7dd42b9f35600ccb9b6d219",
+      "url": ""
+    },
+    {
+      "edition": "web-5d4911cb037d269e · 2026-12-26 · cc2616822bd7097c468f2a71f3c4368dea91adce4f788caf959532591493f757",
+      "id": "source-930465ae1d107f5b5310fb36",
+      "locator": "https://mpimet.mpg.de/en/communication/news/earths-albedo-and-its-symmetry",
+      "policy": {
+        "attribution": "Max Planck Institute for Meteorology: Earth’s albedo and its symmetry · web-5d4911cb037d269e · 2026-12-26 · cc2616822bd7097c468f2a71f3c4368dea91adce4f788caf959532591493f757",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Max Planck Institute for Meteorology: Earth’s albedo and its symmetry · web-5d4911cb037d269e · 2026-12-26 · cc2616822bd7097c468f2a71f3c4368dea91adce4f788caf959532591493f757",
+      "url": ""
+    },
+    {
+      "edition": "PMC10965905 · 2026-12-26 · 25fc6345f3e7c4fc7e3388dbe9de37c55bdebc560a5f70adab7453a95c36fb6c",
+      "id": "source-2a1337b33c5ebe442e17e6d0",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC10965905.1/PMC10965905.1.xml",
+      "policy": {
+        "attribution": "Accounting for albedo change to identify climate-positive tree cover restoration · PMC10965905 · 2026-12-26 · 25fc6345f3e7c4fc7e3388dbe9de37c55bdebc560a5f70adab7453a95c36fb6c",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Accounting for albedo change to identify climate-positive tree cover restoration · PMC10965905 · 2026-12-26 · 25fc6345f3e7c4fc7e3388dbe9de37c55bdebc560a5f70adab7453a95c36fb6c",
+      "url": ""
+    },
+    {
+      "edition": "PMC12254288 · 2026-12-26 · 6830756b9c5c278446280b25cbac58a7171e4dd3ac1b5c7811839ad5c734d6f5",
+      "id": "source-50dc86531b80ea8caa512ecb",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12254288.1/PMC12254288.1.xml",
+      "policy": {
+        "attribution": "The impact of increasing urban surface albedo on outdoor air and surface temperatures during summer in newly developed areas · PMC12254288 · 2026-12-26 · 6830756b9c5c278446280b25cbac58a7171e4dd3ac1b5c7811839ad5c734d6f5",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "The impact of increasing urban surface albedo on outdoor air and surface temperatures during summer in newly developed areas · PMC12254288 · 2026-12-26 · 6830756b9c5c278446280b25cbac58a7171e4dd3ac1b5c7811839ad5c734d6f5",
+      "url": ""
+    },
+    {
+      "edition": "PMC6137063 · 2026-12-26 · 8eebc67dc3a9704d354672ab908d1ad38cb8ee6fd4497187432d4ad479b9b869",
+      "id": "source-d9d356c21d6f1b46a3a9dd9c",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC6137063.1/PMC6137063.1.xml",
+      "policy": {
+        "attribution": "Less absorbed solar energy and more internal heat for Jupiter · PMC6137063 · 2026-12-26 · 8eebc67dc3a9704d354672ab908d1ad38cb8ee6fd4497187432d4ad479b9b869",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Less absorbed solar energy and more internal heat for Jupiter · PMC6137063 · 2026-12-26 · 8eebc67dc3a9704d354672ab908d1ad38cb8ee6fd4497187432d4ad479b9b869",
+      "url": ""
+    },
+    {
+      "edition": "web-1dbca42c9646204a · 2026-12-26 · 73cbabcf2782bba77a696a0d7079011fe7fafe1f82bdfa4ffe52225981b1efa8",
+      "id": "source-506956212db8dd41266c68bb",
+      "locator": "https://ar5iv.labs.arxiv.org/html/1109.3058",
+      "policy": {
+        "attribution": "[1109.3058] Decadal to seasonal variability of Arctic sea ice albedo · web-1dbca42c9646204a · 2026-12-26 · 73cbabcf2782bba77a696a0d7079011fe7fafe1f82bdfa4ffe52225981b1efa8",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "[1109.3058] Decadal to seasonal variability of Arctic sea ice albedo · web-1dbca42c9646204a · 2026-12-26 · 73cbabcf2782bba77a696a0d7079011fe7fafe1f82bdfa4ffe52225981b1efa8",
+      "url": ""
+    },
+    {
+      "edition": "PMC12519167 · 2026-12-26 · 4f221ec8df2e635086b8c79b7d883839e484445f83b3418f78d3bc958769c22a",
+      "id": "source-e9c5964cba243e86d9bff26f",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12519167.1/PMC12519167.1.xml",
+      "policy": {
+        "attribution": "Emerging hemispheric asymmetry of Earth’s radiation · PMC12519167 · 2026-12-26 · 4f221ec8df2e635086b8c79b7d883839e484445f83b3418f78d3bc958769c22a",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Emerging hemispheric asymmetry of Earth’s radiation · PMC12519167 · 2026-12-26 · 4f221ec8df2e635086b8c79b7d883839e484445f83b3418f78d3bc958769c22a",
+      "url": ""
+    },
+    {
+      "edition": "web-15853cb4e2a85333 · 2026-12-26 · 173590c389e224796eeeb7389baaa3ce7ab49a8cbce5b9afbb1101efcb0ddb6d",
+      "id": "source-113f008a3bef2f2a4bc1e31b",
+      "locator": "https://tc.copernicus.org/articles/10/477/2016/",
+      "policy": {
+        "attribution": "TC - The darkening of the Greenland ice sheet: trends, drivers, and projections (1981–2100) · web-15853cb4e2a85333 · 2026-12-26 · 173590c389e224796eeeb7389baaa3ce7ab49a8cbce5b9afbb1101efcb0ddb6d",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "TC - The darkening of the Greenland ice sheet: trends, drivers, and projections (1981–2100) · web-15853cb4e2a85333 · 2026-12-26 · 173590c389e224796eeeb7389baaa3ce7ab49a8cbce5b9afbb1101efcb0ddb6d",
+      "url": ""
+    }
+  ],
+  "title": "Albédo",
+  "type": "Article"
+}
