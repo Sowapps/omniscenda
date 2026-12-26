@@ -16,10 +16,12 @@
     "id": "article-6b1f90003eb9f8a538fadb3c",
     "kind": "subject",
     "lang": "fr",
-    "lead": "La RFC 9112 définit la forme des requêtes et des réponses HTTP/1.1, leur lecture et la délimitation de leur corps. Elle décrit aussi la gestion des connexions sur lesquelles ces messages circulent.",
+    "lead": "La RFC 9112 définit la forme des requêtes et des réponses HTTP/1.1, leur lecture et la délimitation de leur corps. Elle décrit aussi la gestion des connexions sur lesquelles ces messages circulent. Un message comprend une ligne de départ, des lignes d’en-tête qui le décrivent et, s’il y a lieu, un corps qui transporte le contenu. Client, serveur et intermédiaires doivent en repérer les limites de la même façon, car un désaccord sur ce point peut ouvrir la voie à des attaques.",
     "leadRefs": [
       "source-0c330075eb1a9cc0f229108d",
-      "source-3b627a5450580aa8bd3522e7"
+      "source-3b627a5450580aa8bd3522e7",
+      "source-2abf20091398bdac2a3ca8d7",
+      "source-d8523ac3fcabc601ceacaf76"
     ],
     "policy": {
       "attribution": "RFC 9112 — Structure des messages et connexions en HTTP/1.1",
@@ -41,7 +43,7 @@
         "target": "article-4edb8873ee9bffdd431e287d"
       }
     ],
-    "revision": 1,
+    "revision": 2,
     "sections": [
       {
         "heading": "Place dans la famille HTTP",
@@ -60,6 +62,47 @@
           "source-3b627a5450580aa8bd3522e7"
         ],
         "text": "Le codage de transfert chunked permet d’envoyer un corps dont la taille totale est inconnue au départ en une suite de blocs, chacun précédé de sa longueur en octets écrite en hexadécimal. Un bloc de longueur zéro signale la fin des données, après quoi peuvent venir des champs de fin de message, puis une ligne vide. Le destinataire peut ainsi reconnaître la fin du message sur une connexion qui reste ouverte."
+      },
+      {
+        "heading": "Anatomie d’une requête et d’une réponse",
+        "refs": [
+          "source-2abf20091398bdac2a3ca8d7",
+          "source-16bd98104eea20613a526c7e"
+        ],
+        "text": "Un client, par exemple un navigateur, envoie une requête et le serveur renvoie une réponse. Les deux messages ont la même charpente : une ligne de départ, des lignes d’en-tête, une ligne vide qui clôt l’en-tête, puis un corps facultatif. Ils diffèrent par leur première ligne et par la manière de calculer la longueur du corps.\n\nLa première ligne d’une requête indique dans l’ordre la méthode, c’est-à-dire l’action demandée, la cible et la version du protocole. « GET / HTTP/1.1 » demande ainsi la ressource située à la racine d’un site. Celle d’une réponse donne la version, un code de statut numérique et, facultativement, une courte formule qui l’explique. Le code 400, accompagné de la formule « Bad Request », signale par exemple une requête incorrecte. La norme conseille aux clients d’ignorer cette formule, qui peut être traduite, modifiée ou supprimée en chemin : c’est le code qui compte.\n\nChaque ligne d’en-tête associe un nom, dont la casse est indifférente, à une valeur placée après deux-points. En HTTP/1.1, le champ Host est obligatoire dans toute requête. Il précise l’hôte visé, ce qui permet à un même serveur de répondre pour plusieurs noms de site. Si ce champ manque, figure plusieurs fois ou contient une valeur non valide, le serveur doit répondre par le code 400."
+      },
+      {
+        "heading": "Longueur annoncée et indications contradictoires",
+        "refs": [
+          "source-2abf20091398bdac2a3ca8d7"
+        ],
+        "text": "Lorsque la taille du corps est connue d’avance, le champ Content-Length peut l’annoncer en octets, sous forme décimale. Le codage par blocs est, lui, signalé par un autre champ, Transfer-Encoding. Dans une requête, c’est la présence de l’un de ces deux champs qui indique qu’un corps suit. Pour une réponse, l’existence d’un corps dépend de la méthode de la requête et du code de statut.\n\nSi une réponse dotée d’un corps ne comporte ni Content-Length ni codage par blocs, sa fin est marquée par la fermeture de la connexion. Le client ne dispose alors d’aucune longueur annoncée pour vérifier que tout est arrivé. À l’inverse, un corps plus court que la valeur de Content-Length, ou privé de son bloc final de longueur zéro, est reconnu comme incomplet.\n\nUn message peut aussi contenir les deux champs à la fois. Transfer-Encoding l’emporte alors sur Content-Length. La norme explique ce choix par d’anciens logiciels qui ajoutaient une taille estimée à un envoi par blocs, pour alimenter des barres de progression. Face à une telle requête, un serveur peut la refuser ou se fier au seul Transfer-Encoding. Dans les deux cas, il doit fermer la connexion après sa réponse, afin d’éviter les attaques que cette ambiguïté rend possibles."
+      },
+      {
+        "heading": "Connexions persistantes et ordre des réponses",
+        "refs": [
+          "source-2abf20091398bdac2a3ca8d7",
+          "source-7ee53fd41c50b90bf3019f5f"
+        ],
+        "text": "En HTTP/1.1, une connexion est persistante par défaut : elle peut servir à plusieurs échanges successifs, ce qui évite d’en ouvrir une nouvelle pour chacun. Le client ou le serveur peut annoncer qu’il va la fermer en envoyant l’option « close » dans le champ Connection. Cette réutilisation suppose que la longueur de chaque message soit connue autrement que par la fermeture. Elle suppose aussi que le corps précédent ait été lu en entier, faute de quoi le reste serait pris pour le message suivant.\n\nLe protocole n’attribue pas d’identifiant aux requêtes. Le client associe donc chaque réponse à sa requête d’après leur ordre sur la connexion. Il peut envoyer plusieurs requêtes sans attendre les réponses, pratique appelée « pipelining », mais le serveur doit répondre dans l’ordre où il les a reçues. Une réponse lente à préparer ou très volumineuse retarde alors les suivantes : c’est le blocage en tête de file.\n\nPour contourner cette attente, les clients ouvrent couramment plusieurs connexions en parallèle vers le même serveur. Ce remède a un coût, car chaque connexion consomme des ressources du serveur."
+      },
+      {
+        "heading": "Attaques nées d’une lecture divergente",
+        "refs": [
+          "source-2abf20091398bdac2a3ca8d7",
+          "source-16bd98104eea20613a526c7e",
+          "source-d8523ac3fcabc601ceacaf76",
+          "source-b38d8bcf87e29f1cca471b58"
+        ],
+        "text": "Un site peut placer devant son serveur un intermédiaire, par exemple pour répartir la charge. Si les deux ne situent pas la fin d’une requête au même endroit, un attaquant peut dissimuler une seconde requête dans un message d’apparence anodine. Cette technique s’appelle la contrebande de requêtes, ou « request smuggling ». Les octets laissés de côté peuvent être rattachés à la requête d’un autre utilisateur, ce qui provoque une réponse inattendue. Si l’intermédiaire conserve des réponses en cache, il peut aussi en associer une à la mauvaise requête et la resservir ensuite.\n\nLe désaccord porte le plus souvent sur la longueur du corps, mais il peut aussi venir de la lecture de la première ligne ou des en-têtes. Les auteurs de l’étude « The HTTP Garden » soulignent que les normes HTTP/1.1 laissent, sauf exceptions, le destinataire libre d’interpréter un message mal formé. Avec leur outil de test, ils disent avoir découvert et signalé plus de 100 défauts de lecture dans des serveurs web répandus. Ils en jugent 39 exploitables, et 68 des défauts signalés avaient été corrigés au moment de leur article. Ces nombres décrivent les logiciels examinés et ne permettent pas d’estimer la part des sites vulnérables.\n\nLe protocole HTTPS protège la confidentialité et l’intégrité des échanges avec le serveur. Selon la société de sécurité PortSwigger, il n’empêche pas pour autant cette attaque. Elle propose notamment de n’employer que HTTP/2 entre l’intermédiaire et le serveur, ou de ne pas réutiliser les connexions qui les relient."
+      },
+      {
+        "heading": "Usage face aux versions plus récentes",
+        "refs": [
+          "source-7ee53fd41c50b90bf3019f5f",
+          "source-f6d4328de9f9bcca6ca3954d"
+        ],
+        "text": "HTTP/2 conserve la sémantique de HTTP, c’est-à-dire le sens des requêtes et des réponses, mais les transmet autrement. Les messages y sont découpés selon un format binaire, et chaque échange dispose de son propre flux au sein d’une connexion partagée. Une réponse bloquée n’empêche donc pas les autres d’avancer à ce niveau. Une attente peut toutefois subsister dans TCP, le protocole de transport sous-jacent.\n\nHTTP/1.1 reste employé à côté des versions plus récentes. Dans les relevés du Web Almanac, publication du projet HTTP Archive, 21 à 22 % des pages d’accueil étaient chargées en HTTP/1.1 en 2024, contre 34 % en 2022. Ces pourcentages concernent le document principal de la page. Pour l’ensemble des requêtes, l’écart est net selon l’hébergement : HTTP/1.1 représentait en 2024 moins de 4 % des requêtes servies par des réseaux de diffusion de contenu, qui relaient les sites à grande échelle, mais jusqu’à 29 % des autres.\n\nCes mesures proviennent de chargements de pages web effectués avec un navigateur au profil vierge. Elles ne renseignent pas sur les échanges HTTP hors de ce cadre, par exemple entre un intermédiaire et le serveur placé derrière lui."
       }
     ],
     "slug": "article-6b1f90003eb9f8a538fadb3c",
@@ -93,19 +136,216 @@
         },
         "title": "RFC Editor, RFC 9112 — HTTP/1.1 · Relevé documentaire du 21 décembre 2026",
         "url": ""
+      },
+      {
+        "edition": "web-16d64ba35f05aa95 · 2026-12-26 · b7b76992d8661781911c5e6f133af735da39a9a4e8c914afcc0342037c1633c6",
+        "id": "source-2abf20091398bdac2a3ca8d7",
+        "locator": "https://datatracker.ietf.org/doc/html/rfc9112.html",
+        "policy": {
+          "attribution": "RFC 9112 - HTTP/1.1 · web-16d64ba35f05aa95 · 2026-12-26 · b7b76992d8661781911c5e6f133af735da39a9a4e8c914afcc0342037c1633c6",
+          "export": true,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "RFC 9112 - HTTP/1.1 · web-16d64ba35f05aa95 · 2026-12-26 · b7b76992d8661781911c5e6f133af735da39a9a4e8c914afcc0342037c1633c6",
+        "url": "https://datatracker.ietf.org/doc/html/rfc9112.html"
+      },
+      {
+        "edition": "web-fa170fd806d767ee · 2026-12-26 · 12c2d7f731cc5cea749c8c0b63c9930629ac60b33ff3df0fb1f4372f855bd70e",
+        "id": "source-d8523ac3fcabc601ceacaf76",
+        "locator": "https://ar5iv.labs.arxiv.org/html/2405.17737",
+        "policy": {
+          "attribution": "[2405.17737] The HTTP Garden: Discovering Parsing Vulnerabilities in HTTP/1.1 Implementations by Differential Fuzzing of Request Streams · web-fa170fd806d767ee · 2026-12-26 · 12c2d7f731cc5cea749c8c0b63c9930629ac60b33ff3df0fb1f4372f855bd70e",
+          "export": true,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "[2405.17737] The HTTP Garden: Discovering Parsing Vulnerabilities in HTTP/1.1 Implementations by Differential Fuzzing of Request Streams · web-fa170fd806d767ee · 2026-12-26 · 12c2d7f731cc5cea749c8c0b63c9930629ac60b33ff3df0fb1f4372f855bd70e",
+        "url": "https://ar5iv.labs.arxiv.org/html/2405.17737"
+      },
+      {
+        "edition": "web-e61513ef7f9b31da · 2026-12-26 · db31a5e09b606b0b655c6a860c8436899a2b0d9311c9cbc4f660a911a928648f",
+        "id": "source-16bd98104eea20613a526c7e",
+        "locator": "https://datatracker.ietf.org/doc/html/rfc9110",
+        "policy": {
+          "attribution": "RFC 9110 - HTTP Semantics · web-e61513ef7f9b31da · 2026-12-26 · db31a5e09b606b0b655c6a860c8436899a2b0d9311c9cbc4f660a911a928648f",
+          "export": true,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "RFC 9110 - HTTP Semantics · web-e61513ef7f9b31da · 2026-12-26 · db31a5e09b606b0b655c6a860c8436899a2b0d9311c9cbc4f660a911a928648f",
+        "url": "https://datatracker.ietf.org/doc/html/rfc9110"
+      },
+      {
+        "edition": "web-f1fb9554a6bf531e · 2026-12-26 · a363a902ff4fac76de77cb4d699026e38fe64ccce4e7713f8cccbc7d16a7f638",
+        "id": "source-7ee53fd41c50b90bf3019f5f",
+        "locator": "https://datatracker.ietf.org/doc/html/rfc9113",
+        "policy": {
+          "attribution": "RFC 9113 - HTTP/2 · web-f1fb9554a6bf531e · 2026-12-26 · a363a902ff4fac76de77cb4d699026e38fe64ccce4e7713f8cccbc7d16a7f638",
+          "export": true,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "RFC 9113 - HTTP/2 · web-f1fb9554a6bf531e · 2026-12-26 · a363a902ff4fac76de77cb4d699026e38fe64ccce4e7713f8cccbc7d16a7f638",
+        "url": "https://datatracker.ietf.org/doc/html/rfc9113"
+      },
+      {
+        "edition": "web-49e62b96a35572cb · 2026-12-26 · 2cb86749bd5205a1fd04c6d778fc4501629acb7492d4ca56551a19385b985c13",
+        "id": "source-b38d8bcf87e29f1cca471b58",
+        "locator": "https://portswigger.net/research/http-desync-attacks-request-smuggling-reborn",
+        "policy": {
+          "attribution": "HTTP Desync Attacks: Request Smuggling Reborn | PortSwigger Research · web-49e62b96a35572cb · 2026-12-26 · 2cb86749bd5205a1fd04c6d778fc4501629acb7492d4ca56551a19385b985c13",
+          "export": true,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "HTTP Desync Attacks: Request Smuggling Reborn | PortSwigger Research · web-49e62b96a35572cb · 2026-12-26 · 2cb86749bd5205a1fd04c6d778fc4501629acb7492d4ca56551a19385b985c13",
+        "url": "https://portswigger.net/research/http-desync-attacks-request-smuggling-reborn"
+      },
+      {
+        "edition": "web-19d300a0621bd180 · 2026-12-26 · d47303db25222eff3a57945feb652d4bf8c6e47bb7e9f25560706461dedaff60",
+        "id": "source-f6d4328de9f9bcca6ca3954d",
+        "locator": "https://almanac.httparchive.org/en/2024/http",
+        "policy": {
+          "attribution": "HTTP | 2024 | The Web Almanac by HTTP Archive · web-19d300a0621bd180 · 2026-12-26 · d47303db25222eff3a57945feb652d4bf8c6e47bb7e9f25560706461dedaff60",
+          "export": true,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "HTTP | 2024 | The Web Almanac by HTTP Archive · web-19d300a0621bd180 · 2026-12-26 · d47303db25222eff3a57945feb652d4bf8c6e47bb7e9f25560706461dedaff60",
+        "url": "https://almanac.httparchive.org/en/2024/http"
       }
     ],
     "title": "RFC 9112 — Structure des messages et connexions en HTTP/1.1",
     "type": "Norme Internet",
     "variants": {}
   },
-  "versions": [],
+  "versions": [
+    {
+      "allowed": true,
+      "facts": [
+        {
+          "id": "measure",
+          "label": "Date de publication",
+          "reason": "",
+          "refs": [
+            "source-0c330075eb1a9cc0f229108d"
+          ],
+          "status": "documented",
+          "value": "juin 2022"
+        }
+      ],
+      "id": "article-6b1f90003eb9f8a538fadb3c",
+      "kind": "subject",
+      "lang": "fr",
+      "lead": "La RFC 9112 définit la forme des requêtes et des réponses HTTP/1.1, leur lecture et la délimitation de leur corps. Elle décrit aussi la gestion des connexions sur lesquelles ces messages circulent.",
+      "leadRefs": [
+        "source-0c330075eb1a9cc0f229108d",
+        "source-3b627a5450580aa8bd3522e7"
+      ],
+      "policy": {
+        "attribution": "RFC 9112 — Structure des messages et connexions en HTTP/1.1",
+        "export": false,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "published": true,
+      "relations": [
+        {
+          "kind": "related_to",
+          "label": "RFC 9110 — Sémantique commune de HTTP",
+          "refs": [
+            "source-0c330075eb1a9cc0f229108d",
+            "source-3b627a5450580aa8bd3522e7"
+          ],
+          "target": "article-4edb8873ee9bffdd431e287d"
+        }
+      ],
+      "revision": 1,
+      "sections": [
+        {
+          "heading": "Place dans la famille HTTP",
+          "id": "sec-1",
+          "refs": [
+            "source-0c330075eb1a9cc0f229108d",
+            "source-3b627a5450580aa8bd3522e7"
+          ],
+          "text": "La norme STD 99 remplace les dispositions de la RFC 7230 sur les messages et les connexions HTTP/1.1. La RFC 9110 reprend le reste de la RFC 7230 et définit la sémantique commune, tandis que la RFC 9111 traite de la mise en cache."
+        },
+        {
+          "heading": "Transmission d’un corps de taille inconnue",
+          "id": "sec-2",
+          "refs": [
+            "source-0c330075eb1a9cc0f229108d",
+            "source-3b627a5450580aa8bd3522e7"
+          ],
+          "text": "Le codage de transfert chunked permet d’envoyer un corps dont la taille totale est inconnue au départ en une suite de blocs, chacun précédé de sa longueur en octets écrite en hexadécimal. Un bloc de longueur zéro signale la fin des données, après quoi peuvent venir des champs de fin de message, puis une ligne vide. Le destinataire peut ainsi reconnaître la fin du message sur une connexion qui reste ouverte."
+        }
+      ],
+      "slug": "article-6b1f90003eb9f8a538fadb3c",
+      "sources": [
+        {
+          "edition": "Relevé documentaire du 21 décembre 2026",
+          "id": "source-0c330075eb1a9cc0f229108d",
+          "locator": "https://www.rfc-editor.org/rfc/rfc9112.txt — En-tête, résumé, § 1 et § 13.1",
+          "policy": {
+            "attribution": "RFC Editor, RFC 9112 — HTTP/1.1 · Relevé documentaire du 21 décembre 2026",
+            "export": false,
+            "quote": false,
+            "read": true,
+            "reference": true,
+            "revoked": false
+          },
+          "title": "RFC Editor, RFC 9112 — HTTP/1.1 · Relevé documentaire du 21 décembre 2026",
+          "url": ""
+        },
+        {
+          "edition": "Relevé documentaire du 21 décembre 2026",
+          "id": "source-3b627a5450580aa8bd3522e7",
+          "locator": "https://www.rfc-editor.org/rfc/rfc9112.txt — § 7.1, description et grammaire de chunked",
+          "policy": {
+            "attribution": "RFC Editor, RFC 9112 — HTTP/1.1 · Relevé documentaire du 21 décembre 2026",
+            "export": false,
+            "quote": false,
+            "read": true,
+            "reference": true,
+            "revoked": false
+          },
+          "title": "RFC Editor, RFC 9112 — HTTP/1.1 · Relevé documentaire du 21 décembre 2026",
+          "url": ""
+        }
+      ],
+      "title": "RFC 9112 — Structure des messages et connexions en HTTP/1.1",
+      "type": "Norme Internet",
+      "variants": {}
+    }
+  ],
   "history": [
     {
       "at": "2026-12-21T14:07:47+00:00",
       "id": "article-6b1f90003eb9f8a538fadb3c",
       "op": "correct",
       "revision": 1
+    },
+    {
+      "at": "2026-12-26T11:52:00+00:00",
+      "id": "article-6b1f90003eb9f8a538fadb3c",
+      "op": "correct",
+      "revision": 2
     }
   ]
 }
