@@ -1,0 +1,225 @@
+{
+  "article": {
+    "allowed": true,
+    "facts": [],
+    "id": "article-5de570dd7ee9a22e97a244f3",
+    "kind": "subject",
+    "lang": "fr",
+    "lead": "Internet est un système mondial qui relie entre eux des réseaux informatiques indépendants. Des règles techniques communes, la famille de protocoles TCP/IP, permettent à leurs machines d'échanger des données. Il sert de support à de nombreux services, dont le courrier électronique, le transfert de fichiers et le Web, avec lequel on le confond souvent. Il est issu de recherches américaines sur les réseaux d'ordinateurs, dont ARPANET, mis en service en 1969, fut la réalisation pionnière. Il relie aujourd'hui une grande partie de l'humanité : selon l'Union internationale des télécommunications (UIT), agence des Nations unies, environ 6 milliards de personnes l'utilisaient en 2025, soit à peu près les trois quarts de la population mondiale. L'accès reste toutefois très inégal, et le réseau peut être perturbé par des dégâts matériels, des erreurs, des attaques ou des coupures décidées par des autorités.",
+    "leadRefs": [
+      "source-4ecd0d75ccb3977a615c04b7",
+      "source-47bbc495241c49d19553349d",
+      "source-60937c52b0012e1bf8375471",
+      "source-b4e02acd9ca2e1bff1e3bf2b",
+      "source-19800c08c852b6cd9f748849"
+    ],
+    "policy": {
+      "attribution": "Internet",
+      "export": true,
+      "quote": false,
+      "read": true,
+      "reference": true,
+      "revoked": false
+    },
+    "published": true,
+    "relations": [],
+    "revision": 1,
+    "sections": [
+      {
+        "heading": "Une définition technique",
+        "refs": [
+          "source-4ecd0d75ccb3977a615c04b7"
+        ],
+        "text": "Le 24 octobre 1995, le Federal Networking Council, un organisme fédéral américain, a adopté à l'unanimité une définition d'Internet. Elle repose sur trois critères. Le premier est un espace d'adresses unique à l'échelle mondiale, fondé sur le protocole Internet, ou IP : c'est lui qui relie logiquement l'ensemble. Le deuxième est la capacité de communiquer au moyen de TCP/IP, de ses évolutions ou d'autres protocoles compatibles avec IP. Le troisième est l'existence de services, publics ou privés, qui s'appuient sur cette infrastructure.\n\nCette définition distingue le réseau de ce qu'il transporte. Un protocole est un ensemble de règles que les machines suivent pour se comprendre. Le Web, la messagerie ou le transfert de fichiers sont des services qui utilisent Internet, et non Internet lui-même.\n\nLe principe fondateur est celui de l'architecture ouverte. Chaque réseau peut choisir sa propre technologie, par exemple une liaison par satellite ou par radio, puis se raccorder aux autres grâce à des règles communes. Internet n'a pas été conçu pour une seule application : il fournit une base générale sur laquelle de nouveaux usages peuvent apparaître."
+      },
+      {
+        "heading": "La circulation des paquets",
+        "refs": [
+          "source-4ecd0d75ccb3977a615c04b7"
+        ],
+        "text": "Dans un réseau à commutation de circuits, comme le téléphone classique, une communication emprunte un circuit établi de bout en bout. Internet utilise au contraire la commutation de paquets : les données circulent sous forme de petits blocs, les paquets, acheminés individuellement.\n\nLe travail est réparti entre plusieurs protocoles. IP se charge seulement de l'adressage et de l'acheminement de chaque paquet. Il ne garantit pas que tous arrivent. TCP, le protocole de contrôle de transmission, ajoute notamment la régulation du débit et la récupération des paquets perdus, ce qui convient bien au transfert de fichiers.\n\nCette correction n'est pas toujours souhaitable. Dans les années 1970, des essais de transmission de la voix ont montré qu'il valait parfois mieux laisser l'application gérer elle-même les pertes. TCP, d'abord conçu comme un protocole unique, a donc été séparé d'IP. Un autre protocole, UDP, a été ajouté pour les applications qui veulent utiliser directement le service de base d'IP, sans les fonctions de TCP."
+      },
+      {
+        "heading": "Les noms, les routes et les normes",
+        "refs": [
+          "source-4ecd0d75ccb3977a615c04b7",
+          "source-b4e02acd9ca2e1bff1e3bf2b",
+          "source-0afbe08303f839d31479b693"
+        ],
+        "text": "Les machines s'identifient par des adresses numériques, peu commodes à retenir. On leur a donc associé des noms. Au début, un seul tableau suffisait à les recenser. La multiplication des réseaux gérés indépendamment a rendu cette méthode impraticable, et Paul Mockapetris a inventé le système de noms de domaine, ou DNS. Ce mécanisme réparti entre de nombreuses machines traduit un nom hiérarchisé en adresse Internet.\n\nIl faut ensuite trouver un chemin vers cette adresse. Les routeurs, appareils qui orientent les paquets, suivaient à l'origine une méthode unique. Avec la croissance du réseau, le routage a été organisé en niveaux : un protocole à l'intérieur de chaque région du réseau, un autre entre les régions.\n\nAujourd'hui, le protocole BGP achemine le trafic entre plus de 80 000 « systèmes autonomes », selon une synthèse scientifique portant sur sa sécurité. Ce terme désigne les réseaux entre lesquels s'effectue ce routage. Ce nombre pourrait être plus élevé si l'on comptait aussi les systèmes privés et réservés.\n\nCes règles communes doivent être rédigées et mises à jour. L'IETF (Internet Engineering Task Force), fondée en 1986, se présente comme le principal organisme de normalisation d'Internet. Ses documents techniques portent notamment sur l'adressage, le routage et le transport des données. Toute personne intéressée peut participer à ses travaux. Ses normes sont d'application volontaire, mais souvent adoptées par les opérateurs de réseaux et les fabricants d'équipements. L'IETF précise qu'elle ne contrôle pas Internet.\n\nLa coordination de l'ensemble est aussi une question politique et économique. Dans leur récit, écrit après octobre 1995, des pionniers d'Internet évoquaient déjà des débats sur le contrôle des noms de domaine et sur la forme des futures adresses. Ce témoignage ancien ne permet pas de décrire la gestion actuelle des noms et des adresses."
+      },
+      {
+        "heading": "Les câbles sous la mer",
+        "refs": [
+          "source-60937c52b0012e1bf8375471",
+          "source-a389a8d43ae760021dbb8161"
+        ],
+        "text": "Internet dépend d'équipements bien matériels. Plus de 1,7 million de kilomètres de câbles à fibre optique en service traversent les fonds marins. Une étude consacrée aux volcans et aux câbles sous-marins indique qu'ils transportent plus de 99 % du trafic mondial de données numériques, en s'appuyant sur la société spécialisée TeleGeography. Elle explique cette prédominance par la capacité limitée des satellites. Ce chiffre ne doit pas être lu comme la part de tous les échanges : TeleGeography compare les câbles aux satellites pour le trafic international, et l'étude ne dit pas si les échanges internes à un pays sont comptés.\n\nLes territoires insulaires isolés sont particulièrement exposés. En janvier 2022, l'éruption du volcan Hunga, aux Tonga, a déclenché de puissants écoulements de sédiments au fond de l'océan. Ils ont endommagé les deux câbles sous-marins reliés au pays, dont son unique câble international. Les Tonga ont été coupées des communications numériques mondiales au moment où il fallait organiser les secours. Les entreprises ne pouvaient plus effectuer leurs transactions, et les envois d'argent depuis l'étranger, essentiels à l'économie, se sont interrompus.\n\nCet exemple montre les conséquences d'une dépendance à une seule liaison. Il ne renseigne pas sur les causes les plus courantes des pannes, car l'étude porte uniquement sur les dommages liés aux volcans. Selon TeleGeography, les deux tiers des pannes de câbles viennent d'accidents, comme ceux que provoquent les bateaux de pêche ou les ancres traînées par des navires. Des phénomènes naturels, dont les séismes, et plus rarement des défaillances de composants en causent aussi.\n\nToujours selon cette société, la plupart des entreprises qui utilisent les câbles répartissent leurs capacités entre plusieurs d'entre eux. Si l'un se rompt, leurs réseaux continuent de fonctionner grâce aux autres pendant la réparation. Là où cette solution manque, les satellites et les liaisons par micro-ondes peuvent servir de secours, mais ils n'acheminent qu'une petite partie du trafic habituel des câbles."
+      },
+      {
+        "heading": "Des laboratoires au réseau mondial",
+        "refs": [
+          "source-4ecd0d75ccb3977a615c04b7"
+        ],
+        "text": "L'histoire résumée ici suit surtout le récit de plusieurs acteurs du projet. Il offre un témoignage direct, mais aussi un point de vue centré sur les équipes américaines auxquelles ils ont participé.\n\nCe récit situe en juillet 1961 le premier article sur la théorie de la commutation de paquets, publié par Leonard Kleinrock. En 1965, une liaison téléphonique entre un ordinateur du Massachusetts et un autre de Californie a montré que des machines éloignées pouvaient travailler ensemble, mais que le réseau téléphonique à circuits s'y prêtait mal.\n\nEn septembre 1969, l'université de Californie à Los Angeles est devenue le premier nœud d'ARPANET, réseau pionnier de la commutation de paquets. À la fin de l'année, quatre ordinateurs y étaient reliés. ARPANET n'était pas encore Internet : il constituait un seul réseau, dont le protocole initial, NCP, ne permettait pas d'atteindre des machines situées au-delà. Robert Kahn a donc décidé d'élaborer un nouveau protocole, adapté à des réseaux différents. Son travail avec Vinton Cerf a conduit à TCP/IP.\n\nLe 1er janvier 1983, les machines d'ARPANET ont dû passer ensemble de NCP à TCP/IP, une étape majeure vers l'Internet actuel. L'intégration de ces protocoles au système Unix de Berkeley, très utilisé par les chercheurs en informatique, a aussi favorisé leur diffusion. Le programme public américain NSFNET, doté de 200 millions de dollars entre 1986 et 1995, y a également contribué. Lorsque ARPANET a été mis hors service, en 1990, TCP/IP avait déjà supplanté ou marginalisé la plupart des autres protocoles de réseaux à grande distance."
+      },
+      {
+        "heading": "Du courrier électronique au Web",
+        "refs": [
+          "source-4ecd0d75ccb3977a615c04b7",
+          "source-202e367a10ea73cadda1f426"
+        ],
+        "text": "L'une des grandes motivations des premiers réseaux était de partager des ordinateurs coûteux. On s'y connectait à distance et l'on échangeait des fichiers. Selon les pionniers d'Internet, c'est pourtant le courrier électronique qui a sans doute eu le plus d'effet parmi les innovations de cette époque, en changeant la manière de collaborer.\n\nLe Web est arrivé plus tard. Le Britannique Tim Berners-Lee l'a proposé en mars 1989 au CERN, le laboratoire européen de physique des particules, pour faciliter le partage d'informations entre scientifiques. Il s'agit d'un ensemble de documents reliés par des liens et consultés à l'aide d'un navigateur. Le premier serveur et le premier navigateur fonctionnaient à la fin de 1990. Le logiciel a été annoncé sur des forums d'Internet en août 1991.\n\nEn 1993, deux événements ont marqué son essor. Le navigateur Mosaic, facile à utiliser, a été diffusé sur les ordinateurs courants, avec un effet immédiat selon le CERN. Le 30 avril, le CERN a rendu le code source du Web disponible sans redevance. À la fin de cette année-là, plus de 500 serveurs étaient connus, mais le Web ne représentait encore que 1 % du trafic d'Internet. À la fin de 1994, toujours selon le CERN, le Web comptait dans son ensemble 10 000 serveurs, dont 2000 commerciaux, et 10 millions d'utilisateurs.\n\nCes chiffres décrivent les débuts du Web. Ils ne permettent pas d'estimer sa part dans le trafic actuel."
+      },
+      {
+        "heading": "Un accès encore inégal",
+        "refs": [
+          "source-47bbc495241c49d19553349d"
+        ],
+        "text": "D'après les estimations publiées par l'UIT en novembre 2025, le nombre d'internautes a augmenté de plus de 240 millions en un an. Pourtant, 2,2 milliards de personnes restaient hors ligne, contre 2,3 milliards en 2024 selon une estimation révisée.\n\nÊtre connecté ne signifie pas disposer du même service. La 5G, génération avancée de réseaux mobiles, couvrait en 2025 environ 55 % de la population mondiale. Cette proportion atteignait 84 % dans les pays à revenu élevé, mais seulement 4 % dans les pays à faible revenu. Il s'agit de la population couverte par le réseau, et non du nombre de personnes qui l'utilisent. Un utilisateur type d'un pays à revenu élevé produisait aussi près de huit fois plus de données mobiles que celui d'un pays à faible revenu.\n\nLa présence d'un réseau ne suffit pas. Le prix médian d'un forfait mobile de données seules, sans appels, a baissé dans le monde, mais l'accès demeurait trop cher dans environ 60 % des pays à revenu faible ou intermédiaire. Les compétences comptent également : selon l'UIT, la plupart des internautes possèdent des bases, tandis que la sécurité en ligne, la résolution de problèmes et la création de contenus progressent plus lentement."
+      },
+      {
+        "heading": "Attaques, erreurs et coupures",
+        "refs": [
+          "source-b4e02acd9ca2e1bff1e3bf2b",
+          "source-19800c08c852b6cd9f748849"
+        ],
+        "text": "La sécurité des échanges entre réseaux n'était pas la priorité des concepteurs d'Internet, et BGP reste vulnérable. Un réseau peut annoncer à tort qu'un groupe d'adresses lui appartient. D'autres routeurs risquent alors de lui envoyer des données destinées au véritable titulaire. Un tel détournement peut servir à espionner le trafic, à le modifier ou à le faire disparaître.\n\nTous les incidents de routage ne sont pas des attaques. Certains viennent d'une mauvaise configuration, d'autres d'une catastrophe naturelle ou d'une panne d'électricité. En 2023, un incident lié à BGP chez l'opérateur australien Optus a touché des services essentiels et des services d'urgence.\n\nD'autres interruptions sont décidées par des autorités. Dans un rapport publié le 31 mars 2026, l'organisation de défense des droits Access Now et la coalition #KeepItOn ont recensé au moins 313 coupures délibérées dans 52 pays en 2025, le total le plus élevé de leurs relevés. Elles les relient notamment à des conflits et à des crises humanitaires, et dénoncent leurs effets sur l'information, l'éducation et l'accès aux secours. Ce décompte provient d'organisations militantes. Il indique un nombre minimal de coupures, mais ne mesure à lui seul ni leur durée ni le nombre de personnes touchées."
+      }
+    ],
+    "slug": "article-5de570dd7ee9a22e97a244f3",
+    "sources": [
+      {
+        "edition": "web-734ba70a61c4731c · 2026-12-26 · fe933746b35f4c137c56598036aff3d3e1f59837b36c32e48ca21792597bf6cf",
+        "id": "source-4ecd0d75ccb3977a615c04b7",
+        "locator": "https://www.cs.columbia.edu/~hchang/cs4119/supplemental/history.htm",
+        "policy": {
+          "attribution": "Internet Society (ISOC) All About the Internet: A Brief History of the Internet · web-734ba70a61c4731c · 2026-12-26 · fe933746b35f4c137c56598036aff3d3e1f59837b36c32e48ca21792597bf6cf",
+          "export": true,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "Internet Society (ISOC) All About the Internet: A Brief History of the Internet · web-734ba70a61c4731c · 2026-12-26 · fe933746b35f4c137c56598036aff3d3e1f59837b36c32e48ca21792597bf6cf",
+        "url": ""
+      },
+      {
+        "edition": "web-450e7a0e314fb6ae · 2026-12-26 · f640663a16ee5c79f76ba345d271dff57d579961956b4a9feeb4ecc8bab0d9e1",
+        "id": "source-47bbc495241c49d19553349d",
+        "locator": "https://www.eurekalert.org/news-releases/1106204",
+        "policy": {
+          "attribution": "Global number of Internet users increases, but disparities deepen key digital divides | EurekAlert! · web-450e7a0e314fb6ae · 2026-12-26 · f640663a16ee5c79f76ba345d271dff57d579961956b4a9feeb4ecc8bab0d9e1",
+          "export": true,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "Global number of Internet users increases, but disparities deepen key digital divides | EurekAlert! · web-450e7a0e314fb6ae · 2026-12-26 · f640663a16ee5c79f76ba345d271dff57d579961956b4a9feeb4ecc8bab0d9e1",
+        "url": ""
+      },
+      {
+        "edition": "PMC12133983 · 2026-12-26 · ad0d61775295f56884c0b6a733a22d0f4e23139b12ba5c3c1b096a20fc77ad7e",
+        "id": "source-60937c52b0012e1bf8375471",
+        "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12133983.1/PMC12133983.1.xml",
+        "policy": {
+          "attribution": "Volcanic eruptions and the global subsea telecommunications network · PMC12133983 · 2026-12-26 · ad0d61775295f56884c0b6a733a22d0f4e23139b12ba5c3c1b096a20fc77ad7e",
+          "export": true,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "Volcanic eruptions and the global subsea telecommunications network · PMC12133983 · 2026-12-26 · ad0d61775295f56884c0b6a733a22d0f4e23139b12ba5c3c1b096a20fc77ad7e",
+        "url": ""
+      },
+      {
+        "edition": "PMC11479385 · 2026-12-26 · a1fb83fce0dbef3e39670877cfa5637c3ee263672eadf70cc0d734f9bb829307",
+        "id": "source-b4e02acd9ca2e1bff1e3bf2b",
+        "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11479385.1/PMC11479385.1.xml",
+        "policy": {
+          "attribution": "A Survey of Advanced Border Gateway Protocol Attack Detection Techniques · PMC11479385 · 2026-12-26 · a1fb83fce0dbef3e39670877cfa5637c3ee263672eadf70cc0d734f9bb829307",
+          "export": true,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "A Survey of Advanced Border Gateway Protocol Attack Detection Techniques · PMC11479385 · 2026-12-26 · a1fb83fce0dbef3e39670877cfa5637c3ee263672eadf70cc0d734f9bb829307",
+        "url": ""
+      },
+      {
+        "edition": "web-694dfc44622ac959 · 2026-12-26 · 42bcfaba2590301c3bc9ed9b4a3e08d0dfb467e1e93438ea63b2fbb2d2b4c810",
+        "id": "source-19800c08c852b6cd9f748849",
+        "locator": "https://www.scoop.co.nz/stories/WO2603/S00288/rising-and-resisting-in-the-darkness-internet-shutdowns-in-2025.htm",
+        "policy": {
+          "attribution": "Rising And Resisting In The Darkness: Internet Shutdowns In 2025 | Scoop News · web-694dfc44622ac959 · 2026-12-26 · 42bcfaba2590301c3bc9ed9b4a3e08d0dfb467e1e93438ea63b2fbb2d2b4c810",
+          "export": true,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "Rising And Resisting In The Darkness: Internet Shutdowns In 2025 | Scoop News · web-694dfc44622ac959 · 2026-12-26 · 42bcfaba2590301c3bc9ed9b4a3e08d0dfb467e1e93438ea63b2fbb2d2b4c810",
+        "url": ""
+      },
+      {
+        "edition": "web-49d79ef0c347a327 · 2026-12-26 · 3a4cfd3363bdf9bfd8d37bd554d6ed32b98960287b8f91195a45e694c86c5cb3",
+        "id": "source-0afbe08303f839d31479b693",
+        "locator": "https://www.ietf.org/about/introduction/",
+        "policy": {
+          "attribution": "IETF | Introduction · web-49d79ef0c347a327 · 2026-12-26 · 3a4cfd3363bdf9bfd8d37bd554d6ed32b98960287b8f91195a45e694c86c5cb3",
+          "export": true,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "IETF | Introduction · web-49d79ef0c347a327 · 2026-12-26 · 3a4cfd3363bdf9bfd8d37bd554d6ed32b98960287b8f91195a45e694c86c5cb3",
+        "url": ""
+      },
+      {
+        "edition": "web-ec22157350fbccf7 · 2026-12-26 · 11b7f90975c36341f31763ba658ba787da028d1f79dab554938acd06351ad8f6",
+        "id": "source-a389a8d43ae760021dbb8161",
+        "locator": "https://www2.telegeography.com/submarine-cable-faqs-frequently-asked-questions",
+        "policy": {
+          "attribution": "Submarine Cable FAQs · web-ec22157350fbccf7 · 2026-12-26 · 11b7f90975c36341f31763ba658ba787da028d1f79dab554938acd06351ad8f6",
+          "export": true,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "Submarine Cable FAQs · web-ec22157350fbccf7 · 2026-12-26 · 11b7f90975c36341f31763ba658ba787da028d1f79dab554938acd06351ad8f6",
+        "url": ""
+      },
+      {
+        "edition": "web-0a8cd50c84d02957 · 2026-12-26 · 7e7e7b417d16eceb37232f0d2f8077285e9c513ae9f598675a27c2e7927277e9",
+        "id": "source-202e367a10ea73cadda1f426",
+        "locator": "https://home.cern/science/computing/the-birth-of-the-web/short-history-web/",
+        "policy": {
+          "attribution": "A short history of the Web – Home | CERN · web-0a8cd50c84d02957 · 2026-12-26 · 7e7e7b417d16eceb37232f0d2f8077285e9c513ae9f598675a27c2e7927277e9",
+          "export": true,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "A short history of the Web – Home | CERN · web-0a8cd50c84d02957 · 2026-12-26 · 7e7e7b417d16eceb37232f0d2f8077285e9c513ae9f598675a27c2e7927277e9",
+        "url": ""
+      }
+    ],
+    "title": "Internet",
+    "type": "Article"
+  },
+  "history": [
+    {
+      "at": "2026-12-26T16:12:19+00:00",
+      "id": "article-5de570dd7ee9a22e97a244f3",
+      "op": "correct",
+      "revision": 1
+    }
+  ],
+  "versions": []
+}
