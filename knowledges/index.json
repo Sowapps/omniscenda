@@ -1363,6 +1363,16 @@
       ]
     ],
     [
+      "secheresse",
+      "article-0fd8c78cb3275b0949081d5e",
+      "article-0fd8c78cb3275b0949081d5e.json",
+      [
+        "article",
+        "history",
+        "versions"
+      ]
+    ],
+    [
       "sismometre",
       "article-192042714ccef614f72bd932",
       "article-192042714ccef614f72bd932.json",
@@ -1807,6 +1817,7 @@
     "article-0cf85dffe244a90a5fd609c5": "mathematiques/statistiques",
     "article-0e3b0e1296a45ad6c405d789": "informatique/rfc",
     "article-0e633c0763bd932242009373": "philosophie/epistemologie",
+    "article-0fd8c78cb3275b0949081d5e": "climat/risques",
     "article-10754f7e53ff190f792e61bb": "geographie/montagnes",
     "article-122d34af10005ee3c924f384": "mathematiques/geometrie",
     "article-15a885479a7fa3ed552e7d6b": "climat/systeme-climatique",

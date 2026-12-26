@@ -1,0 +1,198 @@
+{
+  "allowed": true,
+  "facts": [],
+  "id": "article-0fd8c78cb3275b0949081d5e",
+  "kind": "subject",
+  "lang": "fr",
+  "lead": "La sécheresse est une période prolongée de manque d'eau, liée à des précipitations inférieures à ce qui est habituel dans une région donnée. Elle peut survenir partout dans le monde et s'installe lentement. Elle atteint d'abord les sols, puis souvent, avec retard, les cours d'eau, les réservoirs et les nappes souterraines. La chaleur peut l'aggraver en accélérant l'évaporation, et des prélèvements excessifs peuvent accentuer la pénurie. Ses effets touchent la végétation, l'agriculture, la santé, l'énergie et l'économie. L'Organisation mondiale de la santé (OMS) estime que 55 millions de personnes sont concernées chaque année.",
+  "leadRefs": [
+    "source-01eb01dfe0b7e8ff28df436d",
+    "source-341d67cd53efd881608c5b13",
+    "source-459e1dc2ed9faeb478f74705"
+  ],
+  "policy": {
+    "attribution": "Sécheresse",
+    "export": true,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "relations": [],
+  "revision": 1,
+  "sections": [
+    {
+      "heading": "Un manque relatif, plusieurs définitions",
+      "refs": [
+        "source-341d67cd53efd881608c5b13"
+      ],
+      "text": "Il n'existe pas de définition unique de la sécheresse. Selon l'université du Nebraska, des recherches menées au début des années 1980 en avaient relevé plus de 150, qui variaient selon les régions, les besoins et les disciplines. En 1985, les chercheurs Wilhite et Glantz les ont regroupées en quatre approches, toujours présentées par cette université.\n\nLa sécheresse météorologique se définit le plus souvent par l'ampleur du déficit de pluie, comparé à une moyenne ou à une situation dite normale, et par sa durée. La sécheresse agricole relie ce déficit à ses effets sur les cultures, notamment par le manque d'eau dans le sol. La sécheresse hydrologique concerne les cours d'eau, les lacs, les réservoirs et les eaux souterraines. La sécheresse socioéconomique apparaît lorsque la demande d'un bien, comme l'eau, le fourrage ou l'électricité hydraulique, dépasse l'offre à cause d'un manque d'eau lié au temps qu'il fait.\n\nLe point de comparaison est donc local. Compter les jours presque sans pluie n'a de sens que là où il pleut toute l'année, comme à Londres ou à Manaus, au Brésil. À Darwin, dans le nord de l'Australie, les longues périodes sans pluie sont courantes, car les précipitations y sont saisonnières. Elles ne suffisent pas à y signaler une sécheresse."
+    },
+    {
+      "heading": "Du déficit de pluie aux nappes",
+      "refs": [
+        "source-341d67cd53efd881608c5b13",
+        "source-459e1dc2ed9faeb478f74705"
+      ],
+      "text": "Le manque de précipitations, pluie ou neige, est le point de départ habituel. Ses conséquences se propagent ensuite à des vitesses différentes. L'humidité du sol peut baisser rapidement, ce que les agriculteurs remarquent presque aussitôt. Le niveau des réservoirs peut, lui, ne gêner la production hydroélectrique ou les loisirs que de nombreux mois plus tard. La sécheresse hydrologique est ainsi généralement décalée par rapport aux sécheresses météorologique et agricole.\n\nLa saison compte aussi. Le ministère français chargé de l'écologie explique que les nappes phréatiques, des réserves d'eau souterraines, se remplissent d'habitude en hiver et au printemps. Un manque de pluie à ce moment empêche leur bonne recharge. Après avril, l'eau de pluie est surtout absorbée par les plantes en pleine croissance ou s'évapore. Des températures élevées dessèchent encore les sols. Ce calendrier décrit la situation française et ne vaut pas pour tous les climats.\n\nLe ministère ajoute qu'une utilisation trop intensive ou inadaptée de l'eau disponible peut également conduire à une sécheresse. Une même absence de pluie n'a donc pas partout les mêmes suites : elles dépendent aussi de l'eau stockée et de celle que l'on prélève."
+    },
+    {
+      "heading": "Suivre un phénomène diffus",
+      "refs": [
+        "source-459e1dc2ed9faeb478f74705",
+        "source-384fbd0689c469cb635ee9e1"
+      ],
+      "text": "Aucune mesure ne résume à elle seule une sécheresse. En France, un bulletin mensuel de situation hydrologique rassemble plusieurs indicateurs : les pluies efficaces, le débit des cours d'eau, le niveau des nappes et le remplissage des barrages-réservoirs. Les pluies efficaces sont la part des précipitations qui reste disponible pour l'écoulement et la recharge des nappes, une fois l'évaporation et la consommation des plantes déduites.\n\nL'eau contenue dans le sol est plus difficile à connaître. Une étude parue en 2024 dans la revue Earth System Dynamics souligne que, dans la zone occupée par les racines, les observations directes se limitent à quelques centaines de stations. Les chercheurs utilisent donc aussi des modèles alimentés par des données météorologiques, et les estimations par satellite ont leurs propres limites. Les produits ainsi obtenus ne s'accordent pas toujours. Dans cette étude, l'un d'eux fait apparaître une tendance de long terme à l'assèchement des sols en été environ deux décennies plus tôt que d'autres. Ce désaccord porte sur une évolution lente du climat, et non sur le début d'une sécheresse particulière."
+    },
+    {
+      "heading": "Cultures, prairies et forêts",
+      "refs": [
+        "source-341d67cd53efd881608c5b13",
+        "source-93ff5eaa48c67e7bfe90590f"
+      ],
+      "text": "Pour une plante cultivée, le moment du manque compte, et pas seulement son ampleur. Une terre trop sèche en surface lors du semis peut gêner la germination et réduire la récolte. Si la surface est assez humide au début, un manque d'eau plus en profondeur peut rester sans effet sur le rendement, à condition que l'eau revienne ensuite.\n\nLes milieux ne réagissent pas tous de la même façon. Une étude publiée en 2020 dans la revue Biogeosciences a comparé, par satellite, l'état de la végétation européenne lors des sécheresses très chaudes de 2003 et de 2018. Au plus fort de chaque épisode, les effets négatifs touchaient en juillet 2018 une surface 1,5 fois plus grande qu'en août 2003. En 2018, le nord et le centre de l'Europe étaient très secs et chauds, alors qu'une grande partie de la région méditerranéenne était plus fraîche et plus humide que d'habitude.\n\nLors des deux épisodes, les prairies et les terres cultivées se sont montrées plus sensibles que les forêts. Selon les auteurs, cela tient probablement au climat plus tempéré des sous-bois et à des racines souvent plus profondes. Les forêts ne sont pas épargnées pour autant : des sécheresses chaudes antérieures ont accru la mortalité des arbres. Ces images mesurent surtout la verdure des plantes. Elles ne donnent pas directement les pertes de récolte ni le nombre d'arbres morts."
+    },
+    {
+      "heading": "Santé, alimentation et économie",
+      "refs": [
+        "source-01eb01dfe0b7e8ff28df436d",
+        "source-341d67cd53efd881608c5b13"
+      ],
+      "text": "L'OMS présente la sécheresse comme le danger le plus grave pour le bétail et les cultures dans presque toutes les régions du monde. Les pénuries d'eau et de nourriture qu'elle provoque peuvent accroître le risque de maladie et de décès. Le manque d'eau pour boire, cuisiner et assurer l'hygiène peut favoriser des épidémies. Une sécheresse grave rend aussi plus probables les feux de végétation et les tempêtes de poussière, dangereux pour les personnes atteintes de maladies pulmonaires ou cardiaques.\n\nLes effets sur la production alimentaire peuvent durer bien après la fin de la sécheresse. Celle-ci peut également pousser des habitants à partir. L'OMS avance que jusqu'à 700 millions de personnes risquent d'être déplacées de ce fait d'ici à 2030. Il s'agit d'une population exposée à ce risque, et non d'un nombre de départs constatés.\n\nL'énergie peut être atteinte à son tour. En Uruguay, en 1988-89, la sécheresse a fortement réduit la production hydroélectrique, qui dépendait du débit des cours d'eau plutôt que de réserves. Le pays a dû recourir à du pétrole importé, plus cher, et imposer des économies d'énergie. Quand l'eau stockée se raréfie, la concurrence augmente entre l'irrigation, la navigation, l'électricité, les loisirs et les milieux naturels."
+    },
+    {
+      "heading": "Le Sahel et l'influence des océans",
+      "refs": [
+        "source-49f6e330d766e80f1a055aab"
+      ],
+      "text": "Le Sahel, vaste région semi-aride située au sud du Sahara, dépend des pluies de mousson, qui tombent de juillet à septembre. Il a connu dans la seconde moitié du XXe siècle un fort assèchement, qui a conduit à des sécheresses dévastatrices dans les années 1970 et 1980. L'agence américaine d'observation océanique et atmosphérique, la NOAA, leur attribue une famine étendue et la mort de plus d'un million de personnes. Elle ne précise pas comment ce bilan a été établi, ni la part des causes politiques ou économiques de la famine.\n\nDans un compte rendu déjà ancien, la NOAA décrit comment certains de ses chercheurs et un collègue du centre américain de recherche atmosphérique ont tenté de reproduire cette évolution. Ils ont fourni à cinq modèles climatiques 50 ans de températures observées à la surface des mers. Les 80 simulations ont toutes abouti à un assèchement du Sahel et du sud de l'Afrique. Pour le Sahel, d'autres expériences le relient à un refroidissement de l'Atlantique tropical au nord de l'équateur, par rapport au réchauffement de sa partie sud.\n\nLa NOAA en concluait alors que l'océan avait entièrement déterminé la tendance. Cette conclusion est celle d'une seule équipe et repose sur des modèles. Elle ne suffit pas à établir l'état actuel des connaissances. L'exemple suggère cependant que l'origine d'une sécheresse peut se trouver loin des terres touchées."
+    },
+    {
+      "heading": "L'empreinte du réchauffement",
+      "refs": [
+        "source-384fbd0689c469cb635ee9e1",
+        "source-83c320932d0be0d3fd1896fd"
+      ],
+      "text": "Un climat plus chaud peut assécher les sols même sans baisse nette des pluies. L'étude parue en 2024 dans Earth System Dynamics l'a examiné pour l'été 2022, marqué par un grave déficit d'eau dans les sols d'Europe occidentale et centrale. Selon ses auteurs, une telle sécheresse y est attendue environ une fois tous les 20 ans dans le climat actuel, contre à peu près une fois par siècle avant l'ère industrielle. Avec un réchauffement mondial de 2 °C par rapport à cette époque, elle reviendrait environ tous les 10 ans.\n\nLes auteurs attribuent surtout cette tendance à la hausse des températures, car aucune évolution claire n'apparaît pour les précipitations. Le manque de pluie a bien contribué à l'épisode de 2022, mais ils y voient principalement un effet de la variabilité naturelle. Ils jugent probable que le changement climatique d'origine humaine ait favorisé cet épisode en Europe, sans pouvoir exclure un effet nul, voire inverse, tant les incertitudes sont grandes.\n\nLa même étude trouve un effet du réchauffement encore plus marqué en moyenne sur l'ensemble des terres de l'hémisphère Nord situées hors des tropiques. Une sécheresse estivale des sols comme celle de 2022 y serait devenue au moins 20 fois plus probable qu'avant l'ère industrielle. Les auteurs invitent toutefois à la prudence, car les données issues d'observations y sont plus incertaines que pour l'Europe occidentale et centrale.\n\nTous ces résultats portent sur l'été et sur l'eau du sol. Ils ne s'étendent pas automatiquement aux rivières, aux nappes ou au reste du monde. Une étude mondiale publiée en 2025 dans la revue Nature concluait à une aggravation générale des sécheresses, mais ses auteurs l'ont rétractée, notamment en raison d'erreurs de calcul. Ils prévoient d'en soumettre une version corrigée. Les travaux présentés ici ne permettent donc pas de chiffrer l'évolution récente des sécheresses à l'échelle de la planète."
+    },
+    {
+      "heading": "Partager l'eau en période de pénurie",
+      "refs": [
+        "source-459e1dc2ed9faeb478f74705",
+        "source-341d67cd53efd881608c5b13"
+      ],
+      "text": "Lorsque l'eau manque, il faut arbitrer entre les usages. En France, les préfets de département peuvent limiter les prélèvements, pour une durée et sur un territoire déterminés. Ils fixent localement les seuils de déclenchement. Les mesures doivent préserver les usages prioritaires, en particulier la santé, la sécurité civile, l'eau potable et les écosystèmes aquatiques.\n\nLe dispositif compte quatre niveaux de gravité croissante : vigilance, alerte, alerte renforcée et crise. Les deux niveaux intermédiaires imposent de réduire tous les prélèvements et interdisent les activités qui ont un impact sur les milieux aquatiques. Ils peuvent exiger jusqu'à 50 % d'économies d'eau. Les mesures propres à la vigilance et à la crise ne sont pas détaillées ici. Ces règles sont propres à la France, et d'autres pays peuvent s'organiser autrement.\n\nÀ plus long terme, des réservoirs ou des progrès techniques peuvent accroître l'offre. L'université du Nebraska rappelle toutefois que la demande augmente le plus souvent avec la population et la consommation par habitant. Si elle croît plus vite que l'offre, la vulnérabilité à la sécheresse peut s'accroître."
+    }
+  ],
+  "slug": "article-0fd8c78cb3275b0949081d5e",
+  "sources": [
+    {
+      "edition": "web-ce86ea7256171dba · 2026-12-26 · 3351369f39f24c41ada0bc118cc6b351b582390eb7498ea2d5c3e3b8b69fa17a",
+      "id": "source-01eb01dfe0b7e8ff28df436d",
+      "locator": "https://www.who.int/health-topics/drought",
+      "policy": {
+        "attribution": "Drought · web-ce86ea7256171dba · 2026-12-26 · 3351369f39f24c41ada0bc118cc6b351b582390eb7498ea2d5c3e3b8b69fa17a",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Drought · web-ce86ea7256171dba · 2026-12-26 · 3351369f39f24c41ada0bc118cc6b351b582390eb7498ea2d5c3e3b8b69fa17a",
+      "url": ""
+    },
+    {
+      "edition": "web-cfc07b93cc1477b3 · 2026-12-26 · 5b483dc830429360e1a7c7a7ee4f81d3b52278be621ac748855d7c0d0d7e466b",
+      "id": "source-341d67cd53efd881608c5b13",
+      "locator": "https://disaster.unl.edu/understanding-drought/types-drought/",
+      "policy": {
+        "attribution": "Types of Drought | Disaster Education | Nebraska · web-cfc07b93cc1477b3 · 2026-12-26 · 5b483dc830429360e1a7c7a7ee4f81d3b52278be621ac748855d7c0d0d7e466b",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Types of Drought | Disaster Education | Nebraska · web-cfc07b93cc1477b3 · 2026-12-26 · 5b483dc830429360e1a7c7a7ee4f81d3b52278be621ac748855d7c0d0d7e466b",
+      "url": ""
+    },
+    {
+      "edition": "web-12f0f71ad0101e35 · 2026-12-26 · f4e571592660aa02ffb59fd48135be2107e8376d7a066e3e67593eed53d216d0",
+      "id": "source-459e1dc2ed9faeb478f74705",
+      "locator": "https://www.ecologie.gouv.fr/politiques-publiques/origine-gestion-secheresse",
+      "policy": {
+        "attribution": "La sécheresse · web-12f0f71ad0101e35 · 2026-12-26 · f4e571592660aa02ffb59fd48135be2107e8376d7a066e3e67593eed53d216d0",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "La sécheresse · web-12f0f71ad0101e35 · 2026-12-26 · f4e571592660aa02ffb59fd48135be2107e8376d7a066e3e67593eed53d216d0",
+      "url": ""
+    },
+    {
+      "edition": "web-96e9125c2814f01a · 2026-12-26 · 785b9573f551133ec48e979d1e334ad88a684bf4fd22d7998c38241cdb5e88cc",
+      "id": "source-384fbd0689c469cb635ee9e1",
+      "locator": "https://esd.copernicus.org/articles/15/131/2024/",
+      "policy": {
+        "attribution": "ESD - Detecting the human fingerprint in the summer 2022 western–central European soil drought · web-96e9125c2814f01a · 2026-12-26 · 785b9573f551133ec48e979d1e334ad88a684bf4fd22d7998c38241cdb5e88cc",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "ESD - Detecting the human fingerprint in the summer 2022 western–central European soil drought · web-96e9125c2814f01a · 2026-12-26 · 785b9573f551133ec48e979d1e334ad88a684bf4fd22d7998c38241cdb5e88cc",
+      "url": ""
+    },
+    {
+      "edition": "web-8113e416b7bfd16e · 2026-12-26 · f6fda623ba791c1682e0a9a16e7a878f088cbfe4dfdde73082a0de1d6b610678",
+      "id": "source-93ff5eaa48c67e7bfe90590f",
+      "locator": "https://bg.copernicus.org/articles/17/1655/2020/",
+      "policy": {
+        "attribution": "BG - Quantifying impacts of the 2018 drought on European ecosystems in comparison to 2003 · web-8113e416b7bfd16e · 2026-12-26 · f6fda623ba791c1682e0a9a16e7a878f088cbfe4dfdde73082a0de1d6b610678",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "BG - Quantifying impacts of the 2018 drought on European ecosystems in comparison to 2003 · web-8113e416b7bfd16e · 2026-12-26 · f6fda623ba791c1682e0a9a16e7a878f088cbfe4dfdde73082a0de1d6b610678",
+      "url": ""
+    },
+    {
+      "edition": "web-acb429fbb74b60c2 · 2026-12-26 · 0d0a7dcc435a1c813dd044c5c6f326fe9f0f8947b8c78d28bc9f2de81ecfe66a",
+      "id": "source-49f6e330d766e80f1a055aab",
+      "locator": "https://psl.noaa.gov/spotlight/2005/african-drying.html",
+      "policy": {
+        "attribution": "Spotlight: The Great Drying of Africa: NOAA Physical Sciences Laboratory · web-acb429fbb74b60c2 · 2026-12-26 · 0d0a7dcc435a1c813dd044c5c6f326fe9f0f8947b8c78d28bc9f2de81ecfe66a",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Spotlight: The Great Drying of Africa: NOAA Physical Sciences Laboratory · web-acb429fbb74b60c2 · 2026-12-26 · 0d0a7dcc435a1c813dd044c5c6f326fe9f0f8947b8c78d28bc9f2de81ecfe66a",
+      "url": ""
+    },
+    {
+      "edition": "web-f9a7be1742dca45c · 2026-12-26 · 9ac8bd5108ff5911bc031cb29fd2e870d0ff5bb3d2cdc0b1bfc45fee23cf6a3a",
+      "id": "source-83c320932d0be0d3fd1896fd",
+      "locator": "https://eprints.soton.ac.uk/id/eprint/503172/",
+      "policy": {
+        "attribution": "'Retracted' Warming accelerates global drought severity - ePrints Soton · web-f9a7be1742dca45c · 2026-12-26 · 9ac8bd5108ff5911bc031cb29fd2e870d0ff5bb3d2cdc0b1bfc45fee23cf6a3a",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "'Retracted' Warming accelerates global drought severity - ePrints Soton · web-f9a7be1742dca45c · 2026-12-26 · 9ac8bd5108ff5911bc031cb29fd2e870d0ff5bb3d2cdc0b1bfc45fee23cf6a3a",
+      "url": ""
+    }
+  ],
+  "title": "Sécheresse",
+  "type": "Article"
+}
