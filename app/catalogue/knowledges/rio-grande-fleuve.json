@@ -16,11 +16,13 @@
     "id": "article-686a51945a8995728ecfebe3",
     "kind": "subject",
     "lang": "fr",
-    "lead": "Le Rio Grande, aussi appelé Río Bravo del Norte, prend naissance dans le sud du Colorado et se jette dans le golfe du Mexique. Après avoir traversé le Nouveau-Mexique, il forme la frontière entre le Texas et le Mexique sur une partie de son parcours.",
+    "lead": "Le Rio Grande, aussi appelé Río Bravo del Norte, prend naissance dans le sud du Colorado et se jette dans le golfe du Mexique. Après avoir traversé le Nouveau-Mexique, il forme la frontière entre le Texas et le Mexique sur une partie de son parcours. Son nom, qui signifie « grand fleuve », lui vient des premiers explorateurs espagnols. Dans un bassin en grande partie aride ou semi-aride, ses eaux sont très demandées pour l’irrigation et les villes, et leur partage est encadré par des accords entre États américains et par des traités entre les États-Unis et le Mexique.",
     "leadRefs": [
       "source-12dc887c56add185f145631b",
       "source-89d57f68e95853efec404f69",
-      "source-710357e1a6aa27859d0c4026"
+      "source-710357e1a6aa27859d0c4026",
+      "source-f8d5b9292d0ae5d1006df8b0",
+      "source-5bf84e6a9eda9c3eaafbe3ff"
     ],
     "policy": {
       "attribution": "Rio Grande (fleuve)",
@@ -32,7 +34,7 @@
     },
     "published": true,
     "relations": [],
-    "revision": 1,
+    "revision": 2,
     "sections": [
       {
         "heading": "Cours et affluents",
@@ -53,6 +55,51 @@
           "source-710357e1a6aa27859d0c4026"
         ],
         "text": "En 1978, le Congrès des États-Unis a désigné environ 315 km du cours dans le sud-ouest du Texas au titre du programme national Wild and Scenic Rivers. Le tronçon commence dans le parc national de Big Bend et traverse les canyons de Mariscal et de Boquillas avant de se prolonger en aval du parc. Sur cette portion, la désignation ne couvre que la moitié du fleuve située du côté américain."
+      },
+      {
+        "heading": "Alimentation et variations du débit",
+        "refs": [
+          "source-5bf84e6a9eda9c3eaafbe3ff",
+          "source-f8d5b9292d0ae5d1006df8b0",
+          "source-0cb40c3e250227b3d92090be"
+        ],
+        "text": "La fonte des neiges des monts San Juan, dans le Colorado, est l’une des principales sources d’eau du fleuve. Le ruissellement venu du nord du Mexique y contribue aussi, notamment par le Río Conchos, qui naît dans la Sierra Madre occidentale. Le climat aride ou semi-aride d’une grande partie du bassin explique que celui-ci produise très peu d’eau au regard de son étendue.\n\nLe débit change fortement au cours d’une même année, mais aussi d’une année à l’autre, selon l’enneigement. Une reconstitution fondée sur les cernes des arbres, établie pour la station d’Otowi Bridge et présentée dans un cours de l’université d’État de Pennsylvanie, montre une alternance fréquente de périodes d’abondance et de sécheresse. Elle fait aussi apparaître une baisse amorcée vers 1990. Cette courbe décrit le débit en un seul point et ne suffit pas à retracer l’évolution de tout le fleuve."
+      },
+      {
+        "heading": "Barrages et prélèvements",
+        "refs": [
+          "source-5bf84e6a9eda9c3eaafbe3ff"
+        ],
+        "text": "Le Rio Grande est un fleuve très aménagé : le même cours universitaire y recense 15 barrages, dont beaucoup au Nouveau-Mexique. Dans cet État, les lâchers du réservoir d’Elephant Butte commandent le débit qui parvient à El Paso, au Texas. Juste en aval de cette ville, au barrage American, une grande partie de l’eau est détournée vers les cultures et les villes du Texas et du Mexique.\n\nLe lit ne contient ensuite que peu ou pas d’eau courante jusqu’à l’arrivée du Río Conchos, environ 300 miles (483 km) plus bas. Le fleuve qui longe ensuite le Texas dépend donc beaucoup de cet affluent mexicain. Le Pecos le rejoint encore plus loin, mais son débit est lui aussi réglé par un barrage. Dans la partie inférieure, les prélèvements agricoles et urbains, joints à la faiblesse des apports, réduisent de nouveau nettement le débit. Certaines années, l’eau du fleuve n’atteint même pas la mer."
+      },
+      {
+        "heading": "Une frontière mouvante",
+        "refs": [
+          "source-22b3306007fd6445ce86e661",
+          "source-5fd498e6aa6b16b9a104ee0e",
+          "source-151cf0dbda2bd52ea7962995",
+          "source-5bf84e6a9eda9c3eaafbe3ff",
+          "source-f8d5b9292d0ae5d1006df8b0"
+        ],
+        "text": "Le traité qui mit fin à la guerre entre les États-Unis et le Mexique fit du fleuve, en 1848, une partie de la frontière entre les deux pays, d’El Paso jusqu’au golfe. En comptant les méandres, ce parcours frontalier atteint près de 1 248 miles (2 008 km). Or le lit d’un fleuve se déplace, ce qui rendait la limite incertaine.\n\nLa convention de 1884 confirma que la frontière suivait le chenal le plus profond et distingua deux cas. Si le chenal se déplaçait peu à peu, la frontière se déplaçait avec lui. S’il changeait brusquement de place, elle restait sur l’ancien tracé. En 1905, un autre accord régla la propriété des « bancos », ces terres laissées entre un ancien chenal et un nouveau creusé par une crue.\n\nEn 1911, les deux pays soumirent à un arbitrage le litige du Chamizal, qui portait sur des terres situées le long d’une petite portion de la frontière. Cette procédure n’y mit pas fin. Un accord ultérieur, fondé sur un projet daté de 1930, prévit de redresser le fleuve dans la vallée d’El Paso et de Juárez, et de l’y raccourcir de 67 miles (108 km). Il s’agissait de protéger la vallée des inondations et de stabiliser la frontière. La question du Chamizal, laissée à part, ne fut finalement réglée que par le traité de 1963."
+      },
+      {
+        "heading": "Partage des eaux",
+        "refs": [
+          "source-f8d5b9292d0ae5d1006df8b0",
+          "source-5bf84e6a9eda9c3eaafbe3ff",
+          "source-a724cdd448de0171345aafe9",
+          "source-2ac961c8e606b8a71ea37e74"
+        ],
+        "text": "Aux États-Unis, un accord appelé Rio Grande Compact répartit les eaux de surface entre le Colorado, le Nouveau-Mexique et le Texas. Un autre concerne le Pecos et lie le Nouveau-Mexique au Texas. Entre les États-Unis et le Mexique, le partage repose sur une convention de 1906 et sur le traité de 1944. Ce dernier a aussi autorisé les deux pays à construire et à exploiter des barrages sur le cours principal.\n\nLe traité de 1944 impose au Mexique de livrer aux États-Unis 1 750 000 acres-pieds d’eau par cycle de cinq ans, soit 350 000 par an en moyenne. L’acre-pied est le volume qui couvrirait un acre sur un pied de hauteur. De leur côté, les États-Unis doivent fournir chaque année au Mexique 1,5 million d’acres-pieds provenant d’un autre fleuve, le Colorado. La Commission internationale des frontières et des eaux, formée d’une section américaine et d’une section mexicaine, est chargée du suivi du traité.\n\nLe calcul sur cinq ans laisse au Mexique la possibilité de livrer davantage lors des années pluvieuses et moins pendant les sécheresses. Cette souplesse n’a pas toujours suffi. Selon une note de 2026 du Congressional Research Service, le service d’étude du Congrès américain, le Mexique n’a pas rempli son obligation lors de plusieurs cycles depuis 1994. À la fin d’octobre 2025, au terme d’un cycle, il avait livré 0,88 million d’acres-pieds sur les 1,75 million dus. La note indique que la gestion de l’eau au Mexique influe sur les livraisons, mais cite aussi, parmi les causes possibles des manquements, la sécheresse dans une partie du bassin mexicain. En février 2026, le gouvernement américain a annoncé que le Mexique s’était engagé à livrer au moins 0,35 million d’acres-pieds par an et à préparer un plan pour traiter ce déficit.\n\nSelon le cours de l’université d’État de Pennsylvanie, l’irrégularité des livraisons rend les apports difficiles à prévoir pour les agriculteurs du Texas. Quand elles diminuent, cet État doit revoir les quantités attribuées à ses usagers à partir des réservoirs internationaux d’Amistad et de Falcon. Cette révision est décrite ici par la Texas Commission on Environmental Quality, l’administration texane qui gère les eaux de surface et défend les titulaires de droits d’eau de l’État. Ces sources, toutes américaines, ne permettent pas de juger des contraintes propres aux usagers mexicains."
+      },
+      {
+        "heading": "Surexploitation et assèchement",
+        "refs": [
+          "source-a017dc8f773032719f7f0e3a",
+          "source-0cb40c3e250227b3d92090be"
+        ],
+        "text": "Le manque d’eau n’est pas seulement récent. Dès la fin du XIXe siècle, l’irrigation intensive de la vallée de San Luis, dans le Colorado, réduisait déjà le débit vers l’aval. Dans les années 1950, certaines sections s’asséchaient complètement.\n\nUne étude dirigée par Brian Richter, de l’organisation Sustainable Waters, a dressé un bilan des usages dans 14 sous-bassins des deux pays. Selon le communiqué qui la présente, environ 48 % de l’eau utilisée est renouvelée naturellement chaque année. Les 52 % restants proviennent de réserves qui s’épuisent : nappes souterraines, réservoirs et tronçons de rivière. L’agriculture emploierait près de 90 % de l’eau, mais le communiqué ne précise pas si cette part tient compte de l’évaporation des réservoirs et de l’eau absorbée par la végétation des rives. Il indique aussi qu’environ 15 % seulement du débit naturel parvient au cours inférieur, près du golfe.\n\nLa consommation n’est pas seule en cause. Toujours selon ce communiqué, une sécheresse d’une vingtaine d’années a réduit de 17 % l’eau issue de la fonte des neiges depuis 2000, et les scientifiques y voient le passage à un climat plus aride plutôt qu’un épisode passager. Des projections annoncent une perte supplémentaire de 16 à 28 % du débit au cours des prochaines décennies. Il s’agit d’estimations, non de baisses déjà mesurées.\n\nLes effets sont visibles au Nouveau-Mexique. Au sud d’Albuquerque, des portions du fleuve s’assèchent régulièrement en été. Sous la présidence de Joe Biden, le Bureau of Reclamation, l’agence fédérale qui gère une partie de ces eaux, a signalé un assèchement dans le secteur même d’Albuquerque, le premier depuis le début des années 1980. Il l’attribuait à la sécheresse et à la chaleur, mais aussi au manque de réserves, aux limites de stockage imposées par le Rio Grande Compact et à des travaux sur un réservoir en amont.\n\nPour soutenir l’écoulement, l’agence louait alors, selon son propre communiqué, de l’eau amenée par des tunnels depuis des affluents du fleuve Colorado. Ces apports servaient surtout l’écosystème et un petit poisson menacé d’extinction, le méné argenté du Rio Grande (« Rio Grande silvery minnow »). Leur volume disponible diminuait toutefois."
       }
     ],
     "slug": "article-686a51945a8995728ecfebe3",
@@ -101,19 +148,269 @@
         },
         "title": "U.S. Geological Survey, Water Science School — Rivers of the World: World's Longest Rivers · Relevé documentaire du 21 décembre 2026",
         "url": ""
+      },
+      {
+        "edition": "web-cdcf278e1dca918b · 2026-12-26 · 92f3e72f95292faad875f21dbb54bf6f217f2f87df5175faa68df3a616a451ad",
+        "id": "source-f8d5b9292d0ae5d1006df8b0",
+        "locator": "https://www.twdb.texas.gov/surfacewater/rivers/river_basins/riogrande/",
+        "policy": {
+          "attribution": "River Basins - Rio Grande River Basin | Texas Water Development Board · web-cdcf278e1dca918b · 2026-12-26 · 92f3e72f95292faad875f21dbb54bf6f217f2f87df5175faa68df3a616a451ad",
+          "export": true,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "River Basins - Rio Grande River Basin | Texas Water Development Board · web-cdcf278e1dca918b · 2026-12-26 · 92f3e72f95292faad875f21dbb54bf6f217f2f87df5175faa68df3a616a451ad",
+        "url": "https://www.twdb.texas.gov/surfacewater/rivers/river_basins/riogrande/"
+      },
+      {
+        "edition": "web-0a5f572365a6bc25 · 2026-12-26 · ac96661034c03a6671242f2c3e151e90e01b5468b460c2be38c33ddf8e182cc6",
+        "id": "source-5bf84e6a9eda9c3eaafbe3ff",
+        "locator": "https://courses.ems.psu.edu/earth111/book/export/html/993",
+        "policy": {
+          "attribution": "The Rio Grande · web-0a5f572365a6bc25 · 2026-12-26 · ac96661034c03a6671242f2c3e151e90e01b5468b460c2be38c33ddf8e182cc6",
+          "export": true,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "The Rio Grande · web-0a5f572365a6bc25 · 2026-12-26 · ac96661034c03a6671242f2c3e151e90e01b5468b460c2be38c33ddf8e182cc6",
+        "url": "https://courses.ems.psu.edu/earth111/book/export/html/993"
+      },
+      {
+        "edition": "web-0e584020032a39e4 · 2026-12-26 · c15454d03fb98167ca6fdb28fcfba12498443117a54d5ce9918bfc640b80bb48",
+        "id": "source-0cb40c3e250227b3d92090be",
+        "locator": "https://www.usbr.gov/newsroom/news-release/4280",
+        "policy": {
+          "attribution": "Newsroom | Bureau of Reclamation · web-0e584020032a39e4 · 2026-12-26 · c15454d03fb98167ca6fdb28fcfba12498443117a54d5ce9918bfc640b80bb48",
+          "export": true,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "Newsroom | Bureau of Reclamation · web-0e584020032a39e4 · 2026-12-26 · c15454d03fb98167ca6fdb28fcfba12498443117a54d5ce9918bfc640b80bb48",
+        "url": "https://www.usbr.gov/newsroom/news-release/4280"
+      },
+      {
+        "edition": "web-b9eeacb0b597f81a · 2026-12-26 · 788172296dba3341130efb404acdd0a0d1eb6d68f729b838c4078f447a9619f9",
+        "id": "source-22b3306007fd6445ce86e661",
+        "locator": "https://www.nps.gov/cham/learn/historyculture/treaties.htm",
+        "policy": {
+          "attribution": "Lock · web-b9eeacb0b597f81a · 2026-12-26 · 788172296dba3341130efb404acdd0a0d1eb6d68f729b838c4078f447a9619f9",
+          "export": true,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "Lock · web-b9eeacb0b597f81a · 2026-12-26 · 788172296dba3341130efb404acdd0a0d1eb6d68f729b838c4078f447a9619f9",
+        "url": "https://www.nps.gov/cham/learn/historyculture/treaties.htm"
+      },
+      {
+        "edition": "web-406f9e89454d58c0 · 2026-12-26 · 079fdc56ee97a664ca4547d206ae1e2c260b3e375964c6ac867b99dbfda0fe0c",
+        "id": "source-5fd498e6aa6b16b9a104ee0e",
+        "locator": "https://www.nps.gov/cham/learn/historyculture/rectificationconvention.htm",
+        "policy": {
+          "attribution": "Lock · web-406f9e89454d58c0 · 2026-12-26 · 079fdc56ee97a664ca4547d206ae1e2c260b3e375964c6ac867b99dbfda0fe0c",
+          "export": true,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "Lock · web-406f9e89454d58c0 · 2026-12-26 · 079fdc56ee97a664ca4547d206ae1e2c260b3e375964c6ac867b99dbfda0fe0c",
+        "url": "https://www.nps.gov/cham/learn/historyculture/rectificationconvention.htm"
+      },
+      {
+        "edition": "web-1f87814f9c2763a4 · 2026-12-26 · 5aa12bc009f84a1a355dd48eb0751d3555c79d1b235057e8d835c4cff9fd104c",
+        "id": "source-151cf0dbda2bd52ea7962995",
+        "locator": "https://www.nps.gov/cham/learn/historyculture/boundary.htm",
+        "policy": {
+          "attribution": "Lock · web-1f87814f9c2763a4 · 2026-12-26 · 5aa12bc009f84a1a355dd48eb0751d3555c79d1b235057e8d835c4cff9fd104c",
+          "export": true,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "Lock · web-1f87814f9c2763a4 · 2026-12-26 · 5aa12bc009f84a1a355dd48eb0751d3555c79d1b235057e8d835c4cff9fd104c",
+        "url": "https://www.nps.gov/cham/learn/historyculture/boundary.htm"
+      },
+      {
+        "edition": "web-f08eb24f03eb26c6 · 2026-12-26 · 26d6aba4901085f00dd17e48218bf880c812f37bfb44d2288e892f1714e0cec0",
+        "id": "source-a724cdd448de0171345aafe9",
+        "locator": "https://www.tceq.texas.gov/border/water-deficit.html",
+        "policy": {
+          "attribution": "Texas Relies on 1944 Treaty Water - Texas Commission on Environmental Quality - www.tceq.texas.gov · web-f08eb24f03eb26c6 · 2026-12-26 · 26d6aba4901085f00dd17e48218bf880c812f37bfb44d2288e892f1714e0cec0",
+          "export": true,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "Texas Relies on 1944 Treaty Water - Texas Commission on Environmental Quality - www.tceq.texas.gov · web-f08eb24f03eb26c6 · 2026-12-26 · 26d6aba4901085f00dd17e48218bf880c812f37bfb44d2288e892f1714e0cec0",
+        "url": "https://www.tceq.texas.gov/border/water-deficit.html"
+      },
+      {
+        "edition": "web-24b08979c085ad4e · 2026-12-26 · afb70285ac9427781ef7736e0a8354eef10d4642be2407d7935e4c7c73f9e114",
+        "id": "source-2ac961c8e606b8a71ea37e74",
+        "locator": "https://www.everycrsreport.com/files/2026-03-06_IF12976_748e5ea321b862d2e50c43739c84298780785b86.html",
+        "policy": {
+          "attribution": "Rio Grande · web-24b08979c085ad4e · 2026-12-26 · afb70285ac9427781ef7736e0a8354eef10d4642be2407d7935e4c7c73f9e114",
+          "export": true,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "Rio Grande · web-24b08979c085ad4e · 2026-12-26 · afb70285ac9427781ef7736e0a8354eef10d4642be2407d7935e4c7c73f9e114",
+        "url": "https://www.everycrsreport.com/files/2026-03-06_IF12976_748e5ea321b862d2e50c43739c84298780785b86.html"
+      },
+      {
+        "edition": "web-10a949132d136942 · 2026-12-26 · a6423e96fb4099c21a5df945459f87e46a85b8fa67ef988d008ea0c308cf5a2c",
+        "id": "source-a017dc8f773032719f7f0e3a",
+        "locator": "https://www.eurekalert.org/news-releases/1106920",
+        "policy": {
+          "attribution": "Study finds unsustainable water use across the Rio Grande | EurekAlert! · web-10a949132d136942 · 2026-12-26 · a6423e96fb4099c21a5df945459f87e46a85b8fa67ef988d008ea0c308cf5a2c",
+          "export": true,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "Study finds unsustainable water use across the Rio Grande | EurekAlert! · web-10a949132d136942 · 2026-12-26 · a6423e96fb4099c21a5df945459f87e46a85b8fa67ef988d008ea0c308cf5a2c",
+        "url": "https://www.eurekalert.org/news-releases/1106920"
       }
     ],
     "title": "Rio Grande (fleuve)",
     "type": "Fleuve",
     "variants": {}
   },
-  "versions": [],
+  "versions": [
+    {
+      "allowed": true,
+      "facts": [
+        {
+          "id": "measure",
+          "label": "Longueur totale",
+          "reason": "",
+          "refs": [
+            "source-12dc887c56add185f145631b"
+          ],
+          "status": "documented",
+          "value": "environ 3 030 km"
+        }
+      ],
+      "id": "article-686a51945a8995728ecfebe3",
+      "kind": "subject",
+      "lang": "fr",
+      "lead": "Le Rio Grande, aussi appelé Río Bravo del Norte, prend naissance dans le sud du Colorado et se jette dans le golfe du Mexique. Après avoir traversé le Nouveau-Mexique, il forme la frontière entre le Texas et le Mexique sur une partie de son parcours.",
+      "leadRefs": [
+        "source-12dc887c56add185f145631b",
+        "source-89d57f68e95853efec404f69",
+        "source-710357e1a6aa27859d0c4026"
+      ],
+      "policy": {
+        "attribution": "Rio Grande (fleuve)",
+        "export": false,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "published": true,
+      "relations": [],
+      "revision": 1,
+      "sections": [
+        {
+          "heading": "Cours et affluents",
+          "id": "sec-1",
+          "refs": [
+            "source-12dc887c56add185f145631b",
+            "source-89d57f68e95853efec404f69",
+            "source-710357e1a6aa27859d0c4026"
+          ],
+          "text": "Le National Park Service situe la longueur totale du fleuve à environ 3 030 km. Le Pecos et le Chama comptent parmi ses affluents du côté des États-Unis, tandis que le Río Conchos l’alimente depuis le Mexique."
+        },
+        {
+          "heading": "Tronçon protégé de Big Bend",
+          "id": "sec-2",
+          "refs": [
+            "source-12dc887c56add185f145631b",
+            "source-89d57f68e95853efec404f69",
+            "source-710357e1a6aa27859d0c4026"
+          ],
+          "text": "En 1978, le Congrès des États-Unis a désigné environ 315 km du cours dans le sud-ouest du Texas au titre du programme national Wild and Scenic Rivers. Le tronçon commence dans le parc national de Big Bend et traverse les canyons de Mariscal et de Boquillas avant de se prolonger en aval du parc. Sur cette portion, la désignation ne couvre que la moitié du fleuve située du côté américain."
+        }
+      ],
+      "slug": "article-686a51945a8995728ecfebe3",
+      "sources": [
+        {
+          "edition": "Relevé documentaire du 21 décembre 2026",
+          "id": "source-12dc887c56add185f145631b",
+          "locator": "https://www.nps.gov/articles/southwest-river-environments.htm — « The Rio Grande », paragraphe d’ouverture et lignes « Length » et « Tributaries ». Page mise à jour le 8 octobre 2015",
+          "policy": {
+            "attribution": "National Park Service — Southwest River Environments · Relevé documentaire du 21 décembre 2026",
+            "export": false,
+            "quote": false,
+            "read": true,
+            "reference": true,
+            "revoked": false
+          },
+          "title": "National Park Service — Southwest River Environments · Relevé documentaire du 21 décembre 2026",
+          "url": ""
+        },
+        {
+          "edition": "Relevé documentaire du 21 décembre 2026",
+          "id": "source-89d57f68e95853efec404f69",
+          "locator": "https://www.nps.gov/bibe/learn/management/upload/RIGR_OV_2016_508_2025-03-14-2.pdf#page=4 — Page 4 du PDF, « Description », premier paragraphe",
+          "policy": {
+            "attribution": "National Park Service — Foundation Document Overview: Rio Grande Wild and Scenic River · Relevé documentaire du 21 décembre 2026",
+            "export": false,
+            "quote": false,
+            "read": true,
+            "reference": true,
+            "revoked": false
+          },
+          "title": "National Park Service — Foundation Document Overview: Rio Grande Wild and Scenic River · Relevé documentaire du 21 décembre 2026",
+          "url": ""
+        },
+        {
+          "edition": "Relevé documentaire du 21 décembre 2026",
+          "id": "source-710357e1a6aa27859d0c4026",
+          "locator": "https://www.usgs.gov/water-science-school/science/rivers-world-worlds-longest-rivers — Liste « United States and Canada », entrée « Rio Grande ». Page datée du 17 septembre 2026",
+          "policy": {
+            "attribution": "U.S. Geological Survey, Water Science School — Rivers of the World: World's Longest Rivers · Relevé documentaire du 21 décembre 2026",
+            "export": false,
+            "quote": false,
+            "read": true,
+            "reference": true,
+            "revoked": false
+          },
+          "title": "U.S. Geological Survey, Water Science School — Rivers of the World: World's Longest Rivers · Relevé documentaire du 21 décembre 2026",
+          "url": ""
+        }
+      ],
+      "title": "Rio Grande (fleuve)",
+      "type": "Fleuve",
+      "variants": {}
+    }
+  ],
   "history": [
     {
       "at": "2026-12-21T13:15:10+00:00",
       "id": "article-686a51945a8995728ecfebe3",
       "op": "correct",
       "revision": 1
+    },
+    {
+      "at": "2026-12-26T09:01:11+00:00",
+      "id": "article-686a51945a8995728ecfebe3",
+      "op": "correct",
+      "revision": 2
     }
   ]
 }
