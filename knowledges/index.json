@@ -1543,6 +1543,16 @@
       ]
     ],
     [
+      "sequencage-de-l-adn",
+      "article-e602c06336a8602fdc62c3b0",
+      "article-e602c06336a8602fdc62c3b0.json",
+      [
+        "article",
+        "history",
+        "versions"
+      ]
+    ],
+    [
       "sismometre",
       "article-192042714ccef614f72bd932",
       "article-192042714ccef614f72bd932.json",
@@ -2167,6 +2177,7 @@
     "article-e2ca50bf8111e515c35ddd99": "histoire/actes-juridiques",
     "article-e4dc80e549e53d0fa14e148b": "techniques/instruments",
     "article-e5afaffd0551d0afc7bc01d5": "philosophie/epistemologie",
+    "article-e602c06336a8602fdc62c3b0": "bio-informatique/methodes-et-ressources",
     "article-e7092d6d4de1b2de3890813f": "arts/peinture",
     "article-e940e0da0bd7e58087319f3e": "intelligence-artificielle/inference",
     "article-ea0efb8d62200fbc5ce73187": "informatique/systemes",
