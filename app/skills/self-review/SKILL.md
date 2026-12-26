@@ -33,6 +33,6 @@ A request is right about the defect. Its suggested wording is only a proposal: c
 
 ## 5. Submit the draft
 
-If the tool `os_check` is available, call it once with the repaired draft and your weaknesses. A program checks figures, passages, sources and structure, and answers at once. Repair everything it names. Call it again only after a repair it asked for. Without this tool, check yourself that every figure of each part occurs in the passages that this part cites.
+If the tool `os_check` is available, call it once with the repaired draft and your weaknesses. A program checks figures, passages, sources and structure, and answers at once. Repair everything it names. Call it again only after a repair it asked for. Once it finds a draft in order and your answer can name it, give that name instead of writing the text again. Without this tool, check yourself that every figure of each part occurs in the passages that this part cites.
 
 Return the repaired text only. This review never appears in it.

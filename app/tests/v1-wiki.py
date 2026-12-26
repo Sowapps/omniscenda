@@ -1192,7 +1192,7 @@ def main():
     history_preview_routes()
     source_fact_language_checks()
     reader_route_checks()
-    for test in ("markdown-view.php", "wiki-markdown.php"):
+    for test in ("markdown-view.php", "wiki-markdown.php", "section-anchors.php"):
         subprocess.run(["php", str(APP / "tests" / test)], check=True)
     technical_source_checks()
     result_page_routes()

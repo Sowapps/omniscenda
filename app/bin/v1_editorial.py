@@ -283,15 +283,17 @@ def brief(view, role, original, *, feedback=None, issues=(), repair=None, second
             "this single pass, and check the new wording as strictly as a reviewer would. Remove or qualify what the "
             "sources do not support. If a cited work is reported as unavailable, replace it or remove what depends on "
             "it. Every number, date and fact must occur in the exact passages cited by its own part. Cite the attached "
-            "passage keys or keys returned by your own os_read calls. No calculation, rounding, citation or URL in "
-            "prose. Keep each text under 3000 characters. Short unique headings without digits. At least two "
+            "passage keys or keys returned by your own os_read calls. " + (
+            "No rounding, citation or URL in prose. " + research.UNITS + (research.CLOSE if partial else "") if version >= 13 else
+            "No calculation, rounding, citation or URL in prose. ") + "Keep each text under 3000 characters. Short unique headings without digits. At least two "
             "independent works including primary evidence. " + ("" if partial else
             "List every cited source ID exactly once in sources, and no other. ") + "Each source has role "
             "primary or synthesis and your assessment. Keep real gaps in limits. Do not copy publisher "
             "wording. Leave unsafe empty unless the text cannot be supported. ") + gaps.AUTHOR + (
                 clinical.rules(clinical.AUTHOR, version) if view.get("clinical") else "") + (
             "Follow the review below on what you change before you answer.\n\n" + skill if skill else "")
-        return canonical(dict(task=task, **payload)), changes_schema(answers or ()) if partial else answer_schema()
+        return canonical(dict(task=task, **payload)), (
+            research.closing if version >= 13 else dict)(changes_schema(answers or ())) if partial else answer_schema()
     if version >= standard.METHOD:
         return numbered(view, role, original, payload, common, issues, documents, second, version, answers)
     task = common + (
@@ -355,6 +357,8 @@ def numbered(view, role, original, payload, common, issues, documents, second, v
                 "allows it. Then give that passage. ")
     else:
         task += "This is the only complete reading, so report ALL broken rules now. A later one will not accept a new omission. "
+    if version >= 13:
+        task += "A unit conversion written beside the figure of its source is verified by program and allowed. "
     if version >= 12:
         task += (
             "Before you answer, challenge your own requests. Would the text still mislead without each one? Does the wording "
@@ -643,6 +647,7 @@ def answer(study, view, step, prompt, schema, invoke, original=None):
         article = view["turns"][0]["reply"]
 
         def complete(changes):
+            changes = desk.final(changes) if step["promptVersion"] >= 13 else changes
             worker.save(changes=changes)
             try:
                 return applied(article, changes)
@@ -666,7 +671,8 @@ def answer(study, view, step, prompt, schema, invoke, original=None):
                     return [str(exc)], []
                 return (research.collected(*evidence_checks(candidate), *claim_checks(candidate, original)),
                         unchanged(article, changes, places))
-            desk.offer(schema, examine)
+            desk.offer(obj(**{name:part for name, part in schema["properties"].items() if name != "checked"}), examine,
+                       closes="checked" in schema["properties"])
     elif role != "author" and step["promptVersion"] >= standard.METHOD:
         desk.complete = standard.decided
     worker.turn("editorial-"+role, role, prompt, schema, seconds=research.budgeted(study, 600),

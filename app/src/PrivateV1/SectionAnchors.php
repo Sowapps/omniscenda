@@ -9,6 +9,7 @@ final class SectionAnchors
 {
     public static function apply(array &$articles, array $catalog, array $archive, string $locale, bool $export): void
     {
+        [$slugs, $incoming] = $export ? [[], []] : self::links($catalog);
         foreach ($articles as &$article) {
             if ($article['sections'] === []) {
                 continue;
@@ -36,7 +37,7 @@ final class SectionAnchors
                     }
                 }
                 $projected = $number === $revision ? $article : (Subject::index(Visitor::project(
-                    array_replace($catalog, [$id => $row]), $locale, false, true
+                    self::surroundings($catalog, $id, $row, $slugs, $incoming), $locale, false, true
                 ))[$id] ?? null);
                 $oldSources = self::sources($row);
                 foreach ($projected['sections'] ?? [] as $section) {
@@ -71,6 +72,52 @@ final class SectionAnchors
             unset($section);
         }
         unset($article);
+    }
+
+    /**
+     * The records that can change how one revision reads: the subjects it links to, those that link to it,
+     * and any that share an address with one of them. Projecting the whole catalogue for each revision
+     * made every reading grow with the square of the catalogue.
+     */
+    private static function surroundings(array $catalog, string $id, array $row, array $slugs, array $incoming): array
+    {
+        $near = [...self::targets($row), ...($incoming[$id] ?? [])];
+        $addresses = [$row['slug'] ?? null];
+        foreach ($near as $key) {
+            $addresses[] = $catalog[$key]['slug'] ?? null;
+        }
+        foreach (array_filter($addresses, 'is_string') as $slug) {
+            array_push($near, ...($slugs[$slug] ?? []));
+        }
+        $records = [];
+        foreach ($near as $key) {
+            if (isset($catalog[$key])) {
+                $records[$key] = $catalog[$key];
+            }
+        }
+        $records[$id] = $row;
+        return $records;
+    }
+
+    /** The records of each address and those that link to each subject. */
+    private static function links(array $catalog): array
+    {
+        $slugs = $incoming = [];
+        foreach ($catalog as $key => $row) {
+            if (is_string($row['slug'] ?? null)) {
+                $slugs[$row['slug']][] = $key;
+            }
+            foreach (self::targets($row) as $target) {
+                $incoming[$target][] = $key;
+            }
+        }
+        return [$slugs, $incoming];
+    }
+
+    private static function targets(mixed $row): array
+    {
+        $relations = is_array($row) && is_array($row['relations'] ?? null) ? $row['relations'] : [];
+        return array_values(array_filter(array_column($relations, 'target'), 'is_string'));
     }
 
     private static function claimLegacy(array &$legacy, string $hash, string $owner): void

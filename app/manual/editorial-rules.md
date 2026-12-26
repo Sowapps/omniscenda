@@ -45,7 +45,7 @@ The validator is a program. It uses the recorded text, sources and answers only,
 | P8 | Each reader answered every rule, every part, every source and every earlier request. |
 | P9 | Every refused rule has a request that names it, and no request remains. |
 
-Rules P1 to P6 are also checked before any reading. A defect goes straight back to the author.
+For P2, a unit conversion written right after the figure of its source, such as « 300 pieds (91 m) », is recalculated by the program and accepted when it is right. Rules P1 to P6 are also checked before any reading. A defect goes straight back to the author.
 
 ## The path of a text
 
