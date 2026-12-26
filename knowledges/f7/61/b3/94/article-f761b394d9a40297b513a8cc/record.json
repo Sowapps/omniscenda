@@ -1,0 +1,203 @@
+{
+  "allowed": true,
+  "facts": [],
+  "id": "article-f761b394d9a40297b513a8cc",
+  "kind": "subject",
+  "lang": "fr",
+  "lead": "L'eau potable est une eau que l'on peut boire sans danger pour la santé. Elle sert aussi à préparer les aliments et aux autres usages domestiques. Elle provient de rivières, de lacs ou de nappes souterraines, et doit souvent être traitée avant d'être consommée, surtout lorsqu'elle est prélevée en surface. Deux grands types de contamination la menacent : des microbes, responsables notamment de diarrhées et de la typhoïde, et des substances chimiques comme l'arsenic. Pour les Nations unies, il ne suffit pas que l'eau soit saine : elle doit aussi être accessible à domicile et disponible quand on en a besoin. L'accès reste très inégal. Une étude publiée dans la revue Science estime que, dans les pays à revenu faible ou intermédiaire, seule une personne sur trois disposait en 2020 d'un service réunissant ces conditions.",
+  "leadRefs": [
+    "source-0232113f7febb47287b8e59d",
+    "source-b224e1079c010ceaae72a565",
+    "source-c2c11844a10c19d62af064e1",
+    "source-bd35b62d55876a7a3faf2b4a",
+    "source-187af51cbcb92ceb211792f8",
+    "source-df6f9b7a13c308c6992e474c",
+    "source-2087df2f0e3982b60f60b3e8",
+    "source-919fd06f5a40ad0cfb0ccb32"
+  ],
+  "policy": {
+    "attribution": "Eau potable",
+    "export": true,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "relations": [],
+  "revision": 1,
+  "sections": [
+    {
+      "heading": "Une ressource douce et limitée",
+      "refs": [
+        "source-bd35b62d55876a7a3faf2b4a",
+        "source-c2c11844a10c19d62af064e1"
+      ],
+      "text": "L'eau abonde sur Terre, mais les océans en contiennent environ 96,5 %, et cette eau est salée. L'approvisionnement repose donc avant tout sur l'eau douce. Selon le Service géologique des États-Unis (USGS), plus de 68 % de cette eau douce est immobilisée dans les glaces et les glaciers, et environ 30 % se trouve dans le sol.\n\nLes rivières ne représentent qu'une part infime du total, environ 2 120 km³. Elles fournissent pourtant la majeure partie de l'eau douce de surface utilisée par les humains. Ce volume est celui que contiennent les rivières à un moment donné. Il ne mesure pas ce qu'elles écoulent en une année, car le cycle de l'eau les renouvelle sans cesse.\n\nLes eaux de surface et les eaux souterraines communiquent. Une partie des précipitations s'infiltre et recharge les aquifères, c'est-à-dire les couches du sous-sol qui stockent l'eau. En sens inverse, l'eau souterraine alimente les rivières par suintement, ce qui explique qu'elles coulent encore après des semaines sans pluie. Les nappes approvisionnent aussi des régions où l'eau visible est rare, comme les villes désertiques de l'ouest des États-Unis.\n\nL'abondance ne garantit pas la qualité. Le directeur de l'Eawag, institut suisse de recherche sur l'eau, souligne qu'en de nombreux endroits, des rivières et des lacs suffisamment fournis sont trop pollués pour servir à la boisson. Il cite parmi les principales causes les eaux usées mal traitées et les égouts qui fuient."
+    },
+    {
+      "heading": "Rendre l'eau brute potable",
+      "refs": [
+        "source-187af51cbcb92ceb211792f8",
+        "source-df6f9b7a13c308c6992e474c"
+      ],
+      "text": "L'eau prélevée dans le milieu naturel est dite brute. Un rapport déjà ancien du Sénat français explique que la qualité des eaux superficielles détermine les traitements à leur appliquer, du simple traitement physique suivi d'une désinfection à des chaînes plus complètes.\n\nLa clarification retire les particules en suspension, qui troublent ou colorent l'eau et portent une grande partie de la pollution. Le filtre traditionnel est le sable. Dans la filtration lente, l'eau traverse en plusieurs heures une couche de sable très fin, où se développent des bactéries qui éliminent une part des substances dissoutes. Des membranes aux pores très petits peuvent aussi retenir les bactéries.\n\nCette étape est nécessaire mais ne suffit pas : retenir les particules n'élimine pas les matières dissoutes, comme les nitrates ou les pesticides. Même après une filtration lente, où les bactéries n'en font disparaître qu'une partie, des micropolluants, c'est-à-dire des polluants présents à très faible dose, restent en solution. Une eau limpide n'est donc pas forcément potable. Un affinage peut compléter la clarification. L'ozone, un gaz oxydant, transforme certaines substances dissoutes et réduit le nombre de germes. Le charbon actif, très poreux, retient de petites molécules, notamment des pesticides que l'ozone détruit mal.\n\nLa désinfection, commune à tous les traitements décrits par ce rapport, vise les germes pathogènes, ceux qui peuvent rendre malade. Elle emploie principalement le chlore, le bioxyde de chlore ou l'ozone. Le chlore reste à la portée des petites installations rurales, tandis que l'ozone est plus complexe et plus coûteux. Les ultraviolets sont une autre possibilité, à condition que l'eau soit parfaitement claire.\n\nL'eau peut aussi être filtrée ou bouillie à domicile. Les auteurs d'une analyse mondiale des maladies liées à l'eau, présentée plus loin, notent toutefois que ces pratiques demandent souvent un accompagnement soutenu pour durer, et que leurs effets sur la santé ont pu être mal estimés."
+    },
+    {
+      "heading": "Des réseaux urbains à la chloration",
+      "refs": [
+        "source-2087df2f0e3982b60f60b3e8"
+      ],
+      "text": "L'histoire moderne de l'eau potable est liée à la lutte contre la typhoïde, une infection qui se transmet notamment par l'eau souillée. Une étude historique sur la période 1840–1940 en retrace plusieurs étapes, à Oxford et dans des villes américaines. Elle ne couvre ni les approvisionnements plus anciens ni les autres régions du monde.\n\nAux États-Unis, Philadelphie construit en 1802 le premier grand réseau municipal. Amener l'eau ne suffit pourtant pas à la rendre saine : sans traitement efficace, les premiers réseaux publics, souvent contaminés, ont pu au départ propager davantage les maladies. En 1872, Poughkeepsie, dans l'État de New York, est la première ville du pays à adopter la filtration lente sur sable, une technique coûteuse qui se diffuse lentement. En 1908, Jersey City est la première ville américaine à recourir à grande échelle à la chloration, efficace et bon marché, que d'autres villes adoptent bientôt.\n\nLes parcours diffèrent d'une ville à l'autre. New York, qui puise dans des bassins versants ruraux, chlore son eau à partir de 1910, mais se passe de filtration pendant tout le reste du XXe siècle.\n\nÀ Oxford, la mortalité par typhoïde passe d'un maximum de 15 décès, en 1878 et en 1884, à presque zéro entre 1908 et 1915. Elle recule nettement pendant l'installation d'une meilleure filtration, de nouvelles prises d'eau en amont et d'une distribution municipale généralisée. Les auteurs signalent cependant des erreurs de diagnostic et une sous-déclaration probables. La ville développait aussi ses égouts et supprimait des taudis : ce recul ne peut donc pas être attribué à la seule eau potable."
+    },
+    {
+      "heading": "Le poids des maladies évitables",
+      "refs": [
+        "source-df6f9b7a13c308c6992e474c"
+      ],
+      "text": "Boire une eau contaminée par des matières fécales expose à des maladies infectieuses, au premier rang desquelles les diarrhées. Leur bilan est généralement calculé avec celui de l'assainissement, c'est-à-dire l'évacuation des excréments et des eaux usées, et celui de l'hygiène, en particulier le lavage des mains.\n\nUne analyse mondiale estime que des services sûrs dans ces trois domaines auraient pu éviter 1 401 000 décès en 2019, avec un intervalle de confiance allant de 1 283 000 à 1 542 000. Les diarrhées en représentent la plus grande part, avec 1 035 000 décès, dont 273 000 chez des enfants de moins de cinq ans. Viennent ensuite 356 000 décès par infection respiratoire aiguë, attribués à une mauvaise hygiène des mains et non à l'eau bue. Ces chiffres ne permettent pas d'isoler le nombre de décès dus à la seule eau de boisson.\n\nLe fardeau est très inégal. L'étude attribue 510 000 décès à la région Afrique de l'Organisation mondiale de la santé (OMS) et 593 000 à sa région Asie du Sud-Est, contre 33 000 à sa région Europe. Dans les pays à revenu élevé, les décès liés à l'eau et à l'assainissement n'ont pas été estimés, si bien que leur total est incomplet.\n\nIl s'agit de modèles et non d'un décompte. Le résultat dépend de la situation idéale choisie comme référence : pour la même année, une autre évaluation, l'étude sur la charge mondiale de morbidité (GBD), arrive à 1,7 million de décès. L'analyse ne retient en outre que quatre groupes de maladies et laisse de côté les effets des polluants chimiques."
+    },
+    {
+      "heading": "L'arsenic et la difficulté des seuils",
+      "refs": [
+        "source-919fd06f5a40ad0cfb0ccb32",
+        "source-187af51cbcb92ceb211792f8"
+      ],
+      "text": "L'arsenic illustre la façon dont se fixe une limite pour un polluant chimique. On le trouve souvent dans des puits alimentés par les eaux souterraines. Une consommation prolongée augmente le risque de cancer de la peau, des poumons, de la vessie et du rein. Une analyse des réglementations mondiales publiée en 2022 rapporte qu'au moins 226 millions de personnes, dans 56 pays, sont exposées à des concentrations dangereuses par l'eau et par l'alimentation.\n\nL'OMS a abaissé plusieurs fois sa valeur de référence, exprimée en microgrammes, ou millionièmes de gramme, par litre : 200 µg/L en 1958, 50 µg/L en 1963, puis 10 µg/L en 1993. Cette dernière valeur est dite provisoire. Elle tient compte de ce que les laboratoires savent mesurer et, depuis 2011, de ce que les traitements courants permettent d'atteindre. Un calcul fondé uniquement sur la santé aurait donné en 1993 une limite bien plus basse, de 0,17 µg/L. Respecter le seuil réduit donc le risque sans l'annuler.\n\nLes recommandations de l'OMS n'ont pas force de loi : les limites applicables figurent dans les réglementations nationales. Lors de leur recensement, les auteurs de l'analyse ont trouvé une réglementation dans 176 pays, mais aucune pour 19 autres. Dans 136 des pays réglementés, la limite était alors de 10 µg/L ou moins ; dans les 40 autres, elle était plus élevée. Les pays qui ne respectaient pas la valeur de l'OMS regroupaient 32 % de la population mondiale. Cela ne signifie pas que tous leurs habitants buvaient une eau trop chargée en arsenic, car il s'agit de textes et non de mesures au robinet. Ces règles ont en outre pu changer depuis.\n\nCes auteurs plaident pour des normes plus strictes, qu'ils jugent réalisables même dans des pays aux ressources limitées. L'arsenic n'est qu'un exemple : d'autres substances, comme les nitrates et les pesticides, peuvent aussi se trouver dans l'eau brute. Ce recensement ne permet pas de dire quelles limites s'appliquent à ces autres polluants, en Europe ou ailleurs."
+    },
+    {
+      "heading": "Un accès encore très inégal",
+      "refs": [
+        "source-b224e1079c010ceaae72a565",
+        "source-0232113f7febb47287b8e59d",
+        "source-c2c11844a10c19d62af064e1"
+      ],
+      "text": "L'accès universel à une eau saine d'ici à 2030 figure parmi les objectifs de développement durable des Nations unies. Le suivi est assuré par un programme commun de l'OMS et de l'UNICEF, créé en 1990. Son critère le plus exigeant est le service « géré en toute sécurité » : la source se trouve sur le lieu d'habitation, l'eau est exempte de contamination et disponible en cas de besoin.\n\nEn 2025, ce programme a publié un bilan couvrant les années 2000 à 2024. Il constate des progrès, mais aussi des écarts persistants, au détriment surtout des pays à faible revenu, des États fragiles, des zones rurales, des enfants et des minorités ethniques et autochtones. La collecte de l'eau pèse souvent sur les filles. Le titre de l'annonce résume la situation : dans le monde, une personne sur quatre n'a toujours pas accès à une eau potable saine. Selon l'OMS, environ 2,1 milliards de personnes étaient privées d'un service géré en toute sécurité en 2024, tandis que 74 % de la population mondiale en bénéficiait.\n\nMesurer l'accès est difficile : selon l'Eawag, les données manquaient pour plus de la moitié de la population mondiale. Dans une étude parue dans la revue Science en 2024, donc avant ce bilan, des chercheurs dirigés par cet institut suisse ont combiné des enquêtes menées auprès de plus de 60 000 ménages, dans 27 pays, avec des données d'observation de la Terre. Leur modèle couvre 135 pays à revenu faible ou intermédiaire. Il estime à plus de quatre milliards le nombre de personnes sans service adéquat en 2020, soit plus du double de l'estimation antérieure de l'OMS et de l'UNICEF. Des matières fécales polluaient l'eau de près de la moitié de la population de ces pays.\n\nCet écart oppose deux estimations, et non deux époques : il ne prouve pas que la situation se soit dégradée. À l'inverse, comme les quatre milliards portent sur 2020 et viennent d'une autre méthode, les rapprocher des 2,1 milliards de 2024 ne permet pas de conclure à une amélioration. Le modèle prédit la situation de nombreux pays sans enquête directe et, comme le précise son autrice principale, il ne permet pas d'établir les causes. Il montre toutefois que les facteurs climatiques sont les plus utiles pour prédire la qualité microbienne de l'eau."
+    }
+  ],
+  "slug": "article-f761b394d9a40297b513a8cc",
+  "sources": [
+    {
+      "edition": "web-ff08638503c6bd31 · 2026-12-26 · 252a80194134170e3dca22a6862fe4c62c8f2c8d09e4520731a659828a80bb9f",
+      "id": "source-0232113f7febb47287b8e59d",
+      "locator": "https://www.who.int/news-room/fact-sheets/detail/drinking-water",
+      "policy": {
+        "attribution": "Drinking-water · web-ff08638503c6bd31 · 2026-12-26 · 252a80194134170e3dca22a6862fe4c62c8f2c8d09e4520731a659828a80bb9f",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Drinking-water · web-ff08638503c6bd31 · 2026-12-26 · 252a80194134170e3dca22a6862fe4c62c8f2c8d09e4520731a659828a80bb9f",
+      "url": ""
+    },
+    {
+      "edition": "web-a44a65af6676ad37 · 2026-12-26 · eb9c37fb49006a740cd403ea2b51f974a6e7a2c00cc89bb9ae800ac89a90498e",
+      "id": "source-b224e1079c010ceaae72a565",
+      "locator": "https://www.who.int/news/item/26-08-2025-1-in-4-people-globally-still-lack-access-to-safe-drinking-water---who--unicef",
+      "policy": {
+        "attribution": "1 in 4 people globally still lack access to safe drinking water – WHO, UNICEF · web-a44a65af6676ad37 · 2026-12-26 · eb9c37fb49006a740cd403ea2b51f974a6e7a2c00cc89bb9ae800ac89a90498e",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "1 in 4 people globally still lack access to safe drinking water – WHO, UNICEF · web-a44a65af6676ad37 · 2026-12-26 · eb9c37fb49006a740cd403ea2b51f974a6e7a2c00cc89bb9ae800ac89a90498e",
+      "url": ""
+    },
+    {
+      "edition": "web-b8275c3170bde3fb · 2026-12-26 · 123c8ba29e8674821afd2fa0fdacbedc88de827b28584a6ee3d6782896c9af50",
+      "id": "source-c2c11844a10c19d62af064e1",
+      "locator": "https://www.eawag.ch/en/info/portal/news/news-archive/archive-detail/four-billion-people-estimated-to-lack-safe-drinking-water-services/",
+      "policy": {
+        "attribution": "Archive detail - Eawag · web-b8275c3170bde3fb · 2026-12-26 · 123c8ba29e8674821afd2fa0fdacbedc88de827b28584a6ee3d6782896c9af50",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Archive detail - Eawag · web-b8275c3170bde3fb · 2026-12-26 · 123c8ba29e8674821afd2fa0fdacbedc88de827b28584a6ee3d6782896c9af50",
+      "url": ""
+    },
+    {
+      "edition": "web-aec81d1fb9c9f2fb · 2026-12-26 · 63e55dce21cf21a9ae1164c0060262488148f7056106ce5ed6641391eadc1271",
+      "id": "source-bd35b62d55876a7a3faf2b4a",
+      "locator": "https://www.usgs.gov/water-science-school/science/how-much-water-there-earth",
+      "policy": {
+        "attribution": "How Much Water is There on Earth? | U.S. Geological Survey · web-aec81d1fb9c9f2fb · 2026-12-26 · 63e55dce21cf21a9ae1164c0060262488148f7056106ce5ed6641391eadc1271",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "How Much Water is There on Earth? | U.S. Geological Survey · web-aec81d1fb9c9f2fb · 2026-12-26 · 63e55dce21cf21a9ae1164c0060262488148f7056106ce5ed6641391eadc1271",
+      "url": ""
+    },
+    {
+      "edition": "web-b613fc8ba3f0c14a · 2026-12-26 · 0ead03ef6e0e52ebc86318a4b63aa69e0a208a65770e5ff831eaeab0d3b92f72",
+      "id": "source-187af51cbcb92ceb211792f8",
+      "locator": "https://www.senat.fr/rap/l02-215-1/l02-215-138.html",
+      "policy": {
+        "attribution": "Qualité de l'eau et assainissement en France (rapport) - Sénat · web-b613fc8ba3f0c14a · 2026-12-26 · 0ead03ef6e0e52ebc86318a4b63aa69e0a208a65770e5ff831eaeab0d3b92f72",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Qualité de l'eau et assainissement en France (rapport) - Sénat · web-b613fc8ba3f0c14a · 2026-12-26 · 0ead03ef6e0e52ebc86318a4b63aa69e0a208a65770e5ff831eaeab0d3b92f72",
+      "url": ""
+    },
+    {
+      "edition": "PMC10290941 · 2026-12-26 · 48cd6432f2a3c243126306d58f18bd376f150596772ab0a64ce305f6fec329ed",
+      "id": "source-df6f9b7a13c308c6992e474c",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC10290941.1/PMC10290941.1.xml",
+      "policy": {
+        "attribution": "Burden of disease attributable to unsafe drinking water, sanitation, and hygiene in domestic settings: a global analysis for selected adverse health outcomes · PMC10290941 · 2026-12-26 · 48cd6432f2a3c243126306d58f18bd376f150596772ab0a64ce305f6fec329ed",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Burden of disease attributable to unsafe drinking water, sanitation, and hygiene in domestic settings: a global analysis for selected adverse health outcomes · PMC10290941 · 2026-12-26 · 48cd6432f2a3c243126306d58f18bd376f150596772ab0a64ce305f6fec329ed",
+      "url": ""
+    },
+    {
+      "edition": "PMC6792102 · 2026-12-26 · eb8578aaa9926fe3a47f09f0b9e3f413b8321a7af256b146070733e9d668d6eb",
+      "id": "source-2087df2f0e3982b60f60b3e8",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC6792102.1/PMC6792102.1.xml",
+      "policy": {
+        "attribution": "Water and Filth: Reevaluating the First Era of Sanitary Typhoid Intervention (1840–1940) · PMC6792102 · 2026-12-26 · eb8578aaa9926fe3a47f09f0b9e3f413b8321a7af256b146070733e9d668d6eb",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Water and Filth: Reevaluating the First Era of Sanitary Typhoid Intervention (1840–1940) · PMC6792102 · 2026-12-26 · eb8578aaa9926fe3a47f09f0b9e3f413b8321a7af256b146070733e9d668d6eb",
+      "url": ""
+    },
+    {
+      "edition": "PMC8985943 · 2026-12-26 · 1621634d15824c663da1ec5b13396400f65a8af01a1af1a1d7ff239837a3611c",
+      "id": "source-919fd06f5a40ad0cfb0ccb32",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC8985943.1/PMC8985943.1.xml",
+      "policy": {
+        "attribution": "Arsenic in drinking water: An analysis of global drinking water regulations and recommendations for updates to protect public health · PMC8985943 · 2026-12-26 · 1621634d15824c663da1ec5b13396400f65a8af01a1af1a1d7ff239837a3611c",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Arsenic in drinking water: An analysis of global drinking water regulations and recommendations for updates to protect public health · PMC8985943 · 2026-12-26 · 1621634d15824c663da1ec5b13396400f65a8af01a1af1a1d7ff239837a3611c",
+      "url": ""
+    }
+  ],
+  "title": "Eau potable",
+  "type": "Article"
+}

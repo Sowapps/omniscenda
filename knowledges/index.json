@@ -283,6 +283,16 @@
       ]
     ],
     [
+      "eau-potable",
+      "article-f761b394d9a40297b513a8cc",
+      "article-f761b394d9a40297b513a8cc.json",
+      [
+        "article",
+        "history",
+        "versions"
+      ]
+    ],
+    [
       "ecart-interquartile",
       "article-b6a9acbfc0d39832060ad50e",
       "article-b6a9acbfc0d39832060ad50e.json",
@@ -1738,6 +1748,7 @@
     "article-f43e4ef838370e27481956fd": "mathematiques/statistiques",
     "article-f4adc17e547b8edb75143952": "architecture/batiments-et-tours",
     "article-f67bca1ae0803b9e7c17f3b3": "astronomie/telescopes",
+    "article-f761b394d9a40297b513a8cc": "eau/eau-potable",
     "article-fa49e41efd8c6e00405985c6": "architecture/ponts",
     "article-fcb835a64cf11e03a1edd279": "informatique/formats",
     "article-fcc94e0aebef96509673a4b3": "informatique/rfc",
