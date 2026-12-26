@@ -67,7 +67,7 @@ with tempfile.TemporaryDirectory() as work:
     save('thread',old)
     save('claude-lead.json',dict(thread=new,model='opus',effort='high'))
     options = runpy.run_path(str(dev/'agents/succession.py'))['claude_options'](state,new)
-    assert options == ['--model','opus','--effort','high','--autocompact','1000000']
+    assert options == ['--model','opus','--effort','high','--autocompact','1000000','--permission-mode','acceptEdits']
     assert 'claude --session-id UUID '+' '.join(options) in (dev/'agents/README.md').read_text()
     assert 'Codex' in launch('--check-holder')
     launch('--check-holder',native='claude',env={**base,'CODEX_THREAD_ID':''},expected=False)
@@ -193,7 +193,7 @@ with tempfile.TemporaryDirectory() as work:
         code,out=terminal(*args)[1]()
         assert code==0,out
         return (Path(work)/'opened').read_text().splitlines()
-    window=['--settings','{"tui":"default"}','--model','opus','--effort','high','--autocompact','1000000']
+    window=['--settings','{"tui":"default"}','--model','opus','--effort','high','--autocompact','1000000','--permission-mode','acceptEdits']
     clean='color=unset codex=unset claude=unset'
     # The holder's history is lost: refuse, never continue with an empty conversation.
     code,out=terminal()[1]()

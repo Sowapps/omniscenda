@@ -12,6 +12,7 @@ Start with [the project brief](docs/project/README.md). Use the [documentation i
 - Keep the application self-contained in app/. The ADP launcher, supervision modules and their tests belong only under scripts/dev/ at the project root, always tracked. Never keep a launcher in local/. Other development tools belong under tools/dev/. Credentials, local overrides, generated task state and private evidence stay out of Git. Do not copy client profiles or modify host permissions to resolve a failing test.
 - Size tasks using [measured operations](docs/governance/README.md#sizing-a-plan). Preserve evidence and rules immediately. A question or remark never authorizes intervention. Analyze first and obtain explicit plan approval before implementation.
 - Preserve actor, outcome and disqualifying counterexample from the original requirement. Run the [acceptance check](docs/governance/README.md#acceptance-before-integration) with an independent review on the candidate before integration.
+- After any change of what readers see, longer content included, open the real pages and judge them as a human reader would, on a desktop and a phone. Correct what is hard to read before the operator has to say so.
 - Read [the review procedure](docs/governance/README.md) before delivery. Report the exact checks, omissions, remaining risks and next step. A passing test does not constitute a product or editorial decision.
 
 ## Operator presentation

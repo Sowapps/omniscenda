@@ -11,6 +11,8 @@ final class PageSearch
     private const DIRECT_PASSAGE = 3;
     private const CONTAINED_PASSAGE = 2;
     private const PARENT_CONTEXT = 1;
+    /** About three lines on a desktop page. */
+    private const EXCERPT = 240;
 
     /** Return the same comparison and choices to every reader of a single authorized projection. */
     public static function lookup(array $pages, string $query, string $lang): array
@@ -177,6 +179,12 @@ final class PageSearch
 
             if ($best !== null) {
                 [$rank, $context, $anchor, $reason, $contextLang] = $best;
+                if (isset($best[5])) {
+                    $passage = $best[5];
+                    $last = array_key_last($passage);
+                    $passage[$last][0] = self::excerpt((string) $passage[$last][0], $terms, $prefixes);
+                    [$context] = self::context($passage, ' › ');
+                }
                 $type = isset($calendarYears[$id]) ? ($french ? 'Année du calendrier' : 'Calendar year')
                     : ($page['technical']['type'] ?? '');
                 $type = trim(preg_replace('/\s+/u', ' ', $type) ?? '');
@@ -388,7 +396,7 @@ final class PageSearch
         }
         if (count($matches) === count($terms)) {
             [$text, $language] = self::context($passage, ' › ');
-            $best = [$rank, $text, $anchor, $reasons[$rank], $language];
+            $best = [$rank, $text, $anchor, $reasons[$rank], $language, $passage];
             return;
         }
 
@@ -402,7 +410,7 @@ final class PageSearch
         foreach ($parents as [$parentMatches, $reason]) {
             if (count($matches + $parentMatches) === count($terms)) {
                 [$text, $language] = self::context($passage, ' › ');
-                $best = [self::PARENT_CONTEXT, $text, $anchor, $reason, $language];
+                $best = [self::PARENT_CONTEXT, $text, $anchor, $reason, $language, $passage];
                 return;
             }
         }
@@ -412,6 +420,85 @@ final class PageSearch
     {
         // Inline navigation contributes neither its label nor its destination to relevance.
         return preg_replace('/\[[^\]\r\n]+\]\([^)\r\n]+\)/u', ' ', $text) ?? '';
+    }
+
+    /** Show the sentences that answer the query, never a whole passage. */
+    private static function excerpt(string $text, array $terms, array $prefixes): string
+    {
+        $text = trim(preg_replace('/\s+/u', ' ', $text) ?? '');
+        if (mb_strlen($text) <= self::EXCERPT) {
+            return $text;
+        }
+        $sentences = preg_split('/(?<=[.!?…])\s+(?=[\p{Lu}\p{N}«“(])/u', $text) ?: [$text];
+        $chosen = 0;
+        $most = 0;
+        foreach ($sentences as $index => $sentence) {
+            $count = count(self::match(self::tokens($sentence), $terms, $prefixes));
+            if ($count > $most) {
+                [$chosen, $most] = [$index, $count];
+            }
+        }
+        $shown = $sentences[$chosen];
+        $last = $chosen;
+        while (isset($sentences[$last + 1]) && mb_strlen($shown . ' ' . $sentences[$last + 1]) <= self::EXCERPT) {
+            $shown .= ' ' . $sentences[++$last];
+        }
+        $before = $chosen > 0;
+        $after = isset($sentences[$last + 1]);
+        if (mb_strlen($shown) > self::EXCERPT) {
+            // One long sentence: keep whole words around the first match. A number stays with all its digits and the word after it.
+            $words = preg_split('/(?<!\p{N}) /u', $shown) ?: [$shown];
+            $from = 0;
+            foreach ($words as $index => $word) {
+                if (self::match(self::tokens($word), $terms, $prefixes) !== []) {
+                    $from = $index;
+                    break;
+                }
+            }
+            $to = $from;
+            $size = mb_strlen($words[$from]);
+            $room = self::EXCERPT - 4;
+            for ($step = 0; $from > 0 && $step < 12 && $size + mb_strlen($words[$from - 1]) + 1 <= $room; ++$step) {
+                $size += mb_strlen($words[--$from]) + 1;
+            }
+            while (isset($words[$to + 1]) && $size + mb_strlen($words[$to + 1]) + 1 <= $room) {
+                $size += mb_strlen($words[++$to]) + 1;
+            }
+            $before = $before || $from > 0;
+            $after = $after || isset($words[$to + 1]);
+            $shown = implode(' ', array_slice($words, $from, $to - $from + 1));
+        }
+        return ($before ? '… ' : '') . $shown . ($after ? ' …' : '');
+    }
+
+    /** The excerpt already shows a match in the title or in the page itself. Only another origin needs words. */
+    public static function obvious(string $reason): bool
+    {
+        return in_array($reason, ['Termes du titre', 'Passage de la page', 'Title terms', 'Page passage'], true);
+    }
+
+    /** @return list<array{string, bool}> The text in pieces. True marks a word of the query. */
+    public static function marked(string $text, string $query): array
+    {
+        $terms = $prefixes = [];
+        foreach (self::tokens($query) as $token) {
+            // Short words such as « de » would mark half of the text.
+            if (preg_match('/\A(?:\p{N}+|\p{L}[\p{L}\p{M}\p{N}]{2,})\z/u', (string) $token) === 1) {
+                $terms[$token] = true;
+                // A number matches whole, as in the search itself. PHP turns its key into an integer.
+                if (preg_match('/\A\p{L}/u', (string) $token) === 1) {
+                    $prefixes[$token] = true;
+                }
+            }
+        }
+        $pieces = [];
+        foreach (preg_split('/([\p{L}\p{M}\p{N}]+)/u', $text, -1, PREG_SPLIT_DELIM_CAPTURE) ?: [$text] as $index => $piece) {
+            if ($piece === '') {
+                continue;
+            }
+            $pieces[] = [$piece, $terms !== [] && $index % 2 === 1 && self::match(self::tokens($piece), $terms, $prefixes) !== []];
+        }
+        return $pieces;
     }
 
     /** Join the displayed fields and account only for language-bearing text. */

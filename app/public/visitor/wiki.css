@@ -34,6 +34,9 @@ body { margin: 0; line-height: 1.55; overflow-wrap: anywhere; }
 a { color: var(--accent); text-underline-offset: .18em; }
 a:hover { text-decoration-thickness: .14em; }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: .22rem; }
+/* Focus moves to a title after a navigation, for screen readers. A title is not a control and needs no frame. */
+:is(main, h1, h2, h3, h4, h5, h6, .node, .deep-heading):is(:focus, :focus-visible) { outline: none; }
+mark { background: none; color: var(--ink, inherit); font-weight: 700; }
 :target { scroll-margin-block: 1rem; }
 h1, h2, h3, h4, h5, h6, .deep-heading { line-height: 1.2; text-wrap: balance; }
 h1 { margin: 0 0 .45em; font-size: clamp(2rem, 1.4rem + 2.4vw, 3.75rem); letter-spacing: -.04em; }
@@ -405,12 +408,15 @@ summary { cursor: pointer; font-weight: 700; }
 .node, .endmatter { margin-block: 0 1.4rem; }
 .node > :is(h2, h3, h4, h5, h6, .deep-heading), .endmatter > :is(h2, h3) { margin-block: 0 .55rem; }
 .node > .node:last-child { margin-block-end: 0; }
-.node:target, .node > :target, .endmatter :target, .technical > :target {
-  outline: 2px solid var(--accent);
-  outline-offset: .22rem;
-}
+/* Show where a link arrived without framing a title or a whole passage. */
+.node:target { background: linear-gradient(var(--accent), var(--accent)) no-repeat 0 0 / .2rem 100%; padding-inline-start: .8rem; }
+:is(.node, .endmatter, .technical) > :is(h2, h3, h4, h5, h6, .deep-heading):target { color: var(--accent); }
+:is(.endmatter, .technical) :target:not(h2, h3, h4, h5, h6, .deep-heading) { background: var(--panel); box-shadow: -.2rem 0 0 var(--accent); }
 
-.prose { max-inline-size: 78ch; color: var(--prose); white-space: pre-line; font-size: 1.05rem; }
+.prose { max-inline-size: 70ch; color: var(--prose); white-space: pre-line; font-size: 1.05rem; }
+ul.prose { margin-block: .35rem 1rem; padding-inline-start: 1.35rem; white-space: normal; }
+ul.prose > li { margin-block: .3rem; }
+ul.prose > li::marker { color: var(--accent); }
 .node-include_page, .node-list:has(> .original) {
   border-inline-start: .2rem solid var(--edge);
   padding-inline-start: clamp(.85rem, 2.2vw, 1.6rem);
@@ -473,7 +479,7 @@ figcaption small { display: block; color: var(--muted); }
   list-style: none;
 }
 .destinations > li, #meanings > .items > li { padding-block: .75rem; border-block-end: 1px solid var(--rule); margin: 0; }
-.destinations .context { white-space: pre-line; }
+.destinations .context { white-space: pre-line; max-inline-size: 78ch; }
 .destinations .measure { color: var(--prose); margin: .25rem 0; }
 .measure strong { color: var(--ink); }
 .measure + .context { margin: 0; font-size: .94rem; }
@@ -501,11 +507,6 @@ figcaption small { display: block; color: var(--muted); }
   font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem);
   letter-spacing: -.025em;
   text-wrap: wrap;
-}
-.search-page h1:focus-visible {
-  outline: none;
-  border-inline-start: .2rem solid var(--accent);
-  padding-inline-start: .5rem;
 }
 .search-summary { margin-block: .3rem; color: var(--prose); }
 .search-page .destinations {

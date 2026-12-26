@@ -60,7 +60,8 @@ def claude_options(directory, thread):
     profile = claude_settings(directory)
     if profile['thread'] != thread:
         raise ValueError('Unrelated lead profile')
-    return ['--model',profile['model'],'--effort',profile['effort'],'--autocompact','1000000']
+    # The operator wants edits accepted without a question, never the automatic mode.
+    return ['--model',profile['model'],'--effort',profile['effort'],'--autocompact','1000000','--permission-mode','acceptEdits']
 
 
 def binding(directory, client):
