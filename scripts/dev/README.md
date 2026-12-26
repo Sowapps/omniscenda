@@ -8,7 +8,7 @@ Run from the repository root. Everything the operator or the supervisor launches
 | `scripts/dev/adp.sh claude` or `codex` | Open that client and make it the holder. Operator only |
 | `scripts/dev/adp.sh --status` | Name the holder without opening a client |
 | `python3 -IB scripts/dev/revise.py "Title"` | Have OS revise one published article and deliver the accepted edition on main. Supervisor only, under an approved plan. The same command resumes. `--tokens` applies a larger total granted by the operator. Add `--group medecine/topic` for a clinical subject never published whose earlier study stopped. Exit 1 means not delivered, with the reason |
-| `python3 -IB scripts/dev/format.py "Title" --write` | Have OS lay out one published knowledge for reading, without changing a word. A program proves it. Commit the file it writes in `app/catalogue/layouts/`. Exit 1 means nothing was written |
+| `python3 -IB scripts/dev/format.py "Title" --write` | Have OS lay out one published knowledge for reading, without changing a word. A program proves it. `revise.py` already does it for each edition it delivers. Commit the file it writes in `app/catalogue/layouts/`. Exit 1 means nothing was written |
 | `python3 -IB scripts/dev/agents/capacity.py` | Check the host resources before an assignment |
 | `python3 -IB scripts/dev/agents/quota.py codex checkpoint` | Record the account windows. Use `claude` for the other client |
 | `python3 -IB scripts/dev/agents/launch-wave.py status` | List assignments and their results |
