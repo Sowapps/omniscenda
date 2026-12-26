@@ -16,11 +16,12 @@
     "id": "article-7d735e475515938d5e43750b",
     "kind": "subject",
     "lang": "fr",
-    "lead": "Le pont Mackinac est un pont routier suspendu qui franchit le détroit du même nom, dans le nord du Michigan. Il relie Mackinaw City, au sud, à St. Ignace, au nord, et joint ainsi les deux péninsules de l’État.",
+    "lead": "Le pont Mackinac est un pont routier suspendu qui franchit le détroit du même nom, dans le nord du Michigan. Il relie Mackinaw City, au sud, à St. Ignace, au nord, et joint ainsi les deux péninsules de l’État. À son ouverture, c’était le plus long pont suspendu du monde si l’on mesure la distance entre les ancrages, c’est-à-dire les points où les câbles sont fixés à leurs extrémités. Ce classement diffère de celui qui compare les seules travées principales, où de nombreux ponts le dépassent aujourd’hui. L’ouvrage est à péage et porte l’autoroute Interstate 75.",
     "leadRefs": [
       "source-21106027d1b74507ebba2439",
       "source-070142cab323e57eaa0879e1",
-      "source-6b8f04afccd2ec0626b49644"
+      "source-6b8f04afccd2ec0626b49644",
+      "source-d9d111c14ea21ddc4a06193a"
     ],
     "policy": {
       "attribution": "Pont Mackinac",
@@ -32,7 +33,7 @@
     },
     "published": true,
     "relations": [],
-    "revision": 1,
+    "revision": 2,
     "sections": [
       {
         "heading": "Construction et ouverture",
@@ -53,6 +54,48 @@
           "source-6b8f04afccd2ec0626b49644"
         ],
         "text": "L’ouvrage mesure 8 038 m d’un bout à l’autre. La partie du tablier portée par les câbles s’étend sur environ 2 256 m et comprend la travée principale, qui mesure environ 1 158 m entre les deux pylônes."
+      },
+      {
+        "heading": "Des ferries au projet de pont",
+        "refs": [
+          "source-d9d111c14ea21ddc4a06193a",
+          "source-5f83da69552d0dd439317674"
+        ],
+        "text": "Avant le pont, seuls des bateaux reliaient les deux péninsules. L’essor de l’automobile a conduit l’État du Michigan à créer en 1923 un service public de ferries pour les voitures entre Mackinaw City et St. Ignace. Selon Wikipédia, ce service a fini par compter neuf bateaux et pouvait transporter jusqu’à 9 000 véhicules par jour. Les files d’attente atteignaient parfois 26 km. Il a cessé le jour même de l’ouverture du pont.\n\nL’idée d’un pont a gagné du terrain à mesure que ce trafic augmentait, mais elle a longtemps manqué d’argent. Une première autorité publique a fait réaliser, entre 1936 et 1940, des forages ainsi que des études de la circulation, des glaces et des courants. Elle a aussi fait construire, de 1939 à 1941, une chaussée sur remblai qui avançait dans le détroit depuis St. Ignace. Longue de 4 200 pieds, elle dépassait un peu la longueur de la future travée principale du pont. La Seconde Guerre mondiale a interrompu le projet et cette autorité a été dissoute en 1947.\n\nUn comité de citoyens formé en 1949 par William Stewart Woodfill, propriétaire du Grand Hotel de l’île Mackinac, a obtenu la création d’une nouvelle autorité en 1950. Celle-ci a demandé une étude de faisabilité à trois ingénieurs, Othmar Ammann, David B. Steinman et G. B. Woodruff. L’étude a été achevée en 1951 et le parlement de l’État a autorisé le projet l’année suivante. La chaussée construite avant l’interruption a ensuite servi au chantier."
+      },
+      {
+        "heading": "Financement et péage",
+        "refs": [
+          "source-5f83da69552d0dd439317674",
+          "source-6014c3ad76d65341c518bd65",
+          "source-d9d111c14ea21ddc4a06193a"
+        ],
+        "text": "Le pont a été financé par l’emprunt. À la fin de 1953, 99,8 millions de dollars d’obligations avaient été réunis. Il s’agissait de titres remboursables grâce aux recettes de l’ouvrage, donc au péage payé par les automobilistes. Wikipédia chiffre le coût total du pont à 100 millions de dollars.\n\nLes investisseurs new-yorkais ont été difficiles à convaincre, d’après un article du journal des syndicats du bâtiment du Michigan. Il s’appuie sur un entretien avec Lawrence Rubin, ancien secrétaire exécutif de la Mackinac Bridge Authority, alors âgé de 94 ans. Les deux localités reliées ne comptaient ensemble que 3 000 habitants, et il fallait persuader les financiers que l’ouvrage finirait par se rembourser.\n\nLes dernières obligations ont été remboursées le 1er juillet 1986, mais le péage n’a pas disparu pour autant. Selon le même journal, il servait encore, au moment de l’entretien, à exploiter et à entretenir le pont, ainsi qu’à rembourser des sommes avancées par l’État depuis 1957.\n\nLa traversée coûtait 3,25 dollars à l’ouverture, soit l’équivalent de 37,26 dollars de 2025 selon Wikipédia. La même source indique un tarif actuel de 4 dollars pour une voiture et de 5 dollars par essieu pour un camion. Une fois l’inflation prise en compte, traverser en voiture coûte donc bien moins cher qu’en 1957. Une hausse appliquée en 2007 devait financer un programme de rénovation de 300 millions de dollars, comprenant le remplacement complet du tablier, la partie qui porte la chaussée."
+      },
+      {
+        "heading": "Une structure conçue contre le vent",
+        "refs": [
+          "source-ee12fc0be94854074797383d",
+          "source-5f83da69552d0dd439317674"
+        ],
+        "text": "Deux pylônes de 168 m de haut soutiennent les câbles principaux, auxquels le tablier est suspendu. Chaque câble mesure 24,5 pouces de diamètre, soit plus d’un demi-mètre, et réunit 37 faisceaux de 340 fils. Au centre, les navires disposent d’une hauteur libre de 155 pieds à température normale, soit un peu plus du quart de la hauteur des pylônes.\n\nLa conception a été marquée par un accident célèbre. Le 7 novembre 1940, la travée principale du pont de Tacoma Narrows, dans l’État de Washington, s’est effondrée l’année même de son ouverture. Un vent modéré avait suffi à provoquer des oscillations de plus en plus fortes. Steinman a expliqué dans un article de 1954 que ce pont avait été calculé pour supporter la poussée constante du vent, mais pas pour ce phénomène d’amplification.\n\nLa première réponse a été la rigidité. Sous la chaussée du pont Mackinac, de hautes poutres en treillis, faites de barres assemblées et non de parois pleines, empêchent le tablier de se tordre. La seconde a été de laisser passer l’air. Les deux voies intérieures sont en caillebotis, une grille métallique ajourée, et des vides séparent la chaussée des poutres latérales. Des essais en soufflerie ont confirmé la meilleure stabilité de cette forme.\n\nLe pont n’est pas immobile pour autant. Au centre, le tablier a été conçu pour pouvoir se déplacer latéralement, vers l’est ou vers l’ouest, de 35 pieds au maximum par vent fort, sans se tordre. Cela représente environ la moitié de la largeur du tablier, qui est de 20,9 m. Il s’agit d’une valeur maximale prévue à la conception, et non d’un mouvement courant."
+      },
+      {
+        "heading": "Le chantier et ses victimes",
+        "refs": [
+          "source-d9d111c14ea21ddc4a06193a",
+          "source-6014c3ad76d65341c518bd65"
+        ],
+        "text": "Le chantier a occupé quatre étés et s’arrêtait en hiver. Il reposait sur deux grands contrats. L’entreprise Merritt-Chapman and Scott, de New York, a obtenu les principaux travaux de fondations et d’appuis pour 25,7 millions de dollars. L’American Bridge Division, une branche du groupe sidérurgique United States Steel, a construit la structure métallique pour plus de 44 millions de dollars.\n\nLe froid et la pluie rendaient la tâche pénible et parfois dangereuse, selon le témoignage de Lawrence Rubin. Cinq ouvriers sont morts pendant la construction. Une croyance répandue veut que des corps soient restés pris dans l’ouvrage. Wikipédia précise qu’aucune des cinq victimes n’y est ensevelie.\n\nUn sixième ouvrier, Daniel Doyle, est mort bien après l’ouverture. Le 7 août 1997, il est tombé d’un échafaudage dans le détroit. Il a survécu à la chute, mais pas à l’eau, dont la température était de 10 °C."
+      },
+      {
+        "heading": "Glace, surveillance et marche annuelle",
+        "refs": [
+          "source-cb0d11449e91db31d5ec6c14",
+          "source-ee12fc0be94854074797383d",
+          "source-d9d111c14ea21ddc4a06193a"
+        ],
+        "text": "En hiver, la glace peut imposer la fermeture du pont, explique un bulletin du département des Transports du Michigan. Elle se forme sur les câbles et les pylônes, le plus souvent à cause de la pluie verglaçante. Lorsque le vent forcit ou que la température remonte, elle peut se détacher d’un coup et tomber de plus de 300 pieds sur la chaussée. Cette chute dépasse la moitié de la hauteur des pylônes, qui est de 168 m. Certains morceaux sont assez gros pour endommager des véhicules ou blesser des personnes. Les responsables ne peuvent pas prévoir de façon fiable la durée de ces interruptions. Le même bulletin, dont le texte ne porte pas de date, signale qu’elles étaient devenues plus nombreuses au cours des années précédant sa publication, avec des pluies verglaçantes et des redoux plus fréquents. Il ne chiffre pas cette évolution et ne permet pas d’établir la fréquence actuelle des fermetures.\n\nLe pont a aussi servi de terrain d’essai à des capteurs qui enregistrent en continu les déformations de la structure. Dans une étude publiée par la revue Frontiers in Built Environment, des chercheurs y ont suivi des prototypes de leur propre dispositif pendant plus de 18 mois, notamment en 2017 et en 2018. Autour de la marche annuelle de 2018, deux des trois capteurs d’un boîtier ont détecté les variations du trafic. Le troisième enregistrait des données quel que soit le trafic, peut-être à cause du balancement dû au vent, selon les auteurs. L’étude évalue une technique de mesure sur quelques points. Elle ne dresse pas un bilan de l’état du pont.\n\nCette marche, le Mackinac Bridge Walk, a eu lieu pour la première fois en 1958 et se tient depuis 1959 le jour de la fête du Travail américaine. Des milliers de personnes traversent alors le pont à pied, traditionnellement derrière le gouverneur de l’État. Depuis 2017, le pont est entièrement fermé aux véhicules du public pendant l’événement."
       }
     ],
     "slug": "article-7d735e475515938d5e43750b",
@@ -101,19 +144,209 @@
         },
         "title": "Mackinac Bridge Authority, « Mackinac Bridge — Linking Michigan’s Peninsulas » · Relevé documentaire du 21 décembre 2026",
         "url": ""
+      },
+      {
+        "edition": "web-581f09a4c482b554 · 2026-12-26 · 68a8e734e1417fbedf549a760c7f25f5ace01930b8ea2fc64e889ed9c27a56db",
+        "id": "source-d9d111c14ea21ddc4a06193a",
+        "locator": "https://en.wikipedia.org/wiki/Mackinac_Bridge",
+        "policy": {
+          "attribution": "Mackinac Bridge - Wikipedia · web-581f09a4c482b554 · 2026-12-26 · 68a8e734e1417fbedf549a760c7f25f5ace01930b8ea2fc64e889ed9c27a56db",
+          "export": true,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "Mackinac Bridge - Wikipedia · web-581f09a4c482b554 · 2026-12-26 · 68a8e734e1417fbedf549a760c7f25f5ace01930b8ea2fc64e889ed9c27a56db",
+        "url": "https://en.wikipedia.org/wiki/Mackinac_Bridge"
+      },
+      {
+        "edition": "web-1f5e887f350b0330 · 2026-12-26 · 8bc48d0c37fb44495ae99268f90e055d433bf88d204f96c4a64de8653e320c29",
+        "id": "source-5f83da69552d0dd439317674",
+        "locator": "https://www.asce.org/publications-and-news/civil-engineering-source/civil-engineering-magazine/issues/magazine-issue/article/2021/11/michigans-mackinac-bridge-tames-the-wind",
+        "policy": {
+          "attribution": "Michigan's Mackinac Bridge tames the wind | ASCE · web-1f5e887f350b0330 · 2026-12-26 · 8bc48d0c37fb44495ae99268f90e055d433bf88d204f96c4a64de8653e320c29",
+          "export": true,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "Michigan's Mackinac Bridge tames the wind | ASCE · web-1f5e887f350b0330 · 2026-12-26 · 8bc48d0c37fb44495ae99268f90e055d433bf88d204f96c4a64de8653e320c29",
+        "url": "https://www.asce.org/publications-and-news/civil-engineering-source/civil-engineering-magazine/issues/magazine-issue/article/2021/11/michigans-mackinac-bridge-tames-the-wind"
+      },
+      {
+        "edition": "web-b6c8b6027ad1f7cd · 2026-12-26 · 206294494add5b1eef46c5aed8a55d33c1783bf7a73603c4657f78f16a788e21",
+        "id": "source-6014c3ad76d65341c518bd65",
+        "locator": "https://www.michiganbuildingtrades.org/newspaper/men-built-the-mackinac-bridge-but-money-made-it-happen",
+        "policy": {
+          "attribution": "Men built the Mackinac Bridge, but money made it happen · web-b6c8b6027ad1f7cd · 2026-12-26 · 206294494add5b1eef46c5aed8a55d33c1783bf7a73603c4657f78f16a788e21",
+          "export": true,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "Men built the Mackinac Bridge, but money made it happen · web-b6c8b6027ad1f7cd · 2026-12-26 · 206294494add5b1eef46c5aed8a55d33c1783bf7a73603c4657f78f16a788e21",
+        "url": "https://www.michiganbuildingtrades.org/newspaper/men-built-the-mackinac-bridge-but-money-made-it-happen"
+      },
+      {
+        "edition": "web-869cc6fba254e2dd · 2026-12-26 · 3c6eaf18c170f54761697856897fa5b899c70c9361d8fed7b5b9cf98a6c7e229",
+        "id": "source-ee12fc0be94854074797383d",
+        "locator": "https://www.frontiersin.org/journals/built-environment/articles/10.3389/fbuil.2019.00029/full",
+        "policy": {
+          "attribution": "Frontiers | Quasi-Self-Powered Piezo-Floating-Gate Sensing Technology for Continuous Monitoring of Large-Scale Bridges · web-869cc6fba254e2dd · 2026-12-26 · 3c6eaf18c170f54761697856897fa5b899c70c9361d8fed7b5b9cf98a6c7e229",
+          "export": true,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "Frontiers | Quasi-Self-Powered Piezo-Floating-Gate Sensing Technology for Continuous Monitoring of Large-Scale Bridges · web-869cc6fba254e2dd · 2026-12-26 · 3c6eaf18c170f54761697856897fa5b899c70c9361d8fed7b5b9cf98a6c7e229",
+        "url": "https://www.frontiersin.org/journals/built-environment/articles/10.3389/fbuil.2019.00029/full"
+      },
+      {
+        "edition": "web-6d35a03069147fa7 · 2026-12-26 · 2d34a8b364ed98817b7f9d8c172a02b8d5d36319840fc5124efc2def3e91e547",
+        "id": "source-cb0d11449e91db31d5ec6c14",
+        "locator": "https://content.govdelivery.com/accounts/MIDOT/bulletins/3106594",
+        "policy": {
+          "attribution": "NEWS - Mackinac Bridge remains closed due to falling ice hazard · web-6d35a03069147fa7 · 2026-12-26 · 2d34a8b364ed98817b7f9d8c172a02b8d5d36319840fc5124efc2def3e91e547",
+          "export": true,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "NEWS - Mackinac Bridge remains closed due to falling ice hazard · web-6d35a03069147fa7 · 2026-12-26 · 2d34a8b364ed98817b7f9d8c172a02b8d5d36319840fc5124efc2def3e91e547",
+        "url": "https://content.govdelivery.com/accounts/MIDOT/bulletins/3106594"
       }
     ],
     "title": "Pont Mackinac",
     "type": "Pont",
     "variants": {}
   },
-  "versions": [],
+  "versions": [
+    {
+      "allowed": true,
+      "facts": [
+        {
+          "id": "measure",
+          "label": "Longueur totale",
+          "reason": "",
+          "refs": [
+            "source-21106027d1b74507ebba2439"
+          ],
+          "status": "documented",
+          "value": "8 038 m"
+        }
+      ],
+      "id": "article-7d735e475515938d5e43750b",
+      "kind": "subject",
+      "lang": "fr",
+      "lead": "Le pont Mackinac est un pont routier suspendu qui franchit le détroit du même nom, dans le nord du Michigan. Il relie Mackinaw City, au sud, à St. Ignace, au nord, et joint ainsi les deux péninsules de l’État.",
+      "leadRefs": [
+        "source-21106027d1b74507ebba2439",
+        "source-070142cab323e57eaa0879e1",
+        "source-6b8f04afccd2ec0626b49644"
+      ],
+      "policy": {
+        "attribution": "Pont Mackinac",
+        "export": false,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "published": true,
+      "relations": [],
+      "revision": 1,
+      "sections": [
+        {
+          "heading": "Construction et ouverture",
+          "id": "sec-1",
+          "refs": [
+            "source-21106027d1b74507ebba2439",
+            "source-070142cab323e57eaa0879e1",
+            "source-6b8f04afccd2ec0626b49644"
+          ],
+          "text": "La Mackinac Bridge Authority a choisi D. B. Steinman comme ingénieur en janvier 1953. Les travaux ont commencé le 7 mai 1954 et le pont a été ouvert à la circulation le 1er novembre 1957."
+        },
+        {
+          "heading": "Longueur totale et partie suspendue",
+          "id": "sec-2",
+          "refs": [
+            "source-21106027d1b74507ebba2439",
+            "source-070142cab323e57eaa0879e1",
+            "source-6b8f04afccd2ec0626b49644"
+          ],
+          "text": "L’ouvrage mesure 8 038 m d’un bout à l’autre. La partie du tablier portée par les câbles s’étend sur environ 2 256 m et comprend la travée principale, qui mesure environ 1 158 m entre les deux pylônes."
+        }
+      ],
+      "slug": "article-7d735e475515938d5e43750b",
+      "sources": [
+        {
+          "edition": "Relevé documentaire du 21 décembre 2026",
+          "id": "source-21106027d1b74507ebba2439",
+          "locator": "https://www.mackinacbridge.org/facts-figures/ — Tableaux « Lengths » et « Important Dates »",
+          "policy": {
+            "attribution": "Mackinac Bridge Authority, « Facts & Figures » · Relevé documentaire du 21 décembre 2026",
+            "export": false,
+            "quote": false,
+            "read": true,
+            "reference": true,
+            "revoked": false
+          },
+          "title": "Mackinac Bridge Authority, « Facts & Figures » · Relevé documentaire du 21 décembre 2026",
+          "url": ""
+        },
+        {
+          "edition": "Relevé documentaire du 21 décembre 2026",
+          "id": "source-070142cab323e57eaa0879e1",
+          "locator": "https://www.mackinacbridge.org/fares-traffic/frequently-asked-questions/ — Rubrique « Facts », réponses sur l’emplacement et sur les critères de longueur des ponts suspendus",
+          "policy": {
+            "attribution": "Mackinac Bridge Authority, « Frequently Asked Questions » · Relevé documentaire du 21 décembre 2026",
+            "export": false,
+            "quote": false,
+            "read": true,
+            "reference": true,
+            "revoked": false
+          },
+          "title": "Mackinac Bridge Authority, « Frequently Asked Questions » · Relevé documentaire du 21 décembre 2026",
+          "url": ""
+        },
+        {
+          "edition": "Relevé documentaire du 21 décembre 2026",
+          "id": "source-6b8f04afccd2ec0626b49644",
+          "locator": "https://www.mackinacbridge.org/wp-content/uploads/2016/10/Fact_Sheet.pdf#page=1 — Page 1, rubriques « Facts and Figures » et « Length (in feet) »",
+          "policy": {
+            "attribution": "Mackinac Bridge Authority, « Mackinac Bridge — Linking Michigan’s Peninsulas » · Relevé documentaire du 21 décembre 2026",
+            "export": false,
+            "quote": false,
+            "read": true,
+            "reference": true,
+            "revoked": false
+          },
+          "title": "Mackinac Bridge Authority, « Mackinac Bridge — Linking Michigan’s Peninsulas » · Relevé documentaire du 21 décembre 2026",
+          "url": ""
+        }
+      ],
+      "title": "Pont Mackinac",
+      "type": "Pont",
+      "variants": {}
+    }
+  ],
   "history": [
     {
       "at": "2026-12-21T13:11:28+00:00",
       "id": "article-7d735e475515938d5e43750b",
       "op": "correct",
       "revision": 1
+    },
+    {
+      "at": "2026-12-26T06:47:53+00:00",
+      "id": "article-7d735e475515938d5e43750b",
+      "op": "correct",
+      "revision": 2
     }
   ]
 }
