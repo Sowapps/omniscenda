@@ -4,4 +4,5 @@
 
 ## Articles
 
+- [Albédo](../../d5/39/8e/44/article-d5398e44340cbcb0d1def7da/README.md)
 - [Effet de serre](../../15/a8/85/47/article-15a885479a7fa3ed552e7d6b/README.md)
