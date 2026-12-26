@@ -224,7 +224,7 @@ final class ReadingHtml
         $html = '';
         foreach ($text === '' ? [] : TextLayout::blocks($text, $layouts) as [$kind, $pieces]) {
             $pieces = array_map(static fn(string $piece): string =>
-                self::escape(preg_replace('/\[([^\]]+)\]\([^)]+\)/u', '$1', $kind === 'ul' ? TextLayout::item($piece) : $piece)), $pieces);
+                self::escape(TextLayout::together(preg_replace('/\[([^\]]+)\]\([^)]+\)/u', '$1', $kind === 'ul' ? TextLayout::item($piece) : $piece))), $pieces);
             $html .= $kind === 'ul' ? '<ul class="prose"' . self::language($lang) . '><li>' . implode('</li><li>', $pieces) . '</li></ul>'
                 : '<p class="prose"' . self::language($lang) . '>' . $pieces[0] . '</p>';
         }

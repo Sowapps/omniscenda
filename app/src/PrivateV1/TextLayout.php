@@ -13,6 +13,8 @@ final class TextLayout
     private const DIRECTORY = '/catalogue/layouts/';
     // A link belongs to the word it touches, whatever its label. No position can fall inside it.
     private const WORD = '/(?:\[[^\[\]\r\n]+\]\([^()\s]+\)|\S)+/u';
+    // The space inside a number, or before a known unit symbol. An elided word such as l’ or s’ is not a unit.
+    private const INSIDE = '/(?<=[0-9]) (?=[0-9]{3}(?![0-9])|(?:[%‰€$]|°[CF]?|(?:[kcmµn]?m[²³]?|ha|[kmµ]?g|t|[cm]?[lL]|m?s|min|h|[kMGT]?(?:Hz|Wh?|V|J|eV|o)|[hkM]?Pa|mmHg|K)(?![\p{L}\p{N}\'’])))/u';
 
     /** @return array<string, list<array{int, string}>> The layouts of the given subjects, by digest of their text. */
     public static function read(array $ids): array
@@ -38,6 +40,12 @@ final class TextLayout
     public static function item(string $piece): string
     {
         return preg_replace('/\A[-–•]\h+(?!\d)/u', '', $piece) ?? $piece;
+    }
+
+    /** Show a number and its unit on one line. Only the kind of space changes, and only on the page. */
+    public static function together(string $text): string
+    {
+        return preg_replace(self::INSIDE, "\u{00A0}", $text) ?? $text;
     }
 
     /** Use a layout entirely or not at all: whole positions, in order, inside the text. */
