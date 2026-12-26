@@ -15,9 +15,12 @@
   "id": "article-a5298034c6ead926b6e934a8",
   "kind": "subject",
   "lang": "fr",
-  "lead": "Un intervalle de confiance exprime la précision liée à l’échantillonnage lorsqu’on estime un paramètre tel qu’une moyenne.",
+  "lead": "Un intervalle de confiance exprime la précision liée à l’échantillonnage lorsqu’on estime un paramètre tel qu’une moyenne. Pour une moyenne ou une proportion, il se présente souvent comme une estimation tirée de l’échantillon, assortie d’une marge d’erreur de part et d’autre. Son calcul repose sur un modèle statistique : si les hypothèses de ce modèle sont fausses, l’incertitude réelle peut être plus grande que ne le suggèrent les bornes.",
   "leadRefs": [
-    "source-7d5fe210cce2ca6bf6138a54"
+    "source-7d5fe210cce2ca6bf6138a54",
+    "source-a4b059f588602b9e38ebab37",
+    "source-72b0a6691847daa358093dba",
+    "source-c2ae3f2f982983db96d8e40f"
   ],
   "policy": {
     "attribution": "Intervalle de confiance",
@@ -29,7 +32,7 @@
   },
   "published": true,
   "relations": [],
-  "revision": 1,
+  "revision": 2,
   "sections": [
     {
       "heading": "Comprendre la procédure",
@@ -46,6 +49,47 @@
         "source-7d5fe210cce2ca6bf6138a54"
       ],
       "text": "Une fois l’intervalle calculé, le paramètre fixe se trouve entre ses bornes ou en dehors. Lire le niveau de confiance comme la probabilité que cet intervalle précis le contienne, ou comme la proportion d’individus comprise entre les bornes, serait trompeur."
+    },
+    {
+      "heading": "Du calcul à l’exemple chiffré",
+      "refs": [
+        "source-a4b059f588602b9e38ebab37",
+        "source-fc1a5be1249adc28a87b2cad"
+      ],
+      "text": "Pour estimer la moyenne d’une population, on calcule d’abord celle de l’échantillon. On lui retranche puis on lui ajoute une marge d’erreur, qui dépend du niveau de confiance choisi, de la taille de l’échantillon et de l’écart type, une mesure de la dispersion des valeurs autour de leur moyenne.\n\nUn exercice du manuel universitaire OpenStax en donne une illustration. Des notes d’examen suivent une loi normale, c’est-à-dire une répartition symétrique en forme de cloche, dont l’écart type est supposé connu et égal à trois points. Un échantillon aléatoire de 36 notes a pour moyenne 68. L’intervalle à 90 % va de 67,18 à 68,82 ; celui à 95 %, de 67,02 à 68,98. Avec les mêmes données, un niveau de confiance plus élevé donne donc un intervalle plus large. Le choix de ce niveau est un compromis : on gagne en fréquence de réussite de la procédure, on perd en finesse.\n\nEn pratique, l’écart type de la population est rarement connu. On le remplace par celui de l’échantillon, ce qui rend le calcul moins sûr, surtout quand les données sont peu nombreuses. William Gosset, qui travaillait pour la brasserie Guinness à Dublin, s’est heurté à ce problème. La loi de probabilité qu’il a établie, dite loi de Student d’après son pseudonyme, tient compte de la taille de l’échantillon. Son emploi suppose un échantillon aléatoire simple et une population à peu près normale."
+    },
+    {
+      "heading": "Proportions et sondages",
+      "refs": [
+        "source-72b0a6691847daa358093dba",
+        "source-c2ae3f2f982983db96d8e40f"
+      ],
+      "text": "La même démarche s’applique à une proportion, avec d’autres formules. Le manuel OpenStax prend l’exemple d’un sondage électoral qui attribue 40 % des voix à un candidat, à trois points près. Au niveau de confiance de 95 %, souvent retenu pour ces enquêtes, l’intervalle va de 0,37 à 0,43 lorsque la proportion est exprimée entre zéro et un.\n\nLa méthode de base présentée par ce manuel utilise une approximation par la loi normale. Elle n’y est admise que si l’échantillon compte plus de cinq réponses de chaque type, par exemple plus de cinq « oui » et plus de cinq « non ». Une autre difficulté tient à ce que la vraie proportion est inconnue : il faut l’estimer pour calculer la marge, et l’écart type que l’on en déduit peut être inexact. Le manuel propose une correction, dite « plus quatre », qui consiste à ajouter quatre réponses fictives, deux de chaque type, avant le calcul.\n\nLa marge ainsi obtenue suppose que les personnes interrogées ont été choisies au hasard. Elle ne mesure pas l’erreur due à un recrutement déséquilibré."
+    },
+    {
+      "heading": "Comparer des résultats sans se tromper",
+      "refs": [
+        "source-c2ae3f2f982983db96d8e40f",
+        "source-d62602ce69ba9675a6d0b5fb"
+      ],
+      "text": "Si le modèle est correct, les valeurs comprises dans un intervalle à 95 % peuvent être considérées comme plus compatibles avec les données que celles situées au-dehors. L’intervalle est ainsi lié aux tests statistiques, qui calculent une valeur P : plus celle-ci est faible, moins les données s’accordent avec l’hypothèse testée et le reste du modèle. Il réunit en général les valeurs dont le test donne P supérieur à 0,05. Ce seuil est conventionnel. Une valeur située hors des bornes n’est donc pas réfutée pour autant, et une valeur située à l’intérieur n’est pas démontrée.\n\nLe chevauchement de deux intervalles prête aussi à confusion. Un guide consacré aux erreurs d’interprétation des tests donne l’exemple de deux moyennes dont les intervalles à 95 % sont (1,04 ; 4,96) et (4,16 ; 19,84). Ils se recouvrent, et pourtant le test de l’absence de différence donne P = 0,03. Pour comparer deux groupes, il faut estimer et tester directement leur différence. En revanche, si deux intervalles à 95 % ne se recouvrent pas, le test fondé sur les mêmes hypothèses donne P inférieur à 0,05.\n\nEnfin, l’intervalle ne prédit pas où tomberont 95 % des estimations futures. Selon le même guide, pour deux études indépendantes de même précision, sans biais et aux estimations de loi normale, la probabilité que l’intervalle à 95 % de la première contienne l’estimation de la seconde est de 83 %."
+    },
+    {
+      "heading": "Ce que la largeur ne dit pas",
+      "refs": [
+        "source-c2ae3f2f982983db96d8e40f",
+        "source-d62602ce69ba9675a6d0b5fb"
+      ],
+      "text": "Un intervalle étroit n’est pas toujours une garantie d’exactitude. Les calculs courants supposent que les sujets observés ont été sélectionnés au hasard, ou les traitements attribués au hasard, et que les données manquantes le sont elles aussi au hasard, une fois pris en compte certains facteurs mesurés. Si ces hypothèses ne tiennent pas, rien n’assure que la procédure atteigne la fréquence de réussite annoncée. Le guide déjà cité avertit que l’intervalle ne donne qu’une mesure de l’incertitude dans le meilleur des cas.\n\nLe lien entre largeur et précision est lui-même débattu. Pour les auteurs de ce guide, la largeur mesure directement la précision de l’estimation lorsque le modèle est correct. Un article critique, dont le titre anglais dénonce l’erreur de « placer sa confiance dans les intervalles de confiance », soutient au contraire que ce lien n’est pas garanti par la théorie. Il décrit des procédures particulières qui peuvent produire un intervalle vide ou extrêmement étroit alors que le paramètre reste mal connu. Ces cas montrent qu’il faut savoir comment un intervalle a été construit ; ils n’établissent pas que les intervalles usuels pour une moyenne présentent ce défaut."
+    },
+    {
+      "heading": "Origines, débats et approche bayésienne",
+      "refs": [
+        "source-d62602ce69ba9675a6d0b5fb",
+        "source-c2ae3f2f982983db96d8e40f",
+        "source-80f74b7af46f5ab25a076cc5"
+      ],
+      "text": "Le statisticien Jerzy Neyman a exposé la théorie des intervalles de confiance dans l’entre-deux-guerres. D’après l’article critique cité plus haut, qui reproduit des extraits de la discussion, elle a aussitôt suscité des réserves. Bowley doutait qu’elle réponde à la question que l’on se pose, à savoir la chance que le paramètre soit entre les bornes. Fisher craignait des conclusions en apparence contradictoires, faute d’un résultat unique. Selon cet article, le but de Neyman était autre : fixer une règle de conduite qui maîtrise la fréquence des erreurs, et non mesurer une croyance.\n\nL’intervalle de crédibilité, issu de la statistique bayésienne, répond plus directement à la question de Bowley. On peut lui attribuer, par exemple, une probabilité de 95 % de contenir la vraie valeur. Il faut pour cela ajouter une hypothèse, appelée loi a priori, qui décrit les valeurs jugées plausibles avant l’examen des données. Le résultat dépend donc aussi de ce choix.\n\nLa fréquence des contresens est, elle aussi, discutée. Une enquête de Hoekstra et ses collègues, publiée en 2014 et connue ici par une étude qui l’a réanalysée, soumettait six affirmations, toutes tenues pour fausses, à 442 étudiants de première année de psychologie, 34 étudiants de master et 120 chercheurs, dont 118 ont été retenus. Les participants en approuvaient en moyenne 3,51, 3,24 et 3,45 respectivement. L’étude de réanalyse juge ce constat fragile : certaines phrases étaient ambiguës et il fallait répondre à toutes. Dans sa propre enquête, les étudiants de master approuvaient davantage les énoncés corrects que les autres, mais ils approuvaient aussi des énoncés tenus pour faux plus souvent qu’on ne pouvait s’y attendre. Elle ne portait toutefois que sur les étudiants d’un seul établissement et n’incluait pas de chercheurs."
     }
   ],
   "slug": "article-a5298034c6ead926b6e934a8",
@@ -64,6 +108,96 @@
       },
       "title": "NIST · Confidence Limits for the Mean · Relevé documentaire du 22 décembre 2026",
       "url": ""
+    },
+    {
+      "edition": "web-76137e9223a57a62 · 2026-12-26 · 2f7594aa57228892d13f2d86c6e3530b5fac3d61b93caa63feef0009dda510ef",
+      "id": "source-a4b059f588602b9e38ebab37",
+      "locator": "https://openstax.org/books/introductory-statistics/pages/8-1-a-single-population-mean-using-the-normal-distribution",
+      "policy": {
+        "attribution": "Search · web-76137e9223a57a62 · 2026-12-26 · 2f7594aa57228892d13f2d86c6e3530b5fac3d61b93caa63feef0009dda510ef",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Search · web-76137e9223a57a62 · 2026-12-26 · 2f7594aa57228892d13f2d86c6e3530b5fac3d61b93caa63feef0009dda510ef",
+      "url": "https://openstax.org/books/introductory-statistics/pages/8-1-a-single-population-mean-using-the-normal-distribution"
+    },
+    {
+      "edition": "web-297c89be6c33d631 · 2026-12-26 · 74564c6d9b6f9a879f20ee213b0dc529cf7f7a453eda67107dff1590b56a94bf",
+      "id": "source-72b0a6691847daa358093dba",
+      "locator": "https://openstax.org/books/introductory-statistics/pages/8-3-a-population-proportion",
+      "policy": {
+        "attribution": "Search · web-297c89be6c33d631 · 2026-12-26 · 74564c6d9b6f9a879f20ee213b0dc529cf7f7a453eda67107dff1590b56a94bf",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Search · web-297c89be6c33d631 · 2026-12-26 · 74564c6d9b6f9a879f20ee213b0dc529cf7f7a453eda67107dff1590b56a94bf",
+      "url": "https://openstax.org/books/introductory-statistics/pages/8-3-a-population-proportion"
+    },
+    {
+      "edition": "PMC4877414 · 2026-12-26 · a96cb314d423d41f0181b916c8a93a3d1c0a40e0c70b60bf043eb8a8bd515dc8",
+      "id": "source-c2ae3f2f982983db96d8e40f",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC4877414.1/PMC4877414.1.xml",
+      "policy": {
+        "attribution": "Statistical tests, P values, confidence intervals, and power: a guide to misinterpretations · PMC4877414 · 2026-12-26 · a96cb314d423d41f0181b916c8a93a3d1c0a40e0c70b60bf043eb8a8bd515dc8",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Statistical tests, P values, confidence intervals, and power: a guide to misinterpretations · PMC4877414 · 2026-12-26 · a96cb314d423d41f0181b916c8a93a3d1c0a40e0c70b60bf043eb8a8bd515dc8",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC4877414.1/PMC4877414.1.xml"
+    },
+    {
+      "edition": "web-a81cfbdfe9fc7264 · 2026-12-26 · f64d54b35e66034a72bf8916fb0433622e252329f9cab6b498f10165355d25f7",
+      "id": "source-fc1a5be1249adc28a87b2cad",
+      "locator": "https://openstax.org/books/introductory-statistics/pages/8-2-a-single-population-mean-using-the-student-t-distribution",
+      "policy": {
+        "attribution": "Search · web-a81cfbdfe9fc7264 · 2026-12-26 · f64d54b35e66034a72bf8916fb0433622e252329f9cab6b498f10165355d25f7",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Search · web-a81cfbdfe9fc7264 · 2026-12-26 · f64d54b35e66034a72bf8916fb0433622e252329f9cab6b498f10165355d25f7",
+      "url": "https://openstax.org/books/introductory-statistics/pages/8-2-a-single-population-mean-using-the-student-t-distribution"
+    },
+    {
+      "edition": "PMC4742505 · 2026-12-26 · fc7bc694eeedf80cb4d8c6f084dae0ae8c2e7d54478290aa43b20809a13a3242",
+      "id": "source-d62602ce69ba9675a6d0b5fb",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC4742505.1/PMC4742505.1.xml",
+      "policy": {
+        "attribution": "The fallacy of placing confidence in confidence intervals · PMC4742505 · 2026-12-26 · fc7bc694eeedf80cb4d8c6f084dae0ae8c2e7d54478290aa43b20809a13a3242",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "The fallacy of placing confidence in confidence intervals · PMC4742505 · 2026-12-26 · fc7bc694eeedf80cb4d8c6f084dae0ae8c2e7d54478290aa43b20809a13a3242",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC4742505.1/PMC4742505.1.xml"
+    },
+    {
+      "edition": "PMC4937803 · 2026-12-26 · 036a8a29e1d247f4a014547b58d15f702cc66f2c42116de3195a5e2969ad44b0",
+      "id": "source-80f74b7af46f5ab25a076cc5",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC4937803.1/PMC4937803.1.xml",
+      "policy": {
+        "attribution": "The Interpretation of Scholars' Interpretations of Confidence Intervals: Criticism, Replication, and Extension of Hoekstra et al. (2014) · PMC4937803 · 2026-12-26 · 036a8a29e1d247f4a014547b58d15f702cc66f2c42116de3195a5e2969ad44b0",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "The Interpretation of Scholars' Interpretations of Confidence Intervals: Criticism, Replication, and Extension of Hoekstra et al. (2014) · PMC4937803 · 2026-12-26 · 036a8a29e1d247f4a014547b58d15f702cc66f2c42116de3195a5e2969ad44b0",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC4937803.1/PMC4937803.1.xml"
     }
   ],
   "title": "Intervalle de confiance",
