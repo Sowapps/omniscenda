@@ -1,0 +1,72 @@
+{
+  "allowed": true,
+  "facts": [
+    {
+      "id": "measure",
+      "label": "Hauteur",
+      "reason": "",
+      "refs": [
+        "source-7d5d61064fc48903326e2996"
+      ],
+      "status": "documented",
+      "value": "634 m"
+    }
+  ],
+  "id": "article-4bc421c1e20be36fda00e2d5",
+  "kind": "subject",
+  "lang": "fr",
+  "lead": "La Tokyo Skytree est une tour de radiodiffusion autoportante située dans l’est de Tokyo. Elle comporte un espace d’observation et culmine à 634 m.",
+  "leadRefs": [
+    "source-7d5d61064fc48903326e2996"
+  ],
+  "policy": {
+    "attribution": "Tokyo Skytree",
+    "export": false,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "relations": [],
+  "revision": 1,
+  "sections": [
+    {
+      "heading": "Le choix de la hauteur",
+      "id": "sec-1",
+      "refs": [
+        "source-7d5d61064fc48903326e2996"
+      ],
+      "text": "Au début du projet, la hauteur envisagée était d’environ 610 m. Les études de conception ont ensuite conduit à retenir une hauteur maximale de 634 m pour l’ensemble de la tour."
+    },
+    {
+      "heading": "Une référence à Musashi",
+      "id": "sec-2",
+      "refs": [
+        "source-7d5d61064fc48903326e2996"
+      ],
+      "text": "Une lecture japonaise des chiffres 6, 3 et 4 donne les syllabes « mu », « sa » et « shi ». Ce rapprochement a guidé le choix d’un nombre facile à retenir qui rappelle Musashi, l’ancienne province dont faisait partie le site de la tour."
+    }
+  ],
+  "slug": "article-4bc421c1e20be36fda00e2d5",
+  "sources": [
+    {
+      "edition": "Relevé documentaire du 21 décembre 2026",
+      "id": "source-7d5d61064fc48903326e2996",
+      "locator": "https://www.tokyo-skytree.jp/about/spec/ — 最高高さ６３４ｍ; 高さ634mの決定; 印象に残る数字",
+      "policy": {
+        "attribution": "TOKYO SKYTREE, 東京スカイツリーのスペック（高さ634m） · Relevé documentaire du 21 décembre 2026",
+        "export": false,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "TOKYO SKYTREE, 東京スカイツリーのスペック（高さ634m） · Relevé documentaire du 21 décembre 2026",
+      "url": ""
+    }
+  ],
+  "title": "Tokyo Skytree",
+  "type": "Tour",
+  "variants": {}
+}
