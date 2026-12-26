@@ -660,6 +660,16 @@ def attest(state):
     return evidence_package(history, turn, state["agentDocuments"])
 
 
+def same_site(event):
+    """The site that answered is the one asked, or the one it named itself, as OS noted when it followed the move."""
+    asked, answered = public_address(event["requested"])[0], public_address(event["address"])[0]
+    steps = [(public_address(step["url"])[0], step.get("errors") or {}) for step in event.get("attempts") or []]
+    if asked == answered or len(steps) != 2:
+        return asked == answered
+    (left, reason), (reached, failure) = steps
+    return (left, reached) == (asked, answered) and "redirect-scope" in reason and not failure
+
+
 def evidence_package(history, turn, documents):
     from v1_note_composition import QUESTIONS
     from v1_research import evidence_passage
@@ -681,7 +691,7 @@ def evidence_package(history, turn, documents):
             elif key.startswith("web-"):
                 # The final address of an earlier confirmed read designates the same source.
                 require((key == "web-" + digest(requested)[:16] or key in finals[requested])
-                        and public_address(requested)[0] == public_address(event["address"])[0],
+                        and same_site(event),
                         "Unconfirmed public source.", 409)
                 finals[event["address"]].add(key)
             else:
