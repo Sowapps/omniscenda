@@ -15,10 +15,13 @@
   "id": "article-46e93e58c4116f34d793b66e",
   "kind": "subject",
   "lang": "fr",
-  "lead": "Un nombre rationnel est un nombre qui peut s’écrire p/q, où p et q sont des entiers et q est différent de zéro. L’ensemble de ces nombres se note ℚ. Cette écriture permet d’exprimer la valeur exacte d’une part obtenue par un partage en portions égales.",
+  "lead": "Un nombre rationnel est un nombre qui peut s’écrire p/q, où p et q sont des entiers et q est différent de zéro. L’ensemble de ces nombres se note ℚ. Cette écriture permet d’exprimer la valeur exacte d’une part obtenue par un partage en portions égales. On peut additionner, soustraire, multiplier et diviser les nombres rationnels entre eux sans jamais sortir de ℚ, à la seule condition de ne pas diviser par zéro. Leur écriture décimale s’arrête ou finit par répéter sans fin le même groupe de chiffres, ce qui les distingue des nombres irrationnels, comme √2, qu’aucune fraction d’entiers ne peut exprimer exactement.",
   "leadRefs": [
     "source-4595ad313709ff1c95372d5c",
-    "source-7de6cbd1b623cf62775ad909"
+    "source-7de6cbd1b623cf62775ad909",
+    "source-f3b2aec1f3be5bc07fad038c",
+    "source-fe517521c7fc34f997a90841",
+    "source-a1d56e5b1d93c480e508588e"
   ],
   "policy": {
     "attribution": "Nombre rationnel",
@@ -40,7 +43,7 @@
       "target": "article-c82c1bfcfc57899acf0aa886"
     }
   ],
-  "revision": 1,
+  "revision": 2,
   "sections": [
     {
       "heading": "Partager une longueur",
@@ -59,6 +62,51 @@
         "source-7de6cbd1b623cf62775ad909"
       ],
       "text": "Les fractions 6/8 et 3/4 représentent le même nombre. On passe de la première à la seconde en divisant le numérateur et le dénominateur par deux. Les entiers eux-mêmes sont rationnels, puisque chacun peut s’écrire avec le dénominateur 1. Ainsi, −2 s’écrit −2/1 et zéro s’écrit 0/1."
+    },
+    {
+      "heading": "Égalité et calcul des fractions",
+      "refs": [
+        "source-d235871906b0283ce27b1dac",
+        "source-f3b2aec1f3be5bc07fad038c"
+      ],
+      "text": "Deux fractions a/b et c/d, dont les dénominateurs ne sont pas nuls, désignent le même nombre exactement lorsque a × d = b × c. Cette règle permet de vérifier leur égalité sans les simplifier. Elle sert aussi à définir rigoureusement les rationnels : un nombre rationnel est alors l’ensemble de toutes les fractions égales entre elles, et chacune d’elles suffit à le représenter.\n\nLa somme de a/b et de c/d est (a × d + b × c)/(b × d). On ramène ainsi les deux fractions à un dénominateur commun avant d’ajouter les numérateurs ; additionner séparément les numérateurs et les dénominateurs ne donne pas, en général, la somme. Le produit est plus direct : (a × c)/(b × d). Dans les deux cas, le nombre obtenu ne dépend pas de la fraction choisie pour représenter chaque rationnel.\n\nLa somme, la différence et le produit de deux rationnels sont toujours rationnels. Leur quotient l’est aussi, pourvu que le diviseur ne soit pas zéro. Les entiers n’ont pas cette dernière propriété, puisque le quotient de deux entiers n’est pas toujours un entier. Les mathématiciens disent que ℚ est un corps, c’est-à-dire un ensemble où ces quatre opérations sont possibles et obéissent aux règles habituelles du calcul. C’est aussi un corps ordonné : on peut y ranger les nombres du plus petit au plus grand, d’une manière compatible avec l’addition et la multiplication."
+    },
+    {
+      "heading": "Une écriture décimale finie ou périodique",
+      "refs": [
+        "source-fe517521c7fc34f997a90841",
+        "source-d235871906b0283ce27b1dac",
+        "source-41cc107bca422368c08c1046"
+      ],
+      "text": "Un nombre est rationnel si et seulement si son écriture décimale s’arrête ou devient périodique, c’est-à-dire répète indéfiniment le même groupe de chiffres à partir d’un certain rang. Ainsi, 1/3 s’écrit 0,333… et 3227/555 s’écrit 5,8144144144…, où le groupe 144 revient sans fin.\n\nLa division posée explique cette répétition. Quand on divise par 74, par exemple, le reste ne peut prendre que 74 valeurs, de 0 à 73. Si le reste 0 apparaît, la division s’arrête. Sinon, un reste déjà rencontré finit par revenir, et les mêmes chiffres se succèdent alors dans le même ordre. Le raisonnement vaut pour tout autre diviseur entier non nul.\n\nOn peut prévoir le résultat à partir de la fraction irréductible, celle dont le numérateur et le dénominateur n’ont plus de diviseur commun autre que 1. L’écriture décimale est finie si le dénominateur n’a pas d’autre facteur premier que 2 et 5 ; elle est périodique dans tous les autres cas. Une écriture finie, sauf celle de zéro, peut d’ailleurs toujours être remplacée par une écriture qui se termine par une suite infinie de 9 : 0,999… et 1 sont deux écritures du même nombre, et non deux nombres très proches.\n\nCette distinction dépend de la base de numération. Le nombre 1/10 s’écrit simplement 0,1 en base 10, mais son écriture est périodique en base 2, celle qu’emploient les ordinateurs. La documentation du langage Python signale que, sur la majorité des machines, un tel nombre dit « à virgule flottante » est donc enregistré sous la forme d’une valeur très voisine, et non de 1/10 exactement. Le nombre reste rationnel : c’est son enregistrement avec une quantité limitée de chiffres qui est approché."
+    },
+    {
+      "heading": "Des longueurs sans fraction exacte",
+      "refs": [
+        "source-a1d56e5b1d93c480e508588e",
+        "source-f3b2aec1f3be5bc07fad038c",
+        "source-d235871906b0283ce27b1dac"
+      ],
+      "text": "Toutes les longueurs ne s’expriment pas par un nombre rationnel. Dans un triangle rectangle dont les deux côtés de l’angle droit mesurent 1, le théorème de Pythagore donne à l’hypoténuse, le plus grand côté, la longueur √2, le nombre positif dont le carré vaut 2. Or √2 est irrationnel.\n\nLa preuve classique procède par l’absurde. Supposons que √2 soit égal à une fraction irréductible m/n. En élevant au carré, on obtient m² = 2n². Le carré de m est donc pair, et m l’est aussi, car le carré d’un nombre impair est impair. On peut alors écrire m = 2k, où k est un entier, ce qui conduit à n² = 2k². Le nombre n est donc pair à son tour. Mais deux nombres pairs sont divisibles par 2 : la fraction n’était pas irréductible. L’hypothèse de départ se contredit, et aucune fraction ne convient.\n\nOn peut néanmoins approcher √2, comme tout nombre réel, d’aussi près qu’on le souhaite par des rationnels. Les nombres réels comprennent les rationnels et les irrationnels, parmi lesquels figure aussi π. Il est parfois très difficile de savoir à quelle catégorie un nombre appartient. L’Encyclopedia of Mathematics indique ainsi qu’on ignore si la somme e + π est rationnelle, e étant un autre irrationnel célèbre, la base des logarithmes naturels."
+    },
+    {
+      "heading": "Un ensemble dense mais dénombrable",
+      "refs": [
+        "source-f3b2aec1f3be5bc07fad038c",
+        "source-d235871906b0283ce27b1dac"
+      ],
+      "text": "Entre deux rationnels différents, il en existe toujours un autre, et donc une infinité. Contrairement à un entier, un rationnel n’a ainsi pas de successeur immédiat. Les rationnels sont également présents aussi près que l’on veut de n’importe quel nombre réel. On dit que ℚ est dense dans l’ensemble des réels. Cela ne signifie pas qu’il le remplit : les irrationnels, comme √2, n’en font pas partie.\n\nMalgré cette abondance, on peut numéroter tous les rationnels à l’aide des entiers naturels, sans en oublier : ℚ est dit dénombrable. Pour les rationnels positifs, il suffit de classer les fractions selon la somme de leur numérateur et de leur dénominateur, puis, à somme égale, selon leur numérateur. Chaque somme ne correspond qu’à un nombre fini de fractions, si bien que chacune finit par avoir son tour. On écarte enfin les fractions qui ne sont pas irréductibles, afin de ne compter chaque nombre qu’une fois. Cette liste ne suit pas l’ordre de grandeur des nombres. L’ensemble ℚ entier, avec zéro et les nombres négatifs, est lui aussi dénombrable.\n\nL’ensemble des réels, lui, ne peut pas être numéroté de cette façon. En ce sens précis, presque tous les réels sont irrationnels, même si les rationnels sont en nombre infini et présents partout sur la droite numérique."
+    },
+    {
+      "heading": "Des fractions égyptiennes aux rapports d’Euclide",
+      "refs": [
+        "source-3500dfec6ca8a2a075c63229",
+        "source-5f8882a883725a7068002429",
+        "source-58e0380edcc5a58d46446f39",
+        "source-deca022066d279d6e644cb58",
+        "source-a1d56e5b1d93c480e508588e"
+      ],
+      "text": "L’usage des fractions est bien plus ancien que la définition actuelle des rationnels. Le papyrus Rhind, texte mathématique égyptien écrit par le scribe Ahmès entre 1650 et 1550 avant notre ère environ, contient une table consacrée aux nombres de la forme 2/n. Chacun y est décomposé en une somme de fractions unitaires différentes, c’est-à-dire de fractions de numérateur 1. Une telle table était utile aux multiplications et aux divisions comportant des fractions, car les méthodes égyptiennes reposaient notamment sur des doublements. La façon dont les décompositions ont été choisies reste discutée.\n\nLes Éléments d’Euclide, mathématicien grec de l’Antiquité, abordent la question par la géométrie. Deux grandeurs de même nature, par exemple deux longueurs, y sont dites commensurables lorsqu’une même grandeur est contenue un nombre entier de fois dans chacune. La proposition 5 du livre X démontre que de telles grandeurs ont entre elles le rapport d’un nombre à un nombre, c’est-à-dire d’un entier à un entier ; la proposition 6 établit la réciproque. En langage moderne, ce rapport est un nombre rationnel.\n\nLe vocabulaire peut tromper. Selon le commentaire de David Joyce, éditeur en ligne du texte, Euclide emploie pour les lignes un mot traduit par « rationnel » dans un sens plus large que le nôtre. Il l’applique même à la diagonale d’un carré dont le côté sert de référence, alors que le rapport de cette diagonale au côté est, pour nous, un nombre irrationnel."
     }
   ],
   "slug": "article-46e93e58c4116f34d793b66e",
@@ -92,6 +140,141 @@
       },
       "title": "OpenStax · Elementary Algebra, 1.9 The Real Numbers · Mathematics LibreTexts · Relevé documentaire du 22 décembre 2026",
       "url": ""
+    },
+    {
+      "edition": "web-5a750e39913f919f · 2026-12-26 · e4fcdb44b887707bccab5a59646dea908e0d029b2cf56abfa2e87b6a50a06111",
+      "id": "source-f3b2aec1f3be5bc07fad038c",
+      "locator": "https://en.wikipedia.org/wiki/Rational_number",
+      "policy": {
+        "attribution": "Rational number - Wikipedia · web-5a750e39913f919f · 2026-12-26 · e4fcdb44b887707bccab5a59646dea908e0d029b2cf56abfa2e87b6a50a06111",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Rational number - Wikipedia · web-5a750e39913f919f · 2026-12-26 · e4fcdb44b887707bccab5a59646dea908e0d029b2cf56abfa2e87b6a50a06111",
+      "url": "https://en.wikipedia.org/wiki/Rational_number"
+    },
+    {
+      "edition": "web-9d08e5fcded5419a · 2026-12-26 · 64be6a1af7021b90f40736a32127a516da92b317df3ba97902ceca7053d7fe91",
+      "id": "source-fe517521c7fc34f997a90841",
+      "locator": "https://en.wikipedia.org/wiki/Repeating_decimal",
+      "policy": {
+        "attribution": "Repeating decimal - Wikipedia · web-9d08e5fcded5419a · 2026-12-26 · 64be6a1af7021b90f40736a32127a516da92b317df3ba97902ceca7053d7fe91",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Repeating decimal - Wikipedia · web-9d08e5fcded5419a · 2026-12-26 · 64be6a1af7021b90f40736a32127a516da92b317df3ba97902ceca7053d7fe91",
+      "url": "https://en.wikipedia.org/wiki/Repeating_decimal"
+    },
+    {
+      "edition": "web-1051ed1411832bbd · 2026-12-26 · e8e1a8d51ba04368033899c6fc3c71530e210577f695d2e39cc117d24ae8f010",
+      "id": "source-a1d56e5b1d93c480e508588e",
+      "locator": "https://math.hmc.edu/funfacts/square-root-of-two-is-irrational/",
+      "policy": {
+        "attribution": "Square Root of Two is Irrational · web-1051ed1411832bbd · 2026-12-26 · e8e1a8d51ba04368033899c6fc3c71530e210577f695d2e39cc117d24ae8f010",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Square Root of Two is Irrational · web-1051ed1411832bbd · 2026-12-26 · e8e1a8d51ba04368033899c6fc3c71530e210577f695d2e39cc117d24ae8f010",
+      "url": "https://math.hmc.edu/funfacts/square-root-of-two-is-irrational/"
+    },
+    {
+      "edition": "web-c9f9782e47608f2e · 2026-12-26 · 928f1c3719bdb04a3fcdb372003154bf31c819625d46bea22bb87c541a42a786",
+      "id": "source-d235871906b0283ce27b1dac",
+      "locator": "https://encyclopediaofmath.org/wiki/Rational_number",
+      "policy": {
+        "attribution": "Rational number - Encyclopedia of Mathematics · web-c9f9782e47608f2e · 2026-12-26 · 928f1c3719bdb04a3fcdb372003154bf31c819625d46bea22bb87c541a42a786",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Rational number - Encyclopedia of Mathematics · web-c9f9782e47608f2e · 2026-12-26 · 928f1c3719bdb04a3fcdb372003154bf31c819625d46bea22bb87c541a42a786",
+      "url": "https://encyclopediaofmath.org/wiki/Rational_number"
+    },
+    {
+      "edition": "web-8e5f46f6047982b7 · 2026-12-26 · a21f85119a7ac3c9c2ae6b576b264474e50402ef4116e3540c49dc6406a90f41",
+      "id": "source-41cc107bca422368c08c1046",
+      "locator": "https://docs.python.org/fr/3.11/tutorial/floatingpoint.html",
+      "policy": {
+        "attribution": "15. Arithmétique en nombres à virgule flottante : problèmes et limites — Documentation Python 3.11.18 · web-8e5f46f6047982b7 · 2026-12-26 · a21f85119a7ac3c9c2ae6b576b264474e50402ef4116e3540c49dc6406a90f41",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "15. Arithmétique en nombres à virgule flottante : problèmes et limites — Documentation Python 3.11.18 · web-8e5f46f6047982b7 · 2026-12-26 · a21f85119a7ac3c9c2ae6b576b264474e50402ef4116e3540c49dc6406a90f41",
+      "url": "https://docs.python.org/fr/3.11/tutorial/floatingpoint.html"
+    },
+    {
+      "edition": "web-b75131f8a9cff4a9 · 2026-12-26 · 46eee29e078ebd3e0729318980363bb8ce8af74c5f0b95da874801dbbeb718e2",
+      "id": "source-3500dfec6ca8a2a075c63229",
+      "locator": "https://en.wikipedia.org/wiki/Rhind_Mathematical_Papyrus_2/n_table",
+      "policy": {
+        "attribution": "Rhind Mathematical Papyrus 2/n table - Wikipedia · web-b75131f8a9cff4a9 · 2026-12-26 · 46eee29e078ebd3e0729318980363bb8ce8af74c5f0b95da874801dbbeb718e2",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Rhind Mathematical Papyrus 2/n table - Wikipedia · web-b75131f8a9cff4a9 · 2026-12-26 · 46eee29e078ebd3e0729318980363bb8ce8af74c5f0b95da874801dbbeb718e2",
+      "url": "https://en.wikipedia.org/wiki/Rhind_Mathematical_Papyrus_2/n_table"
+    },
+    {
+      "edition": "web-6d439131034f05cb · 2026-12-26 · 8cb1c11c6776dc30edb137a9d24590a0b691bc530729ae35fdbd630a44ce9040",
+      "id": "source-5f8882a883725a7068002429",
+      "locator": "https://mathcs.clarku.edu/~djoyce/ma105/2byn.html",
+      "policy": {
+        "attribution": "History of Mathematics: Recto table · web-6d439131034f05cb · 2026-12-26 · 8cb1c11c6776dc30edb137a9d24590a0b691bc530729ae35fdbd630a44ce9040",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "History of Mathematics: Recto table · web-6d439131034f05cb · 2026-12-26 · 8cb1c11c6776dc30edb137a9d24590a0b691bc530729ae35fdbd630a44ce9040",
+      "url": "https://mathcs.clarku.edu/~djoyce/ma105/2byn.html"
+    },
+    {
+      "edition": "web-c80c13ca9b289ab5 · 2026-12-26 · 9c4eef3a2c7206e5a1d1209c5ba049a21b9ae3c328ee1a7db119415b426d07ae",
+      "id": "source-58e0380edcc5a58d46446f39",
+      "locator": "https://mathcs.clarku.edu/~djoyce/elements/bookX/propX5.html",
+      "policy": {
+        "attribution": "Euclid's Elements, Book X, Proposition 5 · web-c80c13ca9b289ab5 · 2026-12-26 · 9c4eef3a2c7206e5a1d1209c5ba049a21b9ae3c328ee1a7db119415b426d07ae",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Euclid's Elements, Book X, Proposition 5 · web-c80c13ca9b289ab5 · 2026-12-26 · 9c4eef3a2c7206e5a1d1209c5ba049a21b9ae3c328ee1a7db119415b426d07ae",
+      "url": "https://mathcs.clarku.edu/~djoyce/elements/bookX/propX5.html"
+    },
+    {
+      "edition": "web-91c4f8f238839254 · 2026-12-26 · 251127965f1a0da9637f7763d937f3a2247e82252c942441bbb4850cf7d1fb73",
+      "id": "source-deca022066d279d6e644cb58",
+      "locator": "https://mathcs.clarku.edu/~djoyce/elements/bookX/defX.I.html",
+      "policy": {
+        "attribution": "Euclid's Elements, Book X, Definitions I · web-91c4f8f238839254 · 2026-12-26 · 251127965f1a0da9637f7763d937f3a2247e82252c942441bbb4850cf7d1fb73",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Euclid's Elements, Book X, Definitions I · web-91c4f8f238839254 · 2026-12-26 · 251127965f1a0da9637f7763d937f3a2247e82252c942441bbb4850cf7d1fb73",
+      "url": "https://mathcs.clarku.edu/~djoyce/elements/bookX/defX.I.html"
     }
   ],
   "title": "Nombre rationnel",
