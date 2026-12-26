@@ -1503,6 +1503,16 @@
       ]
     ],
     [
+      "traduction-automatique",
+      "article-3c7b2a506436b9b52ea96903",
+      "article-3c7b2a506436b9b52ea96903.json",
+      [
+        "article",
+        "history",
+        "versions"
+      ]
+    ],
+    [
       "traite-de-cession-de-la-louisiane-signe-a-paris-en-1803",
       "article-4dbedb71d0aec0beeb826206",
       "traite-de-cession-de-la-louisiane-signe-a-paris-en-1803.json",
@@ -1798,6 +1808,7 @@
     "article-3aa11891a7315e9afe0e6c1a": "geographie/lacs",
     "article-3aeb8a6a187da5e5a16020f8": "arts/peinture",
     "article-3b39e72a74dfd4079a728b56": "histoire/actes-juridiques",
+    "article-3c7b2a506436b9b52ea96903": "intelligence-artificielle/usages",
     "article-3d989b659ee06d6d46f38b81": "astronomie/systeme-solaire",
     "article-3de52726b17a932febc368c2": "mathematiques/geometrie",
     "article-3eb9c87cff8134fa43c43cb6": "arts/peinture",

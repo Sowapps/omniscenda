@@ -1,0 +1,250 @@
+{
+  "allowed": true,
+  "facts": [],
+  "id": "article-3c7b2a506436b9b52ea96903",
+  "kind": "subject",
+  "lang": "fr",
+  "lead": "La traduction automatique est le recours à un logiciel pour faire passer un texte ou des paroles d'une langue humaine à une autre. Le terme désigne aussi le domaine de recherche correspondant, rattaché à la linguistique informatique, c'est-à-dire à l'étude du langage au moyen de l'ordinateur. Trois grandes familles de méthodes s'y sont succédé depuis les années 1950 : les règles écrites à la main, les statistiques tirées de textes déjà traduits, puis les réseaux de neurones artificiels, des programmes qui apprennent à partir d'exemples. De grands modèles de langue, conçus pour des tâches variées, traduisent désormais eux aussi.\n\nLa qualité obtenue dépend fortement des langues, du type de texte et de la manière de l'évaluer. Certains systèmes ont approché le niveau de traducteurs professionnels dans des conditions précises, mais les données nécessaires manquent pour une grande partie des plus de 7 000 langues du monde. Des erreurs de sens et des stéréotypes ont aussi été mesurés dans les résultats. La relecture humaine garde donc une place importante, surtout lorsqu'une erreur peut avoir des conséquences graves.",
+  "leadRefs": [
+    "source-d103a2e605d48a113ee8a2e0",
+    "source-6c056a58dfe14695291dea02",
+    "source-1affc486a450ae320a3ee9ec",
+    "source-eab9a104a405951caf509864",
+    "source-4a9d490c6ec7c4a6b6dba9f3",
+    "source-562da542744379c27127289b",
+    "source-d76166f44af09f2860343f50",
+    "source-41477aab2b5b46baea0fe7a3"
+  ],
+  "policy": {
+    "attribution": "Traduction automatique",
+    "export": true,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "relations": [],
+  "revision": 1,
+  "sections": [
+    {
+      "heading": "Des règles aux statistiques",
+      "refs": [
+        "source-d103a2e605d48a113ee8a2e0",
+        "source-354196c777f08b5bbe3ed2d6",
+        "source-6c056a58dfe14695291dea02"
+      ],
+      "text": "Selon la synthèse historique de Wikipédia en anglais, des allusions à l'idée remontent au XVIIe siècle, mais les premières propositions fondées sur l'ordinateur datent de 1949. Elles sont dues à Warren Weaver, chercheur à la fondation Rockefeller, qui s'inspirait notamment du déchiffrement des codes pendant la Seconde Guerre mondiale. Le 7 janvier 1954, l'université de Georgetown et IBM présentent à New York un système qui traduit du russe vers l'anglais. La synthèse y voit la première démonstration publique du genre. Elle en souligne aussi la modestie : 250 mots de vocabulaire et 49 phrases soigneusement choisies, un autre passage parlant de plus de soixante phrases.\n\nLes premiers systèmes associaient de grands dictionnaires bilingues à des règles rédigées à la main, par exemple pour remettre les mots dans l'ordre. Leur principal défaut, d'après une étude de synthèse sur le domaine, était de négliger le contexte.\n\nLes progrès furent plus lents qu'espéré. En 1966, un comité de sept scientifiques réuni par le gouvernement des États-Unis, l'ALPAC, jugea la traduction automatique plus chère, moins exacte et plus lente que la traduction humaine. Les financements américains chutèrent, et la recherche y fut presque abandonnée pendant plus de dix ans. Elle continua toutefois au Canada, en France et en Allemagne. Des systèmes entrèrent aussi en service : SYSTRAN dans l'armée de l'air américaine en 1970, puis à la Commission des Communautés européennes en 1976. Au Canada, METEO traduisit des bulletins météorologiques de l'anglais vers le français de 1977 à 2001.\n\nÀ partir de 1987, une équipe d'IBM explora une autre voie en exploitant les débats du Parlement canadien, disponibles en anglais et en français. La traduction statistique ne part plus de règles : elle repère, dans un corpus bilingue, quels mots ou groupes de mots se correspondent. Sa forme la plus répandue travaille par groupes de mots, ce qui lui permet de tenir compte du contexte à l'intérieur de chacun d'eux. Elle a été la technique dominante pendant une vingtaine d'années, y compris dans des services comme Google Traduction."
+    },
+    {
+      "heading": "Le fonctionnement des réseaux de neurones",
+      "refs": [
+        "source-6c056a58dfe14695291dea02",
+        "source-d103a2e605d48a113ee8a2e0",
+        "source-eab9a104a405951caf509864"
+      ],
+      "text": "La traduction neuronale confie toute l'opération à un même modèle, entraîné sur de grands volumes de phrases accompagnées de leur traduction. Dans sa forme classique, il comprend deux réseaux reliés. L'encodeur lit la phrase de départ et la convertit en une représentation numérique, une suite de nombres censée en porter le sens. Le décodeur produit ensuite la phrase d'arrivée mot après mot à partir de cette représentation.\n\nLes premières versions résumaient chaque phrase dans une représentation de taille fixe. Leur qualité baissait nettement quand la phrase devenait trop longue. Le mécanisme d'attention a atténué ce problème : à chaque étape, le décodeur s'appuie aussi sur l'encodeur pour évaluer l'importance relative des éléments de la phrase de départ.\n\nUne architecture appelée Transformer repose entièrement sur ce principe. Elle calcule en outre les liens entre les mots au sein d'une même phrase, ce qui lui permet de considérer la phrase entière à la fois. Comme elle ne lit plus les mots l'un après l'autre, elle doit recevoir séparément une information sur leur position.\n\nLes récits divergent sur l'origine exacte de la méthode. Une étude de synthèse attribue le premier modèle réussi à Kalchbrenner et Blunsom, tandis que l'article de Wikipédia en anglais fait remonter le terme et les premières recherches à deux publications de 2014. Selon ce même article, l'entreprise chinoise Baidu a lancé le premier service à grande échelle en 2015, suivie par Google en 2016."
+    },
+    {
+      "heading": "L'arrivée des grands modèles de langue",
+      "refs": [
+        "source-1affc486a450ae320a3ee9ec"
+      ],
+      "text": "Les grands modèles de langue peuvent accomplir de nombreuses tâches portant sur le langage, dont la traduction, sans avoir été construits pour elle seule. Des travaux de 2023 ont montré que GPT-4 rivalisait avec les meilleurs systèmes neuronaux spécialisés pour plusieurs paires de langues bien dotées en textes. Il restait en retrait pour les langues peu dotées.\n\nUne étude consacrée à Claude 3 Opus, modèle publié par la société Anthropic en mars 2024, nuance ce constat. Elle porte sur l'anglais associé à 36 autres langues. Sur des textes que le modèle n'avait pas pu rencontrer auparavant, il dépassait le système spécialisé NLLB-54B pour 44 % des paires et Google Traduction pour 22 %. Il restait donc derrière ce dernier, ou à égalité, dans la majorité des cas. Le sens de la traduction compte aussi : de l'anglais vers une langue peu dotée, les auteurs observent encore, pour la plupart des langues, un large écart en faveur des systèmes spécialisés.\n\nLa même étude signale une difficulté de méthode. Le modèle semblait avoir déjà rencontré pendant son entraînement un jeu de test public très utilisé, ce qui peut gonfler artificiellement ses résultats. Ces chiffres décrivent des versions précises, dans un domaine qui évolue vite. Ils ne permettent pas de classer les outils plus récents."
+    },
+    {
+      "heading": "Mesurer la qualité",
+      "refs": [
+        "source-eab9a104a405951caf509864",
+        "source-1affc486a450ae320a3ee9ec",
+        "source-4a9d490c6ec7c4a6b6dba9f3",
+        "source-06ac30c439d31173ab069824"
+      ],
+      "text": "Une même phrase admet plusieurs bonnes traductions, ce qui complique l'évaluation. Des mesures automatiques comme BLEU calculent la ressemblance entre le résultat de la machine et une traduction humaine. Elles sont pratiques à grande échelle, mais une ressemblance n'est pas une preuve d'exactitude. D'autres mesures, elles-mêmes fondées sur des modèles entraînés, concordent mieux avec le jugement humain, mais s'étendent difficilement aux langues peu dotées.\n\nLes évaluateurs humains distinguent souvent la fidélité au sens et la fluidité, c'est-à-dire le naturel du texte. Une étude tchèque sur le système neuronal CUBBITT montre l'intérêt de cette distinction. En 2018, ce système avait remporté les épreuves de traduction de presse entre l'anglais et le tchèque, dans les deux sens, d'une campagne d'évaluation internationale. Dans l'étude, des juges qui ignoraient l'origine des textes ont évalué des articles de presse traduits de l'anglais vers le tchèque. Ils ont trouvé la machine plus fidèle au sens que la traduction d'une agence professionnelle. La version humaine restait jugée plus fluide. La machine commettait aussi davantage d'erreurs liées au contexte des phrases voisines : 11,7 % des phrases étaient concernées, contre 5,2 % pour l'agence.\n\nCe résultat ne vaut que pour une paire de langues, un sens de traduction et un genre de texte. Lors de l'édition suivante de cette campagne, le même système obtint, de l'anglais vers le tchèque, une note globale équivalant à 95,3 % de celle des traducteurs humains. Il ne les dépassait donc pas sur ce critère. L'étude elle-même aboutissait à un rapport proche pour la qualité globale : 94,8 %. Les textes et la méthode d'évaluation avaient toutefois changé depuis 2018 : selon les auteurs, les résultats ne sont pas directement comparables. Cette nouvelle édition ne notait pas séparément la fidélité et la fluidité. Elle ne permet donc ni de confirmer ni d'écarter l'avantage de la machine pour la fidélité au sens.\n\nEn 2024, cette campagne annuelle a comparé des systèmes pour 11 paires de langues, avec des annotateurs professionnels, en y ajoutant 8 grands modèles de langue et 4 services en ligne. Le titre même de son bilan affirme que la traduction automatique n'est pas encore un problème résolu."
+    },
+    {
+      "heading": "Des langues inégalement servies",
+      "refs": [
+        "source-eab9a104a405951caf509864",
+        "source-1affc486a450ae320a3ee9ec"
+      ],
+      "text": "Un système neuronal a besoin de beaucoup d'exemples. Les auteurs du projet NLLB-200, mené par l'entreprise Meta, qualifient une langue de bien dotée lorsqu'il existe au moins 1 million de phrases alignées avec leur traduction dans une autre langue. La plupart des langues n'atteignent pas ce volume. Pour beaucoup d'entre elles, les textes parallèles disponibles sont surtout des traductions de la Bible, au vocabulaire et aux sujets limités.\n\nPour réduire cet écart, l'équipe a entraîné un modèle unique sur 200 langues, afin que des langues apparentées profitent les unes des autres. Elle a aussi recherché automatiquement sur le Web des phrases de même sens dans des langues différentes. Cette collecte a fourni plus de 1 100 millions de nouvelles paires de phrases pour 148 langues. Elle comporte un risque, car les données ainsi réunies contiennent du bruit et des biais difficiles à vérifier.\n\nLes auteurs annoncent une amélioration moyenne de 44 % par rapport aux meilleurs systèmes antérieurs, selon la mesure automatique BLEU. Ce pourcentage exprime un progrès relatif : il ne signifie pas que les traductions soient bonnes dans toutes les langues. L'équipe reconnaît d'ailleurs que la qualité est habituellement plus faible pour les langues peu dotées. Elle y a donc privilégié, dans l'évaluation humaine, la conservation du sens plutôt que l'aisance du style. Même étendu à 200 langues, un tel modèle ne couvre qu'une petite part des plus de 7 000 langues existantes."
+    },
+    {
+      "heading": "Les stéréotypes de genre",
+      "refs": [
+        "source-d76166f44af09f2860343f50"
+      ],
+      "text": "Certaines langues, comme le hongrois, emploient un même pronom pour « il » et « elle ». Pour traduire vers l'anglais, qui distingue les deux, le logiciel doit souvent choisir sans disposer de l'information. Une étude a exploité cette situation en soumettant à Google Traduction des phrases du type « il ou elle est ingénieur », formulées dans 12 langues de ce genre, pour une longue liste de métiers. Ses résultats décrivent une version ancienne du service, qui a pu changer depuis.\n\nEn moyenne, 11,76 % des traductions contenaient un pronom féminin. Les autres n'étaient pas toutes au masculin : l'étude compte aussi des pronoms neutres, mais le masculin restait le plus fréquent. Or les femmes représentaient en moyenne 35,94 % des effectifs des métiers étudiés, d'après les statistiques américaines utilisées comme point de comparaison. Le masculin apparaissait dans 72 % des cas pour les sciences, les techniques, l'ingénierie et les mathématiques, contre 50 % pour la santé. Ce dernier chiffre ne signifie pas que le féminin y était aussi fréquent que le masculin, car le reste comprend aussi des pronoms neutres.\n\nLes auteurs supposent que ce penchant vient des textes qui servent à entraîner le logiciel, sans l'avoir démontré. La comparaison a ses limites : la répartition des emplois aux États-Unis ne reflète pas celle des pays où ces langues sont parlées. L'étude porte en outre sur un seul service et ne dit rien de son comportement actuel."
+    },
+    {
+      "heading": "Le travail des traducteurs",
+      "refs": [
+        "source-41477aab2b5b46baea0fe7a3"
+      ],
+      "text": "La traduction automatique ne fait pas disparaître l'intervention humaine : elle en change souvent la forme. La post-édition consiste à faire réviser par une personne un texte produit par la machine. En 2019, la chercheuse Perrine Schumacher la décrivait comme une activité en plein essor, confiée essentiellement à des traducteurs. Elle citait un travail de 2017 selon lequel il s'agissait du segment du marché de la traduction à la croissance la plus forte.\n\nSa propre expérience, menée avec des étudiants en traduction, compare des textes traduits par eux et des textes post-édités. Les participants devaient viser une qualité comparable à celle d'une traduction humaine. Elle relève des effets positifs, mais aussi un piège. La grande majorité des erreurs trouvées dans les textes post-édités provenaient de la traduction neuronale elle-même et n'avaient pas été corrigées. L'autrice y voit une confiance excessive dans la machine et un retour insuffisant au texte de départ. Elle recommande une formation propre à cette tâche.\n\nCes observations concernent des étudiants, chez qui cette tendance serait particulièrement marquée selon des travaux antérieurs. Elles ne mesurent pas les pratiques des professionnels expérimentés. Elles montrent néanmoins qu'une relecture humaine ne garantit pas, à elle seule, l'élimination des erreurs."
+    },
+    {
+      "heading": "Les risques dans les soins",
+      "refs": [
+        "source-562da542744379c27127289b"
+      ],
+      "text": "La médecine illustre les conséquences possibles d'une erreur. Une étude américaine publiée en 2021, conduite par un service d'urgences du comté de Los Angeles, a évalué Google Traduction sur 20 consignes courantes remises aux patients à leur sortie. Des volontaires bilingues devaient dire si le sens de l'anglais était conservé dans sept langues. Ce fut le cas de 94 % des énoncés évalués en espagnol, mais de 67,5 % en persan et de 55 % en arménien. Ces proportions reposent sur de petits groupes : cinq évaluateurs pour l'espagnol et deux pour l'arménien.\n\nUne étude antérieure, citée par les mêmes auteurs, s'appuyait sur des traducteurs professionnels. Elle avait relevé un risque de préjudice pour le patient dans 2 % des consignes en espagnol et 8 % des consignes en chinois. Une langue globalement bien traduite n'est donc pas à l'abri d'une erreur grave. La mise en page peut aussi poser problème : un document en persan, langue écrite de droite à gauche, était devenu illisible après inversion du sens d'écriture.\n\nLes auteurs de l'étude de 2021 concluaient que l'outil n'était pas encore fiable dans ce cadre. Ils conseillaient d'utiliser des documents traduits à l'avance par des professionnels pour les informations générales. Pour les consignes propres à un patient, ils recommandaient de recourir à un interprète et de vérifier que la personne avait compris. Ils précisaient que le logiciel évoluait sans cesse et avait pu s'améliorer depuis leurs essais. Leur jugement ne décrit donc pas l'outil actuel. Leurs volontaires, bilingues et installés de longue date aux États-Unis, comprenaient peut-être mieux ces textes que ne l'auraient fait des patients récemment arrivés."
+    }
+  ],
+  "slug": "article-3c7b2a506436b9b52ea96903",
+  "sources": [
+    {
+      "edition": "web-4ba7db2da2428b77 · 2026-12-26 · 51f94416f61ec78e16a1810cee72f5588552f16c02472057093c4ec30b161d2e",
+      "id": "source-d103a2e605d48a113ee8a2e0",
+      "locator": "https://en.wikipedia.org/wiki/History_of_machine_translation",
+      "policy": {
+        "attribution": "History of machine translation - Wikipedia · web-4ba7db2da2428b77 · 2026-12-26 · 51f94416f61ec78e16a1810cee72f5588552f16c02472057093c4ec30b161d2e",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "History of machine translation - Wikipedia · web-4ba7db2da2428b77 · 2026-12-26 · 51f94416f61ec78e16a1810cee72f5588552f16c02472057093c4ec30b161d2e",
+      "url": ""
+    },
+    {
+      "edition": "web-766b50d3e1041b11 · 2026-12-26 · f3b590ef83c8402bea5372c3c59978fe42818dae2fdc371ff0d08ac65f79783b",
+      "id": "source-6c056a58dfe14695291dea02",
+      "locator": "https://ar5iv.labs.arxiv.org/html/2002.07526",
+      "policy": {
+        "attribution": "[2002.07526] A Survey of Deep Learning Techniques for Neural Machine Translation · web-766b50d3e1041b11 · 2026-12-26 · f3b590ef83c8402bea5372c3c59978fe42818dae2fdc371ff0d08ac65f79783b",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "[2002.07526] A Survey of Deep Learning Techniques for Neural Machine Translation · web-766b50d3e1041b11 · 2026-12-26 · f3b590ef83c8402bea5372c3c59978fe42818dae2fdc371ff0d08ac65f79783b",
+      "url": ""
+    },
+    {
+      "edition": "web-09854b73b3ca9479 · 2026-12-26 · b3ab062e4826e603bd2f774463752f24f39c1ac03209d9f4ad2da38ae7b5ec30",
+      "id": "source-1affc486a450ae320a3ee9ec",
+      "locator": "https://ar5iv.labs.arxiv.org/html/2404.13813",
+      "policy": {
+        "attribution": "[2404.13813] From LLM to NMT: Advancing Low-Resource Machine Translation with Claude · web-09854b73b3ca9479 · 2026-12-26 · b3ab062e4826e603bd2f774463752f24f39c1ac03209d9f4ad2da38ae7b5ec30",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "[2404.13813] From LLM to NMT: Advancing Low-Resource Machine Translation with Claude · web-09854b73b3ca9479 · 2026-12-26 · b3ab062e4826e603bd2f774463752f24f39c1ac03209d9f4ad2da38ae7b5ec30",
+      "url": ""
+    },
+    {
+      "edition": "PMC11208141 · 2026-12-26 · 62fd760533894cbb514e7504164839c82b105d5d05a55f8b40821a58aaa6c6ad",
+      "id": "source-eab9a104a405951caf509864",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11208141.1/PMC11208141.1.xml",
+      "policy": {
+        "attribution": "Scaling neural machine translation to 200 languages · PMC11208141 · 2026-12-26 · 62fd760533894cbb514e7504164839c82b105d5d05a55f8b40821a58aaa6c6ad",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Scaling neural machine translation to 200 languages · PMC11208141 · 2026-12-26 · 62fd760533894cbb514e7504164839c82b105d5d05a55f8b40821a58aaa6c6ad",
+      "url": ""
+    },
+    {
+      "edition": "PMC7463233 · 2026-12-26 · 3728100ad59c40ed2813ca7e45e55a9d2b8ca7c3228d2529951764ad4ab2091f",
+      "id": "source-4a9d490c6ec7c4a6b6dba9f3",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC7463233.1/PMC7463233.1.xml",
+      "policy": {
+        "attribution": "Transforming machine translation: a deep learning system reaches news translation quality comparable to human professionals · PMC7463233 · 2026-12-26 · 3728100ad59c40ed2813ca7e45e55a9d2b8ca7c3228d2529951764ad4ab2091f",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Transforming machine translation: a deep learning system reaches news translation quality comparable to human professionals · PMC7463233 · 2026-12-26 · 3728100ad59c40ed2813ca7e45e55a9d2b8ca7c3228d2529951764ad4ab2091f",
+      "url": ""
+    },
+    {
+      "edition": "PMC8606479 · 2026-12-26 · 9b81a2cb72916b9299f383de8b526924578935b126aaa56555b22753dceb6f39",
+      "id": "source-562da542744379c27127289b",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC8606479.1/PMC8606479.1.xml",
+      "policy": {
+        "attribution": "A Pragmatic Assessment of Google Translate for Emergency Department Instructions · PMC8606479 · 2026-12-26 · 9b81a2cb72916b9299f383de8b526924578935b126aaa56555b22753dceb6f39",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "A Pragmatic Assessment of Google Translate for Emergency Department Instructions · PMC8606479 · 2026-12-26 · 9b81a2cb72916b9299f383de8b526924578935b126aaa56555b22753dceb6f39",
+      "url": ""
+    },
+    {
+      "edition": "web-faec1f81d5f59505 · 2026-12-26 · 33276e81ca2ab0180b651ceef4e2b309414310d3ff603e1cc82deb99d9b459d8",
+      "id": "source-d76166f44af09f2860343f50",
+      "locator": "https://ar5iv.labs.arxiv.org/html/1809.02208",
+      "policy": {
+        "attribution": "[1809.02208] Assessing Gender Bias in Machine Translation – A Case Study with Google Translate · web-faec1f81d5f59505 · 2026-12-26 · 33276e81ca2ab0180b651ceef4e2b309414310d3ff603e1cc82deb99d9b459d8",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "[1809.02208] Assessing Gender Bias in Machine Translation – A Case Study with Google Translate · web-faec1f81d5f59505 · 2026-12-26 · 33276e81ca2ab0180b651ceef4e2b309414310d3ff603e1cc82deb99d9b459d8",
+      "url": ""
+    },
+    {
+      "edition": "web-9d7131b076719692 · 2026-12-26 · 08584751f2f1b253c9ada19834c5320d53341cb40a00a72f4f75fdd2884be256",
+      "id": "source-41477aab2b5b46baea0fe7a3",
+      "locator": "https://journals.openedition.org/traduire/1887",
+      "policy": {
+        "attribution": "Avantages et limites de la post-édition · web-9d7131b076719692 · 2026-12-26 · 08584751f2f1b253c9ada19834c5320d53341cb40a00a72f4f75fdd2884be256",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Avantages et limites de la post-édition · web-9d7131b076719692 · 2026-12-26 · 08584751f2f1b253c9ada19834c5320d53341cb40a00a72f4f75fdd2884be256",
+      "url": ""
+    },
+    {
+      "edition": "web-6c43a93f6063efff · 2026-12-26 · fb3281c0199b59c1f38492c325a8cad55b3ee70364b1e991de359fcb1fcd8297",
+      "id": "source-354196c777f08b5bbe3ed2d6",
+      "locator": "https://en.wikipedia.org/wiki/ALPAC",
+      "policy": {
+        "attribution": "ALPAC - Wikipedia · web-6c43a93f6063efff · 2026-12-26 · fb3281c0199b59c1f38492c325a8cad55b3ee70364b1e991de359fcb1fcd8297",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "ALPAC - Wikipedia · web-6c43a93f6063efff · 2026-12-26 · fb3281c0199b59c1f38492c325a8cad55b3ee70364b1e991de359fcb1fcd8297",
+      "url": ""
+    },
+    {
+      "edition": "web-0c146c3c56ada947 · 2026-12-26 · 5e52075ea3e6a93cbdaed3bb2858a993c156ceb7996d93b42d7b037635d0d956",
+      "id": "source-06ac30c439d31173ab069824",
+      "locator": "https://aclanthology.org/2024.wmt-1.1/",
+      "policy": {
+        "attribution": "Findings of the WMT24 General Machine Translation Shared Task: The LLM Era Is Here but MT Is Not Solved Yet - ACL Anthology · web-0c146c3c56ada947 · 2026-12-26 · 5e52075ea3e6a93cbdaed3bb2858a993c156ceb7996d93b42d7b037635d0d956",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Findings of the WMT24 General Machine Translation Shared Task: The LLM Era Is Here but MT Is Not Solved Yet - ACL Anthology · web-0c146c3c56ada947 · 2026-12-26 · 5e52075ea3e6a93cbdaed3bb2858a993c156ceb7996d93b42d7b037635d0d956",
+      "url": ""
+    }
+  ],
+  "title": "Traduction automatique",
+  "type": "Article"
+}
