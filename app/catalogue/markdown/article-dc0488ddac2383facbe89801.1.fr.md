@@ -1,6 +1,6 @@
 # Treuil
 
-[Catalogue](../../../../../README.md) · [Techniques](../../../../../navigation/techniques/README.md) · [Mécanismes](../../../../../navigation/techniques/mecanismes.md)
+Archive du dépôt · Version 1 · [Version actuelle](../../README.md)
 
 Dans cet exemple de treuil à main, une manivelle solidaire du tambour l’entraîne directement, sans engrenage. 〔1, 2〕
 
@@ -20,8 +20,3 @@ Dans le modèle idéal sans pertes, si le rayon d’enroulement est inférieur �
 
 1. Gutenberg · Scaffolding · Relevé documentaire du 21 décembre 2026 — https://www.gutenberg.org/files/72009/72009-h/72009-h.htm — The Winch
 2. OpenStax · Physics, Simple Machines · Relevé documentaire du 21 décembre 2026 — https://openstax.org/books/physics/pages/9-3-simple-machines — Section 9.3, wheel and axle
-
-## Versions et données
-
-- [Fiche structurée (JSON)](record.json)
-- [Historique (JSON)](history.json)
