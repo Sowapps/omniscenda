@@ -43,9 +43,31 @@ final class PageHttp
             if (!$export) {
                 $library['markdown'] = WikiMarkdown::grants($state, $library['pages'], $lang, $bundle);
                 $library['domains'] = WikiMarkdown::domains($library['markdown']);
+                $library['near'] = self::near($state, $lang);
             }
             return $library;
         });
+    }
+
+    /**
+     * What a page links to outside its own library: its address in the other language and the parts that can be exported.
+     * Both come from the state and the rights of the page itself, so they expire and change with it.
+     */
+    private static function near(array $state, string $lang): array
+    {
+        $translated = PageLibrary::build($state, str_starts_with($lang, 'fr') ? 'en' : 'fr', false);
+        $download = PageLibrary::build($state, $lang, true);
+        $near = ['edition'=>$download['edition'], 'translations'=>[], 'exports'=>[]];
+        foreach ($translated['urls'] as $id => $url) {
+            $near['translations'][$id] = [$url, isset($translated['pages'][$id]['technical'])];
+        }
+        foreach ($download['pages'] + $download['extracts'] as $id => $_) {
+            $selection = $download['extracts'][$id] ?? $download['pages'][$id];
+            $nodes = array_filter($selection['body'], static fn(array $node): bool =>
+                !empty($node['heading']) && ($node['key'] !== 'sections' || empty($selection['_incompleteSections'])));
+            $near['exports'][$id] = ['whole'=>isset($download['pages'][$id]), 'nodes'=>array_column($nodes, 'key')];
+        }
+        return $near;
     }
 
     public static function serve(Request $request, string $path, string $home): Response
@@ -377,25 +399,20 @@ final class PageHttp
                     }
                 }
             } else {
-                $translated = self::library($home, $other, false);
-                if (isset($translated['urls'][$id]) && (!$technical || isset($translated['pages'][$id]['technical']))) {
-                    $alternate = $translated['urls'][$id] . $suffix;
+                [$address, $described] = $library['near']['translations'][$id] ?? [null, false];
+                if ($address !== null && (!$technical || $described)) {
+                    $alternate = $address . $suffix;
                     $options['alternate'] = PagePaths::withLanguage($alternate, $other, $viewParams);
                 }
             }
-            $download = $mode === null ? self::library($home, $requested, true) : null;
-            if ($download !== null && $edition === $download['edition']) {
+            $download = $mode === null && $edition === $library['near']['edition'] ? $library['near']['exports'][$id] ?? null : null;
+            if ($download !== null) {
                 $endpoint = '/api/reader/pages/' . rawurlencode((string)$id) . "/export?lang=$requested&edition=$edition";
-                if (isset($download['pages'][$id])) {
+                if ($download['whole']) {
                     $options['export'] = $endpoint;
                 }
-                $selection = $download['extracts'][$id] ?? $download['pages'][$id] ?? null;
-                if ($selection !== null) {
-                    foreach ($selection['body'] as $node) {
-                        if (!empty($node['heading']) && ($node['key'] !== 'sections' || empty($selection['_incompleteSections']))) {
-                            $options['extracts'][$node['key']] = $endpoint . '&node=' . rawurlencode($node['key']);
-                        }
-                    }
+                foreach ($download['nodes'] as $node) {
+                    $options['extracts'][$node] = $endpoint . '&node=' . rawurlencode($node);
                 }
             }
         }
