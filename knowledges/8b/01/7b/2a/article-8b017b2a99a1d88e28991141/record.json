@@ -1,0 +1,252 @@
+{
+  "allowed": true,
+  "facts": [],
+  "id": "article-8b017b2a99a1d88e28991141",
+  "kind": "subject",
+  "lang": "fr",
+  "lead": "L’alphabet latin est l’ensemble de lettres dont les Romains de l’Antiquité se servaient pour écrire le latin. Le même nom désigne aussi les alphabets modernes qui en descendent, comme celui de l’anglais. À l’époque classique, il comptait 21 lettres, auxquelles s’ajoutaient deux lettres empruntées au grec. Sa forme de base actuelle en a 26, chacune existant en majuscule et en minuscule. De nombreuses langues y ajoutent des signes ou des lettres, d’autres se passent de certaines d’entre elles. Né dans l’Italie antique, sans doute à partir de l’alphabet des Étrusques, il s’est répandu avec l’Empire romain, puis avec le christianisme occidental et la colonisation européenne. Il est aujourd’hui à la base du système d’écriture le plus répandu au monde.",
+  "leadRefs": [
+    "source-36dc36cf9069c8feb2e6dceb",
+    "source-07592e8ebb2cea21f10902f4"
+  ],
+  "policy": {
+    "attribution": "Alphabet latin",
+    "export": true,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "relations": [],
+  "revision": 1,
+  "sections": [
+    {
+      "heading": "Des Phéniciens aux Romains",
+      "refs": [
+        "source-36dc36cf9069c8feb2e6dceb",
+        "source-07592e8ebb2cea21f10902f4",
+        "source-96686d04efca47aeb3f69b59",
+        "source-05eea8ccb016aa654854da3c"
+      ],
+      "text": "Selon l’explication généralement admise, les Romains ont tiré leurs lettres de l’alphabet des Étrusques, un peuple voisin qui a dominé la Rome des premiers temps. Les Étrusques avaient eux-mêmes adapté l’alphabet grec en usage à Cumes, cité grecque du sud de l’Italie. L’alphabet grec descend à son tour de celui des Phéniciens. À chaque étape, les signes ont été adaptés à une autre langue.\n\nLes tout premiers témoignages du latin écrit sont difficiles à établir. Le plus célèbre est la fibule de Préneste, une broche en or présentée au public en 1887. Son inscription en vieux latin nomme l’artisan, Manios, et le propriétaire, Numazios. Elle a d’abord été tenue pour le plus ancien exemple connu de cette langue. En 1980, l’épigraphiste Margherita Guarducci, spécialiste des inscriptions, a soutenu qu’il s’agissait d’un faux. En 2005, le linguiste Markus Hartmann a estimé qu’on pouvait la tenir pour authentique tant qu’aucune preuve décisive de falsification n’était apportée, et l’a datée du VIIe siècle avant notre ère. En 2011, l’équipe d’Edilberto Formigli et de Daniela Ferro a décrit, dans les traits gravés, une cristallisation de l’or qui aurait demandé des siècles. Ces travaux plaident pour l’authenticité, mais l’objet a été si longtemps contesté qu’il ne peut suffire, à lui seul, à dater les débuts de l’écriture latine.\n\nLa fibule n’est pas le seul témoin de cette écriture ancienne. D’autres inscriptions en vieux latin, comme celles de la pierre dite Lapis Niger et du vase de Duenos, sont datées de la fin de la royauté romaine ou du début de la République. Le vieux latin pouvait s’écrire de droite à gauche, comme l’étrusque, ou en boustrophédon, c’est-à-dire en changeant de sens à chaque ligne."
+    },
+    {
+      "heading": "Les lettres de l’époque romaine",
+      "refs": [
+        "source-36dc36cf9069c8feb2e6dceb",
+        "source-d1eb0aa0aafbc67fa1bdd7b4"
+      ],
+      "text": "L’alphabet latin ancien comptait 21 lettres. Le C, issu du gamma grec, y notait à la fois le son « g » et le son « k », peut-être sous l’influence de l’étrusque. Probablement au IIIe siècle avant notre ère, une lettre nouvelle, le G, a été formée en ajoutant un petit trait au C. Elle a pris la place du Z, inutile pour écrire le latin. Le C a dès lors noté en général le son « k ».\n\nAprès la conquête de la Grèce par Rome, le Y et le Z ont été empruntés au grec, le second pour la deuxième fois, afin d’écrire des mots d’origine grecque. Ils ont été placés à la fin de la série, qui est alors devenue : A, B, C, D, E, F, G, H, I, K, L, M, N, O, P, Q, R, S, T, V, X, Y et Z.\n\nLe rhéteur romain Quintilien, auteur d’un traité sur la formation de l’orateur, confirme que ces deux lettres étaient ressenties comme étrangères : il parle d’un emprunt aux Grecs et présente le X comme la dernière lettre de l’alphabet romain. Il rapporte aussi des questions débattues par les maîtres. Certaines lettres semblaient superflues, comme le K, employé aussi pour abréger certains noms, le Q ou le X. D’autres semblaient manquer, notamment un signe propre au V consonne. Les signes I et V, ce dernier transcrit « u » dans l’édition de son texte, servaient en effet tantôt de voyelle, tantôt de consonne, comme au début des mots « iam » (déjà) et « uos » (vous)."
+    },
+    {
+      "heading": "La réforme manquée de Claude",
+      "refs": [
+        "source-20ee8a26c98460298303e23a",
+        "source-36dc36cf9069c8feb2e6dceb",
+        "source-d1eb0aa0aafbc67fa1bdd7b4",
+        "source-75d8228a44b4d1d855226bc1"
+      ],
+      "text": "L’empereur Claude a tenté d’enrichir l’alphabet. Son biographe Suétone raconte qu’il inventa trois lettres, qu’il jugeait très nécessaires, et qu’il publia un livre pour les défendre alors qu’il était encore simple particulier. Devenu empereur, il les fit adopter sans grande difficulté. Suétone ajoute qu’on les voyait encore, de son temps, dans des livres, des registres et des inscriptions de bâtiments.\n\nUne note jointe à la traduction anglaise de Suétone précise la valeur de deux d’entre elles. La première, le digamma, repris d’une ancienne lettre grecque, notait le V consonne. La deuxième, l’antisigma, devait remplacer la lettre grecque psi, qui se lit « ps » ; la note tient cette information du grammairien Priscien. La forme exacte de ce signe est discutée, car on n’a retrouvé aucune inscription qui le porte.\n\nLa note déclare la troisième lettre inconnue. Selon Wikipédia, on en connaît pourtant la forme, Ⱶ, un H réduit à sa moitié, et des exemples, notamment dans les mots « maximus » (le plus grand) et « bibliotheca » (bibliothèque). C’est sa valeur qui reste incertaine. Elle notait peut-être une voyelle brève intermédiaire entre i et u, mais cette hypothèse est contestée. Des inscriptions l’emploient aussi pour rendre l’upsilon bref du grec, que le latin écrivait d’ordinaire Y.\n\nLes trois signes sont vite tombés en désuétude. L’épisode montre qu’un empereur pouvait introduire des lettres, sans pour autant les imposer durablement."
+    },
+    {
+      "heading": "La naissance des minuscules",
+      "refs": [
+        "source-36dc36cf9069c8feb2e6dceb",
+        "source-ec0b5c2ff84a6b542ba82211"
+      ],
+      "text": "Les Romains de l’époque classique ne distinguaient pas majuscules et minuscules. Ils avaient en revanche plusieurs manières de tracer les mêmes lettres : des capitales régulières pour les textes soignés et une cursive, plus rapide, pour les lettres, les comptes ou les exercices d’écoliers. Du IIIe au VIIIe siècle, les copistes ont aussi employé l’onciale, une écriture de livre encore formée de majuscules.\n\nLa minuscule caroline s’est développée à la fin du VIIIe siècle et au IXe, dans l’empire de Charlemagne. Elle n’a pas d’inventeur unique : plusieurs ateliers de copie monastiques ont amélioré des écritures antérieures, issues de la cursive romaine tardive et de l’onciale, avant que leurs modèles ne se rapprochent. Ses lettres arrondies et bien distinctes, ses espaces entre les mots et son emploi réglé des capitales la rendaient plus lisible. Son succès n’a pas été immédiat partout : l’Angleterre et l’Irlande ne l’ont adoptée qu’à partir du milieu du Xe siècle, et d’autres écritures ont subsisté en Espagne et dans le sud de l’Italie.\n\nElle a ensuite évolué vers les écritures gothiques, plus anguleuses. Les humanistes de la Renaissance, qui prenaient les manuscrits carolingiens pour des originaux antiques, s’en sont inspirés pour créer leur propre minuscule. Des imprimeurs des XVe et XVIe siècles, comme Alde Manuce à Venise, ont repris ce modèle, à l’origine des minuscules d’imprimerie modernes. Nos deux séries de lettres n’ont donc pas le même âge : les majuscules remontent à l’Antiquité romaine, les minuscules résultent d’un long travail médiéval."
+    },
+    {
+      "heading": "L’ajout du W, du J et du U",
+      "refs": [
+        "source-36dc36cf9069c8feb2e6dceb",
+        "source-d1eb0aa0aafbc67fa1bdd7b4",
+        "source-20ee8a26c98460298303e23a",
+        "source-e9168c2fcd80b8496ef0726c"
+      ],
+      "text": "Trois lettres séparent l’alphabet romain classique de l’alphabet de base actuel. Le W est apparu au Moyen Âge. Formé à l’origine de deux V liés, il servait à noter des sons des langues germaniques que le latin médiéval ne possédait pas.\n\nLe J et le U ne sont pas des signes entièrement nouveaux. Pendant longtemps, I et J, d’une part, U et V, d’autre part, n’ont été que des variantes de forme d’une même lettre. C’est seulement après la Renaissance que s’est établi l’usage de réserver I et U aux voyelles, J et V aux consonnes. L’ambiguïté que Quintilien signalait déjà a ainsi été levée dans l’écriture, sans recourir aux lettres de Claude.\n\nCes ajouts répondaient surtout aux besoins des langues parlées en Europe, et non à ceux du latin des Romains. Une lettre n’a d’ailleurs pas une valeur fixe : le C se prononce « k » ou « s » en anglais, mais « dj » en turc."
+    },
+    {
+      "heading": "Une diffusion mondiale",
+      "refs": [
+        "source-36dc36cf9069c8feb2e6dceb",
+        "source-07592e8ebb2cea21f10902f4"
+      ],
+      "text": "L’expansion romaine a porté l’alphabet autour de la Méditerranée, surtout dans l’ouest de l’Empire, car le grec restait la langue commune de l’est. Au Moyen Âge, le christianisme occidental l’a fait adopter par des peuples d’Europe du Nord et du Centre. Il y a remplacé des écritures plus anciennes, comme les runes des langues germaniques et l’ogham des langues celtiques. Vers 1500, il restait pourtant limité pour l’essentiel à l’ouest, au nord et au centre de l’Europe.\n\nLa colonisation et les missions chrétiennes l’ont ensuite introduit en Amérique, en Océanie, en Afrique et dans une partie de l’Asie. Au Viêt Nam, un alphabet latin conçu sous l’influence de missionnaires portugais a remplacé les caractères chinois dans l’administration au XIXe siècle, sous la domination française.\n\nL’alphabet latin est ainsi employé en Europe occidentale et centrale, dans la majeure partie de l’Afrique subsaharienne, en Amérique et en Océanie. Le nombre de ses utilisateurs est mal connu. Une première estimation, reprise par Wikipédia, parle de plus de 3 000 langues écrites avec ces lettres et parlées par environ 70 % de la population mondiale. Une autre, donnée par la même encyclopédie pour décembre 2024, compte environ 3 milliards d’utilisateurs, soit près de 40 %. Les deux chiffres ne mesurent pas forcément la même chose, car on peut parler une langue sans l’écrire. Ils ne permettent donc pas de fixer une proportion sûre."
+    },
+    {
+      "heading": "Changer d’alphabet, un choix politique",
+      "refs": [
+        "source-e9168c2fcd80b8496ef0726c",
+        "source-07592e8ebb2cea21f10902f4",
+        "source-6085a4a2b6832a8f47ee11db"
+      ],
+      "text": "L’adoption de l’alphabet latin a parfois été décidée par un État. En Turquie, la loi du 1er novembre 1928, voulue par Mustafa Kemal Atatürk, a remplacé l’alphabet ottoman, fondé sur l’écriture arabe. Des partisans d’une réforme jugeaient cette écriture difficile à apprendre. Elle convenait mal au turc, dont elle ne distinguait pas clairement toutes les voyelles. Le projet avait aussi des adversaires : en 1923, une proposition semblable avait été écartée au nom de l’unité de l’islam.\n\nLe nouvel alphabet comprend des lettres adaptées aux sons du turc, comme Ş, Ğ ou un I sans point distinct du I avec point. Il exclut en revanche le Q et le W, employés en kurde. Des personnes ont été poursuivies pour les avoir utilisés : en 2005, vingt ont été condamnées à une amende pour des pancartes en kurde. Des réformes de 2013 étaient censées autoriser ces lettres, mais la Cour constitutionnelle a confirmé en 2022 leur interdiction dans les noms.\n\nEn Union soviétique, la plupart des peuples de langue turcique, c’est-à-dire apparentée au turc, et d’autres encore sont passés à une écriture latine autour des années 1930, au cours d’une campagne officielle. Puis la politique s’est inversée. Sous Staline, le pouvoir soviétique a imposé le cyrillique, l’alphabet du russe, aux républiques de langue turcique. Selon l’article de Wikipédia sur la réforme turque, il voulait ainsi couper les liens entre elles et freiner le nationalisme qui cherchait à unir ces peuples. Le changement a touché la plupart des langues du pays, mais quelques-unes, comme le géorgien et l’arménien, y ont échappé. Sa date varie selon les articles de l’encyclopédie : l’un le situe dans les années 1940, un autre décrit une campagne lancée en 1936 et en grande partie achevée en 1940.\n\nAprès la fin de l’Union soviétique, en 1991, des États comme l’Azerbaïdjan et le Turkménistan sont revenus aux lettres latines. Le choix d’un alphabet touche ainsi à l’enseignement, mais aussi à la religion, à l’identité et au pouvoir. Il peut être imposé à ceux qui l’emploient."
+    },
+    {
+      "heading": "Variantes nationales et usage informatique",
+      "refs": [
+        "source-36dc36cf9069c8feb2e6dceb",
+        "source-07592e8ebb2cea21f10902f4",
+        "source-e9168c2fcd80b8496ef0726c"
+      ],
+      "text": "Il n’existe pas un alphabet latin unique, mais une famille d’alphabets. L’anglais emploie les 26 lettres de base. L’italien en écarte certaines, tandis que le hongrois et le vietnamien en ajoutent. Beaucoup de langues complètent les lettres par des signes diacritiques, c’est-à-dire des marques comme les accents, la cédille ou le tréma. L’ordre alphabétique et la prononciation varient aussi d’une langue à l’autre. Les linguistes disposent en outre d’un alphabet phonétique international, construit sur cette base et destiné à transcrire les sons des langues.\n\nL’informatique a renforcé le rôle des 26 lettres. Dans les années 1960, l’industrie a eu besoin d’un codage commun des caractères. Le code américain ASCII, qui contenait les majuscules et les minuscules de l’alphabet anglais, a servi de base à une norme internationale. Les lettres propres aux autres langues ont été traitées comme des extensions dans des normes ultérieures, dont celle qui correspond à Unicode, un répertoire commun de caractères. Cette hiérarchie tient au poids des États-Unis dans l’industrie de l’époque : elle ne signifie pas que les lettres accentuées seraient secondaires dans les langues qui les emploient. L’enjeu reste concret pour écrire correctement les noms ; une norme allemande, DIN 91379, définit à cette fin les caractères nécessaires aux échanges de données en Europe."
+    }
+  ],
+  "slug": "article-8b017b2a99a1d88e28991141",
+  "sources": [
+    {
+      "edition": "web-957f307d1aa1de59 · 2026-12-26 · a269dab97f3daf023e3e95bb48246d11eec67cf5b5b0db574614e81df939ecd8",
+      "id": "source-36dc36cf9069c8feb2e6dceb",
+      "locator": "https://en.wikipedia.org/wiki/Latin_alphabet",
+      "policy": {
+        "attribution": "Latin alphabet - Wikipedia · web-957f307d1aa1de59 · 2026-12-26 · a269dab97f3daf023e3e95bb48246d11eec67cf5b5b0db574614e81df939ecd8",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Latin alphabet - Wikipedia · web-957f307d1aa1de59 · 2026-12-26 · a269dab97f3daf023e3e95bb48246d11eec67cf5b5b0db574614e81df939ecd8",
+      "url": ""
+    },
+    {
+      "edition": "web-accdd2ae19c939aa · 2026-12-26 · 13aa637cd6a6b33696cdce622ee3fb1d99fe7c0687285c9ca65699f9e3748820",
+      "id": "source-07592e8ebb2cea21f10902f4",
+      "locator": "https://en.wikipedia.org/wiki/Latin_script",
+      "policy": {
+        "attribution": "Latin script - Wikipedia · web-accdd2ae19c939aa · 2026-12-26 · 13aa637cd6a6b33696cdce622ee3fb1d99fe7c0687285c9ca65699f9e3748820",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Latin script - Wikipedia · web-accdd2ae19c939aa · 2026-12-26 · 13aa637cd6a6b33696cdce622ee3fb1d99fe7c0687285c9ca65699f9e3748820",
+      "url": ""
+    },
+    {
+      "edition": "web-ef797c1e35bb955f · 2026-12-26 · f592e8015af199fb9b4b80c28d7b77d5f9bc02e8d02fa6122b9c2003ac79a80f",
+      "id": "source-96686d04efca47aeb3f69b59",
+      "locator": "https://en.wikipedia.org/wiki/Praeneste_fibula",
+      "policy": {
+        "attribution": "Praeneste fibula - Wikipedia · web-ef797c1e35bb955f · 2026-12-26 · f592e8015af199fb9b4b80c28d7b77d5f9bc02e8d02fa6122b9c2003ac79a80f",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Praeneste fibula - Wikipedia · web-ef797c1e35bb955f · 2026-12-26 · f592e8015af199fb9b4b80c28d7b77d5f9bc02e8d02fa6122b9c2003ac79a80f",
+      "url": ""
+    },
+    {
+      "edition": "web-1842310251367ae5 · 2026-12-26 · 920da2f8cc818333bd68b7ebbfd118873ae32758dce31aa7b49d0f14ebcc958a",
+      "id": "source-05eea8ccb016aa654854da3c",
+      "locator": "https://en.wikipedia.org/wiki/Old_Latin",
+      "policy": {
+        "attribution": "Old Latin - Wikipedia · web-1842310251367ae5 · 2026-12-26 · 920da2f8cc818333bd68b7ebbfd118873ae32758dce31aa7b49d0f14ebcc958a",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Old Latin - Wikipedia · web-1842310251367ae5 · 2026-12-26 · 920da2f8cc818333bd68b7ebbfd118873ae32758dce31aa7b49d0f14ebcc958a",
+      "url": ""
+    },
+    {
+      "edition": "web-9c8f5ad6c25ad80d · 2026-12-26 · 788a408b89760dee52a33f5be78369ab8d22a491d5c7fb1d940ed090e6b61b40",
+      "id": "source-d1eb0aa0aafbc67fa1bdd7b4",
+      "locator": "https://cts.perseids.org/read/latinLit/phi1002/phi001/perseus-eng2/1.4.6-1.4.10",
+      "policy": {
+        "attribution": "Capitains Nemo · web-9c8f5ad6c25ad80d · 2026-12-26 · 788a408b89760dee52a33f5be78369ab8d22a491d5c7fb1d940ed090e6b61b40",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Capitains Nemo · web-9c8f5ad6c25ad80d · 2026-12-26 · 788a408b89760dee52a33f5be78369ab8d22a491d5c7fb1d940ed090e6b61b40",
+      "url": ""
+    },
+    {
+      "edition": "web-4acf64b33fc5ef87 · 2026-12-26 · 8d8834b725eb55b0010adf84ef975a349cc64958f7bf20d8a11466cdcaa75af4",
+      "id": "source-20ee8a26c98460298303e23a",
+      "locator": "https://cts.perseids.org/read/latinLit/phi1348/abo015/perseus-eng2/41",
+      "policy": {
+        "attribution": "Capitains Nemo · web-4acf64b33fc5ef87 · 2026-12-26 · 8d8834b725eb55b0010adf84ef975a349cc64958f7bf20d8a11466cdcaa75af4",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Capitains Nemo · web-4acf64b33fc5ef87 · 2026-12-26 · 8d8834b725eb55b0010adf84ef975a349cc64958f7bf20d8a11466cdcaa75af4",
+      "url": ""
+    },
+    {
+      "edition": "web-3fe3fe2d0b11863f · 2026-12-26 · f5ac919d463d785b6dae4166475277ae2c745eb29704c057f5ac4cf94277f28d",
+      "id": "source-75d8228a44b4d1d855226bc1",
+      "locator": "https://en.wikipedia.org/wiki/Claudian_letters",
+      "policy": {
+        "attribution": "Claudian letters - Wikipedia · web-3fe3fe2d0b11863f · 2026-12-26 · f5ac919d463d785b6dae4166475277ae2c745eb29704c057f5ac4cf94277f28d",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Claudian letters - Wikipedia · web-3fe3fe2d0b11863f · 2026-12-26 · f5ac919d463d785b6dae4166475277ae2c745eb29704c057f5ac4cf94277f28d",
+      "url": ""
+    },
+    {
+      "edition": "web-046d5b70aca4b332 · 2026-12-26 · df4692d3c7c76e5ae12c44538e74e18df03f0c0a709783093d5be4b40298808d",
+      "id": "source-ec0b5c2ff84a6b542ba82211",
+      "locator": "https://en.wikipedia.org/wiki/Carolingian_minuscule",
+      "policy": {
+        "attribution": "Carolingian minuscule - Wikipedia · web-046d5b70aca4b332 · 2026-12-26 · df4692d3c7c76e5ae12c44538e74e18df03f0c0a709783093d5be4b40298808d",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Carolingian minuscule - Wikipedia · web-046d5b70aca4b332 · 2026-12-26 · df4692d3c7c76e5ae12c44538e74e18df03f0c0a709783093d5be4b40298808d",
+      "url": ""
+    },
+    {
+      "edition": "web-702e96e0ece0e031 · 2026-12-26 · cf41ede273af38c404a51005423044a4a919f9046758b69bd480512eff9366bc",
+      "id": "source-e9168c2fcd80b8496ef0726c",
+      "locator": "https://en.wikipedia.org/wiki/Turkish_alphabet_reform",
+      "policy": {
+        "attribution": "Turkish alphabet reform - Wikipedia · web-702e96e0ece0e031 · 2026-12-26 · cf41ede273af38c404a51005423044a4a919f9046758b69bd480512eff9366bc",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Turkish alphabet reform - Wikipedia · web-702e96e0ece0e031 · 2026-12-26 · cf41ede273af38c404a51005423044a4a919f9046758b69bd480512eff9366bc",
+      "url": ""
+    },
+    {
+      "edition": "web-be2644ece767f81d · 2026-12-26 · 6a41aa3685db1468804a492ee79da87237bc58d0c22fc091c8f832eda11cd3fc",
+      "id": "source-6085a4a2b6832a8f47ee11db",
+      "locator": "https://en.wikipedia.org/wiki/Latinisation_in_the_Soviet_Union",
+      "policy": {
+        "attribution": "Latinisation in the Soviet Union - Wikipedia · web-be2644ece767f81d · 2026-12-26 · 6a41aa3685db1468804a492ee79da87237bc58d0c22fc091c8f832eda11cd3fc",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Latinisation in the Soviet Union - Wikipedia · web-be2644ece767f81d · 2026-12-26 · 6a41aa3685db1468804a492ee79da87237bc58d0c22fc091c8f832eda11cd3fc",
+      "url": ""
+    }
+  ],
+  "title": "Alphabet latin",
+  "type": "Article"
+}

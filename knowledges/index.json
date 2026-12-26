@@ -23,6 +23,16 @@
       ]
     ],
     [
+      "alphabet-latin",
+      "article-8b017b2a99a1d88e28991141",
+      "article-8b017b2a99a1d88e28991141.json",
+      [
+        "article",
+        "history",
+        "versions"
+      ]
+    ],
+    [
       "apprentissage-automatique",
       "article-f4895000f177729e710b434f",
       "article-f4895000f177729e710b434f.json",
@@ -2003,6 +2013,7 @@
     "article-8285a85c391e622b94cdb8dc": "intelligence-artificielle/evaluation",
     "article-845574402774fe14f82c4733": "mathematiques/geometrie",
     "article-8a9e098fd885fb4e2234c875": "mathematiques/nombres",
+    "article-8b017b2a99a1d88e28991141": "langues/ecritures",
     "article-8cd74f7b97e25df9cfc91f9a": "astronomie/telescopes",
     "article-8d6ffd6b86345845738a85a5": "informatique/materiel",
     "article-8fc26da5f7ac02028fd4fc69": "astronomie/systeme-solaire",
