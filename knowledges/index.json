@@ -363,6 +363,16 @@
       ]
     ],
     [
+      "energie-solaire-photovoltaique",
+      "article-1ce653b2e992eee063cd50bd",
+      "article-1ce653b2e992eee063cd50bd.json",
+      [
+        "article",
+        "history",
+        "versions"
+      ]
+    ],
+    [
       "engrenage",
       "article-eee0d6f05eb14b3dc4c7743d",
       "article-eee0d6f05eb14b3dc4c7743d.json",
@@ -1727,6 +1737,7 @@
     "article-193c00f45532401b6857855a": "informatique/rfc",
     "article-19713b9265f4454ae4b8fb78": "intelligence-artificielle/usages",
     "article-1b0b3f439882e4d459206acd": "astronomie/systeme-solaire",
+    "article-1ce653b2e992eee063cd50bd": "climat/energie",
     "article-1d457300c940afb3bdbdc407": "informatique/formats",
     "article-1e1c61bada82036e0fe25ee4": "mathematiques/nombres",
     "article-239504fd7bbcac9724411a8d": "geographie/montagnes",
