@@ -15,11 +15,14 @@
   "id": "article-291dce50e1397f7a8ce378eb",
   "kind": "subject",
   "lang": "fr",
-  "lead": "Un spectroscope décompose la lumière selon sa longueur d’onde. Un spectrographe enregistre le spectre ainsi obtenu et permet de comparer l’intensité lumineuse aux différentes longueurs d’onde.",
+  "lead": "Un spectroscope décompose la lumière selon sa longueur d’onde. Un spectrographe enregistre le spectre ainsi obtenu et permet de comparer l’intensité lumineuse aux différentes longueurs d’onde. Dans sa forme classique, l’instrument réunit une fente fine, une lentille, un prisme et une lunette par laquelle l’observateur regarde le spectre. Il a permis de reconnaître des éléments chimiques à leur seule lumière, dans une flamme de laboratoire comme dans l’atmosphère du Soleil.",
   "leadRefs": [
     "source-87a363334dd5e7f90ecd48b4",
     "source-5ebe4d8587c32c3496e0c12c",
-    "source-ea7699113cddd9c8200db007"
+    "source-ea7699113cddd9c8200db007",
+    "source-60f11c3076a43d76d6b4637a",
+    "source-ac8ebab6462f397edb9b4ea2",
+    "source-7cf1b4d4bab71076f402c9d2"
   ],
   "policy": {
     "attribution": "Spectroscope",
@@ -31,7 +34,7 @@
   },
   "published": true,
   "relations": [],
-  "revision": 1,
+  "revision": 2,
   "sections": [
     {
       "heading": "Information portée par le spectre",
@@ -52,6 +55,51 @@
         "source-ea7699113cddd9c8200db007"
       ],
       "text": "Le pouvoir de résolution s’écrit R = λ/Δλ, où Δλ est l’écart spectral résolu à la longueur d’onde λ. Pour NIRSpec, il vaut environ 100 avec le prisme, et 1 000 ou 2 700 selon le réseau utilisé. Le mode à 2 700 sépare les longueurs d’onde les plus proches."
+    },
+    {
+      "heading": "Trajet de la lumière dans l’instrument",
+      "refs": [
+        "source-60f11c3076a43d76d6b4637a",
+        "source-21c798f41000a33c627cd0b6",
+        "source-7cf1b4d4bab71076f402c9d2",
+        "source-ab3ef098e50706795593ae78"
+      ],
+      "text": "La lumière entre par une fente étroite. Une première lentille, ou un miroir dans certains appareils, rend ensuite ses rayons parallèles : c’est le collimateur. Sans lui, une même longueur d’onde arriverait sous plusieurs angles sur un réseau et le spectre serait flou.\n\nVient alors l’élément qui sépare les longueurs d’onde. Dans un prisme, la lumière est déviée à l’entrée et à la sortie du verre, et le violet l’est davantage que le rouge. Un réseau de diffraction obtient cette séparation grâce à de nombreux traits fins et réguliers, qui renvoient ou transmettent chaque longueur d’onde dans une direction différente. Il peut en compter plusieurs centaines par millimètre.\n\nEnfin, une lunette permet de regarder le spectre à l’œil. Dans un spectrographe astronomique, une optique appelée caméra le projette plutôt sur un détecteur électronique.\n\nLes raies visibles dans un spectre sont en fait des images de la fente, décalées selon la longueur d’onde. La largeur de la fente fixe donc la finesse minimale des raies. Une fente étroite les affine, mais elle arrête aussi la lumière qui tombe à côté de l’ouverture."
+    },
+    {
+      "heading": "Origine des raies claires et sombres",
+      "refs": [
+        "source-7cf1b4d4bab71076f402c9d2",
+        "source-2f240e3f873c0eec0cad30ce"
+      ],
+      "text": "On distingue trois grands types de spectres. Un solide chaud ou un gaz très dense émet un spectre continu, où les couleurs se suivent sans interruption. Un gaz chaud et peu dense, observé seul, produit un spectre d’émission : quelques raies brillantes séparées. Si une source continue se trouve derrière un gaz peu dense et plus froid, celui-ci retire certaines longueurs d’onde. Des raies sombres apparaissent alors sur le fond continu : c’est un spectre d’absorption.\n\nCes raies s’expliquent par la structure des atomes. Les électrons d’un atome ne peuvent occuper que certains niveaux d’énergie. Pour passer à un niveau supérieur, un électron absorbe un photon, c’est-à-dire un grain de lumière, dont l’énergie correspond exactement à l’écart entre les deux niveaux. En redescendant, il émet un photon selon la même règle. Dans l’hydrogène, le passage du deuxième au troisième niveau absorbe ainsi une lumière de 656 nanomètres.\n\nComme les niveaux diffèrent d’un élément à l’autre, chaque sorte d’atome possède son propre motif de raies. Un même gaz absorbe et émet aux mêmes longueurs d’onde. C’est la position des raies, et non leur seul éclat, qui permet de l’identifier."
+    },
+    {
+      "heading": "Des couleurs du prisme à l’analyse chimique",
+      "refs": [
+        "source-7cf1b4d4bab71076f402c9d2",
+        "source-ac8ebab6462f397edb9b4ea2"
+      ],
+      "text": "En 1672, Isaac Newton décrit une expérience où la lumière du Soleil traverse un petit trou, puis un prisme. Il en conclut que la lumière blanche est un mélange de couleurs. En 1802, William Wollaston ajoute une lentille pour former une image nette du spectre solaire et y remarque des bandes sombres, qu’il prend à tort pour des limites naturelles entre les couleurs. Selon le manuel d’astronomie d’OpenStax, Joseph Fraunhofer en relève environ 600 en 1815, ce qui conduit à écarter cette explication.\n\nEn 1860, Gustav Kirchhoff et Robert Bunsen publient une méthode d’analyse chimique fondée sur les raies. Leur appareil associe deux petites lunettes et un prisme creux de 60°, rempli de sulfure de carbone, un liquide. La première lunette porte une fente à la place de l’oculaire ; la seconde sert à observer. Un sel est chauffé devant la fente, dans une flamme peu lumineuse. Pour les métaux alcalins et alcalino-terreux étudiés, comme le sodium ou le calcium, les auteurs constatent que ni le composé employé ni la flamme ne modifient la position des raies.\n\nVers la même époque, Kirchhoff reconnaît aussi le sodium dans le Soleil. L’hélium sera ensuite découvert dans le spectre solaire avant d’être identifié sur Terre. Ces étapes décrivent une mise au point progressive et ne suffisent pas, à elles seules, à désigner un inventeur unique du spectroscope."
+    },
+    {
+      "heading": "De la flamme aux planètes lointaines",
+      "refs": [
+        "source-ac8ebab6462f397edb9b4ea2",
+        "source-2cae8b98629a95caa8a726de",
+        "source-ef9d1561ebf157a3a4edd2aa",
+        "source-94c6b135c92f8eadc21a9184"
+      ],
+      "text": "L’analyse spectrale peut révéler des traces infimes. Dans leur article de 1860, Kirchhoff et Bunsen estiment que l’œil perçoit nettement, par sa raie jaune, moins d’un tiers de millionième de milligramme d’un sel de sodium. Cette sensibilité a un revers : le sodium présent dans l’air suffit souvent à faire apparaître la raie. Elle varie aussi selon les éléments ; les auteurs jugent la réaction du baryum moins sensible. La méthode distingue en outre les constituants d’un mélange : la raie rouge du lithium reste visible au spectroscope alors que l’œil nu ne voit que le jaune du sodium.\n\nLe même principe s’applique à des objets inaccessibles. Avec NIRSpec, spectrographe du télescope spatial James-Webb, une équipe a étudié WASP-39b, une planète géante gazeuse qui passe devant une étoile autre que le Soleil. Son atmosphère absorbe une partie de la lumière de l’étoile. Les chercheurs ont relevé une forte absorption vers 4,3 micromètres, dans l’infrarouge, invisible à l’œil. Ils l’attribuent au dioxyde de carbone, après comparaison avec des modèles et avec d’autres spectres. Ce signal ressort très nettement du bruit de mesure. Un autre, beaucoup plus faible, vers 4,0 micromètres, n’était pas expliqué par les modèles de cette première étude.\n\nD’autres travaux du même programme d’observation l’ont ensuite attribué au dioxyde de soufre, un gaz composé de soufre et d’oxygène. Une observation plus détaillée, faite elle aussi avec NIRSpec, en fait le meilleur candidat parmi les substances examinées. Des modèles montrent en outre que ce gaz peut se former dans l’atmosphère de WASP-39b par des réactions chimiques que déclenche la lumière."
+    },
+    {
+      "heading": "Précautions pour interpréter un spectre",
+      "refs": [
+        "source-2f240e3f873c0eec0cad30ce",
+        "source-7cf1b4d4bab71076f402c9d2",
+        "source-ab3ef098e50706795593ae78"
+      ],
+      "text": "Un spectre ne se lit pas comme une simple liste d’ingrédients. Les raies d’un élément dépendent aussi de l’état de ses atomes. Dans un gaz plus chaud, les collisions portent davantage d’électrons vers des niveaux élevés, ce qui change les raies d’absorption possibles. Un atome qui a perdu un électron, dit ionisé, ne produit plus les mêmes raies. L’hydrogène ionisé, privé de son unique électron, ne donne aucune raie d’absorption. L’absence d’une raie ne prouve donc pas, à elle seule, l’absence de l’élément.\n\nL’état de la matière compte également. Les liquides et les solides peuvent former des raies ou des bandes, mais elles sont plus larges, moins nettes et plus difficiles à interpréter que celles d’un gaz peu dense.\n\nL’instrument impose enfin ses propres limites. Un cours d’astronomie de Vik Dhillon donne un repère approximatif : au-dessous d’un pouvoir de résolution de 1 000, les raies des astres ne sont généralement pas séparées ; entre 1 000 et 10 000, on peut étudier les plus larges ; au-delà de 10 000, on accède au détail des raies étroites de la plupart des étoiles. En pratique, la largeur de la fente, le détecteur et la qualité de l’optique limitent souvent la finesse obtenue avant la diffraction du réseau lui-même."
     }
   ],
   "slug": "article-291dce50e1397f7a8ce378eb",
@@ -100,6 +148,141 @@
       },
       "title": "ESA · NIRSpec · Relevé documentaire du 21 décembre 2026",
       "url": ""
+    },
+    {
+      "edition": "web-dd2dfad0f7a4bcda · 2026-12-26 · dec9a91ec7354be0b6d8ae3639cb51b273962e474536ee4df85db54998e53407",
+      "id": "source-60f11c3076a43d76d6b4637a",
+      "locator": "https://catalogue.museogalileo.it/indepth/Spectroscope.html",
+      "policy": {
+        "attribution": "Museo Galileo - In depth - Spectroscope · web-dd2dfad0f7a4bcda · 2026-12-26 · dec9a91ec7354be0b6d8ae3639cb51b273962e474536ee4df85db54998e53407",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Museo Galileo - In depth - Spectroscope · web-dd2dfad0f7a4bcda · 2026-12-26 · dec9a91ec7354be0b6d8ae3639cb51b273962e474536ee4df85db54998e53407",
+      "url": "https://catalogue.museogalileo.it/indepth/Spectroscope.html"
+    },
+    {
+      "edition": "web-b3f0e421f2ac7635 · 2026-12-26 · 0d5a87360422f3f6796c22f8ef981321b1c315db64037e1d9c3f3d95ac0cf530",
+      "id": "source-ac8ebab6462f397edb9b4ea2",
+      "locator": "https://chemteam.info/Chem-History/Kirchhoff-Bunsen-1860.html",
+      "policy": {
+        "attribution": "Kirchhoff and Bunsen on Spectroscopy · web-b3f0e421f2ac7635 · 2026-12-26 · 0d5a87360422f3f6796c22f8ef981321b1c315db64037e1d9c3f3d95ac0cf530",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Kirchhoff and Bunsen on Spectroscopy · web-b3f0e421f2ac7635 · 2026-12-26 · 0d5a87360422f3f6796c22f8ef981321b1c315db64037e1d9c3f3d95ac0cf530",
+      "url": "https://chemteam.info/Chem-History/Kirchhoff-Bunsen-1860.html"
+    },
+    {
+      "edition": "web-0bddf8da42be50b9 · 2026-12-26 · 47047b5bb2328f23fd8a96fc55a93d9f106ecb5b29922cbbe10707c0f2caad60",
+      "id": "source-7cf1b4d4bab71076f402c9d2",
+      "locator": "https://openstax.org/books/astronomy/pages/5-3-spectroscopy-in-astronomy",
+      "policy": {
+        "attribution": "5.3 Spectroscopy in Astronomy - Astronomy | OpenStax · web-0bddf8da42be50b9 · 2026-12-26 · 47047b5bb2328f23fd8a96fc55a93d9f106ecb5b29922cbbe10707c0f2caad60",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "5.3 Spectroscopy in Astronomy - Astronomy | OpenStax · web-0bddf8da42be50b9 · 2026-12-26 · 47047b5bb2328f23fd8a96fc55a93d9f106ecb5b29922cbbe10707c0f2caad60",
+      "url": "https://openstax.org/books/astronomy/pages/5-3-spectroscopy-in-astronomy"
+    },
+    {
+      "edition": "web-cdf48da21364a3be · 2026-12-26 · 0b19c031283a7111b646beb657cd217405841d81aaf62c7919f410112a439efd",
+      "id": "source-21c798f41000a33c627cd0b6",
+      "locator": "https://vikdhillon.staff.shef.ac.uk/teaching/phy217/instruments/phy217_inst_basicspect.html",
+      "policy": {
+        "attribution": "vik dhillon: phy217 - instruments - spectrographs - basic spectrograph design · web-cdf48da21364a3be · 2026-12-26 · 0b19c031283a7111b646beb657cd217405841d81aaf62c7919f410112a439efd",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "vik dhillon: phy217 - instruments - spectrographs - basic spectrograph design · web-cdf48da21364a3be · 2026-12-26 · 0b19c031283a7111b646beb657cd217405841d81aaf62c7919f410112a439efd",
+      "url": "https://vikdhillon.staff.shef.ac.uk/teaching/phy217/instruments/phy217_inst_basicspect.html"
+    },
+    {
+      "edition": "web-f2e73d17425cc86b · 2026-12-26 · 02d7ec4d9df8bea9f5213046aec03f03511310dd22fbaecd400e0f28e167be87",
+      "id": "source-ab3ef098e50706795593ae78",
+      "locator": "https://vikdhillon.staff.shef.ac.uk/teaching/phy217/instruments/phy217_inst_dispersion.html",
+      "policy": {
+        "attribution": "vik dhillon: phy217 - instruments - spectrographs - dispersion and spectral resolution · web-f2e73d17425cc86b · 2026-12-26 · 02d7ec4d9df8bea9f5213046aec03f03511310dd22fbaecd400e0f28e167be87",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "vik dhillon: phy217 - instruments - spectrographs - dispersion and spectral resolution · web-f2e73d17425cc86b · 2026-12-26 · 02d7ec4d9df8bea9f5213046aec03f03511310dd22fbaecd400e0f28e167be87",
+      "url": "https://vikdhillon.staff.shef.ac.uk/teaching/phy217/instruments/phy217_inst_dispersion.html"
+    },
+    {
+      "edition": "web-96f899f5739b4590 · 2026-12-26 · 2c43639f04038d074c0f369843a37704bacc39c132b1e8998d202d4280d70172",
+      "id": "source-2f240e3f873c0eec0cad30ce",
+      "locator": "https://openstax.org/books/astronomy/pages/5-5-formation-of-spectral-lines",
+      "policy": {
+        "attribution": "5.5 Formation of Spectral Lines - Astronomy | OpenStax · web-96f899f5739b4590 · 2026-12-26 · 2c43639f04038d074c0f369843a37704bacc39c132b1e8998d202d4280d70172",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "5.5 Formation of Spectral Lines - Astronomy | OpenStax · web-96f899f5739b4590 · 2026-12-26 · 2c43639f04038d074c0f369843a37704bacc39c132b1e8998d202d4280d70172",
+      "url": "https://openstax.org/books/astronomy/pages/5-5-formation-of-spectral-lines"
+    },
+    {
+      "edition": "PMC9946830 · 2026-12-26 · 4c10d0980b1bf1f84e66424d75db4b4874be257d05cd434f43162abe6c8fca63",
+      "id": "source-2cae8b98629a95caa8a726de",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC9946830.1/PMC9946830.1.xml",
+      "policy": {
+        "attribution": "Identification of carbon dioxide in an exoplanet atmosphere · PMC9946830 · 2026-12-26 · 4c10d0980b1bf1f84e66424d75db4b4874be257d05cd434f43162abe6c8fca63",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Identification of carbon dioxide in an exoplanet atmosphere · PMC9946830 · 2026-12-26 · 4c10d0980b1bf1f84e66424d75db4b4874be257d05cd434f43162abe6c8fca63",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC9946830.1/PMC9946830.1.xml"
+    },
+    {
+      "edition": "PMC9946835 · 2026-12-26 · 50c89ed61ce076892597cac7abb4f56daa8c5a8243c84f99c22e046b798297d8",
+      "id": "source-ef9d1561ebf157a3a4edd2aa",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC9946835.1/PMC9946835.1.xml",
+      "policy": {
+        "attribution": "Early Release Science of the exoplanet WASP-39b with JWST NIRSpec G395H · PMC9946835 · 2026-12-26 · 50c89ed61ce076892597cac7abb4f56daa8c5a8243c84f99c22e046b798297d8",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Early Release Science of the exoplanet WASP-39b with JWST NIRSpec G395H · PMC9946835 · 2026-12-26 · 50c89ed61ce076892597cac7abb4f56daa8c5a8243c84f99c22e046b798297d8",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC9946835.1/PMC9946835.1.xml"
+    },
+    {
+      "edition": "PMC10191860 · 2026-12-26 · 95eaff23510ee9b628b27d14b85e033a5790b6798b606b21797b46b5aceda9ae",
+      "id": "source-94c6b135c92f8eadc21a9184",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC10191860.1/PMC10191860.1.xml",
+      "policy": {
+        "attribution": "Photochemically produced SO2 in the atmosphere of WASP-39b · PMC10191860 · 2026-12-26 · 95eaff23510ee9b628b27d14b85e033a5790b6798b606b21797b46b5aceda9ae",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Photochemically produced SO2 in the atmosphere of WASP-39b · PMC10191860 · 2026-12-26 · 95eaff23510ee9b628b27d14b85e033a5790b6798b606b21797b46b5aceda9ae",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC10191860.1/PMC10191860.1.xml"
     }
   ],
   "title": "Spectroscope",
