@@ -13,6 +13,16 @@
       ]
     ],
     [
+      "apprentissage-automatique",
+      "article-f4895000f177729e710b434f",
+      "article-f4895000f177729e710b434f.json",
+      [
+        "article",
+        "history",
+        "versions"
+      ]
+    ],
+    [
       "articles-de-la-confederation-des-etats-unis-1777-1789",
       "article-523bc2edfa84a347970d1d4a",
       "articles-de-la-confederation-des-etats-unis-1777-1789.json",
@@ -1888,6 +1898,7 @@
     "article-f40cbfb7db3242c080cc6fdb": "informatique/rfc",
     "article-f439d166b11c87aeb5e986c5": "arts/sculpture",
     "article-f43e4ef838370e27481956fd": "mathematiques/statistiques",
+    "article-f4895000f177729e710b434f": "intelligence-artificielle/fondements",
     "article-f4adc17e547b8edb75143952": "architecture/batiments-et-tours",
     "article-f67bca1ae0803b9e7c17f3b3": "astronomie/telescopes",
     "article-f761b394d9a40297b513a8cc": "eau/eau-potable",
