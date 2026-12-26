@@ -123,6 +123,16 @@
       ]
     ],
     [
+      "bio-informatique",
+      "article-b38a392d951beed8620ff46d",
+      "article-b38a392d951beed8620ff46d.json",
+      [
+        "article",
+        "history",
+        "versions"
+      ]
+    ],
+    [
       "boussole",
       "article-4824cf5fa5b82d26b9a2436a",
       "article-4824cf5fa5b82d26b9a2436a.json",
@@ -2138,6 +2148,7 @@
     "article-b13664b51f14622a08212faf": "informatique/formats",
     "article-b218f1d0a36ed9758fbee264": "informatique/rfc",
     "article-b2d898b9fe6c1e31b30f1eff": "alimentation/plantes-cultivees",
+    "article-b38a392d951beed8620ff46d": "bio-informatique/methodes-et-ressources",
     "article-b4279060331004cb90663574": "mathematiques/statistiques",
     "article-b4d4d10b0782f31fcb5ca232": "architecture/batiments-et-tours",
     "article-b5ae1a2fc46a5e0566bd90b9": "astronomie/systeme-solaire",
