@@ -79,7 +79,7 @@ On 26 December 2026 the operator found whole passages shown as one block and ask
 - A command that stops gives the real reason, never a general one that hides it. An author refused for the form of an answer is told the exact defect.
 - The programme covers biology and bioinformatics, asked by the operator on 26 December 2026. New subjects come only from an explicit request.
 - A new subject costs about 400,000 tokens. No saving may lower what the independent reader checks, nor shorten the text.
-- A site is asked only when it can answer, and a failure of reading always has a cause that OS can name.
+- A site is asked only when it can answer, and a failure of reading always has a cause that OS can name. A source that a writer could read is accepted at every later step.
 - A text begun by one client is finished by the same one, whatever the client of the next run.
 - An accepted text is never lost to a busy host, nor to the delivery of another one, while it is published. It is published later, never written again.
 - No check may expect one published knowledge to stay at a given revision.
