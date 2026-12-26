@@ -399,6 +399,41 @@ class Command(unittest.TestCase):
         self.assertIn("Nothing was published", create("Rein fictif"))
         self.assertIn("--clinical", self.calls[-1][2])
 
+    def test_a_statement_lost_since_an_earlier_edition_is_asked_again(self):
+        def edition(revision, text):
+            return dict(record(revision), lead="Un lac.", facts=[], relations=[], sources=[dict(id="a", url="https://a.example/", locator="")], sections=[dict(heading="H", text=text, refs=["a"])])
+        old = self.file.parent / "revisions/1/record.json"
+        old.parent.mkdir(parents=True)
+        old.write_text(json.dumps(edition(1, "Asséché il y a 17 300 ans.")))
+        self.file.write_text(json.dumps(edition(2, "Un texte neuf.")))
+        self.git("add", "."); self.git("commit", "-qm", "Rewritten"); self.git("push", "-q", "origin", "main", "main:develop"); self.git("fetch", "-q")
+        self.answers = [self.pending("token-limit", turn())]
+        code, out = self.launch()
+        self.assertIn("1 earlier statement to bring back", out)
+        options = self.calls[-1][2]
+        path = Path(options[options.index("--recover") + 1])
+        self.assertEqual((json.loads(path.read_text())[0]["statement"], path.stat().st_mode & 0o777), ("Asséché il y a 17 300 ans.", 0o600))
+        self.file.write_text(json.dumps(edition(2, "Asséché il y a 17 300 ans, il est neuf.")))
+        self.answers = [self.pending("token-limit", turn())]
+        self.launch()
+        self.assertNotIn("--recover", self.calls[-1][2])
+        # A study begun without them goes on as it was.
+        self.file.write_text(json.dumps(edition(2, "Un texte neuf.")))
+        self.answers = [self.pending("token-limit", turn())]
+        self.launch()
+        self.assertNotIn("--recover", self.calls[-1][2])
+        # One begun with them receives them again.
+        self.studies[str(self.root / "app/var" / self.calls[-1][0])]["recover"] = [1]
+        self.answers = [self.pending("token-limit", turn())]
+        self.launch()
+        self.assertIn("--recover", self.calls[-1][2])
+        # Once an edition has treated them, the next one does not ask again.
+        revision = revise.Revision(record(3), time.time(), say=lambda *a, **k: None)
+        self.assertIsNotNone(revision.lost())
+        done = revision.folder.with_name(KEY + "-r2")
+        (done / "state.json").write_text(json.dumps(dict(homes=[], delivered=dict(revision=3))))
+        self.assertIsNone(revision.lost())
+
     def test_a_published_medical_article_keeps_the_clinical_rules(self):
         (self.root / "knowledges/index.json").write_text(json.dumps(dict(depth=1, groups={KEY: "medecine/cardiologie"})))
         self.answers = [self.accepted()]
