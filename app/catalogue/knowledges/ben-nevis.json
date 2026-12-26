@@ -16,9 +16,11 @@
     "id": "article-c9c63cea27bb9475a7509c25",
     "kind": "subject",
     "lang": "fr",
-    "lead": "Le Ben Nevis est le point culminant de Grande-Bretagne. Son altitude est indiquée à 1 345 m sur les cartes.",
+    "lead": "Le Ben Nevis est le point culminant de Grande-Bretagne. Son altitude est indiquée à 1 345 m sur les cartes. Ce sommet des Highlands écossais se dresse à quelques kilomètres de la ville de Fort William. Ses roches gardent la trace d’un ancien volcanisme, et des météorologues y ont observé le temps heure par heure, de décembre 1883 à septembre 1904.",
     "leadRefs": [
-      "source-994b1a66ecfd9f48fd805c05"
+      "source-994b1a66ecfd9f48fd805c05",
+      "source-ccdb90286277d2a234f0a71c",
+      "source-ca422cc28bbad46e46505fcd"
     ],
     "policy": {
       "attribution": "Ben Nevis",
@@ -30,7 +32,7 @@
     },
     "published": true,
     "relations": [],
-    "revision": 1,
+    "revision": 2,
     "sections": [
       {
         "heading": "Mesure du sommet",
@@ -47,6 +49,46 @@
           "source-994b1a66ecfd9f48fd805c05"
         ],
         "text": "La mesure précédente datait de 1949 et donnait, après arrondi, une altitude de 1 344 m. Les deux relevés diffèrent de quelques centimètres, un écart suffisant pour modifier l’arrondi. Cet écart ne traduit pas un mouvement géologique."
+      },
+      {
+        "heading": "Une origine volcanique débattue",
+        "refs": [
+          "source-ca422cc28bbad46e46505fcd",
+          "source-d9561c6c8db59fbb5c3c9d94"
+        ],
+        "text": "Des roches volcaniques composent en partie le Ben Nevis, mais l’emplacement du volcan dont elles proviennent est discuté. Un blog de vulgarisation en géosciences, Geoscience Outreach Learning, replace le début de la formation de la montagne dans une collision de plaques survenue il y a environ 430 millions d’années, l’orogenèse calédonienne, c’est-à-dire la formation d’une chaîne de montagnes. Le Ben Nevis comprend aussi des granites, issus d’un magma qui a refroidi lentement en profondeur, sans jaillir en surface.\n\nToujours selon ce blog, la première carte géologique systématique du secteur, publiée en 1916, interprétait le Ben Nevis comme une caldeira. Ce terme désigne l’effondrement du centre d’un volcan après la vidange du réservoir de magma situé dessous. Une cartographie ultérieure a décrit de gros fragments volcaniques, de tailles et de provenances variées, associés à des dépôts de coulées. Le blog en conclut que presque rien n’indique que la caldeira se trouvait à cet endroit. Il signale pourtant aussi une faille en anneau, présentée comme un indice de l’effondrement. Il ne rejette pas l’idée d’une caldeira, mais situe le volcan ailleurs, en un lieu qu’il juge inconnu.\n\nLe centre d’accueil des visiteurs du Ben Nevis affirme au contraire que le sommet se trouve juste au-dessus du centre de l’ancienne caldeira. Selon lui, les roches du sommet ont échappé à l’érosion parce qu’elles s’étaient effondrées dans une chambre de magma granitique. Ces deux exposés de vulgarisation, qui se contredisent, ne suffisent pas à établir où se trouvait la caldeira.\n\nLe relief actuel doit aussi beaucoup à l’érosion. Le blog estime que la montagne a perdu de 2 à 2,5 km de hauteur. Il attribue, pour sa part, la conservation du sommet à la dureté de ses roches."
+      },
+      {
+        "heading": "Nom et premières ascensions attestées",
+        "refs": [
+          "source-24de2c1e7ed92a7e9ab063b0",
+          "source-48bd4383c8d6862c42f02d6e"
+        ],
+        "text": "Le nom correspond au gaélique écossais « Beinn Nibheis ». Le centre d’accueil des visiteurs du Ben Nevis mentionne une interprétation qui y voit « la montagne à la tête dans les nuages ». Il la présente comme une lecture parmi d’autres, et non comme une étymologie établie.\n\nLa première ascension dont on ait gardé la trace est celle de James Robertson, en août 1771. Il était envoyé par le Jardin botanique royal d’Édimbourg pour relever les plantes des pentes. Le centre des visiteurs la date du 17 août. Le Jardin botanique retient le 19 août, date confirmée par la Bibliothèque nationale d’Écosse d’après des copies du journal de Robertson, ce qui en fait la mieux étayée. Une première ascension attestée n’exclut pas que d’autres personnes soient montées auparavant sans laisser d’écrit.\n\nDans ce journal, Robertson note que la montagne passe pour la plus haute de Grande-Bretagne. Selon le centre des visiteurs, ce rang n’a été confirmé qu’en 1847 par l’Ordnance Survey, le service cartographique britannique, face à un sommet rival, le Ben Macdhui. Entre-temps, John Williams avait gravi le Ben Nevis en 1774 et en avait donné la première description géologique. Le poète John Keats y est monté en 1818."
+      },
+      {
+        "heading": "L’observatoire et le climat du sommet",
+        "refs": [
+          "source-ccdb90286277d2a234f0a71c"
+        ],
+        "text": "La Société météorologique écossaise a ouvert un observatoire au sommet en 1883, grâce à un appel aux dons du public. Jour et nuit, un observateur relevait chaque heure la pression, la température, les précipitations, le vent et les nuages. Le givre empêchait d’utiliser des instruments enregistreurs pendant une grande partie de l’année. Faute de recettes suffisantes, l’observatoire a fermé en octobre 1904.\n\nCes relevés décrivent un climat froid. La température annuelle moyenne au sommet était de −0,3 °C entre 1884 et 1903. Les valeurs horaires extrêmes de la température de l’air vont de −17,4 °C, le 6 janvier 1894, à 19,1 °C, le 28 juin 1902. Ces chiffres valent pour l’époque de l’observatoire. Une étude publiée en 2019 précise qu’aucune observation météorologique régulière n’avait repris sur la montagne depuis la fermeture : ils ne renseignent donc pas directement sur le climat actuel.\n\nLa même étude présente la transcription numérique de ces archives et de celles de Fort William, réalisée par plus de 3 500 bénévoles. Plus de 1,5 million de mesures ont ainsi été récupérées. Les auteurs ont aussi recensé 374 observations d’aurores boréales faites depuis le sommet."
+      },
+      {
+        "heading": "Milieux naturels et espèces rares",
+        "refs": [
+          "source-9f659fa2fabd1c08576f9807",
+          "source-48bd4383c8d6862c42f02d6e"
+        ],
+        "text": "Les pentes du Ben Nevis et les vallées voisines réunissent des milieux très différents, des bords de rivière aux sommets alpins. Le John Muir Trust, organisme de conservation qui gère un site sur la montagne, y signale plus de 30 lichens et bryophytes rares à l’échelle nationale. Les bryophytes sont les mousses et les plantes apparentées. On y trouve aussi des aigles royaux, des martres des pins et des bruants des neiges.\n\nL’humidité explique en partie cette richesse. En 2021, la lichénologue Rebecca Yahr, du Jardin botanique royal d’Édimbourg, soulignait l’influence de la mer sur ces montagnes, au climat humide. Elle indiquait que les précipitations y atteignent 3 800 mm par an en altitude. Certaines espèces vivent là où la neige persiste tard dans la saison. Fragiles et lentes à se rétablir, elles servent à suivre les effets du changement climatique.\n\nLa forêt, en revanche, a beaucoup reculé. D’après le Trust, il ne reste de l’ancienne forêt indigène que de petits groupes de bouleaux, de sorbiers et de saules sur des pentes raides. L’organisme cherche à favoriser son retour en limitant le broutage des cerfs et des moutons, qui menace les jeunes arbres. Il remet aussi en état des tourbières, des sols humides qui stockent du carbone. Ce bilan est dressé par le gestionnaire lui-même."
+      },
+      {
+        "heading": "Fréquentation, ascension et escalade",
+        "refs": [
+          "source-9f659fa2fabd1c08576f9807",
+          "source-24de2c1e7ed92a7e9ab063b0",
+          "source-246e8612637095ada4cbb0a7"
+        ],
+        "text": "Le Ben Nevis est une montagne très parcourue. En 2025, le John Muir Trust estimait que plus de cent soixante mille personnes atteignaient le sommet chaque année. Il ne précise pas, dans ce bilan, comment ce nombre a été obtenu : mieux vaut donc y voir un ordre de grandeur.\n\nCette affluence ne fait pas de l’ascension une simple promenade. Le centre des visiteurs décrit un sentier rocailleux, qui peut devenir dangereusement glissant, surtout par temps humide. Les nuages, la pluie et le brouillard y réduisent souvent la visibilité. Il recommande de bonnes chaussures, un équipement adapté, une condition physique suffisante et la capacité de s’orienter.\n\nLa face nord offre un tout autre visage. Selon Wikipédia, ses parois comptent parmi les plus hautes d’Écosse et sont découpées en arêtes, en piliers et en pointes rocheuses. Grimpeurs et alpinistes y trouvent des voies de toutes difficultés. Cette face joue un rôle majeur dans l’escalade hivernale britannique : beaucoup de ses voies gardent souvent la neige jusqu’à la fin avril. L’encyclopédie signale aussi des avalanches régulières sur la montagne en hiver. Les marcheurs doivent eux-mêmes se méfier des parois, car elles bordent le plateau du sommet sur trois côtés. Le danger augmente quand la neige cache le sentier principal.\n\nLe passage des marcheurs touche aussi le milieu. Le Trust entretient les sentiers pour limiter l’érosion et protéger les habitats fragiles d’altitude."
       }
     ],
     "slug": "article-c9c63cea27bb9475a7509c25",
@@ -65,19 +107,203 @@
         },
         "title": "Ordnance Survey — Great Britain’s tallest mountain is taller · Relevé documentaire du 21 décembre 2026",
         "url": ""
+      },
+      {
+        "edition": "PMC6919402 · 2026-12-26 · ef58bad4f0a2b2f323982dc65421529a96f1e6e7b6dc8ccb7b5dec8838c5adc2",
+        "id": "source-ccdb90286277d2a234f0a71c",
+        "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC6919402.1/PMC6919402.1.xml",
+        "policy": {
+          "attribution": "Hourly weather observations from the Scottish Highlands (1883–1904) rescued by volunteer citizen scientists · PMC6919402 · 2026-12-26 · ef58bad4f0a2b2f323982dc65421529a96f1e6e7b6dc8ccb7b5dec8838c5adc2",
+          "export": true,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "Hourly weather observations from the Scottish Highlands (1883–1904) rescued by volunteer citizen scientists · PMC6919402 · 2026-12-26 · ef58bad4f0a2b2f323982dc65421529a96f1e6e7b6dc8ccb7b5dec8838c5adc2",
+        "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC6919402.1/PMC6919402.1.xml"
+      },
+      {
+        "edition": "web-676b1e5011bc77ab · 2026-12-26 · b94a0287f3268d461e92cc75b47642a1c567b9f77f76c5feccc241a1cefb74ea",
+        "id": "source-ca422cc28bbad46e46505fcd",
+        "locator": "https://frontiersinresearch.wordpress.com/2020/04/02/ben-nevis-remnants-of-a-lost-volcanic-landscape/",
+        "policy": {
+          "attribution": "Ben Nevis: remnants of a lost volcanic landscape – Geoscience Outreach Learning · web-676b1e5011bc77ab · 2026-12-26 · b94a0287f3268d461e92cc75b47642a1c567b9f77f76c5feccc241a1cefb74ea",
+          "export": true,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "Ben Nevis: remnants of a lost volcanic landscape – Geoscience Outreach Learning · web-676b1e5011bc77ab · 2026-12-26 · b94a0287f3268d461e92cc75b47642a1c567b9f77f76c5feccc241a1cefb74ea",
+        "url": "https://frontiersinresearch.wordpress.com/2020/04/02/ben-nevis-remnants-of-a-lost-volcanic-landscape/"
+      },
+      {
+        "edition": "web-eb45630145b08ef5 · 2026-12-26 · 19aaabd3125fef317c1d39cb88a01c318987a4a00fa21083fc5ab3a48381b6ed",
+        "id": "source-d9561c6c8db59fbb5c3c9d94",
+        "locator": "https://www.highlifehighland.com/attractions/ben-nevis-visitor-centre/geology-of-ben-nevis",
+        "policy": {
+          "attribution": "Geology of Ben Nevis | Ben Nevis Visitor Centre | High Life Highland · web-eb45630145b08ef5 · 2026-12-26 · 19aaabd3125fef317c1d39cb88a01c318987a4a00fa21083fc5ab3a48381b6ed",
+          "export": true,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "Geology of Ben Nevis | Ben Nevis Visitor Centre | High Life Highland · web-eb45630145b08ef5 · 2026-12-26 · 19aaabd3125fef317c1d39cb88a01c318987a4a00fa21083fc5ab3a48381b6ed",
+        "url": "https://www.highlifehighland.com/attractions/ben-nevis-visitor-centre/geology-of-ben-nevis"
+      },
+      {
+        "edition": "web-b8b3963063f5aa2c · 2026-12-26 · 19aa67a82b898888ce137219f93df1a4f3404856589a237affb23973b207e424",
+        "id": "source-24de2c1e7ed92a7e9ab063b0",
+        "locator": "https://www.highlifehighland.com/attractions/ben-nevis-visitor-centre/ben-nevis",
+        "policy": {
+          "attribution": "About Ben Nevis | Ben Nevis Visitor Centre | High Life Highland · web-b8b3963063f5aa2c · 2026-12-26 · 19aa67a82b898888ce137219f93df1a4f3404856589a237affb23973b207e424",
+          "export": true,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "About Ben Nevis | Ben Nevis Visitor Centre | High Life Highland · web-b8b3963063f5aa2c · 2026-12-26 · 19aa67a82b898888ce137219f93df1a4f3404856589a237affb23973b207e424",
+        "url": "https://www.highlifehighland.com/attractions/ben-nevis-visitor-centre/ben-nevis"
+      },
+      {
+        "edition": "web-8336db340bb4fb2b · 2026-12-26 · f11089e7f8d88af6d8386430931474bf34756ee8371bb79badd1eaeb3cee8ea2",
+        "id": "source-48bd4383c8d6862c42f02d6e",
+        "locator": "https://www.rbge.org.uk/news/media-centre/press-releases/current/scaling-biodiversity-science-on-britain-s-highest-mountain/",
+        "policy": {
+          "attribution": "Scaling biodiversity science on Britain’s highest mountain | Royal Botanic Garden Edinburgh · web-8336db340bb4fb2b · 2026-12-26 · f11089e7f8d88af6d8386430931474bf34756ee8371bb79badd1eaeb3cee8ea2",
+          "export": true,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "Scaling biodiversity science on Britain’s highest mountain | Royal Botanic Garden Edinburgh · web-8336db340bb4fb2b · 2026-12-26 · f11089e7f8d88af6d8386430931474bf34756ee8371bb79badd1eaeb3cee8ea2",
+        "url": "https://www.rbge.org.uk/news/media-centre/press-releases/current/scaling-biodiversity-science-on-britain-s-highest-mountain/"
+      },
+      {
+        "edition": "web-0fcc1a0ea4e93858 · 2026-12-26 · 2e1e034ead550762ca45ac530b6cb8cbd0907d64cf275e34c0a13bf401286778",
+        "id": "source-9f659fa2fabd1c08576f9807",
+        "locator": "https://www.johnmuirtrust.org/whats-new/news/1886-ben-nevis-restoring-a-wild-and-resilient-landscape",
+        "policy": {
+          "attribution": "Celebrating 25 years of caring for Ben Nevis · web-0fcc1a0ea4e93858 · 2026-12-26 · 2e1e034ead550762ca45ac530b6cb8cbd0907d64cf275e34c0a13bf401286778",
+          "export": true,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "Celebrating 25 years of caring for Ben Nevis · web-0fcc1a0ea4e93858 · 2026-12-26 · 2e1e034ead550762ca45ac530b6cb8cbd0907d64cf275e34c0a13bf401286778",
+        "url": "https://www.johnmuirtrust.org/whats-new/news/1886-ben-nevis-restoring-a-wild-and-resilient-landscape"
+      },
+      {
+        "edition": "web-ff960bddf260bd8e · 2026-12-26 · f6aa6f4417c7935272942060d9d06258d0c477a4745b7a108f5ebf9bd5f9b30f",
+        "id": "source-246e8612637095ada4cbb0a7",
+        "locator": "https://en.wikipedia.org/wiki/Ben_Nevis",
+        "policy": {
+          "attribution": "Ben Nevis - Wikipedia · web-ff960bddf260bd8e · 2026-12-26 · f6aa6f4417c7935272942060d9d06258d0c477a4745b7a108f5ebf9bd5f9b30f",
+          "export": true,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "Ben Nevis - Wikipedia · web-ff960bddf260bd8e · 2026-12-26 · f6aa6f4417c7935272942060d9d06258d0c477a4745b7a108f5ebf9bd5f9b30f",
+        "url": "https://en.wikipedia.org/wiki/Ben_Nevis"
       }
     ],
     "title": "Ben Nevis",
     "type": "Montagne",
     "variants": {}
   },
-  "versions": [],
+  "versions": [
+    {
+      "allowed": true,
+      "facts": [
+        {
+          "id": "measure",
+          "label": "Altitude",
+          "reason": "",
+          "refs": [
+            "source-994b1a66ecfd9f48fd805c05"
+          ],
+          "status": "documented",
+          "value": "1 345 m"
+        }
+      ],
+      "id": "article-c9c63cea27bb9475a7509c25",
+      "kind": "subject",
+      "lang": "fr",
+      "lead": "Le Ben Nevis est le point culminant de Grande-Bretagne. Son altitude est indiquée à 1 345 m sur les cartes.",
+      "leadRefs": [
+        "source-994b1a66ecfd9f48fd805c05"
+      ],
+      "policy": {
+        "attribution": "Ben Nevis",
+        "export": false,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "published": true,
+      "relations": [],
+      "revision": 1,
+      "sections": [
+        {
+          "heading": "Mesure du sommet",
+          "id": "sec-1",
+          "refs": [
+            "source-994b1a66ecfd9f48fd805c05"
+          ],
+          "text": "Après la remise en état de la borne, un relevé réalisé avec des instruments plus précis a établi l’altitude du point naturel le plus élevé à 1 344,527 m. La valeur cartographique correspond à cette mesure arrondie au mètre près."
+        },
+        {
+          "heading": "Relevé de 1949",
+          "id": "sec-2",
+          "refs": [
+            "source-994b1a66ecfd9f48fd805c05"
+          ],
+          "text": "La mesure précédente datait de 1949 et donnait, après arrondi, une altitude de 1 344 m. Les deux relevés diffèrent de quelques centimètres, un écart suffisant pour modifier l’arrondi. Cet écart ne traduit pas un mouvement géologique."
+        }
+      ],
+      "slug": "article-c9c63cea27bb9475a7509c25",
+      "sources": [
+        {
+          "edition": "Relevé documentaire du 21 décembre 2026",
+          "id": "source-994b1a66ecfd9f48fd805c05",
+          "locator": "https://www.ordnancesurvey.co.uk/blog/britains-tallest-mountain-is-taller — Relevé après restauration de la borne et explication de Mark Greaves",
+          "policy": {
+            "attribution": "Ordnance Survey — Great Britain’s tallest mountain is taller · Relevé documentaire du 21 décembre 2026",
+            "export": false,
+            "quote": false,
+            "read": true,
+            "reference": true,
+            "revoked": false
+          },
+          "title": "Ordnance Survey — Great Britain’s tallest mountain is taller · Relevé documentaire du 21 décembre 2026",
+          "url": ""
+        }
+      ],
+      "title": "Ben Nevis",
+      "type": "Montagne",
+      "variants": {}
+    }
+  ],
   "history": [
     {
       "at": "2026-12-21T18:12:06+00:00",
       "id": "article-c9c63cea27bb9475a7509c25",
       "op": "correct",
       "revision": 1
+    },
+    {
+      "at": "2026-12-26T10:30:39+00:00",
+      "id": "article-c9c63cea27bb9475a7509c25",
+      "op": "correct",
+      "revision": 2
     }
   ]
 }
