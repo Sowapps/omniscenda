@@ -12,6 +12,10 @@ In composed mode, `/{locale}/history/{id}` renders history in HTML and `/api/rea
 
 The HTML preview displays the selected revision's projected facts with their wording and effective label language. The separate comparison can show changes between visible revisions. It formats fact differences from the projected fields before the 240-character limit, omits generated citation identifiers and preserves substantive qualifiers, reasons and bracketed text. JSON retains the source identifiers and the original comparison fields.
 
+## Cost of rebuilding the catalogue
+
+A reading is served from the edition cache until the store or the application changes. A rebuild restores the anchors of earlier revisions from each revision and the records that can change how it reads: its links, those that point to it and any sharing their address. The cost follows the number of revisions, no longer that number times the whole catalogue. On 26 December 2026 one language went from 1.25 to 0.14 seconds for the same result. [The test](../../../app/tests/section-anchors.php) compares every revision with a projection of the whole catalogue.
+
 ## Historical source · e914c31
 
 Preserved for comparison. Follow the active contracts above.

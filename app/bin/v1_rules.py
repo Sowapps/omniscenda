@@ -5,7 +5,8 @@ from v1_core import digest, require
 from v1_note_composition import WritingDefect
 
 METHOD = 10  # First prompt version under these rules. Earlier ledgers keep their two recorded opinions.
-PROMPT = 12  # Current prompt version. 11 gives the correcting author the rules, 12 its own critical review and an answer to each request.
+PROMPT = 13  # Current prompt version. 11 gives the correcting author the rules, 12 its own critical review and an answer to each request,
+             # 13 closes a turn with a draft already checked and allows verified unit conversions.
 SKILL = Path(__file__).resolve().parents[1] / "skills/self-review/SKILL.md"
 
 # Meaning. Only a reader can judge it.

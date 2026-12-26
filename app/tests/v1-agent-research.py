@@ -163,6 +163,26 @@ class Connector(unittest.TestCase):
         self.assertIn("part-2 (500342)", str(refused.exception))
         self.assertNotIn("part-1", str(refused.exception))
 
+    def test_a_conversion_beside_its_source_figure_is_verified(self):
+        from v1_note_composition import converted
+        right = {"4 200 pieds (environ 1 280 m)":"1 280","24,5 pouces (62 cm)":"62","35 pieds (11 m)":"11","300 pieds (90 mètres)":"90",
+                 "60 miles par heure (97 km/h)":"97","3 pieds carrés (0,28 m²)":"0,28","3 pieds carrés (0,28 mètre carré)":"0,28",
+                 "29 032 pieds (8 849 m)":"8 849","29 032 pieds (8 850 m)":"8 850","300 pieds (91,4 m)":"91,4","2 miles carrés (5,2 km²)":"5,2",
+                 "En 1994, 300 pieds (soit environ 91 m) de haut":"91","5 miles (8 km) de route":"8 km","100 tonnes courtes (91 tonnes)":"91"}
+        for text, hidden in right.items():
+            masked = converted(text)
+            self.assertNotIn(hidden,masked,text)
+            self.assertEqual(masked.partition(" (")[0],text.partition(" (")[0])  # The source figure is still checked.
+        for text in ("300 pieds (80 m)","12 livres (5 kg)","300 pieds et 91 m","91 m (300 pieds)","300 pieds (91 km)","300 pieds (91 mois)",
+                     "5 pieds 6 pouces (15 cm)","5 pieds, 6 pouces (15 cm)","5 1/2 pouces (5 cm)","3⁄4 pouces (10 cm)","5 ½ pouces (13 cm)",
+                     "5 à 6 pieds (1,8 m)","-40 pieds (12 m)","300 pieds (91 m/s)","300 pieds (91 m par seconde)","300 pieds (91 mètres à la seconde)",
+                     "300 pieds (91 mètres carrés par seconde)","3 pieds (0,91 mètre carré)","100 tonnes courtes (91 tonnes courtes)",
+                     "300 pieds (91 m et demi)","300 pieds (91 m) et demi","5 miles, soit 8 km et demi","300 pieds, soit 91 m","300 pieds (91 m au carré)",
+                     "300 pieds (91 m) carrés","29 032 pieds (8 999 m)","29 032 pieds (8 848 m)","300 pieds (91,5 m)","300 pieds (moins de 92 m)","plus de 300 pieds (moins de 92 m)","1 mile 300 pieds (91 m)","1 yard 2 pieds (0,61 m)","2 milles 300 pieds (91 m)",
+                     "5 miles et 300 pieds (91 m)","3 milles carrés (7,8 km²)",
+                     "300 pieds (plus de 90 m)","5 milles (8 km)","300 pieds (91 m, 40 m)"):
+            self.assertEqual(converted(text),text)
+
     def test_a_draft_check_never_costs_the_turn(self):
         from v1_editorial import changes_schema, unchanged
         saved = {}
@@ -187,6 +207,20 @@ class Connector(unittest.TestCase):
         reply = desk.dispatch("os_check",dict(draft=draft,weaknesses=[]))
         self.assertEqual((reply["defects"],reply["notices"]),([],["request2 did not change"]))
         self.assertIn("settle every notice",reply["next"])
+        # A closing answer names its draft. A lost name keeps the last one, a new text always wins.
+        blank = dict(draft,answers=dict(request2=dict(outcome="done",explanation="")))
+        desk.drafts = dict(draft1=dict(draft,limits=["1"]),draft2=dict(draft,limits=["2"]))
+        for name, kept in (("draft1",["1"]),("draft2",["2"]),("draft3",["2"]),("none",["2"])):
+            self.assertEqual(desk.final(dict(blank,checked=name))["limits"],kept)
+        self.assertEqual(desk.final(dict(draft,checked="draft1",removed=["A"],limits=["n"]))["limits"],["n"])
+        # Without a name even a correction of the limits alone is an answer. With one, leftovers change nothing.
+        self.assertEqual(desk.final(dict(draft,checked="none",limits=["n"]))["limits"],["n"])
+        self.assertEqual(desk.final(dict(blank,checked="draft1",limits=["n"]))["limits"],["1"])
+        self.assertEqual(desk.final(dict(blank,checked="none"))["limits"],["2"])
+        desk.offer(changes_schema(["request2"]), lambda draft: ([],[]), closes=False)
+        self.assertNotIn("checked set", desk.dispatch("os_check",dict(draft=draft,weaknesses=[]))["next"])
+        desk.drafts = {}
+        self.assertEqual(desk.final(dict(draft,checked="draft1")),draft)
         article = dict(lead={},limits=[],sections=[dict(heading="A",body={}),dict(heading="B",body={})])
         places = dict(request2="section2")
         self.assertIn("section2 did not change", unchanged(article,draft,places)[0])
@@ -347,6 +381,14 @@ def changed(before, after):
     return dict(lead=[after["lead"]] if after["lead"]!=before["lead"] else [],
                 sections=[dict(row,replaces=row["heading"]) for row in after["sections"] if kept.get(row["heading"])!=row],
                 removed=[],sources=[],limits=after["limits"],deferred=after.get("deferred",[]),unsafe=after["unsafe"])
+
+
+def named(schema, name):
+    """Close a turn with the name of a checked draft and nothing else."""
+    def blank(part):
+        return ({k:blank(v) for k,v in part["properties"].items()} if part["type"]=="object" else
+                [] if part["type"]=="array" else part["enum"][0] if "enum" in part else "")
+    return dict(blank(schema),checked=name)
 
 
 def split(prompt):
@@ -536,9 +578,12 @@ class Agent(fixture["StudyFixture"]):
                 idle=desk.dispatch("os_check",dict(draft=dict(result,lead=[]),weaknesses=[]))
                 self.assertEqual((idle["defects"],"lead did not change" in idle["notices"][0]),([],True))
             checked=desk.dispatch("os_check",dict(draft=result,weaknesses=[dict(place="lead",words="étude",risk="Lieu inconnu.",repair="Terrain.")]))
-            self.assertEqual((checked["defects"],checked["notices"]),([],[]))
-            self.assertTrue(adapter._matches(result,schema))
-            return result
+            self.assertEqual((checked["defects"],checked["notices"],checked["name"]),([],[],"draft3" if refuse else "draft1"))
+            # The draft in order becomes the answer. Nothing is written twice.
+            closed=named(schema,checked["name"])
+            self.assertTrue(adapter._matches(closed,schema))
+            self.assertIn(checked["name"],checked["next"])
+            return closed
         def invoke(prompt,schema,model,effort,seconds,*,research,usage,telemetry):
             data, opened = split(prompt)
             self.assertNotIn("notes",data)
@@ -586,7 +631,7 @@ class Agent(fixture["StudyFixture"]):
             if correcting:
                 # Only what changes comes back. OS keeps the lead and the section as written.
                 result=dict(lead=[],sections=[],removed=[],sources=sources,limits=[],deferred=[],unsafe="")
-            self.assertTrue(adapter._matches(result,schema))
+            self.assertTrue(adapter._matches(dict(result,checked="none"),schema))
             final=research.dispatch("os_check",dict(draft=result,weaknesses=[]))
             self.assertEqual("defects" in final and not final["defects"],not malformed or correcting,final)
             if not malformed:
@@ -595,7 +640,7 @@ class Agent(fixture["StudyFixture"]):
                 wrong["sections"][0]["heading"]="Résultat 2"
                 found=research.dispatch("os_check",dict(draft=wrong,weaknesses=[]))["defects"]
                 self.assertEqual(("77" in found[0],found[1:]),(True,["Invalid or repeated section."]))
-            return result
+            return named(schema,"draft1") if filler else dict(result,checked="none")
         with patch.object(research.literature,"index_site",return_value=None), \
              patch.object(research.literature,"index_data",side_effect=fake_index), \
              patch.object(research,"load_host",side_effect=fake_load), \

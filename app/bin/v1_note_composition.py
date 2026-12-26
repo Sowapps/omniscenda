@@ -130,6 +130,56 @@ def project(state, answer):
     return claims
 
 
+# Factor from the unit of a source to the one a French reader knows. Units with two meanings, such as the pound and the mile written « mille », are left out.
+CONVERSIONS = {
+    ("pieds carrés", "m²"): .09290304, ("pieds cubes", "m³"): .028316846592, ("miles carrés", "km²"): 2.589988110336,
+    ("pieds", "m"): .3048, ("pied", "m"): .3048, ("pouces", "cm"): 2.54, ("pouce", "cm"): 2.54, ("pouces", "mm"): 25.4,
+    ("yards", "m"): .9144, ("miles", "km"): 1.609344, ("milles nautiques", "km"): 1.852,
+    ("miles par heure", "km/h"): 1.609344, ("acres", "ha"): .40468564224,
+    ("tonnes courtes", "t"): .90718474}
+SPELLED = {"mètres": "m", "centimètres": "cm", "millimètres": "mm", "kilomètres": "km", "hectares": "ha", "tonnes": "t",
+           "mètres carrés": "m²", "mètres cubes": "m³", "kilomètres carrés": "km²", "kilomètres par heure": "km/h", "kilomètres à l’heure": "km/h"}
+SPELLED |= {re.sub(r"s\b", "", name): unit for name, unit in SPELLED.items()}
+
+
+def rounded(exact, written):
+    """A conversion is right when it is the exact value rounded at a digit it shows."""
+    from decimal import Decimal, ROUND_HALF_UP
+    exact, figure = Decimal(repr(exact)), Decimal(written.replace(",", "."))
+    shown = len(written.partition(",")[2])
+    for place in [-shown] if shown else range(len(written) - len(written.rstrip("0")) + 1):
+        step = Decimal(1).scaleb(place)
+        if figure and (exact / step).quantize(Decimal(1), ROUND_HALF_UP) * step == figure and abs(figure - exact) <= exact / 20:
+            return True
+    return False
+
+
+def converted(prose):
+    """Mask a conversion in parentheses right after the figure of its source, in the comparison copy only. That figure stays checked."""
+    number = r"\d{1,3}(?:[ \u00a0\u202f]\d{3})+(?:,\d+)?|\d+(?:,\d+)?"
+    longest = lambda names: "|".join(re.escape(name) for name in sorted(set(names), key=len, reverse=True))
+    space = r"[ \u00a0\u202f]"
+    # One closed form only. Free wording such as « soit 8 km et demi » always leaves room for another meaning.
+    pair = re.compile(rf"(?<![\d,.])(?P<source>{number}){space}(?P<unit>{longest(a for a, _ in CONVERSIONS)}){space}"
+                      rf"\((?:soit{space})?(?:environ{space})?"
+                      rf"(?P<target>{number}){space}(?P<known>{longest([b for _, b in CONVERSIONS] + list(SPELLED))})\)"
+                      r"(?!\s*(?:carré|cube|par\b|à\b|au\b|court|long|et\s+(?:demi|quart|un|deux|trois|\d)))")
+    # « 5 pieds 6 pouces », « 5 1/2 pouces » or « 5 à 6 pieds » hold more than the last figure. A program that reads only that one refuses.
+    joined = r"(?:\s(?:et|à|ou|sur|x|×))?\s*$"
+    # The same goes for any number and word just before, whatever the unit.
+    compound = re.compile(rf"[\d/⁄½¼¾⅓⅔⅛–-]{joined}|[\d½¼¾⅓⅔⅛]\s+[^\s\d.;:()]+,?{joined}|[-−]$")
+    value = lambda text: float(re.sub(space, "", text).replace(",", "."))
+
+    def mask(found):
+        if compound.search(found.string[:found.start()]):
+            return found[0]
+        source, unit, target, known = (found[name] for name in ("source", "unit", "target", "known"))
+        factor = CONVERSIONS.get((unit, SPELLED.get(known, known)))
+        right = factor and rounded(value(source) * factor, re.sub(space, "", target))
+        return found[0][:found.start("target") - found.start(0)] + " )" if right else found[0]
+    return pair.sub(mask, prose.replace("'", "’"))
+
+
 def checked_intervals(prose, passages):
     """Mask only the two verified endpoints in the comparison copy of the claim."""
     from decimal import Decimal
@@ -190,7 +240,7 @@ def review(state, claims, projected):
             # Read each passage apart. Joined, the last figure of one and the first of the next became a single number.
             found = set().union(*(numbers(value) | numbers(re.sub(r"(?<=\d),(?=\d{3}\b)", "", value)) for value in passages))
             known = numbers(" ".join(identity.get(key, "") for key in part["references"]))
-            missing = numbers(checked_intervals(claim["text"], passages)) - found - known
+            missing = numbers(checked_intervals(converted(claim["text"]), passages)) - found - known
             if missing:
                 unsupported.append(claim["id"] + " (" + ", ".join(sorted(missing)) + ")")
             reasons.append("Contrôle automatique des références et des chiffres dans les passages consultés.")
