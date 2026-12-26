@@ -1,6 +1,6 @@
 # Canicule
 
-[Catalogue](../../../../../README.md) · [Climat](../../../../../navigation/climat/README.md) · [Risques](../../../../../navigation/climat/risques.md)
+Archive du dépôt · Version 1 · [Version actuelle](../../README.md)
 
 Une canicule est un épisode de chaleur intense qui peut toucher une vaste région. Certaines définitions retiennent une durée minimale de deux jours, d’autres en exigent davantage. Il n’existe pas de seuil universel : selon la région et l’usage, on retient une température fixe ou une valeur élevée par rapport au climat local. La prise en compte des températures nocturnes varie aussi. 〔1〕
 
@@ -29,8 +29,3 @@ Le réchauffement d’origine humaine favorise des épisodes de forte chaleur pl
 1. Heat in Germany: Health risks and preventive measures · PMC10548487 · 2026-12-26 · 1ae5b8c36349d04df37bd5b30883b578dee04a93bbd6c3e7527a3d1746c26ae7 — https://pmc-oa-opendata.s3.amazonaws.com/PMC10548487.1/PMC10548487.1.xml
 2. Heat-related mortality in Frankfurt am Main, Germany, from 2000 to 2023 · PMC11099539 · 2026-12-26 · 67b23e1e6a0b1f6dbea464e9fe13f57bc0386064b6d7f8b236ec6abe0385d206 — https://pmc-oa-opendata.s3.amazonaws.com/PMC11099539.1/PMC11099539.1.xml
 3. An upper bound for extreme temperatures over midlatitude land · PMC10041138 · 2026-12-26 · 6f3c0231c3196d045e1cd257087987a2726cd991e0a647a0f908aa526f2bab93 — https://pmc-oa-opendata.s3.amazonaws.com/PMC10041138.1/PMC10041138.1.xml
-
-## Versions et données
-
-- [Fiche structurée (JSON)](record.json)
-- [Historique (JSON)](history.json)
