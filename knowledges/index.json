@@ -1413,6 +1413,16 @@
       ]
     ],
     [
+      "traitement-automatique-des-langues",
+      "article-19713b9265f4454ae4b8fb78",
+      "article-19713b9265f4454ae4b8fb78.json",
+      [
+        "article",
+        "history",
+        "versions"
+      ]
+    ],
+    [
       "treizieme-amendement-a-la-constitution-des-etats-unis-ratifie-en-1865",
       "article-d2ca3f49d7e88024bce20504",
       "treizieme-amendement-a-la-constitution-des-etats-unis-ratifie-en-1865.json",
@@ -1654,6 +1664,7 @@
     "article-18b60b9b184f09cd42c40335": "mathematiques/geometrie",
     "article-192042714ccef614f72bd932": "techniques/instruments",
     "article-193c00f45532401b6857855a": "informatique/rfc",
+    "article-19713b9265f4454ae4b8fb78": "intelligence-artificielle/usages",
     "article-1b0b3f439882e4d459206acd": "astronomie/systeme-solaire",
     "article-1d457300c940afb3bdbdc407": "informatique/formats",
     "article-1e1c61bada82036e0fe25ee4": "mathematiques/nombres",

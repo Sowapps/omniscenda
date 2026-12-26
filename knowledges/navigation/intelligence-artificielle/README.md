@@ -8,3 +8,4 @@
 - [Fondements](fondements.md)
 - [Inférence](inference.md)
 - [Modèles](modeles.md)
+- [Usages](usages.md)
