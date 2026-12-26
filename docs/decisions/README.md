@@ -2,7 +2,7 @@
 
 ## Reformatting never touches the content · 26 December 2026
 
-The operator asked for a way to reformat a published text without changing its content, therefore without validating its sources again, with a tool to prove that nothing changed. A layout holds positions only and lives beside the record. Editing the record was rejected, because it would create a revision and need new readings. A model that returns a new version of the text was rejected too, because equality would have to be checked after the fact. The operator judged the first laid out medical page readable, then the twelve others followed. The operator also asked the supervisor to review rendered pages as a human reader without being told.
+The operator asked for a way to reformat a published text without changing its content, therefore without validating its sources again, with a tool to prove that nothing changed. A layout holds positions only and lives beside the record. Editing the record was rejected, because it would create a revision and need new readings. A model that returns a new version of the text was rejected too, because equality would have to be checked after the fact. The operator judged the first laid out medical page readable, then the twelve others followed, and the 42 other long pages under a second approved plan. The operator also asked the supervisor to review rendered pages as a human reader without being told.
 
 ## The writer challenges its own text, with any client · 26 December 2026
 
