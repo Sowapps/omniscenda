@@ -1203,6 +1203,16 @@
       ]
     ],
     [
+      "prediction-de-la-structure-des-proteines",
+      "article-ab06346106df52baa0abe998",
+      "article-ab06346106df52baa0abe998.json",
+      [
+        "article",
+        "history",
+        "versions"
+      ]
+    ],
+    [
       "probleme-de-gettier",
       "article-cf23ca5c975f29b778f09905",
       "article-cf23ca5c975f29b778f09905.json",
@@ -2141,6 +2151,7 @@
     "article-a88a3833b93b9749c69ee608": "mathematiques/geometrie",
     "article-aad1df63553dd4e88f5670ad": "histoire/discours-et-programmes",
     "article-aada7fcc5be7f87a2d8d9347": "arts/peinture",
+    "article-ab06346106df52baa0abe998": "bio-informatique/methodes-et-ressources",
     "article-ab8ebc7fd053152ff46f334e": "physique/optique",
     "article-ac02e56205951015b811f1ea": "sources-et-preuves/organisations",
     "article-ad8f03e88232e6f1afcc3acc": "medecine/valvulopathies",
