@@ -1,6 +1,6 @@
 # SVG
 
-[Catalogue](../../../../../README.md) · [Informatique](../../../../../navigation/informatique/README.md) · [Formats](../../../../../navigation/informatique/formats.md)
+Archive du dépôt · Version 1 · [Version actuelle](../../README.md)
 
 SVG utilise le langage de balisage XML pour décrire des graphiques en deux dimensions. Une même composition peut réunir des formes vectorielles, du texte et des images matricielles incorporées. 〔1〕
 
@@ -19,8 +19,3 @@ Une image matricielle conserve sa propre grille de pixels dans le document SVG. 
 ## Sources
 
 1. W3C · About SVG · Relevé documentaire du 21 décembre 2026 — https://www.w3.org/Graphics/SVG/About — 2d Graphics in XML
-
-## Versions et données
-
-- [Fiche structurée (JSON)](record.json)
-- [Historique (JSON)](history.json)
