@@ -62,7 +62,7 @@ On 26 December 2026 the operator asked OS to insist that the writer challenges i
 - The writer answers each request: done and where, or impossible and why. The reader sees that answer.
 - A reader challenges its own remedies, so that a correction does not create the next request.
 - No quality rule is weakened. In the [first trial](../../../notes/handover/REVISION-01.md#trial-of-the-critical-review) returns by program fell from 13 to 0 and average new tokens were lower, total tokens were not. Another correction and different subjects prevent attributing this to the review alone. Keep measuring on the next series, reduce the cost of the first text, and qualify more subjects with a second client.
-- Measure on the next series what closing a turn with a checked draft and verified unit conversions change. Keep the time of a catalogue reading proportional to the catalogue as first editions are taken up.
+- Measure on the next series what closing a turn with a checked draft and verified unit conversions change. Keep the time of a catalogue reading in proportion to the catalogue as first editions are taken up, and measure it after each series.
 
 ## Sources never block an acquisition
 
