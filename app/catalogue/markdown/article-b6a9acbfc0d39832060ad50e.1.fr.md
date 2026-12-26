@@ -1,6 +1,6 @@
 # Écart interquartile
 
-[Catalogue](../../../../../README.md) · [Mathématiques](../../../../../navigation/mathematiques/README.md) · [Statistiques](../../../../../navigation/mathematiques/statistiques.md)
+Archive du dépôt · Version 1 · [Version actuelle](../../README.md)
 
 L’écart interquartile est la différence entre le troisième quartile, au 75e centile, et le premier quartile, au 25e centile. Il s’exprime dans l’unité des observations. 〔1, 2〕
 
@@ -20,8 +20,3 @@ Dans cet exemple, les 8 minutes renseignent peu sur les extrémités de la distr
 
 1. NIST · Measures of Scale · Relevé documentaire du 22 décembre 2026 — https://www.itl.nist.gov/div898/handbook/eda/section3/eda356.htm — Interquartile range
 2. Wolfram MathWorld · Quartile · Relevé documentaire du 22 décembre 2026 — https://mathworld.wolfram.com/Quartile.html — Définition et conventions
-
-## Versions et données
-
-- [Fiche structurée (JSON)](record.json)
-- [Historique (JSON)](history.json)
