@@ -778,7 +778,7 @@ final class WikiHtml
         $parts = preg_split('/\[([^\[\]\r\n]+)\]\(([^()\s]+)\)/u', $text, -1, PREG_SPLIT_DELIM_CAPTURE);
         $rendered = '';
         foreach (array_chunk($parts ?: [$text], 3) as $part) {
-            $rendered .= self::escape($part[0]);
+            $rendered .= self::escape(TextLayout::together($part[0]));
             if (isset($part[2])) {
                 $url = self::path($urls[$part[2]] ?? null);
                 $rendered .= $url === null ? self::escape($part[1]) : self::link($part[1], $url);

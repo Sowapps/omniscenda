@@ -56,7 +56,7 @@ Under the [repository catalogue clarification](../../decisions/README.md), verif
 
 ## Comparison increment
 
-Under the [native acquisition decision](../../decisions/README.md), repeat [threshold and ambiguity checks](../current/wiki.md#comparing-measurements) on new subject groups and editions. No code may name one knowledge, one paragraph or one edition. A condition shown in a comparison comes from the structured fact, by one rule for every knowledge.
+Under the [native acquisition decision](../../decisions/README.md), repeat [threshold and ambiguity checks](../current/wiki.md#comparing-measurements) on new subject groups and editions. No code may name one knowledge, one paragraph or one edition. A condition shown in a comparison comes from the structured fact, by one rule for every knowledge. A reader never sees a number cut at the end of a line, nor separated from its unit.
 
 ## Typed search
 

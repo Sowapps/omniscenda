@@ -50,10 +50,16 @@ expect(TextLayout::markdown($dashes, [$dashes], [hash('sha256', $dashes) => [[3,
 
 expect([TextLayout::item('- léger'), TextLayout::item('– 40 °C')] === ['léger', '– 40 °C'], 'A minus sign stays');
 
+foreach (['59 947 km², 93 % et 1 200 000 tonnes' => '59~947~km², 93~% et 1~200~000 tonnes', 'à −20 °C, 2,4 GHz, 80 mmHg' => 'à −20~°C, 2,4~GHz, 80~mmHg',
+    'en 2014 des mesures, 3 hommes, 12 mois, 5 grands lacs' => 'en 2014 des mesures, 3 hommes, 12 mois, 5 grands lacs', 'de 1990 à 2000, 4 5678 et 7 1' => 'de 1990 à 2000, 4 5678 et 7 1',
+    "En 2014 l’équipe, en 1990 s'ouvre, en 3 h, 5 L." => "En 2014 l’équipe, en 1990 s'ouvre, en 3~h, 5~L."] as $plain => $shown) {
+    expect(TextLayout::together($plain) === str_replace('~', "\u{00A0}", $shown), "Numbers kept together in « $plain »");
+}
+
 $state = BundledKnowledge::includeIn(['catalog' => ['omniscenda' => ProjectArticle::record()]], []);
 $library = PageLibrary::build($state, 'fr', false);
 $library['markdown'] = WikiMarkdown::grants($state, $library['pages'], 'fr');
-$seen = $long = 0;
+$seen = $long = $whole = 0;
 foreach ($library['markdown'] as $id => $_) {
     $article = $library['pages'][$id]['technical'];
     $layouts = TextLayout::read([$id]);
@@ -66,6 +72,12 @@ foreach ($library['markdown'] as $id => $_) {
     $after = MarkdownView::render(TextLayout::markdown($view['source'], $texts, $layouts), $view['links'], false);
     expect($words($before) === $words($after), "The Markdown words of $id changed");
     $history = ReadingHtml::render('history', ReadingHistory::read($state, 'fr', $id), $library['urls'], 'fr');
+    foreach (preg_match_all('/[0-9]{1,3} [0-9]{3}(?![0-9])/', $article['lead'], $numbers) > 0 ? $numbers[0] : [] as $number) {
+        // Facts and sources keep their own form. Only the prose is shown this way.
+        preg_match_all('~<(p|ul) class="prose"[^>]*>(.*?)</\\1>~s', explode('Aperçu de la version', $history)[1], $prose);
+        expect($prose[2] !== [] && !str_contains(implode(' ', $prose[2]), $number), "The preview of $id can cut $number");
+        ++$whole;
+    }
     foreach ($texts as $passage) {
         $plain = $words(htmlspecialchars(preg_replace('/\[([^\]]+)\]\([^)]+\)/u', '$1', $passage)));
         expect(str_contains($words($history), $plain), "The history words of $id changed");
@@ -74,5 +86,6 @@ foreach ($library['markdown'] as $id => $_) {
     // Facts and references are lists of their own. Only the prose is measured.
     $long += max($longest(explode('<h2>Sources', $after)[0]), $longest(explode('class="endmatter"', explode('Aperçu de la version', $history)[1])[0])) > 95 ? 1 : 0;
 }
+expect($whole > 0, 'No lead holds a long number');
 expect($seen > 50 && $long === 0, "$long of $seen laid out subjects still show a block over 95 words");
 echo "$seen subjects keep every word, no block over 95 words.\n";
