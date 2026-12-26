@@ -1,0 +1,100 @@
+{
+  "allowed": true,
+  "facts": [
+    {
+      "id": "measure",
+      "label": "Date de publication",
+      "reason": "",
+      "refs": [
+        "source-5f51c3bccb2aa1d3c8456011"
+      ],
+      "status": "documented",
+      "value": "juin 2022"
+    }
+  ],
+  "id": "article-7664a956d632114b9f38a2fd",
+  "kind": "subject",
+  "lang": "fr",
+  "lead": "La RFC 9113 définit HTTP/2, qui exprime la sémantique commune de HTTP au moyen de trames binaires. Une connexion TCP peut porter plusieurs échanges simultanés, chacun sur son propre flux, et les champs HTTP sont compressés.",
+  "leadRefs": [
+    "source-5f51c3bccb2aa1d3c8456011",
+    "source-6bde3c9ad653b0afa5f5661e"
+  ],
+  "policy": {
+    "attribution": "RFC 9113 — Trames et multiplexage de HTTP/2",
+    "export": false,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "relations": [
+    {
+      "kind": "related_to",
+      "label": "RFC 9110 — Sémantique commune de HTTP",
+      "refs": [
+        "source-5f51c3bccb2aa1d3c8456011",
+        "source-6bde3c9ad653b0afa5f5661e"
+      ],
+      "target": "article-4edb8873ee9bffdd431e287d"
+    }
+  ],
+  "revision": 1,
+  "sections": [
+    {
+      "heading": "Révision de HTTP/2",
+      "id": "sec-1",
+      "refs": [
+        "source-5f51c3bccb2aa1d3c8456011",
+        "source-6bde3c9ad653b0afa5f5661e"
+      ],
+      "text": "Cette édition remplace les RFC 7540 et 8740 et déconseille désormais le mécanisme de signalement des priorités défini dans la RFC 7540. Les méthodes et les codes d’état conservent le sens défini par la RFC 9110, tandis que la RFC 9112 spécifie la syntaxe des messages HTTP/1.1."
+    },
+    {
+      "heading": "Transport d’une image",
+      "id": "sec-2",
+      "refs": [
+        "source-5f51c3bccb2aa1d3c8456011",
+        "source-6bde3c9ad653b0afa5f5661e"
+      ],
+      "text": "Dans l’exemple d’une réponse contenant une image JPEG, une trame HEADERS porte le code 200 et le type de contenu. Une trame DATA porte les octets de l’image, et son indicateur END_STREAM marque la fin de l’envoi du serveur sur ce flux."
+    }
+  ],
+  "slug": "article-7664a956d632114b9f38a2fd",
+  "sources": [
+    {
+      "edition": "Relevé documentaire du 21 décembre 2026",
+      "id": "source-5f51c3bccb2aa1d3c8456011",
+      "locator": "https://www.rfc-editor.org/rfc/rfc9113.txt — En-tête, statut du document, § 1–2, § 8.3.1–8.3.2 et § 12.1–12.2",
+      "policy": {
+        "attribution": "RFC Editor, RFC 9113 — HTTP/2 · Relevé documentaire du 21 décembre 2026",
+        "export": false,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "RFC Editor, RFC 9113 — HTTP/2 · Relevé documentaire du 21 décembre 2026",
+      "url": ""
+    },
+    {
+      "edition": "Relevé documentaire du 21 décembre 2026",
+      "id": "source-6bde3c9ad653b0afa5f5661e",
+      "locator": "https://www.rfc-editor.org/rfc/rfc9113.txt — § 8.1 et § 8.8.4, exemple de réponse avec corps",
+      "policy": {
+        "attribution": "RFC Editor, RFC 9113 — HTTP/2 · Relevé documentaire du 21 décembre 2026",
+        "export": false,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "RFC Editor, RFC 9113 — HTTP/2 · Relevé documentaire du 21 décembre 2026",
+      "url": ""
+    }
+  ],
+  "title": "RFC 9113 — Trames et multiplexage de HTTP/2",
+  "type": "Spécification Internet",
+  "variants": {}
+}
