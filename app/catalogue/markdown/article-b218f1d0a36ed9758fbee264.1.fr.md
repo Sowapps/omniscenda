@@ -1,6 +1,6 @@
 # RFC 9111 — Mise en cache des réponses HTTP
 
-[Catalogue](../../../../../README.md) · [Informatique](../../../../../navigation/informatique/README.md) · [RFC](../../../../../navigation/informatique/rfc.md)
+Archive du dépôt · Version 1 · [Version actuelle](../../README.md)
 
 La RFC 9111 définit comment un cache HTTP conserve des réponses et dans quelles conditions il peut les réutiliser. Elle fixe aussi le sens des champs qui gouvernent cette réutilisation, notamment Cache-Control, Age et Expires. 〔1, 2〕
 
@@ -23,9 +23,4 @@ Lorsqu’il ne peut pas servir une réponse conservée, le cache peut interroger
 
 ## Articles liés
 
-- [RFC 9110 — Sémantique commune de HTTP](../../../../../4e/db/88/73/article-4edb8873ee9bffdd431e287d/README.md)
-
-## Versions et données
-
-- [Fiche structurée (JSON)](record.json)
-- [Historique (JSON)](history.json)
+- [RFC 9110 — Sémantique commune de HTTP](../../../../../../../4e/db/88/73/article-4edb8873ee9bffdd431e287d/README.md)
