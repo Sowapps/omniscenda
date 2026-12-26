@@ -15,9 +15,12 @@
   "id": "article-30b0271d384b11bb6a9335bf",
   "kind": "subject",
   "lang": "fr",
-  "lead": "Le format CSV décrit par la RFC informative 4180 organise les données en enregistrements dont les champs sont séparés par des virgules. Un en-tête facultatif peut nommer ces champs.",
+  "lead": "Le format CSV décrit par la RFC informative 4180 organise les données en enregistrements dont les champs sont séparés par des virgules. Un en-tête facultatif peut nommer ces champs. Le sigle vient de l’anglais « comma-separated values », c’est-à-dire « valeurs séparées par des virgules ». Ce format de texte brut sert couramment à échanger des tableaux entre des logiciels différents, mais il en existe de nombreuses variantes et il n’indique pas si une valeur est un nombre ou du texte.",
   "leadRefs": [
-    "source-9ffc969f850f377c5fd4ea2f"
+    "source-9ffc969f850f377c5fd4ea2f",
+    "source-d702190484d604b94802ba71",
+    "source-c55ce604847d71a4876fa900",
+    "source-6c74b1700ebce21ba66ee9bd"
   ],
   "policy": {
     "attribution": "CSV",
@@ -29,7 +32,7 @@
   },
   "published": true,
   "relations": [],
-  "revision": 1,
+  "revision": 2,
   "sections": [
     {
       "heading": "Champs entre guillemets",
@@ -46,6 +49,52 @@
         "source-9ffc969f850f377c5fd4ea2f"
       ],
       "text": "Un saut de ligne à l’intérieur d’un champ peut faire occuper plusieurs lignes physiques à un seul enregistrement. Le nombre de champs devrait rester constant d’un enregistrement à l’autre."
+    },
+    {
+      "heading": "Origine et mise par écrit",
+      "refs": [
+        "source-d702190484d604b94802ba71",
+        "source-c55ce604847d71a4876fa900",
+        "source-6c74b1700ebce21ba66ee9bd"
+      ],
+      "text": "La pratique est plus ancienne que l’ordinateur personnel. Selon l’article de Wikipédia en anglais consacré au format, un compilateur d’IBM pour le langage de programmation Fortran acceptait dès 1972 des données dont les valeurs étaient séparées par des virgules. Le même article situe l’usage de l’abréviation CSV au plus tard en 1983. Il signale aussi que le manuel de l’ordinateur Osborne Executive, vendu avec le tableur SuperCalc, décrivait déjà l’emploi de guillemets pour conserver une virgule à l’intérieur d’une valeur.\n\nLe format s’est donc répandu avant d’être décrit dans un document de référence. La RFC 4180, publiée en 2005, a cherché à consigner les pratiques suivies par la plupart des logiciels de l’époque. Elle devait aussi servir de référence pour enregistrer « text/csv », l’étiquette qui permet notamment à un serveur web d’annoncer qu’il envoie un fichier CSV. Son statut informatif explique qu’elle serve de point de repère sans être une norme obligatoire. Le W3C, organisme qui élabore des standards du web, écrit d’ailleurs qu’il n’existe pas de norme pour le CSV. Un projet de révision de la RFC a été rédigé pour tenir compte des usages plus récents ; ce projet n’a pas, à lui seul, la valeur d’une RFC publiée."
+    },
+    {
+      "heading": "Variantes et encodage",
+      "refs": [
+        "source-6c74b1700ebce21ba66ee9bd",
+        "source-c55ce604847d71a4876fa900",
+        "source-d702190484d604b94802ba71",
+        "source-4176a63c269b97a5c1e80f71",
+        "source-400360b86c1af9984c85aad4"
+      ],
+      "text": "Dans l’usage, le terme CSV est parfois étendu à tout fichier texte dont les valeurs sont délimitées par un signe, quel qu’il soit. Le projet de révision de la RFC 4180 conserve la virgule, mais avertit que certaines applications emploient un autre séparateur, en particulier avec d’autres langues que l’anglais. Le point-virgule en est un exemple courant pour un lecteur francophone. Selon la documentation du langage de programmation R, une variante du CSV l’emploie dans des pays où la virgule sert de séparateur décimal. L’article de Wikipédia en français l’associe aussi aux réglages français des tableurs. La langue ne suffit pourtant pas à déterminer le signe utilisé, qui doit être vérifié pour chaque fichier. Si le logiciel de lecture attend un autre signe que celui du fichier, il ne peut pas répartir correctement les valeurs dans les colonnes.\n\nL’encodage, c’est-à-dire la correspondance entre les caractères et les octets enregistrés, est une autre source de difficultés. Le format ne prévoit pas de moyen d’indiquer dans le fichier l’encodage choisi. Le W3C recommande UTF-8 et demande, si un autre encodage est utilisé, de le signaler dans l’en-tête technique qui accompagne l’envoi du fichier sur le web. Certains logiciels placent au début du fichier une marque d’ordre des octets, souvent appelée BOM. D’autres savent l’interpréter, mais elle peut aussi perturber la lecture.\n\nLa fin de ligne varie également. Elle peut être codée par un retour chariot suivi d’un saut de ligne, ou par un seul de ces deux caractères de commande. Le projet de révision autorise les logiciels à reconnaître ces différentes formes."
+    },
+    {
+      "heading": "Types de données et valeurs absentes",
+      "refs": [
+        "source-d702190484d604b94802ba71",
+        "source-6c74b1700ebce21ba66ee9bd",
+        "source-c55ce604847d71a4876fa900",
+        "source-7d4cfdfbc733dde1242cb5c7",
+        "source-d06f125336d731cc4045f86e"
+      ],
+      "text": "Un fichier CSV contient des suites de caractères, sans indication de leur nature. Rien n’y distingue le nombre 1 du texte « 1 ». Les guillemets ne règlent pas la question : dans le modèle de données tabulaires du W3C, leur présence autour d’une valeur ne change pas celle-ci. C’est donc le logiciel de lecture, ou une description fournie à part, qui détermine s’il faut y voir un nombre, une date ou du texte.\n\nUn champ vide est tout aussi ambigu. Certains logiciels, comme des bases de données, distinguent une valeur vide d’une valeur nulle, c’est-à-dire absente. Le projet de révision de la RFC ne fixe aucune notation commune pour cette dernière. Les personnes qui échangent un fichier ont donc intérêt à convenir d’un signe.\n\nL’interprétation automatique par un tableur peut altérer des données. Avec ses réglages par défaut, Microsoft Excel est connu pour transformer certains noms de gènes en dates ou en nombres. Mark Ziemann, Yotam Eren et Assam El-Osta ont examiné les fichiers Excel joints à des articles parus de 2005 à 2015 dans 18 revues scientifiques. Parmi les articles accompagnés de listes de gènes dans ce format, 19,6 %, soit environ un cinquième, contenaient de telles erreurs. Cette proportion vaut pour les revues et la période étudiées ; elle ne décrit pas la situation actuelle. Elle porte en outre sur des fichiers Excel : elle illustre le risque lié aux conversions, mais ne mesure pas la fréquence des erreurs dans les fichiers CSV."
+    },
+    {
+      "heading": "Description des données dans un fichier séparé",
+      "refs": [
+        "source-d702190484d604b94802ba71",
+        "source-6c74b1700ebce21ba66ee9bd"
+      ],
+      "text": "Pour compenser ces manques, on peut accompagner le fichier CSV de métadonnées, c’est-à-dire d’informations qui décrivent les données. Un groupe de travail du W3C a élaboré à cette fin des recommandations, publiées en décembre 2015 selon Wikipédia. Elles définissent un modèle de tableau dans lequel des annotations peuvent s’ajouter aux données, par exemple pour décrire leur type.\n\nCes informations peuvent se trouver dans un second fichier, au format JSON, un format de texte structuré. Un logiciel compatible peut le chercher à une adresse construite à partir de celle du fichier CSV. Le tableau reste ainsi un simple fichier texte. Le modèle du W3C ne prévoit pas lui-même de format pour insérer des métadonnées dans le CSV, en dehors des titres de colonnes placés dans l’en-tête.\n\nUne autre initiative, Frictionless Data, propose un ensemble comparable, le Tabular Data Package, qui associe au CSV une description des types et de la structure. Elle a aussi défini une manière de décrire les variantes d’un fichier, comme son séparateur ou ses règles de guillemets. Ces solutions n’ont d’effet que si le logiciel utilisé sait lire la description. Un programme qui l’ignore ne voit que le texte du tableau."
+    },
+    {
+      "heading": "Formules et sécurité",
+      "refs": [
+        "source-1bdf78f598e6983c67285c84"
+      ],
+      "text": "Un fichier CSV est du texte, mais un tableur peut traiter une partie de ce texte comme une instruction. Le catalogue CWE, qui recense des types de faiblesses informatiques et que gère l’organisation américaine MITRE, décrit ce problème. Lorsqu’une cellule commence par le signe égal, le tableur peut y voir une formule et exécuter un lien ou une autre commande.\n\nLe risque apparaît notamment quand une application exporte en CSV des informations saisies par des inconnus sans les contrôler. Une personne malveillante peut alors y glisser une formule, qui agira à l’ouverture du fichier par quelqu’un d’autre. Parmi les conséquences possibles, le catalogue cite la lecture de données et l’exécution de commandes non autorisées. Il ne chiffre pas la fréquence de cette faiblesse.\n\nSelon la même source, retirer le signe égal initial ou ne pas exécuter les formules de provenance douteuse gêne ces attaques. Ces précautions réduisent le danger, sans garantir une protection complète. Le contenu d’un fichier CSV de source inconnue mérite donc d’être examiné comme du texte avant toute ouverture dans un tableur."
     }
   ],
   "slug": "article-30b0271d384b11bb6a9335bf",
@@ -64,6 +113,126 @@
       },
       "title": "RFC Editor · RFC 4180 · Relevé documentaire du 21 décembre 2026",
       "url": ""
+    },
+    {
+      "edition": "web-4847f1604e6218d6 · 2026-12-26 · 0fc9c56ab9894521a56b319c1c8a20d8efda422d3f385aac21de222338ba0499",
+      "id": "source-d702190484d604b94802ba71",
+      "locator": "https://en.wikipedia.org/wiki/Comma-separated_values",
+      "policy": {
+        "attribution": "Comma-separated values - Wikipedia · web-4847f1604e6218d6 · 2026-12-26 · 0fc9c56ab9894521a56b319c1c8a20d8efda422d3f385aac21de222338ba0499",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Comma-separated values - Wikipedia · web-4847f1604e6218d6 · 2026-12-26 · 0fc9c56ab9894521a56b319c1c8a20d8efda422d3f385aac21de222338ba0499",
+      "url": "https://en.wikipedia.org/wiki/Comma-separated_values"
+    },
+    {
+      "edition": "web-1ac4881e612d4632 · 2026-12-26 · 05f902624c4f76d892cf33372395edfbf59b439835cdcfc0427e5b8158daa4af",
+      "id": "source-c55ce604847d71a4876fa900",
+      "locator": "https://www.ietf.org/archive/id/draft-shafranovich-rfc4180-bis-03.html",
+      "policy": {
+        "attribution": "Common Format and MIME Type for Comma-Separated Values (CSV) Files · web-1ac4881e612d4632 · 2026-12-26 · 05f902624c4f76d892cf33372395edfbf59b439835cdcfc0427e5b8158daa4af",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Common Format and MIME Type for Comma-Separated Values (CSV) Files · web-1ac4881e612d4632 · 2026-12-26 · 05f902624c4f76d892cf33372395edfbf59b439835cdcfc0427e5b8158daa4af",
+      "url": "https://www.ietf.org/archive/id/draft-shafranovich-rfc4180-bis-03.html"
+    },
+    {
+      "edition": "web-e8b15bb5639b51b5 · 2026-12-26 · e55d28c7805c1573129336a8ae11c189e6ad48886993693799ce0d49b92feb93",
+      "id": "source-6c74b1700ebce21ba66ee9bd",
+      "locator": "https://www.w3.org/TR/tabular-data-model/",
+      "policy": {
+        "attribution": "Model for Tabular Data and Metadata on the Web · web-e8b15bb5639b51b5 · 2026-12-26 · e55d28c7805c1573129336a8ae11c189e6ad48886993693799ce0d49b92feb93",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Model for Tabular Data and Metadata on the Web · web-e8b15bb5639b51b5 · 2026-12-26 · e55d28c7805c1573129336a8ae11c189e6ad48886993693799ce0d49b92feb93",
+      "url": "https://www.w3.org/TR/tabular-data-model/"
+    },
+    {
+      "edition": "web-92dc370350caf2da · 2026-12-26 · 7e78a3c55e62b2cc6b5cdd2e303603edee0cdd1e423dc2286f168e1de913e8ee",
+      "id": "source-4176a63c269b97a5c1e80f71",
+      "locator": "https://stat.ethz.ch/R-manual/R-devel/library/utils/html/read.table.html",
+      "policy": {
+        "attribution": "R: Data Input · web-92dc370350caf2da · 2026-12-26 · 7e78a3c55e62b2cc6b5cdd2e303603edee0cdd1e423dc2286f168e1de913e8ee",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "R: Data Input · web-92dc370350caf2da · 2026-12-26 · 7e78a3c55e62b2cc6b5cdd2e303603edee0cdd1e423dc2286f168e1de913e8ee",
+      "url": "https://stat.ethz.ch/R-manual/R-devel/library/utils/html/read.table.html"
+    },
+    {
+      "edition": "web-1ef70f36ada67ec7 · 2026-12-26 · 52ecd5078071ca012325cc05de83509630588aec4b66b8b69df68be5262fef8b",
+      "id": "source-400360b86c1af9984c85aad4",
+      "locator": "https://fr.wikipedia.org/wiki/Comma-separated_values",
+      "policy": {
+        "attribution": "Comma-separated values — Wikipédia · web-1ef70f36ada67ec7 · 2026-12-26 · 52ecd5078071ca012325cc05de83509630588aec4b66b8b69df68be5262fef8b",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Comma-separated values — Wikipédia · web-1ef70f36ada67ec7 · 2026-12-26 · 52ecd5078071ca012325cc05de83509630588aec4b66b8b69df68be5262fef8b",
+      "url": "https://fr.wikipedia.org/wiki/Comma-separated_values"
+    },
+    {
+      "edition": "web-37839d7a21e64459 · 2026-12-26 · c8bdd66460e89259202871b43d5950d7dbbbc289a549604f5dc13a60ded83524",
+      "id": "source-7d4cfdfbc733dde1242cb5c7",
+      "locator": "https://www.uni-wuerzburg.de/aktuelles/pressemitteilungen/single/news/gene-name-errors-are-widespread-in-the-scientific-literature/",
+      "policy": {
+        "attribution": "Gene name errors are widespread in the scientific literature - Universität Würzburg · web-37839d7a21e64459 · 2026-12-26 · c8bdd66460e89259202871b43d5950d7dbbbc289a549604f5dc13a60ded83524",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Gene name errors are widespread in the scientific literature - Universität Würzburg · web-37839d7a21e64459 · 2026-12-26 · c8bdd66460e89259202871b43d5950d7dbbbc289a549604f5dc13a60ded83524",
+      "url": "https://www.uni-wuerzburg.de/aktuelles/pressemitteilungen/single/news/gene-name-errors-are-widespread-in-the-scientific-literature/"
+    },
+    {
+      "edition": "PMC4994289 · 2026-12-26 · 93409d8d57fed267d70e09fd9811cf2121bd7959d7495022b66420a95b9e9c42",
+      "id": "source-d06f125336d731cc4045f86e",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC4994289.1/PMC4994289.1.xml",
+      "policy": {
+        "attribution": "Gene name errors are widespread in the scientific literature · PMC4994289 · 2026-12-26 · 93409d8d57fed267d70e09fd9811cf2121bd7959d7495022b66420a95b9e9c42",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Gene name errors are widespread in the scientific literature · PMC4994289 · 2026-12-26 · 93409d8d57fed267d70e09fd9811cf2121bd7959d7495022b66420a95b9e9c42",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC4994289.1/PMC4994289.1.xml"
+    },
+    {
+      "edition": "web-53f1477d20c9e961 · 2026-12-26 · 0dc635b87960def4254e79d8b6485046eef67ca11727de4b6dd9eeb405079275",
+      "id": "source-1bdf78f598e6983c67285c84",
+      "locator": "https://cwe.mitre.org/data/definitions/1236",
+      "policy": {
+        "attribution": "CWE - CWE-1236: Improper Neutralization of Formula Elements in a CSV File (5.1) · web-53f1477d20c9e961 · 2026-12-26 · 0dc635b87960def4254e79d8b6485046eef67ca11727de4b6dd9eeb405079275",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "CWE - CWE-1236: Improper Neutralization of Formula Elements in a CSV File (5.1) · web-53f1477d20c9e961 · 2026-12-26 · 0dc635b87960def4254e79d8b6485046eef67ca11727de4b6dd9eeb405079275",
+      "url": "https://cwe.mitre.org/data/definitions/1236"
     }
   ],
   "title": "CSV",
