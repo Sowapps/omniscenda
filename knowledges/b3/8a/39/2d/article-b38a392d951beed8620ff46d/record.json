@@ -1,0 +1,219 @@
+{
+  "allowed": true,
+  "facts": [],
+  "id": "article-b38a392d951beed8620ff46d",
+  "kind": "subject",
+  "lang": "fr",
+  "lead": "La bio-informatique est une discipline scientifique qui emploie l'informatique pour recueillir, conserver, analyser et diffuser des données biologiques. Située à la rencontre de la biologie, des mathématiques et de l'informatique, elle porte principalement sur l'information génétique : l'ordre des bases, les unités qui se succèdent dans l'ADN, et celui des acides aminés, les unités qui composent les protéines. Elle sert notamment à reconstituer des séquences, à les comparer, à repérer des gènes et à prédire la forme des protéines. L'un de ses premiers programmes a été publié en 1962, avant que le mot n'existe. La discipline a ensuite pris son essor avec l'accumulation des séquences, puis avec le déchiffrage du génome humain. Ses résultats sont souvent des calculs ou des prédictions : leur fiabilité dépend des données et des méthodes employées.",
+  "leadRefs": [
+    "source-4ccec3b6163b6b76166f9f66",
+    "source-ce598fbf5d357c2fe68d77f5",
+    "source-22fabdc7690a244d3032f342",
+    "source-70f016abf853aab87466bb7b",
+    "source-b4ebcb6a6fa80c21ca06c4ed",
+    "source-b90735e5f2571d83255166fa"
+  ],
+  "policy": {
+    "attribution": "Bio-informatique",
+    "export": true,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "relations": [],
+  "revision": 1,
+  "sections": [
+    {
+      "heading": "Un mot, deux conceptions",
+      "refs": [
+        "source-70f016abf853aab87466bb7b",
+        "source-4ccec3b6163b6b76166f9f66",
+        "source-ce598fbf5d357c2fe68d77f5"
+      ],
+      "text": "Le mot a eu un sens plus large que son usage courant. La biologiste théoricienne Paulien Hogeweg raconte l'avoir employé avec Ben Hesper dès 1970, pour désigner « l'étude des processus informatiques dans les systèmes biotiques », c'est-à-dire la manière dont les êtres vivants accumulent, transmettent et interprètent de l'information. Leur première définition a paru dans un article en néerlandais peu accessible, si bien que plusieurs sources publiques font remonter le terme à leurs publications de 1978.\n\nSelon Hogeweg, le mot s'est répandu à la fin des années 1980 dans un autre sens : la mise au point et l'usage de méthodes de calcul pour gérer et analyser les données de séquences, déterminer la structure des protéines, prédire leur fonction et retracer les parentés évolutives. C'est ce sens, centré sur les données et les outils, que retiennent aujourd'hui l'Institut national américain de recherche sur le génome humain et l'encyclopédie Larousse. Dans un essai publié en 2011, Hogeweg défend l'idée que le sens premier revient. Son récit est celui d'une actrice de cette histoire, qui le présente elle-même comme un point de vue personnel."
+    },
+    {
+      "heading": "Des débuts liés aux protéines",
+      "refs": [
+        "source-22fabdc7690a244d3032f342",
+        "source-70f016abf853aab87466bb7b",
+        "source-ce598fbf5d357c2fe68d77f5"
+      ],
+      "text": "L'histoire des logiciels de la discipline publiée par Asimov Press fait commencer la bio-informatique avec l'étude des protéines : elle voit dans la chimiste Margaret Dayhoff la première véritable bio-informaticienne. Hogeweg place ailleurs les racines de la discipline, dans l'étude de la manière dont les êtres vivants traitent l'information, et non dans l'analyse des séquences.\n\nLa dégradation d'Edman, une technique mise au point en 1950, permettait de lire l'ordre des acides aminés, mais seulement sur des chaînes d'environ 60 unités. Il fallait donc couper les protéines plus longues en fragments qui se chevauchent, puis comparer ces fragments un à un pour retrouver l'ordre complet.\n\nMargaret Dayhoff et le biophysicien Robert Ledley ont confié cette tâche à un ordinateur. Leur programme, COMPROTEIN, a été publié en 1962. D'après ce récit, il a retrouvé en quelques minutes la séquence de la ribonucléase, une protéine dont l'étude à la main avait pris des mois.\n\nEn 1965, Dayhoff, Richard Eck et leurs collègues ont fait paraître un atlas imprimé des séquences et des structures de protéines. Le récit d'Asimov Press y voit la première base de données de séquences biologiques. Les outils se sont ensuite diversifiés : en 1984, un ensemble de 33 programmes mis au point à l'université du Wisconsin permettait déjà de manipuler des séquences d'ADN, d'ARN (molécule proche de l'ADN) et de protéines. Larousse fait commencer l'essor de la discipline plus tard, au début des années 1990, avec le séquençage du génome humain. La chronologie des logiciels et celle de Larousse ne se contredisent pas : la première suit les premiers programmes, la seconde le développement d'une branche reconnue des sciences biologiques."
+    },
+    {
+      "heading": "Reconstituer et lire un génome",
+      "refs": [
+        "source-ce598fbf5d357c2fe68d77f5"
+      ],
+      "text": "Le génome est l'ensemble de l'information génétique d'un organisme. Comme l'explique Larousse, on ne lit directement que de petits morceaux d'ADN. Les grands fragments sont donc coupés au hasard, et la séquence de départ est reconstituée grâce aux parties communes entre morceaux. Cette étape s'appelle l'assemblage. Elle ressemble à un puzzle, dont la taille rend l'ordinateur indispensable : l'encyclopédie évoque plusieurs milliers de milliards de comparaisons pour le génome d'une bactérie. Cet ordre de grandeur, donné sans date ni méthode, illustre l'ampleur du problème et ne décrit pas forcément les programmes actuels.\n\nUne séquence assemblée n'est encore qu'une longue suite de bases. D'autres programmes y repèrent des passages remarquables, dont les gènes, puis les comparent aux séquences déjà enregistrées dans des bases de données. Si un gène ressemble à un autre dont le rôle est connu, on peut lui attribuer une fonction par analogie. Il s'agit d'une déduction fondée sur la ressemblance, et non d'une observation directe de ce que fait le gène."
+    },
+    {
+      "heading": "Comparer pour retracer l'évolution",
+      "refs": [
+        "source-22fabdc7690a244d3032f342"
+      ],
+      "text": "Comparer deux séquences demande d'abord de les aligner, c'est-à-dire de placer face à face les positions qui se correspondent. Des séquences très proches peuvent être comparées à l'œil. La tâche se complique quand des mutations ont ajouté ou retiré des unités, car les longueurs diffèrent.\n\nEn 1970, Saul Needleman et Christian Wunsch ont proposé une méthode de calcul qui insère des espaces dans les séquences afin de faire coïncider le plus grand nombre possible d'acides aminés. Elle convenait à deux séquences, mais restait trop lente pour en traiter beaucoup à la fois. En 1987, Da-Fei Feng et Russell Doolittle ont publié une solution praticable : aligner d'abord les séquences deux à deux, mesurer leur ressemblance, puis se servir de l'arbre de parenté obtenu pour construire l'alignement d'ensemble.\n\nCes comparaisons renseignent sur l'évolution, car le nombre de mutations qui séparent deux séquences donne une idée de leur éloignement. Dès 1966, Dayhoff et Eck ont ainsi publié l'un des premiers arbres de parenté établis par ordinateur à partir de molécules, celui de la ferrédoxine, une protéine contenant du fer et du soufre. Un tel arbre est une reconstitution : il dépend des séquences choisies, de leur alignement et de la façon de compter les différences."
+    },
+    {
+      "heading": "Les bases de données et leurs usages",
+      "refs": [
+        "source-4ccec3b6163b6b76166f9f66",
+        "source-22fabdc7690a244d3032f342",
+        "source-ce598fbf5d357c2fe68d77f5"
+      ],
+      "text": "Une séquence isolée apprend peu ; elle prend son sens lorsqu'on peut la rapprocher d'autres. Les bases de données rassemblent donc les séquences et leurs annotations, c'est-à-dire les informations qui les décrivent, et les classent pour qu'on puisse les retrouver. L'atlas de Dayhoff, paru en 1965, comptait à la fin de la même décennie environ 1 000 séquences complètes de protéines. Ce nombre donne l'échelle des débuts, mais ne permet pas d'estimer la taille des collections actuelles.\n\nLa difficulté s'est depuis déplacée. Selon l'institut américain du génome, le principal obstacle était autrefois d'accéder à l'information ; les progrès de la lecture de l'ADN l'ont beaucoup réduit, et le défi consiste désormais à interpréter ce qui a été recueilli. Chercheurs et cliniciens consultent ces bases pour mieux comprendre la santé et les maladies et, dans certains cas, pour soigner des patients. Larousse y voit aussi d'importantes perspectives économiques pour les biotechnologies, sans les chiffrer."
+    },
+    {
+      "heading": "Prédire la forme des protéines",
+      "refs": [
+        "source-ce598fbf5d357c2fe68d77f5",
+        "source-b4ebcb6a6fa80c21ca06c4ed",
+        "source-8f301de178a09c5b9e563468"
+      ],
+      "text": "Une protéine est une chaîne d'acides aminés repliée dans l'espace. Calculer cette forme à partir de la seule séquence est un enjeu important de la discipline. Le programme AlphaFold y a apporté un progrès marquant. Ce réseau de neurones, un système qui apprend à partir d'exemples, a été entraîné sur les structures de la PDB, une archive publique de formes de protéines. Il exploite aussi des alignements de séquences apparentées.\n\nDans un article de 2021, ses concepteurs rapportent les résultats de CASP14, une épreuve tenue en 2020 où des équipes prédisent des structures ensuite comparées à celles obtenues par l'expérience. Sur 87 domaines, c'est-à-dire des portions de protéines, l'écart médian avec le squelette réel de la chaîne était de 0,96 angström, contre 2,8 pour la meilleure méthode concurrente. À titre de repère, un atome de carbone mesure environ 1,4 angström de large. Sur 3 144 chaînes entières publiées après la constitution des données d'entraînement, l'écart médian atteignait 1,46 angström. Une médiane signifie que la moitié des cas font moins bien. Ces mesures écartent en outre les 5 % de positions les moins bien ajustées.\n\nLes auteurs signalent deux limites de la version décrite en 2021. La précision baisse nettement quand on dispose de moins d'une trentaine de séquences apparentées. Elle est aussi bien plus faible pour les protéines dont la forme dépend surtout de leurs contacts avec des protéines différentes. Le programme fournit, pour chaque position, une estimation de sa propre fiabilité, qui aide à repérer les zones douteuses. Ces performances et ces limites ne renseignent pas sur d'éventuelles versions ultérieures."
+    },
+    {
+      "heading": "Simuler les systèmes vivants",
+      "refs": [
+        "source-70f016abf853aab87466bb7b"
+      ],
+      "text": "La conception défendue par Hogeweg et Hesper ne se limite pas aux séquences. Elle associe l'analyse de motifs, qui cherche des régularités dans les données, et la modélisation dynamique, qui simule l'évolution d'un système dans le temps. On programme des interactions simples entre éléments, puis on observe ce qui en résulte à plus grande échelle et on le confronte à des données réelles.\n\nHogeweg cite ses travaux sur les colonies de bourdons : dans le modèle, la division du travail apparaît sans être programmée d'avance, à partir d'individus qui font simplement « ce qu'il y a à faire ». D'autres modèles représentent des cellules et certaines de leurs propriétés physiques pour étudier la formation d'un organisme. Ils ont permis de simuler le cycle de vie de Dictyostelium, un organisme microscopique. Qu'un modèle reproduise un comportement ne prouve pas à lui seul que la nature procède de même. Pour l'autrice, la confiance augmente lorsque plusieurs conséquences imprévues et sans lien apparent correspondent au système étudié."
+    },
+    {
+      "heading": "Des résultats qui dépendent des logiciels",
+      "refs": [
+        "source-b90735e5f2571d83255166fa",
+        "source-ecee40f330fb438bb6743661"
+      ],
+      "text": "La recherche des variants, les différences entre le génome d'une personne et une séquence de référence, montre le poids des choix informatiques. Elle enchaîne deux types de programmes : les aligneurs, qui situent les fragments d'ADN lus, et les logiciels d'appel, qui en déduisent les variants.\n\nUne étude publiée en 2022 a examiné la reproductibilité de cette recherche pour les variants héréditaires, c'est-à-dire la capacité à retrouver les mêmes variants d'une analyse à l'autre. Intitulée en anglais « Assessing reproducibility of inherited variants detected with short-read whole genome sequencing », elle a porté sur huit échantillons d'ADN humain, chacun séquencé trois fois, avec trois types d'appareils et dans six laboratoires. Ses auteurs ont ensuite essayé 56 combinaisons d'aligneurs et de logiciels d'appel. Le choix des logiciels influait davantage sur la reproductibilité que l'appareil ou la préparation des échantillons. Le logiciel d'appel comptait plus que l'aligneur. Les remplacements d'une seule base étaient plus reproductibles que les petites insertions ou suppressions.\n\nCes résultats portent sur des variants héréditaires de petite taille, sur des lectures courtes de l'ADN et sur les réglages par défaut ou recommandés des programmes, qui évoluent rapidement selon les auteurs. Ils ne valent pas forcément pour les lectures longues ni pour les grands remaniements du génome. De plus, un résultat reproductible peut être faux, si la même erreur se répète. Pour juger de l'exactitude, des consortiums comme Genome in a Bottle publient des variants de référence auxquels les méthodes peuvent être confrontées."
+    }
+  ],
+  "slug": "article-b38a392d951beed8620ff46d",
+  "sources": [
+    {
+      "edition": "web-62dc060b65f15404 · 2026-12-26 · 71e71760667b16d58a74feaa743ec4cd9f0b4f0b71cfa27feabb08efd6659b84",
+      "id": "source-4ccec3b6163b6b76166f9f66",
+      "locator": "https://www.genome.gov/genetics-glossary/Bioinformatics",
+      "policy": {
+        "attribution": "Bioinformatics · web-62dc060b65f15404 · 2026-12-26 · 71e71760667b16d58a74feaa743ec4cd9f0b4f0b71cfa27feabb08efd6659b84",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Bioinformatics · web-62dc060b65f15404 · 2026-12-26 · 71e71760667b16d58a74feaa743ec4cd9f0b4f0b71cfa27feabb08efd6659b84",
+      "url": ""
+    },
+    {
+      "edition": "web-3fd7d5777e4d0144 · 2026-12-26 · d8a6b4c700ab04211ffbb73a130b428c1bdac9b6b51684ba40a28a6e1d007064",
+      "id": "source-ce598fbf5d357c2fe68d77f5",
+      "locator": "https://www.larousse.fr/encyclopedie/divers/bio-informatique/27088",
+      "policy": {
+        "attribution": "bio-informatique - LAROUSSE · web-3fd7d5777e4d0144 · 2026-12-26 · d8a6b4c700ab04211ffbb73a130b428c1bdac9b6b51684ba40a28a6e1d007064",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "bio-informatique - LAROUSSE · web-3fd7d5777e4d0144 · 2026-12-26 · d8a6b4c700ab04211ffbb73a130b428c1bdac9b6b51684ba40a28a6e1d007064",
+      "url": ""
+    },
+    {
+      "edition": "web-df883e6ee6a4cb61 · 2026-12-26 · 9bd45283423bf3ce009f1270744d887006efe1bef1b8df58106dd691dc61b42e",
+      "id": "source-22fabdc7690a244d3032f342",
+      "locator": "https://press.asimov.com/articles/bioinformatics",
+      "policy": {
+        "attribution": "A Brief History of Bioinformatics Software · web-df883e6ee6a4cb61 · 2026-12-26 · 9bd45283423bf3ce009f1270744d887006efe1bef1b8df58106dd691dc61b42e",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "A Brief History of Bioinformatics Software · web-df883e6ee6a4cb61 · 2026-12-26 · 9bd45283423bf3ce009f1270744d887006efe1bef1b8df58106dd691dc61b42e",
+      "url": ""
+    },
+    {
+      "edition": "PMC3068925 · 2026-12-26 · cd3a62fd69b6326b871f69f33d7e4a4565df11b0fd0e3bab62c5c0bda135c981",
+      "id": "source-70f016abf853aab87466bb7b",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC3068925.1/PMC3068925.1.xml",
+      "policy": {
+        "attribution": "The Roots of Bioinformatics in Theoretical Biology · PMC3068925 · 2026-12-26 · cd3a62fd69b6326b871f69f33d7e4a4565df11b0fd0e3bab62c5c0bda135c981",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "The Roots of Bioinformatics in Theoretical Biology · PMC3068925 · 2026-12-26 · cd3a62fd69b6326b871f69f33d7e4a4565df11b0fd0e3bab62c5c0bda135c981",
+      "url": ""
+    },
+    {
+      "edition": "PMC8371605 · 2026-12-26 · 5e244fc69451d00491187fb6ec84bae135fc74cde2aac7b554754fe810a14f21",
+      "id": "source-b4ebcb6a6fa80c21ca06c4ed",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC8371605.1/PMC8371605.1.xml",
+      "policy": {
+        "attribution": "Highly accurate protein structure prediction with AlphaFold · PMC8371605 · 2026-12-26 · 5e244fc69451d00491187fb6ec84bae135fc74cde2aac7b554754fe810a14f21",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Highly accurate protein structure prediction with AlphaFold · PMC8371605 · 2026-12-26 · 5e244fc69451d00491187fb6ec84bae135fc74cde2aac7b554754fe810a14f21",
+      "url": ""
+    },
+    {
+      "edition": "PMC8722114 · 2026-12-26 · 9f7a28c02b81a5fa8cad13c154c036e4f1c6e6a517579e6c4da665079b1802fc",
+      "id": "source-b90735e5f2571d83255166fa",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC8722114.1/PMC8722114.1.xml",
+      "policy": {
+        "attribution": "Assessing reproducibility of inherited variants detected with short-read whole genome sequencing · PMC8722114 · 2026-12-26 · 9f7a28c02b81a5fa8cad13c154c036e4f1c6e6a517579e6c4da665079b1802fc",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Assessing reproducibility of inherited variants detected with short-read whole genome sequencing · PMC8722114 · 2026-12-26 · 9f7a28c02b81a5fa8cad13c154c036e4f1c6e6a517579e6c4da665079b1802fc",
+      "url": ""
+    },
+    {
+      "edition": "PMC8728224 · 2026-12-26 · 1f44d229fd0382e0f0a35544479d7177c18ed365cbe08c780d516d60d4815d92",
+      "id": "source-8f301de178a09c5b9e563468",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC8728224.1/PMC8728224.1.xml",
+      "policy": {
+        "attribution": "AlphaFold Protein Structure Database: massively expanding the structural coverage of protein-sequence space with high-accuracy models · PMC8728224 · 2026-12-26 · 1f44d229fd0382e0f0a35544479d7177c18ed365cbe08c780d516d60d4815d92",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "AlphaFold Protein Structure Database: massively expanding the structural coverage of protein-sequence space with high-accuracy models · PMC8728224 · 2026-12-26 · 1f44d229fd0382e0f0a35544479d7177c18ed365cbe08c780d516d60d4815d92",
+      "url": ""
+    },
+    {
+      "edition": "web-8f1076134faccac4 · 2026-12-26 · 3fd8b05389d73b07fcab28eb54ecc8390683749396515e72a0b29e1fec384abd",
+      "id": "source-ecee40f330fb438bb6743661",
+      "locator": "https://aquila.usm.edu/fac_pubs/20472/",
+      "policy": {
+        "attribution": "\"Assessing Reproducibility of Inherited Variants Detected With Short-Re\" by Bohu Pan, Luyao Ren et al. · web-8f1076134faccac4 · 2026-12-26 · 3fd8b05389d73b07fcab28eb54ecc8390683749396515e72a0b29e1fec384abd",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "\"Assessing Reproducibility of Inherited Variants Detected With Short-Re\" by Bohu Pan, Luyao Ren et al. · web-8f1076134faccac4 · 2026-12-26 · 3fd8b05389d73b07fcab28eb54ecc8390683749396515e72a0b29e1fec384abd",
+      "url": ""
+    }
+  ],
+  "title": "Bio-informatique",
+  "type": "Article"
+}
