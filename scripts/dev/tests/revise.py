@@ -81,6 +81,7 @@ class Command(unittest.TestCase):
         self.enterContext(patch.object(revise.Revision, "synchronize", self.synchronize))
         self.check = revise.Revision.check
         self.enterContext(patch.object(revise.Revision, "check", lambda s, checkout: None))
+        self.enterContext(patch.object(revise.Revision, "keep", lambda s, checkout, commit: commit))  # Covered by losses.py.
         self.answers, self.refused = [], 0
 
     def git(self, *args, cwd=None):
