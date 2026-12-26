@@ -1,0 +1,72 @@
+{
+  "allowed": true,
+  "facts": [
+    {
+      "id": "measure",
+      "label": "Loi de Snell-Descartes pour la réfraction",
+      "reason": "",
+      "refs": [
+        "source-3614925998e0460e42ec4238"
+      ],
+      "status": "documented",
+      "value": "n₁ sin θ₁ = n₂ sin θ₂"
+    }
+  ],
+  "id": "article-ab8ebc7fd053152ff46f334e",
+  "kind": "subject",
+  "lang": "fr",
+  "lead": "La réfraction est le changement de direction que peut subir la lumière transmise lorsqu’elle passe d’un milieu transparent à un autre. Elle tient à la différence de vitesse de propagation entre les deux milieux. Pour une lumière d’une seule longueur d’onde, l’indice optique n = c/v est le rapport de la vitesse dans le vide à celle dans le milieu.",
+  "leadRefs": [
+    "source-3614925998e0460e42ec4238"
+  ],
+  "policy": {
+    "attribution": "Réfraction",
+    "export": false,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "relations": [],
+  "revision": 1,
+  "sections": [
+    {
+      "heading": "Mesurer les angles",
+      "id": "sec-1",
+      "refs": [
+        "source-3614925998e0460e42ec4238"
+      ],
+      "text": "Au point où le rayon arrive, on trace la normale, perpendiculaire à la surface. Les angles θ₁ et θ₂ se mesurent entre cette normale et les rayons incident et transmis, respectivement. La loi de Snell-Descartes donne n₁ sin θ₁ = n₂ sin θ₂."
+    },
+    {
+      "heading": "Du calcul au trajet",
+      "id": "sec-2",
+      "refs": [
+        "source-3614925998e0460e42ec4238"
+      ],
+      "text": "Pour n₁ = 1 et n₂ = 1,5, une incidence de 30° donne sin θ₂ = 1/3, soit un angle d’environ 19,5°. À cette incidence oblique, le rayon transmis se rapproche de la normale. En incidence normale, la vitesse change sans déviation. Un rayon réfléchi, lui, repart dans le milieu initial."
+    }
+  ],
+  "slug": "article-ab8ebc7fd053152ff46f334e",
+  "sources": [
+    {
+      "edition": "Relevé documentaire du 22 décembre 2026",
+      "id": "source-3614925998e0460e42ec4238",
+      "locator": "https://phys.libretexts.org/Bookshelves/College_Physics/College_Physics_1e_%28OpenStax%29/25%3A_Geometric_Optics/25.03%3A_The_Law_of_Refraction — Définition de l’indice, loi de Snell et exemple 2",
+      "policy": {
+        "attribution": "OpenStax · College Physics, 25.3 The Law of Refraction · Physics LibreTexts · Relevé documentaire du 22 décembre 2026",
+        "export": false,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "OpenStax · College Physics, 25.3 The Law of Refraction · Physics LibreTexts · Relevé documentaire du 22 décembre 2026",
+      "url": ""
+    }
+  ],
+  "title": "Réfraction",
+  "type": "Optique",
+  "variants": {}
+}
