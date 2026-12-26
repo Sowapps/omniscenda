@@ -15,10 +15,13 @@
   "id": "article-9da55053b44827350e540201",
   "kind": "subject",
   "lang": "fr",
-  "lead": "La Déclaration d’indépendance proclame que les treize colonies britanniques d’Amérique forment désormais des États libres et indépendants. Adoptée par le Congrès continental le 4 juillet 1776, elle expose les raisons de leur rupture avec la Grande-Bretagne.",
+  "lead": "La Déclaration d’indépendance proclame que les treize colonies britanniques d’Amérique forment désormais des États libres et indépendants. Adoptée par le Congrès continental le 4 juillet 1776, elle expose les raisons de leur rupture avec la Grande-Bretagne. Proclamée alors que la guerre avait déjà commencé, elle s’adresse aussi aux puissances étrangères, dont le Congrès recherche l’appui militaire et commercial. Elle ne suffit pas à faire reconnaître l’indépendance : la France conclut un traité avec les nouveaux États en 1778, et la Grande-Bretagne n’admet leur souveraineté que dans le traité de paix qui met fin au conflit.",
   "leadRefs": [
     "source-84495f1335a386b69d3b40df",
-    "source-c610c8edf862676babe7e7bc"
+    "source-c610c8edf862676babe7e7bc",
+    "source-0996420fd5fa231cc47ab58e",
+    "source-c7a69a42f1bc7a99ec6cee80",
+    "source-9998bda9fafdb31a38d906d4"
   ],
   "policy": {
     "attribution": "Déclaration d’indépendance des treize colonies britanniques d’Amérique (1776)",
@@ -30,7 +33,7 @@
   },
   "published": true,
   "relations": [],
-  "revision": 1,
+  "revision": 2,
   "sections": [
     {
       "heading": "Le vote et la signature",
@@ -49,6 +52,52 @@
         "source-c610c8edf862676babe7e7bc"
       ],
       "text": "La Déclaration fonde la légitimité du gouvernement sur le consentement des gouvernés et présente une série de griefs contre le roi. Dans sa conclusion, elle délie les colonies de leur allégeance à la Couronne et affirme qu’elles peuvent conclure la paix et nouer des alliances en tant qu’États indépendants."
+    },
+    {
+      "heading": "De la crise au vote de l’indépendance",
+      "refs": [
+        "source-947b146f1b3638f90510df06",
+        "source-a78c74ae036728db153d3001",
+        "source-0996420fd5fa231cc47ab58e",
+        "source-c7a69a42f1bc7a99ec6cee80",
+        "source-9ca0830d81fd52ac2e0589f1"
+      ],
+      "text": "Les griefs énumérés dans la Déclaration montrent comment ses auteurs expliquent le conflit. Ils reprochent notamment au roi George III d’avoir dissous à plusieurs reprises des assemblées représentatives, maintenu des troupes en temps de paix sans l’accord des assemblées locales et approuvé des impôts levés sans le consentement des colons. Cette liste est un réquisitoire destiné à justifier la rupture, et non un récit impartial de la crise.\n\nLes combats précèdent la Déclaration. Lorsque le second Congrès continental, assemblée des délégués des colonies, s’ouvre à Philadelphie en mai 1775, des affrontements ont déjà eu lieu à Lexington et à Concord, près de Boston. Le Congrès met sur pied une armée, tout en espérant encore une réponse favorable du roi et du Parlement. En août 1775, George III déclare que ses sujets américains sont en rébellion ouverte.\n\nL’indépendance ne fait pas aussitôt l’accord des délégués. Le 10 juin 1776, le Congrès décide, par sept voix contre cinq, de reporter au début de juillet le vote sur la résolution de Lee, qui propose l’indépendance.\n\nLe 1er juillet, une majorité de colonies y est favorable, mais l’unanimité manque. Thomas Jefferson, délégué au Congrès, raconte dans son autobiographie que l’assemblée siège ce jour-là en comité plénier : tous les délégués débattent et votent par colonie, puis le résultat est soumis au Congrès, à qui revient la décision finale. Le New Hampshire, le Connecticut, le Massachusetts, le Rhode Island, le New Jersey, le Maryland, la Virginie, la Caroline du Nord et la Géorgie votent pour. La Pennsylvanie et la Caroline du Sud votent contre, et les deux délégués présents du Delaware sont partagés. Ceux de New York ne prennent pas part au vote, car leurs instructions, rédigées près d’un an plus tôt, visaient encore la réconciliation. Edward Rutledge, de Caroline du Sud, demande alors de reporter la décision au lendemain, en espérant que sa délégation se ralliera par souci d’unanimité. La chronologie du National Constitution Center, musée et centre d’étude américain, présente ce premier vote comme un échec ; d’après Jefferson, il s’agit plutôt d’un accord majoritaire dont la confirmation est différée.\n\nLe 2 juillet, la Caroline du Sud se rallie, un troisième délégué du Delaware fait basculer sa colonie et la présence d’autres représentants de la Pennsylvanie change le vote de celle-ci. New York s’abstient toujours. Le vote favorable du 2 juillet est donc celui de douze colonies, et non encore des treize. Selon Jefferson, la convention de New York donne son approbation quelques jours plus tard."
+    },
+    {
+      "heading": "Un texte remanié",
+      "refs": [
+        "source-0996420fd5fa231cc47ab58e",
+        "source-a78c74ae036728db153d3001"
+      ],
+      "text": "En juin 1776, le Congrès confie la rédaction à un comité de cinq membres : John Adams, Benjamin Franklin, Thomas Jefferson, Robert Livingston et Roger Sherman. Jefferson en est le rédacteur principal, mais le texte final n’est pas de lui seul. Adams et Franklin y apportent des corrections, puis le Congrès le modifie à son tour au cours de débats qui occupent la plus grande partie des 2, 3 et 4 juillet.\n\nDans ses notes, Jefferson signale deux suppressions importantes. Les critiques visant le peuple anglais sont retirées, explique-t-il, parce que beaucoup de délégués pensent encore avoir en Angleterre des amis à ménager. Le Congrès écarte aussi un long passage qui accuse le roi d’avoir entretenu la traite, c’est-à-dire le commerce d’Africains réduits en esclavage, et d’avoir bloqué les tentatives des colonies pour l’interdire ou la limiter.\n\nSelon Jefferson, cette seconde coupe vise à satisfaire la Caroline du Sud et la Géorgie, qui veulent continuer à importer des esclaves. Il croit aussi que des délégués du Nord se sentent mis en cause, car des habitants de leurs colonies ont participé au transport des captifs. Cette explication est celle d’un auteur dont le texte vient d’être amputé : elle ne rend pas compte, à elle seule, des motifs de chaque délégué. Le passage supprimé rejette en outre la faute sur le roi, alors que les notes de Jefferson reconnaissent elles-mêmes l’intérêt de colons pour ce commerce."
+    },
+    {
+      "heading": "Imprimer et diffuser le texte",
+      "refs": [
+        "source-0996420fd5fa231cc47ab58e",
+        "source-c7a69a42f1bc7a99ec6cee80"
+      ],
+      "text": "La Déclaration circule d’abord sous forme imprimée, avant l’exemplaire sur parchemin que signent les délégués. L’imprimeur John Dunlap en tire pour le Congrès des feuilles datées du 4 juillet 1776. Selon le National Constitution Center, musée et centre d’étude américain, il n’en subsiste que 26.\n\nLa diffusion en Europe commence mal. L’historien David Armitage rapporte que le premier exemplaire envoyé par bateau à la cour de France se perd en route et que des navires britanniques en saisissent d’autres. La nouvelle se propage pourtant par des voies moins officielles. À l’automne 1776, elle a atteint notamment Londres, les Pays-Bas, les pays allemands et la Scandinavie, et des traductions complètes ou partielles commencent à circuler.\n\nLe public ne connaît pas tout de suite la liste des signataires. Le Congrès n’autorise que le 18 janvier 1777 une édition qui donne leurs noms. Au total, 56 délégués signent le parchemin, mais ce groupe ne se confond pas avec celui des hommes présents lors de l’adoption : certains signataires sont entrés au Congrès après le 4 juillet, tandis que d’autres membres présents ce jour-là n’ont jamais signé."
+    },
+    {
+      "heading": "L’égalité et ses exclus",
+      "refs": [
+        "source-947b146f1b3638f90510df06",
+        "source-a78c74ae036728db153d3001",
+        "source-10d28f564fd4e4d64c6cf766",
+        "source-bc9829584507aed485290466"
+      ],
+      "text": "La Déclaration affirme que tous les hommes sont créés égaux et possèdent des droits inaliénables, c’est-à-dire des droits dont on ne peut les priver légitimement, parmi lesquels la vie, la liberté et la recherche du bonheur. Cette promesse contraste avec la société de l’époque. Dans un sermon, Lemuel Haynes, l’un des premiers abolitionnistes, dénonce ainsi un Congrès qui combat pour la liberté alors que nombre de ses membres possèdent des esclaves.\n\nLe dernier grief accuse le roi d’avoir suscité des insurrections intérieures. Il ne nomme pas les esclaves, alors que le passage supprimé reprochait explicitement au souverain de les pousser à prendre les armes. Le même grief qualifie les Amérindiens des frontières de « sauvages impitoyables ». Or plusieurs nations autochtones, dont les Oneidas, combattent aux côtés de l’armée continentale, comme le rappelle le musée de la Révolution américaine.\n\nCeux que cette promesse laisse de côté s’en emparent ensuite. En 1848, à la convention de Seneca Falls consacrée aux droits des femmes, Elizabeth Cady Stanton reprend la structure du texte pour affirmer que « tous les hommes et toutes les femmes » sont créés égaux, et réclame le droit de vote. Frederick Douglass, né esclave et devenu une grande voix de l’abolitionnisme, défend les principes de la Déclaration tout en demandant s’ils s’appliquent aussi aux Noirs. Le texte sert pourtant des causes opposées : Jefferson Davis, président des États confédérés, invoque le consentement des gouvernés pour justifier la sécession d’États esclavagistes. L’abolition de l’esclavage ne vient pas de la Déclaration elle-même, mais du treizième amendement à la Constitution, adopté après la guerre de Sécession, qui le maintient toutefois comme peine pour un crime."
+    },
+    {
+      "heading": "Reconnaissance et influence mondiale",
+      "refs": [
+        "source-c7a69a42f1bc7a99ec6cee80",
+        "source-10d28f564fd4e4d64c6cf766",
+        "source-fd53e6c5a813003867b42ebc"
+      ],
+      "text": "Pour David Armitage, la Déclaration est aussi un acte diplomatique. Les insurgés manquent d’aide matérielle et ont besoin de traités, surtout avec la France. En se présentant comme des États, ils cherchent à transformer une guerre civile au sein de l’Empire britannique en guerre entre États. Le résultat attendu ne vient qu’en février 1778, avec un traité d’amitié et de commerce proposé par la France. Le musée de la Révolution américaine souligne que deux nations autochtones, les Wolastoqiyik et les Mi’kmaq, avaient été les premières puissances étrangères à reconnaître les États-Unis.\n\nLa Grande-Bretagne conclut d’abord avec les Américains des articles provisoires, signés à Paris le 30 novembre 1782. Le traité définitif, qui leur donne plein effet, n’est signé que l’année suivante. Sa formule finale indique la date en toutes lettres : fait à Paris, le « troisième jour de septembre » de l’an « mille sept cent quatre-vingt-trois ». Il reconnaît nommément les treize États comme libres, souverains et indépendants. Le roi y renonce à toute prétention sur leur gouvernement et leur territoire.\n\nLe texte de 1776 contribue ensuite à répandre un genre politique nouveau. Au Venezuela, en 1811, les représentants emploient une formule très proche de celle des Américains. D’autres déclarations paraissent en Belgique en 1830 et au Liberia en 1847. Armitage estime que plus de la moitié des États représentés aux Nations unies possèdent un document fondateur de ce type. Il précise cependant que la plupart de ces textes s’écartent du modèle américain : leur nombre ne mesure donc pas une influence directe. Selon lui, on y a surtout vu, hors des États-Unis, le droit d’un peuple à former un État, tandis que la plupart des Américains y lisent d’abord une charte de droits individuels."
     }
   ],
   "slug": "article-9da55053b44827350e540201",
@@ -82,6 +131,141 @@
       },
       "title": "National Archives and Records Administration — Declaration of Independence (1776) · Relevé documentaire du 21 décembre 2026",
       "url": ""
+    },
+    {
+      "edition": "web-5d63f97a35069a4c · 2026-12-26 · 4e1069fdd41b26855a0df1f7fb9d32f18c8cfc906020ebeed0c5efc9b5865e52",
+      "id": "source-0996420fd5fa231cc47ab58e",
+      "locator": "https://constitutioncenter.org/declaration/about-the-declaration-of-independence",
+      "policy": {
+        "attribution": "About the Declaration of Independence | Constitution Center · web-5d63f97a35069a4c · 2026-12-26 · 4e1069fdd41b26855a0df1f7fb9d32f18c8cfc906020ebeed0c5efc9b5865e52",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "About the Declaration of Independence | Constitution Center · web-5d63f97a35069a4c · 2026-12-26 · 4e1069fdd41b26855a0df1f7fb9d32f18c8cfc906020ebeed0c5efc9b5865e52",
+      "url": "https://constitutioncenter.org/declaration/about-the-declaration-of-independence"
+    },
+    {
+      "edition": "web-754160dc0a9de5c5 · 2026-12-26 · c410d616de281dc2a72a7ef00f4e31d37202c62bb4ea392ef528445adf68f6e4",
+      "id": "source-c7a69a42f1bc7a99ec6cee80",
+      "locator": "https://constitutioncenter.org/essays/the-declaration-of-independences-influence-around-the-world",
+      "policy": {
+        "attribution": "The Declaration of Independence’s Influence Around the World | Constitution Center · web-754160dc0a9de5c5 · 2026-12-26 · c410d616de281dc2a72a7ef00f4e31d37202c62bb4ea392ef528445adf68f6e4",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "The Declaration of Independence’s Influence Around the World | Constitution Center · web-754160dc0a9de5c5 · 2026-12-26 · c410d616de281dc2a72a7ef00f4e31d37202c62bb4ea392ef528445adf68f6e4",
+      "url": "https://constitutioncenter.org/essays/the-declaration-of-independences-influence-around-the-world"
+    },
+    {
+      "edition": "web-fab5d704bff41ec5 · 2026-12-26 · fb23b09732b7ec9deb70b1377feeeea16f5dd4daeabc1c5974e2bda4af739832",
+      "id": "source-9998bda9fafdb31a38d906d4",
+      "locator": "https://avalon.law.yale.edu/18th_Century/paris.asp",
+      "policy": {
+        "attribution": "Avalon Project - British-American Diplomcay : The Paris Peace Treaty of September 30, 1783 · web-fab5d704bff41ec5 · 2026-12-26 · fb23b09732b7ec9deb70b1377feeeea16f5dd4daeabc1c5974e2bda4af739832",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Avalon Project - British-American Diplomcay : The Paris Peace Treaty of September 30, 1783 · web-fab5d704bff41ec5 · 2026-12-26 · fb23b09732b7ec9deb70b1377feeeea16f5dd4daeabc1c5974e2bda4af739832",
+      "url": "https://avalon.law.yale.edu/18th_Century/paris.asp"
+    },
+    {
+      "edition": "web-c4bcb1d34a0e1cf1 · 2026-12-26 · 71a7efada50c3044e3f6b755c8d611ada22fab1dd5b7626cc9dde6526f6f3a5c",
+      "id": "source-947b146f1b3638f90510df06",
+      "locator": "https://avalon.law.yale.edu/18th_century/declare.asp",
+      "policy": {
+        "attribution": "Avalon Project - Declaration of Independence, July 4, 1776 · web-c4bcb1d34a0e1cf1 · 2026-12-26 · 71a7efada50c3044e3f6b755c8d611ada22fab1dd5b7626cc9dde6526f6f3a5c",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Avalon Project - Declaration of Independence, July 4, 1776 · web-c4bcb1d34a0e1cf1 · 2026-12-26 · 71a7efada50c3044e3f6b755c8d611ada22fab1dd5b7626cc9dde6526f6f3a5c",
+      "url": "https://avalon.law.yale.edu/18th_century/declare.asp"
+    },
+    {
+      "edition": "web-6d447d24fa7e2f97 · 2026-12-26 · ff5f21f97389cc5128275ffdb1433b24ea0f8ed9907270ddb2e2afc9df3b2289",
+      "id": "source-a78c74ae036728db153d3001",
+      "locator": "https://press-pubs.uchicago.edu/founders/print_documents/v1ch15s18.html",
+      "policy": {
+        "attribution": "Equality: Thomas Jefferson, Notes on Debates in Congress · web-6d447d24fa7e2f97 · 2026-12-26 · ff5f21f97389cc5128275ffdb1433b24ea0f8ed9907270ddb2e2afc9df3b2289",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Equality: Thomas Jefferson, Notes on Debates in Congress · web-6d447d24fa7e2f97 · 2026-12-26 · ff5f21f97389cc5128275ffdb1433b24ea0f8ed9907270ddb2e2afc9df3b2289",
+      "url": "https://press-pubs.uchicago.edu/founders/print_documents/v1ch15s18.html"
+    },
+    {
+      "edition": "web-8bdd6e060e2f82df · 2026-12-26 · 9cccbf28122473e4aa65339f8efb68165cf6293df0a0a8210f3c5269df1bd1c1",
+      "id": "source-9ca0830d81fd52ac2e0589f1",
+      "locator": "https://avalon.law.yale.edu/19th_century/jeffauto.asp",
+      "policy": {
+        "attribution": "Avalon Project - Jefferson's Autobiography · web-8bdd6e060e2f82df · 2026-12-26 · 9cccbf28122473e4aa65339f8efb68165cf6293df0a0a8210f3c5269df1bd1c1",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Avalon Project - Jefferson's Autobiography · web-8bdd6e060e2f82df · 2026-12-26 · 9cccbf28122473e4aa65339f8efb68165cf6293df0a0a8210f3c5269df1bd1c1",
+      "url": "https://avalon.law.yale.edu/19th_century/jeffauto.asp"
+    },
+    {
+      "edition": "web-55e7bff4ce60e53e · 2026-12-26 · ee3e9d5f05004a549579001519c72471eeea80ba9a3101839a5b96d000cdb518",
+      "id": "source-10d28f564fd4e4d64c6cf766",
+      "locator": "https://www.amrevmuseum.org/declaration-s-journey-big-idea-3-the-declaration-s-first-century-at-home",
+      "policy": {
+        "attribution": "The Declaration's Journey Big Idea 3: The Declaration’s First Century at Home - Museum of the American Revolution · web-55e7bff4ce60e53e · 2026-12-26 · ee3e9d5f05004a549579001519c72471eeea80ba9a3101839a5b96d000cdb518",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "The Declaration's Journey Big Idea 3: The Declaration’s First Century at Home - Museum of the American Revolution · web-55e7bff4ce60e53e · 2026-12-26 · ee3e9d5f05004a549579001519c72471eeea80ba9a3101839a5b96d000cdb518",
+      "url": "https://www.amrevmuseum.org/declaration-s-journey-big-idea-3-the-declaration-s-first-century-at-home"
+    },
+    {
+      "edition": "web-ed03861990c71e95 · 2026-12-26 · e32d2a69b25fb15f06ed08d272ae0447794276100b8bd90a65ef439a36d55274",
+      "id": "source-bc9829584507aed485290466",
+      "locator": "https://constitutioncenter.org/declaration/primary-sources/seneca-falls-declaration",
+      "policy": {
+        "attribution": "Seneca Falls Declaration | Constitution Center · web-ed03861990c71e95 · 2026-12-26 · e32d2a69b25fb15f06ed08d272ae0447794276100b8bd90a65ef439a36d55274",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Seneca Falls Declaration | Constitution Center · web-ed03861990c71e95 · 2026-12-26 · e32d2a69b25fb15f06ed08d272ae0447794276100b8bd90a65ef439a36d55274",
+      "url": "https://constitutioncenter.org/declaration/primary-sources/seneca-falls-declaration"
+    },
+    {
+      "edition": "web-558f240ba37abe89 · 2026-12-26 · 604f8624131c92b883d0472be9c60c7442117d59d0784f3c65d390820ef876c4",
+      "id": "source-fd53e6c5a813003867b42ebc",
+      "locator": "https://www.battlefields.org/learn/primary-sources/treaty-paris",
+      "policy": {
+        "attribution": "Treaty of Paris | American Battlefield Trust · web-558f240ba37abe89 · 2026-12-26 · 604f8624131c92b883d0472be9c60c7442117d59d0784f3c65d390820ef876c4",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Treaty of Paris | American Battlefield Trust · web-558f240ba37abe89 · 2026-12-26 · 604f8624131c92b883d0472be9c60c7442117d59d0784f3c65d390820ef876c4",
+      "url": "https://www.battlefields.org/learn/primary-sources/treaty-paris"
     }
   ],
   "title": "Déclaration d’indépendance des treize colonies britanniques d’Amérique (1776)",
