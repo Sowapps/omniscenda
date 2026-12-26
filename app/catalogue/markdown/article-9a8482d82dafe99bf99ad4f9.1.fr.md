@@ -1,6 +1,6 @@
 # Crater Lake
 
-[Catalogue](../../../../../README.md) · [Géographie](../../../../../navigation/geographie/README.md) · [Lacs](../../../../../navigation/geographie/lacs.md)
+Archive du dépôt · Version 1 · [Version actuelle](../../README.md)
 
 Crater Lake occupe une caldeira de la chaîne des Cascades, dans le sud de l’Oregon. Sa profondeur maximale atteint 592 m. 〔1, 2, 3〕
 
@@ -21,8 +21,3 @@ La pluie et la fonte des neiges alimentent le lac, qui ne reçoit aucun cours d�
 1. National Park Service, An Introduction to Crater Lake · Relevé documentaire du 21 décembre 2026 — https://www.nps.gov/crla/planyourvisit/upload/Introduction-to-Crater-Lake-508.pdf\#page=2 — Page 2 du PDF, tableau « Statistics », lignes « Greatest depth » et « Average depth »
 2. National Park Service, Crater Lake · Relevé documentaire du 21 décembre 2026 — https://www.nps.gov/places/crater-lake.htm — Sections « From a Mountain to a Lake » et « Wizard Island Plus Three »
 3. National Park Service, Frequently Asked Questions · Relevé documentaire du 21 décembre 2026 — https://www.nps.gov/crla/faqs.htm — Rubrique « about the Lake », questions sur la profondeur, l’origine de l’eau et le niveau du lac
-
-## Versions et données
-
-- [Fiche structurée (JSON)](record.json)
-- [Historique (JSON)](history.json)
