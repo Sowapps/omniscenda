@@ -15,9 +15,11 @@
   "id": "article-f439d166b11c87aeb5e986c5",
   "kind": "subject",
   "lang": "fr",
-  "lead": "Le Scribe accroupi est une statue égyptienne qui représente un homme assis en tailleur avec un rouleau de papyrus. Le Louvre la rattache à la IVe dynastie sur des critères de style.",
+  "lead": "Le Scribe accroupi est une statue égyptienne qui représente un homme assis en tailleur avec un rouleau de papyrus. Le Louvre la rattache à la IVe dynastie sur des critères de style. L’œuvre montre un lettré prêt à écrire, une image valorisante dans une société où la maîtrise de l’écriture donnait une position privilégiée. Le nom de l’homme représenté reste inconnu, et les circonstances exactes de la découverte sont mal établies.",
   "leadRefs": [
-    "source-98c5273eed52bd2aa01758b8"
+    "source-98c5273eed52bd2aa01758b8",
+    "source-4904d42363c85d63ed8d6a26",
+    "source-1e319da5f45ce8bc7ec660a2"
   ],
   "policy": {
     "attribution": "Le Scribe accroupi",
@@ -29,7 +31,7 @@
   },
   "published": true,
   "relations": [],
-  "revision": 1,
+  "revision": 2,
   "sections": [
     {
       "heading": "Calcaire peint et yeux incrustés",
@@ -46,6 +48,51 @@
         "source-98c5273eed52bd2aa01758b8"
       ],
       "text": "La statue a été découverte le 19 novembre 1850 dans un puits au nord du Sérapéum, à Saqqara. Acquise par achat, elle a été inscrite à l’inventaire en décembre 1854. Le Louvre la présente dans la salle consacrée à l’Ancien Empire."
+    },
+    {
+      "heading": "Le geste de l’écriture",
+      "refs": [
+        "source-4904d42363c85d63ed8d6a26",
+        "source-b5a8baa72512fc4552549d3c",
+        "source-1e319da5f45ce8bc7ec660a2"
+      ],
+      "text": "Le nom usuel de la statue est trompeur : le personnage n’est pas accroupi, puisque ses jambes sont croisées et reposent au sol. Il porte un pagne blanc, dont le tissu tendu entre les jambes pouvait servir de table aux scribes. Sa main gauche déroule le papyrus. La droite devait tenir un instrument aujourd’hui disparu, et un trou reste visible entre le pouce et l’index.\n\nLe Louvre appelle cet objet un calame et le décrit comme un pinceau fait d’une tige végétale. Il ne faut pas l’imaginer comme une plume rigide. À l’époque des pharaons, les scribes employaient un fin pinceau de jonc. Le roseau taillé, d’origine grecque, ne l’a remplacé que vers 100 av. J.-C."
+    },
+    {
+      "heading": "Un visage vivant, un corps sans effort",
+      "refs": [
+        "source-4904d42363c85d63ed8d6a26",
+        "source-b5a8baa72512fc4552549d3c",
+        "source-983377e9faf133e371be1a01"
+      ],
+      "text": "La couleur contribue à l’impression de vie : les cheveux sont noirs, la peau est brune et le pagne est blanc. Le regard y ajoute un effet de lumière, car l’iris est un cône de cristal poli qui renvoie des reflets. Selon l’article anglais de Wikipédia, une matière organique appliquée au dos du cristal donne à l’iris sa teinte bleue et sert aussi de colle.\n\nLes descriptions ne s’accordent pas sur le blanc de l’œil. L’article anglais de Wikipédia y voit de la magnésite, un carbonate de magnésium. L’article français nomme aussi la magnésite dans sa description des yeux, mais son introduction cite l’albâtre parmi les matériaux de la statue, sans mentionner la magnésite. Aucun des deux ne précise dans ces passages quelle analyse fonde l’identification de la magnésite. La question reste donc ouverte.\n\nLe visage est anguleux, avec des pommettes hautes et des joues creuses. Le torse, au contraire, est un peu gras et forme des bourrelets au ventre. L’article anglais de Wikipédia interprète cet embonpoint comme le signe d’une vie aisée, sans travail physique. Les mains sont finement sculptées, tandis que les jambes sont traitées plus sommairement. Ces traits donnent au personnage une forte individualité, mais ils ne prouvent pas que le sculpteur ait reproduit fidèlement un modèle."
+    },
+    {
+      "heading": "Le rang du personnage et le rôle de la statue",
+      "refs": [
+        "source-4904d42363c85d63ed8d6a26",
+        "source-b5a8baa72512fc4552549d3c",
+        "source-983377e9faf133e371be1a01",
+        "source-1e319da5f45ce8bc7ec660a2"
+      ],
+      "text": "Dans l’Égypte ancienne, un scribe n’était pas un simple copiste. Le Louvre présente les scribes comme de hauts fonctionnaires au service du pharaon, chargés de gérer des biens et des domaines. Peu de gens savaient lire et écrire. Se faire représenter dans cette attitude affichait donc un rang autant qu’une compétence.\n\nLa pose ne suffit pas à connaître la fonction réelle du personnage. Le Louvre pense qu’il a occupé un poste important, dans un temple ou auprès d’un haut dignitaire. L’article français de Wikipédia envisage plutôt un fils de pharaon, car des princes ont été figurés ainsi. Cette hypothèse n’est pas démontrée : à Abousir, une autre nécropole de l’Ancien Empire, la statue de Nefer montre un haut dignitaire dans la même position.\n\nLa statue avait probablement aussi un rôle funéraire. Selon le Louvre, l’homme fut enterré à Saqqara, au pied de la pyramide à degrés, tombe du roi Djoser. L’article français de Wikipédia affirme que la statue se trouvait dans la chapelle de culte d’une tombe. Il en déduit qu’elle participait aux cérémonies et recevait les offrandes destinées au défunt. Cet emplacement reste toutefois incertain : il diffère du puits mentionné à propos de la découverte, et les rapports de fouilles ont été égarés."
+    },
+    {
+      "heading": "Une identité et une date discutées",
+      "refs": [
+        "source-4904d42363c85d63ed8d6a26",
+        "source-b5a8baa72512fc4552549d3c",
+        "source-983377e9faf133e371be1a01"
+      ],
+      "text": "La statue ne porte aucune inscription. Le nom figurait peut-être sur un socle plus grand, aujourd’hui manquant, dans lequel sa base arrondie se serait encastrée. Le jour et le secteur de la trouvaille, due à l’archéologue français Auguste Mariette, sont connus, mais son journal de fouilles a été perdu. L’emplacement précis ne peut donc plus être vérifié, ce qui prive les historiens d’un indice essentiel pour identifier l’homme.\n\nL’article anglais de Wikipédia signale un rapprochement avec un certain Péhernéfer, fondé notamment sur les lèvres minces et la poitrine large. Une telle ressemblance de style ne vaut pas une preuve d’identité.\n\nLa date reste elle aussi débattue. Le même article situe la IVe dynastie entre 2620 et 2500 av. J.-C., mais mentionne aussi la Ve dynastie, vers 2450 à 2325 av. J.-C., et même la VIe. Il avance un argument en faveur d’une date ancienne : après la Ve dynastie, les scribes semblent surtout représentés en train de lire, et non d’écrire. Ce n’est qu’une tendance, qui ne permet pas de dater la statue à elle seule."
+    },
+    {
+      "heading": "Ce que révèlent les squelettes de scribes",
+      "refs": [
+        "source-1e319da5f45ce8bc7ec660a2",
+        "source-4904d42363c85d63ed8d6a26"
+      ],
+      "text": "La statue donne une image paisible du métier. Des ossements permettent de la nuancer. Une étude anthropologique parue dans la revue Scientific Reports a examiné les restes de 69 hommes adultes enterrés à Abousir entre 2700 et 2180 av. J.-C., en comparant des scribes à d’autres hommes. L’homme de la statue n’en fait pas partie, puisqu’il n’est pas identifié.\n\nLes deux groupes se ressemblent beaucoup : ils ne diffèrent nettement que pour 3,85 % des caractères étudiés. La plupart de ces différences correspondent à des atteintes plus fréquentes chez les scribes, en particulier l’arthrose, une usure des articulations. Elles touchent surtout la mâchoire, le cou et l’épaule droite. Les auteurs les relient à la tête penchée en avant, aux bras sans appui et à l’habitude de mâcher les tiges de jonc pour préparer les pinceaux.\n\nLes auteurs mettent aussi en cause le maintien prolongé de la position en tailleur ou à genoux pendant le travail. Ils notent toutefois que ces postures étaient peut-être courantes dans toute la population, sans lien avec un métier particulier. Dans l’ensemble, en effet, les membres inférieurs des deux groupes ne présentent pas de différence nette. Les auteurs n’excluent pas non plus un effet de l’âge pour certaines lésions. Leur étude éclaire donc les contraintes probables du métier, sans prouver l’origine de chaque atteinte."
     }
   ],
   "slug": "article-f439d166b11c87aeb5e986c5",
@@ -64,6 +111,66 @@
       },
       "title": "Musée du Louvre, Le scribe accroupi · Relevé documentaire du 21 décembre 2026",
       "url": ""
+    },
+    {
+      "edition": "web-f26a5430a752fb1a · 2026-12-26 · cdc648edd5603903b8a3e64c3fcbffc5c9e460389b14ee6c88e09d29711faa2d",
+      "id": "source-4904d42363c85d63ed8d6a26",
+      "locator": "https://www.louvre.fr/decouvrir/vie-du-musee/le-scribe-accroupi-se-rend-au-louvre-lens",
+      "policy": {
+        "attribution": "Le Scribe accroupi se rend au Louvre-Lens · web-f26a5430a752fb1a · 2026-12-26 · cdc648edd5603903b8a3e64c3fcbffc5c9e460389b14ee6c88e09d29711faa2d",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Le Scribe accroupi se rend au Louvre-Lens · web-f26a5430a752fb1a · 2026-12-26 · cdc648edd5603903b8a3e64c3fcbffc5c9e460389b14ee6c88e09d29711faa2d",
+      "url": "https://www.louvre.fr/decouvrir/vie-du-musee/le-scribe-accroupi-se-rend-au-louvre-lens"
+    },
+    {
+      "edition": "PMC11211405 · 2026-12-26 · d0505ed47a3e04a61c28fdc13e36be402493184e3ae1f22fb5c961f844589f53",
+      "id": "source-1e319da5f45ce8bc7ec660a2",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11211405.1/PMC11211405.1.xml",
+      "policy": {
+        "attribution": "Ancient Egyptian scribes and specific skeletal occupational risk markers (Abusir, Old Kingdom) · PMC11211405 · 2026-12-26 · d0505ed47a3e04a61c28fdc13e36be402493184e3ae1f22fb5c961f844589f53",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Ancient Egyptian scribes and specific skeletal occupational risk markers (Abusir, Old Kingdom) · PMC11211405 · 2026-12-26 · d0505ed47a3e04a61c28fdc13e36be402493184e3ae1f22fb5c961f844589f53",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11211405.1/PMC11211405.1.xml"
+    },
+    {
+      "edition": "web-7eb76830193933c6 · 2026-12-26 · 522ac7f4374388ba3f0b261fcbdde3ed441e3355dcdc835d1afb55df1edd70dc",
+      "id": "source-b5a8baa72512fc4552549d3c",
+      "locator": "https://fr.wikipedia.org/wiki/Le_Scribe_accroupi",
+      "policy": {
+        "attribution": "Le Scribe accroupi — Wikipédia · web-7eb76830193933c6 · 2026-12-26 · 522ac7f4374388ba3f0b261fcbdde3ed441e3355dcdc835d1afb55df1edd70dc",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Le Scribe accroupi — Wikipédia · web-7eb76830193933c6 · 2026-12-26 · 522ac7f4374388ba3f0b261fcbdde3ed441e3355dcdc835d1afb55df1edd70dc",
+      "url": "https://fr.wikipedia.org/wiki/Le_Scribe_accroupi"
+    },
+    {
+      "edition": "web-5e8c75a94ce5d068 · 2026-12-26 · e748d52393d105669d3e631a4407d04bd77fba0610bf918d7a6fc67534c2e308",
+      "id": "source-983377e9faf133e371be1a01",
+      "locator": "https://en.wikipedia.org/wiki/The_Seated_Scribe",
+      "policy": {
+        "attribution": "The Seated Scribe - Wikipedia · web-5e8c75a94ce5d068 · 2026-12-26 · e748d52393d105669d3e631a4407d04bd77fba0610bf918d7a6fc67534c2e308",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "The Seated Scribe - Wikipedia · web-5e8c75a94ce5d068 · 2026-12-26 · e748d52393d105669d3e631a4407d04bd77fba0610bf918d7a6fc67534c2e308",
+      "url": "https://en.wikipedia.org/wiki/The_Seated_Scribe"
     }
   ],
   "title": "Le Scribe accroupi",
