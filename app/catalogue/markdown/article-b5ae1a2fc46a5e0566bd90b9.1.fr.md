@@ -1,6 +1,6 @@
 # Pluton
 
-[Catalogue](../../../../../README.md) · [Astronomie](../../../../../navigation/astronomie/README.md) · [Système solaire](../../../../../navigation/astronomie/systeme-solaire.md)
+Archive du dépôt · Version 1 · [Version actuelle](../../README.md)
 
 Pluton est une planète naine de la ceinture de Kuiper, au-delà de Neptune. Découverte en 1930, elle a été reclassée dans cette catégorie par l’Union astronomique internationale en 2006. 〔1, 2〕
 
@@ -20,8 +20,3 @@ Charon est le plus grand des cinq satellites connus de Pluton et mesure environ 
 
 1. NASA NSSDC, Pluto Fact Sheet · Relevé documentaire du 21 décembre 2026 — https://nssdc.gsfc.nasa.gov/planetary/factsheet/plutofact.html — Pluto/Earth Comparison → Bulk parameters, lignes Equatorial radius et Volumetric mean radius
 2. NASA Science, Pluto Facts · Relevé documentaire du 21 décembre 2026 — https://science.nasa.gov/dwarf-planets/pluto/facts/ — Introduction / Formation / Orbit and Rotation, premier paragraphe / Moons, trois premiers paragraphes
-
-## Versions et données
-
-- [Fiche structurée (JSON)](record.json)
-- [Historique (JSON)](history.json)
