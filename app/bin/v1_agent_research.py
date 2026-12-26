@@ -66,6 +66,7 @@ class ResearchDesk:
     specs = TOOLS
     graded = None  # A clinical desk notes the reliability of each publisher.
     examine = None  # Only a writing desk checks drafts.
+    accepted = None  # The name of a draft in order. A client that can stop there does not ask for it again.
 
     def __init__(self, study):
         self.study = study
@@ -102,7 +103,7 @@ class ResearchDesk:
                       description="Submit your complete draft, in the form of your final answer, with the weaknesses you found and "
                                   "repaired. A program checks figures, passages, sources and structure at once. It never judges the meaning.",
                       inputSchema=obj(draft=schema, weaknesses=many(obj(place=TEXT, words=TEXT, risk=TEXT, repair=TEXT))))]
-        self.examine, self.checks, self.drafts, self.closes = examine, [], {}, closes
+        self.examine, self.checks, self.drafts, self.closes, self.accepted = examine, [], {}, closes, None
         return self
 
     def check_draft(self, args):
@@ -126,8 +127,16 @@ class ResearchDesk:
             self.study.save(selfChecks=self.checks)
         except Exception:
             pass  # The account of a check is useful, never necessary.
+        self.accepted = name if self.closes and not row["defects"] and not row["notices"] else None
         return dict(name=name, defects=row["defects"], notices=row["notices"], next="Repair every defect, settle every notice, then return your "
                     "final answer." if row["defects"] or row["notices"] else "The form is in order. " + (f"Close with checked set to {name}." if self.closes else "Return your final answer."))
+
+    def closed(self, schema):
+        """The answer that names the accepted draft and holds nothing else, as the writer would send it."""
+        def blank(part):
+            return ({name: blank(value) for name, value in part["properties"].items()} if part["type"] == "object" else
+                    [] if part["type"] == "array" else part["enum"][0] if "enum" in part else "")
+        return dict(blank(schema), checked=self.accepted)
 
     def final(self, reply):
         """A closing answer names a draft. Its text is the draft itself, never a copy."""

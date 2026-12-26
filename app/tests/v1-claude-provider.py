@@ -47,7 +47,7 @@ init = dict(type="system", subtype="init", model=model, permissionMode="dontAsk"
             mcp_servers=[dict(name=k) for k in servers])
 put(**dict(init, **plan.get("init", {})))
 def say(*content, **extra):
-    put(type="assistant", parent_tool_use_id=None, message=dict(model=extra.get("model", model), content=list(content),
+    put(type="assistant", parent_tool_use_id=None, message=dict(model=extra.get("model", model), content=list(content), id=extra.get("id", "m"),
         usage=dict(input_tokens=2, cache_creation_input_tokens=30, cache_read_input_tokens=60, output_tokens=8)))
 put(type="rate_limit_event", rate_limit_info=dict(dict(status="allowed", isUsingOverage=False), **plan.get("limit", {})))
 if native and plan.get("search", True):
@@ -55,6 +55,21 @@ if native and plan.get("search", True):
     put(type="user", parent_tool_use_id=None, message=dict(content=[dict(type="tool_result", tool_use_id="s1")]),
         tool_use_result=dict(results=[dict(content=[dict(url="https://example.org/a"), dict(url="http://127.0.0.1/x")]), "note"]))
 replies = [rpc(10 + i, "tools/call", name="os_read", arguments=dict(document="PMC1", focus=str(i))) for i in range(plan.get("reads", 0))]
+for i in range(plan.get("spoken", 0)): say(dict(type="text", text="x"), id="m%s" % i)
+if plan.get("draft"):
+    put(type="control_request", request_id="d1", request=dict(subtype="mcp_message", server_name="os",
+        message=dict(jsonrpc="2.0", id="d1", method="tools/call", params=dict(name="os_read", arguments=dict(draft=1)))))
+    answer = get()
+    json.dump(answer, open(os.path.join(os.environ["HOME"], "stop.json"), "w"))
+    if answer["type"] == "control_request":
+        # A late call after the stop is not served.
+        put(type="control_request", request_id="d2", request=dict(subtype="mcp_message", server_name="os",
+            message=dict(jsonrpc="2.0", id="d2", method="tools/call", params=dict(name="os_read", arguments={}))))
+        put(type="control_response", response=dict(subtype="success", request_id=answer["request_id"], response={}))
+        put(**dict(dict(type="result", subtype="error_during_execution", is_error=True, modelUsage={model: dict(contextWindow=1000000)},
+            usage=dict(input_tokens=4, cache_creation_input_tokens=40, cache_read_input_tokens=100, output_tokens=20)), **plan.get("result", {})))
+        sys.stdin.read()
+        sys.exit(plan.get("exit", 1))
 if plan.get("tool"): say(dict(type="tool_use", id="x", name=plan["tool"], input={}))
 if plan.get("other"): say(dict(type="text", text="x"), model="claude-haiku-5-5")
 say(dict(type="tool_use", id="end", name="StructuredOutput", input={}))
@@ -103,6 +118,9 @@ class ClaudeProvider(unittest.TestCase):
         patcher = patch.dict(os.environ, environment)
         patcher.start()
         self.addCleanup(patcher.stop)
+        settle = patch.object(claude, "_SETTLE", 0)
+        settle.start()
+        self.addCleanup(settle.stop)
         for name in ("OS_MODEL_AUTH_FILE", "OS_MODEL_STOP_PERCENT"):
             os.environ.pop(name, None)
         self.plan()
@@ -146,6 +164,41 @@ class ClaudeProvider(unittest.TestCase):
         replies = json.loads((self.home / "replies.json").read_text())
         self.assertIn("passage", replies[0]["content"][0]["text"])
         self.assertIn("budget reached", replies[-1]["content"][0]["text"])
+
+    def test_an_accepted_draft_ends_the_turn_with_its_measure(self):
+        class Writing(Desk):
+            accepted = None
+            def dispatch(self, name, args):
+                self.accepted = "draft1" if self.ready else None
+                return super().dispatch(name, args)
+            def closed(self, schema):
+                return dict(title=self.accepted, score=len(schema["properties"]))
+        self.plan(draft=True)
+        desk, counts, details = Writing(), {}, {}
+        desk.ready = True
+        self.assertEqual(self.ask(research=desk, usage=counts, telemetry=details), dict(title="draft1", score=2))
+        self.assertEqual((counts["total_tokens"], counts["requests"], details["context_window_tokens"], len(desk.calls)), (164, 1, 1000000, 1))
+        self.assertEqual(json.loads((self.home / "stop.json").read_text())["request"], dict(subtype="interrupt"))
+        # A client that left out its last message is corrected by what OS saw: 92 tokens per message, and the draft it holds.
+        self.plan(draft=True, spoken=3)
+        desk, counts = Writing(), {}
+        desk.ready, desk.drafts = True, dict(draft1=dict(title="x" * 100))
+        self.ask(research=desk, usage=counts)
+        self.assertEqual((counts["input_tokens"], counts["cached_input_tokens"]), (4 * 92, 4 * 60))
+        self.assertGreater(counts["output_tokens"], 20 + 50)
+        self.plan(draft=True)
+        # A draft that still has a defect gets its answer, and the turn goes on to the writer's own.
+        desk = Writing()
+        desk.ready = False
+        self.assertEqual(self.ask(research=desk), dict(title="Été", score=2.5))
+        self.assertEqual(json.loads((self.home / "stop.json").read_text())["type"], "control_response")
+        # An unknown charge, another failure or another status is never taken for a stop.
+        for reason, options in (("claude_response_missing", dict(result=dict(usage={}))), ("claude_turn_rejected", dict(result=dict(subtype="error_max_turns"))), ("claude_online_exit_3", dict(exit=3))):
+            with self.subTest(reason):
+                self.plan(draft=True, **options)
+                desk = Writing()
+                desk.ready = True
+                self.refused(reason, research=desk)
 
     def test_explicit_search_requires_an_observed_result(self):
         events = []
