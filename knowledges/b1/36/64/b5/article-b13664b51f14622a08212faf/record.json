@@ -15,10 +15,12 @@
   "id": "article-b13664b51f14622a08212faf",
   "kind": "subject",
   "lang": "fr",
-  "lead": "Le codage JPEG séquentiel de base compresse avec perte des images fixes en tons continus, qu’elles soient en couleurs ou en niveaux de gris.",
+  "lead": "Le codage JPEG séquentiel de base compresse avec perte des images fixes en tons continus, qu’elles soient en couleurs ou en niveaux de gris. Le sigle JPEG vient de Joint Photographic Experts Group, le nom du groupe d’experts. La norme ne se limite pas au mode séquentiel de base : elle prévoit aussi un codage sans perte.",
   "leadRefs": [
     "source-fbf2f6df35e5d0caa5c6be30",
-    "source-6d72802eee460f76ffcccd23"
+    "source-6d72802eee460f76ffcccd23",
+    "source-9050120452244f8d75419b43",
+    "source-c4f93e71dbb45c1acddf4235"
   ],
   "policy": {
     "attribution": "JPEG",
@@ -30,7 +32,7 @@
   },
   "published": true,
   "relations": [],
-  "revision": 1,
+  "revision": 2,
   "sections": [
     {
       "heading": "Codage et restitution",
@@ -49,6 +51,42 @@
         "source-6d72802eee460f76ffcccd23"
       ],
       "text": "Après modification d’une photographie, l’enregistrer de nouveau avec une compression JPEG avec perte peut dégrader davantage les données de l’image. Ce risque vient du nouveau codage lors de l’enregistrement."
+    },
+    {
+      "heading": "Blocs et quantification",
+      "refs": [
+        "source-652fc282e5939f1d8e7e6f8d",
+        "source-e5236f10967064854cbbbc0c",
+        "source-c4f93e71dbb45c1acddf4235"
+      ],
+      "text": "Dans le mode JPEG séquentiel de base, chaque composante de l’image est traitée par blocs de 8 × 8 échantillons. La transformée en cosinus discrète (DCT) décrit chaque bloc par un coefficient qui traduit son niveau moyen et d’autres qui représentent des variations plus ou moins rapides d’un point à l’autre. La quantification divise ces coefficients par les valeurs correspondantes d’une table, puis arrondit les résultats à l’entier le plus proche. C’est à cette étape que se perd l’essentiel de l’information. Le codage de Huffman représente ensuite plus compactement les valeurs obtenues sans les modifier. Au décodage, les coefficients quantifiés sont récupérés par décodage de Huffman, puis déquantifiés à l’aide de la table de quantification. La transformée inverse reconstitue ensuite les blocs, sans rétablir les détails perdus à l’arrondi."
+    },
+    {
+      "heading": "Traitement de la couleur",
+      "refs": [
+        "source-e5236f10967064854cbbbc0c",
+        "source-c4f93e71dbb45c1acddf4235",
+        "source-cba9216af804fc34197b5a88"
+      ],
+      "text": "Pour les images en couleurs, JFIF définit une représentation appelée YCbCr : Y décrit la luminosité de l’image, tandis que Cb et Cr portent l’information de couleur. L’encodeur peut conserver moins d’échantillons pour Cb et Cr sans réduire la résolution de Y. Ce sous-échantillonnage est facultatif et distinct de la quantification des coefficients."
+    },
+    {
+      "heading": "Taille et qualité visuelle",
+      "refs": [
+        "source-c4f93e71dbb45c1acddf4235",
+        "source-e5236f10967064854cbbbc0c",
+        "source-cac859bbf9780bfd1059f154"
+      ],
+      "text": "Le réglage de qualité agit sur les tables de quantification. Une quantification plus grossière tend à réduire la taille du fichier, au prix d’une restitution généralement moins fidèle. Les défauts visibles varient selon le contenu. L’étude JPEG Image Enhancement with Pre-Processing of Color Reduction and Smoothing présente un traitement appliqué avant la compression pour atténuer deux défauts distincts : les blocs parasites rouges et les faux contours, qui font apparaître des séparations visibles dans un dégradé. Les auteurs rapportent avoir atténué les faux contours dans leurs exemples de ciel. Dans un autre exemple, ils attribuent un faux contour à leur propre traitement."
+    },
+    {
+      "heading": "Données du fichier",
+      "refs": [
+        "source-652fc282e5939f1d8e7e6f8d",
+        "source-e5236f10967064854cbbbc0c",
+        "source-cba9216af804fc34197b5a88"
+      ],
+      "text": "Dans le mode séquentiel de base, des marqueurs et des en-têtes structurent le flux comprimé. Ils indiquent notamment les dimensions de l’image et donnent des informations sur les tables de Huffman utilisées pour le décodage. JFIF, pour JPEG File Interchange Format, est une spécification d’échange de fichiers JPEG : distincte du système de codage, elle définit notamment la représentation des composantes de couleur décrite plus haut."
     }
   ],
   "slug": "article-b13664b51f14622a08212faf",
@@ -82,6 +120,96 @@
       },
       "title": "Library of Congress · The Signal · Relevé documentaire du 21 décembre 2026",
       "url": ""
+    },
+    {
+      "edition": "PMC10051470 · 2026-12-26 · 583779695673b28f5b554dd91b85636fe503ae486dd4117b6ecf06f751d1be2f",
+      "id": "source-9050120452244f8d75419b43",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC10051470.1/PMC10051470.1.xml",
+      "policy": {
+        "attribution": "A Novel Multimedia Player for International Standard—JPEG Snack · PMC10051470 · 2026-12-26 · 583779695673b28f5b554dd91b85636fe503ae486dd4117b6ecf06f751d1be2f",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "A Novel Multimedia Player for International Standard—JPEG Snack · PMC10051470 · 2026-12-26 · 583779695673b28f5b554dd91b85636fe503ae486dd4117b6ecf06f751d1be2f",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC10051470.1/PMC10051470.1.xml"
+    },
+    {
+      "edition": "PMC8321347 · 2026-12-26 · 7a2dd64a5c3259c3026ec3f17ebadf8af077aa5b46574fb9ff80720d5a5d7117",
+      "id": "source-c4f93e71dbb45c1acddf4235",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC8321347.1/PMC8321347.1.xml",
+      "policy": {
+        "attribution": "Improved JPEG Coding by Filtering 8 × 8 DCT Blocks · PMC8321347 · 2026-12-26 · 7a2dd64a5c3259c3026ec3f17ebadf8af077aa5b46574fb9ff80720d5a5d7117",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Improved JPEG Coding by Filtering 8 × 8 DCT Blocks · PMC8321347 · 2026-12-26 · 7a2dd64a5c3259c3026ec3f17ebadf8af077aa5b46574fb9ff80720d5a5d7117",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC8321347.1/PMC8321347.1.xml"
+    },
+    {
+      "edition": "PMC9145442 · 2026-12-26 · 7cbf9f49fe992c2db01d38e291a46a3f977982518e7a9be57ee078896af2214f",
+      "id": "source-652fc282e5939f1d8e7e6f8d",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC9145442.1/PMC9145442.1.xml",
+      "policy": {
+        "attribution": "Image Classification in JPEG Compression Domain for Malaria Infection Detection · PMC9145442 · 2026-12-26 · 7cbf9f49fe992c2db01d38e291a46a3f977982518e7a9be57ee078896af2214f",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Image Classification in JPEG Compression Domain for Malaria Infection Detection · PMC9145442 · 2026-12-26 · 7cbf9f49fe992c2db01d38e291a46a3f977982518e7a9be57ee078896af2214f",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC9145442.1/PMC9145442.1.xml"
+    },
+    {
+      "edition": "PMC13807311 · 2026-12-26 · 265fac8ad2aebdef095c6c9037a6126d3a111af6621c2233c77e5a3874f24ff4",
+      "id": "source-e5236f10967064854cbbbc0c",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13807311.1/PMC13807311.1.xml",
+      "policy": {
+        "attribution": "A Lightweight Multi-Branch Network for Double JPEG Compression Detection · PMC13807311 · 2026-12-26 · 265fac8ad2aebdef095c6c9037a6126d3a111af6621c2233c77e5a3874f24ff4",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "A Lightweight Multi-Branch Network for Double JPEG Compression Detection · PMC13807311 · 2026-12-26 · 265fac8ad2aebdef095c6c9037a6126d3a111af6621c2233c77e5a3874f24ff4",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13807311.1/PMC13807311.1.xml"
+    },
+    {
+      "edition": "web-01b9980a2de3a111 · 2026-12-26 · 69669d2de7837de707c0af2ccc05d9bbb6fc3b73860d9688d029edf44ecd5e3b",
+      "id": "source-cba9216af804fc34197b5a88",
+      "locator": "https://jpeg.org/jpeg/",
+      "policy": {
+        "attribution": "JPEG - JPEG 1 · web-01b9980a2de3a111 · 2026-12-26 · 69669d2de7837de707c0af2ccc05d9bbb6fc3b73860d9688d029edf44ecd5e3b",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "JPEG - JPEG 1 · web-01b9980a2de3a111 · 2026-12-26 · 69669d2de7837de707c0af2ccc05d9bbb6fc3b73860d9688d029edf44ecd5e3b",
+      "url": "https://jpeg.org/jpeg/"
+    },
+    {
+      "edition": "PMC10649892 · 2026-12-26 · c307b5d9a1fd2728d586020eea398f6ef9fdb474ab3d243078d4c37d7a8adab3",
+      "id": "source-cac859bbf9780bfd1059f154",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC10649892.1/PMC10649892.1.xml",
+      "policy": {
+        "attribution": "JPEG Image Enhancement with Pre-Processing of Color Reduction and Smoothing · PMC10649892 · 2026-12-26 · c307b5d9a1fd2728d586020eea398f6ef9fdb474ab3d243078d4c37d7a8adab3",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "JPEG Image Enhancement with Pre-Processing of Color Reduction and Smoothing · PMC10649892 · 2026-12-26 · c307b5d9a1fd2728d586020eea398f6ef9fdb474ab3d243078d4c37d7a8adab3",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC10649892.1/PMC10649892.1.xml"
     }
   ],
   "title": "JPEG",
