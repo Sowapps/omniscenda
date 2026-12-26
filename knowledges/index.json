@@ -373,6 +373,16 @@
       ]
     ],
     [
+      "energie-eolienne",
+      "article-d59be30cffdba544003b604b",
+      "article-d59be30cffdba544003b604b.json",
+      [
+        "article",
+        "history",
+        "versions"
+      ]
+    ],
+    [
       "energie-solaire-photovoltaique",
       "article-1ce653b2e992eee063cd50bd",
       "article-1ce653b2e992eee063cd50bd.json",
@@ -1907,6 +1917,7 @@
     "article-cf23ca5c975f29b778f09905": "philosophie/epistemologie",
     "article-d2ca3f49d7e88024bce20504": "histoire/actes-juridiques",
     "article-d4189714bdffa764b63caee9": "architecture/batiments-et-tours",
+    "article-d59be30cffdba544003b604b": "climat/energie",
     "article-d7e33e2f913fde54eec1c8e9": "histoire/discours-et-programmes",
     "article-d81b012d130fb42ae7b3890a": "medecine/cardiologie",
     "article-d99146fcd691b7c78f901bae": "geographie/lacs",
