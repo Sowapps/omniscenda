@@ -1,0 +1,72 @@
+{
+  "allowed": true,
+  "facts": [
+    {
+      "id": "measure",
+      "label": "Numéro d’inventaire",
+      "reason": "",
+      "refs": [
+        "source-a501e146fc9f1cfe5a8ea1da"
+      ],
+      "status": "documented",
+      "value": "MI 1448"
+    }
+  ],
+  "id": "article-3aeb8a6a187da5e5a16020f8",
+  "kind": "subject",
+  "lang": "fr",
+  "lead": "La Dentellière représente une femme occupée à faire de la dentelle. Johannes Vermeer a peint cette scène vers 1669-1670, à l’huile sur une petite toile collée sur bois.",
+  "leadRefs": [
+    "source-a501e146fc9f1cfe5a8ea1da"
+  ],
+  "policy": {
+    "attribution": "La Dentellière",
+    "export": false,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "relations": [],
+  "revision": 1,
+  "sections": [
+    {
+      "heading": "Des fils au premier plan",
+      "id": "sec-1",
+      "refs": [
+        "source-a501e146fc9f1cfe5a8ea1da"
+      ],
+      "text": "À gauche, des fils colorés s’échappent d’un sac à ouvrage. Le flou de ces éléments proches accentue la netteté du plan où la femme travaille, éclairée par la droite."
+    },
+    {
+      "heading": "De Rotterdam au Louvre",
+      "id": "sec-2",
+      "refs": [
+        "source-a501e146fc9f1cfe5a8ea1da"
+      ],
+      "text": "La ville de Rotterdam refuse en 1869 le legs de la collection de D. Vis Blokhuyzen, dont fait partie le tableau. La peinture passe en vente à Paris en avril 1870, puis le Louvre l’acquiert auprès d’Eugène Féral en juin de la même année."
+    }
+  ],
+  "slug": "article-3aeb8a6a187da5e5a16020f8",
+  "sources": [
+    {
+      "edition": "Relevé documentaire du 21 décembre 2026",
+      "id": "source-a501e146fc9f1cfe5a8ea1da",
+      "locator": "https://collections.louvre.fr/ark:/53355/cl010064918 — Numéro d’inventaire, Artiste / Auteur, Description / Décor, Caractéristiques matérielles, Date de création et Historique de l’œuvre",
+      "policy": {
+        "attribution": "Musée du Louvre, « La Dentellière » · Relevé documentaire du 21 décembre 2026",
+        "export": false,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Musée du Louvre, « La Dentellière » · Relevé documentaire du 21 décembre 2026",
+      "url": ""
+    }
+  ],
+  "title": "La Dentellière",
+  "type": "Culture et arts",
+  "variants": {}
+}
