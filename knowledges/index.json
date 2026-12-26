@@ -373,6 +373,16 @@
       ]
     ],
     [
+      "generation-augmentee-par-recuperation",
+      "article-9f801f14a2a3f5770253c5fd",
+      "article-9f801f14a2a3f5770253c5fd.json",
+      [
+        "article",
+        "history",
+        "versions"
+      ]
+    ],
+    [
       "grand-modele-de-langage",
       "article-c263166b8152062440fec7f7",
       "article-c263166b8152062440fec7f7.json",
@@ -1712,6 +1722,7 @@
     "article-9acce36ffb6ccf14357a763e": "astronomie/systeme-solaire",
     "article-9d81e5d303a64048913fb6d1": "histoire/textes-fondateurs",
     "article-9da55053b44827350e540201": "histoire/textes-fondateurs",
+    "article-9f801f14a2a3f5770253c5fd": "intelligence-artificielle/inference",
     "article-a15967a9b9ec39072b916f1c": "mathematiques/statistiques",
     "article-a4dc64f4e0783ae532c6d8d4": "histoire/textes-fondateurs",
     "article-a5298034c6ead926b6e934a8": "mathematiques/statistiques",
