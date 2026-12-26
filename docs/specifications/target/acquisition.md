@@ -64,6 +64,15 @@ On 26 December 2026 the operator asked OS to insist that the writer challenges i
 - No quality rule is weakened. In the [first trial](../../../notes/handover/REVISION-01.md#trial-of-the-critical-review) returns by program fell from 13 to 0 and average new tokens were lower, total tokens were not. Another correction and different subjects prevent attributing this to the review alone. Keep measuring on the next series, reduce the cost of the first text, and qualify more subjects with a second client.
 - Measure on the next series what closing a turn with a checked draft and verified unit conversions change. Keep the time of a catalogue reading in proportion to the catalogue as first editions are taken up, and measure it after each series.
 
+## A text is easy to read before it is published
+
+On 26 December 2026 the operator found whole passages shown as one block and asked for a reformatting that changes no content, so that no source is validated again.
+
+- Reformatting is separate from writing. It changes no word, figure, source or revision, and a program proves it.
+- The operator judges one laid out medical knowledge before the twelve others follow.
+- Lay out each new knowledge after its publication, with the same tool.
+- The supervisor looks at the rendered pages as a human reader after each delivery that changes them.
+
 ## Sources never block an acquisition
 
 The operator set these rules on 25 December 2026 for every knowledge.

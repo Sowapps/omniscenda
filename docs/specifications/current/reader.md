@@ -12,6 +12,14 @@ In composed mode, `/{locale}/history/{id}` renders history in HTML and `/api/rea
 
 The HTML preview displays the selected revision's projected facts with their wording and effective label language. The separate comparison can show changes between visible revisions. It formats fact differences from the projected fields before the 240-character limit, omits generated citation identifiers and preserves substantive qualifiers, reasons and bracketed text. JSON retains the source identifiers and the original comparison fields.
 
+## Short excerpts and laid out texts
+
+A search result shows the sentences that hold most words of the query, with the next ones while they fit in 240 characters, and marks those words, except words of one or two letters. A cut shows an ellipsis and never falls inside a number or between a number and the word after it. The page says where a match comes from only when it is another page or a parent. The interface names a general record « Connaissance » in French. The stored type stays `Article`.
+
+A layout says where a published text is cut into paragraphs and lists. It is stored beside the catalogue in `app/catalogue/layouts/ID.json` and holds word positions under the digest of each text. It holds no text, so it cannot add, remove or change a word, and no source, reading or validation is repeated. The reader joins the same words in the same order. The published record, its revision, its history, its Markdown and its export stay as they are. A corrected text loses its layout and shows its own paragraphs. A damaged layout is ignored.
+
+`python3 -IB scripts/dev/format.py "Title" --write` asks a model for numbers only. The program refuses a number that would cut a sentence, a list that is not announced by a colon, has fewer than three items or crosses a paragraph of the writer. It cuts any block above 90 words at an end of sentence, then proves that every word is present once and in order. [Tests](../../../app/tests/v1-layout.py) compare the program and the reader on every published text and [check excerpts](../../../app/tests/search-excerpt.php).
+
 ## Cost of rebuilding the catalogue
 
 A reading is served from the edition cache until the store or the application changes. A rebuild restores the anchors of earlier revisions and decides which of them the reader may open. Each revision is projected with its neighbours only: its links, the records that link to it, any sharing an address with one of them, and the records their admission requires. The cost follows the number of revisions, no longer that number times the whole catalogue. On 26 December 2026 a complete rebuild for one language went from 3 to about 0.7 seconds with the same result. [The test](../../../app/tests/section-anchors.php) compares every revision with a projection of the whole catalogue.

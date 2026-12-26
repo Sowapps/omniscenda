@@ -1,0 +1,88 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\PrivateV1;
+
+/**
+ * Where a published text is cut for reading. A layout holds positions only, so it can never add, remove or change a word.
+ * It belongs to one exact text. A corrected text shows its own paragraphs until it receives another layout.
+ */
+final class TextLayout
+{
+    private const DIRECTORY = '/catalogue/layouts/';
+    // A link belongs to the word it touches, whatever its label. No position can fall inside it.
+    private const WORD = '/(?:\[[^\[\]\r\n]+\]\([^()\s]+\)|\S)+/u';
+
+    /** @return array<string, list<array{int, string}>> The layouts of the given subjects, by digest of their text. */
+    public static function read(array $ids): array
+    {
+        $layouts = [];
+        foreach (array_unique($ids) as $id) {
+            if (!is_string($id) || preg_match('/\A[a-z0-9-]{1,64}\z/', $id) !== 1) {
+                continue;
+            }
+            $path = dirname(__DIR__, 2) . self::DIRECTORY . $id . '.json';
+            $bytes = is_file($path) ? file_get_contents($path) : false;
+            $data = $bytes === false ? null : json_decode($bytes, true, 8);
+            foreach (is_array($data['texts'] ?? null) ? $data['texts'] : [] as $digest => $breaks) {
+                if (is_array($breaks) && array_is_list($breaks)) {
+                    $layouts[$digest] = $breaks;
+                }
+            }
+        }
+        return $layouts;
+    }
+
+    /** Use a layout entirely or not at all: whole positions, in order, inside the text. */
+    private static function positions(array $layout, int $count): array
+    {
+        $breaks = [];
+        $last = 0;
+        foreach ($layout as $break) {
+            if (!is_array($break) || count($break) !== 2 || !is_int($break[0] ?? null) || !in_array($break[1] ?? null, ['p', 'li'], true)
+                || $break[0] <= $last || $break[0] >= $count) {
+                return [];
+            }
+            $last = $break[0];
+            $breaks[$last] = $break[1];
+        }
+        return $breaks;
+    }
+
+    /**
+     * Cut a text into paragraphs and lists. Joined again, the blocks give every word of the text in its order.
+     *
+     * @return list<array{string, list<string>}> 'p' with one text, 'ul' with one text per item.
+     */
+    public static function blocks(string $text, array $layouts): array
+    {
+        $text = trim($text);
+        if (preg_match_all(self::WORD, $text, $found, PREG_OFFSET_CAPTURE) < 1) {
+            return [['p', [$text]]];
+        }
+        $words = $found[0];
+        $breaks = self::positions($layouts[hash('sha256', $text)] ?? [], count($words));
+        $blocks = [];
+        $start = $words[0][1];
+        $kind = 'p';
+        foreach ($words as $index => [$word, $offset]) {
+            $next = $words[$index + 1] ?? null;
+            $end = $offset + strlen($word);
+            $own = $next === null || preg_match('/\R[ \t]*\R/u', substr($text, $end, $next[1] - $end)) === 1;
+            $cut = $breaks[$index + 1] ?? null;
+            if (!$own && $cut === null) {
+                continue;
+            }
+            $piece = substr($text, $start, $end - $start);
+            if ($kind === 'li' && $blocks !== [] && $blocks[array_key_last($blocks)][0] === 'ul') {
+                $blocks[array_key_last($blocks)][1][] = $piece;
+            } else {
+                $blocks[] = [$kind === 'li' ? 'ul' : 'p', [$piece]];
+            }
+            $kind = $cut ?? 'p';
+            $start = $next[1] ?? $end;
+        }
+        return $blocks;
+    }
+}

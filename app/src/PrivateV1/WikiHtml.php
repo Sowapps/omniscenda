@@ -57,20 +57,20 @@ final class WikiHtml
             'clarifyMeasurement' => 'Quelle mesure du pont comparer ?',
             'contributions'=>'Contributions', 'notifications'=>'Notifications',
             'discover'=>'Découvrir le projet', 'project'=>'Comment fonctionne Omniscenda ?',
-            'overview'=>'Une même information peut apparaître dans un article et dans une fiche technique. Retrouvez son origine et suivez son évolution au fil des versions.',
-            'read'=>'Lire l’article', 'need'=>'Vous ne trouvez pas ce que vous cherchez ?', 'ask'=>'Faire une demande',
+            'overview'=>'Une même information peut apparaître dans une fiche wiki et dans une fiche technique. Retrouvez son origine et suivez son évolution au fil des versions.',
+            'read'=>'Lire la fiche', 'need'=>'Vous ne trouvez pas ce que vous cherchez ?', 'ask'=>'Faire une demande',
             'next' => 'Résultats suivants', 'home' => 'Explorer le catalogue', 'back' => 'Retour aux résultats',
-            'intro' => 'Explorez les articles et remontez aux sources.',
-            'location' => 'Emplacement de la page', 'subarticle' => 'Sous-article', 'articlePath' => 'Chemin de l’article',
-            'parentReturn' => 'Retour à l’article parent',
-            'contents' => 'Sommaire', 'views' => 'Vues de l’article', 'wiki' => 'Wiki',
+            'intro' => 'Explorez les connaissances et remontez aux sources.',
+            'location' => 'Emplacement de la page', 'subarticle' => 'Fiche incluse', 'articlePath' => 'Chemin de la fiche',
+            'parentReturn' => 'Retour à la fiche parente',
+            'contents' => 'Sommaire', 'views' => 'Vues de la fiche', 'wiki' => 'Wiki',
             'formatted' => 'Formaté', 'raw' => 'Brut',
             'languageNames' => ['en'=>'anglais', 'fr'=>'français'],
             'technical' => 'Fiche technique', 'export' => 'Exporter', 'parents' => 'Dans',
             'history' => 'Historique', 'extract' => 'Exporter une section', 'sourceDetails' => 'Édition et citations',
             'externalSource' => 'Consulter la source (site externe)',
             'textLanguage' => 'Langue du texte',
-            'original' => 'Lire la page autonome', 'subarticleLink' => 'Ouvrir le sous-article complet',
+            'original' => 'Lire la page autonome', 'subarticleLink' => 'Ouvrir la fiche complète',
             'transcript' => 'Transcription',
             'sources' => 'Sources', 'reference' => 'Référence', 'credits' => 'Crédits',
             'evidence' => 'Sources de la fiche technique', 'facts' => 'Faits', 'relations' => 'Relations',
@@ -81,6 +81,9 @@ final class WikiHtml
             'unknown' => 'Inconnu', 'missingValue' => 'Information non établie',
         ],
     ];
+
+    /** Where the texts of the page being rendered are cut. */
+    private static array $layouts = [];
 
     /** Render a resolved, rights-filtered projection without fetching visitor data. */
     public static function render(
@@ -178,7 +181,7 @@ final class WikiHtml
                 }
             }
             unset($hit);
-            [$results, $shown] = self::destinations($hits, $urls, $t, $options['searchParents'] ?? [], $lang);
+            [$results, $shown] = self::destinations($hits, $urls, $t, $options['searchParents'] ?? [], $lang, $query);
             $filter = $options['comparison'] ?? null;
             $choices = $options['choices'] ?? [];
             if ($choices !== []) {
@@ -350,7 +353,7 @@ final class WikiHtml
         $examples = self::homeExamples($rows, $urls, $lang, $requested);
         $hasProject = isset($examples['omniscenda']);
         unset($examples['omniscenda']);
-        [$highlights] = self::destinations(array_values($examples), $urls, $t);
+        [$highlights] = self::destinations(array_values($examples), $urls, $t, [], $lang);
         $html = '';
         if ($highlights !== '') {
             $html = '<section class="atlas-examples" aria-labelledby="atlas-explore"><h2 id="atlas-explore">'
@@ -466,7 +469,7 @@ final class WikiHtml
             $html .= self::languageNote($titleLang, $lang, $t);
             if (!empty($article['type'])) {
                 $html .= '<p class="identity-type"' . self::language($article['languages']['type']['lang'] ?? $article['lang'])
-                    . '>' . self::escape($article['type']) . '</p>';
+                    . '>' . self::escape(self::typeName($article['type'], $lang)) . '</p>';
             }
         }
         if ($parents !== '') {
@@ -560,7 +563,9 @@ final class WikiHtml
         if ($technical) {
             $html .= self::technical($article, $page, $urls, $t, $prefix, $related);
         }
+        self::$layouts = TextLayout::read([$article['id'] ?? null, ...self::included($body)]);
         $html .= self::nodes($body, $urls, $sources['refs'], $t, $lang, 2, chooser: $chooser);
+        self::$layouts = [];
         if (!$technical && $related !== '') {
             $html .= '<section class="endmatter"><h2 id="' . $relatedId . '" tabindex="-1">'
                 . $t['relatedSubjects'] . '</h2><ul class="related">' . $related . '</ul></section>';
@@ -592,6 +597,19 @@ final class WikiHtml
             $html .= '<p class="chooser-export">' . self::link($t['export'], $export) . '</p>';
         }
         return $html . '</div></div></article>';
+    }
+
+    /** The subjects whose text is shown inside this page. */
+    private static function included(array $nodes): array
+    {
+        $ids = [];
+        foreach ($nodes as $node) {
+            if ($node['kind'] === 'include_page' && isset($node['target'])) {
+                $ids[] = $node['target'];
+            }
+            array_push($ids, ...self::included($node['children'] ?? []));
+        }
+        return $ids;
     }
 
     private static function outline(array $nodes): string
@@ -693,22 +711,32 @@ final class WikiHtml
 
     private static function prose(string $text, string $lang, array $urls, string $citations = ''): string
     {
-        $paragraphs = preg_split('/\R(?:[ \t]*\R)+/u', trim($text)) ?: [$text];
-        $html = [];
-        foreach ($paragraphs as $paragraph) {
-            $parts = preg_split('/\[([^\[\]\r\n]+)\]\(([^()\s]+)\)/u', $paragraph, -1, PREG_SPLIT_DELIM_CAPTURE);
-            $rendered = '';
-            foreach (array_chunk($parts ?: [$paragraph], 3) as $part) {
-                $rendered .= self::escape($part[0]);
-                if (isset($part[2])) {
-                    $url = self::path($urls[$part[2]] ?? null);
-                    $rendered .= $url === null ? self::escape($part[1]) : self::link($part[1], $url);
-                }
+        $blocks = TextLayout::blocks($text, self::$layouts);
+        $html = '';
+        foreach ($blocks as $index => [$kind, $pieces]) {
+            $pieces = array_map(static fn (string $piece): string => self::inline($piece, $urls), $pieces);
+            if ($index === array_key_last($blocks)) {
+                $pieces[array_key_last($pieces)] .= $citations;
             }
-            $html[] = $rendered;
+            $html .= $kind === 'ul'
+                ? '<ul class="prose"' . $lang . '><li>' . implode('</li><li>', $pieces) . '</li></ul>'
+                : '<p class="prose"' . $lang . '>' . $pieces[0] . '</p>';
         }
-        $html[array_key_last($html)] .= $citations;
-        return '<p class="prose"' . $lang . '>' . implode('</p><p class="prose"' . $lang . '>', $html) . '</p>';
+        return $html;
+    }
+
+    private static function inline(string $text, array $urls): string
+    {
+        $parts = preg_split('/\[([^\[\]\r\n]+)\]\(([^()\s]+)\)/u', $text, -1, PREG_SPLIT_DELIM_CAPTURE);
+        $rendered = '';
+        foreach (array_chunk($parts ?: [$text], 3) as $part) {
+            $rendered .= self::escape($part[0]);
+            if (isset($part[2])) {
+                $url = self::path($urls[$part[2]] ?? null);
+                $rendered .= $url === null ? self::escape($part[1]) : self::link($part[1], $url);
+            }
+        }
+        return $rendered;
     }
 
     private static function figure(array $media, string $lang, array $t): string
@@ -768,7 +796,7 @@ final class WikiHtml
     }
 
     /** @return array{string, int} The list markup and the number of linked destinations. */
-    private static function destinations(array $rows, array $urls, array $t, array $parentsById = [], string $lang = 'en'): array
+    private static function destinations(array $rows, array $urls, array $t, array $parentsById = [], string $lang = 'en', string $query = ''): array
     {
         $html = '';
         $titles = [];
@@ -784,15 +812,15 @@ final class WikiHtml
                 continue;
             }
             $showPath = $titles[mb_strtolower(trim($item['title']))] > 1;
-            $html .= '<li>' . self::destination($item, self::withAnchor($url, $item['anchor'] ?? ''),
-                $item['lang'] ?? null, $showPath ? $t['articlePath'] : '');
+            $html .= '<li>' . self::destination(['type'=>self::typeName($item['type'] ?? '', $lang)] + $item,
+                self::withAnchor($url, $item['anchor'] ?? ''), $item['lang'] ?? null, $showPath ? $t['articlePath'] : '');
             if (isset($item['measurement'])) {
                 $html .= self::measurement($item['measurement'], $lang, $url);
             } else {
                 foreach (['context', 'reason'] as $field) {
-                    if (($item[$field] ?? '') !== '') {
+                    if (($item[$field] ?? '') !== '' && !($field === 'reason' && PageSearch::obvious($item[$field]))) {
                         $html .= '<p class="' . $field . '"' . self::language($item[$field . '_lang'] ?? null)
-                            . '>' . self::escape($item[$field]) . '</p>';
+                            . '>' . ($field === 'context' ? ($query === '' ? self::escape(self::typeName($item[$field], $lang)) : self::marked($item[$field], $query)) : self::escape($item[$field])) . '</p>';
                     }
                 }
             }
@@ -803,6 +831,21 @@ final class WikiHtml
             $html .= '</li>';
         }
         return [$html === '' ? '' : '<ul class="destinations">' . $html . '</ul>', array_sum($titles)];
+    }
+
+    /** The general type of a record, in the words agreed for the reader. Other types keep their own name. */
+    private static function typeName(string $type, string $lang): string
+    {
+        return $lang === 'fr' && $type === 'Article' ? 'Connaissance' : $type;
+    }
+
+    private static function marked(string $text, string $query): string
+    {
+        $html = '';
+        foreach (PageSearch::marked($text, $query) as [$piece, $found]) {
+            $html .= $found ? '<mark>' . self::escape($piece) . '</mark>' : self::escape($piece);
+        }
+        return $html;
     }
 
     private static function measurement(array $measure, string $lang, string $articleUrl): string
