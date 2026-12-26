@@ -1,6 +1,6 @@
 # Déclaration des droits des États-Unis, de la proposition à la ratification (1789–1791)
 
-[Catalogue](../../../../../README.md) · [Histoire](../../../../../navigation/histoire/README.md) · [Textes fondateurs](../../../../../navigation/histoire/textes-fondateurs.md)
+Archive du dépôt · Version 1 · [Version actuelle](../../README.md)
 
 La Déclaration des droits des États-Unis réunit les dix premiers amendements à la Constitution fédérale. Ratifiés le 15 décembre 1791, ils fixent des garanties individuelles et des limites au pouvoir du nouveau gouvernement. 〔1, 2〕
 
@@ -23,9 +23,4 @@ Le premier amendement protège notamment la liberté d’expression et de la pre
 
 ## Articles liés
 
-- [Constitution des États-Unis signée à Philadelphie (1787)](../../../../../9d/81/e5/d3/article-9d81e5d303a64048913fb6d1/README.md)
-
-## Versions et données
-
-- [Fiche structurée (JSON)](record.json)
-- [Historique (JSON)](history.json)
+- [Constitution des États-Unis signée à Philadelphie (1787)](../../../../../../../9d/81/e5/d3/article-9d81e5d303a64048913fb6d1/README.md)
