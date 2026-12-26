@@ -1,6 +1,6 @@
 # Le discours de Gettysburg en Pennsylvanie (1863)
 
-[Catalogue](../../../../../README.md) · [Histoire](../../../../../navigation/histoire/README.md) · [Discours et programmes](../../../../../navigation/histoire/discours-et-programmes.md)
+Archive du dépôt · Version 1 · [Version actuelle](../../README.md)
 
 Le 19 novembre 1863, Abraham Lincoln prononce le discours de Gettysburg lors de l’inauguration du cimetière national des soldats. Quatre mois et demi après la bataille, il relie l’hommage aux morts à la défense du gouvernement démocratique. 〔1, 2〕
 
@@ -20,8 +20,3 @@ Lincoln présente la guerre de Sécession comme une épreuve pour la survie de l
 
 1. National Park Service, National Cemetery Virtual Tour · Relevé documentaire du 21 décembre 2026 — https://www.nps.gov/gett/learn/photosmultimedia/cemetery-tour.htm — Arrêts 1, 3 et 5 (délai, création du cimetière et inauguration)
 2. National Park Service, Dedication Day Events · Relevé documentaire du 21 décembre 2026 — https://www.nps.gov/gett/planyourvisit/dedication-day.htm — Introduction et « Dedication Day Ceremony - November 19 »
-
-## Versions et données
-
-- [Fiche structurée (JSON)](record.json)
-- [Historique (JSON)](history.json)
