@@ -1,0 +1,177 @@
+{
+  "article": {
+    "allowed": true,
+    "facts": [],
+    "id": "article-7ffa338c08b38104baebc059",
+    "kind": "subject",
+    "lang": "fr",
+    "lead": "En histoire, une source primaire est un témoignage de première main ou une preuve directe sur le sujet étudié. Il peut s'agir d'un manuscrit, d'une lettre, d'un journal intime, d'une photographie, d'une carte, d'un film ou d'un enregistrement sonore. On l'oppose à la source secondaire, qui décrit ou analyse les faits à partir de sources primaires.\n\nCette qualité n'est pas inscrite une fois pour toutes dans l'objet. Elle dépend de la question posée : un même document peut être primaire dans une enquête et secondaire dans une autre. Elle ne garantit pas non plus la vérité du contenu. Une source primaire exprime souvent un point de vue, et deux sources primaires peuvent se contredire. L'historien doit donc établir d'où vient le document, ce que son auteur a voulu dire et ce qu'il pouvait réellement savoir.",
+    "leadRefs": [
+      "source-cfecc81ccdeb58cbb3e22854",
+      "source-0bb9e59c1f9078b9ef8d2664"
+    ],
+    "policy": {
+      "attribution": "Source primaire",
+      "export": true,
+      "quote": false,
+      "read": true,
+      "reference": true,
+      "revoked": false
+    },
+    "published": true,
+    "relations": [],
+    "revision": 1,
+    "sections": [
+      {
+        "heading": "Une définition discutée",
+        "refs": [
+          "source-cfecc81ccdeb58cbb3e22854",
+          "source-0a3a4323810afd8ca4801818",
+          "source-9fd0e3172a36d218f3b6d97e"
+        ],
+        "text": "Les auteurs de manuels ne retiennent pas tous le même critère. Pour Helen Poulton, en 1972, une source primaire donne les mots des témoins ou des premières personnes qui ont consigné un événement. Jacques Barzun donne une définition presque identique dans un guide de recherche dont la cinquième édition date de 1992. Il ajoute que le chercheur se sert de plusieurs sources primaires et produit, à partir d'elles, une source secondaire.\n\nRobin Winks, en 1969, met plutôt l'accent sur l'époque. Il appelle « source » un matériau contemporain des événements examinés, comme une lettre, un journal ou une carte. Il refuse ce nom aux travaux de synthèse, par exemple à une biographie de George Washington, parce qu'une autre personne y a déjà trié les données. Il précise en revanche qu'un document déjà imprimé, avec ou sans travail d'édition, peut rester une source. Une source primaire n'est donc pas forcément un papier inédit.\n\nLes deux critères ne se recouvrent pas toujours : un journal de l'époque peut rapporter un fait auquel son rédacteur n'a pas assisté. Poulton reconnaît d'ailleurs que la limite est souvent floue. Une autre définition va plus loin. Elle figure, comme les précédentes, dans le recueil de citations de l'historien Justin Lyles pour les bibliothèques de l'University of North Texas, mais son auteur n'est pas identifié ici. Elle affirme qu'on ne peut juger de la nature d'une source sans connaître le sujet et les questions de l'enquête. Selon ce raisonnement, la biographie écartée par Winks deviendrait une source primaire pour qui étudierait son auteur ou la manière d'écrire de son temps.\n\nCes définitions valent pour la recherche historique. Dans les sciences, l'expression s'emploie autrement. Selon les articles de Wikipédia en anglais sur les sources primaires et secondaires, la source primaire y est la publication originale des nouvelles données, des résultats et des théories d'un scientifique. C'est par exemple l'article de revue dans lequel les auteurs d'une étude exposent leurs méthodes et leurs résultats. Une synthèse rédigée pour faire le point sur les travaux disponibles peut y être une source secondaire."
+      },
+      {
+        "heading": "La diversité des supports",
+        "refs": [
+          "source-cfecc81ccdeb58cbb3e22854",
+          "source-a33e24073ce7c6f0f3a9db1b"
+        ],
+        "text": "L'écrit n'est qu'une partie de l'ensemble. Dans un ouvrage de 2004 sur l'enseignement par les sources primaires, Susan Veccia cite aussi les entretiens, la musique et les partitions de chansons. Elle y ajoute même des lieux et des personnes. Elle décrit ces matériaux comme des fragments, incomplets par eux-mêmes, qui n'éclairent le passé qu'une fois rassemblés et analysés. Ils s'adressent directement au lecteur ou au spectateur, mais sans explication sur leur contexte : c'est à celui qui les étudie de le reconstituer.\n\nLe classement peut aussi être adapté à un domaine particulier. Pour l'histoire du cinéma, Georges Sadoul distinguait les sources sur papier, imprimées ou manuscrites, les sources orales et les sources sur pellicule, c'est-à-dire les films eux-mêmes. Un film y est donc un document à étudier, au même titre qu'un texte."
+      },
+      {
+        "heading": "L'examen critique du document",
+        "refs": [
+          "source-0bb9e59c1f9078b9ef8d2664"
+        ],
+        "text": "Langlois et Seignobos ont décrit en détail cet examen dans leur Introduction aux études historiques. Le livre n'est pas antérieur à 1895, puisqu'il cite une revue de cette année-là. Les auteurs y séparent deux séries d'opérations.\n\nLa critique externe porte d'abord sur l'objet. Le document est-il dans son état d'origine ? A-t-il été abîmé ou modifié ? L'écriture, la langue et la forme aident à le restituer et à trouver sa provenance. On cherche notamment dans le texte des indices sur son auteur, son époque et son pays. On tente aussi de repérer les sources que cet auteur a lui-même utilisées.\n\nLa critique interne porte ensuite sur le contenu. Elle demande ce que l'auteur a voulu dire, s'il croyait ce qu'il disait et s'il avait de bonnes raisons de le croire. Un témoin sincère peut en effet se tromper.\n\nPour Langlois et Seignobos, la première étape ne fait que préparer la seconde. Ils jugent illusoire de croire que tout est réglé une fois les documents nettoyés, réparés et classés. Ils rappellent que ce sont les contradictions entre documents qui ont contraint les historiens à douter. Ils reprochent aussi à leurs collègues de s'en tenir à des questions trop vagues, comme celle de savoir si l'auteur était témoin oculaire ou digne de foi.\n\nCette méthode est celle d'un manuel ancien, et non une règle unique acceptée par tous. Les textes cités ici ne permettent pas de dire quand l'expression « source primaire » s'est imposée, ni de retracer la critique des documents avant ce manuel."
+      },
+      {
+        "heading": "Première et seconde main",
+        "refs": [
+          "source-0bb9e59c1f9078b9ef8d2664"
+        ],
+        "text": "Un document ancien peut lui-même répéter ce qu'un autre a dit. Langlois et Seignobos parlent alors d'affirmation de seconde main. Selon eux, elle ne vaut que dans la mesure où elle reproduit fidèlement sa source, et tout ajout doit être écarté. L'historien cherche donc à remonter jusqu'à l'affirmation issue directement d'une observation.\n\nCe n'est pas toujours possible, car l'original a parfois disparu. Il reste alors à se demander si l'auteur a pu être bien informé et s'il avait l'habitude de transformer ses sources. Un passage dont le style tranche avec le reste peut signaler un fragment plus ancien. Paradoxalement, plus la copie est servile, plus elle est précieuse aux yeux des deux auteurs.\n\nLa même exigence s'applique aux travaux des historiens. Langlois et Seignobos rapportent qu'on avait érigé en dogme l'interdiction de travailler de seconde main. Ils observent pourtant qu'on le fait par nécessité lorsque les documents sont trop nombreux pour être tous lus, sans l'avouer. Refaire soi-même tout le travail sur les documents ne leur paraît guère possible que pour des périodes dont les textes conservés tiennent en quelques volumes. Ils estiment aussi qu'un historien peut très bien travailler sur des documents découverts et correctement édités par d'autres. S'appuyer sur des sources primaires n'oblige donc pas à les avoir soi-même exhumées."
+      },
+      {
+        "heading": "Le cas du témoignage oral",
+        "refs": [
+          "source-0bb9e59c1f9078b9ef8d2664",
+          "source-a33e24073ce7c6f0f3a9db1b"
+        ],
+        "text": "Langlois et Seignobos se méfiaient de la parole transmise. À leurs yeux, l'écriture fixe une affirmation, alors que l'oral se déforme dans la mémoire du témoin, puis à chaque intermédiaire.\n\nLes historiens du temps présent, qui travaillent sur une époque dont des témoins vivent encore, en font un usage plus favorable. Un article paru au plus tôt en 2011 dans une revue d'histoire du cinéma intitulée 1895 cite à ce sujet Philippe Poirrier. Celui-ci reprend à Jacques Ozouf l'expression « sources provoquées » : le témoignage naît d'un dialogue avec l'historien. Il peut combler les lacunes de l'écrit et ouvrir de nouvelles questions, mais il demande une critique serrée, attentive aux reconstructions de la mémoire.\n\nL'article recommande de multiplier les entretiens sur un même objet, puis de les comparer entre eux et avec les sources écrites. Il donne l'exemple d'Ossessione, film de Luchino Visconti réalisé en 1942-1943. Les récits du cinéaste, de son assistant, du responsable de la censure et de dirigeants de l'administration du cinéma, une fois recoupés, aident à comprendre comment une œuvre aussi éloignée de la production d'alors a pu voir le jour.\n\nÀ l'inverse, un témoin direct peut être pris en défaut. Le producteur Alliata affirme que Visconti n'avait tourné qu'un long métrage de fiction lorsqu'il s'intéressa au projet du Carrosse d'or. L'article lui oppose La terra trema, tourné en 1947-1948, sans trancher : Alliata l'ignorait peut-être, ou le tenait pour un documentaire."
+      },
+      {
+        "heading": "Les sources à l'écran",
+        "refs": [
+          "source-a0e60dfd5285616dece0c5dc"
+        ],
+        "text": "Beaucoup de documents se consultent désormais sous forme d'images numériques. Caroline Muller et Frédéric Clavert ont consacré un livre à ce que cela change pour les historiens. Leurs idées sont présentées ici d'après le compte rendu publié par Catherine Rideau-Kikuchi en 2026.\n\nLes deux auteurs invitent à ouvrir les « boîtes noires » du numérique : le choix de ce qui est numérisé, l'algorithme d'un moteur de recherche ou le fonctionnement d'une intelligence artificielle. Chacun de ces éléments peut introduire un biais dans les documents que l'on trouve. Il faut aussi se demander qui a produit l'image, si le document a été démembré et s'il a été préparé pour l'océrisation, c'est-à-dire la reconnaissance automatique du texte. La manière de lire change également : photographier les pièces pour les lire plus tard conduit à moins les transcrire, et peut-être à les connaître plus superficiellement.\n\nLa mise en ligne a des effets contrastés. Elle peut mieux faire connaître des groupes peu présents dans les archives publiques, comme le montre le travail sur les archives LGBT. Elle peut aussi creuser les inégalités entre chercheurs, un risque évoqué à propos de documents éthiopiens accessibles en ligne.\n\nL'ampleur de la rupture reste débattue. Pour Catherine Rideau-Kikuchi, les questions posées à une image numérisée ressemblent beaucoup à celles que l'on pose à un registre médiéval démembré ou à la copie d'une charte. Les techniques évoluent, mais l'obligation de comprendre comment le document est parvenu jusqu'à nous demeure."
+      }
+    ],
+    "slug": "article-7ffa338c08b38104baebc059",
+    "sources": [
+      {
+        "edition": "web-76d1186840dd1e8f · 2026-12-26 · 756bdfcf42f8d3f9d8daf92a6f55c6f84bccde3de1182ef28bcc0dfd97620162",
+        "id": "source-cfecc81ccdeb58cbb3e22854",
+        "locator": "https://library.unt.edu/metadata/primary-sources-definition.html",
+        "policy": {
+          "attribution": "Scholars’ Definitions of Primary Sources — University Libraries - UNT · web-76d1186840dd1e8f · 2026-12-26 · 756bdfcf42f8d3f9d8daf92a6f55c6f84bccde3de1182ef28bcc0dfd97620162",
+          "export": true,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "Scholars’ Definitions of Primary Sources — University Libraries - UNT · web-76d1186840dd1e8f · 2026-12-26 · 756bdfcf42f8d3f9d8daf92a6f55c6f84bccde3de1182ef28bcc0dfd97620162",
+        "url": ""
+      },
+      {
+        "edition": "web-4d89e4f44c57dc74 · 2026-12-26 · be4e9c05d2e0c5f17a32f75bdaa49a77d25d8bebe2f4ecba3b7744fa69b0eeac",
+        "id": "source-0bb9e59c1f9078b9ef8d2664",
+        "locator": "https://www.gutenberg.org/cache/epub/66883/pg66883-images.html",
+        "policy": {
+          "attribution": "The Project Gutenberg eBook of Introduction aux études historiques, by Langlois and Seignobos. · web-4d89e4f44c57dc74 · 2026-12-26 · be4e9c05d2e0c5f17a32f75bdaa49a77d25d8bebe2f4ecba3b7744fa69b0eeac",
+          "export": true,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "The Project Gutenberg eBook of Introduction aux études historiques, by Langlois and Seignobos. · web-4d89e4f44c57dc74 · 2026-12-26 · be4e9c05d2e0c5f17a32f75bdaa49a77d25d8bebe2f4ecba3b7744fa69b0eeac",
+        "url": ""
+      },
+      {
+        "edition": "web-3f6500d33fa8fa1d · 2026-12-26 · 5b7b766bbffd724d39ab2c96cdd836d5838f765695693b21df96e4278e722806",
+        "id": "source-0a3a4323810afd8ca4801818",
+        "locator": "https://en.wikipedia.org/wiki/Primary_source",
+        "policy": {
+          "attribution": "Primary source - Wikipedia · web-3f6500d33fa8fa1d · 2026-12-26 · 5b7b766bbffd724d39ab2c96cdd836d5838f765695693b21df96e4278e722806",
+          "export": true,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "Primary source - Wikipedia · web-3f6500d33fa8fa1d · 2026-12-26 · 5b7b766bbffd724d39ab2c96cdd836d5838f765695693b21df96e4278e722806",
+        "url": ""
+      },
+      {
+        "edition": "web-f80000a2bcc4b124 · 2026-12-26 · 4d2bc9008d0e8f88fee69e04f1c28e15f66ec2dca4dd8fc9683208eb5bcfe796",
+        "id": "source-9fd0e3172a36d218f3b6d97e",
+        "locator": "https://en.wikipedia.org/wiki/Secondary_source",
+        "policy": {
+          "attribution": "Secondary source - Wikipedia · web-f80000a2bcc4b124 · 2026-12-26 · 4d2bc9008d0e8f88fee69e04f1c28e15f66ec2dca4dd8fc9683208eb5bcfe796",
+          "export": true,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "Secondary source - Wikipedia · web-f80000a2bcc4b124 · 2026-12-26 · 4d2bc9008d0e8f88fee69e04f1c28e15f66ec2dca4dd8fc9683208eb5bcfe796",
+        "url": ""
+      },
+      {
+        "edition": "web-91fbe6e1a998f2ee · 2026-12-26 · 383528b9649f2c26d722576b113f4fdb125e135a62580c7be6a38f7d7bd66b88",
+        "id": "source-a33e24073ce7c6f0f3a9db1b",
+        "locator": "https://journals.openedition.org/1895/4469",
+        "policy": {
+          "attribution": "Les sources orales dans l’écriture de l’histoire du cinéma · web-91fbe6e1a998f2ee · 2026-12-26 · 383528b9649f2c26d722576b113f4fdb125e135a62580c7be6a38f7d7bd66b88",
+          "export": true,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "Les sources orales dans l’écriture de l’histoire du cinéma · web-91fbe6e1a998f2ee · 2026-12-26 · 383528b9649f2c26d722576b113f4fdb125e135a62580c7be6a38f7d7bd66b88",
+        "url": ""
+      },
+      {
+        "edition": "web-28fe6a075f9f3536 · 2026-12-26 · a248fc7ba8751016de88cafe3a9d9fb8fe1ccf6b5e9b5ad934f64b6afc7737aa",
+        "id": "source-a0e60dfd5285616dece0c5dc",
+        "locator": "https://laviedesidees.fr/Muller-Clavert-Ecrire-l-histoire",
+        "policy": {
+          "attribution": "L’atelier de l’histoire à l’ère numérique - La Vie des idées · web-28fe6a075f9f3536 · 2026-12-26 · a248fc7ba8751016de88cafe3a9d9fb8fe1ccf6b5e9b5ad934f64b6afc7737aa",
+          "export": true,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "L’atelier de l’histoire à l’ère numérique - La Vie des idées · web-28fe6a075f9f3536 · 2026-12-26 · a248fc7ba8751016de88cafe3a9d9fb8fe1ccf6b5e9b5ad934f64b6afc7737aa",
+        "url": ""
+      }
+    ],
+    "title": "Source primaire",
+    "type": "Article"
+  },
+  "history": [
+    {
+      "at": "2026-12-26T16:38:47+00:00",
+      "id": "article-7ffa338c08b38104baebc059",
+      "op": "correct",
+      "revision": 1
+    }
+  ],
+  "versions": []
+}
