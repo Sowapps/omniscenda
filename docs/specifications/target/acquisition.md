@@ -69,7 +69,7 @@ On 26 December 2026 the operator asked OS to insist that the writer challenges i
 On 26 December 2026 the operator found whole passages shown as one block and asked for a reformatting that changes no content, so that no source is validated again.
 
 - Reformatting is separate from writing. It changes no word, figure, source or revision, and a program proves it.
-- The operator judged one laid out medical knowledge readable on 26 December 2026. The thirteen are laid out, then the 42 other published knowledges that held a block over 90 words.
+- The operator judged one laid out medical knowledge readable on 26 December 2026. The thirteen are laid out, followed by the 42 other published knowledges that held a block over 90 words and by the four editions written before the automatic layout was delivered.
 - Lay out each new knowledge in the command that publishes it. A layout never refuses an accepted knowledge and adds one minute at most.
 - The supervisor looks at the rendered pages as a human reader after each delivery that changes them.
 
