@@ -72,6 +72,18 @@ class Connector(unittest.TestCase):
         study.tokens=1_100_000
         study.state["editorial"]["retired"][0]["rejection"]="author-rejected"
         self.assertEqual(exhausted(study,2),"token-limit")
+        # A costly correction does not price a reading. The readings already measured do, with a margin.
+        study=SimpleNamespace(state=dict(turns=[done(130_000)],editorial=dict(steps=[dict(role="reviewer",turns=[done(60_000)]),
+                              dict(role="author",turns=[done(200_000)]),dict(role="validator",turns=[])])),tokens=570_000)
+        self.assertIsNone(exhausted(study,2,reading=True))
+        self.assertEqual((exhausted(study,2),exhausted(study,1)),("token-limit","token-limit"))
+        study.tokens=569_999
+        self.assertEqual(exhausted(study,2,reading=True),"token-limit")
+        # Without a measured reading the usual price applies. A lost measure stays prudent.
+        study.tokens,study.state["editorial"]["steps"][0]["turns"]=570_000,[]
+        self.assertEqual(exhausted(study,2,reading=True),"token-limit")
+        study.state["editorial"]["steps"][0]["turns"]=[dict(status="failed",usage=dict(requests=1))]
+        self.assertEqual(exhausted(study,1,reading=True),"token-limit")
         # A refusal with a blank heading stands. An approval with one does not.
         prompt,schema="p",dict(properties=dict(parts=dict(properties=dict(lead={}))))
         for decision, requests, expected in (("revise",["Corriger la date."],True),("approve",[],False),("revise",[" "],False)):
@@ -362,10 +374,16 @@ class Agent(fixture["StudyFixture"]):
     def test_a_clinical_text_keeps_a_second_reader(self):
         self.exercise("Lac des essais", "new-lake", 0, refuse=True, clinical=True)
 
-    def judged(self, study, asked, refuse, clinical):
+    def test_a_refusal_of_the_validator_goes_back_to_the_author(self):
+        self.exercise("Lac des essais", "new-lake", 0, program=True)
+
+    def test_both_readers_answer_again_after_a_refusal_of_the_validator(self):
+        self.exercise("Lac des essais", "new-lake", 0, program=True, clinical=True)
+
+    def judged(self, study, asked, refuse, clinical, program):
         """One reader, a second for a clinical text, then a program that always gives the same answer."""
         from v1_editorial import approvals, manuscript, validation
-        rounds = [0, 1] if refuse else [0]
+        rounds = [0, 1] if refuse else [0, 0] if program else [0]
         self.assertEqual(sorted(asked), sorted((role, n) for role in (("reviewer", "validator") if clinical else ("reviewer",)) for n in rounds))
         state = study.state
         ledger, view = state["editorial"], manuscript(state)
@@ -382,7 +400,7 @@ class Agent(fixture["StudyFixture"]):
         with patch.dict(view["turns"][0]["reply"]["lead"], text="Une étude portant sur 9 999 échantillons."), self.assertRaises(Problem):
             approvals(state, view)
 
-    def exercise(self, title, identifier, revision, direct=False, malformed=False, filler=0, refuse=False, clinical=False):
+    def exercise(self, title, identifier, revision, direct=False, malformed=False, filler=0, refuse=False, clinical=False, program=False):
         import v1_rules
         # A ledger opened before the numbered rules goes on with its two opinions.
         legacy = direct or malformed
@@ -449,7 +467,12 @@ class Agent(fixture["StudyFixture"]):
             if "removed" not in schema["properties"]:
                 return opinion(prompt,schema,*args,**kwargs)
             data,_=split(prompt)
-            self.assertEqual(data["checklist"],["R3 · lead : Préciser le lieu."])
+            self.assertEqual(data["checklist"],["R3 · lead : Préciser le lieu."] if refuse else [])
+            # The author reads the rules word for word, and the one the validator found broken.
+            self.assertEqual(data["rules"]["R3"],v1_rules.READING["R3"])
+            self.assertEqual(set(v1_rules.PROGRAM) & set(data["rules"]),set(v1_rules.TEXT))
+            self.assertEqual("R10" in data["rules"],clinical)
+            self.assertEqual(data["findings"]["mechanical"],f'P5: {v1_rules.PROGRAM["P5"]} Sought once.' if program else None)
             self.assertNotIn("rules",str(data["findings"]))
             kwargs["usage"].update(requests=1,total_tokens=200)
             candidate=deepcopy(data["article"])
@@ -560,11 +583,44 @@ class Agent(fixture["StudyFixture"]):
                 pending=research.acquire(study,team,config,invoke=self.fail)
                 self.assertEqual(pending["status"],"pending")
                 self.assertNotIn("plan",study.state)
+            if program:
+                # A rule that only the validator finds broken, on the first text and not on the corrected one.
+                from v1_editorial import manuscript
+                real=v1_rules.validate
+                def strict(checks,*rest):
+                    def sought():
+                        if "terrain" not in manuscript(study.state)["turns"][0]["reply"]["lead"]["text"]:
+                            raise research.WritingDefect(409,"Sought once.")
+                        checks["P5"]()
+                    return real({**checks,"P5":sought},*rest)
+                self.enterContext(patch.object(v1_rules,"validate",side_effect=strict))
+                def stopped(prompt,schema,*args,**kwargs):
+                    if "removed" in schema["properties"]:
+                        raise InterruptedError
+                    return opinion(prompt,schema,*args,**kwargs)
+                # Without a turn left the refusal waits. Nothing is published and the readings are not asked again.
+                paused=research.acquire(study,team,config,invoke=stopped,editorial_budget=2 if clinical else 1)
+                self.assertEqual((paused["status"],paused["reason"]),("pending","correction-required"))
+                study.state=json.loads(study.path.read_bytes())
+                self.assertNotIn("plan",study.state)
+                # Cut while the author corrects: nothing is validated or read again, the same request is sent again.
+                readings=len(asked)
+                with self.assertRaises(InterruptedError):
+                    research.acquire(study,team,config,invoke=stopped,editorial_budget=9)
+                study.state=json.loads(study.path.read_bytes())
+                self.assertEqual(study.state["editorial"]["steps"][-1]["role"],"author")
+                before=study.state["editorial"]["steps"][-1]["input"]
+                study.replace_attempt="any"
+                turn=study.state["turns"][0]
+                self.assertEqual(len(asked),readings)
             with patch("v1_study_campaign.publish",side_effect=InterruptedError):
                 with self.assertRaises(InterruptedError):
                     research.acquire(study,team,config,invoke=opinion if legacy else cycle_turn,editorial_budget=9)
+            if program:
+                study.replace_attempt=None
+                self.assertEqual([s["input"] for s in study.state["editorial"]["steps"] if s["role"]=="author"],[before])
             if not legacy:
-                self.judged(study,asked,refuse,clinical)
+                self.judged(study,asked,refuse,clinical,program)
             self.assertIsNone(study.state["agentReads"])
             passages = study.state["agentDocuments"][0]["passages"]
             for target, change in [(passages, {next(iter(passages)):["Results","Changed"]}),
