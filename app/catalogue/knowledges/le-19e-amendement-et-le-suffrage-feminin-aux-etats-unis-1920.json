@@ -16,10 +16,11 @@
     "id": "article-c63010250223dc7c49943aa6",
     "kind": "subject",
     "lang": "fr",
-    "lead": "Le 19e amendement à la Constitution des États-Unis interdit aux autorités fédérales et aux États de refuser ou de restreindre le droit de vote des citoyens en raison de leur sexe. Cette garantie fédérale a été obtenue après plusieurs décennies de mobilisation.",
+    "lead": "Le 19e amendement à la Constitution des États-Unis interdit aux autorités fédérales et aux États de refuser ou de restreindre le droit de vote des citoyens en raison de leur sexe. Cette garantie fédérale a été obtenue après plusieurs décennies de mobilisation. L’amendement donne aussi au Congrès le pouvoir de le faire appliquer par une législation appropriée.",
     "leadRefs": [
       "source-a19c27debb3f55213ada59f7",
-      "source-54b84b2215c4a15ce65135e3"
+      "source-54b84b2215c4a15ce65135e3",
+      "source-10b129f9d009a0e11a4d7665"
     ],
     "policy": {
       "attribution": "Le 19e amendement et le suffrage féminin aux États-Unis (1920)",
@@ -31,7 +32,7 @@
     },
     "published": true,
     "relations": [],
-    "revision": 1,
+    "revision": 2,
     "sections": [
       {
         "heading": "Des campagnes dans les États à la réforme fédérale",
@@ -50,6 +51,37 @@
           "source-54b84b2215c4a15ce65135e3"
         ],
         "text": "Le Congrès a achevé le vote de la résolution le 4 juin 1919. Le 18 août 1920, le Tennessee est devenu le 36e État à ratifier l’amendement, atteignant ainsi le seuil des trois quarts, puis le secrétaire d’État Bainbridge Colby a certifié la ratification le 26 août. Des règles électorales discriminatoires ont continué à tenir de nombreuses femmes, notamment afro-américaines, à l’écart des urnes."
+      },
+      {
+        "heading": "Le vote parmi les revendications d’égalité",
+        "refs": [
+          "source-10b129f9d009a0e11a4d7665",
+          "source-750e406ed7d694113e91257a"
+        ],
+        "text": "En 1848, la convention de Seneca Falls, dans l’État de New York, adopte la Déclaration des sentiments. Le texte place le droit de vote dans une revendication plus large d’égalité civile et politique : il dénonce à la fois l’absence de représentation des femmes dans les assemblées législatives et la privation de droits patrimoniaux. La convention devient un repère du mouvement américain pour les droits des femmes, sans en être le point de départ absolu : des groupes défendaient déjà ces droits auparavant."
+      },
+      {
+        "heading": "Des stratégies et des alliances disputées",
+        "refs": [
+          "source-6ebe779cb341b3b656937548",
+          "source-10b129f9d009a0e11a4d7665"
+        ],
+        "text": "Le mouvement est traversé par la ségrégation raciale. Dès 1913, lors d’un défilé suffragiste à Washington, les organisateurs demandent aux participantes afro-américaines de marcher à l’arrière. Ida B. Wells refuse et rejoint la délégation de l’Illinois. Pendant la Première Guerre mondiale, l’association nationale pour le suffrage féminin dirigée par Carrie Chapman Catt invoque la contribution des femmes à l’effort de guerre pour réclamer le droit de vote. Le National Woman’s Party choisit la pression publique : par des manifestations et des grèves de la faim, il souligne la contradiction entre la défense de la démocratie à l’étranger et l’exclusion électorale des femmes dans le pays."
+      },
+      {
+        "heading": "Une contestation devant la Cour suprême",
+        "refs": [
+          "source-bc1b10ae54905cc4bfd07e38"
+        ],
+        "text": "À Baltimore, des électeurs demandent que deux femmes soient radiées des listes électorales. Ils invoquent la Constitution du Maryland, qui réserve alors le vote aux hommes, et contestent la validité de l’amendement fédéral, que le Maryland a refusé de ratifier. Dans l’arrêt Leser contre Garnett, rendu en 1922, la Cour suprême écarte cette contestation. Elle explique notamment que les assemblées des États tirent de la Constitution fédérale leur pouvoir de ratifier un amendement et qu’un État ne peut pas limiter ce pouvoir par ses propres règles constitutionnelles."
+      },
+      {
+        "heading": "Citoyenneté et obstacles à l’inscription",
+        "refs": [
+          "source-10b129f9d009a0e11a4d7665",
+          "source-0144560787d27f90e93dabf3"
+        ],
+        "text": "La garantie constitutionnelle ne confère pas la citoyenneté. En 1924, une loi fédérale étend la citoyenneté américaine à des Autochtones nés aux États-Unis qui ne la possédaient pas ; certains États continuent toutefois à leur barrer l’accès au vote. Dans le Sud, des responsables électoraux entravent l’inscription de femmes afro-américaines. Dans une tribune du New York Times, Brent Staples cite parmi les obstacles les taxes exigées pour voter et l’intimidation. Le Voting Rights Act de 1965 vise les discriminations raciales dans l’exercice du droit de vote et donne aux autorités fédérales des moyens de faire appliquer cette interdiction."
       }
     ],
     "slug": "article-c63010250223dc7c49943aa6",
@@ -83,19 +115,191 @@
         },
         "title": "National Archives — 19th Amendment to the U.S. Constitution: Women's Right to Vote (1920) · Relevé documentaire du 21 décembre 2026",
         "url": ""
+      },
+      {
+        "edition": "web-6e617fef04761ca5 · 2026-12-26 · 8eaa6ceda93da845612850ade746c401e6fe207913f69c9a7f1a47f90c61f2d3",
+        "id": "source-10b129f9d009a0e11a4d7665",
+        "locator": "https://en.wikipedia.org/wiki/Nineteenth_Amendment_to_the_United_States_Constitution",
+        "policy": {
+          "attribution": "Nineteenth Amendment to the United States Constitution - Wikipedia · web-6e617fef04761ca5 · 2026-12-26 · 8eaa6ceda93da845612850ade746c401e6fe207913f69c9a7f1a47f90c61f2d3",
+          "export": true,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "Nineteenth Amendment to the United States Constitution - Wikipedia · web-6e617fef04761ca5 · 2026-12-26 · 8eaa6ceda93da845612850ade746c401e6fe207913f69c9a7f1a47f90c61f2d3",
+        "url": "https://en.wikipedia.org/wiki/Nineteenth_Amendment_to_the_United_States_Constitution"
+      },
+      {
+        "edition": "web-18941584332405d1 · 2026-12-26 · e945fc21edeffe49b4f0f9c6156db5a88b290680a1ea355fdf92c32689b31102",
+        "id": "source-750e406ed7d694113e91257a",
+        "locator": "https://en.wikisource.org/wiki/Declaration_of_Sentiments",
+        "policy": {
+          "attribution": "Declaration of Sentiments - Wikisource, the free online library · web-18941584332405d1 · 2026-12-26 · e945fc21edeffe49b4f0f9c6156db5a88b290680a1ea355fdf92c32689b31102",
+          "export": true,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "Declaration of Sentiments - Wikisource, the free online library · web-18941584332405d1 · 2026-12-26 · e945fc21edeffe49b4f0f9c6156db5a88b290680a1ea355fdf92c32689b31102",
+        "url": "https://en.wikisource.org/wiki/Declaration_of_Sentiments"
+      },
+      {
+        "edition": "web-594de4e40ede130c · 2026-12-26 · df879eaec6f6460f9d9ed998563af0553a417339fa1ab35e06f4955f2a046916",
+        "id": "source-6ebe779cb341b3b656937548",
+        "locator": "https://www.nps.gov/people/idabwells.htm",
+        "policy": {
+          "attribution": "Lock · web-594de4e40ede130c · 2026-12-26 · df879eaec6f6460f9d9ed998563af0553a417339fa1ab35e06f4955f2a046916",
+          "export": true,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "Lock · web-594de4e40ede130c · 2026-12-26 · df879eaec6f6460f9d9ed998563af0553a417339fa1ab35e06f4955f2a046916",
+        "url": "https://www.nps.gov/people/idabwells.htm"
+      },
+      {
+        "edition": "web-ef2883f2076ffca4 · 2026-12-26 · ee864e5a78544f479bea1f6f99f0d7783259bc0ceb651ec1cbe1c5449814bbaa",
+        "id": "source-bc1b10ae54905cc4bfd07e38",
+        "locator": "https://en.wikisource.org/wiki/Leser_v._Garnett/Opinion_of_the_Court",
+        "policy": {
+          "attribution": "Leser v. Garnett/Opinion of the Court - Wikisource, the free online library · web-ef2883f2076ffca4 · 2026-12-26 · ee864e5a78544f479bea1f6f99f0d7783259bc0ceb651ec1cbe1c5449814bbaa",
+          "export": true,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "Leser v. Garnett/Opinion of the Court - Wikisource, the free online library · web-ef2883f2076ffca4 · 2026-12-26 · ee864e5a78544f479bea1f6f99f0d7783259bc0ceb651ec1cbe1c5449814bbaa",
+        "url": "https://en.wikisource.org/wiki/Leser_v._Garnett/Opinion_of_the_Court"
+      },
+      {
+        "edition": "web-1ed4dd552b64cbc0 · 2026-12-26 · b2f5c1b11e691a4854d5514a542a38f8a96d985a7e283971631ef3a6d6b7fa95",
+        "id": "source-0144560787d27f90e93dabf3",
+        "locator": "https://en.wikisource.org/wiki/Indian_Citizenship_Act",
+        "policy": {
+          "attribution": "Indian Citizenship Act - Wikisource, the free online library · web-1ed4dd552b64cbc0 · 2026-12-26 · b2f5c1b11e691a4854d5514a542a38f8a96d985a7e283971631ef3a6d6b7fa95",
+          "export": true,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "Indian Citizenship Act - Wikisource, the free online library · web-1ed4dd552b64cbc0 · 2026-12-26 · b2f5c1b11e691a4854d5514a542a38f8a96d985a7e283971631ef3a6d6b7fa95",
+        "url": "https://en.wikisource.org/wiki/Indian_Citizenship_Act"
       }
     ],
     "title": "Le 19e amendement et le suffrage féminin aux États-Unis (1920)",
     "type": "Document historique",
     "variants": {}
   },
-  "versions": [],
+  "versions": [
+    {
+      "allowed": true,
+      "facts": [
+        {
+          "id": "measure",
+          "label": "Date à laquelle le 19e amendement a atteint le seuil de ratification",
+          "reason": "",
+          "refs": [
+            "source-a19c27debb3f55213ada59f7"
+          ],
+          "status": "documented",
+          "value": "1920-08-18"
+        }
+      ],
+      "id": "article-c63010250223dc7c49943aa6",
+      "kind": "subject",
+      "lang": "fr",
+      "lead": "Le 19e amendement à la Constitution des États-Unis interdit aux autorités fédérales et aux États de refuser ou de restreindre le droit de vote des citoyens en raison de leur sexe. Cette garantie fédérale a été obtenue après plusieurs décennies de mobilisation.",
+      "leadRefs": [
+        "source-a19c27debb3f55213ada59f7",
+        "source-54b84b2215c4a15ce65135e3"
+      ],
+      "policy": {
+        "attribution": "Le 19e amendement et le suffrage féminin aux États-Unis (1920)",
+        "export": false,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "published": true,
+      "relations": [],
+      "revision": 1,
+      "sections": [
+        {
+          "heading": "Des campagnes dans les États à la réforme fédérale",
+          "id": "sec-1",
+          "refs": [
+            "source-a19c27debb3f55213ada59f7",
+            "source-54b84b2215c4a15ce65135e3"
+          ],
+          "text": "Les suffragistes ont notamment cherché à faire modifier les lois électorales État par État. En 1912, neuf États de l’Ouest avaient déjà adopté des lois ouvrant le vote aux femmes."
+        },
+        {
+          "heading": "Ratification et accès aux urnes",
+          "id": "sec-2",
+          "refs": [
+            "source-a19c27debb3f55213ada59f7",
+            "source-54b84b2215c4a15ce65135e3"
+          ],
+          "text": "Le Congrès a achevé le vote de la résolution le 4 juin 1919. Le 18 août 1920, le Tennessee est devenu le 36e État à ratifier l’amendement, atteignant ainsi le seuil des trois quarts, puis le secrétaire d’État Bainbridge Colby a certifié la ratification le 26 août. Des règles électorales discriminatoires ont continué à tenir de nombreuses femmes, notamment afro-américaines, à l’écart des urnes."
+        }
+      ],
+      "slug": "article-c63010250223dc7c49943aa6",
+      "sources": [
+        {
+          "edition": "Relevé documentaire du 21 décembre 2026",
+          "id": "source-a19c27debb3f55213ada59f7",
+          "locator": "https://www.archives.gov/milestone-documents/19th-amendment — Notice historique, du paragraphe sur les campagnes dans les États à celui sur les obstacles après la ratification",
+          "policy": {
+            "attribution": "National Archives — 19th Amendment to the U.S. Constitution: Women's Right to Vote (1920) · Relevé documentaire du 21 décembre 2026",
+            "export": false,
+            "quote": false,
+            "read": true,
+            "reference": true,
+            "revoked": false
+          },
+          "title": "National Archives — 19th Amendment to the U.S. Constitution: Women's Right to Vote (1920) · Relevé documentaire du 21 décembre 2026",
+          "url": ""
+        },
+        {
+          "edition": "Relevé documentaire du 21 décembre 2026",
+          "id": "source-54b84b2215c4a15ce65135e3",
+          "locator": "https://www.archives.gov/milestone-documents/19th-amendment — Transcription, résolution conjointe et premier alinéa de l’article proposé",
+          "policy": {
+            "attribution": "National Archives — 19th Amendment to the U.S. Constitution: Women's Right to Vote (1920) · Relevé documentaire du 21 décembre 2026",
+            "export": false,
+            "quote": false,
+            "read": true,
+            "reference": true,
+            "revoked": false
+          },
+          "title": "National Archives — 19th Amendment to the U.S. Constitution: Women's Right to Vote (1920) · Relevé documentaire du 21 décembre 2026",
+          "url": ""
+        }
+      ],
+      "title": "Le 19e amendement et le suffrage féminin aux États-Unis (1920)",
+      "type": "Document historique",
+      "variants": {}
+    }
+  ],
   "history": [
     {
       "at": "2026-12-21T14:31:28+00:00",
       "id": "article-c63010250223dc7c49943aa6",
       "op": "correct",
       "revision": 1
+    },
+    {
+      "at": "2026-12-26T11:10:13+00:00",
+      "id": "article-c63010250223dc7c49943aa6",
+      "op": "correct",
+      "revision": 2
     }
   ]
 }
