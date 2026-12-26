@@ -1,6 +1,6 @@
 # Unicode
 
-[Catalogue](../../../../../README.md) · [Informatique](../../../../../navigation/informatique/README.md) · [Encodages](../../../../../navigation/informatique/encodages.md)
+Archive du dépôt · Version 1 · [Version actuelle](../../README.md)
 
 Unicode est un standard qui associe les caractères qu’il code à des identifiants numériques appelés points de code. Ces nombres sont exprimés ici en hexadécimal. 〔1〕
 
@@ -19,8 +19,3 @@ Un élément de texte peut réunir plusieurs caractères codés. Ainsi, Unicode 
 ## Sources
 
 1. Unicode Consortium · The Unicode Standard · Relevé documentaire du 21 décembre 2026 — https://www.unicode.org/versions/Unicode18.0.0/core-spec/chapter-1/ — Unicode 18.0.0, Chapter 1, §1.3.1 Characters and Glyphs and §1.3.2 Text Elements
-
-## Versions et données
-
-- [Fiche structurée (JSON)](record.json)
-- [Historique (JSON)](history.json)
