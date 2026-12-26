@@ -285,6 +285,7 @@ class PacingTests(unittest.TestCase):
         self.routes["/article"] = redirect("https://other.example/edition")
         self.assertIsNone(first.try_get(first.root + "article", HTML))
         self.assertEqual(first.reports, {(HOST, "redirect-scope"): 1})
+        self.assertEqual(first.moved, "https://other.example/edition")  # Told to the caller, never followed here.
         self.routes["/article"] = redirect("/article")
         self.assertIsNone(first.try_get(first.root + "article", HTML))
         self.assertEqual(first.reports[(HOST, "redirect-budget")], 1)

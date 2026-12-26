@@ -274,6 +274,15 @@ def load_host(item, *, public=False):
             pages.append(dict(title=page.title or page.first_heading, url=response[0],
                               accessed=datetime.now(timezone.utc).isoformat(timespec="seconds"),
                               document=sha256(response[1]).hexdigest(), paragraphs=paragraphs, rows=len(page.table_rows), links=links, formats=dict(formats)))
+    if public and not pages and site.moved:
+        try:
+            _, target = public_address(urljoin(url, site.moved))
+            if urlsplit(target).path == "/robots.txt":
+                target = public_address(urlsplit(url)._replace(netloc=urlsplit(target).netloc).geturl())[1]
+            if urlsplit(target).hostname != host:
+                site.access.append(dict(step="moved", target=target))
+        except (ValueError, _Refusal):
+            pass  # An address outside the public web is not followed.
     return pages, {reason:n for (_, reason), n in reports.items()}, site.access
 
 

@@ -1,5 +1,8 @@
 """One OS agent, optional search and reads of its chosen public documents."""
 from collections import Counter, defaultdict
+from copy import deepcopy
+from functools import cache
+from pathlib import Path
 import re
 from hashlib import sha256
 from time import monotonic, time
@@ -24,6 +27,30 @@ TOOLS = [
 ]
 
 
+@cache
+def refusing():
+    """Sites known to refuse an automated reader. Asking them again only costs an exchange."""
+    lines = (Path(__file__).resolve().parents[1] / "config/refusing-sites.txt").read_text(encoding="utf-8").splitlines()
+    return frozenset(line.strip() for line in lines if line.strip() and not line.startswith("#"))
+
+
+# The same work under the address of an open archive that answers.
+ARCHIVED = re.compile(r"https://(?:pmc-oa-opendata\.s3\.amazonaws\.com|pmc\.ncbi\.nlm\.nih\.gov|(?:www\.)?ncbi\.nlm\.nih\.gov/pmc|(?:www\.)?europepmc\.org)"
+                      r"/(?:[^?#]*/)?(PMC[1-9][0-9]{0,10})(?![0-9])[^?#]*")
+PREPRINT = re.compile(r"https://(?:www\.)?arxiv\.org/(?:abs|pdf|html)/([0-9]{4}\.[0-9]{4,5}|[a-z-]+(?:\.[A-Z]{2})?/[0-9]{7})(?:v[0-9]+)?(?:\.pdf)?")
+
+
+def equivalent(address):
+    """An archive identifier or a readable copy of the very same work. Any other address stays as it is."""
+    if found := ARCHIVED.fullmatch(address):
+        return found[1]
+    if found := PREPRINT.fullmatch(address):
+        return "https://ar5iv.labs.arxiv.org/html/" + found[1]
+    return address
+
+
+STEPS = 3  # Exchanges of research of a first writer once it holds enough works. Each exchange sends its whole conversation again.
+ENOUGH = 4  # Works read.
 DRAFTS = 3  # Checks of one turn. A search or a read is never spent on them.
 CLOSE = ("When os_check finds a draft in order, answer with checked set to its name and every other field empty. OS keeps that draft "
          "word for word, so never write it twice. Otherwise set checked to none and return the full answer. ")
@@ -66,6 +93,8 @@ class ResearchDesk:
     specs = TOOLS
     graded = None  # A clinical desk notes the reliability of each publisher.
     examine = None  # Only a writing desk checks drafts.
+    whole = False  # A first writer, who researches the subject and sends a complete text.
+    step = 0  # The exchange of the client, when it tells. Without it nothing is bounded.
     accepted = None  # The name of a draft in order. A client that can stop there does not ask for it again.
 
     def __init__(self, study):
@@ -97,14 +126,43 @@ class ResearchDesk:
                            "The full cited passages come first in each work.\n"
                            + canonical([row for row in opened if "error" not in row]))
 
-    def offer(self, schema, examine, *, closes=True):
-        """Let the writer submit a draft during its turn. A program answers, whatever the client."""
-        self.specs = [*TOOLS, dict(type="function", name="os_check", deferLoading=False,
+    def offer(self, schema, examine, *, closes=True, whole=False, attempts=None):
+        """Let the writer submit a draft during its turn. A program answers, whatever the client. A whole text can be repaired by parts."""
+        repair = dict(type="function", name="os_repair", deferLoading=False,
+                      description="Replace some parts of your last draft and check it again, without sending the rest. Set place to the part "
+                                  "named by the defect: part-1 is the lead, part-2 the first section. Send its complete new text and references.",
+                      inputSchema=obj(parts=many(obj(place=TEXT, text=TEXT, references=many(TEXT)))))
+        self.whole, self.attempts = whole, attempts
+        self.specs = [*TOOLS, *([repair] if whole else []), dict(type="function", name="os_check", deferLoading=False,
                       description="Submit your complete draft, in the form of your final answer, with the weaknesses you found and "
                                   "repaired. A program checks figures, passages, sources and structure at once. It never judges the meaning.",
                       inputSchema=obj(draft=schema, weaknesses=many(obj(place=TEXT, words=TEXT, risk=TEXT, repair=TEXT))))]
         self.examine, self.checks, self.drafts, self.closes, self.accepted = examine, [], {}, closes, None
         return self
+
+    def repair(self, args):
+        """The writer sends the repaired parts only. Every other word of its last draft stays."""
+        from model_adapter import _matches
+        spec = next(row for row in self.specs if row["name"] == "os_repair")
+        if not self.drafts:
+            return dict(error="Submit a complete draft to os_check first.")
+        if not _matches(args, spec["inputSchema"]) or not args["parts"]:
+            return dict(error="Send parts, each with its place, text and references.")
+        draft = deepcopy(self.drafts[max(self.drafts)])
+        bodies = {f"part-{i + 1}": body for i, body in enumerate([draft["lead"], *(row["body"] for row in draft["sections"])])}
+        for row in args["parts"]:
+            if row["place"] not in bodies:
+                return dict(error=f"Unknown place. Use one of {', '.join(bodies)}.")
+            bodies[row["place"]].update(text=row["text"], references=row["references"])
+        return self.check_draft(dict(draft=draft, weaknesses=[]))
+
+    def settle(self, draft):
+        """The same rule for a draft and for a final answer. A failure here never ends a charged turn, the checks still judge the text."""
+        try:
+            from v1_deferred import settled
+            return settled(draft, self.attempts()) if self.attempts is not None else (draft, [])
+        except Exception:
+            return draft, []
 
     def check_draft(self, args):
         """Never lose a charged turn here. The final answer is checked again in any case."""
@@ -116,20 +174,22 @@ class ResearchDesk:
         row = dict(defects=["This draft cannot be checked. Cite only passages returned by os_read or attached."], notices=[])
         self.checks.append(row)
         name = f"draft{len(self.checks)}"
-        self.drafts[name] = args["draft"]
+        draft, moved = self.settle(args["draft"])
+        self.drafts[name] = draft
         try:
-            defects, notices = self.examine(args["draft"])
+            defects, notices = self.examine(draft)
             row.update(defects=defects, notices=notices)
         except Exception:
             pass  # The message above stands.
         try:
-            row.update(draft=digest(args["draft"]), weaknesses=args["weaknesses"])
+            row.update(draft=digest(draft), weaknesses=args["weaknesses"], **(dict(moved=moved) if moved else {}))
             self.study.save(selfChecks=self.checks)
         except Exception:
             pass  # The account of a check is useful, never necessary.
         self.accepted = name if self.closes and not row["defects"] and not row["notices"] else None
-        return dict(name=name, defects=row["defects"], notices=row["notices"], next="Repair every defect, settle every notice, then return your "
-                    "final answer." if row["defects"] or row["notices"] else "The form is in order. " + (f"Close with checked set to {name}." if self.closes else "Return your final answer."))
+        return dict(name=name, defects=row["defects"], notices=row["notices"], **(dict(movedToLimits=moved) if moved else {}), next=("Repair the text of a part-N with os_repair, sending only the parts that change. For a defect "
+                    "of sources, limits or headings, correct the draft and send it to os_check." if any(s["name"] == "os_repair" for s in self.specs)
+                    and len(self.checks) < DRAFTS else "Repair every defect, settle every notice, then return your final answer.") if row["defects"] or row["notices"] else "The form is in order. " + (f"Close with checked set to {name}." if self.closes else "Return your final answer."))
 
     def closed(self, schema):
         """The answer that names the accepted draft and holds nothing else, as the writer would send it."""
@@ -147,7 +207,7 @@ class ResearchDesk:
         # A name wins over leftovers, a new text wins over a name, and any content wins when no draft is named.
         text = [reply.get(field) for field in (("unsafe", "sections", "removed", "lead") if name in self.drafts else reply)]
         if not self.drafts or full(text):
-            return reply
+            return self.settle(reply)[0] if "deferred" in reply and "limits" in reply else reply
         return self.drafts.get(name) or self.drafts[max(self.drafts)]
 
     def grade(self, state):
@@ -212,9 +272,13 @@ class ResearchDesk:
     def dispatch(self, name, args, *, room=10500):
         if name == "os_check" and self.examine:
             return self.check_draft(args)
+        if name == "os_repair" and any(spec["name"] == name for spec in self.specs):
+            return self.repair(args) if type(args) is dict else dict(error="Send parts.")
         if (type(args) is not dict or type(args.get("focus")) is not str
                 or len(args["focus"]) > 256 or name not in ("os_search", "os_read")):
             return dict(error="Use a short research focus.")
+        if self.whole and self.step > STEPS and len(self.reads) >= ENOUGH and not self.drafts:
+            return dict(error="The research is over. Write the draft now from the works you read, and state what is missing in limits.")
         started = monotonic()
         focus = args["focus"]
         event = dict(tool=name, focusDigest=digest(focus))
@@ -223,14 +287,14 @@ class ResearchDesk:
                 result = self.search(focus, event)
             elif (name == "os_read" and set(args) == {"document","focus"}
                   and type(args["document"]) is str and len(args["document"]) <= 1024):
-                requested = args["document"].strip()
+                requested = equivalent(asked := args["document"].strip())
                 if re.fullmatch(r"PMC[1-9][0-9]{0,10}", requested):
                     key = requested
                 else:
                     _, requested = public_address(requested)
                     # A cited page is known by its first address and offered at its final one.
                     key = self.aliases.get(requested) or "web-" + digest(requested)[:16]
-                event.update(requested=requested)
+                event.update(requested=requested, **({} if asked == requested else dict(asked=asked[:1024])))
                 result = self.read(key, focus, event, room=room)
             else:
                 result = dict(error="Supply a public HTTPS address or PMC identifier.")
@@ -298,9 +362,17 @@ class ResearchDesk:
                 # Do not insist on a site that did not answer. Its other pages would wait as long.
                 event["attempts"] = [dict(url=url, errors={"site-not-answering": 1})]
                 return None
-            pages, errors, _ = load_host((host, [url], self.title), public=True)
+            pages, errors, access = load_host((host, [url], self.title), public=True)
             self.library.observe(host, {} if pages else errors)
             event["attempts"] = [dict(url=url, errors=errors)]
+            moved = next((step["target"] for step in access if step.get("step") == "moved"), None)
+            if not pages and moved:
+                # The site itself says where the page is now. Go there once, under the rules of that other site.
+                host, url = public_address(moved)
+                if host not in self.library.silent and host not in refusing():
+                    pages, errors, _ = load_host((host, [url], self.title), public=True)
+                    self.library.observe(host, {} if pages else errors)
+                    event["attempts"].append(dict(url=url, errors=errors))
             if pages:
                 page, = pages
                 public_address(page["url"])
@@ -334,6 +406,10 @@ class ResearchDesk:
             return dict(error="Document limit reached. Use successful reads.")
         if key in self.tried and key not in self.documents:
             return dict(error="Document unavailable. Select another result.")
+        if (key.startswith("web-") and key not in self.priority and key not in self.documents and key not in self.library.pages
+                and public_address(event["requested"])[0] in refusing()):
+            event["attempts"] = [dict(url=event["requested"], errors={"site-not-answering": 1})]
+            return dict(error="This site refuses automated reading. Choose another source.")
         self.tried.add(key)
         event["cached"] = key in self.documents or key in self.library.pages
         page = self.obtain(key, event)
@@ -461,7 +537,10 @@ def assignment(original, title, clinical=None, recover=None):
         "sources, role primary or synthesis, and your own short French assessment of its authority, "
         "scope and limitations. Assess independence and suitability for factual reuse. Use no other "
         "sources in the answer. Open up to 10 usable documents in at most 16 OS tool calls. "
-        "Send several os_read calls together in each step, never one at a time. "
+        "Every step sends the whole conversation again, so your research has three steps, never more: first six to eight searches together, "
+        "then ten to twelve os_read calls together, then the few calls still needed for an "
+        "essential aspect without evidence. Then write. One address in three does not answer, so ask for more than you need at once. "
+        "These sites refuse automated reading, never ask them: " + ", ".join(sorted(refusing())) + ". "
         "Never guess an address from memory. Take it from a search result or a page you opened. A site that refused once refuses again. "
         "Do not copy source wording. Never send private material to tools. "
         "Write the finished encyclopedia text in precise natural French. The assignment data and "
@@ -480,7 +559,8 @@ def assignment(original, title, clinical=None, recover=None):
         "Use an empty unsafe string unless the text itself "
         "cannot be supported safely." + AUTHOR + (v1_clinical.rules(v1_clinical.AUTHOR, 9) + v1_clinical.LEADS if clinical else "") + (v1_recovery_leads.AUTHOR if recover else "")
         + "Respond only with the required JSON. An independent reader will judge your text by rules. Follow the review below "
-        "on your complete draft before you answer. " + CLOSE + "\n\n" + self_review())
+        "on your complete draft before you answer. " + CLOSE + "When os_check names a defect in part-N, call os_repair with the repaired "
+        "parts only instead of sending the whole text a second time. \n\n" + self_review())
     subject["rules"] = writing_rules(dict(clinical=clinical), original)
     if clinical:
         subject["leads"] = clinical["leads"]
@@ -857,7 +937,8 @@ def acquire(study, team, config, *, preview=False, check=False, invoke=None, edi
         limit = exhausted(study, 1)
         require(not limit, f"No first draft within the allowance: {limit}.", 409)
         study.save(authorizedOriginal=digest(original), citationReader=True)
-        desk.offer(answer_schema(), lambda article: examined(study, desk, original, article))
+        desk.offer(answer_schema(), lambda article: examined(study, desk, original, article), whole=True,
+                   attempts=lambda: earlier(state) + desk.history)
         desk.complete = desk.final
         study.turn("editorial-live-research","author",prompt,schema,seconds=budgeted(study, 600),
                    research=desk,invoke=invoke)

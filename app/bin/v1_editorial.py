@@ -676,7 +676,8 @@ def answer(study, view, step, prompt, schema, invoke, original=None):
                 return (research.collected(*evidence_checks(candidate), *claim_checks(candidate, original)),
                         unchanged(article, changes, places))
             desk.offer(obj(**{name:part for name, part in schema["properties"].items() if name != "checked"}), examine,
-                       closes="checked" in schema["properties"])
+                       closes="checked" in schema["properties"],
+                       attempts=lambda: view.get("attempts", research.earlier(view) + view["agentActions"]) + desk.history)
     elif role != "author" and step["promptVersion"] >= standard.METHOD:
         desk.complete = standard.decided
     worker.turn("editorial-"+role, role, prompt, schema, seconds=research.budgeted(study, 600),
