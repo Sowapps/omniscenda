@@ -333,6 +333,16 @@
       ]
     ],
     [
+      "effet-de-serre",
+      "article-15a885479a7fa3ed552e7d6b",
+      "article-15a885479a7fa3ed552e7d6b.json",
+      [
+        "article",
+        "history",
+        "versions"
+      ]
+    ],
+    [
       "ellipse",
       "article-c432c6591a24f5add2fa663d",
       "article-c432c6591a24f5add2fa663d.json",
@@ -1689,6 +1699,7 @@
     "article-0e633c0763bd932242009373": "philosophie/epistemologie",
     "article-10754f7e53ff190f792e61bb": "geographie/montagnes",
     "article-122d34af10005ee3c924f384": "mathematiques/geometrie",
+    "article-15a885479a7fa3ed552e7d6b": "climat/systeme-climatique",
     "article-17e49759285b63b3131ef1b6": "geographie/lacs",
     "article-18b4f5d933e6965817dedc18": "philosophie/epistemologie",
     "article-18b60b9b184f09cd42c40335": "mathematiques/geometrie",
