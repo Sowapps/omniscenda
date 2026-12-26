@@ -10,7 +10,7 @@ import sys
 import time
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from v1_core import Context, Problem, canonical, digest, identifier, require
+from v1_core import Context, Problem, canonical, catalogue_seconds, digest, identifier, require
 from v1_drafts import evidence_right
 
 
@@ -28,7 +28,7 @@ def local_ids(ctx):
 def catalogue_projection(home, operation, changes):
     try:
         reply = subprocess.run(["php",str(Path(__file__).with_name("catalogue.php")),operation],
-                               input=canonical(changes),text=True,timeout=8,capture_output=True,check=True,
+                               input=canonical(changes),text=True,timeout=catalogue_seconds(),capture_output=True,check=True,
                                env={"PATH":os.environ["PATH"],"OS_PRIVATE_HOME":str(home)})
         return json.loads(reply.stdout)
     except (ValueError,OSError,subprocess.SubprocessError):

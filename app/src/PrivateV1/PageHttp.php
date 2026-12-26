@@ -34,19 +34,22 @@ final class PageHttp
             || ($path === '/api/reader/package' && self::requestsPackage($request));
     }
 
-    public static function library(string $home, string $lang, bool $export): array
+    /** A page also needs its neighbours. The catalogue read by OS and by the search interface does not, and stays light. */
+    public static function library(string $home, string $lang, bool $export, bool $page = false): array
     {
         return PageEdition::read($home, $lang, $export, static function (
             array $state, string $edition = '', ?array $bundle = null
-        ) use ($lang, $export): array {
+        ) use ($lang, $export, $page): array {
             $library = PageLibrary::build($state, $lang, $export);
             if (!$export) {
                 $library['markdown'] = WikiMarkdown::grants($state, $library['pages'], $lang, $bundle);
                 $library['domains'] = WikiMarkdown::domains($library['markdown']);
-                $library['near'] = self::near($state, $lang);
+                if ($page) {
+                    $library['near'] = self::near($state, $lang);
+                }
             }
             return $library;
-        });
+        }, $page ? 'page' : 'read');
     }
 
     /**
@@ -197,7 +200,7 @@ final class PageHttp
         $api = str_starts_with($path, '/api/');
         $export = $whole || ($api && str_ends_with($path, '/export'));
         $requested = strtolower($params['lang'] ?? $lang);
-        $library = self::library($home, $requested, $export);
+        $library = self::library($home, $requested, $export, !$api);
         ['pages'=>$pages, 'registry'=>$paths, 'urls'=>$urls, 'edition'=>$edition] = $library;
         if (isset($params['edition']) && !hash_equals($edition, $params['edition'])) {
             throw new DomainException('Edition changed.', 409);

@@ -94,6 +94,8 @@ def authorize(home, commission, *, audit=False):
 
 
 def main():
+    # An accepted text is not lost because the host is busy while it is published.
+    os.environ.setdefault("OS_CATALOGUE_SECONDS", "60")
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("action", choices=["prepare", "audit", "inspect-failure", "reconcile", "request-research", "index", "references", "check-search", "amend", "renew", "prospect", "recheck", "settle", "repair", "prepare-evidence", "blind", "study", "run", "preview-composition", "compose", "preview-agent", "check-agent", "agent", "status", "metrics", "diagnose", "handoff"])
     parser.add_argument("--home", required=True, type=Path)
