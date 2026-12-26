@@ -1,0 +1,248 @@
+{
+  "article": {
+    "allowed": true,
+    "facts": [],
+    "id": "article-05c45d5f7aed146846c59d1d",
+    "kind": "subject",
+    "lang": "fr",
+    "lead": "La biologie est la science qui étudie la vie. Elle cherche ce que les êtres vivants ont en commun, comment ils sont organisés et fonctionnent, et d'où vient leur diversité. Son domaine s'étend des molécules présentes dans les cellules jusqu'à la biosphère, c'est-à-dire l'ensemble des zones de la Terre où la vie existe, sur les terres, dans les eaux et dans une partie de l'atmosphère. Deux idées relient ses nombreuses spécialités : tout organisme est fait d'une ou de plusieurs cellules, et les formes vivantes se transforment au fil du temps par l'évolution. L'inventaire du vivant est loin d'être achevé : selon une étude publiée en 2011 dans la revue PLoS Biology, la plupart des espèces n'avaient pas encore été décrites. Les connaissances biologiques servent aussi à la santé et à l'alimentation.",
+    "leadRefs": [
+      "source-a164a917785c718b7017ef47",
+      "source-e755280b71d675b9b31fe3dd",
+      "source-12182edc1fb539ab2ec32f9f",
+      "source-c383535784b4fba6a07ae589",
+      "source-518e5d2b0cb521177a27ef3f"
+    ],
+    "policy": {
+      "attribution": "Biologie",
+      "export": true,
+      "quote": false,
+      "read": true,
+      "reference": true,
+      "revoked": false
+    },
+    "published": true,
+    "relations": [],
+    "revision": 1,
+    "sections": [
+      {
+        "heading": "Reconnaître le vivant",
+        "refs": [
+          "source-a164a917785c718b7017ef47",
+          "source-e755280b71d675b9b31fe3dd"
+        ],
+        "text": "La vie est plus facile à reconnaître dans un arbre ou un animal qu'à définir en une phrase. Le manuel universitaire américain de biologie publié par OpenStax retient donc un ensemble de huit caractéristiques, à considérer ensemble : une organisation ordonnée, la réponse à l'environnement, la reproduction, l'adaptation, la croissance et le développement, la régulation interne, la transformation de l'énergie et l'évolution.\n\nCertains de ces termes ont un sens précis. La régulation interne, ou homéostasie, maintient des conditions relativement stables dans l'organisme, même quand le milieu impose des contraintes. L'adaptation désigne l'ajustement des organismes à leur milieu, issu de la sélection naturelle. L'évolution ne décrit pas la vie d'un individu, mais le changement progressif d'une population ou d'une espèce.\n\nLes virus montrent la difficulté de tracer une frontière. Ils peuvent provoquer des maladies et se reproduire en s'attaquant à des organismes, mais ils ne possèdent qu'une partie des caractéristiques retenues. Le manuel ne les compte donc pas parmi les êtres vivants, tout en présentant leur étude, la virologie, comme une branche de la biologie. Cette liste est un outil de travail et non une définition qui réglerait tous les cas limites."
+      },
+      {
+        "heading": "Des molécules à la biosphère",
+        "refs": [
+          "source-a164a917785c718b7017ef47",
+          "source-e755280b71d675b9b31fe3dd",
+          "source-12182edc1fb539ab2ec32f9f"
+        ],
+        "text": "Les biologistes décrivent le vivant par niveaux d'organisation emboîtés. Les atomes s'assemblent en molécules. Certaines, de très grande taille, jouent un rôle essentiel : l'ADN, ou acide désoxyribonucléique, porte les instructions nécessaires à la structure et au fonctionnement des organismes.\n\nLa cellule est la plus petite unité vivante. Un organisme peut se réduire à une seule cellule, comme beaucoup de micro-organismes. Chez les organismes plus grands, des cellules semblables forment des tissus. Des tissus réunis pour une même fonction composent un organe, et des organes liés par leur fonction forment un système. Le système circulatoire des mammifères, par exemple, comprend le cœur et les vaisseaux sanguins. Les plantes ont elles aussi des organes.\n\nAu-delà de l'individu, une population rassemble les membres d'une même espèce dans une zone donnée. Toutes les populations de cette zone constituent une communauté. L'écosystème y ajoute les éléments non vivants, comme l'eau de pluie ou l'azote du sol. La biosphère réunit tous les écosystèmes : elle comprend les terres, les eaux et une partie de l'atmosphère. Une forêt peut ainsi être étudiée à travers un arbre, une population de pins ou les liens entre ses habitants et leur milieu."
+      },
+      {
+        "heading": "La découverte de la cellule et le mot « biologie »",
+        "refs": [
+          "source-12182edc1fb539ab2ec32f9f",
+          "source-63213c0bddc756416626870d",
+          "source-73c68b970b3b5e7657c4e6d7"
+        ],
+        "text": "L'étude des cellules a commencé avec les progrès du microscope. En 1665, l'Anglais Robert Hooke publia ses observations d'une fine tranche de liège. Il y vit de petites cavités, qu'il compara à des pièces, mais il s'agissait de cellules mortes dont il ne comprit pas l'importance. En 1674, le Néerlandais Antoni van Leeuwenhoek observa dans l'eau d'un étang des êtres minuscules, invisibles à l'œil nu, qu'il jugea vivants parce qu'ils bougeaient.\n\nL'idée d'une structure commune aux plantes et aux animaux se précisa au XIXe siècle. Le botaniste Matthias Schleiden proposa en 1838 que les tissus végétaux soient formés de cellules ou de leurs produits. Le zoologiste Theodor Schwann étendit cette idée aux tissus animaux en 1839, puis à tous les organismes. On leur attribue généralement la formulation de la théorie cellulaire, bien que d'autres savants aient décrit des tissus cellulaires avant eux.\n\nLeur explication restait incomplète : Schwann pensait à tort que des cellules pouvaient se former hors d'autres cellules. Hugo von Mohl avait pourtant décrit une division cellulaire chez une algue verte dès 1837. Une notice encyclopédique d'EBSCO attribue à Rudolf Virchow, en 1858, le principe selon lequel toute cellule provient d'une cellule préexistante. Ce principe explique la continuité entre cellules, mais ne dit pas comment les premières sont apparues.\n\nLe mot « biologie », formé de deux termes grecs signifiant « vie » et « étude », est plus ancien que la théorie cellulaire. D'après l'article de Wikipédia en anglais sur l'histoire de la biologie, il figure, sous la forme « biologia », dans le titre d'un volume de Michael Christoph Hanow publié en 1766. Selon le même article, plusieurs auteurs semblent l'avoir introduit séparément dans son sens moderne : Thomas Beddoes en 1799, Karl Friedrich Burdach en 1800, puis Gottfried Reinhold Treviranus et Jean-Baptiste Lamarck en 1802. Le site Encyclopedia.com rapporte que les récits traditionnels font commencer l'usage général du mot avec Burdach, un physiologiste allemand. Celui-ci l'appliquait toutefois surtout à l'être humain, alors que le naturaliste allemand Treviranus désignait ainsi la science de la vie. Le mot n'a donc pas d'inventeur unique sur lequel ces deux encyclopédies s'accordent."
+      },
+      {
+        "heading": "Hérédité et évolution",
+        "refs": [
+          "source-a164a917785c718b7017ef47",
+          "source-e755280b71d675b9b31fe3dd",
+          "source-df02f618d6228dbacc79ee81",
+          "source-9239a76c5bf5429cd98e5363"
+        ],
+        "text": "L'évolution explique à la fois la parenté et la diversité des êtres vivants. Des mutations, c'est-à-dire des changements aléatoires du matériel héréditaire, font apparaître des différences. Les organismes dont les caractères conviennent mieux à leur milieu ont davantage de succès reproductif : c'est la sélection naturelle. Les mutations surviennent au hasard, mais leur maintien dépend donc en partie du milieu. Celui-ci peut changer, si bien qu'une adaptation n'est pas acquise pour toujours.\n\nAu XIXe siècle, Charles Darwin interpréta les ressemblances entre les espèces comme le résultat d'une descendance à partir d'un ancêtre commun. Il manquait toutefois à sa théorie une explication bien comprise de l'hérédité. Au début du XXe siècle, les travaux de Gregor Mendel (1822-1884) sur l'hérédité furent confirmés et reliés aux cellules. Thomas Hunt Morgan les rattacha ensuite aux chromosomes, les structures cellulaires qui portent les gènes. Un gène est un segment d'ADN qui code une molécule fonctionnelle.\n\nEn 1942, Julian Huxley pouvait parler d'une synthèse moderne du darwinisme. Elle rapprochait notamment la génétique, la botanique et la paléontologie, qui étudie la vie passée à partir des fossiles.\n\nEn 1953, James Watson et Francis Crick proposèrent un modèle de l'ADN. Dans un passage de leur article cité par la Bibliothèque nationale de médecine des États-Unis, ils notaient que l'appariement précis qu'ils supposaient dans la molécule suggérait un moyen de copier le matériel génétique. Ce n'était encore qu'un mécanisme possible. Ce repère ne suffit pas à répartir le mérite entre tous les chercheurs qui ont contribué à la découverte."
+      },
+      {
+        "heading": "Classer et compter les espèces",
+        "refs": [
+          "source-e755280b71d675b9b31fe3dd",
+          "source-a164a917785c718b7017ef47",
+          "source-c383535784b4fba6a07ae589",
+          "source-518e5d2b0cb521177a27ef3f"
+        ],
+        "text": "Au XVIIIe siècle, Carl von Linné proposa de ranger les espèces connues dans des groupes emboîtés. La classification actuelle comprend huit rangs principaux, du plus étroit au plus large : espèce, genre, famille, ordre, classe, embranchement, règne et domaine.\n\nÀ partir des années 1970, les comparaisons génétiques menées par Carl Woese conduisirent à distinguer trois domaines. Les bactéries et les archées sont des organismes unicellulaires sans noyau, mais elles forment deux groupes distincts. Les eucaryotes, dont les cellules ont un noyau, comprennent les animaux, les plantes, les champignons et de nombreux organismes unicellulaires. Une classification peut donc être révisée quand les connaissances progressent.\n\nLe nombre total d'espèces reste incertain. Une étude de Camilo Mora et de ses collègues, publiée en 2011 dans la revue PLoS Biology et fondée sur la régularité des rangs de classification, prévoit environ 8,7 millions d'espèces eucaryotes, avec une erreur type de 1,3 million, c'est-à-dire une mesure de l'incertitude statistique. Environ 2,2 millions seraient marines. Les animaux domineraient largement, avec 7,77 millions d'espèces, contre 611 000 pour les champignons et 298 000 pour les plantes. Au moment de cette étude, en 2011, plus de 1,2 million d'espèces étaient cataloguées dans une base de données centrale. Selon ses auteurs, environ 86 % des espèces de la planète, milieux marins compris, restaient à décrire.\n\nCes nombres sont des prévisions, non un recensement. Les avis d'experts cités par la même étude vont de 3 à 100 millions. Pour les bactéries et les archées, le calcul ne donne qu'un minimum d'environ 10 100 espèces. Les spécialistes n'y délimitent pas une espèce comme chez les animaux ou les plantes : ce faible nombre ne prouve donc pas une faible diversité. D'après le site Our World in Data, certaines études plus récentes avancent des totaux qui se comptent en milliards, voire atteignent mille milliards d'espèces. C'est pour les bactéries et les archées que l'incertitude est la plus forte."
+      },
+      {
+        "heading": "Observer, expérimenter, calculer",
+        "refs": [
+          "source-9239a76c5bf5429cd98e5363"
+        ],
+        "text": "La recherche biologique associe observations et expériences. Une hypothèse est une explication provisoire que l'on peut mettre à l'épreuve et qui pourrait se révéler fausse. Dans une expérience contrôlée, on compare un groupe soumis à une modification à un groupe témoin, traité de la même façon mais sans cette modification. La comparaison aide à attribuer une différence au facteur étudié. Un résultat favorable ne constitue pas pour autant une preuve définitive : de nouvelles données peuvent conduire à réviser une explication.\n\nLe travail ne suit pas toujours un ordre fixe. Certains chercheurs partent d'une idée générale pour prévoir un résultat, d'autres tirent une conclusion générale d'observations particulières. L'accumulation de données a aussi développé la recherche dite « in silico », menée au moyen d'algorithmes et d'analyses statistiques.\n\nLes résultats sont le plus souvent publiés dans des revues après examen par d'autres spécialistes. Cette évaluation par les pairs juge notamment l'originalité et la rigueur du travail. La publication permet ensuite à d'autres équipes de reproduire les expériences ou de les prolonger."
+      },
+      {
+        "heading": "Les grandes spécialités",
+        "refs": [
+          "source-a164a917785c718b7017ef47",
+          "source-e755280b71d675b9b31fe3dd"
+        ],
+        "text": "Les branches de la biologie se distinguent par les organismes, l'échelle ou les questions qu'elles étudient. La botanique porte sur les plantes, la zoologie sur les animaux et la microbiologie sur les micro-organismes. La biologie moléculaire et la biochimie examinent les processus du vivant à l'échelle des molécules, par exemple les interactions entre l'ADN, l'ARN et les protéines.\n\nD'autres spécialités traversent ces groupes. La physiologie étudie le fonctionnement des cellules, des tissus et des organes. L'écologie s'intéresse aux interactions des organismes dans leur milieu. La biologie de l'évolution étudie les transformations du vivant, tandis que la paléontologie en retrace l'histoire grâce aux fossiles.\n\nCes frontières sont souples. Un microbiologiste peut être aussi écologue ou généticien. La neurobiologie, consacrée au système nerveux, réunit des approches moléculaires, médicales et informatiques. Cette présentation ne donne que des exemples : la biologie compte bien d'autres domaines."
+      },
+      {
+        "heading": "Du savoir aux applications",
+        "refs": [
+          "source-9239a76c5bf5429cd98e5363",
+          "source-e755280b71d675b9b31fe3dd"
+        ],
+        "text": "La recherche fondamentale vise d'abord à comprendre, sans exiger une utilité immédiate. La recherche appliquée part d'un problème concret. Les deux se nourrissent souvent l'une de l'autre. La connaissance de la structure de l'ADN a ainsi aidé à comprendre sa copie avant la division d'une cellule. Des techniques de laboratoire en sont issues : elles servent à identifier des maladies génétiques, à établir une paternité ou à rechercher la présence d'une personne sur une scène de crime.\n\nLe Projet génome humain avait pour but de déterminer l'ordre des éléments de l'ADN et l'emplacement des gènes sur les chromosomes humains. Le génome est l'ensemble des gènes d'un individu, selon la définition simplifiée du manuel d'OpenStax. Les chercheurs ont aussi étudié des organismes plus simples pour mieux comprendre les chromosomes humains. L'un des buts était d'utiliser ces données pour chercher des diagnostics précoces et des traitements ; connaître un gène ne suffit pas, à lui seul, à guérir une maladie.\n\nLe hasard peut aussi intervenir. Alexander Fleming remarqua qu'une moisissure avait tué des bactéries dans une boîte de culture laissée ouverte. Ses expériences menèrent à la découverte de la pénicilline, un antibiotique produit par un champignon. L'accident n'a compté que parce qu'il a été observé, puis étudié.\n\nLes biotechnologies emploient les connaissances biologiques pour créer des produits utiles. Plus largement, la santé, l'alimentation et les bienfaits tirés des écosystèmes dépendent en partie de ces connaissances."
+      }
+    ],
+    "slug": "article-05c45d5f7aed146846c59d1d",
+    "sources": [
+      {
+        "edition": "web-6719bf71f6891de5 · 2026-12-26 · b72aec0ec44646c448ffea80d21bb091c3bf93380e2c2b74ccacc3545ef57564",
+        "id": "source-a164a917785c718b7017ef47",
+        "locator": "https://openstax.org/books/biology-2e/pages/1-2-themes-and-concepts-of-biology",
+        "policy": {
+          "attribution": "1.2 Themes and Concepts of Biology - Biology 2e | OpenStax · web-6719bf71f6891de5 · 2026-12-26 · b72aec0ec44646c448ffea80d21bb091c3bf93380e2c2b74ccacc3545ef57564",
+          "export": true,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "1.2 Themes and Concepts of Biology - Biology 2e | OpenStax · web-6719bf71f6891de5 · 2026-12-26 · b72aec0ec44646c448ffea80d21bb091c3bf93380e2c2b74ccacc3545ef57564",
+        "url": ""
+      },
+      {
+        "edition": "web-7ab2f35ccaedec80 · 2026-12-26 · c007e27273caceeea8b3da5559c269211400b38d2fb180ed245f008186855c58",
+        "id": "source-e755280b71d675b9b31fe3dd",
+        "locator": "https://openstax.org/books/concepts-biology/pages/1-1-themes-and-concepts-of-biology",
+        "policy": {
+          "attribution": "1.1 Themes and Concepts of Biology - Concepts of Biology | OpenStax · web-7ab2f35ccaedec80 · 2026-12-26 · c007e27273caceeea8b3da5559c269211400b38d2fb180ed245f008186855c58",
+          "export": true,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "1.1 Themes and Concepts of Biology - Concepts of Biology | OpenStax · web-7ab2f35ccaedec80 · 2026-12-26 · c007e27273caceeea8b3da5559c269211400b38d2fb180ed245f008186855c58",
+        "url": ""
+      },
+      {
+        "edition": "web-b4d49a38d04ccdbd · 2026-12-26 · 08fb89fd4915e6ba04c506db906109f0d01c852d01b7733a2cf99a05f498045e",
+        "id": "source-12182edc1fb539ab2ec32f9f",
+        "locator": "https://www.ebsco.com/research-starters/anatomy-and-physiology/cell-theory/",
+        "policy": {
+          "attribution": "Cell theory | Anatomy and Physiology | Research Starters | EBSCOhost · web-b4d49a38d04ccdbd · 2026-12-26 · 08fb89fd4915e6ba04c506db906109f0d01c852d01b7733a2cf99a05f498045e",
+          "export": true,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "Cell theory | Anatomy and Physiology | Research Starters | EBSCOhost · web-b4d49a38d04ccdbd · 2026-12-26 · 08fb89fd4915e6ba04c506db906109f0d01c852d01b7733a2cf99a05f498045e",
+        "url": ""
+      },
+      {
+        "edition": "PMC3160336 · 2026-12-26 · b3200a2fb300f1e99eb853309a54874a92fcb0f0217b044c36b19d3865e3b8f5",
+        "id": "source-c383535784b4fba6a07ae589",
+        "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC3160336.1/PMC3160336.1.xml",
+        "policy": {
+          "attribution": "How Many Species Are There on Earth and in the Ocean? · PMC3160336 · 2026-12-26 · b3200a2fb300f1e99eb853309a54874a92fcb0f0217b044c36b19d3865e3b8f5",
+          "export": true,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "How Many Species Are There on Earth and in the Ocean? · PMC3160336 · 2026-12-26 · b3200a2fb300f1e99eb853309a54874a92fcb0f0217b044c36b19d3865e3b8f5",
+        "url": ""
+      },
+      {
+        "edition": "web-74d817aaa6a4ddc7 · 2026-12-26 · f300cefe8aeb00d9977a9cb36cc39bbf742371fa9a7f4ff35d50ddf23ae75c1b",
+        "id": "source-518e5d2b0cb521177a27ef3f",
+        "locator": "https://ourworldindata.org/how-many-species-are-there",
+        "policy": {
+          "attribution": "How many species are there? | Our World in Data · web-74d817aaa6a4ddc7 · 2026-12-26 · f300cefe8aeb00d9977a9cb36cc39bbf742371fa9a7f4ff35d50ddf23ae75c1b",
+          "export": true,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "How many species are there? | Our World in Data · web-74d817aaa6a4ddc7 · 2026-12-26 · f300cefe8aeb00d9977a9cb36cc39bbf742371fa9a7f4ff35d50ddf23ae75c1b",
+        "url": ""
+      },
+      {
+        "edition": "web-3d48f62e571108bf · 2026-12-26 · e5628e6ec29d9647e1ad7fb3b85aadfbafa27689830b18d2d4600e32718e6d2d",
+        "id": "source-63213c0bddc756416626870d",
+        "locator": "https://en.wikipedia.org/wiki/History_of_biology",
+        "policy": {
+          "attribution": "History of biology - Wikipedia · web-3d48f62e571108bf · 2026-12-26 · e5628e6ec29d9647e1ad7fb3b85aadfbafa27689830b18d2d4600e32718e6d2d",
+          "export": true,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "History of biology - Wikipedia · web-3d48f62e571108bf · 2026-12-26 · e5628e6ec29d9647e1ad7fb3b85aadfbafa27689830b18d2d4600e32718e6d2d",
+        "url": ""
+      },
+      {
+        "edition": "web-cb6b8c5117554966 · 2026-12-26 · f169d7a78c17e09f6b4874123073629cbeb66bfe98266cb8a2b77a8407766adf",
+        "id": "source-73c68b970b3b5e7657c4e6d7",
+        "locator": "https://www.encyclopedia.com/science-and-technology/biology-and-genetics/biology-general/biology",
+        "policy": {
+          "attribution": "Biology | Encyclopedia.com · web-cb6b8c5117554966 · 2026-12-26 · f169d7a78c17e09f6b4874123073629cbeb66bfe98266cb8a2b77a8407766adf",
+          "export": true,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "Biology | Encyclopedia.com · web-cb6b8c5117554966 · 2026-12-26 · f169d7a78c17e09f6b4874123073629cbeb66bfe98266cb8a2b77a8407766adf",
+        "url": ""
+      },
+      {
+        "edition": "web-a572993e5854fd45 · 2026-12-26 · 1136e87d9de88a85dc827ed3e4151bbb2b3050d3a964c7ea5b3fca6ac20af485",
+        "id": "source-df02f618d6228dbacc79ee81",
+        "locator": "https://www.nlm.nih.gov/exhibition/darwin/modernbiologycont.html",
+        "policy": {
+          "attribution": "Rewriting the Book of Nature - A Modern Biology continued · web-a572993e5854fd45 · 2026-12-26 · 1136e87d9de88a85dc827ed3e4151bbb2b3050d3a964c7ea5b3fca6ac20af485",
+          "export": true,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "Rewriting the Book of Nature - A Modern Biology continued · web-a572993e5854fd45 · 2026-12-26 · 1136e87d9de88a85dc827ed3e4151bbb2b3050d3a964c7ea5b3fca6ac20af485",
+        "url": ""
+      },
+      {
+        "edition": "web-3f6d22a95574a2cd · 2026-12-26 · c508024cac2270d99d7aa40b4dd568b940d88f854e27c4d1470ba99076af9347",
+        "id": "source-9239a76c5bf5429cd98e5363",
+        "locator": "https://openstax.org/books/biology-2e/pages/1-1-the-science-of-biology",
+        "policy": {
+          "attribution": "1.1 The Science of Biology - Biology 2e | OpenStax · web-3f6d22a95574a2cd · 2026-12-26 · c508024cac2270d99d7aa40b4dd568b940d88f854e27c4d1470ba99076af9347",
+          "export": true,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "1.1 The Science of Biology - Biology 2e | OpenStax · web-3f6d22a95574a2cd · 2026-12-26 · c508024cac2270d99d7aa40b4dd568b940d88f854e27c4d1470ba99076af9347",
+        "url": ""
+      }
+    ],
+    "title": "Biologie",
+    "type": "Article"
+  },
+  "history": [
+    {
+      "at": "2026-12-26T18:05:51+00:00",
+      "id": "article-05c45d5f7aed146846c59d1d",
+      "op": "correct",
+      "revision": 1
+    }
+  ],
+  "versions": []
+}
