@@ -14,7 +14,7 @@ The HTML preview displays the selected revision's projected facts with their wor
 
 ## One library for a page
 
-A page reads one library, except a title shared by several subjects, which also reads the other language. Its address in the other language and the parts that can be exported are computed with that library, from the same state and rights, so they change and expire with it. Before, a page read three libraries and started the reader of editorial decisions three times. A title shared by several subjects still reads the other language on its own.
+A page reads one library, except a title shared by several subjects, which also reads the other language. Its address in the other language and the parts that can be exported are computed with that library, from the same state and rights, so they change and expire with it. Only a page carries them, in its own cache. The catalogue that OS and the search interface read stays light. A visitor waits 8 seconds at most for one reading of the catalogue. The editorial command waits 60, so that a busy host does not cost an accepted text. Before, a page read three libraries and started the reader of editorial decisions three times. A title shared by several subjects still reads the other language on its own.
 
 ## Browse by domain
 

@@ -6,7 +6,7 @@ from pathlib import Path
 import re
 import subprocess
 
-from v1_core import Problem, canonical, digest, identifier, require
+from v1_core import Problem, canonical, catalogue_seconds, digest, identifier, require
 
 
 KIND = "legacyArticle"
@@ -22,7 +22,7 @@ def read_origin(ctx, key):
             ["php", str(Path(__file__).with_name("legacy.php"))],
             input=canonical({"id": key}), text=True, capture_output=True,
             env={"OS_PRIVATE_HOME": str(ctx.home), "PATH": os.environ.get("PATH", "/usr/bin:/bin")},
-            timeout=8, check=True,
+            timeout=catalogue_seconds(), check=True,
         )
         envelope = json.loads(output.stdout)
         origin = envelope.get("origin")

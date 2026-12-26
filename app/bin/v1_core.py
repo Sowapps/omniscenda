@@ -20,6 +20,13 @@ def require(condition, message, status=400):
         raise Problem(status, message)
 
 
+def catalogue_seconds():
+    """How long one reading of the installed catalogue may take: 8 seconds for a visitor. The editorial command sets more."""
+    import os
+    value = os.environ.get("OS_CATALOGUE_SECONDS", "8")
+    return min(120, max(8, int(value))) if value.isdecimal() else 8
+
+
 def identifier(value):
     require(isinstance(value, str) and re.fullmatch(r"[a-zA-Z0-9][a-zA-Z0-9_.:-]{0,127}", value),
             "Invalid identifier.")

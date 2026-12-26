@@ -23,10 +23,13 @@ final class PageEdition
      * an array of public JSON data. Store and PageEdition calls must stay
      * outside the builder.
      */
-    public static function read(string $home, string $lang, bool $export, callable $build): array
+    public static function read(string $home, string $lang, bool $export, callable $build, string $purpose = 'read'): array
     {
         if (!preg_match('/^(fr|en)(-(?:[a-z]{2}|[0-9]{3}))?$/D', $lang)) {
             throw new InvalidArgumentException('Unsupported edition language.');
+        }
+        if (!in_array($purpose, ['read', 'page'], true)) {
+            throw new InvalidArgumentException('Unsupported edition purpose.');
         }
 
         $home = StoragePath::instance($home);
@@ -92,7 +95,7 @@ final class PageEdition
 
         // One regional slot per family and purpose. The fingerprint still binds the exact tag.
         $slot = $directory . '/' . substr($lang, 0, 2) . (strlen($lang) > 2 ? '-regional' : '')
-            . ($export ? '-export' : '-read');
+            . ($export ? '-export' : '-' . $purpose);
         $path = $slot . '.json';
         $lockPath = $slot . '.lock';
         $lock = self::openPrivateFile($lockPath, create: true);
