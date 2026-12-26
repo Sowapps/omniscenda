@@ -602,12 +602,14 @@ class Agent(fixture["StudyFixture"]):
                 wrong=deepcopy(result)
                 wrong["lead"][0]["text"]="Une étude portant sur 77 échantillons."
                 self.assertIn("77",desk.dispatch("os_check",dict(draft=wrong,weaknesses=[]))["defects"][0])
+                self.assertIsNone(desk.accepted)
                 idle=desk.dispatch("os_check",dict(draft=dict(result,lead=[]),weaknesses=[]))
                 self.assertEqual((idle["defects"],"lead did not change" in idle["notices"][0]),([],True))
             checked=desk.dispatch("os_check",dict(draft=result,weaknesses=[dict(place="lead",words="étude",risk="Lieu inconnu.",repair="Terrain.")]))
             self.assertEqual((checked["defects"],checked["notices"],checked["name"]),([],[],"draft3" if refuse else "draft1"))
             # The draft in order becomes the answer. Nothing is written twice.
             closed=named(schema,checked["name"])
+            self.assertEqual((desk.accepted,desk.closed(schema)),(checked["name"],closed))  # What OS answers for the writer when it stops there.
             self.assertTrue(adapter._matches(closed,schema))
             self.assertIn(checked["name"],checked["next"])
             return closed
