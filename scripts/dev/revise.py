@@ -24,6 +24,7 @@ sys.path.insert(0, str(ROOT / "app/bin"))
 MINUTES, TOKENS, GRANTED = 15, 1_500_000, 3_000_000  # The last one needs the operator's agreement each time.
 DELIVERY = 90   # Seconds kept for the checks and the two merges, measured between 40 and 60.
 CHECKS = 150    # Seconds for every reader check together.
+MANDATE, EXTENSION = 900, 6 * 3600  # Renew a mandate that ends within a run, for as long as a new one lasts.
 ROUNDS = 40     # Technical ceiling of the ledger. Time and tokens are the real limits.
 RETRY = {"correction-required", "review-pending", "validation-pending", "incomplete-inspection", "incomplete-findings"}
 SUITES = ("wiki", "overlay-citations", "enrichment-intro", "project")
@@ -156,7 +157,7 @@ class Revision:
                     unmeasured=sum(not r.get("total_tokens") for r in rows), counted=sum(map(volume, turns)))
 
     def home(self):
-        """Resume the last instance, unless its first draft was interrupted or its mandate expired."""
+        """Resume the last instance, unless its first draft was interrupted or its mandate cannot be renewed."""
         from v1_investigation import read_private
         if self.state["homes"]:
             last = Path(self.state["homes"][-1])
@@ -164,14 +165,39 @@ class Revision:
             # OS itself goes back to the last complete text when only its repair was interrupted.
             kept = study and any(s.get("rejection") == "selection" for s in study.get("editorial", {}).get("retired", []))
             lost = study and study["turns"] and study["turns"][0]["status"] != "done" and not kept
-            marker = last / "commission.json"
-            expired = marker.exists() and read_private(marker)["expires"] < time.time() + 900
-            if not lost and (not expired or study and study["phase"] == "published"):
+            if not lost and (study and study["phase"] == "published" or self.current_mandate(last, bool(study and study["turns"]))):
                 return last
         name = f'revise-{self.article["id"].rpartition("-")[2][:12]}-r{self.article["revision"]}-{len(self.state["homes"]) + 1}'
         home = ROOT / "app/var" / name
         self.save(homes=[*self.state["homes"], str(home)])
         return home
+
+    def current_mandate(self, home, written):
+        """An expired mandate does not cost a text already written. The same command extends it for the same subject and limits."""
+        from v1_investigation import private_json, read_private
+        marker = home / "commission.json"
+        if not marker.exists():
+            return True
+        record, folder = read_private(marker), home / "renewals"
+        done = sorted(folder.glob("resume-*.json"), key=lambda path: int(path.stem.rpartition("-")[2])) if folder.exists() else []
+        expires = read_private(done[-1])["expires"] if done else record["expires"]
+        now, fresh = int(time.time()), False
+        if expires < now + MANDATE:
+            if not written:
+                return False
+            folder.mkdir(mode=0o700, exist_ok=True)
+            fresh = True
+            done.append(folder / f"resume-{len(done) + 1}.json")
+            private_json(done[-1], dict(home=str(home), commission=record["commission"], approvedAt=now, previousExpires=expires, expires=now + EXTENSION))
+        if done:
+            # OS checks the original mandate and its settled work, and answers a repeated renewal with its receipt.
+            renewed = self.investigate(home, "renew", "--authorization", done[-1].stem)
+            if renewed.returncode:
+                if fresh:
+                    done[-1].unlink()
+                self.progress("mandate not renewed, a new text starts: " + renewed.stderr.strip()[-200:])
+                return False
+        return True
 
     def investigate(self, home, action, *extra):
         return sp.run([sys.executable, "-IB", "app/bin/investigate.py", action, "--home", str(home), "--id", self.subject,

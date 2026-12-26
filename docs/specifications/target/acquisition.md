@@ -22,7 +22,7 @@ Resume the three existing general commissions from their independent reviews. Me
 
 ## One command revises and delivers an article
 
-The supervisor names a published article and nothing else. OS writes the addition, reviews it, validates it, and the accepted edition reaches main within 15 minutes and 1.5 million tokens, with a goal of 10 minutes and one million. Any supervisor intervention during the run counts as a failure of the command. The same command resumes after an interruption. A refusal keeps the published edition and names the reason. Report duration, total and new tokens, and the facts left to complete. Qualify the command on three first editions before using it on a series.
+The supervisor names a published article and nothing else. OS writes the addition, reviews it, validates it, and the accepted edition reaches main within 15 minutes and 1.5 million tokens, with a goal of 10 minutes and one million. Any supervisor intervention during the run counts as a failure of the command. The same command resumes after an interruption, however long it lasted, and never writes a finished text again because its mandate expired. A refusal keeps the published edition and names the reason. Report duration, total and new tokens, and the facts left to complete. Qualify the command on three first editions before using it on a series.
 
 The measurements of 24 and 25 December 2026 set these rules. Reopening each work one at a time and sending the whole context again made up most of the volume. Of 606 successful reads, 531 concerned a work already opened for the same article. Objections arrived one round after the other.
 
