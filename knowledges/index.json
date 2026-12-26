@@ -993,6 +993,16 @@
       ]
     ],
     [
+      "pdf",
+      "article-f22584050fe935c87bd05147",
+      "article-f22584050fe935c87bd05147.json",
+      [
+        "article",
+        "history",
+        "versions"
+      ]
+    ],
+    [
       "plongement-lexical",
       "article-e940e0da0bd7e58087319f3e",
       "article-e940e0da0bd7e58087319f3e.json",
@@ -1971,6 +1981,7 @@
     "article-f0407dbff912e6f9a3695935": "techniques/ascenseurs",
     "article-f1d55dc9cf036841aabb9d35": "architecture/monuments",
     "article-f1fa96925deee379f7343acd": "geographie/lacs",
+    "article-f22584050fe935c87bd05147": "informatique/formats",
     "article-f40cbfb7db3242c080cc6fdb": "informatique/rfc",
     "article-f439d166b11c87aeb5e986c5": "arts/sculpture",
     "article-f43e4ef838370e27481956fd": "mathematiques/statistiques",
