@@ -1,6 +1,6 @@
 # Lac Titicaca
 
-[Catalogue](../../../../../README.md) · [Géographie](../../../../../navigation/geographie/README.md) · [Lacs](../../../../../navigation/geographie/lacs.md)
+Archive du dépôt · Version 2 · [Version actuelle](../../README.md)
 
 Le lac Titicaca, l’un des plus grands lacs d’Amérique du Sud, s’étend sur l’Altiplano andin, à cheval sur le Pérou et la Bolivie. La notice anglophone de Wikipédia indique une superficie de 8 372 km² et une altitude de 3 812 m ; les valeurs publiées varient selon les sources. Le détroit de Tiquina relie ses deux bassins, le Lago Mayor au nord et le Lago Menor au sud. Souvent présenté comme le plus haut lac navigable du monde, le Titicaca doit ce titre à la navigation commerciale : il existe des lacs plus élevés. Son niveau varie au fil des saisons et des années, surtout selon les pluies. À la station bolivienne de Huatajata, il a atteint en janvier 2025 son minimum depuis le début de la série, en 1973. 〔1, 2, 3, 4, 5, 6〕
 
@@ -43,8 +43,3 @@ Du côté bolivien, le Katari transporte des eaux usées de l’agglomération d
 11. Tras semanas críticas, sube el nivel de las aguas del Titicaca – eju.tv · web-f0cd2dde64660911 · 2026-12-25 · 2c07127e914f45eb89e1c1be2d75d1756329e12ef1d7ba7c02107c2b8bb55131 — https://eju.tv/2023/11/tras-semanas-criticas-sube-el-nivel-de-las-aguas-del-titicaca/
 12. Competitive exclusion, not predation, likely drove the decline in native fish diversity following carnivorous fish introductions to Lake Titicaca in the mid‐20th century · PMC13889612 · 2026-12-24 · 63bcaa2fb549c8a2b840ee772e2c560eb6a237ca81aef61604784ec828937c1d — https://pmc-oa-opendata.s3.amazonaws.com/PMC13889612.1/PMC13889612.1.xml
 13. Altiplano agricultural origins was a process of economic resilience, not hardship: Isotope chemistry, zooarchaeology, and archaeobotany in the Titicaca Basin, 5.5-3.0 ka · PMC12192108 · 2026-12-24 · 0f12b4d3108f76a9b59253299cb55809d4c603bb7e6249fd61a8ea4b3f58d3e3 — https://pmc-oa-opendata.s3.amazonaws.com/PMC12192108.1/PMC12192108.1.xml
-
-## Versions et données
-
-- [Fiche structurée (JSON)](record.json)
-- [Historique (JSON)](history.json)
