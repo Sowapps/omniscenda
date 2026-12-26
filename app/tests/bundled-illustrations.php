@@ -150,7 +150,7 @@ try {
     $plain = $read();
     $directory = StoragePath::editionCache($home);
     check($directory !== null, 'Expected a writable fixture edition cache.');
-    $cache = "$directory/en-read.json";
+    $cache = "$directory/en-read.cache";
     check(is_file($cache) && figure($plain, $id) === null, 'Absent inventory must allow an ordinary cached edition.');
     $stableCache = file_get_contents($cache);
     $issue($attachment, $second);
@@ -169,10 +169,11 @@ try {
     }
     $html = WikiHtml::render($en['pages'][$id], $en['urls'], 'en', '', []);
     check(str_contains($html, $url) && str_contains($html, 'One red pixel'), 'Render the reviewed figure and its alternative.');
-    check(file_get_contents($cache) !== $stableCache && is_file("$directory/en-export.json"),
+    check(file_get_contents($cache) !== $stableCache && is_file("$directory/en-export.cache"),
         'Public editions may cache text and validated placement metadata.');
-    foreach (glob("$directory/*.json") as $path) {
-        check(!str_contains(file_get_contents($path), base64_encode($bytes)), 'Never cache a public illustration payload.');
+    check(count(glob("$directory/*.cache")) >= 2, 'Both slots must be on disk before they are inspected.');
+    foreach (glob("$directory/*.cache") as $path) {
+        check(!str_contains(file_get_contents($path), base64_encode($bytes)) && !str_contains(file_get_contents($path), $bytes), 'Never cache a public illustration payload.');
     }
     check($read() === $en && $export() === $portable, 'Reopen the verified bytes on warm read and export.');
     check(file_get_contents("$home/data/state.json") === $snapshot, 'Reading must preserve persisted state.');
@@ -391,8 +392,9 @@ try {
         check(str_contains(json_encode($reloaded['pages'][$id], JSON_THROW_ON_ERROR), 'Replacement after removal.'),
             'A warm cache must not restore the previous text after removing the last diagram.');
     }
-    foreach (glob("$directory/*.json") as $path) {
-        check(!str_contains(file_get_contents($path), base64_encode($bytes)), 'No cache slot may contain a figure payload.');
+    check(count(glob("$directory/*.cache")) >= 2, 'Both slots must be rebuilt before they are inspected.');
+    foreach (glob("$directory/*.cache") as $path) {
+        check(!str_contains(file_get_contents($path), base64_encode($bytes)) && !str_contains(file_get_contents($path), $bytes), 'No cache slot may contain a figure payload.');
     }
 
     $readHistory = static fn(int $revision): array => $store->transaction(

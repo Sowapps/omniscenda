@@ -15,9 +15,17 @@ final class Application
 
     public static function catalogue(string $home): array
     {
+        $decisions = self::decisions($home);
+        // Include the exact checked-out content in the edition cache fingerprint.
+        return $decisions === '' ? [] : ['bundle'=>BundledKnowledge::read()] + json_decode($decisions, true, 64, JSON_THROW_ON_ERROR);
+    }
+
+    /** The current editorial decisions of the instance, as JSON. Empty without an application store. */
+    public static function decisions(string $home): string
+    {
         $home = StoragePath::instance($home);
         if (!is_file(StoragePath::check($home . '/application.sqlite'))) {
-            return [];
+            return '';
         }
         $app = dirname(__DIR__, 2);
         $process = proc_open(['python3','-IB', $app . '/bin/v1_public.py', $home],
@@ -28,11 +36,10 @@ final class Application
         }
         $bytes = stream_get_contents($pipes[1]);
         fclose($pipes[1]);
-        if (proc_close($process) !== 0) {
+        if (proc_close($process) !== 0 || $bytes === false || $bytes === '') {
             throw new \RuntimeException('Cannot load editorial decisions.');
         }
-        // Include the exact checked-out content in the edition cache fingerprint.
-        return ['bundle'=>BundledKnowledge::read()] + json_decode($bytes, true, 64, JSON_THROW_ON_ERROR);
+        return $bytes;
     }
 
     public static function merge(array $state, array $applied): array

@@ -28,34 +28,15 @@ final class BundledKnowledge
             $bytes = file_get_contents($path);
             $digest = hash('sha256', $bytes);
             $inventory .= $digest . '  ' . basename($path) . "\n";
-            $entry = json_decode($bytes, true, 64, JSON_THROW_ON_ERROR);
-            $row = $entry['article'] ?? [];
-            $id = $row['id'] ?? '';
-            if (!preg_match('/\Aarticle-[0-9a-f]{24}\z/', $id) || isset($items[$id])
-                || ($row['published'] ?? false) !== true || ($row['allowed'] ?? false) !== true
-                || empty($row['lead']) || empty($row['sections']) || empty($row['sources'])
-                || !is_array($entry['versions'] ?? null) || !is_array($entry['history'] ?? null)) {
+            $entry = self::entry($bytes, $digest);
+            $id = $entry['article']['id'];
+            if (isset($items[$id])) {
                 throw new RuntimeException('Invalid or duplicate bundled article.');
-            }
-            $versions = [...$entry['versions'], $row];
-            if (count($versions) !== count($entry['history'])) {
-                throw new RuntimeException('Incomplete bundled history.');
-            }
-            foreach ($versions as $index => $version) {
-                $event = $entry['history'][$index];
-                if ($version['id'] !== $id || $event['id'] !== $id
-                    || $event['revision'] !== $version['revision']
-                    || ($index && $versions[$index - 1]['revision'] >= $version['revision'])) {
-                    throw new RuntimeException('Inconsistent bundled history.');
-                }
             }
             if (isset($originals[$id])) {
                 // Transport must retain exact earlier revisions, before resolving reader URLs.
                 $originals[$id] = json_decode($bytes, false, 64, JSON_THROW_ON_ERROR);
             }
-            $entry['article'] = self::withUrls($row);
-            $entry['versions'] = array_map(self::withUrls(...), $entry['versions']);
-            $entry['digest'] = $digest;
             $items[$id] = $entry;
         }
         if ($inventory !== file_get_contents(self::ROOT . '.sha256')) {
@@ -65,6 +46,78 @@ final class BundledKnowledge
             $items[$id]['illustration'] = $illustration;
         }
         return $items;
+    }
+
+    /**
+     * Prove every byte of the installed catalogue against its inventory, without decoding it. The same bytes always give
+     * the same entries, so a reading that was built from them needs no more. Only the few entries with an illustration are read.
+     *
+     * @return array{string, array} A digest of all that read() depends on, and the entries that hold an illustration.
+     */
+    public static function verified(): array
+    {
+        $paths = glob(self::ROOT . '/*.json');
+        if (!$paths) {
+            throw new RuntimeException('Missing bundled knowledge.');
+        }
+        $inventory = '';
+        $digests = [];
+        foreach ($paths as $path) {
+            $digests[$path] = hash_file('sha256', $path);
+            $inventory .= $digests[$path] . '  ' . basename($path) . "\n";
+        }
+        if ($inventory !== file_get_contents(self::ROOT . '.sha256')) {
+            throw new RuntimeException('Incomplete or inconsistent knowledge inventory.');
+        }
+        $items = [];
+        foreach (glob(self::ILLUSTRATIONS . '/article-*.json') ?: [] as $illustration) {
+            $path = self::ROOT . '/' . basename($illustration);
+            if (!isset($digests[$path])) {
+                continue;
+            }
+            $bytes = (string)file_get_contents($path);
+            if (hash('sha256', $bytes) !== $digests[$path]) {
+                throw new RuntimeException('Installed inventory changed during projection.');
+            }
+            $entry = self::entry($bytes, $digests[$path]);
+            $items[$entry['article']['id']] = $entry;
+        }
+        $illustrated = [];
+        foreach (self::illustrations($items) as $id => $attachment) {
+            $illustrated[$id] = $items[$id] + ['illustration' => $attachment];
+        }
+        $issued = array_map(static fn(array $entry): string => $entry['illustration']['issuedDigest'], $illustrated);
+        return [hash('sha256', $inventory . "\0" . json_encode($issued, JSON_THROW_ON_ERROR)), $illustrated];
+    }
+
+    /** One installed subject with its whole history, checked. */
+    private static function entry(string $bytes, string $digest): array
+    {
+        $entry = json_decode($bytes, true, 64, JSON_THROW_ON_ERROR);
+        $row = $entry['article'] ?? [];
+        $id = $row['id'] ?? '';
+        if (!preg_match('/\Aarticle-[0-9a-f]{24}\z/', $id)
+            || ($row['published'] ?? false) !== true || ($row['allowed'] ?? false) !== true
+            || empty($row['lead']) || empty($row['sections']) || empty($row['sources'])
+            || !is_array($entry['versions'] ?? null) || !is_array($entry['history'] ?? null)) {
+            throw new RuntimeException('Invalid or duplicate bundled article.');
+        }
+        $versions = [...$entry['versions'], $row];
+        if (count($versions) !== count($entry['history'])) {
+            throw new RuntimeException('Incomplete bundled history.');
+        }
+        foreach ($versions as $index => $version) {
+            $event = $entry['history'][$index];
+            if ($version['id'] !== $id || $event['id'] !== $id
+                || $event['revision'] !== $version['revision']
+                || ($index && $versions[$index - 1]['revision'] >= $version['revision'])) {
+                throw new RuntimeException('Inconsistent bundled history.');
+            }
+        }
+        $entry['article'] = self::withUrls($row);
+        $entry['versions'] = array_map(self::withUrls(...), $entry['versions']);
+        $entry['digest'] = $digest;
+        return $entry;
     }
 
     public static function hasIllustrationInventory(): bool

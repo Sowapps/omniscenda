@@ -152,6 +152,10 @@ final class PageSearch
         $hits = [];
         foreach ($titles as $id => $titleTokens) {
             $page = $pages[$id];
+            // Every term must occur somewhere in the page or in the title of a parent. Otherwise nothing below can match.
+            if (isset($page['words']) && !array_all($needles, static fn(string $needle): bool => str_contains($page['words'], $needle))) {
+                continue;
+            }
             $title = $page['title'];
             $titleMatches = self::match($titleTokens, $terms, $prefixes);
             $best = null;
@@ -206,6 +210,29 @@ final class PageSearch
         usort($hits, static fn (array $a, array $b): int => $b[0] <=> $a[0]
             ?: strcmp($a[1]['id'], $b[1]['id']));
         return array_column($hits, 1);
+    }
+
+    /** Each different word that a search of this page can meet, once. It only tells which pages cannot answer. */
+    public static function words(array $page, array $pages): string
+    {
+        $texts = [$page['title']];
+        foreach ($page['parents'] ?? [] as $parent) {
+            $texts[] = $pages[$parent['id']]['title'] ?? '';
+        }
+        $collect = static function (array $nodes) use (&$collect, &$texts): void {
+            foreach ($nodes as $node) {
+                $media = $node['media'] ?? [];
+                array_push($texts, $node['heading'] ?? '', self::visibleText($node['text'] ?? ''),
+                    $media['alt'] ?? '', $media['caption'] ?? '', $media['transcript'] ?? '');
+                foreach ($node['items'] ?? [] as $item) {
+                    array_push($texts, $item['title'] ?? '', self::visibleText($item['context'] ?? ''), $item['date'] ?? '', $item['value'] ?? '');
+                }
+                $collect($node['children'] ?? []);
+            }
+        };
+        $collect($page['body']);
+        $texts = array_filter($texts, static fn(mixed $text): bool => is_string($text) || is_int($text) || is_float($text));
+        return implode(' ', array_unique(self::tokens(implode("\n", $texts))));
     }
 
     /** Enrich just the requested slice using the same public edition index as the reader. */

@@ -7,7 +7,6 @@ namespace App\PrivateV1;
 use DateTimeImmutable;
 use FilesystemIterator;
 use InvalidArgumentException;
-use JsonException;
 use RecursiveDirectoryIterator;
 use RecursiveIteratorIterator;
 use RuntimeException;
@@ -15,7 +14,10 @@ use UnexpectedValueException;
 
 final class PageEdition
 {
-    private const VERSION = 1;
+    private const VERSION = 3;
+    // It detects a damaged entry. The slot is already private to the account of the site, so a slower digest would add nothing.
+    public const SEAL = 'xxh128';
+    private const SEAL_LENGTH = 32;
     private const JSON = JSON_THROW_ON_ERROR | JSON_PRESERVE_ZERO_FRACTION;
 
     /**
@@ -38,18 +40,18 @@ final class PageEdition
         self::requirePrivateDirectory($data);
         $directory = StoragePath::editionCache($home);
         $inventories = BundledKnowledge::inventories();
-        $applied = Application::catalogue($home);
-        if (!isset($applied['bundle'])) {
-            $applied['bundle'] = BundledKnowledge::read();
-        }
-        $verifyBundle = static function () use ($inventories, $applied): void {
-            BundledKnowledge::requireUnchanged($inventories, $applied['bundle']);
+        // A visit proves the installed bytes and reads the current decisions. Only a rebuild decodes the whole catalogue.
+        [$seal, $illustrated] = BundledKnowledge::verified();
+        $decisions = Application::decisions($home);
+        $verifyBundle = static function () use ($inventories, $illustrated): void {
+            BundledKnowledge::requireUnchanged($inventories, $illustrated);
         };
-        $projection = hash('sha256', json_encode($applied, self::JSON));
+        $projection = hash('sha256', $seal . "\0" . $decisions);
         $fingerprint = static fn(): string => hash('sha256', self::fingerprint($data, $lang) . $projection);
         // Use the current verified bundle for bytes, never a cached rendition.
-        $issued = PageComposition::issuedFiles($applied['bundle'], substr($lang, 0, 2));
-        $rebuild = static function (?callable $publish = null) use ($data, $fingerprint, $lang, $export, $build, $applied, $issued, $verifyBundle): array {
+        $issued = PageComposition::issuedFiles($illustrated, substr($lang, 0, 2));
+        $rebuild = static function (?callable $publish = null) use ($data, $fingerprint, $lang, $export, $build, $decisions, $issued, $verifyBundle): array {
+            $applied = ['bundle'=>BundledKnowledge::read()] + ($decisions === '' ? [] : json_decode($decisions, true, 64, JSON_THROW_ON_ERROR));
             $store = new Store($data);
             for ($attempt = 0; $attempt < 3; ++$attempt) {
                 [$result, $from, $until] = $store->transaction(static function (array $state) use ($fingerprint, $lang, $export, $build, $applied, $issued, $publish, $verifyBundle): array {
@@ -96,7 +98,7 @@ final class PageEdition
         // One regional slot per family and purpose. The fingerprint still binds the exact tag.
         $slot = $directory . '/' . substr($lang, 0, 2) . (strlen($lang) > 2 ? '-regional' : '')
             . ($export ? '-export' : '-' . $purpose);
-        $path = $slot . '.json';
+        $path = $slot . '.cache';
         $lockPath = $slot . '.lock';
         $lock = self::openPrivateFile($lockPath, create: true);
         if ($lock === null) {
@@ -148,7 +150,7 @@ final class PageEdition
             }
             return $lookup() ?? $rebuild(static function (string $record) use ($path, $usable): void {
                 if ($usable()) {
-                    self::publish($path, hash('sha256', $record) . "\n" . $record);
+                    self::publish($path, hash(self::SEAL, $record) . "\n" . $record);
                 }
             });
         } finally {
@@ -262,11 +264,12 @@ final class PageEdition
                 unset($result['assets'][$url]['bytes']);
             }
         }
-        $record = json_encode(compact('input', 'export', 'from', 'until', 'result'), self::JSON);
-        if (json_decode($record, true, 512, JSON_THROW_ON_ERROR)['result'] !== $result) {
+        $portable = json_encode($result, self::JSON);
+        if (json_decode($portable, true, 512, JSON_THROW_ON_ERROR) !== $result) {
             throw new UnexpectedValueException('The edition builder must return JSON-compatible arrays and scalars.');
         }
-        return $record;
+        // Only arrays and scalars get here. This form reads three times faster than JSON.
+        return serialize(compact('input', 'export', 'from', 'until', 'result'));
     }
 
     private static function cached(string $path, string $input, bool $export): ?array
@@ -280,15 +283,16 @@ final class PageEdition
         } finally {
             fclose($stream);
         }
-        if ($bytes === false || ($bytes[64] ?? '') !== "\n") {
+        if ($bytes === false || ($bytes[self::SEAL_LENGTH] ?? '') !== "\n") {
             return null;
         }
-        $sealed = substr($bytes, 65);
-        if (!hash_equals(hash('sha256', $sealed), substr($bytes, 0, 64))) {
+        $sealed = substr($bytes, self::SEAL_LENGTH + 1);
+        if (!hash_equals(hash(self::SEAL, $sealed), substr($bytes, 0, self::SEAL_LENGTH))) {
             return null;
         }
         try {
-            $record = json_decode($sealed, true, 512, JSON_THROW_ON_ERROR);
+            // No class of the application is ever instantiated from an entry. Any object makes its shape invalid below.
+            $record = @unserialize($sealed, ['allowed_classes' => false]);
             if (!is_array($record)) {
                 return null;
             }
@@ -303,7 +307,7 @@ final class PageEdition
                 return null;
             }
             return self::inWindow(microtime(true), $from, $until) ? $record : null;
-        } catch (JsonException) {
+        } catch (\Throwable) {
             return null;
         }
     }

@@ -42,6 +42,9 @@ final class PageHttp
         ) use ($lang, $export, $page): array {
             $library = PageLibrary::build($state, $lang, $export);
             if (!$export) {
+                foreach ($library['pages'] as $id => $built) {
+                    $library['pages'][$id]['words'] = PageSearch::words($built, $library['pages']);
+                }
                 $library['markdown'] = WikiMarkdown::grants($state, $library['pages'], $lang, $bundle);
                 $library['domains'] = WikiMarkdown::domains($library['markdown']);
                 if ($page) {
