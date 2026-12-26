@@ -22,8 +22,22 @@ function checkReading(bool $ok, string $test): void
 
 WikiMarkdown::checkInstallation();
 $state = BundledKnowledge::includeIn(['catalog'=>['omniscenda'=>ProjectArticle::record()]], []);
-$moon = 'article-914d763e7e371008c1d8bc66';
-$earth = 'article-73f6587bf3db0c986127be53';
+
+/** Any subject with an earlier readable revision and a link to another subject. A new edition of one must not break the check. */
+function sample(array $library, string $locale): array
+{
+    foreach ($library['markdown'] as $id=>$item) {
+        $reading = $id === 'omniscenda' || count($item['revisions']) < 2 ? null : WikiMarkdown::view($library, $id, $locale, 'raw', []);
+        $reached = array_map(static fn(string $url): string => explode('?', $url, 2)[0], $reading['links'] ?? []);
+        foreach ($library['markdown'] as $other=>$_) {
+            if (!in_array($other, [$id, 'omniscenda'], true) && in_array(explode('?', $library['urls'][$other], 2)[0], $reached, true)) {
+                return [$id, $other];
+            }
+        }
+    }
+    throw new RuntimeException('No subject with an earlier revision and a link');
+}
+
 foreach (['fr-ca', 'en-gb'] as $locale) {
     $lang = substr($locale, 0, 2);
     $library = PageLibrary::build($state, $locale, false);
@@ -44,36 +58,49 @@ foreach (['fr-ca', 'en-gb'] as $locale) {
     $view = static fn(array $lib, string $id, array $query = []) =>
         WikiMarkdown::view($lib, $id, $locale, 'raw', $query);
     checkReading($view($library, 'omniscenda')['lang'] === $lang, 'Project language');
-    $luna = $view($library, $moon);
-    checkReading($luna['lang'] === 'fr' && $luna['revision'] === 2, 'Source language');
-    checkReading($view($library, $moon, ['revision'=>1])['source'] !== $luna['source'], 'Earlier document');
-    checkReading($view($library, $moon, ['revision'=>999]) === null, 'Absent document');
-    foreach (['mercure', 'washington-monument'] as $slug) {
-        $id = $library['registry']['bySlug'][$slug];
-        checkReading($view($library, $id, ['revision'=>1]) === null, 'Replaced evidence');
+    [$subject, $destination] = sample($library, $locale);
+    $current = $view($library, $subject);
+    $record = $state['catalog'][$subject];
+    checkReading($current['lang'] === $record['lang'] && $current['revision'] === $record['revision'], 'Source language');
+    $earlier = array_key_first(array_diff_key($library['markdown'][$subject]['revisions'], [$record['revision']=>true]));
+    $first = $view($library, $subject, ['revision'=>$earlier]);
+    checkReading($first !== null && $first['source'] !== $current['source'], 'Earlier document');
+    checkReading($view($library, $subject, ['revision'=>999]) === null, 'Absent document');
+    // Derived from the records alone: a revision that cites a source the current one no longer has stays closed.
+    $replaced = 0;
+    $evidence = static fn(array $row): array => array_map(
+        static fn(array $source): string => json_encode([$source['id'], $source['url'], $source['edition'], $source['locator']]), $row['sources']);
+    foreach ($state['catalogVersions'] as $id => $versions) {
+        foreach ($versions as $old) {
+            if (array_diff($evidence($old), $evidence($state['catalog'][$id])) !== []) {
+                checkReading($view($library, $id, ['revision'=>$old['revision']]) === null, "Replaced evidence of $id");
+                ++$replaced;
+            }
+        }
     }
+    checkReading($replaced > 0, 'No revision with replaced evidence');
     $partial = $library;
-    unset($partial['markdown'][$earth]);
-    checkReading($view($partial, $moon) === null, 'Hidden destination');
+    unset($partial['markdown'][$destination]);
+    checkReading($view($partial, $subject) === null, 'Hidden destination');
     $stale = $library;
-    $stale['markdown'][$moon]['digest'] = str_repeat('0', 64);
-    checkReading($view($stale, $moon) === null, 'Unmatched delivery');
+    $stale['markdown'][$subject]['digest'] = str_repeat('0', 64);
+    checkReading($view($stale, $subject) === null, 'Unmatched delivery');
     $partial = $library['pages'];
-    array_pop($partial[$moon]['technical']['sections']);
-    checkReading(!isset(WikiMarkdown::grants($state, $partial, $locale)[$moon]), 'Partial article');
+    array_pop($partial[$subject]['technical']['sections']);
+    checkReading(!isset(WikiMarkdown::grants($state, $partial, $locale)[$subject]), 'Partial article');
     foreach (['lead','section'] as $passage) {
         $filtered = $library['pages'];
-        $article = &$filtered[$moon]['technical'];
+        $article = &$filtered[$subject]['technical'];
         if ($passage === 'lead') {
             $article['lead'] = 'Visible portion';
         } else {
             $article['sections'][0]['text'] = 'Visible portion';
         }
         unset($article);
-        checkReading(!isset(WikiMarkdown::grants($state, $filtered, $locale)[$moon]), 'Filtered ' . $passage);
+        checkReading(!isset(WikiMarkdown::grants($state, $filtered, $locale)[$subject]), 'Filtered ' . $passage);
     }
     $overlay = $state;
-    $overlay['catalog'][$moon]['allowed'] = false;
-    checkReading(!isset(WikiMarkdown::grants($overlay, $library['pages'], $locale)[$moon]), 'Local override');
+    $overlay['catalog'][$subject]['allowed'] = false;
+    checkReading(!isset(WikiMarkdown::grants($overlay, $library['pages'], $locale)[$subject]), 'Local override');
     echo "$locale verified $total Markdown readings and denial cases.\n";
 }
