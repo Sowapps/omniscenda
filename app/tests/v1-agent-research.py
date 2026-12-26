@@ -459,6 +459,9 @@ class Agent(fixture["StudyFixture"]):
     def test_a_clinical_text_keeps_a_second_reader(self):
         self.exercise("Lac des essais", "new-lake", 0, refuse=True, clinical=True)
 
+    def test_lost_statements_reach_the_writer_and_the_reader(self):
+        self.exercise("Lac des essais", "new-lake", 0, refuse=True, recover=[dict(statement="Asséché il y a 17 300 ans.", revision=1, addresses=["https://a.example.org/lac"])])
+
     def test_a_refusal_of_the_validator_goes_back_to_the_author(self):
         self.exercise("Lac des essais", "new-lake", 0, program=True)
 
@@ -485,7 +488,7 @@ class Agent(fixture["StudyFixture"]):
         with patch.dict(view["turns"][0]["reply"]["lead"], text="Une étude portant sur 9 999 échantillons."), self.assertRaises(Problem):
             approvals(state, view)
 
-    def exercise(self, title, identifier, revision, direct=False, malformed=False, filler=0, refuse=False, clinical=False, program=False):
+    def exercise(self, title, identifier, revision, direct=False, malformed=False, filler=0, refuse=False, clinical=False, program=False, recover=None):
         import v1_rules
         # A ledger opened before the numbered rules goes on with its two opinions.
         legacy = direct or malformed
@@ -498,6 +501,8 @@ class Agent(fixture["StudyFixture"]):
         if clinical:
             import v1_clinical
             study.save(clinical=v1_clinical.standing())
+        if recover:
+            study.save(recover=recover)
         def fake_index(*args):
             if direct:
                 raise research._Refusal("transport-timeout")
@@ -520,6 +525,7 @@ class Agent(fixture["StudyFixture"]):
         study.authorize=lambda:investigate.authorize(self.home,scope)
         def opinion(prompt,schema,model,effort,seconds,*,research,usage,telemetry):
             data,opened=split(prompt)
+            self.assertEqual((data.get("recover"),"recover lists" in data["task"]),(recover,bool(recover)))
             if revision:
                 self.assertIsNotNone(data["original"])
             # The reviewer opens nothing itself and still receives every full cited passage.
@@ -554,6 +560,7 @@ class Agent(fixture["StudyFixture"]):
             if "removed" not in schema["properties"]:
                 return opinion(prompt,schema,*args,**kwargs)
             data,_=split(prompt)
+            self.assertEqual(data.get("recover"),recover)
             self.assertEqual(data["checklist"],["R3 · lead : Préciser le lieu."] if refuse else [])
             # The author reads the rules word for word, and the one the validator found broken.
             self.assertEqual(data["rules"]["R3"],v1_rules.READING["R3"])
@@ -593,7 +600,7 @@ class Agent(fixture["StudyFixture"]):
                 self.assertEqual(len(data["previous"]["sources"]),1)
                 data=json.loads(data["assignment"])
             if revision == 0:
-                self.assertEqual(set(data), {"task","title","rules"} | ({"leads"} if clinical else set()))
+                self.assertEqual(set(data), {"task","title","rules"} | ({"leads"} if clinical else set()) | ({"recover"} if recover else set()))
                 self.assertEqual("R10" in data["rules"],clinical)
                 self.assertIn("Challenge your own text",data["task"])
                 self.assertEqual(data["title"],title)

@@ -228,6 +228,8 @@ class Revision:
         """OS writes, reviews and validates until both opinions agree or a limit stops it."""
         home = self.home()
         study = self.study(home) if home.exists() else None
+        # A study already begun keeps exactly what it was asked.
+        lost = None if study and study["turns"] and "recover" not in study else self.lost()
         if not study or study["phase"] != "published":
             self.progress("preparing")
             prepared = self.investigate(home, "prepare")
@@ -243,7 +245,7 @@ class Revision:
                 self.progress(f'OS at work, {spent["tokens"]:,} tokens so far')
                 done = self.investigate(home, "agent", *(["--review-original"] if self.article["revision"] else []), "--editorial-budget", str(ROUNDS),
                                         *(["--dossier", self.article["dossier"]] if "dossier" in self.article else
-                                          ["--clinical"] if self.clinical() else []),
+                                          ["--clinical"] if self.clinical() else []), *(["--recover", str(lost)] if lost else []),
                                         "--deadline", str(deadline), "--tokens", str(allowance), "--replace-attempt", "any")
                 study = self.study(home)
                 need(study, "OS refused to start: " + done.stderr.strip()[-300:])
@@ -265,6 +267,26 @@ class Revision:
         need(study["editorial"]["status"] == "completed", "both opinions are not recorded")
         self.progress("accepted")
         return home, study
+
+    def lost(self):
+        """Statements of earlier editions that the published one no longer holds. OS brings them back or says why not."""
+        if not self.article["revision"]:
+            return None
+        sys.path.insert(0, str(Path(__file__).resolve().parent))
+        from losses import forgotten
+        path, treated = self.folder / "recover.json", set()
+        # A delivered edition already brought them back, corrected them or said why not. They are asked once.
+        for folder in self.folder.parent.glob(self.article["id"] + "-r*"):
+            if folder != self.folder and (folder / "recover.json").exists() and json.loads((folder / "state.json").read_bytes()).get("delivered"):
+                treated |= {row["statement"] for row in json.loads((folder / "recover.json").read_bytes())}
+        rows = [row for row in forgotten((ROOT / self.record_path()).parent) if row["statement"] not in treated]
+        if len(rows) > 40:
+            self.progress(f"{len(rows) - 40} more earlier statements wait for the next edition")
+            rows = rows[:40]
+        if rows:
+            private(path, rows)
+            self.progress(f"{len(rows)} earlier statement{'s' if len(rows) > 1 else ''} to bring back")
+        return path if rows else None
 
     def current(self, home):
         study = self.study(home)
