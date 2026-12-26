@@ -15,10 +15,12 @@
   "id": "article-4965a7d8cf9ffb7b0f184431",
   "kind": "subject",
   "lang": "fr",
-  "lead": "Dans un ascenseur à traction, le contrepoids est une masse suspendue qui se déplace en sens opposé à la cabine. Il descend lorsque la cabine monte et remonte lorsqu’elle descend.",
+  "lead": "Dans un ascenseur à traction, le contrepoids est une masse suspendue qui se déplace en sens opposé à la cabine. Il descend lorsque la cabine monte et remonte lorsqu’elle descend. Il pèse plus que la cabine vide, car il équilibre aussi une partie de la charge que l’appareil peut transporter. Le moteur compense donc surtout l’écart de poids entre les deux côtés, ainsi que les frottements.",
   "leadRefs": [
     "source-ccdae52c54b2675336d76483",
-    "source-b26eed25f7ef3daa5f7bc8b6"
+    "source-b26eed25f7ef3daa5f7bc8b6",
+    "source-de87cf5bd62dd57a4ddd8ac2",
+    "source-c6a30b3973baeccd059d5247"
   ],
   "policy": {
     "attribution": "Contrepoids",
@@ -30,7 +32,7 @@
   },
   "published": true,
   "relations": [],
-  "revision": 1,
+  "revision": 2,
   "sections": [
     {
       "heading": "Liaison avec la cabine",
@@ -49,6 +51,39 @@
         "source-b26eed25f7ef3daa5f7bc8b6"
       ],
       "text": "Une cabine lourdement chargée est plus lourde que le contrepoids. En descendant, elle entraîne le moteur, qui produit de l’électricité. L’énergie récupérée sert à recharger les accumulateurs."
+    },
+    {
+      "heading": "Choix de la masse",
+      "refs": [
+        "source-c6a30b3973baeccd059d5247",
+        "source-de87cf5bd62dd57a4ddd8ac2",
+        "source-4a77a2ba69f55a3571abb206"
+      ],
+      "text": "La masse du contrepoids se calcule à partir de celle de la cabine et de la charge nominale, c’est-à-dire la charge maximale pour laquelle l’ascenseur est prévu. Une étude sur la surveillance des ascenseurs à traction décrit comme courante la règle suivante : la masse de la cabine, plus environ 50 % de la charge nominale. L’encyclopédie en ligne Encyclopedia.com retient plutôt environ 40 %. Ces valeurs sont des ordres de grandeur et non une règle unique. Une autre étude, consacrée au freinage, indique que les fabricants ne fixent en général qu’une plage pour cette proportion, appelée facteur d’équilibrage. La valeur retenue dépend ensuite de l’installation sur place.\n\nAvec un équilibrage à 50 %, les deux côtés pèsent à peu près autant lorsque la cabine est à moitié chargée. C’est près de cette situation que l’ascenseur fonctionne le mieux, selon la première étude. Quand la cabine est vide, le contrepoids est le côté le plus lourd. Quand elle est pleine, c’est elle qui l’emporte. Comme le nombre de passagers change sans cesse, l’équilibre n’est presque jamais exact et le moteur doit s’adapter à cet écart variable."
+    },
+    {
+      "heading": "Adhérence des câbles sur la poulie",
+      "refs": [
+        "source-4a77a2ba69f55a3571abb206",
+        "source-c6a30b3973baeccd059d5247"
+      ],
+      "text": "Dans un ascenseur à traction, c’est le frottement entre les câbles et les gorges de la poulie motrice, c’est-à-dire les rainures où ils se logent, qui entraîne la cabine et le contrepoids. Tous deux se déplacent verticalement le long de rails de guidage. Le contrepoids ne sert donc pas seulement à alléger le travail du moteur : son poids tend aussi les câbles de son côté de la poulie.\n\nL’adhérence dépend du rapport entre les tensions des deux côtés, du coefficient de frottement et de l’angle sur lequel les câbles entourent la poulie. Même sans perte d’adhérence, les câbles, qui sont élastiques, se décalent très légèrement vers le côté le plus lourd. Ce lent décalage se distingue du glissement franc, qui survient lorsque le frottement ne suffit plus à retenir les câbles."
+    },
+    {
+      "heading": "Effet sur le freinage d’urgence",
+      "refs": [
+        "source-4a77a2ba69f55a3571abb206"
+      ],
+      "text": "Lors d’un arrêt d’urgence, provoqué par exemple par une coupure de courant, les freins de la machine immobilisent d’abord la poulie. Les câbles peuvent encore glisser sur elle avant que le frottement n’arrête la cabine. L’étude consacrée au freinage a modélisé cette phase et comparé ses calculs à des essais.\n\nSelon ses résultats, un contrepoids qui équilibre une plus grande part de la charge a deux effets opposés. La distance de glissement augmente quand la cabine monte à vide, car le contrepoids est alors le côté le plus lourd. Elle diminue quand la cabine descend à pleine charge. Alourdir le contrepoids n’améliore donc pas l’arrêt dans tous les cas. D’autres paramètres comptent également : le glissement diminue si la cabine est plus lourde ou si les câbles entourent la poulie sur un angle plus grand. Ces résultats concernent les machines sans réducteur, arrêtées par leurs propres freins. Ils ne donnent pas une distance d’arrêt valable pour tous les ascenseurs."
+    },
+    {
+      "heading": "Origines et sécurité",
+      "refs": [
+        "source-de87cf5bd62dd57a4ddd8ac2",
+        "source-f8ee0e08073bc90ddcb7c907",
+        "source-c6a30b3973baeccd059d5247"
+      ],
+      "text": "Le principe du contrepoids est plus ancien que l’ascenseur moderne. Encyclopedia.com rapporte, sans certitude, qu’un Français nommé Velayer aurait construit un ascenseur à contrepoids au XVIIe siècle. Le même principe se retrouve dans les anciennes fenêtres à guillotine et dans les horloges de parquet.\n\nD’autres appareils reposaient sur une solution différente : un piston hydraulique poussait la cabine. Ce système était très sûr, mais lent et limité en hauteur. Suspendre la cabine permettait d’aller plus vite, avec le risque d’une rupture du câble. Le contrepoids ne supprime pas ce danger. La réponse est venue d’un mécanisme distinct, inventé en 1853 par l’Américain Elisha Otis, selon Encyclopedia.com : si le câble se détendait, un ressort se coinçait dans les rails de guidage et arrêtait la cabine. Les récits de sa démonstration publique divergent. Encyclopedia.com la situe à Londres, la même année. L’ASME, la société américaine des ingénieurs en mécanique, la place à New York, lors de l’exposition de 1854. Les ascenseurs actuels conservent un dispositif de sécurité qui réagit à une vitesse excessive de la cabine.\n\nLe contrepoids est lui-même une masse mobile dans la gaine, le conduit vertical où circule l’ascenseur. Les textes cités ici ne permettent pas de préciser quelles protections sont exigées autour de lui pour les personnes qui travaillent dans la gaine."
     }
   ],
   "slug": "article-4965a7d8cf9ffb7b0f184431",
@@ -82,6 +117,66 @@
       },
       "title": "Otis · GeN2 Switch · Relevé documentaire du 21 décembre 2026",
       "url": ""
+    },
+    {
+      "edition": "web-9680ce4820251a75 · 2026-12-26 · 5871fc1af981f0ce41b6a4ffa7b886cc93dba5efe6024e1722ad16ad8e54aa98",
+      "id": "source-de87cf5bd62dd57a4ddd8ac2",
+      "locator": "https://www.encyclopedia.com/science/encyclopedias-almanacs-transcripts-and-maps/elevator-0",
+      "policy": {
+        "attribution": "Elevator | Encyclopedia.com · web-9680ce4820251a75 · 2026-12-26 · 5871fc1af981f0ce41b6a4ffa7b886cc93dba5efe6024e1722ad16ad8e54aa98",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Elevator | Encyclopedia.com · web-9680ce4820251a75 · 2026-12-26 · 5871fc1af981f0ce41b6a4ffa7b886cc93dba5efe6024e1722ad16ad8e54aa98",
+      "url": "https://www.encyclopedia.com/science/encyclopedias-almanacs-transcripts-and-maps/elevator-0"
+    },
+    {
+      "edition": "PMC13306880 · 2026-12-26 · da2f53c5a215b257a3903d3d74b9540a5794156d77f108a8c8ff846031a75d5c",
+      "id": "source-c6a30b3973baeccd059d5247",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13306880.1/PMC13306880.1.xml",
+      "policy": {
+        "attribution": "Physics-Informed Neural Network-Based Elevator Degradation Diagnosis and Early Warning · PMC13306880 · 2026-12-26 · da2f53c5a215b257a3903d3d74b9540a5794156d77f108a8c8ff846031a75d5c",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Physics-Informed Neural Network-Based Elevator Degradation Diagnosis and Early Warning · PMC13306880 · 2026-12-26 · da2f53c5a215b257a3903d3d74b9540a5794156d77f108a8c8ff846031a75d5c",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13306880.1/PMC13306880.1.xml"
+    },
+    {
+      "edition": "PMC12103496 · 2026-12-26 · 2fed26b41845cdd403cee6118e3ad36746cdcc23ca060318508e76cdc43bdf59",
+      "id": "source-4a77a2ba69f55a3571abb206",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12103496.1/PMC12103496.1.xml",
+      "policy": {
+        "attribution": "Analysis of motion characteristics and dynamic modeling of traction machine brakes stopping car · PMC12103496 · 2026-12-26 · 2fed26b41845cdd403cee6118e3ad36746cdcc23ca060318508e76cdc43bdf59",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Analysis of motion characteristics and dynamic modeling of traction machine brakes stopping car · PMC12103496 · 2026-12-26 · 2fed26b41845cdd403cee6118e3ad36746cdcc23ca060318508e76cdc43bdf59",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12103496.1/PMC12103496.1.xml"
+    },
+    {
+      "edition": "web-44119b6b50aa8e04 · 2026-12-26 · b75b24836bbdd1a105e4c19a48da11b6f88fecd704d5522329ca07f566ea458d",
+      "id": "source-f8ee0e08073bc90ddcb7c907",
+      "locator": "https://www.asme.org/topics-resources/content/elisha-graves-otis",
+      "policy": {
+        "attribution": "Elisha Graves Otis - ASME · web-44119b6b50aa8e04 · 2026-12-26 · b75b24836bbdd1a105e4c19a48da11b6f88fecd704d5522329ca07f566ea458d",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Elisha Graves Otis - ASME · web-44119b6b50aa8e04 · 2026-12-26 · b75b24836bbdd1a105e4c19a48da11b6f88fecd704d5522329ca07f566ea458d",
+      "url": "https://www.asme.org/topics-resources/content/elisha-graves-otis"
     }
   ],
   "title": "Contrepoids",
