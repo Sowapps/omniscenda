@@ -1,0 +1,193 @@
+{
+  "allowed": true,
+  "facts": [],
+  "id": "article-21379158fd4b927223a49c24",
+  "kind": "subject",
+  "lang": "fr",
+  "lead": "Le français est une langue romane, c'est-à-dire issue du latin parlé. Il s'est formé dans le nord de l'ancienne Gaule, au contact du gaulois puis de la langue germanique des Francs. On le parle comme première langue surtout en France, au Québec, en Belgique et en Suisse occidentale. En Afrique, où vivent désormais la plupart des francophones, il sert le plus souvent de langue seconde ou de langue commune entre des personnes de langues maternelles différentes.\n\nL'Organisation internationale de la Francophonie (OIF), qui réunit des États partageant l'usage ou l'enseignement du français, évalue le nombre de locuteurs à 396 millions dans son rapport de 2026. Ce total comprend les personnes qui ont appris la langue à l'école, et pas seulement celles qui l'ont reçue de leurs parents. En France, le français est la langue officielle inscrite dans la Constitution depuis 1992, mais son usage obligatoire dans les actes de justice remonte à 1539.",
+  "leadRefs": [
+    "source-0d3ed5a39bd88e0990195195",
+    "source-3b108c807301503e1a2b6e2d",
+    "source-297158ab433cc140e052af9e"
+  ],
+  "policy": {
+    "attribution": "Français (langue)",
+    "export": true,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "relations": [],
+  "revision": 1,
+  "sections": [
+    {
+      "heading": "Du latin parlé au français",
+      "refs": [
+        "source-0d3ed5a39bd88e0990195195",
+        "source-3b108c807301503e1a2b6e2d"
+      ],
+      "text": "Le latin dont descend le français n'est pas d'abord celui des grands écrivains, mais le latin dit vulgaire, c'est-à-dire courant, que les soldats romains ont implanté en Gaule. Le gaulois n'a pas disparu aussitôt : il a probablement survécu jusqu'au VIe siècle et a laissé des mots au latin de la région.\n\nLes invasions germaniques, surtout celle des Francs, ont ensuite marqué la prononciation. Selon l'explication rapportée par le linguiste Jean-Claude Chevalier, l'accent franc renforçait une syllabe du mot : les voyelles faibles sont tombées, tandis que les voyelles accentuées se sont dédoublées en diphtongues, deux sons glissant l'un vers l'autre. Cette influence n'a guère dépassé la Loire. Elle aide à comprendre la division entre la langue d'oïl, au nord, ensemble auquel se rattache le français, et la langue d'oc, au sud. L'aristocratie franque est restée bilingue jusqu'au IXe siècle, et Hugues Capet, en 987, est présenté comme le premier roi à ne parler qu'une langue romane.\n\nIl n'existe pas de date de naissance précise. Les Serments de Strasbourg, du IXe siècle, et le texte consacré à sainte Eulalie, daté de 880, comptent parmi les premiers témoins écrits invoqués par les historiens de la langue."
+    },
+    {
+      "heading": "Une origine parisienne discutée",
+      "refs": [
+        "source-0d3ed5a39bd88e0990195195"
+      ],
+      "text": "Pourquoi une variété du Nord est-elle devenue la langue commune ? Au XIXe siècle, le philologue Gaston Paris, spécialiste des textes anciens, voit dans le français le latin vulgaire de Paris et de ses environs, un parler baptisé « francien ». Les érudits de l'époque distinguent autour de lui d'autres dialectes du Nord, comme le normand, le picard et le bourguignon.\n\nLe linguiste Bernard Cerquiglini conteste ce récit dans son livre Une langue orpheline, présenté ici d'après le compte rendu publié par Jean-Claude Chevalier en 2010. Pour lui, l'idée d'un dialecte parisien pur, promis à devenir langue nationale, doit beaucoup au patriotisme des savants, en particulier après la défaite de 1870. Il met plutôt en avant l'écrit. À partir des années 1200, une bourgeoisie qui ne maîtrise pas le latin a besoin de textes, et l'essor du commerce et de la culture favorise une langue écrite homogène, peu marquée par les particularités locales. Il envisage aussi un rôle des cours de Normandie, d'Anjou et d'Angleterre. Chevalier estime que cette dernière proposition n'est « pas invraisemblable », sans la donner pour démontrée. La filiation latine du français n'est donc pas en cause ; le débat porte sur le lieu et la manière dont une forme commune s'est imposée."
+    },
+    {
+      "heading": "Grammaire et écriture",
+      "refs": [
+        "source-3b108c807301503e1a2b6e2d",
+        "source-0d3ed5a39bd88e0990195195"
+      ],
+      "text": "La forme des mots français varie de façon modérée. Les noms changent selon le nombre, singulier ou pluriel. Les adjectifs s'accordent en nombre et en genre, masculin ou féminin, avec le nom. Les verbes varient davantage : leur forme dépend notamment du temps, du mode et de la personne du sujet, et certaines valeurs s'expriment à l'aide d'un auxiliaire, c'est-à-dire d'un verbe d'appui, comme « avoir » dans « elle a chanté ».\n\nL'ancien français possédait une déclinaison à deux cas : la forme du nom pouvait changer selon sa fonction dans la phrase. Aujourd'hui, cette fonction se reconnaît surtout à l'ordre des mots et aux prépositions. Dans « le chien voit le chat », seule la place des noms indique qui voit l'autre. Les pronoms personnels gardent toutefois des formes distinctes, comme « il », « le » et « lui ».\n\nL'écrit note des différences que l'oreille ne perçoit pas toujours. Pour la plupart des noms, le pluriel se prononce comme le singulier, même si l'orthographe les distingue : « chat » et « chats » en sont un exemple. Ce trait ne résume pas la prononciation du français : l'ensemble de ses voyelles et de ses consonnes, ainsi que ses accents régionaux, demanderaient une description à part."
+    },
+    {
+      "heading": "La langue du droit et de l'État",
+      "refs": [
+        "source-364fbf211e6f41c6caf12d6a",
+        "source-de4efe538a83d4eb35881b88",
+        "source-3b108c807301503e1a2b6e2d",
+        "source-0d2e415fb0465832400d3c7f"
+      ],
+      "text": "En août 1539, l'ordonnance de Villers-Cotterêts, un texte royal, impose le français dans les actes de justice et d'administration, à la place du latin. Elle justifie ce choix par les doutes que suscitait le sens des mots latins dans les jugements. Arrêts, enquêtes, contrats et testaments doivent être rédigés et remis aux parties « en langage maternel françois et non autrement ». La règle vise des documents ; elle n'oblige pas la population à parler français chez elle. Selon la Digithèque MJP, un recueil universitaire de textes juridiques, ses articles 110 et 111 en font le plus ancien texte encore en vigueur en France.\n\nSous la Révolution, l'enjeu devient l'unité des citoyens. Dans un rapport destiné à la Convention, l'assemblée qui gouverne alors la République, Grégoire affirme qu'au moins six millions de Français ignorent la langue nationale, surtout dans les campagnes, qu'un nombre égal peut à peine soutenir une conversation suivie et que trois millions au plus la parlent « purement ». Ces nombres sont les estimations d'un partisan de l'uniformité, non les résultats d'un recensement. Il veut faire disparaître les « patois », mot dépréciatif qui désigne ici les parlers locaux, car il juge la langue commune nécessaire à la liberté et à l'égal accès aux fonctions publiques.\n\nLa Constitution fait du français la langue officielle de la République depuis 1992. L'État l'exige dans ses publications, dans les contrats et, sauf exceptions, dans l'enseignement public. Les autres langues n'ont pas disparu pour autant. L'enquête Famille de 1999 a consacré un volet à la pratique et à la transmission des langues régionales, nationales et internationales ; selon l'un de ses concepteurs, aucune étude de cette ampleur n'avait encore été menée en France sur ce sujet."
+    },
+    {
+      "heading": "Compter les francophones",
+      "refs": [
+        "source-297158ab433cc140e052af9e",
+        "source-3b108c807301503e1a2b6e2d"
+      ],
+      "text": "Le nombre de francophones dépend de la définition retenue. L'OIF annonçait 321 millions de locuteurs en 2022. Son rapport de 2026 donne 396 millions, mais la règle de calcul a changé. Une première méthode aboutit à 348 millions. Elle compte tous les locuteurs natifs des pays et régions où le français est langue maternelle et, dans les autres pays où il est officiel ou sert à enseigner, les personnes sachant lire et écrire en français, à partir de 10 ans. La seconde y ajoute, dans des pays du Sud, les enfants de 6 à 9 ans alphabétisés en français. Une partie de la hausse affichée vient donc de cet élargissement, et non de nouveaux locuteurs.\n\nAvec 396 millions, l'OIF place le français au quatrième rang mondial, après l'anglais, le mandarin et l'espagnol. L'encyclopédie Wikipédia, dans sa version anglaise, retient un total plus bas, d'environ 310 millions de locuteurs, et le place au sixième rang. Sur ce total, elle compte environ 74 millions de locuteurs natifs : les personnes qui ont le français pour langue maternelle sont donc bien moins nombreuses que les autres.\n\nPour 2050, l'OIF avance 590 millions de francophones, dont neuf sur dix en Afrique. Wikipédia mentionne une autre projection, de 700 millions. Ce ne sont pas des certitudes : l'OIF lie son résultat au maintien d'un enseignement à grande échelle du français et en français."
+    },
+    {
+      "heading": "Une langue présente sur plusieurs continents",
+      "refs": [
+        "source-3b108c807301503e1a2b6e2d",
+        "source-297158ab433cc140e052af9e",
+        "source-6babd735291cbe77ccb654ce"
+      ],
+      "text": "L'encyclopédie Wikipédia recense 26 pays où le français est langue officielle et une cinquantaine où il compte des locuteurs. Ce statut ne dit pas combien d'habitants le parlent, ni à quelle fréquence.\n\nPrès de 65 % des francophones dénombrés par l'OIF vivent en Afrique. La présence du français sur ce continent est en grande partie un héritage de la colonisation, française dans de nombreux pays et belge en République démocratique du Congo. Il y sert encore souvent à l'administration et à l'école. L'Observatoire de la langue française, qui dépend de l'OIF, prévoyait que la République démocratique du Congo deviendrait en juillet 2026 le premier pays francophone, avec presque 66 millions de locuteurs. Le français y côtoie, comme ailleurs sur le continent, de nombreuses langues africaines. Il devient aussi langue maternelle dans certains milieux urbains, par exemple à Abidjan, Kinshasa ou Libreville. Il n'y a pas un français d'Afrique unique, mais plusieurs, façonnés par le contact avec les langues locales. Certaines formes familières sont difficiles à comprendre pour des francophones d'autres pays, alors que l'écrit reste très proche partout.\n\nLe statut officiel et l'usage réel n'évoluent pas toujours ensemble. Le français a perdu son statut officiel au Mali en 2023, au Burkina Faso en 2024 et au Niger en 2025, mais il reste, selon Wikipédia, une langue importante au Sahel, la région qui borde le sud du Sahara. En Asie, c'est son usage qui a reculé au Viêt Nam, au Laos et au Cambodge, anciennes colonies françaises, au profit des langues locales et de l'anglais. Au Maroc et en Tunisie, il garde un fort prestige sans être la langue première de la majorité. Au Québec, une loi de 2022 réaffirme qu'il est la seule langue officielle de la province et renforce les règles sur les services et l'affichage commercial, face à la pression de l'anglais."
+    },
+    {
+      "heading": "École et numérique",
+      "refs": [
+        "source-297158ab433cc140e052af9e"
+      ],
+      "text": "L'école joue un rôle clé dans la transmission du français. D'après les données de l'OIF rapportées en 2026 par le journal canadien Le Franco, 170 millions d'élèves et d'étudiants suivent leur scolarité en français, tandis qu'environ 51 millions de personnes l'apprennent comme langue étrangère. Les deux situations diffèrent : dans la première, le français sert à enseigner d'autres matières ; dans la seconde, il est lui-même la matière étudiée. Près de 70 % des élèves qui reçoivent un enseignement en français se trouvent en Afrique subsaharienne et dans l'océan Indien. Les intervenants cités par ce journal lient donc la vitalité de la langue à la qualité de l'enseignement, et pas seulement à la croissance de la population.\n\nToujours selon Le Franco, en 2026, le français occupe la quatrième place sur Internet, mais avec une part modeste : 3,5 % des contenus en ligne, contre 24 % pour l'anglais. Un bon classement peut ainsi cacher un écart considérable avec la première langue."
+    }
+  ],
+  "slug": "article-21379158fd4b927223a49c24",
+  "sources": [
+    {
+      "edition": "web-2734df75803676d6 · 2026-12-26 · a0ba77be926a1b97ddde0f7895c3c6162d8832f452729725f679aa4306401022",
+      "id": "source-0d3ed5a39bd88e0990195195",
+      "locator": "https://journals.openedition.org/ml/432",
+      "policy": {
+        "attribution": "La naissance du français · web-2734df75803676d6 · 2026-12-26 · a0ba77be926a1b97ddde0f7895c3c6162d8832f452729725f679aa4306401022",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "La naissance du français · web-2734df75803676d6 · 2026-12-26 · a0ba77be926a1b97ddde0f7895c3c6162d8832f452729725f679aa4306401022",
+      "url": ""
+    },
+    {
+      "edition": "web-5792c1d9f5a42942 · 2026-12-26 · dde6a6a6f31e688489974c35ffefb08080310d2c4488b315c1e3a4686e72c74d",
+      "id": "source-3b108c807301503e1a2b6e2d",
+      "locator": "https://en.wikipedia.org/wiki/French_language",
+      "policy": {
+        "attribution": "French language - Wikipedia · web-5792c1d9f5a42942 · 2026-12-26 · dde6a6a6f31e688489974c35ffefb08080310d2c4488b315c1e3a4686e72c74d",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "French language - Wikipedia · web-5792c1d9f5a42942 · 2026-12-26 · dde6a6a6f31e688489974c35ffefb08080310d2c4488b315c1e3a4686e72c74d",
+      "url": ""
+    },
+    {
+      "edition": "web-cf0402fed9fa6081 · 2026-12-26 · 66eb65c4d8aed2a278cb598006f88757dea546655f0eb29c5f2d7f5b8ce6d5ea",
+      "id": "source-297158ab433cc140e052af9e",
+      "locator": "https://lefranco.ab.ca/francophonie/2026/04/05/francophonie-396-millions-de-locuteurs-une-croissance-portee-par-lafrique/",
+      "policy": {
+        "attribution": "Francophonie : 396 millions de locuteurs, une croissance portée par l’Afrique – Le Franco · web-cf0402fed9fa6081 · 2026-12-26 · 66eb65c4d8aed2a278cb598006f88757dea546655f0eb29c5f2d7f5b8ce6d5ea",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Francophonie : 396 millions de locuteurs, une croissance portée par l’Afrique – Le Franco · web-cf0402fed9fa6081 · 2026-12-26 · 66eb65c4d8aed2a278cb598006f88757dea546655f0eb29c5f2d7f5b8ce6d5ea",
+      "url": ""
+    },
+    {
+      "edition": "web-581180cb3f3f142a · 2026-12-26 · 41026596e105156782b25609ca777ccf316d5735fe0932368e58b96ceb06783d",
+      "id": "source-364fbf211e6f41c6caf12d6a",
+      "locator": "https://mjp.univ-perp.fr/france/1539villers-cotterets.htm",
+      "policy": {
+        "attribution": "Ordonnance Villers-Coterrets, langue française, 1539, France, Digithèque MJP · web-581180cb3f3f142a · 2026-12-26 · 41026596e105156782b25609ca777ccf316d5735fe0932368e58b96ceb06783d",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Ordonnance Villers-Coterrets, langue française, 1539, France, Digithèque MJP · web-581180cb3f3f142a · 2026-12-26 · 41026596e105156782b25609ca777ccf316d5735fe0932368e58b96ceb06783d",
+      "url": ""
+    },
+    {
+      "edition": "web-b34be549e5015625 · 2026-12-26 · 6555beac7b25ebfcb99f1136f875321c7d9a969bfd1debd016115b754847f1e9",
+      "id": "source-de4efe538a83d4eb35881b88",
+      "locator": "https://fr.wikisource.org/wiki/Rapport_Gr%C3%A9goire",
+      "policy": {
+        "attribution": "Rapport sur la nécessité et les moyens d’anéantir les patois et d’universaliser l’usage de la langue française - Wikisource · web-b34be549e5015625 · 2026-12-26 · 6555beac7b25ebfcb99f1136f875321c7d9a969bfd1debd016115b754847f1e9",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Rapport sur la nécessité et les moyens d’anéantir les patois et d’universaliser l’usage de la langue française - Wikisource · web-b34be549e5015625 · 2026-12-26 · 6555beac7b25ebfcb99f1136f875321c7d9a969bfd1debd016115b754847f1e9",
+      "url": ""
+    },
+    {
+      "edition": "web-5f60c17b1f7fc00c · 2026-12-26 · 6404ace07c034740215cadd8bf2c04aa431d102d2adb3c20c74bcf9085d6e46f",
+      "id": "source-0d2e415fb0465832400d3c7f",
+      "locator": "https://books.openedition.org/ined/5892",
+      "policy": {
+        "attribution": "Histoire de familles, histoires familiales - Du public, du privé et de l’intime dans l’enquête Famille 1999 - Ined Éditions · web-5f60c17b1f7fc00c · 2026-12-26 · 6404ace07c034740215cadd8bf2c04aa431d102d2adb3c20c74bcf9085d6e46f",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Histoire de familles, histoires familiales - Du public, du privé et de l’intime dans l’enquête Famille 1999 - Ined Éditions · web-5f60c17b1f7fc00c · 2026-12-26 · 6404ace07c034740215cadd8bf2c04aa431d102d2adb3c20c74bcf9085d6e46f",
+      "url": ""
+    },
+    {
+      "edition": "web-0dc76669563d776d · 2026-12-26 · ef6c3eecd54084dfce794ce4202e2850f7d5b73cc3614b31e31fd4931e916072",
+      "id": "source-6babd735291cbe77ccb654ce",
+      "locator": "https://en.wikipedia.org/wiki/African_French",
+      "policy": {
+        "attribution": "African French - Wikipedia · web-0dc76669563d776d · 2026-12-26 · ef6c3eecd54084dfce794ce4202e2850f7d5b73cc3614b31e31fd4931e916072",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "African French - Wikipedia · web-0dc76669563d776d · 2026-12-26 · ef6c3eecd54084dfce794ce4202e2850f7d5b73cc3614b31e31fd4931e916072",
+      "url": ""
+    }
+  ],
+  "title": "Français (langue)",
+  "type": "Article"
+}
