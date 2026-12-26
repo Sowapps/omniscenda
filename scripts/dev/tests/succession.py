@@ -193,7 +193,7 @@ with tempfile.TemporaryDirectory() as work:
         code,out=terminal(*args)[1]()
         assert code==0,out
         return (Path(work)/'opened').read_text().splitlines()
-    window=['--settings','{"tui":"default"}','--model','opus','--effort','high','--autocompact','1000000','--permission-mode','acceptEdits']
+    window=['--settings','{"tui":"default"}','--remote-control','ADP OS Claude','--model','opus','--effort','high','--autocompact','1000000','--permission-mode','acceptEdits']
     clean='color=unset codex=unset claude=unset'
     # The holder's history is lost: refuse, never continue with an empty conversation.
     code,out=terminal()[1]()
