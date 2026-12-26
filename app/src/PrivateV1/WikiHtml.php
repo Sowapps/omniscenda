@@ -88,7 +88,10 @@ final class WikiHtml
     private const DOMAINS = [
         'architecture'=>'Architecture', 'arts'=>'Arts', 'astronomie'=>'Astronomy', 'geographie'=>'Geography', 'histoire'=>'History',
         'informatique'=>'Computing', 'mathematiques'=>'Mathematics', 'medecine'=>'Medicine', 'philosophie'=>'Philosophy',
-        'physique'=>'Physics', 'techniques'=>'Engineering',
+        'physique'=>'Physics', 'techniques'=>'Engineering', 'eau'=>'Water', 'alimentation'=>'Food', 'climat'=>'Climate',
+        'vivant'=>'Living world', 'societe'=>'Society', 'personnalites'=>'People', 'langues'=>'Languages',
+        'sources-et-preuves'=>'Sources and evidence', 'web'=>'Web', 'intelligence-artificielle'=>'Artificial intelligence',
+        'gestion-des-connaissances'=>'Knowledge management',
     ];
 
     /** Where the texts of the page being rendered are cut. */

@@ -1,7 +1,10 @@
 """Render Markdown navigation for the reference catalogue from validated records."""
 
+import csv
 import posixpath
 from collections import Counter
+from functools import cache
+from pathlib import Path
 
 
 ROOT_PAGE = "README.md"
@@ -32,7 +35,22 @@ def _group_label(slug):
               "mathematiques": "Mathématiques", "geometrie": "Géométrie", "rfc": "RFC",
               "mecanismes": "Mécanismes", "cours-d-eau": "Cours d’eau", "non-classe": "Non classé",
               "medecine": "Médecine"}
-    return labels.get(slug, slug.replace("-", " ").capitalize())
+    return labels.get(slug) or _planned_labels().get(slug) or slug.replace("-", " ").capitalize()
+
+
+@cache
+def _planned_labels():
+    """Names of the domains and topics where planned subjects are placed."""
+    path = Path(__file__).resolve().parents[2] / "app/catalogue/placements.tsv"
+    names = {}
+    if not path.is_file():
+        return names  # An earlier catalogue has no planned places.
+    with path.open(encoding="utf-8", newline="") as stream:
+        for row in csv.DictReader(stream, delimiter="\t", strict=True):
+            domain, topic = row["placement"].split("/")
+            names[domain] = row["domain_fr"]
+            names.setdefault(topic, row["topic_fr"])
+    return names
 
 
 def article_page(article, document, navigation, current_sources, extra):
