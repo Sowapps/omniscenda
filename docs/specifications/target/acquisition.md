@@ -75,6 +75,7 @@ On 26 December 2026 the operator found whole passages shown as one block and ask
 - Every reading view, history and Markdown included, shows short blocks and names a source in words.
 - OS creates any subject of the programme from its title alone, places it in the catalogue and refuses a subject already published.
 - OS takes the next missing subjects by itself within the number and the volume the operator grants, and one refusal never stops the others.
+- A knowledge that OS completes keeps its illustration whenever it still suits the text. Nothing a reader had disappears: a program compares before and after, and a loss is restored or stops the delivery.
 - No check may expect one published knowledge to stay at a given revision.
 - Lay out each new knowledge in the command that publishes it. A layout never refuses an accepted knowledge and adds one minute at most.
 - The supervisor looks at the rendered pages as a human reader after each delivery that changes them.
