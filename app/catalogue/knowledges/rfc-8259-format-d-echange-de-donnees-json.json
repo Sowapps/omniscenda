@@ -16,10 +16,11 @@
     "id": "article-193c00f45532401b6857855a",
     "kind": "subject",
     "lang": "fr",
-    "lead": "La RFC 8259 définit la syntaxe de JSON, un format textuel d’échange de données indépendant du langage de programmation. Cette édition remplace la RFC 7159, corrige des erreurs et précise les conditions d’interopérabilité.",
+    "lead": "La RFC 8259 définit la syntaxe de JSON, un format textuel d’échange de données indépendant du langage de programmation. Cette édition remplace la RFC 7159, corrige des erreurs et précise les conditions d’interopérabilité. Le numéro d’une RFC désigne un document précis, dont le texte reste inchangé après publication : les révisions paraissent dans de nouvelles RFC.",
     "leadRefs": [
       "source-480a85d515745bf72889e9b8",
-      "source-ab067dc8a3c4c255799669b7"
+      "source-ab067dc8a3c4c255799669b7",
+      "source-51f72e9b44dc5562d12d4c9a"
     ],
     "policy": {
       "attribution": "RFC 8259 Format d’échange de données JSON",
@@ -31,7 +32,7 @@
     },
     "published": true,
     "relations": [],
-    "revision": 2,
+    "revision": 3,
     "sections": [
       {
         "heading": "Une valeur au niveau racine",
@@ -66,6 +67,36 @@
           "source-35d6e8643c7da238b41a6aa6"
         ],
         "text": "Les noms d’un objet devraient être uniques. Selon l’analyseur, un doublon peut entraîner un rejet ou être interprété différemment, par exemple en conservant la dernière valeur. Les analyseurs peuvent limiter la taille du texte, la profondeur d’imbrication, la longueur des chaînes ainsi que la plage et la précision des nombres. Les entiers de −(2^53−1) à 2^53−1 sont représentables exactement en binary64. Un nombre comme 1E400 peut dépasser la plage prise en charge."
+      },
+      {
+        "heading": "Distinction avec JavaScript",
+        "refs": [
+          "source-fb11aa1c1278cb3dabeb0865"
+        ],
+        "text": "Malgré son nom, JSON n’accepte pas toutes les constructions de JavaScript. Les commentaires et la valeur undefined, par exemple, ne font pas partie de sa syntaxe. Un texte qui ressemble à un fragment de code JavaScript n’est donc pas nécessairement un texte JSON valide."
+      },
+      {
+        "heading": "Lecture et production du texte",
+        "refs": [
+          "source-fb11aa1c1278cb3dabeb0865",
+          "source-907e78ef667dece6cf2e74fd"
+        ],
+        "text": "En JavaScript, sans fonction de transformation, JSON.parse lit un texte JSON valide et renvoie la valeur JavaScript qu’il représente. L’application peut fournir une fonction pour modifier cette valeur avant qu’elle soit renvoyée. À l’inverse, JSON.stringify sert à produire un texte JSON à partir d’une valeur JavaScript. Ces méthodes appartiennent au langage JavaScript : elles ne font pas partie de la syntaxe du format."
+      },
+      {
+        "heading": "Conventions entre applications",
+        "refs": [
+          "source-fb11aa1c1278cb3dabeb0865",
+          "source-907e78ef667dece6cf2e74fd"
+        ],
+        "text": "Pour transmettre une donnée dont le type n’a pas d’équivalent direct dans le format, une application peut choisir de la représenter par une chaîne. Sans transformation à la lecture, l’analyse du texte restitue une chaîne, et non le type d’origine : c’est à l’application destinataire de l’interpréter selon la convention retenue pour l’échange."
+      },
+      {
+        "heading": "Portée du complément",
+        "refs": [
+          "source-fb11aa1c1278cb3dabeb0865"
+        ],
+        "text": "La grammaire de JSON décrit les textes valides. Le rapport normatif entre la RFC et la spécification Ecma n’est pas établi dans ce complément. Les conditions d’emploi du type de média enregistré pour JSON n’y sont pas précisées non plus."
       }
     ],
     "slug": "article-193c00f45532401b6857855a",
@@ -114,6 +145,51 @@
         },
         "title": "RFC Editor · RFC 8259 · Relevé documentaire du 22 décembre 2026",
         "url": ""
+      },
+      {
+        "edition": "web-4865cf330ed6fa9c · 2026-12-26 · b821b713ba458f33320459bc890ccc0772a0b922b2732ad505da92ee087b16c5",
+        "id": "source-51f72e9b44dc5562d12d4c9a",
+        "locator": "https://www.rfc-editor.org/series/rfc/",
+        "policy": {
+          "attribution": "Expand sidebar · web-4865cf330ed6fa9c · 2026-12-26 · b821b713ba458f33320459bc890ccc0772a0b922b2732ad505da92ee087b16c5",
+          "export": true,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "Expand sidebar · web-4865cf330ed6fa9c · 2026-12-26 · b821b713ba458f33320459bc890ccc0772a0b922b2732ad505da92ee087b16c5",
+        "url": "https://www.rfc-editor.org/series/rfc/"
+      },
+      {
+        "edition": "web-71a92278e62aee50 · 2026-12-26 · f7f9875ea0e9ada0867dc9edf3d4b627e0721530506a1e5057c5d61d14edec97",
+        "id": "source-fb11aa1c1278cb3dabeb0865",
+        "locator": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/JSON",
+        "policy": {
+          "attribution": "Mozilla · web-71a92278e62aee50 · 2026-12-26 · f7f9875ea0e9ada0867dc9edf3d4b627e0721530506a1e5057c5d61d14edec97",
+          "export": true,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "Mozilla · web-71a92278e62aee50 · 2026-12-26 · f7f9875ea0e9ada0867dc9edf3d4b627e0721530506a1e5057c5d61d14edec97",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/JSON"
+      },
+      {
+        "edition": "web-8f8659e47c027d9b · 2026-12-26 · 8256f6d942f22c91e442e9ce96f9537d3b86ddbad82f4b8fd100db93d3289dcd",
+        "id": "source-907e78ef667dece6cf2e74fd",
+        "locator": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/JSON/parse",
+        "policy": {
+          "attribution": "Mozilla · web-8f8659e47c027d9b · 2026-12-26 · 8256f6d942f22c91e442e9ce96f9537d3b86ddbad82f4b8fd100db93d3289dcd",
+          "export": true,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "Mozilla · web-8f8659e47c027d9b · 2026-12-26 · 8256f6d942f22c91e442e9ce96f9537d3b86ddbad82f4b8fd100db93d3289dcd",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/JSON/parse"
       }
     ],
     "title": "RFC 8259 Format d’échange de données JSON",
@@ -132,6 +208,12 @@
       "id": "article-193c00f45532401b6857855a",
       "op": "correct",
       "revision": 2
+    },
+    {
+      "at": "2026-12-26T10:10:40+00:00",
+      "id": "article-193c00f45532401b6857855a",
+      "op": "correct",
+      "revision": 3
     }
   ],
   "versions": [
@@ -218,6 +300,127 @@
             "revoked": false
           },
           "title": "RFC Editor (IETF) — The JavaScript Object Notation (JSON) Data Interchange Format · Relevé documentaire du 21 décembre 2026",
+          "url": ""
+        }
+      ],
+      "title": "RFC 8259 Format d’échange de données JSON",
+      "type": "Spécification Internet",
+      "variants": {}
+    },
+    {
+      "allowed": true,
+      "facts": [
+        {
+          "id": "measure",
+          "label": "Date de publication",
+          "reason": "",
+          "refs": [
+            "source-480a85d515745bf72889e9b8"
+          ],
+          "status": "documented",
+          "value": "décembre 2017"
+        }
+      ],
+      "id": "article-193c00f45532401b6857855a",
+      "kind": "subject",
+      "lang": "fr",
+      "lead": "La RFC 8259 définit la syntaxe de JSON, un format textuel d’échange de données indépendant du langage de programmation. Cette édition remplace la RFC 7159, corrige des erreurs et précise les conditions d’interopérabilité.",
+      "leadRefs": [
+        "source-480a85d515745bf72889e9b8",
+        "source-ab067dc8a3c4c255799669b7"
+      ],
+      "policy": {
+        "attribution": "RFC 8259 Format d’échange de données JSON",
+        "export": false,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "published": true,
+      "relations": [],
+      "revision": 2,
+      "sections": [
+        {
+          "heading": "Une valeur au niveau racine",
+          "id": "sec-1",
+          "refs": [
+            "source-480a85d515745bf72889e9b8",
+            "source-ab067dc8a3c4c255799669b7"
+          ],
+          "text": "Un texte JSON représente une valeur, qui peut être un objet, un tableau ou une valeur scalaire. Le document montre ainsi que le booléen true peut constituer à lui seul un texte JSON valide."
+        },
+        {
+          "heading": "Encodage des échanges ouverts",
+          "id": "sec-2",
+          "refs": [
+            "source-480a85d515745bf72889e9b8",
+            "source-ab067dc8a3c4c255799669b7"
+          ],
+          "text": "Les échanges entre systèmes qui ne font pas partie d’un écosystème fermé utilisent UTF-8, défini par la RFC 3629. Cette exigence d’encodage figure parmi les changements apportés à la RFC 7159."
+        },
+        {
+          "heading": "Objets, tableaux et valeurs",
+          "id": "sec-3",
+          "refs": [
+            "source-35d6e8643c7da238b41a6aa6"
+          ],
+          "text": "Un objet, délimité par des accolades, associe des noms de type chaîne à des valeurs. Deux-points séparent chaque nom de sa valeur, et une virgule sépare les membres. Entre crochets, un tableau contient une suite ordonnée de valeurs séparées par des virgules. Les valeurs scalaires sont les chaînes, les nombres, true, false et null. Dans une chaîne entre guillemets doubles, il faut échapper les guillemets doubles, les barres obliques inverses et les caractères de contrôle."
+        },
+        {
+          "heading": "Limites de lecture",
+          "id": "sec-4",
+          "refs": [
+            "source-35d6e8643c7da238b41a6aa6"
+          ],
+          "text": "Les noms d’un objet devraient être uniques. Selon l’analyseur, un doublon peut entraîner un rejet ou être interprété différemment, par exemple en conservant la dernière valeur. Les analyseurs peuvent limiter la taille du texte, la profondeur d’imbrication, la longueur des chaînes ainsi que la plage et la précision des nombres. Les entiers de −(2^53−1) à 2^53−1 sont représentables exactement en binary64. Un nombre comme 1E400 peut dépasser la plage prise en charge."
+        }
+      ],
+      "slug": "article-193c00f45532401b6857855a",
+      "sources": [
+        {
+          "edition": "Relevé documentaire du 21 décembre 2026",
+          "id": "source-480a85d515745bf72889e9b8",
+          "locator": "https://www.rfc-editor.org/rfc/rfc8259.txt — En-tête, résumé, §§ 1.3, 2–3 et 13",
+          "policy": {
+            "attribution": "RFC Editor (IETF) — The JavaScript Object Notation (JSON) Data Interchange Format · Relevé documentaire du 21 décembre 2026",
+            "export": false,
+            "quote": false,
+            "read": true,
+            "reference": true,
+            "revoked": false
+          },
+          "title": "RFC Editor (IETF) — The JavaScript Object Notation (JSON) Data Interchange Format · Relevé documentaire du 21 décembre 2026",
+          "url": ""
+        },
+        {
+          "edition": "Relevé documentaire du 21 décembre 2026",
+          "id": "source-ab067dc8a3c4c255799669b7",
+          "locator": "https://www.rfc-editor.org/rfc/rfc8259.txt — §§ 8.1 et 14.1, entrée RFC3629, et annexe A",
+          "policy": {
+            "attribution": "RFC Editor (IETF) — The JavaScript Object Notation (JSON) Data Interchange Format · Relevé documentaire du 21 décembre 2026",
+            "export": false,
+            "quote": false,
+            "read": true,
+            "reference": true,
+            "revoked": false
+          },
+          "title": "RFC Editor (IETF) — The JavaScript Object Notation (JSON) Data Interchange Format · Relevé documentaire du 21 décembre 2026",
+          "url": ""
+        },
+        {
+          "edition": "Relevé documentaire du 22 décembre 2026",
+          "id": "source-35d6e8643c7da238b41a6aa6",
+          "locator": "https://www.rfc-editor.org/rfc/rfc8259.html — Sections 3 à 7 et 9, syntaxe et limites",
+          "policy": {
+            "attribution": "RFC Editor · RFC 8259 · Relevé documentaire du 22 décembre 2026",
+            "export": false,
+            "quote": false,
+            "read": true,
+            "reference": true,
+            "revoked": false
+          },
+          "title": "RFC Editor · RFC 8259 · Relevé documentaire du 22 décembre 2026",
           "url": ""
         }
       ],
