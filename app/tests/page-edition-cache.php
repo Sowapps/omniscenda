@@ -148,8 +148,8 @@ namespace {
         };
         $directory = StoragePath::editionCache($home);
         check($directory !== null, 'Expected a private cache in the fixture.');
-        $slot = "$directory/en-read.json";
-        $exportSlot = "$directory/en-export.json";
+        $slot = "$directory/en-read.cache";
+        $exportSlot = "$directory/en-export.cache";
         $lock = "$directory/en-read.lock";
         $coldTime = hrtime(true);
         $cold = $read();
@@ -177,12 +177,14 @@ namespace {
         });
 
         $run('missing and corrupt entries', static function () use ($slot, $read, $cold, $before, &$count): void {
-            $envelope = json_decode(substr($before, 65), true, flags: JSON_THROW_ON_ERROR);
+            $envelope = unserialize(explode("\n", $before, 2)[1], ['allowed_classes'=>false]);
             $envelope['result']['assets'] = 'Invalid assets';
-            $wrongShape = json_encode($envelope, JSON_THROW_ON_ERROR);
+            $wrongShape = serialize($envelope);
+            $envelope['result'] = new ArrayObject(['assets'=>[]]);
+            $object = serialize($envelope);
             unlink($slot);
-            foreach ([null, 'truncated', str_repeat('0', 64) . "\n{}", hash('sha256', '{') . "\n{",
-                hash('sha256', 'null') . "\nnull", hash('sha256', $wrongShape) . "\n" . $wrongShape] as $bytes) {
+            foreach ([null, 'truncated', str_repeat('0', 32) . "\n{}", hash(PageEdition::SEAL, '{') . "\n{", substr_replace($before, 'x', -9, 1),
+                hash(PageEdition::SEAL, 'N;') . "\nN;", hash(PageEdition::SEAL, $object) . "\n" . $object, hash(PageEdition::SEAL, $wrongShape) . "\n" . $wrongShape] as $bytes) {
                 if ($bytes !== null) {
                     file_put_contents($slot, $bytes);
                 }
@@ -190,6 +192,33 @@ namespace {
                 check($read() === $cold && $count === $previous + 1, 'Missing or corrupt slot must rebuild.');
                 check($read() === $cold && $count === $previous + 1, 'Rebuilt slot must be reusable.');
             }
+        });
+
+        $run('installed bytes stay proved on a warm visit', static function () use ($catalogue, $id, $bundle, $read, $cold, &$count): void {
+            $previous = $count;
+            check($read() === $cold && $count === $previous, 'The slot must be warm.');
+            $inventory = file_get_contents("$catalogue/knowledges.sha256");
+            $changed = str_replace('Lead for', 'Leaf for', $bundle);
+            foreach ([[$changed, $inventory], [$bundle, str_replace('article-', 'article_', $inventory)], [null, $inventory]] as [$bytes, $listed]) {
+                $bytes === null ? unlink("$catalogue/knowledges/$id.json") : file_put_contents("$catalogue/knowledges/$id.json", $bytes);
+                file_put_contents("$catalogue/knowledges.sha256", $listed);
+                try {
+                    $read();
+                    $refused = false;
+                } catch (RuntimeException) {
+                    $refused = true;
+                }
+                check($refused, 'Bytes that differ from the inventory must never be served, even from the cache.');
+            }
+            // A consistent new delivery is another catalogue: the slot is not reused.
+            file_put_contents("$catalogue/knowledges/$id.json", $changed);
+            file_put_contents("$catalogue/knowledges.sha256", hash('sha256', $changed) . "  $id.json\n");
+            $previous = $count;
+            $read();
+            check($count === $previous + 1, 'A new delivery must rebuild.');
+            file_put_contents("$catalogue/knowledges/$id.json", $bundle);
+            file_put_contents("$catalogue/knowledges.sha256", $inventory);
+            check($read() === $cold, 'The first catalogue must read as before.');
         });
 
         $run('over-permissive cache file', static function () use ($slot, $read, $cold, &$count): void {
