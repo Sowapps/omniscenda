@@ -72,6 +72,18 @@ class Connector(unittest.TestCase):
         study.tokens=1_100_000
         study.state["editorial"]["retired"][0]["rejection"]="author-rejected"
         self.assertEqual(exhausted(study,2),"token-limit")
+        # A costly correction does not price a reading. The readings already measured do, with a margin.
+        study=SimpleNamespace(state=dict(turns=[done(130_000)],editorial=dict(steps=[dict(role="reviewer",turns=[done(60_000)]),
+                              dict(role="author",turns=[done(200_000)]),dict(role="validator",turns=[])])),tokens=570_000)
+        self.assertIsNone(exhausted(study,2,reading=True))
+        self.assertEqual((exhausted(study,2),exhausted(study,1)),("token-limit","token-limit"))
+        study.tokens=569_999
+        self.assertEqual(exhausted(study,2,reading=True),"token-limit")
+        # Without a measured reading the usual price applies. A lost measure stays prudent.
+        study.tokens,study.state["editorial"]["steps"][0]["turns"]=570_000,[]
+        self.assertEqual(exhausted(study,2,reading=True),"token-limit")
+        study.state["editorial"]["steps"][0]["turns"]=[dict(status="failed",usage=dict(requests=1))]
+        self.assertEqual(exhausted(study,1,reading=True),"token-limit")
         # A refusal with a blank heading stands. An approval with one does not.
         prompt,schema="p",dict(properties=dict(parts=dict(properties=dict(lead={}))))
         for decision, requests, expected in (("revise",["Corriger la date."],True),("approve",[],False),("revise",[" "],False)):

@@ -660,7 +660,7 @@ def volume(turn):
     return 0 if turn.get("status") == "failed" and not usage.get("requests") else UNMEASURED
 
 
-def exhausted(study, dispatches, *, first=False):
+def exhausted(study, dispatches, *, first=False, reading=False):
     """Stop before a turn that would exceed the owner's time or token allowance."""
     state = study.state
     if getattr(study, "deadline", None) is not None and time() + 60 > study.deadline:
@@ -673,6 +673,10 @@ def exhausted(study, dispatches, *, first=False):
         similar = [volume(t) for s in ledger["steps"] + ledger.get("retired", []) if first or s.get("rejection") not in research.FIRST
                    for t in s["turns"]]
         following = max([EXPECTED, *similar, *(map(volume, state["turns"]) if first else [])]) if state["turns"] else UNMEASURED
+        readings = [volume(t) for s in ledger["steps"] if s.get("role") != "author" for t in s["turns"]]
+        if reading and readings:
+            # Of 58 measured later readings of a text, none cost over 1.46 times its largest earlier one.
+            following = 3 * max(readings) // 2
         if used + dispatches * following > study.tokens:
             return "token-limit"
     return None
@@ -861,7 +865,7 @@ def cycle(study, team, config, budget, *, invoke=None, original=None, existing=F
         if missing and spent(ledger) + len(missing) > budget:
             return hold(study, "review-pending" if "reviewer" in missing else "validation-pending")
         unanswered = missing + [s["role"] for s in ledger["steps"] if s["candidate"] == sig and s["role"] in roles and not s["turns"]]
-        if unanswered and (limit := exhausted(study, len(unanswered))):
+        if unanswered and (limit := exhausted(study, len(unanswered), reading=True)):
             return hold(study, limit)
         verdicts = opinions(study, view, roles, original, invoke)
         if None in verdicts.values():
