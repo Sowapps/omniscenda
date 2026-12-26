@@ -530,6 +530,10 @@ figcaption small { display: block; color: var(--muted); }
 .metadata > div { min-inline-size: 0; }
 .metadata dt { font-weight: 700; }
 .metadata dd { color: var(--prose); margin: 0; }
+.source-name { font-weight: 700; }
+.identifiers { margin-block: .35rem .6rem; color: var(--muted); font-size: .88rem; }
+.identifiers > summary { inline-size: fit-content; padding-block: .3rem; font-weight: 400; }
+.identifiers code { font-family: ui-monospace, monospace; }
 
 @media (min-width: 62rem) {
   .article-layout:has(.outline) { grid-template-columns: minmax(12rem, 17rem) minmax(0, 1fr); align-items: start; }

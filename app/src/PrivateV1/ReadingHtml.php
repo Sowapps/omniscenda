@@ -50,7 +50,8 @@ final class ReadingHtml
                 $text = preg_match('~\A/(?:fr|en)/wiki/[^\x00-\x20\x7f\\\\]+\z~D', $url) === 1
                     ? '<a href="' . self::escape($url) . '"' . $attributes . '>' . $label . '</a>'
                     : '<span' . $attributes . '>' . $label . '</span>';
-                $sources = implode(' · ', array_map(self::escape(...), array_column($evidence['sources'], 'title')));
+                $sources = implode(' · ', array_map(static fn(array $source): string =>
+                    self::escape(SourceName::split($source['title'], $source['url'] ?? '')['name']), $evidence['sources']));
                 $html .= '<li>' . $text . ' <span class="context" lang="und">(' . $sources . ')</span>'
                     . self::measurementConditions($evidence['conditions'] ?? [], $lang) . '</li>';
             }
@@ -95,6 +96,11 @@ final class ReadingHtml
         $fr = str_starts_with($language, 'fr');
         $titleLang = $data['titleLang'] ?? ($kind === 'history' && $data['to'] === $data['current']
             ? ($data['article']['languages']['title']['lang'] ?? null) : null);
+        if ($kind !== 'history') {
+            $name = SourceName::split($data['title'], $data['url'] ?? '');
+            $data['attribution'] = $data['attribution'] === $data['title'] ? '' : $data['attribution'];
+            $data['title'] = $name['name'];
+        }
         $heading = $kind === 'history' ? ($fr ? 'Historique' : 'History')
             : ($fr ? 'Édition et citations' : 'Edition and citations');
         return '<article><header class="article-header"><span class="context">' . $heading
@@ -170,15 +176,14 @@ final class ReadingHtml
             }
         }
         $leadLang = $row['languages']['lead']['lang'] ?? $row['lang'] ?? null;
+        $layouts = TextLayout::read([$data['id']]);
         $html .= '<h2>' . ($fr ? 'Aperçu de la version ' : 'Preview of version ') . $data['to'] . '</h2>'
-            . '<p' . self::language($leadLang) . '>' . self::escape($row['lead']) . '</p>'
-            . self::note($leadLang, $language);
+            . self::passage($row['lead'], $leadLang, $layouts) . self::note($leadLang, $language);
         foreach ($row['sections'] as $part) {
             $heading = $part['headingLang'] ?? $row['lang'] ?? null;
             $text = $part['textLang'] ?? $row['lang'] ?? null;
             $html .= '<h3' . self::language($heading) . '>' . self::escape($part['heading']) . '</h3>'
-                . self::note($heading, $language) . '<p' . self::language($text) . '>'
-                . self::escape(preg_replace('/\[([^\]]+)\]\([^)]+\)/u', '$1', $part['text'])) . '</p>'
+                . self::note($heading, $language) . self::passage($part['text'], $text, $layouts)
                 . ($text === $heading ? '' : self::note($text, $language));
         }
         $html .= self::previewFacts($row, $urls, $fr);
@@ -209,6 +214,19 @@ final class ReadingHtml
                 }
             }
             $html .= '</ul>';
+        }
+        return $html;
+    }
+
+    /** The same paragraphs and lists as the page, without its links. */
+    private static function passage(string $text, ?string $lang, array $layouts): string
+    {
+        $html = '';
+        foreach ($text === '' ? [] : TextLayout::blocks($text, $layouts) as [$kind, $pieces]) {
+            $pieces = array_map(static fn(string $piece): string =>
+                self::escape(preg_replace('/\[([^\]]+)\]\([^)]+\)/u', '$1', $kind === 'ul' ? TextLayout::item($piece) : $piece)), $pieces);
+            $html .= $kind === 'ul' ? '<ul class="prose"' . self::language($lang) . '><li>' . implode('</li><li>', $pieces) . '</li></ul>'
+                : '<p class="prose"' . self::language($lang) . '>' . $pieces[0] . '</p>';
         }
         return $html;
     }
@@ -277,7 +295,7 @@ final class ReadingHtml
 
     private static function source(array $data, array $urls, bool $fr, string $language): string
     {
-        $html = '<p>' . self::escape($data['attribution']) . '</p>';
+        $html = $data['attribution'] === '' ? '' : '<p>' . self::escape($data['attribution']) . '</p>';
         if (preg_match('~^https?://~i', $data['url']) && filter_var($data['url'], FILTER_VALIDATE_URL)) {
             $html .= '<p>' . self::link($data['url'], $fr ? 'Consulter l’original' : 'Open the original') . '</p>';
         }
