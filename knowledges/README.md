@@ -11,6 +11,7 @@
 - [Géographie](navigation/geographie/README.md)
 - [Histoire](navigation/histoire/README.md)
 - [Informatique](navigation/informatique/README.md)
+- [Intelligence artificielle](navigation/intelligence-artificielle/README.md)
 - [Mathématiques](navigation/mathematiques/README.md)
 - [Médecine](navigation/medecine/README.md)
 - [Philosophie](navigation/philosophie/README.md)
