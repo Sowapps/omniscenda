@@ -1,6 +1,6 @@
 # Accord de Paris sur le climat
 
-[Catalogue](../../../../../README.md) · [Climat](../../../../../navigation/climat/README.md) · [Accords](../../../../../navigation/climat/accords.md)
+Archive du dépôt · Version 1 · [Version actuelle](../../README.md)
 
 L’Accord de Paris sur le climat est un traité international qui organise la réponse collective au changement climatique. Le 12 décembre 2015, lors de la conférence des Nations unies sur le climat réunie dans l’agglomération parisienne, les 195 États participants et l’Union européenne ont adopté le texte par consensus. L’accord est entré en vigueur le 4 novembre 2016. Il vise à maintenir la hausse de la température moyenne mondiale nettement en dessous de 2 °C par rapport aux niveaux préindustriels et à poursuivre les efforts pour la limiter à 1,5 °C. Il couvre la réduction des émissions, l’adaptation aux effets du changement climatique et le financement de ces actions. 〔1, 2〕
 
@@ -30,8 +30,3 @@ Pour apprécier l’écart entre les engagements nationaux et les réductions n�
 2. Paris Agreement - Wikisource, the free online library · web-f8423447ac16c188 · 2026-12-26 · 98c70bca44a2a046ccaf3d2e4801df4530f98a3a3a2d2416f43976c6224b600b — https://en.wikisource.org/wiki/Paris\_Agreement
 3. Aligning climate scenarios to emissions inventories shifts global benchmarks · PMC10700135 · 2026-12-26 · 1560cb144e4879204f141e0bdb5d18f55736bda37a68c063067f198bf88a0e97 — https://pmc-oa-opendata.s3.amazonaws.com/PMC10700135.1/PMC10700135.1.xml
 4. Global up-to date emissions using the EDGAR Fast-Track methodology · PMC12267624 · 2026-12-26 · 2b7c60a83b3eab0296866d2e4a9f72336a5fb5eab67e5c66b1024484daf93d88 — https://pmc-oa-opendata.s3.amazonaws.com/PMC12267624.1/PMC12267624.1.xml
-
-## Versions et données
-
-- [Fiche structurée (JSON)](record.json)
-- [Historique (JSON)](history.json)
