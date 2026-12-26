@@ -1473,6 +1473,16 @@
       ]
     ],
     [
+      "rotation-des-cultures",
+      "article-e243d7032b8896bb547845cf",
+      "article-e243d7032b8896bb547845cf.json",
+      [
+        "article",
+        "history",
+        "versions"
+      ]
+    ],
+    [
       "saturne",
       "article-3d989b659ee06d6d46f38b81",
       "saturne.json",
@@ -2131,6 +2141,7 @@
     "article-dc0488ddac2383facbe89801": "techniques/mecanismes",
     "article-dfd0ad11778d71ce624f9c42": "informatique/reseaux-informatiques",
     "article-e09e438f6065c1da0bfde11d": "informatique/formats",
+    "article-e243d7032b8896bb547845cf": "alimentation/agronomie",
     "article-e2ca50bf8111e515c35ddd99": "histoire/actes-juridiques",
     "article-e4dc80e549e53d0fa14e148b": "techniques/instruments",
     "article-e5afaffd0551d0afc7bc01d5": "philosophie/epistemologie",
