@@ -13,6 +13,16 @@
       ]
     ],
     [
+      "albedo",
+      "article-d5398e44340cbcb0d1def7da",
+      "article-d5398e44340cbcb0d1def7da.json",
+      [
+        "article",
+        "history",
+        "versions"
+      ]
+    ],
+    [
       "apprentissage-automatique",
       "article-f4895000f177729e710b434f",
       "article-f4895000f177729e710b434f.json",
@@ -1959,6 +1969,7 @@
     "article-cf23ca5c975f29b778f09905": "philosophie/epistemologie",
     "article-d2ca3f49d7e88024bce20504": "histoire/actes-juridiques",
     "article-d4189714bdffa764b63caee9": "architecture/batiments-et-tours",
+    "article-d5398e44340cbcb0d1def7da": "climat/systeme-climatique",
     "article-d59be30cffdba544003b604b": "climat/energie",
     "article-d7e33e2f913fde54eec1c8e9": "histoire/discours-et-programmes",
     "article-d81b012d130fb42ae7b3890a": "medecine/cardiologie",
