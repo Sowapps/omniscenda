@@ -15,10 +15,12 @@
   "id": "article-b0844c5ec26683bf39109760",
   "kind": "subject",
   "lang": "fr",
-  "lead": "Le Soleil est l’étoile autour de laquelle gravitent les planètes du Système solaire. Il tire son énergie de la fusion nucléaire dans son cœur, où la température atteint environ 15 millions de degrés Celsius.",
+  "lead": "Le Soleil est l’étoile autour de laquelle gravitent les planètes du Système solaire. Il tire son énergie de la fusion nucléaire dans son cœur, où la température atteint environ 15 millions de degrés Celsius. L’hydrogène et l’hélium sont de loin les éléments les plus abondants du Soleil. La photosphère, surface apparente du Soleil, émet l’essentiel de sa lumière visible. Bien au-delà de cette surface, son atmosphère se prolonge dans l’espace sous la forme du vent solaire.",
   "leadRefs": [
     "source-e85b4d379433115536e1c855",
-    "source-4aafcd0ca1d4e62e2e031aed"
+    "source-4aafcd0ca1d4e62e2e031aed",
+    "source-c685540c8192a6fcbb3338e1",
+    "source-70a44634e6aa0f8a35a54258"
   ],
   "policy": {
     "attribution": "Soleil",
@@ -30,7 +32,7 @@
   },
   "published": true,
   "relations": [],
-  "revision": 2,
+  "revision": 3,
   "sections": [
     {
       "heading": "Dimensions",
@@ -67,6 +69,42 @@
         "source-9b2ce6f6b7e94f2847696068"
       ],
       "text": "Les oscillations de surface dues aux modes acoustiques révèlent que l’écart de rotation entre l’équateur et les pôles s’atténue rapidement à la base de la zone convective. Les mesures souterraines de neutrinos, confrontées aux modèles solaires et aux résultats de l’héliosismologie, confortent l’origine de l’énergie dans la fusion du cœur. Le changement de saveur des neutrinos explique le déficit initial de neutrinos électroniques."
+    },
+    {
+      "heading": "Atmosphère solaire",
+      "refs": [
+        "source-c685540c8192a6fcbb3338e1",
+        "source-70a44634e6aa0f8a35a54258",
+        "source-0268dafa8f43f3f5eebaec2f"
+      ],
+      "text": "La chromosphère se trouve juste au-dessus de la photosphère. On l’étudie à distance en analysant la lumière qu’elle émet ou absorbe. Plus haut, une région de transition, où la température augmente rapidement, sépare la chromosphère de la couronne. Cette partie externe de l’atmosphère est peu dense et beaucoup plus chaude que la photosphère. Les mécanismes qui entretiennent cette température restent débattus."
+    },
+    {
+      "heading": "Vent solaire",
+      "refs": [
+        "source-70a44634e6aa0f8a35a54258",
+        "source-608ad0dafe3456213c11dd8a"
+      ],
+      "text": "Contrairement à la lumière du Soleil, le vent solaire est un écoulement continu de plasma, un gaz contenant des particules chargées qui entraîne avec lui un champ magnétique. La pression du plasma chaud diminue vers l’extérieur. Dans le modèle de Parker, cette baisse de pression accélère le plasma malgré la gravité, jusqu’à lui faire dépasser la vitesse locale du son.\n\nEn 2023, Bale et ses collègues ont combiné les mesures de la sonde Parker Solar Probe dans des flux rapides issus de trous coronaux et des mesures du champ magnétique à la surface du Soleil. Leurs données appuient un mécanisme qui libère de l’énergie lorsque des lignes du champ ouvertes vers l’espace se reconnectent avec des lignes qui reviennent vers le Soleil. Les simulations en deux dimensions, sans gravité, reproduisent certaines caractéristiques des bouffées rapides et de la distribution en énergie des ions, mais ne décrivent pas toute l’accélération du vent. L’étude ne permet pas de déterminer le rôle de ce mécanisme dans les autres régions de la couronne."
+    },
+    {
+      "heading": "Activité solaire",
+      "refs": [
+        "source-26b12794d96ee6a1ad7b2b32",
+        "source-70a44634e6aa0f8a35a54258",
+        "source-304c5c42f441a94c2343b37d",
+        "source-8e18a8300c765ceab24b2742"
+      ],
+      "text": "Les taches solaires sont des régions sombres de la surface où le champ magnétique est intense. Leur nombre augmente du minimum au maximum d’activité puis diminue, et les maxima se succèdent à onze ans d’intervalle en moyenne. Lors du minimum observé par la sonde Ulysses au cours de sa première orbite polaire, le vent rapide venait surtout des trous coronaux polaires et le vent lent de régions proches de l’équateur solaire. Au maximum observé lors de l’orbite suivante, des flux rapides et lents provenaient de régions voisines à différentes latitudes.\n\nÀ l’écoulement continu du vent s’ajoutent des événements ponctuels. Les éruptions solaires libèrent un rayonnement électromagnétique intense, tandis que les éjections de masse coronale projettent du plasma dans l’espace. Certaines éruptions s’accompagnent d’une telle éjection. Si une éjection atteint le voisinage de la Terre, elle peut perturber le champ magnétique terrestre. L’ampleur de la perturbation dépend de l’orientation du champ magnétique de l’éjection par rapport à celui de la Terre."
+    },
+    {
+      "heading": "Formation et évolution",
+      "refs": [
+        "source-828527444cd1e16866273456",
+        "source-f6e3e69acc7543b4ed631625",
+        "source-f14d72ad797faa2e269dcce3"
+      ],
+      "text": "Le Soleil s’est formé il y a environ 4,6 milliards d’années, quand une partie d’un nuage de gaz et de poussières s’est effondrée sous l’effet de sa propre gravité. Lorsque l’hydrogène viendra à manquer dans son cœur, le Soleil se dilatera et deviendra une géante rouge. Plus tard, il perdra ses couches externes et laissera une naine blanche, un résidu dense qui se refroidira progressivement."
     }
   ],
   "slug": "article-b0844c5ec26683bf39109760",
@@ -160,6 +198,156 @@
       },
       "title": "SOHO · Frequently Asked Questions · Relevé documentaire du 22 décembre 2026",
       "url": ""
+    },
+    {
+      "edition": "web-67b73a64a7e496a8 · 2026-12-26 · 36e6de73f95e27e53be30831cfcc4e9af35d2f35c8ebbbe3629898074d466da7",
+      "id": "source-c685540c8192a6fcbb3338e1",
+      "locator": "https://openstax.org/books/astronomy-2e/pages/15-1-the-structure-and-composition-of-the-sun",
+      "policy": {
+        "attribution": "Search · web-67b73a64a7e496a8 · 2026-12-26 · 36e6de73f95e27e53be30831cfcc4e9af35d2f35c8ebbbe3629898074d466da7",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Search · web-67b73a64a7e496a8 · 2026-12-26 · 36e6de73f95e27e53be30831cfcc4e9af35d2f35c8ebbbe3629898074d466da7",
+      "url": "https://openstax.org/books/astronomy-2e/pages/15-1-the-structure-and-composition-of-the-sun"
+    },
+    {
+      "edition": "PMC6934245 · 2026-12-26 · ac88b004dd08856d38ad767d6afaf7f12048fda94640ebebe5f33cfeb21b4f1d",
+      "id": "source-70a44634e6aa0f8a35a54258",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC6934245.1/PMC6934245.1.xml",
+      "policy": {
+        "attribution": "The multi-scale nature of the solar wind · PMC6934245 · 2026-12-26 · ac88b004dd08856d38ad767d6afaf7f12048fda94640ebebe5f33cfeb21b4f1d",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "The multi-scale nature of the solar wind · PMC6934245 · 2026-12-26 · ac88b004dd08856d38ad767d6afaf7f12048fda94640ebebe5f33cfeb21b4f1d",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC6934245.1/PMC6934245.1.xml"
+    },
+    {
+      "edition": "PMC11035126 · 2026-12-26 · 107928f0bdf71ef90dd0d6eca495273e0037d76334b5e8241b4c4c3f0ef9ad13",
+      "id": "source-0268dafa8f43f3f5eebaec2f",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11035126.1/PMC11035126.1.xml",
+      "policy": {
+        "attribution": "Mediation of collisionless turbulent dissipation through cyclotron resonance · PMC11035126 · 2026-12-26 · 107928f0bdf71ef90dd0d6eca495273e0037d76334b5e8241b4c4c3f0ef9ad13",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Mediation of collisionless turbulent dissipation through cyclotron resonance · PMC11035126 · 2026-12-26 · 107928f0bdf71ef90dd0d6eca495273e0037d76334b5e8241b4c4c3f0ef9ad13",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11035126.1/PMC11035126.1.xml"
+    },
+    {
+      "edition": "PMC10247371 · 2026-12-26 · 3da462a1a8b84ab947cfdcc921d9f3c18f9ec91a95380c55e2809bf49e1c4cba",
+      "id": "source-608ad0dafe3456213c11dd8a",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC10247371.1/PMC10247371.1.xml",
+      "policy": {
+        "attribution": "Interchange reconnection as the source of the fast solar wind within coronal holes · PMC10247371 · 2026-12-26 · 3da462a1a8b84ab947cfdcc921d9f3c18f9ec91a95380c55e2809bf49e1c4cba",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Interchange reconnection as the source of the fast solar wind within coronal holes · PMC10247371 · 2026-12-26 · 3da462a1a8b84ab947cfdcc921d9f3c18f9ec91a95380c55e2809bf49e1c4cba",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC10247371.1/PMC10247371.1.xml"
+    },
+    {
+      "edition": "web-781ba10a5b300d6c · 2026-12-26 · e4b0b72577b731505f158482aa027abcef677f94e6b41ab40d8e202031c7cfa1",
+      "id": "source-26b12794d96ee6a1ad7b2b32",
+      "locator": "https://openstax.org/books/astronomy-2e/pages/15-2-the-solar-cycle",
+      "policy": {
+        "attribution": "Search · web-781ba10a5b300d6c · 2026-12-26 · e4b0b72577b731505f158482aa027abcef677f94e6b41ab40d8e202031c7cfa1",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Search · web-781ba10a5b300d6c · 2026-12-26 · e4b0b72577b731505f158482aa027abcef677f94e6b41ab40d8e202031c7cfa1",
+      "url": "https://openstax.org/books/astronomy-2e/pages/15-2-the-solar-cycle"
+    },
+    {
+      "edition": "web-f57c22a4875297f9 · 2026-12-26 · cf73e83aba987a91aabfde106f502a55f844d2a425c36b59893d3c46cc98c6c2",
+      "id": "source-304c5c42f441a94c2343b37d",
+      "locator": "https://openstax.org/books/astronomy-2e/pages/15-3-solar-activity-above-the-photosphere",
+      "policy": {
+        "attribution": "Search · web-f57c22a4875297f9 · 2026-12-26 · cf73e83aba987a91aabfde106f502a55f844d2a425c36b59893d3c46cc98c6c2",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Search · web-f57c22a4875297f9 · 2026-12-26 · cf73e83aba987a91aabfde106f502a55f844d2a425c36b59893d3c46cc98c6c2",
+      "url": "https://openstax.org/books/astronomy-2e/pages/15-3-solar-activity-above-the-photosphere"
+    },
+    {
+      "edition": "web-3f332393efd0a725 · 2026-12-26 · 06514f5ce842e8a319c66b228ff7bd4e3988ff2cb1fa3b00c3bc909c6310e12f",
+      "id": "source-8e18a8300c765ceab24b2742",
+      "locator": "https://openstax.org/books/astronomy-2e/pages/15-4-space-weather",
+      "policy": {
+        "attribution": "Search · web-3f332393efd0a725 · 2026-12-26 · 06514f5ce842e8a319c66b228ff7bd4e3988ff2cb1fa3b00c3bc909c6310e12f",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Search · web-3f332393efd0a725 · 2026-12-26 · 06514f5ce842e8a319c66b228ff7bd4e3988ff2cb1fa3b00c3bc909c6310e12f",
+      "url": "https://openstax.org/books/astronomy-2e/pages/15-4-space-weather"
+    },
+    {
+      "edition": "web-2fc72f075e608b9b · 2026-12-26 · 072be3608a07e2e9f9a55fa2876079aa557952cad01ae171e23f53aa20921d3a",
+      "id": "source-828527444cd1e16866273456",
+      "locator": "https://openstax.org/books/astronomy-2e/pages/7-4-origin-of-the-solar-system",
+      "policy": {
+        "attribution": "Search · web-2fc72f075e608b9b · 2026-12-26 · 072be3608a07e2e9f9a55fa2876079aa557952cad01ae171e23f53aa20921d3a",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Search · web-2fc72f075e608b9b · 2026-12-26 · 072be3608a07e2e9f9a55fa2876079aa557952cad01ae171e23f53aa20921d3a",
+      "url": "https://openstax.org/books/astronomy-2e/pages/7-4-origin-of-the-solar-system"
+    },
+    {
+      "edition": "web-3ec54834f4791527 · 2026-12-26 · c626b298e783cc3515ca45865f8a2b02ff318874a55a29a6e3008e1ce0867563",
+      "id": "source-f6e3e69acc7543b4ed631625",
+      "locator": "https://en.wikipedia.org/wiki/Sun",
+      "policy": {
+        "attribution": "Sun - Wikipedia · web-3ec54834f4791527 · 2026-12-26 · c626b298e783cc3515ca45865f8a2b02ff318874a55a29a6e3008e1ce0867563",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Sun - Wikipedia · web-3ec54834f4791527 · 2026-12-26 · c626b298e783cc3515ca45865f8a2b02ff318874a55a29a6e3008e1ce0867563",
+      "url": "https://en.wikipedia.org/wiki/Sun"
+    },
+    {
+      "edition": "web-4993b10f3722de21 · 2026-12-26 · 7e6b529a230e33b0127663618ba28a4d247059c860d621d75eea4aae418b06cd",
+      "id": "source-f14d72ad797faa2e269dcce3",
+      "locator": "https://www.esa.int/articles/about-us/directorates/science/gaia/gaia-reveals-the-past-and-future-of-the-sun",
+      "policy": {
+        "attribution": "Gaia reveals the past and future of the Sun · web-4993b10f3722de21 · 2026-12-26 · 7e6b529a230e33b0127663618ba28a4d247059c860d621d75eea4aae418b06cd",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Gaia reveals the past and future of the Sun · web-4993b10f3722de21 · 2026-12-26 · 7e6b529a230e33b0127663618ba28a4d247059c860d621d75eea4aae418b06cd",
+      "url": "https://www.esa.int/articles/about-us/directorates/science/gaia/gaia-reveals-the-past-and-future-of-the-sun"
     }
   ],
   "title": "Soleil",
