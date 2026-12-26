@@ -1,6 +1,6 @@
 # Spectroscope
 
-[Catalogue](../../../../../README.md) · [Techniques](../../../../../navigation/techniques/README.md) · [Instruments](../../../../../navigation/techniques/instruments.md)
+Archive du dépôt · Version 1 · [Version actuelle](../../README.md)
 
 Un spectroscope décompose la lumière selon sa longueur d’onde. Un spectrographe enregistre le spectre ainsi obtenu et permet de comparer l’intensité lumineuse aux différentes longueurs d’onde. 〔1, 2, 3〕
 
@@ -21,8 +21,3 @@ Le pouvoir de résolution s’écrit R = λ/Δλ, où Δλ est l’écart spectr
 1. STScI · NIRSpec Bright Object Time-Series Spectroscopy · Relevé documentaire du 21 décembre 2026 — https://jwst-docs.stsci.edu/jwst-near-infrared-spectrograph/nirspec-observing-modes/nirspec-bright-object-time-series-spectroscopy — Disperser and filter combinations, PRISM/CLEAR and G140H
 2. NASA · Spectroscopy Modes of Webb’s Scientific Instruments · Relevé documentaire du 21 décembre 2026 — https://science.nasa.gov/asset/webb/spectroscopy-modes-of-webbs-scientific-instruments/ — Description of spectroscopy and brightness by wavelength
 3. ESA · NIRSpec · Relevé documentaire du 21 décembre 2026 — https://dms.cosmos.esa.int/COSMOS/doc\_fetch.php?id=3101799\#page=1 — Gratings and resolving power
-
-## Versions et données
-
-- [Fiche structurée (JSON)](record.json)
-- [Historique (JSON)](history.json)
