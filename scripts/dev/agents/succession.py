@@ -281,7 +281,9 @@ def claude_command(directory, thread):
         start = ['--session-id',thread]
     # A resumed conversation can still carry an earlier name.
     # Keep the terminal's own scrollback, whatever the account prefers elsewhere.
-    return ['claude', *start, '--name', title('claude'), '--settings', '{"tui":"default"}', *claude_options(directory,thread)]
+    # The operator and the other projects reach the lead session through Remote Control.
+    return ['claude', *start, '--name', title('claude'), '--settings', '{"tui":"default"}', '--remote-control', title('claude'),
+            *claude_options(directory,thread)]
 
 
 def operator_shell():
