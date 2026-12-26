@@ -15,10 +15,13 @@
   "id": "article-fe4f14083d878cda66d26950",
   "kind": "subject",
   "lang": "fr",
-  "lead": "Le Mississippi traverse le centre des États-Unis depuis le lac Itasca jusqu’au golfe du Mexique. Le Missouri est l’un de ses affluents, tandis que le Mississippi lui-même forme une voie de navigation commerciale.",
+  "lead": "Le Mississippi traverse le centre des États-Unis depuis le lac Itasca jusqu’au golfe du Mexique. Le Missouri est l’un de ses affluents, tandis que le Mississippi lui-même forme une voie de navigation commerciale. Son bassin versant, c’est-à-dire l’ensemble des terres dont les eaux rejoignent le fleuve, s’étend des monts Allegheny, à l’est, aux montagnes Rocheuses, à l’ouest. Des peuples autochtones vivaient sur ses rives bien avant l’arrivée des Européens ; depuis, digues et barrages ont profondément modifié ses crues, ses apports de sédiments et son delta.",
   "leadRefs": [
     "source-400d774a51323ebd40c65a65",
-    "source-2049296976dd7a24929040bb"
+    "source-2049296976dd7a24929040bb",
+    "source-b34b95065a810a1fcfd97052",
+    "source-66c2f1c17bbbf4454c5409c0",
+    "source-f54fb5722f8b032d35da42f3"
   ],
   "policy": {
     "attribution": "Mississippi (fleuve)",
@@ -30,7 +33,7 @@
   },
   "published": true,
   "relations": [],
-  "revision": 2,
+  "revision": 3,
   "sections": [
     {
       "heading": "Du lac Itasca au delta",
@@ -66,6 +69,49 @@
         "source-69b4a53b50dc4106268e6ff1"
       ],
       "text": "Minneapolis utilise aussi l’eau du Mississippi pour son alimentation en eau potable. D’après le plan municipal de gestion des ressources en eau, la prise d’eau de Minneapolis Water Works se situe à Fridley, en amont de Minneapolis. L’eau prélevée dans le fleuve y est destinée à la consommation après traitement."
+    },
+    {
+      "heading": "Un bassin aux apports inégaux",
+      "refs": [
+        "source-b34b95065a810a1fcfd97052",
+        "source-82bbcb11358163e9638f2ae0"
+      ],
+      "text": "Selon le National Park Service, le Mississippi draine environ 3,2 millions de kilomètres carrés, soit à peu près 40 % des États-Unis continentaux. Ce bassin englobe la totalité ou une partie de 31 États et de deux provinces canadiennes. Le même service le classe au quatrième rang mondial par la superficie.\n\nLe classement change si l’on considère l’eau transportée. Avec 16 792 mètres cubes par seconde déversés dans le golfe, le Mississippi n’occupe que le quinzième rang mondial, toujours d’après le National Park Service. L’Amazone, premier fleuve du monde par le débit, en déverse 209 000. Elle draine une forêt tropicale humide, alors qu’une bonne partie du bassin du Mississippi est assez sèche.\n\nL’affluent le plus long n’est pas celui qui apporte le plus d’eau. Le Missouri est plus long que le Mississippi lui-même. Pourtant, l’Ohio fournit habituellement à lui seul près de 50 % du débit du bas Mississippi, selon le service fédéral américain d’information sur la sécheresse. Le haut Mississippi et le Missouri réunis en apportent d’ordinaire environ 30 %.\n\nCes parts varient avec les pluies. En septembre 2025, lors d’une sécheresse dans le bassin de l’Ohio, la contribution de cette rivière est tombée à 8 %, tandis que celle du haut Mississippi et du Missouri atteignait environ 57 %. Il s’agit d’un épisode ponctuel et non d’une nouvelle moyenne. Il montre toutefois pourquoi un manque d’eau dans l’Ohio entraîne souvent des basses eaux sur le bas Mississippi."
+    },
+    {
+      "heading": "Des cités autochtones aux bateaux à vapeur",
+      "refs": [
+        "source-b34b95065a810a1fcfd97052",
+        "source-66c2f1c17bbbf4454c5409c0",
+        "source-f2fc4a74eeee435efcfb5d18"
+      ],
+      "text": "Les peuples autochtones tiraient du fleuve une partie de leur subsistance et s’en servaient pour se déplacer. Un peu à l’est de son cours, dans l’actuel Illinois, Cahokia fut un grand centre culturel, religieux et économique de la culture dite mississippienne. Cette culture, répandue dans la vallée et le sud-est des États-Unis actuels, s’épanouit entre 1000 et 1350 environ. Le National Park Service rapporte des estimations de dix à vingt mille habitants pour Cahokia même. Avec les sites voisins, l’ensemble aurait pu en compter quarante à cinquante mille. Ses tertres de terre servaient de base à des bâtiments publics ou de lieux de sépulture.\n\nParmi les explorateurs européens, l’Espagnol Hernando de Soto aperçut le fleuve lors de son expédition de 1540-41. Louis Jolliet et le missionnaire Jacques Marquette en virent le cours supérieur en 1672-73. En 1682, Cavelier de La Salle explora sa partie inférieure et revendiqua toute la région pour la France, sous le nom de Louisiane.\n\nAprès 1763, le Mississippi sépara les possessions britanniques, à l’est, des possessions espagnoles, à l’ouest. Un traité régla en 1795 les différends entre l’Espagne et les États-Unis au sujet de cette voie d’eau. En 1803, les États-Unis en prirent le contrôle par l’achat de la Louisiane. Ces dates retracent les revendications des puissances coloniales puis des États-Unis, sur des terres où vivaient déjà des peuples autochtones.\n\nLa navigation à vapeur commença sur le fleuve en 1811. Elle facilita l’accès à l’intérieur du pays et contribua à l’essor de Saint-Louis, de Memphis et de La Nouvelle-Orléans. Mark Twain a fixé cette époque dans l’imaginaire américain avec son roman Les Aventures de Huckleberry Finn, daté de 1884."
+    },
+    {
+      "heading": "Digues, barrages et crues",
+      "refs": [
+        "source-f54fb5722f8b032d35da42f3"
+      ],
+      "text": "Le bassin du Mississippi est fortement aménagé depuis deux siècles. Une synthèse de l’US Geological Survey (USGS), l’institut géologique fédéral, reconnaît à ces ouvrages des avantages importants : navigation, protection contre les crues, hydroélectricité et stabilisation des berges.\n\nLeur effet sur les crues est cependant double. Les grands barrages du Missouri moyen ont nettement réduit les pointes de crue de cette rivière. Les digues, qui empêchent l’eau de se répandre dans la plaine, protègent quant à elles contre les crues d’ampleur moyenne. Mais, avec les épis, des jetées construites dans le lit à partir des berges, elles ont réduit la capacité du chenal. Lors des crues les plus fortes, le niveau de l’eau peut ainsi monter jusqu’à 4 mètres plus haut. Il s’agit d’un maximum et non d’une hausse constatée partout. Ces données décrivent l’effet des ouvrages ; elles ne permettent pas d’établir le bilan humain des grandes crues historiques.\n\nLes aménagements réduisent aussi les apports de sédiments, c’est-à-dire de sables, de limons et d’argiles transportés par l’eau. Avant les grands travaux, le bassin en livrait environ 400 millions de tonnes par an, selon l’estimation de l’USGS. Cette quantité a diminué de plus de 60 %. La synthèse l’explique par les réservoirs du Missouri et de l’Arkansas, par les dépôts entre les épis et par la protection des berges, qui limite leur érosion."
+    },
+    {
+      "heading": "Le recul des terres du delta",
+      "refs": [
+        "source-7cd0ed0ebc24faa32f816f53",
+        "source-3ca4d568902cfd1617e9a907",
+        "source-37f7ac7e725bd7409f52caad",
+        "source-f54fb5722f8b032d35da42f3"
+      ],
+      "text": "Les sédiments déposés par le Mississippi renouvelaient autrefois naturellement les zones humides de son delta. Les barrages, les digues et les autres ouvrages de protection contre les crues ont interrompu ce processus. S’y ajoutent l’affaissement du sol, la montée du niveau de la mer et l’érosion due aux tempêtes.\n\nL’USGS estime que les paroisses côtières de Louisiane, équivalents locaux des comtés, ont perdu 5 197 kilomètres carrés de terres entre 1932 et 2016, avec une marge d’erreur de 443 kilomètres carrés. Ce total concerne l’ensemble de ces paroisses et résulte de plusieurs causes. Il ne mesure donc pas le seul effet des digues du fleuve.\n\nLe rythme n’a pas été constant. Au cours de la période étudiée, il a varié entre 83,5 et 28 kilomètres carrés par an. Il a ralenti depuis le maximum des années 1970. Selon l’auteur principal de l’étude, le ralentissement récent tient probablement surtout à l’absence d’ouragan majeur entre 2008 et la fin de la période étudiée. Les efforts de conservation y ont aussi contribué. Les auteurs avertissent qu’un nouvel ouragan majeur pourrait vite inverser cette tendance. Depuis la fin de la période étudiée, en 2016, des ouragans majeurs ont de nouveau touché la côte de Louisiane, notamment Laura en 2020 et Ida en 2021. Les données de l’étude, antérieures, ne permettent ni d’en mesurer l’effet sur les terres, ni de dire si le ralentissement s’est maintenu.\n\nDes programmes publics cherchent à conserver et à restaurer ces milieux. La synthèse de l’USGS sur les effets des ouvrages, déjà citée plus haut, prévoit néanmoins que les pertes se poursuivront, car les sédiments venus de l’amont ne suffisent plus à compenser l’affaissement du delta et la montée de la mer."
+    },
+    {
+      "heading": "Faune du fleuve et pollution du golfe",
+      "refs": [
+        "source-b34b95065a810a1fcfd97052",
+        "source-f54fb5722f8b032d35da42f3",
+        "source-b48d3423b112a8352e0e6589"
+      ],
+      "text": "Le National Park Service recense au moins 260 espèces de poissons dans le Mississippi. Il indique aussi que 326 espèces d’oiseaux, soit 60 % de celles d’Amérique du Nord, empruntent le bassin lors de leurs migrations. Les aménagements touchent une partie de cette faune : selon l’USGS, les barrages gênent l’accès des spatules, de grands poissons d’eau douce, à des lieux de ponte favorables, ce qui a pu nuire à leur reproduction.\n\nLe fleuve transporte également de l’azote et du phosphore jusqu’au golfe du Mexique. D’après la synthèse de l’USGS, la très grande majorité de l’azote provient de sources diffuses, sans point de rejet unique ; les engrais et l’azote minéralisé dans les sols y tiennent une place majeure. Une grande part du phosphore vient du fumier des pâturages, puis des engrais épandus sur le maïs et le soja.\n\nCes nutriments font proliférer des algues. Lorsqu’elles meurent et se décomposent, elles consomment l’oxygène de l’eau. Il se forme alors près du fond une zone dite hypoxique, ou « zone morte », que les poissons et les crevettes désertent. En 2002, elle couvrait 22 000 kilomètres carrés.\n\nSon étendue varie beaucoup d’une année à l’autre. En juillet 2026, les scientifiques soutenus par l’agence océanique américaine, la NOAA, ont mesuré la deuxième plus petite zone en 40 ans de relevés. Ce résultat ne prouve pas à lui seul une amélioration durable : la tempête tropicale Bertha venait de brasser les eaux, et la campagne n’a pas saisi toute l’étendue de la zone. La moyenne sur cinq ans, qui atténue ces variations, reste proche du double de l’objectif que les autorités se sont fixé pour 2035."
     }
   ],
   "slug": "article-fe4f14083d878cda66d26950",
@@ -144,6 +190,141 @@
       },
       "title": "Ville de Minneapolis · Water Resources Management Plan Report (2019) · Relevé documentaire du 22 décembre 2026",
       "url": ""
+    },
+    {
+      "edition": "web-ce05f2018c9e28fc · 2026-12-26 · da7078aa0f0b68c3919d2880a5adce50a76d4004adc452a465d16c4975d937b6",
+      "id": "source-b34b95065a810a1fcfd97052",
+      "locator": "https://www.nps.gov/miss/riverfacts.htm",
+      "policy": {
+        "attribution": "Lock · web-ce05f2018c9e28fc · 2026-12-26 · da7078aa0f0b68c3919d2880a5adce50a76d4004adc452a465d16c4975d937b6",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Lock · web-ce05f2018c9e28fc · 2026-12-26 · da7078aa0f0b68c3919d2880a5adce50a76d4004adc452a465d16c4975d937b6",
+      "url": "https://www.nps.gov/miss/riverfacts.htm"
+    },
+    {
+      "edition": "web-e8e585173bda8e9b · 2026-12-26 · 8c9c3fe8979e6e42c31c87f022e6887b9fb6dbfd382be1e5db02e7cc73b7e369",
+      "id": "source-66c2f1c17bbbf4454c5409c0",
+      "locator": "https://www.nps.gov/articles/000/cahokia-mounds-state-historic-site-world-heritage-site.htm",
+      "policy": {
+        "attribution": "Lock · web-e8e585173bda8e9b · 2026-12-26 · 8c9c3fe8979e6e42c31c87f022e6887b9fb6dbfd382be1e5db02e7cc73b7e369",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Lock · web-e8e585173bda8e9b · 2026-12-26 · 8c9c3fe8979e6e42c31c87f022e6887b9fb6dbfd382be1e5db02e7cc73b7e369",
+      "url": "https://www.nps.gov/articles/000/cahokia-mounds-state-historic-site-world-heritage-site.htm"
+    },
+    {
+      "edition": "web-ef6643f068d39db2 · 2026-12-26 · b5f7f8db77698cf88f9025b9c442f19e7856ea13aa18895bc3890f501df9087c",
+      "id": "source-f54fb5722f8b032d35da42f3",
+      "locator": "https://www.usgs.gov/publications/a-brief-history-and-summary-effects-river-engineering-and-dams-mississippi-river",
+      "policy": {
+        "attribution": "A brief history and summary of the effects of river engineering and dams on the Mississippi River system and delta | U.S. Geological Survey · web-ef6643f068d39db2 · 2026-12-26 · b5f7f8db77698cf88f9025b9c442f19e7856ea13aa18895bc3890f501df9087c",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "A brief history and summary of the effects of river engineering and dams on the Mississippi River system and delta | U.S. Geological Survey · web-ef6643f068d39db2 · 2026-12-26 · b5f7f8db77698cf88f9025b9c442f19e7856ea13aa18895bc3890f501df9087c",
+      "url": "https://www.usgs.gov/publications/a-brief-history-and-summary-effects-river-engineering-and-dams-mississippi-river"
+    },
+    {
+      "edition": "web-50a0961093f3199d · 2026-12-26 · 9c3730dd2f390a5d1950171772fec775c914afa957a6200f0aba2aae87fc1f71",
+      "id": "source-82bbcb11358163e9638f2ae0",
+      "locator": "https://www.drought.gov/drought-status-updates/drought-and-water-update-mississippi-river-basin-2025-09-18",
+      "policy": {
+        "attribution": "Drought.gov YouTube account. · web-50a0961093f3199d · 2026-12-26 · 9c3730dd2f390a5d1950171772fec775c914afa957a6200f0aba2aae87fc1f71",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Drought.gov YouTube account. · web-50a0961093f3199d · 2026-12-26 · 9c3730dd2f390a5d1950171772fec775c914afa957a6200f0aba2aae87fc1f71",
+      "url": "https://www.drought.gov/drought-status-updates/drought-and-water-update-mississippi-river-basin-2025-09-18"
+    },
+    {
+      "edition": "web-0b2aa95324322d2f · 2026-12-26 · 8ae70e4e67ab34c467e412d3ec3def7cb02a0afc4eec92a0205e0b828c6cf8e2",
+      "id": "source-f2fc4a74eeee435efcfb5d18",
+      "locator": "https://www.encyclopedia.com/history/encyclopedias-almanacs-transcripts-and-maps/mississippi-river",
+      "policy": {
+        "attribution": "Mississippi River | Encyclopedia.com · web-0b2aa95324322d2f · 2026-12-26 · 8ae70e4e67ab34c467e412d3ec3def7cb02a0afc4eec92a0205e0b828c6cf8e2",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Mississippi River | Encyclopedia.com · web-0b2aa95324322d2f · 2026-12-26 · 8ae70e4e67ab34c467e412d3ec3def7cb02a0afc4eec92a0205e0b828c6cf8e2",
+      "url": "https://www.encyclopedia.com/history/encyclopedias-almanacs-transcripts-and-maps/mississippi-river"
+    },
+    {
+      "edition": "web-b758d4f8ba11cece · 2026-12-26 · c12b1565d04f4419e92367091eac3b96d2a7496cec54eaaaa13e079964b5d35c",
+      "id": "source-7cd0ed0ebc24faa32f816f53",
+      "locator": "https://www.usgs.gov/news/national-news-release/usgs-louisianas-rate-coastal-wetland-loss-continues-slow",
+      "policy": {
+        "attribution": "USGS: Louisiana’s Rate of Coastal Wetland Loss Continues to Slow | U.S. Geological Survey · web-b758d4f8ba11cece · 2026-12-26 · c12b1565d04f4419e92367091eac3b96d2a7496cec54eaaaa13e079964b5d35c",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "USGS: Louisiana’s Rate of Coastal Wetland Loss Continues to Slow | U.S. Geological Survey · web-b758d4f8ba11cece · 2026-12-26 · c12b1565d04f4419e92367091eac3b96d2a7496cec54eaaaa13e079964b5d35c",
+      "url": "https://www.usgs.gov/news/national-news-release/usgs-louisianas-rate-coastal-wetland-loss-continues-slow"
+    },
+    {
+      "edition": "web-267c346df209ba73 · 2026-12-26 · d8cac492818bcef8a19cf7ddd51efa390838b4c0f23ac25a9fb8c49b7668e59d",
+      "id": "source-3ca4d568902cfd1617e9a907",
+      "locator": "https://www.weather.gov/lch/2020Laura",
+      "policy": {
+        "attribution": "Hurricane Laura 2020 · web-267c346df209ba73 · 2026-12-26 · d8cac492818bcef8a19cf7ddd51efa390838b4c0f23ac25a9fb8c49b7668e59d",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Hurricane Laura 2020 · web-267c346df209ba73 · 2026-12-26 · d8cac492818bcef8a19cf7ddd51efa390838b4c0f23ac25a9fb8c49b7668e59d",
+      "url": "https://www.weather.gov/lch/2020Laura"
+    },
+    {
+      "edition": "web-db3099f1ab713cbc · 2026-12-26 · b9bf3ae857f11aa590c9c6f46a8ffca567245f521644ed6e993c8eb63005cdf0",
+      "id": "source-37f7ac7e725bd7409f52caad",
+      "locator": "https://www.weather.gov/lix/hurricaneida2021",
+      "policy": {
+        "attribution": "NWS LIX - Hurricane Ida Event page · web-db3099f1ab713cbc · 2026-12-26 · b9bf3ae857f11aa590c9c6f46a8ffca567245f521644ed6e993c8eb63005cdf0",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "NWS LIX - Hurricane Ida Event page · web-db3099f1ab713cbc · 2026-12-26 · b9bf3ae857f11aa590c9c6f46a8ffca567245f521644ed6e993c8eb63005cdf0",
+      "url": "https://www.weather.gov/lix/hurricaneida2021"
+    },
+    {
+      "edition": "web-30d909cb6644085c · 2026-12-26 · 49f823fc15723b7ec23eac00f9b5e70b95a1e6b653ebaa70c926b10dbeb678c8",
+      "id": "source-b48d3423b112a8352e0e6589",
+      "locator": "https://gulfhypoxia.net/noaa-and-partners-find-smaller-than-anticipated-hypoxic-zone-in-gulf-of-america/",
+      "policy": {
+        "attribution": "NOAA and partners find smaller-than-anticipated hypoxic zone in Gulf of America – Gulf Hypoxia · web-30d909cb6644085c · 2026-12-26 · 49f823fc15723b7ec23eac00f9b5e70b95a1e6b653ebaa70c926b10dbeb678c8",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "NOAA and partners find smaller-than-anticipated hypoxic zone in Gulf of America – Gulf Hypoxia · web-30d909cb6644085c · 2026-12-26 · 49f823fc15723b7ec23eac00f9b5e70b95a1e6b653ebaa70c926b10dbeb678c8",
+      "url": "https://gulfhypoxia.net/noaa-and-partners-find-smaller-than-anticipated-hypoxic-zone-in-gulf-of-america/"
     }
   ],
   "title": "Mississippi (fleuve)",
