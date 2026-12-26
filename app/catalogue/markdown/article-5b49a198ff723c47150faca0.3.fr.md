@@ -1,0 +1,53 @@
+# Washington Monument
+
+[Catalogue](../../../../../README.md) · [Architecture](../../../../../navigation/architecture/README.md) · [Monuments](../../../../../navigation/architecture/monuments.md)
+
+Le Washington Monument est un obélisque de pierre érigé à Washington, dans la capitale des États-Unis. Il commémore George Washington, premier président du pays. Son chantier, resté à l’arrêt pendant plus de vingt ans, a abouti à une forme bien plus dépouillée que le projet d’origine. Lors de son achèvement, en 1884, l’obélisque était, selon le National Park Service, le service fédéral qui gère le site, le plus haut bâtiment du monde. 〔1, 2, 3, 4〕
+
+## Un chantier en deux phases
+
+Robert Mills a dessiné l’obélisque, dont la première phase de construction s’est déroulée de 1848 à 1854 sous financement privé. Le chantier public, mené de 1876 à 1884, a été achevé par Thomas Casey et le corps du génie de l’armée américaine. Le changement de teinte du parement tient notamment à l’emploi de marbre provenant d’une autre carrière lors de la reprise. 〔1, 2, 3〕
+
+## Sommet et niveau d’observation
+
+La FAQ du National Park Service indique une hauteur de 555 pieds et 5⅛ pouces, soit environ 169,29 m, et situe la salle d’observation à 152,4 m. Pour son relevé de 2013–2014, le National Geodetic Survey publie une hauteur architecturale de 169,046 m selon les critères du CTBUH. 〔1, 2, 3〕
+
+## Une initiative privée et un projet ambitieux
+
+Le plan de la capitale conçu par Pierre L’Enfant réservait une place de choix à un monument dédié à George Washington, au croisement d’un axe partant de la Maison-Blanche vers le sud et d’un autre partant du Capitole vers l’ouest. L’initiative de le construire vint pourtant d’une organisation privée, la Washington National Monument Society, fondée en 1833 pour réunir les fonds et mener les travaux. La collecte fut lente. D’après un article de presse de 1876 cité par la Bibliothèque du Congrès, la société voulait permettre à chacun de participer et avait d’abord limité chaque don individuel à un dollar. Cette limite fut ensuite levée et, en 1847, la société disposait d’environ 87 000 dollars, assez pour lancer le chantier. Le projet de Robert Mills, retenu en 1845, était plus chargé que le monument actuel : un obélisque de 600 pieds (183 m), entouré de trente colonnes hautes de 100 pieds (30,5 m). La forme de l’obélisque est empruntée à l’Égypte ancienne ; le National Park Service y voit une évocation de la permanence des civilisations antiques. La première pierre fut posée le 4 juillet 1848, jour de la fête nationale, devant plus de 20 000 personnes, dont le président James K. Polk. 〔4, 5〕
+
+## Crise politique et longue interruption
+
+En 1854, lorsque la construction s’arrêta faute d’argent, l’obélisque avait atteint, selon le National Park Service, une hauteur de 156 pieds (environ 47,5 m). La société avait toujours peiné à réunir des fonds, et une crise politique la toucha aussi. Toujours selon le National Park Service, un groupe proche des Know-Nothing en prit le contrôle en 1853, lors d’une élection interne. Ce parti s’opposait à l’arrivée d’immigrés, surtout catholiques. D’après cette même institution, le changement de direction éloigna les donateurs et conduisit la société à la faillite, au plus tard en 1854. La chronologie est toutefois discutée. L’article de Wikipédia en anglais sur le monument situe cette prise de contrôle en février 1855, après l’arrêt des travaux. Dans ce récit, elle n’est donc pas la cause de l’arrêt, mais elle fit suspendre une aide de 200 000 dollars attendue du Congrès. La nouvelle direction n’aurait ajouté que 4 pieds (1,2 m) de maçonnerie, avant de rendre le monument à la société d’origine en octobre 1858. Un bloc de marbre envoyé par le pape cristallisa ces tensions : il fut détruit à Washington, le 6 mars 1854 selon le même article, qui accuse des membres des Know-Nothing. La Bibliothèque du Congrès, qui reproduit des réactions de la presse à cet acte, attribue surtout à ce parti l’opposition à la pierre. Cela ne suffit pas à identifier les auteurs de la destruction. Elle signale aussi un article du 30 mai 1855 dans lequel le surintendant du monument, William Dougherty, raconte son expulsion du chantier, ordonnée par la direction de la société, alors aux mains de membres de ce mouvement. Mills mourut en 1855 sans voir son œuvre terminée. Les tentatives d’aide du Congrès échouèrent, l’attention se portant sur les tensions entre les États puis sur la guerre de Sécession. L’obélisque resta inachevé pendant plus de deux décennies. 〔4, 5, 6〕
+
+## Des fondations renforcées, un dessin simplifié
+
+Par une résolution du 5 juillet 1876, le Congrès prit en charge le financement et la construction. Thomas Lincoln Casey, lieutenant-colonel du génie, jugea les fondations, faites d’une pierre bleutée, le gneiss, insuffisantes pour l’ouvrage prévu. Leur renforcement occupa quatre ans. À la reprise des travaux, la sécurité de cette base et le dessin du monument restaient discutés, rappelle la Bibliothèque du Congrès. La hauteur fut finalement fixée à environ dix fois la largeur de la base, soit moins que ne le voulait Mills. La couronne de colonnes et les ornements furent abandonnés. Le National Park Service explique ce choix par la recherche d’une ligne nette, mais note aussi qu’il rendait la construction moins coûteuse et plus rapide. Entre les niveaux de 150 pieds (45,7 m) et de 160 pieds (48,8 m), Casey fit aussi passer l’épaisseur des murs de treize pieds (près de quatre mètres) à neuf pieds (moins de trois mètres) ; cette transition se voit à l’intérieur. Le parement garde la trace de ces étapes. La carrière proche de Baltimore utilisée au début n’étant plus disponible, les bâtisseurs se tournèrent vers le Massachusetts. La qualité, la couleur et les livraisons irrégulières de cette pierre posèrent problème : elle ne forme qu’une bande striée de brun, vers le tiers de la hauteur. Une troisième carrière, elle aussi proche de Baltimore, fournit la partie supérieure. On distingue donc trois nuances, et non deux seulement. Le récit du National Park Service parle de bâtisseurs et de maçons sans indiquer leur statut. Il ne permet pas de dire si des personnes réduites en esclavage ont participé au chantier, notamment avant la guerre de Sécession. 〔4, 5〕
+
+## De la pose du sommet à l’accueil des visiteurs
+
+Le 6 décembre 1884, la pierre de faîte fut hissée au sommet du pyramidion, la petite pyramide de marbre qui coiffe l’obélisque. Casey y plaça une pointe d’aluminium de 8,9 pouces (environ 22,6 cm). Elle porte des noms et des dates liés à la construction ainsi que, sur la face est, les mots latins « Laus Deo », « Louange à Dieu ». Selon le National Park Service, le monument dépassait alors la cathédrale de Cologne. Son récit ne précise pas pourquoi l’aluminium fut choisi. L’inauguration officielle, le 21 février 1885, ne signifia pas l’ouverture immédiate au public. Les visiteurs furent admis en 1886, une fois l’escalier intérieur en fer terminé. Le monument ferma ensuite une grande partie de 1887, le temps de mieux le protéger du vandalisme, puis rouvrit en 1888 avec un ascenseur public. Celui-ci fonctionnait à la vapeur et mettait de 10 à 12 minutes pour atteindre le sommet ; un modèle électrique le remplaça en 1901. Les murs intérieurs portent 193 pierres commémoratives, selon le décompte du National Park Service. Elles ont été offertes par des particuliers, des associations, des villes, des États américains et des pays étrangers. Beaucoup rappellent des donateurs de la première phase du chantier. 〔4, 5〕
+
+## Séisme et restaurations
+
+Le National Park Service a la charge du monument depuis 1933. Une première restauration commença en 1934, dans le cadre des travaux publics de la Grande Dépression. D’autres suivirent en 1964, puis de 1998 à 2001. Le 23 août 2011, un séisme de magnitude 5,8 secoua la région de Washington. Selon le ministère américain de l’Intérieur, dont dépend le National Park Service, la structure restait solide dans son ensemble, mais de nombreux endroits étaient endommagés, à l’intérieur comme à l’extérieur. Plus de 20 000 pierres furent inspectées. Les équipes réparèrent des fissures, fixèrent des pierres descellées, posèrent des supports en acier et remirent en état l’ascenseur, fortement touché. Une étude sismique compléta ces travaux. Le monument rouvrit en 2014, près de trois ans après le séisme. Le philanthrope David Rubenstein avait donné 7,5 millions de dollars, soit la moitié du coût des réparations. Le ministère présente ce don comme la poursuite d’une tradition de financement mêlant fonds privés et publics. Une nouvelle campagne, de 2016 à 2019, a servi à moderniser l’ascenseur. 〔4, 7〕
+
+## Fiche technique
+
+- Hauteur — 169,29 m 〔1〕
+
+## Sources
+
+1. National Park Service, Frequently Asked Questions — Washington Monument · Relevé documentaire du 21 décembre 2026 — https://www.nps.gov/wamo/faqs.htm — How tall is the Monument?; What is inside the Washington Monument?; Why does the color change on the outside of the monument?; Is there any steel or rebar in the Washington Monument?
+2. National Park Service, History &amp; Culture — Washington Monument · Relevé documentaire du 21 décembre 2026 — https://www.nps.gov/wamo/learn/historyculture/index.htm — Texte d’ouverture sous History &amp; Culture, paragraphes sur George Washington et les deux phases de construction
+3. NOAA, National Geodetic Survey — Technical Report NOS NGS 51 · Relevé documentaire du 21 décembre 2026 — https://www.ngs.noaa.gov/PUBS\_LIB/NOAA\_TR\_NOS\_NGS\_51\_2015\_02\_16.pdf\#page=32 — Section 14, Note on the Architectural Height
+4. Lock · web-0102502e2143b5b6 · 2026-12-26 · b912dd2e99fb8b84fe15e34f14d2370d7beff096200fec624a6648caa337d4ea — https://www.nps.gov/wamo/learn/historyculture/index.htm
+5. An Architectural Marvel 40 Years in the Making \| Timeless · web-55e487e8e4bc0ecc · 2026-12-26 · 9d5a7c4d279a35257601ba74f15267887ec6ec51aa0e1c6f2ca831d2e1158eb9 — https://blogs.loc.gov/loc/2015/02/an-architectural-marvel-40-years-in-the-making/
+6. Washington Monument - Wikipedia · web-226bf75afaef07b7 · 2026-12-26 · 91f7ff786625d9700c0df88c21631dde7aee5e707842c6218387a53d398cf075 — https://en.wikipedia.org/wiki/Washington\_Monument
+7. Lock · web-dbee82a41cb8b05a · 2026-12-26 · 9310e4eadfd1d377776d4f98df2d23f9826e12ed6da811b50849ebe4d60b547f — https://www.doi.gov/pressreleases/news/pressreleases/secretary-jewell-celebrates-re-opening-of-washington-monument-after-extensive-repair-of-earthquake-damage
+
+## Versions et données
+
+- [Fiche structurée (JSON)](record.json)
+- [Historique (JSON)](history.json)
+- [Version 2](revisions/2/README.md)
