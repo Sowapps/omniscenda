@@ -50,7 +50,21 @@ def attempted(actions):
     return {event[field]: event["document"] for event in actions
             if event.get("tool") == "os_read" and isinstance(event.get("document"), str)
             and not (event.get("attempts") and all("site-not-answering" in (row.get("errors") or {}) for row in event["attempts"]))
-            for field in ("requested", "document") if isinstance(event.get(field), str)}
+            for field in ("asked", "requested", "document") if isinstance(event.get(field), str)}
+
+
+def proven(row, known):
+    return set(row["sources"]) <= known.keys() and len({known[source] for source in row["sources"]}) >= 2
+
+
+def settled(answer, actions):
+    """A fact sought in fewer than two sources is not deferred. It stays a limit, in the words of the author. The article does not change."""
+    known = attempted(actions)
+    moved = [row["missing"] for row in answer.get("deferred", []) if not proven(row, known) and row["missing"].strip()]
+    if not moved:
+        return answer, []
+    return dict(answer, deferred=[row for row in answer["deferred"] if row["missing"] not in moved],
+                limits=[*answer["limits"], *(line for line in moved if line not in answer["limits"])]), moved
 
 
 def check(answer, actions):
@@ -64,7 +78,7 @@ def check(answer, actions):
         writing(row["section"] in texts, "A deferred fact must name an exact section heading.", 409)
         writing(row["notice"].strip() and key(row["notice"]) in key(texts[row["section"]]),
                 "The sentence explaining a deferred fact must appear in its section.", 409)
-        writing(set(row["sources"]) <= known.keys() and len({known[source] for source in row["sources"]}) >= 2,
+        writing(proven(row, known),
                 "A deferred fact needs two different sources really submitted to os_read.", 409)
 
 
