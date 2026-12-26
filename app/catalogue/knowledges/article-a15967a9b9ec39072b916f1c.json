@@ -16,10 +16,14 @@
     "id": "article-a15967a9b9ec39072b916f1c",
     "kind": "subject",
     "lang": "fr",
-    "lead": "La moyenne pondérée tient compte de l’importance relative des valeurs. On additionne les produits de chaque valeur par son poids et on divise par la somme des poids, qui sont non négatifs et de somme strictement positive.",
+    "lead": "La moyenne pondérée tient compte de l’importance relative des valeurs. On additionne les produits de chaque valeur par son poids et on divise par la somme des poids, qui sont non négatifs et de somme strictement positive. Selon ce que l’on cherche à résumer, les poids peuvent traduire une durée d’exposition, la contribution d’une observation à l’estimation pour la population visée par une enquête ou la précision d’une estimation.",
     "leadRefs": [
       "source-4d298c84810177524909d5fd",
-      "source-30d43e589edb4280a1c7530c"
+      "source-30d43e589edb4280a1c7530c",
+      "source-e38a3ae093a381d820166245",
+      "source-756f201b480570a58325b7a5",
+      "source-a8a077345b6da36be86e3a59",
+      "source-a39da6db13a3381136ea75a7"
     ],
     "policy": {
       "attribution": "Moyenne pondérée",
@@ -31,7 +35,7 @@
     },
     "published": true,
     "relations": [],
-    "revision": 1,
+    "revision": 2,
     "sections": [
       {
         "heading": "Combiner des groupes",
@@ -50,6 +54,35 @@
           "source-30d43e589edb4280a1c7530c"
         ],
         "text": "Des poids égaux redonnent la moyenne arithmétique des valeurs à combiner. Appliqués aux deux moyennes de groupe, ils donnent 4. Ce résultat accorde la même importance aux groupes et serait trompeur si l’on cherchait la moyenne de toutes les observations."
+      },
+      {
+        "heading": "Poids relatifs",
+        "refs": [
+          "source-e38a3ae093a381d820166245"
+        ],
+        "text": "Multiplier tous les poids par le même facteur strictement positif ne change pas la moyenne : le numérateur et le dénominateur sont multipliés par ce même facteur. On peut donc exprimer chaque poids comme une part du total et additionner directement les produits des valeurs par ces parts. Une valeur de poids nul ne contribue pas au résultat. Avec des poids non négatifs, la moyenne reste comprise entre la plus petite et la plus grande des valeurs de poids positif."
+      },
+      {
+        "heading": "Moyenne dans le temps",
+        "refs": [
+          "source-e38a3ae093a381d820166245"
+        ],
+        "text": "Dans l’étude « Personal PM2.5 Exposure Using Time-Weighted Average Scenarios in the Seoul Metropolitan Area », menée auprès d’adultes de la région métropolitaine de Séoul, la concentration de particules fines dans chaque lieu a été pondérée par le temps que chaque personne y avait passé pour estimer son exposition moyenne sur la journée. À concentration égale, une exposition plus longue pèse donc davantage dans le calcul. Parmi les méthodes testées, celle qui combinait les durées propres à chaque participant et des concentrations propres aux différents lieux donnait les estimations les plus proches des mesures réalisées avec des appareils portatifs. Ce scénario sous-estimait toutefois légèrement les concentrations lors de brefs épisodes de forte concentration. Une moyenne journalière, même exacte, n’indique pas la hauteur des pics."
+      },
+      {
+        "heading": "Poids d’enquête",
+        "refs": [
+          "source-756f201b480570a58325b7a5"
+        ],
+        "text": "Dans une enquête, les poids peuvent servir à tenir compte de la façon dont les personnes ont été sélectionnées. La moyenne vise alors à renseigner sur la population que l’enquête cherche à représenter, plutôt qu’à décrire les seuls répondants en leur donnant à tous le même poids. L’étude « Association of remnant cholesterol with depression among US adults » a analysé les données des adultes de 18 ans ou plus des cycles 2005–2016 de l’enquête américaine sur la santé et la nutrition (NHANES). Les auteurs ont calculé des moyennes pondérées pour les variables continues, comme l’âge, en utilisant les poids du sous-échantillon examiné à jeun. Ils ont exclu les dossiers auxquels il manquait des données nécessaires à l’analyse, ainsi que ceux dont le poids d’enquête était nul."
+      },
+      {
+        "heading": "Précision des estimations",
+        "refs": [
+          "source-a39da6db13a3381136ea75a7",
+          "source-a8a077345b6da36be86e3a59"
+        ],
+        "text": "Une méta-analyse peut combiner les estimations d’un effet issues de plusieurs études en donnant davantage de poids aux plus précises. Une méthode consiste à utiliser l’inverse de la variance de chaque estimation : plus cette mesure de l’incertitude statistique est faible, plus le poids est grand. Cette règle ne garantit pas une estimation sans biais. Dans « Reducing the biases of the conventional meta-analysis of correlations », les auteurs ont retrouvé, dans des simulations reproduisant des conditions courantes en psychologie, un biais de petit échantillon dans les méta-analyses classiques de corrélations. Ce biais vient du fait que les poids sont calculés à partir de variances qui dépendent elles-mêmes des corrélations estimées."
       }
     ],
     "slug": "article-a15967a9b9ec39072b916f1c",
@@ -83,6 +116,66 @@
         },
         "title": "NumPy · numpy.average · Relevé documentaire du 22 décembre 2026",
         "url": ""
+      },
+      {
+        "edition": "PMC13211426 · 2026-12-26 · fb62617491f2e777fb72d7a72ae03371d01457011e37b581fe4d2f444d53c74f",
+        "id": "source-e38a3ae093a381d820166245",
+        "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13211426.1/PMC13211426.1.xml",
+        "policy": {
+          "attribution": "Personal PM2.5 Exposure Using Time-Weighted Average Scenarios in the Seoul Metropolitan Area · PMC13211426 · 2026-12-26 · fb62617491f2e777fb72d7a72ae03371d01457011e37b581fe4d2f444d53c74f",
+          "export": true,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "Personal PM2.5 Exposure Using Time-Weighted Average Scenarios in the Seoul Metropolitan Area · PMC13211426 · 2026-12-26 · fb62617491f2e777fb72d7a72ae03371d01457011e37b581fe4d2f444d53c74f",
+        "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13211426.1/PMC13211426.1.xml"
+      },
+      {
+        "edition": "PMC10108798 · 2026-12-26 · 2c07bfbcdf82fa4774ff23a82da5212b536221ab3d164bc5349cfd594e6fa5ae",
+        "id": "source-756f201b480570a58325b7a5",
+        "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC10108798.1/PMC10108798.1.xml",
+        "policy": {
+          "attribution": "Association of remnant cholesterol with depression among US adults · PMC10108798 · 2026-12-26 · 2c07bfbcdf82fa4774ff23a82da5212b536221ab3d164bc5349cfd594e6fa5ae",
+          "export": true,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "Association of remnant cholesterol with depression among US adults · PMC10108798 · 2026-12-26 · 2c07bfbcdf82fa4774ff23a82da5212b536221ab3d164bc5349cfd594e6fa5ae",
+        "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC10108798.1/PMC10108798.1.xml"
+      },
+      {
+        "edition": "PMC12631149 · 2026-12-26 · 11fd49642f4ec017abb92e2954eef0ed6c53d3670a6d4dc21ae81d5e1ca7cdcd",
+        "id": "source-a8a077345b6da36be86e3a59",
+        "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12631149.1/PMC12631149.1.xml",
+        "policy": {
+          "attribution": "Reducing the biases of the conventional meta-analysis of correlations · PMC12631149 · 2026-12-26 · 11fd49642f4ec017abb92e2954eef0ed6c53d3670a6d4dc21ae81d5e1ca7cdcd",
+          "export": true,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "Reducing the biases of the conventional meta-analysis of correlations · PMC12631149 · 2026-12-26 · 11fd49642f4ec017abb92e2954eef0ed6c53d3670a6d4dc21ae81d5e1ca7cdcd",
+        "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12631149.1/PMC12631149.1.xml"
+      },
+      {
+        "edition": "PMC6521194 · 2026-12-26 · f30c687ccd4b894d41e8408294c2731574057f6219b74aa7e0c56c0b007a97f3",
+        "id": "source-a39da6db13a3381136ea75a7",
+        "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC6521194.1/PMC6521194.1.xml",
+        "policy": {
+          "attribution": "Vitamin C Can Shorten the Length of Stay in the ICU: A Meta-Analysis · PMC6521194 · 2026-12-26 · f30c687ccd4b894d41e8408294c2731574057f6219b74aa7e0c56c0b007a97f3",
+          "export": true,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "Vitamin C Can Shorten the Length of Stay in the ICU: A Meta-Analysis · PMC6521194 · 2026-12-26 · f30c687ccd4b894d41e8408294c2731574057f6219b74aa7e0c56c0b007a97f3",
+        "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC6521194.1/PMC6521194.1.xml"
       }
     ],
     "title": "Moyenne pondérée",
@@ -95,7 +188,104 @@
       "id": "article-a15967a9b9ec39072b916f1c",
       "op": "correct",
       "revision": 1
+    },
+    {
+      "at": "2026-12-26T11:20:56+00:00",
+      "id": "article-a15967a9b9ec39072b916f1c",
+      "op": "correct",
+      "revision": 2
     }
   ],
-  "versions": []
+  "versions": [
+    {
+      "allowed": true,
+      "facts": [
+        {
+          "id": "measure",
+          "label": "Diviseur avec des poids non normalisés",
+          "reason": "",
+          "refs": [
+            "source-4d298c84810177524909d5fd"
+          ],
+          "status": "documented",
+          "value": "Somme des poids"
+        }
+      ],
+      "id": "article-a15967a9b9ec39072b916f1c",
+      "kind": "subject",
+      "lang": "fr",
+      "lead": "La moyenne pondérée tient compte de l’importance relative des valeurs. On additionne les produits de chaque valeur par son poids et on divise par la somme des poids, qui sont non négatifs et de somme strictement positive.",
+      "leadRefs": [
+        "source-4d298c84810177524909d5fd",
+        "source-30d43e589edb4280a1c7530c"
+      ],
+      "policy": {
+        "attribution": "Moyenne pondérée",
+        "export": false,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "published": true,
+      "relations": [],
+      "revision": 1,
+      "sections": [
+        {
+          "heading": "Combiner des groupes",
+          "id": "sec-1",
+          "refs": [
+            "source-4d298c84810177524909d5fd",
+            "source-30d43e589edb4280a1c7530c"
+          ],
+          "text": "Deux groupes de 10 et 30 observations, de moyennes respectives 2 et 6, donnent une moyenne commune de 5 quand chaque moyenne de groupe est pondérée par son effectif. Chaque observation compte alors autant."
+        },
+        {
+          "heading": "Choisir les poids",
+          "id": "sec-2",
+          "refs": [
+            "source-4d298c84810177524909d5fd",
+            "source-30d43e589edb4280a1c7530c"
+          ],
+          "text": "Des poids égaux redonnent la moyenne arithmétique des valeurs à combiner. Appliqués aux deux moyennes de groupe, ils donnent 4. Ce résultat accorde la même importance aux groupes et serait trompeur si l’on cherchait la moyenne de toutes les observations."
+        }
+      ],
+      "slug": "article-a15967a9b9ec39072b916f1c",
+      "sources": [
+        {
+          "edition": "Relevé documentaire du 22 décembre 2026",
+          "id": "source-4d298c84810177524909d5fd",
+          "locator": "https://mathworld.wolfram.com/WeightedMean.html — Moyenne discrète et poids relatifs",
+          "policy": {
+            "attribution": "Wolfram MathWorld · Weighted Mean · Relevé documentaire du 22 décembre 2026",
+            "export": false,
+            "quote": false,
+            "read": true,
+            "reference": true,
+            "revoked": false
+          },
+          "title": "Wolfram MathWorld · Weighted Mean · Relevé documentaire du 22 décembre 2026",
+          "url": ""
+        },
+        {
+          "edition": "Relevé documentaire du 22 décembre 2026",
+          "id": "source-30d43e589edb4280a1c7530c",
+          "locator": "https://numpy.org/doc/stable/reference/generated/numpy.average.html — Parameters, weights",
+          "policy": {
+            "attribution": "NumPy · numpy.average · Relevé documentaire du 22 décembre 2026",
+            "export": false,
+            "quote": false,
+            "read": true,
+            "reference": true,
+            "revoked": false
+          },
+          "title": "NumPy · numpy.average · Relevé documentaire du 22 décembre 2026",
+          "url": ""
+        }
+      ],
+      "title": "Moyenne pondérée",
+      "type": "Notion statistique",
+      "variants": {}
+    }
+  ]
 }
