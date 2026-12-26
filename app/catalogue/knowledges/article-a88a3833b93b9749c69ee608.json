@@ -16,9 +16,11 @@
     "id": "article-a88a3833b93b9749c69ee608",
     "kind": "subject",
     "lang": "fr",
-    "lead": "Dans le plan euclidien, le carré est un quadrilatère convexe régulier. Ses quatre côtés ont la même longueur et chacun de ses quatre angles est droit.",
+    "lead": "Dans le plan euclidien, le carré est un quadrilatère convexe régulier. Ses quatre côtés ont la même longueur et chacun de ses quatre angles est droit. Le carré est aussi un losange, puisque ses quatre côtés ont la même longueur.",
     "leadRefs": [
-      "source-15768f2723a4e225ec1c7d2d"
+      "source-15768f2723a4e225ec1c7d2d",
+      "source-a815275c26f32950037aeb8d",
+      "source-b365145cf613d283e960336a"
     ],
     "policy": {
       "attribution": "Carré géométrique",
@@ -30,7 +32,7 @@
     },
     "published": true,
     "relations": [],
-    "revision": 1,
+    "revision": 2,
     "sections": [
       {
         "heading": "Angles et diagonales",
@@ -47,6 +49,38 @@
           "source-15768f2723a4e225ec1c7d2d"
         ],
         "text": "Si a désigne la longueur d’un côté, le périmètre vaut 4a, soit quatre fois cette longueur. L’aire vaut a², le produit de la longueur du côté par elle-même. Quand on double cette longueur, l’aire est multipliée par quatre."
+      },
+      {
+        "heading": "Longueur et rôle des diagonales",
+        "refs": [
+          "source-a815275c26f32950037aeb8d",
+          "source-f081c5e02a53856f7f56f17e",
+          "source-b365145cf613d283e960336a"
+        ],
+        "text": "Chaque diagonale est l’hypoténuse d’un triangle rectangle dont les deux côtés de l’angle droit mesurent a, la longueur du côté du carré. D’après le théorème de Pythagore, sa longueur est donc √(a² + a²) = a√2. Les deux diagonales ont ainsi la même longueur. Chacune partage en deux angles égaux les angles des sommets qu’elle relie."
+      },
+      {
+        "heading": "Cercles inscrit et circonscrit",
+        "refs": [
+          "source-16a8e4b6c675411429fa556b",
+          "source-80893cd328607c6fa8308454",
+          "source-a815275c26f32950037aeb8d"
+        ],
+        "text": "Le cercle inscrit est tangent à chaque côté : il le touche sans le couper, en son milieu. Le cercle circonscrit, lui, passe par tous les sommets et a pour centre le point de rencontre des diagonales. Son rayon est donc la moitié de la longueur d’une diagonale."
+      },
+      {
+        "heading": "Construction à partir d’un côté",
+        "refs": [
+          "source-2aedf778dc01dcda9fbca99f"
+        ],
+        "text": "Dans les Éléments, Euclide construit un carré à partir d’un segment donné. À une extrémité, il trace une perpendiculaire au segment et y reporte la longueur de celui-ci pour former le côté adjacent. Par l’extrémité libre de ce nouveau côté, il trace une parallèle au segment initial. Par l’autre extrémité du segment initial, il trace une parallèle au côté qu’il vient de construire. Leur intersection donne le dernier sommet."
+      },
+      {
+        "heading": "Pavage du plan",
+        "refs": [
+          "source-a815275c26f32950037aeb8d"
+        ],
+        "text": "Des carrés de même taille peuvent recouvrir le plan sans trou ni chevauchement, en se rejoignant côté contre côté. Leurs sommets forment alors le réseau de points d’un quadrillage, comme les intersections des lignes sur du papier quadrillé."
       }
     ],
     "slug": "article-a88a3833b93b9749c69ee608",
@@ -65,6 +99,96 @@
         },
         "title": "Wolfram MathWorld · Square · Relevé documentaire du 22 décembre 2026",
         "url": ""
+      },
+      {
+        "edition": "web-5b2e2df20c2f58e8 · 2026-12-26 · eeebbe1cd3d007c45e69ab249b788627a09a72043f495ee1555a978a87583275",
+        "id": "source-a815275c26f32950037aeb8d",
+        "locator": "https://en.wikipedia.org/wiki/Square",
+        "policy": {
+          "attribution": "Square - Wikipedia · web-5b2e2df20c2f58e8 · 2026-12-26 · eeebbe1cd3d007c45e69ab249b788627a09a72043f495ee1555a978a87583275",
+          "export": true,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "Square - Wikipedia · web-5b2e2df20c2f58e8 · 2026-12-26 · eeebbe1cd3d007c45e69ab249b788627a09a72043f495ee1555a978a87583275",
+        "url": "https://en.wikipedia.org/wiki/Square"
+      },
+      {
+        "edition": "web-b0f8c66aad8e8f11 · 2026-12-26 · c4349b149ae88fed9fdd81528f25cbda56a5bf05877247a65e945ee9053e1d79",
+        "id": "source-b365145cf613d283e960336a",
+        "locator": "https://mathworld.wolfram.com/Square.html",
+        "policy": {
+          "attribution": "Square -- from Wolfram MathWorld · web-b0f8c66aad8e8f11 · 2026-12-26 · c4349b149ae88fed9fdd81528f25cbda56a5bf05877247a65e945ee9053e1d79",
+          "export": true,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "Square -- from Wolfram MathWorld · web-b0f8c66aad8e8f11 · 2026-12-26 · c4349b149ae88fed9fdd81528f25cbda56a5bf05877247a65e945ee9053e1d79",
+        "url": "https://mathworld.wolfram.com/Square.html"
+      },
+      {
+        "edition": "web-00ee6dbd6ef67455 · 2026-12-26 · 0573304911010e39676317f67494ca99c85ec6c81322a2e6fc81f50ff3404da9",
+        "id": "source-f081c5e02a53856f7f56f17e",
+        "locator": "https://www.mathsisfun.com/geometry/square.html",
+        "policy": {
+          "attribution": "Square (Geometry) · web-00ee6dbd6ef67455 · 2026-12-26 · 0573304911010e39676317f67494ca99c85ec6c81322a2e6fc81f50ff3404da9",
+          "export": true,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "Square (Geometry) · web-00ee6dbd6ef67455 · 2026-12-26 · 0573304911010e39676317f67494ca99c85ec6c81322a2e6fc81f50ff3404da9",
+        "url": "https://www.mathsisfun.com/geometry/square.html"
+      },
+      {
+        "edition": "web-da14e3702d37bae4 · 2026-12-26 · ea2a49e549ce18a7704120f20bf1e725fa01842a61c1ad5e1a5ae976ef3212b8",
+        "id": "source-16a8e4b6c675411429fa556b",
+        "locator": "https://mathcs.clarku.edu/~djoyce/java/elements/bookIV/propIV8.html",
+        "policy": {
+          "attribution": "Euclid's Elements, Book IV, Proposition 8 · web-da14e3702d37bae4 · 2026-12-26 · ea2a49e549ce18a7704120f20bf1e725fa01842a61c1ad5e1a5ae976ef3212b8",
+          "export": true,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "Euclid's Elements, Book IV, Proposition 8 · web-da14e3702d37bae4 · 2026-12-26 · ea2a49e549ce18a7704120f20bf1e725fa01842a61c1ad5e1a5ae976ef3212b8",
+        "url": "https://mathcs.clarku.edu/~djoyce/java/elements/bookIV/propIV8.html"
+      },
+      {
+        "edition": "web-6c38e7af15e5c253 · 2026-12-26 · 4a19dccea73762c2eebf6af5ed7d83cb62bfde9db096912868f149587ba87b50",
+        "id": "source-80893cd328607c6fa8308454",
+        "locator": "https://mathcs.clarku.edu/~djoyce/java/elements/bookIV/propIV9.html",
+        "policy": {
+          "attribution": "Euclid's Elements, Book IV, Proposition 9 · web-6c38e7af15e5c253 · 2026-12-26 · 4a19dccea73762c2eebf6af5ed7d83cb62bfde9db096912868f149587ba87b50",
+          "export": true,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "Euclid's Elements, Book IV, Proposition 9 · web-6c38e7af15e5c253 · 2026-12-26 · 4a19dccea73762c2eebf6af5ed7d83cb62bfde9db096912868f149587ba87b50",
+        "url": "https://mathcs.clarku.edu/~djoyce/java/elements/bookIV/propIV9.html"
+      },
+      {
+        "edition": "web-790897e5f67609ca · 2026-12-26 · 9c02b2a1cd65fc348a707f828739096757e91a15202dd61e6a1e6f6927fb44c4",
+        "id": "source-2aedf778dc01dcda9fbca99f",
+        "locator": "https://mathcs.clarku.edu/~djoyce/java/elements/bookI/propI46.html",
+        "policy": {
+          "attribution": "Euclid's Elements, Book I, Proposition 46 · web-790897e5f67609ca · 2026-12-26 · 9c02b2a1cd65fc348a707f828739096757e91a15202dd61e6a1e6f6927fb44c4",
+          "export": true,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "Euclid's Elements, Book I, Proposition 46 · web-790897e5f67609ca · 2026-12-26 · 9c02b2a1cd65fc348a707f828739096757e91a15202dd61e6a1e6f6927fb44c4",
+        "url": "https://mathcs.clarku.edu/~djoyce/java/elements/bookI/propI46.html"
       }
     ],
     "title": "Carré géométrique",
@@ -77,7 +201,86 @@
       "id": "article-a88a3833b93b9749c69ee608",
       "op": "correct",
       "revision": 1
+    },
+    {
+      "at": "2026-12-26T10:29:32+00:00",
+      "id": "article-a88a3833b93b9749c69ee608",
+      "op": "correct",
+      "revision": 2
     }
   ],
-  "versions": []
+  "versions": [
+    {
+      "allowed": true,
+      "facts": [
+        {
+          "id": "measure",
+          "label": "Nombre d’angles droits",
+          "reason": "",
+          "refs": [
+            "source-15768f2723a4e225ec1c7d2d"
+          ],
+          "status": "documented",
+          "value": "4"
+        }
+      ],
+      "id": "article-a88a3833b93b9749c69ee608",
+      "kind": "subject",
+      "lang": "fr",
+      "lead": "Dans le plan euclidien, le carré est un quadrilatère convexe régulier. Ses quatre côtés ont la même longueur et chacun de ses quatre angles est droit.",
+      "leadRefs": [
+        "source-15768f2723a4e225ec1c7d2d"
+      ],
+      "policy": {
+        "attribution": "Carré géométrique",
+        "export": false,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "published": true,
+      "relations": [],
+      "revision": 1,
+      "sections": [
+        {
+          "heading": "Angles et diagonales",
+          "id": "sec-1",
+          "refs": [
+            "source-15768f2723a4e225ec1c7d2d"
+          ],
+          "text": "Ses quatre angles droits en font un rectangle, qui est aussi un parallélogramme. Les deux diagonales du carré se coupent à angle droit et leur point de rencontre est le milieu de chacune."
+        },
+        {
+          "heading": "Périmètre et aire",
+          "id": "sec-2",
+          "refs": [
+            "source-15768f2723a4e225ec1c7d2d"
+          ],
+          "text": "Si a désigne la longueur d’un côté, le périmètre vaut 4a, soit quatre fois cette longueur. L’aire vaut a², le produit de la longueur du côté par elle-même. Quand on double cette longueur, l’aire est multipliée par quatre."
+        }
+      ],
+      "slug": "article-a88a3833b93b9749c69ee608",
+      "sources": [
+        {
+          "edition": "Relevé documentaire du 22 décembre 2026",
+          "id": "source-15768f2723a4e225ec1c7d2d",
+          "locator": "https://mathworld.wolfram.com/Square.html — Définition, diagonales, équations (1) et (2)",
+          "policy": {
+            "attribution": "Wolfram MathWorld · Square · Relevé documentaire du 22 décembre 2026",
+            "export": false,
+            "quote": false,
+            "read": true,
+            "reference": true,
+            "revoked": false
+          },
+          "title": "Wolfram MathWorld · Square · Relevé documentaire du 22 décembre 2026",
+          "url": ""
+        }
+      ],
+      "title": "Carré géométrique",
+      "type": "Objet géométrique",
+      "variants": {}
+    }
+  ]
 }
