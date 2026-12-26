@@ -1,0 +1,172 @@
+{
+  "article": {
+    "allowed": true,
+    "facts": [],
+    "id": "article-f22584050fe935c87bd05147",
+    "kind": "subject",
+    "lang": "fr",
+    "lead": "Le PDF, sigle de Portable Document Format (« format de document portable »), est un format de fichier informatique mis au point par la société américaine Adobe en 1993. Il sert à présenter des documents, texte mis en forme et images compris, d'une manière qui ne dépend ni du logiciel, ni du matériel, ni du système d'exploitation. Un fichier PDF décrit des pages dont la mise en page est fixée à l'avance. D'abord contrôlé par Adobe, le format est devenu en 2008 une norme internationale, ISO 32000, dont l'édition la plus récente mentionnée ici date de décembre 2020. Il est très répandu dans l'administration fédérale américaine. Toujours aux États-Unis, la Bibliothèque du Congrès indiquait en mars 2020 en conserver plus de 100 millions de fichiers. Le format pose aussi des difficultés. Sa complexité gêne la conservation des documents. Une page d'apparence correcte peut être mal restituée par les outils de lecture destinés aux personnes handicapées. Enfin, des fichiers malveillants exploitent des failles des logiciels de lecture.",
+    "leadRefs": [
+      "source-f2a96b778a984de3f3ba0ddc",
+      "source-1a97685589afac67789eab61",
+      "source-3f61bd32f9b1eb6e18d493be",
+      "source-d86d430768e39bfbdd479f07"
+    ],
+    "policy": {
+      "attribution": "PDF",
+      "export": true,
+      "quote": false,
+      "read": true,
+      "reference": true,
+      "revoked": false
+    },
+    "published": true,
+    "relations": [],
+    "revision": 1,
+    "sections": [
+      {
+        "heading": "Une page à l'aspect fixé",
+        "refs": [
+          "source-f2a96b778a984de3f3ba0ddc",
+          "source-1a97685589afac67789eab61"
+        ],
+        "text": "Un PDF rassemble ce qu'il faut pour afficher un document : le texte, les polices de caractères, les dessins vectoriels, définis par des formes géométriques, et les images matricielles, composées de points. La page garde la disposition voulue par l'auteur au lieu d'être recomposée selon l'écran. Des spécialistes de la Bibliothèque du Congrès, des Archives nationales américaines et de la PDF Association voient dans cette fidélité à une forme définitive l'intérêt fondamental du format.\n\nLe PDF s'appuie sur PostScript, un autre langage d'Adobe. Un fichier PostScript est un programme que l'on exécute. Lorsqu'on le convertit en PDF, ses instructions sont transformées en une description statique, qui énonce le contenu de la page sans calcul à dérouler. Cette description est ensuite compressée et réunie avec les éléments dont elle dépend, comme les polices.\n\nCette fidélité n'est pas garantie dans tous les cas. Un PDF peut être créé sans que ses polices ou ses profils de couleur y soient intégrés, ce qui fait peser un risque sur son affichage futur. Le résultat dépend aussi du logiciel de lecture, car tous n'appliquent pas aussi bien les règles du format ni leur version la plus récente."
+      },
+      {
+        "heading": "D'un projet d'Adobe à une norme",
+        "refs": [
+          "source-f2a96b778a984de3f3ba0ddc",
+          "source-8bbe30a7eba1835e63a323ec"
+        ],
+        "text": "Selon l'encyclopédie Wikipédia en anglais, d'où provient cette chronologie, le PDF a pour origine le projet Camelot, lancé en 1991 par John Warnock, cofondateur d'Adobe. Dans un texte rédigé pour ce projet, Warnock proposait une version simplifiée de PostScript, langage surtout conçu pour l'impression. Elle devait permettre d'afficher des pages sur n'importe quel écran et n'importe quel type d'ordinateur.\n\nLa première version du PDF date de 1993. La même année, Adobe a rendu la spécification du format, c'est-à-dire sa description technique, disponible gratuitement. L'entreprise a aussi distribué gratuitement son logiciel de lecture à partir de la version 2.0 de ce logiciel, à ne pas confondre avec la version 2.0 du format, bien plus tardive.\n\nDans ses premières années, le PDF était surtout apprécié en publication assistée par ordinateur, la préparation de documents imprimés sur ordinateur. Il avait plusieurs concurrents, dont DjVu, Envoy et même PostScript.\n\nLa gratuité de la spécification n'en faisait pas encore un format ouvert : Adobe en gardait le contrôle. Le 1er juillet 2008, la version 1.7 est devenue la norme ISO 32000-1, publiée par l'Organisation internationale de normalisation (ISO). Un comité d'experts volontaires en a alors pris la charge. La même année, Adobe a accordé une licence sans redevance sur ses brevets nécessaires aux logiciels conformes.\n\nL'ouverture restait incomplète. La norme de 2008 renvoyait encore à des techniques propres à Adobe, notamment XFA, une architecture de formulaires, et une extension du langage de programmation JavaScript. La version 2.0 du format, ou ISO 32000-2, publiée en 2017, ne s'appuie plus sur de telles références obligatoires. Une deuxième édition l'a corrigée et clarifiée en décembre 2020. Son texte peut être téléchargé gratuitement depuis avril 2023."
+      },
+      {
+        "heading": "L'organisation interne du fichier",
+        "refs": [
+          "source-d86d430768e39bfbdd479f07",
+          "source-f2a96b778a984de3f3ba0ddc"
+        ],
+        "text": "Derrière la page visible, un PDF est un ensemble d'objets numérotés. Un objet peut porter du texte, une police, une image, une vidéo, un lien ou un signet. Deux nombres l'identifient : son numéro de série et un numéro de génération, qui sert à indiquer s'il a été modifié. Certains objets, appelés flux, stockent des données, précédées d'un petit dictionnaire qui en donne surtout la longueur et le mode de codage.\n\nMatériellement, le fichier comprend quatre parties. L'en-tête indique la version du PDF. Le corps, partie centrale, contient les objets. La table des références croisées sert d'index pour les retrouver. La fin du fichier donne notamment l'emplacement de cette table.\n\nUn logiciel ne lit donc pas simplement le fichier du début à la fin. Il part de l'élément racine signalé à la fin du fichier, puis suit une arborescence qui mène aux pages, au plan du document et à d'autres informations. L'ordre dans lequel les données sont rangées peut ainsi différer de l'ordre dans lequel une personne lit la page."
+      },
+      {
+        "heading": "Des usages très variés",
+        "refs": [
+          "source-1a97685589afac67789eab61",
+          "source-f2a96b778a984de3f3ba0ddc"
+        ],
+        "text": "La diffusion du PDF tient en partie à la facilité avec laquelle on le crée et on l'ouvre. De nombreux logiciels proposent d'enregistrer un document dans ce format. Des lecteurs gratuits accompagnent la plupart des ordinateurs, des téléphones, des tablettes et des navigateurs. Chacun peut aussi programmer des outils de lecture ou d'écriture sans payer de redevance à Adobe.\n\nL'administration fédérale américaine en fournit un exemple bien décrit. Ses tribunaux exigent des dossiers en PDF. Son service des impôts et son département d'État emploient des formulaires PDF pour recueillir des données, et des documents PDF pour publier des informations. Ce cas ne permet pas de mesurer l'usage du format dans le reste du monde.\n\nLe PDF n'est pas toujours une simple page imprimable. Il peut contenir des formulaires, de la vidéo, des données en trois dimensions, des calques et des programmes en JavaScript. Certains logiciels permettent d'y surligner des passages ou d'y ajouter des notes. Toutes ces fonctions ne sont pas disponibles partout : plusieurs techniques propres à Adobe ne sont pas prises en charge par les logiciels d'autres éditeurs."
+      },
+      {
+        "heading": "Conserver les documents",
+        "refs": [
+          "source-1a97685589afac67789eab61",
+          "source-3f61bd32f9b1eb6e18d493be"
+        ],
+        "text": "Dans un billet de mars 2020 cosigné avec les Archives nationales américaines et la PDF Association, la Bibliothèque du Congrès évaluait ses PDF à environ 110 To, soit plus de 100 millions de fichiers, un total alors en augmentation. Beaucoup provenaient de la collecte d'archives de sites web gouvernementaux. Pour les textes numériques, elle classe parmi ses formats préférés les PDF de haute qualité, par exemple ceux dont le texte est interrogeable et les polices intégrées.\n\nLes auteurs du billet jugent l'ouverture du format favorable à l'archivage, car elle évite de dépendre d'un seul fournisseur. Ils en soulignent aussi la complexité : la spécification de base compte environ 1000 pages. Une erreur d'interprétation ou un défaut de logiciel peut produire un fichier qui s'affiche bien chez son créateur, mais ne s'ouvre pas ailleurs. Le chiffrement par mot de passe, utile au quotidien, gêne lui aussi la conservation.\n\nUne variante restreinte, le PDF/A, a été conçue pour la conservation à long terme. Ses premières règles interdisaient les fonctions jugées risquées pour l'affichage futur : chiffrement, JavaScript et fichiers intégrés. Les versions plus récentes en autorisent certaines, lorsque le risque peut être réduit autrement. Des outils de contrôle, comme le logiciel libre veraPDF, vérifient qu'un fichier respecte la variante annoncée."
+      },
+      {
+        "heading": "L'accès des personnes handicapées",
+        "refs": [
+          "source-f2a96b778a984de3f3ba0ddc"
+        ],
+        "text": "Un PDF lisible à l'œil n'est pas forcément utilisable avec un lecteur d'écran, logiciel qui restitue un contenu aux personnes aveugles ou malvoyantes, par exemple par la voix. Ces outils s'appuient sur des balises, des repères invisibles qui décrivent la structure et le sens du contenu. Un PDF qui en comporte est dit balisé.\n\nSelon Wikipédia en anglais, un même document présente ainsi trois vues : la page affichée, les balises et l'ordre des objets dans le fichier. Elles peuvent se contredire, selon la manière dont le document a été créé. Une page d'apparence correcte peut donc être mal restituée.\n\nLe balisage est facultatif et n'est pas nécessaire pour un document seulement destiné à l'impression. Ses règles étaient assez vagues dans la norme de 2008, et sa prise en charge par les logiciels restait inégale en 2021. La version 2.0 du format les expose mieux. Une norme consacrée à l'accessibilité, le PDF/UA, existe par ailleurs depuis 2012. Ces textes fixent des règles, mais ne rendent pas accessibles les fichiers qui ne les suivent pas. On ne peut pas établir ici quelle part des PDF en circulation est correctement balisée."
+      },
+      {
+        "heading": "Les fichiers malveillants",
+        "refs": [
+          "source-d86d430768e39bfbdd479f07"
+        ],
+        "text": "Un PDF peut servir à attaquer un ordinateur. Cette partie s'appuie sur une seule étude, publiée en 2023, qui propose un modèle de détection à deux niveaux (« Double-Layer Detection Model of Malicious PDF Documents »). Selon ses auteurs, l'attaque exploite généralement une faille du logiciel de lecture. Le plus souvent, il s'agit d'un dépassement de tampon : le programme écrit des données au-delà de l'espace de mémoire prévu. Du code JavaScript placé dans le document aide alors à faire exécuter des commandes. L'étude rapporte, d'après des travaux antérieurs, que plus de 90 % des attaques ont besoin de JavaScript ou d'autres codes. D'autres exploitent la structure même du document, si bien que rechercher du JavaScript ne suffit pas.\n\nLes auteurs ont donc combiné des indices tirés du contenu, de la structure et du code. Leur modèle a été testé sur 1374 fichiers malveillants et 1574 fichiers sains, avec un taux de bonnes réponses de 95,9 %. Ce résultat vaut pour leurs échantillons, dont une partie des fichiers sains a été créée pour l'expérience. Il ne garantit pas la même efficacité face à d'autres attaques. La composition de cet ensemble n'indique pas non plus la proportion de PDF dangereux en circulation."
+      }
+    ],
+    "slug": "article-f22584050fe935c87bd05147",
+    "sources": [
+      {
+        "edition": "web-99760125e69df768 · 2026-12-26 · 2176e06893f69786f4497ca06c4f3642b576b3981a7f6f3fd53ae57bb1771a01",
+        "id": "source-f2a96b778a984de3f3ba0ddc",
+        "locator": "https://en.wikipedia.org/wiki/PDF",
+        "policy": {
+          "attribution": "PDF - Wikipedia · web-99760125e69df768 · 2026-12-26 · 2176e06893f69786f4497ca06c4f3642b576b3981a7f6f3fd53ae57bb1771a01",
+          "export": true,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "PDF - Wikipedia · web-99760125e69df768 · 2026-12-26 · 2176e06893f69786f4497ca06c4f3642b576b3981a7f6f3fd53ae57bb1771a01",
+        "url": ""
+      },
+      {
+        "edition": "web-2dec49a5211eb615 · 2026-12-26 · cbde965b4483f8ac120f618fb93352d963274482618ec92f0fdcf461b507ed30",
+        "id": "source-1a97685589afac67789eab61",
+        "locator": "https://blogs.loc.gov/thesignal/2020/03/pdf-is-here-to-stay/",
+        "policy": {
+          "attribution": "PDF is Here to Stay: Archiving with the Portable Document Format | The Signal · web-2dec49a5211eb615 · 2026-12-26 · cbde965b4483f8ac120f618fb93352d963274482618ec92f0fdcf461b507ed30",
+          "export": true,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "PDF is Here to Stay: Archiving with the Portable Document Format | The Signal · web-2dec49a5211eb615 · 2026-12-26 · cbde965b4483f8ac120f618fb93352d963274482618ec92f0fdcf461b507ed30",
+        "url": ""
+      },
+      {
+        "edition": "web-dee799e8158ea7f7 · 2026-12-26 · 68b3023ed5b174935a891b482d0fe77bf9fc60ee63bed95f3c83edc859d68406",
+        "id": "source-3f61bd32f9b1eb6e18d493be",
+        "locator": "https://blogs.loc.gov/thesignal/2020/03/",
+        "policy": {
+          "attribution": "March 2020 | The Signal · web-dee799e8158ea7f7 · 2026-12-26 · 68b3023ed5b174935a891b482d0fe77bf9fc60ee63bed95f3c83edc859d68406",
+          "export": true,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "March 2020 | The Signal · web-dee799e8158ea7f7 · 2026-12-26 · 68b3023ed5b174935a891b482d0fe77bf9fc60ee63bed95f3c83edc859d68406",
+        "url": ""
+      },
+      {
+        "edition": "PMC10378245 · 2026-12-26 · 640f3a4adaf96174d440a83bf1cdab27980c9f57edd7ecd39a08f4d099a0b91a",
+        "id": "source-d86d430768e39bfbdd479f07",
+        "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC10378245.1/PMC10378245.1.xml",
+        "policy": {
+          "attribution": "Double-Layer Detection Model of Malicious PDF Documents Based on Entropy Method with Multiple Features · PMC10378245 · 2026-12-26 · 640f3a4adaf96174d440a83bf1cdab27980c9f57edd7ecd39a08f4d099a0b91a",
+          "export": true,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "Double-Layer Detection Model of Malicious PDF Documents Based on Entropy Method with Multiple Features · PMC10378245 · 2026-12-26 · 640f3a4adaf96174d440a83bf1cdab27980c9f57edd7ecd39a08f4d099a0b91a",
+        "url": ""
+      },
+      {
+        "edition": "web-555bc1288300c211 · 2026-12-26 · e74f18a9c6ca0941df87fd1c746b22a738e0b39574d062976c944ee62f5e3101",
+        "id": "source-8bbe30a7eba1835e63a323ec",
+        "locator": "https://en.wikipedia.org/wiki/History_of_PDF",
+        "policy": {
+          "attribution": "History of PDF - Wikipedia · web-555bc1288300c211 · 2026-12-26 · e74f18a9c6ca0941df87fd1c746b22a738e0b39574d062976c944ee62f5e3101",
+          "export": true,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "History of PDF - Wikipedia · web-555bc1288300c211 · 2026-12-26 · e74f18a9c6ca0941df87fd1c746b22a738e0b39574d062976c944ee62f5e3101",
+        "url": ""
+      }
+    ],
+    "title": "PDF",
+    "type": "Article"
+  },
+  "history": [
+    {
+      "at": "2026-12-26T16:03:57+00:00",
+      "id": "article-f22584050fe935c87bd05147",
+      "op": "correct",
+      "revision": 1
+    }
+  ],
+  "versions": []
+}
