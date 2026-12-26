@@ -5,14 +5,16 @@
     "id": "article-9495bbc9c88e9985ebbe37c0",
     "kind": "subject",
     "lang": "fr",
-    "lead": "Le lac Titicaca, l’un des plus grands lacs d’Amérique du Sud, s’étend sur l’Altiplano andin, à cheval sur le Pérou et la Bolivie. La notice anglophone de Wikipédia indique une superficie de 8 372 km² et une altitude de 3 812 m ; les valeurs publiées varient selon les sources. Le détroit de Tiquina relie ses deux bassins, le Lago Mayor au nord et le Lago Menor au sud. Souvent présenté comme le plus haut lac navigable du monde, le Titicaca doit ce titre à la navigation commerciale : il existe des lacs plus élevés. Son niveau varie au fil des saisons et des années, surtout selon les pluies. À la station bolivienne de Huatajata, il a atteint en janvier 2025 son minimum depuis le début de la série, en 1973.",
+    "lead": "Le lac Titicaca, l’un des plus grands lacs d’Amérique du Sud, s’étend sur l’Altiplano andin, à cheval sur le Pérou et la Bolivie. La notice anglophone de Wikipédia indique une superficie de 8 372 km² et une altitude de 3 812 m ; les valeurs publiées varient selon les sources. Le détroit de Tiquina relie ses deux bassins, le Lago Mayor au nord et le Lago Menor au sud. Souvent présenté comme le plus haut lac navigable du monde, le Titicaca doit ce titre à la navigation commerciale : il existe des lacs plus élevés. Son niveau varie au fil des saisons et des années, surtout selon les pluies. À la station bolivienne de Huatajata, il a atteint en janvier 2025 son minimum depuis le début de la série, en 1973. Son âge est estimé entre 2 et 3 millions d’années, et certaines lignées de petits crustacés semblent s’y être diversifiées sur place. Par des accords conclus entre 1992 et 1996, le Pérou et la Bolivie ont créé une autorité binationale chargée du système hydrographique auquel il appartient.",
     "leadRefs": [
       "source-f1e9051d024abd304c470bed",
       "source-2d0e3a42221e26a5272b8ac2",
       "source-2c99e1f46faae6e7be6d4aca",
       "source-44ea97700cc6a1067962525e",
       "source-d2603a0ed9014983cae26867",
-      "source-069b331ce18be8941573f798"
+      "source-069b331ce18be8941573f798",
+      "source-c3fa13fb28524f1463a622a8",
+      "source-fd61566a1f17d8d8ce1fa079"
     ],
     "policy": {
       "attribution": "Lac Titicaca",
@@ -24,7 +26,7 @@
     },
     "published": true,
     "relations": [],
-    "revision": 2,
+    "revision": 3,
     "sections": [
       {
         "heading": "Bassins et circulation des eaux",
@@ -90,6 +92,49 @@
           "source-f1e9051d024abd304c470bed"
         ],
         "text": "Du côté bolivien, le Katari transporte des eaux usées de l’agglomération d’El Alto vers la baie de Cohana, dans le Lago Menor. Certaines zones peu profondes connaissent une eutrophisation : l’enrichissement de l’eau en nutriments favorise la prolifération d’algues. Du côté péruvien, la baie intérieure de Puno reçoit elle aussi des rejets d’eaux usées de la ville.\n\nDans le secteur bolivien étudié, les concentrations d’arsenic dissous allaient de 5,7 à 14,9 µg/L, autour de la valeur de 10 µg/L retenue par l’Organisation mondiale de la santé pour l’eau potable. Elles sont compatibles avec un fond géologique régional naturellement élevé. La légère diminution des concentrations du Katari vers la baie de Cohana suggère que la rivière pourrait aussi apporter de l’arsenic issu d’activités humaines en amont. Ces mesures locales ne sont pas représentatives de tout le lac et ne renseignent pas sur l’eau distribuée aux habitants.\n\nDans le Lago Menor, une autre étude a examiné le contenu de l’estomac de 1 283 poissons appartenant à quatre espèces pêchées localement. Par observation visuelle, les chercheurs ont repéré des particules présumées être des microplastiques chez moins de 5 % des individus de chacune des espèces, ainsi que dans des échantillons d’eau de surface. Aucune analyse n’a confirmé la nature de ces particules, ni dans les estomacs ni dans l’eau. L’étude ne permet donc ni de chiffrer de façon fiable la contamination du bassin ni d’en déterminer les effets sur les poissons."
+      },
+      {
+        "heading": "Formation du lac et évolution de sa faune",
+        "refs": [
+          "source-c3fa13fb28524f1463a622a8",
+          "source-f842aec3901304a60ea8e102",
+          "source-e48b590da319273a11477b5b",
+          "source-9833e8df5a966d41b340e677"
+        ],
+        "text": "L’Altiplano est un haut plateau situé entre la cordillère Occidentale et la cordillère Orientale des Andes. La formation du Titicaca, que l’on situe il y a 2 à 3 millions d’années, a suivi la fin du soulèvement de la partie nord de ce plateau. Selon une hypothèse rapportée par Wikipédia, la cordillère Orientale se serait soulevée par rapport à l’Altiplano ; le terrain se serait alors abaissé, ce qui aurait favorisé l’apparition de grands lacs.\n\nLe plus ancien et le plus haut de ces lacs disparus est appelé Mataro. Ses dépôts se trouvent vers 3 950 m d’altitude, et son niveau dépassait d’environ 140 m celui du lac actuel. Les dépôts de deux autres lacs anciens, Cabana et Ballivián, se trouvent vers 3 900 m et 3 860 m. L’érosion progressive de l’exutoire pourrait expliquer ces niveaux de plus en plus bas. La date de Mataro reste discutée : les âges proposés vont d’environ 1,5 à 2,8 millions d’années.\n\nLe lac a aussi connu de très fortes baisses. Selon des travaux antérieurs repris dans une étude génétique, son niveau aurait été inférieur d’environ 240 m à l’actuel il y a quelque 90 000 ans. Il se serait ensuite trouvé environ 110 m plus bas qu’aujourd’hui il y a 12 000 ans, puis 90 m plus bas il y a entre 8 000 et 3 600 ans. De tels reculs ont pu augmenter la salinité de l’eau et séparer des bassins aujourd’hui reliés.\n\nCes changements ont pu influencer l’évolution des espèces. L’étude génétique porte sur les Hyalella, de petits crustacés d’eau douce. Leurs ancêtres sud-américains sont bien plus anciens que le lac, mais trois lignées de l’Altiplano se seraient diversifiées à peu près à l’époque de sa formation. Cette concordance demande de la prudence, car l’une des deux méthodes de datation utilisait elle-même l’âge supposé des anciens lacs. Le résultat ne vaut pas non plus pour toute la faune du Titicaca.\n\nÀ cette histoire très longue s’ajoute un changement récent dû à l’être humain : l’introduction de la truite arc-en-ciel et du pejerrey, tous deux mangeurs de poissons. Une étude sur les microplastiques dans le Lago Menor la situe dans les années 1940 pour les deux espèces. La notice anglophone de Wikipédia sur Orestias cuvieri, un poisson du lac probablement éteint, date l’introduction de la truite de 1942, mais celle du pejerrey du début des années 1950."
+      },
+      {
+        "heading": "Température de l’eau et échanges de chaleur",
+        "refs": [
+          "source-8df6d039f738b5fffb0a7bcb",
+          "source-fc82e112fe97f28468bab499",
+          "source-e48b590da319273a11477b5b"
+        ],
+        "text": "Bien qu’il soit situé sous les tropiques, le Titicaca est un lac d’eau froide. La notice anglophone de Wikipédia indique une température moyenne de 10 à 14 °C en surface, qu’elle explique par des sources froides et par le vent. En profondeur, l’eau reste toute l’année entre 10 et 11 °C. Pendant l’hiver austral, de juin à septembre, les eaux de surface se mélangent aux eaux profondes. Ces valeurs générales ne décrivent pas les écarts possibles entre les rives, les baies et le large.\n\nLe lac emmagasine de la chaleur pendant une partie de l’année et la restitue ensuite. Dans une modélisation portant sur la période 1982-2016, le gain de chaleur est le plus fort en octobre et la perte la plus forte en mai. Ce décalage modifie le calendrier de l’évaporation : si on l’ignore, on la surestime lorsque le lac se réchauffe et on la sous-estime lorsqu’il se refroidit.\n\nL’air froid n’empêche pas une évaporation importante. La même étude l’estime à 1 616 mm par an, contre 744 mm de pluie tombée directement sur le lac. L’énergie nécessaire vient surtout du rayonnement ; l’humidité de l’air, le vent et la chaleur stockée dans l’eau influent aussi sur les variations saisonnières. Il s’agit d’une estimation calculée, et non d’une mesure directe, mais elle est proche de celles de travaux antérieurs sur le lac."
+      },
+      {
+        "heading": "Nom du lac et îles habitées",
+        "refs": [
+          "source-8df6d039f738b5fffb0a7bcb"
+        ],
+        "text": "L’origine du nom « Titicaca » n’est pas établie avec certitude. D’après les travaux que résume la notice anglophone de Wikipédia, les peuples de la région n’avaient probablement pas de nom commun pour l’ensemble du lac à l’arrivée des Espagnols. En aymara, titi peut désigner le puma, le plomb ou un métal lourd. Selon leur prononciation, les mots proches de caca peuvent évoquer des cheveux blancs ou gris, une fissure ou la crête d’un oiseau.\n\nDeux explications renvoient au rocher sacré de l’île du Soleil. En 1948, Weston La Barre rapportait une forme aymara évoquant un puma gris, couleur de plomb, et associée à ce rocher. Pour un autre auteur, Stanish, le nom viendrait plutôt d’une déformation de thakhsi cala, nom du même rocher aux XVe et XVIe siècles, que les Espagnols auraient étendu au lac entier. Aucune traduction unique ne doit donc être prise pour un fait acquis.\n\nD’autres noms ont coexisté. Au XVIe siècle, le lac était aussi appelé Chuquivitu, « pointe de lance » dans une traduction libre, dont Chucuito conserve la trace. Wiñay Marka signifie « ville éternelle » en aymara. Au Pérou, les deux bassins sont appelés Lago Grande et Lago Pequeño.\n\nLa même notice compte 41 îles, dont certaines densément peuplées. Du côté péruvien, Amantaní a une superficie d’environ 15 km² et compte à peu près 4 000 habitants de langue quechua, répartis en 10 communautés ; la date de ce chiffre n’est pas précisée. Ses pentes aménagées en terrasses portent du blé, des pommes de terre et des légumes, le plus souvent cultivés à la main. Des bovins et des moutons y paissent aussi. Le peuplement des îles ne se limite donc pas aux îles flottantes des Uros."
+      },
+      {
+        "heading": "Débuts de la navigation à vapeur",
+        "refs": [
+          "source-d36542533c005b994ea134d4"
+        ],
+        "text": "L’histoire du Yavari montre combien il était difficile d’amener un navire à coque de fer sur un lac de montagne. Le gouvernement péruvien commanda ce bateau à vapeur et son jumeau, le Yapura, pour en faire des canonnières. Selon le registre britannique des navires historiques, la fonderie James Watt reçut la commande du Yavari et confia la coque aux chantiers Thames Ironworks.\n\nLe navire fut d’abord assemblé, puis démonté en pièces numérotées, qui partirent pour le Pérou en 1862. Le registre mentionne un chargement de 2 766 pièces, débarqué à Arica, port alors péruvien. Des mules devaient les transporter ensuite à travers les Andes jusqu’au lac. La lenteur des livraisons, les hostilités avec l’Espagne et des troubles intérieurs retardèrent le chantier. Le Yavari ne fut lancé qu’en 1870 et fit son premier voyage en 1871.\n\nEn 1875, les deux navires passèrent de la marine à des intérêts privés. Ils naviguèrent sur le lac jusque dans les années 1950. La coque du Yavari fut allongée et sa machine à vapeur remplacée par un moteur à pétrole brut. Le bateau se dégrada ensuite, faute d’entretien. Une expertise de 1983 jugea pourtant sa coque de fer en excellent état, ce qu’elle attribuait à l’altitude et à l’eau douce. Le navire fut restauré et ouvert au public comme musée d’État en 1998.\n\nCe parcours est celui de deux navires. Il ne suffit pas à retracer toute l’histoire de la navigation sur le lac."
+      },
+      {
+        "heading": "Gestion partagée entre le Pérou et la Bolivie",
+        "refs": [
+          "source-fd61566a1f17d8d8ce1fa079",
+          "source-fc82e112fe97f28468bab499",
+          "source-319cd7b1725bf00bf60be637",
+          "source-0f53dfc48830af267feeb7f9"
+        ],
+        "text": "Le lac et son exutoire font partie d’un système hydrographique que se partagent deux États. Une série d’accords diplomatiques, datés de décembre 1992, de mai et juin 1993, puis de mai 1996, porte sur la création et le fonctionnement d’une autorité binationale. La Bolivie les a ensuite approuvés et ratifiés par une loi. Le domaine de cette autorité, connue sous le sigle ALT, comprend le lac Titicaca, le Desaguadero, le lac Poopó et le salar de Coipasa, un désert de sel.\n\nDes vannes destinées à régler l’écoulement vers le Desaguadero ont été achevées en 2001, année où a aussi commencé le dragage de la rivière. Elles n’agissent que sur l’eau qui sort par cette voie, alors que le lac perd l’essentiel de son eau par évaporation. Les travaux cités ici n’indiquent pas à quels niveaux du lac elles doivent être ouvertes ou fermées ; la présence de cet ouvrage ne permet donc pas de conclure que les deux pays maîtrisent les hausses et les baisses du lac.\n\nLe sens habituel de l’écoulement pourrait en outre s’inverser par moments. Selon des échanges oraux entre l’ALT et les auteurs d’une étude hydrologique portant sur la période 1982-2016, le Desaguadero alimente parfois le lac, surtout les années humides. Ces auteurs précisent toutefois ne disposer d’aucun relevé à l’appui. Une synthèse de Victor M. Ponce, publiée sur un site universitaire américain, est plus affirmative. Elle évoque des inversions de plusieurs jours, mois ou années, lorsque le lac était bas ou que des pluies fortes ou persistantes gonflaient le Callacame et le Maure, deux affluents qui rejoignent le Desaguadero près de sa sortie du lac. Elle ne donne cependant ni la date ni le débit de ces épisodes.\n\nL’ALT a aussi lancé un observatoire permanent, conformément à un engagement pris par les deux pays en octobre 2021. Selon un média bolivien, il doit réunir des données sur la qualité de l’eau, la biomasse, l’eutrophisation et l’état des plans d’eau, et les mettre à la disposition des autorités locales et du public. Cette annonce décrit un objectif : elle ne renseigne ni sur les résultats obtenus ni sur une amélioration de l’état du lac."
       }
     ],
     "slug": "article-9495bbc9c88e9985ebbe37c0",
@@ -288,6 +333,156 @@
         },
         "title": "Altiplano agricultural origins was a process of economic resilience, not hardship: Isotope chemistry, zooarchaeology, and archaeobotany in the Titicaca Basin, 5.5-3.0 ka · PMC12192108 · 2026-12-24 · 0f12b4d3108f76a9b59253299cb55809d4c603bb7e6249fd61a8ea4b3f58d3e3",
         "url": ""
+      },
+      {
+        "edition": "PMC7801522 · 2026-12-26 · 1d6190fa6c587bb58461a40e5cc4c351c4e83486a30c64160eafccfb5a3bef26",
+        "id": "source-c3fa13fb28524f1463a622a8",
+        "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC7801522.1/PMC7801522.1.xml",
+        "policy": {
+          "attribution": "Phylogenomics of the Hyalella amphipod species-flock of the Andean Altiplano · PMC7801522 · 2026-12-26 · 1d6190fa6c587bb58461a40e5cc4c351c4e83486a30c64160eafccfb5a3bef26",
+          "export": true,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "Phylogenomics of the Hyalella amphipod species-flock of the Andean Altiplano · PMC7801522 · 2026-12-26 · 1d6190fa6c587bb58461a40e5cc4c351c4e83486a30c64160eafccfb5a3bef26",
+        "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC7801522.1/PMC7801522.1.xml"
+      },
+      {
+        "edition": "web-ad68c7dc99248340 · 2026-12-26 · 99531fb911b3cc572c6b4a7c4bb649f00e916ee13ce7ea3f98755b90ad6ec336",
+        "id": "source-fd61566a1f17d8d8ce1fa079",
+        "locator": "https://www.lexivox.org/norms/BO-L-1972.html",
+        "policy": {
+          "attribution": "Bolivia: Ley Nº 1972, 30 de abril de 1999 · web-ad68c7dc99248340 · 2026-12-26 · 99531fb911b3cc572c6b4a7c4bb649f00e916ee13ce7ea3f98755b90ad6ec336",
+          "export": true,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "Bolivia: Ley Nº 1972, 30 de abril de 1999 · web-ad68c7dc99248340 · 2026-12-26 · 99531fb911b3cc572c6b4a7c4bb649f00e916ee13ce7ea3f98755b90ad6ec336",
+        "url": "https://www.lexivox.org/norms/BO-L-1972.html"
+      },
+      {
+        "edition": "web-e0e2a20109c66c94 · 2026-12-26 · de25fa9cdf694e48822abc19112542244fb0fc2ff08fb9c2b5fdf6aa3862cb03",
+        "id": "source-f842aec3901304a60ea8e102",
+        "locator": "https://en.wikipedia.org/wiki/Mataro_(ancient_lake)",
+        "policy": {
+          "attribution": "Mataro (ancient lake) - Wikipedia · web-e0e2a20109c66c94 · 2026-12-26 · de25fa9cdf694e48822abc19112542244fb0fc2ff08fb9c2b5fdf6aa3862cb03",
+          "export": true,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "Mataro (ancient lake) - Wikipedia · web-e0e2a20109c66c94 · 2026-12-26 · de25fa9cdf694e48822abc19112542244fb0fc2ff08fb9c2b5fdf6aa3862cb03",
+        "url": "https://en.wikipedia.org/wiki/Mataro_(ancient_lake)"
+      },
+      {
+        "edition": "PMC9653051 · 2026-12-26 · 925b13aad785da484cd8bd5a570e75bd547f7d23068b6c7f60745b6c45769dd9",
+        "id": "source-e48b590da319273a11477b5b",
+        "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC9653051.1/PMC9653051.1.xml",
+        "policy": {
+          "attribution": "Evidence of microplastics in water and commercial fish from a high-altitude mountain lake (Lake Titicaca) · PMC9653051 · 2026-12-26 · 925b13aad785da484cd8bd5a570e75bd547f7d23068b6c7f60745b6c45769dd9",
+          "export": true,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "Evidence of microplastics in water and commercial fish from a high-altitude mountain lake (Lake Titicaca) · PMC9653051 · 2026-12-26 · 925b13aad785da484cd8bd5a570e75bd547f7d23068b6c7f60745b6c45769dd9",
+        "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC9653051.1/PMC9653051.1.xml"
+      },
+      {
+        "edition": "web-71c5ce8780a5653c · 2026-12-26 · e5919aa1770f4aa19ea71cdf48d4ad69ba29ffa9b52f9b950114ce9d00602981",
+        "id": "source-9833e8df5a966d41b340e677",
+        "locator": "https://en.wikipedia.org/wiki/Orestias_cuvieri",
+        "policy": {
+          "attribution": "Titicaca orestias - Wikipedia · web-71c5ce8780a5653c · 2026-12-26 · e5919aa1770f4aa19ea71cdf48d4ad69ba29ffa9b52f9b950114ce9d00602981",
+          "export": true,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "Titicaca orestias - Wikipedia · web-71c5ce8780a5653c · 2026-12-26 · e5919aa1770f4aa19ea71cdf48d4ad69ba29ffa9b52f9b950114ce9d00602981",
+        "url": "https://en.wikipedia.org/wiki/Orestias_cuvieri"
+      },
+      {
+        "edition": "web-09370df693512cb7 · 2026-12-26 · 673786fb54c352180480e67559df00f7331b043991066fd929f7084d042a062a",
+        "id": "source-8df6d039f738b5fffb0a7bcb",
+        "locator": "https://en.wikipedia.org/wiki/Lake_Titicaca",
+        "policy": {
+          "attribution": "Lake Titicaca - Wikipedia · web-09370df693512cb7 · 2026-12-26 · 673786fb54c352180480e67559df00f7331b043991066fd929f7084d042a062a",
+          "export": true,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "Lake Titicaca - Wikipedia · web-09370df693512cb7 · 2026-12-26 · 673786fb54c352180480e67559df00f7331b043991066fd929f7084d042a062a",
+        "url": "https://en.wikipedia.org/wiki/Lake_Titicaca"
+      },
+      {
+        "edition": "web-62901e232d72a78f · 2026-12-26 · 2d9fa99b0fef3fe58bdb98c2ed5ad4436e2904a15c35f7a99e3b1a39edeefc5f",
+        "id": "source-fc82e112fe97f28468bab499",
+        "locator": "https://hess.copernicus.org/articles/29/655/2025/",
+        "policy": {
+          "attribution": "HESS - Modeling Lake Titicaca's water balance: the dominant roles of precipitation and evaporation · web-62901e232d72a78f · 2026-12-26 · 2d9fa99b0fef3fe58bdb98c2ed5ad4436e2904a15c35f7a99e3b1a39edeefc5f",
+          "export": true,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "HESS - Modeling Lake Titicaca's water balance: the dominant roles of precipitation and evaporation · web-62901e232d72a78f · 2026-12-26 · 2d9fa99b0fef3fe58bdb98c2ed5ad4436e2904a15c35f7a99e3b1a39edeefc5f",
+        "url": "https://hess.copernicus.org/articles/29/655/2025/"
+      },
+      {
+        "edition": "web-db34a56ea6096ad5 · 2026-12-26 · 81e11072be8bc2c1d6e141a7ef949151d313aa729199e6a6f7764ad08428dfb5",
+        "id": "source-d36542533c005b994ea134d4",
+        "locator": "https://www.nationalhistoricships.org.uk/register/2302/yavari",
+        "policy": {
+          "attribution": "Yavari | National Historic Ships · web-db34a56ea6096ad5 · 2026-12-26 · 81e11072be8bc2c1d6e141a7ef949151d313aa729199e6a6f7764ad08428dfb5",
+          "export": true,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "Yavari | National Historic Ships · web-db34a56ea6096ad5 · 2026-12-26 · 81e11072be8bc2c1d6e141a7ef949151d313aa729199e6a6f7764ad08428dfb5",
+        "url": "https://www.nationalhistoricships.org.uk/register/2302/yavari"
+      },
+      {
+        "edition": "web-6b710e742733ed92 · 2026-12-26 · 7fae088a1ec24bae6503bcbd96d7ddc2ff91b7b81c83026d8533749a94eb9633",
+        "id": "source-319cd7b1725bf00bf60be637",
+        "locator": "https://ponce.sdsu.edu/lake_titicaca.html",
+        "policy": {
+          "attribution": "Lago Titicaca, Victor M. Ponce · web-6b710e742733ed92 · 2026-12-26 · 7fae088a1ec24bae6503bcbd96d7ddc2ff91b7b81c83026d8533749a94eb9633",
+          "export": true,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "Lago Titicaca, Victor M. Ponce · web-6b710e742733ed92 · 2026-12-26 · 7fae088a1ec24bae6503bcbd96d7ddc2ff91b7b81c83026d8533749a94eb9633",
+        "url": "https://ponce.sdsu.edu/lake_titicaca.html"
+      },
+      {
+        "edition": "web-bdd23bc8d2a92568 · 2026-12-26 · 9ce47fdfdc174a76ea263a6478beeb80516ef5effe7a3c1aadd98881014f675a",
+        "id": "source-0f53dfc48830af267feeb7f9",
+        "locator": "https://eju.tv/2024/11/peru-y-bolivia-ponen-en-marcha-un-observatorio-para-monitorear-las-aguas-de-los-lagos-titicaca-y-poopo/",
+        "policy": {
+          "attribution": "Perú y Bolivia ponen en marcha un observatorio para monitorear las aguas de los lagos Titicaca y Poopó – eju.tv · web-bdd23bc8d2a92568 · 2026-12-26 · 9ce47fdfdc174a76ea263a6478beeb80516ef5effe7a3c1aadd98881014f675a",
+          "export": true,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "Perú y Bolivia ponen en marcha un observatorio para monitorear las aguas de los lagos Titicaca y Poopó – eju.tv · web-bdd23bc8d2a92568 · 2026-12-26 · 9ce47fdfdc174a76ea263a6478beeb80516ef5effe7a3c1aadd98881014f675a",
+        "url": "https://eju.tv/2024/11/peru-y-bolivia-ponen-en-marcha-un-observatorio-para-monitorear-las-aguas-de-los-lagos-titicaca-y-poopo/"
       }
     ],
     "title": "Lac Titicaca",
@@ -305,6 +500,12 @@
       "id": "article-9495bbc9c88e9985ebbe37c0",
       "op": "correct",
       "revision": 2
+    },
+    {
+      "at": "2026-12-26T12:58:10+00:00",
+      "id": "article-9495bbc9c88e9985ebbe37c0",
+      "op": "correct",
+      "revision": 3
     }
   ],
   "versions": [
@@ -405,6 +606,300 @@
         {
           "edition": "PMC12192108 · 2026-12-24 · 0f12b4d3108f76a9b59253299cb55809d4c603bb7e6249fd61a8ea4b3f58d3e3",
           "id": "source-e45d11f187683d490e78997f",
+          "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12192108.1/PMC12192108.1.xml",
+          "policy": {
+            "attribution": "Altiplano agricultural origins was a process of economic resilience, not hardship: Isotope chemistry, zooarchaeology, and archaeobotany in the Titicaca Basin, 5.5-3.0 ka · PMC12192108 · 2026-12-24 · 0f12b4d3108f76a9b59253299cb55809d4c603bb7e6249fd61a8ea4b3f58d3e3",
+            "export": true,
+            "quote": false,
+            "read": true,
+            "reference": true,
+            "revoked": false
+          },
+          "title": "Altiplano agricultural origins was a process of economic resilience, not hardship: Isotope chemistry, zooarchaeology, and archaeobotany in the Titicaca Basin, 5.5-3.0 ka · PMC12192108 · 2026-12-24 · 0f12b4d3108f76a9b59253299cb55809d4c603bb7e6249fd61a8ea4b3f58d3e3",
+          "url": ""
+        }
+      ],
+      "title": "Lac Titicaca",
+      "type": "Article"
+    },
+    {
+      "allowed": true,
+      "facts": [],
+      "id": "article-9495bbc9c88e9985ebbe37c0",
+      "kind": "subject",
+      "lang": "fr",
+      "lead": "Le lac Titicaca, l’un des plus grands lacs d’Amérique du Sud, s’étend sur l’Altiplano andin, à cheval sur le Pérou et la Bolivie. La notice anglophone de Wikipédia indique une superficie de 8 372 km² et une altitude de 3 812 m ; les valeurs publiées varient selon les sources. Le détroit de Tiquina relie ses deux bassins, le Lago Mayor au nord et le Lago Menor au sud. Souvent présenté comme le plus haut lac navigable du monde, le Titicaca doit ce titre à la navigation commerciale : il existe des lacs plus élevés. Son niveau varie au fil des saisons et des années, surtout selon les pluies. À la station bolivienne de Huatajata, il a atteint en janvier 2025 son minimum depuis le début de la série, en 1973.",
+      "leadRefs": [
+        "source-f1e9051d024abd304c470bed",
+        "source-2d0e3a42221e26a5272b8ac2",
+        "source-2c99e1f46faae6e7be6d4aca",
+        "source-44ea97700cc6a1067962525e",
+        "source-d2603a0ed9014983cae26867",
+        "source-069b331ce18be8941573f798"
+      ],
+      "policy": {
+        "attribution": "Lac Titicaca",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "published": true,
+      "relations": [],
+      "revision": 2,
+      "sections": [
+        {
+          "heading": "Bassins et circulation des eaux",
+          "refs": [
+            "source-44ea97700cc6a1067962525e",
+            "source-2d0e3a42221e26a5272b8ac2",
+            "source-6ad77bbde31f6cdb532a866f",
+            "source-d2603a0ed9014983cae26867"
+          ],
+          "text": "Le Lago Mayor, aussi appelé Chucuito, atteint environ 285 m à son point le plus profond selon les études citées. Le Lago Menor, ou Wiñaymarka, a une profondeur moyenne de 9 à 10 m selon les estimations publiées. Dans ce bassin peu profond, les vents forts peuvent brasser l’eau jusqu’au fond.\n\nLe lac reçoit les pluies qui tombent directement à sa surface et les eaux de ses affluents, dont le Ramis, le Coata, l’Ilave, le Huancané et le Suchez. Une modélisation portant sur la période 1982-2016 attribue 56 % des apports aux bassins versants en amont et 44 % aux pluies directes. L’évaporation y représente 93 % des pertes et l’écoulement vers l’aval 7 %. Ce sont des moyennes : les pluies, les apports des rivières et l’écoulement vers l’aval changent fortement d’une année à l’autre. Dans cette modélisation, les prélèvements nets pour l’irrigation et les processus liés à la neige et à la glace influent très peu sur les variations du niveau.\n\nLe Desaguadero, unique exutoire du lac, conduit les eaux vers les lacs Uru-Uru et Poopó, dans un système endoréique, c’est-à-dire sans débouché vers l’océan."
+        },
+        {
+          "heading": "Variations du niveau",
+          "refs": [
+            "source-4acd599b80c778ba755689fc",
+            "source-b4bbdb6184f7a05258688d55",
+            "source-44ea97700cc6a1067962525e",
+            "source-d2603a0ed9014983cae26867",
+            "source-069b331ce18be8941573f798",
+            "source-a4c99c56db914cc93c938066"
+          ],
+          "text": "En saison des pluies, le niveau monte lorsque les pluies directes et les apports des rivières dépassent les pertes. En saison sèche, les apports diminuent tandis que l’évaporation se poursuit, et le lac baisse. Les plus hautes eaux surviennent habituellement entre mars et mai, les plus basses entre novembre et janvier. Une baisse ne signifie donc pas à elle seule que le lac est inhabituellement bas pour la saison.\n\nUne carotte prélevée à l’est de l’île du Soleil conserve des dépôts continus remontant à environ 370 000 ans. Le lac était généralement plus haut et moins salé pendant les périodes glaciaires, et plus bas pendant les périodes interglaciaires. À l’échelle du dernier siècle, les niveaux mesurés à Puno ont varié d’environ 6 m, entre le minimum de 1943-1944 et le maximum de 1984-1986.\n\nÀ Huatajata, sur la rive bolivienne, le minimum de la série ouverte en 1973 a été battu en 2023, en 2024 et en 2025. Selon un article de presse fondé sur les bulletins du service météorologique bolivien, l’échelle marquait 2,68 m les 3 et 4 janvier 2025. Cette lecture n’est pas la profondeur du lac. Depuis 2016, seul le maximum annuel de 2022 a atteint la moyenne historique : l’épisode ne se réduit donc pas à une baisse saisonnière ordinaire. Le 16 octobre 2026, l’échelle indiquait 3,27 m, soit 47 cm de plus qu’à la même date en 2024, mais environ 30 cm de moins qu’en 2025.\n\nLors d’enquêtes menées en novembre 2024 et en juin 2025 dans des localités des deux rives, des personnes interrogées ont signalé que les bas niveaux gênaient la navigation et l’accès aux hébergements flottants. Des répondants ont aussi fait état de rendements agricoles en baisse et de calendriers de semis modifiés, tandis que des pêcheurs ont signalé une moindre disponibilité du poisson. Les relevés de Huatajata situent ces témoignages dans une période de basses eaux marquées. Ils ne permettent toutefois pas de chiffrer l’écart à la normale de saison aux dates des enquêtes. Les témoignages ne permettent pas non plus d’isoler les effets du niveau de l’eau sur l’agriculture et la pêche."
+        },
+        {
+          "heading": "Rôle du climat",
+          "refs": [
+            "source-d2603a0ed9014983cae26867",
+            "source-069b331ce18be8941573f798",
+            "source-b4bbdb6184f7a05258688d55",
+            "source-2c99e1f46faae6e7be6d4aca",
+            "source-a4c99c56db914cc93c938066",
+            "source-44ea97700cc6a1067962525e",
+            "source-e7b6c84677658f265e078de6"
+          ],
+          "text": "D’une année à l’autre, le niveau dépend surtout des pluies tombées sur le lac et dans ses bassins versants. Le service météorologique bolivien attribue ainsi les minimums de 2024 et de 2025 à Huatajata aux faibles pluies de l’année hydrologique 2022-2023. Une étude des niveaux mesurés entre 1921 et 2023 associe les épisodes prolongés de basses eaux à un affaiblissement des apports d’humidité venus d’Amazonie. Les conditions océaniques et atmosphériques qui les accompagnent changent selon les époques ; aucune des deux oscillations du Pacifique examinées ne suffit à les expliquer.\n\nLe réchauffement agit aussi sur les pertes d’eau. Dans la modélisation du bilan hydrique, l’évaporation tend à augmenter entre 1982 et 2016 avec la hausse des températures, d’environ 0,1 °C par décennie. Elle varie cependant beaucoup moins que les pluies d’une année à l’autre.\n\nL’évolution des pluies elle-même est discutée. Une reconstitution portant sur 389 ans indique une aggravation des sécheresses dans le nord de l’Altiplano sud-américain depuis le milieu des années 1970, alors que d’autres travaux ne trouvent pas de baisse récente des précipitations. Plusieurs projections annoncent des sécheresses plus fréquentes, plus longues et plus intenses dans le bassin d’ici au milieu du XXIe siècle.\n\nDes travaux sur la faune et les populations riveraines attribuent la baisse récente du lac au changement climatique, sans en mesurer la part. Les données disponibles ne permettent pas de chiffrer la contribution du réchauffement aux minimums de 2023 à 2025.\n\nLa notice anglophone de Wikipédia rapporte une baisse de 81 cm entre avril et novembre 2009, qu’elle attribue à des saisons des pluies raccourcies et à la fonte des glaciers. Le faible effet de la neige et de la glace dans la modélisation invite à la prudence sur cette seconde explication. La notice y voit aussi le niveau le plus bas depuis 1949, ce qui s’accorde mal avec la série de Huatajata, dont le minimum antérieur à 2023 datait de 1996."
+        },
+        {
+          "heading": "Faune et pêche",
+          "refs": [
+            "source-2c99e1f46faae6e7be6d4aca",
+            "source-44ea97700cc6a1067962525e",
+            "source-6ad77bbde31f6cdb532a866f",
+            "source-57bbb6cf9a684c0ffa71cafe",
+            "source-2d0e3a42221e26a5272b8ac2"
+          ],
+          "text": "Les zones humides littorales, dont les roselières de totora des baies de Puno et de Cohana, contribuent à l’importance du Titicaca pour les oiseaux d’eau. Le lac est reconnu au titre de la convention de Ramsar sur les zones humides. La grenouille aquatique du Titicaca et le grèbe du Titicaca, incapable de voler, sont deux espèces menacées à l’aire de répartition très restreinte. Toutes deux sont victimes de captures accidentelles dans les pêcheries.\n\nParmi les poissons indigènes, c’est-à-dire naturellement présents dans le lac, figurent de nombreuses espèces du genre Orestias et des poissons-chats du genre Trichomycterus. Selon une estimation reprise par une étude comparative, plus de 90 % des espèces indigènes sont endémiques du Titicaca : elles n’existent naturellement nulle part ailleurs et leur disparition du lac serait donc une perte mondiale. L’une d’elles, Orestias cuvieri, est probablement éteinte, même si son classement officiel reste « données insuffisantes ».\n\nLa truite arc-en-ciel et le pejerrey, deux poissons prédateurs introduits au milieu du XXe siècle, sont associés au déclin de poissons indigènes. Une comparaison de la taille et de la forme des poissons suggère que la concurrence pour les ressources pourrait avoir joué un rôle plus important que la prédation directe, sans mesurer directement l’une ou l’autre.\n\nLa pêche artisanale exploite des poissons indigènes et introduits. Dans le Lago Menor, elle cible toute l’année deux espèces d’Orestias, le poisson-chat Trichomycterus dispar et le pejerrey, et contribue au revenu des familles rurales. La surexploitation est aussi citée comme une menace pour les poissons indigènes. Sa contribution à leur déclin reste mal établie par rapport à celle des espèces introduites : les relevés de prises examinés dans l’étude comparative ne couvrent qu’une partie du lac et ne remontent pas aux débuts de la pêche intensive."
+        },
+        {
+          "heading": "Peuplement et usages du lac",
+          "refs": [
+            "source-da942a7b55d28760b38a7e3a",
+            "source-44ea97700cc6a1067962525e",
+            "source-a4c99c56db914cc93c938066",
+            "source-f1e9051d024abd304c470bed"
+          ],
+          "text": "À Kaillachuro et Jiskairumoko, dans le bassin du Titicaca, une étude a analysé les ossements de 16 personnes ayant vécu il y a entre 5 300 et 3 000 ans. Leurs signatures isotopiques moyennes ne diffèrent pas de façon statistiquement significative de celles de groupes plus anciens de la région. Le modèle alimentaire, appliqué aux seuls adultes, indique une contribution dominante des végétaux, comparable à celle estimée chez les chasseurs-cueilleurs plus anciens. Ces résultats sont compatibles avec une intégration progressive des cultures aux pratiques existantes. Ils ne montrent pas que l’agriculture et l’élevage ont laissé ces pratiques inchangées et ne permettent pas de déterminer la part des plantes domestiquées dans l’alimentation.\n\nSur l’île de la Lune, des constructions incas recouvrent des vestiges attribués à Tiwanaku. Des fouilles subaquatiques près de l’île du Soleil ont livré des offrandes des deux traditions. À l’époque inca, le lac était un lieu de pèlerinage où des offrandes étaient déposées dans l’eau.\n\nSur les rives péruvienne et bolivienne, les communautés aymaras et d’autres populations riveraines utilisent l’eau du lac pour leurs besoins domestiques et pour irriguer les cultures. La pêche artisanale et l’agriculture à petite échelle contribuent à leur alimentation et à leurs revenus. Près de Puno, les Uros construisent des îles flottantes avec des couches de totora, une plante des eaux peu profondes, et les entretiennent en ajoutant des tiges en surface. L’accueil des visiteurs et la vente d’artisanat complètent la pêche et la chasse."
+        },
+        {
+          "heading": "Pollution des eaux peu profondes",
+          "refs": [
+            "source-2d0e3a42221e26a5272b8ac2",
+            "source-6ad77bbde31f6cdb532a866f",
+            "source-f1e9051d024abd304c470bed"
+          ],
+          "text": "Du côté bolivien, le Katari transporte des eaux usées de l’agglomération d’El Alto vers la baie de Cohana, dans le Lago Menor. Certaines zones peu profondes connaissent une eutrophisation : l’enrichissement de l’eau en nutriments favorise la prolifération d’algues. Du côté péruvien, la baie intérieure de Puno reçoit elle aussi des rejets d’eaux usées de la ville.\n\nDans le secteur bolivien étudié, les concentrations d’arsenic dissous allaient de 5,7 à 14,9 µg/L, autour de la valeur de 10 µg/L retenue par l’Organisation mondiale de la santé pour l’eau potable. Elles sont compatibles avec un fond géologique régional naturellement élevé. La légère diminution des concentrations du Katari vers la baie de Cohana suggère que la rivière pourrait aussi apporter de l’arsenic issu d’activités humaines en amont. Ces mesures locales ne sont pas représentatives de tout le lac et ne renseignent pas sur l’eau distribuée aux habitants.\n\nDans le Lago Menor, une autre étude a examiné le contenu de l’estomac de 1 283 poissons appartenant à quatre espèces pêchées localement. Par observation visuelle, les chercheurs ont repéré des particules présumées être des microplastiques chez moins de 5 % des individus de chacune des espèces, ainsi que dans des échantillons d’eau de surface. Aucune analyse n’a confirmé la nature de ces particules, ni dans les estomacs ni dans l’eau. L’étude ne permet donc ni de chiffrer de façon fiable la contamination du bassin ni d’en déterminer les effets sur les poissons."
+        }
+      ],
+      "slug": "article-9495bbc9c88e9985ebbe37c0",
+      "sources": [
+        {
+          "edition": "PMC11952920 · 2026-12-24 · 891ff8071310d91e5a89e1731b3027457fe7e46b311740e8d93de21fa52a438f",
+          "id": "source-f1e9051d024abd304c470bed",
+          "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11952920.1/PMC11952920.1.xml",
+          "policy": {
+            "attribution": "Determination of Antibiotic Resistance Genes in the Interior Bay of Puno-Peru, Lake Titicaca · PMC11952920 · 2026-12-24 · 891ff8071310d91e5a89e1731b3027457fe7e46b311740e8d93de21fa52a438f",
+            "export": true,
+            "quote": false,
+            "read": true,
+            "reference": true,
+            "revoked": false
+          },
+          "title": "Determination of Antibiotic Resistance Genes in the Interior Bay of Puno-Peru, Lake Titicaca · PMC11952920 · 2026-12-24 · 891ff8071310d91e5a89e1731b3027457fe7e46b311740e8d93de21fa52a438f",
+          "url": ""
+        },
+        {
+          "edition": "PMC9653051 · 2026-12-24 · 925b13aad785da484cd8bd5a570e75bd547f7d23068b6c7f60745b6c45769dd9",
+          "id": "source-2d0e3a42221e26a5272b8ac2",
+          "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC9653051.1/PMC9653051.1.xml",
+          "policy": {
+            "attribution": "Evidence of microplastics in water and commercial fish from a high-altitude mountain lake (Lake Titicaca) · PMC9653051 · 2026-12-24 · 925b13aad785da484cd8bd5a570e75bd547f7d23068b6c7f60745b6c45769dd9",
+            "export": true,
+            "quote": false,
+            "read": true,
+            "reference": true,
+            "revoked": false
+          },
+          "title": "Evidence of microplastics in water and commercial fish from a high-altitude mountain lake (Lake Titicaca) · PMC9653051 · 2026-12-24 · 925b13aad785da484cd8bd5a570e75bd547f7d23068b6c7f60745b6c45769dd9",
+          "url": ""
+        },
+        {
+          "edition": "PMC12480441 · 2026-12-25 · 14907014e5b72dd16b113106b56c8ac76b3c9b14fc4bf04baa550891c1db591a",
+          "id": "source-2c99e1f46faae6e7be6d4aca",
+          "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12480441.1/PMC12480441.1.xml",
+          "policy": {
+            "attribution": "Diets of Three Sympatric Grebe Species in Lake Titicaca Indicate Possible Dietary Niche Partitioning · PMC12480441 · 2026-12-25 · 14907014e5b72dd16b113106b56c8ac76b3c9b14fc4bf04baa550891c1db591a",
+            "export": true,
+            "quote": false,
+            "read": true,
+            "reference": true,
+            "revoked": false
+          },
+          "title": "Diets of Three Sympatric Grebe Species in Lake Titicaca Indicate Possible Dietary Niche Partitioning · PMC12480441 · 2026-12-25 · 14907014e5b72dd16b113106b56c8ac76b3c9b14fc4bf04baa550891c1db591a",
+          "url": ""
+        },
+        {
+          "edition": "web-09370df693512cb7 · 2026-12-24 · 8318548984d766d4911068c6edbe46e6be24a6709f3cd8daf617b1499d3ea7f3",
+          "id": "source-44ea97700cc6a1067962525e",
+          "locator": "https://en.wikipedia.org/wiki/Lake_Titicaca",
+          "policy": {
+            "attribution": "Lake Titicaca - Wikipedia · web-09370df693512cb7 · 2026-12-24 · 8318548984d766d4911068c6edbe46e6be24a6709f3cd8daf617b1499d3ea7f3",
+            "export": true,
+            "quote": false,
+            "read": true,
+            "reference": true,
+            "revoked": false
+          },
+          "title": "Lake Titicaca - Wikipedia · web-09370df693512cb7 · 2026-12-24 · 8318548984d766d4911068c6edbe46e6be24a6709f3cd8daf617b1499d3ea7f3",
+          "url": ""
+        },
+        {
+          "edition": "web-62901e232d72a78f · 2026-12-25 · 5d3f945c1e10269d659519095c59240748efb1a75f9820c31980444a936e4496",
+          "id": "source-d2603a0ed9014983cae26867",
+          "locator": "https://hess.copernicus.org/articles/29/655/2025/",
+          "policy": {
+            "attribution": "HESS - Modeling Lake Titicaca's water balance: the dominant roles of precipitation and evaporation · web-62901e232d72a78f · 2026-12-25 · 5d3f945c1e10269d659519095c59240748efb1a75f9820c31980444a936e4496",
+            "export": true,
+            "quote": false,
+            "read": true,
+            "reference": true,
+            "revoked": false
+          },
+          "title": "HESS - Modeling Lake Titicaca's water balance: the dominant roles of precipitation and evaporation · web-62901e232d72a78f · 2026-12-25 · 5d3f945c1e10269d659519095c59240748efb1a75f9820c31980444a936e4496",
+          "url": ""
+        },
+        {
+          "edition": "web-b137c1bbe37f0fb0 · 2026-12-25 · 16bd65000e27cfe7b6c57432091ca9484b09c817c14ad0f5feb6ab83ad70b67a",
+          "id": "source-069b331ce18be8941573f798",
+          "locator": "https://www.ecoticias.com/eco-america/lago-titicaca-baja-59-centimetros-huatajata",
+          "policy": {
+            "attribution": "Cincuenta y nueve centímetros ha perdido el lago Titicaca en Huatajata (Bolivia) desde el 24 de abril, y el Senamhi de Perú prevé menos caudal de lo normal en sus ríos desde diciembre · web-b137c1bbe37f0fb0 · 2026-12-25 · 16bd65000e27cfe7b6c57432091ca9484b09c817c14ad0f5feb6ab83ad70b67a",
+            "export": true,
+            "quote": false,
+            "read": true,
+            "reference": true,
+            "revoked": false
+          },
+          "title": "Cincuenta y nueve centímetros ha perdido el lago Titicaca en Huatajata (Bolivia) desde el 24 de abril, y el Senamhi de Perú prevé menos caudal de lo normal en sus ríos desde diciembre · web-b137c1bbe37f0fb0 · 2026-12-25 · 16bd65000e27cfe7b6c57432091ca9484b09c817c14ad0f5feb6ab83ad70b67a",
+          "url": ""
+        },
+        {
+          "edition": "PMC6650431 · 2026-12-25 · c9145a8f515b7f5e5dc8dca91bc9457f1a92cada1eb3c715c0f91166eaf1127e",
+          "id": "source-6ad77bbde31f6cdb532a866f",
+          "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC6650431.1/PMC6650431.1.xml",
+          "policy": {
+            "attribution": "Extreme Arsenic Bioaccumulation Factor Variability in Lake Titicaca, Bolivia · PMC6650431 · 2026-12-25 · c9145a8f515b7f5e5dc8dca91bc9457f1a92cada1eb3c715c0f91166eaf1127e",
+            "export": true,
+            "quote": false,
+            "read": true,
+            "reference": true,
+            "revoked": false
+          },
+          "title": "Extreme Arsenic Bioaccumulation Factor Variability in Lake Titicaca, Bolivia · PMC6650431 · 2026-12-25 · c9145a8f515b7f5e5dc8dca91bc9457f1a92cada1eb3c715c0f91166eaf1127e",
+          "url": ""
+        },
+        {
+          "edition": "web-138f09c936536e6b · 2026-12-25 · c7be9c23aedb51afcc84e903a968d355fb8575b957bd12945c32a95a504d428c",
+          "id": "source-4acd599b80c778ba755689fc",
+          "locator": "https://www.infobae.com/peru/2026/10/07/lago-titicaca-pierde-55-centimetros-de-nivel-descenso-continuaria-hasta-diciembre-pero-el-turismo-ya-enfrenta-sus-efectos/",
+          "policy": {
+            "attribution": "Lago Titicaca pierde 55 centímetros de nivel: descenso continuaría hasta diciembre, pero el turismo ya enfrenta sus efectos - Infobae · web-138f09c936536e6b · 2026-12-25 · c7be9c23aedb51afcc84e903a968d355fb8575b957bd12945c32a95a504d428c",
+            "export": true,
+            "quote": false,
+            "read": true,
+            "reference": true,
+            "revoked": false
+          },
+          "title": "Lago Titicaca pierde 55 centímetros de nivel: descenso continuaría hasta diciembre, pero el turismo ya enfrenta sus efectos - Infobae · web-138f09c936536e6b · 2026-12-25 · c7be9c23aedb51afcc84e903a968d355fb8575b957bd12945c32a95a504d428c",
+          "url": ""
+        },
+        {
+          "edition": "web-236663c0ad204e38 · 2026-12-25 · 19759db3d7378f53f541d17ecafa2511eba9c40e430516915e9a44b02d517b9f",
+          "id": "source-b4bbdb6184f7a05258688d55",
+          "locator": "https://www.frontiersin.org/journals/climate/articles/10.3389/fclim.2025.1564040/full",
+          "policy": {
+            "attribution": "Frontiers | Multi-time scale analysis of the water level minima in Lake Titicaca over the past 103 years · web-236663c0ad204e38 · 2026-12-25 · 19759db3d7378f53f541d17ecafa2511eba9c40e430516915e9a44b02d517b9f",
+            "export": true,
+            "quote": false,
+            "read": true,
+            "reference": true,
+            "revoked": false
+          },
+          "title": "Frontiers | Multi-time scale analysis of the water level minima in Lake Titicaca over the past 103 years · web-236663c0ad204e38 · 2026-12-25 · 19759db3d7378f53f541d17ecafa2511eba9c40e430516915e9a44b02d517b9f",
+          "url": ""
+        },
+        {
+          "edition": "PMC13624497 · 2026-12-24 · fe6c8879965820816abc75cf352c1e0c9bfdd46d946ce84f9657262b124b4863",
+          "id": "source-a4c99c56db914cc93c938066",
+          "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13624497.1/PMC13624497.1.xml",
+          "policy": {
+            "attribution": "Impacts of Climate Change and its perception in communities surrounding Lake Titicaca, Peru-Bolivia. · PMC13624497 · 2026-12-24 · fe6c8879965820816abc75cf352c1e0c9bfdd46d946ce84f9657262b124b4863",
+            "export": true,
+            "quote": false,
+            "read": true,
+            "reference": true,
+            "revoked": false
+          },
+          "title": "Impacts of Climate Change and its perception in communities surrounding Lake Titicaca, Peru-Bolivia. · PMC13624497 · 2026-12-24 · fe6c8879965820816abc75cf352c1e0c9bfdd46d946ce84f9657262b124b4863",
+          "url": ""
+        },
+        {
+          "edition": "web-f0cd2dde64660911 · 2026-12-25 · 2c07127e914f45eb89e1c1be2d75d1756329e12ef1d7ba7c02107c2b8bb55131",
+          "id": "source-e7b6c84677658f265e078de6",
+          "locator": "https://eju.tv/2023/11/tras-semanas-criticas-sube-el-nivel-de-las-aguas-del-titicaca/",
+          "policy": {
+            "attribution": "Tras semanas críticas, sube el nivel de las aguas del Titicaca – eju.tv · web-f0cd2dde64660911 · 2026-12-25 · 2c07127e914f45eb89e1c1be2d75d1756329e12ef1d7ba7c02107c2b8bb55131",
+            "export": true,
+            "quote": false,
+            "read": true,
+            "reference": true,
+            "revoked": false
+          },
+          "title": "Tras semanas críticas, sube el nivel de las aguas del Titicaca – eju.tv · web-f0cd2dde64660911 · 2026-12-25 · 2c07127e914f45eb89e1c1be2d75d1756329e12ef1d7ba7c02107c2b8bb55131",
+          "url": ""
+        },
+        {
+          "edition": "PMC13889612 · 2026-12-24 · 63bcaa2fb549c8a2b840ee772e2c560eb6a237ca81aef61604784ec828937c1d",
+          "id": "source-57bbb6cf9a684c0ffa71cafe",
+          "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13889612.1/PMC13889612.1.xml",
+          "policy": {
+            "attribution": "Competitive exclusion, not predation, likely drove the decline in native fish diversity following carnivorous fish introductions to Lake Titicaca in the mid‐20th century · PMC13889612 · 2026-12-24 · 63bcaa2fb549c8a2b840ee772e2c560eb6a237ca81aef61604784ec828937c1d",
+            "export": true,
+            "quote": false,
+            "read": true,
+            "reference": true,
+            "revoked": false
+          },
+          "title": "Competitive exclusion, not predation, likely drove the decline in native fish diversity following carnivorous fish introductions to Lake Titicaca in the mid‐20th century · PMC13889612 · 2026-12-24 · 63bcaa2fb549c8a2b840ee772e2c560eb6a237ca81aef61604784ec828937c1d",
+          "url": ""
+        },
+        {
+          "edition": "PMC12192108 · 2026-12-24 · 0f12b4d3108f76a9b59253299cb55809d4c603bb7e6249fd61a8ea4b3f58d3e3",
+          "id": "source-da942a7b55d28760b38a7e3a",
           "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12192108.1/PMC12192108.1.xml",
           "policy": {
             "attribution": "Altiplano agricultural origins was a process of economic resilience, not hardship: Isotope chemistry, zooarchaeology, and archaeobotany in the Titicaca Basin, 5.5-3.0 ka · PMC12192108 · 2026-12-24 · 0f12b4d3108f76a9b59253299cb55809d4c603bb7e6249fd61a8ea4b3f58d3e3",
