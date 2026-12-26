@@ -1,6 +1,6 @@
 # Empire State Building
 
-[Catalogue](../../../../../README.md) · [Architecture](../../../../../navigation/architecture/README.md) · [Bâtiments et tours](../../../../../navigation/architecture/batiments-et-tours.md)
+Archive du dépôt · Version 1 · [Version actuelle](../../README.md)
 
 L’Empire State Building est un gratte-ciel Art déco de Midtown Manhattan, à New York, inauguré en 1931. Il abrite des bureaux et deux observatoires ouverts aux visiteurs. 〔1, 2, 3〕
 
@@ -21,8 +21,3 @@ L’observatoire du 86e étage est à ciel ouvert, tandis que celui du 102e éta
 1. Empire State Building, « Empire State Building Facts: Height, Floors &amp; Figures » · Relevé documentaire du 21 décembre 2026 — https://www.esbnyc.com/about/facts-figures — Introduction et rubrique « How tall is the Empire State Building? »
 2. Empire State Building, « Empire State Building Architecture: The Art Deco Icon » · Relevé documentaire du 21 décembre 2026 — https://www.esbnyc.com/about/architecture-design — Rubrique « Empire State Building Architecture, by Shreve, Lamb &amp; Harmon » et paragraphe précédent
 3. Empire State Building, « FAQs: Tickets, Hours, &amp; Directions » · Relevé documentaire du 21 décembre 2026 — https://www.esbnyc.com/visit/faq — Rubrique « Other Questions », réponses sur le nombre d’étages et la hauteur
-
-## Versions et données
-
-- [Fiche structurée (JSON)](record.json)
-- [Historique (JSON)](history.json)
