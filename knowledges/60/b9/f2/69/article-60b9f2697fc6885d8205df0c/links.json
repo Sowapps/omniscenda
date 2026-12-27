@@ -1,0 +1,26 @@
+{
+  "texts": {
+    "d75acc270923b32326647c69ce9bdabb3583abbde82fcf7696fc760e33979c5e": [
+      [
+        760,
+        796,
+        "article-d81b012d130fb42ae7b3890a"
+      ]
+    ],
+    "226d2c12e8809a46a4c4f0921b083a7bcdded53b078dcdbbd94924b8d177af4b": [
+      [
+        590,
+        624,
+        "article-ac02e56205951015b811f1ea"
+      ]
+    ]
+  },
+  "refused": {},
+  "names": {
+    "title": "Cardiologie",
+    "proper": false,
+    "forms": [
+      "Cardiologie"
+    ]
+  }
+}
