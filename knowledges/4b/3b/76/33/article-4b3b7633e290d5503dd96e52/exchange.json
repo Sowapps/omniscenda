@@ -1,0 +1,22 @@
+{
+  "clinical": false,
+  "meaning": "Technique informatique de recherche d'information qui retrouve des documents ou données par proximité entre leurs représentations numériques, appelées vecteurs ou plongements.",
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "intelligence-artificielle/inference",
+  "alias": "recherche-vectorielle",
+  "filename": "article-4b3b7633e290d5503dd96e52.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "dd3525c3d7858545d8111b4516ddc1934761e170ef0170871195390301c503f9",
+    "layout.json": "75b050a7f09dac0412d4c36393abfb3c7fa9bc68ceb4e9f6383cfd28f07258e8",
+    "links.json": "fd3b121aabb5e273d954a9a4d8f23e54a07ef6688bff01c9c2e77f32b1397be1",
+    "record.json": "bd60da9b974163248d3c877a0a938e4e4543fae6eec9274e6018a9c4e43bf419"
+  }
+}

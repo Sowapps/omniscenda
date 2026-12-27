@@ -1,0 +1,43 @@
+{
+  "texts": {
+    "08474bdd94af4b838d5ce9ff0962388c2b362a6af679c78a4016d2fa44a953e7": [
+      [
+        42,
+        53,
+        "article-19f145857554f60ea0360329"
+      ],
+      [
+        1114,
+        1139,
+        "article-c263166b8152062440fec7f7"
+      ]
+    ]
+  },
+  "refused": {
+    "2c50456f66fa46120e38c489391518481508428d808f134029fa1bca674604c5": [
+      [
+        840,
+        856,
+        "article-96625b967e4d609485d74c7e"
+      ]
+    ],
+    "30408c30dbf9ccb643c5d523669be88eb347c7ca67597edc7461f83a6a74211c": [
+      [
+        1349,
+        1360,
+        "article-fc33e9bd8154afd9e9f6472e"
+      ]
+    ]
+  },
+  "names": {
+    "title": "Recherche vectorielle",
+    "proper": false,
+    "forms": [
+      "Recherche vectorielle",
+      "recherches vectorielles",
+      "recherche par similarité vectorielle",
+      "recherche de similarité vectorielle",
+      "vector search"
+    ]
+  }
+}
