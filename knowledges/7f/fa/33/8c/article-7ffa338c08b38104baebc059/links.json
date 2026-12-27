@@ -25,7 +25,15 @@
       ]
     ]
   },
-  "refused": {},
+  "refused": {
+    "8847026e12e2913f31b5969c5db2f8c833a0970be6f5ae1a24713b2144d760ea": [
+      [
+        512,
+        523,
+        "article-a064badbfdf74a3afc803454"
+      ]
+    ]
+  },
   "names": {
     "title": "Source primaire",
     "proper": false,
