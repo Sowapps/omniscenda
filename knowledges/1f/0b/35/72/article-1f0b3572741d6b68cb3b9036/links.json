@@ -1,0 +1,35 @@
+{
+  "texts": {
+    "89b648715352b6aad298b4b8f303fd487d24f865c4f6f9bcdb4b9eecd9bf50c8": [
+      [
+        119,
+        127,
+        "article-5de570dd7ee9a22e97a244f3"
+      ]
+    ],
+    "545de2a39128cc298bdafd550bd1abb2d35c25aebcc06119f847c0449ff60f47": [
+      [
+        1288,
+        1296,
+        "article-50b77b3927f8fbb03e027a6a"
+      ]
+    ],
+    "c20cd0c33ef7223a0c566f062c11be9914968867d88ee87028175a1155189b3c": [
+      [
+        444,
+        449,
+        "article-cf20541c8fb33e7066412009"
+      ]
+    ]
+  },
+  "refused": {},
+  "names": {
+    "title": "Domain Name System",
+    "proper": true,
+    "forms": [
+      "Domain Name System",
+      "DNS",
+      "Système de noms de domaine"
+    ]
+  }
+}
