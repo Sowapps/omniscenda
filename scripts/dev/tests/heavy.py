@@ -49,6 +49,11 @@ with tempfile.TemporaryDirectory() as name:
     inner = f'import subprocess,sys;print(subprocess.call([sys.executable,"-B",{str(agents / "heavy.py")!r},"--wait","1","--","true"]))'
     done = run('heavy.py', '--', sys.executable, '-c', inner)
     assert done.stdout.strip() == '0', done
+    # The thread that asked for it may end first.
+    threaded = (f'import subprocess,sys,threading;c=[];t=threading.Thread(target=lambda:c.append(subprocess.Popen([sys.executable,"-B",{str(agents / "heavy.py")!r},"--","sleep","1"])));'
+                't.start();t.join();print(c[0].wait())')
+    done = run('heavy.py', '--', sys.executable, '-c', threaded)
+    assert done.stdout.strip() == '0', done
     slow = [sys.executable, '-c', f'import time;open({str(started)!r},"w").close();time.sleep(60)']
     first = sp.Popen([sys.executable, '-B', str(agents / 'heavy.py'), '--', *slow], env=env)
     try:

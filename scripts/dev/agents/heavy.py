@@ -51,12 +51,13 @@ def main():
     low = ['ionice', '-c', '3', 'nice', '-n', '10', *args.command]
     path = capacity.STATE/'heavy.lock'
     if inside():
-        # Part of the heavy work that started it, and ends with it.
-        die_with_parent()
-        if not inside():
-            print('Gave up: the heavy work that asked for it has ended', file=sys.stderr)
-            return 75
-        os.execvp(low[0], low)
+        # Part of the heavy work that started it, and ends with it, whatever thread asked for it.
+        part = sp.Popen(low, preexec_fn=die_with_parent)
+        while part.poll() is None:
+            if not inside():
+                part.kill()
+            time.sleep(.2)
+        return part.returncode
     capacity.private_state()
     limit = time.monotonic() + args.wait
     with path.open('a') as lock:
