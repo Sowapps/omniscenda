@@ -1,0 +1,29 @@
+{
+  "texts": {
+    "afad02c30f01fcf1d9255449eb73212a6f2cb06eb8c8909dba24d350e50fbfe4": [
+      [
+        44,
+        52,
+        "article-0cf85dffe244a90a5fd609c5"
+      ]
+    ],
+    "c424e41c28943f760d530b0e6c1ab45a5d48ed720f7502c001bbd2448e47270c": [
+      [
+        233,
+        253,
+        "article-b6a9acbfc0d39832060ad50e"
+      ]
+    ]
+  },
+  "refused": {},
+  "names": {
+    "title": "Écart type",
+    "proper": false,
+    "forms": [
+      "Écart type",
+      "Écarts types",
+      "Écart-type",
+      "Écarts-types"
+    ]
+  }
+}
