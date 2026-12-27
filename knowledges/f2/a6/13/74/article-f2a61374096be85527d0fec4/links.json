@@ -1,0 +1,56 @@
+{
+  "texts": {
+    "62ddc09f51eff4351cd2a3fc6799b9f45bcb5d171d79d42f2035fa8ca9a638d9": [
+      [
+        182,
+        186,
+        "article-413bd6ae595bc0046ad8cd7b"
+      ],
+      [
+        378,
+        388,
+        "article-fc33e9bd8154afd9e9f6472e"
+      ]
+    ],
+    "ce5e7c875d2d33e4d501e3cf524d3b39b52f45826ceea687f00371ce6610c778": [
+      [
+        382,
+        393,
+        "article-fc312dee9697585c4efc145c"
+      ],
+      [
+        722,
+        726,
+        "article-78a147c3a297c0f0d9c84537"
+      ],
+      [
+        847,
+        851,
+        "article-0c5ca2836c8c474d83f82bf2"
+      ],
+      [
+        853,
+        863,
+        "article-3b7041bf43a3f3a41b54ce53"
+      ],
+      [
+        869,
+        872,
+        "article-11521fbb3754150c7f2be26d"
+      ],
+      [
+        874,
+        880,
+        "article-e3ca8caa62dc0341a38c0cac"
+      ]
+    ]
+  },
+  "refused": {},
+  "names": {
+    "title": "C (langage)",
+    "proper": true,
+    "forms": [
+      "langage C"
+    ]
+  }
+}
