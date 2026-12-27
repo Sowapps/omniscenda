@@ -1,0 +1,22 @@
+{
+  "clinical": false,
+  "meaning": "Écosystème forestier des régions de climat méditerranéen, étudié en écologie, caractérisé par une flore et une faune adaptées à la sécheresse estivale et au feu.",
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "biologie/ecosystemes",
+  "alias": "foret-mediterraneenne",
+  "filename": "article-c7b29309e4b6d0d88b283e5c.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "6ef9dc016110cd34d03617b2fef50205278ca4805ffc35157218264ab3bfe437",
+    "layout.json": "35e75a28397029195f0a9ba1fbc6e7c8dd7a175c00d4573b3b63b54f810ee0e2",
+    "links.json": "b9e4e8e499628f636f1bcfb76a7c6a0cd6a06186a36ef9327ea95d0740f0b4a2",
+    "record.json": "cc93ac10f3944012ed08542b689adc75770adac85daccdacd4171c78c0f3ee78"
+  }
+}
