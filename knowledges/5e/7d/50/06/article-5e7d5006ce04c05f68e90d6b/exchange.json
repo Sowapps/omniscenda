@@ -1,0 +1,22 @@
+{
+  "clinical": false,
+  "meaning": "Le causse du Larzac est un haut plateau calcaire karstique du sud du Massif central, en France, entre l'Aveyron et l'Hérault.",
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "geographie/paysages",
+  "alias": "causse-du-larzac",
+  "filename": "article-5e7d5006ce04c05f68e90d6b.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "da75d864ee196c96d4d633ec29b28157904c1a69e79f13e12f4476f54d07df0b",
+    "layout.json": "acb0edbea4ab2bcf446173be452b4d32bb65f3bd76ab8534cfba8fb4d5d71d32",
+    "links.json": "ace34db7e5573d1127f7b68f676e1adc0111df4f69cb690a90955b30aeb70b53",
+    "record.json": "b8fd8577d28f63f8b480fb73944dee071c8c01aac7c297b0e6c9722e85eb4487"
+  }
+}
