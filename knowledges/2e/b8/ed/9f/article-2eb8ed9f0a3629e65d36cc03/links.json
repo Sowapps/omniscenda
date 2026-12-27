@@ -1,0 +1,20 @@
+{
+  "texts": {
+    "99961b57c4cf3a8643656668261281937d23473af289c3ad7af7e72b6bfc7bb6": [
+      [
+        671,
+        686,
+        "article-38a923b261fb244e71776641"
+      ]
+    ]
+  },
+  "refused": {},
+  "names": {
+    "title": "Ethernet",
+    "proper": true,
+    "forms": [
+      "Ethernet",
+      "IEEE 802.3"
+    ]
+  }
+}

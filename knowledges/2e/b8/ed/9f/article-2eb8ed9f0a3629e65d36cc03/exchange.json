@@ -1,0 +1,22 @@
+{
+  "clinical": false,
+  "meaning": "Ethernet est une famille de technologies de réseau local informatique, normalisée IEEE 802.3, qui transmet des données par trames, généralement sur câble cuivre ou fibre optique.",
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "informatique/reseaux-informatiques",
+  "alias": "ethernet",
+  "filename": "article-2eb8ed9f0a3629e65d36cc03.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "d6fd6e61f74d8cc5aea25c91d9673515e5ec61c2364435613df0984f159ab1c5",
+    "layout.json": "8a153f7c5b73fc6dbeba459cc78751edf6921d7090c5bad0410ce802e0e2ccca",
+    "links.json": "ba7aa604f0c4ffe18a23f8939ce8b958e3ca1b54d6dc32a19d84a4a30d91c298",
+    "record.json": "6be9af5e041c30b055470d0f8019ea4f07f3ce39ef75aaf7434627780caafe07"
+  }
+}
