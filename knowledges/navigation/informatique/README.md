@@ -6,6 +6,7 @@
 
 - [Encodages](encodages.md)
 - [Formats](formats.md)
+- [Langages](langages.md)
 - [Matériel](materiel.md)
 - [Réseaux informatiques](reseaux-informatiques.md)
 - [RFC](rfc.md)
