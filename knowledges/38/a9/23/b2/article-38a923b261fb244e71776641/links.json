@@ -1,0 +1,36 @@
+{
+  "texts": {
+    "b22308043c8c1c2876e4d217aa94ac3852413e7186f3ff9e7694b9fda95cea89": [
+      [
+        92,
+        100,
+        "article-3de52726b17a932febc368c2"
+      ]
+    ]
+  },
+  "refused": {
+    "b22308043c8c1c2876e4d217aa94ac3852413e7186f3ff9e7694b9fda95cea89": [
+      [
+        123,
+        134,
+        "article-ab8ebc7fd053152ff46f334e"
+      ]
+    ],
+    "c37083fdbb3504c8021ac9cee17eadd0e0de2ce9161543f83487f85b1bf5cfe3": [
+      [
+        1285,
+        1296,
+        "article-ab8ebc7fd053152ff46f334e"
+      ]
+    ]
+  },
+  "names": {
+    "title": "Fibre optique",
+    "proper": false,
+    "forms": [
+      "Fibre optique",
+      "Fibres optiques",
+      "FO"
+    ]
+  }
+}
