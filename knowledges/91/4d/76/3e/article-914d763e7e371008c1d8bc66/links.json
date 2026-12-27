@@ -1,0 +1,33 @@
+{
+  "texts": {
+    "961c6d215d01bc72104938f835f981bb8d506526b8b908ad9982bd538977997f": [
+      [
+        47,
+        52,
+        "article-73f6587bf3db0c986127be53"
+      ]
+    ],
+    "4ce606b603264e65546937990cec7b431bbec77b1c9f295683bd06ce44a05250": [
+      [
+        111,
+        118,
+        "article-292941d9f6883d00a23e7184"
+      ]
+    ],
+    "754aef469c87ba3e1e01451d3b4b701e412ab7eaa8a01f0c331525dbe7b68bb8": [
+      [
+        255,
+        261,
+        "article-b0844c5ec26683bf39109760"
+      ]
+    ]
+  },
+  "refused": {},
+  "names": {
+    "title": "Lune",
+    "proper": true,
+    "forms": [
+      "Lune"
+    ]
+  }
+}
