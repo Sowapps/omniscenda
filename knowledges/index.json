@@ -1513,6 +1513,16 @@
       ]
     ],
     [
+      "rest",
+      "article-dcf812cd04b0be990191ad6b",
+      "article-dcf812cd04b0be990191ad6b.json",
+      [
+        "article",
+        "history",
+        "versions"
+      ]
+    ],
+    [
       "retrecissement-aortique",
       "article-5f4c74042f231e057f86c54c",
       "article-5f4c74042f231e057f86c54c.json",
@@ -2474,6 +2484,7 @@
     "article-d99146fcd691b7c78f901bae": "geographie/lacs",
     "article-da03b0a3277509601a084191": "architecture/tunnels",
     "article-dc0488ddac2383facbe89801": "techniques/mecanismes",
+    "article-dcf812cd04b0be990191ad6b": "web/interfaces",
     "article-dfd0ad11778d71ce624f9c42": "informatique/reseaux-informatiques",
     "article-e09e438f6065c1da0bfde11d": "informatique/formats",
     "article-e243d7032b8896bb547845cf": "alimentation/agronomie",
