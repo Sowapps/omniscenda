@@ -1,9 +1,73 @@
 {
-  "texts": {},
-  "refused": {},
+  "texts": {
+    "426ffa594c1a6bb0aae2259efcd579d4a66106dfa995b2a486b8fca0db301f0c": [
+      [
+        106,
+        114,
+        "article-076d35a96c70eaf127425d4d"
+      ]
+    ],
+    "2c022a76eceecc7b8ce109e7349263705311db72d8554ff03d5f9e7399596251": [
+      [
+        236,
+        246,
+        "article-725f4b428c55c3520ec52d19"
+      ]
+    ],
+    "2725259330d371f6911246755e3abd6366de92781c2eee3f3ccff9ebc2f5abba": [
+      [
+        129,
+        137,
+        "article-05c45d5f7aed146846c59d1d"
+      ]
+    ]
+  },
+  "refused": {
+    "b5a1471afd9984ded8ce72efc2a539c2dfd5e079b4f7d2f1789705203969d49d": [
+      [
+        398,
+        403,
+        "article-122d34af10005ee3c924f384"
+      ],
+      [
+        416,
+        421,
+        "article-122d34af10005ee3c924f384"
+      ],
+      [
+        681,
+        689,
+        "article-076d35a96c70eaf127425d4d"
+      ]
+    ],
+    "426ffa594c1a6bb0aae2259efcd579d4a66106dfa995b2a486b8fca0db301f0c": [
+      [
+        799,
+        810,
+        "article-89501becea06330fd9206e8b"
+      ]
+    ],
+    "95a7cc18ace72f2e047f4d8066ce739da2c52e471c3924e77118d73d1fe495e1": [
+      [
+        190,
+        201,
+        "article-89501becea06330fd9206e8b"
+      ]
+    ],
+    "a5bb73cf6c614b0c624fc4257d34eb3d1375c850857f8fd7f6433023a91cab7d": [
+      [
+        1069,
+        1077,
+        "article-05c45d5f7aed146846c59d1d"
+      ]
+    ]
+  },
   "names": {
     "title": "Pollinisation",
+    "proper": false,
     "forms": [
+      "Pollinisation",
+      "pollinisations",
       "pollinisation des plantes"
     ]
   }
