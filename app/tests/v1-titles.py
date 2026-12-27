@@ -297,6 +297,15 @@ class Titles(unittest.TestCase):
         run_ = title_acquisition.StudyRun(dict(id="title-x", revision=0, title="X", group="eau/eau-potable", clinical=True), 0, self.root / "study", self.root)
         self.assertTrue(run_.clinical())
 
+    def test_a_busy_host_is_tried_again_before_a_title_is_refused(self):
+        import study_run
+        answers = ["The host is too busy, try again later.", "The host is too busy, try again later.", "another reason"]
+        run_ = title_acquisition.StudyRun(dict(id="title-x", revision=0, title="X", group="eau/cycle"), time.time(), self.root / "study", self.root, lambda text, **_: None)
+        run_.investigate = lambda home, action, *extra: sp.CompletedProcess([], 1, "", answers.pop(0))
+        with patch.object(study_run.time, "sleep"), self.assertRaisesRegex(Stop, "another reason"):
+            run_.edit(15, 1_500_000)
+        self.assertEqual(answers, [])
+
     def test_only_the_domain_that_is_served_accepts_a_title(self):
         with self.assertRaisesRegex(Problem, "general domain"):
             self.call("K02", FOUNDER, title="Levure", domain="astronomie")

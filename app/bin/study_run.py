@@ -16,6 +16,7 @@ BIN = Path(__file__).resolve().parent
 sys.path.insert(0, str(BIN))
 DELIVERY = 120  # Seconds kept for the checks, the layout and the delivery, measured between 40 and 60.
 MANDATE, EXTENSION = 900, 6 * 3600  # Renew a mandate that ends within a run, for as long as a new one lasts.
+BUSY = 30       # Seconds before a new try on a busy host. Nothing is paid yet.
 ROUNDS = 40     # Technical ceiling of the ledger. Time and tokens are the real limits.
 RETRY = {"correction-required", "review-pending", "validation-pending", "incomplete-inspection", "incomplete-findings"}
 REASONS = {"time-limit": "time limit reached", "token-limit": "token limit reached",
@@ -219,7 +220,12 @@ class StudyRun:
         lost = None if study and study["turns"] and "recover" not in study else self.lost()
         if not study or study["phase"] != "published":
             self.progress("preparing")
-            prepared = self.investigate(home, "prepare")
+            for _ in range(3):
+                prepared = self.investigate(home, "prepare")
+                if "host is too busy" not in prepared.stderr:
+                    break
+                self.progress("the host is busy, trying again")
+                time.sleep(BUSY)
             need(not prepared.returncode, "preparation refused: " + prepared.stderr.strip()[-300:])
             if lost:
                 # The application never reads the operator workspace. The study receives its own copy.

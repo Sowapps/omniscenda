@@ -49,6 +49,9 @@ foreach ([App\PrivateV1\Http::class, App\PrivateV1\Service::class,
 """
 
 
+PATIENCE = 60  # Seconds for one check of the installation. A busy host is slow, not broken.
+
+
 def preflight(hosted=False) -> Path:
     if sys.platform != "linux" or sys.version_info < (3, 12):
         raise RuntimeError("Linux and Python 3.12 or newer are required.")
@@ -64,18 +67,18 @@ def preflight(hosted=False) -> Path:
     php = Path(executable).resolve(strict=True)
     env = {"PATH": os.defpath}
     check = subprocess.run([php, "-r", PHP_CHECK, "hosted" if hosted else "local"], cwd=PLATFORM, env=env,
-                           capture_output=True, text=True, timeout=10)
+                           capture_output=True, text=True, timeout=PATIENCE)
     if check.returncode:
         raise RuntimeError(check.stdout or "The local PHP CLI probe failed.")
     autoload = PLATFORM / "vendor/autoload.php"
     if not autoload.is_file() or subprocess.run(
         [php, "-r", AUTOLOAD_CHECK, str(autoload)], cwd=PLATFORM, env=env,
-        stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=10,
+        stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=PATIENCE,
     ).returncode:
         raise RuntimeError("Prepared platform dependencies are unavailable. Check vendor/autoload.php.")
     if subprocess.run(
         [php, "-r", r"require $argv[1]; App\PrivateV1\WikiMarkdown::checkInstallation();", str(autoload)],
-        cwd=PLATFORM, env=env, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=10,
+        cwd=PLATFORM, env=env, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=PATIENCE,
     ).returncode:
         raise RuntimeError("Bundled knowledge is missing or inconsistent.")
     return php
