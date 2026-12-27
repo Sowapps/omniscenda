@@ -1,0 +1,35 @@
+{
+  "texts": {
+    "91a72dff80fc365be1aada2a63414e6c720b55fa8623730e343d302a6966cdb8": [
+      [
+        85,
+        110,
+        "article-47e1144063190460f00d1070"
+      ]
+    ],
+    "538c647523312142fbcf9aacb81854844ed3940c9a4e17245eb4cc967dcb6df0": [
+      [
+        725,
+        733,
+        "article-05c45d5f7aed146846c59d1d"
+      ]
+    ],
+    "ab2dcaabdfc4da507d34ff5417568de32930d2d885f404e2b4c659578fde1254": [
+      [
+        404,
+        436,
+        "article-933e9996a6e12a6193563628"
+      ]
+    ]
+  },
+  "refused": {},
+  "names": {
+    "title": "Apprentissage automatique",
+    "proper": false,
+    "forms": [
+      "Apprentissage automatique",
+      "Machine learning",
+      "Apprentissage machine"
+    ]
+  }
+}
