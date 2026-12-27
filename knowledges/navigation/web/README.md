@@ -4,4 +4,5 @@
 
 ## Thèmes
 
+- [Navigateurs](navigateurs.md)
 - [Technologies](technologies.md)
