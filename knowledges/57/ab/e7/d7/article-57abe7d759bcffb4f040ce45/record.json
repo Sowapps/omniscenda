@@ -1,0 +1,245 @@
+{
+  "allowed": true,
+  "facts": [],
+  "id": "article-57abe7d759bcffb4f040ce45",
+  "kind": "subject",
+  "lang": "fr",
+  "lead": "Un navigateur web est un logiciel qui permet de consulter le Web : il demande une ressource à un serveur, c'est-à-dire à un ordinateur qui la met à disposition, puis l'affiche dans sa fenêtre. Cette ressource est le plus souvent une page écrite en HTML, le langage qui structure les documents du Web, mais il peut aussi s'agir d'une image ou d'un document PDF. Le premier navigateur a été mis au point par Tim Berners-Lee au CERN, le laboratoire européen de physique des particules, et fonctionnait à la fin de 1990. Firefox, Google Chrome, Microsoft Edge, Safari et Opera comptent parmi les navigateurs connus, sur ordinateur comme sur téléphone. Le navigateur se trouve ainsi au centre de questions techniques, mais aussi de sécurité, de vie privée et de concurrence.",
+  "leadRefs": [
+    "source-42d934d11e03ba33f9832222",
+    "source-9e739471eacddc4559d16721",
+    "source-a254b8143ea240afbdedf014"
+  ],
+  "policy": {
+    "attribution": "Navigateur web",
+    "export": true,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "relations": [],
+  "revision": 1,
+  "sections": [
+    {
+      "heading": "Rôle et interface",
+      "refs": [
+        "source-42d934d11e03ba33f9832222",
+        "source-9e739471eacddc4559d16721"
+      ],
+      "text": "L'utilisateur désigne la ressource voulue par son adresse, appelée URI (identifiant uniforme de ressource). Il peut la saisir dans la barre d'adresse ou suivre un lien, qui mène d'un document à un autre. Ce principe de documents reliés entre eux, l'hypertexte, est à la base du Web.\n\nLe navigateur ne se confond pas avec Internet, le réseau qui transporte les données. À la fin de 1993, selon le CERN, le Web ne représentait que 1 % du trafic d'Internet ; le reste venait de l'accès à distance, du courrier électronique et du transfert de fichiers. Il ne se confond pas non plus avec un moteur de recherche, service qui aide à trouver des pages : les premiers navigateurs ont précédé ces moteurs.\n\nLes navigateurs se ressemblent sans qu'une norme impose leur apparence. D'après un guide technique publié sur web.dev, site de Google destiné aux développeurs, leur interface résulte d'usages accumulés et d'imitations réciproques. La spécification HTML5 cite des éléments courants, comme la barre d'adresse, la barre d'état et la barre d'outils, sans dresser de liste obligatoire. Chaque logiciel peut y ajouter ses propres fonctions. Des modules ou extensions peuvent aussi permettre d'afficher d'autres types de contenus."
+    },
+    {
+      "heading": "Naissance au CERN",
+      "refs": [
+        "source-9e739471eacddc4559d16721",
+        "source-d24b1931a323093302ed4100"
+      ],
+      "text": "Tim Berners-Lee propose le Web en mars 1989 pour faciliter le partage d'informations entre scientifiques. Le projet, reformulé en novembre 1990 avec Robert Cailliau, décrit déjà des documents hypertextes consultables au moyen de « navigateurs ». À la fin de cette année-là, un premier serveur et un premier navigateur fonctionnent au CERN.\n\nCe navigateur s'appelle WorldWideWeb ; il sera ensuite renommé Nexus pour éviter la confusion avec le Web lui-même. Il ne servait pas seulement à lire : il permettait aussi de modifier et de créer des pages. Mais il ne tournait que sur les ordinateurs NeXT, que très peu de gens possédaient.\n\nPour élargir l'accès, le CERN fait développer un navigateur plus simple, dit « en mode ligne », écrit par Nicola Pellow pendant son stage d'étudiante. Il pouvait être installé sur des machines très diverses, y compris de simples terminaux, au prix d'une puissance et d'un confort limités. Il fait partie des logiciels diffusés en 1991. En août de la même année, Berners-Lee annonce ces logiciels sur des forums d'Internet. D'autres développeurs écrivent alors leurs propres navigateurs, parmi lesquels MIDAS, Viola et Erwise."
+    },
+    {
+      "heading": "Diffusion et guerre des navigateurs",
+      "refs": [
+        "source-9e739471eacddc4559d16721",
+        "source-a254b8143ea240afbdedf014"
+      ],
+      "text": "Au début de 1993, le NCSA, centre de calcul de l'université de l'Illinois, publie Mosaic. Conçu d'abord pour un environnement graphique répandu dans la recherche, il est vite adapté aux PC et aux Macintosh. Le CERN estime que l'arrivée de navigateurs fiables et commodes sur ces machines courantes a eu un effet immédiat sur l'expansion du Web. Le 30 avril 1993, le CERN rend aussi le code source de WorldWideWeb disponible sans redevance. À la fin de 1994, le Web compte, selon la même institution, 10 000 serveurs et 10 millions d'utilisateurs.\n\nLa suite est racontée ici d'après Mozilla, éditeur de Firefox et donc partie prenante. Netscape Navigator sort en 1994. En 1995, Microsoft lance Internet Explorer, construit à partir du code de Mosaic, dont il a acquis une licence. Les deux entreprises multiplient les versions : c'est la « guerre des navigateurs ». Netscape crée notamment JavaScript, un langage qui permet d'exécuter des programmes dans les pages.\n\nFourni avec le système Windows, Internet Explorer prend le dessus. Cette pratique vaut à Microsoft des poursuites au titre du droit de la concurrence. Netscape ouvre de son côté le code de son logiciel et crée Mozilla, d'où naîtra Firefox. D'autres concurrents s'installent, dont Opera, Safari et Google Chrome. En 2015, avec Windows 10, Microsoft remplace Internet Explorer par Edge."
+    },
+    {
+      "heading": "De l'adresse à la page affichée",
+      "refs": [
+        "source-e77c948ddae93b9df9d1e3af",
+        "source-42d934d11e03ba33f9832222"
+      ],
+      "text": "Lors d'une première visite, le navigateur doit d'abord localiser le serveur. Il interroge pour cela le DNS, système qui fait correspondre un nom de site à une adresse IP, c'est-à-dire à l'adresse numérique d'une machine. La réponse est généralement gardée en mémoire pour accélérer les demandes suivantes. Le navigateur établit ensuite une connexion avec le serveur. Si l'échange est sécurisé, tous deux s'accordent aussi sur les règles de protection, étape appelée négociation TLS. La demande de la page peut alors partir.\n\nDès les premières données reçues, le navigateur les analyse. Il transforme le HTML en un arbre d'éléments, le DOM, qui représente le contenu et sa structure. Il fait de même avec les règles CSS, qui décrivent la présentation, pour former un second arbre, le CSSOM. Leur combinaison donne un arbre de rendu, limité aux éléments visibles et accompagné de leurs styles.\n\nVient ensuite la mise en page, qui calcule la disposition des éléments sous forme de boîtes. La peinture convertit enfin ces boîtes en pixels : textes, couleurs, bordures et images. Certaines parties peuvent être préparées dans des couches séparées, puis assemblées.\n\nCe travail est progressif : le début d'une page peut apparaître alors que la suite arrive encore. Une page visible n'est pas toujours utilisable aussitôt. Tant que le fil d'exécution principal, qui traite les tâches l'une après l'autre, est occupé par du code JavaScript, il ne peut pas répondre rapidement aux actions de l'utilisateur."
+    },
+    {
+      "heading": "Moteurs de rendu",
+      "refs": [
+        "source-42d934d11e03ba33f9832222",
+        "source-a254b8143ea240afbdedf014"
+      ],
+      "text": "La partie du logiciel qui transforme le code d'une page en image à l'écran s'appelle le moteur de rendu. Elle se distingue de l'interface qui l'entoure : deux navigateurs d'aspect différent peuvent donc partager le même moteur.\n\nLe guide de web.dev, dont les statistiques datent de juin 2013, associe Gecko à Firefox, WebKit à Safari et Trident à Internet Explorer. Chrome et Opera, à partir de sa version 15, y sont associés à Blink, un moteur dérivé de WebKit. WebKit lui-même est un logiciel libre né sur Linux, puis modifié par Apple. Ce recensement ne mentionne pas Edge, apparu plus tard, et ne suffit donc pas à décrire la situation actuelle.\n\nLe même guide indiquait, d'après la société de mesure StatCounter, que Chrome, Firefox et Safari réunissaient en juin 2013 environ 71 % de l'usage mondial sur ordinateur. Ce chiffre donne un repère historique et ne doit pas être lu comme une part de marché actuelle."
+    },
+    {
+      "heading": "Cloisonnement et sécurité",
+      "refs": [
+        "source-8ddc7697ed9e01bd6a94d270"
+      ],
+      "text": "Un navigateur exécute du code venu de sites que l'utilisateur ne contrôle pas. Une page malveillante peut chercher à exploiter une faille du logiciel pour voler des informations. L'une des réponses consiste à répartir le travail entre plusieurs processus, des programmes séparés par le système d'exploitation.\n\nLe projet Chromium, sur lequel repose Chrome, décrit cette organisation dans un document de conception. Les processus chargés du rendu fonctionnent dans un « bac à sable », un environnement aux droits restreints, sans accès direct au disque, au réseau ou aux appareils. Une attaque réussie contre l'un d'eux cause ainsi moins de dégâts. La panne d'un processus n'empêche pas non plus de continuer à utiliser les autres onglets.\n\nLongtemps, des pages de sites différents pouvaient néanmoins partager un même processus. L'« isolation des sites » vise à les séparer, pour qu'un site ne puisse pas lire les données d'un autre. Elle est activée par défaut sur ordinateur depuis la version 67 de Chrome. Sur Android, elle l'est depuis la version 77, mais seulement pour les sites où l'utilisateur se connecte et sur les appareils dotés d'au moins 2 Go de mémoire vive. Cette protection a un coût : multiplier les processus consomme davantage de mémoire.\n\nCes précisions valent pour Chrome et proviennent de ses concepteurs. Elles ne permettent pas de comparer la sécurité des différents navigateurs."
+    },
+    {
+      "heading": "Traces et vie privée",
+      "refs": [
+        "source-268565e871d31e558bb58386",
+        "source-aee52a97a641aad67b03758c"
+      ],
+      "text": "Un site peut faire enregistrer par le navigateur de petites données appelées cookies. Certains contiennent un identifiant unique, qui permet de reconnaître l'appareil d'une visite à l'autre. Les cookies tiers proviennent d'un site différent de celui que l'on consulte et peuvent servir à suivre la navigation. La CNIL, l'autorité française de protection des données, recommande de les refuser par défaut. Elle rappelle que les réglages, qui permettent aussi d'effacer les données de navigation, varient d'un navigateur à l'autre.\n\nBloquer les cookies ne supprime pas toute possibilité de suivi. L'empreinte de navigateur consiste à réunir des caractéristiques de l'appareil, du système, du navigateur et de sa configuration. Leur combinaison peut suffire à reconnaître un appareil sans rien y enregistrer. Une synthèse de recherche diffusée sur arXiv, qui couvre des annonces allant jusqu'en août 2019, rapporte une expérience menée par Eckersley en 2010 : 83,6 % des 470 161 empreintes recueillies étaient uniques. Ce résultat ancien porte sur les empreintes de cette expérience, et non sur l'ensemble des internautes.\n\nLa même synthèse décrit des protections dans Brave, Safari, Firefox et le navigateur Tor. Ce dernier cherche à donner à tous ses utilisateurs une empreinte semblable. Les auteurs concluent qu'aucune méthode ne bloque entièrement ce suivi tout en conservant la richesse d'un navigateur moderne. Ils signalent aussi un usage protecteur : l'empreinte peut aider à repérer une connexion à un compte depuis un appareil inconnu."
+    },
+    {
+      "heading": "Concurrence sur mobile",
+      "refs": [
+        "source-bf107f373b9ca2b020442a61",
+        "source-a254b8143ea240afbdedf014",
+        "source-bca0a0fa5161496385e628eb"
+      ],
+      "text": "Les téléphones ont déplacé la concurrence entre navigateurs vers des systèmes contrôlés surtout par deux entreprises, Apple et Google, qui éditent aussi leur propre navigateur, Safari et Chrome.\n\nAu Royaume-Uni, un groupe d'enquête indépendant de l'autorité de la concurrence, la CMA, a examiné ces marchés. Son rapport final, publié en 2025 après un rapport provisoire de novembre 2024, conclut que la concurrence entre navigateurs mobiles y fonctionne mal et que l'innovation en est freinée. La plupart des préoccupations concernent les règles d'Apple, qui déterminent le fonctionnement des navigateurs sur ses appareils. Le groupe a en revanche abandonné deux points relatifs à la manière dont Apple et Google présentent les choix aux utilisateurs. Apple avait modifié la manière de changer de navigateur par défaut, et Google avait fourni de nouveaux éléments.\n\nLe rapport recommandait à la CMA d'envisager des mesures si l'une ou l'autre entreprise était soumise au nouveau régime britannique des marchés numériques, entré en vigueur le 1er janvier 2025. Ces mesures pourraient aider les concurrents à proposer de nouvelles fonctions et permettre aux utilisateurs de choisir activement leur navigateur.\n\nDes enquêtes distinctes, ouvertes en janvier 2025, ont ensuite conduit la CMA à reconnaître à Apple et à Google un « statut stratégique sur le marché » pour leurs plateformes mobiles, navigateurs et moteurs compris. L'autorité estime que chacune y détient un pouvoir de marché important et solidement établi, ainsi qu'une position d'importance stratégique. Cette désignation ne constate pas d'infraction et n'impose aucune obligation immédiate ; elle permet à la CMA d'envisager des mesures ciblées. Les communiqués de l'autorité sur le rapport et sur la désignation ne permettent pas de dire si les mesures recommandées pour les navigateurs ont été appliquées. Ces conclusions portent sur le Royaume-Uni et ne s'étendent pas d'elles-mêmes aux autres pays."
+    }
+  ],
+  "slug": "article-57abe7d759bcffb4f040ce45",
+  "sources": [
+    {
+      "edition": "web-be0da05d2459a260 · 2026-12-27 · a7d071b2c55bfbb3e4e473aa12be378ec40b37fe2f8c4f75e0e56bb516d067f2",
+      "id": "source-42d934d11e03ba33f9832222",
+      "locator": "https://web.dev/articles/howbrowserswork",
+      "policy": {
+        "attribution": "How browsers work | Articles | web.dev · web-be0da05d2459a260 · 2026-12-27 · a7d071b2c55bfbb3e4e473aa12be378ec40b37fe2f8c4f75e0e56bb516d067f2",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "How browsers work | Articles | web.dev · web-be0da05d2459a260 · 2026-12-27 · a7d071b2c55bfbb3e4e473aa12be378ec40b37fe2f8c4f75e0e56bb516d067f2",
+      "url": ""
+    },
+    {
+      "edition": "web-0a8cd50c84d02957 · 2026-12-27 · aa131699561ceb3f99507e1ed19a9c9653c5a5c7031376b754445dc134e53cb9",
+      "id": "source-9e739471eacddc4559d16721",
+      "locator": "https://home.cern/science/computing/the-birth-of-the-web/short-history-web/",
+      "policy": {
+        "attribution": "A short history of the Web – Home | CERN · web-0a8cd50c84d02957 · 2026-12-27 · aa131699561ceb3f99507e1ed19a9c9653c5a5c7031376b754445dc134e53cb9",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "A short history of the Web – Home | CERN · web-0a8cd50c84d02957 · 2026-12-27 · aa131699561ceb3f99507e1ed19a9c9653c5a5c7031376b754445dc134e53cb9",
+      "url": ""
+    },
+    {
+      "edition": "web-2b9273b16bd57c0e · 2026-12-27 · 351f2c2124e8e706ed6b6c13d2f66a4608fd5daa0fb084d37792291d79a424e2",
+      "id": "source-a254b8143ea240afbdedf014",
+      "locator": "https://www.firefox.com/en-US/more/browser-history/?redirect_source=mozilla-org",
+      "policy": {
+        "attribution": "Browser History: Epic power struggles that brought us modern browsers — Firefox.com · web-2b9273b16bd57c0e · 2026-12-27 · 351f2c2124e8e706ed6b6c13d2f66a4608fd5daa0fb084d37792291d79a424e2",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Browser History: Epic power struggles that brought us modern browsers — Firefox.com · web-2b9273b16bd57c0e · 2026-12-27 · 351f2c2124e8e706ed6b6c13d2f66a4608fd5daa0fb084d37792291d79a424e2",
+      "url": ""
+    },
+    {
+      "edition": "web-96acd57021120f47 · 2026-12-27 · f7253b7b87476b46dabc10a3ae46d2a6879d15c9d4be3e863e934270143b49d4",
+      "id": "source-d24b1931a323093302ed4100",
+      "locator": "https://worldwideweb.cern.ch/history/",
+      "policy": {
+        "attribution": "History — WorldWideWeb NeXT Application · web-96acd57021120f47 · 2026-12-27 · f7253b7b87476b46dabc10a3ae46d2a6879d15c9d4be3e863e934270143b49d4",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "History — WorldWideWeb NeXT Application · web-96acd57021120f47 · 2026-12-27 · f7253b7b87476b46dabc10a3ae46d2a6879d15c9d4be3e863e934270143b49d4",
+      "url": ""
+    },
+    {
+      "edition": "web-afda1af4941e6ae5 · 2026-12-27 · 98f9cf558082d4a01f743c8a65e6971e43cca64d6eff49997f0595500fd4ff80",
+      "id": "source-e77c948ddae93b9df9d1e3af",
+      "locator": "https://developer.mozilla.org/en-US/docs/Web/Performance/Guides/How_browsers_work",
+      "policy": {
+        "attribution": "Populating the page: how browsers work - Performance | MDN · web-afda1af4941e6ae5 · 2026-12-27 · 98f9cf558082d4a01f743c8a65e6971e43cca64d6eff49997f0595500fd4ff80",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Populating the page: how browsers work - Performance | MDN · web-afda1af4941e6ae5 · 2026-12-27 · 98f9cf558082d4a01f743c8a65e6971e43cca64d6eff49997f0595500fd4ff80",
+      "url": ""
+    },
+    {
+      "edition": "web-689e04a85fcd2d43 · 2026-12-27 · e49ca20d7468efc0d12c3ab9ccc237916972dd3dc3e569d43ab9be98f1c26219",
+      "id": "source-8ddc7697ed9e01bd6a94d270",
+      "locator": "https://www.chromium.org/developers/design-documents/site-isolation/",
+      "policy": {
+        "attribution": "Site Isolation Design Document · web-689e04a85fcd2d43 · 2026-12-27 · e49ca20d7468efc0d12c3ab9ccc237916972dd3dc3e569d43ab9be98f1c26219",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Site Isolation Design Document · web-689e04a85fcd2d43 · 2026-12-27 · e49ca20d7468efc0d12c3ab9ccc237916972dd3dc3e569d43ab9be98f1c26219",
+      "url": ""
+    },
+    {
+      "edition": "web-bf410a296b42485f · 2026-12-27 · 4b32ec8c13cfa9d97643f10e7c0471791b903e8cd0e6dcb3f7a4d287d139342d",
+      "id": "source-268565e871d31e558bb58386",
+      "locator": "https://cnil.fr/fr/cookies-et-autres-traceurs/comment-se-proteger/maitriser-votre-navigateur",
+      "policy": {
+        "attribution": "Les conseils de la CNIL pour maîtriser votre navigateur | CNIL · web-bf410a296b42485f · 2026-12-27 · 4b32ec8c13cfa9d97643f10e7c0471791b903e8cd0e6dcb3f7a4d287d139342d",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Les conseils de la CNIL pour maîtriser votre navigateur | CNIL · web-bf410a296b42485f · 2026-12-27 · 4b32ec8c13cfa9d97643f10e7c0471791b903e8cd0e6dcb3f7a4d287d139342d",
+      "url": ""
+    },
+    {
+      "edition": "web-84ad7a35e9f089e1 · 2026-12-27 · 19e0b7e8ff01711a29f3a92d54edc9b9b5555129d20588b08796c222c01ce0aa",
+      "id": "source-aee52a97a641aad67b03758c",
+      "locator": "https://ar5iv.labs.arxiv.org/html/1905.01051",
+      "policy": {
+        "attribution": "[1905.01051] Browser Fingerprinting: A survey · web-84ad7a35e9f089e1 · 2026-12-27 · 19e0b7e8ff01711a29f3a92d54edc9b9b5555129d20588b08796c222c01ce0aa",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "[1905.01051] Browser Fingerprinting: A survey · web-84ad7a35e9f089e1 · 2026-12-27 · 19e0b7e8ff01711a29f3a92d54edc9b9b5555129d20588b08796c222c01ce0aa",
+      "url": ""
+    },
+    {
+      "edition": "web-42b06be45633360e · 2026-12-27 · 2f151a31f42d25b22856857bd488fc4623c736011cb9e739005cbeae1af8a0c6",
+      "id": "source-bf107f373b9ca2b020442a61",
+      "locator": "https://www.gov.uk/government/news/final-report-into-mobile-browsers-and-cloud-gaming-published",
+      "policy": {
+        "attribution": "Final report into mobile browsers and cloud gaming published - GOV.UK · web-42b06be45633360e · 2026-12-27 · 2f151a31f42d25b22856857bd488fc4623c736011cb9e739005cbeae1af8a0c6",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Final report into mobile browsers and cloud gaming published - GOV.UK · web-42b06be45633360e · 2026-12-27 · 2f151a31f42d25b22856857bd488fc4623c736011cb9e739005cbeae1af8a0c6",
+      "url": ""
+    },
+    {
+      "edition": "web-aa521f738d67292d · 2026-12-27 · 05c9b8ebca943acf58481b52a5778720e1a4137ed7694f1391a8e0024a787974",
+      "id": "source-bca0a0fa5161496385e628eb",
+      "locator": "https://www.gov.uk/government/news/cma-confirms-apple-and-google-have-strategic-market-status-in-mobile-platforms",
+      "policy": {
+        "attribution": "CMA confirms Apple and Google have strategic market status in mobile platforms - GOV.UK · web-aa521f738d67292d · 2026-12-27 · 05c9b8ebca943acf58481b52a5778720e1a4137ed7694f1391a8e0024a787974",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "CMA confirms Apple and Google have strategic market status in mobile platforms - GOV.UK · web-aa521f738d67292d · 2026-12-27 · 05c9b8ebca943acf58481b52a5778720e1a4137ed7694f1391a8e0024a787974",
+      "url": ""
+    }
+  ],
+  "title": "Navigateur web",
+  "type": "Article"
+}

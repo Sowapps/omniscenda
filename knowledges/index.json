@@ -1133,6 +1133,16 @@
       ]
     ],
     [
+      "navigateur-web",
+      "article-57abe7d759bcffb4f040ce45",
+      "article-57abe7d759bcffb4f040ce45.json",
+      [
+        "article",
+        "history",
+        "versions"
+      ]
+    ],
+    [
       "neptune",
       "article-1b0b3f439882e4d459206acd",
       "neptune.json",
@@ -2210,6 +2220,7 @@
     "article-52a6db50fb0d41a84c610531": "climat/observations",
     "article-5486b385e1dc8f625e7bd54e": "medecine/valvulopathies",
     "article-55e91d633165d4ddf6dcc7bb": "arts/oeuvres-litteraires",
+    "article-57abe7d759bcffb4f040ce45": "web/navigateurs",
     "article-57ef3a841a3aeaed00e8009f": "geographie/lacs",
     "article-594ad6cf947e5dbb2f5dccdb": "geographie/cours-d-eau",
     "article-5b49a198ff723c47150faca0": "architecture/monuments",
