@@ -1,0 +1,241 @@
+{
+  "article": {
+    "allowed": true,
+    "facts": [],
+    "id": "article-11521fbb3754150c7f2be26d",
+    "kind": "subject",
+    "lang": "fr",
+    "lead": "PHP est un langage de programmation généraliste, surtout adapté au développement web. Son code peut être intégré à celui d'une page HTML, le format qui structure les pages web. Il est principalement connu comme langage « côté serveur » : le programme s'exécute sur l'ordinateur qui fournit le site, et non dans le navigateur du visiteur. PHP est né en 1994 d'un petit ensemble de programmes écrits par Rasmus Lerdorf pour suivre les visites de son CV en ligne. Il est ensuite devenu un langage à part entière, réécrit à plusieurs reprises et développé collectivement. Son nom, d'abord lié à l'expression « Personal Home Page » (page personnelle), se lit aujourd'hui « PHP: Hypertext Preprocessor », soit « PHP : préprocesseur d'hypertexte ». C'est un acronyme récursif, c'est-à-dire que le sigle figure dans sa propre définition. Une étude publiée en 2025 dans la revue Entropy le présente comme le langage de programmation côté serveur le plus utilisé, tout en soulignant que ses applications restent exposées à diverses failles de sécurité.",
+    "leadRefs": [
+      "source-13b50404b3823392d321d364",
+      "source-da7b5fff24cc24b7ec3c6e9e",
+      "source-c379e9dae1086377a9926d80"
+    ],
+    "policy": {
+      "attribution": "PHP",
+      "export": true,
+      "quote": false,
+      "read": true,
+      "reference": true,
+      "revoked": false
+    },
+    "published": true,
+    "relations": [],
+    "revision": 1,
+    "sections": [
+      {
+        "heading": "Fonctionnement et usages",
+        "refs": [
+          "source-13b50404b3823392d321d364",
+          "source-da7b5fff24cc24b7ec3c6e9e",
+          "source-e713b9ad4f59932ddbab1a6e"
+        ],
+        "text": "PHP est un langage de script : on écrit une suite d'instructions dans un fichier, que le programme nommé lui aussi PHP lit et exécute. Dans un site, ce travail sert notamment à fabriquer des pages dynamiques, dont le contenu varie selon la demande. Peu après leur création, les outils de Lerdorf pouvaient déjà dialoguer avec une base de données et servir à construire des livres d'or, où les visiteurs laissent un message. Aujourd'hui, des applications web entières reposent sur PHP. C'est le cas de WordPress, un logiciel libre qui sert à faire fonctionner des sites web. D'après ce projet, il suffit d'un serveur prenant en charge PHP et MySQL, un système de gestion de bases de données, dans des versions assez récentes.\n\nLe petit serveur web fourni avec PHP illustre le principe. Lorsqu'on lui désigne un script chargé d'aiguiller les demandes, il le lance à chaque requête, puis renvoie en général au navigateur le résultat produit. Ce serveur intégré est destiné au développement d'applications, et non à l'hébergement d'un site ouvert au public.\n\nPHP ne se limite pas aux pages web. Une interface en ligne de commande permet de lancer un fichier ou quelques instructions depuis un terminal, sans navigateur. PHP peut aussi recevoir des extensions, c'est-à-dire des modules qui lui ajoutent des fonctions. Selon le manuel officiel, cette facilité d'extension a attiré des dizaines de développeurs à l'époque de PHP 3.0 et explique sans doute une grande part du succès de cette version."
+      },
+      {
+        "heading": "Des outils personnels à un langage",
+        "refs": [
+          "source-da7b5fff24cc24b7ec3c6e9e"
+        ],
+        "text": "L'histoire des débuts est surtout connue par le manuel officiel, rédigé par le projet lui-même. En 1994, Lerdorf crée en langage C des programmes CGI. L'interface CGI est une convention qui permet à un serveur web de lancer un programme et d'en transmettre le résultat. Il nomme l'ensemble « Personal Home Page Tools ». Une version plus riche suit, et il en publie le code source en juin 1995. Les utilisateurs peuvent alors s'en servir librement, corriger les erreurs et proposer des améliorations.\n\nLe projet change vite de forme et de nom. En septembre 1995, il s'appelle pour peu de temps FI, pour « Forms Interpreter » (interpréteur de formulaires). Il traite automatiquement les données saisies dans les formulaires et s'insère déjà dans le HTML. En octobre, une réécriture complète rétablit le nom PHP. Sa structure est volontairement proche de celle du C, afin que les programmeurs habitués à ce langage ou à Perl l'adoptent facilement.\n\nEn avril 1996 paraît PHP/FI, qui réunit les deux noms. Le manuel y voit le passage d'une série d'outils à un véritable langage. Les programmeurs peuvent notamment y définir leurs propres fonctions, utiliser plusieurs bases de données et gérer les cookies, de petites données conservées par le navigateur. La version 2.0 ne quitte le stade d'essai qu'en novembre 1997. Son moteur d'analyse, la partie qui lit le code, est alors déjà en pleine réécriture. Malgré quelques contributeurs, PHP repose encore principalement sur une seule personne."
+      },
+      {
+        "heading": "La refonte collective",
+        "refs": [
+          "source-da7b5fff24cc24b7ec3c6e9e"
+        ],
+        "text": "En 1997, Andi Gutmans et Zeev Suraski, de Tel-Aviv, jugent PHP/FI 2.0 trop peu efficace et trop limité pour l'application de commerce électronique qu'ils préparent dans un cadre universitaire. Ils récrivent son moteur d'analyse, puis s'associent à Lerdorf. Le résultat, PHP 3.0, est annoncé en juin 1998 comme le successeur officiel de PHP/FI. C'est, selon le manuel, la première version qui ressemble de près au langage actuel. Elle permet déjà la programmation orientée objet, une manière d'organiser le code en regroupant des données et les opérations qui s'y appliquent.\n\nPHP 3.0 n'était cependant pas conçu pour exécuter efficacement des applications complexes. Gutmans et Suraski entreprennent donc de refaire le cœur du logiciel. Ce nouveau composant, présenté au milieu de 1999, reçoit le nom de Zend Engine, formé à partir des prénoms Zeev et Andi. Il équipe PHP 4.0, sorti en mai 2000. Cette version améliore les performances et prend en charge les sessions, qui permettent à un site de garder des informations sur un visiteur d'une page à l'autre.\n\nPHP 5 paraît en juillet 2004 avec une deuxième génération du moteur. Son apport principal est un nouveau modèle objet."
+      },
+      {
+        "heading": "Les versions modernes",
+        "refs": [
+          "source-da7b5fff24cc24b7ec3c6e9e",
+          "source-050d3b184af81e9b00fb5c81",
+          "source-80a217e39365b41883d4e004"
+        ],
+        "text": "La numérotation passe de PHP 5 à PHP 7. PHP 6 devait intégrer en profondeur Unicode, la norme qui permet de représenter les caractères des différentes écritures. Ce chantier a été abandonné, mais d'autres nouveautés prévues ont rejoint PHP 5.3 et 5.4.\n\nPHP 7.0, sorti en 2015, repose sur une troisième génération du Zend Engine. Le manuel officiel annonce une exécution jusqu'à deux fois plus rapide qu'avec PHP 5.6. Il s'agit d'un maximum indiqué par le projet, et non d'un gain garanti pour chaque site. Les versions suivantes enrichissent la déclaration des types, qui précise la nature attendue d'une valeur, par exemple un nombre ou un texte. Cette déclaration reste facultative dans le cas général : PHP est un langage à typage dynamique, c'est-à-dire que, par défaut, il détermine lui-même le type d'une variable pendant l'exécution. Le programmeur qui le souhaite peut toutefois fixer certains types. PHP 7.4 lui permet notamment de le faire pour les propriétés, c'est-à-dire les données attachées à un objet.\n\nDans la série PHP 8, la version 8.1 apporte les énumérations, des listes fermées de valeurs possibles, et les fibres, des portions de programme que l'on peut suspendre puis reprendre. La version 8.2 ajoute les classes en lecture seule, dont les objets ne sont pas destinés à être modifiés après leur création.\n\nPHP 8.5 introduit un opérateur « pipe », qui transmet le résultat d'une fonction à la suivante. Une série d'opérations se lit ainsi dans l'ordre où elle se déroule, au lieu d'être imbriquée. Cette version comprend aussi une extension pour analyser et modifier les adresses web selon des normes établies. Elle permet enfin de changer des propriétés au moment où l'on copie un objet."
+      },
+      {
+        "heading": "La séparation entre PHP et Hack",
+        "refs": [
+          "source-be0a9807d625258fbaf59788",
+          "source-80a217e39365b41883d4e004"
+        ],
+        "text": "Le code PHP n'a pas toujours été exécuté par le seul logiciel du projet officiel. HHVM, un autre environnement d'exécution développé en logiciel libre et lié à Facebook, a lui aussi pris en charge PHP, à côté d'un langage apparenté nommé Hack.\n\nPeu avant 2019, dans une annonce qui présentait aussi ses projets pour cette année-là, l'équipe de HHVM a fait savoir que la série 3.30 serait la dernière à viser la compatibilité avec PHP. Elle voulait faire évoluer Hack plus librement et prévoyait que du code PHP réel cesserait rapidement de fonctionner sur les versions suivantes. Elle conseillait alors aux projets de choisir : passer entièrement à Hack, ou entièrement à PHP 7 et à son propre environnement. Cette annonce concernait HHVM. Elle ne marquait pas l'arrêt de PHP, dont le développement s'est poursuivi."
+      },
+      {
+        "heading": "Une présence massive sur le web",
+        "refs": [
+          "source-da7b5fff24cc24b7ec3c6e9e",
+          "source-ed7ebc185a0bafa289bd4088"
+        ],
+        "text": "La diffusion de PHP a été rapide. D'après une enquête de la société Netcraft citée par le manuel officiel, près de 60 000 domaines signalaient sa présence en mai 1998, soit environ 1 % des domaines d'Internet à l'époque. À son apogée, PHP 3.0 aurait été installé sur environ 10 % des serveurs web. Ces deux proportions ne se comparent pas directement, car un même serveur peut héberger plusieurs domaines. De plus, un logiciel installé n'est pas forcément utilisé par chaque site.\n\nEn 2021, l'entreprise de logiciels JetBrains affirmait que PHP faisait fonctionner 78 % du web. Elle ne précisait pas, dans ce passage, comment ce chiffre avait été obtenu, et elle participait alors à la création d'une fondation consacrée au langage. Il faut donc y voir un ordre de grandeur avancé par un acteur intéressé. Ce chiffre de 2021 ne permet pas de connaître la part actuelle des sites qui utilisent PHP."
+      },
+      {
+        "heading": "Les enjeux de sécurité",
+        "refs": [
+          "source-c379e9dae1086377a9926d80"
+        ],
+        "text": "Une application web reçoit sans cesse des données venues de l'extérieur, par exemple le contenu d'un formulaire. Une famille importante de failles apparaît lorsque ces données atteignent une opération sensible sans avoir été correctement contrôlées ou neutralisées. L'analyse dite « de teinte » cherche à les repérer. Elle suit une donnée depuis son point d'entrée jusqu'à l'opération risquée et vérifie si un nettoyage a lieu en chemin.\n\nL'étude parue en 2025 dans Entropy s'intéresse aux outils qui effectuent cette recherche en examinant le code sans l'exécuter. Ses auteurs constatent que, dans les applications PHP, ces failles tiennent rarement dans un seul chemin d'exécution : la donnée circule souvent à travers plusieurs fonctions. Les applications recourent aussi largement à des mécanismes dynamiques, dont l'effet exact n'est fixé qu'au moment de l'exécution. Le trajet des données devient alors plus difficile à prévoir. Selon les auteurs, les méthodes d'analyse actuelles signalent souvent de fausses failles et en laissent passer de vraies.\n\nL'absence d'alerte ne prouve donc pas qu'une application est sûre. L'étude évalue des outils de détection. Elle ne permet pas de conclure que PHP serait, par nature, plus ou moins sûr qu'un autre langage."
+      },
+      {
+        "heading": "Entretien et gouvernance",
+        "refs": [
+          "source-6e5beb12694c1e012b03c018",
+          "source-80a217e39365b41883d4e004",
+          "source-ed7ebc185a0bafa289bd4088"
+        ],
+        "text": "Chaque branche de PHP, c'est-à-dire chaque série de versions comme PHP 8.5, a une durée de vie limitée. Le projet corrige ses erreurs et ses failles signalées pendant deux ans après la première version stable. Pendant deux années supplémentaires, il ne traite plus que les problèmes de sécurité critiques. Après ces quatre ans, la branche n'est plus prise en charge. Un site doit donc changer régulièrement de branche pour continuer à recevoir les correctifs du projet.\n\nCe travail dépend de contributeurs, dont certains jouent un rôle déterminant. En 2021, le développeur Nikita Popov, l'un des principaux d'entre eux, a décidé de se consacrer surtout à un autre projet, LLVM, un ensemble d'outils servant à construire des compilateurs. JetBrains, son employeur, a estimé que ce départ fragilisait le langage. Avec d'autres entreprises, elle a annoncé la création de la Fondation PHP, dont la tâche première est de financer des développeurs travaillant sur PHP.\n\nSelon cette annonce, la fondation ne devait pas décider seule de l'avenir du langage. Les évolutions restent discutées au moyen de propositions publiques appelées RFC, et le choix revient à la communauté des développeurs de PHP, dite « PHP Internals ». Le texte décrit les intentions de départ. Il ne permet pas de juger les résultats obtenus depuis par la fondation."
+      }
+    ],
+    "slug": "article-11521fbb3754150c7f2be26d",
+    "sources": [
+      {
+        "edition": "web-9bfcb68da725a805 · 2026-12-27 · f24ee3ccd4fe17f5b227b68448c6e9255bde3ed72ae6dd344793cb3b3c977e04",
+        "id": "source-13b50404b3823392d321d364",
+        "locator": "https://man.archlinux.org/man/php.1.en",
+        "policy": {
+          "attribution": "php(1) — Arch manual pages · web-9bfcb68da725a805 · 2026-12-27 · f24ee3ccd4fe17f5b227b68448c6e9255bde3ed72ae6dd344793cb3b3c977e04",
+          "export": true,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "php(1) — Arch manual pages · web-9bfcb68da725a805 · 2026-12-27 · f24ee3ccd4fe17f5b227b68448c6e9255bde3ed72ae6dd344793cb3b3c977e04",
+        "url": ""
+      },
+      {
+        "edition": "web-07621faec51553fc · 2026-12-27 · 09f91b1ea743f14e7c6e6c2d0435ee4fd46edd92d79902575de3611994c94a18",
+        "id": "source-da7b5fff24cc24b7ec3c6e9e",
+        "locator": "https://www.php.net/manual/en/history.php.php",
+        "policy": {
+          "attribution": "PHP: History of PHP - Manual · web-07621faec51553fc · 2026-12-27 · 09f91b1ea743f14e7c6e6c2d0435ee4fd46edd92d79902575de3611994c94a18",
+          "export": true,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "PHP: History of PHP - Manual · web-07621faec51553fc · 2026-12-27 · 09f91b1ea743f14e7c6e6c2d0435ee4fd46edd92d79902575de3611994c94a18",
+        "url": ""
+      },
+      {
+        "edition": "PMC12468223 · 2026-12-27 · ebffe28737cfc8f0206e759912cf26eafe76cb1cb62bec42ae9f48ebcf4197ed",
+        "id": "source-c379e9dae1086377a9926d80",
+        "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12468223.1/PMC12468223.1.xml",
+        "policy": {
+          "attribution": "Benchmarking Static Analysis for PHP Applications Security · PMC12468223 · 2026-12-27 · ebffe28737cfc8f0206e759912cf26eafe76cb1cb62bec42ae9f48ebcf4197ed",
+          "export": true,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "Benchmarking Static Analysis for PHP Applications Security · PMC12468223 · 2026-12-27 · ebffe28737cfc8f0206e759912cf26eafe76cb1cb62bec42ae9f48ebcf4197ed",
+        "url": ""
+      },
+      {
+        "edition": "web-69008a43b41eb12a · 2026-12-27 · d5f7391dd5b282a789d3971521a9fde852442a408f087d20ec432a20ce30e7d8",
+        "id": "source-e713b9ad4f59932ddbab1a6e",
+        "locator": "https://wordpress.org/about/requirements/",
+        "policy": {
+          "attribution": "Requirements | WordPress.org · web-69008a43b41eb12a · 2026-12-27 · d5f7391dd5b282a789d3971521a9fde852442a408f087d20ec432a20ce30e7d8",
+          "export": true,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "Requirements | WordPress.org · web-69008a43b41eb12a · 2026-12-27 · d5f7391dd5b282a789d3971521a9fde852442a408f087d20ec432a20ce30e7d8",
+        "url": ""
+      },
+      {
+        "edition": "web-a01698703e8f89cd · 2026-12-27 · caefe2d4904fc4db266a0513ca47652e275dd074d0f99b4713557a97d0a8b15b",
+        "id": "source-050d3b184af81e9b00fb5c81",
+        "locator": "https://www.php.net/manual/en/language.types.intro.php",
+        "policy": {
+          "attribution": "PHP: Introduction - Manual · web-a01698703e8f89cd · 2026-12-27 · caefe2d4904fc4db266a0513ca47652e275dd074d0f99b4713557a97d0a8b15b",
+          "export": true,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "PHP: Introduction - Manual · web-a01698703e8f89cd · 2026-12-27 · caefe2d4904fc4db266a0513ca47652e275dd074d0f99b4713557a97d0a8b15b",
+        "url": ""
+      },
+      {
+        "edition": "web-0a11eeeb87d56c2e · 2026-12-27 · fb052443bda043d989488b3fd8d73d3179e9552bd99f786bdcd9741fa128f1b5",
+        "id": "source-80a217e39365b41883d4e004",
+        "locator": "https://www.php.net/releases/8.5/en.php",
+        "policy": {
+          "attribution": "PHP: PHP 8.5 Release Announcement · web-0a11eeeb87d56c2e · 2026-12-27 · fb052443bda043d989488b3fd8d73d3179e9552bd99f786bdcd9741fa128f1b5",
+          "export": true,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "PHP: PHP 8.5 Release Announcement · web-0a11eeeb87d56c2e · 2026-12-27 · fb052443bda043d989488b3fd8d73d3179e9552bd99f786bdcd9741fa128f1b5",
+        "url": ""
+      },
+      {
+        "edition": "web-4a4e5f70cb7f30ef · 2026-12-27 · 6c2adf663035fbb9e02020df06e058ddc9fbe33d13898de33dc1f85da53d7576",
+        "id": "source-be0a9807d625258fbaf59788",
+        "locator": "https://hhvm.com/blog/2018/09/12/end-of-php-support-future-of-hack.html",
+        "policy": {
+          "attribution": "Ending PHP Support, and The Future Of Hack | HHVM · web-4a4e5f70cb7f30ef · 2026-12-27 · 6c2adf663035fbb9e02020df06e058ddc9fbe33d13898de33dc1f85da53d7576",
+          "export": true,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "Ending PHP Support, and The Future Of Hack | HHVM · web-4a4e5f70cb7f30ef · 2026-12-27 · 6c2adf663035fbb9e02020df06e058ddc9fbe33d13898de33dc1f85da53d7576",
+        "url": ""
+      },
+      {
+        "edition": "web-ca48cea1205c1107 · 2026-12-27 · 611301f3317c6741e4a53e7dfd43cf1c881d9e7a4797dcb89dca19919b3feb2c",
+        "id": "source-ed7ebc185a0bafa289bd4088",
+        "locator": "https://blog.jetbrains.com/phpstorm/2021/11/the-php-foundation/",
+        "policy": {
+          "attribution": "The New Life of PHP – The PHP Foundation - The JetBrains Blog · web-ca48cea1205c1107 · 2026-12-27 · 611301f3317c6741e4a53e7dfd43cf1c881d9e7a4797dcb89dca19919b3feb2c",
+          "export": true,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "The New Life of PHP – The PHP Foundation - The JetBrains Blog · web-ca48cea1205c1107 · 2026-12-27 · 611301f3317c6741e4a53e7dfd43cf1c881d9e7a4797dcb89dca19919b3feb2c",
+        "url": ""
+      },
+      {
+        "edition": "web-191a710e80ac6833 · 2026-12-27 · a2831c9812f2685c41aca1350f6b909d50b62c922d61aaa931eb822f036c143c",
+        "id": "source-6e5beb12694c1e012b03c018",
+        "locator": "https://www.php.net/supported-versions.php",
+        "policy": {
+          "attribution": "PHP: Supported Versions · web-191a710e80ac6833 · 2026-12-27 · a2831c9812f2685c41aca1350f6b909d50b62c922d61aaa931eb822f036c143c",
+          "export": true,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "PHP: Supported Versions · web-191a710e80ac6833 · 2026-12-27 · a2831c9812f2685c41aca1350f6b909d50b62c922d61aaa931eb822f036c143c",
+        "url": ""
+      }
+    ],
+    "title": "PHP",
+    "type": "Article"
+  },
+  "history": [
+    {
+      "at": "2026-12-27T09:53:44+00:00",
+      "id": "article-11521fbb3754150c7f2be26d",
+      "op": "correct",
+      "revision": 1
+    }
+  ],
+  "versions": []
+}
