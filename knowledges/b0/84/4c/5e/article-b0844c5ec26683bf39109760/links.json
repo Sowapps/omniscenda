@@ -13,7 +13,15 @@
       ]
     ]
   },
-  "refused": {},
+  "refused": {
+    "10c0536df726e6d1af12698abf3620424cb3a31708c74f75dd067e48f132a8cb": [
+      [
+        1646,
+        1660,
+        "article-15a885479a7fa3ed552e7d6b"
+      ]
+    ]
+  },
   "names": {
     "title": "Soleil",
     "proper": true,
