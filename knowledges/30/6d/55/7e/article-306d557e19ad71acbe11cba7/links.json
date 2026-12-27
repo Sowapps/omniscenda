@@ -1,0 +1,39 @@
+{
+  "texts": {
+    "aa7729e4ce433cc825d2f59748d285de9da944227b7ed18c9528cc0d111e592c": [
+      [
+        179,
+        189,
+        "article-725f4b428c55c3520ec52d19"
+      ]
+    ]
+  },
+  "refused": {
+    "99095f72679ae677925732bb2e9b21ac622b288148656052e0a58b5a6c565cf4": [
+      [
+        33,
+        39,
+        "article-8d1de5039ca81e917114e264"
+      ],
+      [
+        551,
+        565,
+        "article-15a885479a7fa3ed552e7d6b"
+      ],
+      [
+        1203,
+        1217,
+        "article-15a885479a7fa3ed552e7d6b"
+      ]
+    ]
+  },
+  "names": {
+    "title": "Végétarisme",
+    "proper": false,
+    "forms": [
+      "Végétarisme",
+      "régime végétarien",
+      "alimentation végétarienne"
+    ]
+  }
+}

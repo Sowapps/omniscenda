@@ -1,0 +1,206 @@
+{
+  "allowed": true,
+  "facts": [],
+  "id": "article-306d557e19ad71acbe11cba7",
+  "kind": "subject",
+  "lang": "fr",
+  "lead": "Le végétarisme est une pratique alimentaire humaine qui exclut la chair animale, c'est-à-dire la viande et le poisson. Sa forme la plus connue, dite ovo-lacto-végétarienne, conserve les œufs et les produits laitiers ; sa forme stricte, le végétalisme, écarte tous les aliments d'origine animale. Les personnes qui l'adoptent invoquent le sort des animaux, leur santé, leur religion ou l'environnement. La pratique est attestée dès l'Antiquité, mais son importance varie beaucoup selon les sociétés : en Inde, 39 % des adultes se disaient végétariens dans une enquête du Pew Research Center publiée en 2021. Ses effets sur la santé ne vont pas tous dans le même sens et dépendent notamment des aliments exclus et de l'apport en certains nutriments, au premier rang desquels la vitamine B12.",
+  "leadRefs": [
+    "source-8cc5b31702a9655b6cce664b",
+    "source-bf8fc67e9b82ba4af2f7c1e1",
+    "source-548115075ea7075f5bc35f70",
+    "source-5dc9da7d8eae727ffa36fffb",
+    "source-283f8a29bbdae0805495bc7d"
+  ],
+  "policy": {
+    "attribution": "Végétarisme",
+    "export": true,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "relations": [],
+  "revision": 1,
+  "sections": [
+    {
+      "heading": "Des régimes plus ou moins stricts",
+      "refs": [
+        "source-8cc5b31702a9655b6cce664b"
+      ],
+      "text": "Les régimes végétariens se distinguent par ce qu'ils gardent. L'ovo-lacto-végétarien renonce à toutes les viandes, mais mange des œufs et des produits laitiers. Le végétalien ne consomme aucun aliment d'origine animale. Le véganisme va plus loin que l'assiette : il étend ce refus à d'autres biens issus des animaux ou de leur exploitation, comme certains vêtements ou cosmétiques. Dans l'usage, les mots « végétalien » et « végane » sont souvent employés l'un pour l'autre quand il s'agit d'alimentation.\n\nLes frontières du mot varient selon les auteurs. Une revue publiée en 2021 dans l'International Journal of Environmental Research and Public Health range aussi dans le champ du végétarisme, pris au sens large, deux pratiques moins restrictives. Les pescétariens évitent la viande, mais mangent du poisson et des fruits de mer. Les flexitariens consomment encore de la viande de temps en temps. Au sens strict retenu ici, ni les uns ni les autres ne sont végétariens, puisqu'ils mangent de la chair animale. Cette différence compte pour lire les enquêtes : un pourcentage de « végétariens » dépend de la définition retenue, ou de celle que les personnes interrogées se donnent elles-mêmes."
+    },
+    {
+      "heading": "De l'Antiquité aux sociétés végétariennes",
+      "refs": [
+        "source-548115075ea7075f5bc35f70"
+      ],
+      "text": "Le refus de la chair animale est bien plus ancien que les associations qui l'ont défendu. Selon un article historique du magazine Time, on peut en suivre l'idée jusqu'à des sociétés anciennes de l'Inde et de la Méditerranée orientale. Le même article situe vers 500 avant notre ère sa première mention chez le philosophe et mathématicien grec Pythagore, qui prônait la bienveillance entre toutes les espèces. Des adeptes du bouddhisme, de l'hindouisme et du jaïnisme l'ont également défendu, au nom du refus d'infliger de la douleur aux animaux.\n\nToujours d'après Time, cette pratique ne s'est jamais vraiment imposée en Occident, où elle réapparaissait surtout lors de vogues liées à la santé ou de renouveaux religieux. Le cloître d'Ephrata, une communauté religieuse stricte fondée en 1732 en Pennsylvanie, la recommandait par exemple avec le célibat.\n\nLe mouvement s'organise au XIXe siècle. La première société végétarienne naît en 1847 en Angleterre. Trois ans plus tard, le pasteur presbytérien Sylvester Graham participe à la fondation d'une société américaine ; il associait l'abstention de viande à la tempérance et à une vie vertueuse. En novembre 1944, le Britannique Donald Watson propose le mot « vegan » pour désigner les personnes qui, à la différence des autres végétariens, ne consomment ni œufs ni produits laitiers."
+    },
+    {
+      "heading": "Les raisons de renoncer à la viande",
+      "refs": [
+        "source-8cc5b31702a9655b6cce664b",
+        "source-548115075ea7075f5bc35f70",
+        "source-bf8fc67e9b82ba4af2f7c1e1"
+      ],
+      "text": "La revue de 2021 place les raisons éthiques au premier rang : pour beaucoup de végétariens, tuer un animal pour le manger est moralement inacceptable. La souffrance des animaux a aussi retenu l'attention de la philosophie : au XVIIIe siècle, le penseur utilitariste Jeremy Bentham la jugeait aussi grave que celle des humains, rapporte Time. Ce jugement porte sur la souffrance ; il ne dit pas, à lui seul, ce que Bentham pensait de la consommation de viande.\n\nViennent ensuite, selon cette revue, le souci de l'environnement et celui de la santé, en particulier le bien-être général et le maintien du poids. Des religions ou courants spirituels, comme l'hindouisme, l'adventisme et le spiritisme, encouragent aussi l'abstention de viande. D'autres motifs sont moins fréquents : le dégoût du goût de la viande, une allergie ou une intolérance, l'influence des proches.\n\nCes motifs peuvent peser sur le régime lui-même. D'après les travaux résumés par la revue, les personnes guidées par l'éthique ont tendance à exclure davantage de produits animaux que celles qui pensent d'abord à leur santé ou à l'environnement. La religion peut aussi jouer : en Inde, selon une enquête du Pew Research Center publiée en 2021, les restrictions alimentaires des hindous sont étroitement liées à la pratique religieuse, et les plus religieux d'entre eux se disent plus souvent végétariens."
+    },
+    {
+      "heading": "L'exemple indien",
+      "refs": [
+        "source-bf8fc67e9b82ba4af2f7c1e1"
+      ],
+      "text": "L'Inde montre à la fois l'ampleur que peut prendre le végétarisme et ses limites. Dans l'enquête du Pew Research Center déjà citée, environ quatre adultes sur dix se déclaraient végétariens. La proportion atteignait 92 % chez les jaïns, dont la religion voit une forme de violence jusque dans la destruction d'une plante entière ; beaucoup évitent donc aussi les légumes-racines. Elle était de 59 % chez les sikhs et de 44 % chez les hindous, contre 25 % chez les bouddhistes, 10 % chez les chrétiens et 8 % chez les musulmans.\n\nL'hindouisme ne se confond donc pas avec le végétarisme. Parmi les hindous, la part de végétariens allait de 71 % dans le nord du pays à 30 % dans le sud et 18 % dans l'est. En revanche, beaucoup d'Indiens non végétariens limitaient la viande, en refusant certaines espèces ou en s'abstenant certains jours : au total, environ huit adultes sur dix restreignaient leur consommation d'une manière ou d'une autre.\n\nCes chiffres reposent sur ce que les personnes disent d'elles-mêmes, et non sur l'observation de leurs repas. Ils décrivent la situation au moment de l'enquête et ne peuvent pas être étendus à une autre période ni à d'autres pays."
+    },
+    {
+      "heading": "Les nutriments à surveiller",
+      "refs": [
+        "source-8cc5b31702a9655b6cce664b",
+        "source-548115075ea7075f5bc35f70"
+      ],
+      "text": "Écarter des aliments, c'est aussi écarter les nutriments qu'ils apportent. La revue de 2021 appelle à une attention particulière pour le fer, le zinc, le calcium, l'iode, les protéines, les oméga-3, qui sont des acides gras, et les vitamines B12 et D. Un apport trop faible peut conduire à une carence.\n\nLa vitamine B12 est le cas le plus net, car elle provient presque uniquement des aliments d'origine animale. Les végétariens, et surtout les végétaliens, en ont en moyenne moins dans le sang. Selon la même revue, un manque peut provoquer une anémie, c'est-à-dire un défaut de globules rouges ou d'hémoglobine, des troubles neurologiques et, chez l'enfant, un retard de développement. Il s'accompagne d'une hausse de l'homocystéine, une substance du sang dont le taux monte quand cette vitamine fait défaut. Les auteurs jugent donc nécessaires, dans ces groupes, un suivi et une supplémentation en vitamine B12 ; ils évoquent aussi les aliments enrichis.\n\nCes risques ne signifient pas que toute personne végétarienne est carencée. Ils dépendent du degré d'exclusion, de la composition des repas et du recours à des compléments ou à des aliments enrichis. Les quantités d'aliments et de compléments adaptées à chaque âge relèvent de recommandations professionnelles, que cet article ne détaille pas."
+    },
+    {
+      "heading": "Cœur, cerveau et os : des résultats contrastés",
+      "refs": [
+        "source-5dc9da7d8eae727ffa36fffb",
+        "source-283f8a29bbdae0805495bc7d"
+      ],
+      "text": "L'étude EPIC-Oxford suit des adultes du Royaume-Uni, dont beaucoup ne mangent pas de viande. Une analyse publiée en 2019 dans The BMJ a porté sur 48 188 participants, suivis pendant 18,1 ans. Les végétariens, végétaliens compris, avaient un taux de cardiopathie ischémique, maladie due à une irrigation insuffisante du cœur, inférieur de 22 % à celui des mangeurs de viande. Cela représente 10 cas de moins pour 1 000 personnes sur dix ans. L'écart se réduisait quand on tenait compte de la corpulence, du cholestérol, de la tension et du diabète. Aucune différence nette n'apparaissait pour l'infarctus aigu du myocarde considéré seul.\n\nÀ l'inverse, leur taux d'accident vasculaire cérébral était supérieur de 20 %, soit trois cas de plus pour 1 000 personnes sur dix ans. Cet excès concernait surtout les accidents hémorragiques, dus à un saignement. Les auteurs avancent un possible rôle de nutriments moins présents chez les végétariens, sans pouvoir le vérifier.\n\nUne autre analyse de la même cohorte, publiée en 2020 dans BMC Medicine, s'est intéressée aux fractures. Pour la hanche, elle comptait sur dix ans 2,9 cas de plus pour 1 000 végétariens que pour 1 000 mangeurs de viande, et 14,9 de plus chez les végétaliens. Ces écarts tiennent déjà compte de la corpulence ; sans cette correction, ils paraissaient plus marqués. Ils s'atténuaient légèrement, sans disparaître, quand on tenait aussi compte du calcium ou des protéines de l'alimentation. Chez les végétaliens, l'excès restait net même quand les deux étaient pris en compte.\n\nCes travaux observent des associations : ils ne prouvent pas que le régime en soit la cause, car d'autres différences entre les groupes peuvent intervenir. Les deux analyses viennent en outre de la même cohorte. Les auteurs de 2019 demandent que leurs résultats soient vérifiés dans d'autres populations."
+    },
+    {
+      "heading": "Le cas des enfants",
+      "refs": [
+        "source-967222df2778ab4bfa749ed0"
+      ],
+      "text": "Chez l'enfant, qui grandit, la question porte surtout sur le régime végétalien, le plus restrictif. La Société européenne de gastroentérologie, d'hépatologie et de nutrition pédiatriques, l'ESPGHAN, lui a consacré une prise de position publiée en 2025. Elle s'appuie sur 10 articles concernant environ 1 500 enfants végétaliens.\n\nSes auteurs ne relèvent pas de différence significative de taille ni d'indice de masse corporelle, le rapport entre le poids et la taille, par comparaison avec des enfants omnivores. Ils estiment pourtant que les données ne permettent pas de conclure qu'un régime strictement végétalien assure une croissance normale. Un tel régime, complet et compatible avec un bon développement, leur paraît possible, mais non démontré.\n\nLe point le plus préoccupant est la vitamine B12 : à tous les âges étudiés, les enfants végétaliens présentaient un risque élevé d'en manquer. L'ESPGHAN recommande chez eux une supplémentation, notamment en vitamine B12, un suivi régulier de l'alimentation, de la croissance et de l'état nutritionnel, et l'accompagnement des parents par des spécialistes. Dans ce même texte de 2025, elle préconise de contrôler par des analyses de sang le statut en vitamine B12 de tous les enfants et adolescents végétaliens pendant les périodes de croissance rapide, ou quand on soupçonne un apport ou une supplémentation insuffisants.\n\nCes conclusions visent le régime végétalien. Elles ne s'appliquent pas telles quelles aux enfants qui consomment des œufs et des produits laitiers."
+    },
+    {
+      "heading": "Une empreinte environnementale plus faible",
+      "refs": [
+        "source-e34d4e6980d5607816b5c5bb"
+      ],
+      "text": "Une étude publiée en 2023 dans Nature Food a comparé l'effet sur l'environnement de l'alimentation de 55 504 personnes au Royaume-Uni. Elle a relié leurs réponses sur leurs repas à 570 analyses de cycle de vie, des bilans qui évaluent les effets d'un produit au fil de sa production. Tous les indicateurs étudiés augmentaient avec la quantité d'aliments d'origine animale.\n\nLes écarts les plus grands séparent les végétaliens des gros mangeurs de viande, définis par une consommation d'au moins 100 g par jour. Les émissions de gaz à effet de serre des premiers représentaient 25,1 % de celles des seconds. La proportion était identique pour l'occupation des terres et de 46,4 % pour l'usage de l'eau. Cette dernière estimation est bien moins sûre : sa marge d'incertitude va de 21,0 à 81,0 %.\n\nLes végétariens qui gardent œufs et produits laitiers se situent entre ces deux extrêmes, avec des résultats parfois peu certains. Leur effet sur la biodiversité est ainsi estimé à 64,8 % de celui des gros mangeurs de viande, mais la marge d'incertitude est si large qu'une absence de différence reste possible. L'étude montre aussi qu'il existe des degrés : pour les gaz à effet de serre et les terres, l'empreinte des petits mangeurs de viande était déjà inférieure d'au moins 30 % à celle des gros.\n\nIl s'agit d'estimations par modèle, et non de mesures directes. Le lieu et la méthode de production font beaucoup varier l'empreinte d'un même aliment, sans effacer, selon les auteurs, l'écart entre les régimes."
+    },
+    {
+      "heading": "Identité et vie sociale",
+      "refs": [
+        "source-8cc5b31702a9655b6cce664b",
+        "source-bf8fc67e9b82ba4af2f7c1e1"
+      ],
+      "text": "Être végétarien ne se résume pas à une liste d'aliments. La revue de 2021 y voit aussi une identité sociale, qui exprime des valeurs et peut renforcer les liens avec les personnes qui les partagent.\n\nLa revue cite aussi une étude sur les freins à une alimentation fondée surtout sur les végétaux, plus souple que le régime végétarien. Ces freins sont sociaux et pratiques : un entourage qui mange autrement, peu de choix au restaurant, la difficulté à trouver ou à préparer des plats, le coût, le manque d'information sur le végétarisme ou la crainte de carences. Cette étude ne mesure donc pas directement les difficultés des végétariens eux-mêmes.\n\nEn Inde, la règle alimentaire peut même déterminer où l'on accepte de manger. Dans l'enquête du Pew Research Center publiée en 2021, 36 % des hindous végétariens se disaient prêts à manger dans un restaurant servant aussi de la viande ; chez les jaïns végétariens, ils n'étaient que 8 %.\n\nLe lien avec la santé mentale reste incertain. La revue cite une étude française qui associe les symptômes dépressifs au régime ovo-lacto-végétarien, mais pas au régime végétalien. Ces symptômes augmentaient avec le nombre d'aliments exclus, d'origine animale ou végétale. Le végétarisme lui-même n'est donc pas forcément en cause, et une étude de ce type, qui observe les personnes à un moment donné, ne dit pas ce qui vient en premier."
+    }
+  ],
+  "slug": "article-306d557e19ad71acbe11cba7",
+  "sources": [
+    {
+      "edition": "PMC8069426 · 2026-12-27 · db8b1b17948c2ce652a0b68244a39a146eb7afdca39889020fbe968e2738ee44",
+      "id": "source-8cc5b31702a9655b6cce664b",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC8069426.1/PMC8069426.1.xml",
+      "policy": {
+        "attribution": "Vegetarian Diet: An Overview through the Perspective of Quality of Life Domains · PMC8069426 · 2026-12-27 · db8b1b17948c2ce652a0b68244a39a146eb7afdca39889020fbe968e2738ee44",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Vegetarian Diet: An Overview through the Perspective of Quality of Life Domains · PMC8069426 · 2026-12-27 · db8b1b17948c2ce652a0b68244a39a146eb7afdca39889020fbe968e2738ee44",
+      "url": ""
+    },
+    {
+      "edition": "web-b17f2cc57a7b9909 · 2026-12-27 · 09e530658ed88a59b31fc5a1d10c3ec852bcd8d4242cc04c7d65870662a417a8",
+      "id": "source-bf8fc67e9b82ba4af2f7c1e1",
+      "locator": "https://www.pewresearch.org/religion/2021/06/29/religion-and-food/",
+      "policy": {
+        "attribution": "Views of religion and food in India | Pew Research Center · web-b17f2cc57a7b9909 · 2026-12-27 · 09e530658ed88a59b31fc5a1d10c3ec852bcd8d4242cc04c7d65870662a417a8",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Views of religion and food in India | Pew Research Center · web-b17f2cc57a7b9909 · 2026-12-27 · 09e530658ed88a59b31fc5a1d10c3ec852bcd8d4242cc04c7d65870662a417a8",
+      "url": ""
+    },
+    {
+      "edition": "web-fec36f3fac164e98 · 2026-12-27 · 4329ca1b254fc0b42e102a00d72dc814a4568fda8977513588f8eff46ac3e979",
+      "id": "source-548115075ea7075f5bc35f70",
+      "locator": "https://time.com/3958070/history-of-veganism/",
+      "policy": {
+        "attribution": "A Brief History of Veganism · web-fec36f3fac164e98 · 2026-12-27 · 4329ca1b254fc0b42e102a00d72dc814a4568fda8977513588f8eff46ac3e979",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "A Brief History of Veganism · web-fec36f3fac164e98 · 2026-12-27 · 4329ca1b254fc0b42e102a00d72dc814a4568fda8977513588f8eff46ac3e979",
+      "url": ""
+    },
+    {
+      "edition": "PMC6724406 · 2026-12-27 · f37883d7211902e69e8b553465a6d17371d1278c6cbbd81c3ad7a34eba56b1d6",
+      "id": "source-5dc9da7d8eae727ffa36fffb",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC6724406.1/PMC6724406.1.xml",
+      "policy": {
+        "attribution": "Risks of ischaemic heart disease and stroke in meat eaters, fish eaters, and vegetarians over 18 years of follow-up: results from the prospective EPIC-Oxford study · PMC6724406 · 2026-12-27 · f37883d7211902e69e8b553465a6d17371d1278c6cbbd81c3ad7a34eba56b1d6",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Risks of ischaemic heart disease and stroke in meat eaters, fish eaters, and vegetarians over 18 years of follow-up: results from the prospective EPIC-Oxford study · PMC6724406 · 2026-12-27 · f37883d7211902e69e8b553465a6d17371d1278c6cbbd81c3ad7a34eba56b1d6",
+      "url": ""
+    },
+    {
+      "edition": "PMC7682057 · 2026-12-27 · 5470b9c0a228862a62150138482ca1ba484b33dcc56ad84aaf597815f3d4b579",
+      "id": "source-283f8a29bbdae0805495bc7d",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC7682057.1/PMC7682057.1.xml",
+      "policy": {
+        "attribution": "Vegetarian and vegan diets and risks of total and site-specific fractures: results from the prospective EPIC-Oxford study · PMC7682057 · 2026-12-27 · 5470b9c0a228862a62150138482ca1ba484b33dcc56ad84aaf597815f3d4b579",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Vegetarian and vegan diets and risks of total and site-specific fractures: results from the prospective EPIC-Oxford study · PMC7682057 · 2026-12-27 · 5470b9c0a228862a62150138482ca1ba484b33dcc56ad84aaf597815f3d4b579",
+      "url": ""
+    },
+    {
+      "edition": "PMC12580465 · 2026-12-27 · 35d91ca1b093d88d7873f10beeeb9b69168a960ab1c314723c1f53d07fbdbb18",
+      "id": "source-967222df2778ab4bfa749ed0",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12580465.1/PMC12580465.1.xml",
+      "policy": {
+        "attribution": "Vegan diet and nutritional status in infants, children and adolescents: A position paper based on a systematic search by the ESPGHAN Nutrition Committee · PMC12580465 · 2026-12-27 · 35d91ca1b093d88d7873f10beeeb9b69168a960ab1c314723c1f53d07fbdbb18",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Vegan diet and nutritional status in infants, children and adolescents: A position paper based on a systematic search by the ESPGHAN Nutrition Committee · PMC12580465 · 2026-12-27 · 35d91ca1b093d88d7873f10beeeb9b69168a960ab1c314723c1f53d07fbdbb18",
+      "url": ""
+    },
+    {
+      "edition": "PMC10365988 · 2026-12-27 · 4cbc2d96af0f3aaff0813f5812736f4b7160b7265476077fbe19d4b020e69b25",
+      "id": "source-e34d4e6980d5607816b5c5bb",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC10365988.1/PMC10365988.1.xml",
+      "policy": {
+        "attribution": "Vegans, vegetarians, fish-eaters and meat-eaters in the UK show discrepant environmental impacts · PMC10365988 · 2026-12-27 · 4cbc2d96af0f3aaff0813f5812736f4b7160b7265476077fbe19d4b020e69b25",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Vegans, vegetarians, fish-eaters and meat-eaters in the UK show discrepant environmental impacts · PMC10365988 · 2026-12-27 · 4cbc2d96af0f3aaff0813f5812736f4b7160b7265476077fbe19d4b020e69b25",
+      "url": ""
+    }
+  ],
+  "title": "Végétarisme",
+  "type": "Article"
+}
