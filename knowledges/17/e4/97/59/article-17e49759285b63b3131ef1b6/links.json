@@ -1,0 +1,32 @@
+{
+  "texts": {
+    "def8f2bf21b0caaf664dac827c05d08176ff83311c97f31a9936990ac156605e": [
+      [
+        690,
+        701,
+        "article-0fd8c78cb3275b0949081d5e"
+      ],
+      [
+        1220,
+        1231,
+        "article-f761b394d9a40297b513a8cc"
+      ]
+    ]
+  },
+  "refused": {
+    "b326973118111ed320e46329a649b29af000da7c0a7cbea1b79218064be265fe": [
+      [
+        1620,
+        1634,
+        "article-15a885479a7fa3ed552e7d6b"
+      ]
+    ]
+  },
+  "names": {
+    "title": "Lac Victoria",
+    "proper": true,
+    "forms": [
+      "Lac Victoria"
+    ]
+  }
+}
