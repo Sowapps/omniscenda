@@ -19,8 +19,9 @@ A token read again from the cache weighs about a tenth of a new one, and a writt
 | Trial | Tokens | Weight |
 | --- | --- | --- |
 | Corrections and readings limited to what they concern | 301,000 | 309,000 |
-| The same, with a separate request that finds the works, opened by OS | 313,000 | 354,000 |
-| The same, with a first text in one exchange | 270,000 | 373,000 |
+| The same, with short judgments of what is in order | 378,000 | 307,000 |
+| The first line, with a separate request that finds the works, opened by OS | 313,000 | 354,000 |
+| That research, with a first text in one exchange | 270,000 | 373,000 |
 
 The separate research was rejected: it lowered the count and not the weight. More exchanges in one conversation cost little, a new conversation that receives the works again costs much.
 
@@ -30,7 +31,7 @@ The separate research was rejected: it lowered the count and not the weight. Mor
 - A later reading judges the introduction, the parts that changed and those that a request named, with their works. It keeps the whole text to see a contradiction. The other parts keep the judgment of their own reading. A part whose cited passage changed on its page, or that a reader left without a judgment, is judged again. A text that nobody read, or a clinical one, is read whole.
 - A reader writes a complete request and a short judgment of what is in order. It checks as before.
 - The writer is told the defects that readers name most. This never blocks a text.
-- Fewer bytes of each page are sent, because every exchange sends them again.
+- Fewer bytes of each page are sent, because every exchange sends them again. A page of long paragraphs still gives its best one.
 - A page read again from memory keeps the move that OS noted at its first reading, by any role, for the same bytes only.
 
 ## Guarantees

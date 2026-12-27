@@ -51,6 +51,7 @@ def equivalent(address):
 
 STEPS = 3  # Exchanges of research of a first writer once it holds enough works. Each exchange sends its whole conversation again.
 ENOUGH = 4  # Works read.
+LONGEST = 10500  # Bytes of one passage, whatever the share of its page.
 READ, OPINION, CONTEXT = 8000, 5000, 2500  # Bytes of one page: for the first writer, for another work that a later turn opens, around the cited passages.
 DRAFTS = 3  # Checks of one turn. A search or a read is never spent on them.
 CLOSE = ("When os_check finds a draft in order, answer with checked set to its name and every other field empty. OS keeps that draft "
@@ -436,7 +437,8 @@ class ResearchDesk:
             ref = key + "-" + str(i)
             # Every cited passage must reach its reader. Only the surrounding context is trimmed.
             cited = ref in self.priority.get(key, ())
-            if size + len(text.encode()) > (60_000 if cited else room) or (len(passages) >= 14 and not cited):
+            # A page of long paragraphs still gives its best one, as with the former share.
+            if size + len(text.encode()) > (60_000 if cited else room if passages else max(room, LONGEST)) or (len(passages) >= 14 and not cited):
                 continue
             passages[ref] = text
             self.sent[ref] = (key, i)
