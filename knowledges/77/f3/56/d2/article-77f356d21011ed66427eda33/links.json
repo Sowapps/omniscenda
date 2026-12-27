@@ -1,0 +1,72 @@
+{
+  "texts": {
+    "5a44c3cad2f19d55d998ec68da13cfda6620c1657a32ae022ff8d9ba01757593": [
+      [
+        297,
+        300,
+        "article-ffbab4fdc5c21d34b15fc5a1"
+      ],
+      [
+        307,
+        311,
+        "article-fba73214e60ba237adbf99cd"
+      ],
+      [
+        342,
+        352,
+        "article-3b7041bf43a3f3a41b54ce53"
+      ]
+    ],
+    "45016addc9dd08e41b3e8e5c05923ec5301d7f9a349fbd5579ca9530e9fd570c": [
+      [
+        934,
+        937,
+        "article-1d457300c940afb3bdbdc407"
+      ]
+    ],
+    "5913a16f0e4d2484bab6db409a391cefb81e3e4d5ed77e549efb899f6e598879": [
+      [
+        777,
+        795,
+        "article-a15967a9b9ec39072b916f1c"
+      ]
+    ]
+  },
+  "refused": {
+    "5a44c3cad2f19d55d998ec68da13cfda6620c1657a32ae022ff8d9ba01757593": [
+      [
+        669,
+        683,
+        "article-ffbab4fdc5c21d34b15fc5a1"
+      ]
+    ],
+    "484a9d9675b936e214545401a9a331583ec099bce1d1e178e244070be00a6603": [
+      [
+        1085,
+        1093,
+        "article-5de570dd7ee9a22e97a244f3"
+      ],
+      [
+        1664,
+        1672,
+        "article-5de570dd7ee9a22e97a244f3"
+      ]
+    ],
+    "557344efc9933d331739346fd2c7256403b85a8b10099f20632480ef89fc75eb": [
+      [
+        378,
+        382,
+        "article-4f6dc0e0a6a553b2c175708b"
+      ]
+    ]
+  },
+  "names": {
+    "title": "CSS",
+    "proper": true,
+    "forms": [
+      "CSS",
+      "Cascading Style Sheets",
+      "feuilles de style en cascade"
+    ]
+  }
+}
