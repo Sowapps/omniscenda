@@ -1,0 +1,61 @@
+{
+  "texts": {
+    "59ad23238e559e249edd3b35c89913801543a672ae3d4ca99a9e73b2380f5fe9": [
+      [
+        105,
+        113,
+        "article-4edb8873ee9bffdd431e287d"
+      ],
+      [
+        196,
+        204,
+        "article-b218f1d0a36ed9758fbee264"
+      ]
+    ],
+    "8a113db310c7c3e29d528de0312edf88caac641e7c10b9072845279f06804fbf": [
+      [
+        1291,
+        1296,
+        "article-cf20541c8fb33e7066412009"
+      ]
+    ],
+    "356f148b41c2e68db2c108e1ab6e2dfc3a28a9f6f930a8754d1e179297a3f036": [
+      [
+        387,
+        390,
+        "article-8d3d1f399698be7cf9bc1d8d"
+      ]
+    ]
+  },
+  "refused": {
+    "bce36c02dcf82d3d878ae52e6a528c3c5fa52f38e5ad8a68dfac6977deeb2231": [
+      [
+        61,
+        65,
+        "article-4f6dc0e0a6a553b2c175708b"
+      ]
+    ],
+    "59ad23238e559e249edd3b35c89913801543a672ae3d4ca99a9e73b2380f5fe9": [
+      [
+        92,
+        96,
+        "article-4f6dc0e0a6a553b2c175708b"
+      ]
+    ],
+    "356f148b41c2e68db2c108e1ab6e2dfc3a28a9f6f930a8754d1e179297a3f036": [
+      [
+        516,
+        519,
+        "article-ffbab4fdc5c21d34b15fc5a1"
+      ]
+    ]
+  },
+  "names": {
+    "title": "RFC 9112 — Structure des messages et connexions en HTTP/1.1",
+    "proper": true,
+    "forms": [
+      "RFC 9112 — Structure des messages et connexions en HTTP/1.1",
+      "RFC 9112"
+    ]
+  }
+}
