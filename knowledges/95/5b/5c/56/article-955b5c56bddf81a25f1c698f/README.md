@@ -2,7 +2,7 @@
 
 [Catalogue](../../../../../README.md) · [Médecine](../../../../../navigation/medecine/README.md) · [Anatomie](../../../../../navigation/medecine/anatomie.md)
 
-La rate est un organe lymphoïde de l'abdomen, c'est-à-dire un organe riche en cellules de défense. Elle est présente chez l'être humain et chez d'autres vertébrés, comme la souris et les phoques. Chez l'être humain, elle se trouve du côté gauche et pèse environ 200 g chez l'adulte moyen en bonne santé. Elle remplit deux grandes fonctions. Elle filtre le sang, dont elle retire les cellules vieillies ou défectueuses, et elle participe à l'immunité, notamment par la production d'anticorps. Elle peut augmenter de volume au cours de nombreuses maladies ou se rompre après un choc. On peut vivre sans rate, mais son absence expose à certaines infections bactériennes, rares et parfois très graves. 〔1, 2〕
+La rate est un organe lymphoïde de l'abdomen, c'est-à-dire un organe riche en [cellules](../../../../../07/6d/35/a9/article-076d35a96c70eaf127425d4d/README.md) de défense. Elle est présente chez l'être humain et chez d'autres vertébrés, comme la souris et les phoques. Chez l'être humain, elle se trouve du côté gauche et pèse environ 200 g chez l'adulte moyen en bonne santé. Elle remplit deux grandes fonctions. Elle filtre le sang, dont elle retire les cellules vieillies ou défectueuses, et elle participe à l'immunité, notamment par la production d'anticorps. Elle peut augmenter de volume au cours de nombreuses maladies ou se rompre après un choc. On peut vivre sans rate, mais son absence expose à certaines infections bactériennes, rares et parfois très graves. 〔1, 2〕
 
 ## Une capsule et deux pulpes
 
@@ -10,7 +10,7 @@ La rate est un organe rouge et mou, entouré d'une enveloppe résistante, la cap
 
 ## Filtrer le sang et défendre l'organisme
 
-La pulpe rouge assure le tri du sang : elle en retire les cellules anciennes ou anormales, en particulier les globules rouges usés. La pulpe blanche relève de l'immunité. Des anticorps, protéines qui participent à la lutte contre les agents infectieux, y sont fabriqués. Des lymphocytes B et T, deux grandes familles de cellules immunitaires, se forment ou achèvent leur maturation dans la rate. Ces deux fonctions se complètent. Comme les branches de l'artère sont entourées de lymphocytes, le sang qui entre dans l'organe passe au contact de cellules capables de réagir aux particules étrangères. La rate n'est toutefois pas le seul organe du système lymphatique, et l'organisme peut s'adapter à son absence, au prix d'une protection moindre contre certaines infections. 〔1〕
+La pulpe rouge assure le tri du sang : elle en retire les cellules anciennes ou anormales, en particulier les globules rouges usés. La pulpe blanche relève de l'immunité. Des anticorps, [protéines](../../../../../72/5f/4b/42/article-725f4b428c55c3520ec52d19/README.md) qui participent à la lutte contre les agents infectieux, y sont fabriqués. Des lymphocytes B et T, deux grandes familles de cellules immunitaires, se forment ou achèvent leur maturation dans la rate. Ces deux fonctions se complètent. Comme les branches de l'artère sont entourées de lymphocytes, le sang qui entre dans l'organe passe au contact de cellules capables de réagir aux particules étrangères. La rate n'est toutefois pas le seul organe du système lymphatique, et l'organisme peut s'adapter à son absence, au prix d'une protection moindre contre certaines infections. 〔1〕
 
 ## Une réserve de globules rouges chez les plongeurs
 

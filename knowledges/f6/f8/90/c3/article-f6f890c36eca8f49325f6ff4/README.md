@@ -2,7 +2,7 @@
 
 [Catalogue](../../../../../README.md) · [Informatique](../../../../../navigation/informatique/README.md) · [Langages](../../../../../navigation/informatique/langages.md)
 
-SQL est un langage informatique destiné aux bases de données relationnelles, c'est-à-dire aux ensembles de données organisés en relations, que l'on peut se représenter comme des tableaux faits de lignes et de colonnes. Il sert à formuler des requêtes, des demandes adressées au logiciel qui gère la base, pour lire des données, en ajouter, les modifier ou les supprimer. Sa définition officielle est une norme internationale, ISO/IEC 9075, intitulée « Database Language SQL » et révisée de temps à autre. Les logiciels qui l'emploient s'en écartent toutefois sur certains points. Le langage se distingue aussi par sa façon de traiter les informations absentes, qui peut donner des résultats inattendus. 〔1, 2, 3〕
+SQL est un langage informatique destiné aux [bases de données relationnelles](../../../../../2c/71/86/fb/article-2c7186fb15448cc0b270b352/README.md), c'est-à-dire aux ensembles de données organisés en relations, que l'on peut se représenter comme des tableaux faits de lignes et de colonnes. Il sert à formuler des requêtes, des demandes adressées au logiciel qui gère la base, pour lire des données, en ajouter, les modifier ou les supprimer. Sa définition officielle est une norme internationale, ISO/IEC 9075, intitulée « Database Language SQL » et révisée de temps à autre. Les logiciels qui l'emploient s'en écartent toutefois sur certains points. Le langage se distingue aussi par sa façon de traiter les informations absentes, qui peut donner des résultats inattendus. 〔1, 2, 3〕
 
 ## Principe des requêtes
 
