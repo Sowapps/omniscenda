@@ -1,9 +1,73 @@
 {
-  "texts": {},
-  "refused": {},
+  "texts": {
+    "d9a31f45125b63acbc7284cfa8a20a6d3364bb12eea84bf302bd8236f63355c2": [
+      [
+        82,
+        107,
+        "article-f4895000f177729e710b434f"
+      ],
+      [
+        122,
+        147,
+        "article-47e1144063190460f00d1070"
+      ],
+      [
+        270,
+        302,
+        "article-933e9996a6e12a6193563628"
+      ],
+      [
+        474,
+        508,
+        "article-19713b9265f4454ae4b8fb78"
+      ]
+    ],
+    "1bb454263ca3f707effbb6dc328b582923a50dd37afe554a49840a36b9da0871": [
+      [
+        863,
+        885,
+        "article-fac68d3fd9afa64bb856f6c1"
+      ],
+      [
+        1034,
+        1056,
+        "article-3c7b2a506436b9b52ea96903"
+      ]
+    ],
+    "d7f1d24fb1f78fe84e88eaa1bb041575525166efa2f95f15a6fc1b2223fba668": [
+      [
+        181,
+        197,
+        "article-b38a392d951beed8620ff46d"
+      ]
+    ]
+  },
+  "refused": {
+    "1bb454263ca3f707effbb6dc328b582923a50dd37afe554a49840a36b9da0871": [
+      [
+        1159,
+        1170,
+        "article-fc33e9bd8154afd9e9f6472e"
+      ]
+    ],
+    "cafc6f58f522e8b982c27b28b9766e24924009a522969af60f256608f474345e": [
+      [
+        191,
+        203,
+        "article-18b4f5d933e6965817dedc18"
+      ],
+      [
+        904,
+        915,
+        "article-fc33e9bd8154afd9e9f6472e"
+      ]
+    ]
+  },
   "names": {
     "title": "Apprentissage profond",
+    "proper": false,
     "forms": [
+      "Apprentissage profond",
       "deep learning",
       "apprentissage en profondeur"
     ]
