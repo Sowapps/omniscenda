@@ -1,0 +1,40 @@
+{
+  "texts": {
+    "66df747103cc94ef3ef5258d6afc29123a3a5bce3578e81ed92c4402654237cb": [
+      [
+        210,
+        216,
+        "article-eddc1da0ee1348ab38e08651"
+      ],
+      [
+        241,
+        262,
+        "article-f0407dbff912e6f9a3695935"
+      ]
+    ],
+    "62266e8c21a52e5c2077dbe43f1626c0d5b3176426531cb6a3820d39c7741860": [
+      [
+        86,
+        97,
+        "article-4965a7d8cf9ffb7b0f184431"
+      ]
+    ]
+  },
+  "refused": {
+    "667882667543e7ed327e345cc877eec6a20c41ddb308c41429afcf469e67577b": [
+      [
+        14,
+        23,
+        "article-21379158fd4b927223a49c24"
+      ]
+    ]
+  },
+  "names": {
+    "title": "Ascenseur",
+    "proper": false,
+    "forms": [
+      "Ascenseur",
+      "ascenseurs"
+    ]
+  }
+}
