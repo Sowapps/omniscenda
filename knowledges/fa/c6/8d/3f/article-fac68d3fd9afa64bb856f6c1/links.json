@@ -1,9 +1,78 @@
 {
-  "texts": {},
-  "refused": {},
+  "texts": {
+    "dd44c92f3fdd2f3aaccaa0b0ebdf01248ca1df70523a11548eeaf6b91b3ef715": [
+      [
+        50,
+        71,
+        "article-01d67adf686ad4d8d78d2213"
+      ],
+      [
+        88,
+        113,
+        "article-47e1144063190460f00d1070"
+      ],
+      [
+        130,
+        162,
+        "article-933e9996a6e12a6193563628"
+      ],
+      [
+        580,
+        602,
+        "article-3c7b2a506436b9b52ea96903"
+      ]
+    ],
+    "34db9fbad581d1e472aa8ee242512d83f63a59f5c059cd0167e94903783a31ed": [
+      [
+        1261,
+        1270,
+        "article-21379158fd4b927223a49c24"
+      ]
+    ],
+    "e415ed80ee796b477d9764a85fb5c42a8720130aeddb3247fb3647b2e6d86061": [
+      [
+        830,
+        838,
+        "article-05c45d5f7aed146846c59d1d"
+      ],
+      [
+        981,
+        984,
+        "article-796be60418ed22a7d6db8fa0"
+      ]
+    ]
+  },
+  "refused": {
+    "e415ed80ee796b477d9764a85fb5c42a8720130aeddb3247fb3647b2e6d86061": [
+      [
+        722,
+        734,
+        "article-18b4f5d933e6965817dedc18"
+      ]
+    ],
+    "54403219ee7b5d36c07a93dfcef3656a3bc89ee90408656714bb06c9cfc45a50": [
+      [
+        823,
+        833,
+        "article-fc33e9bd8154afd9e9f6472e"
+      ]
+    ],
+    "925ea2b664b51bebf31627d619cbb374137f11139e6b1a3b69e1e93c50fffee2": [
+      [
+        720,
+        728,
+        "article-6eb6b04052a3257c41c5e7c4"
+      ]
+    ]
+  },
   "names": {
     "title": "Mécanisme d’attention",
+    "proper": false,
     "forms": [
+      "Mécanisme d’attention",
+      "mécanismes d’attention",
+      "mécanisme d'attention",
+      "mécanismes d'attention",
       "Mécanisme attentionnel"
     ]
   }
