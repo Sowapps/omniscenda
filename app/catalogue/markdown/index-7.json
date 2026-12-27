@@ -123,6 +123,29 @@
       }
     }
   },
+  "article-4874d78a17703ea64739eda7": {
+    "digest": "741af9e130d0bfadb29ec57c997590ad63265deaecb82d617a98c34a58b0dcf6",
+    "documents": {
+      "1": {
+        "fr": {
+          "sha256": "8462c264c33dfc47b14e35b326a694c8b831935e21a6b185e1213c529a3cbbd3",
+          "links": {
+            "../../../../../README.md": [
+              "catalogue"
+            ],
+            "record.json": [
+              "technical",
+              "article-4874d78a17703ea64739eda7"
+            ],
+            "history.json": [
+              "history",
+              "article-4874d78a17703ea64739eda7"
+            ]
+          }
+        }
+      }
+    }
+  },
   "article-6a90db1ad56111a67a3a5807": {
     "digest": "7611dc0b8b8691c8127e160d81d5121e582241d50e30efe334b63ca2692bd1cc",
     "documents": {

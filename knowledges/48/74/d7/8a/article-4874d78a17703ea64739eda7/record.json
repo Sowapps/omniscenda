@@ -1,0 +1,255 @@
+{
+  "allowed": true,
+  "facts": [],
+  "id": "article-4874d78a17703ea64739eda7",
+  "kind": "subject",
+  "lang": "fr",
+  "lead": "Git est un logiciel libre de gestion de versions : il enregistre les états successifs d'un ensemble de fichiers, permet de les comparer ou d'y revenir, et aide plusieurs personnes à travailler sur un même projet. Il se présente d'abord comme un outil en ligne de commande. Linus Torvalds, le créateur de Linux, l'a lancé en avril 2005 pour gérer le code du noyau Linux, la partie centrale de ce système d'exploitation. Git est dit « distribué », car chacun enregistre ses modifications dans un dépôt présent sur son propre ordinateur avant de les partager. Il sert surtout à suivre du code informatique, mais convient aussi à d'autres documents en texte brut. Il ne faut pas le confondre avec GitHub ou GitLab, des services en ligne qui hébergent des dépôts Git.",
+  "leadRefs": [
+    "source-6e29f4357750d946b3f7c586",
+    "source-7643e6afb224f3b4470ac7d6",
+    "source-36281e21bcff066689fa2df7",
+    "source-4e86c180e9bf41606a5d38f3",
+    "source-5c7206f8eec36af32cebf7fe"
+  ],
+  "policy": {
+    "attribution": "Git",
+    "export": true,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "relations": [],
+  "revision": 1,
+  "sections": [
+    {
+      "heading": "Un modèle distribué",
+      "refs": [
+        "source-6e29f4357750d946b3f7c586",
+        "source-5c7206f8eec36af32cebf7fe",
+        "source-146d7cda958f6afdef5d3fb6"
+      ],
+      "text": "L'unité de base de Git est le dépôt : un dossier qui réunit les fichiers suivis et l'historique de leurs versions. Seuls les fichiers placés dans ce dossier ou ses sous-dossiers peuvent être suivis. Chaque version enregistrée s'appelle un « commit ».\n\nDans un système centralisé comme Subversion (SVN), le code est conservé sur un serveur auquel chacun accède. Un ingénieur interrogé sur le blog de Stack Overflow rappelle la conséquence : sans connexion à ce serveur, impossible d'enregistrer une modification. Avec Git, on enregistre d'abord ses commits localement, puis on les envoie vers un dépôt distant par la commande « git push ». Une fois cet envoi fait, les deux dépôts peuvent contenir les mêmes fichiers et le même historique. Tant qu'il n'a pas eu lieu, les nouveaux commits n'existent que sur l'ordinateur de leur auteur.\n\nL'échange se fait aussi dans l'autre sens. « git clone » crée sur son ordinateur une copie d'un dépôt distant ; « git pull » y fait ensuite venir les nouvelles versions que les autres ont envoyées. Ces commandes permettent ainsi de travailler à plusieurs ou de passer d'une machine à l'autre.\n\n« Distribué » ne signifie pas pour autant que les projets se passent de lieu commun. Junio Hamano, qui dirige la maintenance de Git, soulignait pour les 15 ans du logiciel qu'il est facile de créer une copie divergente, mais qu'il faut bien réunir les travaux pour collaborer. Il ne s'étonnait donc pas que des projets continuent de s'appuyer sur un dépôt central. Ce rôle tient alors à l'organisation choisie par l'équipe."
+    },
+    {
+      "heading": "Les objets et les références",
+      "refs": [
+        "source-6710b21bfef48c72db996e70"
+      ],
+      "text": "Selon la documentation officielle, Git conserve commits et fichiers sous forme d'« objets », chacun doté d'un identifiant. Il en existe quatre types. Le « blob » stocke le contenu d'un fichier. L'arbre décrit l'organisation des fichiers en répertoires. Le commit utilise un arbre pour représenter l'état du projet et renvoie au commit qui le précède, appelé son parent ; il peut en avoir plusieurs. L'objet « étiquette » contient un message et sert à nommer un autre objet, par exemple un commit.\n\nUn objet ne change jamais après sa création. « Corriger » un commit revient donc à en créer un nouveau, avec le même parent. Cette règle permet aussi de réutiliser ce qui n'a pas changé. La documentation donne l'exemple d'un dépôt de 1000 fichiers dont 2 sont modifiés : le commit crée 2 nouveaux blobs et réemploie ceux des 998 autres fichiers.\n\nComme les identifiants sont longs et difficiles à retenir, Git emploie des « références », c'est-à-dire des noms qui désignent un commit. Une branche en est une. Pour reconstituer son historique, Git part du commit qu'elle désigne, puis remonte de parent en parent. Il tient en outre un journal des déplacements de chaque branche, le « reflog », grâce auquel on peut généralement retrouver un commit que l'on croyait perdu."
+    },
+    {
+      "heading": "Le travail au quotidien",
+      "refs": [
+        "source-6e29f4357750d946b3f7c586",
+        "source-6710b21bfef48c72db996e70"
+      ],
+      "text": "La commande « git init » transforme un dossier en dépôt. L'enregistrement se fait ensuite en deux temps. « git add » place les fichiers choisis dans l'index, une zone de préparation ; « git commit » enregistre le contenu de cette zone, accompagné d'un message. Un fichier modifié mais non ajouté à l'index ne figure donc pas, avec ses changements, dans le nouveau commit. « git log » affiche la suite des commits, du plus récent au plus ancien.\n\nLes branches permettent de mener plusieurs versions en parallèle, par exemple pour essayer une idée sans toucher à la version stable. Si l'essai est concluant, on réunit les deux lignes de travail par une fusion, avec « git merge ». Git prévoit un moyen de traiter les conflits, c'est-à-dire les modifications qu'il faut départager.\n\nTous les fichiers ne s'y prêtent pas également. Un guide destiné aux scientifiques, publié en 2016 dans PLoS Computational Biology, conseille Git pour les textes bruts, comme les scripts ou les manuscrits en LaTeX. Il le déconseille pour les fichiers binaires, dont les documents Word et Excel, et pour les gros fichiers de données qui ne changent jamais. Git peut les accepter, mais une copie complète des fichiers non textuels s'ajoute à chaque modification et le dépôt risque de grossir très vite. Des extensions comme Git LFS contournent le problème : le dépôt ne garde qu'un court texte renvoyant au gros fichier, stocké ailleurs."
+    },
+    {
+      "heading": "Une naissance dans la crise",
+      "refs": [
+        "source-36281e21bcff066689fa2df7",
+        "source-294b6f93a6f173c8d9094add",
+        "source-4e86c180e9bf41606a5d38f3"
+      ],
+      "text": "De 1991 à 2002, les modifications du noyau Linux circulaient sous forme de correctifs et d'archives. En 2002, le projet adopta BitKeeper, un système distribué mais propriétaire, mis gratuitement à sa disposition. Le magazine Linux Journal raconte que ce choix fut très contesté, notamment parce que la licence gratuite interdisait aux développeurs de travailler sur des outils concurrents.\n\nEn 2005, l'entente avec l'éditeur se rompit et la gratuité prit fin. D'après Linux Journal, le déclencheur fut la tentative du programmeur Andrew Tridgell d'analyser les protocoles réseau de BitKeeper pour créer une solution libre. Torvalds entreprit alors d'écrire son propre outil. Le nouveau système devait notamment être rapide, traiter efficacement de très grands projets et accepter des milliers de branches parallèles.\n\nLe 7 avril 2005, Torvalds enregistra le premier commit de Git avec Git lui-même. On dit souvent que le logiciel fut écrit en 10 jours. Dans un entretien accordé à GitHub pour les vingt ans de Git, Torvalds confirme cet ordre de grandeur pour l'écriture, jusqu'aux débuts de l'emploi de Git pour le noyau, mais précise qu'il réfléchissait à la question depuis quatre mois."
+    },
+    {
+      "heading": "Un projet collectif",
+      "refs": [
+        "source-146d7cda958f6afdef5d3fb6",
+        "source-4e86c180e9bf41606a5d38f3",
+        "source-294b6f93a6f173c8d9094add",
+        "source-7643e6afb224f3b4470ac7d6"
+      ],
+      "text": "Torvalds n'a dirigé Git que quelques mois. Fin juillet 2005, il en confia la maintenance à Junio Hamano, arrivé environ une semaine après l'annonce de la première version. Le mainteneur a la charge du projet et de son évolution. Torvalds explique l'avoir choisi après l'avoir vu travailler pendant trois mois. Il se reconnaît le mérite d'avoir su repérer un bon mainteneur et salue l'excellent travail accompli depuis par Hamano.\n\nLes premières commandes étaient rudimentaires. Selon Linux Journal, Hamano réunit peu à peu des commandes de plus haut niveau, plus proches de celles des outils déjà connus. Les développeurs appellent « plomberie » les commandes de base et « porcelaine » celles qui s'adressent à l'utilisateur. Hamano décrit les débuts comme une compétition parfois chaotique entre développeurs, dont beaucoup venaient du noyau Linux, puis la formation d'une communauté aux employeurs et aux objectifs variés.\n\nGit est diffusé sous la licence publique générale GNU, version 2.0, qui garantit la liberté de le partager et de le modifier. Le nom « Git » et ses logos font en revanche l'objet de restrictions d'usage."
+    },
+    {
+      "heading": "Diffusion et plateformes",
+      "refs": [
+        "source-7643e6afb224f3b4470ac7d6",
+        "source-6e29f4357750d946b3f7c586",
+        "source-5c7206f8eec36af32cebf7fe"
+      ],
+      "text": "Le site officiel de Git situe l'essor du logiciel au début des années 2010 et l'attribue aux services d'hébergement comme GitHub et GitLab. Ces plateformes ajoutent leurs propres fonctions. Sur GitHub, on peut ainsi copier le dépôt d'un projet sous son compte, y apporter une modification, puis envoyer une « pull request », une demande d'intégration que les responsables du projet examinent avant de l'accepter.\n\nLe même site rapporte que 96 % des développeurs professionnels utilisaient Git selon l'enquête de Stack Overflow de 2022. Ce chiffre porte sur les professionnels ayant répondu à cette enquête ; il ne mesure pas directement l'usage chez tous les développeurs du monde.\n\nGit n'a pas toujours été un choix évident. Mercurial, autre système distribué apparu lui aussi en 2005, offre des fonctions proches. Un article du blog de Stack Overflow, qui dresse le paysage de 2022, montre que les avis restent partagés : des utilisateurs jugent Mercurial plus intuitif, tandis qu'un ingénieur de GitHub lui reproche sa lenteur sur les grands dépôts. Des développeurs de Mercurial y affirment au contraire qu'il s'adapte bien aux projets gigantesques. Ce sont des témoignages, non des mesures comparatives.\n\nPour donner une idée de l'échelle atteinte, le site de Git indique qu'en 2025 l'historique complet de Linux, soit 1,4 million de commits, occupait 5,5 Go, contre 1,7 Go pour la seule version courante du code."
+    },
+    {
+      "heading": "Un outil jugé difficile",
+      "refs": [
+        "source-4e86c180e9bf41606a5d38f3",
+        "source-36281e21bcff066689fa2df7",
+        "source-b74a49e3966bce755342dae5",
+        "source-6e29f4357750d946b3f7c586"
+      ],
+      "text": "Git a la réputation d'être déroutant. Torvalds lui-même rappelle que, les premiers temps, on le disait difficile à utiliser et peu intuitif. Le manuel publié sur le site officiel soutient à l'inverse que Git est devenu facile à employer en mûrissant.\n\nUn article de recherche de 2013, présenté par le blog The Morning Paper, a cherché l'origine de ces difficultés. Selon ce compte rendu, ses auteurs estiment qu'elles ne tiennent pas seulement au nom ou à la forme des commandes, mais aux notions mêmes que l'utilisateur doit maîtriser. Ils visent en particulier l'index, qu'ils jugent superflu pour la plupart des gens. Ils ont donc conçu Gitless, une interface bâtie sur Git qui supprime cette étape et permet de changer de branche sans mettre de côté le travail inachevé.\n\nEn 2013, Gitless n'avait fait l'objet que de toutes premières évaluations. D'après ses auteurs, la suppression de l'index y avait été accueillie avec enthousiasme, comme une forte simplification. Cet accueil ne clôt pas le débat : un lecteur du blog défend au contraire l'index, qui lui permet de découper de vastes changements en petits commits soignés.\n\nLe guide paru en 2016 dans PLoS Computational Biology adopte une position intermédiaire : Git est compliqué au départ, mais quelques commandes suffisent pour en tirer profit, et l'on peut apprendre le reste par étapes."
+    },
+    {
+      "heading": "Sécurité et évolutions prévues",
+      "refs": [
+        "source-a4c27bf5864efae7c563f4a3",
+        "source-6710b21bfef48c72db996e70",
+        "source-4e86c180e9bf41606a5d38f3",
+        "source-6e29f4357750d946b3f7c586"
+      ],
+      "text": "Git s'appuie sur une fonction de hachage, un calcul qui tire d'un contenu une empreinte servant à l'identifier. Par défaut, il emploie pour cela la fonction SHA-1. Or celle-ci est déconseillée depuis 2011 par le NIST, l'institut américain des normes, et des attaques réalisables en pratique ont affaibli ses garanties. Le projet Git dit disposer de protections contre les attaques connues, mais s'attend à ce que d'autres soient découvertes.\n\nSa documentation prévoit donc que Git 3.0 emploiera par défaut une autre fonction, SHA-256. Le changement annoncé ne vise que les dépôts nouvellement créés. La même version doit nommer « main », et non plus « master », la branche initiale des nouveaux dépôts, comme le font déjà de nombreuses plateformes. Le document consulté présente cette version comme à venir, sans en fixer la date.\n\nUn autre danger vient des dépôts piégés. Un dépôt téléchargé peut en cacher un second, contenant des programmes que Git déclenche automatiquement. Il suffit parfois d'entrer dans le dossier concerné, car certains terminaux lancent d'eux-mêmes une commande Git pour afficher l'état du projet. Git 3.0 doit refuser par défaut d'utiliser ces dépôts imbriqués lorsqu'ils n'ont pas été désignés explicitement.\n\nDe telles ruptures restent rares : le projet cherche à préserver la compatibilité entre versions et espace généralement de plusieurs années celles qui y dérogent."
+    }
+  ],
+  "slug": "article-4874d78a17703ea64739eda7",
+  "sources": [
+    {
+      "edition": "PMC4718703 · 2026-12-27 · 1411a800314d73c817831ec46443940548dbc224bec77a1ee418f408f5b04faf",
+      "id": "source-6e29f4357750d946b3f7c586",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC4718703.1/PMC4718703.1.xml",
+      "policy": {
+        "attribution": "A Quick Introduction to Version Control with Git and GitHub · PMC4718703 · 2026-12-27 · 1411a800314d73c817831ec46443940548dbc224bec77a1ee418f408f5b04faf",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "A Quick Introduction to Version Control with Git and GitHub · PMC4718703 · 2026-12-27 · 1411a800314d73c817831ec46443940548dbc224bec77a1ee418f408f5b04faf",
+      "url": ""
+    },
+    {
+      "edition": "web-5d483996417e4a98 · 2026-12-27 · 5df72c58aff3748bc79b551c3a81097b224952d66144d577df28b5ebb4be143d",
+      "id": "source-7643e6afb224f3b4470ac7d6",
+      "locator": "https://git-scm.com/about",
+      "policy": {
+        "attribution": "Git · web-5d483996417e4a98 · 2026-12-27 · 5df72c58aff3748bc79b551c3a81097b224952d66144d577df28b5ebb4be143d",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Git · web-5d483996417e4a98 · 2026-12-27 · 5df72c58aff3748bc79b551c3a81097b224952d66144d577df28b5ebb4be143d",
+      "url": ""
+    },
+    {
+      "edition": "web-3bf6dd3c81b87b2b · 2026-12-27 · a25c8404084b2b7dc5762906e301d2902988e28f2d775faed009884aca366b15",
+      "id": "source-36281e21bcff066689fa2df7",
+      "locator": "https://git-scm.com/book/en/v2/Getting-Started-A-Short-History-of-Git",
+      "policy": {
+        "attribution": "Git - A Short History of Git · web-3bf6dd3c81b87b2b · 2026-12-27 · a25c8404084b2b7dc5762906e301d2902988e28f2d775faed009884aca366b15",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Git - A Short History of Git · web-3bf6dd3c81b87b2b · 2026-12-27 · a25c8404084b2b7dc5762906e301d2902988e28f2d775faed009884aca366b15",
+      "url": ""
+    },
+    {
+      "edition": "web-ab6e280b97b965a0 · 2026-12-27 · 13be95bcf6865b28a06480ba2c98008637c621db03ac05f7d11b852cb521bf68",
+      "id": "source-4e86c180e9bf41606a5d38f3",
+      "locator": "https://blog.github.com/open-source/git/git-turns-20-a-qa-with-linus-torvalds/",
+      "policy": {
+        "attribution": "Git turns 20: A Q&A with Linus Torvalds - The GitHub Blog · web-ab6e280b97b965a0 · 2026-12-27 · 13be95bcf6865b28a06480ba2c98008637c621db03ac05f7d11b852cb521bf68",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Git turns 20: A Q&A with Linus Torvalds - The GitHub Blog · web-ab6e280b97b965a0 · 2026-12-27 · 13be95bcf6865b28a06480ba2c98008637c621db03ac05f7d11b852cb521bf68",
+      "url": ""
+    },
+    {
+      "edition": "web-99c601d6a941d068 · 2026-12-27 · 9f1588090413afc18695bda45ee78691caac62597ffcd7221f14e59a71c6e1de",
+      "id": "source-5c7206f8eec36af32cebf7fe",
+      "locator": "https://stackoverflow.blog/2023/01/09/beyond-git-the-other-version-control-systems-developers-use",
+      "policy": {
+        "attribution": "Beyond Git: The other version control systems developers use - Stack Overflow · web-99c601d6a941d068 · 2026-12-27 · 9f1588090413afc18695bda45ee78691caac62597ffcd7221f14e59a71c6e1de",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Beyond Git: The other version control systems developers use - Stack Overflow · web-99c601d6a941d068 · 2026-12-27 · 9f1588090413afc18695bda45ee78691caac62597ffcd7221f14e59a71c6e1de",
+      "url": ""
+    },
+    {
+      "edition": "web-079b468e87b01dc2 · 2026-12-27 · 5483ea71637eda13350e4d48b6aa00f1d279fac9ba47949bea4e6a619f8943e7",
+      "id": "source-146d7cda958f6afdef5d3fb6",
+      "locator": "https://blog.github.com/open-source/git/celebrating-15-years-of-git-an-interview-with-git-maintainer-junio-hamano/",
+      "policy": {
+        "attribution": "Celebrating 15 years of Git: An interview with Git maintainer Junio Hamano - The GitHub Blog · web-079b468e87b01dc2 · 2026-12-27 · 5483ea71637eda13350e4d48b6aa00f1d279fac9ba47949bea4e6a619f8943e7",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Celebrating 15 years of Git: An interview with Git maintainer Junio Hamano - The GitHub Blog · web-079b468e87b01dc2 · 2026-12-27 · 5483ea71637eda13350e4d48b6aa00f1d279fac9ba47949bea4e6a619f8943e7",
+      "url": ""
+    },
+    {
+      "edition": "web-bea534af626cc7db · 2026-12-27 · 929c264aecb30e5a319a8bb180720a32b4d76c5f0715263ac1f96a1982409f69",
+      "id": "source-6710b21bfef48c72db996e70",
+      "locator": "https://git-scm.com/docs/gitdatamodel",
+      "policy": {
+        "attribution": "Git - gitdatamodel Documentation · web-bea534af626cc7db · 2026-12-27 · 929c264aecb30e5a319a8bb180720a32b4d76c5f0715263ac1f96a1982409f69",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Git - gitdatamodel Documentation · web-bea534af626cc7db · 2026-12-27 · 929c264aecb30e5a319a8bb180720a32b4d76c5f0715263ac1f96a1982409f69",
+      "url": ""
+    },
+    {
+      "edition": "web-30600b7eacc7f359 · 2026-12-27 · f5893ebb49b51c7e8046f0b8e38f579da985faf804853e9c5161cd5d00599431",
+      "id": "source-294b6f93a6f173c8d9094add",
+      "locator": "https://www.linuxjournal.com/content/git-origin-story",
+      "policy": {
+        "attribution": "A Git Origin Story | Linux Journal · web-30600b7eacc7f359 · 2026-12-27 · f5893ebb49b51c7e8046f0b8e38f579da985faf804853e9c5161cd5d00599431",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "A Git Origin Story | Linux Journal · web-30600b7eacc7f359 · 2026-12-27 · f5893ebb49b51c7e8046f0b8e38f579da985faf804853e9c5161cd5d00599431",
+      "url": ""
+    },
+    {
+      "edition": "web-b3da30eb6fcb7aca · 2026-12-27 · ee5efde2d0943efe921690f798930e2ee574f90966c4f65fd14314873c886f03",
+      "id": "source-b74a49e3966bce755342dae5",
+      "locator": "https://blog.acolyer.org/2016/10/24/whats-wrong-with-git-a-conceptual-design-analysis/",
+      "policy": {
+        "attribution": "What’s wrong with Git? A conceptual design analysis – the morning paper · web-b3da30eb6fcb7aca · 2026-12-27 · ee5efde2d0943efe921690f798930e2ee574f90966c4f65fd14314873c886f03",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "What’s wrong with Git? A conceptual design analysis – the morning paper · web-b3da30eb6fcb7aca · 2026-12-27 · ee5efde2d0943efe921690f798930e2ee574f90966c4f65fd14314873c886f03",
+      "url": ""
+    },
+    {
+      "edition": "web-a4fa128feb092daf · 2026-12-27 · ba33fa30239c582bc00aa7c43b615d78a6fa698daa190556689c049c13f004b0",
+      "id": "source-a4c27bf5864efae7c563f4a3",
+      "locator": "https://git-scm.com/docs/BreakingChanges",
+      "policy": {
+        "attribution": "Git - BreakingChanges Documentation · web-a4fa128feb092daf · 2026-12-27 · ba33fa30239c582bc00aa7c43b615d78a6fa698daa190556689c049c13f004b0",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Git - BreakingChanges Documentation · web-a4fa128feb092daf · 2026-12-27 · ba33fa30239c582bc00aa7c43b615d78a6fa698daa190556689c049c13f004b0",
+      "url": ""
+    }
+  ],
+  "title": "Git",
+  "type": "Article"
+}

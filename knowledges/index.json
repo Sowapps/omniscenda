@@ -603,6 +603,16 @@
       ]
     ],
     [
+      "git",
+      "article-4874d78a17703ea64739eda7",
+      "article-4874d78a17703ea64739eda7.json",
+      [
+        "article",
+        "history",
+        "versions"
+      ]
+    ],
+    [
       "grand-modele-de-langage",
       "article-c263166b8152062440fec7f7",
       "article-c263166b8152062440fec7f7.json",
@@ -2323,6 +2333,7 @@
     "article-46e93e58c4116f34d793b66e": "mathematiques/nombres",
     "article-47e1144063190460f00d1070": "intelligence-artificielle/fondements",
     "article-4824cf5fa5b82d26b9a2436a": "techniques/instruments",
+    "article-4874d78a17703ea64739eda7": "informatique/outils",
     "article-4965a7d8cf9ffb7b0f184431": "techniques/mecanismes",
     "article-4bc421c1e20be36fda00e2d5": "architecture/batiments-et-tours",
     "article-4bffb4216ad46df4f594d8eb": "bio-informatique/methodes-et-ressources",
