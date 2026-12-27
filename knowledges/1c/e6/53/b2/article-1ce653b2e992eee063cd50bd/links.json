@@ -8,7 +8,22 @@
       ]
     ]
   },
-  "refused": {},
+  "refused": {
+    "fb22696d1a0240ad48bb2b1442232e539e20fcdecaf1b588413beb876dab677e": [
+      [
+        130,
+        138,
+        "article-076d35a96c70eaf127425d4d"
+      ]
+    ],
+    "a709fb95ff152cd79cb6b00e622384bf24c40bfff1c8b0fd951784260020f5d7": [
+      [
+        541,
+        548,
+        "article-076d35a96c70eaf127425d4d"
+      ]
+    ]
+  },
   "names": {
     "title": "Énergie solaire photovoltaïque",
     "proper": false,
