@@ -6,9 +6,43 @@
         75,
         "article-73f6587bf3db0c986127be53"
       ]
+    ],
+    "1fe446711ccc827e880e455e56cb1c9bd5c44b3b886a06d0e164ca8b1e57cb14": [
+      [
+        103,
+        109,
+        "article-b0844c5ec26683bf39109760"
+      ]
+    ],
+    "e05bb8b216a33c8b9570205434fcb88c1871659117c9910fa67a9e3d91c47fad": [
+      [
+        303,
+        309,
+        "article-845574402774fe14f82c4733"
+      ],
+      [
+        797,
+        803,
+        "article-023c9b697325d866caa11c7e"
+      ]
+    ],
+    "29ecb2871b34dce252930ec9361a029dd3a1f862de3354b47b7cb167087e9927": [
+      [
+        448,
+        452,
+        "article-914d763e7e371008c1d8bc66"
+      ]
     ]
   },
-  "refused": {},
+  "refused": {
+    "754cc9a7db9f975c7e7b3c5fe861d267f0655640b7cf752ba746609a00b77548": [
+      [
+        1016,
+        1025,
+        "article-21379158fd4b927223a49c24"
+      ]
+    ]
+  },
   "names": {
     "title": "Mercure",
     "proper": true,
