@@ -1,0 +1,22 @@
+{
+  "clinical": false,
+  "meaning": "Technique d’apprentissage profond, en intelligence artificielle, par laquelle un réseau de neurones artificiels pondère l’importance relative des éléments d’une séquence d’entrée.",
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "intelligence-artificielle/inference",
+  "alias": "mecanisme-d-attention",
+  "filename": "article-fac68d3fd9afa64bb856f6c1.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "fbcffb0e2d7a0625ce1f3d9879622b8c83cdaa7f166c9b5440aab59abfdf9446",
+    "layout.json": "20d2170223a0a098c49bbed2d3f83ad2c53788a98feb51b298cb0e3a6487302a",
+    "links.json": "bb26a2a45876dc8a27f0b0496b675c651f41da2ee4996d5e17cbab2a36ad2414",
+    "record.json": "b53e315d82b36267604b00f7536ddd0edcdf714efa732e14067067c3e3e12d61"
+  }
+}
