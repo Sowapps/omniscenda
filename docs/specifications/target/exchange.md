@@ -80,6 +80,7 @@ A separate process does the exchanges and alone reads the GitHub key. Another on
 - The supervisor only launches a request or an acquisition on the environment that the operator names. Writing, placing, reading, correcting, laying out, publishing and sending belong to the process of OS. No command outside the application takes part.
 - The layout, the comparison with the former edition and the reader checks live in the application, so production finishes a knowledge without the forge.
 - Without a signed-in model client or without quota, the application says so and starts nothing.
+- An exchange never burdens the whole host. It asks its own file system alone to write.
 - The load of the host never refuses a title, nor does a folder busy for a moment.
 - A stop reaches everything that was started for a title, even after the death of an intermediate process.
 - A subject of health always has its second reader, whether the programme or the model placed it.

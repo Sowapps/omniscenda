@@ -4,6 +4,7 @@ python3 -IB bin/knowledge_exchange.py start|receive|send|build|status [--home IN
 The code folder is never written. Everything lives in the knowledge folder, beside the private instance.
 """
 import argparse
+import ctypes
 from contextlib import contextmanager
 import fcntl
 import json
@@ -61,6 +62,16 @@ def write(path, data):
         out.flush()
         os.fsync(out.fileno())
     os.replace(pending, path)
+
+
+def settle(folder):
+    """Put a new edition on its disk before it is shown. Only its own file system is asked, never the whole host."""
+    handle = os.open(folder, os.O_RDONLY | os.O_DIRECTORY)
+    try:
+        if ctypes.CDLL(None, use_errno=True).syncfs(handle):
+            raise OSError(ctypes.get_errno(), "the new edition did not reach the disk")
+    finally:
+        os.close(handle)
 
 
 def plain(title):
@@ -645,7 +656,7 @@ class Exchange:
                 (pending / path).write_bytes(raw)
             Catalogue(pending)
             self.read_by_the_site(pending)
-            os.sync()
+            settle(pending)
             os.replace(pending, edition)
         if edition != now:
             write(self.folder / "current", (name + "\n").encode())
