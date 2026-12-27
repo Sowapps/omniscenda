@@ -1,0 +1,154 @@
+{
+  "allowed": true,
+  "facts": [],
+  "id": "article-0730bc787a7edcdababc25a7",
+  "kind": "subject",
+  "lang": "fr",
+  "lead": "Le régime paléolithique, ou régime « paléo », est un régime alimentaire contemporain qui s'inspire de l'alimentation supposée des humains de la préhistoire. Il privilégie généralement la viande maigre, le poisson, les légumes, les fruits et les noix. Il écarte les céréales, les légumineuses, les produits laitiers, le sucre et les aliments transformés. Ses partisans estiment que le corps humain serait mieux adapté à ce que mangeaient ses ancêtres il y a plus de 10 000 ans qu'à l'alimentation moderne. Des études de courte durée rapportent une perte de poids et une amélioration de certains facteurs de risque cardiovasculaire. On ne sait pas si ces changements réduisent réellement le nombre de maladies cardiovasculaires, et le régime expose à un risque de manque de calcium lorsqu'il est suivi durablement.",
+  "leadRefs": [
+    "source-732f7186db0c3457b49e47f5",
+    "source-dcc3a1e02d2235851ba5d6b0"
+  ],
+  "policy": {
+    "attribution": "Régime paléolithique",
+    "export": true,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "relations": [],
+  "revision": 1,
+  "sections": [
+    {
+      "heading": "Aliments retenus et aliments exclus",
+      "refs": [
+        "source-dcc3a1e02d2235851ba5d6b0",
+        "source-732f7186db0c3457b49e47f5",
+        "source-f3e0b4b4cafccfc46f63c841"
+      ],
+      "text": "Il n'existe pas de liste unique des aliments « paléo » : les définitions varient d'un auteur à l'autre. Dans un essai mené auprès de personnes atteintes de diabète de type 2, dont une analyse a paru en 2021 dans Nutrients, les aliments admis étaient la viande maigre, la volaille, le poisson, les fruits de mer, les fruits, les baies, les noix, les graines et les légumes, avec de l'eau comme boisson. Les légumineuses, comme les lentilles ou les haricots secs, étaient exclues, de même que les céréales, le sucre, le sel, les aliments transformés et les produits laitiers.\n\nD'autres descriptions diffèrent. Santé.fr, le service public français d'information en santé, ajoute aux aliments à éviter les pommes de terre, les huiles et le café. Il y range même les fruits et les légumes sous leur forme actuelle, car ils n'existaient pas au paléolithique. À l'inverse, une revue publiée en 2023 dans Cureus compte l'huile d'olive parmi les aliments du régime. L'exclusion des céréales et des produits laitiers rend le régime naturellement sans gluten et sans lactose.\n\nLa répartition des nutriments change aussi. La revue de 2023 cite un calcul qui attribue au régime 37 % de protéines, 41 % de glucides et 22 % de lipides. Elle décrit l'alimentation américaine moyenne comme composée d'environ la moitié des calories en glucides, d'un tiers en lipides et de 15 % en protéines. Le premier profil est un modèle théorique : il ne décrit pas ce que mange chaque personne qui suit ce régime."
+    },
+    {
+      "heading": "Principe, critiques et histoire du régime",
+      "refs": [
+        "source-f3e0b4b4cafccfc46f63c841",
+        "source-ec4c2435ba66ad7f911551c9"
+      ],
+      "text": "Le régime repose sur une hypothèse : l'organisme humain resterait adapté au mode de vie des chasseurs-cueilleurs, alors que l'alimentation a profondément changé. La revue de Cureus publiée en 2023 situe l'essor de l'agriculture il y a environ 10 000 ans, à la fin du paléolithique. Les céréales et les légumineuses sont alors devenues des aliments essentiels. La révolution industrielle a ensuite apporté les conserves, les huiles hydrogénées et les céréales raffinées. Les auteurs de cette revue attribuent les maladies chroniques actuelles à l'écart entre l'alimentation moderne et un patrimoine génétique hérité du paléolithique.\n\nDes critiques objectent que les chasseurs-cueilleurs mouraient trop tôt pour développer les maladies liées au vieillissement. La revue leur oppose des études portant sur des jeunes : ceux des sociétés industrialisées présentaient davantage d'obésité, d'hypertension, de résistance à l'insuline et d'athérosclérose, c'est-à-dire de dépôts dans la paroi des artères, que ceux des sociétés modernes de chasseurs-cueilleurs. Ces populations ne diffèrent toutefois pas seulement par leur alimentation : leur activité physique, notamment, n'est pas la même. De telles comparaisons ne prouvent donc pas que l'absence de céréales ou de produits laitiers explique l'écart.\n\nL'idée d'un organisme resté inchangé est elle aussi contestée. Selon l'encyclopédie en ligne Wikipédia, l'analyse de l'ADN de restes humains anciens indique que les humains ont continué à s'adapter à de nouvelles alimentations. Pour la biologiste de l'évolution Marlene Zuk, il est faux de croire que notre patrimoine génétique est identique à celui de nos ancêtres : 10 000 ans ont largement suffi pour que les capacités digestives humaines évoluent.\n\nToujours selon Wikipédia, des historiens font remonter les idées à l'origine du régime à des régimes dits primitifs, prônés au XIXe siècle. En 1975, le gastro-entérologue Walter L. Voegtlin a défendu dans un livre une alimentation fondée sur la viande. En 1985, Stanley Boyd Eaton et Melvin Konner ont exposé dans le New England Journal of Medicine l'hypothèse d'un décalage entre l'alimentation moderne et la biologie humaine, dans un article controversé. Loren Cordain a ensuite popularisé le régime, notamment par un livre paru en 2002. La revue de 2023 constate que ce régime a gagné en popularité au cours des dernières décennies, notamment chez les jeunes et chez des personnes atteintes de maladies chroniques."
+    },
+    {
+      "heading": "Ce que mangeaient réellement les humains préhistoriques",
+      "refs": [
+        "source-732f7186db0c3457b49e47f5",
+        "source-f3e0b4b4cafccfc46f63c841"
+      ],
+      "text": "Le paléolithique ne correspond pas à un menu unique. Santé.fr rappelle que cette période a duré 2,5 millions d'années et que les habitudes alimentaires ont dû y être très nombreuses, selon les ressources locales, le climat, les pratiques culturelles et la maîtrise du feu.\n\nLa part de la viande reste discutée. La revue de Cureus de 2023 oppose des auteurs pour qui les premiers Homo sapiens mangeaient bien plus de végétaux que de viande à d'autres qui soutiennent l'inverse. Elle indique que les groupes de chasseurs-cueilleurs vivant dans des conditions proches de celles du paléolithique consomment 30 % de produits d'origine animale et 70 % de produits végétaux. Dans les régions extrêmement froides, ils se nourrissent en revanche presque uniquement d'aliments d'origine animale. Ces groupes modernes donnent des indices, mais ne sont pas une image directe des populations disparues.\n\nLes aliments eux-mêmes ont changé. Selon la même revue, la viande des animaux d'élevage est plus grasse que celle du gibier et contient beaucoup d'acides gras saturés, tandis que les muscles des animaux sauvages sont riches en acides gras insaturés. Santé.fr souligne que les ancêtres des humains consommaient aussi des abats gras, comme le foie, la moelle osseuse et la cervelle. Le régime actuel est donc une interprétation moderne, et non une reconstitution fidèle."
+    },
+    {
+      "heading": "Effets sur le poids et les facteurs de risque cardiovasculaire",
+      "refs": [
+        "source-732f7186db0c3457b49e47f5",
+        "source-dcc3a1e02d2235851ba5d6b0"
+      ],
+      "text": "Santé.fr résume les études cliniques ainsi : à court terme, le régime s'accompagne d'une réduction du poids et de facteurs de risque comme l'hypertension et le tour de taille. L'article de Nutrients de 2021 rapporte de son côté une méta-analyse, c'est-à-dire un calcul regroupant plusieurs études, fondée sur huit essais randomisés. Par rapport à d'autres régimes recommandés, le régime paléolithique y favorisait la perte de poids et améliorait la pression artérielle et les triglycérides, des graisses qui circulent dans le sang.\n\nLes résultats sur le cholestérol ne concordent pas. Cette méta-analyse conclut à une amélioration du cholestérol LDL et du cholestérol HDL. Santé.fr relève au contraire que le LDL, dit « mauvais » cholestérol, a augmenté dans certaines études et diminué dans d'autres. Le HDL, dit « bon » cholestérol, aurait baissé dans presque toutes, ce que le service juge inquiétant.\n\nLes données de longue durée sont plus rares dans ces travaux. L'article de 2021 mentionne un effet encore présent après 2 ans sur les triglycérides chez des femmes ménopausées en surpoids et sans diabète de type 2. Ce résultat ne peut pas être étendu à toute la population. Surtout, ces études portent sur des facteurs de risque : elles ne montrent pas une baisse du nombre de maladies cardiovasculaires. Santé.fr ajoute qu'aucun effet positif n'a été montré sur les maladies chroniques de l'intestin et qu'aucune étude ne confirme une amélioration des performances des athlètes, selon sa mise à jour de 2025."
+    },
+    {
+      "heading": "Résultats chez les personnes dont la glycémie est perturbée",
+      "refs": [
+        "source-ae85190451ec9c26bfa2d17c",
+        "source-dcc3a1e02d2235851ba5d6b0"
+      ],
+      "text": "Une méta-analyse publiée en 2020 dans le Journal of Clinical Medicine a comparé le régime paléolithique à d'autres régimes jugés sains, dont le régime méditerranéen et un régime pour le diabète. Ses auteurs rappellent que plusieurs études, mais pas toutes, suggèrent que le régime paléolithique pourrait améliorer la tolérance au glucose, c'est-à-dire la capacité du corps à maîtriser la glycémie après un apport de sucre. Il pourrait aussi accroître la sensibilité à l'insuline, l'hormone qui fait baisser la glycémie.\n\nLeur propre calcul réunit quatre études et 98 personnes dont le métabolisme du glucose était altéré. Il n'a pas trouvé de différence entre les régimes pour la glycémie à jeun, l'insuline, la résistance à l'insuline ou l'hémoglobine glyquée, un marqueur sanguin qui sert notamment au diagnostic du diabète. L'effectif est faible : une différence modeste a pu passer inaperçue. Ce résultat ne signifie pas non plus que le régime est sans effet, puisqu'il était comparé à d'autres régimes sains.\n\nL'analyse parue en 2021 dans Nutrients porte sur un essai où 32 personnes atteintes de diabète de type 2 devaient suivre le régime pendant 12 semaines. La part des calories issues d'aliments classés « paléolithiques » est passée de 28 % à 94 %. Une adhésion plus forte était associée à une masse grasse, un tour de taille, une pression artérielle systolique et des triglycérides plus bas, mais pas à une hémoglobine glyquée plus basse. Le tirage au sort portait sur l'exercice physique supervisé, et non sur le régime. Les repas étaient en outre déclarés par les participants. L'étude décrit donc des associations et ne suffit pas à établir l'effet propre du régime.\n\nLa méta-analyse de 2020 rappelle la position de l'Association américaine du diabète : aucun modèle alimentaire unique n'est le meilleur pour toutes les personnes diabétiques."
+    },
+    {
+      "heading": "Risques nutritionnels et contraintes",
+      "refs": [
+        "source-732f7186db0c3457b49e47f5",
+        "source-f3e0b4b4cafccfc46f63c841"
+      ],
+      "text": "Le calcium est le principal point de vigilance signalé par Santé.fr. L'exclusion des produits laitiers supprime une source de ce minéral, et celle des céréales et des légumineuses en retire d'autres, d'origine végétale. Certains fruits secs en apportent, mais ne compensent qu'en partie. Le service public indique que l'apport mesuré dans les études restait très inférieur aux besoins quotidiens et que les personnes qui suivent le régime durablement s'exposent à une carence.\n\nLa place accordée à la viande soulève d'autres questions. Selon Santé.fr, en consommer de grandes quantités peut nuire au fonctionnement des reins, élever le cholestérol LDL et favoriser le cancer colorectal. Cette mise en garde vise les fortes consommations de viande, et non un risque chiffré chez les personnes qui suivent le régime paléolithique.\n\nLe service relève aussi les limites communes aux régimes restrictifs : déséquilibre nutritionnel, reprise de poids rapide et importante, coût financier et social, absence d'amélioration durable des habitudes alimentaires.\n\nLes avis divergent sur la conclusion à en tirer. Santé.fr juge ce régime ni idéal, ni facile, ni nécessaire. La revue de Cureus de 2023 se montre plus favorable : elle défend des variantes adaptées, avec viande maigre, noix, huile d'olive, fruits et légumes frais, et préconise d'éliminer les aliments ultratransformés. Dans son introduction, elle affirme pourtant qu'une bonne alimentation ne devrait exclure aucun aliment en particulier et devrait plutôt reposer sur la modération des quantités, tout en demandant de limiter ou d'écarter les produits très transformés. Sa position sur les exclusions n'est donc pas entièrement cohérente."
+    }
+  ],
+  "slug": "article-0730bc787a7edcdababc25a7",
+  "sources": [
+    {
+      "edition": "web-b53e54c0cb5285f8 · 2026-12-27 · 7d8326ad13e6ad728dd8134aa4c78d0f7eaa71b086088858acc20f0cdc820086",
+      "id": "source-732f7186db0c3457b49e47f5",
+      "locator": "https://www.sante.fr/decryptage/nos-reponses/quest-ce-que-le-regime-paleo",
+      "policy": {
+        "attribution": "Qu’est-ce que le régime paléo ? | Santé.fr · web-b53e54c0cb5285f8 · 2026-12-27 · 7d8326ad13e6ad728dd8134aa4c78d0f7eaa71b086088858acc20f0cdc820086",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Qu’est-ce que le régime paléo ? | Santé.fr · web-b53e54c0cb5285f8 · 2026-12-27 · 7d8326ad13e6ad728dd8134aa4c78d0f7eaa71b086088858acc20f0cdc820086",
+      "url": ""
+    },
+    {
+      "edition": "PMC8002510 · 2026-12-27 · 33e32ec33cc187f5c8d31dd7a157338fd6b2f8ac1f48f2cd862055b7df2b7df8",
+      "id": "source-dcc3a1e02d2235851ba5d6b0",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC8002510.1/PMC8002510.1.xml",
+      "policy": {
+        "attribution": "Using a Paleo Ratio to Assess Adherence to Paleolithic Dietary Recommendations in a Randomized Controlled Trial of Individuals with Type 2 Diabetes · PMC8002510 · 2026-12-27 · 33e32ec33cc187f5c8d31dd7a157338fd6b2f8ac1f48f2cd862055b7df2b7df8",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Using a Paleo Ratio to Assess Adherence to Paleolithic Dietary Recommendations in a Randomized Controlled Trial of Individuals with Type 2 Diabetes · PMC8002510 · 2026-12-27 · 33e32ec33cc187f5c8d31dd7a157338fd6b2f8ac1f48f2cd862055b7df2b7df8",
+      "url": ""
+    },
+    {
+      "edition": "PMC9957574 · 2026-12-27 · d995cbca253dcc836952bd18c7b3b71995c9586c6134e8e6512d366e7ef21c78",
+      "id": "source-f3e0b4b4cafccfc46f63c841",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC9957574.1/PMC9957574.1.xml",
+      "policy": {
+        "attribution": "The Paleolithic Diet · PMC9957574 · 2026-12-27 · d995cbca253dcc836952bd18c7b3b71995c9586c6134e8e6512d366e7ef21c78",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "The Paleolithic Diet · PMC9957574 · 2026-12-27 · d995cbca253dcc836952bd18c7b3b71995c9586c6134e8e6512d366e7ef21c78",
+      "url": ""
+    },
+    {
+      "edition": "web-d6601695de9b1ead · 2026-12-27 · d63fabd05ca3e0ae79d387ce9996dd5f9ef77564b096bbdda5b036a071f9dd1f",
+      "id": "source-ec4c2435ba66ad7f911551c9",
+      "locator": "https://en.wikipedia.org/wiki/Paleolithic_diet",
+      "policy": {
+        "attribution": "Paleolithic diet - Wikipedia · web-d6601695de9b1ead · 2026-12-27 · d63fabd05ca3e0ae79d387ce9996dd5f9ef77564b096bbdda5b036a071f9dd1f",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Paleolithic diet - Wikipedia · web-d6601695de9b1ead · 2026-12-27 · d63fabd05ca3e0ae79d387ce9996dd5f9ef77564b096bbdda5b036a071f9dd1f",
+      "url": ""
+    },
+    {
+      "edition": "PMC7073984 · 2026-12-27 · 0b748da696033216697920b5ef4d9c0e6661168e94e416b2b40c98d404adfacc",
+      "id": "source-ae85190451ec9c26bfa2d17c",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC7073984.1/PMC7073984.1.xml",
+      "policy": {
+        "attribution": "The Effect of the Paleolithic Diet vs. Healthy Diets on Glucose and Insulin Homeostasis: A Systematic Review and Meta-Analysis of Randomized Controlled Trials · PMC7073984 · 2026-12-27 · 0b748da696033216697920b5ef4d9c0e6661168e94e416b2b40c98d404adfacc",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "The Effect of the Paleolithic Diet vs. Healthy Diets on Glucose and Insulin Homeostasis: A Systematic Review and Meta-Analysis of Randomized Controlled Trials · PMC7073984 · 2026-12-27 · 0b748da696033216697920b5ef4d9c0e6661168e94e416b2b40c98d404adfacc",
+      "url": ""
+    }
+  ],
+  "title": "Régime paléolithique",
+  "type": "Article"
+}
