@@ -1,11 +1,48 @@
 {
-  "texts": {},
+  "texts": {
+    "7c036909e0367cc29333409a1a794e3a03a21bf451ab7514a1d38742a04e1573": [
+      [
+        135,
+        138,
+        "article-ffbab4fdc5c21d34b15fc5a1"
+      ],
+      [
+        234,
+        253,
+        "article-4194dabb4b4a2b7e8ca793ec"
+      ]
+    ],
+    "6f76fbaf1d1b4f96bc52a06654d8a238cb3f1437661fe733408c5a5bb8ab79aa": [
+      [
+        205,
+        208,
+        "article-29363043df3c92a80c5bc667"
+      ]
+    ],
+    "d57493ad135e4ce210473fdc473dc51527e64e0b96cdce568619f0dd894fe2fb": [
+      [
+        142,
+        168,
+        "article-c263166b8152062440fec7f7"
+      ],
+      [
+        189,
+        214,
+        "article-47e1144063190460f00d1070"
+      ]
+    ]
+  },
   "refused": {},
   "names": {
     "title": "Robot d’indexation",
+    "proper": false,
     "forms": [
+      "Robot d’indexation",
+      "robots d’indexation",
       "robot d'indexation",
+      "robots d'indexation",
       "crawler",
+      "crawlers",
       "web crawler",
       "collecteur",
       "araignée du Web",
