@@ -11,6 +11,7 @@
 - [Makizushi](../../9b/4a/ea/7b/article-9b4aea7b686d49b25e8d7c30/README.md)
 - [Nigirizushi](../../87/0d/70/94/article-870d7094e32f29dc5c0a271c/README.md)
 - [Pizza](../../32/c9/ab/2e/article-32c9ab2e43d0bb3770d732c7/README.md)
+- [Pizza de Chicago](../../d8/da/f2/95/article-d8daf29502891e537ee52aa9/README.md)
 - [Pizza Margherita](../../5d/ef/b9/3f/article-5defb93ffb7bd8e7f85f62fb/README.md)
 - [Pizza napolitaine](../../c6/e8/fd/d8/article-c6e8fdd8150aca97830e5322/README.md)
 - [Pizza new-yorkaise](../../a1/17/47/77/article-a11747779ab4746450e9c963/README.md)

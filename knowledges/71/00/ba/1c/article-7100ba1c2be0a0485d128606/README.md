@@ -1,0 +1,58 @@
+# Gastro-entérite
+
+[Catalogue](../../../../../README.md) · [Médecine](../../../../../navigation/medecine/README.md) · [Maladies et symptômes](../../../../../navigation/medecine/maladies-et-symptomes.md)
+
+La gastro-entérite aiguë, couramment appelée « gastro », est une inflammation du tube digestif qui touche l'estomac et l'intestin. Elle est le plus souvent due à un virus, plus rarement à une bactérie ou à un parasite. Elle se manifeste surtout par de la diarrhée, des vomissements ou les deux. La plupart des épisodes guérissent spontanément. La principale complication est la déshydratation, qui peut être particulièrement grave chez les nourrissons et les personnes âgées. La maladie est fréquente en France, où les formes virales augmentent chaque hiver. Dans le monde, les maladies diarrhéiques, un ensemble plus large que la seule gastro-entérite, restent une cause majeure de mortalité chez les jeunes enfants. 〔1, 2, 3〕
+
+## Ce que recouvre le terme
+
+La gastro-entérite désigne l'atteinte elle-même, c'est-à-dire l'inflammation de l'estomac et des intestins. La diarrhée n'en est qu'un symptôme. L'Organisation mondiale de la Santé (OMS) définit la diarrhée comme l'émission d'au moins 3 selles molles ou liquides par jour, ou d'un nombre de selles plus élevé que d'habitude pour la personne. Des selles fréquentes mais bien formées n'entrent pas dans cette définition, pas plus que les selles molles et pâteuses des bébés nourris au sein. Les sources ne comptent donc pas toutes la même chose. L'OMS suit les maladies diarrhéiques, tandis que les organismes français suivent les gastro-entérites aiguës. Les deux ensembles se recoupent largement, sans être identiques, et leurs chiffres ne sont pas directement comparables. 〔1, 3, 2〕
+
+## Virus, bactéries et parasites en cause
+
+Selon Santé.fr, site français d'information sur la santé, les virus le plus souvent en cause sont les norovirus, qui touchent tous les âges, et les rotavirus, qui atteignent surtout les bébés et les petits enfants. L'OMS cite aussi les adénovirus et les astrovirus parmi les virus les plus courants avant 5 ans. Les bactéries responsables comprennent Escherichia coli, ou colibacille, ainsi que les salmonelles, les shigelles et les Campylobacter. Parmi les parasites figurent Cryptosporidium, Giardia et les amibes du genre Entamoeba. En France, ces formes bactériennes et parasitaires sont plus rares que les formes virales. Elles sont souvent contractées lors d'un voyage dans un pays où le niveau d'hygiène est moins élevé : on parle alors de diarrhée du voyageur, ou « turista ». Elles peuvent aussi être contractées en France. La répartition des microbes varie selon l'âge et le lieu. Pour les maladies diarrhéiques de l'enfant, l'OMS place ainsi le rotavirus et Escherichia coli au premier rang. 〔1, 3〕
+
+## Voies de contamination
+
+Les microbes responsables proviennent le plus souvent de matières fécales. Ils atteignent la bouche par l'eau de boisson, par les aliments ou par contact d'une personne à l'autre lorsque l'hygiène est insuffisante. L'OMS signale en particulier l'eau souillée par les égouts, les fosses septiques et les latrines, les aliments préparés ou conservés dans de mauvaises conditions, ainsi que les poissons et fruits de mer issus d'eaux polluées. Les excréments d'animaux peuvent également contenir des microbes provoquant la diarrhée. Pour les formes bactériennes, la contamination passe essentiellement par une boisson ou un aliment. Quand au moins 2 personnes présentent des symptômes semblables, en général digestifs, que l'on peut rattacher à un même aliment, on parle en France de toxi-infection alimentaire collective. Ces épisodes doivent être déclarés aux autorités. Une enquête recherche alors l'aliment responsable et les facteurs qui ont favorisé la contamination, afin d'éviter une récidive. 〔3, 1, 2〕
+
+## Comment la déshydratation s'installe
+
+Le danger principal vient de la perte de liquide. Les selles liquides et les vomissements emportent de l'eau et des électrolytes, des sels minéraux indispensables à l'organisme : sodium, chlorure, potassium et bicarbonate. La sueur, les urines et la respiration ajoutent leurs propres pertes. La déshydratation apparaît lorsque l'ensemble n'est pas compensé. Ce bilan explique la complication, mais pas la façon dont chaque microbe agit sur la paroi digestive. Cette action diffère selon l'agent en cause et n'est pas détaillée ici. 〔3〕
+
+## Symptômes et évolution habituelle
+
+Les formes virales associent de façon variable diarrhée, vomissements, nausées et douleurs abdominales, parfois avec de la fièvre. Les formes bactériennes sont souvent plus sévères : la fièvre et une diarrhée importante peuvent s'accompagner de sang et de glaires, c'est-à-dire de mucus, dans les selles. Ces différences sont des tendances et ne suffisent pas toujours à reconnaître le microbe. D'après Santé.fr, les formes virales durent en général quelques jours et guérissent d'elles-mêmes. Cette évolution habituelle ne vaut pas pour tous les malades. Selon l'OMS, les enfants dénutris ou dont les défenses immunitaires sont affaiblies, ainsi que les personnes vivant avec le VIH, sont les plus exposés à une diarrhée mettant la vie en danger. 〔1, 3〕
+
+## Diagnostic et appréciation de la gravité
+
+Le diagnostic s'appuie d'abord sur l'interrogatoire, qui porte sur les symptômes tels que les nausées, les vomissements, les maux de ventre et la diarrhée. Une analyse des selles peut identifier le microbe et aider à distinguer une infection virale d'une infection bactérienne ou parasitaire. Les situations qui justifient cette analyse ou un traitement antibiotique sont fixées par des recommandations professionnelles, dont les critères ne sont pas repris ici. L'appréciation de la gravité porte notamment sur la déshydratation. L'OMS la classe selon une échelle à 3 degrés. Les signes qui définissent chacun de ces degrés relèvent de référentiels médicaux et ne sont pas exposés dans cet article. 〔1, 3〕
+
+## Principes de la prise en charge
+
+La prise en charge vise avant tout à éviter ou à corriger la déshydratation, chez l'enfant comme chez l'adulte. L'OMS indique que la diarrhée doit être traitée par une solution de réhydratation orale, un mélange d'eau propre, de sucre et de sel qui remplace l'eau et les sels perdus. Elle mentionne aussi un traitement complémentaire par le zinc, qui raccourcit la diarrhée et améliore son évolution. Sa fiche s'inscrit dans un cadre mondial où la dénutrition infantile pèse lourd : elle ne suffit pas à dire quelle place donner au zinc dans un pays comme la France. Le reste du traitement dépend de la cause et de l'état du malade. La place des antibiotiques, qui visent les bactéries, et des antiparasitaires, qui visent les parasites, relève de recommandations professionnelles dont les critères ne sont pas repris ici. Santé.fr signale par ailleurs l'existence de médicaments qui réduisent les vomissements ou la diarrhée, mais qui sont contre-indiqués dans certaines situations. 〔1, 3〕
+
+## Fréquence et surveillance en France
+
+Une enquête téléphonique menée en France entre mai 2009 et avril 2010 auprès de 10 080 personnes a recensé 263 épisodes. Ses auteurs en ont déduit une fréquence de 0,33 cas par personne et par an, soit plus de 21 millions d'épisodes chaque année dans le pays. La fréquence était la plus élevée avant 5 ans, puis diminuait avec l'âge. Ces résultats reposent sur les souvenirs des personnes interrogées et décrivent une période déjà ancienne. Dans cette enquête, 33 % des malades avaient consulté un médecin. Les cas vus en consultation ne représentent donc qu'une partie de l'ensemble. Les auteurs partent du constat que la surveillance sous-estime le poids réel de la maladie et estiment que leurs résultats permettent d'interpréter plus exactement ses données. Santé publique France attribue aux formes virales entre 1,4 et 4,0 millions de consultations de médecine générale chaque hiver. L'agence réunit plusieurs sources : des médecins généralistes volontaires, les urgences hospitalières, les associations SOS Médecins, les données de mortalité et les déclarations d'intoxications alimentaires collectives. Un centre national de référence, créé en 2002 à Dijon, caractérise les virus identifiés. 〔4, 2〕
+
+## Un poids mondial très inégal
+
+À l'échelle mondiale, l'OMS attribue aux maladies diarrhéiques environ 443 832 décès d'enfants de moins de 5 ans par an, ce qui en fait la troisième cause de mortalité dans cette tranche d'âge. Dans les pays à faible revenu, les enfants de moins de 3 ans connaissent en moyenne trois épisodes de diarrhée par an. Diarrhée et dénutrition s'aggravent mutuellement. Chaque épisode prive l'enfant d'une partie des nutriments nécessaires à sa croissance, et un enfant dénutri tombe plus facilement malade. L'OMS relève aussi une évolution des causes de décès. La déshydratation sévère en était autrefois la principale. D'autres causes, comme les infections bactériennes généralisées, représentent probablement une part croissante de ces décès. 〔3〕
+
+## Moyens de prévention
+
+La prévention vise à interrompre la transmission. L'OMS met en avant l'accès à une eau de boisson sûre, un assainissement amélioré et le lavage des mains au savon. Santé publique France présente ce lavage comme l'un des gestes les plus importants pour limiter la contamination par les virus de l'hiver. L'hygiène alimentaire compte aussi : selon l'OMS, les aliments préparés ou conservés dans de mauvaises conditions d'hygiène sont une cause majeure de diarrhée. Ces moyens ne dépendent pas seulement des comportements individuels : l'eau potable et l'assainissement supposent des équipements collectifs, qui font encore défaut à une partie de la population mondiale selon l'OMS. Deux vaccins contre les rotavirus sont par ailleurs disponibles en France. Selon le site français Vaccination Info Service, ils diminuent d'environ 80 % les gastro-entérites et les hospitalisations dues à ces virus. Ce chiffre ne s'applique donc pas à l'ensemble des gastro-entérites, dont beaucoup ont une autre cause. Les âges et les modalités de vaccination sont fixés par des recommandations officielles et ne sont pas repris ici. 〔3, 2, 5〕
+
+## Sources
+
+1. Gastro-entérite aiguë : comment soigner une « gastro » avec ou sans antibiotiques - Antibio’Malin · web-8b157649fea26727 · 2026-12-27 · b9b9d4879508a29807e65a324c4cf65b675fac71fb87cfd42691c34aba0ce5d5 — https://www.sante.fr/antibiomalin-pour-savoir-comment-bien-utiliser-les-antibiotiques/gastro-enterite-definition-diagnostic-traitement-prevention
+2. Notre action \| Santé publique France · web-0e93646005b20e51 · 2026-12-27 · d144f2272e64e0abbb3e2cde892481900d6b7a0e65a7f366bf8d0283a7ed4c6c — https://www.santepubliquefrance.fr/gastro-enterites-aigues/notre-action
+3. Diarrhoeal disease · web-92c0cf9845bbd6a6 · 2026-12-27 · ac367221fc920a077b543b339937f1e6916e8f9b0287490f7ae8f4050e7af69a — https://www.who.int/news-room/fact-sheets/detail/Diarrhoeal-Disease
+4. Burden of acute gastroenteritis and healthcare-seeking behaviour in France: a population-based study \| Santé publique France · web-cc43c7855ff66c6c · 2026-12-27 · b0be55a6cba80da1af29a1abc4efc94bffa13efdde51e576820b3ad454b5a633 — https://www.santepubliquefrance.fr/gastro-enterites-aigues/article/burden-acute-gastroenteritis-and-healthcare-seeking-behaviour-france-a-population-based-study
+5. Gastro-entérite à rotavirus \| Vaccination Info Service · web-8c58b7b3a88e8ccc · 2026-12-27 · 22b916917fbb9b408111cf196ad3086b0ab75b0656c885522cab7397b1b1a50f — https://www.vaccination-info-service.fr/Les-maladies-et-leurs-vaccins/Gastro-enterite-a-rotavirus
+
+## Versions et données
+
+- [Fiche structurée (JSON)](record.json)
+- [Historique (JSON)](history.json)
