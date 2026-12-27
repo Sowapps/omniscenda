@@ -1,0 +1,29 @@
+{
+  "texts": {},
+  "refused": {
+    "aad60dc8c57a77396ea61b8b44393b016aaae846a208062f21576dd2635d91c2": [
+      [
+        133,
+        142,
+        "article-21379158fd4b927223a49c24"
+      ],
+      [
+        932,
+        938,
+        "article-023c9b697325d866caa11c7e"
+      ],
+      [
+        1138,
+        1144,
+        "article-023c9b697325d866caa11c7e"
+      ]
+    ]
+  },
+  "names": {
+    "title": "Vénus de Milo",
+    "proper": true,
+    "forms": [
+      "Vénus de Milo"
+    ]
+  }
+}
