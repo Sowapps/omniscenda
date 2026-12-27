@@ -713,6 +713,16 @@
       ]
     ],
     [
+      "interface-de-programmation",
+      "article-0680bd7226500bf10be4fd9b",
+      "article-0680bd7226500bf10be4fd9b.json",
+      [
+        "article",
+        "history",
+        "versions"
+      ]
+    ],
+    [
       "internet",
       "article-5de570dd7ee9a22e97a244f3",
       "article-5de570dd7ee9a22e97a244f3.json",
@@ -2252,6 +2262,7 @@
     "article-03c60666cae628eef97dee01": "physique/optique",
     "article-03d66f1ff7b2973e320e7272": "medecine/valvulopathies",
     "article-05c45d5f7aed146846c59d1d": "biologie/bases-de-la-biologie",
+    "article-0680bd7226500bf10be4fd9b": "web/interfaces",
     "article-098fdf58d6ba713a5ec929d2": "geographie/montagnes",
     "article-0b1bdfa93e4aee6ca8201758": "geographie/lacs",
     "article-0c96a56a18c664ec12cc9a0e": "informatique/rfc",
