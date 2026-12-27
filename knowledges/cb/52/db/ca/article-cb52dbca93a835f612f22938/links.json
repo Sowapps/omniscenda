@@ -1,17 +1,5 @@
 {
   "texts": {
-    "5f1ba2c14d48ad5d39b1bf6395f1dd29be245e065279b16a06f6b9d0f0e674a6": [
-      [
-        249,
-        257,
-        "article-6eb6b04052a3257c41c5e7c4"
-      ],
-      [
-        406,
-        418,
-        "article-18b4f5d933e6965817dedc18"
-      ]
-    ],
     "e18508a87b09998577285e6583d63a94038925598dcc3e75e02d6c156d72935b": [
       [
         24,
@@ -20,15 +8,7 @@
       ]
     ]
   },
-  "refused": {
-    "5f1ba2c14d48ad5d39b1bf6395f1dd29be245e065279b16a06f6b9d0f0e674a6": [
-      [
-        21,
-        33,
-        "article-18b4f5d933e6965817dedc18"
-      ]
-    ]
-  },
+  "refused": {},
   "names": {
     "title": "Scepticisme",
     "proper": false,
