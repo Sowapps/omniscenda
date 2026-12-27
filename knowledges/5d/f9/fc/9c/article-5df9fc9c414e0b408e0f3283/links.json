@@ -1,9 +1,64 @@
 {
-  "texts": {},
-  "refused": {},
+  "texts": {
+    "5c88ad858abeb275250698edf6f0c76d5573a557793bc0781fa4a3a5d10e9ceb": [
+      [
+        296,
+        330,
+        "article-ac02e56205951015b811f1ea"
+      ]
+    ],
+    "cc6b5e12c21e39ac520e282875106b0f062db39d4ff1f8e1897462566b0752eb": [
+      [
+        295,
+        305,
+        "article-725f4b428c55c3520ec52d19"
+      ],
+      [
+        394,
+        401,
+        "article-6c8f00a6dbf908d68d7888bb"
+      ],
+      [
+        545,
+        553,
+        "article-076d35a96c70eaf127425d4d"
+      ]
+    ],
+    "b00fe4baa8476328fb610774198d4fef6d4cc0bfd892671e0000abbd1aae22fa": [
+      [
+        725,
+        746,
+        "article-bd5d482a7aa5c87a27bd70b6"
+      ],
+      [
+        1205,
+        1215,
+        "article-b15e119e09db4c6d83dff04c"
+      ]
+    ]
+  },
+  "refused": {
+    "2d21b9806e79b2cd49a8a21de9c91db58fc184c8c4bac568f6ac2ad99251ceaa": [
+      [
+        456,
+        465,
+        "article-91f9e39064e22793cb226e1b"
+      ]
+    ],
+    "b00fe4baa8476328fb610774198d4fef6d4cc0bfd892671e0000abbd1aae22fa": [
+      [
+        1500,
+        1512,
+        "article-18b4f5d933e6965817dedc18"
+      ]
+    ]
+  },
   "names": {
     "title": "Régime alimentaire",
+    "proper": false,
     "forms": [
+      "Régime alimentaire",
+      "régimes alimentaires",
       "habitudes alimentaires"
     ]
   }
