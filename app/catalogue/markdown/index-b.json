@@ -606,6 +606,29 @@
       }
     }
   },
+  "article-dcf812cd04b0be990191ad6b": {
+    "digest": "f178d2f9aaa8dc481309d9e98c613e0dc754df363fedf341c5068848623f3afd",
+    "documents": {
+      "1": {
+        "fr": {
+          "sha256": "f8f419438648122dc194d29e7a323f2952f1718bda3ab22fdb46e6d3ab36d783",
+          "links": {
+            "../../../../../README.md": [
+              "catalogue"
+            ],
+            "record.json": [
+              "technical",
+              "article-dcf812cd04b0be990191ad6b"
+            ],
+            "history.json": [
+              "history",
+              "article-dcf812cd04b0be990191ad6b"
+            ]
+          }
+        }
+      }
+    }
+  },
   "article-e4dc80e549e53d0fa14e148b": {
     "digest": "584e9e47aa8439ffda36172fe901ae53009884084bb5509e71fbaa03b2dba4cc",
     "documents": {
