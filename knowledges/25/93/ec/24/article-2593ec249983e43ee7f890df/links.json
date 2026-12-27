@@ -1,0 +1,28 @@
+{
+  "texts": {
+    "f77e445bc7c4eb4bd5557015775f97823416c2764632fe2d68456eb65d925a8b": [
+      [
+        1094,
+        1102,
+        "article-05c45d5f7aed146846c59d1d"
+      ]
+    ]
+  },
+  "refused": {
+    "f77e445bc7c4eb4bd5557015775f97823416c2764632fe2d68456eb65d925a8b": [
+      [
+        994,
+        1002,
+        "article-05c45d5f7aed146846c59d1d"
+      ]
+    ]
+  },
+  "names": {
+    "title": "Biologie des systèmes",
+    "proper": false,
+    "forms": [
+      "Biologie des systèmes",
+      "Biologie systémique"
+    ]
+  }
+}
