@@ -1,0 +1,52 @@
+{
+  "texts": {
+    "056a8ff1634fed6d3441d3976881241e8c4fa6ddb52d6490c9d8d90bcbbbd832": [
+      [
+        211,
+        217,
+        "article-845574402774fe14f82c4733"
+      ],
+      [
+        716,
+        723,
+        "article-c432c6591a24f5add2fa663d"
+      ],
+      [
+        808,
+        813,
+        "article-122d34af10005ee3c924f384"
+      ]
+    ],
+    "75aca702114b58e357f43e45439cc61f3ece2ac1022bbe73315219b9ccde18a9": [
+      [
+        692,
+        701,
+        "article-6a90db1ad56111a67a3a5807"
+      ]
+    ],
+    "3d84a0f612c9e224077694fba87e74b0ccc1d3d94818c9ff90ceaedd43b995ec": [
+      [
+        587,
+        594,
+        "article-292941d9f6883d00a23e7184"
+      ]
+    ]
+  },
+  "refused": {
+    "da536e1cc3110c315c22008e30136b942f8854c249e343abc8ac948cd1ae375e": [
+      [
+        844,
+        851,
+        "article-292941d9f6883d00a23e7184"
+      ]
+    ]
+  },
+  "names": {
+    "title": "Cylindre",
+    "proper": false,
+    "forms": [
+      "Cylindre",
+      "cylindres"
+    ]
+  }
+}
