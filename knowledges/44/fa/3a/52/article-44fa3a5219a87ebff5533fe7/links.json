@@ -1,0 +1,63 @@
+{
+  "texts": {
+    "72c703bedf1a8a3bb297159a351949015f6f06dd72d8c345a00d59f3ed185cfc": [
+      [
+        42,
+        52,
+        "article-3b7041bf43a3f3a41b54ce53"
+      ],
+      [
+        157,
+        171,
+        "article-57abe7d759bcffb4f040ce45"
+      ]
+    ],
+    "d1d0c73a1c3dc7f7e3dfe6e34891d8b3ba184bcc3823730dfeb42c217811dded": [
+      [
+        290,
+        300,
+        "article-fc33e9bd8154afd9e9f6472e"
+      ],
+      [
+        450,
+        459,
+        "article-f2a61374096be85527d0fec4"
+      ],
+      [
+        901,
+        911,
+        "article-7fb9c3478d5ac0ab473fc5b7"
+      ]
+    ]
+  },
+  "refused": {
+    "72c703bedf1a8a3bb297159a351949015f6f06dd72d8c345a00d59f3ed185cfc": [
+      [
+        210,
+        215,
+        "article-fc312dee9697585c4efc145c"
+      ]
+    ],
+    "3a225d2807ffd1e9a72ff0d2614f39862251c3a69be56dd11275c952829bbd92": [
+      [
+        123,
+        126,
+        "article-ffbab4fdc5c21d34b15fc5a1"
+      ],
+      [
+        217,
+        222,
+        "article-fc312dee9697585c4efc145c"
+      ]
+    ]
+  },
+  "names": {
+    "title": "Node.js",
+    "proper": true,
+    "forms": [
+      "Node.js",
+      "NodeJS",
+      "Node"
+    ]
+  }
+}
