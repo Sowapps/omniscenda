@@ -1,9 +1,59 @@
 {
-  "texts": {},
-  "refused": {},
+  "texts": {
+    "f6d7613c9ed34ffb5815dc313260d32f7a4ebd574a43061aaf195fc52d33ea8f": [
+      [
+        46,
+        71,
+        "article-f4895000f177729e710b434f"
+      ],
+      [
+        86,
+        111,
+        "article-47e1144063190460f00d1070"
+      ]
+    ],
+    "aabb5b7cd5934e65d23eec6dc5fb8e67c85a164b249acaa82ef902b1236ad91c": [
+      [
+        117,
+        149,
+        "article-933e9996a6e12a6193563628"
+      ]
+    ],
+    "bfba34c89047c3ff96341ae1036cd956d6bc2f0272d33c707207424169b20b72": [
+      [
+        273,
+        292,
+        "article-8285a85c391e622b94cdb8dc"
+      ]
+    ],
+    "c262d6d3b24208202c88cfc5e215c6dd20e38f0ed9f9592181651c3f2851c981": [
+      [
+        586,
+        596,
+        "article-19f145857554f60ea0360329"
+      ]
+    ]
+  },
+  "refused": {
+    "23c52a2e6e93403fa2c7fc2d154bf7292baf1abb0b5c5d03362c5f7c54af51e9": [
+      [
+        411,
+        419,
+        "article-0cf85dffe244a90a5fd609c5"
+      ],
+      [
+        636,
+        644,
+        "article-0cf85dffe244a90a5fd609c5"
+      ]
+    ]
+  },
   "names": {
     "title": "Apprentissage supervisé",
+    "proper": false,
     "forms": [
+      "Apprentissage supervisé",
+      "apprentissages supervisés",
       "apprentissage automatique supervisé",
       "supervised learning"
     ]
