@@ -1,0 +1,22 @@
+{
+  "clinical": false,
+  "meaning": "La toundra est un biome terrestre, étudié en écologie, des régions froides arctiques ou montagnardes, sans arbres, à végétation basse de mousses, lichens et arbrisseaux.",
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "biologie/ecosystemes",
+  "alias": "toundra",
+  "filename": "article-044305caf2f0a6706fc6e2f5.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "08e13e6975ccc7193b4ca07023e522d98c5d8b4aa0292e06c1765b216af3ff68",
+    "layout.json": "a42a5a71926210ce936b6287ede3a8382bdc2fc53603e9c0bdf2ce9dd6f9d5b8",
+    "links.json": "592868ff248b2b5034755e1fb3cfc6c290b8e16d62243347ebcc674c001d61a0",
+    "record.json": "13798cb92ff8cd64d48ed56ea3a728373293eba1c19505c1a926b57f91172150"
+  }
+}

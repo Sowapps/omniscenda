@@ -1,0 +1,70 @@
+{
+  "texts": {
+    "992dfe734ff63321353b8341524a9d341e6fc5643c3ee3547ef41ad522a8d5a2": [
+      [
+        403,
+        418,
+        "article-6d3ff87452114735aa14de97"
+      ]
+    ],
+    "b339170deae79f78b2852a5f62bd12d20d5ef777658565b37cfe760fda0cb611": [
+      [
+        3,
+        12,
+        "article-21379158fd4b927223a49c24"
+      ]
+    ],
+    "b5e0ae64629d124c99e69033b83c669bca91789424c7c299582d78014344d941": [
+      [
+        530,
+        537,
+        "article-d5398e44340cbcb0d1def7da"
+      ]
+    ],
+    "2c5791c98429b50c3f06dfce0e57887fbf2c71543b3e297c866f3a843fe4ecac": [
+      [
+        1644,
+        1658,
+        "article-15a885479a7fa3ed552e7d6b"
+      ]
+    ],
+    "990a9f8a0cd00a2e61908baeb00aac0389395ef8821b9033c8cbf752acfea2f3": [
+      [
+        982,
+        996,
+        "article-487d8733af44692245f15270"
+      ]
+    ],
+    "d1071561032b7bae2118c9fe809e35499f7d787466a0c0e197f190b7572a70f4": [
+      [
+        999,
+        1005,
+        "article-8d1de5039ca81e917114e264"
+      ]
+    ]
+  },
+  "refused": {
+    "b339170deae79f78b2852a5f62bd12d20d5ef777658565b37cfe760fda0cb611": [
+      [
+        333,
+        342,
+        "article-21379158fd4b927223a49c24"
+      ]
+    ],
+    "2c5791c98429b50c3f06dfce0e57887fbf2c71543b3e297c866f3a843fe4ecac": [
+      [
+        809,
+        816,
+        "article-845574402774fe14f82c4733"
+      ]
+    ]
+  },
+  "names": {
+    "title": "Toundra",
+    "proper": false,
+    "forms": [
+      "Toundra",
+      "Toundras"
+    ]
+  }
+}
