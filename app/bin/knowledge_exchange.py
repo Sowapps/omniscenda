@@ -10,6 +10,7 @@ import fcntl
 import json
 import os
 from pathlib import Path
+import posixpath
 import re
 import shutil
 import subprocess as sp
@@ -19,7 +20,8 @@ import time
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import catalogue_tree as tree  # noqa: E402
 from v1_core import Problem  # noqa: E402
-from v1_links import joined, kept, shown as browsed, verified  # noqa: E402
+from catalogue_navigation import _plain as written  # noqa: E402
+from v1_links import browsed, joined, kept, verified  # noqa: E402
 
 FORMAT = 1       # Highest format of a knowledge that this application reads.
 BUILD = 1        # Change it when the same knowledges must give other files.
@@ -665,7 +667,14 @@ class Exchange:
         # What the site refused to show is not shown here either. Its former page stays.
         refused = {key for key, d in good.items() if (key in last if d.withdrawn else key not in last or last[key].entry != d.entry)}
         kept = unread.keys() | refused
-        _, source = assemble({key: d for key, d in good.items() if key not in kept} | {key: last[key] for key in kept if key in last}, tree.read(self.release / tree.PROJECT), contribution_link=False)
+        used = {key: d for key, d in good.items() if key not in kept} | {key: last[key] for key in kept if key in last}
+        _, source = assemble(used, tree.read(self.release / tree.PROJECT), contribution_link=False)
+        places = {key: tree.dossier(key, tree.DEFAULT_DEPTH) for key, d in used.items() if not d.withdrawn}
+        for key, place in places.items():
+            if used[key].links.get("texts"):
+                page = f"{place}/README.md"
+                source[page] = browsed(source[page].decode(), used[key].entry["article"], used[key].links, written,
+                                       lambda target: posixpath.relpath(f"{places[target]}/README.md", place) if target in places else None).encode()
 
         held = {name.removeprefix("knowledges/"): raw for name, raw in self.files(commit).items()}
 

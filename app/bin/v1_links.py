@@ -189,13 +189,18 @@ def verified(identity, record, links):
     return links
 
 
-def shown(record, links, visible):
-    """The record as people browse it on GitHub, with its links written in the text. Only for a page, never for a knowledge."""
-    def write(raw):
-        text = raw.strip().encode()
-        for a, b, target in reversed(links.get("texts", {}).get(digest(raw), [])):
-            if target in visible:
-                text = text[:a] + b"[" + text[a:b] + b"](" + target.encode() + b")" + text[b:]
-        return text.decode()
-
-    return dict(record, lead=write(record["lead"]), sections=[dict(s, text=write(s["text"])) for s in record["sections"]])
+def browsed(page, record, links, plain, address):
+    """The page of a knowledge on GitHub with its links. `plain` writes a text as this page does, `address` gives the way to a readable target or None."""
+    for raw in texts(record):
+        text, found = raw.strip().encode(), [(a, b, address(target)) for a, b, target in links.get("texts", {}).get(digest(raw), [])]
+        found = [row for row in found if row[2]]
+        written = text
+        for n, (a, b, _) in reversed(list(enumerate(found))):
+            # Marks that no text holds stand for the link while the text is written as on the page.
+            written = written[:a] + "\ue000".encode() + written[a:b] + "\ue001".encode() + written[b:]
+        line = plain(written.decode())
+        for _, _, way in found:
+            line = line.replace("\ue000", "[", 1).replace("\ue001", f"]({way})", 1)
+        if found and page.count(plain(raw)) == 1:
+            page = page.replace(plain(raw), line)
+    return page

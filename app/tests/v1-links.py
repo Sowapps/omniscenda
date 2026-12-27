@@ -123,10 +123,13 @@ class Links(unittest.TestCase):
             source, target = next(d for d in real.values() if d.title == "HTTPS"), next(d for d in real.values() if d.title == "HTTP")
             text = source.entry["article"]["lead"].strip()
             start = len(text[:text.index("HTTP,")].encode())
-            for side in sides:
-                side.build()
+            sides[0].start()
+            sides[1].receive()
             self.assertEqual(sides[0].link({source.identity: dict(texts={links.digest(text): [[start, start + 4, target.identity]]})}), 1)
             sides[0].send()
+            place = lambda d: "knowledges/" + exchange.tree.dossier(d.identity, exchange.tree.DEFAULT_DEPTH)
+            browse = lambda: sides[0].git("show", f"{exchange.LOCAL}:{place(source)}/README.md").decode()
+            self.assertIn(f"[HTTP]({os.path.relpath(place(target), place(source))}/README.md)", browse())
             sides[1].receive()
             read = exchange.Catalogue(sides[1].current()).dossiers()[source.identity]
             self.assertEqual(read.entry, source.entry)
@@ -134,6 +137,7 @@ class Links(unittest.TestCase):
             self.assertEqual(self.page(sides[1], source, text), 1)
             sides[0].accept(exchange.withdraw(target))
             sides[0].send()
+            self.assertNotIn("[HTTP](", browse())
             sides[1].receive()
             self.assertEqual(self.page(sides[1], source, text), 0)
 
