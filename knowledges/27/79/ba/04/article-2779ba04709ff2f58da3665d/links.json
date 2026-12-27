@@ -6,9 +6,36 @@
         285,
         "article-c3945c56e5be4461f4e4f913"
       ]
+    ],
+    "0dc09d750d12ec79f55841dcd8f8712046c0e7009024f0ea667f7c2a91db8aba": [
+      [
+        79,
+        85,
+        "article-eddc1da0ee1348ab38e08651"
+      ],
+      [
+        214,
+        225,
+        "article-4965a7d8cf9ffb7b0f184431"
+      ]
+    ],
+    "a1bb3a56790b84a9cbf574e9a8405f8ad47ab73cb78f53ea824703e39f033f93": [
+      [
+        227,
+        250,
+        "article-f0407dbff912e6f9a3695935"
+      ]
     ]
   },
-  "refused": {},
+  "refused": {
+    "4755878a98d938613211cf873b872a1ddd094443576e2d4cfc589571e87ee585": [
+      [
+        1196,
+        1205,
+        "article-21379158fd4b927223a49c24"
+      ]
+    ]
+  },
   "names": {
     "title": "Ascenseur électrique à traction",
     "proper": false,
