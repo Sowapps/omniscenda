@@ -1,0 +1,225 @@
+{
+  "allowed": true,
+  "facts": [],
+  "id": "article-760141ca94f0fc41faa8e342",
+  "kind": "subject",
+  "lang": "fr",
+  "lead": "Un webhook est un mécanisme de communication entre applications web. Lorsqu'un événement se produit dans un service, par exemple la confirmation d'un paiement, ce service envoie automatiquement une requête HTTP, le type de message qu'échangent navigateurs et serveurs du Web, vers une adresse définie à l'avance. L'application qui reçoit cette requête peut alors réagir sans avoir à demander sans cesse s'il y a du nouveau. On parle aussi de « rappel HTTP ». Simple dans son principe, le procédé oblige toutefois le destinataire à exposer une adresse accessible à l'émetteur, à vérifier l'origine des messages et à prévoir les pannes, les doublons et les retards.",
+  "leadRefs": [
+    "source-69736adde8b8db27f8a0370d",
+    "source-b5cb940e5c799b58766ebd8c",
+    "source-8cbd564242b16f3be130985d"
+  ],
+  "policy": {
+    "attribution": "Webhook",
+    "export": true,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "relations": [],
+  "revision": 1,
+  "sections": [
+    {
+      "heading": "Fonctionnement d'un envoi",
+      "refs": [
+        "source-69736adde8b8db27f8a0370d",
+        "source-b5cb940e5c799b58766ebd8c",
+        "source-2ba9d855ccb7d3ddab696ad5",
+        "source-9a2df79f64dc9241ad3f977d"
+      ],
+      "text": "Deux rôles sont en présence : l'émetteur, qui détecte l'événement, et l'abonné, qui veut en être averti. L'abonné met en service une adresse web capable de recevoir des messages, souvent appelée « endpoint » ou point de terminaison, puis l'enregistre auprès de l'émetteur. Il choisit en général les types d'événements qui l'intéressent. GitHub, plateforme d'hébergement de code, et Stripe, service de paiement, conseillent tous deux de se limiter aux événements nécessaires, afin de ne pas charger inutilement le serveur.\n\nQuand un événement choisi survient, l'émetteur envoie une requête de type POST, c'est-à-dire une requête HTTP qui transporte des données dans son corps. Ces données forment la « charge utile ». Chez Stripe, elle décrit l'événement en JSON, un format de texte structuré que les programmes lisent facilement. Chez GitHub, un en-tête, information placée avant le corps du message, indique en outre le type d'événement.\n\nLe destinataire répond par un code HTTP. Un code de la famille 2xx, comme 200, signale que la livraison a réussi. Il ne garantit pas que le traitement soit terminé : la spécification WebSub, publiée par le W3C, organisme de normalisation du Web, recommande que ce code n'atteste que la réception du message."
+    },
+    {
+      "heading": "Origine du terme",
+      "refs": [
+        "source-2c8fff607862b1e019cf4ab0",
+        "source-8cbd564242b16f3be130985d",
+        "source-cd4da98b832572f3db12b275"
+      ],
+      "text": "Le mot est attribué au programmeur Jeff Lindsay, qui l'a forgé en 2007. Selon le site d'information The New Stack, il cherchait pour le Web un équivalent du « pipe », ou tube, qui permet d'enchaîner des commandes en transmettant le résultat de l'une à la suivante. Il décrivait les « web hooks » comme des rappels définis par l'utilisateur et effectués au moyen de requêtes HTTP POST. Le mot anglais « hook », crochet, désigne ici un point auquel on accroche une action à déclencher.\n\nUn article de 2017 du site brandur.org, dont l'auteur travaillait chez Stripe au moment de la rédaction, rapproche lui aussi cette idée du tube des systèmes Unix. Il y voit une réponse élégante à un problème qui avait alors peu de solutions : WebSocket, technique qui maintient une connexion ouverte dans les deux sens, n'a été normalisé qu'en 2011."
+    },
+    {
+      "heading": "Usages courants",
+      "refs": [
+        "source-b5cb940e5c799b58766ebd8c",
+        "source-8cbd564242b16f3be130985d",
+        "source-2c8fff607862b1e019cf4ab0"
+      ],
+      "text": "Dans le paiement en ligne, beaucoup d'événements arrivent après l'action du client. Stripe cite la confirmation d'un paiement par une banque, la contestation d'un débit ou la réussite d'un paiement récurrent. Le webhook prévient le site marchand au moment où l'événement est connu.\n\nDans le développement de logiciels, il peut lancer des contrôles automatiques. L'article de brandur.org prend l'exemple d'un service qui teste le code proposé sur GitHub. Averti de chaque nouvelle proposition de modification, ce service affiche un état d'attente, puis le met à jour selon le succès ou l'échec de la construction du logiciel. Le webhook complète ici l'interface de programmation, ou API, par laquelle le service consulte et modifie les données : il signale le changement, tandis que l'API sert à agir.\n\nLes webhooks relient aussi des outils différents. The New Stack décrit le cas d'un formulaire en ligne de Typeform dont la réponse déclenche l'envoi d'un SMS de remerciement par un service tiers et avertit un agent. Selon le même article, des services d'automatisation tels que Zapier et IFTTT, qui relient des applications entre elles, s'appuient sur ce mécanisme."
+    },
+    {
+      "heading": "Pannes, doublons et ordre d'arrivée",
+      "refs": [
+        "source-2ba9d855ccb7d3ddab696ad5",
+        "source-69736adde8b8db27f8a0370d",
+        "source-b5cb940e5c799b58766ebd8c",
+        "source-8cbd564242b16f3be130985d"
+      ],
+      "text": "Un message peut se perdre si le serveur destinataire est en panne ou trop lent. Les délais acceptés dépendent de l'émetteur. La documentation de GitHub Enterprise Server, version de GitHub que les organisations hébergent elles-mêmes, demande une réponse en moins de 30 secondes. Au-delà, la connexion est coupée et la livraison est considérée comme un échec. GitHub conseille de redemander les envois manqués une fois le serveur rétabli. Stripe, d'après le guide de sécurité de l'OWASP, fondation consacrée à la sécurité des logiciels, renouvelle ses tentatives pendant trois jours au maximum, en les espaçant de plus en plus.\n\nCes nouvelles tentatives ont une contrepartie : un même événement peut arriver plusieurs fois. Or traiter deux fois un paiement cause un réel préjudice. Stripe propose donc d'enregistrer l'identifiant des événements déjà traités et d'ignorer ceux qui reviennent. Un traitement dont la répétition ne change pas le résultat est dit « idempotent ».\n\nL'ordre d'arrivée n'est pas garanti non plus, rappelle l'article de brandur.org, à cause des échecs de transmission et des délais variables. Une application ne devrait donc pas supposer que le dernier message reçu décrit l'événement le plus récent.\n\nPour répondre vite, GitHub et Stripe conseillent de placer les messages dans une file d'attente et de les traiter ensuite en arrière-plan. Cette organisation aide aussi à absorber les pics, par exemple lorsque de nombreux abonnements sont renouvelés en début de mois."
+    },
+    {
+      "heading": "Sécurité des échanges",
+      "refs": [
+        "source-69736adde8b8db27f8a0370d",
+        "source-2ba9d855ccb7d3ddab696ad5",
+        "source-b5cb940e5c799b58766ebd8c",
+        "source-9a2df79f64dc9241ad3f977d"
+      ],
+      "text": "Une adresse de réception est le plus souvent publique : sans protection, n'importe qui peut lui envoyer un faux événement. L'OWASP y voit la menace principale, car un message forgé peut déclencher l'expédition d'une commande ou ouvrir l'accès à un compte.\n\nLa première parade recommandée par ce guide est la signature. L'émetteur et l'abonné partagent une clé secrète. À partir de cette clé et du contenu, l'émetteur calcule une empreinte, souvent selon la méthode HMAC-SHA256, et la joint au message. Le destinataire refait le calcul : si les résultats concordent, le message vient d'un détenteur de la clé et n'a pas été modifié. Cette garantie tombe si la clé est volée ; il faut alors la révoquer et la remplacer aussitôt. La signature ne chiffre pas non plus le contenu. C'est la connexion HTTPS qui protège le transport, et Stripe l'exige pour les adresses en production.\n\nUne signature valide n'empêche pas un attaquant de renvoyer un message intercepté, ce qu'on appelle une attaque par rejeu. L'OWASP conseille de vérifier une date et un identifiant couverts par la signature, lorsque l'émetteur les fournit. GitHub propose de contrôler l'identifiant placé dans un en-tête de ses envois. L'OWASP juge cette protection incomplète, parce que la signature de GitHub ne couvre pas cet en-tête.\n\nL'émetteur court lui aussi un risque. Comme il envoie des requêtes vers des adresses choisies par ses utilisateurs, un attaquant peut tenter de lui faire viser son propre réseau interne. Cette attaque est appelée falsification de requête côté serveur, ou SSRF. L'OWASP recommande donc à l'émetteur de n'accepter que des adresses en HTTPS et de refuser celles qui ne sont pas publiques, en les contrôlant au moment de la connexion."
+    },
+    {
+      "heading": "Efforts de normalisation",
+      "refs": [
+        "source-9a2df79f64dc9241ad3f977d",
+        "source-4b4bf382ffaf3ad840267d65",
+        "source-69736adde8b8db27f8a0370d",
+        "source-b5cb940e5c799b58766ebd8c",
+        "source-2ba9d855ccb7d3ddab696ad5"
+      ],
+      "text": "Les services décrits ici n'emploient pas tous les mêmes en-têtes ni les mêmes règles de signature. Un développeur doit donc suivre la documentation de chaque émetteur. Deux spécifications visent, chacune à sa manière, à fixer des règles communes.\n\nWebSub, auparavant nommé PubSubHubbub, est une recommandation du W3C, dont une version mise à jour porte la date de 2026. Elle concerne la diffusion de contenus web, et non tous les webhooks. Un intermédiaire, le « hub », reçoit les demandes d'abonnement et distribue les nouveautés aux abonnés. Avant d'activer un abonnement, il interroge l'adresse indiquée, qui doit lui renvoyer une valeur de contrôle. Cette étape vérifie que l'abonné a bien voulu s'inscrire.\n\nStandard Webhooks est une spécification ouverte plus générale, qui porte sur la signature et la livraison des messages. Les émetteurs qui la suivent emploient les mêmes en-têtes, si bien qu'un même programme peut vérifier leurs envois. Son emploi restait minoritaire dans une enquête menée en 2026 par Svix, entreprise qui publie des outils pour les webhooks, dont des bibliothèques capables de vérifier ces signatures. Parmi les 489 entreprises étudiées, 8 % de celles qui proposaient des webhooks en utilisaient les en-têtes."
+    },
+    {
+      "heading": "Diffusion parmi les fournisseurs d'API",
+      "refs": [
+        "source-4b4bf382ffaf3ad840267d65"
+      ],
+      "text": "L'enquête de Svix donne un ordre de grandeur. En 2026, elle évalue 489 entreprises, dont des jeunes pousses et des fournisseurs d'API d'intelligence artificielle. Les évolutions citées ici ne concernent toutefois que les 100 entreprises du groupe initial, suivies depuis 2023. Parmi celles qui étaient encore en activité avec une documentation publique, 88 % offraient des webhooks en 2026, contre 85 % en 2024 et 83 % en 2023.\n\nDans ce même groupe, plusieurs pratiques de fiabilité et de sécurité progressent aussi, sans être générales. Entre 2023 et 2026, l'espacement croissant des nouvelles tentatives est passé de 30 % à 53 % des fournisseurs de webhooks, et la signature HMAC-SHA256 de 42 % à 59 %. La protection contre le rejeu est restée à 40 %.\n\nCes chiffres doivent être lus avec prudence. Svix a un intérêt commercial dans le domaine, et l'enquête porte sur des entreprises choisies, non sur l'ensemble des services web. Elle repose sur la documentation des entreprises : une pratique non mentionnée y est comptée comme absente, ce qui peut conduire à sous-estimer son emploi réel."
+    },
+    {
+      "heading": "Limites et solutions de remplacement",
+      "refs": [
+        "source-8cbd564242b16f3be130985d",
+        "source-b5cb940e5c799b58766ebd8c"
+      ],
+      "text": "La solution la plus simple sans webhook est l'interrogation périodique : l'application demande à intervalles réguliers si quelque chose a changé. Elle n'a pas besoin d'adresse publique, mais multiplie les requêtes inutiles lorsque les changements sont rares.\n\nUne autre voie consiste à garder une connexion ouverte, par laquelle l'émetteur transmet les événements au fil de l'eau. L'article de brandur.org souligne que l'application n'a alors besoin que d'une connexion sortante et que les événements peuvent arriver dans l'ordre. En revanche, quand le volume dépasse la capacité d'une connexion, il faut répartir le flux, ce qui complique l'intégration. Avec les webhooks, le destinataire peut répartir la charge entre plusieurs serveurs par des moyens bien connus.\n\nLe même auteur relève des difficultés pratiques. Dans une grande entreprise, ouvrir une adresse vers l'extérieur peut exiger de longues démarches. Pendant le développement, un programme qui tourne sur un ordinateur personnel n'est pas directement joignable par l'émetteur ; des outils servent alors de relais, comme celui que Stripe fournit pour les essais locaux. Côté émetteur, les destinataires lents ou en panne peuvent encombrer les files d'envoi et ralentir le service pour tous.\n\nL'auteur invite donc les fournisseurs de nouvelles API à examiner toutes les options, tout en reconnaissant aux webhooks un avantage décisif : ils sont accessibles à un grand nombre de développeurs. Il s'agit de l'avis d'un praticien, et non du résultat d'une comparaison mesurée."
+    }
+  ],
+  "slug": "article-760141ca94f0fc41faa8e342",
+  "sources": [
+    {
+      "edition": "web-a13d1d2e682725b8 · 2026-12-27 · db336f688362dfa0e84307b67a0fc5ebeacd1846491468c2be5caf211958d4fb",
+      "id": "source-69736adde8b8db27f8a0370d",
+      "locator": "https://cheatsheetseries.owasp.org/cheatsheets/Webhook_Security_Cheat_Sheet.html",
+      "policy": {
+        "attribution": "Webhook Security - OWASP Cheat Sheet Series · web-a13d1d2e682725b8 · 2026-12-27 · db336f688362dfa0e84307b67a0fc5ebeacd1846491468c2be5caf211958d4fb",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Webhook Security - OWASP Cheat Sheet Series · web-a13d1d2e682725b8 · 2026-12-27 · db336f688362dfa0e84307b67a0fc5ebeacd1846491468c2be5caf211958d4fb",
+      "url": ""
+    },
+    {
+      "edition": "web-2dd5a350838061df · 2026-12-27 · f30a91ac6e2ec2c11baf5b2aba20b37dde6a7f106f4dc2240e1b6c5a046b3280",
+      "id": "source-b5cb940e5c799b58766ebd8c",
+      "locator": "https://docs.stripe.com/webhooks",
+      "policy": {
+        "attribution": "Recevez les événements Stripe dans votre endpoint de webhook | Documentation Stripe · web-2dd5a350838061df · 2026-12-27 · f30a91ac6e2ec2c11baf5b2aba20b37dde6a7f106f4dc2240e1b6c5a046b3280",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Recevez les événements Stripe dans votre endpoint de webhook | Documentation Stripe · web-2dd5a350838061df · 2026-12-27 · f30a91ac6e2ec2c11baf5b2aba20b37dde6a7f106f4dc2240e1b6c5a046b3280",
+      "url": ""
+    },
+    {
+      "edition": "web-9d1fcf1fc11a38d4 · 2026-12-27 · d0eeb2590f3d262cfe49722c5b3c36948e0d99312a719d4df2a7d54df8316ea6",
+      "id": "source-8cbd564242b16f3be130985d",
+      "locator": "https://brandur.org/webhooks",
+      "policy": {
+        "attribution": "Should You Build a Webhooks API? — brandur.org · web-9d1fcf1fc11a38d4 · 2026-12-27 · d0eeb2590f3d262cfe49722c5b3c36948e0d99312a719d4df2a7d54df8316ea6",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Should You Build a Webhooks API? — brandur.org · web-9d1fcf1fc11a38d4 · 2026-12-27 · d0eeb2590f3d262cfe49722c5b3c36948e0d99312a719d4df2a7d54df8316ea6",
+      "url": ""
+    },
+    {
+      "edition": "web-359c196764858cfb · 2026-12-27 · 48a4ec9ee05b304d916646e8998f1aa2b391be7e2d751fe57999d79ab262910e",
+      "id": "source-2ba9d855ccb7d3ddab696ad5",
+      "locator": "https://docs.github.com/en/enterprise-server@3.23/webhooks/using-webhooks/best-practices-for-using-webhooks",
+      "policy": {
+        "attribution": "Best practices for using webhooks - GitHub Enterprise Server 3.23 Docs · web-359c196764858cfb · 2026-12-27 · 48a4ec9ee05b304d916646e8998f1aa2b391be7e2d751fe57999d79ab262910e",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Best practices for using webhooks - GitHub Enterprise Server 3.23 Docs · web-359c196764858cfb · 2026-12-27 · 48a4ec9ee05b304d916646e8998f1aa2b391be7e2d751fe57999d79ab262910e",
+      "url": ""
+    },
+    {
+      "edition": "web-c8a63f60064b11a8 · 2026-12-27 · 75ccd70af4323efa197503c4d923b7d553b949e42992531ca7ca476820dedaef",
+      "id": "source-9a2df79f64dc9241ad3f977d",
+      "locator": "https://www.w3.org/TR/2026/REC-websub-20260602/",
+      "policy": {
+        "attribution": "WebSub · web-c8a63f60064b11a8 · 2026-12-27 · 75ccd70af4323efa197503c4d923b7d553b949e42992531ca7ca476820dedaef",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "WebSub · web-c8a63f60064b11a8 · 2026-12-27 · 75ccd70af4323efa197503c4d923b7d553b949e42992531ca7ca476820dedaef",
+      "url": ""
+    },
+    {
+      "edition": "web-a68f5c4808a5def2 · 2026-12-27 · a664ccfdcb169854e67ad826fb05adb239a3ff4eae4827f441d73a4ca9a7cd5e",
+      "id": "source-2c8fff607862b1e019cf4ab0",
+      "locator": "https://thenewstack.io/webhooks-the-building-blocks-of-an-event-driven-architecture/",
+      "policy": {
+        "attribution": "Webhooks: The Building Blocks of an Event-Driven Architecture - The New Stack · web-a68f5c4808a5def2 · 2026-12-27 · a664ccfdcb169854e67ad826fb05adb239a3ff4eae4827f441d73a4ca9a7cd5e",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Webhooks: The Building Blocks of an Event-Driven Architecture - The New Stack · web-a68f5c4808a5def2 · 2026-12-27 · a664ccfdcb169854e67ad826fb05adb239a3ff4eae4827f441d73a4ca9a7cd5e",
+      "url": ""
+    },
+    {
+      "edition": "web-e8955eb61113ca13 · 2026-12-27 · 2cc4b1d184a358f10cf729de815f82b77c43dbd2f9545352fadbbe982e5b7a3f",
+      "id": "source-cd4da98b832572f3db12b275",
+      "locator": "https://brandur.org/articles",
+      "policy": {
+        "attribution": "Articles — brandur.org · web-e8955eb61113ca13 · 2026-12-27 · 2cc4b1d184a358f10cf729de815f82b77c43dbd2f9545352fadbbe982e5b7a3f",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Articles — brandur.org · web-e8955eb61113ca13 · 2026-12-27 · 2cc4b1d184a358f10cf729de815f82b77c43dbd2f9545352fadbbe982e5b7a3f",
+      "url": ""
+    },
+    {
+      "edition": "web-ca4c4c7794b4d9d9 · 2026-12-27 · dcc1b65d7784e83f68e6f1845d4d32401aaacd7bad2fbe0087e9b64eea86ca45",
+      "id": "source-4b4bf382ffaf3ad840267d65",
+      "locator": "https://www.svix.com/state-of-webhooks/",
+      "policy": {
+        "attribution": "State of Webhooks 2027 · Svix · web-ca4c4c7794b4d9d9 · 2026-12-27 · dcc1b65d7784e83f68e6f1845d4d32401aaacd7bad2fbe0087e9b64eea86ca45",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "State of Webhooks 2027 · Svix · web-ca4c4c7794b4d9d9 · 2026-12-27 · dcc1b65d7784e83f68e6f1845d4d32401aaacd7bad2fbe0087e9b64eea86ca45",
+      "url": ""
+    }
+  ],
+  "title": "Webhook",
+  "type": "Article"
+}

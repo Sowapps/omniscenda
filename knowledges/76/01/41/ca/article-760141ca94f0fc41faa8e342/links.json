@@ -1,0 +1,73 @@
+{
+  "texts": {
+    "a7ab0477c116307c2e2acf9547dfb7b889b58d259475a43bee74f8fd5c5f8925": [
+      [
+        210,
+        214,
+        "article-4f6dc0e0a6a553b2c175708b"
+      ],
+      [
+        276,
+        279,
+        "article-ffbab4fdc5c21d34b15fc5a1"
+      ]
+    ],
+    "6bc8c6cd23fbe6dec98c0eb41faf130f12e98015d1921223b3ee985bd6022971": [
+      [
+        793,
+        797,
+        "article-eed6d82935c6a9afe5e593e9"
+      ],
+      [
+        1192,
+        1195,
+        "article-98cade58155cd017710310bf"
+      ]
+    ],
+    "e3cd8d14cf0fccd88ff9b5880f3d67eaf68a6657a54a116e7f6f700499de1392": [
+      [
+        664,
+        668,
+        "article-413bd6ae595bc0046ad8cd7b"
+      ],
+      [
+        755,
+        764,
+        "article-41b5468444e372f425fa8460"
+      ]
+    ],
+    "2d95262527dcf84c9927e353eed8902f51c42fd534bb64fdd221b04249bce426": [
+      [
+        669,
+        695,
+        "article-0680bd7226500bf10be4fd9b"
+      ]
+    ],
+    "7e8c55dee453104ce2d65c96623d5c52beadca42b0d2661127f0a985dfe6374d": [
+      [
+        823,
+        828,
+        "article-cf20541c8fb33e7066412009"
+      ]
+    ],
+    "4d2939f48d3f8937a14164d8e54844358737082b38a7b41f32f6abbc11a0ed80": [
+      [
+        138,
+        163,
+        "article-47e1144063190460f00d1070"
+      ]
+    ]
+  },
+  "refused": {},
+  "names": {
+    "title": "Webhook",
+    "proper": false,
+    "forms": [
+      "Webhook",
+      "Webhooks",
+      "web hook",
+      "point d'ancrage web",
+      "crochet web"
+    ]
+  }
+}
