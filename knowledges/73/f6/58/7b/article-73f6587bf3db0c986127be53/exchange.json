@@ -1,23 +1,24 @@
 {
+  "clinical": false,
   "format": 1,
   "origin": "forge",
-  "revision": 3,
+  "revision": 4,
   "group": "astronomie/systeme-solaire",
   "alias": "terre",
   "filename": "terre.json",
   "order": [
     "article",
-    "history",
-    "versions"
+    "versions",
+    "history"
   ],
-  "status": "to-complete",
+  "status": "published",
   "files": {
-    "history.json": "5fc021c0e535c22a2da00f958d6b6802c11f0da08f9fc43e553636b4bdd1c02c",
-    "layout.json": "6700d5beec811693708793031f4da942e87671d367a97106b531eebe820a0f55",
-    "links.json": "39a23ba7d8e53ff1252dc1a2a93f8522a4d1e3e8d35f288fe752f6f5e7c0fa91",
-    "record.json": "ba8ae7a6cc91454d4eb6e4ecc1c1490cc4b4849fdbe60da6f5cb63cf31a6e54b",
+    "history.json": "a078a5dd1d822f23d3a044ec4f111fea1311fca4fedb1e3565a97ddd93a7e691",
+    "layout.json": "aeba5e2e03d7e6521d726e6a6d2abad38fd858fdd4501a11109dd9f28cf1f7d0",
+    "links.json": "5e29615de05a4f3ec40de0923dc1bff4bae78e1c4803ade868e5c8c1cfa0fb0d",
+    "record.json": "d03adb52b68ca086940691207e3e0050c7a9ef9f28f685203f0479456a8dd7bf",
     "revisions/1/record.json": "d892bd8f57576527b2121d3ed07116779f3d2c653024d0093a2f43b401dd828e",
-    "revisions/2/record.json": "23edf7e0bb4d114e1d097a70c0b6a23fe3ec470f1fdfbe4ecaddd62fafb81e42"
-  },
-  "reason": "short"
+    "revisions/2/record.json": "23edf7e0bb4d114e1d097a70c0b6a23fe3ec470f1fdfbe4ecaddd62fafb81e42",
+    "revisions/3/record.json": "ba8ae7a6cc91454d4eb6e4ecc1c1490cc4b4849fdbe60da6f5cb63cf31a6e54b"
+  }
 }

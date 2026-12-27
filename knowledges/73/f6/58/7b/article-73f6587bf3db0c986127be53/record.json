@@ -15,11 +15,15 @@
   "id": "article-73f6587bf3db0c986127be53",
   "kind": "subject",
   "lang": "fr",
-  "lead": "La Terre est la troisième planète à partir du Soleil et la plus grande des quatre planètes rocheuses. Son océan mondial couvre environ 71 % de sa surface. La Terre est le seul astre où la présence de vie soit établie.",
+  "lead": "La Terre est la troisième planète à partir du Soleil et la plus grande des quatre planètes rocheuses. Son océan mondial couvre environ 71 % de sa surface. La Terre est le seul astre où la présence de vie soit établie. L’âge de la Terre, évalué à 4,54 milliards d’années, est déduit de la comparaison entre des minerais de plomb terrestres très anciens et des météorites. La planète continue d’évoluer : elle perd de la chaleur interne, sa rotation ralentit très lentement à long terme et son climat se réchauffe sous l’effet des activités humaines.",
   "leadRefs": [
     "source-342cb54ce3523cef9eedc017",
     "source-e2a342821f3efa8251c94ff3",
-    "source-44da8e9bec84dd3b529f0072"
+    "source-44da8e9bec84dd3b529f0072",
+    "source-4bbb2b95d1ccfbdc5acc2f9b",
+    "source-a4ec74c276f990e3bf8a6851",
+    "source-a90ad25a0b758af6e742d439",
+    "source-10ec7b0e31941606231a2680"
   ],
   "policy": {
     "attribution": "Terre",
@@ -31,7 +35,7 @@
   },
   "published": true,
   "relations": [],
-  "revision": 3,
+  "revision": 4,
   "sections": [
     {
       "heading": "Dimensions du globe",
@@ -97,6 +101,45 @@
         "source-44da8e9bec84dd3b529f0072"
       ],
       "text": "Les mouvements de matière dans le noyau engendrent l’essentiel du champ magnétique terrestre. Ce champ délimite autour de la planète une région appelée magnétosphère, qui dévie des particules chargées du vent solaire. Lors de perturbations magnétiques, certaines particules sont guidées vers la haute atmosphère. En y interagissant avec les atomes, elles peuvent provoquer des aurores. À l’échelle géologique, le champ n’est pas fixe : les pôles magnétiques se déplacent et la polarité du champ s’est inversée à plusieurs reprises."
+    },
+    {
+      "heading": "Dater la planète",
+      "refs": [
+        "source-4bbb2b95d1ccfbdc5acc2f9b"
+      ],
+      "text": "Aucune roche connue ne donne directement l’âge de la Terre, car la tectonique des plaques a recyclé et détruit les plus anciennes. Pour dater une roche, les géologues mesurent la désintégration d’éléments radioactifs qu’elle contient. Cette datation radiométrique indique la dernière fois que la roche a fondu ou a été assez perturbée pour que ses éléments radioactifs se mélangent de nouveau.\n\nDans une synthèse mise à jour en 2007, le Service géologique des États-Unis (USGS) cite comme plus anciennes roches connues les gneiss d’Acasta, dans le nord-ouest du Canada, âgés de 4,03 milliards d’années. En Australie, des grains de zircon, un minéral très résistant, sont encore plus vieux : jusqu’à 4,4 milliards d’années. Ils se trouvent dans des roches sédimentaires plus jeunes qu’eux. Ces âges ne fixent qu’un minimum : la Terre existait déjà lorsque ces cristaux se sont formés.\n\nPour remonter plus loin, on suppose que la Terre et les autres corps solides du Système solaire se sont formés en même temps. Plus de 70 météorites datées situent cette formation entre 4,53 et 4,58 milliards d’années. L’uranium se transforme en plomb à un rythme connu. En comparant le plomb de météorites de fer à celui des plus vieux minerais de plomb terrestres, on obtient 4,54 milliards d’années, avec une incertitude inférieure à 1 %. Cet âge ne correspond pas à un jour de naissance précis : il marque le moment où le plomb et l’uranium ont été incorporés aux corps solides du Système solaire."
+    },
+    {
+      "heading": "Composition et chaleur interne",
+      "refs": [
+        "source-a4ec74c276f990e3bf8a6851"
+      ],
+      "text": "La composition d’ensemble de la Terre ne se mesure pas directement. Les géochimistes la reconstituent à partir de roches issues du manteau, de la masse et de la densité de la planète, et de météorites primitives appelées chondrites. Une synthèse de 2025 diffusée sur arXiv indique que l’oxygène, le fer, le silicium et le magnésium forment plus de 90 % de ces météorites. Avec le calcium, l’aluminium, le nickel et le soufre, on atteint 99 % de la masse des planètes rocheuses. Dans les modèles que présente cette synthèse, le noyau représente environ un tiers de la masse de la planète. Sa formation a appauvri en fer, en nickel et en soufre les couches rocheuses qui l’entourent.\n\nLa Terre possède aussi une réserve de chaleur. Une partie, dite primordiale, remonte à l’assemblage de la planète. L’autre est produite en continu par la radioactivité naturelle, surtout celle de l’uranium et du thorium. La même synthèse évalue à 46 ± 3 térawatts la puissance qui s’échappe par la surface, un térawatt valant mille milliards de watts. Cette énergie entretient les mouvements internes du globe.\n\nLa part exacte de chaque source reste débattue. Les expériences KamLAND et Borexino détectent des géoneutrinos, des particules émises par la radioactivité terrestre. D’après l’interprétation de leurs données dans cette synthèse, la radioactivité fournit au plus 20 térawatts. Comme ses auteurs ne retiennent que deux sources de chaleur, le reste de la puissance émise proviendrait de la chaleur primordiale. La croûte continentale produirait environ 7 térawatts par radioactivité. Pour le manteau, en revanche, les estimations publiées varient d’un facteur dix. On ne peut donc pas encore retracer avec certitude le refroidissement de la Terre."
+    },
+    {
+      "heading": "Où se trouve l’eau",
+      "refs": [
+        "source-23cd98bd10a18c4cb244ec11",
+        "source-23104357ba5e68824eec95c3"
+      ],
+      "text": "La Terre paraît couverte d’eau, mais l’eau douce y est rare. Selon l’USGS, les océans contiennent environ 96,5 % de toute l’eau de la planète, et cette eau est salée. Une partie des eaux souterraines et des lacs l’est aussi.\n\nL’essentiel de l’eau douce n’est pas immédiatement accessible. Les calottes glaciaires, les glaciers et les neiges permanentes en renferment 68,7 %. Environ 30 % se trouve dans le sous-sol, sous forme d’eau souterraine. Le faible reste est surtout constitué par la glace du sol et le pergélisol, c’est-à-dire les sols gelés en permanence, qui contiennent 0,86 % de l’eau douce. Viennent ensuite, par ordre décroissant, les lacs, l’humidité des sols, l’atmosphère, les marais, les rivières et les êtres vivants.\n\nLa taille d’un réservoir ne dit pourtant pas tout de son importance. Les rivières ne contiennent qu’environ 2 120 km³ d’eau, une part infime du total. Elles fournissent néanmoins la plus grande partie de l’eau douce de surface utilisée par les populations. Les réservoirs communiquent aussi entre eux : une partie des précipitations s’infiltre et recharge les nappes, tandis que l’eau souterraine alimente les cours d’eau. C’est pourquoi une rivière peut continuer de couler après des semaines sans pluie.\n\nCes volumes sont des estimations mondiales. Ils ne disent pas si l’eau est disponible, de bonne qualité ou suffisante dans une région donnée."
+    },
+    {
+      "heading": "Des jours qui s’allongent",
+      "refs": [
+        "source-c4321baf7c0ee1954525d3ee",
+        "source-a90ad25a0b758af6e742d439"
+      ],
+      "text": "La rotation de la Terre sur elle-même produit l’alternance du jour et de la nuit, mais sa durée n’est pas immuable. La Lune et, dans une moindre mesure, le Soleil soulèvent des marées. Le frottement de l’eau sur les fonds marins freine peu à peu le globe. L’énergie perdue par la rotation est en partie transmise à la Lune, qui s’éloigne de 3,8 centimètres par an, selon des mesures au laser rapportées par le magazine Scientific American.\n\nL’effet est minuscule à l’échelle humaine. Une étude diffusée sur arXiv, dans une version d’avril 2026, retient un allongement moyen du jour de 1,8 milliseconde par siècle, valeur reprise de travaux publiés en 2016. Il devient considérable à l’échelle géologique. En Australie-Méridionale, des sédiments déposés couche après couche par les marées suggèrent un jour de 21,9 heures il y a quelque 620 millions d’années. D’autres estimations aboutissent à une rotation encore plus rapide à cette époque : plus on remonte dans le temps, plus ces archives sont difficiles à interpréter.\n\nLe ralentissement n’est pas régulier. L’atmosphère, les océans, le noyau et l’orbite de la Lune font varier légèrement la durée du jour, dans un sens ou dans l’autre. L’étude diffusée sur arXiv attribue le rôle dominant dans les variations actuelles à un cycle lunaire de 18,6 ans. Quand l’heure astronomique s’écarte trop de celle des horloges atomiques, on peut ajouter une seconde, dite intercalaire, pour les maintenir en accord."
+    },
+    {
+      "heading": "Un climat en déséquilibre",
+      "refs": [
+        "source-10ec7b0e31941606231a2680",
+        "source-2f3f5799fb26c05b359b395a",
+        "source-595e3ee58c3d9b9987c69969"
+      ],
+      "text": "La température moyenne de la Terre dépend de l’équilibre entre l’énergie solaire qu’elle absorbe et le rayonnement infrarouge qu’elle renvoie vers l’espace. Si elle reçoit plus qu’elle ne perd, elle se réchauffe. L’effet de serre naturel participe à cet équilibre, mais les activités humaines le renforcent.\n\nSelon la NASA, ces activités sont à l’origine du réchauffement observé depuis le milieu du XXe siècle. D’après son analyse, la température moyenne à la surface du globe dépassait en 2025 de 1,19 °C la moyenne des années 1951 à 1980. L’année 2024 reste la plus chaude depuis le début des relevés, en 1880. Comme la période de comparaison se situe au XXe siècle, cet écart ne donne pas le réchauffement total depuis l’époque préindustrielle.\n\nLa combustion du charbon et du pétrole joue le premier rôle dans la hausse du dioxyde de carbone, le défrichement un rôle moindre. La concentration de ce gaz dans l’air a augmenté de près de 50 % depuis le milieu du XVIIIe siècle. La composition isotopique du carbone, c’est-à-dire la proportion de ses différentes formes, porte la marque de cette origine humaine. Les variations de l’énergie reçue du Soleil ne peuvent pas expliquer le réchauffement actuel.\n\nEnviron 90 % de l’excédent d’énergie aboutit dans l’océan. Une étude de la NASA et de l’agence américaine NOAA, parue dans Geophysical Research Letters, a comparé des mesures de satellites avec celles de flotteurs océaniques. Elle conclut que le déséquilibre énergétique a approximativement doublé entre 2005 et 2019. Ses auteurs jugent probable un effet combiné des activités humaines et d’une fluctuation naturelle du Pacifique. Ce partage concerne le doublement sur ces quatorze années, et non l’origine du réchauffement à long terme. L’étude ne permet pas de prédire avec certitude l’évolution du déséquilibre dans les prochaines décennies."
     }
   ],
   "slug": "article-73f6587bf3db0c986127be53",
@@ -220,6 +263,141 @@
       },
       "title": "Tube worms [This Dynamic Earth, USGS] · web-ac058e329eb49c17 · 2026-12-26 · 332e53036dfed805657f140297103d338642c6f011b65c5f2a9666720365cce6",
       "url": "https://pubs.usgs.gov/gip/dynamic/tube_worms.html"
+    },
+    {
+      "edition": "web-e05b2bf4b62a5b9a · 2026-12-27 · 98f7517384789adf97d607b37e0eb5b6e001671063e8fe7bd170306d244c51f9",
+      "id": "source-4bbb2b95d1ccfbdc5acc2f9b",
+      "locator": "https://pubs.usgs.gov/gip/geotime/age.html",
+      "policy": {
+        "attribution": "Geologic Time: Age of the Earth · web-e05b2bf4b62a5b9a · 2026-12-27 · 98f7517384789adf97d607b37e0eb5b6e001671063e8fe7bd170306d244c51f9",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Geologic Time: Age of the Earth · web-e05b2bf4b62a5b9a · 2026-12-27 · 98f7517384789adf97d607b37e0eb5b6e001671063e8fe7bd170306d244c51f9",
+      "url": "https://pubs.usgs.gov/gip/geotime/age.html"
+    },
+    {
+      "edition": "web-5f48ee5595f22a19 · 2026-12-27 · 339168efcab1b4f329e3ab84ed25f09cafc0ba4875f9dffe9a9dffad05312629",
+      "id": "source-a4ec74c276f990e3bf8a6851",
+      "locator": "https://ar5iv.labs.arxiv.org/html/2505.02641",
+      "policy": {
+        "attribution": "[2505.02641] Earth’s composition: origin, evolution and energy budget · web-5f48ee5595f22a19 · 2026-12-27 · 339168efcab1b4f329e3ab84ed25f09cafc0ba4875f9dffe9a9dffad05312629",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "[2505.02641] Earth’s composition: origin, evolution and energy budget · web-5f48ee5595f22a19 · 2026-12-27 · 339168efcab1b4f329e3ab84ed25f09cafc0ba4875f9dffe9a9dffad05312629",
+      "url": "https://ar5iv.labs.arxiv.org/html/2505.02641"
+    },
+    {
+      "edition": "web-a9cba7f5c69920d7 · 2026-12-27 · b6fda64f45df49c93a85be2ab1040c6c183dd6b1545b5c85010a70e8f2e60cb3",
+      "id": "source-a90ad25a0b758af6e742d439",
+      "locator": "https://ar5iv.labs.arxiv.org/html/2604.11126",
+      "policy": {
+        "attribution": "[2604.11126] Lunar nutation effect defines the sign of the Earth rotation rate for now, but this may change soon · web-a9cba7f5c69920d7 · 2026-12-27 · b6fda64f45df49c93a85be2ab1040c6c183dd6b1545b5c85010a70e8f2e60cb3",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "[2604.11126] Lunar nutation effect defines the sign of the Earth rotation rate for now, but this may change soon · web-a9cba7f5c69920d7 · 2026-12-27 · b6fda64f45df49c93a85be2ab1040c6c183dd6b1545b5c85010a70e8f2e60cb3",
+      "url": "https://ar5iv.labs.arxiv.org/html/2604.11126"
+    },
+    {
+      "edition": "web-04f593068a6153fe · 2026-12-27 · a676faa689616e76a8cd86adb4cc1d042779da37e24436b67149d53a8e3b79cc",
+      "id": "source-10ec7b0e31941606231a2680",
+      "locator": "https://science.nasa.gov/climate-change/causes/",
+      "policy": {
+        "attribution": "Causes - NASA Science · web-04f593068a6153fe · 2026-12-27 · a676faa689616e76a8cd86adb4cc1d042779da37e24436b67149d53a8e3b79cc",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Causes - NASA Science · web-04f593068a6153fe · 2026-12-27 · a676faa689616e76a8cd86adb4cc1d042779da37e24436b67149d53a8e3b79cc",
+      "url": "https://science.nasa.gov/climate-change/causes/"
+    },
+    {
+      "edition": "web-aec81d1fb9c9f2fb · 2026-12-27 · 87c9fa847cb5f8ce814c1c4e67c68684520b3d19efc66b3c92d92aed9388cbeb",
+      "id": "source-23cd98bd10a18c4cb244ec11",
+      "locator": "https://www.usgs.gov/water-science-school/science/how-much-water-there-earth",
+      "policy": {
+        "attribution": "How Much Water is There on Earth? | U.S. Geological Survey · web-aec81d1fb9c9f2fb · 2026-12-27 · 87c9fa847cb5f8ce814c1c4e67c68684520b3d19efc66b3c92d92aed9388cbeb",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "How Much Water is There on Earth? | U.S. Geological Survey · web-aec81d1fb9c9f2fb · 2026-12-27 · 87c9fa847cb5f8ce814c1c4e67c68684520b3d19efc66b3c92d92aed9388cbeb",
+      "url": "https://www.usgs.gov/water-science-school/science/how-much-water-there-earth"
+    },
+    {
+      "edition": "web-53c783b84aba735f · 2026-12-27 · b6bde4232d1e7620b865b83f5720ff5cf3b0ebd89508a73f97f267b2d6422492",
+      "id": "source-23104357ba5e68824eec95c3",
+      "locator": "https://www.usgs.gov/water-science-school/science/where-earths-water",
+      "policy": {
+        "attribution": "Where is Earth's Water? | U.S. Geological Survey · web-53c783b84aba735f · 2026-12-27 · b6bde4232d1e7620b865b83f5720ff5cf3b0ebd89508a73f97f267b2d6422492",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Where is Earth's Water? | U.S. Geological Survey · web-53c783b84aba735f · 2026-12-27 · b6bde4232d1e7620b865b83f5720ff5cf3b0ebd89508a73f97f267b2d6422492",
+      "url": "https://www.usgs.gov/water-science-school/science/where-earths-water"
+    },
+    {
+      "edition": "web-55b4f51e913aa988 · 2026-12-27 · ba7def3e516b7cf353911db17ac215175481c711e2b925c563bdeae803d79100",
+      "id": "source-c4321baf7c0ee1954525d3ee",
+      "locator": "https://www.scientificamerican.com/article/earth-rotation-summer-solstice/",
+      "policy": {
+        "attribution": "Fact or Fiction: The Days (and Nights) Are Getting Longer | Scientific American · web-55b4f51e913aa988 · 2026-12-27 · ba7def3e516b7cf353911db17ac215175481c711e2b925c563bdeae803d79100",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Fact or Fiction: The Days (and Nights) Are Getting Longer | Scientific American · web-55b4f51e913aa988 · 2026-12-27 · ba7def3e516b7cf353911db17ac215175481c711e2b925c563bdeae803d79100",
+      "url": "https://www.scientificamerican.com/article/earth-rotation-summer-solstice/"
+    },
+    {
+      "edition": "web-1f9248985c5da0c8 · 2026-12-27 · 88229ddbdbe3b27914cd1c2b09a7b6bd1a6f50616e05a14687b8b2bfafb0a4ee",
+      "id": "source-2f3f5799fb26c05b359b395a",
+      "locator": "https://science.nasa.gov/earth/explore/earth-indicators/global-temperature/",
+      "policy": {
+        "attribution": "Global Temperature - Earth Indicator - NASA Science · web-1f9248985c5da0c8 · 2026-12-27 · 88229ddbdbe3b27914cd1c2b09a7b6bd1a6f50616e05a14687b8b2bfafb0a4ee",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Global Temperature - Earth Indicator - NASA Science · web-1f9248985c5da0c8 · 2026-12-27 · 88229ddbdbe3b27914cd1c2b09a7b6bd1a6f50616e05a14687b8b2bfafb0a4ee",
+      "url": "https://science.nasa.gov/earth/explore/earth-indicators/global-temperature/"
+    },
+    {
+      "edition": "web-4be9942b3e2f3b87 · 2026-12-27 · 062ab231b4dd686e08b24c62166490d2310996759e8e001a5917ed39bfa584f8",
+      "id": "source-595e3ee58c3d9b9987c69969",
+      "locator": "https://www.nasa.gov/centers-and-facilities/langley/joint-nasa-noaa-study-finds-earths-energy-imbalance-has-doubled/",
+      "policy": {
+        "attribution": "Joint NASA, NOAA Study Finds Earth's Energy Imbalance Has Doubled - NASA · web-4be9942b3e2f3b87 · 2026-12-27 · 062ab231b4dd686e08b24c62166490d2310996759e8e001a5917ed39bfa584f8",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Joint NASA, NOAA Study Finds Earth's Energy Imbalance Has Doubled - NASA · web-4be9942b3e2f3b87 · 2026-12-27 · 062ab231b4dd686e08b24c62166490d2310996759e8e001a5917ed39bfa584f8",
+      "url": "https://www.nasa.gov/centers-and-facilities/langley/joint-nasa-noaa-study-finds-earths-energy-imbalance-has-doubled/"
     }
   ],
   "title": "Terre",
