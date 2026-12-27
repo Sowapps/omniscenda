@@ -16,7 +16,7 @@ An accepted knowledge gets a local commit at once. A sending receives first, put
 
 ## Acquiring by title
 
-K01, K02 and K03 list, launch or schedule, and stop acquisitions asked by their title. The screen is `/admin/knowledges`. The schedule belongs to the project: whoever holds the operation sees and drives every row. A named supervisor can receive the three operations. Nothing in a request names a source, a claim or a plan.
+K01, K02 and K03 list, launch or schedule, and stop acquisitions asked by their title. The screen is `/admin/knowledges`. It says first whether anything can start, then takes the titles and an optional time, then shows the progress, with a known refusal explained in the language of the reader, and the exchanges last. The schedule belongs to the project: whoever holds the operation sees and drives every row. A named supervisor can receive the three operations. Nothing in a request names a source, a claim or a plan.
 
 [knowledge_service.py](../../../app/bin/knowledge_service.py) is a separate process. It receives every hour and before an acquisition, runs one title at a time, and sends at the end of a batch, after 10 knowledges or 30 minutes. The page shows whether it runs, whether the model client is available, and the last exchange. Without the service or the model, the titles wait and nothing starts. A run that was cut comes first at the next start. A failed exchange is reported and tried again, without stopping the rest.
 

@@ -7,30 +7,47 @@ export async function render(ui) {
     refused: t("Non acquise", "Not acquired"), stopped: t("Arrêtée", "Stopped")
   };
   const time = seconds => new Intl.DateTimeFormat(lang, {dateStyle:"medium", timeStyle:"short"}).format(new Date(seconds * 1000));
-  const minutes = seconds => t(`${Math.max(1, Math.round(seconds / 60))} min`, `${Math.max(1, Math.round(seconds / 60))} min`);
+  const minutes = seconds => `${Math.max(1, Math.round(seconds / 60))} min`;
 
-  function state(service) {
-    const lines = [];
-    if (!service.running) {
-      lines.push(t("Le service d’acquisition ne tourne pas. Les titres restent en attente et rien n’est lancé.",
-        "The acquisition service is not running. Titles stay waiting and nothing starts."));
-    } else if (!service.model) {
-      lines.push(t("L’accès à l’IA est indisponible ou son quota est atteint. Les titres restent en attente et rien n’est lancé.",
-        "The AI is unavailable or its quota is reached. Titles stay waiting and nothing starts."));
-    } else {
-      lines.push(t("Le service est prêt.", "The service is ready."));
-    }
-    const exchange = service.exchange ?? {};
-    if (exchange.knowledges) lines.push(t(`${exchange.knowledges} connaissances lisibles ici.`, `${exchange.knowledges} knowledges readable here.`));
-    if (exchange.received) lines.push(t("Dernière réception : ", "Last reception: ") + time(exchange.received) + ".");
-    if (exchange.sent) lines.push(t("Dernier envoi : ", "Last sending: ") + time(exchange.sent) + ".");
-    if (exchange.waiting) lines.push(t(`${exchange.waiting} en attente d’envoi.`, `${exchange.waiting} waiting to be sent.`));
-    if (exchange.conflicts) lines.push(t(`${exchange.conflicts} en conflit entre deux instances. Les deux textes sont gardés.`,
-      `${exchange.conflicts} in conflict between two instances. Both texts are kept.`));
-    if (exchange.aside) lines.push(t(`${exchange.aside} reçues mais illisibles par cette version. Leur dernière édition lisible reste affichée.`,
-      `${exchange.aside} received but unreadable by this version. Their last readable edition stays.`));
-    if (exchange.problem) lines.push(t("Le dernier échange a échoué. Il sera retenté.", "The last exchange failed. It will be tried again."));
-    return el("section", {"aria-label":t("État", "State")}, el("h2", {}, t("État", "State")), lines.map(line => el("p", {}, line)));
+  /** What the reader must know before asking, in one line. */
+  function readiness(service) {
+    if (!service.running) return t("Le service d’acquisition ne tourne pas. Les titres attendent et rien n’est lancé.",
+      "The acquisition service is not running. Titles wait and nothing starts.");
+    if (!service.model) return t("L’IA est indisponible ou son quota est atteint. Les titres attendent et rien n’est lancé.",
+      "The AI is unavailable or its quota is reached. Titles wait and nothing starts.");
+    return t("Le service est prêt.", "The service is ready.");
+  }
+
+  function exchanges(exchange) {
+    const facts = [[t("Connaissances lisibles ici", "Knowledges readable here"), exchange.knowledges],
+      [t("Dernière réception", "Last reception"), exchange.received && time(exchange.received)],
+      [t("Dernier envoi", "Last sending"), exchange.sent && time(exchange.sent)],
+      [t("En attente d’envoi", "Waiting to be sent"), exchange.waiting]].filter(([, value]) => value);
+    const warnings = [];
+    if (exchange.conflicts) warnings.push(t(`En conflit avec une autre instance : ${exchange.conflicts}. Les deux textes sont gardés.`,
+      `In conflict with another instance: ${exchange.conflicts}. Both texts are kept.`));
+    if (exchange.aside) warnings.push(t(`Reçues mais illisibles par cette version : ${exchange.aside}. Leur dernière édition lisible reste affichée.`,
+      `Received but unreadable by this version: ${exchange.aside}. Their last readable edition stays.`));
+    if (exchange.problem) warnings.push(t("Le dernier échange a échoué. Il sera retenté.", "The last exchange failed. It will be tried again."));
+    return facts.length || warnings.length ? [el("h2", {}, t("Échanges", "Exchanges")), warnings.map(line => el("p", {}, line)),
+      el("dl", {}, facts.map(([label, value]) => [el("dt", {}, label), el("dd", {}, String(value))]))] : [];
+  }
+
+  /** The service answers in English. A reader gets the known reasons in their language. */
+  function why(reason) {
+    const known = [
+      [/validator refused/, "Le texte ne respecte pas toutes les règles de publication.", "The text does not follow every publication rule."],
+      [/time limit/, "Le temps accordé est écoulé. Relancer le titre reprend le travail.", "The time allowed is over. Asking again resumes the work."],
+      [/token limit|allowance/, "Le volume accordé est atteint.", "The volume allowed is reached."],
+      [/same text again/, "Le rédacteur n’arrive plus à améliorer le texte.", "The writer cannot improve the text any more."],
+      [/Stopped by request|^stopped$/, "Arrêtée sur demande.", "Stopped by request."],
+      [/lose something|would be lost/, "La nouvelle édition ferait perdre une information.", "The new edition would lose something."],
+      [/no place was chosen/, "Aucun domaine n’a pu être choisi pour ce titre.", "No topic could be chosen for this title."]
+    ];
+    const published = reason.match(/already published as « (.+?) »/);
+    if (published) return t(`Déjà publiée : « ${published[1]} ».`, `Already published: “${published[1]}”.`);
+    const found = known.find(([pattern]) => pattern.test(reason));
+    return found ? t(found[1], found[2]) : t("Raison technique : ", "Technical reason: ") + reason;
   }
 
   function form() {
@@ -58,15 +75,15 @@ export async function render(ui) {
     el("label", {}, t("Heure de départ, vide pour maintenant", "Start time, empty for now"), when), submit);
   }
 
-  function row(item) {
+  function row(item, now) {
     const facts = [statuses[item.status] ?? item.status];
-    if (item.status === "queued") facts.push(t("départ ", "starts ") + time(item.at));
+    if (item.status === "queued" && item.at > now) facts.push(t("départ ", "starts ") + time(item.at));
     if (item.seconds) facts.push(minutes(item.seconds));
     if (item.tokens) facts.push(new Intl.NumberFormat(lang).format(item.tokens) + " tokens");
     const open = ["queued", "running"].includes(item.status);
     return el("li", {}, el("strong", {}, item.title), el("p", {}, facts.join(" · ")),
-      item.reason ? el("p", {}, item.reason) : null,
-      open && can("K03") ? el("button", {type:"button", onclick:async event => {
+      item.reason ? el("p", {}, why(item.reason)) : null,
+      open && can("K03") ? el("button", {type:"button", class:"secondary", "aria-label":t("Arrêter", "Stop") + " · " + item.title, onclick:async event => {
         event.target.disabled = true;
         try {
           await api("K03", {id:item.id, revision:item.revision});
@@ -75,20 +92,22 @@ export async function render(ui) {
           event.target.disabled = false;
           report(error);
         }
-      }}, t("Arrêter", "Stop") + " · " + item.title) : null);
+      }}, t("Arrêter", "Stop")) : null);
   }
 
-  const status = el("div", {"aria-live":"polite"});
+  const status = el("p", {"aria-live":"polite"});
   const list = el("div");
+  const trade = el("section");
   async function refresh() {
     const data = await api("K01");
-    status.replaceChildren(state(data.service));
+    status.textContent = readiness(data.service);
+    trade.replaceChildren(...exchanges(data.service.exchange ?? {}).flat(Infinity));
     list.replaceChildren(el("h2", {}, t("Suivi", "Progress")), data.items.length
-      ? el("ul", {}, data.items.map(row)) : el("p", {}, t("Aucune demande pour l’instant.", "No request yet.")));
+      ? el("ul", {}, data.items.map(item => row(item, data.now))) : el("p", {}, t("Aucune demande pour l’instant.", "No request yet.")));
   }
   root.append(status);
   if (can("K02")) root.append(form());
-  root.append(list);
+  root.append(list, trade);
   await refresh();
   setInterval(() => document.hidden || refresh().catch(() => {}), 15000);
 }
