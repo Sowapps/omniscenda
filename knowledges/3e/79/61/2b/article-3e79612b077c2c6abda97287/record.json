@@ -1,0 +1,237 @@
+{
+  "allowed": true,
+  "facts": [],
+  "id": "article-3e79612b077c2c6abda97287",
+  "kind": "subject",
+  "lang": "fr",
+  "lead": "Un arbre binaire est une structure de données informatique qui range des éléments, appelés nœuds, de façon hiérarchique. Tout part d'un nœud unique, la racine. Chaque nœud possède au plus deux enfants, le fils gauche et le fils droit, et ces deux places ne sont pas interchangeables. L'arbre binaire sert de base à d'autres structures, comme l'arbre binaire de recherche, qui garde des données ordonnées, ou le tas, souvent employé pour gérer des priorités. Son efficacité dépend beaucoup de sa forme : dans un arbre de recherche, plus l'arbre est haut, plus une opération peut demander d'étapes.",
+  "leadRefs": [
+    "source-e4fccf77cbd719d884cc0bc2",
+    "source-bad89d98bf34a3535521634a",
+    "source-d31af41f18ff5f12748a41c7"
+  ],
+  "policy": {
+    "attribution": "Arbre binaire",
+    "export": true,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "relations": [],
+  "revision": 1,
+  "sections": [
+    {
+      "heading": "Définition et vocabulaire",
+      "refs": [
+        "source-e4fccf77cbd719d884cc0bc2"
+      ],
+      "text": "La définition la plus courte est récursive, c'est-à-dire que l'objet y est décrit à partir d'objets plus petits du même type. Un arbre binaire est un ensemble fini de nœuds. Soit cet ensemble est vide, soit il se compose d'une racine et de deux arbres binaires sans nœud commun, le sous-arbre gauche et le sous-arbre droit. Chacun d'eux peut être vide, ce qui explique qu'un nœud ait zéro, un ou deux enfants réels.\n\nUn lien, nommé arête, joint chaque nœud, le parent, à chacun de ses enfants. Un nœud dont les deux sous-arbres sont vides est une feuille ; les autres sont des nœuds internes. En suivant les arêtes à partir de la racine, on atteint tous les nœuds : la racine est donc l'ancêtre de tous les autres.\n\nLa profondeur d'un nœud est le nombre d'arêtes qui le séparent de la racine. Celle-ci a donc la profondeur 0, et les nœuds de même profondeur forment un niveau. La hauteur de l'arbre est la profondeur du nœud le plus éloigné de la racine. Ces conventions sont celles du manuel universitaire en ligne OpenDSA, suivi ici.\n\nLa distinction entre gauche et droite fait partie de la structure. Un arbre formé d'une racine et d'un seul fils gauche n'est pas le même que celui formé d'une racine et d'un seul fils droit."
+    },
+    {
+      "heading": "Formes remarquables",
+      "refs": [
+        "source-e4fccf77cbd719d884cc0bc2",
+        "source-6df05aa43d40f174fdd23c56",
+        "source-bad89d98bf34a3535521634a"
+      ],
+      "text": "Avec le même nombre de nœuds, un arbre binaire peut être ramassé ou très étiré. À un extrême, chaque nœud interne n'a qu'un enfant : l'arbre devient une chaîne terminée par une seule feuille.\n\nLe manuel OpenDSA distingue deux formes particulières. Dans un arbre qu'il nomme « full », que l'on peut traduire par arbre strict, chaque nœud interne a exactement deux enfants non vides. Tous les arbres de ce type qui ont le même nombre de nœuds internes ont aussi le même nombre de feuilles, quelle que soit leur allure.\n\nDans un arbre complet, le remplissage se fait niveau par niveau, de gauche à droite. Tous les niveaux sont pleins, sauf éventuellement le dernier, dont les nœuds sont regroupés à gauche. Pour un nombre de nœuds donné, il n'existe donc qu'une seule forme complète.\n\nCes deux propriétés sont indépendantes. Un arbre strict peut ne pas être complet, et un arbre complet peut ne pas être strict, par exemple si l'un de ses nœuds internes n'a qu'un fils gauche."
+    },
+    {
+      "heading": "Parcours des nœuds",
+      "refs": [
+        "source-82f554e2caf80392afe63848",
+        "source-32406e5d1d8c3da8433ae568",
+        "source-bad89d98bf34a3535521634a"
+      ],
+      "text": "Parcourir un arbre consiste à visiter tous ses nœuds dans un certain ordre, par exemple pour afficher leur contenu. Trois parcours classiques diffèrent par le moment où l'on traite un nœud par rapport à ses sous-arbres.\n\nLe parcours préfixe traite le nœud, puis son sous-arbre gauche, puis le droit. Il convient à la copie d'un arbre, car il est plus simple de créer un nœud avant ses enfants. Le parcours infixe traite d'abord tout le sous-arbre gauche, ensuite le nœud, enfin le sous-arbre droit. Le parcours postfixe, ou suffixe, ne traite un nœud qu'après ses enfants. Il convient à la suppression complète d'un arbre dans un langage où le programme libère lui-même la mémoire : effacer d'abord le parent ferait perdre l'accès aux enfants.\n\nPour une racine A dont le fils gauche est B et le fils droit C, ces parcours donnent respectivement A, B, C, puis B, A, C, et enfin B, C, A.\n\nCes procédés se programment naturellement par une fonction récursive. Si l'arbre est vide, elle s'arrête ; sinon, elle traite la racine et se rappelle elle-même sur chaque sous-arbre, dans l'ordre voulu. On peut aussi avancer par niveaux, de la racine vers le bas. Ce parcours en largeur sert notamment à numéroter les nœuds."
+    },
+    {
+      "heading": "Représentation en mémoire",
+      "refs": [
+        "source-82f554e2caf80392afe63848",
+        "source-bad89d98bf34a3535521634a",
+        "source-f24eec80c38f815902d05ec0"
+      ],
+      "text": "Dans une représentation courante, chaque nœud contient sa valeur et des pointeurs, c'est-à-dire des indications de l'emplacement d'autres nœuds en mémoire. Deux d'entre eux mènent aux enfants ; un troisième peut mener au parent.\n\nUn arbre complet peut se passer de pointeurs. On numérote ses nœuds niveau par niveau à partir de 0 et l'on range chaque valeur dans la case de même numéro d'un tableau. Le fils gauche du nœud numéro r se trouve alors dans la case 2r + 1 et le fils droit dans la case 2r + 2, si ces numéros existent dans l'arbre. Le tableau n'a besoin que d'une case par nœud. Cette économie repose sur la forme complète, qui ne laisse aucun trou dans la numérotation.\n\nPour les très grands volumes, les pointeurs deviennent encombrants. Une prépublication diffusée sur arXiv, « On Succinct Representations of Binary Trees », rappelle que la place qu'ils occupent croît plus vite que le nombre de nœuds. Or décrire la seule forme d'un arbre de n nœuds demande, dans le pire des cas, à peu près 2n bits, le bit étant l'unité élémentaire d'information. Des représentations dites succinctes s'approchent de ce minimum tout en permettant de passer rapidement d'un nœud à son parent ou à ses enfants. Celles que décrit ce travail concernent des arbres statiques, qui ne sont pas modifiés après leur construction. Ce compte porte sur la forme de l'arbre, et non sur les données associées aux nœuds."
+    },
+    {
+      "heading": "Arbre binaire de recherche",
+      "refs": [
+        "source-d31af41f18ff5f12748a41c7",
+        "source-82f554e2caf80392afe63848",
+        "source-9e2e2167293c3c0bf37b4434"
+      ],
+      "text": "Un arbre binaire n'impose à lui seul aucun ordre entre les valeurs. L'arbre binaire de recherche ajoute une règle : la clé d'un nœud, c'est-à-dire la valeur qui sert à le classer, est supérieure à toutes celles de son sous-arbre gauche et inférieure à toutes celles de son sous-arbre droit. Le parcours infixe y énumère donc les valeurs dans l'ordre croissant.\n\nPour chercher une clé, on la compare à celle de la racine, puis on descend à gauche ou à droite selon le résultat, et l'on recommence. Pour en ajouter une, on suit le même chemin jusqu'à une place libre.\n\nLe nombre d'étapes dépend de la hauteur. Si l'arbre est bien réparti, chaque comparaison écarte environ la moitié des nœuds restants, et la durée croît comme le logarithme du nombre d'éléments, donc très lentement. Mais l'ordre des insertions compte. Des clés ajoutées de la plus petite à la plus grande vont toujours à droite et forment une chaîne : dans le pire des cas, la recherche peut passer par tous les éléments, comme dans une liste.\n\nEntre ces extrêmes, on peut étudier un ordre d'insertion tiré au hasard, où tous les ordres sont également probables. Selon la prépublication « The Height of Mallows Trees », diffusée sur arXiv, Devroye a démontré en 1986 que la hauteur est alors proche de 4,311 fois le logarithme népérien du nombre d'éléments, quand ce nombre devient très grand. Ce résultat ne garantit rien pour des données déjà presque triées."
+    },
+    {
+      "heading": "Équilibrage",
+      "refs": [
+        "source-d31af41f18ff5f12748a41c7",
+        "source-32406e5d1d8c3da8433ae568"
+      ],
+      "text": "Pour éviter qu'un arbre de recherche ne s'étire en chaîne, certaines variantes se réorganisent au fil des ajouts et des suppressions. L'opération déplace des nœuds sans rompre la règle d'ordre : les petites clés restent à gauche, les grandes à droite.\n\nL'arbre AVL en est l'exemple le plus ancien. Son nom vient des initiales de ses inventeurs, Georgy Adelson-Velsky et Evgenii Landis, et l'encyclopédie Wikipédia date son invention de 1962. Pour chaque nœud, les hauteurs des deux sous-arbres y diffèrent d'au plus 1. Cette contrainte suffit à maintenir une hauteur de l'ordre du logarithme du nombre d'éléments. La recherche reste ainsi rapide même dans le pire des cas, et les mises à jour gardent elles aussi un coût logarithmique. En contrepartie, chaque modification peut demander un travail de réorganisation.\n\nLa contrainte réduit aussi le nombre de formes possibles. La prépublication « Enumeration and Succinct Encoding of AVL Trees », diffusée sur arXiv, établit qu'il faut environ 0,938 bit par nœud pour coder la forme d'un arbre AVL. Il s'agit d'un minimum théorique pour de grands arbres, et non de la mémoire qu'occupe un programme ordinaire."
+    },
+    {
+      "heading": "Autres usages",
+      "refs": [
+        "source-bad89d98bf34a3535521634a",
+        "source-e4fccf77cbd719d884cc0bc2",
+        "source-470fc8d1236e59ef0fec5b42",
+        "source-f24eec80c38f815902d05ec0"
+      ],
+      "text": "Le tas est, selon OpenDSA, l'application la plus importante de l'arbre binaire complet. Il sert souvent à réaliser une file de priorité, structure qui fournit en premier l'élément jugé le plus prioritaire. Il intervient aussi dans des tris externes, c'est-à-dire des tris de données trop volumineuses pour la mémoire principale.\n\nLe codage de Huffman utilise un arbre binaire pour comprimer des données sans perte. Chaque symbole, par exemple une lettre, est placé dans une feuille avec sa fréquence. On réunit les deux nœuds de plus faible poids sous un nouveau parent, dont le poids est leur somme, et l'on répète l'opération jusqu'à n'avoir plus qu'une racine. Par convention courante, descendre à gauche s'écrit 0 et descendre à droite s'écrit 1. Le chemin de la racine à une feuille donne le code du symbole. Comme les symboles sont tous dans des feuilles, aucun code n'est le début d'un autre, et le décodage se fait sans ambiguïté.\n\nL'arbre cartésien, lui, est construit à partir d'un tableau de valeurs. Sa racine correspond au plus petit élément, et ses deux sous-arbres sont formés de la même façon avec les parties situées à gauche et à droite de cet élément. Il aide à trouver rapidement le minimum d'une portion du tableau."
+    },
+    {
+      "heading": "Repères historiques",
+      "refs": [
+        "source-470fc8d1236e59ef0fec5b42",
+        "source-d31af41f18ff5f12748a41c7",
+        "source-32406e5d1d8c3da8433ae568",
+        "source-f24eec80c38f815902d05ec0"
+      ],
+      "text": "Les repères réunis ici concernent des usages précis de l'arbre binaire. Ils ne permettent pas de dire qui a introduit la notion générale ni à quelle date.\n\nDavid A. Huffman a publié sa méthode de codage en 1952, alors qu'il était doctorant au Massachusetts Institute of Technology, aux États-Unis.\n\nL'origine de l'arbre binaire de recherche est partagée. D'après Wikipédia, plusieurs chercheurs l'ont découvert indépendamment, dont P. F. Windley, Andrew Donald Booth, Andrew Colin et Thomas N. Hibbard. La même encyclopédie signale qu'on l'attribue aussi à Conway Berners-Lee et David Wheeler, qui s'en seraient servis en 1960 pour ranger des données étiquetées sur des bandes magnétiques. Ces indications ne suffisent pas à désigner un premier inventeur.\n\nLa recherche s'est ensuite intéressée à la place occupée en mémoire. Les représentations succinctes d'arbres binaires qui permettent de s'y déplacer efficacement remontent aux travaux de Jacobson. Sa méthode parcourt l'arbre par niveaux et note 1 pour chaque nœud présent et 0 pour chaque place vide."
+    }
+  ],
+  "slug": "article-3e79612b077c2c6abda97287",
+  "sources": [
+    {
+      "edition": "web-0ba97a4a6eb34615 · 2026-12-27 · 4b850fa78674abf8a22551d33496028a0a08a254a47813d85685c85790f4ea47",
+      "id": "source-e4fccf77cbd719d884cc0bc2",
+      "locator": "https://opendsa-server.cs.vt.edu/ODSA/Books/CS2/html/BinaryTree.html",
+      "policy": {
+        "attribution": "11.2. Binary Trees — CS2 Software Design & Data Structures · web-0ba97a4a6eb34615 · 2026-12-27 · 4b850fa78674abf8a22551d33496028a0a08a254a47813d85685c85790f4ea47",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "11.2. Binary Trees — CS2 Software Design & Data Structures · web-0ba97a4a6eb34615 · 2026-12-27 · 4b850fa78674abf8a22551d33496028a0a08a254a47813d85685c85790f4ea47",
+      "url": ""
+    },
+    {
+      "edition": "web-f8fdbebc4f7ab18c · 2026-12-27 · 9cb93b7c817bba4135bd5f73c3db64997a0f79612b729e9f9085d58846dbc49b",
+      "id": "source-bad89d98bf34a3535521634a",
+      "locator": "https://opendsa-server.cs.vt.edu/ODSA/Books/CS3/html/CompleteTree.html",
+      "policy": {
+        "attribution": "7.16. Array Implementation for Complete Binary Trees — CS3 Data Structures & Algorithms · web-f8fdbebc4f7ab18c · 2026-12-27 · 9cb93b7c817bba4135bd5f73c3db64997a0f79612b729e9f9085d58846dbc49b",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "7.16. Array Implementation for Complete Binary Trees — CS3 Data Structures & Algorithms · web-f8fdbebc4f7ab18c · 2026-12-27 · 9cb93b7c817bba4135bd5f73c3db64997a0f79612b729e9f9085d58846dbc49b",
+      "url": ""
+    },
+    {
+      "edition": "web-97a05398c660652e · 2026-12-27 · f17a5ac7152f9b1b63463e1760f6b965cf0f1a29a1ccd0b91fa111ebc2bcb2b2",
+      "id": "source-d31af41f18ff5f12748a41c7",
+      "locator": "https://en.wikipedia.org/wiki/Binary_search_tree",
+      "policy": {
+        "attribution": "Binary search tree - Wikipedia · web-97a05398c660652e · 2026-12-27 · f17a5ac7152f9b1b63463e1760f6b965cf0f1a29a1ccd0b91fa111ebc2bcb2b2",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Binary search tree - Wikipedia · web-97a05398c660652e · 2026-12-27 · f17a5ac7152f9b1b63463e1760f6b965cf0f1a29a1ccd0b91fa111ebc2bcb2b2",
+      "url": ""
+    },
+    {
+      "edition": "web-42025f725bd99e57 · 2026-12-27 · 4653f384e3b8dcc5c690af58d8d82af1ab6f199cc1e20a3063a9a32d64d1675e",
+      "id": "source-6df05aa43d40f174fdd23c56",
+      "locator": "https://opendsa-server.cs.vt.edu/ODSA/Books/CS3/html/BinaryTreeFullThm.html",
+      "policy": {
+        "attribution": "7.4. The Full Binary Tree Theorem — CS3 Data Structures & Algorithms · web-42025f725bd99e57 · 2026-12-27 · 4653f384e3b8dcc5c690af58d8d82af1ab6f199cc1e20a3063a9a32d64d1675e",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "7.4. The Full Binary Tree Theorem — CS3 Data Structures & Algorithms · web-42025f725bd99e57 · 2026-12-27 · 4653f384e3b8dcc5c690af58d8d82af1ab6f199cc1e20a3063a9a32d64d1675e",
+      "url": ""
+    },
+    {
+      "edition": "web-ee25d2e0036d0b8c · 2026-12-27 · 3662bea3051a8c6398136f4a045b15dd13abbbb582c82913b5b139792ae6621b",
+      "id": "source-82f554e2caf80392afe63848",
+      "locator": "https://opendsa-server.cs.vt.edu/ODSA/Books/CS2/html/BinaryTreeTraversal.html",
+      "policy": {
+        "attribution": "11.3. Binary Tree Traversals — CS2 Software Design & Data Structures · web-ee25d2e0036d0b8c · 2026-12-27 · 3662bea3051a8c6398136f4a045b15dd13abbbb582c82913b5b139792ae6621b",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "11.3. Binary Tree Traversals — CS2 Software Design & Data Structures · web-ee25d2e0036d0b8c · 2026-12-27 · 3662bea3051a8c6398136f4a045b15dd13abbbb582c82913b5b139792ae6621b",
+      "url": ""
+    },
+    {
+      "edition": "web-14040824d2cd233b · 2026-12-27 · f877c74493cd714b9a84821fa4ea9a7d762bc31292829e9f362cca8d5c1d9f13",
+      "id": "source-32406e5d1d8c3da8433ae568",
+      "locator": "https://ar5iv.labs.arxiv.org/html/2311.15511",
+      "policy": {
+        "attribution": "[2311.15511] Enumeration and Succinct Encoding of AVL Trees · web-14040824d2cd233b · 2026-12-27 · f877c74493cd714b9a84821fa4ea9a7d762bc31292829e9f362cca8d5c1d9f13",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "[2311.15511] Enumeration and Succinct Encoding of AVL Trees · web-14040824d2cd233b · 2026-12-27 · f877c74493cd714b9a84821fa4ea9a7d762bc31292829e9f362cca8d5c1d9f13",
+      "url": ""
+    },
+    {
+      "edition": "web-c3f8e69d25e3caa3 · 2026-12-27 · 890b0aac910815ab52311d7b0ea04928b4e4449efaa9974c52788681206f76fe",
+      "id": "source-f24eec80c38f815902d05ec0",
+      "locator": "https://ar5iv.labs.arxiv.org/html/1410.4963",
+      "policy": {
+        "attribution": "[1410.4963] On Succinct Representations of Binary Trees · web-c3f8e69d25e3caa3 · 2026-12-27 · 890b0aac910815ab52311d7b0ea04928b4e4449efaa9974c52788681206f76fe",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "[1410.4963] On Succinct Representations of Binary Trees · web-c3f8e69d25e3caa3 · 2026-12-27 · 890b0aac910815ab52311d7b0ea04928b4e4449efaa9974c52788681206f76fe",
+      "url": ""
+    },
+    {
+      "edition": "web-32c36e31e1982683 · 2026-12-27 · 42ed3fa8a7e5b526b33e0acc6b09e8256d4325cbe957247cbb5afb5f98aa8fcf",
+      "id": "source-9e2e2167293c3c0bf37b4434",
+      "locator": "https://ar5iv.labs.arxiv.org/html/2007.13728",
+      "policy": {
+        "attribution": "[2007.13728] The Height of Mallows Trees · web-32c36e31e1982683 · 2026-12-27 · 42ed3fa8a7e5b526b33e0acc6b09e8256d4325cbe957247cbb5afb5f98aa8fcf",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "[2007.13728] The Height of Mallows Trees · web-32c36e31e1982683 · 2026-12-27 · 42ed3fa8a7e5b526b33e0acc6b09e8256d4325cbe957247cbb5afb5f98aa8fcf",
+      "url": ""
+    },
+    {
+      "edition": "web-a60cdcb2acc94184 · 2026-12-27 · c411256a512b02301250335fcfe6b2062634f3dc08ad7764e3c1e556fc078818",
+      "id": "source-470fc8d1236e59ef0fec5b42",
+      "locator": "https://en.wikipedia.org/wiki/Huffman_coding",
+      "policy": {
+        "attribution": "Huffman coding - Wikipedia · web-a60cdcb2acc94184 · 2026-12-27 · c411256a512b02301250335fcfe6b2062634f3dc08ad7764e3c1e556fc078818",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Huffman coding - Wikipedia · web-a60cdcb2acc94184 · 2026-12-27 · c411256a512b02301250335fcfe6b2062634f3dc08ad7764e3c1e556fc078818",
+      "url": ""
+    }
+  ],
+  "title": "Arbre binaire",
+  "type": "Article"
+}
