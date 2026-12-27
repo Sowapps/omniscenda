@@ -1,0 +1,19 @@
+{
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "informatique/reseaux-informatiques",
+  "alias": "ipv6",
+  "filename": "article-92e43fa1622ea551ef80d51b.json",
+  "order": [
+    "article",
+    "history",
+    "versions"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "d30d97035f711bafef87007fc593b3c028848d477bf46617b5771a03dae2a003",
+    "layout.json": "b7887ee682df01128ad6dc2d0d5e2b507e6b05d8612dc01b42cb17aca448f159",
+    "record.json": "b785ed1d989250583f7539cc530fd421192dab9b540b61c17fdafb45de6696d1"
+  }
+}
