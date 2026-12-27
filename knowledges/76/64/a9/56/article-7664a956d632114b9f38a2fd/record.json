@@ -15,12 +15,15 @@
   "id": "article-7664a956d632114b9f38a2fd",
   "kind": "subject",
   "lang": "fr",
-  "lead": "La RFC 9113 définit HTTP/2, qui exprime la sémantique commune de HTTP au moyen de trames binaires. Une connexion TCP peut porter plusieurs échanges simultanés, chacun sur son propre flux, et les champs HTTP sont compressés. Ce partage réduit le besoin d’ouvrir des connexions TCP en parallèle, mais une perte de paquets sur une connexion peut retarder tous les échanges qu’elle transporte.",
+  "lead": "La RFC 9113 définit HTTP/2, qui exprime la sémantique commune de HTTP au moyen de trames binaires. Une connexion TCP peut porter plusieurs échanges simultanés, chacun sur son propre flux, et les champs HTTP sont compressés. Ce partage réduit le besoin d’ouvrir des connexions TCP en parallèle, mais une perte de paquets sur une connexion peut retarder tous les échanges qu’elle transporte. Le protocole est issu de SPDY, un protocole expérimental de Google, et sa première spécification, la RFC 7540, date de mai 2015. Son successeur, HTTP/3, conserve l’idée de flux multiples mais remplace TCP par un autre protocole de transport, QUIC.",
   "leadRefs": [
     "source-5f51c3bccb2aa1d3c8456011",
     "source-6bde3c9ad653b0afa5f5661e",
     "source-b9c8c275f80d2fc068566455",
-    "source-8fcbecfeab1da389ff1a3332"
+    "source-8fcbecfeab1da389ff1a3332",
+    "source-399e673e925625b3cd9af8b1",
+    "source-2c622097c09a9ead34b8126c",
+    "source-92328b617a803cdd0f69bbec"
   ],
   "policy": {
     "attribution": "RFC 9113 — Trames et multiplexage de HTTP/2",
@@ -42,7 +45,7 @@
       "target": "article-4edb8873ee9bffdd431e287d"
     }
   ],
-  "revision": 2,
+  "revision": 3,
   "sections": [
     {
       "heading": "Révision de HTTP/2",
@@ -90,6 +93,52 @@
         "source-8fcbecfeab1da389ff1a3332"
       ],
       "text": "La norme prévoit un mode facultatif dans lequel le serveur anticipe une requête du client. Il annonce cette requête au moyen d’une trame PUSH_PROMISE, puis peut en envoyer la réponse sur un flux distinct. Le client peut ainsi recevoir une ressource sans avoir à la demander lui-même, au prix d’un trafic potentiellement inutile si la ressource ne lui sert pas."
+    },
+    {
+      "heading": "Origine du protocole",
+      "refs": [
+        "source-399e673e925625b3cd9af8b1",
+        "source-0714c0cf3b9dafca04835f75"
+      ],
+      "text": "Avec HTTP/1.1, normalisé une première fois en 1997, une connexion ne peut livrer qu’une réponse à la fois. Un client qui veut recevoir plusieurs réponses en parallèle doit donc ouvrir plusieurs connexions TCP. Google a annoncé SPDY au milieu de l’année 2009 pour réduire le temps de chargement des pages en s’attaquant à ce type de limite.\n\nLe groupe de travail HTTP de l’IETF, l’organisme qui élabore les normes techniques d’Internet, a ensuite pris SPDY comme point de départ. Un premier projet de HTTP/2 a paru en novembre 2012. Le résultat final s’en écarte sur plusieurs points, notamment la compression des champs. Google a annoncé en février 2015 l’abandon de SPDY dans Chrome au profit de HTTP/2.\n\nCette filiation a été critiquée. Selon l’article de Wikipédia consacré à HTTP/2, le développeur Poul-Henning Kamp reproche à la norme un calendrier trop court, qui aurait écarté toute autre base que SPDY, ainsi qu’une complexité inutile. Il estime aussi que le contrôle de flux relève de TCP et n’aurait pas dû être repris dans HTTP/2."
+    },
+    {
+      "heading": "Trames, numérotation des flux et abus des annulations",
+      "refs": [
+        "source-e938608b50b7618492839fa6",
+        "source-0714c0cf3b9dafca04835f75",
+        "source-63ec977b62ce0192599f672f",
+        "source-743fb0334a5ed1650e2ec9c4",
+        "source-46486f6968d3cddb01878d35"
+      ],
+      "text": "Chaque trame comporte des champs communs : la longueur de son contenu, son type, des indicateurs et l’identifiant du flux auquel elle appartient. Grâce à cet identifiant, les trames de plusieurs messages peuvent être entrelacées sur la connexion, puis réassemblées à l’arrivée. Le contenu d’une trame ne doit pas dépasser 16 384 octets, sauf si le destinataire a annoncé qu’il acceptait davantage. Une ressource volumineuse est donc normalement répartie entre plusieurs trames DATA.\n\nLes flux ouverts par le client portent des numéros impairs, ceux du serveur des numéros pairs. Le numéro zéro est réservé aux messages de contrôle qui concernent la connexion entière. Une requête et sa réponse occupent ensemble un seul flux, qui ne sert pas à un autre échange.\n\nChaque extrémité peut limiter le nombre de flux simultanés que l’autre a le droit de créer. Aucune limite ne s’applique au départ, et la norme recommande de ne pas descendre au-dessous de 100, afin de ne pas restreindre inutilement le parallélisme. Ce plafond porte sur les flux simultanés, et non sur le nombre total de requêtes envoyées pendant la connexion.\n\nCette distinction a une conséquence de sécurité. Selon la CISA, l’agence américaine de cybersécurité, une faille de HTTP/2 appelée « Rapid Reset », ou annulation rapide de flux (CVE-2023-44487), a été exploitée entre août et octobre 2023. Elle permet une attaque par déni de service, qui vise à empêcher un serveur de répondre normalement. D’après les analyses de Cloudflare et de Google, un client malveillant envoie un très grand nombre de requêtes et annule chacune d’elles aussitôt au moyen d’une trame RST_STREAM. Un flux annulé ne compte plus dans le plafond : le client peut donc en ouvrir immédiatement un autre sans jamais dépasser la limite. Si le serveur tarde à libérer les ressources correspondantes, le travail s’accumule et peut le saturer.\n\nCloudflare en conclut que le plafond de flux simultanés, quelle que soit sa valeur, ne suffit pas à empêcher cette attaque. L’entreprise surveille donc les annulations envoyées par les clients et ferme les connexions qui en abusent, sans interdire les annulations légitimes. Google préconise également de fermer la connexion entière en cas d’abus, plutôt que de bloquer seulement des requêtes isolées."
+    },
+    {
+      "heading": "Compression des champs et état partagé",
+      "refs": [
+        "source-16a2b8f92017416ab4b5181e",
+        "source-399e673e925625b3cd9af8b1",
+        "source-92328b617a803cdd0f69bbec",
+        "source-e938608b50b7618492839fa6"
+      ],
+      "text": "Les champs HTTP, qui accompagnent les requêtes et les réponses pour les décrire, sont compressés dans un format appelé HPACK. Celui-ci s’appuie sur deux tables auxquelles les champs encodés peuvent renvoyer. La table statique, fixée d’avance par la norme, contient des champs courants, le plus souvent sans valeur associée. La table dynamique est modifiée au fil des échanges et sert notamment aux champs qui se répètent. Lorsqu’un champ figure déjà dans l’une des tables avec la même valeur, un simple renvoi à cette entrée peut le représenter. HPACK emploie aussi un code de Huffman fixe, c’est-à-dire une correspondance établie à l’avance entre les symboles et leur forme codée.\n\nSPDY utilisait au contraire une compression qui s’adaptait au flux de données. L’abandon de cette méthode contribue à réduire le risque d’attaques exploitant la compression elle-même, comme celle connue sous le nom de CRIME. Il s’agit d’une réduction du risque, et non d’une garantie.\n\nLa table dynamique impose une contrainte : l’expéditeur et le destinataire doivent garder un état de compression cohérent pendant toute la connexion. Un serveur peut refuser des champs trop volumineux en répondant par le code 431, mais il doit tout de même les traiter pour rester synchronisé, à moins de fermer la connexion. HPACK dépend aussi de l’ordre des trames, qui est le même pour tous les flux d’une connexion HTTP/2. Comme HTTP/3 ne dispose pas de cet ordre global, il utilise une version modifiée, QPACK."
+    },
+    {
+      "heading": "Recul de l’envoi anticipé dans les navigateurs",
+      "refs": [
+        "source-a158298e09235590bb9af3a0",
+        "source-2c622097c09a9ead34b8126c",
+        "source-e938608b50b7618492839fa6"
+      ],
+      "text": "L’envoi anticipé par le serveur figure toujours dans la norme, mais il a été peu adopté. L’équipe de Chrome a annoncé sa désactivation par défaut à partir de la version 106 de ce navigateur, puis dans les autres navigateurs fondés sur Chromium. Selon cette annonce, 1,25 % des sites utilisant HTTP/2 y recouraient, une part tombée à 0,7 % lors d’une analyse plus récente. L’équipe ajoute que les analyses disponibles donnaient des résultats mitigés, sans gain net clair et avec, dans de nombreux cas, une baisse des performances. Il s’agit du bilan de l’éditeur qui a pris la décision.\n\nChrome présente comme solution de remplacement la réponse 103 Early Hints. Le serveur envoie cette réponse provisoire avant la réponse définitive et y signale des ressources probablement utiles. Le navigateur décide alors s’il doit les demander, par exemple selon qu’il les possède déjà ou non dans son cache."
+    },
+    {
+      "heading": "Diffusion et arrivée du successeur",
+      "refs": [
+        "source-2c622097c09a9ead34b8126c",
+        "source-92328b617a803cdd0f69bbec"
+      ],
+      "text": "L’édition 2024 du Web Almanac, une étude de HTTP Archive fondée sur un vaste échantillon de sites, indique que le document HTML principal de 21 à 22 % des pages d’accueil observées était encore chargé en HTTP/1.1, contre 34 % en 2022. Les autres passaient par HTTP/2 ou HTTP/3, que l’étude regroupe dans ce calcul. Celui-ci ne tient pas compte des autres ressources de la page, comme les images ou les scripts, qui peuvent être chargées avec une version différente. Lorsque l’étude compte toutes les requêtes, la part de HTTP/2 et HTTP/3 réunis est plus élevée encore. Ces chiffres ne donnent donc pas la part de HTTP/2 seul. L’étude voit dans les réseaux de diffusion de contenu, des intermédiaires qui servent des ressources pour le compte des sites, l’un des principaux moteurs de cette progression : moins de 4 % des requêtes qu’ils traitaient utilisaient HTTP/1.1, contre jusqu’à 29 % des autres requêtes.\n\nHTTP/3 répond à une faiblesse de HTTP/2. TCP ignore la séparation entre les flux : lorsqu’un paquet manque, il bloque aussi les échanges que cette perte ne concerne pas. QUIC, qui fonctionne au-dessus du protocole UDP, gère lui-même les flux et assure la fiabilité de chacun séparément. La norme qui définit HTTP/3 y voit une possibilité d’améliorer les performances, ce qui ne garantit pas un gain dans tous les cas.\n\nHTTP/2 garde un rôle de solution de repli. La plupart des navigateurs modernes ne tentent pas HTTP/3 lors de leur première visite sur un domaine, car le serveur ou le réseau peut ne pas l’accepter et l’attente pourrait durer plusieurs secondes. Ce comportement rend aussi l’usage réel de HTTP/3 difficile à mesurer."
     }
   ],
   "slug": "article-7664a956d632114b9f38a2fd",
@@ -153,6 +202,156 @@
       },
       "title": "HTTP/2 - Wikipedia · web-143aa57492591721 · 2026-12-26 · cafe3f2caec06d8a446825ea36225201eae55136245bf03b1f0cdfe828e78f3c",
       "url": "https://en.wikipedia.org/wiki/HTTP/2"
+    },
+    {
+      "edition": "web-143aa57492591721 · 2026-12-27 · 5e74d6aed3849d98bcb632430b15a72def8670e4417bc6d6c3254800389643f0",
+      "id": "source-399e673e925625b3cd9af8b1",
+      "locator": "https://en.wikipedia.org/wiki/HTTP/2",
+      "policy": {
+        "attribution": "HTTP/2 - Wikipedia · web-143aa57492591721 · 2026-12-27 · 5e74d6aed3849d98bcb632430b15a72def8670e4417bc6d6c3254800389643f0",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "HTTP/2 - Wikipedia · web-143aa57492591721 · 2026-12-27 · 5e74d6aed3849d98bcb632430b15a72def8670e4417bc6d6c3254800389643f0",
+      "url": "https://en.wikipedia.org/wiki/HTTP/2"
+    },
+    {
+      "edition": "web-19d300a0621bd180 · 2026-12-27 · c5da44f6c9891013637d0ef4628ed10b85ae21c46dea0ca01ca51c04221601ca",
+      "id": "source-2c622097c09a9ead34b8126c",
+      "locator": "https://almanac.httparchive.org/en/2024/http",
+      "policy": {
+        "attribution": "HTTP | 2024 | The Web Almanac by HTTP Archive · web-19d300a0621bd180 · 2026-12-27 · c5da44f6c9891013637d0ef4628ed10b85ae21c46dea0ca01ca51c04221601ca",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "HTTP | 2024 | The Web Almanac by HTTP Archive · web-19d300a0621bd180 · 2026-12-27 · c5da44f6c9891013637d0ef4628ed10b85ae21c46dea0ca01ca51c04221601ca",
+      "url": "https://almanac.httparchive.org/en/2024/http"
+    },
+    {
+      "edition": "web-374dd5c3c9993994 · 2026-12-27 · 9295268c32dacf5298a199016f95d75a7c649f83450eb38905c12de6cd12cd66",
+      "id": "source-92328b617a803cdd0f69bbec",
+      "locator": "https://www.rfc-editor.org/rfc/rfc9114.html",
+      "policy": {
+        "attribution": "RFC 9114: HTTP/3 · web-374dd5c3c9993994 · 2026-12-27 · 9295268c32dacf5298a199016f95d75a7c649f83450eb38905c12de6cd12cd66",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "RFC 9114: HTTP/3 · web-374dd5c3c9993994 · 2026-12-27 · 9295268c32dacf5298a199016f95d75a7c649f83450eb38905c12de6cd12cd66",
+      "url": "https://www.rfc-editor.org/rfc/rfc9114.html"
+    },
+    {
+      "edition": "web-ca692cbb3a924151 · 2026-12-27 · 4b80483c3b3743789017e1a0c08a4ea8f7bb1df896b02937714bf9b0e1cc3e99",
+      "id": "source-0714c0cf3b9dafca04835f75",
+      "locator": "https://www.oreilly.com/content/http2-a-new-excerpt/",
+      "policy": {
+        "attribution": "HTTP/2 – O’Reilly · web-ca692cbb3a924151 · 2026-12-27 · 4b80483c3b3743789017e1a0c08a4ea8f7bb1df896b02937714bf9b0e1cc3e99",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "HTTP/2 – O’Reilly · web-ca692cbb3a924151 · 2026-12-27 · 4b80483c3b3743789017e1a0c08a4ea8f7bb1df896b02937714bf9b0e1cc3e99",
+      "url": "https://www.oreilly.com/content/http2-a-new-excerpt/"
+    },
+    {
+      "edition": "web-cbe47a4a521ee89c · 2026-12-27 · df5a65a455e7060a7e23a361f7bd7ce7bca2685d246b687623ce2c7068d80d42",
+      "id": "source-e938608b50b7618492839fa6",
+      "locator": "https://www.rfc-editor.org/rfc/rfc9113.html",
+      "policy": {
+        "attribution": "RFC 9113: HTTP/2 · web-cbe47a4a521ee89c · 2026-12-27 · df5a65a455e7060a7e23a361f7bd7ce7bca2685d246b687623ce2c7068d80d42",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "RFC 9113: HTTP/2 · web-cbe47a4a521ee89c · 2026-12-27 · df5a65a455e7060a7e23a361f7bd7ce7bca2685d246b687623ce2c7068d80d42",
+      "url": "https://www.rfc-editor.org/rfc/rfc9113.html"
+    },
+    {
+      "edition": "web-1ff3d03a03f45c54 · 2026-12-27 · 2982b7dc6f3fef70d033858fd4d64d6b0fd25f2285821098d1de426e2d587879",
+      "id": "source-63ec977b62ce0192599f672f",
+      "locator": "https://blog.cloudflare.com/technical-breakdown-http2-rapid-reset-ddos-attack/",
+      "policy": {
+        "attribution": "HTTP/2 Rapid Reset: deconstructing the record-breaking attack | Cloudflare Blog · web-1ff3d03a03f45c54 · 2026-12-27 · 2982b7dc6f3fef70d033858fd4d64d6b0fd25f2285821098d1de426e2d587879",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "HTTP/2 Rapid Reset: deconstructing the record-breaking attack | Cloudflare Blog · web-1ff3d03a03f45c54 · 2026-12-27 · 2982b7dc6f3fef70d033858fd4d64d6b0fd25f2285821098d1de426e2d587879",
+      "url": "https://blog.cloudflare.com/technical-breakdown-http2-rapid-reset-ddos-attack/"
+    },
+    {
+      "edition": "web-70a64facdc412f40 · 2026-12-27 · dde05dcbfd8b19b0107c4eef24d266fe1278c0c12703b4a98a7347c0ecba92aa",
+      "id": "source-743fb0334a5ed1650e2ec9c4",
+      "locator": "https://cloud.google.com/blog/products/identity-security/how-it-works-the-novel-http2-rapid-reset-ddos-attack",
+      "policy": {
+        "attribution": "How it works: The novel HTTP/2 ‘Rapid Reset’ DDoS attack | Google Cloud Blog · web-70a64facdc412f40 · 2026-12-27 · dde05dcbfd8b19b0107c4eef24d266fe1278c0c12703b4a98a7347c0ecba92aa",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "How it works: The novel HTTP/2 ‘Rapid Reset’ DDoS attack | Google Cloud Blog · web-70a64facdc412f40 · 2026-12-27 · dde05dcbfd8b19b0107c4eef24d266fe1278c0c12703b4a98a7347c0ecba92aa",
+      "url": "https://cloud.google.com/blog/products/identity-security/how-it-works-the-novel-http2-rapid-reset-ddos-attack"
+    },
+    {
+      "edition": "web-1842381342dd6d5a · 2026-12-27 · bc88f7b660acfb99a3cc5dbaa9ab9d1f90236f3e5febbf9fcc0d054cee8029e6",
+      "id": "source-46486f6968d3cddb01878d35",
+      "locator": "https://www.cisa.gov/news-events/alerts/2023/10/10/http2-rapid-reset-vulnerability-cve-2023-44487",
+      "policy": {
+        "attribution": "HTTP/2 Rapid Reset Vulnerability, CVE-2023-44487 | CISA · web-1842381342dd6d5a · 2026-12-27 · bc88f7b660acfb99a3cc5dbaa9ab9d1f90236f3e5febbf9fcc0d054cee8029e6",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "HTTP/2 Rapid Reset Vulnerability, CVE-2023-44487 | CISA · web-1842381342dd6d5a · 2026-12-27 · bc88f7b660acfb99a3cc5dbaa9ab9d1f90236f3e5febbf9fcc0d054cee8029e6",
+      "url": "https://www.cisa.gov/news-events/alerts/2023/10/10/http2-rapid-reset-vulnerability-cve-2023-44487"
+    },
+    {
+      "edition": "web-d9edb166fdb438aa · 2026-12-27 · 9a351afc0717e01ad6bfef030b55696fb23cd535f3ded0a4cd3689785f3ec44f",
+      "id": "source-16a2b8f92017416ab4b5181e",
+      "locator": "https://httpwg.org/specs/rfc7541.html",
+      "policy": {
+        "attribution": "RFC 7541 - HPACK: Header Compression for HTTP/2 · web-d9edb166fdb438aa · 2026-12-27 · 9a351afc0717e01ad6bfef030b55696fb23cd535f3ded0a4cd3689785f3ec44f",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "RFC 7541 - HPACK: Header Compression for HTTP/2 · web-d9edb166fdb438aa · 2026-12-27 · 9a351afc0717e01ad6bfef030b55696fb23cd535f3ded0a4cd3689785f3ec44f",
+      "url": "https://httpwg.org/specs/rfc7541.html"
+    },
+    {
+      "edition": "web-c5a8b2b72ba60c38 · 2026-12-27 · 12c631237e296ba033685d15596fe111574123c0a4520b225efd8eb946d62679",
+      "id": "source-a158298e09235590bb9af3a0",
+      "locator": "https://developer.chrome.com/blog/removing-push?hl=en",
+      "policy": {
+        "attribution": "Remove HTTP/2 Server Push from Chrome | Blog | Chrome for Developers · web-c5a8b2b72ba60c38 · 2026-12-27 · 12c631237e296ba033685d15596fe111574123c0a4520b225efd8eb946d62679",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Remove HTTP/2 Server Push from Chrome | Blog | Chrome for Developers · web-c5a8b2b72ba60c38 · 2026-12-27 · 12c631237e296ba033685d15596fe111574123c0a4520b225efd8eb946d62679",
+      "url": "https://developer.chrome.com/blog/removing-push?hl=en"
     }
   ],
   "title": "RFC 9113 — Trames et multiplexage de HTTP/2",
