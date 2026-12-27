@@ -1,0 +1,23 @@
+{
+  "texts": {
+    "c53378acc28177d4bb88d18f76194a964794f83d13433109ed2f8dc00c927005": [
+      [
+        1005,
+        1015,
+        "article-725f4b428c55c3520ec52d19"
+      ]
+    ]
+  },
+  "refused": {},
+  "names": {
+    "title": "Pizza romaine",
+    "proper": false,
+    "forms": [
+      "Pizza romaine",
+      "pizzas romaines",
+      "pizza à la romaine",
+      "pizzas à la romaine",
+      "pizza alla romana"
+    ]
+  }
+}
