@@ -7,5 +7,7 @@
 - [Cours d’eau](cours-d-eau.md)
 - [Lacs](lacs.md)
 - [Montagnes](montagnes.md)
+- [Paysages](paysages.md)
 - [Régions](regions.md)
+- [Structures terrestres](structures-terrestres.md)
 - [Villes](villes.md)

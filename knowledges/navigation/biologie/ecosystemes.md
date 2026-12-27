@@ -4,6 +4,7 @@
 
 ## Articles
 
+- [Garrigue](../../81/6c/f6/74/article-816cf674d9dfb153c6310f34/README.md)
 - [Mangrove](../../04/e1/9a/d0/article-04e19ad04a4ab9eb0e6dc422/README.md)
 - [Savane](../../d0/d7/7b/db/article-d0d77bdbdcc2cc77352c1435/README.md)
 - [Taïga](../../6d/3f/f8/74/article-6d3ff87452114735aa14de97/README.md)

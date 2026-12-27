@@ -19,6 +19,7 @@
 - [Régime hyperprotéiné](../../3d/4e/f5/7e/article-3d4ef57ecc110cac02d79415/README.md)
 - [Régime hypocalorique](../../81/64/b7/3f/article-8164b73fa2546d74573e147f/README.md)
 - [Régime méditerranéen](../../78/c5/bf/95/article-78c5bf95a3f4f00b3f7ceda4/README.md)
+- [Régime paléolithique](../../07/30/bc/78/article-0730bc787a7edcdababc25a7/README.md)
 - [Régime pauvre en FODMAP](../../d5/5a/4d/1e/article-d55a4d1ec4a48ed67dc59d39/README.md)
 - [Régime sans gluten](../../34/d8/f4/be/article-34d8f4bef247ec22faa6f5de/README.md)
 - [Sashimi](../../37/03/2e/68/article-37032e6815b21787981d3750/README.md)
