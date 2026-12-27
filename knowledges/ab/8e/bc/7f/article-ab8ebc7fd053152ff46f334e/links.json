@@ -1,6 +1,27 @@
 {
-  "texts": {},
-  "refused": {},
+  "texts": {
+    "100c11a388f91f85f2753598ab48a0694a95b72577a053795ce5ecc4cca8f98b": [
+      [
+        367,
+        373,
+        "article-b0844c5ec26683bf39109760"
+      ],
+      [
+        500,
+        505,
+        "article-73f6587bf3db0c986127be53"
+      ]
+    ]
+  },
+  "refused": {
+    "8b9934954a36d2df973fb946e0f2de2f2c736a244dfd2c95028db9873848e925": [
+      [
+        852,
+        859,
+        "article-292941d9f6883d00a23e7184"
+      ]
+    ]
+  },
   "names": {
     "title": "Réfraction",
     "proper": false,
