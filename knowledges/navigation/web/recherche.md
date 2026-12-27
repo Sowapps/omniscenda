@@ -7,3 +7,4 @@
 - [Index inversé](../../96/62/5b/96/article-96625b967e4d609485d74c7e/README.md)
 - [Moteur de recherche](../../41/94/da/bb/article-4194dabb4b4a2b7e8ca793ec/README.md)
 - [Permalien](../../eb/9e/6a/c0/article-eb9e6ac0ad21ba75f7825485/README.md)
+- [Robot d’indexation](../../8c/d8/a6/73/article-8cd8a67304b75b340a59f370/README.md)
