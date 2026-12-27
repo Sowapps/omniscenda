@@ -1,0 +1,47 @@
+{
+  "texts": {
+    "4ad9e9875d9a7c4e4ed8d87795956aec76bfdd0a002ac56444a90acbee10e139": [
+      [
+        1426,
+        1431,
+        "article-73f6587bf3db0c986127be53"
+      ]
+    ],
+    "6e5e70060d7d0d26f925ac03bb73a8cda0a35c3bf89dbb8863e67e34f66c15ea": [
+      [
+        553,
+        559,
+        "article-845574402774fe14f82c4733"
+      ]
+    ],
+    "53858652be60dcb2ac44aa7f2fb8f89e2cbe493a732d6777d1aabf53335a52f7": [
+      [
+        864,
+        871,
+        "article-292941d9f6883d00a23e7184"
+      ]
+    ]
+  },
+  "refused": {
+    "f4398953fd18796aab0e84c89980a94f7aa97ee0973b050d2ad0ca486e2946ec": [
+      [
+        490,
+        499,
+        "article-6a90db1ad56111a67a3a5807"
+      ],
+      [
+        840,
+        849,
+        "article-6a90db1ad56111a67a3a5807"
+      ]
+    ]
+  },
+  "names": {
+    "title": "Triangle",
+    "proper": false,
+    "forms": [
+      "Triangle",
+      "triangles"
+    ]
+  }
+}
