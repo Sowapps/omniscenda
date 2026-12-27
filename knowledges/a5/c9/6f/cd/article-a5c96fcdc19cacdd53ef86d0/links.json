@@ -15,15 +15,7 @@
       ]
     ]
   },
-  "refused": {
-    "d699a916c1a7a8e50db934d59ffb47e0be5d200025acf3986a50807e845b89ca": [
-      [
-        68,
-        79,
-        "article-ab8ebc7fd053152ff46f334e"
-      ]
-    ]
-  },
+  "refused": {},
   "names": {
     "title": "Dispersion de la lumière",
     "proper": false,
