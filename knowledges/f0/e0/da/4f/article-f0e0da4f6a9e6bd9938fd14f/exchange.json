@@ -1,0 +1,19 @@
+{
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "web/navigateurs",
+  "alias": "cookie-http",
+  "filename": "article-f0e0da4f6a9e6bd9938fd14f.json",
+  "order": [
+    "article",
+    "history",
+    "versions"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "1f4087f8f5cd12913f3d2faffb472d1c073dbf509dc4ec9956c600d75f54d398",
+    "layout.json": "70fe7f1f06ee655e3967b895e726a8a41bb2241904a30473afd476a8a90661ea",
+    "record.json": "72b4a0b260b69f5122c066fb785f768701f055ab3b0a9ac833a35cff9b62afd1"
+  }
+}
