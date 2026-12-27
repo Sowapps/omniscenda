@@ -1,0 +1,21 @@
+{
+  "clinical": false,
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "informatique/langages",
+  "alias": "java-langage",
+  "filename": "article-0c5ca2836c8c474d83f82bf2.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "6a34c1b152ecac92d8d64269344e87d160c8617556a56026b8e3523287ad8117",
+    "layout.json": "2f6adaf1aadb523ca29673514d37202b2ab89be68df5182429b55a9a09f13b72",
+    "links.json": "cee6a96944de6ced0c7d90aa63c0137ff45ee30ceb554da12eb64affef759439",
+    "record.json": "73bbd7180ff72e4172498dcb2eaa51450e035d5eb68ff3d68648d8b3ae530d70"
+  }
+}

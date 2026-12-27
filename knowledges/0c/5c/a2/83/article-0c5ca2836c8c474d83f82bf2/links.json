@@ -1,0 +1,56 @@
+{
+  "texts": {
+    "a125ce977d92f6bcc271c8b26778967333bc383d80545616bae9b8bd88c1d5b4": [
+      [
+        944,
+        954,
+        "article-3b7041bf43a3f3a41b54ce53"
+      ]
+    ],
+    "efe468c7ef172f6f077c046351c578f61ac902c97e6e6e3296431168c20f5228": [
+      [
+        783,
+        791,
+        "article-5de570dd7ee9a22e97a244f3"
+      ]
+    ],
+    "e0566671bb7bb602eb626c284a0edf987282ee67654e1ff13ae779b0d1fba8ae": [
+      [
+        166,
+        176,
+        "article-fc33e9bd8154afd9e9f6472e"
+      ]
+    ],
+    "1696c24350a3a597de059292e9d775a8b935febb544bcfe5f8f998d5605f4e37": [
+      [
+        1067,
+        1094,
+        "article-0680bd7226500bf10be4fd9b"
+      ]
+    ],
+    "079712a7d92bceee7a2ae0a1d3ba3cfc270c486119c84ac025e51244a7440b36": [
+      [
+        776,
+        781,
+        "article-fc312dee9697585c4efc145c"
+      ]
+    ]
+  },
+  "refused": {
+    "efe468c7ef172f6f077c046351c578f61ac902c97e6e6e3296431168c20f5228": [
+      [
+        498,
+        507,
+        "article-f2a61374096be85527d0fec4"
+      ]
+    ]
+  },
+  "names": {
+    "title": "Java (langage)",
+    "proper": true,
+    "forms": [
+      "Java",
+      "langage Java"
+    ]
+  }
+}
