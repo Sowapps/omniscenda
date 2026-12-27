@@ -1,0 +1,51 @@
+{
+  "texts": {
+    "b82909e4c76bb753a9eff3a7c859a83e7cb3ce599c29a89517296e7272572a63": [
+      [
+        188,
+        196,
+        "article-5de570dd7ee9a22e97a244f3"
+      ],
+      [
+        684,
+        698,
+        "article-ffbab4fdc5c21d34b15fc5a1"
+      ]
+    ],
+    "1145e1bb5a9addfa9977d27642c17a325aaec1e5a2cae6c66015340697fca03d": [
+      [
+        780,
+        784,
+        "article-4f6dc0e0a6a553b2c175708b"
+      ],
+      [
+        797,
+        802,
+        "article-cf20541c8fb33e7066412009"
+      ]
+    ],
+    "1a17a2d22caa65d99fb4694ed63fa42a2943fdd7c25890390875a3625d8b71b6": [
+      [
+        171,
+        179,
+        "article-cc3659ab8a79db48c24e74a7"
+      ],
+      [
+        699,
+        713,
+        "article-8b017b2a99a1d88e28991141"
+      ]
+    ]
+  },
+  "refused": {},
+  "names": {
+    "title": "URL",
+    "proper": true,
+    "forms": [
+      "URL",
+      "URLs",
+      "Uniform Resource Locator",
+      "Localisateur uniforme de ressource"
+    ]
+  }
+}
