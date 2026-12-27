@@ -1,0 +1,70 @@
+{
+  "texts": {
+    "b09f64cf1584c731de2788b0aa72f8963311fe96a7217bc3e67ddedc74629283": [
+      [
+        159,
+        162,
+        "article-4874d78a17703ea64739eda7"
+      ],
+      [
+        185,
+        204,
+        "article-b65522fd7146a714b27bf028"
+      ],
+      [
+        1039,
+        1064,
+        "article-47e1144063190460f00d1070"
+      ]
+    ],
+    "f1bc01f55385734003fe0f6781071cbf2a8013224852b7b141a2abd6fe863797": [
+      [
+        419,
+        429,
+        "article-3b7041bf43a3f3a41b54ce53"
+      ]
+    ],
+    "88a8aceb7c26fc20e0196464005458366d074ff4655875202e64075d905bfa0f": [
+      [
+        966,
+        976,
+        "article-3e8b292365131ae1eaa42695"
+      ],
+      [
+        1130,
+        1136,
+        "article-e3ca8caa62dc0341a38c0cac"
+      ]
+    ],
+    "40153d263ffce1535faaea364c4c3b45ab02fdf8cd4e1ae572777b03f486a56a": [
+      [
+        154,
+        170,
+        "article-b38a392d951beed8620ff46d"
+      ]
+    ],
+    "79c1376488609dcf733fac9f5192dadd2f7e6508d1912774030b5ca8e724f365": [
+      [
+        1271,
+        1279,
+        "article-5de570dd7ee9a22e97a244f3"
+      ]
+    ]
+  },
+  "refused": {
+    "a2f5d3629fe33ccc75a32fc8b4369d1620a5e3c571351768df947e5347821049": [
+      [
+        1023,
+        1026,
+        "article-ffbab4fdc5c21d34b15fc5a1"
+      ]
+    ]
+  },
+  "names": {
+    "title": "GitHub",
+    "proper": true,
+    "forms": [
+      "GitHub"
+    ]
+  }
+}
