@@ -1,0 +1,26 @@
+{
+  "texts": {},
+  "refused": {
+    "143970b9538c3dd7329bac208923b0b3925b35bde9375e52cf118483ab7e2582": [
+      [
+        165,
+        174,
+        "article-21379158fd4b927223a49c24"
+      ]
+    ],
+    "e84372022abe51b43597ca0e8a28183f20aaad40bc986624b96f2538ed4753ec": [
+      [
+        229,
+        238,
+        "article-21379158fd4b927223a49c24"
+      ]
+    ]
+  },
+  "names": {
+    "title": "Tunnel sous la Manche",
+    "proper": true,
+    "forms": [
+      "Tunnel sous la Manche"
+    ]
+  }
+}
