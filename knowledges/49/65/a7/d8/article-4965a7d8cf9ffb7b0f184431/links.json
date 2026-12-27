@@ -1,0 +1,34 @@
+{
+  "texts": {
+    "1329cf0e68c3ff7ed822b0b1433c0a7e50c0ee66f231fcffd75f07b670bb6c25": [
+      [
+        8,
+        17,
+        "article-c3945c56e5be4461f4e4f913"
+      ]
+    ],
+    "5bdc815ca4a18ace0aaa123b997644b9904f18fb304f76baed45b2df8dc6a1c0": [
+      [
+        97,
+        103,
+        "article-eddc1da0ee1348ab38e08651"
+      ]
+    ]
+  },
+  "refused": {
+    "1adef3d1f427b51740cdbf4ce5d3fc593f1d2ddd66e3870f50762936c1470dcd": [
+      [
+        121,
+        130,
+        "article-21379158fd4b927223a49c24"
+      ]
+    ]
+  },
+  "names": {
+    "title": "Contrepoids",
+    "proper": false,
+    "forms": [
+      "Contrepoids"
+    ]
+  }
+}
