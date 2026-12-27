@@ -1,0 +1,74 @@
+{
+  "texts": {
+    "beb7e46caf18bdd130a40646bdf6d6e5668e1cc55eb5ff8a77679bf2ed007a60": [
+      [
+        194,
+        219,
+        "article-47e1144063190460f00d1070"
+      ]
+    ],
+    "0f5c51ce1c610b256bd77c1470d1297e8f70d3d17359cf312bdec280a232e37a": [
+      [
+        3,
+        27,
+        "article-c263166b8152062440fec7f7"
+      ]
+    ],
+    "f371d3605ec12240e3569456b1995fa080df39a6c8e36dadf0eaf5d3bb427fac": [
+      [
+        262,
+        268,
+        "article-87ecf97e3ea8c39fad14ff2b"
+      ]
+    ],
+    "63b950fe40156c3fdc372167fde1fec4736e48f65973a582adbc61149e9664e4": [
+      [
+        498,
+        514,
+        "article-b38a392d951beed8620ff46d"
+      ],
+      [
+        1224,
+        1250,
+        "article-0680bd7226500bf10be4fd9b"
+      ]
+    ],
+    "761a8501348d31c873598da6b7c6c76a0bb32ff24c20813afee54008cdc15389": [
+      [
+        990,
+        996,
+        "article-e3ca8caa62dc0341a38c0cac"
+      ]
+    ]
+  },
+  "refused": {
+    "beb7e46caf18bdd130a40646bdf6d6e5668e1cc55eb5ff8a77679bf2ed007a60": [
+      [
+        747,
+        752,
+        "article-fc312dee9697585c4efc145c"
+      ]
+    ],
+    "f371d3605ec12240e3569456b1995fa080df39a6c8e36dadf0eaf5d3bb427fac": [
+      [
+        743,
+        748,
+        "article-fc312dee9697585c4efc145c"
+      ],
+      [
+        1275,
+        1278,
+        "article-ffbab4fdc5c21d34b15fc5a1"
+      ]
+    ]
+  },
+  "names": {
+    "title": "Model Context Protocol",
+    "proper": true,
+    "forms": [
+      "Model Context Protocol",
+      "MCP",
+      "protocole MCP"
+    ]
+  }
+}

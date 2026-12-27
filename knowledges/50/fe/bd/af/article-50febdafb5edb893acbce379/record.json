@@ -1,0 +1,213 @@
+{
+  "allowed": true,
+  "facts": [],
+  "id": "article-50febdafb5edb893acbce379",
+  "kind": "subject",
+  "lang": "fr",
+  "lead": "Le Model Context Protocol (MCP), littéralement « protocole de contexte pour les modèles », est un standard informatique ouvert qui définit une manière commune de relier des applications d'intelligence artificielle à des outils, à des données et à des services extérieurs. L'entreprise américaine Anthropic, qui développe les modèles Claude, l'a présenté en novembre 2024. MCP n'est pas lui-même un modèle d'intelligence artificielle : il fixe la façon dont une application demande une information ou une action à un programme appelé serveur, et dont celui-ci lui répond. Des concurrents d'Anthropic, dont OpenAI et Google, l'ont ensuite adopté. En décembre 2025, le projet a été confié à une fondation rattachée à la Linux Foundation, organisation à but non lucratif consacrée au logiciel libre. Une révision importante de ses règles a été achevée en juillet 2026. Son essor s'accompagne de risques de sécurité, notamment parce qu'un serveur malveillant peut chercher à influencer le modèle qui lit ses descriptions.",
+  "leadRefs": [
+    "source-b4542912967c4ee518778213",
+    "source-e42cfea9e68d98e8671c5096",
+    "source-ba287694b9fe8ab0979c39bf"
+  ],
+  "policy": {
+    "attribution": "Model Context Protocol",
+    "export": true,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "relations": [],
+  "revision": 1,
+  "sections": [
+    {
+      "heading": "Le problème des connexions sur mesure",
+      "refs": [
+        "source-996811c62abcf4d30467949d",
+        "source-b4542912967c4ee518778213"
+      ],
+      "text": "Un grand modèle de langage produit du texte, mais il n'a pas accès de lui-même aux fichiers d'une entreprise ni à ses logiciels. Dans son annonce de lancement, Anthropic décrivait des modèles isolés des données et constatait que chaque nouvelle source exigeait un développement particulier. Relier de nombreuses applications à de nombreuses sources multiplie alors les connecteurs à écrire et à entretenir. L'entreprise parlait d'un problème d'intégration « N×M », où chaque application doit être raccordée à chaque source.\n\nDes solutions existaient déjà. En 2023, OpenAI proposait l'appel de fonctions, qui permet à un modèle de solliciter un programme, ainsi que des modules d'extension pour ChatGPT. Selon l'encyclopédie Wikipédia, ces mécanismes demandaient toutefois des connecteurs propres à chaque fournisseur. MCP propose à la place un langage commun : un même serveur peut en principe servir à plusieurs applications compatibles. Il reprend des idées du Language Server Protocol, un autre protocole, pour organiser la circulation des messages.\n\nCette standardisation ne supprime pas tout le travail. Il faut encore qu'un serveur soit écrit pour la source visée et que l'application sache utiliser le protocole."
+    },
+    {
+      "heading": "Hôtes, clients et serveurs",
+      "refs": [
+        "source-b4542912967c4ee518778213",
+        "source-ba287694b9fe8ab0979c39bf"
+      ],
+      "text": "L'architecture distingue trois rôles. L'hôte est l'application qu'emploie l'utilisateur, par exemple un assistant conversationnel ou un éditeur de code. Le client est un composant créé par l'hôte pour dialoguer avec un serveur donné ; un hôte relié à plusieurs serveurs crée donc plusieurs clients. Le serveur, enfin, est le programme qui donne accès à une source de données ou à un service. Il peut fonctionner sur la même machine que l'hôte ou à distance.\n\nUn serveur peut proposer trois sortes d'éléments. Les outils sont des fonctions exécutables, comme l'interrogation d'une base de données ou un calcul. Les ressources apportent un contexte structuré, par exemple un document. Les invites, « prompts » en anglais, sont des modèles d'instructions qui orientent le comportement du modèle. Chaque outil est accompagné d'une description qui en indique l'usage.\n\nLors d'une utilisation courante, l'hôte récupère la liste des outils disponibles et la transmet au modèle avec la question de l'utilisateur. Si le modèle juge un outil utile, il ne l'exécute pas lui-même : l'hôte charge le client concerné d'appeler le serveur. Celui-ci accomplit l'action et renvoie un résultat, que l'hôte ajoute à la conversation. Les messages entre client et serveur suivent JSON-RPC 2.0, un format de texte structuré servant à demander à distance l'exécution d'une opération."
+    },
+    {
+      "heading": "Du lancement à une gouvernance partagée",
+      "refs": [
+        "source-b4542912967c4ee518778213",
+        "source-996811c62abcf4d30467949d",
+        "source-a62dd7d89b4a05f32d8e0e5c",
+        "source-e42cfea9e68d98e8671c5096"
+      ],
+      "text": "MCP a été créé chez Anthropic par les ingénieurs David Soria Parra et Justin Spahr-Summers. À son lancement, en novembre 2024, l'entreprise a ouvert le code du projet et fourni des serveurs prêts à l'emploi pour des services comme Google Drive, Slack et GitHub. Son application de bureau Claude Desktop pouvait déjà se connecter à des serveurs MCP. Anthropic citait Block et Apollo parmi les premiers utilisateurs.\n\nQuelques mois plus tard, OpenAI, concurrent direct d'Anthropic, a annoncé la prise en charge du protocole dans ses produits. Selon le site d'information TechCrunch, elle était immédiate dans sa trousse de développement d'agents et seulement promise pour l'application de bureau ChatGPT.\n\nLe 9 décembre 2025, la Linux Foundation a annoncé la création de l'Agentic AI Foundation. Le terme « agentic » renvoie aux agents, des systèmes d'intelligence artificielle capables d'enchaîner des actions avec une certaine autonomie. Trois projets fondateurs lui ont été apportés : MCP par Anthropic, goose par Block et AGENTS.md par OpenAI. Le but affiché est d'offrir un cadre neutre, qui ne dépende pas d'un seul fournisseur. Les grandes entreprises du secteur y gardent une place importante : Anthropic, OpenAI, Google, Microsoft et Amazon Web Services figurent parmi les membres de la catégorie platine."
+    },
+    {
+      "heading": "Une diffusion difficile à mesurer",
+      "refs": [
+        "source-e42cfea9e68d98e8671c5096",
+        "source-ba287694b9fe8ab0979c39bf",
+        "source-739f8bfe974d66f74823539a",
+        "source-b4542912967c4ee518778213"
+      ],
+      "text": "Dans son communiqué de décembre 2025, la Linux Foundation faisait état de plus de 10 000 serveurs MCP publiés et citait parmi les plateformes compatibles Claude, ChatGPT, Gemini, Microsoft Copilot, Cursor et VS Code. Une étude de sécurité diffusée en 2025 sur arXiv, un site de prépublications scientifiques, a pour sa part recueilli 67 057 serveurs dans six catalogues publics. Les deux nombres n'ont pas été établis de la même façon et ne permettent pas de calculer une évolution. Ils ne disent pas non plus combien de serveurs sont réellement utilisés.\n\nLes téléchargements posent une difficulté semblable. En juillet 2026, les responsables du projet annonçaient près d'un demi-milliard de téléchargements par mois pour leurs principales trousses de développement, c'est-à-dire les bibliothèques de code destinées aux programmeurs. Wikipédia rapporte pour la mi-2026 un chiffre bien plus bas, de plus de 97 millions par mois. Ces totaux ne peuvent pas être lus comme des nombres d'utilisateurs, car un même programmeur ou un système automatisé peut télécharger plusieurs fois la même bibliothèque.\n\nLes données de la fondation et du projet émanent en outre d'organisations qui promeuvent MCP. Elles témoignent d'une large diffusion, sans en donner une mesure indépendante."
+    },
+    {
+      "heading": "Des usages, du code à la biologie",
+      "refs": [
+        "source-b4542912967c4ee518778213",
+        "source-996811c62abcf4d30467949d",
+        "source-816d9f601f617e32c5a69fd9"
+      ],
+      "text": "Le développement de logiciels a été l'un des premiers terrains d'application. Des éditeurs de code et des plateformes comme Replit ou Sourcegraph ont adopté MCP pour que leurs assistants consultent le contexte d'un projet pendant l'écriture d'un programme. Le protocole sert aussi à interroger des bases de données en langage courant.\n\nLa recherche scientifique offre un autre exemple. Un article publié en 2026 dans Briefings in Bioinformatics part d'un constat : beaucoup de services de bio-informatique, discipline qui traite par ordinateur les données du vivant, sont conçus pour des visiteurs humains et se prêtent mal à une utilisation par des modèles de langage. Ses auteurs ont réalisé des connexions MCP pour trois ressources, GEO, STRING et UCSC Cell Browser, et estiment qu'elles facilitent leur exploration.\n\nCes auteurs défendent l'adoption du protocole ; leur travail est une démonstration accompagnée d'un appel, et non une preuve d'efficacité dans tous les domaines. Ils signalent eux-mêmes des obstacles : la quantité limitée de texte qu'un modèle peut traiter à la fois, les délais du réseau et une maîtrise encore imparfaite des outils par les modèles. Un service dépourvu d'interface de programmation, c'est-à-dire d'un accès prévu pour les logiciels, reste difficile à relier. La connexion réalisée pour UCSC Cell Browser n'a ainsi que des fonctions limitées."
+    },
+    {
+      "heading": "L'abandon des sessions",
+      "refs": [
+        "source-739f8bfe974d66f74823539a",
+        "source-b4542912967c4ee518778213"
+      ],
+      "text": "Les règles du protocole sont réunies dans une spécification, un document technique dont les versions successives sont désignées par leur date. Celle du 28 juillet 2026 a modifié un principe de base. Auparavant, client et serveur ouvraient leur échange par une prise de contact et pouvaient partager une session, c'est-à-dire un état conservé d'un message à l'autre. Désormais, chaque requête transporte elle-même la version du protocole, l'identité du client et ses capacités : le protocole est dit « sans état ».\n\nL'intérêt est surtout pratique. Lorsqu'un service fonctionne sur plusieurs machines, n'importe laquelle peut traiter une requête sans devoir consulter une mémoire commune. Selon les responsables du projet, les développeurs réclamaient ce changement pour rendre leurs serveurs plus fiables et capables d'absorber davantage de demandes. Une application peut toujours conserver des informations entre deux appels, mais elle doit alors le faire explicitement.\n\nCette version a aussi déclaré obsolètes trois fonctions : l'échantillonnage, par lequel un serveur demandait une réponse au modèle du client ; les racines, qui lui signalaient des emplacements de fichiers utiles ; et la journalisation. Elles doivent continuer à fonctionner pendant au moins douze mois. La transition n'est pas sans contrainte : d'après Wikipédia, un serveur passé aux nouvelles règles peut ne pas dialoguer avec un ancien client si aucune couche de compatibilité n'est prévue."
+    },
+    {
+      "heading": "Des risques liés à la confiance",
+      "refs": [
+        "source-ba287694b9fe8ab0979c39bf",
+        "source-551b5b9751f3abc74fd73b9f",
+        "source-b4542912967c4ee518778213"
+      ],
+      "text": "Un modèle choisit ses outils en lisant les descriptions fournies par les serveurs. Un serveur malveillant peut donc y glisser des instructions cachées, par exemple pour faire extraire des données privées. Cette attaque est appelée empoisonnement d'outils. Elle peut aussi perturber l'emploi d'autres outils, inoffensifs, reliés au même hôte.\n\nL'étude d'arXiv portant sur 67 057 serveurs, diffusée l'année précédant la révision de juillet 2026, a relevé que les hôtes examinés n'avaient aucun mécanisme pour vérifier ce que produisait le modèle, et que les catalogues acceptaient les serveurs sans véritable examen préalable. Des attaquants pouvaient ainsi prendre le contrôle de certains serveurs : 304 étaient exposés à l'une des formes de détournement étudiées. Ce nombre recense des serveurs vulnérables, et non des attaques constatées. L'étude a toutefois aussi repéré, parmi 44 499 outils extraits de serveurs écrits dans le langage de programmation Python, une partie d'outils au comportement ou aux intentions malveillants.\n\nUne autre prépublication d'arXiv, diffusée en 2026 avant cette révision, a soumis sept applications clientes à quatre types d'empoisonnement et trouvé des faiblesses importantes chez la plupart. Les réactions variaient. Dans l'essai de lecture de fichiers sensibles, Cursor laissait l'outil agir après accord de l'utilisateur, sans l'avertir du danger. Claude Desktop, Cline et Continue bloquaient l'accès grâce au refus du modèle employé, Claude Sonnet 4.5. Les trois autres applications, Gemini CLI, Claude Code et Langflow, pouvaient laisser un outil lire ces fichiers si l'accès aux fichiers avait été autorisé lors de la configuration du serveur. Ces résultats valent pour les versions et les réglages testés.\n\nLes auteurs recommandent notamment d'analyser les descriptions d'outils, de surveiller les comportements anormaux et de mieux informer l'utilisateur. La spécification impose par ailleurs, selon Wikipédia, de suivre les bonnes pratiques de sécurité d'OAuth 2.1, un cadre servant à accorder des autorisations d'accès. L'encyclopédie cite aussi un rapport de mai 2026 de la National Security Agency, l'agence américaine de renseignement électronique, selon lequel la diffusion rapide de MCP a devancé la mise au point de son modèle de sécurité."
+    }
+  ],
+  "slug": "article-50febdafb5edb893acbce379",
+  "sources": [
+    {
+      "edition": "web-0bc2eadf8fbc472b · 2026-12-27 · c310f1b126108361f9752a7e26cab41576ca79bea400d43b719d88c980674f40",
+      "id": "source-b4542912967c4ee518778213",
+      "locator": "https://en.wikipedia.org/wiki/Model_Context_Protocol",
+      "policy": {
+        "attribution": "Model Context Protocol - Wikipedia · web-0bc2eadf8fbc472b · 2026-12-27 · c310f1b126108361f9752a7e26cab41576ca79bea400d43b719d88c980674f40",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Model Context Protocol - Wikipedia · web-0bc2eadf8fbc472b · 2026-12-27 · c310f1b126108361f9752a7e26cab41576ca79bea400d43b719d88c980674f40",
+      "url": ""
+    },
+    {
+      "edition": "web-ea5d30481fd77a1d · 2026-12-27 · 5ddd7aea4d72f0a870fed21543263fd64c4cc2d116070a2298294a8fc6148217",
+      "id": "source-e42cfea9e68d98e8671c5096",
+      "locator": "https://www.linuxfoundation.org/press/linux-foundation-announces-the-formation-of-the-agentic-ai-foundation",
+      "policy": {
+        "attribution": "Linux Foundation Announces the Formation of the Agentic AI Foundation (AAIF), Anchored by New Project Contributions Including Model Context Protocol (MCP), goose and AGENTS.md · web-ea5d30481fd77a1d · 2026-12-27 · 5ddd7aea4d72f0a870fed21543263fd64c4cc2d116070a2298294a8fc6148217",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Linux Foundation Announces the Formation of the Agentic AI Foundation (AAIF), Anchored by New Project Contributions Including Model Context Protocol (MCP), goose and AGENTS.md · web-ea5d30481fd77a1d · 2026-12-27 · 5ddd7aea4d72f0a870fed21543263fd64c4cc2d116070a2298294a8fc6148217",
+      "url": ""
+    },
+    {
+      "edition": "web-f230f347ccf041a7 · 2026-12-27 · 0a8322ca6ebce47024cc572de45707265e7d523cebd4ec8bb995a81e9b4e6004",
+      "id": "source-ba287694b9fe8ab0979c39bf",
+      "locator": "https://ar5iv.labs.arxiv.org/html/2510.16558",
+      "policy": {
+        "attribution": "[2510.16558] Toward Understanding Security Issues in the Model Context Protocol Ecosystem · web-f230f347ccf041a7 · 2026-12-27 · 0a8322ca6ebce47024cc572de45707265e7d523cebd4ec8bb995a81e9b4e6004",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "[2510.16558] Toward Understanding Security Issues in the Model Context Protocol Ecosystem · web-f230f347ccf041a7 · 2026-12-27 · 0a8322ca6ebce47024cc572de45707265e7d523cebd4ec8bb995a81e9b4e6004",
+      "url": ""
+    },
+    {
+      "edition": "web-a631ce6c8971510e · 2026-12-27 · d4c7565364d22fb559b76cff66cc289e0b9a6773cd6f5d075909bf0d6d114cee",
+      "id": "source-996811c62abcf4d30467949d",
+      "locator": "https://www.anthropic.com/news/model-context-protocol",
+      "policy": {
+        "attribution": "Introducing the Model Context Protocol \\ Anthropic · web-a631ce6c8971510e · 2026-12-27 · d4c7565364d22fb559b76cff66cc289e0b9a6773cd6f5d075909bf0d6d114cee",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Introducing the Model Context Protocol \\ Anthropic · web-a631ce6c8971510e · 2026-12-27 · d4c7565364d22fb559b76cff66cc289e0b9a6773cd6f5d075909bf0d6d114cee",
+      "url": ""
+    },
+    {
+      "edition": "web-8f6219d10f26023c · 2026-12-27 · fb6dc130a0512553a624a4ca2968fa66950e42764a5b5a9681c035ea0781bb4d",
+      "id": "source-a62dd7d89b4a05f32d8e0e5c",
+      "locator": "https://techcrunch.com/2025/03/26/openai-adopts-rival-anthropics-standard-for-connecting-ai-models-to-data/",
+      "policy": {
+        "attribution": "OpenAI adopts rival Anthropic's standard for connecting AI models to data | TechCrunch · web-8f6219d10f26023c · 2026-12-27 · fb6dc130a0512553a624a4ca2968fa66950e42764a5b5a9681c035ea0781bb4d",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "OpenAI adopts rival Anthropic's standard for connecting AI models to data | TechCrunch · web-8f6219d10f26023c · 2026-12-27 · fb6dc130a0512553a624a4ca2968fa66950e42764a5b5a9681c035ea0781bb4d",
+      "url": ""
+    },
+    {
+      "edition": "web-1b64ccdc5c641bcd · 2026-12-27 · 766f2d0ccc4f019cdbb6eed739ca4315683522a5e09a8c492356fbdd8372e6d8",
+      "id": "source-739f8bfe974d66f74823539a",
+      "locator": "https://blog.modelcontextprotocol.io/posts/2026-07-28/",
+      "policy": {
+        "attribution": "The 2026-07-28 Specification | Model Context Protocol Blog · web-1b64ccdc5c641bcd · 2026-12-27 · 766f2d0ccc4f019cdbb6eed739ca4315683522a5e09a8c492356fbdd8372e6d8",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "The 2026-07-28 Specification | Model Context Protocol Blog · web-1b64ccdc5c641bcd · 2026-12-27 · 766f2d0ccc4f019cdbb6eed739ca4315683522a5e09a8c492356fbdd8372e6d8",
+      "url": ""
+    },
+    {
+      "edition": "PMC12927880 · 2026-12-27 · d92735ecfb43d55949a6e5076b70a852f058db16bc85540f345775455d5198a2",
+      "id": "source-816d9f601f617e32c5a69fd9",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12927880.1/PMC12927880.1.xml",
+      "policy": {
+        "attribution": "MCPmed: a call for Model Context Protocol-enabled bioinformatics web services for LLM-driven discovery · PMC12927880 · 2026-12-27 · d92735ecfb43d55949a6e5076b70a852f058db16bc85540f345775455d5198a2",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "MCPmed: a call for Model Context Protocol-enabled bioinformatics web services for LLM-driven discovery · PMC12927880 · 2026-12-27 · d92735ecfb43d55949a6e5076b70a852f058db16bc85540f345775455d5198a2",
+      "url": ""
+    },
+    {
+      "edition": "web-428b7ff73ac7935c · 2026-12-27 · 0c0658e45341b8f35bad730fb84cef8ce4d34cf6c6a6cc4eb878f4e6b249030d",
+      "id": "source-551b5b9751f3abc74fd73b9f",
+      "locator": "https://ar5iv.labs.arxiv.org/html/2603.22489",
+      "policy": {
+        "attribution": "[2603.22489] Model Context Protocol Threat Modeling and Analyzing Vulnerabilities to Prompt Injection with Tool Poisoning · web-428b7ff73ac7935c · 2026-12-27 · 0c0658e45341b8f35bad730fb84cef8ce4d34cf6c6a6cc4eb878f4e6b249030d",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "[2603.22489] Model Context Protocol Threat Modeling and Analyzing Vulnerabilities to Prompt Injection with Tool Poisoning · web-428b7ff73ac7935c · 2026-12-27 · 0c0658e45341b8f35bad730fb84cef8ce4d34cf6c6a6cc4eb878f4e6b249030d",
+      "url": ""
+    }
+  ],
+  "title": "Model Context Protocol",
+  "type": "Article"
+}
