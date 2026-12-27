@@ -1,0 +1,62 @@
+{
+  "texts": {
+    "e45eee87dfb02eb0a363a27654dc6f81b29565dbd0d4d9229b9c78feeb4c1009": [
+      [
+        203,
+        208,
+        "article-73f6587bf3db0c986127be53"
+      ]
+    ],
+    "6e6d598172fba233182e9ef2310e858a749e0ac067ff45be6adf41e30eab848b": [
+      [
+        1527,
+        1538,
+        "article-89501becea06330fd9206e8b"
+      ]
+    ],
+    "7ef0f2513b6cab71720e5c80b7964c86aa9d82f900a87dfb4e49be50325e895b": [
+      [
+        314,
+        319,
+        "article-c7c4646ec597ee4642225135"
+      ],
+      [
+        1143,
+        1151,
+        "article-076d35a96c70eaf127425d4d"
+      ]
+    ],
+    "8a4a18d8bef51637fdd783346f4691e5da15eee6d3446488032b597541f6a80a": [
+      [
+        1166,
+        1169,
+        "article-94afaefe8f75174da4a7caf2"
+      ]
+    ]
+  },
+  "refused": {
+    "e45eee87dfb02eb0a363a27654dc6f81b29565dbd0d4d9229b9c78feeb4c1009": [
+      [
+        78,
+        84,
+        "article-8d1de5039ca81e917114e264"
+      ]
+    ],
+    "bd59b3339ab92e3d6966751e6a4db6b7b3eb401501a24103973a469b9f248d56": [
+      [
+        517,
+        529,
+        "article-18b4f5d933e6965817dedc18"
+      ]
+    ]
+  },
+  "names": {
+    "title": "Dormance",
+    "proper": false,
+    "forms": [
+      "Dormance",
+      "dormances",
+      "vie ralentie"
+    ]
+  }
+}

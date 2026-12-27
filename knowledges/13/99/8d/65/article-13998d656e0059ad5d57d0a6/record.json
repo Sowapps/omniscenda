@@ -1,0 +1,238 @@
+{
+  "allowed": true,
+  "facts": [],
+  "id": "article-13998d656e0059ad5d57d0a6",
+  "kind": "subject",
+  "lang": "fr",
+  "lead": "La dormance est un état réversible dans lequel un être vivant, ou l'un de ses organes, suspend pour un temps sa croissance, son développement ou une grande partie de son activité. Une graine dormante ne germe pas, même dans des conditions favorables. Un bourgeon dormant ne reprend pas sa croissance à la première période douce, et un insecte en diapause interrompt son développement ou sa reproduction. L'organisme reste vivant, mais son métabolisme, c'est-à-dire l'ensemble de ses réactions chimiques, est généralement ralenti. Cet arrêt permet de traverser une saison ou un épisode défavorable. Il est réglé à la fois par des signaux internes, notamment des hormones, et par des signaux du milieu comme la température ou la durée du jour.",
+  "leadRefs": [
+    "source-6304fc89c248911dbe2a6dab",
+    "source-4c5f4ee97d2ca0c679345f00",
+    "source-9ce847db96608334d70f50ff",
+    "source-f2f600526aa10ed96d76ef49"
+  ],
+  "policy": {
+    "attribution": "Dormance",
+    "export": true,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "relations": [],
+  "revision": 1,
+  "sections": [
+    {
+      "heading": "Une stratégie répandue dans le vivant",
+      "refs": [
+        "source-6304fc89c248911dbe2a6dab",
+        "source-1830bb38a3d84680f976aad6"
+      ],
+      "text": "La dormance n'est pas propre aux plantes. Une synthèse publiée en 2021 dans Nature Communications rappelle qu'elle est apparue de nombreuses fois, de façon indépendante, au cours de l'histoire de la Terre. Elle y range des phénomènes très divers : la latence de certains virus, les spores des bactéries et des champignons, les kystes d'organismes unicellulaires, la diapause des insectes, l'estivation d'amphibiens, la torpeur d'oiseaux et l'hibernation de mammifères. Chez des marsupiaux, c'est l'embryon qui retarde son développement à un stade très précoce, celui du blastocyste.\n\nCes états ne sont pas identiques. Ils ont en commun de permettre à des individus de se disperser dans le temps. Les auteurs appellent « banque de graines », au sens large, la réserve d'individus inactifs ainsi formée, même lorsqu'il s'agit de microbes. Dans leur modèle, ces individus ne se reproduisent pas, mais leur mortalité est supposée bien plus faible que celle des individus actifs. Cette hypothèse est raisonnable pour beaucoup d'espèces, pas pour toutes. En étalant la reproduction sur une plus longue durée, la réserve réduit le risque que les individus succombent à des conditions défavorables.\n\nLa marmotte des Alpes illustre le cas des mammifères. Une étude parue en 2022 dans le Journal of Comparative Physiology B rappelle, d'après des travaux antérieurs, qu'elle hiberne pendant 6 à 7 mois. En torpeur profonde, phase où l'activité du corps est au plus bas, sa dépense d'énergie chute d'environ 95 %. Ce repos n'est pas continu : l'animal se réchauffe en moyenne tous les 12 jours, puis l'hibernation reprend. Il ne mange pas pendant cette période et vit de ses réserves.\n\nLes auteurs ont eux-mêmes examiné les organes de 89 marmottes sauvages, abattues en Suisse lors d'une campagne de régulation. Chez les adultes, la masse du corps augmentait de 68 % entre le printemps et l'automne. Entre la sortie d'hibernation, en avril, et juillet, la dépense d'énergie au repos s'élevait de 18 %, tandis que le tube digestif gagnait 51 % de masse et le foie 24 %. Cette dépense était corrélée à la masse des organes digestifs, mais aussi à celle de la graisse abdominale. Les auteurs en concluent que les organes de la digestion consomment beaucoup d'énergie. Selon eux, entretenir de grandes réserves de graisse a aussi un coût. Cette étude porte sur la préparation de l'hibernation, et non sur des mesures faites pendant celle-ci. Ses chiffres ne valent que pour cette espèce et ne décrivent ni la torpeur des oiseaux ni l'estivation des amphibiens."
+    },
+    {
+      "heading": "Dormance ou simple attente ?",
+      "refs": [
+        "source-4c5f4ee97d2ca0c679345f00",
+        "source-f2f600526aa10ed96d76ef49",
+        "source-8c96d77759778fecd6a488a2",
+        "source-9ce847db96608334d70f50ff"
+      ],
+      "text": "Toute absence de croissance n'est pas une dormance au sens strict. Pour les graines, le critère est l'incapacité de germer alors que les conditions sont favorables. Une graine non dormante peut elle aussi rester inerte, simplement parce que le milieu ne lui convient pas.\n\nChez les insectes, on distingue de même la quiescence et la diapause. La quiescence est une réponse immédiate à une contrainte du milieu. La diapause est anticipée : elle est commandée par des hormones et souvent programmée par la durée du jour. Un insecte en diapause garde un métabolisme bas même lorsque la température redevient propice au développement.\n\nLe vocabulaire varie toutefois selon les auteurs. En 1987, Lang définissait la dormance des plantes comme un arrêt temporaire de la croissance, ce qui englobe des situations où seul le mauvais temps retient le bourgeon. En 2007, Rohde et Bhalerao l'ont décrite comme l'incapacité de reprendre la croissance même dans des conditions favorables. Une même observation peut donc être appelée dormance dans un texte et non dans un autre."
+    },
+    {
+      "heading": "La dormance des graines",
+      "refs": [
+        "source-4c5f4ee97d2ca0c679345f00",
+        "source-1e115f9fc029df0ff33790eb"
+      ],
+      "text": "La dormance s'installe pendant la maturation de la graine, sur la plante mère. Elle atteint son maximum à la fin de cette phase : c'est la dormance primaire. Elle évite que toute la descendance germe en même temps dans un milieu imprévisible.\n\nLes spécialistes distinguent cinq classes, d'après l'état de l'embryon à la dispersion, les caractères physiques de la graine et ses réponses physiologiques. La dormance physiologique, liée aux réponses internes de la graine, est la plus étudiée ; elle est répandue chez les gymnospermes, groupe qui comprend les conifères, et chez les plantes à fleurs. La dormance physique est souvent liée à une enveloppe dure et imperméable, qui doit être percée ou abîmée. La dormance morphologique tient à l'état de développement de l'embryon. Les deux autres classes sont dites morphophysiologique et combinée ; leurs limites exactes ne sont pas détaillées ici.\n\nChez l'arabette des dames, petite plante qui sert de modèle aux biologistes, deux voies au moins lèvent la dormance primaire. La première est un temps de conservation au sec, appelé post-maturation. La seconde est la stratification, un séjour au froid ou au chaud de la graine gorgée d'eau.\n\nLa levée n'est pas toujours définitive. Si une graine humide rencontre durablement de mauvaises conditions, elle peut entrer de nouveau en dormance, dite alors secondaire. Une graine dormante peut absorber de l'eau, mais elle s'arrête avant la dernière phase d'absorption, celle qui accompagne la germination."
+    },
+    {
+      "heading": "Le repos hivernal des bourgeons",
+      "refs": [
+        "source-9ce847db96608334d70f50ff",
+        "source-5167d00155e17b5bbbd80886",
+        "source-8c96d77759778fecd6a488a2"
+      ],
+      "text": "Les arbres des régions tempérées et boréales forment des bourgeons qui passent l'hiver au repos. Depuis les travaux de Lang, en 1987, on décrit trois états selon l'origine du blocage.\n\nDans la paradormance, une autre partie de la plante freine le bourgeon. C'est le cas quand le bourgeon terminal empêche les bourgeons latéraux de pousser. Dans l'endodormance, le blocage est interne au bourgeon : il ne repart pas, même s'il fait doux, tant qu'il n'a pas reçu assez de froid. Dans l'écodormance, il a retrouvé la capacité de croître, mais le mauvais temps le retient encore. L'endodormance est celle qui répond le mieux à la définition stricte.\n\nLe raccourcissement des jours, les basses températures ou les deux déclenchent l'arrêt, selon les espèces. La quantité de froid nécessaire à la levée, appelée besoin en froid, dépend de l'espèce et même de la lignée génétique. Il faut ensuite de la chaleur pour que les arbres fruitiers tempérés fleurissent. Le froid peut ainsi jouer un double rôle : il contribue à installer le repos chez de nombreuses espèces, puis son accumulation y met fin."
+    },
+    {
+      "heading": "Les hormones végétales en jeu",
+      "refs": [
+        "source-4c5f4ee97d2ca0c679345f00",
+        "source-9ce847db96608334d70f50ff",
+        "source-5167d00155e17b5bbbd80886"
+      ],
+      "text": "Deux hormones végétales occupent une place centrale. L'acide abscissique favorise la dormance ; les gibbérellines favorisent surtout la reprise.\n\nDans les graines d'arabette, les mutants gravement privés d'acide abscissique n'ont aucune dormance. À l'inverse, ceux qui l'inactivent mal sont plus dormants. Un gène nommé DOG1, isolé en 2006, joue aussi un rôle majeur : les graines d'un mutant de ce gène germent sans temps de conservation au sec.\n\nDans les bourgeons, une synthèse de 2019 parue dans Frontiers in Plant Science décrit une évolution comparable. L'acide abscissique augmente généralement quand la dormance s'établit, puis diminue vers sa levée. Dans les bourgeons de vigne, sa teneur peut tripler au début du repos. Les gibbérellines suivent en général la tendance inverse. Le parallèle a ses limites : chez le cerisier, une étude de 2018 citée par cette synthèse n'a observé la baisse de l'acide abscissique qu'après l'entrée en écodormance, l'étape où seul le mauvais temps retient encore le bourgeon. D'autres mécanismes pourraient donc intervenir.\n\nLe froid agit aussi sur les échanges entre cellules. Les travaux sur les peupliers indiquent qu'il favorise la réouverture de fins canaux qui relient les cellules du bourgeon et qui étaient obstrués. Des signaux de croissance pourraient alors y circuler de nouveau."
+    },
+    {
+      "heading": "La diapause des insectes",
+      "refs": [
+        "source-f2f600526aa10ed96d76ef49",
+        "source-e082724caae3ab2793c321c4"
+      ],
+      "text": "Selon l'espèce, la diapause survient à un stade différent : l'embryon chez le ver à soie du mûrier, la larve chez une pyrale du maïs, la nymphe chez une mouche à viande, l'adulte chez le moustique Culex pipiens. En zone tempérée, elle a le plus souvent lieu en hiver. Il existe aussi des diapauses d'été, et le phénomène est bien documenté chez des espèces tropicales.\n\nEn climat tempéré, le raccourcissement des jours et la baisse des températures, à la fin de l'été et au début de l'automne, annoncent l'hiver. L'insecte s'y prépare. Une synthèse de 2013 parue dans Frontiers in Physiology rapporte que les femelles de Culex pipiens programmées pour la diapause passent du sang à une alimentation sucrée. Leurs réserves de graisse font plus que doubler par rapport à celles des femelles programmées pour un développement continu.\n\nChez le ver à soie du chêne de Chine, le cerveau commande la diapause de la nymphe. Les jours courts la déclenchent et la maintiennent. Les jours longs provoquent la libération d'une hormone du cerveau, qui stimule à son tour la production d'ecdysone ; transformée dans l'organisme en hormone de mue, celle-ci déclenche la métamorphose. Selon une synthèse de 2022 parue dans Frontiers in Physiology, une exposition d'environ deux mois à 5 °C peut également activer le cerveau de cette espèce, par un processus distinct.\n\nCe modèle ne vaut pas pour tous les insectes. Chez le ver à soie du mûrier, indique la même synthèse de 2022, la température pèse davantage que la durée du jour."
+    },
+    {
+      "heading": "Enjeux agricoles et réchauffement",
+      "refs": [
+        "source-1e115f9fc029df0ff33790eb",
+        "source-8c96d77759778fecd6a488a2"
+      ],
+      "text": "En agriculture, une dormance trop faible ou trop longue pose problème. La sélection de plantes qui lèvent toutes ensemble a réduit la dormance primaire de nombreuses cultures. Le revers est la germination sur pied : si la pluie survient avant la récolte, des graines mûres peu ou pas dormantes germent sur la plante. Une synthèse de 2021 consacrée au quinoa souligne ce problème, qui réduit les rendements. Elle note aussi un avantage : des graines qui germent facilement risquent moins de former dans le sol une réserve de repousses indésirables.\n\nPour les arbres fruitiers, la difficulté vient notamment des hivers trop doux. Une synthèse de 2025 parue dans l'International Journal of Molecular Sciences indique qu'un manque de froid peut retarder l'ouverture des bourgeons, la rendre irrégulière, réduire la floraison et nuire aux fruits.\n\nSelon cette même synthèse, le réchauffement peut avoir deux effets opposés en apparence. De nombreuses espèces ouvrent déjà leurs bourgeons ou fleurissent plus tôt, ce qui les expose davantage au gel. Là où le besoin en froid n'est plus satisfait, la reprise risque au contraire d'être tardive ou incomplète. Les espèces pour lesquelles il existe peu de variétés commerciales peu exigeantes en froid sont particulièrement concernées."
+    },
+    {
+      "heading": "Ce que l'on ignore encore",
+      "refs": [
+        "source-4c5f4ee97d2ca0c679345f00",
+        "source-5167d00155e17b5bbbd80886",
+        "source-e082724caae3ab2793c321c4",
+        "source-6304fc89c248911dbe2a6dab",
+        "source-f2f600526aa10ed96d76ef49"
+      ],
+      "text": "La première classification complète des dormances de graines, due à Nikolaeva, date de 1969. Malgré les progrès de la génétique, des points essentiels restent obscurs. Une synthèse de 2024 parue dans The Plant Cell constate que le mécanisme de l'équilibre entre acide abscissique et gibbérellines n'est pas élucidé. Elle se demande même s'il existe un interrupteur unique de la germination.\n\nPour les bourgeons, une synthèse de 2018 parue dans Frontiers in Plant Science jugeait encore fragmentaire la connaissance de la façon dont l'arbre perçoit le froid et en tient le compte. Pour les insectes, une synthèse de 2022 parue dans Frontiers in Physiology signalait que le lien entre l'horloge interne et les hormones restait très mal compris.\n\nLes mécanismes décrits ici ont été étudiés surtout chez quelques espèces, comme l'arabette, les peupliers ou certains insectes. Ils ne se transposent pas automatiquement aux autres. Enfin, les principes de la dormance ont été étendus aux cellules souches et à la persistance de tumeurs. Ce rapprochement ne suffit pas à montrer que les mécanismes soient les mêmes que dans une graine."
+    }
+  ],
+  "slug": "article-13998d656e0059ad5d57d0a6",
+  "sources": [
+    {
+      "edition": "PMC8355185 · 2026-12-27 · 7ffa3c719ecf1f21e40f1715829d4bf9246103b9bd4ad436a47f004fc8542628",
+      "id": "source-6304fc89c248911dbe2a6dab",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC8355185.1/PMC8355185.1.xml",
+      "policy": {
+        "attribution": "Principles of seed banks and the emergence of complexity from dormancy · PMC8355185 · 2026-12-27 · 7ffa3c719ecf1f21e40f1715829d4bf9246103b9bd4ad436a47f004fc8542628",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Principles of seed banks and the emergence of complexity from dormancy · PMC8355185 · 2026-12-27 · 7ffa3c719ecf1f21e40f1715829d4bf9246103b9bd4ad436a47f004fc8542628",
+      "url": ""
+    },
+    {
+      "edition": "PMC11062444 · 2026-12-27 · 8dbeafe20a53b5c3817d108b9ffee0d8a664752e87c3d8e0265f4e5169df7bc4",
+      "id": "source-4c5f4ee97d2ca0c679345f00",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11062444.1/PMC11062444.1.xml",
+      "policy": {
+        "attribution": "A commitment for life: Decades of unraveling the molecular mechanisms behind seed dormancy and germination · PMC11062444 · 2026-12-27 · 8dbeafe20a53b5c3817d108b9ffee0d8a664752e87c3d8e0265f4e5169df7bc4",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "A commitment for life: Decades of unraveling the molecular mechanisms behind seed dormancy and germination · PMC11062444 · 2026-12-27 · 8dbeafe20a53b5c3817d108b9ffee0d8a664752e87c3d8e0265f4e5169df7bc4",
+      "url": ""
+    },
+    {
+      "edition": "PMC6759871 · 2026-12-27 · cb749f2ccc0412ed1612f6af684db161ef7baee1ee427e040604997b0fee2355",
+      "id": "source-9ce847db96608334d70f50ff",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC6759871.1/PMC6759871.1.xml",
+      "policy": {
+        "attribution": "Hormonal Orchestration of Bud Dormancy Cycle in Deciduous Woody Perennials · PMC6759871 · 2026-12-27 · cb749f2ccc0412ed1612f6af684db161ef7baee1ee427e040604997b0fee2355",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Hormonal Orchestration of Bud Dormancy Cycle in Deciduous Woody Perennials · PMC6759871 · 2026-12-27 · cb749f2ccc0412ed1612f6af684db161ef7baee1ee427e040604997b0fee2355",
+      "url": ""
+    },
+    {
+      "edition": "PMC3717507 · 2026-12-27 · af2012c40b3815094f92ef39ab06cdeab08261e0b85f9007d49619d9d35b4ec8",
+      "id": "source-f2f600526aa10ed96d76ef49",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC3717507.1/PMC3717507.1.xml",
+      "policy": {
+        "attribution": "Insulin signaling and the regulation of insect diapause · PMC3717507 · 2026-12-27 · af2012c40b3815094f92ef39ab06cdeab08261e0b85f9007d49619d9d35b4ec8",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Insulin signaling and the regulation of insect diapause · PMC3717507 · 2026-12-27 · af2012c40b3815094f92ef39ab06cdeab08261e0b85f9007d49619d9d35b4ec8",
+      "url": ""
+    },
+    {
+      "edition": "PMC9852207 · 2026-12-27 · 5f7aeda413dff06d2cb9d31a73da8c787cd3a1d44e5155b9e84acebc7ca65ae7",
+      "id": "source-1830bb38a3d84680f976aad6",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC9852207.1/PMC9852207.1.xml",
+      "policy": {
+        "attribution": "Energy expenditure and body composition in a hibernator, the alpine marmot · PMC9852207 · 2026-12-27 · 5f7aeda413dff06d2cb9d31a73da8c787cd3a1d44e5155b9e84acebc7ca65ae7",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Energy expenditure and body composition in a hibernator, the alpine marmot · PMC9852207 · 2026-12-27 · 5f7aeda413dff06d2cb9d31a73da8c787cd3a1d44e5155b9e84acebc7ca65ae7",
+      "url": ""
+    },
+    {
+      "edition": "PMC11942119 · 2026-12-27 · 5550f1b6a7c1bdbf37ed8d3c1540425a6d40fedada6bd2019bf79b1b9fc43d7d",
+      "id": "source-8c96d77759778fecd6a488a2",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11942119.1/PMC11942119.1.xml",
+      "policy": {
+        "attribution": "Regulatory Mechanisms of Bud Dormancy: Environmental, Hormonal, and Genetic Perspectives · PMC11942119 · 2026-12-27 · 5550f1b6a7c1bdbf37ed8d3c1540425a6d40fedada6bd2019bf79b1b9fc43d7d",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Regulatory Mechanisms of Bud Dormancy: Environmental, Hormonal, and Genetic Perspectives · PMC11942119 · 2026-12-27 · 5550f1b6a7c1bdbf37ed8d3c1540425a6d40fedada6bd2019bf79b1b9fc43d7d",
+      "url": ""
+    },
+    {
+      "edition": "PMC7997350 · 2026-12-27 · 1f275d5c9829e26dad35901c8513204824f0674fe21826772b3540506475ebd9",
+      "id": "source-1e115f9fc029df0ff33790eb",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC7997350.1/PMC7997350.1.xml",
+      "policy": {
+        "attribution": "Seed Dormancy and Preharvest Sprouting in Quinoa (Chenopodium quinoa Willd) · PMC7997350 · 2026-12-27 · 1f275d5c9829e26dad35901c8513204824f0674fe21826772b3540506475ebd9",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Seed Dormancy and Preharvest Sprouting in Quinoa (Chenopodium quinoa Willd) · PMC7997350 · 2026-12-27 · 1f275d5c9829e26dad35901c8513204824f0674fe21826772b3540506475ebd9",
+      "url": ""
+    },
+    {
+      "edition": "PMC6146825 · 2026-12-27 · 341ae1dd334c87b2d7b14d68de82f5b513d0fe9f17a46ddf3684c511b383fbe1",
+      "id": "source-5167d00155e17b5bbbd80886",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC6146825.1/PMC6146825.1.xml",
+      "policy": {
+        "attribution": "Modulation of Dormancy and Growth Responses in Reproductive Buds of Temperate Trees · PMC6146825 · 2026-12-27 · 341ae1dd334c87b2d7b14d68de82f5b513d0fe9f17a46ddf3684c511b383fbe1",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Modulation of Dormancy and Growth Responses in Reproductive Buds of Temperate Trees · PMC6146825 · 2026-12-27 · 341ae1dd334c87b2d7b14d68de82f5b513d0fe9f17a46ddf3684c511b383fbe1",
+      "url": ""
+    },
+    {
+      "edition": "PMC9257128 · 2026-12-27 · 2b8e973330736598a839e207f3b2b028c38b752454edf6b40f5f58f6b50f8110",
+      "id": "source-e082724caae3ab2793c321c4",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC9257128.1/PMC9257128.1.xml",
+      "policy": {
+        "attribution": "Circadian and Neuroendocrine Basis of Photoperiodism Controlling Diapause in Insects and Mites: A Review · PMC9257128 · 2026-12-27 · 2b8e973330736598a839e207f3b2b028c38b752454edf6b40f5f58f6b50f8110",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Circadian and Neuroendocrine Basis of Photoperiodism Controlling Diapause in Insects and Mites: A Review · PMC9257128 · 2026-12-27 · 2b8e973330736598a839e207f3b2b028c38b752454edf6b40f5f58f6b50f8110",
+      "url": ""
+    }
+  ],
+  "title": "Dormance",
+  "type": "Article"
+}
