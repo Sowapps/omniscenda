@@ -1,0 +1,200 @@
+{
+  "allowed": true,
+  "facts": [],
+  "id": "article-32920eb3915ed3affaccb118",
+  "kind": "subject",
+  "lang": "fr",
+  "lead": "La vaccination est un acte médical de prévention qui consiste à administrer un vaccin pour protéger contre une maladie infectieuse avant d'y être exposé. Le vaccin s'appuie sur les défenses naturelles de l'organisme et l'entraîne à résister à une infection précise. L'Organisation mondiale de la santé (OMS) la présente comme un moyen simple, sûr et efficace de se protéger, tout en signalant que certaines personnes ne doivent pas recevoir certains vaccins ou doivent attendre avant de les recevoir. Selon un communiqué de l'OMS de 2024, il existe des vaccins contre plus de 30 maladies potentiellement mortelles. La vaccination se pratique aussi chez l'animal ; cet article porte sur la vaccination humaine et ne permet pas de conclure sur les vaccins vétérinaires.",
+  "leadRefs": [
+    "source-2e028122c9739722a2b1c8d8",
+    "source-f2825ade8fa55f903d3bd4d7"
+  ],
+  "policy": {
+    "attribution": "Vaccination",
+    "export": true,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "relations": [],
+  "revision": 1,
+  "sections": [
+    {
+      "heading": "Comment le vaccin prépare l'organisme",
+      "refs": [
+        "source-2e028122c9739722a2b1c8d8",
+        "source-17d83b53ff22d1697ee4dd17",
+        "source-a430f972fd0aea02bfb435d8"
+      ],
+      "text": "Un vaccin met le système immunitaire en présence d'antigènes, c'est-à-dire d'éléments que celui-ci peut reconnaître comme étrangers. L'organisme apprend alors à fabriquer des anticorps, des protéines de défense, comme il le ferait au contact de la maladie. Il produit aussi des cellules mémoire, qui persistent après cette première réponse. Si le même microbe se présente plus tard, elles permettent de fabriquer des anticorps plus vite et plus efficacement. Plusieurs doses sont parfois nécessaires pour obtenir des anticorps durables et former ces cellules mémoire.\n\nTous les vaccins n'ont pas le même contenu. Dans une page rédigée à la fin de 2020, l'OMS distingue trois grandes approches :\n\n- Certains vaccins utilisent un virus ou une bactérie entiers, tués ou affaiblis. Le vaccin contre la rougeole, les oreillons et la rubéole contient ainsi des virus vivants mais affaiblis.\n- D'autres ne contiennent que des parties du microbe, protéines ou sucres. Selon cette page, c'est le cas de la plupart des vaccins prévus pendant l'enfance, notamment contre la diphtérie, le tétanos et la coqueluche.\n- D'autres encore apportent seulement des instructions génétiques, sous forme d'ADN ou d'ARN messager. Les cellules s'en servent pour fabriquer une protéine que le système immunitaire apprend à reconnaître.\n\nUn virus sans danger peut aussi servir de transporteur : on y insère les instructions correspondant à certaines parties du microbe visé. Le vaccin contre Ebola cité par l'OMS repose sur ce procédé.\n\nL'OMS pose comme principe général que le vaccin ne provoque pas la maladie, mais déclenche une réponse proche de celle d'un premier contact avec le microbe. Elle signale toutefois que les vaccins vivants affaiblis peuvent ne pas convenir aux personnes dont le système immunitaire est affaibli. Cette présentation ne suffit pas à comparer l'efficacité ou les effets indésirables des différents vaccins.\n\nLa protection n'est pas immédiate. L'OMS souligne que, si l'on attend une épidémie pour se faire vacciner, le temps peut manquer pour que le vaccin agisse et pour recevoir toutes les doses recommandées. Elle indique aussi que recevoir plusieurs doses ne surcharge pas le système immunitaire, car les antigènes des vaccins ne représentent qu'une petite fraction de ce que le corps rencontre naturellement chaque jour."
+    },
+    {
+      "heading": "Se protéger et protéger les autres",
+      "refs": [
+        "source-2e028122c9739722a2b1c8d8",
+        "source-17d83b53ff22d1697ee4dd17",
+        "source-baa91049cd06ed73783b029c"
+      ],
+      "text": "La vaccination a deux buts principaux : protéger la personne vaccinée et protéger son entourage. Les nourrissons très jeunes, les personnes gravement malades ou celles qui ont certaines allergies ne peuvent pas toujours être vaccinés. Leur sécurité dépend donc en partie de la vaccination des autres.\n\nLorsque beaucoup de personnes sont vaccinées dans une population, le microbe circule plus difficilement : c'est l'immunité collective. Selon l'OMS, elle apporte une protection importante aux personnes qui ne peuvent pas être vaccinées, mais cette protection n'est pas complète. L'organisation précise aussi qu'aucun vaccin ne protège à 100 % : une personne vaccinée peut donc encore tomber malade.\n\nLes maladies visées peuvent être graves. L'OMS cite notamment la rougeole, la méningite, la pneumonie, le tétanos et la poliomyélite, qui peuvent entraîner un handicap et, pour beaucoup d'entre elles, la mort. Les conséquences dépendent de l'infection : la rougeole peut conduire à la cécité, à une encéphalite, c'est-à-dire une inflammation du cerveau, ou au décès ; la poliomyélite peut causer une paralysie irréversible. La rubéole est généralement bénigne chez l'enfant, mais une infection en début de grossesse peut provoquer la mort du fœtus ou des malformations."
+    },
+    {
+      "heading": "Administration et calendrier",
+      "refs": [
+        "source-2e028122c9739722a2b1c8d8",
+        "source-17d83b53ff22d1697ee4dd17",
+        "source-baa91049cd06ed73783b029c"
+      ],
+      "text": "La plupart des vaccins sont injectés. D'autres sont donnés par la bouche ou pulvérisés dans le nez.\n\nLa vaccination ne concerne pas seulement l'enfance : des vaccins sont prévus à différents âges, de la naissance à la vieillesse. Certains demandent plusieurs doses ou des rappels, c'est-à-dire de nouvelles doses administrées plus tard. Dans la plupart des pays, une carte ou un carnet de vaccination indique les doses reçues et la date des suivantes.\n\nTous les vaccins ne sont pas nécessaires partout. Quelques-uns sont réservés à un voyage, à une zone à risque ou à une profession exposée. Le nombre de doses peut également varier d'un pays à l'autre pour une même maladie. Ainsi, le vaccin contre les papillomavirus humains, des virus qui peuvent causer notamment le cancer du col de l'utérus, était proposé par les programmes nationaux de 162 pays en 2025, selon l'OMS. À la fin de cette année-là, 93 pays utilisaient un schéma à une seule dose. Dans le monde, plus de 85 % des filles de 9 à 14 ans vaccinées contre ces virus en 2025 suivaient un tel schéma. Ces chiffres décrivent des programmes nationaux et n'indiquent pas le nombre de doses prévu à d'autres âges.\n\nLes vaccins, les âges et les intervalles recommandés sont fixés par le calendrier de chaque pays, que cet article ne détaille pas."
+    },
+    {
+      "heading": "Contre-indications et effets indésirables",
+      "refs": [
+        "source-2e028122c9739722a2b1c8d8",
+        "source-935a65c51aff068f8a81d912"
+      ],
+      "text": "Selon l'OMS, presque tout le monde peut être vacciné. Certaines situations médicales conduisent toutefois à écarter un vaccin donné ou à le reporter. Une maladie grave et certaines allergies font partie des raisons pour lesquelles une personne peut ne pas être vaccinée. Ces facteurs changent souvent d'un vaccin à l'autre, et l'OMS renvoie la décision individuelle à un échange avec un professionnel de santé. Les contre-indications exactes de chaque vaccin relèvent des recommandations professionnelles et ne peuvent pas être déduites de ces principes généraux.\n\nDire que la vaccination est sûre ne signifie pas qu'elle est dépourvue d'effets indésirables. Selon l'OMS, un vaccin peut en provoquer, comme tout médicament. Ils sont le plus souvent mineurs et de courte durée, par exemple une douleur au bras ou une légère fièvre. Des effets plus graves sont possibles, mais l'organisation les dit extrêmement rares. La nature précise et la fréquence de ces effets doivent être examinées vaccin par vaccin ; cet article ne les chiffre pas et ne détaille pas les réactions allergiques graves."
+    },
+    {
+      "heading": "La question de l'autisme",
+      "refs": [
+        "source-7e62758a682645e7e595164e"
+      ],
+      "text": "Le lien supposé entre vaccins et autisme a fait l'objet de plusieurs examens par le Comité consultatif mondial de la sécurité vaccinale, un groupe d'experts de l'OMS. En novembre 2025, ce comité a évalué deux nouvelles revues systématiques, des travaux qui recensent et jugent méthodiquement les études publiées. Il a conclu, comme en 2002, 2004 et 2012, que les données de haute qualité indiquent que les vaccins ne causent pas l'autisme. Seuls les résultats de la première revue sont présentés ici.\n\nCette revue comptait 31 études originales et cinq méta-analyses, qui combinent les résultats de plusieurs études. Vingt de ces études, dont les plus rigoureuses, et les cinq méta-analyses n'ont trouvé aucun élément en faveur d'une association. Les onze autres évoquaient un lien possible, mais le comité a jugé leurs preuves très faibles et leur risque de biais élevé. Neuf d'entre elles provenaient d'un même groupe de recherche aux États-Unis.\n\nLa conclusion s'étend aux vaccins contenant du thiomersal, un conservateur à base de mercure, ou de l'aluminium, employé pour renforcer la réponse immunitaire. Le comité s'appuie aussi sur une grande étude de registres portant sur des enfants nés au Danemark entre 1997 et 2018. L'exposition précoce aux vaccins contenant de l'aluminium n'y était pas associée à la fréquence de survenue des 50 maladies chroniques étudiées, dont l'autisme. Ce travail porte sur ces maladies et ces vaccins ; il ne décrit pas tous les effets indésirables possibles."
+    },
+    {
+      "heading": "L'essor des programmes mondiaux",
+      "refs": [
+        "source-f2825ade8fa55f903d3bd4d7",
+        "source-baa91049cd06ed73783b029c"
+      ],
+      "text": "La vaccination a contribué à l'éradication de la variole, c'est-à-dire à sa disparition à l'échelle mondiale. L'invention des premiers vaccins est bien antérieure aux programmes décrits ici ; leur histoire scientifique n'est pas retracée dans cet article.\n\nL'accès s'est élargi avec le Programme élargi de vaccination, dont l'OMS a analysé les effets de 1974 à 2024. Lors de son lancement, moins de 5 % des nourrissons du monde avaient accès à la vaccination de routine. En 2000 a été créée Gavi, l'Alliance du Vaccin, un partenariat public-privé qui réunit notamment l'OMS, l'UNICEF et la Fondation Bill et Melinda Gates. Elle aide les pays les plus pauvres à étendre la vaccination et à introduire de nouveaux vaccins.\n\nLa poliomyélite est elle aussi visée par une éradication mondiale. Selon l'OMS, le virus sauvage ne restait endémique, c'est-à-dire présent en permanence, qu'en Afghanistan et au Pakistan dans son bilan portant sur 2025. Tant que la transmission s'y poursuit, le virus peut être réintroduit dans d'autres pays."
+    },
+    {
+      "heading": "Les vies sauvées selon l'OMS",
+      "refs": [
+        "source-f2825ade8fa55f903d3bd4d7"
+      ],
+      "text": "Une étude dirigée par l'OMS et annoncée en 2024 estime que la vaccination a sauvé 154 millions de vies en 50 ans, dont 101 millions de nourrissons. La vaccination contre la rougeole compte pour près de 94 millions de ces vies, soit la part la plus importante.\n\nIl s'agit d'une estimation et non d'un décompte de cas observés un par un. Elle porte sur 14 maladies, parmi lesquelles la diphtérie, le tétanos, la coqueluche, la rougeole, la poliomyélite et la tuberculose. L'OMS la juge prudente, car d'autres vaccins, comme celui contre les papillomavirus humains, n'ont pas été pris en compte. Elle rappelle également que les progrès sociaux, économiques et éducatifs ont participé à la baisse de la mortalité pendant cette période. L'amélioration de la survie ne peut donc pas être attribuée aux seuls vaccins."
+    },
+    {
+      "heading": "Une couverture encore inégale",
+      "refs": [
+        "source-baa91049cd06ed73783b029c",
+        "source-f2825ade8fa55f903d3bd4d7"
+      ],
+      "text": "La couverture vaccinale est la part d'une population visée qui a reçu un vaccin. En 2025, selon l'OMS, environ 85 % des nourrissons du monde, soit 110 millions, ont reçu trois doses du vaccin contre la diphtérie, le tétanos et la coqueluche. Cet indicateur sert de repère mondial. L'OMS juge la couverture stable depuis 2024, mais s'inquiète des progrès vers les objectifs fixés pour 2030.\n\nLes moyennes masquent de forts écarts, et les pays à faible revenu sont en retard. Pour l'hépatite B, une infection virale du foie, 43 % des nouveau-nés du monde ont reçu une dose dans les 24 heures suivant la naissance. Cette part atteignait 77 % dans la région OMS du Pacifique occidental, contre 11 % dans la région africaine.\n\nLa situation varie aussi selon les vaccins. À la fin de 2025, 84 % des enfants avaient reçu une première dose contre la rougeole avant leur deuxième anniversaire, et 77 % avaient reçu deux doses. Pour les papillomavirus humains, la couverture mondiale des filles par une première dose était estimée à 33 %, contre 17 % en 2019 ; l'objectif est de 90 % d'ici 2030."
+    }
+  ],
+  "slug": "article-32920eb3915ed3affaccb118",
+  "sources": [
+    {
+      "edition": "web-499d3c31e14aaa09 · 2026-12-27 · 2b70c8538b7d33381444e732bcbb39164fd442b35a9254786cb0cc963d157864",
+      "id": "source-2e028122c9739722a2b1c8d8",
+      "locator": "https://www.who.int/news-room/questions-and-answers/item/vaccines-and-immunization-what-is-vaccination",
+      "policy": {
+        "attribution": "Vaccines and immunization: What is vaccination? · web-499d3c31e14aaa09 · 2026-12-27 · 2b70c8538b7d33381444e732bcbb39164fd442b35a9254786cb0cc963d157864",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Vaccines and immunization: What is vaccination? · web-499d3c31e14aaa09 · 2026-12-27 · 2b70c8538b7d33381444e732bcbb39164fd442b35a9254786cb0cc963d157864",
+      "url": ""
+    },
+    {
+      "edition": "web-14f523d5f21ddd41 · 2026-12-27 · 896946afe4ef434ceb52299fb491551633bcf82efc5dbfa3b7f7a60545672324",
+      "id": "source-f2825ade8fa55f903d3bd4d7",
+      "locator": "https://www.who.int/news/item/24-04-2024-global-immunization-efforts-have-saved-at-least-154-million-lives-over-the-past-50-years",
+      "policy": {
+        "attribution": "Global immunization efforts have saved at least 154 million lives over the past 50 years · web-14f523d5f21ddd41 · 2026-12-27 · 896946afe4ef434ceb52299fb491551633bcf82efc5dbfa3b7f7a60545672324",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Global immunization efforts have saved at least 154 million lives over the past 50 years · web-14f523d5f21ddd41 · 2026-12-27 · 896946afe4ef434ceb52299fb491551633bcf82efc5dbfa3b7f7a60545672324",
+      "url": ""
+    },
+    {
+      "edition": "web-a092f2d0ba99166e · 2026-12-27 · 31887e9247e8284e2442f181870d0b7a3d31a08d25e007b5cec0937613bd1eb7",
+      "id": "source-17d83b53ff22d1697ee4dd17",
+      "locator": "https://www.who.int/news-room/feature-stories/detail/how-do-vaccines-work",
+      "policy": {
+        "attribution": "How do vaccines work? · web-a092f2d0ba99166e · 2026-12-27 · 31887e9247e8284e2442f181870d0b7a3d31a08d25e007b5cec0937613bd1eb7",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "How do vaccines work? · web-a092f2d0ba99166e · 2026-12-27 · 31887e9247e8284e2442f181870d0b7a3d31a08d25e007b5cec0937613bd1eb7",
+      "url": ""
+    },
+    {
+      "edition": "web-0e75e66ed9d5c30e · 2026-12-27 · 549f61be75e4f84f749c7cdd5ede547fe2cd321f7b7be774affaa69de98e70bd",
+      "id": "source-a430f972fd0aea02bfb435d8",
+      "locator": "https://www.who.int/news-room/feature-stories/detail/the-race-for-a-covid-19-vaccine-explained",
+      "policy": {
+        "attribution": "The different types of COVID-19 vaccines · web-0e75e66ed9d5c30e · 2026-12-27 · 549f61be75e4f84f749c7cdd5ede547fe2cd321f7b7be774affaa69de98e70bd",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "The different types of COVID-19 vaccines · web-0e75e66ed9d5c30e · 2026-12-27 · 549f61be75e4f84f749c7cdd5ede547fe2cd321f7b7be774affaa69de98e70bd",
+      "url": ""
+    },
+    {
+      "edition": "web-00fa2edcf379313b · 2026-12-27 · 528cd1a832ebfb34a4918fc5b81c30b7bbcc62debaa518d12ef4090ebb35b5fd",
+      "id": "source-baa91049cd06ed73783b029c",
+      "locator": "https://www.who.int/vietnam/news/fact-sheets/detail/immunization-coverage",
+      "policy": {
+        "attribution": "Immunization coverage · web-00fa2edcf379313b · 2026-12-27 · 528cd1a832ebfb34a4918fc5b81c30b7bbcc62debaa518d12ef4090ebb35b5fd",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Immunization coverage · web-00fa2edcf379313b · 2026-12-27 · 528cd1a832ebfb34a4918fc5b81c30b7bbcc62debaa518d12ef4090ebb35b5fd",
+      "url": ""
+    },
+    {
+      "edition": "web-540ef82b6551c766 · 2026-12-27 · 571590056683e59fb3386a1b0a96876b3111948c5bc0847b7f590f55210b0e3f",
+      "id": "source-935a65c51aff068f8a81d912",
+      "locator": "https://www.who.int/news-room/questions-and-answers/item/vaccines-and-immunization-vaccine-safety",
+      "policy": {
+        "attribution": "Vaccines and immunization: Vaccine safety · web-540ef82b6551c766 · 2026-12-27 · 571590056683e59fb3386a1b0a96876b3111948c5bc0847b7f590f55210b0e3f",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Vaccines and immunization: Vaccine safety · web-540ef82b6551c766 · 2026-12-27 · 571590056683e59fb3386a1b0a96876b3111948c5bc0847b7f590f55210b0e3f",
+      "url": ""
+    },
+    {
+      "edition": "web-8e353b5d6609b017 · 2026-12-27 · 7dc8bca2180e977a21bfd6fc04bd42708b4666d09a6d682fe89a50950e6a377f",
+      "id": "source-7e62758a682645e7e595164e",
+      "locator": "https://www.who.int/philippines/news/detail-global/11-12-2025-statement-gacvs-vaccines-autism",
+      "policy": {
+        "attribution": "Statement of the WHO Global Advisory Committee on Vaccine Safety (GACVS) on vaccines and autism · web-8e353b5d6609b017 · 2026-12-27 · 7dc8bca2180e977a21bfd6fc04bd42708b4666d09a6d682fe89a50950e6a377f",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Statement of the WHO Global Advisory Committee on Vaccine Safety (GACVS) on vaccines and autism · web-8e353b5d6609b017 · 2026-12-27 · 7dc8bca2180e977a21bfd6fc04bd42708b4666d09a6d682fe89a50950e6a377f",
+      "url": ""
+    }
+  ],
+  "title": "Vaccination",
+  "type": "Article"
+}

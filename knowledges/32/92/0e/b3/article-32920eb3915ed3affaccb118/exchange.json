@@ -1,0 +1,22 @@
+{
+  "clinical": true,
+  "meaning": "Acte médical de prévention consistant à administrer un vaccin à une personne ou à un animal pour le protéger contre une maladie infectieuse.",
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "medecine/prevention",
+  "alias": "vaccination",
+  "filename": "article-32920eb3915ed3affaccb118.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "f5751397299f17e0f351dc9809f12ee20e6261a03d472545bfd4f52ab7e7b1e4",
+    "layout.json": "b661d93cf2571a6dbbe1a6fb71d74922211720043bf293fec7d8f525c15d33be",
+    "links.json": "c31018efdac08a2724087083faf9cc7f6c0732fe6e6058d825f0c39855ec6539",
+    "record.json": "7540b9607def284918eca028fa8ad5e19c1be62bd39ee2afcfebbe5dc7d61777"
+  }
+}
