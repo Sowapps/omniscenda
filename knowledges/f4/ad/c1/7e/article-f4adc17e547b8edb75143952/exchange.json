@@ -1,7 +1,8 @@
 {
+  "clinical": false,
   "format": 1,
   "origin": "forge",
-  "revision": 3,
+  "revision": 4,
   "group": "architecture/batiments-et-tours",
   "alias": "willis-tower",
   "filename": "willis-tower.json",
@@ -10,14 +11,14 @@
     "versions",
     "history"
   ],
-  "status": "to-complete",
+  "status": "published",
   "files": {
-    "history.json": "4f91260c7fd65ce915501b519d376e98dc6badb28531e76593518e1e2ee4bb59",
-    "layout.json": "f95d7a2c780db9c8f34d6e6e4875a8e983f5747dbebd2a64bd1a74e60619a290",
+    "history.json": "2417278ff45d141c3885ee53c131135d9acce204dd9e96c76388dc1347a75599",
+    "layout.json": "002f259c6d8d1f4f1ab16e47860b1392d326b3ee7dad45773e2bde9c5cbe61ea",
     "links.json": "50bb744d3ba221ab5bc83bced790b29aacb1f756c35cc06423767ffe3fd8f887",
-    "record.json": "ae3c84086be8c3daa20df7751b2e64e128dd4c43aab1e4b740b1600b9e3a8376",
+    "record.json": "4c07131ff789ce37bfa45b1d0a4b0f5554095403c1771174ec009c304ad07b2e",
     "revisions/1/record.json": "b23026dbeb8c162f480e27eae66454f2ef3c192323dab97802c34c3c790651d5",
-    "revisions/2/record.json": "e267a5c87a9d652f1337ec678b83bdeb6ac5181ec3d37bccd9221191678187ac"
-  },
-  "reason": "short"
+    "revisions/2/record.json": "e267a5c87a9d652f1337ec678b83bdeb6ac5181ec3d37bccd9221191678187ac",
+    "revisions/3/record.json": "ae3c84086be8c3daa20df7751b2e64e128dd4c43aab1e4b740b1600b9e3a8376"
+  }
 }
