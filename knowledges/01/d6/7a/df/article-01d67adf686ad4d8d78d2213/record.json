@@ -1,0 +1,266 @@
+{
+  "allowed": true,
+  "facts": [],
+  "id": "article-01d67adf686ad4d8d78d2213",
+  "kind": "subject",
+  "lang": "fr",
+  "lead": "L'apprentissage profond (en anglais deep learning) est un ensemble de méthodes d'apprentissage automatique, branche de l'intelligence artificielle où un programme apprend à partir de données sans que toutes ses règles soient écrites à l'avance. Il repose sur des réseaux de neurones artificiels, des modèles de calcul formés de plusieurs couches successives et entraînés sur de grandes quantités de données. Il sert notamment à la vision par ordinateur et au traitement automatique des langues. Des modèles à plusieurs couches existent au moins depuis les années 1960, mais ils n'ont attiré une large attention qu'au XXIe siècle, en surpassant d'autres méthodes dans de nombreuses applications. Leurs résultats dépendent beaucoup des données et des moyens de calcul disponibles, et leurs décisions peuvent être difficiles à interpréter.",
+  "leadRefs": [
+    "source-c04f8c30b0e4350209a97605",
+    "source-1239ced931234164ab0a5073",
+    "source-366f7e27d4946ba665f57dca",
+    "source-92fa4446dae0cf4b2ac295f3",
+    "source-be813c8ca3857622b312c286"
+  ],
+  "policy": {
+    "attribution": "Apprentissage profond",
+    "export": true,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "relations": [],
+  "revision": 1,
+  "sections": [
+    {
+      "heading": "Des neurones artificiels en couches",
+      "refs": [
+        "source-1239ced931234164ab0a5073",
+        "source-c04f8c30b0e4350209a97605",
+        "source-92fa4446dae0cf4b2ac295f3",
+        "source-366f7e27d4946ba665f57dca"
+      ],
+      "text": "Un neurone artificiel est une petite opération de calcul. Il reçoit des nombres, leur attribue plus ou moins d'importance au moyen de coefficients appelés poids, en fait la somme et produit un résultat. Le nom vient d'une analogie avec le cerveau : les connexions du réseau peuvent être renforcées ou affaiblies, un peu comme des synapses. Il s'agit d'une inspiration, et non d'une copie du cerveau.\n\nLes neurones sont rangés en couches. La première reçoit les données, par exemple une image, et la dernière fournit la réponse. Les couches intermédiaires sont dites cachées. Une fonction dite d'activation, appliquée après les couches dotées de poids, rend non linéaire le passage de l'entrée à la sortie : le résultat n'est plus une simple somme pondérée des données de départ. Le réseau peut ainsi apprendre des relations plus complexes.\n\nL'adjectif « profond » renvoie à la longueur de cette chaîne de calculs. La synthèse historique de Jürgen Schmidhuber, un rapport de l'institut IDSIA, distingue les systèmes profonds des systèmes peu profonds par la longueur des enchaînements de causes et d'effets que l'apprentissage peut modifier. En France, le terme « apprentissage profond » est recommandé officiellement depuis sa publication au Journal officiel du 9 décembre 2018."
+    },
+    {
+      "heading": "L'entraînement du réseau",
+      "refs": [
+        "source-92fa4446dae0cf4b2ac295f3",
+        "source-366f7e27d4946ba665f57dca"
+      ],
+      "text": "Entraîner un réseau consiste à régler ses poids. Dans le cas le plus courant, le réseau traite des exemples, puis une fonction mesure l'écart entre ses réponses et les réponses attendues. Un calcul appelé rétropropagation part de la dernière couche et remonte vers la première pour déterminer comment chaque poids influe sur l'erreur. Cette indication, le gradient, sert à corriger un peu chaque poids. L'opération est répétée de nombreuses fois.\n\nCette méthode se heurte à une difficulté propre aux réseaux profonds. En remontant les couches, le gradient peut devenir si petit que les premières couches n'apprennent presque plus : c'est la disparition du gradient. Il peut aussi croître démesurément. Une revue publiée en 2021 dans le Journal of Big Data cite plusieurs remèdes à la disparition du gradient, dont certaines fonctions d'activation, la normalisation des valeurs qui circulent dans le réseau et un matériel plus rapide.\n\nOn distingue plusieurs situations d'apprentissage. Il est supervisé lorsque chaque exemple est accompagné de la bonne réponse, appelée étiquette. Il est non supervisé lorsque le modèle cherche des structures dans des données sans étiquettes, et semi-supervisé lorsque seule une partie des données est étiquetée. Dans l'apprentissage par renforcement, aucun professeur ne donne la réponse : le système est guidé par une récompense. Selon la revue de 2021, beaucoup de modèles relevaient alors de l'apprentissage supervisé."
+    },
+    {
+      "heading": "Les grandes familles de réseaux",
+      "refs": [
+        "source-366f7e27d4946ba665f57dca",
+        "source-92fa4446dae0cf4b2ac295f3",
+        "source-31fa6344a544bb800d07d65c",
+        "source-be813c8ca3857622b312c286",
+        "source-8ca19ea347d35ea842a4bd0c"
+      ],
+      "text": "Les réseaux convolutifs sont très utilisés pour les images. Ils appliquent un même jeu de poids à différents endroits de l'entrée, ce qui permet de repérer un motif où qu'il se trouve. Des étapes de réduction condensent ensuite l'information. La revue de 2021 les présentait comme le type de réseau profond le plus employé.\n\nLes réseaux récurrents traitent des suites, comme les mots d'une phrase. À chaque étape, ils combinent l'élément lu avec un état issu de l'étape précédente. Une variante de 1995, appelée LSTM, a été conçue pour des problèmes où des informations très éloignées dans la suite doivent être reliées. Ce traitement pas à pas limite cependant les calculs simultanés.\n\nLe Transformer, proposé en 2017 dans l'article « Attention Is All You Need », abandonne la récurrence et la convolution. Il utilise un mécanisme d'attention, qui met directement en relation les éléments d'une suite, même éloignés. Ses auteurs ont rapporté une meilleure qualité sur deux tâches de traduction automatique et un entraînement nettement plus court. Leur grand modèle a été entraîné en 3,5 jours sur huit processeurs graphiques, des puces capables d'effectuer beaucoup de calculs en parallèle. L'étude « Counting Carbon », une enquête postérieure sur les émissions de carbone de l'apprentissage automatique, notait qu'au moment de sa rédaction cette architecture gagnait en popularité, surtout pour le traitement des langues, mais aussi pour plusieurs tâches de vision.\n\nD'autres familles existent. Les auto-encodeurs et les réseaux antagonistes génératifs, par exemple, ont été employés en apprentissage non supervisé, notamment pour résumer des données complexes ou les regrouper."
+    },
+    {
+      "heading": "Une histoire de plusieurs décennies",
+      "refs": [
+        "source-366f7e27d4946ba665f57dca",
+        "source-309631cf59a7c0d96258e0e3",
+        "source-d12b6945cc44186585df0b1e",
+        "source-92fa4446dae0cf4b2ac295f3",
+        "source-8bff48b9cdffd07e118d987f",
+        "source-1239ced931234164ab0a5073"
+      ],
+      "text": "Selon la synthèse de Schmidhuber, les premiers systèmes d'apprentissage profond seraient des réseaux dits GMDH, apparus à partir de 1965. L'auteur précise que cette priorité vaut à sa connaissance. En 1979, le Néocognitron de Fukushima possédait déjà une architecture proche des réseaux convolutifs ultérieurs, mais ses poids n'étaient pas réglés par rétropropagation supervisée. Cette dernière méthode, élaborée dans les années 1960 et 1970, a été appliquée aux réseaux de neurones en 1981, puis aux réseaux convolutifs en 1989.\n\nÀ la fin des années 1980, l'entraînement de réseaux à nombreuses couches se révélait difficile en pratique. En 1991, le mémoire de Hochreiter en a identifié une raison majeure : la disparition ou l'explosion des gradients. Des progrès sont venus d'un préapprentissage non supervisé, notamment en 1991 et en 2006, puis de l'emploi de processeurs graphiques. À partir de 2009, des réseaux profonds supervisés ont remporté de nombreux concours de reconnaissance de formes.\n\nUn résultat marquant concerne ImageNet, une vaste collection d'images classées. Un réseau convolutif connu sous le nom d'AlexNet a été mis au point en 2012 et présenté à la conférence NeurIPS. Il comptait 60 millions de paramètres. L'article de ses auteurs rapporte des essais menés sur les données d'une édition antérieure du concours ImageNet, celle de 2010 : 1,3 million d'images d'entraînement, réparties en 1000 catégories. Sur les données de test, sa première réponse était fausse dans 39,7 % des cas ; la bonne catégorie manquait parmi ses cinq premières réponses dans 18,9 % des cas. Ses auteurs jugeaient ces taux bien meilleurs que les précédents. Une version combinant sept réseaux de ce type a par ailleurs remporté l'édition 2012 du concours. La revue de 2021 voit dans AlexNet le début d'une nouvelle période de recherche sur les applications des réseaux convolutifs.\n\nEn 2024, John Hopfield et Geoffrey Hinton ont reçu le prix Nobel de physique pour des découvertes et inventions fondamentales qui permettent l'apprentissage automatique avec des réseaux de neurones artificiels. Le premier avait mis au point avec ses collègues, au début des années 1980, un réseau capable de retrouver des motifs mémorisés ; le second en avait tiré, avec ses propres collègues, la machine de Boltzmann, dotée de couches cachées."
+    },
+    {
+      "heading": "Usages et exemple médical",
+      "refs": [
+        "source-c04f8c30b0e4350209a97605",
+        "source-92fa4446dae0cf4b2ac295f3",
+        "source-a6f8747bfb3a766d3db045b9"
+      ],
+      "text": "L'apprentissage profond sert à interpréter des images, des vidéos, des sons et la parole, ainsi qu'à traiter des textes. La revue de 2021 mentionne aussi la cybersécurité, la bio-informatique, la robotique et le traitement de l'information médicale. Elle affirme qu'il y a dépassé des méthodes d'apprentissage automatique plus anciennes, et qu'il égale ou dépasse des performances humaines dans plusieurs tâches complexes. Un tel résultat vaut pour la tâche évaluée : il ne signifie pas que le système possède une compréhension générale.\n\nL'imagerie des accidents vasculaires cérébraux montre l'écart entre une bonne performance et un usage courant. Une revue systématique publiée en 2025 dans Cureus rapporte que des réseaux convolutifs détectaient les lésions ischémiques, dues à un défaut d'irrigation du cerveau, avec une exactitude de 83 à 86 %. L'exactitude est la part de réponses correctes ; à elle seule, elle ne dit pas combien de lésions sont manquées. La revue relève surtout que la validation externe, c'est-à-dire la vérification sur des données d'une autre origine, restait limitée. Ses auteurs voient dans l'intelligence artificielle une aide aux cliniciens, et non un remplacement."
+    },
+    {
+      "heading": "Fragilités des modèles",
+      "refs": [
+        "source-92fa4446dae0cf4b2ac295f3",
+        "source-309631cf59a7c0d96258e0e3",
+        "source-a6f8747bfb3a766d3db045b9",
+        "source-1239ced931234164ab0a5073"
+      ],
+      "text": "Un réseau profond a généralement besoin de beaucoup d'exemples, de préférence étiquetés. Cette exigence pèse dans les domaines où les données sont rares, comme la santé. Deux réponses sont courantes : réutiliser un modèle déjà entraîné sur une autre collection, ce qu'on nomme apprentissage par transfert, ou créer des variantes des exemples disponibles, ce qu'on nomme augmentation de données.\n\nUn autre risque est le surapprentissage : le modèle s'ajuste trop étroitement à ses exemples et réussit moins bien sur des cas nouveaux. Les auteurs d'AlexNet ont ainsi employé une technique particulière pour le réduire. La revue de 2021 cite également les données déséquilibrées, où certaines catégories sont bien moins représentées que d'autres, et l'oubli catastrophique, c'est-à-dire la perte d'acquis lors d'un nouvel apprentissage. Elle signale enfin que de petits changements dans les réglages choisis avant l'entraînement peuvent modifier les performances d'un réseau convolutif.\n\nL'interprétation des décisions reste une autre difficulté, car le résultat naît d'un très grand nombre de poids et non d'une règle lisible. Des outils cherchent à relier une réponse aux éléments de l'entrée qui l'ont influencée. Dans la revue de 2025 sur l'imagerie des accidents vasculaires cérébraux, seules quelques études y avaient recours.\n\nLes inquiétudes dépassent la technique. En 2024, Geoffrey Hinton disait craindre que des systèmes plus intelligents que les humains n'échappent à leur contrôle. Il s'agit de son avis sur un risque futur, et non d'un fait observé."
+    },
+    {
+      "heading": "Calcul, énergie et accès",
+      "refs": [
+        "source-be813c8ca3857622b312c286",
+        "source-8ca19ea347d35ea842a4bd0c"
+      ],
+      "text": "L'entraînement mobilise souvent des processeurs spécialisés, qui consomment de l'électricité. Une étude de 2019 sur le traitement automatique des langues, « Energy and Policy Considerations for Deep Learning in NLP », jugeait substantielles les émissions de carbone, estimées de façon approximative, de l'entraînement de plusieurs modèles alors récents, dont le modèle de langue BERT. Elle soulignait que la mise au point d'un nouveau modèle coûte bien plus qu'un seul entraînement, car il faut recommencer pour essayer différents réglages. Le prix du matériel limitait aussi l'accès des chercheurs. Ses auteurs recommandaient un accès équitable au calcul et la priorité à des modèles et matériels plus économes.\n\nLes écarts entre modèles sont considérables. L'étude « Counting Carbon », diffusée sur arXiv après celle de 2019, a examiné 95 modèles de traitement des langues et de vision. Les temps de calcul cumulés sur les processeurs allaient d'environ 15 minutes à plus de 400 000 heures, avec une médiane de 72 heures : la moitié des modèles se situait donc à ce niveau ou en dessous. Pour 61 d'entre eux, la principale source d'énergie était fortement émettrice, comme le charbon ou le gaz ; pour 34, elle l'était peu, comme l'hydroélectricité ou le nucléaire.\n\nÀ consommation comparable, les modèles entraînés à l'hydroélectricité émettaient environ cent fois moins que ceux qui dépendaient du charbon ou du gaz. Le lieu et la durée de l'entraînement comptent donc beaucoup. Ces chiffres portent sur l'entraînement des modèles étudiés et ne décrivent pas nécessairement les pratiques actuelles. Ils ne permettent pas non plus de connaître l'empreinte totale de l'apprentissage profond, qui comprend aussi la fabrication du matériel et l'utilisation quotidienne des modèles."
+    }
+  ],
+  "slug": "article-01d67adf686ad4d8d78d2213",
+  "sources": [
+    {
+      "edition": "web-6782920dde95220b · 2026-12-27 · fb90edaac2f250a457caf95525983eb73775ab46171650ae5d5864c7547dff63",
+      "id": "source-c04f8c30b0e4350209a97605",
+      "locator": "https://vitrinelinguistique.oqlf.gouv.qc.ca/fiche-gdt/fiche/26532876/apprentissage-profond",
+      "policy": {
+        "attribution": "apprentissage profond | GDT · web-6782920dde95220b · 2026-12-27 · fb90edaac2f250a457caf95525983eb73775ab46171650ae5d5864c7547dff63",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "apprentissage profond | GDT · web-6782920dde95220b · 2026-12-27 · fb90edaac2f250a457caf95525983eb73775ab46171650ae5d5864c7547dff63",
+      "url": ""
+    },
+    {
+      "edition": "web-9740dedc22f07c28 · 2026-12-27 · 81195de0ccb734e09c62dfc6b2f4c216f5baeff527361792084a4d489ff02422",
+      "id": "source-1239ced931234164ab0a5073",
+      "locator": "https://www.scientificamerican.com/article/nobel-prize-in-physics-awarded-for-breakthroughs-in-machine-learning/",
+      "policy": {
+        "attribution": "Nobel Prize in Physics Awarded for Breakthroughs in Machine Learning | Scientific American · web-9740dedc22f07c28 · 2026-12-27 · 81195de0ccb734e09c62dfc6b2f4c216f5baeff527361792084a4d489ff02422",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Nobel Prize in Physics Awarded for Breakthroughs in Machine Learning | Scientific American · web-9740dedc22f07c28 · 2026-12-27 · 81195de0ccb734e09c62dfc6b2f4c216f5baeff527361792084a4d489ff02422",
+      "url": ""
+    },
+    {
+      "edition": "web-1013b30744647183 · 2026-12-27 · 849cea67ef46c948152c33265a0038620f38df9c012140306a04c01e1d332b58",
+      "id": "source-366f7e27d4946ba665f57dca",
+      "locator": "https://ar5iv.labs.arxiv.org/html/1404.7828",
+      "policy": {
+        "attribution": "[1404.7828] Deep Learning in Neural Networks: An Overview Technical Report IDSIA-03-14 / arXiv:1404.7828 v4 [cs.NE] (88 pages, 888 references) · web-1013b30744647183 · 2026-12-27 · 849cea67ef46c948152c33265a0038620f38df9c012140306a04c01e1d332b58",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "[1404.7828] Deep Learning in Neural Networks: An Overview Technical Report IDSIA-03-14 / arXiv:1404.7828 v4 [cs.NE] (88 pages, 888 references) · web-1013b30744647183 · 2026-12-27 · 849cea67ef46c948152c33265a0038620f38df9c012140306a04c01e1d332b58",
+      "url": ""
+    },
+    {
+      "edition": "PMC8010506 · 2026-12-27 · 24a1bf1f7a3d7493f046f5e8a054e3d60df956fc11d01b0ccef7631cafb57253",
+      "id": "source-92fa4446dae0cf4b2ac295f3",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC8010506.1/PMC8010506.1.xml",
+      "policy": {
+        "attribution": "Review of deep learning: concepts, CNN architectures, challenges, applications, future directions · PMC8010506 · 2026-12-27 · 24a1bf1f7a3d7493f046f5e8a054e3d60df956fc11d01b0ccef7631cafb57253",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Review of deep learning: concepts, CNN architectures, challenges, applications, future directions · PMC8010506 · 2026-12-27 · 24a1bf1f7a3d7493f046f5e8a054e3d60df956fc11d01b0ccef7631cafb57253",
+      "url": ""
+    },
+    {
+      "edition": "web-723cd1f92a896e7e · 2026-12-27 · d4fdffa63b50ba3b383914ee4ca1c1c44b831d5d228f305607800e9575013c98",
+      "id": "source-be813c8ca3857622b312c286",
+      "locator": "https://ar5iv.labs.arxiv.org/html/1906.02243",
+      "policy": {
+        "attribution": "[1906.02243] Energy and Policy Considerations for Deep Learning in NLP · web-723cd1f92a896e7e · 2026-12-27 · d4fdffa63b50ba3b383914ee4ca1c1c44b831d5d228f305607800e9575013c98",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "[1906.02243] Energy and Policy Considerations for Deep Learning in NLP · web-723cd1f92a896e7e · 2026-12-27 · d4fdffa63b50ba3b383914ee4ca1c1c44b831d5d228f305607800e9575013c98",
+      "url": ""
+    },
+    {
+      "edition": "web-014b9b265471ae40 · 2026-12-27 · b7dc8634a8633b89ec219069e8b41ce11e3ff1b17ab0737712c17f6e6ded29fd",
+      "id": "source-31fa6344a544bb800d07d65c",
+      "locator": "https://ar5iv.labs.arxiv.org/html/1706.03762",
+      "policy": {
+        "attribution": "[1706.03762] Attention Is All You Need · web-014b9b265471ae40 · 2026-12-27 · b7dc8634a8633b89ec219069e8b41ce11e3ff1b17ab0737712c17f6e6ded29fd",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "[1706.03762] Attention Is All You Need · web-014b9b265471ae40 · 2026-12-27 · b7dc8634a8633b89ec219069e8b41ce11e3ff1b17ab0737712c17f6e6ded29fd",
+      "url": ""
+    },
+    {
+      "edition": "web-c499531d05b5b200 · 2026-12-27 · 88a3431ca6e71c0682887541bed16672da9ea49927544b526eef9e579896933b",
+      "id": "source-8ca19ea347d35ea842a4bd0c",
+      "locator": "https://ar5iv.labs.arxiv.org/html/2302.08476",
+      "policy": {
+        "attribution": "[2302.08476] Counting Carbon: A Survey of Factors Influencing the Emissions of Machine Learning · web-c499531d05b5b200 · 2026-12-27 · 88a3431ca6e71c0682887541bed16672da9ea49927544b526eef9e579896933b",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "[2302.08476] Counting Carbon: A Survey of Factors Influencing the Emissions of Machine Learning · web-c499531d05b5b200 · 2026-12-27 · 88a3431ca6e71c0682887541bed16672da9ea49927544b526eef9e579896933b",
+      "url": ""
+    },
+    {
+      "edition": "web-5c59a07131780de9 · 2026-12-27 · 5fcd0f75e50e21205a9b5259fcb4248a200d46b8365b822d52fc944c1a9756ae",
+      "id": "source-309631cf59a7c0d96258e0e3",
+      "locator": "https://papers.nips.cc/paper/2012/hash/c399862d3b9d6b76c8436e924a68c45b-Abstract.html",
+      "policy": {
+        "attribution": "ImageNet Classification with Deep Convolutional Neural Networks · web-5c59a07131780de9 · 2026-12-27 · 5fcd0f75e50e21205a9b5259fcb4248a200d46b8365b822d52fc944c1a9756ae",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "ImageNet Classification with Deep Convolutional Neural Networks · web-5c59a07131780de9 · 2026-12-27 · 5fcd0f75e50e21205a9b5259fcb4248a200d46b8365b822d52fc944c1a9756ae",
+      "url": ""
+    },
+    {
+      "edition": "web-d476d5ac6559271d · 2026-12-27 · 11258ea3ddc3b6c445f467d334360c4e55130cf1a7c91492b09923c944e5ce7c",
+      "id": "source-d12b6945cc44186585df0b1e",
+      "locator": "https://en.wikipedia.org/wiki/AlexNet",
+      "policy": {
+        "attribution": "AlexNet - Wikipedia · web-d476d5ac6559271d · 2026-12-27 · 11258ea3ddc3b6c445f467d334360c4e55130cf1a7c91492b09923c944e5ce7c",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "AlexNet - Wikipedia · web-d476d5ac6559271d · 2026-12-27 · 11258ea3ddc3b6c445f467d334360c4e55130cf1a7c91492b09923c944e5ce7c",
+      "url": ""
+    },
+    {
+      "edition": "web-604fe919a34b973e · 2026-12-27 · b18a3a9c1274f64710a3517476b405f64c0b77d942ce0f44fa96e5660e761051",
+      "id": "source-8bff48b9cdffd07e118d987f",
+      "locator": "https://www.nobelprize.org/prizes/physics/2024/summary/summary/",
+      "policy": {
+        "attribution": "The Nobel Prize in Physics 2024 - NobelPrize.org · web-604fe919a34b973e · 2026-12-27 · b18a3a9c1274f64710a3517476b405f64c0b77d942ce0f44fa96e5660e761051",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "The Nobel Prize in Physics 2024 - NobelPrize.org · web-604fe919a34b973e · 2026-12-27 · b18a3a9c1274f64710a3517476b405f64c0b77d942ce0f44fa96e5660e761051",
+      "url": ""
+    },
+    {
+      "edition": "PMC12588366 · 2026-12-27 · ef7be40d3d4a6554540e3d886abc97d09488b9a5415744b33dd3593098ab5b50",
+      "id": "source-a6f8747bfb3a766d3db045b9",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12588366.1/PMC12588366.1.xml",
+      "policy": {
+        "attribution": "The Role of Artificial Intelligence in Stroke Imaging in Emergency Settings: A Systematic Review · PMC12588366 · 2026-12-27 · ef7be40d3d4a6554540e3d886abc97d09488b9a5415744b33dd3593098ab5b50",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "The Role of Artificial Intelligence in Stroke Imaging in Emergency Settings: A Systematic Review · PMC12588366 · 2026-12-27 · ef7be40d3d4a6554540e3d886abc97d09488b9a5415744b33dd3593098ab5b50",
+      "url": ""
+    }
+  ],
+  "title": "Apprentissage profond",
+  "type": "Article"
+}
