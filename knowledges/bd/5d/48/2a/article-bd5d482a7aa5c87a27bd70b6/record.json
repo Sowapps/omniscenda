@@ -1,0 +1,181 @@
+{
+  "allowed": true,
+  "facts": [],
+  "id": "article-bd5d482a7aa5c87a27bd70b6",
+  "kind": "subject",
+  "lang": "fr",
+  "lead": "L'évolution biologique est la transformation des caractères héréditaires des populations d'êtres vivants au fil des générations. Elle se traduit par un changement de la fréquence des gènes, ou de leurs différentes versions, dans une population. Quatre mécanismes de base y contribuent : la mutation, la migration, la dérive génétique et la sélection naturelle. L'évolution peut modifier une population sans créer d'espèce nouvelle ; elle peut aussi aboutir à des lignées qui ne se reproduisent plus, ou presque plus, avec celles dont elles sont issues. Elle s'observe à des échelles très différentes, depuis quelques années chez un papillon jusqu'à l'histoire de toute la vie cellulaire actuelle, dont les ressemblances profondes témoignent d'une ascendance commune.",
+  "leadRefs": [
+    "source-4d0f0d5e2741ed41e1c22d85",
+    "source-067bae5b44201c4062d06f80",
+    "source-68b2e9eea9f3599a4550929b",
+    "source-3aa7cf6d23fadf9afab9e7ae"
+  ],
+  "policy": {
+    "attribution": "Évolution biologique",
+    "export": true,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "relations": [],
+  "revision": 1,
+  "sections": [
+    {
+      "heading": "Un changement des populations",
+      "refs": [
+        "source-4d0f0d5e2741ed41e1c22d85"
+      ],
+      "text": "L'évolution se mesure dans une population, et non chez un individu isolé. Un manuel de biologie environnementale diffusé par l'université du Minnesota l'illustre par un cas imaginaire. Des coléoptères verts et bruns vivent ensemble, et les oiseaux repèrent plus facilement les verts. Les bruns survivent un peu plus souvent et transmettent leur couleur à leurs descendants. À la génération suivante, ils sont proportionnellement plus nombreux : la population a évolué, même si aucun insecte n'a changé de couleur au cours de sa vie.\n\nCet exemple réunit trois conditions. Les individus diffèrent entre eux, ces différences sont au moins en partie héréditaires, et tous ne laissent pas autant de descendants. La variation est indispensable. Si tous les coléoptères étaient génétiquement verts, ni la sélection ni le hasard des naissances et des morts ne pourraient modifier la composition génétique du groupe.\n\nLe patrimoine génétique d'un individu, ou génotype, s'exprime au cours de son développement dans des caractères observables, qui forment son phénotype. C'est par ces caractères que les gènes sont exposés à la sélection. Ils ne se limitent pas à l'apparence : des comportements, comme les parades nuptiales des oiseaux, ont aussi une composante génétique et peuvent évoluer."
+    },
+    {
+      "heading": "Les mécanismes en jeu",
+      "refs": [
+        "source-4d0f0d5e2741ed41e1c22d85"
+      ],
+      "text": "La mutation est une modification du matériel génétique. Elle fait apparaître au hasard des variantes dans une population. La migration, ou flux de gènes, désigne le passage d'individus ou de leur matériel génétique d'une population à une autre, par exemple lorsque le vent transporte du pollen. Elle peut introduire dans un groupe des versions de gènes qui n'y existaient pas.\n\nLa dérive génétique est l'effet du hasard sur la transmission des gènes. À chaque génération, certains individus laissent par chance un peu plus de descendants que d'autres, sans être mieux adaptés. Toutes les populations y sont soumises. La dérive peut donc changer une population, mais elle ne produit pas par elle-même d'adaptations, c'est-à-dire de caractères façonnés par la sélection parce qu'ils favorisent la survie ou la reproduction.\n\nLa sélection naturelle, elle, n'est pas un tirage au sort. Les variantes qui aident à survivre et à se reproduire ont beaucoup plus de chances de devenir fréquentes que les autres. Les biologistes appellent valeur sélective la capacité d'un génotype à survivre, à trouver un partenaire et à laisser des descendants. L'individu le plus apte n'est donc pas forcément le plus fort, le plus rapide ou le plus grand.\n\nLa sélection ne conduit pas non plus à la perfection. Des caractères simplement suffisants permettent de se reproduire, et des maladies génétiques persistent dans les populations humaines. Aucun organisme n'est parfaitement adapté."
+    },
+    {
+      "heading": "La sélection dans la nature et l'origine de l'idée",
+      "refs": [
+        "source-68b2e9eea9f3599a4550929b",
+        "source-c3f4214ec3faf3d0415d41bb"
+      ],
+      "text": "La phalène du bouleau, un papillon de nuit, offre un exemple étudié de longue date. Elle existe sous une forme claire et sous des formes sombres, dites mélaniques. En Grande-Bretagne, les formes sombres ont rapidement augmenté au XIXe siècle, pendant l'industrialisation, puis fortement reculé depuis 1970. L'explication classique met en cause les oiseaux : un papillon sombre se voit moins sur une écorce noircie par la suie, mais davantage sur une écorce redevenue claire.\n\nLes expériences du milieu du XXe siècle allaient dans ce sens, mais leurs méthodes ont été critiquées. Les papillons étaient souvent posés sur des troncs, jugés peu représentatifs de leurs lieux de repos, et parfois lâchés en trop grand nombre. Le biologiste Michael Majerus a donc mené une nouvelle expérience de six ans sur un site non pollué de la banlieue de Cambridge. Ses résultats ont été analysés après sa mort et publiés en 2012 dans Biology Letters.\n\nSur les 4 864 papillons lâchés, les sombres ont disparu plus vite que les clairs. Leur survie quotidienne était réduite d'environ 9 %, et neuf espèces d'oiseaux ont été vues en train de manger des papillons. Les auteurs jugent cet écart suffisant pour expliquer le recul local des formes sombres. Environ un quart seulement des disparitions a toutefois été attribué aux oiseaux par observation directe. L'étude porte en outre sur un seul site, pendant la phase de déclin.\n\nLes auteurs y voient l'un des exemples les plus clairs d'évolution darwinienne en action. Cet adjectif renvoie au naturaliste Charles Darwin. Au milieu du XIXe siècle, Darwin et un autre naturaliste, Alfred Russel Wallace, ont conçu indépendamment l'explication de l'évolution par la sélection naturelle. Leur raisonnement part d'un constat : il naît plus de descendants qu'il ne peut en survivre. Ceux dont les caractères héréditaires conviennent le mieux à cette concurrence laissent davantage de descendants, et ces caractères deviennent plus fréquents.\n\nDes textes des deux hommes ont été présentés en 1858 à la Linnean Society, une société savante de Londres. L'année suivante, Darwin a exposé ses arguments en détail dans son livre L'Origine des espèces. Des idées sur l'évolution circulaient déjà bien avant eux. Tous deux savaient que des caractères se transmettent des parents aux descendants, mais ils ignoraient comment."
+    },
+    {
+      "heading": "Une innovation suivie en laboratoire",
+      "refs": [
+        "source-2defb92b94ba4ccc11fd32af"
+      ],
+      "text": "Les microbes se multiplient assez vite pour que l'on suive leur évolution sur des milliers de générations. L'expérience à long terme de Richard Lenski porte sur douze populations de la bactérie Escherichia coli, cultivées dans un milieu pauvre en glucose. Selon une étude publiée en 2018 dans PLoS Genetics, elles avaient alors dépassé 60 000 générations.\n\nLe milieu contient aussi beaucoup de citrate, une source de carbone que la souche de départ ne pouvait pas exploiter dans ces conditions. Après 15 ans, des cellules d'une des douze populations ont acquis cette capacité. Leurs descendantes sont devenues dominantes dans leur population, puis se sont diversifiées. Au bout de 30 ans, aucune des onze autres n'avait fait de même.\n\nPour comprendre cette rareté, les auteurs de l'étude ont recréé la première mutation nécessaire dans des bactéries conservées à différents moments de l'expérience. Elle procurait déjà un léger avantage à l'ancêtre, mais d'autres mutations plus favorables l'emportaient. Elle est ensuite devenue nuisible dans la lignée étudiée, avant que de nouvelles mutations ne la rendent de nouveau avantageuse. Il fallait enfin qu'elle se maintienne assez longtemps pour qu'une deuxième mutation permette d'exploiter pleinement le citrate.\n\nL'effet d'une mutation dépend donc des mutations déjà présentes et de la concurrence du moment. Ce résultat concerne une bactérie dans un milieu très simple. Il montre qu'une nouveauté peut dépendre de son histoire, sans donner le rythme de l'évolution dans la nature."
+    },
+    {
+      "heading": "La naissance de nouvelles espèces",
+      "refs": [
+        "source-067bae5b44201c4062d06f80",
+        "source-9e67bcc3ace54683e11782bc"
+      ],
+      "text": "La formation d'une espèce, ou spéciation, suppose généralement un isolement reproductif : des barrières empêchent ou limitent les croisements féconds entre deux lignées. Ces barrières peuvent être internes, lorsque les gènes ou les chromosomes des parents sont mal compatibles. Elles peuvent aussi être écologiques, par exemple si les lignées se reproduisent à des moments ou dans des habitats différents.\n\nUne espèce peut naître après la séparation géographique de deux populations, par exemple par un nouveau lac ou une nouvelle vallée. Si les individus ne franchissent plus l'obstacle, les échanges de gènes cessent. Des mutations différentes apparaissent de chaque côté, et la sélection peut favoriser d'autres caractères si les milieux diffèrent. Les populations divergent peu à peu, parfois jusqu'à ne plus pouvoir se croiser. C'est la spéciation allopatrique.\n\nLa spéciation sympatrique, elle, se produit sans séparation géographique. Chez des plantes, une erreur de division cellulaire peut ainsi donner des descendants dotés de jeux de chromosomes supplémentaires, incapables de se reproduire avec l'espèce d'origine.\n\nLa frontière entre espèces n'est pas toujours étanche. Selon une revue de travaux publiée en 2019 dans PLoS Genetics, les croisements entre espèces proches sont courants. La plupart des hybrides sont stériles ou moins aptes que leurs parents. Certains se reproduisent pourtant et peuvent transmettre des variantes utiles d'une espèce à l'autre. Les croisements peuvent aussi, à l'inverse, conduire deux espèces à fusionner.\n\nParfois, les hybrides fondent eux-mêmes une espèce. Dans un premier cas, dit allopolyploïde, ils possèdent un jeu complet de chromosomes de chaque espèce parente ; cette différence de nombre les isole souvent fortement de leurs parents. Dans l'autre, dit homoploïde, le nombre de chromosomes n'augmente pas et le génome forme une mosaïque de ceux des parents. Le moineau cisalpin et trois espèces de tournesols en sont des exemples bien étudiés. Certains chercheurs exigent en outre que l'isolement provienne du croisement lui-même, critère discuté. Selon la revue, seule une poignée de cas homoploïdes bien étudiés y répond, car l'origine génétique de l'isolement restait inconnue en 2019 pour la plupart des exemples proposés.\n\nCes travaux portent sur les espèces hybrides. Ils ne permettent pas de dire quelle place revient, en comparaison, aux espèces nées sans croisement, par exemple après la séparation géographique de deux populations."
+    },
+    {
+      "heading": "Une ascendance commune",
+      "refs": [
+        "source-3aa7cf6d23fadf9afab9e7ae"
+      ],
+      "text": "Tous les êtres vivants cellulaires actuels partagent des traits fondamentaux : un code génétique universel, une machinerie de fabrication des protéines, un ensemble presque universel de 20 acides aminés et l'usage de l'ATP, une molécule qui sert de monnaie d'échange énergétique. Ces points communs indiquent qu'ils descendent d'un même ancêtre.\n\nLes biologistes nomment LUCA, d'après l'anglais, le dernier ancêtre commun universel. Il correspond au point de l'arbre du vivant où se séparent les bactéries et les archées, deux grands groupes de microbes sans noyau. Une étude publiée en 2024 dans Nature Ecology & Evolution situe son existence il y a environ 4,2 milliards d'années, avec un intervalle de 4,09 à 4,33 milliards. En réunissant leurs différentes analyses, les auteurs obtiennent une fourchette plus large, de 3,94 à 4,52 milliards d'années.\n\nCette date ne vient pas d'un fossile de LUCA. Elle repose sur une horloge moléculaire, méthode qui estime l'âge des séparations entre lignées à partir de leurs différences génétiques. Le calcul est calé sur des fossiles microbiens et des indices isotopiques, c'est-à-dire des traces chimiques. Il dépend donc de ces repères et des modèles choisis, et l'âge de LUCA reste débattu.\n\nLa même étude attribue à LUCA environ 2 600 protéines, un ordre de grandeur comparable à celui de microbes actuels. D'autres analyses avaient proposé un répertoire bien plus réduit. LUCA n'était pas forcément le premier être vivant, ni le seul de son époque : selon les auteurs, il côtoyait d'autres lignées, dont on ne connaît pas de descendants cellulaires actuels."
+    }
+  ],
+  "slug": "article-bd5d482a7aa5c87a27bd70b6",
+  "sources": [
+    {
+      "edition": "web-783a3d8dc232651e · 2026-12-27 · da4428f59fd0f64c42416d10b66ac8f9e305c0fa86a8bc35e0ed448585d98821",
+      "id": "source-4d0f0d5e2741ed41e1c22d85",
+      "locator": "https://open.lib.umn.edu/environmentalbiology/chapter/mechanisms-of-evolution/",
+      "policy": {
+        "attribution": "Mechanisms of Evolution – Environmental Biology · web-783a3d8dc232651e · 2026-12-27 · da4428f59fd0f64c42416d10b66ac8f9e305c0fa86a8bc35e0ed448585d98821",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Mechanisms of Evolution – Environmental Biology · web-783a3d8dc232651e · 2026-12-27 · da4428f59fd0f64c42416d10b66ac8f9e305c0fa86a8bc35e0ed448585d98821",
+      "url": ""
+    },
+    {
+      "edition": "PMC6880984 · 2026-12-27 · de65cd72fa40fb1425810e932de5fde8ad20e854c9ee3a2b721d5ec5e451d078",
+      "id": "source-067bae5b44201c4062d06f80",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC6880984.1/PMC6880984.1.xml",
+      "policy": {
+        "attribution": "Eukaryote hybrid genomes · PMC6880984 · 2026-12-27 · de65cd72fa40fb1425810e932de5fde8ad20e854c9ee3a2b721d5ec5e451d078",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Eukaryote hybrid genomes · PMC6880984 · 2026-12-27 · de65cd72fa40fb1425810e932de5fde8ad20e854c9ee3a2b721d5ec5e451d078",
+      "url": ""
+    },
+    {
+      "edition": "PMC3391436 · 2026-12-27 · 5d27878bebb2c185efb24a6890034058df318a2044a45d8cfabc6cba8e7f8822",
+      "id": "source-68b2e9eea9f3599a4550929b",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC3391436.1/PMC3391436.1.xml",
+      "policy": {
+        "attribution": "Selective bird predation on the peppered moth: the last experiment of Michael Majerus · PMC3391436 · 2026-12-27 · 5d27878bebb2c185efb24a6890034058df318a2044a45d8cfabc6cba8e7f8822",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Selective bird predation on the peppered moth: the last experiment of Michael Majerus · PMC3391436 · 2026-12-27 · 5d27878bebb2c185efb24a6890034058df318a2044a45d8cfabc6cba8e7f8822",
+      "url": ""
+    },
+    {
+      "edition": "PMC11383801 · 2026-12-27 · 974eaa753d03694f7e194ba5707d61cb06cec9b91d283fc0dfe99207af361b07",
+      "id": "source-3aa7cf6d23fadf9afab9e7ae",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11383801.1/PMC11383801.1.xml",
+      "policy": {
+        "attribution": "The nature of the last universal common ancestor and its impact on the early Earth system · PMC11383801 · 2026-12-27 · 974eaa753d03694f7e194ba5707d61cb06cec9b91d283fc0dfe99207af361b07",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "The nature of the last universal common ancestor and its impact on the early Earth system · PMC11383801 · 2026-12-27 · 974eaa753d03694f7e194ba5707d61cb06cec9b91d283fc0dfe99207af361b07",
+      "url": ""
+    },
+    {
+      "edition": "web-fff08970be31f7f3 · 2026-12-27 · 55750a08a7723dbd40bb194002c42bce43ec3ce9b9a656321eef0264e376174d",
+      "id": "source-c3f4214ec3faf3d0415d41bb",
+      "locator": "https://openstax.org/books/biology-2e/pages/18-1-understanding-evolution",
+      "policy": {
+        "attribution": "18.1 Understanding Evolution - Biology 2e | OpenStax · web-fff08970be31f7f3 · 2026-12-27 · 55750a08a7723dbd40bb194002c42bce43ec3ce9b9a656321eef0264e376174d",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "18.1 Understanding Evolution - Biology 2e | OpenStax · web-fff08970be31f7f3 · 2026-12-27 · 55750a08a7723dbd40bb194002c42bce43ec3ce9b9a656321eef0264e376174d",
+      "url": ""
+    },
+    {
+      "edition": "PMC5918244 · 2026-12-27 · 6fe6f0306629b3f2c00a74d55cf8677a0a6ebc5fda32b02fce34d5949afb2f8a",
+      "id": "source-2defb92b94ba4ccc11fd32af",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC5918244.1/PMC5918244.1.xml",
+      "policy": {
+        "attribution": "Innovation in an E. coli evolution experiment is contingent on maintaining adaptive potential until competition subsides · PMC5918244 · 2026-12-27 · 6fe6f0306629b3f2c00a74d55cf8677a0a6ebc5fda32b02fce34d5949afb2f8a",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Innovation in an E. coli evolution experiment is contingent on maintaining adaptive potential until competition subsides · PMC5918244 · 2026-12-27 · 6fe6f0306629b3f2c00a74d55cf8677a0a6ebc5fda32b02fce34d5949afb2f8a",
+      "url": ""
+    },
+    {
+      "edition": "web-6ec6c6b53b028cf8 · 2026-12-27 · 88f455745bb43f251c541cfa3dafc7b0aa4bd56ab2c1afccf2f2fa5c2fa169c3",
+      "id": "source-9e67bcc3ace54683e11782bc",
+      "locator": "https://openstax.org/books/biology-2e/pages/18-2-formation-of-new-species",
+      "policy": {
+        "attribution": "18.2 Formation of New Species - Biology 2e | OpenStax · web-6ec6c6b53b028cf8 · 2026-12-27 · 88f455745bb43f251c541cfa3dafc7b0aa4bd56ab2c1afccf2f2fa5c2fa169c3",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "18.2 Formation of New Species - Biology 2e | OpenStax · web-6ec6c6b53b028cf8 · 2026-12-27 · 88f455745bb43f251c541cfa3dafc7b0aa4bd56ab2c1afccf2f2fa5c2fa169c3",
+      "url": ""
+    }
+  ],
+  "title": "Évolution biologique",
+  "type": "Article"
+}
