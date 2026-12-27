@@ -1,0 +1,268 @@
+{
+  "article": {
+    "allowed": true,
+    "facts": [],
+    "id": "article-4f6dc0e0a6a553b2c175708b",
+    "kind": "subject",
+    "lang": "fr",
+    "lead": "HTTP, sigle de Hypertext Transfer Protocol (« protocole de transfert hypertexte »), est le protocole de communication sur lequel repose le World Wide Web. Il fixe la manière dont un client, par exemple un navigateur, demande une ressource à un serveur, et la manière dont celui-ci répond. Mis au point par Tim Berners-Lee et son équipe entre 1989 et 1991 pour échanger des documents hypertextes, c'est-à-dire reliés entre eux par des liens, il sert aujourd'hui à une large gamme de services sur Internet. Le nom recouvre en fait une famille de protocoles : HTTP/1.1, HTTP/2 et HTTP/3 donnent le même sens aux requêtes et aux réponses, mais ne les transportent pas de la même façon.",
+    "leadRefs": [
+      "source-ee7f1358c6fa8c7d803a7cf4",
+      "source-272d4f2a3f8ec1e0f49fb489",
+      "source-8b18f4ff8abf7a94e8c5e5de",
+      "source-424e08d27e95e9ac735fe03c"
+    ],
+    "policy": {
+      "attribution": "HTTP",
+      "export": true,
+      "quote": false,
+      "read": true,
+      "reference": true,
+      "revoked": false
+    },
+    "published": true,
+    "relations": [],
+    "revision": 1,
+    "sections": [
+      {
+        "heading": "Le principe de la requête et de la réponse",
+        "refs": [
+          "source-ee7f1358c6fa8c7d803a7cf4",
+          "source-90c49061842a05e314c574fb",
+          "source-719fd1710faf3923917c6705"
+        ],
+        "text": "L'organisme de normalisation d'Internet, l'IETF, définit HTTP dans sa norme « HTTP Semantics » comme une famille de protocoles d'application, fondés sur des requêtes et des réponses, et sans état. « D'application » signifie que HTTP règle le dialogue entre logiciels et laisse à d'autres protocoles l'acheminement des données. « Sans état » signifie que chaque requête doit pouvoir être comprise isolément, sans que le protocole suppose la mémoire des précédentes.\n\nPour reconnaître un visiteur d'une page à l'autre, un site peut recourir aux cookies. Selon la documentation de Mozilla, un cookie est un petit ensemble de données que le serveur envoie au navigateur. Celui-ci peut le conserver et le renvoie en général au même serveur avec les requêtes suivantes. Le serveur s'en sert pour déterminer si plusieurs requêtes viennent du même navigateur et, au besoin, personnaliser sa réponse.\n\nChaque requête comporte une méthode, un mot qui indique l'action voulue. GET demande l'état actuel d'une ressource, par exemple une page. POST transmet des données à traiter, comme celles d'un formulaire ; la réponse peut alors contenir le résultat du traitement. PUT peut servir à créer une ressource et DELETE à la supprimer, mais la norme précise que relativement peu de ressources acceptent DELETE. Cette liste n'est pas complète : il existe d'autres méthodes, comme HEAD ou TRACE. Des champs d'en-tête, sortes d'étiquettes jointes au message, complètent l'échange, par exemple avec la date de la réponse."
+      },
+      {
+        "heading": "Les codes de réponse",
+        "refs": [
+          "source-145fd42a4f27b5448c1d2c55",
+          "source-ee7f1358c6fa8c7d803a7cf4",
+          "source-90c49061842a05e314c574fb"
+        ],
+        "text": "Le serveur joint à sa réponse un code d'état à trois chiffres, dont le premier indique la catégorie. Les codes commençant par 1 sont des réponses provisoires, envoyées avant la réponse finale. Ceux qui commencent par 2 annoncent que la requête a été reçue, comprise et acceptée : 200 (OK) en est l'exemple type. Ceux qui commencent par 3 signalent qu'une action supplémentaire est nécessaire, par exemple aller chercher la ressource à une autre adresse. Ceux qui commencent par 4 indiquent que l'erreur semble venir du client ; avec 403 (Forbidden), le serveur a compris la demande mais refuse d'y donner suite. Ceux qui commencent par 5 indiquent que le serveur reconnaît avoir lui-même commis une erreur ou être incapable d'exécuter la demande.\n\nCe classement permet au système d'évoluer. Un client n'est pas tenu de connaître tous les codes, mais il doit comprendre leur catégorie. S'il reçoit un code 471 qu'il ne connaît pas, il le traite comme un code 400 (Bad Request), qui signale une requête incorrecte."
+      },
+      {
+        "heading": "Une première version réduite à une ligne",
+        "refs": [
+          "source-f9209f88d677778cabb19a04",
+          "source-272d4f2a3f8ec1e0f49fb489"
+        ],
+        "text": "La première forme de HTTP n'avait pas de numéro ; on l'a ensuite appelée HTTP/0.9. Le document du projet World Wide Web qui décrit ce prototype montre sa simplicité. Le client ouvre une connexion avec le serveur au moyen de TCP, le protocole qui achemine les données de façon fiable. Il envoie une seule ligne, composée du mot GET et de l'adresse du document. Le serveur renvoie un texte en HTML, le langage de balisage des pages web, puis coupe la connexion. Si l'adresse ne précise pas de port, c'est-à-dire de numéro désignant le service visé sur la machine, le port 80 est utilisé.\n\nCette version n'avait ni en-têtes ni codes d'état. Une erreur était expliquée dans une page destinée à un lecteur humain, et rien d'autre que ce texte ne la distinguait d'une réponse normale. Le même document présentait déjà cette version comme une partie d'un protocole plus complet, avec lequel elle devait rester compatible."
+      },
+      {
+        "heading": "De l'expérimentation à la norme",
+        "refs": [
+          "source-272d4f2a3f8ec1e0f49fb489",
+          "source-8b18f4ff8abf7a94e8c5e5de",
+          "source-424e08d27e95e9ac735fe03c"
+        ],
+        "text": "Entre 1991 et 1995, les auteurs de navigateurs et de serveurs ont ajouté des fonctions par essais successifs, ce qui provoquait souvent des incompatibilités. En 1996, un document de l'IETF a recensé les usages courants sous le nom de HTTP/1.0. Il était seulement informatif et n'avait pas valeur de norme.\n\nLa première version normalisée, HTTP/1.1, a été publiée en janvier 1997, puis révisée en juin 1999. Elle a levé de nombreuses ambiguïtés. Elle a aussi fait du maintien de la connexion ouverte le comportement par défaut : plusieurs échanges peuvent ainsi emprunter la même connexion TCP, au lieu d'en rouvrir une chaque fois.\n\nLes pages web se sont ensuite alourdies d'images et de scripts, et les requêtes se sont multipliées. Au début des années 2010, Google a expérimenté un autre mode d'échange, SPDY, qui a servi de base à HTTP/2, normalisé en mai 2015. HTTP/3 a suivi, avec un changement plus profond : le remplacement de TCP par un autre protocole de transport, QUIC."
+      },
+      {
+        "heading": "La lutte contre les files d'attente",
+        "refs": [
+          "source-272d4f2a3f8ec1e0f49fb489",
+          "source-424e08d27e95e9ac735fe03c"
+        ],
+        "text": "Une grande partie de cette évolution vise à réduire l'attente. Selon la documentation de Mozilla, avec HTTP/1.1, un client devait encore attendre la fin d'un téléchargement avant de demander la ressource suivante sur la même connexion. Pour contourner ce blocage, la plupart des navigateurs ouvrent jusqu'à six connexions en parallèle vers un même site.\n\nHTTP/2 découpe les messages en trames binaires et fait circuler plusieurs échanges en même temps sur une connexion : c'est le multiplexage. Il reste pourtant une faiblesse. TCP ignore que ces échanges sont distincts ; si un paquet de données se perd ou arrive dans le désordre, tous sont suspendus, même ceux que l'incident ne concerne pas.\n\nHTTP/3 confie cette séparation à QUIC. Chaque couple formé d'une requête et de sa réponse occupe un flux indépendant, si bien qu'une perte sur l'un n'arrête pas les autres. La norme HTTP/3 y voit une possibilité d'améliorer les performances, et non un gain garanti. Certains réseaux bloquent en outre UDP, le protocole sur lequel s'appuie QUIC ; la norme recommande alors au client d'essayer une version de HTTP fondée sur TCP."
+      },
+      {
+        "heading": "La réutilisation des réponses en cache",
+        "refs": [
+          "source-1d7f3eccb1d9de522d73e6f9",
+          "source-ee7f1358c6fa8c7d803a7cf4"
+        ],
+        "text": "Un cache conserve des réponses pour les resservir. La norme de l'IETF consacrée à ce sujet, « HTTP Caching », lui donne pour but d'améliorer nettement les performances, en réduisant le délai et le trafic sur le réseau. Un cache privé est réservé à un seul utilisateur et se trouve souvent dans son navigateur. Un cache partagé sert plusieurs utilisateurs et se trouve en général sur un intermédiaire, placé entre eux et le serveur d'origine.\n\nUne réponse dite « fraîche » peut être réutilisée sans consulter ce serveur. Lorsqu'elle ne l'est plus, le cache peut lui demander si elle reste valable. Si c'est le cas, le serveur répond par le code 304 (Not Modified) et n'a pas besoin de renvoyer le contenu. Des directives encadrent ces pratiques : « no-store », par exemple, interdit au cache de conserver l'échange. Le cache reste facultatif, mais la réutilisation est le comportement par défaut quand rien ne s'y oppose."
+      },
+      {
+        "heading": "La protection des échanges",
+        "refs": [
+          "source-f9209f88d677778cabb19a04",
+          "source-272d4f2a3f8ec1e0f49fb489",
+          "source-424e08d27e95e9ac735fe03c",
+          "source-ee7f1358c6fa8c7d803a7cf4"
+        ],
+        "text": "La première version de HTTP circulait directement sur TCP, sans couche de chiffrement. À la fin de 1994, l'entreprise Netscape Communications a ajouté entre les deux une couche chiffrée, SSL, dont le successeur normalisé s'appelle TLS. Cette couche chiffre les messages et garantit leur authenticité, ce qui a rendu possible le commerce en ligne. On appelle HTTPS l'emploi de HTTP sous cette protection. HTTP/2 est surtout utilisé avec TLS, et QUIC, le transport de HTTP/3, intègre directement TLS 1.3. On ne peut pas en déduire quelle part de l'ensemble des échanges HTTP est aujourd'hui chiffrée.\n\nLe chiffrement ne règle pas tout. La norme « HTTP Semantics » met en garde contre les formulaires envoyés avec GET : les données saisies se retrouvent dans l'adresse demandée, où des informations sensibles n'ont pas leur place. POST est souvent préféré dans ce cas, car il les place dans le contenu de la requête. En contrepartie, la mise en cache devient plus difficile."
+      },
+      {
+        "heading": "Des usages au-delà des pages web",
+        "refs": [
+          "source-272d4f2a3f8ec1e0f49fb489"
+        ],
+        "text": "Tim Berners-Lee n'imaginait pas un web réservé à la lecture : il voulait que chacun puisse aussi y ajouter et y déplacer des documents à distance. Vers 1996, l'extension WebDAV a ajouté à HTTP des fonctions d'édition. Elle a ensuite donné naissance à CardDAV pour les carnets d'adresses et à CalDAV pour les calendriers. Ces extensions ne fonctionnent toutefois qu'avec les serveurs qui les ont intégrées.\n\nUne autre approche, REST, a été conçue en 2000. Elle emploie les méthodes ordinaires de HTTP pour lire ou modifier les données d'une application à partir d'adresses précises. Des programmes peuvent ainsi dialoguer par une interface de programmation, ou API, sans qu'il faille modifier les navigateurs ni les serveurs. Selon la documentation de Mozilla, ces interfaces sont devenues très courantes dans les années 2010 ; leur défaut est que chaque site définit la sienne, sans norme commune."
+      },
+      {
+        "heading": "La place respective des versions",
+        "refs": [
+          "source-878f85048f5284d917b97572"
+        ],
+        "text": "Une nouvelle version ne fait pas disparaître les précédentes. Le Web Almanac, bilan du projet HTTP Archive fondé sur le chargement automatisé d'un grand nombre de sites, a mesuré leur coexistence. Dans son édition de 2024, 21 à 22 % des pages d'accueil étaient chargées en HTTP/1.1, contre 34 % en 2022 et environ la moitié en 2020. Les autres l'étaient en HTTP/2 ou en HTTP/3.\n\nLa part de HTTP/3 est plus délicate à établir. L'étude n'observe que 7 à 9 % de pages chargées avec cette version, mais juge ce chiffre trompeur. Un navigateur découvre souvent qu'un site accepte HTTP/3 lors d'une première visite et ne l'emploie qu'ensuite ; or l'étude ne mesure que le premier chargement. Selon elle, la proportion de sites capables d'utiliser HTTP/3 approche plutôt 30 %.\n\nL'étude attribue un rôle majeur aux réseaux de diffusion de contenu, ou CDN, des prestataires qui servent des fichiers pour le compte de nombreux sites. Environ 85 % des réponses HTTP/3 observées en provenaient. Ces résultats décrivent les sites de l'échantillon, et non l'ensemble du trafic d'Internet."
+      }
+    ],
+    "slug": "article-4f6dc0e0a6a553b2c175708b",
+    "sources": [
+      {
+        "edition": "web-ca453e0dee6fc035 · 2026-12-27 · d431760660ea44e130f6e919dab216df2d0b3a490567a98089267523368fe1e5",
+        "id": "source-ee7f1358c6fa8c7d803a7cf4",
+        "locator": "https://www.rfc-editor.org/rfc/rfc9110.html",
+        "policy": {
+          "attribution": "RFC 9110: HTTP Semantics · web-ca453e0dee6fc035 · 2026-12-27 · d431760660ea44e130f6e919dab216df2d0b3a490567a98089267523368fe1e5",
+          "export": true,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "RFC 9110: HTTP Semantics · web-ca453e0dee6fc035 · 2026-12-27 · d431760660ea44e130f6e919dab216df2d0b3a490567a98089267523368fe1e5",
+        "url": ""
+      },
+      {
+        "edition": "web-3e5a965fe96b7e2b · 2026-12-27 · 4eac885e208b7ae7ce9b965192a638793f509e98b75d5d71ef842879f52e0544",
+        "id": "source-272d4f2a3f8ec1e0f49fb489",
+        "locator": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Evolution_of_HTTP",
+        "policy": {
+          "attribution": "Evolution of HTTP - HTTP | MDN · web-3e5a965fe96b7e2b · 2026-12-27 · 4eac885e208b7ae7ce9b965192a638793f509e98b75d5d71ef842879f52e0544",
+          "export": true,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "Evolution of HTTP - HTTP | MDN · web-3e5a965fe96b7e2b · 2026-12-27 · 4eac885e208b7ae7ce9b965192a638793f509e98b75d5d71ef842879f52e0544",
+        "url": ""
+      },
+      {
+        "edition": "web-9e87b484bc23b98a · 2026-12-27 · 6aeab7d39ed1a79f5344287689baa1551f906095683803b2b2a60a7746dc23f1",
+        "id": "source-8b18f4ff8abf7a94e8c5e5de",
+        "locator": "https://hpbn.co/brief-history-of-http/",
+        "policy": {
+          "attribution": "HTTP: Brief History of HTTP - High Performance Browser Networking (O'Reilly) · web-9e87b484bc23b98a · 2026-12-27 · 6aeab7d39ed1a79f5344287689baa1551f906095683803b2b2a60a7746dc23f1",
+          "export": true,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "HTTP: Brief History of HTTP - High Performance Browser Networking (O'Reilly) · web-9e87b484bc23b98a · 2026-12-27 · 6aeab7d39ed1a79f5344287689baa1551f906095683803b2b2a60a7746dc23f1",
+        "url": ""
+      },
+      {
+        "edition": "web-ed10512f19680f85 · 2026-12-27 · 9295268c32dacf5298a199016f95d75a7c649f83450eb38905c12de6cd12cd66",
+        "id": "source-424e08d27e95e9ac735fe03c",
+        "locator": "https://www.rfc-editor.org/rfc/rfc9114.html",
+        "policy": {
+          "attribution": "RFC 9114: HTTP/3 · web-ed10512f19680f85 · 2026-12-27 · 9295268c32dacf5298a199016f95d75a7c649f83450eb38905c12de6cd12cd66",
+          "export": true,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "RFC 9114: HTTP/3 · web-ed10512f19680f85 · 2026-12-27 · 9295268c32dacf5298a199016f95d75a7c649f83450eb38905c12de6cd12cd66",
+        "url": ""
+      },
+      {
+        "edition": "web-e61513ef7f9b31da · 2026-12-27 · 53441c2b1675106f86f466d6ca674bba1858f9ce684fc946ac434422b9a1521f",
+        "id": "source-90c49061842a05e314c574fb",
+        "locator": "https://datatracker.ietf.org/doc/html/rfc9110",
+        "policy": {
+          "attribution": "RFC 9110 - HTTP Semantics · web-e61513ef7f9b31da · 2026-12-27 · 53441c2b1675106f86f466d6ca674bba1858f9ce684fc946ac434422b9a1521f",
+          "export": true,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "RFC 9110 - HTTP Semantics · web-e61513ef7f9b31da · 2026-12-27 · 53441c2b1675106f86f466d6ca674bba1858f9ce684fc946ac434422b9a1521f",
+        "url": ""
+      },
+      {
+        "edition": "web-dc531f7a017c2c77 · 2026-12-27 · 94df3522c828320a5aaa1ef08e5aab42dabe78560b80a3ceb5f0fd86a1495a03",
+        "id": "source-719fd1710faf3923917c6705",
+        "locator": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Cookies",
+        "policy": {
+          "attribution": "Using HTTP cookies - HTTP | MDN · web-dc531f7a017c2c77 · 2026-12-27 · 94df3522c828320a5aaa1ef08e5aab42dabe78560b80a3ceb5f0fd86a1495a03",
+          "export": true,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "Using HTTP cookies - HTTP | MDN · web-dc531f7a017c2c77 · 2026-12-27 · 94df3522c828320a5aaa1ef08e5aab42dabe78560b80a3ceb5f0fd86a1495a03",
+        "url": ""
+      },
+      {
+        "edition": "web-fe12580eac483d22 · 2026-12-27 · 1a3ffd0ee8734cad70738b7b971fc3cfb024ecb81fb3e73a06148040c8e33a8e",
+        "id": "source-145fd42a4f27b5448c1d2c55",
+        "locator": "https://www.ietf.org/ietf-ftp/rfc/rfc9110.html",
+        "policy": {
+          "attribution": "RFC 9110: HTTP Semantics · web-fe12580eac483d22 · 2026-12-27 · 1a3ffd0ee8734cad70738b7b971fc3cfb024ecb81fb3e73a06148040c8e33a8e",
+          "export": true,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "RFC 9110: HTTP Semantics · web-fe12580eac483d22 · 2026-12-27 · 1a3ffd0ee8734cad70738b7b971fc3cfb024ecb81fb3e73a06148040c8e33a8e",
+        "url": ""
+      },
+      {
+        "edition": "web-983f978a0afe3918 · 2026-12-27 · 5a3c17abd45e8fe679da62e5484e777b8b87731d945a72f2b6ed014825c016a3",
+        "id": "source-f9209f88d677778cabb19a04",
+        "locator": "https://www.w3.org/Protocols/HTTP/AsImplemented.html",
+        "policy": {
+          "attribution": "The HTTP Protocol As Implemented In W3 · web-983f978a0afe3918 · 2026-12-27 · 5a3c17abd45e8fe679da62e5484e777b8b87731d945a72f2b6ed014825c016a3",
+          "export": true,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "The HTTP Protocol As Implemented In W3 · web-983f978a0afe3918 · 2026-12-27 · 5a3c17abd45e8fe679da62e5484e777b8b87731d945a72f2b6ed014825c016a3",
+        "url": ""
+      },
+      {
+        "edition": "web-e7c75f7b28f3ec43 · 2026-12-27 · ce91ee9848d2b9ac46386b0f0cbd4bfd9c0cd1948ebc363834cadc7e0997f3d7",
+        "id": "source-1d7f3eccb1d9de522d73e6f9",
+        "locator": "https://www.rfc-editor.org/rfc/rfc9111.html",
+        "policy": {
+          "attribution": "RFC 9111: HTTP Caching · web-e7c75f7b28f3ec43 · 2026-12-27 · ce91ee9848d2b9ac46386b0f0cbd4bfd9c0cd1948ebc363834cadc7e0997f3d7",
+          "export": true,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "RFC 9111: HTTP Caching · web-e7c75f7b28f3ec43 · 2026-12-27 · ce91ee9848d2b9ac46386b0f0cbd4bfd9c0cd1948ebc363834cadc7e0997f3d7",
+        "url": ""
+      },
+      {
+        "edition": "web-19d300a0621bd180 · 2026-12-27 · 366cc60a749fe11b361dbef4e541dbca7143827c13c682cb25fa457bf7ba7a88",
+        "id": "source-878f85048f5284d917b97572",
+        "locator": "https://almanac.httparchive.org/en/2024/http",
+        "policy": {
+          "attribution": "HTTP | 2024 | The Web Almanac by HTTP Archive · web-19d300a0621bd180 · 2026-12-27 · 366cc60a749fe11b361dbef4e541dbca7143827c13c682cb25fa457bf7ba7a88",
+          "export": true,
+          "quote": false,
+          "read": true,
+          "reference": true,
+          "revoked": false
+        },
+        "title": "HTTP | 2024 | The Web Almanac by HTTP Archive · web-19d300a0621bd180 · 2026-12-27 · 366cc60a749fe11b361dbef4e541dbca7143827c13c682cb25fa457bf7ba7a88",
+        "url": ""
+      }
+    ],
+    "title": "HTTP",
+    "type": "Article"
+  },
+  "history": [
+    {
+      "at": "2026-12-27T08:59:36+00:00",
+      "id": "article-4f6dc0e0a6a553b2c175708b",
+      "op": "correct",
+      "revision": 1
+    }
+  ],
+  "versions": []
+}
