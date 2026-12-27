@@ -1,9 +1,51 @@
 {
-  "texts": {},
-  "refused": {},
+  "texts": {
+    "9f8e61dfc099279f31b57484a8fa81c91dce8511704b76d42440c19aff45bff7": [
+      [
+        19,
+        29,
+        "article-19f145857554f60ea0360329"
+      ],
+      [
+        771,
+        781,
+        "article-725f4b428c55c3520ec52d19"
+      ]
+    ],
+    "bf1db392ab97ce92788375e2bcbe7d5966ac843e74e87804b96502f0b13101db": [
+      [
+        687,
+        707,
+        "article-4194dabb4b4a2b7e8ca793ec"
+      ]
+    ],
+    "c942e92a3dadcb4ddd3ab989d1aaa67a517f979456a5565a1886dcda93dd89f7": [
+      [
+        265,
+        273,
+        "article-05c45d5f7aed146846c59d1d"
+      ],
+      [
+        325,
+        331,
+        "article-c7c4646ec597ee4642225135"
+      ]
+    ]
+  },
+  "refused": {
+    "a9a8373a4f9920f61f2cfeb807c1fb3d3fca53e147e72dba86de7b91b7b8af14": [
+      [
+        562,
+        568,
+        "article-845574402774fe14f82c4733"
+      ]
+    ]
+  },
   "names": {
     "title": "PageRank",
+    "proper": true,
     "forms": [
+      "PageRank",
       "algorithme PageRank",
       "Page Rank"
     ]
