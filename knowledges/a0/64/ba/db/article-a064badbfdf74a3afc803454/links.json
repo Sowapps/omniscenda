@@ -1,9 +1,70 @@
 {
-  "texts": {},
-  "refused": {},
+  "texts": {
+    "0fed7473a88edbdf3545bb7f7d5f072c717266922aa8e4f5b4e796ceb58a27fb": [
+      [
+        3,
+        28,
+        "article-f4895000f177729e710b434f"
+      ],
+      [
+        78,
+        109,
+        "article-933e9996a6e12a6193563628"
+      ],
+      [
+        400,
+        422,
+        "article-3c7b2a506436b9b52ea96903"
+      ],
+      [
+        693,
+        719,
+        "article-c263166b8152062440fec7f7"
+      ]
+    ],
+    "d445583980cbdb39633181d818caa544bee327f8cda1934a566e89aba34b1229": [
+      [
+        842,
+        864,
+        "article-fac68d3fd9afa64bb856f6c1"
+      ]
+    ],
+    "df3a19e10ae3dcb02da063705e0ce35686af67340a1169d7e6e24c97e68c3a16": [
+      [
+        325,
+        334,
+        "article-21379158fd4b927223a49c24"
+      ]
+    ],
+    "b3414f30191c26a8773e1832f67d64867dbb2db5a9886fd21c9ae07b1bbb2cc7": [
+      [
+        529,
+        537,
+        "article-5de570dd7ee9a22e97a244f3"
+      ]
+    ]
+  },
+  "refused": {
+    "df3a19e10ae3dcb02da063705e0ce35686af67340a1169d7e6e24c97e68c3a16": [
+      [
+        452,
+        463,
+        "article-fc33e9bd8154afd9e9f6472e"
+      ]
+    ],
+    "8e21a09e9226307ba71494e66f3e8506617a512a4703ef1c3a9516f8e7d155e1": [
+      [
+        1221,
+        1231,
+        "article-fc33e9bd8154afd9e9f6472e"
+      ]
+    ]
+  },
   "names": {
     "title": "Transformeur (apprentissage automatique)",
+    "proper": false,
     "forms": [
+      "Transformeur",
       "Transformer",
       "modèle Transformer",
       "architecture Transformer",
