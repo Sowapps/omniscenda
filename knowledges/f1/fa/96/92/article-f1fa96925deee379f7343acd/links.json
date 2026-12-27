@@ -1,0 +1,32 @@
+{
+  "texts": {
+    "fa70a0ad7157a3f989ddd291573075bb15deaa8de4beab1f857fac967b8a28dc": [
+      [
+        128,
+        139,
+        "article-f761b394d9a40297b513a8cc"
+      ],
+      [
+        408,
+        419,
+        "article-fe4f14083d878cda66d26950"
+      ]
+    ]
+  },
+  "refused": {
+    "390cfabeb93a142209ec1c352b51c819ff790194320dede20daca5e933aaa51b": [
+      [
+        612,
+        621,
+        "article-21379158fd4b927223a49c24"
+      ]
+    ]
+  },
+  "names": {
+    "title": "Lac Michigan",
+    "proper": true,
+    "forms": [
+      "Lac Michigan"
+    ]
+  }
+}
