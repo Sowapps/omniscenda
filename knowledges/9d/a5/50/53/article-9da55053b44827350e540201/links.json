@@ -1,6 +1,14 @@
 {
   "texts": {},
-  "refused": {},
+  "refused": {
+    "0c44188cbe6c1f892dd4c433085f68f2cf02dd8ea6e3d105d0887b188df67a69": [
+      [
+        217,
+        228,
+        "article-a064badbfdf74a3afc803454"
+      ]
+    ]
+  },
   "names": {
     "title": "Déclaration d’indépendance des treize colonies britanniques d’Amérique (1776)",
     "proper": true,
