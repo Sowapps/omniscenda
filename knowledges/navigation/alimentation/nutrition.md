@@ -19,5 +19,6 @@
 - [Sushi](../../81/3b/42/4b/article-813b424bd0ff951bab69cd84/README.md)
 - [Tiramisu](../../9d/d5/76/75/article-9dd57675362c31de61de2230/README.md)
 - [Variantes du tiramisu](../../f8/b8/b0/71/article-f8b8b071709486a7a16aed49/README.md)
+- [Véganisme](../../10/ed/43/bf/article-10ed43bfb99979905b5b3ec4/README.md)
 - [Végétarisme](../../30/6d/55/7e/article-306d557e19ad71acbe11cba7/README.md)
 - [Équilibre alimentaire](../../14/d5/2c/3a/article-14d52c3ad62f5755e6b3d07d/README.md)

@@ -5,6 +5,7 @@
 ## Thèmes
 
 - [Agronomie](agronomie.md)
+- [Cuisines du monde](cuisines-du-monde.md)
 - [Ingrédients](ingredients.md)
 - [Nutrition](nutrition.md)
 - [Plantes cultivées](plantes-cultivees.md)
