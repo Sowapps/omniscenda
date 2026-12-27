@@ -3,7 +3,10 @@
   "refused": {},
   "names": {
     "title": "Fièvre",
+    "proper": false,
     "forms": [
+      "Fièvre",
+      "fièvres",
       "pyrexie"
     ]
   }
