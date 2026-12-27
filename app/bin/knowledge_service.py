@@ -5,6 +5,7 @@ The web pages only write what is asked. A failure here never reaches a reader.
 """
 import argparse
 from contextlib import closing
+import json
 import os
 from pathlib import Path
 import signal
@@ -14,7 +15,7 @@ import time
 
 BIN = Path(__file__).resolve().parent
 sys.path.insert(0, str(BIN))
-from knowledge_exchange import Exchange, Refused  # noqa: E402
+from knowledge_exchange import Exchange, Refused, write  # noqa: E402
 import v1_titles as titles  # noqa: E402
 
 PULSE = 30        # Seconds between two looks at the schedule.
@@ -49,15 +50,12 @@ class Service:
                 db.rollback()
                 raise
 
-    def pulse(self, **fields):
-        def change(ctx):
-            row = ctx.get(titles.SERVICE, "service", optional=True)
-            state = self.exchange.status()
-            shown = {key: state.get(key) for key in ("received", "sent", "waiting", "problem", "knowledges")}
-            shown |= dict(aside=len(state.get("aside") or {}), conflicts=sum(1 for _ in (self.exchange.folder / "conflicts").glob("*/conflict.json")))
-            ctx.save(titles.SERVICE, "service", dict(seen=ctx.now, model=self.model["available"], blockers=self.model.get("blockers", []), exchange=shown, **fields),
-                     row["revision"] if row else 0)
-        self.write(change)
+    def pulse(self):
+        """A sign of life is one small file, replaced each time. The store keeps history and must not grow with it."""
+        state = self.exchange.status()
+        shown = {key: state.get(key) for key in ("received", "sent", "waiting", "problem", "knowledges")}
+        shown |= dict(aside=len(state.get("aside") or {}), conflicts=len(state.get("conflicts") or []))
+        write(self.home / titles.SIGN, json.dumps(dict(seen=int(self.clock()), model=self.model["available"], blockers=self.model.get("blockers", []), exchange=shown)).encode())
 
     @staticmethod
     def check():
@@ -90,23 +88,26 @@ class Service:
                          stdout=sp.PIPE, stderr=sp.STDOUT, env={k: v for k, v in os.environ.items() if k != "OS_KNOWLEDGE_KEY"} | {"OS_PRIVATE_HOME": str(self.home)})
         os.set_blocking(child.stdout.fileno(), False)
         text = ""
-        while child.poll() is None:
-            time.sleep(5)
-            text += child.stdout.read() or ""
-            self.pulse()
-            if self.write(lambda ctx: ctx.get(titles.KIND, row["id"])).get("stop"):
+        try:
+            while child.poll() is None:
+                time.sleep(5)
+                text += child.stdout.read() or ""
+                self.pulse()
+                if self.write(lambda ctx: ctx.get(titles.KIND, row["id"])).get("stop"):
+                    return dict(stopped=True)
+        finally:
+            # No writer goes on, and spends, once nobody follows it.
+            if child.poll() is None:
                 child.terminate()
                 try:
                     child.wait(timeout=30)
                 except sp.TimeoutExpired:
                     child.kill()
                     child.wait()
-                return dict(stopped=True)
         text += child.stdout.read() or ""
         lines = [line for line in text.splitlines() if line.strip()]
         done = next((line for line in lines if line.startswith("ACQUIRED ")), None)
         if done:
-            import json
             return json.loads(done.removeprefix("ACQUIRED "))
         raise Refused((lines or ["no answer"])[-1].split(": ", 1)[-1])
 
@@ -125,6 +126,9 @@ class Service:
             if self.exchange.remote and self.exchange.due():
                 self.trade("send")
             return False
+        if row.get("stop"):
+            self.update(row["id"], status="stopped", reason="Stopped by request")
+            return True
         if not self.model["available"]:
             return False  # The row waits, and the page says why.
         if row["status"] == "queued" and self.exchange.remote:
@@ -139,7 +143,14 @@ class Service:
             else:
                 self.update(row["id"], status="delivered", article=done["article"], seconds=done["seconds"], tokens=done["tokens"], reason="")
         except (Refused, OSError, ValueError, KeyError) as reason:
-            self.update(row["id"], status="refused", reason=titles.readable(reason))
+            # A quota reached or a lost login is not an answer on the title. Its text is kept and it waits.
+            self.model, self.probed = self.probe(), self.clock()
+            if self.model["available"]:
+                self.update(row["id"], status="refused", reason=titles.readable(reason))
+            else:
+                self.update(row["id"], status="queued", reason="")
+                self.pulse()
+                return False
         # The end of a batch sends what it produced.
         if self.exchange.remote and (self.write(titles.due) is None or self.exchange.due()):
             self.trade("send")

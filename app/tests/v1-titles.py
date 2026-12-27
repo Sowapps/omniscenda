@@ -129,6 +129,55 @@ class Titles(unittest.TestCase):
         self.service(acquire=lambda row: again.append(row["title"]) or dict(article="a", seconds=1, tokens=1)).step()
         self.assertEqual(again, [started])
 
+    def test_a_stop_asked_before_a_restart_is_not_forgotten(self):
+        self.call("K02", FOUNDER, title="Levure")
+
+        def cut(row):
+            raise KeyboardInterrupt
+
+        with self.assertRaises(KeyboardInterrupt):
+            self.service(acquire=cut).step()
+        row = self.call("K01", FOUNDER)["items"][0]
+        self.call("K03", FOUNDER, id=row["id"], revision=row["revision"])
+        self.service(acquire=lambda row: self.fail("started again")).step()
+        self.assertEqual(self.call("K01", FOUNDER)["items"][0]["status"], "stopped")
+
+    def test_a_quota_reached_during_a_text_keeps_the_title_waiting(self):
+        self.call("K02", FOUNDER, title="Levure")
+        answers = [dict(available=True, blockers=[]), dict(available=False, blockers=["claude_limits_reached"])]
+
+        def acquire(row):
+            raise exchange.Refused("the first draft was interrupted (rate limit)")
+
+        self.assertFalse(self.service(acquire=acquire, probe=lambda: answers.pop(0)).step())
+        self.assertEqual(self.call("K01", FOUNDER)["items"][0]["status"], "queued")
+
+    def test_a_sign_of_life_adds_nothing_to_the_store(self):
+        def size():
+            with closing(connect(self.home, readonly=True)) as db:
+                return [db.execute(f"SELECT count(*) FROM {name}").fetchone()[0] for name in ("records", "history", "audit")]
+
+        service = self.service()
+        service.step()
+        before = size()
+        for _ in range(20):
+            service.pulse()
+        self.assertEqual(size(), before)
+
+    def test_no_writer_goes_on_after_the_service(self):
+        children = []
+        real = sp.Popen
+
+        def slow(command, **options):
+            children.append(real([sys.executable, "-c", "import time; time.sleep(60)"], **options))
+            return children[-1]
+
+        service = self.service()
+        with patch.object(knowledge_service.sp, "Popen", slow), patch.object(knowledge_service.time, "sleep", side_effect=SystemExit):
+            with self.assertRaises(SystemExit):
+                service.start(dict(id="title-x", title="Levure"))
+        self.assertIsNotNone(children[0].poll())
+
     def test_a_failed_exchange_never_stops_the_service(self):
         service = self.service()
         service.exchange.remote = "somewhere"

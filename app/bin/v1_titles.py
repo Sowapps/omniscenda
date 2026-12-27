@@ -2,12 +2,13 @@
 
 The schedule belongs to the project. Whoever holds the operation sees and drives every row, whatever account created it.
 """
+import json
 import re
 
 from v1_core import identifier, new_id, require
 
 KIND = "titleAcquisition"
-SERVICE = "knowledgeService"
+SIGN = "knowledge-service.json"  # In the private instance, replaced by the service at each sign of life.
 OPEN = ("queued", "running")
 LIMIT = 24            # Titles in one request.
 HORIZON = 366 * 86400
@@ -20,7 +21,11 @@ def view(row):
 
 def service(ctx):
     """What the separate process last said about itself, so that a page never promises what cannot start."""
-    row = ctx.get(SERVICE, "service", optional=True) or {}
+    path = ctx.home / SIGN
+    try:
+        row = json.loads(path.read_bytes()) if path.is_file() and not path.is_symlink() else {}
+    except (OSError, ValueError):
+        row = {}
     seen = row.get("seen", 0)
     return dict(running=ctx.now - seen <= SILENT, seen=seen or None, model=row.get("model"), blockers=row.get("blockers", []), exchange=row.get("exchange"))
 

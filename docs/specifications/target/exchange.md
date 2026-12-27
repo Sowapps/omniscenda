@@ -86,6 +86,7 @@ The [current chapter](../current/exchange.md) covers the two folders, the branch
 
 - The forge delivers its knowledges by the branch alone, and the 206 present ones start that branch.
 - [The rehearsal](../../../app/tests/v1-exchange-rehearsal.py) passes with the forge, production and a new instance that acquire, send and read each other. [The faults](../../../app/tests/v1-exchange.py) listed below pass at the boundary of the exchange, with simulated releases and formats. A real upgrade from the public version, then back, remains.
+- Private studies of delivered titles stay on the instance. A rule for keeping or removing them is still to be chosen.
 - An operator ends a conflict from the application. Until then both texts stay and the page counts them.
 - Production is bound to the branch only when the operator asks for it. It needs a deployment, a signed-in model client and a key that the code branches refuse.
 
