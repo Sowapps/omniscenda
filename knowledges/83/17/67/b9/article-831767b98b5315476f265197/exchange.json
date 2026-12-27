@@ -1,0 +1,22 @@
+{
+  "clinical": true,
+  "meaning": "Le hamburger est un plat, un sandwich chaud composé d'un pain rond garni d'un steak haché, emblématique de la restauration rapide américaine.",
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "alimentation/plats",
+  "alias": "hamburger",
+  "filename": "article-831767b98b5315476f265197.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "c1aa802807b909652f9a0c928a95d93adecc0054f504762c1b2b131ab23fc446",
+    "layout.json": "6f82dccc77cf9c0387d1bd8187e7cad65690df4b806bf3cf95ee5f0278d9ecde",
+    "links.json": "bfb9a32bd99b96e46be6bedfe8b7df7cce90a42bb70516d4c57ec72ec9274166",
+    "record.json": "1031a84d452ac9e9c21b86cff148e4a95e4443b45f628ca650559b299f1b08d0"
+  }
+}
