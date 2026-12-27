@@ -1,0 +1,215 @@
+{
+  "allowed": true,
+  "facts": [],
+  "id": "article-4194dabb4b4a2b7e8ca793ec",
+  "kind": "subject",
+  "lang": "fr",
+  "lead": "Un moteur de recherche est une application informatique qui explore le Web, analyse les pages trouvées et en conserve une description dans un index, c'est-à-dire une grande base de données consultable. Lorsqu'un internaute saisit une requête, formée de quelques mots ou d'une question, le moteur lui présente une page de résultats contenant des liens vers des sites. Le travail d'exploration est confié à des programmes automatiques, appelés robots d'indexation. Google Search, l'exemple le mieux documenté ici, dit parcourir ainsi des milliards de pages et héberger son index sur des milliers d'ordinateurs. L'index ne contient pourtant pas tout le Web : certaines pages ne sont pas explorées, d'autres le sont sans être retenues. Parce qu'ils traitent des données personnelles, les moteurs doivent respecter, dans l'Union européenne, le droit qui protège ces données.",
+  "leadRefs": [
+    "source-616476f0b02f3ba77d2d4d39",
+    "source-b172794c922293c9a415d605",
+    "source-a36a620ec353a31a284b6499"
+  ],
+  "policy": {
+    "attribution": "Moteur de recherche",
+    "export": true,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "relations": [],
+  "revision": 1,
+  "sections": [
+    {
+      "heading": "La découverte et l'exploration des pages",
+      "refs": [
+        "source-616476f0b02f3ba77d2d4d39"
+      ],
+      "text": "Il n'existe pas de registre central de toutes les pages du Web. Un moteur doit donc chercher sans cesse les pages nouvelles ou modifiées. La documentation de Google Search Central, rédigée par l'entreprise, distingue plusieurs voies de découverte. Certaines pages sont déjà connues parce que le robot les a visitées. D'autres apparaissent lorsqu'il relève, sur une page connue, un lien vers une adresse nouvelle. D'autres encore sont signalées par le responsable d'un site, qui transmet une liste de pages appelée plan de site. Selon l'entreprise, la grande majorité des pages présentes dans ses résultats sont toutefois trouvées automatiquement, sans avoir été proposées à la main.\n\nConnaître une adresse ne suffit pas : le robot doit encore visiter la page pour en lire le contenu. Chez Google, ce programme se nomme Googlebot. Un algorithme, c'est-à-dire une suite de règles de calcul, détermine les sites à visiter, la fréquence des passages et le nombre de pages à y prélever. Le robot cherche à ne pas surcharger les sites et tient compte de leurs réponses : certaines erreurs renvoyées par le serveur l'invitent à ralentir. Il exécute aussi les programmes JavaScript intégrés aux pages, car une partie du contenu n'apparaît parfois qu'après leur exécution.\n\nDes zones du Web échappent à cette visite. Le responsable d'un site peut interdire l'exploration de certaines pages, et d'autres ne sont accessibles qu'après connexion à un compte. Ces règles sont celles de Google ; elles ne prouvent pas que tous les moteurs procèdent de la même façon."
+    },
+    {
+      "heading": "L'analyse et l'indexation",
+      "refs": [
+        "source-616476f0b02f3ba77d2d4d39",
+        "source-ee0d3852aaf50a788fce46fd"
+      ],
+      "text": "Après l'exploration vient l'indexation, au cours de laquelle le moteur tente de comprendre le sujet de chaque page. D'après la documentation de Google Search Central, il analyse le texte, le titre, les images et les vidéos, ainsi que des indications placées dans le code, comme la description textuelle associée à une image.\n\nUn même contenu peut se trouver à plusieurs adresses. Google regroupe donc les pages semblables et choisit la plus représentative du groupe, dite page canonique. C'est elle qui peut figurer dans les résultats. Les autres versions restent utilisables dans certains cas, par exemple pour une personne qui cherche depuis un téléphone. Les informations recueillies sur la page canonique et son groupe peuvent ensuite être enregistrées dans l'index.\n\nCet enregistrement n'est pas garanti : il dépend notamment du contenu de la page. L'entreprise précise qu'elle ne promet ni d'explorer, ni d'indexer, ni d'afficher une page, même lorsque celle-ci respecte ses consignes. L'absence d'une page dans les résultats ne prouve donc pas qu'elle n'existe pas.\n\nPour retrouver vite les pages qui contiennent un mot, les moteurs s'appuient couramment, selon l'encyclopédie collaborative Wikipédia, sur un index inversé. Au lieu de dresser la liste des mots de chaque document, celui-ci indique, pour chaque mot, les documents où il figure. Le moteur n'a donc pas à relire tous les documents un par un à chaque requête. Certains index enregistrent aussi la position des mots, ce qui permet de chercher une expression exacte, mais demande plus de calcul et d'espace. Il s'agit d'un principe général : il ne dit pas comment Google organise précisément son propre index."
+    },
+    {
+      "heading": "La sélection et l'ordre des résultats",
+      "refs": [
+        "source-c29ccc70d100ac68cbfcf73c",
+        "source-616476f0b02f3ba77d2d4d39"
+      ],
+      "text": "La dernière étape consiste à présenter des pages en réponse à une requête. Des millions de pages peuvent contenir un même mot, mais toutes ne répondent pas aussi bien à la demande. Selon l'encyclopédie collaborative Wikipédia, l'utilité d'un moteur dépend donc de la pertinence de ses résultats, et la plupart des moteurs classent les pages pour placer en tête celles qu'ils jugent les meilleures. Une page peut l'emporter parce qu'elle est plus pertinente, plus populaire ou mieux reconnue. Les méthodes de classement varient beaucoup d'un moteur à l'autre et changent avec le temps.\n\nPour préparer cette étape, Google recueille pendant l'indexation des signaux, c'est-à-dire des indices sur chaque page canonique. Sa documentation cite la langue de la page, le pays auquel son contenu se rapporte et sa facilité d'utilisation. Il s'agit d'exemples, et non de la liste complète des critères. Ils ne permettent pas de connaître le poids de chacun, ni d'expliquer pourquoi une page précise en devance une autre.\n\nL'entreprise affirme ne pas accepter de paiement pour explorer un site plus souvent ou pour mieux le classer. Cette déclaration vient de l'exploitant lui-même et ne constitue pas un contrôle indépendant. Elle ne renseigne pas non plus sur la publicité ni sur les revenus du moteur."
+    },
+    {
+      "heading": "Les résumés produits par intelligence artificielle",
+      "refs": [
+        "source-b172794c922293c9a415d605"
+      ],
+      "text": "Un moteur peut afficher davantage qu'une liste de liens. Google a ainsi introduit les « AI Overviews », des résumés rédigés par une intelligence artificielle et placés en haut de nombreuses pages de résultats. Des éditeurs en ligne leur attribuent une baisse de leur fréquentation, au motif que les internautes se contenteraient du résumé.\n\nUne étude du Pew Research Center publiée en 2025 a examiné la navigation de 900 adultes des États-Unis en mars 2025. Elle porte sur 68 879 recherches uniques effectuées sur Google, dont 18 % ont donné lieu à un résumé. Les requêtes longues en produisaient plus souvent : 8 % de celles d'un ou deux mots, contre 53 % de celles d'au moins 10 mots.\n\nLes participants ont cliqué sur un lien de résultat classique dans 8 % des visites lorsqu'un résumé était présent, contre 15 % en son absence. Un lien figurant dans le résumé lui-même n'a été suivi que dans 1 % des visites aux pages qui en comportaient un. Avec ou sans résumé, environ deux tiers des recherches se sont terminées sans clic sur un lien de la page : l'internaute poursuivait sa navigation sur Google ou quittait le site.\n\nCes écarts montrent une association, mais ils n'établissent pas que le résumé cause à lui seul la baisse des clics, puisque les requêtes qui en déclenchent diffèrent des autres. De plus, les pages de résultats ont été reconstituées en avril 2025, après les recherches, alors que les résumés peuvent changer avec le temps. L'étude ne mesure ni les autres pays ni les autres moteurs."
+    },
+    {
+      "heading": "Le droit au déréférencement en Europe",
+      "refs": [
+        "source-a36a620ec353a31a284b6499",
+        "source-83b2e24a79aa0005218c24e6",
+        "source-8f4c8ed0db0ac4e448b1a4cd"
+      ],
+      "text": "Une recherche sur le nom d'une personne peut rassembler des informations dispersées à son sujet. Dans l'arrêt Google Spain du 13 mai 2014, la Cour de justice de l'Union européenne a jugé que les moteurs de recherche sont responsables du traitement de ces données. Ils doivent donc respecter le droit européen de la protection des données personnelles, fondé à l'époque de l'affaire sur une directive de 1995.\n\nIl en découle un droit au déréférencement. Sous certaines conditions, une personne peut demander à l'exploitant du moteur de retirer des liens de la liste obtenue en cherchant son nom. La Commission nationale de l'informatique et des libertés (CNIL), autorité française de protection des données, souligne que l'information n'est pas effacée du site d'origine. Elle reste accessible directement sur ce site, ou par le moteur avec d'autres mots-clés.\n\nCe droit n'est pas absolu. Le Conseil d'État, plus haute juridiction administrative française, rappelle que la Cour exige un juste équilibre entre la vie privée de la personne et l'intérêt des internautes à accéder à l'information. L'exploitant peut donc refuser une demande. Quatre personnes auxquelles Google avait opposé un refus ont ainsi saisi la CNIL, puis le Conseil d'État lorsque leurs plaintes ont été closes. Avant de trancher, celui-ci a interrogé la Cour, notamment sur les données sensibles et sur les articles de presse.\n\nLa Cour a répondu par un arrêt du 24 septembre 2019. Le 6 décembre 2019, le Conseil d'État a rendu 13 décisions qui fixent les conditions de ce droit en France, sur le fondement du règlement général sur la protection des données (RGPD), un texte européen. La protection est la plus forte pour les données pénales et pour les données sensibles, qui révèlent par exemple l'orientation sexuelle ou les opinions politiques ou religieuses. L'exploitant ne peut alors refuser le déréférencement que si l'accès à ces données à partir du nom de la personne est strictement nécessaire à l'information du public. Pour les autres données personnelles, un intérêt prépondérant du public suffit. Comptent aussi le rôle de la personne dans la vie publique, la manière dont l'information a été rendue publique et la possibilité d'y accéder par ailleurs. La présentation de ces décisions par le Conseil d'État n'indique pas l'issue propre aux quatre demandes évoquées plus haut."
+    },
+    {
+      "heading": "L'histoire et la diversité des moteurs",
+      "refs": [
+        "source-b172794c922293c9a415d605",
+        "source-c29ccc70d100ac68cbfcf73c",
+        "source-f065e40714875d93a642bec4",
+        "source-50312601a9f64b8be4f2e39e"
+      ],
+      "text": "Google n'est pas le seul moteur de recherche. L'étude du Pew Research Center publiée en 2025 mentionne d'autres moteurs, mais les écarte de son analyse, faute de pouvoir y repérer techniquement les résumés automatiques. La place de Google dans cet article tient donc aux documents disponibles et non à une comparaison des moteurs.\n\nSa domination est néanmoins nette. Selon la société de mesure StatCounter, citée par Wikipédia, sa part mondiale était d'environ 89 à 90 % en mai 2025, contre environ 4 % pour Bing, le deuxième moteur. La situation varie selon les pays : toujours d'après Wikipédia, Yandex devance largement Google en Russie, et Baidu était en tête en Chine au début de 2024, avec environ 59,3 %. L'encyclopédie rapporte aussi qu'en 2024, dans une affaire engagée par le ministère de la Justice des États-Unis, la domination de Google a été jugée constitutive d'un monopole illégal.\n\nLes premiers outils de recherche d'Internet sont plus anciens que le Web, dont Wikipédia situe les débuts en décembre 1990. WHOIS, qui servait à chercher des utilisateurs, remonte à 1982. Archie, lancé le 10 septembre 1990, est présenté comme le premier moteur bien documenté à avoir cherché des fichiers de contenu. Il portait sur des fichiers accessibles par FTP, un protocole de transfert, et non sur des pages Web. Selon Wikipédia, sa première version fut écrite par Alan Emtage, alors étudiant de cycle supérieur à l'université McGill de Montréal.\n\nEn décembre 1993 apparut JumpStation, créé par Jonathon Fletcher et hébergé par l'université de Stirling, en Écosse. D'après la même encyclopédie, ce fut le premier moteur du Web à fonctionner comme ceux d'aujourd'hui : un robot constituait l'index, l'internaute saisissait des mots-clés et recevait une liste d'adresses. Il n'indexait les pages que d'après leurs titres et leurs intertitres, et ne classait pas les résultats. Cette formule ne dit pas si des outils de recherche d'un autre type l'avaient précédé sur le Web.\n\nEn 1996, Robin Li mit au point RankDex, premier moteur à évaluer la qualité des sites d'après les hyperliens, c'est-à-dire les liens entre pages. Google déposa en 1998 un brevet pour un procédé très proche, puis devint le moteur dominant dans les années 2000. Ces repères ne forment pas une histoire complète."
+    }
+  ],
+  "slug": "article-4194dabb4b4a2b7e8ca793ec",
+  "sources": [
+    {
+      "edition": "web-6a009f04a6403e9f · 2026-12-27 · 403ee3eb508044da1b218347be72e70f5c2d83b8083c94a41045f21a016219e0",
+      "id": "source-616476f0b02f3ba77d2d4d39",
+      "locator": "https://developers.google.com/search/docs/fundamentals/how-search-works?hl=en",
+      "policy": {
+        "attribution": "In-Depth Guide to How Google Search Works | Google Search Central | Documentation | Google for Developers · web-6a009f04a6403e9f · 2026-12-27 · 403ee3eb508044da1b218347be72e70f5c2d83b8083c94a41045f21a016219e0",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "In-Depth Guide to How Google Search Works | Google Search Central | Documentation | Google for Developers · web-6a009f04a6403e9f · 2026-12-27 · 403ee3eb508044da1b218347be72e70f5c2d83b8083c94a41045f21a016219e0",
+      "url": ""
+    },
+    {
+      "edition": "web-cbdfeb9484ad9afc · 2026-12-27 · d4c2ac0b89ab75489f2add9fa963d9d9dabc64ba8fe5f2f12ac2fbc15588b39d",
+      "id": "source-b172794c922293c9a415d605",
+      "locator": "https://www.pewresearch.org/short-reads/2025/07/22/google-users-are-less-likely-to-click-on-links-when-an-ai-summary-appears-in-the-results/",
+      "policy": {
+        "attribution": "Do people click on links in Google AI summaries? | Pew Research Center · web-cbdfeb9484ad9afc · 2026-12-27 · d4c2ac0b89ab75489f2add9fa963d9d9dabc64ba8fe5f2f12ac2fbc15588b39d",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Do people click on links in Google AI summaries? | Pew Research Center · web-cbdfeb9484ad9afc · 2026-12-27 · d4c2ac0b89ab75489f2add9fa963d9d9dabc64ba8fe5f2f12ac2fbc15588b39d",
+      "url": ""
+    },
+    {
+      "edition": "web-1e967bf5ad3edf08 · 2026-12-27 · a11ddf96df0e98e874060bdf86e647a993a96e83e07d410df9a45679838bf3d0",
+      "id": "source-a36a620ec353a31a284b6499",
+      "locator": "https://cnil.fr/fr/definition/droit-au-dereferencement",
+      "policy": {
+        "attribution": "Droit au déréférencement | CNIL · web-1e967bf5ad3edf08 · 2026-12-27 · a11ddf96df0e98e874060bdf86e647a993a96e83e07d410df9a45679838bf3d0",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Droit au déréférencement | CNIL · web-1e967bf5ad3edf08 · 2026-12-27 · a11ddf96df0e98e874060bdf86e647a993a96e83e07d410df9a45679838bf3d0",
+      "url": ""
+    },
+    {
+      "edition": "web-930c74a1d32dc597 · 2026-12-27 · 2767e23919cc4e652ca40b193090c024e9a85ae42b28293a78160491585983b0",
+      "id": "source-ee0d3852aaf50a788fce46fd",
+      "locator": "https://en.wikipedia.org/wiki/Inverted_index",
+      "policy": {
+        "attribution": "Inverted index - Wikipedia · web-930c74a1d32dc597 · 2026-12-27 · 2767e23919cc4e652ca40b193090c024e9a85ae42b28293a78160491585983b0",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Inverted index - Wikipedia · web-930c74a1d32dc597 · 2026-12-27 · 2767e23919cc4e652ca40b193090c024e9a85ae42b28293a78160491585983b0",
+      "url": ""
+    },
+    {
+      "edition": "web-e84dfb8a8535fd30 · 2026-12-27 · 2dbeec444e0e984be9464cac4398ba409b94cdc1d42929eaf57cd38989910db5",
+      "id": "source-c29ccc70d100ac68cbfcf73c",
+      "locator": "https://en.wikipedia.org/wiki/Search_engine",
+      "policy": {
+        "attribution": "Search engine - Wikipedia · web-e84dfb8a8535fd30 · 2026-12-27 · 2dbeec444e0e984be9464cac4398ba409b94cdc1d42929eaf57cd38989910db5",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Search engine - Wikipedia · web-e84dfb8a8535fd30 · 2026-12-27 · 2dbeec444e0e984be9464cac4398ba409b94cdc1d42929eaf57cd38989910db5",
+      "url": ""
+    },
+    {
+      "edition": "web-58892e4deb879b6c · 2026-12-27 · ab3316d07f1f202e391a9ca9ec8a42d3a9f33ab1b84bad7514381d9634af6d83",
+      "id": "source-83b2e24a79aa0005218c24e6",
+      "locator": "https://conseil-etat.fr/site/actualites/droit-au-dereferencement",
+      "policy": {
+        "attribution": "Droit au déréférencement - Conseil d'État · web-58892e4deb879b6c · 2026-12-27 · ab3316d07f1f202e391a9ca9ec8a42d3a9f33ab1b84bad7514381d9634af6d83",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Droit au déréférencement - Conseil d'État · web-58892e4deb879b6c · 2026-12-27 · ab3316d07f1f202e391a9ca9ec8a42d3a9f33ab1b84bad7514381d9634af6d83",
+      "url": ""
+    },
+    {
+      "edition": "web-6a0aa4806611a0f8 · 2026-12-27 · cefdf36f33401292d8fb6a425e647edd28365da48063331c0636643522908fe1",
+      "id": "source-8f4c8ed0db0ac4e448b1a4cd",
+      "locator": "https://www.conseil-etat.fr/actualites/droit-a-l-oubli-le-conseil-d-etat-donne-le-mode-d-emploi",
+      "policy": {
+        "attribution": "Droit à l’oubli : le Conseil d’État donne le mode d’emploi - Conseil d'État · web-6a0aa4806611a0f8 · 2026-12-27 · cefdf36f33401292d8fb6a425e647edd28365da48063331c0636643522908fe1",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Droit à l’oubli : le Conseil d’État donne le mode d’emploi - Conseil d'État · web-6a0aa4806611a0f8 · 2026-12-27 · cefdf36f33401292d8fb6a425e647edd28365da48063331c0636643522908fe1",
+      "url": ""
+    },
+    {
+      "edition": "web-c166293cb5a7d3f6 · 2026-12-27 · 982cbe91c73bda9fba25911fddca6de46ad7f5322e275c1c72e5f504a8620ca3",
+      "id": "source-f065e40714875d93a642bec4",
+      "locator": "https://en.wikipedia.org/wiki/Archie_(search_engine)",
+      "policy": {
+        "attribution": "Archie (search engine) - Wikipedia · web-c166293cb5a7d3f6 · 2026-12-27 · 982cbe91c73bda9fba25911fddca6de46ad7f5322e275c1c72e5f504a8620ca3",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Archie (search engine) - Wikipedia · web-c166293cb5a7d3f6 · 2026-12-27 · 982cbe91c73bda9fba25911fddca6de46ad7f5322e275c1c72e5f504a8620ca3",
+      "url": ""
+    },
+    {
+      "edition": "web-50fd5114aa4ae536 · 2026-12-27 · f9bf7ee70f9ee5af5785232fe45d1487678845cab7e67a88b98c7a975e203040",
+      "id": "source-50312601a9f64b8be4f2e39e",
+      "locator": "https://en.wikipedia.org/wiki/JumpStation",
+      "policy": {
+        "attribution": "JumpStation - Wikipedia · web-50fd5114aa4ae536 · 2026-12-27 · f9bf7ee70f9ee5af5785232fe45d1487678845cab7e67a88b98c7a975e203040",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "JumpStation - Wikipedia · web-50fd5114aa4ae536 · 2026-12-27 · f9bf7ee70f9ee5af5785232fe45d1487678845cab7e67a88b98c7a975e203040",
+      "url": ""
+    }
+  ],
+  "title": "Moteur de recherche",
+  "type": "Article"
+}
