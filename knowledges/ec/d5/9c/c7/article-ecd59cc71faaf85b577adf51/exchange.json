@@ -1,0 +1,22 @@
+{
+  "clinical": false,
+  "meaning": "Méthode d'apprentissage automatique, en intelligence artificielle, où un modèle apprend à prédire une sortie à partir d'exemples étiquetés.",
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "intelligence-artificielle/fondements",
+  "alias": "apprentissage-supervise",
+  "filename": "article-ecd59cc71faaf85b577adf51.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "0dc57a86810128af4c2a70ca883e0b8317d50d2256d404fc349bedb0a830c37d",
+    "layout.json": "69ddb829681d9b199d0f6250854b8526bd1e7f34a3dd24910f43e037235a5f82",
+    "links.json": "e3592d2245e31735d939095c7413a2bb3f1f2f94c8026acb7fbd70be2cabf40f",
+    "record.json": "663fa39c4d45d03c3d02208b74019f4b811c1138288c56adcb644d5778a19f84"
+  }
+}
