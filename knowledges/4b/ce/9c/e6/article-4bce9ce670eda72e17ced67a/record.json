@@ -1,0 +1,198 @@
+{
+  "allowed": true,
+  "facts": [],
+  "id": "article-4bce9ce670eda72e17ced67a",
+  "kind": "subject",
+  "lang": "fr",
+  "lead": "Un circuit intégré, aussi appelé puce électronique, est un circuit électronique dont les composants et les liaisons sont réalisés sur une même petite pièce de matériau semi-conducteur, le plus souvent du silicium. Il réunit surtout des transistors, mais aussi des résistances et des condensateurs, formés à l'échelle du nanomètre (un milliardième de mètre) dans les fabrications modernes. Son invention, en 1958 et 1959, est généralement attribuée à deux ingénieurs travaillant aux États-Unis, Jack Kilby et Robert Noyce, même si d'autres équipes poursuivaient déjà la même idée. En rassemblant sur une puce ce qu'il fallait auparavant souder pièce par pièce, il a rendu possible l'essor de l'informatique. Sa fabrication demande des centaines d'étapes, beaucoup d'énergie et des produits chimiques dont certains persistent dans l'environnement.",
+  "leadRefs": [
+    "source-2ed3c1e369724805512a4550",
+    "source-90167551a53b58a0029de5a4",
+    "source-ca74139174975662850d4b6c",
+    "source-43973fc21125397e77647869",
+    "source-af5093d7122c71760e123f97"
+  ],
+  "policy": {
+    "attribution": "Circuit intégré",
+    "export": true,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "relations": [],
+  "revision": 1,
+  "sections": [
+    {
+      "heading": "Ce que contient une puce",
+      "refs": [
+        "source-90167551a53b58a0029de5a4",
+        "source-ca74139174975662850d4b6c",
+        "source-2ed3c1e369724805512a4550"
+      ],
+      "text": "Le composant central d'une puce est le transistor, un élément semi-conducteur qui a supplanté le tube radio, car il était nettement plus petit, plus fiable et moins gourmand en énergie. Les transistors permettent notamment d'amplifier un signal ou de faire basculer un circuit d'un état à un autre, à la manière d'un interrupteur. Réunir davantage de composants sur une puce permet de lui confier des fonctions plus complexes, jusqu'à celles d'un petit ordinateur. Des résistances, des condensateurs et un réseau de liaisons métalliques complètent l'ensemble. Dans la version de Noyce, proche de celle qui fut ensuite produite, le silicium sert de semi-conducteur, le dioxyde de silicium d'isolant et l'aluminium de conducteur.\n\nPour former les transistors, on introduit dans le silicium des quantités contrôlées d'atomes étrangers. Cette opération, le dopage, crée des zones de deux types, dits n et p, dont les frontières constituent les jonctions des transistors.\n\nUn circuit intégré peut être analogique, c'est-à-dire traiter des signaux qui varient de façon continue, numérique, donc travailler avec des états distincts, ou combiner les deux. Une grande famille de procédés, appelée CMOS, associe sur un même support des transistors à canal n et à canal p. Selon la fiche de l'IEEE, une organisation professionnelle d'ingénieurs, ces circuits dissipent de l'énergie surtout lorsqu'ils changent d'état, et non en permanence. Ils sont ainsi bien plus économes que les technologies antérieures auxquelles elle les compare."
+    },
+    {
+      "heading": "Des recherches menées en parallèle",
+      "refs": [
+        "source-90167551a53b58a0029de5a4",
+        "source-2ed3c1e369724805512a4550"
+      ],
+      "text": "L'invention du transistor, fin 1947, permit d'assembler des systèmes de plus de dix mille transistors soudés un à un sur des cartes. Le nombre de composants à relier devint pourtant un obstacle pour l'industrie informatique naissante. Dès le début des années 1950, l'idée circulait de fabriquer transistors, résistances et condensateurs dans un seul bloc.\n\nPlusieurs laboratoires s'y essayèrent. En Allemagne, Werner Jacobi, de Siemens, déposa en 1949 un brevet pour un amplificateur à cinq transistors sur une seule puce. Aux États-Unis, Harwick Johnson conçut en 1953, chez RCA, un oscillateur complet sur une puce de germanium, un autre semi-conducteur. Près de Tokyo, Yasuro Tarui réunit en 1957 deux sortes de transistors sur une même puce. Selon un article du Computer History Museum, ces dispositifs n'isolaient pas électriquement leurs éléments actifs les uns des autres, ce qui les cantonnait à des fonctions particulières.\n\nChez Texas Instruments, Jack Kilby chercha une solution plus générale : réaliser chaque composant comme un élément distinct dans le semi-conducteur, puis les relier selon le schéma voulu. Le 12 septembre 1958, il fit fonctionner un oscillateur en germanium. Ses éléments étaient toutefois reliés par de fins fils d'or, ajoutés après coup."
+    },
+    {
+      "heading": "Du prototype au produit",
+      "refs": [
+        "source-2ed3c1e369724805512a4550",
+        "source-9c96fe71af1498e0306b466e",
+        "source-90167551a53b58a0029de5a4"
+      ],
+      "text": "Chez Fairchild Semiconductor, en Californie, Jean Hoerni avait mis au point pour les transistors le procédé dit planaire, qui utilise le dioxyde de silicium comme masque et comme isolant. Robert Noyce en tira parti. Le 23 janvier 1959, il nota dans son cahier l'intérêt de placer plusieurs dispositifs sur un seul morceau de silicium afin de réaliser leurs liaisons pendant la fabrication elle-même. Son brevet, déposé le 30 juillet 1959, fut délivré le 25 avril 1961.\n\nLe passage à l'objet réel fut un travail d'équipe. Le groupe de Jay Last, chez Fairchild, obtint en mai 1960 le premier circuit intégré planaire : une bascule, circuit à deux états stables, comptant quatre transistors et cinq résistances. Texas Instruments avait annoncé son propre concept en mars 1959 et lança son premier modèle commercial un an plus tard.\n\nLa paternité de l'invention donna lieu à de longs procès. Les tribunaux finirent par trancher en faveur de Noyce, alors que les deux entreprises s'étaient déjà entendues. La Fondation Nobel indique que les deux ingénieurs travaillaient indépendamment l'un de l'autre, mais que Kilby fut le premier à déposer une demande de brevet et que Noyce connaissait ce travail en déposant la sienne. Elle considère les deux hommes comme les inventeurs. Kilby reçut la moitié du prix Nobel de physique 2000 ; Noyce était mort en 1990. Le Computer History Museum rappelle de son côté que le prototype de 1958 n'était qu'une tentative parmi d'autres, dont certaines étaient plus anciennes et plus complètement intégrées."
+    },
+    {
+      "heading": "La fabrication couche par couche",
+      "refs": [
+        "source-ca74139174975662850d4b6c",
+        "source-af5093d7122c71760e123f97"
+      ],
+      "text": "La fabrication commence par un lingot de silicium monocristallin, c'est-à-dire formé d'un seul cristal. Il est découpé en disques polis, les plaquettes, sur lesquels les structures sont construites couche après couche. Le travail se déroule dans des usines d'une extrême propreté, car il faut maîtriser la contamination par les particules autant que la chimie, la température et la pression.\n\nL'étape clé est la photolithographie. On dépose sur la plaquette une résine sensible à la lumière, puis on l'expose à travers un masque portant le dessin du circuit. Un développement chimique retire ensuite une partie de la résine. La gravure, par un liquide ou un plasma, reporte le motif dans la couche située dessous. Le dopage se fait surtout en projetant des ions dans le silicium, qu'un chauffage répare ensuite. Des dépôts d'isolant et de métal forment enfin plusieurs niveaux de liaisons.\n\nLa longueur d'onde de la lumière employée conditionne la finesse des motifs. L'IEEE cite, pour la production en grande série, l'ultraviolet extrême, d'une longueur d'onde de 13,5 nm. Ce n'est pas la seule technique : une prépublication diffusée sur arXiv compare deux façons de produire un même circuit de la génération dite de 7 nm, l'une avec cet ultraviolet extrême, l'autre avec un ultraviolet moins extrême, dit profond.\n\nUne fois la plaquette terminée, les puces sont séparées, puis placées dans des boîtiers. Ceux-ci sont le plus souvent soudés à la surface d'une carte de circuit imprimé, qui relie la puce au reste de l'appareil."
+    },
+    {
+      "heading": "Toujours plus de transistors",
+      "refs": [
+        "source-24c0dc267ba013a5a2b32556",
+        "source-90167551a53b58a0029de5a4"
+      ],
+      "text": "Le nombre de composants par puce a augmenté de façon exponentielle. Gordon Moore, cofondateur d'Intel, décrivit cette tendance en 1965, à partir de quelques points seulement, et prévit qu'elle durerait au moins dix ans. La « loi de Moore » n'est pas une loi de la nature : c'est l'observation d'une évolution technique de longue durée.\n\nSon rythme varie selon les présentations. Le site Our World in Data parle d'un doublement du nombre de transistors environ tous les deux ans et juge que les données relevées depuis 1970 suivent cette allure. Le texte de la Fondation Nobel sur le prix de 2000 évoque un doublement du nombre de composants tous les dix-huit mois. Une autre mesure ne doit pas être confondue avec celles-ci : la capacité de calcul des ordinateurs, qui a doublé tous les 1,5 an entre 1975 et 2009 selon Our World in Data.\n\nLe même texte de la Fondation Nobel signalait des puces à plusieurs millions de composants, vendues à des prix presque inchangés. Ce repère date de l'époque du prix et ne décrit pas les puces les plus récentes. La Fondation ajoutait que la miniaturisation s'était heurtée à des limites physiques et à des problèmes de matériaux qu'il avait fallu résoudre."
+    },
+    {
+      "heading": "De la calculatrice aux centres de données",
+      "refs": [
+        "source-90167551a53b58a0029de5a4",
+        "source-2ed3c1e369724805512a4550",
+        "source-ca74139174975662850d4b6c",
+        "source-43973fc21125397e77647869"
+      ],
+      "text": "L'un des premiers emplois du circuit intégré fut la calculatrice de poche, dont Kilby est l'un des inventeurs. Une étude de marché préalable avait pourtant conclu à un intérêt négligeable du public. La conquête spatiale y recourut aussi : un circuit logique de Fairchild, présenté en 1961, équipa l'ordinateur de guidage du programme lunaire Apollo de la NASA.\n\nDans les années 1970, le nombre de composants devint suffisant pour regrouper sur une puce les fonctions essentielles d'un petit ordinateur. Ce fut le microprocesseur, que la Fondation Nobel place, avec le circuit intégré, à l'origine du développement rapide de l'informatique.\n\nLes circuits intégrés sont devenus les éléments de base des systèmes électroniques : ordinateurs, télécommunications, appareils grand public. Un rapport du centre de réflexion européen interface mentionne aussi leur rôle dans les véhicules électriques et les réseaux électriques dits intelligents. Il souligne que les processeurs graphiques des centres de données, des puces spécialisées, attirent l'attention par leur forte consommation d'énergie et d'eau."
+    },
+    {
+      "heading": "Le coût environnemental de la production",
+      "refs": [
+        "source-43973fc21125397e77647869",
+        "source-af5093d7122c71760e123f97"
+      ],
+      "text": "Fabriquer des puces consomme beaucoup d'énergie et d'eau et rejette des gaz à effet de serre et des substances toxiques. Selon le rapport d'interface, l'électricité est la première source d'émissions de cette production, à laquelle s'ajoutent notamment des gaz fluorés. Les procédés les plus avancés, comme la lithographie en ultraviolet extrême, sont nettement plus gourmands.\n\nPour situer le poids de l'Europe, le rapport retient une part de 8 % de la production mondiale de semi-conducteurs en 2021. Il évoque aussi, sans dater précisément cette fourchette, 8 à 10 % de la capacité mondiale, c'est-à-dire de ce que les usines peuvent produire. Il estime que, si l'Union européenne atteignait son objectif de 20 % en 2030, l'industrie européenne des semi-conducteurs consommerait environ 47,4 TWh (térawattheures, ou milliards de kilowattheures) d'électricité cette année-là, soit la moitié de la consommation des centres de données européens. Ses émissions seraient au moins quatre fois celles de 2021. Il s'agit d'une projection liée à cet objectif, non d'un constat. Ces données européennes ne permettent pas de dire quels pays concentrent le reste de la fabrication mondiale.\n\nUne autre préoccupation porte sur les PFAS, des composés fluorés très persistants, qui peuvent s'accumuler dans les êtres vivants jusqu'à des niveaux toxiques. D'après la prépublication d'arXiv, dans la fabrication des semi-conducteurs, ils servent principalement à la photolithographie. À cette étape, seul 0,8 % des quantités utilisées resterait sur la puce ; la majorité part dans les eaux usées ou est incinérée. Pour un même circuit de la génération de 7 nm, ses auteurs calculent que l'ultraviolet extrême demande 18 % de couches contenant des PFAS en moins que l'ultraviolet profond à immersion. Ils précisent que l'empreinte carbone de fabrication n'évolue pas dans le même sens : réduire un impact peut donc en aggraver un autre. Leur modèle compte des couches et des masques, faute de données industrielles assez transparentes ; il ne mesure pas les rejets réels des usines."
+    }
+  ],
+  "slug": "article-4bce9ce670eda72e17ced67a",
+  "sources": [
+    {
+      "edition": "web-a63c9cbb28c4fffe · 2026-12-27 · 034a24d64dbbf7396caf11690a7adc67acc03404f6099a16442c1ec2defd99bf",
+      "id": "source-2ed3c1e369724805512a4550",
+      "locator": "https://computerhistory.org/blog/who-invented-the-ic/",
+      "policy": {
+        "attribution": "Who Invented the IC? - CHM · web-a63c9cbb28c4fffe · 2026-12-27 · 034a24d64dbbf7396caf11690a7adc67acc03404f6099a16442c1ec2defd99bf",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Who Invented the IC? - CHM · web-a63c9cbb28c4fffe · 2026-12-27 · 034a24d64dbbf7396caf11690a7adc67acc03404f6099a16442c1ec2defd99bf",
+      "url": ""
+    },
+    {
+      "edition": "web-752d937e8a8ca89c · 2026-12-27 · 80eea28e70a901be29d438b0f684ce8716eeecccf1e991b7098fc473d14dc17e",
+      "id": "source-90167551a53b58a0029de5a4",
+      "locator": "https://www.nobelprize.org/prizes/physics/2000/popular-information/",
+      "policy": {
+        "attribution": "The Nobel Prize in Physics 2000 - Popular information - NobelPrize.org · web-752d937e8a8ca89c · 2026-12-27 · 80eea28e70a901be29d438b0f684ce8716eeecccf1e991b7098fc473d14dc17e",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "The Nobel Prize in Physics 2000 - Popular information - NobelPrize.org · web-752d937e8a8ca89c · 2026-12-27 · 80eea28e70a901be29d438b0f684ce8716eeecccf1e991b7098fc473d14dc17e",
+      "url": ""
+    },
+    {
+      "edition": "web-27f133627abc2527 · 2026-12-27 · 083e74100b977b9daaa1c31ab8b97acd508dc2b25ccfb6abac3d1e756f0f941f",
+      "id": "source-ca74139174975662850d4b6c",
+      "locator": "https://technav.ieee.org/area/integrated-circuit-manufacture/",
+      "policy": {
+        "attribution": "Integrated circuit manufacture | IEEE Technology Navigator · web-27f133627abc2527 · 2026-12-27 · 083e74100b977b9daaa1c31ab8b97acd508dc2b25ccfb6abac3d1e756f0f941f",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Integrated circuit manufacture | IEEE Technology Navigator · web-27f133627abc2527 · 2026-12-27 · 083e74100b977b9daaa1c31ab8b97acd508dc2b25ccfb6abac3d1e756f0f941f",
+      "url": ""
+    },
+    {
+      "edition": "web-592f285b5287082b · 2026-12-27 · 70b50d523ee20cd4e9fc22e672059d774b0893621f789a9246aea228426f946f",
+      "id": "source-43973fc21125397e77647869",
+      "locator": "https://www.interface-eu.org/publications/chip-productions-ecological-footprint",
+      "policy": {
+        "attribution": "Chip Production’s Ecological Footprint: Mapping Climate and Environmental Impact · web-592f285b5287082b · 2026-12-27 · 70b50d523ee20cd4e9fc22e672059d774b0893621f789a9246aea228426f946f",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Chip Production’s Ecological Footprint: Mapping Climate and Environmental Impact · web-592f285b5287082b · 2026-12-27 · 70b50d523ee20cd4e9fc22e672059d774b0893621f789a9246aea228426f946f",
+      "url": ""
+    },
+    {
+      "edition": "web-58caa03cb5964354 · 2026-12-27 · 97a33d655b29711586778603889dbf1a985a6a57fe8e93dcc32870a7dc221ac6",
+      "id": "source-af5093d7122c71760e123f97",
+      "locator": "https://ar5iv.labs.arxiv.org/html/2505.06727",
+      "policy": {
+        "attribution": "[2505.06727] Modeling PFAS in Semiconductor Manufacturing to Quantify Trade-offs in Energy Efficiency and Environmental Impact of Computing Systems · web-58caa03cb5964354 · 2026-12-27 · 97a33d655b29711586778603889dbf1a985a6a57fe8e93dcc32870a7dc221ac6",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "[2505.06727] Modeling PFAS in Semiconductor Manufacturing to Quantify Trade-offs in Energy Efficiency and Environmental Impact of Computing Systems · web-58caa03cb5964354 · 2026-12-27 · 97a33d655b29711586778603889dbf1a985a6a57fe8e93dcc32870a7dc221ac6",
+      "url": ""
+    },
+    {
+      "edition": "web-681a7be187af7301 · 2026-12-27 · b28b4816b057ddd014526f348499b0d85185bc1375843232f258ca093025c2ac",
+      "id": "source-9c96fe71af1498e0306b466e",
+      "locator": "https://patents.google.com/patent/US2981877A",
+      "policy": {
+        "attribution": "US2981877A - Semiconductor device-and-lead structure - Google Patents · web-681a7be187af7301 · 2026-12-27 · b28b4816b057ddd014526f348499b0d85185bc1375843232f258ca093025c2ac",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "US2981877A - Semiconductor device-and-lead structure - Google Patents · web-681a7be187af7301 · 2026-12-27 · b28b4816b057ddd014526f348499b0d85185bc1375843232f258ca093025c2ac",
+      "url": ""
+    },
+    {
+      "edition": "web-d372ca511d5c35e6 · 2026-12-27 · 8f3109126fa134b63f01c4ce2e3a0fdb961d88234362cadba3aa155e12588ef7",
+      "id": "source-24c0dc267ba013a5a2b32556",
+      "locator": "https://ourworldindata.org/moores-law",
+      "policy": {
+        "attribution": "What is Moore’s Law? | Our World in Data · web-d372ca511d5c35e6 · 2026-12-27 · 8f3109126fa134b63f01c4ce2e3a0fdb961d88234362cadba3aa155e12588ef7",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "What is Moore’s Law? | Our World in Data · web-d372ca511d5c35e6 · 2026-12-27 · 8f3109126fa134b63f01c4ce2e3a0fdb961d88234362cadba3aa155e12588ef7",
+      "url": ""
+    }
+  ],
+  "title": "Circuit intégré",
+  "type": "Article"
+}

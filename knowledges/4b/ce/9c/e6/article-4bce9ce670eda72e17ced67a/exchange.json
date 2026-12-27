@@ -1,0 +1,22 @@
+{
+  "clinical": false,
+  "meaning": "Composant électronique, utilisé en informatique et en électronique, qui réunit sur une petite plaque de semi-conducteur de nombreux transistors et autres éléments interconnectés.",
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "informatique/materiel",
+  "alias": "circuit-integre",
+  "filename": "article-4bce9ce670eda72e17ced67a.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "8ef9c6b2c14965543676853a567ace5846331606ff16133dbbaca268e5eff9a4",
+    "layout.json": "3d236de9d621a54a3d1cd461ca80053375712bb7da160e424a58ebee64715e4f",
+    "links.json": "70df51564a53e4e20100f35af6977de97061462cb3f590c4946df783948cd3ae",
+    "record.json": "4455bb9093484a12c29ee187573e1169c3f122208466618739209d785f0b27f2"
+  }
+}
