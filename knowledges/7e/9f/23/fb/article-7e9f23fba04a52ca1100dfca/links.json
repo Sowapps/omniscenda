@@ -1,0 +1,35 @@
+{
+  "texts": {
+    "665b7ed022b6241c1aee416e1fff82132dff3a74744b1893c77872c98ded8985": [
+      [
+        193,
+        213,
+        "article-45b77ead280ba7098e838b37"
+      ]
+    ],
+    "0700156a5d185b9fc5df858806b0be1d1d4c34d86b873c26187512ffb18843d4": [
+      [
+        648,
+        657,
+        "article-c3945c56e5be4461f4e4f913"
+      ]
+    ]
+  },
+  "refused": {
+    "cc8d2bff15204086d8296558b13379c370f4b83545090f56e9f4cde2d8de4676": [
+      [
+        164,
+        171,
+        "article-292941d9f6883d00a23e7184"
+      ]
+    ]
+  },
+  "names": {
+    "title": "Tour CN",
+    "proper": true,
+    "forms": [
+      "Tour CN",
+      "CN Tower"
+    ]
+  }
+}
