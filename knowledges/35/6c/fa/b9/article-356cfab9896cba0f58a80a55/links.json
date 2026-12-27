@@ -1,0 +1,27 @@
+{
+  "texts": {
+    "d1f125ed500bcf473d7a76bf0ca313cf57353f6f43a202599fe85286abe4ad72": [
+      [
+        364,
+        382,
+        "article-a15967a9b9ec39072b916f1c"
+      ]
+    ],
+    "2601f39f511816021c131203ea458429affb01ce73978942c560d49d15b042ea": [
+      [
+        80,
+        91,
+        "article-f43e4ef838370e27481956fd"
+      ]
+    ]
+  },
+  "refused": {},
+  "names": {
+    "title": "Moyenne arithmétique",
+    "proper": false,
+    "forms": [
+      "Moyenne arithmétique",
+      "moyennes arithmétiques"
+    ]
+  }
+}
