@@ -1,0 +1,48 @@
+{
+  "texts": {
+    "31001237914acf1d09e9e5e77135c813616d6a4bacc9304da0a68c9c9bf7357f": [
+      [
+        46,
+        54,
+        "article-91f9e39064e22793cb226e1b"
+      ]
+    ],
+    "2c27eefb320cfb17d57cf29dfff6c62c458416a7f20f2d86663d1f1cc08f20ee": [
+      [
+        1027,
+        1035,
+        "article-6eb6b04052a3257c41c5e7c4"
+      ]
+    ],
+    "08e3cb7994330a767df6ab182d623ab2b28e75f57e196d91fdd714edaf05bf29": [
+      [
+        1843,
+        1854,
+        "article-cb52dbca93a835f612f22938"
+      ]
+    ]
+  },
+  "refused": {
+    "7b9079344aa5c023e0cc850e3d2652b51c7d080054ba8edc3a30e3e2232ad7a3": [
+      [
+        906,
+        914,
+        "article-5de570dd7ee9a22e97a244f3"
+      ]
+    ],
+    "2c27eefb320cfb17d57cf29dfff6c62c458416a7f20f2d86663d1f1cc08f20ee": [
+      [
+        1714,
+        1722,
+        "article-5de570dd7ee9a22e97a244f3"
+      ]
+    ]
+  },
+  "names": {
+    "title": "Connaissance",
+    "proper": false,
+    "forms": [
+      "Connaissance"
+    ]
+  }
+}
