@@ -1,0 +1,34 @@
+{
+  "texts": {
+    "5fd22c18220a893a4dfca0ac04f9ec2685f82b66c35c9ad5e394018ddf98db4e": [
+      [
+        140,
+        144,
+        "article-fba73214e60ba237adbf99cd"
+      ]
+    ],
+    "e7e3a5bf4b122e1e25cb1b76795d389ae1f6713cc2d525917799560069fcac58": [
+      [
+        79,
+        86,
+        "article-50ff6f923c6c6d89ec460c52"
+      ]
+    ],
+    "975e26eee6e8987b577ad7d28995abe6840630484e2c7052c567bf410e629f7f": [
+      [
+        209,
+        217,
+        "article-5de570dd7ee9a22e97a244f3"
+      ]
+    ]
+  },
+  "refused": {},
+  "names": {
+    "title": "PHP",
+    "proper": true,
+    "forms": [
+      "PHP",
+      "PHP: Hypertext Preprocessor"
+    ]
+  }
+}
