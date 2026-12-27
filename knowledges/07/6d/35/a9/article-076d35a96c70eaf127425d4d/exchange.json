@@ -1,0 +1,22 @@
+{
+  "clinical": true,
+  "meaning": "Unité structurale et fonctionnelle de base de tous les êtres vivants, délimitée par une membrane, étudiée en biologie cellulaire.",
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "biologie/bases-de-la-biologie",
+  "alias": "cellule",
+  "filename": "article-076d35a96c70eaf127425d4d.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "92d2823f8a0ecc1e2774bf86777732f62ef41ff2759e9ceabfa9870b10b03d4e",
+    "layout.json": "8032bfef447145cf9a5539cea20b1220b1ae32330e23482154441be67bf22aa7",
+    "links.json": "77437394e78ceb74229a2a67aab05c336542fcf1d9ef1d2517d39149a52f12d8",
+    "record.json": "aac93ca15c76822a5173e26348ec14c0244639fba32948e09cf696c3d7ea79d1"
+  }
+}
