@@ -1,9 +1,54 @@
 {
-  "texts": {},
-  "refused": {},
+  "texts": {
+    "aad9825ef3168d6c9b3caf6f3c88f2dc3e6e665fd0ecef1028f801f3ddcb8883": [
+      [
+        170,
+        173,
+        "article-549c66a012cfbe374e15e956"
+      ],
+      [
+        212,
+        222,
+        "article-725f4b428c55c3520ec52d19"
+      ]
+    ],
+    "600568e9ce12a45d583333b4bdb8c1c5ec8a8b41837521e0169ad0eb140fc01f": [
+      [
+        2186,
+        2192,
+        "article-c7c4646ec597ee4642225135"
+      ]
+    ],
+    "cc81f9c816a0dba4f0a9ac3c7569074d8e6ba67c75cf2468a7d5a8010971d774": [
+      [
+        98,
+        106,
+        "article-05c45d5f7aed146846c59d1d"
+      ]
+    ]
+  },
+  "refused": {
+    "aad9825ef3168d6c9b3caf6f3c88f2dc3e6e665fd0ecef1028f801f3ddcb8883": [
+      [
+        716,
+        724,
+        "article-05c45d5f7aed146846c59d1d"
+      ]
+    ],
+    "600568e9ce12a45d583333b4bdb8c1c5ec8a8b41837521e0169ad0eb140fc01f": [
+      [
+        675,
+        678,
+        "article-796be60418ed22a7d6db8fa0"
+      ]
+    ]
+  },
   "names": {
     "title": "Cellule",
+    "proper": false,
     "forms": [
+      "Cellule",
+      "cellules",
       "cellule vivante",
       "cellule biologique"
     ]
