@@ -199,7 +199,8 @@ def _resume(db, fingerprint, now, principal=None):
             "Invalid credential.", 401)
     row = ctx.get("actor", credential["principal"], optional=True, global_scope=True)
     _active(ctx, row, "*", 401)
-    return _identity(row)
+    # The session of a temporary key knows it, so that it can only make the real one.
+    return _identity(row) | ({"temporary": True} if credential.get("expires") else {})
 
 
 def _grant_status(grant, at):
@@ -262,6 +263,8 @@ def authorize(ctx):
     _active(ctx, row, ctx.domain, 403)
     ceilings = _ceilings(ctx, row)
     own = SELF_ACTIONS if row["kind"] == "human" else SELF_READS
+    if ctx.actor.get("temporary"):
+        ceilings, own = {}, {"O01", "O27"}
     require(ctx.op in own or ctx.op in ceilings, "No active grant for this operation and domain.", 403)
     actor = dict(_identity(row), actions=sorted(own | ceilings.keys()), ceiling=ceilings.get(ctx.op, 0))
     if ctx.op == "O01":

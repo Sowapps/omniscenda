@@ -30,7 +30,7 @@ import host_room  # noqa: E402
 import study_run  # noqa: E402
 import v1_questions as questions  # noqa: E402
 import v1_titles as titles  # noqa: E402
-from v1_subjects import CHECKED, PLACED, Choose  # noqa: E402
+from v1_subjects import CHECKED, Choose  # noqa: E402
 
 PULSE = 30        # Seconds between two looks at the schedule.
 RECEIVE = 3600    # Seconds between two receptions.
@@ -311,10 +311,7 @@ class Service:
             path = self.home / CHECKED
             # The questions are kept first. A cut in between asks again and never loses a doubt.
             write(path, json.dumps((json.loads(path.read_bytes()) if path.exists() else {}) | found["seen"]).encode())
-            places = found.get("places") or dict(asked=0, tokens=0, left=0, seen={}, moved=[])
-            if places["seen"]:
-                path = self.home / PLACED
-                write(path, json.dumps((json.loads(path.read_bytes()) if path.exists() else {}) | places["seen"]).encode())
+            places = found.get("places") or dict(asked=0, tokens=0, left=0, moved=[])
         except FAULTS as reason:
             self.say(f"subjects wait: {reason}")
             return False
@@ -346,7 +343,7 @@ class Service:
         if self.model["available"]:
             self.close(row["id"], status="refused", reason=titles.readable(reason))
         else:
-            self.close(row["id"], status="queued", reason="")
+            self.close(row["id"], status="queued", reason="", begun=True)
         self.pulse()
         return self.model["available"]
 
@@ -412,8 +409,11 @@ class Service:
             if isinstance(reason, Refused) and not isinstance(reason, Later):
                 return self.refuse(row, reason)
             # A busy folder or a full disk is never an answer on the title. What is written is kept, costs nothing more and leaves later by itself.
+            if self.closing.is_set():
+                self.close(row["id"], status="queued", begun=True)  # A stop of the service is no fault. Its paid text is the first of the next start.
+                return True
             tries = row.get("tries", 0)
-            self.close(row["id"], status="queued", at=int(self.clock()) + min(BUSY * 2 ** min(tries, 10), LONGEST), tries=tries + 1, reason=titles.readable(reason))
+            self.close(row["id"], status="queued", at=int(self.clock()) + min(BUSY * 2 ** min(tries, 10), LONGEST), tries=tries + 1, begun=True, reason=titles.readable(reason))
             return True
         if done.get("stopped"):
             self.close(row["id"], status="stopped", reason="Stopped by request")

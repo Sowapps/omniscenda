@@ -8,7 +8,7 @@ from v1_research import choice, many, obj
 
 INTEGER, TEXT, BOOL = {"type": "integer"}, {"type": "string"}, {"type": "boolean"}
 CHECKED = "knowledge-subjects.json"  # In the private instance: the revision already checked of each knowledge.
-PLACED = "knowledge-topics.json"  # In the private instance: the last addition to the topics that each knowledge was compared with.
+PLACED = "knowledge-topics.json"  # In the private instance: the last addition that each knowledge was compared with, or the move decided and not finished.
 SENTENCE = 240   # Characters of the sentence that states a subject.
 SENSES = 6       # Meanings shown for one title.
 BATCH = 20       # Published knowledges in one question.

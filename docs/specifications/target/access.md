@@ -14,19 +14,19 @@ The operator approved the plan OS-ACCES version 2 on 27 December 2026. The [ques
 
 - The site and the program that answers share one private instance. Nothing is copied between two of them.
 - The data that the site used before are looked at first and kept. An account or a request is never replaced in silence.
-- The first sign-in uses a link that works once, for ten minutes, for one account. The browser makes the key and may keep it. No key travels by message.
+- The first sign-in uses a link that works once, for ten minutes, for one account. The browser makes the key and may keep it. No key travels by message. The key of the link stands after the `#`, which no server receives. It opens nothing but the making of the real key.
 - A signed-in reader finds the question field without looking for it.
 - Production is not concerned.
 
 ## The order of the queue
 
-- A text that was cut comes first, because it is paid. Then what a question waits for. Then the time of the request.
+- A text that was cut comes first, because it is paid, also after a normal stop of the service. Then what a question waits for. Then the time of the request.
 - A text at work is never cut for another one, and no title leaves the queue for that.
 
 ## Topics
 
 - The plan of the wiki gains Dishes, Ingredients, Cuisines of the world, Illnesses and symptoms, Lakes and Landscapes. A new text is also offered the topics that published knowledges already use.
-- When a topic is added, the texts of its domain written before are compared with it once. Only an added topic can take one. Its words, sources, address and earlier editions stay.
+- When a topic is added, the texts of its domain written before are compared with it once. Only an added topic can take one. Its words, translated title, sources, address and earlier editions stay. A cut finishes the move that was decided and asks nothing twice.
 - A version online that does not list a topic still reads the knowledge. The published editions already prove it with topics such as Philosophy / Epistemology.
 
 ## Acceptance

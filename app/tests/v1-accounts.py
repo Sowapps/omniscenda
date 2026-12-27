@@ -60,7 +60,12 @@ class AccountsTest(unittest.TestCase):
         person = self.register(temporary, "human", "directory:operator", temporary=True)
         self.grant(person, actions=["A19", "K02"], expires=100000)
         self.rejected(400, self.register, "aa" * 32, "agent", "registry:robot", controller=person["id"], temporary=True)
-        self.assertEqual(authenticate(self.db, temporary, 699)["id"], person["id"])
+        early = authenticate(self.db, temporary, 699)
+        self.assertEqual(early["id"], person["id"])
+        # Even with a grant, it reads nothing and launches nothing.
+        self.assertEqual(self.call("O01", actor=early, now=699)["actions"], ["O01", "O27"])
+        for operation in ("K02", "A19", "O06"):
+            self.rejected(403, self.call, operation, actor=early, now=699)
         self.rejected(401, authenticate, self.db, temporary, 700)
         # Too late, a new link replaces it. A living key is never replaced by someone else.
         again = "bb" * 32

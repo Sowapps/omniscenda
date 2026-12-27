@@ -193,7 +193,7 @@ def doubt(ctx, found):
 def due(ctx, working=()):
     """The next title to acquire. A run that was cut comes first, because its text is already paid, then what a question waits for."""
     rows = [row for _, row in ctx.scan(KIND) if row["id"] not in working and (row["status"] == "running" or row["status"] == "queued" and row["at"] <= ctx.now)]
-    return min(rows, key=lambda row: (row["status"] != "running", not row.get("questions"), row["at"], row["id"]), default=None)
+    return min(rows, key=lambda row: (row["status"] != "running", not row.get("begun"), not row.get("questions"), row["at"], row["id"]), default=None)
 
 
 def readable(reason):
