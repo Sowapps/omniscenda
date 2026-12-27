@@ -27,6 +27,7 @@ ORIGINS = ("forge", "production")
 PATH = re.compile(r"knowledges/(?:[A-Za-z0-9][A-Za-z0-9._-]*/)*[A-Za-z0-9][A-Za-z0-9._-]*")
 DOSSIER = re.compile(r"knowledges/(?:[0-9a-f]{2}/){1,12}(article-[0-9a-f]{24})/(.+)")
 EDITION = re.compile(r"[0-9a-f]{24}")
+KNOWN = re.compile(r"(?:record|history|layout|exchange)\.json|(?:revisions|assets)/.+")
 NETWORK = 120    # Seconds for one exchange with the remote repository.
 KEPT = 3600      # Seconds a former edition stays, for the visits that began on it.
 SENDING, WAITING = 10, 1800  # Knowledges, or seconds, after which waiting knowledges leave without being asked.
@@ -127,15 +128,38 @@ def unpack(identity, files):
         layout = listed.get("layout.json")
         if layout is not None:
             need(isinstance(json.loads(layout).get("texts"), dict), "invalid layout")
-        return Dossier(identity, meta, entry, tree.read_assets(listed, ""), layout, listed | {"exchange.json": files["exchange.json"]})
+        assets = tree.read_assets(listed, "")
+        tree.illustration_files({identity: (meta["filename"], entry)}, {identity: assets}, {meta["filename"]: tree.DELIVERY["sha"](tree.encode(entry))})
+        return Dossier(identity, meta, entry, assets, layout, listed | {"exchange.json": files["exchange.json"]})
     except Refused:
         raise
-    except (KeyError, TypeError, ValueError, AttributeError, IndexError, RecursionError) as error:
+    except (KeyError, TypeError, ValueError, AttributeError, IndexError, RecursionError, sp.SubprocessError) as error:
         raise Refused(f"invalid knowledge ({type(error).__name__}: {str(error)[:120]})") from None
 
 
 def same(one, other):
     return one.files == other.files
+
+
+def carried(former, dossier):
+    """Fields and files that this application does not know stay with their knowledge through a correction."""
+    if former.withdrawn or dossier.withdrawn:
+        return dossier
+    unknown = {name: raw for name, raw in former.files.items() if not KNOWN.fullmatch(name) and name not in dossier.files}
+    fields = {key: value for key, value in former.meta.items() if key not in dossier.meta and key != "reason"}
+    if not unknown and not fields:
+        return dossier
+    files = {name: raw for name, raw in dossier.files.items() if name != "exchange.json"} | unknown
+    meta = dict(fields, **dossier.meta)
+    meta["files"] = {name: tree.DELIVERY["sha"](raw) for name, raw in sorted(files.items())}
+    return unpack(dossier.identity, files | {"exchange.json": tree.encode(meta)})
+
+
+def continues(former, dossier):
+    """Every accepted revision stays, word for word, in the edition that replaces it."""
+    revisions = tree.DELIVERY["entry_revisions"]
+    old, new = revisions(former.entry, former.identity), revisions(dossier.entry, dossier.identity)
+    return all(number in new and tree.encode(list(old[number])) == tree.encode(list(new[number])) for number in old)
 
 
 class Catalogue:
@@ -180,6 +204,11 @@ class Catalogue:
         return parts | {"index.json": tree.encode({name: tree.DELIVERY["sha"](data) for name, data in parts.items()})}
 
 
+def marks_file(marks):
+    """The same bytes as in a release, so that nothing seems to change."""
+    return (json.dumps(marks, indent=1, sort_keys=True) + "\n").encode()
+
+
 def assemble(dossiers, project):
     """Every file of an edition, from checked knowledges."""
     shown = {key: d for key, d in sorted(dossiers.items()) if not d.withdrawn}
@@ -199,7 +228,7 @@ def assemble(dossiers, project):
     files = tree.package_verified(source, entries, project, names, tree.DEFAULT_DEPTH, assets)
     files |= {f"layouts/{key}.json": d.layout for key, d in shown.items() if d.layout is not None}
     marks = {key: dict(revision=d.revision, reason=d.meta["reason"]) for key, d in shown.items() if d.meta["status"] == "to-complete" and d.meta.get("reason")}
-    files["to-complete.json"] = tree.encode(marks)
+    files["to-complete.json"] = marks_file(marks)
     return files, source
 
 
@@ -329,8 +358,11 @@ class Exchange:
             tip = self.tip(LOCAL)
             known, _ = self.knowledges(tip)
             mine = known.get(dossier.identity)
+            dossier = carried(mine, dossier) if mine else dossier
             if mine and same(mine, dossier):
+                self.switch(tip)
                 return tip
+            need(not mine or mine.withdrawn or dossier.withdrawn or continues(mine, dossier), "an accepted revision would change")
             need(not mine or dossier.revision > mine.revision or dossier.withdrawn or dossier.revision == mine.revision and dossier.entry == mine.entry,
                  "a later edition is already kept")
             commit = self.commit(tip, [dossier], f"{'Withdraw' if dossier.withdrawn else 'Add'} {dossier.identity} revision {dossier.revision}")
@@ -393,7 +425,7 @@ class Exchange:
         commit = tip
         for mine in kept:
             commit = self.commit(commit, [mine], f"{'Withdraw' if mine.withdrawn else 'Add'} {mine.identity} revision {mine.revision}")
-        return commit, len(kept), len(conflicts)
+        return commit, len(kept), {mine.identity for mine, _, _ in conflicts}
 
     def set_aside(self, mine, other, reason):
         folder = self.folder / "conflicts" / f"{mine.identity}-r{mine.revision}-{tree.DELIVERY['sha'](mine.files['exchange.json'])[:12]}"
@@ -403,7 +435,13 @@ class Exchange:
                 write(folder / "files" / path, raw)
             write(folder / "conflict.json", tree.encode(dict(id=mine.identity, title=mine.title, revision=mine.revision, origin=mine.meta["origin"],
                                                              reason=reason, shown=other.identity if other else mine.identity, at=int(time.time()))))
+        self.status(conflicts=self.conflicts())
         self.say(f"CONFLICT {mine.title or mine.identity}: {reason}. Both texts are kept")
+
+    def conflicts(self):
+        """Every text put aside that still waits for a decision, with the one that is shown."""
+        rows = [(path.parent.name, json.loads(path.read_bytes())) for path in sorted((self.folder / "conflicts").glob("*/conflict.json"))]
+        return [dict(id=row["id"], shown=row["shown"], title=row["title"], revision=row["revision"], reason=row["reason"], folder=name) for name, row in rows]
 
     def receive(self):
         with self.held():
@@ -413,10 +451,14 @@ class Exchange:
                 return False
             before = self.tip(LOCAL)
             commit, waiting, conflicts = self.join(tip)
-            changed = self.switch(commit)
+            changed = self.switch(commit, dropped=conflicts)
             self.git("update-ref", LOCAL, commit)
             self.git("update-ref", REMOTE, tip)
             self.status(received=int(time.time()), problem=None, waiting=waiting, **({} if waiting else dict(waitingSince=None)))
+            sending = self.status().get("sending")
+            if sending:
+                arrived = self.git("rev-list", "--max-count=1", f"{sending}", f"^{tip}").strip() == b""
+                self.status(sending=None, **(dict(sent=int(time.time()), sentCommit=sending) if arrived else {}))
             return changed or before != commit
 
     def due(self):
@@ -432,18 +474,20 @@ class Exchange:
                 if not local or local == remote:
                     return 0
                 count = len(self.waiting())
+                self.status(sending=local)
                 try:
                     self.git("push", "-q", "--", self.remote, f"{local}:{LOCAL}", network=True)
                 except Refused as reason:
                     self.status(problem=str(reason))
-                    # The answer can be lost after the branch accepted the commit. The next reception tells.
-                    if "rejected" in str(reason) or "fetch first" in str(reason) or "failed to push" in str(reason):
+                    listed = self.git("ls-remote", "--", self.remote, LOCAL, network=True).split()
+                    if listed and listed[0].decode() not in (local, remote):
                         continue
+                    # The answer can be lost after the branch accepted the commit. The next reception confirms it.
                     raise
                 listed = self.git("ls-remote", "--", self.remote, LOCAL, network=True).split()
                 need(listed and listed[0].decode() == local, "the remote branch does not confirm the sending")
                 self.git("update-ref", REMOTE, local)
-                self.status(sent=int(time.time()), sentCommit=local, waiting=0, waitingSince=None, problem=None)
+                self.status(sent=int(time.time()), sentCommit=local, sending=None, waiting=0, waitingSince=None, problem=None)
                 return count
         raise Refused("the other side keeps sending, try later")
 
@@ -455,27 +499,41 @@ class Exchange:
             self.prepare()
             return self.switch(self.tip(LOCAL))
 
-    def switch(self, commit):
-        release = Catalogue(self.release)
-        project = tree.read(self.release / tree.PROJECT)
-        seal = tree.DELIVERY["sha"](tree.encode([BUILD, FORMAT, commit, tree.DELIVERY["sha"](tree.read(self.release / tree.MANIFEST)), tree.DELIVERY["sha"](project)]))
-        name, now = seal[:24], self.current()
-        if now.name == name:
+    def switch(self, commit, dropped=frozenset()):
+        """Build the edition that joins the release, the one in use and the branch, then show it in one operation."""
+        project, now = tree.read(self.release / tree.PROJECT), self.current()
+        inputs = tree.DELIVERY["sha"](tree.encode([BUILD, FORMAT, commit, tree.DELIVERY["sha"](tree.read(self.release / tree.MANIFEST)), tree.DELIVERY["sha"](project)]))
+        if self.status().get("inputs") == inputs and self.status().get("edition") == now.name:
             return False
+        release = Catalogue(self.release)
         former = release if now == self.release else Catalogue(now)
         good, aside = self.knowledges(commit)
-        chosen = {}
+        # The losing text of a conflict is kept apart. It no longer counts as accepted here.
+        used = {key: d for key, d in (former.dossiers() if former is not release else {}).items() if key not in dropped}
+        chosen = dict(release.dossiers())
+        for key, dossier in used.items():
+            if key not in chosen or dossier.revision >= chosen[key].revision:
+                chosen[key] = dossier
         # The highest revision wins. At the same revision, the branch does. A withdrawal wins over every copy.
-        for source in (release.dossiers(), former.dossiers() if former is not release else {}, good):
-            for key, dossier in source.items():
-                kept = chosen.get(key)
-                if kept is None or dossier.withdrawn or dossier.revision >= kept.revision and not kept.withdrawn or source is good and kept.withdrawn:
+        for key, dossier in good.items():
+            kept = chosen.get(key)
+            if kept is None or dossier.withdrawn:
+                chosen[key] = dossier
+            elif dossier.revision >= kept.revision:
+                if key in used and not continues(used[key], dossier):
+                    aside[key] = "an accepted revision is missing or was changed"
+                else:
                     chosen[key] = dossier
         gone = {key for key, d in chosen.items() if d.withdrawn}
-        lost = [key for key, (_, entry) in former.entries.items() if key not in gone and (key not in chosen or chosen[key].revision < entry["article"]["revision"])]
+        lost = [key for key, (_, entry) in former.entries.items()
+                if key not in gone | dropped and (key not in chosen or chosen[key].revision < entry["article"]["revision"])]
         need(not lost, "a knowledge would be lost: " + ", ".join(lost[:3]))
         files, _ = assemble(chosen, project)
+        name = tree.DELIVERY["sha"](tree.DELIVERY["inventory"](files))[:24]
         edition = self.folder / "editions" / name
+        if edition.is_dir() and tree.scan(edition) != files:
+            need(edition != now, "the edition in use was changed on the disk")
+            shutil.rmtree(edition)
         if not edition.is_dir():
             pending = self.folder / "editions" / f".{name}.pending"
             shutil.rmtree(pending, ignore_errors=True)
@@ -487,10 +545,11 @@ class Exchange:
             self.read_by_the_site(pending)
             os.sync()
             os.replace(pending, edition)
-        write(self.folder / "current", (name + "\n").encode())
-        self.status(edition=name, commit=commit, knowledges=len(chosen) - len(gone), aside=aside, switched=int(time.time()))
+        if edition != now:
+            write(self.folder / "current", (name + "\n").encode())
+        self.status(edition=name, inputs=inputs, commit=commit, knowledges=len(chosen) - len(gone), aside=aside, switched=int(time.time()))
         self.clean(name)
-        return True
+        return edition != now
 
     def read_by_the_site(self, edition):
         """The code that serves the pages reads everything once. What it refuses is never shown."""

@@ -10,9 +10,9 @@ The [target](../target/exchange.md) keeps the requests of the operator and what 
 
 [knowledge_exchange.py](../../../app/bin/knowledge_exchange.py) keeps a bare Git copy of the branch `knowledges` and never writes in the code folder. The branch accepts plain files under `knowledges/` only. Any other path, a link or an executable file refuses the whole reception. Each knowledge travels with `exchange.json`, which holds its format, origin, revision, place, status and the digest of each file. A knowledge is checked alone. An unreadable one is set aside with its reason, and its last readable edition stays.
 
-An edition is built apart from checked knowledges, compared with the one in use, read in full by [the code that serves the pages](../../../app/bin/check-edition.php), then named in `current` in one operation. A knowledge missing without a withdrawal, or at a lower revision, stops the change. The highest revision wins between the release, the edition in use and the branch. Indexes and Markdown copies are computed on each side by [the catalogue builder](../../../app/bin/catalogue_tree.py), which moved into the application. The commands of `tools/dev` keep their address.
+An edition is built apart from checked knowledges, compared with the one in use, read in full by [the code that serves the pages](../../../app/bin/check-edition.php), then named in `current` in one operation. Its name comes from what it holds, so that a return to an earlier release never brings an earlier edition back. Every accepted revision stays word for word in the edition that replaces it: one that changes or omits an earlier revision is set aside. A knowledge missing without a withdrawal, or at a lower revision, stops the change. The highest revision wins between the release, the edition in use and the branch. Indexes and Markdown copies are computed on each side by [the catalogue builder](../../../app/bin/catalogue_tree.py), which moved into the application. The commands of `tools/dev` keep their address.
 
-An accepted knowledge gets a local commit at once. A sending receives first, puts what waits on top of the branch, sends without force and confirms the remote commit. When both sides corrected one knowledge, or created one title, the first one on the branch is shown and the other is kept in `conflicts/`.
+An accepted knowledge gets a local commit at once. Fields and files that this application does not know stay with their knowledge through a correction. A sending receives first, puts what waits on top of the branch, sends without force and confirms the remote commit. When the branch moved meanwhile, it receives and tries again. An answer lost after the branch accepted the commit is confirmed by the next reception, without a second sending. When both sides corrected one knowledge, or created one title, the first one on the branch is shown. The other leaves the pages, stays in `conflicts/` and is named in the status with its reason, until a decision.
 
 ## Acquiring by title
 
@@ -22,7 +22,7 @@ K01, K02 and K03 list, launch or schedule, and stop acquisitions asked by their 
 
 [title_acquisition.py](../../../app/bin/title_acquisition.py) writes the text with [the same code as the forge command](../../../app/bin/study_run.py). A subject of the programme keeps its planned place. For another title, one short turn chooses among the same topics, so that a medical subject gets its two readers. The accepted edition goes through the checks of the handoff, a comparison with the former edition and the layout, then enters the local branch. A published title is refused before any turn.
 
-Tests: `app/tests/v1-titles.py`.
+Tests: `app/tests/v1-titles.py` for the schedule and the service, `app/tests/v1-exchange.py` for the exchange and its faults, `app/tests/v1-exchange-rehearsal.py` for the whole path on private instances.
 
 ## Settings
 
