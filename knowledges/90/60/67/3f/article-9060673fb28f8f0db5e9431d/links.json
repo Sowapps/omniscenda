@@ -1,0 +1,42 @@
+{
+  "texts": {
+    "3112c32ddc881b47b0fae17d98694941ad929c5ffc9d1f6a1ddad80c3c7fbdc2": [
+      [
+        311,
+        318,
+        "article-eddc1da0ee1348ab38e08651"
+      ]
+    ],
+    "664b30ec408610e181a1eb301091e10146f5f762e4fa95046c23a27606166f7f": [
+      [
+        972,
+        994,
+        "article-52a6db50fb0d41a84c610531"
+      ]
+    ],
+    "470704c630e205bf190dff2d73ac1a50124f6c291b19d187167ecdfa07b306a5": [
+      [
+        683,
+        708,
+        "article-f4895000f177729e710b434f"
+      ]
+    ]
+  },
+  "refused": {
+    "3112c32ddc881b47b0fae17d98694941ad929c5ffc9d1f6a1ddad80c3c7fbdc2": [
+      [
+        890,
+        899,
+        "article-21379158fd4b927223a49c24"
+      ]
+    ]
+  },
+  "names": {
+    "title": "Baromètre",
+    "proper": false,
+    "forms": [
+      "Baromètre",
+      "baromètres"
+    ]
+  }
+}
