@@ -1,9 +1,77 @@
 {
-  "texts": {},
-  "refused": {},
+  "texts": {
+    "89bfb14249e5f3d7ca7b18829b2139efc1466efe7fcad4747d81883f6f2a3be4": [
+      [
+        303,
+        311,
+        "article-076d35a96c70eaf127425d4d"
+      ],
+      [
+        693,
+        698,
+        "article-c7c4646ec597ee4642225135"
+      ],
+      [
+        881,
+        906,
+        "article-47e1144063190460f00d1070"
+      ]
+    ],
+    "d3d490aa9030ba3b34d4aa92abaa7e4e966bf6dc202a2268652a2b70a528bcc2": [
+      [
+        1841,
+        1847,
+        "article-8d1de5039ca81e917114e264"
+      ]
+    ],
+    "5c565b7d42d5667fc0b6dfff8a7f15899cf2e5ff295e2dbee77395d0972bb065": [
+      [
+        65,
+        68,
+        "article-549c66a012cfbe374e15e956"
+      ],
+      [
+        334,
+        337,
+        "article-796be60418ed22a7d6db8fa0"
+      ]
+    ],
+    "c3a39ee1dc3b86c83ca40ecf93e082cb9c4e30851d48d56f5e99cdbb02ad0186": [
+      [
+        438,
+        469,
+        "article-933e9996a6e12a6193563628"
+      ]
+    ],
+    "4c184cf6c2392618407d76d30da2ddaee232dae7cbc140673c1be69468a64d06": [
+      [
+        969,
+        992,
+        "article-3f76e4dcfbfcb0da73a30030"
+      ]
+    ]
+  },
+  "refused": {
+    "89bfb14249e5f3d7ca7b18829b2139efc1466efe7fcad4747d81883f6f2a3be4": [
+      [
+        463,
+        475,
+        "article-18b4f5d933e6965817dedc18"
+      ]
+    ],
+    "5c565b7d42d5667fc0b6dfff8a7f15899cf2e5ff295e2dbee77395d0972bb065": [
+      [
+        184,
+        187,
+        "article-796be60418ed22a7d6db8fa0"
+      ]
+    ]
+  },
   "names": {
     "title": "Protéine",
+    "proper": false,
     "forms": [
+      "Protéine",
       "protéines"
     ]
   }
