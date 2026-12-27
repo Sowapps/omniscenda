@@ -1,8 +1,9 @@
 {
+  "meaning": "Le texte traite des départements d'outre-mer français (Guadeloupe, Martinique, Guyane, La Réunion et Mayotte), de leur histoire, de leur statut, de leur économie et de leur nature.",
   "format": 1,
   "origin": "forge",
-  "revision": 1,
-  "group": "web/technologies",
+  "revision": 2,
+  "group": "geographie/regions",
   "alias": "dom",
   "filename": "article-c04befbb7f43009576bfbb0e.json",
   "order": [
@@ -12,9 +13,10 @@
   ],
   "status": "published",
   "files": {
-    "history.json": "d1a269ebdce7df9a8c71f81c1c161f64e56d14bf328d39b0393305d65204bca3",
+    "history.json": "21e9ac3fee72528ef76f207867ab3a98e21fb9b89e158b0a4a9294314f59929b",
     "layout.json": "f7a8d24c6ccb8ab674f4331b0d9c01bdb0281031608055b810ddce5ee8abcfe4",
-    "links.json": "b241ee6aae64e995e8039cb00795f7fc75b592c4aa7fa6ea03ee54f71139fd06",
-    "record.json": "c34662b404c77622e2208b528a145a5cecb6247edba2eea9915248aa6ba45eed"
+    "links.json": "8b67763959bc6a1cfd4370b6ac3f49bb09841d5f314e9d339bf5f724b3282c2b",
+    "record.json": "7ef6ae32261d685b4119dd33f07ab91110a4faba7311a12ddbe8bdbc0a61c906",
+    "revisions/1/record.json": "c34662b404c77622e2208b528a145a5cecb6247edba2eea9915248aa6ba45eed"
   }
 }

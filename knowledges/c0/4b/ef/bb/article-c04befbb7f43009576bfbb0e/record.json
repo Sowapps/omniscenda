@@ -12,7 +12,7 @@
     "source-b4eb3533c1c515a7585511e0"
   ],
   "policy": {
-    "attribution": "DOM",
+    "attribution": "Département d'outre-mer",
     "export": true,
     "quote": false,
     "read": true,
@@ -21,7 +21,7 @@
   },
   "published": true,
   "relations": [],
-  "revision": 1,
+  "revision": 2,
   "sections": [
     {
       "heading": "Territoires et vocabulaire",
@@ -233,6 +233,6 @@
       "url": ""
     }
   ],
-  "title": "DOM",
+  "title": "Département d'outre-mer",
   "type": "Article"
 }
