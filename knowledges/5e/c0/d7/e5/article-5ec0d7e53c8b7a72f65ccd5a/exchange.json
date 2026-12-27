@@ -1,0 +1,22 @@
+{
+  "clinical": false,
+  "meaning": "Histoire culinaire de la pizza, plat italien de pâte garnie cuite au four, depuis son origine à Naples jusqu'à sa diffusion mondiale.",
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "alimentation/plats",
+  "alias": "histoire-de-la-pizza",
+  "filename": "article-5ec0d7e53c8b7a72f65ccd5a.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "22ec57ab45258f2bcf1a5c7dbc0bdfeefb47a1c9ab6f0a548fcf650e69373b47",
+    "layout.json": "e19e35dd9258e1fe106c96473fbd1b33c5444f40431f1d61cf0c25ef8e14af16",
+    "links.json": "8feb0c0fdbdd1b1912f332a82db08129af502dc68bc801183f7ee814289a652a",
+    "record.json": "e724621658050b6b9cc49ad8c370a0cf1cb1da775b4f9e2ff4ac52c2d5525c95"
+  }
+}
