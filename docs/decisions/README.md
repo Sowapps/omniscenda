@@ -1,5 +1,9 @@
 # Decision register
 
+## Links kept apart from the text
+
+The operator approved on 27 December 2026 the plan that links the knowledges, completes a published one and lets OS run alone on the forge. The [target](../specifications/target/links.md) keeps their words. A link is a position beside the text, so that no accepted word changes and no new revision is needed. Writing the links inside the texts was rejected, because each new knowledge would revise all those that name it. A fixed number of simultaneous writings was rejected by the operator.
+
 ## Knowledges travel apart from the code · 27 December 2026
 
 The operator recalled that the code has its own path, with a deployment, while knowledges must be received without the code, and that the forge and production both create, send and receive them. Production never updates its own code. The [exchange target](../specifications/target/exchange.md) keeps every request word for word with its check. A branch of the same repository holds knowledges only. The code folder stays read-only and the knowledge folder lives with the data of the instance. This supersedes the 23 December rule that production receives its catalogue by a tagged release only, and the single FORGE writer. A sparse copy of the code branch was rejected, because it would bring the history of the code to production. Sending indexes was rejected, because every knowledge would change the same files on both sides.
