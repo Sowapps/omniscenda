@@ -1,0 +1,34 @@
+{
+  "texts": {
+    "9a4f410cf3724bd06098ad92a35675a61394d3f35c67054db02fcdaee3b5470b": [
+      [
+        876,
+        886,
+        "article-eee0d6f05eb14b3dc4c7743d"
+      ]
+    ],
+    "c3a7c790ab170289289a895a0030d82b503d3c377c29eb0fdb584bd08a7c660d": [
+      [
+        1401,
+        1424,
+        "article-a5298034c6ead926b6e934a8"
+      ]
+    ]
+  },
+  "refused": {
+    "c3a7c790ab170289289a895a0030d82b503d3c377c29eb0fdb584bd08a7c660d": [
+      [
+        140,
+        154,
+        "article-15a885479a7fa3ed552e7d6b"
+      ]
+    ]
+  },
+  "names": {
+    "title": "Énergie éolienne",
+    "proper": false,
+    "forms": [
+      "Énergie éolienne"
+    ]
+  }
+}
