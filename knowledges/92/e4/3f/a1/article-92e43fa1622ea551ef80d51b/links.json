@@ -1,0 +1,48 @@
+{
+  "texts": {
+    "967d3849687a5ca246c811ecbfe68af3e4f2b8b4d50178a550f634e74449fd2d": [
+      [
+        285,
+        287,
+        "article-cc06ccd6187ad3c265c97c6a"
+      ]
+    ]
+  },
+  "refused": {
+    "967d3849687a5ca246c811ecbfe68af3e4f2b8b4d50178a550f634e74449fd2d": [
+      [
+        35,
+        43,
+        "article-5de570dd7ee9a22e97a244f3"
+      ],
+      [
+        438,
+        446,
+        "article-5de570dd7ee9a22e97a244f3"
+      ]
+    ],
+    "80714f4d730c51327f953997671c5ddaaba067eb054fb1051abca3a670a4053c": [
+      [
+        663,
+        672,
+        "article-21379158fd4b927223a49c24"
+      ]
+    ],
+    "e89e811cbb66992d43b66413b0fcdfa1ee3d81e56aa8d12a31e7560b299d7116": [
+      [
+        109,
+        119,
+        "article-9060673fb28f8f0db5e9431d"
+      ]
+    ]
+  },
+  "names": {
+    "title": "IPv6",
+    "proper": true,
+    "forms": [
+      "IPv6",
+      "Internet Protocol version 6",
+      "protocole IPv6"
+    ]
+  }
+}
