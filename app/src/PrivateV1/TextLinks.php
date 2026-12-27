@@ -12,17 +12,32 @@ final class TextLinks
 {
     private const DIRECTORY = '/links/';
 
+    /** @return list<string> The other names of a subject, such as its acronym. They were judged with its title. */
+    public static function names(string $id): array
+    {
+        $data = self::file($id);
+        $forms = is_array($data['names']['forms'] ?? null) ? $data['names']['forms'] : [];
+        return array_values(array_filter($forms, static fn(mixed $form): bool =>
+            is_string($form) && $form !== '' && mb_check_encoding($form, 'UTF-8') && $form !== ($data['names']['title'] ?? null)));
+    }
+
+    private static function file(mixed $id): ?array
+    {
+        if (!is_string($id) || preg_match('/\A[a-z0-9-]{1,64}\z/', $id) !== 1) {
+            return null;
+        }
+        $path = InstalledCatalogue::path() . self::DIRECTORY . $id . '.json';
+        $bytes = is_file($path) ? file_get_contents($path) : false;
+        $data = $bytes === false ? null : json_decode($bytes, true, 8);
+        return is_array($data) ? $data : null;
+    }
+
     /** @return array<string, list<array{int, int, string}>> The links of the given subjects, by digest of their text. */
     public static function read(array $ids): array
     {
         $links = [];
         foreach (array_unique($ids) as $id) {
-            if (!is_string($id) || preg_match('/\A[a-z0-9-]{1,64}\z/', $id) !== 1) {
-                continue;
-            }
-            $path = InstalledCatalogue::path() . self::DIRECTORY . $id . '.json';
-            $bytes = is_file($path) ? file_get_contents($path) : false;
-            $data = $bytes === false ? null : json_decode($bytes, true, 8);
+            $data = self::file($id);
             foreach (is_array($data['texts'] ?? null) ? $data['texts'] : [] as $digest => $rows) {
                 if (is_array($rows) && array_is_list($rows)) {
                     $links[$digest] = $rows;

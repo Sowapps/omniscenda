@@ -19,7 +19,7 @@ Keep these sentences as they were written. A summary never replaces them. The de
 
 ## Two folders
 
-- The code folder belongs to the release. It is read-only and only a deployment replaces it. It carries the knowledges of its release, so that a new instance reads at once without a network.
+- The code folder belongs to the release. It is read-only and only a deployment replaces it. It carries the knowledges of its release, so that a new instance reads at once without a network. That stock is only a start and no longer grows: new knowledges, links and corrections reach an instance through the exchange, never through a release made for them.
 - The knowledge folder belongs to the instance, beside its private data, and survives a deployment. `OS_KNOWLEDGE_HOME` names it. Its default is `knowledge` in the parent of the private instance.
 
 | In the knowledge folder | Content |
@@ -64,6 +64,7 @@ A separate process does the exchanges and alone reads the GitHub key. Another on
 ## Versions and formats
 
 - An unknown field or an unknown extra file is ignored and kept as it is when it travels again.
+- Knowledges are delivered before the code, and a delivery of the code holds the code only. At any time the version online reads the branch as it is, and the next version reads what the version online wrote. A change that the version online cannot read takes a new `format`, and is written only once that version is replaced.
 - A knowledge whose `format` is newer than the application keeps its last readable edition. The status names it.
 - An invalid knowledge is set aside alone. The others are read.
 

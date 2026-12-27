@@ -79,9 +79,12 @@ def retitled(dossier, title, group, meaning=None, at=None):
         placement = tree.decode(assets["diagram.json"])
         # The text beside the image is the same, so its caption stays whole.
         assets = place_image(assets, placement, article, tree.DELIVERY["sha"](tree.encode(entry)), placement["caption"])
+    # Readers still look for it under its former title, which is one of its names.
+    forms = list(dict.fromkeys([former["title"], *dossier.links.get("names", {}).get("forms", [])]))
+    links = dossier.links if title == former["title"] else dict(dossier.links, names=dict(title=title, forms=forms))
     extra = {name: dossier.meta[name] for name in ("clinical", "meaning") if name in dossier.meta} | ({"meaning": meaning} if meaning else {})
     return pack(dossier.identity, entry, group=group, alias=dossier.meta["alias"], filename=dossier.meta["filename"], origin=dossier.meta["origin"], assets=assets,
-                layout=dossier.layout, links=dossier.links, mark=dossier.meta.get("reason"), extra=extra)
+                layout=dossier.layout, links=links, mark=dossier.meta.get("reason"), extra=extra)
 
 
 def move(exchange, identity, revision, title, group, meaning=None):

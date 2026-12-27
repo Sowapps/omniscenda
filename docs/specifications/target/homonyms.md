@@ -24,6 +24,7 @@ The operator approved the plan OS-HOMONYMES version 2 on 27 December 2026. The [
 ## Two subjects with one name
 
 - Each one has its knowledge. A short qualifier in parentheses is added only when another published knowledge already bears the name, as its title or as another name.
+- A search for the common name shows all of them first.
 - A title already taken can be asked for another subject, with a few words that say which one.
 - Two instances that wrote one subject under two names keep one of them readable and the other aside, when their names prove it. Without that proof both texts stay readable. Two homonyms are both kept.
 - The same subject asked twice, under one or several names, still gives one knowledge. A model compares the two subjects. A doubt counts as the same subject. Two writings that end together are compared before either is published.

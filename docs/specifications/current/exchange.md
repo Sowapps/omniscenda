@@ -49,7 +49,7 @@ Tests: `app/tests/v1-titles.py` for the schedule and the service, `app/tests/v1-
 
 `python3 -IB bin/knowledge_exchange.py start`, `receive`, `send`, `build` and `status` run from the application folder. Exit 1 means that nothing changed, with the reason.
 
-In the [container definition](../../../docker/compose.yaml) both processes belong to one profile, off by default. The key is a secret of the first and the login a volume of the second. The site has neither. The start of the site runs `build` beside it, without waiting, so that the knowledges of a new release join those already received.
+In the [container definition](../../../docker/compose.yaml) each process has its own profile, `exchange` and `writer`, off by default. The first one alone receives the knowledges. With `OS_KNOWLEDGE_REMOTE=https://github.com/Sowapps/omniscenda.git` it needs no key. Sending what an instance wrote needs an ssh address and the key. The key is a secret of the first and the login a volume of the second. The site has neither. The start of the site runs `build` beside it, without waiting, so that the knowledges of a new release join those already received.
 
 ## Several writings, chosen by OS
 

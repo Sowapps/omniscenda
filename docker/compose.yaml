@@ -44,7 +44,8 @@ services:
     volumes:
       - data:/srv/data
       - ipc:/run/omniscenda-media:ro
-  # Two separate processes, off unless their profile is asked. The code stays in the read-only image.
+  # Two separate processes, each off unless its own profile is asked. The code stays in the read-only image.
+  # The exchange alone is enough to receive. An https address needs no key, a sending needs an ssh address and the key.
   # The first alone receives the GitHub key, the second alone the login of the model. The site has neither.
   exchange:
     <<: *restricted
@@ -67,7 +68,7 @@ services:
       - data:/srv/data
   writer:
     <<: *restricted
-    profiles: [exchange]
+    profiles: [writer]
     # The release image holds no model client. This name exists nowhere, so that a forgotten setting is seen at once.
     image: ${OS_WRITER_IMAGE:-set-os-writer-image-to-an-image-with-the-model-client}
     pull_policy: missing

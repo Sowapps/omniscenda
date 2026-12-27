@@ -6,7 +6,8 @@ namespace App\PrivateV1;
 
 final class PageSearch
 {
-    private const EXACT_TITLE = 5;
+    private const EXACT_TITLE = 6;
+    private const OTHER_NAME = 5;
     private const TITLE_TERMS = 4;
     private const DIRECT_PASSAGE = 3;
     private const CONTAINED_PASSAGE = 2;
@@ -109,6 +110,7 @@ final class PageSearch
             return [];
         }
 
+        $signs = self::signs($query);
         $terms = array_fill_keys($phrase, true);
         $prefixes = array_filter(
             $terms,
@@ -127,12 +129,14 @@ final class PageSearch
         $reasons = $french
             ? [
                 self::EXACT_TITLE => 'Titre exact',
+                self::OTHER_NAME => 'Autre nom',
                 self::TITLE_TERMS => 'Termes du titre',
                 self::DIRECT_PASSAGE => 'Passage de la page',
                 self::CONTAINED_PASSAGE => 'Passage inclus',
             ]
             : [
                 self::EXACT_TITLE => 'Exact title',
+                self::OTHER_NAME => 'Other name',
                 self::TITLE_TERMS => 'Title terms',
                 self::DIRECT_PASSAGE => 'Page passage',
                 self::CONTAINED_PASSAGE => 'Included passage',
@@ -160,8 +164,10 @@ final class PageSearch
             $titleMatches = self::match($titleTokens, $terms, $prefixes);
             $best = null;
 
-            if (count($titleMatches) === count($terms)) {
-                $rank = $titleTokens === $phrase ? self::EXACT_TITLE : self::TITLE_TERMS;
+            // « DOM » is also what readers call an overseas department. Only the whole name counts.
+            $named = array_any($page['names'] ?? [], static fn(string $name): bool => self::tokens($name) === $phrase && self::signs($name) === $signs);
+            if ($named || count($titleMatches) === count($terms)) {
+                $rank = $titleTokens === $phrase && self::signs($title) === $signs ? self::EXACT_TITLE : ($named ? self::OTHER_NAME : self::TITLE_TERMS);
                 $best = [$rank, '', '', $reasons[$rank], null];
             } else {
                 $parents = [];
@@ -215,7 +221,7 @@ final class PageSearch
     /** Each different word that a search of this page can meet, once. It only tells which pages cannot answer. */
     public static function words(array $page, array $pages): string
     {
-        $texts = [$page['title']];
+        $texts = [$page['title'], ...($page['names'] ?? [])];
         foreach ($page['parents'] ?? [] as $parent) {
             $texts[] = $pages[$parent['id']]['title'] ?? '';
         }
@@ -558,6 +564,12 @@ final class PageSearch
         // The Reader accepts French and English regional variants of the same language.
         $families = array_unique(preg_replace('/\A(fr|en)-(?:[a-z]{2}|[0-9]{3})\z/', '$1', array_keys($languages)));
         return [$text, count($families) > 1 || isset($languages['mul']) ? 'mul' : ($unknown ? 'und' : reset($families))];
+    }
+
+    /** The signs that make another name of the same letters: « C », « C++ » and « C# ». */
+    private static function signs(string $text): string
+    {
+        return preg_replace('/[^+#]+/u', '', $text) ?? '';
     }
 
     /** Normalize selected text without translating it or indexing other variants. */
