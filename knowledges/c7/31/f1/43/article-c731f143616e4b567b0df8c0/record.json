@@ -1,0 +1,194 @@
+{
+  "allowed": true,
+  "facts": [],
+  "id": "article-c731f143616e4b567b0df8c0",
+  "kind": "subject",
+  "lang": "fr",
+  "lead": "Le tiramisu est un dessert italien fait de biscuits à la cuillère imbibés de café et recouverts d'une crème aux jaunes d'œufs, au sucre et au mascarpone, un fromage frais très crémeux, puis saupoudrés de cacao. Il est né dans le nord-est de l'Italie, mais son origine exacte reste disputée. Deux régions voisines la revendiquent : la Vénétie, avec le restaurant Le Beccherie de Trévise, et le Frioul-Vénétie julienne, avec un hôtel de Tolmezzo et un restaurant de Pieris. Malgré des légendes qui le font remonter à plusieurs siècles, la recette moderne ne figure dans aucun livre de cuisine antérieur aux années 1960, selon Wikipédia. Popularisé par les restaurants à partir des années 1970, il est devenu l'un des desserts italiens les plus connus dans le monde.",
+  "leadRefs": [
+    "source-8a44053e301115c20ddad67c",
+    "source-4adfdb42d8707f7a2e4de65e",
+    "source-f2c89582b2090cd5665795b3",
+    "source-868646fcdd00b0af9667fd3d"
+  ],
+  "policy": {
+    "attribution": "Histoire du tiramisu",
+    "export": true,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "relations": [],
+  "revision": 1,
+  "sections": [
+    {
+      "heading": "Des ingrédients plus anciens que le dessert",
+      "refs": [
+        "source-8a44053e301115c20ddad67c",
+        "source-4adfdb42d8707f7a2e4de65e",
+        "source-476207e79a897fc6c13a90dd"
+      ],
+      "text": "Le nom vient de l'italien « tirami su », que l'on peut traduire par « remonte-moi ». Il évoque un aliment qui redonne des forces.\n\nPlusieurs composants existaient bien avant le dessert. D'après la synthèse de Wikipédia, les biscuits à la cuillère, appelés savoiardi, servaient déjà dans des desserts traditionnels. Les crèmes à l'œuf comme le sabayon ont une longue histoire en Italie du Nord, et la pâtisserie italienne les associait au café dès la fin du XIXe siècle. Le mascarpone est l'élément le plus récent : sa forme moderne et stable ne s'est répandue en Italie du Nord qu'au début du XXe siècle. Une production industrielle est attestée dans la province de Trévise dès 1933.\n\nLes avis divergent sur l'ancêtre direct, d'après Wikipédia. Les uns citent le sbatudin, un mélange de jaunes d'œufs et de sucre. D'autres penchent pour le dolce Torino, un autre dessert italien, ou pour la zuppa inglese, un dessert monté en couches. Ces parentés sont des hypothèses : une ressemblance entre deux recettes ne prouve pas que l'une découle de l'autre."
+    },
+    {
+      "heading": "Les légendes",
+      "refs": [
+        "source-4adfdb42d8707f7a2e4de65e",
+        "source-8a44053e301115c20ddad67c",
+        "source-868646fcdd00b0af9667fd3d"
+      ],
+      "text": "Deux récits très répandus donnent au tiramisu un passé lointain. Le premier le fait naître à Sienne, en l'honneur d'un grand-duc de Toscane. Les versions ne concordent même pas sur l'époque : Slate parle du XVIe siècle, tandis que Wikipédia rapporte une création vers la fin du XVIIe siècle pour Cosme III.\n\nLe second récit place le dessert dans les maisons closes de Vénétie, où il aurait rendu de la vigueur aux clients. Dans le quotidien Il Giornale, un chroniqueur reconnaît avoir longtemps répété cette histoire. Il la tient désormais pour un mythe, après avoir lu l'enquête de Clara et Gigi Padovani, un livre paru en 2016. Selon lui, elle ne reposait que sur la tradition orale."
+    },
+    {
+      "heading": "La piste frioulane",
+      "refs": [
+        "source-f2c89582b2090cd5665795b3",
+        "source-8a44053e301115c20ddad67c",
+        "source-868646fcdd00b0af9667fd3d"
+      ],
+      "text": "Au Frioul-Vénétie julienne, deux établissements revendiquent le dessert, avec des recettes différentes.\n\nÀ Pieris, dans la province de Gorizia, Mario Cosolo servait au restaurant Al Vetturino une coupe composée de crème, de génoise et de marsala, un vin doux de Sicile. Elle ne contenait ni mascarpone ni café. D'abord nommée « coppa Vetturino », elle aurait été rebaptisée « tirime su » d'après le mot d'un client, en 1945 selon Wikipédia, en 1946 selon Il Giornale. Une photographie de 1950 montre une affiche qui vante le « Tirime su » créé par Mario. Cette piste éclaire donc surtout l'histoire du nom.\n\nÀ Tolmezzo, dans la province d'Udine, l'histoire concerne la recette. Norma Pielli, épouse du gérant de l'hôtel Roma, se serait inspirée du dolce Torino publié par l'auteur culinaire Artusi et y aurait ajouté du mascarpone. Ses enfants ont raconté aux Padovani que cela s'était passé en 1953 ou 1954. Le livre de ces derniers reproduit aussi une addition du 13 décembre 1959 portant la mention « tirami su per 2 ». Le chroniqueur d'Il Giornale y voit la preuve d'une origine frioulane. La mention qu'il cite atteste toutefois un nom, sans indiquer les ingrédients : la composition du dessert repose ici sur le témoignage de la famille."
+    },
+    {
+      "heading": "La version de Trévise",
+      "refs": [
+        "source-4adfdb42d8707f7a2e4de65e",
+        "source-8a44053e301115c20ddad67c",
+        "source-476207e79a897fc6c13a90dd",
+        "source-868646fcdd00b0af9667fd3d"
+      ],
+      "text": "La version la plus souvent associée au dessert vient du restaurant Le Beccherie, tenu à Trévise par la famille Campeol à partir de 1939. Selon le récit que l'établissement affiche et que rapporte Slate, la patronne, Alba Campeol, reçut de sa belle-mère un sabayon au café pour reprendre des forces après la naissance de son fils, en 1955. De retour en cuisine, elle voulut en tirer un dessert. Après de longs essais avec le pâtissier Roberto Linguanotto, dit Loli, le tiramisu serait entré à la carte en 1972.\n\nLes dates et les rôles varient selon les récits. Des nécrologies d'Ado Campeol, le mari d'Alba, citées par Wikipédia, situent l'invention le 24 décembre 1969. Elles l'attribuent à Alba et à Linguanotto, et non à Ado lui-même. À la mort du pâtissier, en 2024, le restaurant a présenté ce dernier comme le créateur.\n\nInterrogé par le magazine en ligne Dissapore, Carlo Campeol, fils d'Alba et titulaire du restaurant jusqu'en 2014, soutient que le mascarpone a été ajouté pour la première fois au Beccherie, ce que contredit le récit de Tolmezzo. Le même article signale un autre antécédent, à Trévise même : au début des années soixante, Speranza Bon Garatti, du restaurant Il Camin, préparait une coupe faite de génoise, de café, de crème de mascarpone et de chocolat fondant râpé. Dissapore la juge très semblable au tiramisu actuel et la situe quelques années avant le dessert du Beccherie.\n\nLe 15 octobre 2010, la recette du Beccherie a été déposée par acte notarié auprès de l'Académie italienne de la cuisine. Un tel dépôt fixe une recette à une date donnée, mais ne démontre pas qu'elle fut la première. La famille Campeol a quitté l'établissement en 2014. Le nouveau propriétaire a continué à en revendiquer l'héritage."
+    },
+    {
+      "heading": "Les premières traces écrites",
+      "refs": [
+        "source-8a44053e301115c20ddad67c",
+        "source-476207e79a897fc6c13a90dd",
+        "source-868646fcdd00b0af9667fd3d"
+      ],
+      "text": "Les documents publiés sont plus récents que les souvenirs des familles. D'après Wikipédia, la revue La buona tavola décrivait en octobre 1975 la coupe de Mario Cosolo comme un précurseur des desserts appelés « tirame su » que servaient des auberges frioulanes. Le mot entre dans un dictionnaire italien en 1980.\n\nPour Trévise, le texte clé date de 1981. Dans la revue Vin Veneto, le gastronome trévisan Giuseppe Maffioli présente le tiramisu comme un dessert récent, né dans sa ville un peu plus de deux lustres auparavant, un lustre valant cinq ans. Il en attribue la première présentation au pâtissier Linguanotto, revenu depuis peu d'Allemagne, où il avait travaillé. Ce témoignage, reproduit par Dissapore, est proche des faits, mais il vient d'un auteur local et reste postérieur à l'addition de Tolmezzo, datée de 1959.\n\nL'ensemble ne permet pas de désigner un inventeur unique avec certitude. Il indique plutôt que des desserts aux noms voisins ont circulé dans le nord-est de l'Italie au milieu du XXe siècle, sans avoir tous la même composition."
+    },
+    {
+      "heading": "Une querelle entre régions",
+      "refs": [
+        "source-8a44053e301115c20ddad67c",
+        "source-f2c89582b2090cd5665795b3",
+        "source-476207e79a897fc6c13a90dd"
+      ],
+      "text": "La question de l'origine est devenue politique. En 2013, Luca Zaia, président de la Vénétie, a cherché à obtenir une protection européenne fondée sur les ingrédients utilisés en 1970. Il s'agissait d'empêcher, par exemple, qu'un dessert aux fraises porte le nom de tiramisu.\n\nLe 29 juillet 2017, le dessert a été inscrit, pour le Frioul-Vénétie julienne, sur la liste italienne des produits agroalimentaires traditionnels, tenue par le ministère de l'Agriculture. L'inscription, demandée par la région, couvre deux versions : le gâteau au mascarpone de Tolmezzo et la coupe de Pieris. Un élu régional, Cristiano Shaurli, y a vu la reconnaissance définitive de l'origine frioulane. Luca Zaia a dénoncé un vol.\n\nCette liste reconnaît un produit comme caractéristique d'un territoire. Elle ne tranche pas la question historique, et le site gastronomique Scatti di Gusto jugeait encore le débat ouvert à l'automne 2017."
+    },
+    {
+      "heading": "De Trévise aux tables étrangères",
+      "refs": [
+        "source-476207e79a897fc6c13a90dd",
+        "source-8a44053e301115c20ddad67c",
+        "source-4adfdb42d8707f7a2e4de65e",
+        "source-9ace925a11a3f9ca1993616e"
+      ],
+      "text": "En 1981, Maffioli écrivait que le dessert et son nom étaient vite devenus très populaires. Des restaurants l'avaient repris, fidèlement ou avec des variantes, à Trévise et dans sa province, puis en Vénétie et dans toute l'Italie.\n\nHors du pays, les mentions connues sont d'abord isolées. Wikipédia en signale une dès 1978 dans une chronique de restaurants du Sydney Morning Herald, un quotidien australien, puis l'entrée du mot dans un dictionnaire anglais en 1982. New York a aussi joué un rôle dans la vogue japonaise : selon un livre japonais de 2014, cité par l'écrivaine Mari Ako, le tiramisu y était très à la mode vers 1990, ce qui attira l'attention d'un magazine japonais. Ces repères ne permettent pas de dater l'arrivée du tiramisu aux États-Unis ni d'en mesurer le succès.\n\nPour l'autrice culinaire Laura Zavan, citée par Slate, le tiramisu a voyagé avec l'industrialisation du mascarpone, et son succès tient à son goût et à sa facilité de préparation. En se diffusant, la recette s'est transformée. Le café cède parfois la place au citron, au chocolat ou aux fruits rouges, et d'autres gâteaux remplacent les biscuits. L'ajout d'alcool, comme le marsala ou l'amaretto, est lui aussi courant."
+    },
+    {
+      "heading": "L'engouement japonais",
+      "refs": [
+        "source-9ace925a11a3f9ca1993616e"
+      ],
+      "text": "Le Japon offre un exemple bien daté de mode du tiramisu à l'étranger. L'écrivaine Mari Ako, spécialiste de l'histoire de la vie quotidienne, en situe le déclenchement au numéro du 12 avril 1990 du magazine Hanako. Celui-ci présentait le tiramisu comme la nouvelle reine des desserts italiens et recensait des restaurants où le goûter. L'hebdomadaire féminin Josei Jishin lui consacra un dossier dans son numéro du 17 avril.\n\nLe terrain était favorable. La cuisine italienne était déjà en vogue, portée par des chefs japonais formés en Italie et par des restaurants spectaculaires ouverts à Tokyo. Leurs clients connaissaient le tiramisu avant que la presse ne s'en empare. Selon un livre publié en 2014 par l'auteur japonais Shiine (椎根和) sur les coulisses du magazine, et cité par Mari Ako, l'idée de l'article venait d'une rédactrice de Hanako, à un moment où le dessert faisait fureur à New York.\n\nLe tiramisu passa ensuite des restaurants aux pâtisseries, aux glaciers et à la restauration rapide. En 1991, de grands fabricants vendaient du chocolat, des pains sucrés, des boissons et des bonbons à ce parfum. Mari Ako y voit le début d'une longue série de modes de desserts au Japon."
+    }
+  ],
+  "slug": "article-c731f143616e4b567b0df8c0",
+  "sources": [
+    {
+      "edition": "web-48c0a6e2bbe55e8a · 2026-12-27 · 620711a60896d21ae26200c870a65e5de75f89d430939285529d791462ad644f",
+      "id": "source-8a44053e301115c20ddad67c",
+      "locator": "https://en.wikipedia.org/wiki/Tiramisu",
+      "policy": {
+        "attribution": "Tiramisu - Wikipedia · web-48c0a6e2bbe55e8a · 2026-12-27 · 620711a60896d21ae26200c870a65e5de75f89d430939285529d791462ad644f",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Tiramisu - Wikipedia · web-48c0a6e2bbe55e8a · 2026-12-27 · 620711a60896d21ae26200c870a65e5de75f89d430939285529d791462ad644f",
+      "url": ""
+    },
+    {
+      "edition": "web-7b907d41887c7761 · 2026-12-27 · 39678972509c0d905fe233c6afb15dd566e7d3ca9174459d0aa470e50bd09f1c",
+      "id": "source-4adfdb42d8707f7a2e4de65e",
+      "locator": "https://www.slate.fr/story/168026/vraie-recette-tiramisu",
+      "policy": {
+        "attribution": "La vraie recette du tiramisu | Slate.fr · web-7b907d41887c7761 · 2026-12-27 · 39678972509c0d905fe233c6afb15dd566e7d3ca9174459d0aa470e50bd09f1c",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "La vraie recette du tiramisu | Slate.fr · web-7b907d41887c7761 · 2026-12-27 · 39678972509c0d905fe233c6afb15dd566e7d3ca9174459d0aa470e50bd09f1c",
+      "url": ""
+    },
+    {
+      "edition": "web-16af074cbce920fe · 2026-12-27 · 5a14451134f266f5036f8a84322dfd4b83964fa7d15f9db2967575532fcd280d",
+      "id": "source-f2c89582b2090cd5665795b3",
+      "locator": "https://www.scattidigusto.it/tiramisu-21-ricette-primogenitura-friuli",
+      "policy": {
+        "attribution": "Tiramisù. 21 ricette per far vincere il Friuli nella sfida con il Veneyo · web-16af074cbce920fe · 2026-12-27 · 5a14451134f266f5036f8a84322dfd4b83964fa7d15f9db2967575532fcd280d",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Tiramisù. 21 ricette per far vincere il Friuli nella sfida con il Veneyo · web-16af074cbce920fe · 2026-12-27 · 5a14451134f266f5036f8a84322dfd4b83964fa7d15f9db2967575532fcd280d",
+      "url": ""
+    },
+    {
+      "edition": "web-74871b42f35b3893 · 2026-12-27 · d9ce86156c7feb3251291b0f4a46714af0136f81bcce84912db910415f71f6be",
+      "id": "source-868646fcdd00b0af9667fd3d",
+      "locator": "https://www.ilgiornale.it/news/nobilt-tiramis-1275818.html",
+      "policy": {
+        "attribution": "La nobiltà di un Tiramisù – il Giornale · web-74871b42f35b3893 · 2026-12-27 · d9ce86156c7feb3251291b0f4a46714af0136f81bcce84912db910415f71f6be",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "La nobiltà di un Tiramisù – il Giornale · web-74871b42f35b3893 · 2026-12-27 · d9ce86156c7feb3251291b0f4a46714af0136f81bcce84912db910415f71f6be",
+      "url": ""
+    },
+    {
+      "edition": "web-c16a6567efbbf299 · 2026-12-27 · d9ef8d1b4b3f68c0b81df8d5d3a53f8df739c8e14bf488a951756ebd7a3454c1",
+      "id": "source-476207e79a897fc6c13a90dd",
+      "locator": "https://www.dissapore.com/ricette/tiramisu-veneto/",
+      "policy": {
+        "attribution": "Per convincere i friulani che il tiramisù è veneto siamo stati alle Beccherie · web-c16a6567efbbf299 · 2026-12-27 · d9ef8d1b4b3f68c0b81df8d5d3a53f8df739c8e14bf488a951756ebd7a3454c1",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Per convincere i friulani che il tiramisù è veneto siamo stati alle Beccherie · web-c16a6567efbbf299 · 2026-12-27 · d9ef8d1b4b3f68c0b81df8d5d3a53f8df739c8e14bf488a951756ebd7a3454c1",
+      "url": ""
+    },
+    {
+      "edition": "web-4d5f006ecbf5c1b5 · 2026-12-27 · 9131811dbb787f17a3250bd442cfa719dda6cb11aabd6b9ba177069fa1ef4849",
+      "id": "source-9ace925a11a3f9ca1993616e",
+      "locator": "https://gentosha-go.com/articles/-/58971",
+      "policy": {
+        "attribution": "始まりは「ティラミス」の爆発的人気だった…日本の〈スイーツブーム〉を牽引した「90年代生まれスイーツ」を一挙紹介【歴史】 | THE GOLD 60 · web-4d5f006ecbf5c1b5 · 2026-12-27 · 9131811dbb787f17a3250bd442cfa719dda6cb11aabd6b9ba177069fa1ef4849",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "始まりは「ティラミス」の爆発的人気だった…日本の〈スイーツブーム〉を牽引した「90年代生まれスイーツ」を一挙紹介【歴史】 | THE GOLD 60 · web-4d5f006ecbf5c1b5 · 2026-12-27 · 9131811dbb787f17a3250bd442cfa719dda6cb11aabd6b9ba177069fa1ef4849",
+      "url": ""
+    }
+  ],
+  "title": "Histoire du tiramisu",
+  "type": "Article"
+}
