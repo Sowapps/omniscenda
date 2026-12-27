@@ -1,0 +1,26 @@
+{
+  "texts": {},
+  "refused": {
+    "173f09f0f455757d17344f9537dfba3c03cefef30f51de94f9c47cf282c9a671": [
+      [
+        212,
+        217,
+        "article-122d34af10005ee3c924f384"
+      ]
+    ],
+    "5cf641fad958c977297c34583571a7809db85ace5806656f7ccddf4cc13cf241": [
+      [
+        755,
+        760,
+        "article-122d34af10005ee3c924f384"
+      ]
+    ]
+  },
+  "names": {
+    "title": "Crater Lake",
+    "proper": true,
+    "forms": [
+      "Crater Lake"
+    ]
+  }
+}
