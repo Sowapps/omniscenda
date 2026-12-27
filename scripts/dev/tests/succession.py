@@ -325,6 +325,22 @@ with tempfile.TemporaryDirectory() as work:
         code,out,started,met,pid=attempt('claude',['--resume',new],None,('codex',),common=common)
         assert code==1 and 'ADP OS Claude is still open' in out and '(process '+str(pid) in out,out
         assert not started and not met and named()=='claude '+new
+    # The common session holds another conversation of Claude: neither client joins it in silence.
+    for call in (('codex',),()):
+        code,out,started,met,pid=attempt('claude',['--resume',new],str(uuid.uuid4()),call,common=True)
+        assert code==1 and 'another conversation of claude' in out and '(process '+str(pid) in out,out
+        assert not started and not met and named()=='claude '+new
+    # A client that is not installed changes no holder.
+    (stub/'codex').rename(stub/'gone')
+    away=Path(work)/'codex'
+    away.rename(Path(work)/'codex-away')
+    paths=env['PATH']
+    env['PATH']=str(stub)+os.pathsep+'/usr/bin:/bin'
+    code,out=terminal('codex')[1]()
+    assert code==1 and 'not installed' in out and named()=='claude '+new,out
+    env['PATH']=paths
+    (Path(work)/'codex-away').rename(away)
+    (stub/'gone').rename(stub/'codex')
     # A client already joined becomes the holder when the operator names it.
     code,out,started,met,_=attempt('claude',['--resume',new],None,('claude',),common=True,holder='codex '+old)
     assert (code,started,met)==(0,False,True) and named()=='claude '+new,out

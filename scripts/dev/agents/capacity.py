@@ -36,8 +36,8 @@ def change(agents, heavy):
             values = limits()
         except ValueError:
             values = dict(USUAL)
-        values['agents'] = agents or values['agents']
-        values['heavy'] = heavy or min(values['heavy'], values['agents'])
+        values['agents'] = values['agents'] if agents is None else agents
+        values['heavy'] = min(values['heavy'], values['agents']) if heavy is None else heavy
         if not 1 <= values['heavy'] <= values['agents'] <= 20:
             raise ValueError('Give 1 to 20 agents, and no more during a heavy work than usually.')
         with tempfile.NamedTemporaryFile('w', dir=STATE, delete=False) as out:

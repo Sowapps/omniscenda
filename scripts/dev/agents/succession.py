@@ -214,6 +214,30 @@ def fields(pid):
         return []
 
 
+def common(pid):
+    """Whether a process belongs to the session of the forge launcher."""
+    try:
+        return b'OS_ADP_SESSION=1' in Path('/proc',str(pid),'environ').read_bytes().split(b'\0')
+    except OSError:
+        return False
+
+
+def occupant(directory, client, thread):
+    """The interactive client that holds the common session with something else than this conversation, or None."""
+    for process in Path('/proc').glob('[0-9]*'):
+        try:
+            args = (process/'cmdline').read_bytes().split(b'\0')
+            name = Path(os.fsdecode(args[0])).name
+            if (process.stat().st_uid != os.getuid() or name not in CLIENTS or {b'exec',b'-p',b'--print'} & set(args)
+                    or not common(process.name) or (process/'cwd').resolve() != directory.parents[1]):
+                continue
+            if name != client or serves(process, client, thread, directory.parents[1]) is not True:
+                return name, int(process.name)
+        except OSError:
+            continue
+    return None
+
+
 def joined(directory, client, thread):
     """Whether this conversation runs in the session of the forge launcher. Opened anywhere else, it is named instead of opened twice."""
     clients = live(client, thread, directory.parents[1])
@@ -222,11 +246,7 @@ def joined(directory, client, thread):
     if set(clients) & set(lineage(os.getpid())):
         raise ValueError('This command runs inside the session it would open.')
     for pid in clients:
-        try:
-            here = b'OS_ADP_SESSION=1' in Path('/proc',str(pid),'environ').read_bytes().split(b'\0')
-        except OSError:
-            here = False
-        if not here:
+        if not common(pid):
             raise ValueError(title(client)+' is already open'+place(pid)+'. Close it there, then run this command again.')
     status = fields(clients[0])
     # Stopped without any shell to continue it.

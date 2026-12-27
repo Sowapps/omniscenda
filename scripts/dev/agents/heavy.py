@@ -5,6 +5,7 @@ It runs at low priority, once the host is calm. Fewer agents may start meanwhile
 Exit 75 means that it gave up before it began, with the reason.
 """
 import argparse
+import ctypes
 import fcntl
 import os
 import signal
@@ -13,18 +14,33 @@ import sys
 import time
 
 import capacity
+from succession import lineage
 
 CALM = float(os.getenv('OS_CALM_LOAD') or os.cpu_count() or 1)
 
 
 def obstacle():
     """What prevents a heavy work now. Its own lock already keeps new agents away."""
-    running, allowed, load = len(capacity.report()['active']), capacity.limits()['heavy'], os.getloadavg()[0]
+    # An agent admitted just before this lock was taken finishes its admission first, so that it is counted.
+    with capacity.dispatch_lock():
+        running = len(capacity.report()['active'])
+    allowed, load = capacity.limits()['heavy'], os.getloadavg()[0]
     if running > allowed:
         return f'{running} agents at work, {allowed} allowed'
     if load > CALM:
         return f'load of the host {load:.1f}, above {CALM:.0f}'
     return None
+
+
+def inside():
+    """Whether this command was started by the heavy work that runs, and not by something that it left behind."""
+    owner = os.getenv('OS_HEAVY', '')
+    return owner.isdigit() and int(owner) in lineage(os.getpid()) and capacity.locked(capacity.STATE/'heavy.lock')
+
+
+def die_with_parent():
+    """Without its launcher a work would go on without its lock (PR_SET_PDEATHSIG)."""
+    ctypes.CDLL(None).prctl(1, signal.SIGKILL, 0, 0, 0)
 
 
 def main():
@@ -34,7 +50,7 @@ def main():
     args = parser.parse_args()
     low = ['ionice', '-c', '3', 'nice', '-n', '10', *args.command]
     path = capacity.STATE/'heavy.lock'
-    if os.getenv('OS_HEAVY') and capacity.locked(path):
+    if inside():
         os.execvp(low[0], low)  # Part of the heavy work that started it.
     capacity.private_state()
     limit = time.monotonic() + args.wait
@@ -55,9 +71,8 @@ def main():
                 print('Gave up:', reason, file=sys.stderr)
                 return 75
             time.sleep(min(5, max(0.1, limit - time.monotonic())))
-        # The work holds the lock itself, so that it stays alone even if this process is killed.
-        os.set_inheritable(lock.fileno(), True)
-        work = sp.Popen(low, env=dict(os.environ, OS_HEAVY='1'), pass_fds=(lock.fileno(),))
+        # This process alone holds the lock, so that nothing left behind by the work keeps it. The number of the work names what belongs to it.
+        work = sp.Popen(['sh', '-c', 'export OS_HEAVY=$$; exec "$@"', 'sh', *low], preexec_fn=die_with_parent)
         for name in (signal.SIGTERM, signal.SIGINT):
             signal.signal(name, lambda number, _: work.send_signal(number))
         return work.wait()

@@ -36,8 +36,8 @@ with tempfile.TemporaryDirectory() as name:
     # The number of agents is a setting.
     assert slots() == 4
     assert json.loads(run('capacity.py', '--agents', '3', '--during-heavy', '1').stdout) == dict(agents=3, heavy=1) and slots() == 3
-    for wrong in (('--agents', '0'), ('--agents', '21'), ('--agents', '1', '--during-heavy', '2')):
-        assert run('capacity.py', *wrong).returncode or slots() == 3, wrong
+    for wrong in (('--agents', '0'), ('--agents', '21'), ('--agents', '1', '--during-heavy', '2'), ('--during-heavy', '0')):
+        assert run('capacity.py', *wrong).returncode, wrong
     assert slots() == 3
     assert run('capacity.py', '--agents', '4', '--during-heavy', '2').returncode == 0
 
@@ -45,22 +45,25 @@ with tempfile.TemporaryDirectory() as name:
     done = run('heavy.py', '--', sys.executable, '-c', 'import os,sys;print(os.nice(0));sys.exit(3)')
     assert done.returncode == 3 and int(done.stdout) >= 10, done
     started = root / 'started'
+    # The work also asks for a heavy work of its own, which belongs to it.
+    inner = f'import subprocess,sys;print(subprocess.call([sys.executable,"-B",{str(agents / "heavy.py")!r},"--wait","1","--","true"]))'
+    done = run('heavy.py', '--', sys.executable, '-c', inner)
+    assert done.stdout.strip() == '0', done
     slow = [sys.executable, '-c', f'import time;open({str(started)!r},"w").close();time.sleep(60)']
     first = sp.Popen([sys.executable, '-B', str(agents / 'heavy.py'), '--', *slow], env=env)
     try:
         until(started.exists)
         assert slots() == 2
-        # Another one gives up with its reason, and one that belongs to the first runs.
+        # Another one gives up with its reason, even when it carries the number of a work that it does not belong to.
         second = run('heavy.py', '--wait', '1', '--', 'true')
         assert second.returncode == 75 and 'another heavy work' in second.stderr
-        assert run('heavy.py', '--wait', '1', '--', 'true', OS_HEAVY='1').returncode == 0
-        # A killed launcher leaves its work alone on the host.
+        for owner in ('1', str(first.pid), 'x'):
+            assert run('heavy.py', '--wait', '1', '--', 'true', OS_HEAVY=owner).returncode == 75, owner
+        # A killed launcher takes its work with it, and frees the host.
         work = int(sp.run(['pgrep', '-P', str(first.pid)], capture_output=True, text=True, check=True).stdout.split()[0])
         first.send_signal(signal.SIGKILL)
         first.wait()
-        assert slots() == 2
-        os.kill(work, signal.SIGKILL)
-        until(lambda: slots() == 4)
+        until(lambda: slots() == 4 and not Path('/proc', str(work)).exists())
     finally:
         first.kill()
         first.wait()
@@ -71,6 +74,25 @@ with tempfile.TemporaryDirectory() as name:
     third.terminate()
     assert third.wait(timeout=10) != 0
     until(lambda: slots() == 4)
+
+    # What a finished work leaves behind keeps nothing.
+    helper = f'import subprocess;p=subprocess.Popen(["sleep","30"],start_new_session=True,close_fds=False,stdout=-3,stderr=-3);open({str(root / "helper")!r},"w").write(str(p.pid))'
+    assert run('heavy.py', '--', sys.executable, '-c', helper).returncode == 0
+    assert slots() == 4 and run('heavy.py', '--wait', '1', '--', 'true').returncode == 0
+    os.kill(int((root / 'helper').read_text()), signal.SIGKILL)
+
+    # An agent whose admission is under way is counted before the work begins.
+    dispatch = (waves / 'dispatch.lock').open('a')
+    fcntl.flock(dispatch, fcntl.LOCK_EX)
+    fourth = sp.Popen([sys.executable, '-B', str(agents / 'heavy.py'), '--wait', '2', '--', 'true'], env=env, stderr=sp.PIPE, text=True)
+    until(lambda: any(line.split()[0] for line in open('/proc/locks') if str(fourth.pid) in line.split()))
+    late = [(waves / f'{n}.mission').open('w') for n in (5, 6, 7)]
+    for lock in late:
+        fcntl.flock(lock, fcntl.LOCK_EX)
+    dispatch.close()
+    assert '3 agents at work' in fourth.communicate(timeout=20)[1] and fourth.returncode == 75
+    for lock in late:
+        lock.close()
 
     # Too many agents or a busy host: it waits, then gives up. Nothing is stopped.
     held = [(waves / f'{n}.mission').open('w') for n in (1, 2, 3)]

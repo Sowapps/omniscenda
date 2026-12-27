@@ -96,11 +96,15 @@ def ready(folder, client, configured):
     client = client or current
     if client != current:
         succession.operator_shell()
+    if not shutil.which(client):
+        raise ValueError('The client '+client+' is not installed for this account. The holder stays '+succession.title(current)+'.')
     for other in succession.CLIENTS:
         if other != client and (folder/succession.CLIENTS[other]).exists() or other == 'claude' != client and (folder/'claude-lead.json').exists():
             for pid in succession.live(other, succession.binding(folder, other), folder.parents[1]):
                 raise ValueError(succession.title(other)+' is still open'+succession.place(pid)+'. Close it, then run this command again.')
     thread = succession.binding(folder, client)
+    if other := succession.occupant(folder, client, thread):
+        raise ValueError('The session of the project holds another conversation of '+other[0]+succession.place(other[1])+'. Close it, then run this command again.')
     if succession.joined(folder, client, thread):
         if client != current:
             succession.designate(folder, current, client)
@@ -193,6 +197,8 @@ def main():
         thread = succession.binding(folder, client)
         if client != current:
             succession.operator_shell()
+        if not shutil.which(client):
+            raise ValueError('The client '+client+' is not found in this session. The holder stays '+succession.title(current)+'.')
         if succession.joined(folder, client, thread):
             raise ValueError('Session already open. Run scripts/dev/adp.sh to join it.')
         fd = os.open(folder/(client+'.interactive.lock'), os.O_CREAT|os.O_RDWR|os.O_NOFOLLOW, 0o600)
