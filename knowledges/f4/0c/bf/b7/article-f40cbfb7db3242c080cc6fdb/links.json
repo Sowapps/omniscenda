@@ -1,0 +1,39 @@
+{
+  "texts": {
+    "fd2d8582be06fd4f8374840934cf8b427a4d38d4476459b77dd36ea7a346229d": [
+      [
+        104,
+        112,
+        "article-5de570dd7ee9a22e97a244f3"
+      ]
+    ],
+    "25fec7428e80c7fb6ed590c885c679b2924a5805a3877bade572d4c44aedcbf9": [
+      [
+        240,
+        248,
+        "article-f010d700caec54c92867dcfe"
+      ]
+    ],
+    "bbc75d8857b39dfc74c94a6f01757e77fc099abef32b4c878c60236237b89658": [
+      [
+        107,
+        115,
+        "article-0e3b0e1296a45ad6c405d789"
+      ],
+      [
+        174,
+        177,
+        "article-1f0b3572741d6b68cb3b9036"
+      ]
+    ]
+  },
+  "refused": {},
+  "names": {
+    "title": "RFC 5321 — Transport du courrier électronique par SMTP",
+    "proper": true,
+    "forms": [
+      "RFC 5321 — Transport du courrier électronique par SMTP",
+      "RFC 5321"
+    ]
+  }
+}
