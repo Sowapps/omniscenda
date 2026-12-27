@@ -1,0 +1,22 @@
+{
+  "clinical": false,
+  "meaning": "Le limon est, en géologie et en pédologie, une formation sédimentaire meuble dont les grains, intermédiaires entre argile et sable, donnent des sols souvent fertiles.",
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "alimentation/sols",
+  "alias": "limon",
+  "filename": "article-f3898148f6ad193d945361c8.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "0480ac115d3240cbab61affcd9c24fbb144dad378435e0b07368e233a9595ed0",
+    "layout.json": "0c3c559e325826ba3da09b2a1748b51de059f2847662794d6662b3328f04ac2a",
+    "links.json": "a582d5f8304174eadb062e0237d6e3fa749257ccb446551a354dd0663a43c6f3",
+    "record.json": "2826b690720b5349851eea7e183b7bfe3db15df1345b77568da54d003073314b"
+  }
+}
