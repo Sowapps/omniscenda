@@ -192,7 +192,10 @@ class Service:
         if done:
             return json.loads(done.removeprefix("ACQUIRED "))
         last = (lines or ["no answer"])[-1]
-        raise (Later if last.startswith("LATER ") else Refused)(last.split(": ", 1)[-1])
+        # Only an explicit answer refuses a title. A writer that was killed or that failed goes on later from what it kept, within the same allowance.
+        if last.startswith("NOT ACQUIRED "):
+            raise Refused(last.split(": ", 1)[-1])
+        raise Later(last.split(": ", 1)[-1] if last.startswith("LATER ") else f"the writer was cut, code {child.returncode}")
 
     def step_write(self):
         """At most one title. A cut one comes first, because its text is already paid."""

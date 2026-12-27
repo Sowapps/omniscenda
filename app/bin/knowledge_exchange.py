@@ -156,7 +156,9 @@ def unpack(identity, files):
         return Dossier(identity, meta, entry, assets, layout, listed | {"exchange.json": files["exchange.json"]})
     except Refused:
         raise
-    except (KeyError, TypeError, ValueError, AttributeError, IndexError, RecursionError, sp.SubprocessError) as error:
+    except sp.SubprocessError as error:
+        raise Later(f"the check of a knowledge was cut ({type(error).__name__})") from None
+    except (KeyError, TypeError, ValueError, AttributeError, IndexError, RecursionError) as error:
         raise Refused(f"invalid knowledge ({type(error).__name__}: {str(error)[:120]})") from None
 
 
@@ -266,8 +268,11 @@ def assemble(dossiers, project, *, contribution_link=True):
         entries[key], names[key] = (filename, dossier.entry), alias
     groups = {key: d.meta["group"] for key, d in shown.items()}
     assets = {key: d.assets for key, d in shown.items() if d.assets}
-    source = tree.render(entries, project, names, depth=tree.DEFAULT_DEPTH, groups=groups, assets=assets, contribution_link=contribution_link)
-    files = tree.package_verified(source, entries, project, names, tree.DEFAULT_DEPTH, assets)
+    try:
+        source = tree.render(entries, project, names, depth=tree.DEFAULT_DEPTH, groups=groups, assets=assets, contribution_link=contribution_link)
+        files = tree.package_verified(source, entries, project, names, tree.DEFAULT_DEPTH, assets)
+    except sp.SubprocessError as error:
+        raise Later(f"the check of the edition was cut ({type(error).__name__})") from None
     files |= {f"layouts/{key}.json": d.layout for key, d in shown.items() if d.layout is not None}
     marks = {key: dict(revision=d.revision, reason=d.meta["reason"]) for key, d in shown.items() if d.meta["status"] == "to-complete" and d.meta.get("reason")}
     files["to-complete.json"] = marks_file(marks)
@@ -384,6 +389,8 @@ class Exchange:
         for identity, files in grouped.items():
             try:
                 good[identity] = unpack(identity, files)
+            except Later:
+                raise  # Nothing changes, the next reception looks again.
             except Refused as reason:
                 aside[identity] = str(reason)
         return good, aside
@@ -671,6 +678,8 @@ class Exchange:
                 if allowed and (kept is None or not same(kept, dossier)) and source == "branch" and not dossier.withdrawn:
                     try:
                         assemble({key: dossier}, project)
+                    except Later:
+                        raise
                     except (Refused, KeyError, TypeError, ValueError, IndexError, AttributeError) as reason:
                         aside[key], allowed = f"it cannot be assembled: {str(reason)[:160]}", False
                 if allowed:
@@ -711,6 +720,8 @@ class Exchange:
                           env={"PATH": os.environ.get("PATH", "/usr/bin:/bin")})
         except (OSError, sp.TimeoutExpired) as error:
             raise Later(f"the site could not read the new edition: {type(error).__name__}") from None
+        if done.returncode not in (0, 1):
+            raise Later(f"the check of the new edition was cut, code {done.returncode}")  # Killed or out of memory, it said nothing about the text.
         need(not done.returncode, "the site cannot read the new edition: " + (done.stderr.strip().splitlines() or ["failed"])[-1][:200])
 
     def clean(self, name):

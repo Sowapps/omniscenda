@@ -84,6 +84,7 @@ A separate process does the exchanges and alone reads the GitHub key. Another on
 - A cut at any step leaves an accepted text both readable and waiting to be sent, and never shortens the hour of the former edition.
 - A knowledge that the forge cannot read or that it refuses to show keeps its page and its place in the lists on GitHub, even when the other side rewrote its folder.
 - An exchange never burdens the whole host. It asks its own file system alone to write.
+- Only an explicit answer about the text or its subject refuses a title. A program killed, cut or out of memory is no answer.
 - The load of the host never refuses a title, nor does a busy folder, a full disk or a fault of Git. An accepted text leaves again by itself once the fault ends, without a new turn.
 - A stop reaches everything that was started for a title, even after the death of an intermediate process.
 - A subject of health always has its second reader, whether the programme or the model placed it.

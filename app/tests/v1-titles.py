@@ -486,6 +486,24 @@ class Titles(unittest.TestCase):
             identity = self.acquire("Sujet hors programme", invoke, trade)[2]
         self.assertEqual(trade.waiting().keys(), {identity})
 
+    def test_a_killed_program_is_no_answer_about_the_text(self):
+        trade, invoke, real = self.trade(), lambda prompt, *rest, **options: dict(number=1, health="no"), sp.run
+        for code, kind in ((-9, exchange.Later), (255, exchange.Later), (1, exchange.Refused)):
+            def answer(command, *rest, **options):
+                return sp.CompletedProcess(command, code, "", "said") if command[0] == "php" else real(command, *rest, **options)
+
+            with self.subTest(code=code), patch.object(title_acquisition, "laid_out", lambda *rest: None), patch.object(exchange.sp, "run", answer):
+                with self.assertRaises(exchange.Refused) as caught:
+                    self.acquire("Sujet hors programme", invoke, trade)
+                self.assertIs(type(caught.exception), kind)
+        row, popen = self.call("K02", FOUNDER, title="Levure")["items"][0], sp.Popen
+        for end, kind in (("import os; os.kill(os.getpid(), 9)", exchange.Later), ("raise MemoryError", exchange.Later),
+                          ("import sys; sys.exit('LATER Levure: full')", exchange.Later), ("import sys; sys.exit('NOT ACQUIRED Levure: no')", exchange.Refused)):
+            with self.subTest(end=end), patch.object(knowledge_service.sp, "Popen", lambda command, **options: popen([sys.executable, "-c", end], **options)):
+                with self.assertRaises(exchange.Refused) as caught:
+                    self.service().start(row)
+                self.assertIs(type(caught.exception), kind)
+
     def test_the_tries_of_a_delivery_never_end_and_grow_apart(self):
         clock, seen = [time.time()], []
 

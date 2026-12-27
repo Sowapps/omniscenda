@@ -400,10 +400,13 @@ def illustration_files(entries, assets, digests):
         require(placement["digest"] == digests[name], "Stale diagram binding.")
         file["bytes"] = base64.b64encode(image).decode("ascii")
         raw = encode(placement)
-        command = (r'require $argv[1]; $item = json_decode(stream_get_contents(STDIN), true, 9, JSON_THROW_ON_ERROR);'
-                   r'exit(App\PrivateV1\PageComposition::validBundledIllustration($item) ? 0 : 1);')
+        command = (r'require $argv[1]; try { $item = json_decode(stream_get_contents(STDIN), true, 9, JSON_THROW_ON_ERROR);'
+                   r'$valid = App\PrivateV1\PageComposition::validBundledIllustration($item); } catch (Throwable) { $valid = false; }'
+                   r'exit($valid ? 0 : 1);')
         result = subprocess.run(["php", "-r", command, ROOT / "app/src/PrivateV1/PageComposition.php"],
                                 input=raw, timeout=30)
+        if result.returncode not in (0, 1):
+            raise subprocess.CalledProcessError(result.returncode, "php")  # Cut by the host, it judged nothing.
         require(result.returncode == 0, "Invalid diagram file or placement.")
         payloads[identity + ".json"] = raw
     if not payloads:
