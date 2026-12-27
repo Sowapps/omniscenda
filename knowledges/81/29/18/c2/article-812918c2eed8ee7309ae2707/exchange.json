@@ -1,0 +1,22 @@
+{
+  "clinical": false,
+  "meaning": "Plat de la cuisine italienne, originaire de Naples, fait d’une pâte à pizza garnie puis repliée en chausson avant d’être cuite.",
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "alimentation/plats",
+  "alias": "calzone",
+  "filename": "article-812918c2eed8ee7309ae2707.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "01e54603c7e4a860cbc50cac28bad362b2b011642098b0280174ee724824513c",
+    "layout.json": "9033dabc1814e7bfe74b623deae7fcf821cc351da1677278e02ad116e196d6ef",
+    "links.json": "4d7b8b051524eb8faf165b7d055366ec396d8c102a45c26dd1c068ca69ec8f33",
+    "record.json": "fb3d2407af5d5f3d5eea10b114980c54e7904181ea29e89954caaf6e03f4ab1d"
+  }
+}
