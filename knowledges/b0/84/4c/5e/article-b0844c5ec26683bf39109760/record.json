@@ -15,12 +15,13 @@
   "id": "article-b0844c5ec26683bf39109760",
   "kind": "subject",
   "lang": "fr",
-  "lead": "Le Soleil est l’étoile autour de laquelle gravitent les planètes du Système solaire. Il tire son énergie de la fusion nucléaire dans son cœur, où la température atteint environ 15 millions de degrés Celsius. L’hydrogène et l’hélium sont de loin les éléments les plus abondants du Soleil. La photosphère, surface apparente du Soleil, émet l’essentiel de sa lumière visible. Bien au-delà de cette surface, son atmosphère se prolonge dans l’espace sous la forme du vent solaire.",
+  "lead": "Le Soleil est l’étoile autour de laquelle gravitent les planètes du Système solaire. Il tire son énergie de la fusion nucléaire dans son cœur, où la température atteint environ 15 millions de degrés Celsius. L’hydrogène et l’hélium sont de loin les éléments les plus abondants du Soleil. La photosphère, surface apparente du Soleil, émet l’essentiel de sa lumière visible. Bien au-delà de cette surface, son atmosphère se prolonge dans l’espace sous la forme du vent solaire. Située à environ 150 millions de kilomètres de la Terre, cette étoile de la catégorie des naines jaunes rassemble 99,8 % de la masse du Système solaire. Sans l’énergie qu’elle émet, la vie telle que nous la connaissons ne pourrait pas exister sur notre planète.",
   "leadRefs": [
     "source-e85b4d379433115536e1c855",
     "source-4aafcd0ca1d4e62e2e031aed",
     "source-c685540c8192a6fcbb3338e1",
-    "source-70a44634e6aa0f8a35a54258"
+    "source-70a44634e6aa0f8a35a54258",
+    "source-eb733988cf912d9751f21ca7"
   ],
   "policy": {
     "attribution": "Soleil",
@@ -32,7 +33,7 @@
   },
   "published": true,
   "relations": [],
-  "revision": 3,
+  "revision": 4,
   "sections": [
     {
       "heading": "Dimensions",
@@ -105,6 +106,46 @@
         "source-f14d72ad797faa2e269dcce3"
       ],
       "text": "Le Soleil s’est formé il y a environ 4,6 milliards d’années, quand une partie d’un nuage de gaz et de poussières s’est effondrée sous l’effet de sa propre gravité. Lorsque l’hydrogène viendra à manquer dans son cœur, le Soleil se dilatera et deviendra une géante rouge. Plus tard, il perdra ses couches externes et laissera une naine blanche, un résidu dense qui se refroidira progressivement."
+    },
+    {
+      "heading": "Masse, puissance, température et place dans la Galaxie",
+      "refs": [
+        "source-49535e056d0aa8bc40d559b6",
+        "source-0010c156ee39eab3f2f9108d",
+        "source-d1c0d473fa878a9f2b9b438a",
+        "source-eb733988cf912d9751f21ca7"
+      ],
+      "text": "Selon la fiche de données de la NASA, la masse du Soleil est de 1 988 400 × 10²⁴ kg, soit 332 900 fois celle de la Terre. Sa gravité maintient en orbite les planètes comme les corps plus petits. Le Soleil est pourtant bien moins dense que la Terre : 1 408 kg/m³ en moyenne, contre 5 514 kg/m³.\n\nLa puissance totale qu’il rayonne, appelée luminosité, est de 382,8 × 10²⁴ joules par seconde. Elle correspond à la conversion en énergie de 4 260 × 10⁶ kg de masse chaque seconde. À partir de la luminosité et du rayon de la photosphère, on calcule la température dite effective du Soleil. Une résolution de l’Union astronomique internationale de 2015 retient 5 772 K, soit 5 499 °C. Cette valeur globale caractérise le rayonnement de la surface apparente ; ce n’est pas une température mesurée en chaque point de la photosphère.\n\nLe Soleil n’est pas immobile dans l’espace. Il tourne autour du centre de la Voie lactée, notre galaxie, en entraînant avec lui tout le Système solaire. La NASA estime sa vitesse moyenne à 720 000 km/h et la durée d’un tour complet à environ 230 millions d’années. Parmi les autres étoiles, ses plus proches voisines forment le système triple Alpha du Centaure. L’une d’elles, Proxima du Centaure, est à 4,24 années-lumière, une année-lumière étant la distance que la lumière parcourt en un an."
+    },
+    {
+      "heading": "Composition chimique",
+      "refs": [
+        "source-2a23ad8772a8331dd33b5231"
+      ],
+      "text": "Une étude publiée en 2021 dans Astronomy & Astrophysics, « The chemical make-up of the Sun: A 2020 vision », évalue la composition de la photosphère. Sur une masse totale égale à 1, l’hydrogène représente 0,7438 ± 0,0054, soit près des trois quarts, et l’hélium 0,2423 ± 0,0054. Tous les autres éléments réunis, que les astronomes appellent « métaux », comptent pour 0,0139 ± 0,0006. L’oxygène et le carbone figurent parmi les plus abondants d’entre eux.\n\nCes proportions décrivent la surface actuelle, et non le cœur, où la fusion transforme peu à peu l’hydrogène en hélium. Elles ne proviennent pas toutes de la même méthode. Le carbone, l’azote et l’oxygène sont mesurés par l’analyse de la lumière de la photosphère. L’hélium de cette couche échappe à cette analyse : sa part est déduite de l’effet qu’il exerce, plus en profondeur, sur les fréquences d’oscillation du Soleil.\n\nUn désaccord persiste. Les modèles standards de l’intérieur solaire calculés avec cette faible teneur en éléments lourds reproduisent mal la profondeur de la zone convective et la vitesse du son déduites des oscillations. Des compilations plus anciennes, qui retenaient une teneur plus élevée, s’accordaient mieux avec ces observations. Les auteurs de l’étude de 2021 ne pensent pas pour autant que leurs mesures soient nécessairement en cause. Ils relèvent que les données sismiques disponibles, tirées de ces mêmes oscillations, plaident pour une faible teneur en métaux dans la zone convective. Ils évoquent plutôt des défauts dans le calcul de l’opacité, c’est-à-dire de la capacité de la matière à freiner le rayonnement, ou dans la description du mélange sous la zone convective. La question n’est pas tranchée."
+    },
+    {
+      "heading": "Origine du champ magnétique",
+      "refs": [
+        "source-1a437009a8629cbb806a284e",
+        "source-f9338c825ae7e6e40c4ad9fd"
+      ],
+      "text": "Le champ magnétique du Soleil est sans cesse régénéré par les mouvements du plasma, qui conduit l’électricité. Ce mécanisme est appelé dynamo solaire. Une synthèse déjà ancienne, « The Magnetic Sun: Reversals and Long-Term Variations », diffusée sur arXiv et qui s’appuie notamment sur un article de 2009, présente l’un des scénarios proposés, celui de Babcock et Leighton. Comme l’équateur tourne plus vite que les pôles, les lignes de champ s’étirent et s’enroulent en profondeur autour du Soleil. Des boucles de champ intense montent ensuite jusqu’à la surface, où elles forment des régions actives. Lorsque ces régions se dispersent, une partie de leur champ, de polarité opposée à celle du pôle du même hémisphère, est transportée vers ce pôle. Elle y affaiblit le champ en place, puis l’inverse peu après le maximum d’activité.\n\nCette alternance se lit aussi dans les taches. Au début du XXe siècle, l’astronome G. H. Hale a constaté que les régions de champ intense vont le plus souvent par paires de polarités opposées, comme les deux pôles d’un aimant. L’ordre des polarités d’est en ouest est contraire dans les deux hémisphères et s’inverse d’un cycle de taches au suivant. Il faut donc deux cycles, soit environ 22 ans, pour retrouver la même configuration magnétique.\n\nÀ l’époque de cette synthèse, la théorie restait incomplète. Selon ses auteurs, les modèles les mieux ajustés aux observations reposaient sur des hypothèses physiques fragiles, tandis que ceux dont les bases étaient plus solides en reproduisaient mal les détails. Ce bilan ne tient pas compte des travaux menés depuis et ne décrit donc pas l’état actuel de la recherche."
+    },
+    {
+      "heading": "Influence sur le climat terrestre",
+      "refs": [
+        "source-4dd319fcbc2900aa96b6815b"
+      ],
+      "text": "À une distance du Soleil égale à celle qui le sépare en moyenne de la Terre, une surface placée face à lui, hors de l’atmosphère, reçoit environ 1 361 watts par mètre carré. Cette grandeur, l’irradiance solaire totale, est suivie par satellite depuis 1978. Elle peut varier de 0,3 % d’un jour à l’autre. Entre le minimum et le maximum d’un cycle d’activité, l’écart moyen n’est toutefois que d’environ 0,1 %. D’après l’agence américaine NOAA, l’effet de cette variation cyclique sur la température moyenne à la surface du globe est probablement de l’ordre de 0,1 °C ou moins.\n\nÀ plus long terme, l’éclat du Soleil a très peu changé depuis l’époque préindustrielle. Pour les périodes antérieures aux satellites, il est reconstitué notamment à partir des observations de taches. S’appuyant sur les travaux du Groupe d’experts intergouvernemental sur l’évolution du climat (GIEC), la NOAA attribue à ce changement environ 0,01 °C de réchauffement. Or la température mondiale de la période 2011-2020 dépassait de 0,95 à 1,2 °C celle de 1850-1900. Les variations du Soleil n’expliquent donc qu’une très faible part de ce réchauffement. De plus, l’activité solaire a décliné après un pic vers 1960, alors que le réchauffement s’est accéléré au cours des dernières décennies.\n\nLe Soleil a aussi connu des phases d’activité très basse longues de plusieurs décennies, les grands minimums. Selon la NOAA, un nouvel épisode de ce type ne suffirait pas à annuler le réchauffement attendu au cours du siècle à venir sous l’effet des émissions de gaz à effet de serre."
+    },
+    {
+      "heading": "Premières observations des taches et précautions",
+      "refs": [
+        "source-6a7f1b78ec88b302a0da778e",
+        "source-4e82c41703080116d15565c6"
+      ],
+      "text": "Galilée met au point une lunette astronomique en 1609 et, dans les années qui suivent, elle lui révèle de nombreuses taches sombres sur le Soleil. À la même époque, Johann Fabricius suit leur déplacement de jour en jour et en conclut que l’astre tourne sur lui-même. Certains y voient les ombres de planètes. Galilée répond que de telles ombres seraient presque circulaires, alors que les taches ont des formes irrégulières et changeantes. Christoph Scheiner confirme ensuite la rotation autour d’un axe légèrement incliné. Ces travaux contredisent l’idée, héritée d’Aristote et alors largement admise, de corps célestes immuables.\n\nRegarder le Soleil en face est dangereux. L’Institut de mécanique céleste et de calcul des éphémérides (IMCCE) avertit que son rayonnement peut brûler la rétine, au fond de l’œil, sans provoquer de douleur et de manière irréversible. Les lunettes de soleil ne protègent pas de ce risque, qui subsiste même lorsque le disque est éclipsé à 99 %. Seule la brève phase de totalité d’une éclipse, quand le disque est entièrement caché, peut être regardée directement sans danger.\n\nPour suivre une éclipse sans instrument, il existe des lunettes spéciales munies d’un filtre, par exemple en Mylar, un mince film aluminisé. Selon l’IMCCE, elles ne doivent plus servir après leur date limite d’utilisation. Le Mylar est fragile : il ne doit avoir subi aucun pli, et il faut se méfier d’un éventuel défaut de surface.\n\nCes lunettes ne conviennent pas pour regarder dans un instrument. Il ne faut jamais placer l’œil derrière une lunette, des jumelles ou un appareil photo sans filtre conçu pour l’observation solaire. Selon l’IMCCE, ce filtre doit être fixé à l’avant de l’instrument et non du côté de l’œil. L’institut juge en revanche sans danger la projection simple : la lumière passe par un minuscule trou percé dans une feuille cartonnée, et l’on regarde l’image du Soleil qui se forme sur une seconde feuille, sans regarder l’astre lui-même."
     }
   ],
   "slug": "article-b0844c5ec26683bf39109760",
@@ -348,6 +389,156 @@
       },
       "title": "Gaia reveals the past and future of the Sun · web-4993b10f3722de21 · 2026-12-26 · 7e6b529a230e33b0127663618ba28a4d247059c860d621d75eea4aae418b06cd",
       "url": "https://www.esa.int/articles/about-us/directorates/science/gaia/gaia-reveals-the-past-and-future-of-the-sun"
+    },
+    {
+      "edition": "web-88cf37260ec0c7ad · 2026-12-27 · 55e695390a4d822e07beb3d911308baa685f9e85b13a9ede5c216e9385183500",
+      "id": "source-eb733988cf912d9751f21ca7",
+      "locator": "https://science.nasa.gov/sun/facts/",
+      "policy": {
+        "attribution": "Sun: Facts - NASA Science · web-88cf37260ec0c7ad · 2026-12-27 · 55e695390a4d822e07beb3d911308baa685f9e85b13a9ede5c216e9385183500",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Sun: Facts - NASA Science · web-88cf37260ec0c7ad · 2026-12-27 · 55e695390a4d822e07beb3d911308baa685f9e85b13a9ede5c216e9385183500",
+      "url": "https://science.nasa.gov/sun/facts/"
+    },
+    {
+      "edition": "web-6065bc61031e8e8c · 2026-12-27 · bcc186a518298636340e7975bf5a32da660cd656b90081f2e7c8aa7ec2b6561a",
+      "id": "source-49535e056d0aa8bc40d559b6",
+      "locator": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/sunfact.html?level=1",
+      "policy": {
+        "attribution": "Sun Fact Sheet · web-6065bc61031e8e8c · 2026-12-27 · bcc186a518298636340e7975bf5a32da660cd656b90081f2e7c8aa7ec2b6561a",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Sun Fact Sheet · web-6065bc61031e8e8c · 2026-12-27 · bcc186a518298636340e7975bf5a32da660cd656b90081f2e7c8aa7ec2b6561a",
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/sunfact.html?level=1"
+    },
+    {
+      "edition": "web-36b42158b261f152 · 2026-12-27 · 8d79ee392225b24a0daeaed6487038f07aa50ed68916c63e3954dcdf80dd5198",
+      "id": "source-0010c156ee39eab3f2f9108d",
+      "locator": "https://ar5iv.labs.arxiv.org/html/1510.07674",
+      "policy": {
+        "attribution": "[1510.07674] Resolution B3 on recommended nominal conversion constants for selected solar and planetary properties Proposed by IAU Inter-Division A-G Working Group on Nominal Units for Stellar & Planetary Astronomy · web-36b42158b261f152 · 2026-12-27 · 8d79ee392225b24a0daeaed6487038f07aa50ed68916c63e3954dcdf80dd5198",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "[1510.07674] Resolution B3 on recommended nominal conversion constants for selected solar and planetary properties Proposed by IAU Inter-Division A-G Working Group on Nominal Units for Stellar & Planetary Astronomy · web-36b42158b261f152 · 2026-12-27 · 8d79ee392225b24a0daeaed6487038f07aa50ed68916c63e3954dcdf80dd5198",
+      "url": "https://ar5iv.labs.arxiv.org/html/1510.07674"
+    },
+    {
+      "edition": "web-ea464b1846285746 · 2026-12-27 · 08ab3288701210a8bb72510dd4f9cff5f7dc0cdba10501d0be06f7f7a97bf178",
+      "id": "source-d1c0d473fa878a9f2b9b438a",
+      "locator": "https://en.wikipedia.org/wiki/Photosphere",
+      "policy": {
+        "attribution": "Photosphere - Wikipedia · web-ea464b1846285746 · 2026-12-27 · 08ab3288701210a8bb72510dd4f9cff5f7dc0cdba10501d0be06f7f7a97bf178",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Photosphere - Wikipedia · web-ea464b1846285746 · 2026-12-27 · 08ab3288701210a8bb72510dd4f9cff5f7dc0cdba10501d0be06f7f7a97bf178",
+      "url": "https://en.wikipedia.org/wiki/Photosphere"
+    },
+    {
+      "edition": "web-51c1f041964d2bb9 · 2026-12-27 · 4c2bf7cae094560f651bca831241fbc82b9733ba25eeefa6a5c6e8b3c9a39ae3",
+      "id": "source-2a23ad8772a8331dd33b5231",
+      "locator": "https://ar5iv.labs.arxiv.org/html/2105.01661",
+      "policy": {
+        "attribution": "[2105.01661] The chemical make-up of the Sun: A 2020 vision · web-51c1f041964d2bb9 · 2026-12-27 · 4c2bf7cae094560f651bca831241fbc82b9733ba25eeefa6a5c6e8b3c9a39ae3",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "[2105.01661] The chemical make-up of the Sun: A 2020 vision · web-51c1f041964d2bb9 · 2026-12-27 · 4c2bf7cae094560f651bca831241fbc82b9733ba25eeefa6a5c6e8b3c9a39ae3",
+      "url": "https://ar5iv.labs.arxiv.org/html/2105.01661"
+    },
+    {
+      "edition": "web-d421bcec53cc526b · 2026-12-27 · 8aa89bc8483b13a3110e54e0caf371c2b1b1344365046cbfad7f60816bde7760",
+      "id": "source-1a437009a8629cbb806a284e",
+      "locator": "https://ar5iv.arxiv.org/html/1004.5102",
+      "policy": {
+        "attribution": "[1004.5102] The Magnetic Sun: Reversals and Long-Term Variations · web-d421bcec53cc526b · 2026-12-27 · 8aa89bc8483b13a3110e54e0caf371c2b1b1344365046cbfad7f60816bde7760",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "[1004.5102] The Magnetic Sun: Reversals and Long-Term Variations · web-d421bcec53cc526b · 2026-12-27 · 8aa89bc8483b13a3110e54e0caf371c2b1b1344365046cbfad7f60816bde7760",
+      "url": "https://ar5iv.arxiv.org/html/1004.5102"
+    },
+    {
+      "edition": "web-4e8e2327bb309fa0 · 2026-12-27 · 9e9f39b7ea29059df3e1c302f26448ad5e4e4bef0486eda5e16b894ff5a54d4f",
+      "id": "source-f9338c825ae7e6e40c4ad9fd",
+      "locator": "https://www2.hao.ucar.edu/education/pictorial/hales-sunspot-polarity-law",
+      "policy": {
+        "attribution": "Hale's Sunspot Polarity Law | High Altitude Observatory · web-4e8e2327bb309fa0 · 2026-12-27 · 9e9f39b7ea29059df3e1c302f26448ad5e4e4bef0486eda5e16b894ff5a54d4f",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Hale's Sunspot Polarity Law | High Altitude Observatory · web-4e8e2327bb309fa0 · 2026-12-27 · 9e9f39b7ea29059df3e1c302f26448ad5e4e4bef0486eda5e16b894ff5a54d4f",
+      "url": "https://www2.hao.ucar.edu/education/pictorial/hales-sunspot-polarity-law"
+    },
+    {
+      "edition": "web-bab34182ed793c7d · 2026-12-27 · 8c0ecd7ac4a4c35b53f2cd26cbc458a1030d0cd389751588ead9210de58809bc",
+      "id": "source-4dd319fcbc2900aa96b6815b",
+      "locator": "https://www.climate.gov/news-features/understanding-climate/climate-change-incoming-sunlight",
+      "policy": {
+        "attribution": "Climate Change: Incoming Sunlight | NOAA Climate.gov · web-bab34182ed793c7d · 2026-12-27 · 8c0ecd7ac4a4c35b53f2cd26cbc458a1030d0cd389751588ead9210de58809bc",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Climate Change: Incoming Sunlight | NOAA Climate.gov · web-bab34182ed793c7d · 2026-12-27 · 8c0ecd7ac4a4c35b53f2cd26cbc458a1030d0cd389751588ead9210de58809bc",
+      "url": "https://www.climate.gov/news-features/understanding-climate/climate-change-incoming-sunlight"
+    },
+    {
+      "edition": "web-a75d117ad1fa24d8 · 2026-12-27 · 71579f9d6f6e8f9bd48af50a94d2161c6abd6fc1eb269624b59deb4142a33cf7",
+      "id": "source-6a7f1b78ec88b302a0da778e",
+      "locator": "https://www.asc-csa.gc.ca/eng/sciences/sunspots1.asp",
+      "policy": {
+        "attribution": "Sunspots: A brief history (Part 1 of 2) | Canadian Space Agency · web-a75d117ad1fa24d8 · 2026-12-27 · 71579f9d6f6e8f9bd48af50a94d2161c6abd6fc1eb269624b59deb4142a33cf7",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Sunspots: A brief history (Part 1 of 2) | Canadian Space Agency · web-a75d117ad1fa24d8 · 2026-12-27 · 71579f9d6f6e8f9bd48af50a94d2161c6abd6fc1eb269624b59deb4142a33cf7",
+      "url": "https://www.asc-csa.gc.ca/eng/sciences/sunspots1.asp"
+    },
+    {
+      "edition": "web-b9169fdc8d937e6a · 2026-12-27 · 1087c2acdbb79627a6b796dc36dbe86524653685a0f4a1b4f1268ab291061864",
+      "id": "source-4e82c41703080116d15565c6",
+      "locator": "https://promenade.imcce.fr/fr/pages3/389.html",
+      "policy": {
+        "attribution": "Comprendre - Concepts fondamentaux - Eclipses de Soleil · web-b9169fdc8d937e6a · 2026-12-27 · 1087c2acdbb79627a6b796dc36dbe86524653685a0f4a1b4f1268ab291061864",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Comprendre - Concepts fondamentaux - Eclipses de Soleil · web-b9169fdc8d937e6a · 2026-12-27 · 1087c2acdbb79627a6b796dc36dbe86524653685a0f4a1b4f1268ab291061864",
+      "url": "https://promenade.imcce.fr/fr/pages3/389.html"
     }
   ],
   "title": "Soleil",

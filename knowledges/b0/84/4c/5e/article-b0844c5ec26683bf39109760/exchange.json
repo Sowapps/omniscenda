@@ -1,23 +1,24 @@
 {
+  "clinical": false,
   "format": 1,
   "origin": "forge",
-  "revision": 3,
+  "revision": 4,
   "group": "astronomie/systeme-solaire",
   "alias": "soleil",
   "filename": "soleil.json",
   "order": [
     "article",
-    "history",
-    "versions"
+    "versions",
+    "history"
   ],
-  "status": "to-complete",
+  "status": "published",
   "files": {
-    "history.json": "d4625bb7bf18ebbd870d14b16b8b1a897088670516721ed3689bfd6f8c33b330",
-    "layout.json": "00ac5408b219da018632eb4dbb3fa34701f46ae98a4eae661f27744b715bc112",
+    "history.json": "9c22e32b749529bd39bda882edae163c1d058a5611d921002157e00aca11ccf2",
+    "layout.json": "4c2ca49d19ca10037fe00d031ad232b256bfc239d965698359d760582cccea2d",
     "links.json": "b4b6d9e51db3f9ea720fc5b69f9d996b1498529fa0446ad50c55a4abec1dad0e",
-    "record.json": "c1153095be29d5592a7d7f7853add66718d1ad560895398022b87896c6fe6e75",
+    "record.json": "b827af2f852eb661b4eba468d9c6c07d6b08a6c4dcafe8cb25d5a55040db5eb0",
     "revisions/1/record.json": "80eb0a26232b43ec69540ddd6822b1a740e225b3fde460a60866f8a5f81da646",
-    "revisions/2/record.json": "3e7e989bbfabef7460eb9b8fed84e4302c4fefa9a2d2ab96ea09ace83de48aac"
-  },
-  "reason": "short"
+    "revisions/2/record.json": "3e7e989bbfabef7460eb9b8fed84e4302c4fefa9a2d2ab96ea09ace83de48aac",
+    "revisions/3/record.json": "c1153095be29d5592a7d7f7853add66718d1ad560895398022b87896c6fe6e75"
+  }
 }
