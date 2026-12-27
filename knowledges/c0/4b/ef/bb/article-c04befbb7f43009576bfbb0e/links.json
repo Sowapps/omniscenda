@@ -1,0 +1,34 @@
+{
+  "texts": {
+    "f80325381de3d8f03ad22e091feeb952e1b3e983c5cc3bdd0692442b24f5c707": [
+      [
+        160,
+        193,
+        "article-1c6c21944086ac8b068c522f"
+      ]
+    ]
+  },
+  "refused": {
+    "6f711bf5134b0ec4dc8648c959f2076103bbd8f4432e766a4fa8afe2e3d30694": [
+      [
+        34,
+        43,
+        "article-21379158fd4b927223a49c24"
+      ],
+      [
+        126,
+        135,
+        "article-21379158fd4b927223a49c24"
+      ]
+    ]
+  },
+  "names": {
+    "title": "DOM",
+    "proper": true,
+    "forms": [
+      "DOM",
+      "département d'outre-mer",
+      "départements d'outre-mer"
+    ]
+  }
+}
