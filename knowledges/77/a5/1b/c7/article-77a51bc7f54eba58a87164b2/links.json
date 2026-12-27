@@ -1,0 +1,37 @@
+{
+  "texts": {
+    "52d483640f28a3968a3798c593067f152218b1207394e008472c2c68f171912e": [
+      [
+        943,
+        966,
+        "article-a5298034c6ead926b6e934a8"
+      ]
+    ],
+    "c4e05ab1295b86cf52369a9d82a5c4982d48b8b2df05262d16d61cc34c978e4b": [
+      [
+        361,
+        364,
+        "article-d81b012d130fb42ae7b3890a"
+      ]
+    ]
+  },
+  "refused": {
+    "f15a97f96c53e65f53b8b70365052308bdf4afe75a06165da833c6db6885a271": [
+      [
+        812,
+        823,
+        "article-60b9f2697fc6885d8205df0c"
+      ]
+    ]
+  },
+  "names": {
+    "title": "Insuffisance tricuspide",
+    "proper": false,
+    "forms": [
+      "Insuffisance tricuspide",
+      "insuffisances tricuspides",
+      "régurgitation tricuspide",
+      "régurgitations tricuspides"
+    ]
+  }
+}
