@@ -1,0 +1,22 @@
+{
+  "clinical": true,
+  "meaning": "Mode de restauration commerciale, dans le secteur alimentaire, qui sert rapidement et à bas prix des repas à consommer sur place ou à emporter.",
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "alimentation/nutrition",
+  "alias": "restauration-rapide",
+  "filename": "article-4cfb9874a12358a7d93dd6fe.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "c90e539dc300144f1274c80f68507cefe29fb063a5a38c579f73b65112d7bc35",
+    "layout.json": "86316c51d0ae2586c810e1753932b7a6dc559f55735123786addbd35043e931a",
+    "links.json": "00e003407a4538ea070daea1bd8cac684e70dbbc6e012724593956e6519b41bb",
+    "record.json": "a17ca2a902218dabd13e4b4e89006ad42aacc2068328ae9c74f4153a4a044a0c"
+  }
+}
