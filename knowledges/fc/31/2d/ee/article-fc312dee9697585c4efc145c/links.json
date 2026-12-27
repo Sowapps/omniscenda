@@ -1,0 +1,50 @@
+{
+  "texts": {
+    "3ef0516b25bb28bf7c8b5b18192c409ae164a478e7af72d11bcdbe7b5f033393": [
+      [
+        144,
+        148,
+        "article-413bd6ae595bc0046ad8cd7b"
+      ],
+      [
+        662,
+        672,
+        "article-fc33e9bd8154afd9e9f6472e"
+      ],
+      [
+        1183,
+        1186,
+        "article-4874d78a17703ea64739eda7"
+      ]
+    ],
+    "5d613e48c17f07b93f3455d509ef92fee526643c1456e7ed97e01329053d8995": [
+      [
+        889,
+        898,
+        "article-f2a61374096be85527d0fec4"
+      ],
+      [
+        1518,
+        1522,
+        "article-78a147c3a297c0f0d9c84537"
+      ]
+    ]
+  },
+  "refused": {
+    "8cd22bf4cfde101cd18e9b25873871cdafcf47b6ac5c5bbe6faf8b6c1121baed": [
+      [
+        781,
+        791,
+        "article-fc33e9bd8154afd9e9f6472e"
+      ]
+    ]
+  },
+  "names": {
+    "title": "Linux (noyau)",
+    "proper": true,
+    "forms": [
+      "Linux",
+      "noyau Linux"
+    ]
+  }
+}
