@@ -2,7 +2,7 @@
 
 [Catalogue](../../../../../README.md) · [Informatique](../../../../../navigation/informatique/README.md) · [RFC](../../../../../navigation/informatique/rfc.md)
 
-La RFC 9111 définit comment un cache [HTTP](../../../../../4f/6d/c0/e0/article-4f6dc0e0a6a553b2c175708b/README.md) conserve des réponses et dans quelles conditions il peut les réutiliser. Elle fixe aussi le sens des champs qui gouvernent cette réutilisation, notamment Cache-Control, Age et Expires. La mise en cache HTTP vise à améliorer les performances : réutiliser une réponse encore valable réduit l’attente et le trafic sur le réseau. Elle reste facultative, et les exigences de la norme visent surtout à empêcher qu’une réponse soit conservée ou réutilisée à tort. 〔1, 2, 3〕
+La RFC 9111 définit comment un cache [HTTP](../../../../../4f/6d/c0/e0/article-4f6dc0e0a6a553b2c175708b/README.md) conserve des réponses et dans quelles conditions il peut les réutiliser. Elle fixe aussi le sens des champs qui gouvernent cette réutilisation, notamment Cache-Control, Age et Expires. La [mise en cache HTTP](../../../../../1b/c5/8a/b2/article-1bc58ab2d66c048622a3cd85/README.md) vise à améliorer les performances : réutiliser une réponse encore valable réduit l’attente et le trafic sur le réseau. Elle reste facultative, et les exigences de la norme visent surtout à empêcher qu’une réponse soit conservée ou réutilisée à tort. 〔1, 2, 3〕
 
 ## Durée de fraîcheur
 
