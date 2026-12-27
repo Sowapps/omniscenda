@@ -1,22 +1,23 @@
 {
+  "clinical": false,
   "format": 1,
   "origin": "forge",
-  "revision": 2,
+  "revision": 3,
   "group": "philosophie/epistemologie",
   "alias": "croyance",
   "filename": "article-91f9e39064e22793cb226e1b.json",
   "order": [
     "article",
-    "history",
-    "versions"
+    "versions",
+    "history"
   ],
-  "status": "to-complete",
+  "status": "published",
   "files": {
-    "history.json": "37d3e80c7c1da069657844b393b040d7aecd40b418a6c22a035e2be9c39ab59a",
-    "layout.json": "2c66d91c9b4c25efebcc0b496df3834baa9ddefa747ece8502995d3505ba860a",
-    "links.json": "ff09a22ec2f8ff95c751767622cfbefedd54f8f43b0376f355900dafc7527b4e",
-    "record.json": "fb49066ae5aba802cfea13b08248c724b8bf63097799652096d7bc58e88a9715",
-    "revisions/1/record.json": "f4d954ac6fde8ff7a18f529c3dd05612ff7440a45bd8230878acf02f663d510e"
-  },
-  "reason": "short"
+    "history.json": "de0336ec048e5df3dfe7ec7364a0041da0f358aab7b9aeb273e6ce567bdc0438",
+    "layout.json": "82349c4820645cd7c09d7fe038750f6e1db2042603287efd08f63ee6c2cc3044",
+    "links.json": "f101ebff588621a26e009ea412fab82fa061ae1adcee2757be507ac7b446f6f5",
+    "record.json": "e8a061464174a96e513073a02c770df1c4cd52da4cca941ee7b9b27cc1227cff",
+    "revisions/1/record.json": "f4d954ac6fde8ff7a18f529c3dd05612ff7440a45bd8230878acf02f663d510e",
+    "revisions/2/record.json": "fb49066ae5aba802cfea13b08248c724b8bf63097799652096d7bc58e88a9715"
+  }
 }

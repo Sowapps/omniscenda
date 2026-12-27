@@ -1,11 +1,33 @@
 {
-  "texts": {},
+  "texts": {
+    "422427454443cbe71bff3ed74bf44bfbf43d94457174863c49dc0f5468387840": [
+      [
+        1116,
+        1124,
+        "article-6eb6b04052a3257c41c5e7c4"
+      ]
+    ],
+    "b62e03952d4151cdc6b11b0f51bac4f0b367567cfe23caa27566132fdaeb1f15": [
+      [
+        905,
+        917,
+        "article-18b4f5d933e6965817dedc18"
+      ]
+    ]
+  },
   "refused": {
-    "dbef3c2ada99763cc02f41d3895e8574d65c7aea1c9079f28cb54c7501571dce": [
+    "05fc4a609f1d682ff3ed393a5bdbddbe6d9666bd56797ac1d5504038332d76e2": [
       [
         21,
         33,
         "article-18b4f5d933e6965817dedc18"
+      ]
+    ],
+    "b62e03952d4151cdc6b11b0f51bac4f0b367567cfe23caa27566132fdaeb1f15": [
+      [
+        236,
+        244,
+        "article-5de570dd7ee9a22e97a244f3"
       ]
     ]
   },
