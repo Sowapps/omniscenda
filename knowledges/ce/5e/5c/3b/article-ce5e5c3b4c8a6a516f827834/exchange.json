@@ -1,0 +1,22 @@
+{
+  "clinical": true,
+  "meaning": "Régime alimentaire très pauvre en glucides et riche en graisses, étudié en nutrition et employé en médecine, notamment contre l’épilepsie résistante aux médicaments.",
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "alimentation/nutrition",
+  "alias": "regime-cetogene",
+  "filename": "article-ce5e5c3b4c8a6a516f827834.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "0bafb664bda1b04f25a196505afc97676035069d586fc6fdd3131446b91b445a",
+    "layout.json": "e9393fd8204a83a02200ddaec620b7b63766a30186e0bfbb718dd1f19421462e",
+    "links.json": "73d12d5631f98ae1662e47cf9207326d1b33d78b94c011c42d8eb022088d5938",
+    "record.json": "d8ba19424684f12195789c84f4d5d2455d2e510d69b190957dbdda6c72b6d2b6"
+  }
+}

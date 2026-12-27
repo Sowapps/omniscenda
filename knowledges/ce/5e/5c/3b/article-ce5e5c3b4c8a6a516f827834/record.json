@@ -1,0 +1,154 @@
+{
+  "allowed": true,
+  "facts": [],
+  "id": "article-ce5e5c3b4c8a6a516f827834",
+  "kind": "subject",
+  "lang": "fr",
+  "lead": "Le régime cétogène est une alimentation très pauvre en glucides (les sucres et l’amidon), riche en graisses et assez pourvue en protéines pour permettre la croissance. Il reproduit une partie des changements du métabolisme observés pendant le jeûne : l’organisme tire alors l’essentiel de son énergie des graisses et produit des corps cétoniques, de petites molécules que le cerveau peut utiliser à la place d’une partie du glucose. Il est employé depuis environ un siècle contre l’épilepsie, maladie marquée par des crises répétées dues à des décharges électriques anormales du cerveau. On y recourt surtout lorsque les médicaments ne suffisent pas à empêcher les crises. Plusieurs variantes existent, plus ou moins contraignantes. Les essais menés chez l’enfant indiquent une baisse de la fréquence des crises, mais la solidité de ces résultats est jugée différemment selon les synthèses, et les données chez l’adulte sont très incertaines. Le régime est aussi étudié pour le poids et le diabète de type 2. Il peut entraîner des effets indésirables, dont des troubles digestifs, des calculs rénaux et une hausse de certains lipides du sang.",
+  "leadRefs": [
+    "source-feafc623c07ba9cf523ac668",
+    "source-5d35c2f1a4fbaf56e398bdeb",
+    "source-c8ba0928be618c834c7e0fc3"
+  ],
+  "policy": {
+    "attribution": "Régime cétogène",
+    "export": true,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "relations": [],
+  "revision": 1,
+  "sections": [
+    {
+      "heading": "De la restriction en glucides à la cétose",
+      "refs": [
+        "source-feafc623c07ba9cf523ac668",
+        "source-a28097911dddad361c44e522"
+      ],
+      "text": "Une revue publiée en 2020 dans Nutrients situe l’apport en glucides de ces régimes à moins de 60 g par jour, avec des aliments qui élèvent peu la glycémie, c’est-à-dire le taux de glucose dans le sang. Faute de glucides, la sécrétion d’insuline baisse et les réserves de glycogène, forme sous laquelle le corps stocke le glucose, s’épuisent. Le foie fabrique d’abord du glucose à partir d’autres substances, notamment des acides aminés. Quand cette production ne suffit plus, l’organisme mobilise les acides gras de l’alimentation et du tissu adipeux.\n\nLe foie transforme une partie de ces acides gras en trois corps cétoniques : l’acétoacétate, le β-hydroxybutyrate et l’acétone. Les deux premiers servent de carburant au cerveau, sans supprimer entièrement son besoin de glucose. L’excédent est éliminé dans l’urine ou, pour l’acétone, par la respiration. Cet état durable, avec des corps cétoniques élevés et un glucose sanguin bas et stable, s’appelle la cétose nutritionnelle.\n\nLa même revue la distingue de l’acidocétose diabétique, complication du diabète mal équilibré qui peut mettre la vie en danger. Dans celle-ci, le manque d’insuline s’accompagne d’un excès de glucose, d’une forte concentration de corps cétoniques et d’une acidification importante du sang.\n\nUne autre publication, une étude parue en 2019 dans Scientific Reports, a néanmoins relevé une baisse des bicarbonates, substances qui limitent l’acidité du sang, chez une partie des 109 jeunes enfants traités par régime cétogène pour une épilepsie résistante aux médicaments."
+    },
+    {
+      "heading": "Les principales variantes",
+      "refs": [
+        "source-feafc623c07ba9cf523ac668",
+        "source-5d35c2f1a4fbaf56e398bdeb"
+      ],
+      "text": "La revue de Nutrients de 2020 distingue quatre formes. La plus stricte est le régime cétogène classique. Il repose sur le « rapport cétogène », qui compare le poids des graisses à celui des protéines et des glucides réunis. Au rapport 4:1, chaque repas contient donc quatre grammes de graisses pour un gramme de protéines et de glucides additionnés, et les graisses fournissent 90 % de l’énergie. Un rapport 3:1 est aussi utilisé, par exemple pour les nourrissons ou les adolescents. Les aliments sont pesés au gramme et le rapport reste identique à chaque repas. Il existe également des préparations liquides, utilisables par sonde.\n\nLa deuxième forme emploie des triglycérides à chaîne moyenne, une catégorie de graisses différente des triglycérides à chaîne longue qui dominent dans le régime classique. La troisième, le régime Atkins modifié, est moins restrictive. La quatrième privilégie des aliments à faible index glycémique, qui font peu monter la glycémie. Ces deux dernières formes ont été conçues pour rendre le traitement plus facile à suivre.\n\nLe choix entre elles met en balance la contrainte et l’effet recherché. Une revue de l’organisation Cochrane, qui rassemble des essais cliniques, estime que le régime Atkins modifié pourrait maîtriser les crises aussi bien que le régime classique avec moins d’effets indésirables. Elle présente cette idée comme une hypothèse à vérifier, car les essais qu’elle réunit ne concordent pas tous."
+    },
+    {
+      "heading": "Du jeûne au traitement diététique",
+      "refs": [
+        "source-feafc623c07ba9cf523ac668"
+      ],
+      "text": "Le jeûne a servi à traiter l’épilepsie dès l’Antiquité ; la revue de Nutrients de 2020 fait remonter cet usage à environ 500 avant notre ère. Il était encore pratiqué dans les années 1920. Il ne pouvait toutefois pas être prolongé sans provoquer de dénutrition.\n\nLa revue situe en 1921 l’origine du régime classique. Rollin Turner Woodyatt constate alors que des corps cétoniques se forment chez des sujets normaux à jeun. À la même époque, le médecin Russell Wilder propose un régime spécial pour traiter l’épilepsie sans la dénutrition du jeûne prolongé. Son collègue pédiatre Mynie Peterman en établit la formule et rapporte de très bons résultats chez l’enfant. Ces observations anciennes n’ont pas la valeur des essais comparatifs menés depuis.\n\nLe régime reste courant jusqu’à la découverte, que la revue date de 1938, de la phénytoïne, un médicament contre les crises. Il recule ensuite à mesure que d’autres médicaments deviennent disponibles : on le juge peu appétissant et difficile à suivre, et moins de diététiciens y sont formés.\n\nL’intérêt renaît au début des années 90. L’histoire très médiatisée d’un jeune patient, Charlie Abrahams, traité avec succès, y contribue. Ses parents créent ensuite la Charlie Foundation pour informer les familles et les soignants. La persistance d’épilepsies résistantes, environ 30 % des cas dans le monde selon la revue, malgré l’arrivée de nouveaux médicaments, joue aussi un rôle."
+    },
+    {
+      "heading": "Un mode d’action encore mal compris",
+      "refs": [
+        "source-feafc623c07ba9cf523ac668"
+      ],
+      "text": "On ignore encore précisément comment ce régime réduit les crises, selon la revue publiée en 2020 dans Nutrients. Les mécanismes proposés se répartissent en deux groupes qui se recoupent. Les uns modifieraient la transmission des signaux entre les neurones. Les autres amélioreraient la structure et l’équilibre interne des neurones et des cellules gliales, qui les entourent et les soutiennent.\n\nUne hypothèse porte sur l’énergie : les corps cétoniques, carburant important du cerveau avant la naissance et chez le nourrisson, pourraient aider des réseaux nerveux fragiles à se réparer. Une autre invoque de légères variations locales d’acidité, susceptibles d’agir sur des récepteurs des neurones. Aucune preuve ne montre toutefois que le régime abaisse nettement le pH du cerveau, c’est-à-dire qu’il le rende plus acide.\n\nLe taux de corps cétoniques ne suffit pas à expliquer l’effet. Les données cliniques résumées par cette revue ne montrent pas de lien constant entre ce taux, mesuré dans le sang, l’urine ou l’haleine, et la maîtrise des crises. Il sert plutôt à vérifier que le régime est suivi."
+    },
+    {
+      "heading": "Mise en route et suivi médical",
+      "refs": [
+        "source-feafc623c07ba9cf523ac668",
+        "source-a28097911dddad361c44e522"
+      ],
+      "text": "Utilisé contre l’épilepsie, ce régime est un traitement calculé pour chaque patient. La revue de Nutrients de 2020 décrit une méthode traditionnelle de mise en route du régime classique à l’hôpital, avec un jeûne de 12 à 48 heures et une limitation des boissons. L’hospitalisation permet de repérer et de corriger une hypoglycémie (manque de glucose dans le sang), une acidose (excès d’acidité du sang), une déshydratation ou des troubles digestifs. Selon cette revue, de nombreux centres procèdent désormais plus souplement, parfois sans hospitalisation ni jeûne, en augmentant peu à peu la part des graisses.\n\nUne étude publiée en 2019 dans Scientific Reports montre un exemple concret. Elle porte sur de jeunes enfants traités entre 2004 et 2014 à l’hôpital pour enfants Lurie. Diététiciens, infirmiers spécialisés et assistant social évaluaient d’abord la situation. Le régime débutait à l’hôpital, sans jeûne, au rapport 1:1, puis atteignait 3:1 au troisième jour. L’équipe revoyait les enfants après un mois, puis tous les trois mois, pour ajuster l’alimentation, limiter les effets indésirables et surveiller la croissance. Des vitamines et des minéraux étaient ajoutés selon les besoins. C’est la pratique d’un seul établissement, non une règle générale.\n\nL’effet s’évalue surtout par la fréquence des crises. Dans cette étude, elle était rapportée par les parents et complétée, si possible, par l’électroencéphalogramme, qui enregistre l’activité électrique du cerveau. Les contre-indications du régime et les examens à réaliser avant de le commencer sont fixés par des recommandations professionnelles, dont cet article ne donne pas le détail. La durée du traitement et la manière de l’arrêter relèvent elles aussi de ces recommandations et de l’équipe spécialisée."
+    },
+    {
+      "heading": "Ce que montrent les études sur l’épilepsie",
+      "refs": [
+        "source-5d35c2f1a4fbaf56e398bdeb",
+        "source-c8ba0928be618c834c7e0fc3",
+        "source-a28097911dddad361c44e522"
+      ],
+      "text": "La revue Cochrane réunit 13 essais et 932 participants, suivis entre deux et 16 mois. Chez l’enfant, une diminution d’au moins 50 % de la fréquence des crises a été plus souvent obtenue avec un régime cétogène qu’avec les soins habituels : le risque relatif, rapport entre les proportions des deux groupes, atteint 5,80. Pour la disparition des crises, il est de 3,16. Chacun de ces deux résultats ne repose que sur 4 études, avec 385 participants. Les auteurs jugent la confiance faible dans le premier et très faible dans le second, car les essais étaient petits et leurs méthodes peu claires.\n\nUne synthèse de méta-analyses publiée en 2023 dans BMC Medicine aboutit à un risque relatif proche, de 5,11, pour la même baisse d’au moins 50 % chez des enfants et adolescents atteints d’épilepsie réfractaire. Elle classe pourtant cette preuve comme de haute qualité. Le sens du résultat concorde donc, mais pas la confiance accordée.\n\nChez l’adulte, aucun participant des essais comparant le régime aux soins habituels n’a cessé d’avoir des crises. L’effet sur leur fréquence reste très incertain : deux études seulement, avec 141 participants, ont testé le régime Atkins modifié.\n\nL’étude de 2019 de Scientific Reports décrit 109 enfants de 3 ans ou moins, tous atteints d’épilepsie résistante. Après trois mois, 20 n’avaient plus de crises, 3 avaient une diminution de plus de 90 % et 19 une diminution de 50 à 90 %. Chez 55 autres, l’amélioration était inférieure à 50 %, et 12 avaient arrêté avant ce terme. Faute de groupe témoin, ces chiffres ne prouvent pas que le régime explique les améliorations.\n\nLa revue Cochrane conclut que ces régimes restent une option valable en cas d’épilepsie résistante aux médicaments ou lorsque la chirurgie ne convient pas. Elle demande d’autres recherches, surtout chez l’adulte."
+    },
+    {
+      "heading": "Effets indésirables et abandons",
+      "refs": [
+        "source-5d35c2f1a4fbaf56e398bdeb",
+        "source-a28097911dddad361c44e522",
+        "source-feafc623c07ba9cf523ac668"
+      ],
+      "text": "Vomissements, constipation et diarrhée sont les effets les plus signalés dans les essais de la revue Cochrane chez l’enfant. Ils l’ont été aussi dans les groupes recevant les soins habituels, ce qui empêche de les attribuer tous au régime.\n\nDans l’étude de 2019 menée chez 109 jeunes enfants, la majorité a présenté un effet indésirable ou une analyse anormale. La constipation et la baisse des bicarbonates, signe d’une tendance à l’acidité du sang, étaient les plus fréquentes, devant les vomissements ou le reflux. Des calculs rénaux ont été signalés chez 3 enfants. Un autre enfant, non retenu dans l’analyse, est mort d’insuffisance respiratoire deux mois après le début du régime ; ce cas isolé ne permet pas d’établir un lien avec celui-ci.\n\nLa revue de Nutrients de 2020 rapporte des calculs rénaux chez environ 6 % des enfants suivant le régime classique. Le risque est plus grand chez ceux qui ne marchent pas, ceux dont l’urine était déjà riche en calcium et ceux qui suivent le régime depuis plus de 2 ans. Certains médicaments antiépileptiques, comme le topiramate ou le zonisamide, l’augmentent aussi. Pour les auteurs, le régime classique n’est pas un traitement anodin, mais ses effets les plus courants peuvent être prévenus ou traités et conduisent rarement à l’interrompre.\n\nLa contrainte quotidienne compte aussi dans les abandons. Parmi 150 enfants et adolescents suivis au centre Johns Hopkins, cités par cette revue, 17 % avaient abandonné au cours des 3 premiers mois et 45 % au bout de 1 an. Les arrêts constatés à un an s’expliquaient par un effet insuffisant ou par le caractère trop restrictif du régime."
+    },
+    {
+      "heading": "Poids, diabète et lipides sanguins",
+      "refs": [
+        "source-c8ba0928be618c834c7e0fc3"
+      ],
+      "text": "En dehors de l’épilepsie, le régime cétogène est étudié pour ses effets sur le métabolisme. La synthèse publiée en 2023 dans BMC Medicine regroupe 68 essais, souvent petits et courts : la moitié comptaient au plus 42 participants et duraient au plus 13 semaines. La plupart des 115 associations examinées reposent sur des preuves faibles ou très faibles.\n\nChez des adultes atteints de diabète de type 2, trois mois de régime ont été associés à une baisse de l’hémoglobine glyquée, mesure exprimée en pourcentage qui reflète la glycémie des semaines précédentes. Cette baisse dépassait de 0,61 point de pourcentage celle obtenue avec une alimentation courante, un écart que les auteurs jugent cliniquement important. Après 12 mois, les triglycérides, des graisses du sang, étaient plus bas de 24,10 mg/dL. Mais le cholestérol LDL, souvent appelé « mauvais cholestérol » parce qu’il favorise les maladies des artères, était plus élevé de 6,35 mg/dL, une hausse que les auteurs jugent elle aussi cliniquement importante. Ils classent d’abord ces deux résultats à 12 mois comme des preuves de haute qualité. Quand ils écartent les petits essais, cette qualité tombe toutefois à faible pour la baisse des triglycérides et à très faible pour la hausse du cholestérol LDL.\n\nChez des adultes diabétiques en surpoids ou obèses, une version très pauvre en calories a entraîné en 4 à 6 semaines une perte de poids supérieure de 9,33 kg à celle du régime de comparaison. Ce résultat ne concerne que 142 participants et ne vaut pas pour un régime cétogène sans forte restriction calorique. Chez des participants en bonne santé, la perte de poids et de graisse s’est accompagnée d’une diminution de la masse musculaire.\n\nCes essais ne disent pas si le régime modifie à long terme le risque d’accident cardiovasculaire ou de décès. Les auteurs réclament des études plus longues pour le savoir."
+    }
+  ],
+  "slug": "article-ce5e5c3b4c8a6a516f827834",
+  "sources": [
+    {
+      "edition": "PMC7551948 · 2026-12-27 · 96e476c09aa6cdf27a817f8ee8d6978859d1d6ea564b8afb99e76373a2f389e7",
+      "id": "source-feafc623c07ba9cf523ac668",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC7551948.1/PMC7551948.1.xml",
+      "policy": {
+        "attribution": "Therapeutic Use of the Ketogenic Diet in Refractory Epilepsy: What We Know and What Still Needs to Be Learned · PMC7551948 · 2026-12-27 · 96e476c09aa6cdf27a817f8ee8d6978859d1d6ea564b8afb99e76373a2f389e7",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Therapeutic Use of the Ketogenic Diet in Refractory Epilepsy: What We Know and What Still Needs to Be Learned · PMC7551948 · 2026-12-27 · 96e476c09aa6cdf27a817f8ee8d6978859d1d6ea564b8afb99e76373a2f389e7",
+      "url": ""
+    },
+    {
+      "edition": "web-04bbd4bca045f789 · 2026-12-27 · b4d274baf0246ab4773fd35330314e85c2d3dd0624a17912ccc8988a3e87d75a",
+      "id": "source-5d35c2f1a4fbaf56e398bdeb",
+      "locator": "https://www.cochrane.org/fr/evidence/CD001903_ketogenic-diets-drug-resistant-epilepsy",
+      "policy": {
+        "attribution": "Les régimes cétogènes pour l'épilepsie pharmaco-résistante | Cochrane · web-04bbd4bca045f789 · 2026-12-27 · b4d274baf0246ab4773fd35330314e85c2d3dd0624a17912ccc8988a3e87d75a",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Les régimes cétogènes pour l'épilepsie pharmaco-résistante | Cochrane · web-04bbd4bca045f789 · 2026-12-27 · b4d274baf0246ab4773fd35330314e85c2d3dd0624a17912ccc8988a3e87d75a",
+      "url": ""
+    },
+    {
+      "edition": "PMC10210275 · 2026-12-27 · 9ee0528fd9c8c9e3b5eb26ddec884f2ac157c4515105c5f223cfaaeae904877c",
+      "id": "source-c8ba0928be618c834c7e0fc3",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC10210275.1/PMC10210275.1.xml",
+      "policy": {
+        "attribution": "Effects of ketogenic diet on health outcomes: an umbrella review of meta-analyses of randomized clinical trials · PMC10210275 · 2026-12-27 · 9ee0528fd9c8c9e3b5eb26ddec884f2ac157c4515105c5f223cfaaeae904877c",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Effects of ketogenic diet on health outcomes: an umbrella review of meta-analyses of randomized clinical trials · PMC10210275 · 2026-12-27 · 9ee0528fd9c8c9e3b5eb26ddec884f2ac157c4515105c5f223cfaaeae904877c",
+      "url": ""
+    },
+    {
+      "edition": "PMC6584655 · 2026-12-27 · ef5028684c2b473c1ef85aacdc7220007c06a9edbaa6053b409121f2c1b5cf82",
+      "id": "source-a28097911dddad361c44e522",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC6584655.1/PMC6584655.1.xml",
+      "policy": {
+        "attribution": "The ketogenic diet in children 3 years of age or younger: a 10-year single-center experience · PMC6584655 · 2026-12-27 · ef5028684c2b473c1ef85aacdc7220007c06a9edbaa6053b409121f2c1b5cf82",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "The ketogenic diet in children 3 years of age or younger: a 10-year single-center experience · PMC6584655 · 2026-12-27 · ef5028684c2b473c1ef85aacdc7220007c06a9edbaa6053b409121f2c1b5cf82",
+      "url": ""
+    }
+  ],
+  "title": "Régime cétogène",
+  "type": "Article"
+}
