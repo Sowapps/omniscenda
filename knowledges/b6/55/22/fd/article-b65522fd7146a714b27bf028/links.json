@@ -1,9 +1,34 @@
 {
-  "texts": {},
+  "texts": {
+    "100b44028cdb8bec23078ac5eddb6fa1b442f3ef0c593651c5aa9504a75cbe7d": [
+      [
+        762,
+        765,
+        "article-4874d78a17703ea64739eda7"
+      ]
+    ],
+    "947f492903c009ef657697c3032952e79c0f79826995c1666028e399824c3edc": [
+      [
+        620,
+        631,
+        "article-fc312dee9697585c4efc145c"
+      ],
+      [
+        1129,
+        1135,
+        "article-87ecf97e3ea8c39fad14ff2b"
+      ]
+    ]
+  },
   "refused": {},
   "names": {
     "title": "Gestion de versions",
+    "proper": false,
     "forms": [
+      "Gestion de versions",
+      "gestion de version",
+      "contrôle de versions",
+      "contrôle de version",
       "Gestion des versions",
       "Contrôle de version",
       "Contrôle de versions",
