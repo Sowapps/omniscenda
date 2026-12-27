@@ -15,11 +15,13 @@
   "id": "article-6d410fb93fe53cdfef42057a",
   "kind": "subject",
   "lang": "fr",
-  "lead": "Les trois seuils appelés quartiles correspondent aux 25e, 50e et 75e centiles. Le deuxième quartile, au 50e centile, est la médiane. Les quartiles font partie des quantiles : à une proportion cumulée donnée, ils associent une valeur de la variable étudiée.",
+  "lead": "Les trois seuils appelés quartiles correspondent aux 25e, 50e et 75e centiles. Le deuxième quartile, au 50e centile, est la médiane. Les quartiles font partie des quantiles : à une proportion cumulée donnée, ils associent une valeur de la variable étudiée. Dans les études statistiques, le mot désigne aussi, par extension, chacun des quatre groupes que ces seuils délimitent : on parle alors du quartile le plus bas ou du quartile le plus élevé. Les écarts entre les trois seuils renseignent en outre sur l’asymétrie d’une distribution.",
   "leadRefs": [
     "source-92cc814ebe48d93816983d34",
     "source-c34c66e73e53f7addc481e89",
-    "source-1126163325c0732800c558e5"
+    "source-1126163325c0732800c558e5",
+    "source-d47e7ad56e13791686e9cf23",
+    "source-698e64307dda2dbea2aa6520"
   ],
   "policy": {
     "attribution": "Quartile",
@@ -31,7 +33,7 @@
   },
   "published": true,
   "relations": [],
-  "revision": 2,
+  "revision": 3,
   "sections": [
     {
       "heading": "Situer les observations",
@@ -73,6 +75,44 @@
         "source-4128a5a0a597b946fc21b4e9"
       ],
       "text": "Dans la boîte à moustaches de Tukey produite par R, les bords de la boîte sont deux seuils appelés « charnières ». Ils peuvent différer des quartiles inférieur et supérieur calculés séparément. Un trait dans la boîte marque la médiane.\n\nAvec le facteur usuel de 1,5, on calcule deux seuils : l’un à 1,5 fois la largeur de la boîte sous le bord inférieur, l’autre à la même distance au-dessus du bord supérieur. Ces seuils ne sont pas tracés. Les moustaches s’arrêtent aux observations les plus extrêmes qui ne franchissent pas ces seuils. Les observations au-delà de ces seuils sont représentées séparément comme des points atypiques selon cette règle."
+    },
+    {
+      "heading": "Un calcul pas à pas",
+      "refs": [
+        "source-9748a859cd8582cb5b3fdcd1"
+      ],
+      "text": "Prenons dix valeurs déjà rangées par ordre croissant : 1, 3, 6, 7, 10, 12, 14, 15, 22 et 120. Une méthode courante dans l’enseignement coupe la série en deux moitiés, puis cherche la médiane de chacune. Ici, la médiane de l’ensemble se place entre 10 et 12. La moitié basse contient donc 1, 3, 6, 7 et 10 : sa valeur centrale, 6, est le premier quartile. La moitié haute contient 12, 14, 15, 22 et 120 : sa valeur centrale, 15, est le troisième quartile.\n\nAvec un nombre impair de valeurs, la médiane est elle-même une observation. Il faut alors décider si on la compte dans les deux moitiés ou si on l’écarte des deux. Les deux variantes existent et peuvent donner des quartiles différents, alors qu’elles concordent toujours lorsque le nombre de valeurs est pair."
+    },
+    {
+      "heading": "Les réglages des logiciels",
+      "refs": [
+        "source-815825d9f3092de80ea687ab",
+        "source-9748a859cd8582cb5b3fdcd1"
+      ],
+      "text": "Deux logiciels peuvent afficher des quartiles différents pour les mêmes données sans que l’un d’eux se trompe. La documentation du logiciel statistique R en donne la mesure : sa fonction de calcul des quantiles propose 9 méthodes, appelées « types », décrites par Hyndman et Fan dans un article de 1996. Toutes s’appuient sur une ou deux observations voisines dans la série ordonnée. Les types 4 à 9 pratiquent une interpolation linéaire : ils placent le seuil entre ces deux observations, en proportion du rang visé.\n\nAucun choix ne fait l’unanimité. D’après cette même documentation, R applique par défaut le type 7, Hyndman et Fan recommandaient le type 8, et d’autres auteurs ont défendu en 2014 le type 6. Le site pédagogique The Math Doctors, qui a comparé plusieurs méthodes sur de petites séries, juge qu’aucune n’est vraiment fausse et que les écarts deviennent négligeables pour de grands ensembles de données. Pour reproduire un résultat, mieux vaut donc connaître le logiciel et le réglage utilisés."
+    },
+    {
+      "heading": "Valeurs extrêmes et loi normale",
+      "refs": [
+        "source-9748a859cd8582cb5b3fdcd1",
+        "source-289c7387b23e1d4543274399",
+        "source-698e64307dda2dbea2aa6520"
+      ],
+      "text": "Les quartiles dépendent peu des valeurs les plus éloignées. Dans la série 1, 3, 6, 7, 10, 12, 14, 15, 22 et 120, on peut remplacer 120 par n’importe quelle valeur supérieure à 22 : avec la méthode des deux moitiés, le premier et le troisième quartile restent 6 et 15. L’étendue totale, elle, change aussitôt. C’est pourquoi l’écart interquartile est dit robuste. Cette qualité a une contrepartie : les quartiles seuls ne signalent pas la présence d’une valeur comme 120.\n\nDans le cas particulier de la loi normale, dont la courbe en cloche est symétrique autour de la moyenne, les quartiles se déduisent de la moyenne et de l’écart type, une mesure usuelle de la dispersion. Le premier quartile se trouve à environ 0,67 écart type sous la moyenne et le troisième à la même distance au-dessus. L’écart interquartile vaut alors environ 1,349 écart type. Ce rapport ne s’applique pas à toutes les distributions. Et des quartiles conformes à ces positions ne suffisent pas à prouver que des données suivent une loi normale."
+    },
+    {
+      "heading": "Mesurer l’asymétrie",
+      "refs": [
+        "source-698e64307dda2dbea2aa6520"
+      ],
+      "text": "La position de la médiane entre les deux autres quartiles indique si la partie centrale d’une distribution est déséquilibrée. Le coefficient d’asymétrie de Bowley, aussi associé au nom de Galton, en fait un nombre. On calcule la distance de la médiane au troisième quartile, on en retranche la distance du premier quartile à la médiane, puis on divise le résultat par l’écart interquartile.\n\nLe coefficient est compris entre -1 et 1. Il est positif si les valeurs s’étalent davantage entre la médiane et le troisième quartile, négatif dans le cas inverse, et nul si les deux distances sont égales. Il n’est pas défini quand le premier et le troisième quartile coïncident.\n\nCe coefficient résiste bien aux valeurs extrêmes, mais il ne décrit que la moitié centrale des données. Deux séries ayant les mêmes quartiles reçoivent le même coefficient, même si leurs extrémités sont très différentes. Une valeur nulle ne garantit donc pas que toute la distribution soit symétrique."
+    },
+    {
+      "heading": "Comparer des groupes par quartile",
+      "refs": [
+        "source-d47e7ad56e13791686e9cf23"
+      ],
+      "text": "En épidémiologie, on répartit souvent les participants en quatre groupes selon leur niveau d’exposition, puis on compare le risque de maladie du groupe le plus bas à celui des autres. Un article méthodologique publié en 2012 dans BMC Medical Research Methodology critique cet usage, car il revient à supposer que le risque est le même pour toutes les personnes d’un groupe.\n\nLes auteurs citent une étude sur l’arsenic, mesuré dans des ongles de pied, et le cancer de la vessie. Les trois premiers groupes couvraient des teneurs de 0,014 à 0,161 μg/g, le dernier allait de 0,161 à 17,5 μg/g. Des expositions très inégales y étaient donc traitées comme équivalentes. Ce regroupement fait perdre de l’information et peut empêcher de détecter un lien réel.\n\nLes seuils dépendent aussi des données de chaque étude. L’article compare deux travaux sur le nombre d’opérations du cancer du côlon par hôpital. Dans l’un, le quartile le plus bas correspondait à 57 cas ou moins en 6 ans ; dans l’autre, à moins de 61 cas en 3 ans. Le même mot recouvrait ainsi des niveaux d’activité différents.\n\nLes auteurs ne rejettent pas tout découpage : ils s’en servent pour un premier examen des données. Pour l’analyse principale, ils conseillent de modéliser directement la relation entre l’exposition et le risque. Cette recommandation porte sur la recherche épidémiologique, et non sur l’emploi des quartiles pour décrire une série."
     }
   ],
   "slug": "article-6d410fb93fe53cdfef42057a",
@@ -166,6 +206,81 @@
       },
       "title": "An exploratory data analysis of electroencephalograms using the functional boxplots approach · PMC4541028 · 2026-12-26 · b6a8207bf51d91b645b37ef598184a59b8394dc357662979acd9d7db3df1645f",
       "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC4541028.1/PMC4541028.1.xml"
+    },
+    {
+      "edition": "PMC3353173 · 2026-12-27 · 9fcb15f861023205ed000db3f502f3eeec110e5ca06076822a561d0ad4f3f05c",
+      "id": "source-d47e7ad56e13791686e9cf23",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC3353173.1/PMC3353173.1.xml",
+      "policy": {
+        "attribution": "Against quantiles: categorization of continuous variables in epidemiologic research, and its discontents · PMC3353173 · 2026-12-27 · 9fcb15f861023205ed000db3f502f3eeec110e5ca06076822a561d0ad4f3f05c",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Against quantiles: categorization of continuous variables in epidemiologic research, and its discontents · PMC3353173 · 2026-12-27 · 9fcb15f861023205ed000db3f502f3eeec110e5ca06076822a561d0ad4f3f05c",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC3353173.1/PMC3353173.1.xml"
+    },
+    {
+      "edition": "web-9f67b72ed8195fcc · 2026-12-27 · 5a72ed1d26563a9d6d300a2b8230bdd23f57adc741a0eafed1c117f036917ae1",
+      "id": "source-698e64307dda2dbea2aa6520",
+      "locator": "https://blogs.sas.com/content/iml/2017/07/19/quantile-skewness.html",
+      "policy": {
+        "attribution": "A quantile definition for skewness - The DO Loop · web-9f67b72ed8195fcc · 2026-12-27 · 5a72ed1d26563a9d6d300a2b8230bdd23f57adc741a0eafed1c117f036917ae1",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "A quantile definition for skewness - The DO Loop · web-9f67b72ed8195fcc · 2026-12-27 · 5a72ed1d26563a9d6d300a2b8230bdd23f57adc741a0eafed1c117f036917ae1",
+      "url": "https://blogs.sas.com/content/iml/2017/07/19/quantile-skewness.html"
+    },
+    {
+      "edition": "web-86cf1261920de930 · 2026-12-27 · 658dec9d92757476658e6f206c18dd2b73a00671460586e1f1c6c6ffbe1ce1a9",
+      "id": "source-9748a859cd8582cb5b3fdcd1",
+      "locator": "https://www.themathdoctors.org/the-many-meanings-of-quartile/",
+      "policy": {
+        "attribution": "The Many Meanings of “Quartile” – The Math Doctors · web-86cf1261920de930 · 2026-12-27 · 658dec9d92757476658e6f206c18dd2b73a00671460586e1f1c6c6ffbe1ce1a9",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "The Many Meanings of “Quartile” – The Math Doctors · web-86cf1261920de930 · 2026-12-27 · 658dec9d92757476658e6f206c18dd2b73a00671460586e1f1c6c6ffbe1ce1a9",
+      "url": "https://www.themathdoctors.org/the-many-meanings-of-quartile/"
+    },
+    {
+      "edition": "web-1026e873fad995c3 · 2026-12-27 · 2d35949daa4c1c6c56e3d05f94159c9af64c20aa598b161d2a3f6f92b442ee1d",
+      "id": "source-815825d9f3092de80ea687ab",
+      "locator": "https://search.r-project.org/R/refmans/stats/html/quantile.html",
+      "policy": {
+        "attribution": "R: Sample Quantiles · web-1026e873fad995c3 · 2026-12-27 · 2d35949daa4c1c6c56e3d05f94159c9af64c20aa598b161d2a3f6f92b442ee1d",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "R: Sample Quantiles · web-1026e873fad995c3 · 2026-12-27 · 2d35949daa4c1c6c56e3d05f94159c9af64c20aa598b161d2a3f6f92b442ee1d",
+      "url": "https://search.r-project.org/R/refmans/stats/html/quantile.html"
+    },
+    {
+      "edition": "web-d9ddc2ee70811d27 · 2026-12-27 · 04e46207c0ad7354e42020499e45afe9fb8cdf3f2d039d9bcd17e1d96a9c7b55",
+      "id": "source-289c7387b23e1d4543274399",
+      "locator": "https://en.wikipedia.org/wiki/Interquartile_range",
+      "policy": {
+        "attribution": "Interquartile range - Wikipedia · web-d9ddc2ee70811d27 · 2026-12-27 · 04e46207c0ad7354e42020499e45afe9fb8cdf3f2d039d9bcd17e1d96a9c7b55",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Interquartile range - Wikipedia · web-d9ddc2ee70811d27 · 2026-12-27 · 04e46207c0ad7354e42020499e45afe9fb8cdf3f2d039d9bcd17e1d96a9c7b55",
+      "url": "https://en.wikipedia.org/wiki/Interquartile_range"
     }
   ],
   "title": "Quartile",
