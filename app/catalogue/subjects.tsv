@@ -829,6 +829,7 @@ software.languages.07	software.languages	7	Rust (langage)
 software.languages.08	software.languages	8	Go (langage)
 software.languages.09	software.languages	9	SQL
 software.languages.10	software.languages	10	TypeScript
+software.languages.11	software.languages	11	ECMAScript
 software.practice.01	software.practice	1	Gestion de versions
 software.practice.02	software.practice	2	Test unitaire
 software.practice.03	software.practice	3	Test d’intégration
@@ -879,6 +880,7 @@ web.protocols.07	web.protocols	7	WebSocket
 web.protocols.08	web.protocols	8	WebAssembly
 web.protocols.09	web.protocols	9	DOM
 web.protocols.10	web.protocols	10	Web Components
+web.protocols.11	web.protocols	11	HTTPS
 web.interfaces.01	web.interfaces	1	Interface de programmation
 web.interfaces.02	web.interfaces	2	REST
 web.interfaces.03	web.interfaces	3	GraphQL

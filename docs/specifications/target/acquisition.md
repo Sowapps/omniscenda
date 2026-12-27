@@ -77,7 +77,7 @@ On 26 December 2026 the operator found whole passages shown as one block and ask
 - OS writes only the subjects the operator names, with Claude alone. Choosing the next missing subjects and using Codex stay possible, each behind a setting that is off by default. One refusal never stops the other subjects.
 - A knowledge that OS completes keeps its illustration whenever it still suits the text. Nothing a reader had disappears: a program compares before and after, and a loss is restored or stops the delivery. What an earlier method lost comes back, checked again.
 - A command that stops gives the real reason, never a general one that hides it. An author refused for the form of an answer is told the exact defect.
-- The programme covers biology and bioinformatics, asked by the operator on 26 December 2026. New subjects come only from an explicit request.
+- The programme covers biology and bioinformatics, asked by the operator on 26 December 2026, then HTTPS and ECMAScript beside HTTP and JavaScript on 27 December 2026. New subjects come only from an explicit request.
 - A new subject costs about 400,000 tokens. No saving may lower what the independent reader checks, nor shorten the text.
 - What OS knows about a source, such as its year, reaches the writer with its passages. A reader never has to ask for it.
 - A site is asked only when it can answer, and a failure of reading always has a cause that OS can name. A source that a writer could read is accepted at every later step.
