@@ -25,7 +25,15 @@
       ]
     ]
   },
-  "refused": {},
+  "refused": {
+    "f6170550d950009dc18166ec31b47c78bdf67d3b2b0f9ec4159b1f90372d47c9": [
+      [
+        224,
+        235,
+        "article-a064badbfdf74a3afc803454"
+      ]
+    ]
+  },
   "names": {
     "title": "Refactorisation",
     "proper": false,
