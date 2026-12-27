@@ -1,0 +1,22 @@
+{
+  "clinical": false,
+  "meaning": "La savane est un écosystème des régions tropicales, étudié en écologie, formé d'un tapis de hautes herbes parsemé d'arbres ou d'arbustes.",
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "biologie/ecosystemes",
+  "alias": "savane",
+  "filename": "article-d0d77bdbdcc2cc77352c1435.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "8c90d247ec39f2ba17ba080193ad17621570fedc8cb4bc5d19569e8627d23c1e",
+    "layout.json": "30deaef5427540741afa9ee21a5b7cf72432912f86a1738c4ef7ae413e7d0637",
+    "links.json": "e64bdd6dcb2da4ff592d817354beca57c0c1929f895b9cc5b04958cfdfb9c74c",
+    "record.json": "792b38d5dd84943b7ffe8c835ae0de3af6924bfc2fe578a5322951b018d3eebe"
+  }
+}

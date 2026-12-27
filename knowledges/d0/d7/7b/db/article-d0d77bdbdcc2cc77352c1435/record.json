@@ -1,0 +1,145 @@
+{
+  "allowed": true,
+  "facts": [],
+  "id": "article-d0d77bdbdcc2cc77352c1435",
+  "kind": "subject",
+  "lang": "fr",
+  "lead": "La savane est un écosystème des régions tropicales où un tapis de hautes herbes est parsemé d'arbres ou d'arbustes. Elle connaît des températures élevées et l'alternance d'une saison humide et d'une saison sèche. De vastes savanes existent notamment en Afrique, en Amérique du Sud et en Australie. La proportion d'herbes et d'arbres y dépend des pluies, des sols, du feu, des animaux herbivores et des activités humaines. Riche en espèces, ce milieu fait aussi vivre des millions de personnes en Afrique. Il est exposé à la destruction d'habitats par l'agriculture, à la surexploitation de ses ressources et au changement climatique. Dans une grande partie de l'Afrique subsaharienne, les plantes ligneuses, c'est-à-dire les arbres et les arbustes, ont en outre progressé dans les milieux ouverts à la fin du XXe siècle et au début du XXIe.",
+  "leadRefs": [
+    "source-41c21f9a053bfe03063366ea",
+    "source-6e34a1bc1227272675a18f57",
+    "source-55c03c84fd539104a5e5bc9c"
+  ],
+  "policy": {
+    "attribution": "Savane",
+    "export": true,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "relations": [],
+  "revision": 1,
+  "sections": [
+    {
+      "heading": "Climat et eau",
+      "refs": [
+        "source-41c21f9a053bfe03063366ea",
+        "source-6e34a1bc1227272675a18f57"
+      ],
+      "text": "Le climat de la savane se définit moins par le froid et le chaud que par le retour régulier de la sécheresse. L'encyclopédie en ligne d'EBSCO décrit des étés chauds et humides, qui reçoivent l'essentiel des pluies, puis une saison sèche pouvant durer jusqu'à huit mois. Le fort ensoleillement favorise l'évaporation, si bien que le milieu manque d'eau pendant la plus grande partie de l'année.\n\nLa quantité de pluie varie beaucoup d'une savane à l'autre. La même encyclopédie donne, dans sa description générale, 381 à 638 millimètres pour la saison des pluies, mais 800 à 1 600 millimètres de précipitations pour le Cerrado brésilien, une savane plus humide. La première fourchette ne peut donc pas servir de limite valable partout.\n\nEBSCO explique l'absence de forêt par des pluies et une humidité insuffisantes. Cette explication ne suffit pas dans tous les cas. Une synthèse publiée en 2017 dans Oecologia conclut qu'en Afrique, la pluie est le principal facteur qui fixe la couverture maximale des arbres et des arbustes, mais que le feu et les herbivores maintiennent souvent la couverture réelle au-dessous de ce maximum."
+    },
+    {
+      "heading": "Grandes régions de savane",
+      "refs": [
+        "source-41c21f9a053bfe03063366ea",
+        "source-6e34a1bc1227272675a18f57"
+      ],
+      "text": "En Amérique du Sud, le Cerrado est une savane boisée ouverte, aux arbres courts et tordus. Selon EBSCO, il occupe 21 % du Brésil, depuis la lisière de la forêt amazonienne jusqu'aux États de São Paulo et du Paraná, et se prolonge en Bolivie et au Paraguay. Plus au nord, les llanos du Venezuela et de Colombie portent une végétation mieux adaptée aux sols gorgés d'eau.\n\nEn Australie, des herbes denses et des arbres épars couvrent environ un quart du continent, soit 1,9 million de kilomètres carrés selon la même source. Ces savanes s'étendent de la côte est au Kimberley, dans l'ouest, en passant par le nord du Territoire du Nord. La saison sèche y va habituellement de mai à octobre. Les sols y sont généralement pauvres, sauf dans certaines zones de basalte ou d'alluvions, ces dépôts laissés par les cours d'eau.\n\nEn Afrique, les savanes font partie intégrante des paysages. Les spécialistes y distinguent des savanes sèches, où le manque d'eau limite les arbres, et des savanes humides, où les perturbations comme le feu jouent un plus grand rôle. Ces données régionales ne permettent pas d'en déduire la part des terres émergées qu'occupe l'ensemble des savanes."
+    },
+    {
+      "heading": "L'équilibre entre herbes et arbres",
+      "refs": [
+        "source-6e34a1bc1227272675a18f57",
+        "source-55c03c84fd539104a5e5bc9c"
+      ],
+      "text": "Herbes et arbres se disputent notamment l'eau. Dans les savanes sèches, les jeunes arbres souffrent de la concurrence des herbes. Lorsque le bétail ou les herbivores sauvages broutent beaucoup, l'herbe recule et davantage d'eau reste disponible pour les plants ligneux. Le pâturage réduit aussi la matière combustible, donc la fréquence et l'intensité des feux. D'après la synthèse d'Oecologia de 2017, un pâturage intense peut ainsi favoriser les arbres et les arbustes.\n\nTous les herbivores n'ont pas le même effet, car certains mangent surtout de l'herbe et d'autres, appelés brouteurs de ligneux, consomment les feuilles et les rameaux des arbres et des arbustes. Une étude parue en 2018 dans Nature Communications range d'ailleurs l'ajout de tels animaux parmi les moyens possibles de freiner la progression des ligneux.\n\nLe feu agit en sens inverse d'un pâturage intense : il contribue à limiter la couverture ligneuse. Des arbres peuvent toutefois repartir de leurs racines après une perturbation. Le sol modifie encore ces relations, sans règle simple. Dans le parc national Kruger, en Afrique du Sud, une étude a vu les ligneux augmenter sur les sols granitiques pauvres et diminuer sur les sols basaltiques riches, tandis qu'une autre, menée plus au nord du parc, les a vus augmenter sur les deux."
+    },
+    {
+      "heading": "Plantes et animaux",
+      "refs": [
+        "source-41c21f9a053bfe03063366ea",
+        "source-576dc027254f02575dda007c"
+      ],
+      "text": "Les plantes de savane doivent supporter la sécheresse et, souvent, le passage du feu. EBSCO signale dans le Cerrado des espèces adaptées à ces deux contraintes, ainsi que des plantes et des animaux endémiques, c'est-à-dire absents ailleurs. Dans des savanes entretenues par le feu, certains arbres présentent une adaptation particulière : ils se développent surtout sous le sol.\n\nLes termites sont particulièrement abondants dans les savanes tropicales. Leurs hautes constructions, les termitières, marquent le paysage et abritent d'autres animaux. Ces insectes participent à la formation des sols et nourrissent des mammifères spécialisés : les fourmiliers en Amérique, l'oryctérope et les pangolins en Afrique.\n\nLa faune africaine comprend aussi des éléphants, des carnivores comme le guépard et le lycaon, un chien sauvage, et des bovidés, la famille des antilopes et des buffles. Selon une étude publiée en 2020 dans Scientific Reports, les bovidés, les carnivores et les plantes épineuses caractéristiques de la savane africaine se sont diversifiés depuis le milieu du Miocène, une époque géologique, soit à peu près depuis la première expansion des savanes africaines, que l'étude situe il y a 10 à 15 millions d'années. Ces exemples ne constituent pas un inventaire, et la faune diffère d'un continent à l'autre."
+    },
+    {
+      "heading": "Une origine ancienne",
+      "refs": [
+        "source-576dc027254f02575dda007c"
+      ],
+      "text": "En Afrique de l'Est, les plus anciennes traces de prairies remontent à une période comprise entre 15 et 17,5 millions d'années, selon les travaux que rassemble l'étude de Scientific Reports de 2020. Les graminées dites C4, nommées d'après leur type de photosynthèse, y dominent à partir de 10 millions d'années avant notre époque. Elles ont ensuite pris une place croissante par rapport aux graminées C3, qui utilisent un autre type de photosynthèse.\n\nLes auteurs ont eux-mêmes estimé l'âge des savanes africaines à partir des dates de séparation entre espèces d'arbres apparentées. Ils proposent une première expansion tropicale ou subtropicale il y a 10 à 15 millions d'années, puis une arrivée en Afrique australe il y a environ 3 millions d'années. Il s'agit d'une estimation indirecte, que les auteurs jugent globalement compatible avec les indices chimiques tirés des fossiles et des sols anciens.\n\nL'histoire du Cerrado est distincte. Des travaux cités par cette étude indiquent que la résistance au feu y est apparue plusieurs fois, dans des lignées différentes, au cours des 4 à 10 derniers millions d'années.\n\nL'extension des savanes intéresse aussi l'histoire humaine. Selon l'hypothèse dite de la savane, le passage de la forêt à des milieux ouverts aurait favorisé chez nos ancêtres la marche sur deux jambes et des changements d'alimentation. L'étude de 2020 juge ses résultats compatibles avec cette idée, qui reste controversée et qu'elle ne démontre pas."
+    },
+    {
+      "heading": "Usages et pressions humaines",
+      "refs": [
+        "source-41c21f9a053bfe03063366ea"
+      ],
+      "text": "Dans les savanes africaines, la plupart des communautés tirent leurs moyens d'existence des ressources proches, d'après EBSCO. Le bois sert à construire, à faire du feu et à produire du charbon. L'encyclopédie juge ces prélèvements d'arbres indigènes non durables. Elle signale aussi la chasse illégale, qui répond à la demande de villes voisines et de marchés étrangers, et le commerce de l'ivoire, qui menace les éléphants.\n\nL'extension des habitations et des cultures empiète sur des aires protégées et coupe des couloirs de migration. Les espaces où vit la faune sauvage risquent alors de devenir des îlots isolés. Les conflits avec des éleveurs ont contribué au déclin de lycaons et de guépards, jusqu'à leur disparition dans certaines zones. Les contacts entre bêtes sauvages et domestiques peuvent en outre propager des maladies comme la rage, qui touchent aussi les humains.\n\nLa situation n'est pas la même partout. Dans les savanes australiennes, les peuples aborigènes possèdent de longue date des savoirs sur la gestion des terres. L'élevage, longtemps principale base économique, y côtoie la conservation de la nature, le tourisme, les mines et l'horticulture."
+    },
+    {
+      "heading": "La progression des arbustes et des arbres",
+      "refs": [
+        "source-55c03c84fd539104a5e5bc9c",
+        "source-6e34a1bc1227272675a18f57"
+      ],
+      "text": "Une savane peut se transformer sans être défrichée, lorsque les ligneux gagnent sur l'herbe. L'étude de Nature Communications de 2018 a mesuré ce phénomène par satellite en Afrique subsaharienne entre 1986 et 2016, dans l'ensemble des milieux non forestiers et non cultivés, dont les savanes. La couverture ligneuse y a augmenté de 8 % en bilan net. Elle a progressé de façon significative sur 7,5 millions de kilomètres carrés, soit 55 % de la surface étudiée, et reculé sur 2,2 millions, soit 16 %. Des pertes ont touché notamment des parties du Sahel, l'Afrique de l'Est et une grande partie de Madagascar.\n\nLes causes sont discutées. La synthèse d'Oecologia de 2017 tient la hausse du dioxyde de carbone dans l'air pour l'explication la plus plausible à grande échelle, car ce gaz peut aider les plantes à mieux utiliser l'eau ou à repousser après une perturbation. Ses auteurs présentent ce mécanisme comme une hypothèse à tester. Ils jugent peu probable que des changements locaux de pluie, de feu ou d'herbivores expliquent un phénomène d'ampleur continentale.\n\nL'étude de 2018 diverge sur le poids de ces causes. Dans son modèle, des facteurs autres que le dioxyde de carbone suffisent à expliquer 78 % des différences entre lieux. Elle attribue la progression des ligneux à la baisse des surfaces brûlées et à un climat plus chaud et plus humide. Elle donne un rôle prédominant aux changements locaux, ceux du feu, des herbivores et des perturbations humaines directes comme le déboisement. Elle admet toutefois que le dioxyde de carbone peut accroître le risque de progression des ligneux.\n\nCette progression pourrait stocker davantage de carbone, mais elle peut réduire les pâturages et nuire aux revenus ruraux. Les auteurs de 2018 estiment qu'une gestion locale du feu et des herbivores permettrait de la freiner. Leurs résultats ne valent pas pour les savanes des autres continents."
+    }
+  ],
+  "slug": "article-d0d77bdbdcc2cc77352c1435",
+  "sources": [
+    {
+      "edition": "web-66b23c112b59952d · 2026-12-27 · 595e17012c33d9dd1dac1bcc5db7d017cbcaab9358327cf373ec6dddc5cda1a6",
+      "id": "source-41c21f9a053bfe03063366ea",
+      "locator": "https://www.ebsco.com/research-starters/earth-and-atmospheric-sciences/tropical-savannas/",
+      "policy": {
+        "attribution": "Tropical savannas | Earth and Atmospheric Sciences | Research Starters | EBSCOhost · web-66b23c112b59952d · 2026-12-27 · 595e17012c33d9dd1dac1bcc5db7d017cbcaab9358327cf373ec6dddc5cda1a6",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Tropical savannas | Earth and Atmospheric Sciences | Research Starters | EBSCOhost · web-66b23c112b59952d · 2026-12-27 · 595e17012c33d9dd1dac1bcc5db7d017cbcaab9358327cf373ec6dddc5cda1a6",
+      "url": ""
+    },
+    {
+      "edition": "PMC5348564 · 2026-12-27 · 3b280e855605106d7ac39bc31d29785dbfa2c870c9b4f1c0634e7140fbfdb267",
+      "id": "source-6e34a1bc1227272675a18f57",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC5348564.1/PMC5348564.1.xml",
+      "policy": {
+        "attribution": "Determinants of woody encroachment and cover in African savannas · PMC5348564 · 2026-12-27 · 3b280e855605106d7ac39bc31d29785dbfa2c870c9b4f1c0634e7140fbfdb267",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Determinants of woody encroachment and cover in African savannas · PMC5348564 · 2026-12-27 · 3b280e855605106d7ac39bc31d29785dbfa2c870c9b4f1c0634e7140fbfdb267",
+      "url": ""
+    },
+    {
+      "edition": "PMC5995890 · 2026-12-27 · 27b6295be3768fa1d4161e9bbe63516f47ddf4667c5151d152441e32bcb598a5",
+      "id": "source-55c03c84fd539104a5e5bc9c",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC5995890.1/PMC5995890.1.xml",
+      "policy": {
+        "attribution": "Drivers of woody plant encroachment over Africa · PMC5995890 · 2026-12-27 · 27b6295be3768fa1d4161e9bbe63516f47ddf4667c5151d152441e32bcb598a5",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Drivers of woody plant encroachment over Africa · PMC5995890 · 2026-12-27 · 27b6295be3768fa1d4161e9bbe63516f47ddf4667c5151d152441e32bcb598a5",
+      "url": ""
+    },
+    {
+      "edition": "PMC7381606 · 2026-12-27 · 5041e35862817c5f69a4c84523cb892fc6ae214331613d3fbbd8f552cb515beb",
+      "id": "source-576dc027254f02575dda007c",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC7381606.1/PMC7381606.1.xml",
+      "policy": {
+        "attribution": "Savanna tree evolutionary ages inform the reconstruction of the paleoenvironment of our hominin ancestors · PMC7381606 · 2026-12-27 · 5041e35862817c5f69a4c84523cb892fc6ae214331613d3fbbd8f552cb515beb",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Savanna tree evolutionary ages inform the reconstruction of the paleoenvironment of our hominin ancestors · PMC7381606 · 2026-12-27 · 5041e35862817c5f69a4c84523cb892fc6ae214331613d3fbbd8f552cb515beb",
+      "url": ""
+    }
+  ],
+  "title": "Savane",
+  "type": "Article"
+}

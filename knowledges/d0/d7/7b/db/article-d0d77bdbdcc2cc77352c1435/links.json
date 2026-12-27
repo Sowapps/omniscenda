@@ -1,0 +1,49 @@
+{
+  "texts": {
+    "934a19fb42580da9ace53f63d6420b0a30bac565aa794b9a8d99dbde1a13fcb6": [
+      [
+        259,
+        273,
+        "article-487d8733af44692245f15270"
+      ]
+    ]
+  },
+  "refused": {
+    "c8a92801814c3855807709a9585f6a100a0ee2dac0443b7054490928eff03afd": [
+      [
+        100,
+        111,
+        "article-0fd8c78cb3275b0949081d5e"
+      ]
+    ],
+    "f77d000bc45cf25e9be162015693fdf25bde358ba7fd039c8718536ea7ef7a2f": [
+      [
+        710,
+        716,
+        "article-8d1de5039ca81e917114e264"
+      ]
+    ],
+    "5d4fcd450de2118325c1c01152358ea5eafdf65a87112d8cf1bf692f532ff1f8": [
+      [
+        43,
+        54,
+        "article-0fd8c78cb3275b0949081d5e"
+      ]
+    ],
+    "a6fbed04a81ecc66836a0274b3170e6c59af9868c9686911264b0745d74a28c8": [
+      [
+        108,
+        114,
+        "article-8d1de5039ca81e917114e264"
+      ]
+    ]
+  },
+  "names": {
+    "title": "Savane",
+    "proper": false,
+    "forms": [
+      "Savane",
+      "savanes"
+    ]
+  }
+}
