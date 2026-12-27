@@ -2003,6 +2003,16 @@
       ]
     ],
     [
+      "url",
+      "article-29363043df3c92a80c5bc667",
+      "article-29363043df3c92a80c5bc667.json",
+      [
+        "article",
+        "history",
+        "versions"
+      ]
+    ],
+    [
       "utf-8",
       "article-3a30e7b01697bff36a735c69",
       "article-3a30e7b01697bff36a735c69.json",
@@ -2202,6 +2212,7 @@
     "article-2779ba04709ff2f58da3665d": "techniques/ascenseurs",
     "article-291dce50e1397f7a8ce378eb": "techniques/instruments",
     "article-292941d9f6883d00a23e7184": "mathematiques/geometrie",
+    "article-29363043df3c92a80c5bc667": "web/technologies",
     "article-2c7ccce4aad2355108bc1d4e": "arts/peinture",
     "article-2c8507ed364ba7ebcffc9834": "physique/optique",
     "article-2d1bb4484356b25106230ee3": "climat/observations",
