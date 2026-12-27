@@ -1,0 +1,34 @@
+{
+  "texts": {
+    "308a7d2aeeebf997790546310fc9e73c2a6fdfe6647aba80f708792a2a634f52": [
+      [
+        109,
+        121,
+        "article-18b4f5d933e6965817dedc18"
+      ]
+    ],
+    "b1764fb068cb584106147d03055f10818d9857df6e5c6dedb94325f7597165d6": [
+      [
+        579,
+        587,
+        "article-91f9e39064e22793cb226e1b"
+      ]
+    ]
+  },
+  "refused": {
+    "fff815daee0750ad784f9664c4f85b5c4a0a42a297cee1019c68b994d24b6f23": [
+      [
+        820,
+        828,
+        "article-5de570dd7ee9a22e97a244f3"
+      ]
+    ]
+  },
+  "names": {
+    "title": "Épistémologie",
+    "proper": false,
+    "forms": [
+      "Épistémologie"
+    ]
+  }
+}
