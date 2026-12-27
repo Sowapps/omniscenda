@@ -1,0 +1,19 @@
+{
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "informatique/langages",
+  "alias": "typescript",
+  "filename": "article-3e8b292365131ae1eaa42695.json",
+  "order": [
+    "article",
+    "history",
+    "versions"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "39c651c6afa4f4791b169cf508e24c3e9937a384d0507304d8bd252f29436be4",
+    "layout.json": "7fbef961ad679764f596c7f761571282ffafb2d7bef410c519607b5a8158668d",
+    "record.json": "8cfabd85925eba1b050f713ff042920742878d5d63f0b846245323619fb419e1"
+  }
+}
