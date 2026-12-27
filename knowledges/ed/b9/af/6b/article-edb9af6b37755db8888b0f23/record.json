@@ -1,0 +1,198 @@
+{
+  "allowed": true,
+  "facts": [],
+  "id": "article-edb9af6b37755db8888b0f23",
+  "kind": "subject",
+  "lang": "fr",
+  "lead": "Une table de hachage est une structure de données informatique qui associe des clés à des valeurs, comme un annuaire associe un nom à un numéro. Elle repose sur un tableau et sur une fonction de hachage, c'est-à-dire un calcul qui transforme chaque clé en un nombre. Ce nombre sert à déterminer la case du tableau où chercher la donnée, ce qui évite en général de parcourir tout l'ensemble. En moyenne, le temps d'accès ne dépend pas du nombre d'éléments, à condition que la fonction répartisse bien les clés et que la table soit assez grande ou puisse s'agrandir. Dans le pire des cas, en revanche, la recherche peut obliger à examiner tous les éléments. Deux clés différentes peuvent en effet conduire à la même case : c'est une collision, et la manière de la traiter distingue les grandes familles de tables. L'idée paraît remonter à une note interne d'IBM rédigée en 1953 par Hans Peter Luhn. De nombreux langages de programmation s'appuient sur cette structure pour leurs dictionnaires, qui associent des clés à des valeurs.",
+  "leadRefs": [
+    "source-a8d3731fb48d778341cebad7",
+    "source-37bc79eba34ae7b6d3d24799",
+    "source-923c266b2926a3729c570c27",
+    "source-f5431825990713a240539140"
+  ],
+  "policy": {
+    "attribution": "Table de hachage",
+    "export": true,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "relations": [],
+  "revision": 1,
+  "sections": [
+    {
+      "heading": "De la clé à la case",
+      "refs": [
+        "source-f5431825990713a240539140",
+        "source-37bc79eba34ae7b6d3d24799",
+        "source-a8d3731fb48d778341cebad7",
+        "source-bea093505ba72b595c47502a"
+      ],
+      "text": "La clé est l'information dont on part, par exemple un mot ou un numéro d'étudiant. La fonction de hachage en tire un nombre entier, appelé valeur de hachage. La même clé donne toujours le même nombre, ce qui permet de retrouver plus tard ce qui a été rangé.\n\nCe nombre est souvent bien plus grand que la table. On le ramène donc à une position valable en le divisant par le nombre de cases et en gardant le reste. Il faut ensuite comparer la clé cherchée à celle qui se trouve dans la case, car une autre clé peut avoir abouti au même endroit.\n\nUne bonne fonction répartit les clés de façon aussi uniforme que possible. Si elle les regroupe, certaines zones se chargent et les recherches s'allongent. Elle doit aussi être rapide, puisqu'elle est appelée à chaque ajout, recherche ou suppression. Pour un texte, beaucoup de fonctions lisent tous les caractères : le calcul prend alors un temps qui croît avec la longueur de la clé, même si l'accès à la case est immédiat.\n\nLes fonctions de hachage ont aussi des usages en dehors de ces tables, notamment en cryptographie. Le présent article ne traite que de leur rôle dans le rangement et la recherche de données."
+    },
+    {
+      "heading": "Les débuts chez IBM",
+      "refs": [
+        "source-923c266b2926a3729c570c27",
+        "source-bea093505ba72b595c47502a",
+        "source-f5431825990713a240539140"
+      ],
+      "text": "Le dictionnaire d'algorithmes hébergé par le NIST, l'institut américain des normes et de la technologie, cite l'informaticien Donald Knuth, pour qui l'idée semble venir de Hans Peter Luhn, auteur d'une note interne d'IBM en janvier 1953. Luhn y proposait de répartir les informations dans des « seaux » numérotés afin d'accélérer les recherches.\n\nLa revue IEEE Spectrum illustre sa méthode avec le numéro de téléphone 314-159-2652. On groupe les chiffres par paires : 31, 41, 59, 26 et 52. On additionne les deux chiffres de chaque paire, ce qui donne 4, 5, 14, 8 et 7, puis on ne garde que le dernier chiffre de chaque somme. Le numéro et le nom correspondant vont dans le seau 45487. Pour les retrouver, il suffit de refaire le calcul et d'examiner ce seau, même s'il contient plusieurs fiches.\n\nSelon le blog officiel du langage Go, la note prévoyait une liste pour accueillir les éléments supplémentaires d'un seau déjà occupé. Le même texte attribue à Gene Amdahl, Elaine McGraw et Arthur Samuel le premier emploi, en 1954, d'une autre solution, lors de la programmation de l'IBM 701 : placer le nouvel élément dans le seau vide suivant. W. Wesley Peterson a formalisé et publié cette idée en 1957. Ces deux approches correspondent au chaînage et à l'adressage ouvert."
+    },
+    {
+      "heading": "Gérer les collisions",
+      "refs": [
+        "source-a8d3731fb48d778341cebad7",
+        "source-f5431825990713a240539140",
+        "source-37bc79eba34ae7b6d3d24799",
+        "source-923c266b2926a3729c570c27"
+      ],
+      "text": "Les collisions surviennent bien avant que la table soit pleine. Le site de vulgarisation Techno-Science en donne un exemple : même avec une répartition uniforme, une table de 1 million de cases a 95 % de chances d'en connaître une avant de contenir 2500 éléments.\n\nLe chaînage associe à chaque case une liste des éléments qui y aboutissent. Une fois la case trouvée, on parcourt cette liste. La suppression est simple et les performances se dégradent moins vite quand la table se remplit.\n\nL'adressage ouvert garde tous les éléments dans le tableau lui-même. Si la case voulue est prise, on en examine d'autres dans un ordre déterminé, appelé séquence de sondage, jusqu'à trouver une place libre. La variante la plus simple, le sondage linéaire, avance case par case et revient au début une fois la fin atteinte. Son défaut est la formation de longs groupes de cases occupées, qu'il faut ensuite traverser.\n\nLa suppression y est délicate. Vider simplement une case pourrait interrompre trop tôt la recherche d'un élément rangé plus loin. Une solution consiste à marquer la case comme supprimée : un ajout peut la réutiliser, mais une recherche continue au-delà. Si ces marques deviennent trop nombreuses, elles ralentissent les recherches et l'on peut reconstruire la table.\n\nLe dictionnaire du NIST distingue une troisième famille, qui réserve une zone spéciale aux éléments en surplus. Il mentionne aussi le hachage parfait, qui évite toute collision, mais dont la fonction peut être longue à construire."
+    },
+    {
+      "heading": "Remplissage et agrandissement",
+      "refs": [
+        "source-f5431825990713a240539140",
+        "source-a8d3731fb48d778341cebad7"
+      ],
+      "text": "Le facteur de charge mesure le remplissage. En adressage ouvert, c'est la proportion de cases occupées. Plus elle augmente, plus il faut en moyenne sonder de cases avant d'en trouver une libre. S'il n'en reste qu'une, un ajout peut obliger à parcourir tout le tableau.\n\nLes tables ouvertes s'agrandissent donc avant d'être pleines. Le blog officiel du langage Go situe le seuil habituel entre 70 et 90 % ; Techno-Science indique plutôt une limite générale de 80 %. Ce sont des ordres de grandeur, et non une règle commune à toutes les tables. Le choix est un compromis : un seuil élevé économise la mémoire, un seuil bas raccourcit les sondages.\n\nL'agrandissement consiste souvent à doubler le tableau, puis à y replacer tous les éléments. La plupart des ajouts restent très rapides, mais celui qui déclenche l'opération peut être long. Dans l'exemple donné par le blog de Go, faire passer une table de 1 à 2 gigaoctets impose de recopier 1 gigaoctet de données."
+    },
+    {
+      "heading": "Rapidité et limites",
+      "refs": [
+        "source-37bc79eba34ae7b6d3d24799",
+        "source-a8d3731fb48d778341cebad7"
+      ],
+      "text": "Les informaticiens décrivent la durée d'une opération selon la quantité de données, notée n. Pour une table de hachage, l'ajout et la recherche prennent en moyenne un temps dit constant, noté O(1) : il n'augmente pas avec n. Cela ne signifie pas que l'opération est instantanée, ni que chaque recherche dure autant que les autres. Avec le chaînage, cette moyenne suppose que chaque liste ne contienne qu'un petit nombre d'éléments.\n\nDans le pire des cas, le temps devient proportionnel à n, ce que l'on note O(n). C'est ce qui arrive si toutes les clés aboutissent à la même case. Un cours de l'université Stanford souligne qu'une bonne fonction n'exclut pas ce scénario, mais qu'il est très peu probable avec des clés ordinaires.\n\nLa table a une autre limite : elle ne range pas les clés dans l'ordre. Elle convient donc mal à qui veut les parcourir par ordre alphabétique ou croissant. Les arbres équilibrés, des structures ramifiées qui conservent cet ordre, sont alors plus adaptés. Leur temps d'accès est généralement plus long et croît lentement, comme le logarithme de n."
+    },
+    {
+      "heading": "Des collisions provoquées",
+      "refs": [
+        "source-72a6222c00af255d8c977e80",
+        "source-37bc79eba34ae7b6d3d24799"
+      ],
+      "text": "Le pire des cas n'est pas toujours dû au hasard. Une personne malveillante peut choisir des clés qui tombent toutes au même endroit. La table perd alors son avantage, et le service qui l'utilise risque d'être ralenti au point de ne plus répondre : on parle d'attaque par déni de service.\n\nUne parade consiste à faire dépendre la fonction de hachage d'une valeur secrète, afin que l'attaquant ne puisse pas prévoir les cases. Encore faut-il que ce secret ne puisse pas être déduit. Une proposition technique publiée par le projet Python, rédigée avant la sortie de Python 3.4 et consacrée à un algorithme de hachage sûr et interchangeable, jugeait insuffisante la protection alors en place dans CPython, l'interpréteur dont elle traite. Elle recommandait d'adopter SipHash, une fonction à clé secrète conçue par Jean-Philippe Aumasson et Daniel J. Bernstein pour être à la fois rapide et sûre. Elle précisait qu'au moment de sa rédaction, aucune attaque concrète contre un service fondé sur Python n'avait encore été observée. Ces deux constats portent sur le Python de cette époque et ne permettent pas de juger ses versions ultérieures. La proposition citait aussi Ruby, Perl et Rust parmi les utilisateurs de SipHash."
+    },
+    {
+      "heading": "Des améliorations récentes",
+      "refs": [
+        "source-f5431825990713a240539140",
+        "source-4b446fbd14d3031bf0420c20"
+      ],
+      "text": "La structure continue d'évoluer. En 2017, des ingénieurs de Google ont présenté les « Swiss Tables », une forme d'adressage ouvert dont le code a été ouvert en 2018. Dans la version décrite par le blog de Go, les cases sont réunies par groupes de 8. Un petit bloc de contrôle garde pour chaque case occupée 7 bits de la valeur de hachage. Le programme peut ainsi repérer d'un coup, dans tout le groupe, les cases susceptibles de contenir la clé, puis ne comparer que celles-là.\n\nLe langage Go a repris ce principe dans sa version 1.24. Il découpe chaque dictionnaire en tables d'au plus 1024 entrées, ce qui limite la durée d'un agrandissement. Ses développeurs annoncent des opérations jusqu'à 60 % plus rapides que dans la version 1.23 lors de tests isolés, avec des reculs dans certains cas. Sur des applications complètes, le gain moyen de temps de calcul n'est que d'environ 1,5 %.\n\nLa théorie progresse aussi. En 1985, l'informaticien Yao supposait que, dans les tables ouvertes où chaque élément prend la première place libre de sa séquence, le nombre moyen de sondages de l'insertion la plus défavorable ne pouvait guère descendre sous l'inverse de la part de cases vides. Un article diffusé sur arXiv, « Optimal Bounds for Open Addressing Without Reordering », affirme démontrer le contraire : avec sa méthode, ce nombre croît bien plus lentement quand la table se remplit. Ce résultat mathématique porte sur des tables que l'on remplit sans rien supprimer. Il ne mesure pas un gain de vitesse dans des logiciels courants."
+    }
+  ],
+  "slug": "article-edb9af6b37755db8888b0f23",
+  "sources": [
+    {
+      "edition": "web-9d218b81a702afe2 · 2026-12-27 · cb6541087a063ef2fe12d88a67c9e48367ac51821ebda23f0d18f718c47f6aae",
+      "id": "source-a8d3731fb48d778341cebad7",
+      "locator": "https://www.techno-science.net/fr/definitions/table-de-hachage",
+      "policy": {
+        "attribution": "Table de hachage · web-9d218b81a702afe2 · 2026-12-27 · cb6541087a063ef2fe12d88a67c9e48367ac51821ebda23f0d18f718c47f6aae",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Table de hachage · web-9d218b81a702afe2 · 2026-12-27 · cb6541087a063ef2fe12d88a67c9e48367ac51821ebda23f0d18f718c47f6aae",
+      "url": ""
+    },
+    {
+      "edition": "web-127227311a3ac6a3 · 2026-12-27 · 77c79c4c47c8a2b1b90a08494a2a9f8d2573f0ec93e2962b329c23d4b8cde219",
+      "id": "source-37bc79eba34ae7b6d3d24799",
+      "locator": "https://web.stanford.edu/class/archive/cs/cs106b/cs106b.1242/lectures/25-hashing/",
+      "policy": {
+        "attribution": "CS106B Hashing · web-127227311a3ac6a3 · 2026-12-27 · 77c79c4c47c8a2b1b90a08494a2a9f8d2573f0ec93e2962b329c23d4b8cde219",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "CS106B Hashing · web-127227311a3ac6a3 · 2026-12-27 · 77c79c4c47c8a2b1b90a08494a2a9f8d2573f0ec93e2962b329c23d4b8cde219",
+      "url": ""
+    },
+    {
+      "edition": "web-670191014d0333b8 · 2026-12-27 · e1ea63dbe0e5859f984d3e07c09ac331a942d6c39ced8be22a946aa8ec73ac46",
+      "id": "source-923c266b2926a3729c570c27",
+      "locator": "https://xlinux.nist.gov/dads//HTML/hashtab.html",
+      "policy": {
+        "attribution": "hash table · web-670191014d0333b8 · 2026-12-27 · e1ea63dbe0e5859f984d3e07c09ac331a942d6c39ced8be22a946aa8ec73ac46",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "hash table · web-670191014d0333b8 · 2026-12-27 · e1ea63dbe0e5859f984d3e07c09ac331a942d6c39ced8be22a946aa8ec73ac46",
+      "url": ""
+    },
+    {
+      "edition": "web-6adc315458f2c47e · 2026-12-27 · 463de9eb6892953b169c210e9f872506d25e9547420bb57caceb53ef638b7573",
+      "id": "source-f5431825990713a240539140",
+      "locator": "https://go.dev/blog/swisstable",
+      "policy": {
+        "attribution": "Faster Go maps with Swiss Tables - The Go Programming Language · web-6adc315458f2c47e · 2026-12-27 · 463de9eb6892953b169c210e9f872506d25e9547420bb57caceb53ef638b7573",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Faster Go maps with Swiss Tables - The Go Programming Language · web-6adc315458f2c47e · 2026-12-27 · 463de9eb6892953b169c210e9f872506d25e9547420bb57caceb53ef638b7573",
+      "url": ""
+    },
+    {
+      "edition": "web-c5a6249e784a765c · 2026-12-27 · ab9ccdfe2a869be3acd932f43ac71deeb5fa379ead86065cf64b61fedcdaef44",
+      "id": "source-bea093505ba72b595c47502a",
+      "locator": "https://spectrum.ieee.org/hans-peter-luhn-and-the-birth-of-the-hashing-algorithm",
+      "policy": {
+        "attribution": "Hans Peter Luhn and the Birth of the Hashing Algorithm - IEEE Spectrum · web-c5a6249e784a765c · 2026-12-27 · ab9ccdfe2a869be3acd932f43ac71deeb5fa379ead86065cf64b61fedcdaef44",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Hans Peter Luhn and the Birth of the Hashing Algorithm - IEEE Spectrum · web-c5a6249e784a765c · 2026-12-27 · ab9ccdfe2a869be3acd932f43ac71deeb5fa379ead86065cf64b61fedcdaef44",
+      "url": ""
+    },
+    {
+      "edition": "web-02b1c7bf743078ea · 2026-12-27 · 2bc9d31ed30923d9358a062882bbf3e5a7388db362a6fa8e01d476c608371cf9",
+      "id": "source-72a6222c00af255d8c977e80",
+      "locator": "https://peps.python.org/pep-0456/",
+      "policy": {
+        "attribution": "PEP 456 – Secure and interchangeable hash algorithm | peps.python.org · web-02b1c7bf743078ea · 2026-12-27 · 2bc9d31ed30923d9358a062882bbf3e5a7388db362a6fa8e01d476c608371cf9",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "PEP 456 – Secure and interchangeable hash algorithm | peps.python.org · web-02b1c7bf743078ea · 2026-12-27 · 2bc9d31ed30923d9358a062882bbf3e5a7388db362a6fa8e01d476c608371cf9",
+      "url": ""
+    },
+    {
+      "edition": "web-e103aa1ea519d853 · 2026-12-27 · f2326c94d74dfa793be5472d2e8f7ed1883231b8c14286a92d25359986aafc44",
+      "id": "source-4b446fbd14d3031bf0420c20",
+      "locator": "https://ar5iv.labs.arxiv.org/html/2501.02305",
+      "policy": {
+        "attribution": "[2501.02305] Optimal Bounds for Open Addressing Without Reordering · web-e103aa1ea519d853 · 2026-12-27 · f2326c94d74dfa793be5472d2e8f7ed1883231b8c14286a92d25359986aafc44",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "[2501.02305] Optimal Bounds for Open Addressing Without Reordering · web-e103aa1ea519d853 · 2026-12-27 · f2326c94d74dfa793be5472d2e8f7ed1883231b8c14286a92d25359986aafc44",
+      "url": ""
+    }
+  ],
+  "title": "Table de hachage",
+  "type": "Article"
+}
