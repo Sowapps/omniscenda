@@ -1,0 +1,22 @@
+{
+  "clinical": true,
+  "meaning": "Ensemble des habitudes et des choix d'alimentation d'une personne ou d'une population humaine, étudié en nutrition.",
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "alimentation/nutrition",
+  "alias": "regime-alimentaire",
+  "filename": "article-5df9fc9c414e0b408e0f3283.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "8026e937d90ee8fb9dc928a54a5545f7fa5308c67c495442f5f65bc1a29fc199",
+    "layout.json": "bd132a0c4cec47d553db471c0dc6454594598a4bc3566f3c1ec2ca402e4d5b67",
+    "links.json": "6d64dd271d764ae904dc5932af6fd866fa2b0398a81b456eb68e94b59631e787",
+    "record.json": "121b37cfa28f6cd608ff8503186939f50eb1d6c7f88d749dbcfdc861a73ffc13"
+  }
+}
