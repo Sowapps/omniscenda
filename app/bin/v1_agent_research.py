@@ -505,7 +505,7 @@ def answer_schema(*, deferred=True):
                sources=many(obj(source=TEXT, assessment=TEXT, role=TEXT)), limits=many(TEXT), unsafe=TEXT, **gaps)
 
 
-def assignment(original, title, clinical=None, recover=None, completion_reason=None):
+def assignment(original, title, clinical=None, recover=None, completion_reason=None, meaning=None):
     from v1_deferred import AUTHOR
     from v1_rules import self_review, writing_rules
     import v1_clinical
@@ -531,6 +531,10 @@ def assignment(original, title, clinical=None, recover=None, completion_reason=N
                      "The lead extends the existing introduction by a space. Add one or two informative "
                      "sentences. Add three to five sections, which follow the existing sections. ")
         subject = dict(original=original)
+    if meaning:
+        objective = ("Several subjects can share this title. meaning states the only one to treat: search, open works and write about that "
+                     "subject alone, and never bring in a homonym. ") + objective
+        subject["meaning"] = meaning
     task = (
         "You own discovery, selection and authorship. Choose and submit public HTTPS HTML URLs "
         "of your choice to os_read. Explore beyond any index. Native web search if available and "
@@ -939,7 +943,7 @@ def acquire(study, team, config, *, preview=False, check=False, invoke=None, edi
             "Dedicated one-turn general commission required.", 409)
     original = incumbent(team, study.identity) if study.identity["target"]["revision"] else None
     require(digest(original) == state.get("authorizedOriginal",digest(original)), "Edition changed.", 409)
-    prompt, schema = assignment(original, study.identity["title"], state.get("clinical"), state.get("recover"), state.get("completionReason"))
+    prompt, schema = assignment(original, study.identity["title"], state.get("clinical"), state.get("recover"), state.get("completionReason"), state.get("meaning"))
     _request(prompt, schema, "provider-default", "medium", 600)
     if preview:
         return dict(inputBytes=len(prompt.encode()), tools=[spec["name"] for spec in TOOLS],

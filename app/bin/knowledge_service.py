@@ -28,6 +28,7 @@ from v1_core import Context, Problem, connect  # noqa: E402
 import host_room  # noqa: E402
 import study_run  # noqa: E402
 import v1_titles as titles  # noqa: E402
+from v1_subjects import CHECKED, Choose  # noqa: E402
 
 PULSE = 30        # Seconds between two looks at the schedule.
 RECEIVE = 3600    # Seconds between two receptions.
@@ -43,12 +44,13 @@ FAULTS = (Refused, Problem, OSError, ValueError, KeyError, sqlite3.Error)
 
 
 class Service:
-    def __init__(self, home, *, exchange=None, acquire=None, probe=None, clock=time.time, room=host_room.refusal, link=None):
+    def __init__(self, home, *, exchange=None, acquire=None, probe=None, clock=time.time, room=host_room.refusal, link=None, survey=None):
         self.home, self.clock = Path(home), clock
         self.exchange = exchange or Exchange(home, say=self.say)
         self.acquire = acquire or self.start
         self.probe = probe or self.check
-        self.room, self.link = room, link or self.start_links
+        self.room, self.link, self.survey = room, link or self.start_links, survey or self.start_survey
+        self.surveyed = (None, 0)  # The edition whose subjects are all checked, and when it was looked at.
         self.probed = self.launched = 0
         self.linked = (None, 0)    # The edition whose links are all judged, and when it was looked at.
         self.working, self.closing, self.lock = {}, threading.Event(), threading.RLock()
@@ -188,8 +190,12 @@ class Service:
         adopt()
         with tempfile.TemporaryFile("w+") as log:
             hidden = ("OS_KNOWLEDGE_KEY", "OS_KNOWLEDGE_REMOTE")
-            completion = ["--complete", "--request", row["id"], "--target", row["target"]] if row.get("complete") else []
-            child = self.launch([sys.executable, "-IB", str(BIN / "title_acquisition.py"), "--home", str(self.home), *completion, "--", row["title"]], cwd=BIN.parent,
+            asked = ["--complete", "--request", row["id"], "--target", row["target"]] if row.get("complete") else ["--meaning=" + row["meaning"]] if row.get("meaning") else []
+            command = ["title_acquisition.py", "--home", str(self.home), *asked, "--", row["title"]]
+            if row.get("move"):
+                command = ["knowledge_subjects.py", "--home", str(self.home), "--move", row["target"], "--revision", str(row["edition"]),
+                           *(f"--{name}={row['move'][name]}" for name in ("title", "group", "meaning"))]
+            child = self.launch([sys.executable, "-IB", str(BIN / command[0]), *command[1:]], cwd=BIN.parent,
                              stdout=log, stderr=sp.STDOUT, env={k: v for k, v in os.environ.items() if k not in hidden} | {"OS_PRIVATE_HOME": str(self.home)})
             self.follow(child, stopped)
             if stopped() and child.returncode:
@@ -202,6 +208,8 @@ class Service:
         if done:
             return json.loads(done.removeprefix("ACQUIRED "))
         last = (lines or ["no answer"])[-1]
+        if last.startswith("CHOOSE "):
+            raise Choose(json.loads(last.removeprefix("CHOOSE ")))
         # Only an explicit answer refuses a title. A writer that was killed or that failed goes on later from what it kept, within the same allowance.
         if last.startswith("NOT ACQUIRED "):
             raise Refused(last.split(": ", 1)[-1])
@@ -227,16 +235,42 @@ class Service:
 
     def start_links(self):
         """The links are judged in their own process too. What is not judged now waits for the next look."""
+        return self.apart("knowledge_links.py", "LINKS ")
+
+    def start_survey(self):
+        return self.apart("knowledge_subjects.py", "SUBJECTS ")
+
+    def apart(self, program, mark):
         with tempfile.TemporaryFile("w+") as log:
             adopt()
-            child = self.launch([sys.executable, "-IB", str(BIN / "knowledge_links.py"), "--home", str(self.home)], cwd=BIN.parent, stdout=log, stderr=sp.STDOUT,
+            child = self.launch([sys.executable, "-IB", str(BIN / program), "--home", str(self.home)], cwd=BIN.parent, stdout=log, stderr=sp.STDOUT,
                              env={k: v for k, v in os.environ.items() if k not in ("OS_KNOWLEDGE_KEY", "OS_KNOWLEDGE_REMOTE")})
             self.follow(child)
             log.seek(0)
             last = ([line for line in log.read().splitlines() if line.strip()] or ["no answer"])[-1]
-        if not last.startswith("LINKS "):
-            raise Later(f"links: {last}")
-        return json.loads(last.removeprefix("LINKS "))
+        if not last.startswith(mark):
+            raise Later(f"{program}: {last}")
+        return json.loads(last.removeprefix(mark))
+
+    def step_survey(self):
+        """Check once that each published text treats the subject of its title. A doubt becomes a question on the page of the requests."""
+        edition, now = self.exchange.current().name, self.clock()
+        if self.working or not self.model["available"] or self.surveyed[0] == edition or now - self.surveyed[1] < (LINKING if self.surveyed[0] is None else 0):
+            return False
+        self.surveyed = (None, now)
+        try:
+            found = self.survey()
+            for row in found["doubts"]:
+                self.store(lambda ctx, row=row: titles.doubt(ctx, row))
+            path = self.home / CHECKED
+            # The questions are kept first. A cut in between asks again and never loses a doubt.
+            write(path, json.dumps((json.loads(path.read_bytes()) if path.exists() else {}) | found["seen"]).encode())
+        except FAULTS as reason:
+            self.say(f"subjects wait: {reason}")
+            return False
+        self.say(f"subjects: {found['asked']} questions, {found['tokens']} tokens, {len(found['doubts'])} doubts, {found['left']} left")
+        self.surveyed = (self.exchange.current().name if not found["left"] else None, now if not found["left"] else 0)
+        return bool(found["left"])
 
     def step_link(self):
         """After the deliveries, never before them: a text is readable without its links."""
@@ -314,6 +348,10 @@ class Service:
         self.say(f"acquires {row['title']}")
         try:
             done = self.acquire(row)
+        except Choose as question:
+            self.close(row["id"], status="choice", choices=question.choices, reason="")
+            self.pulse()
+            return True
         except FAULTS as reason:
             if isinstance(reason, Refused) and not isinstance(reason, Later):
                 return self.refuse(row, reason)
@@ -342,7 +380,7 @@ def main():
     service = Service(args.home)
     with service.alone(args.role), contextlib.ExitStack() as last:
         last.callback(service.close_all)
-        steps = [service.step_exchange] if args.role == "exchange" else [service.step_write if args.once else service.step_writes, service.step_link]
+        steps = [service.step_exchange] if args.role == "exchange" else [service.step_write if args.once else service.step_writes, service.step_link, service.step_survey]
         steps += [service.step_exchange] if args.role == "both" else []
         while True:
             busy = False

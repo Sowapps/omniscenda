@@ -2,6 +2,8 @@
 
 ## Links kept apart from the text
 
+The operator approved on 27 December 2026 the plan that tells homonyms apart, after « DOM », asked for the Web, gave the French overseas departments. The [target](../specifications/target/homonyms.md) keeps their words. A title is a name, so OS states its subject before it writes and compares the text with it before it publishes. A silent guess was rejected: an unclear title waits for a choice. Correcting a misplaced text by itself was rejected too: OS reports a doubt and a person decides.
+
 The operator approved on 27 December 2026 the plan that links the knowledges, completes a published one and lets OS run alone on the forge. The [target](../specifications/target/links.md) keeps their words. A link is a position beside the text, so that no accepted word changes and no new revision is needed. Writing the links inside the texts was rejected, because each new knowledge would revise all those that name it. A fixed number of simultaneous writings was rejected by the operator.
 
 ## Knowledges travel apart from the code · 27 December 2026

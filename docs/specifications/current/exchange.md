@@ -18,7 +18,7 @@ An accepted knowledge gets a local commit at once. Fields and files that this ap
 
 ## Acquiring by title
 
-K01, K02 and K03 list, launch or schedule, and stop acquisitions asked by their title. The screen is `/admin/knowledges`. It says first whether anything can start, then takes the titles and an optional time, then shows the progress, with a known refusal explained in the language of the reader, and the exchanges last. The schedule belongs to the project: whoever holds the operation sees and drives every row. A named supervisor can receive the three operations. Nothing in a request names a source, a claim or a plan. This is the only way to acquire a knowledge, on the forge as in production. The former commands `scripts/dev/revise.py` and `acquire.py` start nothing and send here.
+K01, K02 and K03 list, launch or schedule, and stop acquisitions asked by their title. K04 answers when [a title has several meanings](homonyms.md). The screen is `/admin/knowledges`. It says first whether anything can start, then takes the titles and an optional time, then shows the progress, with a known refusal explained in the language of the reader, and the exchanges last. The schedule belongs to the project: whoever holds the operation sees and drives every row. A named supervisor can receive the four operations. Nothing in a request names a source, a claim or a plan. This is the only way to acquire a knowledge, on the forge as in production. The former commands `scripts/dev/revise.py` and `acquire.py` start nothing and send here.
 
 [knowledge_service.py](../../../app/bin/knowledge_service.py) runs as two separate processes. `exchange` alone holds the GitHub key. It receives every hour and when a title asks for it, and sends at the end of a series, after 10 knowledges or 30 minutes. `write` alone holds the login of the model. It runs one title at a time. Each role accepts one process. The page shows whether the writer runs, whether the model client is available, and the last exchange.
 
@@ -28,7 +28,7 @@ Without the writer or the model, the titles wait and nothing starts. A title is 
 
 ## Completing a published knowledge
 
-K02 accepts `complete: true` with one exact title and the same optional start time. The title must identify one readable published edition. With `complete` omitted or false, a matching published title is refused before it queues and the response offers completion. K01 returns the current marks in `toComplete`. The screen shows six marked titles at a time before expanding the list. Only an explicit « Compléter » queues the work, including when a typed title already exists.
+K02 accepts `complete: true` with one exact title and the same optional start time. The title must identify one readable published edition. With `complete` omitted or false, a matching published title is refused before it queues and the response offers completion, unless `meaning` says that another subject is asked. K01 returns the current marks in `toComplete`. The screen shows six marked titles at a time before expanding the list. Only an explicit « Compléter » queues the work, including when a typed title already exists.
 
 The study keeps the published identity, revision and group. It reuses the recorded clinical level, with the title and group rules for releases without that field. The current editorial study supports French originals. The study keeps a private copy of the exact catalogue used for the original and the handoff. It receives the reason for the mark and up to 40 statements with figures missing from the current edition. Those statements are leads for research and independent review. The study receives the same fifteen minutes and 1,500,000 tokens as a new knowledge, with the additional clinical opinion when required.
 
@@ -53,9 +53,9 @@ In the [container definition](../../../docker/compose.yaml) both processes belon
 
 ## Several writings, chosen by OS
 
-[The service](../../../app/bin/knowledge_service.py) follows each writing apart. One always begins when a title waits. Another one joins it after a minute if [the host and the quota](../../../app/bin/host_room.py) allow it: a load under the number of processors, 900 MiB free, a disk that holds nobody up more than a quarter of the time, and 5 percent of the shortest quota window for each writing at work. No setting holds a number. A stop or a cut closes one writing with everything that it started and leaves the others. The sign of life counts the writings at work.
+[The service](../../../app/bin/knowledge_service.py) follows each writing apart. One always begins when a title waits. Another one joins it after a minute if [the host and the quota](../../../app/bin/host_room.py) allow it: a load under half of the processors, 900 MiB free, a disk that holds nobody up more than a quarter of the time, and 5 percent of the shortest quota window for each writing at work. No setting holds a number. A stop or a cut closes one writing with everything that it started and leaves the others. The sign of life counts the writings at work.
 
-A title outside the programme also receives its other names. They are published with it and compared with the names of the published knowledges before any cost, and again at the acceptance, so that one subject asked under two names gives one knowledge even when both are written together.
+A title also receives its other names. They are published with it and compared with the names of the published knowledges before the writing, and again at the acceptance, so that one subject asked under two names gives one knowledge even when both are written together.
 
 When nothing is at work any more, the service looks for [links](links.md) in the present edition. An edition already read is not read again, and a missing quota leaves the links for later.
 

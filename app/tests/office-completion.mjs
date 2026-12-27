@@ -19,7 +19,10 @@ try {
     const mobile = viewport.width < 500;
     const page = await browser.newPage({viewport, isMobile:mobile, hasTouch:mobile, serviceWorkers:"block", locale:"fr-FR"});
     const posted = [];
-    const requests = [{id:"refused", revision:2, status:"refused", title:"Réfraction", complete:true, reason:"a reader would lose something, figure 12"}];
+    const requests = [{id:"refused", revision:2, status:"refused", title:"Réfraction", complete:true, reason:"a reader would lose something, figure 12"},
+      {id:"java", revision:3, status:"choice", title:"Java", at:10, choices:[{meaning:"Un langage de programmation."}, {meaning:"Une île d’Indonésie."}]},
+      {id:"dom", revision:1, status:"choice", title:"DOM", at:10, about:"article-1", choices:[{title:"Département d’outre-mer", meaning:"Une collectivité française.", group:"lieux/regions",
+        place:"Lieux / Régions"}, {keep:true}]}];
     const unexpected = [];
     const errors = [];
     page.on("pageerror", error => errors.push(error.message));
@@ -29,7 +32,7 @@ try {
       if (url.origin === origin) {
         if (path === "/admin/knowledges") return route.fulfill({contentType:"text/html", body:html});
         if (path === "/office/views.json") return route.fulfill({json:{views, operations, public:false}});
-        if (path === operations.O01.route.split(" ")[1]) return route.fulfill({json:{founder:true, actions:["K01", "K02", "K03"]}});
+        if (path === operations.O01.route.split(" ")[1]) return route.fulfill({json:{founder:true, actions:["K01", "K02", "K03", "K04"]}});
         if (path === "/v1/title-acquisitions") {
           if (route.request().method() === "GET") {
             return route.fulfill({json:{items:requests, toComplete:marks, now:10, service:{running:true, model:true}}});
@@ -42,6 +45,13 @@ try {
           const item = {id:`demand-${requests.length}`, title:data.title, revision:1, at:data.at ?? 10, complete:true, status:"queued"};
           requests.push(item);
           return route.fulfill({json:{items:[item]}});
+        }
+        const chosen = path.match(/^\/v1\/title-acquisitions\/(\w+)\/choices$/);
+        if (chosen) {
+          const item = requests.find(row => row.id === chosen[1]);
+          posted.push(route.request().postDataJSON());
+          Object.assign(item, {status:"queued", revision:item.revision + 1});
+          return route.fulfill({json:item});
         }
         if (/^\/office\/(?:office|knowledges)\.(?:js|css)$/.test(path) || path === "/omniscenda.svg") {
           const contentType = path.endsWith(".js") ? "text/javascript" : path.endsWith(".css") ? "text/css" : "image/svg+xml";
@@ -79,6 +89,19 @@ try {
     await page.getByText("Complément · En attente", {exact:true}).nth(1).waitFor();
     assert.deepEqual(posted[2], {title:"XML", complete:true});
     assert.equal(await marked.getByRole("button", {name:"Demande en cours · XML"}).isDisabled(), true);
+    await page.getByText("Plusieurs sujets portent ce titre. Lequel voulez-vous ?", {exact:true}).waitFor();
+    const words = page.getByLabel("Un autre sujet, en quelques mots");
+    await words.fill("la danse");
+    await page.getByRole("button", {name:"Choisir ce sujet"}).click();
+    await words.waitFor({state:"detached"});
+    assert.deepEqual([posted[3].meaning, posted[3].choice], ["la danse", undefined]);
+    await page.getByText("Cette fiche semble traiter un autre sujet que celui de son titre. Une collectivité française.", {exact:true}).waitFor();
+    const rename = page.getByRole("button", {name:"Renommer en « Département d’outre-mer » et ranger dans Lieux / Régions"});
+    assert.ok((await rename.boundingBox()).height >= 44);
+    assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), viewport.width);
+    await rename.click();
+    await rename.waitFor({state:"detached"});
+    assert.equal(posted[4].choice, 1);
     assert.deepEqual(unexpected, []);
     assert.deepEqual(errors, []);
     await page.close();

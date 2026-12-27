@@ -1,7 +1,8 @@
 """Ask OS on the forge for knowledges, and see what it does. OS writes, reads, publishes, links and sends by itself.
 
-python3 -IB scripts/dev/knowledges.py ask "Title" ["Other"] | start | stop | status
-`ask` adds titles to the queue of OS and starts it when it rests. `start` changes nothing when OS already runs.
+python3 -IB scripts/dev/knowledges.py ask "Title" ["Other"] | complete "Title" ["Other"] | choose REQUEST NUMBER-OR-WORDS | start | stop | status
+`ask` adds titles to the queue of OS and starts it when it rests. `complete` asks for more text in published ones. `choose` tells OS which
+subject a title means: `status` shows the request and its numbered meanings. `start` changes nothing when OS already runs.
 `stop` cuts the writings where they stand. They go on at the next start.
 """
 import argparse
@@ -98,21 +99,37 @@ def status():
     for row in data["items"]:
         when = time.strftime("%H:%M", time.localtime(row["updated"] if row["status"] not in ("queued",) else row["at"]))
         lines.append(f"{row['status']:9} {when} {row['title']}" + (f" | {row['seconds']} s, {row['tokens']:,} tokens" if row.get("tokens") else "") + (f" | {row['reason']}" if row.get("reason") else ""))
+        if row["status"] == "choice":
+            lines.append("          " + row["id"])
+            lines += [f"          {n}. " + ("keep it as it is" if choice.get("keep") else f"{choice['title']} [{choice['place']}]: {choice['meaning']}" if row.get("about") else choice["meaning"])
+                      for n, choice in enumerate(row["choices"], 1)]
     return "\n".join(lines)
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument("action", choices=("ask", "start", "stop", "status", "resume"))
+    parser.add_argument("action", choices=("ask", "complete", "choose", "start", "stop", "status", "resume"))
     parser.add_argument("titles", nargs="*")
     args = parser.parse_args()
-    if bool(args.titles) != (args.action == "ask"):
-        parser.error("only ask takes titles, and it needs one")
+    if bool(args.titles) != (args.action in ("ask", "complete", "choose")) or args.action == "choose" and len(args.titles) != 2:
+        parser.error("ask and complete need titles, choose needs a request and an answer, the others take nothing")
     os.umask(0o077)
     if args.action == "ask":
         prepared()
         for first in range(0, len(args.titles), 24):
             print("asked", ", ".join(row["title"] for row in call("K02", titles=args.titles[first:first + 24])["items"]))
+        print(start())
+    elif args.action == "complete":
+        for title in args.titles:
+            print("asked", call("K02", title=title, complete=True)["items"][0]["title"])
+        print(start())
+    elif args.action == "choose":
+        key, answer = args.titles
+        row = next((row for row in call("K01")["items"] if row["id"] == key), None)
+        if row is None:
+            sys.exit("No such request. Read status.")
+        done = call("K04", id=key, revision=row["revision"], **(dict(choice=int(answer)) if answer.isdigit() else dict(meaning=answer)))
+        print(done["status"], done["title"])
         print(start())
     elif args.action == "resume":
         # After a cut of the host or of the supervisor. An OS that was stopped on purpose, or never used, rests.

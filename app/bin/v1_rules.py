@@ -20,6 +20,7 @@ READING = {
     "R7": "The French is natural, precise and understandable. Each heading announces its section.",
 }
 REVISION = {"R8": "The addition agrees with the original edition and does not repeat it."}
+SUBJECT = {"R11": "The text treats the subject stated in meaning, and no homonym of its title."}
 CLINICAL = {
     "R9": "The text informs and never gives personal advice or reassurance about a symptom.",
     "R10": "Every threshold, grade, delay, dose, indication, test choice or conduct is stated by a recognized source, with its source, year and population.",
@@ -41,7 +42,7 @@ TEXT = ("P1", "P2", "P3", "P4", "P5", "P6")  # What an author can correct.
 
 def reading(view, original):
     """The rules a reader must answer for this text."""
-    return {**READING, **(REVISION if original is not None else {}), **(CLINICAL if view.get("clinical") else {})}
+    return {**READING, **(REVISION if original is not None else {}), **(CLINICAL if view.get("clinical") else {}), **(SUBJECT if view.get("meaning") else {})}
 
 
 def writing_rules(view, original):

@@ -1,0 +1,27 @@
+# Homonyms
+
+The [target](../target/homonyms.md) keeps the requests of the operator and what remains.
+
+## The subject of a title
+
+[One question](../../../app/bin/v1_subjects.py) lists the subjects that French readers look for under a title, each stated in one sentence with a short qualifier, its other names and whether it touches health. The answer is kept beside the study and never asked twice. A precision given with K02 decides. Without it, the place of the title in the programme decides. Without a place, only a meaning that nearly every reader expects is taken.
+
+When nothing decides, the request takes the status `choice`. It holds its title, uses no place at work and shows its meanings in `/admin/knowledges`. K04 answers with the number of a meaning or a free precision, and the request returns to the queue. `scripts/dev/knowledges.py choose` does the same on the forge.
+
+## The writing
+
+The sentence is bound to the study before its first draft, like the clinical rules. The author receives it. Rule R11 asks each reader whether the text treats it. Before the publication, a separate question compares the finished text with the sentence. Two opinions are needed to refuse. The refused text stays in its study, unpublished, and the reason names the subject that it treats. The sentence is stored in `meaning`, a field of `exchange.json`, and in `meanings.json` of an edition. A study begun before this rule is compared with its place in the programme.
+
+## Two subjects with one name
+
+Published knowledges that bear the title, or one of the other names of the subject, are compared by a model before any writing and again before the publication. A doubt counts as the same subject. Another subject gives a new knowledge, with the qualifier in its title when the name itself is taken. A knowledge published between the last comparison and the publication sends the accepted text back for one more comparison, out of the lock. The former rule refused every second title inside one domain.
+
+## The published knowledges
+
+When nothing is at work, [the service](../../../app/bin/knowledge_service.py) checks by groups of twenty the knowledges that state no subject. A doubt goes to a second opinion on the whole text. A confirmed one becomes a request in the status `choice`, with a proposed title and place or the choice to keep the knowledge as it is. Each knowledge is checked once in each instance.
+
+[An accepted correction](../../../app/bin/knowledge_subjects.py) publishes a new edition whose text, sources, image, layout and links are the same, under the right title and place. The former edition becomes a version. The address in the branch stays. The freed title can be asked again.
+
+## Limits
+
+The search of the site finds two homonyms by their titles and texts. The page that lists several meanings still appears only for identical titles.
