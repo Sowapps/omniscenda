@@ -1,6 +1,42 @@
 {
-  "texts": {},
-  "refused": {},
+  "texts": {
+    "b43a6899e31d724e3b760c0d784761cfaba5f5c429b61624436f51f93bda77aa": [
+      [
+        92,
+        95,
+        "article-796be60418ed22a7d6db8fa0"
+      ],
+      [
+        108,
+        114,
+        "article-c7c4646ec597ee4642225135"
+      ],
+      [
+        138,
+        145,
+        "article-076d35a96c70eaf127425d4d"
+      ],
+      [
+        245,
+        248,
+        "article-549c66a012cfbe374e15e956"
+      ],
+      [
+        1033,
+        1043,
+        "article-725f4b428c55c3520ec52d19"
+      ]
+    ]
+  },
+  "refused": {
+    "b43a6899e31d724e3b760c0d784761cfaba5f5c429b61624436f51f93bda77aa": [
+      [
+        604,
+        607,
+        "article-549c66a012cfbe374e15e956"
+      ]
+    ]
+  },
   "names": {
     "title": "Transcriptomique",
     "proper": false,
