@@ -14,7 +14,7 @@ Dans l’exemple d’une réponse contenant une image [JPEG](../../../../../b1/3
 
 ## Ouverture de la connexion
 
-Lorsque la connexion est protégée par TLS, le choix de HTTP/2 se fait pendant la négociation TLS, par le mécanisme ALPN de sélection du protocole applicatif. Sur une connexion TCP non chiffrée, un client qui sait déjà que le serveur accepte HTTP/2 peut lui envoyer directement le préambule de connexion, qui permet au serveur de reconnaître le protocole. 〔3〕
+Lorsque la connexion est protégée par [TLS](../../../../../0d/fc/92/ac/article-0dfc92aca02920fc93b90f67/README.md), le choix de HTTP/2 se fait pendant la négociation TLS, par le mécanisme ALPN de sélection du protocole applicatif. Sur une connexion TCP non chiffrée, un client qui sait déjà que le serveur accepte HTTP/2 peut lui envoyer directement le préambule de connexion, qui permet au serveur de reconnaître le protocole. 〔3〕
 
 ## Contrôle de flux
 

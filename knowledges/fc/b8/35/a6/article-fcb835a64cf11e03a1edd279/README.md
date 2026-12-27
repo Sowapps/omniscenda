@@ -2,7 +2,7 @@
 
 [Catalogue](../../../../../README.md) · [Informatique](../../../../../navigation/informatique/README.md) · [Formats](../../../../../navigation/informatique/formats.md)
 
-SVG utilise le langage de balisage [XML](../../../../../1d/45/73/00/article-1d457300c940afb3bdbdc407/README.md) pour décrire des graphiques en deux dimensions. Une même composition peut réunir des formes vectorielles, du texte et des images matricielles incorporées. Le sigle signifie Scalable Vector Graphics, soit « graphiques vectoriels redimensionnables ». Ce format a été adopté en 2001 comme recommandation du World Wide Web Consortium (W3C), l’organisation qui élabore des normes pour le [Web](../../../../../ff/ba/b4/fd/article-ffbab4fdc5c21d34b15fc5a1/README.md), et peut servir à des dessins fixes comme à des documents animés ou interactifs. 〔1, 2, 3, 4〕
+SVG utilise le langage de balisage [XML](../../../../../1d/45/73/00/article-1d457300c940afb3bdbdc407/README.md) pour décrire des graphiques en deux dimensions. Une même composition peut réunir des formes vectorielles, du texte et des images matricielles incorporées. Le sigle signifie Scalable Vector Graphics, soit « graphiques vectoriels redimensionnables ». Ce format a été adopté en 2001 comme recommandation du [World Wide Web Consortium](../../../../../98/ca/de/58/article-98cade58155cd017710310bf/README.md) (W3C), l’organisation qui élabore des normes pour le [Web](../../../../../ff/ba/b4/fd/article-ffbab4fdc5c21d34b15fc5a1/README.md), et peut servir à des dessins fixes comme à des documents animés ou interactifs. 〔1, 2, 3, 4〕
 
 ## Géométrie et styles
 

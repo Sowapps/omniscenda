@@ -2,7 +2,7 @@
 
 [Catalogue](../../../../../README.md) · [Web](../../../../../navigation/web/README.md) · [Organismes](../../../../../navigation/web/organismes.md)
 
-Le World Wide Web Consortium, ou W3C, est une organisation internationale à but non lucratif qui élabore des normes techniques ouvertes pour le Web. Fondé en 1994 par Tim Berners-Lee, l'inventeur du Web, il réunit des organisations membres, un personnel permanent et des contributeurs du public. Ses normes, appelées « recommandations », portent notamment sur HTML, le langage qui structure les pages, et sur CSS, qui en règle la présentation. Le consortium annonçait plus de 400 organisations membres en janvier 2023, lorsqu'il est devenu une entité juridique autonome, constituée aux États-Unis. 〔1, 2, 3, 4〕
+Le World Wide Web Consortium, ou W3C, est une organisation internationale à but non lucratif qui élabore des normes techniques ouvertes pour le [Web](../../../../../ff/ba/b4/fd/article-ffbab4fdc5c21d34b15fc5a1/README.md). Fondé en 1994 par Tim Berners-Lee, l'inventeur du Web, il réunit des organisations membres, un personnel permanent et des contributeurs du public. Ses normes, appelées « recommandations », portent notamment sur [HTML](../../../../../fb/a7/32/14/article-fba73214e60ba237adbf99cd/README.md), le langage qui structure les pages, et sur [CSS](../../../../../77/f3/56/d2/article-77f356d21011ed66427eda33/README.md), qui en règle la présentation. Le consortium annonçait plus de 400 organisations membres en janvier 2023, lorsqu'il est devenu une entité juridique autonome, constituée aux États-Unis. 〔1, 2, 3, 4〕
 
 ## Mission et domaines couverts
 

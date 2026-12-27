@@ -2,7 +2,7 @@
 
 [Catalogue](../../../../../README.md) · [Informatique](../../../../../navigation/informatique/README.md) · [Encodages](../../../../../navigation/informatique/encodages.md)
 
-UTF-8 code chaque valeur scalaire [Unicode](../../../../../50/ff/6f/92/article-50ff6f923c6c6d89ec460c52/README.md) sur un à quatre octets. Les valeurs de zéro à 127 gardent le même octet qu’en ASCII. Il peut représenter l’ensemble des caractères d’Unicode, le répertoire qui attribue un numéro à chaque caractère. Le W3C, organisme qui élabore des normes pour le [Web](../../../../../ff/ba/b4/fd/article-ffbab4fdc5c21d34b15fc5a1/README.md), recommande vivement aux auteurs de pages de n’employer que cet encodage. 〔1, 2, 3〕
+UTF-8 code chaque valeur scalaire [Unicode](../../../../../50/ff/6f/92/article-50ff6f923c6c6d89ec460c52/README.md) sur un à quatre octets. Les valeurs de zéro à 127 gardent le même octet qu’en ASCII. Il peut représenter l’ensemble des caractères d’Unicode, le répertoire qui attribue un numéro à chaque caractère. Le [W3C](../../../../../98/ca/de/58/article-98cade58155cd017710310bf/README.md), organisme qui élabore des normes pour le [Web](../../../../../ff/ba/b4/fd/article-ffbab4fdc5c21d34b15fc5a1/README.md), recommande vivement aux auteurs de pages de n’employer que cet encodage. 〔1, 2, 3〕
 
 ## Structure des suites
 

@@ -6,7 +6,7 @@ La RFC 9000 définit le cœur de QUIC version 1, un protocole de transport dont 
 
 ## Périmètre de la version 1
 
-Cette version respecte les propriétés communes aux versions de QUIC définies dans la RFC 8999. La RFC 9001 décrit l’intégration de TLS, tandis que la RFC 9002 traite de la détection des pertes et du contrôle de congestion. 〔1, 2〕
+Cette version respecte les propriétés communes aux versions de QUIC définies dans la RFC 8999. La RFC 9001 décrit l’intégration de [TLS](../../../../../0d/fc/92/ac/article-0dfc92aca02920fc93b90f67/README.md), tandis que la RFC 9002 traite de la détection des pertes et du contrôle de congestion. 〔1, 2〕
 
 ## Continuité lors d’un changement de chemin
 
