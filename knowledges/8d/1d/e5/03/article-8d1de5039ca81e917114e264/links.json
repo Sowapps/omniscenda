@@ -1,0 +1,28 @@
+{
+  "texts": {
+    "00c156e26e9d760b6d7fcfc85532ab2091f0d00e3724581ae224cb7179fa4194": [
+      [
+        231,
+        239,
+        "article-05c45d5f7aed146846c59d1d"
+      ]
+    ]
+  },
+  "refused": {
+    "00c156e26e9d760b6d7fcfc85532ab2091f0d00e3724581ae224cb7179fa4194": [
+      [
+        286,
+        291,
+        "article-73f6587bf3db0c986127be53"
+      ]
+    ]
+  },
+  "names": {
+    "title": "Nature (revue)",
+    "proper": true,
+    "forms": [
+      "Nature",
+      "revue Nature"
+    ]
+  }
+}
