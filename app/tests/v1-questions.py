@@ -168,7 +168,13 @@ class Questions(unittest.TestCase):
                 self.call("K05", id=key, revision=found["revision"], writings=writings)
         with self.assertRaises(Problem):
             self.call("K05", MEMBER, id=key, revision=found["revision"], writings=[1])
+        # The operation alone is not the right to launch, and its receipt holds nothing private.
+        row = self.call("O03", FOUNDER, kind="agent", supervisor=True, identityRef="chooser", fingerprint=fingerprint("77" * 32))
+        self.call("O07", FOUNDER, principal=row["id"], actions=["K01", "K05"], ceiling=10, expires=int(time.time()) + 3600)
+        with self.assertRaisesRegex(Problem, "right to launch"):
+            self.call("K05", "77" * 32, id=key, revision=found["revision"], writings=[1])
         found = self.call("K05", id=key, revision=found["revision"], writings=[2])
+        self.assertEqual(set(found), {"id", "revision", "status"})
         self.assertEqual((found["status"], [row["title"] for row in self.call("K01")["items"]]), ("writing", ["Protocole 2"]))
 
     def test_without_the_right_nothing_is_written(self):
@@ -216,6 +222,29 @@ class Questions(unittest.TestCase):
         self.call("A22", id=key, revision=1, reason="title", action="clarify", payload=dict(text="Osmose", locale="fr"))
         row = self.call("A21", id=key)
         self.assertEqual((row["state"], row["question"]), ("satisfied", None))
+
+    def test_the_words_of_the_question_never_reach_the_queue(self):
+        words = "Pourquoi mon voisin Paul boit-il du thé vert le matin ?"
+        key = self.ask(words)
+        copy = dict(kind="question", message="", points=[point("missing", need=words, title="Thé vert", meaning="Le thé vert est une boisson.", lacks=words)])
+        model = Model(copy, copy)
+        self.follow(key, model)
+        self.assertIn("neutral words", model.seen[1]["remark"])
+        with closing(connect(self.home, readonly=True)) as db:
+            rows = [text for (text,) in db.execute("SELECT content FROM records WHERE kind=?", (v1_titles.KIND,))]
+        self.assertEqual((len(rows), "Paul" in rows[0]), (1, False))
+        for text, wrong in (("La différence entre TCP et UDP.", False), ("Quelle est la différence entre TCP et UDP", True)):
+            self.assertEqual(questions.copied(text, "Quelle est la différence entre TCP et UDP ?"), wrong)
+
+    def test_a_knowledge_withdrawn_between_two_readings_blocks_nothing(self):
+        key = self.ask()
+        plan = dict(kind="question", message="", points=[point("existing", knowledge=1, passages=["1.1"]), point("missing", title="QUIC", meaning="Un protocole de transport.")])
+        self.follow(key, Model(plan, answers=[said("L'eau passe.", "1.1")], checks=[dict(faults=[], covered=[1])]))
+        self.end("QUIC", article="article-quic")
+        self.pages[0] = record("article-quic", "QUIC", "QUIC transporte des données.")
+        found = self.follow(key, Model(answers=[said("QUIC transporte des données.", "1.1")], checks=[dict(faults=[], covered=[1])]))
+        self.assertEqual((found["status"], [p["state"] for p in found["points"]]), ("partial", ["missing", "existing"]))
+        self.assertEqual(found["answer"]["proof"][0]["passages"][0]["link"]["title"], "QUIC")
 
     def test_a_personal_word_never_reaches_the_queue(self):
         key = self.ask("J'ai mal, est-ce grave ?")

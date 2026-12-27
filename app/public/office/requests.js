@@ -58,7 +58,7 @@ export async function render(ui) {
     failed:t("Lecture interrompue","Reading interrupted"), stopped:t("Arrêtée","Stopped")
   };
   const moving = status => ["queued", "reading", "writing"].includes(status);
-  const mayLaunch = actor?.founder === true || actor?.actions?.includes("K05");
+  const mayLaunch = actor?.founder === true || ["K02", "K05"].every(op => actor?.actions?.includes(op));
   const reader = found => el("a", {href:found.url}, found.title);
   const separated = nodes => nodes.flatMap((node, index) => index ? [" · ", node] : [node]);
 
@@ -99,6 +99,9 @@ export async function render(ui) {
         // The same knowledges are named once, under the last paragraph that rests on them.
         part.sources.length && (!parts[index + 1] || from(parts[index + 1]) !== from(part))
           ? el("p", {class:"question-sources"}, t("D’après : ","From: "), ...separated(part.sources.map(reader))) : null))));
+      if (question.answer.proof?.length) node.append(el("details", {}, el("summary", {}, t("Voir les passages utilisés","See the passages used")),
+        ...question.answer.proof.map(row => el("div", {class:"question-proof"}, el("p", {}, row.text), row.passages.map(part => el("blockquote", {}, el("p", {}, part.text),
+          el("footer", {}, reader(part.link), part.section ? ` · ${part.section}` : null)))))));
     } else {
       const shown = question.points.flatMap(point => point.passages);
       if (shown.length && !moving(question.status)) node.append(el("p", {}, t("Aucune réponse rédigée n’a passé les contrôles. Voici les passages utiles.",
@@ -320,7 +323,7 @@ export async function render(ui) {
       }, 10000);
     }
     const choiceGroups = new Map();
-    for (const choice of submissionClosed("A22") || row.question ? [] : row.choices || []) {
+    for (const choice of submissionClosed("A22") || row.question?.answer ? [] : row.choices || []) {
       if (!choiceGroups.has(choice.question)) {
         const group = el("fieldset", {}, el("legend", {}, choice.query));
         choiceGroups.set(choice.question, group);

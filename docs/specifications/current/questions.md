@@ -10,14 +10,14 @@ A request created or clarified with A19 or A22 in the general domain, that the s
 | --- | --- |
 | queued, reading | It waits for a role of the model, or one reads it |
 | writing | Its writings are in the queue of titles. What exists is already answered |
-| choice | More than three writings, or an author without the right to launch. K05 starts those chosen, or none |
+| choice | More than three writings, or an author without the right to launch. K05, with the right to launch, starts those chosen or none |
 | answered, partial | The end. A partial one names what is missing |
 | unclear, declined | Nothing was written. The page gives the reason and takes a clearer wording |
 | failed, stopped | Five faults of the host or of the model, or a withdrawal |
 
 ## The three roles
 
-The program ranks the published knowledges by the rare words that they share with the question, names first. The **documentalist** receives the best passages of the first eight and returns up to six points. An article that it calls incomplete, or a published one that bears a title it calls missing, is shown whole and the question is asked again, once. The program refuses a passage that does not exist. A subject, a title or a point to cover that speaks in the first person, or holds an address or a long number, is dropped.
+The program ranks the published knowledges by the rare words that they share with the question, names first. The **documentalist** receives the best passages of the first eight and returns up to six points. An article that it calls incomplete, or a published one that bears a title it calls missing, is shown whole and the question is asked again, once. The program refuses a passage that does not exist. A subject, a title or a point to cover that speaks in the first person, holds an address or a long number, or repeats the question or eight of its words in a row, is asked again once, then dropped.
 
 The **answer writer** receives the knowledges concerned, whole up to 60,000 characters, and returns sentences that each name their passages. The program refuses a sentence without an existing passage, a figure that these passages do not hold, an address, and more than fourteen sentences. The **answer checker** compares each sentence with its passages and says which points are really explained. One correction is allowed, and it also serves to explain a point left aside, before any writing starts. After it the page shows the passages alone. An answer that explains no point is not shown either: the page says what is missing.
 
@@ -31,10 +31,10 @@ When every writing has ended, the answer is written again on all the points. A k
 
 ## Reading the answer
 
-A21 and the review queue return `question`: the answer with its knowledges, the points, the writings and those proposed. The addresses and the editions come from the reader projection at that moment. The answer is marked when a knowledge has changed since, and leaves the page when one is no longer readable. On the forge, `scripts/dev/knowledges.py question`, `answer` and `allow` do the same.
+A21 and the review queue return `question`: the answer with its knowledges and the passages of each sentence, the points, the writings and those proposed. The addresses and the editions come from the reader projection at that moment. The answer is marked when a knowledge has changed since, and leaves the page when one is no longer readable. On the forge, `scripts/dev/knowledges.py question`, `answer` and `allow` do the same.
 
 A person without the right to launch asks five questions a day. A new wording counts as one.
 
 ## Limits
 
-The ranking reads every published knowledge at each question. The check of private words is a filter of a few forms, beside the instruction given to the documentalist. It cannot recognize every private detail. English editions are not searched.
+The ranking reads every published knowledge at each question. The check of private words is a filter of a few forms, beside the instruction given to the documentalist. It cannot recognize every private detail, such as a name written in other words. English editions are not searched.

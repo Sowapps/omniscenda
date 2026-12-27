@@ -166,15 +166,17 @@ def defects(paragraphs, index):
 
 def documentalist(question, library, invoke, usage):
     """The points of the question with their state. An incomplete article, or one published under the title called missing, is read whole before that is believed."""
-    keys, whole = library.near(question), []
+    keys, whole, remark = library.near(question), [], {}
     for last in (False, True):
         rows, index = library.shown(question, keys, whole)
-        reply = invoke(canonical(dict(task=DOCUMENTALIST, question=question, articles=rows)), PLAN, "provider-default", "medium", 240, usage=usage, telemetry={})
+        reply = invoke(canonical(dict(task=DOCUMENTALIST, question=question, articles=rows, **remark)), PLAN, "provider-default", "medium", 240, usage=usage, telemetry={})
         if reply["kind"] != "question":
             return dict(kind=reply["kind"], message=sentence(reply["message"]) or "")
-        points = [settled(row, keys, index, library) for row in reply["points"][:POINTS]]
+        points = [settled(row, keys, index, library, question) for row in reply["points"][:POINTS]]
+        if any(copied(row[name], question) for row in reply["points"][:POINTS] if row["state"] != "existing" for name in ("lacks", "title", "meaning")):
+            remark = dict(remark="Your former texts lacks, title or meaning repeated the question. State them in your own neutral words.")
         unread = [key for row in points for key in ([row["id"]] if row["state"] == "incomplete" else library.called(row["title"]) if row["state"] == "missing" else []) if key not in whole]
-        if last or not unread:
+        if last or not unread and not remark:
             break
         whole = list(dict.fromkeys(unread))[:4]
         keys = list(dict.fromkeys([*whole, *keys]))[:NEAR]
@@ -182,26 +184,35 @@ def documentalist(question, library, invoke, usage):
     return dict(kind="question", points=points) if points else dict(kind="unclear", message="")
 
 
-def settled(row, keys, index, library):
+def settled(row, keys, index, library, question):
     """One point as the program accepts it. A passage that does not exist proves nothing."""
     key = keys[row["knowledge"] - 1] if 1 <= row["knowledge"] <= len(keys) else None
     cited = [name for name in row["passages"] if name in index]
-    point = dict(need=neutral(row["need"]) or "", state="", passages=[dict(index[name]) for name in cited[:BEST]])
+    point = dict(need=sentence(row["need"]) or "", state="", passages=[dict(index[name]) for name in cited[:BEST]])
     if row["state"] == "existing" and cited:
         return point | dict(state="existing", id=key if key in {index[n]["id"] for n in cited} else index[cited[0]]["id"])
     if row["state"] in ("existing", "incomplete") and key:
-        lacks = neutral(row["lacks"]) or neutral(row["need"])
+        lacks = neutral(row["lacks"], question) or neutral(row["need"], question)
         return point | (dict(state="incomplete", id=key, title=library.records[key]["title"], lacks=lacks) if lacks else {})
-    title, meaning = " ".join(row["title"].split()).rstrip(" ?"), neutral(row["meaning"])
-    if row["state"] == "missing" and meaning and 0 < len(title) <= 120 and title.isprintable() and not PERSONAL.search(title):
-        return point | dict(state="missing", title=title, meaning=meaning, lacks=neutral(row["lacks"]) or point["need"])
+    title, meaning = " ".join(row["title"].split()).rstrip(" ?"), neutral(row["meaning"], question)
+    if row["state"] == "missing" and meaning and 0 < len(title) <= 120 and title.isprintable() and not PERSONAL.search(title) and not copied(title, question):
+        return point | dict(state="missing", title=title, meaning=meaning, lacks=neutral(row["lacks"], question) or neutral(row["need"], question) or meaning)
     return point
 
 
-def neutral(text):
-    """One sentence that can leave the private store, or None when it speaks of a person."""
+def copied(text, question):
+    """Whether a text repeats the question: all of it, or eight words in a row. Its subject can be named, its wording cannot."""
+    def flat(value):
+        return re.findall(r"\w+", "".join(c for c in unicodedata.normalize("NFKD", value.casefold()) if not unicodedata.combining(c)))
+    said, asked = f" {' '.join(flat(text))} ", flat(question)
+    size = min(8, len(asked))
+    return size > 3 and any(f" {' '.join(asked[n:n + size])} " in said for n in range(len(asked) - size + 1))
+
+
+def neutral(text, question):
+    """One sentence that can leave the private store, or None when it speaks of a person or repeats the question."""
     text = sentence(text)
-    return None if text is None or PERSONAL.search(text) else text
+    return None if text is None or PERSONAL.search(text) or copied(text, question) else text
 
 
 def answered(question, points, library, keys, invoke, usage):
@@ -223,7 +234,8 @@ def answered(question, points, library, keys, invoke, usage):
             covered = [n for n in opinion["covered"] if 1 <= n <= len(points)]
         if not faults:
             used = {index[name]["id"] for name in cited}
-            found = dict(paragraphs=[dict(text=" ".join(" ".join(row["text"].split()) for row in part["sentences"]),
+            found = dict(proof=[dict(text=" ".join(row["text"].split()), passages=[index[name] for name in dict.fromkeys(row["passages"])]) for row in sentences],
+                         paragraphs=[dict(text=" ".join(" ".join(row["text"].split()) for row in part["sentences"]),
                                          sources=list(dict.fromkeys(index[name]["id"] for row in part["sentences"] for name in row["passages"]))) for part in paragraphs],
                          editions={key: library.records[key]["revision"] for key in used})
             best = max(best, (found, covered), key=lambda pair: len(pair[1]) + bool(pair[0]))
@@ -250,13 +262,16 @@ def step(row, question, library, invoke, usage):
             point["state"] = "existing" if point["state"] == "existing" else "written"
             if point["state"] == "written":
                 point["id"] = next(iter([key for key in (row["delivered"].get(titles.plain(point["title"])), point.get("id")) if key in library.records] or library.called(point["title"])), None)
+    for point in points:
+        if point["state"] == "existing" and point["id"] not in library.records:
+            point.update(state="missing", passages=[])  # Its knowledge was withdrawn meanwhile.
     ready = [point for point in points if point["state"] in ("existing", "written") and point.get("id")]
     answer, covered = (answered(question, ready, library, [p["id"] for p in ready] + [part["id"] for p in ready for part in p["passages"]], invoke, usage) if ready else (None, []))
     for number, point in enumerate(ready, 1):
         point["covered"] = number in covered
         if answer and not point["covered"]:
             # The checker did not find it. What the knowledge lacks is asked to the ordinary completion.
-            point.update(state="incomplete", title=library.records[point["id"]]["title"], lacks=point.get("lacks") or point["need"])
+            point.update(state="incomplete", title=library.records[point["id"]]["title"], lacks=point.get("lacks") or neutral(point["need"], question) or library.records[point["id"]]["title"])
     if not covered:
         answer = None  # It explains no point. The reader learns more from what is missing.
     for point in points:
@@ -357,7 +372,7 @@ def settle(ctx, key, result, holder):
     last = row["stage"] == "review"
     if last:
         # A refused writing is not paid again. Only a knowledge just written, whose text still lacks the point, is completed once.
-        written = set(delivered(ctx, row).values())
+        written = {title["article"] for name in row["writings"] if (title := ctx.get(titles.KIND, name, optional=True)) and title["status"] == "delivered" and title.get("alone")}
         writings = [] if row["again"] or not row["launch"] else [made for made in writings if made.get("target") in written][:1]
         row["again"] = True
     if not writings:
@@ -388,14 +403,15 @@ def failed(ctx, key, reason, holder, counted=True):
 
 def approve(ctx, data):
     """A holder of the right to launch chooses among the writings shown. None of them ends the question with what exists."""
+    require(may_launch(ctx), "The right to launch acquisitions is required.", 403)
     row = ctx.get(KIND, data["id"])
     require(row["status"] == "choice", "This question waits for no choice.", 409)
     require(row["revision"] == data["revision"], "The question has changed. Read it again.", 409)
     wanted = data["writings"]
     require(isinstance(wanted, list) and all(type(n) is int and 1 <= n <= len(row["proposed"]) for n in wanted) and len(set(wanted)) == len(wanted), "Give the numbers of the writings to start.")
-    if not wanted:
-        return view(ctx, ctx.save(KIND, row["id"], dict(row, status="partial", proposed=[]), row["revision"]))
-    return view(ctx, ctx.save(KIND, row["id"], started(ctx, row, [row["proposed"][n - 1] for n in wanted]), row["revision"]))
+    row = started(ctx, row, [row["proposed"][n - 1] for n in wanted]) if wanted else dict(row, status="partial", proposed=[])
+    # The question and its answer belong to its author. The receipt says only what this choice did.
+    return {name: value for name, value in ctx.save(KIND, row["id"], row, row["revision"]).items() if name in ("id", "revision", "status")}
 
 
 def view(ctx, row, pages=None):
@@ -409,6 +425,9 @@ def view(ctx, row, pages=None):
         return page and dict(id=key, title=page["title"], url=page["url"])
     answer = row["answer"] and dict(paragraphs=[dict(text=part["text"], sources=[found for key in part["sources"] if (found := link(key))]) for part in row["answer"]["paragraphs"]],
                                     outdated=pages is not None and any(key not in read or read[key]["revision"] != revision for key, revision in row["answer"]["editions"].items()))
+    if answer:
+        answer["proof"] = [dict(text=row["text"], passages=[dict(text=part["text"], section=part["heading"], link=found) for part in row["passages"] if (found := link(part["id"]))])
+                           for row in row["answer"].get("proof", [])]
     # A knowledge withdrawn from the reader takes with it what was written from it.
     if answer and pages is not None and any(key not in read for key in row["answer"]["editions"]):
         answer = None
