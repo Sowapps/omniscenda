@@ -1,0 +1,271 @@
+{
+  "allowed": true,
+  "facts": [],
+  "id": "article-87ecf97e3ea8c39fad14ff2b",
+  "kind": "subject",
+  "lang": "fr",
+  "lead": "GitHub est une plateforme en ligne qui sert à héberger du code informatique, à en conserver l'historique et à le développer à plusieurs. Elle repose sur Git, un logiciel libre de gestion de versions, c'est-à-dire un outil qui enregistre les modifications successives de fichiers. GitHub y ajoute une interface graphique, la gestion des droits d'accès, le suivi des anomalies et des outils d'automatisation. Git et GitHub sont donc deux choses distinctes : le premier est un logiciel ouvert, le second un service propriétaire exploité par la société GitHub, Inc., dont le siège est à San Francisco.\n\nLancé en 2008, le service appartient à Microsoft depuis 2018. Il accueille aussi bien des projets de logiciels libres, visibles de tous, que des dépôts privés. Dans son bilan de 2025, l'entreprise annonçait plus de 180 millions de développeurs. Cette place centrale explique les débats qui l'entourent : dépendance envers un grand groupe, censure par des États, sanctions économiques et emploi du code public par l'intelligence artificielle.",
+  "leadRefs": [
+    "source-e98f21d850f01042764ba97b",
+    "source-55de6ed4d6587c3566424cbd",
+    "source-06b5ef8628b36ace592716a6",
+    "source-925bf724cf247ab16f62ba12",
+    "source-8525d85191f1b7d894fa150c",
+    "source-d34a80aa8f905d313ec38032",
+    "source-8e5bc7513a26aebf568a0d1e"
+  ],
+  "policy": {
+    "attribution": "GitHub",
+    "export": true,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "relations": [],
+  "revision": 1,
+  "sections": [
+    {
+      "heading": "Le principe de la collaboration",
+      "refs": [
+        "source-55de6ed4d6587c3566424cbd",
+        "source-e98f21d850f01042764ba97b"
+      ],
+      "text": "L'unité de base est le dépôt, un espace qui réunit les fichiers d'un projet et leur historique. Avec Git, chaque modification enregistrée, de la faute de frappe corrigée à la refonte complète, est suivie et identifiée de façon unique. Git est dit distribué : chaque copie locale à jour contient tout l'historique enregistré. Si le serveur de GitHub devient inaccessible, le travail peut donc continuer entre collaborateurs.\n\nPour travailler en parallèle, les développeurs créent des branches, des lignes de développement séparées au sein d'un même dépôt. Une personne extérieure au projet peut aussi en faire une bifurcation, ou « fork » : une copie complète placée sous son propre compte, qui garde un lien avec l'original. Elle y fait ses essais sans rien changer au projet de départ.\n\nPour proposer ensuite ses changements, elle ouvre une « pull request », une demande d'intégration. Les autres participants comparent l'ancien et le nouveau code, commentent et discutent. Les responsables du dépôt d'origine décident d'accepter ou non la contribution. Les « issues », des fiches de suivi, servent à signaler une erreur ou à demander une amélioration.\n\nCes échanges, auxquels s'ajoutent des abonnements et des fils d'activité, valent à GitHub d'être souvent décrit comme une plateforme de codage social. Tous n'en approuvent pas la forme : en 2012, Linus Torvalds, créateur de Git, louait la qualité de l'hébergement, mais jugeait les pull requests de GitHub inférieures au mécanisme prévu par Git."
+    },
+    {
+      "heading": "Des débuts indépendants",
+      "refs": [
+        "source-e98f21d850f01042764ba97b",
+        "source-b669f942d87c1e8704410db9",
+        "source-925bf724cf247ab16f62ba12"
+      ],
+      "text": "Selon Wikipédia, le développement a commencé le 19 octobre 2007. Le site a été lancé en avril 2008, après quelques mois de version d'essai, par Tom Preston-Werner, Chris Wanstrath, P. J. Hyett et Scott Chacon. Un an après le premier enregistrement de code, le blog de l'entreprise présentait ces quatre hommes comme ses salariés à plein temps. Il affirmait n'avoir reçu aucun capital extérieur et annonçait plus de 20 000 dépôts publics.\n\nL'année 2014 est marquée par une crise interne. La programmeuse Julie Ann Horvath accuse Tom Preston-Werner, alors directeur général, de harcèlement. L'entreprise commence par contester ces accusations. Chris Wanstrath indique ensuite qu'une enquête interne a conclu à un comportement inapproprié de Tom Preston-Werner dans ses fonctions, notamment une attitude conflictuelle et l'absence de prise en compte de plaintes. Celui-ci démissionne, et Chris Wanstrath prend la direction."
+    },
+    {
+      "heading": "Le passage sous le contrôle de Microsoft",
+      "refs": [
+        "source-0bae9c031c8701665070db35",
+        "source-e98f21d850f01042764ba97b",
+        "source-925bf724cf247ab16f62ba12",
+        "source-f3650746ad8ea849975cc1ec"
+      ],
+      "text": "Le 4 juin 2018, Microsoft annonce un accord pour acheter GitHub au prix de 7,5 milliards de dollars, payés en actions Microsoft. L'opération est conclue le 26 octobre 2018, après l'accord des autorités européennes. Nat Friedman, un dirigeant de Microsoft, prend alors la tête de GitHub.\n\nLe communiqué de Microsoft promettait que GitHub fonctionnerait de manière indépendante et que les développeurs garderaient le choix de leurs langages, outils et systèmes. Cette promesse répondait à un enjeu réel : TechCrunch relevait en 2018 de nombreuses réactions hostiles de développeurs, dont beaucoup se demandaient si la plateforme allait favoriser les produits de son nouveau propriétaire. Le même article citait deux concurrents vers lesquels ils pouvaient se tourner, GitLab et Bitbucket.\n\nEn août 2025, le directeur général Thomas Dohmke, en poste depuis 2021, annonce son départ, avec une transition jusqu'à la fin de l'année. Microsoft rattache en même temps GitHub à CoreAI, sa division chargée de l'intelligence artificielle. Le média GeekWire estimait alors que GitHub avait jusque-là fonctionné en grande partie de façon autonome, mais que son sort était de plus en plus lié à celui de sa maison mère."
+    },
+    {
+      "heading": "Services et accès gratuit",
+      "refs": [
+        "source-e98f21d850f01042764ba97b",
+        "source-55de6ed4d6587c3566424cbd",
+        "source-8e5bc7513a26aebf568a0d1e"
+      ],
+      "text": "Autour des dépôts, GitHub a bâti une série de services. GitHub Pages, apparu en 2008, publie des sites web simples à partir des fichiers d'un dépôt. Gist sert à partager de courts extraits de code. GitHub Actions, lancé officiellement en novembre 2019, automatise des tâches comme les tests ou la mise en service d'un logiciel. L'entreprise a aussi racheté en 2020 npm, un service de distribution de modules JavaScript.\n\nL'offre combine des formules gratuites et payantes. Pendant longtemps, les dépôts publics étaient gratuits, tandis que les dépôts privés étaient en règle générale payants. Un article publié en 2016 dans PLoS Computational Biology signalait déjà une exception pour la recherche et l'enseignement. Des dépôts privés gratuits, limités à trois contributeurs, sont proposés à partir de janvier 2019. Le 14 avril 2020, cette limite disparaît et les fonctions jugées essentielles par l'entreprise deviennent gratuites pour tous.\n\nN'importe qui peut consulter et télécharger un dépôt public, mais il faut un compte pour y contribuer. « Public » ne veut pas dire « libre » : les conditions d'utilisation autorisent les autres utilisateurs à voir et à bifurquer un dépôt public, sans exiger que le projet réponde à la définition du logiciel libre dite « open source ». Pour savoir ce que l'on peut faire d'un code, il faut donc regarder les termes de sa licence, le texte qui fixe les conditions de réutilisation."
+    },
+    {
+      "heading": "Une activité à très grande échelle",
+      "refs": [
+        "source-0bae9c031c8701665070db35",
+        "source-06b5ef8628b36ace592716a6"
+      ],
+      "text": "Les chiffres disponibles viennent surtout de l'entreprise elle-même. Microsoft parlait de plus de 28 millions de développeurs en juin 2018. Le bilan annuel de GitHub, nommé Octoverse, situe le seuil des 100 millions en 2023 et en compte plus de 180 millions en 2025, dont plus de 36 millions arrivés en un an. L'Inde a fourni un peu plus de 14 % de ces nouveaux venus, davantage que tout autre pays. Le rapport parle tantôt de développeurs, tantôt de comptes : ces totaux ne sont pas un recensement de personnes distinctes.\n\nLe même bilan montre un double usage. En 2025, 63 % des dépôts étaient publics, mais 81,5 % des contributions avaient lieu dans des dépôts privés. La partie visible du site ne reflète donc qu'une fraction du travail qui s'y fait. GitHub souligne toutefois que ces projets privés s'appuient sur des composants publics. En moyenne, 43,2 millions de pull requests étaient acceptées et fusionnées chaque mois.\n\nEn août 2025, TypeScript, une variante de JavaScript qui précise le type des données manipulées, est devenu le langage réunissant le plus de contributeurs sur GitHub, devant Python et JavaScript. Son avance sur Python se comptait en dizaines de milliers de contributeurs. Le rapport reconnaît que d'autres classements, fondés sur d'autres méthodes, peuvent aboutir à un ordre différent."
+    },
+    {
+      "heading": "Un outil pour la recherche scientifique",
+      "refs": [
+        "source-55de6ed4d6587c3566424cbd"
+      ],
+      "text": "GitHub ne sert pas qu'à l'industrie du logiciel. L'article de 2016 de PLoS Computational Biology en recommande l'usage aux chercheurs, en particulier en bio-informatique, discipline qui analyse des données biologiques par ordinateur. Ses auteurs insistent sur l'importance de rendre les analyses traçables et de partager le code qui accompagne une publication.\n\nIls signalent qu'un dépôt peut être relié à des services d'archivage comme Zenodo ou Figshare. Ceux-ci permettent de lui attribuer un DOI, un identifiant pérenne grâce auquel on cite un logiciel comme on cite un article. Zenodo peut ainsi archiver chaque nouvelle version publiée.\n\nLe même article pose des limites. GitHub ne remplace pas une bonne gestion de projet. Il se prête mal aux gros fichiers binaires, tels que les images, les vidéos ou certaines données brutes : à chaque changement, même minime, Git en conserve une nouvelle copie entière. Une extension stocke ces fichiers à part, avec un quota ou contre paiement. Il s'agit de conseils d'utilisateurs, et non d'une mesure des effets de GitHub sur la qualité de la recherche."
+    },
+    {
+      "heading": "Copilot et la question du code public",
+      "refs": [
+        "source-e98f21d850f01042764ba97b",
+        "source-f3650746ad8ea849975cc1ec",
+        "source-06b5ef8628b36ace592716a6",
+        "source-8e5bc7513a26aebf568a0d1e"
+      ],
+      "text": "GitHub Copilot est un assistant qui propose du code grâce à l'intelligence artificielle. Une version préliminaire est apparue en 2021 ; elle reposait sur Codex, un modèle de la société OpenAI. En août 2025, GeekWire rapportait, d'après Microsoft, que l'outil comptait 20 millions d'utilisateurs. Selon le bilan de GitHub de la même année, 80 % des nouveaux développeurs s'en servaient dès leur première semaine. Ces chiffres d'entreprise mesurent l'adoption, pas la qualité du code produit.\n\nL'outil suscite aussi des résistances. D'après Wikipédia, les demandes visant à pouvoir bloquer Copilot figuraient en septembre 2025 parmi les sujets les plus populaires du forum de GitHub, et certains projets étaient partis vers d'autres hébergeurs, comme Codeberg.\n\nLe conflit a pris une forme judiciaire aux États-Unis. Des programmeurs anonymes ont poursuivi GitHub, Microsoft et OpenAI, en affirmant que Copilot et Codex reproduisaient leur code sans en mentionner l'origine. Selon un article de The Next Web du 18 septembre 2026, la cour d'appel fédérale du neuvième circuit a confirmé, la même semaine, le rejet de leur demande fondée sur une loi américaine, le Digital Millennium Copyright Act, qui interdit de retirer volontairement le nom de l'auteur ou les termes de la licence. D'après les juges, les plaignants décrivaient un outil qui génère du code, et non un outil qui en retrouve des copies. Or, selon la cour, on ne peut retirer une mention que d'une œuvre qui existe déjà. Elle n'a pas pour autant exclu les copies : GitHub propose un filtre qui permet de bloquer les suggestions identiques à du code public, et l'existence de ce filtre était à ses yeux un indice que Copilot peut en produire.\n\nLa portée de cette décision est limitée. La cour ne s'est pas prononcée sur l'emploi du code pour entraîner les modèles, car l'argument n'avait pas été correctement soulevé. Deux demandes pour rupture de contrat, fondées sur les licences, restaient alors en cours devant le premier juge."
+    },
+    {
+      "heading": "Blocages et sanctions",
+      "refs": [
+        "source-8525d85191f1b7d894fa150c",
+        "source-a4ebdbc934d2b3ce6bd16577",
+        "source-e98f21d850f01042764ba97b",
+        "source-d34a80aa8f905d313ec38032"
+      ],
+      "text": "Comme GitHub héberge des contenus publiés par ses utilisateurs, plusieurs États en ont bloqué l'accès. Wikipédia recense des cas en Chine, en Inde, en Irak, en Russie et en Turquie, tous suivis d'un rétablissement. En Chine, un blocage a duré du 21 au 23 janvier 2013. En Russie, le site a été bloqué en décembre 2014 à cause de copies d'un manuel sur le suicide. Comme les échanges avec GitHub sont chiffrés, les fournisseurs d'accès ne pouvaient pas viser les seules pages en cause et ont dû bloquer tout le site. En Turquie, en octobre 2016, la coupure a suivi la fuite de courriels d'un ministre et a duré 18 heures.\n\nLe 26 mars 2015, GitHub a subi une attaque par déni de service, qui consiste à saturer un site de requêtes. L'entreprise l'a décrite comme la plus importante de son histoire à cette date. Elle visait des pages liées à GreatFire, une organisation qui cherche à contourner la censure chinoise. Wikipédia range les attaques de ce type parmi les moyens de censure employés contre GitHub par des États, et cite la Chine parmi les pays concernés. Dans une analyse technique de 2015, les chercheurs du Citizen Lab attribuent celle-ci à un outil qu'ils nomment le « Grand Canon », distinct du système chinois de filtrage d'Internet mais installé au même endroit. Ils jugent convaincants les indices selon lesquels le gouvernement chinois exploite cet outil. Ils précisent que la Chine, interrogée sur son rôle, avait éludé la question. Il s'agit donc de la conclusion de ces chercheurs, et non d'une responsabilité reconnue par Pékin.\n\nLes restrictions peuvent aussi venir de GitHub, soumis au droit américain. En juillet 2019, selon Wikipédia, un développeur établi en Iran a signalé le blocage de ses dépôts privés. L'entreprise a ensuite confirmé qu'elle empêchait les développeurs situés en Iran, en Crimée, à Cuba, en Corée du Nord et en Syrie d'accéder à ce type de dépôts. Dans un billet de son blog, elle a expliqué que la mesure dépendait du lieu où se trouve l'utilisateur, et non de sa nationalité, et que les dépôts publics restaient utilisables. Ces informations décrivent la situation à l'époque et ne permettent pas de dire quelles restrictions s'appliquent encore dans chacun de ces territoires."
+    }
+  ],
+  "slug": "article-87ecf97e3ea8c39fad14ff2b",
+  "sources": [
+    {
+      "edition": "web-be2c106ec16bf4eb · 2026-12-27 · f6b910047f8784ea02920c4d8bd6decf7fa2f2fda7d6de82d637b2098549d633",
+      "id": "source-e98f21d850f01042764ba97b",
+      "locator": "https://en.wikipedia.org/wiki/GitHub",
+      "policy": {
+        "attribution": "GitHub - Wikipedia · web-be2c106ec16bf4eb · 2026-12-27 · f6b910047f8784ea02920c4d8bd6decf7fa2f2fda7d6de82d637b2098549d633",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "GitHub - Wikipedia · web-be2c106ec16bf4eb · 2026-12-27 · f6b910047f8784ea02920c4d8bd6decf7fa2f2fda7d6de82d637b2098549d633",
+      "url": ""
+    },
+    {
+      "edition": "PMC4945047 · 2026-12-27 · d7b857cbb92b2330b198df07f917c01c1b6b59b201b416090cb686add055a25d",
+      "id": "source-55de6ed4d6587c3566424cbd",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC4945047.1/PMC4945047.1.xml",
+      "policy": {
+        "attribution": "Ten Simple Rules for Taking Advantage of Git and GitHub · PMC4945047 · 2026-12-27 · d7b857cbb92b2330b198df07f917c01c1b6b59b201b416090cb686add055a25d",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Ten Simple Rules for Taking Advantage of Git and GitHub · PMC4945047 · 2026-12-27 · d7b857cbb92b2330b198df07f917c01c1b6b59b201b416090cb686add055a25d",
+      "url": ""
+    },
+    {
+      "edition": "web-284e423eff65f597 · 2026-12-27 · 367151d3008dd0ac7fe807459819aa00287403609639f0eaaa4cdde382fc9aa2",
+      "id": "source-06b5ef8628b36ace592716a6",
+      "locator": "https://blog.github.com/news-insights/octoverse/octoverse-a-new-developer-joins-github-every-second-as-ai-leads-typescript-to-1/",
+      "policy": {
+        "attribution": "Octoverse: A new developer joins GitHub every second as AI leads TypeScript to #1 - The GitHub Blog · web-284e423eff65f597 · 2026-12-27 · 367151d3008dd0ac7fe807459819aa00287403609639f0eaaa4cdde382fc9aa2",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Octoverse: A new developer joins GitHub every second as AI leads TypeScript to #1 - The GitHub Blog · web-284e423eff65f597 · 2026-12-27 · 367151d3008dd0ac7fe807459819aa00287403609639f0eaaa4cdde382fc9aa2",
+      "url": ""
+    },
+    {
+      "edition": "web-f1175bbb6f332dd5 · 2026-12-27 · e402cf1e2a43f6f489d9ab74a2023396f183bd9a4729e11a23b05096f0241d6a",
+      "id": "source-925bf724cf247ab16f62ba12",
+      "locator": "https://techcrunch.com/2018/10/26/microsoft-closes-its-7-5b-purchase-of-code-sharing-platform-github/",
+      "policy": {
+        "attribution": "Microsoft closes its $7.5B purchase of code-sharing platform GitHub | TechCrunch · web-f1175bbb6f332dd5 · 2026-12-27 · e402cf1e2a43f6f489d9ab74a2023396f183bd9a4729e11a23b05096f0241d6a",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Microsoft closes its $7.5B purchase of code-sharing platform GitHub | TechCrunch · web-f1175bbb6f332dd5 · 2026-12-27 · e402cf1e2a43f6f489d9ab74a2023396f183bd9a4729e11a23b05096f0241d6a",
+      "url": ""
+    },
+    {
+      "edition": "web-1cb91911b7b34c37 · 2026-12-27 · c0043ddc60358d2355e6980e7b10809d47aa1ea2ab5f42402351833c11ff2dad",
+      "id": "source-8525d85191f1b7d894fa150c",
+      "locator": "https://en.wikipedia.org/wiki/Censorship_of_GitHub",
+      "policy": {
+        "attribution": "Censorship of GitHub - Wikipedia · web-1cb91911b7b34c37 · 2026-12-27 · c0043ddc60358d2355e6980e7b10809d47aa1ea2ab5f42402351833c11ff2dad",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Censorship of GitHub - Wikipedia · web-1cb91911b7b34c37 · 2026-12-27 · c0043ddc60358d2355e6980e7b10809d47aa1ea2ab5f42402351833c11ff2dad",
+      "url": ""
+    },
+    {
+      "edition": "web-eaff1ee3259d0531 · 2026-12-27 · bc6f7ba856f4545bd6f9b32185edcd3c19cf525c21627d58c7e14b2da92ffa58",
+      "id": "source-d34a80aa8f905d313ec38032",
+      "locator": "https://blog.github.com/news-insights/policy-news-and-insights/global-software-collaboration-in-the-face-of-sanctions/",
+      "policy": {
+        "attribution": "Global software collaboration in the face of sanctions - The GitHub Blog · web-eaff1ee3259d0531 · 2026-12-27 · bc6f7ba856f4545bd6f9b32185edcd3c19cf525c21627d58c7e14b2da92ffa58",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Global software collaboration in the face of sanctions - The GitHub Blog · web-eaff1ee3259d0531 · 2026-12-27 · bc6f7ba856f4545bd6f9b32185edcd3c19cf525c21627d58c7e14b2da92ffa58",
+      "url": ""
+    },
+    {
+      "edition": "web-93006b0580049355 · 2026-12-27 · 07e8fd98e96a47e4399ece554e462cb0577a801042fd2e8680ae7d142b6e8eb8",
+      "id": "source-8e5bc7513a26aebf568a0d1e",
+      "locator": "https://thenextweb.com/news/ninth-circuit-github-copilot-dmca-copyright-ruling",
+      "policy": {
+        "attribution": "Coders lose their DMCA case against GitHub Copilot and Codex · web-93006b0580049355 · 2026-12-27 · 07e8fd98e96a47e4399ece554e462cb0577a801042fd2e8680ae7d142b6e8eb8",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Coders lose their DMCA case against GitHub Copilot and Codex · web-93006b0580049355 · 2026-12-27 · 07e8fd98e96a47e4399ece554e462cb0577a801042fd2e8680ae7d142b6e8eb8",
+      "url": ""
+    },
+    {
+      "edition": "web-ec8ab57c7a452a8e · 2026-12-27 · 2a4d0096c425cac7e35d09195c542c6c7fff7f42ede06d5a71c815e1e787e516",
+      "id": "source-b669f942d87c1e8704410db9",
+      "locator": "https://blog.github.com/news-insights/the-library/github-turns-one/",
+      "policy": {
+        "attribution": "GitHub Turns One! - The GitHub Blog · web-ec8ab57c7a452a8e · 2026-12-27 · 2a4d0096c425cac7e35d09195c542c6c7fff7f42ede06d5a71c815e1e787e516",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "GitHub Turns One! - The GitHub Blog · web-ec8ab57c7a452a8e · 2026-12-27 · 2a4d0096c425cac7e35d09195c542c6c7fff7f42ede06d5a71c815e1e787e516",
+      "url": ""
+    },
+    {
+      "edition": "web-86d3c1db28989184 · 2026-12-27 · b86c4faa0095250f4b936f76bb4f9edf2a08234f6444d61b0674bebb2d1ca297",
+      "id": "source-0bae9c031c8701665070db35",
+      "locator": "https://news.microsoft.com/source/2018/06/04/microsoft-to-acquire-github-for-7-5-billion/",
+      "policy": {
+        "attribution": "Microsoft to acquire GitHub for $7.5 billion - Source · web-86d3c1db28989184 · 2026-12-27 · b86c4faa0095250f4b936f76bb4f9edf2a08234f6444d61b0674bebb2d1ca297",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Microsoft to acquire GitHub for $7.5 billion - Source · web-86d3c1db28989184 · 2026-12-27 · b86c4faa0095250f4b936f76bb4f9edf2a08234f6444d61b0674bebb2d1ca297",
+      "url": ""
+    },
+    {
+      "edition": "web-3b6e41e19e59971a · 2026-12-27 · f6a2c06faffc0eb129ba0b2affb9e4b9f6afead09b376452207ad4c6b5ed5e79",
+      "id": "source-f3650746ad8ea849975cc1ec",
+      "locator": "https://www.geekwire.com/2025/github-will-join-microsofts-coreai-group-with-departure-of-ceo-thomas-dohmke/",
+      "policy": {
+        "attribution": "GitHub will join Microsoft's CoreAI division with departure of CEO Thomas Dohmke – GeekWire · web-3b6e41e19e59971a · 2026-12-27 · f6a2c06faffc0eb129ba0b2affb9e4b9f6afead09b376452207ad4c6b5ed5e79",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "GitHub will join Microsoft's CoreAI division with departure of CEO Thomas Dohmke – GeekWire · web-3b6e41e19e59971a · 2026-12-27 · f6a2c06faffc0eb129ba0b2affb9e4b9f6afead09b376452207ad4c6b5ed5e79",
+      "url": ""
+    },
+    {
+      "edition": "web-b2f30f52115f45e2 · 2026-12-27 · 2a05cc80e76f00daecfde5dd027eb20f308bb05bbdfaef7f2a49ef09ebec9b40",
+      "id": "source-a4ebdbc934d2b3ce6bd16577",
+      "locator": "https://citizenlab.ca/research/chinas-great-cannon/",
+      "policy": {
+        "attribution": "China's Great Cannon · web-b2f30f52115f45e2 · 2026-12-27 · 2a05cc80e76f00daecfde5dd027eb20f308bb05bbdfaef7f2a49ef09ebec9b40",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "China's Great Cannon · web-b2f30f52115f45e2 · 2026-12-27 · 2a05cc80e76f00daecfde5dd027eb20f308bb05bbdfaef7f2a49ef09ebec9b40",
+      "url": ""
+    }
+  ],
+  "title": "GitHub",
+  "type": "Article"
+}
