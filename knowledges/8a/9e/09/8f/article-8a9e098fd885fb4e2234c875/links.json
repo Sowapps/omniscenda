@@ -1,0 +1,35 @@
+{
+  "texts": {
+    "fb8f3d55b1d028ee8f5f4d05590719ebce34d55aaf98bd8b8cf9af2b0167d737": [
+      [
+        566,
+        584,
+        "article-46e93e58c4116f34d793b66e"
+      ],
+      [
+        787,
+        801,
+        "article-c82c1bfcfc57899acf0aa886"
+      ]
+    ]
+  },
+  "refused": {
+    "a536615a4c69ac724478bc59637c5cedeed16fda010b685a579fbb7ea840b8a5": [
+      [
+        972,
+        980,
+        "article-5de570dd7ee9a22e97a244f3"
+      ]
+    ]
+  },
+  "names": {
+    "title": "Entier naturel",
+    "proper": false,
+    "forms": [
+      "Entier naturel",
+      "entiers naturels",
+      "nombre entier naturel",
+      "nombres entiers naturels"
+    ]
+  }
+}
