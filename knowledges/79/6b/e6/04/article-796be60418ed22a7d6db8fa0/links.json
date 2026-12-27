@@ -1,10 +1,43 @@
 {
-  "texts": {},
+  "texts": {
+    "8c3c97567e7de8517394a5786bce0edb00333e33c8ba8c1ddd04b04d0f5f0b27": [
+      [
+        147,
+        150,
+        "article-549c66a012cfbe374e15e956"
+      ],
+      [
+        199,
+        207,
+        "article-076d35a96c70eaf127425d4d"
+      ],
+      [
+        324,
+        334,
+        "article-725f4b428c55c3520ec52d19"
+      ],
+      [
+        525,
+        531,
+        "article-c7c4646ec597ee4642225135"
+      ]
+    ],
+    "8a7ec1897165c14d250696ab1496adfc4d46441b41bac3b376858bd7bf28ab22": [
+      [
+        841,
+        853,
+        "article-8d1de5039ca81e917114e264"
+      ]
+    ]
+  },
   "refused": {},
   "names": {
     "title": "ARN",
+    "proper": true,
     "forms": [
+      "ARN",
       "acide ribonucléique",
+      "acides ribonucléiques",
       "RNA"
     ]
   }
