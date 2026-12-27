@@ -351,6 +351,7 @@ class Connector(unittest.TestCase):
                                          paragraphs=[(f"p{i}","word "*300) for i in range(30)])
         desk=research.ResearchDesk(study)
         cited={f"PMC1-{i}":["p","t"] for i in range(20)}
+        self.assertEqual(research.CITED,65_536)  # The limit of a publication. A cited passage never stops before its reader.
         desk.assign({"PMC1":dict(url="u",passages=cited)})
         row,=json.loads(desk.supplement.partition("\n[")[2].join(("[","")))
         self.assertLessEqual(set(cited),set(row["passages"]))
