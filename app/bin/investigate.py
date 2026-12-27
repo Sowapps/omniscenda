@@ -112,6 +112,7 @@ def main():
     parser.add_argument("--recover", type=Path, help="Private list of statements lost since an earlier edition, to bring back.")
     parser.add_argument("--completion-reason", help="Reason recorded on the published edition to complete.")
     parser.add_argument("--meaning", help="Which subject the title means, in one sentence.")
+    parser.add_argument("--cover", help="One thing that readers asked for, to explain among the rest.")
     parser.add_argument("--deadline", type=int, help="Stop live editorial work at this epoch second.")
     parser.add_argument("--tokens", type=int, help="Stop live editorial work before this total volume.")
     parser.add_argument("--authorized-total", type=int)
@@ -279,6 +280,10 @@ def dispatch(args, home, commission, single_creation, budget, replacement, incid
                 if not study.state["turns"] and "meaning" not in study.state:
                     study.save(meaning=meaning)
             require(study.state.get("meaning") == meaning, "Different subject.", 409)
+            cover = getattr(args, "cover", None)
+            require(cover is None or 0 < len(cover) <= 500, "Invalid point to cover.")
+            if cover and not study.state["turns"] and "cover" not in study.state:
+                study.save(cover=cover)  # A text already begun keeps what it was asked.
             require(not args.revision or args.review_original, "Confirm the current original.", 403)
             receipt = acquire(study, team, config, preview=args.action == "preview-agent",
                               check=args.action == "check-agent", editorial_budget=budget)

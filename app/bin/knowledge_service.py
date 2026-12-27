@@ -1,4 +1,5 @@
-"""Two separate processes beside the site: `exchange` sends and receives knowledges, `write` acquires the scheduled titles.
+"""Two separate processes beside the site: `exchange` sends and receives knowledges, `write` acquires the scheduled titles
+and follows the questions asked in plain words.
 
 python3 -IB bin/knowledge_service.py exchange|write|both [--home INSTANCE] [--once]
 Only the first holds the GitHub key, only the second holds the login of the model. The web pages only write what is asked.
@@ -27,6 +28,7 @@ from study_run import DEFAULTS, adopt, end  # noqa: E402
 from v1_core import Context, Problem, connect  # noqa: E402
 import host_room  # noqa: E402
 import study_run  # noqa: E402
+import v1_questions as questions  # noqa: E402
 import v1_titles as titles  # noqa: E402
 from v1_subjects import CHECKED, Choose  # noqa: E402
 
@@ -44,12 +46,13 @@ FAULTS = (Refused, Problem, OSError, ValueError, KeyError, sqlite3.Error)
 
 
 class Service:
-    def __init__(self, home, *, exchange=None, acquire=None, probe=None, clock=time.time, room=host_room.refusal, link=None, survey=None):
+    def __init__(self, home, *, exchange=None, acquire=None, probe=None, clock=time.time, room=host_room.refusal, link=None, survey=None, reader=None):
         self.home, self.clock = Path(home), clock
         self.exchange = exchange or Exchange(home, say=self.say)
         self.acquire = acquire or self.start
         self.probe = probe or self.check
         self.room, self.link, self.survey = room, link or self.start_links, survey or self.start_survey
+        self.reader, self.asking = reader or self.read, None  # One question at a time, beside the writings.
         self.surveyed = (None, 0)  # The edition whose subjects are all checked, and when it was looked at.
         self.probed = self.launched = 0
         self.linked = (None, 0)    # The edition whose links are all judged, and when it was looked at.
@@ -191,6 +194,7 @@ class Service:
         with tempfile.TemporaryFile("w+") as log:
             hidden = ("OS_KNOWLEDGE_KEY", "OS_KNOWLEDGE_REMOTE")
             asked = ["--complete", "--request", row["id"], "--target", row["target"]] if row.get("complete") else ["--meaning=" + row["meaning"]] if row.get("meaning") else []
+            asked += ["--cover=" + row["cover"]] if row.get("cover") else []
             command = ["title_acquisition.py", "--home", str(self.home), *asked, "--", row["title"]]
             if row.get("move"):
                 command = ["knowledge_subjects.py", "--home", str(self.home), "--move", row["target"], "--revision", str(row["edition"]),
@@ -240,10 +244,52 @@ class Service:
     def start_survey(self):
         return self.apart("knowledge_subjects.py", "SUBJECTS ")
 
-    def apart(self, program, mark):
+    def read(self, asked):
+        """The roles of the model read the question in their own process. Its words stay in a private file, never in a command."""
+        folder = self.home.parent / "studies" / ("question-" + asked["row"]["id"])
+        folder.mkdir(mode=0o700, parents=True, exist_ok=True)
+        study_run.private(folder / "asked.json", asked)
+        return self.apart("knowledge_questions.py", "QUESTION ", "--folder", str(folder))
+
+    def step_question(self, apart=True):
+        """Follow one question: its first reading, or its answer once its writings have ended."""
+        if self.asking and self.asking.is_alive():
+            return False
+        row = self.store(questions.due, readonly=True)
+        if row is None:
+            return False
+        if self.clock() - self.probed >= PROBE:
+            self.model, self.probed = self.probe(), self.clock()
+        if not self.model["available"] or self.room(0, self.model.get("windows")):
+            return False
+        asked = self.store(lambda ctx: questions.claim(ctx, row["id"], self.holder))
+        if asked is None:
+            return True
+        self.say(f"reads the question {row['id']}")
+        if not apart:
+            self.reply(asked)
+            return True
+        self.asking = threading.Thread(target=self.reply, args=(asked,), name=row["id"])
+        self.asking.start()
+        return False
+
+    def reply(self, asked):
+        key = asked["row"]["id"]
+        try:
+            found = self.reader(asked)
+            self.store(lambda ctx: questions.settle(ctx, key, dict(found), self.holder))
+        except FAULTS as reason:
+            if self.closing.is_set():
+                return  # Its record says that it was being read. The next start goes on from the replies already paid.
+            self.say(f"question {key} waits: {reason}")
+            self.model, self.probed = self.probe(), self.clock()
+            text, counted = str(reason), self.model["available"]
+            self.store(lambda ctx: questions.failed(ctx, key, text, self.holder, counted))
+
+    def apart(self, program, mark, *more):
         with tempfile.TemporaryFile("w+") as log:
             adopt()
-            child = self.launch([sys.executable, "-IB", str(BIN / program), "--home", str(self.home)], cwd=BIN.parent, stdout=log, stderr=sp.STDOUT,
+            child = self.launch([sys.executable, "-IB", str(BIN / program), "--home", str(self.home), *more], cwd=BIN.parent, stdout=log, stderr=sp.STDOUT,
                              env={k: v for k, v in os.environ.items() if k not in ("OS_KNOWLEDGE_KEY", "OS_KNOWLEDGE_REMOTE")})
             self.follow(child)
             log.seek(0)
@@ -329,7 +375,7 @@ class Service:
     def close_all(self):
         """Every text at work is cut where it stands and goes on at the next start."""
         self.closing.set()
-        for thread in self.working.values():
+        for thread in [*self.working.values(), *([self.asking] if self.asking else [])]:
             thread.join(60)
 
     def take(self):
@@ -383,7 +429,8 @@ def main():
     service = Service(args.home)
     with service.alone(args.role), contextlib.ExitStack() as last:
         last.callback(service.close_all)
-        steps = [service.step_exchange] if args.role == "exchange" else [service.step_once if args.once else service.step_writes, service.step_link, service.step_survey]
+        steps = [service.step_exchange] if args.role == "exchange" else [(lambda: service.step_question(apart=False)) if args.once else service.step_question,
+                                                                          service.step_once if args.once else service.step_writes, service.step_link, service.step_survey]
         steps += [service.step_exchange] if args.role == "both" else []
         while True:
             busy = False
@@ -391,7 +438,7 @@ def main():
                 try:
                     busy = step() or busy
                 except FAULTS as reason:
-                    service.say(f"{step.__name__} waits: {reason}")
+                    service.say(f"{getattr(step, '__name__', 'step')} waits: {reason}")
             if args.once:
                 return
             if not busy:
