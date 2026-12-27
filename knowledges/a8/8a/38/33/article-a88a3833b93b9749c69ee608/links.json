@@ -1,0 +1,44 @@
+{
+  "texts": {
+    "ee250598f5aca538dd223a079e495bdbc25498b085751280504a0cbe2144dce9": [
+      [
+        36,
+        45,
+        "article-6a90db1ad56111a67a3a5807"
+      ],
+      [
+        64,
+        80,
+        "article-18b60b9b184f09cd42c40335"
+      ]
+    ],
+    "847bd1ae019777c851d66963ca35fdd6c873199cbd80ce589c5d116c210c2d8b": [
+      [
+        3,
+        9,
+        "article-845574402774fe14f82c4733"
+      ]
+    ]
+  },
+  "refused": {
+    "05998bf5073ffb0b41eb2e0d45b477b0b6b734798134f2a89f9438e5628237b5": [
+      [
+        44,
+        52,
+        "article-5f75ba1c43b26958d99a08c4"
+      ],
+      [
+        53,
+        62,
+        "article-6a90db1ad56111a67a3a5807"
+      ]
+    ]
+  },
+  "names": {
+    "title": "Carré géométrique",
+    "proper": false,
+    "forms": [
+      "Carré géométrique"
+    ]
+  }
+}
