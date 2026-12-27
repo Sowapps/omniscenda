@@ -1,0 +1,27 @@
+{
+  "texts": {
+    "b689e13a803d514426086a0b065146f300cd610f7ed055c6dfe71197a20384bd": [
+      [
+        9,
+        18,
+        "article-21379158fd4b927223a49c24"
+      ]
+    ],
+    "185c7c2cb93e26ee1a0e400c49cd3315bb531283215c07493f73333742bae869": [
+      [
+        273,
+        290,
+        "article-2c7ccce4aad2355108bc1d4e"
+      ]
+    ]
+  },
+  "refused": {},
+  "names": {
+    "title": "La Joconde",
+    "proper": true,
+    "forms": [
+      "La Joconde",
+      "Mona Lisa"
+    ]
+  }
+}
