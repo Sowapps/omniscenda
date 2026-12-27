@@ -1,0 +1,54 @@
+{
+  "texts": {
+    "604ad4342d36cca4b33df6437b794526a7b1388f45f33528a37fab387aee3b18": [
+      [
+        270,
+        281,
+        "article-f6f890c36eca8f49325f6ff4"
+      ]
+    ],
+    "9f7bd2d485b2881c57926612b53472d0cac8021feaa794f2cfc2cd02a5166b63": [
+      [
+        231,
+        241,
+        "article-6a90db1ad56111a67a3a5807"
+      ]
+    ],
+    "1837922153f5e5f376ad89217488e65a6385e73810ec4f59aa5203d02658193a": [
+      [
+        180,
+        183,
+        "article-ffbab4fdc5c21d34b15fc5a1"
+      ]
+    ],
+    "0e75b4bc90c131b251b8c0fa56ccc3319c5d6921d234ee9a65349135054e59bb": [
+      [
+        415,
+        440,
+        "article-f4895000f177729e710b434f"
+      ],
+      [
+        608,
+        612,
+        "article-eed6d82935c6a9afe5e593e9"
+      ]
+    ]
+  },
+  "refused": {
+    "594c03a933b6faa861d96d10608c6e4c7683370e77326ee789d145d65b972dfc": [
+      [
+        240,
+        243,
+        "article-ffbab4fdc5c21d34b15fc5a1"
+      ]
+    ]
+  },
+  "names": {
+    "title": "PostgreSQL",
+    "proper": true,
+    "forms": [
+      "PostgreSQL",
+      "Postgres"
+    ]
+  }
+}
