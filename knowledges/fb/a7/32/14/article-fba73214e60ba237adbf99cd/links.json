@@ -1,0 +1,76 @@
+{
+  "texts": {
+    "5b0820dc3bae07a48c85b34a84d37ce8fed18be1750934f87cf1094040dd33f9": [
+      [
+        315,
+        325,
+        "article-3b7041bf43a3f3a41b54ce53"
+      ],
+      [
+        593,
+        596,
+        "article-77f356d21011ed66427eda33"
+      ],
+      [
+        1139,
+        1142,
+        "article-1d457300c940afb3bdbdc407"
+      ]
+    ],
+    "288c9edeb4e0b68f5503f5edc58bf75cf4504249555ecf4c92ea237875d9e286": [
+      [
+        423,
+        427,
+        "article-4f6dc0e0a6a553b2c175708b"
+      ],
+      [
+        1033,
+        1036,
+        "article-ffbab4fdc5c21d34b15fc5a1"
+      ]
+    ],
+    "e00be2c00ac1536671d00af2fba2775687a6eb711507aa1eb359412b82274e26": [
+      [
+        368,
+        376,
+        "article-5de570dd7ee9a22e97a244f3"
+      ]
+    ]
+  },
+  "refused": {
+    "5b0820dc3bae07a48c85b34a84d37ce8fed18be1750934f87cf1094040dd33f9": [
+      [
+        90,
+        93,
+        "article-c04befbb7f43009576bfbb0e"
+      ],
+      [
+        779,
+        793,
+        "article-ffbab4fdc5c21d34b15fc5a1"
+      ]
+    ],
+    "783732a50d31e173decdfa50a1a2279b4c7ca2fe8af12de3eb4cdec73605cbad": [
+      [
+        808,
+        811,
+        "article-c04befbb7f43009576bfbb0e"
+      ]
+    ],
+    "c095d371b241f24872346f1ffadfd56ab4d33c6e8138749290f8b39897535e5b": [
+      [
+        18,
+        22,
+        "article-4f6dc0e0a6a553b2c175708b"
+      ]
+    ]
+  },
+  "names": {
+    "title": "HTML",
+    "proper": true,
+    "forms": [
+      "HTML",
+      "HyperText Markup Language"
+    ]
+  }
+}
