@@ -279,7 +279,8 @@ class Titles(unittest.TestCase):
         self.call("K02", FOUNDER, title="Levure")
         service = self.service(acquire=acquire, clock=lambda: clock[0])
         service.step_write()
-        self.assertEqual(self.call("K01", FOUNDER)["items"][0]["status"], "queued")
+        row = self.call("K01", FOUNDER)["items"][0]
+        self.assertEqual((row["status"], row["reason"]), ("queued", "another exchange is running"))
         clock[0] += 121
         service.step_write()
         self.assertEqual(self.call("K01", FOUNDER)["items"][0]["status"], "delivered")
@@ -467,6 +468,40 @@ class Titles(unittest.TestCase):
         # The same request again gives its receipt and writes nothing.
         with patch.object(title_acquisition, "finish", side_effect=AssertionError):
             self.assertEqual(self.acquire("Sujet hors programme", invoke, trade)[0]["article"], done["article"])
+
+    def test_a_full_disk_never_refuses_an_accepted_text(self):
+        import errno
+        trade, invoke = self.trade(), lambda prompt, *rest, **options: dict(number=1, health="no")
+        with patch.object(title_acquisition, "laid_out", lambda *rest: None):
+            for place in ("settle", "write"):  # An edition already on the disk is not written twice.
+                with patch.object(exchange, place, side_effect=OSError(errno.ENOSPC, "No space left on device")), self.assertRaisesRegex(exchange.Later, "No space left"):
+                    self.acquire("Sujet hors programme", invoke, trade)
+            real = sp.run
+
+            def full(command, *rest, **options):
+                return sp.CompletedProcess(command, 128, b"", b"fatal: No space left on device") if command[0] == "git" else real(command, *rest, **options)
+
+            with patch.object(exchange.sp, "run", full), self.assertRaisesRegex(exchange.Later, "No space left"):
+                self.acquire("Sujet hors programme", invoke, trade)
+            identity = self.acquire("Sujet hors programme", invoke, trade)[2]
+        self.assertEqual(trade.waiting().keys(), {identity})
+
+    def test_the_tries_of_a_delivery_never_end_and_grow_apart(self):
+        clock, seen = [time.time()], []
+
+        def acquire(row):
+            seen.append(clock[0])
+            raise exchange.Later("No space left on device")
+
+        self.call("K02", FOUNDER, title="Levure")
+        service = self.service(acquire=acquire, clock=lambda: clock[0])
+        for _ in range(12):
+            service.step_write()
+            row = self.call("K01", FOUNDER)["items"][0]
+            self.assertEqual(row["status"], "queued")
+            clock[0] = row["at"] + 1
+        self.assertEqual(len(seen), 12)
+        self.assertLessEqual(max(b - a for a, b in zip(seen, seen[1:])), 3602)
 
     def test_a_layout_is_paid_once_when_the_delivery_is_tried_again(self):
         paid, trade = [], self.trade()

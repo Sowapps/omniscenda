@@ -186,7 +186,10 @@ def acquire(title, exchange, place, *, tokens=TOKENS, minutes=MINUTES, invoke=No
         study_run = run(article, started, folder, place, lambda text, **_: say(text))
         if not study_run.state.get("delivered"):
             home, study = study_run.edit(minutes, tokens)
-            key, number, paid = finish(exchange, study, home, group, invoke, study_run.progress, folder)
+            try:
+                key, number, paid = finish(exchange, study, home, group, invoke, study_run.progress, folder)
+            except OSError as error:
+                raise Later(f"the text is accepted and kept, its delivery waits: {error.strerror or type(error).__name__}") from None
             study_run.save(delivered=dict(article=key, revision=number, group=group), layoutTokens=paid)
         # The place and the layout are paid too.
         tokens = study_run.usage()["tokens"] + place_["tokens"] + study_run.state.get("layoutTokens", 0)

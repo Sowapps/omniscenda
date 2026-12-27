@@ -342,8 +342,10 @@ class Exchange:
             done = sp.run(["git", "--no-replace-objects", "-c", "core.hooksPath=/dev/null", "-C", str(self.repository), *args], input=data,
                           capture_output=True, env=env, timeout=NETWORK)
         except (OSError, sp.TimeoutExpired) as error:
-            raise Refused(f"git {args[0]}: {type(error).__name__}") from None
-        need(not done.returncode, f"git {args[0]}: " + (done.stderr.decode(errors="replace").strip().splitlines() or ["failed"])[-1][:200])
+            raise Later(f"git {args[0]}: {type(error).__name__}") from None
+        if done.returncode:
+            # A full disk, a lost network or a busy host. The checks of the content speak for themselves elsewhere.
+            raise Later(f"git {args[0]}: " + (done.stderr.decode(errors="replace").strip().splitlines() or ["failed"])[-1][:200])
         return done.stdout
 
     def prepare(self):
@@ -708,7 +710,7 @@ class Exchange:
             done = sp.run(["php", str(RELEASE.parent / "bin/check-edition.php"), str(edition)], capture_output=True, text=True, timeout=NETWORK,
                           env={"PATH": os.environ.get("PATH", "/usr/bin:/bin")})
         except (OSError, sp.TimeoutExpired) as error:
-            raise Refused(f"the site could not read the new edition: {type(error).__name__}") from None
+            raise Later(f"the site could not read the new edition: {type(error).__name__}") from None
         need(not done.returncode, "the site cannot read the new edition: " + (done.stderr.strip().splitlines() or ["failed"])[-1][:200])
 
     def clean(self, name):

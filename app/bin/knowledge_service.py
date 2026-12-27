@@ -32,7 +32,7 @@ FRESH = 600       # A reception this recent is enough before a title.
 PATIENCE = 60     # Seconds a title waits for the reception it asked.
 PROBE = 900       # Seconds between two checks of the model client, which starts no turn.
 BUSY = 120        # Seconds to try again when the store is locked by the site.
-TRIES = 5         # Later tries of a title that met a busy folder.
+LONGEST = 3600    # Most seconds between two tries of a delivery that meets a fault of the host.
 ACTOR = {"id": "knowledge-service", "kind": "service"}
 FAULTS = (Refused, Problem, OSError, ValueError, KeyError, sqlite3.Error)
 
@@ -211,10 +211,9 @@ class Service:
         try:
             done = self.acquire(row)
         except (Later, sqlite3.OperationalError) as reason:
-            # The text is accepted and kept. Only its delivery met a busy folder.
-            tries = row.get("tries", 0) + 1
-            again = dict(status="queued", at=int(self.clock()) + BUSY, tries=tries, reason="") if tries <= TRIES else dict(status="refused", reason=titles.readable(reason))
-            self.close(row["id"], **again)
+            # A busy folder or a full disk is never an answer on the title. What is written is kept, costs nothing more and leaves later by itself.
+            tries = row.get("tries", 0)
+            self.close(row["id"], status="queued", at=int(self.clock()) + min(BUSY * 2 ** min(tries, 10), LONGEST), tries=tries + 1, reason=titles.readable(reason))
             return True
         except FAULTS as reason:
             # A quota reached or a lost login is not an answer on the title. Its text is kept and it waits.
