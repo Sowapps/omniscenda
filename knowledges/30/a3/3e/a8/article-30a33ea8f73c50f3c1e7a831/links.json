@@ -1,9 +1,82 @@
 {
-  "texts": {},
-  "refused": {},
+  "texts": {
+    "2db04ba678a5dd637773d6044ccb4da7c73f4bc2e9f19b10e1b7da66a98fe303": [
+      [
+        32,
+        42,
+        "article-3b7041bf43a3f3a41b54ce53"
+      ]
+    ],
+    "0f37b0f0bec552c0ce6a68ed3ce3b94cea96989f7b31e27ddfc16bbdafa70311": [
+      [
+        85,
+        88,
+        "article-fd03f2a1084fb5d7f1dbf4d8"
+      ]
+    ],
+    "c9e88417680b05f145149b42eb46ad6997a7e0000833caaf27dd1c668c5bc8b7": [
+      [
+        202,
+        205,
+        "article-98cade58155cd017710310bf"
+      ]
+    ],
+    "a003d38e00d3f5d82cc3aa562a93561375f8fe5010173252871e1f80f5fcd6d0": [
+      [
+        193,
+        198,
+        "article-cf20541c8fb33e7066412009"
+      ]
+    ]
+  },
+  "refused": {
+    "0f37b0f0bec552c0ce6a68ed3ce3b94cea96989f7b31e27ddfc16bbdafa70311": [
+      [
+        85,
+        88,
+        "article-c04befbb7f43009576bfbb0e"
+      ],
+      [
+        229,
+        232,
+        "article-c04befbb7f43009576bfbb0e"
+      ],
+      [
+        511,
+        514,
+        "article-ffbab4fdc5c21d34b15fc5a1"
+      ]
+    ],
+    "0169b7839f8b3b7755258b76295cb7bb9df628a4a69af9319c3893f6e2ca55c0": [
+      [
+        996,
+        999,
+        "article-ffbab4fdc5c21d34b15fc5a1"
+      ],
+      [
+        1054,
+        1058,
+        "article-4f6dc0e0a6a553b2c175708b"
+      ]
+    ],
+    "c9e88417680b05f145149b42eb46ad6997a7e0000833caaf27dd1c668c5bc8b7": [
+      [
+        997,
+        1005,
+        "article-5de570dd7ee9a22e97a244f3"
+      ],
+      [
+        1222,
+        1226,
+        "article-4f6dc0e0a6a553b2c175708b"
+      ]
+    ]
+  },
   "names": {
     "title": "Service worker",
+    "proper": false,
     "forms": [
+      "Service worker",
       "service workers"
     ]
   }
