@@ -593,6 +593,16 @@
       ]
     ],
     [
+      "http",
+      "article-4f6dc0e0a6a553b2c175708b",
+      "article-4f6dc0e0a6a553b2c175708b.json",
+      [
+        "article",
+        "history",
+        "versions"
+      ]
+    ],
+    [
       "insuffisance-aortique",
       "article-c201b710d0b5e145c80968c1",
       "article-c201b710d0b5e145c80968c1.json",
@@ -2131,6 +2141,7 @@
     "article-4bffb4216ad46df4f594d8eb": "bio-informatique/methodes-et-ressources",
     "article-4dbedb71d0aec0beeb826206": "histoire/actes-juridiques",
     "article-4edb8873ee9bffdd431e287d": "informatique/rfc",
+    "article-4f6dc0e0a6a553b2c175708b": "web/technologies",
     "article-50b77b3927f8fbb03e027a6a": "informatique/rfc",
     "article-50ff6f923c6c6d89ec460c52": "informatique/encodages",
     "article-523bc2edfa84a347970d1d4a": "histoire/textes-fondateurs",
