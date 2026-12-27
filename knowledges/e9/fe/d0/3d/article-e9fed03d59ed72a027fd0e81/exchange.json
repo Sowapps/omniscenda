@@ -1,0 +1,22 @@
+{
+  "clinical": true,
+  "meaning": "Régime alimentaire conçu aux États-Unis pour réduire l'hypertension artérielle, riche en fruits, légumes et laitages maigres, étudié en nutrition et en cardiologie.",
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "alimentation/nutrition",
+  "alias": "regime-dash",
+  "filename": "article-e9fed03d59ed72a027fd0e81.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "06244b36d48c282b56fe46e246d3c5c100741e0ab58309e0f72f624c731a3360",
+    "layout.json": "c0b2facf41aa9965ddf2ac4b85bb772708ec0524df21314c125c996e33cfb80c",
+    "links.json": "e080f64a811f57210a41eed9f7760a9450fb965fc0f569e59221b4eda6898c16",
+    "record.json": "dafdb6d75ea8ed48c948bed607fb89d1b5e9821278b827cb93d4f922fe731578"
+  }
+}
