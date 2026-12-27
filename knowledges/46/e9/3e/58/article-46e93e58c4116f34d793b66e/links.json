@@ -1,0 +1,47 @@
+{
+  "texts": {
+    "84df4329289378e9030f4058e8cfb25649b6bfffc5e29bbcb8a8c53894bc51b6": [
+      [
+        558,
+        578,
+        "article-1e1c61bada82036e0fe25ee4"
+      ]
+    ],
+    "998edbdb67bda10d8dab52b06cecec22369a3c9070f304a72a86268ac0bb8c09": [
+      [
+        890,
+        902,
+        "article-c82c1bfcfc57899acf0aa886"
+      ]
+    ],
+    "b871f27d2f862807c9f3941509e5a44daecd70905ac088f601825de3c506a898": [
+      [
+        507,
+        523,
+        "article-8a9e098fd885fb4e2234c875"
+      ]
+    ]
+  },
+  "refused": {
+    "998edbdb67bda10d8dab52b06cecec22369a3c9070f304a72a86268ac0bb8c09": [
+      [
+        75,
+        83,
+        "article-5f75ba1c43b26958d99a08c4"
+      ],
+      [
+        84,
+        93,
+        "article-6a90db1ad56111a67a3a5807"
+      ]
+    ]
+  },
+  "names": {
+    "title": "Nombre rationnel",
+    "proper": false,
+    "forms": [
+      "Nombre rationnel",
+      "nombres rationnels"
+    ]
+  }
+}
