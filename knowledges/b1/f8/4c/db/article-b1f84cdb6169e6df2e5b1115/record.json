@@ -1,0 +1,173 @@
+{
+  "allowed": true,
+  "facts": [],
+  "id": "article-b1f84cdb6169e6df2e5b1115",
+  "kind": "subject",
+  "lang": "fr",
+  "lead": "L'Hérault est un fleuve côtier du sud de la France, en région Occitanie. Il naît au mont Aigoual, dans les Cévennes, et se jette dans la mer Méditerranée à Agde, après un parcours de 147,6 km. Il a donné son nom au département de l'Hérault, qu'il traverse du nord au sud. Son cours est marqué par des gorges taillées dans des plateaux calcaires. Son débit est abondant en moyenne sur l'année, mais très irrégulier : les eaux sont basses en été et des crues soudaines surviennent, souvent à la suite des pluies d'automne.",
+  "leadRefs": [
+    "source-cc4cb04c86214eeb9fce1acc"
+  ],
+  "policy": {
+    "attribution": "Hérault (fleuve)",
+    "export": true,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "relations": [],
+  "revision": 1,
+  "sections": [
+    {
+      "heading": "De la montagne à la mer",
+      "refs": [
+        "source-cc4cb04c86214eeb9fce1acc"
+      ],
+      "text": "La source se trouve près de la station de sports d'hiver de Prat Peyrot. L'encyclopédie collaborative Wikipédia la situe dans le département de la Lozère. Le cours d'eau parcourt ensuite l'ouest du Gard, puis entre dans le département de l'Hérault.\n\nEn entaillant les plateaux calcaires du Thaurac et du causse de la Selle, il forme les gorges de l'Hérault. Le mot causse désigne, dans le sud de la France, un plateau calcaire.\n\nL'embouchure se situe à Agde, entre deux lieux qui se font face : Le Grau-d'Agde sur la rive gauche et La Tamarissière sur la rive droite."
+    },
+    {
+      "heading": "Le bassin versant et l'occupation des sols",
+      "refs": [
+        "source-465444e251b941c64168ea3c",
+        "source-cc4cb04c86214eeb9fce1acc"
+      ],
+      "text": "Le bassin versant est le territoire dont les eaux s'écoulent vers le fleuve. Sa superficie diffère un peu selon les sources. L'établissement public chargé du fleuve annonce 2 500 km² et 164 communes, réparties sur deux départements. Wikipédia indique 2 582 km² pour les dix-huit zones hydrographiques traversées, mais retient 2 550 km² lorsqu'elle commente le débit. Elle compte 166 communes et environ 150 000 habitants.\n\nSelon cette encyclopédie, les forêts et les milieux semi-naturels couvrent 64,84 % du bassin et les territoires agricoles 32 %. Les espaces artificialisés, comme les zones bâties, en occupent 2,83 % et les surfaces en eau 0,33 %. Ces proportions décrivent l'ensemble du bassin, et non les seules rives. Elles ne permettent pas de savoir quelles espèces animales et végétales vivent dans le fleuve, ni dans quel état sont leurs populations."
+    },
+    {
+      "heading": "Un débit abondant mais irrégulier",
+      "refs": [
+        "source-cc4cb04c86214eeb9fce1acc"
+      ],
+      "text": "Les débits présentés ici sont ceux que rapporte Wikipédia. Ils reposent sur des observations faites à Agde pendant 56 ans, de 1952 à 2007, et ne décrivent donc pas les années suivantes.\n\nLe débit moyen y atteint 43,7 m3/s. Rapporté à la surface du bassin, l'écoulement équivaut à une couche d'eau de 543 mm par an, une valeur nettement supérieure à la moyenne française.\n\nCette moyenne cache de forts contrastes entre les saisons. D'octobre à mars, le débit mensuel moyen se situe entre 58,5 et 67,4 m3/s, avec un maximum en janvier. Les basses eaux durent de juin à septembre. En août, le débit moyen tombe à 7,5 m3/s. Ce régime est dit pluvial cévenol : il dépend surtout des pluies, et non de la fonte des neiges."
+    },
+    {
+      "heading": "Des crues soudaines",
+      "refs": [
+        "source-cc4cb04c86214eeb9fce1acc"
+      ],
+      "text": "Les crues de l'Hérault sont souvent liées aux pluies d'automne qui dévalent du massif de l'Aigoual. Elles peuvent provoquer des inondations importantes.\n\nSur la période observée à Agde, de 1952 à 2007, le débit instantané le plus élevé qui ait été enregistré est de 1 460 m3/s, le 1er décembre 1958. Le record pour une journée entière est de 1 320 m3/s, le 19 décembre 1997. Ces valeurs, rapportées par Wikipédia, ne concernent que cette période : elles n'excluent pas des crues plus fortes avant ou après.\n\nLes hydrologues estiment aussi la probabilité des crues. Le débit de pointe d'une crue décennale, qui a environ une chance sur dix d'être atteint ou dépassé chaque année, est évalué à 1 400 m3/s. Celui d'une crue cinquantennale, bien plus rare, est évalué à 1 900 m3/s. Il s'agit d'estimations statistiques et non d'un calendrier : deux fortes crues peuvent se suivre de près.\n\nDeux barrages du bassin ont été construits pour réguler un peu les débits, toujours selon Wikipédia : celui du Salagou, à Clermont-l'Hérault, et celui des Olivettes, sur la Peyne, à Vailhan. Aucun des deux ne se trouve sur l'Hérault lui-même."
+    },
+    {
+      "heading": "L'eau des affluents et l'eau du karst",
+      "refs": [
+        "source-fee252f9ce7b6b0704906d41",
+        "source-9588c450e36392a70b8114b6",
+        "source-50c2c7077ef2a856667a01f7",
+        "source-675025d91bc2aca1db7c4a03"
+      ],
+      "text": "Une partie de l'eau du fleuve vient d'aquifères karstiques, c'est-à-dire de réserves souterraines logées dans des roches calcaires que l'eau a creusées de fissures et de conduits. Le reste arrive notamment par les affluents.\n\nParmi eux figure la Lergue, une rivière de 44,9 km qui naît sur le causse du Larzac, reçoit le Salagou et rejoint l'Hérault sur sa rive droite, entre Pouzols et Canet, selon Wikipédia. La même encyclopédie présente la Vis, longue de 57,8 km, comme un important affluent de la rive droite. Cette rivière illustre le lien entre les cours d'eau et le sous-sol : ses eaux s'infiltrent à Alzon, laissent son lit à sec, puis réapparaissent plus en aval, avant qu'elle ne se jette dans l'Hérault en amont de Ganges. Ces deux rivières sont des exemples et non la liste complète des affluents.\n\nUne étude géochimique du bassin, dont le résumé est diffusé par la base Agris de la FAO, l'organisation des Nations unies pour l'alimentation et l'agriculture, a cherché à distinguer ces apports. Ses auteurs ont analysé des éléments dissous, en particulier le strontium. La proportion de ses isotopes, c'est-à-dire de ses variantes atomiques, dépend des roches traversées et renseigne ainsi sur l'origine de l'eau.\n\nEn période de basses eaux, l'eau recueillie à la sortie du bassin résulte du mélange de deux sources principales. Pendant les quatre crues suivies, l'évolution a été différente à chaque fois. Tantôt les affluents dominaient, tantôt les aquifères karstiques, selon l'intensité, la durée et l'emplacement des pluies. L'état initial du sol et du karst semble également jouer un rôle. Quatre crues ne suffisent toutefois pas à représenter toutes les situations possibles. Le résumé de l'étude évoque les principaux affluents sans les nommer ni indiquer leur part dans le débit.\n\nUne autre étude, parue dans la revue Hydrology and Earth System Sciences, a comparé les fortes crues de 108 stations de mesure dans les Cévennes, le Jura et la Normandie. Elle conclut que les zones karstiques favorisent l'infiltration de l'eau des rivières, allongent les crues et atténuent leur pointe. Ce résultat porte sur trois régions françaises. Il éclaire le contexte cévenol, mais ne mesure pas à lui seul l'effet du karst sur l'Hérault."
+    },
+    {
+      "heading": "Un nom attesté depuis l'Antiquité",
+      "refs": [
+        "source-cc4cb04c86214eeb9fce1acc"
+      ],
+      "text": "Le nom du fleuve apparaît chez plusieurs auteurs antiques, d'après le relevé donné par Wikipédia. Au Ier siècle, le géographe grec Strabon écrit Arauris en lettres grecques, et le géographe latin Pomponius Mela emploie la même forme. Vers 300, l'Itinéraire d'Antonin, un recueil de routes romaines, donne Araura.\n\nLe nom Arauris figure encore, en 1086, dans le cartulaire de Gellone, c'est-à-dire le recueil des actes de cette abbaye. La forme Herau, proche du nom actuel, est citée en 1246. En occitan, le fleuve s'appelle Erau ou Eraur.\n\nLe linguiste Charles Rostaing a proposé d'expliquer ce nom par une racine liée à l'eau, dite pré-indo-européenne, c'est-à-dire issue d'une langue parlée dans la région avant l'arrivée des langues indo-européennes. C'est une hypothèse, et non une certitude.\n\nCes mentions montrent que le fleuve était connu dès l'Antiquité. Elles ne disent rien de la navigation, des ponts ou des moulins qui ont pu marquer son histoire."
+    },
+    {
+      "heading": "La gestion de l'eau et des inondations",
+      "refs": [
+        "source-cc4cb04c86214eeb9fce1acc",
+        "source-465444e251b941c64168ea3c"
+      ],
+      "text": "Le Syndicat mixte du bassin du fleuve Hérault a été créé en 2009. Il a son siège à Clermont-l'Hérault et porte aussi le nom d'EPTB Fleuve Hérault, sigle d'établissement public territorial de bassin. Cette structure publique aide les collectivités à agir à l'échelle de tout le bassin.\n\nSelon sa propre présentation, elle intervient dans trois domaines : la prévention des inondations, la gestion équilibrée de la ressource en eau, et la préservation ou la restauration des milieux aquatiques et des zones humides. Elle porte pour cela plusieurs documents. Le schéma d'aménagement et de gestion des eaux fixe un cadre général. Une stratégie locale traite du risque d'inondation. Un plan de gestion concerne le partage de la ressource en eau. Des programmes d'actions techniques et financiers traduisent ensuite ces orientations sur le terrain.\n\nCette présentation expose les missions de l'établissement, et non ses résultats. L'existence d'un plan de gestion ne dit pas quels volumes d'eau sont prélevés dans le bassin, ni pour quels usages."
+    }
+  ],
+  "slug": "article-b1f84cdb6169e6df2e5b1115",
+  "sources": [
+    {
+      "edition": "web-d1705c3f432dbc9c · 2026-12-27 · b019bd5df79341feeb93ff27eedc664b3d49169e14201347789139bc571cd31c",
+      "id": "source-cc4cb04c86214eeb9fce1acc",
+      "locator": "https://fr.wikipedia.org/wiki/H%C3%A9rault_(fleuve)",
+      "policy": {
+        "attribution": "Hérault (fleuve) — Wikipédia · web-d1705c3f432dbc9c · 2026-12-27 · b019bd5df79341feeb93ff27eedc664b3d49169e14201347789139bc571cd31c",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Hérault (fleuve) — Wikipédia · web-d1705c3f432dbc9c · 2026-12-27 · b019bd5df79341feeb93ff27eedc664b3d49169e14201347789139bc571cd31c",
+      "url": ""
+    },
+    {
+      "edition": "web-c4d164963b81e13e · 2026-12-27 · 5398753464156ffb0fb538f7c3efabdc8d05f895782ac7b5dc98c19c5fc8fbe4",
+      "id": "source-465444e251b941c64168ea3c",
+      "locator": "https://fleuve-herault.fr/eptb-fleuve-herault/le-syndicat/presentation/",
+      "policy": {
+        "attribution": "Présentation - EPTB Fleuve Hérault · web-c4d164963b81e13e · 2026-12-27 · 5398753464156ffb0fb538f7c3efabdc8d05f895782ac7b5dc98c19c5fc8fbe4",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Présentation - EPTB Fleuve Hérault · web-c4d164963b81e13e · 2026-12-27 · 5398753464156ffb0fb538f7c3efabdc8d05f895782ac7b5dc98c19c5fc8fbe4",
+      "url": ""
+    },
+    {
+      "edition": "web-120bba061ff5fea8 · 2026-12-27 · 2c92a736e5f4ef1794b7f21e57e811bfd259077a98a64135413a974aaa11a7b1",
+      "id": "source-fee252f9ce7b6b0704906d41",
+      "locator": "https://agris.fao.org/search/fr/records/65df4c070f3e94b9e5d71742",
+      "policy": {
+        "attribution": "Geochemical flood deconvolution in a Mediterranean catchment (Hérault, France) by Sr isotopes, major and trace elements · web-120bba061ff5fea8 · 2026-12-27 · 2c92a736e5f4ef1794b7f21e57e811bfd259077a98a64135413a974aaa11a7b1",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Geochemical flood deconvolution in a Mediterranean catchment (Hérault, France) by Sr isotopes, major and trace elements · web-120bba061ff5fea8 · 2026-12-27 · 2c92a736e5f4ef1794b7f21e57e811bfd259077a98a64135413a974aaa11a7b1",
+      "url": ""
+    },
+    {
+      "edition": "web-dfb8d6262a35fc88 · 2026-12-27 · c60771f2251311ac253d668e5a585a4d7b00ad29523718d35a07c69b4b568a16",
+      "id": "source-9588c450e36392a70b8114b6",
+      "locator": "https://hess.copernicus.org/articles/25/1259/2021/hess-25-1259-2021.html",
+      "policy": {
+        "attribution": "HESS - Impact of karst areas on runoff generation, lateral flow and interbasin groundwater flow at the storm-event timescale · web-dfb8d6262a35fc88 · 2026-12-27 · c60771f2251311ac253d668e5a585a4d7b00ad29523718d35a07c69b4b568a16",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "HESS - Impact of karst areas on runoff generation, lateral flow and interbasin groundwater flow at the storm-event timescale · web-dfb8d6262a35fc88 · 2026-12-27 · c60771f2251311ac253d668e5a585a4d7b00ad29523718d35a07c69b4b568a16",
+      "url": ""
+    },
+    {
+      "edition": "web-36f63590fa20b239 · 2026-12-27 · 339426580748b68321516e51616d11dc7ee9a4027f7f0203bf3ea86f75fd2eb7",
+      "id": "source-50c2c7077ef2a856667a01f7",
+      "locator": "https://fr.wikipedia.org/wiki/Lergue",
+      "policy": {
+        "attribution": "Lergue — Wikipédia · web-36f63590fa20b239 · 2026-12-27 · 339426580748b68321516e51616d11dc7ee9a4027f7f0203bf3ea86f75fd2eb7",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Lergue — Wikipédia · web-36f63590fa20b239 · 2026-12-27 · 339426580748b68321516e51616d11dc7ee9a4027f7f0203bf3ea86f75fd2eb7",
+      "url": ""
+    },
+    {
+      "edition": "web-f54ea2146b3d875b · 2026-12-27 · 7e0eff389e8a60814f3cbe1faa30d8ceb31f8a7151dd58a280c698e8abf0141e",
+      "id": "source-675025d91bc2aca1db7c4a03",
+      "locator": "https://fr.wikipedia.org/wiki/Vis_(rivi%C3%A8re)",
+      "policy": {
+        "attribution": "Vis (rivière) — Wikipédia · web-f54ea2146b3d875b · 2026-12-27 · 7e0eff389e8a60814f3cbe1faa30d8ceb31f8a7151dd58a280c698e8abf0141e",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Vis (rivière) — Wikipédia · web-f54ea2146b3d875b · 2026-12-27 · 7e0eff389e8a60814f3cbe1faa30d8ceb31f8a7151dd58a280c698e8abf0141e",
+      "url": ""
+    }
+  ],
+  "title": "Hérault (fleuve)",
+  "type": "Article"
+}
