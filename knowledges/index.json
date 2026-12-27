@@ -403,6 +403,16 @@
       ]
     ],
     [
+      "domain-name-system",
+      "article-1f0b3572741d6b68cb3b9036",
+      "article-1f0b3572741d6b68cb3b9036.json",
+      [
+        "article",
+        "history",
+        "versions"
+      ]
+    ],
+    [
       "dysfonction-des-protheses-valvulaires-cardiaques",
       "article-03d66f1ff7b2973e320e7272",
       "article-03d66f1ff7b2973e320e7272.json",
@@ -2215,6 +2225,7 @@
     "article-1ce653b2e992eee063cd50bd": "climat/energie",
     "article-1d457300c940afb3bdbdc407": "informatique/formats",
     "article-1e1c61bada82036e0fe25ee4": "mathematiques/nombres",
+    "article-1f0b3572741d6b68cb3b9036": "informatique/reseaux-informatiques",
     "article-21379158fd4b927223a49c24": "langues/langues-du-monde",
     "article-239504fd7bbcac9724411a8d": "geographie/montagnes",
     "article-2593ec249983e43ee7f890df": "bio-informatique/methodes-et-ressources",
