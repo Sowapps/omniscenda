@@ -1,0 +1,27 @@
+{
+  "texts": {},
+  "refused": {
+    "248b1ad050d64037918654f458a5e33cf36e3b4981b0724ecf55dee5d958c665": [
+      [
+        701,
+        707,
+        "article-122d34af10005ee3c924f384"
+      ]
+    ],
+    "5eea10f62258011cdc59add046848d490e8b887ebe71f4346e239e9aacb003e8": [
+      [
+        303,
+        309,
+        "article-122d34af10005ee3c924f384"
+      ]
+    ]
+  },
+  "names": {
+    "title": "Haleakalā",
+    "proper": true,
+    "forms": [
+      "Haleakalā",
+      "Haleakala"
+    ]
+  }
+}
