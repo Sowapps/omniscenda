@@ -1,0 +1,243 @@
+{
+  "allowed": true,
+  "facts": [],
+  "id": "article-bda17b90c818e30e187f067d",
+  "kind": "subject",
+  "lang": "fr",
+  "lead": "La refactorisation, ou refactoring en anglais, est une pratique de génie logiciel qui consiste à restructurer le code source d'un programme, c'est-à-dire le texte écrit par les développeurs, sans modifier son comportement observable. Le programme doit donc rendre les mêmes services avant et après l'intervention : seule son organisation interne change. La personne qui utilise le programme n'est donc pas censée s'en apercevoir. Le but est en général de rendre le code plus facile à comprendre et moins coûteux à modifier. La pratique va du simple changement de nom d'un élément à une réorganisation importante, obtenue par une suite de petites transformations.",
+  "leadRefs": [
+    "source-b9d45fe91dd2487fe4a6cef2",
+    "source-812cc4d19414ec946454ce3a",
+    "source-2a695fa2e57fdcf70c7f897d"
+  ],
+  "policy": {
+    "attribution": "Refactorisation",
+    "export": true,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "relations": [],
+  "revision": 1,
+  "sections": [
+    {
+      "heading": "Principe et frontières",
+      "refs": [
+        "source-b9d45fe91dd2487fe4a6cef2",
+        "source-812cc4d19414ec946454ce3a",
+        "source-6946993ccd85b5698c22b789"
+      ],
+      "text": "Le mot désigne à la fois un geste et une démarche. Sur son site, l'auteur et développeur Martin Fowler distingue la refactorisation comme modification isolée de la structure interne et l'action de refactoriser, qui enchaîne plusieurs de ces modifications. Dans les deux cas, le comportement observable reste le même.\n\nCe critère sépare la refactorisation des autres travaux sur un logiciel. Ajouter une fonction change ce que le programme fait et n'en relève donc pas. Les deux activités se succèdent pourtant souvent : Fowler raconte qu'après avoir ajouté une fonction et l'avoir fait marcher, il remanie le code pour qu'il soit plus clair à la prochaine lecture.\n\nSelon lui, l'enjeu tient à la durée de vie des logiciels. Un programme qui a du succès doit sans cesse être corrigé et enrichi. Si les ajouts s'empilent sans remaniement, chaque changement devient plus difficile et le travail finit par ralentir fortement. L'encyclopédie collaborative Wikipédia cite aussi, parmi les buts possibles, l'amélioration des performances, un objectif absent de la définition de Fowler."
+    },
+    {
+      "heading": "Origines du terme et de la pratique",
+      "refs": [
+        "source-8f90ee5e9aa1ce5b0051be76",
+        "source-f8c8d9a7b8eb695647d85e31",
+        "source-6946993ccd85b5698c22b789"
+      ],
+      "text": "L'idée évoque la factorisation en mathématiques, qui réécrit une expression sous une forme plus commode sans en changer la valeur. Des programmeurs disaient de même qu'un code était bien « factorisé » lorsqu'il était découpé en blocs logiques. Fowler, qui a interrogé des pionniers du domaine, rapporte toutefois que la plupart ignoraient d'où venait le mot. La plus ancienne mention imprimée qu'il signale figure dans Thinking Forth, un livre de Leo Brodie paru en 1984 et consacré au langage Forth. Il pense que le terme est apparu indépendamment dans la communauté de Smalltalk, un autre langage, d'où viennent selon lui les bases de la pratique actuelle.\n\nLe geste a précédé la théorie. Dans un billet de 2011, Brian Foote, ancien membre du groupe de recherche de Ralph Johnson à l'université de l'Illinois, décrit des programmeurs qui, à la fin des années 1980, amélioraient leur code au fil de l'eau. Bill Opdyke et Ralph Johnson ont ensuite entrepris de cataloguer ces transformations, de les étudier formellement et de voir si elles pouvaient être automatisées.\n\nD'après Wikipédia, les deux hommes emploient le terme dans un article de septembre 1990. William Griswold soutient en 1991 une thèse sur les programmes fonctionnels et procéduraux, puis Opdyke en 1992 une thèse sur les programmes orientés objet, organisés autour d'éléments appelés classes. Le livre de Fowler, Refactoring, paraît en 1999. Foote regrette que cette formalisation ait fait passer la refactorisation pour une activité à part, dont on pourrait se dispenser, alors qu'il y voit une composante normale du développement."
+    },
+    {
+      "heading": "Opérations courantes",
+      "refs": [
+        "source-309cacddc7aa7fce1ade6955",
+        "source-2a695fa2e57fdcf70c7f897d",
+        "source-6946993ccd85b5698c22b789",
+        "source-812cc4d19414ec946454ce3a"
+      ],
+      "text": "Des catalogues donnent un nom à chaque opération, en décrivent les étapes et l'illustrent par des exemples. Beaucoup portent sur les méthodes, des blocs d'instructions nommés que le programme peut appeler. L'extraction de méthode, par exemple, sert à découper un bloc trop long ou à supprimer une répétition : une partie des instructions devient une méthode distincte. L'intégration de méthode suit le chemin inverse. D'autres opérations renomment un élément, déplacent une méthode ou une classe, ou réorganisent la hiérarchie des classes, par exemple en remontant un code commun dans une classe parente.\n\nLes catalogues associent généralement chaque opération à la correction d'un « code smell », littéralement une mauvaise odeur du code, et Wikipédia y voit le déclencheur habituel de la refactorisation. L'expression désigne un indice de conception fragile, comme une méthode très longue ou presque identique à une autre. Une enquête auprès de développeurs, présentée plus loin, nuance ce point : elle attribue un rôle bien plus grand à l'évolution des besoins.\n\nL'exemple qui ouvre le livre de Fowler est le calcul et la mise en forme d'une facture de vidéoclub. L'une des voies qu'il propose est de répartir ce travail entre plusieurs fonctions.\n\nFowler affirme que les opérations de son catalogue s'appliquent à n'importe quel langage. Wikipédia précise au contraire que certaines ne valent que pour certains langages ou types de langages."
+    },
+    {
+      "heading": "Petits pas, tests et outils",
+      "refs": [
+        "source-812cc4d19414ec946454ce3a",
+        "source-6946993ccd85b5698c22b789",
+        "source-309cacddc7aa7fce1ade6955",
+        "source-2098ce98e81f8ffb46b6d485"
+      ],
+      "text": "La méthode défendue par Fowler repose sur de très petites étapes. Chacune change peu de chose, ce qui réduit le risque d'erreur, et le système doit fonctionner après chacune d'elles. Leur accumulation peut néanmoins transformer profondément le code.\n\nLes tests automatiques servent de garde-fou. Wikipédia recommande de préparer avant l'intervention des tests unitaires, qui vérifient que les différentes parties du programme se comportent toujours comme prévu. On modifie un peu, on relance les tests, puis on continue. En cas d'échec, on annule la dernière modification et on s'y prend autrement. Les tests doivent donc être rapides. La même source indique que les partisans de l'extreme programming et d'autres méthodes agiles, des façons d'organiser le développement logiciel, considèrent cette activité comme partie intégrante de leur cycle de travail.\n\nBeaucoup d'environnements de développement, les logiciels dans lesquels on écrit le code, savent exécuter les opérations courantes. Fowler les juge précieux mais non indispensables. Leur emploi n'avait rien de systématique dans une étude diffusée sur arXiv par Silva et ses collègues, menée auprès de développeurs de projets Java hébergés sur GitHub : 55 % des refactorisations y avaient été faites à la main. Les auteurs constataient aussi que l'usage de ces outils variait selon l'environnement employé. Ils supposaient déjà que les outils avaient pu gagner en popularité et en fiabilité au fil des ans. Ce taux reflète donc la situation au moment de l'enquête et ne décrit pas forcément les pratiques actuelles."
+    },
+    {
+      "heading": "Motivations des développeurs",
+      "refs": [
+        "source-309cacddc7aa7fce1ade6955",
+        "source-2098ce98e81f8ffb46b6d485"
+      ],
+      "text": "Pourquoi refactorise-t-on en pratique ? Silva et ses collègues ont posé la question aux auteurs de modifications récentes et recensé 44 motivations pour 12 types d'opérations. Selon eux, l'activité est surtout déclenchée par l'évolution des besoins auxquels le logiciel doit répondre, et bien moins par les mauvaises odeurs du code. L'extraction de méthode répondait à elle seule à 11 objectifs. Elle pouvait par exemple faciliter l'ajout d'une fonction ou la correction d'une erreur. Les auteurs précisent que leur liste n'est pas exhaustive.\n\nUne autre étude diffusée sur arXiv, « Why Developers Refactor Source Code », a examiné des traces écrites plutôt que des réponses. Elle a relevé 287 813 opérations dans l'historique de 150 projets Java, puis analysé à la main 551 propositions de modification. La plupart des refactorisations de cet échantillon visaient à rendre le code plus compréhensible et plus lisible, souvent par de meilleurs noms.\n\nCes deux résultats ne se contredisent pas forcément, car les méthodes diffèrent : l'une interroge les personnes, l'autre lit leurs échanges. Un besoin nouveau peut être l'occasion du remaniement, et la clarté son but. Cette lecture reste une interprétation, et les deux enquêtes ne portent que sur des projets Java hébergés sur GitHub."
+    },
+    {
+      "heading": "Risques d'erreurs et sécurité",
+      "refs": [
+        "source-6946993ccd85b5698c22b789",
+        "source-2a695fa2e57fdcf70c7f897d",
+        "source-a6d09f7e9401c58ce4a79a1a"
+      ],
+      "text": "Conserver le comportement est l'objectif, pas une garantie. Une opération mal conduite peut introduire des erreurs. L'étude « Assessing the Bug-Proneness of Refactored Code », diffusée sur arXiv, a suivi le devenir de code remanié. Elle conclut que, dans l'ensemble, ce code est moins sujet aux défauts que le code non remanié. Le risque varie toutefois selon les cas. Parmi 19 622 refactorisations isolées, 5,77 % touchaient des éléments de code devenus ensuite défectueux. Parmi 7 828 refactorisations composites, qui combinent plusieurs opérations, la part était de 1,75 %. Des opérations simples, comme l'extraction de méthode, figuraient parmi celles que les auteurs associent le plus souvent à des défauts.\n\nPour expliquer l'écart entre ces deux taux, les auteurs avancent comme piste que les opérations isolées sont souvent mêlées à d'autres changements, qui peuvent eux aussi créer des erreurs. Ils concluent pourtant que le risque accru lié aux opérations isolées concerne surtout les refactorisations dites pures, c'est-à-dire menées pour elles-mêmes, sans être mêlées à d'autres modifications du code. Ils citent aussi la présence de mauvaises odeurs du code parmi les facteurs de risque. Ces chiffres appellent une lecture prudente : à elles seules, de telles proportions ne prouvent pas que la refactorisation a causé chaque défaut.\n\nUne étude publiée en 2023 dans Empirical Software Engineering s'est intéressée à la sécurité, à partir de 39 projets et de 7 708 enregistrements de modifications contenant une refactorisation. Elle conclut à un lien limité dans l'ensemble. Certaines opérations amélioraient des aspects de la sécurité. D'autres, comme l'extraction d'une classe parente, apparaissaient plus souvent dans des modifications ayant contribué à introduire des vulnérabilités, c'est-à-dire des failles exploitables. Cette dernière partie de l'analyse ne portait toutefois que sur neuf des 39 projets, ceux reliés à une base de vulnérabilités connues. Presque tous les projets étudiés dépendent de la fondation Apache, qui héberge des logiciels libres, et les auteurs n'excluent pas d'autres résultats ailleurs."
+    },
+    {
+      "heading": "Apport des modèles de langage",
+      "refs": [
+        "source-b237f12b1f3f7bbb7483c374"
+      ],
+      "text": "Les grands modèles de langage, des systèmes d'intelligence artificielle capables de produire du texte et du code, ouvrent une autre voie d'automatisation. Une étude diffusée sur arXiv, « An Empirical Study on the Potential of LLMs in Automated Software Refactoring », a soumis à GPT-4 et à Gemini des fichiers Java présentant 180 occasions de remanier le code, établies à partir de refactorisations réelles de 20 projets. Sans aide particulière, GPT-4 n'a repéré que 28 de ces occasions et Gemini 7. Avec des consignes précisant le type d'opération attendu et la zone à examiner, le taux de réussite de GPT-4 est passé de 15,6 % à 86,7 %.\n\nLes propositions n'étaient pas toutes sûres. Sur 313 solutions suggérées par les deux modèles, 22 changeaient le fonctionnement du programme ou contenaient des erreurs de syntaxe, c'est-à-dire des fautes d'écriture du code. Les auteurs rappellent que ces modèles généralistes ne vérifient pas l'équivalence entre le code reçu et le code rendu. Ils proposent donc de repérer les opérations suggérées, puis de les faire exécuter par des outils classiques bien testés. Ils envisagent aussi une validation par des développeurs.\n\nCes résultats concernent des fichiers Java et deux modèles seulement, dans les versions testées par cette étude. Ils ne permettent de juger ni d'autres modèles, ni des versions de GPT et de Gemini sorties après ces essais."
+    }
+  ],
+  "slug": "article-bda17b90c818e30e187f067d",
+  "sources": [
+    {
+      "edition": "web-16c7703f9840fe5a · 2026-12-27 · 6a7c69baf0f86febf7114a26fd2504cb362a796f1402a159e3320df4d2eda0a4",
+      "id": "source-b9d45fe91dd2487fe4a6cef2",
+      "locator": "https://www.martinfowler.com/bliki/DefinitionOfRefactoring.html",
+      "policy": {
+        "attribution": "Definition Of Refactoring · web-16c7703f9840fe5a · 2026-12-27 · 6a7c69baf0f86febf7114a26fd2504cb362a796f1402a159e3320df4d2eda0a4",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Definition Of Refactoring · web-16c7703f9840fe5a · 2026-12-27 · 6a7c69baf0f86febf7114a26fd2504cb362a796f1402a159e3320df4d2eda0a4",
+      "url": ""
+    },
+    {
+      "edition": "web-b93d36b5e16acb2d · 2026-12-27 · 905a12a2c4f697a2a975a207476c92bbfe7120dfc828f0f6d73bc28e20e2cebf",
+      "id": "source-812cc4d19414ec946454ce3a",
+      "locator": "https://refactoring.com/",
+      "policy": {
+        "attribution": "Refactoring · web-b93d36b5e16acb2d · 2026-12-27 · 905a12a2c4f697a2a975a207476c92bbfe7120dfc828f0f6d73bc28e20e2cebf",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Refactoring · web-b93d36b5e16acb2d · 2026-12-27 · 905a12a2c4f697a2a975a207476c92bbfe7120dfc828f0f6d73bc28e20e2cebf",
+      "url": ""
+    },
+    {
+      "edition": "web-4e16fdcd111f4d00 · 2026-12-27 · ad08dae5dee72ac1cdbe312a66ef3021ae1b5c6cff52b53b42edf5f0d3cf9316",
+      "id": "source-2a695fa2e57fdcf70c7f897d",
+      "locator": "https://ar5iv.labs.arxiv.org/html/2505.08005",
+      "policy": {
+        "attribution": "[2505.08005] Assessing the Bug-Proneness of Refactored Code: A Longitudinal Multi-Project Study · web-4e16fdcd111f4d00 · 2026-12-27 · ad08dae5dee72ac1cdbe312a66ef3021ae1b5c6cff52b53b42edf5f0d3cf9316",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "[2505.08005] Assessing the Bug-Proneness of Refactored Code: A Longitudinal Multi-Project Study · web-4e16fdcd111f4d00 · 2026-12-27 · ad08dae5dee72ac1cdbe312a66ef3021ae1b5c6cff52b53b42edf5f0d3cf9316",
+      "url": ""
+    },
+    {
+      "edition": "web-ffd562976dac72e3 · 2026-12-27 · 59365314b2b61527b1bf41a842a8b873c8c1ea305fdcf603c176cdaf0ef6137f",
+      "id": "source-6946993ccd85b5698c22b789",
+      "locator": "https://en.wikipedia.org/wiki/Code_refactoring",
+      "policy": {
+        "attribution": "Code refactoring - Wikipedia · web-ffd562976dac72e3 · 2026-12-27 · 59365314b2b61527b1bf41a842a8b873c8c1ea305fdcf603c176cdaf0ef6137f",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Code refactoring - Wikipedia · web-ffd562976dac72e3 · 2026-12-27 · 59365314b2b61527b1bf41a842a8b873c8c1ea305fdcf603c176cdaf0ef6137f",
+      "url": ""
+    },
+    {
+      "edition": "web-91b8f3281f0f0715 · 2026-12-27 · f16dcff4e7f246421ddbcfa7d955d51205c06ba826effe9fade3169f73adb8e9",
+      "id": "source-8f90ee5e9aa1ce5b0051be76",
+      "locator": "https://martinfowler.com/bliki/EtymologyOfRefactoring.html",
+      "policy": {
+        "attribution": "Etymology Of Refactoring · web-91b8f3281f0f0715 · 2026-12-27 · f16dcff4e7f246421ddbcfa7d955d51205c06ba826effe9fade3169f73adb8e9",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Etymology Of Refactoring · web-91b8f3281f0f0715 · 2026-12-27 · f16dcff4e7f246421ddbcfa7d955d51205c06ba826effe9fade3169f73adb8e9",
+      "url": ""
+    },
+    {
+      "edition": "web-91994dc7375dcd4a · 2026-12-27 · df59b351fdb1b8b06654bc0e9a633c5cab7d862cb701fb3888196f9dd88f599e",
+      "id": "source-f8c8d9a7b8eb695647d85e31",
+      "locator": "https://www.laputan.org/catfish/2011/02/refactorings-original-sin.html",
+      "policy": {
+        "attribution": "Refactoring's Original Sin: Part I - Catfish in the Memepool · web-91994dc7375dcd4a · 2026-12-27 · df59b351fdb1b8b06654bc0e9a633c5cab7d862cb701fb3888196f9dd88f599e",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Refactoring's Original Sin: Part I - Catfish in the Memepool · web-91994dc7375dcd4a · 2026-12-27 · df59b351fdb1b8b06654bc0e9a633c5cab7d862cb701fb3888196f9dd88f599e",
+      "url": ""
+    },
+    {
+      "edition": "web-f44b4221b477b582 · 2026-12-27 · 0f9867c8ad5844268c3ad08f8a55129a17465291803f97906bc0e204511c66bb",
+      "id": "source-309cacddc7aa7fce1ade6955",
+      "locator": "https://ar5iv.labs.arxiv.org/html/1607.02459",
+      "policy": {
+        "attribution": "[1607.02459] Why We Refactor? Confessions of GitHub Contributors · web-f44b4221b477b582 · 2026-12-27 · 0f9867c8ad5844268c3ad08f8a55129a17465291803f97906bc0e204511c66bb",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "[1607.02459] Why We Refactor? Confessions of GitHub Contributors · web-f44b4221b477b582 · 2026-12-27 · 0f9867c8ad5844268c3ad08f8a55129a17465291803f97906bc0e204511c66bb",
+      "url": ""
+    },
+    {
+      "edition": "web-ac5402b0b81dd239 · 2026-12-27 · 1467f7add0feb33581edb93fded969779c62e45b1ec3fd5f647ad2d5e93b85da",
+      "id": "source-2098ce98e81f8ffb46b6d485",
+      "locator": "https://ar5iv.labs.arxiv.org/html/2101.01430",
+      "policy": {
+        "attribution": "[2101.01430] Why Developers Refactor Source Code: A Mining-based Study · web-ac5402b0b81dd239 · 2026-12-27 · 1467f7add0feb33581edb93fded969779c62e45b1ec3fd5f647ad2d5e93b85da",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "[2101.01430] Why Developers Refactor Source Code: A Mining-based Study · web-ac5402b0b81dd239 · 2026-12-27 · 1467f7add0feb33581edb93fded969779c62e45b1ec3fd5f647ad2d5e93b85da",
+      "url": ""
+    },
+    {
+      "edition": "PMC10209315 · 2026-12-27 · cbaadee436e5b79390af1cc4719db7bf9d197da7e717e5bfe8d476e5733eb07a",
+      "id": "source-a6d09f7e9401c58ce4a79a1a",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC10209315.1/PMC10209315.1.xml",
+      "policy": {
+        "attribution": "Rubbing salt in the wound? A large-scale investigation into the effects of refactoring on security · PMC10209315 · 2026-12-27 · cbaadee436e5b79390af1cc4719db7bf9d197da7e717e5bfe8d476e5733eb07a",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Rubbing salt in the wound? A large-scale investigation into the effects of refactoring on security · PMC10209315 · 2026-12-27 · cbaadee436e5b79390af1cc4719db7bf9d197da7e717e5bfe8d476e5733eb07a",
+      "url": ""
+    },
+    {
+      "edition": "web-9768b2d2510af834 · 2026-12-27 · 1fc0bceb463042e6385c520727a844885bce4b5d879edc286d019bf6ce95d033",
+      "id": "source-b237f12b1f3f7bbb7483c374",
+      "locator": "https://ar5iv.labs.arxiv.org/html/2411.04444",
+      "policy": {
+        "attribution": "[2411.04444] An Empirical Study on the Potential of LLMs in Automated Software Refactoring · web-9768b2d2510af834 · 2026-12-27 · 1fc0bceb463042e6385c520727a844885bce4b5d879edc286d019bf6ce95d033",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "[2411.04444] An Empirical Study on the Potential of LLMs in Automated Software Refactoring · web-9768b2d2510af834 · 2026-12-27 · 1fc0bceb463042e6385c520727a844885bce4b5d879edc286d019bf6ce95d033",
+      "url": ""
+    }
+  ],
+  "title": "Refactorisation",
+  "type": "Article"
+}
