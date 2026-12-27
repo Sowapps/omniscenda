@@ -1,0 +1,33 @@
+{
+  "texts": {},
+  "refused": {
+    "3af2f656dc879ee9bbc05e1f743cf9b876ed8fde769940c35492f7f771a4c584": [
+      [
+        11,
+        20,
+        "article-21379158fd4b927223a49c24"
+      ]
+    ],
+    "9c019ed0a015e9e3ead874e09cff09a4a8c2f32283d4010dd144520cba8af5a1": [
+      [
+        4,
+        7,
+        "article-549c66a012cfbe374e15e956"
+      ]
+    ]
+  },
+  "names": {
+    "title": "Castor d’Europe",
+    "proper": false,
+    "forms": [
+      "Castor d’Europe",
+      "Castors d’Europe",
+      "Castor eurasien",
+      "Castors eurasiens",
+      "Castor fiber",
+      "castor européen",
+      "castor d’Eurasie",
+      "castor eurasien"
+    ]
+  }
+}
