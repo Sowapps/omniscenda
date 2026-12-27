@@ -1,0 +1,140 @@
+{
+  "allowed": true,
+  "facts": [],
+  "id": "article-6d3ff87452114735aa14de97",
+  "kind": "subject",
+  "lang": "fr",
+  "lead": "La taïga, ou forêt boréale, est un biome terrestre, c'est-à-dire un grand ensemble écologique défini par son climat et sa végétation. Elle est formée surtout de conifères (épicéas, pins, sapins et mélèzes) et s'étend dans les régions froides de l'hémisphère Nord, en Amérique du Nord comme en Eurasie. C'est le plus vaste biome terrestre, et ses surfaces boisées représentent environ un tiers des forêts du monde. Le froid, la brièveté de la saison de croissance, la minceur des sols et les incendies façonnent ses paysages. La taïga compte aussi dans le climat mondial, car ses arbres et surtout ses sols contiennent beaucoup de carbone. Une étude satellitaire parue dans la revue Biogeosciences, qui porte sur les années 1985 à 2020, indique qu'elle s'est réchauffée plus vite que tout autre biome forestier au cours des dernières décennies et que son couvert arboré s'est déplacé vers le nord pendant cette période.",
+  "leadRefs": [
+    "source-29e96686b95cc4e936c6d415",
+    "source-47b9c768bc2858d419c98ed4",
+    "source-2854bbace13456223dc1f037"
+  ],
+  "policy": {
+    "attribution": "Taïga",
+    "export": true,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "relations": [],
+  "revision": 1,
+  "sections": [
+    {
+      "heading": "Répartition et subdivisions",
+      "refs": [
+        "source-29e96686b95cc4e936c6d415"
+      ],
+      "text": "En Amérique du Nord, la taïga s'étend sur la plus grande partie de l'intérieur du Canada, en Alaska et dans quelques secteurs du nord des États-Unis contigus. En Eurasie, elle occupe la majeure partie de la Suède et de la Finlande, une grande partie de la Norvège et un immense espace russe, de la Carélie à l'océan Pacifique, avec une large part de la Sibérie. On la trouve aussi dans le nord du Kazakhstan, de la Mongolie et du Japon, sur l'île de Hokkaido, ainsi que dans certaines zones basses ou côtières d'Islande.\n\nAu nord, la forêt cède la place à la toundra, où la saison devient trop courte pour qu'elle se maintienne. Le passage de l'une à l'autre se fait dans une zone de transition, que les écologues appellent un écotone.\n\nAu Canada, en Scandinavie et en Finlande, on distingue habituellement trois sous-zones. La zone boréale supérieure est la plus septentrionale. La zone moyenne est une forêt dense, dite fermée. La zone méridionale, également fermée, bénéficie de la saison de croissance la plus longue et la plus chaude du biome, et des feuillus tempérés comme l'érable, l'orme ou le chêne y apparaissent parmi les conifères. Le vocabulaire peut donc prêter à confusion : « taïga » désigne parfois la seule zone supérieure, alors que cet article emploie le mot pour l'ensemble de la forêt boréale."
+    },
+    {
+      "heading": "Saison de croissance et sols",
+      "refs": [
+        "source-29e96686b95cc4e936c6d415",
+        "source-47b9c768bc2858d419c98ed4",
+        "source-2854bbace13456223dc1f037"
+      ],
+      "text": "Les hivers de la taïga sont rudes, mais la durée de la saison de croissance compte aussi beaucoup pour les arbres. Avec la température de l'été, elle détermine en partie les espèces présentes. Au Canada et en Scandinavie, on l'estime souvent par la période où la température moyenne sur 24 heures atteint au moins 5 °C. Elle dure de 80 à 150 jours dans les plaines de la taïga, au Canada, et de 145 à 180 jours dans la forêt fermée des côtes de Scandinavie et de Finlande, où l'océan exerce son influence. À la limite de la toundra, elle tombe à 50 à 70 jours, et la moyenne du mois le plus chaud ne dépasse généralement pas 10 °C.\n\nD'autres auteurs comptent plutôt les jours sans gel. On en relève de 80 à 120 dans le sud-ouest du Yukon, au Canada, et 108 en moyenne dans la forêt du parc national Kenozerski, dans le nord-ouest de la Russie. Ces deux mesures ne sont pas directement comparables.\n\nLes sols sont souvent minces. En Alaska, un épais tapis de mousses, de lichens et de débris peut recouvrir celui des vieilles forêts, jusqu'à ce qu'un incendie en retire une partie. Dans certaines régions, le sous-sol contient du pergélisol, un sol qui reste gelé d'une année à l'autre. Son dégel transforme le milieu et peut libérer du carbone accumulé depuis longtemps."
+    },
+    {
+      "heading": "Arbres et adaptations au froid",
+      "refs": [
+        "source-29e96686b95cc4e936c6d415",
+        "source-47b9c768bc2858d419c98ed4"
+      ],
+      "text": "La taïga compte peu d'espèces de conifères, réparties pour l'essentiel en quatre genres : l'épicéa, le sapin, le pin et le mélèze. Leur part change selon les régions. L'épicéa domine en Amérique du Nord. En Scandinavie et en Finlande, épicéas, pins et bouleaux se mélangent. La Russie associe, selon les secteurs, épicéas, pins et mélèzes, tandis que la Sibérie orientale est une immense forêt de mélèzes. Les feuillus ne sont donc pas absents : le bouleau et le tremble accompagnent les conifères dans tout le sud de la Sibérie.\n\nPlusieurs traits aident ces arbres à supporter l'hiver. La forme étroite et conique des conifères nordiques et leurs branches tombantes facilitent la chute de la neige. Beaucoup modifient leur chimie interne selon les saisons pour mieux résister au gel ; on parle d'endurcissement. Leurs racines, souvent peu profondes, exploitent des sols minces. L'épicéa, le sapin et le pin gardent un feuillage toute l'année. Le mélèze, extrêmement résistant au froid, perd au contraire ses aiguilles à la mauvaise saison : tous les conifères de la taïga ne sont donc pas à feuillage persistant.\n\nDans les forêts d'Alaska, des mousses et des lichens tapissent le sol au pied des arbres. Des arbustes, comme les saules et les myrtilliers, complètent cette végétation."
+    },
+    {
+      "heading": "Faune",
+      "refs": [
+        "source-29e96686b95cc4e936c6d415",
+        "source-47b9c768bc2858d419c98ed4"
+      ],
+      "text": "Les grands herbivores les plus caractéristiques sont l'élan et le renne, appelé caribou en Amérique du Nord. D'autres cervidés, comme le chevreuil, vivent dans certaines forêts boréales fermées du sud. Le plus grand animal du biome est le bison des bois, présent dans le nord du Canada et en Alaska.\n\nLes animaux n'utilisent pas tous des forêts du même âge. En Alaska, le National Park Service, l'agence des parcs nationaux des États-Unis, décrit ce lien après un incendie. L'élan broute les arbustes et les feuillus des jeunes peuplements. Les campagnols et d'autres petits animaux y mangent les plantes nouvelles et servent à leur tour de proies aux chouettes et hiboux, aux renards et aux martres. Les forêts mûres, où mousses et lichens se sont reconstitués, sont en revanche importantes pour le caribou et pour de nombreuses espèces d'oiseaux. Une mosaïque de peuplements jeunes et anciens offre ainsi des habitats complémentaires. Ces exemples viennent d'Alaska et ne décrivent pas toute la faune de la taïga."
+    },
+    {
+      "heading": "Feu et renouvellement de la forêt",
+      "refs": [
+        "source-29e96686b95cc4e936c6d415",
+        "source-47b9c768bc2858d419c98ed4"
+      ],
+      "text": "Le feu fait naturellement partie de la forêt boréale, qui brûle depuis des milliers d'années. En remplaçant par endroits de vieux peuplements par de jeunes, il crée une mosaïque de forêts d'âges différents. En Alaska, la foudre déclenche couramment des incendies. Dans le centre de cet État, la forêt d'épicéas brûle généralement tous les 60 à 150 ans, selon le National Park Service. Cet intervalle concerne cette région et ne vaut pas nécessairement pour toute la taïga.\n\nL'épicéa noir d'Amérique du Nord illustre cette relation. Ses branches basses touchent un tapis de mousses inflammable et conduisent les flammes jusqu'à la cime. Son écorce mince et ses racines superficielles le rendent très vulnérable, et le feu le tue facilement. Mais la chaleur fait libérer les graines de ses cônes, et de jeunes plants s'installent en général dans les 5 à 10 ans qui suivent. Bouleaux et trembles reviennent vite eux aussi, par des rejets souterrains ou par des graines venues des arbres voisins.\n\nToutes les espèces ne sont pas aussi bien préparées. Le sapin baumier se reproduit mal après un incendie, car ses cônes se défont à maturité et ne gardent pas de graines dans la cime. Des feux plus rapprochés peuvent aussi modifier la flore et la faune, faire dégeler le pergélisol et libérer du carbone du sol. Sur une page sans date, le National Park Service signale une hausse des surfaces brûlées en Alaska et au Canada sur une période de 15 ans, ainsi que des feux dans des secteurs déjà brûlés peu auparavant."
+    },
+    {
+      "heading": "Carbone et climat",
+      "refs": [
+        "source-2854bbace13456223dc1f037"
+      ],
+      "text": "En poussant, les arbres retirent du dioxyde de carbone de l'air et en conservent le carbone. L'étude de Biogeosciences sur la période 1985-2020 rappelle, d'après des travaux antérieurs, que la végétation aérienne de la région boréale contient 38 ± 3,1 pétagrammes de carbone, un pétagramme valant un milliard de tonnes. L'essentiel du stock se trouve toutefois sous terre. La même étude reprend une estimation de 2015 selon laquelle le sous-sol boréal renfermerait la moitié du carbone des sols du monde. Elle attribue en outre aux forêts boréales 20,8 % du puits de carbone forestier mondial, c'est-à-dire de l'absorption nette de carbone par les forêts.\n\nCe rôle n'est pas garanti. Le réchauffement stimule la respiration des écosystèmes, qui rejette du carbone. Le dégel du pergélisol peut en libérer d'importantes réserves anciennes, et davantage d'incendies ou de coupes pourrait annuler des gains régionaux.\n\nLes arbres agissent aussi sur la température en modifiant la part du rayonnement solaire que la surface renvoie. Un couvert plus étendu dans les hautes latitudes peut ainsi renforcer le réchauffement. Stocker du carbone et refroidir le climat ne vont donc pas toujours de pair."
+    },
+    {
+      "heading": "Déplacement récent du couvert arboré",
+      "refs": [
+        "source-2854bbace13456223dc1f037",
+        "source-29e96686b95cc4e936c6d415"
+      ],
+      "text": "L'étude de Biogeosciences a suivi par satellite le couvert arboré boréal. Selon elle, il a gagné 0,844 million de km2 entre 1985 et 2020, soit une hausse relative de 12 %. Sa position s'est décalée vers le nord de 0,29° de latitude en moyenne et de 0,43° en valeur médiane. Les gains les plus forts se situent entre 64 et 68° N. Des pertes nettes, plus faibles, touchent le sud du biome, entre 47 et 52° N.\n\nLes forêts jeunes, âgées de 36 ans au plus, y représentent 15,4 % de la surface boisée. Selon les auteurs, elles contiennent de 1,1 à 5,9 pétagrammes de carbone aérien et pourraient en fixer de 2,3 à 3,8 de plus si on les laissait mûrir. Cette quantité est à comparer à la hausse de la respiration des écosystèmes due au réchauffement, estimée entre 5 et 28 pétagrammes de 1985 à 2020 : les nouveaux arbres pourraient la compenser en partie, sans que le bilan soit établi.\n\nCette avancée générale masque des situations contraires. En Amérique du Nord, des pertes correspondent à des incendies et à des pullulations d'insectes, comme les scolytes en Colombie-Britannique et la tordeuse des bourgeons de l'épinette au Québec. À l'échelle du biome, la surface perturbée chaque année est passée de 53 546 km2 en 2000 à 60 275 km2 en 2020, une hausse que les auteurs jugent modeste.\n\nLa chaleur ne profite pas à tous les arbres. D'après l'article de Wikipédia en anglais, des étés inhabituellement chauds freinent la croissance de l'épicéa blanc dans une grande partie de la forêt boréale d'Alaska, alors que des arbres de certaines marges très froides poussent plus vite. Le déplacement observé jusqu'en 2020 ne permet donc pas, à lui seul, de prévoir l'étendue future de la taïga."
+    },
+    {
+      "heading": "Usages humains et gestion du feu",
+      "refs": [
+        "source-29e96686b95cc4e936c6d415",
+        "source-2854bbace13456223dc1f037",
+        "source-47b9c768bc2858d419c98ed4"
+      ],
+      "text": "La taïga est aussi un milieu habité et exploité. Dans certaines régions, dont la Scandinavie et l'ouest de la Russie, sa zone méridionale est couramment utilisée pour l'agriculture. On y coupe également du bois. Une étude de 2023, citée par celle de Biogeosciences, relève des pertes de couvert arboré sur les marges sud de la forêt boréale nord-américaine, surtout là où sévissent les incendies et les coupes. Ce constat porte sur l'Amérique du Nord ; il ne mesure pas l'effet de l'exploitation forestière dans l'ensemble du biome.\n\nLa gestion du feu oblige à arbitrer entre sécurité et fonctionnement naturel. Dans les parcs d'Alaska, le National Park Service explique que les gestionnaires protègent les habitants, les localités et certains secteurs. Dans des zones reculées, des incendies sont en revanche gérés pour leurs effets bénéfiques sur la nature. Les scientifiques y observent la végétation au fil du temps, et ces observations aident l'agence à prendre ses décisions.\n\nCes exemples ne donnent qu'une vue partielle des relations entre les sociétés et la taïga. Ils ne permettent pas de décrire la vie des peuples autochtones de la forêt boréale, ni de dire quelle part de celle-ci est exploitée ou protégée."
+    }
+  ],
+  "slug": "article-6d3ff87452114735aa14de97",
+  "sources": [
+    {
+      "edition": "web-be4556688e3bec78 · 2026-12-27 · 53f4a5026dcb6ae72a5b59922a66a9ddf6e241e49ce519d9d5e00b580338a710",
+      "id": "source-29e96686b95cc4e936c6d415",
+      "locator": "https://en.wikipedia.org/wiki/Taiga",
+      "policy": {
+        "attribution": "Taiga - Wikipedia · web-be4556688e3bec78 · 2026-12-27 · 53f4a5026dcb6ae72a5b59922a66a9ddf6e241e49ce519d9d5e00b580338a710",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Taiga - Wikipedia · web-be4556688e3bec78 · 2026-12-27 · 53f4a5026dcb6ae72a5b59922a66a9ddf6e241e49ce519d9d5e00b580338a710",
+      "url": ""
+    },
+    {
+      "edition": "web-d3708707caeb5403 · 2026-12-27 · 85382bf090984958635f984c5a30860921213ce03b340941e6eaa1cc0852c654",
+      "id": "source-47b9c768bc2858d419c98ed4",
+      "locator": "https://www.nps.gov/articles/000/fire-in-ecosystems-boreal-forest.htm",
+      "policy": {
+        "attribution": "Fire in Ecosystems: Boreal Forest (U.S. National Park Service) · web-d3708707caeb5403 · 2026-12-27 · 85382bf090984958635f984c5a30860921213ce03b340941e6eaa1cc0852c654",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Fire in Ecosystems: Boreal Forest (U.S. National Park Service) · web-d3708707caeb5403 · 2026-12-27 · 85382bf090984958635f984c5a30860921213ce03b340941e6eaa1cc0852c654",
+      "url": ""
+    },
+    {
+      "edition": "web-3d2c0e623920d1b0 · 2026-12-27 · de2a31d76bfa9519c5bd1a03a9e174ad077c783a09e6e48fb943ea1ee199d510",
+      "id": "source-2854bbace13456223dc1f037",
+      "locator": "https://bg.copernicus.org/articles/23/1089/2026/",
+      "policy": {
+        "attribution": "BG - Northward shift of boreal tree cover confirmed by satellite record · web-3d2c0e623920d1b0 · 2026-12-27 · de2a31d76bfa9519c5bd1a03a9e174ad077c783a09e6e48fb943ea1ee199d510",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "BG - Northward shift of boreal tree cover confirmed by satellite record · web-3d2c0e623920d1b0 · 2026-12-27 · de2a31d76bfa9519c5bd1a03a9e174ad077c783a09e6e48fb943ea1ee199d510",
+      "url": ""
+    }
+  ],
+  "title": "Taïga",
+  "type": "Article"
+}

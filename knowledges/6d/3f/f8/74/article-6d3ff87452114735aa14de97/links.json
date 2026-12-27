@@ -1,0 +1,36 @@
+{
+  "texts": {
+    "fd3e8b66ae86c5ab1512caf4fadf5dba7dfd492d10e6bbd230becd1ab9fa2ecc": [
+      [
+        576,
+        583,
+        "article-044305caf2f0a6706fc6e2f5"
+      ]
+    ]
+  },
+  "refused": {
+    "4d7e16f4406f101d5ff01e005bb4b9f52ad13b126be3f39c6174aa7b152df1df": [
+      [
+        818,
+        824,
+        "article-122d34af10005ee3c924f384"
+      ],
+      [
+        1146,
+        1152,
+        "article-122d34af10005ee3c924f384"
+      ]
+    ]
+  },
+  "names": {
+    "title": "Taïga",
+    "proper": false,
+    "forms": [
+      "Taïga",
+      "taïgas",
+      "taiga",
+      "forêt boréale",
+      "forêts boréales"
+    ]
+  }
+}
