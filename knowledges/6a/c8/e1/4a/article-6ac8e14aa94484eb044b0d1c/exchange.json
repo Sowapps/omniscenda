@@ -1,0 +1,20 @@
+{
+  "clinical": true,
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "informatique/outils",
+  "alias": "sqlite",
+  "filename": "article-6ac8e14aa94484eb044b0d1c.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "30d76261e3908615d65b27dbc50c60c87535bc6a5c092fcedbda7239ce68b1d1",
+    "layout.json": "c97e13f479f7933176446c4e103af4a0983b0cf727834db833d3c937e9fee4ce",
+    "record.json": "d665c87a6e7d442a8713ea720f3cb82245b970979ffafb45e4636b4ed197397a"
+  }
+}

@@ -1,0 +1,236 @@
+{
+  "allowed": true,
+  "facts": [],
+  "id": "article-6ac8e14aa94484eb044b0d1c",
+  "kind": "subject",
+  "lang": "fr",
+  "lead": "SQLite est un moteur de base de données relationnelle : un logiciel qui range des informations dans des tables et permet de les interroger avec le langage SQL. Il se présente comme une bibliothèque, c'est-à-dire un composant intégré à une application, et non comme un serveur installé à part. Une base complète tient normalement dans un seul fichier principal sur le disque. Le projet a commencé en 2000 et son code appartient au domaine public. Avec toutes ses fonctions, la bibliothèque peut occuper moins de 900 Kio, selon la plateforme et les réglages de compilation. Ses développeurs la décrivent comme la base de données la plus déployée au monde, un classement qu'ils énoncent eux-mêmes. SQLite convient surtout au stockage local d'une application ou d'un appareil. Il est moins adapté lorsque de nombreux programmes doivent écrire en même temps.",
+  "leadRefs": [
+    "source-53b6898e73a210a36ee280aa",
+    "source-be4c48c5b36e8ffc8eac036a",
+    "source-c3a86e88284d604ac739062f"
+  ],
+  "policy": {
+    "attribution": "SQLite",
+    "export": true,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "relations": [],
+  "revision": 1,
+  "sections": [
+    {
+      "heading": "Un moteur sans serveur",
+      "refs": [
+        "source-77d1a25d29c071cff354f3a4",
+        "source-53b6898e73a210a36ee280aa"
+      ],
+      "text": "La plupart des moteurs SQL fonctionnent comme un programme séparé, le serveur. Les applications lui envoient leurs demandes et reçoivent ses réponses. Avec SQLite, l'application lit et écrit elle-même dans les fichiers de la base, au moyen de la bibliothèque qu'elle contient. Il n'y a donc aucun serveur à installer, à configurer ou à surveiller.\n\nCe choix a une contrepartie, que la documentation du projet reconnaît. Un serveur protège mieux les données contre les erreurs de l'application cliente, car un défaut de mémoire chez le client ne peut pas abîmer la mémoire du serveur. Il coordonne aussi plus finement les accès simultanés.\n\nLe projet résume cette différence de vocation en présentant SQLite comme un remplaçant de fopen(), la fonction qui ouvre un simple fichier en langage C, plutôt que d'Oracle, une grande base de données d'entreprise."
+    },
+    {
+      "heading": "Des origines dans un chantier naval",
+      "refs": [
+        "source-2031b5e3ec055a53f41fc694",
+        "source-a5169b83011b04bd5ffc76eb",
+        "source-53b6898e73a210a36ee280aa",
+        "source-c3a86e88284d604ac739062f"
+      ],
+      "text": "Selon le site d'information The New Stack, le programmeur Richard Hipp travaillait en 2000 pour le chantier naval Bath Iron Works, aux États-Unis. Il développait un logiciel destiné au destroyer USS Oscar Austin, qui traitait des données sur les vannes du navire. Ce logiciel dépendait d'Informix, une base de données existante, et cessait de fonctionner lorsque le serveur de celle-ci tombait en panne. Hipp a raconté au podcast CoRecursive avoir alors écrit son propre moteur SQL. Le client tenait à Informix : SQLite n'a servi, dans ce projet, qu'aux essais.\n\nLa page officielle fixe le début du projet à mai 2000. La Bibliothèque du Congrès des États-Unis situe la version 1.0 en août 2000, la version 2.0 en septembre 2001 et la version 3.0 en juin 2004. Cette dernière a introduit le format de fichier toujours employé par la série 3.\n\nLe téléphone mobile a ensuite joué un grand rôle. Dans le même entretien, Hipp cite des demandes de Motorola, puis de Symbian, éditeur d'un système pour téléphones, et des réunions avec l'équipe d'Android vers 2005. Symbian s'inquiétait de voir le projet reposer sur trop peu de personnes. Un consortium a donc été créé pour le financer, avec Mozilla, Symbian et Adobe comme premiers membres. Ce récit repose surtout sur les souvenirs de Hipp."
+    },
+    {
+      "heading": "De la requête au résultat",
+      "refs": [
+        "source-a5169b83011b04bd5ffc76eb",
+        "source-77d1a25d29c071cff354f3a4",
+        "source-a36a7e8fcefad70b657f64ac"
+      ],
+      "text": "SQLite traite chaque instruction SQL comme un petit programme. Un compilateur la traduit d'abord en bytecode, une suite d'instructions élémentaires. Une machine virtuelle, c'est-à-dire un processeur simulé par logiciel, exécute ensuite ces instructions et produit le résultat. Selon les développeurs, cette séparation nette facilite la recherche d'erreurs, car ils peuvent lire ce que le moteur s'apprête à faire.\n\nPour accéder aux données, la machine virtuelle s'appuie sur des arbres B, des structures où chaque élément est repéré par une valeur appelée clé. Un fichier de base SQLite est essentiellement un ensemble de ces arbres. Certains arbres contiennent les tables, d'autres les index, qui jouent un rôle comparable à celui de l'index d'un livre.\n\nSQLite se distingue aussi par sa gestion des types, comme le texte ou les nombres. La plupart des moteurs SQL ont un typage statique, fixé à l'avance par la définition de la colonne. SQLite enregistre le type avec la donnée elle-même. Ses auteurs y voient une souplesse voulue, mais ils admettent que certains considèrent ce choix comme un défaut."
+    },
+    {
+      "heading": "Un format de fichier documenté et stable",
+      "refs": [
+        "source-c3a86e88284d604ac739062f",
+        "source-53b6898e73a210a36ee280aa",
+        "source-be4c48c5b36e8ffc8eac036a"
+      ],
+      "text": "Le fichier principal est découpé en pages de taille identique, comprise entre 512 et 65536 octets. Ses 100 premiers octets forment un en-tête, qui indique notamment la taille des pages et le codage du texte. Le fichier contient aussi la définition des tables, ce qui aide à interpréter les données. En revanche, la Bibliothèque du Congrès note qu'aucune structure n'y est prévue pour une description plus complète de leur contexte.\n\nLe même fichier peut passer d'un ordinateur à un autre, même si leurs processeurs n'ordonnent pas les octets de la même façon. Toutes les versions de la série 3 savent lire et écrire les fichiers créés par la version 3.0.0, et les développeurs se sont engagés à préserver cette compatibilité. Ils indiquent que la Bibliothèque du Congrès recommande ce format pour le stockage.\n\nLes sources divergent sur la taille maximale théorique : environ 140 téraoctets selon la fiche de la Bibliothèque du Congrès, 281 téraoctets selon la documentation du projet. En pratique, la limite vient souvent du disque ou du système de fichiers."
+    },
+    {
+      "heading": "Transactions et accès simultanés",
+      "refs": [
+        "source-c3a86e88284d604ac739062f",
+        "source-2b8b1ee41823b60149226692",
+        "source-be4c48c5b36e8ffc8eac036a"
+      ],
+      "text": "Une transaction regroupe des modifications qui doivent toutes réussir ou toutes être annulées. SQLite vise les propriétés dites ACID : la transaction est indivisible (atomicité), elle laisse la base dans un état valide (cohérence), elle n'est pas perturbée par les autres (isolation) et son résultat subsiste une fois validé (durabilité).\n\nPar défaut, le moteur utilise un journal d'annulation, un fichier annexe qui permet de rétablir l'état antérieur après un arrêt brutal. Depuis la version 3.7.0, sortie le 21 juillet 2010, il propose aussi la journalisation anticipée, ou WAL. Les modifications sont alors ajoutées à un fichier séparé, puis reportées plus tard dans la base. Les lectures peuvent, sauf cas rares, se poursuivre pendant une écriture.\n\nLe WAL a ses limites. Il ne fonctionne pas sur un système de fichiers en réseau, car les lecteurs doivent partager la mémoire d'une même machine. Un réglage plus rapide peut aussi sacrifier la durabilité : les dernières transactions risquent alors d'être perdues lors d'une coupure de courant.\n\nDans tous les cas, une base n'accepte qu'un seul écrivain à la fois. Les autres attendent leur tour, en général très brièvement selon le projet."
+    },
+    {
+      "heading": "Usages courants et situations moins favorables",
+      "refs": [
+        "source-c3a86e88284d604ac739062f",
+        "source-a5169b83011b04bd5ffc76eb",
+        "source-a36a7e8fcefad70b657f64ac",
+        "source-be4c48c5b36e8ffc8eac036a"
+      ],
+      "text": "SQLite sert souvent de format de fichier interne à une application. La Bibliothèque du Congrès cite la messagerie Mail d'Apple et le logiciel de photographie Lightroom d'Adobe. Le format de données géographiques GeoPackage, publié en 2014, repose également sur lui. Le podcast CoRecursive mentionne en outre les navigateurs web, les téléphones et le stockage des messages de WhatsApp.\n\nLe nombre total de bases n'est pas mesuré directement. Un billet du blog muratbuffalo, qui commente un article scientifique sur SQLite, juge probable qu'il en existe plus de mille milliards en service. Il s'agit d'un ordre de grandeur, non d'un recensement.\n\nLe projet estime que SQLite convient aussi à la plupart des sites web, dont le trafic est faible ou moyen. Il oriente plutôt vers une base avec serveur dans plusieurs cas : beaucoup d'écritures simultanées, un site réparti sur plusieurs serveurs, un volume approchant le téraoctet ou de nombreux ordinateurs accédant directement à la même base par le réseau. Dans ce dernier cas, les défauts de verrouillage de certains systèmes de fichiers en réseau peuvent corrompre les données."
+    },
+    {
+      "heading": "Performances face à une base analytique",
+      "refs": [
+        "source-3d4c43547aa523caeddfe115"
+      ],
+      "text": "SQLite range les données ligne par ligne. DuckDB, une autre base intégrée aux applications, les range colonne par colonne, ce qui favorise l'analyse de grands ensembles.\n\nUne étude publiée en 2025 dans BMC Bioinformatics a comparé les deux au moyen d'Omilayers, un outil écrit en Python, sur des données biologiques synthétiques. Pour chaque mégaoctet supplémentaire, le temps de lecture augmentait de 88 ms avec SQLite et de 2,3 ms avec DuckDB. Pour l'enregistrement, la hausse était de 25 ms contre 10 ms.\n\nSQLite était toutefois légèrement plus rapide pour enregistrer les petits jeux de données. Il l'était aussi, de près de deux fois, pour un fichier de 37 Go enregistré par morceaux successifs. Les auteurs en déduisent qu'il peut être préféré pour des données petites ou moyennes, lorsque les transactions sont courtes et fréquentes. Ils signalent aussi qu'un index pourrait accélérer ses lectures, au prix d'un espace disque supplémentaire.\n\nCes mesures décrivent un outil et des données précis. Elles ne donnent pas un classement valable pour tous les usages."
+    },
+    {
+      "heading": "Fiabilité, essais et entretien du code",
+      "refs": [
+        "source-53b6898e73a210a36ee280aa",
+        "source-a5169b83011b04bd5ffc76eb"
+      ],
+      "text": "Le projet indique que la plus grande partie de son code source sert aux essais. Ses tests automatisés simulent notamment des pannes de courant, des erreurs de disque et des manques de mémoire. Ils atteignent, selon lui, une couverture de 100 % des branches : chaque issue possible des décisions du programme est exécutée au moins une fois. Cela ne prouve pas l'absence d'erreurs, et la page officielle admet qu'il en reste.\n\nHipp raconte que l'arrivée sur des millions d'appareils Android a révélé de nombreux défauts. Il dit avoir consacré environ un an à renforcer les essais, après quoi les signalements venant d'Android ont cessé. Ces déclarations viennent du projet lui-même. Elles ne permettent pas d'évaluer de façon indépendante la fréquence ou la gravité de ses failles de sécurité.\n\nLe code est entretenu par une équipe internationale qui propose aussi une assistance payante. Comme il appartient au domaine public, chacun peut l'utiliser, y compris à des fins commerciales. Les développeurs disent vouloir assurer sa maintenance jusqu'en 2050. C'est une intention, pas une garantie."
+    }
+  ],
+  "slug": "article-6ac8e14aa94484eb044b0d1c",
+  "sources": [
+    {
+      "edition": "web-075f0a699865891d · 2026-12-27 · 4b99169565af75a3e637a2cba19c1a3f59ab770444239931c969f94ab218357e",
+      "id": "source-53b6898e73a210a36ee280aa",
+      "locator": "https://sqlite.org/about.html",
+      "policy": {
+        "attribution": "About SQLite · web-075f0a699865891d · 2026-12-27 · 4b99169565af75a3e637a2cba19c1a3f59ab770444239931c969f94ab218357e",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "About SQLite · web-075f0a699865891d · 2026-12-27 · 4b99169565af75a3e637a2cba19c1a3f59ab770444239931c969f94ab218357e",
+      "url": ""
+    },
+    {
+      "edition": "web-cff016463b1e7a8a · 2026-12-27 · d0850096c26e9c888acaf2d6e2ac029e86f66f51a87461b77b94f1639d309b79",
+      "id": "source-be4c48c5b36e8ffc8eac036a",
+      "locator": "https://www.sqlite.org/whentouse.html",
+      "policy": {
+        "attribution": "Appropriate Uses For SQLite · web-cff016463b1e7a8a · 2026-12-27 · d0850096c26e9c888acaf2d6e2ac029e86f66f51a87461b77b94f1639d309b79",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Appropriate Uses For SQLite · web-cff016463b1e7a8a · 2026-12-27 · d0850096c26e9c888acaf2d6e2ac029e86f66f51a87461b77b94f1639d309b79",
+      "url": ""
+    },
+    {
+      "edition": "web-bf72c9352568e5d9 · 2026-12-27 · 98d09f741f77709e8f6c55b53dd2706c50a4040fc9cbdf733a0357e3a26aa7a6",
+      "id": "source-c3a86e88284d604ac739062f",
+      "locator": "https://www.loc.gov/preservation/digital/formats/fdd/fdd000461.shtml",
+      "policy": {
+        "attribution": "SQLite, Version 3 · web-bf72c9352568e5d9 · 2026-12-27 · 98d09f741f77709e8f6c55b53dd2706c50a4040fc9cbdf733a0357e3a26aa7a6",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "SQLite, Version 3 · web-bf72c9352568e5d9 · 2026-12-27 · 98d09f741f77709e8f6c55b53dd2706c50a4040fc9cbdf733a0357e3a26aa7a6",
+      "url": ""
+    },
+    {
+      "edition": "web-8eaa8a21e9c68540 · 2026-12-27 · 12971c9a55e39d2220dfbef40e3757191a4807dd8578655008db264a3489c5e7",
+      "id": "source-77d1a25d29c071cff354f3a4",
+      "locator": "https://sqlite.org/different.html",
+      "policy": {
+        "attribution": "Distinctive Features Of SQLite · web-8eaa8a21e9c68540 · 2026-12-27 · 12971c9a55e39d2220dfbef40e3757191a4807dd8578655008db264a3489c5e7",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Distinctive Features Of SQLite · web-8eaa8a21e9c68540 · 2026-12-27 · 12971c9a55e39d2220dfbef40e3757191a4807dd8578655008db264a3489c5e7",
+      "url": ""
+    },
+    {
+      "edition": "web-076be34e7ef23a47 · 2026-12-27 · 5e2386dc71dfcd9597bc4c1327b67f6ba05228c0a210b1761a965df570fcc21c",
+      "id": "source-2031b5e3ec055a53f41fc694",
+      "locator": "https://thenewstack.io/the-origin-story-of-sqlite-the-worlds-most-widely-used-database-software/",
+      "policy": {
+        "attribution": "The Origin of SQLite, the World's Most Widely-Used Database - The New Stack · web-076be34e7ef23a47 · 2026-12-27 · 5e2386dc71dfcd9597bc4c1327b67f6ba05228c0a210b1761a965df570fcc21c",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "The Origin of SQLite, the World's Most Widely-Used Database - The New Stack · web-076be34e7ef23a47 · 2026-12-27 · 5e2386dc71dfcd9597bc4c1327b67f6ba05228c0a210b1761a965df570fcc21c",
+      "url": ""
+    },
+    {
+      "edition": "web-0697ba5993fe6bac · 2026-12-27 · 4f03abff9297b6e99b182c20679477cc1adc64f93341644dc11212e74e3043ff",
+      "id": "source-a5169b83011b04bd5ffc76eb",
+      "locator": "https://corecursive.com/066-sqlite-with-richard-hipp/",
+      "policy": {
+        "attribution": "The Untold Story of SQLite | CoRecursive Podcast · web-0697ba5993fe6bac · 2026-12-27 · 4f03abff9297b6e99b182c20679477cc1adc64f93341644dc11212e74e3043ff",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "The Untold Story of SQLite | CoRecursive Podcast · web-0697ba5993fe6bac · 2026-12-27 · 4f03abff9297b6e99b182c20679477cc1adc64f93341644dc11212e74e3043ff",
+      "url": ""
+    },
+    {
+      "edition": "web-3e70a5006ff2a5ed · 2026-12-27 · e91ed3b3700b33836c2bdc95a74d37a1855110820b37cdf82f026b9b8db655ca",
+      "id": "source-a36a7e8fcefad70b657f64ac",
+      "locator": "https://muratbuffalo.blogspot.com/2022/09/sqlite-past-present-and-future.html",
+      "policy": {
+        "attribution": "SQLite: Past, Present, and Future · web-3e70a5006ff2a5ed · 2026-12-27 · e91ed3b3700b33836c2bdc95a74d37a1855110820b37cdf82f026b9b8db655ca",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "SQLite: Past, Present, and Future · web-3e70a5006ff2a5ed · 2026-12-27 · e91ed3b3700b33836c2bdc95a74d37a1855110820b37cdf82f026b9b8db655ca",
+      "url": ""
+    },
+    {
+      "edition": "web-d35651658a87920a · 2026-12-27 · b413239fcbc674c5738d53e9c81da7777e15a55720e2a8aeee68e92f57a09ba7",
+      "id": "source-2b8b1ee41823b60149226692",
+      "locator": "https://www.sqlite.org/wal.html",
+      "policy": {
+        "attribution": "Write-Ahead Logging · web-d35651658a87920a · 2026-12-27 · b413239fcbc674c5738d53e9c81da7777e15a55720e2a8aeee68e92f57a09ba7",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Write-Ahead Logging · web-d35651658a87920a · 2026-12-27 · b413239fcbc674c5738d53e9c81da7777e15a55720e2a8aeee68e92f57a09ba7",
+      "url": ""
+    },
+    {
+      "edition": "PMC11800426 · 2026-12-27 · 1c75f973850ca555fda479887cbb05be9b0fd35e8bc7149a656eb1465292a2f0",
+      "id": "source-3d4c43547aa523caeddfe115",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11800426.1/PMC11800426.1.xml",
+      "policy": {
+        "attribution": "Omilayers: a Python package for efficient data management to support multi-omic analysis · PMC11800426 · 2026-12-27 · 1c75f973850ca555fda479887cbb05be9b0fd35e8bc7149a656eb1465292a2f0",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Omilayers: a Python package for efficient data management to support multi-omic analysis · PMC11800426 · 2026-12-27 · 1c75f973850ca555fda479887cbb05be9b0fd35e8bc7149a656eb1465292a2f0",
+      "url": ""
+    }
+  ],
+  "title": "SQLite",
+  "type": "Article"
+}
