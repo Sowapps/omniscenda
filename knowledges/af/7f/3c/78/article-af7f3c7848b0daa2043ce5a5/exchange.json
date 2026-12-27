@@ -1,0 +1,22 @@
+{
+  "clinical": false,
+  "meaning": "Algorithme d'informatique et de théorie des graphes qui explore un graphe ou un arbre en suivant chaque chemin jusqu'au bout avant de revenir en arrière.",
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "informatique/algorithmes",
+  "alias": "parcours-en-profondeur",
+  "filename": "article-af7f3c7848b0daa2043ce5a5.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "78121278b0dad98c30ca4e6ab318b17b9c6d41fb7a6e3fb3f819ee9105940939",
+    "layout.json": "4f667a4579ba8a5f6ba446904f8e68612fd762ece58c68523cd0dbb3f37dfc70",
+    "links.json": "0d621a69e37ab1fbced9555b3c8512963923ecbaa179adfcb355804b2434089d",
+    "record.json": "a6233b663a9dd811d66bbb0772bf31c37b95f7d6422e0d8984ed3d6338f46578"
+  }
+}

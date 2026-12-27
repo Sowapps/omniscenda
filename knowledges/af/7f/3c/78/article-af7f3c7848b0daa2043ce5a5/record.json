@@ -1,0 +1,197 @@
+{
+  "allowed": true,
+  "facts": [],
+  "id": "article-af7f3c7848b0daa2043ce5a5",
+  "kind": "subject",
+  "lang": "fr",
+  "lead": "Le parcours en profondeur (en anglais depth-first search, abrégé DFS) est un algorithme d'informatique et de théorie des graphes. Il sert à visiter ou à fouiller un graphe, c'est-à-dire un ensemble de points, les sommets, reliés par des liens, les arêtes. Il s'applique aussi aux arbres, qui sont des graphes sans cycle. Partant d'un sommet, il avance aussi loin que possible le long d'un chemin, puis revient en arrière pour essayer les branches laissées de côté. Une version de cette méthode a été étudiée dès le XIXe siècle pour sortir des labyrinthes. Dans un graphe fini, le temps nécessaire croît proportionnellement à la taille du graphe. Le parcours sert surtout de brique à d'autres algorithmes, par exemple pour ordonner des tâches dépendantes ou analyser la connexité d'un réseau.",
+  "leadRefs": [
+    "source-cc497ccc05e7c2e60ed3f33c",
+    "source-d739bafef7536a506600bc71",
+    "source-c1cceb51dbb3c0b9638e81cd"
+  ],
+  "policy": {
+    "attribution": "Parcours en profondeur",
+    "export": true,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "relations": [],
+  "revision": 1,
+  "sections": [
+    {
+      "heading": "Principe et exemple",
+      "refs": [
+        "source-cc497ccc05e7c2e60ed3f33c",
+        "source-d739bafef7536a506600bc71",
+        "source-ae7539e61ac20f3f2a654b0a"
+      ],
+      "text": "L'algorithme choisit un sommet de départ : la racine s'il s'agit d'un arbre, un sommet quelconque s'il s'agit d'un graphe. Il passe ensuite à un voisin non encore visité, puis à un voisin de ce voisin, et ainsi de suite. Lorsqu'un sommet n'a plus de voisin nouveau, l'algorithme revient au sommet par lequel il l'avait découvert et reprend l'exploration à partir de là.\n\nL'article de Wikipédia en anglais donne l'exemple d'un petit graphe de sept sommets, nommés de A à G. Si l'on part de A en suivant d'abord les liens de gauche, l'ordre de visite est A, B, D, F, E, C, G. Le sommet C n'est vu qu'une fois épuisé tout ce qui était accessible à partir de B.\n\nIl faut garder la trace des sommets déjà visités dès que le graphe contient un cycle, c'est-à-dire un chemin qui revient à son point de départ. Sans cette mémoire, la recherche de l'exemple tourne sans fin entre A, B, D, F et E et n'atteint jamais C ni G.\n\nL'ordre obtenu dépend de l'ordre dans lequel on examine les voisins : un même graphe admet donc en général plusieurs parcours en profondeur. Le chemin trouvé n'est pas non plus forcément le plus court. Dans l'exemple, E est un voisin direct de A, mais il n'est atteint qu'après B, D et F."
+    },
+    {
+      "heading": "Des labyrinthes aux ordinateurs",
+      "refs": [
+        "source-d739bafef7536a506600bc71",
+        "source-cc497ccc05e7c2e60ed3f33c",
+        "source-448c9bb8af60c4f781c1cd86"
+      ],
+      "text": "La méthode est plus ancienne que l'ordinateur. Selon une prépublication d'algorithmique diffusée sur arXiv, sa première présentation formelle est due au Français Charles Pierre Trémaux, qui répondait à la question de savoir s'il existe un procédé sûr pour résoudre un labyrinthe. La même source renvoie, pour la description classique, à un texte d'Édouard Lucas sur le jeu des labyrinthes, qu'elle date de 1883.\n\nLe labyrinthe se lit alors comme un graphe : les carrefours sont les sommets et les couloirs les arêtes. Le marcheur emprunte de préférence un passage nouveau, mais fait demi-tour plutôt que de recouper son propre chemin. Quand tous les passages d'un carrefour ont été explorés, il repart par celui qui l'y avait mené la première fois. S'il peut marquer les passages, par exemple à la craie, il est assuré de parcourir chaque couloir une fois dans chaque sens, puis de revenir à son point de départ. En 1895, Tarry a remarqué qu'un procédé légèrement différent offrait les mêmes garanties.\n\nLa version programmée se distingue de cette marche sur un point : un ordinateur peut passer directement d'un sommet découvert à un autre, alors que le marcheur doit refaire le trajet.\n\nEn 1972, Robert Tarjan a présenté des algorithmes fondés sur ce parcours et dont le temps d'exécution est proportionnel à la taille du graphe. L'un d'eux avait été mis au point avec John Hopcroft. Ces travaux ont lancé l'étude des algorithmes de graphes dits linéaires."
+    },
+    {
+      "heading": "Récursivité et pile",
+      "refs": [
+        "source-cc497ccc05e7c2e60ed3f33c",
+        "source-d739bafef7536a506600bc71",
+        "source-448c9bb8af60c4f781c1cd86"
+      ],
+      "text": "Pour savoir où revenir, l'algorithme a besoin d'une pile, une structure de données dans laquelle le dernier élément rangé est le premier repris. Deux écritures sont courantes. Dans la version récursive, la procédure de visite s'appelle elle-même pour chaque voisin nouveau, et la pile est gérée par le mécanisme des appels. Dans la version itérative, le programme gère lui-même la pile.\n\nLes deux versions ne visitent pas toujours les sommets dans le même ordre. Une version itérative simple, qui empile les voisins, commence par le dernier de la liste, alors que la version récursive commence par le premier. Si l'on empile plutôt la position atteinte dans chaque liste de voisins, on retrouve l'ordre récursif.\n\nLe détail compte, car toute recherche qui utilise une pile n'est pas un parcours en profondeur. Dans une étude de synthèse diffusée sur arXiv, dont Tarjan est le premier auteur, une variante nommée « Quick Search » n'emploie qu'une pile de sommets. Elle est plus rapide que les versions du parcours en profondeur auxquelles les auteurs la comparent, et suffit pour des tâches simples. En général, elle ne visite cependant pas les sommets dans un ordre de parcours en profondeur, et elle perd des propriétés utiles à des algorithmes plus élaborés."
+    },
+    {
+      "heading": "Arbre de parcours et types d'arcs",
+      "refs": [
+        "source-448c9bb8af60c4f781c1cd86",
+        "source-cc497ccc05e7c2e60ed3f33c"
+      ],
+      "text": "Les liens qui ont servi à découvrir un nouveau sommet forment un arbre, parfois appelé arbre de Trémaux. S'il faut plusieurs départs pour tout visiter, on obtient plusieurs arbres, donc une forêt. Un sommet est l'ancêtre d'un autre si l'on descend du premier au second en suivant ces liens.\n\nDans un graphe orienté, où chaque lien, appelé arc, a un sens, les arcs restés hors de l'arbre se répartissent en trois types, si l'on met à part ceux qui relient un sommet à lui-même. L'arc de retour remonte vers un ancêtre. L'arc avant descend vers un descendant. L'arc transverse relie deux sommets dont aucun n'est l'ancêtre de l'autre. Un arc de retour révèle un cycle : l'arbre mène de l'ancêtre au sommet, et l'arc ramène à l'ancêtre. Dans un graphe non orienté, il n'existe que des arêtes de l'arbre et des arêtes de retour.\n\nChaque sommet connaît aussi deux moments marquants : celui où il est découvert et celui où tous ses liens ont été examinés. Classer les sommets selon le premier donne l'ordre préfixe ; selon le second, l'ordre postfixe. Ces deux ordres sont à la base de nombreuses applications du parcours."
+    },
+    {
+      "heading": "Temps et mémoire",
+      "refs": [
+        "source-cc497ccc05e7c2e60ed3f33c",
+        "source-b803bfceca17359fd6cc9403",
+        "source-6b5e2e7cc92ef24cf42be48c"
+      ],
+      "text": "Pour parcourir un graphe entier, le temps est de l'ordre de O(|V| + |E|), où |V| désigne le nombre de sommets et |E| le nombre d'arêtes. Cette notation signifie que le temps croît au plus proportionnellement à la somme des deux. La mémoire nécessaire est, dans le pire des cas, proportionnelle au nombre de sommets, car il faut conserver le chemin en cours et la liste des sommets visités.\n\nCes ordres de grandeur sont les mêmes pour le parcours en largeur, l'autre grande méthode, qui progresse par distance croissante depuis le départ. Pour un graphe exploré en entier, le choix dépend donc surtout de l'ordre de visite recherché.\n\nLa situation change quand le graphe est immense ou infini, comme dans certaines recherches en intelligence artificielle. Le parcours en profondeur peut alors s'enfoncer dans une branche sans jamais s'arrêter. On fixe donc une profondeur limite, au risque de manquer ce qui se trouve au-delà, et l'on renonce en général à mémoriser tous les sommets visités. La mémoire ne dépend plus que de cette limite, tandis que celle du parcours en largeur peut croître exponentiellement avec la profondeur.\n\nSi la bonne limite est inconnue, l'approfondissement itératif recommence la recherche avec des limites de plus en plus grandes. Malgré ces répétitions, le temps n'augmente que d'un facteur constant lorsque chaque sommet ouvre en moyenne sur plus d'une branche."
+    },
+    {
+      "heading": "Applications",
+      "refs": [
+        "source-c1cceb51dbb3c0b9638e81cd",
+        "source-448c9bb8af60c4f781c1cd86"
+      ],
+      "text": "Le tri topologique est un usage classique. Il range des tâches de façon que chacune vienne après celles dont elle dépend : on vide la machine à laver avant de remplir le sèche-linge. On représente chaque tâche par un sommet et chaque contrainte par un arc allant de la tâche préalable à la suivante. On lance ensuite des parcours en profondeur jusqu'à avoir tout visité, et l'on place chaque sommet en tête de la liste quand sa visite se termine. Les tâches qui dépendent de lui y figurent déjà, donc il les précède. Un tel ordre n'existe que si le graphe orienté ne contient aucun cycle. Selon Wikipédia en anglais, cette méthode semble avoir été publiée pour la première fois par Tarjan en 1976. Il en existe d'autres, dont celle de Kahn, décrite en 1962, qui part des tâches sans préalable.\n\nLe parcours sert aussi à étudier la connexité, c'est-à-dire la façon dont les sommets sont reliés. Dans un graphe orienté, une composante fortement connexe est un groupe, aussi grand que possible, où l'on peut aller de tout sommet à tout autre en suivant le sens des arcs. L'algorithme de Tarjan de 1972 trouve ces groupes en temps linéaire. Une autre méthode effectue deux explorations, l'une dans le sens des arcs, l'autre en sens inverse ; la seconde choisit ses départs en remontant l'ordre postfixe de la première.\n\nDans un graphe non orienté, l'algorithme mis au point avec Hopcroft repère les composantes biconnexes, des parties du réseau que la suppression d'un seul sommet ne suffit pas à couper en morceaux."
+    },
+    {
+      "heading": "Un calcul difficile à répartir",
+      "refs": [
+        "source-b803bfceca17359fd6cc9403",
+        "source-ae7539e61ac20f3f2a654b0a",
+        "source-cc497ccc05e7c2e60ed3f33c"
+      ],
+      "text": "Un parcours en profondeur avance pas à pas, ce qui rend difficile son partage entre plusieurs processeurs. La difficulté dépend toutefois de ce que l'on demande.\n\nDans la version dite lexicographique, les voisins doivent être examinés dans un ordre imposé, si bien que le résultat est unique. John Reif a montré que déterminer lequel de deux sommets est visité en premier est alors un problème P-complet. Cela signifie que, si l'on savait le résoudre très rapidement en parallèle avec un nombre raisonnable d'opérations, on saurait le faire pour tous les problèmes de la classe P, ceux qu'un ordinateur ordinaire résout en temps polynomial. Le titre de son article qualifie ainsi ce parcours d'« intrinsèquement séquentiel ».\n\nCe résultat ne vaut pas pour toutes les variantes. Si n'importe quel parcours en profondeur convient, Aggarwal et ses collègues ont montré que des algorithmes parallèles recourant au hasard font beaucoup mieux. Une prépublication diffusée sur arXiv annonce, pour les graphes non orientés, un algorithme de ce type dont le nombre total d'opérations reste proche de celui de la version séquentielle. Il s'agit d'un résultat théorique, établi à des facteurs logarithmiques près : il ne mesure pas la vitesse d'un programme réel."
+    }
+  ],
+  "slug": "article-af7f3c7848b0daa2043ce5a5",
+  "sources": [
+    {
+      "edition": "web-23bd0bec984bb0a9 · 2026-12-27 · 69b03d236df103111d393b7a97e235410df65cfe40591855bf83f478c665ddab",
+      "id": "source-cc497ccc05e7c2e60ed3f33c",
+      "locator": "https://en.wikipedia.org/wiki/Depth-first_search",
+      "policy": {
+        "attribution": "Depth-first search - Wikipedia · web-23bd0bec984bb0a9 · 2026-12-27 · 69b03d236df103111d393b7a97e235410df65cfe40591855bf83f478c665ddab",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Depth-first search - Wikipedia · web-23bd0bec984bb0a9 · 2026-12-27 · 69b03d236df103111d393b7a97e235410df65cfe40591855bf83f478c665ddab",
+      "url": ""
+    },
+    {
+      "edition": "web-7a3ca03044852682 · 2026-12-27 · 5488800541ba6b52fec59831dca9b2f4472208e666c98d390a58c9869a3b69c4",
+      "id": "source-d739bafef7536a506600bc71",
+      "locator": "https://ar5iv.labs.arxiv.org/html/2403.07748",
+      "policy": {
+        "attribution": "[2403.07748] Ariadne and Theseus: Exploration and Rendezvous with Two Mobile Agents in an Unknown Graph · web-7a3ca03044852682 · 2026-12-27 · 5488800541ba6b52fec59831dca9b2f4472208e666c98d390a58c9869a3b69c4",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "[2403.07748] Ariadne and Theseus: Exploration and Rendezvous with Two Mobile Agents in an Unknown Graph · web-7a3ca03044852682 · 2026-12-27 · 5488800541ba6b52fec59831dca9b2f4472208e666c98d390a58c9869a3b69c4",
+      "url": ""
+    },
+    {
+      "edition": "web-9fbd6dde53240133 · 2026-12-27 · 8bd56cda2113a40fc2d0463340745bd718fd51d62841de6e1c9db0f10c787182",
+      "id": "source-c1cceb51dbb3c0b9638e81cd",
+      "locator": "https://en.wikipedia.org/wiki/Topological_sorting",
+      "policy": {
+        "attribution": "Topological sorting - Wikipedia · web-9fbd6dde53240133 · 2026-12-27 · 8bd56cda2113a40fc2d0463340745bd718fd51d62841de6e1c9db0f10c787182",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Topological sorting - Wikipedia · web-9fbd6dde53240133 · 2026-12-27 · 8bd56cda2113a40fc2d0463340745bd718fd51d62841de6e1c9db0f10c787182",
+      "url": ""
+    },
+    {
+      "edition": "web-c6d6fae0d3e4e587 · 2026-12-27 · 9b2c548db5df8b2663514cbf0072940d9bb7023ac4dbbdc6ef8acebc625f3ea2",
+      "id": "source-ae7539e61ac20f3f2a654b0a",
+      "locator": "https://ar5iv.labs.arxiv.org/html/1711.09859",
+      "policy": {
+        "attribution": "[1711.09859] Frameworks for Designing In-place Graph Algorithms · web-c6d6fae0d3e4e587 · 2026-12-27 · 9b2c548db5df8b2663514cbf0072940d9bb7023ac4dbbdc6ef8acebc625f3ea2",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "[1711.09859] Frameworks for Designing In-place Graph Algorithms · web-c6d6fae0d3e4e587 · 2026-12-27 · 9b2c548db5df8b2663514cbf0072940d9bb7023ac4dbbdc6ef8acebc625f3ea2",
+      "url": ""
+    },
+    {
+      "edition": "web-2ef958257c94a98e · 2026-12-27 · f3b0359c11b038cbdf10c601fb019f54f398e3cbe9040a6134e740650165ddf5",
+      "id": "source-448c9bb8af60c4f781c1cd86",
+      "locator": "https://ar5iv.labs.arxiv.org/html/2201.07197",
+      "policy": {
+        "attribution": "[2201.07197] Finding Strong Components Using Depth-First Search · web-2ef958257c94a98e · 2026-12-27 · f3b0359c11b038cbdf10c601fb019f54f398e3cbe9040a6134e740650165ddf5",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "[2201.07197] Finding Strong Components Using Depth-First Search · web-2ef958257c94a98e · 2026-12-27 · f3b0359c11b038cbdf10c601fb019f54f398e3cbe9040a6134e740650165ddf5",
+      "url": ""
+    },
+    {
+      "edition": "web-a96706ce8bbe81f1 · 2026-12-27 · 5d4908c07cddc171819f2c86865f174d1cafcac101e60600434c60631970ec06",
+      "id": "source-b803bfceca17359fd6cc9403",
+      "locator": "https://ar5iv.labs.arxiv.org/html/2304.09774",
+      "policy": {
+        "attribution": "[2304.09774] Nearly Work-Efficient Parallel DFS in Undirected Graphs · web-a96706ce8bbe81f1 · 2026-12-27 · 5d4908c07cddc171819f2c86865f174d1cafcac101e60600434c60631970ec06",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "[2304.09774] Nearly Work-Efficient Parallel DFS in Undirected Graphs · web-a96706ce8bbe81f1 · 2026-12-27 · 5d4908c07cddc171819f2c86865f174d1cafcac101e60600434c60631970ec06",
+      "url": ""
+    },
+    {
+      "edition": "web-a92aeb5f21f7f0e1 · 2026-12-27 · cae2246cb1f397a6726a0ad2aecc3e1787fdd216d10f883bc13555bbc48fa508",
+      "id": "source-6b5e2e7cc92ef24cf42be48c",
+      "locator": "https://www.uvm.edu/~cbcafier/cs2510/content/02_heuristic_search/ida_star.html",
+      "policy": {
+        "attribution": "IDA Star – Clayton Cafiero · web-a92aeb5f21f7f0e1 · 2026-12-27 · cae2246cb1f397a6726a0ad2aecc3e1787fdd216d10f883bc13555bbc48fa508",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "IDA Star – Clayton Cafiero · web-a92aeb5f21f7f0e1 · 2026-12-27 · cae2246cb1f397a6726a0ad2aecc3e1787fdd216d10f883bc13555bbc48fa508",
+      "url": ""
+    }
+  ],
+  "title": "Parcours en profondeur",
+  "type": "Article"
+}

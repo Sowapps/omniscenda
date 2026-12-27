@@ -1,0 +1,13 @@
+{
+  "texts": {},
+  "refused": {},
+  "names": {
+    "title": "Parcours en profondeur",
+    "forms": [
+      "algorithme de parcours en profondeur",
+      "recherche en profondeur",
+      "DFS",
+      "depth-first search"
+    ]
+  }
+}
