@@ -1,0 +1,75 @@
+{
+  "texts": {
+    "bd3bc50009f76ef2de1ac99520d4d3bd0eef7b59aa1a6fbed2d8ca92e47078db": [
+      [
+        652,
+        660,
+        "article-5de570dd7ee9a22e97a244f3"
+      ]
+    ],
+    "70c96cee3bef09db6ed1be739c1e024d18aab7ad96363c1f00cb53c4220e5487": [
+      [
+        804,
+        807,
+        "article-ffbab4fdc5c21d34b15fc5a1"
+      ]
+    ],
+    "40e5da45eea50b2fceb1a1389a02ee287f5fb547b2cc42c285b389f249d8fe6d": [
+      [
+        1614,
+        1618,
+        "article-dcf812cd04b0be990191ad6b"
+      ]
+    ],
+    "c40c82b7d04cef5c32c47ad4b8db5c14bf59151759923ec2181cfe41f07f5b3b": [
+      [
+        182,
+        186,
+        "article-4f6dc0e0a6a553b2c175708b"
+      ],
+      [
+        277,
+        280,
+        "article-1d457300c940afb3bdbdc407"
+      ],
+      [
+        287,
+        291,
+        "article-eed6d82935c6a9afe5e593e9"
+      ]
+    ],
+    "51644f4e310c60cbff86f818830a896dfbcb33cf0d5a7659d4889d0a0701a1e2": [
+      [
+        409,
+        421,
+        "article-0c5ca2836c8c474d83f82bf2"
+      ],
+      [
+        1747,
+        1757,
+        "article-3b7041bf43a3f3a41b54ce53"
+      ]
+    ]
+  },
+  "refused": {
+    "7213c9881a9f9b6571de9b25ea4b0d7f9c8371a3a956de9f464a5e98689a7467": [
+      [
+        1355,
+        1367,
+        "article-18b4f5d933e6965817dedc18"
+      ]
+    ]
+  },
+  "names": {
+    "title": "Interface de programmation",
+    "proper": false,
+    "forms": [
+      "Interface de programmation",
+      "interfaces de programmation",
+      "interface de programmation applicative",
+      "interfaces de programmation applicatives",
+      "interface de programmation d'application",
+      "API"
+    ]
+  }
+}
