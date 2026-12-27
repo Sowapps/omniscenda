@@ -1,0 +1,33 @@
+{
+  "texts": {
+    "11b9929ecce91260870b358a4a34dce71b6a81de848c6c59f9da651519b7f289": [
+      [
+        123,
+        126,
+        "article-63f70308db84119ac82b21f3"
+      ],
+      [
+        290,
+        293,
+        "article-ffbab4fdc5c21d34b15fc5a1"
+      ]
+    ]
+  },
+  "refused": {
+    "11b9929ecce91260870b358a4a34dce71b6a81de848c6c59f9da651519b7f289": [
+      [
+        229,
+        233,
+        "article-4f6dc0e0a6a553b2c175708b"
+      ]
+    ]
+  },
+  "names": {
+    "title": "RFC 9000 QUIC version 1 sur UDP",
+    "proper": true,
+    "forms": [
+      "RFC 9000 QUIC version 1 sur UDP",
+      "RFC 9000"
+    ]
+  }
+}
