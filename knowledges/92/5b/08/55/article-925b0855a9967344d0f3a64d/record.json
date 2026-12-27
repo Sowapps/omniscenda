@@ -1,0 +1,168 @@
+{
+  "allowed": true,
+  "facts": [],
+  "id": "article-925b0855a9967344d0f3a64d",
+  "kind": "subject",
+  "lang": "fr",
+  "lead": "L'abeille domestique, ou abeille mellifère occidentale (Apis mellifera), est un insecte social de l'ordre des hyménoptères. Elle vit en colonies et construit des rayons de cire. Elle est originaire d'Afrique, d'Europe et d'Asie, et l'être humain l'utilise aujourd'hui dans la plus grande partie du monde pour produire du miel et polliniser des cultures. Sa cire est aussi récoltée. L'espèce est connue pour sa danse, par laquelle une ouvrière indique à d'autres l'emplacement d'une source de nourriture. Elle est aussi la victime d'un acarien parasite, Varroa destructor, qu'une étude publiée en 2019 présente comme la première cause isolée de pertes de colonies d'élevage dans le monde.",
+  "leadRefs": [
+    "source-7bd0cb8fc628076867f045f9",
+    "source-b2174a8b50f3cff0db995ca0",
+    "source-882cfcef3fced3aebc173a1a",
+    "source-d1cb815273c981f0e5248596"
+  ],
+  "policy": {
+    "attribution": "Abeille domestique",
+    "export": true,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "relations": [],
+  "revision": 1,
+  "sections": [
+    {
+      "heading": "Origine et diversité",
+      "refs": [
+        "source-7bd0cb8fc628076867f045f9"
+      ],
+      "text": "L'aire naturelle de l'abeille domestique couvre des milieux très différents : forêts tropicales, régions arides et régions tempérées aux hivers froids. Son berceau a longtemps été discuté, et l'hypothèse d'une origine africaine avait encore récemment des partisans.\n\nUne étude dirigée par l'université York, au Canada, et parue en 2021 dans Science Advances défend une autre réponse. Selon le communiqué de cette université, les chercheurs ont séquencé 251 génomes appartenant à 18 sous-espèces de l'aire naturelle. Les données génétiques soutiennent fortement une origine asiatique, probablement en Asie occidentale. De là, l'espèce se serait étendue séparément vers l'Afrique et vers l'Europe, ce qui aurait formé sept lignées distinctes par leur géographie et leur génétique. Il s'agit d'une reconstitution à partir d'abeilles séquencées, et non d'une observation directe du passé.\n\nLe communiqué évoque environ 27 sous-espèces, c'est-à-dire des populations régionales d'une même espèce. Il précise que, sur plus de 12 000 gènes, 145 seulement portent des signes répétés d'adaptation liés à la formation de toutes les grandes lignées. Les auteurs pensent que ces gènes ont aidé l'espèce à s'adapter à des milieux variés en agissant sur le comportement des ouvrières et de la colonie."
+    },
+    {
+      "heading": "L'organisation de la colonie",
+      "refs": [
+        "source-da342ce098fea32d9ff5847f",
+        "source-d1cb815273c981f0e5248596",
+        "source-b2174a8b50f3cff0db995ca0"
+      ],
+      "text": "Une colonie réunit normalement une seule reine, plusieurs milliers d'ouvrières et des mâles, appelés faux bourdons. Selon une fiche du consortium apicole MAAREC, publiée sur le site de l'université du Delaware, aux États-Unis, les mâles ne sont généralement présents qu'à la fin du printemps et en été.\n\nLa reine assure l'essentiel de la reproduction. Jeune, elle quitte la ruche pour s'accoupler en vol avec plusieurs mâles, puis revient pondre. Féconder une jeune reine est la fonction principale des mâles, qui meurent aussitôt après l'accouplement. Les œufs fécondés donnent des femelles, ouvrières ou reines, et l'alimentation des larves joue un rôle important dans cette différence. Les œufs non fécondés donnent des mâles. Les ouvrières ne pondent généralement pas tant que la colonie a une reine. Si elle la perd, certaines peuvent se mettre à pondre des œufs non fécondés.\n\nLes tâches d'une ouvrière changent au cours de sa vie. Certaines, appelées nourrices, alimentent les larves. D'autres, les butineuses, sortent de la ruche et rapportent du nectar ou du pollen.\n\nCe changement de tâche s'accompagne d'une transformation du corps. L'article de 2019 consacré à Varroa destructor rappelle que le corps gras, un tissu interne de l'abeille, varie au cours de la vie. Il est nettement plus développé chez les nourrices que chez les autres ouvrières. Il est réduit chez les abeilles qui viennent de sortir de leur cellule, car la métamorphose, le passage de la larve à l'adulte, l'a mis à contribution. Il l'est aussi chez les butineuses, à la suite de leur changement de fonction.\n\nLa colonie peut aussi se diviser : c'est l'essaimage, une forme de reproduction de la colonie entière. Des éclaireuses sont alors recrutées vers l'emplacement d'un nouveau nid."
+    },
+    {
+      "heading": "La danse, un langage de la ruche",
+      "refs": [
+        "source-b2174a8b50f3cff0db995ca0"
+      ],
+      "text": "Une butineuse qui a trouvé une nourriture de bonne qualité danse souvent à la surface du rayon de cire à son retour. Selon la fiche de vulgarisation de l'université d'État de Caroline du Nord, la forme de la danse dépend de l'éloignement. À moins de 50 mètres de la ruche, la danse en rond signale une source proche, sans direction. Entre 50 et 150 mètres, la danse prend une forme de croissant, intermédiaire entre les deux autres. Au-delà de 150 mètres, la danse frétillante dessine un huit : l'abeille avance en ligne droite en agitant l'abdomen, puis revient en demi-cercle, d'un côté puis de l'autre.\n\nLa durée de la ligne droite renseigne sur la distance : plus elle est longue, plus la source est loin. La fiche donne l'exemple d'un parcours de 2,5 secondes pour une source située à environ 2 625 mètres. L'angle de cette ligne par rapport à la verticale correspond à l'angle entre la source et le soleil. Si les fleurs se trouvent à 60 degrés à gauche du soleil, l'abeille danse à 60 degrés à gauche de la verticale. Comme le soleil se déplace, la danse pour un même lieu change au fil de la journée.\n\nLe déchiffrage de ce code est attribué à Karl von Frisch, qui a reçu le prix Nobel de physiologie ou médecine en 1973. Des scientifiques, dont Adrian Wenner, ont objecté que les recrues se guidaient surtout grâce aux odeurs de fleurs portées par la danseuse. D'après la fiche, l'opinion la plus répandue réunit les deux explications : les abeilles gagnent la zone indiquée par la danse, puis repèrent les fleurs à l'odeur."
+    },
+    {
+      "heading": "Un élevage en expansion inégale",
+      "refs": [
+        "source-882cfcef3fced3aebc173a1a"
+      ],
+      "text": "Une étude publiée en 2022 dans Scientific Reports a analysé les données de l'Organisation des Nations unies pour l'alimentation et l'agriculture de 1961 à 2017. Le nombre de colonies d'abeilles mellifères élevées dans le monde est passé de 49,2 à 91,0 millions, soit une hausse de 85,0 %. La production de miel a augmenté de 181,0 % et celle de cire de 116,0 %. Le rendement moyen est monté de 11,1 à 16,1 kg de miel par colonie.\n\nCette croissance cache de forts écarts. Le nombre de colonies a progressé en Asie, en Afrique, en Amérique du Sud et en Océanie. En Europe et en Amérique du Nord, il est resté inférieur à son niveau de 1961, malgré une hausse modérée entre 2000 et 2017. L'Europe comptait le plus de colonies au début des années 1960. Au milieu des années 2010, c'était l'Asie.\n\nLa population humaine a crû plus vite que l'élevage : on comptait 13,6 colonies pour 1 000 habitants en 1961, contre 10,9 en 2017. Les auteurs y voient un risque de manque de pollinisateurs si la tendance se poursuit et si la demande de cultures pollinisées augmente. C'est une mise en garde, et non un déficit mesuré.\n\nCes chiffres portent sur les colonies élevées. Ils ne disent rien des colonies sauvages ni des autres insectes pollinisateurs."
+    },
+    {
+      "heading": "La pollinisation",
+      "refs": [
+        "source-7bd0cb8fc628076867f045f9",
+        "source-b2174a8b50f3cff0db995ca0"
+      ],
+      "text": "En visitant les fleurs, les butineuses récoltent du nectar et du pollen. La pollinisation est le transport du pollen qui permet aux plantes à fleurs de former des graines et des fruits. C'est l'une des deux grandes raisons, avec le miel, pour lesquelles l'espèce est utilisée dans la plus grande partie du monde. Un chercheur de l'université York la range, dans le communiqué de 2021, parmi les pollinisateurs les plus importants de la planète.\n\nCe rôle ne signifie pas que toutes les plantes dépendent d'elle, car d'autres animaux pollinisent aussi. Les données réunies ici ne permettent pas de chiffrer la part de la pollinisation qui revient à l'abeille domestique plutôt qu'aux autres pollinisateurs."
+    },
+    {
+      "heading": "Le varroa, un parasite majeur",
+      "refs": [
+        "source-d1cb815273c981f0e5248596",
+        "source-3e9f6db98799c40cedbddf21"
+      ],
+      "text": "Varroa destructor est un acarien qui se nourrit sur l'abeille. L'étude parue en 2019 dans les Proceedings of the National Academy of Sciences le dit présent dans presque toutes les colonies d'Apis mellifera. Ses auteurs expliquent sa gravité par plusieurs facteurs : il se nourrit sur les jeunes abeilles en développement, il transmet cinq virus de façon confirmée et peut-être treize autres, et l'abeille domestique n'a pas évolué à son contact.\n\nLes troubles associés au parasite comprennent une immunité affaiblie, une moindre tolérance aux pesticides, un développement perturbé des nymphes, le stade qui précède l'adulte, et une vie plus courte.\n\nPendant cinq décennies, on a pensé que l'acarien consommait l'hémolymphe, le liquide qui tient lieu de sang aux insectes. L'étude de 2019 conclut qu'il digère et consomme surtout le corps gras. Une étude parue en 2024 dans Nature Communications limite cette conclusion à une partie de la vie du parasite. L'acarien se nourrit surtout du corps gras lorsqu'il vit sur des abeilles adultes, mais surtout d'hémolymphe lorsqu'il se reproduit sur les nymphes, dans les cellules fermées du rayon.\n\nSelon les auteurs de l'étude de 2019, leur découverte aide à comprendre des dommages que la perte d'un peu d'hémolymphe n'expliquait pas, ainsi que l'échec de certains traitements. Cette découverte ouvre des pistes de recherche, sans démontrer à elle seule l'efficacité d'un nouveau traitement.\n\nLe varroa n'est pas la seule cause possible de la mort d'une colonie. Le poids des autres maladies, des pesticides et du manque de fleurs n'est pas évalué ici."
+    }
+  ],
+  "slug": "article-925b0855a9967344d0f3a64d",
+  "sources": [
+    {
+      "edition": "web-9b4cc3de1baf4d4b · 2026-12-27 · a6609c51d0aeaa7adcd221dfa17ab31a6b51dc50de3b4cae809342f31110536a",
+      "id": "source-7bd0cb8fc628076867f045f9",
+      "locator": "https://news.yorku.ca/2021/12/03/where-did-western-honey-bees-come-from-new-research-finds-the-sweet-spot/",
+      "policy": {
+        "attribution": "Where did western honey bees come from? New research finds the sweet spot | News@York · web-9b4cc3de1baf4d4b · 2026-12-27 · a6609c51d0aeaa7adcd221dfa17ab31a6b51dc50de3b4cae809342f31110536a",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Where did western honey bees come from? New research finds the sweet spot | News@York · web-9b4cc3de1baf4d4b · 2026-12-27 · a6609c51d0aeaa7adcd221dfa17ab31a6b51dc50de3b4cae809342f31110536a",
+      "url": ""
+    },
+    {
+      "edition": "web-9436339a36109f4b · 2026-12-27 · 96c5efe1e41b5a0c4499ace92eec68c828ed06e0f66c593d3694d9799268ef67",
+      "id": "source-b2174a8b50f3cff0db995ca0",
+      "locator": "https://content.ces.ncsu.edu/honey-bee-dance-language",
+      "policy": {
+        "attribution": "The Honey Bee Dance Language | NC State Extension Publications · web-9436339a36109f4b · 2026-12-27 · 96c5efe1e41b5a0c4499ace92eec68c828ed06e0f66c593d3694d9799268ef67",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "The Honey Bee Dance Language | NC State Extension Publications · web-9436339a36109f4b · 2026-12-27 · 96c5efe1e41b5a0c4499ace92eec68c828ed06e0f66c593d3694d9799268ef67",
+      "url": ""
+    },
+    {
+      "edition": "PMC9734161 · 2026-12-27 · 53e04597ca6e459020cce05bd718807c3714c8ff7804cbba0253f60b412c6f88",
+      "id": "source-882cfcef3fced3aebc173a1a",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC9734161.1/PMC9734161.1.xml",
+      "policy": {
+        "attribution": "Uptrend in global managed honey bee colonies and production based on a six-decade viewpoint, 1961–2017 · PMC9734161 · 2026-12-27 · 53e04597ca6e459020cce05bd718807c3714c8ff7804cbba0253f60b412c6f88",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Uptrend in global managed honey bee colonies and production based on a six-decade viewpoint, 1961–2017 · PMC9734161 · 2026-12-27 · 53e04597ca6e459020cce05bd718807c3714c8ff7804cbba0253f60b412c6f88",
+      "url": ""
+    },
+    {
+      "edition": "PMC6358713 · 2026-12-27 · aee91dba83773e7e1b70e07d18b66dc3265315c28b89d197df3f73ec01c3f378",
+      "id": "source-d1cb815273c981f0e5248596",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC6358713.1/PMC6358713.1.xml",
+      "policy": {
+        "attribution": "Varroa destructor feeds primarily on honey bee fat body tissue and not hemolymph · PMC6358713 · 2026-12-27 · aee91dba83773e7e1b70e07d18b66dc3265315c28b89d197df3f73ec01c3f378",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Varroa destructor feeds primarily on honey bee fat body tissue and not hemolymph · PMC6358713 · 2026-12-27 · aee91dba83773e7e1b70e07d18b66dc3265315c28b89d197df3f73ec01c3f378",
+      "url": ""
+    },
+    {
+      "edition": "web-cb77d182d0708eea · 2026-12-27 · d934b1d4be59b3d844614916d110ac47aedc96d7f21f1cd43279ad21d2152a42",
+      "id": "source-da342ce098fea32d9ff5847f",
+      "locator": "https://canr.udel.edu/maarec/honey-bee-biology/the-colony-and-its-organization/",
+      "policy": {
+        "attribution": "The Colony and Its Organization – Mid-Atlantic Apiculture Research and Extension Consortium · web-cb77d182d0708eea · 2026-12-27 · d934b1d4be59b3d844614916d110ac47aedc96d7f21f1cd43279ad21d2152a42",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "The Colony and Its Organization – Mid-Atlantic Apiculture Research and Extension Consortium · web-cb77d182d0708eea · 2026-12-27 · d934b1d4be59b3d844614916d110ac47aedc96d7f21f1cd43279ad21d2152a42",
+      "url": ""
+    },
+    {
+      "edition": "PMC10811344 · 2026-12-27 · f45ed9394898b16fc404bda8d58b16a7736236ec333003617a59b4c2465a4f1c",
+      "id": "source-3e9f6db98799c40cedbddf21",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC10811344.1/PMC10811344.1.xml",
+      "policy": {
+        "attribution": "Life-history stage determines the diet of ectoparasitic mites on their honey bee hosts · PMC10811344 · 2026-12-27 · f45ed9394898b16fc404bda8d58b16a7736236ec333003617a59b4c2465a4f1c",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Life-history stage determines the diet of ectoparasitic mites on their honey bee hosts · PMC10811344 · 2026-12-27 · f45ed9394898b16fc404bda8d58b16a7736236ec333003617a59b4c2465a4f1c",
+      "url": ""
+    }
+  ],
+  "title": "Abeille domestique",
+  "type": "Article"
+}
