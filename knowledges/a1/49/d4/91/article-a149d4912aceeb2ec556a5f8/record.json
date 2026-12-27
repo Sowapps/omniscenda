@@ -1,0 +1,250 @@
+{
+  "allowed": true,
+  "facts": [],
+  "id": "article-a149d4912aceeb2ec556a5f8",
+  "kind": "subject",
+  "lang": "fr",
+  "lead": "WebAssembly, abrégé en Wasm, est un format de code binaire de bas niveau, c'est-à-dire proche des instructions élémentaires d'un processeur. Il permet d'exécuter dans un navigateur web des programmes écrits dans d'autres langages que JavaScript, comme C, C++ ou Rust, après leur traduction par un compilateur. Il ne vise aucun processeur particulier : ses instructions sont celles d'une machine virtuelle, que chaque navigateur adapte à l'appareil utilisé. Le World Wide Web Consortium (W3C), l'organisme qui élabore les normes du web, en a fait un standard officiel le 5 décembre 2019. WebAssembly complète JavaScript plutôt qu'il ne le remplace, et il peut aussi fonctionner hors des navigateurs.",
+  "leadRefs": [
+    "source-d0fd9cfba8e8cc630a23b631",
+    "source-f555d9cfdda1b94b8d51fa1b",
+    "source-fcd172d1c13d4f1524ebb30e"
+  ],
+  "policy": {
+    "attribution": "WebAssembly",
+    "export": true,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "relations": [],
+  "revision": 1,
+  "sections": [
+    {
+      "heading": "Des essais concurrents à la norme commune",
+      "refs": [
+        "source-3b7c89c5971a0c5bf94e189d",
+        "source-fcd172d1c13d4f1524ebb30e",
+        "source-f555d9cfdda1b94b8d51fa1b"
+      ],
+      "text": "Avant WebAssembly, plusieurs équipes cherchaient déjà à exécuter efficacement du code C ou C++ dans une page web. Google développait Native Client, puis son successeur PNaCl, qui isolaient ce code dans Chrome. D'après une rétrospective de la Bytecode Alliance, une organisation de l'écosystème WebAssembly, PNaCl plaçait le code dans un processus séparé, ce qui compliquait les échanges avec JavaScript et freinait son adoption.\n\nDes ingénieurs de Mozilla ont suivi une autre voie en publiant asm.js en mars 2013. Il s'agissait d'un sous-ensemble strict de JavaScript, assez régulier pour être optimisé par le navigateur. Un outil nommé Emscripten traduisait des programmes C ou C++ sous cette forme. Comme asm.js restait du JavaScript, n'importe quel moteur JavaScript pouvait l'exécuter, même sans optimisation particulière.\n\nWebAssembly reprend cette idée de cohabitation avec JavaScript, mais avec un véritable format binaire, que tous les éditeurs de navigateurs devaient accepter de prendre en charge. Selon la même rétrospective, le projet a été annoncé le 17 juin 2015 par des billets publiés simultanément au nom de quatre navigateurs. Des équipes de Mozilla, Google, Microsoft et Apple avaient participé aux discussions ou donné leur accord. Une première version est sortie en mars 2017, puis le W3C a adopté la spécification centrale comme recommandation, son statut de norme officielle, en décembre 2019."
+    },
+    {
+      "heading": "Du module à l'exécution",
+      "refs": [
+        "source-d09ddd21a00405b1deb69c12",
+        "source-d0fd9cfba8e8cc630a23b631",
+        "source-fcd172d1c13d4f1524ebb30e",
+        "source-f555d9cfdda1b94b8d51fa1b",
+        "source-3b433f8a8e0278484dc8f4dc"
+      ],
+      "text": "Un programme WebAssembly est distribué sous la forme d'un module, un fichier binaire qui porte habituellement l'extension .wasm. Il contient surtout des fonctions, et peut aussi définir des variables globales, des mémoires et des tables, qui servent notamment à désigner des fonctions par un numéro. Il peut importer des éléments fournis par son environnement et exporter les siens, afin que d'autres programmes les appellent. Une forme textuelle équivalente, d'extension .wat, rend le code lisible par un humain.\n\nLa spécification distingue trois étapes. Le module est d'abord décodé. Il est ensuite validé : cette vérification contrôle entre autres que chaque instruction reçoit des valeurs du bon type. Il est enfin exécuté, ce qui suppose de créer une instance du module, dotée de son propre état, puis d'appeler ses fonctions exportées. Un navigateur peut traduire directement le binaire en code machine et commencer l'exécution pendant que le reste du code se télécharge.\n\nLe modèle de calcul est celui d'une machine à pile : les instructions simples prennent leurs opérandes au sommet d'une pile de valeurs et y déposent leur résultat. Dans la version 1.1, décrite par un document de travail de 2022, les nombres se limitent à quatre types de base, des entiers et des nombres à virgule flottante de 32 ou 64 bits. Les données plus complexes, comme les textes, sont rangées dans la mémoire linéaire, une suite continue d'octets qui peut s'agrandir. Un accès hors des limites de cette mémoire déclenche un arrêt immédiat de l'exécution, appelé « trap », qui est signalé à l'environnement."
+    },
+    {
+      "heading": "Une vitesse proche du code natif, avec des réserves",
+      "refs": [
+        "source-d0fd9cfba8e8cc630a23b631",
+        "source-d2230d5844183adde5705f62"
+      ],
+      "text": "La spécification fixe pour objectif des performances proches de celles du code natif, c'est-à-dire compilé directement pour un processeur donné. Les mesures montrent que cet objectif dépend des programmes testés. De premiers travaux, limités à de petits calculs scientifiques d'une centaine de lignes, trouvaient un ralentissement moyen de 10 %.\n\nUne étude de 2019 diffusée sur arXiv a fait tourner des programmes plus lourds, issus des suites de tests SPEC CPU, dans Chrome 74 et Firefox 66. Sur l'ordinateur utilisé, les programmes en WebAssembly étaient en moyenne plus lents que leur version native de 45 % dans Firefox et de 55 % dans Chrome. Dans le pire des cas, l'exécution durait 2,08 fois plus longtemps que la version native dans Firefox et 2,5 fois dans Chrome. Deux programmes faisaient toutefois mieux que leur version native. Les mêmes auteurs concluent que WebAssembly était en moyenne 1,3 fois plus rapide que JavaScript sur ces tests.\n\nIls attribuent l'écart avec le code natif en partie à des optimisations manquantes, donc améliorables, et en partie à la conception même de WebAssembly. Le code produit sollicitait notamment davantage la mémoire, faute d'exploiter aussi bien les registres, les petites zones de stockage internes du processeur. Le temps de compilation n'est pas compté dans ces durées. Les auteurs le jugent négligeable par rapport au temps d'exécution, mais ils n'ont pu relever celui de WebAssembly que dans Chrome. Ces chiffres portent sur des navigateurs anciens et une seule machine. Ils ne permettent pas de connaître l'écart dans les navigateurs actuels."
+    },
+    {
+      "heading": "Un code isolé, mais pas invulnérable",
+      "refs": [
+        "source-d0fd9cfba8e8cc630a23b631",
+        "source-0677f7f51d96b55dcd95b496",
+        "source-3b433f8a8e0278484dc8f4dc"
+      ],
+      "text": "Un module WebAssembly s'exécute dans un « bac à sable », un espace isolé du reste du système. Il n'a par lui-même aucun accès aux fichiers, au réseau ou au système d'exploitation. Il ne peut agir sur l'extérieur qu'en appelant les fonctions que son hôte, par exemple le navigateur, a choisi de lui fournir. La sécurité dépend donc aussi de ce que cet hôte autorise.\n\nCette isolation protège d'abord l'hôte, non le programme contre ses propres défauts. La spécification précise qu'un langage peu sûr compilé en WebAssembly peut toujours corrompre ses propres données dans la mémoire linéaire. Elle signale aussi un risque d'attaques par canal auxiliaire, qui déduisent des informations du comportement du matériel. L'hôte peut alors devoir ajouter des protections.\n\nLe format peut enfin servir à des usages malveillants. Une autre étude diffusée sur arXiv, plus récente que celle sur la vitesse et fondée sur 4 606 binaires valides recueillis en ligne, a repéré 15 adresses ayant hébergé des programmes de minage de cryptomonnaie jugés malveillants, déployés entre décembre 2017 et juin 2018. Ce résultat décrit l'échantillon étudié et ne mesure pas la fréquence actuelle de ces abus sur le web."
+    },
+    {
+      "heading": "Des usages ciblés sur le web",
+      "refs": [
+        "source-f555d9cfdda1b94b8d51fa1b",
+        "source-3b433f8a8e0278484dc8f4dc",
+        "source-d0fd9cfba8e8cc630a23b631",
+        "source-1496215520f96b233eb47468"
+      ],
+      "text": "WebAssembly sert surtout aux tâches qui demandent beaucoup de calcul. Le W3C cite la vidéo et le son, les images en trois dimensions, les jeux ou la cryptographie. Photoshop, AutoCAD et Google Earth l'emploient dans leurs versions pour navigateur. Il permet aussi de réutiliser sur le web des programmes existants sans les réécrire entièrement en JavaScript. Ce dernier reste nécessaire dans une page : c'est par des bibliothèques JavaScript que le module accède au réseau et aux autres fonctions du navigateur.\n\nPeu de sites y recourent cependant. Le Web Almanac, bilan annuel du projet HTTP Archive, a trouvé des modules sur 0,35 % des sites analysés en version pour ordinateur et 0,28 % en version mobile en 2025, soit environ 43 000 sites. La part relevée n'était que de 0,04 % en 2021 : elle a donc augmenté depuis, mais elle est restée stable au cours des deux dernières années étudiées. Parmi les 1 000 sites les plus populaires, elle atteignait 2 % sur ordinateur et 1,27 % sur mobile. Ces taux comptent des sites, non des visites ni du temps d'utilisation.\n\nLe même bilan a cherché le langage d'origine des modules et l'a identifié pour 64,3 % de ceux relevés sur ordinateur. Dans ce groupe, l'environnement .NET de Microsoft arrivait en tête avec 41,7 %, devant les modules C++ produits avec Emscripten, à 10,1 %.\n\nLe format est conçu pour être compact, mais les fichiers réels ne sont pas toujours légers. Dans l'étude de 2025 diffusée sur arXiv qui a aussi repéré les programmes de minage, seuls 21,4 % des binaires recueillis en ligne étaient plus petits que la taille moyenne des scripts JavaScript."
+    },
+    {
+      "heading": "Hors du navigateur",
+      "refs": [
+        "source-d0fd9cfba8e8cc630a23b631",
+        "source-3b7c89c5971a0c5bf94e189d",
+        "source-52cd2e7ce220ac54c06573ee",
+        "source-0677f7f51d96b55dcd95b496",
+        "source-f555d9cfdda1b94b8d51fa1b",
+        "source-fcd172d1c13d4f1524ebb30e"
+      ],
+      "text": "Malgré son nom, WebAssembly ne contient aucune fonction propre au web. Des logiciels appelés environnements d'exécution, comme Wasmtime, peuvent donc lancer des modules sans navigateur. La Bytecode Alliance, qui défend cette technologie, indique qu'il fonctionne aussi dans des centres de données, des réseaux de serveurs proches des utilisateurs et des systèmes embarqués, sans chiffrer ces usages dans sa rétrospective.\n\nHors du navigateur, un module a besoin d'un moyen commun de demander un fichier ou une connexion réseau. C'est le but de WASI, l'interface système de WebAssembly, dont Mozilla a annoncé le projet de normalisation en mars 2019 sur son blog technique. WASI devait décrire les services d'un système d'exploitation abstrait, que chaque hôte réaliserait à sa manière. Un même module devait ainsi pouvoir viser plusieurs systèmes, tandis que l'hôte garderait le contrôle des accès.\n\nEn décembre 2019, le W3C rangeait encore WASI parmi les projets à long terme. Depuis, le site web.dev, destiné aux développeurs, a indiqué que des programmes WebAssembly fonctionnent hors du navigateur grâce à cette interface. Ces éléments ne permettent toutefois pas de dire quelles versions de WASI existent aujourd'hui ni quels logiciels les prennent en charge."
+    },
+    {
+      "heading": "Un standard qui s'élargit",
+      "refs": [
+        "source-52cd2e7ce220ac54c06573ee",
+        "source-1496215520f96b233eb47468",
+        "source-d09ddd21a00405b1deb69c12",
+        "source-d0fd9cfba8e8cc630a23b631"
+      ],
+      "text": "WebAssembly évolue par versions successives. La version 2.0, pour l'essentiel terminée vers 2022, a notamment ajouté des instructions vectorielles, qui appliquent une même opération à plusieurs valeurs à la fois. Le 17 septembre 2025, le site officiel du projet a annoncé la version 3.0 comme nouveau standard « vivant », c'est-à-dire tenu à jour. Le Web Almanac situe pour sa part cette sortie en décembre 2025. L'annonce du projet est ici la source la plus directe.\n\nCette version introduit un ramasse-miettes, un mécanisme qui libère automatiquement la mémoire devenue inutile. Des langages comme Java, Kotlin ou Dart, qui reposent sur ce principe, peuvent ainsi être compilés plus facilement vers WebAssembly. Elle permet aussi d'employer des adresses de 64 bits, donc de viser des mémoires plus grandes qu'avec les adresses de 32 bits d'origine, et d'utiliser plusieurs mémoires dans un même module.\n\nAu moment de l'annonce, la plupart des grands navigateurs proposaient déjà la version 3.0, tandis que les environnements autonomes achevaient de l'intégrer. Un module qui emploie ces fonctions récentes peut donc ne pas fonctionner dans un logiciel plus ancien."
+    }
+  ],
+  "slug": "article-a149d4912aceeb2ec556a5f8",
+  "sources": [
+    {
+      "edition": "web-bd2e97b6b5bb2d18 · 2026-12-27 · 41303dc7588f901ed8a8f06ae53aeeb79f2d0a948751973a9521e445f8c0ee4c",
+      "id": "source-d0fd9cfba8e8cc630a23b631",
+      "locator": "https://www.w3.org/TR/2022/WD-wasm-core-2-20220419/intro/introduction.html",
+      "policy": {
+        "attribution": "Introduction — WebAssembly 1.1 (Draft 2022-04-05) · web-bd2e97b6b5bb2d18 · 2026-12-27 · 41303dc7588f901ed8a8f06ae53aeeb79f2d0a948751973a9521e445f8c0ee4c",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Introduction — WebAssembly 1.1 (Draft 2022-04-05) · web-bd2e97b6b5bb2d18 · 2026-12-27 · 41303dc7588f901ed8a8f06ae53aeeb79f2d0a948751973a9521e445f8c0ee4c",
+      "url": ""
+    },
+    {
+      "edition": "web-8006de8d079a9839 · 2026-12-27 · 57da039b46ecb365b258002905796ec1f8204fbd71ab72facfaa3c8d15c374b8",
+      "id": "source-f555d9cfdda1b94b8d51fa1b",
+      "locator": "https://www.w3.org/press-releases/2019/wasm/",
+      "policy": {
+        "attribution": "World Wide Web Consortium (W3C) brings a new language to the Web as WebAssembly becomes a W3C Recommendation | 2019 | Press releases | W3C · web-8006de8d079a9839 · 2026-12-27 · 57da039b46ecb365b258002905796ec1f8204fbd71ab72facfaa3c8d15c374b8",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "World Wide Web Consortium (W3C) brings a new language to the Web as WebAssembly becomes a W3C Recommendation | 2019 | Press releases | W3C · web-8006de8d079a9839 · 2026-12-27 · 57da039b46ecb365b258002905796ec1f8204fbd71ab72facfaa3c8d15c374b8",
+      "url": ""
+    },
+    {
+      "edition": "web-cc2f37de55235b8a · 2026-12-27 · 6d5a39a333dc268e3e03308bb62deaef68ad1f1d6c4cc39633e75c5522a8e1d5",
+      "id": "source-fcd172d1c13d4f1524ebb30e",
+      "locator": "https://web.dev/articles/what-is-webassembly",
+      "policy": {
+        "attribution": "What is WebAssembly and where did it come from? | Articles | web.dev · web-cc2f37de55235b8a · 2026-12-27 · 6d5a39a333dc268e3e03308bb62deaef68ad1f1d6c4cc39633e75c5522a8e1d5",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "What is WebAssembly and where did it come from? | Articles | web.dev · web-cc2f37de55235b8a · 2026-12-27 · 6d5a39a333dc268e3e03308bb62deaef68ad1f1d6c4cc39633e75c5522a8e1d5",
+      "url": ""
+    },
+    {
+      "edition": "web-5b57ac69cfd04123 · 2026-12-27 · 8002bb4c6171e3d6bd116c0dbc78f6838afbb20943211760cb4a886759f16f6c",
+      "id": "source-3b7c89c5971a0c5bf94e189d",
+      "locator": "https://bytecodealliance.org/articles/ten-years-of-webassembly-a-retrospective",
+      "policy": {
+        "attribution": "Bytecode Alliance — 10 Years of Wasm: A Retrospective · web-5b57ac69cfd04123 · 2026-12-27 · 8002bb4c6171e3d6bd116c0dbc78f6838afbb20943211760cb4a886759f16f6c",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Bytecode Alliance — 10 Years of Wasm: A Retrospective · web-5b57ac69cfd04123 · 2026-12-27 · 8002bb4c6171e3d6bd116c0dbc78f6838afbb20943211760cb4a886759f16f6c",
+      "url": ""
+    },
+    {
+      "edition": "web-6627065eed494698 · 2026-12-27 · 65d480a3457ed510788e388ab2e8d9ed25ed818a868617ae6b8e83589d07aa8c",
+      "id": "source-d09ddd21a00405b1deb69c12",
+      "locator": "https://www.w3.org/TR/2022/WD-wasm-core-2-20220419/intro/overview.html",
+      "policy": {
+        "attribution": "Overview — WebAssembly 1.1 (Draft 2022-04-05) · web-6627065eed494698 · 2026-12-27 · 65d480a3457ed510788e388ab2e8d9ed25ed818a868617ae6b8e83589d07aa8c",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Overview — WebAssembly 1.1 (Draft 2022-04-05) · web-6627065eed494698 · 2026-12-27 · 65d480a3457ed510788e388ab2e8d9ed25ed818a868617ae6b8e83589d07aa8c",
+      "url": ""
+    },
+    {
+      "edition": "web-44e97a959f430fd0 · 2026-12-27 · c69c855e9d0b2007db56df1a00294d8db0eec96c4a7b4dadc04aed2134139ee8",
+      "id": "source-3b433f8a8e0278484dc8f4dc",
+      "locator": "https://ar5iv.labs.arxiv.org/html/2503.21240",
+      "policy": {
+        "attribution": "[2503.21240] The Promise and Pitfalls of WebAssembly: Perspectives from the Industry · web-44e97a959f430fd0 · 2026-12-27 · c69c855e9d0b2007db56df1a00294d8db0eec96c4a7b4dadc04aed2134139ee8",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "[2503.21240] The Promise and Pitfalls of WebAssembly: Perspectives from the Industry · web-44e97a959f430fd0 · 2026-12-27 · c69c855e9d0b2007db56df1a00294d8db0eec96c4a7b4dadc04aed2134139ee8",
+      "url": ""
+    },
+    {
+      "edition": "web-faae314eda77ad2f · 2026-12-27 · 73ce80a8f7021c2309eb9981d36bf8ea73e2311d46f56394be443581e45ab17e",
+      "id": "source-d2230d5844183adde5705f62",
+      "locator": "https://ar5iv.labs.arxiv.org/html/1901.09056",
+      "policy": {
+        "attribution": "[1901.09056] Not So Fast: Analyzing the Performance of WebAssembly vs. Native Code · web-faae314eda77ad2f · 2026-12-27 · 73ce80a8f7021c2309eb9981d36bf8ea73e2311d46f56394be443581e45ab17e",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "[1901.09056] Not So Fast: Analyzing the Performance of WebAssembly vs. Native Code · web-faae314eda77ad2f · 2026-12-27 · 73ce80a8f7021c2309eb9981d36bf8ea73e2311d46f56394be443581e45ab17e",
+      "url": ""
+    },
+    {
+      "edition": "web-931131248edee95c · 2026-12-27 · 8582e91939d8edb43ddc8ee1d7a39e557d44328dbd34beb2189a9785b958cffe",
+      "id": "source-0677f7f51d96b55dcd95b496",
+      "locator": "https://hacks.mozilla.org/2019/03/standardizing-wasi-a-webassembly-system-interface/",
+      "policy": {
+        "attribution": "Standardizing WASI: A system interface to run WebAssembly outside the web - Mozilla Hacks - the Web developer blog · web-931131248edee95c · 2026-12-27 · 8582e91939d8edb43ddc8ee1d7a39e557d44328dbd34beb2189a9785b958cffe",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Standardizing WASI: A system interface to run WebAssembly outside the web - Mozilla Hacks - the Web developer blog · web-931131248edee95c · 2026-12-27 · 8582e91939d8edb43ddc8ee1d7a39e557d44328dbd34beb2189a9785b958cffe",
+      "url": ""
+    },
+    {
+      "edition": "web-e0f86c2d2b00ed95 · 2026-12-27 · 984bc3b41eaa6d7ff7ec612a216b02fa1b0c67e38daa94967775e0367dfefc88",
+      "id": "source-1496215520f96b233eb47468",
+      "locator": "https://almanac.httparchive.org/en/2025/webassembly",
+      "policy": {
+        "attribution": "WebAssembly | 2025 | The Web Almanac by HTTP Archive · web-e0f86c2d2b00ed95 · 2026-12-27 · 984bc3b41eaa6d7ff7ec612a216b02fa1b0c67e38daa94967775e0367dfefc88",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "WebAssembly | 2025 | The Web Almanac by HTTP Archive · web-e0f86c2d2b00ed95 · 2026-12-27 · 984bc3b41eaa6d7ff7ec612a216b02fa1b0c67e38daa94967775e0367dfefc88",
+      "url": ""
+    },
+    {
+      "edition": "web-633dadf620709ef6 · 2026-12-27 · ffefba38db08362d8cd084060265e9cdb00d3b8477ff9f5cb1c2e2d7f0cb7a97",
+      "id": "source-52cd2e7ce220ac54c06573ee",
+      "locator": "https://webassembly.org/news/2025-09-17-wasm-3.0/",
+      "policy": {
+        "attribution": "Wasm 3.0 Completed - WebAssembly · web-633dadf620709ef6 · 2026-12-27 · ffefba38db08362d8cd084060265e9cdb00d3b8477ff9f5cb1c2e2d7f0cb7a97",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Wasm 3.0 Completed - WebAssembly · web-633dadf620709ef6 · 2026-12-27 · ffefba38db08362d8cd084060265e9cdb00d3b8477ff9f5cb1c2e2d7f0cb7a97",
+      "url": ""
+    }
+  ],
+  "title": "WebAssembly",
+  "type": "Article"
+}

@@ -1,0 +1,22 @@
+{
+  "clinical": false,
+  "meaning": "WebAssembly est un format d'instructions binaires standardisé par le W3C, en informatique, qui permet d'exécuter du code compilé dans les navigateurs web.",
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "web/technologies",
+  "alias": "webassembly",
+  "filename": "article-a149d4912aceeb2ec556a5f8.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "a6dea8fa576f8286463d5ac11c729469490c345c8b84a78b5208b1c09cf5e2f0",
+    "layout.json": "aab31b1f9a6ad89e399224a91fff20ee56e47185ba7fb7029abf441ad5cefab8",
+    "links.json": "b12abc3917338b6ede20f1b39dbfb7e57ecbaf5144a4ad64fdd1b23a1aff0bde",
+    "record.json": "bbeb96bc503212fc48df7debced53bf8d14f67f97686e24195b9ca7ab1277426"
+  }
+}
