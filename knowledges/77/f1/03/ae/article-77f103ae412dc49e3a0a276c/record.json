@@ -1,0 +1,233 @@
+{
+  "allowed": true,
+  "facts": [],
+  "id": "article-77f103ae412dc49e3a0a276c",
+  "kind": "subject",
+  "lang": "fr",
+  "lead": "La grippe est une infection respiratoire aiguë et contagieuse causée par les virus influenza. Elle est présente dans toutes les régions du monde et revient chaque année sous forme d'épidémies saisonnières, dues aux virus de types A et B. Elle associe le plus souvent un début brutal, de la fièvre, une toux, des courbatures et une grande fatigue. La plupart des malades se rétablissent en une semaine environ, mais la maladie peut aussi être grave ou mortelle, surtout chez les personnes âgées ou fragilisées par une autre affection. Plus rarement, un virus de type A provoque une pandémie, c'est-à-dire une épidémie d'ampleur mondiale, comme en 1918 et en 2009.",
+  "leadRefs": [
+    "source-7bc512697cff8b98108a5539",
+    "source-37ed08ad87e53b158f8794af"
+  ],
+  "policy": {
+    "attribution": "Grippe",
+    "export": true,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "relations": [],
+  "revision": 1,
+  "sections": [
+    {
+      "heading": "Des virus variés et changeants",
+      "refs": [
+        "source-37ed08ad87e53b158f8794af",
+        "source-7bc512697cff8b98108a5539",
+        "source-6dab120342618163b47a14b0",
+        "source-8506ca4f5f2a2eb9d7169400",
+        "source-096c99b8d19dee8ab0d91403"
+      ],
+      "text": "Les virus influenza appartiennent à la famille des Orthomyxoviridae. Leur matériel génétique est fait d'ARN, une molécule proche de l'ADN, et il est entouré d'une enveloppe. L'Organisation mondiale de la santé (OMS) en distingue quatre types, A, B, C et D. Selon l'Institut Pasteur, seuls les types A, B et C infectent l'être humain. Les types A et B causent les épidémies saisonnières, et le type A est celui qui possède un potentiel pandémique.\n\nLes virus A se divisent en sous-types, désignés par des sigles comme A(H1N1) ou A(H3N2). Plusieurs virus peuvent circuler pendant le même hiver. En France, la saison 2024-2025 a ainsi vu circuler ensemble, ce que Santé publique France juge inhabituel, deux sous-types de virus A et un virus B, dit B/Victoria.\n\nCes virus évoluent, ce qui peut les aider à échapper à l'immunité acquise. Une étude européenne publiée en 2025 dans Eurosurveillance évoque cette possibilité pour les virus A(H1N1) de la saison 2024-2025, contre lesquels le vaccin semblait moins protecteur en médecine de ville que l'année précédente. Cette explication reste une hypothèse. Les auteurs rappellent que, lors de tests menés avec du sérum de furets, la partie du sang qui contient les anticorps, les virus en circulation étaient en général bien reconnus par les anticorps dirigés contre le virus du vaccin. Quant aux résultats faibles observés dans certains groupes d'âge, ils pourraient tenir à des vaccinations répétées ou, ce que les auteurs jugent avec prudence plus probable, au petit nombre de patients étudiés.\n\nLes virus A peuvent aussi échanger des gènes entre eux : c'est le réassortiment, qui a donné naissance au virus pandémique de 2009. Les mécanismes moléculaires de ces changements ne sont pas détaillés ici."
+    },
+    {
+      "heading": "Transmission et atteinte des voies respiratoires",
+      "refs": [
+        "source-37ed08ad87e53b158f8794af"
+      ],
+      "text": "D'après l'Institut Pasteur, une personne infectée rejette des microgouttelettes et des particules chargées de virus lorsqu'elle tousse, éternue ou parle. Le virus peut aussi passer par les mains, quand on touche une surface contaminée puis que l'on approche la main de son nez.\n\nLe virus entre par le nez et la gorge, puis se multiplie dans l'épithélium respiratoire, le tissu qui tapisse les voies aériennes. Cette multiplication détruit des cellules munies de cils et s'accompagne d'une production excessive de mucus dans les bronches. L'infection touche surtout les voies respiratoires supérieures et plus rarement les poumons.\n\nDans les régions tempérées, les épidémies surviennent entre novembre et avril dans l'hémisphère nord, et entre avril et octobre dans l'hémisphère sud. Le froid favorise la survie des virus, ce qui n'explique qu'en partie cette saisonnalité. L'intensité d'une épidémie à venir reste, toujours selon l'institut, impossible à prédire."
+    },
+    {
+      "heading": "Symptômes et évolution habituelle",
+      "refs": [
+        "source-7bc512697cff8b98108a5539",
+        "source-6dab120342618163b47a14b0"
+      ],
+      "text": "Les symptômes débutent en général environ deux jours après la contamination, selon l'OMS. Une page professionnelle des Centres de contrôle et de prévention des maladies des États-Unis (CDC), aujourd'hui archivée, décrit, pour une grippe sans complication, tout ou partie des signes suivants : fièvre, douleurs musculaires, maux de tête, manque d'énergie, toux sèche, mal de gorge, nez bouché et parfois nez qui coule.\n\nCe tableau varie avec l'âge, l'état des défenses immunitaires et les maladies déjà présentes. La fièvre peut manquer, en particulier chez les personnes âgées. Son absence ne suffit donc pas à écarter une grippe.\n\nSelon cette même page des CDC, la fièvre et les courbatures peuvent durer de 3 à 5 jours. Toujours selon elle, la toux et le manque d'énergie se prolongent parfois 2 semaines ou davantage, surtout chez les personnes âgées. La guérison en une semaine, que l'OMS indique pour la plupart des malades, décrit donc le cas le plus courant et non toutes les évolutions."
+    },
+    {
+      "heading": "Formes graves et personnes les plus exposées",
+      "refs": [
+        "source-7bc512697cff8b98108a5539",
+        "source-6dab120342618163b47a14b0",
+        "source-37ed08ad87e53b158f8794af"
+      ],
+      "text": "La grippe peut aggraver une maladie chronique. Dans les cas sévères, elle peut conduire à une pneumonie, c'est-à-dire une infection des poumons, ou à un sepsis, une réaction grave de l'organisme à une infection qui met en danger ses organes. Une infection bactérienne peut aussi s'ajouter à celle du virus. Certains malades doivent être admis en réanimation et recevoir une assistance respiratoire.\n\nLes hospitalisations et les décès concernent principalement des groupes à haut risque. L'Institut Pasteur cite les personnes de plus de 65 ans, les femmes enceintes, les nourrissons, les personnes atteintes d'obésité sévère, de diabète ou d'une maladie chronique du cœur ou des poumons, et celles dont l'immunité est affaiblie.\n\nDans les pays industrialisés, la plupart des décès liés à la grippe surviennent à partir de 65 ans. L'effet des épidémies est moins bien connu dans les pays en développement. L'OMS y situe pourtant, d'après des travaux de recherche, 99 % des décès d'enfants de moins de 5 ans atteints d'une infection respiratoire basse liée à la grippe, c'est-à-dire touchant les bronches ou les poumons."
+    },
+    {
+      "heading": "Reconnaître la maladie et la confirmer",
+      "refs": [
+        "source-6dab120342618163b47a14b0",
+        "source-37ed08ad87e53b158f8794af"
+      ],
+      "text": "Les symptômes seuls ne permettent pas toujours de reconnaître la grippe. D'autres virus respiratoires, comme le virus respiratoire syncytial ou les rhinovirus, et certaines bactéries donnent des signes voisins. Les médecins parlent de syndrome grippal pour un ensemble de symptômes évocateurs, sans que le virus influenza soit forcément en cause. La connaissance des virus qui circulent au même moment aide à interpréter ces signes.\n\nUne page professionnelle des CDC, aujourd'hui archivée, décrit plusieurs tests réalisés sur un prélèvement respiratoire, le plus souvent dans le nez ou l'arrière-nez. Les tests rapides antigéniques cherchent des protéines du virus et répondent en 15 minutes environ. La plupart de ceux qui sont utilisables au cabinet médical ne détectaient, selon cette page, qu'environ 50 à 70 % des grippes. Un résultat négatif n'exclut donc pas la maladie, surtout en pleine épidémie. Les tests moléculaires, dont la RT-PCR, recherchent l'ARN du virus et sont nettement plus sensibles. Ils ne prouvent cependant pas que le virus détecté soit encore infectieux.\n\nToujours selon les CDC, il n'est pas nécessaire de tester tous les malades. L'examen est surtout utile lorsque son résultat peut éclairer le diagnostic ou le traitement, ou pour identifier l'origine de cas groupés dans un lieu fermé, comme un hôpital ou un établissement de long séjour. Ces performances datent de la page archivée et peuvent différer pour des tests plus récents."
+    },
+    {
+      "heading": "Soins et médicaments antiviraux",
+      "refs": [
+        "source-7bc512697cff8b98108a5539",
+        "source-37ed08ad87e53b158f8794af",
+        "source-6dab120342618163b47a14b0",
+        "source-f7abe8f6a0def8b703844b87",
+        "source-42bbff41e1a9baea8d21baec"
+      ],
+      "text": "La prise en charge vise d'abord à soulager les symptômes : repos, hydratation et médicaments contre la fièvre. Des antiviraux, qui agissent sur le virus lui-même, s'y ajoutent dans certains cas. Dans son aide-mémoire sur la grippe saisonnière, l'OMS indique que les personnes à haut risque ou présentant des symptômes sévères devraient en recevoir dès que possible. Les antibiotiques visent les bactéries et non le virus. Leur place se discute lorsqu'une infection bactérienne est suspectée.\n\nL'oseltamivir, pris par la bouche, bloque la neuraminidase, une enzyme des virus A et B. Le zanamivir et le peramivir appartiennent à la même famille. Des antiviraux plus anciens, les adamantanes, se heurtent à des résistances fréquentes. Le choix du médicament selon la gravité relève de lignes directrices professionnelles, comme celles de l'OMS, dont le détail n'est pas présenté ici.\n\nLes preuves restent minces pour les formes sévères. Une revue systématique publiée en 2024 dans The Lancet n'a retenu que huit essais, soit 1424 participants. L'oseltamivir pourrait y réduire la durée d'hospitalisation d'environ 1,63 jour par rapport aux soins courants ou à un placebo, un traitement sans principe actif. Les auteurs attribuent à ce résultat un faible niveau de certitude. L'effet des antiviraux sur la mortalité y est jugé très incertain. Cela signifie que ces essais ne permettent pas de trancher, et non que les médicaments soient sans effet."
+    },
+    {
+      "heading": "Vaccination et prévention",
+      "refs": [
+        "source-37ed08ad87e53b158f8794af",
+        "source-7bc512697cff8b98108a5539",
+        "source-096c99b8d19dee8ab0d91403",
+        "source-8506ca4f5f2a2eb9d7169400"
+      ],
+      "text": "L'Institut Pasteur présente la vaccination annuelle comme le moyen le plus efficace de se protéger, en dehors des mesures d'hygiène. Parmi ces mesures, l'aide-mémoire de l'OMS cite le fait de se couvrir la bouche et le nez avec un mouchoir en toussant et le lavage régulier des mains. Elles visent à limiter la transmission, car le virus se propage par les gouttelettes émises lors de la toux ou des éternuements et par les mains contaminées.\n\nL'OMS juge la vaccination particulièrement importante pour les personnes à haut risque de complications et pour celles qui s'en occupent. Elle précise que le vaccin peut être moins efficace chez les personnes âgées, mais qu'il atténue la maladie et réduit le risque de complications et de décès.\n\nL'efficacité du vaccin varie selon les saisons, les virus et les âges. L'étude d'Eurosurveillance de 2025 a réuni les résultats provisoires de huit études menées dans 17 pays européens au début de la saison 2024-2025. L'efficacité y désigne la part des grippes ayant conduit à consulter ou à être hospitalisé que le vaccin a évitées parmi les vaccinés. Contre les virus A, tous âges confondus, elle allait de 32 à 53 % en médecine de ville et de 33 à 56 % à l'hôpital. Contre les virus B, elle atteignait 58 à 74 % en ville et 73 à 88 % à l'hôpital.\n\nChez les personnes de 65 ans et plus, les résultats en ville étaient plus faibles : 38 % dans l'étude britannique et aucun effet mesurable dans le réseau de l'Union européenne, toutes grippes confondues. À l'hôpital, la même publication rapporte dans ce groupe d'âge une efficacité de 38 à 45 % contre les virus A(H1N1), majoritaires en Europe au début de cette saison. Contre les virus A(H3N2), les estimations hospitalières étaient très dispersées chez les adultes, de 7 à 47 %. Certaines estimations par âge reposaient sur peu de patients et restaient très imprécises.\n\nEn France, Santé publique France estimait la couverture vaccinale de la saison 2024-2025 à 53,7 % chez les 65 ans et plus, et à 25,3 % chez les personnes plus jeunes à risque."
+    },
+    {
+      "heading": "Le poids des épidémies saisonnières",
+      "refs": [
+        "source-db3188e6866ccfb5ebfa6f5d",
+        "source-37ed08ad87e53b158f8794af",
+        "source-8506ca4f5f2a2eb9d7169400",
+        "source-6dab120342618163b47a14b0"
+      ],
+      "text": "Le nombre de morts dus à la grippe est estimé par des modèles statistiques, et les résultats dépendent de la méthode. Une étude publiée en 2019 dans le Journal of Global Health a évalué à 389 000 en moyenne les décès respiratoires associés chaque année à la grippe dans le monde, entre 2002 et 2011, sans compter l'année pandémique 2009. Les valeurs annuelles allaient de 294 000 à 518 000. Environ 67 % de ces décès touchaient des personnes de 65 ans et plus, avec de forts écarts : 84 % en Europe contre 36 % en Afrique subsaharienne.\n\nCe calcul extrapole au monde entier les données de 31 pays, où l'Europe, les Amériques et le Pacifique occidental sont surreprésentés. La même étude rappelle deux autres estimations. L'une, retenue par l'OMS en 2017, va de 290 000 à 650 000 décès respiratoires par an. L'autre, publiée en 2019, va de 99 000 à 200 000, mais ne compte que les infections respiratoires basses directement attribuables au virus.\n\nEn France, l'Institut Pasteur avance un ordre de grandeur de 2 à 6 millions de personnes touchées et d'environ 10 000 décès par an. La saison 2024-2025 y a été marquée par une épidémie précoce de 12 semaines. Santé publique France a recensé près de 3 millions de consultations pour syndrome grippal et 29 000 hospitalisations après un passage aux urgences. L'agence souligne aussi un fort impact sur la mortalité. Le syndrome grippal pouvant avoir d'autres causes, ces chiffres ne correspondent pas tous à des grippes confirmées."
+    },
+    {
+      "heading": "Les grandes pandémies",
+      "refs": [
+        "source-37ed08ad87e53b158f8794af",
+        "source-096c99b8d19dee8ab0d91403",
+        "source-8506ca4f5f2a2eb9d7169400"
+      ],
+      "text": "Les pandémies de grippe sont rares et se distinguent des épidémies saisonnières par leur étendue mondiale. Le XXe siècle en a connu trois, en 1918, 1957 et 1968. La première, surnommée « grippe espagnole », est la plus sévère : l'Institut Pasteur lui attribue 20 à 50 millions de morts entre 1918 et 1919. L'ampleur de cette fourchette montre combien ce bilan est incertain.\n\nLa pandémie la plus récente date de 2009. Elle était due à un nouveau virus A(H1N1), issu d'échanges génétiques entre un virus humain, un virus aviaire et deux virus porcins. L'institut lui attribue 280 000 morts. C'était la seconde pandémie causée par ce sous-type, après celle de 1918. Des descendants du virus de 2009, notés A(H1N1)pdm09, circulaient encore en Europe pendant la saison 2024-2025, où ils prédominaient au début de l'hiver.\n\nUne pandémie n'est donc pas toujours suivie de la disparition de son virus, qui peut ensuite participer aux épidémies saisonnières."
+    }
+  ],
+  "slug": "article-77f103ae412dc49e3a0a276c",
+  "sources": [
+    {
+      "edition": "web-ae22964093c53f57 · 2026-12-27 · 7487901b2db740e22847012fb81466eb29eb5f2974b83b701aa6878fa7eb1f7b",
+      "id": "source-7bc512697cff8b98108a5539",
+      "locator": "https://www.who.int/en/news-room/fact-sheets/detail/influenza-(seasonal)",
+      "policy": {
+        "attribution": "Influenza (seasonal) · web-ae22964093c53f57 · 2026-12-27 · 7487901b2db740e22847012fb81466eb29eb5f2974b83b701aa6878fa7eb1f7b",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Influenza (seasonal) · web-ae22964093c53f57 · 2026-12-27 · 7487901b2db740e22847012fb81466eb29eb5f2974b83b701aa6878fa7eb1f7b",
+      "url": ""
+    },
+    {
+      "edition": "web-f3ab361eabae5132 · 2026-12-27 · e70363fa5a88865b732e977920391b042541ecf4898df226790fd98a3e88b391",
+      "id": "source-37ed08ad87e53b158f8794af",
+      "locator": "https://www.pasteur.fr/fr/votre-sante/comprendre-les-maladies/les-maladies-de-z/grippe",
+      "policy": {
+        "attribution": "Grippe : symptômes, traitement, prévention - Institut Pasteur · web-f3ab361eabae5132 · 2026-12-27 · e70363fa5a88865b732e977920391b042541ecf4898df226790fd98a3e88b391",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Grippe : symptômes, traitement, prévention - Institut Pasteur · web-f3ab361eabae5132 · 2026-12-27 · e70363fa5a88865b732e977920391b042541ecf4898df226790fd98a3e88b391",
+      "url": ""
+    },
+    {
+      "edition": "web-823bf5e4a1f10c39 · 2026-12-27 · a1956f38f8ed7939dfab58cc52aaac0d75cc738cd70593b01661121cd623b459",
+      "id": "source-6dab120342618163b47a14b0",
+      "locator": "https://archive.cdc.gov/www_cdc_gov/flu/professionals/diagnosis/labrolesprocedures.htm",
+      "policy": {
+        "attribution": "Influenza Signs and Symptoms and the Role of Laboratory Diagnostics | CDC · web-823bf5e4a1f10c39 · 2026-12-27 · a1956f38f8ed7939dfab58cc52aaac0d75cc738cd70593b01661121cd623b459",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Influenza Signs and Symptoms and the Role of Laboratory Diagnostics | CDC · web-823bf5e4a1f10c39 · 2026-12-27 · a1956f38f8ed7939dfab58cc52aaac0d75cc738cd70593b01661121cd623b459",
+      "url": ""
+    },
+    {
+      "edition": "web-724ace4410444778 · 2026-12-27 · 160342a954ff3452bac965ab42dd9b4949eacefbfc1c02d0ced7c08154d35321",
+      "id": "source-8506ca4f5f2a2eb9d7169400",
+      "locator": "https://www.santepubliquefrance.fr/grippe/bulletin-national/infections-respiratoires-aigues-grippe-bronchiolite-covid-19-bilan-de-la-saison-2024-2025",
+      "policy": {
+        "attribution": "Infections respiratoires aiguës (grippe, bronchiolite, COVID-19). Bilan de la saison 2024-2025. | Santé publique France · web-724ace4410444778 · 2026-12-27 · 160342a954ff3452bac965ab42dd9b4949eacefbfc1c02d0ced7c08154d35321",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Infections respiratoires aiguës (grippe, bronchiolite, COVID-19). Bilan de la saison 2024-2025. | Santé publique France · web-724ace4410444778 · 2026-12-27 · 160342a954ff3452bac965ab42dd9b4949eacefbfc1c02d0ced7c08154d35321",
+      "url": ""
+    },
+    {
+      "edition": "PMC11843620 · 2026-12-27 · bcb735698855142249f5ae1a5dbb31e9c332bba7af6b716adf37fb8b38686e6b",
+      "id": "source-096c99b8d19dee8ab0d91403",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11843620.1/PMC11843620.1.xml",
+      "policy": {
+        "attribution": "Interim 2024/25 influenza vaccine effectiveness: eight European studies, September 2024 to January 2025 · PMC11843620 · 2026-12-27 · bcb735698855142249f5ae1a5dbb31e9c332bba7af6b716adf37fb8b38686e6b",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Interim 2024/25 influenza vaccine effectiveness: eight European studies, September 2024 to January 2025 · PMC11843620 · 2026-12-27 · bcb735698855142249f5ae1a5dbb31e9c332bba7af6b716adf37fb8b38686e6b",
+      "url": ""
+    },
+    {
+      "edition": "web-42722a52d31361db · 2026-12-27 · cd139ae585ab620f51f315e34cca5a08a7054f188b285947997a17b5b74d4815",
+      "id": "source-f7abe8f6a0def8b703844b87",
+      "locator": "https://www.who.int/publications/i/item/9789240097759",
+      "policy": {
+        "attribution": "Clinical practice guidelines for influenza · web-42722a52d31361db · 2026-12-27 · cd139ae585ab620f51f315e34cca5a08a7054f188b285947997a17b5b74d4815",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Clinical practice guidelines for influenza · web-42722a52d31361db · 2026-12-27 · cd139ae585ab620f51f315e34cca5a08a7054f188b285947997a17b5b74d4815",
+      "url": ""
+    },
+    {
+      "edition": "PMC11369965 · 2026-12-27 · 1371a4edf23dcf985dd8f2c036a3a95c7d9718148931c8239f7b6d8642e3886d",
+      "id": "source-42bbff41e1a9baea8d21baec",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11369965.1/PMC11369965.1.xml",
+      "policy": {
+        "attribution": "Antivirals for treatment of severe influenza: a systematic review and network meta-analysis of randomised controlled trials · PMC11369965 · 2026-12-27 · 1371a4edf23dcf985dd8f2c036a3a95c7d9718148931c8239f7b6d8642e3886d",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Antivirals for treatment of severe influenza: a systematic review and network meta-analysis of randomised controlled trials · PMC11369965 · 2026-12-27 · 1371a4edf23dcf985dd8f2c036a3a95c7d9718148931c8239f7b6d8642e3886d",
+      "url": ""
+    },
+    {
+      "edition": "PMC6815659 · 2026-12-27 · cf35ba30e8a89f0ab3ed07ead82ef9c28e74a43d44a064acf7fe4a2cf431b584",
+      "id": "source-db3188e6866ccfb5ebfa6f5d",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC6815659.1/PMC6815659.1.xml",
+      "policy": {
+        "attribution": "Global mortality associated with seasonal influenza epidemics: New burden estimates and predictors from the GLaMOR Project · PMC6815659 · 2026-12-27 · cf35ba30e8a89f0ab3ed07ead82ef9c28e74a43d44a064acf7fe4a2cf431b584",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Global mortality associated with seasonal influenza epidemics: New burden estimates and predictors from the GLaMOR Project · PMC6815659 · 2026-12-27 · cf35ba30e8a89f0ab3ed07ead82ef9c28e74a43d44a064acf7fe4a2cf431b584",
+      "url": ""
+    }
+  ],
+  "title": "Grippe",
+  "type": "Article"
+}
