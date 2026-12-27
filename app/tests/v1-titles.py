@@ -919,6 +919,10 @@ class Titles(unittest.TestCase):
         again = knowledge_subjects.sort(trade, exchange.Catalogue(trade.current()), saved[-1], later,
                                         lambda prompt, schema, *rest, usage, **options: dict(moves=[dict(number=n, topic=next(t["number"] for t in json.loads(prompt)["topics"] if t["topic"] == "Nouvelle rubrique")) for n in (1, 2)]), 9, lambda text: None)
         self.assertEqual((again["asked"], again["moved"]), (1, []))
+        # A topic older than the text was already offered to it. Nothing is asked.
+        ancient = [dict(row, since="2000-01-02" if row["since"] else "") for row in rows]
+        none = knowledge_subjects.sort(trade, exchange.Catalogue(trade.current()), {}, ancient, lambda *rest, **options: self.fail("asked"), 9, lambda text: None)
+        self.assertEqual((none["asked"], none["left"]), (0, 0))
         # An English title stays with the same title.
         base = dossiers[keys[1]]
         entry = json.loads(json.dumps(base.entry))

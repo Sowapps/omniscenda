@@ -263,10 +263,12 @@ def authorize(ctx):
     _active(ctx, row, ctx.domain, 403)
     ceilings = _ceilings(ctx, row)
     own = SELF_ACTIONS if row["kind"] == "human" else SELF_READS
-    if ctx.actor.get("temporary"):
+    temporary = ctx.actor.get("temporary") is True
+    if temporary:
         ceilings, own = {}, {"O01", "O27"}
     require(ctx.op in own or ctx.op in ceilings, "No active grant for this operation and domain.", 403)
-    actor = dict(_identity(row), actions=sorted(own | ceilings.keys()), ceiling=ceilings.get(ctx.op, 0))
+    actor = dict(_identity(row), actions=sorted(own | ceilings.keys()), ceiling=ceilings.get(ctx.op, 0),
+                 **({"temporary": True} if temporary else {}))  # A second check of the same request must know it too.
     if ctx.op == "O01":
         actor["ceilings"] = ceilings
     return actor

@@ -64,6 +64,11 @@ class AccountsTest(unittest.TestCase):
         self.assertEqual(early["id"], person["id"])
         # Even with a grant, it reads nothing and launches nothing.
         self.assertEqual(self.call("O01", actor=early, now=699)["actions"], ["O01", "O27"])
+        # The transport checks once, then the operation checks again with what it received.
+        ctx = Context(self.db, self.home, early, "O01", "general", 699)
+        ctx.actor = authorize(ctx)
+        profile = handle(ctx, {})
+        self.assertEqual((profile["actions"], profile["ceilings"]), (["O01", "O27"], {}))
         for operation in ("K02", "A19", "O06"):
             self.rejected(403, self.call, operation, actor=early, now=699)
         self.rejected(401, authenticate, self.db, temporary, 700)

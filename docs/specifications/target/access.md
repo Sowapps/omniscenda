@@ -14,7 +14,7 @@ The operator approved the plan OS-ACCES version 2 on 27 December 2026. The [ques
 
 - The site and the program that answers share one private instance. Nothing is copied between two of them.
 - The data that the site used before are looked at first and kept. An account or a request is never replaced in silence.
-- The first sign-in uses a link that works once, for ten minutes, for one account. The browser makes the key and may keep it. No key travels by message. The key of the link stands after the `#`, which no server receives. It opens nothing but the making of the real key.
+- The first sign-in uses a link that works once, for ten minutes, for one account. The browser makes the key and may keep it. No key travels by message. The key of the link stands after the `#`, which no server receives. It opens nothing but the making of the real key, whatever the way a page checks the account.
 - A signed-in reader finds the question field without looking for it.
 - Production is not concerned.
 
@@ -26,7 +26,7 @@ The operator approved the plan OS-ACCES version 2 on 27 December 2026. The [ques
 ## Topics
 
 - The plan of the wiki gains Dishes, Ingredients, Cuisines of the world, Illnesses and symptoms, Lakes and Landscapes. A new text is also offered the topics that published knowledges already use.
-- When a topic is added, the texts of its domain written before are compared with it once. Only an added topic can take one. Its words, translated title, sources, address and earlier editions stay. A cut finishes the move that was decided and asks nothing twice.
+- When a topic is added, the texts of its domain written before, or on the same day, are compared with it once. Only an added topic can take one. Its words, translated title, sources, address and earlier editions stay. A cut finishes the move that was decided and asks nothing twice.
 - A version online that does not list a topic still reads the knowledge. The published editions already prove it with topics such as Philosophy / Epistemology.
 
 ## Acceptance

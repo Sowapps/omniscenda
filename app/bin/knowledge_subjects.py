@@ -94,10 +94,14 @@ def sort(exchange, catalogue, placed, rows, invoke, most, say=print, save=lambda
     for row in rows:
         domain = row["placement"].split("/")[0]
         last[domain] = max(last.get(domain, ""), row.get("since") or "")
+
+    def new(key, since):
+        """A topic added since the last look, and not before the text was written: that one was already offered to it."""
+        return (since or "") > placed.get(key, "") and dossiers[key].entry["history"][0]["at"][:10] <= since
     waiting = {}
     for row in published(catalogue):
         domain = dossiers[row["id"]].meta["group"].split("/")[0]
-        if row["lang"] == "fr" and last.get(domain, "") > placed.get(row["id"], ""):
+        if row["lang"] == "fr" and new(row["id"], last.get(domain)):
             waiting.setdefault(domain, []).append(row["id"])
     asked, tokens, seen = 0, 0, 0
     for domain, keys in sorted(waiting.items()):
@@ -109,9 +113,8 @@ def sort(exchange, catalogue, placed, rows, invoke, most, say=print, save=lambda
             found = subjects.sort([(key, dossiers[key].entry["article"], named(dossiers[key].meta["group"])["topic_fr"]) for key in batch], mine, invoke, usage)
             asked, tokens = asked + 1, tokens + (usage.get("total_tokens") or 0)
             for key in batch:
-                topic, former = found.get(key), placed.get(key, "")
-                # Only a topic added since the last look can take it. An older one was already compared.
-                wanted = topic and (topic.get("since") or "") > former and topic["placement"] != dossiers[key].meta["group"]
+                topic = found.get(key)
+                wanted = topic and new(key, topic.get("since")) and topic["placement"] != dossiers[key].meta["group"]
                 placed[key] = dict(to=topic["placement"], since=last[domain]) if wanted else last[domain]
             save(placed)
             finish()
