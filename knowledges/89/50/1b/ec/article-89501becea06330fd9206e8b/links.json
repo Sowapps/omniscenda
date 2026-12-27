@@ -1,0 +1,39 @@
+{
+  "texts": {
+    "7eb33c4669402bb30a4089a29a6f84db11f06f85c18cf436e5271980c63332fe": [
+      [
+        829,
+        837,
+        "article-13998d656e0059ad5d57d0a6"
+      ]
+    ],
+    "58586ea57e646aabb1f21cb9b62518f866974f977664ab28bb67348910ba5fc4": [
+      [
+        293,
+        300,
+        "article-076d35a96c70eaf127425d4d"
+      ],
+      [
+        659,
+        669,
+        "article-725f4b428c55c3520ec52d19"
+      ]
+    ],
+    "b80f0786ea622b1f7868b07ac81fe19405ffa7955959c55f2cdf1004cf25279d": [
+      [
+        413,
+        424,
+        "article-0fd8c78cb3275b0949081d5e"
+      ]
+    ]
+  },
+  "refused": {},
+  "names": {
+    "title": "Germination",
+    "proper": false,
+    "forms": [
+      "Germination",
+      "germinations"
+    ]
+  }
+}

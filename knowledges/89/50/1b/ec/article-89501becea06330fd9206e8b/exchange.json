@@ -1,0 +1,22 @@
+{
+  "clinical": false,
+  "meaning": "Processus biologique, étudié en botanique, par lequel l'embryon d'une graine ou une spore reprend sa vie active et donne une nouvelle plante ou un nouvel organisme.",
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "biologie/mecanismes-du-vivant",
+  "alias": "germination",
+  "filename": "article-89501becea06330fd9206e8b.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "e34b36c626ae09f53e3da2d2cc3eeb7b65fa5e260b61f540a8256756f03d57a8",
+    "layout.json": "164629b617e67aaf690dd51383c0753eebe9d0d17ee3f833b1c5f8d6ab84f86a",
+    "links.json": "b0a77e3f77efbf07a84e0ed99795a018206e5b69d06d74dd7f2c4756024fadb0",
+    "record.json": "6710f16dfc03b4a2ae6b0eea39b8cdadbb041d19c3c9ca550660cd2d0e9e1f01"
+  }
+}
