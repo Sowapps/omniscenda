@@ -1,0 +1,52 @@
+{
+  "texts": {
+    "0eefd31d6a442b72ab7256df9987d1d931afd8316c547a5c5fd887768b95eafb": [
+      [
+        1033,
+        1045,
+        "article-0fd8c78cb3275b0949081d5e"
+      ]
+    ],
+    "49e8773d82f449d8531b8dff1291bebe367bb4ff1f03504b07dad9e4054d90ab": [
+      [
+        543,
+        577,
+        "article-ac02e56205951015b811f1ea"
+      ],
+      [
+        587,
+        598,
+        "article-f761b394d9a40297b513a8cc"
+      ]
+    ]
+  },
+  "refused": {
+    "2a22c87c54ec3744cfa3b764ac373e23eed6184f3cb1f5dfae5022b376a2cf18": [
+      [
+        475,
+        481,
+        "article-b0844c5ec26683bf39109760"
+      ]
+    ],
+    "2b9b465eccaa0777c4d8b97273a16274862ea2914124541ffcf5b97ee2497a3b": [
+      [
+        791,
+        795,
+        "article-914d763e7e371008c1d8bc66"
+      ],
+      [
+        917,
+        923,
+        "article-b0844c5ec26683bf39109760"
+      ]
+    ]
+  },
+  "names": {
+    "title": "Lac Titicaca",
+    "proper": true,
+    "forms": [
+      "Lac Titicaca",
+      "Titicaca"
+    ]
+  }
+}
