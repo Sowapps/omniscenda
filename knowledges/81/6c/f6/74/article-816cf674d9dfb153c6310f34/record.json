@@ -1,0 +1,122 @@
+{
+  "allowed": true,
+  "facts": [],
+  "id": "article-816cf674d9dfb153c6310f34",
+  "kind": "subject",
+  "lang": "fr",
+  "lead": "La garrigue est une formation végétale basse et discontinue des régions méditerranéennes, faite de buissons espacés qui laissent entre eux des surfaces ouvertes. Elle pousse sur des sols calcaires, dans le sud de la France et ailleurs autour du bassin méditerranéen, sous un climat marqué par la sécheresse de l'été. Le chêne kermès, le romarin, le thym, la lavande et le ciste cotonneux, aussi appelé ciste blanc, comptent parmi ses plantes caractéristiques. Elle est souvent décrite comme issue de la dégradation d'anciennes forêts de chênes par les activités humaines. Le climat, le feu et les herbivores ont eux aussi contribué à modeler les paysages ouverts méditerranéens.",
+  "leadRefs": [
+    "source-485949c7891168b6f69963dc",
+    "source-5d9f9054423d1926a1eef0b7",
+    "source-cc2c7226505f99c7fd2dc360"
+  ],
+  "policy": {
+    "attribution": "Garrigue",
+    "export": true,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "relations": [],
+  "revision": 1,
+  "sections": [
+    {
+      "heading": "Un tapis de buissons sur le calcaire",
+      "refs": [
+        "source-485949c7891168b6f69963dc",
+        "source-5d9f9054423d1926a1eef0b7"
+      ],
+      "text": "La garrigue se reconnaît d'abord à sa structure. Les buissons y forment des touffes séparées par des espaces libres, et quelques arbres isolés peuvent s'y dresser. Elle couvre souvent de vastes étendues. Le Centre mondial de surveillance de la conservation de la nature, rattaché au Programme des Nations unies pour l'environnement et cité par l'encyclopédie Wikipédia en anglais, la définit comme un ensemble discontinu de buissons propre aux plateaux calcaires méditerranéens.\n\nCes sols sont relativement alcalins, c'est-à-dire l'inverse d'un sol acide. Ils conviennent à des arbustes aromatiques qui tolèrent le calcaire, comme la lavande, la sauge, le romarin, le thym et les armoises. Le chêne kermès, un chêne qui pousse ici en buisson, y forme par endroits des fourrés denses. Les genévriers et les chênes verts figurent parmi les arbres typiques.\n\nLa composition varie d'un lieu à l'autre. Près de Marseille, sur un site d'observation décrit dans une étude publiée en 2022 dans la revue Plants, quatre espèces dominent : le ciste cotonneux, le chêne kermès, le romarin et l'ajonc de Provence. Cet exemple local ne résume pas toutes les garrigues."
+    },
+    {
+      "heading": "Garrigue, maquis et noms voisins",
+      "refs": [
+        "source-485949c7891168b6f69963dc"
+      ],
+      "text": "On oppose couramment la garrigue au maquis. Le maquis est plus dense, avec des arbustes nombreux et serrés, et il est associé aux sols siliceux, qui sont acides. On y rencontre des bruyères et la callune, des plantes qui évitent le calcaire. Cette opposition reste un repère plutôt qu'une frontière nette, car l'emploi des deux termes n'est pas constant.\n\nLes broussailles méditerranéennes portent d'autres noms selon les pays : matorral et tomillar en Espagne, macchia en Italie, phrygana en Grèce, garriga en Catalogne. Ces mots ne sont pas des traductions exactes les uns des autres. Macchia, par exemple, correspond au mot maquis.\n\nEn français, le mot garrigue est attesté en 1546. Il vient du provençal garriga. Son origine plus lointaine est moins sûre : selon l'article de Wikipédia en anglais, il se rattache très probablement à une famille de mots désignant la roche, peut-être antérieure au latin."
+    },
+    {
+      "heading": "Des plantes face à la sécheresse",
+      "refs": [
+        "source-5d9f9054423d1926a1eef0b7",
+        "source-485949c7891168b6f69963dc"
+      ],
+      "text": "En région méditerranéenne, les pluies se concentrent en automne et en hiver, et l'eau manque souvent en été. Ce déficit pèse sur la croissance, la répartition et la diversité des plantes. Certaines feuilles portent des protections visibles : des poils chez le ciste cotonneux, une cuticule épaisse et des cires, donc une enveloppe renforcée, chez le chêne kermès. Les poils blancs et les surfaces qui diffusent la lumière donnent à la garrigue sa teinte gris-vert.\n\nLes plantes agissent aussi les unes sur les autres. Des composés aromatiques libérés par les feuilles mortes passent dans le sol. On leur attribue un rôle dans l'allélopathie, c'est-à-dire l'influence chimique d'une plante sur ses voisines, qui contribuerait à l'espacement de la végétation.\n\nLe voisinage peut également être favorable. L'étude de 2022 menée près de Marseille a comparé 42 parcelles de 16 m², où le ciste, le romarin et le chêne kermès poussaient seuls ou associés. Sur la moitié d'entre elles, des gouttières devaient écarter en théorie 30 % de la pluie. Les auteurs ont mesuré la lumière réfléchie par le feuillage, qui renseigne indirectement sur son état hydrique. Ils en concluent que les peuplements mêlant plusieurs espèces résisteraient mieux à un climat plus aride que ceux d'une seule. Le chêne kermès y semblait plus sensible à la concurrence pour l'eau, tandis que le ciste favorisait le romarin lorsque les trois espèces étaient réunies. La sécheresse imposée restait modérée, et ce résultat vient d'un seul site."
+    },
+    {
+      "heading": "Un paysage hérité des humains et du climat",
+      "refs": [
+        "source-485949c7891168b6f69963dc",
+        "source-cc2c7226505f99c7fd2dc360"
+      ],
+      "text": "L'explication classique fait de la garrigue un paysage créé par les sociétés humaines. Selon l'article de Wikipédia en anglais, la forêt de chênes a été défrichée à partir de la fin de l'âge du bronze pour cultiver l'olivier, la vigne et les céréales. Les moutons, les chèvres et la fabrication de charbon de bois ont accentué la pression. Le sol mis à nu s'est ensuite érodé. Le même article situe pourtant vers 2500 avant notre ère la fin des anciennes forêts à feuillage persistant. Le début de cette transformation n'est donc pas daté avec précision, et il n'a pas nécessairement été le même partout.\n\nUne étude publiée en 2025 dans Ecology and Evolution complète ce récit pour la plaine de la Crau, dans le sud de la France. Ses auteurs ont reconstitué 8000 ans de végétation à partir de pollens et de spores de champignons poussant sur les excréments, qui servent d'indice de la présence d'herbivores. Des milieux ouverts et inflammables y existaient déjà il y a plus de 6500 ans, pendant une période plus chaude et plus sèche. Des phases plus fraîches et plus humides ont ensuite favorisé des forêts fermées.\n\nCes milieux ouverts anciens ne se confondent pas tous avec la garrigue. L'étude montre plutôt que l'ouverture du paysage a dépendu à la fois du climat, du feu, des herbivores et des activités humaines. Ses auteurs reconnaissent qu'il est difficile de séparer l'effet du feu, celui des herbivores et celui de l'usage des terres."
+    },
+    {
+      "heading": "Feu, troupeaux et recul du pâturage",
+      "refs": [
+        "source-cc2c7226505f99c7fd2dc360",
+        "source-485949c7891168b6f69963dc"
+      ],
+      "text": "Dans les conditions sèches habituelles de l'été, la garrigue et les prairies méditerranéennes brûlent en général plus facilement que les bois fermés de chênes blancs ou de hêtres, plus ombragés et plus humides. Cet écart peut toutefois se réduire, car ces bois deviennent eux aussi très combustibles lors de sécheresses extrêmes ou de vents forts. Le feu élimine les espèces qui lui sont sensibles et favorise celles qui y sont adaptées, ce qui peut entretenir une végétation ouverte.\n\nLes troupeaux agissent autrement : en consommant la végétation, ils freinent les plantes ligneuses et limitent l'accumulation de combustible. Dans l'étude de 2025 sur la Crau, la variété des pollens était environ 20 % plus élevée pendant les phases ouvertes et riches en herbivores que pendant les phases forestières. Cet indice renseigne sur la diversité des plantes, mais il ne constitue pas un comptage des espèces présentes.\n\nLe recul récent du pâturage a, selon les mêmes auteurs, favorisé l'extension de la garrigue et des taillis de chênes verts, c'est-à-dire de bois régulièrement coupés qui repoussent depuis la souche. Ils jugent ces végétations denses et homogènes moins diverses et plus exposées aux grands incendies. Ils recommandent donc de maintenir ou de réintroduire des herbivores. Leur conclusion ne vise pas toute garrigue : ce qu'ils défendent est une mosaïque comprenant des milieux ouverts. Elle ne signifie pas non plus que toute intensité de pâturage soit bénéfique, puisque le surcroît de bétail figure aussi parmi les causes avancées de l'érosion ancienne des sols."
+    },
+    {
+      "heading": "Des usages au jardin et à table",
+      "refs": [
+        "source-485949c7891168b6f69963dc"
+      ],
+      "text": "La garrigue a fourni des plantes aux jardins. Beaucoup de ses arbustes et de ses fleurs vivaces sont cultivés pour l'ornement, notamment dans les jardins conçus pour supporter la sécheresse. On les trouve aussi dans des massifs à l'anglaise, souvent sous un climat plus frais et plus humide que celui de leur milieu d'origine.\n\nLe mot appartient également au vocabulaire du goût. En cuisine, il évoque des saveurs résineuses. Certains vins du sud de la France portent le mot garrigues dans leur nom ou sur leur étiquette, et l'on prête à des vins de ces régions des notes de terre ou de lavande. Il s'agit d'une manière de décrire des arômes, et non d'une preuve que les plantes voisines parfument le raisin."
+    }
+  ],
+  "slug": "article-816cf674d9dfb153c6310f34",
+  "sources": [
+    {
+      "edition": "web-a396edd491469038 · 2026-12-27 · 650b3b12cd9e3ccf5b3b3359b901de5602e5c2edc69ddf2cd745f7aa45950692",
+      "id": "source-485949c7891168b6f69963dc",
+      "locator": "https://en.wikipedia.org/wiki/Garigue",
+      "policy": {
+        "attribution": "Garrigue - Wikipedia · web-a396edd491469038 · 2026-12-27 · 650b3b12cd9e3ccf5b3b3359b901de5602e5c2edc69ddf2cd745f7aa45950692",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Garrigue - Wikipedia · web-a396edd491469038 · 2026-12-27 · 650b3b12cd9e3ccf5b3b3359b901de5602e5c2edc69ddf2cd745f7aa45950692",
+      "url": ""
+    },
+    {
+      "edition": "PMC8874438 · 2026-12-27 · ae8ee3b1046cc991a3ad8445e5f1622f59a6d8ebea4410e1fce8584cccb10730",
+      "id": "source-5d9f9054423d1926a1eef0b7",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC8874438.1/PMC8874438.1.xml",
+      "policy": {
+        "attribution": "The Optical Response of a Mediterranean Shrubland to Climate Change: Hyperspectral Reflectance Measurements during Spring · PMC8874438 · 2026-12-27 · ae8ee3b1046cc991a3ad8445e5f1622f59a6d8ebea4410e1fce8584cccb10730",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "The Optical Response of a Mediterranean Shrubland to Climate Change: Hyperspectral Reflectance Measurements during Spring · PMC8874438 · 2026-12-27 · ae8ee3b1046cc991a3ad8445e5f1622f59a6d8ebea4410e1fce8584cccb10730",
+      "url": ""
+    },
+    {
+      "edition": "PMC12634060 · 2026-12-27 · 624a6bd913d9b05eac6dfa0adcf0116e6b70358eebba7791bc4ae1e5a8332b55",
+      "id": "source-cc2c7226505f99c7fd2dc360",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12634060.1/PMC12634060.1.xml",
+      "policy": {
+        "attribution": "Fire and Herbivory as Architects of Mediterranean Biodiversity · PMC12634060 · 2026-12-27 · 624a6bd913d9b05eac6dfa0adcf0116e6b70358eebba7791bc4ae1e5a8332b55",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Fire and Herbivory as Architects of Mediterranean Biodiversity · PMC12634060 · 2026-12-27 · 624a6bd913d9b05eac6dfa0adcf0116e6b70358eebba7791bc4ae1e5a8332b55",
+      "url": ""
+    }
+  ],
+  "title": "Garrigue",
+  "type": "Article"
+}
