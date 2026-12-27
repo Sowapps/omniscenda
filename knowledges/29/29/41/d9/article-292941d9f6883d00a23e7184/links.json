@@ -1,0 +1,57 @@
+{
+  "texts": {
+    "62bd410604bc87ce20f1b63799abbed410ffdb4de174534f5a0d66ef59941006": [
+      [
+        272,
+        278,
+        "article-845574402774fe14f82c4733"
+      ],
+      [
+        427,
+        432,
+        "article-73f6587bf3db0c986127be53"
+      ]
+    ],
+    "a7abf671c3109f770b4e55901cb0327ea30df4d66c3302fede03c9b79c6dc1e9": [
+      [
+        545,
+        554,
+        "article-21379158fd4b927223a49c24"
+      ],
+      [
+        642,
+        647,
+        "article-122d34af10005ee3c924f384"
+      ],
+      [
+        730,
+        738,
+        "article-3de52726b17a932febc368c2"
+      ]
+    ]
+  },
+  "refused": {
+    "62bd410604bc87ce20f1b63799abbed410ffdb4de174534f5a0d66ef59941006": [
+      [
+        310,
+        318,
+        "article-5f75ba1c43b26958d99a08c4"
+      ]
+    ],
+    "f41a72c7d7601ae42cee50767eb62d3ad2e62e94c384ffb9b31e4d1c6facc1a9": [
+      [
+        3,
+        11,
+        "article-5f75ba1c43b26958d99a08c4"
+      ]
+    ]
+  },
+  "names": {
+    "title": "Sphère",
+    "proper": false,
+    "forms": [
+      "Sphère",
+      "Sphères"
+    ]
+  }
+}
