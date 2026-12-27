@@ -1,5 +1,7 @@
 # Operate a scheduled acquisition
 
+To ask for a knowledge by its title alone, open `/admin/knowledges`, write one title a line, choose a time or leave it empty, then launch. The [exchange chapter](../../docs/specifications/current/exchange.md#acquiring-by-title) gives its rules. The rest of this page covers programmes with prepared sources and claims.
+
 ## Coverage and additions
 
 Start with the exact title and scope. Decide which missing explanations matter to the reader. Include context and interpretation of measurements where useful. A short article can be adequate. Avoid unsupported detail and repetition. Supply up to 24 distinct essential questions in A01 `questions`. A new article without explicit questions gets a general adequacy check. The author, reviewer and validator answer independently using the commissioned sources. A required question must be supported. Any role can flag another essential gap. An optional or uncertain extension stays visible for later review. A source gap in the submitted assertions still blocks publication.

@@ -43,6 +43,8 @@ def record(revision, title="Lac Fictif", identifier=KEY):
 def turn(status="done", tokens=100, **extra):
     return dict(status=status, usage=dict(total_tokens=tokens, cached_input_tokens=tokens // 2), **extra)
 
+# The command is closed to the supervisor. The code it shares stays covered here.
+revise.retired = lambda: None
 
 class Selection(unittest.TestCase):
     def test_exact_title_and_current_revision(self):

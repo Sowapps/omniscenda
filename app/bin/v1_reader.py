@@ -8,7 +8,6 @@ import hashlib
 from importlib.machinery import SourceFileLoader
 from importlib.util import module_from_spec, spec_from_loader
 import json
-import os
 from pathlib import Path
 import re
 import subprocess
@@ -16,7 +15,7 @@ import sys
 from urllib.parse import quote
 
 from v1_catalogue import catalogue
-from v1_core import Problem, canonical, digest, require
+from v1_core import catalogue_env, Problem, canonical, digest, require
 
 HEX = re.compile(r"[0-9a-f]{64}")
 SUBJECT = re.compile(r"[A-Za-z0-9-]{1,128}")
@@ -88,7 +87,7 @@ def bridge(ctx, lang, op, **fields):
         proc = subprocess.run(
             ["php", str(Path(__file__).with_name("history.php"))],
             input=canonical(dict(fields, lang=lang, op=op)).encode(),
-            env={"OS_PRIVATE_HOME": str(ctx.home), "PATH": os.environ.get("PATH", "/usr/bin:/bin")},
+            env=catalogue_env(ctx.home),
             capture_output=True, timeout=16, check=True,
         )
         envelope = json.loads(proc.stdout)

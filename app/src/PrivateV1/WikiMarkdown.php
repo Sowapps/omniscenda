@@ -10,8 +10,6 @@ use JsonException;
 /** Markdown is a reading view of an exact installed revision. Never serve a repository path. */
 final class WikiMarkdown
 {
-    private const ROOT = __DIR__ . '/../../catalogue/markdown';
-
     private static function baseline(?array $bundle): array
     {
         $bundle ??= BundledKnowledge::read();
@@ -50,12 +48,13 @@ final class WikiMarkdown
         }
         $allowed = [];
         $neighbours = new Neighbours($state['catalog']);
-        foreach (self::baseline($bundle) as $id=>$item) {
+        $installed = self::baseline($bundle);
+        foreach ($installed as $id=>$item) {
             $head = $item['article'];
             $visible = $pages[$id]['technical'] ?? null;
             if (!$visible || ($state['catalog'][$id] ?? null) !== $head
                 || ($state['catalogVersions'][$id] ?? []) !== $item['versions']
-                || !self::complete($head, $visible)) {
+                || !self::complete($head, $visible, $installed)) {
                 continue;
             }
             $versions = [$head['revision']=>true];
@@ -65,7 +64,7 @@ final class WikiMarkdown
                 $number = $old['revision'];
                 try {
                     $history = ReadingHistory::read($local, $locale, $id, $number, $number);
-                    if (self::complete($old, $history['article'])) {
+                    if (self::complete($old, $history['article'], $installed)) {
                         $versions[$number] = true;
                     }
                 } catch (DomainException) {
@@ -77,7 +76,7 @@ final class WikiMarkdown
         return $allowed;
     }
 
-    private static function complete(array $source, array $visible): bool
+    private static function complete(array $source, array $visible, array $installed): bool
     {
         if ($source['revision'] !== $visible['revision'] || $visible['lead'] === '') {
             return false;
@@ -106,6 +105,10 @@ final class WikiMarkdown
         }
         // Readers also see incoming links. Check the original outgoing set independently.
         foreach ($source['relations'] as $edge) {
+            if (!isset($installed[$edge['target']])) {
+                // This edition no longer holds the target, so its reading copy was made without the link.
+                continue;
+            }
             foreach ($visible['relations'] as $link) {
                 if ($edge['target'] === $link['target'] && $edge['kind'] === $link['kind']) {
                     continue 2;
@@ -126,8 +129,9 @@ final class WikiMarkdown
 
     private static function bytes(string $name): ?string
     {
-        $path = self::ROOT . '/' . $name;
-        if (is_link(self::ROOT) || is_link($path) || !is_file($path)) {
+        $root = InstalledCatalogue::path() . '/markdown';
+        $path = $root . '/' . $name;
+        if (is_link($root) || is_link($path) || !is_file($path)) {
             return null;
         }
         $data = @file_get_contents($path);

@@ -10,7 +10,7 @@ namespace App\PrivateV1;
  */
 final class TextLayout
 {
-    private const DIRECTORY = '/catalogue/layouts/';
+    private const DIRECTORY = '/layouts/';
     // A link belongs to the word it touches, whatever its label. No position can fall inside it.
     private const WORD = '/(?:\[[^\[\]\r\n]+\]\([^()\s]+\)|\S)+/u';
     // The space inside a number, or before a known unit symbol. An elided word such as l’ or s’ is not a unit.
@@ -24,7 +24,7 @@ final class TextLayout
             if (!is_string($id) || preg_match('/\A[a-z0-9-]{1,64}\z/', $id) !== 1) {
                 continue;
             }
-            $path = dirname(__DIR__, 2) . self::DIRECTORY . $id . '.json';
+            $path = InstalledCatalogue::path() . self::DIRECTORY . $id . '.json';
             $bytes = is_file($path) ? file_get_contents($path) : false;
             $data = $bytes === false ? null : json_decode($bytes, true, 8);
             foreach (is_array($data['texts'] ?? null) ? $data['texts'] : [] as $digest => $breaks) {

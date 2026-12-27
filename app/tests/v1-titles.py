@@ -1,0 +1,567 @@
+"""Acquire by title from any instance: schedule shared by the project, one service, no model, no network."""
+from contextlib import closing
+import json
+import os
+from pathlib import Path
+import subprocess as sp
+import sys
+import tempfile
+import time
+import unittest
+from unittest.mock import patch
+
+APP = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(APP / "bin"))
+import catalogue_tree as tree
+import knowledge_exchange as exchange
+import knowledge_service
+import title_acquisition
+import v1_titles
+from study_run import Stop
+from v1_api import fingerprint, run
+from v1_core import Problem, connect
+
+FOUNDER, SUPERVISOR, READER = "33" * 32, "44" * 32, "55" * 32
+
+
+def edition(identity, title, template, revision=1, lead=None):
+    """A valid public knowledge, made from a real one."""
+    article = json.loads(json.dumps(template["article"]))
+    article.update(id=identity, slug=identity, title=title, revision=revision, relations=[])
+    article.pop("variants", None)
+    article["variants"] = {}
+    if lead:
+        article["lead"] = lead
+    return dict(template, article=article, versions=[], history=[dict(id=identity, revision=revision, op="publish", at="2026-12-27T08:00:00+00:00")])
+
+
+class Titles(unittest.TestCase):
+    def setUp(self):
+        work = tempfile.TemporaryDirectory(prefix="os-titles-")
+        self.addCleanup(work.cleanup)
+        self.root = Path(work.name)
+        self.home = self.root / "instance"
+        (self.home / "keys").mkdir(parents=True, mode=0o700)
+        self.home.chmod(0o700)
+        key = self.home / "keys/founder.key"
+        key.write_text(FOUNDER)
+        key.chmod(0o600)
+        with closing(connect(self.home)):
+            pass
+        self.count, self.state = 0, dict(knowledges=3)
+        for name, key, actions in (("supervisor", SUPERVISOR, ["K01", "K02", "K03"]), ("reader", READER, ["K01"])):
+            row = self.call("O03", FOUNDER, kind="agent", supervisor=True, identityRef=name, fingerprint=fingerprint(key))
+            self.call("O07", FOUNDER, principal=row["id"], actions=actions, ceiling=10, expires=int(time.time()) + 3600)
+
+    def call(self, op, key, **data):
+        self.count += 1
+        path = {name: data[name] for name in ("id",) if name in data and op == "K03"}
+        return run(dict(op=op, key=key, home=str(self.home), body=json.dumps(data), path=path, public=False, cli=True, token=f"test-{self.count}"))
+
+    def service(self, **options):
+        trade = unittest.mock.Mock(remote="", folder=self.root / "knowledge", origin="production")
+        trade.stale.return_value = False
+        trade.status.side_effect = lambda **fields: self.state.update(fields) or dict(self.state)
+        options.setdefault("probe", lambda: dict(available=True, blockers=[]))
+        made = knowledge_service.Service(self.home, exchange=trade, **options)
+        made.say = lambda text: None
+        return made
+
+    def test_everyone_with_the_right_drives_the_same_schedule(self):
+        asked = self.call("K02", FOUNDER, title="Photosynthèse", at=int(time.time()) + 3600)["items"][0]
+        seen = self.call("K01", SUPERVISOR)["items"]
+        self.assertEqual([(row["title"], row["owner"]) for row in seen], [("Photosynthèse", "founder")])
+        with self.assertRaises(Problem):
+            self.call("K03", READER, id=asked["id"], revision=asked["revision"])
+        with self.assertRaises(Problem):
+            self.call("K02", READER, title="Levure")
+        self.assertEqual(self.call("K03", SUPERVISOR, id=asked["id"], revision=asked["revision"])["status"], "stopped")
+
+    def test_refuses_what_cannot_be_a_request(self):
+        for data in ({}, dict(titles=[]), dict(title=" "), dict(title="x" * 201), dict(titles=["Levure", "levure"]), dict(title="Levure", at=1),
+                     dict(titles=[f"Titre {n}" for n in range(25)])):
+            with self.subTest(data=data), self.assertRaises(Problem):
+                self.call("K02", FOUNDER, **data)
+        self.call("K02", FOUNDER, title="Levure")
+        with self.assertRaisesRegex(Problem, "Already waiting"):
+            self.call("K02", SUPERVISOR, title="LEVURE")
+
+    def test_service_acquires_when_the_time_has_come(self):
+        clock = [time.time()]
+        self.call("K02", FOUNDER, titles=["Levure", "Enzyme"])
+        self.call("K02", FOUNDER, title="Plus tard", at=int(clock[0]) + 3000)
+        done = []
+
+        def acquire(row):
+            done.append(row["title"])
+            if row["title"] == "Enzyme":
+                raise exchange.Refused("the validator refused the text in /srv/data/private/study")
+            return dict(article="article-" + "a" * 24, seconds=420, tokens=400000)
+
+        service = self.service(acquire=acquire, clock=lambda: clock[0])
+        while service.step_write():
+            pass
+        self.assertEqual(sorted(done), ["Enzyme", "Levure"])
+        rows = {row["title"]: row for row in self.call("K01", FOUNDER)["items"]}
+        self.assertEqual({t: r["status"] for t, r in rows.items()}, {"Levure": "delivered", "Enzyme": "refused", "Plus tard": "queued"})
+        self.assertNotIn("/srv", rows["Enzyme"]["reason"])
+        clock[0] += 3001
+        self.assertTrue(service.step_write())
+        self.assertEqual(done[-1], "Plus tard")
+
+    def test_without_the_model_nothing_starts_and_the_page_says_so(self):
+        self.call("K02", FOUNDER, title="Levure")
+        self.assertFalse(self.call("K01", FOUNDER)["service"]["running"])
+        service = self.service(acquire=lambda row: self.fail("started"), probe=lambda: dict(available=False, blockers=["claude_native_login_required"]))
+        self.assertFalse(service.step_write())
+        data = self.call("K01", FOUNDER)
+        self.assertEqual((data["service"]["running"], data["service"]["model"], data["items"][0]["status"]), (True, False, "queued"))
+
+    def test_a_cut_run_comes_first_again(self):
+        self.call("K02", FOUNDER, titles=["Levure", "Enzyme"])
+
+        def cut(row):
+            raise KeyboardInterrupt
+
+        with self.assertRaises(KeyboardInterrupt):
+            self.service(acquire=cut).step_write()
+        started = next(row["title"] for row in self.call("K01", FOUNDER)["items"] if row["status"] == "running")
+        again = []
+        self.service(acquire=lambda row: again.append(row["title"]) or dict(article="a", seconds=1, tokens=1)).step_write()
+        self.assertEqual(again, [started])
+
+    def test_a_stop_asked_before_a_restart_is_not_forgotten(self):
+        self.call("K02", FOUNDER, title="Levure")
+
+        def cut(row):
+            raise KeyboardInterrupt
+
+        with self.assertRaises(KeyboardInterrupt):
+            self.service(acquire=cut).step_write()
+        row = self.call("K01", FOUNDER)["items"][0]
+        self.call("K03", FOUNDER, id=row["id"], revision=row["revision"])
+        self.service(acquire=lambda row: self.fail("started again")).step_write()
+        self.assertEqual(self.call("K01", FOUNDER)["items"][0]["status"], "stopped")
+
+    def test_a_quota_reached_during_a_text_keeps_the_title_waiting(self):
+        self.call("K02", FOUNDER, title="Levure")
+        answers = [dict(available=True, blockers=[]), dict(available=False, blockers=["claude_limits_reached"])]
+
+        def acquire(row):
+            raise exchange.Refused("the first draft was interrupted (rate limit)")
+
+        self.assertFalse(self.service(acquire=acquire, probe=lambda: answers.pop(0)).step_write())
+        self.assertEqual(self.call("K01", FOUNDER)["items"][0]["status"], "queued")
+
+    def test_a_sign_of_life_adds_nothing_to_the_store(self):
+        def size():
+            with closing(connect(self.home, readonly=True)) as db:
+                return [db.execute(f"SELECT count(*) FROM {name}").fetchone()[0] for name in ("records", "history", "audit")]
+
+        service = self.service()
+        service.step_write()
+        before = size()
+        for _ in range(20):
+            service.pulse()
+        self.assertEqual(size(), before)
+
+    def test_no_writer_goes_on_after_the_service(self):
+        children = []
+        real = sp.Popen
+
+        def slow(command, **options):
+            children.append(real([sys.executable, "-c", "import time; time.sleep(60)"], **options))
+            return children[-1]
+
+        service = self.service()
+        with patch.object(knowledge_service.sp, "Popen", slow), patch.object(knowledge_service.time, "sleep", side_effect=SystemExit):
+            with self.assertRaises(SystemExit):
+                service.start(self.call("K02", FOUNDER, title="Levure")["items"][0])
+        self.assertIsNotNone(children[0].poll())
+
+    def test_a_failed_exchange_never_stops_the_service(self):
+        service = self.service()
+        service.exchange.remote = "somewhere"
+        service.exchange.receive.side_effect = exchange.Refused("git ls-remote: TimeoutExpired")
+        service.exchange.waiting.return_value = {}
+        self.assertFalse(service.step_exchange())
+        self.assertIn("TimeoutExpired", self.state["problem"])
+        service.step_exchange()
+        self.assertEqual(service.exchange.receive.call_count, 1)  # Not again before its hour.
+
+    def test_a_batch_leaves_when_nothing_else_is_scheduled(self):
+        service = self.service()
+        service.exchange.remote = "somewhere"
+        service.exchange.waiting.return_value = {"article-a": 1}
+        service.exchange.due.return_value = False
+        self.call("K02", FOUNDER, title="Levure")
+        service.step_exchange()
+        service.exchange.send.assert_not_called()
+        row = self.call("K01", FOUNDER)["items"][0]
+        self.call("K03", FOUNDER, id=row["id"], revision=row["revision"])
+        service.step_exchange()
+        service.exchange.send.assert_called_once()
+
+    def test_a_silent_writer_goes_on_and_its_answer_is_read(self):
+        real = sp.Popen
+
+        def silent(command, **options):
+            return real([sys.executable, "-c", "import time; time.sleep(1); print('ACQUIRED {\"article\": \"a\", \"seconds\": 1, \"tokens\": 2}')"], **options)
+
+        row = self.call("K02", FOUNDER, title="Levure")["items"][0]
+        service = self.service()
+        nap = time.sleep
+        with patch.object(knowledge_service.sp, "Popen", silent), patch.object(knowledge_service.time, "sleep", lambda seconds: nap(0.2)):
+            self.assertEqual(service.start(row)["article"], "a")
+
+    def test_a_stop_reaches_what_the_writer_started_in_another_session(self):
+        real, seen = sp.Popen, self.root / "client.pid"
+        # The writer dies at once and leaves a client in its own session, as a killed study would.
+        code = ("import subprocess, sys, time; p = subprocess.Popen([sys.executable, '-c', 'import time; time.sleep(60)'], start_new_session=True); "
+                f"open({str(seen)!r}, 'w').write(str(p.pid)); time.sleep(60)")
+
+        def nested(command, **options):
+            return real([sys.executable, "-c", code], **options)
+
+        row = self.call("K02", FOUNDER, title="Levure")["items"][0]
+        service, nap = self.service(), time.sleep
+        running = service.claim(row["id"])
+
+        def wait(seconds):
+            nap(0.2)
+            if seen.exists() and seen.read_text() and not running.get("asked"):
+                running["asked"] = True
+                self.call("K03", FOUNDER, id=running["id"], revision=running["revision"])
+
+        with patch.object(knowledge_service.sp, "Popen", nested), patch.object(knowledge_service.time, "sleep", wait):
+            self.assertEqual(service.start(running), dict(stopped=True))
+        pid = int(seen.read_text())
+        for _ in range(50):
+            stat = Path(f"/proc/{pid}/stat")
+            if not stat.exists() or stat.read_text().rpartition(")")[2].split()[0] == "Z":
+                break
+            nap(0.1)
+        else:
+            self.fail("the client is still at work")
+
+    def test_a_client_never_outlives_its_killed_writer(self):
+        import signal
+        import study_run
+        seen = self.root / "orphan.pid"
+        code = ("import subprocess, sys, time; p = subprocess.Popen([sys.executable, '-c', 'import time; time.sleep(60)'], start_new_session=True); "
+                f"open({str(seen)!r}, 'w').write(str(p.pid)); time.sleep(60)")
+        study_run.adopt()
+        writer = sp.Popen([sys.executable, "-c", code])
+        while not (seen.exists() and seen.read_text()):
+            time.sleep(0.05)
+        os.kill(writer.pid, signal.SIGKILL)
+        os.waitid(os.P_PID, writer.pid, os.WEXITED | os.WNOWAIT)
+        study_run.end(writer, 1)
+        self.assertIsNone(study_run.born(int(seen.read_text())))
+
+    def test_a_stop_just_before_the_launch_starts_nothing(self):
+        row = self.call("K02", FOUNDER, title="Levure")["items"][0]
+        service = self.service()
+        running = service.claim(row["id"])
+        self.call("K03", FOUNDER, id=running["id"], revision=running["revision"])
+        with patch.object(knowledge_service.sp, "Popen", side_effect=AssertionError("started")):
+            self.assertEqual(service.start(running), dict(stopped=True))
+
+    def test_a_busy_folder_delays_a_delivery_and_never_refuses_it(self):
+        clock, answers = [time.time()], [exchange.Later("another exchange is running"), dict(article="a", seconds=1, tokens=1)]
+
+        def acquire(row):
+            answer = answers.pop(0)
+            if isinstance(answer, Exception):
+                raise answer
+            return answer
+
+        self.call("K02", FOUNDER, title="Levure")
+        service = self.service(acquire=acquire, clock=lambda: clock[0])
+        service.step_write()
+        row = self.call("K01", FOUNDER)["items"][0]
+        self.assertEqual((row["status"], row["reason"]), ("queued", "another exchange is running"))
+        clock[0] += 121
+        service.step_write()
+        self.assertEqual(self.call("K01", FOUNDER)["items"][0]["status"], "delivered")
+
+    def test_a_publication_without_its_receipt_is_completed(self):
+        run_ = title_acquisition.StudyRun(dict(id="title-x", revision=0, title="X", group="eau/cycle"), time.time(), self.root / "study", self.root, lambda text, **_: None)
+        home = self.root / "cut"
+        home.mkdir()
+        study = dict(phase="published", turns=[dict(status="done")], editorial=dict(status="approved", steps=[]))
+        asked = []
+
+        def investigate(home, action, *extra):
+            asked.append(action)
+            if action == "agent":
+                study["editorial"]["status"] = "completed"
+            return sp.CompletedProcess([], 0, "", "")
+
+        run_.home, run_.study, run_.investigate = lambda: home, lambda home: study, investigate
+        run_.edit(15, 1_500_000)
+        self.assertEqual(asked, ["prepare", "agent"])
+
+    def test_every_open_title_is_listed(self):
+        for start in range(0, 200, 20):
+            self.call("K02", FOUNDER, titles=[f"Titre {n}" for n in range(start, start + 20)])
+        self.assertEqual(len(self.call("K01", SUPERVISOR)["items"]), 200)
+        with self.assertRaisesRegex(Problem, "At most 200"):
+            self.call("K02", FOUNDER, title="Un de plus")
+
+    def test_a_title_that_begins_with_a_dash_is_a_title(self):
+        seen = []
+        real = sp.Popen
+
+        def spy(command, **options):
+            seen.append(command)
+            return real([sys.executable, "-c", "print('no')"], **options)
+
+        with patch.object(knowledge_service.sp, "Popen", spy), self.assertRaises(exchange.Refused):
+            self.service().start(self.call("K02", FOUNDER, title="-isme")["items"][0])
+        self.assertEqual(seen[0][-2:], ["--", "-isme"])
+
+    def test_a_stop_during_the_checks_starts_nothing(self):
+        self.call("K02", FOUNDER, title="Levure")
+        row = self.call("K01", FOUNDER)["items"][0]
+        service = self.service(acquire=lambda row: self.fail("started"))
+        service.refresh = lambda: self.call("K03", FOUNDER, id=row["id"], revision=row["revision"])
+        service.step_write()
+        self.assertEqual(self.call("K01", FOUNDER)["items"][0]["status"], "stopped")
+
+    def test_two_services_never_take_the_same_title(self):
+        self.call("K02", FOUNDER, title="Levure")
+        first, second = self.service(), self.service()
+        with first.alone("write"), self.assertRaises(SystemExit):
+            with second.alone("write"):
+                pass
+        with first.alone("write"), self.assertRaises(SystemExit):
+            with second.alone("both"):
+                pass
+        row = first.claim(self.call("K01", FOUNDER)["items"][0]["id"])
+        second.close(row["id"], status="refused", reason="not mine")
+        self.assertEqual(self.call("K01", FOUNDER)["items"][0]["status"], "running")
+
+    def test_a_store_held_by_the_site_is_waited_for(self):
+        import sqlite3
+        import threading
+        self.call("K02", FOUNDER, title="Levure")
+        busy = sqlite3.connect(self.home / "application.sqlite", isolation_level=None, check_same_thread=False)
+        self.addCleanup(busy.close)
+        busy.execute("BEGIN IMMEDIATE")
+        threading.Timer(1.5, lambda: busy.execute("ROLLBACK")).start()
+        self.assertIsNotNone(self.service().claim(self.call("K01", FOUNDER)["items"][0]["id"]))
+
+    def test_the_writer_never_sees_the_key(self):
+        seen = {}
+        real = sp.Popen
+
+        def spy(command, **options):
+            seen.update(options["env"])
+            return real([sys.executable, "-c", "print('no')"], **options)
+
+        with patch.dict(os.environ, OS_KNOWLEDGE_KEY="/run/key", OS_KNOWLEDGE_REMOTE="git@example.invalid:x"), patch.object(knowledge_service.sp, "Popen", spy):
+            with self.assertRaises(exchange.Refused):
+                self.service().start(self.call("K02", FOUNDER, title="Levure")["items"][0])
+        self.assertFalse({"OS_KNOWLEDGE_KEY", "OS_KNOWLEDGE_REMOTE"} & seen.keys())
+
+    def test_a_medical_title_keeps_its_two_readers_whatever_its_place(self):
+        programme = title_acquisition.Programme(exchange.RELEASE, {})
+
+        def place(title, health):
+            return programme.place(title, lambda *args, **options: dict(number=1, health=health), {})[1]
+
+        self.assertTrue(place("Traitement de l’hypoglycémie sévère", "no"))
+        self.assertTrue(place("Sujet douteux", "unsure"))
+        self.assertTrue(place("Sujet douteux", "yes"))
+        self.assertFalse(place("Tectonique des plaques", "no"))
+        nutrition = next(n for n, row in enumerate(programme.rows, 1) if row["group"] == "food.nutrition")
+        self.assertTrue(programme.place("Aspirine", lambda *args, **options: dict(number=nutrition, health="no"), {})[1])
+        known = next(row["subject_fr"] for row in programme.subjects if row["group"] == "food.nutrition")
+        self.assertTrue(programme.place(known, None, {})[1])
+        run_ = title_acquisition.StudyRun(dict(id="title-x", revision=0, title="X", group="eau/eau-potable", clinical=True), 0, self.root / "study", self.root)
+        self.assertTrue(run_.clinical())
+
+    def test_a_busy_host_is_tried_again_before_a_title_is_refused(self):
+        import study_run
+        answers = ["The host is too busy, try again later.", "The host is too busy, try again later.", "another reason"]
+        run_ = title_acquisition.StudyRun(dict(id="title-x", revision=0, title="X", group="eau/cycle"), time.time(), self.root / "study", self.root, lambda text, **_: None)
+        run_.investigate = lambda home, action, *extra: sp.CompletedProcess([], 1, "", answers.pop(0))
+        with patch.object(study_run.time, "sleep"), self.assertRaisesRegex(Stop, "another reason"):
+            run_.edit(15, 1_500_000)
+        self.assertEqual(answers, [])
+
+    def test_only_the_domain_that_is_served_accepts_a_title(self):
+        with self.assertRaisesRegex(Problem, "general domain"):
+            self.call("K02", FOUNDER, title="Levure", domain="astronomie")
+        self.call("K02", FOUNDER, title="Appel d’air")
+        with self.assertRaisesRegex(Problem, "Already waiting"):
+            self.call("K02", FOUNDER, title="Appel d'air")
+
+    def test_an_edition_refused_by_the_site_can_never_be_sent(self):
+        trade = self.trade()
+        with patch.object(exchange.Exchange, "read_by_the_site", side_effect=exchange.Refused("the site cannot read the new edition")):
+            with self.assertRaises(exchange.Refused):
+                self.acquire("Sujet hors programme", lambda prompt, *rest, **options: dict(number=1, health="no"), trade)
+        self.assertIsNone(trade.tip(exchange.LOCAL))
+        self.assertEqual(trade.waiting(), {})
+
+    # From the title to the branch
+
+    def trade(self):
+        made = exchange.Exchange(folder=self.root / "knowledge", origin="production")
+        with made.held():
+            pass
+        return made
+
+    def fake_run(self, identity, title, group_seen):
+        template = next(iter(exchange.Catalogue(exchange.RELEASE).entries.values()))[1]
+        home = self.home
+
+        class Run:
+            def __init__(self, article, started, folder, place, say):
+                group_seen.append(article["group"])
+                self.path, self.say = Path(folder) / "state.json", say
+                self.state = json.loads(self.path.read_text()) if self.path.exists() else {}
+
+            def progress(self, text):
+                self.say(text)
+
+            def edit(self, minutes, tokens):
+                return home, dict(outcome=dict(article=identity, articleRevision=1))
+
+            def save(self, **fields):
+                self.state.update(fields)
+                self.path.write_text(json.dumps(self.state))
+
+            def usage(self):
+                return dict(tokens=1234)
+
+        return Run, edition(identity, title, template)
+
+    def acquire(self, title, invoke, trade=None):
+        groups, identity = [], "article-" + "c" * 24
+        maker, entry = self.fake_run(identity, title, groups)
+        with patch.object(title_acquisition, "accepted", lambda home, key, number: entry):
+            done = title_acquisition.acquire(title, trade or self.trade(), self.root, invoke=invoke, say=lambda text: None, run=maker)
+        return done, groups, identity
+
+    def test_a_title_outside_the_programme_gets_its_place_and_is_readable_at_once(self):
+        asked = []
+
+        def invoke(prompt, schema, *rest, **options):
+            asked.append(json.loads(prompt))
+            if "topics" in asked[-1]:
+                options["usage"].update(total_tokens=50)
+                return dict(number=next(t["number"] for t in asked[-1]["topics"] if t["topic"] == "Optique"), health="no")
+            raise RuntimeError("no layout today")
+
+        trade = self.trade()
+        done, groups, identity = self.acquire("Sujet hors programme", invoke, trade)
+        self.assertEqual(set(groups), {"physique/optique"})
+        read = exchange.Catalogue(trade.current())
+        self.assertEqual(read.entries[identity][1]["article"]["title"], "Sujet hors programme")
+        self.assertEqual(len(read.entries), len(exchange.Catalogue(exchange.RELEASE).entries) + 1)
+        self.assertEqual(read.dossiers()[identity].meta["group"], "physique/optique")
+        self.assertEqual(trade.waiting().keys(), {identity})
+        self.assertEqual(done["tokens"], 1234 + 50)
+        # The same request again gives its receipt and writes nothing.
+        with patch.object(title_acquisition, "finish", side_effect=AssertionError):
+            self.assertEqual(self.acquire("Sujet hors programme", invoke, trade)[0]["article"], done["article"])
+
+    def test_a_full_disk_never_refuses_an_accepted_text(self):
+        import errno
+        trade, invoke = self.trade(), lambda prompt, *rest, **options: dict(number=1, health="no")
+        with patch.object(title_acquisition, "laid_out", lambda *rest: None):
+            for place in ("settle", "write"):  # An edition already on the disk is not written twice.
+                with patch.object(exchange, place, side_effect=OSError(errno.ENOSPC, "No space left on device")), self.assertRaisesRegex(exchange.Later, "No space left"):
+                    self.acquire("Sujet hors programme", invoke, trade)
+            real = sp.run
+
+            def full(command, *rest, **options):
+                return sp.CompletedProcess(command, 128, b"", b"fatal: No space left on device") if command[0] == "git" else real(command, *rest, **options)
+
+            with patch.object(exchange.sp, "run", full), self.assertRaisesRegex(exchange.Later, "No space left"):
+                self.acquire("Sujet hors programme", invoke, trade)
+            identity = self.acquire("Sujet hors programme", invoke, trade)[2]
+        self.assertEqual(trade.waiting().keys(), {identity})
+
+    def test_a_killed_program_is_no_answer_about_the_text(self):
+        trade, invoke, real = self.trade(), lambda prompt, *rest, **options: dict(number=1, health="no"), sp.run
+        for code, kind in ((-9, exchange.Later), (255, exchange.Later), (1, exchange.Refused)):
+            def answer(command, *rest, **options):
+                return sp.CompletedProcess(command, code, "", "said") if command[0] == "php" else real(command, *rest, **options)
+
+            with self.subTest(code=code), patch.object(title_acquisition, "laid_out", lambda *rest: None), patch.object(exchange.sp, "run", answer):
+                with self.assertRaises(exchange.Refused) as caught:
+                    self.acquire("Sujet hors programme", invoke, trade)
+                self.assertIs(type(caught.exception), kind)
+        row, popen = self.call("K02", FOUNDER, title="Levure")["items"][0], sp.Popen
+        for end, kind in (("import os; os.kill(os.getpid(), 9)", exchange.Later), ("raise MemoryError", exchange.Later),
+                          ("import sys; sys.exit('LATER Levure: full')", exchange.Later), ("import sys; sys.exit('NOT ACQUIRED Levure: no')", exchange.Refused)):
+            with self.subTest(end=end), patch.object(knowledge_service.sp, "Popen", lambda command, **options: popen([sys.executable, "-c", end], **options)):
+                with self.assertRaises(exchange.Refused) as caught:
+                    self.service().start(row)
+                self.assertIs(type(caught.exception), kind)
+
+    def test_a_program_that_the_host_cannot_start_refuses_nothing(self):
+        import errno
+        self.call("K02", FOUNDER, title="Levure")
+        with patch.object(knowledge_service.sp, "Popen", side_effect=BlockingIOError(errno.EAGAIN, "Resource temporarily unavailable")):
+            self.service().step_write()
+        self.assertEqual(self.call("K01", FOUNDER)["items"][0]["status"], "queued")
+        for fault, word in ((BlockingIOError(errno.EAGAIN, "busy"), "LATER"), (KeyError("x"), "LATER"), (Stop("no"), "NOT ACQUIRED"), (exchange.Refused("no"), "NOT ACQUIRED"), (exchange.Later("busy"), "LATER")):
+            with self.subTest(fault=fault), patch.object(title_acquisition, "acquire", side_effect=fault), patch.object(sys, "argv", ["x", "Levure", "--home", str(self.home)]):
+                with self.assertRaises(SystemExit) as caught:
+                    title_acquisition.main()
+                self.assertTrue(str(caught.exception).startswith(word + " Levure"), caught.exception)
+
+    def test_the_tries_of_a_delivery_never_end_and_grow_apart(self):
+        clock, seen = [time.time()], []
+
+        def acquire(row):
+            seen.append(clock[0])
+            raise exchange.Later("No space left on device")
+
+        self.call("K02", FOUNDER, title="Levure")
+        service = self.service(acquire=acquire, clock=lambda: clock[0])
+        for _ in range(12):
+            service.step_write()
+            row = self.call("K01", FOUNDER)["items"][0]
+            self.assertEqual(row["status"], "queued")
+            clock[0] = row["at"] + 1
+        self.assertEqual(len(seen), 12)
+        self.assertLessEqual(max(b - a for a, b in zip(seen, seen[1:])), 3602)
+
+    def test_a_layout_is_paid_once_when_the_delivery_is_tried_again(self):
+        paid, trade = [], self.trade()
+
+        def laid(record, invoke, say, usage):
+            paid.append(1)
+            usage.update(total_tokens=70)
+            return None
+
+        invoke = lambda prompt, *rest, **options: dict(number=1, health="no")
+        with patch.object(title_acquisition, "laid_out", laid):
+            with patch.object(trade, "accept", side_effect=exchange.Later("another exchange is running")), self.assertRaises(exchange.Later):
+                self.acquire("Sujet hors programme", invoke, trade)
+            self.assertEqual(self.acquire("Sujet hors programme", invoke, trade)[0]["tokens"], 1234 + 70)
+        self.assertEqual(paid, [1])
+
+    def test_a_published_title_is_refused_before_any_cost(self):
+        title = next(iter(exchange.Catalogue(exchange.RELEASE).entries.values()))[1]["article"]["title"]
+        with self.assertRaisesRegex(Stop, "already published"):
+            self.acquire(title, lambda *args, **options: self.fail("a turn was paid"))
+
+    def test_the_code_folder_stays_the_same(self):
+        def seal():
+            files = sp.run(["git", "ls-files", "-s", "app"], cwd=APP.parent, capture_output=True, check=True).stdout
+            return files, sp.run(["git", "status", "--porcelain", "--", "app/catalogue", "app/src"], cwd=APP.parent, capture_output=True, check=True).stdout
+
+        before = seal()
+        self.acquire("Sujet hors programme", lambda prompt, *rest, **options: dict(number=1, health="no") if "topics" in prompt else (_ for _ in ()).throw(RuntimeError()))
+        self.assertEqual(seal(), before)
+
+
+if __name__ == "__main__":
+    unittest.main()

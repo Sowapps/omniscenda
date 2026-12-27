@@ -17,6 +17,7 @@ import time
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from storage_path import instance_path, storage_path
+from v1_core import catalogue_env
 
 
 _HOST = os.environ.get('OS_PRIVATE_LOOPBACK') or '127.0.0.1'
@@ -202,8 +203,7 @@ def _start(home: Path, script: Path, php: Path, state_path: Path, boot: str) -> 
         process = subprocess.Popen(
             [sys.executable, "-I", "-B", "-c", _LAUNCH, str(php), "bin/private.php", "serve"],
             cwd=script.parent.parent,
-            env={"PATH": os.defpath, "OS_PRIVATE_HOME": str(home),
-                 "OS_PRIVATE_PORT": str(_PORT), "OS_READER_MODE": _MODE,
+            env=catalogue_env(home) | {"PATH": os.defpath, "OS_PRIVATE_PORT": str(_PORT), "OS_READER_MODE": _MODE,
                  "OS_PRIVATE_LOOPBACK": _HOST, "OS_PAGE_MODE": _PAGES, "OS_SUBMISSIONS": _SUBMISSIONS},
             stdin=subprocess.PIPE, stdout=log, stderr=log, start_new_session=True, umask=0o077,
         )

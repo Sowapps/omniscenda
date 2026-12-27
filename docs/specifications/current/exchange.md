@@ -1,0 +1,44 @@
+# Exchange of knowledges between instances
+
+The [target](../target/exchange.md) keeps the requests of the operator and what remains. This chapter describes what the application does now.
+
+## Where knowledges are read
+
+[InstalledCatalogue](../../../app/src/PrivateV1/InstalledCatalogue.php) gives the folder of the knowledges for one visit. It is the edition named by `current` in the knowledge folder, otherwise the catalogue of the release. The knowledge folder is `OS_KNOWLEDGE_HOME`, by default `knowledge` in the parent of the private instance. A site that serves the working folder of the forge, and whose instance has no such folder, reads `app/var/knowledge`. The folder is resolved once a visit, so a reception that ends meanwhile never mixes two editions. A missing, linked or incomplete edition leaves the reader on the release. The records, Markdown copies, layouts, illustrations, marks and the project page all come from this one folder. A cached page belongs to one edition. The knowledge folder never passes through a link, and an edition stays an hour after its replacement for the visits that began on it.
+
+## The branch and the editions
+
+[knowledge_exchange.py](../../../app/bin/knowledge_exchange.py) keeps a bare Git copy of the branch `knowledges` and never writes in the code folder. The branch accepts plain files under `knowledges/` only. Any other path, a link or an executable file refuses the whole reception, in the last commit or in any new one before it. Each knowledge travels with `exchange.json`, which holds its format, origin, revision, place, status and the digest of each file. A knowledge is checked alone. An unreadable one is set aside with its reason, and its last readable edition stays.
+
+An edition is built apart from checked knowledges, compared with the one in use, read in full by [the code that serves the pages](../../../app/bin/check-edition.php), then named in `current` in one operation. Its name comes from what it holds, so that a return to an earlier release never brings an earlier edition back. Every accepted revision stays word for word in the edition that replaces it, whether the next one comes from a release or from the branch: one that changes or omits an earlier revision is set aside. A withdrawal is written in the edition, so no restart and no silence of the branch brings the knowledge back. Only a new publication does. A knowledge missing without a withdrawal, or at a lower revision, stops the change. The highest revision wins between the release, the edition in use and the branch. Indexes and Markdown copies are computed on each side by [the catalogue builder](../../../app/bin/catalogue_tree.py), which moved into the application. The commands of `tools/dev` keep their address.
+
+An accepted knowledge gets a local commit at once. Fields and files that this application does not know stay with their knowledge through a correction. A sending receives first, puts what waits on top of the branch, sends without force and confirms the remote commit. When the branch moved meanwhile, it receives and tries again. An answer lost after the branch accepted the commit is confirmed by the next reception, without a second sending. When both sides corrected one knowledge, or created one title, the first one on the branch is shown. The other leaves the pages, even when a release holds a copy, stays in `conflicts/` and is named in the status with its reason, until a decision.
+
+`start` opens the branch once, from the forge, with every knowledge of the release and its exact address. It refuses when the branch exists. The forge also computes the pages that people browse on GitHub and sends their differences with its knowledges, or alone after it received some made elsewhere. An instance ignores them.
+
+## Acquiring by title
+
+K01, K02 and K03 list, launch or schedule, and stop acquisitions asked by their title. The screen is `/admin/knowledges`. It says first whether anything can start, then takes the titles and an optional time, then shows the progress, with a known refusal explained in the language of the reader, and the exchanges last. The schedule belongs to the project: whoever holds the operation sees and drives every row. A named supervisor can receive the three operations. Nothing in a request names a source, a claim or a plan. This is the only way to acquire a knowledge, on the forge as in production. The former commands `scripts/dev/revise.py` and `acquire.py` start nothing and send here.
+
+[knowledge_service.py](../../../app/bin/knowledge_service.py) runs as two separate processes. `exchange` alone holds the GitHub key. It receives every hour and when a title asks for it, and sends at the end of a series, after 10 knowledges or 30 minutes. `write` alone holds the login of the model. It runs one title at a time. Each role accepts one process. The page shows whether the writer runs, whether the model client is available, and the last exchange.
+
+Without the writer or the model, the titles wait and nothing starts. A title is taken in one transaction, so a stop asked meanwhile always wins and two processes never take the same one. A stop closes the whole chain, down to the model client in its own session. A quota reached or a login lost during a text puts the title back in the queue instead of refusing it. A run that was cut comes first at the next start, unless its stop was asked. A store held by the site for a moment is waited for. A busy host is tried again before any cost, never taken for a refusal of the title. An accepted text that meets a busy knowledge folder, a full disk or a fault of Git waits two minutes, then twice as long each time up to an hour, and is delivered without a new turn. The page gives the reason meanwhile. A writer or a check that the host kills or cannot start waits the same way, within the same allowance of tokens. Its layout is kept with its cost before the delivery and is paid once. A publication cut before its receipt is completed the same way. A new edition is written to its own file system before it is shown, without flushing the rest of the host. The branch holds knowledges, pages to browse and `knowledges/extensions/`, the place kept for later formats. A correction leaves the page to browse in place until the forge refreshes it. The pages show what the forge itself shows, never an edition that it refused. The branch refuses source and program files, and the address of the remote repository never holds a login. A failed exchange is reported and tried again, without stopping the rest. The sign of life is one small file of the private instance, so the store does not grow with it.
+
+[title_acquisition.py](../../../app/bin/title_acquisition.py) writes the text with [the same code as the forge command](../../../app/bin/study_run.py). A subject of the programme keeps its planned place. For another title, one short turn chooses among the same topics and says whether the subject touches health. A doubt, or a word of the title, is enough to call the second reader, whatever the place chosen. The accepted edition goes through the checks of the handoff, a comparison with the former edition and the layout, then enters the local branch once the site has read the whole edition. The tokens shown include the place and the layout. A published title is refused before any turn.
+
+Tests: `app/tests/v1-titles.py` for the schedule and the service, `app/tests/v1-exchange.py` for the exchange and its faults, `app/tests/v1-exchange-rehearsal.py` for the whole path on private instances.
+
+## Settings
+
+| Variable | Use |
+| --- | --- |
+| `OS_KNOWLEDGE_HOME` | Knowledge folder, outside the code |
+| `OS_KNOWLEDGE_REMOTE` | Address of the repository. Without it the instance only reads |
+| `OS_KNOWLEDGE_ORIGIN` | `forge` or `production`, the default |
+| `OS_KNOWLEDGE_KEY` | Private key file, given to the exchange process alone |
+| `OS_KNOWLEDGE_EXCHANGE` | `off` stops every reception and sending |
+| `OS_KNOWLEDGE_AUTHOR_NAME`, `OS_KNOWLEDGE_AUTHOR_EMAIL` | Author of the commits. The default names the instance |
+
+`python3 -IB bin/knowledge_exchange.py start`, `receive`, `send`, `build` and `status` run from the application folder. Exit 1 means that nothing changed, with the reason.
+
+In the [container definition](../../../docker/compose.yaml) both processes belong to one profile, off by default. The key is a secret of the first and the login a volume of the second. The site has neither. The start of the site runs `build` beside it, without waiting, so that the knowledges of a new release join those already received.

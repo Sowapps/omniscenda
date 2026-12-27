@@ -39,9 +39,54 @@ services:
       OS_PUBLIC_ORIGIN: ${OS_PUBLIC_ORIGIN:?Set OS_PUBLIC_ORIGIN}
       OS_READER_MODE: ${OS_READER_MODE:?Set OS_READER_MODE to public or restricted}
       OS_SUBMISSIONS: ${OS_SUBMISSIONS-open}
+      # Inside /srv/data, the volume that the three services share.
+      OS_KNOWLEDGE_HOME: ${OS_KNOWLEDGE_HOME:-/srv/data/knowledge}
     volumes:
       - data:/srv/data
       - ipc:/run/omniscenda-media:ro
+  # Two separate processes, off unless their profile is asked. The code stays in the read-only image.
+  # The first alone receives the GitHub key, the second alone the login of the model. The site has neither.
+  exchange:
+    <<: *restricted
+    profiles: [exchange]
+    image: ${OS_IMAGE:?Set OS_IMAGE to the release image reference}
+    depends_on: &ready
+      wiki:
+        condition: service_healthy
+    entrypoint: [python3, -IB, bin/knowledge_service.py, exchange]
+    healthcheck: &unchecked
+      disable: true
+    environment:
+      OS_KNOWLEDGE_ORIGIN: ${OS_KNOWLEDGE_ORIGIN:-production}
+      OS_KNOWLEDGE_REMOTE: ${OS_KNOWLEDGE_REMOTE:-}
+      OS_KNOWLEDGE_EXCHANGE: ${OS_KNOWLEDGE_EXCHANGE:-on}
+      OS_KNOWLEDGE_HOME: ${OS_KNOWLEDGE_HOME:-/srv/data/knowledge}
+      OS_KNOWLEDGE_KEY: /run/secrets/knowledge_key
+    secrets: [knowledge_key]
+    volumes:
+      - data:/srv/data
+  writer:
+    <<: *restricted
+    profiles: [exchange]
+    # The release image holds no model client. This name exists nowhere, so that a forgotten setting is seen at once.
+    image: ${OS_WRITER_IMAGE:-set-os-writer-image-to-an-image-with-the-model-client}
+    pull_policy: missing
+    depends_on: *ready
+    entrypoint: [python3, -IB, bin/knowledge_service.py, write]
+    healthcheck: *unchecked
+    environment:
+      OS_KNOWLEDGE_ORIGIN: ${OS_KNOWLEDGE_ORIGIN:-production}
+      # The writer only learns that an exchange exists, never its address.
+      OS_KNOWLEDGE_REMOTE: ${OS_KNOWLEDGE_REMOTE:+configured}
+      OS_KNOWLEDGE_HOME: ${OS_KNOWLEDGE_HOME:-/srv/data/knowledge}
+      HOME: /srv/worker
+    volumes:
+      - data:/srv/data
+      - worker:/srv/worker
+secrets:
+  knowledge_key:
+    file: ${OS_KNOWLEDGE_KEY_FILE:-/dev/null}
 volumes:
   data:
+  worker:
   ipc:

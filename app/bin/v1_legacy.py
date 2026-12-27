@@ -1,12 +1,11 @@
 """Bind editorial effects to a released PHP article without writing the PHP store."""
 from datetime import datetime, timezone
 import json
-import os
 from pathlib import Path
 import re
 import subprocess
 
-from v1_core import Problem, canonical, digest, identifier, installed_reading, require
+from v1_core import catalogue_env, Problem, canonical, digest, identifier, installed_reading, require
 
 
 KIND = "legacyArticle"
@@ -21,7 +20,7 @@ def read_origin(ctx, key):
         output = subprocess.run(
             ["php", str(Path(__file__).with_name("legacy.php"))],
             input=canonical({"id": key}), text=True, capture_output=True,
-            env={"OS_PRIVATE_HOME": str(ctx.home), "PATH": os.environ.get("PATH", "/usr/bin:/bin")},
+            env=catalogue_env(ctx.home),
             timeout=seconds, check=True,
         )
         envelope = json.loads(output.stdout)
