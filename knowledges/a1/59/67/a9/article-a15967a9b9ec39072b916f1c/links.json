@@ -1,0 +1,27 @@
+{
+  "texts": {
+    "2d355a9c6bd4b6d1a7396dfe372da4fc9a87df382865e99e8489b5c63fb077ce": [
+      [
+        30,
+        51,
+        "article-356cfab9896cba0f58a80a55"
+      ]
+    ],
+    "2fed4539793b63106acd0bb5a61aa47cfffabd5569afac3a0c38e4e0cb964352": [
+      [
+        191,
+        199,
+        "article-0cf85dffe244a90a5fd609c5"
+      ]
+    ]
+  },
+  "refused": {},
+  "names": {
+    "title": "Moyenne pondérée",
+    "proper": false,
+    "forms": [
+      "Moyenne pondérée",
+      "moyennes pondérées"
+    ]
+  }
+}
