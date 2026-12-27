@@ -1,0 +1,28 @@
+{
+  "texts": {},
+  "refused": {
+    "90385ea2047f7365a10a690b9f175cfbca1c9e12a2ddd124c1854293345b442a": [
+      [
+        194,
+        203,
+        "article-21379158fd4b927223a49c24"
+      ]
+    ],
+    "cf5c2682495e0ff32464c5213ea33ee74773253b98ca4634c23eb9ab57c7658c": [
+      [
+        1010,
+        1019,
+        "article-21379158fd4b927223a49c24"
+      ]
+    ]
+  },
+  "names": {
+    "title": "Bibliothèque nationale de France",
+    "proper": true,
+    "forms": [
+      "Bibliothèque nationale de France",
+      "BnF",
+      "BNF"
+    ]
+  }
+}
