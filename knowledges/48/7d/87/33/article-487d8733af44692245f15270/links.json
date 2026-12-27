@@ -1,0 +1,54 @@
+{
+  "texts": {
+    "c79d99f5cc6db3941e945ee9b0e1ce5c3f8333f3b78836cdae7a729b27e4eac8": [
+      [
+        493,
+        501,
+        "article-076d35a96c70eaf127425d4d"
+      ],
+      [
+        745,
+        750,
+        "article-73f6587bf3db0c986127be53"
+      ]
+    ],
+    "69c46ba77f47ee700e8a727e7d69adbe805a393104a613efb6c21f65f7aefd8c": [
+      [
+        192,
+        202,
+        "article-725f4b428c55c3520ec52d19"
+      ]
+    ],
+    "6a25362a12cc26a917d98c99eab6dab96f94c936128f904f5536e5738a91af49": [
+      [
+        725,
+        731,
+        "article-c7c4646ec597ee4642225135"
+      ]
+    ],
+    "b6e3057fb7b9985fe76800600045184457d26fdfa35b5f4b70e460ed687db845": [
+      [
+        1224,
+        1241,
+        "article-6d3ff87452114735aa14de97"
+      ]
+    ]
+  },
+  "refused": {
+    "b6e3057fb7b9985fe76800600045184457d26fdfa35b5f4b70e460ed687db845": [
+      [
+        211,
+        217,
+        "article-8d1de5039ca81e917114e264"
+      ]
+    ]
+  },
+  "names": {
+    "title": "Photosynthèse",
+    "proper": false,
+    "forms": [
+      "Photosynthèse",
+      "photosynthèses"
+    ]
+  }
+}
