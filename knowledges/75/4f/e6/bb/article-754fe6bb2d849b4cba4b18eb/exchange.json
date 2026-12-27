@@ -1,0 +1,21 @@
+{
+  "clinical": false,
+  "meaning": "Le cirque de Navacelles est un site géologique du sud de la France, vaste méandre abandonné creusé par la Vis dans les causses.",
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "geographie/paysages",
+  "alias": "cirque-de-navacelles",
+  "filename": "article-754fe6bb2d849b4cba4b18eb.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "9dc0208eae28f99af7e4041059c2b01c7830b3e369d00ae862fede47a7c4e154",
+    "layout.json": "3c3ed6e111fd7c7ff0d9488a344c6437abd7a8ba563015aa831baee7754c6a79",
+    "record.json": "0d7a4a145a50163cc2feb41d32a80780da5779dc530fe8bafd7ebb96d1620649"
+  }
+}
