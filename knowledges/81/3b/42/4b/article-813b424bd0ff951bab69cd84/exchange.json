@@ -1,0 +1,22 @@
+{
+  "clinical": true,
+  "meaning": "Le sushi est un plat de la cuisine japonaise, composé de riz vinaigré associé à du poisson cru, des fruits de mer, des légumes ou des algues.",
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "alimentation/nutrition",
+  "alias": "sushi",
+  "filename": "article-813b424bd0ff951bab69cd84.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "066da9d11cbec4e1150e2bd92f3f105401bd763a46528fc7ac8e9ce604e805c2",
+    "layout.json": "8ca5530767af522c8db8700e631bca1cfd252901dca052c2d7f6fc6cda3d2694",
+    "links.json": "6db54231f57bf460a379990c060f69a0f8e3621f5eaee1626497001ca5bc091a",
+    "record.json": "7ffe001c34bef9fc3000ed49e0d42b1ffe7ea89d848d532c3fc58c5e5afffe0c"
+  }
+}
