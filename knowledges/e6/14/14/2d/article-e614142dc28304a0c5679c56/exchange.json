@@ -1,0 +1,22 @@
+{
+  "clinical": false,
+  "meaning": "Algorithme d'analyse des liens hypertextes, créé par les fondateurs de Google, qui mesure l'importance de chaque page web selon les liens pointant vers elle.",
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "web/recherche",
+  "alias": "pagerank",
+  "filename": "article-e614142dc28304a0c5679c56.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "85d3b5eb4024559b2a8714d33ef79d15b05e6e3b07da484819bf585c5b8b6ce2",
+    "layout.json": "cc7bc76e8b2e3ec970d4bc4ecb37f9fd49a21e7fa072e6c9a2b217a1888c5bb2",
+    "links.json": "7e497ad023fc7ff9f942b345734aee9c004aa1f4be1899feee43df3df9bcbd96",
+    "record.json": "34e50b6870a8859976d1136618d0b4b7d3088e7117bc340426eb3ffff211a80e"
+  }
+}
