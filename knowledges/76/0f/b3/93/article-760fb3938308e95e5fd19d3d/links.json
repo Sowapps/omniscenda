@@ -1,0 +1,32 @@
+{
+  "texts": {
+    "9ec22990312e4ce40b6026091dc3879d9e56aee07b802db108b2acd4f35c7323": [
+      [
+        45,
+        51,
+        "article-b0844c5ec26683bf39109760"
+      ],
+      [
+        236,
+        241,
+        "article-73f6587bf3db0c986127be53"
+      ]
+    ],
+    "33bbe570ad32bd89b11009c2787a2a96d0ac2a49603d191c91d0992aa49c1942": [
+      [
+        1476,
+        1487,
+        "article-192042714ccef614f72bd932"
+      ]
+    ]
+  },
+  "refused": {},
+  "names": {
+    "title": "Mars",
+    "proper": true,
+    "forms": [
+      "Mars",
+      "planète Mars"
+    ]
+  }
+}
