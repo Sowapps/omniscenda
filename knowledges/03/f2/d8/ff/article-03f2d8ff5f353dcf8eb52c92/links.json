@@ -1,9 +1,40 @@
 {
-  "texts": {},
+  "texts": {
+    "6b92caf57be0a4b33485013649fc2ca44412787f17daacbbed1534d96a45cddd": [
+      [
+        236,
+        245,
+        "article-f2a61374096be85527d0fec4"
+      ]
+    ],
+    "330748c1aeab05a56d927a4554f5ebea2500f5a0c159d64024cf5e37ddcd645e": [
+      [
+        1008,
+        1019,
+        "article-19f145857554f60ea0360329"
+      ]
+    ],
+    "ecd3fb8ecf9522facf653eef9ddf480ac096281cf12da7f7d593137bee2dcd87": [
+      [
+        682,
+        688,
+        "article-e3ca8caa62dc0341a38c0cac"
+      ]
+    ],
+    "4a8a771d8ae7de50cf59f15d552385aac282edcd9631733eb51d664ff1443c26": [
+      [
+        1106,
+        1110,
+        "article-78a147c3a297c0f0d9c84537"
+      ]
+    ]
+  },
   "refused": {},
   "names": {
     "title": "C++",
+    "proper": true,
     "forms": [
+      "C++",
       "langage C++",
       "CPP",
       "C plus plus"
