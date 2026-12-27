@@ -39,6 +39,11 @@
         "article-3b7041bf43a3f3a41b54ce53"
       ],
       [
+        865,
+        867,
+        "article-294728bb68b42cd1e309a1c1"
+      ],
+      [
         869,
         872,
         "article-11521fbb3754150c7f2be26d"
@@ -50,7 +55,15 @@
       ]
     ]
   },
-  "refused": {},
+  "refused": {
+    "951622e442d96544c50a2d78df2883edf6ee9456cfc81a58b2b9af18b1fe9f92": [
+      [
+        1328,
+        1331,
+        "article-50febdafb5edb893acbce379"
+      ]
+    ]
+  },
   "names": {
     "title": "C (langage)",
     "proper": true,
