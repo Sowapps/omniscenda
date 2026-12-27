@@ -1,0 +1,22 @@
+{
+  "clinical": false,
+  "meaning": "Algorithme de tri par comparaison, en informatique, qui partitionne récursivement un tableau autour d'un pivot, inventé par Tony Hoare.",
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "informatique/algorithmes",
+  "alias": "tri-rapide",
+  "filename": "article-9670155198da0441591422dc.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "66a9cdd3fee0232c6c114363fe1bbf84781aa2cf6a7e6975612e0610d44d3fbc",
+    "layout.json": "ef8b7288dbbb5ba8c8a24f2b465190bf12861118aabecafc5ecc0294546cb327",
+    "links.json": "159800053dec3da35c03ef94036de91666760dd44c5a8b6bdf4ad68788252a7a",
+    "record.json": "8932a53db6c7abca6b6880284c2891589c41f3fc308139b74e213c964729c29c"
+  }
+}

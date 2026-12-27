@@ -1,0 +1,223 @@
+{
+  "allowed": true,
+  "facts": [],
+  "id": "article-9670155198da0441591422dc",
+  "kind": "subject",
+  "lang": "fr",
+  "lead": "Le tri rapide, souvent désigné par son nom anglais quicksort, est un algorithme informatique qui range les éléments d'un tableau dans l'ordre en les comparant entre eux. Il choisit un élément, appelé pivot, place d'un côté les éléments plus petits et de l'autre les plus grands, puis recommence séparément sur chaque côté. On doit cette méthode à l'informaticien britannique Tony Hoare, qui l'a publiée au début des années soixante. En moyenne, son temps d'exécution croît à peine plus vite que le nombre d'éléments à trier, mais il peut devenir très long dans des cas défavorables. Sa rapidité moyenne et son faible besoin de mémoire en ont fait un tri généraliste employé pendant des décennies, notamment dans des bibliothèques de programmation. Les versions élaborées ajoutent des protections contre les cas défavorables.",
+  "leadRefs": [
+    "source-15fd5efed15764033987a422",
+    "source-208262e938511406d5e64848",
+    "source-7b8f8eec2c8d4aa05d34aded",
+    "source-54d487a20eb6fc1407ca98c5",
+    "source-74ac7db2e062cbff623a8466"
+  ],
+  "policy": {
+    "attribution": "Tri rapide",
+    "export": true,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "relations": [],
+  "revision": 1,
+  "sections": [
+    {
+      "heading": "Invention et publication",
+      "refs": [
+        "source-54d487a20eb6fc1407ca98c5",
+        "source-7d81a4fa4433f92489ef04ff",
+        "source-7b8f8eec2c8d4aa05d34aded",
+        "source-208262e938511406d5e64848"
+      ],
+      "text": "Selon la notice biographique du Computer History Museum, Antony Hoare, dit Tony Hoare, a inventé le tri rapide en 1959, alors qu'il étudiait la traduction automatique des langues à Moscou. Né en 1934 à Colombo, il était diplômé en lettres classiques de l'université d'Oxford. L'année qui suivit cette invention, il rentra en Angleterre et devint programmeur chez Elliott Brothers, un petit constructeur britannique d'ordinateurs. Il reçut en 1980 le prix Turing, une distinction majeure en informatique.\n\nLe site de vulgarisation Techno-Science situe quant à lui l'invention en 1961. L'écart s'explique probablement par la différence entre la conception de la méthode et sa parution : une encyclopédie mathématique hébergée par l'université d'État du Michigan renvoie, pour l'invention, à des textes de Hoare de 1961 et de 1962. La même encyclopédie signale les travaux que Robert Sedgewick a consacrés à l'algorithme en 1975, 1977 et 1978. Le tri rapide a ainsi fait l'objet d'analyses approfondies et de nombreuses propositions d'amélioration."
+    },
+    {
+      "heading": "Le partage autour du pivot",
+      "refs": [
+        "source-15fd5efed15764033987a422",
+        "source-7b8f8eec2c8d4aa05d34aded",
+        "source-74ac7db2e062cbff623a8466"
+      ],
+      "text": "L'opération centrale s'appelle la partition. Dans la forme courante de l'algorithme, elle déplace les éléments de sorte que le pivot arrive à sa place définitive : aucun élément situé avant lui n'est plus grand, aucun élément situé après lui n'est plus petit. Les deux parties ne sont pas encore triées, mais plus aucun élément n'aura à passer de l'une à l'autre.\n\nPrenons les lettres D, B, F, A, C et E, à ranger par ordre alphabétique, avec D pour pivot. Une partition peut donner B, A, C, puis D, puis F, E. La lettre D est bien placée. Il reste à traiter de la même façon le groupe B, A, C et le groupe F, E. Cette répétition d'une méthode sur des portions de plus en plus petites est dite récursive. Elle s'arrête quand une portion contient au plus un élément, puisqu'il n'y a alors plus rien à ranger.\n\nUne façon répandue de réaliser la partition emploie deux repères, qui partent des deux extrémités du tableau et avancent l'un vers l'autre. Chacun s'arrête sur un élément mal placé, les deux éléments sont échangés, puis le parcours reprend jusqu'au croisement des repères. Une autre façon parcourt le tableau dans un seul sens et regroupe au fur et à mesure les éléments inférieurs au pivot. Dans la version d'origine de Hoare, le pivot n'est pas mis à sa place définitive : il reste dans l'une des deux parties, qui sont ensuite triées à leur tour."
+    },
+    {
+      "heading": "Coût moyen et pire cas",
+      "refs": [
+        "source-4e7a24a75f7ddf813bcca19b",
+        "source-15fd5efed15764033987a422",
+        "source-7b8f8eec2c8d4aa05d34aded",
+        "source-db1c74dabea6677f284876c9",
+        "source-208262e938511406d5e64848",
+        "source-74ac7db2e062cbff623a8466"
+      ],
+      "text": "Pour évaluer un tri indépendamment de la machine, on compte souvent les comparaisons entre éléments. L'analyse classique suppose des éléments tous différents et rangés au hasard. Dans ces conditions, le nombre moyen de comparaisons du tri rapide est proportionnel à n log n, où n est le nombre d'éléments et log le logarithme, une fonction qui augmente très lentement. Aucun tri fondé sur les seules comparaisons ne peut avoir une moyenne d'un meilleur ordre de grandeur.\n\nTout dépend de l'équilibre des partitions. Si chaque pivot coupe le tableau en deux parts de tailles proches, les portions deviennent vite très petites. Si presque tous les éléments tombent toujours du même côté, chaque étape ne met guère que le pivot en place. Le coût devient alors quadratique, c'est-à-dire proportionnel au carré du nombre d'éléments : doubler la taille d'un grand tableau quadruple à peu près le travail.\n\nCe pire cas est très improbable lorsque les données ou les choix de l'algorithme sont suffisamment aléatoires. Il ne disparaît pas pour autant. L'ordre de grandeur ne suffit pas non plus à prédire une durée, car celle-ci dépend aussi de la programmation et de la machine. L'article qui présente la variante pdqsort, diffusé sur arXiv, un site de dépôt d'articles scientifiques, rapporte par exemple que, dans les essais de son auteur, le tri par tas, une autre méthode par comparaison, était environ deux fois plus lent que le tri rapide sur des données mélangées au hasard. Ce constat est propre à ces essais et ne vaut ni pour toutes les données ni pour toutes les machines."
+    },
+    {
+      "heading": "Choisir le pivot et éviter les pièges",
+      "refs": [
+        "source-7b8f8eec2c8d4aa05d34aded",
+        "source-7d81a4fa4433f92489ef04ff",
+        "source-15fd5efed15764033987a422",
+        "source-74ac7db2e062cbff623a8466",
+        "source-db1c74dabea6677f284876c9"
+      ],
+      "text": "Prendre toujours le premier ou le dernier élément comme pivot est simple, mais dangereux : un tableau déjà trié provoque alors le pire cas. Une parade consiste à tirer le pivot au hasard ou à mélanger le tableau avant de commencer. Une autre retient la valeur médiane, c'est-à-dire celle du milieu, parmi quelques éléments, par exemple le premier, le central et le dernier. Calculer la médiane exacte de tout le tableau garantirait des parts équilibrées si les éléments sont distincts, mais ce calcul est jugé trop coûteux pour l'usage courant.\n\nUn choix de pivot prévisible reste vulnérable. Un billet du blog technique research!rsc, déjà commenté en janvier 2008, résume un article de Doug McIlroy de 1999 qui montre comment construire des données pièges. La fonction chargée de comparer les éléments fixe leurs valeurs au fil des questions posées par le tri, sans se contredire, de manière à rendre chaque partition mauvaise. Selon ce billet, le tri rapide de la bibliothèque C de Digital et celui de la bibliothèque GNU devenaient ainsi quadratiques. Le billet précise toutefois que la fonction de tri de la bibliothèque GNU employait en réalité une autre méthode, le tri fusion, lorsqu'elle estimait disposer d'assez de mémoire libre. Dans ce cas, il fallait imposer le tri rapide pour observer l'effet.\n\nDes tris hybrides, qui combinent plusieurs méthodes, bornent ce risque. L'introsort commence par un tri rapide et passe au tri par tas si les subdivisions successives deviennent trop profondes. Son coût reste ainsi de l'ordre de n log n même dans le pire cas. Il confie aussi les petites portions au tri par insertion, qui insère les éléments un à un à leur place et se révèle plus rapide à cette échelle."
+    },
+    {
+      "heading": "Les valeurs identiques",
+      "refs": [
+        "source-74ac7db2e062cbff623a8466",
+        "source-7b8f8eec2c8d4aa05d34aded",
+        "source-15fd5efed15764033987a422",
+        "source-4e7a24a75f7ddf813bcca19b"
+      ],
+      "text": "Les répétitions posent un problème distinct, que le hasard ne règle pas. Lorsqu'on trie des voitures par couleur, par exemple, beaucoup d'éléments sont égaux du point de vue du tri. Si la partition place tous les éléments égaux au pivot du même côté, un tableau formé d'une seule valeur répétée conduit au pire cas, quel que soit le pivot choisi.\n\nUn remède consiste à arrêter les deux repères sur les éléments égaux au pivot et à les échanger, même si cela paraît inutile. Le manuel en ligne d'algorithmique de l'université de Princeton l'illustre avec un tableau composé d'une même lettre : sans cet arrêt, la partition laisse une part vide et une autre de 14 éléments ; avec lui, elle forme deux parts de 7 éléments.\n\nUn autre remède crée trois zones : les éléments plus petits que le pivot, ceux qui lui sont égaux et ceux qui sont plus grands. La zone centrale est alors définitivement en place et n'est plus traitée. Ce partage est connu sous le nom de problème du drapeau hollandais, popularisé par Edsger Dijkstra, par analogie avec les trois couleurs de ce drapeau. Il accélère le tri lorsque les répétitions sont nombreuses."
+    },
+    {
+      "heading": "Mémoire et ordre des ex æquo",
+      "refs": [
+        "source-15fd5efed15764033987a422",
+        "source-7b8f8eec2c8d4aa05d34aded",
+        "source-74ac7db2e062cbff623a8466"
+      ],
+      "text": "Le tri rapide sur tableau travaille en place : il échange les éléments dans le tableau lui-même, sans en créer une copie complète. Il lui faut toutefois un peu de mémoire supplémentaire pour retenir les portions qui restent à traiter. Dans une programmation naïve, cette réserve peut devenir proportionnelle à la taille du tableau dans le pire cas. En traitant d'abord la plus petite des deux parts, puis l'autre par une simple boucle, on la limite à une quantité qui croît comme le logarithme du nombre d'éléments. Cette précaution réduit la mémoire employée, mais ne supprime pas le risque d'un temps quadratique.\n\nEn contrepartie, sous sa forme habituelle en place, le tri rapide n'est pas stable. Un tri est dit stable s'il conserve l'ordre de départ des éléments jugés égaux. Imaginons une liste d'élèves classée par nom, que l'on trie ensuite par note : après un tri rapide, deux élèves ayant la même note peuvent ne plus se suivre par ordre alphabétique. On peut y remédier en associant à chaque élément sa position initiale, qui sert à départager les égalités, au prix d'informations supplémentaires à conserver. Quand la stabilité est indispensable, la version ordinaire ne convient donc pas."
+    },
+    {
+      "heading": "Variantes et usages logiciels",
+      "refs": [
+        "source-208262e938511406d5e64848",
+        "source-74ac7db2e062cbff623a8466",
+        "source-7b8f8eec2c8d4aa05d34aded"
+      ],
+      "text": "Le tri rapide a longtemps servi de tri généraliste, notamment dans les bibliothèques standard des langages C et Java et dans le système Unix. Une bibliothèque standard est un ensemble de fonctions prêtes à l'emploi fourni avec un langage.\n\nCertaines variantes emploient deux pivots et découpent le tableau en trois parts. L'idée avait été jugée peu prometteuse par plusieurs études théoriques. Une version proposée par Yaroslavskiy a pourtant été retenue comme tri par défaut dans la bibliothèque de Java 7 d'Oracle, après des essais de performance. Une analyse mathématique diffusée sur arXiv lui attribue, pour des données en ordre aléatoire, environ 1,9 n ln n comparaisons en moyenne, contre 2 n ln n pour la forme classique, si l'on retient le terme principal ; ln désigne le logarithme naturel. Elle effectue en revanche plus d'échanges : environ 0,6 n ln n contre 0,33 n ln n. L'avantage final dépend donc du coût relatif de ces opérations sur chaque machine.\n\nUne autre variante, pdqsort, repère les partitions trop déséquilibrées, déplace alors quelques éléments pour casser les motifs défavorables et recourt au tri par tas si ces mauvaises partitions se répètent. Selon l'article qui la présente, son coût reste de l'ordre de n log n dans le pire cas et devient proportionnel à n pour quelques dispositions courantes. Au moment de la rédaction de cet article, le langage Rust avait adopté pdqsort pour le tri non stable de sa bibliothèque standard. Ce choix a pu changer depuis.\n\nLe principe de la partition sert aussi à trouver un élément d'un rang donné, comme la médiane, sans tout trier. Il suffit de poursuivre du seul côté où cet élément se trouve, ce qui demande en moyenne un temps proportionnel à la taille du tableau."
+    }
+  ],
+  "slug": "article-9670155198da0441591422dc",
+  "sources": [
+    {
+      "edition": "web-39f75dfb36a8852f · 2026-12-27 · 941015a22cb7bafa586ea361a8f8384e949a557ca21987cd7f54e1c9cbbbd258",
+      "id": "source-15fd5efed15764033987a422",
+      "locator": "https://algs4.cs.princeton.edu/23quicksort/",
+      "policy": {
+        "attribution": "Quicksort · web-39f75dfb36a8852f · 2026-12-27 · 941015a22cb7bafa586ea361a8f8384e949a557ca21987cd7f54e1c9cbbbd258",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Quicksort · web-39f75dfb36a8852f · 2026-12-27 · 941015a22cb7bafa586ea361a8f8384e949a557ca21987cd7f54e1c9cbbbd258",
+      "url": ""
+    },
+    {
+      "edition": "web-6626616f6feec980 · 2026-12-27 · 51959ba16a407a5c32aa6d0a57ea38c6a5bbd4582ec3e599cf99d63a4dfcfb24",
+      "id": "source-208262e938511406d5e64848",
+      "locator": "https://ar5iv.labs.arxiv.org/html/1310.7409",
+      "policy": {
+        "attribution": "[1310.7409] Average Case Analysis of Java 7’s Dual Pivot Quicksort · web-6626616f6feec980 · 2026-12-27 · 51959ba16a407a5c32aa6d0a57ea38c6a5bbd4582ec3e599cf99d63a4dfcfb24",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "[1310.7409] Average Case Analysis of Java 7’s Dual Pivot Quicksort · web-6626616f6feec980 · 2026-12-27 · 51959ba16a407a5c32aa6d0a57ea38c6a5bbd4582ec3e599cf99d63a4dfcfb24",
+      "url": ""
+    },
+    {
+      "edition": "web-7d310c90568c0336 · 2026-12-27 · 9a7eae5c6eff525f221320f4eaf506467bf1269edcacffe5c2abbba44660e378",
+      "id": "source-7b8f8eec2c8d4aa05d34aded",
+      "locator": "https://www.techno-science.net/fr/definitions/tri-rapide",
+      "policy": {
+        "attribution": "Tri rapide · web-7d310c90568c0336 · 2026-12-27 · 9a7eae5c6eff525f221320f4eaf506467bf1269edcacffe5c2abbba44660e378",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Tri rapide · web-7d310c90568c0336 · 2026-12-27 · 9a7eae5c6eff525f221320f4eaf506467bf1269edcacffe5c2abbba44660e378",
+      "url": ""
+    },
+    {
+      "edition": "web-4b7f7c8724f7d9f4 · 2026-12-27 · c287d44710582bdff233deae1f13ca36a3f9f54e7cf6a237730440e1bb183784",
+      "id": "source-54d487a20eb6fc1407ca98c5",
+      "locator": "https://computerhistory.org/profile/sir-antony-hoare/",
+      "policy": {
+        "attribution": "Sir Antony Hoare - CHM · web-4b7f7c8724f7d9f4 · 2026-12-27 · c287d44710582bdff233deae1f13ca36a3f9f54e7cf6a237730440e1bb183784",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Sir Antony Hoare - CHM · web-4b7f7c8724f7d9f4 · 2026-12-27 · c287d44710582bdff233deae1f13ca36a3f9f54e7cf6a237730440e1bb183784",
+      "url": ""
+    },
+    {
+      "edition": "web-cac5e820abd85b52 · 2026-12-27 · 18531e53a1b01442d0492358d40f1d1394791bb118aa74a60cd2d5b32b772ca5",
+      "id": "source-74ac7db2e062cbff623a8466",
+      "locator": "https://ar5iv.labs.arxiv.org/html/2106.05123",
+      "policy": {
+        "attribution": "[2106.05123] Pattern-defeating Quicksort · web-cac5e820abd85b52 · 2026-12-27 · 18531e53a1b01442d0492358d40f1d1394791bb118aa74a60cd2d5b32b772ca5",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "[2106.05123] Pattern-defeating Quicksort · web-cac5e820abd85b52 · 2026-12-27 · 18531e53a1b01442d0492358d40f1d1394791bb118aa74a60cd2d5b32b772ca5",
+      "url": ""
+    },
+    {
+      "edition": "web-dc932f0af53e341f · 2026-12-27 · 9816a7c30856d2291f069fbaffcb780414a9cd92a163e594d52b052090ee9169",
+      "id": "source-7d81a4fa4433f92489ef04ff",
+      "locator": "https://archive.lib.msu.edu/crcmath/math/math/q/q106.htm",
+      "policy": {
+        "attribution": "Quicksort · web-dc932f0af53e341f · 2026-12-27 · 9816a7c30856d2291f069fbaffcb780414a9cd92a163e594d52b052090ee9169",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Quicksort · web-dc932f0af53e341f · 2026-12-27 · 9816a7c30856d2291f069fbaffcb780414a9cd92a163e594d52b052090ee9169",
+      "url": ""
+    },
+    {
+      "edition": "web-05e82a9695058a40 · 2026-12-27 · c42fd1f36e045bfb888bcd203be5b3fc76b1fb13a28b7acff028414c8d91f272",
+      "id": "source-4e7a24a75f7ddf813bcca19b",
+      "locator": "https://aofa.cs.princeton.edu/10analysis/",
+      "policy": {
+        "attribution": "Analysis of Algorithms · web-05e82a9695058a40 · 2026-12-27 · c42fd1f36e045bfb888bcd203be5b3fc76b1fb13a28b7acff028414c8d91f272",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Analysis of Algorithms · web-05e82a9695058a40 · 2026-12-27 · c42fd1f36e045bfb888bcd203be5b3fc76b1fb13a28b7acff028414c8d91f272",
+      "url": ""
+    },
+    {
+      "edition": "web-ed41ca3acf34bd7d · 2026-12-27 · 240dfc99d8e2f728045d73f6b5ca22ac9a2bf39a81b06b99bd13367735d1c406",
+      "id": "source-db1c74dabea6677f284876c9",
+      "locator": "https://research.swtch.com/qsort",
+      "policy": {
+        "attribution": "research!rsc: Killing Quicksort · web-ed41ca3acf34bd7d · 2026-12-27 · 240dfc99d8e2f728045d73f6b5ca22ac9a2bf39a81b06b99bd13367735d1c406",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "research!rsc: Killing Quicksort · web-ed41ca3acf34bd7d · 2026-12-27 · 240dfc99d8e2f728045d73f6b5ca22ac9a2bf39a81b06b99bd13367735d1c406",
+      "url": ""
+    }
+  ],
+  "title": "Tri rapide",
+  "type": "Article"
+}

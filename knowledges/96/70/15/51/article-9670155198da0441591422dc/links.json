@@ -1,0 +1,61 @@
+{
+  "texts": {
+    "e525d35eda97d0022fe7e9fecbda9698322183d41a61a8984bfb8141ec0c6e3e": [
+      [
+        71,
+        81,
+        "article-19f145857554f60ea0360329"
+      ]
+    ],
+    "66f4310afa6194f4ac3743d511ed8dafd6fdfe6c2bc8e33a6f210d6ce3449095": [
+      [
+        146,
+        168,
+        "article-3c7b2a506436b9b52ea96903"
+      ]
+    ],
+    "66d84cac43059638193e7315b7d53108be673d8aa29b81bbeaa6e447fd7ab671": [
+      [
+        1212,
+        1222,
+        "article-116dcab5dbc162216a126e7f"
+      ]
+    ],
+    "0f667d2bb96f9d16742fb8a8505d37c6484688e5c3043c2a31a1416c1c2f77e0": [
+      [
+        115,
+        119,
+        "article-0c5ca2836c8c474d83f82bf2"
+      ],
+      [
+        140,
+        144,
+        "article-413bd6ae595bc0046ad8cd7b"
+      ],
+      [
+        1417,
+        1429,
+        "article-78a147c3a297c0f0d9c84537"
+      ]
+    ]
+  },
+  "refused": {
+    "66f4310afa6194f4ac3743d511ed8dafd6fdfe6c2bc8e33a6f210d6ce3449095": [
+      [
+        933,
+        943,
+        "article-19f145857554f60ea0360329"
+      ]
+    ]
+  },
+  "names": {
+    "title": "Tri rapide",
+    "proper": false,
+    "forms": [
+      "Tri rapide",
+      "Quicksort",
+      "quicksort",
+      "tri pivot"
+    ]
+  }
+}
