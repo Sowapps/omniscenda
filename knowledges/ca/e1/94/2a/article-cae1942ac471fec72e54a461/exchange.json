@@ -1,0 +1,22 @@
+{
+  "clinical": false,
+  "meaning": "Le Grand Pingouin est une espèce éteinte d'oiseau marin de l'Atlantique Nord, incapable de voler, de la famille des alcidés, disparue au XIXe siècle.",
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "biologie/especes-disparues",
+  "alias": "grand-pingouin",
+  "filename": "article-cae1942ac471fec72e54a461.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "b616ad8af5ebc4255b24aab09c86666ba83352fb695235726805188d6f4ce02a",
+    "layout.json": "b58156dbcdacbbb6d5b53777ec26c19a084c703a6f2a98656b47b1a8d5665542",
+    "links.json": "13041cd72f29c77653c170600b6b807ec460943c551fc7d6a45871d298c6e068",
+    "record.json": "8a585d61dbb9dc8247cdee9e08ee9f680a5913d5dd48c1a55ad4b69a99a4bbc9"
+  }
+}
