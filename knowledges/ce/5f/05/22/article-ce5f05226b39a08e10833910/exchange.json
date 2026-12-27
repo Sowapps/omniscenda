@@ -1,0 +1,22 @@
+{
+  "clinical": true,
+  "meaning": "La cuisine est l'art et l'ensemble des techniques de préparation des aliments, dans le domaine de l'alimentation et de la gastronomie.",
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "alimentation/cuisines-du-monde",
+  "alias": "cuisine",
+  "filename": "article-ce5f05226b39a08e10833910.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "d231eb0266d665846b64d2a8b37faa90ab31afc8dffecb3dd8100a037cc1280a",
+    "layout.json": "02086d2808171d6d9e16f6f48d375d3b7375214bcd07c9fc212d95fc4f105d84",
+    "links.json": "31127fe5406c72243ab6d239f05a667647e006157a6fe00086b437a9b0d5a22f",
+    "record.json": "f5c0e81d4378ee93530ddb02c7034dc57b11b0cb663706b66350252b593dc99e"
+  }
+}

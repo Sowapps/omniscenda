@@ -1,0 +1,183 @@
+{
+  "allowed": true,
+  "facts": [],
+  "id": "article-ce5f05226b39a08e10833910",
+  "kind": "subject",
+  "lang": "fr",
+  "lead": "La cuisine est l'art et l'ensemble des techniques de préparation des aliments. Elle réunit des ingrédients, des gestes, des outils et des recettes, et relève à la fois de l'alimentation quotidienne et de la gastronomie. Le mot désigne aussi, par extension, la manière de cuisiner propre à un pays, à une région ou à une époque, comme lorsqu'on parle de cuisine française ou de cuisine catalane.\n\nCuire est l'une de ses opérations majeures. Selon deux travaux parus en 2016, le lien entre feu et cuisson est ancien, mais la date de ses débuts reste discutée. La cuisine s'est longtemps transmise par l'observation et la pratique, et des livres ont contribué à en fixer les règles. Elle touche aussi à la santé : l'hygiène des préparations et la fumée des foyers domestiques sont deux sujets suivis par l'Organisation mondiale de la santé (OMS).",
+  "leadRefs": [
+    "source-81a7fb8e3ef05fd1cd147d0a",
+    "source-831a83ca481463f5cf2d04cb",
+    "source-961d2f5b03d3647ac438107a",
+    "source-d027629e6eff21cd7b0be35d",
+    "source-85d64fc7ef9c75b47d1911f5",
+    "source-9d0b63931ff7b60b76debc89"
+  ],
+  "policy": {
+    "attribution": "Cuisine",
+    "export": true,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "relations": [],
+  "revision": 1,
+  "sections": [
+    {
+      "heading": "Des ingrédients au plat",
+      "refs": [
+        "source-81a7fb8e3ef05fd1cd147d0a",
+        "source-d027629e6eff21cd7b0be35d"
+      ],
+      "text": "Cuisiner consiste à transformer des ingrédients pour en faire un plat. Une synthèse publiée en 2019 dans Frontiers in Nutrition compare la haute cuisine, c'est-à-dire la cuisine savante des grands restaurants, à un laboratoire : on y trouve des doctrines, des cuisiniers, des ingrédients, des recettes et des instruments de plus en plus élaborés.\n\nLa chaleur est un moyen essentiel de cette transformation. D'après une étude de 2016 parue dans Genome Biology and Evolution, qui s'appuie sur des travaux antérieurs, la cuisson rend les nutriments plus faciles à digérer. Le résultat recherché n'est pourtant pas seulement nutritif. La synthèse de 2019 rappelle que la flaveur combine les sensations de l'odorat, du goût et d'autres perceptions en bouche, et que la texture, la vue et le son comptent aussi dans l'appréciation d'un aliment.\n\nLes sauces en donnent un exemple. Leur préparation vise une flaveur particulière, mais aussi une consistance : la même synthèse juge la viscosité essentielle à la réussite de celles du cuisinier français Auguste Escoffier. D'autres techniques, plus récentes, changent la texture d'un aliment en conservant son arôme, ou emploient l'azote liquide, un gaz liquéfié très froid, pour obtenir des textures et des températures nouvelles. Elles relèvent de la haute cuisine et ne représentent pas la pratique domestique. Ces exemples ne permettent pas de comparer les modes de cuisson courants, comme l'ébullition, la vapeur, le gril ou la friture, ni leurs effets sur le goût et les nutriments."
+    },
+    {
+      "heading": "Des origines débattues",
+      "refs": [
+        "source-d027629e6eff21cd7b0be35d",
+        "source-961d2f5b03d3647ac438107a"
+      ],
+      "text": "Trouver la trace d'un feu ne suffit pas à prouver que l'on y a cuit des aliments : il peut avoir une origine naturelle ou avoir servi à autre chose. C'est pourquoi les spécialistes ne s'accordent pas sur les débuts de la cuisson.\n\nLe site de Wonderwerk, une grotte d'Afrique du Sud, illustre ce désaccord. L'étude de 2016 parue dans Genome Biology and Evolution y voit le plus ancien feu d'origine humaine largement admis, il y a environ 1 million d'années. Un article de la même année, dans Frontiers in Neuroscience, estime au contraire qu'aucun lien clair avec une activité humaine n'y a été décrit. Pour ses auteurs, les données qui relient nettement maîtrise du feu et cuisson ne concernent que les 790 000 dernières années.\n\nUn autre indice concerne une période plus récente. L'étude de Genome Biology and Evolution cite un travail de 2011 sur des grains d'amidon gélatinisés, c'est-à-dire modifiés comme ils le sont à la cuisson, trouvés dans le tartre dentaire de Néandertaliens. Selon elle, ces grains suggèrent que ceux-ci mangeaient déjà des végétaux cuits il y a 50 000 ans. Elle rappelle aussi que, pour certains chercheurs, les premiers Néandertaliens se servaient du feu quand l'occasion se présentait, sans le maîtriser.\n\nLe rôle de la cuisson dans l'évolution humaine est lui aussi débattu. Selon une hypothèse, elle aurait fourni l'énergie nécessaire à un cerveau plus volumineux. L'article de Frontiers in Neuroscience la conteste : l'augmentation du volume cérébral y paraît indépendante des preuves de maîtrise du feu."
+    },
+    {
+      "heading": "Ce que la cuisson change pour l'organisme",
+      "refs": [
+        "source-d027629e6eff21cd7b0be35d",
+        "source-961d2f5b03d3647ac438107a"
+      ],
+      "text": "Plusieurs travaux attribuent à la cuisson un gain d'énergie : les aliments cuits se digèrent mieux et l'organisme dépense moins pour les traiter. Une expérience publiée en 2011, connue ici par les articles qui la citent, concluait en ce sens pour des souris nourries de viande et de tubercules, des organes végétaux de réserve.\n\nCe résultat n'a pas été entièrement confirmé. Les auteurs de l'article paru en 2016 dans Frontiers in Neuroscience ont nourri des souris adultes pendant 4 jours avec de la viande crue ou cuite. Ils n'ont pas observé d'avantage énergétique de la viande cuite. Leur essai ne portait pas sur les tubercules, et ils demandent eux-mêmes d'autres expériences pour savoir ce qu'il en est chez l'être humain.\n\nL'étude de Genome Biology and Evolution, également de 2016, explore une autre piste. Chez des souris, 110 des 112 gènes dont l'activité différait selon la cuisson de la viande étaient plus actifs avec la viande crue, et beaucoup étaient liés à l'immunité. Les auteurs en déduisent que la cuisson a pu réduire l'énergie consacrée aux défenses de l'organisme. Le déclencheur exact de cette réaction reste inconnu. Ces expériences sur l'animal éclairent des mécanismes possibles ; elles ne mesurent pas l'effet d'un repas cuisiné sur la santé humaine."
+    },
+    {
+      "heading": "Apprendre par le geste et par le livre",
+      "refs": [
+        "source-831a83ca481463f5cf2d04cb"
+      ],
+      "text": "La transmission de la cuisine passe par la pratique autant que par l'écrit. L'ouvrage La Table des Français, publié par les Presses universitaires François-Rabelais, l'explique pour la France des XVIe, XVIIe et XVIIIe siècles : de la ménagère au cuisinier d'une maison aristocratique, on apprenait en écoutant, en regardant faire et en travaillant devant les marmites.\n\nLes livres de cuisine de cette période s'adressaient d'abord à des professionnels, comme les maîtres d'hôtel, les cuisiniers de particuliers, les aubergistes, les traiteurs ou les pâtissiers. Écrits en langue courante, ils servaient à se perfectionner, à réussir des repas exceptionnels ou à garder un aide-mémoire, plutôt qu'à enseigner les bases. Ils permettaient aussi aux bons praticiens de transmettre leur expérience et d'établir leur réputation.\n\nUn livre de recettes renseigne donc imparfaitement sur ce que mangeait la population. L'ouvrage signale ainsi que les recettes présentées comme régionales sont rares dans les livres français du XVIIIe siècle : 147 sur 6 700 recensées. Leur version imprimée était souvent parisienne. Pour connaître les cuisines des provinces, l'auteur conseille aux historiens de consulter d'autres sources que les livres aristocratiques et bourgeois."
+    },
+    {
+      "heading": "La réputation de la cuisine française",
+      "refs": [
+        "source-831a83ca481463f5cf2d04cb"
+      ],
+      "text": "Plusieurs cuisines européennes ont été renommées avant ou en même temps que celle de la France. La Table des Français cite la cuisine catalane au début des Temps modernes, les cuisines italiennes au XVIe siècle et, dans une moindre mesure, la cuisine espagnole. Selon cet ouvrage, l'originalité française tient à la durée de sa réputation en Occident, établie depuis le XVIIe siècle, et à la place prise par la table dans la conversation et la culture.\n\nL'imprimerie y a contribué, sans effet immédiat. En 1651 paraît Le Cuisinier françois, de La Varenne, qui ouvre une nouvelle génération d'écrits culinaires. Il est traduit en anglais dès 1653. Le livre imprimé facilite alors la diffusion, l'imitation et l'adaptation des recettes, tout en leur donnant un caractère de norme. Le prestige de la cour royale a également joué, au détriment des cuisines régionales, peu célébrées par les contemporains.\n\nCette réputation est une construction historique. Elle ne permet pas de classer les cuisines du monde selon leur valeur, et l'ouvrage étudie surtout la France et ses voisins européens."
+    },
+    {
+      "heading": "Les renouvellements de la haute cuisine",
+      "refs": [
+        "source-81a7fb8e3ef05fd1cd147d0a"
+      ],
+      "text": "La synthèse de 2019 parue dans Frontiers in Nutrition distingue quatre grandes étapes dans la haute cuisine occidentale depuis la Révolution française. Ce découpage est une interprétation de ses auteurs.\n\nLa première est associée à Antonin Carême, connu pour ses pièces montées, de grands décors faits de pâte, de sucre, de gelées et de cires, qui imitaient les grands monuments de Paris. Il incarne le passage des cuisines privées des puissants à la restauration publique parisienne, et son grand traité sur la cuisine du XIXe siècle date de 1833. La deuxième est celle d'Escoffier, mort en 1935. Il étudie les sauces de façon systématique et en définit cinq essentielles, dont la béchamel et la sauce tomate. Son modèle s'est imposé pendant plus de 80 ans dans les restaurants les plus réputés du monde.\n\nLa troisième étape, la Nouvelle Cuisine, prend son essor en France dans le climat contestataire de mai 1968. Elle défend la vérité, la légèreté, la simplicité et l'imagination, et place la démarche personnelle du cuisinier avant les règles fixées par Escoffier. La quatrième est menée en Espagne par Ferran Adrià. Elle déconstruit les aliments, c'est-à-dire qu'elle en modifie la texture en gardant leur arôme, et fait appel à des ingrédients texturants d'origine industrielle.\n\nLa synthèse relève enfin des tendances visibles en 2019 : cuisines métissées, produits locaux, cuisine végane et influence des réseaux sociaux. Ce récit porte sur des chefs célèbres d'Europe occidentale. Il ne résume ni la cuisine des foyers ni celle des autres continents."
+    },
+    {
+      "heading": "Hygiène des préparations",
+      "refs": [
+        "source-85d64fc7ef9c75b47d1911f5"
+      ],
+      "text": "Un aliment insalubre peut contenir des bactéries, des virus, des parasites, des substances chimiques ou des toxines. Selon l'OMS, les maladies qui en résultent vont de la diarrhée au cancer, et 1 personne sur 9 est tombée malade en 2021 après avoir consommé des aliments insalubres.\n\nLa préparation est un moment important de la prévention, même si l'OMS présente la sécurité des aliments comme une responsabilité partagée, qui ne repose pas sur les seuls consommateurs. L'organisation a élaboré cinq messages, validés en 2001 par un groupe international de scientifiques indépendants. Destinés aux consommateurs comme aux personnes qui manipulent des aliments, ils portent sur la propreté, la séparation du cru et du cuit, une cuisson complète, le maintien des aliments à une température sûre et l'emploi d'une eau sûre. Ces intitulés résument des principes généraux. Ils ne précisent, à eux seuls, ni température ni durée de cuisson."
+    },
+    {
+      "heading": "Le combustible et la fumée",
+      "refs": [
+        "source-9d0b63931ff7b60b76debc89"
+      ],
+      "text": "La manière de chauffer les aliments dépend aussi des ressources disponibles. Selon une fiche de l'OMS, environ 2,1 milliards de personnes cuisinent avec des combustibles solides, comme le bois, le charbon ou les résidus de récolte, ou avec du kérosène, dans des foyers ouverts ou des fourneaux peu efficaces. La plupart sont pauvres et vivent dans des pays à revenu faible ou intermédiaire. L'écart entre villes et campagnes est net : en 2021, 14 % des citadins dépendaient de combustibles et de techniques polluants, contre 49 % de la population rurale mondiale.\n\nLa combustion incomplète libère des particules fines qui pénètrent profondément dans les poumons et passent dans le sang. L'OMS attribue 2,9 millions de décès prématurés par an à cette pollution de l'air domestique. Les femmes et les enfants, qui passent le plus de temps près du foyer, y sont particulièrement exposés. Préparer les repas demande alors aussi plus de temps, car il faut réunir le combustible et utiliser un appareil peu efficace.\n\nL'OMS classe parmi les énergies propres pour la santé, au point d'utilisation, l'électricité, le solaire, le biogaz, le gaz naturel, le gaz de pétrole liquéfié et les combustibles à base d'alcool, ainsi que les fourneaux à biomasse qui respectent ses objectifs d'émission. Cette définition concerne la pollution là où l'on cuisine ; elle ne dit rien, à elle seule, de l'effet de ces énergies sur le climat."
+    }
+  ],
+  "slug": "article-ce5f05226b39a08e10833910",
+  "sources": [
+    {
+      "edition": "PMC6965057 · 2026-12-27 · c7a6d85960244941718975e1ff5c41fbbbaa7575df6bb11f364c8d4366bc1aeb",
+      "id": "source-81a7fb8e3ef05fd1cd147d0a",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC6965057.1/PMC6965057.1.xml",
+      "policy": {
+        "attribution": "Gastronomic Paradigms in Contemporary Western Cuisine: From French Haute Cuisine to Mass Media Gastronomy · PMC6965057 · 2026-12-27 · c7a6d85960244941718975e1ff5c41fbbbaa7575df6bb11f364c8d4366bc1aeb",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Gastronomic Paradigms in Contemporary Western Cuisine: From French Haute Cuisine to Mass Media Gastronomy · PMC6965057 · 2026-12-27 · c7a6d85960244941718975e1ff5c41fbbbaa7575df6bb11f364c8d4366bc1aeb",
+      "url": ""
+    },
+    {
+      "edition": "web-f0d601c60a108754 · 2026-12-27 · 9a398d776bff23f2a679ead4c9f6f3e8ea109a241bdeb06db9cf4bafdb4dacdc",
+      "id": "source-831a83ca481463f5cf2d04cb",
+      "locator": "https://books.openedition.org/pufr/22887?lang=en&mobile=1",
+      "policy": {
+        "attribution": "La table des Français - Chapitre conclusif. L’invention de la cuisine française (XVIIe-XVIIIe siècles) - Presses universitaires François-Rabelais · web-f0d601c60a108754 · 2026-12-27 · 9a398d776bff23f2a679ead4c9f6f3e8ea109a241bdeb06db9cf4bafdb4dacdc",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "La table des Français - Chapitre conclusif. L’invention de la cuisine française (XVIIe-XVIIIe siècles) - Presses universitaires François-Rabelais · web-f0d601c60a108754 · 2026-12-27 · 9a398d776bff23f2a679ead4c9f6f3e8ea109a241bdeb06db9cf4bafdb4dacdc",
+      "url": ""
+    },
+    {
+      "edition": "PMC4842772 · 2026-12-27 · 7713eb46da5e454eab0ff191998ae4288e2c6b4f7189341a5cd1995959c80004",
+      "id": "source-961d2f5b03d3647ac438107a",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC4842772.1/PMC4842772.1.xml",
+      "policy": {
+        "attribution": "Human Brain Expansion during Evolution Is Independent of Fire Control and Cooking · PMC4842772 · 2026-12-27 · 7713eb46da5e454eab0ff191998ae4288e2c6b4f7189341a5cd1995959c80004",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Human Brain Expansion during Evolution Is Independent of Fire Control and Cooking · PMC4842772 · 2026-12-27 · 7713eb46da5e454eab0ff191998ae4288e2c6b4f7189341a5cd1995959c80004",
+      "url": ""
+    },
+    {
+      "edition": "PMC4860691 · 2026-12-27 · 127229f9ef00e5b12312cce1f916920a6088ea569d580e858ea83840854bfdda",
+      "id": "source-d027629e6eff21cd7b0be35d",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC4860691.1/PMC4860691.1.xml",
+      "policy": {
+        "attribution": "Genetic Evidence of Human Adaptation to a Cooked Diet · PMC4860691 · 2026-12-27 · 127229f9ef00e5b12312cce1f916920a6088ea569d580e858ea83840854bfdda",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Genetic Evidence of Human Adaptation to a Cooked Diet · PMC4860691 · 2026-12-27 · 127229f9ef00e5b12312cce1f916920a6088ea569d580e858ea83840854bfdda",
+      "url": ""
+    },
+    {
+      "edition": "web-98caaa078ad2a6ea · 2026-12-27 · 5ca170e425961d1f2c25cd93345a9a4bcdfe7f7886dbd5bb85bafd12c55b9ad7",
+      "id": "source-85d64fc7ef9c75b47d1911f5",
+      "locator": "https://www.who.int/activities/promoting-safe-food-handling/five-key-to-safer-food",
+      "policy": {
+        "attribution": "Five keys to safer food · web-98caaa078ad2a6ea · 2026-12-27 · 5ca170e425961d1f2c25cd93345a9a4bcdfe7f7886dbd5bb85bafd12c55b9ad7",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Five keys to safer food · web-98caaa078ad2a6ea · 2026-12-27 · 5ca170e425961d1f2c25cd93345a9a4bcdfe7f7886dbd5bb85bafd12c55b9ad7",
+      "url": ""
+    },
+    {
+      "edition": "web-a85d268950865084 · 2026-12-27 · 27c3f23ea79c7e59be0134046f8de9b5539b7c0a22790c92e2fccb55a2700942",
+      "id": "source-9d0b63931ff7b60b76debc89",
+      "locator": "https://www.who.int/en/news-room/fact-sheets/detail/household-air-pollution-and-health",
+      "policy": {
+        "attribution": "Household air pollution · web-a85d268950865084 · 2026-12-27 · 27c3f23ea79c7e59be0134046f8de9b5539b7c0a22790c92e2fccb55a2700942",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Household air pollution · web-a85d268950865084 · 2026-12-27 · 27c3f23ea79c7e59be0134046f8de9b5539b7c0a22790c92e2fccb55a2700942",
+      "url": ""
+    }
+  ],
+  "title": "Cuisine",
+  "type": "Article"
+}
