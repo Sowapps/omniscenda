@@ -1,0 +1,20 @@
+{
+  "clinical": false,
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "informatique/outils",
+  "alias": "docker",
+  "filename": "article-c017196467a7d3c37d207199.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "223813c18f53e05f3f49ce3d8b7d6b84f7cba788f2d08902ee18c08acd2dea44",
+    "layout.json": "dd382ed1b5fdfa1b9a432fd36c0a68f9804d37171446bbd25fe6e7165c79f1b5",
+    "record.json": "8706bf4986c1a68f67688ebd767db25b08c6ebdcaed47d154f57e06995b10b73"
+  }
+}

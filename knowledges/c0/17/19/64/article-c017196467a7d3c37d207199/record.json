@@ -1,0 +1,248 @@
+{
+  "allowed": true,
+  "facts": [],
+  "id": "article-c017196467a7d3c37d207199",
+  "kind": "subject",
+  "lang": "fr",
+  "lead": "Docker est une plateforme logicielle, en partie à code source ouvert, qui sert à emballer, à distribuer et à exécuter des applications dans des conteneurs. Un conteneur est un processus isolé qui dispose de ses propres fichiers. Il démarre à partir d'une image, un paquet qui réunit l'application et ce dont elle a besoin pour fonctionner. Présenté au public en mars 2013, Docker a rendu accessibles à de nombreux développeurs des mécanismes d'isolement que Linux offrait déjà. Docker est aussi le nom de l'entreprise qui le développe. Son catalogue public d'images, Docker Hub, en comptait plus de 3,5 millions selon une étude réalisée au début de 2020. Cet article porte sur le logiciel, non sur le métier portuaire du même nom.",
+  "leadRefs": [
+    "source-e2deeda4f3fd1758f174dc7a",
+    "source-f8ad94ad9aeb07468412e603",
+    "source-d581b1596ba1e4b224d7105d",
+    "source-063aa3546a6f4bcf53d5ac88",
+    "source-ad389b7a75ed50ce7fb0a834"
+  ],
+  "policy": {
+    "attribution": "Docker",
+    "export": true,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "relations": [],
+  "revision": 1,
+  "sections": [
+    {
+      "heading": "Images, conteneurs et registres",
+      "refs": [
+        "source-e2deeda4f3fd1758f174dc7a",
+        "source-0dea9c802e5d8bfa4539f43a",
+        "source-063aa3546a6f4bcf53d5ac88"
+      ],
+      "text": "Docker répond à une difficulté courante : un programme dépend d'autres logiciels, de versions précises et de réglages qui varient d'un ordinateur à l'autre. L'image rassemble donc les fichiers du système d'exploitation, l'environnement du langage de programmation, le code, ses dépendances et des réglages, comme la commande à lancer. Une image peut être construite à partir d'un Dockerfile, un script qui décrit sa fabrication.\n\nL'image est formée de couches. Au démarrage, le conteneur les utilise sans les modifier et ajoute par-dessus une mince couche où il peut écrire. Ce que l'application enregistre dans ses propres fichiers va dans cette couche, jamais dans l'image. On peut aussi rendre un dossier de l'ordinateur accessible au conteneur, pour y conserver des données.\n\nLes images se partagent par des registres, des services qui les stockent et permettent de les télécharger. Docker Hub est le registre public de Docker et celui que le logiciel utilise par défaut. D'autres existent, et des entreprises gèrent le leur. La commande « docker run » lance un conteneur et télécharge au besoin l'image manquante.\n\nLe logiciel lui-même comprend plusieurs éléments : en 2015, l'entreprise citait notamment un client, un moteur et un « daemon », c'est-à-dire un programme qui tourne en arrière-plan. Cette énumération ne suffit pas à décrire la répartition exacte des tâches entre eux."
+    },
+    {
+      "heading": "La différence avec une machine virtuelle",
+      "refs": [
+        "source-76831ca57fb9b023aa780ae4",
+        "source-e2deeda4f3fd1758f174dc7a",
+        "source-f8ad94ad9aeb07468412e603",
+        "source-063aa3546a6f4bcf53d5ac88"
+      ],
+      "text": "Une machine virtuelle reproduit un ordinateur complet. Un logiciel appelé hyperviseur découpe les ressources matérielles, et chaque machine virtuelle embarque son propre système d'exploitation. Des conteneurs Linux, eux, partagent un même noyau, la partie centrale du système d'exploitation. Ils sont isolés par des fonctions de Linux, dont les espaces de noms (« namespaces ») et les groupes de contrôle (« cgroups »), qui servent à confiner des processus.\n\nCe partage explique une contrainte : un conteneur Linux a besoin d'un noyau Linux. Sous macOS et Windows, l'application Docker Desktop fait donc fonctionner ces conteneurs dans une petite machine virtuelle Linux qu'elle gère elle-même.\n\nLes deux techniques se combinent souvent. D'après la documentation de Docker, les serveurs loués dans le nuage sont généralement des machines virtuelles, dont chacune exécute de nombreux conteneurs."
+    },
+    {
+      "heading": "Des débuts à la normalisation",
+      "refs": [
+        "source-755752d636b8da1258ffc7a0",
+        "source-f8ad94ad9aeb07468412e603",
+        "source-79fa2ddaede05d34a0a3756f",
+        "source-063aa3546a6f4bcf53d5ac88",
+        "source-6e0c7b5e031038b31f200e68"
+      ],
+      "text": "Solomon Hykes fit connaître Docker le 15 mars 2013, lors d'une courte présentation à PyCon, une conférence consacrée au langage Python. D'après l'encyclopédie collaborative Wikipédia, il l'avait commencé en France comme projet interne de dotCloud, une entreprise dont il était l'un des fondateurs et qui fournissait en ligne une plateforme pour héberger des applications. Lancée en 2011, dotCloud prit le nom de Docker Inc. en 2013 : il s'agit donc de la même société. Un développeur interrogé pour les dix ans du projet salue d'ailleurs le rôle de l'équipe de dotCloud. Ces éléments éclairent l'origine de Docker, mais ne permettent pas de retracer les étapes techniques de son développement avant mars 2013.\n\nDocker n'a pas inventé l'isolement des processus. Dans des témoignages recueillis pour ce dixième anniversaire et publiés par l'entreprise de sécurité Snyk, des praticiens attribuent son succès à sa simplicité : il réunissait la construction des images, leur distribution et leur exécution. Ce sont des souvenirs d'utilisateurs conquis, non une mesure de son adoption.\n\nLe 22 juin 2015, Docker, CoreOS et d'autres acteurs du secteur lancèrent un projet de normes communes, d'abord nommé Open Container Project, puis Open Container Initiative (OCI), sous l'égide de la Fondation Linux. Docker lui donna son format de conteneur et runC, le composant qui exécute les conteneurs. L'entreprise estimait que ce don représentait environ 5 % de son code. Elle annonçait alors plus de 500 millions de téléchargements d'applications fondées sur Docker, un chiffre qu'elle donnait elle-même.\n\nL'OCI maintient trois spécifications : l'une porte sur le format des images, une autre sur l'exécution des conteneurs, la troisième sur la distribution. Elles permettent à des outils d'origines différentes de traiter les mêmes images."
+    },
+    {
+      "heading": "Kubernetes et le recentrage de l'entreprise",
+      "refs": [
+        "source-755752d636b8da1258ffc7a0",
+        "source-f8ad94ad9aeb07468412e603",
+        "source-79fa2ddaede05d34a0a3756f",
+        "source-d581b1596ba1e4b224d7105d",
+        "source-6e0c7b5e031038b31f200e68"
+      ],
+      "text": "Quand une application réunit de nombreux conteneurs répartis sur plusieurs machines, un orchestrateur les coordonne. Swarm, l'outil de Docker, et Kubernetes, un projet dont Google a ouvert le code, remplissent tous deux ce rôle.\n\nQuelques années après la création de l'OCI en 2015, la société Mirantis annonça l'achat de l'activité Docker Enterprise, destinée aux grandes organisations. Dans l'article qu'il consacra ce jour-là à la vente, le média TechCrunch jugeait que le secteur s'était rallié à Kubernetes et que Docker y avait perdu sa place de meneur. D'après lui, Mirantis reprenait environ 300 salariés et quelque 700 nouvelles entreprises clientes. Le prix ne fut pas révélé. Docker déclara se recentrer sur les développeurs, avec Docker Desktop et Docker Hub, et annonça une levée de fonds de 35 millions de dollars. Les deux sociétés disaient vouloir continuer à travailler sur les éléments à code ouvert.\n\nLes premières versions de Kubernetes ne fonctionnaient qu'avec Docker Engine, le moteur de Docker. Comme celui-ci n'applique pas l'interface adoptée ensuite par Kubernetes pour dialoguer avec les moteurs de conteneurs, le projet entretenait un code de liaison, « dockershim ». La version 1.24 de Kubernetes l'a supprimé, car son entretien était devenu lourd.\n\nCette suppression ne rend pas les images Docker inutilisables : selon le projet Kubernetes, celles que produit la commande « docker build » fonctionnent avec tous les moteurs compatibles. Docker reste utilisable sur un poste de travail. Il peut même servir de moteur à Kubernetes grâce à un adaptateur distinct, cri-dockerd, que Mirantis et Docker se sont engagés à maintenir."
+    },
+    {
+      "heading": "Des performances variables selon la tâche",
+      "refs": [
+        "source-76831ca57fb9b023aa780ae4",
+        "source-e2deeda4f3fd1758f174dc7a"
+      ],
+      "text": "Un conteneur passe pour plus léger qu'une machine virtuelle, puisqu'il n'embarque pas de noyau distinct. Une étude diffusée sur arXiv a vérifié cette idée à une époque où ses auteurs jugeaient encore récente la popularité de Docker. Elle comparait, à partir d'un même ordinateur, un conteneur Docker et une machine virtuelle créée avec VMware Workstation 12 Pro.\n\nEn moyenne, le conteneur l'emportait généralement. Sa perte de performance par rapport à l'ordinateur seul restait inférieure à 4 % pour les communications, la latence de calcul, la mémoire et le débit de stockage. Mais elle atteignait jusqu'à 50 % quand les données étaient lues ou écrites octet par octet. Dans ce cas précis, la machine virtuelle perdait peu en écriture. Elle perdait en revanche environ 30 % de débit dans les autres essais sur disque, alors que le conteneur ne ralentissait presque pas avec de gros volumes.\n\nLes auteurs en concluent que l'écart dépend de la ressource sollicitée et du travail demandé. Ils mettent en doute un rapport d'IBM, qui jugeait Docker égal ou supérieur dans tous les cas à KVM, un autre outil de machines virtuelles ; leur propre essai portait toutefois sur VMware, non sur KVM. Leurs chiffres concernent un seul conteneur, un seul produit concurrent et des versions qui datent de cette époque. Ils ne prédisent donc pas le comportement d'une installation actuelle."
+    },
+    {
+      "heading": "Les failles présentes dans les images",
+      "refs": [
+        "source-ad389b7a75ed50ce7fb0a834",
+        "source-e2deeda4f3fd1758f174dc7a"
+      ],
+      "text": "Une image embarque des logiciels tiers, et donc leurs failles éventuelles. Une image construite à partir d'une autre peut aussi hériter de ses défauts : une analyse de 2017, menée par Shu et ses collègues et résumée dans une étude ultérieure, l'avait constaté. Elle comptait en moyenne plus de 180 vulnérabilités par image et relevait que beaucoup n'avaient pas été mises à jour depuis des centaines de jours.\n\nCette étude ultérieure, diffusée sur arXiv, a examiné 2 500 images de Docker Hub au début de 2020. Seules 17,8 % ne présentaient aucune vulnérabilité connue. Elle distingue les images officielles, vérifiées et entretenues par Docker, les images communautaires, que tout le monde peut publier, et celles d'éditeurs tiers contrôlés par Docker, dont certaines sont dites certifiées. Les officielles étaient les moins touchées, mais 45,9 % d'entre elles contenaient au moins une faille grave ou critique. La proportion atteignait 82 % pour les certifiées. Un label ne garantissait donc pas l'absence de défaut.\n\nLe nombre de téléchargements n'était pas non plus un indice : l'étude n'a trouvé aucun lien entre cette popularité et le nombre de failles. Il s'agit d'une photographie à une date donnée, qui ne décrit pas l'état présent du catalogue. Compter les failles d'une image ne dit pas non plus lesquelles sont exploitables, ni si l'isolement entre conteneurs est solide.\n\nLa documentation de Docker rappelle que le nom d'une image n'indique ni son auteur ni son entretien. Elle conseille de partir des contenus signalés comme fiables par un badge."
+    },
+    {
+      "heading": "Un usage dans la recherche",
+      "refs": [
+        "source-0dea9c802e5d8bfa4539f43a",
+        "source-f8ad94ad9aeb07468412e603"
+      ],
+      "text": "Les conteneurs servent notamment aux services web, aux essais automatiques de logiciels et à la recherche. En bio-informatique, installer un outil d'analyse oblige à installer d'abord les logiciels dont il dépend, qui en exigent d'autres à leur tour. Un article publié en 2019 dans la revue Bioinformatics présente ORCA, une image Docker qui réunit des centaines d'outils déjà installés.\n\nSes concepteurs rapportent qu'en 2018, 85 étudiants d'un cours de l'université de Colombie-Britannique ont disposé chacun d'un conteneur isolé, sans avoir à manipuler Docker. Un centre de recherche sur le cancer s'en sert aussi pour accueillir des collaborateurs extérieurs sans leur ouvrir directement ses serveurs de calcul internes, où l'accès aurait pu exposer des données de patients.\n\nChaque version stable de l'image porte un numéro. Un chercheur peut ainsi reprendre une version antérieure pour refaire une analyse. L'inconvénient est la taille : l'image pesait 17 Go. Ce bilan vient des auteurs de l'outil et n'est pas une évaluation indépendante."
+    }
+  ],
+  "slug": "article-c017196467a7d3c37d207199",
+  "sources": [
+    {
+      "edition": "web-e46c093d084451dd · 2026-12-27 · 46d1d9989e3cc856664426139ee9d24291cc789fd4bab20719b069191d6db388",
+      "id": "source-e2deeda4f3fd1758f174dc7a",
+      "locator": "https://docs.docker.com/learn/content/what-is-a-container/",
+      "policy": {
+        "attribution": "What is a container? | Docker Learn · web-e46c093d084451dd · 2026-12-27 · 46d1d9989e3cc856664426139ee9d24291cc789fd4bab20719b069191d6db388",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "What is a container? | Docker Learn · web-e46c093d084451dd · 2026-12-27 · 46d1d9989e3cc856664426139ee9d24291cc789fd4bab20719b069191d6db388",
+      "url": ""
+    },
+    {
+      "edition": "web-c10fe37f59df37f7 · 2026-12-27 · 533e058f305146b445ca4a2d550ef8eaf34166116a6dc895d5aa5311d3f14e95",
+      "id": "source-f8ad94ad9aeb07468412e603",
+      "locator": "https://snyk.io/blog/the-docker-project-turns-10/",
+      "policy": {
+        "attribution": "The Docker project turns 10! Looking back at a decade of containers | Snyk · web-c10fe37f59df37f7 · 2026-12-27 · 533e058f305146b445ca4a2d550ef8eaf34166116a6dc895d5aa5311d3f14e95",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "The Docker project turns 10! Looking back at a decade of containers | Snyk · web-c10fe37f59df37f7 · 2026-12-27 · 533e058f305146b445ca4a2d550ef8eaf34166116a6dc895d5aa5311d3f14e95",
+      "url": ""
+    },
+    {
+      "edition": "web-2b882a5488f23266 · 2026-12-27 · 22c9a1bb87edc77e08718909a0b9681cdb29be02f53949608cc8155549f07e7c",
+      "id": "source-d581b1596ba1e4b224d7105d",
+      "locator": "https://techcrunch.com/2019/11/13/mirantis-acquires-docker-enterprise/",
+      "policy": {
+        "attribution": "Mirantis acquires Docker Enterprise | TechCrunch · web-2b882a5488f23266 · 2026-12-27 · 22c9a1bb87edc77e08718909a0b9681cdb29be02f53949608cc8155549f07e7c",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Mirantis acquires Docker Enterprise | TechCrunch · web-2b882a5488f23266 · 2026-12-27 · 22c9a1bb87edc77e08718909a0b9681cdb29be02f53949608cc8155549f07e7c",
+      "url": ""
+    },
+    {
+      "edition": "web-826164283ef5ccd2 · 2026-12-27 · 58f7730990c496e93949dcc886b52250cf24702b4bd638744d1c58b431532efb",
+      "id": "source-063aa3546a6f4bcf53d5ac88",
+      "locator": "https://www.docker.com/blog/open-container-project-foundation/",
+      "policy": {
+        "attribution": "Docker and Broad Industry Coalition Unite to Create Open Container Project | Docker · web-826164283ef5ccd2 · 2026-12-27 · 58f7730990c496e93949dcc886b52250cf24702b4bd638744d1c58b431532efb",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Docker and Broad Industry Coalition Unite to Create Open Container Project | Docker · web-826164283ef5ccd2 · 2026-12-27 · 58f7730990c496e93949dcc886b52250cf24702b4bd638744d1c58b431532efb",
+      "url": ""
+    },
+    {
+      "edition": "web-c025ecdee709ded4 · 2026-12-27 · 21368b5ec71c4bddb620cdc298c6f1c176019468b2d0cab15c208b91e30ae770",
+      "id": "source-ad389b7a75ed50ce7fb0a834",
+      "locator": "https://ar5iv.labs.arxiv.org/html/2006.02932",
+      "policy": {
+        "attribution": "[2006.02932] Vulnerability Analysis of 2500 Docker Hub Images · web-c025ecdee709ded4 · 2026-12-27 · 21368b5ec71c4bddb620cdc298c6f1c176019468b2d0cab15c208b91e30ae770",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "[2006.02932] Vulnerability Analysis of 2500 Docker Hub Images · web-c025ecdee709ded4 · 2026-12-27 · 21368b5ec71c4bddb620cdc298c6f1c176019468b2d0cab15c208b91e30ae770",
+      "url": ""
+    },
+    {
+      "edition": "PMC6821186 · 2026-12-27 · 3af65577eede3ddd33ad4dd294b39616edf653f1573a7daa8b6f2bd7252a98ac",
+      "id": "source-0dea9c802e5d8bfa4539f43a",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC6821186.1/PMC6821186.1.xml",
+      "policy": {
+        "attribution": "ORCA: a comprehensive bioinformatics container environment for education and research · PMC6821186 · 2026-12-27 · 3af65577eede3ddd33ad4dd294b39616edf653f1573a7daa8b6f2bd7252a98ac",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "ORCA: a comprehensive bioinformatics container environment for education and research · PMC6821186 · 2026-12-27 · 3af65577eede3ddd33ad4dd294b39616edf653f1573a7daa8b6f2bd7252a98ac",
+      "url": ""
+    },
+    {
+      "edition": "web-dd0c8c37b27deb0e · 2026-12-27 · 727841f5c10e8f9d19f2b582fd60c25947a69d35f15f25d99feeb0a822393299",
+      "id": "source-76831ca57fb9b023aa780ae4",
+      "locator": "https://ar5iv.labs.arxiv.org/html/1708.01388",
+      "policy": {
+        "attribution": "[1708.01388] Performance Overhead Comparison between Hypervisor and Container based Virtualization · web-dd0c8c37b27deb0e · 2026-12-27 · 727841f5c10e8f9d19f2b582fd60c25947a69d35f15f25d99feeb0a822393299",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "[1708.01388] Performance Overhead Comparison between Hypervisor and Container based Virtualization · web-dd0c8c37b27deb0e · 2026-12-27 · 727841f5c10e8f9d19f2b582fd60c25947a69d35f15f25d99feeb0a822393299",
+      "url": ""
+    },
+    {
+      "edition": "web-31d070a42ef0699f · 2026-12-27 · 0e2ceaa09ab392aab77fb02c83935b32b217f40fbaf02fed41539177fd88fdbb",
+      "id": "source-755752d636b8da1258ffc7a0",
+      "locator": "https://en.wikipedia.org/wiki/Docker_(software)",
+      "policy": {
+        "attribution": "Docker (software) - Wikipedia · web-31d070a42ef0699f · 2026-12-27 · 0e2ceaa09ab392aab77fb02c83935b32b217f40fbaf02fed41539177fd88fdbb",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Docker (software) - Wikipedia · web-31d070a42ef0699f · 2026-12-27 · 0e2ceaa09ab392aab77fb02c83935b32b217f40fbaf02fed41539177fd88fdbb",
+      "url": ""
+    },
+    {
+      "edition": "web-e9123a6cc88b5d59 · 2026-12-27 · ac1f915cf12a25202190022c7e12036786a0f125c7a36fbfb73b9757be799b7d",
+      "id": "source-79fa2ddaede05d34a0a3756f",
+      "locator": "https://opencontainers.org/about/overview/",
+      "policy": {
+        "attribution": "About the Open Container Initiative - Open Container Initiative · web-e9123a6cc88b5d59 · 2026-12-27 · ac1f915cf12a25202190022c7e12036786a0f125c7a36fbfb73b9757be799b7d",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "About the Open Container Initiative - Open Container Initiative · web-e9123a6cc88b5d59 · 2026-12-27 · ac1f915cf12a25202190022c7e12036786a0f125c7a36fbfb73b9757be799b7d",
+      "url": ""
+    },
+    {
+      "edition": "web-85909169a0b07038 · 2026-12-27 · b1e3a25e3786821c46f8cf5a98fe7577a0b0b87396001de27c328fe1fb86f12e",
+      "id": "source-6e0c7b5e031038b31f200e68",
+      "locator": "https://kubernetes.io/blog/2022/02/17/dockershim-faq/",
+      "policy": {
+        "attribution": "Updated: Dockershim Removal FAQ | Kubernetes · web-85909169a0b07038 · 2026-12-27 · b1e3a25e3786821c46f8cf5a98fe7577a0b0b87396001de27c328fe1fb86f12e",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Updated: Dockershim Removal FAQ | Kubernetes · web-85909169a0b07038 · 2026-12-27 · b1e3a25e3786821c46f8cf5a98fe7577a0b0b87396001de27c328fe1fb86f12e",
+      "url": ""
+    }
+  ],
+  "title": "Docker",
+  "type": "Article"
+}
