@@ -1,6 +1,14 @@
 {
   "texts": {},
-  "refused": {},
+  "refused": {
+    "a1eb520be246aab099bbc31f5a6a1e3fb6a8fe98db13fa428ece0697c4ef8969": [
+      [
+        559,
+        567,
+        "article-594ad6cf947e5dbb2f5dccdb"
+      ]
+    ]
+  },
   "names": {
     "title": "Le 19e amendement et le suffrage féminin aux États-Unis (1920)",
     "proper": true,
