@@ -1,0 +1,50 @@
+{
+  "texts": {
+    "0c4c16fb21a4af38586258e1469f7beb7cfdd9de547fa51b85a5314303d1b140": [
+      [
+        56,
+        81,
+        "article-47e1144063190460f00d1070"
+      ]
+    ],
+    "570f5681032b865ffed1d742dad4f97d4f26c17019436842bb70f83ff601af96": [
+      [
+        1628,
+        1636,
+        "article-5de570dd7ee9a22e97a244f3"
+      ]
+    ]
+  },
+  "refused": {
+    "534ac914b30958e911c4509802881332029cac2ff150a4be175a22459c3d7f1e": [
+      [
+        305,
+        307,
+        "article-47e1144063190460f00d1070"
+      ]
+    ],
+    "f17983f3acb541d1b51bf0623b17544cc6abbf29f014b462427721e2a8062079": [
+      [
+        57,
+        68,
+        "article-fc33e9bd8154afd9e9f6472e"
+      ],
+      [
+        448,
+        462,
+        "article-15a885479a7fa3ed552e7d6b"
+      ]
+    ]
+  },
+  "names": {
+    "title": "Grand modèle de langage",
+    "proper": false,
+    "forms": [
+      "Grand modèle de langage",
+      "LLM",
+      "grands modèles de langage",
+      "grand modèle de langue",
+      "grands modèles de langue"
+    ]
+  }
+}
