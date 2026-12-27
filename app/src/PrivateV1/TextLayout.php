@@ -69,14 +69,15 @@ final class TextLayout
      *
      * @return list<array{string, list<string>}> 'p' with one text, 'ul' with one text per item.
      */
-    public static function blocks(string $text, array $layouts): array
+    public static function blocks(string $text, array $layouts, array $links = []): array
     {
         $text = trim($text);
         if (preg_match_all(self::WORD, $text, $found, PREG_OFFSET_CAPTURE) < 1) {
             return [['p', [$text]]];
         }
         $words = $found[0];
-        $breaks = self::positions($layouts[hash('sha256', $text)] ?? [], count($words));
+        $digest = hash('sha256', $text);
+        $breaks = self::positions($layouts[$digest] ?? [], count($words));
         $blocks = [];
         $start = $words[0][1];
         $kind = 'p';
@@ -88,7 +89,7 @@ final class TextLayout
             if (!$own && $cut === null) {
                 continue;
             }
-            $piece = substr($text, $start, $end - $start);
+            $piece = TextLinks::write(substr($text, $start, $end - $start), $start, $links[$digest] ?? []);
             if ($kind === 'li' && $blocks !== [] && $blocks[array_key_last($blocks)][0] === 'ul') {
                 $blocks[array_key_last($blocks)][1][] = $piece;
             } else {

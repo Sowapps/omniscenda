@@ -11,6 +11,7 @@ from pathlib import Path
 import signal
 import subprocess as sp
 import sys
+import threading
 import time
 
 BIN = Path(__file__).resolve().parent
@@ -23,6 +24,7 @@ RETRY = {"correction-required", "review-pending", "validation-pending", "incompl
 REASONS = {"time-limit": "time limit reached", "token-limit": "token limit reached",
            "no-progress": "the author returned the same text again", "validation-refused": "the validator refused the text"}
 CLIENT = ("OS_MODEL_PROVIDER", "OS_MODEL_NAME")
+DEFAULTS = dict(OS_MODEL_PROVIDER="claude", OS_MODEL_LOGIN="native", OS_MODEL_NAME="opus")
 
 
 class Stop(Exception):
@@ -55,6 +57,10 @@ def lock(path, busy=None):
         yield
 
 
+OURS = set()    # Commands that this process follows. Each one is closed on its own.
+LAUNCH = threading.Lock()  # Held while a command starts, and while what another one left behind is looked for.
+
+
 def adopt():
     """What a killed command leaves behind comes back to this process instead of leaving its sight (PR_SET_CHILD_SUBREAPER)."""
     ctypes.CDLL(None, use_errno=True).prctl(36, 1, 0, 0, 0)
@@ -66,6 +72,18 @@ def born(pid):
         return int(Path(f"/proc/{pid}/stat").read_text().rpartition(")")[2].split()[19])
     except (OSError, IndexError):
         return None
+
+
+def children(pid):
+    found = {}
+    for path in Path("/proc").glob("[0-9]*/stat"):
+        try:
+            fields = path.read_text().rpartition(")")[2].split()
+        except OSError:
+            continue
+        if int(fields[1]) == pid:
+            found[int(path.parent.name)] = fields[19]
+    return found
 
 
 def descendants(pid):
@@ -99,8 +117,11 @@ def end(process, grace):
     if process.poll() is None:
         process.kill()
     process.wait()
-    # Those whose parent died first were adopted here. Nothing older than the command is touched.
-    known |= {pid: start for pid, start in descendants(os.getpid()).items() if since is not None and int(start) >= since}
+    # Those whose parent died first were adopted here. Nothing older than the command is touched, nor another command that is followed.
+    with LAUNCH:
+        for pid, start in children(os.getpid()).items():
+            if since is not None and int(start) >= since and pid not in OURS:
+                known |= {pid: start} | descendants(pid)
     for pid, started in known.items():
         try:
             if Path(f"/proc/{pid}/stat").read_text().rpartition(")")[2].split()[19] == started:
@@ -130,7 +151,12 @@ class StudyRun:
         return self.article.get("group") or ""
 
     def lost(self):
-        """Statements of earlier editions to bring back. The caller that knows them gives a private file."""
+        """Statements of earlier editions to bring back, frozen before the study starts."""
+        recover = self.article.get("recover")
+        if recover:
+            path = self.folder / "recover.json"
+            private(path, recover)
+            return path
         return None
 
     def save(self, **fields):
@@ -266,6 +292,7 @@ class StudyRun:
                 done = self.investigate(home, "agent", *(["--review-original"] if self.article["revision"] else []), "--editorial-budget", str(ROUNDS),
                                         *(["--dossier", self.article["dossier"]] if "dossier" in self.article else
                                           ["--clinical"] if self.clinical() else []), *(["--recover", str(lost)] if lost else []),
+                                        *(["--completion-reason=" + self.article["reason"]] if self.article.get("reason") else []),
                                         "--deadline", str(deadline), "--tokens", str(allowance), "--replace-attempt", "any")
                 study = self.study(home)
                 need(study, "OS refused to start: " + done.stderr.strip()[-300:])

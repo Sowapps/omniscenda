@@ -27,8 +27,7 @@ import knowledge_exchange as exchange
 
 tree = exchange.tree
 CODE = (
-    "bin/knowledge_exchange.py", "bin/catalogue_tree.py", "bin/catalogue_delivery.py",
-    "bin/catalogue_navigation.py", "bin/check-edition.php",
+    *(f"bin/{path.name}" for path in sorted((APP / "bin").glob("*.py"))), "bin/check-edition.php",
     # The reader checks every edition, in its own process, before it is shown.
     *(str(path.relative_to(APP)) for folder in ("src/PrivateV1", "packages/php-service/src")
       for path in sorted((APP / folder).rglob("*.php"))),
@@ -525,6 +524,23 @@ class ExchangeTests(unittest.TestCase):
         self.remote_commit(wire(1, packed(1, entry(1, revision=3, text="Complete", previous=second))))
         self.operation(self.production.receive)
         self.assertEqual(3, exchange.Catalogue(self.production.current()).entries[identity(1)][1]["article"]["revision"])
+
+    def test_a_correction_received_keeps_our_links_on_the_texts_it_left_alone(self):
+        self.connect()
+        article = self.base[1]["article"]
+        lead, body = article["lead"], article["sections"][0]["text"]
+        mark = lambda text: exchange.kept.__globals__["digest"](text)
+        self.operation(self.forge.link, {identity(1): dict(texts={mark(lead): [[0, 4, identity(2)]], mark(body): [[0, 4, identity(3)]]})})
+        self.operation(self.forge.send)
+        # The other side corrected the lead of an edition that it knew without links.
+        row = entry(1, revision=2, text="Original", previous=self.base[1])
+        row["article"]["lead"] = "Another lead."
+        self.remote_commit({f"{address(1)}/links.json": None} | wire(1, packed(1, row)))
+        self.operation(self.forge.send)
+        for side in (self.forge, self.production):
+            self.operation(side.receive)
+            read = exchange.Catalogue(side.current()).dossiers()[identity(1)]
+            self.assertEqual((read.revision, list(read.links["texts"])), (2, [mark(body)]))
 
     def test_a_withdrawal_without_its_proof_hides_nothing(self):
         self.connect()
