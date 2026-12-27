@@ -1,0 +1,35 @@
+{
+  "texts": {
+    "89bfbf5849f84c4a09f7dbf6fe1103a5f51ef92f64562e8ddb64af42ca4afdc1": [
+      [
+        103,
+        112,
+        "article-eee0d6f05eb14b3dc4c7743d"
+      ]
+    ]
+  },
+  "refused": {
+    "63016f86f80505f44b7c0a15783ded5f41c5471be05d70fcfada700a39e9cbc2": [
+      [
+        74,
+        91,
+        "article-21379158fd4b927223a49c24"
+      ]
+    ],
+    "f10e099e412af8326b1b3f7caf826cea044650c5776c1f3400848dfcd53fdef4": [
+      [
+        274,
+        291,
+        "article-21379158fd4b927223a49c24"
+      ]
+    ]
+  },
+  "names": {
+    "title": "Treuil",
+    "proper": false,
+    "forms": [
+      "Treuil",
+      "treuils"
+    ]
+  }
+}
