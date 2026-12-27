@@ -1,7 +1,8 @@
 {
+  "clinical": false,
   "format": 1,
   "origin": "forge",
-  "revision": 3,
+  "revision": 4,
   "group": "astronomie/systeme-solaire",
   "alias": "mercure",
   "filename": "mercure.json",
@@ -10,14 +11,14 @@
     "versions",
     "history"
   ],
-  "status": "to-complete",
+  "status": "published",
   "files": {
-    "history.json": "6c9fd8baf9742e30049fdc3f54ed35234fb6457204aa3c93b9fbf4c96dd862c0",
-    "layout.json": "866ba1f9288105ff854d49f4f71fe6f74d7cb3d9bb5ac81b2c6898779166ac78",
-    "links.json": "1189f0aebde23d92a25a3f2d94a412d0d53cc1e4214bb850f11bce127f9cc7b8",
-    "record.json": "e60eae59a9ed8a3ceaa5523742039e7db0bd5d7a173e7d321e98487eb448dfc4",
+    "history.json": "59d7948497706bd90ecfdefa08cd918be617bf961e2ca3dccfe7507c88f27db7",
+    "layout.json": "5aa116d97ecff3d0399d8741cc90b43c40865b3250de3881b69a8ed4e1f946c8",
+    "links.json": "eac7386dbb6a4053b02aa57adb5c6a8d504fdd9b3aee777568165cce13d94ed1",
+    "record.json": "009b09f2ecdb9491bc89dd292d544e8331852c0b0db90246bc7acb75bc6910ca",
     "revisions/1/record.json": "0a2a6148641eb60e09519593a3c34d8a8c7db3b1749ffc32d6e8adc9f251d72b",
-    "revisions/2/record.json": "3d22be40fcb9549f95c5a676c881a8d8b92d8988fa795180c42b769fe3ecfaee"
-  },
-  "reason": "short"
+    "revisions/2/record.json": "3d22be40fcb9549f95c5a676c881a8d8b92d8988fa795180c42b769fe3ecfaee",
+    "revisions/3/record.json": "e60eae59a9ed8a3ceaa5523742039e7db0bd5d7a173e7d321e98487eb448dfc4"
+  }
 }

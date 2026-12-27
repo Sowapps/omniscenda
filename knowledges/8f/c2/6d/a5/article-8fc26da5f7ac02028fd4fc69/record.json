@@ -15,12 +15,15 @@
   "id": "article-8fc26da5f7ac02028fd4fc69",
   "kind": "subject",
   "lang": "fr",
-  "lead": "Mercure est la plus petite planète du Système solaire et celle dont l’orbite est la plus proche du Soleil. Elle boucle cette orbite en environ 88 jours terrestres. Cette planète rocheuse connaît de forts écarts de température à sa surface.",
+  "lead": "Mercure est la plus petite planète du Système solaire et celle dont l’orbite est la plus proche du Soleil. Elle boucle cette orbite en environ 88 jours terrestres. Cette planète rocheuse connaît de forts écarts de température à sa surface. C’est aussi la planète la plus rapide : elle se déplace à près de 47 kilomètres par seconde et porte le nom du plus véloce des dieux romains. Elle n’a pas de lune. Depuis le 21 novembre 2026, la mission BepiColombo est en orbite autour d’elle.",
   "leadRefs": [
     "source-bfb7de56fbe6d89e8d0dc1d2",
     "source-e000077832a19664d1eee36d",
     "source-5c573800edf8d1c142b8adab",
-    "source-afd3c6d69b7fdf096d19ff18"
+    "source-afd3c6d69b7fdf096d19ff18",
+    "source-980ccc9f2f016f4a4d8aa6b2",
+    "source-93de873949e7487ca01641d4",
+    "source-76da02256116b926336bf6b9"
   ],
   "policy": {
     "attribution": "Mercure",
@@ -43,7 +46,7 @@
       "target": "article-73f6587bf3db0c986127be53"
     }
   ],
-  "revision": 3,
+  "revision": 4,
   "sections": [
     {
       "heading": "Taille et forme",
@@ -105,6 +108,51 @@
         "source-e99aa922cc77384168b75933"
       ],
       "text": "Mariner 10 a survolé Mercure à trois reprises en 1974 et 1975 et a révélé l’existence de son champ magnétique. MESSENGER a ensuite étudié la planète depuis son orbite, de 2011 à 2015. Son orbite très allongée l’amenait au plus près de la planète à proximité du pôle Nord, ce qui limitait les observations à basse altitude au sud. La mission conjointe de l’Agence spatiale européenne et de l’Agence japonaise d’exploration aérospatiale, BepiColombo, associe deux engins destinés à étudier la planète et son environnement magnétique. D’après l’équipe de SERENA, les capteurs PICAM et MIPA ont mesuré des ions, des particules chargées, le long d’une trajectoire qui a traversé, à basse altitude dans l’hémisphère Sud, une partie jusque-là non sondée de la magnétosphère interne de Mercure."
+    },
+    {
+      "heading": "Distance au Soleil et températures",
+      "refs": [
+        "source-7ab556cc7440ad4f2dfd0787",
+        "source-70d42a2f5d1ca6f907f2695a",
+        "source-980ccc9f2f016f4a4d8aa6b2"
+      ],
+      "text": "L’orbite de Mercure est nettement allongée. La planète passe à 46,0 millions de kilomètres du Soleil au point le plus proche, le périhélie, et s’en éloigne jusqu’à 69,8 millions de kilomètres au point opposé, l’aphélie. Son excentricité, qui mesure l’écart entre l’orbite et un cercle parfait, vaut 0,2056, contre 0,0167 pour la Terre.\n\nCette proximité se traduit par un éclairement intense : la fiche de la NASA donne 9 082,7 watts par mètre carré, contre 1 361,0 pour la Terre. Le jour, la surface peut atteindre 430 °C. La nuit, elle peut descendre jusqu’à −180 °C, car aucune atmosphère notable ne retient la chaleur. Ce sont des extrêmes, et non des températures présentes partout. Mercure n’est d’ailleurs pas la planète la plus chaude : c’est Vénus, plus éloignée du Soleil mais entourée d’une atmosphère dense.\n\nLa lenteur de la rotation étire aussi le cycle du jour et de la nuit, qui dure 176 jours terrestres, soit environ deux révolutions autour du Soleil. Près du périhélie, la planète avance si vite sur son orbite que le Soleil a, dans certaines régions, une course étrange : il se lève brièvement, se couche, puis se lève de nouveau. Ailleurs, le même phénomène se produit en sens inverse au coucher."
+    },
+    {
+      "heading": "Avance du périhélie et relativité",
+      "refs": [
+        "source-7ab556cc7440ad4f2dfd0787"
+      ],
+      "text": "L’orbite de Mercure ne se referme pas exactement sur elle-même : son périhélie se décale peu à peu autour du Soleil. Vu de la Terre, ce décalage atteint environ 5 599 secondes d’arc par siècle, soit moins de deux degrés. L’essentiel n’est pas propre à Mercure : il vient du lent changement d’orientation de l’axe de la Terre, d’où l’on observe. L’attraction des autres planètes explique une grande partie du reste.\n\nIl subsistait pourtant, au XIXe siècle, un écart d’environ 43 secondes d’arc par siècle que la théorie de Newton n’expliquait pas. On a envisagé de modifier légèrement la loi de la gravitation. On a aussi supposé l’existence d’un astre inconnu, baptisé Vulcain, mais aucun candidat n’a été découvert.\n\nLa solution est venue de la relativité générale d’Einstein, qui décrit autrement la gravitation. Appliquée à l’influence du Soleil, elle rend compte de ces 43 secondes d’arc. L’anomalie était connue avant la théorie : il s’agissait donc d’expliquer un fait déjà observé, et non de prédire un phénomène nouveau. Selon un article pédagogique diffusé sur arXiv, ce succès a joué un rôle important dans l’acceptation de la relativité générale."
+    },
+    {
+      "heading": "Composition et origine",
+      "refs": [
+        "source-70d42a2f5d1ca6f907f2695a",
+        "source-93de873949e7487ca01641d4",
+        "source-e9a2a162400c13851713d53b",
+        "source-980ccc9f2f016f4a4d8aa6b2",
+        "source-0e3e576699cf0c657679e81d",
+        "source-12d23bd8b5d9977d9930d3cf"
+      ],
+      "text": "Mercure a une masse volumique moyenne de 5 429 kilogrammes par mètre cube, proche de celle de la Terre, qui est de 5 513, alors qu’elle est bien plus petite. Cette valeur élevée va de pair avec un grand noyau riche en fer. La surface, au contraire, contient relativement peu de fer et beaucoup de soufre par rapport aux autres planètes rocheuses.\n\nMESSENGER y a découvert des milliers de petites dépressions peu profondes, larges d’environ 1,6 kilomètre au plus. Leur aspect frais suggère que la surface évolue encore : des matériaux volatils, mis au jour par des impacts, s’y vaporiseraient en laissant des creux. La nature de ces matériaux est débattue. Une étude de 2016, présentée la même année par la revue Eos, a relevé dans deux cratères des signatures, dans la lumière réfléchie par la surface, compatibles avec du sulfure de magnésium, un composé de soufre, et peut-être avec du sulfure de calcium.\n\nLa planète s’est formée il y a environ 4,5 milliards d’années, mais l’origine de sa forte proportion de fer n’est pas établie. Selon une famille d’hypothèses, elle aurait perdu une grande partie de son manteau rocheux, soit par évaporation, soit sous l’effet de collisions. Selon une autre, le tri aurait eu lieu pendant sa formation : freinées par le nuage de gaz et de poussière qui entourait le jeune Soleil, les particules les plus légères n’auraient pas été incorporées à la planète.\n\nUne étude par simulations numériques, intitulée « Forming Mercury by Giant Impacts » et diffusée sur arXiv avant l’arrivée de BepiColombo autour de Mercure, a examiné la piste des collisions. Elle a comparé trois possibilités : un impact géant unique, une collision après laquelle les deux corps se séparent et poursuivent leur route, et une série d’impacts. Chacune peut reproduire la proportion actuelle de fer, mais les deux premières exigent des conditions très particulières. Plusieurs collisions, moins énergétiques chacune, pourraient mieux préserver les éléments volatils. Ces calculs montrent ce qui est possible ; ils n’établissent pas ce qui s’est réellement passé. Les observations de BepiColombo doivent aider à mettre ces hypothèses à l’épreuve."
+    },
+    {
+      "heading": "Observation depuis la Terre",
+      "refs": [
+        "source-93de873949e7487ca01641d4",
+        "source-12d23bd8b5d9977d9930d3cf",
+        "source-5c210ca88ec49cd1ad728298"
+      ],
+      "text": "Mercure est visible à l’œil nu, mais elle ne s’écarte jamais de plus de 28 degrés du Soleil dans notre ciel et se perd souvent dans son éclat. On la cherche donc au crépuscule, peu après le coucher du Soleil ou peu avant son lever, selon le côté où elle se trouve, et non au milieu de la nuit. Il faut attendre que le Soleil soit sous l’horizon : pointer un instrument vers cette région du ciel en plein jour fait courir un risque extrême aux yeux si le Soleil n’est pas masqué.\n\nIl arrive aussi qu’elle passe exactement entre la Terre et le Soleil. Elle apparaît alors comme un petit point noir qui traverse le disque solaire : c’est un passage, ou transit. Seules Mercure et Vénus, dont les orbites sont intérieures à celle de la Terre, peuvent se présenter ainsi. Le site Timeanddate compte 27 passages de Mercure de 2000 à 2199. Au cours de ce siècle, ils tombent en mai ou en novembre, ceux de novembre étant environ deux fois plus fréquents. Le 7 novembre 1631, l’astronome français Pierre Gassendi a pu observer un passage que Johannes Kepler avait prédit avant sa mort.\n\nMercure est trop petite et trop lointaine pour que l’on suive un passage sans instrument. Il faut une lunette, un télescope ou des jumelles munis d’un filtre solaire adapté : regarder le Soleil sans protection peut blesser gravement les yeux et même rendre aveugle."
+    },
+    {
+      "heading": "Arrivée de BepiColombo",
+      "refs": [
+        "source-76da02256116b926336bf6b9",
+        "source-cecf19ec48a691a08b56de99"
+      ],
+      "text": "Après près de huit ans de voyage, BepiColombo est entrée en orbite autour de Mercure le 21 novembre 2026. D’après l’Agence spatiale européenne, c’était la première fois qu’un engin se plaçait autour d’une autre planète par une « capture à faible stabilité ». Cette technique consiste à arriver moins vite que ne le font d’ordinaire les missions planétaires ; elle n’avait servi qu’à certains engins envoyés vers la Lune.\n\nLa première orbite durait 75 heures, au lieu des 58 heures prévues. L’agence a adapté la suite des manœuvres et indiqué que cet écart n’empêcherait pas d’atteindre l’orbite scientifique prévue pour l’engin européen.\n\nLa séparation des deux engins, programmée pour les 9 et 10 décembre 2026, a été confirmée par les données reçues au sol. L’engin européen, MPO, est l’orbiteur consacré à la planète ; l’engin japonais, Mio, est l’orbiteur consacré à la magnétosphère. C’est la première mission à placer deux engins en même temps autour de Mercure.\n\nUn incident reste toutefois à éclaircir. Le 16 décembre, MPO devait larguer le pare-soleil qui avait protégé Mio pendant le voyage. Les premières données semblaient confirmer ce largage, mais, dans les heures suivantes, l’analyse d’indices indirects a conduit l’équipe à conclure que le pare-soleil était toujours attaché. L’agence indique que l’engin est en sécurité et prêt pour les prochaines étapes prévues. Elle cherche encore à comprendre ce qui s’est passé, doit définir la marche à suivre et promet un nouveau point au plus tard à la mi-janvier.\n\nLe calendrier de la mission fixe à avril 2027 le début de la phase scientifique. L’effet éventuel de l’incident sur cette suite n’est pas encore connu, et l’arrivée elle-même ne constitue pas un bilan scientifique de la mission en orbite."
     }
   ],
   "slug": "article-8fc26da5f7ac02028fd4fc69",
@@ -243,6 +291,156 @@
       },
       "title": "SERENA: Particle Instrument Suite for Determining the Sun-Mercury Interaction from BepiColombo · PMC7803725 · 2026-12-26 · d8cbd82f95138fa3b71879ecfc49a927fa42c6923658bfe70e250933e8749f4d",
       "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC7803725.1/PMC7803725.1.xml"
+    },
+    {
+      "edition": "web-7c0d3db0309a8562 · 2026-12-27 · b873cdd8fd55a72e6ec8c3c15e1fbf485333b5a702a053764eaed4dc00c694c2",
+      "id": "source-980ccc9f2f016f4a4d8aa6b2",
+      "locator": "https://science.nasa.gov/mercury/facts/",
+      "policy": {
+        "attribution": "Mercury: Facts · web-7c0d3db0309a8562 · 2026-12-27 · b873cdd8fd55a72e6ec8c3c15e1fbf485333b5a702a053764eaed4dc00c694c2",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Mercury: Facts · web-7c0d3db0309a8562 · 2026-12-27 · b873cdd8fd55a72e6ec8c3c15e1fbf485333b5a702a053764eaed4dc00c694c2",
+      "url": "https://science.nasa.gov/mercury/facts/"
+    },
+    {
+      "edition": "web-1b112f75b68b5680 · 2026-12-27 · 0a2ca5118db10e92058e2c0f9a0e8fcf645e859b9c961d01887a24cce02fa5f8",
+      "id": "source-93de873949e7487ca01641d4",
+      "locator": "https://lco.global/spacebook/solar-system/mercury/",
+      "policy": {
+        "attribution": "Mercury - Las Cumbres Observatory · web-1b112f75b68b5680 · 2026-12-27 · 0a2ca5118db10e92058e2c0f9a0e8fcf645e859b9c961d01887a24cce02fa5f8",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Mercury - Las Cumbres Observatory · web-1b112f75b68b5680 · 2026-12-27 · 0a2ca5118db10e92058e2c0f9a0e8fcf645e859b9c961d01887a24cce02fa5f8",
+      "url": "https://lco.global/spacebook/solar-system/mercury/"
+    },
+    {
+      "edition": "web-921677deca78067a · 2026-12-27 · 37b0f707decbf9165ed56bff488aed02fcbddb1edbbae87e34af2207e3c35a2a",
+      "id": "source-76da02256116b926336bf6b9",
+      "locator": "https://www.esa.int/articles/about-us/directorates/science/bepicolombo/latest-updates-bepicolombo-s-arrival-at-mercury",
+      "policy": {
+        "attribution": "Latest updates: BepiColombo's arrival at Mercury · web-921677deca78067a · 2026-12-27 · 37b0f707decbf9165ed56bff488aed02fcbddb1edbbae87e34af2207e3c35a2a",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Latest updates: BepiColombo's arrival at Mercury · web-921677deca78067a · 2026-12-27 · 37b0f707decbf9165ed56bff488aed02fcbddb1edbbae87e34af2207e3c35a2a",
+      "url": "https://www.esa.int/articles/about-us/directorates/science/bepicolombo/latest-updates-bepicolombo-s-arrival-at-mercury"
+    },
+    {
+      "edition": "web-313b4400a9371807 · 2026-12-27 · 3671198bba25b736d188ea333e4d8b9bff852e316ebf2b0c6845818dd8d9d616",
+      "id": "source-7ab556cc7440ad4f2dfd0787",
+      "locator": "https://ar5iv.labs.arxiv.org/html/2402.04643",
+      "policy": {
+        "attribution": "[2402.04643] The advance of Mercury’s perihelion · web-313b4400a9371807 · 2026-12-27 · 3671198bba25b736d188ea333e4d8b9bff852e316ebf2b0c6845818dd8d9d616",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "[2402.04643] The advance of Mercury’s perihelion · web-313b4400a9371807 · 2026-12-27 · 3671198bba25b736d188ea333e4d8b9bff852e316ebf2b0c6845818dd8d9d616",
+      "url": "https://ar5iv.labs.arxiv.org/html/2402.04643"
+    },
+    {
+      "edition": "web-fceff3ba42590ca6 · 2026-12-27 · 170d9f2d2ba7f7ae322c68d473ccb0b35ab94f4b4aca197bf74fe3b7e4e10f3f",
+      "id": "source-70d42a2f5d1ca6f907f2695a",
+      "locator": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/mercuryfact.html?level=1",
+      "policy": {
+        "attribution": "Mercury Fact Sheet · web-fceff3ba42590ca6 · 2026-12-27 · 170d9f2d2ba7f7ae322c68d473ccb0b35ab94f4b4aca197bf74fe3b7e4e10f3f",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Mercury Fact Sheet · web-fceff3ba42590ca6 · 2026-12-27 · 170d9f2d2ba7f7ae322c68d473ccb0b35ab94f4b4aca197bf74fe3b7e4e10f3f",
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/mercuryfact.html?level=1"
+    },
+    {
+      "edition": "web-bb2409f670ba2700 · 2026-12-27 · fc69371f92d4164a8cc5d18c7920a6997afb1aa793876a57dc41c6a41d6a945d",
+      "id": "source-e9a2a162400c13851713d53b",
+      "locator": "https://eos.org/research-spotlights/demystifying-mercury-hollows",
+      "policy": {
+        "attribution": "Demystifying Mercury \"Hollows\" - Eos · web-bb2409f670ba2700 · 2026-12-27 · fc69371f92d4164a8cc5d18c7920a6997afb1aa793876a57dc41c6a41d6a945d",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Demystifying Mercury \"Hollows\" - Eos · web-bb2409f670ba2700 · 2026-12-27 · fc69371f92d4164a8cc5d18c7920a6997afb1aa793876a57dc41c6a41d6a945d",
+      "url": "https://eos.org/research-spotlights/demystifying-mercury-hollows"
+    },
+    {
+      "edition": "web-5f78c8c2b1ee40cd · 2026-12-27 · e1d67b731fcd9774ff19e10a376ea2f5c65a14935e008f424a1543ab0baa033a",
+      "id": "source-0e3e576699cf0c657679e81d",
+      "locator": "https://ar5iv.labs.arxiv.org/html/1808.02448",
+      "policy": {
+        "attribution": "[1808.02448] Forming Mercury by Giant Impacts · web-5f78c8c2b1ee40cd · 2026-12-27 · e1d67b731fcd9774ff19e10a376ea2f5c65a14935e008f424a1543ab0baa033a",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "[1808.02448] Forming Mercury by Giant Impacts · web-5f78c8c2b1ee40cd · 2026-12-27 · e1d67b731fcd9774ff19e10a376ea2f5c65a14935e008f424a1543ab0baa033a",
+      "url": "https://ar5iv.labs.arxiv.org/html/1808.02448"
+    },
+    {
+      "edition": "web-d4d94472f4e1dc44 · 2026-12-27 · 5b9d58de34d6bef7b57e2140aa9a4502bcaa0e68b6c67f9e27ad867fa499ec7c",
+      "id": "source-12d23bd8b5d9977d9930d3cf",
+      "locator": "https://en.wikipedia.org/wiki/Mercury_(planet)",
+      "policy": {
+        "attribution": "Mercury (planet) - Wikipedia · web-d4d94472f4e1dc44 · 2026-12-27 · 5b9d58de34d6bef7b57e2140aa9a4502bcaa0e68b6c67f9e27ad867fa499ec7c",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Mercury (planet) - Wikipedia · web-d4d94472f4e1dc44 · 2026-12-27 · 5b9d58de34d6bef7b57e2140aa9a4502bcaa0e68b6c67f9e27ad867fa499ec7c",
+      "url": "https://en.wikipedia.org/wiki/Mercury_(planet)"
+    },
+    {
+      "edition": "web-f14cac82b1356bea · 2026-12-27 · df29653d6dc8380a023e5a0994591807a15086a59b0281c159593366a9bbb615",
+      "id": "source-5c210ca88ec49cd1ad728298",
+      "locator": "https://www.timeanddate.com/eclipse/mercury-transit.html",
+      "policy": {
+        "attribution": "Mercury Transit · web-f14cac82b1356bea · 2026-12-27 · df29653d6dc8380a023e5a0994591807a15086a59b0281c159593366a9bbb615",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Mercury Transit · web-f14cac82b1356bea · 2026-12-27 · df29653d6dc8380a023e5a0994591807a15086a59b0281c159593366a9bbb615",
+      "url": "https://www.timeanddate.com/eclipse/mercury-transit.html"
+    },
+    {
+      "edition": "web-51e0364dfe7fc4fa · 2026-12-27 · 1d577c0bb234e56a3f6108ce8abc1e07401d2c67d48d4afbda15a837d8fa1795",
+      "id": "source-cecf19ec48a691a08b56de99",
+      "locator": "https://en.wikipedia.org/wiki/BepiColombo",
+      "policy": {
+        "attribution": "BepiColombo - Wikipedia · web-51e0364dfe7fc4fa · 2026-12-27 · 1d577c0bb234e56a3f6108ce8abc1e07401d2c67d48d4afbda15a837d8fa1795",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "BepiColombo - Wikipedia · web-51e0364dfe7fc4fa · 2026-12-27 · 1d577c0bb234e56a3f6108ce8abc1e07401d2c67d48d4afbda15a837d8fa1795",
+      "url": "https://en.wikipedia.org/wiki/BepiColombo"
     }
   ],
   "title": "Mercure",
