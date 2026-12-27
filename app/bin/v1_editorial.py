@@ -875,7 +875,7 @@ def exhausted(study, dispatches, *, first=False, reading=False):
     if getattr(study, "tokens", None) is not None:
         ledger = state.get("editorial", dict(steps=[]))
         later = [volume(t) for s in ledger["steps"] + ledger.get("retired", []) for t in s["turns"]]
-        used = sum(map(volume, state["turns"])) + sum(later)
+        used = sum(map(volume, state["turns"])) + sum(later) + (volume(state["scout"]) if state.get("scout") else 0)
         # A first text explores and costs far more than an opinion or a correction. It only predicts its own repair.
         similar = [volume(t) for s in ledger["steps"] + ledger.get("retired", []) if first or s.get("rejection") not in research.FIRST
                    for t in s["turns"]]

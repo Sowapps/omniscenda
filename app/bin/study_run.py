@@ -177,6 +177,7 @@ class StudyRun:
             study = self.study(Path(home)) if Path(home).exists() else None
             if study:
                 ledger = study.get("editorial", {})
+                yield from [study["scout"]] if study.get("scout") else []
                 yield from study["turns"]
                 for bucket in ("steps", "retired"):
                     for step in ledger.get(bucket, []):
@@ -322,7 +323,7 @@ class StudyRun:
         if not study:
             return []
         ledger = study.get("editorial", {})
-        return study["turns"] + [t for b in ("steps", "retired") for s in ledger.get(b, []) for t in s["turns"]]
+        return ([study["scout"]] if study.get("scout") else []) + study["turns"] + [t for b in ("steps", "retired") for s in ledger.get(b, []) for t in s["turns"]]
 
     def clinical(self):
         return bool(self.article.get("clinical")) or self.group().startswith("medecine/")
