@@ -30,7 +30,7 @@ The roles are separate calls. None receives the opinion of another one as an ins
 ## Rules
 
 - A question already answered by the published knowledges starts no writing. A detail that the reader did not ask is no point, and a point left aside by the answer is asked again before any writing.
-- A point enters the queue of titles with a neutral subject, a neutral point to cover and nothing else. The words of the question, its author and its request stay in the private store. They reach neither a knowledge, nor the shared branch, nor a command, nor a search on the Web. A text that repeats the question is asked again in neutral words, then refused.
+- A point enters the queue of titles with a neutral subject, a neutral point to cover and nothing else. The words of the question, its author and its request stay in the private store. They reach neither a knowledge, nor the shared branch, nor a command, nor a search on the Web. A text that repeats the question, however short, is asked again in neutral words, then refused. Naming its subject is allowed.
 - A missing knowledge is written whole. The point is one thing that it must cover, never its limit. An incomplete one goes through the ordinary completion.
 - A subject already waiting under this name is joined, never written nor paid twice. When a person asked it for another subject, the answer says what is missing.
 - Three writings at most start alone, creations and completions together. Beyond, the list is shown and a person chooses.

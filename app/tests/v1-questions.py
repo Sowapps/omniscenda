@@ -233,8 +233,12 @@ class Questions(unittest.TestCase):
         with closing(connect(self.home, readonly=True)) as db:
             rows = [text for (text,) in db.execute("SELECT content FROM records WHERE kind=?", (v1_titles.KIND,))]
         self.assertEqual((len(rows), "Paul" in rows[0]), (1, False))
-        for text, wrong in (("La différence entre TCP et UDP.", False), ("Quelle est la différence entre TCP et UDP", True)):
-            self.assertEqual(questions.copied(text, "Quelle est la différence entre TCP et UDP ?"), wrong)
+        for text, words, wrong in (("La différence entre TCP et UDP.", "Quelle est la différence entre TCP et UDP ?", False),
+                                   ("Quelle est la différence entre TCP et UDP", "Quelle est la différence entre TCP et UDP ?", True),
+                                   ("On demande où dort Xelvar.", "Où dort Xelvar ?", True), ("Le sommeil de Xelvar.", "Où dort Xelvar ?", False),
+                                   ("Le thé vert est une boisson.", "Le thé vert ?", False), ("Pourquoi Paul", "Pourquoi Paul ?", True)):
+            with self.subTest(text=text):
+                self.assertEqual(questions.copied(text, words), wrong)
 
     def test_a_knowledge_withdrawn_between_two_readings_blocks_nothing(self):
         key = self.ask()

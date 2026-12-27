@@ -323,7 +323,7 @@ export async function render(ui) {
       }, 10000);
     }
     const choiceGroups = new Map();
-    for (const choice of submissionClosed("A22") || row.question?.answer ? [] : row.choices || []) {
+    for (const choice of submissionClosed("A22") || row.question?.status === "answered" ? [] : row.choices || []) {
       if (!choiceGroups.has(choice.question)) {
         const group = el("fieldset", {}, el("legend", {}, choice.query));
         choiceGroups.set(choice.question, group);

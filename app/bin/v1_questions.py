@@ -14,6 +14,7 @@ from v1_subjects import INTEGER, UNTRUSTED, bare, sentence
 import v1_titles as titles
 
 KIND = "question"
+ASKING = frozenset("ou quand qui que quoi comment pourquoi combien quel quelle quels quelles est peut faut where when who whom whose what which why how is are does do can".split())
 ALONE = 3         # Writings that one question starts without a choice.
 POINTS = 6        # Points of one question.
 NEAR = 8          # Knowledges shown to the documentalist.
@@ -206,7 +207,8 @@ def copied(text, question):
         return re.findall(r"\w+", "".join(c for c in unicodedata.normalize("NFKD", value.casefold()) if not unicodedata.combining(c)))
     said, asked = f" {' '.join(flat(text))} ", flat(question)
     size = min(8, len(asked))
-    return size > 3 and any(f" {' '.join(asked[n:n + size])} " in said for n in range(len(asked) - size + 1))
+    # « Thé vert » or « Le thé vert ? » only names a subject, which a title must do. « Où dort Paul ? » is a question, however short.
+    return (size > 3 or size > 1 and not ASKING.isdisjoint(asked)) and any(f" {' '.join(asked[n:n + size])} " in said for n in range(len(asked) - size + 1))
 
 
 def neutral(text, question):
