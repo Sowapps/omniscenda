@@ -1,0 +1,189 @@
+{
+  "allowed": true,
+  "facts": [],
+  "id": "article-f6f890c36eca8f49325f6ff4",
+  "kind": "subject",
+  "lang": "fr",
+  "lead": "SQL est un langage informatique destiné aux bases de données relationnelles, c'est-à-dire aux ensembles de données organisés en relations, que l'on peut se représenter comme des tableaux faits de lignes et de colonnes. Il sert à formuler des requêtes, des demandes adressées au logiciel qui gère la base, pour lire des données, en ajouter, les modifier ou les supprimer. Sa définition officielle est une norme internationale, ISO/IEC 9075, intitulée « Database Language SQL » et révisée de temps à autre. Les logiciels qui l'emploient s'en écartent toutefois sur certains points. Le langage se distingue aussi par sa façon de traiter les informations absentes, qui peut donner des résultats inattendus.",
+  "leadRefs": [
+    "source-becdda43d444b182897a88e7",
+    "source-0e67d9386d15b6c6ca33f5c2",
+    "source-d4a432c7fddec412ffee2411"
+  ],
+  "policy": {
+    "attribution": "SQL",
+    "export": true,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "relations": [],
+  "revision": 1,
+  "sections": [
+    {
+      "heading": "Principe des requêtes",
+      "refs": [
+        "source-d4a432c7fddec412ffee2411",
+        "source-0e67d9386d15b6c6ca33f5c2"
+      ],
+      "text": "Une requête SQL porte sur une ou plusieurs relations. Chacune possède des champs, qui correspondent aux colonnes d'un tableau, et contient des enregistrements, qui en sont les lignes. Une requête simple désigne une relation et peut y ajouter une condition : seuls les enregistrements pour lesquels la condition est vraie figurent alors dans le résultat. Dans un fichier de clients, on peut ainsi demander les fiches qui portent un certain nom.\n\nSelon les droits accordés, les instructions permettent aussi d'insérer, de mettre à jour ou d'effacer des données, et parfois d'administrer la base. Des vues peuvent limiter ce qu'un compte est autorisé à consulter.\n\nLe langage s'appuie sur la théorie des bases relationnelles, sans la suivre exactement. Cette théorie s'est surtout développée autour de l'algèbre relationnelle, un système d'opérations mathématiques sur les relations qui ne prévoit pas de valeur absente. SQL, lui, en admet. Il raisonne en outre sur des multiensembles, des collections où un même élément peut figurer plusieurs fois, alors qu'un ensemble mathématique ordinaire ne compte chaque élément qu'une fois."
+    },
+    {
+      "heading": "Origines autour de System R",
+      "refs": [
+        "source-0e6a331621d795a99df59c0c",
+        "source-3c6ca7c97699bac52054a418",
+        "source-41d4a172b808f54d4f335d93"
+      ],
+      "text": "SQL est né chez IBM. En 1970, Edgar F. Codd, mathématicien dans un laboratoire californien de l'entreprise, publie l'idée d'une base de données organisée en relations. Pour la mettre à l'épreuve, une équipe entreprend en 1973 un système en vraie grandeur, System R. Selon IBM, Don Chamberlin et Raymond Boyce en font partie et sont les coinventeurs du langage.\n\nChamberlin a raconté cette naissance le 29 mai 1995, à Asilomar, lors d'une réunion de personnes ayant travaillé sur System R et sur ses dérivés, parmi lesquels SQL/DS, DB2 et R*. Le groupe partait d'un langage antérieur, SQUARE, impossible à saisir au clavier à cause de ses indices. Il en a repris les idées avec des mots-clés anglais, plus faciles à taper. Le résultat s'appelle d'abord SEQUEL, pour « Structured English Query Language », soit « langage de requête structuré en anglais ». Il s'enrichit ensuite de fonctions étrangères à SQUARE, comme le regroupement de lignes.\n\nChamberlin situe en 1974 deux articles écrits avec Boyce sur ce langage. L'un paraît dans les actes d'un colloque tenu en mai 1974. L'autre est refusé par un congrès ; les notes de la transcription le rattachent à un rapport de recherche d'IBM daté de décembre 1973. Ces dates sont celles de textes sur le langage : elles ne fixent pas l'année exacte de sa conception.\n\nLe nom change plus tard, à la suite d'une réclamation juridique. Une entreprise britannique, que Chamberlin croit être le constructeur d'avions Hawker Siddeley, affirmait que SEQUEL était sa marque déposée. Chamberlin pense avoir lui-même retiré les voyelles pour obtenir SQL, sur le modèle d'autres noms de langages en trois lettres, comme APL.\n\nLa transcription de la réunion se présente comme un récit informel, mais de première main. Elle aborde aussi les débuts d'autres systèmes relationnels, conçus chez IBM ou ailleurs. Recueillie après coup, puis corrigée par les intervenants, elle exprime le souvenir des participants, et non le point de vue d'un observateur extérieur."
+    },
+    {
+      "heading": "Une norme en évolution",
+      "refs": [
+        "source-e6c9b26edd5c3a3179c73464",
+        "source-becdda43d444b182897a88e7"
+      ],
+      "text": "Selon l'encyclopédie Wikipédia, SQL est devenu en 1986 une norme de l'ANSI, l'organisme américain de normalisation, puis en 1987 une norme de l'ISO, l'Organisation internationale de normalisation. Une révision mineure a suivi en 1989.\n\nLa documentation de PostgreSQL, un système de gestion de bases de données, retrace les éditions ultérieures. Elle cite SQL-92, SQL:1999, SQL:2003, SQL:2006, SQL:2008, SQL:2011, SQL:2016, puis SQL:2023, la plus récente qu'elle mentionne. Chaque édition remplace la précédente.\n\nSQL-92 prévoyait trois niveaux de conformité : élémentaire, intermédiaire et complet. Selon la même documentation, la plupart des systèmes qui se disaient conformes n'atteignaient que le premier, car les deux autres étaient trop vastes ou heurtaient des comportements hérités du passé. Depuis SQL:1999, la norme décrit plutôt un grand nombre de fonctionnalités distinctes. Une partie d'entre elles forme un noyau, appelé « Core », que toute mise en œuvre conforme doit fournir. Les autres sont facultatives.\n\nLa norme est divisée en parties. L'une expose les fondements du langage. D'autres portent notamment sur les modules stockés dans la base, les données externes, les liens avec le langage Java, le format de documents XML ou les tableaux à plusieurs dimensions."
+    },
+    {
+      "heading": "Écarts entre les logiciels",
+      "refs": [
+        "source-becdda43d444b182897a88e7"
+      ],
+      "text": "Se réclamer de SQL ne signifie pas appliquer toute la norme. PostgreSQL en donne un exemple, d'après sa propre documentation. Il respecte au moins 170 des 177 fonctionnalités obligatoires du noyau de SQL:2023 et en propose de nombreuses facultatives. Ses responsables visent la conformité à la dernière édition, sauf lorsqu'elle contredirait des usages établis du logiciel ou le bon sens. Certaines fonctionnalités prévues par la norme y existent avec une syntaxe, c'est-à-dire une manière d'écrire, ou un comportement légèrement différents.\n\nCette documentation ajoute qu'au moment de sa rédaction, aucune version en cours d'un système de gestion de bases de données ne revendiquait une conformité complète au noyau de SQL:2023. Une requête écrite pour un logiciel peut donc demander des adaptations pour un autre. Le décompte de PostgreSQL ne renseigne pas sur le degré de conformité de ses concurrents.\n\nLa place de SQL dans l'informatique est une autre question : les éléments réunis ici ne permettent pas de chiffrer la part des développeurs ou des logiciels qui l'utilisent."
+    },
+    {
+      "heading": "Le piège des valeurs absentes",
+      "refs": [
+        "source-d4a432c7fddec412ffee2411"
+      ],
+      "text": "Dans SQL, une information absente est représentée par une valeur spéciale, « null ». Une comparaison qui la fait intervenir n'est en général ni vraie ni fausse : elle reçoit une troisième valeur de vérité, que l'on peut traduire par « peut-être ». On parle de logique à trois valeurs.\n\nUne étude publiée en 2022 dans le Journal of Automated Reasoning en montre l'effet sur une relation dotée de deux champs, A et B. Une première requête renvoie toute la relation. Une deuxième demande les enregistrements où A est égal à A. Une troisième demande ceux où A est égal à B ou différent de B. Dans la logique ordinaire, ces conditions sont toujours vraies et les trois requêtes sont équivalentes. En présence de valeurs nulles, la deuxième écarte pourtant les enregistrements où A est nul, et la troisième ceux où A ou B l'est.\n\nLes auteurs voient dans ce traitement une source courante d'erreurs dans les applications et dans les optimiseurs, les composants qui cherchent une manière efficace d'exécuter une requête. Ils ne donnent pas, dans ce constat, de fréquence chiffrée.\n\nLa troisième valeur n'augmente pas pour autant ce que le langage permet d'exprimer. L'étude vérifie par une démonstration formelle un résultat de Guagliardo et Libkin : dans le fragment de SQL étudié, une version fondée sur la logique ordinaire a le même pouvoir d'expression que la version à trois valeurs. Ce travail ne traite ni le regroupement des lignes ni les calculs d'ensemble, comme les totaux."
+    },
+    {
+      "heading": "Optimisation et vérification",
+      "refs": [
+        "source-d4a432c7fddec412ffee2411"
+      ],
+      "text": "Une même question peut s'écrire de plusieurs façons en SQL, et toutes ne s'exécutent pas aussi efficacement. L'optimiseur peut remplacer une formulation par une autre, à condition que le résultat reste identique. Selon l'étude publiée en 2022 dans le Journal of Automated Reasoning, les valeurs nulles compliquent cette opération. Les logiciels tendent donc à s'en tenir à un petit nombre de règles démontrées avec soin et éprouvées avec le temps. Pour obtenir les meilleures performances, le programmeur doit souvent reformuler lui-même sa requête, au risque d'en changer le sens.\n\nPour réduire ce risque, des chercheurs définissent mathématiquement le sens des requêtes, puis font contrôler leurs démonstrations par ordinateur. La plupart de ces travaux ont porté sur des versions simplifiées du langage, sans valeurs nulles. Ils peuvent ainsi établir des équivalences qui se révèlent fausses dans les bases réelles. L'étude présente au contraire un modèle qui inclut ces valeurs, mais qui ne couvre pas tout le langage."
+    },
+    {
+      "heading": "Le risque d'injection",
+      "refs": [
+        "source-0e67d9386d15b6c6ca33f5c2"
+      ],
+      "text": "De nombreuses applications construisent des requêtes à partir de ce que saisit l'utilisateur, par exemple un nom de client. Si ce texte est simplement collé dans la requête, un attaquant peut y glisser du code SQL que la base exécutera. C'est l'injection SQL : une donnée non fiable devient une partie de l'instruction et en modifie la logique. Le défaut vient de la manière dont l'application compose la requête.\n\nLes conséquences dépendent du logiciel et des droits du compte utilisé. L'attaquant peut lire ou modifier des données, arrêter le système de gestion et, dans certains cas, lancer des commandes sur l'ordinateur qui l'héberge.\n\nLe guide de prévention de l'OWASP, une organisation consacrée à la sécurité des logiciels, recommande les requêtes paramétrées : la structure de l'instruction est définie à part, et les valeurs lui sont transmises séparément. Coller une valeur non fiable dans le texte avant de préparer la requête annule cette protection. Le guide déconseille de neutraliser soi-même les caractères dangereux, méthode sujette aux erreurs. Il rappelle aussi qu'une procédure enregistrée dans la base reste vulnérable si elle assemble elle-même du SQL sans précaution.\n\nEn complément, il conseille de n'accorder à chaque compte que les droits nécessaires. Cette mesure limite les dégâts d'une attaque réussie, mais ne remplace pas les paramètres."
+    }
+  ],
+  "slug": "article-f6f890c36eca8f49325f6ff4",
+  "sources": [
+    {
+      "edition": "web-b53bc4cf88c31e7a · 2026-12-27 · 33ce527835191b7ef26ee1a93800ec240e7856dfced98cd91ed25449f4593ad0",
+      "id": "source-becdda43d444b182897a88e7",
+      "locator": "https://www.postgresql.org/docs/18/features.html",
+      "policy": {
+        "attribution": "PostgreSQL: Documentation: 18: Appendix D. SQL Conformance · web-b53bc4cf88c31e7a · 2026-12-27 · 33ce527835191b7ef26ee1a93800ec240e7856dfced98cd91ed25449f4593ad0",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "PostgreSQL: Documentation: 18: Appendix D. SQL Conformance · web-b53bc4cf88c31e7a · 2026-12-27 · 33ce527835191b7ef26ee1a93800ec240e7856dfced98cd91ed25449f4593ad0",
+      "url": ""
+    },
+    {
+      "edition": "web-fd5394690d31bd5f · 2026-12-27 · 77922fa18f3fa21fab02604424c982dbc495d3186b2c95d9ad0a485d99f059df",
+      "id": "source-0e67d9386d15b6c6ca33f5c2",
+      "locator": "https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html",
+      "policy": {
+        "attribution": "SQL Injection Prevention - OWASP Cheat Sheet Series · web-fd5394690d31bd5f · 2026-12-27 · 77922fa18f3fa21fab02604424c982dbc495d3186b2c95d9ad0a485d99f059df",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "SQL Injection Prevention - OWASP Cheat Sheet Series · web-fd5394690d31bd5f · 2026-12-27 · 77922fa18f3fa21fab02604424c982dbc495d3186b2c95d9ad0a485d99f059df",
+      "url": ""
+    },
+    {
+      "edition": "PMC9637088 · 2026-12-27 · aa0240e021da5fd5ca46a301e70bc8c4aa488899e44babb1193489c6384a3e20",
+      "id": "source-d4a432c7fddec412ffee2411",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC9637088.1/PMC9637088.1.xml",
+      "policy": {
+        "attribution": "A Formalization of SQL with Nulls · PMC9637088 · 2026-12-27 · aa0240e021da5fd5ca46a301e70bc8c4aa488899e44babb1193489c6384a3e20",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "A Formalization of SQL with Nulls · PMC9637088 · 2026-12-27 · aa0240e021da5fd5ca46a301e70bc8c4aa488899e44babb1193489c6384a3e20",
+      "url": ""
+    },
+    {
+      "edition": "web-1f8fb17ad0586e97 · 2026-12-27 · 9367b2e80a939e06b51c204d25b104a71b26ea3d5d7479672b71baf8e6880945",
+      "id": "source-0e6a331621d795a99df59c0c",
+      "locator": "https://www.ibm.com/history/relational-database",
+      "policy": {
+        "attribution": "The relational database | IBM · web-1f8fb17ad0586e97 · 2026-12-27 · 9367b2e80a939e06b51c204d25b104a71b26ea3d5d7479672b71baf8e6880945",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "The relational database | IBM · web-1f8fb17ad0586e97 · 2026-12-27 · 9367b2e80a939e06b51c204d25b104a71b26ea3d5d7479672b71baf8e6880945",
+      "url": ""
+    },
+    {
+      "edition": "web-52cf13e2a5ab3a70 · 2026-12-27 · b398b9158ee5c50d856ee59f041a8961d126f2d663ad89e899f38f58a7f61fcf",
+      "id": "source-3c6ca7c97699bac52054a418",
+      "locator": "https://mcjones.org/System_R/SQL_Reunion_95/sqlr95.html",
+      "policy": {
+        "attribution": "The 1995 SQL Reunion: People, Projects, and Politics · web-52cf13e2a5ab3a70 · 2026-12-27 · b398b9158ee5c50d856ee59f041a8961d126f2d663ad89e899f38f58a7f61fcf",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "The 1995 SQL Reunion: People, Projects, and Politics · web-52cf13e2a5ab3a70 · 2026-12-27 · b398b9158ee5c50d856ee59f041a8961d126f2d663ad89e899f38f58a7f61fcf",
+      "url": ""
+    },
+    {
+      "edition": "web-c47b4124b23b0b26 · 2026-12-27 · 0259ae3ef2f0ca7ffcd3faa5d4d6f8435837beaaaad1103151ad5feff64bceed",
+      "id": "source-41d4a172b808f54d4f335d93",
+      "locator": "https://mcjones.org/System_R/SQL_Reunion_95/sqlr95-System.html",
+      "policy": {
+        "attribution": "The 1995 SQL Reunion: People, Projects, and Politics - System R · web-c47b4124b23b0b26 · 2026-12-27 · 0259ae3ef2f0ca7ffcd3faa5d4d6f8435837beaaaad1103151ad5feff64bceed",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "The 1995 SQL Reunion: People, Projects, and Politics - System R · web-c47b4124b23b0b26 · 2026-12-27 · 0259ae3ef2f0ca7ffcd3faa5d4d6f8435837beaaaad1103151ad5feff64bceed",
+      "url": ""
+    },
+    {
+      "edition": "web-7724300631aa4153 · 2026-12-27 · cc11f5b1b7c6f9623f1940e0ee1d338cf9d62eaf30cf9a7f587700f81d605bb8",
+      "id": "source-e6c9b26edd5c3a3179c73464",
+      "locator": "https://en.wikipedia.org/wiki/SQL",
+      "policy": {
+        "attribution": "SQL - Wikipedia · web-7724300631aa4153 · 2026-12-27 · cc11f5b1b7c6f9623f1940e0ee1d338cf9d62eaf30cf9a7f587700f81d605bb8",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "SQL - Wikipedia · web-7724300631aa4153 · 2026-12-27 · cc11f5b1b7c6f9623f1940e0ee1d338cf9d62eaf30cf9a7f587700f81d605bb8",
+      "url": ""
+    }
+  ],
+  "title": "SQL",
+  "type": "Article"
+}
