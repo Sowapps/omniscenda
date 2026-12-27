@@ -1,0 +1,237 @@
+{
+  "allowed": true,
+  "facts": [],
+  "id": "article-6fda7ad62405ceaa289b8b06",
+  "kind": "subject",
+  "lang": "fr",
+  "lead": "L'étang de Thau est une lagune côtière méditerranéenne du département de l'Hérault, près de Sète. Malgré son nom d'étang, il contient de l'eau salée et communique avec la mer par des passages étroits. Les études scientifiques lui attribuent une superficie de 75 km² et une profondeur moyenne de 4 à 4,5 m. Un magazine de l'université de Montpellier, qui retient 6 900 hectares, le présentait en 2023 comme la plus grande lagune côtière d'Occitanie. C'est le principal site conchylicole français de la côte méditerranéenne, c'est-à-dire un lieu d'élevage de coquillages, ici surtout des huîtres et des moules. Ses vastes herbiers sous-marins et les zones humides de ses rives lui valent aussi une protection européenne. Son histoire récente est marquée par un recul de la pollution par les nutriments, mais aussi par une exposition croissante aux fortes chaleurs.",
+  "leadRefs": [
+    "source-7cfe99f3ed1c025ba92440ba",
+    "source-dec2fb1bba0455058b6db3ab",
+    "source-5f77445f6d49f440cc5ccdb6",
+    "source-c30c573c12fe6a5f715e0e12",
+    "source-fe1feb47a32881b4bf56ffac"
+  ],
+  "policy": {
+    "attribution": "Étang de Thau",
+    "export": true,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "relations": [],
+  "revision": 1,
+  "sections": [
+    {
+      "heading": "Formes et dimensions du bassin",
+      "refs": [
+        "source-ac8fa5e97e2f7115712befb9",
+        "source-7cfe99f3ed1c025ba92440ba",
+        "source-01fcc0250ad96556a2826e21"
+      ],
+      "text": "La lagune s'étire sur 25 km de long et 5 km de large selon une étude de modélisation publiée en 2010. Elle est peu profonde : le fond ne dépasse guère 10 m, sauf dans une dépression isolée qui atteint 32 m.\n\nCe creux, la fosse de la Vise, se trouve au large de Balaruc-les-Bains. Il s'agit d'une résurgence, un endroit où de l'eau douce souterraine remonte au jour, ici sous la lagune. Le site touristique de l'Archipel de Thau précise que cette eau provient d'un aquifère karstique, un réservoir formé dans des roches creusées par l'eau. Le même réservoir alimente les thermes de Balaruc-les-Bains.\n\nSur terre, l'étude de 2010 évalue le bassin versant, c'est-à-dire le territoire dont les eaux s'écoulent vers la lagune, à 280 km². De nombreux petits cours d'eau au débit intermittent le drainent."
+    },
+    {
+      "heading": "Naissance de la lagune",
+      "refs": [
+        "source-01fcc0250ad96556a2826e21"
+      ],
+      "text": "Le site touristique de l'Archipel de Thau, qui résume cette histoire sans citer d'étude précise, la fait débuter il y a plusieurs millions d'années. Des plissements de l'écorce terrestre auraient alors creusé une vallée entre les reliefs de la Gardiole, le mont Saint-Clair et les volcans du cap d'Agde. Cette dépression est longtemps restée à sec, parcourue par des cours d'eau.\n\nIl y a 10 000 ans, à la fin de la dernière glaciation, la fonte des glaciers a fait monter la Méditerranée d'une centaine de mètres et la mer a envahi les terres basses. Puis, il y a environ 6 000 ans, des sédiments apportés par les fleuves et déplacés par les courants ont formé un cordon de sable entre le mont Saint-Clair et le mont Saint-Loup. Ce cordon, appelé lido, a isolé la lagune.\n\nLa séparation n'était pas complète. Des chenaux naturels, les graus, ont maintenu le contact avec la mer, et plusieurs sont restés ouverts jusqu'au XVIIe siècle."
+    },
+    {
+      "heading": "Échanges avec la mer, vent et salinité",
+      "refs": [
+        "source-01fcc0250ad96556a2826e21",
+        "source-7cfe99f3ed1c025ba92440ba",
+        "source-ac8fa5e97e2f7115712befb9",
+        "source-dec2fb1bba0455058b6db3ab"
+      ],
+      "text": "Les passages actuels vers la mer sont artificiels. Le site de l'Archipel de Thau en compte trois : le canal royal de Sète, le canal des Quilles et le grau de Marseillan. Les travaux scientifiques n'en retiennent généralement que deux principaux.\n\nLa marée joue ici un rôle limité. Une étude publiée en 2021 dans Scientific Reports explique que ce sont surtout les courants et les vents du sud qui poussent l'eau marine dans la lagune, ce qui élève son niveau et sa salinité. L'eau y séjourne en moyenne environ 50 jours, mais seulement 20 jours près du chenal principal.\n\nLa température varie beaucoup au fil de l'année, d'environ 4 °C en hiver à 30 °C en été selon la même étude. Celle-ci donne une salinité de 34 à 38, alors que l'étude de 2010 rapporte 27 en février et 40 en août. Les pluies diminuent la salinité, tandis que l'évaporation l'augmente pendant les sécheresses. Le vent est également fréquent : l'étude de 2010 indique une moyenne de 118,5 jours par an au-dessus de la force 5 sur l'échelle de Beaufort."
+    },
+    {
+      "heading": "Herbiers, oiseaux et grande nacre",
+      "refs": [
+        "source-c30c573c12fe6a5f715e0e12",
+        "source-5f77445f6d49f440cc5ccdb6",
+        "source-2cdc7a86086d55229e14d75d"
+      ],
+      "text": "Des prairies sous-marines de zostères, des plantes à fleurs et non des algues, forment l'un des milieux essentiels de la lagune. Les poissons y trouvent un abri, un lieu de ponte et une nurserie. Une page du Pôle-relais lagunes méditerranéennes, non datée mais qui annonce les premières mesures de protection pour l'été 2012, estimait alors leur étendue à 2 400 hectares, soit près d'un tiers de la lagune. Ce chiffre ne renseigne donc pas sur leur étendue actuelle. Comme ces plantes exigent une eau de bonne qualité, leur état est un bon indicateur de celui du milieu.\n\nLa lagune est classée dans le réseau européen Natura 2000 à deux titres : pour ses herbiers et pour ses oiseaux. Selon la même page, le site consacré aux oiseaux couvrait 8 300 hectares et incluait 14 zones humides, faites notamment de roselières, de plages et de dunes. Le flamant rose et 15 espèces d'oiseaux protégées au niveau européen y étaient signalés.\n\nThau abrite aussi la grande nacre, Pinna nobilis, un grand coquillage de Méditerranée. Des mortalités massives l'ont presque fait disparaître de nombreux secteurs de pleine mer en une dizaine d'années. Une étude génétique publiée en 2026 dans Frontiers in Genetics décrit au contraire la population de Thau comme stable en nombre et largement épargnée. En comparant des échantillons anciens et récents, elle relève toutefois des différences compatibles avec une perte récente de diversité génétique, observée dans l'ADN des mitochondries, les structures qui fournissent de l'énergie aux cellules. Les raisons pour lesquelles l'espèce résiste mieux dans certaines lagunes qu'au large restent mal comprises."
+    },
+    {
+      "heading": "Des salines aux tables à huîtres",
+      "refs": [
+        "source-01fcc0250ad96556a2826e21",
+        "source-7cfe99f3ed1c025ba92440ba",
+        "source-dec2fb1bba0455058b6db3ab",
+        "source-5f77445f6d49f440cc5ccdb6"
+      ],
+      "text": "Selon le site de l'Archipel de Thau, des villas gallo-romaines s'installent autour du bassin à partir de la fin du Ier siècle av. J.-C. On pêche alors et on ramasse déjà huîtres plates, palourdes et moules sur les bancs naturels. Des salines apparaissent au Moyen Âge ; celles de Frontignan ont fonctionné jusqu'à la fin du XXe siècle. Le canal du Midi, dont Louis XIV ordonne la construction en 1666, débouche dans l'étang aux Onglous, à Marseillan, et transforme l'économie locale.\n\nL'élevage moderne des huîtres débute dans les années 1920, alors que la surpêche menace les bancs naturels. Le même site attribue un rôle décisif à Louis Tudesq, ostréiculteur de Bouzigues, qui met au point en 1925 une pyramide de béton ajourée sur laquelle les larves d'huîtres se fixent. Viennent ensuite des pieux en bois de palétuvier, puis les tables qui caractérisent le paysage actuel : des structures métalliques plantées dans l'eau, d'où pendent des cordes portant les coquillages.\n\nSur une page non datée, ce site dénombre environ 550 exploitations, qui produisent 11 000 tonnes d'huîtres par an sur 1 200 hectares et font vivre directement 2 000 personnes. Il évalue la part de Thau à 10 % de la production nationale, proportion que donne aussi l'étude de 2021. L'huître creuse Crassostrea gigas est élevée dans la lagune, tandis que l'huître plate, autrefois présente, en avait disparu selon un chercheur interrogé en 2023."
+    },
+    {
+      "heading": "De l'excès de nutriments au retour des herbiers",
+      "refs": [
+        "source-fe1feb47a32881b4bf56ffac",
+        "source-7cfe99f3ed1c025ba92440ba",
+        "source-ac8fa5e97e2f7115712befb9"
+      ],
+      "text": "La lagune a souffert d'eutrophisation, un enrichissement excessif de l'eau en nutriments comme l'azote et le phosphore. Ce déséquilibre a conduit à de graves manques d'oxygène et à des mortalités massives de coquillages. Depuis les années 1970, l'amélioration du traitement des eaux usées a progressivement réduit ces apports.\n\nUne étude diffusée par l'Ifremer, l'institut français de recherche marine, retrace cette évolution à partir d'observations faites de 1970 à 2018. Jusqu'en 1992, les algues rouges ont pris le dessus sur les herbiers. À partir de 1993, l'eau s'est améliorée, mais les fonds ont réagi avec retard. Après un basculement entre 2003 et 2006, l'eau est devenue pauvre en nutriments et les herbiers ont commencé à se rétablir. Les auteurs constatent aussi que le risque de manque d'oxygène a été plus faible après 1993, signe selon eux d'un milieu plus résistant.\n\nLes nutriments ne sont pas la seule pression. Le modèle publié en 2010 suggère que l'air est une source importante de dioxines et de furanes, des polluants chlorés, pour la lagune. Il ne mesure pas les conséquences de ces substances pour la santé."
+    },
+    {
+      "heading": "Chaleur, manque d'oxygène et maladies des huîtres",
+      "refs": [
+        "source-5f77445f6d49f440cc5ccdb6",
+        "source-dec2fb1bba0455058b6db3ab"
+      ],
+      "text": "On nomme « malaïgue », mauvaise eau en occitan, les épisodes où la lagune manque d'oxygène. Celui de l'été 2018 a suivi un hiver et un printemps très pluvieux, puis de fortes chaleurs sans vent. D'après Franck Lagarde, chercheur interrogé en 2023 par le magazine de l'université de Montpellier, toutes les moules d'élevage sont mortes, ainsi que 30 à 40 % des huîtres, pour une perte nette de 6 millions d'euros.\n\nLe même article indique que la température annuelle moyenne de l'eau avait augmenté de 1,6 degré en 20 ans. Le chercheur y rapporte des travaux selon lesquels le risque de manque d'oxygène triple pour chaque degré supplémentaire. Il souligne toutefois qu'aucune malaïgue n'a eu lieu en 2022, malgré des conditions jugées très sensibles, et y voit un signe de résilience.\n\nLes jeunes huîtres subissent par ailleurs des mortalités répétées, auxquelles sont associées des bactéries du genre Vibrio. Une étude publiée en 2018 dans Frontiers in Microbiology, menée à Thau en 2013 et 2014, a trouvé ces bactéries en quantité semblable dans l'eau à l'intérieur et à l'extérieur des parcs. Pendant les mois froids, elles augmentaient fortement dans les sédiments situés sous les élevages, qui pourraient donc leur servir de réservoir hivernal."
+    },
+    {
+      "heading": "Une contamination par norovirus",
+      "refs": [
+        "source-c0fa5ab71433b003df71ae83"
+      ],
+      "text": "La qualité de l'eau concerne aussi les consommateurs, car les coquillages peuvent transmettre des microbes présents dans le milieu. En décembre 2002, de fortes pluies et le débordement d'une station d'épuration ont accompagné une contamination fécale de l'étang. Des huîtres de Thau ont alors provoqué des foyers de gastro-entérite à norovirus, un virus intestinal.\n\nL'enquête présentée par Santé publique France attribue à ces huîtres treize foyers familiaux en France, soit 69 cas, et signale plus de 200 cas en Italie. Lors de repas familiaux étudiés à Paris, 21 des 36 personnes ayant mangé ces huîtres sont tombées malades, contre aucune des 22 autres. À la mi-décembre, il avait été officiellement demandé que les huîtres soient purifiées avant leur distribution, mais les installations manquaient. L'enquête a contribué à modifier le classement des zones de récolte en France.\n\nCes résultats décrivent l'épisode de 2002. Ils ne permettent de juger ni de la fréquence de telles contaminations, ni de l'état sanitaire actuel de la lagune."
+    }
+  ],
+  "slug": "article-6fda7ad62405ceaa289b8b06",
+  "sources": [
+    {
+      "edition": "PMC8417261 · 2026-12-27 · 61a2e7a439ef7d3299d206177a631b8486cff31fdfe15a571fa457979bd5e08d",
+      "id": "source-7cfe99f3ed1c025ba92440ba",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC8417261.1/PMC8417261.1.xml",
+      "policy": {
+        "attribution": "Co-occurrence networks reveal the central role of temperature in structuring the plankton community of the Thau Lagoon · PMC8417261 · 2026-12-27 · 61a2e7a439ef7d3299d206177a631b8486cff31fdfe15a571fa457979bd5e08d",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Co-occurrence networks reveal the central role of temperature in structuring the plankton community of the Thau Lagoon · PMC8417261 · 2026-12-27 · 61a2e7a439ef7d3299d206177a631b8486cff31fdfe15a571fa457979bd5e08d",
+      "url": ""
+    },
+    {
+      "edition": "PMC6207591 · 2026-12-27 · b1977bdaedbf6445a20b08dde9de7fa977dff1573cab33b1e5956ad9b7780988",
+      "id": "source-dec2fb1bba0455058b6db3ab",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC6207591.1/PMC6207591.1.xml",
+      "policy": {
+        "attribution": "Oyster Farming, Temperature, and Plankton Influence the Dynamics of Pathogenic Vibrios in the Thau Lagoon · PMC6207591 · 2026-12-27 · b1977bdaedbf6445a20b08dde9de7fa977dff1573cab33b1e5956ad9b7780988",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Oyster Farming, Temperature, and Plankton Influence the Dynamics of Pathogenic Vibrios in the Thau Lagoon · PMC6207591 · 2026-12-27 · b1977bdaedbf6445a20b08dde9de7fa977dff1573cab33b1e5956ad9b7780988",
+      "url": ""
+    },
+    {
+      "edition": "web-7917a654a771c002 · 2026-12-27 · e0abd04c58ee7441f0e63a1e838271d68514ccee857e94881641327b8e00039c",
+      "id": "source-5f77445f6d49f440cc5ccdb6",
+      "locator": "https://www.umontpellier.fr/en/articles/thau-miroir-du-futur",
+      "policy": {
+        "attribution": "[LUM#18] Thau, a Mirror of the Future – University of Montpellier · web-7917a654a771c002 · 2026-12-27 · e0abd04c58ee7441f0e63a1e838271d68514ccee857e94881641327b8e00039c",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "[LUM#18] Thau, a Mirror of the Future – University of Montpellier · web-7917a654a771c002 · 2026-12-27 · e0abd04c58ee7441f0e63a1e838271d68514ccee857e94881641327b8e00039c",
+      "url": ""
+    },
+    {
+      "edition": "web-ee045d45061418d1 · 2026-12-27 · 9ece51cd98e5b1f1a42650a3e08d37ee8e8a43839f578f5a7d4d0492c2274e5a",
+      "id": "source-c30c573c12fe6a5f715e0e12",
+      "locator": "https://pole-lagunes.org/natura-2000-la-protection-durable-de-la-lagune-de-thau-est-lancee-34/",
+      "policy": {
+        "attribution": "NATURA 2000 : La protection durable de la lagune de Thau est lancée (34) · web-ee045d45061418d1 · 2026-12-27 · 9ece51cd98e5b1f1a42650a3e08d37ee8e8a43839f578f5a7d4d0492c2274e5a",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "NATURA 2000 : La protection durable de la lagune de Thau est lancée (34) · web-ee045d45061418d1 · 2026-12-27 · 9ece51cd98e5b1f1a42650a3e08d37ee8e8a43839f578f5a7d4d0492c2274e5a",
+      "url": ""
+    },
+    {
+      "edition": "web-80220365da93063a · 2026-12-27 · db6cabf0709f862ef201879feb69cf2d52cf01731c13b1066712b6a8be7d798e",
+      "id": "source-fe1feb47a32881b4bf56ffac",
+      "locator": "https://archimer.ifremer.fr/doc/00629/74068/",
+      "policy": {
+        "attribution": "Fifty years of ecological changes: Regime shifts and drivers in a coastal Mediterranean lagoon during oligotrophication · web-80220365da93063a · 2026-12-27 · db6cabf0709f862ef201879feb69cf2d52cf01731c13b1066712b6a8be7d798e",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Fifty years of ecological changes: Regime shifts and drivers in a coastal Mediterranean lagoon during oligotrophication · web-80220365da93063a · 2026-12-27 · db6cabf0709f862ef201879feb69cf2d52cf01731c13b1066712b6a8be7d798e",
+      "url": ""
+    },
+    {
+      "edition": "PMC2872352 · 2026-12-27 · 132e1c85de26fbd8434f03fe78e473c8964863099faf3a81e9713dcee2b1ffad",
+      "id": "source-ac8fa5e97e2f7115712befb9",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC2872352.1/PMC2872352.1.xml",
+      "policy": {
+        "attribution": "Implementation of a 3D Coupled Hydrodynamic and Contaminant Fate Model for PCDD/Fs in Thau Lagoon (France): The Importance of Atmospheric Sources of Contamination · PMC2872352 · 2026-12-27 · 132e1c85de26fbd8434f03fe78e473c8964863099faf3a81e9713dcee2b1ffad",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Implementation of a 3D Coupled Hydrodynamic and Contaminant Fate Model for PCDD/Fs in Thau Lagoon (France): The Importance of Atmospheric Sources of Contamination · PMC2872352 · 2026-12-27 · 132e1c85de26fbd8434f03fe78e473c8964863099faf3a81e9713dcee2b1ffad",
+      "url": ""
+    },
+    {
+      "edition": "web-1fe8c94a1ebf719e · 2026-12-27 · 3ef703f92fc7b0fcb92ac25a6a3f364950bf07e7a38b3692bed2ff25da360d16",
+      "id": "source-01fcc0250ad96556a2826e21",
+      "locator": "https://www.archipel-thau.com/en/laguna-side/history-of-the-thau-lagoon/",
+      "policy": {
+        "attribution": "History of the Thau Lagoon | Archipel de Thau · web-1fe8c94a1ebf719e · 2026-12-27 · 3ef703f92fc7b0fcb92ac25a6a3f364950bf07e7a38b3692bed2ff25da360d16",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "History of the Thau Lagoon | Archipel de Thau · web-1fe8c94a1ebf719e · 2026-12-27 · 3ef703f92fc7b0fcb92ac25a6a3f364950bf07e7a38b3692bed2ff25da360d16",
+      "url": ""
+    },
+    {
+      "edition": "PMC13745860 · 2026-12-27 · fa9df4947baf5f683fbaeef9466aa984f2218d59948ebcd5a1523d958a35a83f",
+      "id": "source-2cdc7a86086d55229e14d75d",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13745860.1/PMC13745860.1.xml",
+      "policy": {
+        "attribution": "Genome-wide diversity and Pinna rudis admixture reveal Thau lagoon as a conservation reservoir for the collapsing fan mussel Pinna nobilis · PMC13745860 · 2026-12-27 · fa9df4947baf5f683fbaeef9466aa984f2218d59948ebcd5a1523d958a35a83f",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Genome-wide diversity and Pinna rudis admixture reveal Thau lagoon as a conservation reservoir for the collapsing fan mussel Pinna nobilis · PMC13745860 · 2026-12-27 · fa9df4947baf5f683fbaeef9466aa984f2218d59948ebcd5a1523d958a35a83f",
+      "url": ""
+    },
+    {
+      "edition": "web-aae7745999626a31 · 2026-12-27 · 40a2c1a19c5d6a5844a42385ff294cfb14cd18e65ffae271cc1eb574732c0f9f",
+      "id": "source-c0fa5ab71433b003df71ae83",
+      "locator": "https://www.santepubliquefrance.fr/en/node/17810",
+      "policy": {
+        "attribution": "Norovirus foodborne outbreaks associated with the consumption of oysters from the étang de Thau, France, December 2002 | Santé publique France · web-aae7745999626a31 · 2026-12-27 · 40a2c1a19c5d6a5844a42385ff294cfb14cd18e65ffae271cc1eb574732c0f9f",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Norovirus foodborne outbreaks associated with the consumption of oysters from the étang de Thau, France, December 2002 | Santé publique France · web-aae7745999626a31 · 2026-12-27 · 40a2c1a19c5d6a5844a42385ff294cfb14cd18e65ffae271cc1eb574732c0f9f",
+      "url": ""
+    }
+  ],
+  "title": "Étang de Thau",
+  "type": "Article"
+}
