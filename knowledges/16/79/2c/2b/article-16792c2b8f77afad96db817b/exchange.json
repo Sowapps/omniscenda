@@ -1,0 +1,21 @@
+{
+  "clinical": true,
+  "meaning": "Le mascarpone est un fromage frais italien à base de crème de lait, originaire de Lombardie, utilisé en cuisine, notamment dans le tiramisu.",
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "alimentation/nutrition",
+  "alias": "mascarpone",
+  "filename": "article-16792c2b8f77afad96db817b.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "27d3060b1474c90af2ef0d33f909d0bac07eef06cdfa1a64feb1f510a9d4383f",
+    "layout.json": "7f029a6c8a3efe173085a6db819012106f51de7cd01ad6e0944cac90c8c442f2",
+    "record.json": "00fdb8ee3cff5ea91870af1e4adabdd01648b4bf9156f42ceb6c29852be53f2b"
+  }
+}
