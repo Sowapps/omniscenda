@@ -1,9 +1,41 @@
 {
-  "texts": {},
-  "refused": {},
+  "texts": {
+    "bf249c8d3d70a72d2adf0624a516fee9cbcd09d027435ead90135b304f72001a": [
+      [
+        540,
+        559,
+        "article-b65522fd7146a714b27bf028"
+      ]
+    ]
+  },
+  "refused": {
+    "3e376f4fa869ed63f30614b9f7649086d8e162698afaa4a9459ac928d5e9d726": [
+      [
+        43,
+        45,
+        "article-4bce9ce670eda72e17ced67a"
+      ]
+    ],
+    "98796430f602da4177e20ba76239187211529a716087c85a319606abdc95fee8": [
+      [
+        1525,
+        1531,
+        "article-87ecf97e3ea8c39fad14ff2b"
+      ]
+    ],
+    "e56a353cb4abc59e12e24b5a1301610fbe8de136023890ddb7377e11c7b52007": [
+      [
+        96,
+        98,
+        "article-4bce9ce670eda72e17ced67a"
+      ]
+    ]
+  },
   "names": {
     "title": "Intégration continue",
+    "proper": false,
     "forms": [
+      "Intégration continue",
       "continuous integration",
       "CI"
     ]
