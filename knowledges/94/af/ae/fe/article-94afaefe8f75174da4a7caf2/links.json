@@ -1,5 +1,20 @@
 {
-  "texts": {},
+  "texts": {
+    "3556fc4fa18b3eb60c73b1f4a6a22c4d182afb964ee941138561f459f96a5d53": [
+      [
+        1247,
+        1255,
+        "article-076d35a96c70eaf127425d4d"
+      ]
+    ],
+    "da8b25d83e999e495dcd822ae7684737220a2c47a4e4321dac8836df760ff712": [
+      [
+        252,
+        262,
+        "article-725f4b428c55c3520ec52d19"
+      ]
+    ]
+  },
   "refused": {},
   "names": {
     "title": "Mue",
