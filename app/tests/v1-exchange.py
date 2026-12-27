@@ -509,6 +509,17 @@ class ExchangeTests(unittest.TestCase):
         self.assert_wire(1, removed, commit=withdrawn)
         self.assert_wire(1, restored)
 
+    def test_a_source_file_never_travels_and_an_unknown_addition_does(self):
+        base = "knowledges/00/article-" + "0" * 24
+        for name in ("index.php", "tool.PY", "page.html", "run.sh", "a.phar"):
+            self.assertIsNone(exchange.PATH.fullmatch(f"{base}/{name}"), name)
+        for name in ("record.json", "extension.bin", "README.md", "assets/diagram.png"):
+            self.assertIsNotNone(exchange.PATH.fullmatch(f"{base}/{name}"), name)
+
+    def test_an_address_with_a_login_is_refused(self):
+        with self.assertRaisesRegex(exchange.Refused, "must not hold a login"):
+            exchange.Exchange(folder=self.root / "elsewhere", origin="forge", remote="https://name:word@example.invalid/x.git")
+
     def test_unknown_manifest_field_and_listed_file_survive_a_round_trip(self):
         self.connect()
         row = entry(4, text="Text carrying an extension")

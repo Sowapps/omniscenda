@@ -175,7 +175,7 @@ class Titles(unittest.TestCase):
         service = self.service()
         with patch.object(knowledge_service.sp, "Popen", slow), patch.object(knowledge_service.time, "sleep", side_effect=SystemExit):
             with self.assertRaises(SystemExit):
-                service.start(dict(id="title-x", title="Levure"))
+                service.start(self.call("K02", FOUNDER, title="Levure")["items"][0])
         self.assertIsNotNone(children[0].poll())
 
     def test_a_failed_exchange_never_stops_the_service(self):
@@ -243,6 +243,82 @@ class Titles(unittest.TestCase):
         else:
             self.fail("the client is still at work")
 
+    def test_a_client_never_outlives_its_killed_writer(self):
+        import signal
+        import study_run
+        seen = self.root / "orphan.pid"
+        code = ("import subprocess, sys, time; p = subprocess.Popen([sys.executable, '-c', 'import time; time.sleep(60)'], start_new_session=True); "
+                f"open({str(seen)!r}, 'w').write(str(p.pid)); time.sleep(60)")
+        study_run.adopt()
+        writer = sp.Popen([sys.executable, "-c", code])
+        while not (seen.exists() and seen.read_text()):
+            time.sleep(0.05)
+        os.kill(writer.pid, signal.SIGKILL)
+        os.waitid(os.P_PID, writer.pid, os.WEXITED | os.WNOWAIT)
+        study_run.end(writer, 1)
+        self.assertIsNone(study_run.born(int(seen.read_text())))
+
+    def test_a_stop_just_before_the_launch_starts_nothing(self):
+        row = self.call("K02", FOUNDER, title="Levure")["items"][0]
+        service = self.service()
+        running = service.claim(row["id"])
+        self.call("K03", FOUNDER, id=running["id"], revision=running["revision"])
+        with patch.object(knowledge_service.sp, "Popen", side_effect=AssertionError("started")):
+            self.assertEqual(service.start(running), dict(stopped=True))
+
+    def test_a_busy_folder_delays_a_delivery_and_never_refuses_it(self):
+        clock, answers = [time.time()], [exchange.Later("another exchange is running"), dict(article="a", seconds=1, tokens=1)]
+
+        def acquire(row):
+            answer = answers.pop(0)
+            if isinstance(answer, Exception):
+                raise answer
+            return answer
+
+        self.call("K02", FOUNDER, title="Levure")
+        service = self.service(acquire=acquire, clock=lambda: clock[0])
+        service.step_write()
+        self.assertEqual(self.call("K01", FOUNDER)["items"][0]["status"], "queued")
+        clock[0] += 121
+        service.step_write()
+        self.assertEqual(self.call("K01", FOUNDER)["items"][0]["status"], "delivered")
+
+    def test_a_publication_without_its_receipt_is_completed(self):
+        run_ = title_acquisition.StudyRun(dict(id="title-x", revision=0, title="X", group="eau/cycle"), time.time(), self.root / "study", self.root, lambda text, **_: None)
+        home = self.root / "cut"
+        home.mkdir()
+        study = dict(phase="published", turns=[dict(status="done")], editorial=dict(status="approved", steps=[]))
+        asked = []
+
+        def investigate(home, action, *extra):
+            asked.append(action)
+            if action == "agent":
+                study["editorial"]["status"] = "completed"
+            return sp.CompletedProcess([], 0, "", "")
+
+        run_.home, run_.study, run_.investigate = lambda: home, lambda home: study, investigate
+        run_.edit(15, 1_500_000)
+        self.assertEqual(asked, ["prepare", "agent"])
+
+    def test_every_open_title_is_listed(self):
+        for start in range(0, 200, 20):
+            self.call("K02", FOUNDER, titles=[f"Titre {n}" for n in range(start, start + 20)])
+        self.assertEqual(len(self.call("K01", SUPERVISOR)["items"]), 200)
+        with self.assertRaisesRegex(Problem, "At most 200"):
+            self.call("K02", FOUNDER, title="Un de plus")
+
+    def test_a_title_that_begins_with_a_dash_is_a_title(self):
+        seen = []
+        real = sp.Popen
+
+        def spy(command, **options):
+            seen.append(command)
+            return real([sys.executable, "-c", "print('no')"], **options)
+
+        with patch.object(knowledge_service.sp, "Popen", spy), self.assertRaises(exchange.Refused):
+            self.service().start(self.call("K02", FOUNDER, title="-isme")["items"][0])
+        self.assertEqual(seen[0][-2:], ["--", "-isme"])
+
     def test_a_stop_during_the_checks_starts_nothing(self):
         self.call("K02", FOUNDER, title="Levure")
         row = self.call("K01", FOUNDER)["items"][0]
@@ -256,6 +332,9 @@ class Titles(unittest.TestCase):
         first, second = self.service(), self.service()
         with first.alone("write"), self.assertRaises(SystemExit):
             with second.alone("write"):
+                pass
+        with first.alone("write"), self.assertRaises(SystemExit):
+            with second.alone("both"):
                 pass
         row = first.claim(self.call("K01", FOUNDER)["items"][0]["id"])
         second.close(row["id"], status="refused", reason="not mine")
@@ -294,6 +373,10 @@ class Titles(unittest.TestCase):
         self.assertTrue(place("Sujet douteux", "unsure"))
         self.assertTrue(place("Sujet douteux", "yes"))
         self.assertFalse(place("Tectonique des plaques", "no"))
+        nutrition = next(n for n, row in enumerate(programme.rows, 1) if row["group"] == "food.nutrition")
+        self.assertTrue(programme.place("Aspirine", lambda *args, **options: dict(number=nutrition, health="no"), {})[1])
+        known = next(row["subject_fr"] for row in programme.subjects if row["group"] == "food.nutrition")
+        self.assertTrue(programme.place(known, None, {})[1])
         run_ = title_acquisition.StudyRun(dict(id="title-x", revision=0, title="X", group="eau/eau-potable", clinical=True), 0, self.root / "study", self.root)
         self.assertTrue(run_.clinical())
 

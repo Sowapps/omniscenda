@@ -24,7 +24,9 @@ BRANCH = "knowledges"
 LOCAL, REMOTE = f"refs/heads/{BRANCH}", f"refs/remotes/origin/{BRANCH}"
 RELEASE = Path(__file__).resolve().parents[1] / "catalogue"
 ORIGINS = ("forge", "production")
-PATH = re.compile(r"knowledges/(?:[A-Za-z0-9][A-Za-z0-9._-]*/)*[A-Za-z0-9][A-Za-z0-9._-]*")
+# Any addition of a later format goes on, except a source or a program, which has no place here.
+PATH = re.compile(r"(?!(?i:.*\.(?:php\d?|phtml|phar|py[cw]?|[cm]?js|ts|sh|bash|pl|rb|html?|css|sql|twig|ya?ml|exe|dll|so|jar|wasm|htaccess)$))"
+                  r"knowledges/(?:[A-Za-z0-9][A-Za-z0-9._-]*/)*[A-Za-z0-9][A-Za-z0-9._-]*")
 DOSSIER = re.compile(r"knowledges/(?:[0-9a-f]{2}/){1,12}(article-[0-9a-f]{24})/(.+)")
 EDITION = re.compile(r"[0-9a-f]{24}")
 KNOWN = re.compile(r"(?:record|history|layout|exchange)\.json|revisions/[0-9]+/record\.json|assets/index\.json")
@@ -36,6 +38,10 @@ SENDING, WAITING = 10, 1800  # Knowledges, or seconds, after which waiting knowl
 
 class Refused(Exception):
     """A reason to change nothing."""
+
+
+class Later(Refused):
+    """Nothing is wrong, the same request works a little later."""
 
 
 class Newer(Refused):
@@ -257,6 +263,7 @@ class Exchange:
         need(not self.folder.is_relative_to(code) or self.folder.is_relative_to(code / "var"), "the knowledge folder must be outside the code")
         self.origin = origin or os.environ.get("OS_KNOWLEDGE_ORIGIN", "production")
         self.remote = remote or os.environ.get("OS_KNOWLEDGE_REMOTE", "")
+        need(not re.match(r"https?://[^/]*@", self.remote), "the address of the remote repository must not hold a login")
         self.say = say
         self.repository = self.folder / "repository"
 
@@ -276,7 +283,7 @@ class Exchange:
                     break
                 except BlockingIOError:
                     if time.monotonic() >= limit:
-                        raise Refused("another exchange is running") from None
+                        raise Later("another exchange is running") from None
                     time.sleep(0.5)
             yield
 
@@ -394,8 +401,13 @@ class Exchange:
             need(not mine or dossier.revision > mine.revision or dossier.withdrawn or dossier.revision == mine.revision and dossier.entry == mine.entry,
                  "a later edition is already kept")
             commit = self.commit(tip, [dossier], f"{'Withdraw' if dossier.withdrawn else 'Add'} {dossier.identity} revision {dossier.revision}")
-            self.switch(commit)
+            # The branch first: a cut before the edition is shown is finished by the next change, and nothing accepted is forgotten.
             self.git("update-ref", LOCAL, commit, *([tip] if tip else []))
+            try:
+                self.switch(commit)
+            except Exception:
+                self.git("update-ref", *([LOCAL, tip] if tip else ["-d", LOCAL]))
+                raise
             self.status(waitingSince=self.status().get("waitingSince") or int(time.time()))
             return commit
 

@@ -3,6 +3,7 @@
 The forge command and the acquisitions launched from the application use this same code.
 """
 from contextlib import contextmanager
+import ctypes
 import fcntl
 import json
 import os
@@ -54,6 +55,19 @@ def lock(path, busy=None):
         yield
 
 
+def adopt():
+    """What a killed command leaves behind comes back to this process instead of leaving its sight (PR_SET_CHILD_SUBREAPER)."""
+    ctypes.CDLL(None, use_errno=True).prctl(36, 1, 0, 0, 0)
+
+
+def born(pid):
+    """Start of a process, in ticks since the start of the host."""
+    try:
+        return int(Path(f"/proc/{pid}/stat").read_text().rpartition(")")[2].split()[19])
+    except (OSError, IndexError):
+        return None
+
+
 def descendants(pid):
     """Every process started below this one, with its start time, so that a number used again is never taken for it."""
     parents, starts = {}, {}
@@ -75,7 +89,7 @@ def descendants(pid):
 
 def end(process, grace):
     """Let a command close its own work, then make sure that nothing it started goes on, and spends, without it."""
-    known = descendants(process.pid)
+    known, since = descendants(process.pid), born(process.pid)
     if process.poll() is None:
         process.terminate()
     limit = time.monotonic() + grace
@@ -85,12 +99,20 @@ def end(process, grace):
     if process.poll() is None:
         process.kill()
     process.wait()
+    # Those whose parent died first were adopted here. Nothing older than the command is touched.
+    known |= {pid: start for pid, start in descendants(os.getpid()).items() if since is not None and int(start) >= since}
     for pid, started in known.items():
         try:
             if Path(f"/proc/{pid}/stat").read_text().rpartition(")")[2].split()[19] == started:
                 os.kill(pid, signal.SIGKILL)
+                os.waitpid(pid, 0)
         except (OSError, IndexError):
-            pass  # Already closed.
+            pass  # Already closed, or closed by its own parent.
+
+
+def complete(study):
+    """Published, with both opinions recorded. A cut between the two is finished by OS, which asks nothing more to the model."""
+    return study["phase"] == "published" and study.get("editorial", {}).get("status") == "completed"
 
 
 class StudyRun:
@@ -203,7 +225,8 @@ class StudyRun:
 
     def investigate(self, home, action, *extra):
         command = [sys.executable, "-IB", str(BIN / "investigate.py"), action, "--home", str(home), "--id", self.subject,
-                   "--revision", str(self.article["revision"]), "--title", self.article["title"], "--budget", "1", *extra]
+                   "--revision", str(self.article["revision"]), "--title=" + self.article["title"], "--budget", "1", *extra]
+        adopt()
         process = sp.Popen(command, cwd=BIN.parent, text=True, stdout=sp.PIPE, stderr=sp.PIPE)
         try:
             out, err = process.communicate()
@@ -218,7 +241,7 @@ class StudyRun:
         study = self.study(home) if home.exists() else None
         # A study already begun keeps exactly what it was asked.
         lost = None if study and study["turns"] and "recover" not in study else self.lost()
-        if not study or study["phase"] != "published":
+        if not study or not complete(study):
             self.progress("preparing")
             for _ in range(3):
                 prepared = self.investigate(home, "prepare")
@@ -246,7 +269,7 @@ class StudyRun:
                                         "--deadline", str(deadline), "--tokens", str(allowance), "--replace-attempt", "any")
                 study = self.study(home)
                 need(study, "OS refused to start: " + done.stderr.strip()[-300:])
-                if study["phase"] == "published":
+                if complete(study):
                     break
                 if "within the allowance: " in done.stderr:
                     raise Stop(REASONS.get(done.stderr.strip().rpartition(" ")[2].strip("."), "allowance reached"))

@@ -5,6 +5,7 @@ Only the first holds the GitHub key, only the second holds the login of the mode
 A failure here never reaches a reader. `both` is for an instance without a key to protect, such as a rehearsal.
 """
 import argparse
+import contextlib
 from contextlib import closing, contextmanager
 import fcntl
 import json
@@ -20,8 +21,8 @@ import time
 
 BIN = Path(__file__).resolve().parent
 sys.path.insert(0, str(BIN))
-from knowledge_exchange import Exchange, Refused, write  # noqa: E402
-from study_run import end  # noqa: E402
+from knowledge_exchange import Exchange, Later, Refused, write  # noqa: E402
+from study_run import adopt, end  # noqa: E402
 from v1_core import Context, Problem, connect  # noqa: E402
 import v1_titles as titles  # noqa: E402
 
@@ -31,6 +32,7 @@ FRESH = 600       # A reception this recent is enough before a title.
 PATIENCE = 60     # Seconds a title waits for the reception it asked.
 PROBE = 900       # Seconds between two checks of the model client, which starts no turn.
 BUSY = 120        # Seconds to try again when the store is locked by the site.
+TRIES = 5         # Later tries of a title that met a busy folder.
 ACTOR = {"id": "knowledge-service", "kind": "service"}
 FAULTS = (Refused, Problem, OSError, ValueError, KeyError, sqlite3.Error)
 
@@ -52,11 +54,13 @@ class Service:
     @contextmanager
     def alone(self, role):
         """One process for each role. A second one leaves at once."""
-        with open(self.home / f"knowledge-{role}.lock", "a") as lock:
-            try:
-                fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
-            except BlockingIOError:
-                raise SystemExit(f"Another {role} process is running.") from None
+        with contextlib.ExitStack() as locks:
+            for name in ("write", "exchange") if role == "both" else (role,):
+                lock = locks.enter_context(open(self.home / f"knowledge-{name}.lock", "a"))
+                try:
+                    fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+                except BlockingIOError:
+                    raise SystemExit(f"Another {name} process is running.") from None
             yield
 
     # The store of the application
@@ -163,16 +167,22 @@ class Service:
 
     def start(self, row):
         """The text is written in its own process, so that a stop or a fault leaves this one alive."""
+        def stopped():
+            return self.store(lambda ctx: ctx.get(titles.KIND, row["id"]), readonly=True).get("stop")
+
+        if stopped():
+            return dict(stopped=True)
+        adopt()
         with tempfile.TemporaryFile("w+") as log:
             hidden = ("OS_KNOWLEDGE_KEY", "OS_KNOWLEDGE_REMOTE")
-            child = sp.Popen([sys.executable, "-IB", str(BIN / "title_acquisition.py"), row["title"], "--home", str(self.home)], cwd=BIN.parent,
+            child = sp.Popen([sys.executable, "-IB", str(BIN / "title_acquisition.py"), "--home", str(self.home), "--", row["title"]], cwd=BIN.parent,
                              stdout=log, stderr=sp.STDOUT, env={k: v for k, v in os.environ.items() if k not in hidden} | {"OS_PRIVATE_HOME": str(self.home)})
             try:
                 while child.poll() is None:
+                    if stopped():
+                        return dict(stopped=True)
                     time.sleep(5)
                     self.pulse()
-                    if self.store(lambda ctx: ctx.get(titles.KIND, row["id"]), readonly=True).get("stop"):
-                        return dict(stopped=True)
             finally:
                 # No writer goes on, and spends, once nobody follows it.
                 end(child, 40)
@@ -181,7 +191,8 @@ class Service:
         done = next((line for line in lines if line.startswith("ACQUIRED ")), None)
         if done:
             return json.loads(done.removeprefix("ACQUIRED "))
-        raise Refused((lines or ["no answer"])[-1].split(": ", 1)[-1])
+        last = (lines or ["no answer"])[-1]
+        raise (Later if last.startswith("LATER ") else Refused)(last.split(": ", 1)[-1])
 
     def step_write(self):
         """At most one title. A cut one comes first, because its text is already paid."""
@@ -199,6 +210,12 @@ class Service:
         self.say(f"acquires {row['title']}")
         try:
             done = self.acquire(row)
+        except (Later, sqlite3.OperationalError) as reason:
+            # The text is accepted and kept. Only its delivery met a busy folder.
+            tries = row.get("tries", 0) + 1
+            again = dict(status="queued", at=int(self.clock()) + BUSY, tries=tries, reason="") if tries <= TRIES else dict(status="refused", reason=titles.readable(reason))
+            self.close(row["id"], **again)
+            return True
         except FAULTS as reason:
             # A quota reached or a lost login is not an answer on the title. Its text is kept and it waits.
             self.model, self.probed = self.probe(), self.clock()
@@ -211,7 +228,7 @@ class Service:
         if done.get("stopped"):
             self.close(row["id"], status="stopped", reason="Stopped by request")
         else:
-            self.close(row["id"], status="delivered", article=done["article"], seconds=done["seconds"], tokens=done["tokens"], reason="")
+            self.close(row["id"], status="delivered", article=done["article"], seconds=done["seconds"], tokens=done["tokens"], reason="", stop=False)
         self.pulse()
         return True
 

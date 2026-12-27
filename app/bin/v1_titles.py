@@ -12,6 +12,7 @@ KIND = "titleAcquisition"
 SIGN = "knowledge-service.json"  # In the private instance, replaced by the service at each sign of life.
 OPEN = ("queued", "running")
 LIMIT = 24            # Titles in one request.
+WAITING = 200         # Open titles at once, so that the page always shows every one of them.
 HORIZON = 366 * 86400
 SILENT = 300          # Seconds without a sign of the service.
 
@@ -50,7 +51,8 @@ def handle(ctx, data):
     if ctx.op == "K01":
         rows = [view(row) for _, row in ctx.scan(KIND)]
         rows.sort(key=lambda row: (row["status"] not in OPEN, row["at"] if row["status"] in OPEN else -row["updated"]))
-        return dict(items=rows[:200], total=len(rows), service=service(ctx), now=ctx.now)
+        ended = sum(row["status"] in OPEN for row in rows)
+        return dict(items=rows[:ended + 200], total=len(rows), service=service(ctx), now=ctx.now)
     if ctx.op == "K02":
         at = data.get("at", ctx.now)
         require(type(at) is int and ctx.now - 300 <= at <= ctx.now + HORIZON, "Choose a time within a year.")
@@ -58,6 +60,7 @@ def handle(ctx, data):
         busy = {plain(row["title"]) for _, row in ctx.scan(KIND) if row["status"] in OPEN}
         again = [title for title in wanted if plain(title) in busy]
         require(not again, "Already waiting: " + ", ".join(again[:3]), 409)
+        require(len(busy) + len(wanted) <= WAITING, f"At most {WAITING} titles can wait at the same time.", 409)
         return dict(items=[view(ctx.save(KIND, new_id("title"), dict(status="queued", title=title, at=at))) for title in wanted], service=service(ctx))
     require(ctx.op == "K03", "Unknown operation.", 404)
     row = ctx.get(KIND, identifier(data.get("id")))

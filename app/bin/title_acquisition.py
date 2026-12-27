@@ -19,7 +19,7 @@ import time
 BIN = Path(__file__).resolve().parent
 sys.path.insert(0, str(BIN))
 import catalogue_tree as tree  # noqa: E402
-from knowledge_exchange import Catalogue, Exchange, Refused, pack  # noqa: E402
+from knowledge_exchange import Catalogue, Exchange, Later, Refused, pack  # noqa: E402
 from study_run import Stop, StudyRun, lock, need, private  # noqa: E402
 from v1_titles import plain  # noqa: E402
 
@@ -34,7 +34,7 @@ PLACE_TASK = (
 # Words of a title that call the second reader whatever the model answers.
 HEALTH = re.compile(
     r"\b(?:m[ée]dec|m[ée]dic|malad|patholog|syndrom|sympt[ôo]m|diagnos|traitement|th[ée]rap|chirurg|vaccin|infect|cancer|tumeur|douleur|dose|posolog|toxi|poison|"
-    r"allerg|grossesse|n[ée]onat|p[ée]diatr|psychiatr|psycholog|d[ée]pression|suicid|addict|drogue|alcool|tabac|diab[èe]t|glyc[ée]m|hypertens|cardi|insuffisance|"
+    r"nutrition|pharmac|allerg|grossesse|n[ée]onat|p[ée]diatr|psychiatr|psycholog|d[ée]pression|suicid|addict|drogue|alcool|tabac|diab[èe]t|glyc[ée]m|hypertens|cardi|insuffisance|"
     r"h[ée]morrag|fracture|br[ûu]lure|r[ée]anim|secours|urgence|contracep|sant[ée]|soin|hygi[èe]ne|nutriment|vitamine|r[ée]gime|je[ûu]ne|virus|bact[ée]ri|parasit|"
     r"[ée]pid[ée]mi|pand[ée]mi|antibio|anesth)|(?:ite|ose|algie|[ée]mie|path[ie]e?|ectomie|plastie|scopie)\b", re.I)
 
@@ -78,7 +78,7 @@ class Programme:
         """
         row = self.find(title)
         if row:
-            return self.places[row["group"]], False
+            return self.places[row["group"]], self.health(title, self.places[row["group"]])
         from v1_core import canonical
         from v1_research import obj
         topics = [dict(number=n, domain=r["domain_fr"], topic=r["topic_fr"]) for n, r in enumerate(self.rows, 1)]
@@ -89,7 +89,12 @@ class Programme:
         except RuntimeError as error:
             raise Stop(f"no place was chosen: {error}") from None
         need(1 <= reply["number"] <= len(self.rows), "no place was chosen for this title")
-        return self.rows[reply["number"] - 1]["placement"], reply["health"] != "no" or bool(HEALTH.search(title))
+        placement = self.rows[reply["number"] - 1]["placement"]
+        return placement, reply["health"] != "no" or self.health(title, placement)
+
+    @staticmethod
+    def health(title, placement):
+        return placement.startswith("medecine/") or bool(HEALTH.search(title) or HEALTH.search(placement))
 
 
 def accepted(home, key, number):
@@ -188,6 +193,8 @@ def main():
         exchange = Exchange(home, say=lambda text: print(text, flush=True))
         done = acquire(args.title, exchange, home.parent, tokens=args.tokens, say=lambda text: print(text, flush=True))
         print("ACQUIRED " + json.dumps(done, ensure_ascii=False))
+    except Later as reason:
+        sys.exit(f"LATER {args.title}: {reason}")
     except (Stop, Refused, KeyError, OSError, ValueError) as reason:
         sys.exit(f"NOT ACQUIRED {args.title}: {reason}")
 

@@ -80,7 +80,10 @@ A separate process does the exchanges and alone reads the GitHub key. Another on
 - The supervisor only launches a request or an acquisition on the environment that the operator names. Writing, placing, reading, correcting, laying out, publishing and sending belong to the process of OS. No command outside the application takes part.
 - The layout, the comparison with the former edition and the reader checks live in the application, so production finishes a knowledge without the forge.
 - Without a signed-in model client or without quota, the application says so and starts nothing.
-- The load of the host never refuses a title.
+- The load of the host never refuses a title, nor does a folder busy for a moment.
+- A stop reaches everything that was started for a title, even after the death of an intermediate process.
+- A subject of health always has its second reader, whether the programme or the model placed it.
+- Every open title is always visible, whoever asked it. At most 200 wait at the same time.
 
 ## What remains
 
@@ -91,6 +94,7 @@ The [current chapter](../current/exchange.md) covers the two folders, the branch
 - [The rehearsal](../../../app/tests/v1-exchange-rehearsal.py) passes with the forge, production and a new instance that acquire, send and read each other. [The faults](../../../app/tests/v1-exchange.py) listed below pass at the boundary of the exchange, with simulated releases and formats. A real upgrade from the public version, then back, remains.
 - Private studies of delivered titles stay on the instance. A rule for keeping or removing them is still to be chosen.
 - The screen of the forge site works once both processes run on the instance of that site. Until then the supervisor asks the instance of the working folder.
+- An image of the writer that holds the model client. Until then `OS_WRITER_IMAGE` names one.
 - An operator ends a conflict from the application. Until then both texts stay and the page counts them.
 - Production is bound to the branch only when the operator asks for it. It needs a deployment, a signed-in model client and a key that the code branches refuse.
 
