@@ -1,0 +1,22 @@
+{
+  "clinical": true,
+  "meaning": "Régime alimentaire, étudié en nutrition humaine, qui augmente la part des protéines dans les apports quotidiens, souvent pour maigrir ou préserver la masse musculaire.",
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "alimentation/nutrition",
+  "alias": "regime-hyperproteine",
+  "filename": "article-3d4ef57ecc110cac02d79415.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "1897226541617cb478874bdceed4685013981c34a4f6da75486152bade6ffa91",
+    "layout.json": "849174f6a20ca425ed60d286569d132661da6f1a75bc7e63d5948e90892ddbde",
+    "links.json": "5111626b4d25bd2488ba407642d35aa4103ee188ee8909bf88dfa1ab9d452d21",
+    "record.json": "aa1372f319addb884a93e9ce05603d68f3776c10e63ae451cbc6cc910d7766f6"
+  }
+}

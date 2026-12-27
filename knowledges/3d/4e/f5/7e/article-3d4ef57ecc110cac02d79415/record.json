@@ -1,0 +1,157 @@
+{
+  "allowed": true,
+  "facts": [],
+  "id": "article-3d4ef57ecc110cac02d79415",
+  "kind": "subject",
+  "lang": "fr",
+  "lead": "Un régime hyperprotéiné, ou régime riche en protéines, est une alimentation dans laquelle la part des protéines est augmentée, le plus souvent aux dépens des glucides ou des lipides (les graisses). Il est surtout employé pour perdre du poids, éviter d'en reprendre ou limiter la fonte des muscles pendant un amaigrissement. Aucun seuil unique ne le définit. Chez des adultes qui venaient de maigrir, l'essai PREVIEW, analysé en 2021, visait 25 % de l'énergie quotidienne en protéines, contre 15 % dans le régime de comparaison ; l'étude DIOGENES, décrite dans une synthèse de 2021, comparait 21 % à 17 %. Ce type de régime peut réduire la faim, mais son avantage durable sur le poids reste discuté. Ses effets à long terme sur des reins sains font aussi débat. Lorsque les reins sont déjà malades, des études citées dans une synthèse de 2014 rapportent qu'une forte consommation de protéines accélère la maladie.",
+  "leadRefs": [
+    "source-d5a7e84ff624dc5f127c16ca",
+    "source-785efd73ce92488fb460596d",
+    "source-ca4afecdee8a5a2e5984c91b",
+    "source-ade149ec7df75ff3f01131ca"
+  ],
+  "policy": {
+    "attribution": "Régime hyperprotéiné",
+    "export": true,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "relations": [],
+  "revision": 1,
+  "sections": [
+    {
+      "heading": "Une définition variable",
+      "refs": [
+        "source-d5a7e84ff624dc5f127c16ca",
+        "source-ca4afecdee8a5a2e5984c91b"
+      ],
+      "text": "Le mot « hyperprotéiné » décrit une comparaison plutôt qu'une composition précise. Une synthèse d'essais publiée en 2021 dans la revue Nutrients n'a d'ailleurs fixé aucun critère chiffré : elle demandait seulement que la différence de protéines entre les groupes soit justifiée.\n\nLa teneur en protéines s'exprime souvent en pourcentage de l'énergie, c'est-à-dire des calories de la journée. Selon une synthèse publiée en 2014 dans la revue PLoS ONE, l'Institute of Medicine, un organisme américain, a publié en 2002 une fourchette acceptable de 5 à 35 % des calories quotidiennes sous forme de protéines, variable selon l'âge. Cet organisme soulignait que les données manquaient sur la sécurité à long terme de la limite haute. Cette fourchette n'est donc ni un objectif d'amaigrissement ni une preuve d'innocuité. Les autorités sanitaires fixent par ailleurs un apport de référence en protéines selon le poids corporel, dont la valeur n'est pas indiquée ici.\n\nUn pourcentage ne dit pas tout. Si le total des calories baisse, la part des protéines peut augmenter sans que leur quantité en grammes change. Pour comprendre un régime, il faut donc connaître à la fois l'énergie totale, la quantité de protéines et les aliments qui les apportent."
+    },
+    {
+      "heading": "Des formules diverses",
+      "refs": [
+        "source-ade149ec7df75ff3f01131ca",
+        "source-785efd73ce92488fb460596d"
+      ],
+      "text": "Selon Santé.fr, site public français d'information en santé, ces régimes existent depuis les années 1970 et reviennent régulièrement sous de nouveaux noms. Le site cite parmi les plus connus le régime Dukan et, à un moindre degré, le régime Fricker.\n\nIl distingue des programmes complets et structurés, suivis plusieurs semaines, et l'usage de barres ou de poudres à la place de certains repas. Dans la formule structurée qu'il décrit, les menus reposent surtout sur des substituts de repas protéinés, accompagnés de fruits et légumes, d'un peu d'huile végétale et de compléments de vitamines et de minéraux. Il existe aussi des versions végétariennes.\n\nLes régimes étudiés par les chercheurs ne ressemblent pas toujours à ces programmes commerciaux. L'essai international PREVIEW, dont une analyse a paru en 2021 dans Frontiers in Nutrition, commençait par 8 semaines de régime liquide du commerce, pauvre en calories. Les régimes plus ou moins riches en protéines n'étaient comparés qu'ensuite, pendant la phase de maintien du poids : les participants recevaient alors des repères sur les groupes d'aliments et choisissaient eux-mêmes leurs portions. Les résultats de cette comparaison ne s'appliquent donc pas automatiquement à des sachets protéinés ou à un régime très restrictif."
+    },
+    {
+      "heading": "Comment les protéines agiraient",
+      "refs": [
+        "source-d5a7e84ff624dc5f127c16ca",
+        "source-ade149ec7df75ff3f01131ca"
+      ],
+      "text": "Le premier mécanisme proposé est la satiété, c'est-à-dire la sensation de ne plus avoir faim après avoir mangé. La synthèse publiée en 2021 dans Nutrients rappelle une théorie selon laquelle les protéines rassasient davantage que les glucides, eux-mêmes plus rassasiants que les lipides. Lors de la digestion, des fragments de protéines stimuleraient dans l'intestin des récepteurs qui déclenchent l'envoi de signaux coupe-faim au cerveau.\n\nLe deuxième est la dépense d'énergie liée à la digestion et à la transformation des aliments. Selon la même synthèse, des données assez concordantes indiquent qu'elle augmente avec une alimentation plus riche en protéines. Le corps stocke peu les acides aminés, constituants des protéines ; il doit donc les utiliser rapidement, ce qui consomme de l'énergie.\n\nLes protéines ne sont pas pour autant dépourvues de calories. Santé.fr rappelle qu'un gramme en apporte 4, comme un gramme de glucides, contre 9 pour un gramme de lipides.\n\nEnfin, augmenter les protéines oblige en général à réduire autre chose, le plus souvent les glucides. Les auteurs de la synthèse de 2021 précisent que les essais ne permettent pas de savoir si les effets observés viennent du supplément de protéines ou de cette réduction."
+    },
+    {
+      "heading": "Effets sur la faim et le poids",
+      "refs": [
+        "source-ca4afecdee8a5a2e5984c91b",
+        "source-785efd73ce92488fb460596d",
+        "source-d5a7e84ff624dc5f127c16ca"
+      ],
+      "text": "Les résultats dépendent de la durée et des personnes étudiées. Une synthèse publiée en 2014 dans PLoS ONE rapporte des avantages dans des essais de courte durée, mais cite aussi une méta-analyse, c'est-à-dire un calcul regroupant plusieurs études, qui n'en retrouvait pas à long terme sur les marqueurs de l'obésité, des maladies cardiovasculaires ou de la glycémie.\n\nL'essai PREVIEW a porté sur la prévention du diabète de type 2 dans huit centres d'Europe et d'Océanie. Après 8 semaines de régime liquide pauvre en calories, les personnes ayant perdu au moins 8 % de leur poids suivaient une phase de maintien de 148 semaines. L'analyse publiée en 2021 compare une alimentation visant 25 % de l'énergie en protéines à une autre en visant 15 %. La première a davantage réduit la faim, sans différence de reprise de poids. Elle comportait aussi des glucides élevant moins la glycémie, le taux de sucre dans le sang : l'effet sur la faim ne peut donc pas être attribué aux seules protéines.\n\nL'étude DIOGENES, décrite dans la synthèse de 2021 de Nutrients, donne un résultat différent. Après un amaigrissement moyen de 10,3 kg, les participants à glycémie normale ont repris 1,4 kg de plus avec 17 % de protéines qu'avec 21 %. Chez les personnes atteintes de prédiabète, une glycémie élevée sans atteindre le niveau du diabète, l'écart atteignait 5,8 kg. Mais cette analyse a été faite après coup et, dans ce sous-groupe, 7 personnes seulement suivaient le régime à 17 % et 23 le régime à 21 %.\n\nCes deux essais ne permettent pas de chiffrer un bénéfice moyen valable pour toutes les personnes en surpoids. La synthèse de 2021 comporte aussi un calcul regroupant plusieurs essais sur le poids d'adultes en surpoids ou obèses, mais son résultat moyen n'est pas rapporté ici."
+    },
+    {
+      "heading": "Masse musculaire",
+      "refs": [
+        "source-ade149ec7df75ff3f01131ca"
+      ],
+      "text": "Un amaigrissement ne fait pas perdre uniquement de la graisse. Santé.fr explique que, lorsque les calories manquent et que les réserves de glycogène, forme de stockage du glucose, sont épuisées, le corps utilise des protéines des muscles comme source d'énergie. Un apport alimentaire plus élevé en protéines réduit cette fonte, sans que le site indique dans quelle mesure.\n\nPréserver le muscle n'est pas en gagner. D'après Santé.fr, un régime hyperprotéiné pauvre en calories ne favorise pas la prise de masse musculaire chez les sportifs, car celle-ci demande davantage d'énergie. Cette remarque vise la restriction calorique. Elle ne permet pas de conclure sur un supplément de protéines associé à un entraînement de musculation sans restriction."
+    },
+    {
+      "heading": "Reins, calculs et goutte",
+      "refs": [
+        "source-ca4afecdee8a5a2e5984c91b"
+      ],
+      "text": "Les reins éliminent les déchets issus des protéines. La synthèse publiée en 2014 dans PLoS ONE a comparé des alimentations plus ou moins riches en protéines chez des adultes sans maladie rénale chronique établie. Avec les régimes riches en protéines, le débit de filtration, c'est-à-dire le volume de sang filtré par les reins en un temps donné, était plus élevé, de même que l'urée, un déchet des protéines, dans le sang et le calcium dans les urines.\n\nL'interprétation est délicate. Les auteurs jugent que la plupart de ces changements pourraient être une adaptation normale, sans conséquence clinique. Ils rappellent toutefois qu'une filtration excessive et prolongée est soupçonnée d'abîmer les reins, que des maladies rénales débutantes passent souvent inaperçues et que le risque rénal est élevé chez les personnes obèses. Ils appellent donc à la prudence envers les programmes d'amaigrissement hyperprotéinés, surtout à base de produits animaux.\n\nUn essai de 2 ans cité par la même synthèse, mené chez des personnes obèses non diabétiques, n'a pas montré d'effet nocif d'un régime riche en protéines sur la filtration. En le citant, la synthèse ne précise pas l'état initial des reins des participants : ce résultat ne peut donc pas être étendu aux personnes atteintes d'une maladie rénale.\n\nLa situation est plus préoccupante quand les reins sont déjà atteints : la même synthèse rapporte des études, chez l'animal et chez l'être humain, où une forte consommation de protéines accélérait la maladie rénale chronique. Elle cite aussi des données d'observation recueillies chez des femmes. Une consommation élevée de protéines animales non laitières pourrait accélérer le déclin des reins en cas d'insuffisance rénale légère déjà présente. Chez celles dont la fonction rénale était normale, un apport élevé en protéines n'était pas associé à un déclin.\n\nLe calcium urinaire est lié aux calculs rénaux : une étude citée dans cette synthèse a observé une hausse de ce risque chez des personnes en bonne santé après 6 semaines. L'acide urique, dont l'excès peut provoquer la goutte, une inflammation douloureuse des articulations, n'augmentait nettement qu'une fois écarté un essai fondé sur des protéines végétales. Selon les auteurs, cette hausse s'explique très probablement par une plus grande consommation d'aliments d'origine animale riches en purines, substances que le corps transforme en acide urique."
+    },
+    {
+      "heading": "Le rôle des aliments choisis",
+      "refs": [
+        "source-ade149ec7df75ff3f01131ca",
+        "source-ca4afecdee8a5a2e5984c91b"
+      ],
+      "text": "Deux régimes aussi riches en protéines l'un que l'autre peuvent différer par leurs graisses, leurs fibres et leurs effets possibles sur la santé. Santé.fr associe un risque cardiovasculaire accru aux versions riches en graisses animales et juge les versions végétariennes plus cohérentes avec les recommandations d'équilibre alimentaire.\n\nLa synthèse de 2014 de PLoS ONE cite un suivi de 26 ans de la Nurses' Health Study, une grande enquête américaine menée auprès d'infirmières. La viande rouge et les produits laitiers gras y étaient associés à un risque plus élevé de maladie coronarienne, c'est-à-dire des artères du cœur. La volaille, le poisson et les fruits à coque étaient associés à un risque plus faible. Il s'agit d'une observation d'habitudes alimentaires, non d'un essai de régime hyperprotéiné : elle ne prouve pas que ces aliments soient seuls en cause.\n\nPour les reins, l'importance de l'origine des protéines est discutée. La même synthèse mentionne des auteurs pour qui une consommation élevée et prolongée pourrait nuire à des reins normaux, que les protéines soient surtout animales ou végétales."
+    },
+    {
+      "heading": "Durée et questions ouvertes",
+      "refs": [
+        "source-ade149ec7df75ff3f01131ca",
+        "source-785efd73ce92488fb460596d",
+        "source-d5a7e84ff624dc5f127c16ca",
+        "source-ca4afecdee8a5a2e5984c91b"
+      ],
+      "text": "La tenue dans le temps est une difficulté majeure. Santé.fr décrit une perte de poids initiale rapide, souvent suivie d'une reprise, parfois au-delà du poids de départ. Le site signale aussi un risque de carences et estime que ces régimes n'aident pas à acquérir des habitudes alimentaires durables. La reprise de poids n'est cependant pas propre à cette méthode : après un amaigrissement, le corps peut dépenser moins d'énergie et la faim peut augmenter, rappelle l'analyse de PREVIEW publiée en 2021.\n\nPlusieurs questions restent ouvertes. La sécurité d'apports très élevés pendant de longues années est mal établie dans les travaux présentés ici. Il reste également difficile de séparer l'effet des protéines de celui de la baisse des glucides, et de savoir qui en tire le plus d'avantages. La synthèse publiée en 2021 dans Nutrients évoque une réponse plus favorable chez les personnes dont la glycémie est mal régulée, mais elle s'appuie pour cela sur des analyses faites après coup."
+    }
+  ],
+  "slug": "article-3d4ef57ecc110cac02d79415",
+  "sources": [
+    {
+      "edition": "PMC8468854 · 2026-12-27 · 4e4be590eb6093889cffb6c01d5560ed1a85c865879b8d1845ad5ac563c9cc1d",
+      "id": "source-d5a7e84ff624dc5f127c16ca",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC8468854.1/PMC8468854.1.xml",
+      "policy": {
+        "attribution": "Are Dietary Proteins the Key to Successful Body Weight Management? A Systematic Review and Meta-Analysis of Studies Assessing Body Weight Outcomes after Interventions with Increased Dietary Protein · PMC8468854 · 2026-12-27 · 4e4be590eb6093889cffb6c01d5560ed1a85c865879b8d1845ad5ac563c9cc1d",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Are Dietary Proteins the Key to Successful Body Weight Management? A Systematic Review and Meta-Analysis of Studies Assessing Body Weight Outcomes after Interventions with Increased Dietary Protein · PMC8468854 · 2026-12-27 · 4e4be590eb6093889cffb6c01d5560ed1a85c865879b8d1845ad5ac563c9cc1d",
+      "url": ""
+    },
+    {
+      "edition": "PMC8203925 · 2026-12-27 · 86737873037f896f9aca75015c9a072ac12b06bfc56882c5e43cc0dd2c344a96",
+      "id": "source-785efd73ce92488fb460596d",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC8203925.1/PMC8203925.1.xml",
+      "policy": {
+        "attribution": "A High-Protein, Low Glycemic Index Diet Suppresses Hunger but Not Weight Regain After Weight Loss: Results From a Large, 3-Years Randomized Trial (PREVIEW) · PMC8203925 · 2026-12-27 · 86737873037f896f9aca75015c9a072ac12b06bfc56882c5e43cc0dd2c344a96",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "A High-Protein, Low Glycemic Index Diet Suppresses Hunger but Not Weight Regain After Weight Loss: Results From a Large, 3-Years Randomized Trial (PREVIEW) · PMC8203925 · 2026-12-27 · 86737873037f896f9aca75015c9a072ac12b06bfc56882c5e43cc0dd2c344a96",
+      "url": ""
+    },
+    {
+      "edition": "PMC4031217 · 2026-12-27 · c0a4c85bba9709fe181dd4614ff821dae5b764301f060fa3e6e0fb110da5ae49",
+      "id": "source-ca4afecdee8a5a2e5984c91b",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC4031217.1/PMC4031217.1.xml",
+      "policy": {
+        "attribution": "Comparison of High vs. Normal/Low Protein Diets on Renal Function in Subjects without Chronic Kidney Disease: A Systematic Review and Meta-Analysis · PMC4031217 · 2026-12-27 · c0a4c85bba9709fe181dd4614ff821dae5b764301f060fa3e6e0fb110da5ae49",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Comparison of High vs. Normal/Low Protein Diets on Renal Function in Subjects without Chronic Kidney Disease: A Systematic Review and Meta-Analysis · PMC4031217 · 2026-12-27 · c0a4c85bba9709fe181dd4614ff821dae5b764301f060fa3e6e0fb110da5ae49",
+      "url": ""
+    },
+    {
+      "edition": "web-011a87c7c5b5774e · 2026-12-27 · d11c32cb80df891fa2567d949a4b8f4d1dd2d8beb5751c04101a69c1d99c22eb",
+      "id": "source-ade149ec7df75ff3f01131ca",
+      "locator": "https://www.sante.fr/decryptage/nos-reponses/que-penser-des-regimes-alimentaires-hyperproteines",
+      "policy": {
+        "attribution": "Que penser des régimes alimentaires hyperprotéinés ? · web-011a87c7c5b5774e · 2026-12-27 · d11c32cb80df891fa2567d949a4b8f4d1dd2d8beb5751c04101a69c1d99c22eb",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Que penser des régimes alimentaires hyperprotéinés ? · web-011a87c7c5b5774e · 2026-12-27 · d11c32cb80df891fa2567d949a4b8f4d1dd2d8beb5751c04101a69c1d99c22eb",
+      "url": ""
+    }
+  ],
+  "title": "Régime hyperprotéiné",
+  "type": "Article"
+}
