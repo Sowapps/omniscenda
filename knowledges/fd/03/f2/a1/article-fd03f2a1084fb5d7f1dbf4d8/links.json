@@ -1,9 +1,93 @@
 {
-  "texts": {},
-  "refused": {},
+  "texts": {
+    "33ae7baaf2cb7e93166702b5fa0946f744dc7780a82980e07aed03af0ee429f1": [
+      [
+        92,
+        118,
+        "article-0680bd7226500bf10be4fd9b"
+      ],
+      [
+        122,
+        125,
+        "article-ffbab4fdc5c21d34b15fc5a1"
+      ],
+      [
+        282,
+        286,
+        "article-fba73214e60ba237adbf99cd"
+      ],
+      [
+        320,
+        323,
+        "article-1d457300c940afb3bdbdc407"
+      ],
+      [
+        667,
+        692,
+        "article-98cade58155cd017710310bf"
+      ]
+    ],
+    "96aa0fa3f55aae0abc2f51795ec4a0df17854aee2dc1fc7d2adfb60976a3ca7d": [
+      [
+        33,
+        43,
+        "article-3b7041bf43a3f3a41b54ce53"
+      ],
+      [
+        234,
+        241,
+        "article-44fa3a5219a87ebff5533fe7"
+      ],
+      [
+        470,
+        476,
+        "article-e3ca8caa62dc0341a38c0cac"
+      ],
+      [
+        609,
+        613,
+        "article-0c5ca2836c8c474d83f82bf2"
+      ],
+      [
+        839,
+        842,
+        "article-fcb835a64cf11e03a1edd279"
+      ]
+    ]
+  },
+  "refused": {
+    "33ae7baaf2cb7e93166702b5fa0946f744dc7780a82980e07aed03af0ee429f1": [
+      [
+        3,
+        6,
+        "article-c04befbb7f43009576bfbb0e"
+      ]
+    ],
+    "0ce492b07c10c466905838cba1a96cf10e46582c8887113d1a30ae65bc54b6e9": [
+      [
+        701,
+        704,
+        "article-c04befbb7f43009576bfbb0e"
+      ]
+    ],
+    "f927fc4ececfc265db591eea13aa00610601bf194f8c5339afcc42f9b7637bb0": [
+      [
+        314,
+        322,
+        "article-5de570dd7ee9a22e97a244f3"
+      ],
+      [
+        703,
+        711,
+        "article-5de570dd7ee9a22e97a244f3"
+      ]
+    ]
+  },
   "names": {
     "title": "DOM",
+    "proper": true,
     "forms": [
+      "DOM",
       "Document Object Model",
       "modèle objet de document"
     ]
