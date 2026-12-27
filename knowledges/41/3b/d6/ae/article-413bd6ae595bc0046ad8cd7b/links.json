@@ -1,0 +1,57 @@
+{
+  "texts": {
+    "c3e78baa0942b74103ba850d4202e6f45adbffdc982ec06bc3e6218882d152bb": [
+      [
+        570,
+        579,
+        "article-f2a61374096be85527d0fec4"
+      ],
+      [
+        975,
+        980,
+        "article-fc312dee9697585c4efc145c"
+      ]
+    ],
+    "b3deed61fbc9dc2e47f701d3050ceb772404a5650223a403efbe3bea50e74aa5": [
+      [
+        1322,
+        1333,
+        "article-fc33e9bd8154afd9e9f6472e"
+      ]
+    ],
+    "d7bed9172db8759a37571c0c4a33f9bf84323913f4918fbc21b5239b95e9545b": [
+      [
+        681,
+        684,
+        "article-8d3d1f399698be7cf9bc1d8d"
+      ],
+      [
+        685,
+        687,
+        "article-cc06ccd6187ad3c265c97c6a"
+      ],
+      [
+        734,
+        742,
+        "article-5de570dd7ee9a22e97a244f3"
+      ]
+    ]
+  },
+  "refused": {
+    "36e791cb1bb5c5c915386c7f53d759f343e957ecbeaadee47f96d511b639dd50": [
+      [
+        1676,
+        1682,
+        "article-845574402774fe14f82c4733"
+      ]
+    ]
+  },
+  "names": {
+    "title": "Unix",
+    "proper": true,
+    "forms": [
+      "Unix",
+      "UNIX"
+    ]
+  }
+}
