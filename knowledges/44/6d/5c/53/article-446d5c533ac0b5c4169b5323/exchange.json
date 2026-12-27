@@ -1,0 +1,22 @@
+{
+  "clinical": false,
+  "meaning": "Processus biologique de reproduction des plantes à graines, en botanique, par lequel le pollen est transporté des organes mâles vers les organes femelles.",
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "biologie/mecanismes-du-vivant",
+  "alias": "pollinisation",
+  "filename": "article-446d5c533ac0b5c4169b5323.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "53d3bf12de8017734b56feb4afe3a64ffe217167f8c1fba890d1925cfd5bc2a9",
+    "layout.json": "b7e2ff705ab4861b80222210a46e0b367f2d86e81cd3cfe226155fdd06c82f6f",
+    "links.json": "65be972465b46b59d1e88ca5175f6c4d5bca937a894d9142a46104d8b5c1a693",
+    "record.json": "db3be12e8345d9c2af9954a692bb4117b0f0143096f1f100639430d0326ea552"
+  }
+}
