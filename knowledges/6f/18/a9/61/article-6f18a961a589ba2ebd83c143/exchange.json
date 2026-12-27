@@ -1,0 +1,22 @@
+{
+  "clinical": true,
+  "meaning": "L'examen clinique est, en médecine, l'évaluation directe d'un patient par un médecin, comprenant l'interrogatoire et l'examen physique, pour orienter le diagnostic.",
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "medecine/disciplines",
+  "alias": "examen-clinique",
+  "filename": "article-6f18a961a589ba2ebd83c143.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "4621678658654550f8071233b1130341f13193a34df96de792f5e162fedf873e",
+    "layout.json": "419226b4a248a702bfb8cdc020d3d52b1c43e5eda15a48b699364f39be4d739d",
+    "links.json": "55d4785b994210ea55dc1bc3e23e4e2017f7395f639d71f75e3b07a5c60946d5",
+    "record.json": "80fe9d125e58ae0d5964d07ca343063a836ec14664b2a97ce67e1d1999e71451"
+  }
+}

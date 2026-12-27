@@ -1,0 +1,146 @@
+{
+  "allowed": true,
+  "facts": [],
+  "id": "article-6f18a961a589ba2ebd83c143",
+  "kind": "subject",
+  "lang": "fr",
+  "lead": "L'examen clinique est l'évaluation directe d'un patient par un médecin, en sa présence, afin d'orienter le diagnostic. Il réunit deux temps : l'interrogatoire, appelé aussi anamnèse, au cours duquel le médecin recueille le récit du patient, et l'examen physique, au cours duquel il examine son corps. Il se distingue des examens complémentaires, comme les analyses de laboratoire. Plusieurs études parues entre 1975 et 2000 attribuent à l'interrogatoire la plus grande part des diagnostics posés. L'examen physique y conduit moins souvent à lui seul, mais il aide aussi à écarter des hypothèses. La fiabilité des signes recherchés est limitée pour certains d'entre eux, et un examen omis ou mal interprété peut contribuer à un diagnostic manqué ou tardif.",
+  "leadRefs": [
+    "source-d42c513748b95f2cf6bc11b3",
+    "source-72d0b008189603e0fe7b20fd",
+    "source-49f8d68c4fdb63593e034b47",
+    "source-542f453bfb2c05c218f7b1ce"
+  ],
+  "policy": {
+    "attribution": "Examen clinique",
+    "export": true,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "relations": [],
+  "revision": 1,
+  "sections": [
+    {
+      "heading": "Interrogatoire et examen physique",
+      "refs": [
+        "source-d42c513748b95f2cf6bc11b3",
+        "source-72d0b008189603e0fe7b20fd",
+        "source-eac75c5baf51c7011c33baab",
+        "source-49f8d68c4fdb63593e034b47"
+      ],
+      "text": "L'interrogatoire est un échange au cours duquel le médecin établit, avec le patient, l'histoire de celui-ci. Les ouvrages réunis ici ne détaillent pas les sujets qu'il aborde. Un éditorial publié en 2003 dans le São Paulo Medical Journal insiste sur la part active du patient. Il reprend une distinction proposée par d'autres auteurs : « prendre » une histoire évoquerait un agresseur face à une victime, alors que la « construire » permet un effort commun du médecin et du malade.\n\nL'examen physique porte sur le corps lui-même. L'encyclopédie médicale MedlinePlus, publiée par la Bibliothèque nationale de médecine des États-Unis, le décrit comme une vérification du corps, faite par un professionnel de santé, pour déterminer si la personne a ou non un problème physique.\n\nUn guide d'enseignement destiné aux infirmières, daté de 2021, présente quatre techniques. L'inspection consiste à observer la personne, sans la toucher. La palpation consiste à toucher, par exemple pour sentir une grosseur sur une jambe. La percussion consiste à tapoter le corps pour produire des sons. L'auscultation consiste à écouter les sons du corps, par exemple ceux du cœur. Selon ce guide, toutes ces techniques ne s'appliquent pas à chaque partie du corps, et leur ordre peut changer, notamment selon la partie examinée. Cet ordre n'est pas détaillé ici.\n\nL'auscultation des poumons, c'est-à-dire l'écoute des bruits de la respiration au stéthoscope, peut aussi faire partie de l'examen physique."
+    },
+    {
+      "heading": "Part de chaque temps dans le diagnostic",
+      "refs": [
+        "source-d42c513748b95f2cf6bc11b3"
+      ],
+      "text": "Des chercheurs ont tenté de mesurer ce que chaque étape apporte au diagnostic. L'éditorial de 2003 du São Paulo Medical Journal résume plusieurs de ces travaux. Dans celui de Hampton et de ses collègues, paru en 1975 et portant sur 80 patients au Royaume-Uni, l'interrogatoire était à l'origine de 82,5 % des diagnostics, l'examen physique de 8,75 % et le laboratoire de 8,75 %. Dans celui de Sandler, en 1979, l'interrogatoire était décisif pour 56 % des diagnostics parmi 630 patients.\n\nDes proportions voisines de celles de Hampton ont été obtenues ailleurs. Aux États-Unis, l'étude de Peterson et de ses collègues, menée en consultation externe et datée de 1992, attribue le diagnostic final à l'interrogatoire chez 76 % des patients, à l'examen physique chez 12 % et au laboratoire chez 11 %. En Inde, celle de Roshan et Rao, en 2000, donne respectivement 78,6 %, 8,2 % et 13,2 %.\n\nCes chiffres ne valent pas pour toute la médecine. Les études sont anciennes et les patients diffèrent de l'une à l'autre. L'éditorial signale en outre que la part de l'interrogatoire baisse si l'on compte les diagnostics issus du dépistage, puisque celui-ci s'adresse à des personnes sans symptômes. Enfin, un faible pourcentage ne signifie pas qu'une étape est inutile : il compte les diagnostics qu'elle a permis de poser, et non ceux qu'elle a aidé à écarter."
+    },
+    {
+      "heading": "Fiabilité d'un signe : l'exemple de l'auscultation pulmonaire",
+      "refs": [
+        "source-49f8d68c4fdb63593e034b47"
+      ],
+      "text": "Un signe relevé à l'examen n'est pas une preuve. Pour juger de sa valeur, on utilise notamment deux mesures. La sensibilité est la proportion de personnes malades chez qui le signe est présent. La spécificité est la proportion de personnes non atteintes chez qui il est absent.\n\nUne méta-analyse publiée en 2020 dans Scientific Reports, c'est-à-dire un calcul regroupant les résultats de plusieurs études, a évalué ainsi l'auscultation des poumons chez des adultes ayant des symptômes respiratoires. Sur 34 études, la sensibilité globale était de 37 % et la spécificité de 89 %. Une auscultation normale laissait donc échapper une grande partie des maladies recherchées, tandis qu'une anomalie était plus rare chez les personnes non atteintes.\n\nLes résultats variaient selon la maladie. Ils sont donnés ici sur une échelle de 0 à 1, où 1 équivaut à 100 %. Pour la pneumonie, une infection du poumon, la sensibilité était de 0,33 et la spécificité de 0,87. Pour la présence d'air ou de sang entre le poumon et la paroi du thorax, étudiée chez des blessés, elles atteignaient 0,70 et 0,99.\n\nLes auteurs soulignent que, dans l'ensemble, les études regroupées donnaient des résultats très différents entre elles, ce qui limite la portée des moyennes. Ces écarts n'étaient toutefois pas significatifs pour la présence d'air ou de sang autour du poumon. Leur analyse de l'ensemble des études suggère aussi un biais de publication : les travaux publiés pourraient ne pas refléter tous ceux qui ont été menés.\n\nCes valeurs concernent la seule auscultation pulmonaire. Elles ne mesurent ni la fiabilité des autres signes, ni celle d'un examen clinique complet."
+    },
+    {
+      "heading": "Omissions et erreurs d'interprétation",
+      "refs": [
+        "source-542f453bfb2c05c218f7b1ce"
+      ],
+      "text": "L'examen physique peut aussi être en cause dans une erreur médicale. Une étude de Verghese et de ses collègues, parue en 2015 dans l'American Journal of Medicine, a demandé à des médecins de rapporter des cas où un défaut de l'examen physique avait contribué à un diagnostic manqué ou tardif. Elle est résumée par PSNet, le site de l'agence fédérale américaine AHRQ consacré à la sécurité des patients.\n\nD'après ce résumé, la majorité des cas rapportés étaient des omissions : l'examen physique n'avait pas été fait du tout. Une plus petite part tenait à une mauvaise interprétation ou à l'oubli d'un élément précis. Outre les retards et les échecs de diagnostic, les médecins ont décrit des traitements excessifs et des coûts supplémentaires.\n\nCette enquête montre comment de telles erreurs se produisent, mais pas à quelle fréquence. Elle repose sur des cas choisis et racontés par des médecins, et non sur le suivi de l'ensemble des examens pratiqués."
+    },
+    {
+      "heading": "Place face aux examens complémentaires",
+      "refs": [
+        "source-d42c513748b95f2cf6bc11b3",
+        "source-49f8d68c4fdb63593e034b47"
+      ],
+      "text": "L'examen clinique et les examens complémentaires ne jouent pas toujours le même rôle. Dans l'étude américaine de 1992 résumée par le São Paulo Medical Journal, l'examen physique et le laboratoire menaient à moins de diagnostics que l'interrogatoire. Ils servaient cependant à exclure certaines possibilités et renforçaient la confiance des médecins dans leur diagnostic.\n\nLes avis divergent sur la place à donner à l'examen clinique. L'éditorial de 2003 y voit l'outil le plus puissant du médecin, alors que beaucoup d'examens complémentaires sont coûteux et que certains sont invasifs, c'est-à-dire qu'ils pénètrent dans le corps. Il s'agit d'un texte d'opinion, qui plaide ouvertement pour l'interrogatoire et l'examen physique.\n\nLes auteurs de la méta-analyse de 2020 sont plus réservés sur un geste précis. Selon eux, chez l'adulte ayant des symptômes respiratoires, l'auscultation des poumons devrait céder la place à de meilleures méthodes diagnostiques lorsqu'elles sont disponibles. Ils ne lui reconnaissent encore un rôle que là où les moyens sont limités, où la maladie est fréquente et où l'examinateur est expérimenté.\n\nCes deux positions ne portent pas sur le même objet : l'une défend l'ensemble de la rencontre entre médecin et patient, l'autre juge un seul geste. La seconde ne permet donc pas de conclure que l'examen clinique dans son ensemble serait dépassé."
+    }
+  ],
+  "slug": "article-6f18a961a589ba2ebd83c143",
+  "sources": [
+    {
+      "edition": "PMC11110633 · 2026-12-27 · 8b4f2692c684f83af22855d7d5c216840a16d914bd2d70e40745c1ed4ca81260",
+      "id": "source-d42c513748b95f2cf6bc11b3",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11110633.1/PMC11110633.1.xml",
+      "policy": {
+        "attribution": "Do you believe in the power of clinical examination? The answer must be yes! · PMC11110633 · 2026-12-27 · 8b4f2692c684f83af22855d7d5c216840a16d914bd2d70e40745c1ed4ca81260",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Do you believe in the power of clinical examination? The answer must be yes! · PMC11110633 · 2026-12-27 · 8b4f2692c684f83af22855d7d5c216840a16d914bd2d70e40745c1ed4ca81260",
+      "url": ""
+    },
+    {
+      "edition": "web-530a512cb2e42a4d · 2026-12-27 · ef796fbf1a7492244e4ef15ce451de149d9c295c9398c2ecab0782d593939981",
+      "id": "source-72d0b008189603e0fe7b20fd",
+      "locator": "https://medlineplus.gov/ency/article/002274.htm",
+      "policy": {
+        "attribution": "Physical examination: MedlinePlus Medical Encyclopedia · web-530a512cb2e42a4d · 2026-12-27 · ef796fbf1a7492244e4ef15ce451de149d9c295c9398c2ecab0782d593939981",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Physical examination: MedlinePlus Medical Encyclopedia · web-530a512cb2e42a4d · 2026-12-27 · ef796fbf1a7492244e4ef15ce451de149d9c295c9398c2ecab0782d593939981",
+      "url": ""
+    },
+    {
+      "edition": "PMC7192898 · 2026-12-27 · 078a6fda0986316229c37e980b9deb0c3d4ce572b5edc03161ab025735d38a47",
+      "id": "source-49f8d68c4fdb63593e034b47",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC7192898.1/PMC7192898.1.xml",
+      "policy": {
+        "attribution": "The diagnostic accuracy of lung auscultation in adult patients with acute pulmonary pathologies: a meta-analysis · PMC7192898 · 2026-12-27 · 078a6fda0986316229c37e980b9deb0c3d4ce572b5edc03161ab025735d38a47",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "The diagnostic accuracy of lung auscultation in adult patients with acute pulmonary pathologies: a meta-analysis · PMC7192898 · 2026-12-27 · 078a6fda0986316229c37e980b9deb0c3d4ce572b5edc03161ab025735d38a47",
+      "url": ""
+    },
+    {
+      "edition": "web-cc9c1b82a47516a2 · 2026-12-27 · dd78f7e2263ef1ff527f6245be6b02fc8691487751c57bd4c13fba2d4f28a6db",
+      "id": "source-542f453bfb2c05c218f7b1ce",
+      "locator": "https://psnet.ahrq.gov/issue/inadequacies-physical-examination-cause-medical-errors-and-adverse-events-collection",
+      "policy": {
+        "attribution": "Inadequacies of physical examination as a cause of medical errors and adverse events: a collection of vignettes. | PSNet · web-cc9c1b82a47516a2 · 2026-12-27 · dd78f7e2263ef1ff527f6245be6b02fc8691487751c57bd4c13fba2d4f28a6db",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Inadequacies of physical examination as a cause of medical errors and adverse events: a collection of vignettes. | PSNet · web-cc9c1b82a47516a2 · 2026-12-27 · dd78f7e2263ef1ff527f6245be6b02fc8691487751c57bd4c13fba2d4f28a6db",
+      "url": ""
+    },
+    {
+      "edition": "web-a9f337521b182cd5 · 2026-12-27 · 29e6c57d7d66cbd35e1d27844fdf27628f27c1312b14490d17e823364da7b86c",
+      "id": "source-eac75c5baf51c7011c33baab",
+      "locator": "https://pressbooks.library.torontomu.ca/ippa/chapter/chapter-1/",
+      "policy": {
+        "attribution": "Objective Assessment – Physical Examination Techniques: A Nurse’s Guide · web-a9f337521b182cd5 · 2026-12-27 · 29e6c57d7d66cbd35e1d27844fdf27628f27c1312b14490d17e823364da7b86c",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Objective Assessment – Physical Examination Techniques: A Nurse’s Guide · web-a9f337521b182cd5 · 2026-12-27 · 29e6c57d7d66cbd35e1d27844fdf27628f27c1312b14490d17e823364da7b86c",
+      "url": ""
+    }
+  ],
+  "title": "Examen clinique",
+  "type": "Article"
+}
