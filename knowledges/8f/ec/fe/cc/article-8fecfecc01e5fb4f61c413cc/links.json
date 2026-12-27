@@ -1,0 +1,30 @@
+{
+  "texts": {
+    "cb05a427232ced2d3ef6862854d000ae73da87ad649e30b9d7cb11566a69c652": [
+      [
+        557,
+        563,
+        "article-b0844c5ec26683bf39109760"
+      ]
+    ]
+  },
+  "refused": {
+    "68838eb3828d934c53cabc9f36d24610bffd26b4af5a52e3fe8b64eae812a4bc": [
+      [
+        106,
+        112,
+        "article-845574402774fe14f82c4733"
+      ]
+    ]
+  },
+  "names": {
+    "title": "Code de Hammurabi",
+    "proper": true,
+    "forms": [
+      "Code de Hammurabi",
+      "Code d'Hammurabi",
+      "Code d'Hammourabi",
+      "Code de Hammourabi"
+    ]
+  }
+}
