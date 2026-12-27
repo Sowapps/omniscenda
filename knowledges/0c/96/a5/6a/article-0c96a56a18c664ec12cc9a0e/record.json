@@ -15,11 +15,15 @@
   "id": "article-0c96a56a18c664ec12cc9a0e",
   "kind": "subject",
   "lang": "fr",
-  "lead": "La RFC 9000 définit le cœur de QUIC version 1, un protocole de transport dont les paquets circulent dans des datagrammes UDP. Une connexion peut porter plusieurs flux simultanés, chacun transmettant des octets dans l’ordre. HTTP/3 s’appuie sur QUIC pour transporter les échanges du Web, mais QUIC fournit des mécanismes de transport distincts du protocole applicatif.",
+  "lead": "La RFC 9000 définit le cœur de QUIC version 1, un protocole de transport dont les paquets circulent dans des datagrammes UDP. Une connexion peut porter plusieurs flux simultanés, chacun transmettant des octets dans l’ordre. HTTP/3 s’appuie sur QUIC pour transporter les échanges du Web, mais QUIC fournit des mécanismes de transport distincts du protocole applicatif. Né d’une expérience menée chez Google, QUIC a ensuite été retravaillé et normalisé au sein de l’Internet Engineering Task Force (IETF), un organisme qui élabore des normes techniques d’Internet. Il vise notamment à réduire les délais d’établissement et les attentes liées aux pertes, mais ses performances dépendent des conditions d’utilisation et certains réseaux bloquent le trafic UDP dont il a besoin.",
   "leadRefs": [
     "source-5aefd311dec285c7a948f79f",
     "source-6b74d635b99e1791be38e4e5",
-    "source-d4518809270a474fc541f490"
+    "source-d4518809270a474fc541f490",
+    "source-860fca8f5362d3a1dfc38125",
+    "source-492202830a296803b68ca5cd",
+    "source-4dcbcec3c9d1812615c8345f",
+    "source-68e966b4ebf66b13f9b90c3e"
   ],
   "policy": {
     "attribution": "RFC 9000 QUIC version 1 sur UDP",
@@ -31,7 +35,7 @@
   },
   "published": true,
   "relations": [],
-  "revision": 2,
+  "revision": 3,
   "sections": [
     {
       "heading": "Périmètre de la version 1",
@@ -84,6 +88,49 @@
         "source-d65fb668e5395e2d6c1ca650"
       ],
       "text": "Pour les paquets que QUIC protège en intégrité et chiffre, la protection de l’intégrité couvre tout le paquet, en-tête compris, tandis que le chiffrement n’en couvre qu’une partie. Cette description ne vaut pas pour tous les paquets : les paquets de négociation de version ne sont ni protégés en intégrité ni chiffrés. Même lorsque les données sont chiffrées, certaines caractéristiques du trafic restent observables : dans leur étude sur la classification du trafic QUIC, les auteurs de Balancing Complexity and Performance in Convolutional Neural Network Models for QUIC Traffic Classification utilisent notamment la taille des paquets et le délai écoulé depuis le paquet précédent."
+    },
+    {
+      "heading": "Origine du protocole et choix d’UDP",
+      "refs": [
+        "source-492202830a296803b68ca5cd",
+        "source-8791152158d263f32bfb4fc1",
+        "source-68e966b4ebf66b13f9b90c3e",
+        "source-860fca8f5362d3a1dfc38125"
+      ],
+      "text": "Avant QUIC, les échanges sécurisés du Web reposaient couramment sur TCP, le protocole de transport qui livre les octets dans un ordre unique, complété par TLS pour le chiffrement. Avec HTTP/2, plusieurs ressources peuvent partager une même connexion TCP, mais la perte d’un segment, c’est-à-dire d’un morceau de cette suite d’octets, peut faire attendre toutes les autres. La négociation de TLS allongeait aussi l’ouverture de la connexion. Le projet QUIC cherchait à réduire ces attentes, en particulier le temps de chargement des pages.\n\nModifier TCP à grande échelle est difficile, car il est intégré au noyau des systèmes d’exploitation, leur partie centrale. Des équipements intermédiaires, comme les pare-feu et les traducteurs d’adresses, peuvent en outre bloquer un protocole qu’ils ne reconnaissent pas. QUIC construit donc ses fonctions de transport au-dessus d’UDP, que ces équipements savent généralement traiter. Il peut ainsi être intégré à une application sans attendre une mise à jour du système ou du réseau. Le chiffrement d’une grande partie des informations de contrôle évite aussi que ces équipements se mettent à dépendre de leur format, ce qui figerait le protocole.\n\nLe travail de l’IETF a séparé nettement le transport, QUIC, de l’application, HTTP/3, et remplacé le mécanisme cryptographique d’origine par TLS 1.3. Selon un récit publié par l’entreprise Fastly et signé par l’un des responsables de la rédaction des documents, cette normalisation a demandé près de cinq ans."
+    },
+    {
+      "heading": "Protection contre les attaques par amplification",
+      "refs": [
+        "source-63ad6dd1b2708ce875b0df6c"
+      ],
+      "text": "Un attaquant peut envoyer un petit message à un serveur en indiquant faussement l’adresse d’une victime comme adresse d’expédition. Si le serveur répond par un volume bien plus grand, c’est la victime qui le reçoit : on parle d’attaque par amplification. La principale défense de QUIC consiste à vérifier que le correspondant peut réellement recevoir des paquets à l’adresse qu’il annonce.\n\nTant que cette vérification n’a pas abouti, la norme interdit au serveur d’envoyer à cette adresse plus de trois fois le nombre d’octets qu’il en a reçus. Cette règle borne l’effet d’une attaque ; elle n’empêche pas tout envoi vers une adresse usurpée. Elle a aussi une contrepartie : un serveur qui atteint la limite doit attendre de nouveaux paquets du client avant de poursuivre. Pour éviter que chacun attende l’autre après une perte, le client est tenu d’envoyer un paquet de relance au bout d’un certain délai."
+    },
+    {
+      "heading": "Obstacles du réseau et solution de repli",
+      "refs": [
+        "source-68e966b4ebf66b13f9b90c3e",
+        "source-63ad6dd1b2708ce875b0df6c"
+      ],
+      "text": "QUIC ne fonctionne pas partout. Applicability of the QUIC Transport Protocol, document de l’IETF consacré à son emploi par les applications, cite des mesures selon lesquelles entre 3 % et 5 % des réseaux bloquent tout le trafic UDP. Ces valeurs viennent de deux travaux distincts, que ce document désigne par un nom suivi de l’année abrégée, Trammell16 et Swett16. Elles ne décrivent donc pas nécessairement la situation actuelle. Une application doit accepter l’échec de la connexion sur ces réseaux ou prévoir un autre transport. Pour le Web, le repli se fait vers TLS sur TCP. La communication peut rester chiffrée, mais davantage d’informations de contrôle sont exposées aux modifications dans le réseau, et TCP ne fournit pas lui-même de flux multiples. Le même document demande d’éviter un repli vers un protocole non sécurisé.\n\nL’inactivité pose une autre difficulté. Les deux extrémités peuvent annoncer chacune une durée maximale sans activité ; la plus courte s’applique alors à la connexion. Mais les équipements intermédiaires ont leurs propres délais et oublient généralement un échange UDP plus vite qu’un échange TCP. D’après une étude de 2010 citée par ce document de l’IETF, une application doit envisager que cette mémoire disparaisse après seulement trente secondes de silence."
+    },
+    {
+      "heading": "Performances selon les conditions d’utilisation",
+      "refs": [
+        "source-492202830a296803b68ca5cd",
+        "source-4dcbcec3c9d1812615c8345f",
+        "source-8791152158d263f32bfb4fc1"
+      ],
+      "text": "QUIC n’est pas toujours plus rapide que TCP. Un article de la conférence SIGCOMM’17 (l’année y est abrégée) présentant son déploiement dans des services de Google, connu ici par le compte rendu du blog the morning paper, rapporte une baisse de la latence, c’est-à-dire du délai de réponse, pour la recherche et la vidéo. Le gain vient surtout d’une ouverture de connexion plus rapide. Les interruptions de lecture des vidéos diminuent également. En contrepartie, QUIC demandait alors environ deux fois plus de travail au processeur que TCP associé à TLS. Ces résultats portent sur une version antérieure à la norme.\n\nUne étude diffusée sur arXiv, QUIC is not Quick Enough over Fast Internet, examine les connexions à haut débit, au-delà de 500 Mbit/s dans ses expériences. Elle y mesure avec QUIC et HTTP/3 un débit inférieur de 45,2 % au maximum à celui obtenu avec TCP, TLS et HTTP/2. Cet écart vaut pour les logiciels testés par les auteurs ; il ne permet pas de savoir ce qu’il en est avec les versions actuelles. Il grandit avec la capacité de la liaison. Les auteurs l’attribuent surtout au travail de l’appareil qui reçoit les données : il doit traiter davantage de paquets, et les accusés de réception, qui confirment leur arrivée, sont produits par l’application plutôt que par le noyau du système. Ils proposent notamment de regrouper les paquets reçus avant leur traitement.\n\nCes deux travaux ne se contredisent pas : le premier observe surtout des délais dans des services en exploitation, le second des débits sur des liaisons rapides. Ni l’un ni l’autre ne permet d’annoncer un gain ou une perte valable pour toutes les connexions."
+    },
+    {
+      "heading": "Diffusion sur le Web et version suivante",
+      "refs": [
+        "source-a2b9d00508a117cd89e72f96",
+        "source-68e966b4ebf66b13f9b90c3e",
+        "source-10f5b2c6af94fd2601a2fb49"
+      ],
+      "text": "L’usage de HTTP/3 donne une indication de la diffusion de QUIC. Dans son bilan de 2025, l’entreprise Cloudflare, qui achemine le trafic de nombreux sites, indique que 21 % des requêtes reçues par son réseau utilisaient HTTP/3, contre 50 % pour HTTP/2 et 29 % pour les versions HTTP/1.x. Ces parts avaient très peu changé depuis 2024. Elles comptent des requêtes adressées à une seule entreprise, et non le volume total de données sur Internet. Elles ne mesurent pas non plus les autres usages de QUIC, conçu d’abord pour le Web mais utilisable par des applications plus variées.\n\nUne version 2 a été définie dans un document de l’IETF intitulé QUIC Version 2. Malgré son nom, elle n’apporte aucune capacité nouvelle aux applications et n’est pas destinée à remplacer la version 1, dont elle ne diffère que par des détails. Elle sert surtout à mettre en pratique la négociation entre versions et à éviter que des équipements du réseau ne tiennent les caractéristiques de la première pour immuables. Elle offre aussi un modèle des changements minimaux nécessaires pour créer une autre version."
     }
   ],
   "slug": "article-0c96a56a18c664ec12cc9a0e",
@@ -207,6 +254,126 @@
       },
       "title": "Balancing Complexity and Performance in Convolutional Neural Network Models for QUIC Traffic Classification · PMC12349536 · 2026-12-26 · 14d6863fdbd6be1cf7a88e9a8b1397b0e7194f05562e855513e40d18b3371370",
       "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12349536.1/PMC12349536.1.xml"
+    },
+    {
+      "edition": "web-55e3f6929e5aa278 · 2026-12-27 · ecf4b48007e8166947c5a7edb2300d07ace03e68a296fdff6bfa72e96db7995a",
+      "id": "source-860fca8f5362d3a1dfc38125",
+      "locator": "https://www.fastly.com/blog/quic-is-now-rfc-9000",
+      "policy": {
+        "attribution": "QUIC version 1 is officially formalized, and QUIC deployments will now move away from using temporary draft versions to the newly minted version 1. | Fastly · web-55e3f6929e5aa278 · 2026-12-27 · ecf4b48007e8166947c5a7edb2300d07ace03e68a296fdff6bfa72e96db7995a",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "QUIC version 1 is officially formalized, and QUIC deployments will now move away from using temporary draft versions to the newly minted version 1. | Fastly · web-55e3f6929e5aa278 · 2026-12-27 · ecf4b48007e8166947c5a7edb2300d07ace03e68a296fdff6bfa72e96db7995a",
+      "url": "https://www.fastly.com/blog/quic-is-now-rfc-9000"
+    },
+    {
+      "edition": "web-1a7c491be71767a3 · 2026-12-27 · 5a4e7b2fade4411a509bdacf6d709f74f57ba71d6fb6c5e3367d16e3c0fb628f",
+      "id": "source-492202830a296803b68ca5cd",
+      "locator": "https://blog.acolyer.org/2017/10/26/the-quic-transport-protocol-design-and-internet-scale-deployment/",
+      "policy": {
+        "attribution": "The QUIC transport protocol: design and Internet-scale deployment – the morning paper · web-1a7c491be71767a3 · 2026-12-27 · 5a4e7b2fade4411a509bdacf6d709f74f57ba71d6fb6c5e3367d16e3c0fb628f",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "The QUIC transport protocol: design and Internet-scale deployment – the morning paper · web-1a7c491be71767a3 · 2026-12-27 · 5a4e7b2fade4411a509bdacf6d709f74f57ba71d6fb6c5e3367d16e3c0fb628f",
+      "url": "https://blog.acolyer.org/2017/10/26/the-quic-transport-protocol-design-and-internet-scale-deployment/"
+    },
+    {
+      "edition": "web-5b649d6c2dd7951b · 2026-12-27 · bc316fcfe1db36eed56dacbd3631d7d5cd9bf48756ba53bf8ab228c42f8ef96e",
+      "id": "source-4dcbcec3c9d1812615c8345f",
+      "locator": "https://ar5iv.labs.arxiv.org/html/2310.09423",
+      "policy": {
+        "attribution": "[2310.09423] QUIC is not Quick Enough over Fast Internet · web-5b649d6c2dd7951b · 2026-12-27 · bc316fcfe1db36eed56dacbd3631d7d5cd9bf48756ba53bf8ab228c42f8ef96e",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "[2310.09423] QUIC is not Quick Enough over Fast Internet · web-5b649d6c2dd7951b · 2026-12-27 · bc316fcfe1db36eed56dacbd3631d7d5cd9bf48756ba53bf8ab228c42f8ef96e",
+      "url": "https://ar5iv.labs.arxiv.org/html/2310.09423"
+    },
+    {
+      "edition": "web-d4694d8a01d57dc1 · 2026-12-27 · 7af390818ae1607881ff0fd97068593feb493e7719d51fc0cb2b51052fc3202e",
+      "id": "source-68e966b4ebf66b13f9b90c3e",
+      "locator": "https://www.rfc-editor.org/rfc/rfc9308.html",
+      "policy": {
+        "attribution": "RFC 9308: Applicability of the QUIC Transport Protocol · web-d4694d8a01d57dc1 · 2026-12-27 · 7af390818ae1607881ff0fd97068593feb493e7719d51fc0cb2b51052fc3202e",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "RFC 9308: Applicability of the QUIC Transport Protocol · web-d4694d8a01d57dc1 · 2026-12-27 · 7af390818ae1607881ff0fd97068593feb493e7719d51fc0cb2b51052fc3202e",
+      "url": "https://www.rfc-editor.org/rfc/rfc9308.html"
+    },
+    {
+      "edition": "web-a78ee2f1e442378e · 2026-12-27 · 7477a0d8c6b9db67c450c69defa43e3704eec150a0379a8b1f20c8ac35a12cfa",
+      "id": "source-8791152158d263f32bfb4fc1",
+      "locator": "https://www.chromium.org/quic/",
+      "policy": {
+        "attribution": "QUIC, a multiplexed transport over UDP · web-a78ee2f1e442378e · 2026-12-27 · 7477a0d8c6b9db67c450c69defa43e3704eec150a0379a8b1f20c8ac35a12cfa",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "QUIC, a multiplexed transport over UDP · web-a78ee2f1e442378e · 2026-12-27 · 7477a0d8c6b9db67c450c69defa43e3704eec150a0379a8b1f20c8ac35a12cfa",
+      "url": "https://www.chromium.org/quic/"
+    },
+    {
+      "edition": "web-11c016719f31d117 · 2026-12-27 · bbf17e84c3db0eb3a2f1446978bbfba3f48a1d324a4d990dcdb8f20ca7580673",
+      "id": "source-63ad6dd1b2708ce875b0df6c",
+      "locator": "https://datatracker.ietf.org/doc/html/rfc9000",
+      "policy": {
+        "attribution": "RFC 9000 - QUIC: A UDP-Based Multiplexed and Secure Transport · web-11c016719f31d117 · 2026-12-27 · bbf17e84c3db0eb3a2f1446978bbfba3f48a1d324a4d990dcdb8f20ca7580673",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "RFC 9000 - QUIC: A UDP-Based Multiplexed and Secure Transport · web-11c016719f31d117 · 2026-12-27 · bbf17e84c3db0eb3a2f1446978bbfba3f48a1d324a4d990dcdb8f20ca7580673",
+      "url": "https://datatracker.ietf.org/doc/html/rfc9000"
+    },
+    {
+      "edition": "web-e782b7a612ec8758 · 2026-12-27 · 79cf709f600afd836935e2be79cf11b93dba3fb635cdf45687aefa48e8cb2731",
+      "id": "source-a2b9d00508a117cd89e72f96",
+      "locator": "https://blog.cloudflare.com/radar-2025-year-in-review",
+      "policy": {
+        "attribution": "The 2025 Cloudflare Radar Year in Review- the rise of AI, post-quantum, and record-breaking DDoS attacks | Cloudflare Blog · web-e782b7a612ec8758 · 2026-12-27 · 79cf709f600afd836935e2be79cf11b93dba3fb635cdf45687aefa48e8cb2731",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "The 2025 Cloudflare Radar Year in Review- the rise of AI, post-quantum, and record-breaking DDoS attacks | Cloudflare Blog · web-e782b7a612ec8758 · 2026-12-27 · 79cf709f600afd836935e2be79cf11b93dba3fb635cdf45687aefa48e8cb2731",
+      "url": "https://blog.cloudflare.com/radar-2025-year-in-review"
+    },
+    {
+      "edition": "web-d2c87a3d1bf12cc1 · 2026-12-27 · ae5405af4249c42a97d7266edaedb37fb58b42c48939fcb6990d0e4ce7bd52c3",
+      "id": "source-10f5b2c6af94fd2601a2fb49",
+      "locator": "https://www.rfc-editor.org/rfc/rfc9369.html",
+      "policy": {
+        "attribution": "RFC 9369: QUIC Version 2 · web-d2c87a3d1bf12cc1 · 2026-12-27 · ae5405af4249c42a97d7266edaedb37fb58b42c48939fcb6990d0e4ce7bd52c3",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "RFC 9369: QUIC Version 2 · web-d2c87a3d1bf12cc1 · 2026-12-27 · ae5405af4249c42a97d7266edaedb37fb58b42c48939fcb6990d0e4ce7bd52c3",
+      "url": "https://www.rfc-editor.org/rfc/rfc9369.html"
     }
   ],
   "title": "RFC 9000 QUIC version 1 sur UDP",
