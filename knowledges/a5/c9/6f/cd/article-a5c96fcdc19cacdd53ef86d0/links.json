@@ -1,0 +1,36 @@
+{
+  "texts": {
+    "e349c7b544aa574e0e75713f5744c5aa3397adf5134c257fda441e9e1136fd20": [
+      [
+        302,
+        313,
+        "article-ab8ebc7fd053152ff46f334e"
+      ]
+    ],
+    "0e2ec17680f99a1cb8c286808ff45320b4b3a8170719535b1c365fa38f804b6e": [
+      [
+        78,
+        84,
+        "article-b0844c5ec26683bf39109760"
+      ]
+    ]
+  },
+  "refused": {
+    "d699a916c1a7a8e50db934d59ffb47e0be5d200025acf3986a50807e845b89ca": [
+      [
+        68,
+        79,
+        "article-ab8ebc7fd053152ff46f334e"
+      ]
+    ]
+  },
+  "names": {
+    "title": "Dispersion de la lumière",
+    "proper": false,
+    "forms": [
+      "Dispersion de la lumière",
+      "dispersion lumineuse",
+      "dispersion chromatique"
+    ]
+  }
+}
