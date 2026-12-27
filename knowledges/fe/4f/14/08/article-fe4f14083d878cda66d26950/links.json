@@ -1,0 +1,42 @@
+{
+  "texts": {
+    "77010d2219c23e55f6479ed3cccd36ed9a9b3d896a1dafea5ded4d66614c3d75": [
+      [
+        103,
+        111,
+        "article-594ad6cf947e5dbb2f5dccdb"
+      ]
+    ],
+    "9f6114e0b0f2726dd2fa68116a770291f649a725d092bd9daa14e697e76746b4": [
+      [
+        74,
+        85,
+        "article-f761b394d9a40297b513a8cc"
+      ]
+    ],
+    "ededd95358c7bb238e36e6bf49889433d26de126dbe6ad8215707d4bac1782a5": [
+      [
+        1024,
+        1035,
+        "article-0fd8c78cb3275b0949081d5e"
+      ]
+    ]
+  },
+  "refused": {
+    "a00eef84deddb428478bbfe2c033e25b38be82eb10e8fe60b431f4af81eb69c7": [
+      [
+        189,
+        197,
+        "article-594ad6cf947e5dbb2f5dccdb"
+      ]
+    ]
+  },
+  "names": {
+    "title": "Mississippi (fleuve)",
+    "proper": true,
+    "forms": [
+      "Mississippi",
+      "Fleuve Mississippi"
+    ]
+  }
+}
