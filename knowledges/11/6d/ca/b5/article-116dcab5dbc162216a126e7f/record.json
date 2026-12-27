@@ -1,0 +1,208 @@
+{
+  "allowed": true,
+  "facts": [],
+  "id": "article-116dcab5dbc162216a126e7f",
+  "kind": "subject",
+  "lang": "fr",
+  "lead": "Le tri fusion est un algorithme de tri, c'est-à-dire une méthode qui permet à un ordinateur de ranger une liste dans l'ordre. Il coupe la liste en deux moitiés, trie chacune d'elles en répétant le même procédé, puis fusionne les deux moitiés triées en une seule liste ordonnée. C'est un tri par comparaison : pour décider de l'ordre, il compare les éléments deux à deux. Sa principale qualité est la régularité : son temps de calcul croît au plus comme n log n pour une liste de n éléments, quel que soit leur ordre de départ. Son principal défaut, sous sa forme courante, est d'exiger une mémoire supplémentaire proportionnelle à la taille de la liste. Des méthodes de tri employées dans des langages comme Python et Java en sont dérivées.",
+  "leadRefs": [
+    "source-dfc449219e728cc2c8c09d1e",
+    "source-bb3fa02ec38e4ebd3fee5395"
+  ],
+  "policy": {
+    "attribution": "Tri fusion",
+    "export": true,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "relations": [],
+  "revision": 1,
+  "sections": [
+    {
+      "heading": "Diviser, trier, fusionner",
+      "refs": [
+        "source-dfc449219e728cc2c8c09d1e",
+        "source-7ca31b90bae605b75b961cb1"
+      ],
+      "text": "Tout repose sur une opération simple, la fusion : à partir de deux listes déjà ordonnées, on en construit une seule, plus grande et ordonnée elle aussi. Il suffit de comparer le premier élément restant de chaque liste, de prendre le plus petit, puis de recommencer. Quand l'une des listes est épuisée, on recopie la fin de l'autre.\n\nPour obtenir ces listes ordonnées, l'algorithme s'applique à lui-même : il est dit récursif. Chaque moitié est coupée en deux, puis chaque quart, et ainsi de suite. Le découpage s'arrête aux listes d'un seul élément, qui sont forcément en ordre. Les fusions remontent ensuite jusqu'à la liste complète.\n\nPrenons les lettres D, A, C, B. On les sépare en deux paires, D, A et C, B. Une fois triées, elles deviennent A, D et B, C. La fusion compare A et B et retient A, compare D et B et retient B, compare D et C et retient C. Il ne reste que D, placé à la fin : la liste est A, B, C, D."
+    },
+    {
+      "heading": "Un temps de calcul prévisible",
+      "refs": [
+        "source-34b2f3bc5bec0af7329c851f",
+        "source-bb3fa02ec38e4ebd3fee5395",
+        "source-dfc449219e728cc2c8c09d1e"
+      ],
+      "text": "Pour évaluer un tri par comparaison, on compte souvent les comparaisons qu'il effectue. Fusionner deux listes demande un nombre de comparaisons qui ne dépasse pas le total de leurs éléments. À chaque étage du découpage, l'ensemble des fusions coûte donc moins de n comparaisons. Comme la taille des morceaux est divisée par deux d'un étage au suivant, le nombre d'étages est voisin du logarithme de n en base 2, noté log n. Il augmente d'une unité seulement quand la liste double de longueur. Le total est ainsi de l'ordre de n log n.\n\nCe résultat est proche du minimum possible. Aucun tri qui n'utilise que des comparaisons ne peut descendre, dans le pire des cas comme en moyenne sur des ordres tirés au hasard, au-dessous d'environ n log n − 1,44 n comparaisons.\n\nLe nombre exact dépend tout de même des données. Une vérification ajoutée avant chaque fusion permet de sauter celle-ci quand le dernier élément de la première moitié ne dépasse pas le premier de la seconde. Sur une liste déjà triée, le nombre de comparaisons devient alors simplement proportionnel à n. Le manuel en ligne Algorithms, de l'université de Princeton, propose deux autres améliorations : traiter autrement les très petits morceaux et éviter des recopies entre tableaux."
+    },
+    {
+      "heading": "L'ordre des éléments égaux",
+      "refs": [
+        "source-5148481e3a2638528fe526f7",
+        "source-dfc449219e728cc2c8c09d1e"
+      ],
+      "text": "Un tri est dit stable lorsque les éléments jugés égaux gardent entre eux leur ordre de départ. Cette propriété compte quand on trie des fiches selon un seul critère. Si des élèves sont rangés par nom, puis triés par classe avec une méthode stable, ils restent rangés par nom à l'intérieur de chaque classe.\n\nDans le tri fusion, tout se joue au moment de la fusion. En cas d'égalité, il faut prendre d'abord l'élément venu de la première moitié. Un changement en apparence anodin peut faire perdre la stabilité : le manuel de Princeton signale que c'est le cas d'une fusion accélérée dans laquelle la seconde moitié est recopiée en ordre décroissant.\n\nN'importe quel tri peut être rendu stable si l'on ajoute à chaque élément sa position initiale et que l'on compare ces positions en cas d'égalité. Mais cette solution consomme une mémoire supplémentaire proportionnelle au nombre d'éléments."
+    },
+    {
+      "heading": "Réduire la mémoire nécessaire",
+      "refs": [
+        "source-5148481e3a2638528fe526f7",
+        "source-dfc449219e728cc2c8c09d1e"
+      ],
+      "text": "La fusion courante passe par un tableau auxiliaire, d'où un besoin de mémoire qui grandit avec la liste. De nombreux travaux ont cherché à s'en passer, en général au prix d'un autre défaut. Les approches naïves peuvent se contenter d'un espace constant, mais le nombre de comparaisons grimpe alors à l'ordre de n², voire davantage. D'autres variantes perdent la stabilité ou restent surtout théoriques.\n\nL'article « Simple in-place yet comparison-optimal Mergesort », diffusé sur arXiv, retrace ces tentatives. Il attribue à Franceschini, en 2007, le premier tri optimal à la fois stable et « en place », c'est-à-dire presque sans mémoire supplémentaire, tout en soulignant le caractère purement théorique de ce travail.\n\nLe même article propose un tri fusion stable dont la mémoire supplémentaire ne croît que comme log n. Le nombre de comparaisons reste de l'ordre de n log n, mais le travail total, déplacements compris, augmente un peu plus vite, comme n (log n)². Dans les essais rapportés par l'article, ce tri est plus lent d'un petit facteur qu'un tri fusion classique avec mémoire auxiliaire. L'économie de mémoire se paie donc encore en temps dans ces mesures."
+    },
+    {
+      "heading": "Face au tri rapide",
+      "refs": [
+        "source-34b2f3bc5bec0af7329c851f",
+        "source-446a171c8697309a2421758a",
+        "source-dfc449219e728cc2c8c09d1e"
+      ],
+      "text": "Le tri fusion est souvent comparé au tri rapide, ou Quicksort. Celui-ci choisit un élément appelé pivot, puis sépare les valeurs plus petites des valeurs plus grandes avant de trier chaque groupe. Il travaille presque entièrement dans le tableau d'origine, alors que le tri fusion ordinaire réclame un espace proportionnel à n.\n\nEn revanche, le tri rapide fait en moyenne davantage de comparaisons. Même lorsque le pivot est la valeur médiane de trois éléments, il en demande en moyenne environ 1,188 n log n, contre un terme principal de n log n pour le tri fusion. Dans les cas les plus défavorables, ce nombre peut même devenir proportionnel à n², alors que le tri fusion garantit un temps de l'ordre de n log n quelle que soit la liste. Ce risque est toutefois infime pour une grande liste mélangée au hasard avant le tri. Compter les comparaisons ne suffit pourtant pas à prédire la vitesse réelle, qui dépend aussi des déplacements de données et de la programmation.\n\nLes deux idées peuvent être associées. L'article « QuickMergesort: Practically Efficient Constant-Factor Optimal Sorting », diffusé sur arXiv, décrit une méthode qui partage les données comme le tri rapide et utilise le tri fusion sur une partie d'entre elles, avec très peu de mémoire supplémentaire. Ses auteurs indiquent que leurs programmes ont dépassé, dans leurs expériences, les tris des bibliothèques C++ et Java de l'époque auxquels ils les ont comparés. Ces bibliothèques ont pu évoluer depuis, et des mesures sur des entiers tirés au hasard ne garantissent pas le même avantage pour toutes les données."
+    },
+    {
+      "heading": "Timsort, un descendant très utilisé",
+      "refs": [
+        "source-bb3fa02ec38e4ebd3fee5395",
+        "source-04728c25e5cbe72a9040f05f"
+      ],
+      "text": "Timsort a été conçu en 2002 par Tim Peters pour le langage Python, puis repris dans d'autres langages, dont Java. Au lieu de couper la liste au milieu, il repère les suites déjà croissantes ou décroissantes, puis les fusionne deux à deux selon des règles précises. Quand ces suites sont trop courtes, il les allonge à l'aide d'un tri par insertion, qui place les éléments un par un. Il tire ainsi parti des données déjà presque rangées.\n\nSon succès a précédé son analyse complète. L'article « On the Worst-Case Complexity of TimSort », diffusé sur arXiv, démontre que son temps de calcul est au plus de l'ordre de n log n. Ses auteurs situent la première preuve, donnée dans un de leurs textes antérieurs, plus de dix ans après les débuts de son emploi dans plusieurs grands langages. Ils montrent aussi que ce temps diminue quand la liste se découpe en un petit nombre de longues suites déjà ordonnées, au lieu d'être morcelée en une multitude de petites. La méthode convient donc particulièrement bien aux listes presque rangées.\n\nL'étude rappelle qu'une autre équipe avait trouvé un défaut dans la première version en cherchant à en prouver la correction. L'encyclopédie en ligne Wikipédia, dans sa version anglaise, situe cette découverte en 2015. Python a adopté la réparation proposée, tandis que Java a gardé la version d'origine en modifiant des réglages. Les auteurs de l'étude ont ensuite découvert dans la version Java une nouvelle erreur, capable de faire échouer le tri en cours d'exécution, mais très peu susceptible de se produire.\n\nCes constats portent sur les versions examinées dans l'étude, postérieures aux corrections de 2015, non sur toutes celles qui ont suivi. Toujours selon Wikipédia, Python a d'ailleurs remplacé Timsort en 2022 par Powersort, une méthode qui en est dérivée."
+    },
+    {
+      "heading": "Aux débuts de la programmation",
+      "refs": [
+        "source-7ca31b90bae605b75b961cb1",
+        "source-19fb8be05a10aae6c3eae3ac"
+      ],
+      "text": "L'invention du tri fusion est couramment attribuée au mathématicien John von Neumann. Un billet du blog Compiler Alchemy, consacré à cette histoire, s'appuie sur l'enquête de l'informaticien Donald Knuth, parue sous le titre « Von Neumann's First Computer Program ». Selon ce billet, le programme de tri fusion compte parmi les plus anciens programmes d'ordinateur. Il devait servir à mettre à l'épreuve la conception d'une machine et la manière de la programmer.\n\nVon Neumann était alors consultant pour l'EDVAC, un ordinateur en projet destiné à améliorer l'ENIAC, une machine électronique antérieure. Toujours d'après le billet, le manuscrit étudié par Knuth ne décrit que la fusion de deux suites d'enregistrements. L'algorithme complet figure dans une série de textes que von Neumann a rédigée avec Herman Goldstine.\n\nL'encyclopédie en ligne Wikipédia, dans sa version anglaise, date cette invention de 1945. Elle signale aussi, dès 1948, un rapport de Goldstine et von Neumann qui décrit en détail la version dite ascendante du tri fusion. Celle-ci part de morceaux d'un seul élément et les fusionne de proche en proche, sans découpage récursif."
+    }
+  ],
+  "slug": "article-116dcab5dbc162216a126e7f",
+  "sources": [
+    {
+      "edition": "web-4f0062b88d5e2ad3 · 2026-12-27 · 630f6b53d2802efec222a3d9c9a3dc15dfe37175b1074f13b453e56a5be12509",
+      "id": "source-dfc449219e728cc2c8c09d1e",
+      "locator": "https://algs4.cs.princeton.edu/22mergesort/",
+      "policy": {
+        "attribution": "Mergesort · web-4f0062b88d5e2ad3 · 2026-12-27 · 630f6b53d2802efec222a3d9c9a3dc15dfe37175b1074f13b453e56a5be12509",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Mergesort · web-4f0062b88d5e2ad3 · 2026-12-27 · 630f6b53d2802efec222a3d9c9a3dc15dfe37175b1074f13b453e56a5be12509",
+      "url": ""
+    },
+    {
+      "edition": "web-218ec6ffcef39543 · 2026-12-27 · 5278863e4a0f8c33da8d7e0f06664abda364f87ca123ce2672ea653af6c849a2",
+      "id": "source-bb3fa02ec38e4ebd3fee5395",
+      "locator": "https://ar5iv.labs.arxiv.org/html/1805.08612",
+      "policy": {
+        "attribution": "[1805.08612] On the Worst-Case Complexity of TimSort · web-218ec6ffcef39543 · 2026-12-27 · 5278863e4a0f8c33da8d7e0f06664abda364f87ca123ce2672ea653af6c849a2",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "[1805.08612] On the Worst-Case Complexity of TimSort · web-218ec6ffcef39543 · 2026-12-27 · 5278863e4a0f8c33da8d7e0f06664abda364f87ca123ce2672ea653af6c849a2",
+      "url": ""
+    },
+    {
+      "edition": "web-6e15be6af73e778e · 2026-12-27 · 7ad2f2602a63e7083f9132cfe32a1a129bfe6385caa87c524009bf0b25eece3a",
+      "id": "source-7ca31b90bae605b75b961cb1",
+      "locator": "https://compileralchemy.substack.com/p/merge-sort-and-its-early-history",
+      "policy": {
+        "attribution": "Merge Sort And It's Early History · web-6e15be6af73e778e · 2026-12-27 · 7ad2f2602a63e7083f9132cfe32a1a129bfe6385caa87c524009bf0b25eece3a",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Merge Sort And It's Early History · web-6e15be6af73e778e · 2026-12-27 · 7ad2f2602a63e7083f9132cfe32a1a129bfe6385caa87c524009bf0b25eece3a",
+      "url": ""
+    },
+    {
+      "edition": "web-3762fd2189aaa236 · 2026-12-27 · 2694a1824f12452b57482a241ed8f17ff88666ac2d0a6ffbe123d54d7c63cc11",
+      "id": "source-34b2f3bc5bec0af7329c851f",
+      "locator": "https://ar5iv.arxiv.org/html/1804.10062",
+      "policy": {
+        "attribution": "[1804.10062] QuickMergesort: Practically Efficient Constant-Factor Optimal Sorting · web-3762fd2189aaa236 · 2026-12-27 · 2694a1824f12452b57482a241ed8f17ff88666ac2d0a6ffbe123d54d7c63cc11",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "[1804.10062] QuickMergesort: Practically Efficient Constant-Factor Optimal Sorting · web-3762fd2189aaa236 · 2026-12-27 · 2694a1824f12452b57482a241ed8f17ff88666ac2d0a6ffbe123d54d7c63cc11",
+      "url": ""
+    },
+    {
+      "edition": "web-39eb27a96b0dd29d · 2026-12-27 · 3e24655e1547c3e1dc4d9261747ab748eef586e566e040b740dd01886b5f81bf",
+      "id": "source-5148481e3a2638528fe526f7",
+      "locator": "https://ar5iv.labs.arxiv.org/html/2509.24540",
+      "policy": {
+        "attribution": "[2509.24540] Simple in-place yet comparison-optimal Mergesort · web-39eb27a96b0dd29d · 2026-12-27 · 3e24655e1547c3e1dc4d9261747ab748eef586e566e040b740dd01886b5f81bf",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "[2509.24540] Simple in-place yet comparison-optimal Mergesort · web-39eb27a96b0dd29d · 2026-12-27 · 3e24655e1547c3e1dc4d9261747ab748eef586e566e040b740dd01886b5f81bf",
+      "url": ""
+    },
+    {
+      "edition": "web-faf989e1f2c59a68 · 2026-12-27 · 941015a22cb7bafa586ea361a8f8384e949a557ca21987cd7f54e1c9cbbbd258",
+      "id": "source-446a171c8697309a2421758a",
+      "locator": "https://algs4.cs.princeton.edu/23quicksort/",
+      "policy": {
+        "attribution": "Quicksort · web-faf989e1f2c59a68 · 2026-12-27 · 941015a22cb7bafa586ea361a8f8384e949a557ca21987cd7f54e1c9cbbbd258",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Quicksort · web-faf989e1f2c59a68 · 2026-12-27 · 941015a22cb7bafa586ea361a8f8384e949a557ca21987cd7f54e1c9cbbbd258",
+      "url": ""
+    },
+    {
+      "edition": "web-53aa62a9bf2d81d5 · 2026-12-27 · 8400d36eba55e3adcc987b129080441e6e708141b82423c9cb5cb7c916af0259",
+      "id": "source-04728c25e5cbe72a9040f05f",
+      "locator": "https://en.wikipedia.org/wiki/Timsort",
+      "policy": {
+        "attribution": "Timsort - Wikipedia · web-53aa62a9bf2d81d5 · 2026-12-27 · 8400d36eba55e3adcc987b129080441e6e708141b82423c9cb5cb7c916af0259",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Timsort - Wikipedia · web-53aa62a9bf2d81d5 · 2026-12-27 · 8400d36eba55e3adcc987b129080441e6e708141b82423c9cb5cb7c916af0259",
+      "url": ""
+    },
+    {
+      "edition": "web-ebd219f7d16f4dae · 2026-12-27 · 56afd54b97dc6b9f21b266365ca1705cac8b9c4cb179dbf360a0852fcea9c621",
+      "id": "source-19fb8be05a10aae6c3eae3ac",
+      "locator": "https://en.wikipedia.org/wiki/Merge_sort",
+      "policy": {
+        "attribution": "Merge sort - Wikipedia · web-ebd219f7d16f4dae · 2026-12-27 · 56afd54b97dc6b9f21b266365ca1705cac8b9c4cb179dbf360a0852fcea9c621",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Merge sort - Wikipedia · web-ebd219f7d16f4dae · 2026-12-27 · 56afd54b97dc6b9f21b266365ca1705cac8b9c4cb179dbf360a0852fcea9c621",
+      "url": ""
+    }
+  ],
+  "title": "Tri fusion",
+  "type": "Article"
+}

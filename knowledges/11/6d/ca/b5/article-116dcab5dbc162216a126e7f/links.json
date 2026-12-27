@@ -1,0 +1,45 @@
+{
+  "texts": {
+    "c079163a4b4c0bd4c08283f9855f1e51b61d2e159d33abdac67b6aa591b01aef": [
+      [
+        21,
+        31,
+        "article-19f145857554f60ea0360329"
+      ],
+      [
+        737,
+        743,
+        "article-e3ca8caa62dc0341a38c0cac"
+      ],
+      [
+        747,
+        751,
+        "article-0c5ca2836c8c474d83f82bf2"
+      ]
+    ],
+    "29d2b2913073993fb14614e3bbdcd766bd491e9caf507f2235379050292fa9a8": [
+      [
+        38,
+        48,
+        "article-9670155198da0441591422dc"
+      ],
+      [
+        1423,
+        1426,
+        "article-03f2d8ff5f353dcf8eb52c92"
+      ]
+    ]
+  },
+  "refused": {},
+  "names": {
+    "title": "Tri fusion",
+    "proper": false,
+    "forms": [
+      "Tri fusion",
+      "tris fusion",
+      "tri par fusion",
+      "merge sort",
+      "mergesort"
+    ]
+  }
+}
