@@ -1,0 +1,20 @@
+{
+  "format": 1,
+  "origin": "forge",
+  "revision": 2,
+  "group": "histoire/actes-juridiques",
+  "alias": "proclamation-d-emancipation-de-lincoln-aux-etats-unis-en-1863",
+  "filename": "proclamation-d-emancipation-de-lincoln-aux-etats-unis-en-1863.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "5011ed7d9506a2d54bacf1906291f9521a7445aa1a0648b37b01ef4fdba38dac",
+    "layout.json": "d4d67f36f6ec0e051293d3e5f680decfb368fa9b3e199db39843ece3d786e691",
+    "record.json": "6333fedf278794bcbae11009e955cc1148d2264254b36a7b95aff4bd6895d3da",
+    "revisions/1/record.json": "f7c6f3aa77edb9687e05e6423efceea80da51d8992d71bf5ad080dc8fb7709f2"
+  }
+}

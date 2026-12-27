@@ -1,0 +1,20 @@
+{
+  "format": 1,
+  "origin": "forge",
+  "revision": 2,
+  "group": "informatique/rfc",
+  "alias": "rfc-9114-http-3-sur-le-transport-quic",
+  "filename": "rfc-9114-http-3-sur-le-transport-quic.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "75075a24868a65fb45b6e0fefd66d670531740b7ea9ba9b10b49d798bc5a7f48",
+    "layout.json": "dbb1d82cd3b65fe6438d65f2c41250c4dd2e03196a6030f83c3b9215c98435c5",
+    "record.json": "7465eaabaae313050dff239a6e054715d5ad8c05f3cb4e315a42165d47d421ea",
+    "revisions/1/record.json": "a4baaef170aa2fbe098c7299588b6104be52ef9ba60b30efd1ca507c759712c4"
+  }
+}

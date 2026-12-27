@@ -1,0 +1,21 @@
+{
+  "format": 1,
+  "origin": "forge",
+  "revision": 2,
+  "group": "philosophie/epistemologie",
+  "alias": "scepticisme",
+  "filename": "article-cb52dbca93a835f612f22938.json",
+  "order": [
+    "article",
+    "history",
+    "versions"
+  ],
+  "status": "to-complete",
+  "files": {
+    "history.json": "f3adcfa043ac72d94626fc1c2bd6995ab12f825fa5a01698bb296a6c873ba71f",
+    "layout.json": "0fc69b5a8a6a72e6b638f3d483209d4cea9e0a2247b892f903406d2e64b1925c",
+    "record.json": "a564c407438c69ae8cb71371719ea51fcda96e71962f3c89f72d89a62c9c4b5a",
+    "revisions/1/record.json": "23918e509ea924622fe56f05c4650faa34959dffdad306dc9615abc2ba3be1c9"
+  },
+  "reason": "short"
+}

@@ -1,0 +1,20 @@
+{
+  "format": 1,
+  "origin": "forge",
+  "revision": 2,
+  "group": "mathematiques/nombres",
+  "alias": "nombre-irrationnel",
+  "filename": "article-1e1c61bada82036e0fe25ee4.json",
+  "order": [
+    "article",
+    "history",
+    "versions"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "3188941dbd6f3fb977b54a85eaf2ee9a2df66c8b0dedddb7737996d5eb0f3ef6",
+    "layout.json": "05c1af73fa7186ab11c1eb201a0637a9028fac4cb3c9565fe998c7f8c7082a8d",
+    "record.json": "37c213c0f7048fe8212d27b496d2bd64af9ae9bb1b9bfbd940379127cfe1cce8",
+    "revisions/1/record.json": "8c5b01278b7ca7e0d626665d7d55aa4f3bab15a33f21ecf7e8f1ee1886cd59c9"
+  }
+}

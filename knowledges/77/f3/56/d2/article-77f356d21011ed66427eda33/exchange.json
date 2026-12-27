@@ -1,0 +1,19 @@
+{
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "web/technologies",
+  "alias": "css",
+  "filename": "article-77f356d21011ed66427eda33.json",
+  "order": [
+    "article",
+    "history",
+    "versions"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "38aeeaa572ab432ddb8b65673c1e6e0c699035dc5930110af11eabd51ecf6151",
+    "layout.json": "b143bdd7440da5c7c179e2cbebedeac8d067afc9a1897907bcb4beb08aebdde6",
+    "record.json": "adcf6984f7a140b8068f763f08cdb5f07fb491d63c6cc54592ab975b096c6d7b"
+  }
+}

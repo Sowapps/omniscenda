@@ -1,0 +1,18 @@
+{
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "astronomie/systeme-solaire",
+  "alias": "jupiter",
+  "filename": "jupiter.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "5da40a2f3709709bd5b24ca9af395041ee5204d1baa2e4f6a04ea3aa0f26697d",
+    "record.json": "abc81fec0de0e9e6f331aa6e6e133fd456016b41031304b4ce8722d615a60d5e"
+  }
+}

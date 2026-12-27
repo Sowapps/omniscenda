@@ -1,0 +1,90 @@
+{
+  "allowed": true,
+  "facts": [
+    {
+      "id": "measure",
+      "label": "Altitude",
+      "reason": "",
+      "refs": [
+        "source-f9f3291bbcba60f9fe0e7edd"
+      ],
+      "status": "documented",
+      "value": "1 309 m"
+    }
+  ],
+  "id": "article-36898f858d70b48593c3c518",
+  "kind": "subject",
+  "lang": "fr",
+  "lead": "Le Ben Macdui culmine à 1 309 m. Il est le plus haut sommet du parc des Cairngorms et le deuxième de Grande-Bretagne.",
+  "leadRefs": [
+    "source-f9f3291bbcba60f9fe0e7edd",
+    "source-2f22751e7f25f59ad690560b"
+  ],
+  "policy": {
+    "attribution": "Ben Macdui",
+    "export": false,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "relations": [],
+  "revision": 1,
+  "sections": [
+    {
+      "heading": "Relief",
+      "id": "sec-1",
+      "refs": [
+        "source-f9f3291bbcba60f9fe0e7edd",
+        "source-2f22751e7f25f59ad690560b"
+      ],
+      "text": "La description du Ben Macdui par Mountaineering Scotland situe les cirques du nord et le plateau sur le parcours depuis le centre de ski de Cairn Gorm. Le terrain s’élève progressivement à l’approche du sommet."
+    },
+    {
+      "heading": "Cairn Gorm",
+      "id": "sec-2",
+      "refs": [
+        "source-f9f3291bbcba60f9fe0e7edd",
+        "source-2f22751e7f25f59ad690560b"
+      ],
+      "text": "Cairn Gorm, dont le centre de ski marque le point de départ de cet itinéraire, est un sommet distinct du Ben Macdui."
+    }
+  ],
+  "slug": "article-36898f858d70b48593c3c518",
+  "sources": [
+    {
+      "edition": "Relevé documentaire du 21 décembre 2026",
+      "id": "source-f9f3291bbcba60f9fe0e7edd",
+      "locator": "https://www.ordnancesurvey.co.uk/blog/national-park-visualisations — Highest points, ligne Cairngorms",
+      "policy": {
+        "attribution": "Ordnance Survey — OS creates National Park visualisations · Relevé documentaire du 21 décembre 2026",
+        "export": false,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Ordnance Survey — OS creates National Park visualisations · Relevé documentaire du 21 décembre 2026",
+      "url": ""
+    },
+    {
+      "edition": "Relevé documentaire du 21 décembre 2026",
+      "id": "source-2f22751e7f25f59ad690560b",
+      "locator": "https://www.mountaineering.scot/activities/hillwalking/car-free-walks — Ben Macdui, itinéraire depuis le centre de ski",
+      "policy": {
+        "attribution": "Mountaineering Scotland — Car-free walks · Relevé documentaire du 21 décembre 2026",
+        "export": false,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Mountaineering Scotland — Car-free walks · Relevé documentaire du 21 décembre 2026",
+      "url": ""
+    }
+  ],
+  "title": "Ben Macdui",
+  "type": "Montagne",
+  "variants": {}
+}

@@ -1,0 +1,184 @@
+{
+  "allowed": true,
+  "facts": [],
+  "id": "article-55e91d633165d4ddf6dcc7bb",
+  "kind": "subject",
+  "lang": "fr",
+  "lead": "L’Odyssée est l’une des deux grandes épopées de la littérature grecque antique attribuées à Homère, avec l’Iliade. Ce long poème de 12 109 vers raconte le retour d’Ulysse, roi de l’île d’Ithaque, après la guerre de Troie. Le héros, que les Grecs nommaient Odysseus et dont le nom français vient de la forme latine, affronte la mer, des êtres fabuleux et la colère d’un dieu. Pendant ce temps, sa femme Pénélope et son fils Télémaque subissent la présence de prétendants installés dans sa maison. Le poème aurait été composé vers le VIIIe ou le VIIe siècle av. J.-C., au sein d’une longue tradition orale. Son auteur, ses étapes de formation et la réalité des lieux décrits restent discutés. Il compte parmi les plus anciennes œuvres littéraires conservées et a été étudié, traduit et réinventé jusqu’à nos jours.",
+  "leadRefs": [
+    "source-b1a2cb05b26938c6f22c4165",
+    "source-348b51355c94c0f607bf0d81"
+  ],
+  "policy": {
+    "attribution": "L’Odyssée",
+    "export": true,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "relations": [],
+  "revision": 1,
+  "sections": [
+    {
+      "heading": "Un récit en vingt-quatre chants",
+      "refs": [
+        "source-b1a2cb05b26938c6f22c4165",
+        "source-348b51355c94c0f607bf0d81",
+        "source-2f0149b59f3baf8b39d85b7d"
+      ],
+      "text": "Le poème est divisé en 24 parties, appelées chants. Ce découpage est probablement bien postérieur à la composition, et son origine reste débattue : certains spécialistes y voient un héritage des récitations publiques, d’autres une invention des érudits d’Alexandrie.\n\nL’histoire ne suit pas l’ordre des événements. Lorsqu’elle commence, les autres survivants de la guerre sont déjà rentrés chez eux, tandis qu’Ulysse est retenu par la nymphe Calypso. Les chants 1 à 4 s’attachent surtout à son fils ; on les nomme la Télémachie. Les chants 9 à 12 reviennent en arrière : Ulysse y raconte lui-même ses aventures passées. Les épisodes les plus célèbres, comme celui du Cyclope, sont donc rapportés par le héros et non par le narrateur principal. Une grande partie du poème se déroule ensuite à Ithaque, où le retour devient une reconquête.\n\nL’unité de l’ensemble a été discutée. Des spécialistes tiennent la Télémachie pour un ajout ; d’autres répondent que la suite se comprend mal sans elle. La fin pose une question comparable. Dès l’Antiquité, les érudits Aristophane de Byzance et Aristarque de Samothrace plaçaient la véritable conclusion au chant 23, donc avant le dernier chant. Le débat n’est pas clos."
+    },
+    {
+      "heading": "Ithaque sans son roi",
+      "refs": [
+        "source-b1a2cb05b26938c6f22c4165",
+        "source-348b51355c94c0f607bf0d81",
+        "source-939c5e6a4c1068cf763ef8aa"
+      ],
+      "text": "La guerre de Troie a duré dix ans, et dix autres années séparent la victoire grecque du retour d’Ulysse. À Ithaque, beaucoup le croient mort. Au total, 108 prétendants courtisent Pénélope et vivent aux dépens de la maison. Télémaque se plaint qu’ils dévorent ses biens, alors que sa mère ne refuse pas ouvertement le mariage et ne parvient pas non plus à mettre fin à leur présence. Pénélope gagne pourtant du temps. Elle promet de choisir un époux lorsqu’elle aura fini de tisser un linceul pour Laërte, le père d’Ulysse, mais elle défait son ouvrage chaque nuit.\n\nLa déesse Athéna, protectrice d’Ulysse, prend l’apparence d’un visiteur et pousse Télémaque à chercher des nouvelles de son père. Le jeune homme se rend à Pylos auprès de Nestor, puis à Sparte auprès de Ménélas. Il y apprend qu’Ulysse est vivant, mais captif de Calypso. Il découvre aussi le sort d’Agamemnon, chef de l’armée grecque, tué à son retour par sa femme Clytemnestre et par l’amant de celle-ci. Oreste, fils d’Agamemnon, a vengé son père en tuant cet amant : l’exemple est proposé à Télémaque pour l’inciter à agir."
+    },
+    {
+      "heading": "Les errances en mer",
+      "refs": [
+        "source-3432945929bc32aa9cc3bb28",
+        "source-2f0149b59f3baf8b39d85b7d",
+        "source-348b51355c94c0f607bf0d81",
+        "source-939c5e6a4c1068cf763ef8aa"
+      ],
+      "text": "Vers la fin du poème, Ulysse résume son voyage à Pénélope, ce qui permet d’en suivre l’ordre. Il combat d’abord les Cicones, puis atteint le pays des Lotophages, les « mangeurs de lotus », et celui du Cyclope, qui dévore plusieurs de ses compagnons. Éole, maître des vents, l’aide à repartir, mais une tempête l’éloigne de nouveau. Les Lestrygons détruisent ensuite ses navires ; seul le sien leur échappe. Après son séjour chez la magicienne Circé, il gagne le séjour des morts pour consulter le devin Tirésias. Il entend les Sirènes, puis affronte Charybde et Scylla, deux périls marins. Ses derniers compagnons tuent les vaches d’Hélios, dieu du Soleil, et Zeus foudroie le navire. Ulysse, seul survivant, parvient chez Calypso. Elle lui promet l’immortalité s’il reste auprès d’elle, sans réussir à le convaincre. Les Phéaciens, peuple accueillant, le ramènent enfin chez lui.\n\nL’épisode du Cyclope explique une partie de ses malheurs. Enfermé dans la caverne du géant Polyphème, Ulysse l’enivre et prétend s’appeler « Personne ». Avec ses hommes, il lui crève l’œil à l’aide d’un pieu brûlant, puis tous sortent cachés sous les bêtes du troupeau. Il finit pourtant par révéler son vrai nom. Polyphème peut alors demander à son père Poséidon, dieu de la mer, que son ennemi ne rentre jamais, ou qu’il rentre tard, sans ses compagnons et pour trouver le malheur chez lui. Le dieu entend cette prière.\n\nQui est responsable de la mort de l’équipage ? Les premiers vers accusent la folie des compagnons, coupables d’avoir mangé les bêtes d’Hélios. Le commentaire universitaire publié par Dickinson College nuance ce jugement : Ulysse se méfie de ses hommes, et sa volonté l’emporte souvent à leurs dépens."
+    },
+    {
+      "heading": "La reconquête de la maison",
+      "refs": [
+        "source-b1a2cb05b26938c6f22c4165",
+        "source-3432945929bc32aa9cc3bb28"
+      ],
+      "text": "De retour à Ithaque, Ulysse ne se fait pas reconnaître. Athéna lui donne l’aspect d’un vieux mendiant, ce qui lui permet d’éprouver la loyauté des siens. Le porcher Eumée l’accueille sans savoir qui il est. Ulysse se révèle à Télémaque, puis entre dans sa propre maison, où les prétendants l’humilient. Son vieux chien Argos le reconnaît et meurt ; la servante Euryclée l’identifie à une cicatrice.\n\nPénélope annonce qu’elle épousera le vainqueur d’une épreuve de tir avec l’arc d’Ulysse. Aucun prétendant ne parvient à y fixer la corde. Le mendiant y réussit, tire à travers une rangée de haches, puis massacre ses rivaux. Le récit ne s’arrête pas à cette victoire : Télémaque fait pendre des femmes esclaves qui avaient couché avec les prétendants.\n\nPénélope reste méfiante et met l’inconnu à l’épreuve en parlant de déplacer leur lit. Ulysse s’emporte, car il a bâti ce lit sur le tronc d’un olivier enraciné : nul mortel ne pourrait aisément le bouger. Ce secret partagé la convainc. Ulysse retrouve ensuite son père Laërte. Les familles des morts veulent se venger, mais Athéna empêche que le sang coule davantage. L’avenir du héros n’est pas pour autant sans épreuves. Tirésias lui a prescrit un autre voyage, une rame sur l’épaule, jusque chez des hommes qui ignorent la mer, afin d’y offrir un sacrifice à Poséidon."
+    },
+    {
+      "heading": "Hospitalité, ruse et pouvoir",
+      "refs": [
+        "source-b1a2cb05b26938c6f22c4165",
+        "source-2f0149b59f3baf8b39d85b7d",
+        "source-939c5e6a4c1068cf763ef8aa",
+        "source-348b51355c94c0f607bf0d81"
+      ],
+      "text": "L’accueil de l’étranger, que les Grecs appelaient xenia, sert de mesure morale. Les Phéaciens nourrissent Ulysse, le logent, le comblent de cadeaux et le reconduisent. Polyphème fait l’inverse : lorsque son visiteur invoque Zeus, protecteur des étrangers, puis réclame un présent, il lui promet seulement de le manger en dernier. Les prétendants, eux, vivent sans rien payer sur les biens d’un maître absent.\n\nLe poème valorise aussi l’intelligence, sous la forme du déguisement, du mensonge et de l’épreuve. Ulysse se présente comme un homme connu de tous pour ses ruses. Pénélope use des mêmes armes, par le linceul défait puis par la question du lit.\n\nCes qualités servent à rétablir un ordre familial et politique. Selon le commentaire de Dickinson College, le désordre d’Ithaque tient à l’absence d’un roi digne de ce rôle, et aucun sacrifice ne paraît trop lourd pour y remédier, pas même la mort de l’équipage, des prétendants et de servantes. Cet ordre est inégal. Au début du poème, Télémaque renvoie sa mère à son métier à tisser et affirme que la parole revient aux hommes. Euryclée, nourrice dévouée, a été achetée jadis pour le prix de vingt bœufs. Ces scènes montrent les hiérarchies du monde représenté ; elles ne suffisent pas à décrire une société historique précise."
+    },
+    {
+      "heading": "Une poésie née de la voix",
+      "refs": [
+        "source-b1a2cb05b26938c6f22c4165",
+        "source-939c5e6a4c1068cf763ef8aa",
+        "source-2f0149b59f3baf8b39d85b7d",
+        "source-3432945929bc32aa9cc3bb28"
+      ],
+      "text": "Le poème était destiné à être entendu. Des chanteurs, les aèdes, ou des récitants, les rhapsodes, l’interprétaient dans un monde où peu de gens savaient lire. Il emploie l’hexamètre dactylique, un vers à six mesures qui compte de douze à dix-sept syllabes. Sa langue est littéraire : elle n’a sans doute été le parler quotidien d’aucune population grecque.\n\nLes répétitions y sont nombreuses, telle l’aurore « aux doigts de rose ». Selon la synthèse de Wikipédia, environ 9 200 des 27 803 vers des deux épopées en relèvent, du simple groupe de mots au passage entier. Au début du XXe siècle, Milman Parry et Albert Lord ont étudié la tradition épique des Slaves du Sud. Ils ont montré que de telles formules permettaient à des chanteurs illettrés d’improviser de longues œuvres. Ces recherches ont largement écarté une thèse défendue au XIXe siècle, qui voyait dans les incohérences des épopées la trace d’un assemblage maladroit de récits indépendants.\n\nLes comparaisons développées sont un autre trait marquant. Le pieu tourne dans l’œil du Cyclope comme la mèche d’un charpentier de marine ; Pénélope accueille son mari comme des naufragés saluent la terre.\n\nL’Antiquité tenait Homère pour l’auteur des deux poèmes. La recherche actuelle suppose surtout qu’ils ont été composés indépendamment l’un de l’autre. On ignore si Homère a existé, et les spécialistes ne s’accordent pas sur la manière dont le texte est sorti de la tradition orale."
+    },
+    {
+      "heading": "Une géographie incertaine",
+      "refs": [
+        "source-b1a2cb05b26938c6f22c4165",
+        "source-939c5e6a4c1068cf763ef8aa",
+        "source-2f0149b59f3baf8b39d85b7d"
+      ],
+      "text": "Beaucoup de lecteurs ont voulu tracer le voyage d’Ulysse sur une carte. L’action principale se situerait dans le Péloponnèse et les îles Ioniennes, mais les étapes racontées par le héros mêlent trop d’éléments mythiques pour former un itinéraire fiable. Les spécialistes sont partagés sur l’existence réelle des lieux visités.\n\nLe pays des Lestrygons illustre cette difficulté. Une source grecque ancienne les place en Sicile. La description de jours et de nuits qui se touchent presque fait penser au Nord, et le nom d’une fontaine oriente vers l’est, du côté de la légende des Argonautes. Pour le commentaire de Dickinson College, l’essentiel est ailleurs : ces contrées se trouvent hors du monde ordinaire du public.\n\nIthaque elle-même pose problème. Ulysse la décrit comme une île rude, proche du continent, où se dresse le mont Nériton, et située à l’écart de ses voisines. Or il n’est pas certain qu’elle corresponde à l’île grecque qui porte aujourd’hui ce nom. L’helléniste britannique Peter Jones estime que le poème a probablement été remanié durant des siècles par les conteurs. Il juge donc presque impossible de dire en quel sens il reflète une société historique ou des connaissances géographiques exactes."
+    },
+    {
+      "heading": "Du manuscrit aux traductions",
+      "refs": [
+        "source-b1a2cb05b26938c6f22c4165"
+      ],
+      "text": "Au milieu du VIe siècle av. J.-C., l’Odyssée appartenait déjà aux œuvres de référence des Grecs. Avec l’Iliade, elle a servi à l’éducation dans le monde méditerranéen antique, et les savants de la bibliothèque d’Alexandrie en ont fait un objet d’étude. L’Empire byzantin l’a employée comme texte scolaire. Au XIIe siècle, l’archevêque Eustathe de Thessalonique lui a consacré un immense commentaire. Cette présentation ne permet pas de dater les plus anciennes copies conservées du poème, ni de mesurer leurs écarts avec le texte actuel.\n\nEn latin, Livius Andronicus en avait donné dans l’Antiquité une version assez libre, l’Odusia, connue par des fragments. L’humanisme occidental s’est ensuite tourné vers le texte grec : Pétrarque a reçu des manuscrits des deux épopées en 1354, et la première édition imprimée de l’Odyssée a paru à Milan en 1488, par les soins du savant grec Démétrios Chalcondyle.\n\nLes traductions en langues modernes ont élargi le public. En français, la version en prose d’Anne Dacier, parue en 1716, a fait référence jusqu’à la fin du XVIIIe siècle et a influencé la traduction anglaise d’Alexander Pope. Les traductions de Johann Heinrich Voss, au XVIIIe siècle, ont profondément marqué la langue allemande."
+    },
+    {
+      "heading": "Une œuvre sans cesse réécrite",
+      "refs": [
+        "source-b1a2cb05b26938c6f22c4165"
+      ],
+      "text": "L’influence de l’Odyssée est difficile à délimiter, car elle a touché jusqu’à des personnes qui ne l’avaient jamais lue. Un exemple moderne majeur est Ulysse, roman de l’Irlandais James Joyce publié en 1922. Il transpose librement le poème dans le Dublin de l’époque de l’auteur, et ses dix-huit épisodes correspondent de façon approximative aux chants antiques. Ce livre est considéré comme fondateur du modernisme littéraire.\n\nL’épopée a aussi nourri des théories du récit. Dans Le Héros aux mille et un visages, Joseph Campbell soutient que la plupart des histoires suivent un « voyage du héros » comparable à celui d’Ulysse. Cette idée a beaucoup marqué la culture populaire, mais la plupart des chercheurs la jugent aujourd’hui trop réductrice.\n\nEn 2018, des experts interrogés par BBC Culture ont placé l’Odyssée en tête des récits les plus durables. Un tel sondage renseigne sur la réputation de l’œuvre auprès des personnes consultées ; il ne mesure pas son influence réelle."
+    }
+  ],
+  "slug": "article-55e91d633165d4ddf6dcc7bb",
+  "sources": [
+    {
+      "edition": "web-9c3a568ada1a0652 · 2026-12-26 · 6b16170197429ed204061cc44bc77a85cb269ff348ab6e0b65ef507d44a55672",
+      "id": "source-b1a2cb05b26938c6f22c4165",
+      "locator": "https://en.wikipedia.org/wiki/Odyssey",
+      "policy": {
+        "attribution": "Odyssey - Wikipedia · web-9c3a568ada1a0652 · 2026-12-26 · 6b16170197429ed204061cc44bc77a85cb269ff348ab6e0b65ef507d44a55672",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Odyssey - Wikipedia · web-9c3a568ada1a0652 · 2026-12-26 · 6b16170197429ed204061cc44bc77a85cb269ff348ab6e0b65ef507d44a55672",
+      "url": ""
+    },
+    {
+      "edition": "web-fd87aa1c553809e6 · 2026-12-26 · 015c2b5082d1e83b20b5f2eb588462c2ff81a0e4e19838776551189c893eb910",
+      "id": "source-348b51355c94c0f607bf0d81",
+      "locator": "https://www.theoi.com/Text/HomerOdyssey1.html",
+      "policy": {
+        "attribution": "HOMER, ODYSSEY BOOK 1 - Theoi Classical Texts Library · web-fd87aa1c553809e6 · 2026-12-26 · 015c2b5082d1e83b20b5f2eb588462c2ff81a0e4e19838776551189c893eb910",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "HOMER, ODYSSEY BOOK 1 - Theoi Classical Texts Library · web-fd87aa1c553809e6 · 2026-12-26 · 015c2b5082d1e83b20b5f2eb588462c2ff81a0e4e19838776551189c893eb910",
+      "url": ""
+    },
+    {
+      "edition": "web-17378407913895db · 2026-12-26 · f0529f82ca0a7dbdb80891fb3d35be0c01888926771881fbe1ffd99938a66b6c",
+      "id": "source-2f0149b59f3baf8b39d85b7d",
+      "locator": "https://www.theoi.com/Text/HomerOdyssey9.html",
+      "policy": {
+        "attribution": "HOMER, ODYSSEY BOOK 9 - Theoi Classical Texts Library · web-17378407913895db · 2026-12-26 · f0529f82ca0a7dbdb80891fb3d35be0c01888926771881fbe1ffd99938a66b6c",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "HOMER, ODYSSEY BOOK 9 - Theoi Classical Texts Library · web-17378407913895db · 2026-12-26 · f0529f82ca0a7dbdb80891fb3d35be0c01888926771881fbe1ffd99938a66b6c",
+      "url": ""
+    },
+    {
+      "edition": "web-95c09d4e5ab3e704 · 2026-12-26 · 1339600156ac5d85e797945a2835c0f1f54d32001672b7ea43c7d55d08f82c9f",
+      "id": "source-939c5e6a4c1068cf763ef8aa",
+      "locator": "https://dcc.dickinson.edu/homer-odyssey/intro/essays-book-10",
+      "policy": {
+        "attribution": "Book 10 Essays | Dickinson College Commentaries · web-95c09d4e5ab3e704 · 2026-12-26 · 1339600156ac5d85e797945a2835c0f1f54d32001672b7ea43c7d55d08f82c9f",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Book 10 Essays | Dickinson College Commentaries · web-95c09d4e5ab3e704 · 2026-12-26 · 1339600156ac5d85e797945a2835c0f1f54d32001672b7ea43c7d55d08f82c9f",
+      "url": ""
+    },
+    {
+      "edition": "web-3ffe1bd144d91ac4 · 2026-12-26 · 16b9a4b85805439cfe418b4303f28075aafe691629067a02f03bbe4761e01a47",
+      "id": "source-3432945929bc32aa9cc3bb28",
+      "locator": "https://ftp.theoi.com/Text/HomerOdyssey23.html",
+      "policy": {
+        "attribution": "HOMER, ODYSSEY BOOK 23 - Theoi Classical Texts Library · web-3ffe1bd144d91ac4 · 2026-12-26 · 16b9a4b85805439cfe418b4303f28075aafe691629067a02f03bbe4761e01a47",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "HOMER, ODYSSEY BOOK 23 - Theoi Classical Texts Library · web-3ffe1bd144d91ac4 · 2026-12-26 · 16b9a4b85805439cfe418b4303f28075aafe691629067a02f03bbe4761e01a47",
+      "url": ""
+    }
+  ],
+  "title": "L’Odyssée",
+  "type": "Article"
+}

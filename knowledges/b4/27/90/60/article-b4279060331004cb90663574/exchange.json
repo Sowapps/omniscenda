@@ -1,0 +1,20 @@
+{
+  "format": 1,
+  "origin": "forge",
+  "revision": 2,
+  "group": "mathematiques/statistiques",
+  "alias": "mediane-statistique",
+  "filename": "article-b4279060331004cb90663574.json",
+  "order": [
+    "article",
+    "history",
+    "versions"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "b677d379b9c0f0d95b4bc14c93fafc0ecaceef2c9e5904e8aa87ca4597b7ec99",
+    "layout.json": "e86c5f9fb4ce0a292d701c4da74d4e91e4aec70c933bfb5891ab916fcd2e0d1c",
+    "record.json": "4142b6df78106bdaba4324e52e654987b4ca8af4f7bd1352320065e536799d4f",
+    "revisions/1/record.json": "721fbcbddc457a3be83df1f446f309d8aabc9c1af2e6d97fda2a596ad7f8aa42"
+  }
+}

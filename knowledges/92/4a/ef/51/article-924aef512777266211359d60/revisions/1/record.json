@@ -1,0 +1,72 @@
+{
+  "allowed": true,
+  "facts": [
+    {
+      "id": "measure",
+      "label": "Numéro d’inventaire",
+      "reason": "",
+      "refs": [
+        "source-341a03daecd33177b5527f7f"
+      ],
+      "status": "documented",
+      "value": "RF 129"
+    }
+  ],
+  "id": "article-924aef512777266211359d60",
+  "kind": "subject",
+  "lang": "fr",
+  "lead": "La Liberté guidant le peuple est une huile sur toile qu’Eugène Delacroix peint à Paris de septembre à décembre 1830. Son titre complet associe la figure allégorique de la Liberté à une journée précise, le 28 juillet 1830.",
+  "leadRefs": [
+    "source-341a03daecd33177b5527f7f"
+  ],
+  "policy": {
+    "attribution": "La Liberté guidant le peuple",
+    "export": false,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "relations": [],
+  "revision": 1,
+  "sections": [
+    {
+      "heading": "Une scène de barricade",
+      "id": "sec-1",
+      "refs": [
+        "source-341a03daecd33177b5527f7f"
+      ],
+      "text": "Le Louvre répertorie aussi le tableau sous le titre Une Barricade, qui désigne le cadre de la scène où la Liberté mène le peuple. La toile mesure 2,60 m de haut sur 3,25 m de large, et Delacroix l’a signée et datée en rouge à droite, à mi-hauteur."
+    },
+    {
+      "heading": "Du Salon au Louvre",
+      "id": "sec-2",
+      "refs": [
+        "source-341a03daecd33177b5527f7f"
+      ],
+      "text": "Présenté au Salon de 1831, le tableau est acheté à l’artiste par l’État en août de la même année. Le tableau est transféré du musée du Luxembourg au Louvre en novembre 1874 et y est inscrit à l’inventaire en 1875."
+    }
+  ],
+  "slug": "article-924aef512777266211359d60",
+  "sources": [
+    {
+      "edition": "Relevé documentaire du 21 décembre 2026",
+      "id": "source-341a03daecd33177b5527f7f",
+      "locator": "https://collections.louvre.fr/ark:/53355/cl010065872 — Numéro d’inventaire, Dénomination / Titre, Inscriptions, Caractéristiques matérielles et Données historiques",
+      "policy": {
+        "attribution": "Musée du Louvre, « Le 28 juillet 1830. La Liberté guidant le peuple » · Relevé documentaire du 21 décembre 2026",
+        "export": false,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Musée du Louvre, « Le 28 juillet 1830. La Liberté guidant le peuple » · Relevé documentaire du 21 décembre 2026",
+      "url": ""
+    }
+  ],
+  "title": "La Liberté guidant le peuple",
+  "type": "Culture et arts",
+  "variants": {}
+}

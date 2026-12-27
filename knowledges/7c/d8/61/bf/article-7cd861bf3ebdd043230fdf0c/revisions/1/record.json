@@ -1,0 +1,90 @@
+{
+  "allowed": true,
+  "facts": [
+    {
+      "id": "measure",
+      "label": "Altitude",
+      "reason": "",
+      "refs": [
+        "source-fe22952787a49e1aeb4ba75d"
+      ],
+      "status": "documented",
+      "value": "978 m"
+    }
+  ],
+  "id": "article-7cd861bf3ebdd043230fdf0c",
+  "kind": "subject",
+  "lang": "fr",
+  "lead": "Scafell Pike se trouve dans le parc national du Lake District. Avec une altitude de 978 m, c’est le point culminant de l’Angleterre.",
+  "leadRefs": [
+    "source-fe22952787a49e1aeb4ba75d",
+    "source-e57b0fdd064aee67365f20f2"
+  ],
+  "policy": {
+    "attribution": "Scafell Pike",
+    "export": false,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "relations": [],
+  "revision": 1,
+  "sections": [
+    {
+      "heading": "Paysages du Lake District",
+      "id": "sec-1",
+      "refs": [
+        "source-fe22952787a49e1aeb4ba75d",
+        "source-e57b0fdd064aee67365f20f2"
+      ],
+      "text": "Le parc compte plus de 350 reliefs appelés fells. Parmi ses sommets figurent aussi Helvellyn et Skiddaw. Les paysages du parc associent lacs, vallées, forêts et hautes terres. Des siècles d’élevage ovin ont contribué à les façonner."
+    },
+    {
+      "heading": "Mémoire et accès",
+      "id": "sec-2",
+      "refs": [
+        "source-fe22952787a49e1aeb4ba75d",
+        "source-e57b0fdd064aee67365f20f2"
+      ],
+      "text": "Scafell Pike est aussi un lieu de mémoire des morts de guerre. Une montée directe vers le sommet part de Lake Head, à Wasdale."
+    }
+  ],
+  "slug": "article-7cd861bf3ebdd043230fdf0c",
+  "sources": [
+    {
+      "edition": "Relevé documentaire du 21 décembre 2026",
+      "id": "source-fe22952787a49e1aeb4ba75d",
+      "locator": "https://www.nationaltrust.org.uk/visit/lake-district/wasdale/climbing-scafell-pike — Introduction et accès depuis Wasdale",
+      "policy": {
+        "attribution": "National Trust — Climbing Scafell Pike · Relevé documentaire du 21 décembre 2026",
+        "export": false,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "National Trust — Climbing Scafell Pike · Relevé documentaire du 21 décembre 2026",
+      "url": ""
+    },
+    {
+      "edition": "Relevé documentaire du 21 décembre 2026",
+      "id": "source-e57b0fdd064aee67365f20f2",
+      "locator": "https://lakedistrict.gov.uk/authority/contact-us/media-centre/facts-and-figures/ — Lake District National Park area, sommets et paysage",
+      "policy": {
+        "attribution": "Lake District National Park — Facts and figures · Relevé documentaire du 21 décembre 2026",
+        "export": false,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Lake District National Park — Facts and figures · Relevé documentaire du 21 décembre 2026",
+      "url": ""
+    }
+  ],
+  "title": "Scafell Pike",
+  "type": "Montagne",
+  "variants": {}
+}

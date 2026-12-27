@@ -1,0 +1,19 @@
+{
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "medecine/cardiologie",
+  "alias": "cardiologie",
+  "filename": "article-60b9f2697fc6885d8205df0c.json",
+  "order": [
+    "article",
+    "history",
+    "versions"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "b4c82339c130d8274d04af485a6794721f9000126d973f4af78ceeef10c1448a",
+    "layout.json": "36dd6468c57df586a5c55e0629313e98652e41d82f22abc71257094f0a5e2760",
+    "record.json": "c6247ce7a9bab11e185b897d0eb4c5a5f43f1c2f853fa186b343c620fb234614"
+  }
+}

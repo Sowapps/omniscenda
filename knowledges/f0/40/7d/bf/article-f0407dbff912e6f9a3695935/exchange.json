@@ -1,0 +1,20 @@
+{
+  "format": 1,
+  "origin": "forge",
+  "revision": 2,
+  "group": "techniques/ascenseurs",
+  "alias": "ascenseur-hydraulique",
+  "filename": "article-f0407dbff912e6f9a3695935.json",
+  "order": [
+    "article",
+    "history",
+    "versions"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "230854f8a960595ce27d8d77a6e8212de219764203d0c793a1dd610630f997dc",
+    "layout.json": "1d33bbfe8205564695d90fc371bc5abe138e5c56cee5f390581c391c6e479761",
+    "record.json": "9e1d56d4714016a3498f8d3a48d763fdf14877e2a0161de9709e0ee9165e6774",
+    "revisions/1/record.json": "3e874cecb958065db1ad42845658163a8a14a76e1b0209d394b5f51d5c176cb7"
+  }
+}

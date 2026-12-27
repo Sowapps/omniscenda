@@ -1,0 +1,20 @@
+{
+  "format": 1,
+  "origin": "forge",
+  "revision": 2,
+  "group": "informatique/rfc",
+  "alias": "rfc-9110-semantique-commune-de-http",
+  "filename": "rfc-9110-semantique-commune-de-http.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "85c68bcd3692cfda6b70277adcd0544847feab7c98ee393c2f4e43f434ef71db",
+    "layout.json": "e5a1eb56cdf1ca6b7c5f0b6887875b95d55d9ad375a0a8a2092ee5c47ae1cef7",
+    "record.json": "81313d5a6d9420a9319858086c41db17b88a8f9e0319c2f0eff7b4e0610cacd2",
+    "revisions/1/record.json": "322399d5d6822e6fb26f08b19f3da35d94159306a97c7335fecaeb46da5c12fb"
+  }
+}

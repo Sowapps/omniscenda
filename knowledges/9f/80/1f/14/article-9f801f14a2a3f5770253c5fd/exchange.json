@@ -1,0 +1,19 @@
+{
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "intelligence-artificielle/inference",
+  "alias": "generation-augmentee-par-recuperation",
+  "filename": "article-9f801f14a2a3f5770253c5fd.json",
+  "order": [
+    "article",
+    "history",
+    "versions"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "48d564e2292f769aaedf956463d10ed7020b6e382feba88bfeeae7c327881831",
+    "layout.json": "a5f13d7e26ae8eca123ba9f6cb2b424291109a23ff7e5758a710ca5026033713",
+    "record.json": "a573dd5cbed58ee70093e0db8c6318ff1265df419f7dbea0cf4ecc2ef4ee8e48"
+  }
+}

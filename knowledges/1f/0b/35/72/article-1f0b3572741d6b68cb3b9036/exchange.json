@@ -1,0 +1,19 @@
+{
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "informatique/reseaux-informatiques",
+  "alias": "domain-name-system",
+  "filename": "article-1f0b3572741d6b68cb3b9036.json",
+  "order": [
+    "article",
+    "history",
+    "versions"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "9eea71b8bc95360affc5959c21180902a63268f7aa3c11958be3954aefb846d7",
+    "layout.json": "2ea87a127ba1fba8e420a9a9873f433c52135c8c333d45f595fb6505b34a8543",
+    "record.json": "03abc0ba9e1e445ff938a175cd74851936eee749c79cf39d0886e915e099426a"
+  }
+}

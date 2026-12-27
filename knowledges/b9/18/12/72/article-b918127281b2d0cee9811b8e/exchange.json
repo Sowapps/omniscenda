@@ -1,0 +1,20 @@
+{
+  "format": 1,
+  "origin": "forge",
+  "revision": 2,
+  "group": "histoire/actes-juridiques",
+  "alias": "la-loi-federale-sur-les-droits-civiques-aux-etats-unis-1964",
+  "filename": "la-loi-federale-sur-les-droits-civiques-aux-etats-unis-1964.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "f7b53801fe12c82be7ed066416a5d4c156d579f2a24ace0700ed88c01bfa593f",
+    "layout.json": "ce1354408446e25a31bf74e54146b30f25737d3dd38a96b2ec9e04b7c0906e70",
+    "record.json": "b3d8505427156bbf04f0c7d401cd81d65d0737f3b53507c9432d5567b617712c",
+    "revisions/1/record.json": "3fb84f832b74247ff42981621a95aece5c548f9016426d72629f11364fc83eef"
+  }
+}

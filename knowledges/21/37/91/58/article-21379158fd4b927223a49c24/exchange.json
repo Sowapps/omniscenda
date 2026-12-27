@@ -1,0 +1,19 @@
+{
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "langues/langues-du-monde",
+  "alias": "francais-langue",
+  "filename": "article-21379158fd4b927223a49c24.json",
+  "order": [
+    "article",
+    "history",
+    "versions"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "bf982384c4388ca93fd0d9c30741e4dfaebd91845caf4095ceff033e1d3ccae4",
+    "layout.json": "48980259f707d0c2ffcb2865f3c99bdc1f10b5f6d9cb08e4a5c9b3cfcd6b3fc5",
+    "record.json": "f2269caaa3b1ac0ed32dd3295e4778722b9a82b551ad69291e5d22aa0df516cc"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "arts/oeuvres-musicales",
+  "alias": "discographie-de-paul-mccartney",
+  "filename": "article-3e09bb79163d1e81ca7093b5.json",
+  "order": [
+    "article",
+    "history",
+    "versions"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "5ceaaf727f5f8e66e709d0bedb855f6628b055bfe39889fd1b5c4f92ee788348",
+    "layout.json": "ed3946eeb4074710c0e155907681662d239766459cfb6ce131b1cd79ce1775de",
+    "record.json": "ad695aeb2b51c7bfea8de17431dfa5b8ddd843e228ed58a89fe574ebd8c6df22"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "intelligence-artificielle/evaluation",
+  "alias": "evaluation-des-modeles-de-langage",
+  "filename": "article-98524b11168155b73314bd8e.json",
+  "order": [
+    "article",
+    "history",
+    "versions"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "777cf311bcff3f27014c201bfa8e07d2e37740814c7d98481763030380cab1c6",
+    "layout.json": "512f5b703a9061a93a211fd27ba2cddb4f05a97c4c0dcfe099d1735e0f42e70f",
+    "record.json": "848c2a11de549f42ead07024a382d56e4de5a7cf0cded58b18ba20e609136ea3"
+  }
+}

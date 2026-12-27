@@ -1,0 +1,20 @@
+{
+  "format": 1,
+  "origin": "forge",
+  "revision": 2,
+  "group": "astronomie/telescopes",
+  "alias": "telescope-spatial-james-webb",
+  "filename": "article-f67bca1ae0803b9e7c17f3b3.json",
+  "order": [
+    "article",
+    "history",
+    "versions"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "f379a2a542d0b81ee095c2bef8ef09b6447ca90f5437a0a558885cdc07e7a991",
+    "layout.json": "1a4163639dcc8a0b938c85b0736cd9d0ceaad0fecf528cde50bc0da9bab8ea7c",
+    "record.json": "473b1177deaaa9b42d27ddbef7ca3259f335cef25cd9f919176a17fba41d4ea6",
+    "revisions/1/record.json": "bc51a5a999378379d1ba8d09e6385bbacb3bac836c1a83176164b8ed2e59f2ef"
+  }
+}

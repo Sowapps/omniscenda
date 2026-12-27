@@ -1,0 +1,20 @@
+{
+  "format": 1,
+  "origin": "forge",
+  "revision": 2,
+  "group": "architecture/ponts",
+  "alias": "pont-du-forth",
+  "filename": "pont-du-forth.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "d4aa22f0bcebc05b8924b14011888fcf4caefbf704b4500f3601a95df2da3107",
+    "layout.json": "cb0be99d466d8e16907cab3dfac908c568467a9b7b9850778e3030d0b6805779",
+    "record.json": "e91103bc76477c6a0e8c3d42b82aaaee6c2be4085c5caad7a13c357da3220c91",
+    "revisions/1/record.json": "e22d75479aae39d8faf02e0b14efacdf28bf8cda0b56d0d86e4cb9fd7f2da1d4"
+  }
+}

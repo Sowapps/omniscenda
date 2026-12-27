@@ -1,0 +1,90 @@
+{
+  "allowed": true,
+  "facts": [
+    {
+      "id": "measure",
+      "label": "Objet de la théorie de la connaissance",
+      "reason": "",
+      "refs": [
+        "source-7a8455a86cfa6f7d9a9137a5"
+      ],
+      "status": "documented",
+      "value": "Nature, sources et limites de la connaissance"
+    }
+  ],
+  "id": "article-e5afaffd0551d0afc7bc01d5",
+  "kind": "subject",
+  "lang": "fr",
+  "lead": "L’épistémologie est la branche de la philosophie qui étudie la nature, les sources et les limites de la connaissance. Elle demande à quelles conditions une personne peut dire qu’elle sait quelque chose et jusqu’où ses raisons lui permettent de l’affirmer.",
+  "leadRefs": [
+    "source-7a8455a86cfa6f7d9a9137a5",
+    "source-4a4b79eb0762af6e00f4b7c7"
+  ],
+  "policy": {
+    "attribution": "Épistémologie",
+    "export": false,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "relations": [],
+  "revision": 1,
+  "sections": [
+    {
+      "heading": "Sources et confiance",
+      "id": "sec-1",
+      "refs": [
+        "source-7a8455a86cfa6f7d9a9137a5",
+        "source-4a4b79eb0762af6e00f4b7c7"
+      ],
+      "text": "La perception, la mémoire, le raisonnement et le témoignage peuvent fournir des raisons de croire. Si une voisine m’annonce que la bibliothèque est ouverte, je peux me fier à sa parole. Si je vois ensuite la porte fermée, ma confiance peut diminuer. L’épistémologie examine ce que valent ces indices, comment ils se combinent et quel degré de confiance ils autorisent."
+    },
+    {
+      "heading": "Portée du savoir",
+      "id": "sec-2",
+      "refs": [
+        "source-7a8455a86cfa6f7d9a9137a5",
+        "source-4a4b79eb0762af6e00f4b7c7"
+      ],
+      "text": "Définir ce qui compte comme savoir et déterminer ce que nous pouvons effectivement savoir sont deux questions distinctes. Une démarche sceptique met à l’épreuve les raisons que nous jugeons suffisantes et demande quelle place elles laissent au doute. Des approches contemporaines examinent aussi, plus largement, ce qui fait réussir ou échouer nos démarches pour nous informer et former un jugement."
+    }
+  ],
+  "slug": "article-e5afaffd0551d0afc7bc01d5",
+  "sources": [
+    {
+      "edition": "Relevé documentaire du 22 décembre 2026",
+      "id": "source-7a8455a86cfa6f7d9a9137a5",
+      "locator": "https://plato.stanford.edu/entries/epistemology/ — Introduction et plan, § 2 à 6, en particulier § 5.1 à 5.5",
+      "policy": {
+        "attribution": "Stanford Encyclopedia of Philosophy · Epistemology · Relevé documentaire du 22 décembre 2026",
+        "export": false,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Stanford Encyclopedia of Philosophy · Epistemology · Relevé documentaire du 22 décembre 2026",
+      "url": ""
+    },
+    {
+      "edition": "Relevé documentaire du 22 décembre 2026",
+      "id": "source-4a4b79eb0762af6e00f4b7c7",
+      "locator": "https://iep.utm.edu/epistemo/ — Introduction et § 1, Kinds of Knowledge, § 4, The Extent of Human Knowledge et § 3, The Nature of Justification",
+      "policy": {
+        "attribution": "Internet Encyclopedia of Philosophy · Epistemology · Relevé documentaire du 22 décembre 2026",
+        "export": false,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Internet Encyclopedia of Philosophy · Epistemology · Relevé documentaire du 22 décembre 2026",
+      "url": ""
+    }
+  ],
+  "title": "Épistémologie",
+  "type": "Discipline philosophique",
+  "variants": {}
+}

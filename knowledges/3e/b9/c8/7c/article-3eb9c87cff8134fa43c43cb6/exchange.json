@@ -1,0 +1,20 @@
+{
+  "format": 1,
+  "origin": "forge",
+  "revision": 2,
+  "group": "arts/peinture",
+  "alias": "la-vierge-aux-rochers",
+  "filename": "la-vierge-aux-rochers.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "79fbb87ea3e58bb80f97ba572a61fe605adc494351747ed9b7c825c6539c8344",
+    "layout.json": "f9017525cd23b697c2c85a7a87d3ff8458f3683624173926246252fbddb65300",
+    "record.json": "33ebd96758f9d4cceda49f8c65eed419c9e798460fb9afa3815354c45b000967",
+    "revisions/1/record.json": "7b63624a08c372da769ee88972eafa8d5982a826dfce65568954c10502b87f01"
+  }
+}

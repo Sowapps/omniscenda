@@ -1,0 +1,21 @@
+{
+  "format": 1,
+  "origin": "forge",
+  "revision": 2,
+  "group": "mathematiques/statistiques",
+  "alias": "quartile",
+  "filename": "article-6d410fb93fe53cdfef42057a.json",
+  "order": [
+    "article",
+    "history",
+    "versions"
+  ],
+  "status": "to-complete",
+  "files": {
+    "history.json": "7eb36c461cd377b6c7a1d5c820737bbc72b6028bfa0266f9f748fb43653334a6",
+    "layout.json": "ca00d061781f3feaee9544824ea69f168c130c5446ce3b8a4818cb63f7dc2eb6",
+    "record.json": "f9170177ec1cc6041dca4ff47189421d88151308deb0c9b38aae78445a88b6ca",
+    "revisions/1/record.json": "f67090875604074eb6d1637dcd45f72590c80a17a5c8ce3d7cebb589ad9ff060"
+  },
+  "reason": "short"
+}

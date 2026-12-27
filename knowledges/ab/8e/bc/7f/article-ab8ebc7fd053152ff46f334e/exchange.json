@@ -1,0 +1,24 @@
+{
+  "format": 1,
+  "origin": "forge",
+  "revision": 2,
+  "group": "physique/optique",
+  "alias": "refraction",
+  "filename": "article-ab8ebc7fd053152ff46f334e.json",
+  "order": [
+    "article",
+    "history",
+    "versions"
+  ],
+  "status": "to-complete",
+  "files": {
+    "assets/diagram.json": "51048a8d1144c31c11c23c546be5878c64e5a83f9cc2837b1581d2d0abb337a1",
+    "assets/diagram.png": "5ceaf2598a068a2f20d45c184598dabb41cdf3367d324dcabbf92d546aa9d50a",
+    "assets/index.json": "25e97672c54aa8d089ba9d8fae336bb85d629c587107644394496076876f0bbd",
+    "history.json": "f3fc6b8e40084264ae2a62e0d4d7a17161b96a188012457fe6667b706fe2af21",
+    "layout.json": "214005bb9f9a306f3f3763315b32559a3e2de453ff5c178aba5a9c3781ebd83e",
+    "record.json": "ac51191b6d74c6379fe1adb3beaf08d1da9f6f4b86001af9ddf75e84683b74e2",
+    "revisions/1/record.json": "aa9209866c2fe1c0fda932c319b1f3f7d81a7b50beb6488e3cd8f8f2b5a079fd"
+  },
+  "reason": "short"
+}

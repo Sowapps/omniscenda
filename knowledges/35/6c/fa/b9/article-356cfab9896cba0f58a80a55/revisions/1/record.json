@@ -1,0 +1,72 @@
+{
+  "allowed": true,
+  "facts": [
+    {
+      "id": "measure",
+      "label": "Diviseur pour n observations de même poids",
+      "reason": "",
+      "refs": [
+        "source-3543ac2c65b68907166153cb"
+      ],
+      "status": "documented",
+      "value": "n"
+    }
+  ],
+  "id": "article-356cfab9896cba0f58a80a55",
+  "kind": "subject",
+  "lang": "fr",
+  "lead": "La moyenne arithmétique s’obtient en divisant la somme des valeurs par n, où n désigne le nombre d’observations et doit être strictement positif.",
+  "leadRefs": [
+    "source-3543ac2c65b68907166153cb"
+  ],
+  "policy": {
+    "attribution": "Moyenne arithmétique",
+    "export": false,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "relations": [],
+  "revision": 1,
+  "sections": [
+    {
+      "heading": "Répartir le total",
+      "id": "sec-1",
+      "refs": [
+        "source-3543ac2c65b68907166153cb"
+      ],
+      "text": "Lorsque chaque observation a le même poids, la moyenne donne la part que chacune recevrait si le total était réparti uniformément. Pour les valeurs 1, 2 et 9, le total de 12 se répartit en trois parts de 4."
+    },
+    {
+      "heading": "Situer le centre",
+      "id": "sec-2",
+      "refs": [
+        "source-3543ac2c65b68907166153cb"
+      ],
+      "text": "Une valeur extrême peut éloigner la moyenne du centre usuel. Dans cette série, la médiane vaut 2 alors que la moyenne vaut 4. En remplaçant 9 par 90, la moyenne monte à 31 et la médiane reste à 2."
+    }
+  ],
+  "slug": "article-356cfab9896cba0f58a80a55",
+  "sources": [
+    {
+      "edition": "Relevé documentaire du 22 décembre 2026",
+      "id": "source-3543ac2c65b68907166153cb",
+      "locator": "https://www.itl.nist.gov/div898/handbook/eda/section3/eda351.htm — Mean, normal and skewed distributions",
+      "policy": {
+        "attribution": "NIST · Measures of Location · Relevé documentaire du 22 décembre 2026",
+        "export": false,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "NIST · Measures of Location · Relevé documentaire du 22 décembre 2026",
+      "url": ""
+    }
+  ],
+  "title": "Moyenne arithmétique",
+  "type": "Notion statistique",
+  "variants": {}
+}

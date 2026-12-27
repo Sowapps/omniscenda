@@ -1,0 +1,20 @@
+{
+  "format": 1,
+  "origin": "forge",
+  "revision": 2,
+  "group": "architecture/batiments-et-tours",
+  "alias": "empire-state-building",
+  "filename": "empire-state-building.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "8d2017278128031a18ed00c5e69a8f7b8bfcd0c698513b45cfeabc285a6c82cf",
+    "layout.json": "fd696cf3ffa6594faa273b663838d1cacfe8b7aa72f02ea0606f68eb2da11f3e",
+    "record.json": "b8e1b627e3398b424d1b1ec0ebff1bddaad32fd7ce90296f770b2ba989ffc3ee",
+    "revisions/1/record.json": "fb086f2e75b2547037df7d65d8bd6065a6765fea5a2fb80502d298ce77d6c42c"
+  }
+}

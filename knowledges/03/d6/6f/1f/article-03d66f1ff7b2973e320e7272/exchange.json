@@ -1,0 +1,19 @@
+{
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "medecine/valvulopathies",
+  "alias": "dysfonction-des-protheses-valvulaires-cardiaques",
+  "filename": "article-03d66f1ff7b2973e320e7272.json",
+  "order": [
+    "article",
+    "history",
+    "versions"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "9cf8b5b3a8c96675ed99520344e41864ddf98062ae1a2c9b722fa98b9067aa28",
+    "layout.json": "bec474a5a4cb97f2fafd6802d1ff5b8d9d7ac5950a65837788ed202991fce540",
+    "record.json": "857199315ff3f96b636a7aff6958fe77c54094b4c6a30d26b1acb08d1ac8a555"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "bio-informatique/methodes-et-ressources",
+  "alias": "prediction-de-la-structure-des-proteines",
+  "filename": "article-ab06346106df52baa0abe998.json",
+  "order": [
+    "article",
+    "history",
+    "versions"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "dab137a795ef92d2e796624fe03af20b18ba073222ce9a07261b8e577258728c",
+    "layout.json": "fa24ad241b3955510e8c36106e7a8b4f4e86bb116d0fec23ed78bbc6a8f3d2af",
+    "record.json": "83ace0124ee7734dde66d1b1360aa499d631b567584866ad83a77c4f565cef42"
+  }
+}

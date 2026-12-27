@@ -1,0 +1,19 @@
+{
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "informatique/formats",
+  "alias": "pdf",
+  "filename": "article-f22584050fe935c87bd05147.json",
+  "order": [
+    "article",
+    "history",
+    "versions"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "1af1db39d36ccac191425d7d23a027802242fd52c05d0e0a06074520805e0cab",
+    "layout.json": "11c74c04dc767b0da93d326de6eba44fc963a8be4143a28f2b9d56b1be72f5a8",
+    "record.json": "8fe3e26f3853f059cef07e4010a324c25438d92afcd52d828021e154c9c5b4a0"
+  }
+}

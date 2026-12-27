@@ -1,0 +1,20 @@
+{
+  "format": 1,
+  "origin": "forge",
+  "revision": 2,
+  "group": "informatique/rfc",
+  "alias": "rfc-1035-formats-des-messages-et-des-enregistrements-dns",
+  "filename": "rfc-1035-formats-des-messages-et-des-enregistrements-dns.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "2c4962a1859c74f761fdd1e0c072607337c7d05d32c6539d340ebbbe7097557e",
+    "layout.json": "f7b31df862d692866c41c2550cb8d1cd828631de473d2abd1cd20c573ae2b815",
+    "record.json": "480fdaf54baf024147ba9029eb50a292854cc2e07f8f89c94b0cb9cc6679bbe8",
+    "revisions/1/record.json": "6895100641f8bab0d6e164d3d0b3994a6be4e0b9565cc9822330460bff871182"
+  }
+}

@@ -1,0 +1,100 @@
+{
+  "allowed": true,
+  "facts": [
+    {
+      "id": "measure",
+      "label": "Condition de vérité selon la théorie de la correspondance",
+      "reason": "",
+      "refs": [
+        "source-d1a799fc5b8f64c5d2b5736a"
+      ],
+      "status": "documented",
+      "value": "Accord avec la réalité"
+    }
+  ],
+  "id": "article-6eb6b04052a3257c41c5e7c4",
+  "kind": "subject",
+  "lang": "fr",
+  "lead": "En philosophie de la connaissance, s’interroger sur la vérité revient à poser deux questions. Qu’est-ce qui peut être vrai ou faux, et en quoi consiste le fait d’être vrai ? La première question concerne ce à quoi on attribue la vérité. La seconde donne lieu à des théories concurrentes.",
+  "leadRefs": [
+    "source-d1a799fc5b8f64c5d2b5736a",
+    "source-8afde8b6f7557be7d303c175"
+  ],
+  "policy": {
+    "attribution": "Vérité",
+    "export": false,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "relations": [
+    {
+      "kind": "related_to",
+      "label": "Connaissance",
+      "refs": [
+        "source-d1a799fc5b8f64c5d2b5736a",
+        "source-8afde8b6f7557be7d303c175"
+      ],
+      "target": "article-18b4f5d933e6965817dedc18"
+    }
+  ],
+  "revision": 1,
+  "sections": [
+    {
+      "heading": "Ce qui peut être vrai",
+      "id": "sec-1",
+      "refs": [
+        "source-d1a799fc5b8f64c5d2b5736a",
+        "source-8afde8b6f7557be7d303c175"
+      ],
+      "text": "Parmi les candidats figurent les phrases, les propositions qu’elles expriment et les croyances. « La porte est fermée » et « Cette porte est fermée » peuvent exprimer la même proposition si elles désignent la même porte au même moment."
+    },
+    {
+      "heading": "Deux théories",
+      "id": "sec-2",
+      "refs": [
+        "source-d1a799fc5b8f64c5d2b5736a",
+        "source-8afde8b6f7557be7d303c175"
+      ],
+      "text": "Selon la théorie de la correspondance, un énoncé est vrai si ce qu’il dit s’accorde avec la réalité. Dans une version de cette théorie, l’énoncé sur la porte est vrai si le fait correspondant existe. Cette condition de vérité porte sur l’énoncé lui-même, indépendamment du jugement qu’on porte sur sa vérité. Les théories de la cohérence expliquent la vérité par les rapports entre croyances dans un système donné. Elles doivent préciser quel système retenir et ce qu’exige la cohérence, généralement davantage que l’absence de contradiction."
+    }
+  ],
+  "slug": "article-6eb6b04052a3257c41c5e7c4",
+  "sources": [
+    {
+      "edition": "Relevé documentaire du 22 décembre 2026",
+      "id": "source-d1a799fc5b8f64c5d2b5736a",
+      "locator": "https://plato.stanford.edu/entries/truth/ — § 1.1 The correspondence theory et § 1.2 The coherence theory",
+      "policy": {
+        "attribution": "Stanford Encyclopedia of Philosophy · Truth · Relevé documentaire du 22 décembre 2026",
+        "export": false,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Stanford Encyclopedia of Philosophy · Truth · Relevé documentaire du 22 décembre 2026",
+      "url": ""
+    },
+    {
+      "edition": "Relevé documentaire du 22 décembre 2026",
+      "id": "source-8afde8b6f7557be7d303c175",
+      "locator": "https://iep.utm.edu/truth/ — Introduction et discussion des porteurs de vérité, propositions et énoncés (§ 1 et § 2, What Sorts of Things are True (or False)?)",
+      "policy": {
+        "attribution": "Internet Encyclopedia of Philosophy · Truth · Relevé documentaire du 22 décembre 2026",
+        "export": false,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Internet Encyclopedia of Philosophy · Truth · Relevé documentaire du 22 décembre 2026",
+      "url": ""
+    }
+  ],
+  "title": "Vérité",
+  "type": "Concept philosophique",
+  "variants": {}
+}

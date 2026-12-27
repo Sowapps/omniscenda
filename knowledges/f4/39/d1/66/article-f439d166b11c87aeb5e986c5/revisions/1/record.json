@@ -1,0 +1,72 @@
+{
+  "allowed": true,
+  "facts": [
+    {
+      "id": "measure",
+      "label": "Numéro d’inventaire",
+      "reason": "",
+      "refs": [
+        "source-98c5273eed52bd2aa01758b8"
+      ],
+      "status": "documented",
+      "value": "E 3023"
+    }
+  ],
+  "id": "article-f439d166b11c87aeb5e986c5",
+  "kind": "subject",
+  "lang": "fr",
+  "lead": "Le Scribe accroupi est une statue égyptienne qui représente un homme assis en tailleur avec un rouleau de papyrus. Le Louvre la rattache à la IVe dynastie sur des critères de style.",
+  "leadRefs": [
+    "source-98c5273eed52bd2aa01758b8"
+  ],
+  "policy": {
+    "attribution": "Le Scribe accroupi",
+    "export": false,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "relations": [],
+  "revision": 1,
+  "sections": [
+    {
+      "heading": "Calcaire peint et yeux incrustés",
+      "id": "sec-1",
+      "refs": [
+        "source-98c5273eed52bd2aa01758b8"
+      ],
+      "text": "Le corps est sculpté dans du calcaire peint. L’incrustation des yeux associe l’albâtre égyptien pour le blanc, le cristal de roche pour les iris et le cuivre pour le contour."
+    },
+    {
+      "heading": "Découverte et acquisition",
+      "id": "sec-2",
+      "refs": [
+        "source-98c5273eed52bd2aa01758b8"
+      ],
+      "text": "La statue a été découverte le 19 novembre 1850 dans un puits au nord du Sérapéum, à Saqqara. Acquise par achat, elle a été inscrite à l’inventaire en décembre 1854. Le Louvre la présente dans la salle consacrée à l’Ancien Empire."
+    }
+  ],
+  "slug": "article-f439d166b11c87aeb5e986c5",
+  "sources": [
+    {
+      "edition": "Relevé documentaire du 21 décembre 2026",
+      "id": "source-98c5273eed52bd2aa01758b8",
+      "locator": "https://collections.louvre.fr/ark:/53355/cl010006582 — Numéro d’inventaire (numéro principal) / Description / Caractéristiques matérielles / Lieux et dates / Données historiques / Localisation de l’œuvre",
+      "policy": {
+        "attribution": "Musée du Louvre, Le scribe accroupi · Relevé documentaire du 21 décembre 2026",
+        "export": false,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Musée du Louvre, Le scribe accroupi · Relevé documentaire du 21 décembre 2026",
+      "url": ""
+    }
+  ],
+  "title": "Le Scribe accroupi",
+  "type": "Culture et arts",
+  "variants": {}
+}

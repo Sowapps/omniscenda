@@ -1,0 +1,119 @@
+{
+  "allowed": true,
+  "facts": [
+    {
+      "id": "measure",
+      "label": "Rayon moyen volumétrique",
+      "reason": "",
+      "refs": [
+        "source-bfb7de56fbe6d89e8d0dc1d2"
+      ],
+      "status": "documented",
+      "value": "2 439,7 km"
+    }
+  ],
+  "id": "article-8fc26da5f7ac02028fd4fc69",
+  "kind": "subject",
+  "lang": "fr",
+  "lead": "Mercure est la plus petite planète du Système solaire et celle dont l’orbite est la plus proche du Soleil. Elle boucle cette orbite en environ 88 jours terrestres.",
+  "leadRefs": [
+    "source-bfb7de56fbe6d89e8d0dc1d2",
+    "source-e000077832a19664d1eee36d",
+    "source-5c573800edf8d1c142b8adab"
+  ],
+  "policy": {
+    "attribution": "Mercure",
+    "export": false,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "relations": [
+    {
+      "kind": "related_to",
+      "label": "Terre",
+      "refs": [
+        "source-bfb7de56fbe6d89e8d0dc1d2",
+        "source-e000077832a19664d1eee36d",
+        "source-5c573800edf8d1c142b8adab"
+      ],
+      "target": "article-73f6587bf3db0c986127be53"
+    }
+  ],
+  "revision": 2,
+  "sections": [
+    {
+      "heading": "Taille et forme",
+      "id": "sec-1",
+      "refs": [
+        "source-bfb7de56fbe6d89e8d0dc1d2",
+        "source-e000077832a19664d1eee36d",
+        "source-5c573800edf8d1c142b8adab"
+      ],
+      "text": "Son rayon moyen volumétrique représente environ 38 % de celui de la Terre. Le rayon équatorial, de 2 440,5 km, dépasse le rayon polaire de 2,2 km."
+    },
+    {
+      "heading": "Structure interne",
+      "id": "sec-2",
+      "refs": [
+        "source-bfb7de56fbe6d89e8d0dc1d2",
+        "source-e000077832a19664d1eee36d",
+        "source-5c573800edf8d1c142b8adab"
+      ],
+      "text": "La NASA estime le rayon du noyau métallique à environ 2 074 km, soit près de 85 % du rayon de Mercure. Elle ne précise pas dans ce passage quel rayon de la planète sert de référence. Le manteau et la croûte forment ensemble une enveloppe d’environ 400 km."
+    }
+  ],
+  "slug": "article-8fc26da5f7ac02028fd4fc69",
+  "sources": [
+    {
+      "edition": "Relevé documentaire du 21 décembre 2026",
+      "id": "source-bfb7de56fbe6d89e8d0dc1d2",
+      "locator": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/mercuryfact.html — Mercury/Earth Comparison → Bulk parameters, lignes des trois rayons",
+      "policy": {
+        "attribution": "NASA NSSDC — Mercury Fact Sheet · Relevé documentaire du 21 décembre 2026",
+        "export": false,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "NASA NSSDC — Mercury Fact Sheet · Relevé documentaire du 21 décembre 2026",
+      "url": ""
+    },
+    {
+      "edition": "Relevé documentaire du 21 décembre 2026",
+      "id": "source-e000077832a19664d1eee36d",
+      "locator": "https://science.nasa.gov/mercury/facts/ — Chapeau, Orbit and Rotation, Formation, Structure",
+      "policy": {
+        "attribution": "NASA Science — Mercury Facts · Relevé documentaire du 21 décembre 2026",
+        "export": false,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "NASA Science — Mercury Facts · Relevé documentaire du 21 décembre 2026",
+      "url": ""
+    },
+    {
+      "edition": "Relevé documentaire du 21 décembre 2026",
+      "id": "source-5c573800edf8d1c142b8adab",
+      "locator": "https://science.nasa.gov/mercury/facts/ — Structure",
+      "policy": {
+        "attribution": "NASA Science — Mercury Facts · Relevé documentaire du 21 décembre 2026",
+        "export": false,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "NASA Science — Mercury Facts · Relevé documentaire du 21 décembre 2026",
+      "url": ""
+    }
+  ],
+  "title": "Mercure",
+  "type": "Planète",
+  "variants": {}
+}

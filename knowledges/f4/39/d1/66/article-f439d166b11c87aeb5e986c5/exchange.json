@@ -1,0 +1,19 @@
+{
+  "format": 1,
+  "origin": "forge",
+  "revision": 2,
+  "group": "arts/sculpture",
+  "alias": "le-scribe-accroupi",
+  "filename": "le-scribe-accroupi.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "5620d750c2ea78b5b20b10047c46206759f1e2a6951be6db5010dd1d1ff79376",
+    "record.json": "62a886d205f1b0a070ba81b7287ec1964c0321acef0a53cc1d8b8c1fc0bc081b",
+    "revisions/1/record.json": "a4105c6e92fb4963e6fea1d6261da7cd2ce25b6113454b37fdef501257ccbbbd"
+  }
+}

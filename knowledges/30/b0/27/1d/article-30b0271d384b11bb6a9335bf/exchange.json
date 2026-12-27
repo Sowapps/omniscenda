@@ -1,0 +1,20 @@
+{
+  "format": 1,
+  "origin": "forge",
+  "revision": 2,
+  "group": "informatique/formats",
+  "alias": "csv",
+  "filename": "article-30b0271d384b11bb6a9335bf.json",
+  "order": [
+    "article",
+    "history",
+    "versions"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "b07867809dc514de50c3929adf39fcbec8ea7bd055d3d3e46a36680e4a4cd0ef",
+    "layout.json": "c0e1dfe0d29128110030d02018b4e0cc755c9846b37ab1392e1db9626b11aafa",
+    "record.json": "3535aa72a41b51ecdc4358ce9e829638e0376694c805333d78b398ebf624644a",
+    "revisions/1/record.json": "8ad09688c8b294005a4962c1a2373c89fe80c82aa30a1350276229364f5336e2"
+  }
+}

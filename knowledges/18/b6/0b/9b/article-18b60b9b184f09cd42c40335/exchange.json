@@ -1,0 +1,20 @@
+{
+  "format": 1,
+  "origin": "forge",
+  "revision": 2,
+  "group": "mathematiques/geometrie",
+  "alias": "parallelogramme",
+  "filename": "article-18b60b9b184f09cd42c40335.json",
+  "order": [
+    "article",
+    "history",
+    "versions"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "307f731a23b37276fc26e2b51052d60b73d05a16f38513f025b80555c64923e3",
+    "layout.json": "75743f7ab1c7eba2a35c6d4e54a81313342bf317d5ea690d7e0153b7778d2abe",
+    "record.json": "0f120ee4c53180a01b5fe24b07783ecf4a7f6891aa7ec1e38e56fe95131033ba",
+    "revisions/1/record.json": "39d098d84efc49f0e23d458197dcf83c8012f814034a70421d473ad750a607e2"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "medecine/valvulopathies",
+  "alias": "retrecissement-tricuspide",
+  "filename": "article-ad8f03e88232e6f1afcc3acc.json",
+  "order": [
+    "article",
+    "history",
+    "versions"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "e36bda1474024e235bc41918882156572ae04c6d3510d68d1a8efe3f08f41ab3",
+    "layout.json": "05cb55792c6b3a99846b4bf48f705f1247939f2dd63b3755823ac501cf89f42a",
+    "record.json": "5fe907923dfff0a6d2b0d5dccb06f9bf51615af996183091301d33db1c81ddbd"
+  }
+}

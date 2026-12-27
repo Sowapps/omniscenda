@@ -1,0 +1,23 @@
+{
+  "format": 1,
+  "origin": "forge",
+  "revision": 2,
+  "group": "physique/optique",
+  "alias": "reflexion-optique",
+  "filename": "article-2c8507ed364ba7ebcffc9834.json",
+  "order": [
+    "article",
+    "history",
+    "versions"
+  ],
+  "status": "published",
+  "files": {
+    "assets/diagram.json": "fcc71c1f09d6bc2355cdbea8af356a01c9dac56ee80f29cc4b9226ea3a18f32d",
+    "assets/diagram.png": "747536abecfda7a327100f63fbb3207fa8b4b32c8eb7705ed9f95a81432dbd75",
+    "assets/index.json": "369e339afc17387a2203d58f8d6bdf371b356b0623be9a6e2f5ca29c554a6d90",
+    "history.json": "57a548049c36ffc7d9a61819dc5f8901526c83bb66e3195317ae9f8ba394f2f3",
+    "layout.json": "257730a48c8b5ff46b55feda1838e59851f54557bf288fcad4e8257cb7367251",
+    "record.json": "dbdadfc3a2b24c05db38fa66d11f9a712952e14a53e881466f034721e55d22af",
+    "revisions/1/record.json": "4cbb3d9c7afa0671459ce18a9a5d2546c719ed365a65b0eae0b9b33d01a4aaed"
+  }
+}

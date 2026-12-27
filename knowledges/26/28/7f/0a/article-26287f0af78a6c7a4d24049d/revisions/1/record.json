@@ -1,0 +1,72 @@
+{
+  "allowed": true,
+  "facts": [
+    {
+      "id": "measure",
+      "label": "Critère du mode empirique",
+      "reason": "",
+      "refs": [
+        "source-1793d65b73f4d82d2aa883ec"
+      ],
+      "status": "documented",
+      "value": "Effectif maximal"
+    }
+  ],
+  "id": "article-26287f0af78a6c7a4d24049d",
+  "kind": "subject",
+  "lang": "fr",
+  "lead": "Dans une série discrète, un mode est une valeur qui atteint l’effectif maximal, c’est-à-dire le plus grand nombre d’occurrences dans la série.",
+  "leadRefs": [
+    "source-1793d65b73f4d82d2aa883ec"
+  ],
+  "policy": {
+    "attribution": "Mode statistique",
+    "export": false,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "relations": [],
+  "revision": 1,
+  "sections": [
+    {
+      "heading": "Repérer les fréquences",
+      "id": "sec-1",
+      "refs": [
+        "source-1793d65b73f4d82d2aa883ec"
+      ],
+      "text": "Le mode répond à la question de la valeur la plus fréquente. Dans la série 1, 1, 2, 3, 3, les valeurs 1 et 3 apparaissent chacune deux fois et sont toutes deux des modes. La valeur centrale, 2, apparaît une seule fois."
+    },
+    {
+      "heading": "Lire un histogramme",
+      "id": "sec-2",
+      "refs": [
+        "source-1793d65b73f4d82d2aa883ec"
+      ],
+      "text": "Pour une mesure quasi continue sans valeurs répétées, on peut chercher la classe dominante dans un histogramme à classes de même largeur. La classe qui ressort dépend du découpage choisi. L’interpréter comme une valeur précise qui se répète serait trompeur."
+    }
+  ],
+  "slug": "article-26287f0af78a6c7a4d24049d",
+  "sources": [
+    {
+      "edition": "Relevé documentaire du 22 décembre 2026",
+      "id": "source-1793d65b73f4d82d2aa883ec",
+      "locator": "https://www.itl.nist.gov/div898/handbook/eda/section3/eda351.htm — Mode et histogramme",
+      "policy": {
+        "attribution": "NIST · Measures of Location · Relevé documentaire du 22 décembre 2026",
+        "export": false,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "NIST · Measures of Location · Relevé documentaire du 22 décembre 2026",
+      "url": ""
+    }
+  ],
+  "title": "Mode statistique",
+  "type": "Notion statistique",
+  "variants": {}
+}

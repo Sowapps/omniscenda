@@ -1,0 +1,20 @@
+{
+  "format": 1,
+  "origin": "forge",
+  "revision": 2,
+  "group": "arts/sculpture",
+  "alias": "venus-de-milo",
+  "filename": "venus-de-milo.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "25d2303eacc60b9d1e5adf785cecea1662b89af4c74711051b7cb36ee58e0c99",
+    "layout.json": "5818b214898223e1b13d15e82d0d772f5a0ee7e98fa470a7e9cfb5340e8b23b8",
+    "record.json": "d7a3e0ae72f3f6d64c3a1ca2c16fad209143c8271644cca00a629c6b42b5eaf4",
+    "revisions/1/record.json": "9895cdeed7e6877749f1341fdce2f165739a6dbb4b212e28ca6984d9e77de67d"
+  }
+}

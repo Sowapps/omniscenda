@@ -1,0 +1,20 @@
+{
+  "format": 1,
+  "origin": "forge",
+  "revision": 2,
+  "group": "techniques/instruments",
+  "alias": "horloge-atomique",
+  "filename": "article-e4dc80e549e53d0fa14e148b.json",
+  "order": [
+    "article",
+    "history",
+    "versions"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "492f875adebd2a41d236dae79a851d3c44072421370872de96215c73e1e432bc",
+    "layout.json": "9421b564abda35e6f09ce7a32115cbf44991b3a4aed85dc71bf62db9d4d2117a",
+    "record.json": "042f2c77467968a3a0be8bcaf144d419ee8254b1be72952601ada0ca141ff453",
+    "revisions/1/record.json": "967225c08e2851dd1965ab35402b201f9ecfcd975382dee881a821646ff49b4a"
+  }
+}

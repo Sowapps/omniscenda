@@ -1,0 +1,227 @@
+{
+  "allowed": true,
+  "facts": [],
+  "id": "article-6884cf527d2902fdd3c31f03",
+  "kind": "subject",
+  "lang": "fr",
+  "lead": "Le rétrécissement valvulaire pulmonaire, ou sténose de la valve pulmonaire, est un obstacle au passage du sang au niveau de la valve située entre le ventricule droit du cœur et l’artère pulmonaire. Il est le plus souvent présent dès la naissance, plus rarement acquis au cours de la vie. Pour franchir une ouverture trop étroite, le ventricule droit doit produire une pression plus élevée, ce qui peut l’épaissir puis altérer son fonctionnement. La gravité est très variable : elle va de formes légères, simplement surveillées, à la forme critique du nouveau-né, qui met la vie en danger. L’échocardiographie Doppler est l’examen de première ligne pour la mesurer. Lorsqu’une intervention est nécessaire, la dilatation de la valve par un ballonnet introduit par cathéter est devenue le traitement de choix des formes sévères, la chirurgie étant réservée à des cas sélectionnés.",
+  "leadRefs": [
+    "source-e00c1df52c608af0a7b5ba04",
+    "source-13c87e0461349ffe3168a3a3",
+    "source-824d57d8a2fb4611f02a94bc",
+    "source-1b0af8160996fdb546ad4ad7",
+    "source-b80a2b3190d5ab00d28c3ab2",
+    "source-9a55131cf62e37fd1c0ed33b"
+  ],
+  "policy": {
+    "attribution": "Rétrécissement valvulaire pulmonaire",
+    "export": true,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "relations": [],
+  "revision": 1,
+  "sections": [
+    {
+      "heading": "Une valve et ses voisines",
+      "refs": [
+        "source-13c87e0461349ffe3168a3a3",
+        "source-e00c1df52c608af0a7b5ba04",
+        "source-824d57d8a2fb4611f02a94bc",
+        "source-9a55131cf62e37fd1c0ed33b",
+        "source-b80a2b3190d5ab00d28c3ab2"
+      ],
+      "text": "La valve pulmonaire normale comporte trois feuillets minces, appelés cuspides, fixés sur un anneau en forme de couronne. Elle sépare la chambre de chasse du ventricule droit, par où le sang quitte ce ventricule, de l’artère pulmonaire, qui le conduit vers les poumons.\n\nLe mot « sténose pulmonaire » recouvre plusieurs obstacles. Le rétrécissement valvulaire touche les feuillets eux-mêmes. L’obstacle sous-valvulaire se trouve en amont, dans la chambre de chasse ; l’obstacle supravalvulaire se trouve en aval, du côté de l’artère. La distinction a des conséquences pratiques : une revue d’imagerie de 2022 rapporte que la dilatation par ballonnet est recommandée pour les sténoses de la valve et des artères pulmonaires, et la chirurgie pour les autres types. Un même patient peut toutefois présenter un obstacle valvulaire et un rétrécissement musculaire sous-valvulaire, dit infundibulaire.\n\nLa fréquence dépend des définitions et des populations retenues. Une publication donne 0,6 à 0,8 cas pour 1 000 naissances vivantes. La part parmi les malformations cardiaques congénitales est évaluée à 6–9 % dans une étude pédiatrique et à 7–12 % dans une revue générale."
+    },
+    {
+      "heading": "Formes congénitales et acquises",
+      "refs": [
+        "source-9a55131cf62e37fd1c0ed33b",
+        "source-13c87e0461349ffe3168a3a3"
+      ],
+      "text": "Dans la forme congénitale classique, la valve prend l’aspect d’un dôme percé d’une étroite ouverture centrale. Ses feuillets restent mobiles, mais ils ne sont pas réellement séparés les uns des autres. D’autres valves ont une, deux ou trois cuspides, épaissies et plus ou moins soudées le long de leurs bords.\n\nLa valve dysplasique constitue un cas à part, évalué à environ 10 à 20 % des sténoses dans une revue générale. Ses trois feuillets sont épais et peu mobiles, avec peu ou pas de soudure entre eux. L’obstacle vient donc surtout de l’épaisseur du tissu. Cet aspect est fréquent dans le syndrome de Noonan, une maladie génétique.\n\nLe rétrécissement peut être isolé ou s’inscrire dans une malformation plus complexe, comme la tétralogie de Fallot ou un ventricule droit à double issue. Les causes acquises comprennent l’atteinte rhumatismale, la maladie carcinoïde, liée à certaines tumeurs, et l’obstruction par une tumeur. Dans la maladie carcinoïde, les feuillets s’épaississent, se rétractent et se raccourcissent ; la valve tricuspide, située à l’entrée du ventricule droit, est généralement atteinte elle aussi.\n\nLe tronc de l’artère pulmonaire s’élargit souvent au-delà de l’obstacle. L’ampleur de cette dilatation ne reflète pas toujours la sévérité du rétrécissement."
+    },
+    {
+      "heading": "Retentissement sur le ventricule droit",
+      "refs": [
+        "source-9a55131cf62e37fd1c0ed33b",
+        "source-13c87e0461349ffe3168a3a3",
+        "source-824d57d8a2fb4611f02a94bc",
+        "source-1b0af8160996fdb546ad4ad7",
+        "source-5291f31afa673c3b1abfb9ba"
+      ],
+      "text": "Face à l’obstacle, le ventricule droit élève sa pression pour maintenir le débit de sang vers les poumons. Dans les formes les plus serrées, cette pression peut dépasser celle du ventricule gauche, qui alimente pourtant tout le reste du corps. La paroi musculaire s’épaissit : c’est l’hypertrophie, d’abord une adaptation efficace.\n\nAvec le temps, le muscle épaissi devient plus rigide. Il se remplit moins bien, puis peut se contracter moins bien. Une fibrose, une élévation de la pression et un épaississement de l’oreillette droite, ainsi que des troubles du rythme peuvent s’y associer. Une fuite de la valve tricuspide peut aussi s’aggraver. Une fibrose du muscle cardiaque, visible en imagerie par résonance magnétique, a été décrite après une surcharge prolongée ; elle pourrait limiter le bénéfice de la levée de l’obstacle.\n\nS’il existe une communication entre les deux oreillettes, la pression élevée à droite peut pousser du sang pauvre en oxygène vers la gauche. Ce passage, appelé shunt droite-gauche, abaisse l’oxygénation du sang et peut donner à la peau une teinte bleutée, la cyanose.\n\nLa maladie ne se ressent pas toujours. Selon MedlinePlus, le site d’information de la Bibliothèque nationale de médecine des États-Unis, beaucoup de formes sont légères et ne causent pas de symptômes. L’anomalie est le plus souvent découverte chez le nourrisson, par un souffle cardiaque entendu lors d’un examen de routine. Des symptômes accompagnent les formes modérées à sévères et peuvent s’aggraver à l’effort. Les travaux cités ici ne permettent pas de chiffrer la fréquence de ces symptômes selon la sévérité."
+    },
+    {
+      "heading": "Mesurer la sévérité",
+      "refs": [
+        "source-13c87e0461349ffe3168a3a3",
+        "source-e00c1df52c608af0a7b5ba04",
+        "source-824d57d8a2fb4611f02a94bc",
+        "source-b80a2b3190d5ab00d28c3ab2"
+      ],
+      "text": "L’échocardiographie montre l’épaisseur et la mobilité des feuillets, la forme en dôme, le siège de l’obstacle et l’état des cavités cardiaques. Le Doppler mesure la vitesse du sang à travers la valve. On en tire un gradient, c’est-à-dire une différence de pression entre l’amont et l’aval, exprimée en millimètres de mercure (mmHg).\n\nUne revue d’imagerie de 2022, consacrée aux atteintes de la valve pulmonaire du fœtus à l’adulte, rapporte trois degrés :\n- sténose légère : vitesse maximale inférieure à 3 m/s et gradient maximal inférieur à 36 mmHg ;\n- sténose modérée : vitesse de 3 à 4 m/s et gradient de 36 à 64 mmHg ;\n- sténose sévère : vitesse supérieure à 4 m/s et gradient supérieur à 64 mmHg.\n\nUne étude de 2022 portant sur des nourrissons retient une limite un peu différente : la forme sévère y correspond à un gradient instantané maximal supérieur à 60 mmHg. Les deux valeurs relèvent de conventions distinctes.\n\nLa pression systolique du ventricule droit complète l’évaluation. L’échographie l’estime à partir de la vitesse de la fuite tricuspide, à laquelle on ajoute la pression de l’oreillette droite. Lors d’un cathétérisme, une sonde mesure directement les pressions. On peut alors calculer le gradient dit « pic à pic » et comparer la pression du ventricule droit à celle de l’aorte. Les auteurs d’une étude pédiatrique de 2023 proposent d’utiliser ces deux données ensemble. Le gradient pic à pic du cathétérisme et le gradient instantané du Doppler ne sont pas la même mesure ; un seuil établi avec l’un ne se transpose pas directement à l’autre.\n\nLa résonance magnétique et le scanner apportent des informations complémentaires, notamment sur l’anatomie avant une intervention. Le Doppler reste, selon la revue de 2022, la méthode non invasive la plus exacte pour graduer la sténose."
+    },
+    {
+      "heading": "La forme critique du nouveau-né",
+      "refs": [
+        "source-e00c1df52c608af0a7b5ba04",
+        "source-1b0af8160996fdb546ad4ad7"
+      ],
+      "text": "Dans la forme critique, trop peu de sang franchit la valve pour assurer la circulation pulmonaire. Celle-ci dépend alors du canal artériel, un vaisseau de la vie fœtale qui relie l’aorte à l’artère pulmonaire. Une perfusion de prostaglandine sert à le maintenir ouvert. Dans l’étude de 2022 sur des nourrissons, ce besoin distingue la forme critique de la forme sévère.\n\nUne étude allemande publiée en 2025 emploie une définition plus détaillée. Elle exige au moins deux critères parmi trois : une pression du ventricule droit supérieure à la pression de la circulation générale, un shunt droite-gauche entre les oreillettes et une circulation pulmonaire dépendante du canal artériel. La cyanose et le manque d’oxygène imposent un traitement immédiat. Sans traitement, l’espérance de vie est fortement réduite.\n\nLa dilatation par ballonnet est le traitement de choix lorsque la taille du ventricule droit le permet. L’étude allemande a suivi 62 nouveau-nés pris en charge dans deux centres entre novembre 1994 et mars 2013, après une première dilatation réussie. L’âge médian lors du geste était de 5 jours et le suivi médian de 13,1 ans. Une opération ou un remplacement valvulaire a été nécessaire chez 15 patients (24,2 %), et 18 (29 %) ont eu une deuxième dilatation. Une valve petite, un nombre réduit de cuspides et un gradient persistant supérieur à 40 mmHg étaient associés à un recours plus précoce à la chirurgie.\n\nCes résultats mêlent des sténoses critiques et des atrésies, où la valve est entièrement fermée et doit d’abord être perforée. Ils ne décrivent donc pas la seule sténose critique, et les auteurs invitent à lire leurs facteurs de risque comme des associations."
+    },
+    {
+      "heading": "Quand une intervention est envisagée",
+      "refs": [
+        "source-13c87e0461349ffe3168a3a3",
+        "source-b80a2b3190d5ab00d28c3ab2"
+      ],
+      "text": "La décision ne repose pas sur un chiffre unique. Elle combine le gradient, les symptômes, l’état du ventricule droit et les anomalies associées.\n\nLa revue d’imagerie de 2022 indique qu’une intervention doit être envisagée en cas de sténose sévère symptomatique, avec un gradient maximal supérieur à 64 mmHg. Elle doit l’être aussi sous ce seuil en présence de symptômes. La revue range dans ce cadre une dégradation du ventricule droit, une aggravation de la fuite tricuspide ou un shunt droite-gauche par une communication entre les oreillettes ou entre les ventricules. Chez l’adulte sans symptôme, les critères précis relèvent des recommandations professionnelles, que ces travaux ne détaillent pas.\n\nChez l’enfant, les seuils font l’objet d’un désaccord ancien, exposé dans une revue de 2023 où un cardiologue analyse sa propre expérience. Il préconise la dilatation à partir d’un gradient pic à pic de 50 mmHg. Il rapporte qu’un comité de l’American Heart Association chargé des interventions cardiaques pédiatriques avait proposé un gradient maximal de 40 mmHg ou une pression systolique du ventricule droit de 50 mmHg.\n\nSon argument est que le bénéfice paraît faible sous 50 mmHg. Dans les études qu’il a réunies, la pression du ventricule droit passait en moyenne de 60 mmHg avant le geste à 45 mmHg au suivi. Il ajoute que les sténoses minimes ou légères, définies ici par un gradient inférieur à 50 mmHg, restaient légères dans les données d’histoire naturelle, alors que la dilatation expose à une fuite tardive de la valve. Cette analyse avait été publiée plus de trois décennies avant la revue de 2023, où l’auteur continue de la défendre. Il s’agit de la position argumentée d’un auteur, non d’un consensus."
+    },
+    {
+      "heading": "Surveiller, dilater ou opérer",
+      "refs": [
+        "source-b80a2b3190d5ab00d28c3ab2",
+        "source-824d57d8a2fb4611f02a94bc",
+        "source-13c87e0461349ffe3168a3a3",
+        "source-1b0af8160996fdb546ad4ad7",
+        "source-9a55131cf62e37fd1c0ed33b"
+      ],
+      "text": "La prise en charge suit une progression logique. On confirme d’abord que l’obstacle siège sur la valve, puis on en mesure la sévérité et le retentissement. Une sténose légère peut être suivie par échographie Doppler, qui permet de repérer une aggravation. Le rythme de cette surveillance relève des recommandations professionnelles.\n\nQuand la valve doit être ouverte, la dilatation par ballonnet, ou valvuloplastie, est le premier choix pour les sténoses sévères, à tous les âges. Décrite en 1982 par Kan et ses collègues, elle consiste à glisser un cathéter jusqu’à la valve, le plus souvent par un accès fémoral, à l’aine, puis à gonfler un ballonnet qui écarte les feuillets.\n\nLa taille du ballonnet par rapport à l’anneau compte, mais les données ne concordent pas entièrement. Dans l’expérience du cardiologue cité plus haut, un rapport inférieur ou égal à 1,2 était lié au retour du rétrécissement. Chez les nouveau-nés de l’étude allemande, le délai sans chirurgie ne différait pas selon que ce rapport dépassait ou non 1,2. Les populations et les critères de jugement ne sont pas les mêmes.\n\nLa chirurgie, dominante jusqu’à la fin des années 1980, permet d’ouvrir la valve, de retirer du tissu épaissi ou d’élargir la voie d’éjection par une pièce. Elle garde une place dans des cas très sélectionnés et, selon la revue d’imagerie de 2022, pour les obstacles autres que ceux de la valve et des artères pulmonaires. L’anatomie pèse dans ce choix, car une valve dysplasique n’offre guère de soudures à séparer. Les situations anatomiques exactes qui font préférer l’opération sont fixées par les recommandations professionnelles et appréciées par des équipes spécialisées."
+    },
+    {
+      "heading": "Résultats et devenir",
+      "refs": [
+        "source-824d57d8a2fb4611f02a94bc",
+        "source-1b0af8160996fdb546ad4ad7",
+        "source-b80a2b3190d5ab00d28c3ab2",
+        "source-13c87e0461349ffe3168a3a3",
+        "source-9a55131cf62e37fd1c0ed33b"
+      ],
+      "text": "L’effet de la dilatation sur la pression est immédiat. Dans une étude de 43 enfants atteints de sténose sévère, publiée en 2023, le gradient pic à pic a baissé en moyenne de 29,3 mmHg. Une fuite pulmonaire légère, présente chez 8 % des patients avant le geste, en touchait 29 % après. La contraction globale du ventricule droit s’améliorait dès le lendemain, mais pas sa contraction dans le sens de la longueur. Un suivi aussi court ne dit rien de la récupération à long terme.\n\nLe geste comporte aussi des risques immédiats. Chez les nouveau-nés atteints de forme critique ou d’atrésie, les complications majeures comprennent la perforation du cœur ou de l’artère pulmonaire. Une revue générale décrit d’autres complications, rares mais plus fréquentes chez les nourrissons et les nouveau-nés : troubles du rythme ou baisse de tension, le plus souvent passagers, et parfois accident vasculaire cérébral ou arrêt cardiaque.\n\nUn rétrécissement musculaire sous la valve peut apparaître après la levée de l’obstacle. Il diminue le plus souvent avec le temps.\n\nLe retour de la sténose reste possible. Dans la série du cardiologue cité plus haut, traitée entre 1983 et 1993, il concernait neuf des 80 patients suivis (11 %) ; il était défini par un gradient pic à pic supérieur à 50 mmHg. Une nouvelle dilatation a ensuite réduit leur gradient.\n\nÀ long terme, la fuite de la valve, ou régurgitation pulmonaire, est plus fréquente que la récidive. Une étude de 254 patients portant sur le devenir à 25 ans, rapportée par une revue de 2023, fait état d’une fuite au moins modérée chez 29 % d’entre eux, d’une sténose résiduelle avec un gradient supérieur à 40 mmHg chez 17 % et d’une nouvelle intervention chez 13 %.\n\nUne fuite importante peut dilater le ventricule droit. Selon la revue d’imagerie de 2022, le remplacement de la valve est recommandé après réparation d’une sténose lorsque la fuite est modérée ou sévère, qu’elle cause des symptômes et que le ventricule est dilaté ou affaibli. Une prothèse peut parfois être posée par cathéter, avec des risques propres, dont le déplacement de la prothèse, la compression d’une artère coronaire et l’infection."
+    },
+    {
+      "heading": "Questions encore ouvertes",
+      "refs": [
+        "source-e00c1df52c608af0a7b5ba04",
+        "source-1b0af8160996fdb546ad4ad7",
+        "source-b80a2b3190d5ab00d28c3ab2",
+        "source-824d57d8a2fb4611f02a94bc"
+      ],
+      "text": "Une grande part des connaissances vient d’études rétrospectives, menées dans un ou deux centres et sur de petits groupes. L’étude de 2022 sur la fonction cardiaque des nourrissons ne comptait que sept sténoses sévères et cinq formes critiques. L’étude allemande signale en outre de légères différences entre ses deux centres dans la façon de décider d’une opération. Un taux de réintervention reflète donc aussi des habitudes médicales.\n\nTrois questions ressortent. La première est de savoir jusqu’où ouvrir la valve : un ballonnet trop petit expose à la récidive, alors que la fuite tardive est la principale complication au long cours. La deuxième concerne le moment d’intervenir dans les formes intermédiaires, où les seuils proposés divergent. La troisième porte sur le ventricule droit : les mesures fines de sa déformation, obtenues par échographie, pourraient révéler une atteinte discrète, mais leur valeur pour prédire l’évolution reste à établir.\n\nLes auteurs demandent des études plus larges, réunissant plusieurs centres, avec des critères d’intervention harmonisés et des mesures répétées du ventricule droit. Elles permettraient de mieux distinguer l’effet de la maladie, celui de l’anatomie de la valve et celui du traitement."
+    }
+  ],
+  "slug": "article-6884cf527d2902fdd3c31f03",
+  "sources": [
+    {
+      "edition": "PMC8780169 · 2026-12-25 · b02aa5ef53c51179974ad56734909455ba71b7a85e4126e6361aa5383c4793c2",
+      "id": "source-e00c1df52c608af0a7b5ba04",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC8780169.1/PMC8780169.1.xml",
+      "policy": {
+        "attribution": "Assessment of Biventricular Myocardial Function with 2-Dimensional Strain and Conventional Echocardiographic Parameters: A Comparative Analysis in Healthy Infants and Patients with Severe and Critical Pulmonary Stenosis · PMC8780169 · 2026-12-25 · b02aa5ef53c51179974ad56734909455ba71b7a85e4126e6361aa5383c4793c2",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Assessment of Biventricular Myocardial Function with 2-Dimensional Strain and Conventional Echocardiographic Parameters: A Comparative Analysis in Healthy Infants and Patients with Severe and Critical Pulmonary Stenosis · PMC8780169 · 2026-12-25 · b02aa5ef53c51179974ad56734909455ba71b7a85e4126e6361aa5383c4793c2",
+      "url": ""
+    },
+    {
+      "edition": "PMC9605303 · 2026-12-25 · aa5f8b7d6806d1195e79d73fd4abb5d04619f3c43ceb959de0ea202d4163be89",
+      "id": "source-13c87e0461349ffe3168a3a3",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC9605303.1/PMC9605303.1.xml",
+      "policy": {
+        "attribution": "Multimodality Imaging of the Neglected Valve: Role of Echocardiography, Cardiac Magnetic Resonance and Cardiac Computed Tomography in Pulmonary Stenosis and Regurgitation · PMC9605303 · 2026-12-25 · aa5f8b7d6806d1195e79d73fd4abb5d04619f3c43ceb959de0ea202d4163be89",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Multimodality Imaging of the Neglected Valve: Role of Echocardiography, Cardiac Magnetic Resonance and Cardiac Computed Tomography in Pulmonary Stenosis and Regurgitation · PMC9605303 · 2026-12-25 · aa5f8b7d6806d1195e79d73fd4abb5d04619f3c43ceb959de0ea202d4163be89",
+      "url": ""
+    },
+    {
+      "edition": "PMC10342489 · 2026-12-25 · 4a44fdc73dd68e22017974d1d686a350e2d44506a2d2cf10a067e3178ccd5d0e",
+      "id": "source-824d57d8a2fb4611f02a94bc",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC10342489.1/PMC10342489.1.xml",
+      "policy": {
+        "attribution": "Acute Changes in Right Ventricular Function in Pediatric Patients with Pulmonary Valve Stenosis Undergoing Percutaneous Valvuloplasty: A Speckle-Tracking Study · PMC10342489 · 2026-12-25 · 4a44fdc73dd68e22017974d1d686a350e2d44506a2d2cf10a067e3178ccd5d0e",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Acute Changes in Right Ventricular Function in Pediatric Patients with Pulmonary Valve Stenosis Undergoing Percutaneous Valvuloplasty: A Speckle-Tracking Study · PMC10342489 · 2026-12-25 · 4a44fdc73dd68e22017974d1d686a350e2d44506a2d2cf10a067e3178ccd5d0e",
+      "url": ""
+    },
+    {
+      "edition": "PMC11938840 · 2026-12-25 · aedfe36d0ad91369c96fda04b59958378b0273dae82e519d24dceebdbcb1fb17",
+      "id": "source-1b0af8160996fdb546ad4ad7",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11938840.1/PMC11938840.1.xml",
+      "policy": {
+        "attribution": "Predictors for long-term outcome of pulmonary valve perforation and balloon valvuloplasty in neonates with critical pulmonary valve stenosis or pulmonary valve atresia with intact ventricular septum · PMC11938840 · 2026-12-25 · aedfe36d0ad91369c96fda04b59958378b0273dae82e519d24dceebdbcb1fb17",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Predictors for long-term outcome of pulmonary valve perforation and balloon valvuloplasty in neonates with critical pulmonary valve stenosis or pulmonary valve atresia with intact ventricular septum · PMC11938840 · 2026-12-25 · aedfe36d0ad91369c96fda04b59958378b0273dae82e519d24dceebdbcb1fb17",
+      "url": ""
+    },
+    {
+      "edition": "PMC10299120 · 2026-12-25 · eb836bf639d9388da3af318ab473c592f792ab38a8d940f0340eefb9f195d52d",
+      "id": "source-b80a2b3190d5ab00d28c3ab2",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC10299120.1/PMC10299120.1.xml",
+      "policy": {
+        "attribution": "Balloon Dilatation in the Management of Congenital Obstructive Lesions of the Heart: Review of Author’s Experiences and Observations—Part I · PMC10299120 · 2026-12-25 · eb836bf639d9388da3af318ab473c592f792ab38a8d940f0340eefb9f195d52d",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Balloon Dilatation in the Management of Congenital Obstructive Lesions of the Heart: Review of Author’s Experiences and Observations—Part I · PMC10299120 · 2026-12-25 · eb836bf639d9388da3af318ab473c592f792ab38a8d940f0340eefb9f195d52d",
+      "url": ""
+    },
+    {
+      "edition": "web-6ed8e793badd7651 · 2026-12-25 · 54893922ac94aae1f74496a1527beb6d5727a351b9e6547c778917dbdcce9a5b",
+      "id": "source-9a55131cf62e37fd1c0ed33b",
+      "locator": "https://www.dovepress.com/pulmonary-valve-stenosis-from-diagnosis-to-current-management-techniqu-peer-reviewed-fulltext-article-VHRM",
+      "policy": {
+        "attribution": "Pulmonary Valve Stenosis: From Diagnosis to Current Management Techniq | VHRM | Dove Medical Press · web-6ed8e793badd7651 · 2026-12-25 · 54893922ac94aae1f74496a1527beb6d5727a351b9e6547c778917dbdcce9a5b",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Pulmonary Valve Stenosis: From Diagnosis to Current Management Techniq | VHRM | Dove Medical Press · web-6ed8e793badd7651 · 2026-12-25 · 54893922ac94aae1f74496a1527beb6d5727a351b9e6547c778917dbdcce9a5b",
+      "url": ""
+    },
+    {
+      "edition": "web-925cdb37587e9e2b · 2026-12-25 · 12486c3e77c6935c13e26a66fa8449a5ed1f6a969766d186e76f6a27e5ab701f",
+      "id": "source-5291f31afa673c3b1abfb9ba",
+      "locator": "https://medlineplus.gov/ency/article/001096.htm",
+      "policy": {
+        "attribution": "Lock · web-925cdb37587e9e2b · 2026-12-25 · 12486c3e77c6935c13e26a66fa8449a5ed1f6a969766d186e76f6a27e5ab701f",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Lock · web-925cdb37587e9e2b · 2026-12-25 · 12486c3e77c6935c13e26a66fa8449a5ed1f6a969766d186e76f6a27e5ab701f",
+      "url": ""
+    }
+  ],
+  "title": "Rétrécissement valvulaire pulmonaire",
+  "type": "Article"
+}

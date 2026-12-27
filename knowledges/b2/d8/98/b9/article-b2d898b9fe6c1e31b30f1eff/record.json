@@ -1,0 +1,243 @@
+{
+  "allowed": true,
+  "facts": [],
+  "id": "article-b2d898b9fe6c1e31b30f1eff",
+  "kind": "subject",
+  "lang": "fr",
+  "lead": "Le riz cultivé est une céréale, c'est-à-dire une graminée dont on récolte les grains pour se nourrir. Le terme réunit deux espèces domestiquées séparément à partir de plantes sauvages différentes : le riz asiatique, Oryza sativa, et le riz africain, Oryza glaberrima. C'est un aliment de base pour plus de la moitié de la population mondiale. L'Asie domine sa production comme sa consommation, mais on le cultive aussi en Afrique, en Amérique, en Europe et en Océanie. Ses racines et ses tiges conduisent l'air, ce qui lui permet de pousser dans un sol gorgé d'eau. Il n'est pourtant pas toujours irrigué : une partie des surfaces dépend seulement de la pluie. L'inondation des champs favorise par ailleurs la formation de méthane, un gaz à effet de serre, et la conduite de l'eau est devenue un enjeu climatique autant qu'agricole.",
+  "leadRefs": [
+    "source-d7698dfdde1b3b2216faa079",
+    "source-d487183ef9573b4d725a5158",
+    "source-00766043763ce78bbcb5e505",
+    "source-97b70bcbe2c1155aa9d39295",
+    "source-4e16d45f3c3aaffa5d402771",
+    "source-f450045b1fd9fc833a934e65"
+  ],
+  "policy": {
+    "attribution": "Riz cultivé",
+    "export": true,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "relations": [],
+  "revision": 1,
+  "sections": [
+    {
+      "heading": "Deux espèces et deux grandes lignées",
+      "refs": [
+        "source-d7698dfdde1b3b2216faa079",
+        "source-d487183ef9573b4d725a5158",
+        "source-ce70f0a605c46e23b5454aa0"
+      ],
+      "text": "Le riz asiatique descend d'une espèce sauvage, Oryza rufipogon. Le riz africain provient d'une autre, Oryza barthii. Les deux plantes portent donc le même nom courant sans être deux variétés d'une même espèce.\n\nAu sein du riz asiatique, on distingue surtout deux sous-espèces, japonica et indica. La seconde fournit environ 80 % de la production mondiale de riz, selon une étude génétique consacrée aux variétés modernes.\n\nLeur origine reste discutée. Une étude des génomes du riz africain rappelle le modèle de deux origines séparées, l'indica en Inde et le japonica en Chine, suivies d'importants échanges de gènes. Une étude archéologique menée en Chine retient plutôt un autre scénario tiré de la génétique : le japonica serait apparu d'abord, puis l'indica se serait formé en Asie du Sud, par croisement entre du japonica déjà domestiqué et du riz local. Les deux lectures admettent des croisements entre les lignées. Elles diffèrent sur la part d'indépendance de l'indica."
+    },
+    {
+      "heading": "La plante et son grain",
+      "refs": [
+        "source-97b70bcbe2c1155aa9d39295",
+        "source-d487183ef9573b4d725a5158",
+        "source-ce70f0a605c46e23b5454aa0",
+        "source-00766043763ce78bbcb5e505"
+      ],
+      "text": "Les grains se forment dans des épillets, petites unités florales portées par une inflorescence appelée panicule. La taille de la plante varie beaucoup. La plupart des variétés indica traditionnelles dépassaient 160 cm à maturité, alors que la plupart des japonica mesurent de 100 à 120 cm. Les documents réunis ici ne permettent pas d'indiquer une durée habituelle du cycle, de la semence à la récolte.\n\nLe grain récolté est entouré d'une enveloppe dure, la balle. Une fois celle-ci retirée, on obtient le riz brun, ou riz complet. Il conserve l'embryon et les couches externes qui forment le son. L'usinage enlève ensuite ces couches et laisse surtout l'albumen, la réserve d'amidon du grain : c'est le riz blanc.\n\nCette opération modifie la valeur nutritive, car plusieurs nutriments sont concentrés dans l'embryon et le son. Selon une revue scientifique sur les protéines du riz, le riz usiné contient en général de 75 à 78 % d'amidon et de 5,0 à 8,0 % de protéines, contre 10 à 15 % de protéines dans le son. La même revue note que le riz apporte moins de protéines que le blé ou le maïs, mais elle juge leur composition en acides aminés mieux équilibrée."
+    },
+    {
+      "heading": "Une domestication lente en Chine",
+      "refs": [
+        "source-d7698dfdde1b3b2216faa079",
+        "source-d487183ef9573b4d725a5158"
+      ],
+      "text": "On situe souvent la domestication du riz asiatique il y a environ 9 000 ans. Cette date résume un processus long. Chez le riz sauvage, les épillets mûrs se détachent seuls et tombent : c'est l'égrenage. Un riz qui garde ses grains est plus facile à moissonner, mais il dépend de l'être humain pour se reproduire. Les archéologues cherchent donc la trace de ce changement à la base des épillets.\n\nLe site de Huxi, dans la région du bas Yangtsé, a livré des restes datés d'environ 9 000 à 8 400 ans avant le présent. Sur les bases d'épillets examinées, 77 étaient de type sauvage, 38 de type intermédiaire et 11 de type non égrenant, soit 61,2 %, 30,1 % et 8,7 %. Les auteurs y voient une sélection déjà engagée, avec des traits proches du japonica. L'échantillon est toutefois petit et vient d'un seul site.\n\nÀ Tianluoshan, il y a environ 7 000 à 6 500 ans, la part du riz égrenant était encore de 49 %. Les auteurs estiment que la forme non égrenante était alors devenue dominante. Les proportions exactes sont débattues pour certains sites, car des épillets cueillis avant maturité peuvent passer pour non égrenants. L'aménagement de rizières est attesté entre 7 000 et 4 000 ans avant le présent.\n\nLe tout début du processus reste incertain. Des phytolithes, minuscules particules minérales issues des plantes, indiquent à Shangshan une domestication en cours à un moment compris entre 12 500 et 7 500 ans avant le présent."
+    },
+    {
+      "heading": "Le riz africain, une histoire distincte",
+      "refs": [
+        "source-d7698dfdde1b3b2216faa079"
+      ],
+      "text": "Le riz africain aurait été domestiqué en Afrique il y a environ 3 000 ans. Une culture peu intensive a pu précéder de très loin cette étape : une étude génétique antérieure envisage qu'elle ait commencé jusqu'à 10 000 ans avant le moment où la population de la plante a atteint son niveau le plus bas. Il s'agit d'une hypothèse déduite des génomes, non d'une date fournie par des vestiges.\n\nCette espèce est très peu diverse sur le plan génétique. La domestication n'a retenu qu'une petite partie de la variété présente chez son ancêtre, ce que les généticiens appellent un goulot d'étranglement.\n\nLe lieu d'origine est contesté. Des travaux avaient conclu à un foyer unique dans la région du Sénégal, de la Gambie, de la Guinée et de la Sierra Leone. Une réanalyse de 206 génomes de riz africains cultivés et sauvages aboutit à une image moins simple. L'ensemble du génome y suggère une origine dans l'est de l'aire de culture, puis une diversification le long de la côte atlantique. Certains gènes liés à la domestication pointent au contraire vers le sud-ouest. Les auteurs proposent donc plusieurs foyers ou une domestication diffuse, tout en précisant que leurs résultats ne confirment entièrement aucun des modèles extrêmes."
+    },
+    {
+      "heading": "Vivre les pieds dans l'eau",
+      "refs": [
+        "source-97b70bcbe2c1155aa9d39295"
+      ],
+      "text": "Un sol inondé contient peu d'oxygène, alors que les racines en ont besoin. Le riz y répond par des canaux remplis d'air, les aérenchymes, qui relient les feuilles émergées aux parties noyées. Une barrière située près de la surface des racines limite les pertes d'oxygène vers le sol. Une mince pellicule de gaz retenue sur les feuilles immergées aide aussi la photosynthèse à se poursuivre.\n\nCes adaptations conviennent à une plante dont le pied est dans l'eau. Elles ne suffisent pas quand elle est entièrement recouverte : le riz asiatique cultivé courant ne survit pas à plus d'une semaine de submersion complète.\n\nCertaines variétés locales résistent mieux, de deux façons opposées. Le riz d'eau profonde, dit aussi flottant, allonge sa tige pour garder des feuilles à l'air. Sa croissance peut atteindre 20 à 25 cm par jour, et la plante peut mesurer 6 m dans une crue progressive de 5 m. D'autres riz ralentissent au contraire la croissance de leurs feuilles et reprennent après la décrue. Cette seconde stratégie dépend du gène SUB1A, repéré grâce à une variété traditionnelle du nord-est de l'Inde. Les sélectionneurs l'ont introduit dans des variétés populaires, dont l'une a été autorisée en Inde en 2009. Dans un essai de terrain, des plants porteurs de ce gène ont survécu à une submersion complète de 17 jours et s'en sont remis."
+    },
+    {
+      "heading": "Les milieux de culture",
+      "refs": [
+        "source-4e16d45f3c3aaffa5d402771",
+        "source-97b70bcbe2c1155aa9d39295"
+      ],
+      "text": "On classe les cultures de riz selon l'origine de l'eau et la position du terrain. D'après un document de la FAO, l'Organisation des Nations unies pour l'alimentation et l'agriculture, les surfaces récoltées dans le monde en 2000 se répartissaient ainsi : 57 % en culture irriguée, 27 % dans des terres basses alimentées par la pluie et 10 % en culture dite de plateau, hors des terres basses. Le reste relevait des zones d'eau profonde et des zones humides soumises aux marées. Ces parts sont anciennes et ne décrivent pas forcément la situation actuelle.\n\nLes climats sont eux aussi variés. Le riz d'eau profonde occupe des plaines inondables et des deltas d'Asie du Sud, d'Asie du Sud-Est et d'Afrique de l'Ouest. Aux États-Unis, la culture se concentre en Californie et près du golfe du Mexique, sous des climats subtropicaux ou tempérés. En Australie, elle est pratiquée dans une région subtropicale à été sec, avec le rendement national le plus élevé du monde en 2000.\n\nLes voies de croissance différaient également. Entre 1995 et 2000, la production africaine a progressé surtout par l'extension des surfaces, principalement au sud du Sahara, où le rendement reculait légèrement. En Europe, la hausse venait d'abord du rendement."
+    },
+    {
+      "heading": "Le tournant des variétés courtes",
+      "refs": [
+        "source-ce70f0a605c46e23b5454aa0",
+        "source-97b70bcbe2c1155aa9d39295"
+      ],
+      "text": "Avant les années 1960, la plupart des riz traditionnels d'Asie du Sud-Est étaient hauts, tardifs et peu productifs. Ils étaient sujets à la verse : leurs tiges se couchaient facilement. À la fin de 1966, l'Institut international de recherche sur le riz a obtenu la variété IR8. Elle est issue du croisement entre une variété semi-naine de Taïwan, Dee-Geo-Woo-Gen, et une variété haute d'Indonésie, Peta.\n\nLa tige courte d'IR8 tient à une mutation du gène SD1, qui intervient dans la fabrication d'une hormone de croissance. La plante supporte mieux le vent, la pluie et de fortes doses d'engrais azoté. Ce type de variété a joué un rôle majeur dans la révolution verte, la forte hausse des récoltes de riz et de blé engagée dans les années 1960.\n\nUne étude portant sur les génomes de quelque 3 000 riz souligne un second caractère, hérité lui aussi de la variété taïwanaise : une floraison moins dépendante de la durée du jour. Elle permet des récoltes plus précoces et plusieurs cultures par an sous les tropiques. Cette étude éclaire surtout la part des gènes. Elle ne mesure pas celle de l'irrigation, des engrais ou des politiques agricoles.\n\nCes variétés ont aussi une faiblesse. Leur mutation limite l'allongement de la tige, ce qui rend les jeunes plants particulièrement vulnérables à une submersion complète."
+    },
+    {
+      "heading": "Récoltes mondiales et alimentation",
+      "refs": [
+        "source-00766043763ce78bbcb5e505",
+        "source-4e16d45f3c3aaffa5d402771",
+        "source-dd14cce7548cbdabb632c068"
+      ],
+      "text": "Une revue scientifique évalue la surface mondiale de riz à environ 165 millions d'hectares. La Chine et l'Inde en réuniraient à elles deux environ 46,0 % et assureraient 55 % de la production. La même source estime que le riz fournit jusqu'à 20 % de l'apport calorique quotidien recommandé, à l'échelle mondiale. C'est un maximum global, qui ne dit rien des écarts entre pays.\n\nLa production était déjà très concentrée en 2000. La Chine, l'Inde, l'Indonésie, le Bangladesh, le Viêt Nam, la Thaïlande et la Birmanie produisaient alors ensemble environ 481 millions de tonnes, soit à peu près 81 % du total mondial. Ce chiffre est exprimé en paddy, c'est-à-dire en grains encore munis de leur balle.\n\nPour la campagne 2026/27, la FAO prévoit 552,7 millions de tonnes. Elle compte cette fois en riz usiné, plus léger que le paddy : les deux nombres ne se comparent donc pas directement. Ce volume serait inférieur de 2,3 % au record de 2025/26. La FAO attribue ce recul à la baisse des marges des producteurs et à des aléas météorologiques souvent associés au phénomène El Niño. L'utilisation atteindrait 558,6 millions de tonnes, davantage que la récolte, et les stocks diminueraient. Il s'agit de prévisions, révisées régulièrement.\n\nCes totaux ne séparent pas le riz asiatique du riz africain. On ne peut donc pas en déduire la place actuelle de chaque espèce."
+    },
+    {
+      "heading": "Méthane et conduite de l'eau",
+      "refs": [
+        "source-f450045b1fd9fc833a934e65",
+        "source-afcc3bd901cb12163cdc6dc5"
+      ],
+      "text": "Maintenir une rizière sous l'eau aide à maîtriser les mauvaises herbes et à stabiliser les rendements. Mais le sol privé d'oxygène devient favorable à des microorganismes, les archées méthanogènes, qui produisent du méthane pendant la décomposition de la matière organique. La paille fraîche enfouie dans un champ inondé renforce ce phénomène.\n\nUn bilan mondial du méthane publié en 2025 estime les émissions des rizières à environ 32 millions de tonnes par an entre 2010 et 2019, dans une fourchette de 25 à 37 millions. Cela représente à peu près 9 % des émissions dues aux activités humaines, sans compter les sources naturelles comme les zones humides. Il s'agit d'une estimation tirée de plusieurs inventaires mondiaux, des bases de données qui évaluent les rejets par type d'activité, et non d'une mesure directe.\n\nLe principal levier étudié est l'alternance d'inondation et d'assèchement : on laisse le champ sécher par périodes, puis on le remet en eau. L'oxygène qui pénètre dans le sol freine la production de méthane. Par rapport à une inondation continue, une revue scientifique sur la réduction du méthane des rizières cite des baisses allant jusqu'à 48 %. Des études de terrain dans 15 provinces chinoises, citées par la même revue, donnent un effet plus modeste, de 8 à 19 %. Le résultat varie donc fortement d'une étude à l'autre.\n\nLa méthode a des contreparties. Elle demande une gestion précise de l'eau et peut accroître les émissions de protoxyde d'azote, un autre gaz à effet de serre, tout en réduisant le stockage de carbone dans le sol. Une baisse du méthane ne suffit donc pas à établir le bilan climatique complet d'une rizière. Le coût et le manque de formation freinent aussi l'adoption des techniques moins émettrices."
+    }
+  ],
+  "slug": "article-b2d898b9fe6c1e31b30f1eff",
+  "sources": [
+    {
+      "edition": "PMC6402627 · 2026-12-26 · e2503ae6f018da643738acd1453c7bb11331406c3cbbdf0049b8beed4be62455",
+      "id": "source-d7698dfdde1b3b2216faa079",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC6402627.1/PMC6402627.1.xml",
+      "policy": {
+        "attribution": "Origins and geographic diversification of African rice (Oryza glaberrima) · PMC6402627 · 2026-12-26 · e2503ae6f018da643738acd1453c7bb11331406c3cbbdf0049b8beed4be62455",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Origins and geographic diversification of African rice (Oryza glaberrima) · PMC6402627 · 2026-12-26 · e2503ae6f018da643738acd1453c7bb11331406c3cbbdf0049b8beed4be62455",
+      "url": ""
+    },
+    {
+      "edition": "PMC4914946 · 2026-12-26 · ed31dfd815bcff8f4ea0f181e37577208a30cf94606ab2e97bae05e8f74ac9f8",
+      "id": "source-d487183ef9573b4d725a5158",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC4914946.1/PMC4914946.1.xml",
+      "policy": {
+        "attribution": "Rice Domestication Revealed by Reduced Shattering of Archaeological rice from the Lower Yangtze valley · PMC4914946 · 2026-12-26 · ed31dfd815bcff8f4ea0f181e37577208a30cf94606ab2e97bae05e8f74ac9f8",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Rice Domestication Revealed by Reduced Shattering of Archaeological rice from the Lower Yangtze valley · PMC4914946 · 2026-12-26 · ed31dfd815bcff8f4ea0f181e37577208a30cf94606ab2e97bae05e8f74ac9f8",
+      "url": ""
+    },
+    {
+      "edition": "PMC11989779 · 2026-12-26 · 5e23317a908e255c590cb6b72dbde39434dc4bb6c8c5a42f21aa873cd1a418bf",
+      "id": "source-00766043763ce78bbcb5e505",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11989779.1/PMC11989779.1.xml",
+      "policy": {
+        "attribution": "From Gene to Plate: Molecular Insights into and Health Implications of Rice (Oryza sativa L.) Grain Protein · PMC11989779 · 2026-12-26 · 5e23317a908e255c590cb6b72dbde39434dc4bb6c8c5a42f21aa873cd1a418bf",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "From Gene to Plate: Molecular Insights into and Health Implications of Rice (Oryza sativa L.) Grain Protein · PMC11989779 · 2026-12-26 · 5e23317a908e255c590cb6b72dbde39434dc4bb6c8c5a42f21aa873cd1a418bf",
+      "url": ""
+    },
+    {
+      "edition": "PMC11878773 · 2026-12-26 · 2d7c0c632102e97402a8c2b29ec229a01cc698625b9847608bfaa2d53d2b6407",
+      "id": "source-97b70bcbe2c1155aa9d39295",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11878773.1/PMC11878773.1.xml",
+      "policy": {
+        "attribution": "Surviving floods: Escape and quiescence strategies of rice coping with submergence · PMC11878773 · 2026-12-26 · 2d7c0c632102e97402a8c2b29ec229a01cc698625b9847608bfaa2d53d2b6407",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Surviving floods: Escape and quiescence strategies of rice coping with submergence · PMC11878773 · 2026-12-26 · 2d7c0c632102e97402a8c2b29ec229a01cc698625b9847608bfaa2d53d2b6407",
+      "url": ""
+    },
+    {
+      "edition": "web-a5601ec01bc36170 · 2026-12-26 · e5a76fcd50b2900740dce55297430c602439509940f0d5c03cfd84cb795a4e95",
+      "id": "source-4e16d45f3c3aaffa5d402771",
+      "locator": "https://www.fao.org/4/Y4347E/y4347e02.htm",
+      "policy": {
+        "attribution": "Chapter I. Rice production, consumption and nutrition - V.N. Nguyen · web-a5601ec01bc36170 · 2026-12-26 · e5a76fcd50b2900740dce55297430c602439509940f0d5c03cfd84cb795a4e95",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Chapter I. Rice production, consumption and nutrition - V.N. Nguyen · web-a5601ec01bc36170 · 2026-12-26 · e5a76fcd50b2900740dce55297430c602439509940f0d5c03cfd84cb795a4e95",
+      "url": ""
+    },
+    {
+      "edition": "PMC12432061 · 2026-12-26 · 7961764793833543d92d64aae56b122ef3bbb5fb82f877f16722d542ef663aaf",
+      "id": "source-f450045b1fd9fc833a934e65",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12432061.1/PMC12432061.1.xml",
+      "policy": {
+        "attribution": "Advances in mitigating methane emissions from rice cultivation: past, present, and future strategies · PMC12432061 · 2026-12-26 · 7961764793833543d92d64aae56b122ef3bbb5fb82f877f16722d542ef663aaf",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Advances in mitigating methane emissions from rice cultivation: past, present, and future strategies · PMC12432061 · 2026-12-26 · 7961764793833543d92d64aae56b122ef3bbb5fb82f877f16722d542ef663aaf",
+      "url": ""
+    },
+    {
+      "edition": "PMC13022152 · 2026-12-26 · 80242e3c68e280a1d092f3c8befecad98808a841fe90a39b4610c29ee0bcf6e2",
+      "id": "source-ce70f0a605c46e23b5454aa0",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13022152.1/PMC13022152.1.xml",
+      "policy": {
+        "attribution": "Both semi-dwarf and photoperiod-insensitive traits in rice were important for the Green Revolution · PMC13022152 · 2026-12-26 · 80242e3c68e280a1d092f3c8befecad98808a841fe90a39b4610c29ee0bcf6e2",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Both semi-dwarf and photoperiod-insensitive traits in rice were important for the Green Revolution · PMC13022152 · 2026-12-26 · 80242e3c68e280a1d092f3c8befecad98808a841fe90a39b4610c29ee0bcf6e2",
+      "url": ""
+    },
+    {
+      "edition": "web-bb0f21135f2a6556 · 2026-12-26 · 1b15ded752337f9d59fd8da213c2da4a9966b944196fc5ac144d4255a1905254",
+      "id": "source-dd14cce7548cbdabb632c068",
+      "locator": "https://www.fao.org/worldfoodsituation/csdb/en/",
+      "policy": {
+        "attribution": "FAO Cereal Supply and Demand Brief | Food and Agriculture Organization of the United Nations · web-bb0f21135f2a6556 · 2026-12-26 · 1b15ded752337f9d59fd8da213c2da4a9966b944196fc5ac144d4255a1905254",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "FAO Cereal Supply and Demand Brief | Food and Agriculture Organization of the United Nations · web-bb0f21135f2a6556 · 2026-12-26 · 1b15ded752337f9d59fd8da213c2da4a9966b944196fc5ac144d4255a1905254",
+      "url": ""
+    },
+    {
+      "edition": "web-8780ca2fa572cbda · 2026-12-26 · f2358f28af9be92275ee51b56f0eee68d06124f96dfe6491faf1adedd7697cb5",
+      "id": "source-afcc3bd901cb12163cdc6dc5",
+      "locator": "https://essd.copernicus.org/articles/17/1873/2025/",
+      "policy": {
+        "attribution": "ESSD - Global Methane Budget 2000–2020 · web-8780ca2fa572cbda · 2026-12-26 · f2358f28af9be92275ee51b56f0eee68d06124f96dfe6491faf1adedd7697cb5",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "ESSD - Global Methane Budget 2000–2020 · web-8780ca2fa572cbda · 2026-12-26 · f2358f28af9be92275ee51b56f0eee68d06124f96dfe6491faf1adedd7697cb5",
+      "url": ""
+    }
+  ],
+  "title": "Riz cultivé",
+  "type": "Article"
+}

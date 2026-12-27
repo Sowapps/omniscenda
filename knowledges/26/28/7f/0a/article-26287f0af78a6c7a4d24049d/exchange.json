@@ -1,0 +1,20 @@
+{
+  "format": 1,
+  "origin": "forge",
+  "revision": 2,
+  "group": "mathematiques/statistiques",
+  "alias": "mode-statistique",
+  "filename": "article-26287f0af78a6c7a4d24049d.json",
+  "order": [
+    "article",
+    "history",
+    "versions"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "b78bfb1569daa4cef44da928fd2ae5ebdfea579906d95d956c40bdfd16f0f9f5",
+    "layout.json": "1b23bf7eada472317e6a98c54cda41becc3a2a7a3b6f435d85852132f18f4d87",
+    "record.json": "a8d606b9d79698e189d00b2ef302ff974dc1bebee7bb4d2bfff6a0b6d7310caa",
+    "revisions/1/record.json": "b8bf67e88ad7ae7da460e73b1febe0094cd8b4277c619d7a198c9fe720849c74"
+  }
+}

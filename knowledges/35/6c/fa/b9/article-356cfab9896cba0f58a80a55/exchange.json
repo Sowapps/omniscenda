@@ -1,0 +1,20 @@
+{
+  "format": 1,
+  "origin": "forge",
+  "revision": 2,
+  "group": "mathematiques/statistiques",
+  "alias": "moyenne-arithmetique",
+  "filename": "article-356cfab9896cba0f58a80a55.json",
+  "order": [
+    "article",
+    "history",
+    "versions"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "3f9bb875e14d2820d959d3fa856edf78d806f0a49c8c507fb2ae2388fcd0e81e",
+    "layout.json": "680602cf8b7c186cbd9de76f12f63cd0aadf4434037096a909a174657891e664",
+    "record.json": "711e72674de101f782349175f78f861767e6776adc92b8a8b7b00569cde3fdad",
+    "revisions/1/record.json": "0b14c6cb29c22f1df7674b1418e71c13c69119a965db2244c90744902b508074"
+  }
+}

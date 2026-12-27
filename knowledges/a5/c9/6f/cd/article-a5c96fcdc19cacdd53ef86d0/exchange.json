@@ -1,0 +1,21 @@
+{
+  "format": 1,
+  "origin": "forge",
+  "revision": 2,
+  "group": "physique/optique",
+  "alias": "dispersion-de-la-lumiere",
+  "filename": "article-a5c96fcdc19cacdd53ef86d0.json",
+  "order": [
+    "article",
+    "history",
+    "versions"
+  ],
+  "status": "to-complete",
+  "files": {
+    "history.json": "13b4e198c756447c5d87682b374d3fcd6432eb21e299d3fdb484bc8023ed5246",
+    "layout.json": "601ab6e8ccb9df9b31e9755bb6e1e1573aa562be006f635d58bd8da7eaf9df7e",
+    "record.json": "021274af57b44973e5f4dc3d5dd69014b0063a899830b09ef63343189e7a8fb4",
+    "revisions/1/record.json": "cbb2b573b14b1502c901b31d68f3af90e9944eddb0e6550098dc7d384e36e043"
+  },
+  "reason": "short"
+}

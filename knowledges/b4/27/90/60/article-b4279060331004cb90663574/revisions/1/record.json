@@ -1,0 +1,90 @@
+{
+  "allowed": true,
+  "facts": [
+    {
+      "id": "measure",
+      "label": "Rang centile associé",
+      "reason": "",
+      "refs": [
+        "source-ee37d9eb1397acc9d256168b"
+      ],
+      "status": "documented",
+      "value": "50e centile"
+    }
+  ],
+  "id": "article-b4279060331004cb90663574",
+  "kind": "subject",
+  "lang": "fr",
+  "lead": "La médiane partage une série ordonnée en deux moitiés au sens des rangs. Elle correspond au deuxième quartile, situé au 50e centile.",
+  "leadRefs": [
+    "source-ee37d9eb1397acc9d256168b",
+    "source-3151125ece987b431764afd2"
+  ],
+  "policy": {
+    "attribution": "Médiane statistique",
+    "export": false,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "relations": [],
+  "revision": 1,
+  "sections": [
+    {
+      "heading": "Repérer le centre",
+      "id": "sec-1",
+      "refs": [
+        "source-ee37d9eb1397acc9d256168b",
+        "source-3151125ece987b431764afd2"
+      ],
+      "text": "Quand l’effectif est impair, on retient la valeur centrale. Quand il est pair, l’usage courant consiste à prendre la moyenne des deux valeurs centrales. Comme la médiane se fonde sur les rangs, elle résiste mieux que la moyenne à une valeur extrême isolée."
+    },
+    {
+      "heading": "Voir les extrêmes",
+      "id": "sec-2",
+      "refs": [
+        "source-ee37d9eb1397acc9d256168b",
+        "source-3151125ece987b431764afd2"
+      ],
+      "text": "Les séries 1, 2, 9 et 1, 2, 900 ont toutes deux une médiane de 2. Ce résultat situe leur centre de la même façon, tout en masquant la forte différence d’amplitude entre les deux séries."
+    }
+  ],
+  "slug": "article-b4279060331004cb90663574",
+  "sources": [
+    {
+      "edition": "Relevé documentaire du 22 décembre 2026",
+      "id": "source-ee37d9eb1397acc9d256168b",
+      "locator": "https://www.itl.nist.gov/div898/handbook/eda/section3/eda351.htm — Median, Cauchy distribution, robustness",
+      "policy": {
+        "attribution": "NIST · Measures of Location · Relevé documentaire du 22 décembre 2026",
+        "export": false,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "NIST · Measures of Location · Relevé documentaire du 22 décembre 2026",
+      "url": ""
+    },
+    {
+      "edition": "Relevé documentaire du 22 décembre 2026",
+      "id": "source-3151125ece987b431764afd2",
+      "locator": "https://mathworld.wolfram.com/Quartile.html — Définition, Q2",
+      "policy": {
+        "attribution": "Wolfram MathWorld · Quartile · Relevé documentaire du 22 décembre 2026",
+        "export": false,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Wolfram MathWorld · Quartile · Relevé documentaire du 22 décembre 2026",
+      "url": ""
+    }
+  ],
+  "title": "Médiane statistique",
+  "type": "Notion statistique",
+  "variants": {}
+}

@@ -1,0 +1,20 @@
+{
+  "format": 1,
+  "origin": "forge",
+  "revision": 2,
+  "group": "arts/sculpture",
+  "alias": "victoire-de-samothrace",
+  "filename": "victoire-de-samothrace.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "f82c68bc925b5764c0f0da8f2e7663518975fb0ae21b47527ed55915267232cc",
+    "layout.json": "341568c2d0ab4608bffe03bf5a6da0e3e80883530bcba62c4c1dadcbe9809e99",
+    "record.json": "805ecb033d3a6c8166ec7819c0192e02ebd2373ab848d31e80907f3b1edae760",
+    "revisions/1/record.json": "10e57a2d43a0fdef92ecf31c1916c9f9f4d7f392dc0ed9c780017b94546645d0"
+  }
+}

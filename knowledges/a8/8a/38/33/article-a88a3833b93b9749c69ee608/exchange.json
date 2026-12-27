@@ -1,0 +1,21 @@
+{
+  "format": 1,
+  "origin": "forge",
+  "revision": 2,
+  "group": "mathematiques/geometrie",
+  "alias": "carre-geometrique",
+  "filename": "article-a88a3833b93b9749c69ee608.json",
+  "order": [
+    "article",
+    "history",
+    "versions"
+  ],
+  "status": "to-complete",
+  "files": {
+    "history.json": "ebdd07a6587570984dc73f4cbcd61eb7527fe7d3bcf16d15f8091c53d6ff5747",
+    "layout.json": "e197302531336388db36ba8dbfbacb74fe196ac51f3150bd77313db538db95db",
+    "record.json": "a589d9ccc26137edd2298f564a43c30c4575b7e894886097eccd34e02bfa4e5e",
+    "revisions/1/record.json": "e6fd3d078148e94ef2d685b21887c0e963fee62725b564306f090f20d077b904"
+  },
+  "reason": "short"
+}

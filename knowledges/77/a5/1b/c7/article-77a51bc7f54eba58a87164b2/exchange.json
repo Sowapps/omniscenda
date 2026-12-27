@@ -1,0 +1,19 @@
+{
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "medecine/valvulopathies",
+  "alias": "insuffisance-tricuspide",
+  "filename": "article-77a51bc7f54eba58a87164b2.json",
+  "order": [
+    "article",
+    "history",
+    "versions"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "3b7c7345420f7d36b4e364347e69e3e50fbd4078fb32991108759422f85aca7b",
+    "layout.json": "368f8a4d0cff783058632e44548dd7994eb309f1a1b5f39aa5e42328778ea6be",
+    "record.json": "f09a434eb8765a1cd9ad2d36bab89b2225276f97c9fe075ec8451fb09291b75e"
+  }
+}

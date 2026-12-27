@@ -1,0 +1,19 @@
+{
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "intelligence-artificielle/usages",
+  "alias": "traduction-automatique",
+  "filename": "article-3c7b2a506436b9b52ea96903.json",
+  "order": [
+    "article",
+    "history",
+    "versions"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "c09c98574e7872d4811ff4c14cd154b3dd25d8e60a3a1ef47e5f95a8b2ee3911",
+    "layout.json": "22375be845e8dd3d651680803369f1ba5be2315a1e135418055222cd2e7276ac",
+    "record.json": "f393e10f8f46576a489812cfb0a8d540084ee45d1a8c4ecef7d5bde2c7b53263"
+  }
+}

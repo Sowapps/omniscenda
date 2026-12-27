@@ -1,0 +1,675 @@
+{
+  "allowed": true,
+  "facts": [
+    {
+      "id": "measure",
+      "label": "Profondeur maximale",
+      "reason": "",
+      "refs": [
+        "source-2dff1f45c01c4c73175850b5"
+      ],
+      "status": "documented",
+      "value": "282 m"
+    }
+  ],
+  "id": "article-f1fa96925deee379f7343acd",
+  "kind": "subject",
+  "lang": "fr",
+  "lead": "Le lac Michigan fait partie des Grands Lacs d’Amérique du Nord. Sa profondeur maximale est de 282 m à basses eaux. Entièrement situé aux États-Unis, il borde le Wisconsin, l’Illinois, l’Indiana et l’État du Michigan. Le détroit de Mackinac le relie au lac Huron, avec lequel il partage un niveau de surface. Dans le classement de l’Agence américaine de protection de l’environnement, qui compte les deux lacs séparément, le Michigan occupe le troisième rang des Grands Lacs par sa superficie en eau, derrière le Supérieur et le Huron.",
+  "leadRefs": [
+    "source-2dff1f45c01c4c73175850b5",
+    "source-5644017bce8d6efbbe5ebfbc",
+    "source-3cfbf25d4f08ab9ec07a4647",
+    "source-921b8fa27ba33b02eed2fc37"
+  ],
+  "policy": {
+    "attribution": "Lac Michigan",
+    "export": false,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "relations": [],
+  "revision": 2,
+  "sections": [
+    {
+      "heading": "Superficie et profondeur moyenne",
+      "id": "sec-1",
+      "refs": [
+        "source-2dff1f45c01c4c73175850b5",
+        "source-5644017bce8d6efbbe5ebfbc"
+      ],
+      "text": "Le plan d’eau s’étend sur 57 800 km². À basses eaux, sa profondeur moyenne est de 85 m. L’Agence américaine de protection de l’environnement indique un temps de rétention de 99 ans."
+    },
+    {
+      "heading": "Origine glaciaire et bassin versant",
+      "id": "sec-2",
+      "refs": [
+        "source-2dff1f45c01c4c73175850b5",
+        "source-5644017bce8d6efbbe5ebfbc"
+      ],
+      "text": "Le Michigan appartient à un ensemble de lacs façonnés par les glaciers de la dernière période glaciaire. Son bassin versant est de superficie voisine de ceux du lac Supérieur et du lac Huron."
+    },
+    {
+      "heading": "Périmètre et relief du fond",
+      "refs": [
+        "source-921b8fa27ba33b02eed2fc37",
+        "source-3cfbf25d4f08ab9ec07a4647",
+        "source-5902792b15fc4b85ee7e9d3d",
+        "source-9e17143adf94016feee009ca",
+        "source-13c188b7e3bfbc1df5bce381",
+        "source-37f7fa28400694e7a83f24e4",
+        "source-8e0557acd6bf78bdedf35017"
+      ],
+      "text": "Pour comparer les Grands Lacs, le tableau de l’Agence américaine de protection de l’environnement (EPA) fournit une base commune : il distingue le Michigan du Huron et la surface en eau des terres drainées. Les 22 300 mi² retenus pour le Michigan correspondent à environ 57 757 km², sans que la conversion rende la mesure précise au kilomètre carré. D’autres notices publient 57 750 km², 58 030 km² ou, chez Larousse, 58 140 km². La valeur de 58 030 km² figure à la fois dans des notices et dans le cadrage d’une étude sur les diatomées : ces reprises n’établissent pas l’existence de mesures indépendantes. Les contours, le traitement des baies et les règles d’arrondi ne sont pas assez documentés pour expliquer les écarts. De même, la profondeur maximale de 925 pieds à basses eaux du tableau de l’EPA et celle de 281 m chez Larousse ne sont pas rapportées à un repère commun dans les documents disponibles.\n\nLe plateau médian, moins profond, sépare le bassin de Chippewa, au nord, du bassin de South Chippewa. La compilation bathymétrique des National Centers for Environmental Information repose sur plus de 600 000 sondages historiques. Elle est établie au 1:250 000, avec des courbes de profondeur espacées verticalement de 5 m ; les lignes de sondage sont en général séparées d’environ 2 km au large et de 200 à 600 m près des rives. Cette carte décrit le relief sans en dater la formation. L’âge du rift évoqué dans les descriptions régionales ne donne donc pas celui du bassin lacustre actuel."
+    },
+    {
+      "heading": "Apports fluviaux et circulation",
+      "refs": [
+        "source-3cfbf25d4f08ab9ec07a4647",
+        "source-921b8fa27ba33b02eed2fc37",
+        "source-37f7fa28400694e7a83f24e4",
+        "source-94b15ebd1d7346f8f28dc93b",
+        "source-f14d9e69dca2226211451353"
+      ],
+      "text": "Le niveau de surface commun au Michigan et au Huron ne renseigne à lui seul ni sur le sens des courants dans le détroit de Mackinac ni sur le volume d’eau échangé. Les temps de résidence tabulés par l’EPA concernent chaque lac séparément et ne constituent pas une estimation pour le système réuni.\n\nLe Grand, le Fox, le Menominee, le Milwaukee et le Muskegon figurent parmi les tributaires du Michigan. Leurs apports n’affectent pas uniformément ses eaux. Dans Green Bay, au nord-ouest, les matières apportées par le Fox et le Menominee et une circulation d’est en ouest décrite comme plus forte en été contribuent au contraste entre le sud de la baie et ses eaux ouvertes au nord. Cette circulation régionale ne vaut pas pour les baies de Grand Traverse et de Little Traverse, au nord-est. Dans la moitié sud du lac, une circulation cyclonique et des courants le long de la rive sud-est peuvent ralentir le mélange entre le littoral et le large."
+    },
+    {
+      "heading": "Îles, dunes et rives aménagées",
+      "refs": [
+        "source-cdf4a792d986a3da1daf81a4",
+        "source-7e32243368278a02840ef032",
+        "source-4a093e8fef264b9ab0ab221e",
+        "source-a79a119f0095e7c7ef4fe321"
+      ],
+      "text": "Au débouché de Green Bay, au large de la péninsule de Door, Rock Island s’élève d’environ 65 m au-dessus du lac. Cette île surtout boisée est presque entièrement gérée comme parc d’État du Wisconsin. La rive sud offre un autre paysage et une autre histoire de conservation : l’extraction de sable pour la verrerie a fait disparaître la dune Hoosier Slide vers 1920, tandis que la mobilisation qui a accompagné le projet du Port of Indiana a débouché en 1966 sur la protection nationale d’une partie du littoral. Dans le Great Marsh, ce sont les fossés de drainage, en abaissant la nappe, qui ont modifié les habitats du marais interdunaire.\n\nÀ la confluence de la White River et de White Lake, des digues agricoles avaient isolé un marais de sa plaine inondable, réduisant notamment sa capacité à stocker les crues. Une brèche associée à des niveaux élevés a inondé quelque 168 acres et amorcé le rétablissement du milieu humide. Sur une rive du bassin sud durcie par le béton et les palplanches, le projet de reconnexion de Pettibone Creek au port et au lac étudie les courants, les sédiments, les vagues et les débits du ruisseau. Il s’agit de paramètres de conception, non de résultats démontrant une réduction de l’érosion."
+    },
+    {
+      "heading": "Nutriments, algues et contaminants",
+      "refs": [
+        "source-94b15ebd1d7346f8f28dc93b",
+        "source-16769d68fcc60d62381b491b",
+        "source-f14d9e69dca2226211451353",
+        "source-d81680b66f6e1128f508999a",
+        "source-4c5316dc9614880a9ce5ee64",
+        "source-556c634b79fa7e3c5c2da670"
+      ],
+      "text": "Green Bay présente un gradient entre un sud eutrophe, enrichi par les apports du bassin versant, et des eaux ouvertes moins riches en nutriments au nord. Des proliférations annuelles, largement dominées par la cyanobactérie Microcystis aeruginosa, y sont décrites. Une eau chaude, des macronutriments disponibles près de la surface et un faible brassage favorisent ces épisodes. Ces conditions éclairent le risque projeté de prolifération, sans mesurer la part déjà imputable au réchauffement. Dans le sud du lac Michigan, des chercheurs relient au contraire l’appauvrissement des eaux du large à la réduction des apports de phosphore et à l’expansion des moules dreissénidées. Les eaux côtières continuent de recevoir de la matière organique et des nutriments des tributaires. À Milwaukee, les eaux de l’estuaire urbanisé échantillonnées étaient plus chaudes, plus riches en nutriments et en particules et se renouvelaient plus vite que celles du lac ; l’étude ne dissocie pas l’effet de ces facteurs sur les communautés bactériennes.\n\nLes contaminants hérités des activités humaines posent un problème distinct de l’enrichissement nutritif. Dans la zone préoccupante de Green Bay, des PCB, des hydrocarbures aromatiques polycycliques et des métaux ont été recensés. L’assainissement des sédiments était achevé en 2020 selon l’étude de suivi. En 2021, celle-ci a observé des tumeurs hépatiques chez 7 % des meuniers noirs échantillonnés à Green Bay et 6 % dans la rivière Sheboygan, sans les attribuer à un polluant précis. À White Lake, où coexistaient contamination des eaux souterraines et des sédiments et apports nutritifs d’eaux usées municipales, l’EPA rapporte l’enlèvement de plus de 100 000 verges cubes de sédiments contaminés et la restauration de plus de 50 acres d’habitats. La zone a été retirée de la liste des zones préoccupantes en 2014 ; l’État du Michigan poursuit le suivi."
+    },
+    {
+      "heading": "Poissons et transformations du réseau trophique",
+      "refs": [
+        "source-d87a3e5482e23ddefa9a9c79",
+        "source-366dc5389f0b43df96d6fdd0",
+        "source-6250726c47b03d13af5aaf54"
+      ],
+      "text": "La Commission des pêcheries des Grands Lacs situe l’arrivée de la lamproie marine dans le Michigan en 1936. La quasi-disparition de l’omble du Canada dans les lacs Michigan et Huron s’inscrit aussi dans un contexte de pression de pêche, de dégradation des habitats, de pollution et de changements liés au gaspareau et à l’éperlan. La lamproie a accéléré la coopération qui a mené à la convention de 1954, sans que cette chronologie permette d’isoler sa contribution à l’ensemble du déclin.\n\nPour évaluer le rôle des salmonidés dans le réseau trophique, le programme de recherche du lac distingue le recrutement par reproduction naturelle des apports par ensemencement. Il cherche notamment à préciser la contribution des populations naturalisées de saumon chinook et de truite arc-en-ciel, les déplacements et la reproduction des ombles sauvages et ensemencés dans le bassin sud, ainsi que la répartition saisonnière du gaspareau et des autres proies. Ces priorités identifient les mécanismes à étudier, sans établir l’effet des introductions sur les populations de proies.\n\nLe grand corégone illustre un enjeu différent : des stocks génétiquement distincts occupent les secteurs nord-ouest et est du lac, tandis que deux groupes du nord-ouest semblent se mêler au centre de Green Bay. Le prélèvement conjoint de stocks distincts complique leur conservation. Les résultats d’un secteur ne décrivent donc pas nécessairement la situation du lac entier."
+    },
+    {
+      "heading": "Gestion des pêches et droits réservés",
+      "refs": [
+        "source-d87a3e5482e23ddefa9a9c79",
+        "source-84225cc0b06fa403d4cdaf98",
+        "source-5f8fb967024e9357f8a9248f",
+        "source-ab39091bf8e0801ff503b122",
+        "source-6250726c47b03d13af5aaf54"
+      ],
+      "text": "La Commission des pêcheries des Grands Lacs coordonne la lutte contre la lamproie et la recherche sans se substituer aux autorités réglementaires. Les comités de lac ont été mis en place en 1965. Celui du Michigan réunit les administrations des quatre États riverains et la Chippewa-Ottawa Resource Authority. Des biologistes de communautés chippewas et odawas participent également au travail technique, portant notamment sur les habitats, l’omble, la lamproie et les poissons planctonophages. La coordination à l’échelle du lac ne rend pas les règles uniformes.\n\nLa Great Lakes Indian Fish & Wildlife Commission souligne la place alimentaire et culturelle de l’omble, du grand corégone et du cisco. Elle distingue les droits de pêche conservés lors des cessions territoriales du XIXe siècle du pouvoir des autorités tribales de réglementer leur exercice par leurs membres. Elle renvoie à la Chippewa-Ottawa Resource Authority pour les pratiques de Bay Mills relevant du traité de 1836. Les exemples de licences et de suivi de la pêche commerciale qu’elle décrit concernent surtout le lac Supérieur et ne fixent pas les règles du Michigan. Les arbitrages entre pêche sportive, pêche commerciale et protection des stocks doivent être lus dans les dispositions applicables à l’espèce, à la saison et au secteur, plutôt que déduits d’une interdiction générale."
+    },
+    {
+      "heading": "Routes autochtones et traite des fourrures",
+      "refs": [
+        "source-d9fd4f6b4e1c81ec3d138cfa",
+        "source-d79bc8ff629af7b0ea0e4b9d",
+        "source-01ba3b08bc0868d8e972b539",
+        "source-3cfbf25d4f08ab9ec07a4647",
+        "source-5902792b15fc4b85ee7e9d3d",
+        "source-9e17143adf94016feee009ca"
+      ],
+      "text": "La Great Lakes Indian Fish & Wildlife Commission présente un récit ojibwé de migration vers l’ouest du bassin des Grands Lacs, dans lequel le riz sauvage, ou manoomin, occupe une place centrale. Ce récit régional lie les modes de vie anishinaabés à l’état des eaux. Il ne date pas les usages propres au lac Michigan et ne tient pas lieu de témoignage menominee, ho-chunk, odawa ou potawatomi.\n\nLe détroit de Mackinac, passage entre le Michigan et le Huron, est décrit comme une route autochtone devenue aussi un corridor de la traite. Une mission est signalée à St. Ignace en 1671, puis un fort français sur la rive méridionale en 1715. Un fort britannique établi sur l’île de Mackinac lui succède en 1781. Le lieu de l’expédition de Jean Nicolet, interprète et intermédiaire dans les échanges, reste en revanche disputé. Des notices retiennent 1634 ou 1638 pour le voyage associé au Michigan et au Wisconsin ; une autre version situe l’expédition de 1634 au lac Supérieur. Les commémorations de Green Bay en 1934 témoignent de la diffusion de la version locale, non de l’itinéraire suivi. Les hydronymes « Michigan » et « lac des Illinois » sont signalés sur les premières cartes européennes, mais les attributions rapportées ne permettent de dater ni leur première attestation ni d’en établir l’étymologie."
+    },
+    {
+      "heading": "Ports et usages industriels",
+      "refs": [
+        "source-9e17143adf94016feee009ca",
+        "source-d79bc8ff629af7b0ea0e4b9d",
+        "source-ecce7f0aaddf9b8b51dbc63c",
+        "source-e0f5b5f713825dac92f3f162",
+        "source-d81680b66f6e1128f508999a",
+        "source-4c5316dc9614880a9ce5ee64",
+        "source-556c634b79fa7e3c5c2da670"
+      ],
+      "text": "Chicago, Milwaukee, Gary, Green Bay et Muskegon appartiennent au réseau portuaire du lac Michigan. Le minerai de fer, le calcaire et le charbon figurent parmi les frets signalés, sans ventilation par port. L’acheminement du minerai du Minnesota aux aciéries de Gary illustre le rôle de Mackinac dans les échanges à l’échelle des Grands Lacs. À l’échelle locale, les sources documentent des usages et des risques différents : à Chicago, l’aménagement d’une voie navigable a été associé à la protection de la prise d’eau ; à Milwaukee, les études distinguent l’estuaire urbanisé des eaux du lac ; à Green Bay, le suivi des poissons s’inscrit dans l’histoire de l’assainissement des sédiments contaminés. Le dossier de restauration de White Lake porte sur un autre plan d’eau et ne renseigne pas sur l’activité du port de Muskegon."
+    },
+    {
+      "heading": "Dérivation de Chicago et partage de l’eau",
+      "refs": [
+        "source-ecce7f0aaddf9b8b51dbc63c",
+        "source-4494aed7370a6b4ecff90a0d",
+        "source-e0f5b5f713825dac92f3f162",
+        "source-8d71c37ef505d72c2bea19ed",
+        "source-8399e56f47af0f545c76794d",
+        "source-7cb6c787536a2ab4025a69aa"
+      ],
+      "text": "Le district sanitaire de Chicago, dont l’Illinois a approuvé la création en 1889, devait protéger l’approvisionnement en eau potable. La perspective d’un canal navigable a contribué à rallier des intérêts en aval, où le rejet des eaux usées suscitait des objections. Le renversement de la rivière Chicago date de 1900 et s’est fait par le Chicago Sanitary and Ship Canal. Le trajet vers le Mississippi passe par la Des Plaines puis l’Illinois. Le North Shore Channel a suivi en 1910 et le Cal-Sag Channel est entré en service en 1922, modifiant l’écoulement des Calumet. À Lockport, les ouvrages associent régulation du débit, navigation et production hydroélectrique.\n\nEn fonctionnement ordinaire, le réseau se trouve plus bas que le lac. Il reçoit de l’eau du Michigan par gravité, ainsi que des apports des cours d’eau et des stations de traitement, puis évacue l’eau à Lockport. Avant une tempête, le district ferme les admissions du lac et peut abaisser le réseau tout en préservant le tirant d’eau nécessaire à la navigation. En crue extrême, si le niveau du réseau dépasse celui du lac aux ouvrages, des lâchers vers le Michigan sont possibles. Le district intercepte par ailleurs des surverses d’égouts dans des tunnels et des réservoirs et suit la qualité de l’eau sur son territoire. Ce suivi local ne mesure pas à lui seul les effets de la dérivation jusqu’au Mississippi.\n\nLa comptabilité de l’Illinois distingue environ 673 mi² de bassin détourné et environ 75 mi² de territoire qui se draine encore vers le lac. Le lac Michigan est la principale source d’eau des deux secteurs. L’Office of Water Resources de l’Illinois délivre les permis d’allocation ; le State Water Survey recueille les déclarations des grands préleveurs. Le décret Wisconsin v. Illinois de 1967, modifié en 1980, limite la dérivation moyenne de l’Illinois. Les volumes d’éclusage et de fuite des écluses de Chicago et du Calumet, gérées par le Corps des ingénieurs de l’armée américaine, entrent aussi dans cette comptabilité. L’allocation conjointe de la dérivation discrétionnaire et de l’appoint à la navigation est passée de 305 à 255 pi³/s en 2017 : elle ne représente pas le plafond judiciaire global.\n\nÀ l’échelle du bassin des Grands Lacs et du Saint-Laurent, un autre régime organise la conservation de l’eau. Le Compact, entré en vigueur le 8 décembre 2008, réunit huit États et prévoit des rapports et des objectifs communs. Un accord régional distinct associe aussi l’Ontario et le Québec. Ni l’un ni l’autre ne se confond avec le décret applicable à la dérivation de l’Illinois."
+    }
+  ],
+  "slug": "article-f1fa96925deee379f7343acd",
+  "sources": [
+    {
+      "edition": "Relevé documentaire du 21 décembre 2026",
+      "id": "source-2dff1f45c01c4c73175850b5",
+      "locator": "https://www.epa.gov/greatlakes/physical-features-great-lakes — Lake Michigan · Maximum Depth, Average Depth, Water Area, Retention Time",
+      "policy": {
+        "attribution": "US EPA — Physical Features of the Great Lakes · Relevé documentaire du 21 décembre 2026",
+        "export": false,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "US EPA — Physical Features of the Great Lakes · Relevé documentaire du 21 décembre 2026",
+      "url": ""
+    },
+    {
+      "edition": "Relevé documentaire du 21 décembre 2026",
+      "id": "source-5644017bce8d6efbbe5ebfbc",
+      "locator": "https://glisa.umich.edu/sustained-assessment/great-lakes/ — General Information about the Great Lakes, premier paragraphe et tableau",
+      "policy": {
+        "attribution": "GLISA — Sustained Assessment of the Great Lakes · Relevé documentaire du 21 décembre 2026",
+        "export": false,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "GLISA — Sustained Assessment of the Great Lakes · Relevé documentaire du 21 décembre 2026",
+      "url": ""
+    },
+    {
+      "edition": "Extrait fourni ; date d’accès indiquée : 24 décembre 2026",
+      "id": "source-3cfbf25d4f08ab9ec07a4647",
+      "locator": "https://en.wikipedia.org/wiki/Lake_Michigan",
+      "policy": {
+        "attribution": "Lake Michigan - Wikipedia · Extrait fourni ; date d’accès indiquée : 24 décembre 2026",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Lake Michigan - Wikipedia · Extrait fourni ; date d’accès indiquée : 24 décembre 2026",
+      "url": "https://en.wikipedia.org/wiki/Lake_Michigan"
+    },
+    {
+      "edition": "Extrait fourni ; date d’accès indiquée : 24 décembre 2026",
+      "id": "source-921b8fa27ba33b02eed2fc37",
+      "locator": "https://www.epa.gov/greatlakes/physical-features-great-lakes",
+      "policy": {
+        "attribution": "Physical Features of the Great Lakes · Extrait fourni ; date d’accès indiquée : 24 décembre 2026",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Physical Features of the Great Lakes · Extrait fourni ; date d’accès indiquée : 24 décembre 2026",
+      "url": "https://www.epa.gov/greatlakes/physical-features-great-lakes"
+    },
+    {
+      "edition": "Extrait fourni ; date d’accès indiquée : 24 décembre 2026",
+      "id": "source-5902792b15fc4b85ee7e9d3d",
+      "locator": "https://fr.wikipedia.org/wiki/Lac_Michigan",
+      "policy": {
+        "attribution": "Lac Michigan — Wikipédia · Extrait fourni ; date d’accès indiquée : 24 décembre 2026",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Lac Michigan — Wikipédia · Extrait fourni ; date d’accès indiquée : 24 décembre 2026",
+      "url": "https://fr.wikipedia.org/wiki/Lac_Michigan"
+    },
+    {
+      "edition": "Extrait fourni ; date d’accès indiquée : 24 décembre 2026",
+      "id": "source-9e17143adf94016feee009ca",
+      "locator": "https://www.worldatlas.com/lakes/lake-michigan.html",
+      "policy": {
+        "attribution": "Lake Michigan · Extrait fourni ; date d’accès indiquée : 24 décembre 2026",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Lake Michigan · Extrait fourni ; date d’accès indiquée : 24 décembre 2026",
+      "url": "https://www.worldatlas.com/lakes/lake-michigan.html"
+    },
+    {
+      "edition": "Extrait fourni ; date d’accès indiquée : 24 décembre 2026",
+      "id": "source-13c188b7e3bfbc1df5bce381",
+      "locator": "https://www.larousse.fr/encyclopedie/riviere-lac/lac_Michigan/133097",
+      "policy": {
+        "attribution": "lac Michigan - LAROUSSE · Extrait fourni ; date d’accès indiquée : 24 décembre 2026",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "lac Michigan - LAROUSSE · Extrait fourni ; date d’accès indiquée : 24 décembre 2026",
+      "url": "https://www.larousse.fr/encyclopedie/riviere-lac/lac_Michigan/133097"
+    },
+    {
+      "edition": "2025",
+      "id": "source-37f7fa28400694e7a83f24e4",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12241298.1/PMC12241298.1.xml",
+      "policy": {
+        "attribution": "The recent diatom-based paleolimnology of Lake Michigan · 2025",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "The recent diatom-based paleolimnology of Lake Michigan · 2025",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12241298.1/PMC12241298.1.xml"
+    },
+    {
+      "edition": "Bathymétrie Michigan : 1996 ; Huron : 1999 ; fiche fournie avec date d’accès du 24 décembre 2026",
+      "id": "source-8e0557acd6bf78bdedf35017",
+      "locator": "https://www.ncei.noaa.gov/products/great-lakes-bathymetry",
+      "policy": {
+        "attribution": "Great Lakes Bathymetry | National Centers for Environmental Information (NCEI) · Bathymétrie Michigan : 1996 ; Huron : 1999 ; fiche fournie avec date d’accès du 24 décembre 2026",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Great Lakes Bathymetry | National Centers for Environmental Information (NCEI) · Bathymétrie Michigan : 1996 ; Huron : 1999 ; fiche fournie avec date d’accès du 24 décembre 2026",
+      "url": "https://www.ncei.noaa.gov/products/great-lakes-bathymetry"
+    },
+    {
+      "edition": "2025",
+      "id": "source-94b15ebd1d7346f8f28dc93b",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12102075.1/PMC12102075.1.xml",
+      "policy": {
+        "attribution": "Coastal Wetlands Drive Isotopic Niche Plasticity of Top Predator Fish Communities in Green Bay, Lake Michigan (USA) · 2025",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Coastal Wetlands Drive Isotopic Niche Plasticity of Top Predator Fish Communities in Green Bay, Lake Michigan (USA) · 2025",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12102075.1/PMC12102075.1.xml"
+    },
+    {
+      "edition": "2026",
+      "id": "source-f14d9e69dca2226211451353",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13101498.1/PMC13101498.1.xml",
+      "policy": {
+        "attribution": "Metatranscriptomics-based investigation of bacterial community dynamics across a dissolved organic matter gradient in southern Lake Michigan · 2026",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Metatranscriptomics-based investigation of bacterial community dynamics across a dissolved organic matter gradient in southern Lake Michigan · 2026",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13101498.1/PMC13101498.1.xml"
+    },
+    {
+      "edition": "Extrait fourni ; date d’accès indiquée : 24 décembre 2026",
+      "id": "source-cdf4a792d986a3da1daf81a4",
+      "locator": "https://en.wikipedia.org/wiki/Rock_Island_(Wisconsin)",
+      "policy": {
+        "attribution": "Rock Island (Wisconsin) - Wikipedia · Extrait fourni ; date d’accès indiquée : 24 décembre 2026",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Rock Island (Wisconsin) - Wikipedia · Extrait fourni ; date d’accès indiquée : 24 décembre 2026",
+      "url": "https://en.wikipedia.org/wiki/Rock_Island_(Wisconsin)"
+    },
+    {
+      "edition": "Extrait fourni ; date d’accès indiquée : 24 décembre 2026",
+      "id": "source-7e32243368278a02840ef032",
+      "locator": "https://en.wikipedia.org/wiki/Indiana_Dunes_National_Park",
+      "policy": {
+        "attribution": "Indiana Dunes National Park - Wikipedia · Extrait fourni ; date d’accès indiquée : 24 décembre 2026",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Indiana Dunes National Park - Wikipedia · Extrait fourni ; date d’accès indiquée : 24 décembre 2026",
+      "url": "https://en.wikipedia.org/wiki/Indiana_Dunes_National_Park"
+    },
+    {
+      "edition": "État d’avancement indiqué en octobre 2026",
+      "id": "source-4a093e8fef264b9ab0ab221e",
+      "locator": "https://www.glfc.org/rhp-celery-flats.php",
+      "policy": {
+        "attribution": "Great Lakes Fishery Commission - Regional Habitat Project White Lake Celery Flats Restoration Project · État d’avancement indiqué en octobre 2026",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Great Lakes Fishery Commission - Regional Habitat Project White Lake Celery Flats Restoration Project · État d’avancement indiqué en octobre 2026",
+      "url": "https://www.glfc.org/rhp-celery-flats.php"
+    },
+    {
+      "edition": "Projet documenté en 2026",
+      "id": "source-a79a119f0095e7c7ef4fe321",
+      "locator": "https://www.glfc.org/rhp-naval-station-great-lakes.php",
+      "policy": {
+        "attribution": "Great Lakes Fishery Commission - Regional Habitat Project Naval Station Great Lakes Wetland Restoration Project · Projet documenté en 2026",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Great Lakes Fishery Commission - Regional Habitat Project Naval Station Great Lakes Wetland Restoration Project · Projet documenté en 2026",
+      "url": "https://www.glfc.org/rhp-naval-station-great-lakes.php"
+    },
+    {
+      "edition": "2024",
+      "id": "source-16769d68fcc60d62381b491b",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11670276.1/PMC11670276.1.xml",
+      "policy": {
+        "attribution": "Macro‐ and micronutrient effects on phytoplankton in Green Bay, Lake Michigan, and the western basin of Lake Erie · 2024",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Macro‐ and micronutrient effects on phytoplankton in Green Bay, Lake Michigan, and the western basin of Lake Erie · 2024",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11670276.1/PMC11670276.1.xml"
+    },
+    {
+      "edition": "2015",
+      "id": "source-d81680b66f6e1128f508999a",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC4586452.1/PMC4586452.1.xml",
+      "policy": {
+        "attribution": "A unique assemblage of cosmopolitan freshwater bacteria and higher community diversity differentiate an urbanized estuary from oligotrophic Lake Michigan · 2015",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "A unique assemblage of cosmopolitan freshwater bacteria and higher community diversity differentiate an urbanized estuary from oligotrophic Lake Michigan · 2015",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC4586452.1/PMC4586452.1.xml"
+    },
+    {
+      "edition": "2026",
+      "id": "source-4c5316dc9614880a9ce5ee64",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13233900.1/PMC13233900.1.xml",
+      "policy": {
+        "attribution": "Assessment of the fish tumors or other deformities beneficial use impairment and associated risks at two Lake Michigan Areas of Concern · 2026",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Assessment of the fish tumors or other deformities beneficial use impairment and associated risks at two Lake Michigan Areas of Concern · 2026",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13233900.1/PMC13233900.1.xml"
+    },
+    {
+      "edition": "Bilan fourni après le retrait de 2014 ; date d’accès indiquée : 24 décembre 2026",
+      "id": "source-556c634b79fa7e3c5c2da670",
+      "locator": "https://www.epa.gov/great-lakes-aocs/white-lake-aoc-delisted",
+      "policy": {
+        "attribution": "White Lake AOC (Delisted) · Bilan fourni après le retrait de 2014 ; date d’accès indiquée : 24 décembre 2026",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "White Lake AOC (Delisted) · Bilan fourni après le retrait de 2014 ; date d’accès indiquée : 24 décembre 2026",
+      "url": "https://www.epa.gov/great-lakes-aocs/white-lake-aoc-delisted"
+    },
+    {
+      "edition": "Extrait fourni ; date d’accès indiquée : 24 décembre 2026",
+      "id": "source-d87a3e5482e23ddefa9a9c79",
+      "locator": "https://www.glfc.org/history.php",
+      "policy": {
+        "attribution": "Great Lakes Fishery Commission - History · Extrait fourni ; date d’accès indiquée : 24 décembre 2026",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Great Lakes Fishery Commission - History · Extrait fourni ; date d’accès indiquée : 24 décembre 2026",
+      "url": "https://www.glfc.org/history.php"
+    },
+    {
+      "edition": "Août 2025",
+      "id": "source-366dc5389f0b43df96d6fdd0",
+      "locator": "https://www.glfc.org/pubs/pdfs/research/Lake_Michigan_Priorities.pdf",
+      "policy": {
+        "attribution": "Fishery Research Priorities: Lake Michigan · Août 2025",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Fishery Research Priorities: Lake Michigan · Août 2025",
+      "url": "https://www.glfc.org/pubs/pdfs/research/Lake_Michigan_Priorities.pdf"
+    },
+    {
+      "edition": "2022",
+      "id": "source-6250726c47b03d13af5aaf54",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC9679245.1/PMC9679245.1.xml",
+      "policy": {
+        "attribution": "High‐density genomic data reveal fine‐scale population structure and pronounced islands of adaptive divergence in lake whitefish (Coregonus clupeaformis) from Lake Michigan · 2022",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "High‐density genomic data reveal fine‐scale population structure and pronounced islands of adaptive divergence in lake whitefish (Coregonus clupeaformis) from Lake Michigan · 2022",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC9679245.1/PMC9679245.1.xml"
+    },
+    {
+      "edition": "Extrait fourni ; date d’accès indiquée : 24 décembre 2026",
+      "id": "source-84225cc0b06fa403d4cdaf98",
+      "locator": "https://www.glfc.org/lake-michigan-committee.php",
+      "policy": {
+        "attribution": "Great Lakes Fishery Commission - Lake Michigan Committee · Extrait fourni ; date d’accès indiquée : 24 décembre 2026",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Great Lakes Fishery Commission - Lake Michigan Committee · Extrait fourni ; date d’accès indiquée : 24 décembre 2026",
+      "url": "https://www.glfc.org/lake-michigan-committee.php"
+    },
+    {
+      "edition": "Extrait fourni ; date d’accès indiquée : 24 décembre 2026",
+      "id": "source-5f8fb967024e9357f8a9248f",
+      "locator": "https://glifwc.org/about-us/glifwc-staff-divisions/great-lakes-fisheries",
+      "policy": {
+        "attribution": "Great Lakes Fisheries | Great Lakes Indian Fish & Wildlife Commission · Extrait fourni ; date d’accès indiquée : 24 décembre 2026",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Great Lakes Fisheries | Great Lakes Indian Fish & Wildlife Commission · Extrait fourni ; date d’accès indiquée : 24 décembre 2026",
+      "url": "https://glifwc.org/about-us/glifwc-staff-divisions/great-lakes-fisheries"
+    },
+    {
+      "edition": "Extrait fourni ; date d’accès indiquée : 24 décembre 2026",
+      "id": "source-ab39091bf8e0801ff503b122",
+      "locator": "https://glifwc.org/exercising-treaty-rights",
+      "policy": {
+        "attribution": "Exercising Treaty Rights | Great Lakes Indian Fish & Wildlife Commission · Extrait fourni ; date d’accès indiquée : 24 décembre 2026",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Exercising Treaty Rights | Great Lakes Indian Fish & Wildlife Commission · Extrait fourni ; date d’accès indiquée : 24 décembre 2026",
+      "url": "https://glifwc.org/exercising-treaty-rights"
+    },
+    {
+      "edition": "Extrait fourni ; date d’accès indiquée : 24 décembre 2026",
+      "id": "source-d9fd4f6b4e1c81ec3d138cfa",
+      "locator": "https://glifwc.org/stewardship/division-intergovernmental-affairs-dia/great-lakes-program",
+      "policy": {
+        "attribution": "Great Lakes Program | Great Lakes Indian Fish & Wildlife Commission · Extrait fourni ; date d’accès indiquée : 24 décembre 2026",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Great Lakes Program | Great Lakes Indian Fish & Wildlife Commission · Extrait fourni ; date d’accès indiquée : 24 décembre 2026",
+      "url": "https://glifwc.org/stewardship/division-intergovernmental-affairs-dia/great-lakes-program"
+    },
+    {
+      "edition": "Extrait fourni ; date d’accès indiquée : 24 décembre 2026",
+      "id": "source-d79bc8ff629af7b0ea0e4b9d",
+      "locator": "https://en.wikipedia.org/wiki/Straits_of_Mackinac",
+      "policy": {
+        "attribution": "Straits of Mackinac - Wikipedia · Extrait fourni ; date d’accès indiquée : 24 décembre 2026",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Straits of Mackinac - Wikipedia · Extrait fourni ; date d’accès indiquée : 24 décembre 2026",
+      "url": "https://en.wikipedia.org/wiki/Straits_of_Mackinac"
+    },
+    {
+      "edition": "Extrait fourni ; date d’accès indiquée : 24 décembre 2026",
+      "id": "source-01ba3b08bc0868d8e972b539",
+      "locator": "https://fr.wikipedia.org/wiki/Jean_Nicolet",
+      "policy": {
+        "attribution": "Jean Nicolet — Wikipédia · Extrait fourni ; date d’accès indiquée : 24 décembre 2026",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Jean Nicolet — Wikipédia · Extrait fourni ; date d’accès indiquée : 24 décembre 2026",
+      "url": "https://fr.wikipedia.org/wiki/Jean_Nicolet"
+    },
+    {
+      "edition": "Extrait fourni ; date d’accès indiquée : 24 décembre 2026",
+      "id": "source-ecce7f0aaddf9b8b51dbc63c",
+      "locator": "https://mwrd.org/what-we-do/history-protecting-our-water-environment",
+      "policy": {
+        "attribution": "A History of Protecting Our Water Environment | MWRD · Extrait fourni ; date d’accès indiquée : 24 décembre 2026",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "A History of Protecting Our Water Environment | MWRD · Extrait fourni ; date d’accès indiquée : 24 décembre 2026",
+      "url": "https://mwrd.org/what-we-do/history-protecting-our-water-environment"
+    },
+    {
+      "edition": "Extrait fourni ; date d’accès indiquée : 24 décembre 2026",
+      "id": "source-e0f5b5f713825dac92f3f162",
+      "locator": "https://mwrd.org/what-we-do/protecting-water-quality",
+      "policy": {
+        "attribution": "Protecting Water Quality | MWRD · Extrait fourni ; date d’accès indiquée : 24 décembre 2026",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Protecting Water Quality | MWRD · Extrait fourni ; date d’accès indiquée : 24 décembre 2026",
+      "url": "https://mwrd.org/what-we-do/protecting-water-quality"
+    },
+    {
+      "edition": "Extrait fourni ; date d’accès indiquée : 24 décembre 2026",
+      "id": "source-4494aed7370a6b4ecff90a0d",
+      "locator": "https://mwrd.org/what-we-do/reducing-flooding/chicago-area-waterway-system-caws/chicago-area-waterway-system-operations",
+      "policy": {
+        "attribution": "Chicago Area Waterway System Operations | MWRD · Extrait fourni ; date d’accès indiquée : 24 décembre 2026",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Chicago Area Waterway System Operations | MWRD · Extrait fourni ; date d’accès indiquée : 24 décembre 2026",
+      "url": "https://mwrd.org/what-we-do/reducing-flooding/chicago-area-waterway-system-caws/chicago-area-waterway-system-operations"
+    },
+    {
+      "edition": "2015 ; données de l’année hydrologique 2013 dans l’annexe",
+      "id": "source-8d71c37ef505d72c2bea19ed",
+      "locator": "https://www.glslcompactcouncil.org/media/rwpog0nq/resolution-2015-1-illinois-declaration-of-finding.pdf",
+      "policy": {
+        "attribution": "Resolution 2015-1: Illinois Declaration of Finding · 2015 ; données de l’année hydrologique 2013 dans l’annexe",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Resolution 2015-1: Illinois Declaration of Finding · 2015 ; données de l’année hydrologique 2013 dans l’annexe",
+      "url": "https://www.glslcompactcouncil.org/media/rwpog0nq/resolution-2015-1-illinois-declaration-of-finding.pdf"
+    },
+    {
+      "edition": "2020 ; données de l’année hydrologique 2019",
+      "id": "source-8399e56f47af0f545c76794d",
+      "locator": "https://www.glslcompactcouncil.org/media/tu5nhp1v/illinois_wce_annual_report_2020.pdf",
+      "policy": {
+        "attribution": "Illinois Water Conservation and Efficiency Annual Report 2020 · 2020 ; données de l’année hydrologique 2019",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Illinois Water Conservation and Efficiency Annual Report 2020 · 2020 ; données de l’année hydrologique 2019",
+      "url": "https://www.glslcompactcouncil.org/media/tu5nhp1v/illinois_wce_annual_report_2020.pdf"
+    },
+    {
+      "edition": "Adoptée le 3 décembre 2015 ; examen du programme daté du 8 décembre 2014",
+      "id": "source-7cb6c787536a2ab4025a69aa",
+      "locator": "https://www.glslcompactcouncil.org/media/mx4nu11f/resolution-2015-3-michigan-declaration-of-finding.pdf",
+      "policy": {
+        "attribution": "Resolution 2015-3: Michigan Declaration of Finding · Adoptée le 3 décembre 2015 ; examen du programme daté du 8 décembre 2014",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Resolution 2015-3: Michigan Declaration of Finding · Adoptée le 3 décembre 2015 ; examen du programme daté du 8 décembre 2014",
+      "url": "https://www.glslcompactcouncil.org/media/mx4nu11f/resolution-2015-3-michigan-declaration-of-finding.pdf"
+    }
+  ],
+  "title": "Lac Michigan",
+  "type": "Lac",
+  "variants": {}
+}

@@ -1,0 +1,20 @@
+{
+  "format": 1,
+  "origin": "forge",
+  "revision": 2,
+  "group": "philosophie/epistemologie",
+  "alias": "verite",
+  "filename": "article-6eb6b04052a3257c41c5e7c4.json",
+  "order": [
+    "article",
+    "history",
+    "versions"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "f133ab6f38d7ed2813ccdf1e8ce051f968e3592fdb360a93e60ff633991afb55",
+    "layout.json": "1f00a72a608915e95f887aa53103ab4dcc8dec486bbd45f14d992bfc2d4c8d97",
+    "record.json": "0ec7dbf509b87f4e868eb74275419b12b36f023cd26f81f6671a0ab9291293d3",
+    "revisions/1/record.json": "76897aba1f5eff76bc688d1e860f279b78e6a2bb88138eb3d332516426ab2662"
+  }
+}

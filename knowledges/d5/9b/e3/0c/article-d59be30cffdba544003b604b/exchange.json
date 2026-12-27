@@ -1,0 +1,19 @@
+{
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "climat/energie",
+  "alias": "energie-eolienne",
+  "filename": "article-d59be30cffdba544003b604b.json",
+  "order": [
+    "article",
+    "history",
+    "versions"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "1b72a94adbe89cb1a3759d4795bb2f5572b70cb11b971ac6d99da5412d208930",
+    "layout.json": "75cb53f6a1d7edb378ae117594f5a76bc498c3421416106ee7821ed5b51b3130",
+    "record.json": "33623d0ea81ff21c6aac54955e7541518093f3de045b0912eb866b90299ef12b"
+  }
+}

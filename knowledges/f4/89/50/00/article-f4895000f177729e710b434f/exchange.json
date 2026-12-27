@@ -1,0 +1,19 @@
+{
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "intelligence-artificielle/fondements",
+  "alias": "apprentissage-automatique",
+  "filename": "article-f4895000f177729e710b434f.json",
+  "order": [
+    "article",
+    "history",
+    "versions"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "092551848b7989cf38f0008a9f83fd6f5be65cc818fa5b282b1baecdbf78507a",
+    "layout.json": "ab2e72c80ac8ebb2fb39f97cae3b06f3bd883ddf386d1408ed642aefdc09f3e9",
+    "record.json": "72bf8fd6c31e13166cfb33f20990dedf78420916690f0bad039c07c874809f12"
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "format": 1,
+  "origin": "forge",
+  "revision": 3,
+  "group": "astronomie/systeme-solaire",
+  "alias": "soleil",
+  "filename": "soleil.json",
+  "order": [
+    "article",
+    "history",
+    "versions"
+  ],
+  "status": "to-complete",
+  "files": {
+    "history.json": "d4625bb7bf18ebbd870d14b16b8b1a897088670516721ed3689bfd6f8c33b330",
+    "layout.json": "00ac5408b219da018632eb4dbb3fa34701f46ae98a4eae661f27744b715bc112",
+    "record.json": "c1153095be29d5592a7d7f7853add66718d1ad560895398022b87896c6fe6e75",
+    "revisions/1/record.json": "80eb0a26232b43ec69540ddd6822b1a740e225b3fde460a60866f8a5f81da646",
+    "revisions/2/record.json": "3e7e989bbfabef7460eb9b8fed84e4302c4fefa9a2d2ab96ea09ace83de48aac"
+  },
+  "reason": "short"
+}

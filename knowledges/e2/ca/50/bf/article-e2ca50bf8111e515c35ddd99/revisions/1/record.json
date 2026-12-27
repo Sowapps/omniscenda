@@ -1,0 +1,90 @@
+{
+  "allowed": true,
+  "facts": [
+    {
+      "id": "measure",
+      "label": "Date d’approbation de la loi américaine du prêt-bail",
+      "reason": "",
+      "refs": [
+        "source-37f869d5844ab7d7d1891872"
+      ],
+      "status": "documented",
+      "value": "1941-03-11"
+    }
+  ],
+  "id": "article-e2ca50bf8111e515c35ddd99",
+  "kind": "subject",
+  "lang": "fr",
+  "lead": "La loi américaine du prêt-bail a été approuvée le 11 mars 1941, pendant la Seconde Guerre mondiale. Le texte permettait de fournir du matériel de défense à des gouvernements étrangers dont le président jugeait la défense vitale pour celle des États-Unis.",
+  "leadRefs": [
+    "source-37f869d5844ab7d7d1891872",
+    "source-cb3519f8bc950e5ef12b263b"
+  ],
+  "policy": {
+    "attribution": "La loi américaine du prêt-bail de 1941",
+    "export": false,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "relations": [],
+  "revision": 1,
+  "sections": [
+    {
+      "heading": "Le débat sur l’aide au Royaume-Uni",
+      "id": "sec-1",
+      "refs": [
+        "source-37f869d5844ab7d7d1891872",
+        "source-cb3519f8bc950e5ef12b263b"
+      ],
+      "text": "En 1940, Franklin D. Roosevelt avait déjà accepté de céder des destroyers au Royaume-Uni en échange de baux sur des bases britanniques. Le projet qu’il a soumis au Congrès en janvier 1941 a débouché sur une aide qui répondait aux besoins britanniques en matériel alors que les États-Unis restaient officiellement neutres."
+    },
+    {
+      "heading": "Les modalités des transferts",
+      "id": "sec-2",
+      "refs": [
+        "source-37f869d5844ab7d7d1891872",
+        "source-cb3519f8bc950e5ef12b263b"
+      ],
+      "text": "La loi prévoyait aussi la vente ou l’échange de matériel. Le président pouvait fixer les conditions de l’aide et accepter une contrepartie en biens ou un autre avantage direct ou indirect pour les États-Unis."
+    }
+  ],
+  "slug": "article-e2ca50bf8111e515c35ddd99",
+  "sources": [
+    {
+      "edition": "Relevé documentaire du 21 décembre 2026",
+      "id": "source-37f869d5844ab7d7d1891872",
+      "locator": "https://www.archives.gov/milestone-documents/lend-lease-act — Transcription, mention finale d’approbation, et notice historique sur le projet et son adoption",
+      "policy": {
+        "attribution": "National Archives — Lend-Lease Act (1941) · Relevé documentaire du 21 décembre 2026",
+        "export": false,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "National Archives — Lend-Lease Act (1941) · Relevé documentaire du 21 décembre 2026",
+      "url": ""
+    },
+    {
+      "edition": "Relevé documentaire du 21 décembre 2026",
+      "id": "source-cb3519f8bc950e5ef12b263b",
+      "locator": "https://www.archives.gov/milestone-documents/lend-lease-act — Transcription, article 3(a)(1)–(2) et 3(b)",
+      "policy": {
+        "attribution": "National Archives — Lend-Lease Act (1941) · Relevé documentaire du 21 décembre 2026",
+        "export": false,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "National Archives — Lend-Lease Act (1941) · Relevé documentaire du 21 décembre 2026",
+      "url": ""
+    }
+  ],
+  "title": "La loi américaine du prêt-bail de 1941",
+  "type": "Document historique",
+  "variants": {}
+}

@@ -1,0 +1,253 @@
+{
+  "allowed": true,
+  "facts": [],
+  "id": "article-edcd8515e178d7c5bd1fe8a9",
+  "kind": "subject",
+  "lang": "fr",
+  "lead": "L’insuffisance valvulaire pulmonaire, aussi appelée régurgitation ou fuite pulmonaire, est un défaut d’étanchéité de la valve située entre le ventricule droit et l’artère pulmonaire. Une partie du sang éjecté vers les poumons reflue alors dans le ventricule droit. Le terme désigne une anomalie du cœur, et non une insuffisance des poumons. Une fuite légère est généralement bien tolérée. Une fuite sévère et durable impose au ventricule droit un volume excessif, qui peut le dilater puis altérer sa fonction. Les principales causes sont l’hypertension pulmonaire et les cardiopathies congénitales, surtout la tétralogie de Fallot. Dans cette malformation, la fuite est souvent une séquelle de l’opération réparatrice. L’évaluation associe l’échocardiographie, l’imagerie par résonance magnétique (IRM), l’étude du rythme et celle de la tolérance à l’effort. Le remplacement de la valve, par chirurgie ou par cathéter, supprime ou réduit fortement le reflux. Le meilleur moment pour le réaliser reste débattu, surtout en l’absence de symptômes.",
+  "leadRefs": [
+    "source-7193ad9277293f79404f93a5",
+    "source-f3fe7e1fa8f7b5cd61c17de3",
+    "source-bf56d1ffa26bab31f65d8292",
+    "source-032b364ed9ada2ecfba7f692"
+  ],
+  "policy": {
+    "attribution": "Insuffisance valvulaire pulmonaire",
+    "export": true,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "relations": [],
+  "revision": 1,
+  "sections": [
+    {
+      "heading": "Des origines congénitales, acquises ou liées aux interventions",
+      "refs": [
+        "source-7193ad9277293f79404f93a5",
+        "source-fd017de231cc559d59a74b63",
+        "source-bf56d1ffa26bab31f65d8292",
+        "source-f3fe7e1fa8f7b5cd61c17de3",
+        "source-0c409e3a5e1af3e6ea120967"
+      ],
+      "text": "Les formes liées à une cardiopathie congénitale sont les mieux étudiées. Elles sont souvent, en pratique, des formes post-interventionnelles. Dans la tétralogie de Fallot, la voie qui mène du ventricule droit à l’artère pulmonaire est rétrécie. Pour l’élargir, le chirurgien doit parfois poser une pièce à travers l’anneau de la valve, notamment lorsque celui-ci est petit. L’obstacle est levé, mais la valve perd souvent son étanchéité. Des techniques visent à limiter l’incision du ventricule et à préserver la valve ; une revue consacrée à cette malformation précise qu’un gain de survie n’a pas encore été démontré pour les procédés qui conservent ou remplacent la valve lors de la réparation.\n\nUne fuite peut aussi suivre une incision chirurgicale de la valve ou sa dilatation par ballonnet. Les valves artificielles et les conduits implantés se détériorent eux aussi avec le temps et peuvent devenir fuyants, rétrécis ou les deux.\n\nParmi les causes acquises, l’hypertension pulmonaire occupe une place majeure. Le rhumatisme cardiaque, l’infection de la valve, ou endocardite, le syndrome carcinoïde, associé à certaines tumeurs, et des médicaments agissant sur les voies de la sérotonine sont moins souvent en cause. Une fuite pulmonaire se rencontre également chez des personnes atteintes d’insuffisance cardiaque.\n\nEnfin, la forme dite idiopathique, sans cause identifiée, est rare. Un cas publié concerne un homme de 69 ans dont la fuite, d’abord modérée, est devenue sévère au cours d’un suivi commencé en 2017. Les feuillets de sa valve étaient trop amples et présentaient une dégénérescence du tissu, dite myxoïde. Ce cas isolé illustre une évolution possible, sans permettre d’en estimer la fréquence."
+    },
+    {
+      "heading": "Comment la fuite retentit sur le cœur",
+      "refs": [
+        "source-bf56d1ffa26bab31f65d8292"
+      ],
+      "text": "Le reflux se produit pendant la diastole, la phase de remplissage du cœur. Son volume dépend de la taille de l’orifice laissé ouvert, de la souplesse du ventricule droit, de la capacité des artères pulmonaires à se distendre et de la durée de la diastole. La différence de pression entre l’artère pulmonaire et le ventricule droit est faible, contrairement à ce qui se passe de part et d’autre de la valve aortique. Les autres facteurs pèsent donc davantage.\n\nCette mécanique explique pourquoi une fuite peut s’aggraver longtemps après la réparation d’une tétralogie de Fallot. Juste après l’opération, le ventricule droit est épais et peu souple, les artères pulmonaires sont étroites et le cœur bat vite, ce qui limite le reflux. Avec les années, les artères et le ventricule s’élargissent, tandis que la fréquence cardiaque diminue. La fuite tend alors à augmenter. Elle atteint probablement un plateau, mais cette évolution n’a pas été complètement décrite.\n\nLe ventricule droit compense d’abord en se dilatant. Lorsque cette adaptation s’épuise, le volume qui reste après chaque contraction augmente et la fraction d’éjection, c’est-à-dire la part de sang expulsée à chaque battement, diminue. La valve tricuspide peut devenir fuyante à son tour. La dilatation du ventricule droit déplace aussi la cloison commune aux deux ventricules et peut finir par gêner le ventricule gauche. Des observations suggèrent qu’une phase de dysfonction encore réversible précède des lésions irréversibles du muscle cardiaque."
+    },
+    {
+      "heading": "Symptômes, capacité d’effort et rythme cardiaque",
+      "refs": [
+        "source-bf56d1ffa26bab31f65d8292",
+        "source-a3508e7e15132f2625407292",
+        "source-0c409e3a5e1af3e6ea120967",
+        "source-f3fe7e1fa8f7b5cd61c17de3"
+      ],
+      "text": "La surcharge est souvent bien supportée pendant l’enfance et l’adolescence. Après réparation d’une tétralogie de Fallot, les troubles du rythme, l’intolérance à l’effort, l’insuffisance cardiaque et les décès deviennent nettement plus fréquents à partir de la troisième décennie postopératoire. La fatigue et la baisse de tolérance à l’effort sont des manifestations courantes. L’absence de plainte n’exclut pas un retentissement : dans le cas idiopathique publié, le ventricule droit fonctionnait déjà moins bien alors que le patient ne signalait ni fatigue ni essoufflement.\n\nLe lien avec l’effort a aussi été examiné hors du contexte congénital. Une étude rétrospective menée dans deux hôpitaux a retenu 490 patients insuffisants cardiaques aux données complètes. La distance médiane parcourue en six minutes était de 254 m sans fuite pulmonaire et de 72 m en cas de fuite sévère. L’association persistait après ajustement statistique, mais ce type d’étude ne prouve pas que la fuite soit seule responsable de la différence.\n\nLes troubles du rythme peuvent naître dans les oreillettes ou les ventricules. La revue de 2011 consacrée à la tétralogie de Fallot réparée rapporte une étude plus ancienne, menée chez 793 patients opérés dans 6 centres. Une durée du QRS d’au moins 180 ms et un âge plus élevé lors de la réparation y étaient des facteurs prédictifs indépendants de mort subite. Le QRS est la partie de l’électrocardiogramme qui correspond à l’activation des ventricules. Dans cette même étude, une fuite pulmonaire modérée ou sévère était la principale anomalie circulatoire chez les patients ayant présenté une tachycardie ventriculaire ou une mort subite.\n\nLe degré de fuite ne résume pourtant pas l’état du patient. Dans une série de 100 personnes étudiées par IRM longtemps après la réparation d’une tétralogie de Fallot, un mauvais état clinique était fortement associé à la dysfonction des ventricules, mais pas à l’importance de la fuite elle-même."
+    },
+    {
+      "heading": "Mesurer la sévérité par échographie et par résonance magnétique",
+      "refs": [
+        "source-032b364ed9ada2ecfba7f692",
+        "source-f3fe7e1fa8f7b5cd61c17de3",
+        "source-bf56d1ffa26bab31f65d8292"
+      ],
+      "text": "L’échocardiographie Doppler est l’examen de première ligne. Le classement en fuite légère, modérée ou sévère repose sur plusieurs indices : largeur du jet par rapport à l’anneau, densité et vitesse de décroissance du signal, largeur du jet à son point le plus étroit et reflux dans les branches de l’artère pulmonaire. Aucun de ces signes ne résume à lui seul la situation.\n\nL’IRM mesure directement les volumes qui avancent et qui refluent. La fraction de régurgitation est la part du volume éjecté vers l’artère pulmonaire qui revient en arrière. L’examen évalue aussi les volumes et la fonction des deux ventricules. Les volumes sont rapportés à la surface corporelle et exprimés en ml/m² ; on distingue le volume télédiastolique, en fin de remplissage, et le volume télésystolique, en fin de contraction.\n\nLes seuils varient selon les travaux. Une étude publiée en 2017, portant sur 97 examens appariés de patients opérés d’une tétralogie de Fallot, qualifiait la fuite de significative à partir d’une fraction de 20 % à l’IRM. Une revue de 2011 consacrée à la même population plaçait à 25 % ou plus les fuites modérées ou sévères prises en compte pour discuter un remplacement. Ces valeurs ne sont donc pas interchangeables.\n\nDans l’étude de 2017, un temps de demi-pression inférieur à 100 ms, signe d’une décroissance rapide du reflux, repérait les fuites significatives avec une sensibilité de 93 % et une spécificité de 75 %. Pour un jet occupant au moins un tiers de l’anneau, ces proportions étaient de 96 % et 75 %. La sensibilité est la part des fuites significatives correctement détectées ; la spécificité, celle des fuites légères correctement écartées. Ces performances concernent des patients opérés et ne valent pas automatiquement pour une valve native.\n\nLa mesure par IRM comporte elle aussi une marge d’erreur. Une variation entre deux examens peut venir en partie de l’observateur, surtout si elle est faible."
+    },
+    {
+      "heading": "Quand le remplacement de la valve est envisagé",
+      "refs": [
+        "source-fd017de231cc559d59a74b63",
+        "source-bf56d1ffa26bab31f65d8292",
+        "source-9b74e30aefad67745ac79561",
+        "source-642923c7491cd696bd3834a7",
+        "source-0c409e3a5e1af3e6ea120967"
+      ],
+      "text": "Les critères les plus précis concernent la tétralogie de Fallot réparée. Une revue de cette population a comparé trois recommandations. Celle de la Société européenne de cardiologie de 2010 retenait en première classe, donc avec le plus fort niveau de recommandation, les patients symptomatiques ayant une fuite sévère, un rétrécissement important ou les deux. Celle des sociétés américaines de cardiologie de 2008 visait la fuite sévère accompagnée de symptômes ou d’une moindre tolérance à l’effort.\n\nD’autres situations relevaient de la classe IIa, moins forte. En cas de fuite sévère, le texte européen de 2010 prenait en compte une dilatation ou une dysfonction progressive du ventricule droit, une fuite tricuspide progressive au moins modérée, une baisse mesurée de la capacité d’effort ou une arythmie soutenue. Le texte américain de 2008 mentionnait une dilatation ou une dysfonction modérée à sévère. La recommandation canadienne de 2009, qui visait une fuite dite libre, citait un volume télédiastolique du ventricule droit de 170 ml/m².\n\nLa revue spécialisée de 2011 proposait d’autres repères pour les patients opérés d’une tétralogie de Fallot, ou dont la circulation est comparable, avec une fraction de régurgitation d’au moins 25 %. Sa liste de critères comprenait un volume télédiastolique supérieur à 150 ml/m² et un volume télésystolique supérieur à 80 ml/m². Le nombre de critères à réunir n’est pas précisé ici : aucun de ces deux volumes ne doit être lu comme un seuil suffisant à lui seul. Il s’agit d’une proposition d’expert, distincte des recommandations des sociétés savantes.\n\nDes recommandations plus récentes encadrent aujourd’hui cette décision ; les valeurs historiques citées ici ne permettent pas de connaître les seuils actuellement retenus. À propos du texte européen de 2020, un commentaire publié dans une revue de cardiologie souligne que la plupart des recommandations reposent sur un consensus d’experts et range les seuils de volume parmi les points controversés. Des recommandations de 2026, communes à plusieurs sociétés de chirurgie cardiaque, portent sur la tétralogie de Fallot réparée. Leur résumé met en avant les symptômes et, chez l’adulte, les volumes des ventricules.\n\nCes repères ne se transposent pas directement à une fuite native ou acquise. Pour la forme idiopathique, les résultats publiés chez l’adulte âgé sans cardiopathie congénitale restent très limités."
+    },
+    {
+      "heading": "Le dilemme du bon moment",
+      "refs": [
+        "source-fd017de231cc559d59a74b63",
+        "source-bf56d1ffa26bab31f65d8292",
+        "source-a3508e7e15132f2625407292"
+      ],
+      "text": "Attendre expose à une dysfonction irréversible du ventricule droit. Intervenir tôt expose à davantage de réinterventions, car les prothèses pulmonaires ont une durée de vie limitée. La décision est donc un compromis.\n\nDes équipes ont cherché le volume au-delà duquel le ventricule droit ne retrouve plus une taille normale après l’intervention. Leurs résultats, rassemblés dans la revue de 2011 sur la tétralogie de Fallot réparée, diffèrent. L’équipe de Therrien n’a observé aucune normalisation chez 7 patients dont le volume télédiastolique dépassait 170 ml/m², contre 9 normalisations sur 10 au-dessous ou au niveau de ce seuil. Celle d’Oosterhof associait une taille normale après l’opération à moins de 160 ml/m² en fin de remplissage et à moins de 82 ml/m² en fin de contraction. Celle de Buechel retenait moins de 150 ml/m² en fin de remplissage. Les effectifs parfois très faibles invitent à la prudence.\n\nLe retour à un volume normal n’est pas non plus synonyme de vie plus longue. La même revue indiquait que l’effet du remplacement sur la survie tardive n’était pas démontré de façon concluante. Une revue systématique de 32 études, publiées de 2002 à 2022, rapporte une fonction cardiaque souvent moins bonne lorsque l’intervention est tardive. Les patients opérés tôt et tard peuvent cependant différer dès le départ, ce qui complique l’interprétation.\n\nLes sources divergent également sur le lien entre l’importance de la fuite et la taille du ventricule droit : plusieurs travaux d’IRM trouvent une relation étroite, alors que la revue systématique signale une absence de corrélation. Cette discordance montre l’intérêt de ne pas réduire l’évaluation à un seul chiffre."
+    },
+    {
+      "heading": "Remplacement chirurgical ou par cathéter",
+      "refs": [
+        "source-7193ad9277293f79404f93a5",
+        "source-0c409e3a5e1af3e6ea120967"
+      ],
+      "text": "La chirurgie consiste à ouvrir l’artère pulmonaire et à implanter une valve, le plus souvent biologique. La voie percutanée amène une valve repliée jusqu’au cœur par un cathéter introduit dans un vaisseau. Elle a d’abord été conçue pour les conduits déjà posés entre le ventricule droit et l’artère pulmonaire, afin de réduire le nombre de réopérations. Des dispositifs auto-expansibles ont ensuite étendu son usage à certaines voies natives larges et dilatées.\n\nUne méta-analyse de 28 études, soit 16 150 patients, a comparé les deux approches à partir de publications recensées jusqu’en mars 2024. Sur l’ensemble du suivi, la voie percutanée était associée à une mortalité plus faible, avec un rapport de cotes de 0,64 et un intervalle de confiance à 95 % de 0,43 à 0,95. Elle était aussi associée à davantage d’endocardites, avec un rapport de cotes de 3,10 et un intervalle de 2,22 à 4,33. Un rapport inférieur à 1 traduit un événement moins fréquent dans le groupe percutané, un rapport supérieur à 1 un événement plus fréquent. La mortalité à 30 jours, les réinterventions et les fuites résiduelles ne différaient pas nettement.\n\nCes résultats ne désignent pas une technique supérieure pour tous. Les patients orientés vers l’une ou l’autre voie peuvent avoir une anatomie et un état général différents, et les résultats variaient selon les régions et les périodes.\n\nLa durabilité dépend aussi du modèle. Aucune prothèse chirurgicale n’ayant été conçue spécialement pour cette position, des valves aortiques y sont utilisées hors de leur indication initiale. La publication du cas idiopathique décrit plus haut rapporte aussi les résultats d’une étude de 225 patients ayant une cardiopathie congénitale, d’âge moyen 15,7 ans. Une fuite modérée ou sévère y était signalée à 2 et 3 ans chez 12 % et 31 % des porteurs d’une valve bovine Inspiris, contre 5 % et 7 % avec une valve porcine Mosaic."
+    },
+    {
+      "heading": "De la surveillance au choix de la technique",
+      "refs": [
+        "source-fd017de231cc559d59a74b63",
+        "source-bf56d1ffa26bab31f65d8292",
+        "source-7193ad9277293f79404f93a5",
+        "source-9b74e30aefad67745ac79561",
+        "source-642923c7491cd696bd3834a7"
+      ],
+      "text": "Le raisonnement médical peut se lire comme une suite de questions. La première porte sur l’origine de la fuite : valve native, séquelle d’une réparation, conduit ou prothèse détériorés. La deuxième porte sur son importance et sur l’existence d’un rétrécissement associé. La troisième concerne le retentissement : symptômes, tolérance à l’effort, volumes et fonction des ventricules, fuite tricuspide et arythmies.\n\nLa comparaison dans le temps compte autant qu’une mesure isolée, car plusieurs recommandations anciennes retenaient le caractère progressif de la dilatation. Les adultes opérés d’une tétralogie de Fallot relèvent d’un suivi spécialisé à vie. Le rythme des contrôles est fixé par les recommandations professionnelles et par l’équipe spécialisée ; les études présentées ici ne permettent pas d’indiquer un intervalle valable pour tous.\n\nLorsque le remplacement est retenu, le choix de la voie dépend notamment de la forme et de la taille de la zone d’implantation, de la présence d’un conduit ou d’une prothèse, des interventions antérieures et du risque d’endocardite. Un antécédent d’endocardite, un âge plus jeune et un gradient résiduel élevé, c’est-à-dire une différence de pression persistante, figurent parmi les facteurs de risque de cette infection. Les données comparatives disponibles ne suffisent pas à définir les limites anatomiques précises qui font préférer la chirurgie au cathéter.\n\nLa présence d’une arythmie ventriculaire peut aussi modifier la préparation. Selon le commentaire du texte européen de 2020, certaines zones du muscle cardiaque peuvent devenir moins accessibles à un traitement par cathéter une fois la valve implantée. Au moment de ce commentaire, l’intérêt d’un traitement systématique de ces zones avant le remplacement était encore à l’étude. Depuis, des recommandations communes à plusieurs sociétés de chirurgie cardiaque, datées de 2026, ont donné plus de place à l’exploration électrique du cœur par voie invasive avant le remplacement, chez l’adulte opéré d’une tétralogie de Fallot. Leur résumé ne détaille pas les situations concernées et ne dit pas si le traitement systématique de ces zones est utile."
+    },
+    {
+      "heading": "Évolution après l’intervention",
+      "refs": [
+        "source-bf56d1ffa26bab31f65d8292",
+        "source-a3508e7e15132f2625407292",
+        "source-0c409e3a5e1af3e6ea120967",
+        "source-7193ad9277293f79404f93a5"
+      ],
+      "text": "Après réparation d’une tétralogie de Fallot, le remplacement valvulaire supprime ou réduit fortement la fuite. Beaucoup de patients rapportent moins de symptômes. Selon la revue de 2011, les volumes du ventricule droit diminuent de 30 à 40 % dans l’année environ qui suit. En moyenne, sa fraction d’éjection ne change pas. Un ventricule plus petit n’est donc pas nécessairement un ventricule qui se contracte mieux. La fuite tricuspide tend à s’atténuer.\n\nLes troubles du rythme suivent une évolution moins favorable. La revue systématique constate qu’ils ont tendance à persister, même si la durée du QRS varie selon les études. Supprimer la fuite n’efface pas les cicatrices ni les autres séquelles de la maladie initiale.\n\nL’état préopératoire influence la récupération. Un patient de 37 ans opéré à un stade d’insuffisance cardiaque sévère, avec un ventricule droit extrêmement dilaté, n’a eu qu’une réduction modeste du volume et aucune amélioration de la fonction ventriculaire. Ce cas extrême ne représente pas l’évolution habituelle, mais il illustre les limites d’une correction tardive.\n\nLa prothèse peut enfin se détériorer. Chez l’homme de 69 ans opéré pour une fuite idiopathique, une fuite modérée à sévère de la nouvelle valve a été constatée 17 mois après l’intervention, alors qu’il n’avait pas de symptômes. Une nouvelle intervention, chirurgicale ou par cathéter, peut devenir nécessaire au cours de la vie."
+    }
+  ],
+  "slug": "article-edcd8515e178d7c5bd1fe8a9",
+  "sources": [
+    {
+      "edition": "PMC12091831 · 2026-12-25 · d84a88d57924b7181594177cb5e356b4ee320f21b7c8278b7745a37b0808e0b0",
+      "id": "source-7193ad9277293f79404f93a5",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12091831.1/PMC12091831.1.xml",
+      "policy": {
+        "attribution": "Comparative effects of transcatheter versus surgical pulmonary valve replacement: A systematic review and meta-analysis · PMC12091831 · 2026-12-25 · d84a88d57924b7181594177cb5e356b4ee320f21b7c8278b7745a37b0808e0b0",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Comparative effects of transcatheter versus surgical pulmonary valve replacement: A systematic review and meta-analysis · PMC12091831 · 2026-12-25 · d84a88d57924b7181594177cb5e356b4ee320f21b7c8278b7745a37b0808e0b0",
+      "url": ""
+    },
+    {
+      "edition": "PMC12978364 · 2026-12-25 · 37d93c226bca9a209be0b92b9bb897d8210e6551242a67c284506b4c68805b8b",
+      "id": "source-f3fe7e1fa8f7b5cd61c17de3",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12978364.1/PMC12978364.1.xml",
+      "policy": {
+        "attribution": "Associação da Gravidade da Regurgitação da Valva Pulmonar com Biomarcadores, Capacidade Funcional e Complicações em Pacientes com Insuficiência Cardíaca · PMC12978364 · 2026-12-25 · 37d93c226bca9a209be0b92b9bb897d8210e6551242a67c284506b4c68805b8b",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Associação da Gravidade da Regurgitação da Valva Pulmonar com Biomarcadores, Capacidade Funcional e Complicações em Pacientes com Insuficiência Cardíaca · PMC12978364 · 2026-12-25 · 37d93c226bca9a209be0b92b9bb897d8210e6551242a67c284506b4c68805b8b",
+      "url": ""
+    },
+    {
+      "edition": "PMC3036629 · 2026-12-25 · 96a3f97569eea9585a50ade231601e8845563802933a7110295fc2761baff489",
+      "id": "source-bf56d1ffa26bab31f65d8292",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC3036629.1/PMC3036629.1.xml",
+      "policy": {
+        "attribution": "Repaired tetralogy of Fallot: the roles of cardiovascular magnetic resonance in evaluating pathophysiology and for pulmonary valve replacement decision support · PMC3036629 · 2026-12-25 · 96a3f97569eea9585a50ade231601e8845563802933a7110295fc2761baff489",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Repaired tetralogy of Fallot: the roles of cardiovascular magnetic resonance in evaluating pathophysiology and for pulmonary valve replacement decision support · PMC3036629 · 2026-12-25 · 96a3f97569eea9585a50ade231601e8845563802933a7110295fc2761baff489",
+      "url": ""
+    },
+    {
+      "edition": "PMC5682867 · 2026-12-25 · 18ee0bde0aade1b7beac828ca5babfff36aceb1b0b81da1e9f4b1b435cf4fea6",
+      "id": "source-032b364ed9ada2ecfba7f692",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC5682867.1/PMC5682867.1.xml",
+      "policy": {
+        "attribution": "Diagnostic value of Doppler echocardiography for identifying hemodynamic significant pulmonary valve regurgitation in tetralogy of Fallot: comparison with cardiac MRI · PMC5682867 · 2026-12-25 · 18ee0bde0aade1b7beac828ca5babfff36aceb1b0b81da1e9f4b1b435cf4fea6",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Diagnostic value of Doppler echocardiography for identifying hemodynamic significant pulmonary valve regurgitation in tetralogy of Fallot: comparison with cardiac MRI · PMC5682867 · 2026-12-25 · 18ee0bde0aade1b7beac828ca5babfff36aceb1b0b81da1e9f4b1b435cf4fea6",
+      "url": ""
+    },
+    {
+      "edition": "PMC6719677 · 2026-12-25 · afc4bbbf42c68d0e80660191ddc1a7696afcdec4084cc2e3f75b1bdba6325d1c",
+      "id": "source-fd017de231cc559d59a74b63",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC6719677.1/PMC6719677.1.xml",
+      "policy": {
+        "attribution": "Current outcomes and treatment of tetralogy of Fallot · PMC6719677 · 2026-12-25 · afc4bbbf42c68d0e80660191ddc1a7696afcdec4084cc2e3f75b1bdba6325d1c",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Current outcomes and treatment of tetralogy of Fallot · PMC6719677 · 2026-12-25 · afc4bbbf42c68d0e80660191ddc1a7696afcdec4084cc2e3f75b1bdba6325d1c",
+      "url": ""
+    },
+    {
+      "edition": "PMC11987179 · 2026-12-25 · 9b2fba8567427e08c32eddadc71d3310e297e94ee99bb87a2727d8094b687bcc",
+      "id": "source-0c409e3a5e1af3e6ea120967",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11987179.1/PMC11987179.1.xml",
+      "policy": {
+        "attribution": "Early inspiris resilia valve failure in a patient with idiopathic pulmonary valve regurgitation · PMC11987179 · 2026-12-25 · 9b2fba8567427e08c32eddadc71d3310e297e94ee99bb87a2727d8094b687bcc",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Early inspiris resilia valve failure in a patient with idiopathic pulmonary valve regurgitation · PMC11987179 · 2026-12-25 · 9b2fba8567427e08c32eddadc71d3310e297e94ee99bb87a2727d8094b687bcc",
+      "url": ""
+    },
+    {
+      "edition": "PMC10754298 · 2026-12-25 · 500cc3ba5773458b2ad512b5ef22594353e605593e81045e3c8d5840e5c240b6",
+      "id": "source-a3508e7e15132f2625407292",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC10754298.1/PMC10754298.1.xml",
+      "policy": {
+        "attribution": "Pulmonary Valve Replacement Timing Following Initial Tetralogy of Fallot Repair: A Systematic Review · PMC10754298 · 2026-12-25 · 500cc3ba5773458b2ad512b5ef22594353e605593e81045e3c8d5840e5c240b6",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Pulmonary Valve Replacement Timing Following Initial Tetralogy of Fallot Repair: A Systematic Review · PMC10754298 · 2026-12-25 · 500cc3ba5773458b2ad512b5ef22594353e605593e81045e3c8d5840e5c240b6",
+      "url": ""
+    },
+    {
+      "edition": "web-b747455616b9cf05 · 2026-12-25 · ed931143aa956e259af9f88f1930ea37a068ad86dd85f490c696709799402901",
+      "id": "source-9b74e30aefad67745ac79561",
+      "locator": "https://www.revespcardiol.org/en-comments-on-2020-esc-guidelines-articulo-S1885585721000773",
+      "policy": {
+        "attribution": "Comments on the 2020 ESC guidelines for the management of adult congenital heart disease - Revista Española de Cardiología (English Edition) · web-b747455616b9cf05 · 2026-12-25 · ed931143aa956e259af9f88f1930ea37a068ad86dd85f490c696709799402901",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Comments on the 2020 ESC guidelines for the management of adult congenital heart disease - Revista Española de Cardiología (English Edition) · web-b747455616b9cf05 · 2026-12-25 · ed931143aa956e259af9f88f1930ea37a068ad86dd85f490c696709799402901",
+      "url": ""
+    },
+    {
+      "edition": "web-5386daa850f819dd · 2026-12-25 · 29382d3784c3ca34908e324aa5b6da76c116d2b4114ac41427eb5598759bce59",
+      "id": "source-642923c7491cd696bd3834a7",
+      "locator": "https://researchonline.ljmu.ac.uk/id/eprint/28764/",
+      "policy": {
+        "attribution": "LJMU Research Online · web-5386daa850f819dd · 2026-12-25 · 29382d3784c3ca34908e324aa5b6da76c116d2b4114ac41427eb5598759bce59",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "LJMU Research Online · web-5386daa850f819dd · 2026-12-25 · 29382d3784c3ca34908e324aa5b6da76c116d2b4114ac41427eb5598759bce59",
+      "url": ""
+    }
+  ],
+  "title": "Insuffisance valvulaire pulmonaire",
+  "type": "Article"
+}

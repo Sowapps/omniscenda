@@ -1,0 +1,90 @@
+{
+  "allowed": true,
+  "facts": [
+    {
+      "id": "measure",
+      "label": "Résolution angulaire en lumière visible",
+      "reason": "",
+      "refs": [
+        "source-1cf569a922cb3eeeeb02ed91"
+      ],
+      "status": "documented",
+      "value": "0,05 seconde d’arc"
+    }
+  ],
+  "id": "article-022c2cbd4d9b4db568199cad",
+  "kind": "subject",
+  "lang": "fr",
+  "lead": "Le télescope spatial Hubble recueille la lumière pour produire des images et des spectres. En lumière visible, il distingue un diamètre angulaire de 0,05 seconde d’arc, en tenant compte des variations de mise au point.",
+  "leadRefs": [
+    "source-1cf569a922cb3eeeeb02ed91",
+    "source-f9cf2a92a36b265b88556900"
+  ],
+  "policy": {
+    "attribution": "Télescope spatial Hubble",
+    "export": false,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "relations": [],
+  "revision": 1,
+  "sections": [
+    {
+      "heading": "Trajet de la lumière",
+      "id": "sec-1",
+      "refs": [
+        "source-1cf569a922cb3eeeeb02ed91",
+        "source-f9cf2a92a36b265b88556900"
+      ],
+      "text": "Le miroir principal renvoie la lumière vers un miroir secondaire plus petit. Celui-ci la dirige à travers une ouverture du miroir principal, vers les caméras et les spectrographes."
+    },
+    {
+      "heading": "Netteté des premières observations",
+      "id": "sec-2",
+      "refs": [
+        "source-1cf569a922cb3eeeeb02ed91",
+        "source-f9cf2a92a36b265b88556900"
+      ],
+      "text": "Au début de la mission, après le lancement de 1990, une aberration du miroir principal affectait la netteté des images."
+    }
+  ],
+  "slug": "article-022c2cbd4d9b4db568199cad",
+  "sources": [
+    {
+      "edition": "Relevé documentaire du 21 décembre 2026",
+      "id": "source-1cf569a922cb3eeeeb02ed91",
+      "locator": "https://science.nasa.gov/mission/hubble/observatory/design/optics/ — Optics, mise au point et diamètre angulaire",
+      "policy": {
+        "attribution": "NASA · Hubble Optics · Relevé documentaire du 21 décembre 2026",
+        "export": false,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "NASA · Hubble Optics · Relevé documentaire du 21 décembre 2026",
+      "url": ""
+    },
+    {
+      "edition": "Relevé documentaire du 21 décembre 2026",
+      "id": "source-f9cf2a92a36b265b88556900",
+      "locator": "https://science.nasa.gov/mission/hubble/observatory/design/ — Optical Telescope Assembly, trajet de la lumière",
+      "policy": {
+        "attribution": "NASA · Hubble Design · Relevé documentaire du 21 décembre 2026",
+        "export": false,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "NASA · Hubble Design · Relevé documentaire du 21 décembre 2026",
+      "url": ""
+    }
+  ],
+  "title": "Télescope spatial Hubble",
+  "type": "Télescope spatial",
+  "variants": {}
+}

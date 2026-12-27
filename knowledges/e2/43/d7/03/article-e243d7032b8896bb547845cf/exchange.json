@@ -1,0 +1,19 @@
+{
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "alimentation/agronomie",
+  "alias": "rotation-des-cultures",
+  "filename": "article-e243d7032b8896bb547845cf.json",
+  "order": [
+    "article",
+    "history",
+    "versions"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "da74502b85f52c3bdcf1b1a8bac898574a744d6d5f844492f01fe6cef44121ba",
+    "layout.json": "8eb03a74431260ace2f76a45a30421d85e2310dcd2f84d167b323698ac9f7d8b",
+    "record.json": "c5990ba26fd34b8c5b4fbfaec641cddf206382af064c181a660130abf9d4b656"
+  }
+}

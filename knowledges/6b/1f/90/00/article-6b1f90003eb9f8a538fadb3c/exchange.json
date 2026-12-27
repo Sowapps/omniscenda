@@ -1,0 +1,20 @@
+{
+  "format": 1,
+  "origin": "forge",
+  "revision": 2,
+  "group": "informatique/rfc",
+  "alias": "rfc-9112-structure-des-messages-et-connexions-en-http-1-1",
+  "filename": "rfc-9112-structure-des-messages-et-connexions-en-http-1-1.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "ddeeddfcc32f37d38d7f9bb2990edd154046ae1eae52dd093f2136f147c01bf1",
+    "layout.json": "32bc42fddd939c263de05891249bc1113cfe6b9e3144e521a4c1d02e7bf6a110",
+    "record.json": "8ee6d187fe550c35a1b52ed8c41198a9676df01e39ec8e82660f63050b791537",
+    "revisions/1/record.json": "aa671a1cf6ee02b7e2c2142023fa7ee96fc1035d21b7ee400a87b1731b362484"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "sources-et-preuves/organisations",
+  "alias": "organisation-mondiale-de-la-sante",
+  "filename": "article-ac02e56205951015b811f1ea.json",
+  "order": [
+    "article",
+    "history",
+    "versions"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "1f88d466e4c3c7fafd01b25bf63e0bc7041da8069e6c40bbedecc4dc4f613e22",
+    "layout.json": "74f98079aa8e3bd21bf279a5519a984a9d7d02541ca3fe1d5df15bbd469657ee",
+    "record.json": "c006af0ed13afd7eb2e09f43a91511ddcc16d121bacf7a55b69d82c3aec39fe0"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "bio-informatique/methodes-et-ressources",
+  "alias": "transcriptomique",
+  "filename": "article-10ed0a4544e5ac9cb08ce223.json",
+  "order": [
+    "article",
+    "history",
+    "versions"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "41ccbce81c72663719e947f169e35c37cf171a398f945767d9ebeb017e553c28",
+    "layout.json": "d91d46136427cdf4100312c290af6a6104fe82c665f8ab5366e03a698f279dbd",
+    "record.json": "9989130a1a92993cc4f55170de2540c7e999d72285ac88013ee0dcefc30afc49"
+  }
+}

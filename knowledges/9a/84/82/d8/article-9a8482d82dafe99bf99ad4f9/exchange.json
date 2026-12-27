@@ -1,0 +1,20 @@
+{
+  "format": 1,
+  "origin": "forge",
+  "revision": 2,
+  "group": "geographie/lacs",
+  "alias": "crater-lake",
+  "filename": "crater-lake.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "c8d32aa1f7638d1bc69a39b1f0c74006ea368f9dfa511d0172f8c6226fd3881c",
+    "layout.json": "f8d61d180c18f251c1cd24e9e3df24b9e038573369456f5be456e1a463db3774",
+    "record.json": "08b755a031c84b312a7638047456a8b9f3d9d112737a409c544b7a455bb60394",
+    "revisions/1/record.json": "5e6f198869f125cab0746520739674056e2aab64dd75a6f66761d6825f3656de"
+  }
+}

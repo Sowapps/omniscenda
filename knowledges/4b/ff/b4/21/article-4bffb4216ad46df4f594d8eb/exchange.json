@@ -1,0 +1,19 @@
+{
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "bio-informatique/methodes-et-ressources",
+  "alias": "genbank",
+  "filename": "article-4bffb4216ad46df4f594d8eb.json",
+  "order": [
+    "article",
+    "history",
+    "versions"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "a48807fbcb21a766b682791fd4437900a019a2b44a29bd86abafb8e93756f182",
+    "layout.json": "d96a76646c987d17291ce0f0b4e2dcad921fd58ea10e54b0458afa7342e3545e",
+    "record.json": "3344c1ff95dfb5b1029ea4dfebd50fef4e1293b8137fab653ef8dc68ff60b149"
+  }
+}

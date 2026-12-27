@@ -1,0 +1,20 @@
+{
+  "format": 1,
+  "origin": "forge",
+  "revision": 2,
+  "group": "philosophie/epistemologie",
+  "alias": "connaissance",
+  "filename": "article-18b4f5d933e6965817dedc18.json",
+  "order": [
+    "article",
+    "history",
+    "versions"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "a2348a53a92834cd32924b432fd45d16144be7f5a73a244618365ccb0a5396f1",
+    "layout.json": "08e020322ecefce1411a776c3f2b8d910fd4c0a88850ab1137a9910df708805e",
+    "record.json": "e8f9bf0dab6c1f3d2d2127f9cac31cb08190c3c2e6bb66e5b76688b43676d794",
+    "revisions/1/record.json": "16535d228f156ceafa1feb362ba0afed7811a15857344e267b69158a010478ff"
+  }
+}

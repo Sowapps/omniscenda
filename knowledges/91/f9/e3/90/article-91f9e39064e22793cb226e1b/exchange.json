@@ -1,0 +1,21 @@
+{
+  "format": 1,
+  "origin": "forge",
+  "revision": 2,
+  "group": "philosophie/epistemologie",
+  "alias": "croyance",
+  "filename": "article-91f9e39064e22793cb226e1b.json",
+  "order": [
+    "article",
+    "history",
+    "versions"
+  ],
+  "status": "to-complete",
+  "files": {
+    "history.json": "37d3e80c7c1da069657844b393b040d7aecd40b418a6c22a035e2be9c39ab59a",
+    "layout.json": "2c66d91c9b4c25efebcc0b496df3834baa9ddefa747ece8502995d3505ba860a",
+    "record.json": "fb49066ae5aba802cfea13b08248c724b8bf63097799652096d7bc58e88a9715",
+    "revisions/1/record.json": "f4d954ac6fde8ff7a18f529c3dd05612ff7440a45bd8230878acf02f663d510e"
+  },
+  "reason": "short"
+}

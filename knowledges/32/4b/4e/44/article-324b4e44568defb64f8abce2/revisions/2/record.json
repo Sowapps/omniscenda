@@ -1,0 +1,155 @@
+{
+  "allowed": true,
+  "facts": [
+    {
+      "id": "measure",
+      "label": "Longueur totale",
+      "reason": "",
+      "refs": [
+        "source-9af76cdcc29acdcf4ddfb3e4"
+      ],
+      "status": "documented",
+      "value": "2 737 m"
+    }
+  ],
+  "id": "article-324b4e44568defb64f8abce2",
+  "kind": "subject",
+  "lang": "fr",
+  "lead": "Le pont du Golden Gate est un pont suspendu de San Francisco, en Californie. Il est ouvert à la circulation depuis mai 1937.",
+  "leadRefs": [
+    "source-9af76cdcc29acdcf4ddfb3e4",
+    "source-71b20bf3af12322afe45b81c"
+  ],
+  "policy": {
+    "attribution": "Pont du Golden Gate",
+    "export": false,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "relations": [],
+  "revision": 2,
+  "sections": [
+    {
+      "heading": "Construction",
+      "id": "sec-1",
+      "refs": [
+        "source-9af76cdcc29acdcf4ddfb3e4",
+        "source-71b20bf3af12322afe45b81c"
+      ],
+      "text": "Le chantier du pont a débuté en janvier 1933 et s’est achevé en avril 1937. Le pont a ouvert le mois suivant."
+    },
+    {
+      "heading": "Longueur et portée",
+      "id": "sec-2",
+      "refs": [
+        "source-9af76cdcc29acdcf4ddfb3e4",
+        "source-71b20bf3af12322afe45b81c"
+      ],
+      "text": "La longueur de 2 737 mètres se mesure entre les culées, accès compris. La travée principale, entre les deux tours, mesure 1 280 mètres. Cette portée décrit seulement la partie centrale de l’ouvrage."
+    },
+    {
+      "heading": "Du ferry à la route",
+      "id": "sec-3",
+      "refs": [
+        "source-40a0e5f65c21329135085860",
+        "source-0aa8ab21b852a76bfbf37aed",
+        "source-b0fd1b23214c77cf8dd9f229"
+      ],
+      "text": "Le Golden Gate Bridge District indique que l’ouverture du pont en mai 1937 a établi une liaison routière directe entre San Francisco et le comté de Marin. Les automobilistes pouvaient auparavant embarquer à Hyde Street Pier, à San Francisco, pour Sausalito. Southern Pacific–Golden Gate Ferries a suspendu cette liaison le 25 juillet 1938, après l’ouverture du pont."
+    },
+    {
+      "heading": "Trafic des ferries et du pont",
+      "id": "sec-4",
+      "refs": [
+        "source-40a0e5f65c21329135085860",
+        "source-0aa8ab21b852a76bfbf37aed",
+        "source-b0fd1b23214c77cf8dd9f229"
+      ],
+      "text": "Selon Loomis, qui cite le rapport du District de 1938–1939, le trafic mensuel moyen des ferries est passé d’environ 125 000 véhicules en mai 1937 à moins de 70 000 en juillet 1938. Dans son budget 2018–2019, le district recense 582 607 passages de véhicules sur le pont du 28 mai au 30 juin 1937, période partielle qui inclut tout le mois de juin, puis 3 326 521 de juillet 1937 à juin 1938 et 4 047 224 sur l’exercice suivant (+21,67 %). La part du trafic transférée des ferries au pont reste inconnue."
+    }
+  ],
+  "slug": "article-324b4e44568defb64f8abce2",
+  "sources": [
+    {
+      "edition": "Relevé documentaire du 21 décembre 2026",
+      "id": "source-9af76cdcc29acdcf4ddfb3e4",
+      "locator": "https://www.goldengate.org/bridge/history-research/statistics-data/design-construction-stats/ — Length, Width, Height, Weight du pont",
+      "policy": {
+        "attribution": "Golden Gate Bridge, Highway and Transportation District · Design & Construction Stats · Relevé documentaire du 21 décembre 2026",
+        "export": false,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Golden Gate Bridge, Highway and Transportation District · Design & Construction Stats · Relevé documentaire du 21 décembre 2026",
+      "url": ""
+    },
+    {
+      "edition": "Relevé documentaire du 21 décembre 2026",
+      "id": "source-71b20bf3af12322afe45b81c",
+      "locator": "https://www.nps.gov/places/000/how-long-is-the-golden-gate-bridge.htm — Transcription, ouverture et travée",
+      "policy": {
+        "attribution": "National Park Service · How Long is the Golden Gate Bridge? · Relevé documentaire du 21 décembre 2026",
+        "export": false,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "National Park Service · How Long is the Golden Gate Bridge? · Relevé documentaire du 21 décembre 2026",
+      "url": ""
+    },
+    {
+      "edition": "Relevé documentaire du 22 décembre 2026",
+      "id": "source-40a0e5f65c21329135085860",
+      "locator": "https://www.goldengate.org/bridge/history-research/moments-events/key-dates/ — Chronologie de 1868, de l’ouverture routière le 28 mai 1937 et du 25 juillet 1938",
+      "policy": {
+        "attribution": "Golden Gate Bridge District · Key Dates · Relevé documentaire du 22 décembre 2026",
+        "export": false,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Golden Gate Bridge District · Key Dates · Relevé documentaire du 22 décembre 2026",
+      "url": ""
+    },
+    {
+      "edition": "Relevé documentaire du 22 décembre 2026",
+      "id": "source-0aa8ab21b852a76bfbf37aed",
+      "locator": "https://www.goldengate.org/assets/1/6/loomis_dissertation_1958.pdf#page=205 — P. 193 (PDF p. 205), Loomis citant le rapport du District de 1938–1939",
+      "policy": {
+        "attribution": "Loomis · Historique du Golden Gate Bridge, 1958 · Relevé documentaire du 22 décembre 2026",
+        "export": false,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Loomis · Historique du Golden Gate Bridge, 1958 · Relevé documentaire du 22 décembre 2026",
+      "url": ""
+    },
+    {
+      "edition": "Relevé documentaire du 22 décembre 2026",
+      "id": "source-b0fd1b23214c77cf8dd9f229",
+      "locator": "https://www.goldengate.org/assets/1/24/budget-fy2018-2019.pdf#page=216 — Appendix I, p. 215, Traffic by Fiscal Year Since Bridge Opening",
+      "policy": {
+        "attribution": "Golden Gate Bridge District · Adopted budget FY 2018–2019 · Relevé documentaire du 22 décembre 2026",
+        "export": false,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Golden Gate Bridge District · Adopted budget FY 2018–2019 · Relevé documentaire du 22 décembre 2026",
+      "url": ""
+    }
+  ],
+  "title": "Pont du Golden Gate",
+  "type": "Pont",
+  "variants": {}
+}

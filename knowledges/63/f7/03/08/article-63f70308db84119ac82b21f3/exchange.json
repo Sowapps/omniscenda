@@ -1,0 +1,19 @@
+{
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "informatique/reseaux-informatiques",
+  "alias": "udp",
+  "filename": "article-63f70308db84119ac82b21f3.json",
+  "order": [
+    "article",
+    "history",
+    "versions"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "8bd9a4ca573d035a9c00b2ab069fca636f024f1648624514a6698accb5d68046",
+    "layout.json": "e684ad493cce4c4efbfa7d10e62e0825c2f9d5ab853860cfcb5f72cbbe1187f2",
+    "record.json": "24485981fafd9ecc5c1f9ba4b70b96927a8e844bbe9861416da572ccf253e82b"
+  }
+}

@@ -1,0 +1,231 @@
+{
+  "allowed": true,
+  "facts": [],
+  "id": "article-c2fc9bd4a5978d88583c3fd6",
+  "kind": "subject",
+  "lang": "fr",
+  "lead": "Un processus informatique est, en termes simples, un programme en cours d'exécution, accompagné des ressources dont il a besoin : une zone de mémoire, des accès à des fichiers ou à d'autres objets du système, une identité et des droits. Le programme est une suite d'instructions ; le processus est l'activité qui les exécute. C'est le système d'exploitation, le logiciel qui gère la machine, qui crée les processus, les suit et partage entre eux le temps de calcul. Il veille aussi à ce que les applications ne puissent pas lire la mémoire les unes des autres. Cette séparation permet de faire fonctionner plusieurs applications sur un appareil personnel, ou les processus de plusieurs utilisateurs sur une même machine. À l'intérieur d'un processus, le travail est effectué par un ou plusieurs fils d'exécution, appelés « threads » en anglais.",
+  "leadRefs": [
+    "source-c87c528adac5158991419f70",
+    "source-62e2abff726eefb4e450217b",
+    "source-b6c97c11446c07288a706386",
+    "source-1462a5e7bccc3625ef58e317"
+  ],
+  "policy": {
+    "attribution": "Processus informatique",
+    "export": true,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "relations": [],
+  "revision": 1,
+  "sections": [
+    {
+      "heading": "Ce que contient un processus",
+      "refs": [
+        "source-c87c528adac5158991419f70",
+        "source-1462a5e7bccc3625ef58e317",
+        "source-b6c97c11446c07288a706386"
+      ],
+      "text": "La documentation de Microsoft pour Windows énumère ce que possède chaque processus. On y trouve le code à exécuter et un espace d'adressage virtuel, c'est-à-dire l'ensemble des adresses de mémoire que le processus peut employer. S'y ajoutent des références vers les objets du système qu'il a ouverts, un contexte de sécurité, des variables d'environnement, une classe de priorité et un identifiant unique. Enfin, tout processus comporte au moins un fil d'exécution.\n\nLe système tient de son côté une fiche sur chaque processus. Des notes de cours de l'université Temple, aux États-Unis, la nomment « bloc de contrôle de processus ». Elle réunit les identifiants du processus, de son parent et de son utilisateur, le décompte des ressources consommées, son état et ses droits. Elle garde aussi le contenu des registres, ces petites mémoires internes du processeur. Elle contient ainsi les informations dont le système a besoin pour relancer un processus suspendu. Le programme et ses données, eux aussi nécessaires, sont distincts de cette fiche. Les fiches sont rangées dans une table que le noyau, partie centrale et privilégiée du système, consulte pour décider de la suite.\n\nUn processus ne se confond pas avec le programme qu'il exécute. Sous Unix, un processus qui vient d'être créé poursuit le même programme que son parent, puis peut en charger un autre. Un même programme peut donc être exécuté par plusieurs processus, et un même processus peut changer de programme."
+    },
+    {
+      "heading": "Processus et fils d'exécution",
+      "refs": [
+        "source-c87c528adac5158991419f70",
+        "source-f265c77cf0950bc0f34aa60b",
+        "source-62e2abff726eefb4e450217b"
+      ],
+      "text": "Sous Windows, ce n'est pas le processus lui-même qui reçoit du temps de processeur, mais ses fils d'exécution. Le processus fournit le cadre et les ressources ; le fil est l'entité que le système planifie. Chaque processus démarre avec un seul fil, dit principal, qui peut en créer d'autres.\n\nTous les fils d'un processus partagent son espace d'adressage et ses ressources. Chacun conserve toutefois un identifiant, une priorité et un contexte propres, ce dernier comprenant notamment des registres et une pile, zone de mémoire de travail. Ce partage distingue les fils des processus, dont les mémoires sont en principe séparées.\n\nLa présence de plusieurs fils complique la création d'un processus par copie d'un autre. Ce procédé est prévu par la norme POSIX, qui décrit une interface commune aux systèmes de type Unix. Selon elle, la copie ne contient que le fil ayant demandé l'opération. Si un autre fil détenait une ressource, par exemple un verrou, celle-ci risque de ne jamais être libérée dans la copie, puisque le fil chargé de le faire n'y existe pas."
+    },
+    {
+      "heading": "Naissance et fin d'un processus",
+      "refs": [
+        "source-1462a5e7bccc3625ef58e317",
+        "source-f265c77cf0950bc0f34aa60b",
+        "source-b6c97c11446c07288a706386",
+        "source-6830821f7fb55ecc256ba98c"
+      ],
+      "text": "Un processus est souvent créé par un autre : on parle de parent et d'enfant. Il peut aussi naître de l'ouverture d'une session ou du lancement d'un service.\n\nDans la norme POSIX, l'opération s'appelle « fork ». Elle produit un enfant qui est une copie du parent, à plusieurs exceptions près. L'enfant reçoit notamment un identifiant propre et n'hérite pas des verrous que le parent avait posés sur des fichiers au nom du processus. Les deux processus continuent ensuite à partir du même point du programme. La valeur renvoyée par l'opération leur permet de savoir lequel ils sont : zéro pour l'enfant, l'identifiant de l'enfant pour le parent. La création peut échouer ; le parent reçoit alors une valeur d'erreur et aucun enfant n'existe.\n\nPour lancer un programme différent, l'enfant fait ensuite appel à une seconde opération, « exec ». Dennis Ritchie, l'un des auteurs d'Unix, a commenté cette séparation dans un récit écrit une dizaine d'années après la naissance du système, en 1969. Selon lui, le modèle alors le plus courant consistait au contraire à indiquer dès la création le programme à exécuter.\n\nUn processus peut se terminer normalement, une fois son travail achevé, ou à la suite d'une erreur ou d'un dépassement de temps. Il peut aussi être arrêté de l'extérieur, par son parent ou par un opérateur."
+    },
+    {
+      "heading": "Partager le processeur",
+      "refs": [
+        "source-c87c528adac5158991419f70",
+        "source-f589af212ca93adcd6163d61",
+        "source-1462a5e7bccc3625ef58e317",
+        "source-62e2abff726eefb4e450217b"
+      ],
+      "text": "Les programmes ouverts sur un ordinateur semblent avancer tous ensemble. Windows obtient cet effet par le multitâche préemptif : le système peut interrompre un fil d'exécution pour en faire avancer un autre. L'exécution n'est réellement simultanée que si la machine offre plusieurs processeurs au système, dans la limite d'un fil par processeur. Une seule puce peut en offrir plusieurs, car elle peut contenir plusieurs cœurs, c'est-à-dire plusieurs unités de calcul. Chaque cœur compte alors, pour le système, comme un ou plusieurs processeurs.\n\nLes notes de cours de l'université Temple décrivent ce partage à l'échelle du processus, sans détailler le rôle des fils. Un processus prêt attend son tour dans une file. Une fois choisi, il s'exécute. Il est suspendu lorsqu'il doit attendre, par exemple la fin d'une lecture sur un disque ou l'échéance d'une minuterie, puis il redevient prêt. Il peut aussi être interrompu au profit d'un processus plus prioritaire. Ces notes posent en règle qu'un processus ne peut pas s'exécuter tant qu'un autre, de priorité supérieure, est prêt. Il s'agit d'un modèle d'enseignement, qui ne prouve pas que tous les systèmes suivent exactement cette règle.\n\nLe passage d'un processus à un autre s'appelle un changement de contexte. Le contenu des registres est mis en mémoire, afin que le processus interrompu puisse reprendre plus tard. Le système indique aussi au processeur la table d'adresses du processus suivant, ce qui lui donne accès à la mémoire de ce dernier."
+    },
+    {
+      "heading": "Des mémoires séparées",
+      "refs": [
+        "source-62e2abff726eefb4e450217b",
+        "source-32717419904e0884be2ce75a"
+      ],
+      "text": "L'isolement des processus repose sur une coopération entre le système et le processeur. Un processus n'emploie pas directement les adresses de la mémoire physique. Il utilise des adresses virtuelles, que le processeur traduit à l'aide de tables propres à chaque processus. Ces tables précisent également quelles zones peuvent être lues, modifiées ou exécutées. En principe, un processus ne peut donc désigner que les données de son propre espace. La partie de cet espace réservée au noyau ne lui est pas accessible en fonctionnement ordinaire.\n\nCette protection dépend du matériel, comme l'a montré l'attaque Meltdown. D'après l'article de ses découvreurs, elle exploite un effet secondaire de l'exécution dans le désordre, technique par laquelle un processeur prend de l'avance sur les instructions pour gagner du temps. Sur les machines touchées, un processus sans privilège pouvait lire la mémoire du noyau et, par ce biais, celle d'autres processus. Les auteurs l'ont fait fonctionner sur plusieurs générations de processeurs Intel, remontant au moins à 2010. Ils situent la cause dans le matériel et non dans un défaut logiciel.\n\nIls indiquent aussi une parade logicielle, nommée KAISER : retirer de l'espace des processus la quasi-totalité de la mémoire du noyau. Leurs essais n'ont plus constaté de fuite de cette mémoire avec cette protection. Au moment où ils écrivaient, elle devait être intégrée au noyau Linux, et une modification semblable avait été introduite dans une version de Windows. L'intégration à Linux a eu lieu depuis : la documentation actuelle du noyau présente cette protection, sous un autre nom, comme une contre-mesure aux attaques de ce type. Elle précise que la protection peut être désactivée au démarrage."
+    },
+    {
+      "heading": "Coopérer malgré l'isolement",
+      "refs": [
+        "source-1462a5e7bccc3625ef58e317",
+        "source-b6c97c11446c07288a706386",
+        "source-f265c77cf0950bc0f34aa60b",
+        "source-61aaa878e5b1ba16715f5a9b"
+      ],
+      "text": "Des processus séparés ont souvent besoin d'échanger des données. Le système offre pour cela des moyens dits de communication interprocessus. Il peut s'agir de messages envoyés d'un processus à l'autre ou d'une zone de mémoire volontairement partagée. Un parent et son enfant peuvent aussi garder l'accès aux mêmes fichiers ouverts.\n\nLe navigateur Chromium montre l'intérêt de cette organisation. D'après la documentation du projet, un processus principal gère l'interface, tandis que d'autres affichent le contenu des pages. Ils communiquent par messages. En général, un nouvel onglet s'ouvre dans un nouveau processus, mais plusieurs onglets peuvent en partager un. Si un processus d'affichage s'interrompt brutalement, les onglets concernés signalent la panne et peuvent être rechargés, sans que tout le navigateur s'arrête.\n\nLe découpage sert aussi la sécurité : les processus d'affichage n'ont qu'un accès restreint au réseau, aux fichiers et à l'écran. Un processus piraté dispose ainsi de moyens limités, sans que le risque disparaisse. Ces explications viennent des concepteurs du logiciel. Elles exposent des choix techniques, mais n'en mesurent pas l'efficacité."
+    },
+    {
+      "heading": "L'exemple des débuts d'Unix",
+      "refs": [
+        "source-b6c97c11446c07288a706386",
+        "source-6830821f7fb55ecc256ba98c"
+      ],
+      "text": "L'histoire d'Unix, né en 1969 et raconté une dizaine d'années plus tard par Dennis Ritchie, montre comment la gestion des processus s'est transformée dans un système précis. La toute première version fonctionnait sur un ordinateur PDP-7. Elle ne comptait que deux processus, un pour chacun des deux terminaux reliés à la machine. Un seul programme se trouvait en mémoire à la fois, et les processus étaient transférés tour à tour entre la mémoire et le disque. Il n'existait encore aucune opération pour créer un processus.\n\nLe mécanisme que Ritchie qualifie de moderne fut conçu et mis en place en deux jours environ, alors que cette version était déjà en service. Sur cette machine, l'opération « fork » ne demanda que 27 lignes de code en langage assembleur, très proche des instructions du processeur, sans compter les changements nécessaires ailleurs. Ritchie juge vraisemblable que la séparation entre « fork » et « exec » tienne surtout à cette facilité de réalisation. Il précise qu'elle n'était pas propre à Unix : le système à temps partagé de Berkeley, bien connu de son collègue Ken Thompson, la pratiquait déjà.\n\nLa nouveauté eut des effets concrets. Il devint très simple de lancer une commande en arrière-plan, ou d'utiliser l'interpréteur de commandes, le programme qui lit les ordres de l'utilisateur, comme une commande ordinaire.\n\nCe récit ne fait pas d'Unix l'inventeur des processus : Ritchie compare son organisation initiale, avec un processus par terminal, à celle d'autres systèmes comme CTSS et Multics. Son témoignage ne permet pas de dire qui a introduit la notion de processus, ni à quelle date."
+    }
+  ],
+  "slug": "article-c2fc9bd4a5978d88583c3fd6",
+  "sources": [
+    {
+      "edition": "web-d27e8e2660948255 · 2026-12-26 · 7f2e31d671da2b1c3b2f961f410b7503ac796a8f337b2c25bb7cf30c60afdb37",
+      "id": "source-c87c528adac5158991419f70",
+      "locator": "https://learn.microsoft.com/en-us/windows/win32/procthread/about-processes-and-threads",
+      "policy": {
+        "attribution": "About Processes and Threads - Win32 apps | Microsoft Learn · web-d27e8e2660948255 · 2026-12-26 · 7f2e31d671da2b1c3b2f961f410b7503ac796a8f337b2c25bb7cf30c60afdb37",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "About Processes and Threads - Win32 apps | Microsoft Learn · web-d27e8e2660948255 · 2026-12-26 · 7f2e31d671da2b1c3b2f961f410b7503ac796a8f337b2c25bb7cf30c60afdb37",
+      "url": ""
+    },
+    {
+      "edition": "web-92af62b5da2a762c · 2026-12-26 · fd3a667523089db1ad66973ca02577a9c0a5c8e767ce87f2c16c497655927765",
+      "id": "source-62e2abff726eefb4e450217b",
+      "locator": "https://ar5iv.labs.arxiv.org/html/1801.01207",
+      "policy": {
+        "attribution": "[1801.01207] Meltdown · web-92af62b5da2a762c · 2026-12-26 · fd3a667523089db1ad66973ca02577a9c0a5c8e767ce87f2c16c497655927765",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "[1801.01207] Meltdown · web-92af62b5da2a762c · 2026-12-26 · fd3a667523089db1ad66973ca02577a9c0a5c8e767ce87f2c16c497655927765",
+      "url": ""
+    },
+    {
+      "edition": "web-46f87c4233fda97a · 2026-12-26 · 0720143a80d59d468461c5cbc0bc1e5fdc4fa9ffa35c88a7c87f5da72c3905ee",
+      "id": "source-b6c97c11446c07288a706386",
+      "locator": "https://pdos.csail.mit.edu/6.828/2005/readings/ritchie79evolution.html",
+      "policy": {
+        "attribution": "Early Unix history and evolution · web-46f87c4233fda97a · 2026-12-26 · 0720143a80d59d468461c5cbc0bc1e5fdc4fa9ffa35c88a7c87f5da72c3905ee",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Early Unix history and evolution · web-46f87c4233fda97a · 2026-12-26 · 0720143a80d59d468461c5cbc0bc1e5fdc4fa9ffa35c88a7c87f5da72c3905ee",
+      "url": ""
+    },
+    {
+      "edition": "web-1e0c26509ca06e85 · 2026-12-26 · 10ecbd5bfe6f40e8b991d3237de37c50f1c0ad2f92bce8538694787e0c58de5a",
+      "id": "source-1462a5e7bccc3625ef58e317",
+      "locator": "https://cis.temple.edu/~ingargio/old/cis307f95/readings/process.html",
+      "policy": {
+        "attribution": "CIS 307: Processes · web-1e0c26509ca06e85 · 2026-12-26 · 10ecbd5bfe6f40e8b991d3237de37c50f1c0ad2f92bce8538694787e0c58de5a",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "CIS 307: Processes · web-1e0c26509ca06e85 · 2026-12-26 · 10ecbd5bfe6f40e8b991d3237de37c50f1c0ad2f92bce8538694787e0c58de5a",
+      "url": ""
+    },
+    {
+      "edition": "web-59afa4d8d6f8d82b · 2026-12-26 · ab97739ed39e8a21f7304a03d5efd039fc601d5744f5f6ac0e93d9ddd96a41c1",
+      "id": "source-f265c77cf0950bc0f34aa60b",
+      "locator": "https://pubs.opengroup.org/onlinepubs/9799919799/functions/fork.html",
+      "policy": {
+        "attribution": "fork · web-59afa4d8d6f8d82b · 2026-12-26 · ab97739ed39e8a21f7304a03d5efd039fc601d5744f5f6ac0e93d9ddd96a41c1",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "fork · web-59afa4d8d6f8d82b · 2026-12-26 · ab97739ed39e8a21f7304a03d5efd039fc601d5744f5f6ac0e93d9ddd96a41c1",
+      "url": ""
+    },
+    {
+      "edition": "web-615078585de4999a · 2026-12-26 · 9877383390d6d77b472afbaad0d6b69880548b290f010e3c7aaa1a78ea2946d7",
+      "id": "source-6830821f7fb55ecc256ba98c",
+      "locator": "https://www.nokia.com/bell-labs/about/dennis-m-ritchie/hist.html",
+      "policy": {
+        "attribution": "Early Unix history and evolution · web-615078585de4999a · 2026-12-26 · 9877383390d6d77b472afbaad0d6b69880548b290f010e3c7aaa1a78ea2946d7",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Early Unix history and evolution · web-615078585de4999a · 2026-12-26 · 9877383390d6d77b472afbaad0d6b69880548b290f010e3c7aaa1a78ea2946d7",
+      "url": ""
+    },
+    {
+      "edition": "web-8b86cfa55ea4580b · 2026-12-26 · 731c952d2f48fb7d61ce5bf0f2b217f6c9a8b91ba7bd58d6d087be2a905e2be7",
+      "id": "source-f589af212ca93adcd6163d61",
+      "locator": "https://learn.microsoft.com/en-us/windows/win32/procthread/processor-groups",
+      "policy": {
+        "attribution": "Processor Groups - Win32 apps | Microsoft Learn · web-8b86cfa55ea4580b · 2026-12-26 · 731c952d2f48fb7d61ce5bf0f2b217f6c9a8b91ba7bd58d6d087be2a905e2be7",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Processor Groups - Win32 apps | Microsoft Learn · web-8b86cfa55ea4580b · 2026-12-26 · 731c952d2f48fb7d61ce5bf0f2b217f6c9a8b91ba7bd58d6d087be2a905e2be7",
+      "url": ""
+    },
+    {
+      "edition": "web-5f8ee92a0b42bdd5 · 2026-12-26 · ef8b0c076c9554dfa36901bca7399bc1a0f86ded6a3b862dcd60f411b63425a6",
+      "id": "source-32717419904e0884be2ce75a",
+      "locator": "https://www.kernel.org/doc/html/latest/arch/x86/pti.html",
+      "policy": {
+        "attribution": "23. Page Table Isolation (PTI) — The Linux Kernel documentation · web-5f8ee92a0b42bdd5 · 2026-12-26 · ef8b0c076c9554dfa36901bca7399bc1a0f86ded6a3b862dcd60f411b63425a6",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "23. Page Table Isolation (PTI) — The Linux Kernel documentation · web-5f8ee92a0b42bdd5 · 2026-12-26 · ef8b0c076c9554dfa36901bca7399bc1a0f86ded6a3b862dcd60f411b63425a6",
+      "url": ""
+    },
+    {
+      "edition": "web-76b163b9f0b2aa27 · 2026-12-26 · aa70b29596ad4a8e2df3c8405f3efe569e1e710e8dc67e47d02eb7e419f6966d",
+      "id": "source-61aaa878e5b1ba16715f5a9b",
+      "locator": "https://www.chromium.org/developers/design-documents/multi-process-architecture/?curius=1637",
+      "policy": {
+        "attribution": "Multi-process Architecture · web-76b163b9f0b2aa27 · 2026-12-26 · aa70b29596ad4a8e2df3c8405f3efe569e1e710e8dc67e47d02eb7e419f6966d",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Multi-process Architecture · web-76b163b9f0b2aa27 · 2026-12-26 · aa70b29596ad4a8e2df3c8405f3efe569e1e710e8dc67e47d02eb7e419f6966d",
+      "url": ""
+    }
+  ],
+  "title": "Processus informatique",
+  "type": "Article"
+}

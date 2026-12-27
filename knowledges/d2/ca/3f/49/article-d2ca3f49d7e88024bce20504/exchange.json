@@ -1,0 +1,20 @@
+{
+  "format": 1,
+  "origin": "forge",
+  "revision": 2,
+  "group": "histoire/actes-juridiques",
+  "alias": "treizieme-amendement-a-la-constitution-des-etats-unis-ratifie-en-1865",
+  "filename": "treizieme-amendement-a-la-constitution-des-etats-unis-ratifie-en-1865.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "e7ea41fee3f454696dd94cc5ef81ea61cad96ef5586c8cf533c283aa5c96e836",
+    "layout.json": "16c240eca4a94bf478061c86324839e8f456fbbd40bff189589e1f3c28b040ec",
+    "record.json": "3f3af2a6b817ae76ce9409305aae8f593c2b2b2b8d5180ffbc4b5fedff29b11f",
+    "revisions/1/record.json": "35dfa7e8ff8ce440f5ba8436e7a730e7b7be20d736287654b0d1674096895c7d"
+  }
+}

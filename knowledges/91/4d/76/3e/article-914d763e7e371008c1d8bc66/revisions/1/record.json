@@ -1,0 +1,100 @@
+{
+  "allowed": true,
+  "facts": [
+    {
+      "id": "measure",
+      "label": "Rayon moyen volumétrique",
+      "reason": "",
+      "refs": [
+        "source-f863390c5f2683cae95fc5a3"
+      ],
+      "status": "documented",
+      "value": "1 737,4 km"
+    }
+  ],
+  "id": "article-914d763e7e371008c1d8bc66",
+  "kind": "subject",
+  "lang": "fr",
+  "lead": "La Lune est l’unique satellite naturel de la Terre. Sa surface rocheuse porte les traces d’impacts d’astéroïdes, de météorites et de comètes.",
+  "leadRefs": [
+    "source-f863390c5f2683cae95fc5a3",
+    "source-28ada79a77ca282e5426720c"
+  ],
+  "policy": {
+    "attribution": "Lune",
+    "export": false,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "relations": [
+    {
+      "kind": "related_to",
+      "label": "Terre",
+      "refs": [
+        "source-f863390c5f2683cae95fc5a3",
+        "source-28ada79a77ca282e5426720c"
+      ],
+      "target": "article-73f6587bf3db0c986127be53"
+    }
+  ],
+  "revision": 1,
+  "sections": [
+    {
+      "heading": "Dimensions",
+      "id": "sec-1",
+      "refs": [
+        "source-f863390c5f2683cae95fc5a3",
+        "source-28ada79a77ca282e5426720c"
+      ],
+      "text": "Le rayon moyen volumétrique de la Lune vaut environ 27 % de celui de la Terre. Il correspond au rayon d’une sphère de même volume, tandis que le rayon équatorial lunaire, mesuré dans le plan de l’équateur, est de 1 738,1 km."
+    },
+    {
+      "heading": "Rotation et phases",
+      "id": "sec-2",
+      "refs": [
+        "source-f863390c5f2683cae95fc5a3",
+        "source-28ada79a77ca282e5426720c"
+      ],
+      "text": "La Lune tourne sur elle-même en autant de temps qu’elle met à faire le tour de la Terre. Cette rotation synchrone maintient sensiblement le même hémisphère orienté vers la Terre. Les phases résultent du changement de la portion éclairée par le Soleil que l’on voit depuis la Terre."
+    }
+  ],
+  "slug": "article-914d763e7e371008c1d8bc66",
+  "sources": [
+    {
+      "edition": "Relevé documentaire du 21 décembre 2026",
+      "id": "source-f863390c5f2683cae95fc5a3",
+      "locator": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/moonfact.html — Moon/Earth Comparison → Bulk parameters, lignes Volumetric mean radius et Equatorial radius",
+      "policy": {
+        "attribution": "NASA NSSDC, Moon Fact Sheet · Relevé documentaire du 21 décembre 2026",
+        "export": false,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "NASA NSSDC, Moon Fact Sheet · Relevé documentaire du 21 décembre 2026",
+      "url": ""
+    },
+    {
+      "edition": "Relevé documentaire du 21 décembre 2026",
+      "id": "source-28ada79a77ca282e5426720c",
+      "locator": "https://science.nasa.gov/moon/facts/ — 10 things, passages sur le satellite et la surface rocheuse / Orbit and Rotation",
+      "policy": {
+        "attribution": "NASA Science, Moon Facts · Relevé documentaire du 21 décembre 2026",
+        "export": false,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "NASA Science, Moon Facts · Relevé documentaire du 21 décembre 2026",
+      "url": ""
+    }
+  ],
+  "title": "Lune",
+  "type": "Satellite naturel",
+  "variants": {}
+}

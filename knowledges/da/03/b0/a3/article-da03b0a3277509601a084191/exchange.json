@@ -1,0 +1,20 @@
+{
+  "format": 1,
+  "origin": "forge",
+  "revision": 2,
+  "group": "architecture/tunnels",
+  "alias": "tunnel-de-zion-mount-carmel",
+  "filename": "tunnel-de-zion-mount-carmel.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "82126505199eb32518fd5b835c8cb4872f4f647319679ee2c530356935eaf829",
+    "layout.json": "4b784a2668910ecb6ab8a15247a1ecde76d7537b274053165f021d1211aeb459",
+    "record.json": "bb7c3cefc4364c94b9afb9648f3df56a2f07048636325c2be97dc7586f779c19",
+    "revisions/1/record.json": "669fa18f205e72f2754adfb84e5168971084b339f41230d23fcb1b54135b002e"
+  }
+}

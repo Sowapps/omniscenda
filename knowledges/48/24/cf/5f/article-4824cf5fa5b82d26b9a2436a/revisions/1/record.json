@@ -1,0 +1,108 @@
+{
+  "allowed": true,
+  "facts": [
+    {
+      "id": "measure",
+      "label": "Précision indicative de la déclinaison calculée par la NOAA",
+      "reason": "",
+      "refs": [
+        "source-6318bb2405b3ce077bc5410f"
+      ],
+      "status": "documented",
+      "value": "Environ 0,5 degré"
+    }
+  ],
+  "id": "article-4824cf5fa5b82d26b9a2436a",
+  "kind": "subject",
+  "lang": "fr",
+  "lead": "Une boussole magnétique s’aligne sur la composante horizontale du champ magnétique local. Elle indique une direction par rapport au nord magnétique. Le cap devient moins fiable lorsque cette composante est très faible.",
+  "leadRefs": [
+    "source-6318bb2405b3ce077bc5410f",
+    "source-e227bffb45b83c7db04f327a",
+    "source-7140e461f9a1dcc5b6fa6df9"
+  ],
+  "policy": {
+    "attribution": "Boussole",
+    "export": false,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "relations": [],
+  "revision": 1,
+  "sections": [
+    {
+      "heading": "Correction vers le nord géographique",
+      "id": "sec-1",
+      "refs": [
+        "source-6318bb2405b3ce077bc5410f",
+        "source-e227bffb45b83c7db04f327a",
+        "source-7140e461f9a1dcc5b6fa6df9"
+      ],
+      "text": "La déclinaison est l’angle entre le nord magnétique et le nord géographique. Elle varie selon le lieu et la date. Elle est positive vers l’est et négative vers l’ouest. La NOAA donne une précision indicative d’environ 0,5 degré pour son calcul."
+    },
+    {
+      "heading": "Précision de l’instrument",
+      "id": "sec-2",
+      "refs": [
+        "source-6318bb2405b3ce077bc5410f",
+        "source-e227bffb45b83c7db04f327a",
+        "source-7140e461f9a1dcc5b6fa6df9"
+      ],
+      "text": "Pour la boussole A-10 NH, Suunto annonce une précision de 2,5 degrés. Cette valeur caractérise ce modèle, tandis que celle de la NOAA s’applique à la déclinaison calculée."
+    }
+  ],
+  "slug": "article-4824cf5fa5b82d26b9a2436a",
+  "sources": [
+    {
+      "edition": "Relevé documentaire du 21 décembre 2026",
+      "id": "source-6318bb2405b3ce077bc5410f",
+      "locator": "https://www.ngdc.noaa.gov/geomag/calculators/help/declinationHelp.html — Accuracy and low horizontal field warnings",
+      "policy": {
+        "attribution": "NOAA NCEI · Magnetic Declination Calculator Help · Relevé documentaire du 21 décembre 2026",
+        "export": false,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "NOAA NCEI · Magnetic Declination Calculator Help · Relevé documentaire du 21 décembre 2026",
+      "url": ""
+    },
+    {
+      "edition": "Relevé documentaire du 21 décembre 2026",
+      "id": "source-e227bffb45b83c7db04f327a",
+      "locator": "https://www.ncei.noaa.gov/products/magnetic-declination — Definition and compass orientation",
+      "policy": {
+        "attribution": "NOAA NCEI · Magnetic Declination · Relevé documentaire du 21 décembre 2026",
+        "export": false,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "NOAA NCEI · Magnetic Declination · Relevé documentaire du 21 décembre 2026",
+      "url": ""
+    },
+    {
+      "edition": "Relevé documentaire du 21 décembre 2026",
+      "id": "source-7140e461f9a1dcc5b6fa6df9",
+      "locator": "https://www.suunto.com/Products/Compasses/Suunto-A-10/Suunto-A-10-NH-Compass/ — Specifications, compass accuracy",
+      "policy": {
+        "attribution": "Suunto · A-10 NH · Relevé documentaire du 21 décembre 2026",
+        "export": false,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Suunto · A-10 NH · Relevé documentaire du 21 décembre 2026",
+      "url": ""
+    }
+  ],
+  "title": "Boussole",
+  "type": "Instrument de mesure",
+  "variants": {}
+}

@@ -1,0 +1,19 @@
+{
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "intelligence-artificielle/modeles",
+  "alias": "reseau-de-neurones-artificiels",
+  "filename": "article-933e9996a6e12a6193563628.json",
+  "order": [
+    "article",
+    "history",
+    "versions"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "5044f87e9b9d9c12b9509ba6e143552e1164ab5dc57344b06f3374d61446095f",
+    "layout.json": "d9db8f4a55f1d49d01098eb06d9b40f59a1fcf05d1d39ae563a67f40ffc3c026",
+    "record.json": "4ad9066f430a54429460a2de03ef9259be55de1f04753b089fd25f8f28bb010e"
+  }
+}

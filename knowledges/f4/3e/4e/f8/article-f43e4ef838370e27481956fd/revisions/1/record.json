@@ -1,0 +1,72 @@
+{
+  "allowed": true,
+  "facts": [
+    {
+      "id": "measure",
+      "label": "Unité de l’écart type",
+      "reason": "",
+      "refs": [
+        "source-bf8d8b321d0e2e7f44635592"
+      ],
+      "status": "documented",
+      "value": "Celle des observations"
+    }
+  ],
+  "id": "article-f43e4ef838370e27481956fd",
+  "kind": "subject",
+  "lang": "fr",
+  "lead": "L’écart type est la racine carrée de la variance. Il résume les écarts à la moyenne et s’exprime dans la même unité que les observations.",
+  "leadRefs": [
+    "source-bf8d8b321d0e2e7f44635592"
+  ],
+  "policy": {
+    "attribution": "Écart type",
+    "export": false,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "relations": [],
+  "revision": 1,
+  "sections": [
+    {
+      "heading": "Mesurer la dispersion",
+      "id": "sec-1",
+      "refs": [
+        "source-bf8d8b321d0e2e7f44635592"
+      ],
+      "text": "Dans le calcul usuel sur un échantillon de n observations, où n est supérieur à un, on additionne les carrés des écarts à la moyenne de l’échantillon, puis on divise par n moins un avant de prendre la racine carrée."
+    },
+    {
+      "heading": "Peser les grands écarts",
+      "id": "sec-2",
+      "refs": [
+        "source-bf8d8b321d0e2e7f44635592"
+      ],
+      "text": "Le passage au carré donne beaucoup de poids aux grands écarts. Avec une distribution à queues lourdes, l’écart type peut alors donner une impression trompeuse de l’étalement central. Un indicateur plus résistant, comme l’écart interquartile, peut être nécessaire."
+    }
+  ],
+  "slug": "article-f43e4ef838370e27481956fd",
+  "sources": [
+    {
+      "edition": "Relevé documentaire du 22 décembre 2026",
+      "id": "source-bf8d8b321d0e2e7f44635592",
+      "locator": "https://www.itl.nist.gov/div898/handbook/eda/section3/eda356.htm — Variance, standard deviation et distributions à queues lourdes",
+      "policy": {
+        "attribution": "NIST · Measures of Scale · Relevé documentaire du 22 décembre 2026",
+        "export": false,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "NIST · Measures of Scale · Relevé documentaire du 22 décembre 2026",
+      "url": ""
+    }
+  ],
+  "title": "Écart type",
+  "type": "Notion statistique",
+  "variants": {}
+}

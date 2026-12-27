@@ -1,0 +1,72 @@
+{
+  "allowed": true,
+  "facts": [
+    {
+      "id": "measure",
+      "label": "Compression de l’image PNG",
+      "reason": "",
+      "refs": [
+        "source-902be7056096b52525f43cdc"
+      ],
+      "status": "documented",
+      "value": "Sans perte"
+    }
+  ],
+  "id": "article-e09e438f6065c1da0bfde11d",
+  "kind": "subject",
+  "lang": "fr",
+  "lead": "PNG représente une image par une grille de pixels. Sa compression est sans perte, ce qui permet de retrouver les valeurs codées des pixels après décompression.",
+  "leadRefs": [
+    "source-902be7056096b52525f43cdc"
+  ],
+  "policy": {
+    "attribution": "PNG",
+    "export": false,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "relations": [],
+  "revision": 1,
+  "sections": [
+    {
+      "heading": "Couleurs et opacité",
+      "id": "sec-1",
+      "refs": [
+        "source-902be7056096b52525f43cdc"
+      ],
+      "text": "Les pixels peuvent renvoyer à des couleurs dans une palette, prendre des niveaux de gris ou être décrits en couleurs vraies. Un canal alpha facultatif peut préciser leur opacité."
+    },
+    {
+      "heading": "Limites à l’agrandissement",
+      "id": "sec-2",
+      "refs": [
+        "source-902be7056096b52525f43cdc"
+      ],
+      "text": "La grille conserve les valeurs de l’image à sa résolution d’origine. Elle ne décrit pas la géométrie des contours. Agrandir l’image ne fait donc apparaître aucun détail supplémentaire dans les données enregistrées."
+    }
+  ],
+  "slug": "article-e09e438f6065c1da0bfde11d",
+  "sources": [
+    {
+      "edition": "Relevé documentaire du 21 décembre 2026",
+      "id": "source-902be7056096b52525f43cdc",
+      "locator": "https://www.w3.org/TR/REC-png-multi.html — Abstract, Introduction, Data representation",
+      "policy": {
+        "attribution": "W3C · PNG Specification · Relevé documentaire du 21 décembre 2026",
+        "export": false,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "W3C · PNG Specification · Relevé documentaire du 21 décembre 2026",
+      "url": ""
+    }
+  ],
+  "title": "PNG",
+  "type": "Format d’image matricielle",
+  "variants": {}
+}

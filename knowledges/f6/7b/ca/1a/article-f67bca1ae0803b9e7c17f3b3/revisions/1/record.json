@@ -1,0 +1,72 @@
+{
+  "allowed": true,
+  "facts": [
+    {
+      "id": "measure",
+      "label": "Résolution angulaire à 2 µm",
+      "reason": "",
+      "refs": [
+        "source-16acb5d204c315197fa7d570"
+      ],
+      "status": "documented",
+      "value": "Légèrement meilleure que 0,1 seconde d’arc"
+    }
+  ],
+  "id": "article-f67bca1ae0803b9e7c17f3b3",
+  "kind": "subject",
+  "lang": "fr",
+  "lead": "Le télescope spatial James-Webb observe des sources lointaines dans l’infrarouge proche et moyen. Ses caméras en produisent des images et ses spectrographes, dont NIRSpec, décomposent leur lumière.",
+  "leadRefs": [
+    "source-16acb5d204c315197fa7d570"
+  ],
+  "policy": {
+    "attribution": "Télescope spatial James-Webb",
+    "export": false,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "relations": [],
+  "revision": 1,
+  "sections": [
+    {
+      "heading": "Résolution à 2 µm",
+      "id": "sec-1",
+      "refs": [
+        "source-16acb5d204c315197fa7d570"
+      ],
+      "text": "À une longueur d’onde de 2 micromètres, la résolution angulaire de Webb est légèrement meilleure que 0,1 seconde d’arc. Cette valeur indique la finesse des détails angulaires qu’il peut distinguer à cette longueur d’onde."
+    },
+    {
+      "heading": "Décalage spectral",
+      "id": "sec-2",
+      "refs": [
+        "source-16acb5d204c315197fa7d570"
+      ],
+      "text": "L’expansion de l’Univers décale la lumière émise dans le visible ou l’ultraviolet vers des longueurs d’onde plus grandes. Les spectres permettent de mesurer ce décalage."
+    }
+  ],
+  "slug": "article-f67bca1ae0803b9e7c17f3b3",
+  "sources": [
+    {
+      "edition": "Relevé documentaire du 21 décembre 2026",
+      "id": "source-16acb5d204c315197fa7d570",
+      "locator": "https://science.nasa.gov/mission/webb/faqs-full/ — Angular resolution, redshift and scientific instruments",
+      "policy": {
+        "attribution": "NASA · Webb FAQs · Relevé documentaire du 21 décembre 2026",
+        "export": false,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "NASA · Webb FAQs · Relevé documentaire du 21 décembre 2026",
+      "url": ""
+    }
+  ],
+  "title": "Télescope spatial James-Webb",
+  "type": "Télescope spatial",
+  "variants": {}
+}

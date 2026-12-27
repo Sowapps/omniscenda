@@ -1,0 +1,20 @@
+{
+  "format": 1,
+  "origin": "forge",
+  "revision": 2,
+  "group": "techniques/mecanismes",
+  "alias": "contrepoids",
+  "filename": "article-4965a7d8cf9ffb7b0f184431.json",
+  "order": [
+    "article",
+    "history",
+    "versions"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "45a1320240d058a6063901ad0ea7ed3b4c7b8fb35bb4fde992574a6e544c899f",
+    "layout.json": "55770aa1b58967c26b29bb7eac4b5068624b73a4764e6a3c6a6b69b3141c9d23",
+    "record.json": "b9af4a27b2d94861b16bc9af6e0063decab006dc79bf94762abd7f4bc52c6606",
+    "revisions/1/record.json": "bf28c7f3cc5f4c81429f3617d542f5ee514e287d9c1e5a45af6d9cae541863ed"
+  }
+}

@@ -1,0 +1,193 @@
+{
+  "allowed": true,
+  "facts": [],
+  "id": "article-4bffb4216ad46df4f594d8eb",
+  "kind": "subject",
+  "lang": "fr",
+  "lead": "GenBank est une base de données publique qui rassemble des séquences génétiques, c'est-à-dire l'ordre dans lequel se succèdent les nucléotides, ou « bases », de l'ADN et de l'ARN. Chaque séquence y est accompagnée d'annotations qui la décrivent. La base est gérée aux États-Unis par le Centre national d'information sur les biotechnologies (NCBI), rattaché à la Bibliothèque nationale de médecine et aux Instituts nationaux de la santé (NIH), à Bethesda, dans le Maryland. Ouverte en 1982, elle est alimentée par les laboratoires et les grands projets de séquençage. Elle échange chaque jour ses données avec deux partenaires, l'un au Japon, l'autre en Europe. Selon le décompte de la version 271.0, d'avril 2026, repris par l'encyclopédie Wikipédia, elle contenait 53,90 billions de bases, soit près de cinquante-quatre mille milliards, réparties en 6,27 milliards d'enregistrements. Ses données sont consultables librement, mais leur qualité dépend en grande partie de ceux qui les déposent.",
+  "leadRefs": [
+    "source-4e53a54189eeef3065bdb26b",
+    "source-211f8abd7fe602af324061b9",
+    "source-57c0819fa5ebfd3ffffa6306",
+    "source-1f5804e087ef8c7657dd6a83"
+  ],
+  "policy": {
+    "attribution": "GenBank",
+    "export": true,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "relations": [],
+  "revision": 1,
+  "sections": [
+    {
+      "heading": "Ce que contient la base",
+      "refs": [
+        "source-4e53a54189eeef3065bdb26b",
+        "source-57c0819fa5ebfd3ffffa6306",
+        "source-211f8abd7fe602af324061b9",
+        "source-123ebf7b69f9a451a6b7bece"
+      ],
+      "text": "Le NCBI présente GenBank comme une collection annotée de toutes les séquences d'ADN accessibles au public. Un enregistrement associe la séquence à des informations sur son origine et, le cas échéant, sur ses éléments remarquables, par exemple un gène. La base donne aussi la traduction des séquences en protéines, c'est-à-dire la chaîne d'acides aminés qui leur correspond.\n\nChaque séquence déposée reçoit un numéro d'accession, un identifiant unique et permanent. C'est lui que les chercheurs citent dans leurs articles, ce qui permet au lecteur de retrouver exactement les données utilisées. D'autres fiches décrivent le projet de recherche et l'échantillon biologique dont provient la séquence.\n\nGenBank ne conserve pas tout au même endroit. Les données brutes des séquenceurs récents, faites de lectures non encore assemblées, sont stockées dans des archives distinctes. Il ne faut pas non plus confondre GenBank avec RefSeq, une autre collection du NCBI : les génomes assemblés sont déposés dans GenBank, et ceux de meilleure qualité sont repris dans RefSeq après un filtrage plus strict."
+    },
+    {
+      "heading": "Des origines à Los Alamos",
+      "refs": [
+        "source-57c0819fa5ebfd3ffffa6306",
+        "source-3f7d9e8ba663131b63ef00ea"
+      ],
+      "text": "D'après la notice que Wikipédia consacre à GenBank, la base prolonge une collection de séquences constituée en 1979 au Laboratoire national de Los Alamos par Walter Goad, du groupe de biologie théorique et de biophysique, et ses collègues. Ce travail a abouti en 1982 à la création de la base publique. Le financement venait des NIH, de la Fondation nationale pour la science, du département de l'Énergie et du département de la Défense. Le laboratoire collaborait avec l'entreprise Bolt, Beranek and Newman.\n\nToujours selon cette notice, plus de 2 000 séquences avaient été réunies à la fin de 1983. Une description publiée en 1985 faisait état de plus de cinq millions de bases, réparties en environ 6 000 entrées.\n\nÀ la fin des années 1980 et au début des années 1990, la responsabilité de GenBank est passée de Los Alamos au NCBI, alors nouvellement créé. Le NCBI indique l'avoir prise en octobre 1992. Selon Wikipédia, le transfert s'est fait par étapes : les équipes du laboratoire et celles de la Bibliothèque nationale de médecine ont d'abord contribué ensemble, puis le NCBI a assuré toute la gestion."
+    },
+    {
+      "heading": "Le dépôt des séquences",
+      "refs": [
+        "source-4e53a54189eeef3065bdb26b",
+        "source-57c0819fa5ebfd3ffffa6306",
+        "source-211f8abd7fe602af324061b9"
+      ],
+      "text": "La principale source de nouvelles données est le dépôt direct, notamment par les chercheurs. Il se fait sur le portail de soumission du NCBI, qui guide l'utilisateur, ou au moyen de programmes adaptés aux envois automatisés. Les données passent ensuite par des contrôles automatiques et manuels avant d'être rendues publiques.\n\nCe dépôt est lié à la publication scientifique. Dans la grande majorité des revues de sciences de la vie et de médecine, un article fondé sur des séquences doit indiquer leurs numéros d'accession. Un auteur qui craint d'être devancé peut demander que ses données restent confidentielles jusqu'à une date fixée. Elles sont toutefois diffusées plus tôt si la séquence ou son numéro d'accession paraît avant cette date.\n\nLe déposant reste propriétaire de ses données et conserve le droit de les mettre à jour. Les mises à jour ne sont acceptées que de lui, ce qui permet de savoir à qui attribuer le travail. Les enregistrements ont vocation à rester accessibles en permanence, comme partie des archives de la science. Le NCBI précise cependant que des données peuvent, en de rares occasions, être retirées de la consultation publique."
+    },
+    {
+      "heading": "Un réseau de trois archives",
+      "refs": [
+        "source-211f8abd7fe602af324061b9",
+        "source-1f5804e087ef8c7657dd6a83"
+      ],
+      "text": "GenBank forme avec deux autres archives la Collaboration internationale des bases de données de séquences nucléotidiques, connue sous le sigle anglais INSDC. Ses partenaires sont la Banque de données d'ADN du Japon (DDBJ), à l'Institut national de génétique de Mishima, et l'Archive européenne des nucléotides (ENA), à l'Institut européen de bio-informatique, au Royaume-Uni.\n\nGrâce à l'échange quotidien, les trois centres conservent la même information. Un chercheur n'a donc pas à déposer sa séquence dans chacun d'eux. Cette copie en plusieurs lieux protège aussi les données en cas de panne grave ou de catastrophe. Les partenaires se réunissent chaque année pour maintenir des formats et un vocabulaire communs, mais chacun conçoit ses propres outils et présente le contenu à sa façon.\n\nLe volume total de la collaboration dépasse de loin celui des séquences assemblées. En 2020, il excédait 9 pétaoctets, soit neuf millions de milliards d'octets, l'octet étant l'unité qui sert à mesurer la taille des données informatiques. Il avait été multiplié par dix environ en quatre ans, surtout à cause des données brutes de séquençage. Ce chiffre décrit l'ensemble des archives de l'INSDC et non la seule base GenBank."
+    },
+    {
+      "heading": "Croissance et diversité des organismes",
+      "refs": [
+        "source-4e53a54189eeef3065bdb26b",
+        "source-57c0819fa5ebfd3ffffa6306",
+        "source-211f8abd7fe602af324061b9"
+      ],
+      "text": "Le NCBI publie en principe une nouvelle version complète de GenBank tous les deux mois, accompagnée de statistiques. Selon Wikipédia, la base a beaucoup grossi depuis sa création. Des analyses anciennes et des notes de version ont décrit un doublement du nombre de bases tous les dix-huit mois environ. Ce rythme n'est pas constant : il a varié avec les techniques de séquençage et les pratiques de dépôt.\n\nLes chiffres qui suivent sont ceux que rapporte Wikipédia pour avril 2026. Le total peut se compter de deux façons. Sur les 6,27 milliards d'enregistrements, 261 460 182 sont classés comme entrées GenBank au sens étroit. Ils représentent 7 289 942 983 522 paires de bases, donc une petite partie des 53,90 billions de bases du total. Deux chiffres très différents peuvent ainsi être corrects pour la même version. Le NCBI distingue en effet, dans ses statistiques, les divisions traditionnelles de celle qui accueille les génomes entiers séquencés par fragments, dite WGS.\n\nLa base couvre plus de 581 000 espèces décrites formellement, mais de manière inégale. Le virus SARS-CoV-2, responsable de la covid-19, comptait 9 204 178 entrées. Le blé tendre en avait 1 948 752, et pourtant davantage de bases au total. Le nombre d'entrées ne mesure donc ni la quantité d'ADN décrite ni l'abondance d'une espèce dans la nature."
+    },
+    {
+      "heading": "À quoi servent ces données",
+      "refs": [
+        "source-1f5804e087ef8c7657dd6a83",
+        "source-211f8abd7fe602af324061b9",
+        "source-3f7d9e8ba663131b63ef00ea",
+        "source-57c0819fa5ebfd3ffffa6306"
+      ],
+      "text": "Un usage essentiel de la base consiste à comparer une séquence que l'on étudie à celles qui sont déjà connues. Le NCBI a conçu pour cela BLAST, un programme qui recherche les séquences ressemblantes dans les bases de données. Il aide notamment à repérer des gènes. Pour retrouver un enregistrement, on peut utiliser Entrez, le système de recherche du NCBI, qui relie aussi les séquences à d'autres informations, comme la classification des espèces.\n\nLes chercheurs du monde entier peuvent consulter ces enregistrements pour préparer une expérience, analyser des résultats publiés ou les contester. Le lien entre un article et ses données aide à vérifier et à reproduire un travail.\n\nLa surveillance des microbes est un autre usage important. En 2015, les responsables de l'INSDC observaient que les séquences assemblées et annotées s'accumulaient de plus en plus vite depuis 2013. Ils l'attribuaient en bonne partie au séquençage de génomes entiers d'agents pathogènes, qui sert à les identifier, à distinguer leurs souches et à étudier leur résistance aux médicaments.\n\nPendant la pandémie de covid-19, la collaboration a donné accès aux génomes du SARS-CoV-2 sans inscription préalable ni restriction d'utilisation. En août 2020, elle a appelé les équipes de recherche à y déposer leurs séquences brutes et assemblées. Elle n'était pas seule : d'autres plateformes, comme GISAID, recueillaient aussi des génomes du virus. GenBank ne contient donc pas nécessairement toutes les séquences virales produites."
+    },
+    {
+      "heading": "Accès libre et données humaines",
+      "refs": [
+        "source-4e53a54189eeef3065bdb26b",
+        "source-211f8abd7fe602af324061b9"
+      ],
+      "text": "Le NCBI n'impose aucune restriction à l'utilisation ou à la diffusion des données de GenBank. Ce principe est aussi celui de l'INSDC, dont la politique, publiée en 2002, prévoit un accès gratuit, sans licence ni condition d'usage. Elle a été réaffirmée en 2016.\n\nLibre accès ne signifie pas absence de tout droit. Certains déposants peuvent revendiquer un brevet, un droit d'auteur ou un autre droit sur leurs données. Le NCBI ne se prononce pas sur la validité de ces revendications et ne peut donc pas garantir que toute réutilisation soit permise. Des séquences brevetées figurent d'ailleurs dans les archives, transmises par des offices de brevets.\n\nLes séquences humaines appellent des précautions particulières. Le déposant ne doit fournir aucune information qui révélerait l'identité de la personne, et GenBank présume qu'il a obtenu les consentements nécessaires. Les génomes humains dont l'accès doit être limité, pour respecter l'accord des donneurs, relèvent d'autres bases, comme dbGaP au NCBI. Selon les règles annoncées par le NCBI, GenBank n'accepte plus, depuis le 16 juin 2026, les données génétiques personnelles envoyées par des particuliers, par exemple celles d'un test de généalogie."
+    },
+    {
+      "heading": "Erreurs et contaminations",
+      "refs": [
+        "source-1f5804e087ef8c7657dd6a83",
+        "source-123ebf7b69f9a451a6b7bece",
+        "source-57c0819fa5ebfd3ffffa6306"
+      ],
+      "text": "La responsabilité de la qualité et de l'exactitude revient d'abord aux auteurs des dépôts. Malgré les contrôles, des erreurs subsistent.\n\nLa contamination en est une forme courante : de l'ADN étranger, venu des réactifs, du matériel ou d'un autre échantillon, se mêle à celui de l'organisme étudié. Il peut fausser l'annotation d'un génome ou faire croire à tort que des gènes sont passés d'une espèce à une autre. Dans une étude publiée en 2020, les concepteurs du logiciel Conterminator ont examiné la base, qui stockait alors plus de 500 000 génomes. Ils y ont signalé 2 161 746 séquences contaminées, touchant 6 795 espèces, soit 0,54 % des entrées. Plus de 95 % de cette contamination concernait des génomes d'eucaryotes, groupe qui comprend les animaux, les plantes et les champignons. Il s'agissait le plus souvent de courts fragments.\n\nCes résultats proviennent d'une seule méthode, qui ne retenait que les ressemblances presque parfaites entre organismes de règnes différents. Un mélange entre deux espèces animales, par exemple, lui échappait. Ils ne donnent pas non plus l'état actuel de la base.\n\nUne séquence correcte peut aussi porter le mauvais nom d'espèce, si l'organisme a été mal identifié au départ. Wikipédia cite le cas du poisson Nemipterus mesoprion, auquel des séquences ont été attribuées à tort. Un nom inscrit dans GenBank ne suffit donc pas, à lui seul, à prouver l'identité d'un organisme."
+    }
+  ],
+  "slug": "article-4bffb4216ad46df4f594d8eb",
+  "sources": [
+    {
+      "edition": "web-27b31e3e073294fd · 2026-12-26 · c44ee4a719631c82bed3c3e25f4112c6add0d392d3af1f3b0b4941cf00895049",
+      "id": "source-4e53a54189eeef3065bdb26b",
+      "locator": "https://www.ncbi.nlm.nih.gov/genbank/",
+      "policy": {
+        "attribution": "GenBank Overview · web-27b31e3e073294fd · 2026-12-26 · c44ee4a719631c82bed3c3e25f4112c6add0d392d3af1f3b0b4941cf00895049",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "GenBank Overview · web-27b31e3e073294fd · 2026-12-26 · c44ee4a719631c82bed3c3e25f4112c6add0d392d3af1f3b0b4941cf00895049",
+      "url": ""
+    },
+    {
+      "edition": "PMC7778961 · 2026-12-26 · 8f190ea217e6602513ef4be9a24d1fc2832a7a00302bc593964b28fff24fe73a",
+      "id": "source-211f8abd7fe602af324061b9",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC7778961.1/PMC7778961.1.xml",
+      "policy": {
+        "attribution": "The international nucleotide sequence database collaboration · PMC7778961 · 2026-12-26 · 8f190ea217e6602513ef4be9a24d1fc2832a7a00302bc593964b28fff24fe73a",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "The international nucleotide sequence database collaboration · PMC7778961 · 2026-12-26 · 8f190ea217e6602513ef4be9a24d1fc2832a7a00302bc593964b28fff24fe73a",
+      "url": ""
+    },
+    {
+      "edition": "web-b912d2c45c964a4b · 2026-12-26 · 4dfa47df5537a65666483ce54c5c644f25bc8dfcb35f23f3c5090768a2a8652e",
+      "id": "source-57c0819fa5ebfd3ffffa6306",
+      "locator": "https://en.wikipedia.org/wiki/GenBank",
+      "policy": {
+        "attribution": "GenBank - Wikipedia · web-b912d2c45c964a4b · 2026-12-26 · 4dfa47df5537a65666483ce54c5c644f25bc8dfcb35f23f3c5090768a2a8652e",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "GenBank - Wikipedia · web-b912d2c45c964a4b · 2026-12-26 · 4dfa47df5537a65666483ce54c5c644f25bc8dfcb35f23f3c5090768a2a8652e",
+      "url": ""
+    },
+    {
+      "edition": "PMC4702924 · 2026-12-26 · b00a3088ff9fa4502a1246118d0a3d924d9090219a9e07aec6035eab2145b77d",
+      "id": "source-1f5804e087ef8c7657dd6a83",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC4702924.1/PMC4702924.1.xml",
+      "policy": {
+        "attribution": "The International Nucleotide Sequence Database Collaboration · PMC4702924 · 2026-12-26 · b00a3088ff9fa4502a1246118d0a3d924d9090219a9e07aec6035eab2145b77d",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "The International Nucleotide Sequence Database Collaboration · PMC4702924 · 2026-12-26 · b00a3088ff9fa4502a1246118d0a3d924d9090219a9e07aec6035eab2145b77d",
+      "url": ""
+    },
+    {
+      "edition": "PMC7218494 · 2026-12-26 · 7ae50eb966161e2793b2c83afd86d1a5fe696513284bc47010a9cc52ec7cc521",
+      "id": "source-123ebf7b69f9a451a6b7bece",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC7218494.1/PMC7218494.1.xml",
+      "policy": {
+        "attribution": "Terminating contamination: large-scale search identifies more than 2,000,000 contaminated entries in GenBank · PMC7218494 · 2026-12-26 · 7ae50eb966161e2793b2c83afd86d1a5fe696513284bc47010a9cc52ec7cc521",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Terminating contamination: large-scale search identifies more than 2,000,000 contaminated entries in GenBank · PMC7218494 · 2026-12-26 · 7ae50eb966161e2793b2c83afd86d1a5fe696513284bc47010a9cc52ec7cc521",
+      "url": ""
+    },
+    {
+      "edition": "web-e71fb31115ea7d05 · 2026-12-26 · f183ade4730966ca08ee1be57e24a73a746b5fa85925fc8f1bf3a3a909a38d0e",
+      "id": "source-3f7d9e8ba663131b63ef00ea",
+      "locator": "https://www.ncbi.nlm.nih.gov/home/about/programs/",
+      "policy": {
+        "attribution": "Programs & Activities - NCBI · web-e71fb31115ea7d05 · 2026-12-26 · f183ade4730966ca08ee1be57e24a73a746b5fa85925fc8f1bf3a3a909a38d0e",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Programs & Activities - NCBI · web-e71fb31115ea7d05 · 2026-12-26 · f183ade4730966ca08ee1be57e24a73a746b5fa85925fc8f1bf3a3a909a38d0e",
+      "url": ""
+    }
+  ],
+  "title": "GenBank",
+  "type": "Article"
+}

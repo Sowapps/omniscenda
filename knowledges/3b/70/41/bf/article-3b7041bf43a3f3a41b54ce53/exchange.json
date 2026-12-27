@@ -1,0 +1,19 @@
+{
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "informatique/langages",
+  "alias": "javascript",
+  "filename": "article-3b7041bf43a3f3a41b54ce53.json",
+  "order": [
+    "article",
+    "history",
+    "versions"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "73343697a3863fdfe4dd64ffc1686ba1e2cf3e93a66cc30707229cd1f7c8e531",
+    "layout.json": "5428061fd0a5af525117620212dc80e508eba014c13eb332c4602063f5f448b5",
+    "record.json": "3f2a97747f47d4393d4dc0af470b95427c9b4d64a8335d271aad611ebb54de7f"
+  }
+}

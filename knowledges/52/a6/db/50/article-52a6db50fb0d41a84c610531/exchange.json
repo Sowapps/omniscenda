@@ -1,0 +1,19 @@
+{
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "climat/observations",
+  "alias": "niveau-moyen-des-mers",
+  "filename": "article-52a6db50fb0d41a84c610531.json",
+  "order": [
+    "article",
+    "history",
+    "versions"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "be8e25bd9540a99f189d0e1ac7ac63e748436341b199143f6ef107ed1274803c",
+    "layout.json": "3ccecc58c2fce19449f38c25fc3893d3847ea9ef2873ca854c3860666ed94334",
+    "record.json": "3db1273f4f0f99928640e2b933d1db9019bb9f9c6b243f5541f1a5b39587c072"
+  }
+}

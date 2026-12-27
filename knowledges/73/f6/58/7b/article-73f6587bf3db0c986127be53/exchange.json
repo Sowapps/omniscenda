@@ -1,0 +1,22 @@
+{
+  "format": 1,
+  "origin": "forge",
+  "revision": 3,
+  "group": "astronomie/systeme-solaire",
+  "alias": "terre",
+  "filename": "terre.json",
+  "order": [
+    "article",
+    "history",
+    "versions"
+  ],
+  "status": "to-complete",
+  "files": {
+    "history.json": "5fc021c0e535c22a2da00f958d6b6802c11f0da08f9fc43e553636b4bdd1c02c",
+    "layout.json": "6700d5beec811693708793031f4da942e87671d367a97106b531eebe820a0f55",
+    "record.json": "ba8ae7a6cc91454d4eb6e4ecc1c1490cc4b4849fdbe60da6f5cb63cf31a6e54b",
+    "revisions/1/record.json": "d892bd8f57576527b2121d3ed07116779f3d2c653024d0093a2f43b401dd828e",
+    "revisions/2/record.json": "23edf7e0bb4d114e1d097a70c0b6a23fe3ec470f1fdfbe4ecaddd62fafb81e42"
+  },
+  "reason": "short"
+}

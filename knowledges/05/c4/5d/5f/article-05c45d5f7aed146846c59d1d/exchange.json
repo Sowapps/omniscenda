@@ -1,0 +1,19 @@
+{
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "biologie/bases-de-la-biologie",
+  "alias": "biologie",
+  "filename": "article-05c45d5f7aed146846c59d1d.json",
+  "order": [
+    "article",
+    "history",
+    "versions"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "2b3deb420c29f7caba3ff395584e02eebfb98678c72f9ccc961a19cfc373083d",
+    "layout.json": "af2484784bed845cd7503acadce707074fe0dcdcf2c452c0e5721bfc38a2df2c",
+    "record.json": "b0b978ce33251914f0d104f87dde13a34010d415cf9f56c4c8d8c0aea5e7865a"
+  }
+}
