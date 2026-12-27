@@ -1,0 +1,70 @@
+{
+  "texts": {
+    "8fc7a803e818c51c28efe6fd5c189e4243f6a02451289379f5468652aa8a06c2": [
+      [
+        47,
+        53,
+        "article-b0844c5ec26683bf39109760"
+      ],
+      [
+        221,
+        226,
+        "article-73f6587bf3db0c986127be53"
+      ]
+    ],
+    "aa0bb8c2c9bc526668ef9edaaad8e86fcc4da67f144857f801291c1b3dc48029": [
+      [
+        55,
+        62,
+        "article-292941d9f6883d00a23e7184"
+      ]
+    ],
+    "70cffe25cef9bd5d22a72e581f85175e0ce0ec351fdc5a381d32efbcbb070180": [
+      [
+        47,
+        53,
+        "article-9acce36ffb6ccf14357a763e"
+      ]
+    ],
+    "0643616063dffa1ee6ea0fc3f51fd610385f6c95ac6724581f2ffc37d465586f": [
+      [
+        242,
+        249,
+        "article-3a3240a3aacc1a28af361b86"
+      ],
+      [
+        253,
+        260,
+        "article-3d989b659ee06d6d46f38b81"
+      ],
+      [
+        1670,
+        1680,
+        "article-f67bca1ae0803b9e7c17f3b3"
+      ]
+    ],
+    "4b82278c0be775d9ad2b7bfc3825c9f1ddf6107a8097b70e476577c4d7adc020": [
+      [
+        110,
+        114,
+        "article-914d763e7e371008c1d8bc66"
+      ]
+    ]
+  },
+  "refused": {
+    "2d589f235fb6dd0113eb061618c6838acb85e34dd0ef0dc802154167d33be4b1": [
+      [
+        492,
+        504,
+        "article-18b4f5d933e6965817dedc18"
+      ]
+    ]
+  },
+  "names": {
+    "title": "Neptune",
+    "proper": true,
+    "forms": [
+      "Neptune"
+    ]
+  }
+}
