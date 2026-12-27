@@ -1,9 +1,47 @@
 {
-  "texts": {},
-  "refused": {},
+  "texts": {
+    "f45152451da41d88b297abd4a103e68a249ea65b441d7bdd3d013c353259dd52": [
+      [
+        484,
+        492,
+        "article-5de570dd7ee9a22e97a244f3"
+      ]
+    ],
+    "c60c87db3bf05092e5c1a86358d36fc5468b5e0c5c6fef42b57c5df4947d5155": [
+      [
+        625,
+        637,
+        "article-cc06ccd6187ad3c265c97c6a"
+      ],
+      [
+        647,
+        651,
+        "article-92e43fa1622ea551ef80d51b"
+      ]
+    ],
+    "8c3ed49296407009b303bfe21a405a92830b921a2bbdea93a60f432c4f6948b5": [
+      [
+        1413,
+        1433,
+        "article-8067e1cd52985d7c6eb26330"
+      ]
+    ]
+  },
+  "refused": {
+    "c60c87db3bf05092e5c1a86358d36fc5468b5e0c5c6fef42b57c5df4947d5155": [
+      [
+        53,
+        55,
+        "article-cc06ccd6187ad3c265c97c6a"
+      ]
+    ]
+  },
   "names": {
     "title": "Routeur",
+    "proper": false,
     "forms": [
+      "Routeur",
+      "routeurs",
       "routeur réseau"
     ]
   }
