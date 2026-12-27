@@ -1,0 +1,22 @@
+{
+  "clinical": false,
+  "meaning": "La pizza Margherita est un plat de la cuisine napolitaine, en Italie, une pizza garnie de tomate, de mozzarella et de basilic.",
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "alimentation/plats",
+  "alias": "pizza-margherita",
+  "filename": "article-5defb93ffb7bd8e7f85f62fb.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "29470562f368da80e836ecc38c12ff6383e7879d6608869d586aabf00a456edc",
+    "layout.json": "10bfdb916edca60d8a1e4ad95edb0daa962d287d6e2aaaa3767409509f2c74bf",
+    "links.json": "dd3ecb93cea5dcd6031de2ec8cb0319655ed5562079936f9a72dea6c55dc275d",
+    "record.json": "25869319c11b732cb9f54c2768bc74da57abb146606b8507c29a575e3f5a71f9"
+  }
+}
