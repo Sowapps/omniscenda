@@ -450,9 +450,11 @@ def numbered(view, role, original, payload, common, issues, documents, second, v
         "You are the second independent reader of a clinical text. You cannot see the first opinion. ") + (
         "OS has already checked by program that every figure, passage and structure is in order. You judge the meaning. "
         "rules is the complete standard: refuse only what breaks one of these rules. For each rule answer yes or no, with "
-        "the reason in one or two precise French sentences. A no needs a request in corrections that names the rule, the "
-        "place, the faulty words, the false impression or missing point, the remedy and the passage key to use. In parts "
-        "and sources give your judgment of each part and each work in one or two French sentences. A useful idea that "
+        "the reason" + (" in one or two precise French sentences" if version < 14 else "") + ". A no needs a request in corrections that names the rule, the "
+        "place, the faulty words, the false impression or missing point, the remedy and the passage key to use. " + (
+        "In parts and sources give your judgment of each part and each work in one or two French sentences. " if version < 14 else
+        "Only a request is long. For a respected rule, and for each part and each work in parts and sources, write twelve French words at most that "
+        "name what you verified. Check as strictly as before: only the writing is short. ") + "A useful idea that "
         "breaks no rule goes to followup and never blocks. You give no overall decision, OS draws it from your answers. ")
     if second:
         row["problem"] = choice(*SECOND)
@@ -896,7 +898,7 @@ def exhausted(study, dispatches, *, first=False, reading=False):
     if getattr(study, "tokens", None) is not None:
         ledger = state.get("editorial", dict(steps=[]))
         later = [volume(t) for s in ledger["steps"] + ledger.get("retired", []) for t in s["turns"]]
-        used = sum(map(volume, state["turns"])) + sum(later) + (volume(state["scout"]) if state.get("scout") else 0)
+        used = sum(map(volume, state["turns"])) + sum(later)
         # A first text explores and costs far more than an opinion or a correction. It only predicts its own repair.
         similar = [volume(t) for s in ledger["steps"] + ledger.get("retired", []) if first or s.get("rejection") not in research.FIRST
                    for t in s["turns"]]
@@ -1138,7 +1140,7 @@ def cycle(study, team, config, budget, *, invoke=None, original=None, existing=F
         if not mechanical and not corrected and all(
                 v["decision"] == "approve" and not v["corrections"] for v in verdicts.values()):
             for step in ledger["steps"][-len(readers):]:
-                if not received(state, step, view):
+                if not received(state, step, view) or "touched" in step and (step["touched"], step["attached"]) != touched(state, view):
                     step["incomplete"] = True
             if any(step.get("incomplete") for step in ledger["steps"][-len(readers):]):
                 return hold(study, "incomplete-inspection")
