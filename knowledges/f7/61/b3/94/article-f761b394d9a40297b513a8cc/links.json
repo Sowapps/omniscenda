@@ -1,0 +1,40 @@
+{
+  "texts": {
+    "eb7ee44be5a23b41869b68fbd277ca12618a2690e49047b09bc6db0c07db0d53": [
+      [
+        17,
+        22,
+        "article-73f6587bf3db0c986127be53"
+      ]
+    ],
+    "c111ba27b0b7dbf6f0745ea8d3447b3a70807912478c255da0a7dc59f52f1001": [
+      [
+        459,
+        482,
+        "article-a5298034c6ead926b6e934a8"
+      ],
+      [
+        966,
+        1000,
+        "article-ac02e56205951015b811f1ea"
+      ]
+    ]
+  },
+  "refused": {
+    "50855d9af2316b4e6d1f9ea5435926994f73c53abd87f94bfb1b3d31c2684404": [
+      [
+        91,
+        100,
+        "article-21379158fd4b927223a49c24"
+      ]
+    ]
+  },
+  "names": {
+    "title": "Eau potable",
+    "proper": false,
+    "forms": [
+      "Eau potable",
+      "Eaux potables"
+    ]
+  }
+}
