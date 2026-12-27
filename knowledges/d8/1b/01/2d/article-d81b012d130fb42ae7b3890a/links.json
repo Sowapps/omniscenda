@@ -1,0 +1,40 @@
+{
+  "texts": {
+    "51641a79962ca8947f251d8dfc3104574f73ea95b84bb83ac0c2acf3e41bfef6": [
+      [
+        264,
+        275,
+        "article-60b9f2697fc6885d8205df0c"
+      ]
+    ],
+    "42ccb19cfe7d4e74af778ab7fdac2a1214221f3d7e3495f861fce0fb0da4d79a": [
+      [
+        1219,
+        1244,
+        "article-47e1144063190460f00d1070"
+      ]
+    ],
+    "3e8dd3d2f38e5c6d7f855a6632cdc17a57244c09ec4c458d4a225eaab295f99c": [
+      [
+        638,
+        655,
+        "article-5f4c74042f231e057f86c54c"
+      ],
+      [
+        1922,
+        1944,
+        "article-8118330c9ed2576b8c991f21"
+      ]
+    ]
+  },
+  "refused": {},
+  "names": {
+    "title": "Société européenne de cardiologie (ESC)",
+    "proper": true,
+    "forms": [
+      "Société européenne de cardiologie",
+      "European Society of Cardiology",
+      "ESC"
+    ]
+  }
+}
