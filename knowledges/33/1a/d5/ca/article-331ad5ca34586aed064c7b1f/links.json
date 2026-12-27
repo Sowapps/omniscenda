@@ -1,9 +1,54 @@
 {
-  "texts": {},
-  "refused": {},
+  "texts": {
+    "69485f20e0f80dcbf32bc25af52e2768999285babd22710504e6d0218ea17ef6": [
+      [
+        64,
+        74,
+        "article-fc33e9bd8154afd9e9f6472e"
+      ]
+    ],
+    "3f701ccfc08bf55ffba5f56b8a10ffc6fceece6bf2f670eff502f66724f5bc16": [
+      [
+        314,
+        324,
+        "article-44b160fc1739e065f1e2710e"
+      ]
+    ],
+    "196ae74e5107e9aabec3f6e8c8b62abf3ce6cf6d56330641f0b39c9831ff1b79": [
+      [
+        308,
+        333,
+        "article-47e1144063190460f00d1070"
+      ]
+    ]
+  },
+  "refused": {
+    "910cc6e11012535e87db07148504d562f1d43d228f583fd3d240cbea3a5137fe": [
+      [
+        27,
+        44,
+        "article-21379158fd4b927223a49c24"
+      ]
+    ],
+    "3f701ccfc08bf55ffba5f56b8a10ffc6fceece6bf2f670eff502f66724f5bc16": [
+      [
+        122,
+        129,
+        "article-076d35a96c70eaf127425d4d"
+      ],
+      [
+        262,
+        269,
+        "article-076d35a96c70eaf127425d4d"
+      ]
+    ]
+  },
   "names": {
     "title": "Mémoire vive",
+    "proper": false,
     "forms": [
+      "Mémoire vive",
+      "mémoires vives",
       "RAM",
       "mémoire RAM",
       "mémoire à accès aléatoire",
