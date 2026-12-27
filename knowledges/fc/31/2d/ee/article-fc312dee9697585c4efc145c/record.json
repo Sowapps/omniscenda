@@ -1,0 +1,262 @@
+{
+  "allowed": true,
+  "facts": [],
+  "id": "article-fc312dee9697585c4efc145c",
+  "kind": "subject",
+  "lang": "fr",
+  "lead": "Linux est un noyau de système d'exploitation, c'est-à-dire le programme central qui fait le lien entre le matériel d'un ordinateur et les logiciels. Il répartit notamment le temps de calcul et la mémoire entre les programmes. Annoncé en 1991 par Linus Torvalds, il est diffusé comme logiciel libre et développé publiquement par une vaste communauté de particuliers et d'entreprises. On le trouve dans des téléphones Android, des serveurs et des supercalculateurs. Le mot « Linux » désigne aussi, dans l'usage courant, des systèmes complets construits autour de ce noyau. Cet article porte sur le noyau lui-même.",
+  "leadRefs": [
+    "source-9debda899d7b9e3cd3343fc2",
+    "source-4b1d9a7fd48cf03d3c945484",
+    "source-477ce1e270aea27fecd4fbe9",
+    "source-d308cc66b3d1053355225441"
+  ],
+  "policy": {
+    "attribution": "Linux (noyau)",
+    "export": true,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "relations": [],
+  "revision": 1,
+  "sections": [
+    {
+      "heading": "Un noyau, pas un système complet",
+      "refs": [
+        "source-9debda899d7b9e3cd3343fc2",
+        "source-4b1d9a7fd48cf03d3c945484",
+        "source-d308cc66b3d1053355225441"
+      ],
+      "text": "Un noyau ne suffit pas à faire un système utilisable : il faut lui ajouter des programmes. Au début des années 1990, « Linux » ne désignait que le noyau. Le mot s'est ensuite étendu à l'ensemble formé par ce noyau et les outils du projet GNU, un ensemble de logiciels libres. Certains préfèrent pour cette raison l'appellation « GNU/Linux », mais l'usage courant garde souvent « Linux » tout court.\n\nLes systèmes prêts à installer s'appellent des distributions. Leurs éditeurs prennent pour base la branche principale du noyau, celle que maintient Linus Torvalds. L'affichage des fenêtres montre bien la frontière : les logiciels qui s'en chargent le plus souvent sous Linux, X Window System et Wayland, ne s'exécutent pas dans le noyau. Le dialogue avec le processeur graphique passe en revanche par un de ses sous-systèmes."
+    },
+    {
+      "heading": "Des débuts dans l'orbite de Minix",
+      "refs": [
+        "source-9debda899d7b9e3cd3343fc2",
+        "source-d308cc66b3d1053355225441",
+        "source-477ce1e270aea27fecd4fbe9"
+      ],
+      "text": "Le 25 août 1991, Linus Torvalds annonce son projet sur comp.os.minix, un forum du réseau Usenet consacré à Minix. Ce petit système de type Unix avait été publié en 1987 par Andrew Tanenbaum pour les étudiants et les amateurs. Son code était fourni, mais il était interdit de le redistribuer. Torvalds se sert de Minix pour mettre au point son propre système. Il pensait l'appeler « Freax » ; l'administrateur du serveur finlandais où il dépose le code choisit « Linux ».\n\nSelon un cours d'informatique de l'université Loyola de Chicago, la première version compte environ 10 000 lignes de code. Elle gère déjà la mémoire et le partage du processeur entre les tâches. La version 0.11, sortie fin 1991, est la première qui s'installe sans Minix.\n\nEn 1992, Tanenbaum critique publiquement Linux. Il lui reproche surtout sa conception d'un seul bloc, dite monolithique, et sa dépendance envers les processeurs d'Intel.\n\nLes outils de travail changent ensuite. En 2002, les développeurs adoptent BitKeeper, un logiciel de suivi des versions prêté gratuitement mais non libre. Son éditeur leur en retire l'usage en 2005. Torvalds et d'autres écrivent alors Git, avec lequel le noyau est désormais géré."
+    },
+    {
+      "heading": "Une architecture monolithique et modulaire",
+      "refs": [
+        "source-d308cc66b3d1053355225441",
+        "source-9debda899d7b9e3cd3343fc2",
+        "source-4b1d9a7fd48cf03d3c945484",
+        "source-958109d040fd5c04a0d68465",
+        "source-0cb11631ace81a7f3e412d8e",
+        "source-3a4fb857205b3760b6fe8164"
+      ],
+      "text": "Le processeur distingue deux niveaux de droits. Les applications ordinaires s'exécutent dans l'espace utilisateur, aux droits limités. Le noyau occupe l'espace noyau, qui donne un accès complet au matériel. Linux est dit monolithique parce que tout le noyau fonctionne dans cet espace privilégié. Minix suit une autre voie, le micronoyau, où le noyau est divisé en éléments distincts.\n\nMonolithique ne veut pas dire figé. Des modules, par exemple des pilotes de périphériques, peuvent être chargés pendant le fonctionnement. La plupart des pilotes s'exécutent eux aussi avec tous les droits. Cette organisation a un coût : le noyau n'est pas protégé contre ses propres erreurs d'accès à la mémoire, qui peuvent rendre le système instable ou le bloquer.\n\nUn programme demande un service au noyau par un appel système, le plus souvent au moyen d'une bibliothèque du langage C. Ces appels sont censés ne jamais changer, afin que les logiciels existants continuent de fonctionner. Les interfaces internes, elles, évoluent sans cesse, et la documentation officielle présente ce choix comme délibéré. Un pilote maintenu hors du code officiel doit donc être régulièrement adapté.\n\nLa majeure partie du code est écrite en C, avec de l'assembleur pour ce qui dépend de chaque type de processeur. Développé à l'origine pour des ordinateurs personnels à processeur x86, comme ceux d'Intel, Linux a depuis été adapté à de nombreuses autres plateformes.\n\nLe noyau prend aussi en charge Rust, un langage de programmation conçu pour limiter les erreurs de mémoire, au moyen d'une option de configuration. Selon Wikipédia, ses développeurs ont décidé en décembre 2025 de ne plus considérer Rust comme expérimental. La part de Rust dans le code n'est pas établie ici."
+    },
+    {
+      "heading": "Le partage du processeur et de la mémoire",
+      "refs": [
+        "source-d308cc66b3d1053355225441",
+        "source-477ce1e270aea27fecd4fbe9"
+      ],
+      "text": "Un ordinateur exécute souvent plus de tâches qu'il n'a de processeurs. L'ordonnanceur est la partie du noyau qui décide laquelle avance. Il peut interrompre un processus, c'est-à-dire un programme en cours d'exécution, pour donner la main à un autre. L'algorithme CFS choisissait en principe la tâche qui avait reçu le moins de temps de calcul, en tenant compte des priorités. Son remplacement par EEVDF, un algorithme qui prend en compte des échéances, a été proposé en 2023 et réalisé dans la version 6.6.\n\nPour certains usages, comme la robotique industrielle, le délai de réaction compte autant que la vitesse. La version 6.12 intègre au noyau officiel une prise en charge du temps réel, appelée PREEMPT_RT. La Fondation Linux y voit l'aboutissement d'un travail collectif de vingt ans.\n\nLinux utilise aussi une mémoire virtuelle : les programmes emploient des adresses que des tables font correspondre à la mémoire physique. Par défaut, les données des programmes peuvent être déplacées vers le disque. Le noyau, lui, reste toujours en mémoire physique.\n\nEnfin, un mécanisme nommé Seccomp BPF peut restreindre les appels système accessibles à une application. Il réduit ainsi ce qu'elle peut demander au noyau."
+    },
+    {
+      "heading": "La licence libre et ses zones d'ombre",
+      "refs": [
+        "source-4b1d9a7fd48cf03d3c945484",
+        "source-d308cc66b3d1053355225441",
+        "source-9debda899d7b9e3cd3343fc2",
+        "source-958109d040fd5c04a0d68465"
+      ],
+      "text": "Le noyau dans son ensemble est distribué sous la licence publique générale GNU, version 2, ou GPLv2. Cette licence de logiciel libre autorise l'utilisation, la modification et la redistribution du code, y compris à des fins commerciales. En contrepartie, quiconque distribue un logiciel fondé sur ce code doit en mettre le code source, modifications comprises, à la disposition des destinataires, sous les mêmes termes. Une exception vise les programmes qui s'adressent au noyau par des appels système : ils n'ont pas à être eux-mêmes placés sous GPL. Toute contribution au noyau doit en revanche être compatible avec cette licence, faute de quoi elle est refusée.\n\nLinux n'a pas commencé ainsi. La première licence, rédigée par Torvalds, interdisait la redistribution commerciale. Les récits divergent sur la date du changement. Wikipédia le rattache à la version 0.12, publiée en janvier 1992, avec effet au 1er février 1992. Le cours de l'université Loyola situe la première diffusion sous GPL en décembre 1992.\n\nUne question reste ouverte : celle des modules propriétaires, livrés sans leur code source. Selon la documentation du noyau, bon nombre de titulaires de droits estiment que la plupart de ces modules dérivent du noyau et que leur distribution viole donc la GPL. Le même texte précise qu'il ne vaut pas avis juridique et que seuls les tribunaux peuvent trancher."
+    },
+    {
+      "heading": "Un développement par cycles",
+      "refs": [
+        "source-892ab4e3c40b2191233471bc",
+        "source-dffee1684d72d8aaefdad7c0"
+      ],
+      "text": "Une nouvelle version importante paraît tous les deux ou trois mois. D'après la documentation officielle, elle réunit typiquement environ 13 000 modifications.\n\nChaque cycle s'ouvre par une « fenêtre de fusion » d'environ deux semaines. C'est là qu'entrent l'essentiel des changements et toutes les grandes nouveautés. Torvalds publie ensuite une première version candidate, dite « -rc1 ». Pendant six à dix semaines, seules les corrections sont en principe admises. De nouvelles candidates sortent à peu près chaque semaine, jusqu'à un numéro généralement compris entre -rc6 et -rc9.\n\nLe principal critère pour conclure est la liste des régressions, c'est-à-dire des pannes touchant ce qui marchait auparavant. Toutes ne sont pas éliminées : la plupart des versions sortent avec quelques régressions connues.\n\nTorvalds est la seule personne qui puisse intégrer des modifications dans le dépôt principal. Il ne les examine pourtant pas toutes. Des responsables de sous-systèmes les sélectionnent d'abord dans leur domaine, puis lui demandent de les reprendre. La documentation en donne un exemple déjà ancien : pour la version 2.6.38, il n'en avait choisi directement que 112 sur plus de 9 500. Le système repose donc sur une chaîne de confiance."
+    },
+    {
+      "heading": "L'entretien des versions publiées",
+      "refs": [
+        "source-892ab4e3c40b2191233471bc"
+      ],
+      "text": "Une fois publiée, une version passe à une équipe dite « stable », que la documentation officielle présente comme composée de Greg Kroah-Hartman et de Sasha Levin. Cette équipe diffuse des mises à jour signalées par un numéro supplémentaire. Une correction n'y est admise que si elle répare un défaut important et figure déjà dans la branche principale.\n\nCe suivi ne dure d'ordinaire qu'un peu plus d'un cycle de développement. Certaines versions, dites « à long terme », sont entretenues plus longtemps. Leur choix dépend d'un responsable qui en a le besoin et le temps, et non d'une règle fixée d'avance."
+    },
+    {
+      "heading": "Un projet de grande taille",
+      "refs": [
+        "source-4b1d9a7fd48cf03d3c945484",
+        "source-f4084a25bb8c23633463bbad",
+        "source-477ce1e270aea27fecd4fbe9"
+      ],
+      "text": "La documentation officielle range le noyau parmi les logiciels libres les plus vastes et les plus actifs. Elle lui attribue plus de 8 millions de lignes de code, mais ce chiffre non daté est largement dépassé. Selon le site d'information technique OSTechNix, le noyau comptait environ 40 millions de lignes en janvier 2025. Ce total approximatif comprend les lignes vides et les commentaires, c'est-à-dire les notes destinées aux personnes qui lisent le code. Il est donc supérieur au nombre de lignes d'instructions proprement dites. La taille exacte du code aujourd'hui n'est pas établie ici.\n\nLa documentation officielle évoque aussi plus de 1 000 développeurs par cycle, qui travaillent pour plus de 100 entreprises ou ne sont rattachés à aucune. Les motivations des entreprises varient. Les fabricants de matériel veulent que leurs produits fonctionnent bien sous Linux. Les concepteurs d'appareils spécialisés et les éditeurs de distributions dépendent de ses performances et de sa fiabilité.\n\nTrente-cinq ans après l'annonce initiale, la Fondation Linux, organisation qui soutient le projet, compte près de dix modifications par heure. Elle signale aussi des records de nouveaux contributeurs au fil des versions 7.0 à 7.2."
+    },
+    {
+      "heading": "Du téléphone au supercalculateur",
+      "refs": [
+        "source-477ce1e270aea27fecd4fbe9",
+        "source-4b1d9a7fd48cf03d3c945484"
+      ],
+      "text": "Le même noyau sert à des machines très différentes. Dans son bilan des trente-cinq ans, la Fondation Linux avance 4 milliards d'appareils Android et plus de 200 millions de serveurs. Elle ajoute 30 millions d'ordinateurs Chromebook par an et la totalité des 500 supercalculateurs les plus puissants du classement Top 500. Elle cite aussi l'automobile et les plateformes de transactions financières.\n\nCes chiffres sont des ordres de grandeur, avancés par une organisation qui défend Linux et sans méthode de calcul dans le texte qui les présente. Ils ne disent pas non plus que toutes ces machines se ressemblent : elles partagent un noyau, pas forcément les mêmes logiciels.\n\nCette présence ne signifie pas que Linux domine partout. Les données réunies ici ne mesurent pas sa part parmi les ordinateurs personnels."
+    }
+  ],
+  "slug": "article-fc312dee9697585c4efc145c",
+  "sources": [
+    {
+      "edition": "web-e7fa58fc3b8c0bc4 · 2026-12-27 · b3dc933c8cf6d38df76aacdb9d4cd6473fd1c720bc4da55b5481f16c212f5e03",
+      "id": "source-9debda899d7b9e3cd3343fc2",
+      "locator": "https://pld.cs.luc.edu/courses/412/mnotes/linux.html",
+      "policy": {
+        "attribution": "History of Linux · web-e7fa58fc3b8c0bc4 · 2026-12-27 · b3dc933c8cf6d38df76aacdb9d4cd6473fd1c720bc4da55b5481f16c212f5e03",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "History of Linux · web-e7fa58fc3b8c0bc4 · 2026-12-27 · b3dc933c8cf6d38df76aacdb9d4cd6473fd1c720bc4da55b5481f16c212f5e03",
+      "url": ""
+    },
+    {
+      "edition": "web-9eec44fec4cdc8aa · 2026-12-27 · 400bf7c3f9316d83877a805ddfbf3a43ec0deec24136c2855dae578a4033540b",
+      "id": "source-4b1d9a7fd48cf03d3c945484",
+      "locator": "https://docs.kernel.org/process/1.Intro.html",
+      "policy": {
+        "attribution": "1. Introduction — The Linux Kernel documentation · web-9eec44fec4cdc8aa · 2026-12-27 · 400bf7c3f9316d83877a805ddfbf3a43ec0deec24136c2855dae578a4033540b",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "1. Introduction — The Linux Kernel documentation · web-9eec44fec4cdc8aa · 2026-12-27 · 400bf7c3f9316d83877a805ddfbf3a43ec0deec24136c2855dae578a4033540b",
+      "url": ""
+    },
+    {
+      "edition": "web-127e066b639dfcbf · 2026-12-27 · 408260cb65593126555b0781271ac9ced82a4454b7aa6d1423280b19951dbe3a",
+      "id": "source-477ce1e270aea27fecd4fbe9",
+      "locator": "https://www.linuxfoundation.org/blog/celebrating-35-years-of-linux-the-open-source-engine-powering-three-decades-of-global-innovation-and-infrastructure",
+      "policy": {
+        "attribution": "Celebrating 35 Years of Linux: The Open Source Engine Powering Three Decades of Global Innovation and Infrastructure · web-127e066b639dfcbf · 2026-12-27 · 408260cb65593126555b0781271ac9ced82a4454b7aa6d1423280b19951dbe3a",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Celebrating 35 Years of Linux: The Open Source Engine Powering Three Decades of Global Innovation and Infrastructure · web-127e066b639dfcbf · 2026-12-27 · 408260cb65593126555b0781271ac9ced82a4454b7aa6d1423280b19951dbe3a",
+      "url": ""
+    },
+    {
+      "edition": "web-c2369901cfe18152 · 2026-12-27 · d04b657d670bd18cd5eedece3470baa133c7277ab61600cdcf16d17f1e6eaf55",
+      "id": "source-d308cc66b3d1053355225441",
+      "locator": "https://en.wikipedia.org/wiki/Linux_kernel",
+      "policy": {
+        "attribution": "Linux kernel - Wikipedia · web-c2369901cfe18152 · 2026-12-27 · d04b657d670bd18cd5eedece3470baa133c7277ab61600cdcf16d17f1e6eaf55",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Linux kernel - Wikipedia · web-c2369901cfe18152 · 2026-12-27 · d04b657d670bd18cd5eedece3470baa133c7277ab61600cdcf16d17f1e6eaf55",
+      "url": ""
+    },
+    {
+      "edition": "web-776defba53c5ac5f · 2026-12-27 · 20c8f52d9b93c41c2d76e050122c2e01d04f8893666c26f92aab11175322beab",
+      "id": "source-958109d040fd5c04a0d68465",
+      "locator": "https://en.wikipedia.org/wiki/Linux",
+      "policy": {
+        "attribution": "Linux - Wikipedia · web-776defba53c5ac5f · 2026-12-27 · 20c8f52d9b93c41c2d76e050122c2e01d04f8893666c26f92aab11175322beab",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Linux - Wikipedia · web-776defba53c5ac5f · 2026-12-27 · 20c8f52d9b93c41c2d76e050122c2e01d04f8893666c26f92aab11175322beab",
+      "url": ""
+    },
+    {
+      "edition": "web-9fb085151fd49d30 · 2026-12-27 · d5bb8b33a13ea979f9585d25838558f6ba6097b35f75aa643439915bc6114ff7",
+      "id": "source-0cb11631ace81a7f3e412d8e",
+      "locator": "https://docs.kernel.org/process/programming-language.html",
+      "policy": {
+        "attribution": "Programming Language — The Linux Kernel documentation · web-9fb085151fd49d30 · 2026-12-27 · d5bb8b33a13ea979f9585d25838558f6ba6097b35f75aa643439915bc6114ff7",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Programming Language — The Linux Kernel documentation · web-9fb085151fd49d30 · 2026-12-27 · d5bb8b33a13ea979f9585d25838558f6ba6097b35f75aa643439915bc6114ff7",
+      "url": ""
+    },
+    {
+      "edition": "web-0f7abf44e7fb7514 · 2026-12-27 · eb5a1d118fa5d9db07090f03c96da878a92a67d819e8ccecdbad3f91d5fd3502",
+      "id": "source-3a4fb857205b3760b6fe8164",
+      "locator": "https://en.wikipedia.org/wiki/Rust_for_Linux",
+      "policy": {
+        "attribution": "Rust for Linux - Wikipedia · web-0f7abf44e7fb7514 · 2026-12-27 · eb5a1d118fa5d9db07090f03c96da878a92a67d819e8ccecdbad3f91d5fd3502",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Rust for Linux - Wikipedia · web-0f7abf44e7fb7514 · 2026-12-27 · eb5a1d118fa5d9db07090f03c96da878a92a67d819e8ccecdbad3f91d5fd3502",
+      "url": ""
+    },
+    {
+      "edition": "web-28083e3e88ac82fc · 2026-12-27 · cd4518a8d7b195201700158e01cb5abf9798c063bccc4bdaeaa7409759bab715",
+      "id": "source-892ab4e3c40b2191233471bc",
+      "locator": "https://docs.kernel.org/process/2.Process.html",
+      "policy": {
+        "attribution": "2. How the development process works — The Linux Kernel documentation · web-28083e3e88ac82fc · 2026-12-27 · cd4518a8d7b195201700158e01cb5abf9798c063bccc4bdaeaa7409759bab715",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "2. How the development process works — The Linux Kernel documentation · web-28083e3e88ac82fc · 2026-12-27 · cd4518a8d7b195201700158e01cb5abf9798c063bccc4bdaeaa7409759bab715",
+      "url": ""
+    },
+    {
+      "edition": "web-a8520e0d504b786a · 2026-12-27 · 0110c6d600ff52b4d8699601e4c35088506992ec40342e172be7f0f60307a0bc",
+      "id": "source-dffee1684d72d8aaefdad7c0",
+      "locator": "https://www.kernel.org/doc/html/v7.3/process/2.Process.html",
+      "policy": {
+        "attribution": "2. How the development process works — The Linux Kernel documentation · web-a8520e0d504b786a · 2026-12-27 · 0110c6d600ff52b4d8699601e4c35088506992ec40342e172be7f0f60307a0bc",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "2. How the development process works — The Linux Kernel documentation · web-a8520e0d504b786a · 2026-12-27 · 0110c6d600ff52b4d8699601e4c35088506992ec40342e172be7f0f60307a0bc",
+      "url": ""
+    },
+    {
+      "edition": "web-321417be74ee4ec4 · 2026-12-27 · f4bfd0d257e0156a4e3951b656d659ab8998fb1d48978e4fc9ec7246dbd32a9b",
+      "id": "source-f4084a25bb8c23633463bbad",
+      "locator": "https://ostechnix.com/linux-kernel-source-code-surpasses-40-million-lines/",
+      "policy": {
+        "attribution": "Linux Kernel Source Code Surpasses 40 Million Lines - OSTechNix · web-321417be74ee4ec4 · 2026-12-27 · f4bfd0d257e0156a4e3951b656d659ab8998fb1d48978e4fc9ec7246dbd32a9b",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Linux Kernel Source Code Surpasses 40 Million Lines - OSTechNix · web-321417be74ee4ec4 · 2026-12-27 · f4bfd0d257e0156a4e3951b656d659ab8998fb1d48978e4fc9ec7246dbd32a9b",
+      "url": ""
+    }
+  ],
+  "title": "Linux (noyau)",
+  "type": "Article"
+}

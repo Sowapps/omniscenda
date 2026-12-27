@@ -1,0 +1,20 @@
+{
+  "clinical": false,
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "informatique/systemes",
+  "alias": "linux-noyau",
+  "filename": "article-fc312dee9697585c4efc145c.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "0b317af7e83fb75afec8dc3042b477fadfc29e0958cf57b27c0d8806665b69f5",
+    "layout.json": "eb0993008031e51f9be5684e911c58a821701d5d087253e2645436382e4f56d1",
+    "record.json": "d61b6541b888cac6a8d86a780bcf2676d489d6e5d2308bec467092d63be3acd4"
+  }
+}
