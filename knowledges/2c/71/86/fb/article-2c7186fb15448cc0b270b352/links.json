@@ -1,9 +1,32 @@
 {
-  "texts": {},
+  "texts": {
+    "449f600c61d49de3104cb85c2d9d5c1ffc3d8ddf65d013f207a4150c5bb004f9": [
+      [
+        157,
+        167,
+        "article-377b91ca0ffca89d6bd44981"
+      ],
+      [
+        616,
+        627,
+        "article-f6f890c36eca8f49325f6ff4"
+      ]
+    ],
+    "c9776f3ef443d1bb4e17bc97d1b8a89d0e2dc81c447bff77e8228f2a9344649c": [
+      [
+        340,
+        351,
+        "article-fc33e9bd8154afd9e9f6472e"
+      ]
+    ]
+  },
   "refused": {},
   "names": {
     "title": "Base de données relationnelle",
+    "proper": false,
     "forms": [
+      "Base de données relationnelle",
+      "bases de données relationnelles",
       "BDR",
       "base relationnelle",
       "base de données relationnelles"
