@@ -1,0 +1,23 @@
+{
+  "texts": {
+    "8f53fb41e9bdd6bc3f65b19fd1dd98229c367a5da31089eb90f183144687c063": [
+      [
+        142,
+        167,
+        "article-ea0efb8d62200fbc5ce73187"
+      ]
+    ]
+  },
+  "refused": {},
+  "names": {
+    "title": "Processeur",
+    "proper": false,
+    "forms": [
+      "Processeur",
+      "Processeurs",
+      "Processeur central",
+      "Processeurs centraux",
+      "CPU"
+    ]
+  }
+}
