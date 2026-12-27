@@ -1,0 +1,236 @@
+{
+  "allowed": true,
+  "facts": [],
+  "id": "article-37032e6815b21787981d3750",
+  "kind": "subject",
+  "lang": "fr",
+  "lead": "Le sashimi est un mets de la cuisine japonaise composé de poisson ou de fruits de mer crus, coupés en tranches fines. On le mange avec un assaisonnement, par exemple de la sauce soja ou du miso, une pâte de soja fermentée, additionné de vinaigre. Des condiments tels que le wasabi ou le gingembre l'accompagnent. Il se distingue du sushi, qui associe le poisson à du riz. Le mot apparaît dans des textes japonais de la fin du Moyen Âge, et le mets est aujourd'hui consommé bien au-delà du Japon. Comme le poisson n'est pas cuit, sa qualité et sa conservation sont essentielles : des parasites et des bactéries présents dans la chair crue peuvent provoquer des intoxications alimentaires.",
+  "leadRefs": [
+    "source-fb9dc4cea82beb2694844b57",
+    "source-80fa47458290af1803fbcd5c",
+    "source-c40d0b8ec007b7f72807064c",
+    "source-f68a14f77ab5dece3a705186"
+  ],
+  "policy": {
+    "attribution": "Sashimi",
+    "export": true,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "relations": [],
+  "revision": 1,
+  "sections": [
+    {
+      "heading": "Composition et service",
+      "refs": [
+        "source-fb9dc4cea82beb2694844b57",
+        "source-d83283af6b9e6c60301a050f",
+        "source-80fa47458290af1803fbcd5c",
+        "source-dc1398c0cfe7666fd9864518"
+      ],
+      "text": "Le sashimi présente la chair crue pour elle-même, sans riz. Le thon, le saumon, la sériole, la daurade japonaise, le cardeau hirame (un poisson plat) et le calmar comptent parmi les espèces utilisées. Une étude coréenne de 2012 cite les poissons plats et le saumon comme les plus souvent consommés en sashimi et en sushi en Asie.\n\nLes tranches sont accompagnées d'une garniture appelée tsuma. Elle comprend couramment du daikon, un gros radis blanc, des feuilles vertes de shiso, une plante aromatique, ou des algues comme le wakamé. Le wasabi, au goût piquant, et le gingembre servent de condiments.\n\nLe nom s'est étendu à des aliments simplement coupés et dressés de la même façon. On parle ainsi de sashimi pour du bœuf ou du cheval crus, mais aussi pour du konjac, une pâte végétale gélifiée, de la peau de tofu ou de l'avocat. Dans cet emploi élargi, le mot désigne une manière de présenter et d'assaisonner, et non plus un produit de la mer."
+    },
+    {
+      "heading": "Art de la découpe",
+      "refs": [
+        "source-d83283af6b9e6c60301a050f"
+      ],
+      "text": "La découpe agit directement sur la sensation en bouche. La chair du poisson est faite de fibres musculaires séparées par de fines membranes, visibles sur un bloc de thon sous forme de lignes blanches. Dans le magazine japonais Serai, des éditions Shogakukan, le chef Uchida, d'une maison de sushi de Tokyo, explique qu'il coupe en travers de ces lignes. Les fibres sont alors tranchées et le morceau paraît plus tendre.\n\nLe même chef résume sa règle ainsi : les chairs rouges se coupent épais, les blanches plus mince. Le thon rouge et tendre supporte une tranche épaisse, alors que le cardeau et la daurade, plus fermes, sont jugés meilleurs en tranches minces. Pour le thon, il emploie la coupe dite hirazukuri : la lame, perpendiculaire au bloc, est tirée sur toute sa longueur. Le calmar, aux fibres dures, est taillé en fines lanières. L'outil adapté est le yanagiba, un couteau conçu pour ce travail.\n\nCes principes sont ceux d'un professionnel et de sa maison. D'autres cuisiniers peuvent suivre des usages différents."
+    },
+    {
+      "heading": "Origines et nom",
+      "refs": [
+        "source-fb9dc4cea82beb2694844b57"
+      ],
+      "text": "L'histoire résumée ici suit surtout le Japanese Wiki Corpus, version anglaise d'articles encyclopédiques collaboratifs japonais. Selon cet ouvrage, le sashimi dérive du namasu, un plat plus ancien de poisson ou de viande crus, tranchés et assaisonnés. Il présente le namasu comme une création japonaise indépendante de la Chine, bien que le caractère qui le désigne soit chinois. Cette thèse n'engage que lui.\n\nLa première mention écrite qu'il signale se trouve dans le journal de la famille Suzuka, à la date du 21 juillet 1399. Elle associe le sashimi à la carpe, au wasabi et à l'irizake, une sauce à base de saké et de prune salée. Un livre de cuisine de l'école Shijo, compilé en 1489, applique ensuite le mot à des mets variés, dont des tranches de méduse et de faisan salé. Le terme ne se limitait donc pas au poisson.\n\nAvant que la sauce soja ne se répande, on utilisait l'irizake ou du vinaigre relevé de gingembre ou de moutarde. Les documents réunis ici ne permettent pas de dater avec précision le moment où la sauce soja s'est imposée.\n\nLittéralement, sashimi signifie « chair piquée ». Une explication y voit l'habitude de piquer la queue du poisson dans les tranches pour en indiquer l'espèce. Une autre suppose que l'on évitait le verbe « couper », frappé d'un tabou. Dans le Kansai, la région d'Osaka et de Kyoto, d'autres noms, comme otsukuri, se sont répandus à partir de l'époque d'Edo, qui va du XVIIe au XIXe siècle."
+    },
+    {
+      "heading": "Mets voisins dans le monde",
+      "refs": [
+        "source-fb9dc4cea82beb2694844b57",
+        "source-c40d0b8ec007b7f72807064c"
+      ],
+      "text": "Le Japon n'est pas le seul pays où l'on mange du poisson cru. Le Japanese Wiki Corpus décrit des tranches de poisson cru chez les Nanaï, un peuple du bassin de l'Amour, entre la Russie et la Chine. Il mentionne aussi la carpe crue des Hakka, dans la province chinoise du Fujian, et le ceviche du Pérou et du Chili, où le poisson est notamment assaisonné de citron vert et de sel. Ces ressemblances ne prouvent pas une origine commune.\n\nLe même ouvrage attribue en revanche à l'occupation japonaise l'habitude, dans une partie de la population de Dalian, en Chine, de manger en sashimi des poissons de mer.\n\nUne synthèse médicale parue en 2020 constate la popularité croissante de la cuisine japonaise dans le monde, sashimi et sushi compris. Ses auteurs y voient une raison de mieux faire connaître aux médecins d'autres pays les intoxications liées à ces mets."
+    },
+    {
+      "heading": "Parasites du poisson cru",
+      "refs": [
+        "source-dd6b96d70c56e3e8d087fe89",
+        "source-c40d0b8ec007b7f72807064c",
+        "source-492afdbc2ed938efb4458b8c",
+        "source-f68a14f77ab5dece3a705186"
+      ],
+      "text": "Le principal parasite en cause au Japon est l'anisakis, un ver dont les larves vivent dans des poissons de mer et des calmars. Le ministère japonais de la Santé cite notamment le maquereau, la sardine, le saumon et le thon. Avalée vivante, la larve peut pénétrer la paroi de l'estomac ou de l'intestin : c'est l'anisakiase. Selon la synthèse de 2020, l'anisakis cause plus de 100 épisodes d'intoxication par an au Japon, soit plus de 90 % de ceux dus à des parasites. Un article médical de 2016 avance 2000 à 3000 cas annuels dans ce pays. Les deux nombres ne comptent pas la même chose, car un épisode déclaré n'équivaut pas à un malade.\n\nLe sashimi n'est pas toujours l'aliment en cause. La synthèse de 2020 précise que, de 2013 à 2015, la plupart des intoxications par l'anisakis venaient de filets de maquereau marinés, le shime-saba.\n\nUn autre parasite, Kudoa septempunctata, est microscopique et se loge dans les muscles du cardeau hirame. Une étude nationale publiée en 2026 dénombre 2009 cas déclarés au Japon entre 2013 et 2023, avec un maximum de 429 en 2014. Des poissons plats, surtout en sashimi et en sushi, étaient impliqués dans 99 % des cas. Selon cette étude de 2026, les troubles digestifs, comme la diarrhée et les vomissements, apparaissent typiquement dans les 12 heures après l'ingestion d'un aliment contaminé et s'atténuent généralement en quelques jours. Ces relevés reposent sur les cas signalés et ne mesurent pas le risque couru à chaque repas."
+    },
+    {
+      "heading": "Manifestations et soins de l'anisakiase",
+      "refs": [
+        "source-492afdbc2ed938efb4458b8c",
+        "source-dd6b96d70c56e3e8d087fe89"
+      ],
+      "text": "L'anisakiase touche le plus souvent l'estomac. Selon l'article médical de 2016, qui décrit une patiente et résume d'autres travaux, la forme gastrique aiguë se déclare en général 12 à 24 heures après le repas, par des douleurs au ventre, des nausées et des vomissements. Le ministère japonais de la Santé décrit un début qui peut être plus précoce. La forme intestinale, plus rare, donne des signes peu spécifiques et peut être confondue avec une autre maladie. Une réaction allergique au ver ou à ses sécrétions est également possible.\n\nLa gravité varie. Dans de rares cas, la larve traverse la paroi digestive et provoque une inflammation du péritoine, la membrane qui tapisse l'abdomen. La patiente décrite en 2016 a dû être opérée.\n\nLa notion d'un repas récent de poisson cru oriente les médecins. Selon l'article de 2016, une endoscopie, examen fait avec une caméra souple, permet habituellement, dans la forme gastrique, de voir la larve et de la retirer avec une pince. Le même article juge les dosages d'anticorps souvent difficiles à interpréter et sans utilité en urgence. Pour l'intestin, il rapporte une étude japonaise de 201 cas : 56 % avaient des complications abdominales, mais seule une petite minorité des malades a subi une opération ouverte. Des publications y signalent aussi un effet favorable de l'albendazole, un antiparasitaire, sans que cet article établisse à qui il convient."
+    },
+    {
+      "heading": "Bactéries et chaîne du froid",
+      "refs": [
+        "source-80fa47458290af1803fbcd5c",
+        "source-568ca34834a47166e486805b",
+        "source-dc1398c0cfe7666fd9864518",
+        "source-c40d0b8ec007b7f72807064c"
+      ],
+      "text": "Des bactéries marines du genre Vibrio peuvent aussi contaminer le poisson cru. Une étude de laboratoire publiée en 2012 a déposé Vibrio parahaemolyticus, un agent d'intoxication alimentaire, sur des sashimis de poisson plat et de saumon achetés à Séoul. En bouillon de culture, cette bactérie ne se multipliait qu'à partir de 13 °C. Les auteurs rappellent que la réfrigération et la congélation ne la détruisent pas complètement. Le froid freine donc sa croissance sans rendre stérile un produit contaminé.\n\nL'origine du poisson compte également. En 2015, à Singapour, une épidémie à streptocoque du groupe B a touché 238 personnes. Elle était liée au yusheng, un plat chinois de poisson cru souvent préparé avec des espèces d'eau douce, et non au sashimi japonais. L'enquête parue en 2017 indique que les autorités ont ensuite interdit le poisson d'eau douce dans les plats crus prêts à manger. Le poisson de mer des fournisseurs de sashimi portait moins de bactéries que celui des marchés. Cependant, 24,8 % des échantillons de poisson de mer venant de restaurants et de snack-bars dépassaient au moins une limite sanitaire locale.\n\nLe poisson servi cru porte aussi un ensemble varié de bactéries, appelé flore. Une étude publiée en 2024 a analysé celle de 38 échantillons de sashimi de cinq types de poisson, recueillis à Taïwan. Sa composition variait selon le poisson, et la flore du saumon était la plus riche. Ce travail décrit des communautés microbiennes ; il ne mesure pas un risque de maladie.\n\nLes sashimis de viande posent un autre problème. La synthèse de 2020 range le sashimi de poulet parmi les causes possibles d'infection à Campylobacter, une bactérie digestive."
+    },
+    {
+      "heading": "Prévention et règles sanitaires",
+      "refs": [
+        "source-dd6b96d70c56e3e8d087fe89",
+        "source-492afdbc2ed938efb4458b8c",
+        "source-80fa47458290af1803fbcd5c"
+      ],
+      "text": "La fraîcheur ne garantit pas l'absence de larves d'anisakis. Celles-ci peuvent passer des viscères à la chair après la mort du poisson, ce qui explique l'intérêt d'une éviscération rapide. Le ministère japonais de la Santé souligne que le vinaigre, le sel, la sauce soja et le wasabi, aux quantités habituelles en cuisine, ne les tuent pas. La cuisson les détruit, mais le mets n'est alors plus un sashimi.\n\nPour prévenir l'anisakiase, le ministère japonais recommande notamment l'éviscération rapide, la recherche des larves à l'œil nu et la congélation, qui les tue. L'article médical de 2016 rapporte les repères de congélation de la FDA, l'agence américaine chargée des aliments et des médicaments : −35 °C ou moins pendant 15 heures, ou −20 °C ou moins pendant 7 jours. Le ministère japonais, qui les cite aussi, précise qu'ils concernent le poisson destiné à être mangé cru. Dans ses propres consignes, il retient une durée plus courte à −20 °C. Selon lui, la réglementation européenne et le Codex, un recueil international de normes alimentaires, retiennent également une durée plus courte à cette température. Les règles diffèrent donc selon les autorités.\n\nCes repères sont présentés ici pour la prévention de l'anisakiase. Ils ne permettent pas de conclure sur l'effet de la congélation contre Kudoa, l'autre parasite décrit plus haut. Ces repères n'assurent pas non plus la destruction des bactéries, dont la maîtrise dépend d'autres précautions tout au long de la préparation et de la vente."
+    }
+  ],
+  "slug": "article-37032e6815b21787981d3750",
+  "sources": [
+    {
+      "edition": "web-536bb87dca9b9785 · 2026-12-27 · ae6aec3a81259d89cf7d716236a6ebe79692a8b7f4ab8d83712d3b577e59a7ae",
+      "id": "source-fb9dc4cea82beb2694844b57",
+      "locator": "https://www.japanesewiki.com/culture/Sashimi.html",
+      "policy": {
+        "attribution": "Sashimi - Japanese Wiki Corpus · web-536bb87dca9b9785 · 2026-12-27 · ae6aec3a81259d89cf7d716236a6ebe79692a8b7f4ab8d83712d3b577e59a7ae",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Sashimi - Japanese Wiki Corpus · web-536bb87dca9b9785 · 2026-12-27 · ae6aec3a81259d89cf7d716236a6ebe79692a8b7f4ab8d83712d3b577e59a7ae",
+      "url": ""
+    },
+    {
+      "edition": "PMC3546782 · 2026-12-27 · b4540b4fc513ff2b2f33c5c5ce69d75fce2a045e8b313943bab32ea67f6230e0",
+      "id": "source-80fa47458290af1803fbcd5c",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC3546782.1/PMC3546782.1.xml",
+      "policy": {
+        "attribution": "Effect of Temperature on Growth of Vibrio paraphemolyticus and Vibrio vulnificus in Flounder, Salmon Sashimi and Oyster Meat · PMC3546782 · 2026-12-27 · b4540b4fc513ff2b2f33c5c5ce69d75fce2a045e8b313943bab32ea67f6230e0",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Effect of Temperature on Growth of Vibrio paraphemolyticus and Vibrio vulnificus in Flounder, Salmon Sashimi and Oyster Meat · PMC3546782 · 2026-12-27 · b4540b4fc513ff2b2f33c5c5ce69d75fce2a045e8b313943bab32ea67f6230e0",
+      "url": ""
+    },
+    {
+      "edition": "PMC7796784 · 2026-12-27 · 3f11d8dcaf1bafdab77e85ff390cabfa52401c8cbb50e711ca9743c9512bcb90",
+      "id": "source-c40d0b8ec007b7f72807064c",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC7796784.1/PMC7796784.1.xml",
+      "policy": {
+        "attribution": "A review of food poisoning caused by local food in Japan · PMC7796784 · 2026-12-27 · 3f11d8dcaf1bafdab77e85ff390cabfa52401c8cbb50e711ca9743c9512bcb90",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "A review of food poisoning caused by local food in Japan · PMC7796784 · 2026-12-27 · 3f11d8dcaf1bafdab77e85ff390cabfa52401c8cbb50e711ca9743c9512bcb90",
+      "url": ""
+    },
+    {
+      "edition": "PMC12957298 · 2026-12-27 · a60e6bf74900ab5b29c9db2bb72853a2d111275480388352060e53f85a16b405",
+      "id": "source-f68a14f77ab5dece3a705186",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12957298.1/PMC12957298.1.xml",
+      "policy": {
+        "attribution": "Epidemiology of Kudoa septempunctata food poisoning in Japan from 2013 to 2023 · PMC12957298 · 2026-12-27 · a60e6bf74900ab5b29c9db2bb72853a2d111275480388352060e53f85a16b405",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Epidemiology of Kudoa septempunctata food poisoning in Japan from 2013 to 2023 · PMC12957298 · 2026-12-27 · a60e6bf74900ab5b29c9db2bb72853a2d111275480388352060e53f85a16b405",
+      "url": ""
+    },
+    {
+      "edition": "web-6a55bd36e2365ecc · 2026-12-27 · 5ad4745c5ac4a5aa4821e1ca4ba3befd7a6c4e0fe354d4f1c3c9fffdab511871",
+      "id": "source-d83283af6b9e6c60301a050f",
+      "locator": "https://serai.jp/gourmet/348460",
+      "policy": {
+        "attribution": "鮪・平目・イカ「刺身」の上手な切り方【プロ直伝の技とコツ】 | サライ.jp｜小学館の雑誌『サライ』公式サイト · web-6a55bd36e2365ecc · 2026-12-27 · 5ad4745c5ac4a5aa4821e1ca4ba3befd7a6c4e0fe354d4f1c3c9fffdab511871",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "鮪・平目・イカ「刺身」の上手な切り方【プロ直伝の技とコツ】 | サライ.jp｜小学館の雑誌『サライ』公式サイト · web-6a55bd36e2365ecc · 2026-12-27 · 5ad4745c5ac4a5aa4821e1ca4ba3befd7a6c4e0fe354d4f1c3c9fffdab511871",
+      "url": ""
+    },
+    {
+      "edition": "PMC10914738 · 2026-12-27 · 9899fccafd4510f82c743d1aa6347cd697d7247a71318fcf5aebbbdf609ef86e",
+      "id": "source-dc1398c0cfe7666fd9864518",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC10914738.1/PMC10914738.1.xml",
+      "policy": {
+        "attribution": "Uncovering the microbiome landscape in sashimi delicacies · PMC10914738 · 2026-12-27 · 9899fccafd4510f82c743d1aa6347cd697d7247a71318fcf5aebbbdf609ef86e",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Uncovering the microbiome landscape in sashimi delicacies · PMC10914738 · 2026-12-27 · 9899fccafd4510f82c743d1aa6347cd697d7247a71318fcf5aebbbdf609ef86e",
+      "url": ""
+    },
+    {
+      "edition": "web-f50ae04bbdf22c20 · 2026-12-27 · 187b0dff6173270302ca6fb74c2a2d15e7dc4f142e01368ee0ce77b91d8d0962",
+      "id": "source-dd6b96d70c56e3e8d087fe89",
+      "locator": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/0000042953.html",
+      "policy": {
+        "attribution": "アニサキスによる食中毒を予防しましょう｜厚生労働省 · web-f50ae04bbdf22c20 · 2026-12-27 · 187b0dff6173270302ca6fb74c2a2d15e7dc4f142e01368ee0ce77b91d8d0962",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "アニサキスによる食中毒を予防しましょう｜厚生労働省 · web-f50ae04bbdf22c20 · 2026-12-27 · 187b0dff6173270302ca6fb74c2a2d15e7dc4f142e01368ee0ce77b91d8d0962",
+      "url": ""
+    },
+    {
+      "edition": "PMC5137990 · 2026-12-27 · abfa1b3523c3c3feaf116e30c9d4e0dabed092829f6f24ff2b9ab250e4a2bc39",
+      "id": "source-492afdbc2ed938efb4458b8c",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC5137990.1/PMC5137990.1.xml",
+      "policy": {
+        "attribution": "Gastrointestinal Anisakidosis – Watch What You Eat · PMC5137990 · 2026-12-27 · abfa1b3523c3c3feaf116e30c9d4e0dabed092829f6f24ff2b9ab250e4a2bc39",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Gastrointestinal Anisakidosis – Watch What You Eat · PMC5137990 · 2026-12-27 · abfa1b3523c3c3feaf116e30c9d4e0dabed092829f6f24ff2b9ab250e4a2bc39",
+      "url": ""
+    },
+    {
+      "edition": "PMC5708258 · 2026-12-27 · 10369247ac4236258f83341b72efc617690a59bc5015e182407f52a19e91d4d6",
+      "id": "source-568ca34834a47166e486805b",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC5708258.1/PMC5708258.1.xml",
+      "policy": {
+        "attribution": "Group B Streptococcus Infections Caused by Improper Sourcing and Handling of Fish for Raw Consumption, Singapore, 2015–2016 · PMC5708258 · 2026-12-27 · 10369247ac4236258f83341b72efc617690a59bc5015e182407f52a19e91d4d6",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Group B Streptococcus Infections Caused by Improper Sourcing and Handling of Fish for Raw Consumption, Singapore, 2015–2016 · PMC5708258 · 2026-12-27 · 10369247ac4236258f83341b72efc617690a59bc5015e182407f52a19e91d4d6",
+      "url": ""
+    }
+  ],
+  "title": "Sashimi",
+  "type": "Article"
+}
