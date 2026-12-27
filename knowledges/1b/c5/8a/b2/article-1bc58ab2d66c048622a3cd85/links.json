@@ -1,9 +1,59 @@
 {
-  "texts": {},
-  "refused": {},
+  "texts": {
+    "7333c8771de218f197b1b62293836c01b3e4907cfe4f605cf4c0a635207fc4a6": [
+      [
+        35,
+        38,
+        "article-ffbab4fdc5c21d34b15fc5a1"
+      ],
+      [
+        159,
+        163,
+        "article-4f6dc0e0a6a553b2c175708b"
+      ]
+    ],
+    "cc0ba201daa9879799d989183dfa16a3882ffbffad759663dd470c4dfcff0b53": [
+      [
+        691,
+        696,
+        "article-cf20541c8fb33e7066412009"
+      ]
+    ],
+    "df7af15989ec79a09801aa8024a807bfa54d3ecdd6fbfa0bcce288385af598e1": [
+      [
+        1150,
+        1154,
+        "article-fba73214e60ba237adbf99cd"
+      ]
+    ],
+    "5bad3fbc306035a95ac11939bdc77c71d8ba0fcfb69f5932c62f9d4fbbd43703": [
+      [
+        378,
+        403,
+        "article-98cade58155cd017710310bf"
+      ]
+    ]
+  },
+  "refused": {
+    "7333c8771de218f197b1b62293836c01b3e4907cfe4f605cf4c0a635207fc4a6": [
+      [
+        9,
+        13,
+        "article-4f6dc0e0a6a553b2c175708b"
+      ],
+      [
+        1130,
+        1133,
+        "article-ffbab4fdc5c21d34b15fc5a1"
+      ]
+    ]
+  },
   "names": {
     "title": "Cache HTTP",
+    "proper": false,
     "forms": [
+      "Cache HTTP",
+      "caches HTTP",
       "mise en cache HTTP",
       "cache web"
     ]
