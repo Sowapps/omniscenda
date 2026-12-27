@@ -1,0 +1,22 @@
+{
+  "clinical": false,
+  "meaning": "Plat de la cuisine américaine, cette pizza originaire de New York se distingue par sa pâte fine, son grand diamètre et sa vente en parts.",
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "alimentation/plats",
+  "alias": "pizza-new-yorkaise",
+  "filename": "article-a11747779ab4746450e9c963.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "d6f8b6d025ef3239cf01032bba3415758fa7c2385cf6b385b22630d8e728e7a4",
+    "layout.json": "799ad52f110ed7c2b920db7f61fa295bda5692663370e4bca3e5067fef4bc7c0",
+    "links.json": "e6b8728dcd2e4651a7491365c0bbfd3f35b5bfecd9a77074f88bffbd90d9bf5a",
+    "record.json": "d6fba912b49b1872068917ad1e72f9e102feae7bb9a3299df240f0ee35a93802"
+  }
+}
