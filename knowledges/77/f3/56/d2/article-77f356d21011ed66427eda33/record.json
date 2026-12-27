@@ -1,0 +1,234 @@
+{
+  "allowed": true,
+  "facts": [],
+  "id": "article-77f356d21011ed66427eda33",
+  "kind": "subject",
+  "lang": "fr",
+  "lead": "CSS, sigle de l'anglais Cascading Style Sheets (« feuilles de style en cascade »), est un langage informatique qui décrit la présentation des pages web et d'autres documents structurés : couleurs, polices, espacements, disposition des éléments. Il est l'un des trois principaux langages du Web, avec HTML, qui structure le contenu, et JavaScript, qui gère les comportements. Le mot « cascade » désigne la méthode qui départage les règles lorsque plusieurs feuilles de style, celles du navigateur, de l'auteur de la page ou de l'internaute, s'appliquent au même élément. Présenté en 1994, CSS est devenu en 1996 une spécification recommandée par le World Wide Web Consortium (W3C), l'organisme qui élabore des standards du Web.",
+  "leadRefs": [
+    "source-13006218958b4db86c9d8c58",
+    "source-3aa962c9491575e873983d62",
+    "source-7478514530197b545580568d",
+    "source-78eaf20f6b5c6fe77ec4b774",
+    "source-dc32100993d6666fe4d24635"
+  ],
+  "policy": {
+    "attribution": "CSS",
+    "export": true,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "relations": [],
+  "revision": 1,
+  "sections": [
+    {
+      "heading": "Des règles pour décrire l'apparence",
+      "refs": [
+        "source-7478514530197b545580568d",
+        "source-02c0127b187a39b6ebb7f2c7",
+        "source-dc32100993d6666fe4d24635"
+      ],
+      "text": "Une feuille de style est un ensemble de règles. Chaque règle comporte un sélecteur, qui indique les éléments visés, et une déclaration, qui associe une propriété à une valeur. Dans l'exemple donné par la spécification CSS 2.2 du W3C, le sélecteur « h1 » vise les titres principaux d'une page et la déclaration « color: red » donne la couleur rouge à leur texte. Une même règle peut contenir plusieurs déclarations, par exemple pour fixer à la fois la couleur du texte et celle du fond.\n\nCe document compte plus de 90 propriétés. Ce nombre ne vaut que pour lui : il ne mesure pas l'ensemble du langage, dont d'autres parties sont décrites ailleurs.\n\nLes règles peuvent être placées dans un fichier séparé, portant généralement l'extension .css, dans l'en-tête de la page ou directement sur un élément. CSS n'est pas réservé à HTML : il peut mettre en forme tout document structuré, notamment en XML, un langage où les auteurs créent leurs propres éléments. Le navigateur ne sait pas d'avance comment afficher ces éléments inventés, d'où l'importance d'une feuille de style."
+    },
+    {
+      "heading": "La cascade et l'héritage",
+      "refs": [
+        "source-78eaf20f6b5c6fe77ec4b774",
+        "source-53c5cf1855b7651fa2d3bb46",
+        "source-7478514530197b545580568d"
+      ],
+      "text": "Plusieurs règles peuvent donner des valeurs différentes à la même propriété d'un même élément. Selon MDN, la documentation pour développeurs de Mozilla, le navigateur examine d'abord l'origine et l'importance des déclarations. Dans le cas ordinaire, les styles de l'auteur de la page l'emportent sur ceux de l'internaute, qui l'emportent sur ceux du navigateur. La mention « !important » modifie ce classement : une déclaration du navigateur, normalement au rang le plus faible, passe alors devant les déclarations ordinaires de l'auteur.\n\nÀ l'intérieur d'une même origine, un auteur peut aussi répartir ses styles en « couches » ordonnées. Les styles ordinaires placés hors de toute couche ont priorité sur ceux qui sont dans une couche. Vient ensuite la spécificité, c'est-à-dire le degré de précision du sélecteur : un sélecteur qui vise une classe, une étiquette attribuée à certains éléments, l'emporte sur un sélecteur qui vise tous les éléments d'un type. À égalité sur tous ces critères, la dernière règle écrite s'applique.\n\nL'héritage intervient quand aucune valeur n'est fixée pour un élément. Certaines propriétés, comme la couleur du texte, sont alors transmises par l'élément qui le contient : un paragraphe prend la couleur définie pour le corps de la page. D'autres, comme la largeur, les marges ou les bordures, ne se transmettent pas. Sans cette distinction, encadrer une liste reviendrait à encadrer aussi chacune de ses lignes."
+    },
+    {
+      "heading": "Une proposition fondée sur le partage",
+      "refs": [
+        "source-06c4303589eb4313cd62c291",
+        "source-dc32100993d6666fe4d24635",
+        "source-5f8cead744da42af4370c029",
+        "source-78eaf20f6b5c6fe77ec4b774"
+      ],
+      "text": "En octobre 1994, Håkon Wium Lie, qui fera ensuite partie de l'équipe technique du W3C, publie sur le Web une première proposition de feuilles de style en cascade. Elle est présentée le mois suivant à une conférence sur le Web, à Chicago. Ce texte, qui se déclare inachevé, cherche un équilibre : l'auteur veut souvent donner une allure propre à ses documents, tandis que le lecteur règle ses préférences pour que tous les documents se ressemblent davantage. Tous deux doivent disposer de la même notation.\n\nLe mécanisme envisagé diffère de la cascade actuelle. Chaque feuille de style réclame un pourcentage d'influence sur une propriété. Si l'une demande 40 % d'influence sur la taille d'un titre, une feuille suivante peut obtenir jusqu'à 60 %, et une moyenne pondérée est calculée à l'affichage. Le document reconnaît que ce calcul convient mal aux polices, qu'on ne sait pas mélanger de façon évidente. Aujourd'hui, la cascade choisit une déclaration au lieu de faire une moyenne.\n\nSelon l'historique publié par le W3C, certains jugent alors CSS trop simple et réclament la puissance d'un langage de programmation complet. Ses concepteurs font le choix inverse, celui d'un format déclaratif : on y décrit le résultat voulu, non les étapes pour l'obtenir. En avril 1995, Lie et Bert Bos, qui travaille lui aussi sur les feuilles de style, montrent des navigateurs capables de les utiliser, Arena et Argo. Ils défendent l'idée que le lecteur doit avoir le dernier mot en cas de conflit. D'autres soutiennent que l'auteur doit décider, par exemple pour des avertissements dont la taille serait imposée par la loi."
+    },
+    {
+      "heading": "De la norme aux navigateurs",
+      "refs": [
+        "source-dc32100993d6666fe4d24635",
+        "source-804114747cd274520aa0f64e"
+      ],
+      "text": "Le premier niveau de CSS devient une Recommandation du W3C en décembre 1996, après de longues négociations auxquelles participe un représentant de Netscape, alors concurrent de Microsoft. Un groupe de travail propre à CSS est créé en février 1997, et le niveau 2 est recommandé en mai 1998. Le groupe travaille ensuite en parallèle sur des corrections et sur de nouveaux modules, des parties du langage traitées séparément. Selon MDN, ces modules ont fini par avancer à des rythmes si différents qu'il est devenu plus efficace de les publier séparément, chacun avec son propre niveau, c'est-à-dire son numéro de version. Il n'existe donc pas de version d'ensemble appelée CSS3 ou CSS4 ; le W3C publie périodiquement un instantané, un état des lieux des parties stables et de l'avancement des modules. Les sources consultées ne permettent pas d'établir la liste des modules en vigueur aujourd'hui, ni leur degré d'avancement.\n\nUne norme publiée ne garantit pas un affichage identique partout. D'après l'historique du W3C, lui-même acteur de cette histoire, Internet Explorer 3 est en août 1996 le premier navigateur commercial à prendre en charge CSS, avant même la version définitive du texte. Il gère correctement la plupart des propriétés de couleur, de fond, de police et de texte, mais peu celles qui règlent les boîtes entourant les éléments. Netscape Navigator 4 couvre un large éventail de fonctions, dont beaucoup se révèlent inutilisables faute de tests suffisants. En novembre 1998, le Web Standards Project, un groupe qui fait pression sur Microsoft, publie une liste des dix principaux problèmes de CSS dans Internet Explorer.\n\nPour réduire ces écarts, Eric Meyer et des bénévoles mettent au point une série de tests destinée aux concepteurs de navigateurs. Todd Fahrner y ajoute en octobre 1998 un essai particulièrement exigeant, le « test acide ». Certaines fonctions attendent malgré tout longtemps : le niveau 2 prévoyait de joindre une police à une page, mais le même historique indique que seul Internet Explorer l'a permis pendant dix ans."
+    },
+    {
+      "heading": "Mise en page et adaptation aux écrans",
+      "refs": [
+        "source-3aa962c9491575e873983d62",
+        "source-13006218958b4db86c9d8c58"
+      ],
+      "text": "CSS sert aussi à organiser l'espace d'une page. Deux outils ont renouvelé cette tâche. Flexbox dirige et aligne les éléments placés dans un conteneur. Sa spécification a connu plusieurs changements importants entre 2010 et 2013, avant une prise en charge par l'ensemble des navigateurs en 2014, selon l'édition 2019 du Web Almanac, un état des lieux du Web publié par HTTP Archive. La grille, ou Grid, permet de définir des rangées et des colonnes. La même édition situe sa sortie finale en 2017, presque simultanée dans les différents navigateurs.\n\nLes requêtes média adaptent les styles au contexte : dimensions de la fenêtre, impression ou certains réglages d'accessibilité. Une même page peut ainsi changer de disposition entre un téléphone et un grand écran. Les propriétés personnalisées, souvent appelées variables CSS, donnent un nom à une valeur, par exemple une couleur, que la fonction var() permet ensuite d'utiliser.\n\nDans les pages analysées pour l'édition 2022 du Web Almanac, 74 % utilisaient flexbox pour leur mise en page, contre 71 % en 2021. Pour la grille, la part passait de 8 % à 12 %. Les propriétés personnalisées, employées avec var(), figuraient dans 43 % des pages. Ces chiffres décrivent un échantillon à une date donnée ; ils ne disent rien des usages actuels ni de la qualité des pages."
+    },
+    {
+      "heading": "Accessibilité et bonnes pratiques",
+      "refs": [
+        "source-02c0127b187a39b6ebb7f2c7"
+      ],
+      "text": "WebAIM, un organisme spécialisé dans l'accessibilité du Web, voit dans la séparation du contenu et de la présentation un avantage majeur de CSS. Si le texte, les titres et les listes sont correctement définis en HTML, ils devraient rester compréhensibles même lorsque les styles sont désactivés ou remplacés. Une personne malvoyante peut ainsi agrandir le texte ou renforcer les contrastes, et une personne dyslexique changer de police ou d'espacement. Encore faut-il que la page soit conçue pour supporter ces modifications.\n\nCSS peut aussi créer des obstacles. La plupart des styles ne changent pas ce que lit un lecteur d'écran, le logiciel qui restitue une page notamment par la voix. Mais certaines déclarations, comme « display: none », font disparaître un contenu à la fois de l'affichage et de cette lecture. À l'inverse, un mot seulement mis en gras par CSS n'est pas signalé comme important, et une image de fond ne peut pas recevoir directement de texte de remplacement.\n\nL'ordre des éléments demande la même attention. CSS peut les déplacer à l'écran sans modifier leur ordre dans le code HTML, que suivent le lecteur d'écran et la navigation au clavier. WebAIM recommande donc que l'ordre visible et celui du code concordent en général, et que le sens de la page soit porté par HTML plutôt que par la seule apparence."
+    }
+  ],
+  "slug": "article-77f356d21011ed66427eda33",
+  "sources": [
+    {
+      "edition": "web-36e6045759a45579 · 2026-12-27 · 67e6a0a984e2ead6e437730ee7823da2b78edeaf392d2de9678d5920e5adb4ed",
+      "id": "source-13006218958b4db86c9d8c58",
+      "locator": "https://almanac.httparchive.org/en/2022/css",
+      "policy": {
+        "attribution": "CSS | 2022 | The Web Almanac by HTTP Archive · web-36e6045759a45579 · 2026-12-27 · 67e6a0a984e2ead6e437730ee7823da2b78edeaf392d2de9678d5920e5adb4ed",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "CSS | 2022 | The Web Almanac by HTTP Archive · web-36e6045759a45579 · 2026-12-27 · 67e6a0a984e2ead6e437730ee7823da2b78edeaf392d2de9678d5920e5adb4ed",
+      "url": ""
+    },
+    {
+      "edition": "web-01f11f11205ae15b · 2026-12-27 · b0e87aede8f384adff2f18ac9f0bd57f325676fdfd5d043a2da17a9a23e9172c",
+      "id": "source-3aa962c9491575e873983d62",
+      "locator": "https://almanac.httparchive.org/en/2019/css",
+      "policy": {
+        "attribution": "CSS | 2019 | The Web Almanac by HTTP Archive · web-01f11f11205ae15b · 2026-12-27 · b0e87aede8f384adff2f18ac9f0bd57f325676fdfd5d043a2da17a9a23e9172c",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "CSS | 2019 | The Web Almanac by HTTP Archive · web-01f11f11205ae15b · 2026-12-27 · b0e87aede8f384adff2f18ac9f0bd57f325676fdfd5d043a2da17a9a23e9172c",
+      "url": ""
+    },
+    {
+      "edition": "web-dd497211c563bf22 · 2026-12-27 · caab53f86dfdadd09a70ce592bbec26a8becc80bdf9cff28c8e097b822f55064",
+      "id": "source-7478514530197b545580568d",
+      "locator": "https://www.w3.org/TR/CSS22/intro.html",
+      "policy": {
+        "attribution": "Introduction to CSS 2.2 · web-dd497211c563bf22 · 2026-12-27 · caab53f86dfdadd09a70ce592bbec26a8becc80bdf9cff28c8e097b822f55064",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Introduction to CSS 2.2 · web-dd497211c563bf22 · 2026-12-27 · caab53f86dfdadd09a70ce592bbec26a8becc80bdf9cff28c8e097b822f55064",
+      "url": ""
+    },
+    {
+      "edition": "web-6654ac74ee8561db · 2026-12-27 · 6d49f7f2c5d78957093674723f2d1b4a0fa133ced63813e221c202267121d187",
+      "id": "source-78eaf20f6b5c6fe77ec4b774",
+      "locator": "https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Cascade/Introduction",
+      "policy": {
+        "attribution": "Introduction to the CSS cascade - CSS | MDN · web-6654ac74ee8561db · 2026-12-27 · 6d49f7f2c5d78957093674723f2d1b4a0fa133ced63813e221c202267121d187",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Introduction to the CSS cascade - CSS | MDN · web-6654ac74ee8561db · 2026-12-27 · 6d49f7f2c5d78957093674723f2d1b4a0fa133ced63813e221c202267121d187",
+      "url": ""
+    },
+    {
+      "edition": "web-5cc7c7b6387d6329 · 2026-12-27 · ad1892412fa58a2ca32352fec346d708d6d14ebf0ba3aa16b9dd77e33bc292c3",
+      "id": "source-dc32100993d6666fe4d24635",
+      "locator": "https://www.w3.org/Style/CSS20/history.html",
+      "policy": {
+        "attribution": "A brief history of CSS until 2016 · web-5cc7c7b6387d6329 · 2026-12-27 · ad1892412fa58a2ca32352fec346d708d6d14ebf0ba3aa16b9dd77e33bc292c3",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "A brief history of CSS until 2016 · web-5cc7c7b6387d6329 · 2026-12-27 · ad1892412fa58a2ca32352fec346d708d6d14ebf0ba3aa16b9dd77e33bc292c3",
+      "url": ""
+    },
+    {
+      "edition": "web-ad19e1b3b206bd63 · 2026-12-27 · 79edee366edc10a9cd9d35586716ee7f0fb0e18a78dbd2a8f2cefc1eb23ec794",
+      "id": "source-02c0127b187a39b6ebb7f2c7",
+      "locator": "https://webaim.org/techniques/css/",
+      "policy": {
+        "attribution": "WebAIM: Accessible CSS · web-ad19e1b3b206bd63 · 2026-12-27 · 79edee366edc10a9cd9d35586716ee7f0fb0e18a78dbd2a8f2cefc1eb23ec794",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "WebAIM: Accessible CSS · web-ad19e1b3b206bd63 · 2026-12-27 · 79edee366edc10a9cd9d35586716ee7f0fb0e18a78dbd2a8f2cefc1eb23ec794",
+      "url": ""
+    },
+    {
+      "edition": "web-4530b2dce31f1b87 · 2026-12-27 · 16e3e6cec29b3c61f0b19ccfd976f7db3bcfc9a023e9e2e1d5b27dc3b19defb5",
+      "id": "source-53c5cf1855b7651fa2d3bb46",
+      "locator": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Styling_basics/Handling_conflicts",
+      "policy": {
+        "attribution": "Handling conflicts - Learn web development | MDN · web-4530b2dce31f1b87 · 2026-12-27 · 16e3e6cec29b3c61f0b19ccfd976f7db3bcfc9a023e9e2e1d5b27dc3b19defb5",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Handling conflicts - Learn web development | MDN · web-4530b2dce31f1b87 · 2026-12-27 · 16e3e6cec29b3c61f0b19ccfd976f7db3bcfc9a023e9e2e1d5b27dc3b19defb5",
+      "url": ""
+    },
+    {
+      "edition": "web-1a8398c48884f58e · 2026-12-27 · 3e05bf5baff828d7880a83fb90a0043549acad081603782ade7f98eb6a059c90",
+      "id": "source-06c4303589eb4313cd62c291",
+      "locator": "https://www.wiumlie.no/2006/phd/",
+      "policy": {
+        "attribution": "PhD Thesis: Cascading Style Sheets · web-1a8398c48884f58e · 2026-12-27 · 3e05bf5baff828d7880a83fb90a0043549acad081603782ade7f98eb6a059c90",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "PhD Thesis: Cascading Style Sheets · web-1a8398c48884f58e · 2026-12-27 · 3e05bf5baff828d7880a83fb90a0043549acad081603782ade7f98eb6a059c90",
+      "url": ""
+    },
+    {
+      "edition": "web-e9ceaffbaec2da75 · 2026-12-27 · ce430da4f695139f3437a8be58144f4a34ea97ee65d99d47a953918fefde6172",
+      "id": "source-5f8cead744da42af4370c029",
+      "locator": "https://www.w3.org/People/howcome/p/cascade",
+      "policy": {
+        "attribution": "Cascading HTML Style Sheets -- A Proposal · web-e9ceaffbaec2da75 · 2026-12-27 · ce430da4f695139f3437a8be58144f4a34ea97ee65d99d47a953918fefde6172",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Cascading HTML Style Sheets -- A Proposal · web-e9ceaffbaec2da75 · 2026-12-27 · ce430da4f695139f3437a8be58144f4a34ea97ee65d99d47a953918fefde6172",
+      "url": ""
+    },
+    {
+      "edition": "web-2daee009da910bbf · 2026-12-27 · d15cb9d81600caab14cf8428581b83f0330238022b7eeb78f2a246ae003a0ace",
+      "id": "source-804114747cd274520aa0f64e",
+      "locator": "https://developer.mozilla.org/en-US/docs/Web/CSS",
+      "policy": {
+        "attribution": "CSS: Cascading Style Sheets | MDN · web-2daee009da910bbf · 2026-12-27 · d15cb9d81600caab14cf8428581b83f0330238022b7eeb78f2a246ae003a0ace",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "CSS: Cascading Style Sheets | MDN · web-2daee009da910bbf · 2026-12-27 · d15cb9d81600caab14cf8428581b83f0330238022b7eeb78f2a246ae003a0ace",
+      "url": ""
+    }
+  ],
+  "title": "CSS",
+  "type": "Article"
+}
