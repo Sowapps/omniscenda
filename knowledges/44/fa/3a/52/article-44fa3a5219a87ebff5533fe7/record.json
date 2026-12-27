@@ -1,0 +1,210 @@
+{
+  "allowed": true,
+  "facts": [],
+  "id": "article-44fa3a5219a87ebff5533fe7",
+  "kind": "subject",
+  "lang": "fr",
+  "lead": "Node.js est un environnement d'exécution JavaScript : un logiciel libre qui permet de faire fonctionner des programmes écrits en JavaScript en dehors d'un navigateur web. Il s'utilise notamment sous Windows, Linux et macOS, et sert beaucoup à écrire la partie serveur des applications web, c'est-à-dire les programmes qui répondent aux demandes envoyées par les navigateurs. Créé par Ryan Dahl en 2009, il associe le moteur V8 de Google à un mode de fonctionnement qui évite de rester inactif pendant les échanges avec le réseau ou les fichiers. Il est aujourd'hui rattaché à la fondation OpenJS et s'accompagne de npm, un vaste catalogue de modules réutilisables.",
+  "leadRefs": [
+    "source-01e286b03622f6cb0191bc38",
+    "source-798ee69d4ca8aa65a7bc1a92",
+    "source-4479b36410c3eeecd80033c3",
+    "source-d90d19c32ce94179305b37cc"
+  ],
+  "policy": {
+    "attribution": "Node.js",
+    "export": true,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "relations": [],
+  "revision": 1,
+  "sections": [
+    {
+      "heading": "Les composants du logiciel",
+      "refs": [
+        "source-798ee69d4ca8aa65a7bc1a92",
+        "source-01e286b03622f6cb0191bc38",
+        "source-49401ce04874fa55660e7fb4"
+      ],
+      "text": "Node.js n'est pas un langage : le langage est JavaScript, et Node.js fournit ce qu'il faut pour l'exécuter hors du navigateur. Son premier composant est V8, le moteur du navigateur Google Chrome. Écrit en C++, V8 traduit le code JavaScript en instructions directement exécutables par le processeur, au moment où le programme tourne. Google l'a publié comme logiciel libre en 2008.\n\nLe deuxième composant est libuv, une bibliothèque écrite en langage C. Elle gère les opérations asynchrones, c'est-à-dire celles que l'on lance sans attendre leur résultat pour passer à la suite. S'y ajoute une bibliothèque standard, ensemble de fonctions prêtes à l'emploi, qui permet entre autres de communiquer sur le réseau. Son module http suffit à créer un serveur web.\n\nLe code peut être découpé en modules selon deux systèmes : CommonJS, qui emploie l'instruction require, et les modules ECMAScript, qui emploient import. ECMAScript est la norme qui définit JavaScript. Node.js accepte aussi des extensions écrites en C ou en C++, que le programme JavaScript charge comme des modules."
+    },
+    {
+      "heading": "La boucle d'événements",
+      "refs": [
+        "source-49401ce04874fa55660e7fb4",
+        "source-798ee69d4ca8aa65a7bc1a92",
+        "source-5839954e786948d6782650d4"
+      ],
+      "text": "Un serveur passe une partie de son temps à attendre une base de données, un fichier ou une réponse du réseau. Ces échanges sont appelés entrées-sorties. Node.js ne crée pas un nouveau fil d'exécution, ou suite d'instructions menée en parallèle, pour chaque demande reçue. Par défaut, il exécute le code JavaScript sur un seul fil. Il confie dès que possible les entrées-sorties au noyau du système d'exploitation et reprend le traitement lorsque la réponse arrive.\n\nLa boucle d'événements organise ces reprises. À chaque tour, elle exécute des fonctions dites de rappel, préparées par le programme. Un tutoriel d'IBM distingue trois phases où s'exécute le code du développeur : celle des minuteries, pour les tâches différées ; celle de l'interrogation, qui traite les événements d'entrée-sortie ; celle de la vérification, pour les fonctions à lancer juste après l'interrogation. Les autres phases servent au fonctionnement interne. Quand il ne reste ni entrée-sortie ni minuterie en attente, le programme s'arrête.\n\nSelon la documentation du projet, cette organisation permet à un seul serveur de gérer des milliers de connexions simultanées sans que le développeur ait à coordonner de nombreux fils, source possible d'erreurs. Elle a une contrepartie : une fonction de rappel trop longue occupe le fil et retarde les suivantes. Un minuteur peut ainsi se déclencher après le délai demandé. Le modèle convient donc surtout aux programmes qui attendent souvent et calculent peu à chaque étape. Ces descriptions expliquent un principe ; elles ne mesurent pas la vitesse de Node.js par rapport à d'autres technologies."
+    },
+    {
+      "heading": "Des débuts à la scission",
+      "refs": [
+        "source-01e286b03622f6cb0191bc38"
+      ],
+      "text": "Node.js n'a pas inventé l'usage de JavaScript sur les serveurs. D'après Wikipédia, un produit de Netscape, LiveWire Pro Web, l'avait précédé d'environ 13 ans. Ryan Dahl écrit la première version en 2009, pour Linux et Mac OS X seulement, puis présente le projet le 8 novembre 2009 à la JSConf européenne, une conférence consacrée à JavaScript. L'entreprise Joyent parraine ensuite le développement. Le gestionnaire de paquets npm apparaît en janvier 2010.\n\nLa place de Joyent dans la conduite du projet finit par susciter un désaccord. En décembre 2014, Fedor Indutny crée io.js, une version dérivée du même code mais développée séparément. Elle se veut plus ouverte aux avis de la communauté et suit de plus près les nouvelles versions de V8.\n\nUne fondation Node.js est annoncée en février 2015 pour réconcilier les deux branches. Leur réunion aboutit en septembre 2015 à la version 4.0, issue de Node.js 0.12 et d'io.js 3.3. Elle inaugure aussi des versions à support de longue durée, corrigées pendant une période prolongée. Cette chronologie repose ici sur la synthèse de Wikipédia."
+    },
+    {
+      "heading": "Une gouvernance partagée",
+      "refs": [
+        "source-0f5ebc94a057441f0bcde863",
+        "source-09190189a91f22fe6cad2abd"
+      ],
+      "text": "Le 12 mars 2019, la fondation Node.js et la fondation JS ont annoncé leur fusion au sein de la fondation OpenJS. Selon le communiqué de la Linux Foundation, qui a participé au rapprochement, la nouvelle structure doit offrir un cadre neutre à des projets JavaScript, supprimer les tâches en double et coordonner les financements. Elle réunit dès l'origine Node.js et d'autres outils connus des développeurs web, comme jQuery et webpack. Google, IBM, Microsoft, PayPal et Joyent figurent alors parmi ses membres. Ce texte promotionnel expose des objectifs ; il ne démontre pas qu'ils ont été atteints.\n\nLe soutien de grandes entreprises ne signifie pas que le logiciel soit produit surtout par des salariés affectés à cette tâche. Le projet indique que sa maintenance repose principalement sur des bénévoles. Certains contributeurs sont parrainés, mais l'essentiel de la relecture du code, du traitement des failles et de la préparation des versions se fait sur du temps libre."
+    },
+    {
+      "heading": "Les usages",
+      "refs": [
+        "source-798ee69d4ca8aa65a7bc1a92",
+        "source-01e286b03622f6cb0191bc38",
+        "source-4479b36410c3eeecd80033c3"
+      ],
+      "text": "L'exemple d'initiation le plus courant avec Node.js est un petit serveur web. La documentation du projet met en avant un avantage pratique : les développeurs qui écrivent déjà du JavaScript pour le navigateur peuvent programmer le serveur sans apprendre un langage entièrement différent. Ils choisissent aussi la version de JavaScript disponible en choisissant celle de Node.js, alors que, dans un navigateur, ils dépendent des mises à jour faites par les utilisateurs.\n\nLes usages vont au-delà de cet exemple. Selon Wikipédia, exécuter JavaScript sur le serveur sert couramment à produire le contenu de pages web avant leur envoi au navigateur. Node.js permet aussi d'écrire des outils en ligne de commande, c'est-à-dire des programmes que l'on lance en tapant une instruction dans une fenêtre de texte, le terminal. Sa conception vise en particulier les applications web qui effectuent de nombreuses entrées-sorties, ainsi que les applications web en temps réel, où les échanges doivent se faire presque sans délai, comme les programmes de communication instantanée ou les jeux dans le navigateur.\n\nPour les applications web, les développeurs s'appuient souvent sur des cadres logiciels, qui fournissent une structure et des fonctions communes à de nombreuses applications. Express, Fastify, Next.js et Meteor en sont des exemples.\n\nWikipédia et le site spécialisé InfoQ, qui renvoient tous deux à l'enquête de Stack Overflow auprès des développeurs, classent Node.js parmi les technologies web les plus utilisées. Ces deux textes ne chiffrent pas cet usage : on ne peut pas en déduire la part des développeurs ou des sites qui emploient Node.js."
+    },
+    {
+      "heading": "npm et les risques des dépendances",
+      "refs": [
+        "source-01e286b03622f6cb0191bc38",
+        "source-d90d19c32ce94179305b37cc"
+      ],
+      "text": "Le gestionnaire npm est installé avec Node.js. Il télécharge des paquets, c'est-à-dire des modules de code publiés par d'autres, ainsi que ceux dont ils dépendent eux-mêmes. Son catalogue dépassait 800 000 paquets en février 2019. Il sert aussi à des programmes destinés au navigateur : ce nombre ne mesure donc pas les seules applications Node.js.\n\nCette réutilisation fait gagner du travail, mais crée des chaînes de confiance peu visibles. Une étude diffusée en 2019 sur arXiv, « Small World with High Risks », a analysé les liens entre paquets et les failles rendues publiques. Installer un paquet moyen revenait à faire confiance à 79 paquets tiers et à 39 responsables de maintenance. Jusqu'à 40 % des paquets dépendaient de code dont une vulnérabilité était connue. Dépendre d'un tel code expose à un risque, sans prouver que chaque programme soit attaquable. Les auteurs estimaient aussi qu'un très petit nombre de comptes de responsables, s'ils étaient détournés, permettrait d'introduire du code malveillant dans la majorité des paquets.\n\nLes conséquences peuvent être sérieuses, car l'étude constatait qu'un paquet tiers disposait de tous les droits de l'application et pouvait accéder aux fichiers et au réseau, sans isolement assuré par Node.js. Parmi les remèdes, elle envisageait de contrôler les responsables les plus influents : environ 140 responsables de confiance, sur plus de 150 000, auraient réduit de moitié le risque lié aux comptes compromis. Ces résultats décrivent la situation étudiée à l'époque et ne permettent pas de juger les protections actuelles de Node.js ou de npm."
+    },
+    {
+      "heading": "Le rythme des versions",
+      "refs": [
+        "source-09190189a91f22fe6cad2abd",
+        "source-4479b36410c3eeecd80033c3"
+      ],
+      "text": "Pendant une dizaine d'années, Node.js a publié deux versions majeures par an. Celles à numéro pair bénéficiaient d'un support de longue durée, désigné par le sigle anglais LTS ; celles à numéro impair avaient une vie courte. Selon InfoQ, la plupart des organisations ignoraient ces dernières, qui demandaient pourtant du travail à l'équipe bénévole.\n\nLe projet a donc annoncé un nouveau calendrier. Node.js 26, sorti en avril 2026, est la dernière série de l'ancien modèle. À partir de Node.js 27, une seule version majeure est prévue chaque année, et toutes doivent recevoir un support de longue durée. Le calendrier annoncé comporte une phase d'essai, dite alpha, à partir d'octobre 2026, une sortie en avril 2027, le passage en support de longue durée en octobre 2027 et la fin de vie en avril 2030. La phase alpha peut encore introduire des changements incompatibles avec les programmes existants.\n\nLe projet assure que peu de choses changent pour ceux qui n'installent que les versions à support de longue durée. Il demande en revanche aux auteurs de bibliothèques de tester leurs programmes dès la phase alpha. Pendant la discussion, tous n'étaient pas du même avis : InfoQ rapporte une tension entre les entreprises attachées aux longues périodes de support et les équipes qui veulent recevoir vite les nouveautés. Les dates à venir sont des prévisions du projet."
+    }
+  ],
+  "slug": "article-44fa3a5219a87ebff5533fe7",
+  "sources": [
+    {
+      "edition": "web-2244dd2da73fffbb · 2026-12-27 · 9944122e9f8b1de27866988c68ca7cf8b867892cd3131220ace7bde2220a820c",
+      "id": "source-01e286b03622f6cb0191bc38",
+      "locator": "https://en.wikipedia.org/wiki/Node.js",
+      "policy": {
+        "attribution": "Node.js - Wikipedia · web-2244dd2da73fffbb · 2026-12-27 · 9944122e9f8b1de27866988c68ca7cf8b867892cd3131220ace7bde2220a820c",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Node.js - Wikipedia · web-2244dd2da73fffbb · 2026-12-27 · 9944122e9f8b1de27866988c68ca7cf8b867892cd3131220ace7bde2220a820c",
+      "url": ""
+    },
+    {
+      "edition": "web-dd7f4a867ec1e7f8 · 2026-12-27 · 83125ffb9fd9bf4d3912a791f48073bb6321e151b8a20fc6d25f3c04ff2b8d1b",
+      "id": "source-798ee69d4ca8aa65a7bc1a92",
+      "locator": "https://nodejs.org/learn/getting-started/introduction-to-nodejs",
+      "policy": {
+        "attribution": "Introduction to Node.js | Node.js Learn · web-dd7f4a867ec1e7f8 · 2026-12-27 · 83125ffb9fd9bf4d3912a791f48073bb6321e151b8a20fc6d25f3c04ff2b8d1b",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Introduction to Node.js | Node.js Learn · web-dd7f4a867ec1e7f8 · 2026-12-27 · 83125ffb9fd9bf4d3912a791f48073bb6321e151b8a20fc6d25f3c04ff2b8d1b",
+      "url": ""
+    },
+    {
+      "edition": "web-c8cc93001afca402 · 2026-12-27 · baf6e74f8d0412740b322b727241563b35524a856a0d5072cc688ad68cbd8e1f",
+      "id": "source-4479b36410c3eeecd80033c3",
+      "locator": "https://www.infoq.com/news/2026/06/nodejs-release-changes/",
+      "policy": {
+        "attribution": "Node.js Moves to One Major Release Per Year, Starting with Node 27 - InfoQ · web-c8cc93001afca402 · 2026-12-27 · baf6e74f8d0412740b322b727241563b35524a856a0d5072cc688ad68cbd8e1f",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Node.js Moves to One Major Release Per Year, Starting with Node 27 - InfoQ · web-c8cc93001afca402 · 2026-12-27 · baf6e74f8d0412740b322b727241563b35524a856a0d5072cc688ad68cbd8e1f",
+      "url": ""
+    },
+    {
+      "edition": "web-8bdded4410bf0732 · 2026-12-27 · b4d2b9667614d3fa6eb356918d6e56e79067dbaa0775617ffc2160016e498451",
+      "id": "source-d90d19c32ce94179305b37cc",
+      "locator": "https://ar5iv.labs.arxiv.org/html/1902.09217",
+      "policy": {
+        "attribution": "[1902.09217] Small World with High Risks: A Study of Security Threats in the npm Ecosystem · web-8bdded4410bf0732 · 2026-12-27 · b4d2b9667614d3fa6eb356918d6e56e79067dbaa0775617ffc2160016e498451",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "[1902.09217] Small World with High Risks: A Study of Security Threats in the npm Ecosystem · web-8bdded4410bf0732 · 2026-12-27 · b4d2b9667614d3fa6eb356918d6e56e79067dbaa0775617ffc2160016e498451",
+      "url": ""
+    },
+    {
+      "edition": "web-930c5c2dc11e3b4c · 2026-12-27 · a4d5a7fa66fa5b564d3ee7b4d47c02880a7c1b10cfb143f924d4289ab551e8bc",
+      "id": "source-49401ce04874fa55660e7fb4",
+      "locator": "https://nodejs.org/learn/asynchronous-work/event-loop-timers-and-nexttick",
+      "policy": {
+        "attribution": "The Node.js Event Loop | Node.js Learn · web-930c5c2dc11e3b4c · 2026-12-27 · a4d5a7fa66fa5b564d3ee7b4d47c02880a7c1b10cfb143f924d4289ab551e8bc",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "The Node.js Event Loop | Node.js Learn · web-930c5c2dc11e3b4c · 2026-12-27 · a4d5a7fa66fa5b564d3ee7b4d47c02880a7c1b10cfb143f924d4289ab551e8bc",
+      "url": ""
+    },
+    {
+      "edition": "web-21092806ad1b3ab5 · 2026-12-27 · 8f9f02132cd3a96dff79a3ddcfcd4298f473a176a30e0942a7b88db9a9e53ace",
+      "id": "source-5839954e786948d6782650d4",
+      "locator": "https://developer.ibm.com/tutorials/learn-nodejs-the-event-loop/",
+      "policy": {
+        "attribution": "Introduction to the event loop in Node.js · web-21092806ad1b3ab5 · 2026-12-27 · 8f9f02132cd3a96dff79a3ddcfcd4298f473a176a30e0942a7b88db9a9e53ace",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Introduction to the event loop in Node.js · web-21092806ad1b3ab5 · 2026-12-27 · 8f9f02132cd3a96dff79a3ddcfcd4298f473a176a30e0942a7b88db9a9e53ace",
+      "url": ""
+    },
+    {
+      "edition": "web-14f048e2cced22ed · 2026-12-27 · b90afd2ff1e5b3833de7b5cf2cd46af761e9485274e0fac75f326e80c273bbbc",
+      "id": "source-0f5ebc94a057441f0bcde863",
+      "locator": "https://www.linuxfoundation.org/press/press-release/node-js-foundation-and-js-foundation-merge-to-form-openjs-foundation",
+      "policy": {
+        "attribution": "Node.js Foundation and JS Foundation Merge to Form OpenJS Foundation - Linux Foundation · web-14f048e2cced22ed · 2026-12-27 · b90afd2ff1e5b3833de7b5cf2cd46af761e9485274e0fac75f326e80c273bbbc",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Node.js Foundation and JS Foundation Merge to Form OpenJS Foundation - Linux Foundation · web-14f048e2cced22ed · 2026-12-27 · b90afd2ff1e5b3833de7b5cf2cd46af761e9485274e0fac75f326e80c273bbbc",
+      "url": ""
+    },
+    {
+      "edition": "web-d65b3c9b762d3ac5 · 2026-12-27 · 3c90b65893a4aa1500ed2c22bb940f7532ee4f8a05afde14cdc4e012d883e540",
+      "id": "source-09190189a91f22fe6cad2abd",
+      "locator": "https://nodejs.org/en/blog/announcements/evolving-the-nodejs-release-schedule",
+      "policy": {
+        "attribution": "Node.js — Evolving the Node.js Release Schedule · web-d65b3c9b762d3ac5 · 2026-12-27 · 3c90b65893a4aa1500ed2c22bb940f7532ee4f8a05afde14cdc4e012d883e540",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Node.js — Evolving the Node.js Release Schedule · web-d65b3c9b762d3ac5 · 2026-12-27 · 3c90b65893a4aa1500ed2c22bb940f7532ee4f8a05afde14cdc4e012d883e540",
+      "url": ""
+    }
+  ],
+  "title": "Node.js",
+  "type": "Article"
+}
