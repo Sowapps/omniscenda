@@ -22,10 +22,10 @@ Between two instances no model is asked. When each title is one of the names of 
 
 When nothing is at work, [the service](../../../app/bin/knowledge_service.py) checks by groups of twenty the knowledges that state no subject. A doubt goes to a second opinion on the whole text. A confirmed one becomes a request in the status `choice`, with a proposed title and place or the choice to keep the knowledge as it is. Each knowledge is checked once in each instance.
 
-[An accepted correction](../../../app/bin/knowledge_subjects.py) publishes a new edition whose text, sources, image, layout and links are the same, under the right title and place. The former edition becomes a version. The address in the branch stays. The freed title can be asked again.
+[An accepted correction](../../../app/bin/knowledge_subjects.py) publishes a new edition whose text, sources, image, layout and links are the same, under the right title and place. The former edition becomes a version, and the former title stays one of the names of the knowledge. The address in the branch stays. The freed title can be asked again.
 
 ## Limits
 
 Two instances that write one subject under two titles of a single word, such as two acronyms, keep both texts readable. Nothing proves without a model that they treat the same subject.
 
-The search of the site finds two homonyms by their titles and texts. The page that lists several meanings still appears only for identical titles.
+A search for a name shows the knowledge with this exact title, then every knowledge that has it as another name, before the other titles and the passages. The signs + and # count, so that « C++ » and « C# » stay two names. The page that lists several meanings still appears only for identical titles.

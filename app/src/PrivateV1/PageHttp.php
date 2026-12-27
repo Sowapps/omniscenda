@@ -43,6 +43,9 @@ final class PageHttp
             $library = PageLibrary::build($state, $lang, $export);
             if (!$export) {
                 foreach ($library['pages'] as $id => $built) {
+                    if (is_string($built['subject_id'] ?? null)) {
+                        $library['pages'][$id]['names'] = $built['names'] = TextLinks::names((string)$id);
+                    }
                     $library['pages'][$id]['words'] = PageSearch::words($built, $library['pages']);
                 }
                 $library['markdown'] = WikiMarkdown::grants($state, $library['pages'], $lang, $bundle);
