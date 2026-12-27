@@ -55,10 +55,14 @@ with open('calls','a') as out:
     print(os.getpid(),os.ttyname(0),sys.argv[1],file=out)
 input()
 """)
+    stub=Path(name)/'stub'
+    stub.mkdir()
+    (stub/'forge').write_text('#!/bin/sh\n# A stand-in for the launcher of the forge: one session, the environment of a new login.\n[ "$1 $2 $3 $4" = "agent start ADP --" ] || exit 64\nshift 4\nif [ -e "$HOME/session" ]; then echo joined > "$HOME/joined"; exit 0; fi\nexec env -i HOME="$HOME" PATH=/usr/bin:/bin TERM=xterm "$@"\n')
+    (stub/'forge').chmod(0o755)
     clients=[]
     def run(in_terminal):
         master,slave=pty.openpty()
-        env=dict(PATH=os.defpath,HOME=name)
+        env=dict(PATH=str(stub)+os.pathsep+os.defpath,HOME=name)
         if in_terminal:
             env['TMUX']='existing-terminal'
         p=sp.Popen([link if in_terminal else launcher],env=env,cwd=name,stdin=slave,stdout=slave,stderr=slave)

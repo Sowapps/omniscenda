@@ -214,45 +214,45 @@ def fields(pid):
         return []
 
 
-def rejoin(directory, client, thread):
-    """Return the command joining the open client, instead of resuming the same conversation twice."""
+def common(pid):
+    """Whether a process belongs to the session of the forge launcher."""
+    try:
+        return b'OS_ADP_SESSION=1' in Path('/proc',str(pid),'environ').read_bytes().split(b'\0')
+    except OSError:
+        return False
+
+
+def occupant(directory, client, thread):
+    """The interactive client that holds the common session with something else than this conversation, or None."""
+    for process in Path('/proc').glob('[0-9]*'):
+        try:
+            args = (process/'cmdline').read_bytes().split(b'\0')
+            name = Path(os.fsdecode(args[0])).name
+            if (process.stat().st_uid != os.getuid() or name not in CLIENTS or {b'exec',b'-p',b'--print'} & set(args)
+                    or not common(process.name) or (process/'cwd').resolve() != directory.parents[1]):
+                continue
+            if name != client or serves(process, client, thread, directory.parents[1]) is not True:
+                return name, int(process.name)
+        except OSError:
+            continue
+    return None
+
+
+def joined(directory, client, thread):
+    """Whether this conversation runs in the session of the forge launcher. Opened anywhere else, it is named instead of opened twice."""
     clients = live(client, thread, directory.parents[1])
     if not clients:
-        return None
+        return False
     if set(clients) & set(lineage(os.getpid())):
         raise ValueError('This command runs inside the session it would open.')
-    pid = clients[0]
-    # Same terminal: the client is suspended or in the background. Bring it back.
-    if fields(pid)[3:5] == fields(os.getpid())[3:5]:
-        return [sys.executable,'-IB',str(ROOT/'scripts/dev/agents/foreground.py'),str(pid)]
-    servers = [*Path(os.getenv('TMUX_TMPDIR') or '/tmp', 'tmux-'+str(os.getuid())).glob('*'), *directory.glob('*.sock')]
-    for socket in servers:
-        try:
-            if not stat.S_ISSOCK(socket.lstat().st_mode) or socket.lstat().st_uid != os.getuid():
-                continue
-            listed = sp.run(['tmux','-S',str(socket),'list-panes','-a','-F','#{pane_pid} #{session_id} #{pane_id}'],
-                            capture_output=True, text=True, timeout=5)
-        except (OSError, sp.TimeoutExpired):
-            continue
-        panes = {int(line.split()[0]): line.split()[1:] for line in listed.stdout.splitlines()}
-        shell = next((p for p in lineage(pid) if p in panes), None)
-        if shell is None:
-            continue
-        target = panes[shell]
-        # Suspended in another terminal: show it and say what to do. Never type anything there.
-        status = fields(pid)
-        waiting = status and status[0] == 'T' and status[2] != status[5]
-        notice = [';','display-message','-d','20000','-t',target[1],
-                  'Session suspended in this terminal. Run scripts/dev/adp.sh here to continue it.'] if waiting else []
-        # Stopped in the foreground of its own terminal, without any shell to continue it.
-        if status and status[0] == 'T' and status[2] == status[5]:
-            os.killpg(int(status[2]), signal.SIGCONT)
-        here = next((panes[p] for p in lineage(os.getpid()) if p in panes), None)
-        if here and here[0] == target[0]:
-            return ['tmux','-S',str(socket),'select-window','-t',target[1],';','select-pane','-t',target[1],*notice]
-        os.environ.pop('TMUX', None)
-        return ['tmux','-S',str(socket),'attach-session','-t',target[1],*notice]
-    raise ValueError('Session already open outside tmux'+place(pid)+'. Return to that terminal, or close it there and run this command again.')
+    for pid in clients:
+        if not common(pid):
+            raise ValueError(title(client)+' is already open'+place(pid)+'. Close it there, then run this command again.')
+    status = fields(clients[0])
+    # Stopped without any shell to continue it.
+    if status and status[0] == 'T':
+        os.killpg(int(status[2]), signal.SIGCONT)
+    return True
 
 
 def place(pid):

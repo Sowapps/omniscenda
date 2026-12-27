@@ -1,4 +1,4 @@
-"""Report Linux memory, PID budget, ephemeral TCP usage and active mission locks."""
+"""Report the resources of the host and the agents at work. Set how many agents may run, and how many during a heavy work of the supervisor."""
 import argparse
 from contextlib import contextmanager
 import fcntl
@@ -6,10 +6,44 @@ import json
 import os
 from pathlib import Path
 import sys
+import tempfile
 
 STATE = Path(__file__).resolve().parents[3]/'local/state'/'waves'
-SLOTS = int(os.getenv('OS_AGENT_SLOTS','4'))
+USUAL = dict(agents=4, heavy=2)
 RESERVE = int(os.getenv('OS_RESERVE_MIB','2048'))
+
+
+def limits():
+    path = STATE/'limits.json'
+    values = USUAL | (json.loads(path.read_text()) if path.is_file() and not path.is_symlink() else {})
+    if set(values) != set(USUAL) or not all(type(v) is int and 1 <= v <= 20 for v in values.values()) or values['heavy'] > values['agents']:
+        raise ValueError('Invalid number of agents. Set it again with --agents and --during-heavy.')
+    return values
+
+
+def slots():
+    """How many agents may run now. A heavy work of the supervisor lowers it by itself while it runs."""
+    forced = os.getenv('OS_AGENT_SLOTS')
+    values = limits()
+    usual = int(forced) if forced else values['agents']
+    return min(usual, values['heavy']) if locked(STATE/'heavy.lock') else usual
+
+
+def change(agents, heavy):
+    with dispatch_lock():
+        path = STATE/'limits.json'
+        try:
+            values = limits()
+        except ValueError:
+            values = dict(USUAL)
+        values['agents'] = values['agents'] if agents is None else agents
+        values['heavy'] = min(values['heavy'], values['agents']) if heavy is None else heavy
+        if not 1 <= values['heavy'] <= values['agents'] <= 20:
+            raise ValueError('Give 1 to 20 agents, and no more during a heavy work than usually.')
+        with tempfile.NamedTemporaryFile('w', dir=STATE, delete=False) as out:
+            json.dump(values, out)
+        os.replace(out.name, path)
+    return values
 
 
 def occupied(path):
@@ -58,17 +92,17 @@ def report():
                     ports.add(port)
     return dict(available_mib=memory if budget is None else min(memory,budget//1048576),
                 free_pids=available('pids'),tcp_ports=len(ports),tcp_range=high-low+1,
-                active=sorted(p.stem for p in STATE.glob('*.mission') if occupied(p)), slots=SLOTS)
+                active=sorted(p.stem for p in STATE.glob('*.mission') if occupied(p)), slots=slots())
 
 
 def check(values):
-    if SLOTS < 1 or RESERVE < 0:
+    if values['slots'] < 1 or RESERVE < 0:
         raise ValueError('Invalid host limits.')
     if values['available_mib'] < RESERVE or (values['free_pids'] is not None and values['free_pids'] < 32):
         raise ValueError('Insufficient memory or process headroom.')
     if values['tcp_ports'] * 10 >= values['tcp_range'] * 9:
         raise ValueError('High TCP occupancy.')
-    if len(values['active']) >= SLOTS:
+    if len(values['active']) >= values['slots']:
         raise ValueError('Mission slots in use.')
 
 
@@ -108,8 +142,16 @@ def reserve(issue):
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--drained',action='store_true')
+    parser.add_argument('--agents', type=int, help='Set how many agents may run at the same time')
+    parser.add_argument('--during-heavy', type=int, help='Set how many may run during a heavy work')
     args = parser.parse_args()
-    result = report()
+    try:
+        if args.agents is not None or args.during_heavy is not None:
+            print(json.dumps(change(args.agents, args.during_heavy)))
+            sys.exit(0)
+        result = report()
+    except ValueError as error:
+        sys.exit(str(error))
     print(json.dumps(result))
     if args.drained:
         sys.exit(2 if result['active'] else 0)
