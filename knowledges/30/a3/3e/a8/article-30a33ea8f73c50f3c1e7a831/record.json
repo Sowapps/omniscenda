@@ -1,0 +1,238 @@
+{
+  "allowed": true,
+  "facts": [],
+  "id": "article-30a33ea8f73c50f3c1e7a831",
+  "kind": "subject",
+  "lang": "fr",
+  "lead": "Un service worker est un script JavaScript qu'un site web fait enregistrer par le navigateur et qui s'exécute en arrière-plan, séparément de la page affichée. Placé entre le site, le navigateur et le réseau, il se comporte comme un serveur mandataire, c'est-à-dire un intermédiaire : il intercepte les requêtes réseau et peut y répondre lui-même, notamment avec des fichiers conservés sur l'appareil. Cette capacité permet à un site préparé à cet effet de fonctionner hors ligne. Le service worker donne aussi accès aux notifications poussées, envoyées par un serveur, et à la synchronisation en arrière-plan. Il est l'une des techniques associées aux applications web progressives, des sites conçus pour se rapprocher des applications installées.",
+  "leadRefs": [
+    "source-40d2ba8f9808cb71350c7309",
+    "source-23cf3fdddaa28f4789b4bb15",
+    "source-42d69d630fbd2eb2afb7c8bd",
+    "source-f9983ae9df48442e7f7784b2"
+  ],
+  "policy": {
+    "attribution": "Service worker",
+    "export": true,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "relations": [],
+  "revision": 1,
+  "sections": [
+    {
+      "heading": "Un script à l'écart de la page",
+      "refs": [
+        "source-40d2ba8f9808cb71350c7309",
+        "source-ec0ce2ca9c1cd77a687b1410",
+        "source-522628cd9ee4ff323ea1dbc8",
+        "source-506f5788964d1866b5a3e9ec"
+      ],
+      "text": "Le code d'une page web s'exécute normalement dans un fil principal, qui a accès au DOM, la représentation du contenu de la page que les scripts peuvent modifier. Le service worker tourne dans un autre fil et n'a pas accès au DOM : il ne peut donc pas changer directement ce qui est affiché. Il est conçu pour être entièrement asynchrone, c'est-à-dire pour ne pas bloquer le reste pendant qu'il attend une réponse. Certaines interfaces plus anciennes, comme les requêtes XHR synchrones ou le stockage Web Storage, y sont pour cette raison inutilisables.\n\nLe script n'est pas actif en permanence. Il réagit à des événements, comme une requête ou un message. Dans la présentation de sa version pour Safari, l'équipe de WebKit, le moteur de ce navigateur, explique qu'une instance consomme de la mémoire et du temps de calcul. Elle est donc normalement arrêtée après un court délai lorsque plus aucune page ne l'utilise, puis relancée quand une interaction l'exige.\n\nUn service worker est enregistré pour une origine, en pratique un site donné, et pour un chemin ou un motif d'adresse. Cette portée détermine les pages pour lesquelles il peut être sollicité."
+    },
+    {
+      "heading": "De l'installation au remplacement",
+      "refs": [
+        "source-ec0ce2ca9c1cd77a687b1410",
+        "source-40d2ba8f9808cb71350c7309",
+        "source-fa1a36b26540f4fe3805835a"
+      ],
+      "text": "Le cycle de vie commence lorsque la page demande l'enregistrement du script. Le navigateur télécharge le code, puis tente de l'installer et de l'activer. L'événement d'installation sert généralement à mettre en réserve les fichiers dont le site aura besoin sans connexion. Le fonctionnement hors ligne suppose donc une visite préalable avec accès au réseau.\n\nS'il s'agit du premier service worker du site, l'activation n'attend pas la fermeture des pages ouvertes. Une mise à jour suit un chemin plus prudent. La nouvelle version s'installe en arrière-plan pendant que l'ancienne continue de servir les pages ouvertes, puis elle reste en attente. Par défaut, elle ne devient active que lorsque plus aucune page n'utilise l'ancienne. Son activation est le moment habituel pour supprimer les réserves de fichiers devenues inutiles.\n\nLe développeur peut écourter cette attente avec la méthode skipWaiting, qui fait activer la nouvelle version sans délai. Selon l'édition 2025 du Web Almanac, un état des lieux annuel du web publié par HTTP Archive, cette méthode est la plus employée dans les service workers : 68 % sur ordinateur et 63 % sur mobile. Les auteurs y voient le souci d'éviter que les visiteurs restent bloqués sur des fichiers périmés."
+    },
+    {
+      "heading": "Interception des requêtes et mode hors ligne",
+      "refs": [
+        "source-42d69d630fbd2eb2afb7c8bd",
+        "source-ec0ce2ca9c1cd77a687b1410",
+        "source-506f5788964d1866b5a3e9ec",
+        "source-522628cd9ee4ff323ea1dbc8"
+      ],
+      "text": "Une fois le service worker actif, le navigateur lui signale par un événement nommé fetch les demandes de ressources qui relèvent de lui. Sont concernées les requêtes lancées par le code de la page, mais aussi le chargement des pages elles-mêmes, des scripts, des feuilles de style et des images. Le script peut laisser passer la demande vers le réseau, fournir une réponse conservée ou en composer une autre.\n\nLes réponses sont gardées grâce à l'interface Cache, qui associe chaque requête à sa réponse. Cette réserve est distincte du cache ordinaire du navigateur et c'est au développeur d'en organiser la mise à jour.\n\nPlusieurs stratégies sont courantes. « Le cache d'abord » privilégie la copie locale : la réponse est rapide, mais elle peut vieillir jusqu'à l'installation d'une nouvelle version du service worker. « Le réseau d'abord » cherche la ressource en ligne et ne recourt à la copie qu'en cas d'échec. Une solution intermédiaire sert la copie locale tout en interrogeant le réseau pour la rafraîchir.\n\nLe mode hors ligne n'a donc rien d'automatique : il dépend de ce que le développeur a prévu et de ce qui a déjà été enregistré. Les copies ne sont pas non plus garanties à vie. Lors de l'arrivée de cette technique dans Safari, WebKit annonçait supprimer les service workers et les caches restés inutilisés pendant quelques semaines."
+    },
+    {
+      "heading": "Origines et adoption par les navigateurs",
+      "refs": [
+        "source-506f5788964d1866b5a3e9ec",
+        "source-f9983ae9df48442e7f7784b2",
+        "source-4a673911b231846484af3d84"
+      ],
+      "text": "Le service worker répond à un problème ancien : comment ouvrir une application web sans connexion ? Une solution antérieure, l'Application Cache de HTML5, existait déjà. Un document de travail du W3C, l'organisme de normalisation du web, rédigé au début du projet, avant l'arrivée de la technique dans Safari, rapporte que des développeurs reprochaient aux solutions précédentes leur manque de souplesse et que plusieurs aspects de l'Application Cache contribuaient à des erreurs irrécupérables. Les auteurs du document ont donc choisi de confier la logique au code du développeur, avec le principe que toute erreur doit pouvoir être corrigée. Ils reconnaissent la contrepartie : une complexité accrue.\n\nLa prise en charge s'est faite par étapes. En 2018, le site d'information InfoQ signale que Safari 11.1, sorti le 29 mars, et Edge, avec la mise à jour de Windows 10 diffusée le 30 avril, rejoignent Firefox et Chrome, où la fonction était déjà activée par défaut. Internet Explorer et Opera Mini restaient alors à l'écart.\n\nCette prise en charge ne signifie pas que tous les navigateurs offrent les mêmes fonctions. L'édition 2022 du Web Almanac, un état des lieux du web publié par HTTP Archive, relevait encore des différences entre les principaux d'entre eux. Elle notait qu'Apple avait annoncé dans l'année les notifications poussées sur ordinateur et les prévoyait pour 2023 sur ses appareils mobiles."
+    },
+    {
+      "heading": "Une présence en forte hausse, à interpréter",
+      "refs": [
+        "source-fa1a36b26540f4fe3805835a",
+        "source-4a673911b231846484af3d84"
+      ],
+      "text": "Selon l'édition 2025 du Web Almanac, environ un cinquième des sites examinés utilisent un service worker. La part serait passée d'environ 1,7 % dans l'édition 2022 à 19,2 %. Parmi les 1 000 premières pages du classement, elle atteint 30,3 % sur ordinateur et 28,9 % sur mobile. La progression n'a pas été continue : l'édition 2022 constatait au contraire un recul d'environ la moitié par rapport aux données de 2021.\n\nLa hausse récente ne prouve pas que les sites fonctionnent davantage hors ligne. Les auteurs de 2025 l'attribuent en grande partie à Google Tag Manager, un outil de Google que des sites intègrent à leurs pages et qui active des service workers. L'édition 2022 rappelait en outre qu'il n'est pas simple de mesurer l'usage réel de cette technique.\n\nLes fonctions avancées restent minoritaires dans les données de 2025. Parmi les applications web progressives dotées d'un service worker, environ 7 % recourent à l'interface des notifications poussées et 2 % à celle de la synchronisation en arrière-plan. La même édition précise que des navigateurs comme Chrome et Edge n'exigent plus de service worker pour proposer l'installation d'une application web, alors que c'était auparavant une condition."
+    },
+    {
+      "heading": "Sécurité, vie privée et détournements",
+      "refs": [
+        "source-40d2ba8f9808cb71350c7309",
+        "source-23cf3fdddaa28f4789b4bb15",
+        "source-522628cd9ee4ff323ea1dbc8",
+        "source-c481b53a3bc0bd5abcc3663a"
+      ],
+      "text": "Un script capable de modifier les réponses du réseau serait dangereux s'il était détourné. Les service workers sont donc réservés aux contextes sécurisés : le site doit être servi en HTTPS, car une connexion HTTP simple expose à l'injection de code par un intermédiaire malveillant. Les navigateurs font une exception pour l'adresse locale du développeur, afin de faciliter son travail. Le fichier du script doit en outre provenir du site lui-même, et non d'un serveur tiers, même s'il peut ensuite importer du code extérieur.\n\nCes règles n'écartent pas tous les risques. Une étude consacrée à la publicité, dont les relevés datent de décembre 2020 et d'avril 2021, résume des travaux antérieurs. Selon elle, une équipe a trouvé 40 sites vulnérables à une attaque qui introduit du code hostile dans le service worker, et une autre a montré comment altérer les contenus mis en cache.\n\nLa même étude a parcouru les cent cinquante mille premiers sites d'un classement de popularité et en a repéré 7 444 qui enregistraient un service worker. Parmi les service workers qui communiquaient avec des serveurs tiers, 65,08 % recevaient du contenu d'au moins un annonceur utilisant les notifications. Ce chiffre ne porte pas sur l'ensemble des service workers. Le robot de l'étude acceptait en outre automatiquement les notifications, alors qu'un visiteur doit donner son accord. Les auteurs estiment que ces publicités échappent aux bloqueurs.\n\nPour limiter le pistage d'un site à l'autre, WebKit a choisi dès sa première version de cloisonner les service workers selon le site affiché dans la barre d'adresse : un même service tiers intégré à deux sites différents n'y partage pas le même service worker."
+    }
+  ],
+  "slug": "article-30a33ea8f73c50f3c1e7a831",
+  "sources": [
+    {
+      "edition": "web-473875decc4958e8 · 2026-12-27 · 96b53e855f74b0effe22cc304cdfc87e0288a93399a7816e747138eb833c8591",
+      "id": "source-40d2ba8f9808cb71350c7309",
+      "locator": "https://developer.mozilla.org/en-US/docs/Web/API/Service_Worker_API",
+      "policy": {
+        "attribution": "Service Worker API - Web APIs | MDN · web-473875decc4958e8 · 2026-12-27 · 96b53e855f74b0effe22cc304cdfc87e0288a93399a7816e747138eb833c8591",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Service Worker API - Web APIs | MDN · web-473875decc4958e8 · 2026-12-27 · 96b53e855f74b0effe22cc304cdfc87e0288a93399a7816e747138eb833c8591",
+      "url": ""
+    },
+    {
+      "edition": "web-f0aeedbc1188d982 · 2026-12-27 · 46a5cfc62cc977fb1420827ebc85a1a3de6fb4ce99c740875b1697d5261b7975",
+      "id": "source-23cf3fdddaa28f4789b4bb15",
+      "locator": "https://ar5iv.labs.arxiv.org/html/2110.11241",
+      "policy": {
+        "attribution": "[2110.11241] Measuring the (Over)use of Service Workers for In-Page Push Advertising Purposes · web-f0aeedbc1188d982 · 2026-12-27 · 46a5cfc62cc977fb1420827ebc85a1a3de6fb4ce99c740875b1697d5261b7975",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "[2110.11241] Measuring the (Over)use of Service Workers for In-Page Push Advertising Purposes · web-f0aeedbc1188d982 · 2026-12-27 · 46a5cfc62cc977fb1420827ebc85a1a3de6fb4ce99c740875b1697d5261b7975",
+      "url": ""
+    },
+    {
+      "edition": "web-b119899ee613bb14 · 2026-12-27 · a497b4b411b56ac84e52f53ecd5b4a83d76d7d2f508ee653169c4c373c7dac39",
+      "id": "source-42d69d630fbd2eb2afb7c8bd",
+      "locator": "https://developer.mozilla.org/en-US/docs/Web/Progressive_web_apps/Guides/Caching",
+      "policy": {
+        "attribution": "Caching - Progressive web apps | MDN · web-b119899ee613bb14 · 2026-12-27 · a497b4b411b56ac84e52f53ecd5b4a83d76d7d2f508ee653169c4c373c7dac39",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Caching - Progressive web apps | MDN · web-b119899ee613bb14 · 2026-12-27 · a497b4b411b56ac84e52f53ecd5b4a83d76d7d2f508ee653169c4c373c7dac39",
+      "url": ""
+    },
+    {
+      "edition": "web-e1fe42224569c3bc · 2026-12-27 · df75697a13c58eb8d181b3e502df9accd32c7f6b2a734c639c3bfc11df10c846",
+      "id": "source-f9983ae9df48442e7f7784b2",
+      "locator": "https://www.infoq.com/news/2018/05/service-workers-supported-across/",
+      "policy": {
+        "attribution": "Service Workers Now Supported across All Major Browsers - InfoQ · web-e1fe42224569c3bc · 2026-12-27 · df75697a13c58eb8d181b3e502df9accd32c7f6b2a734c639c3bfc11df10c846",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Service Workers Now Supported across All Major Browsers - InfoQ · web-e1fe42224569c3bc · 2026-12-27 · df75697a13c58eb8d181b3e502df9accd32c7f6b2a734c639c3bfc11df10c846",
+      "url": ""
+    },
+    {
+      "edition": "web-14f757266b12daa9 · 2026-12-27 · 61d801e13abe8c4773361be4a241103e4365e6bb57799e1aa2393add604e7f15",
+      "id": "source-ec0ce2ca9c1cd77a687b1410",
+      "locator": "https://developer.mozilla.org/en-US/docs/Web/API/Service_Worker_API/Using_Service_Workers",
+      "policy": {
+        "attribution": "Using Service Workers - Web APIs | MDN · web-14f757266b12daa9 · 2026-12-27 · 61d801e13abe8c4773361be4a241103e4365e6bb57799e1aa2393add604e7f15",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Using Service Workers - Web APIs | MDN · web-14f757266b12daa9 · 2026-12-27 · 61d801e13abe8c4773361be4a241103e4365e6bb57799e1aa2393add604e7f15",
+      "url": ""
+    },
+    {
+      "edition": "web-c9b8fe7ca43b9ed3 · 2026-12-27 · 3a4f32d99b0261ef70cc3bb5990a005fb721a1af5d1a45760797f4b6c63f53a5",
+      "id": "source-522628cd9ee4ff323ea1dbc8",
+      "locator": "https://webkit.org/blog/8090/workers-at-your-service/",
+      "policy": {
+        "attribution": "Workers at Your Service | WebKit · web-c9b8fe7ca43b9ed3 · 2026-12-27 · 3a4f32d99b0261ef70cc3bb5990a005fb721a1af5d1a45760797f4b6c63f53a5",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Workers at Your Service | WebKit · web-c9b8fe7ca43b9ed3 · 2026-12-27 · 3a4f32d99b0261ef70cc3bb5990a005fb721a1af5d1a45760797f4b6c63f53a5",
+      "url": ""
+    },
+    {
+      "edition": "web-7a4248451b6bf634 · 2026-12-27 · dd13d74f506e6816a21bb5c357eea0561e42c723048aef8147049f0f55316526",
+      "id": "source-506f5788964d1866b5a3e9ec",
+      "locator": "https://www.w3.org/TR/2014/WD-service-workers-20141118/",
+      "policy": {
+        "attribution": "Service Workers · web-7a4248451b6bf634 · 2026-12-27 · dd13d74f506e6816a21bb5c357eea0561e42c723048aef8147049f0f55316526",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Service Workers · web-7a4248451b6bf634 · 2026-12-27 · dd13d74f506e6816a21bb5c357eea0561e42c723048aef8147049f0f55316526",
+      "url": ""
+    },
+    {
+      "edition": "web-9a6013500a0ca1f5 · 2026-12-27 · c4137a0c425ece9e6cfe15102e5facd722ee8f690ff6838a3c8b4502a88d25cc",
+      "id": "source-fa1a36b26540f4fe3805835a",
+      "locator": "https://almanac.httparchive.org/en/2025/pwa",
+      "policy": {
+        "attribution": "PWA | 2025 | The Web Almanac by HTTP Archive · web-9a6013500a0ca1f5 · 2026-12-27 · c4137a0c425ece9e6cfe15102e5facd722ee8f690ff6838a3c8b4502a88d25cc",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "PWA | 2025 | The Web Almanac by HTTP Archive · web-9a6013500a0ca1f5 · 2026-12-27 · c4137a0c425ece9e6cfe15102e5facd722ee8f690ff6838a3c8b4502a88d25cc",
+      "url": ""
+    },
+    {
+      "edition": "web-c38c9d1e4b72cc3f · 2026-12-27 · 42d205cc6a75886aca03bae456d96938c85b37c42de89040c685bd67c8fe86e3",
+      "id": "source-4a673911b231846484af3d84",
+      "locator": "https://almanac.httparchive.org/en/2022/pwa",
+      "policy": {
+        "attribution": "PWA | 2022 | The Web Almanac by HTTP Archive · web-c38c9d1e4b72cc3f · 2026-12-27 · 42d205cc6a75886aca03bae456d96938c85b37c42de89040c685bd67c8fe86e3",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "PWA | 2022 | The Web Almanac by HTTP Archive · web-c38c9d1e4b72cc3f · 2026-12-27 · 42d205cc6a75886aca03bae456d96938c85b37c42de89040c685bd67c8fe86e3",
+      "url": ""
+    },
+    {
+      "edition": "web-af20d30642529cda · 2026-12-27 · 99372b972cba72569cadc6394288dbcab11cdc3c9a5fcc0bf633398815336f98",
+      "id": "source-c481b53a3bc0bd5abcc3663a",
+      "locator": "https://webkit.org/blog/8216/new-webkit-features-in-safari-11-1/",
+      "policy": {
+        "attribution": "New WebKit Features in Safari 11.1 | WebKit · web-af20d30642529cda · 2026-12-27 · 99372b972cba72569cadc6394288dbcab11cdc3c9a5fcc0bf633398815336f98",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "New WebKit Features in Safari 11.1 | WebKit · web-af20d30642529cda · 2026-12-27 · 99372b972cba72569cadc6394288dbcab11cdc3c9a5fcc0bf633398815336f98",
+      "url": ""
+    }
+  ],
+  "title": "Service worker",
+  "type": "Article"
+}

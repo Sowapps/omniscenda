@@ -1,0 +1,22 @@
+{
+  "clinical": false,
+  "meaning": "Script JavaScript exécuté par le navigateur web en arrière-plan, séparément de la page, qui intercepte les requêtes réseau et permet notamment le fonctionnement hors ligne.",
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "web/navigateurs",
+  "alias": "service-worker",
+  "filename": "article-30a33ea8f73c50f3c1e7a831.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "add962c116f9912a5c9f7b464ec4dc22864c867a7a1057ee046d9b91e33626f6",
+    "layout.json": "659fecbdaff3227cf23a2087bf195b44513f6b36c685c55a17bda99e4af64d9a",
+    "links.json": "3e40295fd4811bd10e09ea6f05bd23a03aa4c91b2f242a346bb3983de560171f",
+    "record.json": "e70175c8822819edadd8793f095896b510e9024c196e215641fff3e0f735b60d"
+  }
+}
