@@ -27,7 +27,7 @@ ORIGINS = ("forge", "production")
 PATH = re.compile(r"knowledges/(?:[A-Za-z0-9][A-Za-z0-9._-]*/)*[A-Za-z0-9][A-Za-z0-9._-]*")
 DOSSIER = re.compile(r"knowledges/(?:[0-9a-f]{2}/){1,12}(article-[0-9a-f]{24})/(.+)")
 EDITION = re.compile(r"[0-9a-f]{24}")
-KNOWN = re.compile(r"(?:record|history|layout|exchange)\.json|(?:revisions|assets)/.+")
+KNOWN = re.compile(r"(?:record|history|layout|exchange)\.json|revisions/[0-9]+/record\.json|assets/index\.json")
 NETWORK = 120    # Seconds for one exchange with the remote repository.
 KEPT = 3600      # Seconds a former edition stays, for the visits that began on it.
 SENDING, WAITING = 10, 1800  # Knowledges, or seconds, after which waiting knowledges leave without being asked.
@@ -119,7 +119,8 @@ def unpack(identity, files):
              "a file is missing or was changed")
         need({"record.json", "history.json"} <= meta["files"].keys(), "no record or history")
         listed = {name: files[name] for name in meta["files"]}
-        need(tree.GROUP.fullmatch(meta["group"]) and tree.NAME.fullmatch(meta["alias"])
+        tree.check_groups({identity: meta["group"]}, {identity})
+        need(tree.NAME.fullmatch(meta["alias"])
              and tree.DELIVERY["FILENAME"].fullmatch(meta["filename"]) and sorted(meta["order"]) == ["article", "history", "versions"],
              "invalid place or address")
         entry = tree.read_subject(listed, "", meta["order"], False)
@@ -145,7 +146,8 @@ def carried(former, dossier):
     """Fields and files that this application does not know stay with their knowledge through a correction."""
     if former.withdrawn or dossier.withdrawn:
         return dossier
-    unknown = {name: raw for name, raw in former.files.items() if not KNOWN.fullmatch(name) and name not in dossier.files}
+    unknown = {name: raw for name, raw in former.files.items()
+               if not KNOWN.fullmatch(name) and name.removeprefix("assets/") not in former.assets and name not in dossier.files}
     fields = {key: value for key, value in former.meta.items() if key not in dossier.meta and key != "reason"}
     if not unknown and not fields:
         return dossier
@@ -170,6 +172,8 @@ class Catalogue:
         _, self.files, entries = tree.DELIVERY["load_inventory"](path)
         self.entries = entries
         self.origin = origin
+        self.withdrawn = {key: Dossier(key, meta, files={"exchange.json": tree.encode(meta)})
+                          for key, meta in json.loads(self.optional("withdrawn.json") or b"{}").items()}
 
     def dossiers(self):
         """Read it back as knowledges. The place of each one is at the head of its reading copy."""
@@ -229,6 +233,9 @@ def assemble(dossiers, project):
     files |= {f"layouts/{key}.json": d.layout for key, d in shown.items() if d.layout is not None}
     marks = {key: dict(revision=d.revision, reason=d.meta["reason"]) for key, d in shown.items() if d.meta["status"] == "to-complete" and d.meta.get("reason")}
     files["to-complete.json"] = marks_file(marks)
+    gone = {key: d.meta for key, d in sorted(dossiers.items()) if d.withdrawn}
+    if gone:
+        files["withdrawn.json"] = tree.encode(gone)
     return files, source
 
 
@@ -236,7 +243,10 @@ class Exchange:
     def __init__(self, home=None, *, folder=None, release=RELEASE, origin=None, remote=None, say=lambda text: None):
         folder = folder or os.environ.get("OS_KNOWLEDGE_HOME") or (Path(home or os.environ["OS_PRIVATE_HOME"]).parent / "knowledge")
         self.folder, self.release = Path(folder), Path(release)
-        need(self.folder.is_absolute() and not self.folder.is_relative_to(RELEASE.parent), "the knowledge folder must be outside the code")
+        need(self.folder.is_absolute() and ".." not in self.folder.parts, "give an absolute knowledge folder")
+        need(self.folder.resolve() == self.folder, "the knowledge folder must not pass through a link")
+        code = RELEASE.parent.resolve()
+        need(not self.folder.is_relative_to(code) or self.folder.is_relative_to(code / "var"), "the knowledge folder must be outside the code")
         self.origin = origin or os.environ.get("OS_KNOWLEDGE_ORIGIN", "production")
         self.remote = remote or os.environ.get("OS_KNOWLEDGE_REMOTE", "")
         self.say = say
@@ -245,7 +255,7 @@ class Exchange:
     # The folder
 
     @contextmanager
-    def held(self, patience=0):
+    def held(self, patience=2):
         """One change of the folder at a time. A paid text waits for its turn, a routine exchange comes back later."""
         self.folder.mkdir(mode=0o700, parents=True, exist_ok=True)
         for name in ("editions", "conflicts"):
@@ -404,6 +414,11 @@ class Exchange:
         former = self.tip(REMOTE)
         if former and former != tip:
             need(self.git("merge-base", former, tip).decode().strip() == former, "the remote branch was rewritten")
+        # A file that came and left would still be in the history that this instance keeps.
+        rows = self.git("log", "--format=", "--raw", "--no-renames", "--no-abbrev", "-m", "--root", "-z", tip, *([f"^{former}"] if former else [])).split(b"\0")
+        for meta, name in zip(rows[::2], rows[1::2]):
+            path = name.decode("utf-8", errors="replace")
+            need(meta.split()[1] in (b"100644", b"000000") and PATH.fullmatch(path), f"the history of the branch holds something else than knowledges: {path[:120]}")
         self.files(tip)
         return tip
 
@@ -420,6 +435,10 @@ class Exchange:
                 conflicts.append((mine, None, "the branch holds an edition that this application cannot read"))
             elif other and same(other, mine):
                 continue
+            elif other and not other.withdrawn and not mine.withdrawn and other.revision > mine.revision and continues(mine, other):
+                continue  # It arrived, its answer was lost, and the other side went on from it.
+            elif other and mine.withdrawn and not other.withdrawn and other.revision > mine.revision:
+                conflicts.append((mine, other, "corrected on the other side after this withdrawal"))
             elif other and other.withdrawn and not mine.withdrawn:
                 conflicts.append((mine, other, "withdrawn on the other side"))
             elif other and not mine.withdrawn and other.revision >= mine.revision and other.entry != mine.entry:
@@ -464,15 +483,21 @@ class Exchange:
             changed = self.switch(commit, dropped=conflicts)
             self.git("update-ref", LOCAL, commit)
             self.git("update-ref", REMOTE, tip)
-            self.status(received=int(time.time()), problem=None, waiting=waiting, **({} if waiting else dict(waitingSince=None)))
+            self.status(received=int(time.time()), problem=None, waiting=waiting, **(dict(waitingSince=self.status().get("waitingSince") or self.oldest() or int(time.time())) if waiting else dict(waitingSince=None)))
             sending = self.status().get("sending")
             if sending:
                 arrived = self.git("rev-list", "--max-count=1", f"{sending}", f"^{tip}").strip() == b""
                 self.status(sending=None, **(dict(sent=int(time.time()), sentCommit=sending) if arrived else {}))
             return changed or before != commit
 
+    def oldest(self):
+        """When the first commit that the remote branch does not confirm was made."""
+        remote = self.tip(REMOTE)
+        dates = self.git("log", "--format=%ct", LOCAL, *([f"^{remote}"] if remote else [])).split() if self.tip(LOCAL) else []
+        return int(dates[-1]) if dates else None
+
     def due(self):
-        count, since = len(self.waiting()), self.status().get("waitingSince")
+        count, since = len(self.waiting()), self.status().get("waitingSince") or self.oldest()
         return count >= SENDING or bool(count and since and time.time() - since >= WAITING)
 
     def send(self):
@@ -512,31 +537,43 @@ class Exchange:
     def switch(self, commit, dropped=frozenset()):
         """Build the edition that joins the release, the one in use and the branch, then show it in one operation."""
         project, now = tree.read(self.release / tree.PROJECT), self.current()
-        inputs = tree.DELIVERY["sha"](tree.encode([BUILD, FORMAT, commit, tree.DELIVERY["sha"](tree.read(self.release / tree.MANIFEST)), tree.DELIVERY["sha"](project)]))
+        # The text that lost its title stays out, wherever a copy comes from, until a decision ends the conflict.
+        hidden = {row["id"] for row in self.conflicts() if row["shown"] != row["id"]}
+        inputs = tree.DELIVERY["sha"](tree.encode([BUILD, FORMAT, commit, sorted(hidden), tree.DELIVERY["sha"](tree.read(self.release / tree.MANIFEST)),
+                                                   tree.DELIVERY["sha"](project)]))
         if self.status().get("inputs") == inputs and self.status().get("edition") == now.name:
             return False
         release = Catalogue(self.release)
         former = release if now == self.release else Catalogue(now)
         good, aside = self.knowledges(commit)
-        # The losing text of a conflict is kept apart. It no longer counts as accepted here.
-        used = {key: d for key, d in (former.dossiers() if former is not release else {}).items() if key not in dropped}
-        chosen = dict(release.dossiers())
-        for key, dossier in used.items():
-            if key not in chosen or dossier.revision >= chosen[key].revision:
-                chosen[key] = dossier
-        # The highest revision wins. At the same revision, the branch does. A withdrawal wins over every copy.
-        for key, dossier in good.items():
-            kept = chosen.get(key)
-            if kept is None or dossier.withdrawn:
-                chosen[key] = dossier
-            elif dossier.revision >= kept.revision:
-                if key in used and not continues(used[key], dossier):
-                    aside[key] = "an accepted revision is missing or was changed"
+        hidden -= good.keys()
+        # The edition in use comes first: it is what was accepted here. The losing text of a conflict no longer counts.
+        chosen = {} if former is release else {key: d for key, d in (former.dossiers() | former.withdrawn).items() if key not in dropped | hidden}
+        for source, rows in (("release", release.dossiers()), ("branch", good)):
+            for key, dossier in rows.items():
+                kept = chosen.get(key)
+                if key in hidden:
+                    continue
+                if kept is None:
+                    allowed = True
+                elif dossier.withdrawn:
+                    allowed = dossier.revision >= kept.revision
+                elif kept.withdrawn:
+                    allowed = dossier.revision > kept.revision  # Only a new publication ends a withdrawal.
                 else:
+                    allowed = dossier.revision > kept.revision or source == "branch" and dossier.revision == kept.revision
+                    if allowed and not continues(kept, dossier):
+                        aside[key], allowed = f"the {source} changes or omits an accepted revision", False
+                if allowed and (kept is None or not same(kept, dossier)) and source == "branch" and not dossier.withdrawn:
+                    try:
+                        assemble({key: dossier}, project)
+                    except (Refused, KeyError, TypeError, ValueError, IndexError, AttributeError) as reason:
+                        aside[key], allowed = f"it cannot be assembled: {str(reason)[:160]}", False
+                if allowed:
                     chosen[key] = dossier
         gone = {key for key, d in chosen.items() if d.withdrawn}
         lost = [key for key, (_, entry) in former.entries.items()
-                if key not in gone | dropped and (key not in chosen or chosen[key].revision < entry["article"]["revision"])]
+                if key not in gone | dropped | hidden and (key not in chosen or chosen[key].revision < entry["article"]["revision"])]
         need(not lost, "a knowledge would be lost: " + ", ".join(lost[:3]))
         files, _ = assemble(chosen, project)
         name = tree.DELIVERY["sha"](tree.DELIVERY["inventory"](files))[:24]

@@ -900,6 +900,148 @@ class ExchangeTests(unittest.TestCase):
         self.assertEqual(0, deployed.returncode, deployed.stderr)
         self.assert_reading(deploying, self.base | {3: bundled, 4: row})
 
+    # Faults shown by the second independent review.
+
+    def test_first_reception_cannot_rewrite_a_released_revision(self):
+        rewritten = entry(1, text="Replacement for the released text")
+        incoming = packed(1, entry(1, revision=2, previous=rewritten, text="New head on a rewritten base"))
+        self.remote_commit(wire(1, incoming))
+        self.operation(self.production.receive)
+        self.assert_reading(self.production, self.base)
+        self.assertIn("accepted revision", self.production.status()["aside"][identity(1)])
+
+    def test_a_release_cannot_omit_a_revision_already_read(self):
+        self.connect()
+        second = entry(1, revision=2, previous=self.base[1], text="Read here")
+        self.remote_commit(wire(1, packed(1, second)))
+        self.operation(self.production.receive)
+        third = entry(1, revision=3, previous=self.base[1], text="Released without revision two")
+        newer = self.instance("omitting-release", self.base | {1: third}, folder=self.production.folder, origin="production")
+        self.operation(newer.build)
+        self.assert_reading(newer, self.base | {1: second})
+        self.assertIn("release", newer.status()["aside"][identity(1)])
+
+    def test_a_withdrawal_survives_a_cut_a_restart_and_a_silent_branch(self):
+        self.connect()
+        removed = exchange.withdraw(packed(1, self.base[1]))
+        self.remote_commit({address(1): None} | wire(1, removed))
+        rows = {n: row for n, row in self.base.items() if n != 1}
+        git = self.production.git
+
+        def cut(*args, **options):
+            if args[0] == "update-ref":
+                raise exchange.Refused("cut before the local reference")
+            return git(*args, **options)
+
+        with patch.object(self.production, "git", side_effect=cut), self.assertRaises(exchange.Refused):
+            self.operation(self.production.receive)
+        self.operation(self.production.build)
+        self.assert_reading(self.production, rows)
+        self.operation(self.production.receive)
+        self.remote_commit({address(1): None})
+        self.operation(self.production.receive)
+        self.assert_reading(self.production, rows)
+
+    def test_code_that_came_and_left_still_refuses_the_branch(self):
+        self.connect()
+        before = self.reading_snapshot(self.production)
+        self.remote_commit({"app/bin/unexpected.py": (b"100644", b"# Inert test file\n")})
+        self.remote_commit({"app/bin/unexpected.py": None})
+        with self.assertRaisesRegex(exchange.Refused, "history of the branch"):
+            self.operation(self.production.receive)
+        self.assert_unchanged(self.production, before)
+
+    def test_a_knowledge_folder_behind_a_link_is_refused(self):
+        code = self.production.release.parent
+        link = self.root / "elsewhere"
+        link.symlink_to(code)
+        self.addCleanup(link.unlink)
+        with self.assertRaisesRegex(exchange.Refused, "link"):
+            exchange.Exchange(folder=link / "knowledge", release=self.production.release, origin="production")
+        self.assertFalse((code / "knowledge").exists())
+
+    def test_the_edition_of_a_running_visit_stays_an_hour_after_its_replacement(self):
+        self.connect()
+        former = self.production.current()
+        os.utime(former, (1, 1))
+        self.remote_commit(wire(4, packed(4, entry(4))))
+        self.operation(self.production.receive)
+        self.assertNotEqual(former, self.production.current())
+        self.assertTrue(former.is_dir())
+
+    def test_the_loser_of_a_title_stays_hidden_even_when_a_release_holds_it(self):
+        self.connect()
+        first = packed(4, entry(4, title="Shared title", text="First on the branch"))
+        self.accept(self.production, 5, entry(5, title="Shared title", text="Second"))
+        self.remote_commit(wire(4, first))
+        self.operation(self.production.receive)
+        shipped = self.instance("release-with-loser", self.base | {5: entry(5, title="Shared title", text="Second")}, folder=self.production.folder, origin="production")
+        self.operation(shipped.build)
+        self.assert_reading(shipped, self.base | {4: first.entry})
+
+    def test_a_place_too_long_is_set_aside_alone(self):
+        self.connect()
+        good = packed(4, entry(4))
+        bad = packed(5, entry(5))
+        meta = dict(bad.meta, group="catalogue/" + "a" * 145)
+        files = dict(bad.files, **{"exchange.json": tree.encode(meta)})
+        self.remote_commit(wire(4, good) | wire(5, exchange.Dossier(identity(5), meta, files=files)))
+        self.operation(self.production.receive)
+        self.assert_reading(self.production, self.base | {4: good.entry})
+        self.assertIn(identity(5), self.production.status()["aside"])
+
+    def test_an_unknown_file_beside_an_earlier_revision_survives_a_correction(self):
+        self.connect()
+        second = packed(1, entry(1, revision=2, previous=self.base[1], text="Second"))
+        files = dict(second.files, **{"revisions/1/reading-note.txt": b"kept\n"})
+        meta = dict(second.meta, files=dict(second.meta["files"], **{"revisions/1/reading-note.txt": hashlib.sha256(b"kept\n").hexdigest()}))
+        files["exchange.json"] = tree.encode(meta)
+        self.remote_commit(wire(1, exchange.Dossier(identity(1), meta, files=files)))
+        self.operation(self.production.receive)
+        self.operation(self.production.accept, packed(1, entry(1, revision=3, previous=second.entry, text="Third"), "production"))
+        self.operation(self.production.send)
+        self.assertEqual(b"kept\n", self.remote_dossier(1)["revisions/1/reading-note.txt"])
+
+    def test_waiting_knowledges_leave_on_time_after_a_cut(self):
+        self.connect()
+        self.accept(self.production, 4, entry(4))
+        self.production.status(waitingSince=None)
+        self.assertFalse(self.production.due())
+        with patch.object(exchange.time, "time", return_value=exchange.time.time() + 7200):
+            self.assertTrue(self.production.due())
+
+    def test_a_lost_answer_then_a_correction_elsewhere_is_no_conflict(self):
+        self.connect()
+        row = entry(4, text="Arrived, answer lost")
+        self.accept(self.forge, 4, row)
+        run = subprocess.run
+
+        def lost(command, **kwargs):
+            done = run(command, **kwargs)
+            if "push" in command:
+                raise subprocess.TimeoutExpired(command, 5)
+            return done
+
+        with patch.object(exchange.sp, "run", side_effect=lost), self.assertRaises(exchange.Refused):
+            self.operation(self.forge.send)
+        self.operation(self.production.receive)
+        corrected = entry(4, revision=2, previous=row, text="Corrected elsewhere")
+        self.accept(self.production, 4, corrected)
+        self.operation(self.production.send)
+        self.operation(self.forge.receive)
+        self.assertEqual([], self.forge.conflicts())
+        self.assert_reading(self.forge, self.base | {4: corrected})
+
+    def test_a_withdrawal_never_hides_a_later_correction(self):
+        self.connect()
+        self.operation(self.forge.accept, exchange.withdraw(packed(1, self.base[1])))
+        corrected = entry(1, revision=2, previous=self.base[1], text="Corrected before the withdrawal arrived")
+        self.accept(self.production, 1, corrected)
+        self.operation(self.production.send)
+        self.operation(self.forge.send)
+        self.assertEqual("corrected on the other side after this withdrawal", self.forge.conflicts()[0]["reason"])
+        self.assert_reading(self.forge, self.base | {1: corrected})
+
     def test_off_refuses_receive_and_send_with_pending_work_on_both_sides(self):
         self.connect()
         row = entry(4, text="Pending while exchange is off")

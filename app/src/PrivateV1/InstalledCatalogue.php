@@ -28,6 +28,18 @@ final class InstalledCatalogue
         return str_starts_with($folder, '/') && !str_contains($folder, '/../') ? $folder : null;
     }
 
+    /** What a cached page depends on beside the records: the reading copies, their places and the marks. */
+    public static function seal(): string
+    {
+        $path = self::path();
+        if ($path !== self::release()) {
+            return basename($path);  // An edition is named by its whole content.
+        }
+        return hash('sha256', implode("\0", array_map(
+            static fn(string $file): string => is_file("$path/$file") ? (string)hash_file('sha256', "$path/$file") : '', ['markdown/index.json', 'to-complete.json'],
+        )));
+    }
+
     public static function release(): string
     {
         return dirname(__DIR__, 2) . '/catalogue';

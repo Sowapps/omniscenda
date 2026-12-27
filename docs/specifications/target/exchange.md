@@ -77,6 +77,7 @@ A separate process does the exchanges and alone reads the GitHub key. Another on
 
 - A title is enough, inside or outside the programme. A title outside the programme gets its place from OS.
 - Launch now or at a chosen time. The schedule belongs to the project, not to an account.
+- The supervisor only launches a request or an acquisition on the environment that the operator names. Writing, placing, reading, correcting, laying out, publishing and sending belong to the process of OS. No command outside the application takes part.
 - The layout, the comparison with the former edition and the reader checks live in the application, so production finishes a knowledge without the forge.
 - Without a signed-in model client or without quota, the application says so and starts nothing.
 

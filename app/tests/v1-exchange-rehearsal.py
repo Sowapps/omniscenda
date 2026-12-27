@@ -141,5 +141,35 @@ class Rehearsal(unittest.TestCase):
         self.assertEqual(sealed(APP.parent), code)
 
 
+    def test_a_withdrawn_target_or_a_new_place_closes_no_page(self):
+        library = r"""
+require $argv[1] . '/vendor/autoload.php';
+use App\\PrivateV1\\{PageEdition, PageLibrary, WikiMarkdown};
+echo json_encode(PageEdition::read(getenv('OS_PRIVATE_HOME'), 'fr', false, static function (array $state, string $edition, array $bundle): array {
+    $library = PageLibrary::build($state, 'fr', false);
+    $grants = WikiMarkdown::grants($state, $library['pages'], 'fr', $bundle);
+    return ['markdown' => array_keys($grants), 'places' => array_map(static fn(array $domain): array => $domain['ids'], WikiMarkdown::domains($grants))];
+}));
+""".replace("\\\\", "\\")
+        trade, home = self.instance("reader", "forge")
+
+        def read():
+            done = sp.run(["php", "-r", library, "--", str(APP)], capture_output=True, text=True, timeout=60, env={"PATH": os.environ["PATH"], "OS_PRIVATE_HOME": str(home)})
+            self.assertEqual(done.returncode, 0, done.stderr[-2000:])
+            return json.loads(done.stdout)
+
+        known = exchange.Catalogue(exchange.RELEASE).dossiers()
+        source, target = next((key, edge["target"]) for key, d in known.items() for edge in d.entry["article"]["relations"] if edge["target"] in known and edge["target"] != key)
+        self.assertIn(source, read()["markdown"])
+        trade.accept(exchange.withdraw(known[target]))
+        shown = read()["markdown"]
+        self.assertIn(source, shown)
+        self.assertNotIn(target, shown)
+        # The same words in another domain: the cached page follows the edition.
+        moved = known[source]
+        trade.accept(exchange.pack(source, moved.entry, group="physique/optique", alias=moved.meta["alias"], filename=moved.meta["filename"], origin="forge", assets=moved.assets, layout=moved.layout))
+        self.assertIn(source, read()["places"]["physique"])
+
+
 if __name__ == "__main__":
     unittest.main()
