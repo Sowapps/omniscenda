@@ -1,0 +1,196 @@
+{
+  "allowed": true,
+  "facts": [],
+  "id": "article-70b8e4dfc05d48ada6aa7d28",
+  "kind": "subject",
+  "lang": "fr",
+  "lead": "La mole, de symbole mol, est l'unité de quantité de matière du Système international d'unités (SI). Elle sert à compter des entités bien trop petites et trop nombreuses pour être dénombrées une à une : atomes, molécules, ions, électrons ou autres particules. Une mole contient exactement 6,022 140 76 × 10²³ entités élémentaires. Ce nombre, appelé nombre d'Avogadro, est le même quelle que soit la substance. Unité de base du SI depuis 1971, la mole a d'abord été définie à partir du carbone 12. Depuis 2019, elle repose directement sur ce nombre fixé. Elle relie les masses que l'on pèse au laboratoire aux atomes et aux molécules qui participent aux réactions chimiques.",
+  "leadRefs": [
+    "source-ac908597e739e9f145d8b0a2",
+    "source-f7441b388be1d17f03230859",
+    "source-ea94bda010f8578dd296a94f",
+    "source-369872db05a421abb0f52971",
+    "source-a075d455b43edeba81aba613"
+  ],
+  "policy": {
+    "attribution": "Mole",
+    "export": true,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "relations": [],
+  "revision": 1,
+  "sections": [
+    {
+      "heading": "Une façon de compter la matière",
+      "refs": [
+        "source-ea94bda010f8578dd296a94f",
+        "source-ac908597e739e9f145d8b0a2",
+        "source-a075d455b43edeba81aba613",
+        "source-369872db05a421abb0f52971",
+        "source-f7441b388be1d17f03230859"
+      ],
+      "text": "La grandeur que mesure la mole s'appelle la quantité de matière et se note n. Elle est proportionnelle au nombre N d'entités présentes dans un échantillon : n = N/NA. La constante d'Avogadro, NA, vaut exactement 6,022 140 76 × 10²³ par mole. Le nombre d'Avogadro est sa valeur numérique, sans unité.\n\nL'idée se rapproche de celle de la douzaine, qui désigne un groupe d'objets d'effectif connu. La différence tient à l'échelle : il faut un nombre immense d'atomes pour former un échantillon que l'on puisse manipuler. Le National Physical Laboratory, l'institut de métrologie britannique, propose une image : à raison d'un nombre par seconde, compter jusqu'au nombre d'Avogadro prendrait environ vingt millions de milliards d'années.\n\nLa quantité de matière ne se confond ni avec la masse ni avec le volume. Dix moles d'eau et dix moles de mercure comptent autant d'entités, des molécules pour l'une, des atomes pour l'autre, mais leurs masses et leurs volumes diffèrent.\n\nIl faut donc toujours indiquer ce que l'on compte. L'entité élémentaire peut être un atome, une molécule, un ion, un électron, une autre particule ou un groupe précis de particules. Parler d'une « mole d'oxygène » reste ainsi ambigu tant que l'on ne dit pas s'il s'agit d'atomes ou de molécules O₂."
+    },
+    {
+      "heading": "De la balance aux moles",
+      "refs": [
+        "source-f7441b388be1d17f03230859",
+        "source-ea94bda010f8578dd296a94f",
+        "source-a075d455b43edeba81aba613",
+        "source-9579e633463a7ce3ae6d67e5",
+        "source-369872db05a421abb0f52971"
+      ],
+      "text": "En pratique, on ne compte pas les atomes d'un échantillon : on le pèse le plus souvent. Le passage de la masse à la quantité de matière se fait grâce à la masse molaire, c'est-à-dire la masse d'une mole de la substance. Pour un échantillon pur, la quantité de matière est égale à la masse divisée par la masse molaire.\n\nLa masse molaire se déduit de la masse atomique ou moléculaire relative, un nombre qui situe la masse d'un atome ou d'une molécule sur une échelle où le carbone 12 vaut 12. Exprimée en grammes par mole, elle a pratiquement la même valeur que ce nombre. Une mole d'atomes de carbone 12 pèse ainsi 12 grammes, à un écart infime près.\n\nLes laboratoires de métrologie réalisent la mole par des méthodes expérimentales très bien maîtrisées, dites primaires. La pesée d'un produit chimique de pureté connue en est un exemple. Il n'existe pas d'étalon matériel de la mole à conserver : la fiabilité des résultats repose, selon le Laboratoire national de métrologie et d'essais (LNE), en France, sur des procédures validées, des instruments étalonnés, des matériaux de référence et une estimation des incertitudes."
+    },
+    {
+      "heading": "Du vocabulaire des chimistes à une échelle commune des masses",
+      "refs": [
+        "source-ea94bda010f8578dd296a94f",
+        "source-a075d455b43edeba81aba613"
+      ],
+      "text": "Avant la mole officielle, les chimistes employaient des unités telles que l'atome-gramme et la molécule-gramme. Elles étaient directement liées aux « poids » atomiques et moléculaires, qui sont en réalité des masses relatives. Selon l'encyclopédie en ligne Wikipédia, le chimiste Wilhelm Ostwald a forgé le mot allemand Mol en 1894 à partir de Molekül, « molécule », et le terme anglais mole en est une traduction de 1897.\n\nL'échelle des masses relatives a longtemps eu l'oxygène pour repère, avec la valeur 16. Mais physiciens et chimistes ne parlaient pas de la même chose. Les premiers attribuaient cette valeur à un seul isotope, c'est-à-dire à une seule des variétés d'atomes d'oxygène, qui se distinguent par leur masse. Les seconds l'attribuaient au mélange naturel de ces isotopes, dont la composition varie légèrement. Un accord entre leurs unions internationales a mis fin à cette dualité en 1959-1960 : le carbone 12 a reçu la valeur 12 exactement et est devenu la référence commune."
+    },
+    {
+      "heading": "La mesure du nombre d'Avogadro",
+      "refs": [
+        "source-9579e633463a7ce3ae6d67e5",
+        "source-a075d455b43edeba81aba613"
+      ],
+      "text": "Tant que la mole était définie par une masse de matière, le nombre d'entités qu'elle contenait devait être déterminé par l'expérience. Josef Loschmidt en a obtenu une première valeur indirecte en 1865, en estimant le nombre de particules contenues dans un volume de gaz.\n\nLe physicien Jean Perrin a introduit en 1909 l'expression « nombre d'Avogadro », en hommage au savant italien Amedeo Avogadro. Il désignait ainsi le nombre de molécules contenues dans 32 grammes d'oxygène gazeux. Perrin l'a mesuré par plusieurs méthodes différentes, un travail qui lui a valu pour une large part le prix Nobel de physique de 1926.\n\nL'électricité a fourni une autre voie. La charge portée par une mole d'électrons était connue grâce à l'électrolyse, la décomposition de substances par le courant. En 1910, Robert Millikan, aidé de Harvey Fletcher, a mesuré la charge d'un seul électron. Le rapport des deux donne le nombre d'électrons dans une mole.\n\nPlus tard, le projet Avogadro a utilisé des sphères monocristallines de silicium 28 extrêmement pur. Dans un tel cristal, les atomes forment un réseau régulier. Les rayons X permettent de mesurer les distances dans ce réseau, donc le volume occupé par chaque atome, et d'en déduire le nombre d'atomes de l'échantillon."
+    },
+    {
+      "heading": "Du carbone à la constante fixée",
+      "refs": [
+        "source-ea94bda010f8578dd296a94f",
+        "source-f7441b388be1d17f03230859",
+        "source-8f03230bde4a6d38517d48e4",
+        "source-9579e633463a7ce3ae6d67e5",
+        "source-a075d455b43edeba81aba613"
+      ],
+      "text": "Le Comité international des poids et mesures a élaboré une définition de la mole en 1967 et l'a confirmée en 1969. La Conférence générale des poids et mesures, l'assemblée qui adopte les définitions du SI, l'a retenue en 1971. La mole est alors devenue la dernière des sept unités de base du système. Elle désignait la quantité de matière d'un système contenant autant d'entités élémentaires qu'il y a d'atomes dans 0,012 kilogramme de carbone 12. En 1980, il a été précisé que ces atomes devaient être non liés, au repos et dans leur état fondamental, c'est-à-dire à leur plus bas niveau d'énergie.\n\nCette définition faisait dépendre la mole du kilogramme, lui-même défini à l'époque par un objet matériel. Les progrès des mesures ont permis de s'en affranchir. En novembre 2018, la Conférence générale a décidé de fixer la valeur numérique de la constante d'Avogadro. La nouvelle définition est entrée en vigueur le 20 mai 2019.\n\nLe rapport s'est ainsi inversé. Auparavant, la masse d'une mole de carbone 12 était exacte et le nombre d'atomes devait être mesuré. Désormais, le nombre est exact et c'est la masse qui se mesure. Elle ne vaut plus exactement 0,012 kilogramme, mais l'écart, de l'ordre d'un milliardième, est négligeable en pratique.\n\nLe statut de la mole reste discuté : selon Wikipédia, des critiques visent depuis 1971 l'idée d'en faire une unité au même titre que le mètre ou la seconde."
+    },
+    {
+      "heading": "Réactions, solutions et analyses",
+      "refs": [
+        "source-369872db05a421abb0f52971",
+        "source-a075d455b43edeba81aba613",
+        "source-f7441b388be1d17f03230859"
+      ],
+      "text": "Les atomes et les molécules réagissent entre eux selon des rapports de quantité de matière, et non selon de simples rapports de masse. L'étude de ces proportions s'appelle la stœchiométrie, et c'est ce qui rend la mole si utile en chimie. L'équation 2 H₂ + O₂ → 2 H₂O se lit ainsi directement : 2 moles de dihydrogène réagissent avec 1 mole de dioxygène pour former 2 moles d'eau.\n\nPour les solutions, on utilise couramment la concentration molaire, c'est-à-dire la quantité de matière dissoute par unité de volume de solution, souvent exprimée en moles par litre. En génie chimique, on emploie aussi la kilomole, qui vaut 1000 moles. En physique, la quantité de matière intervient notamment dans la loi des gaz parfaits, un modèle simplifié du comportement des gaz.\n\nDes mesures chimiques fiables servent à doser les médicaments, à surveiller la pollution, à contrôler la qualité de l'eau et des aliments ou à améliorer des procédés industriels. Elles comptent aussi pour les analyses biologiques : un résultat erroné peut conduire à traiter une personne saine ou à retarder la prise en charge d'un malade. Selon le LNE, la mole n'a pris un rôle important en métrologie, la science des mesures, qu'en 1993, avec la création d'un comité consultatif international consacré à la quantité de matière. Ce comité relève du Bureau international des poids et mesures. L'enjeu est de rattacher les résultats aux unités du SI, afin qu'ils reposent sur une référence commune."
+    }
+  ],
+  "slug": "article-70b8e4dfc05d48ada6aa7d28",
+  "sources": [
+    {
+      "edition": "web-18f2e6df4ba8d0b5 · 2026-12-27 · 8a1ba3d0ec6de500842cb8f28d9d10c7e108ac71b7eb21615a821cb374f9450a",
+      "id": "source-ac908597e739e9f145d8b0a2",
+      "locator": "https://www.bipm.org/en/si-base-units/mole",
+      "policy": {
+        "attribution": "- mole - BIPM · web-18f2e6df4ba8d0b5 · 2026-12-27 · 8a1ba3d0ec6de500842cb8f28d9d10c7e108ac71b7eb21615a821cb374f9450a",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "- mole - BIPM · web-18f2e6df4ba8d0b5 · 2026-12-27 · 8a1ba3d0ec6de500842cb8f28d9d10c7e108ac71b7eb21615a821cb374f9450a",
+      "url": ""
+    },
+    {
+      "edition": "web-179f0449d8bfc257 · 2026-12-27 · c1fd0dc2f531bf01f0c7ea2031a1e27dc20245e07accc4611b503fddde1b888a",
+      "id": "source-f7441b388be1d17f03230859",
+      "locator": "https://www.lne.fr/en/learn-more/international-system-units/mole",
+      "policy": {
+        "attribution": "The Mole | LNE, Laboratoire national de métrologie et d'essais · web-179f0449d8bfc257 · 2026-12-27 · c1fd0dc2f531bf01f0c7ea2031a1e27dc20245e07accc4611b503fddde1b888a",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "The Mole | LNE, Laboratoire national de métrologie et d'essais · web-179f0449d8bfc257 · 2026-12-27 · c1fd0dc2f531bf01f0c7ea2031a1e27dc20245e07accc4611b503fddde1b888a",
+      "url": ""
+    },
+    {
+      "edition": "web-d34741a94601a66b · 2026-12-27 · c9a3062fc5126068a0052cf7c597fd432df2bb7964a4b2e50a691f711a12e220",
+      "id": "source-ea94bda010f8578dd296a94f",
+      "locator": "https://www.bipm.org/en/history-si/mole",
+      "policy": {
+        "attribution": "mole - BIPM · web-d34741a94601a66b · 2026-12-27 · c9a3062fc5126068a0052cf7c597fd432df2bb7964a4b2e50a691f711a12e220",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "mole - BIPM · web-d34741a94601a66b · 2026-12-27 · c9a3062fc5126068a0052cf7c597fd432df2bb7964a4b2e50a691f711a12e220",
+      "url": ""
+    },
+    {
+      "edition": "web-0a8dd49d1dd0d0c2 · 2026-12-27 · 27a868055ed889a06de342f004acacc117f118dd976e950c6afdc3004a549f06",
+      "id": "source-369872db05a421abb0f52971",
+      "locator": "https://www.npl.co.uk/resources/the-si-units/mole",
+      "policy": {
+        "attribution": "mole (mol) - NPL · web-0a8dd49d1dd0d0c2 · 2026-12-27 · 27a868055ed889a06de342f004acacc117f118dd976e950c6afdc3004a549f06",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "mole (mol) - NPL · web-0a8dd49d1dd0d0c2 · 2026-12-27 · 27a868055ed889a06de342f004acacc117f118dd976e950c6afdc3004a549f06",
+      "url": ""
+    },
+    {
+      "edition": "web-4b45a18a7ca87a2e · 2026-12-27 · 3145455aa3f99c07a761061c5cfb66e6789e56c0814108c3b6c61879bc7bcb58",
+      "id": "source-a075d455b43edeba81aba613",
+      "locator": "https://en.wikipedia.org/wiki/Mole_(unit)",
+      "policy": {
+        "attribution": "Mole (unit) - Wikipedia · web-4b45a18a7ca87a2e · 2026-12-27 · 3145455aa3f99c07a761061c5cfb66e6789e56c0814108c3b6c61879bc7bcb58",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Mole (unit) - Wikipedia · web-4b45a18a7ca87a2e · 2026-12-27 · 3145455aa3f99c07a761061c5cfb66e6789e56c0814108c3b6c61879bc7bcb58",
+      "url": ""
+    },
+    {
+      "edition": "web-ffdb0a5acbcc07fe · 2026-12-27 · c97944a8a59e4d5d4c6dcb22f69f9abc4ca124ad7bb60df74a6ce4a0c59dd555",
+      "id": "source-9579e633463a7ce3ae6d67e5",
+      "locator": "https://en.wikipedia.org/wiki/Avogadro_number",
+      "policy": {
+        "attribution": "Avogadro constant - Wikipedia · web-ffdb0a5acbcc07fe · 2026-12-27 · c97944a8a59e4d5d4c6dcb22f69f9abc4ca124ad7bb60df74a6ce4a0c59dd555",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Avogadro constant - Wikipedia · web-ffdb0a5acbcc07fe · 2026-12-27 · c97944a8a59e4d5d4c6dcb22f69f9abc4ca124ad7bb60df74a6ce4a0c59dd555",
+      "url": ""
+    },
+    {
+      "edition": "web-4806828bc3712954 · 2026-12-27 · 6a6c23b877e5edbd403579e8057acb4d0a2fb92268390d1258c7456e624c9e27",
+      "id": "source-8f03230bde4a6d38517d48e4",
+      "locator": "https://www.bipm.org/en/committees/cg/cgpm/14-1971/resolution-3",
+      "policy": {
+        "attribution": "resolution 3 - BIPM · web-4806828bc3712954 · 2026-12-27 · 6a6c23b877e5edbd403579e8057acb4d0a2fb92268390d1258c7456e624c9e27",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "resolution 3 - BIPM · web-4806828bc3712954 · 2026-12-27 · 6a6c23b877e5edbd403579e8057acb4d0a2fb92268390d1258c7456e624c9e27",
+      "url": ""
+    }
+  ],
+  "title": "Mole",
+  "type": "Article"
+}
