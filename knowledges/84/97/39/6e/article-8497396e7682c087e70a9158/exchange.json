@@ -1,0 +1,22 @@
+{
+  "clinical": true,
+  "meaning": "Symptôme médical, la fièvre est une élévation de la température du corps régulée par l'organisme, souvent en réponse à une infection.",
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "medecine/indicateurs",
+  "alias": "fievre",
+  "filename": "article-8497396e7682c087e70a9158.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "d11f29565dcc310e8099ce735a7949ad9e113885bc9e45f3772130421ee7f2e0",
+    "layout.json": "ce67a3726f2d4bb68a98856a809bd894cdeaa2d89bf08768a46e9dc460e3cf60",
+    "links.json": "93bbe399d5b3e22fee8df118cfceb5730252c835e69675636cee0b371ece569a",
+    "record.json": "190fae4b82263441bdba96deabaa2c9b26df60e052bf6999453534e67dafce6a"
+  }
+}
