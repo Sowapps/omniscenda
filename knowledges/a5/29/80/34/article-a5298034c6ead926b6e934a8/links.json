@@ -1,0 +1,28 @@
+{
+  "texts": {
+    "d2954c73392e14e1c7f530f17f5ef87a51e66f2b25c046600048fb0b855e015c": [
+      [
+        236,
+        247,
+        "article-f43e4ef838370e27481956fd"
+      ]
+    ]
+  },
+  "refused": {
+    "bf1b293259c09502a5179a028541c834bd801b27ce1b1a74d171e2d83b38777a": [
+      [
+        608,
+        616,
+        "article-91f9e39064e22793cb226e1b"
+      ]
+    ]
+  },
+  "names": {
+    "title": "Intervalle de confiance",
+    "proper": false,
+    "forms": [
+      "Intervalle de confiance",
+      "intervalles de confiance"
+    ]
+  }
+}
