@@ -38,18 +38,49 @@
         "article-1f0b3572741d6b68cb3b9036"
       ],
       [
+        499,
+        502,
+        "article-0dfc92aca02920fc93b90f67"
+      ],
+      [
         745,
         748,
         "article-77f356d21011ed66427eda33"
+      ]
+    ],
+    "347c6b00bd64c04bc449aac54352002bc89762d4e7fb22524d28cb4f8d6fd705": [
+      [
+        79,
+        86,
+        "article-f0e0da4f6a9e6bd9938fd14f"
       ]
     ]
   },
   "refused": {
     "c79867fc1f0a478f6a2e6c00a86170abd5b118c8f0fed77ccb2f01ebc6b88eeb": [
       [
+        170,
+        172,
+        "article-cc06ccd6187ad3c265c97c6a"
+      ],
+      [
         662,
         665,
         "article-c04befbb7f43009576bfbb0e"
+      ]
+    ],
+    "fd242eba602f8acc92d222f6c3c69b35638928251b64db9002fe1358dbf3ab6e": [
+      [
+        522,
+        527,
+        "article-fc312dee9697585c4efc145c"
+      ]
+    ],
+    "347c6b00bd64c04bc449aac54352002bc89762d4e7fb22524d28cb4f8d6fd705": [
+      [
+        199,
+        206,
+        "article-f0e0da4f6a9e6bd9938fd14f"
       ]
     ]
   },
