@@ -1203,6 +1203,16 @@
       ]
     ],
     [
+      "php",
+      "article-11521fbb3754150c7f2be26d",
+      "article-11521fbb3754150c7f2be26d.json",
+      [
+        "article",
+        "history",
+        "versions"
+      ]
+    ],
+    [
       "plongement-lexical",
       "article-e940e0da0bd7e58087319f3e",
       "article-e940e0da0bd7e58087319f3e.json",
@@ -2121,6 +2131,7 @@
     "article-0fd8c78cb3275b0949081d5e": "climat/risques",
     "article-10754f7e53ff190f792e61bb": "geographie/montagnes",
     "article-10ed0a4544e5ac9cb08ce223": "bio-informatique/methodes-et-ressources",
+    "article-11521fbb3754150c7f2be26d": "informatique/langages",
     "article-122d34af10005ee3c924f384": "mathematiques/geometrie",
     "article-15a885479a7fa3ed552e7d6b": "climat/systeme-climatique",
     "article-17e49759285b63b3131ef1b6": "geographie/lacs",
