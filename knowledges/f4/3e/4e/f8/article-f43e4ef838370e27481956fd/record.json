@@ -15,11 +15,14 @@
   "id": "article-f43e4ef838370e27481956fd",
   "kind": "subject",
   "lang": "fr",
-  "lead": "L’écart type est la racine carrée de la variance. Il résume les écarts à la moyenne et s’exprime dans la même unité que les observations. L’écart type peut décrire la dispersion des mesures entre personnes ou, par exemple, celle des scores obtenus par une même personne à plusieurs tests.",
+  "lead": "L’écart type est la racine carrée de la variance. Il résume les écarts à la moyenne et s’exprime dans la même unité que les observations. L’écart type peut décrire la dispersion des mesures entre personnes ou, par exemple, celle des scores obtenus par une même personne à plusieurs tests. Pour toute distribution dont la variance est finie, connaître la moyenne et l’écart type suffit à fixer un plafond à la part des valeurs très éloignées de la moyenne. Le terme anglais correspondant, « standard deviation », est attribué à Karl Pearson, l’un des fondateurs de la revue de statistique Biometrika, et date de la fin du XIXe siècle.",
   "leadRefs": [
     "source-bf8d8b321d0e2e7f44635592",
     "source-f269ed4f8cffef0474c085b9",
-    "source-a9aa15e14dd5c990d291a468"
+    "source-a9aa15e14dd5c990d291a468",
+    "source-1f6638ce3819db85423537a0",
+    "source-29520192eabfaa55d083b074",
+    "source-a4c8c4956e1800e302593f30"
   ],
   "policy": {
     "attribution": "Écart type",
@@ -31,7 +34,7 @@
   },
   "published": true,
   "relations": [],
-  "revision": 2,
+  "revision": 3,
   "sections": [
     {
       "heading": "Mesurer la dispersion",
@@ -78,6 +81,43 @@
         "source-ea4058fb61a02e1b1f48f520"
       ],
       "text": "Pour calculer l’écart type d’une population entière, on prend les écarts à la moyenne de cette population. On additionne leurs carrés, on divise la somme par le nombre total d’observations, puis on prend la racine carrée.\n\nL’erreur type de la moyenne décrit la dispersion des moyennes d’un échantillon à l’autre, et non celle des observations individuelles.\n\nPour une loi normale, environ 68 %, 95 % et 99,7 % des valeurs se trouvent respectivement à moins d’un, de deux et de trois écarts types de la moyenne."
+    },
+    {
+      "heading": "Un exemple et son calcul par ordinateur",
+      "refs": [
+        "source-ba68bacef69d55af7bbbe41f"
+      ],
+      "text": "Prenons un échantillon de quatre valeurs : 4, 7, 13 et 16. Leur moyenne est 10. La variance calculée avec la division par n moins un vaut 30 ; l’écart type est donc la racine carrée de 30.\n\nUne formule algébriquement équivalente évite de calculer d’abord la moyenne : elle utilise la somme des valeurs et celle de leurs carrés, puis effectue une soustraction. Sur ordinateur, elle peut pourtant échouer. Les nombres y sont conservés avec une précision limitée. Si les deux termes à soustraire sont très grands et presque égaux, l’essentiel des chiffres utiles disparaît. Ce risque est particulièrement élevé quand l’écart type est petit par rapport à la moyenne.\n\nAjouter un même très grand nombre aux quatre valeurs de l’exemple ne change pas leur dispersion. La formule raccourcie peut alors donner une variance négative, ce qui est impossible pour une moyenne de carrés. Calculer d’abord la moyenne, puis les écarts, redonne 30 dans cet exemple. Une méthode due à Welford met à jour la moyenne et la somme des carrés des écarts à chaque nouvelle valeur. Elle ne lit les données qu’une fois et résiste beaucoup mieux à cette perte de précision."
+    },
+    {
+      "heading": "Estimer sans biais : la correction de Bessel",
+      "refs": [
+        "source-477d7286f26c4fff8e73c7bb",
+        "source-59aceefa176621209fbcd4e5"
+      ],
+      "text": "On note souvent σ l’écart type d’une population et s celui d’un échantillon, qui sert à l’estimer. La division par n moins un, appelée correction de Bessel, tient au fait que la moyenne de la population est inconnue. On la remplace par celle de l’échantillon, calculée à partir des mêmes observations, ce qui fait perdre un « degré de liberté », c’est-à-dire une information indépendante. Sans correction, la variance estimée est trop faible en moyenne. Par exemple, pour des échantillons de 5 observations tirés d’une population de variance 10, la division par 5 donne en moyenne un résultat inférieur à 10, alors que la division par 4 donne 10 en moyenne.\n\nCette correction supprime le biais de la variance lorsque les observations sont tirées indépendamment. Elle ne supprime pas tout à fait celui de l’écart type : à cause de la racine carrée, s reste en moyenne un peu inférieur à σ. Pour des données normales, il existe un facteur correctif, et ce biais devient négligeable quand l’échantillon grandit. Aucun facteur ne convient à toutes les distributions.\n\nL’absence de biais n’est pas le seul critère possible. Diviser par n peut parfois réduire l’erreur quadratique moyenne, qui combine le biais et la variabilité de l’estimation. Par ailleurs, si des mesures successives se ressemblent parce qu’elles sont corrélées positivement, le calcul habituel tend à sous-estimer la variabilité réelle, même avec la correction de Bessel."
+    },
+    {
+      "heading": "Une garantie au-delà de la loi normale",
+      "refs": [
+        "source-1f6638ce3819db85423537a0"
+      ],
+      "text": "Les proportions propres à la loi normale ne s’appliquent pas à n’importe quelles données. L’inégalité de Bienaymé-Tchebychev fournit une garantie bien plus générale, valable dès que la moyenne et la variance de la distribution sont définies et finies. Elle affirme que la probabilité de s’écarter de la moyenne de plus de k écarts types ne dépasse pas 1/k². Au moins 75 % des valeurs se trouvent donc à deux écarts types au plus de la moyenne, et au moins 88,88 % à trois écarts types au plus.\n\nSupposons que des articles comptent en moyenne 1000 mots, avec un écart type de 200 mots. Sans rien savoir d’autre de la distribution, on peut affirmer qu’un article choisi au hasard a au moins 75 % de chances de compter entre 600 et 1400 mots.\n\nCes pourcentages sont des minimums, et non des estimations de la proportion réelle, qui peut être nettement plus élevée. Pour une loi normale, 95 % des valeurs se trouvent déjà à environ 1,96 écart type au plus de la moyenne. L’inégalité est donc peu précise lorsque la forme de la distribution est connue. Pour k égal à un, elle n’apprend rien. Enfin, elle porte sur la moyenne et l’écart type de la distribution elle-même : quand on ne dispose que de valeurs estimées sur un échantillon, les bornes doivent être un peu plus larges."
+    },
+    {
+      "heading": "Quand l’écart type n’est pas publié",
+      "refs": [
+        "source-d4a54a056d2489b31688a063"
+      ],
+      "text": "Certains essais médicaux ne publient que la médiane, les valeurs extrêmes ou les quartiles, qui délimitent la moitié centrale des données. Or une méta-analyse, qui combine les résultats de plusieurs études, a généralement besoin de la moyenne et de l’écart type lorsque le résultat est une grandeur continue. Il faut alors estimer ce dernier.\n\nDes règles simples divisent l’étendue, soit la différence entre le maximum et le minimum, par quatre ou par six. Une étude parue en 2014 dans BMC Medical Research Methodology montre leur faiblesse. Pour des données normales, l’étendue tend à croître avec le nombre d’observations. Un diviseur fixe ne convient donc qu’autour d’une certaine taille d’échantillon : environ 27 observations pour quatre, environ 463 pour six.\n\nLes auteurs proposent des formules qui tiennent compte de cette taille et, si on les connaît, des quartiles. Dans leurs simulations, elles donnent une estimation presque sans biais pour des données normales et légèrement biaisée pour des données asymétriques. Ces résultats portent sur des erreurs moyennes et sur les quelques distributions testées, et les auteurs y évaluent leur propre méthode. Un écart type ainsi reconstitué reste une approximation, moins sûre que la valeur calculée à partir des données individuelles."
+    },
+    {
+      "heading": "Naissance du terme",
+      "refs": [
+        "source-29520192eabfaa55d083b074",
+        "source-a4c8c4956e1800e302593f30"
+      ],
+      "text": "Le nom est plus récent que l’idée. Selon une étude historique déposée sur arXiv, Karl Pearson a introduit « standard deviation » en 1894. Une page de l’université du Vermont, adaptée d’archives d’histoire des mathématiques, donne plutôt 1893. Ces deux sources s’accordent donc sur l’auteur, mais pas sur l’année.\n\nD’après l’étude déposée sur arXiv, des auteurs antérieurs désignaient déjà cette grandeur par d’autres noms, mais employaient plus souvent deux autres unités de dispersion. La première, l’erreur probable, est l’écart à la moyenne qu’une valeur a autant de chances de dépasser que de ne pas atteindre. Pour une loi normale, elle vaut environ 0,6745 écart type. La seconde, le module, est plus grande que l’écart type : deux modules correspondent à environ 2,8 écarts types.\n\nLe nouveau terme n’a pas aussitôt remplacé les anciens usages. La même étude indique que l’erreur probable était encore très employée dans les premières décennies du XXe siècle, y compris par Pearson et son école. Elle relève que l’écart type l’avait entièrement supplantée dans le manuel de statistique publié par Ronald Fisher en 1925. Elle attribue enfin l’expression « standard error », ou erreur type, à George Udny Yule, qui l’a introduite en 1897 pour désigner l’écart type d’une estimation."
     }
   ],
   "slug": "article-f43e4ef838370e27481956fd",
@@ -186,6 +226,111 @@
       },
       "title": "68–95–99.7 rule - Wikipedia · web-9f7db4542ad75879 · 2026-12-26 · 249e8962df1a6e3a61496a0a2eeec09cbb6ab12698058203204af4d2c8300c71",
       "url": "https://en.wikipedia.org/wiki/68%E2%80%9395%E2%80%9399.7_rule"
+    },
+    {
+      "edition": "web-5b36513999b0ac42 · 2026-12-27 · 27e57ccbfbc8b1d6c86ebfda685cca473e77cb3be385d36524b1d7d4eaaa7c4b",
+      "id": "source-1f6638ce3819db85423537a0",
+      "locator": "https://en.wikipedia.org/wiki/Chebyshev_inequality",
+      "policy": {
+        "attribution": "Chebyshev's inequality - Wikipedia · web-5b36513999b0ac42 · 2026-12-27 · 27e57ccbfbc8b1d6c86ebfda685cca473e77cb3be385d36524b1d7d4eaaa7c4b",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Chebyshev's inequality - Wikipedia · web-5b36513999b0ac42 · 2026-12-27 · 27e57ccbfbc8b1d6c86ebfda685cca473e77cb3be385d36524b1d7d4eaaa7c4b",
+      "url": "https://en.wikipedia.org/wiki/Chebyshev_inequality"
+    },
+    {
+      "edition": "web-5110c75605480176 · 2026-12-27 · cad3ed8486701645691699df4432624f430cfe917812f809e7e9a6017d9b38c5",
+      "id": "source-29520192eabfaa55d083b074",
+      "locator": "https://ar5iv.labs.arxiv.org/html/2610.06233",
+      "policy": {
+        "attribution": "[2610.06233] On the nineteenth-century origins of significance testing and p-hacking · web-5110c75605480176 · 2026-12-27 · cad3ed8486701645691699df4432624f430cfe917812f809e7e9a6017d9b38c5",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "[2610.06233] On the nineteenth-century origins of significance testing and p-hacking · web-5110c75605480176 · 2026-12-27 · cad3ed8486701645691699df4432624f430cfe917812f809e7e9a6017d9b38c5",
+      "url": "https://ar5iv.labs.arxiv.org/html/2610.06233"
+    },
+    {
+      "edition": "web-242ba50b4cb19607 · 2026-12-27 · 99c8ba828a050ed797d9360b85f07d7e87a04c30b843e2cffadb187df619dfe6",
+      "id": "source-a4c8c4956e1800e302593f30",
+      "locator": "https://www.uvm.edu/~rsingle/stats/Pearson.html",
+      "policy": {
+        "attribution": "Pearson · web-242ba50b4cb19607 · 2026-12-27 · 99c8ba828a050ed797d9360b85f07d7e87a04c30b843e2cffadb187df619dfe6",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Pearson · web-242ba50b4cb19607 · 2026-12-27 · 99c8ba828a050ed797d9360b85f07d7e87a04c30b843e2cffadb187df619dfe6",
+      "url": "https://www.uvm.edu/~rsingle/stats/Pearson.html"
+    },
+    {
+      "edition": "web-a479dc543d2b9998 · 2026-12-27 · ec848aa852aa0ece1006ccf567422f0fa1df65cf88c88aa57ffc22eedf874efa",
+      "id": "source-ba68bacef69d55af7bbbe41f",
+      "locator": "https://en.wikipedia.org/wiki/Algorithms_for_calculating_variance",
+      "policy": {
+        "attribution": "Algorithms for calculating variance - Wikipedia · web-a479dc543d2b9998 · 2026-12-27 · ec848aa852aa0ece1006ccf567422f0fa1df65cf88c88aa57ffc22eedf874efa",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Algorithms for calculating variance - Wikipedia · web-a479dc543d2b9998 · 2026-12-27 · ec848aa852aa0ece1006ccf567422f0fa1df65cf88c88aa57ffc22eedf874efa",
+      "url": "https://en.wikipedia.org/wiki/Algorithms_for_calculating_variance"
+    },
+    {
+      "edition": "web-464acbf44fdeb2a5 · 2026-12-27 · a7fe822ff493b674ed562ef480aeec84c52bb9c2d838b5197aa756eb67931c73",
+      "id": "source-477d7286f26c4fff8e73c7bb",
+      "locator": "https://ar5iv.labs.arxiv.org/html/2503.22333",
+      "policy": {
+        "attribution": "[2503.22333] On Bessel’s Correction: Unbiased Sample Variance, the Bariance, and a Novel Runtime-Optimized Estimator · web-464acbf44fdeb2a5 · 2026-12-27 · a7fe822ff493b674ed562ef480aeec84c52bb9c2d838b5197aa756eb67931c73",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "[2503.22333] On Bessel’s Correction: Unbiased Sample Variance, the Bariance, and a Novel Runtime-Optimized Estimator · web-464acbf44fdeb2a5 · 2026-12-27 · a7fe822ff493b674ed562ef480aeec84c52bb9c2d838b5197aa756eb67931c73",
+      "url": "https://ar5iv.labs.arxiv.org/html/2503.22333"
+    },
+    {
+      "edition": "web-e4a9adc6f61c1b83 · 2026-12-27 · 93152298943b23fa80932acbd0216b5b866d12321a4b71f0b3c411fdcb79f1f1",
+      "id": "source-59aceefa176621209fbcd4e5",
+      "locator": "https://en.wikipedia.org/wiki/Unbiased_estimation_of_standard_deviation",
+      "policy": {
+        "attribution": "Unbiased estimation of standard deviation - Wikipedia · web-e4a9adc6f61c1b83 · 2026-12-27 · 93152298943b23fa80932acbd0216b5b866d12321a4b71f0b3c411fdcb79f1f1",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Unbiased estimation of standard deviation - Wikipedia · web-e4a9adc6f61c1b83 · 2026-12-27 · 93152298943b23fa80932acbd0216b5b866d12321a4b71f0b3c411fdcb79f1f1",
+      "url": "https://en.wikipedia.org/wiki/Unbiased_estimation_of_standard_deviation"
+    },
+    {
+      "edition": "PMC4383202 · 2026-12-27 · afa43b611b6fa96bdaaff78d89e6d4df0d660e721bf96d9e9d028dd79327dc3d",
+      "id": "source-d4a54a056d2489b31688a063",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC4383202.1/PMC4383202.1.xml",
+      "policy": {
+        "attribution": "Estimating the sample mean and standard deviation from the sample size, median, range and/or interquartile range · PMC4383202 · 2026-12-27 · afa43b611b6fa96bdaaff78d89e6d4df0d660e721bf96d9e9d028dd79327dc3d",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Estimating the sample mean and standard deviation from the sample size, median, range and/or interquartile range · PMC4383202 · 2026-12-27 · afa43b611b6fa96bdaaff78d89e6d4df0d660e721bf96d9e9d028dd79327dc3d",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC4383202.1/PMC4383202.1.xml"
     }
   ],
   "title": "Écart type",
