@@ -1,0 +1,201 @@
+{
+  "allowed": true,
+  "facts": [],
+  "id": "article-8d3d1f399698be7cf9bc1d8d",
+  "kind": "subject",
+  "lang": "fr",
+  "lead": "Le Transmission Control Protocol, ou TCP (« protocole de contrôle de transmission »), est l'un des principaux protocoles d'Internet, c'est-à-dire un ensemble de règles que deux machines suivent pour communiquer. Il appartient à la couche transport : il se place entre les applications et le protocole IP, dont les adresses désignent les machines. Il fournit aux applications un flux d'octets fiable et remis dans l'ordre. Son idée a été présentée en mai 1974 par Vinton Cerf et Robert Kahn, puis le réseau américain Arpanet l'a adopté en janvier 1983. TCP n'a cessé d'évoluer depuis. Il ne chiffre pas lui-même les données et coexiste avec des protocoles de transport plus récents, comme QUIC.",
+  "leadRefs": [
+    "source-39aa756e43760308916e8470",
+    "source-c1a335bd5b77a32603123955",
+    "source-773f63490d891ad620c9283d",
+    "source-15cdf6060a8363ddca4dc74e",
+    "source-2f6d837a79bb880713d9852b"
+  ],
+  "policy": {
+    "attribution": "TCP",
+    "export": true,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "relations": [],
+  "revision": 1,
+  "sections": [
+    {
+      "heading": "Un flux entre deux applications",
+      "refs": [
+        "source-39aa756e43760308916e8470"
+      ],
+      "text": "TCP fonctionne par connexions. Chaque extrémité garde en mémoire l'état de l'échange : les adresses IP locale et distante, les numéros de port, qui distinguent les communications d'une même machine, les tampons d'envoi et de réception, et les numéros servant à suivre les données. Une connexion ouverte transporte des données dans les deux sens.\n\nL'application confie à TCP une suite d'octets. TCP la découpe en segments, des blocs accompagnés d'un en-tête qui contient les informations de contrôle. Ce découpage ne correspond pas forcément aux messages de l'application : si un programme écrit trois messages, TCP ne garantit pas que le destinataire les lira en trois morceaux identiques. Les octets arrivent dans l'ordre, mais c'est à l'application de reconnaître où commence et où finit chaque message."
+    },
+    {
+      "heading": "Ouvrir et fermer la connexion",
+      "refs": [
+        "source-39aa756e43760308916e8470"
+      ],
+      "text": "Avant l'échange courant de données, les deux machines se synchronisent par une « poignée de main en trois temps ». La première envoie un segment marqué SYN, qui porte un numéro de séquence de départ. La seconde en accuse réception et envoie son propre numéro. La première confirme à son tour. La spécification de l'IETF, l'organisme qui publie les normes techniques d'Internet, en donne la raison principale : éviter que d'anciennes demandes d'ouverture, arrivées en double, ne soient prises pour de nouvelles. Le destinataire d'un SYN ne peut pas toujours savoir s'il est récent ; il demande donc à l'expéditeur de le vérifier.\n\nLa fermeture normale se fait séparément dans chaque sens. Un marqueur appelé FIN signifie « je n'ai plus rien à envoyer », et non « je ne veux plus rien recevoir ». Celui qui ferme son côté peut donc continuer à lire ce que l'autre transmet. Il existe aussi une interruption brutale, la réinitialisation, signalée par le marqueur RST. Elle peut être demandée par une application ou déclenchée par le protocole lorsqu'il rencontre certaines erreurs."
+    },
+    {
+      "heading": "Fiabilité et rythme du destinataire",
+      "refs": [
+        "source-39aa756e43760308916e8470"
+      ],
+      "text": "La fiabilité repose sur la numérotation. Chaque octet de données occupe un numéro de séquence, ce qui permet de remettre les données en ordre et de repérer les doublons. Le destinataire renvoie des accusés de réception indiquant le prochain numéro qu'il attend. L'expéditeur garde la trace des segments qu'il pourrait devoir renvoyer. Si aucun accusé n'arrive avant un certain délai, il retransmet.\n\nCette fiabilité a des limites. TCP ne peut pas forcer le passage lorsque la communication est rompue : après un délai trop long sans réponse, il abandonne la connexion et en informe l'application. De plus, une fermeture réussie atteste que les données ont atteint le TCP de la machine distante. Elle ne prouve pas que l'application distante les a traitées.\n\nLe destinataire règle aussi le débit selon la place dont il dispose. Il annonce une « fenêtre », c'est-à-dire la quantité de données qu'il est prêt à recevoir, dans les segments qu'il renvoie. Une fenêtre nulle suspend l'arrivée de nouvelles données, mais les accusés de réception restent acceptés. Ce mécanisme, appelé contrôle de flux, protège le destinataire. Il ne renseigne pas sur l'état du réseau entre les deux machines."
+    },
+    {
+      "heading": "Éviter l'engorgement du réseau",
+      "refs": [
+        "source-39aa756e43760308916e8470",
+        "source-15cdf6060a8363ddca4dc74e"
+      ],
+      "text": "Un second réglage, le contrôle de congestion, protège le réseau lui-même. L'expéditeur tient une « fenêtre de congestion » qui limite les données en transit, et l'ajuste selon les signes d'engorgement. La spécification de l'IETF impose des mécanismes de base pour éviter un effondrement par congestion, situation où le réseau saturé n'achemine presque plus de données utiles. Deux d'entre eux, le démarrage lent et l'évitement de congestion, viennent des travaux de Van Jacobson et sont détaillés dans des documents distincts. Un troisième espace de plus en plus les tentatives successives de renvoi d'un même segment.\n\nD'autres algorithmes sont admis s'ils respectent les règles de l'IETF. La méthode classique, dite Reno, agrandit sa fenêtre de façon linéaire après un épisode de congestion. Sur les liaisons à la fois rapides et longues, cette reprise est trop lente et une partie de la capacité reste inutilisée. CUBIC répond à ce problème en faisant croître la fenêtre selon une fonction cubique du temps écoulé.\n\nLe document de l'IETF qui normalise CUBIC indique qu'il est l'algorithme par défaut des implémentations de TCP de Linux, de Windows et d'Apple, et le présente comme la norme de contrôle de congestion la plus déployée pour TCP. Il en signale aussi un défaut : comme Reno, CUBIC se fie aux pertes de données pour détecter la congestion. Plus offensif, il peut remplir plus vite les files d'attente des équipements du réseau, ce qui risque d'allonger les délais."
+    },
+    {
+      "heading": "Naissance du protocole",
+      "refs": [
+        "source-a493e86e2e1ee15d64ff1732",
+        "source-c1a335bd5b77a32603123955",
+        "source-773f63490d891ad620c9283d"
+      ],
+      "text": "Au début des années 1970, plusieurs équipes cherchent à relier des réseaux informatiques incompatibles. Selon un article du Computer History Museum tiré d'un texte de 2014, Cerf et Kahn rédigent l'essentiel de leur proposition en deux jours, en septembre 1973, dans un hôtel de Palo Alto. Leur article paraît en mai 1974 dans une revue de l'IEEE, une association professionnelle d'ingénieurs. Une description plus détaillée, à laquelle contribuent les doctorants Yogen Dalal et Carl Sunshine, suit en décembre 1974.\n\nL'invention n'est pas isolée. Le Computer History Museum rappelle que d'autres projets, dont le réseau français Cyclades lancé par Louis Pouzin, étaient déjà bien avancés et ont influencé TCP. Le média heise online souligne également la contribution des Français Gérard Le Lann et Hubert Zimmermann.\n\nLe protocole est ensuite séparé en deux : TCP pour le transport, IP pour l'interconnexion des réseaux. Les récits situent cette étape différemment. Cerf, cité par heise online, fait commencer la séparation au printemps 1976. Le site LivingInternet la rattache aux troisièmes versions des protocoles, au printemps 1978. Les deux dates peuvent désigner le début du travail et son aboutissement, mais ces récits ne permettent pas de l'affirmer. En novembre 1977, un essai réussi fait communiquer trois réseaux : Arpanet, un réseau radio et un réseau par satellite."
+    },
+    {
+      "heading": "De l'Arpanet à l'usage mondial",
+      "refs": [
+        "source-773f63490d891ad620c9283d",
+        "source-d4d3fe41b0dfca3677c7b66a",
+        "source-a493e86e2e1ee15d64ff1732",
+        "source-39aa756e43760308916e8470",
+        "source-c1a335bd5b77a32603123955"
+      ],
+      "text": "Arpanet utilisait un protocole antérieur, NCP. Un message de Jon Postel d'octobre 1981, reproduit par LivingInternet, rappelle la date limite de son remplacement : le 1er janvier 1983. D'après ce site, NCP est coupé une journée au milieu de 1982, puis deux jours à l'automne, pour pousser les retardataires à se préparer. La bascule a lieu à la date prévue. Toujours selon LivingInternet, quelques sites restent toutefois hors service jusqu'à trois mois, le temps d'adapter leurs systèmes.\n\nCe passage ne suffit pas à imposer TCP partout. Le Computer History Museum estime qu'il ne devient un concurrent majeur qu'à la fin des années 1980, face à d'autres solutions. Parmi elles figure OSI, un ensemble rival de normes de communication entre systèmes informatiques, qui avait la faveur des instances officielles.\n\nPlusieurs appuis ont compté. L'armée américaine a fait de TCP/IP, c'est-à-dire de TCP associé à IP, une de ses normes, mais la date varie selon les récits. L'Internet Society, une organisation consacrée au développement d'Internet, situe en 1980 son adoption comme norme de défense. LivingInternet indique que le ministère de la Défense en a fait en 1984 la norme de tous les réseaux informatiques militaires. Ces deux récits ne permettent pas de dire quelle date est la bonne, ni s'ils décrivent la même décision. Par ailleurs, l'agence militaire de recherche ARPA obtient l'intégration de TCP au système Berkeley UNIX, très répandu, et le fabricant Cisco le prend en charge dans ses routeurs.\n\nLes règles ont ensuite été corrigées et complétées par de nombreux textes. La spécification actuelle, la RFC 9293, réunit ces changements et remplace l'ancienne référence, la RFC 793. Les RFC sont les documents numérotés dans lesquels sont publiées les normes d'Internet, entre autres textes."
+    },
+    {
+      "heading": "Une sécurité à ajouter",
+      "refs": [
+        "source-39aa756e43760308916e8470"
+      ],
+      "text": "Fiable ne veut pas dire confidentiel. TCP ne comporte à l'origine aucun outil cryptographique : il ne cache pas le contenu échangé et ne prouve pas l'identité du correspondant. Les applications s'appuient donc couramment sur d'autres protocoles. TLS, placé au-dessus de TCP, peut protéger le contenu, mais laisse l'en-tête TCP sans protection. IPsec agit plus bas, au niveau d'IP. Selon la spécification de l'IETF, c'est la seule méthode efficace actuelle pour assurer à la fois la confidentialité, l'intégrité et l'authentification de la connexion entière, marqueurs de contrôle compris.\n\nLe fonctionnement par connexions offre aussi une prise aux attaques. L'inondation SYN consiste à multiplier les demandes d'ouverture pour épuiser les ressources d'un serveur. D'autres attaques entretiennent des connexions qui n'avancent pas ou détournent la logique du contrôle de congestion. Les systèmes d'exploitation intègrent couramment des parades, et des pare-feu ou des serveurs intermédiaires peuvent les compléter. Les protections non cryptographiques ajoutées à TCP n'ont cependant qu'une portée limitée."
+    },
+    {
+      "heading": "Performances et concurrence de QUIC",
+      "refs": [
+        "source-2f6d837a79bb880713d9852b"
+      ],
+      "text": "Une étude diffusée sur arXiv en 2023 rappelle, en s'appuyant sur un travail antérieur, que TCP achemine la majorité du trafic d'Internet. Elle présente QUIC, associé à la version HTTP/3 du protocole du Web, comme une solution de remplacement émergente.\n\nSes auteurs ont téléchargé des fichiers depuis des serveurs web publics, à partir de trois points de mesure. Le réglage de TCP s'est révélé déterminant. L'agrandissement de la fenêtre de réception, une option du protocole, a multiplié le débit par plus de 1,5 dans plus de 60 % des mesures, par rapport à une configuration sans option.\n\nLa comparaison avec QUIC portait sur 558 cibles compatibles. Le logiciel quiche, l'une des deux versions de QUIC testées, a obtenu un débit moyen supérieur à celui de TCP doté de toutes les options étudiées dans environ 70 % des cas. L'avantage n'est donc pas systématique, et l'étude constate qu'il dépend aussi du logiciel QUIC employé. Ces résultats concernent des téléchargements de fichiers depuis des sites choisis pour l'expérience. Ils ne permettent pas de classer les deux protocoles pour tous les usages, ni de dire quelle part du trafic chacun transporte aujourd'hui."
+    }
+  ],
+  "slug": "article-8d3d1f399698be7cf9bc1d8d",
+  "sources": [
+    {
+      "edition": "web-bf9772f0400902f9 · 2026-12-27 · 1b76f7a3bf60baeed83ceffb21c6cf23c7394ec182338986bcb842fd061b2afd",
+      "id": "source-39aa756e43760308916e8470",
+      "locator": "https://datatracker.ietf.org/doc/html/rfc9293/",
+      "policy": {
+        "attribution": "RFC 9293 - Transmission Control Protocol (TCP) · web-bf9772f0400902f9 · 2026-12-27 · 1b76f7a3bf60baeed83ceffb21c6cf23c7394ec182338986bcb842fd061b2afd",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "RFC 9293 - Transmission Control Protocol (TCP) · web-bf9772f0400902f9 · 2026-12-27 · 1b76f7a3bf60baeed83ceffb21c6cf23c7394ec182338986bcb842fd061b2afd",
+      "url": ""
+    },
+    {
+      "edition": "web-23541f15ab1204b7 · 2026-12-27 · 8d72db1bb077d5cea9ad8447c7a5c5afc2f586605fcdeb1626cd397d274ce82f",
+      "id": "source-c1a335bd5b77a32603123955",
+      "locator": "https://www.heise.de/en/background/50-years-ago-The-network-of-networks-is-presented-to-the-professional-world-9728482.html",
+      "policy": {
+        "attribution": "50 years ago: The network of networks is presented to the professional world | heise online · web-23541f15ab1204b7 · 2026-12-27 · 8d72db1bb077d5cea9ad8447c7a5c5afc2f586605fcdeb1626cd397d274ce82f",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "50 years ago: The network of networks is presented to the professional world | heise online · web-23541f15ab1204b7 · 2026-12-27 · 8d72db1bb077d5cea9ad8447c7a5c5afc2f586605fcdeb1626cd397d274ce82f",
+      "url": ""
+    },
+    {
+      "edition": "web-1e615c688c7ff7c4 · 2026-12-27 · 33d3064c1002023019a178712e46a1eefb0d8dec2165d56db279bba5baddf9ec",
+      "id": "source-773f63490d891ad620c9283d",
+      "locator": "https://livinginternet.com/i/ii_tcpip.htm",
+      "policy": {
+        "attribution": "TCP/IP Internet Protocol | LivingInternet · web-1e615c688c7ff7c4 · 2026-12-27 · 33d3064c1002023019a178712e46a1eefb0d8dec2165d56db279bba5baddf9ec",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "TCP/IP Internet Protocol | LivingInternet · web-1e615c688c7ff7c4 · 2026-12-27 · 33d3064c1002023019a178712e46a1eefb0d8dec2165d56db279bba5baddf9ec",
+      "url": ""
+    },
+    {
+      "edition": "web-8c3c318596efd516 · 2026-12-27 · 926be95be91430a6d41d7e504e589c4d866a632f543b64bdf1db602f51ad49e6",
+      "id": "source-15cdf6060a8363ddca4dc74e",
+      "locator": "https://www.rfc-editor.org/rfc/rfc9438.html",
+      "policy": {
+        "attribution": "RFC 9438: CUBIC for Fast and Long-Distance Networks · web-8c3c318596efd516 · 2026-12-27 · 926be95be91430a6d41d7e504e589c4d866a632f543b64bdf1db602f51ad49e6",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "RFC 9438: CUBIC for Fast and Long-Distance Networks · web-8c3c318596efd516 · 2026-12-27 · 926be95be91430a6d41d7e504e589c4d866a632f543b64bdf1db602f51ad49e6",
+      "url": ""
+    },
+    {
+      "edition": "web-f37c0edf58c87f43 · 2026-12-27 · 520d45be77187ca95bcecce25a5bafa4ecaf079df42a633b80f1dce9ee3d7f37",
+      "id": "source-2f6d837a79bb880713d9852b",
+      "locator": "https://ar5iv.labs.arxiv.org/html/2309.10516",
+      "policy": {
+        "attribution": "[2309.10516] Evaluating the Benefits: Quantifying the Effects of TCP Options, QUIC, and CDNs on Throughput · web-f37c0edf58c87f43 · 2026-12-27 · 520d45be77187ca95bcecce25a5bafa4ecaf079df42a633b80f1dce9ee3d7f37",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "[2309.10516] Evaluating the Benefits: Quantifying the Effects of TCP Options, QUIC, and CDNs on Throughput · web-f37c0edf58c87f43 · 2026-12-27 · 520d45be77187ca95bcecce25a5bafa4ecaf079df42a633b80f1dce9ee3d7f37",
+      "url": ""
+    },
+    {
+      "edition": "web-6d503d3f27767460 · 2026-12-27 · 397ba33a070095eb7eaed3a591837d948f6c5cd8d8bfae1e00626d1142dd3654",
+      "id": "source-a493e86e2e1ee15d64ff1732",
+      "locator": "https://computerhistory.org/blog/what-do-anniversaries-mean-internet-protocols-at-40/",
+      "policy": {
+        "attribution": "What Do Anniversaries Mean? Internet Protocols at 40 - CHM · web-6d503d3f27767460 · 2026-12-27 · 397ba33a070095eb7eaed3a591837d948f6c5cd8d8bfae1e00626d1142dd3654",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "What Do Anniversaries Mean? Internet Protocols at 40 - CHM · web-6d503d3f27767460 · 2026-12-27 · 397ba33a070095eb7eaed3a591837d948f6c5cd8d8bfae1e00626d1142dd3654",
+      "url": ""
+    },
+    {
+      "edition": "web-e76f02d005106f98 · 2026-12-27 · 9811d7dd26e9e425a63fafb30725b3d89e57e2fdbfab3871f9113e7576dcf6b3",
+      "id": "source-d4d3fe41b0dfca3677c7b66a",
+      "locator": "https://www.internetsociety.org/internet/history-internet/brief-history-internet/",
+      "policy": {
+        "attribution": "A Brief History of the Internet - Internet Society · web-e76f02d005106f98 · 2026-12-27 · 9811d7dd26e9e425a63fafb30725b3d89e57e2fdbfab3871f9113e7576dcf6b3",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "A Brief History of the Internet - Internet Society · web-e76f02d005106f98 · 2026-12-27 · 9811d7dd26e9e425a63fafb30725b3d89e57e2fdbfab3871f9113e7576dcf6b3",
+      "url": ""
+    }
+  ],
+  "title": "TCP",
+  "type": "Article"
+}
