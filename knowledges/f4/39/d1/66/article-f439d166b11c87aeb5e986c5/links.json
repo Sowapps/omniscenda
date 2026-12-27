@@ -1,0 +1,35 @@
+{
+  "texts": {
+    "c0b2f697a86817db4655916dd00814769af7601fa1875291d7f1b0152f84efac": [
+      [
+        174,
+        179,
+        "article-122d34af10005ee3c924f384"
+      ]
+    ]
+  },
+  "refused": {
+    "c0b2f697a86817db4655916dd00814769af7601fa1875291d7f1b0152f84efac": [
+      [
+        536,
+        545,
+        "article-21379158fd4b927223a49c24"
+      ]
+    ],
+    "c8f535f32649c12779fe046a8b8b27b0e57efd1a71dec1048eeda667a84be80c": [
+      [
+        522,
+        531,
+        "article-21379158fd4b927223a49c24"
+      ]
+    ]
+  },
+  "names": {
+    "title": "Le Scribe accroupi",
+    "proper": true,
+    "forms": [
+      "Le Scribe accroupi",
+      "Scribe accroupi"
+    ]
+  }
+}
