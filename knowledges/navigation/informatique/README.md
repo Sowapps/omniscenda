@@ -10,6 +10,7 @@
 - [Langages](langages.md)
 - [Matériel](materiel.md)
 - [Outils](outils.md)
+- [Pratiques](pratiques.md)
 - [Réseaux informatiques](reseaux-informatiques.md)
 - [RFC](rfc.md)
 - [Structures de données](structures-de-donnees.md)
