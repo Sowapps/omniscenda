@@ -8,6 +8,7 @@
 - [Cardiologie](cardiologie.md)
 - [Disciplines](disciplines.md)
 - [Indicateurs](indicateurs.md)
+- [Maladies et symptômes](maladies-et-symptomes.md)
 - [Prévention](prevention.md)
 - [Rhumatologie](rhumatologie.md)
 - [Valvulopathies](valvulopathies.md)
