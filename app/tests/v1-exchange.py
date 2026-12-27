@@ -526,6 +526,36 @@ class ExchangeTests(unittest.TestCase):
         self.operation(self.production.receive)
         self.assertEqual(3, exchange.Catalogue(self.production.current()).entries[identity(1)][1]["article"]["revision"])
 
+    def test_a_withdrawal_without_its_proof_hides_nothing(self):
+        self.connect()
+        second = entry(1, revision=2, text="Second", previous=self.base[1])
+        self.accept(self.forge, 1, second)
+        self.operation(self.forge.send)
+        honest = json.loads(exchange.withdraw(packed(1, second)).files["exchange.json"])
+        for accepted in (None, {"2": "0" * 64}, {"2": honest["accepted"]["2"]}):
+            meta = {key: value for key, value in dict(honest, accepted=accepted).items() if value is not None}
+            changes = {name: None for name in wire(1, packed(1, second))}
+            changes[f"{address(1)}/exchange.json"] = (b"100644", tree.encode(meta))
+            former = self.remote_tip()
+            self.remote_commit(changes)
+            self.operation(self.forge.receive)
+            self.assertIn(identity(1), exchange.Catalogue(self.forge.current()).entries, accepted)
+            self.assertIn("proof", self.forge.status()["aside"][identity(1)])
+            self.remote_commit(wire(1, packed(1, second)))
+            self.assertNotEqual(former, self.remote_tip())
+
+    def test_a_correction_made_elsewhere_never_breaks_the_page_to_browse(self):
+        self.connect()
+        self.operation(self.forge.send)
+        page = f"{address(1)}/README.md"
+        before = self.remote_git("show", f"{exchange.LOCAL}:{page}")
+        self.operation(self.production.receive)
+        self.accept(self.production, 1, entry(1, revision=2, text="Second", previous=self.base[1]))
+        self.operation(self.production.send)
+        self.assertEqual(before, self.remote_git("show", f"{exchange.LOCAL}:{page}"))
+        self.operation(self.forge.send)
+        self.assertIn(b"Second", self.remote_git("show", f"{exchange.LOCAL}:{page}"))
+
     def test_a_cut_after_the_change_keeps_the_hour_of_the_former_edition(self):
         self.connect()
         self.accept(self.forge, 4, entry(4))
@@ -575,6 +605,11 @@ class ExchangeTests(unittest.TestCase):
         lists = b"".join(self.remote_git("show", f"{exchange.LOCAL}:{name}") for name in
                          self.remote_git("ls-tree", "-r", "--name-only", exchange.LOCAL, "--", "knowledges/navigation").decode().split())
         self.assertIn(identity(1).encode(), lists)
+        # Even when the other side removed the page while it rewrote the folder.
+        self.remote_commit({page: None})
+        self.accept(self.forge, 5, entry(5))
+        self.operation(self.forge.send)
+        self.assertEqual(before, self.remote_git("show", f"{exchange.LOCAL}:{page}"))
         self.assertIn(identity(4).encode(), lists)
 
     def test_a_source_file_never_travels_and_an_unknown_addition_does(self):

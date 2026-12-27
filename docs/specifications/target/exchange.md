@@ -80,9 +80,9 @@ A separate process does the exchanges and alone reads the GitHub key. Another on
 - The supervisor only launches a request or an acquisition on the environment that the operator names. Writing, placing, reading, correcting, laying out, publishing and sending belong to the process of OS. No command outside the application takes part.
 - The layout, the comparison with the former edition and the reader checks live in the application, so production finishes a knowledge without the forge.
 - Without a signed-in model client or without quota, the application says so and starts nothing.
-- A withdrawal keeps the digests of the accepted revisions, and a later publication must hold them all.
+- A withdrawal keeps the digests of the accepted revisions, and a later publication must hold them all. A withdrawal without them is set aside and the knowledge stays readable.
 - A cut at any step leaves an accepted text both readable and waiting to be sent, and never shortens the hour of the former edition.
-- A knowledge that the forge cannot read keeps its page and its place in the lists on GitHub.
+- A knowledge that the forge cannot read keeps its page and its place in the lists on GitHub, even when the other side rewrote its folder.
 - An exchange never burdens the whole host. It asks its own file system alone to write.
 - The load of the host never refuses a title, nor does a folder busy for a moment.
 - A stop reaches everything that was started for a title, even after the death of an intermediate process.

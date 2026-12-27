@@ -135,6 +135,7 @@ def unpack(identity, files):
         need(meta.get("origin") in ORIGINS and type(meta.get("revision")) is int and meta["revision"] > 0, "invalid origin or revision")
         need(meta.get("status") in ("published", "to-complete", "withdrawn"), "unknown status")
         if meta["status"] == "withdrawn":
+            need(isinstance(meta.get("accepted"), dict) and str(meta["revision"]) in meta["accepted"], "a withdrawal without the proof of what was accepted")
             return Dossier(identity, meta, files={"exchange.json": files["exchange.json"]})
         need(isinstance(meta["files"], dict) and all(tree.DELIVERY["sha"](files[name]) == digest for name, digest in meta["files"].items()),
              "a file is missing or was changed")
@@ -179,15 +180,17 @@ def carried(former, dossier):
 
 
 def seals(dossier):
-    """A digest of each accepted revision."""
+    """A digest of each accepted revision. A withdrawal carries them."""
+    if dossier.withdrawn:
+        return dossier.meta.get("accepted", {})
     rows = tree.DELIVERY["entry_revisions"](dossier.entry, dossier.identity)
     return {str(number): tree.DELIVERY["sha"](tree.encode(list(row))) for number, row in rows.items()}
 
 
 def continues(former, dossier):
-    """Every accepted revision stays, word for word, in the edition that replaces it, even after a withdrawal."""
-    old, new = former.meta.get("accepted", {}) if former.withdrawn else seals(former), seals(dossier)
-    return all(new.get(number) == digest for number, digest in old.items())
+    """Every accepted revision stays, word for word, in the edition that replaces it, through a withdrawal too."""
+    new = seals(dossier)
+    return all(new.get(number) == digest for number, digest in seals(former).items())
 
 
 class Catalogue:
@@ -390,7 +393,9 @@ class Exchange:
         out.append(f"from {parent}\n".encode() if parent else b"")
         for dossier in dossiers:
             base = f"knowledges/{tree.dossier(dossier.identity, tree.DEFAULT_DEPTH)}"
-            out.append(f"D {base}\n".encode() if parent else b"")
+            # The page to browse stays until the forge computes the next one, so that no link breaks meanwhile.
+            present = self.git("ls-tree", "-r", "-z", "--name-only", parent, "--", base + "/").decode().split("\0") if parent else []
+            out += [f"D {name}\n".encode() for name in present if name and (dossier.withdrawn or not PAGE.fullmatch(name.removeprefix("knowledges/")))]
             for path, raw in sorted(dossier.files.items()):
                 out += [f"M 100644 inline {base}/{path}\ndata {len(raw)}\n".encode(), raw, b"\n"]
         for path, raw in sorted((pages or {}).items()):
@@ -416,7 +421,7 @@ class Exchange:
             if mine and same(mine, dossier):
                 self.switch(tip)
                 return tip
-            need(not mine or dossier.withdrawn or continues(mine, dossier), "an accepted revision would change")
+            need(not mine or continues(mine, dossier), "an accepted revision would change")
             need(not mine or dossier.revision > mine.revision or dossier.withdrawn or dossier.revision == mine.revision and dossier.entry == mine.entry,
                  "a later edition is already kept")
             commit = self.commit(tip, [dossier], f"{'Withdraw' if dossier.withdrawn else 'Add'} {dossier.identity} revision {dossier.revision}")
@@ -587,13 +592,15 @@ class Exchange:
         last = Catalogue(self.current()).dossiers() if unread else {}
         _, source = assemble(good | {key: last[key] for key in unread if key in last}, tree.read(self.release / tree.PROJECT), contribution_link=False)
 
+        held = {name.removeprefix("knowledges/"): raw for name, raw in self.files(commit).items()}
+
         def ours(name):
-            """Its own page stays as it is. Without any readable edition of it, the lists that name it stay too."""
+            """Its own page stays as it is, or comes back from its last readable edition. Without any, the lists that name it stay too."""
             inside = DOSSIER.fullmatch("knowledges/" + name)
-            return PAGE.fullmatch(name) and (inside[1] not in unread if inside else unread.keys() <= last.keys())
+            return PAGE.fullmatch(name) and (inside[1] not in unread or name not in held if inside else unread.keys() <= last.keys())
 
         wanted = {name: raw for name, raw in source.items() if ours(name)}
-        present = {name.removeprefix("knowledges/"): raw for name, raw in self.files(commit).items() if ours(name.removeprefix("knowledges/"))}
+        present = {name: raw for name, raw in held.items() if ours(name)}
         return {name: wanted.get(name) for name in wanted.keys() | present.keys() if wanted.get(name) != present.get(name)}
 
     def start(self, index=None):
@@ -647,6 +654,8 @@ class Exchange:
                     allowed = True
                 elif dossier.withdrawn:
                     allowed = dossier.revision >= kept.revision
+                    if allowed and not continues(kept, dossier):
+                        aside[key], allowed = f"the {source} withdraws it without the proof of what was accepted", False
                 else:
                     # Only a new publication ends a withdrawal.
                     allowed = dossier.revision > kept.revision or source == "branch" and dossier.revision == kept.revision and not kept.withdrawn
