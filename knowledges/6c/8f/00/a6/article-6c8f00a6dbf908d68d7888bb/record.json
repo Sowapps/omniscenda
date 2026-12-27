@@ -1,0 +1,199 @@
+{
+  "allowed": true,
+  "facts": [],
+  "id": "article-6c8f00a6dbf908d68d7888bb",
+  "kind": "subject",
+  "lang": "fr",
+  "lead": "Une enzyme est une macromolécule biologique qui accélère les réactions chimiques des êtres vivants : c'est un catalyseur, c'est-à-dire une substance qui rend une réaction plus rapide sans être elle-même transformée durablement. Presque toutes les enzymes sont des protéines ; les ribozymes, des molécules d'ARN capables de catalyse, font exception. Les enzymes interviennent dans presque toutes les réactions chimiques nécessaires à la vie. Chacune agit sur une ou quelques molécules précises, appelées substrats, qu'elle transforme en produits. La cellule règle l'activité de certaines d'entre elles selon ses besoins, et le défaut d'une seule enzyme peut provoquer une maladie. Extraites des cellules ou produites par des microorganismes, les enzymes servent aussi dans l'industrie, notamment alimentaire. Leur étude, l'enzymologie, relève de la biochimie.",
+  "leadRefs": [
+    "source-62b2436b14e805d076bc62e2",
+    "source-03092fdcdfe256ac25b09685",
+    "source-89d7b687a4d866cb7fe1bbd2",
+    "source-9346b95d85055b30f8d02537"
+  ],
+  "policy": {
+    "attribution": "Enzyme",
+    "export": true,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "relations": [],
+  "revision": 1,
+  "sections": [
+    {
+      "heading": "Structure et site actif",
+      "refs": [
+        "source-03092fdcdfe256ac25b09685"
+      ],
+      "text": "Les enzymes protéiques sont des protéines globulaires, donc repliées sur elles-mêmes. Selon une synthèse publiée en 2015 dans Essays in Biochemistry, leur taille va de moins de 100 à plus de 2 000 acides aminés, les éléments dont les protéines sont faites. Ces acides aminés forment une ou plusieurs chaînes dont le repliement dessine une petite zone, le site actif, où se fixe le substrat. Moins de dix acides aminés peuvent suffire à la constituer.\n\nLe reste de la molécule n'est pas inutile : il stabilise le site actif et lui fournit un environnement favorable. En général, on ne peut pas isoler ce site sans perdre l'activité, même si des expériences d'évolution dirigée en laboratoire ont parfois donné des enzymes plus petites et encore actives.\n\nBeaucoup d'enzymes sont faites uniquement de protéine. Beaucoup d'autres ont besoin d'un composant non protéique, le cofacteur. Il peut s'agir d'un ion métallique, par exemple de fer, de cuivre ou de zinc, ou d'une molécule organique, nommée alors coenzyme. Sans son cofacteur, une telle enzyme est inactive : on parle d'apoenzyme. L'ensemble actif, protéine et cofacteur réunis, s'appelle l'holoenzyme."
+    },
+    {
+      "heading": "Catalyse et spécificité",
+      "refs": [
+        "source-62b2436b14e805d076bc62e2",
+        "source-03092fdcdfe256ac25b09685"
+      ],
+      "text": "Pour qu'une réaction démarre, les molécules doivent franchir une barrière d'énergie, l'énergie d'activation. L'enzyme abaisse cette barrière, ce qui accélère la réaction. Elle n'en sort pas modifiée de façon permanente.\n\nCette action est sélective. La forme du site actif et la répartition de ses charges électriques déterminent quelle molécule peut s'y fixer. La spécificité n'est pas toujours absolue, car certaines enzymes agissent sur plusieurs substrats.\n\nDeux images ont servi à décrire cette reconnaissance. En 1894, le chimiste allemand Emil Fischer compara le substrat à une clé et le site actif à la serrure où elle entre. On n'avait pas encore établi que les enzymes étaient des protéines. Plus tard, l'étude de leur structure, notamment par cristallographie aux rayons X, montra qu'elles sont assez souples. En 1958, Daniel Koshland proposa donc le modèle de l'ajustement induit : l'enzyme change légèrement de forme pour accueillir le substrat, comme un gant se moule sur la main."
+    },
+    {
+      "heading": "Noms et classification",
+      "refs": [
+        "source-9346b95d85055b30f8d02537",
+        "source-7a390917f42cb149eb29f47c",
+        "source-03092fdcdfe256ac25b09685"
+      ],
+      "text": "Le nom d'une enzyme se termine le plus souvent par « -ase », ajouté au nom du substrat ou à celui de la réaction. La lactase, par exemple, coupe le lactose, et l'ADN polymérase assemble des polymères d'ADN. Quelques noms, comme pepsine ou trypsine, échappent à cet usage.\n\nUne classification internationale complète ces noms. Sa première liste a été approuvée en 1961 par l'Union internationale de biochimie. Elle range les enzymes d'après le type de réaction catalysée et leur attribue un code précédé des lettres EC. Selon ExplorEnz, une base de données consacrée à cette nomenclature, six classes ont d'abord été reconnues : oxydoréductases (EC 1), transférases (EC 2), hydrolases (EC 3), lyases (EC 4), isomérases (EC 5) et ligases (EC 6). L'annonce de la base les nomme sans définir chacune d'elles.\n\nUne septième classe, celle des translocases (EC 7), a ensuite été créée. Elle réunit des enzymes qui font passer des ions ou des molécules à travers les membranes, ou qui les séparent au sein de celles-ci. Plusieurs étaient auparavant classées parmi les enzymes qui hydrolysent l'ATP, molécule qui fournit de l'énergie à la cellule, alors que cette hydrolyse n'est pas leur fonction principale. Les chiffres suivants du code précisent ce qui est transporté, puis la réaction qui entraîne le transport. Les transports membranaires qui ne dépendent pas d'une réaction catalysée par une enzyme restent en dehors de cette classe."
+    },
+    {
+      "heading": "Vitesse des réactions et milieu",
+      "refs": [
+        "source-03092fdcdfe256ac25b09685",
+        "source-62b2436b14e805d076bc62e2"
+      ],
+      "text": "La vitesse d'une réaction enzymatique dépend de la quantité de substrat. Pour beaucoup d'enzymes, elle augmente avec la concentration de substrat, puis se rapproche d'un maximum, quand les sites actifs sont presque tous occupés. L'équation de Michaelis-Menten décrit cette courbe à l'aide de deux grandeurs : la vitesse maximale et la constante de Michaelis, notée Km. Cette dernière est la concentration de substrat pour laquelle la vitesse atteint la moitié du maximum.\n\nLe Km aide à comprendre le comportement d'une enzyme dans la cellule. S'il est faible par rapport à la concentration habituelle du substrat, l'enzyme est probablement toujours saturée et travaille à un rythme constant. S'il est élevé, son activité suit les variations du substrat.\n\nL'acidité du milieu, mesurée par le pH, compte aussi. Un écart modéré par rapport au pH optimal modifie les charges de l'enzyme et du substrat et ralentit la réaction, souvent de manière réversible. Un milieu très acide ou très alcalin peut déformer la protéine au point qu'elle ne retrouve pas toute son activité. La chaleur peut également la dénaturer, c'est-à-dire lui faire perdre sa forme. Une revue scientifique de 2016 consacrée aux enzymes microbiennes indique, pour de nombreuses enzymes de mammifères, un optimum de 37 °C et un pH de 7,4, avec une dénaturation au-dessus de 40 °C. Ces valeurs ne s'appliquent pas à toutes les enzymes."
+    },
+    {
+      "heading": "Inhibition et régulation",
+      "refs": [
+        "source-03092fdcdfe256ac25b09685"
+      ],
+      "text": "Un inhibiteur est une molécule qui réduit l'activité d'une enzyme. Parmi les inhibiteurs réversibles, on en distingue notamment trois types. L'inhibiteur compétitif occupe le site actif à la place du substrat ; une forte concentration de substrat peut l'en déloger. L'inhibiteur non compétitif se fixe ailleurs et empêche la réaction sans bloquer l'accès au site actif : ajouter du substrat ne suffit pas à lever son effet. L'inhibiteur incompétitif, plus rare, ne se fixe qu'une fois le substrat en place.\n\nLa cellule se sert elle-même de signaux moléculaires pour régler sa chimie. Elle dispose pour cela d'enzymes dites allostériques, qui portent, en plus de leurs sites actifs, des sites de régulation. Selon la molécule qui s'y fixe, l'enzyme prend une forme plus ou moins apte à lier le substrat.\n\nCes enzymes réagissent aussi d'une façon particulière à la quantité de substrat, sans suivre la courbe de Michaelis-Menten. Quand la concentration de substrat augmente, leur activité passe rapidement d'un niveau faible à un niveau élevé, un peu comme un interrupteur. La plupart possèdent en effet plusieurs sites actifs, qui lient d'abord mal le substrat. La fixation d'une première molécule de substrat peut modifier la forme de la protéine, et les sites actifs encore libres lient alors plus facilement les suivantes.\n\nL'enzyme appelée ATCase donne un exemple de régulation allostérique. Elle participe à la fabrication des nucléotides pyrimidiques, l'une des deux familles de constituants de l'ADN et de l'ARN. Quand le produit final de cette chaîne de réactions, le CTP, s'accumule, il freine l'enzyme et donc sa propre production : c'est un rétrocontrôle négatif. À l'inverse, l'ATP, qui appartient à l'autre famille, celle des purines, active l'ATCase. La cellule équilibre ainsi les deux familles, dont elle a besoin en quantités à peu près égales."
+    },
+    {
+      "heading": "Histoire de la découverte",
+      "refs": [
+        "source-9346b95d85055b30f8d02537",
+        "source-90cc506788fb306c66225e3e",
+        "source-f705ce0f25b7e332a5d1b80e"
+      ],
+      "text": "Au tournant du XIXe siècle, on savait déjà que les sécrétions de l'estomac digèrent la viande et que des extraits de plantes ou la salive transforment l'amidon en sucres, sans en connaître le mécanisme. Selon l'article de Wikipédia en anglais consacré à l'histoire de la biochimie, dont provient pour l'essentiel la chronologie de cette section, Anselme Payen découvrit la première enzyme en 1833 : la diastase, appelée depuis amylase. Le physiologiste allemand Wilhelm Kühne forgea le mot « enzyme » en 1878, à partir d'une expression grecque signifiant « dans le levain ».\n\nFallait-il une cellule vivante pour qu'un sucre fermente ? À partir de 1897, Eduard Buchner montra que des extraits de levure sans cellules vivantes y parvenaient. Il attribua cette fermentation à une enzyme qu'il nomma zymase, et reçut le prix Nobel de chimie en 1907.\n\nRestait à connaître la nature de ces substances. Des savants, dont Richard Willstätter, pensaient que les protéines ne faisaient que porter les véritables enzymes. En 1926, James B. Sumner cristallisa l'uréase et montra qu'il s'agissait d'une protéine pure. Les travaux de John Northrop sur des enzymes digestives, dont la pepsine en 1930, confirmèrent que des protéines pures peuvent être des enzymes. D'après le site officiel du prix Nobel, Sumner reçut la moitié du prix de chimie de 1946 ; Northrop partagea l'autre moitié avec Wendell Stanley, qui, lui, étudiait la nature chimique des virus et avait obtenu des cristaux de celui de la mosaïque du tabac, une maladie de cette plante.\n\nLa cristallisation des enzymes ouvrit la voie à l'étude de leurs formes en trois dimensions : la structure du lysozyme, une enzyme présente dans les larmes, la salive et le blanc d'œuf, fut publiée en 1965."
+    },
+    {
+      "heading": "Déficit enzymatique : la phénylcétonurie",
+      "refs": [
+        "source-89d7b687a4d866cb7fe1bbd2"
+      ],
+      "text": "La phénylcétonurie montre ce qui peut arriver quand une seule enzyme fonctionne mal. Cette maladie héréditaire est due à des variations du gène PAH, qui porte les instructions pour fabriquer la phénylalanine hydroxylase. Cette enzyme transforme la phénylalanine, un acide aminé apporté par l'alimentation, en d'autres composés utiles. Si elle est défaillante, la phénylalanine peut s'accumuler dans le sang et les tissus jusqu'à devenir toxique, en particulier pour les cellules nerveuses du cerveau. La maladie apparaît lorsque les deux copies du gène sont touchées ; les parents, porteurs d'une seule copie modifiée, n'ont généralement pas de signes.\n\nLa gravité dépend en partie de l'activité restante. D'après MedlinePlus Genetics, un service d'information de la Bibliothèque nationale de médecine des États-Unis, la forme classique, la plus sévère, correspond à une activité très faible ou nulle. Sans traitement, elle entraîne une déficience intellectuelle permanente. Les variations qui laissent à l'enzyme une certaine activité donnent des formes moins graves.\n\nLa même source estime la fréquence à 1 nouveau-né sur 25 000 aux États-Unis et précise qu'elle varie selon les régions du monde et les populations. Elle indique que la plupart des cas y sont repérés peu après la naissance par le dépistage néonatal et traités rapidement, si bien que les signes graves sont rarement observés. La prise en charge repose souvent sur une alimentation pauvre en phénylalanine, adaptée à chaque personne avec un professionnel de santé. Cet exemple ne représente pas à lui seul toutes les maladies liées aux enzymes."
+    },
+    {
+      "heading": "Usages industriels",
+      "refs": [
+        "source-62b2436b14e805d076bc62e2"
+      ],
+      "text": "Pendant des siècles, on a fabriqué du pain, du vin ou du vinaigre grâce à l'activité de microorganismes, sans en connaître la base biochimique. L'industrie emploie désormais des enzymes en tant que telles. Celles d'origine microbienne intéressent particulièrement les fabricants, car elles sont stables et plus faciles à produire que celles des plantes ou des animaux. Le génie génétique permet en outre de modifier des microbes et de les cultiver en grande quantité.\n\nSelon une revue scientifique de 2016 consacrée aux enzymes microbiennes, la boulangerie est le principal débouché du secteur alimentaire : les enzymes y améliorent la tenue de la pâte, la texture de la mie et la conservation. Viennent ensuite les produits laitiers, surtout le fromage, puis les boissons. Les détergents, les textiles, le cuir, le papier et la pharmacie en utilisent également. Cette revue cite une estimation du marché mondial des enzymes industrielles d'environ 4,2 milliards de dollars en 2014 et une prévision de près de 6,2 milliards pour 2020. Ce second chiffre était une projection, non un résultat constaté.\n\nLes auteurs mettent en avant des conditions de température et de pression plus douces, une moindre consommation d'énergie et le caractère biodégradable des enzymes. Ils signalent aussi des limites : sensibilité à la chaleur et au pH, coût de la purification, récupération difficile en vue d'un nouvel emploi et réactions allergiques possibles aux produits."
+    }
+  ],
+  "slug": "article-6c8f00a6dbf908d68d7888bb",
+  "sources": [
+    {
+      "edition": "PMC4991975 · 2026-12-27 · 457c27a2ab38134acc555ce25981fb205f6adeb5db0438532522626b5432d4e5",
+      "id": "source-62b2436b14e805d076bc62e2",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC4991975.1/PMC4991975.1.xml",
+      "policy": {
+        "attribution": "Microbial enzymes: industrial progress in 21st century · PMC4991975 · 2026-12-27 · 457c27a2ab38134acc555ce25981fb205f6adeb5db0438532522626b5432d4e5",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Microbial enzymes: industrial progress in 21st century · PMC4991975 · 2026-12-27 · 457c27a2ab38134acc555ce25981fb205f6adeb5db0438532522626b5432d4e5",
+      "url": ""
+    },
+    {
+      "edition": "PMC4692135 · 2026-12-27 · fcf31cdb3b666b28e77570e7ce91b6c74bf9a85d93ead118e62f06f60764e04c",
+      "id": "source-03092fdcdfe256ac25b09685",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC4692135.1/PMC4692135.1.xml",
+      "policy": {
+        "attribution": "Enzymes: principles and biotechnological applications · PMC4692135 · 2026-12-27 · fcf31cdb3b666b28e77570e7ce91b6c74bf9a85d93ead118e62f06f60764e04c",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Enzymes: principles and biotechnological applications · PMC4692135 · 2026-12-27 · fcf31cdb3b666b28e77570e7ce91b6c74bf9a85d93ead118e62f06f60764e04c",
+      "url": ""
+    },
+    {
+      "edition": "web-bee5d720b3b89d20 · 2026-12-27 · 43ea78b2c0467ad319a5931834d7be66eb8fa2ee8e9543fecfc8f1382890c006",
+      "id": "source-89d7b687a4d866cb7fe1bbd2",
+      "locator": "https://medlineplus.gov/genetics/condition/phenylketonuria/",
+      "policy": {
+        "attribution": "Phenylketonuria: MedlinePlus Genetics · web-bee5d720b3b89d20 · 2026-12-27 · 43ea78b2c0467ad319a5931834d7be66eb8fa2ee8e9543fecfc8f1382890c006",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Phenylketonuria: MedlinePlus Genetics · web-bee5d720b3b89d20 · 2026-12-27 · 43ea78b2c0467ad319a5931834d7be66eb8fa2ee8e9543fecfc8f1382890c006",
+      "url": ""
+    },
+    {
+      "edition": "web-6f6982d946443761 · 2026-12-27 · fc89f3587436e1d904dc187c91e57eec90c93ecf438fc69425d9977941291438",
+      "id": "source-9346b95d85055b30f8d02537",
+      "locator": "https://en.wikipedia.org/wiki/History_of_biochemistry",
+      "policy": {
+        "attribution": "History of biochemistry - Wikipedia · web-6f6982d946443761 · 2026-12-27 · fc89f3587436e1d904dc187c91e57eec90c93ecf438fc69425d9977941291438",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "History of biochemistry - Wikipedia · web-6f6982d946443761 · 2026-12-27 · fc89f3587436e1d904dc187c91e57eec90c93ecf438fc69425d9977941291438",
+      "url": ""
+    },
+    {
+      "edition": "web-082bbaab6079b597 · 2026-12-27 · d2faf2a9cfc0159baaa5c20a6b24a9df892216034794631893236ca79901d19d",
+      "id": "source-7a390917f42cb149eb29f47c",
+      "locator": "https://enzyme-database.org/news.php?id=5",
+      "policy": {
+        "attribution": "ExplorEnz: News · web-082bbaab6079b597 · 2026-12-27 · d2faf2a9cfc0159baaa5c20a6b24a9df892216034794631893236ca79901d19d",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "ExplorEnz: News · web-082bbaab6079b597 · 2026-12-27 · d2faf2a9cfc0159baaa5c20a6b24a9df892216034794631893236ca79901d19d",
+      "url": ""
+    },
+    {
+      "edition": "web-67247e61b32076d5 · 2026-12-27 · 63d75c8cf9e52f56728f1d87bb7fb703512c12fe8c39a94620bdc4f126081d7c",
+      "id": "source-90cc506788fb306c66225e3e",
+      "locator": "https://www.nobelprize.org/prizes/chemistry/1946/ceremony-speech/",
+      "policy": {
+        "attribution": "Award ceremony speech - NobelPrize.org · web-67247e61b32076d5 · 2026-12-27 · 63d75c8cf9e52f56728f1d87bb7fb703512c12fe8c39a94620bdc4f126081d7c",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Award ceremony speech - NobelPrize.org · web-67247e61b32076d5 · 2026-12-27 · 63d75c8cf9e52f56728f1d87bb7fb703512c12fe8c39a94620bdc4f126081d7c",
+      "url": ""
+    },
+    {
+      "edition": "web-35bc919b96205210 · 2026-12-27 · c746c4a7fe58790d5cf56dcde66ce8f9f621682b41eba8cff4f423a18407e624",
+      "id": "source-f705ce0f25b7e332a5d1b80e",
+      "locator": "https://www.nobelprize.org/prizes/chemistry/1946/summary/",
+      "policy": {
+        "attribution": "The Nobel Prize in Chemistry 1946 - NobelPrize.org · web-35bc919b96205210 · 2026-12-27 · c746c4a7fe58790d5cf56dcde66ce8f9f621682b41eba8cff4f423a18407e624",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "The Nobel Prize in Chemistry 1946 - NobelPrize.org · web-35bc919b96205210 · 2026-12-27 · c746c4a7fe58790d5cf56dcde66ce8f9f621682b41eba8cff4f423a18407e624",
+      "url": ""
+    }
+  ],
+  "title": "Enzyme",
+  "type": "Article"
+}
