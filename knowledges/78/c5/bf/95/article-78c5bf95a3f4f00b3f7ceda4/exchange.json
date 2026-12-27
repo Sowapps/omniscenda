@@ -1,0 +1,22 @@
+{
+  "clinical": true,
+  "meaning": "Mode d'alimentation traditionnel des pays méditerranéens, riche en végétaux et en huile d'olive, étudié en nutrition pour ses effets sur la santé.",
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "alimentation/nutrition",
+  "alias": "regime-mediterraneen",
+  "filename": "article-78c5bf95a3f4f00b3f7ceda4.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "8cc3fe02fa4ddd979c17153482ac45d14ae4c37174ba512b7f6b81e99ec3654b",
+    "layout.json": "2614203bbe0ee3ab312d34b815e09ddeb0706f6619a95c5cb59dc1a004e054eb",
+    "links.json": "989ab70a76480a59e34983f508773a578b57c28d8d095c69287e96ef18aa6d4b",
+    "record.json": "9d4ddbda4e91c5433ded0e60c587d488c81c9e506df8448a2a63f267ba603f13"
+  }
+}
