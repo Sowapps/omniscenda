@@ -1,9 +1,34 @@
 {
-  "texts": {},
-  "refused": {},
+  "texts": {
+    "f74e99b45fb066a5cdfd0ebbbf04f213b58b25f6cb6b46421f51d7cf2b3e2d09": [
+      [
+        41,
+        44,
+        "article-11521fbb3754150c7f2be26d"
+      ]
+    ],
+    "1225be1cd2373e411ac736fa575b0235028dc1914374563b4fe5b16dd55771f2": [
+      [
+        43,
+        47,
+        "article-4f6dc0e0a6a553b2c175708b"
+      ]
+    ]
+  },
+  "refused": {
+    "ac7910a4d3d0c94e57f195c39629da4164e77cb23247d89155019b43744fda9c": [
+      [
+        817,
+        826,
+        "article-21379158fd4b927223a49c24"
+      ]
+    ]
+  },
   "names": {
     "title": "Symfony",
+    "proper": true,
     "forms": [
+      "Symfony",
       "Symfony Framework",
       "framework Symfony"
     ]
