@@ -1,0 +1,61 @@
+{
+  "texts": {
+    "7792a80fe7927c21d004a7f9845e5e589d3c1914d89e4e7938f1ef9cc44a973a": [
+      [
+        306,
+        309,
+        "article-29363043df3c92a80c5bc667"
+      ]
+    ],
+    "4d26d9fc0db9ae72e861850cdf25f488ef8f186e64e90525a9926e10736e0bab": [
+      [
+        98,
+        101,
+        "article-ffbab4fdc5c21d34b15fc5a1"
+      ]
+    ],
+    "72e50ee7700176b88364c1a8a5d357e495c274c8e412abf9785f3952de92e130": [
+      [
+        889,
+        893,
+        "article-4f6dc0e0a6a553b2c175708b"
+      ]
+    ],
+    "1224b1c7b15aa13ac67a231ba6cb80a33aad1245cd76b3c8e8be81a5f84e233d": [
+      [
+        838,
+        842,
+        "article-fba73214e60ba237adbf99cd"
+      ],
+      [
+        1082,
+        1087,
+        "article-3a30e7b01697bff36a735c69"
+      ]
+    ],
+    "325b516c0aae0283d930af251c6f7da98261adcf32c8a12af0b2f465b8baa91e": [
+      [
+        89,
+        92,
+        "article-11521fbb3754150c7f2be26d"
+      ]
+    ]
+  },
+  "refused": {
+    "7792a80fe7927c21d004a7f9845e5e589d3c1914d89e4e7938f1ef9cc44a973a": [
+      [
+        374,
+        377,
+        "article-29363043df3c92a80c5bc667"
+      ]
+    ]
+  },
+  "names": {
+    "title": "RFC 3986 Syntaxe générique et résolution des URI",
+    "proper": true,
+    "forms": [
+      "RFC 3986 Syntaxe générique et résolution des URI",
+      "RFC 3986"
+    ]
+  }
+}
