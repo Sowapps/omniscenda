@@ -1,0 +1,33 @@
+{
+  "texts": {
+    "0af13ea014d04497a38202089f44577bce3611b48cb89271c9a2d77d77651052": [
+      [
+        100,
+        109,
+        "article-c9c63cea27bb9475a7509c25"
+      ],
+      [
+        190,
+        200,
+        "article-9060673fb28f8f0db5e9431d"
+      ]
+    ]
+  },
+  "refused": {
+    "3e533aa90ebf18c8107b406f0a7a90d30b655c0f599872e04fee40eb3078099c": [
+      [
+        1067,
+        1074,
+        "article-845574402774fe14f82c4733"
+      ]
+    ]
+  },
+  "names": {
+    "title": "Ben Macdui",
+    "proper": true,
+    "forms": [
+      "Ben Macdui",
+      "Ben Macdhui"
+    ]
+  }
+}
