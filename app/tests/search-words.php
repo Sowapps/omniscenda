@@ -58,6 +58,14 @@ foreach (['fr', 'en'] as $lang) {
     if (array_slice(array_column(PageSearch::lookup($named, 'qwxz', $lang)['hits'], 'id'), 0, 2) !== [(string)$first, (string)$second]) {
         throw new RuntimeException('Two subjects that share a name are not shown first.');
     }
+    // The signs of a name count, in a title and in another name.
+    $named[$first]['title'] = 'Qwxz#';
+    $named[$second]['names'] = ['Qwxz++'];
+    foreach (['qwxz#' => $first, 'qwxz++' => $second] as $query => $wanted) {
+        if ((string)(PageSearch::lookup($named, $query, $lang)['hits'][0]['id'] ?? '') !== (string)$wanted) {
+            throw new RuntimeException("« $query » shows another name first.");
+        }
+    }
     // Each kind of text is kept, even one that no published page uses today.
     $media = ['alt' => 'altword', 'caption' => 'captionword', 'transcript' => 'transcriptword'];
     $item = ['title' => 'itemword', 'context' => 'contextword [hidden](x)', 'date' => '1789', 'value' => 'valueword'];

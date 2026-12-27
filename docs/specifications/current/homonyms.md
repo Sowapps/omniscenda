@@ -28,4 +28,4 @@ When nothing is at work, [the service](../../../app/bin/knowledge_service.py) ch
 
 Two instances that write one subject under two titles of a single word, such as two acronyms, keep both texts readable. Nothing proves without a model that they treat the same subject.
 
-A search for a name shows the knowledge with this exact title, then every knowledge that has it as another name, before the other titles and the passages. The page that lists several meanings still appears only for identical titles.
+A search for a name shows the knowledge with this exact title, then every knowledge that has it as another name, before the other titles and the passages. The signs + and # count, so that « C++ » and « C# » stay two names. The page that lists several meanings still appears only for identical titles.

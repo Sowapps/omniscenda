@@ -19,7 +19,7 @@ Keep these sentences as they were written. A summary never replaces them. The de
 
 ## Two folders
 
-- The code folder belongs to the release. It is read-only and only a deployment replaces it. It carries the knowledges of its release, so that a new instance reads at once without a network. That stock is only a start: new knowledges, links and corrections reach an instance through the exchange, never through a release made for them.
+- The code folder belongs to the release. It is read-only and only a deployment replaces it. It carries the knowledges of its release, so that a new instance reads at once without a network. That stock is only a start and no longer grows: new knowledges, links and corrections reach an instance through the exchange, never through a release made for them.
 - The knowledge folder belongs to the instance, beside its private data, and survives a deployment. `OS_KNOWLEDGE_HOME` names it. Its default is `knowledge` in the parent of the private instance.
 
 | In the knowledge folder | Content |

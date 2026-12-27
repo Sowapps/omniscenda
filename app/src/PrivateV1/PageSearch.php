@@ -110,6 +110,7 @@ final class PageSearch
             return [];
         }
 
+        $signs = self::signs($query);
         $terms = array_fill_keys($phrase, true);
         $prefixes = array_filter(
             $terms,
@@ -164,9 +165,9 @@ final class PageSearch
             $best = null;
 
             // « DOM » is also what readers call an overseas department. Only the whole name counts.
-            $named = array_any($page['names'] ?? [], static fn(string $name): bool => self::tokens($name) === $phrase);
+            $named = array_any($page['names'] ?? [], static fn(string $name): bool => self::tokens($name) === $phrase && self::signs($name) === $signs);
             if ($named || count($titleMatches) === count($terms)) {
-                $rank = $titleTokens === $phrase ? self::EXACT_TITLE : ($named ? self::OTHER_NAME : self::TITLE_TERMS);
+                $rank = $titleTokens === $phrase && self::signs($title) === $signs ? self::EXACT_TITLE : ($named ? self::OTHER_NAME : self::TITLE_TERMS);
                 $best = [$rank, '', '', $reasons[$rank], null];
             } else {
                 $parents = [];
@@ -563,6 +564,12 @@ final class PageSearch
         // The Reader accepts French and English regional variants of the same language.
         $families = array_unique(preg_replace('/\A(fr|en)-(?:[a-z]{2}|[0-9]{3})\z/', '$1', array_keys($languages)));
         return [$text, count($families) > 1 || isset($languages['mul']) ? 'mul' : ($unknown ? 'und' : reset($families))];
+    }
+
+    /** The signs that make another name of the same letters: « C », « C++ » and « C# ». */
+    private static function signs(string $text): string
+    {
+        return preg_replace('/[^+#]+/u', '', $text) ?? '';
     }
 
     /** Normalize selected text without translating it or indexing other variants. */
