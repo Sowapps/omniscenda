@@ -1,9 +1,53 @@
 {
-  "texts": {},
-  "refused": {},
+  "texts": {
+    "6911f99d774cd65f8591f021bb5fe7fb46219bb11a77cc55290e17cb4d14abcd": [
+      [
+        191,
+        197,
+        "article-c7c4646ec597ee4642225135"
+      ]
+    ],
+    "43d6e11d14b250930cd02c5484d0dde34dd6378535723ee156058d5e7d46fe2c": [
+      [
+        190,
+        199,
+        "article-b15e119e09db4c6d83dff04c"
+      ],
+      [
+        528,
+        536,
+        "article-076d35a96c70eaf127425d4d"
+      ]
+    ],
+    "73659f897b0a07f0b7ed5f973f6636e97014b3a4f3141ada2eca356c779b0356": [
+      [
+        145,
+        155,
+        "article-725f4b428c55c3520ec52d19"
+      ]
+    ]
+  },
+  "refused": {
+    "d324fd93e35c915300214e01815319bbe8fa020103dbda65482c5064845b1fb6": [
+      [
+        89,
+        97,
+        "article-05c45d5f7aed146846c59d1d"
+      ]
+    ],
+    "73659f897b0a07f0b7ed5f973f6636e97014b3a4f3141ada2eca356c779b0356": [
+      [
+        616,
+        622,
+        "article-8d1de5039ca81e917114e264"
+      ]
+    ]
+  },
   "names": {
     "title": "Évolution biologique",
+    "proper": false,
     "forms": [
+      "Évolution biologique",
       "évolution des espèces",
       "évolution du vivant"
     ]
