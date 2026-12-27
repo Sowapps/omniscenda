@@ -1,0 +1,34 @@
+{
+  "texts": {
+    "4d5cb65a2bb8a509272c106fc044f9ed5ca5e046dcb6c601c8cfa7cb86004e95": [
+      [
+        328,
+        336,
+        "article-5f75ba1c43b26958d99a08c4"
+      ]
+    ],
+    "dbf304e4ed1e4b893b606117bf9f48ec1a88306238332de87ed7044cd6a296d5": [
+      [
+        397,
+        414,
+        "article-18b60b9b184f09cd42c40335"
+      ]
+    ],
+    "d30d1c109dfa5f093948e64b85002fa526482e2b89103f5ea01f08178db80c9a": [
+      [
+        1152,
+        1159,
+        "article-292941d9f6883d00a23e7184"
+      ]
+    ]
+  },
+  "refused": {},
+  "names": {
+    "title": "Tétraèdre",
+    "proper": false,
+    "forms": [
+      "Tétraèdre",
+      "Tétraèdres"
+    ]
+  }
+}
