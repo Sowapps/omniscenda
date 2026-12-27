@@ -27,6 +27,12 @@ def catalogue_seconds():
     return min(120, max(8, int(value))) if value.isdecimal() else 8
 
 
+def catalogue_env(home):
+    """Keep the PHP reader on the same edition as the Python caller."""
+    env = {"OS_PRIVATE_HOME": str(home), "PATH": os.environ.get("PATH", os.defpath)}
+    return env | {key: os.environ[key] for key in ("OS_KNOWLEDGE_HOME", "OS_KNOWLEDGE_ORIGIN") if key in os.environ}
+
+
 def installed_reading(read):
     """Read the installed catalogue again when a delivery replaced it meanwhile. Only the editorial command does."""
     import subprocess

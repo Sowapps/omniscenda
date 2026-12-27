@@ -85,7 +85,8 @@ A separate process does the exchanges and alone reads the GitHub key. Another on
 
 The [current chapter](../current/exchange.md) covers the two folders, the branch, reception, sending, formats, conflicts and the acquisition by title. Still open:
 
-- The forge delivers its knowledges by the branch alone, and the 206 present ones start that branch.
+- OS revises a knowledge already published when its title is asked again, with the statements to bring back and its illustration. The code exists in the former command and must move into the process of OS. The records marked to complete wait for it.
+- A request, a real question, starts the acquisitions that answer it.
 - [The rehearsal](../../../app/tests/v1-exchange-rehearsal.py) passes with the forge, production and a new instance that acquire, send and read each other. [The faults](../../../app/tests/v1-exchange.py) listed below pass at the boundary of the exchange, with simulated releases and formats. A real upgrade from the public version, then back, remains.
 - Private studies of delivered titles stay on the instance. A rule for keeping or removing them is still to be chosen.
 - An operator ends a conflict from the application. Until then both texts stay and the page counts them.

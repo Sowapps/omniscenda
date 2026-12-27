@@ -223,8 +223,14 @@ class ExchangeTests(unittest.TestCase):
         rev = commit or self.remote_tip()
         prefix = address(number) + "/"
         paths = self.remote_git("ls-tree", "-r", "--name-only", "-z", rev, "--", prefix)
+        # The pages to browse are no part of a knowledge. The forge alone computes them.
         return {name.removeprefix(prefix): self.remote_git("show", f"{rev}:{name}")
-                for name in paths.decode().split("\0") if name}
+                for name in paths.decode().split("\0") if name and not exchange.PAGE.fullmatch(name.removeprefix("knowledges/"))}
+
+    def additions(self, since, ref=None):
+        """Commits that carry knowledges, without those that refresh the pages."""
+        subjects = self.remote_git("log", "--format=%s", f"{since}..{ref or exchange.LOCAL}").decode().splitlines()
+        return [subject for subject in subjects if subject != "Refresh the pages to browse"]
 
     def assert_wire(self, number, dossier, *, commit=None):
         self.assertEqual(dossier.files, self.remote_dossier(number, commit), identity(number))
@@ -293,7 +299,7 @@ class ExchangeTests(unittest.TestCase):
         source_before = snapshot(source)
         try:
             expected = tree.installed_files(release)
-            self.assertEqual(206, len(exchange.Catalogue(release).entries))
+            self.assertEqual(len(tree.decode(tree.read(source / "index.json"))["entries"]), len(exchange.Catalogue(release).entries))
             rebuilt = tree.application_files(tree.scan(source))
             self.assertEqual(expected.keys(), rebuilt.keys())
             self.assertEqual([], [name for name in expected if expected[name] != rebuilt[name]])
@@ -320,7 +326,7 @@ class ExchangeTests(unittest.TestCase):
         local = self.forge.tip(exchange.LOCAL)
         self.assertIsNone(self.remote_tip())
         self.assertEqual(1, self.operation(self.forge.send))
-        self.assertEqual(local, self.remote_tip())
+        self.assertEqual(local, self.remote_git("merge-base", local, self.remote_tip()).decode().strip())
         self.assert_wire(4, forge_copy)
         self.assertTrue(self.operation(self.production.receive))
         self.assert_reading(self.production, self.base | {4: forge_row})
@@ -397,7 +403,7 @@ class ExchangeTests(unittest.TestCase):
         for args in [*pushes["forge"], *pushes["production"]]:
             self.assertEqual(("push", "-q", "--", str(self.remote)), args[:-1])
             self.assertRegex(args[-1], r"^[0-9a-f]{40}:refs/heads/knowledges$")
-        self.assertEqual(b"2\n", self.remote_git("rev-list", "--count", f"{start}..{exchange.LOCAL}"))
+        self.assertEqual(2, len(self.additions(start)))
         for number, dossier in copies.items():
             self.assert_wire(number, dossier)
         for instance in (self.forge, self.production):
@@ -688,7 +694,7 @@ class ExchangeTests(unittest.TestCase):
         self.assert_reading(self.production, self.base)
         self.assertEqual(1, self.operation(self.forge.send))
         self.assert_wire(4, added)
-        self.assertEqual(b"1\n", self.remote_git("rev-list", "--count", f"{start}..{exchange.LOCAL}"))
+        self.assertEqual(1, len(self.additions(start)))
         self.operation(self.production.receive)
         self.assert_reading(self.production, self.base | {4: row})
 
@@ -718,7 +724,7 @@ class ExchangeTests(unittest.TestCase):
         self.assertEqual(1, len(pushes))
         self.assertEqual(accepted, self.remote_tip())
         self.assertEqual(accepted, self.forge.tip(exchange.REMOTE))
-        self.assertEqual(b"1\n", self.remote_git("rev-list", "--count", f"{start}..{exchange.LOCAL}"))
+        self.assertEqual(1, len(self.additions(start)))
         self.operation(self.production.receive)
         self.assert_reading(self.production, self.base | {4: row})
         self.assertEqual(accepted, self.forge.status().get("sentCommit"))
@@ -899,6 +905,38 @@ class ExchangeTests(unittest.TestCase):
         deployed = self.operation(cli, deploying, "build")
         self.assertEqual(0, deployed.returncode, deployed.stderr)
         self.assert_reading(deploying, self.base | {3: bundled, 4: row})
+
+    def test_the_forge_starts_the_branch_once_with_exact_addresses_and_pages(self):
+        index = dict(entries=[[f"chosen-{n}", identity(n), f"subject-{n}.json", ["article", "versions", "history"]] for n in BASE_IDS])
+        with self.assertRaisesRegex(exchange.Refused, "only the forge"):
+            self.operation(self.production.start, index)
+        self.assertEqual(3, self.operation(self.forge.start, index))
+        tip = self.remote_tip()
+        names = self.remote_git("ls-tree", "-r", "--name-only", tip).decode().split()
+        self.assertTrue(all(name.startswith("knowledges/") for name in names))
+        self.assertTrue({"knowledges/README.md", "knowledges/navigation/catalogue/README.md", f"{address(1)}/README.md"} <= set(names))
+        self.assertNotIn(b"tools/dev", self.remote_git("show", f"{tip}:knowledges/README.md"))
+        self.assertEqual("chosen-1", json.loads(self.remote_dossier(1)["exchange.json"])["alias"])
+        self.operation(self.production.receive)
+        self.assert_reading(self.production, self.base)
+        for again in (self.forge, self.instance("second-forge", self.base, origin="forge")):
+            with self.assertRaisesRegex(exchange.Refused, "already"):
+                self.operation(again.start, index)
+        self.assertEqual(tip, self.remote_tip())
+
+    def test_the_forge_refreshes_the_pages_of_a_knowledge_made_elsewhere(self):
+        self.operation(self.forge.start)
+        self.operation(self.production.receive)
+        self.accept(self.production, 4, entry(4, title="Made in production"))
+        self.operation(self.production.send)
+        self.operation(self.forge.receive)
+        self.assertEqual("stale", self.forge.status()["pages"])
+        self.assertEqual(0, self.operation(self.forge.send))
+        self.assertIn(b"Made in production", self.remote_git("show", f"{self.remote_tip()}:{address(4)}/README.md"))
+        self.assertIsNone(self.forge.status()["pages"])
+        before = self.remote_tip()
+        self.operation(self.forge.send)
+        self.assertEqual(before, self.remote_tip())
 
     # Faults shown by the second independent review.
 

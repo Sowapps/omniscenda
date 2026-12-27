@@ -2,7 +2,6 @@
 from datetime import datetime, timezone
 from pathlib import Path
 import json
-import os
 import re
 import sqlite3
 import subprocess
@@ -11,7 +10,7 @@ import time
 from urllib.parse import quote
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from v1_core import Context, Problem, canonical, digest, identifier, installed_reading, require
+from v1_core import catalogue_env, Context, Problem, canonical, digest, identifier, installed_reading, require
 from v1_drafts import evidence_right
 
 
@@ -30,7 +29,7 @@ def catalogue_projection(home, operation, changes):
     def read(seconds):
         reply = subprocess.run(["php",str(Path(__file__).with_name("catalogue.php")),operation],
                                input=canonical(changes),text=True,timeout=seconds,capture_output=True,check=True,
-                               env={"PATH":os.environ["PATH"],"OS_PRIVATE_HOME":str(home)})
+                               env=catalogue_env(home))
         return json.loads(reply.stdout)
     try:
         return installed_reading(read)

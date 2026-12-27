@@ -201,11 +201,17 @@ final class Application
         $app = dirname(__DIR__, 2);
         $input = json_encode(compact('home','op','body') + ['public'=>self::readable()] + $metadata,
             JSON_THROW_ON_ERROR);
-        $process = proc_open(['python3', '-IB', "$app/bin/v1_api.py"],
-            [['pipe','r'], ['pipe','w'], ['file','/dev/null','a']], $pipes, $app,
-            ['PATH'=>getenv('PATH') ?: '/usr/bin:/bin', 'OS_PRIVATE_HOME'=>$home,
+        $env = ['PATH'=>getenv('PATH') ?: '/usr/bin:/bin', 'OS_PRIVATE_HOME'=>$home,
                 'OS_READER_MODE'=>getenv('OS_READER_MODE') ?: 'public',
-                'OS_SUBMISSIONS'=>self::submissionsOpen() ? 'open' : 'closed']);
+                'OS_SUBMISSIONS'=>self::submissionsOpen() ? 'open' : 'closed'];
+        foreach (['OS_KNOWLEDGE_HOME', 'OS_KNOWLEDGE_ORIGIN'] as $name) {
+            $value = getenv($name, true) ?: getenv($name);
+            if ($value !== false) {
+                $env[$name] = $value;
+            }
+        }
+        $process = proc_open(['python3', '-IB', "$app/bin/v1_api.py"],
+            [['pipe','r'], ['pipe','w'], ['file','/dev/null','a']], $pipes, $app, $env);
         if (!is_resource($process)) {
             throw new \RuntimeException('Application unavailable.');
         }

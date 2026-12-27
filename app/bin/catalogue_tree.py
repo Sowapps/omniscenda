@@ -205,7 +205,7 @@ def reference_index(index, depth, groups):
     return encode({"format": 2, "depth": depth, "entries": index, "groups": dict(sorted(groups.items()))})
 
 
-def render(entries, raw_project, names=None, *, depth=None, groups=None, assets=None):
+def render(entries, raw_project, names=None, *, depth=None, groups=None, assets=None, contribution_link=True):
     """Expand a delivery. A missing depth requests the original reversible split format."""
     legacy = depth is None
     files = project_files(raw_project)
@@ -218,7 +218,7 @@ def render(entries, raw_project, names=None, *, depth=None, groups=None, assets=
         files["README.md"] = legacy_index(index, entries)
     else:
         check_groups(groups, entries)
-        files.update(render_navigation(entries, paths, groups, document, revision_path))
+        files.update(render_navigation(entries, paths, groups, document, revision_path, contribution_link))
         for identity, attachments in (assets or {}).items():
             require(identity in entries, "An attachment would lose its owner.")
             for name, data in attachments.items():

@@ -173,6 +173,11 @@ def status(chain):
     return "\n".join(lines + [f"Refused {title}: {reason}" for title, reason in refused.items()])
 
 
+def retired():
+    """The operator ordered that knowledges come from the process of OS alone. See the exchange chapter."""
+    sys.exit("OS acquires knowledges itself. Ask for the title at /admin/knowledges, or with knowledge:acquire. Nothing was started.")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     action = parser.add_mutually_exclusive_group(required=True)
@@ -187,6 +192,8 @@ def main():
     parser.add_argument("--claude", type=int, default=3)
     parser.add_argument("--codex", type=int, help="Places of Codex, never more than OS_ACQUIRE_CODEX, which is their default number")
     args = parser.parse_args()
+    if not (args.status or args.stop or args.forget):
+        retired()
     granted = os.environ.get("OS_ACQUIRE_CODEX", "")
     granted = int(granted) if re.fullmatch(r"[0-9]{1,2}", granted) else 0
     args.codex = granted if args.codex is None else args.codex

@@ -134,13 +134,15 @@ class Navigation:
         links = (self._subject_link(page, target) for target in sorted(targets, key=self._subject_order))
         return [{"heading": "Articles liés", "text": _bullets(links)}]
 
-    def catalogue(self):
+    def catalogue(self, contribution_link=True):
         project = self.paths["omniscenda"]
-        lead = " · ".join((
+        links = [
             _link(ROOT_PAGE, project + "/README.md", "Le projet"),
             _link(ROOT_PAGE, project + "/README.en.md", "Project in English"),
-            _link(ROOT_PAGE, "../tools/dev/knowledge.md", "Guide de contribution"),
-        ))
+        ]
+        if contribution_link:
+            links.append(_link(ROOT_PAGE, "../tools/dev/knowledge.md", "Guide de contribution"))
+        lead = " · ".join(links)
         links = (_link(ROOT_PAGE, _domain_page(domain), _group_label(domain)) for domain in sorted(self.domains))
         raw = self.document("Catalogue des connaissances", lead,
                             [{"heading": "Domaines", "text": _bullets(links)}])
@@ -206,13 +208,13 @@ class Navigation:
         return files
 
 
-def render_navigation(entries, paths, groups, document, revision_path):
+def render_navigation(entries, paths, groups, document, revision_path, contribution_link=True):
     """Render the complete reading tree. The caller supplies validated paths and topic assignments."""
     navigation = Navigation(entries, paths, groups, document, revision_path)
     files = dict(navigation.topic(group) for group in sorted(navigation.members))
     files.update(navigation.domain(domain) for domain in sorted(navigation.domains))
     for identity in entries:
         files.update(navigation.reading(identity))
-    page, raw = navigation.catalogue()
+    page, raw = navigation.catalogue(contribution_link)
     files[page] = raw
     return files

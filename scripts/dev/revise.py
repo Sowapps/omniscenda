@@ -331,7 +331,13 @@ def summary(revision, study):
     return "\n".join(lines)
 
 
+def retired():
+    """The operator ordered that knowledges come from the process of OS alone. See the exchange chapter."""
+    sys.exit("OS acquires knowledges itself. Ask for the title at /admin/knowledges, or with knowledge:acquire. Nothing was started.")
+
+
 def main():
+    retired()
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("title")
     parser.add_argument("--group", help="Catalogue domain/topic of a clinical subject never published")

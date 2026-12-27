@@ -14,9 +14,11 @@ An edition is built apart from checked knowledges, compared with the one in use,
 
 An accepted knowledge gets a local commit at once. Fields and files that this application does not know stay with their knowledge through a correction. A sending receives first, puts what waits on top of the branch, sends without force and confirms the remote commit. When the branch moved meanwhile, it receives and tries again. An answer lost after the branch accepted the commit is confirmed by the next reception, without a second sending. When both sides corrected one knowledge, or created one title, the first one on the branch is shown. The other leaves the pages, even when a release holds a copy, stays in `conflicts/` and is named in the status with its reason, until a decision.
 
+`start` opens the branch once, from the forge, with every knowledge of the release and its exact address. It refuses when the branch exists. The forge also computes the pages that people browse on GitHub and sends their differences with its knowledges, or alone after it received some made elsewhere. An instance ignores them.
+
 ## Acquiring by title
 
-K01, K02 and K03 list, launch or schedule, and stop acquisitions asked by their title. The screen is `/admin/knowledges`. It says first whether anything can start, then takes the titles and an optional time, then shows the progress, with a known refusal explained in the language of the reader, and the exchanges last. The schedule belongs to the project: whoever holds the operation sees and drives every row. A named supervisor can receive the three operations. Nothing in a request names a source, a claim or a plan.
+K01, K02 and K03 list, launch or schedule, and stop acquisitions asked by their title. The screen is `/admin/knowledges`. It says first whether anything can start, then takes the titles and an optional time, then shows the progress, with a known refusal explained in the language of the reader, and the exchanges last. The schedule belongs to the project: whoever holds the operation sees and drives every row. A named supervisor can receive the three operations. Nothing in a request names a source, a claim or a plan. This is the only way to acquire a knowledge, on the forge as in production. The former commands `scripts/dev/revise.py` and `acquire.py` start nothing and send here.
 
 [knowledge_service.py](../../../app/bin/knowledge_service.py) runs as two separate processes. `exchange` alone holds the GitHub key. It receives every hour and when a title asks for it, and sends at the end of a series, after 10 knowledges or 30 minutes. `write` alone holds the login of the model. It runs one title at a time. Each role accepts one process. The page shows whether the writer runs, whether the model client is available, and the last exchange.
 
@@ -37,8 +39,6 @@ Tests: `app/tests/v1-titles.py` for the schedule and the service, `app/tests/v1-
 | `OS_KNOWLEDGE_EXCHANGE` | `off` stops every reception and sending |
 | `OS_KNOWLEDGE_AUTHOR_NAME`, `OS_KNOWLEDGE_AUTHOR_EMAIL` | Author of the commits. The default names the instance |
 
-`python3 -IB bin/knowledge_exchange.py receive`, `send`, `build` and `status` run from the application folder. Exit 1 means that nothing changed, with the reason.
+`python3 -IB bin/knowledge_exchange.py start`, `receive`, `send`, `build` and `status` run from the application folder. Exit 1 means that nothing changed, with the reason.
 
 In the [container definition](../../../docker/compose.yaml) both processes belong to one profile, off by default. The key is a secret of the first and the login a volume of the second. The site has neither. The start of the site runs `build` beside it, without waiting, so that the knowledges of a new release join those already received.
-
-No instance is bound to a remote repository yet. The forge still delivers through the code branches until the remaining lots land.

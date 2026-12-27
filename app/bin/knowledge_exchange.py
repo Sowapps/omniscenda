@@ -1,6 +1,6 @@
 """Exchange knowledges between instances through a branch that holds no code.
 
-python3 -IB bin/knowledge_exchange.py receive|send|build|status [--home INSTANCE]
+python3 -IB bin/knowledge_exchange.py start|receive|send|build|status [--home INSTANCE]
 The code folder is never written. Everything lives in the knowledge folder, beside the private instance.
 """
 import argparse
@@ -28,6 +28,7 @@ PATH = re.compile(r"knowledges/(?:[A-Za-z0-9][A-Za-z0-9._-]*/)*[A-Za-z0-9][A-Za-
 DOSSIER = re.compile(r"knowledges/(?:[0-9a-f]{2}/){1,12}(article-[0-9a-f]{24})/(.+)")
 EDITION = re.compile(r"[0-9a-f]{24}")
 KNOWN = re.compile(r"(?:record|history|layout|exchange)\.json|revisions/[0-9]+/record\.json|assets/index\.json")
+PAGE = re.compile(r"README\.md|navigation/.+\.md|omniscenda/README(?:\.en)?\.md|(?:[0-9a-f]{2}/)+article-[0-9a-f]{24}/(?:revisions/[0-9]+/)?README\.md")
 NETWORK = 120    # Seconds for one exchange with the remote repository.
 KEPT = 3600      # Seconds a former edition stays, for the visits that began on it.
 SENDING, WAITING = 10, 1800  # Knowledges, or seconds, after which waiting knowledges leave without being asked.
@@ -175,8 +176,12 @@ class Catalogue:
         self.withdrawn = {key: Dossier(key, meta, files={"exchange.json": tree.encode(meta)})
                           for key, meta in json.loads(self.optional("withdrawn.json") or b"{}").items()}
 
-    def dossiers(self):
-        """Read it back as knowledges. The place of each one is at the head of its reading copy."""
+    def dossiers(self, index=None):
+        """Read it back as knowledges. The place of each one is at the head of its reading copy.
+
+        The forge gives the index of its reference once, to start the branch with the exact addresses.
+        """
+        exact = {key: (alias, order) for alias, key, _, order in (index or {}).get("entries", [])}
         marks = json.loads(self.optional("to-complete.json") or b"{}")
         used, result = {"omniscenda"}, {}
         for identity, (filename, entry) in sorted(self.entries.items()):
@@ -184,7 +189,10 @@ class Catalogue:
             copy = self.optional(f"markdown/{identity}.{article['revision']}.{article['lang']}.md") or b""
             place = re.search(rb"\]\((?:\.\./)+navigation/([a-z0-9-]+/[a-z0-9-]+)\.md\)", copy[:2000])
             alias = filename.removesuffix(".json")
-            if alias == identity or alias in used:
+            if identity in exact:
+                alias, order = exact[identity]
+                entry = {name: entry[name] for name in order}
+            elif alias == identity or alias in used:
                 alias = tree.folder(article["title"], identity, used)
             used.add(alias)
             mark = marks.get(identity, {})
@@ -213,7 +221,7 @@ def marks_file(marks):
     return (json.dumps(marks, indent=1, sort_keys=True) + "\n").encode()
 
 
-def assemble(dossiers, project):
+def assemble(dossiers, project, *, contribution_link=True):
     """Every file of an edition, from checked knowledges."""
     shown = {key: d for key, d in sorted(dossiers.items()) if not d.withdrawn}
     need(shown, "no knowledge to read")
@@ -228,7 +236,7 @@ def assemble(dossiers, project):
         entries[key], names[key] = (filename, dossier.entry), alias
     groups = {key: d.meta["group"] for key, d in shown.items()}
     assets = {key: d.assets for key, d in shown.items() if d.assets}
-    source = tree.render(entries, project, names, depth=tree.DEFAULT_DEPTH, groups=groups, assets=assets)
+    source = tree.render(entries, project, names, depth=tree.DEFAULT_DEPTH, groups=groups, assets=assets, contribution_link=contribution_link)
     files = tree.package_verified(source, entries, project, names, tree.DEFAULT_DEPTH, assets)
     files |= {f"layouts/{key}.json": d.layout for key, d in shown.items() if d.layout is not None}
     marks = {key: dict(revision=d.revision, reason=d.meta["reason"]) for key, d in shown.items() if d.meta["status"] == "to-complete" and d.meta.get("reason")}
@@ -360,7 +368,7 @@ class Exchange:
             for path, raw in sorted(dossier.files.items()):
                 out += [f"M 100644 inline {base}/{path}\ndata {len(raw)}\n".encode(), raw, b"\n"]
         for path, raw in sorted((pages or {}).items()):
-            out += [f"M 100644 inline knowledges/{path}\ndata {len(raw)}\n".encode(), raw, b"\n"]
+            out += [f"D knowledges/{path}\n".encode()] if raw is None else [f"M 100644 inline knowledges/{path}\ndata {len(raw)}\n".encode(), raw, b"\n"]
         self.git("fast-import", "--quiet", "--force", "--date-format=raw", data=b"".join(out))
         return self.tip("refs/exchange/next")
 
@@ -481,6 +489,8 @@ class Exchange:
             before = self.tip(LOCAL)
             commit, waiting, conflicts = self.join(tip)
             changed = self.switch(commit, dropped=conflicts)
+            if changed and self.origin == "forge":
+                self.status(pages="stale")
             self.git("update-ref", LOCAL, commit)
             self.git("update-ref", REMOTE, tip)
             self.status(received=int(time.time()), problem=None, waiting=waiting, **(dict(waitingSince=self.status().get("waitingSince") or self.oldest() or int(time.time())) if waiting else dict(waitingSince=None)))
@@ -506,9 +516,15 @@ class Exchange:
             self.receive()
             with self.held():
                 local, remote = self.tip(LOCAL), self.tip(REMOTE)
-                if not local or local == remote:
+                if not local:
                     return 0
                 count = len(self.waiting())
+                if self.origin == "forge":
+                    changes = self.pages(local)
+                    local = self.commit(local, [], "Refresh the pages to browse", pages=changes) if changes else local
+                if local == remote:
+                    self.status(pages=None)
+                    return 0
                 self.status(sending=local)
                 try:
                     self.git("push", "-q", "--", self.remote, f"{local}:{LOCAL}", network=True)
@@ -521,10 +537,37 @@ class Exchange:
                     raise
                 listed = self.git("ls-remote", "--", self.remote, LOCAL, network=True).split()
                 need(listed and listed[0].decode() == local, "the remote branch does not confirm the sending")
+                self.git("update-ref", LOCAL, local)
                 self.git("update-ref", REMOTE, local)
-                self.status(sent=int(time.time()), sentCommit=local, sending=None, waiting=0, waitingSince=None, problem=None)
+                self.status(sent=int(time.time()), sentCommit=local, sending=None, pages=None, waiting=0, waitingSince=None, problem=None)
                 return count
         raise Refused("the other side keeps sending, try later")
+
+    def pages(self, commit):
+        """What people browse on GitHub, computed by the forge alone. Only the differences travel, and an instance ignores them."""
+        _, source = assemble(self.knowledges(commit)[0], tree.read(self.release / tree.PROJECT), contribution_link=False)
+        wanted = {name: raw for name, raw in source.items() if PAGE.fullmatch(name)}
+        present = {name.removeprefix("knowledges/"): raw for name, raw in self.files(commit).items() if PAGE.fullmatch(name.removeprefix("knowledges/"))}
+        return {name: wanted.get(name) for name in wanted.keys() | present.keys() if wanted.get(name) != present.get(name)}
+
+    def start(self, index=None):
+        """Open the branch once, with every knowledge of the release and its exact address. Only the forge does it."""
+        need(self.origin == "forge", "only the forge starts the branch")
+        with self.held():
+            need(self.fetch() is None, "the branch already exists")
+            need(not self.tip(LOCAL) and not self.tip(REMOTE), "this folder already follows a branch")
+            dossiers = Catalogue(self.release).dossiers(index)
+            commit = self.commit(None, dossiers.values(), "Start the branch of knowledges")
+            commit = self.commit(commit, [], "Add the pages to browse", pages=self.pages(commit))
+            self.switch(commit)
+            # A first commit can never replace an existing branch, so nothing is ever overwritten here.
+            self.git("push", "-q", "--", self.remote, f"{commit}:{LOCAL}", network=True)
+            listed = self.git("ls-remote", "--", self.remote, LOCAL, network=True).split()
+            need(listed and listed[0].decode() == commit, "the remote branch does not confirm its start")
+            self.git("update-ref", LOCAL, commit)
+            self.git("update-ref", REMOTE, commit)
+            self.status(sent=int(time.time()), sentCommit=commit, received=int(time.time()), problem=None)
+            return len(dossiers)
 
     # Editions
 
@@ -617,7 +660,8 @@ class Exchange:
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument("action", choices=("receive", "send", "build", "status"))
+    parser.add_argument("action", choices=("start", "receive", "send", "build", "status"))
+    parser.add_argument("--index", type=Path, help="Index of the reference, for start only")
     parser.add_argument("--home", type=Path, help="Private instance. Default OS_PRIVATE_HOME")
     args = parser.parse_args()
     os.umask(0o077)
@@ -625,6 +669,8 @@ def main():
         exchange = Exchange(args.home, say=lambda text: print(text, flush=True))
         if args.action == "status":
             print(json.dumps(exchange.status(), ensure_ascii=False, indent=2))
+        elif args.action == "start":
+            print(f"STARTED with {exchange.start(tree.decode(tree.read(args.index)) if args.index else None)} knowledges")
         elif args.action == "send":
             print(f"SENT {exchange.send()} knowledges")
         else:
