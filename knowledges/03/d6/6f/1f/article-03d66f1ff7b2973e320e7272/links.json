@@ -1,0 +1,28 @@
+{
+  "texts": {
+    "fda212fc8e8f3223a08bc0c0fc548a01ff99f865e923f6b1c7b170f20fad5bac": [
+      [
+        587,
+        612,
+        "article-5f4c74042f231e057f86c54c"
+      ]
+    ],
+    "7a6f47295d0811276e808498c632584868f58fe9f433932ce46a1ae1db0f07bf": [
+      [
+        2877,
+        2913,
+        "article-d81b012d130fb42ae7b3890a"
+      ]
+    ]
+  },
+  "refused": {},
+  "names": {
+    "title": "Dysfonction des prothèses valvulaires cardiaques",
+    "proper": false,
+    "forms": [
+      "Dysfonction des prothèses valvulaires cardiaques",
+      "Dysfonction d’une prothèse valvulaire cardiaque",
+      "Dysfonction de prothèse valvulaire cardiaque"
+    ]
+  }
+}
