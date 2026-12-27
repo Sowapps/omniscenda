@@ -1,0 +1,30 @@
+{
+  "texts": {
+    "97cbf59aecda3c42fec375d45afdc3700dca7254bc83c2d93b323885bbea350a": [
+      [
+        1422,
+        1458,
+        "article-d81b012d130fb42ae7b3890a"
+      ]
+    ]
+  },
+  "refused": {
+    "d383fc19a46b2bbbb6210d43a758e5db423fb36067763fd1b1e6c7279d91e4ba": [
+      [
+        67,
+        79,
+        "article-18b4f5d933e6965817dedc18"
+      ]
+    ]
+  },
+  "names": {
+    "title": "Rétrécissement aortique",
+    "proper": false,
+    "forms": [
+      "Rétrécissement aortique",
+      "rétrécissements aortiques",
+      "sténose aortique",
+      "sténoses aortiques"
+    ]
+  }
+}
