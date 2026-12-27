@@ -11,6 +11,8 @@ from v1_supervision import CONTROL_ACTIONS, READ_ACTIONS, is_supervisor
 
 KINDS = {"human", "agent", "service"}
 SELF_READS = {"O01", "O06"}
+SELF_ACTIONS = SELF_READS | {"O27"}  # What a person does on their own account, without any grant.
+TEMPORARY = 600  # Seconds of a key that only serves to make the real one.
 # Policy revisions require separate approved authority. Account controls stay with the founder.
 FOUNDER_ONLY = {"O02", "O03", "O04", "O05", "O07", "O08", "O11", "A25", "G02", "G03"}
 AUTHOR_IMPORTS = {"A26", "A29"}
@@ -138,7 +140,12 @@ def _identity(row):
     return identity
 
 
-def bind_recovered_key(ctx, principal, identity_ref, fingerprint):
+def _live(credential, now):
+    """A key without an end, or whose end is ahead."""
+    return credential.get("expires") is None or credential["expires"] > now
+
+
+def bind_recovered_key(ctx, principal, identity_ref, fingerprint, expires=None):
     """Provision one key during reconciliation or a later founder identity check."""
     require(ctx.admin and ctx.op in {"backup:reconcile", "O03"} and ctx.db.in_transaction,
             "Recovery transaction required.", 403)
@@ -146,9 +153,29 @@ def bind_recovered_key(ctx, principal, identity_ref, fingerprint):
     require(row["identityRef"] == identifier(identity_ref), "Recovery identity differs.", 409)
     _active(ctx, row, "*", 409)
     require(_hex_32(fingerprint), "Invalid fingerprint.")
-    require(not any(key["principal"] == principal for _, key in ctx.scan("accountKey", global_scope=True)),
+    require(not any(key["principal"] == principal and _live(key, ctx.now) for _, key in ctx.scan("accountKey", global_scope=True)),
             "Identity already has a key.", 409)
-    ctx.save("accountKey", fingerprint, {"principal": principal}, global_scope=True)
+    ctx.save("accountKey", fingerprint, _credential(principal, expires), global_scope=True)
+
+
+def _credential(principal, expires=None):
+    return {"principal": principal} | ({"expires": expires} if expires else {})
+
+
+def _renew_key(ctx, data, actor):
+    """A person replaces their own key. The browser makes it and only its digest arrives. Every former key ends at once, with its sessions."""
+    _known_fields(data, "fingerprint")
+    require(not ctx.admin, "The founder key is a file of the instance.", 403)
+    row = ctx.get("actor", ctx.user, global_scope=True)
+    require(row["kind"] == "human", "Only a person renews a key.", 403)
+    fingerprint = data.get("fingerprint")
+    require(_hex_32(fingerprint), "Invalid fingerprint.")
+    require(ctx.get("accountKey", fingerprint, optional=True, global_scope=True) is None, "Credential already registered.", 409)
+    for digest, key in list(ctx.scan("accountKey", global_scope=True)):
+        if key["principal"] == row["id"] and _live(key, ctx.now):
+            ctx.save("accountKey", key["id"], _credential(row["id"], ctx.now), key["revision"], global_scope=True)
+    ctx.save("accountKey", fingerprint, _credential(row["id"]), global_scope=True)
+    return _public_actor(ctx, row, ctx.domain)
 
 
 def authenticate(db, key, now):
@@ -168,7 +195,7 @@ def resume(db, principal, fingerprint, now):
 def _resume(db, fingerprint, now, principal=None):
     ctx = Context(db, ".", {}, "O01", now=now)
     credential = ctx.get("accountKey", fingerprint, optional=True, global_scope=True)
-    require(credential is not None and (principal is None or credential["principal"] == principal),
+    require(credential is not None and _live(credential, now) and (principal is None or credential["principal"] == principal),
             "Invalid credential.", 401)
     row = ctx.get("actor", credential["principal"], optional=True, global_scope=True)
     _active(ctx, row, "*", 401)
@@ -193,7 +220,7 @@ def _effective_grants(ctx, principal):
 
 
 def _delegable_operations(row):
-    allowed = _actor_operations() - FOUNDER_ONLY - SELF_READS
+    allowed = _actor_operations() - FOUNDER_ONLY - SELF_ACTIONS
     if is_supervisor(row):
         return allowed & (READ_ACTIONS | CONTROL_ACTIONS)
     if row.get("programmeWorker"):
@@ -234,8 +261,9 @@ def authorize(ctx):
     row = ctx.get("actor", ctx.user, optional=True, global_scope=True)
     _active(ctx, row, ctx.domain, 403)
     ceilings = _ceilings(ctx, row)
-    require(ctx.op in SELF_READS or ctx.op in ceilings, "No active grant for this operation and domain.", 403)
-    actor = dict(_identity(row), actions=sorted(SELF_READS | ceilings.keys()), ceiling=ceilings.get(ctx.op, 0))
+    own = SELF_ACTIONS if row["kind"] == "human" else SELF_READS
+    require(ctx.op in own or ctx.op in ceilings, "No active grant for this operation and domain.", 403)
+    actor = dict(_identity(row), actions=sorted(own | ceilings.keys()), ceiling=ceilings.get(ctx.op, 0))
     if ctx.op == "O01":
         actor["ceilings"] = ceilings
     return actor
@@ -299,7 +327,7 @@ def _list_actors(ctx, data, actor):
 
     page = ctx.page("actor", _page_params(data), visible=visible, global_scope=True)
     page["items"] = [_public_actor(ctx, row, scope or ctx.domain) for row in page["items"]]
-    keyed = {key["principal"] for _, key in ctx.scan("accountKey", global_scope=True)}
+    keyed = {key["principal"] for _, key in ctx.scan("accountKey", global_scope=True) if _live(key, ctx.now)}
     for row in page["items"]:
         if row["id"] not in keyed:
             row["keyRequired"] = True
@@ -308,7 +336,7 @@ def _list_actors(ctx, data, actor):
 
 def _register(ctx, data, actor):
     _known_fields(data, "kind", "identityRef", "controller", "editorialRole",
-                  "supervisor", "fingerprint", "expires", "recoverActor", "revision")
+                  "supervisor", "fingerprint", "expires", "recoverActor", "revision", "temporary")
     kind = data.get("kind")
     require(isinstance(kind, str) and kind in KINDS, "Invalid kind.")
     identity_ref = identifier(data.get("identityRef"))
@@ -316,6 +344,9 @@ def _register(ctx, data, actor):
     fingerprint = data.get("fingerprint")
     require(_hex_32(fingerprint), "Invalid fingerprint.")
     expires = _integer(data["expires"], "expires", ctx.now + 1) if "expires" in data else None
+    temporary = data.get("temporary", False)
+    require(type(temporary) is bool and (not temporary or kind == "human"), "Only a person starts with a temporary key.")
+    until = ctx.now + TEMPORARY if temporary else None
 
     require(ctx.get("accountKey", fingerprint, optional=True, global_scope=True) is None,
             "Credential already registered.", 409)
@@ -326,7 +357,7 @@ def _register(ctx, data, actor):
         require(row["kind"] == kind and row["revision"] == _integer(data.get("revision"), "revision", 1),
                 "The recovery account has changed.", 409)
         _active(ctx, row, ctx.domain, 409)
-        bind_recovered_key(ctx, row["id"], identity_ref, fingerprint)
+        bind_recovered_key(ctx, row["id"], identity_ref, fingerprint, until)
         return _public_actor(ctx, row, ctx.domain)
     require("revision" not in data, "An account revision requires recoverActor.")
     supervisor = data.get("supervisor", False)
@@ -366,7 +397,7 @@ def _register(ctx, data, actor):
     if worker:
         payload["programmeWorker"] = True
     row = ctx.save("actor", principal, payload, global_scope=True)
-    ctx.save("accountKey", fingerprint, {"principal": principal}, global_scope=True)
+    ctx.save("accountKey", fingerprint, _credential(principal, until), global_scope=True)
     return _public_actor(ctx, row, ctx.domain)
 
 
@@ -518,7 +549,7 @@ def _revoke_grant(ctx, data, actor):
 
 _HANDLERS = {
     "O01": _whoami, "O02": _list_actors, "O03": _register, "O04": _suspend,
-    "O05": _restore, "O06": _list_grants, "O07": _issue_grant, "O08": _revoke_grant,
+    "O05": _restore, "O06": _list_grants, "O07": _issue_grant, "O08": _revoke_grant, "O27": _renew_key,
 }
 
 

@@ -885,6 +885,53 @@ class Titles(unittest.TestCase):
         with self.assertRaisesRegex(exchange.Refused, "already published"):
             knowledge_subjects.move(trade, identity, 1, "Vrai nom du sujet", "physique/optique")
 
+    def test_an_added_topic_takes_once_the_texts_written_before_it(self):
+        trade = self.trade()
+        catalogue = exchange.Catalogue(trade.current())
+        dossiers = catalogue.dossiers()
+        rows = [dict(row, since="") for row in title_acquisition.table(exchange.RELEASE, "placements.tsv")]
+        keys = sorted(row["id"] for row in v1_titles.published(catalogue) if row["lang"] == "fr" and dossiers[row["id"]].meta["group"].startswith("medecine/"))
+        rows.append(dict(group="health.new", placement="medecine/nouvelle-rubrique", domain_fr="Médecine", topic_fr="Nouvelle rubrique", since="2026-12-27"))
+        seen = []
+
+        def invoke(prompt, schema, *rest, usage, **options):
+            data = json.loads(prompt)
+            seen.append(data)
+            new, old = next(t["number"] for t in data["topics"] if t["topic"] == "Nouvelle rubrique"), next(t["number"] for t in data["topics"] if t["topic"] != data["rows"][1]["topic"] and t["topic"] != "Nouvelle rubrique")
+            return dict(moves=[dict(number=1, topic=new), dict(number=2, topic=old), dict(number=99, topic=new), dict(number=2, topic=99)])
+
+        found = knowledge_subjects.sort(trade, catalogue, {}, rows, invoke, 9, lambda text: None)
+        read = exchange.Catalogue(trade.current()).dossiers()
+        # Only the added topic takes a text. Its words, address and earlier editions stay.
+        self.assertEqual((found["moved"], found["left"], set(found["seen"])), ([dossiers[keys[0]].title], 0, set(keys)))
+        self.assertEqual({key for key in dossiers if read[key].meta["group"] != dossiers[key].meta["group"]}, {keys[0]})
+        self.assertEqual(read[keys[0]].meta["group"], "medecine/nouvelle-rubrique")
+        self.assertEqual((read[keys[0]].entry["article"]["sections"], read[keys[0]].meta["filename"]), (dossiers[keys[0]].entry["article"]["sections"], dossiers[keys[0]].meta["filename"]))
+        self.assertTrue(exchange.continues(dossiers[keys[0]], read[keys[0]]))
+        again = knowledge_subjects.sort(trade, exchange.Catalogue(trade.current()), found["seen"], rows, lambda *rest, **options: self.fail("asked twice"), 9, lambda text: None)
+        self.assertEqual((again["asked"], again["moved"]), (0, []))
+        # A topic in use outside the plan is offered too, with its name.
+        names = {row["placement"]: row["topic_fr"] for row in knowledge_subjects.topics(rows, dossiers)}
+        self.assertEqual((names["geographie/montagnes"], len(names)), ("Montagnes", len(set(names))))
+
+    def test_a_knowledge_that_a_question_waits_for_comes_first(self):
+        self.call("K02", FOUNDER, titles=["Levure", "Enzyme"], at=int(time.time()) - 200)
+        service = self.service()
+        service.store(lambda ctx: v1_titles.join(ctx, "need-1", "PageRank", "Le principe du PageRank.", meaning="Un algorithme de classement de pages."))
+        done = []
+        service = self.service(acquire=lambda row: done.append(row["title"]) or dict(article="a", seconds=1, tokens=1))
+        service.step_write()
+        self.assertEqual(done, ["PageRank"])
+        started = self.call("K01", FOUNDER)["items"]
+        key = next(row["id"] for row in started if row["status"] == "queued")
+
+        def cut(ctx):
+            row = ctx.get(v1_titles.KIND, key)
+            ctx.save(v1_titles.KIND, key, dict(row, status="running", holder="gone"), row["revision"])
+            v1_titles.join(ctx, "need-2", "QUIC", "Le principe de QUIC.", meaning="Un protocole de transport.")
+        service.store(cut)
+        self.assertEqual(service.next()["id"], key)  # What is already paid still comes before.
+
     def test_an_illustrated_text_keeps_its_image_under_its_right_title(self):
         trade = self.trade()
         old = next(d for d in exchange.Catalogue(trade.current()).dossiers().values() if "diagram.json" in d.assets)

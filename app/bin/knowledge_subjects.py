@@ -64,6 +64,44 @@ def check(catalogue, done, rows, invoke, most, say=print):
     return dict(asked=asked, tokens=tokens, left=len(waiting), seen=seen, doubts=doubts)
 
 
+def topics(rows, dossiers):
+    """The topics of the plan, then those that published knowledges already use without being in it."""
+    planned = {row["placement"] for row in rows}
+    used = sorted({d.meta["group"] for d in dossiers.values() if not d.withdrawn} - planned - {"catalogue/non-classe"})
+    return [*rows, *(dict(named(group), group="", placement=group, since="") for group in used)]
+
+
+def sort(exchange, catalogue, placed, rows, invoke, most, say=print):
+    """Look once at the knowledges written before a topic was added to their domain. Only an added topic can take one, with the same text."""
+    dossiers = catalogue.dossiers()
+    every, last = topics(rows, dossiers), {}
+    for row in rows:
+        domain = row["placement"].split("/")[0]
+        last[domain] = max(last.get(domain, ""), row.get("since") or "")
+    waiting = {}
+    for row in published(catalogue):
+        domain = dossiers[row["id"]].meta["group"].split("/")[0]
+        if row["lang"] == "fr" and last.get(domain, "") > placed.get(row["id"], ""):
+            waiting.setdefault(domain, []).append(row["id"])
+    asked, tokens, seen, moved = 0, 0, {}, []
+    for domain, keys in sorted(waiting.items()):
+        mine = [row for row in every if row["placement"].split("/")[0] == domain]
+        for start in range(0, len(keys), subjects.BATCH):
+            if asked >= most:
+                break
+            batch, usage = sorted(keys)[start:start + subjects.BATCH], {}
+            found = subjects.sort([(key, dossiers[key].entry["article"], named(dossiers[key].meta["group"])["topic_fr"]) for key in batch], mine, invoke, usage)
+            asked, tokens = asked + 1, tokens + (usage.get("total_tokens") or 0)
+            for key, topic in found.items():
+                base = dossiers[key]
+                if topic.get("since") and topic["placement"] != base.meta["group"]:
+                    move(exchange, key, base.revision, base.title, topic["placement"])
+                    moved.append(base.title)
+                    say(f"{base.title} goes to {topic['topic_fr']}")
+            seen |= dict.fromkeys(batch, last[domain])
+    return dict(asked=asked, tokens=tokens, left=sum(map(len, waiting.values())) - len(seen), seen=seen, moved=moved)
+
+
 def retitled(dossier, title, group, meaning=None, at=None):
     """The same text and sources under another title and in another place, as a new edition. The former one becomes a version."""
     entry = deepcopy(dossier.entry)
@@ -125,7 +163,11 @@ def main():
             os.environ.setdefault(key, value)
         from model_adapter import invoke
         from title_acquisition import table
-        found = check(Catalogue(exchange.current(), exchange.origin), checked(home), table(exchange.release, "placements.tsv"), invoke, args.most, lambda text: print(text, flush=True))
+        rows, say = table(exchange.release, "placements.tsv"), lambda text: print(text, flush=True)
+        catalogue = Catalogue(exchange.current(), exchange.origin)
+        found = check(catalogue, checked(home), topics(rows, catalogue.dossiers()), invoke, args.most, say)
+        path = home / subjects.PLACED
+        found["places"] = sort(exchange, catalogue, json.loads(path.read_bytes()) if path.exists() else {}, rows, invoke, args.most, say)
         print("SUBJECTS " + json.dumps(found, ensure_ascii=False))
     except Later as reason:
         sys.exit(f"LATER {name}: {reason}")

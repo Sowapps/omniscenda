@@ -30,7 +30,7 @@ import host_room  # noqa: E402
 import study_run  # noqa: E402
 import v1_questions as questions  # noqa: E402
 import v1_titles as titles  # noqa: E402
-from v1_subjects import CHECKED, Choose  # noqa: E402
+from v1_subjects import CHECKED, PLACED, Choose  # noqa: E402
 
 PULSE = 30        # Seconds between two looks at the schedule.
 RECEIVE = 3600    # Seconds between two receptions.
@@ -311,12 +311,19 @@ class Service:
             path = self.home / CHECKED
             # The questions are kept first. A cut in between asks again and never loses a doubt.
             write(path, json.dumps((json.loads(path.read_bytes()) if path.exists() else {}) | found["seen"]).encode())
+            places = found.get("places") or dict(asked=0, tokens=0, left=0, seen={}, moved=[])
+            if places["seen"]:
+                path = self.home / PLACED
+                write(path, json.dumps((json.loads(path.read_bytes()) if path.exists() else {}) | places["seen"]).encode())
         except FAULTS as reason:
             self.say(f"subjects wait: {reason}")
             return False
         self.say(f"subjects: {found['asked']} questions, {found['tokens']} tokens, {len(found['doubts'])} doubts, {found['left']} left")
-        self.surveyed = (self.exchange.current().name if not found["left"] else None, now if not found["left"] else 0)
-        return bool(found["left"])
+        if places["asked"]:
+            self.say(f"topics: {places['asked']} questions, {places['tokens']} tokens, {len(places['moved'])} knowledges moved, {places['left']} left")
+        left = found["left"] or places["left"]
+        self.surveyed = (self.exchange.current().name if not left else None, now if not left else 0)
+        return bool(left)
 
     def step_link(self):
         """After the deliveries, never before them: a text is readable without its links."""

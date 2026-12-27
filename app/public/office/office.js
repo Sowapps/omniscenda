@@ -105,7 +105,7 @@ async function api(id, input = {}) {
 function signIn(inspection = false) {
   retries.clear();
   root.replaceChildren();
-  const key = el("input", {type:"password", required:true, maxlength:256, autocomplete:"off"});
+  const key = el("input", {type:"password", required:true, maxlength:256, autocomplete:inspection ? "off" : "current-password"});
   const form = el("form", {class:"panel sign-in"},
     el("h2", {}, inspection ? inspectionLabel : t("Espace personnel", "Personal space")),
     el("label", {}, inspection ? t("Clé de supervision", "Supervisor key") : t("Clé personnelle", "Personal key"), key),
@@ -236,7 +236,7 @@ async function main() {
     reading:t("Consultation","Reading"), docs:t("Ressources","Resources")};
   for (const row of [inspectionView, ...setup.views]) {
     if (row === inspectionView && !inspection) continue;
-    if (row.path.includes("{")) continue;
+    if (row.path.includes("{") || row.path === "/welcome/") continue;  // Only its link leads there.
     if (row.path === "/contribute/new" && closed.has("P03")) continue;
     if (row.path === "/proposals/" && closed.has("P01") && !actor.actions.includes("P02")) continue;
     if (inspection && (!inspectionScreens.has(row.path) || !row.ops.some(id=>actor.actions.includes(id)))) continue;
@@ -271,7 +271,7 @@ async function main() {
     return;
   }
   const page = await import("./" + view.group + ".js");
-  const ui = {root, path, view, actor, domain, lang, t, params, api, el, link, notice, button, detail, report,
+  const ui = {root, path, view, actor, domain, lang, t, params, api, send, el, link, notice, button, detail, report,
               refresh: () => location.reload(), operations:setup.operations, public:setup.public,
               submissionClosed: id => closed.has(id),
               submissionNotice: () => el("p", {role:"status"}, t("Les dépôts sont fermés.", "Submissions are closed."))};
