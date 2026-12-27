@@ -435,13 +435,15 @@ class ExchangeTests(unittest.TestCase):
 
         named(self.forge, 4, "Domain Name System", ["DNS"])
         named(self.forge, 5, "Overseas department", ["DOM"])
+        named(self.forge, 8, "IA", ["AI"])
+        named(self.production, 9, "AI", ["IA"])
         twin = named(self.production, 6, "DNS", ["Domain Name System"])
         named(self.production, 7, "DOM (web)", ["DOM", "Document Object Model"])
-        self.assertEqual(2, self.operation(self.forge.send))
-        self.assertEqual(1, self.operation(self.production.send))
+        self.assertEqual(3, self.operation(self.forge.send))
+        self.assertEqual(2, self.operation(self.production.send))
         self.assert_conflict(self.production, twin, identity(4), "same subject")
         shown = exchange.Catalogue(self.production.current()).entries.keys()
-        self.assertTrue({identity(4), identity(5), identity(7)} <= shown)
+        self.assertTrue({identity(n) for n in (4, 5, 7, 8, 9)} <= shown)
         self.assertNotIn(identity(6), shown)
 
     def test_same_title_created_with_distinct_identities(self):

@@ -121,10 +121,12 @@ def handle(ctx, data):
         else:
             for title in wanted:
                 reject_published(known, title, check)
-        busy = {plain(row["title"]) for _, row in ctx.scan(KIND) if row["status"] in OPEN}
+        opened = [row for _, row in ctx.scan(KIND) if row["status"] in OPEN]
+        # A question on a published text never holds its title for another subject.
+        busy = {plain(row["title"]) for row in opened if not (meaning and "about" in row)}
         again = [title for title in wanted if plain(title) in busy]
         require(not again, "Already waiting: " + ", ".join(again[:3]), 409)
-        require(len(busy) + len(wanted) <= WAITING, f"At most {WAITING} titles can wait at the same time.", 409)
+        require(len(opened) + len(wanted) <= WAITING, f"At most {WAITING} titles can wait at the same time.", 409)
         return dict(items=[view(ctx.save(KIND, new_id("title"), dict(status="queued", title=title, at=at, **fields))) for title in wanted], service=service(ctx))
     require(ctx.op in ("K03", "K04"), "Unknown operation.", 404)
     row = ctx.get(KIND, identifier(data.get("id")))

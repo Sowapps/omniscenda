@@ -16,7 +16,7 @@ The sentence is bound to the study before its first draft, like the clinical rul
 
 Published knowledges that bear the title, or one of the other names of the subject, are compared by a model before any writing and again before the publication. A doubt counts as the same subject. Another subject gives a new knowledge, with the qualifier in its title when the name itself is taken. A knowledge published between the last comparison and the publication sends the accepted text back for one more comparison, out of the lock. The former rule refused every second title inside one domain. When a typed title is taken, the page offers to complete the knowledge or to name another subject, and `ask --meaning` does the same on the forge.
 
-Between two instances no model is asked. When each title is one of the names of the other knowledge, the two are one subject under two names: the received one stays, the other is set aside with its text, like two equal titles.
+Between two instances no model is asked. When each title is one of the names of the other knowledge and one of these titles has several words, the two are one subject under two names: the received one stays, the other is set aside with its text, like two equal titles.
 
 ## The published knowledges
 
@@ -25,5 +25,7 @@ When nothing is at work, [the service](../../../app/bin/knowledge_service.py) ch
 [An accepted correction](../../../app/bin/knowledge_subjects.py) publishes a new edition whose text, sources, image, layout and links are the same, under the right title and place. The former edition becomes a version. The address in the branch stays. The freed title can be asked again.
 
 ## Limits
+
+Two instances that write one subject under two titles of a single word, such as two acronyms, keep both texts readable. Nothing proves without a model that they treat the same subject.
 
 The search of the site finds two homonyms by their titles and texts. The page that lists several meanings still appears only for identical titles.

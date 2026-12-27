@@ -302,6 +302,10 @@ class Service:
         row = self.take()
         return row if isinstance(row, bool) else self.write(row)
 
+    def step_once(self):
+        """The same for a timer of the host, which meets a saturated host as well."""
+        return False if self.room(0, self.model.get("windows")) else self.step_write()
+
     def step_writes(self):
         """Take one more title when the host can carry it. Each one is followed apart, so that a long text holds no other."""
         for key, thread in list(self.working.items()):
@@ -379,7 +383,7 @@ def main():
     service = Service(args.home)
     with service.alone(args.role), contextlib.ExitStack() as last:
         last.callback(service.close_all)
-        steps = [service.step_exchange] if args.role == "exchange" else [service.step_write if args.once else service.step_writes, service.step_link, service.step_survey]
+        steps = [service.step_exchange] if args.role == "exchange" else [service.step_once if args.once else service.step_writes, service.step_link, service.step_survey]
         steps += [service.step_exchange] if args.role == "both" else []
         while True:
             busy = False

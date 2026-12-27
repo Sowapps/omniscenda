@@ -865,6 +865,8 @@ class Titles(unittest.TestCase):
         question, = self.call("K01", FOUNDER)["items"]
         self.assertEqual((question["status"], question["about"], question["choices"][1]), ("choice", victim, dict(keep=True)))
         self.assertEqual(exchange.Catalogue(trade.current()).entries[victim][1]["article"]["title"], name)
+        asked = self.call("K02", FOUNDER, title=name, meaning="un autre sujet du même nom")["items"][0]  # The question holds no homonym.
+        self.call("K03", FOUNDER, id=asked["id"], revision=asked["revision"])
         self.call("K04", FOUNDER, id=question["id"], revision=question["revision"], choice=1)
         row = service.take()
         self.assertEqual(row["move"], dict(title="Vrai nom du sujet", group="physique/optique", meaning="Un sujet d’optique."))

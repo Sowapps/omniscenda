@@ -181,10 +181,13 @@ def unpack(identity, files):
 
 
 def reciprocal(one, other):
-    """Each title is one of the names of the other knowledge: one subject written twice. Two homonyms share a name, never both titles."""
+    """Each title is one of the names of the other knowledge, and one of them is written in several words: one subject written twice.
+
+    Two short names prove nothing: « AI » and « IA » both name two different subjects. Then both texts stay readable.
+    """
     def names(d):
         return {plain(name) for name in [d.title, *d.links.get("names", {}).get("forms", [])]}
-    return plain(one.title) in names(other) and plain(other.title) in names(one)
+    return max(len(re.findall(r"\w{2,}", d.title)) for d in (one, other)) > 1 and plain(one.title) in names(other) and plain(other.title) in names(one)
 
 
 def same(one, other):
