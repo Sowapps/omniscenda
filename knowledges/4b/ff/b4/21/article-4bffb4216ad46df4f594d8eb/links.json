@@ -1,5 +1,30 @@
 {
-  "texts": {},
+  "texts": {
+    "6ca9b9611eb1dad4c45ce538e070ecdb25b56e23bd8c91854ac94b9b442c72bc": [
+      [
+        172,
+        175,
+        "article-549c66a012cfbe374e15e956"
+      ],
+      [
+        184,
+        187,
+        "article-796be60418ed22a7d6db8fa0"
+      ]
+    ],
+    "a85b08fb1c7e51f5b5d677fd95235e1759d259d7bf23065b35a9a074f54772e7": [
+      [
+        255,
+        260,
+        "article-c7c4646ec597ee4642225135"
+      ],
+      [
+        314,
+        324,
+        "article-725f4b428c55c3520ec52d19"
+      ]
+    ]
+  },
   "refused": {
     "70d3693e5b8bba98c10538a615023acaf919764f722317c36314040307c3a57f": [
       [
