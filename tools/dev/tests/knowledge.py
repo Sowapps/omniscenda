@@ -24,10 +24,13 @@ def write_fixture(root, files):
 
 
 def copy_tools(root):
-    validator = "app/src/PrivateV1/PageComposition.php"
-    write_fixture(root, {validator: (ROOT / validator).read_bytes()})
+    # The names of the domains come with the tools, or the same page would have another title.
+    needed = ("app/src/PrivateV1/PageComposition.php", "app/catalogue/placements.tsv")
+    write_fixture(root, {name: (ROOT / name).read_bytes() for name in needed})
     names = ("knowledge.py", "knowledge-navigation.py", "catalogue-delivery.py")
     write_fixture(root, {f"tools/dev/{name}": TOOL.with_name(name).read_bytes() for name in names})
+    write_fixture(root, {f"app/bin/catalogue_{name}.py": (ROOT / f"app/bin/catalogue_{name}.py").read_bytes()
+                         for name in ("tree", "navigation", "delivery")})
 
 
 class Reference(unittest.TestCase):

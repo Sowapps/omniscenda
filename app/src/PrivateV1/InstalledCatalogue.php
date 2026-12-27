@@ -1,0 +1,55 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\PrivateV1;
+
+/**
+ * The folder that holds the knowledges of this visit: an edition received beside the private instance, or the one of the release.
+ * It is resolved once, so a reception that ends meanwhile never mixes two editions. The next visit reads the new one.
+ */
+final class InstalledCatalogue
+{
+    private static ?string $path = null;
+
+    public static function path(): string
+    {
+        return self::$path ??= self::resolve(self::folder());
+    }
+
+    /** The knowledge folder of the instance, when one is known. */
+    public static function folder(): ?string
+    {
+        $folder = getenv('OS_KNOWLEDGE_HOME', true) ?: getenv('OS_KNOWLEDGE_HOME') ?: '';
+        if ($folder === '') {
+            $home = getenv('OS_PRIVATE_HOME', true) ?: getenv('OS_PRIVATE_HOME') ?: '';
+            $folder = $home === '' ? '' : dirname($home) . '/knowledge';
+        }
+        return str_starts_with($folder, '/') && !str_contains($folder, '/../') ? $folder : null;
+    }
+
+    public static function release(): string
+    {
+        return dirname(__DIR__, 2) . '/catalogue';
+    }
+
+    /** Anything unusual leaves the reader on the knowledges of the release. */
+    public static function resolve(?string $folder): string
+    {
+        $pointer = $folder . '/current';
+        if ($folder === null || is_link($pointer) || !is_file($pointer)) {
+            return self::release();
+        }
+        $name = trim((string)@file_get_contents($pointer, false, null, 0, 64));
+        $edition = $folder . '/editions/' . $name;
+        return preg_match('/\A[0-9a-f]{24}\z/', $name) === 1 && is_dir($edition) && !is_link($edition) && is_file($edition . '/knowledges.sha256')
+            ? $edition : self::release();
+    }
+
+    /** A process that lives longer than one visit starts again from the present edition. */
+    public static function forget(): void
+    {
+        self::$path = null;
+        clearstatcache();
+    }
+}

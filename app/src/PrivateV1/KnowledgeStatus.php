@@ -11,13 +11,13 @@ namespace App\PrivateV1;
 final class KnowledgeStatus
 {
     public const TO_COMPLETE = 'to-complete';
-    private const FILE = '/catalogue/to-complete.json';
+    private const FILE = '/to-complete.json';
     private const REASONS = ['short'];
 
     /** @return array<string, string> The reason of each given page whose current revision is marked, by identifier. */
     public static function toComplete(array $pages, ?string $file = null): array
     {
-        $file ??= dirname(__DIR__, 2) . self::FILE;
+        $file ??= InstalledCatalogue::path() . self::FILE;
         $marks = is_file($file) ? json_decode((string)file_get_contents($file), true, 4) : null;
         $reasons = [];
         foreach (is_array($marks) ? $marks : [] as $id => $mark) {

@@ -1,0 +1,520 @@
+"""Exchange knowledges between instances through a branch that holds no code.
+
+python3 -IB bin/knowledge_exchange.py receive|send|build|status [--home INSTANCE]
+The code folder is never written. Everything lives in the knowledge folder, beside the private instance.
+"""
+import argparse
+from contextlib import contextmanager
+import fcntl
+import json
+import os
+from pathlib import Path
+import re
+import shutil
+import subprocess as sp
+import sys
+import time
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import catalogue_tree as tree  # noqa: E402
+
+FORMAT = 1       # Highest format of a knowledge that this application reads.
+BUILD = 1        # Change it when the same knowledges must give other files.
+BRANCH = "knowledges"
+LOCAL, REMOTE = f"refs/heads/{BRANCH}", f"refs/remotes/origin/{BRANCH}"
+RELEASE = Path(__file__).resolve().parents[1] / "catalogue"
+ORIGINS = ("forge", "production")
+PATH = re.compile(r"knowledges/(?:[A-Za-z0-9][A-Za-z0-9._-]*/)*[A-Za-z0-9][A-Za-z0-9._-]*")
+DOSSIER = re.compile(r"knowledges/(?:[0-9a-f]{2}/){1,12}(article-[0-9a-f]{24})/(.+)")
+EDITION = re.compile(r"[0-9a-f]{24}")
+NETWORK = 120    # Seconds for one exchange with the remote repository.
+KEPT = 3600      # Seconds a former edition stays, for the visits that began on it.
+SENDING, WAITING = 10, 1800  # Knowledges, or seconds, after which waiting knowledges leave without being asked.
+
+
+class Refused(Exception):
+    """A reason to change nothing."""
+
+
+class Newer(Refused):
+    """This knowledge needs a later application."""
+
+
+def need(condition, reason):
+    if not condition:
+        raise Refused(reason)
+
+
+def write(path, data):
+    """Replace one file in a single operation, after its bytes reached the disk."""
+    pending = path.with_name(f".{path.name}.pending")
+    with open(pending, "wb") as out:
+        out.write(data)
+        out.flush()
+        os.fsync(out.fileno())
+    os.replace(pending, path)
+
+
+def plain(title):
+    return " ".join(title.replace("’", "'").casefold().split())
+
+
+class Dossier:
+    """One knowledge as it travels: its records, attachments and layout, with a list of digests."""
+
+    def __init__(self, identity, meta, entry=None, assets=None, layout=None, files=None):
+        self.identity, self.meta, self.entry = identity, meta, entry
+        self.assets, self.layout, self.files = assets or {}, layout, files or {}
+
+    @property
+    def revision(self):
+        return self.meta["revision"]
+
+    @property
+    def withdrawn(self):
+        return self.meta["status"] == "withdrawn"
+
+    @property
+    def title(self):
+        return None if self.withdrawn else self.entry["article"]["title"]
+
+
+def pack(identity, entry, *, group, alias, filename, origin, assets=None, layout=None, mark=None, extra=None):
+    """Files of a knowledge, relative to its folder. Unknown fields and files of an earlier edition go on with it."""
+    need(origin in ORIGINS, "unknown origin")
+    files = tree.subject_files("", entry, False)
+    files |= {"assets/" + name: raw for name, raw in (assets or {}).items()}
+    if layout is not None:
+        files["layout.json"] = layout
+    meta = dict(extra or {}, format=FORMAT, origin=origin, revision=entry["article"]["revision"], group=group, alias=alias,
+                filename=filename, order=list(entry), status="to-complete" if mark else "published",
+                files={name: tree.DELIVERY["sha"](raw) for name, raw in sorted(files.items())})
+    meta.pop("reason", None)
+    if mark:
+        meta["reason"] = mark
+    files["exchange.json"] = tree.encode(meta)
+    return unpack(identity, files)
+
+
+def withdraw(dossier):
+    """A withdrawal travels as a statement. An absence never means one."""
+    meta = {key: value for key, value in dossier.meta.items() if key not in ("files", "reason")}
+    meta = dict(meta, status="withdrawn", files={})
+    return Dossier(dossier.identity, meta, files={"exchange.json": tree.encode(meta)})
+
+
+def unpack(identity, files):
+    """Check one knowledge alone, so that a fault never reaches another one."""
+    try:
+        meta = tree.decode(files["exchange.json"])
+        need(isinstance(meta, dict) and type(meta.get("format")) is int and meta["format"] > 0, "no usable format")
+        if meta["format"] > FORMAT:
+            raise Newer(f"format {meta['format']} needs a later application")
+        need(meta.get("origin") in ORIGINS and type(meta.get("revision")) is int and meta["revision"] > 0, "invalid origin or revision")
+        need(meta.get("status") in ("published", "to-complete", "withdrawn"), "unknown status")
+        if meta["status"] == "withdrawn":
+            return Dossier(identity, meta, files={"exchange.json": files["exchange.json"]})
+        need(isinstance(meta["files"], dict) and all(tree.DELIVERY["sha"](files[name]) == digest for name, digest in meta["files"].items()),
+             "a file is missing or was changed")
+        need({"record.json", "history.json"} <= meta["files"].keys(), "no record or history")
+        listed = {name: files[name] for name in meta["files"]}
+        need(tree.GROUP.fullmatch(meta["group"]) and tree.NAME.fullmatch(meta["alias"])
+             and tree.DELIVERY["FILENAME"].fullmatch(meta["filename"]) and sorted(meta["order"]) == ["article", "history", "versions"],
+             "invalid place or address")
+        entry = tree.read_subject(listed, "", meta["order"], False)
+        tree.DELIVERY["entry_revisions"](entry, identity)
+        need(entry["article"]["revision"] == meta["revision"], "the revision differs from its record")
+        layout = listed.get("layout.json")
+        if layout is not None:
+            need(isinstance(json.loads(layout).get("texts"), dict), "invalid layout")
+        return Dossier(identity, meta, entry, tree.read_assets(listed, ""), layout, listed | {"exchange.json": files["exchange.json"]})
+    except Refused:
+        raise
+    except (KeyError, TypeError, ValueError, AttributeError, IndexError, RecursionError) as error:
+        raise Refused(f"invalid knowledge ({type(error).__name__}: {str(error)[:120]})") from None
+
+
+def same(one, other):
+    return one.files == other.files
+
+
+class Catalogue:
+    """An installed catalogue folder, from the release or from an edition."""
+
+    def __init__(self, path, origin="forge"):
+        self.path = path
+        _, self.files, entries = tree.DELIVERY["load_inventory"](path)
+        self.entries = entries
+        self.origin = origin
+
+    def dossiers(self):
+        """Read it back as knowledges. The place of each one is at the head of its reading copy."""
+        marks = json.loads(self.optional("to-complete.json") or b"{}")
+        used, result = {"omniscenda"}, {}
+        for identity, (filename, entry) in sorted(self.entries.items()):
+            article = entry["article"]
+            copy = self.optional(f"markdown/{identity}.{article['revision']}.{article['lang']}.md") or b""
+            place = re.search(rb"\]\((?:\.\./)+navigation/([a-z0-9-]+/[a-z0-9-]+)\.md\)", copy[:2000])
+            alias = filename.removesuffix(".json")
+            if alias == identity or alias in used:
+                alias = tree.folder(article["title"], identity, used)
+            used.add(alias)
+            mark = marks.get(identity, {})
+            result[identity] = pack(identity, entry, group=place[1].decode() if place else "catalogue/non-classe", alias=alias, filename=filename,
+                                    origin=self.origin, assets=self.illustration(identity), layout=self.optional(f"layouts/{identity}.json"),
+                                    mark=mark.get("reason") if mark.get("revision") == article["revision"] else None)
+        return result
+
+    def optional(self, name):
+        path = self.path / name
+        return tree.read(path) if path.is_file() and not path.is_symlink() else None
+
+    def illustration(self, identity):
+        import base64
+        raw = self.optional(f"illustrations/{identity}.json")
+        if raw is None:
+            return {}
+        placement = tree.decode(raw)
+        image = base64.b64decode(placement["file"].pop("bytes"))
+        parts = {"diagram.json": tree.encode(placement), "diagram.png": image}
+        return parts | {"index.json": tree.encode({name: tree.DELIVERY["sha"](data) for name, data in parts.items()})}
+
+
+def assemble(dossiers, project):
+    """Every file of an edition, from checked knowledges."""
+    shown = {key: d for key, d in sorted(dossiers.items()) if not d.withdrawn}
+    need(shown, "no knowledge to read")
+    entries, names, filenames, aliases = {}, {}, set(), {"omniscenda"}
+    for key, dossier in shown.items():
+        filename, alias = dossier.meta["filename"], dossier.meta["alias"]
+        # Two instances can choose the same address. The identity always gives a free one.
+        filename = filename if filename not in filenames else key + ".json"
+        alias = alias if alias not in aliases else tree.folder(dossier.title, key, aliases)
+        filenames.add(filename)
+        aliases.add(alias)
+        entries[key], names[key] = (filename, dossier.entry), alias
+    groups = {key: d.meta["group"] for key, d in shown.items()}
+    assets = {key: d.assets for key, d in shown.items() if d.assets}
+    source = tree.render(entries, project, names, depth=tree.DEFAULT_DEPTH, groups=groups, assets=assets)
+    files = tree.package_verified(source, entries, project, names, tree.DEFAULT_DEPTH, assets)
+    files |= {f"layouts/{key}.json": d.layout for key, d in shown.items() if d.layout is not None}
+    marks = {key: dict(revision=d.revision, reason=d.meta["reason"]) for key, d in shown.items() if d.meta["status"] == "to-complete" and d.meta.get("reason")}
+    files["to-complete.json"] = tree.encode(marks)
+    return files, source
+
+
+class Exchange:
+    def __init__(self, home=None, *, folder=None, release=RELEASE, origin=None, remote=None, say=lambda text: None):
+        folder = folder or os.environ.get("OS_KNOWLEDGE_HOME") or (Path(home or os.environ["OS_PRIVATE_HOME"]).parent / "knowledge")
+        self.folder, self.release = Path(folder), Path(release)
+        need(self.folder.is_absolute() and not self.folder.is_relative_to(RELEASE.parent), "the knowledge folder must be outside the code")
+        self.origin = origin or os.environ.get("OS_KNOWLEDGE_ORIGIN", "production")
+        self.remote = remote or os.environ.get("OS_KNOWLEDGE_REMOTE", "")
+        self.say = say
+        self.repository = self.folder / "repository"
+
+    # The folder
+
+    @contextmanager
+    def held(self):
+        self.folder.mkdir(mode=0o700, parents=True, exist_ok=True)
+        for name in ("editions", "conflicts"):
+            (self.folder / name).mkdir(mode=0o700, exist_ok=True)
+        with open(self.folder / "lock", "a") as lock:
+            try:
+                fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+            except BlockingIOError:
+                raise Refused("another exchange is running") from None
+            yield
+
+    def status(self, **fields):
+        path = self.folder / "status.json"
+        state = json.loads(path.read_bytes()) if path.exists() else {}
+        if fields:
+            state.update(fields)
+            write(path, tree.encode(state))
+        return state
+
+    def current(self):
+        """The edition being read, or the catalogue of the release."""
+        path = self.folder / "current"
+        name = path.read_text().strip() if path.is_file() and not path.is_symlink() else ""
+        edition = self.folder / "editions" / name
+        return edition if EDITION.fullmatch(name) and edition.is_dir() and not edition.is_symlink() else self.release
+
+    # Git, as a store of files only
+
+    def git(self, *args, data=None, network=False):
+        env = {"PATH": os.environ.get("PATH", "/usr/bin:/bin"), "HOME": os.environ.get("HOME", "/tmp"), "LANG": "C.UTF-8", "GIT_TERMINAL_PROMPT": "0",
+               "GIT_CONFIG_NOSYSTEM": "1"}
+        key = os.environ.get("OS_KNOWLEDGE_KEY")
+        if network:
+            env["GIT_SSH_COMMAND"] = "ssh -o BatchMode=yes" + (f" -i {key} -o IdentitiesOnly=yes" if key else "")
+        try:
+            done = sp.run(["git", "--no-replace-objects", "-c", "core.hooksPath=/dev/null", "-C", str(self.repository), *args], input=data,
+                          capture_output=True, env=env, timeout=NETWORK)
+        except (OSError, sp.TimeoutExpired) as error:
+            raise Refused(f"git {args[0]}: {type(error).__name__}") from None
+        need(not done.returncode, f"git {args[0]}: " + (done.stderr.decode(errors="replace").strip().splitlines() or ["failed"])[-1][:200])
+        return done.stdout
+
+    def prepare(self):
+        if not (self.repository / "HEAD").exists():
+            self.repository.mkdir(mode=0o700, exist_ok=True)
+            self.git("init", "-q", "--bare", "--initial-branch", BRANCH)
+
+    def tip(self, ref):
+        return self.git("for-each-ref", "--format=%(objectname)", ref).decode().strip() or None
+
+    def files(self, commit):
+        """Every file of the branch. One path that is not a plain knowledge file refuses the whole reception."""
+        blobs = {}
+        for row in self.git("ls-tree", "-r", "-z", "--full-tree", commit).split(b"\0"):
+            if row:
+                meta, name = row.split(b"\t", 1)
+                mode, kind, digest = meta.split()
+                path = name.decode("utf-8", errors="replace")
+                need(mode == b"100644" and kind == b"blob" and PATH.fullmatch(path), f"the branch holds something else than knowledges: {path[:120]}")
+                blobs[path] = digest
+        raw, at, result = self.git("cat-file", "--batch", data=b"".join(d + b"\n" for d in blobs.values())), 0, {}
+        for path in blobs:
+            end = raw.index(b"\n", at)
+            size = int(raw[at:end].split()[2])
+            result[path] = raw[end + 1:end + 1 + size]
+            at = end + 2 + size
+        return result
+
+    def knowledges(self, commit):
+        """Readable knowledges of a commit, then those set aside with their reason."""
+        grouped, good, aside = {}, {}, {}
+        for path, raw in (self.files(commit) if commit else {}).items():
+            found = DOSSIER.fullmatch(path)
+            if found and path == f"knowledges/{tree.dossier(found[1], tree.DEFAULT_DEPTH)}/{found[2]}":
+                grouped.setdefault(found[1], {})[found[2]] = raw
+        for identity, files in grouped.items():
+            try:
+                good[identity] = unpack(identity, files)
+            except Refused as reason:
+                aside[identity] = str(reason)
+        return good, aside
+
+    def commit(self, parent, dossiers, message, *, pages=None):
+        """Write one commit without any working copy. Pages are the reading copies that people browse on GitHub."""
+        name = self.author("name", "OmniScenda " + self.origin)
+        mail = self.author("email", self.origin + "@omniscenda.invalid")
+        body = message.encode()
+        out = [f"commit refs/exchange/next\ncommitter {name} <{mail}> {int(time.time())} +0000\ndata {len(body)}\n".encode(), body, b"\n"]
+        out.append(f"from {parent}\n".encode() if parent else b"")
+        for dossier in dossiers:
+            base = f"knowledges/{tree.dossier(dossier.identity, tree.DEFAULT_DEPTH)}"
+            out.append(f"D {base}\n".encode() if parent else b"")
+            for path, raw in sorted(dossier.files.items()):
+                out += [f"M 100644 inline {base}/{path}\ndata {len(raw)}\n".encode(), raw, b"\n"]
+        for path, raw in sorted((pages or {}).items()):
+            out += [f"M 100644 inline knowledges/{path}\ndata {len(raw)}\n".encode(), raw, b"\n"]
+        self.git("fast-import", "--quiet", "--force", "--date-format=raw", data=b"".join(out))
+        return self.tip("refs/exchange/next")
+
+    def author(self, field, default):
+        value = os.environ.get("OS_KNOWLEDGE_AUTHOR_" + field.upper(), default)
+        need(value and not re.search(r"[<>\n\r]", value), "invalid author")
+        return value
+
+    # Accepting, receiving and sending
+
+    def accept(self, dossier):
+        """Keep an accepted knowledge at once in the local branch. It leaves with the next batch."""
+        with self.held():
+            self.prepare()
+            tip = self.tip(LOCAL)
+            known, _ = self.knowledges(tip)
+            mine = known.get(dossier.identity)
+            if mine and same(mine, dossier):
+                return tip
+            need(not mine or dossier.revision > mine.revision or dossier.withdrawn or dossier.revision == mine.revision and dossier.entry == mine.entry,
+                 "a later edition is already kept")
+            commit = self.commit(tip, [dossier], f"{'Withdraw' if dossier.withdrawn else 'Add'} {dossier.identity} revision {dossier.revision}")
+            self.git("update-ref", LOCAL, commit, *([tip] if tip else []))
+            self.status(waitingSince=self.status().get("waitingSince") or int(time.time()))
+            self.switch(commit)
+            return commit
+
+    def waiting(self):
+        """Knowledges that the remote branch does not have yet."""
+        local, remote = self.tip(LOCAL), self.tip(REMOTE)
+        if not local or local == remote:
+            return {}
+        mine, _ = self.knowledges(local)
+        theirs, _ = self.knowledges(remote)
+        base = self.git("merge-base", local, remote).decode().strip() if remote else None
+        before, _ = self.knowledges(base)
+        return {key: d for key, d in mine.items() if not (key in before and same(before[key], d)) and not (key in theirs and same(theirs[key], d))}
+
+    def fetch(self):
+        need(os.environ.get("OS_KNOWLEDGE_EXCHANGE", "on") != "off", "the exchange is switched off")
+        need(self.remote, "no remote repository is set")
+        self.prepare()
+        listed = self.git("ls-remote", "--", self.remote, LOCAL, network=True).split()
+        if not listed:
+            return None
+        self.git("fetch", "-q", "--no-tags", "--no-write-fetch-head", "--", self.remote, f"+{LOCAL}:refs/exchange/incoming", network=True)
+        tip = self.tip("refs/exchange/incoming")
+        former = self.tip(REMOTE)
+        if former and former != tip:
+            need(self.git("merge-base", former, tip).decode().strip() == former, "the remote branch was rewritten")
+        self.files(tip)
+        return tip
+
+    def join(self, tip):
+        """Put what waits here on top of what was received. The first one on the branch stays, the other is kept aside."""
+        waiting = self.waiting()
+        theirs, unread = self.knowledges(tip)
+        titles = {plain(d.title): key for key, d in theirs.items() if not d.withdrawn}
+        kept, conflicts = [], []
+        for key, mine in sorted(waiting.items()):
+            other = theirs.get(key)
+            twin = None if mine.withdrawn else titles.get(plain(mine.title))
+            if key in unread:
+                conflicts.append((mine, None, "the branch holds an edition that this application cannot read"))
+            elif other and same(other, mine):
+                continue
+            elif other and other.withdrawn and not mine.withdrawn:
+                conflicts.append((mine, other, "withdrawn on the other side"))
+            elif other and not mine.withdrawn and other.revision >= mine.revision and other.entry != mine.entry:
+                conflicts.append((mine, other, "corrected on both sides"))
+            elif other and not mine.withdrawn and other.entry["article"] not in [mine.entry["article"], *mine.entry["versions"]]:
+                conflicts.append((mine, other, "corrected on both sides"))
+            elif twin and twin != key:
+                conflicts.append((mine, theirs[twin], "the same title was created on both sides"))
+            else:
+                kept.append(mine)
+        for mine, other, reason in conflicts:
+            self.set_aside(mine, other, reason)
+        commit = tip
+        for mine in kept:
+            commit = self.commit(commit, [mine], f"{'Withdraw' if mine.withdrawn else 'Add'} {mine.identity} revision {mine.revision}")
+        return commit, len(kept), len(conflicts)
+
+    def set_aside(self, mine, other, reason):
+        folder = self.folder / "conflicts" / f"{mine.identity}-r{mine.revision}-{tree.DELIVERY['sha'](mine.files['exchange.json'])[:12]}"
+        if not (folder / "conflict.json").exists():
+            for path, raw in mine.files.items():
+                (folder / "files" / path).parent.mkdir(parents=True, exist_ok=True)
+                write(folder / "files" / path, raw)
+            write(folder / "conflict.json", tree.encode(dict(id=mine.identity, title=mine.title, revision=mine.revision, origin=mine.meta["origin"],
+                                                             reason=reason, shown=other.identity if other else mine.identity, at=int(time.time()))))
+        self.say(f"CONFLICT {mine.title or mine.identity}: {reason}. Both texts are kept")
+
+    def receive(self):
+        with self.held():
+            tip = self.fetch()
+            if tip is None:
+                self.status(received=int(time.time()), problem=None)
+                return False
+            before = self.tip(LOCAL)
+            commit, waiting, conflicts = self.join(tip)
+            changed = self.switch(commit)
+            self.git("update-ref", LOCAL, commit)
+            self.git("update-ref", REMOTE, tip)
+            self.status(received=int(time.time()), problem=None, waiting=waiting, **({} if waiting else dict(waitingSince=None)))
+            return changed or before != commit
+
+    def due(self):
+        count, since = len(self.waiting()), self.status().get("waitingSince")
+        return count >= SENDING or bool(count and since and time.time() - since >= WAITING)
+
+    def send(self):
+        """Never force. When the other side sent first, receive, join and try again."""
+        for _ in range(5):
+            self.receive()
+            with self.held():
+                local, remote = self.tip(LOCAL), self.tip(REMOTE)
+                if not local or local == remote:
+                    return 0
+                count = len(self.waiting())
+                try:
+                    self.git("push", "-q", "--", self.remote, f"{local}:{LOCAL}", network=True)
+                except Refused as reason:
+                    self.status(problem=str(reason))
+                    # The answer can be lost after the branch accepted the commit. The next reception tells.
+                    if "rejected" in str(reason) or "fetch first" in str(reason) or "failed to push" in str(reason):
+                        continue
+                    raise
+                listed = self.git("ls-remote", "--", self.remote, LOCAL, network=True).split()
+                need(listed and listed[0].decode() == local, "the remote branch does not confirm the sending")
+                self.git("update-ref", REMOTE, local)
+                self.status(sent=int(time.time()), sentCommit=local, waiting=0, waitingSince=None, problem=None)
+                return count
+        raise Refused("the other side keeps sending, try later")
+
+    # Editions
+
+    def build(self):
+        """After a deployment, join the knowledges of the new release with those already received."""
+        with self.held():
+            self.prepare()
+            return self.switch(self.tip(LOCAL))
+
+    def switch(self, commit):
+        release = Catalogue(self.release)
+        project = tree.read(self.release / tree.PROJECT)
+        seal = tree.DELIVERY["sha"](tree.encode([BUILD, FORMAT, commit, tree.DELIVERY["sha"](tree.read(self.release / tree.MANIFEST)), tree.DELIVERY["sha"](project)]))
+        name, now = seal[:24], self.current()
+        if now.name == name:
+            return False
+        former = release if now == self.release else Catalogue(now)
+        good, aside = self.knowledges(commit)
+        chosen = {}
+        # The highest revision wins. At the same revision, the branch does. A withdrawal wins over every copy.
+        for source in (release.dossiers(), former.dossiers() if former is not release else {}, good):
+            for key, dossier in source.items():
+                kept = chosen.get(key)
+                if kept is None or dossier.withdrawn or dossier.revision >= kept.revision and not kept.withdrawn or source is good and kept.withdrawn:
+                    chosen[key] = dossier
+        gone = {key for key, d in chosen.items() if d.withdrawn}
+        lost = [key for key, (_, entry) in former.entries.items() if key not in gone and (key not in chosen or chosen[key].revision < entry["article"]["revision"])]
+        need(not lost, "a knowledge would be lost: " + ", ".join(lost[:3]))
+        files, _ = assemble(chosen, project)
+        edition = self.folder / "editions" / name
+        if not edition.is_dir():
+            pending = self.folder / "editions" / f".{name}.pending"
+            shutil.rmtree(pending, ignore_errors=True)
+            pending.mkdir(mode=0o700)
+            for path, raw in files.items():
+                (pending / path).parent.mkdir(parents=True, exist_ok=True)
+                (pending / path).write_bytes(raw)
+            Catalogue(pending)
+            os.sync()
+            os.replace(pending, edition)
+        write(self.folder / "current", (name + "\n").encode())
+        self.status(edition=name, commit=commit, knowledges=len(chosen) - len(gone), aside=aside, switched=int(time.time()))
+        self.clean(name)
+        return True
+
+    def clean(self, name):
+        for path in (self.folder / "editions").iterdir():
+            if path.name != name and time.time() - path.stat().st_mtime > KEPT and not path.is_symlink():
+                shutil.rmtree(path, ignore_errors=True)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser.add_argument("action", choices=("receive", "send", "build", "status"))
+    parser.add_argument("--home", type=Path, help="Private instance. Default OS_PRIVATE_HOME")
+    args = parser.parse_args()
+    os.umask(0o077)
+    try:
+        exchange = Exchange(args.home, say=lambda text: print(text, flush=True))
+        if args.action == "status":
+            print(json.dumps(exchange.status(), ensure_ascii=False, indent=2))
+        elif args.action == "send":
+            print(f"SENT {exchange.send()} knowledges")
+        else:
+            changed = getattr(exchange, args.action)()
+            print("CHANGED" if changed else "NOTHING NEW", exchange.current().name)
+    except (Refused, OSError, KeyError) as reason:
+        sys.exit(f"UNCHANGED: {reason}")
+
+
+if __name__ == "__main__":
+    main()

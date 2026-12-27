@@ -10,8 +10,6 @@ use JsonException;
 /** Markdown is a reading view of an exact installed revision. Never serve a repository path. */
 final class WikiMarkdown
 {
-    private const ROOT = __DIR__ . '/../../catalogue/markdown';
-
     private static function baseline(?array $bundle): array
     {
         $bundle ??= BundledKnowledge::read();
@@ -126,8 +124,9 @@ final class WikiMarkdown
 
     private static function bytes(string $name): ?string
     {
-        $path = self::ROOT . '/' . $name;
-        if (is_link(self::ROOT) || is_link($path) || !is_file($path)) {
+        $root = InstalledCatalogue::path() . '/markdown';
+        $path = $root . '/' . $name;
+        if (is_link($root) || is_link($path) || !is_file($path)) {
             return null;
         }
         $data = @file_get_contents($path);

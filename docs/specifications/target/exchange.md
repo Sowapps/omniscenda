@@ -1,6 +1,6 @@
 # Exchange of knowledges between instances
 
-The code has one path, a deployment. Knowledges have another one, a branch of the same repository that holds no code. The forge and production both acquire, send and receive. Neither may fail because of the other.
+The [current chapter](../current/exchange.md) says what is delivered. The code has one path, a deployment. Knowledges have another one, a branch of the same repository that holds no code. The forge and production both acquire, send and receive. Neither may fail because of the other.
 
 ## Requests of the operator, word for word
 
@@ -24,7 +24,7 @@ Keep these sentences as they were written. A summary never replaces them. The de
 
 | In the knowledge folder | Content |
 | --- | --- |
-| `repository/` | Git working copy bound to the branch `knowledges` alone |
+| `repository/` | Bare Git copy of the branch `knowledges` alone, with no working files |
 | `editions/NAME/` | A complete catalogue, checked and ready to read, never changed once written |
 | `current` | A regular file with the name of the edition being read, replaced in one operation |
 | `conflicts/` | Texts put aside, with their origin and the reason |

@@ -13,7 +13,7 @@ final class ProjectArticle
 
     public static function record(): array
     {
-        $bytes = file_get_contents(dirname(__DIR__, 2) . '/catalogue/omniscenda.json');
+        $bytes = file_get_contents(InstalledCatalogue::path() . '/omniscenda.json');
         if ($bytes === false) {
             throw new DomainException('Missing project article.');
         }
