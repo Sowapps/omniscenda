@@ -2013,6 +2013,16 @@
       ]
     ],
     [
+      "typescript",
+      "article-3e8b292365131ae1eaa42695",
+      "article-3e8b292365131ae1eaa42695.json",
+      [
+        "article",
+        "history",
+        "versions"
+      ]
+    ],
+    [
       "udp",
       "article-63f70308db84119ac82b21f3",
       "article-63f70308db84119ac82b21f3.json",
@@ -2272,6 +2282,7 @@
     "article-3d989b659ee06d6d46f38b81": "astronomie/systeme-solaire",
     "article-3de52726b17a932febc368c2": "mathematiques/geometrie",
     "article-3e09bb79163d1e81ca7093b5": "arts/oeuvres-musicales",
+    "article-3e8b292365131ae1eaa42695": "informatique/langages",
     "article-3eb9c87cff8134fa43c43cb6": "arts/peinture",
     "article-3f76e4dcfbfcb0da73a30030": "alimentation/nutrition",
     "article-43b2869ab2148ad7282cab45": "arts/sculpture",
