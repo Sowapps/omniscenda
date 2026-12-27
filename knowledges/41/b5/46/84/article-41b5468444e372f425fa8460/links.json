@@ -1,0 +1,76 @@
+{
+  "texts": {
+    "46c833f2ce60ec75637537caaac3d43e0f8a2a0a57762e2ef1fdb92cbb94eb36": [
+      [
+        145,
+        159,
+        "article-57abe7d759bcffb4f040ce45"
+      ],
+      [
+        280,
+        283,
+        "article-8d3d1f399698be7cf9bc1d8d"
+      ],
+      [
+        397,
+        401,
+        "article-4f6dc0e0a6a553b2c175708b"
+      ],
+      [
+        667,
+        693,
+        "article-0680bd7226500bf10be4fd9b"
+      ],
+      [
+        724,
+        734,
+        "article-3b7041bf43a3f3a41b54ce53"
+      ]
+    ],
+    "5cd3526d8964e55930c6150167b03efb5897c689ae67f5e0ab9513769a665b7e": [
+      [
+        1081,
+        1089,
+        "article-5de570dd7ee9a22e97a244f3"
+      ]
+    ],
+    "ddbc4071c24feac22d0ced8551d164938f363710c5ff68d0f5e75cc0eaca93d4": [
+      [
+        285,
+        290,
+        "article-3a30e7b01697bff36a735c69"
+      ]
+    ],
+    "cf552dfaaedae3932acce52cfa97a3f6fb2bc6202483db95fa7a0f48253d3ea8": [
+      [
+        1216,
+        1219,
+        "article-0dfc92aca02920fc93b90f67"
+      ]
+    ],
+    "5a020b277f74b024c4d83543230bfdd26e76132d9fc6ab82c730275b8365ce38": [
+      [
+        263,
+        270,
+        "article-f0e0da4f6a9e6bd9938fd14f"
+      ]
+    ],
+    "e7d0dd97dd758d96931ee5bfabd9374ebe99b92328ec0fcf10848c924898c6dd": [
+      [
+        1047,
+        1057,
+        "article-fc33e9bd8154afd9e9f6472e"
+      ]
+    ]
+  },
+  "refused": {},
+  "names": {
+    "title": "WebSocket",
+    "proper": true,
+    "forms": [
+      "WebSocket",
+      "WebSockets",
+      "protocole WebSocket"
+    ]
+  }
+}
