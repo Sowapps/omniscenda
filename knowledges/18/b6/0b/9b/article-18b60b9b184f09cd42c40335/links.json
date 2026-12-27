@@ -1,0 +1,35 @@
+{
+  "texts": {
+    "f6f8cf7c864e89a2f175b6ee2e3374f8b4519a59be42c3ffa9633c17c1905ef4": [
+      [
+        51,
+        60,
+        "article-6a90db1ad56111a67a3a5807"
+      ]
+    ],
+    "598b22a616e6a4dff1c2cd513ca065ad6053852595b35d57f5caaf6debd57ae2": [
+      [
+        80,
+        89,
+        "article-5f75ba1c43b26958d99a08c4"
+      ]
+    ]
+  },
+  "refused": {
+    "3d2b781a89739803ece8c8f2f0d914a975e9f6f4f395af8a7dc47563715c8d11": [
+      [
+        812,
+        821,
+        "article-6a90db1ad56111a67a3a5807"
+      ]
+    ]
+  },
+  "names": {
+    "title": "Parallélogramme",
+    "proper": false,
+    "forms": [
+      "Parallélogramme",
+      "Parallélogrammes"
+    ]
+  }
+}
