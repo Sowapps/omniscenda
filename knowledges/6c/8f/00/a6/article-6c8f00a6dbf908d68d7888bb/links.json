@@ -1,9 +1,52 @@
 {
-  "texts": {},
-  "refused": {},
+  "texts": {
+    "a96adaf9f0ac7e511eb85c3a1ace0da00b3c46b00a01f6e05623919ed73f89c6": [
+      [
+        274,
+        284,
+        "article-725f4b428c55c3520ec52d19"
+      ],
+      [
+        319,
+        322,
+        "article-796be60418ed22a7d6db8fa0"
+      ],
+      [
+        567,
+        574,
+        "article-076d35a96c70eaf127425d4d"
+      ]
+    ],
+    "03768f4541cba2df227967242da210b79fd542a6e8b8cd8716fc30b42f049769": [
+      [
+        209,
+        212,
+        "article-549c66a012cfbe374e15e956"
+      ]
+    ],
+    "5a0bcf53e137bef6fa8d4392a4ce3a475ee861c8ecdf9807999e2e1a1c33b083": [
+      [
+        144,
+        149,
+        "article-c7c4646ec597ee4642225135"
+      ]
+    ]
+  },
+  "refused": {
+    "03768f4541cba2df227967242da210b79fd542a6e8b8cd8716fc30b42f049769": [
+      [
+        167,
+        170,
+        "article-549c66a012cfbe374e15e956"
+      ]
+    ]
+  },
   "names": {
     "title": "Enzyme",
+    "proper": false,
     "forms": [
+      "Enzyme",
+      "enzymes",
       "biocatalyseur enzymatique",
       "catalyseur enzymatique"
     ]
