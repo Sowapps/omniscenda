@@ -6,6 +6,8 @@ Set `OS_SUBMISSIONS=closed` explicitly in the web runtime for a read-only launch
 
 The office and V1 routes need the existing HTTPS origin and same-origin cookies. Preserve the Authorization and Idempotency-Key headers and exclude credentials, cookies, bodies and private paths from diagnostics. No additional web packages or database migration are required. The inspection entry is `/office/inspection`. Registration, domain grants and service activation are separate from shipping the image.
 
+To exchange knowledges and acquire by title, run `python3 -IB bin/knowledge_service.py` as a second process on the same image and data volume, with `git`, an SSH client, a signed-in model client and a repository key that the code branches refuse. The knowledge folder `/srv/data/knowledge` belongs in the backups. Run `python3 -IB bin/knowledge_exchange.py build` after the preparation, as the packaged entry point does. The [settings](../docs/specifications/current/exchange.md#settings) stay outside the source tree.
+
 For automatic runs use the [campaign contract](manual/campaign.md) in a separate trusted process on the same release and instance, never in the web or media process. Provision the existing PHP, Composer and Python runtime plus the isolated provider client and its dedicated service authorization there only. Keep the two handoff paths private. Grant no Git access to the site. Stop new dispatch, reconcile active work and retain receipts before a release change. Snapshot the private instance with writers stopped and exercise restoration in isolation. Revert web and worker together and recheck reading and submission policy before reopening.
 
 ## Source delivery

@@ -12,4 +12,6 @@ test ! -w web/index.php
 OS_HTTP_RUNTIME=$(mktemp -d /tmp/omniscenda-http.XXXXXXXX)
 export OS_HTTP_RUNTIME
 python3 -B bin/install.py --prepare
+# Join the knowledges of this release with those already received. A failure leaves the former edition in place.
+python3 -IB bin/knowledge_exchange.py build || echo 'The knowledges in use stay as they were.' >&2
 exec /usr/sbin/apache2 -f "$PWD/docker/apache.conf" -DFOREGROUND

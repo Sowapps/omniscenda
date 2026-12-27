@@ -42,6 +42,28 @@ services:
     volumes:
       - data:/srv/data
       - ipc:/run/omniscenda-media:ro
+  # The separate process that exchanges knowledges and acquires scheduled titles. Off unless the profile is asked.
+  # It alone receives the GitHub key and a signed-in model client. The code stays in the read-only image.
+  exchange:
+    <<: *restricted
+    profiles: [exchange]
+    image: ${OS_EXCHANGE_IMAGE:-${OS_IMAGE:?Set OS_IMAGE to the release image reference}}
+    depends_on:
+      wiki:
+        condition: service_healthy
+    entrypoint: [python3, -IB, bin/knowledge_service.py]
+    healthcheck:
+      disable: true
+    environment:
+      OS_KNOWLEDGE_ORIGIN: ${OS_KNOWLEDGE_ORIGIN:-production}
+      OS_KNOWLEDGE_REMOTE: ${OS_KNOWLEDGE_REMOTE:-}
+      OS_KNOWLEDGE_EXCHANGE: ${OS_KNOWLEDGE_EXCHANGE:-on}
+      OS_KNOWLEDGE_KEY: ${OS_KNOWLEDGE_KEY:-}
+      HOME: /srv/worker
+    volumes:
+      - data:/srv/data
+      - worker:/srv/worker
 volumes:
   data:
+  worker:
   ipc:

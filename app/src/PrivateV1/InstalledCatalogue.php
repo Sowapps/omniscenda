@@ -46,6 +46,15 @@ final class InstalledCatalogue
             ? $edition : self::release();
     }
 
+    /** Only the offline check of a new edition chooses its folder. */
+    public static function check(string $edition): void
+    {
+        if (PHP_SAPI !== 'cli' || !str_starts_with($edition, '/') || !is_dir($edition) || is_link($edition)) {
+            throw new \InvalidArgumentException('Give the directory of an edition.');
+        }
+        self::$path = $edition;
+    }
+
     /** A process that lives longer than one visit starts again from the present edition. */
     public static function forget(): void
     {

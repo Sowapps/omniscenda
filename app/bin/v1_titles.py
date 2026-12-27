@@ -1,0 +1,67 @@
+"""Acquisitions asked by their title: list them, launch or schedule them, stop them.
+
+The schedule belongs to the project. Whoever holds the operation sees and drives every row, whatever account created it.
+"""
+import re
+
+from v1_core import identifier, new_id, require
+
+KIND = "titleAcquisition"
+SERVICE = "knowledgeService"
+OPEN = ("queued", "running")
+LIMIT = 24            # Titles in one request.
+HORIZON = 366 * 86400
+SILENT = 300          # Seconds without a sign of the service.
+
+
+def view(row):
+    return {key: row[key] for key in ("id", "revision", "status", "title", "at", "owner", "updated", "reason", "article", "seconds", "tokens", "progress") if key in row}
+
+
+def service(ctx):
+    """What the separate process last said about itself, so that a page never promises what cannot start."""
+    row = ctx.get(SERVICE, "service", optional=True) or {}
+    seen = row.get("seen", 0)
+    return dict(running=ctx.now - seen <= SILENT, seen=seen or None, model=row.get("model"), blockers=row.get("blockers", []), exchange=row.get("exchange"))
+
+
+def titles(data):
+    rows = data.get("titles") or ([data["title"]] if "title" in data else [])
+    require(isinstance(rows, list) and 0 < len(rows) <= LIMIT and all(isinstance(t, str) for t in rows), f"Give 1 to {LIMIT} titles.")
+    rows = [" ".join(t.split()) for t in rows]
+    require(all(0 < len(t) <= 200 and t.isprintable() for t in rows), "Give titles of 200 characters at most.")
+    require(len({t.casefold() for t in rows}) == len(rows), "The same title appears twice.")
+    return rows
+
+
+def handle(ctx, data):
+    if ctx.op == "K01":
+        rows = [view(row) for _, row in ctx.scan(KIND)]
+        rows.sort(key=lambda row: (row["status"] not in OPEN, row["at"] if row["status"] in OPEN else -row["updated"]))
+        return dict(items=rows[:200], total=len(rows), service=service(ctx), now=ctx.now)
+    if ctx.op == "K02":
+        at = data.get("at", ctx.now)
+        require(type(at) is int and ctx.now - 300 <= at <= ctx.now + HORIZON, "Choose a time within a year.")
+        wanted = titles(data)
+        busy = {row["title"].casefold() for _, row in ctx.scan(KIND) if row["status"] in OPEN}
+        again = [title for title in wanted if title.casefold() in busy]
+        require(not again, "Already waiting: " + ", ".join(again[:3]), 409)
+        return dict(items=[view(ctx.save(KIND, new_id("title"), dict(status="queued", title=title, at=at))) for title in wanted], service=service(ctx))
+    require(ctx.op == "K03", "Unknown operation.", 404)
+    row = ctx.get(KIND, identifier(data.get("id")))
+    require(row["status"] in OPEN, "This acquisition is already finished.", 409)
+    require(type(data.get("revision")) is int, "Give the current revision.")
+    # A running text stops at its next step, and what was written stays for a later resumption.
+    status = "stopped" if row["status"] == "queued" else "running"
+    return view(ctx.save(KIND, row["id"], dict(row, status=status, stop=True, reason="Stopped by request"), data["revision"]))
+
+
+def due(ctx):
+    """The next title to acquire. A run that was cut comes first, because its text is already paid."""
+    rows = [row for _, row in ctx.scan(KIND) if row["status"] == "running" or row["status"] == "queued" and row["at"] <= ctx.now]
+    return min(rows, key=lambda row: (row["status"] != "running", row["at"], row["id"]), default=None)
+
+
+def readable(reason):
+    """One short line for a page, without a path of the host."""
+    return re.sub(r"/(?:[\w.-]+/)+[\w.-]*", "…", " ".join(str(reason).split()))[:300]

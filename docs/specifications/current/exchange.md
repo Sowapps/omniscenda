@@ -10,9 +10,19 @@ The [target](../target/exchange.md) keeps the requests of the operator and what 
 
 [knowledge_exchange.py](../../../app/bin/knowledge_exchange.py) keeps a bare Git copy of the branch `knowledges` and never writes in the code folder. The branch accepts plain files under `knowledges/` only. Any other path, a link or an executable file refuses the whole reception. Each knowledge travels with `exchange.json`, which holds its format, origin, revision, place, status and the digest of each file. A knowledge is checked alone. An unreadable one is set aside with its reason, and its last readable edition stays.
 
-An edition is built apart from checked knowledges, compared with the one in use, then named in `current` in one operation. A knowledge missing without a withdrawal, or at a lower revision, stops the change. The highest revision wins between the release, the edition in use and the branch. Indexes and Markdown copies are computed on each side by [the catalogue builder](../../../app/bin/catalogue_tree.py), which moved into the application. The commands of `tools/dev` keep their address.
+An edition is built apart from checked knowledges, compared with the one in use, read in full by [the code that serves the pages](../../../app/bin/check-edition.php), then named in `current` in one operation. A knowledge missing without a withdrawal, or at a lower revision, stops the change. The highest revision wins between the release, the edition in use and the branch. Indexes and Markdown copies are computed on each side by [the catalogue builder](../../../app/bin/catalogue_tree.py), which moved into the application. The commands of `tools/dev` keep their address.
 
 An accepted knowledge gets a local commit at once. A sending receives first, puts what waits on top of the branch, sends without force and confirms the remote commit. When both sides corrected one knowledge, or created one title, the first one on the branch is shown and the other is kept in `conflicts/`.
+
+## Acquiring by title
+
+K01, K02 and K03 list, launch or schedule, and stop acquisitions asked by their title. The screen is `/admin/knowledges`. The schedule belongs to the project: whoever holds the operation sees and drives every row. A named supervisor can receive the three operations. Nothing in a request names a source, a claim or a plan.
+
+[knowledge_service.py](../../../app/bin/knowledge_service.py) is a separate process. It receives every hour and before an acquisition, runs one title at a time, and sends at the end of a batch, after 10 knowledges or 30 minutes. The page shows whether it runs, whether the model client is available, and the last exchange. Without the service or the model, the titles wait and nothing starts. A run that was cut comes first at the next start. A failed exchange is reported and tried again, without stopping the rest.
+
+[title_acquisition.py](../../../app/bin/title_acquisition.py) writes the text with [the same code as the forge command](../../../app/bin/study_run.py). A subject of the programme keeps its planned place. For another title, one short turn chooses among the same topics, so that a medical subject gets its two readers. The accepted edition goes through the checks of the handoff, a comparison with the former edition and the layout, then enters the local branch. A published title is refused before any turn.
+
+Tests: `app/tests/v1-titles.py`.
 
 ## Settings
 
@@ -23,7 +33,10 @@ An accepted knowledge gets a local commit at once. A sending receives first, put
 | `OS_KNOWLEDGE_ORIGIN` | `forge` or `production`, the default |
 | `OS_KNOWLEDGE_KEY` | Private key file, read by the exchange process alone |
 | `OS_KNOWLEDGE_EXCHANGE` | `off` stops every reception and sending |
+| `OS_KNOWLEDGE_AUTHOR_NAME`, `OS_KNOWLEDGE_AUTHOR_EMAIL` | Author of the commits. The default names the instance |
 
 `python3 -IB bin/knowledge_exchange.py receive`, `send`, `build` and `status` run from the application folder. Exit 1 means that nothing changed, with the reason.
+
+In the [container definition](../../../docker/compose.yaml) the service has its own profile, off by default, the only one with the key and a signed-in model client. The start of the site runs `build`, so that the knowledges of a new release join those already received.
 
 No instance is bound to a remote repository yet. The forge still delivers through the code branches until the remaining lots land.

@@ -484,12 +484,22 @@ class Exchange:
                 (pending / path).parent.mkdir(parents=True, exist_ok=True)
                 (pending / path).write_bytes(raw)
             Catalogue(pending)
+            self.read_by_the_site(pending)
             os.sync()
             os.replace(pending, edition)
         write(self.folder / "current", (name + "\n").encode())
         self.status(edition=name, commit=commit, knowledges=len(chosen) - len(gone), aside=aside, switched=int(time.time()))
         self.clean(name)
         return True
+
+    def read_by_the_site(self, edition):
+        """The code that serves the pages reads everything once. What it refuses is never shown."""
+        try:
+            done = sp.run(["php", str(RELEASE.parent / "bin/check-edition.php"), str(edition)], capture_output=True, text=True, timeout=NETWORK,
+                          env={"PATH": os.environ.get("PATH", "/usr/bin:/bin")})
+        except (OSError, sp.TimeoutExpired) as error:
+            raise Refused(f"the site could not read the new edition: {type(error).__name__}") from None
+        need(not done.returncode, "the site cannot read the new edition: " + (done.stderr.strip().splitlines() or ["failed"])[-1][:200])
 
     def clean(self, name):
         for path in (self.folder / "editions").iterdir():

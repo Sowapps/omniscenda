@@ -1,0 +1,217 @@
+"""Acquire by title from any instance: schedule shared by the project, one service, no model, no network."""
+from contextlib import closing
+import json
+import os
+from pathlib import Path
+import subprocess as sp
+import sys
+import tempfile
+import time
+import unittest
+from unittest.mock import patch
+
+APP = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(APP / "bin"))
+import catalogue_tree as tree
+import knowledge_exchange as exchange
+import knowledge_service
+import title_acquisition
+import v1_titles
+from study_run import Stop
+from v1_api import fingerprint, run
+from v1_core import Problem, connect
+
+FOUNDER, SUPERVISOR, READER = "33" * 32, "44" * 32, "55" * 32
+
+
+def edition(identity, title, template, revision=1, lead=None):
+    """A valid public knowledge, made from a real one."""
+    article = json.loads(json.dumps(template["article"]))
+    article.update(id=identity, slug=identity, title=title, revision=revision, relations=[])
+    article.pop("variants", None)
+    article["variants"] = {}
+    if lead:
+        article["lead"] = lead
+    return dict(template, article=article, versions=[], history=[dict(id=identity, revision=revision, op="publish", at="2026-12-27T08:00:00+00:00")])
+
+
+class Titles(unittest.TestCase):
+    def setUp(self):
+        work = tempfile.TemporaryDirectory(prefix="os-titles-")
+        self.addCleanup(work.cleanup)
+        self.root = Path(work.name)
+        self.home = self.root / "instance"
+        (self.home / "keys").mkdir(parents=True, mode=0o700)
+        self.home.chmod(0o700)
+        key = self.home / "keys/founder.key"
+        key.write_text(FOUNDER)
+        key.chmod(0o600)
+        with closing(connect(self.home)):
+            pass
+        self.count = 0
+        for name, key, actions in (("supervisor", SUPERVISOR, ["K01", "K02", "K03"]), ("reader", READER, ["K01"])):
+            row = self.call("O03", FOUNDER, kind="agent", supervisor=True, identityRef=name, fingerprint=fingerprint(key))
+            self.call("O07", FOUNDER, principal=row["id"], actions=actions, ceiling=10, expires=int(time.time()) + 3600)
+
+    def call(self, op, key, **data):
+        self.count += 1
+        path = {name: data[name] for name in ("id",) if name in data and op == "K03"}
+        return run(dict(op=op, key=key, home=str(self.home), body=json.dumps(data), path=path, public=False, cli=True, token=f"test-{self.count}"))
+
+    def service(self, **options):
+        trade = unittest.mock.Mock(remote="", folder=self.root / "knowledge", origin="production")
+        trade.status.return_value = dict(knowledges=3)
+        options.setdefault("probe", lambda: dict(available=True, blockers=[]))
+        made = knowledge_service.Service(self.home, exchange=trade, **options)
+        made.say = lambda text: None
+        return made
+
+    def test_everyone_with_the_right_drives_the_same_schedule(self):
+        asked = self.call("K02", FOUNDER, title="Photosynthèse", at=int(time.time()) + 3600)["items"][0]
+        seen = self.call("K01", SUPERVISOR)["items"]
+        self.assertEqual([(row["title"], row["owner"]) for row in seen], [("Photosynthèse", "founder")])
+        with self.assertRaises(Problem):
+            self.call("K03", READER, id=asked["id"], revision=asked["revision"])
+        with self.assertRaises(Problem):
+            self.call("K02", READER, title="Levure")
+        self.assertEqual(self.call("K03", SUPERVISOR, id=asked["id"], revision=asked["revision"])["status"], "stopped")
+
+    def test_refuses_what_cannot_be_a_request(self):
+        for data in ({}, dict(titles=[]), dict(title=" "), dict(title="x" * 201), dict(titles=["Levure", "levure"]), dict(title="Levure", at=1),
+                     dict(titles=[f"Titre {n}" for n in range(25)])):
+            with self.subTest(data=data), self.assertRaises(Problem):
+                self.call("K02", FOUNDER, **data)
+        self.call("K02", FOUNDER, title="Levure")
+        with self.assertRaisesRegex(Problem, "Already waiting"):
+            self.call("K02", SUPERVISOR, title="LEVURE")
+
+    def test_service_acquires_when_the_time_has_come(self):
+        clock = [time.time()]
+        self.call("K02", FOUNDER, titles=["Levure", "Enzyme"])
+        self.call("K02", FOUNDER, title="Plus tard", at=int(clock[0]) + 3000)
+        done = []
+
+        def acquire(row):
+            done.append(row["title"])
+            if row["title"] == "Enzyme":
+                raise exchange.Refused("the validator refused the text in /srv/data/private/study")
+            return dict(article="article-" + "a" * 24, seconds=420, tokens=400000)
+
+        service = self.service(acquire=acquire, clock=lambda: clock[0])
+        while service.step():
+            pass
+        self.assertEqual(sorted(done), ["Enzyme", "Levure"])
+        rows = {row["title"]: row for row in self.call("K01", FOUNDER)["items"]}
+        self.assertEqual({t: r["status"] for t, r in rows.items()}, {"Levure": "delivered", "Enzyme": "refused", "Plus tard": "queued"})
+        self.assertNotIn("/srv", rows["Enzyme"]["reason"])
+        clock[0] += 3001
+        self.assertTrue(service.step())
+        self.assertEqual(done[-1], "Plus tard")
+
+    def test_without_the_model_nothing_starts_and_the_page_says_so(self):
+        self.call("K02", FOUNDER, title="Levure")
+        self.assertFalse(self.call("K01", FOUNDER)["service"]["running"])
+        service = self.service(acquire=lambda row: self.fail("started"), probe=lambda: dict(available=False, blockers=["claude_native_login_required"]))
+        self.assertFalse(service.step())
+        data = self.call("K01", FOUNDER)
+        self.assertEqual((data["service"]["running"], data["service"]["model"], data["items"][0]["status"]), (True, False, "queued"))
+
+    def test_a_cut_run_comes_first_again(self):
+        self.call("K02", FOUNDER, titles=["Levure", "Enzyme"])
+
+        def cut(row):
+            raise KeyboardInterrupt
+
+        with self.assertRaises(KeyboardInterrupt):
+            self.service(acquire=cut).step()
+        started = next(row["title"] for row in self.call("K01", FOUNDER)["items"] if row["status"] == "running")
+        again = []
+        self.service(acquire=lambda row: again.append(row["title"]) or dict(article="a", seconds=1, tokens=1)).step()
+        self.assertEqual(again, [started])
+
+    def test_a_failed_exchange_never_stops_the_service(self):
+        service = self.service()
+        service.exchange.remote = "somewhere"
+        service.exchange.receive.side_effect = exchange.Refused("git ls-remote: TimeoutExpired")
+        service.exchange.due.return_value = False
+        self.assertFalse(service.step())
+        self.assertTrue(self.call("K01", FOUNDER)["service"]["running"])
+
+    # From the title to the branch
+
+    def trade(self):
+        made = exchange.Exchange(folder=self.root / "knowledge", origin="production")
+        with made.held():
+            pass
+        return made
+
+    def fake_run(self, identity, title, group_seen):
+        template = next(iter(exchange.Catalogue(exchange.RELEASE).entries.values()))[1]
+        home = self.home
+
+        class Run:
+            def __init__(self, article, started, folder, place, say):
+                group_seen.append(article["group"])
+                self.path, self.say = Path(folder) / "state.json", say
+                self.state = json.loads(self.path.read_text()) if self.path.exists() else {}
+
+            def progress(self, text):
+                self.say(text)
+
+            def edit(self, minutes, tokens):
+                return home, dict(outcome=dict(article=identity, articleRevision=1))
+
+            def save(self, **fields):
+                self.state.update(fields)
+                self.path.write_text(json.dumps(self.state))
+
+            def usage(self):
+                return dict(tokens=1234)
+
+        return Run, edition(identity, title, template)
+
+    def acquire(self, title, invoke, trade=None):
+        groups, identity = [], "article-" + "c" * 24
+        maker, entry = self.fake_run(identity, title, groups)
+        with patch.object(title_acquisition, "accepted", lambda home, key, number: entry):
+            done = title_acquisition.acquire(title, trade or self.trade(), self.root, invoke=invoke, say=lambda text: None, run=maker)
+        return done, groups, identity
+
+    def test_a_title_outside_the_programme_gets_its_place_and_is_readable_at_once(self):
+        asked = []
+
+        def invoke(prompt, schema, *rest, **options):
+            asked.append(json.loads(prompt))
+            if "topics" in asked[-1]:
+                return dict(number=next(t["number"] for t in asked[-1]["topics"] if t["topic"] == "Optique"))
+            raise RuntimeError("no layout today")
+
+        trade = self.trade()
+        done, groups, identity = self.acquire("Sujet hors programme", invoke, trade)
+        self.assertEqual(set(groups), {"physique/optique"})
+        read = exchange.Catalogue(trade.current())
+        self.assertEqual(read.entries[identity][1]["article"]["title"], "Sujet hors programme")
+        self.assertEqual(len(read.entries), len(exchange.Catalogue(exchange.RELEASE).entries) + 1)
+        self.assertEqual(read.dossiers()[identity].meta["group"], "physique/optique")
+        self.assertEqual(trade.waiting().keys(), {identity})
+        # The same request again gives its receipt and writes nothing.
+        with patch.object(title_acquisition, "finish", side_effect=AssertionError):
+            self.assertEqual(self.acquire("Sujet hors programme", invoke, trade)[0]["article"], done["article"])
+
+    def test_a_published_title_is_refused_before_any_cost(self):
+        title = next(iter(exchange.Catalogue(exchange.RELEASE).entries.values()))[1]["article"]["title"]
+        with self.assertRaisesRegex(Stop, "already published"):
+            self.acquire(title, lambda *args, **options: self.fail("a turn was paid"))
+
+    def test_the_code_folder_stays_the_same(self):
+        def seal():
+            files = sp.run(["git", "ls-files", "-s", "app"], cwd=APP.parent, capture_output=True, check=True).stdout
+            return files, sp.run(["git", "status", "--porcelain", "--", "app/catalogue", "app/src"], cwd=APP.parent, capture_output=True, check=True).stdout
+
+        before = seal()
+        self.acquire("Sujet hors programme", lambda prompt, *rest, **options: dict(number=1) if "topics" in prompt else (_ for _ in ()).throw(RuntimeError()))
+        self.assertEqual(seal(), before)
+
+
+if __name__ == "__main__":
+    unittest.main()

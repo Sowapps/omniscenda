@@ -80,6 +80,15 @@ A separate process does the exchanges and alone reads the GitHub key. The web pa
 - The layout, the comparison with the former edition and the reader checks live in the application, so production finishes a knowledge without the forge.
 - Without a signed-in model client or without quota, the application says so and starts nothing.
 
+## What remains
+
+The [current chapter](../current/exchange.md) covers the two folders, the branch, reception, sending, formats, conflicts and the acquisition by title. Still open:
+
+- The forge delivers its knowledges by the branch alone, and the 206 present ones start that branch.
+- The complete rehearsal below, with a simulated writer, passes.
+- An operator ends a conflict from the application. Until then both texts stay and the page counts them.
+- Production is bound to the branch only when the operator asks for it. It needs a deployment, a signed-in model client and a key that the code branches refuse.
+
 ## Acceptance
 
 Rehearse with two versions of the application, one branch and disposable data: creation on each side, a correction on each side of one knowledge, one title on both sides, a withdrawal, a newer format, an invalid knowledge, a branch that holds code, a cut during reception and sending, a deployment during an exchange. Compare every knowledge before and after. One loss, one closed page or one changed code file stops the delivery. A simulated writer replaces the model.
