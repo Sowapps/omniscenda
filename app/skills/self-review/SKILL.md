@@ -19,6 +19,15 @@ Stop defending the text. Reread it as someone who knows nothing about the subjec
 - **Impression.** What would a reader wrongly conclude from the only example given, from the order, or from what is left unsaid?
 - **Next question.** What will a curious reader ask right after this section? Answer it, or say what cannot be established.
 
+Readers ask for these repairs most often. Look for each one:
+
+- **A study, a report or an article without its year.** Write « Une étude de 2018 » or name the work. The same for an estimate, a test or a judgment that comes from one source: say whose it is and when.
+- **A sentence stronger than its passage.** A belief is not a fact, probably is not surely, one country is not several, one author is not a consensus. Keep the verb and the number of the passage.
+- **The present for something old.** Words such as now, today, still, recently or limited need the date of the source.
+- **A false reason in limits.** Never write that no source was available when you did not look for one. Say only what the text does not cover.
+- **An essential aspect left out in silence.** If you cannot support it, name it in limits in a complete sentence.
+- **A heading that promises more than its section, or a pronoun without its noun.**
+
 ## 2. Name real weaknesses
 
 Write down the most serious weaknesses first. Each one quotes the exact words, says what a reader would wrongly believe or still ignore, and gives the repair. "Could be more precise" is not a weakness. Do not invent one to fill the list. If you find none, look again at the last sentence you added and at the sentence you are most proud of.
