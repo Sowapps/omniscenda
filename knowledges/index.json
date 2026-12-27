@@ -1773,6 +1773,16 @@
       ]
     ],
     [
+      "sql",
+      "article-f6f890c36eca8f49325f6ff4",
+      "article-f6f890c36eca8f49325f6ff4.json",
+      [
+        "article",
+        "history",
+        "versions"
+      ]
+    ],
+    [
       "statue-de-la-liberte",
       "article-cda367cd88bd13ff89a6d50e",
       "statue-de-la-liberte.json",
@@ -2437,6 +2447,7 @@
     "article-f4895000f177729e710b434f": "intelligence-artificielle/fondements",
     "article-f4adc17e547b8edb75143952": "architecture/batiments-et-tours",
     "article-f67bca1ae0803b9e7c17f3b3": "astronomie/telescopes",
+    "article-f6f890c36eca8f49325f6ff4": "informatique/langages",
     "article-f761b394d9a40297b513a8cc": "eau/eau-potable",
     "article-fa49e41efd8c6e00405985c6": "architecture/ponts",
     "article-fba73214e60ba237adbf99cd": "web/technologies",
