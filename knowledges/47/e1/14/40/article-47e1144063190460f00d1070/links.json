@@ -1,0 +1,68 @@
+{
+  "texts": {
+    "0a296bb8b8a0ed5e64a74e6a21f3ffb1ebccbc88b81a78fde90d836049de7181": [
+      [
+        508,
+        540,
+        "article-933e9996a6e12a6193563628"
+      ]
+    ],
+    "9c90ca85159a9568846b04b7114b3e779af1aa4c06595e9bb42fcc591aa1afc3": [
+      [
+        63,
+        66,
+        "article-ffbab4fdc5c21d34b15fc5a1"
+      ]
+    ],
+    "10556e06ec8df135784d745ba94576534217d646828de7f55ab9653fb70d9397": [
+      [
+        4,
+        30,
+        "article-c263166b8152062440fec7f7"
+      ],
+      [
+        138,
+        146,
+        "article-5de570dd7ee9a22e97a244f3"
+      ]
+    ],
+    "53056454d0eced5726d5a5b966cd076820d44703f880e1f854d71d6535765291": [
+      [
+        401,
+        409,
+        "article-05c45d5f7aed146846c59d1d"
+      ]
+    ],
+    "7f9a6b2d6084cd022b06f7a8c7e6817e93f176b886bcbbf0fab1016991d30b51": [
+      [
+        447,
+        455,
+        "article-6eb6b04052a3257c41c5e7c4"
+      ]
+    ]
+  },
+  "refused": {
+    "0a296bb8b8a0ed5e64a74e6a21f3ffb1ebccbc88b81a78fde90d836049de7181": [
+      [
+        704,
+        715,
+        "article-fc33e9bd8154afd9e9f6472e"
+      ]
+    ],
+    "9c90ca85159a9568846b04b7114b3e779af1aa4c06595e9bb42fcc591aa1afc3": [
+      [
+        174,
+        185,
+        "article-fc33e9bd8154afd9e9f6472e"
+      ]
+    ]
+  },
+  "names": {
+    "title": "Intelligence artificielle",
+    "proper": false,
+    "forms": [
+      "Intelligence artificielle",
+      "IA"
+    ]
+  }
+}
