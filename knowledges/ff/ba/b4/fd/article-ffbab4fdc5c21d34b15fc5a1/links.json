@@ -1,0 +1,60 @@
+{
+  "texts": {
+    "52d04e7f3792533abe2419b4576d092d225ca46bdeb473a3d22a00dfbc68b006": [
+      [
+        89,
+        97,
+        "article-5de570dd7ee9a22e97a244f3"
+      ]
+    ],
+    "bf0cef9306dcf2def2c393ce67fc23dee7c649de897971e2b3d659d71a436d54": [
+      [
+        581,
+        595,
+        "article-4f6dc0e0a6a553b2c175708b"
+      ],
+      [
+        1091,
+        1095,
+        "article-fba73214e60ba237adbf99cd"
+      ]
+    ],
+    "262f64b9a103580278d507f6652559a59805facbf6f293dfef83f90892455c84": [
+      [
+        350,
+        360,
+        "article-3b7041bf43a3f3a41b54ce53"
+      ],
+      [
+        1462,
+        1467,
+        "article-cf20541c8fb33e7066412009"
+      ]
+    ]
+  },
+  "refused": {
+    "e45c01c8668d41b68aebe6882c5fcb9890108e4b3698c4aca625a89d8a2769ce": [
+      [
+        1428,
+        1437,
+        "article-21379158fd4b927223a49c24"
+      ]
+    ],
+    "262f64b9a103580278d507f6652559a59805facbf6f293dfef83f90892455c84": [
+      [
+        146,
+        150,
+        "article-4f6dc0e0a6a553b2c175708b"
+      ]
+    ]
+  },
+  "names": {
+    "title": "World Wide Web",
+    "proper": true,
+    "forms": [
+      "World Wide Web",
+      "Web",
+      "WWW"
+    ]
+  }
+}
