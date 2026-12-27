@@ -1,0 +1,158 @@
+{
+  "allowed": true,
+  "facts": [],
+  "id": "article-b94c24d9349f79b6e70a5851",
+  "kind": "subject",
+  "lang": "fr",
+  "lead": "La respiration cellulaire est l'ensemble des réactions par lesquelles des cellules oxydent des nutriments, comme le glucose, et conservent une partie de l'énergie libérée sous forme d'adénosine triphosphate, ou ATP. Dans sa forme utilisant l'oxygène, la seule décrite ici, les composés organiques sont transformés en dioxyde de carbone et en eau. Il s'agit d'un processus chimique interne aux cellules, à ne pas confondre avec les mouvements qui font entrer et sortir l'air des poumons. Lorsque le glucose sert de nutriment, trois ensembles de réactions se suivent : la glycolyse, le cycle de Krebs et la chaîne respiratoire, dont le fonctionnement est couplé à la fabrication d'ATP. Chez les animaux, les deux derniers se déroulent dans les mitochondries, de petits compartiments de la cellule. Chez les bactéries, la production d'ATP liée à la respiration est associée à la membrane cellulaire.",
+  "leadRefs": [
+    "source-27f6d1c2ae679be193569755",
+    "source-277138ca2de33def4d4abc60"
+  ],
+  "policy": {
+    "attribution": "Respiration cellulaire",
+    "export": true,
+    "quote": false,
+    "read": true,
+    "reference": true,
+    "revoked": false
+  },
+  "published": true,
+  "relations": [],
+  "revision": 1,
+  "sections": [
+    {
+      "heading": "Un moyen d'obtenir de l'énergie",
+      "refs": [
+        "source-27f6d1c2ae679be193569755"
+      ],
+      "text": "Toute cellule a besoin d'énergie. La contraction des muscles, la conduction nerveuse, la croissance, le transport de substances et la fabrication des molécules du vivant en dépendent. Les cellules vertes des plantes, ainsi que certaines algues et bactéries, captent l'énergie de la lumière par la photosynthèse. D'autres, dont toutes les cellules animales et de nombreuses bactéries, dépendent des composés organiques qu'elles prélèvent dans leur milieu. La respiration leur permet d'en tirer de l'énergie. Cette dépendance ne signifie pas que la respiration leur soit réservée.\n\nL'énergie n'est pas utilisée directement à partir du nutriment. Elle sert d'abord à former de l'ATP à partir de deux composés plus simples, l'adénosine diphosphate, ou ADP, et le phosphate inorganique. Quand l'ATP est de nouveau scindé en ces deux composés, il libère une quantité d'énergie relativement grande, que des enzymes emploient pour les travaux de la cellule. C'est pourquoi on compare souvent l'ATP à une monnaie énergétique."
+    },
+    {
+      "heading": "Du glucose au dioxyde de carbone",
+      "refs": [
+        "source-277138ca2de33def4d4abc60",
+        "source-b1b59aacee614adde21a86a1",
+        "source-27f6d1c2ae679be193569755",
+        "source-a109a94768c9715143638867"
+      ],
+      "text": "La première étape est la glycolyse. Elle convertit le glucose en une molécule plus petite, le pyruvate, et fournit déjà un peu d'ATP. Le pyruvate peut ensuite suivre deux chemins. Il peut être transformé en lactate dans le cytosol, le milieu liquide de la cellule, puis rejeté à l'extérieur. Il peut aussi être oxydé dans les mitochondries, par le cycle de Krebs puis par la chaîne respiratoire. Seul ce second chemin correspond à la respiration mitochondriale.\n\nLe cycle de Krebs, aussi appelé cycle de l'acide citrique, est une série de réactions qui participe à l'approvisionnement de la cellule en énergie. Il ne sert pas uniquement à cela : certains de ses composés intermédiaires sont aussi des matériaux de départ pour fabriquer d'autres molécules.\n\nAu terme de la respiration, les composés organiques ont été oxydés par l'oxygène de l'air en dioxyde de carbone et en eau. Dans la dégradation du glucose, cet oxygène n'est utilisé que par la chaîne respiratoire. Il y est l'accepteur final des électrons : à l'extrémité de la chaîne, il reçoit ceux qui ont été retirés au nutriment, s'associe à des ions hydrogène et forme de l'eau. Cette vue d'ensemble ne détaille pas les réactions successives du cycle de Krebs ni les molécules qu'il transmet à la chaîne respiratoire."
+    },
+    {
+      "heading": "Le rôle du gradient de protons",
+      "refs": [
+        "source-27f6d1c2ae679be193569755"
+      ],
+      "text": "La chaîne respiratoire est un ensemble d'enzymes, associé à une membrane, à travers lequel circulent des électrons. Selon la théorie chimiosmotique, proposée par le biochimiste Peter Mitchell, ce passage d'électrons entraîne des protons, c'est-à-dire des ions hydrogène de charge positive, d'un côté à l'autre de la membrane.\n\nIl en résulte un déséquilibre, appelé gradient électrochimique. Il a deux composantes : une différence de concentration en protons, donc de pH, et une différence de potentiel électrique. Mitchell a nommé leur réunion « force protonmotrice ». En refluant dans le sens du gradient, les protons fournissent l'énergie nécessaire à la synthèse de l'ATP. L'oxydation des nutriments et la fabrication de l'ATP sont donc liées de manière indirecte, par l'intermédiaire de la membrane. On appelle cette production d'ATP la phosphorylation oxydative.\n\nLe gradient ne sert pas seulement à former de l'ATP. Le même principe s'applique à l'absorption de nutriments par les bactéries, à leurs mouvements, au transport d'ions et à la production de chaleur biologique. Cette description n'indique pas le rôle particulier de chacun des constituants de la chaîne respiratoire."
+    },
+    {
+      "heading": "Le bilan en ATP",
+      "refs": [
+        "source-277138ca2de33def4d4abc60"
+      ],
+      "text": "La respiration mitochondriale tire beaucoup plus d'ATP d'une même quantité de glucose que la glycolyse seule. Une étude de modélisation publiée en 2010 dans BMC Systems Biology retient 2 moles d'ATP par mole de glucose pour la glycolyse, contre 36 pour la respiration mitochondriale. La mole est une unité qui compte les molécules : le rapport est le même pour une seule molécule de glucose.\n\nLa valeur de 36 est un repère de calcul que les auteurs reprennent pour comparer les deux voies, et non une mesure réalisée dans leur étude. Elle ne permet pas de dire combien d'ATP une cellule donnée tire réellement d'une molécule de glucose.\n\nUn meilleur rendement par glucose ne rend pas la respiration avantageuse à tous égards. D'après le modèle de cette étude, la glycolyse avec production de lactate utilise plus efficacement la place limitée dont la cellule dispose pour loger ses enzymes et ses mitochondries. Elle peut donc être favorable à une cellule qui se multiplie vite et qui absorbe beaucoup de glucose."
+    },
+    {
+      "heading": "La construction des connaissances",
+      "refs": [
+        "source-b1b59aacee614adde21a86a1",
+        "source-27f6d1c2ae679be193569755"
+      ],
+      "text": "Plusieurs chercheurs ont éclairé des parties différentes du processus. Hans Krebs, qui fut l'assistant d'Otto Warburg à Berlin de 1926 à 1930, a notamment étudié les étapes intermédiaires de l'oxydation des aliments et les liens entre la respiration cellulaire et la formation de composés riches en phosphate. Le cycle qui porte son nom occupe une place centrale dans la synthèse sur les transformations de l'énergie chez les êtres vivants qu'il a publiée en 1957 avec H. L. Kornberg.\n\nVers le début des années 1960, les grandes lignes étaient connues, mais on ignorait comment le transfert des électrons était couplé à la synthèse de l'ATP. La plupart des hypothèses supposaient une interaction chimique directe entre les enzymes, sans confirmation expérimentale. En 1961, Mitchell proposa au contraire un couplage indirect, au moyen d'un gradient de protons.\n\nSon idée fut d'abord accueillie avec scepticisme. Des travaux menés dans son laboratoire et dans beaucoup d'autres en ont ensuite confirmé les principes de base. Il reçut le prix Nobel de chimie en 1978. L'Académie royale des sciences de Suède jugeait alors la théorie généralement acceptée, tout en précisant que des détails importants du mécanisme moléculaire restaient obscurs à cette date."
+    },
+    {
+      "heading": "Respiration et cellules cancéreuses",
+      "refs": [
+        "source-277138ca2de33def4d4abc60"
+      ],
+      "text": "Les cellules cancéreuses pratiquent souvent une glycolyse intense, avec rejet de lactate, même lorsque l'oxygène est présent. Ce comportement est appelé effet Warburg. Il ne signifie pas que leur respiration soit absente : l'étude de modélisation de 2010 parue dans BMC Systems Biology décrit des cellules où glycolyse et respiration mitochondriale fonctionnent en même temps. Ses auteurs indiquent que la plupart des cellules cancéreuses, sinon toutes, dépendent davantage de cette glycolyse pour leur ATP que les cellules normales.\n\nL'effet n'est pas propre au cancer. On l'observe aussi dans des cellules normales qui se divisent rapidement. Il ne suffit donc pas, à lui seul, à distinguer une cellule cancéreuse.\n\nPlusieurs explications ont été avancées, dont l'adaptation à un manque intermittent d'oxygène et le besoin de matériaux pour construire de nouvelles cellules. Le modèle de 2010 y ajoute la contrainte de place dans la cellule. Ses auteurs reconnaissent qu'il est simplifié et qu'il ne tient pas compte de tous les besoins cellulaires. Il propose une interprétation, sans établir l'efficacité d'un traitement."
+    },
+    {
+      "heading": "Quand la chaîne respiratoire est atteinte",
+      "refs": [
+        "source-7c8faf5750350e2d01da764a"
+      ],
+      "text": "Des maladies héréditaires ou dues à des mutations sporadiques, dites mitochondriales, peuvent perturber la chaîne respiratoire. Les mutations en cause se trouvent soit dans l'ADN du noyau, soit dans le petit ADN propre aux mitochondries. Celles du noyau peuvent gêner la fabrication ou l'assemblage des éléments de la chaîne, ou encore l'entretien de l'ADN mitochondrial. Chez l'adulte, certaines sont associées à une faiblesse des muscles qui font bouger les yeux. Cet exemple ne résume pas la diversité de ces maladies.\n\nUne étude publiée en 2015 dans Annals of Neurology a estimé leur fréquence dans le nord-est de l'Angleterre, pour l'année 2011. La prévalence, c'est-à-dire la part de la population touchée à un moment donné, y était d'au moins 12,5 adultes cliniquement atteints pour 100 000. En comptant toutes les mutations responsables, y compris chez des personnes sans symptômes, elle atteignait 23 pour 100 000.\n\nCes estimations reposent sur des adultes adressés à un seul centre spécialisé et sur l'étude de leurs familles. Les auteurs soulignent que la composition de la population locale influence les résultats. Les chiffres ne peuvent donc pas être étendus tels quels aux enfants ni à d'autres régions."
+    }
+  ],
+  "slug": "article-b94c24d9349f79b6e70a5851",
+  "sources": [
+    {
+      "edition": "web-64851b7f6746ddf0 · 2026-12-27 · cbd35dd8017162ef9e8a490c3b6abcb5b44e533359349eea62455c796d014f87",
+      "id": "source-27f6d1c2ae679be193569755",
+      "locator": "https://www.nobelprize.org/prizes/chemistry/1978/press-release/",
+      "policy": {
+        "attribution": "Press release: The 1978 Nobel Prize in Chemistry - NobelPrize.org · web-64851b7f6746ddf0 · 2026-12-27 · cbd35dd8017162ef9e8a490c3b6abcb5b44e533359349eea62455c796d014f87",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Press release: The 1978 Nobel Prize in Chemistry - NobelPrize.org · web-64851b7f6746ddf0 · 2026-12-27 · cbd35dd8017162ef9e8a490c3b6abcb5b44e533359349eea62455c796d014f87",
+      "url": ""
+    },
+    {
+      "edition": "PMC2880972 · 2026-12-27 · 4087aaefef665e61d4f60a752964d70fde10f1e87f1c03279594c20ca3553777",
+      "id": "source-277138ca2de33def4d4abc60",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC2880972.1/PMC2880972.1.xml",
+      "policy": {
+        "attribution": "Catabolic efficiency of aerobic glycolysis: The Warburg effect revisited · PMC2880972 · 2026-12-27 · 4087aaefef665e61d4f60a752964d70fde10f1e87f1c03279594c20ca3553777",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Catabolic efficiency of aerobic glycolysis: The Warburg effect revisited · PMC2880972 · 2026-12-27 · 4087aaefef665e61d4f60a752964d70fde10f1e87f1c03279594c20ca3553777",
+      "url": ""
+    },
+    {
+      "edition": "web-9e526ed474235d8d · 2026-12-27 · 8cdcbf419c4f0c99e2340521f81f56e7bd4a756474ab1aded176d44f0c9098f8",
+      "id": "source-b1b59aacee614adde21a86a1",
+      "locator": "https://www.nobelprize.org/prizes/medicine/1953/krebs/biographical/",
+      "policy": {
+        "attribution": "Hans Krebs – Biographical - NobelPrize.org · web-9e526ed474235d8d · 2026-12-27 · 8cdcbf419c4f0c99e2340521f81f56e7bd4a756474ab1aded176d44f0c9098f8",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Hans Krebs – Biographical - NobelPrize.org · web-9e526ed474235d8d · 2026-12-27 · 8cdcbf419c4f0c99e2340521f81f56e7bd4a756474ab1aded176d44f0c9098f8",
+      "url": ""
+    },
+    {
+      "edition": "web-aa7a993b336120c7 · 2026-12-27 · 10bb69897095272986809576305330d6bf87d91812dcbf5a78b1d9b80ab061b4",
+      "id": "source-a109a94768c9715143638867",
+      "locator": "https://openstax.org/books/biology-2e/pages/7-4-oxidative-phosphorylation",
+      "policy": {
+        "attribution": "7.4 Oxidative Phosphorylation - Biology 2e | OpenStax · web-aa7a993b336120c7 · 2026-12-27 · 10bb69897095272986809576305330d6bf87d91812dcbf5a78b1d9b80ab061b4",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "7.4 Oxidative Phosphorylation - Biology 2e | OpenStax · web-aa7a993b336120c7 · 2026-12-27 · 10bb69897095272986809576305330d6bf87d91812dcbf5a78b1d9b80ab061b4",
+      "url": ""
+    },
+    {
+      "edition": "PMC4737121 · 2026-12-27 · 1b4b2a3226459139124ec2a5f14ca3fe873dc511dea239b24514f7f82d7339d7",
+      "id": "source-7c8faf5750350e2d01da764a",
+      "locator": "https://pmc-oa-opendata.s3.amazonaws.com/PMC4737121.1/PMC4737121.1.xml",
+      "policy": {
+        "attribution": "Prevalence of nuclear and mitochondrial DNA mutations related to adult mitochondrial disease · PMC4737121 · 2026-12-27 · 1b4b2a3226459139124ec2a5f14ca3fe873dc511dea239b24514f7f82d7339d7",
+        "export": true,
+        "quote": false,
+        "read": true,
+        "reference": true,
+        "revoked": false
+      },
+      "title": "Prevalence of nuclear and mitochondrial DNA mutations related to adult mitochondrial disease · PMC4737121 · 2026-12-27 · 1b4b2a3226459139124ec2a5f14ca3fe873dc511dea239b24514f7f82d7339d7",
+      "url": ""
+    }
+  ],
+  "title": "Respiration cellulaire",
+  "type": "Article"
+}

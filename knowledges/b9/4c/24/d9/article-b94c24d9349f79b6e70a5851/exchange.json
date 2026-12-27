@@ -1,0 +1,21 @@
+{
+  "clinical": true,
+  "meaning": "Processus métabolique, étudié en biologie cellulaire et en biochimie, par lequel les cellules oxydent des nutriments comme le glucose pour produire de l'ATP.",
+  "format": 1,
+  "origin": "forge",
+  "revision": 1,
+  "group": "biologie/mecanismes-du-vivant",
+  "alias": "respiration-cellulaire",
+  "filename": "article-b94c24d9349f79b6e70a5851.json",
+  "order": [
+    "article",
+    "versions",
+    "history"
+  ],
+  "status": "published",
+  "files": {
+    "history.json": "44b0ade2c212615fc0740c2e9b99a833ee55336c6c4931cbf8744b8e1b8b8443",
+    "layout.json": "9210ebe60ba79d7add40b28215c89495b5e24a741579c104c54a752b45e49385",
+    "record.json": "3a6f347e9b13c2673f4ed6bdda38b6a3f4e0add5e91e33a6bc53266cfca5f525"
+  }
+}
